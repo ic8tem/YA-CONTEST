@@ -54,10 +54,33 @@ stretto	狭
 Filtro {0} Hz	フィルター {0} Hz
 radio remota (IP-TRX-CTRL)	リモートリグ（IP-TRX-CTRL）
 scopio della radio	リグのスコープ
+audio della radio	リグの音声
+IF 12 kHz della radio	リグの IF 12 kHz
+nessuna sorgente	ソースなし
+ sulla IF {0} kHz	 IF {0} kHz
+Nessuna sorgente per lo spettro	スペクトラムのソースがありません
+In attesa dell'audio della radio…	リグの音声を待っています…
 IC-7610 spento	IC-7610 オフ
 in attesa dei dati I/Q…	I/Q データ待ち…
 {0} spento	{0} オフ
 In attesa dei dati dell'SDR…	SDR のデータ待ち…
+Panadapter: l'SDR è in uso dal modulo VHF	パンアダプター：SDR は VHF モジュールが使用中です
+Aspetto che la radio si colleghi…	リグの接続を待っています…
+Panadapter: uso {0}	パンアダプター：{0} を使用
+la radio non è collegata	リグが接続されていません
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}：再び使用できます。パンアダプターは停止中です。「開き直す」を押してください。
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF の校正：リグの周波数の近くに強い信号がありません
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0} で IF を校正しました：補正 {1} Hz（ずれは {2} Hz でした）
+Panadapter dall'audio della radio: {0}	リグの音声からのパンアダプター：{0}
+Panadapter dalla IF 12 kHz: {0}	IF 12 kHz からのパンアダプター：{0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB ケーブルで接続した Icom IC-7300、IC-7300MK2、IC-705、IC-9700 のいずれかが必要です
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	設定 › リグ で「ポート共用（内部ブリッジ）」をオンにしてください
+funziona solo in CW	CW でのみ動作します
+non durante la trasmissione	送信中は使用できません
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}：手動で MENU › SET › Connectors › USB AF/IF Output › Output Select = IF にしてください（終わったら AF に戻します）
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz：PC のヘッドホンを使用できません — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	リグが CW に戻らなかったため、送信を中止しました：{0}
+la IF 12 kHz vale solo in CW	IF 12 kHz は CW でのみ有効です
 IOTA ({0} gruppi)	IOTA（{0} グループ）
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA リストがありません（groups.json）
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA リストがありません：iota-world.org（Downloads）から groups.json と dxcc_matches_one_iota.json をダウンロードし、{0} に置いてください — 設定 › データベース
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nサーバー側：{0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	リグからのパンアダプター：設定 › リグ で「ポート共用（内部ブリッジ）」をオンにしてください
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} のスコープ：リグ（CI-V USB Baud Rate）と設定の両方で 115200 baud が必要です。現在 {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	リグからのパンアダプター：IP-TRX-CTRL、LAN 接続の Icom、または USB スコープ対応の Icom が必要です（設定 › リグ）
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	リグからのパンアダプター：IP-TRX-CTRL、またはスペクトラムを PC に送る Icom、Kenwood、Yaesu のリグが必要です（設定 › リグ）
+Panadapter dalla radio: {0}	リグからのパンアダプター：{0}
+la radio Kenwood in rete non è avviata	ネットワーク接続の Kenwood リグが開始されていません
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} のスコープは、リグと設定の両方が 115200 baud のときだけ出力されます。現在 {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} はすでに CAT または PTT に使われています：ここにはスコープ用アダプターのポートを指定してください
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} は USB ケーブルにスペクトラムを出力しません：ACC 端子に接続するアダプターが必要です（設定 › リグ › パンアダプター、「Yaesu：アダプターのポート」）
+{0} non manda lo spettro al PC	{0} はスペクトラムを PC に送りません
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	リモート：コマンドと音声のみ（広帯域は設定でオフ）
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	リモート：コマンドと音声のみ — 接続が不安定なため広帯域を停止中
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL サーバーにリグのパンアダプターがありません（{0}）
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：ダイバーシティはサウンドカードの音声で動作し、ネットワーク接続のリグでは使えません
 diversity con la radio	リグとのダイバーシティ
 ricezione CW dall'SDR	SDR による CW 受信
-Panadapter: l'SDR è in uso dal modulo VHF	パンアダプター：SDR は VHF モジュールが使用中です
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	パンアダプター：SDRplay API がインストールされていません（SDRplay のサイトからダウンロードできます）
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	パンアダプター：設定 › リグ、キーヤー、オーディオ で SDRplay をオンにしてください
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · ダイバーシティ：{0}（リグ {1} dB、SDR {2} dB、遅延 {3} ms）
@@ -131,7 +159,7 @@ ADESSO	現在
 fra 1 minuto	1 分後
  su {0} MHz	 {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ {0} とのスケジュール {1}（{2}z）{3} — VHF モジュールで「移動」をクリック
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	ベータ：{0} チャンネル、{1} スポット · {2} 行/秒 ＝ CW {3} WPM まで
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}：{1} チャンネル、{2} スポット · {3} 行/秒 ＝ CW {4} WPM まで
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R：デバイスが送信の中止を要求しました
 SO2R: {0} pronto	SO2R：{0} 準備完了
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R：デバイスが ?NAME/?FW に応答しません（応答しない機種もあります）。コマンドはそのまま送ります
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	プログラムフォルダーに書き込めません：リリースのページからお使いのシステム用のパッケージをダウンロードしてください。
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} が利用できます（現在は {1}）。
 forse {0}	もしかすると {0}
+da verificare	要確認
 in QSO · 	交信中 · 
 QSY a {0} kHz	{0} kHz へ QSY
 inserimento di {0}	{0} の入力
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest 方式
 Gira da solo verso la stazione quando il suo locatore è noto	相手局のロケーターが分かると自動でその方向に回る
 TCI (SunSDR e compatibili)	TCI（SunSDR と互換機）
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR の DLL、Windows のみ）
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	リグのスペクトラム（Icom の USB／ネットワークスコープ、IP-TRX-CTRL）
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	リグのスペクトラム（Icom、Kenwood、Yaesu のスコープ、IP-TRX-CTRL）
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB ケーブル接続の Icom の IF 12 kHz（CW のみ、ベータ）
+Audio della radio (circa 3 kHz)	リグの音声（約 3 kHz）
+diritto	正転
+rovesciato	反転
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF は反転、50 MHz 以上は正転（Elecraft K3）
+diritto in HF, rovesciato dai 50 MHz	HF は正転、50 MHz 以上は反転
 Radio, keyer e audio	リグ、キーヤー、オーディオ
 Radio (CAT con Hamlib)	リグ（Hamlib による CAT）
 Collegamento	接続
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR の
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	周波数が受信帯域から外れたときだけ中心を移します。
 Panadapter (spettro e cascata)	パンアダプター（スペクトラムとウォーターフォール）
 Sorgente I/Q	I/Q ソース
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay：「CW 受信での SDRplay」の RSP。TCI：ExpertSDR を使う SunSDR。ExtIO：HDSDR と同じく、お使いの受信機の DLL。IC-7610：背面 USB 3 端子の I/Q 出力（1.92 MS/s、リグの周波数を中心に約 ±960 kHz。リグのトランスバーター使用時は実際の周波数を表示）。IC-7610 の受信は 60 MHz までです：6 m より上（144 MHz 以上）ではリグのトランスバーターが必要で（「トランスバーター」タブ）、ない場合はスケールの代わりに警告が表示されます。
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay：「CW 受信での SDRplay」の RSP。TCI：ExpertSDR を使う SunSDR。ExtIO：HDSDR と同じく、お使いの受信機の DLL。IC-7610：背面 USB 3 端子の I/Q 出力（1.92 MS/s、リグの周波数を中心に約 ±960 kHz。リグのトランスバーター使用時は実際の周波数を表示）。IC-7610 の受信は 60 MHz までです：6 m より上（144 MHz 以上）ではリグのトランスバーターが必要で（「トランスバーター」タブ）、ない場合はスケールの代わりに警告が表示されます。選んだソースを開始できない場合もパンアダプターは開きます：リグのスコープがあればそれを、なければリグの音声を使います。
+SDR sulla presa IF della radio	リグの IF 端子に接続した SDR
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR はリグの IF 出力を受信し、そこから動きません（Elecraft K3 など）
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	SDRplay と ExtIO 用。SDR は IF に一度だけ同調し、実際の周波数はリグの周波数から計算します。スペクトラムをクリックするとリグの周波数が動き、SDR は動きません。スキマーのスポットも実際の周波数になります。リグの周波数の周辺の局が見えます。
+IF della radio (kHz)	リグの IF（kHz）
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3：8215。他のリグの値は取扱説明書またはブロック図（IF OUT 出力）に記載されています。
+Verso dello spettro sulla IF	IF でのスペクトラムの向き
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	リグより上の局が下に見える場合は、反対の向きを選んでください。
+Correzione IF in CW (Hz)	CW の IF 補正（Hz）
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	リグの IF はモードやフィルターによって少しずれます。既知の局に同調し、スペクトラム上でリグの線からずれて見える場合は、パンアダプターの「ここで校正」を押すか、差をここに入力してください。
+Correzione IF in SSB (Hz)	SSB の IF 補正（Hz）
+Correzione IF in RTTY e digitali (Hz)	RTTY とデジタルの IF 補正（Hz）
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz：補正（Hz）
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	ソース「IF 12 kHz」：USB ケーブル接続の IC-7300、IC-7300MK2、IC-705、IC-9700。リグは AM（帯域幅 10 kHz）で受信し、メッセージを送るたびに CW に戻ります。CW は PC のヘッドホンで聞きます。閉じるとリグは元の状態に戻ります。IC-9700 では出力をメニューから手動で切り替えます。
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz：スペクトラム反転
+scambia sopra e sotto	上下を入れ替える
 Panadapter nel modulo VHF	VHF モジュールのパンアダプター
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF モジュールがパンアダプターを開くときに SDR を譲る
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay や IC-7610 を開けるのは一度に 1 つのプログラムだけです。オン：VHF モジュールがパンアダプターを開くと、ここでは閉じます（SDR による CW 受信も）。ここで開き直すとモジュールから取り戻します。オフ：モジュールの要求は拒否されます。
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610：D3XX ライブラリ
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}空欄＝FTD3XX.dll（Windows）、libftd3xx.so（Linux）、libftd3xx.dylib（macOS）を標準パスから探します。見つからない場合はファイルかフォルダーを指定します。
 Libreria D3XX trovata. 	D3XX ライブラリが見つかりました。 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI の D3XX ライブラリが見つかりません：FTDI のサイトから D3XX ドライバーをインストールしてください（YA-CONTEST には含まれていません）。 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710：FTDI ライブラリ
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}FT-710 の「リグのスペクトラム」用。空欄 ＝ 標準のパスとプログラムのフォルダー。それ以外の場合はライブラリのあるフォルダーを指定します。リグ側：OPERATION SETTING › GENERAL › SCU-LAN10 を ON にし、電源を入れ直して USB ケーブルを挿し直してください。
+Librerie FTDI trovate. 	FTDI ライブラリが見つかりました。 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI ライブラリが見つかりません：FTDI のサイトから D2XX と LibFT4222 をダウンロードしてください（YA-CONTEST には含まれていません）。 
+Yaesu: porta dell'adattatore	Yaesu：アダプターのポート
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 と FTDX101 は USB ケーブルにスペクトラムを出力しません：背面の ACC 端子に接続するアダプターが必要です（MM5AGM の Yaesu_ACC_Spectrum プロジェクト）。CAT とは別のポートです。
 TCI: ricevitore	TCI：受信機
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 ＝ 1 台目。アドレスは「TCI アドレス」のものです。ExpertSDR で TCI を有効にしてください。
 TCI: larghezza dell'I/Q	TCI：I/Q の帯域幅
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY スキマー
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	受信帯域全体の RTTY 局をデコードする（SDRplay、IC-7610、TCI、ExtIO）
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd、170 Hz。RTTY のあるコンテストで動作します。SKM スポットはマークの周波数を示し、クリックすると FSK でも LSB の AFSK でもリグが正しい位置に移ります。
 Skimmer CW dallo scopio (beta)	スコープからの CW スキマー（ベータ）
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	実験的：SDR なしで、リグのスコープ（IC-7300 などの Icom）から CW を読み取る
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	ソース「リグのスペクトラム」が必要です。スコープは 1 秒あたりの行数が少なく、短点 1 つに約 2 行必要なため、遅い CW しか読めません（20 行/秒 ＝ 毎分 12 語）。狭い表示幅とスコープの「Fast」が向いています。
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	SDR なしで、リグのスコープ（Icom、Kenwood、Yaesu）から CW を読み取る
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	リグのスペクトラムが開いていて、幅が 3 kHz より広いときに自動で動作します。DeepCW ネットワークを使うと、最高速度（毎分の語数）はスコープの 1 秒あたりの行数とほぼ同じです（30 行/秒 ＝ 30 WPM）。ネットワークなしでは約半分です。スコープは「Fast」にするのがおすすめです。
 Canali dello skimmer CW	CW スキマーのチャンネル数
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	同時にデコードするキャリアの数。強いものから順に処理します（チャンネルが多いほど PC の負荷が増えます）。
 SNR minimo dello skimmer (dB)	スキマーの最低 SNR（dB）
@@ -1368,7 +1424,12 @@ Modifica pausa	休憩を編集
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	開始と終了を UTC で、ハイフンで区切って入力：「dd/mm hh:mm - dd/mm hh:mm」（「hh:mm - hh:mm」だけでも可）。終了が空＝休憩中。セミコロンの後に任意のメモを書けます。
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	休憩が無効です：「dd/mm hh:mm - dd/mm hh:mm」の形式で入力してください
 Elenco	リスト
+Tara qui	ここで校正
+Riapri	開き直す
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF コンテスト：周波数に触れた ON4KST メッセージとそのバンドのスポットの列
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	リグの IF：強い局に正確に同調し（SSB と RTTY ではキャリアにゼロビート）、押してください。見えている位置のずれを測定し、このモードの補正として保存します
+Riapri con {0}	{0} で開き直す
+YA-CONTEST — panadapter fermo	YA-CONTEST — パンアダプター停止中
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST（{0}）とクラスター（{1}） · {2} · クリック＝QSY
 Clic: QSY a {0} kHz e {1} nel campo	クリック：{0} kHz へ QSY し、{1} を欄に入力
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	このバンドには周波数入りの ON4KST メッセージもスポットもありません（チャットは YA-CONTEST-VHF モジュールから届きます）。
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	ノイズに追従するベースレベル（既定はオフ：固定スケール）
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	受信帯域全体の CW をデコードし、コールサインをバンドマップに入れます（SKM、水色の菱形。ビーコンは琥珀色）
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	受信帯域全体の RTTY 局（45 Bd、170 Hz）をデコードし、マークの周波数でコールサインをバンドマップに入れます
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	実験的：リグのスコープの行から CW を読み取ります。1 秒あたりの行数が少ないと遅い CW しか読めません
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	実験的：リグのスコープの行から CW を読み取ります。DeepCW では 1 秒あたり 1 行につき毎分約 1 語までの CW を読めます。従来のデコーダーでは約半分です
 clic = QSY · destro = split TX	クリック＝QSY · 右クリック＝スプリット TX
 Apri le impostazioni…	設定を開く…
 base {0} dB · {1} dB	ベース {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0}（接続維持）
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}：ユーザーは管理者によって無効にされています（##UE0）
 LAN stato {0}: {1}	LAN 状態 {0}：{1}
 Il comando deve essere "##…;"	コマンドは "##…;" の形式にしてください
+scopio di {0}: la radio in rete non è collegata	{0} のスコープ：ネットワーク接続のリグが接続されていません
+scopio di {0}: nessuna riga ({1}	{0} のスコープ：データ行なし（{1}
+sulla radio dev'essere visibile lo spettro	リグにスペクトラムを表示しておく必要があります
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	リグのスペクトラムをオン、EXPAND をオフにする必要があります
+sulla radio lo spettro dev'essere acceso	リグのスペクトラムをオンにする必要があります
+; servono 115200 baud)	。115200 baud が必要です）
 scegli DTR o RTS per il CW	CW 用に DTR か RTS を選んでください
 questa radio o questa versione di Hamlib non inviano CW via CAT	このリグまたはこのバージョンの Hamlib は CAT 経由の CW 送出に対応していません
 scegli DTR o RTS per l'FSK	FSK 用に DTR か RTS を選んでください
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP が制御するのはリグ 1 かリ
 porta del dispositivo SO2R non aperta	SO2R デバイスのポートが開いていません
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP コマンドが空か 15 文字を超えています
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R：送信中は送信フォーカスを変更できません
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI ライブラリ（D2XX と LibFT4222）が見つかりません：FTDI のサイトからダウンロードしてください。YA-CONTEST には含まれていません
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	リグのスペクトラム用インターフェースが見つからないか（FT4222、エラー {0}）、別のプログラムが使用中です
+FT4222: avvio non riuscito (errore {0})	FT4222：開始できませんでした（エラー {0}）
+FT4222: lettura non riuscita (errore {0})	FT4222：読み取りに失敗しました（エラー {0}）
+scopio di {0}: {1}	{0} のスコープ：{1}
+nessuna riga	データ行なし
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 （リグ側：OPERATION SETTING › GENERAL › SCU-LAN10 を ON にし、リグの電源を入れ直して USB ケーブルを挿し直してください）
+ (serve l'adattatore sulla presa ACC della radio)	 （リグの ACC 端子に接続するアダプターが必要です）
+collegato, ma non arriva lo spettro	接続済みですが、スペクトラムが届きません
 non disponibile nella versione per Windows 7	Windows 7 版では使用できません
 ripetuto	重複
 handle non valido	ハンドルが無効です

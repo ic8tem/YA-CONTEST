@@ -54,10 +54,33 @@ stretto	вузький
 Filtro {0} Hz	Фільтр {0} Гц
 radio remota (IP-TRX-CTRL)	віддалений трансивер (IP-TRX-CTRL)
 scopio della radio	спектроскоп трансивера
+audio della radio	звук трансивера
+IF 12 kHz della radio	IF 12 кГц трансивера
+nessuna sorgente	немає джерела
+ sulla IF {0} kHz	 на IF {0} кГц
+Nessuna sorgente per lo spettro	Немає джерела для спектра
+In attesa dell'audio della radio…	Очікування звуку з трансивера…
 IC-7610 spento	IC-7610 вимкнено
 in attesa dei dati I/Q…	очікування даних I/Q…
 {0} spento	{0} вимкнено
 In attesa dei dati dell'SDR…	Очікування даних від SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	Панорама: SDR зайнятий модулем УКХ
+Aspetto che la radio si colleghi…	Очікування під'єднання трансивера…
+Panadapter: uso {0}	Панорама: використане джерело: {0}
+la radio non è collegata	трансивер не під'єднано
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: знову доступно. Панораму зупинено, натисніть «Відкрити знову».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Калібрування IF: поруч із частотою трансивера немає сильного сигналу
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF відкалібровано в {0}: поправка {1} Гц (була зміщена на {2} Гц)
+Panadapter dall'audio della radio: {0}	Панорама зі звуку трансивера: {0}
+Panadapter dalla IF 12 kHz: {0}	Панорама з IF 12 кГц: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	потрібен Icom IC-7300, IC-7300MK2, IC-705 або IC-9700 на кабелі USB
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	увімкніть «Спільний порт (внутрішній міст)» в Налаштування › Трансивер
+funziona solo in CW	працює лише в CW
+non durante la trasmissione	не під час передавання
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: установіть вручну MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (а потім знову AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 кГц: навушники ПК недоступні — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Трансивер не повернувся в CW, передавання зупинено: {0}
+la IF 12 kHz vale solo in CW	IF 12 кГц діє лише в CW
 IOTA ({0} gruppi)	IOTA (груп: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — немає списку IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Немає списку IOTA: завантажте groups.json і dxcc_matches_one_iota.json з iota-world.org (Downloads) і покладіть їх у {0} — Налаштування › Бази даних
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nНа сервері: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Панорама з трансивера: увімкніть «Спільний порт (внутрішній міст)» в Налаштування › Трансивер
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	Спектроскоп {0}: потрібна швидкість 115200 бод у трансивері (CI-V USB Baud Rate) і в налаштуваннях; зараз {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Панорама з трансивера: потрібен IP-TRX-CTRL, Icom у мережі LAN або Icom зі спектроскопом через USB (Налаштування › Трансивер)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Панорама з трансивера: потрібен IP-TRX-CTRL або трансивер Icom, Kenwood чи Yaesu, що передає спектр на ПК (Налаштування › Трансивер)
+Panadapter dalla radio: {0}	Панорама з трансивера: {0}
+la radio Kenwood in rete non è avviata	мережевий трансивер Kenwood не запущено
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	спектроскоп {0} передає дані лише на 115200 бод, у трансивері та в налаштуваннях; зараз {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} уже використовується для CAT або PTT: тут потрібен порт адаптера спектроскопа
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} не передає спектр через кабель USB: потрібен адаптер на роз'ємі ACC (Налаштування › Трансивер › Панорама, «Yaesu: порт адаптера»)
+{0} non manda lo spettro al PC	{0} не передає спектр на ПК
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Віддалено: лише керування і звук (широку смугу вимкнено в налаштуваннях)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Віддалено: лише керування і звук — широку смугу призупинено, зв'язок нестабільний
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	На сервері IP-TRX-CTRL немає панорами трансивера ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: рознесене приймання працює зі звуком звукової карти, а не з трансивером у мережі
 diversity con la radio	рознесене приймання з трансивером
 ricezione CW dall'SDR	приймання CW із SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Панорама: SDR зайнятий модулем УКХ
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Панорама: API SDRplay не встановлено (завантажується із сайту SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Панорама: увімкніть SDRplay в Налаштування › Трансивер, маніпулятор і звук
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · рознесене приймання: {0} (трансивер {1} дБ, SDR {2} дБ, затримка {3} мс)
@@ -131,7 +159,7 @@ ADESSO	ЗАРАЗ
 fra 1 minuto	за 1 хвилину
  su {0} MHz	 на {0} МГц
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Скед із {0} {1} ({2}z){3} — натисніть «Перейти» в модулі УКХ
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	бета: каналів {0}, спотів {1} · {2} рядків/с = CW до {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: каналів {1}, спотів {2} · {3} рядків/с = CW до {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: пристрій попросив перервати передавання
 SO2R: {0} pronto	SO2R: {0} готовий
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: пристрій не відповідає на ?NAME/?FW (деякі не відповідають): команди все одно надсилаються
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Тека програми недоступна для запису: завантажте пакет для вашої системи зі сторінки релізу.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Доступний YA-CONTEST {0} (у вас {1}).
 forse {0}	можливо, {0}
+da verificare	потребує перевірки
 in QSO · 	у QSO · 
 QSY a {0} kHz	QSY на {0} кГц
 inserimento di {0}	введення {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	Стиль CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto	Повертається до станції сам, якщо її локатор відомий
 TCI (SunSDR e compatibili)	TCI (SunSDR і сумісні)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL від Winrad/HDSDR, лише Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Спектр трансивера (спектроскоп Icom через USB або мережу, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Спектр трансивера (спектроскоп Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 кГц від Icom через кабель USB (лише CW, бета)
+Audio della radio (circa 3 kHz)	Звук трансивера (близько 3 кГц)
+diritto	прямий
+rovesciato	обернений
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	обернений на КХ, прямий від 50 МГц (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	прямий на КХ, обернений від 50 МГц
 Radio, keyer e audio	Трансивер, маніпулятор і звук
 Radio (CAT con Hamlib)	Трансивер (CAT через Hamlib)
 Collegamento	Під'єднання
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	цен�
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Центр змінюється, лише якщо частота виходить за межі прийманої смуги.
 Panadapter (spettro e cascata)	Панорама (спектр і водоспад)
 Sorgente I/Q	Джерело I/Q
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: RSP із вкладки «SDRplay під час приймання CW». TCI: SunSDR з ExpertSDR. ExtIO: DLL вашого приймача, як у HDSDR. IC-7610: вихід I/Q заднього роз'єму USB 3 (1,92 MS/s, близько ±960 кГц навколо частоти трансивера; з трансвертером трансивера видно справжні частоти). IC-7610 приймає до 60 МГц: вище 6 м (144 МГц і далі) потрібен трансвертер трансивера (вкладка «Трансвертер»), інакше панорама показує попередження замість шкали.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: RSP із вкладки «SDRplay під час приймання CW». TCI: SunSDR з ExpertSDR. ExtIO: DLL вашого приймача, як у HDSDR. IC-7610: вихід I/Q заднього роз'єму USB 3 (1,92 MS/s, близько ±960 кГц навколо частоти трансивера; з трансвертером трансивера видно справжні частоти). IC-7610 приймає до 60 МГц: вище 6 м (144 МГц і далі) потрібен трансвертер трансивера (вкладка «Трансвертер»), інакше панорама показує попередження замість шкали. Якщо вибране джерело не запуститься, панорама все одно відкриється: зі спектроскопом трансивера, якщо він є, інакше з його звуком.
+SDR sulla presa IF della radio	SDR на роз'ємі IF трансивера
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR слухає вихід IF і не перелаштовується (Elecraft K3 і подібні)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	Для SDRplay та ExtIO. SDR налаштовується на IF лише один раз; справжні частоти обчислюються за частотою трансивера. Клацання по спектру перелаштовує трансивер, а не SDR, і споти скімера мають справжню частоту. Станції видно навколо частоти трансивера.
+IF della radio (kHz)	IF трансивера (кГц)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Для інших трансиверів значення вказано в посібнику або на блок-схемі (вихід IF OUT).
+Verso dello spettro sulla IF	Напрямок спектра на IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Якщо станцію, вищу за частоту трансивера, видно нижче, виберіть протилежний напрямок.
+Correzione IF in CW (Hz)	Поправка IF у CW (Гц)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Трансивер трохи зсуває IF залежно від виду випромінювання і фільтра. Налаштуйтеся на відому станцію: якщо на спектрі вона зміщена відносно лінії трансивера, натисніть «Калібрувати тут» на панорамі або впишіть різницю сюди.
+Correzione IF in SSB (Hz)	Поправка IF у SSB (Гц)
+Correzione IF in RTTY e digitali (Hz)	Поправка IF у RTTY і цифрових видах (Гц)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 кГц: поправка (Гц)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Джерело «IF 12 кГц»: IC-7300, IC-7300MK2, IC-705 та IC-9700 на кабелі USB. Трансивер приймає в AM (смуга 10 кГц) і повертається в CW для кожного повідомлення; CW слухають у навушниках ПК. Після закриття трансивер повертається до попереднього стану. На IC-9700 вихід перемикається вручну в меню.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 кГц: спектр інвертовано
+scambia sopra e sotto	поміняти місцями верх і низ
 Panadapter nel modulo VHF	Панорама в модулі УКХ
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	поступатися SDR модулю YA-CONTEST-VHF, коли він відкриває свою панораму
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay або IC-7610 може відкрити лише одна програма. Позначено: коли модуль УКХ відкриває панораму, тут вона закривається (як і приймання CW із SDR); якщо відкрити її тут знову, вона повернеться з модуля. Вимкнено: модуль отримує відмову.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: бібліотека D3XX
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Порожньо = шукати FTD3XX.dll (Windows), libftd3xx.so (Linux) або libftd3xx.dylib (macOS) у стандартних шляхах; інакше — файл або тека.
 Libreria D3XX trovata. 	Бібліотеку D3XX знайдено. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	Бібліотеку D3XX від FTDI НЕ знайдено: встановіть драйвер D3XX із сайту FTDI (він не входить до YA-CONTEST). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: бібліотеки FTDI
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}Для джерела «Спектр трансивера» на FT-710. Порожньо = стандартні шляхи і папка програми; інакше папка, де вони лежать. У трансивері: OPERATION SETTING › GENERAL › SCU-LAN10 на ON, потім вимкніть його, увімкніть і знову під'єднайте кабель USB.
+Librerie FTDI trovate. 	Бібліотеки FTDI знайдено. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	Бібліотеки FTDI НЕ знайдено: завантажте D2XX і LibFT4222 із сайту FTDI (вони не входять до YA-CONTEST). 
+Yaesu: porta dell'adattatore	Yaesu: порт адаптера
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 і FTDX101 не передають спектр через кабель USB: потрібен адаптер на задньому роз'ємі ACC (проєкт Yaesu_ACC_Spectrum від MM5AGM). Це не той порт, що для CAT.
 TCI: ricevitore	TCI: приймач
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = перший. Адресу вказано в «Адреса TCI»; в ExpertSDR треба ввімкнути TCI.
 TCI: larghezza dell'I/Q	TCI: ширина I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY-скімер
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	декодує станції RTTY у всій прийманій смузі (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 бод і 170 Гц, у змаганнях, де є RTTY. Споти SKM мають частоту mark; після клацання трансивер стає на потрібне місце як у FSK, так і в AFSK на LSB.
 Skimmer CW dallo scopio (beta)	CW-скімер зі спектроскопа (бета)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	експериментально: читає CW зі спектроскопа трансивера (IC-7300 та інші Icom), без SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	Потрібне джерело «Спектр трансивера». Спектроскоп передає мало рядків за секунду: потрібно близько двох рядків на крапку, тому читається лише повільний CW (20 рядків/с = 12 слів за хвилину). Краще вузьке вікно і спектроскоп у режимі «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	читає CW зі спектроскопа трансивера (Icom, Kenwood, Yaesu), без SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Працює сам, коли спектр трансивера відкрито і він ширший за 3 кГц. З мережею DeepCW найбільша швидкість у словах за хвилину приблизно дорівнює кількості рядків спектроскопа за секунду (30 рядків/с = 30 WPM); без мережі — приблизно половина. Краще спектроскоп у режимі «Fast».
 Canali dello skimmer CW	Канали CW-скімера
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Кількість одночасно декодованих несучих, починаючи з найсильніших (більше каналів = більше навантаження на ПК).
 SNR minimo dello skimmer (dB)	Мінімальне SNR скімера (дБ)
@@ -1368,7 +1424,12 @@ Modifica pausa	Змінити перерву
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Початок і кінець в UTC через дефіс: «дд/мм гг:хх - дд/мм гг:хх» (можна й просто «гг:хх - гг:хх»). Порожній кінець = перерва триває. Після крапки з комою — необов'язкова нотатка.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Неприпустима перерва: введіть «дд/мм гг:хх - дд/мм гг:хх»
 Elenco	Список
+Tara qui	Калібрувати тут
+Riapri	Відкрити знову
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	Змагання УКХ: стовпець із повідомленнями ON4KST, де згадано частоту, і спотами діапазону
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF трансивера: точно налаштуйтеся на сильну станцію (у SSB і RTTY — на несучу, за нульовим биттям) і натисніть. Програма виміряє, наскільки її видно зі зміщенням, і збереже поправку для цього виду випромінювання
+Riapri con {0}	Відкрити знову: {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — панораму зупинено
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) і кластер ({1}) · {2} · клацання = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Клацання: QSY на {0} кГц і {1} у поле
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	На цьому діапазоні немає ні повідомлень ON4KST із частотою, ні спотів (чат надходить із модуля YA-CONTEST-VHF).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Базовий рівень, що стежить за шумом (за замовчуванням вимкнено: фіксована шкала)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Декодує CW у всій прийманій смузі й розміщує позивні на band map (SKM, блакитний ромб; маяки бурштиновим)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Декодує станції RTTY у всій прийманій смузі (45 бод, 170 Гц) і розміщує позивні на band map на частоті mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Експериментально: читає CW за рядками спектроскопа трансивера. Коли рядків за секунду мало, читається лише повільний CW
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Експериментально: читає CW за рядками спектроскопа трансивера. З DeepCW читається CW приблизно до одного слова за хвилину на кожен рядок за секунду; з класичним декодером — приблизно половина
 clic = QSY · destro = split TX	клацання = QSY · права = split TX
 Apri le impostazioni…	Відкрити налаштування…
 base {0} dB · {1} dB	база {0} дБ · {1} дБ
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (підтримання зв'язку)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: користувача вимкнув адміністратор (##UE0)
 LAN stato {0}: {1}	LAN, стан {0}: {1}
 Il comando deve essere "##…;"	Команда має бути вигляду "##…;"
+scopio di {0}: la radio in rete non è collegata	спектроскоп {0}: мережевий трансивер не під'єднано
+scopio di {0}: nessuna riga ({1}	спектроскоп {0}: немає рядків ({1}
+sulla radio dev'essere visibile lo spettro	на трансивері має бути видно спектр
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	на трансивері спектр має бути увімкнений, а EXPAND вимкнений
+sulla radio lo spettro dev'essere acceso	на трансивері спектр має бути увімкнений
+; servono 115200 baud)	; потрібна швидкість 115200 бод)
 scegli DTR o RTS per il CW	виберіть DTR або RTS для CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	цей трансивер або ця версія Hamlib не передає CW через CAT
 scegli DTR o RTS per l'FSK	виберіть DTR або RTS для FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP керує трансивером 1 
 porta del dispositivo SO2R non aperta	порт пристрою SO2R не відкрито
 comando OTRSP vuoto o più lungo di 15 caratteri	команда OTRSP порожня або довша за 15 символів
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: фокус передавання не змінюється під час передавання
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	бібліотеки FTDI (D2XX і LibFT4222) не знайдено: завантажуються із сайту FTDI, до YA-CONTEST не входять
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	трансивер не показує порт спектра (FT4222, помилка {0}), або його використовує інша програма
+FT4222: avvio non riuscito (errore {0})	FT4222: не вдалося запустити (помилка {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: не вдалося прочитати (помилка {0})
+scopio di {0}: {1}	спектроскоп {0}: {1}
+nessuna riga	немає рядків
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (у трансивері: OPERATION SETTING › GENERAL › SCU-LAN10 на ON, потім вимкніть і увімкніть трансивер, від'єднайте і знову під'єднайте кабель USB)
+ (serve l'adattatore sulla presa ACC della radio)	 (потрібен адаптер на роз'ємі ACC трансивера)
+collegato, ma non arriva lo spettro	під'єднано, але спектр не надходить
 non disponibile nella versione per Windows 7	недоступно у версії для Windows 7
 ripetuto	повторено
 handle non valido	недійсний дескриптор

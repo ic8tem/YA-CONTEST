@@ -54,10 +54,33 @@ stretto	تنگ
 Filtro {0} Hz	فلٹر {0} Hz
 radio remota (IP-TRX-CTRL)	ریموٹ ریڈیو (IP-TRX-CTRL)
 scopio della radio	ریڈیو کا اسکوپ
+audio della radio	ریڈیو کی آڈیو
+IF 12 kHz della radio	ریڈیو کی IF 12 kHz
+nessuna sorgente	کوئی ماخذ نہیں
+ sulla IF {0} kHz	 IF {0} kHz پر
+Nessuna sorgente per lo spettro	اسپیکٹرم کے لیے کوئی ماخذ نہیں
+In attesa dell'audio della radio…	ریڈیو کی آڈیو کا انتظار…
 IC-7610 spento	IC-7610 بند
 in attesa dei dati I/Q…	I/Q ڈیٹا کا انتظار…
 {0} spento	{0} بند
 In attesa dei dati dell'SDR…	SDR کے ڈیٹا کا انتظار…
+Panadapter: l'SDR è in uso dal modulo VHF	پین اڈاپٹر: SDR، VHF ماڈیول کے زیر استعمال ہے
+Aspetto che la radio si colleghi…	ریڈیو کے منسلک ہونے کا انتظار…
+Panadapter: uso {0}	پین اڈاپٹر: {0} زیر استعمال
+la radio non è collegata	ریڈیو منسلک نہیں
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: دوبارہ دستیاب۔ پین اڈاپٹر رکا ہوا ہے، «دوبارہ کھولیں» دبائیں۔
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF کی کیلیبریشن: ریڈیو کی فریکوئنسی کے قریب کوئی مضبوط سگنل نہیں
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0} میں IF کی کیلیبریشن ہو گئی: تصحیح {1} Hz ({2} Hz ہٹی ہوئی تھی)
+Panadapter dall'audio della radio: {0}	ریڈیو کی آڈیو سے پین اڈاپٹر: {0}
+Panadapter dalla IF 12 kHz: {0}	IF 12 kHz سے پین اڈاپٹر: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB کیبل پر Icom IC-7300، IC-7300MK2، IC-705 یا IC-9700 درکار ہے
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	سیٹنگز › ریڈیو میں «مشترکہ پورٹ (اندرونی پل)» آن کریں
+funziona solo in CW	صرف CW میں کام کرتا ہے
+non durante la trasmissione	ترسیل کے دوران نہیں
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: ہاتھ سے MENU › SET › Connectors › USB AF/IF Output › Output Select = IF کریں (اور بعد میں دوبارہ AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC کے ہیڈ فون دستیاب نہیں — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	ریڈیو CW پر واپس نہیں آیا، ترسیل روک دی گئی: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz صرف CW میں کارآمد ہے
 IOTA ({0} gruppi)	IOTA ({0} گروپ)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA فہرست موجود نہیں (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA فہرست موجود نہیں: iota-world.org (Downloads) سے groups.json اور dxcc_matches_one_iota.json ڈاؤن لوڈ کر کے {0} میں رکھیں — سیٹنگز › ڈیٹا بیس
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nسرور پر: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	ریڈیو سے پین اڈاپٹر: سیٹنگز › ریڈیو میں «مشترکہ پورٹ (اندرونی پل)» آن کریں
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} کا اسکوپ: ریڈیو (CI-V USB Baud Rate) اور سیٹنگز دونوں میں 115200 baud درکار ہے؛ ابھی {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	ریڈیو سے پین اڈاپٹر: IP-TRX-CTRL، LAN نیٹ ورک پر Icom یا USB اسکوپ والا Icom درکار ہے (سیٹنگز › ریڈیو)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	ریڈیو سے پین اڈاپٹر: IP-TRX-CTRL یا ایسا Icom، Kenwood یا Yaesu ریڈیو درکار ہے جو اسپیکٹرم PC کو بھیجے (سیٹنگز › ریڈیو)
+Panadapter dalla radio: {0}	ریڈیو سے پین اڈاپٹر: {0}
+la radio Kenwood in rete non è avviata	نیٹ ورک پر Kenwood ریڈیو شروع نہیں ہوا
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} کا اسکوپ صرف 115200 baud پر نکلتا ہے، ریڈیو اور سیٹنگز دونوں میں؛ ابھی {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} پہلے ہی CAT یا PTT کے لیے استعمال ہو رہی ہے: یہاں اسکوپ کے اڈاپٹر کی پورٹ درکار ہے
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} اسپیکٹرم USB کیبل پر نہیں بھیجتا: ACC ساکٹ پر اڈاپٹر درکار ہے (سیٹنگز › ریڈیو › پین اڈاپٹر، «Yaesu: اڈاپٹر کی پورٹ»)
+{0} non manda lo spettro al PC	{0} اسپیکٹرم PC کو نہیں بھیجتا
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	ریموٹ: صرف کمانڈز اور آڈیو (وائڈ بینڈ سیٹنگز میں بند ہے)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	ریموٹ: صرف کمانڈز اور آڈیو — وائڈ بینڈ معطل، کنکشن غیر مستحکم
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL سرور کے پاس ریڈیو کا پین اڈاپٹر نہیں ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ساؤنڈ کارڈ کی آڈیو کے ساتھ چلتی ہے، نیٹ ورک ریڈیو کے ساتھ نہیں
 diversity con la radio	ریڈیو کے ساتھ diversity
 ricezione CW dall'SDR	SDR سے CW وصولی
-Panadapter: l'SDR è in uso dal modulo VHF	پین اڈاپٹر: SDR، VHF ماڈیول کے زیر استعمال ہے
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	پین اڈاپٹر: SDRplay API انسٹال نہیں (SDRplay کی سائٹ سے ڈاؤن لوڈ ہوتی ہے)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	پین اڈاپٹر: سیٹنگز › ریڈیو، keyer اور آڈیو میں SDRplay آن کریں
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (ریڈیو {1} dB، SDR {2} dB، تاخیر {3} ms)
@@ -131,7 +159,7 @@ ADESSO	ابھی
 fra 1 minuto	1 منٹ میں
  su {0} MHz	 {0} MHz پر
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ {0} کے ساتھ Sked {1} ({2}z){3} — VHF ماڈیول میں «جائیں» پر کلک کریں
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: {0} چینل، {1} spot · {2} لائنیں/سیکنڈ = {3} WPM تک CW
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} چینل، {2} spot · {3} لائنیں/سیکنڈ = {4} WPM تک CW
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: آلے نے ترسیل روکنے کا کہا
 SO2R: {0} pronto	SO2R: {0} تیار
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: آلہ ?NAME/?FW کا جواب نہیں دیتا (بعض نہیں دیتے): کمانڈز پھر بھی بھیجی جاتی ہیں
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	پروگرام کے فولڈر میں لکھا نہیں جا سکتا: ریلیز کے صفحے سے اپنے سسٹم کا پیکیج ڈاؤن لوڈ کریں۔
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} دستیاب ہے (آپ کے پاس {1} ہے)۔
 forse {0}	شاید {0}
+da verificare	جانچنا باقی
 in QSO · 	QSO میں · 
 QSY a {0} kHz	{0} kHz پر QSY
 inserimento di {0}	{0} کا اندراج
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest انداز
 Gira da solo verso la stazione quando il suo locatore è noto	اسٹیشن کا لوکیٹر معلوم ہو تو خود اس کی طرف گھومتا ہے
 TCI (SunSDR e compatibili)	TCI (SunSDR اور ہم آہنگ)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR کی DLL، صرف Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	ریڈیو کا اسپیکٹرم (Icom اسکوپ USB یا نیٹ ورک پر، IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	ریڈیو کا اسپیکٹرم (Icom، Kenwood، Yaesu اسکوپ، IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB کیبل پر Icom کی IF 12 kHz (صرف CW، beta)
+Audio della radio (circa 3 kHz)	ریڈیو کی آڈیو (تقریباً 3 kHz)
+diritto	سیدھا
+rovesciato	الٹا
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF میں الٹا، 50 MHz سے اوپر سیدھا (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	HF میں سیدھا، 50 MHz سے اوپر الٹا
 Radio, keyer e audio	ریڈیو، keyer اور آڈیو
 Radio (CAT con Hamlib)	ریڈیو (Hamlib کے ساتھ CAT)
 Collegamento	کنکشن
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR ک�
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	دوبارہ مرکز تبھی ہوتا ہے جب فریکوئنسی موصول ہونے والے بینڈ سے باہر نکل جائے۔
 Panadapter (spettro e cascata)	پین اڈاپٹر (اسپیکٹرم اور واٹرفال)
 Sorgente I/Q	I/Q کا ماخذ
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: «CW وصولی میں SDRplay» ٹیب والا RSP۔ TCI: ExpertSDR کے ساتھ SunSDR۔ ExtIO: آپ کے ریسیور کی DLL، جیسے HDSDR میں۔ IC-7610: پچھلے USB 3 ساکٹ کا I/Q آؤٹ پٹ (1.92 MS/s، ریڈیو کی فریکوئنسی کے گرد تقریباً ±960 kHz؛ ریڈیو کے ٹرانسورٹر کے ساتھ اصل فریکوئنسیاں نظر آتی ہیں)۔ IC-7610 صرف 60 MHz تک وصول کرتا ہے: 6 m سے اوپر (144 MHz اور زیادہ) ریڈیو کا ٹرانسورٹر درکار ہے («ٹرانسورٹر» ٹیب)، ورنہ پین اڈاپٹر پیمانے کی جگہ انتباہ دکھاتا ہے۔
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: «CW وصولی میں SDRplay» ٹیب والا RSP۔ TCI: ExpertSDR کے ساتھ SunSDR۔ ExtIO: آپ کے ریسیور کی DLL، جیسے HDSDR میں۔ IC-7610: پچھلے USB 3 ساکٹ کا I/Q آؤٹ پٹ (1.92 MS/s، ریڈیو کی فریکوئنسی کے گرد تقریباً ±960 kHz؛ ریڈیو کے ٹرانسورٹر کے ساتھ اصل فریکوئنسیاں نظر آتی ہیں)۔ IC-7610 صرف 60 MHz تک وصول کرتا ہے: 6 m سے اوپر (144 MHz اور زیادہ) ریڈیو کا ٹرانسورٹر درکار ہے («ٹرانسورٹر» ٹیب)، ورنہ پین اڈاپٹر پیمانے کی جگہ انتباہ دکھاتا ہے۔ اگر منتخب ماخذ شروع نہ ہو تو پین اڈاپٹر پھر بھی کھل جاتا ہے: ریڈیو کا اسکوپ ہو تو اس کے ساتھ، ورنہ ریڈیو کی آڈیو کے ساتھ۔
+SDR sulla presa IF della radio	ریڈیو کے IF ساکٹ پر SDR
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR، IF آؤٹ پٹ سنتا ہے اور وہیں قائم رہتا ہے (Elecraft K3 اور ملتے جلتے)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	SDRplay اور ExtIO کے لیے۔ SDR صرف ایک بار IF پر ٹیون ہوتا ہے؛ اصل فریکوئنسیاں ریڈیو کی فریکوئنسی سے نکالی جاتی ہیں۔ اسپیکٹرم پر کلک ریڈیو کو منتقل کرتا ہے، SDR کو کبھی نہیں، اور skimmer کے spot اصل فریکوئنسی رکھتے ہیں۔ اسٹیشن ریڈیو کی فریکوئنسی کے آس پاس نظر آتے ہیں۔
+IF della radio (kHz)	ریڈیو کی IF (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215۔ دوسرے ریڈیو کے لیے قدر مینوئل یا بلاک ڈایاگرام میں ہے (IF OUT آؤٹ پٹ)۔
+Verso dello spettro sulla IF	IF پر اسپیکٹرم کی سمت
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	اگر ریڈیو سے اوپر کا اسٹیشن نیچے نظر آئے تو مخالف سمت منتخب کریں۔
+Correzione IF in CW (Hz)	CW میں IF کی تصحیح (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	ریڈیو موڈ اور فلٹر کے ساتھ IF کو تھوڑا ہٹا دیتا ہے۔ کوئی معلوم اسٹیشن ٹیون کریں: اگر اسپیکٹرم پر وہ ریڈیو کی لکیر سے ہٹا ہوا ہو تو پین اڈاپٹر میں «یہاں کیلیبریٹ کریں» دبائیں، یا فرق یہاں لکھیں۔
+Correzione IF in SSB (Hz)	SSB میں IF کی تصحیح (Hz)
+Correzione IF in RTTY e digitali (Hz)	RTTY اور ڈیجیٹل میں IF کی تصحیح (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: تصحیح (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	ماخذ «IF 12 kHz»: USB کیبل پر IC-7300، IC-7300MK2، IC-705 اور IC-9700۔ ریڈیو AM میں وصول کرتا ہے (10 kHz بینڈ وڈتھ) اور ہر پیغام کے لیے CW پر واپس آتا ہے؛ CW، PC کے ہیڈ فون میں سنی جاتی ہے۔ بند کرنے پر ریڈیو پہلے جیسا ہو جاتا ہے۔ IC-9700 پر آؤٹ پٹ مینو میں ہاتھ سے بدلا جاتا ہے۔
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: الٹا اسپیکٹرم
+scambia sopra e sotto	اوپر اور نیچے کو آپس میں بدلتا ہے
 Panadapter nel modulo VHF	VHF ماڈیول میں پین اڈاپٹر
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	جب YA-CONTEST-VHF ماڈیول اپنا پین اڈاپٹر کھولے تو SDR اسے دے دیں
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	ایک وقت میں صرف ایک پروگرام SDRplay یا IC-7610 کھول سکتا ہے۔ نشان لگا ہو: VHF ماڈیول پین اڈاپٹر کھولے تو یہاں بند ہو جاتا ہے (SDR سے CW وصولی بھی)؛ یہاں دوبارہ کھولنے سے ماڈیول سے واپس آ جاتا ہے۔ بند: ماڈیول کو انکار ملتا ہے۔
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX لائبریری
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}خالی = FTD3XX.dll (Windows)، libftd3xx.so (Linux) یا libftd3xx.dylib (macOS) کو معیاری راستوں میں تلاش کرتا ہے؛ ورنہ فائل یا فولڈر دیں۔
 Libreria D3XX trovata. 	D3XX لائبریری مل گئی۔ 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI کی D3XX لائبریری نہیں ملی: FTDI کی سائٹ سے D3XX ڈرائیور انسٹال کریں (یہ YA-CONTEST میں شامل نہیں)۔ 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI لائبریریاں
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}FT-710 کے «ریڈیو کا اسپیکٹرم» کے لیے۔ خالی = معیاری راستے اور پروگرام کا فولڈر؛ ورنہ وہ فولڈر جس میں یہ موجود ہیں۔ ریڈیو میں: OPERATION SETTING › GENERAL › SCU-LAN10 کو ON کریں، پھر اسے بند کر کے آن کریں اور USB کیبل دوبارہ لگائیں۔
+Librerie FTDI trovate. 	FTDI لائبریریاں مل گئیں۔ 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI لائبریریاں نہیں ملیں: D2XX اور LibFT4222 کو FTDI کی سائٹ سے ڈاؤن لوڈ کریں (یہ YA-CONTEST میں شامل نہیں)۔ 
+Yaesu: porta dell'adattatore	Yaesu: اڈاپٹر کی پورٹ
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 اور FTDX101 اسپیکٹرم USB کیبل پر نہیں بھیجتے: پچھلے ACC ساکٹ پر اڈاپٹر درکار ہے (MM5AGM کا Yaesu_ACC_Spectrum پروجیکٹ)۔ یہ CAT والی پورٹ سے الگ پورٹ ہے۔
 TCI: ricevitore	TCI: ریسیور
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = پہلا۔ پتہ وہی ہے جو «TCI کا پتہ» میں ہے؛ ExpertSDR میں TCI فعال کرنا ضروری ہے۔
 TCI: larghezza dell'I/Q	TCI: I/Q کی چوڑائی
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	پورے موصول ہونے والے بینڈ کے RTTY اسٹیشن ڈیکوڈ کرتا ہے (SDRplay، IC-7610، TCI، ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd اور 170 Hz، ان مقابلوں میں جن میں RTTY ہو۔ SKM spot پر mark کی فریکوئنسی ہوتی ہے؛ ایک کلک سے ریڈیو FSK اور LSB پر AFSK دونوں میں درست جگہ جاتا ہے۔
 Skimmer CW dallo scopio (beta)	اسکوپ سے CW skimmer (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	تجرباتی: SDR کے بغیر ریڈیو کے اسکوپ (IC-7300 اور دیگر Icom) سے CW پڑھتا ہے
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	«ریڈیو کا اسپیکٹرم» والا ماخذ درکار ہے۔ اسکوپ فی سیکنڈ کم لائنیں بھیجتا ہے: ہر ڈاٹ کے لیے تقریباً دو لائنیں چاہئیں، اس لیے صرف سست CW پڑھی جاتی ہے (20 لائنیں/سیکنڈ = 12 الفاظ فی منٹ)۔ تنگ ونڈو اور اسکوپ «Fast» پر بہتر ہے۔
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	ریڈیو کے اسکوپ (Icom، Kenwood، Yaesu) سے CW پڑھتا ہے، SDR کے بغیر
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	جب ریڈیو کا اسپیکٹرم کھلا اور 3 kHz سے چوڑا ہو تو خود کام کرتا ہے۔ DeepCW نیٹ ورک کے ساتھ الفاظ فی منٹ میں زیادہ سے زیادہ رفتار تقریباً اسکوپ کی فی سیکنڈ لائنوں کے برابر ہے (30 لائنیں/سیکنڈ = 30 WPM)؛ اس نیٹ ورک کے بغیر تقریباً آدھی۔ اسکوپ کو «Fast» پر رکھنا بہتر ہے۔
 Canali dello skimmer CW	CW skimmer کے چینل
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	ایک ساتھ ڈیکوڈ ہونے والے کیریئر، طاقتور ترین پہلے (زیادہ چینل = PC پر زیادہ بوجھ)۔
 SNR minimo dello skimmer (dB)	skimmer کا کم از کم SNR (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	وقفے میں ترمیم
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	آغاز اور اختتام UTC میں، ڈیش سے الگ: «dd/mm hh:mm - dd/mm hh:mm» (یا صرف «hh:mm - hh:mm»)۔ خالی اختتام = وقفہ جاری۔ سیمی کولن (;) کے بعد اختیاری نوٹ۔
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	وقفہ درست نہیں: «dd/mm hh:mm - dd/mm hh:mm» لکھیں
 Elenco	فہرست
+Tara qui	یہاں کیلیبریٹ کریں
+Riapri	دوبارہ کھولیں
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF مقابلے: فریکوئنسی والے ON4KST پیغامات اور بینڈ کے spot کا کالم
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	ریڈیو کی IF: کوئی مضبوط اسٹیشن ٹھیک ٹھیک ٹیون کریں (SSB اور RTTY میں کوئی کیریئر، زیرو بیٹ پر) اور دبائیں۔ پروگرام ناپتا ہے کہ وہ کتنا ہٹا ہوا نظر آتا ہے اور اس موڈ کے لیے تصحیح محفوظ کر لیتا ہے
+Riapri con {0}	{0} کے ساتھ دوبارہ کھولیں
+YA-CONTEST — panadapter fermo	YA-CONTEST — پین اڈاپٹر رکا ہوا
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) اور کلسٹر ({1}) · {2} · کلک = QSY
 Clic: QSY a {0} kHz e {1} nel campo	کلک: {0} kHz پر QSY اور {1} خانے میں
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	اس بینڈ پر فریکوئنسی والا کوئی ON4KST پیغام یا spot نہیں (چیٹ YA-CONTEST-VHF ماڈیول سے آتی ہے)۔
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	شور کے ساتھ چلنے والی بنیادی سطح (پہلے سے بند: مقررہ پیمانہ)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	پورے موصول ہونے والے بینڈ کی CW ڈیکوڈ کر کے کال سائن band map میں ڈالتا ہے (SKM، ہلکا نیلا ہیرا؛ بیکن عنبری)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	پورے موصول ہونے والے بینڈ کے RTTY اسٹیشن ڈیکوڈ کرتا ہے (45 Bd، 170 Hz) اور کال سائن mark کی فریکوئنسی پر band map میں ڈالتا ہے
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	تجرباتی: ریڈیو کے اسکوپ کی لائنوں سے CW پڑھتا ہے۔ فی سیکنڈ کم لائنوں پر صرف سست CW پڑھی جاتی ہے
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	تجرباتی: ریڈیو کے اسکوپ کی لائنوں سے CW پڑھتا ہے۔ DeepCW کے ساتھ فی سیکنڈ ہر لائن پر تقریباً ایک لفظ فی منٹ تک CW پڑھی جاتی ہے؛ کلاسک ڈیکوڈر کے ساتھ تقریباً آدھی
 clic = QSY · destro = split TX	کلک = QSY · دایاں = split TX
 Apri le impostazioni…	سیٹنگز کھولیں…
 base {0} dB · {1} dB	بنیاد {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (کنکشن برقرار رکھنا)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: ایڈمنسٹریٹر نے صارف کو غیر فعال کر دیا (##UE0)
 LAN stato {0}: {1}	LAN حالت {0}: {1}
 Il comando deve essere "##…;"	کمانڈ "##…;" ہونی چاہیے
+scopio di {0}: la radio in rete non è collegata	{0} کا اسکوپ: نیٹ ورک والا ریڈیو منسلک نہیں
+scopio di {0}: nessuna riga ({1}	{0} کا اسکوپ: کوئی لائن نہیں ({1}
+sulla radio dev'essere visibile lo spettro	ریڈیو پر اسپیکٹرم نظر آنا چاہیے
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	ریڈیو پر اسپیکٹرم آن اور EXPAND بند ہونا چاہیے
+sulla radio lo spettro dev'essere acceso	ریڈیو پر اسپیکٹرم آن ہونا چاہیے
+; servono 115200 baud)	؛ 115200 baud درکار ہے)
 scegli DTR o RTS per il CW	CW کے لیے DTR یا RTS منتخب کریں
 questa radio o questa versione di Hamlib non inviano CW via CAT	یہ ریڈیو یا Hamlib کا یہ ورژن CAT کے ذریعے CW نہیں بھیجتا
 scegli DTR o RTS per l'FSK	FSK کے لیے DTR یا RTS منتخب کریں
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP ریڈیو 1 یا ریڈیو 2 چل�
 porta del dispositivo SO2R non aperta	SO2R آلے کی پورٹ نہیں کھلی
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP کمانڈ خالی ہے یا 15 حروف سے لمبی
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: ترسیل کے دوران ترسیل کا فوکس نہیں بدلتا
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI لائبریریاں (D2XX اور LibFT4222) نہیں ملیں: یہ FTDI کی سائٹ سے ڈاؤن لوڈ ہوتی ہیں، YA-CONTEST میں شامل نہیں
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	ریڈیو اسپیکٹرم کا کنکشن نہیں دکھا رہا (FT4222، خرابی {0})، یا اسے کوئی دوسرا پروگرام استعمال کر رہا ہے
+FT4222: avvio non riuscito (errore {0})	FT4222: شروع نہیں ہو سکا (خرابی {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: پڑھا نہیں جا سکا (خرابی {0})
+scopio di {0}: {1}	{0} کا اسکوپ: {1}
+nessuna riga	کوئی لائن نہیں
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (ریڈیو میں: OPERATION SETTING › GENERAL › SCU-LAN10 کو ON کریں، پھر ریڈیو بند کر کے آن کریں اور USB کیبل نکال کر دوبارہ لگائیں)
+ (serve l'adattatore sulla presa ACC della radio)	 (ریڈیو کے ACC ساکٹ پر اڈاپٹر درکار ہے)
+collegato, ma non arriva lo spettro	منسلک ہے، مگر اسپیکٹرم نہیں آ رہا
 non disponibile nella versione per Windows 7	Windows 7 والے ورژن میں دستیاب نہیں
 ripetuto	دہرایا گیا
 handle non valido	handle درست نہیں

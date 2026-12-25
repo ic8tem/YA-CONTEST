@@ -54,10 +54,33 @@ stretto	siauras
 Filtro {0} Hz	Filtras {0} Hz
 radio remota (IP-TRX-CTRL)	nuotolinis transiveris (IP-TRX-CTRL)
 scopio della radio	transiverio spektroskopas
+audio della radio	transiverio garsas
+IF 12 kHz della radio	transiverio IF 12 kHz
+nessuna sorgente	nėra šaltinio
+ sulla IF {0} kHz	 per IF {0} kHz
+Nessuna sorgente per lo spettro	Nėra spektro šaltinio
+In attesa dell'audio della radio…	Laukiama transiverio garso…
 IC-7610 spento	IC-7610 išjungtas
 in attesa dei dati I/Q…	laukiama I/Q duomenų…
 {0} spento	{0} išjungtas
 In attesa dei dati dell'SDR…	Laukiama SDR duomenų…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapteris: SDR naudoja VHF modulis
+Aspetto che la radio si colleghi…	Laukiama, kol prisijungs transiveris…
+Panadapter: uso {0}	Panadapteris: naudojama – {0}
+la radio non è collegata	transiveris neprijungtas
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: vėl pasiekiama. Panadapteris sustojo, paspauskite «Vėl atidaryti».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF kalibravimas: šalia transiverio dažnio nėra stipraus signalo
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF sukalibruotas, {0}: pataisa {1} Hz (buvo pasislinkęs {2} Hz)
+Panadapter dall'audio della radio: {0}	Panadapteris iš transiverio garso: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapteris iš IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	reikia Icom IC-7300, IC-7300MK2, IC-705 arba IC-9700, prijungto USB kabeliu
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	įjunkite «Bendras prievadas (vidinis tiltas)» skiltyje Nustatymai › Transiveris
+funziona solo in CW	veikia tik CW režimu
+non durante la trasmissione	ne siuntimo metu
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: rankiniu būdu nustatykite MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (o paskui vėl AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: kompiuterio ausinės nepasiekiamos — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Transiveris negrįžo į CW, siuntimas sustabdytas: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz galioja tik CW režimu
 IOTA ({0} gruppi)	IOTA (grupės: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nėra IOTA sąrašo (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nėra IOTA sąrašo: atsisiųskite groups.json ir dxcc_matches_one_iota.json iš iota-world.org (Downloads) ir įdėkite į {0} — Nustatymai › Duomenų bazės
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nServeryje: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapteris iš transiverio: įjunkite «Bendras prievadas (vidinis tiltas)» skiltyje Nustatymai › Transiveris
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} spektroskopas: reikia 115200 baud ir transiveryje (CI-V USB Baud Rate), ir nustatymuose; dabar {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapteris iš transiverio: reikia IP-TRX-CTRL, Icom LAN tinkle arba Icom su spektroskopu per USB (Nustatymai › Transiveris)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapteris iš transiverio: reikia IP-TRX-CTRL arba Icom, Kenwood ar Yaesu transiverio, siunčiančio spektrą į kompiuterį (Nustatymai › Transiveris)
+Panadapter dalla radio: {0}	Panadapteris iš transiverio: {0}
+la radio Kenwood in rete non è avviata	Kenwood transiveris tinkle nepaleistas
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} spektroskopas veikia tik 115200 baud greičiu ir transiveryje, ir nustatymuose; dabar {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} jau naudojamas CAT arba PTT: čia reikia spektroskopo adapterio prievado
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} nesiunčia spektro USB kabeliu: reikia adapterio ACC lizde (Nustatymai › Transiveris › Panadapteris, «Yaesu: adapterio prievadas»)
+{0} non manda lo spettro al PC	{0} nesiunčia spektro į kompiuterį
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Nuotolinis: tik komandos ir garsas (plačiajuostis srautas nustatymuose išjungtas)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Nuotolinis: tik komandos ir garsas — plačiajuostis srautas sustabdytas, ryšys nestabilus
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	Serveris IP-TRX-CTRL neturi transiverio panadapterio ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity veikia su garso plokštės garsu, ne su transiveriu tinkle
 diversity con la radio	diversity su transiveriu
 ricezione CW dall'SDR	CW priėmimas iš SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapteris: SDR naudoja VHF modulis
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapteris: SDRplay API neįdiegta (atsisiunčiama iš SDRplay svetainės)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapteris: įjunkite SDRplay skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transiveris {1} dB, SDR {2} dB, delsa {3} ms)
@@ -131,7 +159,7 @@ ADESSO	DABAR
 fra 1 minuto	po 1 minutės
  su {0} MHz	 {0} MHz dažniu
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked su {0} {1} ({2}z){3} — spustelėkite «Eiti» VHF modulyje
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: kanalai {0}, spotai {1} · {2} eil./s = CW iki {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: kanalai {1}, spotai {2} · {3} eil./s = CW iki {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: įrenginys paprašė nutraukti siuntimą
 SO2R: {0} pronto	SO2R: {0} pasiruošęs
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: įrenginys neatsako į ?NAME/?FW (kai kurie neatsako): komandos vis tiek siunčiamos
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Į programos aplanką rašyti negalima: atsisiųskite savo sistemos paketą iš leidimo puslapio.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Yra naujas YA-CONTEST {0} (jūs turite {1}).
 forse {0}	galbūt {0}
+da verificare	reikia patikrinti
 in QSO · 	vyksta QSO · 
 QSY a {0} kHz	QSY į {0} kHz
 inserimento di {0}	{0} įrašymas
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest stilius
 Gira da solo verso la stazione quando il suo locatore è noto	Pats sukasi į stotį, kai žinomas jos lokatorius
 TCI (SunSDR e compatibili)	TCI (SunSDR ir suderinami)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL, tik Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Transiverio spektras (Icom spektroskopas per USB arba tinklą, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Transiverio spektras (Icom, Kenwood, Yaesu spektroskopas, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	Icom IF 12 kHz USB kabeliu (tik CW, beta)
+Audio della radio (circa 3 kHz)	Transiverio garsas (apie 3 kHz)
+diritto	tiesioginis
+rovesciato	apverstas
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	apverstas HF, tiesioginis nuo 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	tiesioginis HF, apverstas nuo 50 MHz
 Radio, keyer e audio	Transiveris, manipuliatorius ir garsas
 Radio (CAT con Hamlib)	Transiveris (CAT su Hamlib)
 Collegamento	Ryšys
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR cen
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Iš naujo centruojama tik jei dažnis išeina už priimamos juostos.
 Panadapter (spettro e cascata)	Panadapteris (spektras ir krioklys)
 Sorgente I/Q	I/Q šaltinis
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: kortelės «SDRplay CW priėmime» RSP. TCI: SunSDR su ExpertSDR. ExtIO: jūsų imtuvo DLL, kaip HDSDR. IC-7610: galinio USB 3 lizdo I/Q išėjimas (1,92 MS/s, maždaug ±960 kHz aplink transiverio dažnį; su transiverio transverteriu rodomi tikrieji dažniai). IC-7610 priima iki 60 MHz: virš 6 m (144 MHz ir daugiau) reikia transiverio transverterio (kortelė «Transverteris»), kitaip panadapteris vietoj skalės rodo įspėjimą.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: kortelės «SDRplay CW priėmime» RSP. TCI: SunSDR su ExpertSDR. ExtIO: jūsų imtuvo DLL, kaip HDSDR. IC-7610: galinio USB 3 lizdo I/Q išėjimas (1,92 MS/s, maždaug ±960 kHz aplink transiverio dažnį; su transiverio transverteriu rodomi tikrieji dažniai). IC-7610 priima iki 60 MHz: virš 6 m (144 MHz ir daugiau) reikia transiverio transverterio (kortelė «Transverteris»), kitaip panadapteris vietoj skalės rodo įspėjimą. Jei pasirinktas šaltinis nepasileidžia, panadapteris vis tiek atidaromas: su transiverio spektroskopu, jei jis yra, kitaip su transiverio garsu.
+SDR sulla presa IF della radio	SDR transiverio IF lizde
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR klausosi IF išėjimo ir ten lieka (Elecraft K3 ir panašūs)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	Skirta SDRplay ir ExtIO. SDR nustatomas į IF tik vieną kartą; tikrieji dažniai apskaičiuojami pagal transiverio dažnį. Spustelėjus spektrą perderinamas transiveris, niekada ne SDR, o skimerio spotai turi tikrąjį dažnį. Stotys matomos aplink transiverio dažnį.
+IF della radio (kHz)	Transiverio IF (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Kitų transiverių reikšmė nurodyta vadove arba blokinėje schemoje (IF OUT išėjimas).
+Verso dello spettro sulla IF	Spektro kryptis per IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Jei stotis, esanti aukščiau transiverio dažnio, matoma žemiau, pasirinkite priešingą kryptį.
+Correzione IF in CW (Hz)	IF pataisa CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Transiveris šiek tiek paslenka IF pagal režimą ir filtrą. Nustatykite žinomą stotį: jei spektre ji pasislinkusi nuo transiverio linijos, panadapteryje paspauskite «Kalibruoti čia» arba įrašykite skirtumą čia.
+Correzione IF in SSB (Hz)	IF pataisa SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	IF pataisa RTTY ir skaitmeniniams režimams (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: pataisa (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Šaltinis «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 ir IC-9700, prijungti USB kabeliu. Transiveris priima AM režimu (10 kHz juosta) ir kiekvienam pranešimui grįžta į CW; CW klausomasi per kompiuterio ausines. Uždarius transiveris grąžinamas į ankstesnę būseną. IC-9700 išėjimas meniu keičiamas rankiniu būdu.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: apverstas spektras
+scambia sopra e sotto	sukeisti viršų ir apačią
 Panadapter nel modulo VHF	Panadapteris VHF modulyje
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	perduoti SDR moduliui YA-CONTEST-VHF, kai jis atidaro savo panadapterį
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay arba IC-7610 vienu metu gali atidaryti tik viena programa. Pažymėta: kai VHF modulis atidaro panadapterį, čia jis užsidaro (taip pat ir CW priėmimas iš SDR); vėl atidarius čia, SDR atimamas iš modulio. Išjungta: modulis gauna neigiamą atsakymą.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX biblioteka
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Tuščia = ieškoma FTD3XX.dll (Windows), libftd3xx.so (Linux) arba libftd3xx.dylib (macOS) standartiniuose keliuose; kitaip nurodykite failą arba aplanką.
 Libreria D3XX trovata. 	D3XX biblioteka rasta. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI D3XX biblioteka NERASTA: įdiekite D3XX tvarkyklę iš FTDI svetainės (ji į YA-CONTEST neįtraukta). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI bibliotekos
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}Skirta FT-710 «Transiverio spektrui». Tuščia = standartiniai keliai ir programos aplankas; kitaip – aplankas, kuriame jos yra. Transiveryje: OPERATION SETTING › GENERAL › SCU-LAN10 į ON, tada jį išjunkite, vėl įjunkite ir iš naujo prijunkite USB kabelį.
+Librerie FTDI trovate. 	FTDI bibliotekos rastos. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI bibliotekos NERASTOS: atsisiųskite D2XX ir LibFT4222 iš FTDI svetainės (jos į YA-CONTEST neįtrauktos). 
+Yaesu: porta dell'adattatore	Yaesu: adapterio prievadas
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 ir FTDX101 nesiunčia spektro USB kabeliu: reikia adapterio galiniame ACC lizde (MM5AGM projektas Yaesu_ACC_Spectrum). Tai kitas prievadas nei CAT.
 TCI: ricevitore	TCI: imtuvas
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = pirmasis. Adresas toks, koks lauke «TCI adresas»; programoje ExpertSDR reikia įjungti TCI.
 TCI: larghezza dell'I/Q	TCI: I/Q plotis
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY skimeris
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekoduoja RTTY stotis visoje priimamoje juostoje (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd ir 170 Hz, varžybose, kuriose yra RTTY. SKM spotai turi mark dažnį; spustelėjus transiveris nueina į reikiamą vietą ir su FSK, ir su AFSK per LSB.
 Skimmer CW dallo scopio (beta)	CW skimeris iš spektroskopo (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	eksperimentinis: skaito CW iš transiverio spektroskopo (IC-7300 ir kiti Icom), be SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	Reikia šaltinio «Transiverio spektras». Spektroskopas siunčia mažai eilučių per sekundę: vienam taškui reikia maždaug dviejų eilučių, todėl skaitomas tik lėtas CW (20 eilučių/s = 12 žodžių per minutę). Geriau siauras langas ir spektroskopas ties «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	skaito CW iš transiverio spektroskopo (Icom, Kenwood, Yaesu), be SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Veikia savaime, kai transiverio spektras atidarytas ir platesnis nei 3 kHz. Su DeepCW tinklu didžiausias greitis žodžiais per minutę maždaug lygus spektroskopo eilučių skaičiui per sekundę (30 eil./s = 30 WPM); be tinklo – maždaug pusė. Spektroskopą geriausia nustatyti į «Fast».
 Canali dello skimmer CW	CW skimerio kanalai
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Vienu metu dekoduojami nešliai, pirmiausia stipriausi (daugiau kanalų = didesnė kompiuterio apkrova).
 SNR minimo dello skimmer (dB)	Skimerio mažiausias SNR (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Keisti pertrauką
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Pradžia ir pabaiga UTC, atskirtos brūkšneliu: «dd/mm hh:mm - dd/mm hh:mm» (galima ir tik «hh:mm - hh:mm»). Tuščia pabaiga = pertrauka tebevyksta. Po kabliataškio galima pridėti pastabą.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pertrauka netinkama: rašykite «dd/mm hh:mm - dd/mm hh:mm»
 Elenco	Sąrašas
+Tara qui	Kalibruoti čia
+Riapri	Vėl atidaryti
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF varžybos: stulpelis su ON4KST pranešimais, kuriuose minimas dažnis, ir diapazono spotais
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Transiverio IF: tiksliai nustatykite stiprią stotį (SSB ir RTTY – nešlį, ties nuliniu mušimu) ir paspauskite. Programa išmatuoja, kiek ji matoma pasislinkusi, ir išsaugo šio režimo pataisą
+Riapri con {0}	Vėl atidaryti: {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — panadapteris sustojo
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) ir klasteris ({1}) · {2} · spustelėjus = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Spustelėjus: QSY į {0} kHz ir {1} lauke
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Nėra nei ON4KST pranešimų su dažniu, nei spotų šiame diapazone (pokalbiai ateina iš modulio YA-CONTEST-VHF).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Triukšmą sekantis bazinis lygis (pagal numatymą išjungtas: fiksuota skalė)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Dekoduoja CW visoje priimamoje juostoje ir įrašo šaukinius į bandmap (SKM, žydras rombas; švyturiai gintaro spalvos)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Dekoduoja RTTY stotis visoje priimamoje juostoje (45 Bd, 170 Hz) ir įrašo šaukinius į bandmap ties mark dažniu
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Eksperimentinis: skaito CW iš transiverio spektroskopo eilučių. Kai eilučių per sekundę mažai, skaitomas tik lėtas CW
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Eksperimentinis: skaito CW iš transiverio spektroskopo eilučių. Su DeepCW skaitomas CW iki maždaug vieno žodžio per minutę kiekvienai eilutei per sekundę; su klasikiniu dekoderiu – maždaug pusė
 clic = QSY · destro = split TX	spustelėjus = QSY · dešinysis = split TX
 Apri le impostazioni…	Atidaryti nustatymus…
 base {0} dB · {1} dB	bazė {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (ryšio palaikymas)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: administratorius išjungė naudotoją (##UE0)
 LAN stato {0}: {1}	LAN būsena {0}: {1}
 Il comando deve essere "##…;"	Komanda turi būti "##…;"
+scopio di {0}: la radio in rete non è collegata	{0} spektroskopas: transiveris tinkle neprijungtas
+scopio di {0}: nessuna riga ({1}	{0} spektroskopas: jokių eilučių ({1}
+sulla radio dev'essere visibile lo spettro	transiveryje turi būti matomas spektras
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	transiveryje spektras turi būti įjungtas, o EXPAND išjungtas
+sulla radio lo spettro dev'essere acceso	transiveryje spektras turi būti įjungtas
+; servono 115200 baud)	; reikia 115200 baud)
 scegli DTR o RTS per il CW	pasirinkite DTR arba RTS skirtą CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	šis transiveris arba ši Hamlib versija nesiunčia CW per CAT
 scegli DTR o RTS per l'FSK	pasirinkite DTR arba RTS skirtą FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP valdo 1-ą arba 2-ą transiverį
 porta del dispositivo SO2R non aperta	SO2R įrenginio prievadas neatidarytas
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP komanda tuščia arba ilgesnė nei 15 simbolių
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: siuntimo metu siunčiantis transiveris nekeičiamas
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI bibliotekos (D2XX ir LibFT4222) nerastos: jos atsisiunčiamos iš FTDI svetainės, į YA-CONTEST neįtrauktos
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	transiveris nerodo spektro jungties (FT4222, klaida {0}) arba ją naudoja kita programa
+FT4222: avvio non riuscito (errore {0})	FT4222: nepavyko paleisti (klaida {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: nepavyko nuskaityti (klaida {0})
+scopio di {0}: {1}	{0} spektroskopas: {1}
+nessuna riga	jokių eilučių
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (transiveryje: OPERATION SETTING › GENERAL › SCU-LAN10 į ON, tada išjunkite ir įjunkite transiverį bei atjunkite ir vėl prijunkite USB kabelį)
+ (serve l'adattatore sulla presa ACC della radio)	 (reikia adapterio transiverio ACC lizde)
+collegato, ma non arriva lo spettro	prijungta, bet spektras negaunamas
 non disponibile nella versione per Windows 7	neprieinama Windows 7 versijoje
 ripetuto	pakartota
 handle non valido	netinkamas handle

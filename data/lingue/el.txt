@@ -54,10 +54,33 @@ stretto	στενό
 Filtro {0} Hz	Φίλτρο {0} Hz
 radio remota (IP-TRX-CTRL)	απομακρυσμένος πομποδέκτης (IP-TRX-CTRL)
 scopio della radio	scope του πομποδέκτη
+audio della radio	ήχος του πομποδέκτη
+IF 12 kHz della radio	IF 12 kHz του πομποδέκτη
+nessuna sorgente	καμία πηγή
+ sulla IF {0} kHz	 στην IF {0} kHz
+Nessuna sorgente per lo spettro	Καμία πηγή για το φάσμα
+In attesa dell'audio della radio…	Αναμονή του ήχου του πομποδέκτη…
 IC-7610 spento	IC-7610 σβηστό
 in attesa dei dati I/Q…	αναμονή δεδομένων I/Q…
 {0} spento	{0} σβηστό
 In attesa dei dati dell'SDR…	Αναμονή δεδομένων από το SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: το SDR χρησιμοποιείται από τη μονάδα VHF
+Aspetto che la radio si colleghi…	Αναμονή σύνδεσης του πομποδέκτη…
+Panadapter: uso {0}	Panadapter: χρησιμοποιώ {0}
+la radio non è collegata	ο πομποδέκτης δεν είναι συνδεδεμένος
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: και πάλι διαθέσιμο. Το panadapter σταμάτησε, πάτησε «Άνοιγμα ξανά».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Βαθμονόμηση της IF: κανένα ισχυρό σήμα κοντά στη συχνότητα του πομποδέκτη
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	Η IF βαθμονομήθηκε σε {0}: διόρθωση {1} Hz (ήταν μετατοπισμένη κατά {2} Hz)
+Panadapter dall'audio della radio: {0}	Panadapter από τον ήχο του πομποδέκτη: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapter από την IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	χρειάζεται ένα Icom IC-7300, IC-7300MK2, IC-705 ή IC-9700 στο καλώδιο USB
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	ενεργοποίησε το «Κοινή θύρα (εσωτερική γέφυρα)» στο Ρυθμίσεις › Πομποδέκτης
+funziona solo in CW	λειτουργεί μόνο σε CW
+non durante la trasmissione	όχι κατά την εκπομπή
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: βάλε με το χέρι MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (και μετά πάλι AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: τα ακουστικά του PC δεν είναι διαθέσιμα — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Ο πομποδέκτης δεν επέστρεψε σε CW, η εκπομπή σταμάτησε: {0}
+la IF 12 kHz vale solo in CW	η IF 12 kHz ισχύει μόνο σε CW
 IOTA ({0} gruppi)	IOTA ({0} ομάδες)
 {0} — elenco IOTA assente (groups.json)	{0} — λείπει η λίστα IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Λείπει η λίστα IOTA: κατέβασε τα groups.json και dxcc_matches_one_iota.json από το iota-world.org (Downloads) και βάλε τα στο {0} — Ρυθμίσεις › Βάσεις δεδομένων
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nΣτον διακομιστή: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapter από τον πομποδέκτη: ενεργοποίησε το «Κοινή θύρα (εσωτερική γέφυρα)» στο Ρυθμίσεις › Πομποδέκτης
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	Scope του {0}: χρειάζονται 115200 baud, στον πομποδέκτη (CI-V USB Baud Rate) και στις ρυθμίσεις· τώρα {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapter από τον πομποδέκτη: χρειάζεται IP-TRX-CTRL, ένα Icom σε δίκτυο LAN ή ένα Icom με scope μέσω USB (Ρυθμίσεις › Πομποδέκτης)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapter από τον πομποδέκτη: χρειάζεται IP-TRX-CTRL ή ένας πομποδέκτης Icom, Kenwood ή Yaesu που στέλνει το φάσμα στο PC (Ρυθμίσεις › Πομποδέκτης)
+Panadapter dalla radio: {0}	Panadapter από τον πομποδέκτη: {0}
+la radio Kenwood in rete non è avviata	ο πομποδέκτης Kenwood σε δίκτυο δεν έχει ξεκινήσει
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	το scope του {0} βγαίνει μόνο στα 115200 baud, στον πομποδέκτη και στις ρυθμίσεις· τώρα {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	η {0} χρησιμοποιείται ήδη για το CAT ή για το PTT: εδώ χρειάζεται η θύρα του προσαρμογέα του scope
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	το {0} δεν στέλνει το φάσμα στο καλώδιο USB: χρειάζεται προσαρμογέας στην υποδοχή ACC (Ρυθμίσεις › Πομποδέκτης › Panadapter, «Yaesu: θύρα του προσαρμογέα»)
+{0} non manda lo spettro al PC	το {0} δεν στέλνει το φάσμα στο PC
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Απομακρυσμένος: μόνο εντολές και ήχος (η ευρεία ζώνη είναι απενεργοποιημένη στις ρυθμίσεις)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Απομακρυσμένος: μόνο εντολές και ήχος — ευρεία ζώνη σε αναστολή, ασταθής σύνδεση
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	Ο διακομιστής IP-TRX-CTRL δεν έχει το panadapter του πομποδέκτη ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: το diversity δουλεύει με τον ήχο της κάρτας ήχου, όχι με τον πομποδέκτη σε δίκτυο
 diversity con la radio	diversity με τον πομποδέκτη
 ricezione CW dall'SDR	λήψη CW από το SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: το SDR χρησιμοποιείται από τη μονάδα VHF
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: το API του SDRplay δεν είναι εγκατεστημένο (κατεβαίνει από τον ιστότοπο του SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: ενεργοποίησε το SDRplay στο Ρυθμίσεις › Πομποδέκτης, keyer και ήχος
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (πομποδέκτης {1} dB, SDR {2} dB, καθυστέρηση {3} ms)
@@ -131,7 +159,7 @@ ADESSO	ΤΩΡΑ
 fra 1 minuto	σε 1 λεπτό
  su {0} MHz	 στους {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked με {0} {1} ({2}z){3} — κλικ στο «Πήγαινε» στη μονάδα VHF
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: {0} κανάλια, {1} spot · {2} γραμμές/s = CW έως {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} κανάλια, {2} spot · {3} γραμμές/s = CW έως {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: η συσκευή ζήτησε διακοπή της εκπομπής
 SO2R: {0} pronto	SO2R: {0} έτοιμο
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: η συσκευή δεν απαντά στα ?NAME/?FW (μερικές δεν απαντούν): οι εντολές στέλνονται ούτως ή άλλως
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Ο φάκελος του προγράμματος δεν είναι εγγράψιμος: κατέβασε το πακέτο για το σύστημά σου από τη σελίδα της έκδοσης.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Διατίθεται το YA-CONTEST {0} (εσύ έχεις το {1}).
 forse {0}	ίσως {0}
+da verificare	προς επαλήθευση
 in QSO · 	σε QSO · 
 QSY a {0} kHz	QSY στους {0} kHz
 inserimento di {0}	καταχώριση {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	Στυλ CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto	Γυρίζει μόνος του προς τον σταθμό όταν το locator του είναι γνωστό
 TCI (SunSDR e compatibili)	TCI (SunSDR και συμβατά)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL των Winrad/HDSDR, μόνο Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Φάσμα του πομποδέκτη (scope Icom μέσω USB ή δικτύου, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Φάσμα του πομποδέκτη (scope Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz ενός Icom στο καλώδιο USB (μόνο CW, beta)
+Audio della radio (circa 3 kHz)	Ήχος του πομποδέκτη (περίπου 3 kHz)
+diritto	κανονική
+rovesciato	ανεστραμμένη
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	ανεστραμμένη στα HF, κανονική από τα 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	κανονική στα HF, ανεστραμμένη από τα 50 MHz
 Radio, keyer e audio	Πομποδέκτης, keyer και ήχος
 Radio (CAT con Hamlib)	Πομποδέκτης (CAT με Hamlib)
 Collegamento	Σύνδεση
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	κέν�
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Κεντράρεται ξανά μόνο αν η συχνότητα βγει από τη ζώνη που λαμβάνεται.
 Panadapter (spettro e cascata)	Panadapter (φάσμα και καταρράκτης)
 Sorgente I/Q	Πηγή I/Q
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: το RSP της καρτέλας «SDRplay στη λήψη CW». TCI: SunSDR με ExpertSDR. ExtIO: το DLL του δέκτη σου, όπως στο HDSDR. IC-7610: έξοδος I/Q της πίσω υποδοχής USB 3 (1,92 MS/s, περίπου ±960 kHz γύρω από τη συχνότητα του πομποδέκτη· με το transverter του πομποδέκτη φαίνονται οι πραγματικές συχνότητες). Το IC-7610 λαμβάνει έως 60 MHz: πάνω από τα 6 m (144 MHz και πάνω) χρειάζεται το transverter του πομποδέκτη (καρτέλα «Transverter»), αλλιώς το panadapter δείχνει μια προειδοποίηση στη θέση της κλίμακας.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: το RSP της καρτέλας «SDRplay στη λήψη CW». TCI: SunSDR με ExpertSDR. ExtIO: το DLL του δέκτη σου, όπως στο HDSDR. IC-7610: έξοδος I/Q της πίσω υποδοχής USB 3 (1,92 MS/s, περίπου ±960 kHz γύρω από τη συχνότητα του πομποδέκτη· με το transverter του πομποδέκτη φαίνονται οι πραγματικές συχνότητες). Το IC-7610 λαμβάνει έως 60 MHz: πάνω από τα 6 m (144 MHz και πάνω) χρειάζεται το transverter του πομποδέκτη (καρτέλα «Transverter»), αλλιώς το panadapter δείχνει μια προειδοποίηση στη θέση της κλίμακας. Αν η επιλεγμένη πηγή δεν ξεκινήσει, το panadapter ανοίγει έτσι κι αλλιώς: με το scope του πομποδέκτη αν υπάρχει, αλλιώς με τον ήχο του.
+SDR sulla presa IF della radio	SDR στην υποδοχή IF του πομποδέκτη
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	το SDR ακούει την έξοδο IF και μένει σταθερό εκεί (Elecraft K3 και παρόμοιοι)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	Για SDRplay και ExtIO. Το SDR συντονίζεται μία μόνο φορά στην IF· οι πραγματικές συχνότητες υπολογίζονται από εκείνη του πομποδέκτη. Ένα κλικ στο φάσμα μετακινεί τον πομποδέκτη, ποτέ το SDR, και τα spot του skimmer έχουν την πραγματική συχνότητα. Οι σταθμοί φαίνονται γύρω από τη συχνότητα του πομποδέκτη.
+IF della radio (kHz)	IF του πομποδέκτη (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Για τους άλλους πομποδέκτες η τιμή βρίσκεται στο εγχειρίδιο ή στο μπλοκ διάγραμμα (έξοδος IF OUT).
+Verso dello spettro sulla IF	Φορά του φάσματος στην IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Αν ένας σταθμός ψηλότερα από τον πομποδέκτη φαίνεται από κάτω, διάλεξε την αντίθετη φορά.
+Correzione IF in CW (Hz)	Διόρθωση IF σε CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Ο πομποδέκτης μετατοπίζει λίγο την IF ανάλογα με τον τρόπο και το φίλτρο. Συντονίσου σε έναν γνωστό σταθμό: αν στο φάσμα είναι μετατοπισμένος ως προς τη γραμμή του πομποδέκτη, πάτησε «Βαθμονόμηση εδώ» στο panadapter ή γράψε εδώ τη διαφορά.
+Correzione IF in SSB (Hz)	Διόρθωση IF σε SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	Διόρθωση IF σε RTTY και ψηφιακά (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: διόρθωση (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Πηγή «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 και IC-9700 στο καλώδιο USB. Ο πομποδέκτης λαμβάνει σε AM (εύρος 10 kHz) και επιστρέφει σε CW για κάθε μήνυμα· το CW ακούγεται από τα ακουστικά του PC. Στο κλείσιμο ο πομποδέκτης επανέρχεται όπως ήταν. Στο IC-9700 η έξοδος αλλάζει με το χέρι από το μενού.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: ανεστραμμένο φάσμα
+scambia sopra e sotto	αντιστρέφει πάνω και κάτω
 Panadapter nel modulo VHF	Panadapter στη μονάδα VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	παραχώρηση του SDR στη μονάδα YA-CONTEST-VHF όταν ανοίγει το panadapter της
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Μόνο ένα πρόγραμμα τη φορά ανοίγει το SDRplay ή το IC-7610. Με τσεκ: όταν η μονάδα VHF ανοίγει το panadapter, εδώ κλείνει (και η λήψη CW από το SDR)· αν το ξανανοίξεις εδώ, το παίρνει πίσω από τη μονάδα. Ανενεργό: η μονάδα παίρνει άρνηση.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: βιβλιοθήκη D3XX
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Κενό = αναζήτηση των FTD3XX.dll (Windows), libftd3xx.so (Linux) ή libftd3xx.dylib (macOS) στις τυπικές διαδρομές· αλλιώς το αρχείο ή ο φάκελος.
 Libreria D3XX trovata. 	Η βιβλιοθήκη D3XX βρέθηκε. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	Η βιβλιοθήκη D3XX της FTDI ΔΕΝ βρέθηκε: εγκατάστησε τον οδηγό D3XX από τον ιστότοπο της FTDI (δεν περιλαμβάνεται στο YA-CONTEST). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: βιβλιοθήκες FTDI
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}Για το «Φάσμα του πομποδέκτη» του FT-710. Κενό = τυπικές διαδρομές και φάκελος του προγράμματος· αλλιώς ο φάκελος που τις περιέχει. Στον πομποδέκτη: OPERATION SETTING › GENERAL › SCU-LAN10 στο ON, μετά σβήσε τον, άναψέ τον ξανά και ξαναβάλε το καλώδιο USB.
+Librerie FTDI trovate. 	Οι βιβλιοθήκες FTDI βρέθηκαν. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	Οι βιβλιοθήκες FTDI ΔΕΝ βρέθηκαν: κατέβασε τα D2XX και LibFT4222 από τον ιστότοπο της FTDI (δεν περιλαμβάνονται στο YA-CONTEST). 
+Yaesu: porta dell'adattatore	Yaesu: θύρα του προσαρμογέα
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	Τα FTDX10 και FTDX101 δεν στέλνουν το φάσμα στο καλώδιο USB: χρειάζεται προσαρμογέας στην πίσω υποδοχή ACC (έργο Yaesu_ACC_Spectrum του MM5AGM). Είναι διαφορετική θύρα από εκείνη του CAT.
 TCI: ricevitore	TCI: δέκτης
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = ο πρώτος. Η διεύθυνση είναι εκείνη του «Διεύθυνση TCI»· στο ExpertSDR το TCI πρέπει να ενεργοποιηθεί.
 TCI: larghezza dell'I/Q	TCI: εύρος του I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	αποκωδικοποιεί τους σταθμούς RTTY όλης της ζώνης που λαμβάνεται (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd και 170 Hz, στους διαγωνισμούς που έχουν RTTY. Τα spot SKM έχουν τη συχνότητα του mark· με ένα κλικ ο πομποδέκτης πηγαίνει στο σωστό σημείο και σε FSK και σε AFSK στο LSB.
 Skimmer CW dallo scopio (beta)	Skimmer CW από το scope (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	πειραματικό: διαβάζει το CW από το scope του πομποδέκτη (IC-7300 και άλλα Icom), χωρίς SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	Χρειάζεται η πηγή «Φάσμα του πομποδέκτη». Το scope στέλνει λίγες γραμμές το δευτερόλεπτο: χρειάζονται περίπου δύο γραμμές ανά τελεία, άρα διαβάζεται μόνο αργό CW (20 γραμμές/s = 12 λέξεις το λεπτό). Συμφέρει στενό παράθυρο και το scope στο «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	διαβάζει το CW από το scope του πομποδέκτη (Icom, Kenwood, Yaesu), χωρίς SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Δουλεύει μόνο του όταν το φάσμα του πομποδέκτη είναι ανοιχτό και πλατύτερο από 3 kHz. Με το δίκτυο DeepCW η μέγιστη ταχύτητα σε λέξεις το λεπτό είναι περίπου ίση με τις γραμμές το δευτερόλεπτο του scope (30 γραμμές/s = 30 WPM)· χωρίς το δίκτυο, περίπου η μισή. Συμφέρει το scope στο «Fast».
 Canali dello skimmer CW	Κανάλια του skimmer CW
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Φέροντα που αποκωδικοποιούνται ταυτόχρονα, τα ισχυρότερα πρώτα (περισσότερα κανάλια = περισσότερη δουλειά για το PC).
 SNR minimo dello skimmer (dB)	Ελάχιστος SNR του skimmer (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Τροποποίηση διαλείμματος
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Αρχή και τέλος σε UTC, χωρισμένα με παύλα: «ηη/μμ ωω:λλ - ηη/μμ ωω:λλ» (ή μόνο «ωω:λλ - ωω:λλ»). Κενό τέλος = διάλειμμα σε εξέλιξη. Μετά από ελληνικό ερωτηματικό (;) μια προαιρετική σημείωση.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Μη έγκυρο διάλειμμα: γράψε «ηη/μμ ωω:λλ - ηη/μμ ωω:λλ»
 Elenco	Λίστα
+Tara qui	Βαθμονόμηση εδώ
+Riapri	Άνοιγμα ξανά
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	Διαγωνισμοί VHF: στήλη με τα μηνύματα ON4KST που αναφέρουν συχνότητα και τα spot της μπάντας
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF του πομποδέκτη: συντονίσου ακριβώς σε έναν ισχυρό σταθμό (σε SSB και RTTY σε ένα φέρον, με μηδενικό διακρότημα) και πάτησε. Το πρόγραμμα μετρά πόσο μετατοπισμένος φαίνεται και αποθηκεύει τη διόρθωση για αυτόν τον τρόπο
+Riapri con {0}	Άνοιγμα ξανά με {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — το panadapter σταμάτησε
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) και cluster ({1}) · {2} · κλικ = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Κλικ: QSY στους {0} kHz και {1} στο πεδίο
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Κανένα μήνυμα ON4KST με συχνότητα ούτε spot σε αυτή τη μπάντα (το chat έρχεται από τη μονάδα YA-CONTEST-VHF).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Επίπεδο βάσης που ακολουθεί τον θόρυβο (ανενεργό από προεπιλογή: σταθερή κλίμακα)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Αποκωδικοποιεί το CW όλης της ζώνης που λαμβάνεται και βάζει τα διακριτικά στο band map (SKM, γαλάζιος ρόμβος· beacon σε κεχριμπαρί)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Αποκωδικοποιεί τους σταθμούς RTTY όλης της ζώνης που λαμβάνεται (45 Bd, 170 Hz) και βάζει τα διακριτικά στο band map στη συχνότητα του mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Πειραματικό: διαβάζει το CW από τις γραμμές του scope του πομποδέκτη. Με λίγες γραμμές το δευτερόλεπτο διαβάζεται μόνο αργό CW
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Πειραματικό: διαβάζει το CW από τις γραμμές του scope του πομποδέκτη. Με το DeepCW διαβάζεται CW έως περίπου μία λέξη το λεπτό για κάθε γραμμή το δευτερόλεπτο· με τον κλασικό αποκωδικοποιητή περίπου το μισό
 clic = QSY · destro = split TX	κλικ = QSY · δεξί = split TX
 Apri le impostazioni…	Άνοιγμα ρυθμίσεων…
 base {0} dB · {1} dB	βάση {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (διατήρηση)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: ο χρήστης απενεργοποιήθηκε από τον διαχειριστή (##UE0)
 LAN stato {0}: {1}	LAN κατάσταση {0}: {1}
 Il comando deve essere "##…;"	Η εντολή πρέπει να είναι "##…;"
+scopio di {0}: la radio in rete non è collegata	scope του {0}: ο πομποδέκτης σε δίκτυο δεν είναι συνδεδεμένος
+scopio di {0}: nessuna riga ({1}	scope του {0}: καμία γραμμή ({1}
+sulla radio dev'essere visibile lo spettro	στον πομποδέκτη πρέπει να φαίνεται το φάσμα
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	στον πομποδέκτη το φάσμα πρέπει να είναι ενεργό και το EXPAND ανενεργό
+sulla radio lo spettro dev'essere acceso	στον πομποδέκτη το φάσμα πρέπει να είναι ενεργό
+; servono 115200 baud)	· χρειάζονται 115200 baud)
 scegli DTR o RTS per il CW	διάλεξε DTR ή RTS για το CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	αυτός ο πομποδέκτης ή αυτή η έκδοση του Hamlib δεν στέλνει CW μέσω CAT
 scegli DTR o RTS per l'FSK	διάλεξε DTR ή RTS για το FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	το OTRSP ελέγχει τον πομπ�
 porta del dispositivo SO2R non aperta	η θύρα της συσκευής SO2R δεν είναι ανοιχτή
 comando OTRSP vuoto o più lungo di 15 caratteri	εντολή OTRSP κενή ή μεγαλύτερη από 15 χαρακτήρες
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: η εστίαση εκπομπής δεν αλλάζει κατά την εκπομπή
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	δεν βρέθηκαν οι βιβλιοθήκες FTDI (D2XX και LibFT4222): κατεβαίνουν από τον ιστότοπο της FTDI, δεν περιλαμβάνονται στο YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	ο πομποδέκτης δεν εμφανίζει τη σύνδεση του φάσματος (FT4222, σφάλμα {0}) ή τη χρησιμοποιεί άλλο πρόγραμμα
+FT4222: avvio non riuscito (errore {0})	FT4222: η εκκίνηση απέτυχε (σφάλμα {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: η ανάγνωση απέτυχε (σφάλμα {0})
+scopio di {0}: {1}	scope του {0}: {1}
+nessuna riga	καμία γραμμή
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (στον πομποδέκτη: OPERATION SETTING › GENERAL › SCU-LAN10 στο ON, μετά σβήσε και άναψε τον πομποδέκτη και βγάλε και ξαναβάλε το καλώδιο USB)
+ (serve l'adattatore sulla presa ACC della radio)	 (χρειάζεται ο προσαρμογέας στην υποδοχή ACC του πομποδέκτη)
+collegato, ma non arriva lo spettro	συνδεδεμένος, αλλά δεν έρχεται το φάσμα
 non disponibile nella versione per Windows 7	μη διαθέσιμο στην έκδοση για Windows 7
 ripetuto	επανάληψη
 handle non valido	μη έγκυρο handle

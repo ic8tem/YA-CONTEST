@@ -54,10 +54,33 @@ stretto	dar
 Filtro {0} Hz	Filtre {0} Hz
 radio remota (IP-TRX-CTRL)	uzak telsiz (IP-TRX-CTRL)
 scopio della radio	telsizin skopu
+audio della radio	telsizin sesi
+IF 12 kHz della radio	telsizin 12 kHz IF'i
+nessuna sorgente	kaynak yok
+ sulla IF {0} kHz	 ({0} kHz IF üzerinde)
+Nessuna sorgente per lo spettro	Spektrum için kaynak yok
+In attesa dell'audio della radio…	Telsizin sesi bekleniyor…
 IC-7610 spento	IC-7610 kapalı
 in attesa dei dati I/Q…	I/Q verisi bekleniyor…
 {0} spento	{0} kapalı
 In attesa dei dati dell'SDR…	SDR verisi bekleniyor…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR'yi VHF modülü kullanıyor
+Aspetto che la radio si colleghi…	Telsizin bağlanması bekleniyor…
+Panadapter: uso {0}	Panadapter: {0} kullanılıyor
+la radio non è collegata	telsiz bağlı değil
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: yeniden kullanılabilir. Panadapter durdu, «Yeniden aç» düğmesine basın.
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF kalibrasyonu: telsizin frekansı yakınında güçlü sinyal yok
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF {0} modunda kalibre edildi: düzeltme {1} Hz ({2} Hz kaymıştı)
+Panadapter dall'audio della radio: {0}	Telsizin sesinden panadapter: {0}
+Panadapter dalla IF 12 kHz: {0}	12 kHz IF'ten panadapter: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB kablosunda bir Icom IC-7300, IC-7300MK2, IC-705 veya IC-9700 gerekli
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Ayarlar › Telsiz içinde «Paylaşılan port (dahili köprü)» seçeneğini açın
+funziona solo in CW	yalnızca CW'de çalışır
+non durante la trasmissione	gönderim sırasında olmaz
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: MENU › SET › Connectors › USB AF/IF Output › Output Select = IF ayarını elle yapın (sonra yeniden AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	12 kHz IF: PC kulaklığı kullanılamıyor — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Telsiz CW'ye dönmedi, gönderim durduruldu: {0}
+la IF 12 kHz vale solo in CW	12 kHz IF yalnızca CW'de geçerlidir
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA listesi yok (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA listesi yok: iota-world.org (Downloads) sitesinden groups.json ve dxcc_matches_one_iota.json dosyalarını indirip şuraya koyun: {0} — Ayarlar › Veritabanları
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nSunucuda: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Telsizden panadapter: Ayarlar › Telsiz içinde «Paylaşılan port (dahili köprü)» seçeneğini açın
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} skopu: telsizde (CI-V USB Baud Rate) ve ayarlarda 115200 baud gerekli; şu an {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Telsizden panadapter: IP-TRX-CTRL, LAN ağında bir Icom veya USB'den skoplu bir Icom gerekli (Ayarlar › Telsiz)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Telsizden panadapter: IP-TRX-CTRL veya spektrumu PC'ye gönderen bir Icom, Kenwood ya da Yaesu telsiz gerekli (Ayarlar › Telsiz)
+Panadapter dalla radio: {0}	Telsizden panadapter: {0}
+la radio Kenwood in rete non è avviata	ağdaki Kenwood telsiz başlatılmadı
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} skopu yalnızca 115200 baud'da çıkar, hem telsizde hem ayarlarda; şu an {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} zaten CAT veya PTT için kullanılıyor: burada skop bağdaştırıcısının portu gerekli
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} spektrumu USB kablosundan göndermiyor: ACC soketine bir bağdaştırıcı gerekli (Ayarlar › Telsiz › Panadapter, «Yaesu: bağdaştırıcı portu»)
+{0} non manda lo spettro al PC	{0} spektrumu PC'ye göndermiyor
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Uzak: yalnızca komutlar ve ses (geniş bant ayarlarda kapalı)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Uzak: yalnızca komutlar ve ses — geniş bant askıda, bağlantı kararsız
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL sunucusunda telsizin panadapter'i yok ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ses kartının sesiyle çalışır, ağdaki telsizle çalışmaz
 diversity con la radio	telsizle diversity
 ricezione CW dall'SDR	SDR'den CW alımı
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR'yi VHF modülü kullanıyor
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API kurulu değil (SDRplay sitesinden indirilir)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: Ayarlar › Telsiz, keyer ve ses içinde SDRplay'i açın
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (telsiz {1} dB, SDR {2} dB, gecikme {3} ms)
@@ -131,7 +159,7 @@ ADESSO	ŞİMDİ
 fra 1 minuto	1 dakika sonra
  su {0} MHz	 {0} MHz'de
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked: {0} {1} ({2}z){3} — VHF modülünde «Git»e tıklayın
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: {0} kanal, {1} spot · {2} satır/s = {3} WPM'ye kadar CW
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} kanal, {2} spot · {3} satır/s = {4} WPM'ye kadar CW
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: cihaz gönderimin kesilmesini istedi
 SO2R: {0} pronto	SO2R: {0} hazır
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: cihaz ?NAME/?FW komutlarına yanıt vermiyor (bazıları vermez): komutlar yine de gönderiliyor
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Program klasörüne yazılamıyor: sisteminizin paketini sürüm sayfasından indirin.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} hazır (sizdeki sürüm {1}).
 forse {0}	belki {0}
+da verificare	doğrulanacak
 in QSO · 	QSO'da · 
 QSY a {0} kHz	QSY: {0} kHz
 inserimento di {0}	{0} girişi
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest tarzı
 Gira da solo verso la stazione quando il suo locatore è noto	Lokatörü bilindiğinde kendiliğinden istasyona döner
 TCI (SunSDR e compatibili)	TCI (SunSDR ve uyumlular)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL'i, yalnızca Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Telsizin spektrumu (USB veya ağ üzerinden Icom skopu, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Telsizin spektrumu (Icom, Kenwood, Yaesu skopu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB kablosundaki bir Icom'un 12 kHz IF'i (yalnızca CW, beta)
+Audio della radio (circa 3 kHz)	Telsizin sesi (yaklaşık 3 kHz)
+diritto	düz
+rovesciato	ters
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF'de ters, 50 MHz'den itibaren düz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	HF'de düz, 50 MHz'den itibaren ters
 Radio, keyer e audio	Telsiz, keyer ve ses
 Radio (CAT con Hamlib)	Telsiz (Hamlib ile CAT)
 Collegamento	Bağlantı
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR'nin
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Yalnızca frekans alınan bandın dışına çıkarsa yeniden ortalanır.
 Panadapter (spettro e cascata)	Panadapter (spektrum ve şelale)
 Sorgente I/Q	I/Q kaynağı
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: «CW alımında SDRplay» sekmesindeki RSP. TCI: ExpertSDR ile SunSDR. ExtIO: HDSDR'deki gibi alıcınızın DLL'i. IC-7610: arkadaki USB 3 soketinin I/Q çıkışı (1,92 MS/s, telsizin frekansı çevresinde yaklaşık ±960 kHz; telsizin transverter'i ile gerçek frekanslar görünür). IC-7610 60 MHz'e kadar alır: 6 m'nin üstünde (144 MHz ve ötesi) telsizin transverter'i gerekir («Transverter» sekmesi), yoksa panadapter ölçek yerine bir uyarı gösterir.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: «CW alımında SDRplay» sekmesindeki RSP. TCI: ExpertSDR ile SunSDR. ExtIO: HDSDR'deki gibi alıcınızın DLL'i. IC-7610: arkadaki USB 3 soketinin I/Q çıkışı (1,92 MS/s, telsizin frekansı çevresinde yaklaşık ±960 kHz; telsizin transverter'i ile gerçek frekanslar görünür). IC-7610 60 MHz'e kadar alır: 6 m'nin üstünde (144 MHz ve ötesi) telsizin transverter'i gerekir («Transverter» sekmesi), yoksa panadapter ölçek yerine bir uyarı gösterir. Seçilen kaynak başlamazsa panadapter yine de açılır: varsa telsizin skopuyla, yoksa telsizin sesiyle.
+SDR sulla presa IF della radio	Telsizin IF soketinde SDR
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR, IF çıkışını dinler ve orada sabit kalır (Elecraft K3 ve benzerleri)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	SDRplay ve ExtIO için. SDR, IF'e yalnızca bir kez ayarlanır; gerçek frekanslar telsizinkinden hesaplanır. Spektruma tıklamak telsizi kaydırır, SDR'yi asla; skimmer spotları da gerçek frekansı taşır. İstasyonlar telsizin frekansı çevresinde görünür.
+IF della radio (kHz)	Telsizin IF'i (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Diğer telsizlerde değer kılavuzda veya blok şemasındadır (IF OUT çıkışı).
+Verso dello spettro sulla IF	IF'te spektrumun yönü
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Telsizden daha yukarıdaki bir istasyon altta görünüyorsa ters yönü seçin.
+Correzione IF in CW (Hz)	CW'de IF düzeltmesi (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Telsiz, moda ve filtreye göre IF'i biraz kaydırır. Bilinen bir istasyonu ayarlayın: spektrumda telsizin çizgisine göre kaymış duruyorsa panadapter'de «Burada kalibre et» düğmesine basın veya farkı buraya yazın.
+Correzione IF in SSB (Hz)	SSB'de IF düzeltmesi (Hz)
+Correzione IF in RTTY e digitali (Hz)	RTTY ve dijitalde IF düzeltmesi (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom 12 kHz IF: düzeltme (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	«12 kHz IF» kaynağı: USB kablosunda IC-7300, IC-7300MK2, IC-705 ve IC-9700. Telsiz AM'de alır (10 kHz bant genişliği) ve her mesaj için CW'ye döner; CW, PC kulaklığından dinlenir. Kapatınca telsiz eski hâline döner. IC-9700'de çıkış menüden elle değiştirilir.
+Icom IF 12 kHz: spettro invertito	Icom 12 kHz IF: ters spektrum
+scambia sopra e sotto	üst ile altı değiştirir
 Panadapter nel modulo VHF	VHF modülünde panadapter
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF modülü panadapter'ini açınca SDR'yi ona bırak
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay'i veya IC-7610'u aynı anda yalnızca bir program açabilir. İşaretliyse: VHF modülü panadapter'i açtığında burada kapanır (SDR'den CW alımı da); burada yeniden açmak onu modülden geri alır. Kapalıysa: modül ret yanıtı alır.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX kütüphanesi
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Boş = FTD3XX.dll (Windows), libftd3xx.so (Linux) veya libftd3xx.dylib (macOS) standart yollarda aranır; değilse dosya veya klasör.
 Libreria D3XX trovata. 	D3XX kütüphanesi bulundu. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI'nin D3XX kütüphanesi BULUNAMADI: D3XX sürücüsünü FTDI sitesinden kurun (YA-CONTEST'e dahil değildir). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI kütüphaneleri
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}FT-710'un «Telsizin spektrumu» için. Boş = standart yollar ve program klasörü; aksi hâlde kütüphanelerin bulunduğu klasör. Telsizde: OPERATION SETTING › GENERAL › SCU-LAN10 ayarını ON yapın, sonra telsizi kapatıp açın ve USB kablosunu yeniden takın.
+Librerie FTDI trovate. 	FTDI kütüphaneleri bulundu. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI kütüphaneleri BULUNAMADI: D2XX ve LibFT4222'yi FTDI sitesinden indirin (YA-CONTEST'e dahil değildir). 
+Yaesu: porta dell'adattatore	Yaesu: bağdaştırıcı portu
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 ve FTDX101 spektrumu USB kablosundan göndermez: arkadaki ACC soketine bir bağdaştırıcı gerekir (MM5AGM'nin Yaesu_ACC_Spectrum projesi). Bu, CAT portundan farklı bir porttur.
 TCI: ricevitore	TCI: alıcı
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = birincisi. Adres, «TCI adresi» alanındakidir; ExpertSDR'de TCI etkinleştirilmelidir.
 TCI: larghezza dell'I/Q	TCI: I/Q genişliği
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	alınan tüm banttaki RTTY istasyonlarını çözer (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd ve 170 Hz, RTTY olan yarışmalarda. SKM spotları mark frekansını taşır; bir tıklamayla telsiz hem FSK'de hem LSB'de AFSK'de doğru yere gider.
 Skimmer CW dallo scopio (beta)	Skoptan CW skimmer (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	deneysel: CW'yi SDR olmadan telsizin skopundan okur (IC-7300 ve diğer Icom'lar)
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	«Telsizin spektrumu» kaynağı gerekir. Skop saniyede az satır gönderir: nokta başına yaklaşık iki satır gerekir, bu yüzden yalnızca yavaş CW okunur (20 satır/s = dakikada 12 kelime). Dar bir pencere ve skopun «Fast» konumu daha uygundur.
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	CW'yi telsizin skopundan okur (Icom, Kenwood, Yaesu), SDR olmadan
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Telsizin spektrumu açık ve 3 kHz'den geniş olduğunda kendiliğinden çalışır. DeepCW ağıyla dakikadaki kelime olarak en yüksek hız, skopun saniyedeki satır sayısına yaklaşık eşittir (30 satır/s = 30 WPM); ağ olmadan yaklaşık yarısıdır. Skopu «Fast» konumunda kullanmak daha iyidir.
 Canali dello skimmer CW	CW skimmer kanalları
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Birlikte çözülen taşıyıcılar, en güçlüler önce (daha çok kanal = PC için daha çok iş).
 SNR minimo dello skimmer (dB)	Skimmer en düşük SNR (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Molayı düzenle
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	UTC olarak başlangıç ve bitiş, tireyle ayrılmış: «gg/aa ss:dd - gg/aa ss:dd» (veya yalnızca «ss:dd - ss:dd»). Bitiş boş = süren mola. Noktalı virgülden sonra isteğe bağlı bir not.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Geçersiz mola: «gg/aa ss:dd - gg/aa ss:dd» biçiminde yazın
 Elenco	Liste
+Tara qui	Burada kalibre et
+Riapri	Yeniden aç
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF yarışmaları: bir frekanstan söz eden ON4KST mesajları ve bandın spotları için sütun
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Telsizin IF'i: güçlü bir istasyonu tam ayarlayın (SSB ve RTTY'de sıfır vuruda bir taşıyıcı) ve basın. Program ne kadar kaymış göründüğünü ölçer ve düzeltmeyi bu mod için kaydeder
+Riapri con {0}	{0} ile Yeniden aç
+YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter durdu
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) ve cluster ({1}) · {2} · tıklama = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Tıklama: {0} kHz'e QSY ve {1} alana
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Bu bantta frekans içeren ON4KST mesajı veya spot yok (sohbet YA-CONTEST-VHF modülünden gelir).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Gürültüyü izleyen taban seviyesi (varsayılan kapalı: sabit ölçek)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Alınan tüm bandın CW'sini çözer ve çağrı işaretlerini band map'e koyar (SKM, açık mavi eşkenar dörtgen; beacon'lar kehribar rengi)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Alınan tüm banttaki RTTY istasyonlarını çözer (45 Bd, 170 Hz) ve çağrı işaretlerini mark frekansında band map'e koyar
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Deneysel: CW'yi telsizin skop satırlarından okur. Saniyede az satırla yalnızca yavaş CW okunur
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Deneysel: CW'yi telsizin skop satırlarından okur. DeepCW ile saniyedeki her satır için dakikada yaklaşık bir kelimeye kadar CW okunur; klasik çözücüyle yaklaşık yarısı
 clic = QSY · destro = split TX	tıklama = QSY · sağ = split TX
 Apri le impostazioni…	Ayarları aç…
 base {0} dB · {1} dB	taban {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (canlı tutma)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: kullanıcıyı yönetici devre dışı bıraktı (##UE0)
 LAN stato {0}: {1}	LAN durumu {0}: {1}
 Il comando deve essere "##…;"	Komut "##…;" biçiminde olmalı
+scopio di {0}: la radio in rete non è collegata	{0} skopu: ağdaki telsiz bağlı değil
+scopio di {0}: nessuna riga ({1}	{0} skopu: satır yok ({1}
+sulla radio dev'essere visibile lo spettro	telsizde spektrum görünür olmalıdır
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	telsizde spektrum açık, EXPAND kapalı olmalıdır
+sulla radio lo spettro dev'essere acceso	telsizde spektrum açık olmalıdır
+; servono 115200 baud)	; 115200 baud gerekli)
 scegli DTR o RTS per il CW	CW için DTR veya RTS seçin
 questa radio o questa versione di Hamlib non inviano CW via CAT	bu telsiz veya bu Hamlib sürümü CAT ile CW göndermiyor
 scegli DTR o RTS per l'FSK	FSK için DTR veya RTS seçin
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP telsiz 1'i veya telsiz 2'yi yönetir
 porta del dispositivo SO2R non aperta	SO2R cihazının portu açık değil
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP komutu boş veya 15 karakterden uzun
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: gönderim odağı gönderim sırasında değiştirilmez
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI kütüphaneleri (D2XX ve LibFT4222) bulunamadı: FTDI sitesinden indirilir, YA-CONTEST'e dahil değildir
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	telsiz spektrum bağlantısını göstermiyor (FT4222, hata {0}) veya onu başka bir program kullanıyor
+FT4222: avvio non riuscito (errore {0})	FT4222: başlatılamadı (hata {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: okunamadı (hata {0})
+scopio di {0}: {1}	{0} skopu: {1}
+nessuna riga	satır yok
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (telsizde: OPERATION SETTING › GENERAL › SCU-LAN10 ayarını ON yapın, sonra telsizi kapatıp açın ve USB kablosunu çıkarıp yeniden takın)
+ (serve l'adattatore sulla presa ACC della radio)	 (telsizin ACC soketinde bağdaştırıcı gerekli)
+collegato, ma non arriva lo spettro	bağlı, ama spektrum gelmiyor
 non disponibile nella versione per Windows 7	Windows 7 sürümünde yok
 ripetuto	yinelendi
 handle non valido	geçersiz tanıtıcı

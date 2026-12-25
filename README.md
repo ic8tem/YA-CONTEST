@@ -18,6 +18,8 @@ larga oltre (1920×1080, con bandmap fissa).
   N+1 ordinato per errore tipico del modo, call history, locatori (CALL3, file VHF).
 - **Skimmer e panadapter**: CW e RTTY di tutta la banda ricevuta nella band map, da SDRplay, IC-7610 (USB 3), TCI
   o DLL ExtIO; ogni skimmer ha il suo interruttore.
+  Il panadapter si apre dal menu quando serve, anche dallo scopio di Icom, Kenwood e Yaesu o con un SDR sulla presa IF.
+- **Lingue**: finestre e manuale in 38 lingue.
 - **Radio**: CAT con Hamlib. YA-CONTEST apre la porta COM e Hamlib passa da un ponte interno, così CAT, PTT,
   CW e FSK possono usare la stessa porta (IC-7300). In alternativa rigctld.
 - **CW**: WinKeyer, DTR/RTS, tono audio o CAT. **RTTY**: ricezione con il motore IonoTTY (tre decodificatori,

@@ -54,10 +54,33 @@ stretto	แคบ
 Filtro {0} Hz	ฟิลเตอร์ {0} Hz
 radio remota (IP-TRX-CTRL)	วิทยุระยะไกล (IP-TRX-CTRL)
 scopio della radio	สโคปของวิทยุ
+audio della radio	เสียงของวิทยุ
+IF 12 kHz della radio	IF 12 kHz ของวิทยุ
+nessuna sorgente	ไม่มีแหล่ง
+ sulla IF {0} kHz	 ที่ IF {0} kHz
+Nessuna sorgente per lo spettro	ไม่มีแหล่งสำหรับสเปกตรัม
+In attesa dell'audio della radio…	กำลังรอเสียงของวิทยุ…
 IC-7610 spento	IC-7610 ปิดอยู่
 in attesa dei dati I/Q…	กำลังรอข้อมูล I/Q…
 {0} spento	{0} ปิดอยู่
 In attesa dei dati dell'SDR…	กำลังรอข้อมูลจาก SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	แพนอะแดปเตอร์: โมดูล VHF ใช้ SDR อยู่
+Aspetto che la radio si colleghi…	กำลังรอให้วิทยุเชื่อมต่อ…
+Panadapter: uso {0}	แพนอะแดปเตอร์: ใช้ {0}
+la radio non è collegata	วิทยุไม่ได้เชื่อมต่อ
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: ใช้ได้อีกครั้งแล้ว แพนอะแดปเตอร์หยุดอยู่ กด «เปิดใหม่»
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	การปรับเทียบ IF: ไม่มีสัญญาณแรงใกล้ความถี่ของวิทยุ
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	ปรับเทียบ IF ใน {0} แล้ว: ค่าแก้ {1} Hz (เดิมเลื่อนไป {2} Hz)
+Panadapter dall'audio della radio: {0}	แพนอะแดปเตอร์จากเสียงของวิทยุ: {0}
+Panadapter dalla IF 12 kHz: {0}	แพนอะแดปเตอร์จาก IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	ต้องใช้ Icom IC-7300, IC-7300MK2, IC-705 หรือ IC-9700 ที่ต่อด้วยสาย USB
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	เปิด «พอร์ตใช้ร่วม (บริดจ์ภายใน)» ใน การตั้งค่า › วิทยุ
+funziona solo in CW	ใช้ได้เฉพาะใน CW
+non durante la trasmissione	ใช้ไม่ได้ระหว่างการส่ง
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: ตั้งเองที่ MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (แล้วตั้งกลับเป็น AF ภายหลัง)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: หูฟังของพีซีใช้ไม่ได้ — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	วิทยุไม่กลับไปที่ CW จึงหยุดการส่ง: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz ใช้ได้เฉพาะใน CW
 IOTA ({0} gruppi)	IOTA ({0} กลุ่ม)
 {0} — elenco IOTA assente (groups.json)	{0} — ไม่มีรายการ IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	ไม่มีรายการ IOTA: ดาวน์โหลด groups.json และ dxcc_matches_one_iota.json จาก iota-world.org (Downloads) แล้ววางไว้ใน {0} — การตั้งค่า › ฐานข้อมูล
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nบนเซิร์ฟเวอร์: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	แพนอะแดปเตอร์จากวิทยุ: เปิด «พอร์ตใช้ร่วม (บริดจ์ภายใน)» ใน การตั้งค่า › วิทยุ
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	สโคปของ {0}: ต้องใช้ 115200 baud ทั้งในวิทยุ (CI-V USB Baud Rate) และในการตั้งค่า; ตอนนี้ {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	แพนอะแดปเตอร์จากวิทยุ: ต้องใช้ IP-TRX-CTRL, Icom ผ่าน LAN หรือ Icom ที่มีสโคปผ่าน USB (การตั้งค่า › วิทยุ)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	แพนอะแดปเตอร์จากวิทยุ: ต้องใช้ IP-TRX-CTRL หรือวิทยุ Icom, Kenwood หรือ Yaesu ที่ส่งสเปกตรัมไปยังพีซี (การตั้งค่า › วิทยุ)
+Panadapter dalla radio: {0}	แพนอะแดปเตอร์จากวิทยุ: {0}
+la radio Kenwood in rete non è avviata	วิทยุ Kenwood ผ่านเครือข่ายยังไม่เริ่มทำงาน
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	สโคปของ {0} ส่งออกเฉพาะที่ 115200 baud ทั้งในวิทยุและในการตั้งค่า; ตอนนี้ {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} ใช้กับ CAT หรือ PTT อยู่แล้ว: ที่นี่ต้องใช้พอร์ตของอะแดปเตอร์สโคป
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} ไม่ส่งสเปกตรัมทางสาย USB: ต้องใช้อะแดปเตอร์ที่ช่อง ACC (การตั้งค่า › วิทยุ › แพนอะแดปเตอร์, «Yaesu: พอร์ตของอะแดปเตอร์»)
+{0} non manda lo spettro al PC	{0} ไม่ส่งสเปกตรัมไปยังพีซี
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	ระยะไกล: เฉพาะคำสั่งและเสียง (ปิดแบนด์กว้างในการตั้งค่า)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	ระยะไกล: เฉพาะคำสั่งและเสียง — พักแบนด์กว้าง การเชื่อมต่อไม่เสถียร
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	เซิร์ฟเวอร์ IP-TRX-CTRL ไม่มีแพนอะแดปเตอร์ของวิทยุ ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ทำงานกับเสียงจากการ์ดเสียง ไม่ใช่กับวิทยุผ่านเครือข่าย
 diversity con la radio	diversity กับวิทยุ
 ricezione CW dall'SDR	การรับ CW จาก SDR
-Panadapter: l'SDR è in uso dal modulo VHF	แพนอะแดปเตอร์: โมดูล VHF ใช้ SDR อยู่
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	แพนอะแดปเตอร์: ยังไม่ได้ติดตั้ง API ของ SDRplay (ดาวน์โหลดจากเว็บไซต์ SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	แพนอะแดปเตอร์: เปิด SDRplay ใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (วิทยุ {1} dB, SDR {2} dB, หน่วง {3} ms)
@@ -131,7 +159,7 @@ ADESSO	ตอนนี้
 fra 1 minuto	ใน 1 นาที
  su {0} MHz	 ที่ {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ สเก็ดกับ {0} {1} ({2}z){3} — คลิก «ไป» ในโมดูล VHF
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	เบต้า: {0} ช่อง, {1} สปอต · {2} บรรทัด/วินาที = CW ถึง {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} ช่อง, {2} สปอต · {3} บรรทัด/วินาที = CW ถึง {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: อุปกรณ์ขอให้หยุดการส่ง
 SO2R: {0} pronto	SO2R: {0} พร้อม
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: อุปกรณ์ไม่ตอบ ?NAME/?FW (บางรุ่นไม่ตอบ): ยังคงส่งคำสั่งตามปกติ
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	เขียนลงโฟลเดอร์โปรแกรมไม่ได้: ดาวน์โหลดแพ็กเกจสำหรับระบบของคุณจากหน้ารีลีส
 È disponibile YA-CONTEST {0} (tu hai la {1}).	มี YA-CONTEST {0} แล้ว (คุณใช้ {1})
 forse {0}	อาจเป็น {0}
+da verificare	ต้องตรวจสอบ
 in QSO · 	ใน QSO · 
 QSY a {0} kHz	QSY ไป {0} kHz
 inserimento di {0}	การเพิ่ม {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	แบบ CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto	หมุนไปหาสถานีเองเมื่อรู้โลเคเตอร์
 TCI (SunSDR e compatibili)	TCI (SunSDR และรุ่นที่เข้ากันได้)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL ของ Winrad/HDSDR, Windows เท่านั้น)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	สเปกตรัมของวิทยุ (สโคป Icom ผ่าน USB หรือเครือข่าย, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	สเปกตรัมของวิทยุ (สโคป Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz ของ Icom ผ่านสาย USB (เฉพาะ CW, เบต้า)
+Audio della radio (circa 3 kHz)	เสียงของวิทยุ (ประมาณ 3 kHz)
+diritto	ปกติ
+rovesciato	กลับด้าน
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	กลับด้านใน HF, ปกติตั้งแต่ 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	ปกติใน HF, กลับด้านตั้งแต่ 50 MHz
 Radio, keyer e audio	วิทยุ คีย์เยอร์ และเสียง
 Radio (CAT con Hamlib)	วิทยุ (CAT ด้วย Hamlib)
 Collegamento	การเชื่อมต่อ
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	กึ�
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	จัดกึ่งกลางใหม่เฉพาะเมื่อความถี่ออกนอกแบนด์ที่รับ
 Panadapter (spettro e cascata)	แพนอะแดปเตอร์ (สเปกตรัมและวอเตอร์ฟอลล์)
 Sorgente I/Q	แหล่ง I/Q
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: RSP ในแท็บ «SDRplay ในการรับ CW» TCI: SunSDR กับ ExpertSDR ExtIO: DLL ของเครื่องรับของคุณ เหมือนใน HDSDR IC-7610: เอาต์พุต I/Q ของช่อง USB 3 ด้านหลัง (1.92 MS/s ประมาณ ±960 kHz รอบความถี่วิทยุ; ถ้าใช้ทรานสเวอร์เตอร์ของวิทยุจะเห็นความถี่จริง) IC-7610 รับได้ถึง 60 MHz: เหนือ 6 m (144 MHz ขึ้นไป) ต้องใช้ทรานสเวอร์เตอร์ของวิทยุ (แท็บ «ทรานสเวอร์เตอร์») ไม่เช่นนั้นแพนอะแดปเตอร์จะแสดงคำเตือนแทนสเกล
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: RSP ในแท็บ «SDRplay ในการรับ CW» TCI: SunSDR กับ ExpertSDR ExtIO: DLL ของเครื่องรับของคุณ เหมือนใน HDSDR IC-7610: เอาต์พุต I/Q ของช่อง USB 3 ด้านหลัง (1.92 MS/s ประมาณ ±960 kHz รอบความถี่วิทยุ; ถ้าใช้ทรานสเวอร์เตอร์ของวิทยุจะเห็นความถี่จริง) IC-7610 รับได้ถึง 60 MHz: เหนือ 6 m (144 MHz ขึ้นไป) ต้องใช้ทรานสเวอร์เตอร์ของวิทยุ (แท็บ «ทรานสเวอร์เตอร์») ไม่เช่นนั้นแพนอะแดปเตอร์จะแสดงคำเตือนแทนสเกล ถ้าแหล่งที่เลือกไม่เริ่มทำงาน แพนอะแดปเตอร์จะยังเปิดได้: ใช้สโคปของวิทยุถ้ามี ไม่เช่นนั้นใช้เสียงของวิทยุ
+SDR sulla presa IF della radio	SDR ที่ช่อง IF ของวิทยุ
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR ฟังเอาต์พุต IF ของวิทยุและอยู่คงที่ตรงนั้น (Elecraft K3 และรุ่นคล้ายกัน)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	สำหรับ SDRplay และ ExtIO SDR จะจูนที่ IF เพียงครั้งเดียว ความถี่จริงคำนวณจากความถี่ของวิทยุ การคลิกบนสเปกตรัมจะเลื่อนวิทยุ ไม่ใช่ SDR และสปอตของสกิมเมอร์จะมีความถี่จริง จะเห็นสถานีรอบ ๆ ความถี่ของวิทยุ
+IF della radio (kHz)	IF ของวิทยุ (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215 สำหรับวิทยุรุ่นอื่น ดูค่าในคู่มือหรือในบล็อกไดอะแกรม (เอาต์พุต IF OUT)
+Verso dello spettro sulla IF	ทิศทางของสเปกตรัมที่ IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	ถ้าสถานีที่อยู่สูงกว่าวิทยุปรากฏอยู่ด้านล่าง ให้เลือกทิศทางตรงข้าม
+Correzione IF in CW (Hz)	ค่าแก้ IF ใน CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	วิทยุเลื่อน IF เล็กน้อยตามโหมดและฟิลเตอร์ จูนไปที่สถานีที่รู้ความถี่: ถ้าบนสเปกตรัมเลื่อนไปจากเส้นของวิทยุ ให้กด «ปรับเทียบที่นี่» ในแพนอะแดปเตอร์ หรือใส่ค่าต่างที่นี่
+Correzione IF in SSB (Hz)	ค่าแก้ IF ใน SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	ค่าแก้ IF ใน RTTY และดิจิทัล (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: ค่าแก้ (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	แหล่ง «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 และ IC-9700 ผ่านสาย USB วิทยุจะรับใน AM (แบนด์วิดท์ 10 kHz) และกลับไปที่ CW ทุกครั้งที่ส่งข้อความ ฟัง CW จากหูฟังของพีซี เมื่อปิด วิทยุจะกลับเป็นเหมือนเดิม ใน IC-9700 ต้องเปลี่ยนเอาต์พุตเองในเมนู
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: กลับด้านสเปกตรัม
+scambia sopra e sotto	สลับด้านบนกับด้านล่าง
 Panadapter nel modulo VHF	แพนอะแดปเตอร์ในโมดูล VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	มอบ SDR ให้โมดูล YA-CONTEST-VHF เมื่อมันเปิดแพนอะแดปเตอร์
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	เปิด SDRplay หรือ IC-7610 ได้ครั้งละหนึ่งโปรแกรมเท่านั้น เลือก: เมื่อโมดูล VHF เปิดแพนอะแดปเตอร์ ที่นี่จะปิด (รวมถึงการรับ CW จาก SDR); เปิดที่นี่อีกครั้งจะดึงกลับจากโมดูล ไม่เลือก: โมดูลจะได้รับคำตอบว่าไม่
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: ไลบรารี D3XX
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}ว่าง = ค้นหา FTD3XX.dll (Windows), libftd3xx.so (Linux) หรือ libftd3xx.dylib (macOS) ในพาธมาตรฐาน; หรือระบุไฟล์หรือโฟลเดอร์
 Libreria D3XX trovata. 	พบไลบรารี D3XX แล้ว 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	ไม่พบไลบรารี D3XX ของ FTDI: ติดตั้งไดรเวอร์ D3XX จากเว็บไซต์ FTDI (ไม่ได้รวมอยู่ใน YA-CONTEST) 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: ไลบรารี FTDI
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}สำหรับ «สเปกตรัมของวิทยุ» ของ FT-710 เว้นว่าง = พาธมาตรฐานและโฟลเดอร์ของโปรแกรม; ไม่เช่นนั้นให้ระบุโฟลเดอร์ที่มีไลบรารี ในวิทยุ: ตั้ง OPERATION SETTING › GENERAL › SCU-LAN10 เป็น ON แล้วปิด เปิดวิทยุใหม่ และเสียบสาย USB อีกครั้ง
+Librerie FTDI trovate. 	พบไลบรารี FTDI แล้ว 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	ไม่พบไลบรารี FTDI: ดาวน์โหลด D2XX และ LibFT4222 จากเว็บไซต์ FTDI (ไม่ได้รวมอยู่ใน YA-CONTEST) 
+Yaesu: porta dell'adattatore	Yaesu: พอร์ตของอะแดปเตอร์
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 และ FTDX101 ไม่ส่งสเปกตรัมทางสาย USB: ต้องใช้อะแดปเตอร์ที่ช่อง ACC ด้านหลัง (โปรเจกต์ Yaesu_ACC_Spectrum ของ MM5AGM) เป็นคนละพอร์ตกับ CAT
 TCI: ricevitore	TCI: เครื่องรับ
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = เครื่องแรก ที่อยู่คือที่ตั้งใน «แอดเดรส TCI»; ต้องเปิดใช้ TCI ใน ExpertSDR
 TCI: larghezza dell'I/Q	TCI: ความกว้างของ I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY	สกิมเมอร์ RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	ถอดรหัสสถานี RTTY ทั้งแบนด์ที่รับได้ (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd และ 170 Hz ในคอนเทสต์ที่มี RTTY สปอต SKM ใช้ความถี่ของ mark; คลิกครั้งเดียววิทยุจะไปตำแหน่งที่ถูกต้องทั้งใน FSK และใน AFSK บน LSB
 Skimmer CW dallo scopio (beta)	สกิมเมอร์ CW จากสโคป (เบต้า)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	ทดลอง: อ่าน CW จากสโคปของวิทยุ (IC-7300 และ Icom รุ่นอื่น) โดยไม่ใช้ SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	ต้องใช้แหล่ง «สเปกตรัมของวิทยุ» สโคปส่งเพียงไม่กี่บรรทัดต่อวินาที: ต้องใช้ประมาณสองบรรทัดต่อหนึ่งจุด จึงอ่านได้เฉพาะ CW ช้า (20 บรรทัด/วินาที = 12 คำต่อนาที) ควรใช้หน้าต่างแคบและตั้งสโคปเป็น «Fast»
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	อ่าน CW จากสโคปของวิทยุ (Icom, Kenwood, Yaesu) โดยไม่ใช้ SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	ทำงานเองเมื่อสเปกตรัมของวิทยุเปิดอยู่และกว้างกว่า 3 kHz เมื่อใช้โครงข่าย DeepCW ความเร็วสูงสุดเป็นคำต่อนาทีจะประมาณเท่ากับจำนวนบรรทัดต่อวินาทีของสโคป (30 บรรทัด/วินาที = 30 WPM); ถ้าไม่ใช้โครงข่ายจะได้ประมาณครึ่งหนึ่ง ควรตั้งสโคปเป็น «Fast»
 Canali dello skimmer CW	ช่องของสกิมเมอร์ CW
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	จำนวนคลื่นพาห์ที่ถอดรหัสพร้อมกัน แรงที่สุดก่อน (ช่องมากขึ้น = พีซีทำงานหนักขึ้น)
 SNR minimo dello skimmer (dB)	SNR ต่ำสุดของสกิมเมอร์ (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	แก้ไขการพัก
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	เวลาเริ่มและจบเป็น UTC คั่นด้วยขีด: «วว/ดด hh:mm - วว/ดด hh:mm» (หรือเพียง «hh:mm - hh:mm») เวลาจบว่าง = กำลังพักอยู่ หลังเครื่องหมายอัฒภาคใส่หมายเหตุได้ (ไม่บังคับ)
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	การพักไม่ถูกต้อง: พิมพ์ «วว/ดด hh:mm - วว/ดด hh:mm»
 Elenco	รายการ
+Tara qui	ปรับเทียบที่นี่
+Riapri	เปิดใหม่
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	คอนเทสต์ VHF: คอลัมน์ที่มีข้อความ ON4KST ที่ระบุความถี่และสปอตของแบนด์
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF ของวิทยุ: จูนสถานีที่แรงให้ตรง (ใน SSB และ RTTY ใช้คลื่นพาห์ที่ซีโรบีต) แล้วกด โปรแกรมจะวัดว่าเห็นเลื่อนไปเท่าใดและบันทึกค่าแก้สำหรับโหมดนี้
+Riapri con {0}	เปิดใหม่ด้วย {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — แพนอะแดปเตอร์หยุดอยู่
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) และคลัสเตอร์ ({1}) · {2} · คลิก = QSY
 Clic: QSY a {0} kHz e {1} nel campo	คลิก: QSY ไป {0} kHz และใส่ {1} ในช่อง
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	ไม่มีข้อความ ON4KST ที่มีความถี่หรือสปอตในแบนด์นี้ (แชตมาจากโมดูล YA-CONTEST-VHF)
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	ระดับฐานที่ตามสัญญาณรบกวน (ปิดเป็นค่าเริ่มต้น: สเกลคงที่)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	ถอดรหัส CW ทั้งแบนด์ที่รับได้และใส่คอลซายน์ลงแบนด์แมป (SKM, ข้าวหลามตัดสีฟ้าอ่อน; บีคอนสีอำพัน)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	ถอดรหัสสถานี RTTY ทั้งแบนด์ที่รับได้ (45 Bd, 170 Hz) และใส่คอลซายน์ลงแบนด์แมปที่ความถี่ mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	ทดลอง: อ่าน CW จากบรรทัดของสโคปวิทยุ ถ้ามีไม่กี่บรรทัดต่อวินาทีจะอ่านได้เฉพาะ CW ช้า
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	ทดลอง: อ่าน CW จากบรรทัดของสโคปวิทยุ เมื่อใช้ DeepCW จะอ่าน CW ได้ถึงประมาณหนึ่งคำต่อนาทีต่อทุกหนึ่งบรรทัดต่อวินาที; ตัวถอดรหัสแบบเดิมได้ประมาณครึ่งหนึ่ง
 clic = QSY · destro = split TX	คลิก = QSY · ขวา = split TX
 Apri le impostazioni…	เปิดการตั้งค่า…
 base {0} dB · {1} dB	ฐาน {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (รักษาการเชื่อม
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: ผู้ดูแลปิดใช้งานผู้ใช้นี้ (##UE0)
 LAN stato {0}: {1}	สถานะ LAN {0}: {1}
 Il comando deve essere "##…;"	คำสั่งต้องเป็น "##…;"
+scopio di {0}: la radio in rete non è collegata	สโคปของ {0}: วิทยุผ่านเครือข่ายไม่ได้เชื่อมต่อ
+scopio di {0}: nessuna riga ({1}	สโคปของ {0}: ไม่มีบรรทัด ({1}
+sulla radio dev'essere visibile lo spettro	ต้องแสดงสเปกตรัมบนวิทยุ
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	บนวิทยุต้องเปิดสเปกตรัมและปิด EXPAND
+sulla radio lo spettro dev'essere acceso	บนวิทยุต้องเปิดสเปกตรัม
+; servono 115200 baud)	; ต้องใช้ 115200 baud)
 scegli DTR o RTS per il CW	เลือก DTR หรือ RTS สำหรับ CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	วิทยุนี้หรือ Hamlib รุ่นนี้ส่ง CW ผ่าน CAT ไม่ได้
 scegli DTR o RTS per l'FSK	เลือก DTR หรือ RTS สำหรับ FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP ควบคุมวิทยุ 1 
 porta del dispositivo SO2R non aperta	ไม่ได้เปิดพอร์ตของอุปกรณ์ SO2R
 comando OTRSP vuoto o più lungo di 15 caratteri	คำสั่ง OTRSP ว่างหรือยาวเกิน 15 อักขระ
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: ไม่เปลี่ยนโฟกัสการส่งระหว่างที่กำลังส่ง
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	ไม่พบไลบรารี FTDI (D2XX และ LibFT4222): ดาวน์โหลดได้จากเว็บไซต์ FTDI ไม่ได้รวมอยู่ใน YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	ไม่พบช่องสเปกตรัมของวิทยุ (FT4222, ข้อผิดพลาด {0}) หรือมีโปรแกรมอื่นใช้อยู่
+FT4222: avvio non riuscito (errore {0})	FT4222: เริ่มทำงานไม่สำเร็จ (ข้อผิดพลาด {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: อ่านไม่สำเร็จ (ข้อผิดพลาด {0})
+scopio di {0}: {1}	สโคปของ {0}: {1}
+nessuna riga	ไม่มีบรรทัด
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (ในวิทยุ: ตั้ง OPERATION SETTING › GENERAL › SCU-LAN10 เป็น ON แล้วปิดและเปิดวิทยุใหม่ จากนั้นถอดและเสียบสาย USB อีกครั้ง)
+ (serve l'adattatore sulla presa ACC della radio)	 (ต้องใช้อะแดปเตอร์ที่ช่อง ACC ของวิทยุ)
+collegato, ma non arriva lo spettro	เชื่อมต่อแล้ว แต่ไม่มีสเปกตรัมส่งมา
 non disponibile nella versione per Windows 7	ใช้ไม่ได้ในรุ่นสำหรับ Windows 7
 ripetuto	ซ้ำ
 handle non valido	แฮนเดิลไม่ถูกต้อง

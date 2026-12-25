@@ -54,10 +54,33 @@ stretto	þröng
 Filtro {0} Hz	Sía {0} Hz
 radio remota (IP-TRX-CTRL)	fjarstýrð stöð (IP-TRX-CTRL)
 scopio della radio	skjár stöðvarinnar
+audio della radio	hljóð stöðvarinnar
+IF 12 kHz della radio	IF 12 kHz stöðvarinnar
+nessuna sorgente	engin uppspretta
+ sulla IF {0} kHz	 á IF {0} kHz
+Nessuna sorgente per lo spettro	Engin uppspretta fyrir rófið
+In attesa dell'audio della radio…	Beðið eftir hljóði stöðvarinnar…
 IC-7610 spento	Slökkt á IC-7610
 in attesa dei dati I/Q…	beðið eftir I/Q-gögnum…
 {0} spento	{0}: slökkt
 In attesa dei dati dell'SDR…	Beðið eftir gögnum frá SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR er í notkun hjá VHF-einingunni
+Aspetto che la radio si colleghi…	Beðið eftir að stöðin tengist…
+Panadapter: uso {0}	Panadapter: nota {0}
+la radio non è collegata	stöðin er ekki tengd
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: aftur tiltækt. Panadapter stöðvaður, ýttu á «Opna aftur».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Kvörðun IF: ekkert sterkt merki nálægt tíðni stöðvarinnar
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kvarðað í {0}: leiðrétting {1} Hz (var hliðrað um {2} Hz)
+Panadapter dall'audio della radio: {0}	Panadapter úr hljóði stöðvarinnar: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapter úr IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	þarf Icom IC-7300, IC-7300MK2, IC-705 eða IC-9700 á USB-kaplinum
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	kveiktu á «Sameiginlegt tengi (innri brú)» í Stillingar › Stöð
+funziona solo in CW	virkar aðeins í CW
+non durante la trasmissione	ekki meðan á sendingu stendur
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: stilltu handvirkt MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (og svo aftur AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: heyrnartól tölvunnar ekki tiltæk — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Stöðin fór ekki aftur í CW, sending stöðvuð: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz gildir aðeins í CW
 IOTA ({0} gruppi)	IOTA ({0} hópar)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lista vantar (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lista vantar: sæktu groups.json og dxcc_matches_one_iota.json af iota-world.org (Downloads) og settu í {0} — Stillingar › Gagnagrunnar
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nÁ þjóninum: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapter úr stöðinni: kveiktu á «Sameiginlegt tengi (innri brú)» í Stillingar › Stöð
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	Skjár {0}: þarf 115200 baud, í stöðinni (CI-V USB Baud Rate) og í stillingunum; nú {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapter úr stöðinni: þarf IP-TRX-CTRL, Icom um LAN-net eða Icom með skjá um USB (Stillingar › Stöð)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapter úr stöðinni: þarf IP-TRX-CTRL eða Icom-, Kenwood- eða Yaesu-stöð sem sendir rófið í tölvuna (Stillingar › Stöð)
+Panadapter dalla radio: {0}	Panadapter úr stöðinni: {0}
+la radio Kenwood in rete non è avviata	Kenwood-stöðin á neti er ekki ræst
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	skjár {0} virkar aðeins á 115200 baud, í stöðinni og í stillingunum; nú {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} er þegar í notkun fyrir CAT eða PTT: hér þarf tengi breytistykkisins fyrir skjáinn
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} sendir ekki rófið um USB-kapalinn: það þarf breytistykki á ACC-tengið (Stillingar › Stöð › Panadapter, «Yaesu: tengi breytistykkis»)
+{0} non manda lo spettro al PC	{0} sendir ekki rófið í tölvuna
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Fjarstöð: aðeins skipanir og hljóð (slökkt á breiðbandi í stillingunum)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Fjarstöð: aðeins skipanir og hljóð — breiðband í bið, óstöðug tenging
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL-þjónninn hefur ekki panadapter stöðvarinnar ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity vinnur með hljóði hljóðkortsins, ekki með nettengdri stöð
 diversity con la radio	diversity með stöðinni
 ricezione CW dall'SDR	CW-móttaka úr SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR er í notkun hjá VHF-einingunni
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API ekki uppsett (fæst á vef SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: kveiktu á SDRplay í Stillingar › Stöð, keyer og hljóð
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (stöð {1} dB, SDR {2} dB, töf {3} ms)
@@ -131,7 +159,7 @@ ADESSO	NÚNA
 fra 1 minuto	eftir 1 mínútu
  su {0} MHz	 á {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked við {0} {1} ({2}z){3} — smelltu á «Fara» í VHF-einingunni
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: {0} rásir, {1} spot · {2} línur/s = CW allt að {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} rásir, {2} spot · {3} línur/s = CW allt að {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: tækið bað um að sendingin yrði stöðvuð
 SO2R: {0} pronto	SO2R: {0} tilbúið
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: tækið svarar ekki ?NAME/?FW (sum gera það ekki): skipanir eru samt sendar
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Ekki er hægt að skrifa í forritsmöppuna: sæktu pakkann fyrir kerfið þitt af síðu útgáfunnar.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} er fáanlegt (þú ert með {1}).
 forse {0}	kannski {0}
+da verificare	þarf að athuga
 in QSO · 	í QSO · 
 QSY a {0} kHz	QSY á {0} kHz
 inserimento di {0}	innsláttur {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest-stíll
 Gira da solo verso la stazione quando il suo locatore è noto	Snýst sjálfkrafa í átt að stöðinni þegar lokator hennar er þekktur
 TCI (SunSDR e compatibili)	TCI (SunSDR og samhæfðar)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-DLL, aðeins Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Róf stöðvarinnar (Icom-skjár um USB eða net, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Róf stöðvarinnar (skjár Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz úr Icom um USB-kapal (aðeins CW, beta)
+Audio della radio (circa 3 kHz)	Hljóð stöðvarinnar (um 3 kHz)
+diritto	rétt
+rovesciato	öfugt
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	öfugt á HF, rétt frá 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	rétt á HF, öfugt frá 50 MHz
 Radio, keyer e audio	Stöð, keyer og hljóð
 Radio (CAT con Hamlib)	Stöð (CAT með Hamlib)
 Collegamento	Tenging
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	miðja 
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Miðjast aðeins aftur ef tíðnin fer út fyrir móttekna bandið.
 Panadapter (spettro e cascata)	Panadapter (róf og fossrit)
 Sorgente I/Q	I/Q-uppspretta
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: RSP-tækið á flipanum «SDRplay í CW-móttöku». TCI: SunSDR með ExpertSDR. ExtIO: DLL viðtækisins þíns, eins og í HDSDR. IC-7610: I/Q-útgangur USB 3-tengisins að aftan (1,92 MS/s, um ±960 kHz í kringum tíðni stöðvarinnar; með transverter stöðvarinnar sjást réttu tíðnirnar). IC-7610 tekur við allt að 60 MHz: ofan við 6 m (144 MHz og hærra) þarf transverter stöðvarinnar (flipinn «Transverter»), annars sýnir panadapter viðvörun í stað kvarðans.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: RSP-tækið á flipanum «SDRplay í CW-móttöku». TCI: SunSDR með ExpertSDR. ExtIO: DLL viðtækisins þíns, eins og í HDSDR. IC-7610: I/Q-útgangur USB 3-tengisins að aftan (1,92 MS/s, um ±960 kHz í kringum tíðni stöðvarinnar; með transverter stöðvarinnar sjást réttu tíðnirnar). IC-7610 tekur við allt að 60 MHz: ofan við 6 m (144 MHz og hærra) þarf transverter stöðvarinnar (flipinn «Transverter»), annars sýnir panadapter viðvörun í stað kvarðans. Ef valin uppspretta fer ekki í gang opnast panadapter samt: með skjá stöðvarinnar ef hann er til staðar, annars með hljóði hennar.
+SDR sulla presa IF della radio	SDR á IF-tengi stöðvarinnar
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR hlustar á IF-útganginn og er þar kyrrt (Elecraft K3 og svipaðar)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	Fyrir SDRplay og ExtIO. SDR er stillt á IF aðeins einu sinni; raunverulegu tíðnirnar eru reiknaðar út frá tíðni stöðvarinnar. Smellur á rófið færir stöðina, aldrei SDR, og spot frá skimmer eru með raunverulegri tíðni. Stöðvarnar sjást í kringum tíðni stöðvarinnar þinnar.
+IF della radio (kHz)	IF stöðvarinnar (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Fyrir aðrar stöðvar er gildið í handbókinni eða á blokkarmyndinni (útgangur IF OUT).
+Verso dello spettro sulla IF	Stefna rófsins á IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Ef stöð sem er ofar en þín tíðni birtist fyrir neðan skaltu velja gagnstæða stefnu.
+Correzione IF in CW (Hz)	IF-leiðrétting í CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Stöðin hliðrar IF svolítið eftir mótun og síu. Stilltu á þekkta stöð: ef hún er hliðruð á rófinu miðað við línu stöðvarinnar þinnar skaltu ýta á «Kvarða hér» í panadapter eða skrifa mismuninn hér.
+Correzione IF in SSB (Hz)	IF-leiðrétting í SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	IF-leiðrétting í RTTY og stafrænum mótunum (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: leiðrétting (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Uppspretta «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 og IC-9700 á USB-kaplinum. Stöðin tekur á móti í AM (10 kHz bandbreidd) og fer aftur í CW fyrir hver skilaboð; hlustað er á CW í heyrnartólum tölvunnar. Við lokun fer stöðin aftur í fyrra horf. Á IC-9700 er útganginum breytt handvirkt í valmyndinni.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: öfugt róf
+scambia sopra e sotto	víxla ofan og neðan
 Panadapter nel modulo VHF	Panadapter í VHF-einingunni
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	láta YA-CONTEST-VHF-eininguna fá SDR þegar hún opnar panadapter sinn
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Aðeins eitt forrit í einu getur opnað SDRplay eða IC-7610. Hakað við: þegar VHF-einingin opnar panadapter lokast hann hér (líka CW-móttaka úr SDR); sé hann opnaður hér aftur er hann tekinn af einingunni. Slökkt: einingin fær neitun.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX-safn
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Tómt = leitar að FTD3XX.dll (Windows), libftd3xx.so (Linux) eða libftd3xx.dylib (macOS) á stöðluðum slóðum; annars skráin eða mappan.
 Libreria D3XX trovata. 	D3XX-safn fannst. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	D3XX-safn FTDI fannst EKKI: settu upp D3XX-rekilinn af vef FTDI (hann fylgir ekki YA-CONTEST). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI-söfn
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}Fyrir «Róf stöðvarinnar» á FT-710. Autt = staðlaðar slóðir og mappa forritsins; annars mappan sem geymir söfnin. Í stöðinni: OPERATION SETTING › GENERAL › SCU-LAN10 á ON, slökktu svo á henni, kveiktu aftur og tengdu USB-kapalinn á ný.
+Librerie FTDI trovate. 	FTDI-söfn fundust. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI-söfn fundust EKKI: sæktu D2XX og LibFT4222 á vef FTDI (þau fylgja ekki YA-CONTEST). 
+Yaesu: porta dell'adattatore	Yaesu: tengi breytistykkis
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 og FTDX101 senda ekki rófið um USB-kapalinn: það þarf breytistykki á ACC-tengið að aftan (verkefnið Yaesu_ACC_Spectrum eftir MM5AGM). Þetta er annað tengi en CAT-tengið.
 TCI: ricevitore	TCI: viðtæki
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = það fyrsta. Vistfangið er það sem er í «TCI-vistfang»; kveikja þarf á TCI í ExpertSDR.
 TCI: larghezza dell'I/Q	TCI: breidd I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	afkóðar RTTY-stöðvar á öllu móttekna bandinu (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd og 170 Hz, í keppnum sem hafa RTTY. SKM-spot eru á tíðni mark; með einum smelli fer stöðin á réttan stað bæði í FSK og í AFSK á LSB.
 Skimmer CW dallo scopio (beta)	CW-skimmer af skjá stöðvarinnar (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	á tilraunastigi: les CW af skjá stöðvarinnar (IC-7300 og aðrar Icom), án SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	Þarf uppsprettuna «Róf stöðvarinnar». Skjárinn sendir fáar línur á sekúndu: það þarf um tvær línur á punkt, svo aðeins hægt CW er lesið (20 línur/s = 12 orð á mínútu). Best er að hafa þröngan glugga og skjáinn á «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	les CW af skjá stöðvarinnar (Icom, Kenwood, Yaesu), án SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Vinnur sjálfkrafa þegar róf stöðvarinnar er opið og breiðara en 3 kHz. Með DeepCW-tauganetinu er mesti hraði í orðum á mínútu um það bil jafn línum skjásins á sekúndu (30 línur/s = 30 WPM); án netsins um helmingur. Best er að hafa skjáinn á «Fast».
 Canali dello skimmer CW	Rásir CW-skimmersins
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Burðarbylgjur sem eru afkóðaðar samtímis, þær sterkustu fyrst (fleiri rásir = meiri vinna fyrir tölvuna).
 SNR minimo dello skimmer (dB)	Lágmarks-SNR skimmersins (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Breyta hléi
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Upphaf og lok í UTC, aðskilin með bandstriki: «dd/mm kk:mm - dd/mm kk:mm» (eða bara «kk:mm - kk:mm»). Tóm lok = hlé stendur yfir. Á eftir semíkommu má setja athugasemd.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ógilt hlé: skrifaðu «dd/mm kk:mm - dd/mm kk:mm»
 Elenco	Listi
+Tara qui	Kvarða hér
+Riapri	Opna aftur
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF-keppnir: dálkur með ON4KST-skilaboðum sem nefna tíðni og spot á tíðnisviðinu
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF stöðvarinnar: stilltu vandlega á sterka stöð (í SSB og RTTY burðarbylgju, á núllslætti) og ýttu. Forritið mælir hversu hliðruð hún birtist og vistar leiðréttinguna fyrir þessa mótun
+Riapri con {0}	Opna aftur með {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter stöðvaður
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) og cluster ({1}) · {2} · smellur = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Smellur: QSY á {0} kHz og {1} í reitinn
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Engin ON4KST-skilaboð með tíðni og engin spot á þessu tíðnisviði (spjallið kemur úr YA-CONTEST-VHF-einingunni).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Grunnstig sem fylgir suðinu (sjálfgefið slökkt: fastur kvarði)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Afkóðar CW á öllu móttekna bandinu og setur kallmerkin í bandmap (SKM, ljósblár tígull; vitar gulbrúnir)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Afkóðar RTTY-stöðvar á öllu móttekna bandinu (45 Bd, 170 Hz) og setur kallmerkin í bandmap á tíðni mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Á tilraunastigi: les CW úr línum skjás stöðvarinnar. Með fáum línum á sekúndu er aðeins hægt CW lesið
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Á tilraunastigi: les CW úr línum skjás stöðvarinnar. Með DeepCW er CW lesið upp að um einu orði á mínútu fyrir hverja línu á sekúndu; með hefðbundna afkóðaranum um helmingi þess
 clic = QSY · destro = split TX	smellur = QSY · hægri = split TX
 Apri le impostazioni…	Opna stillingar…
 base {0} dB · {1} dB	grunnur {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (viðhald tengingar)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: kerfisstjóri gerði notandann óvirkan (##UE0)
 LAN stato {0}: {1}	LAN staða {0}: {1}
 Il comando deve essere "##…;"	Skipunin þarf að vera "##…;"
+scopio di {0}: la radio in rete non è collegata	skjár {0}: stöðin á neti er ekki tengd
+scopio di {0}: nessuna riga ({1}	skjár {0}: engar línur ({1}
+sulla radio dev'essere visibile lo spettro	rófið þarf að vera sýnilegt á stöðinni
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	á stöðinni þarf að vera kveikt á rófinu og slökkt á EXPAND
+sulla radio lo spettro dev'essere acceso	á stöðinni þarf að vera kveikt á rófinu
+; servono 115200 baud)	; þarf 115200 baud)
 scegli DTR o RTS per il CW	veldu DTR eða RTS fyrir CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	þessi stöð eða þessi útgáfa Hamlib sendir ekki CW um CAT
 scegli DTR o RTS per l'FSK	veldu DTR eða RTS fyrir FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP stýrir stöð 1 eða stöð 2
 porta del dispositivo SO2R non aperta	tengi SO2R-tækisins ekki opið
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP-skipun tóm eða lengri en 15 stafir
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: sendingarfókus er ekki breytt meðan á sendingu stendur
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI-söfn (D2XX og LibFT4222) fundust ekki: þau eru sótt á vef FTDI og fylgja ekki YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	stöðin sýnir ekki tengið fyrir rófið (FT4222, villa {0}), eða annað forrit er að nota það
+FT4222: avvio non riuscito (errore {0})	FT4222: ræsing mistókst (villa {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: lestur mistókst (villa {0})
+scopio di {0}: {1}	skjár {0}: {1}
+nessuna riga	engar línur
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (í stöðinni: OPERATION SETTING › GENERAL › SCU-LAN10 á ON, slökktu svo og kveiktu á stöðinni og taktu USB-kapalinn úr og tengdu hann aftur)
+ (serve l'adattatore sulla presa ACC della radio)	 (þarf breytistykkið á ACC-tengi stöðvarinnar)
+collegato, ma non arriva lo spettro	tengt, en rófið berst ekki
 non disponibile nella versione per Windows 7	ekki til í útgáfunni fyrir Windows 7
 ripetuto	endurtekið
 handle non valido	ógilt handle

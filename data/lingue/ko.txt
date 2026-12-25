@@ -54,10 +54,33 @@ stretto	좁게
 Filtro {0} Hz	필터 {0} Hz
 radio remota (IP-TRX-CTRL)	원격 무선기(IP-TRX-CTRL)
 scopio della radio	무선기 스코프
+audio della radio	무선기 오디오
+IF 12 kHz della radio	무선기의 IF 12 kHz
+nessuna sorgente	소스 없음
+ sulla IF {0} kHz	 IF {0} kHz
+Nessuna sorgente per lo spettro	스펙트럼 소스 없음
+In attesa dell'audio della radio…	무선기 오디오 대기 중…
 IC-7610 spento	IC-7610 꺼짐
 in attesa dei dati I/Q…	I/Q 데이터 대기 중…
 {0} spento	{0} 꺼짐
 In attesa dei dati dell'SDR…	SDR 데이터 대기 중…
+Panadapter: l'SDR è in uso dal modulo VHF	팬어댑터: SDR을 VHF 모듈이 사용 중입니다
+Aspetto che la radio si colleghi…	무선기 연결을 기다리는 중…
+Panadapter: uso {0}	팬어댑터: {0} 사용
+la radio non è collegata	무선기가 연결되지 않았습니다
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: 다시 쓸 수 있습니다. 팬어댑터가 멈춰 있으니 «다시 열기»를 누르세요.
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF 교정: 무선기 주파수 근처에 강한 신호가 없습니다
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0}에서 IF 교정 완료: 보정 {1} Hz(어긋남 {2} Hz였음)
+Panadapter dall'audio della radio: {0}	무선기 오디오의 팬어댑터: {0}
+Panadapter dalla IF 12 kHz: {0}	IF 12 kHz의 팬어댑터: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB 케이블로 연결된 Icom IC-7300, IC-7300MK2, IC-705 또는 IC-9700이 필요합니다
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	설정 › 무선기에서 «공유 포트(내부 브리지)»를 켜세요
+funziona solo in CW	CW에서만 작동합니다
+non durante la trasmissione	송신 중에는 쓸 수 없습니다
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: MENU › SET › Connectors › USB AF/IF Output › Output Select = IF를 직접 설정하세요(끝나면 다시 AF로)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC 헤드폰을 쓸 수 없음 — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	무선기가 CW로 돌아오지 않아 송신을 중단했습니다: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz는 CW에서만 쓸 수 있습니다
 IOTA ({0} gruppi)	IOTA({0}개 그룹)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA 목록 없음(groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA 목록 없음: iota-world.org(Downloads)에서 groups.json과 dxcc_matches_one_iota.json을 내려받아 {0}에 넣으세요 — 설정 › 데이터베이스
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\n서버 쪽: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	무선기의 팬어댑터: 설정 › 무선기에서 «공유 포트(내부 브리지)»를 켜세요
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} 스코프: 무선기(CI-V USB Baud Rate)와 설정 모두 115200 baud여야 합니다. 현재 {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	무선기의 팬어댑터: IP-TRX-CTRL, LAN 연결 Icom 또는 USB 스코프를 지원하는 Icom이 필요합니다(설정 › 무선기)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	무선기의 팬어댑터: IP-TRX-CTRL 또는 스펙트럼을 PC로 보내는 Icom, Kenwood, Yaesu 무선기가 필요합니다(설정 › 무선기)
+Panadapter dalla radio: {0}	무선기의 팬어댑터: {0}
+la radio Kenwood in rete non è avviata	네트워크 연결 Kenwood 무선기가 시작되지 않았습니다
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} 스코프는 무선기와 설정 모두 115200 baud일 때만 나옵니다. 현재 {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0}은(는) 이미 CAT 또는 PTT에 쓰이고 있습니다: 여기에는 스코프 어댑터의 포트를 넣어야 합니다
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0}은(는) USB 케이블로 스펙트럼을 보내지 않습니다: ACC 단자에 연결하는 어댑터가 필요합니다(설정 › 무선기 › 팬어댑터, «Yaesu: 어댑터 포트»)
+{0} non manda lo spettro al PC	{0}은(는) 스펙트럼을 PC로 보내지 않습니다
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	원격: 명령과 오디오만(설정에서 광대역 꺼짐)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	원격: 명령과 오디오만 — 연결이 불안정하여 광대역 중단됨
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL 서버에 무선기 팬어댑터가 없습니다({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: 다이버시티는 사운드 카드 오디오로 동작하며 네트워크 무선기에서는 쓸 수 없습니다
 diversity con la radio	무선기와의 다이버시티
 ricezione CW dall'SDR	SDR의 CW 수신
-Panadapter: l'SDR è in uso dal modulo VHF	팬어댑터: SDR을 VHF 모듈이 사용 중입니다
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	팬어댑터: SDRplay API가 설치되지 않았습니다(SDRplay 사이트에서 내려받을 수 있음)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	팬어댑터: 설정 › 무선기, 키어, 오디오에서 SDRplay를 켜세요
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 다이버시티: {0}(무선기 {1} dB, SDR {2} dB, 지연 {3} ms)
@@ -131,7 +159,7 @@ ADESSO	지금
 fra 1 minuto	1분 후
  su {0} MHz	 {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ {0} 스케드 {1}({2}z){3} — VHF 모듈에서 «이동» 클릭
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	베타: {0}채널, {1}스폿 · {2}줄/초 = CW 최대 {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1}채널, {2}스폿 · {3}줄/초 = CW 최대 {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: 장치가 송신 중단을 요청했습니다
 SO2R: {0} pronto	SO2R: {0} 준비됨
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: 장치가 ?NAME/?FW에 응답하지 않습니다(응답하지 않는 기종도 있음). 명령은 그대로 보냅니다
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	프로그램 폴더에 쓸 수 없습니다: 릴리스 페이지에서 사용 중인 시스템의 패키지를 내려받으세요.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0}을(를) 쓸 수 있습니다(현재 {1}).
 forse {0}	아마 {0}
+da verificare	확인 필요
 in QSO · 	교신 중 · 
 QSY a {0} kHz	{0} kHz로 QSY
 inserimento di {0}	{0} 입력
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest 방식
 Gira da solo verso la stazione quando il suo locatore è noto	상대국의 로케이터를 알면 그쪽으로 자동 회전
 TCI (SunSDR e compatibili)	TCI(SunSDR 및 호환 기종)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO(Winrad/HDSDR DLL, Windows 전용)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	무선기 스펙트럼(Icom USB/네트워크 스코프, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	무선기 스펙트럼(Icom, Kenwood, Yaesu 스코프, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB 케이블로 연결된 Icom의 IF 12 kHz(CW 전용, 베타)
+Audio della radio (circa 3 kHz)	무선기 오디오(약 3 kHz)
+diritto	정방향
+rovesciato	반전
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF는 반전, 50 MHz부터 정방향(Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	HF는 정방향, 50 MHz부터 반전
 Radio, keyer e audio	무선기, 키어, 오디오
 Radio (CAT con Hamlib)	무선기(Hamlib CAT)
 Collegamento	연결
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR 중
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	주파수가 수신 대역을 벗어날 때만 중심을 다시 맞춥니다.
 Panadapter (spettro e cascata)	팬어댑터(스펙트럼과 워터폴)
 Sorgente I/Q	I/Q 소스
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: «CW 수신에서의 SDRplay» 항목의 RSP. TCI: ExpertSDR을 쓰는 SunSDR. ExtIO: HDSDR처럼 사용하는 수신기의 DLL. IC-7610: 뒷면 USB 3 단자의 I/Q 출력(1.92 MS/s, 무선기 주파수 주위 약 ±960 kHz. 무선기 트랜스버터를 쓰면 실제 주파수가 보임). IC-7610은 60 MHz까지 수신합니다: 6 m보다 위(144 MHz 이상)에서는 무선기 트랜스버터가 필요하며(«트랜스버터» 탭), 없으면 팬어댑터가 눈금 대신 경고를 표시합니다.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: «CW 수신에서의 SDRplay» 항목의 RSP. TCI: ExpertSDR을 쓰는 SunSDR. ExtIO: HDSDR처럼 사용하는 수신기의 DLL. IC-7610: 뒷면 USB 3 단자의 I/Q 출력(1.92 MS/s, 무선기 주파수 주위 약 ±960 kHz. 무선기 트랜스버터를 쓰면 실제 주파수가 보임). IC-7610은 60 MHz까지 수신합니다: 6 m보다 위(144 MHz 이상)에서는 무선기 트랜스버터가 필요하며(«트랜스버터» 탭), 없으면 팬어댑터가 눈금 대신 경고를 표시합니다. 고른 소스가 시작되지 않아도 팬어댑터는 열립니다: 무선기 스코프가 있으면 스코프로, 없으면 무선기 오디오로 열립니다.
+SDR sulla presa IF della radio	무선기 IF 단자에 연결된 SDR
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR이 무선기의 IF 출력을 듣고 그 자리에 고정됨(Elecraft K3 등)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	SDRplay와 ExtIO용. SDR은 IF에 한 번만 맞추고, 실제 주파수는 무선기 주파수로 계산합니다. 스펙트럼을 클릭하면 SDR이 아니라 무선기가 움직이며, 스키머 스폿에는 실제 주파수가 표시됩니다. 무선기 주파수 주위의 국들이 보입니다.
+IF della radio (kHz)	무선기 IF(kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. 다른 무선기의 값은 설명서나 블록도(IF OUT 출력)에 있습니다.
+Verso dello spettro sulla IF	IF에서의 스펙트럼 방향
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	무선기보다 위에 있는 국이 아래에 보이면 반대 방향을 고르세요.
+Correzione IF in CW (Hz)	CW의 IF 보정(Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	무선기의 IF는 모드와 필터에 따라 조금 달라집니다. 알려진 국에 맞춘 뒤 스펙트럼에서 무선기 선과 어긋나 보이면 팬어댑터에서 «여기서 교정»을 누르거나 그 차이를 여기에 적으세요.
+Correzione IF in SSB (Hz)	SSB의 IF 보정(Hz)
+Correzione IF in RTTY e digitali (Hz)	RTTY와 디지털의 IF 보정(Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: 보정(Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	소스 «IF 12 kHz»: USB 케이블로 연결된 IC-7300, IC-7300MK2, IC-705, IC-9700. 무선기는 AM(대역폭 10 kHz)으로 수신하고 메시지를 보낼 때마다 CW로 돌아갑니다. CW는 PC 헤드폰으로 듣습니다. 닫으면 무선기는 원래 상태로 돌아갑니다. IC-9700에서는 출력을 메뉴에서 직접 바꿉니다.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: 스펙트럼 반전
+scambia sopra e sotto	위아래를 바꿈
 Panadapter nel modulo VHF	VHF 모듈의 팬어댑터
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF 모듈이 팬어댑터를 열면 SDR을 넘겨줌
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay나 IC-7610은 한 번에 한 프로그램만 열 수 있습니다. 켜짐: VHF 모듈이 팬어댑터를 열면 여기서는 닫힙니다(SDR의 CW 수신도). 여기서 다시 열면 모듈에서 되찾습니다. 꺼짐: 모듈의 요청이 거절됩니다.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX 라이브러리
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}비움 = 표준 경로에서 FTD3XX.dll(Windows), libftd3xx.so(Linux) 또는 libftd3xx.dylib(macOS)를 찾습니다. 아니면 파일이나 폴더를 지정하세요.
 Libreria D3XX trovata. 	D3XX 라이브러리를 찾았습니다. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI D3XX 라이브러리를 찾을 수 없습니다: FTDI 사이트에서 D3XX 드라이버를 설치하세요(YA-CONTEST에 포함되어 있지 않음). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI 라이브러리
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}FT-710의 «무선기 스펙트럼»용. 비움 = 표준 경로와 프로그램 폴더. 아니면 라이브러리가 있는 폴더. 무선기에서: OPERATION SETTING › GENERAL › SCU-LAN10을 ON으로 하고, 무선기를 껐다 켠 뒤 USB 케이블을 다시 꽂으세요.
+Librerie FTDI trovate. 	FTDI 라이브러리를 찾았습니다. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI 라이브러리를 찾을 수 없음: FTDI 사이트에서 D2XX와 LibFT4222를 내려받으세요(YA-CONTEST에 포함되어 있지 않음). 
+Yaesu: porta dell'adattatore	Yaesu: 어댑터 포트
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10과 FTDX101은 USB 케이블로 스펙트럼을 보내지 않습니다: 뒷면 ACC 단자에 연결하는 어댑터가 필요합니다(MM5AGM의 Yaesu_ACC_Spectrum 프로젝트). CAT 포트와는 다른 포트입니다.
 TCI: ricevitore	TCI: 수신기
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = 첫 번째. 주소는 «TCI 주소»의 것입니다. ExpertSDR에서 TCI를 켜야 합니다.
 TCI: larghezza dell'I/Q	TCI: I/Q 대역폭
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY 스키머
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	수신 대역 전체의 RTTY 국을 디코딩(SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd, 170 Hz, RTTY가 있는 콘테스트에서. SKM 스폿은 마크 주파수를 가지며, 클릭하면 FSK에서도 LSB의 AFSK에서도 무선기가 맞는 자리로 갑니다.
 Skimmer CW dallo scopio (beta)	스코프의 CW 스키머(베타)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	실험적: SDR 없이 무선기 스코프(IC-7300 등 Icom)에서 CW를 읽음
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	«무선기 스펙트럼» 소스가 필요합니다. 스코프는 초당 몇 줄만 보내는데 단점 하나에 약 두 줄이 필요하므로 느린 CW만 읽힙니다(20줄/초 = 분당 12단어). 좁은 창과 스코프 «Fast»가 좋습니다.
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	SDR 없이 무선기 스코프(Icom, Kenwood, Yaesu)에서 CW를 읽음
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	무선기 스펙트럼이 열려 있고 폭이 3 kHz보다 넓으면 자동으로 작동합니다. DeepCW 신경망을 쓰면 최대 속도(분당 단어 수)는 스코프의 초당 줄 수와 거의 같고(30줄/초 = 30 WPM), 신경망이 없으면 약 절반입니다. 스코프는 «Fast»가 좋습니다.
 Canali dello skimmer CW	CW 스키머 채널 수
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	동시에 디코딩하는 반송파. 강한 것부터(채널이 많을수록 PC 부하가 커짐).
 SNR minimo dello skimmer (dB)	스키머 최소 SNR(dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	휴식 편집
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	시작과 끝을 UTC로, 붙임표로 구분: «dd/mm hh:mm - dd/mm hh:mm»(«hh:mm - hh:mm»만 써도 됨). 끝을 비움 = 휴식 중. 세미콜론 뒤에 메모를 쓸 수 있습니다.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	휴식이 올바르지 않습니다: «dd/mm hh:mm - dd/mm hh:mm» 형식으로 쓰세요
 Elenco	목록
+Tara qui	여기서 교정
+Riapri	다시 열기
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF 콘테스트: 주파수를 언급한 ON4KST 메시지와 해당 밴드 스폿의 열
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	무선기 IF: 강한 국에 정확히 맞추고(SSB와 RTTY에서는 반송파에 제로 비트) 누르세요. 프로그램이 어긋나 보이는 정도를 재서 이 모드의 보정값으로 저장합니다
+Riapri con {0}	{0}(으)로 다시 열기
+YA-CONTEST — panadapter fermo	YA-CONTEST — 팬어댑터 멈춤
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST({0})와 클러스터({1}) · {2} · 클릭 = QSY
 Clic: QSY a {0} kHz e {1} nel campo	클릭: {0} kHz로 QSY하고 {1}을(를) 입력란에
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	이 밴드에는 주파수가 있는 ON4KST 메시지도 스폿도 없습니다(채팅은 YA-CONTEST-VHF 모듈에서 옵니다).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	잡음을 따라가는 기준 레벨(기본 꺼짐: 고정 눈금)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	수신 대역 전체의 CW를 디코딩해 콜사인을 밴드맵에 넣습니다(SKM, 하늘색 마름모. 비콘은 호박색)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	수신 대역 전체의 RTTY 국(45 Bd, 170 Hz)을 디코딩해 마크 주파수로 콜사인을 밴드맵에 넣습니다
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	실험적: 무선기 스코프의 줄에서 CW를 읽습니다. 초당 줄 수가 적으면 느린 CW만 읽힙니다
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	실험적: 무선기 스코프의 줄에서 CW를 읽습니다. DeepCW를 쓰면 초당 한 줄마다 분당 약 한 단어까지의 CW가 읽히고, 기존 디코더로는 약 절반입니다
 clic = QSY · destro = split TX	클릭 = QSY · 오른쪽 = 스플릿 TX
 Apri le impostazioni…	설정 열기…
 base {0} dB · {1} dB	기준 {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0}(연결 유지)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: 관리자가 사용자를 비활성화함(##UE0)
 LAN stato {0}: {1}	LAN 상태 {0}: {1}
 Il comando deve essere "##…;"	명령은 "##…;" 형식이어야 합니다
+scopio di {0}: la radio in rete non è collegata	{0} 스코프: 네트워크 무선기가 연결되지 않음
+scopio di {0}: nessuna riga ({1}	{0} 스코프: 줄 없음({1}
+sulla radio dev'essere visibile lo spettro	무선기 화면에 스펙트럼이 보여야 합니다
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	무선기에서 스펙트럼은 켜고 EXPAND는 꺼야 합니다
+sulla radio lo spettro dev'essere acceso	무선기에서 스펙트럼을 켜야 합니다
+; servono 115200 baud)	. 115200 baud 필요)
 scegli DTR o RTS per il CW	CW용으로 DTR 또는 RTS를 고르세요
 questa radio o questa versione di Hamlib non inviano CW via CAT	이 무선기 또는 이 버전의 Hamlib은 CAT로 CW를 보내지 못함
 scegli DTR o RTS per l'FSK	FSK용으로 DTR 또는 RTS를 고르세요
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP는 무선기 1 또는 무선기 2를
 porta del dispositivo SO2R non aperta	SO2R 장치 포트가 열려 있지 않음
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP 명령이 비었거나 15자를 넘음
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: 송신 중에는 송신 포커스를 바꾸지 않습니다
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI 라이브러리(D2XX와 LibFT4222)를 찾을 수 없음: FTDI 사이트에서 내려받으세요. YA-CONTEST에 포함되어 있지 않습니다
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	무선기의 스펙트럼 인터페이스가 보이지 않거나(FT4222, 오류 {0}) 다른 프로그램이 사용 중입니다
+FT4222: avvio non riuscito (errore {0})	FT4222: 시작 실패(오류 {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: 읽기 실패(오류 {0})
+scopio di {0}: {1}	{0} 스코프: {1}
+nessuna riga	줄 없음
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (무선기에서: OPERATION SETTING › GENERAL › SCU-LAN10을 ON으로 하고, 무선기를 껐다 켠 뒤 USB 케이블을 뺐다가 다시 꽂으세요)
+ (serve l'adattatore sulla presa ACC della radio)	 (무선기 ACC 단자에 연결하는 어댑터가 필요합니다)
+collegato, ma non arriva lo spettro	연결되었지만 스펙트럼이 오지 않음
 non disponibile nella versione per Windows 7	Windows 7용 버전에서는 쓸 수 없음
 ripetuto	반복됨
 handle non valido	잘못된 핸들

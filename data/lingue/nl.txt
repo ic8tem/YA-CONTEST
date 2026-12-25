@@ -54,10 +54,33 @@ stretto	smal
 Filtro {0} Hz	Filter {0} Hz
 radio remota (IP-TRX-CTRL)	externe radio (IP-TRX-CTRL)
 scopio della radio	scope van de radio
+audio della radio	audio van de radio
+IF 12 kHz della radio	IF 12 kHz van de radio
+nessuna sorgente	geen bron
+ sulla IF {0} kHz	 op de IF van {0} kHz
+Nessuna sorgente per lo spettro	Geen bron voor het spectrum
+In attesa dell'audio della radio…	Wacht op de audio van de radio…
 IC-7610 spento	IC-7610 uit
 in attesa dei dati I/Q…	wacht op I/Q-gegevens…
 {0} spento	{0} uit
 In attesa dei dati dell'SDR…	Wacht op gegevens van de SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: de SDR is in gebruik door de VHF-module
+Aspetto che la radio si colleghi…	Wacht tot de radio verbonden is…
+Panadapter: uso {0}	Panadapter: ik gebruik {0}
+la radio non è collegata	de radio is niet verbonden
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: weer beschikbaar. Panadapter gestopt, druk op «Heropenen».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF-kalibratie: geen sterk signaal in de buurt van de frequentie van de radio
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF gekalibreerd in {0}: correctie {1} Hz (was {2} Hz verschoven)
+Panadapter dall'audio della radio: {0}	Panadapter uit de audio van de radio: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapter uit de IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	hiervoor is een Icom IC-7300, IC-7300MK2, IC-705 of IC-9700 op de USB-kabel nodig
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	zet «Gedeelde poort (interne brug)» aan in Instellingen › Radio
+funziona solo in CW	werkt alleen in CW
+non durante la trasmissione	niet tijdens het zenden
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: zet met de hand MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (en daarna weer AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: hoofdtelefoon van de pc niet beschikbaar — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	De radio is niet teruggegaan naar CW, zenden gestopt: {0}
+la IF 12 kHz vale solo in CW	de IF 12 kHz geldt alleen in CW
 IOTA ({0} gruppi)	IOTA ({0} groepen)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lijst ontbreekt (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lijst ontbreekt: download groups.json en dxcc_matches_one_iota.json van iota-world.org (Downloads) en zet ze in {0} — Instellingen › Databases
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nOp de server: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapter van de radio: zet «Gedeelde poort (interne brug)» aan in Instellingen › Radio
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	Scope van {0}: 115200 baud nodig, in de radio (CI-V USB Baud Rate) en in de instellingen; nu {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapter van de radio: hiervoor is IP-TRX-CTRL, een Icom via LAN of een Icom met scope via USB nodig (Instellingen › Radio)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapter van de radio: hiervoor is IP-TRX-CTRL nodig of een radio van Icom, Kenwood of Yaesu die het spectrum naar de pc stuurt (Instellingen › Radio)
+Panadapter dalla radio: {0}	Panadapter van de radio: {0}
+la radio Kenwood in rete non è avviata	de Kenwood-radio via netwerk is niet gestart
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	de scope van {0} komt alleen naar buiten op 115200 baud, in de radio en in de instellingen; nu {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} wordt al gebruikt voor CAT of PTT: hier is de poort van de scope-adapter nodig
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} stuurt het spectrum niet via de USB-kabel: er is een adapter op de ACC-aansluiting nodig (Instellingen › Radio › Panadapter, «Yaesu: poort van de adapter»)
+{0} non manda lo spettro al PC	{0} stuurt het spectrum niet naar de pc
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Extern: alleen bediening en audio (breedband uitgeschakeld in de instellingen)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Extern: alleen bediening en audio — breedband onderbroken, verbinding instabiel
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	De IP-TRX-CTRL-server heeft geen panadapter van de radio ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity werkt met de audio van de geluidskaart, niet met een netwerkradio
 diversity con la radio	diversity met de radio
 ricezione CW dall'SDR	CW-ontvangst via de SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: de SDR is in gebruik door de VHF-module
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay-API niet geïnstalleerd (te downloaden van de site van SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: zet de SDRplay aan in Instellingen › Radio, keyer en audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, vertraging {3} ms)
@@ -131,7 +159,7 @@ ADESSO	NU
 fra 1 minuto	over 1 minuut
  su {0} MHz	 op {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked met {0} {1} ({2}z){3} — klik op «Ga» in de VHF-module
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	bèta: {0} kanalen, {1} spots · {2} regels/s = CW tot {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} kanalen, {2} spots · {3} regels/s = CW tot {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: het apparaat vroeg om het zenden te onderbreken
 SO2R: {0} pronto	SO2R: {0} klaar
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: het apparaat antwoordt niet op ?NAME/?FW (sommige doen dat niet): commando's worden toch gestuurd
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	De programmamap is niet beschrijfbaar: download het pakket voor je systeem van de releasepagina.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} is beschikbaar (jij hebt {1}).
 forse {0}	misschien {0}
+da verificare	te controleren
 in QSO · 	in QSO · 
 QSY a {0} kHz	QSY naar {0} kHz
 inserimento di {0}	invoer van {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest-stijl
 Gira da solo verso la stazione quando il suo locatore è noto	Draait vanzelf naar het station als zijn locator bekend is
 TCI (SunSDR e compatibili)	TCI (SunSDR en compatibel)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL van Winrad/HDSDR, alleen Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Spectrum van de radio (Icom-scope via USB of netwerk, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spectrum van de radio (scope van Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz van een Icom via de USB-kabel (alleen CW, bèta)
+Audio della radio (circa 3 kHz)	Audio van de radio (ongeveer 3 kHz)
+diritto	normaal
+rovesciato	omgekeerd
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	omgekeerd op HF, normaal vanaf 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	normaal op HF, omgekeerd vanaf 50 MHz
 Radio, keyer e audio	Radio, keyer en audio
 Radio (CAT con Hamlib)	Radio (CAT met Hamlib)
 Collegamento	Verbinding
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	midden 
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Centreert alleen opnieuw als de frequentie buiten de ontvangen band komt.
 Panadapter (spettro e cascata)	Panadapter (spectrum en waterval)
 Sorgente I/Q	I/Q-bron
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: de RSP van het tabblad «SDRplay bij CW-ontvangst». TCI: SunSDR met ExpertSDR. ExtIO: de DLL van je ontvanger, zoals in HDSDR. IC-7610: I/Q-uitgang van de USB 3-aansluiting achterop (1,92 MS/s, ongeveer ±960 kHz rond de frequentie van de radio; met de transverter van de radio zie je de echte frequenties). De IC-7610 ontvangt tot 60 MHz: boven 6 m (144 MHz en hoger) is de transverter van de radio nodig (tabblad «Transverter»), anders toont de panadapter een waarschuwing in plaats van de schaal.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: de RSP van het tabblad «SDRplay bij CW-ontvangst». TCI: SunSDR met ExpertSDR. ExtIO: de DLL van je ontvanger, zoals in HDSDR. IC-7610: I/Q-uitgang van de USB 3-aansluiting achterop (1,92 MS/s, ongeveer ±960 kHz rond de frequentie van de radio; met de transverter van de radio zie je de echte frequenties). De IC-7610 ontvangt tot 60 MHz: boven 6 m (144 MHz en hoger) is de transverter van de radio nodig (tabblad «Transverter»), anders toont de panadapter een waarschuwing in plaats van de schaal. Als de gekozen bron niet start, gaat de panadapter toch open: met de scope van de radio als die er is, anders met de audio.
+SDR sulla presa IF della radio	SDR op de IF-aansluiting van de radio
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	de SDR luistert naar de IF-uitgang en blijft daar staan (Elecraft K3 en dergelijke)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	Voor SDRplay en ExtIO. De SDR wordt maar één keer op de IF afgestemd; de echte frequenties worden berekend uit die van de radio. Een klik op het spectrum verzet de radio, nooit de SDR, en de spots van de skimmer hebben de echte frequentie. De stations zie je rond de frequentie van de radio.
+IF della radio (kHz)	IF van de radio (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Voor andere radio's staat de waarde in de handleiding of in het blokschema (uitgang IF OUT).
+Verso dello spettro sulla IF	Richting van het spectrum op de IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Als een station dat hoger zit dan de radio eronder verschijnt, kies dan de andere richting.
+Correzione IF in CW (Hz)	IF-correctie in CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	De radio verschuift de IF een beetje met de mode en het filter. Stem af op een bekend station: staat het op het spectrum verschoven ten opzichte van de lijn van de radio, druk dan op «Hier kalibreren» in de panadapter, of vul hier het verschil in.
+Correzione IF in SSB (Hz)	IF-correctie in SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	IF-correctie in RTTY en digitaal (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: correctie (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Bron «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 en IC-9700 op de USB-kabel. De radio ontvangt in AM (10 kHz bandbreedte) en gaat voor elk bericht terug naar CW; de CW hoor je via de hoofdtelefoon van de pc. Bij het sluiten wordt de radio weer zoals hij was. Op de IC-9700 zet je de uitgang met de hand om in het menu.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: omgekeerd spectrum
+scambia sopra e sotto	wisselt boven en onder om
 Panadapter nel modulo VHF	Panadapter in de VHF-module
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	de SDR afstaan aan de module YA-CONTEST-VHF als die zijn panadapter opent
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Slechts één programma tegelijk kan de SDRplay of de IC-7610 openen. Aangevinkt: als de VHF-module de panadapter opent, sluit hij hier (ook de CW-ontvangst via de SDR); hier heropenen neemt hem terug van de module. Uit: de module krijgt een nee.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX-bibliotheek
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Leeg = zoekt FTD3XX.dll (Windows), libftd3xx.so (Linux) of libftd3xx.dylib (macOS) in de standaardpaden; anders het bestand of de map.
 Libreria D3XX trovata. 	D3XX-bibliotheek gevonden. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	D3XX-bibliotheek van FTDI NIET gevonden: installeer het D3XX-stuurprogramma van de FTDI-site (niet inbegrepen in YA-CONTEST). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI-bibliotheken
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}Voor het «Spectrum van de radio» van de FT-710. Leeg = standaardpaden en programmamap; anders de map waar ze in staan. Op de radio: OPERATION SETTING › GENERAL › SCU-LAN10 op ON, zet hem daarna uit en weer aan en sluit de USB-kabel opnieuw aan.
+Librerie FTDI trovate. 	FTDI-bibliotheken gevonden. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI-bibliotheken NIET gevonden: download D2XX en LibFT4222 van de site van FTDI (ze zitten niet in YA-CONTEST). 
+Yaesu: porta dell'adattatore	Yaesu: poort van de adapter
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	De FTDX10 en FTDX101 sturen het spectrum niet via de USB-kabel: er is een adapter op de ACC-aansluiting achterop nodig (project Yaesu_ACC_Spectrum van MM5AGM). Dit is een andere poort dan die van de CAT.
 TCI: ricevitore	TCI: ontvanger
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = de eerste. Het adres is dat van «TCI-adres»; in ExpertSDR moet TCI worden ingeschakeld.
 TCI: larghezza dell'I/Q	TCI: I/Q-bandbreedte
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	decodeert de RTTY-stations van de hele ontvangen band (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd en 170 Hz, in contests met RTTY. De SKM-spots hebben de frequentie van de mark; met één klik gaat de radio naar de juiste plek, zowel in FSK als in AFSK op LSB.
 Skimmer CW dallo scopio (beta)	CW-skimmer via de scope (bèta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	experimenteel: leest CW uit de scope van de radio (IC-7300 en andere Icoms), zonder SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	De bron «Spectrum van de radio» is nodig. De scope stuurt weinig regels per seconde: er zijn ongeveer twee regels per punt nodig, dus alleen langzame CW is te lezen (20 regels/s = 12 woorden per minuut). Kies liefst een smal venster en de scope op «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	leest CW uit de scope van de radio (Icom, Kenwood, Yaesu), zonder SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Werkt vanzelf als het spectrum van de radio open is en breder dan 3 kHz. Met het DeepCW-netwerk is de maximale snelheid in woorden per minuut ongeveer gelijk aan het aantal regels per seconde van de scope (30 regels/s = 30 WPM); zonder netwerk ongeveer de helft. Zet de scope liefst op «Fast».
 Canali dello skimmer CW	Kanalen van de CW-skimmer
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Draaggolven die tegelijk worden gedecodeerd, de sterkste eerst (meer kanalen = meer werk voor de pc).
 SNR minimo dello skimmer (dB)	Minimale SNR van de skimmer (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Pauze bewerken
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Begin en einde in UTC, gescheiden door een streepje: «dd/mm uu:mm - dd/mm uu:mm» (of alleen «uu:mm - uu:mm»). Einde leeg = lopende pauze. Na een puntkomma een optionele notitie.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ongeldige pauze: schrijf «dd/mm uu:mm - dd/mm uu:mm»
 Elenco	Lijst
+Tara qui	Hier kalibreren
+Riapri	Heropenen
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF-contests: kolom met de ON4KST-berichten die een frequentie noemen en de spots van de band
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF van de radio: stem goed af op een sterk station (in SSB en RTTY een draaggolf, op zero beat) en druk. Het programma meet hoever het verschoven staat en bewaart de correctie voor deze mode
+Riapri con {0}	Heropenen met {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter gestopt
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) en cluster ({1}) · {2} · klik = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klik: QSY naar {0} kHz en {1} in het veld
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Geen ON4KST-bericht met frequentie en geen spots op deze band (de chat komt van de module YA-CONTEST-VHF).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Basisniveau dat de ruis volgt (standaard uit: vaste schaal)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Decodeert de CW van de hele ontvangen band en zet de roepnamen in de bandmap (SKM, lichtblauwe ruit; bakens in amber)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Decodeert de RTTY-stations van de hele ontvangen band (45 Bd, 170 Hz) en zet de roepnamen in de bandmap op de frequentie van de mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Experimenteel: leest CW uit de regels van de scope van de radio. Met weinig regels per seconde is alleen langzame CW te lezen
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Experimenteel: leest CW uit de regels van de scope van de radio. Met DeepCW is CW te lezen tot ongeveer één woord per minuut voor elke regel per seconde; met de klassieke decoder ongeveer de helft
 clic = QSY · destro = split TX	klik = QSY · rechts = split TX
 Apri le impostazioni…	Instellingen openen…
 base {0} dB · {1} dB	basis {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (keep-alive)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: gebruiker uitgeschakeld door de beheerder (##UE0)
 LAN stato {0}: {1}	LAN-status {0}: {1}
 Il comando deve essere "##…;"	Het commando moet "##…;" zijn
+scopio di {0}: la radio in rete non è collegata	scope van {0}: de radio via netwerk is niet verbonden
+scopio di {0}: nessuna riga ({1}	scope van {0}: geen regels ({1}
+sulla radio dev'essere visibile lo spettro	op de radio moet het spectrum zichtbaar zijn
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	op de radio moet het spectrum aan staan en EXPAND uit
+sulla radio lo spettro dev'essere acceso	op de radio moet het spectrum aan staan
+; servono 115200 baud)	; 115200 baud nodig)
 scegli DTR o RTS per il CW	kies DTR of RTS voor CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	deze radio of deze versie van Hamlib zendt geen CW via CAT
 scegli DTR o RTS per l'FSK	kies DTR of RTS voor FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP bedient radio 1 of radio 2
 porta del dispositivo SO2R non aperta	poort van het SO2R-apparaat niet open
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP-commando leeg of langer dan 15 tekens
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: de zendfocus wisselt niet tijdens het zenden
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI-bibliotheken (D2XX en LibFT4222) niet gevonden: te downloaden van de site van FTDI, ze zitten niet in YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	de radio toont de spectruminterface niet (FT4222, fout {0}), of een ander programma gebruikt hem
+FT4222: avvio non riuscito (errore {0})	FT4222: starten mislukt (fout {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: lezen mislukt (fout {0})
+scopio di {0}: {1}	scope van {0}: {1}
+nessuna riga	geen regels
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (op de radio: OPERATION SETTING › GENERAL › SCU-LAN10 op ON, zet de radio daarna uit en weer aan en maak de USB-kabel los en weer vast)
+ (serve l'adattatore sulla presa ACC della radio)	 (de adapter op de ACC-aansluiting van de radio is nodig)
+collegato, ma non arriva lo spettro	verbonden, maar er komt geen spectrum binnen
 non disponibile nella versione per Windows 7	niet beschikbaar in de versie voor Windows 7
 ripetuto	herhaald
 handle non valido	ongeldige handle

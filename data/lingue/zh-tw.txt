@@ -54,10 +54,33 @@ stretto	窄
 Filtro {0} Hz	濾波器 {0} Hz
 radio remota (IP-TRX-CTRL)	遠端電台 (IP-TRX-CTRL)
 scopio della radio	電台的頻譜示波器
+audio della radio	電台音訊
+IF 12 kHz della radio	電台的 IF 12 kHz
+nessuna sorgente	無訊號源
+ sulla IF {0} kHz	 IF {0} kHz
+Nessuna sorgente per lo spettro	沒有頻譜訊號源
+In attesa dell'audio della radio…	正在等待電台音訊…
 IC-7610 spento	IC-7610 已關閉
 in attesa dei dati I/Q…	等待 I/Q 資料…
 {0} spento	{0} 已關閉
 In attesa dei dati dell'SDR…	等待 SDR 資料…
+Panadapter: l'SDR è in uso dal modulo VHF	全景顯示：SDR 正被 VHF 模組佔用
+Aspetto che la radio si colleghi…	正在等待電台連線…
+Panadapter: uso {0}	全景顯示：使用 {0}
+la radio non è collegata	電台未連線
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}：已重新可用。全景顯示已停止，請按「重新開啟」。
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF 校準：電台頻率附近沒有強訊號
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	已在 {0} 下校準 IF：修正 {1} Hz（原偏移 {2} Hz）
+Panadapter dall'audio della radio: {0}	來自電台音訊的全景顯示：{0}
+Panadapter dalla IF 12 kHz: {0}	來自 IF 12 kHz 的全景顯示：{0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	需要透過 USB 電纜連接的 Icom IC-7300、IC-7300MK2、IC-705 或 IC-9700
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	請在 設定 › 電台 中開啟「共用連線埠（內部橋接）」
+funziona solo in CW	僅在 CW 下工作
+non durante la trasmissione	發射期間無法使用
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}：請手動設定 MENU › SET › Connectors › USB AF/IF Output › Output Select = IF（用完後改回 AF）
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz：電腦耳機無法使用 — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	電台未返回 CW，已停止發射：{0}
+la IF 12 kHz vale solo in CW	IF 12 kHz 僅適用於 CW
 IOTA ({0} gruppi)	IOTA（{0} 個群組）
 {0} — elenco IOTA assente (groups.json)	{0} — 缺少 IOTA 清單 (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	缺少 IOTA 清單：請從 iota-world.org (Downloads) 下載 groups.json 和 dxcc_matches_one_iota.json，放入 {0} — 設定 › 資料庫
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\n伺服器端：{0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	來自電台的全景顯示：請在 設定 › 電台 中開啟「共用連線埠（內部橋接）」
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} 的頻譜示波器：電台（CI-V USB Baud Rate）和設定中都需要 115200 鮑；目前為 {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	來自電台的全景顯示：需要 IP-TRX-CTRL、區域網路 Icom 或透過 USB 提供頻譜示波器的 Icom（設定 › 電台）
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	來自電台的全景顯示：需要 IP-TRX-CTRL，或能把頻譜傳送到電腦的 Icom、Kenwood 或 Yaesu 電台（設定 › 電台）
+Panadapter dalla radio: {0}	來自電台的全景顯示：{0}
+la radio Kenwood in rete non è avviata	網路連線的 Kenwood 電台未啟動
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} 的頻譜示波器僅在 115200 鮑下輸出，電台和設定中都需如此；目前為 {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} 已用於 CAT 或 PTT：此處需要填寫頻譜示波器轉接器的連線埠
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} 不透過 USB 電纜傳送頻譜：需要在 ACC 插座上接轉接器（設定 › 電台 › 全景顯示，「Yaesu：轉接器連線埠」）
+{0} non manda lo spettro al PC	{0} 不向電腦傳送頻譜
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	遠端：僅命令和音訊（設定中已停用寬頻）
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	遠端：僅命令和音訊 — 寬頻已暫停，連線不穩定
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL 伺服器沒有電台的全景顯示（{0}）
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：分集使用音效卡音訊，不能用於網路電台
 diversity con la radio	與電台分集
 ricezione CW dall'SDR	從 SDR 接收 CW
-Panadapter: l'SDR è in uso dal modulo VHF	全景顯示：SDR 正被 VHF 模組佔用
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	全景顯示：未安裝 SDRplay API（可從 SDRplay 網站下載）
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	全景顯示：請在 設定 › 電台、電鍵器和音訊 中開啟 SDRplay
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 分集：{0}（電台 {1} dB，SDR {2} dB，延遲 {3} ms）
@@ -131,7 +159,7 @@ ADESSO	現在
 fra 1 minuto	1 分鐘後
  su {0} MHz	 在 {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ 與 {0} 的約定 {1}（{2}z）{3} — 在 VHF 模組中按一下「前往」
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	測試版：{0} 個通道，{1} 個 spot · {2} 行/秒 = CW 最高 {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}：{1} 個通道，{2} 個 spot · {3} 行/秒 = CW 最高 {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R：裝置要求中斷發射
 SO2R: {0} pronto	SO2R：{0} 已就緒
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R：裝置不回應 ?NAME/?FW（有些裝置不回應）：命令仍照常傳送
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	程式資料夾無法寫入：請從發布頁面下載適用於你系統的套件。
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} 已可用（你的版本是 {1}）。
 forse {0}	可能是 {0}
+da verificare	待核實
 in QSO · 	QSO 中 · 
 QSY a {0} kHz	QSY 到 {0} kHz
 inserimento di {0}	輸入 {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTest 方式
 Gira da solo verso la stazione quando il suo locatore è noto	已知電台的網格座標時自動轉向該電台
 TCI (SunSDR e compatibili)	TCI（SunSDR 及相容裝置）
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR 的 DLL，僅限 Windows）
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	電台頻譜（Icom USB 或網路頻譜示波器、IP-TRX-CTRL）
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	電台頻譜（Icom、Kenwood、Yaesu 頻譜示波器，IP-TRX-CTRL）
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB 電纜連接的 Icom 的 IF 12 kHz（僅 CW，測試版）
+Audio della radio (circa 3 kHz)	電台音訊（約 3 kHz）
+diritto	正向
+rovesciato	反向
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF 反向，50 MHz 起正向（Elecraft K3）
+diritto in HF, rovesciato dai 50 MHz	HF 正向，50 MHz 起反向
 Radio, keyer e audio	電台、電鍵器和音訊
 Radio (CAT con Hamlib)	電台（透過 Hamlib 的 CAT）
 Collegamento	連線
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR 中
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	僅當頻率超出接收頻寬時才重新置中。
 Panadapter (spettro e cascata)	全景顯示（頻譜和瀑布圖）
 Sorgente I/Q	I/Q 訊號源
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay：「CW 接收中的 SDRplay」索引標籤中的 RSP。TCI：配 ExpertSDR 的 SunSDR。ExtIO：你的接收機的 DLL，與 HDSDR 相同。IC-7610：後方 USB 3 插座的 I/Q 輸出（1.92 MS/s，電台頻率周圍約 ±960 kHz；使用電台的變頻器時顯示真實頻率）。IC-7610 最高接收到 60 MHz：6 m 以上（144 MHz 及更高）需要電台的變頻器（「變頻器」索引標籤），否則全景顯示會在刻度處顯示警告。
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay：「CW 接收中的 SDRplay」索引標籤中的 RSP。TCI：配 ExpertSDR 的 SunSDR。ExtIO：你的接收機的 DLL，與 HDSDR 相同。IC-7610：後方 USB 3 插座的 I/Q 輸出（1.92 MS/s，電台頻率周圍約 ±960 kHz；使用電台的變頻器時顯示真實頻率）。IC-7610 最高接收到 60 MHz：6 m 以上（144 MHz 及更高）需要電台的變頻器（「變頻器」索引標籤），否則全景顯示會在刻度處顯示警告。如果所選訊號源無法啟動，全景顯示仍會開啟：有電台頻譜示波器時使用它，否則使用電台音訊。
+SDR sulla presa IF della radio	SDR 接在電台的 IF 插座上
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR 收聽電台的 IF 輸出並固定在該頻率（Elecraft K3 等）
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	用於 SDRplay 和 ExtIO。SDR 只在 IF 上調諧一次；真實頻率由電台頻率計算得出。按一下頻譜移動的是電台，絕不是 SDR，Skimmer 的 spot 顯示真實頻率。可看到電台頻率附近的電台訊號。
+IF della radio (kHz)	電台的 IF (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3：8215。其他電台的數值見說明書或方塊圖（IF OUT 輸出）。
+Verso dello spettro sulla IF	IF 上的頻譜方向
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	如果頻率較高的訊號顯示在電台頻率下方，請選擇相反的方向。
+Correzione IF in CW (Hz)	CW 的 IF 修正 (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	電台的 IF 會隨模式和濾波器略有偏移。請調諧到一個已知訊號：如果它在頻譜上偏離電台的標線，請在全景顯示中按「在此校準」，或在此填入差值。
+Correzione IF in SSB (Hz)	SSB 的 IF 修正 (Hz)
+Correzione IF in RTTY e digitali (Hz)	RTTY 和數位模式的 IF 修正 (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz：修正 (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	訊號源「IF 12 kHz」：USB 電纜連接的 IC-7300、IC-7300MK2、IC-705 和 IC-9700。電台以 AM 接收（頻寬 10 kHz），每次傳送訊息時返回 CW；CW 從電腦耳機收聽。關閉時電台恢復原狀。在 IC-9700 上需在選單中手動切換輸出。
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz：頻譜反轉
+scambia sopra e sotto	上下對調
 Panadapter nel modulo VHF	VHF 模組中的全景顯示
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF 模組開啟其全景顯示時，把 SDR 讓給它
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay 或 IC-7610 同一時間只能由一個程式開啟。勾選：VHF 模組開啟全景顯示時，此處的會關閉（從 SDR 接收 CW 也停止）；在此重新開啟即可從模組收回。不勾選：模組的請求會被拒絕。
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610：D3XX 程式庫
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}留空 = 在標準路徑中尋找 FTD3XX.dll (Windows)、libftd3xx.so (Linux) 或 libftd3xx.dylib (macOS)；否則填寫檔案或資料夾。
 Libreria D3XX trovata. 	已找到 D3XX 程式庫。 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	未找到 FTDI 的 D3XX 程式庫：請從 FTDI 網站安裝 D3XX 驅動程式（YA-CONTEST 不包含它）。 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710：FTDI 程式庫
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}用於 FT-710 的「電台頻譜」。留空 = 標準路徑和程式資料夾；否則填寫程式庫所在的資料夾。電台中：將 OPERATION SETTING › GENERAL › SCU-LAN10 設為 ON，然後關機、重新開機並重新插上 USB 電纜。
+Librerie FTDI trovate. 	已找到 FTDI 程式庫。 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	找不到 FTDI 程式庫：請從 FTDI 網站下載 D2XX 和 LibFT4222（YA-CONTEST 不包含它們）。 
+Yaesu: porta dell'adattatore	Yaesu：轉接器連線埠
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 和 FTDX101 不透過 USB 電纜傳送頻譜：需要在後方 ACC 插座上接轉接器（MM5AGM 的 Yaesu_ACC_Spectrum 專案）。該連線埠與 CAT 連線埠不同。
 TCI: ricevitore	TCI：接收機
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = 第一個。位址即「TCI 位址」中的位址；需在 ExpertSDR 中啟用 TCI。
 TCI: larghezza dell'I/Q	TCI：I/Q 頻寬
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY Skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	解碼整個接收頻帶內的 RTTY 電台（SDRplay、IC-7610、TCI、ExtIO）
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd 和 170 Hz，用於包含 RTTY 的競賽。SKM spot 使用 mark 頻率；按一下後，無論 FSK 還是 LSB 上的 AFSK，電台都會調到正確位置。
 Skimmer CW dallo scopio (beta)	來自頻譜示波器的 CW Skimmer（測試版）
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	實驗性：從電台的頻譜示波器讀取 CW（IC-7300 和其他 Icom），無需 SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	需要「電台頻譜」訊號源。頻譜示波器每秒傳送的行數很少：每個點約需兩行，因此只能讀取慢速 CW（20 行/秒 = 每分鐘 12 個詞）。建議使用窄視窗並把示波器設為「Fast」。
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	從電台的頻譜示波器讀取 CW（Icom、Kenwood、Yaesu），無需 SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	電台頻譜已開啟且寬度超過 3 kHz 時自動工作。使用 DeepCW 網路時，最高速度（每分鐘詞數）約等於頻譜示波器每秒的行數（30 行/秒 = 30 WPM）；不使用網路時約為一半。建議把示波器設為「Fast」。
 Canali dello skimmer CW	CW Skimmer 通道數
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	同時解碼的載波數，最強的優先（通道越多 = 電腦負擔越重）。
 SNR minimo dello skimmer (dB)	Skimmer 最小 SNR (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	修改休息
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	開始和結束時間為 UTC，用連字號分隔：「dd/mm hh:mm - dd/mm hh:mm」（也可只寫「hh:mm - hh:mm」）。結束時間留空 = 正在休息。分號後可加備註。
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	休息無效：請輸入「dd/mm hh:mm - dd/mm hh:mm」
 Elenco	清單
+Tara qui	在此校準
+Riapri	重新開啟
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF 競賽：顯示一欄提到頻率的 ON4KST 訊息和該波段的 spot
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	電台的 IF：請準確調諧到一個強訊號（SSB 和 RTTY 下用載波，調到零拍）後按下。程式會測量其顯示位置的偏移，並儲存為此模式的修正值
+Riapri con {0}	用 {0} 重新開啟
+YA-CONTEST — panadapter fermo	YA-CONTEST — 全景顯示已停止
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST（{0}）和叢集（{1}）· {2} · 按一下 = QSY
 Clic: QSY a {0} kHz e {1} nel campo	按一下：QSY 到 {0} kHz 並將 {1} 放入輸入欄
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	此波段沒有帶頻率的 ON4KST 訊息，也沒有 spot（聊天來自 YA-CONTEST-VHF 模組）。
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	基準電平跟隨雜訊（預設關閉：固定刻度）
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	解碼整個接收頻帶內的 CW，並將呼號放入頻段圖（SKM，淺藍色菱形；信標為琥珀色）
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	解碼整個接收頻帶內的 RTTY 電台（45 Bd，170 Hz），並將呼號依 mark 頻率放入頻段圖
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	實驗性：從電台頻譜示波器的資料行讀取 CW。每秒行數很少時只能讀取慢速 CW
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	實驗性：從電台頻譜示波器的資料行讀取 CW。使用 DeepCW 時，每秒每一行約可讀取每分鐘一個詞的 CW；使用傳統解碼器時約為一半
 clic = QSY · destro = split TX	按一下 = QSY · 右鍵 = split TX
 Apri le impostazioni…	開啟設定…
 base {0} dB · {1} dB	基準 {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0}（保持連線）
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}：使用者已被管理員停用 (##UE0)
 LAN stato {0}: {1}	LAN 狀態 {0}：{1}
 Il comando deve essere "##…;"	命令必須為 "##…;"
+scopio di {0}: la radio in rete non è collegata	{0} 的頻譜示波器：網路電台未連線
+scopio di {0}: nessuna riga ({1}	{0} 的頻譜示波器：沒有資料行（{1}
+sulla radio dev'essere visibile lo spettro	電台上必須顯示頻譜
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	電台上必須開啟頻譜並關閉 EXPAND
+sulla radio lo spettro dev'essere acceso	電台上必須開啟頻譜
+; servono 115200 baud)	；需要 115200 鮑）
 scegli DTR o RTS per il CW	請為 CW 選擇 DTR 或 RTS
 questa radio o questa versione di Hamlib non inviano CW via CAT	此電台或此版本的 Hamlib 不支援經 CAT 傳送 CW
 scegli DTR o RTS per l'FSK	請為 FSK 選擇 DTR 或 RTS
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP 控制電台 1 或電台 2
 porta del dispositivo SO2R non aperta	SO2R 裝置的連線埠未開啟
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP 命令為空或超過 15 個字元
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R：發射期間不切換發射焦點
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	找不到 FTDI 程式庫（D2XX 和 LibFT4222）：請從 FTDI 網站下載，YA-CONTEST 不包含它們
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	未偵測到電台的頻譜介面（FT4222，錯誤 {0}），或它正被其他程式佔用
+FT4222: avvio non riuscito (errore {0})	FT4222：啟動失敗（錯誤 {0}）
+FT4222: lettura non riuscita (errore {0})	FT4222：讀取失敗（錯誤 {0}）
+scopio di {0}: {1}	{0} 的頻譜示波器：{1}
+nessuna riga	沒有資料行
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 （電台中：將 OPERATION SETTING › GENERAL › SCU-LAN10 設為 ON，然後將電台關機再開機，並拔下 USB 電纜重新插上）
+ (serve l'adattatore sulla presa ACC della radio)	 （需要在電台的 ACC 插座上接轉接器）
+collegato, ma non arriva lo spettro	已連線，但沒有收到頻譜
 non disponibile nella versione per Windows 7	Windows 7 版本不提供
 ripetuto	重複
 handle non valido	控制代碼無效

@@ -54,10 +54,33 @@ stretto	צר
 Filtro {0} Hz	מסנן {0} Hz
 radio remota (IP-TRX-CTRL)	מכשיר מרוחק (IP-TRX-CTRL)
 scopio della radio	הסקופ של המכשיר
+audio della radio	השמע של המכשיר
+IF 12 kHz della radio	IF 12 kHz של המכשיר
+nessuna sorgente	אין מקור
+ sulla IF {0} kHz	 על IF {0} kHz
+Nessuna sorgente per lo spettro	אין מקור לספקטרום
+In attesa dell'audio della radio…	ממתין לשמע מהמכשיר…
 IC-7610 spento	IC-7610 כבוי
 in attesa dei dati I/Q…	ממתין לנתוני I/Q…
 {0} spento	{0} כבוי
 In attesa dei dati dell'SDR…	ממתין לנתוני ה-SDR…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: ה-SDR בשימוש מודול ה-VHF
+Aspetto che la radio si colleghi…	ממתין להתחברות המכשיר…
+Panadapter: uso {0}	Panadapter: משתמש ב-{0}
+la radio non è collegata	המכשיר לא מחובר
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: שוב זמין. ה-panadapter עצר, לחצו «פתיחה מחדש».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	כיול ה-IF: אין אות חזק ליד תדר המכשיר
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	ה-IF כויל ב-{0}: תיקון {1} Hz (היה מוסט ב-{2} Hz)
+Panadapter dall'audio della radio: {0}	Panadapter מהשמע של המכשיר: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapter מ-IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	דרוש Icom IC-7300, IC-7300MK2, IC-705 או IC-9700 בכבל USB
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	הפעילו «יציאה משותפת (גשר פנימי)» ב-הגדרות › מכשיר
+funziona solo in CW	פועל רק ב-CW
+non durante la trasmissione	לא בזמן שידור
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: הגדירו ידנית MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (ואחר כך שוב AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: אוזניות המחשב לא זמינות — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	המכשיר לא חזר ל-CW, השידור נעצר: {0}
+la IF 12 kHz vale solo in CW	ה-IF 12 kHz תקף רק ב-CW
 IOTA ({0} gruppi)	IOTA ({0} קבוצות)
 {0} — elenco IOTA assente (groups.json)	{0} — רשימת IOTA חסרה (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	רשימת IOTA חסרה: הורידו את groups.json ואת dxcc_matches_one_iota.json מ-iota-world.org (Downloads) ושימו אותם ב-{0} — הגדרות › מסדי נתונים
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nבשרת: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapter מהמכשיר: הפעילו «יציאה משותפת (גשר פנימי)» ב-הגדרות › מכשיר
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	הסקופ של {0}: דרושים 115200 baud, במכשיר (CI-V USB Baud Rate) ובהגדרות; כעת {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapter מהמכשיר: דרוש IP-TRX-CTRL, מכשיר Icom ברשת LAN או Icom עם סקופ דרך USB (הגדרות › מכשיר)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapter מהמכשיר: דרוש IP-TRX-CTRL או מכשיר Icom, Kenwood או Yaesu ששולח את הספקטרום למחשב (הגדרות › מכשיר)
+Panadapter dalla radio: {0}	Panadapter מהמכשיר: {0}
+la radio Kenwood in rete non è avviata	מכשיר ה-Kenwood ברשת לא הופעל
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	הסקופ של {0} יוצא רק ב-115200 baud, במכשיר ובהגדרות; כעת {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} כבר בשימוש ל-CAT או ל-PTT: כאן דרושה היציאה של מתאם הסקופ
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} לא שולח את הספקטרום בכבל USB: דרוש מתאם בשקע ACC (הגדרות › מכשיר › Panadapter, «Yaesu: יציאת המתאם»)
+{0} non manda lo spettro al PC	{0} לא שולח את הספקטרום למחשב
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	מרוחק: פקודות ושמע בלבד (הפס הרחב מושבת בהגדרות)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	מרוחק: פקודות ושמע בלבד — הפס הרחב מושהה, החיבור לא יציב
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	לשרת IP-TRX-CTRL אין panadapter של המכשיר ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: ה-diversity עובדת עם השמע של כרטיס הקול, לא עם מכשיר ברשת
 diversity con la radio	diversity עם המכשיר
 ricezione CW dall'SDR	קליטת CW מה-SDR
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: ה-SDR בשימוש מודול ה-VHF
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: ה-API של SDRplay לא מותקן (מורידים אותו מאתר SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: הפעילו את SDRplay ב-הגדרות › מכשיר, keyer ושמע
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (מכשיר {1} dB, SDR {2} dB, השהיה {3} ms)
@@ -131,7 +159,7 @@ ADESSO	עכשיו
 fra 1 minuto	בעוד דקה
  su {0} MHz	 ב-{0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked עם {0} {1} ({2}z){3} — לחצו «לך» במודול ה-VHF
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beta: {0} ערוצים, {1} spot · {2} שורות/ש' = CW עד {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} ערוצים, {2} spot · {3} שורות/ש' = CW עד {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: ההתקן ביקש להפסיק את השידור
 SO2R: {0} pronto	SO2R: {0} מוכן
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: ההתקן לא עונה ל-?NAME/?FW (יש כאלה שלא עונים): הפקודות נשלחות בכל זאת
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	אי אפשר לכתוב בתיקיית התוכנה: הורידו את החבילה למערכת שלכם מדף המהדורה.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} זמינה (יש לכם {1}).
 forse {0}	אולי {0}
+da verificare	לבדיקה
 in QSO · 	ב-QSO · 
 QSY a {0} kHz	QSY ל-{0} kHz
 inserimento di {0}	הוספת {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest	סגנון CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto	מסתובב לבד לעבר התחנה כשהלוקייטור שלה ידוע
 TCI (SunSDR e compatibili)	TCI (SunSDR ותואמים)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL של Winrad/HDSDR, רק ב-Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	הספקטרום של המכשיר (סקופ Icom ב-USB או ברשת, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	הספקטרום של המכשיר (סקופ Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz של Icom בכבל USB (רק CW, beta)
+Audio della radio (circa 3 kHz)	השמע של המכשיר (כ-3 kHz)
+diritto	ישר
+rovesciato	הפוך
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	הפוך ב-HF, ישר מ-50 MHz ומעלה (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	ישר ב-HF, הפוך מ-50 MHz ומעלה
 Radio, keyer e audio	מכשיר, keyer ושמע
 Radio (CAT con Hamlib)	מכשיר (CAT עם Hamlib)
 Collegamento	חיבור
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	מרכ�
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	מתמרכז מחדש רק אם התדר יוצא מהתחום הנקלט.
 Panadapter (spettro e cascata)	Panadapter (ספקטרום ומפל)
 Sorgente I/Q	מקור I/Q
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: ה-RSP של הלשונית «SDRplay בקליטת CW». TCI: SunSDR עם ExpertSDR. ExtIO: ה-DLL של המקלט שלכם, כמו ב-HDSDR. IC-7610: יציאת I/Q של שקע USB 3 האחורי (1.92 MS/s, כ-±960 kHz סביב תדר המכשיר; עם הטרנסוורטר של המכשיר רואים את התדרים האמיתיים). ה-IC-7610 קולט עד 60 MHz: מעל 6 m (144 MHz ומעלה) דרוש הטרנסוורטר של המכשיר (לשונית «טרנסוורטר»), אחרת ה-panadapter מציג אזהרה במקום הסקאלה.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: ה-RSP של הלשונית «SDRplay בקליטת CW». TCI: SunSDR עם ExpertSDR. ExtIO: ה-DLL של המקלט שלכם, כמו ב-HDSDR. IC-7610: יציאת I/Q של שקע USB 3 האחורי (1.92 MS/s, כ-±960 kHz סביב תדר המכשיר; עם הטרנסוורטר של המכשיר רואים את התדרים האמיתיים). ה-IC-7610 קולט עד 60 MHz: מעל 6 m (144 MHz ומעלה) דרוש הטרנסוורטר של המכשיר (לשונית «טרנסוורטר»), אחרת ה-panadapter מציג אזהרה במקום הסקאלה. אם המקור שנבחר לא מתחיל, ה-panadapter נפתח בכל זאת: עם הסקופ של המכשיר אם יש, אחרת עם השמע שלו.
+SDR sulla presa IF della radio	SDR בשקע ה-IF של המכשיר
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	ה-SDR מאזין ליציאת ה-IF ונשאר קבוע שם (Elecraft K3 ודומיו)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	עבור SDRplay ו-ExtIO. ה-SDR מתכוונן פעם אחת בלבד ל-IF; התדרים האמיתיים מחושבים מתדר המכשיר. לחיצה על הספקטרום מזיזה את המכשיר, אף פעם לא את ה-SDR, ול-spot של ה-skimmer יש התדר האמיתי. התחנות נראות סביב תדר המכשיר.
+IF della radio (kHz)	IF של המכשיר (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. במכשירים אחרים הערך נמצא במדריך או בתרשים המלבנים (יציאת IF OUT).
+Verso dello spettro sulla IF	כיוון הספקטרום ב-IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	אם תחנה שמעל תדר המכשיר נראית מתחתיו, בחרו בכיוון ההפוך.
+Correzione IF in CW (Hz)	תיקון IF ב-CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	המכשיר מסיט מעט את ה-IF לפי האופן והמסנן. כוונו לתחנה מוכרת: אם בספקטרום היא מוסטת ביחס לקו של המכשיר, לחצו «כיול כאן» ב-panadapter, או כתבו כאן את ההפרש.
+Correzione IF in SSB (Hz)	תיקון IF ב-SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)	תיקון IF ב-RTTY ובדיגיטלי (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: תיקון (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	המקור «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 ו-IC-9700 בכבל USB. המכשיר קולט ב-AM (רוחב פס 10 kHz) וחוזר ל-CW לכל הודעה; ל-CW מאזינים באוזניות המחשב. בסגירה המכשיר חוזר למצבו הקודם. ב-IC-9700 משנים את היציאה ידנית בתפריט.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: ספקטרום הפוך
+scambia sopra e sotto	מחליף בין למעלה ולמטה
 Panadapter nel modulo VHF	Panadapter במודול ה-VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	העברת ה-SDR למודול YA-CONTEST-VHF כשהוא פותח את ה-panadapter שלו
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	רק תוכנה אחת בכל פעם יכולה לפתוח את ה-SDRplay או את ה-IC-7610. מסומן: כשמודול ה-VHF פותח את ה-panadapter, כאן הוא נסגר (גם קליטת ה-CW מה-SDR); פתיחה מחדש כאן מחזירה אותו מהמודול. כבוי: המודול מקבל סירוב.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: ספריית D3XX
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}ריק = חיפוש FTD3XX.dll (Windows), libftd3xx.so (Linux) או libftd3xx.dylib (macOS) בנתיבים הרגילים; אחרת הקובץ או התיקייה.
 Libreria D3XX trovata. 	ספריית D3XX נמצאה. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	ספריית D3XX של FTDI לא נמצאה: התקינו את מנהל ההתקן D3XX מאתר FTDI (הוא לא כלול ב-YA-CONTEST). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: ספריות FTDI
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}עבור «הספקטרום של המכשיר» ב-FT-710. ריק = הנתיבים הרגילים ותיקיית התוכנה; אחרת התיקייה שמכילה אותן. במכשיר: OPERATION SETTING › GENERAL › SCU-LAN10 על ON, ואז כבו אותו, הדליקו אותו וחברו מחדש את כבל ה-USB.
+Librerie FTDI trovate. 	ספריות FTDI נמצאו. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	ספריות FTDI לא נמצאו: הורידו את D2XX ואת LibFT4222 מאתר FTDI (הן לא כלולות ב-YA-CONTEST). 
+Yaesu: porta dell'adattatore	Yaesu: יציאת המתאם
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	ה-FTDX10 וה-FTDX101 לא שולחים את הספקטרום בכבל USB: דרוש מתאם בשקע ACC האחורי (הפרויקט Yaesu_ACC_Spectrum של MM5AGM). זו יציאה שונה מזו של ה-CAT.
 TCI: ricevitore	TCI: מקלט
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = הראשון. הכתובת היא זו שב-«כתובת TCI»; ב-ExpertSDR צריך להפעיל את ה-TCI.
 TCI: larghezza dell'I/Q	TCI: רוחב ה-I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	מפענח את תחנות ה-RTTY של כל התחום הנקלט (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd ו-170 Hz, בתחרויות שיש בהן RTTY. ל-spot SKM יש תדר ה-mark; בלחיצה המכשיר עובר למקום הנכון גם ב-FSK וגם ב-AFSK על LSB.
 Skimmer CW dallo scopio (beta)	Skimmer CW מהסקופ (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	ניסיוני: קורא CW מהסקופ של המכשיר (IC-7300 ומכשירי Icom אחרים), ללא SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	דרוש המקור «הספקטרום של המכשיר». הסקופ שולח מעט שורות בשנייה: דרושות כשתי שורות לנקודה, ולכן נקרא רק CW איטי (20 שורות/ש' = 12 מילים בדקה). כדאי חלון צר וסקופ על «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	קורא CW מהסקופ של המכשיר (Icom, Kenwood, Yaesu), ללא SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	פועל מעצמו כשהספקטרום של המכשיר פתוח ורחב מ-3 kHz. עם רשת DeepCW המהירות המרבית במילים לדקה שווה בערך למספר השורות לשנייה של הסקופ (30 שורות/ש' = 30 WPM); בלי הרשת בערך חצי. כדאי להעביר את הסקופ ל-«Fast».
 Canali dello skimmer CW	ערוצי skimmer ה-CW
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	גלים נושאים שמפוענחים יחד, החזקים תחילה (יותר ערוצים = יותר עבודה למחשב).
 SNR minimo dello skimmer (dB)	SNR מינימלי של ה-skimmer (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	עריכת הפסקה
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	התחלה וסיום ב-UTC, מופרדים במקף: «dd/mm hh:mm - dd/mm hh:mm» (או רק «hh:mm - hh:mm»). סיום ריק = הפסקה מתמשכת. אחרי נקודה-פסיק (;) הערה, רשות.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	הפסקה לא תקינה: הקלידו «dd/mm hh:mm - dd/mm hh:mm»
 Elenco	רשימה
+Tara qui	כיול כאן
+Riapri	פתיחה מחדש
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	תחרויות VHF: עמודה עם הודעות ON4KST שמזכירות תדר ועם ה-spot של הפס
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF של המכשיר: כוונו היטב לתחנה חזקה (ב-SSB וב-RTTY לגל נושא, באפס פעימה) ולחצו. התוכנה מודדת בכמה היא נראית מוסטת ושומרת את התיקון לאופן הזה
+Riapri con {0}	פתיחה מחדש עם {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — ה-panadapter עצר
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) וקלאסטר ({1}) · {2} · לחיצה = QSY
 Clic: QSY a {0} kHz e {1} nel campo	לחיצה: QSY ל-{0} kHz ו-{1} בשדה
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	אין הודעות ON4KST עם תדר ואין spot בפס הזה (הצ'אט מגיע ממודול YA-CONTEST-VHF).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	רמת בסיס שעוקבת אחרי הרעש (כבוי כברירת מחדל: סקאלה קבועה)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	מפענח את ה-CW של כל התחום הנקלט ומכניס את אותות הקריאה ל-band map (SKM, מעוין תכלת; משואות בענבר)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	מפענח את תחנות ה-RTTY של כל התחום הנקלט (45 Bd, 170 Hz) ומכניס את אותות הקריאה ל-band map בתדר ה-mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	ניסיוני: קורא CW משורות הסקופ של המכשיר. עם מעט שורות בשנייה נקרא רק CW איטי
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	ניסיוני: קורא CW משורות הסקופ של המכשיר. עם DeepCW נקרא CW עד כמילה אחת לדקה לכל שורה בשנייה; עם המפענח הקלאסי בערך חצי
 clic = QSY · destro = split TX	לחיצה = QSY · ימנית = split TX
 Apri le impostazioni…	פתיחת ההגדרות…
 base {0} dB · {1} dB	בסיס {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (שמירת חיבור)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: המשתמש הושבת על ידי מנהל המערכת (##UE0)
 LAN stato {0}: {1}	LAN מצב {0}: {1}
 Il comando deve essere "##…;"	הפקודה חייבת להיות "##…;"
+scopio di {0}: la radio in rete non è collegata	הסקופ של {0}: המכשיר ברשת לא מחובר
+scopio di {0}: nessuna riga ({1}	הסקופ של {0}: אין שורות ({1}
+sulla radio dev'essere visibile lo spettro	הספקטרום חייב להיות מוצג במכשיר
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	במכשיר הספקטרום חייב לפעול ו-EXPAND חייב להיות כבוי
+sulla radio lo spettro dev'essere acceso	במכשיר הספקטרום חייב לפעול
+; servono 115200 baud)	; דרושים 115200 baud)
 scegli DTR o RTS per il CW	בחרו DTR או RTS ל-CW
 questa radio o questa versione di Hamlib non inviano CW via CAT	המכשיר הזה או גרסת Hamlib הזו לא משדרים CW דרך CAT
 scegli DTR o RTS per l'FSK	בחרו DTR או RTS ל-FSK
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP שולט במכשיר 1 או במכ�
 porta del dispositivo SO2R non aperta	יציאת התקן ה-SO2R לא פתוחה
 comando OTRSP vuoto o più lungo di 15 caratteri	פקודת OTRSP ריקה או ארוכה מ-15 תווים
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: מיקוד השידור לא משתנה בזמן שידור
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	ספריות FTDI (D2XX ו-LibFT4222) לא נמצאו: מורידים אותן מאתר FTDI, הן לא כלולות ב-YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	המכשיר לא מציג את חיבור הספקטרום (FT4222, שגיאה {0}), או שתוכנה אחרת משתמשת בו
+FT4222: avvio non riuscito (errore {0})	FT4222: ההפעלה נכשלה (שגיאה {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: הקריאה נכשלה (שגיאה {0})
+scopio di {0}: {1}	הסקופ של {0}: {1}
+nessuna riga	אין שורות
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (במכשיר: OPERATION SETTING › GENERAL › SCU-LAN10 על ON, ואז כבו והדליקו את המכשיר ונתקו וחברו מחדש את כבל ה-USB)
+ (serve l'adattatore sulla presa ACC della radio)	 (דרוש המתאם בשקע ACC של המכשיר)
+collegato, ma non arriva lo spettro	מחובר, אבל הספקטרום לא מגיע
 non disponibile nella versione per Windows 7	לא זמין בגרסה ל-Windows 7
 ripetuto	חוזר
 handle non valido	handle לא תקין

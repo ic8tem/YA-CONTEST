@@ -9,6 +9,7 @@ L'italiano nel codice è la chiave: si scrive come sempre e `Lang` traduce al mo
    «Lingua / Language» mostra da solo le lingue che hanno il file; `unisci` lo scrive solo se è completo.
    `pezzi.py glossario <codice>` dà i nomi di menu e campi già usati nel manuale in quella lingua.
 4. `Vetrina` apre tutte le finestre senza schermo in una lingua, salva le fotografie e segnala testi rimasti in italiano o tagliati.
+   **Su Windows** `XDG_CONFIG_HOME` non vale: mettere un file `portable.txt` accanto a `Vetrina.dll`, altrimenti usa impostazioni e log veri.
 
 Regole per chi traduce
 - Segnaposto `{0}` identici; il codice può attaccare altri pezzi in coda: se la chiave finisce con un segnaposto è meglio che ci finisca

@@ -54,10 +54,33 @@ stretto	kitsas
 Filtro {0} Hz	Filter {0} Hz
 radio remota (IP-TRX-CTRL)	kaugtransiiver (IP-TRX-CTRL)
 scopio della radio	transiiveri skoop
+audio della radio	transiiveri heli
+IF 12 kHz della radio	transiiveri IF 12 kHz
+nessuna sorgente	allikat pole
+ sulla IF {0} kHz	 IF-il {0} kHz
+Nessuna sorgente per lo spettro	Spektri jaoks pole allikat
+In attesa dell'audio della radio…	Transiiveri heli ootel…
 IC-7610 spento	IC-7610 väljas
 in attesa dei dati I/Q…	I/Q andmete ootel…
 {0} spento	{0} väljas
 In attesa dei dati dell'SDR…	SDR-i andmete ootel…
+Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR on VHF mooduli kasutuses
+Aspetto che la radio si colleghi…	Ootan transiiveri ühendumist…
+Panadapter: uso {0}	Panadapter: kasutusel {0}
+la radio non è collegata	transiiver pole ühendatud
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».	{0}: taas saadaval. Panadapter seisab, vajutage «Ava uuesti».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF-i kalibreerimine: transiiveri sageduse lähedal pole tugevat signaali
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kalibreeritud režiimis {0}: parandus {1} Hz (nihe oli {2} Hz)
+Panadapter dall'audio della radio: {0}	Panadapter transiiveri helist: {0}
+Panadapter dalla IF 12 kHz: {0}	Panadapter 12 kHz IF-ist: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	vaja on Icom IC-7300, IC-7300MK2, IC-705 või IC-9700 USB-kaabli otsas
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	lülitage sisse «Jagatud port (sisemine sild)» jaotises Seaded › Transiiver
+funziona solo in CW	töötab ainult CW-s
+non durante la trasmissione	mitte saatmise ajal
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: seadke käsitsi MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (ja pärast uuesti AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: arvuti kõrvaklapid pole saadaval — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}	Transiiver ei läinud tagasi CW-le, saatmine peatatud: {0}
+la IF 12 kHz vale solo in CW	IF 12 kHz kehtib ainult CW-s
 IOTA ({0} gruppi)	IOTA ({0} rühma)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA nimekiri puudub (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA nimekiri puudub: laadige alla groups.json ja dxcc_matches_one_iota.json saidilt iota-world.org (Downloads) ja pange kausta {0} — Seaded › Andmebaasid
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}	\nServeris: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Panadapter transiiverist: lülitage sisse «Jagatud port (sisemine sild)» jaotises Seaded › Transiiver
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}	{0} skoop: vaja on 115200 baudi, transiiveris (CI-V USB Baud Rate) ja seadetes; praegu {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)	Panadapter transiiverist: vaja on IP-TRX-CTRL-i, LAN-võrgus Icomi või USB-skoobiga Icomi (Seaded › Transiiver)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)	Panadapter transiiverist: vaja on IP-TRX-CTRL-i või Icomi, Kenwoodi või Yaesu transiiverit, mis saadab spektri arvutisse (Seaded › Transiiver)
+Panadapter dalla radio: {0}	Panadapter transiiverist: {0}
+la radio Kenwood in rete non è avviata	võrgus olev Kenwoodi transiiver pole käivitatud
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}	{0} skoop töötab ainult kiirusel 115200 baudi, nii transiiveris kui ka seadetes; praegu {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio	{0} on juba CAT-i või PTT jaoks kasutusel: siia on vaja skoobi adapteri porti
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)	{0} ei saada spektrit USB-kaabli kaudu: vaja on adapterit ACC-pesas (Seaded › Transiiver › Panadapter, «Yaesu: adapteri port»)
+{0} non manda lo spettro al PC	{0} ei saada spektrit arvutisse
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)	Kaugjaam: ainult käsud ja heli (lairiba on seadetes välja lülitatud)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile	Kaugjaam: ainult käsud ja heli — lairiba peatatud, ühendus ebastabiilne
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})	IP-TRX-CTRL serveris pole transiiveri panadapterit ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity töötab helikaardi heliga, mitte võrgutransiiveriga
 diversity con la radio	diversity transiiveriga
 ricezione CW dall'SDR	CW vastuvõtt SDR-ist
-Panadapter: l'SDR è in uso dal modulo VHF	Panadapter: SDR on VHF mooduli kasutuses
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API pole paigaldatud (saab alla laadida SDRplay saidilt)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: lülitage SDRplay sisse jaotises Seaded › Transiiver, manipulaator ja heli
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transiiver {1} dB, SDR {2} dB, viide {3} ms)
@@ -131,7 +159,7 @@ ADESSO	KOHE
 fra 1 minuto	1 minuti pärast
  su {0} MHz	 sagedusel {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF	⏰ Sked jaamaga {0} {1} ({2}z){3} — klõpsake VHF moodulis «Mine»
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM	beeta: {0} kanalit, {1} spotti · {2} rida/s = CW kuni {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM	{0}: {1} kanalit, {2} spotti · {3} rida/s = CW kuni {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione	SO2R: seade palus saate katkestada
 SO2R: {0} pronto	SO2R: {0} valmis
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque	SO2R: seade ei vasta käsule ?NAME/?FW (mõni ei vastagi): käsud saadetakse ikkagi
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Programmi kausta ei saa kirjutada: laadige oma süsteemi pakett alla väljalaske lehelt.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Saadaval on YA-CONTEST {0} (teil on {1}).
 forse {0}	võib-olla {0}
+da verificare	vajab kontrollimist
 in QSO · 	QSO-s · 
 QSY a {0} kHz	QSY sagedusele {0} kHz
 inserimento di {0}	{0} sisestamine
@@ -411,7 +440,13 @@ Stile CT/QARTest	CT/QARTesti stiil
 Gira da solo verso la stazione quando il suo locatore è noto	Pöörab ise jaama poole, kui selle lokaator on teada
 TCI (SunSDR e compatibili)	TCI (SunSDR ja ühilduvad)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winradi/HDSDR-i DLL, ainult Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)	Transiiveri spekter (Icomi skoop USB või võrgu kaudu, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Transiiveri spekter (Icomi, Kenwoodi, Yaesu skoop, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	Icomi IF 12 kHz USB-kaabli kaudu (ainult CW, beeta)
+Audio della radio (circa 3 kHz)	Transiiveri heli (umbes 3 kHz)
+diritto	õigetpidi
+rovesciato	ümberpööratud
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)	HF-il ümberpööratud, alates 50 MHz õigetpidi (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz	HF-il õigetpidi, alates 50 MHz ümberpööratud
 Radio, keyer e audio	Transiiver, manipulaator ja heli
 Radio (CAT con Hamlib)	Transiiver (CAT Hamlibiga)
 Collegamento	Ühendus
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)	SDR-i k
 Si ricentra solo se la frequenza esce dalla banda ricevuta.	Tsentreeritakse uuesti ainult siis, kui sagedus väljub vastuvõetavast ribast.
 Panadapter (spettro e cascata)	Panadapter (spekter ja koskvaade)
 Sorgente I/Q	I/Q allikas
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.	SDRplay: kaardi «SDRplay CW vastuvõtul» RSP. TCI: SunSDR koos ExpertSDR-iga. ExtIO: teie vastuvõtja DLL, nagu HDSDR-is. IC-7610: tagumise USB 3 pesa I/Q väljund (1,92 MS/s, umbes ±960 kHz transiiveri sageduse ümber; transiiveri transverteriga on näha tegelikud sagedused). IC-7610 võtab vastu kuni 60 MHz: 6 m-st kõrgemal (144 MHz ja üle selle) on vaja transiiveri transverterit (kaart «Transverter»), muidu näitab panadapter skaala asemel hoiatust.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.	SDRplay: kaardi «SDRplay CW vastuvõtul» RSP. TCI: SunSDR koos ExpertSDR-iga. ExtIO: teie vastuvõtja DLL, nagu HDSDR-is. IC-7610: tagumise USB 3 pesa I/Q väljund (1,92 MS/s, umbes ±960 kHz transiiveri sageduse ümber; transiiveri transverteriga on näha tegelikud sagedused). IC-7610 võtab vastu kuni 60 MHz: 6 m-st kõrgemal (144 MHz ja üle selle) on vaja transiiveri transverterit (kaart «Transverter»), muidu näitab panadapter skaala asemel hoiatust. Kui valitud allikas ei käivitu, avaneb panadapter ikkagi: transiiveri skoobiga, kui see on olemas, muidu transiiveri heliga.
+SDR sulla presa IF della radio	SDR transiiveri IF-pesas
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)	SDR kuulab IF-väljundit ja jääb sinna paigale (Elecraft K3 ja sarnased)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.	SDRplay ja ExtIO jaoks. SDR häälestatakse IF-ile ainult üks kord; tegelikud sagedused arvutatakse transiiveri sagedusest. Klõps spektril liigutab transiiverit, mitte kunagi SDR-i, ja skimmeri spottidel on tegelik sagedus. Jaamad on näha transiiveri sageduse ümber.
+IF della radio (kHz)	Transiiveri IF (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).	Elecraft K3: 8215. Teiste transiiverite väärtus on kasutusjuhendis või plokkskeemil (väljund IF OUT).
+Verso dello spettro sulla IF	Spektri suund IF-il
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.	Kui transiiveri sagedusest kõrgem jaam paistab all, valige vastupidine suund.
+Correzione IF in CW (Hz)	IF-i parandus CW-s (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.	Transiiver nihutab IF-i veidi olenevalt režiimist ja filtrist. Häälestage tuntud jaamale: kui see on spektril transiiveri joone suhtes nihkes, vajutage panadapteris «Kalibreeri siin» või kirjutage erinevus siia.
+Correzione IF in SSB (Hz)	IF-i parandus SSB-s (Hz)
+Correzione IF in RTTY e digitali (Hz)	IF-i parandus RTTY-s ja digirežiimides (Hz)
+Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: parandus (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Allikas «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 ja IC-9700 USB-kaabli otsas. Transiiver võtab vastu AM-is (ribalaius 10 kHz) ja läheb iga sõnumi ajaks tagasi CW-le; CW-d kuulatakse arvuti kõrvaklappidest. Sulgemisel taastatakse transiiveri endine olek. IC-9700-l muudetakse väljundit menüüs käsitsi.
+Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: ümberpööratud spekter
+scambia sopra e sotto	vaheta ülemine ja alumine pool
 Panadapter nel modulo VHF	Panadapter VHF moodulis
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	loovuta SDR YA-CONTEST-VHF moodulile, kui see avab oma panadapteri
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay või IC-7610 saab korraga avada ainult üks programm. Märgitud: kui VHF moodul avab panadapteri, sulgub see siin (ka CW vastuvõtt SDR-ist); siin uuesti avamine võtab selle moodulilt tagasi. Väljas: moodul saab eitava vastuse.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX	IC-7610: D3XX teek
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.	{0}Tühi = otsib faili FTD3XX.dll (Windows), libftd3xx.so (Linux) või libftd3xx.dylib (macOS) standardsetest asukohtadest; muidu fail või kaust.
 Libreria D3XX trovata. 	D3XX teek leitud. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 	FTDI D3XX teeki EI leitud: paigaldage D3XX draiver FTDI saidilt (see ei kuulu YA-CONTEST-i koosseisu). 
+Yaesu FT-710: librerie FTDI	Yaesu FT-710: FTDI teegid
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.	{0}FT-710 «Transiiveri spektri» jaoks. Tühi = standardsed asukohad ja programmi kaust; muidu kaust, kus need asuvad. Transiiveris: OPERATION SETTING › GENERAL › SCU-LAN10 asendisse ON, seejärel lülitage see välja ja uuesti sisse ning ühendage USB-kaabel uuesti.
+Librerie FTDI trovate. 	FTDI teegid leitud. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 	FTDI teeke EI leitud: laadige D2XX ja LibFT4222 alla FTDI saidilt (need ei kuulu YA-CONTEST-i koosseisu). 
+Yaesu: porta dell'adattatore	Yaesu: adapteri port
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.	FTDX10 ja FTDX101 ei saada spektrit USB-kaabli kaudu: vaja on adapterit tagumises ACC-pesas (MM5AGM-i projekt Yaesu_ACC_Spectrum). See on CAT-i pordist erinev port.
 TCI: ricevitore	TCI: vastuvõtja
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.	0 = esimene. Aadress on see, mis on väljal «TCI aadress»; ExpertSDR-is tuleb TCI lubada.
 TCI: larghezza dell'I/Q	TCI: I/Q laius
@@ -571,8 +627,8 @@ Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekodeerib RTTY-jaamu kogu vastuvõetaval ribal (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd ja 170 Hz, võistlustel, kus on RTTY. SKM-spottidel on mark'i sagedus; klõpsuga läheb transiiver õigesse kohta nii FSK-s kui ka AFSK-s LSB-l.
 Skimmer CW dallo scopio (beta)	CW-skimmer skoobist (beeta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR	katseline: loeb CW-d transiiveri skoobist (IC-7300 ja teised Icomid), ilma SDR-ita
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».	Vajab allikat «Transiiveri spekter». Skoop saadab vähe ridu sekundis: punkti kohta on vaja umbes kaht rida, seega loetakse ainult aeglast CW-d (20 rida/s = 12 sõna minutis). Parim on kitsas aken ja skoop asendis «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR	loeb CW-d transiiveri skoobist (Icom, Kenwood, Yaesu), ilma SDR-ita
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».	Töötab ise, kui transiiveri spekter on avatud ja laiem kui 3 kHz. DeepCW võrguga on suurim kiirus sõnades minutis ligikaudu võrdne skoobi ridade arvuga sekundis (30 rida/s = 30 WPM); ilma võrguta umbes pool sellest. Skoop tasub seada asendisse «Fast».
 Canali dello skimmer CW	CW-skimmeri kanalid
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).	Korraga dekodeeritavad kandevlained, tugevamad esimesena (rohkem kanaleid = rohkem tööd arvutile).
 SNR minimo dello skimmer (dB)	Skimmeri minimaalne SNR (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa	Muuda pausi
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Algus ja lõpp UTC-s, sidekriipsuga eraldatud: «pp/kk hh:mm - pp/kk hh:mm» (või ainult «hh:mm - hh:mm»). Tühi lõpp = paus käib. Semikooloni järel soovi korral märkus.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Vigane paus: kirjutage «pp/kk hh:mm - pp/kk hh:mm»
 Elenco	Loend
+Tara qui	Kalibreeri siin
+Riapri	Ava uuesti
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF-võistlused: veerg sagedust mainivate ON4KST sõnumite ja sagedusala spottidega
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Transiiveri IF: häälestage täpselt tugevale jaamale (SSB-s ja RTTY-s kandevlainele, nulltuiklemisele) ja vajutage. Programm mõõdab, kui palju see nihkes paistab, ja salvestab selle režiimi paranduse
+Riapri con {0}	Ava uuesti: {0}
+YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter seisab
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) ja klaster ({1}) · {2} · klõps = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klõps: QSY sagedusele {0} kHz ja {1} väljale
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Sellel sagedusalal pole sagedusega ON4KST sõnumeid ega spotte (vestlus tuleb YA-CONTEST-VHF moodulist).
@@ -2117,7 +2178,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)	Müra järgiv baastase (vaikimisi väljas: fikseeritud skaala)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)	Dekodeerib CW kogu vastuvõetaval ribal ja paneb kutsungid bandmap'i (SKM, helesinine romb; majakad merevaigukollased)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark	Dekodeerib RTTY-jaamu kogu vastuvõetaval ribal (45 Bd, 170 Hz) ja paneb kutsungid bandmap'i mark'i sagedusele
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento	Katseline: loeb CW-d transiiveri skoobi ridadest. Kui ridu on sekundis vähe, loetakse ainult aeglast CW-d
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà	Katseline: loeb CW-d transiiveri skoobi ridadest. DeepCW-ga loetakse CW-d kuni umbes üks sõna minutis iga sekundis saabuva rea kohta; klassikalise dekoodriga umbes pool sellest
 clic = QSY · destro = split TX	klõps = QSY · parem = split TX
 Apri le impostazioni…	Ava seaded…
 base {0} dB · {1} dB	baas {0} dB · {1} dB
@@ -2574,6 +2635,12 @@ LAN TX {0} (mantenimento)	LAN TX {0} (ühenduse hoidmine)
 {0}: utente disabilitato dall'amministratore (##UE0)	{0}: administraator on kasutaja keelanud (##UE0)
 LAN stato {0}: {1}	LAN olek {0}: {1}
 Il comando deve essere "##…;"	Käsk peab olema "##…;"
+scopio di {0}: la radio in rete non è collegata	{0} skoop: võrgus olev transiiver pole ühendatud
+scopio di {0}: nessuna riga ({1}	{0} skoop: ridu pole ({1}
+sulla radio dev'essere visibile lo spettro	spekter peab olema transiiveri ekraanil nähtav
+sulla radio lo spettro dev'essere acceso ed EXPAND spento	transiiveris peab spekter olema sees ja EXPAND väljas
+sulla radio lo spettro dev'essere acceso	transiiveris peab spekter olema sees
+; servono 115200 baud)	; vaja on 115200 baudi)
 scegli DTR o RTS per il CW	valige CW jaoks DTR või RTS
 questa radio o questa versione di Hamlib non inviano CW via CAT	see transiiver või Hamlibi versioon ei saada CW-d CAT-i kaudu
 scegli DTR o RTS per l'FSK	valige FSK jaoks DTR või RTS
@@ -2647,6 +2714,15 @@ OTRSP comanda la radio 1 o la radio 2	OTRSP juhib transiiverit 1 või 2
 porta del dispositivo SO2R non aperta	SO2R-seadme port pole avatud
 comando OTRSP vuoto o più lungo di 15 caratteri	OTRSP käsk on tühi või pikem kui 15 märki
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette	SO2R: saate fookust saate ajal ei muudeta
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST	FTDI teeke (D2XX ja LibFT4222) ei leitud: need saab alla laadida FTDI saidilt, YA-CONTEST-i koosseisu need ei kuulu
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma	transiiver ei näita spektri ühendust (FT4222, viga {0}) või kasutab seda mõni teine programm
+FT4222: avvio non riuscito (errore {0})	FT4222: käivitamine ebaõnnestus (viga {0})
+FT4222: lettura non riuscita (errore {0})	FT4222: lugemine ebaõnnestus (viga {0})
+scopio di {0}: {1}	{0} skoop: {1}
+nessuna riga	ridu pole
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)	 (transiiveris: OPERATION SETTING › GENERAL › SCU-LAN10 asendisse ON, seejärel lülitage transiiver välja ja sisse ning ühendage USB-kaabel lahti ja uuesti külge)
+ (serve l'adattatore sulla presa ACC della radio)	 (vaja on adapterit transiiveri ACC-pesas)
+collegato, ma non arriva lo spettro	ühendatud, kuid spektrit ei tule
 non disponibile nella versione per Windows 7	Windows 7 versioonis pole saadaval
 ripetuto	korratud
 handle non valido	vigane handle

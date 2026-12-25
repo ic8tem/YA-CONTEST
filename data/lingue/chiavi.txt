@@ -54,10 +54,33 @@ stretto
 Filtro {0} Hz
 radio remota (IP-TRX-CTRL)
 scopio della radio
+audio della radio
+IF 12 kHz della radio
+nessuna sorgente
+ sulla IF {0} kHz
+Nessuna sorgente per lo spettro
+In attesa dell'audio della radio…
 IC-7610 spento
 in attesa dei dati I/Q…
 {0} spento
 In attesa dei dati dell'SDR…
+Panadapter: l'SDR è in uso dal modulo VHF
+Aspetto che la radio si colleghi…
+Panadapter: uso {0}
+la radio non è collegata
+{0}: di nuovo disponibile. Panadapter fermo, premi «Riapri».
+Taratura della IF: nessun segnale forte vicino alla frequenza della radio
+IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)
+Panadapter dall'audio della radio: {0}
+Panadapter dalla IF 12 kHz: {0}
+serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB
+accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio
+funziona solo in CW
+non durante la trasmissione
+{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)
+IF 12 kHz: cuffia del PC non disponibile — {0}
+La radio non è tornata in CW, trasmissione fermata: {0}
+la IF 12 kHz vale solo in CW
 IOTA ({0} gruppi)
 {0} — elenco IOTA assente (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati
@@ -104,7 +127,13 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 \nSul server: {0}
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}
-Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)
+Panadapter dalla radio: serve IP-TRX-CTRL o una radio Icom, Kenwood o Yaesu che manda lo spettro al PC (Impostazioni › Radio)
+Panadapter dalla radio: {0}
+la radio Kenwood in rete non è avviata
+lo scopio di {0} esce solo a 115200 baud, nella radio e nelle impostazioni; ora {1}
+{0} è già usata per il CAT o per il PTT: qui serve la porta dell'adattatore dello scopio
+{0} non manda lo spettro sul cavo USB: serve un adattatore sulla presa ACC (Impostazioni › Radio › Panadapter, «Yaesu: porta dell'adattatore»)
+{0} non manda lo spettro al PC
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})
@@ -117,7 +146,6 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete
 diversity con la radio
 ricezione CW dall'SDR
-Panadapter: l'SDR è in uso dal modulo VHF
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)
@@ -131,7 +159,7 @@ ADESSO
 fra 1 minuto
  su {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF
-beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM
+{0}: {1} canali, {2} spot · {3} righe/s = CW fino a {4} WPM
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione
 SO2R: {0} pronto
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque
@@ -315,6 +343,7 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.
 È disponibile YA-CONTEST {0} (tu hai la {1}).
 forse {0}
+da verificare
 in QSO · 
 QSY a {0} kHz
 inserimento di {0}
@@ -411,7 +440,13 @@ Stile CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto
 TCI (SunSDR e compatibili)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)
-Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)
+Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)
+IF 12 kHz di una Icom sul cavo USB (solo CW, beta)
+Audio della radio (circa 3 kHz)
+diritto
+rovesciato
+rovesciato in HF, diritto dai 50 MHz (Elecraft K3)
+diritto in HF, rovesciato dai 50 MHz
 Radio, keyer e audio
 Radio (CAT con Hamlib)
 Collegamento
@@ -526,7 +561,22 @@ centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)
 Si ricentra solo se la frequenza esce dalla banda ricevuta.
 Panadapter (spettro e cascata)
 Sorgente I/Q
-SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala.
+SDRplay: l'RSP della scheda «SDRplay in ricezione CW». TCI: SunSDR con ExpertSDR. ExtIO: la DLL del tuo ricevitore, come in HDSDR. IC-7610: uscita I/Q della presa USB 3 posteriore (1,92 MS/s, circa ±960 kHz intorno alla frequenza della radio; con il transverter della radio si vedono le frequenze vere). L'IC-7610 riceve fino a 60 MHz: sopra i 6 m (144 MHz e oltre) serve il transverter della radio (linguetta «Transverter»), altrimenti il panadapter mostra un avviso al posto della scala. Se la sorgente scelta non parte, il panadapter si apre lo stesso: con lo scopio della radio se c'è, altrimenti con il suo audio.
+SDR sulla presa IF della radio
+l'SDR ascolta l'uscita IF e resta fermo lì (Elecraft K3 e simili)
+Per SDRplay ed ExtIO. L'SDR si sintonizza una volta sola sulla IF; le frequenze vere si calcolano da quella della radio. Un clic sullo spettro sposta la radio, mai l'SDR, e gli spot dello skimmer hanno la frequenza vera. Le stazioni si vedono intorno alla frequenza della radio.
+IF della radio (kHz)
+Elecraft K3: 8215. Per le altre radio il valore è nel manuale o nello schema a blocchi (uscita IF OUT).
+Verso dello spettro sulla IF
+Se una stazione più in alto della radio si vede sotto, scegli il verso opposto.
+Correzione IF in CW (Hz)
+La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazione nota: se sullo spettro sta spostata rispetto alla linea della radio, premi «Tara qui» nel panadapter, o scrivi qui la differenza.
+Correzione IF in SSB (Hz)
+Correzione IF in RTTY e digitali (Hz)
+Icom IF 12 kHz: correzione (Hz)
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.
+Icom IF 12 kHz: spettro invertito
+scambia sopra e sotto
 Panadapter nel modulo VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.
@@ -534,6 +584,12 @@ IC-7610: libreria D3XX
 {0}Vuoto = cerca FTD3XX.dll (Windows), libftd3xx.so (Linux) o libftd3xx.dylib (macOS) nei percorsi standard; altrimenti il file o la cartella.
 Libreria D3XX trovata. 
 Libreria D3XX di FTDI NON trovata: installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST). 
+Yaesu FT-710: librerie FTDI
+{0}Per lo «Spettro della radio» dell'FT-710. Vuoto = percorsi standard e cartella del programma; altrimenti la cartella che le contiene. Nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegnila, riaccendila e riattacca il cavo USB.
+Librerie FTDI trovate. 
+Librerie FTDI NON trovate: scarica D2XX e LibFT4222 dal sito FTDI (non sono incluse in YA-CONTEST). 
+Yaesu: porta dell'adattatore
+FTDX10 e FTDX101 non mandano lo spettro sul cavo USB: serve un adattatore sulla presa ACC posteriore (progetto Yaesu_ACC_Spectrum di MM5AGM). È una porta diversa da quella del CAT.
 TCI: ricevitore
 0 = il primo. L'indirizzo è quello di «Indirizzo TCI»; in ExpertSDR il TCI va abilitato.
 TCI: larghezza dell'I/Q
@@ -571,8 +627,8 @@ Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.
 Skimmer CW dallo scopio (beta)
-sperimentale: legge il CW dallo scopio della radio (IC-7300 e altre Icom), senza SDR
-Serve la sorgente «Spettro della radio». Lo scopio manda poche righe al secondo: servono circa due righe per punto, quindi si legge solo il CW lento (20 righe/s = 12 parole al minuto). Conviene una finestra stretta e lo scopio su «Fast».
+legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR
+Lavora da solo quando lo spettro della radio è aperto e più largo di 3 kHz. Con la rete DeepCW la velocità massima in parole al minuto è circa pari alle righe al secondo dello scopio (30 righe/s = 30 WPM); senza rete circa la metà. Conviene lo scopio su «Fast».
 Canali dello skimmer CW
 Portanti decodificate insieme, le più forti per prime (più canali = più lavoro per il PC).
 SNR minimo dello skimmer (dB)
@@ -1368,7 +1424,12 @@ Modifica pausa
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»
 Elenco
+Tara qui
+Riapri
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda
+IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo
+Riapri con {0}
+YA-CONTEST — panadapter fermo
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY
 Clic: QSY a {0} kHz e {1} nel campo
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).
@@ -2118,7 +2179,7 @@ Mette una volta il livello di base appena sotto il rumore di adesso, poi la scal
 Livello di base che segue il rumore (di serie spento: scala fissa)
 Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)
 Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark
-Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe al secondo si legge solo il CW lento
+Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà
 clic = QSY · destro = split TX
 Apri le impostazioni…
 base {0} dB · {1} dB
@@ -2575,6 +2636,12 @@ LAN TX {0} (mantenimento)
 {0}: utente disabilitato dall'amministratore (##UE0)
 LAN stato {0}: {1}
 Il comando deve essere "##…;"
+scopio di {0}: la radio in rete non è collegata
+scopio di {0}: nessuna riga ({1}
+sulla radio dev'essere visibile lo spettro
+sulla radio lo spettro dev'essere acceso ed EXPAND spento
+sulla radio lo spettro dev'essere acceso
+; servono 115200 baud)
 scegli DTR o RTS per il CW
 questa radio o questa versione di Hamlib non inviano CW via CAT
 scegli DTR o RTS per l'FSK
@@ -2648,6 +2715,15 @@ OTRSP comanda la radio 1 o la radio 2
 porta del dispositivo SO2R non aperta
 comando OTRSP vuoto o più lungo di 15 caratteri
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette
+librerie FTDI (D2XX e LibFT4222) non trovate: si scaricano dal sito FTDI, non sono incluse in YA-CONTEST
+la radio non mostra la presa dello spettro (FT4222, errore {0}), oppure la usa un altro programma
+FT4222: avvio non riuscito (errore {0})
+FT4222: lettura non riuscita (errore {0})
+scopio di {0}: {1}
+nessuna riga
+ (nella radio: OPERATION SETTING › GENERAL › SCU-LAN10 su ON, poi spegni e riaccendi la radio e stacca e riattacca il cavo USB)
+ (serve l'adattatore sulla presa ACC della radio)
+collegato, ma non arriva lo spettro
 non disponibile nella versione per Windows 7
 ripetuto
 handle non valido

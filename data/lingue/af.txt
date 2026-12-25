@@ -349,7 +349,7 @@ Potenza (W)	Drywing (W)
 Antenna	Antenna
 Nuovo contest — 	Nuwe kompetisie — 
 Dati e categoria — 	Data en kategorie — 
-Apri il contest	Maak die kompetisie oop
+Apri il contest	Maak oop
 Stazione in questo contest	Stasie in hierdie kompetisie
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	By verstek die algemene een ({0}); hier verander geld dit net vir hierdie kompetisie.
 Locatore	Lokator

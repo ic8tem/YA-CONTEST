@@ -349,7 +349,7 @@ Potenza (W)	Мощность (Вт)
 Antenna	Антенна
 Nuovo contest — 	Новое соревнование — 
 Dati e categoria — 	Данные и категория — 
-Apri il contest	Открыть соревнование
+Apri il contest	Открыть
 Stazione in questo contest	Станция в этом соревновании
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	По умолчанию общий ({0}); изменённый здесь действует только в этом соревновании.
 Locatore	Локатор

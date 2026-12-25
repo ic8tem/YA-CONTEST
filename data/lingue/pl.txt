@@ -854,7 +854,7 @@ Solo date accertate	Tylko potwierdzone daty
 Prossimi 30 giorni	Najbliższe 30 dni
 Data	Data
 Cabrillo / titolo EDI	Cabrillo / tytuł EDI
-Ore	Godziny
+Ore	Godz.
 \n\n{0} — puoi aprirlo lo stesso	\n\n{0} — mimo to możesz otworzyć
 1 contest	1 zawody
 {0} contest	zawody: {0}

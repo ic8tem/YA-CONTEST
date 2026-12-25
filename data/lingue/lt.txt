@@ -854,7 +854,7 @@ Solo date accertate	Tik patvirtintos datos
 Prossimi 30 giorni	Artimiausios 30 dienų
 Data	Data
 Cabrillo / titolo EDI	Cabrillo / EDI pavadinimas
-Ore	Valandos
+Ore	Val.
 \n\n{0} — puoi aprirlo lo stesso	\n\n{0} — vis tiek galite jas atidaryti
 1 contest	1 varžybos
 {0} contest	Varžybos: {0}

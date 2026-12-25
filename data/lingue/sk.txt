@@ -367,7 +367,7 @@ Rimetti i dati di Impostazioni › Stazione	Vrátiť údaje z Nastavenia › Sta
 Bande e modi che usi	Pásma a druhy prevádzky, ktoré používate
 Bande	Pásma
 Tutte spuntate = tutte quelle del regolamento.	Všetko zaškrtnuté = všetky z propozícií.
-Modi	Druhy prevádzky
+Modi	Druhy prev.
 Nei contest VHF «DIGI» comprende FT8, FT4 e il meteor scatter (MSK144, JT6M, FSK441); se il regolamento ammette i modi digitali solo a 50 MHz, sulle altre bande il QSO viene segnalato.	Vo VKV pretekoch «DIGI» zahŕňa FT8, FT4 a meteor scatter (MSK144, JT6M, FSK441); ak propozície dovoľujú digitálnu prevádzku len na 50 MHz, na ostatných pásmach sa spojenie označí.
 Progressivo	Poradové číslo
 Da 001 su ogni banda (dal regolamento)	Od 001 na každom pásme (podľa propozícií)

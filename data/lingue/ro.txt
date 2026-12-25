@@ -349,7 +349,7 @@ Potenza (W)	Putere (W)
 Antenna	Antenă
 Nuovo contest — 	Concurs nou — 
 Dati e categoria — 	Date și categorie — 
-Apri il contest	Deschide concursul
+Apri il contest	Deschide
 Stazione in questo contest	Stația în acest concurs
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	Implicit cel general ({0}); schimbat aici, este valabil doar în acest concurs.
 Locatore	Locator

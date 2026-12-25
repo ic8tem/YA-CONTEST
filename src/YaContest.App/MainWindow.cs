@@ -956,7 +956,7 @@ public sealed partial class MainWindow : Window
         void Col(string h, string b, double w) =>
             _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 90 });
         // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
-        Col("UTC", "Time", 86); Col("Banda", "Band", 54); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
+        Col("UTC", "Time", 86); Col("Banda", "Band", 60); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
         // inviato diviso come il ricevuto: RST tx, Nr tx e l'eventuale moltiplicatore che invio (IOTA, provincia, zona…);
         // il proprio locatore (uguale in tutti i QSO) non ha colonna
         var sentSpec = def?.SentFor("*") ?? new List<string> { "rst", "serial" };

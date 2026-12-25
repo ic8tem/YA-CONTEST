@@ -349,7 +349,7 @@ Potenza (W)	Teljesítmény (W)
 Antenna	Antenna
 Nuovo contest — 	Új verseny — 
 Dati e categoria — 	Adatok és kategória — 
-Apri il contest	Verseny megnyitása
+Apri il contest	Megnyitás
 Stazione in questo contest	Állomás ebben a versenyben
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	Alapértelmezés: az általános ({0}); az itteni módosítás csak erre a versenyre érvényes.
 Locatore	Lokátor

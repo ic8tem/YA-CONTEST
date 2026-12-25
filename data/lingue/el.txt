@@ -349,7 +349,7 @@ Potenza (W)	Ισχύς (W)
 Antenna	Κεραία
 Nuovo contest — 	Νέος διαγωνισμός — 
 Dati e categoria — 	Στοιχεία και κατηγορία — 
-Apri il contest	Άνοιγμα του διαγωνισμού
+Apri il contest	Άνοιγμα
 Stazione in questo contest	Σταθμός σε αυτόν τον διαγωνισμό
 Di serie quello generale ({0}); cambiato qui vale solo in questo contest.	Προεπιλογή το γενικό ({0})· αν αλλάξει εδώ, ισχύει μόνο σε αυτόν τον διαγωνισμό.
 Locatore	Locator

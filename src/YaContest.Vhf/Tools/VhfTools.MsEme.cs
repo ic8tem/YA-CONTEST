@@ -66,7 +66,7 @@ public sealed partial class VhfTools
             var tb = new TextBlock
             {
                 FontFamily = Mono, FontSize = 12, Tag = s, Cursor = new Cursor(StandardCursorType.Hand),
-                Text = $"{s.Code} {s.Name,-22} {peak:dd/MM HH}Z ZHR {s.Zhr,3}" + (active ? "  attivo" : ""),
+                Text = $"{s.Code} {Lang.T(s.Name),-22} {peak:dd/MM HH}Z ZHR {s.Zhr,3}" + (active ? "  attivo" : ""),
                 Foreground = _shower == s ? Gold : active ? Good : Text,
             };
             ToolTip.SetTip(tb, $"Radiante RA {s.RaDeg:0}° Dec {s.DecDeg:+0;-0}°, {s.VKms:0} km/s, attività {s.From.D}/{s.From.M}–{s.To.D}/{s.To.M}" + (s.Daytime ? " · sciame diurno (solo radio)" : ""));
@@ -94,7 +94,7 @@ public sealed partial class VhfTools
         var hours = MeteorCalendar.Hours(s, me, dx, from);
         double best = hours.Max(h => h.Score);
         _msTitle.Text = $"{s.Name} verso {dxLoc}: {km:0} km, antenna a {az:0}°" + (km > 2300 ? " (oltre ~2300 km il meteor scatter non arriva)" : km < 400 ? " (sotto ~400 km meglio puntare un po' in alto)" : "");
-        _msHours.Children.Add(T($"{"UTC",-11} {"radiante az/el",14} {"resa",5}  lato", Muted, true));
+        _msHours.Children.Add(T($"{"UTC",-11} {Lang.T("radiante az/el"),14} {Lang.T("resa"),5}  lato", Muted, true));
         foreach (var h in hours)
         {
             int bar = best > 0 ? (int)Math.Round(h.Score / best * 12) : 0;
@@ -128,9 +128,9 @@ public sealed partial class VhfTools
         if (_moonNow == null) return;
         var now = DateTime.UtcNow;
         var parts = new List<string>();
-        if (LocOk(MyLoc)) { var me = Geo.FromLocator(MyLoc); var (a, e) = Moon.Position(me.Lat, me.Lon, now); parts.Add($"Luna da {MyLoc}: az {a:0}° el {e:0}°"); }
+        if (LocOk(MyLoc)) { var me = Geo.FromLocator(MyLoc); var (a, e) = Moon.Position(me.Lat, me.Lon, now); parts.Add(Lang.T($"Luna da {MyLoc}: az {a:0}° el {e:0}°")); }
         var dxLoc = (_msLoc?.Text ?? "").Trim().ToUpperInvariant();
-        if (LocOk(dxLoc)) { var dx = Geo.FromLocator(dxLoc); var (a, e) = Moon.Position(dx.Lat, dx.Lon, now); parts.Add($"da {dxLoc}: az {a:0}° el {e:0}°"); }
+        if (LocOk(dxLoc)) { var dx = Geo.FromLocator(dxLoc); var (a, e) = Moon.Position(dx.Lat, dx.Lon, now); parts.Add(Lang.T($"da {dxLoc}: az {a:0}° el {e:0}°")); }
         _moonNow.Text = parts.Count == 0 ? "" : string.Join(" · ", parts) + $" ({now:HH:mm}Z)";
     }
 }

@@ -173,7 +173,7 @@ public sealed class VhfWindow : Window
         return new Border { Background = Panel, CornerRadius = new CornerRadius(4), Child = dp };
     }
 
-    static string Row(string call, string loc, string km, string az, string air, string bands) => $"{call,-11} {loc,-6} {km,5} {az,4} {air,-6} {bands}";
+    static string Row(string call, string loc, string km, string az, string air, string bands) => $"{Lang.T(call),-11} {loc,-6} {km,5} {az,4} {air,-6} {Lang.T(bands)}";
 
     void MainGone()
     {
@@ -430,7 +430,7 @@ public sealed class VhfWindow : Window
             return;
         }
         var ws = CurrentWindows();
-        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{"inizio",-7} {"durata",6} {"volo",-9} {"FL",4} {"dal percorso",12} {"elev. mia/DX",13}" });
+        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13}" });
         if (ws.Count == 0) { _windows.Children.Add(new TextBlock { Text = _planes.Count == 0 ? "Nessun dato sugli aerei (vedi la barra in alto)." : "Nessuna finestra nei prossimi 15 minuti.", Foreground = Muted }); return; }
         foreach (var w in ws.Take(30))
         {

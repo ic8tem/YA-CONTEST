@@ -8,7 +8,7 @@ import os, re, sys, collections
 qui = os.path.dirname(os.path.abspath(__file__))
 def righe(n):
     p = os.path.join(qui, n)
-    return [l.rstrip('\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip() and l[0] != '#'] if os.path.exists(p) else []
+    return [l.rstrip('\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip() and not l.startswith('# ')] if os.path.exists(p) else []
 
 esc = righe('escludi.txt'); agg = righe('aggiungi.txt')
 file_no = [l[5:] for l in esc if l.startswith('file:')]

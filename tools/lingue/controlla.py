@@ -5,7 +5,7 @@
 import os, re, sys
 d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'lingue')
 qui = os.path.dirname(os.path.abspath(__file__))
-def leggi(p): return [l.rstrip('\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip('\n') and l[0] != '#']
+def leggi(p): return [l.rstrip('\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip('\n') and not l.startswith('# ')]
 chiavi = leggi(os.path.join(d, 'chiavi.txt')); insieme = set(chiavi)
 # chiavi in cui la traduzione può lasciar cadere un segnaposto (desinenze italiane: «inviat{1}»)
 p = os.path.join(qui, 'segnaposto_liberi.txt'); liberi = set(leggi(p)) if os.path.exists(p) else set()

@@ -58,7 +58,7 @@ public sealed partial class VhfTools
     }
 
     static string BeamLine(string call, string loc, string km, string az, string off, string src, string pts, string bands) =>
-        $"{call,-11} {loc,-6} {km,5} {az,4} {off,3} {src,-7} {pts,6}  {bands}";
+        $"{Lang.T(call),-11} {loc,-6} {km,5} {az,4} {off,3} {Lang.T(src),-7} {Lang.T(pts),6}  {Lang.T(bands)}";
 
     static string SourceText(BeamSource s) => s switch { BeamSource.Kst => "chat", BeamSource.Cluster => "cluster", _ => "banca" };
 

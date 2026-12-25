@@ -1,6 +1,4 @@
 # Testi italiani da tradurre (una chiave per riga), ricavati dal codice con tools/lingue/estrai.sh: non modificare a mano.
-none
-stby
 Ampli in STBY: {0}
 Ampli: {0}
 {0}: banda fuori dal contest aperto (solo avviso)
@@ -11,26 +9,18 @@ Amplificatore non risponde: è acceso?
 Ampli: non risponde, è acceso?{0}
  (clic = accendi)
 non collegato
-OPER
-STBY
 ROS {0}
 Ampli {0}
 in collegamento…
 questo amplificatore non si accende dal programma
 nessun amplificatore
-Italab (Silent Remote Control ITB)
 ACOM serie S (500S…2020S)
-ACOM 2000A
-SPE Expert 1.3K / 1.5K / 2K-FA
-Elecraft KPA500
-Elecraft KPA1500
 FlexRadio PowerGenius XL (rete)
 Ampli Italab: allarme {0}
 ROS
 potenza
 corrente
 temperatura
-reset
 Ampli ACOM: {0}
  Clic sullo stato dell'ampli per accenderlo.
 RISCALDAMENTO {0}:{1}
@@ -45,9 +35,7 @@ Ampli: cambio banda non riuscito
 {0} · letto {1}
  letto {0}
  · skimmer audio {0} canali, {1} spot
-SKM
 {0} WPM decodificatore ({1}){2}
-{0} WPM {1} dB{2}
 lo skimmer
 RNNoise non disponibile (manca la libreria yadenoise)
 Riduzione del rumore: {0}
@@ -56,11 +44,6 @@ RNNoise in pausa ({0}: l'audio passa com'è), ritardo ~{1} ms
 {0}\nL'audio ripulito si sente solo dalle cuffie/altoparlanti collegati al PC, non dalla radio.\nClic o Ctrl+Maiusc+N: accende/spegne.
 Riduzione del rumore accesa: ascolta dalle cuffie collegate al PC (la radio dà sempre l'audio originale)
 Riduzione del rumore spenta
-contest
-MULTI
-{0}_{1}_controllo.txt
-{0}\nCreato con YA-CONTEST {1}\n
-{0}   sezione EDI (PSect): {1}
 Filtro: nessuna radio collegata
 Filtro: accendi «Filtro per ogni modo» in Impostazioni › Radio, keyer e audio
 In trasmissione: il filtro non si cambia
@@ -69,25 +52,15 @@ Filtro {0}: {1} Hz
 largo
 stretto
 Filtro {0} Hz
-RTTY: {0}
 radio remota (IP-TRX-CTRL)
 scopio della radio
 IC-7610 spento
 in attesa dei dati I/Q…
 {0} spento
 In attesa dei dati dell'SDR…
-Panadapter IC-7610: {0}
-Panadapter: {0}
-groups.json
-dxcc_matches_one_iota.json
 IOTA ({0} gruppi)
 {0} — elenco IOTA assente (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati
-dxcc_adif
-iota
-IOTA
-Exch1
-Spot {0} {1}: {2}
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause
 Nessun QSO di prova da archiviare
@@ -99,15 +72,10 @@ Orologio non controllato: nessun server NTP ha risposto ({0} UTC; rete assente o
 Orologio controllato con {0} alle {1} UTC: scarto {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora di Windows prima del contest.
 Orologio a posto: scarto {0} s ({1})
-call
-text
-ON4KST{0}
 Split: radio non collegata
 Split: non durante la trasmissione
 Split rifiutato: {0} MHz è nel segmento dei beacon (si ascolta, non si trasmette)
-Split: TX {0} kHz, RX {1} kHz
 Split spento
-QLog: {0}
 Nessun QSO da inviare
 QLog: invio di {0} QSO…
 QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (cambia filtro o riavvia).
@@ -125,7 +93,6 @@ IP-TRX-CTRL microfono
 IP-TRX-CTRL, microfono del PC: {0}
 Remoto: occupato
 Remoto: non collegato
-IP-TRX-CTRL {0}: {1}
  (solo ascolto)
  · senza audio
 sempre
@@ -138,7 +105,6 @@ IP-TRX-CTRL {0} · server {1} {2}\nLinea: {3}\nBanda larga: {4}\nL'audio della r
 Panadapter dalla radio: accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio
 Scopio di {0}: servono 115200 baud, nella radio (CI-V USB Baud Rate) e nelle impostazioni; ora {1}
 Panadapter dalla radio: serve IP-TRX-CTRL, una Icom in rete LAN oppure una Icom con lo scopio via USB (Impostazioni › Radio)
-IP-TRX-CTRL: {0}
 Remoto: solo comandi e audio (banda larga disattivata nelle impostazioni)
 Remoto: solo comandi e audio — banda larga sospesa, collegamento instabile
 Il server IP-TRX-CTRL non ha il panadapter della radio ({0})
@@ -147,9 +113,6 @@ Remoto: banda larga — in attesa dello spettro dal server…
 {0}: in attesa delle righe…
 Icom in rete: in attesa dello scopio…
 Nessuna radio con lo spettro
-tci|{0}|{1}|{2}
-extio|{0}
-sdrplay
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete
 diversity con la radio
@@ -158,11 +121,7 @@ Panadapter: l'SDR è in uso dal modulo VHF
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)
-SDR
-radio
 QSY non fatto: in trasmissione
-{0} kHz
-mode
 Sked con {0}
 nessun rotore configurato
 rotore: direzione sconosciuta (serve il locatore)
@@ -173,22 +132,12 @@ fra 1 minuto
  su {0} MHz
 ⏰ Sked con {0} {1} ({2}z){3} — clic su «Vai» nel modulo VHF
 beta: {0} canali, {1} spot · {2} righe/s = CW fino a {3} WPM
-RTTY
-SKM{0}
-{0} WPM
- beacon
 SO2R: il dispositivo ha chiesto di interrompere la trasmissione
 SO2R: {0} pronto
 SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque
 ⚠ Categoria NON-ASSISTED ma {0} è attivo: per il regolamento è ASSISTED. Cambia la categoria (Impostazioni › Dati e categoria di questo contest) o spegni {1}.
 l'RBN
 il cluster
-RBN {0} dB {1} wpm
-PSK
-SSB
-USB
-LSB
-DIGI
 beacon
 doppio
 molt.2
@@ -199,11 +148,8 @@ Cluster non collegato (Impostazioni › Rete)
 Nessuno spot da lavorare più in alto
 Nessuno spot da lavorare più in basso
 Beacon {0} su {1} kHz: in ascolto
-vhf
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui
 QSY dal modulo VHF non fatto: in trasmissione
-ON4KST
-Transverter
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter
 Panadapter {0} passato al modulo VHF{1}
 : qui è chiuso (riaprirlo qui lo riprende)
@@ -214,12 +160,8 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo
 Di nuovo su entrambi i toni
-VHF
-EME
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)
 Banche dati: {0}
-Hamlib {0}
-YA-CONTEST/{0}
 file troppo corto
 il server ha risposto con una pagina web invece del file
 cty.dat non valido ({0} paesi)
@@ -227,9 +169,7 @@ MASTER.SCP non valido ({0} nominativi)
 {0} non scaricato: {1}
 Già aggiornati: {0}
 Aggiornati: {0}
-mult2
-mult1
-new
+ (in conflitto: {0})
 Audio in rete: {0}
 Controllo dei regolamenti già in corso
 Controllo di {0} regolamenti in corso (qualche minuto)…
@@ -246,16 +186,10 @@ Ampli: impulso di accensione…
 Ampli: impulso di accensione mandato
 Hamlib non trovata: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)
-Kenwood LAN: {0}
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)
-Icom LAN: {0}
-Radio: {0}
 Radio non collegata: {0} (ritento)
-PTT: {0}
 WinKeyer pronto
-WinKeyer: {0}
 Keyer CW: {0}
-FSK: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.
 Rotore: {0}
 Rotore → {0}° (automatico)
@@ -266,12 +200,8 @@ Nessuna radio (Impostazioni › Radio)
 {0} · collegamento…
 {0} · errore: {1}
 {0} · scollegata
-split TX {0}
-RIT {0} Hz
-{0} {1} wpm
 rotore {0}°
 In trasmissione: cambio di modo bloccato
-CW {0} WPM
 Centra: il decodificatore RTTY non è attivo
 Centra: nessuna radio collegata
 Centra: nessun segnale RTTY agganciato
@@ -282,24 +212,16 @@ In fonia i tasti F suonano i messaggi registrati
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK
 Libreria RTTY (yartty) non trovata
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT
-TUNE: {0}
 F{0} in coda ({1})
 Messaggio vocale: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)
 Pitch CW letto dalla radio: {0} Hz
-CW{0} · pitch {1} Hz · {2}
- · DeepCW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)
-~{0} WPM
-CW {0} · {1} Hz (pitch {2}) · SNR {3} dB{4}
 RTTY sintonizzato: mark {0} Hz, space {1} Hz
-RTTY {0}/{1} Hz · {2}
 RTTY non disponibile: {0}
-Cluster: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)
-YA-CONTEST {0}
 Registrato da {0}: {1}
 Rotore fermo
 Cluster non collegato
@@ -307,34 +229,18 @@ Self-spot inviato: {0} — controlla che il regolamento lo ammetta
 Al cluster: {0}
 Scrivi il nominativo da segnalare
 Spot inviato: {0}
-{0}.multiop.json
 Multi-op: regole «{0}»
-Multi-op: {0}
 Chat da {0}: {1}
 Multi-op non avviato: {0}
 Automatica (dal contest e dalla categoria)
-CQWW
-CQWPX
-CQ-WPX
-ARRL-DX
-IARU-HF
-WAE
-DARC-WAEDC
-AADX
-WW-DIGI
 Trasmissione bloccata: {0} MHz è nel segmento dei beacon (si ascolta, non si trasmette)
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)
-qrz
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})
-QSL via {0}
-LoTW
 (dati ridotti: serve l'abbonamento XML di QRZ)
-QRZ: {0}
 Club Log: invio di {0} QSO…
 Club Log: {0} QSO inviati
 Dal modulo VHF: {0}
 Rotore → {0}° (modulo VHF)
-SINGLE
 Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punteggio online)
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)
 In avvio
@@ -344,77 +250,26 @@ Punteggio online inviato: {0}
 Punteggio online spento
 Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo
 RTTY {0} Hz · centro {1} Hz{2} · SNR {3} dB{4}
- (AFC {0} Hz)
  · agganciato
+ · in ricerca
  · invertito
  · mark escluso
  · space escluso
-ALL
-VHF-3-BAND
-VHF-FM-ONLY
 Il log di stazione non è un contest: esportalo in ADIF
-MULTI-TWO
-rst
-CATEGORY-DXPEDITION
-NON-DXPEDITION
-DXPEDITION
-{0}.log
-Cabrillo
-lotw
 Cabrillo salvato. I QSO per LoTW e QRZ: File › Invia i QSO a LoTW e QRZ
-ADIF
-{0}.csv
-CSV
-{0}_QSL.csv
 Etichette QSL (CSV)
 Nessun QSO da esportare
 Cartella per i file EDI (uno per banda)
 Scritti {0} file EDI in {1}
-{0}_riepilogo.txt
 Testo
 Esportazione non riuscita: {0}
-Categoria: {0}
-Banda      QSO   Punti   Molt.
-QSO validi {0}  doppi {1}  QTC {2}
-Punti {0}  Moltiplicatori {1}
-ODX {0} {1} km
-Punteggio dichiarato: {0}   ({1})
-Creato con YA-CONTEST {0} — {1} UTC
 Salva il file di diagnosi
-YA-CONTEST-diagnosi-{0}.zip
-Zip
-YA-CONTEST
-Data (UTC)
-Sistema
-Architettura
-{0} / processo {1}
-Memoria del processo (MB)
-Disegno
-Audio
-DeepRTTY
-DeepCW
 sì
-Contest
-(nessuno)
-QSO nel log
-Banche dati
-Radio
-{0} {1} (modello Hamlib {2}) {3} {4} baud, PTT {5}, CW {6}
-sistema.txt
-errori.log
-errori.log.1
-impostazioni-senza-password.json
 File di diagnosi salvato: {0}
 File di diagnosi non creato: {0}
-Password
-Secret
-Token
-Email
-(tolto)
 Salva {0}
 Salvato {0}
 Importa log Cabrillo o ADIF nel contest aperto
-Cabrillo / ADIF
 Importati {0} QSO ({1} già presenti)
  e {0} QTC ({1} già presenti)
  · {0} QTC lasciati fuori: questo contest non ne ha
@@ -424,13 +279,10 @@ Macro N1MM
 Macro non lette: {0}
 Macro importate: {0}
 Importa definizione contest N1MM (.udc)
-N1MM UDC
 Aggiunto il contest {0} ({1}). Controlla punti e moltiplicatori: l'UDC non li descrive tutti.
 UDC non letto: {0}
-CW audio
 non è un file WAV
 WAV senza dati
-application/vnd.github+json
 Controllo aggiornamenti non riuscito: {0}
 YA-CONTEST {0} è l'ultima versione
 YA-CONTEST {0} è pronto: si installa quando chiudi il programma (Aiuto › Aggiornamenti › Installa ora)
@@ -440,10 +292,8 @@ la release non dichiara lo SHA-256 del pacchetto
 Scarico {0}…
 il file scaricato non corrisponde (SHA-256)
 Estraggo il pacchetto…
-YA-CONTEST.exe
 nel pacchetto manca {0}
 Non riuscito: {0}
-tar.gz
 Aggiornamento di YA-CONTEST
 Installa ora e riapri
 Alla chiusura
@@ -458,20 +308,9 @@ Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti softwar
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.
 È disponibile YA-CONTEST {0} (tu hai la {1}).
 forse {0}
-{0}SKM {1} wpm
 in QSO · 
 QSY a {0} kHz
-SINGLE-OP ALL HIGH
-LOG
-serial
-head
-add
-del
-qtc
-pause
-start
 inserimento di {0}
-QSO
 modifica di {0}
 cancellazione di {0}
 modifica del QTC {0}
@@ -512,7 +351,6 @@ File del log
 Contest, nominativo, locatore, data e ora: così i log si distinguono. Anche Cabrillo, ADIF ed EDI portano nominativo e locatore nel nome.
 Stato o sezione per USA e Canada; tutti gli altri «DX».
 Sigla della provincia da cui operi (es. NA).
-asc
 Es. C08; vuoto = non socio (NM).
 Come lo manda questo contest (es. INORC 123, MF 456).
 Ricavata dal nominativo; cambiala solo se operi da un'altra zona.
@@ -539,26 +377,16 @@ Va nel campo PSect del file EDI e nel controllo del regolamento. Le scelte qui s
 Categoria per il punteggio online
 Categoria (intestazione Cabrillo, EDI e punteggio online)
 Operatore
-SINGLE-OP
-MULTI-OP
-NON-ASSISTED
-ASSISTED
+Assistenza
 ASSISTED se usi cluster, RBN o skimmer.
 Banda
 ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).
 Potenza
-HIGH
-LOW
-QRP
 I limiti di LOW e QRP sono nel regolamento del contest.
 Modo
 Nei contest di un solo modo si usa comunque quello del contest.
 Trasmettitori
-ONE
-TWO
-UNLIMITED
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
-ROVER-UNLIMITED
 Tempo
 Solo se il regolamento prevede categorie a tempo.
 Punteggio online
@@ -574,8 +402,6 @@ solo 5NN
 ESM (come N1MM)
 Stile CT/QARTest
 Gira da solo verso la stazione quando il suo locatore è noto
-SDRplay
-IC-7610 (USB 3 I/Q)
 TCI (SunSDR e compatibili)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)
 Spettro della radio (scopio Icom USB o rete, IP-TRX-CTRL)
@@ -610,10 +436,6 @@ Tasto Invio
 Con Invio
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.
 Trasmissione
-PTT
-cat
-dtr
-rts
 Ritardo PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).
 Ritardo PTT → RTTY (ms)
@@ -622,8 +444,7 @@ Coda del PTT (ms)
 Il PTT resta chiuso per questo tempo dopo la fine del messaggio.
 Porta PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.
-winkeyer
-audio
+Manipolazione CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.
 Porta CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.
@@ -641,16 +462,11 @@ Durata della portante del pulsante TUNE: CW/SSB in CW col tasto giù, RTTY solo 
 Numeri tagliati in CW
 Nel progressivo inviato in CW (es. 001 → TT1). 599 diventa sempre 5NN.
 Trasmissione RTTY
-afsk
-fsk-dtr
-fsk-rts
-fsk-uart
 FSK su DTR/RTS della porta CAT o di un'altra porta; UART = porta a 45,45 baud.
 Porta FSK
 Vuoto = stessa porta del CAT.
 Tono mark (Hz)
 Standard 2125; per radio vecchie si può usare 1275.
-Shift (Hz)
 Filtri della radio
 Filtro per ogni modo
 la radio prende il filtro del modo a ogni cambio di modo
@@ -662,13 +478,11 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)
 SSB, stretto (Hz)
 SSB, largo (Hz)
-FT8, FT4, PSK (Hz)
 Ricezione CW
 Decodificatore CW
 Decodifica il CW dall'ingresso audio
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».
 Testo CW dalla rete neurale DeepCW (segnali deboli, QSB)
-DeepCW {0}
 DeepCW di e04 (porting di IZ0JNY): copia molto meglio i segnali deboli e con QSB, con circa 2 secondi di ritardo sul testo. Velocità e aggancio restano del decodificatore classico.
 Numeri abbreviati
 Nel progressivo N = 9, T = 0, A = 1 (es. 1TN → 109)
@@ -695,14 +509,12 @@ Usa un RSP SDRplay
 l'SDR segue la frequenza della radio
 API SDRplay non installata (si scarica dal sito di SDRplay)
 Serve il decodificatore CW acceso. L'API SDRplay non è inclusa in YA-CONTEST.
-Diversity
 radio + SDR: a ogni istante il ricevitore migliore
 Spenta: il decodificatore ascolta solo l'SDR.
 Riduzione di guadagno (dB)
 Stato LNA
 0 = guadagno massimo; più alto = più attenuazione (dipende dal modello di RSP).
 AGC dell'SDR
-LO lock
 centro dell'SDR fermo, si sposta solo il canale (come LO LOCK di SDRuno)
 Si ricentra solo se la frequenza esce dalla banda ricevuta.
 Panadapter (spettro e cascata)
@@ -733,8 +545,10 @@ Righe nuove al secondo: più alta = la cascata scorre più in fretta (anche dall
 Media dello spettro
 1 = nessuna media; N = media esponenziale su circa N righe: linea più calma, segnali deboli più visibili.
 Colori della cascata
+classica
 Livello di base (dB)
 Scala fissa: sotto questo livello la cascata è del colore più scuro. Più alto = rumore più scuro (anche Maiusc + rotella e «base −/+» nel panadapter).
+Dinamica (dB)
 Dal livello di base al colore più chiaro (anche la rotella nel panadapter).
 Livello di base automatico
 segue il rumore (di serie spento: scala fissa)
@@ -804,13 +618,6 @@ Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il p
 Avvisa quando la banda non è del contest aperto (solo avviso)
 Rotore
 Tipo
-ya-rot
-hamlib
-spid
-easycomm
-prosistel
-dcu1
-pstrotator
 ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.
 Modello Hamlib rotore
 Porta rotore
@@ -836,6 +643,7 @@ Sul server: Impostazioni › PORTE APERTE SUL ROUTER › Controllo, poi «Usa qu
 Porta audio (TCP)
 La seconda porta scelta sul server (Audio).
 Abbina
+Dimentica
 Numero di abbinamento
 Una volta sola: sul server apri «Abbina un nuovo client» e scrivi qui il numero di 10 cifre (vale 10 minuti), oppure il codice fisso di 12 cifre se sul server è attivo (i client abbinati col codice fisso di solito partono in solo ascolto: si cambia sul server). La chiave resta nelle impostazioni di YA-CONTEST come una password.
 Abbinamento
@@ -857,18 +665,10 @@ Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.
 Stato
  · sul server: {0}
- · radio {0}
 STBY automatico
 blocca la trasmissione del programma
 solo avviso
 (scegli il modello)
-48 kHz
-96 kHz
-192 kHz
-384 kHz
-esm
-auto
-software
 Disegno {0}: vale dal prossimo avvio
 automatico
 ✎ indirizzo tuo n. 1
@@ -876,23 +676,14 @@ automatico
 host:porta (più destinazioni con ;)
 nominativo di stazione
 Nominativo di stazione per questa via (es. stazione speciale di un Award); vuoto = il tuo
-sqlite
 Database (qlog.db)
-udp
-UDP (WSJT-X Logged ADIF)
-N1MM (XML)
-WSJT-X ADIF
-adif
 Rete
-Cluster / RBN / skimmer
-Cluster
 Nodi pubblici con skimmer CW/RTTY (elenco in data/clusters.csv, guida in docs/CLUSTER.md), oppure uno dei due indirizzi tuoi.
 Indirizzo tuo n. 1
 host:porta, es. il nodo del tuo club.
 Indirizzo tuo n. 2
 host:porta.
 Connetti all'avvio
-Band map
 Ordine
 Frequenze dall'alto verso il basso decrescenti
 Spento: la frequenza cresce scendendo (come QARTest). Il righello a sinistra si clicca per portare la radio su quella frequenza.
@@ -906,13 +697,13 @@ Spazio minimo SSB/AM/FM (Hz)
 Altri programmi
 Messaggi UDP come N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)
+Destinazione
 Es. 127.0.0.1:12060 (programmi come HamContestMap). Per un band decoder di rete (StationLink, HRS) aggiungi il suo indirizzo, es. 192.168.1.50:12060, o il broadcast della rete, es. 192.168.1.255:12060.
 RadioInfo subito oltre (Hz)
 RadioInfo parte subito a ogni cambio di banda, modo, trasmissione e split, e quando la frequenza si sposta di più di questo valore (al massimo 5 pacchetti al secondo, e comunque ogni 10 s). <Freq> è in decine di Hz, come in N1MM (in StationLink «Hz per unit» = 10).
 Collegamento modulo VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.
-WSJT-X / JTDX / MSHV / NBMODES
 Ricevi decodifiche e QSO
 Porta UDP
 Indirizzo multicast
@@ -932,16 +723,12 @@ Tutti i contest
 Invia il punteggio in ogni contest che apro
 Ogni (minuti)
 Minimo 2 minuti. Se un invio non riesce, si ritenta dopo 1, 2, 4… minuti, mai più spesso dell'intervallo scelto.
-contestonlinescore.com
-Contest Online ScoreBoard (COSB)
 Profilo gratuito su contestonlinescore.com/profile: nominativo e password qui sotto (autenticazione HTTP Basic). COSB inoltra i punteggi agli altri tabelloni.
 Nominativo COSB
 Il nominativo principale del profilo: autentica anche gli altri nominativi del profilo.
 Password COSB
-contestscope.com
 ContestScope (riceve da contestonlinescore.com)
 ContestScope non ha un indirizzo d'invio: mostra i punteggi arrivati a contestonlinescore.com. Spuntarlo accende l'invio a COSB.
-contest.run
 Live Score di contest.run (R4WW)
 Senza utente e password l'invio è anonimo e il nominativo appare in parte nascosto; con un utente registrato (gratuito) il punteggio è protetto. Indirizzo documentato: http://contest.run (non cifrato: la password viaggia in chiaro).
 Utente contest.run
@@ -959,7 +746,6 @@ Ultimo invio
 Backup
 Cartella di copia (anche cloud)
 Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.
-Club Log
 Invia i QSO a Club Log
 In tempo reale nella modalità DXpedition
 Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.
@@ -972,7 +758,6 @@ Nominativo del log
 Vuoto = il nominativo della stazione (es. quello della DXpedition).
 Chiave API
 Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.
-QRZ.com
 Cerca i nominativi su QRZ
 Nome, città, locatore e QSL sotto il campo del nominativo
 Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. Spento nei contest che vietano le banche dati (WRTC).
@@ -984,14 +769,13 @@ In tempo reale anche durante i contest
 Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.
 Chiave API del logbook
 Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.
-QLog
 Invia i QSO a QLog
 Ogni QSO registrato va anche nel log di QLog
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).
 Metodo
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.
+Sfoglia…
 qlog.db di QLog
-qlog.db
 File qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
 Copia di sicurezza
@@ -1010,6 +794,7 @@ Log condiviso, chat e interlock di trasmissione
 Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.
 Questa postazione
 principale
+secondaria
 Nome della postazione
 Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.
 Indirizzo della principale
@@ -1021,8 +806,6 @@ Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.
 Regole di trasmissione
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.
 Trasmettitore
-1 (run)
-2 (mult / TX2)
 Macro e messaggi vocali
 Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento
@@ -1044,15 +827,12 @@ Il file scelto viene copiato nella cartella WAV: {0}
 composta
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»
 Scegli il file WAV
-WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui
 Ascolto non riuscito: {0}
 Ferma l'ascolto
-SSB F{0}
 Apri la cartella
 Lettere e cifre registrate per il nominativo detto lettera per lettera: {0} (file a.wav … z.wav, 0.wav … 9.wav).
 Voce composta
-EDI: {0}
 Data scritta nel regolamento o nel calendario degli organizzatori.
 Data calcolata dalla regola del contest: controllala prima di partecipare.
 Si sa solo il mese: il giorno va controllato sul sito degli organizzatori.
@@ -1061,7 +841,6 @@ Nessuna data.
 Nuovo contest
 Cerca (nome o codice Cabrillo)
 Tutti
-VHF / UHF / SHF
 Tutte le date
 Solo date accertate
 Prossimi 30 giorni
@@ -1105,61 +884,44 @@ Spazio / Tab
 campo successivo (salta l'RST già compilato)
 Maiusc+Tab
 campo precedente
-Alt+W
 cancella la riga
-Alt+U
-Run / S&P
-Alt+N
 nota del QSO in corso
 Ctrl+Maiusc+Z
 annulla l'ultima modifica al log
 TRASMISSIONE
 macro (CW, RTTY) o messaggi vocali (SSB)
-Esc
 ferma la trasmissione (anche TUNE e CQ automatico)
-Ctrl+T
 tune (solo CW)
 PagSu / PagGiù
 velocità CW +2 / −2 WPM
-Alt+F9 / Alt+F10
 velocità CW −2 / +2 WPM
 Ctrl+K o Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero
-Ctrl+Z
 QTC (WAE): apre la ricezione, poi passa alla trasmissione, poi chiude; la stazione è quella nel campo del nominativo
 Invio sul numero di un QTC
 ricezione: riga a posto, in CW e SSB parte il roger; trasmissione: manda quella riga
-Alt+Q
 finestra QTC (WAE) per il nominativo nel campo o l'ultimo QSO: ricezione, o invio da fuori Europa
 Maiusc+Alt+Q
 chiede «QTC?» in CW o RTTY (WAE)
 RADIO, BANDA E MODO
-Ctrl+F1 / Ctrl+F2
 modo avanti / indietro
-Alt+F1 / Alt+F2
 banda avanti / indietro
 Ctrl+PagSu / Ctrl+PagGiù
-RIT
 Ctrl+Maiusc+F
 filtro della radio stretto / largo in CW, RTTY e SSB
 Ctrl+Maiusc+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC
-Ctrl+B
 gira il rotore verso la stazione
 Ctrl+Maiusc+B
 ferma il rotore
 Alt+L / Alt+Maiusc+L
 rotore verso la stazione / percorso lungo
 CLUSTER E BAND MAP
-Ctrl+A
 band map: appare / scompare
 Ctrl+Su / Ctrl+Giù
 spot precedente / successivo non doppio (passa in S&P)
-Alt+F3
 spot al cluster
-Ctrl+Alt+F3
 self-spot (controlla che il regolamento lo ammetta)
-Alt+T
 comando al cluster
 LOG E RIQUADRI
 Ctrl+Home / Ctrl+Fine
@@ -1170,30 +932,22 @@ Clic destro sul log vuoto
 quante righe del log vedere
 Doppio clic
 modifica il QSO
+Canc
 cancella il QSO selezionato
 Ctrl+Maiusc+S
 modifica il QSO selezionato o l'ultimo (progressivo)
-Alt+R / S / Z / M
 riquadro Punti (rate, sommario, zone, moltiplicatori)
-Ctrl+O
 ore di attività e pause: ore usate e che restano, pause valide, inizio/fine pausa
-Ctrl+R
 finestra «Andamento del rate» (grafico per ora, migliori 60/10 minuti, proiezione, obiettivo)
-Ctrl+M
 moltiplicatori per banda e per modo
-Alt+H
 questa finestra
-Alt+E
 esce dal programma
 COMANDI NEL CAMPO NOMINATIVO (+ Invio)
 QSY alla frequenza
-CW SSB RTTY FT8 FT4 PSK
 cambio modo
-RPT / RPTn / NORPT
 CQ automatico acceso (n = pausa in secondi) / spento
 numeri abbreviati nel progressivo CW / cifre
 progressivo CW con / senza zeri iniziali
-RUN / MULT
 multi-operatore: questo PC è RUN / MULT
 cambia l'operatore
 importa un log Cabrillo o ADIF
@@ -1214,21 +968,7 @@ dopo un clic su log, schede o mappa tornano nel campo nominativo
 Tasti rapidi
 Informazioni e crediti
 YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.
-Hamlib
-Icom
-Kenwood
-Yaesu
-Elecraft
-FlexRadio
-  [skimmer {0}]
-RBN CW/RTTY
-telnet.reversebeacon.net:7000
-RBN
-cw+rtty
 RBN digitali
-telnet.reversebeacon.net:7001
-dxc.ve7cc.net:23
-CC Cluster
 Regolamenti cambiati
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).
 Ultimo controllo: {0} UTC. Pagine con contenuto diverso dalla volta prima: ricontrolla il regolamento e, se servono, i punti e i moltiplicatori del contest.
@@ -1242,17 +982,13 @@ Spaziatura fissa
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).
 Dimensione
 Ingrandisce o rimpicciolisce tutta la finestra, testo compreso.
-IC8TEM 599 0015 DL1ABC — 0123456789
+Anteprima
 Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e spaziatura fissa subito (alcuni campi dal prossimo avvio).
 Per sezione della finestra
 Ogni parte della finestra può avere un suo carattere e una sua dimensione (in punti, riferita al testo principale della sezione; il resto della sezione cresce in proporzione). «come il resto» e «auto» = come sopra. Vale subito, dopo OK.
-190,220,150,*,Auto
 Carattere
-auto ({0})
-IC8TEM 599 0015
 Ripristina
 Ripristina tutte le sezioni
-(incluso
 Disposizione pannelli
 Disposizione
 Personalizzata (altrimenti automatica secondo lo schermo)
@@ -1296,7 +1032,6 @@ File
 Doppi
 Punti
 Punteggio
-ODX
 Categoria
 Errori
 Avvisi
@@ -1304,12 +1039,9 @@ Nessun problema trovato.
 {0} — {1} errori, {2} avvisi
 Tutte le bande
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)
-Consolas, Menlo, DejaVu Sans Mono, monospace
-Digi
+{0} s  bianco {1}%
 {0} → {1} ({2} tasti)
 In fonia chiedi i QTC a voce
-QTC?
- QTC? QTC? 
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie
 Ricevi QTC
@@ -1332,18 +1064,13 @@ Niente da annullare
 ⚠ {0} — correggi, o Ctrl+Invio per registrare comunque
 Locatore da confermare — {0}
 {0} non è nel database; forse {1}
-IOTA: {0}
 locatore: per {0} risulta {1} (scritto {2})
 progressivo {0} molto più alto di quelli ricevuti finora (massimo {1})
 zona {0} {1}: attesa {2} ({3}) — accettata come scritta
-ITU
  (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)
 {0} — accettata come scritta
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi
-itu
-TUNE
-{0} UTC
 Rotella sopra una cifra = sintonizza la radio di quella cifra
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.
@@ -1351,15 +1078,8 @@ Nuovo contest…
 Apri log…
 Log di stazione
 Apri cartella dei log
-Cabrillo…
-cabrillo
-ADIF…
-EDI (VHF)…
-edi
-CSV (Excel)…
-csv
+Esporta
 Etichette QSL (CSV per la stampa)…
-qsl
 Riepilogo punteggio…
 Prepara i log EDI per l'invio…
 Importa
@@ -1371,6 +1091,7 @@ Copia questo contest nel log di stazione
 Invia tutto il log a Club Log
 Invia tutto il log a QLog
 Verifica del regolamento…
+Esci
 Modifica
 Annulla ultima modifica al log
 Modifica QSO selezionato (o l'ultimo)
@@ -1378,11 +1099,12 @@ Cancella QSO selezionato
 Non contare / conta di nuovo il QSO selezionato (X-QSO)
 Nota per il QSO in corso…
 Mappa nei contest VHF: {0} — cambia
+no
+Visualizza
 Moltiplicatori per banda e per modo…
 Ore di attività e pause…
 Andamento del rate…
 Band map: mostra / nascondi
-Panadapter (SDRplay / IC-7610)…
 Riduzione del rumore in SSB (RNNoise): accendi / spegni
 Filtro della radio: stretto / largo
 Disposizione pannelli…
@@ -1406,21 +1128,15 @@ Regolamenti cambiati…
 Controlla adesso i regolamenti
 Crea file di diagnosi (da mandare a chi sviluppa)…
 Apri cartella della diagnosi
-GitHub
-bar
 Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo
 Tasto destro: modifica la macro
-QTC
 Mappa
 Trascina per allargare o stringere i QTC
 Trascina per allargare o stringere le colonne
 Band map nascosta (Ctrl+A per mostrarla)
 Band map visibile
-log
 Log
 Testo RTTY/CW
-score
-map
 Sinistra
 Centro
 Centro in basso
@@ -1442,23 +1158,10 @@ una volta
 Apri log YA-CONTEST
 Log YA-CONTEST
 {0}: non riconosco di quale contest è questo log
-YA-CONTEST — {0} — {1}
 QSO {0}   Punti {1}  Rate {2}/h
    Molt. {0}
-  QTC {0}
-UTC
-Time
-Band
-Mode
-Call
-RST tx
 Zona tx
-ITU tx
-ASC tx
-IOTA tx
-RST
-RST rx
-Bonus
+Prov. tx
 Molt./Bonus
 Molt.
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)
@@ -1466,8 +1169,6 @@ Riduzione del rumore in SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).
 Clic: OPER/STBY · Ctrl+clic: reset degli allarmi
 Frequenza cambiata: tolti i nominativi in attesa
-RUN
-TUNE {0}s
 Verifica del regolamento
 Verifica non riuscita: {0}
 QSO da rivedere: nessuno
@@ -1479,7 +1180,6 @@ MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse 
 QTC: nessuno nel log
 QTC da rivedere: nessuno ({0} QTC)
 QTC da rivedere: {0} serie
-{0} {1} QTC {2} {3} {4} {5}
 {0} · categoria {1}
 Regolamento: {0}
 RTTY: non previsto da questo contest, i QSO valgono 0 punti
@@ -1494,6 +1194,7 @@ Cancella QTC selezionato
 Conta di nuovo il QSO selezionato
 Non contare il QSO selezionato (X-QSO)
    (non previsto dal regolamento: QSO a 0 punti)
+Tema
   (scuro)
 Lingua / Language
 Lingua cambiata: chiudi e riapri il programma per vedere tutte le finestre nella nuova lingua.
@@ -1510,7 +1211,6 @@ Nuovo · {0} punti
 {0}: già collegato, non va in attesa
 {0} è già in attesa
 «{0}» non è un nominativo
-{CALL}
 Nota del QSO
 Nota per il QSO in corso{0} (resta nel log):
  con {0}
@@ -1521,7 +1221,6 @@ Comando da mandare al DX cluster (es. SH/DX 20, SH/WWV):
 Dal decodificatore: {0}
  — clic per il campo
 scambio incerto: {0} — controlla
-! {EXCH}
 CQ automatico: F1 si ripete ogni {0} s dopo la fine del CQ (si ferma scrivendo un nominativo, con Esc o NORPT)
 CQ automatico spento
 CW: 0 → T nel progressivo
@@ -1540,10 +1239,6 @@ Log non cancellato
 CQ automatico: pausa di {0} s fra un CQ e l'altro
 SAVELOG: le lettere di unità esistono solo su Windows (usa Impostazioni › Rete › Backup)
 Copia del log in {0}
-SAVELOG: {0}
-{WIPE}
-{SPOT}
-{EXCH}
 Seleziona prima un QSO nel log
 È un QTC: si può modificare o cancellare, non segnare come X-QSO
 {0}: non conta (X-QSO), resta nel log
@@ -1558,7 +1253,6 @@ Anche le versioni di prova: {0} — cambia
  (non conta)
 QTC mandato
 QTC ricevuto
-bonus {0}
 Cerca nel manuale (Ctrl+F)…
 ◀ Indietro
 YA-CONTEST - Manuale d'uso
@@ -1574,13 +1268,12 @@ Nessun risultato nel manuale
 1 risultato — Invio per aprirlo
 {0} risultati — ↑ ↓ per scegliere, Invio per aprire, Esc per chiudere
  o più
-Manuale.pdf
-Manuale.{0}.pdf
 Manuale PDF non trovato
 Cerca (es. DL, 14, EU-031)
 Moltiplicatori collegati per banda e per modo
 Aggiorna
 Riepilogo per continente: manca l'elenco IOTA (Impostazioni › Banche dati).
+Cont.
 Lavorati
 Gruppi
 % lavorati
@@ -1592,7 +1285,7 @@ Nessun contest aperto
 Questo contest non ha moltiplicatori.
 {0}: nessuno ancora
 {0}: {1} collegati
-Auto
+Totale
 OK, ho capito
 Ore di attività e pause
 Calcolo non riuscito: {0}
@@ -1628,7 +1321,6 @@ buco che conta come attività
 pausa dichiarata
 adesso
 • Ore con meno QSO finora, buone per le pause: {0}.
-{0}–{1} UTC ({2} QSO/h)
 Pause dichiarate
 Inizio pausa
 Fine pausa
@@ -1641,6 +1333,7 @@ Inizio
 Fine
 Durata
 in corso
+Elimina
 Tratti senza QSO nel log
 Nessuno.
 Dalle
@@ -1661,29 +1354,19 @@ Trasmettitore {0}:
 Avviso quando restano 30 e 10 minuti di attività
 Controlla l'orologio del PC con un server NTP all'avvio (avviso se sbaglia di più di 2 secondi)
 Come si contano le ore: ogni minuto con almeno un QSO (o QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo (12:00 → 13:01 per una pausa di 60 minuti). Il tempo prima del primo QSO e dopo l'ultimo è pausa. I log checker contano dal log, non dalle pause dichiarate.
-150,150,70,*,Auto
-dd/MM/yyyy HH:mm
-d/M/yyyy H:mm
-dd/MM/yyyy HHmm
-yyyy-MM-dd HH:mm
 Aggiungi pausa
 Modifica pausa
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»
 Elenco
-YA-CONTEST — panadapter {0}
 Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY
-  KST
-  SKM
 Clic: QSY a {0} kHz e {1} nel campo
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).
 Bandmap e cluster
 Testo ricevuto (RTTY/CW)
 Riga di inserimento (nominativo e scambio)
-Key
 Nominativo riconosciuto nel testo del decodificatore CW: clic = nel campo nominativo
-MASTER.SCP / Master.dta
 N+1 (ordinati per errore tipico del modo)
 Nel log
 Call history / locatore
@@ -1696,9 +1379,9 @@ Nuovo
 Stazioni note in {0}
 Nessuna stazione nota in {0}
 Nessun MASTER.SCP / Master.dta caricato: Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati, oppure metti i file nella cartella delle banche dati
-Auto,{0}
 Media pt
 Media km
+Tot.
  · {0} doppi
 Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min
 Ingrandisci (anche Ctrl + rotella)
@@ -1710,7 +1393,6 @@ Solo moltiplicatori
 Punti minimi
 tutti
 almeno {0}
-ya-bm-pts
 Spot del cluster
 RBN e skimmer del cluster
 Skimmer di questo PC
@@ -1723,13 +1405,9 @@ Nessuno spot da mostrare: {0} nascosti dai filtri.
 Nessuno spot su questa banda.
 Cluster non collegato (in collegamento…).
 Cluster non collegato: Impostazioni › Rete.
-C (DeepRTTY)
 Repeat Match (come 2Tone): quando una parola si ripete (nominativo, scambio) le copie si combinano (A e B bit per bit, C carattere per carattere) e la parola combinata compare tra { } se è diversa dall'ultima
 AFC: il decodificatore segue il centro della coppia entro ±60 Hz (spento: ±20 Hz)
 ATC: livella i due toni, così il fading selettivo (un tono che sparisce) non fa perdere i caratteri
-Auto,*,Auto,Auto
-Auto,Auto,*
-Auto,*
 RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Ctrl+clic = in attesa (RTTY), Maiusc+clic = scambio di tutta la riga
 Testo libero RTTY: Invio trasmette (a capo prima e dopo come le macro), Maiusc+Invio va a capo, Esc svuota. Ctrl+K porta qui.
 Trasmette il testo scritto qui (come Invio). Esc ferma la trasmissione
@@ -1743,27 +1421,21 @@ Filtro della radio: clic = stretto / largo (Ctrl+Maiusc+F)
 Altre…
 Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghezze dei filtri
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B
-Auto,Auto,Auto,Auto
 Decoder
-Mark / shift
-AFC
-ATC
+Aiuti
 Serie, es. 12/7
 Prepara dal log
-Roger
 Manda tutto
 Salva
 Pronto
 Intestazione
 Scelte
 Tutto AGN
-hhmm
 Sceglie la riga: poi «Scelte» le chiede, o le manda, tutte insieme
 Prossima serie di QTC con i QSO non ancora passati, per la stazione nel campo «Nominativo»
 Trasmette l'intestazione e tutte le righe, anche una seconda volta se serve
 Registra la serie nel log e chiude la sessione QTC (Ctrl+Invio)
 Ripete il roger. Tasto destro: cambia il testo CW o il file WAV della fonia
-QTC (WAE)
 Modalità QTC chiusa: {0}
 Non si può: {0}
 Modalità QTC chiusa
@@ -1778,7 +1450,6 @@ Dice che sei pronto a ricevere i QTC
 Ripete solo l'intestazione, es. QTC 43/8
 Chiede daccapo l'intestazione (es. QTC 43/8). Tasto destro: cambia il messaggio
 Svuota le righe e chiede daccapo tutta la serie. Tasto destro: cambia il messaggio
-AGN {0}
 Riga letta e confermata dal corrispondente (come Invio sul numero)
 Riga a posto (come Invio sul numero): in CW e SSB parte il roger
 Ripete solo questa riga
@@ -1804,7 +1475,6 @@ AGN mancanti
 Ripete insieme le righe scelte col loro numero
 Chiede insieme le righe scelte; senza scelta, quelle vuote, sbagliate o gialle. Tasto destro: cambia il messaggio
 Serie: scrivi «numero/righe», es. 12/7
-QTC {0}
 Riga {0}: {1}
 Nessuna riga da chiedere: sono tutte a posto
 Mai visto: non è in MASTER.SCP né nel log. Se è giusto, la riga si salva lo stesso
@@ -1823,7 +1493,6 @@ Da controllare: {0} {1}. Correggi, o conferma con OK, o chiedi con AGN
 riga
 righe
 Con {0} restano {1} QTC (massimo {2} per stazione): ne hai compilati {3}
-Roger QTC
 QTC: righe daccapo ({N} = numeri)
 QTC: intestazione daccapo
 QTC: tutto daccapo
@@ -1841,19 +1510,17 @@ Nomi dei quadrati dei locatori (JN70…) sulla mappa
 Coste e confini di Stato
 Trascina per spostare la mappa · rotella = zoom · doppio clic = di nuovo centrata sul tuo locatore
 Imposta il tuo locatore in Impostazioni › Stazione
-{0} UTC · {1} · {2}
 inviato {0}
 ricevuto {0}
 {0} punti{1}
- · bonus {0}
 Manca l'elenco IOTA (groups.json): Impostazioni › Banche dati
 Gruppi IOTA lavorati: {0} · {1}
 File degli stati USA non trovato (data/maps/usstates.json)
 Stati lavorati: {0}/50
 File delle zone non trovato (data/maps)
+{0} lavorate: {1}/{2}
  · in corso: {0}
 Confini: HB9HIL (MIT)
---software
 n/righe
 Riga ricevuta (es. 1234 DL1ABC 567 o 1234/DL1ABC/567)
 Invio
@@ -1876,7 +1543,6 @@ Con {0} il limite di QTC è raggiunto
 Righe QTC piene
  — nessun QSO da passare
 Nessuna riga da trasmettere
-QTC {0} {1} {2}
 passati a
 Scrivi il nominativo della stazione con cui scambi i QTC
 Serie: scrivi «numero/righe», es. 3/10
@@ -1885,7 +1551,6 @@ Riga {0}: manca il nominativo
 Riga {0}: manca il numero
 Riga {0}: non si passa a una stazione un suo QSO
 nessuno
-OTRSP (YCCC SO2R Box, SO2RDuino, SO2R MINI…)
 solo la radio col fuoco (RX1 / RX2)
 stereo: radio 1 a sinistra, radio 2 a destra (RX1S / RX2S)
 stereo invertito: radio 1 a destra, radio 2 a sinistra (RX1R / RX2R)
@@ -1903,25 +1568,21 @@ Per i dispositivi con uscite ausiliarie usate come decodificatore di banda o per
 Prova manuale…
 Pannello di prova
 TX1/TX2, RX1/RX2, stereo e query ?NAME/?FW a mano, con il registro di quello che passa sulla porta. Usa il dispositivo acceso o apre la porta scelta qui sopra.
-mono
 Scegli prima la porta COM del dispositivo.
 Porta non aperta: {0}
 SO2R: prova manuale (OTRSP)
 Porta {0} · {1} 8N1. TX1/TX2 non si mandano mentre YA-CONTEST trasmette.
-AUX1
 Uscita AUX1:
-?NAME
-NAME
 errore: {0}
 (nessuna risposta a ?{0} entro {1} ms)
 (comando {0} non conosciuto dal dispositivo)
 punti (punteggio)
 per banda
 per modo
-run / S&P
 punti dei QSO
 punteggio
 Andamento del rate
+Barre
 Cumulato
 Confronta con
 Altro file…
@@ -1931,14 +1592,12 @@ Per banda
 Per modo
 Proiezione a fine contest
 Log precedente dello stesso contest
-Auto,*,*,*,*,*
 Quota
 Ultima ora
 {0} QSO, fino alle {1} del {2}
 Ultimi 10 QSO
 Ultimi 100 QSO
 Ultimi 60 minuti
-{0} QSO
 Ultimi 10 minuti
 Migliori 60 minuti
 Migliori 10 minuti
@@ -1961,7 +1620,6 @@ Mancano {0} {1}.{2}
 Log precedente vuoto o non leggibile.
 Il confronto col log precedente si vede con il cumulato dei QSO o dei punti.
 Tratteggio: {0}, allineato per ore dall'inizio ({1} QSO in tutto).
-Run
 altre bande
 altri modi
 Nessun QSO ancora: il grafico parte col primo collegamento.
@@ -1974,7 +1632,6 @@ questo log
 log precedente
 {0}–{1} UTC · ora {2} del contest
 {0} QSO · {1} punti · {2} molt. nuovi
-Run {0} · S&P {1}
 Cumulati: {0} QSO · {1} punti{2}
  · punteggio {0}
 ora non ancora arrivata
@@ -1993,8 +1650,6 @@ I doppi e i QSO «non contare» non si inviano. Un QSO corretto dopo l'invio (no
 Nessuna Station Location di TQSL è per {0}: creala in TQSL, o scegline una sopra.
 nessun QSO da inviare (già inviati {0})
 {0} QSO da inviare su {1}
-LoTW: {0}
-QRZ.com: {0}
 Ferma
 LoTW: nessun QSO da inviare
 ⚠ TQSL non trovato: installalo da lotw.arrl.org o indica dov'è
@@ -2002,67 +1657,17 @@ LoTW: nessun QSO da inviare
 ⚠ La Station Location è per {0}, il log è di {1}: non invio
 LoTW: TQSL firma e invia {0} QSO…
 ✓ LoTW, {0} QSO: 
-⚠ LoTW: 
 LoTW: fermato
-⚠ LoTW: {0}
 QRZ: nessun QSO da inviare
 QRZ: {0} di {1}…
 {0} inseriti
 {0} c'erano già
 {0} rifiutati ({1})
 fermato: {0}, {1} non inviati
-⚠ QRZ: 
-✓ QRZ: 
-⚠ QRZ: {0}
-Inter
-Roboto Mono
-rig
-tci
-extio
-CQ TEST * * TEST
-QSO B4
-AGN
-QRZ? *
-AGN {N}
-QTC NR AGN
-ALL AGN
-QRV
-QRV QTC?
-RTTY.F14
-AGN {N} AGN {N}
-RTTY.F15
-HEADER AGN HEADER AGN
-RTTY.F16
-ALL AGN ALL AGN
-RTTY.F17
-QRV QRV
-RTTY.F18
-R U QRV BK
-RTTY.F19
-QSL?? BK DE * K
-RTTY.F1
-RTTY.F2
-! {EXCH} {EXCH} !
-RTTY.F3
-TU * TEST
-RTTY.F4
-RTTY.F5
-RTTY.F6
-QSO B4 TU
-RTTY.F7
-AGN?
-RTTY.F8
-AGN AGN
-RTTY.F9
-RTTY.F10
-RTTY.F11
-RTTY.F12
+blu notte
 Scambio
 Mio call
 Suo call
-Spot
-Wipe
-QRZ
 Il contest è iniziato
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.
 c'è 1 QSO fatto
@@ -2070,23 +1675,16 @@ ci sono {0} QSO fatti
 Lasciali nel log
 Archivia i QSO di prova
 Chiaro
-back:#F0F0F0;panel:#FFFFFF;card:#FFFFFF;head:#E6E8F0;border:#D5DCEA;fore:#000000;fore2:#1B2430;muted:#6D6D6D;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#EBF5FF;pill:#FFFFFF;pillfore:#2554A0;pillborder:#D5DCEA;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000
-back:#0B1220;panel:#121B2E;card:#121B2E;head:#1A2640;border:#24314F;fore:#DBE4F5;fore2:#C3CEE3;muted:#7F8DB0;bar:#060B16;barborder:#24314F;barfore:#DBE4F5;barmuted:#7F8DB0;barbtn:#2E4870;accent:#5FA8FF;accentfore:#0B1220;accentsoft:#162846;pill:#1C2842;pillfore:#DBE4F5;pillborder:#24314F;green:#3DDC84;orange:#FFB340;warnbg:#4A3A1A;dcstd:#DBE4F5
-back:#000000;panel:#121212;card:#121212;head:#222222;border:#343434;fore:#EBEBEB;fore2:#D0D0D0;muted:#8C8C8C;bar:#0C0C0C;barborder:#343434;barfore:#EBEBEB;barmuted:#8C8C8C;barbtn:#444444;accent:#50B4FF;accentfore:#000000;accentsoft:#0E1E38;pill:#202020;pillfore:#EBEBEB;pillborder:#343434;green:#3CEB82;orange:#FFAA28;warnbg:#46340E;dcstd:#EBEBEB
+Notte
+Nero
 Pastello azzurro
-back:#D3E6F9;panel:#F6FAFE;card:#F0F7FD;head:#C0DBF6;border:#C7E0F8;fore:#000000;fore2:#1B2430;muted:#5E6670;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#1F6FD1;accentfore:#FFFFFF;accentsoft:#E9F2FC;pill:#F0F7FD;pillfore:#2554A0;pillborder:#C7E0F8;green:#139650;orange:#D97B00;warnbg:#FFF5DC;dcstd:#000000
-back:#D8BAD2;panel:#FBF7FA;card:#F6EEF4;head:#CBA6C4;border:#DCC5D7;fore:#000000;fore2:#2A1F28;muted:#66575F;bar:#1E293B;barborder:#2C384F;barfore:#E2E8F0;barmuted:#94A3B8;barbtn:#475569;accent:#8A3F86;accentfore:#FFFFFF;accentsoft:#F3E6F1;pill:#F6EEF4;pillfore:#6E2F6B;pillborder:#DCC5D7;green:#139650;orange:#D97B00;warnbg:#FFF5DC;new:#1F6FD1;newbg:#E9F2FC;dcstd:#000000
-back:#161230;panel:#1C1740;card:#1C1740;head:#221C47;border:#3A3270;fore:#EEEBFA;fore2:#D9D4F0;muted:#B3ADD6;bar:#0E0B22;barborder:#3A3270;barfore:#EEEBFA;barmuted:#B3ADD6;barbtn:#3A3270;accent:#38BDF8;accentfore:#0E0B22;accentsoft:#0B2233;pill:#2B2160;pillfore:#EEEBFA;pillborder:#3A3270;green:#86EFAC;orange:#FB923C;warnbg:#3A2312;dcstd:#EEEBFA
-back:#16100B;panel:#20170F;card:#20170F;head:#2C2015;border:#4A3524;fore:#F5E8DA;fore2:#E3D0BC;muted:#B39B86;bar:#0E0905;barborder:#4A3524;barfore:#F5E8DA;barmuted:#B39B86;barbtn:#5C3F25;accent:#FF8C3A;accentfore:#16100B;accentsoft:#3B2413;pill:#2C2015;pillfore:#F5E8DA;pillborder:#4A3524;green:#86E09A;orange:#FFD15C;warnbg:#3F3110;new:#7DD3FC;newbg:#0F2A36;mult1:#FF6B6B;dcstd:#F5E8DA
+Malva
+Scia meteorica
+Arancione
 Verde
-back:#06110B;panel:#0B1A11;card:#0B1A11;head:#112618;border:#1E3F29;fore:#DCEBE0;fore2:#BFD8C6;muted:#86A891;bar:#030A06;barborder:#1E3F29;barfore:#DCEBE0;barmuted:#86A891;barbtn:#225238;accent:#3DDC84;accentfore:#06110B;accentsoft:#123222;pill:#112618;pillfore:#DCEBE0;pillborder:#1E3F29;green:#74F25C;orange:#FFB547;warnbg:#3E2E10;new:#7FD8FF;newbg:#0E2A38;mult1:#FF6B6B;dcstd:#DCEBE0
-back:#110606;panel:#1A0A0A;card:#1A0A0A;head:#271010;border:#46201C;fore:#F2D6C8;fore2:#E2BCAA;muted:#B48C80;bar:#0A0303;barborder:#46201C;barfore:#F2D6C8;barmuted:#B48C80;barbtn:#5E2622;accent:#EC5446;accentfore:#160606;accentsoft:#3A1310;pill:#271010;pillfore:#F2D6C8;pillborder:#46201C;green:#6FDC6A;orange:#FF9A3C;warnbg:#3E230C;new:#6FB4FF;newbg:#10243A;mult1:#FF4D4D;dcstd:#F2D6C8
-newbg
-RIT 0
+Rosso
 Centra
-Auto,Auto,Auto,Auto,Auto,Auto
 Sintonia della radio
-1 kHz
 Radio più in basso di {0} (tenendo premuto continua)
 Radio più in alto di {0} (tenendo premuto continua)
 RIT −10 Hz: si sposta solo la ricezione
@@ -2094,52 +1692,15 @@ RIT +10 Hz: si sposta solo la ricezione
 Clic = RIT a zero
 Sposta la radio finché il segnale RTTY agganciato cade sui toni impostati (ellissi dritte nella croce)
 Rotella qui sopra = ±10 Hz, con Maiusc ±100 Hz. La rotella funziona anche sulle cifre della frequenza in alto: si muove la cifra sotto il mouse
-RIT {0}
-zero
 Manuale: capitolo su questo riquadro
--win7-x86-setup.exe
--win-x64-setup.exe
--win7-x86.zip
--win-x64.zip
--osx-arm64.zip
--osx-x64.zip
--linux-x64.tar.gz
-@echo off
-:attendi
-tasklist /FI "PID eq {0}" 2>nul | find "{1}" >nul && (timeout /t 1 /nobreak >nul & goto attendi)
-start "" "{0}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RIAVVIA={1}
-del "%~f0"
-robocopy "{0}" "{1}" /E /R:15 /W:2 /NFL /NDL /NJH /NJS /NP >nul
-start "" "{0}"
-while kill -0 {0} 2>/dev/null; do sleep 1; done\n
-cp -Rf {0}/. {1}/ || exit 1\n
-chmod +x {0} {1} 2>/dev/null\n
-nohup {0} >/dev/null 2>&1 &\n
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto
 in ascolto
-AFC {0} Hz
- · SNR {0} dB
 non collegabile
-set
-dom
-sab
 {0} {1} (giorno da fissare)
 {0} (passata)
-gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre
-domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|dom\.|sab\.
-prim[oa]|second[oa]|terz[oa]|quart[oa]|quint[oa]|ultim[oa]|penultim[oa]|[1-5][°ª]
-STATION
-band
 solo stazioni di {0}
 Definizione vuota
-iaru
-dxcc
-web
 {0} km (max plausibile {1} su {2} {3}): spesso un locatore copiato male
-QSL
-TEST
-CONTEST
-WPX
 Categoria: {0} ({1})
 Durata del contest: {0} ore{1}
 , inizio alle {0} UTC
@@ -2197,11 +1758,10 @@ Pausa dichiarata delle {0}: {1}
  — {0} h di attività, entro il limite
 nel WAE RTTY i QTC si scambiano solo tra stazioni di continenti diversi
 nel WAE CW/SSB i QTC vanno solo dalle stazioni extraeuropee a quelle europee
+{0} ricevut{1}
+{0} inviat{1}
 nessuno ancora possibile
 {0} ancora possibil{1}
-QTC: {0}
-QTC {0} QTC {1}
-QTC {0} {1}
 ora {0} fuori dal contest ({1}–{2} UTC)
 serie «{0}» scritta male (serve numero/righe, es. 3/10)
 serie {0}/{1}: una serie ha da 1 a 10 QTC
@@ -2219,9 +1779,6 @@ riga {0}: {1}
 riga {0}: {1} è la stazione che riceve il QTC (non si riporta un QSO alla stazione stessa)
 riga {0}: {1} non in MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC
-Zone
-call history
-cty.dat
 unico, non in MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)
 unico (MASTER.SCP non caricato)
@@ -2255,118 +1812,43 @@ QSO non ammesso dal regolamento
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto
 {0} dovrebbe mandare stato o provincia, non «{1}» — accettato come scritto, senza moltiplicatore
 sezione {0}: per {1} ({2}) attesa {3} — accettata come scritta
-mult
 +{0} molt.
 {0} {1} lavorata in {2}, manca in {3}
-cluster
-rbn
-skimmer
-kst
-QSY
-WPM
-CALL
-BEACON
-NEW
-AND
-THE
-ZONE
-ASC
-Name
 # YA-CONTEST call history\n
 letto {0}
-spot
-history
-scp
-dxcc_num
-name
-latitude_min
-latitude_max
-longitude_min
-longitude_max
 {0} · non è nell'elenco IOTA
 spot del cluster
-DXCC
 «{0}» non è un riferimento IOTA (es. EU-013)
 {0} non esiste nell'elenco IOTA
 per {0} risulta {1} ({2}), ricevuto {3}
 {0} è di un altro paese DXCC{1}
 , {0} è {1}
-MasterVHF.dta
-CALL3
 banca dati EME/GHz
-vhf.csv
 banche dati
 QSO precedente
 {0} atteso ({1}): registro {2}?
 righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locatori non validi {5}, 0→O {6}
-ERROR
-INSERT INTO meta(key,value) VALUES($k,$v) ON CONFLICT(key) DO UPDATE SET value=$v
-qso
 QSO {0} inesistente
 QTC {0} inesistente
 inserimento
 modifica
 cancellazione
 Il file {0} esiste già
-INSERT INTO qso(id,ts,call,band,mode,json) VALUES($id,$ts,$c,$b,$m,$j) ON CONFLICT(id) DO UPDATE SET ts=$ts,call=$c,band=$b,mode=$m,json=$j
-INSERT INTO qtc(id,ts,json) VALUES($id,$ts,$j) ON CONFLICT(id) DO UPDATE SET ts=$ts,json=$j
-DELETE FROM {0} WHERE id=$id
-DupeType
-Multiplier1Name
-Multiplier2Name
-Multiplier3Name
-IsMultPer
-IsMult1Per
-IsMult2Per
-IsMult3Per
-PointsPerContact
-IsWorkable
-UDC {0} {1}
 Descrizione UDC: {0}
 Autore UDC: {0} {1}
 Bande non definite negli UDC: impostate {0}, da verificare.
-VHF/UHF
 DupeType=4 (nessun controllo doppi) non supportato: usato 'band'.
-text:
 Scambio inviato (SentExch) da completare nella configurazione della stazione.
-Multiplier{0}Name
-IsMult{0}Per
 IsMultPer non indicato per il moltiplicatore {0}: usato 'per banda'.
 Parametro UDC non convertito: {0} = {1}
 IsWorkable = {0} (chi può essere collegato): verificare i tipi di stazione.
-CabrilloString UDC: {0}
-exch1
-zone
-power
-year
-arrl_sections
 Paesi {0}
-wpx
 Continente
 Quadrato
-Exch
 Moltiplicatore UDC non supportato: {0} ({1}).
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.
 PointsPerContact: voce non convertita '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.
-YA-CONTEST 0.1
-START-OF-LOG: 3.0\n
-LOCATION
-CATEGORY-OPERATOR
-CATEGORY-ASSISTED
-CATEGORY-BAND
-CATEGORY-MODE
-CATEGORY-POWER
-CATEGORY-STATION
-CATEGORY-TIME
-CATEGORY-TRANSMITTER
-CLAIMED-SCORE
-CLUB
-EMAIL
-X-QSO: 
-QSO: 
-QTC: 
-END-OF-LOG:\n
 Riga {0}: QTC non valido
 QSO con troppo pochi campi
 data/ora non valida
@@ -2378,52 +1860,32 @@ Nota
 3 cifre (CW)
 {0} cifre
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»
-PWWLo
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.
-PCall
 Nominativo della stazione diverso fra le bande ({0}).
-pcall-bands
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.
 Manca il nominativo della stazione (PCall).
-pcall
 Nominativo della stazione «{0}» non valido (PCall).
 Manca il locatore della stazione (PWWLo): senza, il robot non calcola le distanze.
-pwwlo
 Locatore della stazione «{0}» non valido: servono 6 caratteri (es. JN70FQ).
 Manca il nome del contest (TName).
-tname
-TDate
 Date del contest (TDate) «{0}» non nel formato AAAAMMGG;AAAAMMGG.
-tdate
-PSect
 Manca la sezione/categoria (PSect).
-psect
 Sezione non scelta per questo contest: nel file c'è «{0}» di ripiego. Sceglila in «Dati e categoria di questo contest».
 La sezione «{0}» non è fra quelle del regolamento ({1}).
-PBand
 Manca la banda (PBand).
-pband
 Banda dell'intestazione «{0}» diversa da quella dei QSO ({1}).
 Manca il nome del responsabile del log (RName).
-rname
-RHBBS
 Manca l'e-mail del responsabile (RHBBS): serve al robot per mandare la conferma e il rapporto UBN.
-rhbbs
 E-mail del responsabile «{0}» non valida (RHBBS).
-MOpe1
-MOpe2
 Categoria multi-operatore senza operatori (MOpe1/MOpe2): vanno elencati i nominativi di chi ha operato.
-mope
 Sezione a singolo operatore ma ci sono più operatori in MOpe1/MOpe2 ({0}).
 Manca la riga «[QSORecords;N]».
 «[QSORecords;{0}]» ma le righe QSO sono {1}.
 Nessun QSO in questa banda.
 Riga QSO con {0} campi invece di 15.
 Data/ora «{0} {1}» non valida.
-time
 QSO segnato ERROR: non vale punti. Correggi il nominativo nel log se è un QSO buono.
-error
 QSO fuori dall'orario del contest ({0}–{1} UTC).
 QSO fuori dalle date del contest dichiarate in TDate ({0}).
 Nominativo vuoto.
@@ -2456,7 +1918,6 @@ Punti scritti {0}, ricalcolati {1}.
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.
  (quadrato diverso)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.
-freq
 Frequenza {0} kHz della banda {1}, ma il QSO è nel log dei {2}.
 Locatore inviato {0} diverso da quello della stazione {1}: in Europa il locatore non si cambia durante il contest.
 Progressivo inviato {0} usato più volte.
@@ -2464,55 +1925,21 @@ Progressivo inviato {0} minore del precedente ({1}).
 Progressivo inviato salta da {0} a {1} ({2} mancanti): QSO cancellati o persi?
 Il primo progressivo inviato è {0} e non 001.
 Fra il primo QSO ({0}) e l'ultimo ({1}) ci sono {2} ore, ma il contest ne dura {3}: ci sono QSO di un'altra occasione?
-CQSOs
 CQSOs dichiara {0} QSO, quelli validi sono {1}.
-CQSOP
 CQSOP dichiara {0} punti, la somma dei QSO è {1}.
-CWWLs
 CWWLs dichiara {0} quadrati, nel log ce ne sono {1}.
-CToSc
 Punteggio dichiarato CToSc={0}, ricalcolato {1} (punti {2} × {3} + bonus {4}). Se il regolamento ha altri bonus va bene.
-CODXC
 ODX (CODXC) mancante: è {0} {1} {2} km.
-odx
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.
-Controllo del {0} UTC
-Banda        File                      QSO  Doppi      Punti  Punteggio  ODX                          Sezione   Err. Avv.
 {0} errori, {1} avvisi.
-== Tutte le bande
-rst_sent
-rst_rcvd
-contest_id
-operator
-station_callsign
-prop_mode
-sat_name
-sat_mode
-arrl_sect
-my_iota
-my_sota_ref
-sota_ref
-pota_ref
-my_pota_ref
-wwff_ref
-my_wwff_ref
-darc_dok
-band_rx
-start_time
-end_time
-country
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.
 QLog: non riesco ad aprire {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).
-schema_versions
-contacts
 QLog: {0} non è un log di QLog (mancano le tabelle schema_versions o contacts).
 QLog: il log ha lo schema {0}, troppo vecchio (minimo {1}). Apri il log con un QLog recente, che lo aggiorna, poi riprova.
 QLog: il log ha lo schema {0}, più recente di quello provato con YA-CONTEST ({1}). Per non rischiare di rovinarlo non scrivo. Usa l'invio UDP oppure, a tuo rischio, accendi «Accetta schemi più recenti».
-PRAGMA table_info(contacts)
 QLog: nella tabella contacts mancano le colonne {0} (schema {1}). Non scrivo.
 QLog: copia di sicurezza di {0} non riuscita ({1}). Non scrivo.
-INSERT INTO contacts ({0}) VALUES ({1})
 UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.
 Indirizzo UDP non valido.
 Log di QLog trovato: {0} (schema {1}).
@@ -2532,29 +1959,19 @@ la stazione mult
 la stazione run
 Regola dei {0} minuti: {1} è sui {2} dalle {3}, prossimo cambio banda alle {4}
 {0}: {1} ha già fatto {2} cambi di banda su {3} in quest'ora, prossimo cambio alle {4}
-Multi-one
 TX{0} non ammesso (max {1} trasmettitori)
 {0} {1}: la stazione mult ha collegato un non-moltiplicatore
 {0} {1}: la stazione mult è sulla banda della run ({2})
 {0} {1}: TX{2} passa dai {3} ai {4} dopo {5} minuti (minimo {6}, dal primo QSO delle {7})
 {0} {1}: TX{2} al {3}° cambio di banda nell'ora delle {4}:00 (max {5})
-CQ WW Multi-Single
 cqww.com/rules: MULTI-SINGLE — un segnale per banda, la stazione mult su un'altra banda solo per nuovi moltiplicatori, regola dei 10 minuti per run e mult (dal primo QSO sulla banda). Run = TX0/Radio 1, mult = TX1/Radio 2.
-CQ WPX Multi-Single
 cqwpx.com/rules: MULTI-SINGLE — un trasmettitore e una banda per periodo di 10 minuti, eccezione: un'altra banda solo per nuovi prefissi (stazione mult). Regola dei 10 minuti per entrambe.
-ARRL DX Multi-Single
 ARRL DX rules, Multioperator Single Transmitter: regola dei 10 minuti; una stazione 'multiplier' su banda diversa per soli nuovi moltiplicatori, soggetta anch'essa ai 10 minuti. (Interpretazione da verificare sul regolamento corrente.)
-IARU HF Multi-Single
 IARU HF Championship (ARRL), Multi-Operator Single Transmitter: un segnale alla volta, minimo 10 minuti su una banda; nessuna stazione mult.
-WAE Multi-Single
 WAE (DARC), Multi-Operator Single Transmitter: un segnale alla volta, 10 minuti per banda; nessuna stazione mult. NON verificato sul regolamento corrente (anche i QTC contano come trasmissione).
-AADX Multi-Single
 All Asian DX (JARL), Multi-Operator Single Transmitter: un segnale alla volta, regola dei 10 minuti. NON verificato sul regolamento corrente.
-WW Digi MULTI-ONE
 ww-digi.com/rules: MULTI-ONE — un segnale alla volta, max 8 cambi di banda per ora d'orologio (00-59). Numero di cambi indicato dall'utente, da verificare sul regolamento corrente.
-CQ WW Multi-Two
 cqww.com/rules: MULTI-TWO — max due segnali su bande diverse; ogni trasmettitore max 8 cambi di banda per ora d'orologio (00-59); il log indica il trasmettitore di ogni QSO (Qso.Radio 1/2).
-CQ WPX Multi-Two
 cqwpx.com/rules: MULTI-TWO — max due segnali su bande diverse, 8 cambi di banda per ora d'orologio per trasmettitore.
 Multi-Two (8 cambi/ora per TX)
 Multi-Two generico sul modello CQ WW/WPX.
@@ -2564,7 +1981,6 @@ Multi-Single (10 minuti)
 Multi-singolo generico: un segnale alla volta, regola dei 10 minuti.
 Senza limiti (multi-multi)
 Multi-multi: un solo segnale per banda, nessun altro limite.
-YACONTEST1 
 Non attivo
 Master in ascolto sulla porta {0}
 Indirizzo del master non impostato
@@ -2586,8 +2002,6 @@ Collegato al master {0}
 Il master rifiuta: {0}
 Collegato al master {0}, log sincronizzato ({1} QSO)
 Nome stazione obbligatorio
-chat
-status
 JSON non valido
 messaggio vuoto
 messaggio senza firma
@@ -2597,23 +2011,7 @@ messaggio ripetuto
 ora del messaggio fuori tolleranza (orologi sincronizzati?)
 riga troppo lunga
 Club Log non configurato (e-mail, password, nominativo, chiave API)
-{0}/realtime.php
-email
-password
-api
-text/plain
-file
-{0}/putlogs.php
-Updated QSO
-Invalid API
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API
-HTTP 403
-Club Log: HTTP {0} {1}
-{0}/dxcc?call={1}&api={2}&full=1
-&year={0:yyyy}&month={0:MM}&day={0:dd}&hour={0:HH}&minute={0:mm}
-Lat
-Lon
-{0}/json_dxccchart.php?call={1}&api={2}&email={3}&password={4}&mode=0
 Non connesso
 Connessione a {0}:{1}...
 Connesso a {0}:{1}
@@ -2623,15 +2021,6 @@ proposto
 confermato
 fatto
 scaduto
-MSK144
-sked
-YA-CONTEST LoTW\n<ADIF_VER:5>3.1.4 <PROGRAMID:10>YA-CONTEST <EOH>\n
-QSO_DATE
-TIME_ON
-BAND
-FREQ
-MODE
-STATION_CALLSIGN
 tqsl non parte
 inviati
 invio annullato in TQSL
@@ -2651,16 +2040,12 @@ errore {0}
 {0} ore
 l'orologio del PC è indietro di {0}
 l'orologio del PC è avanti di {0}
-pool.ntp.org
-time.google.com
-non-subscriber
 Non collegato
 Account QRZ senza abbonamento XML Logbook Data: QRZ restituisce solo dati parziali (di solito nome e paese, senza indirizzo, locatore, email).
 Utente e password QRZ.com non impostati.
 Collegato a QRZ.com (abbonamento fino a {0})
 Collegato a QRZ.com: {0}
 login non riuscito
-refused
 QRZ.com ha rifiutato il servizio (Connection refused): nessun nuovo login possibile per almeno 24 ore.
 Login QRZ.com non riuscito: {0}
 QRZ.com: sessione non valida{0}
@@ -2672,49 +2057,19 @@ QRZ.com non raggiungibile: {0}
 QRZ.com: tempo scaduto
 QRZ.com: tempo di risposta scaduto.
 radice QRZDatabase mancante
-Error
-name_fmt
-zip
-lat
-lon
-p_call
-user
-INSERT
-STATUS
 Invio annullato
 Chiave QRZ Logbook non valida o senza privilegi: {0}
 QRZ Logbook non raggiungibile: {0}
 Il nominativo del QSO non corrisponde al logbook della chiave: {0}
 chiave API del logbook QRZ non impostata
-KEY
-HTTP
 errore HTTP {0}
-NETWORK
-DATA
-invalid api key
-access key
 risposta non riconosciuta: {0}
-HamConnect (HamAward) / N1MM
 Log di stazione (WSJT-X ADIF)
-YA-CONTEST (controllo mensile dei regolamenti)
-pdf
 errore
-HTTP {0}
 uguale
 cambiato
-ARI-SEZIONI
-VHF-REG-1
-REG1-70
-REG1-50
-REG1-145
-REG1-432-UP
-REG1-FD-CW
-REG1-FD-SSB
 Punteggio online: l'invio che avevi acceso resta acceso in tutti i contest. contestonlinescore.com ora vuole nominativo e password del tuo profilo: inseriscili in Impostazioni › Rete › Punteggio online.
 Mai inviato
-xml
-text/xml
-Basic
 nominativo o password non accettati (controlla il profilo su contestonlinescore.com)
 server momentaneamente non disponibile (HTTP {0})
 contest chiuso o non riconosciuto dal server{0}
@@ -2733,14 +2088,10 @@ annullato
 nessuna risposta (tempo scaduto)
 non raggiungibile ({0})
  — prossimo tentativo alle {0}Z
-qsy
-transverter
 Messaggio WSJT-X troncato
-{0} MHz
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0}
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter
-Split off
 {0} righe/s
 Velocità della cascata (righe al secondo)
 media off
@@ -2761,16 +2112,11 @@ Sperimentale: legge il CW dalle righe dello scopio della radio. Con poche righe 
 clic = QSY · destro = split TX
 Apri le impostazioni…
 base {0} dB · {1} dB
-×{0} · {1} kHz
 Scala e spettro sospesi: le frequenze mostrate sarebbero false.\n{0}
-{0} {1} kHz · {2}
 \nclic = QSY per ascoltare il beacon
 \nclic = QSY e nominativo nel campo
 CW {0} canali, {1} spot
 RTTY {0} canali, {1} spot
-skimmer {0}
-TCI
-ExtIO
 porta dell'amplificatore non aperta
 accensione da computer non configurata (linee DTR/RTS: nessuna)
 {0}: collegamento di rete senza linee DTR/RTS, l'accensione da computer non è possibile
@@ -2789,8 +2135,6 @@ ACOM allarme {0}
 {0}: scrittura bloccata
 ACOM: comando rifiutato (ERR {0})
 ACOM: l'amplificatore segnala un messaggio ricevuto male
-ACOM
-ATU
 AVVISO
 GUASTO LIEVE
 GUASTO GRAVE
@@ -2896,19 +2240,11 @@ Avviso {0}
 {0}E{1} (parametro {2}): il messaggio è sul display del telecomando ACOM
 Unità d'antenna: errore 
 Errore 
-ACOM 600S
-ACOM 1200S
-ACOM 700S
 ACOM 600S (nuovi LPF)
-ACOM 2020S
-ACOM 500S
-ACOM 1400S
 spento
 riavvio
 avvio
-debug
 servizio
-STANDBY
 accordo ATU
 menu impostazioni
 trama ACOM troppo lunga
@@ -2932,8 +2268,6 @@ potenza diretta troppo alta
 potenza diretta troppo alta per questo accordo dell'ATU
 guadagno troppo alto
 guasto 0x{0} sconosciuto
-KPA1500 {0}
-Elecraft KPA1500 ({0})
 banda non gestita dal KPA1500: {0}
 frequenza fuori dalle bande del KPA1500: {0} kHz
 {0}: il KPA1500 non risponde (spento dall'interruttore posteriore, velocità SERIAL SPEED HOST diversa, oppure c'è già un altro client TCP)
@@ -2948,8 +2282,6 @@ POUT HI: potenza d'uscita eccessiva
 60V FAIL: guasto dell'alimentazione 60 V (spegnere e riaccendere dall'interruttore posteriore)
 270V ERR: guasto dell'alimentazione 270 V (spegnere e riaccendere dall'interruttore posteriore)
 guasto {0} sconosciuto
-KPA500 {0}
-Elecraft KPA500 ({0})
 banda non gestita dal KPA500: {0}
 {0}: il KPA500 non risponde (spento, porta PC sbagliata o velocità diversa da RS232 P)
 {0}: il KPA500 non risponde più ({1} richieste senza risposta)
@@ -2957,8 +2289,6 @@ indicare la porta dell'amplificatore
 cambio porta
 errore {0}: {1}
 chiusura
-YaContest Italab RX {0}
-YaContest Italab TX {0}
 connesso a {0} ({1})
  (senza DTR/RTS)
 {0} (apertura Win32: {1})
@@ -2968,14 +2298,11 @@ lettura
 scrittura
 errore di {0} ({1})
 {0}: errore di {1} ({2}) -> reset della porta
-OPERATE OFF
-RESET
 banda {0} m
 commutazione AUTO/MANUALE
 taratura
 TARATURA
 {0}: fondo scala diretta {1} W, riflessa {2} W
-YaContest Italab
 {0}: reset della porta dopo la trasmissione
 reset dopo {0}
 connesso a {0} dopo il reset
@@ -2995,28 +2322,20 @@ Risultato fuori dai limiti ragionevoli: controlla i valori inseriti.
 taratura con strumento esterno (diretta {0} W, ROS {1}, {2}): fondo scala diretta {3} W, riflessa {4} W
 AMP scollegato
 banda ?
-AUTO
 ALL. SWR
 ALL. PWR
 ALL. CURR
 ALL. TEMP
-OP_OFF
-reset_off
 posizione 0..6
 banda
-Power Genius XL
 protezione per ROS alto
 protezione per temperatura
 protezione per corrente eccessiva
 protezione per pilotaggio eccessivo
 protezione per tensione
 protezione MeFFA: {0}
-bandA
 protezione intervenuta (trasmissione bloccata)
 amplificatore in guasto
-temp
-PGXL {0}
-Power Genius XL ({0})
 il PGXL prende la banda dalla radio: non c'è un comando per cambiarla
 il protocollo del PGXL non documenta un comando per azzerare i guasti
 {0}: il PGXL chiede l'autenticazione (collegamento da Internet): non gestita, usare la rete locale
@@ -3042,11 +2361,6 @@ pilotaggio eccessivo in ingresso
 temperatura eccessiva
 avviso sconosciuto '{0}'
 allarme sconosciuto '{0}'
-Expert 2K-FA
-Expert 1.3K-FA
-Expert 1.5K-FA
-SPE Expert {0}
-SPE Expert ({0})
 livello di potenza: L, M o H
 l'Expert non è passato al livello {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi
@@ -3056,29 +2370,17 @@ nessun ACK per il tasto 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)
 banda non gestita dall'Expert: {0}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)
-Win32
 {0}: apertura
 {0}: lettura parametri
 {0}: attivazione ricezione
-jssc
 jssc senza Xon/Xoff
 solo velocità
-Win32, {0}
 Win32, parametri del driver {0} baud
 {0} chiusa
 {0}: porta non più disponibile
 {0}: ricezione interrotta
 {0}: scrittura
-RNNoise: {0}
 libreria yadenoise mancante
-yadenoise
-yadenoise.dll
-libyadenoise.dylib
-win
-osx
-linux
-arm64
-arm
 TCI: impossibile collegarsi a {0} (ExpertSDR acceso e TCI abilitato?)
 TCI: collegamento chiuso
 TCI: collegamento interrotto
@@ -3089,76 +2391,20 @@ silenzio
 scollegato
 collegamento…
 collegato
-YaContest {0}
 {0}: non collegato
 {0}: non collegato{1}
-YaContest ponte Hamlib UDP {0}
-YaContest ponte Hamlib {0}
 ponte Hamlib su {0} per {1}
 ponte: rifiutato {0}
 ponte: Hamlib collegato da {0}
-YaContest ponte Hamlib TX
 ponte: {0}
 ponte: Hamlib scollegato
 ponte: Hamlib collegato in UDP da {0}
 ponte: invio a Hamlib non riuscito: {0}
-YaContest
-libhamlib-5.dll
-libhamlib-4.dll
-libhamlib.5.dylib
-libhamlib.4.dylib
-libhamlib.dylib
-libhamlib.so.5
-libhamlib.so.4
-libhamlib.so
 libreria Hamlib non trovata{0}: {1}
- (Hamlib 5
- (Hamlib 4
-, 64 bit)
-, 32 bit)
 metti {0} (con le DLL che l'accompagnano), della stessa architettura di YA-CONTEST, nella cartella del programma o indica la cartella
 installa Hamlib con Homebrew (brew install hamlib)
 installa il pacchetto libhamlib4 (su Ubuntu 24.04 libhamlib4t64) o libhamlib-utils
 Hamlib: funzione mancante nella libreria ({0})
-rig_set_debug
-rig_init
-rig_token_lookup
-rig_set_conf
-rig_open
-rig_close
-rig_cleanup
-rig_load_all_backends
-rig_list_foreach
-rig_get_caps_cptr
-rig_set_freq
-rig_get_freq
-rig_set_mode
-rig_get_mode
-rig_set_vfo
-rig_get_vfo
-rig_set_ptt
-rig_get_ptt
-rig_set_split_freq
-rig_get_split_freq
-rig_set_split_vfo
-rig_get_split_vfo
-rig_set_rit
-rig_get_rit
-rig_set_func
-rig_get_level
-rig_send_morse
-rig_stop_morse
-rot_init
-rot_token_lookup
-rot_set_conf
-rot_open
-rot_close
-rot_cleanup
-rot_stop
-rot_get_position
-rot_set_position
-rot_load_all_backends
-rot_list_foreach
 Hamlib: modello di radio {0} non disponibile in questa libreria
 Hamlib: parametro «{0}» sconosciuto per questa radio
 apertura della radio
@@ -3171,24 +2417,18 @@ lettura VFO
 scelta VFO
 lettura PTT
 frequenza di trasmissione (split)
-split
 questa versione di Hamlib non ha rig_send_morse
-CW via CAT
 Hamlib: modello di rotore {0} non disponibile in questa libreria
 Hamlib: parametro «{0}» sconosciuto per questo rotore
 apertura del rotore
 rotore Hamlib chiuso
 lettura posizione
 comando di posizione
-Hamlib, {0}: {1} ({2})
-YaContest Icom audio TX
 chiuso
-LAN {0}
 Icom LAN: manca l'indirizzo della radio
 Icom LAN: porta di controllo non valida ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)
 accesso non completato ({0})
-Icom LAN {0}: {1}
 Icom LAN: {0} non ha un indirizzo IPv4
 Icom LAN: nome {0} non trovato ({1})
 collegamento a {0}…
@@ -3198,17 +2438,13 @@ Icom LAN: flusso audio sulla porta {0}, RX {1} Hz, TX {2}
 Icom LAN: apertura del flusso audio non riuscita ({0})
 apertura del flusso CI-V non riuscita ({0})
 collegato a {0} su {1}
+ (ricollegato)
 {0}: scopio in rete non ancora disponibile
 scopio di {0} (CI-V {1}h) sul flusso di rete
 collegamento perso (nessuna risposta da {0} da {1} s)
 {0} non risponde
 Icom LAN: {0}; nuovo tentativo tra poco
 Icom LAN: non collegato, scartati {0} byte
-144/430/1200 MHz
-HF+50 MHz
-HF+50/70 MHz
-HF/50/144/430 MHz
-144 MHz - 10 GHz
 solo ricezione
 scopio di {0}
 scopio di {0}: nessuna riga (nella radio: CI-V USB Port «Unlink from [REMOTE]» e 115200 baud, gli stessi qui)
@@ -3226,7 +2462,6 @@ controllo: radio {0} CI-V {1} audio {2}
 il server non offre nessuna radio
 nessuna radio con indirizzo CI-V {0}h (disponibili: {1})
 {0}: in attesa dello stato della radio
-controllo: conninfo {0} busy={1} computer='{2}' ip={3}
 radio occupata
 un altro programma
 {0} è già in uso da {1} ({2}): chiudi RS-BA1/wfview/l'altro programma o scollegalo dalla radio
@@ -3237,7 +2472,6 @@ la radio ha chiuso il collegamento (un altro programma ha preso la radio?)
 apertura del flusso CI-V sulla porta {0}
 controllo: flusso concesso, CI-V {0}, audio {1}
 flusso già avviato
-YaContest Icom LAN {0}
 {0}: invio non riuscito ({1})
 {0}: pacchetto non gestito ({1}): {2}
 {0}: ritrasmesso il pacchetto {1}
@@ -3264,21 +2498,15 @@ Server IP-TRX-CTRL occupato: è collegato {0}. Riprovo da solo tra 30 secondi.
 IP-TRX-CTRL: sei in solo ascolto (trasmette {0}).
 IP-TRX-CTRL: trasmissione bloccata dal server per ROS alto.
 IP-TRX-CTRL banda larga {0}
+riattivata: 
 sospesa: 
 IP-TRX-CTRL: invio non riuscito ({0})
 Pacchetto troppo corto
-IP-TRX-CTRL abbinamento v3 | finestra {0}
-IP-TRX-CTRL codice fisso del server v3
 RTT {0} ms, jitter {1} ms, perdita {2} %, audio {3}, {4} kbit/s
 collegamento instabile ({0}); riprova dopo {1} s stabili
 collegamento di nuovo stabile ({0})
 Remoto: banda larga
 Remoto: solo comandi e audio
-OFF
-S.FAST
-FAST
-USER
-IP-TRX-CTRL {0}
 radio collegata attraverso IP-TRX-CTRL
 il server non legge la radio (CAT)
 in trasmissione non si cambia {0} (IP-TRX-CTRL)
@@ -3290,46 +2518,30 @@ server IP-TRX-CTRL non collegato
 IP-TRX-CTRL: solo ascolto (trasmette {0})
 IP-TRX-CTRL: trasmissione non permessa{0}
 CW attraverso IP-TRX-CTRL{0}
-IP-TRX-CTRL TX
-SESSIONE {0}: il server non conosce le chiavi effimere (versione precedente alla 0.3.8), uso l'handshake di prima
 Risposta di sessione non valida
 Il server non conosce la chiave di abbinamento
-SESSIONE client->{0} canale={1} chiavi effimere (segretezza futura)
-SESSIONE client->{0} canale={1}
 Risposta di abbinamento non valida
 Codice di abbinamento errato
-aal-master
-ABBINAMENTO client con {0} impronta={1}
 Protocollo sconosciuto
 Canale errato
 Abbinamento non attivo
 Abbinamento sospeso: troppi codici sbagliati
 Abbinamento non valido
 abbinamento da {0}
-ABBINAMENTO server con {0} impronta={1}
 Sessione non valida
 Peer non abbinato
 Autenticazione del client fallita
-SESSIONE server<-{0} canale={1} chiavi effimere (segretezza futura)
-SESSIONE server<-{0} canale={1}
 Frame non valido
 Connessione chiusa
 Troppi codici sbagliati ({0} in 10 minuti, ultimo: {1}): abbinamenti e accessi dal browser sospesi per 15 minuti. I client già abbinati si collegano normalmente.
-SICUREZZA {0}
 Audio LAN Kenwood: porta UDP {0} occupata (ARCP-890 o un altro programma la usa?): {1}
-YaContest Kenwood VoIP
-YaContest Kenwood VoIP TX
-VoIP: ##VP1; (LPCM 16 bit 16 kHz)
 VoIP: ##VP1 non inviato: {0}
 Audio LAN Kenwood: {0} non ha un indirizzo IPv4
 Audio LAN Kenwood: nome {0} non trovato ({1})
 VoIP: pacchetto non gestito: {0}
-VoIP TX: {0}
-{0} LAN {1}:{2}
 Il nome dell'account deve avere da 1 a {0} caratteri
 La parola d'ordine deve avere da 1 a {0} caratteri
 Nome e parola d'ordine non possono contenere ';' o caratteri speciali
-YaContest Kenwood LAN {0}
 Collegamento a {0} ({1}:{2})…
 {0} {1}:{2} non risponde: indirizzo o porta sbagliati, radio spenta o KNS spento (menu LAN: "KNS operation" su ON)
 {0}: collegamento rifiutato (##CN0): la radio ha già un altro collegamento LAN (ARCP-890, un altro logger…). Chiudilo e riprova
@@ -3341,8 +2553,6 @@ amministratore
 utente
 {0}: accesso rifiutato (##ID0): nome o parola d'ordine sbagliati (menu LAN della radio)
 {0} collegato in rete ({1}:{2})
-LAN TX {0}
-LAN RX {0}
 {0}: nessuna risposta a {1} (è davvero la porta KNS della radio?)
 {0}: collegamento chiuso durante l'accesso ({1})
 {0}: la radio ha chiuso il collegamento durante l'accesso
@@ -3356,13 +2566,8 @@ LAN TX {0} (mantenimento)
 LAN stato {0}: {1}
 Il comando deve essere "##…;"
 scegli DTR o RTS per il CW
-YaContest CW {0}
-CW via CAT ({0})
 questa radio o questa versione di Hamlib non inviano CW via CAT
 scegli DTR o RTS per l'FSK
-FSK
-YaContest FSK {0}
-YaContest FSK UART {0}
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)
@@ -3371,8 +2576,6 @@ velocità tra 5 e 99 WPM
 per il PTT su DTR/RTS serve la porta
 per il PTT via CAT serve la radio
 PTT su {0} di {1}
-PTT {0}
-YaContest WinKeyer
 WinKeyer {0} su {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)
@@ -3382,23 +2585,13 @@ Il WinKeyer su {0} non ha risposto all'apertura (host open)
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)
 {0}: collegamento chiuso dall'altra parte
-DTR
-RTS
 porta non indicata
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})
-cu.usb*
-YaContest porta RX {0}
-YaContest porta TX {0}
 {0} non è aperta
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}
 {0}: scrittura non riuscita ({1})
 {0}: lettura non riuscita ({1})
-rig_pathname
-serial_speed
-ptt_type
-RIG
-None
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST
 porta della radio non indicata
 radio non collegata
@@ -3408,81 +2601,50 @@ larghezza del filtro non valida
 filtro: {0}
 nessuna radio (frequenza manuale)
 nessuna radio collegata
-rigctld {0}:{1}
 rigctld non risponde su {0}:{1} (avvialo con: rigctld -m <modello> -r <porta> -t {2})
 rigctld non collegato
-rigctld TX {0}
 rigctld: nessuna risposta
 rigctld ha chiuso il collegamento
-rigctld RX {0}
 rigctld: risposta inattesa a «{0}»: {1}
 rigctld: «{0}» non eseguito (RPRT {1})
 , parametro non valido
 , funzione non disponibile su questa radio
 , la radio non risponde
 , errore di I/O
-rigctld: «{0}» RPRT {1}
 rigctld: frequenza non leggibile
 nessuna risposta
-Yaesu GS-232B
-Yaesu GS-232A
 il controllore GS-232 non risponde
 risposta GS-232 non valida: {0}
-SPID Rot2Prog
-SPID Rot1Prog
 il controllore SPID non risponde
-AZ{0} EL{1} UP000 XXX DN000 XXX\n
-EasyComm II
-EasyComm I
 il controllore EasyComm non risponde
 risposta EasyComm non valida: {0}
 il controllore Prosistel segnala un errore{0}
  (codice {0})
-Prosistel
 Prosistel su {0}
-DCU-1
 Hy-Gain DCU-1 / Rotor-EZ su {0}
 il controllore non risponde ad AI1;: lettura della posizione non disponibile (DCU-1 originale)
 Hamlib rotore {0}
-rot_pathname
 rotore non collegato
-rotctld {0}:{1}
 rotctld non risponde su {0}:{1}
 rotctld ha chiuso il collegamento
-rotctld: «{0}» → {1}
-{0} UDP {1}:{2}
-PstRotator/YA-ROT
-N1MM rotor
-YaContest rotore UDP RX
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})
-YaContest rotore UDP poll
 invio UDP al programma dei rotori non riuscito: {0}
 RX nessuna risposta in {0} ms
 RX (senza terminatore) {0}
 RX incompleta
 porta AUX 0…9
 valore AUX 0…255
-AUX{0}
-BAND{0}
 OTRSP comanda la radio 1 o la radio 2
 porta del dispositivo SO2R non aperta
 comando OTRSP vuoto o più lungo di 15 caratteri
 SO2R: il fuoco di trasmissione non si cambia mentre si trasmette
 non disponibile nella versione per Windows 7
 ripetuto
-CW skimmer
-skimmer IQ: usare Push(i, q, n)
-yartty
-yartty.dll
-libyartty.dylib
-yartty_create failed: {0}
-yartty_configure: bad parameters
-yartty_tx_afsk: bad parameters
-RTTY skimmer
 handle non valido
 dispositivo non trovato
 dispositivo non aperto
 errore di I/O USB
+risorse insufficienti
 parametro non valido
 non supportato
 tempo scaduto
@@ -3491,15 +2653,8 @@ occupato
 dispositivo scollegato
 altro errore
 codice {0}
-FTD3XX.dll
-FTD3XX
-libftd3xx.dylib
-libftd3xx
-libftd3xx.so
 libreria D3XX {0} incompleta ({1}): serve una versione più recente del driver D3XX di FTDI
 libreria D3XX di FTDI non trovata ({0}): installa il driver D3XX dal sito FTDI (non è incluso in YA-CONTEST) oppure indica il percorso nelle impostazioni del panadapter
-FT_Create
-FT_Close
 le DLL ExtIO funzionano solo su Windows
 scegli la DLL ExtIO del tuo ricevitore in Impostazioni › Radio, keyer e audio › Panadapter
 DLL ExtIO non trovata: {0}
@@ -3507,13 +2662,11 @@ DLL ExtIO non trovata: {0}
 la DLL è a 64 bit e questo Windows è a 32 bit
 manca {0} nella cartella di YA-CONTEST
 il programma delle DLL ExtIO non parte
-ExtIO I/Q
 la DLL ExtIO non risponde
 dati non validi
 la DLL ExtIO si è chiusa da sola
 la DLL ExtIO si è chiusa: riapri il panadapter
 apro il ricevitore…
-IC-7610 SuperSpeed-FIFO Bridge
 I/Q acceso ({0} MS/s){1}
 {0} · riprovo fra {1} s
 errore: {0} · riprovo fra {1} s
@@ -3529,24 +2682,11 @@ IC-7610 trovato ma non si apre ({0}): controlla il driver D3XX di FTDI e che nes
 la radio ha rifiutato l'accensione dell'uscita I/Q (risposta NG)
 comando CI-V non inviato ({0})
 la FFT vuole una potenza di 2
-NBMODES default
 fuoco
-sdrplay_api
-libsdrplay_api
-libsdrplay_api.so.3
+grigi
+fosforo
+arcobaleno
 API SDRplay non trovata: installala dal sito di SDRplay (non è inclusa in YA-CONTEST)
-sdrplay_api_Open
-sdrplay_api_Close
-sdrplay_api_ApiVersion
-sdrplay_api_LockDeviceApi
-sdrplay_api_UnlockDeviceApi
-sdrplay_api_GetDevices
-sdrplay_api_SelectDevice
-sdrplay_api_ReleaseDevice
-sdrplay_api_GetDeviceParams
-sdrplay_api_Init
-sdrplay_api_Uninit
-sdrplay_api_Update
 API SDRplay incompleta ({0})
 sdrplay_api_Open: il servizio SDRplay non è avviato
 API SDRplay {0} troppo vecchia (serve la 3.x)
@@ -3559,60 +2699,26 @@ collegato a {0}, in attesa dell'I/Q
 collegamento TCI chiuso: riprovo
 indirizzo TCI non valido: {0}
 nessuna risposta da {0} (programma dell'SDR acceso e TCI abilitato?): riprovo
-KST
-alt_geom
-alt_baro
-GAlt
-Alt
 (indirizzo non valido)
-YA-CONTEST-VHF
-VRS
-airplanes.live
-X-API-Key
-adsb.fi
-OpenSky
 crediti OpenSky esauriti
-client_credentials
 solo TIFF classico (non BigTIFF)
+atteso float32
 georeferenziazione assente
 compressione non gestita: {0}
-Copernicus_DSM_COG_{0}_{1}_00_{2}_00_DEM
 DEM: scarico {0}
-DEM: {0}
 DEM pronto
-ghz
-mhz
-ON4KST: {0}
 ON4KST: collegato
 ON4KST: scollegato, nuovo tentativo fra {0} s
-www.on4kst.org
-50/70 MHz
-144/432 MHz IARU R1
-EME/JT65
-Low Band (160–80 m)
-50 MHz IARU R3
-50 MHz IARU R2
-144/432 MHz IARU R2
-144/432 MHz IARU R3
-kHz (2000–630 m)
+Microonde
 Bande WARC
-28 MHz
-40 MHz
 nominativo non registrato
 nominativo già collegato
 accesso rifiutato
 password errata
-login
-user name
 ON4KST: accesso come {0}
-wrong password
-Wrong password
 ON4KST: password errata
-rotor
-YA-CONTEST VHF
 YA-CONTEST non è avviato
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.
-Cascadia Mono, Consolas, DejaVu Sans Mono, monospace
 Sked (dalla chat ON4KST e a mano)
 Vai
 QSY sulla frequenza dello sked, nominativo e locatore nel campo di YA-CONTEST e rotore verso la stazione.\nMaiusc+clic: percorso lungo. Anche doppio clic sulla riga.
@@ -3624,7 +2730,6 @@ Al clic su «Vai» YA-CONTEST gira anche il rotore verso il locatore (se un roto
 Suono di sistema un minuto prima e all'ora dello sked
 Vai (percorso lungo)
 Segna {0}
-MHz
 {0} — doppio clic o «Vai»
 ⏰ ADESSO sked con 
 ⏰ Fra 1 minuto sked con 
@@ -3633,11 +2738,8 @@ ORA
 da {0} min
 fra {0}h{1}
 fra {0}:{1}
-{0}\n{1} UTC · {2} kHz
 Dalla chat: {0}
 Inserito a mano
-canberra-gtk-play
-FSK441
 Nuovo sked
 Modifica sked
 es. 144.360 oppure 144360
@@ -3647,23 +2749,24 @@ Ora UTC non valida (hh:mm).
 Frequenza non valida (MHz, es. 144.360).
 Ora UTC (hh:mm)
 Frequenza (MHz)
-IMO — International Meteor Organization, Meteor Shower Calendar e Working List of Visual Meteor Showers (imo.net)
+Quadrantidi
+Liridi
 Eta Aquaridi
-ARI
 Arietidi (diurne)
 Zeta Perseidi (diurne)
 Delta Aquaridi Sud
-PER
 Perseidi
+Draconidi
+Orionidi
+Leonidi
+Geminidi
+Ursidi
 destra
 sinistra
-QSY {freq}?
 Banche dati dei locatori: non lette
-HISTORY
 {0} (non leggibile)
 Nessuna banca dati dei locatori in {0}
 Banche dati: {0} nominativi ({1})
-"Op":"del"
 Segui il rotore
 Azimut dal rotore di YA-CONTEST; togli la spunta per scegliere a mano la direzione
 Solo da collegare
@@ -3674,7 +2777,6 @@ fonte
 bande
 banca
 Manca il locatore della stazione in YA-CONTEST.
-{0} MHz {1}Z
 Antenna a {0}°{1} · fascio {2}° su {3} MHz · {4} stazioni, {5} da collegare
  (rotore)
  (a mano)
@@ -3688,7 +2790,6 @@ locatore
 Calcola
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).
 Corrispondente:
-Auto,*,Auto
 Sciami (prossimi massimi)
 Luna ed EME
   attivo
@@ -3700,12 +2801,14 @@ Scrivi il locatore del corrispondente (o scegli una stazione nella chat).
  (sotto ~400 km meglio puntare un po' in alto)
 {0} {1} {2}  lato
 radiante az/el
+resa
 radiante sotto l'orizzonte
 antenna a {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):
 nessuna
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°
 Luna da {0}: az {1}° el {2}°
+da {0}: az {1}° el {2}°
 Mostra
 ultimi QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.
@@ -3726,8 +2829,8 @@ dichiara: {0}
  · già fatte: {0}
 Nessuna banda più alta in questo contest.
 dichiarata in chat
-EME/GHz
 log precedenti
+fatta
 da fare
 Clic: messaggio di QSY per questa banda
 Nessuna banda da fare.
@@ -3736,15 +2839,12 @@ chat ON4KST non collegata: messaggio non inviato
 multibanda: {0}
 {0} sked aggiunti
 sked già presenti
-YA-CONTEST-VHF/{0}.{1}.{2} (motore LIVETROPOVHF; +https://github.com/ic8tem/YA-CONTEST)
 Indice tropo: in attesa
 Apri LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)
   Ora:
 Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.
-LIVETROPOVHF.exe
-LIVETROPOVHF
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…
 Indice tropo: scaricamento spento nelle impostazioni{0}
@@ -3763,25 +2863,15 @@ Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}
 , aperto fino a {0} km
  · prova {0} MHz
-Tropo
 Nel fascio
 Multibanda
-MS / EME
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)
 Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)
-hep_eur
 Hepburn Europa
-hep_nwe
 Hepburn Europa NO
-hep_eeu
 Hepburn Europa E
 F5LEN Europa
-media
 media delle due
-hepburn
-Hepburn
-f5len
-F5LEN
 cartella di LIVETROPOVHF (facoltativa)
 Cartella di LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)
@@ -3798,49 +2888,52 @@ Sked fra (minuti)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.
 Strumenti VHF: EME
 Elevazione minima Luna (°)
-{ "nome": "Hepburn", "fonte": "hepburn", "attivo": true, "tolleranza": 24, "scala_a": 1, "scala_b": 0,\n  "legenda": [\n    { "colore": "#8200DC", "valore": 1 }, { "colore": "#3377FF", "valore": 2 }, { "colore": "#02D0A1", "valore": 3 },\n    { "colore": "#A0E632", "valore": 4 }, { "colore": "#E6DC32", "valore": 5 }, { "colore": "#E6AF2D", "valore": 6 },\n    { "colore": "#F08228", "valore": 7 }, { "colore": "#FA3C3C", "valore": 8 }, { "colore": "#FF80C0", "valore": 9 },\n    { "colore": "#FFB4DC", "valore": 10 }, { "colore": "#CC86CC", "valore": 11 } ] }
-{ "nome": "F5LEN", "fonte": "f5len", "attivo": true, "tolleranza": 24, "scala_a": 1, "scala_b": 0,\n  "legenda": [\n    { "colore": "#AAAAAA", "valore": 0 }, { "colore": "#FFFFFF", "valore": 0 }, { "colore": "#A000C8", "valore": 0.5 },\n    { "colore": "#8200DC", "valore": 1 }, { "colore": "#00DC00", "valore": 3.5 }, { "colore": "#E6DC32", "valore": 5 },\n    { "colore": "#F08228", "valore": 7 }, { "colore": "#FA3C3C", "valore": 8 } ] }
 Indice tropo: nessun dato
 taratura assente
-tropo_{0}_{1}.png
 {0}  {1} {2}: {3} mappe lette
 Indice tropo: {0} mappe scaricate alle {1} UTC
 Indice tropo: nessuna mappa letta{0}
 Indice tropo: {0} mappe (scaricate alle {1} UTC)
 Indice tropo salvato non leggibile: {0}
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)
-LIVETROPOVHF: {0}
+Italia
+Sardegna
+Sicilia
+Croazia
+Slovenia
+Austria
+Ungheria
+Serbia
+Rep. Ceca
+Slovacchia
+Polonia
+Romania
+Bulgaria
+Grecia
 Macedonia del N.
+Bosnia-Erz.
+Malta
+Svizzera
+Francia
+Germania
 Paesi Bassi
+Belgio
+Inghilterra
+Spagna
+Baleari
+Portogallo
+Danimarca
+Turchia (europea)
+Marocco
+Algeria
+Tunisia
+Libia
 nessun dato
 normale
 miglioramento
 forte
 molto forte
 condotto
-{0}eur.html
-eur
-hep_ent
-Ern No Atlantic
-hep_nsa
-Nrn So America
-hep_sam
-South America
-hep_nat
-North Atlantic
-hep_eam
-Ern No America
-hep_mid
-hep_nca
-No Cntrl Asia
-hep_sea
-Southeast Asia
-hep_eas
-Atlantic D4–EI
-Atlantic EA–KP4
-Atlantic D4–FY
-North America W
-North America – KH6
 cornice non trovata
 estremi lat/lon della regione da inserire
 Apri il panadapter
@@ -3859,10 +2952,7 @@ Chiudi il panadapter
 {0} aperto qui (YA-CONTEST ha chiuso il suo panadapter) · clic = QSY · destro = split TX
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).
-YA-CONTEST VHF — panadapter {0}
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).
-telnet
-hep_eur,f5_eu
 Impostazioni del modulo VHF
 automatica (dalla banda)
 Collega all'avvio
@@ -3875,21 +2965,20 @@ Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)
 Alta risoluzione GLO-30 (circa 10 volte più grande)
 File .feed di AirScout
-AirScout feed
 Il file non contiene le impostazioni di un server VRS.
 Importato il server {0} (utente e password restano solo in questo computer).
 Chat ON4KST
+Stanza
 Serve un account su on4kst.org; la password viaggia in chiaro: usane una solo per la chat.
 Aerei: server VRS (es. il tuo feed di AirScout)
 Utente
 Aerei: altre fonti
 Chiave airplanes.live
-OpenSky client_id
-OpenSky client_secret
 Richiesta ogni (s)
-AirScout
 Calcolo interno
 Altezza antenna (m)
+Fattore k
+Corridoio (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
 Messaggio (Invio = invia; con una stazione scelta: /cq diretto)
 Nascondi già collegati
@@ -3900,23 +2989,16 @@ Collega ON4KST
 Impostazioni…
 Chat
 Utenti: verde = da collegare, azzurro = altre bande, grigio = già collegato
-1*,Auto,1*
 Metti nel campo (YA-CONTEST)
 Testo AS in chat
 Mostra in AirScout
-Aircraft scatter
-Auto,3*,Auto,2*
-3*,Auto,2*
-Panadapter
 Scollega ON4KST
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.
 ON4KST: scollegato
 ON4KST: inserisci nominativo e password in Impostazioni
-YA-CONTEST-VHF {0}.{1}.{2}
 azimut
 distanza
 Ordine dell'elenco; chi è già collegato va sempre in fondo
-km max
 Nasconde chi è più lontano (vuoto = nessun limite)
 Nascondi assenti
 Solo questa banda
@@ -3928,7 +3010,6 @@ da collegare su {0}
  · nel nome dice di non essere QRV
  · bande dichiarate nel nome: {0}
  · assente
-AirScout: {0}
 aerei: {0} da {1}
 aerei: nessuna fonte disponibile{0}
 aerei: {0}
@@ -3936,6 +3017,7 @@ Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)
 {0} {1} {2} km  pot. {3}  fra {4} min
 durata
+volo
 dal percorso
 elev. mia/DX
 Nessun dato sugli aerei (vedi la barra in alto).
@@ -3946,3 +3028,25 @@ AirScout spento
 AirScout attivo
 AirScout non risponde (calcolo interno)
 {0}   ·   {1} ({2} utenti)   ·   {3}
+Master.dta troppo corto
+Master.dta: offset non valido nel bucket {0}
+simulatore IC-7610
+({0} utenti)
+Paese
+Zona
+Contea
+Contea/Stato/DX
+Stato/Prov.
+Stato/Prov./Paese
+Stato/Prov./DX
+Prov.
+Età
+Rapporto
+Prefisso
+Regione
+Distretto
+Quadrati
+Paese DXCC
+Anno
+Classe
+Stazione bonus

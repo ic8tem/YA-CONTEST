@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Traduzione dell'interfaccia. L'italiano è la lingua di partenza: le chiavi sono i testi italiani, scritti nel codice come sempre.
-//  - data/lingue/<codice>.txt (UTF-8), una voce per riga: <chiave italiana><TAB><traduzione>; «\n» = a capo; # = commento.
+//  - data/lingue/<codice>.txt (UTF-8), una voce per riga: <chiave italiana><TAB><traduzione>; «\n» = a capo; «# » a inizio riga = commento.
 //    Un file con lo stesso nome in <configurazione>/lingue ha la precedenza (per correggere una traduzione senza ricompilare).
 //  - Voce mancante: si mostra l'italiano. Con «it» non si carica niente e nessun testo viene toccato.
 //  - Le finestre si traducono da sole nel momento in cui una scritta riceve il testo (YaContest.Panadapter/LangUi.cs, metodo di
@@ -92,7 +92,7 @@ public static class Lang
         try { lines = FileFor(code) is { } f ? File.ReadAllLines(f, Encoding.UTF8) : Array.Empty<string>(); } catch { yield break; }
         foreach (var l in lines)
         {
-            if (l.Length == 0 || l[0] == '#') continue;
+            if (l.Length == 0 || l.StartsWith("# ", StringComparison.Ordinal)) continue;   // «#AARRGGBB…» è una chiave, non un commento
             int tab = l.IndexOf('\t');
             if (tab <= 0 || string.IsNullOrWhiteSpace(l[(tab + 1)..])) continue;   // traduzione vuota: resta l'italiano
             yield return (Unescape(l[..tab]), Unescape(l[(tab + 1)..]));
@@ -111,14 +111,21 @@ public static class Lang
             foreach (var (k, v) in Read(code)) { st.Voci[k] = v; st.Valori.Add(v); }
         foreach (var (k, v) in st.Voci)
         {
-            if (k == v || !k.Contains('{')) continue;
+            if (k == v) continue;
+            // pezzi che il codice attacca in coda o in testa ad altri testi (« (percorso lungo)», «⚠ LoTW: »): valgono come «{0} (percorso lungo)»
+            bool coda = !char.IsLetterOrDigit(k[0]) && k[0] is ' ' or ',' or ':' or '\n', testa = k[^1] == ' ';
+            if (coda || testa) Modello_((coda ? "{98}" : "") + k + (testa ? "{99}" : ""), (coda ? "{98}" : "") + v + (testa ? "{99}" : ""));
+            if (k.Contains('{')) Modello_(k, v);
+        }
+        void Modello_(string k, string v)
+        {
             var m = Posto.Matches(k);
-            if (m.Count == 0) continue;
+            if (m.Count == 0) return;
             var parti = new string[m.Count + 1]; var posti = new int[m.Count]; int da = 0, i = 0;
             foreach (Match x in m) { parti[i] = k[da..x.Index]; posti[i++] = int.Parse(x.Groups[1].Value, CultureInfo.InvariantCulture); da = x.Index + x.Length; }
             parti[i] = k[da..];
             int peso = parti.Sum(p => p.Count(char.IsLetter));
-            if (peso < 2) continue;   // solo punteggiatura: si riconoscerebbe dappertutto
+            if (peso < 2) return;   // solo punteggiatura: si riconoscerebbe dappertutto
             var mod = new Modello(parti, posti, v, peso);
             if (parti[0].Length > 0) Aggiungi(st.PerInizio, parti[0][0], mod);
             else if (parti[^1].Length > 0) Aggiungi(st.PerFine, parti[^1][^1], mod);
@@ -172,7 +179,7 @@ public static class Lang
         return false;
     }
 
-    static readonly string[] Separatori = { "\n", " · ", " — ", ", " };
+    static readonly string[] Separatori = { "\n", " · ", " — ", ": ", ", " };
 
     static string? Componi(Stato st, string s, int prof)
     {
@@ -182,24 +189,29 @@ public static class Lang
         int a = 0, b = s.Length;
         while (a < b && !char.IsLetterOrDigit(s[a])) a++;
         while (b > a && !char.IsLetterOrDigit(s[b - 1])) b--;
-        if (b - a > 1 && b - a < s.Length && st.Voci.TryGetValue(s[a..b], out t)) return s[..a] + t + s[b..];
+        if (b - a > 1)
+            for (int i = 0; i <= a; i += Math.Max(1, a))            // coi segni iniziali e senza
+                for (int j = s.Length; j >= b; j--)                 // coi segni finali e via via senza
+                    if (j - i < s.Length && st.Voci.TryGetValue(s[i..j], out t)) return s[..i] + t + s[j..];
 
         Modello? m = null; string[]? dati = null;
-        void Prova(List<Modello>? l)
+        string segni = "";
+        void Prova(List<Modello>? l, string testo, string davanti)
         {
             if (l == null) return;
             foreach (var x in l)
             {
                 if (m != null && x.Peso <= m.Peso) return;
-                if (Riconosci(x, s) is { } d) { m = x; dati = d; return; }
+                if (Riconosci(x, testo) is { } d) { m = x; dati = d; segni = davanti; return; }
             }
         }
         st.PerInizio.TryGetValue(s[0], out var l1); st.PerFine.TryGetValue(s[^1], out var l2);
-        Prova(l1); Prova(l2); Prova(st.Liberi);
+        Prova(l1, s, ""); Prova(l2, s, ""); Prova(st.Liberi, s, "");
+        if (a > 0 && a < s.Length && st.PerInizio.TryGetValue(s[a], out var l3)) Prova(l3, s[a..], s[..a]);   // «• Durata del contest: …»
         if (m != null)
         {
             var tr = m; var dd = dati!;
-            return Posto.Replace(tr.Trad, x =>
+            return segni + Posto.Replace(tr.Trad, x =>
             {
                 int i = Array.IndexOf(tr.Posti, int.Parse(x.Groups[1].Value, CultureInfo.InvariantCulture));
                 return i < 0 ? "" : Componi(st, dd[i], prof + 1) ?? dd[i];
@@ -209,7 +221,9 @@ public static class Lang
         {
             if (!s.Contains(sep, StringComparison.Ordinal)) continue;
             var pz = s.Split(sep); bool cambiato = false;
-            for (int i = 0; i < pz.Length; i++) if (pz[i].Length > 0 && Componi(st, pz[i], prof + 1) is { } p) { pz[i] = p; cambiato = true; }
+            for (int i = 0; i < pz.Length; i++)
+                if (pz[i].Length > 0 && Componi(st, pz[i], prof + 1) is { } p) { pz[i] = p; cambiato = true; }
+                else if (sep == ", " && Parole(pz[i]) && !st.Valori.Contains(pz[i])) return null;   // frase con le virgole tradotta a metà: meglio l'italiano intero
             return cambiato ? string.Join(sep, pz) : null;
         }
         return null;

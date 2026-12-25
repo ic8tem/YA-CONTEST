@@ -1,0 +1,110 @@
+# Testi brevi che il filtro di genera_chiavi.py non riconosce da solo come italiani, ma che si traducono.
+Esci
+Esporta
+Visualizza
+Tema
+Notte
+Nero
+Malva
+Scia meteorica
+Arancione
+Rosso
+Assistenza
+Manipolazione CW
+Dinamica (dB)
+Dimentica
+Destinazione
+Sfoglia…
+secondaria
+classica
+blu notte
+grigi
+fosforo
+arcobaleno
+Canc
+Anteprima
+{0} s  bianco {1}%
+Prov. tx
+Cont.
+Totale
+Elimina
+Aiuti
+{0} lavorate: {1}/{2}
+Barre
+{0} ricevut{1}
+{0} inviat{1}
+Master.dta troppo corto
+Master.dta: offset non valido nel bucket {0}
+ (ricollegato)
+ (in conflitto: {0})
+ · in ricerca
+riattivata: 
+risorse insufficienti
+simulatore IC-7610
+atteso float32
+Microonde
+Quadrantidi
+Liridi
+Draconidi
+Orionidi
+Leonidi
+Geminidi
+Ursidi
+fatta
+Italia
+Sardegna
+Sicilia
+Croazia
+Slovenia
+Austria
+Ungheria
+Serbia
+Rep. Ceca
+Slovacchia
+Polonia
+Romania
+Bulgaria
+Grecia
+Bosnia-Erz.
+Malta
+Svizzera
+Francia
+Germania
+Belgio
+Inghilterra
+Spagna
+Baleari
+Portogallo
+Danimarca
+Turchia (europea)
+Marocco
+Algeria
+Tunisia
+Libia
+Stanza
+Fattore k
+Corridoio (km)
+volo
+no
+da {0}: az {1}° el {2}°
+resa
+({0} utenti)
+Tot.
+Paese
+Zona
+Contea
+Contea/Stato/DX
+Stato/Prov.
+Stato/Prov./Paese
+Stato/Prov./DX
+Prov.
+Età
+Rapporto
+Prefisso
+Regione
+Distretto
+Quadrati
+Paese DXCC
+Anno
+Classe
+Stazione bonus

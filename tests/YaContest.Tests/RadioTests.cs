@@ -757,6 +757,10 @@ sealed class CivSimulator
     /// <summary>Codice del filtro 1A 03 (BCD): 0–9 = 50–500 Hz a passi di 50, 10–40 = 600–3600 Hz a passi di 100.</summary>
     public volatile int FilterCode = 40;
     public int FilterHz => FilterCode < 10 ? 50 + FilterCode * 50 : 600 + (FilterCode - 10) * 100;
+    /// <summary>Filtro AM: codice 0–49 = 200–10000 Hz a passi di 200 (29 = 6 kHz, 49 = 10 kHz).</summary>
+    public volatile int AmFilterCode = 29;
+    /// <summary>Uscita USB: false = audio, true = IF 12 kHz (voce 1A 05 0059), e quante volte è stata comandata.</summary>
+    public volatile bool UsbIf; public volatile int UsbSets; public volatile bool UsbLocked, UsbMute;
     public List<byte> Seen { get; } = new();
     public CivSimulator(MemoryPortTransport t) { _t = t; }
 
@@ -818,8 +822,13 @@ sealed class CivSimulator
             case 0x1C when c.Count >= 2 && c[1] == 0x00:
                 if (c.Count >= 3) { Ptt = c[2] != 0; Reply(0xFB); } else Reply(0x1C, 0x00, (byte)(Ptt ? 1 : 0));
                 break;
+            case 0x1A when c.Count >= 4 && c[1] == 0x05 && c[2] == 0x00 && c[3] == 0x59:
+                if (UsbMute) break;
+                if (c.Count >= 5) { UsbSets++; if (!UsbLocked) UsbIf = c[4] == 1; Reply(0xFB); } else Reply(0x1A, 0x05, 0x00, 0x59, (byte)(UsbIf ? 1 : 0));
+                break;
             case 0x1A when c.Count >= 2 && c[1] == 0x03:
-                if (c.Count >= 3) { FilterCode = (c[2] >> 4) * 10 + (c[2] & 15); Reply(0xFB); } else Reply(0x1A, 0x03, (byte)(FilterCode / 10 << 4 | FilterCode % 10));
+                if (Mode == 0x02) { if (c.Count >= 3) { AmFilterCode = (c[2] >> 4) * 10 + (c[2] & 15); Reply(0xFB); } else Reply(0x1A, 0x03, (byte)(AmFilterCode / 10 << 4 | AmFilterCode % 10)); }
+                else if (c.Count >= 3) { FilterCode = (c[2] >> 4) * 10 + (c[2] & 15); Reply(0xFB); } else Reply(0x1A, 0x03, (byte)(FilterCode / 10 << 4 | FilterCode % 10));
                 break;
             case 0x1A when c.Count >= 2 && c[1] == 0x06:
                 if (c.Count >= 3) Reply(0xFB); else Reply(0x1A, 0x06, 0x00, 0x00);

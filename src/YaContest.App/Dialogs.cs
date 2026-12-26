@@ -386,8 +386,8 @@ public sealed partial class RadioDialog : FormDialog
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
     static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceTci] = "TCI (SunSDR e compatibili)", [Settings.PanSourceExtIo] = "ExtIO (DLL di Winrad/HDSDR, solo Windows)", [Settings.PanSourceRig] = "Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)",
-        [Settings.PanSourceIf12] = "IF 12 kHz di una Icom sul cavo USB (solo CW, beta)", [Settings.PanSourceAudio] = "Audio della radio (circa 3 kHz)" };
-    readonly CheckBox _ifTap, _if12Inv; readonly NumericUpDown _ifKHz, _ifCw, _ifSsb, _ifRy, _if12Corr; readonly ComboBox _ifSide;
+        [Settings.PanSourceIf12] = "IF 12 kHz di una Icom sul cavo USB (beta)", [Settings.PanSourceAudio] = "Audio della radio (circa 3 kHz)" };
+    readonly CheckBox _ifTap, _if12Inv, _if12Ry; readonly NumericUpDown _ifKHz, _ifCw, _ifSsb, _ifRy, _if12Corr; readonly ComboBox _ifSide;
     static readonly string[] IfSides = { "diritto", "rovesciato", "rovesciato in HF, diritto dai 50 MHz (Elecraft K3)", "diritto in HF, rovesciato dai 50 MHz" };
     readonly ComboBox _yaePort; readonly TextBox _ftPath;
     readonly NumericUpDown _tciRx; readonly ComboBox _tciRate; readonly TextBox _extDll; readonly CheckBox _extGui, _skimRy, _skimSc;
@@ -487,8 +487,9 @@ public sealed partial class RadioDialog : FormDialog
         _ifSsb = Row("Correzione IF in SSB (Hz)", Num(s.PanIfCorrSsbHz, -20000, 20000));
         _ifRy = Row("Correzione IF in RTTY e digitali (Hz)", Num(s.PanIfCorrRttyHz, -20000, 20000));
         _if12Corr = Row("Icom IF 12 kHz: correzione (Hz)", Num(s.PanIf12CorrHz, -5000, 5000),
-            "Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.");
+            "Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.");
         _if12Inv = Row("Icom IF 12 kHz: spettro invertito", new CheckBox { IsChecked = s.PanIf12Invert, Content = "scambia sopra e sotto" });
+        _if12Ry = Row("Icom IF 12 kHz: anche in RTTY (beta)", new CheckBox { IsChecked = s.PanIf12Rtty, Content = "la radio riceve in AM e torna in RTTY per ogni messaggio" });
         _panVhf = Row("Panadapter nel modulo VHF", new CheckBox { IsChecked = s.PanLendToVhf, Content = "cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter" },
             "Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.");
         var d3xx = AppServices.D3xxInstalled(s.Ic7610D3xxPath);
@@ -731,7 +732,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.PanSource = PanSources.FirstOrDefault(kv => kv.Value == _panSrc.SelectedItem as string).Key ?? Settings.PanSourceSdrplay;
         _s.PanIfTap = _ifTap.IsChecked == true; _s.PanIfKHz = (double)(_ifKHz.Value ?? 8215); _s.PanIfSide = Math.Max(0, _ifSide.SelectedIndex);
         _s.PanIfCorrCwHz = (double)(_ifCw.Value ?? 0); _s.PanIfCorrSsbHz = (double)(_ifSsb.Value ?? 0); _s.PanIfCorrRttyHz = (double)(_ifRy.Value ?? 0);
-        _s.PanIf12CorrHz = (double)(_if12Corr.Value ?? 0); _s.PanIf12Invert = _if12Inv.IsChecked == true;
+        _s.PanIf12CorrHz = (double)(_if12Corr.Value ?? 0); _s.PanIf12Invert = _if12Inv.IsChecked == true; _s.PanIf12Rtty = _if12Ry.IsChecked == true;
         _s.PanLendToVhf = _panVhf.IsChecked == true;
         _s.TciIqReceiver = (int)(_tciRx.Value ?? 0); _s.TciIqRate = TciRates.FirstOrDefault(kv => kv.Value == _tciRate.SelectedItem as string).Key is > 0 and var tr ? tr : 192000;
         _s.ExtIoDll = (_extDll.Text ?? "").Trim().Trim('"'); _s.ExtIoShowGui = _extGui.IsChecked == true;
@@ -1149,7 +1150,7 @@ public sealed class ContestPicker : Window
         static double Hours(ContestDefinition d) => d.Rules?.Timing?.DurationHours ?? 0;
         Func<ContestDefinition, string>[] text =
         {
-            d => dates[d].ToString(), d => d.Name, FileTitle, d => string.Join("/", d.Modes), d => string.Join(" ", d.Bands),
+            d => dates[d].ToString(), d => d.ListName, FileTitle, d => string.Join("/", d.Modes), d => string.Join(" ", d.Bands),
             d => Hours(d) > 0 ? Hours(d).ToString("0.#") : "",
         };
         int col = Math.Clamp(settings?.ContestSortColumn ?? 0, 0, heads.Length - 1); bool down = settings?.ContestSortDown ?? false;
@@ -1175,7 +1176,7 @@ public sealed class ContestPicker : Window
             var sel = defs.Where(d => sc == 0 || (sc == 1) == IsHf(d))
                 .Where(d => wh == 0 || dates[d].Kind == DateKind.Published || wh == 2 && dates[d].Kind == DateKind.Computed)
                 .Where(d => wh != 2 || dates[d].Start.DayNumber - today.DayNumber <= 30)
-                .Where(d => f.Length == 0 || d.Name.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase));
+                .Where(d => f.Length == 0 || d.ListName.Contains(f, StringComparison.OrdinalIgnoreCase) || d.Cabrillo.Contains(f, StringComparison.OrdinalIgnoreCase));
             var keep = (list.SelectedItem as ListBoxItem)?.Tag as string;
             var rows = Sorted(sel).Select(d =>
             {
@@ -1183,11 +1184,11 @@ public sealed class ContestPicker : Window
                 var why = notOk.GetValueOrDefault(d); var dt = dates[d];
                 for (int i = 0; i < heads.Length; i++)
                 {
-                    var t = new TextBlock { Text = i == 1 && why != null ? $"{d.Name} ({why})" : text[i](d), FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
+                    var t = new TextBlock { Text = i == 1 && why != null ? $"{d.ListName} ({why})" : text[i](d), FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) };
                     if (i == 0 && dt.Kind != DateKind.Published) { t.Opacity = 0.7; if (dt.Kind != DateKind.Computed) t.FontStyle = FontStyle.Italic; }
                     Grid.SetColumn(t, i); g.Children.Add(t);
                 }
-                var tip = $"{d.Name}\n{dt} — {DateHint(dt.Kind)}\n\n{d.When}\n{d.RulesVersion}".TrimEnd() + (why != null ? $"\n\n{why} — puoi aprirlo lo stesso" : "");
+                var tip = $"{d.ListName}\n{dt} — {DateHint(dt.Kind)}\n\n{d.When}\n{d.RulesVersion}".TrimEnd() + (why != null ? $"\n\n{why} — puoi aprirlo lo stesso" : "");
                 var row = new ListBoxItem { Tag = d.Id, Content = g, Padding = new Thickness(12, 3) };
                 ToolTip.SetTip(row, new TextBlock { Text = tip, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, FontSize = 12 });
                 if (why != null) row.Opacity = 0.5;   // testo attenuato, ma si può aprire (es. per un controllo, o da portatile)

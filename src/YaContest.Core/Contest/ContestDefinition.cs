@@ -12,6 +12,9 @@ public sealed class ContestDefinition
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
+    /// <summary>Altro nome con cui è conosciuto (es. «A1 Contest» per il Marconi VHF): si vede e si cerca nell'elenco, ma nei log resta il nome ufficiale.</summary>
+    public string AltName { get; set; } = "";
+    [JsonIgnore] public string ListName => AltName.Length > 0 ? $"{Name} ({AltName})" : Name;
     public const string StationLogId = "STATION";
     /// <summary>Log di stazione: i QSO di ogni giorno, non un contest (niente doppi, numeri, Cabrillo e punteggio online).</summary>
     [JsonIgnore] public bool IsStationLog => Id == StationLogId;

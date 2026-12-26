@@ -952,7 +952,11 @@ Avamisel täitub koseriba ülalt: allpool on paleti madalaim värv, kuni ajalugu
 - **Verso dello spettro sulla IF** (Spektri suund IF-il): kui transiiverist kõrgemal olev jaam paistab allpool, vali vastupidine suund;
 - **Tara qui** (Kalibreeri siin): transiiver nihutab IF-i veidi olenevalt töörežiimist ja filtrist. Häälesta täpselt tugevale jaamale (SSB-s ja RTTY-s kandevsagedusele, nulllöögile) ja vajuta panadapteri ribal **Tara qui**: programm mõõdab vahe ja salvestab selle selle režiimi jaoks. Parandused saab ka seadetes käsitsi kirjutada.
 
-**Icomi 12 kHz IF (ainult CW, beeta).** IC-7300, IC-7300MK2, IC-705 ja IC-9700 saavad heli asemel saata USB-kaabli kaudu 12 kHz IF-i. Allikaga «IF 12 kHz di una Icom sul cavo USB» (Icomi 12 kHz IF USB-kaablil) näeb ja dekodeerib umbes 10 kHz transiiveri ümbruses. See väljund tuleb pärast filtrit, mis on CW-s kitsas: seepärast võtab transiiver vastu **AM**-is ja läheb iga sõnumi ajaks tagasi **CW**-sse, seejärel jälle AM-i. Sõnum läheb seetõttu teele väikese viivitusega. CW-d kuulatakse arvuti kõrvaklappidest, mitte transiiverist. CW-st väljumisel või panadapteri sulgemisel läheb transiiver tagasi endisesse seisu. IC-9700-l tuleb väljund käsitsi ümber lülitada: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icomi 12 kHz IF (beeta).** IC-7300, IC-7300MK2, IC-705 ja IC-9700 saavad heli asemel saata USB-kaabli kaudu 12 kHz IF-i. Allikaga «IF 12 kHz di una Icom sul cavo USB» (Icomi 12 kHz IF USB-kaablil) näeb ja dekodeerib umbes 10 kHz transiiveri ümbruses. See väljund tuleb pärast filtrit, mis on CW-s kitsas: seepärast võtab transiiver vastu **AM**-is ja läheb iga sõnumi ajaks tagasi **CW**-sse, seejärel jälle AM-i. Sõnum läheb seetõttu teele väikese viivitusega. CW-d kuulatakse arvuti kõrvaklappidest, mitte transiiverist. CW-st väljumisel või panadapteri sulgemisel läheb transiiver tagasi endisesse seisu.
+
+**IF lülitub sisse ja välja koos režiimiga.** CW-sse minnes loeb programm raadiost, kas USB-väljund on juba IF-il, ja muudab seda ainult vajadusel. CW-st lahkudes paneb ta selle tagasi helile (AF) ja kontrollib, et raadio seda tegi. CW-sse naastes lülitub IF ise uuesti sisse. Kui programm sulgus halvasti ja raadio jäi AM-i, paneb ta selle järgmisel käivitusel tagasi CW-sse ja teatab sellest. Valikuga **Icom IF 12 kHz: anche in RTTY (beta)** kehtib see kõik ka RTTY kohta.
+
+**Kes sind splitis kutsub.** HF-il, RUN-is ja sisselülitatud splitiga näitab panadapteri veerg **Elenco**, kes sind kutsub: kutsung, sagedus ja tugevus. Kõigepealt kordajad ja uued; juba tehtud on hallid, lõpus. Klõpsuga kuulad seal ja kutsung läheb väljale; saade jääb paigale. Skimmer peab olema sees.
 
 **Transiiveri heli.** Näitab ainult filtri umbes 3 kHz laiust riba. See on varuvariant, kui kõik muu puudub; seal töötab heliskimmer (7. peatükk).
 
@@ -1704,6 +1708,8 @@ Kasutajate all on paneel **Sked**. Moodul loeb sõnumeid teie ja teise jaama vah
 ### Aircraft scatter
 
 Kui jaam on valitud, otsib moodul lennukeid, mis järgmise 15 minuti jooksul mõlema raadiohorisondi kohal tee lähedalt mööduvad (25 km koridor). Igaühe kohta näitab see algust, kestust, lendu, lennutasandit, kaugust teest ja kõrgusnurka teie ja DX-i poolt vaadatuna. Lillad on praegu avatud aknad, punased need, mis avanevad 3 minuti jooksul. **Testo AS in chat** (AS-tekst vestlusesse) valmistab ette sõnumi järgmise aknaga, mida üle lugeda ja saata.
+
+**Zona forte** ütleb, mitu sekundit lendab lennuk väga lähedal kahe jaama vahelisele joonele, kus peegeldus on palju tugevam: 650 km tee keskel on see umbes 5 km kummalegi poole 144 MHz-il ja 1,7 km 432 MHz-il. **Riflessi laterali (beta)**, mis lülitatakse sisse seadetes, aitab siis, kui mägi sulgeb otsejoone: see loetleb joonest kõrval lennukid, mida näevad mõlemad jaamad. Mõlemad peate suunama lennukile, mitte teisele jaamale; klõps real pöörab sinu antenni. Kaol on kaks hinnangut, optimistlik ja ettevaatlik, sest mõõtmisi veel pole. Mägesid arvestatakse ainult Copernicuse maastikuga; kui AirScout on aktiivne, loendit ei näidata.
 
 Lennukite allikad, proovitakse selles järjekorras:
 

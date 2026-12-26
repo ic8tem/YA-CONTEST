@@ -8,7 +8,7 @@ import os, re, sys, collections
 qui = os.path.dirname(os.path.abspath(__file__))
 def righe(n):
     p = os.path.join(qui, n)
-    return [l.rstrip('\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip() and not l.startswith('# ')] if os.path.exists(p) else []
+    return [l.rstrip('\r\n') for l in open(p, encoding='utf-8', newline='\n') if l.strip() and not l.startswith('# ')] if os.path.exists(p) else []
 
 esc = righe('escludi.txt'); agg = righe('aggiungi.txt')
 file_no = [l[5:] for l in esc if l.startswith('file:')]
@@ -18,7 +18,7 @@ CODICE = re.compile(r"\\[bsdSwx]|\(\?|^SELECT |^</?\w|;$|\bavares:|^https?://\S+
 
 voci = collections.OrderedDict()
 for l in open(sys.argv[1], encoding='utf-8', newline='\n'):
-    k, dove, ctx, esito = l.rstrip('\n').split('\t')
+    k, dove, ctx, esito = l.rstrip('\r\n').split('\t')
     if esito == 'ok' and not any(dove.startswith(f) for f in file_no): voci.setdefault(k, []).append((dove, ctx))
 
 lessico = collections.Counter()

@@ -34,7 +34,7 @@ public sealed partial class AppServices
     {
         if (_sdrLentToVhf) { _w.Toast("Panadapter: l'SDR è in uso dal modulo VHF"); return false; }
         _panFallback = null; _panWhy = ""; _panGaveUp = false;
-        _panOpenSource = _s.PanSource;
+        _panOpenSource = _s.PanSource; _if12Back = false;
         PanStarted();
         _panStopped = false; _chosenOk = null; _panRetryUntil = default;
         if (PanFromIf12 && If12Radio != null && _rigPort != null && _rig is { Status: not DeviceStatus.Connected })
@@ -71,6 +71,7 @@ public sealed partial class AppServices
     void PanWatch()
     {
         if (_pan == null || _panStopped) return;
+        if (If12Return()) return;
         if (_panRetryUntil != default)
         {
             if (_rig is { Status: DeviceStatus.Connected }) { ClosePanadapter(); OpenPanadapter(); }
@@ -98,13 +99,14 @@ public sealed partial class AppServices
     /// <summary>Col ripiego acceso, ogni 10 s si guarda se la sorgente scelta è tornata: quando passa da assente a presente si avvisa e ci si ferma.</summary>
     void WatchChosen()
     {
+        if (_if12Back) return;   // la IF 12 kHz aspetta solo il ritorno in CW: riparte da sola
         if (_probing || (DateTime.UtcNow - _probeAt).TotalSeconds < 10) return;
         _probing = true; _probeAt = DateTime.UtcNow;
         string src = _s.PanSource, tci = _s.TciAddress, dll = _s.ExtIoDll, d3 = _s.Ic7610D3xxPath;
         bool ui = src switch
         {
             Settings.PanSourceRig => RigScopeLikely,
-            Settings.PanSourceIf12 => If12Radio != null && _rigPort != null && _rig is { Status: DeviceStatus.Connected } && _w.CurrentMode == Mode.CW && !Transmitting,
+            Settings.PanSourceIf12 => If12Radio != null && _rigPort != null && _rig is { Status: DeviceStatus.Connected } && If12ModeOk(_w.CurrentMode) && !Transmitting,
             Settings.PanSourceSdrplay => FakeSdr || _s.SdrplayOn && SdrplayInstalled,
             _ => true,
         };
@@ -160,7 +162,7 @@ public sealed partial class AppServices
         if (_sdr is IfTapIq t) { var r = RigListenHz; t.Follow(r, TapIfHz, IfTapMath.Inverted(TapSide, r)); }
         FollowAudio();
         if (_sdrCh is { } ch && ((IIqSource?)_if12 ?? _sdr as IfTapIq) is { } dev) ch.Offset = RigListenHz - dev.CenterHz;
-        if (_if12 is { } x && _ifPhoneCh is { } p) p.Offset = RigListenHz - x.CenterHz;
+        if (_if12 is { } x) { if (_ifPhoneCh is { } p) p.Follow(RigListenHz - x.CenterHz); _ifRttyCh?.Follow(RigListenHz - x.CenterHz); }
     }
 
     /// <summary>«Tara qui» ha senso: lo spettro viene da una IF della radio.</summary>
@@ -290,10 +292,17 @@ public sealed partial class AppServices
 
     // ------------------------------------------------------------------ Icom: uscita IF 12 kHz
 
-    IqCwChannel? _ifPhoneCh; Denoiser? _ifPhones;
+    IfNoteChannel? _ifPhoneCh, _ifRttyCh; Denoiser? _ifPhones;
+    Mode _if12Mode = Mode.CW;        // modo in cui si lavora: la radio ci torna per trasmettere e alla chiusura
+    bool _if12Back;                  // IF scelta ma il modo non è adatto: si riaccende tornando in CW
+    readonly SemaphoreSlim _if12Gate = new(1, 1);   // accensione e spegnimento non si mescolano
     int _ifTxGen;                    // messaggi trasmessi: si torna in AM solo dopo l'ultimo
 
-    /// <summary>La radio è in AM solo per dare 10 kHz di IF: per il programma il modo resta CW.</summary>
+    /// <summary>Modi in cui la IF 12 kHz si usa: CW, e RTTY se scelto (beta).</summary>
+    bool If12ModeOk(Mode m) => m == Mode.CW || m == Mode.RTTY && _s.PanIf12Rtty;
+    string If12ModesText => _s.PanIf12Rtty ? "la IF 12 kHz vale solo in CW e RTTY" : "la IF 12 kHz vale solo in CW";
+
+    /// <summary>La radio è in AM solo per dare 10 kHz di IF: per il programma il modo resta CW (o RTTY).</summary>
     public bool If12Active => _if12 != null;
 
     IcomRadioProfile? If12Radio => _s.RigType == "hamlib" && IcomRadioProfiles.ByHamlib(_s.HamlibModel) is { } p && IcomIfOutput.Has(p) ? p : null;
@@ -305,35 +314,60 @@ public sealed partial class AppServices
         if (If12Radio is not { } prof) return No("serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB");
         if (_rigPort == null) return No("accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio");
         if (_rig is not { Status: DeviceStatus.Connected }) return No("la radio non è collegata");
-        if (_w.CurrentMode != Mode.CW) return No("funziona solo in CW");
+        if (!If12ModeOk(_w.CurrentMode)) { _if12Back = true; return No(If12ModesText); }
         if (Transmitting) return No("non durante la trasmissione");
         try
         {
             var src = OpenAudioIq(12000, 16000, 48000);
+            _if12Mode = _w.CurrentMode;
             _audTap = _if12 = new IfTapIq(src, 12000, RigListenHz, false);
             FollowAudio();
             StopDenoise();   // dal cavo USB adesso esce la IF, non l'audio: in cuffia va il CW ricavato qui
             StartIfPhones();
             HookAudio(_audTap, 1024);
-            _s.Icom12kToRestore = true; _s.Save();
-            var rig = _rig; var port = _rigPort;
-            _ = Run(async () =>
-            {
-                await If12ToAm(rig).ConfigureAwait(false);
-                if (IcomIfOutput.Select(prof, true) is { } c) await Civ(port, c).ConfigureAwait(false);
-            });
-            if (IcomIfOutput.MenuItem(prof) == null) _w.Toast($"{prof.Key}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)");
-            if (_cwRx != null) { StopCwRx(); UpdateRx(_w.CurrentMode); }   // il decodificatore riparte dalla IF
+            _s.Icom12kToRestore = true; _s.Icom12kMode = _if12Mode.ToString(); _s.Save();
+            If12Apply(_rig, _rigPort, prof);
+            RestartRx();   // i decodificatori ripartono dalla IF
             return true;
         }
         catch (Exception ex) { CloseAudioIq(); return No(ErrorText.Of(ex)); }
     }
 
-    static async Task Civ(YaContest.Radio.Ports.SharedPort port, byte[] frame)
+    /// <summary>
+    /// Uscita USB su IF e radio in AM larga. Se l'uscita è già su IF (passando da RTTY a CW, o messa a mano nel menu) non si
+    /// tocca; dopo un cambio si rilegge, e se la radio non lo conferma lo si dice.
+    /// </summary>
+    void If12Apply(YaContest.Radio.Rig.IRig rig, YaContest.Radio.Ports.SharedPort port, IcomRadioProfile prof) => _ = Run(async () =>
     {
-        await Task.Delay(80).ConfigureAwait(false);   // fuori dalle domande e risposte di Hamlib
-        await port.WriteAsync(frame).ConfigureAwait(false);
-        await Task.Delay(120).ConfigureAwait(false);
+        await _if12Gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (_if12 == null) return;
+            var r = await rig.ExclusiveAsync(() => IcomIfSwitch.Set(port, prof, true)).ConfigureAwait(false);
+            if (r is IfSwitchResult.Refused or IfSwitchResult.NoAnswer) If12NotConfirmed("IF");
+            await If12Am.WidenAsync(rig).ConfigureAwait(false);
+        }
+        finally { _if12Gate.Release(); }
+    });
+
+    void If12NotConfirmed(string want) => Ui(() => _w.Toast($"La radio non conferma l'uscita USB su {want}: controllala in MENU › SET › Connectors"));
+
+    /// <summary>Decodificatori CW e RTTY da capo: la loro sorgente (audio o IF) è cambiata.</summary>
+    void RestartRx()
+    {
+        bool cw = _cwRx != null, ry = _rtty != null;
+        if (cw) StopCwRx(); if (ry) StopRttyRx();
+        if (cw || ry) UpdateRx(_w.CurrentMode);
+    }
+
+    /// <summary>Audio del modo in uso ricavato dalla IF: nota (Hz) alla frequenza della radio, verso, centro e larghezza del canale.</summary>
+    IfNoteChannel NewIfChannel(IfTapIq dev, int outRate)
+    {
+        double off = RigListenHz - dev.CenterHz;
+        if (_if12Mode != Mode.RTTY) return new IfNoteChannel(dev.SampleRate, off, _s.CwPitchHz, false, _s.CwPitchHz, outRate, Math.Clamp(FilterWidth(YaContest.Radio.Rig.RigFilterGroup.Cw, "CW"), 200, 3000));
+        // la radio è in AM: il verso e la nota sono quelli che avrebbe nel suo modo RTTY (FSK, o AFSK in banda laterale)
+        var (note, inv) = AudioAxis.For(YaContest.Radio.Rig.RigModes.ToHamlibName(Mode.RTTY, RigXvtr.ToIf(_w.FreqKHz * 1000) / 1000, ModeOptions()), "RTTY", RigListenHz, _s.CwPitchHz, _s.RttyMark);
+        return new IfNoteChannel(dev.SampleRate, off, note, inv, _s.RttyMark + _s.RttyShift / 2.0, outRate, 700);
     }
 
     void StartIfPhones()
@@ -341,7 +375,7 @@ public sealed partial class AppServices
         try
         {
             if (!Denoiser.Available || _if12 is not { } dev) return;
-            var ch = new IqCwChannel(dev.SampleRate, 0, _s.CwPitchHz, 16000, Math.Clamp(FilterWidth(YaContest.Radio.Rig.RigFilterGroup.Cw, "CW"), 200, 3000));
+            var ch = NewIfChannel(dev, 16000);
             var d = new Denoiser { Active = false };
             d.Start(null, _s.DenoiseOutDevice, 0, Math.Max(_s.DenoiseBufferMs, 60));
             _ifPhones = d; _ifPhoneCh = ch;
@@ -350,10 +384,26 @@ public sealed partial class AppServices
         catch (Exception ex) { Diagnostics.Write("Cuffia dalla IF 12 kHz", ex); _w.Toast("IF 12 kHz: cuffia del PC non disponibile — " + ErrorText.Of(ex)); }
     }
 
-    static async Task If12ToAm(YaContest.Radio.Rig.IRig rig)
+    void StopIfPhones() { _ifPhoneCh = null; var ph = _ifPhones; _ifPhones = null; if (ph != null) Safe(ph.Dispose); }
+
+    /// <summary>RTTY dalla IF 12 kHz: il motore riceve l'audio ricavato qui invece della scheda audio.</summary>
+    bool FeedRttyFromIf(RttyEngine eng)
     {
-        await rig.SetModeAsync(Mode.AM).ConfigureAwait(false);
-        await rig.SetFilterAsync("AM", 10000).ConfigureAwait(false);
+        if (_if12 is not { } dev || _if12Mode != Mode.RTTY) return false;
+        var ch = NewIfChannel(dev, eng.SampleRate); _ifRttyCh = ch;
+        dev.Samples += (i, q, n) => { if (_rtty != eng || _ifRttyCh != ch) return; var y = ch.Process(i, q, n); if (y.Length > 0) eng.Process(y, y.Length); };
+        return true;
+    }
+
+    IfAmFilter? _if12Am;
+    /// <summary>Filtro AM: largo con la IF accesa, poi di nuovo quello dell'operatore.</summary>
+    IfAmFilter If12Am => _if12Am ??= new IfAmFilter(() => _s.Icom12kAmFilterHz, hz => { _s.Icom12kAmFilterHz = hz; _s.Save(); }, () => _if12 != null);
+
+    /// <summary>Filtro AM rimasto largo (radio in un altro modo alla chiusura, o programma chiuso male): si rimette appena la radio è in AM.</summary>
+    void RestoreAmFilter()
+    {
+        if (_s.Icom12kAmFilterHz <= 0 || _if12 != null || If12Radio == null || Transmitting || _rig is not { Status: DeviceStatus.Connected, RawMode: IfAmFilter.Am } rig) return;
+        _ = Run(() => If12Am.RestoreAsync(rig));
     }
 
     /// <summary>Prima di ogni messaggio (e del TUNE) la radio torna in CW; false = non ci è tornata, non si trasmette.</summary>
@@ -363,11 +413,11 @@ public sealed partial class AppServices
         Interlocked.Increment(ref _ifTxGen);
         try
         {
-            await rig.SetModeAsync(Mode.CW).ConfigureAwait(false);
+            await rig.SetModeAsync(_if12Mode).ConfigureAwait(false);
             await Task.Delay(60).ConfigureAwait(false);   // il tempo di cambiare modo
             return true;
         }
-        catch (Exception ex) { Ui(() => _w.Toast("La radio non è tornata in CW, trasmissione fermata: " + ErrorText.Of(ex))); return false; }
+        catch (Exception ex) { Ui(() => _w.Toast($"La radio non è tornata in {_if12Mode}, trasmissione fermata: {ErrorText.Of(ex)}")); return false; }
     }
 
     /// <summary>Finito il messaggio si torna in AM, se nel frattempo non ne è partito un altro.</summary>
@@ -378,52 +428,113 @@ public sealed partial class AppServices
         _ = Run(async () =>
         {
             do await Task.Delay(120).ConfigureAwait(false); while (Transmitting && gen == Volatile.Read(ref _ifTxGen));
-            if (_if12 != null && _rig is { Status: DeviceStatus.Connected } rig && gen == Volatile.Read(ref _ifTxGen)) await If12ToAm(rig).ConfigureAwait(false);
+            if (_if12 != null && _rig is { Status: DeviceStatus.Connected } rig && gen == Volatile.Read(ref _ifTxGen)) await If12Am.WidenAsync(rig).ConfigureAwait(false);
         });
     }
 
-    /// <summary>Radio com'era: CW e audio sul cavo USB.</summary>
+    /// <summary>Radio com'era: filtro AM, modo di lavoro (o quello scelto adesso) e audio sul cavo USB.</summary>
     void CloseIf12()
     {
         if (_if12 == null) return;
-        _if12 = null; _ifPhoneCh = null; Interlocked.Increment(ref _ifTxGen);
-        var ph = _ifPhones; _ifPhones = null; if (ph != null) Safe(ph.Dispose);
-        var rig = _rig; var port = _rigPort; var prof = If12Radio; bool keep = _if12KeepMode; _if12KeepMode = false;
+        _if12 = null; _ifRttyCh = null; Interlocked.Increment(ref _ifTxGen);
+        StopIfPhones();
+        var rig = _rig; var port = _rigPort; var prof = If12Radio; bool keep = _if12KeepMode; var back = _if12Target ?? _if12Mode;
+        _if12KeepMode = false; _if12Target = null;
         if (rig is { Status: DeviceStatus.Connected } && port != null)
         {
             var t = Run(async () =>
             {
-                if (!keep) await rig.SetModeAsync(Mode.CW).ConfigureAwait(false);
-                if (prof != null && IcomIfOutput.Select(prof, false) is { } c) await Civ(port, c).ConfigureAwait(false);
+                await _if12Gate.WaitAsync().ConfigureAwait(false);
+                try
+                {
+                    if (_if12 != null) return;   // riaccesa nel frattempo
+                    await If12Am.RestoreAsync(rig).ConfigureAwait(false);   // prima di lasciare l'AM
+                    if (!keep) await rig.SetModeAsync(back).ConfigureAwait(false);
+                    _s.Icom12kMode = "";
+                    if (prof != null)
+                    {
+                        var r = await rig.ExclusiveAsync(() => IcomIfSwitch.Set(port, prof, false)).ConfigureAwait(false);
+                        if (r is IfSwitchResult.Already or IfSwitchResult.Changed) _s.Icom12kToRestore = false;   // se no si riprova al prossimo collegamento
+                        else if (!_stopping) If12NotConfirmed("AF");
+                    }
+                    _s.Save();
+                }
+                finally { _if12Gate.Release(); }
             });
-            if (_stopping) Safe(() => t.Wait(2500));   // la radio si sta chiudendo: prima si rimette a posto
-            _s.Icom12kToRestore = prof == null || !t.IsCompletedSuccessfully && _stopping; _s.Save();
+            if (_stopping) Safe(() => t.Wait(3500));   // la radio si sta chiudendo: prima si rimette a posto
         }
         if (_stopping) return;
         if (_s.DenoiseOn) StartDenoise();
-        if (_cwRx != null) { StopCwRx(); UpdateRx(_w.CurrentMode); }
+        RestartRx();
     }
 
-    bool _stopping, _if12KeepMode;
+    bool _stopping, _if12KeepMode; Mode? _if12Target;
 
-    /// <summary>Il programma si era chiuso male con la IF accesa: appena la radio è collegata si rimette l'audio sul cavo USB.</summary>
+    /// <summary>
+    /// Radio collegata. Con la IF in uso (radio spenta e riaccesa) si rimette tutto; se invece il programma si era chiuso male
+    /// con la IF accesa tornano il filtro AM, il modo di prima (solo se la radio è ancora in AM) e l'audio sul cavo USB.
+    /// </summary>
     void RestoreIf12AtStart()
     {
-        if (!_s.Icom12kToRestore || _if12 != null || _rigPort == null || If12Radio is not { } p) return;
-        _s.Icom12kToRestore = false; _s.Save();
-        if (IcomIfOutput.Select(p, false) is { } c) { var port = _rigPort; _ = Run(() => Civ(port, c)); }
+        if (_rig is not { } rig || _rigPort is not { } port || If12Radio is not { } prof) return;
+        if (_if12 != null) { If12Apply(rig, port, prof); return; }
+        if (!_s.Icom12kToRestore && _s.Icom12kMode.Length == 0) { RestoreAmFilter(); return; }
+        _ = Run(async () =>
+        {
+            await _if12Gate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                if (_if12 != null) return;
+                Mode? was = Enum.TryParse<Mode>(_s.Icom12kMode, out var m) ? m : null;
+                if (await If12Am.RecoverAsync(rig, was).ConfigureAwait(false) is not { } done) return;   // si riprova al prossimo collegamento
+                if (done) Ui(() => _w.Toast($"La radio era rimasta in AM: rimessa in {m}"));
+                _s.Icom12kMode = "";
+                var r = await rig.ExclusiveAsync(() => IcomIfSwitch.Set(port, prof, false)).ConfigureAwait(false);
+                if (r is IfSwitchResult.Already or IfSwitchResult.Changed) _s.Icom12kToRestore = false; else If12NotConfirmed("AF");
+                _s.Save();
+            }
+            finally { _if12Gate.Release(); }
+        });
     }
 
-    /// <summary>Modo cambiato sulla radio: AM, FM e CW sono nostri (in trasmissione la radio torna in CW), gli altri li ha scelti l'operatore.</summary>
-    void If12RigMode(Mode m) { if (_if12 != null && m is not (Mode.AM or Mode.FM or Mode.CW)) If12ModeLeft(keepMode: true); }
+    /// <summary>
+    /// Modo cambiato sulla radio: AM, FM e il modo di lavoro sono nostri (in trasmissione la radio ci torna), gli altri li ha
+    /// scelti l'operatore. Fra CW e RTTY, se la IF vale per tutti e due, si resta sulla IF.
+    /// </summary>
+    void If12RigMode(Mode m)
+    {
+        if (_if12 == null || Transmitting || Tuning || m is Mode.AM or Mode.FM || m == _if12Mode) return;
+        if (!If12ModeOk(m)) { If12ModeLeft(keepMode: true); return; }
+        If12Switch(m);
+        if (_rig is { } rig && _rigPort is { } port && If12Radio is { } prof) If12Apply(rig, port, prof);   // la radio è uscita dall'AM
+    }
 
-    /// <summary>Il modo cambia (dal programma o dalla radio): la IF 12 kHz vale solo per il CW, si passa al ripiego.</summary>
-    void If12ModeLeft(bool keepMode = false)
+    /// <summary>Da CW a RTTY o viceversa con la IF accesa: la radio resta in AM e l'uscita su IF, cambia solo ciò che si ricava dalla IF.</summary>
+    void If12Switch(Mode m)
+    {
+        _if12Mode = m; _s.Icom12kMode = m.ToString(); _s.Save();
+        StopIfPhones(); StartIfPhones();
+        if (_cwRx != null) StopCwRx(); if (_rtty != null) StopRttyRx();   // riparte quello del modo nuovo
+    }
+
+    /// <summary>Il modo cambia (dal programma o dalla radio) e la IF 12 kHz lì non vale: ripiego, e tornando in CW la IF si riaccende da sola.</summary>
+    void If12ModeLeft(bool keepMode = false, Mode? target = null)
     {
         if (_if12 == null) return;
-        _if12KeepMode = keepMode;
-        _panWhy = "la IF 12 kHz vale solo in CW"; _panGaveUp = true;
+        _if12KeepMode = keepMode; _if12Target = target;
+        _panWhy = If12ModesText; _panGaveUp = true;
         CloseSources(); _pan = null;
         FallBack();
+        _if12Back = true;
+    }
+
+    /// <summary>Panadapter aperto, sorgente IF 12 kHz e di nuovo in un modo adatto: si riaccende. Vero se l'ha fatto.</summary>
+    bool If12Return()
+    {
+        if (!_if12Back || _pan == null || _if12 != null || Transmitting || Tuning) return false;
+        if (_s.PanSource != Settings.PanSourceIf12) { _if12Back = false; return false; }
+        if (!If12ModeOk(_w.CurrentMode) || _rig is not { Status: DeviceStatus.Connected }) return false;
+        ReopenPanadapter();
+        return true;
     }
 }

@@ -952,7 +952,11 @@ Ob odprtju se slap polni od zgoraj: spodaj je najnižja barva palete, dokler zgo
 - **Verso dello spettro sulla IF** (Smer spektra na IF): če se postaja, ki je višje od vaše, vidi nižje, izberite nasprotno smer;
 - **Tara qui** (Umeri tukaj): postaja IF nekoliko premakne glede na način dela in filter. Natančno uglasite močno postajo (v SSB in RTTY nosilec, na ničelni utrip) in pritisnite **Tara qui** v vrstici panadapterja: program izmeri razliko in jo shrani za ta način dela. Popravke lahko vpišete tudi ročno v nastavitvah.
 
-**IF 12 kHz pri Icom (samo CW, beta).** IC-7300, IC-7300MK2, IC-705 in IC-9700 lahko po kablu USB namesto zvoka pošiljajo IF na 12 kHz. Z virom «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz postaje Icom po kablu USB) se vidi in dekodira približno 10 kHz okoli frekvence postaje. Ta izhod je za filtrom, ki je v CW ozek: zato postaja sprejema v **AM** in se za vsako sporočilo vrne v **CW**, nato spet v AM. Sporočilo se zato začne z majhno zakasnitvijo. CW se posluša iz slušalk PC, ne iz postaje. Ko zapustite CW ali zaprete panadapter, se postaja vrne v prejšnje stanje. Pri IC-9700 se izhod preklopi ročno: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF 12 kHz pri Icom (beta).** IC-7300, IC-7300MK2, IC-705 in IC-9700 lahko po kablu USB namesto zvoka pošiljajo IF na 12 kHz. Z virom «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz postaje Icom po kablu USB) se vidi in dekodira približno 10 kHz okoli frekvence postaje. Ta izhod je za filtrom, ki je v CW ozek: zato postaja sprejema v **AM** in se za vsako sporočilo vrne v **CW**, nato spet v AM. Sporočilo se zato začne z majhno zakasnitvijo. CW se posluša iz slušalk PC, ne iz postaje. Ko zapustite CW ali zaprete panadapter, se postaja vrne v prejšnje stanje.
+
+**IF se vklopi in izklopi z načinom dela.** Ko preklopiš na CW, program iz radia prebere, ali je izhod USB že na IF, in ga spremeni le, če je treba. Ko zapustiš CW, ga vrne na zvok (AF) in preveri, da je radio to naredil. Ob vrnitvi v CW se IF vklopi sama. Če se je program nepravilno zaprl in je radio ostal v AM, ga ob naslednjem zagonu vrne v CW in to sporoči. Z možnostjo **Icom IF 12 kHz: anche in RTTY (beta)** vse to velja tudi za RTTY.
+
+**Kdo te kliče v splitu.** Na HF, v RUN in z vklopljenim splitom stolpec **Elenco** v panadapterju pokaže, kdo te kliče: klicni znak, frekvenco in moč. Najprej množitelji in nove postaje; že narejene so sive, na koncu. S klikom poslušaš tam in klicni znak gre v polje; oddaja ostane, kjer je. Skimmer mora biti vklopljen.
 
 **Zvok postaje.** Pokaže le približno 3 kHz filtra. To je zasilna rešitev, ko manjka vse drugo; tam dela zvočni skimmer (poglavje 7).
 
@@ -1704,6 +1708,8 @@ Pod uporabniki je plošča **Sked**. Modul bere sporočila med vami in drugo pos
 ### Aircraft scatter
 
 Ko izberete postajo, modul poišče letala, ki v naslednjih 15 minutah preletijo nad radijskim obzorjem obeh, blizu poti (koridor 25 km). Za vsako prikaže začetek, trajanje, let, letalsko višino (flight level), oddaljenost od poti in elevacijo, gledano od vas in od DX. V vijolični okna, ki so odprta zdaj, v rdeči tista, ki se odprejo v 3 minutah. **Testo AS in chat** (Besedilo AS v klepet) pripravi sporočilo z naslednjim oknom, ki ga preberete in pošljete.
+
+**Zona forte** pove, koliko sekund letalo leti zelo blizu črte med postajama, kjer je odboj precej močnejši: na sredini poti 650 km je to približno 5 km na vsako stran na 144 MHz in 1,7 km na 432 MHz. **Riflessi laterali (beta)**, ki se vklopi v nastavitvah, pomaga, ko gora zapre neposredno črto: našteje letala zunaj črte, ki jih vidita obe postaji. Oba morata usmeriti anteno v letalo, ne v drugo postajo; klik na vrstico obrne tvojo anteno. Izguba ima dve oceni, optimistično in previdno, ker meritev še ni. Gore se upoštevajo le s terenom Copernicus; ko je AirScout dejaven, se seznam ne prikaže.
 
 Viri letal, preizkušeni v tem vrstnem redu:
 

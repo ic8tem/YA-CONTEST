@@ -952,7 +952,11 @@ All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso de
 - **Verso dello spettro sulla IF**: se una stazione più in alto della radio si vede sotto, scegli il verso opposto;
 - **Tara qui**: la radio sposta un po' la IF con il modo e con il filtro. Sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi **Tara qui** nella barra del panadapter: il programma misura la differenza e la salva per quel modo. Le correzioni si possono anche scrivere a mano nelle impostazioni.
 
-**IF 12 kHz delle Icom (solo CW, beta).** IC-7300, IC-7300MK2, IC-705 e IC-9700 possono mandare sul cavo USB una IF a 12 kHz al posto dell'audio. Con la sorgente «IF 12 kHz di una Icom sul cavo USB» si vedono e si decodificano circa 10 kHz intorno alla radio. Questa uscita viene dopo il filtro, che in CW è stretto: perciò la radio riceve in **AM** e torna in **CW** a ogni messaggio, poi di nuovo in AM. Il messaggio parte quindi con un piccolo ritardo. Il CW si ascolta dalle cuffie del PC, non dalla radio. Uscendo dal CW o chiudendo il panadapter la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF 12 kHz delle Icom (beta).** IC-7300, IC-7300MK2, IC-705 e IC-9700 possono mandare sul cavo USB una IF a 12 kHz al posto dell'audio. Con la sorgente «IF 12 kHz di una Icom sul cavo USB» si vedono e si decodificano circa 10 kHz intorno alla radio. Questa uscita viene dopo il filtro, che in CW è stretto: perciò la radio riceve in **AM** e torna in **CW** a ogni messaggio, poi di nuovo in AM. Il messaggio parte quindi con un piccolo ritardo. Il CW si ascolta dalle cuffie del PC, non dalla radio. Uscendo dal CW o chiudendo il panadapter la radio torna com'era.
+
+**La IF si accende e si spegne col modo.** Quando passi in CW il programma legge dalla radio se l'uscita USB è già su IF e la cambia solo se serve. Quando esci dal CW la rimette su audio (AF) e controlla che la radio l'abbia fatto. Tornando in CW la IF si riaccende da sola. Se il programma si era chiuso male e la radio è rimasta in AM, al riavvio la rimette in CW e lo dice. Con **Icom IF 12 kHz: anche in RTTY (beta)** tutto questo vale anche per la RTTY.
+
+**Chi ti chiama in split.** In HF, in RUN e con lo split acceso, la colonna **Elenco** del panadapter mostra chi ti chiama: nominativo, frequenza e forza. Prima vengono i moltiplicatori e i nuovi; i già lavorati sono in grigio, in fondo. Con un clic l'ascolto va lì e il nominativo entra nel campo; la trasmissione resta dov'è. Lo skimmer dev'essere acceso.
 
 **Audio della radio.** Mostra solo i circa 3 kHz del filtro. È il ripiego quando manca tutto il resto; lì lavora lo skimmer audio (capitolo 7).
 
@@ -1704,6 +1708,8 @@ Sotto gli utenti c'è il riquadro **Sked**. Il modulo legge i messaggi fra te e 
 ### Aircraft scatter
 
 Scelta una stazione, il modulo cerca gli aerei che nei prossimi 15 minuti passano sopra l'orizzonte radio di entrambi, vicino al percorso (corridoio di 25 km). Per ognuno mostra l'inizio, la durata, il volo, il livello di volo, la distanza dal percorso e l'elevazione vista da te e dal DX. In viola le finestre aperte adesso, in rosso quelle che si aprono entro 3 minuti. **Testo AS in chat** prepara un messaggio con la prossima finestra, da rileggere e inviare.
+
+**Zona forte** dice per quanti secondi l'aereo passa vicinissimo alla linea fra le due stazioni, dove il riflesso è molto più forte: a metà di un percorso di 650 km sono circa 5 km per lato a 144 MHz e 1,7 km a 432 MHz. **Riflessi laterali (beta)**, da accendere nelle impostazioni, serve quando un monte chiude la linea diretta: elenca gli aerei fuori linea visti da tutte e due le stazioni. Dovete puntare tutti e due l'aereo, non l'altra stazione; un clic sulla riga gira la tua antenna. La perdita ha due stime, una ottimista e una prudente, perché mancano ancora misure. Per vedere i monti serve il terreno Copernicus; con AirScout attivo l'elenco non compare.
 
 Le fonti degli aerei, provate in quest'ordine:
 

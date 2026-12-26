@@ -42,7 +42,7 @@ public sealed class PanadapterWindow : Window
         Title = "YA-CONTEST — panadapter " + svc.PanSourceName; Width = 1200; Height = 460;
         this.Res(BackgroundProperty, "YaPanel");
         _sideChk.IsChecked = s.PanSideList;
-        ToolTip.SetTip(_sideChk, "Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda");
+        ToolTip.SetTip(_sideChk, "Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama");
         _sideChk.IsCheckedChanged += (_, _) => { s.PanSideList = _sideChk.IsChecked == true; s.Save(); UpdateSide(); };
 
         // colonna laterale (contest VHF)
@@ -53,8 +53,8 @@ public sealed class PanadapterWindow : Window
         _side.Res(Border.BackgroundProperty, "YaBg");
         _list.SelectionChanged += (_, _) =>
         {
-            if (_listFilling || _list.SelectedItem is not Control { Tag: SpotItem si }) return;
-            svc.GoToSpot(si);
+            if (_listFilling || _list.SelectedItem is not Control { Tag: { } tag }) return;
+            if (tag is SpotItem si) svc.GoToSpot(si); else if (tag is YaContest.Core.Contest.PileupCaller pc) svc.ListenToCaller(pc);
             _listFilling = true; _list.SelectedItem = null; _listFilling = false;
         };
 
@@ -86,13 +86,42 @@ public sealed class PanadapterWindow : Window
 
     bool VhfContest => ContestPicker.VhfBands.Contains(_w.CurrentBand);
 
+    /// <summary>Colonna a destra in split: nominativo, frequenza e forza di chi chiama; clic = si ascolta lì.</summary>
+    void UpdateCallers()
+    {
+        var items = _svc.PileupList();
+        var sig = "pile|" + string.Join(";", items.Select(i => $"{i.Caller.Call}@{i.Caller.FreqKHz}@{i.Caller.SnrDb:0}@{i.Caller.Uncertain}@{i.Status}"));
+        _sideTitle.Text = $"Chi ti chiama ({items.Count}) · clic = ascolta lì";
+        if (sig == _listSig) return;
+        _listSig = sig;
+        var ctrls = new List<Control>();
+        foreach (var (c, status) in items)
+        {
+            bool worked = status is "doppio" or YaContest.Core.Contest.BandGaps.NotWorkable;
+            var row = new TextBlock { FontFamily = Ui.Mono, FontSize = 13, FontWeight = worked ? FontWeight.Normal : FontWeight.Bold, Tag = c,
+                Text = $"{c.Call + (c.Uncertain ? " ?" : ""),-12} {c.FreqKHz.ToString("0.00", CultureInfo.InvariantCulture)} {c.SnrDb,3:0} dB" };
+            if (worked) { row.Res(TextBlock.ForegroundProperty, "YaMuted"); row.TextDecorations = TextDecorations.Strikethrough; }
+            else row.Foreground = PanadapterView.SpotBrush(this, false, status);
+            ToolTip.SetTip(row, "Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è");
+            ctrls.Add(row);
+        }
+        if (ctrls.Count == 0)
+        {
+            var empty = new TextBlock { Text = "Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.", TextWrapping = TextWrapping.Wrap, FontSize = 11, Margin = new Thickness(6) };
+            empty.Res(TextBlock.ForegroundProperty, "YaMuted");
+            ctrls.Add(empty);
+        }
+        _listFilling = true; _list.ItemsSource = ctrls; _listFilling = false;
+    }
+
     /// <summary>Colonna a destra: solo nei contest VHF (bande da 50 MHz in su) e se scelta.</summary>
     void UpdateSide()
     {
-        bool vhf = VhfContest;
-        _sideChk.IsVisible = vhf;
-        _side.IsVisible = vhf && _w.Settings.PanSideList;
+        bool vhf = VhfContest, pile = !vhf && _svc.PileupActive;
+        _sideChk.IsVisible = vhf || pile;
+        _side.IsVisible = (vhf || pile) && _w.Settings.PanSideList;
         if (!_side.IsVisible) return;
+        if (pile) { UpdateCallers(); return; }
         var items = _svc.PanadapterList(_w.CurrentBand);
         var sig = _w.CurrentBand + "|" + string.Join(";", items.Select(i => $"{i.Spot.Call}@{i.Spot.FreqKHz}@{i.Spot.Time.Ticks}@{i.Status}"));
         int nk = items.Count(i => i.Kst);

@@ -952,7 +952,11 @@ Atidarius krioklys pildomas nuo viršaus: apačioje yra žemiausia paletės spal
 - **Verso dello spettro sulla IF** (spektro kryptis IF): jei aukštesniu už transiverį dažniu esanti stotis matoma žemiau, pasirinkite priešingą kryptį;
 - **Tara qui** (kalibruoti čia): transiverio IF šiek tiek pasislenka keičiant moduliaciją ir filtrą. Tiksliai, iki nulinių mušimų, suderinkite stiprią stotį (SSB ir RTTY atveju – nešlį) ir paspauskite **Tara qui** panadapterio juostoje: programa išmatuoja skirtumą ir įrašo jį tai moduliacijai. Pataisas galima įrašyti ir ranka nustatymuose.
 
-**Icom 12 kHz IF (tik CW, beta).** IC-7300, IC-7300MK2, IC-705 ir IC-9700 vietoj garso gali siųsti USB kabeliu 12 kHz IF. Su šaltiniu «IF 12 kHz di una Icom sul cavo USB» (Icom 12 kHz IF USB kabeliu) matoma ir dekoduojama maždaug 10 kHz aplink transiverio dažnį. Šis išėjimas yra po filtro, kuris CW režime siauras: todėl transiveris priima **AM** režimu ir kiekvienam pranešimui grįžta į **CW**, o paskui vėl į AM. Dėl to pranešimas prasideda su nedideliu vėlavimu. CW klausomasi per kompiuterio ausines, ne per transiverį. Išėjus iš CW arba uždarius panadapterį transiveris grąžinamas į ankstesnę būseną. IC-9700 transiveryje išėjimas perjungiamas ranka: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icom 12 kHz IF (beta).** IC-7300, IC-7300MK2, IC-705 ir IC-9700 vietoj garso gali siųsti USB kabeliu 12 kHz IF. Su šaltiniu «IF 12 kHz di una Icom sul cavo USB» (Icom 12 kHz IF USB kabeliu) matoma ir dekoduojama maždaug 10 kHz aplink transiverio dažnį. Šis išėjimas yra po filtro, kuris CW režime siauras: todėl transiveris priima **AM** režimu ir kiekvienam pranešimui grįžta į **CW**, o paskui vėl į AM. Dėl to pranešimas prasideda su nedideliu vėlavimu. CW klausomasi per kompiuterio ausines, ne per transiverį. Išėjus iš CW arba uždarius panadapterį transiveris grąžinamas į ankstesnę būseną.
+
+**IF įsijungia ir išsijungia kartu su režimu.** Kai pereini į CW, programa perskaito iš radijo, ar USB išėjimas jau yra IF, ir keičia jį tik jei reikia. Kai išeini iš CW, grąžina jį į garsą (AF) ir patikrina, ar radijas tai padarė. Grįžus į CW, IF įsijungia pati. Jei programa užsidarė blogai ir radijas liko AM, kitą kartą paleidus ji grąžina jį į CW ir praneša. Su **Icom IF 12 kHz: anche in RTTY (beta)** visa tai galioja ir RTTY.
+
+**Kas tave kviečia split režimu.** HF, RUN ir įjungus split, panadapterio stulpelis **Elenco** rodo, kas tave kviečia: šaukinį, dažnį ir stiprumą. Pirma daugikliai ir nauji; jau padaryti yra pilki, pabaigoje. Spustelėjus klausai ten, o šaukinys patenka į lauką; siuntimas lieka vietoje. Skimmeris turi būti įjungtas.
 
 **Transiverio garsas.** Rodo tik apie 3 kHz filtro ruožą. Tai atsarginis variantas, kai nėra nieko kito; čia veikia garso skimeris (7 skyrius).
 
@@ -1704,6 +1708,8 @@ Po naudotojų sąrašu yra skydelis **Sked**. Modulis skaito pranešimus tarp j�
 ### Aircraft scatter
 
 Pasirinkus stotį, modulis ieško lėktuvų, kurie per artimiausias 15 minučių praskris virš abiejų radijo horizonto netoli trasos (25 km koridorius). Kiekvienam rodoma pradžia, trukmė, skrydis, skrydžio lygis, atstumas nuo trasos ir pakilimo kampas, matomas iš jūsų ir iš DX. Violetiniai dabar atviri langai, raudoni tie, kurie atsidaro per 3 minutes. **Testo AS in chat** (AS tekstas į pokalbius) paruošia pranešimą su kitu langu, kurį perskaitote ir išsiunčiate.
+
+**Zona forte** pasako, kiek sekundžių lėktuvas skrenda labai arti linijos tarp dviejų stočių, kur atspindys daug stipresnis: 650 km kelio viduryje tai apie 5 km į kiekvieną pusę 144 MHz ir 1,7 km 432 MHz. **Riflessi laterali (beta)**, įjungiama nustatymuose, padeda, kai kalnas uždaro tiesioginę liniją: išvardija lėktuvus už linijos, kuriuos mato abi stotys. Abu turite nukreipti antenas į lėktuvą, ne į kitą stotį; spustelėjus eilutę pasukama tavo antena. Nuostolis turi du įverčius, optimistinį ir atsargų, nes matavimų dar trūksta. Kalnai įskaičiuojami tik su Copernicus reljefu; kai AirScout aktyvus, sąrašas nerodomas.
 
 Lėktuvų šaltiniai, bandomi šia tvarka:
 

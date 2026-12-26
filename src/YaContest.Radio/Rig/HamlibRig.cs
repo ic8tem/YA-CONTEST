@@ -134,6 +134,11 @@ public sealed class HamlibRig : RigBase
     protected override void DoSetFreq(double khz) => H.SetFreqHz(Math.Round(khz * 1000.0));
     protected override void DoSetMode(string m) => H.SetMode(RigModes.HamlibBits(m));
     protected override void DoSetFilter(string m, int hz) => H.SetMode(RigModes.HamlibBits(m), hz);
+    protected override (string Raw, int Hz)? DoGetFilter()
+    {
+        try { var (m, w) = H.GetMode(); return (RigModes.HamlibName(m), w is > 0 and < 100_000 ? (int)w : 0); }
+        catch (HamlibException ex) when (ex.IsNotSupported) { return null; }
+    }
     protected override void DoSetPtt(bool on) => H.SetPtt(on);
     protected override void DoSetSplit(bool on, double? txKHz)
     {

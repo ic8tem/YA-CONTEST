@@ -7,6 +7,7 @@
     <ProjectReference Include="../../src/YaContest.Core/YaContest.Core.csproj" />
     <ProjectReference Include="../../src/YaContest.Radio/YaContest.Radio.csproj" />
     <ProjectReference Include="../../src/YaContest.Rtty/YaContest.Rtty.csproj" />
+    <ProjectReference Include="../../src/YaContest.Sdr/YaContest.Sdr.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- diario della sessione (JSONL) per la simulazione: si compila il solo file, senza referenziare l'app Avalonia -->

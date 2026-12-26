@@ -952,7 +952,11 @@ On opening, the waterfall fills from the top: below it there is the lowest colou
 - **Verso dello spettro sulla IF** (Spectrum direction on the IF): if a station higher than the radio shows up below, choose the opposite direction;
 - **Tara qui** (Calibrate here): the radio shifts the IF a little with the mode and the filter. Tune a strong station accurately (in SSB and RTTY a carrier, at zero beat) and press **Tara qui** in the panadapter bar: the program measures the difference and saves it for that mode. The corrections can also be entered by hand in the settings.
 
-**Icom 12 kHz IF (CW only, beta).** The IC-7300, IC-7300MK2, IC-705 and IC-9700 can send a 12 kHz IF over the USB cable instead of the audio. With the source «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF of an Icom on the USB cable) about 10 kHz around the radio can be seen and decoded. This output comes after the filter, which is narrow in CW: so the radio receives in **AM** and goes back to **CW** for each message, then to AM again. The message therefore starts with a slight delay. CW is heard in the PC headphones, not from the radio. On leaving CW or closing the panadapter the radio goes back to how it was. On the IC-9700 the output is changed by hand: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icom 12 kHz IF (beta).** The IC-7300, IC-7300MK2, IC-705 and IC-9700 can send a 12 kHz IF over the USB cable instead of the audio. With the source «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF of an Icom on the USB cable) about 10 kHz around the radio can be seen and decoded. This output comes after the filter, which is narrow in CW: so the radio receives in **AM** and goes back to **CW** for each message, then to AM again. The message therefore starts with a slight delay. CW is heard in the PC headphones, not from the radio. On leaving CW or closing the panadapter the radio goes back to how it was.
+
+**The IF turns on and off with the mode.** When you go to CW the program reads from the radio whether the USB output is already on IF and changes it only if needed. When you leave CW it sets it back to audio (AF) and checks that the radio did it. When you return to CW the IF turns on again by itself. If the program had closed badly and the radio was left in AM, at the next start it puts it back in CW and tells you. With **Icom IF 12 kHz: anche in RTTY (beta)** all this also applies to RTTY.
+
+**Who is calling you in split.** On HF, in RUN and with split on, the **Elenco** column of the panadapter shows who is calling you: callsign, frequency and strength. Multipliers and new stations come first; those already worked are grey, at the bottom. With a click you listen there and the callsign goes into the field; transmit stays where it is. The skimmer must be on.
 
 **Radio audio.** Shows only the roughly 3 kHz of the filter. It is the fallback when everything else is missing; the audio skimmer works there (chapter 7).
 
@@ -1704,6 +1708,8 @@ Under the users there is the **Sked** pane. The module reads the messages betwee
 ### Aircraft scatter
 
 Once a station is selected, the module looks for the aircraft that in the next 15 minutes pass above the radio horizon of both of you, near the path (25 km corridor). For each one it shows the start, the duration, the flight, the flight level, the distance from the path and the elevation seen from you and from the DX. In purple the windows open now, in red those opening within 3 minutes. **Testo AS in chat** (AS text in chat) prepares a message with the next window, to be read over and sent.
+
+**Zona forte** tells for how many seconds the aircraft passes very close to the line between the two stations, where the reflection is much stronger: halfway along a 650 km path it is about 5 km each side at 144 MHz and 1.7 km at 432 MHz. **Riflessi laterali (beta)**, to be turned on in the settings, helps when a mountain blocks the direct line: it lists the aircraft off the line seen by both stations. Both of you must point at the aircraft, not at the other station; a click on the row turns your antenna. The loss has two estimates, an optimistic and a cautious one, because measurements are still missing. Mountains are considered only with the Copernicus terrain; with AirScout active the list does not appear.
 
 The aircraft sources, tried in this order:
 

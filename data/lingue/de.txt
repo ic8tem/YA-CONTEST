@@ -72,15 +72,16 @@ la radio non è collegata	das Funkgerät ist nicht verbunden
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF-Abgleich: kein starkes Signal in der Nähe der Frequenz des Funkgeräts
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF in {0} abgeglichen: Korrektur {1} Hz (Ablage war {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter aus dem Audio des Funkgeräts: {0}
+la IF 12 kHz vale solo in CW e RTTY	die 12-kHz-IF gilt nur in CW und RTTY
+la IF 12 kHz vale solo in CW	die IF 12 kHz gilt nur in CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter aus der IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	nötig ist ein Icom IC-7300, IC-7300MK2, IC-705 oder IC-9700 am USB-Kabel
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	„Gemeinsamer Port (interne Brücke)“ in Einstellungen › Funkgerät einschalten
-funziona solo in CW	funktioniert nur in CW
 non durante la trasmissione	nicht während des Sendens
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: von Hand MENU › SET › Connectors › USB AF/IF Output › Output Select = IF einstellen (und danach wieder AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Das Funkgerät bestätigt den USB-Ausgang auf {0} nicht: in MENU › SET › Connectors prüfen
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC-Kopfhörer nicht verfügbar — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Das Funkgerät ist nicht zu CW zurückgekehrt, Senden abgebrochen: {0}
-la IF 12 kHz vale solo in CW	die IF 12 kHz gilt nur in CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	Das Funkgerät ist nicht zu {0} zurückgekehrt, Senden abgebrochen: {1}
+La radio era rimasta in AM: rimessa in {0}	Das Funkgerät war in AM geblieben: zurück auf {0} gestellt
 IOTA ({0} gruppi)	IOTA ({0} Gruppen)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-Liste fehlt (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-Liste fehlt: groups.json und dxcc_matches_one_iota.json von iota-world.org (Downloads) herunterladen und in {0} ablegen — Einstellungen › Datenbanken
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Dreht sich von sel
 TCI (SunSDR e compatibili)	TCI (SunSDR und kompatible)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL für Winrad/HDSDR, nur Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spektrum des Funkgeräts (Scope von Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz eines Icom über das USB-Kabel (nur CW, Beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz eines Icom über das USB-Kabel (Beta)
 Audio della radio (circa 3 kHz)	Audio des Funkgeräts (etwa 3 kHz)
 diritto	normal
 rovesciato	invertiert
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	IF-Korrektur in SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	IF-Korrektur in RTTY und digital (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: Korrektur (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Quelle „IF 12 kHz“: IC-7300, IC-7300MK2, IC-705 und IC-9700 am USB-Kabel. Das Funkgerät empfängt in AM (10 kHz Bandbreite) und kehrt für jede Nachricht zu CW zurück; CW ist über die PC-Kopfhörer zu hören. Beim Schließen wird das Funkgerät wieder wie vorher eingestellt. Beim IC-9700 wird der Ausgang von Hand im Menü umgestellt.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Quelle „IF 12 kHz“: IC-7300, IC-7300MK2, IC-705 und IC-9700 am USB-Kabel. Das Funkgerät empfängt in AM (10 kHz Bandbreite) und kehrt für jede Nachricht zu CW zurück; CW ist über die PC-Kopfhörer zu hören. Beim Schließen wird das Funkgerät wieder wie vorher eingestellt.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: Spektrum invertiert
 scambia sopra e sotto	vertauscht oben und unten
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: auch in RTTY (Beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	das Funkgerät empfängt in AM und geht für jede Nachricht zurück auf RTTY
 Panadapter nel modulo VHF	Panadapter im VHF-Modul
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	das SDR dem Modul YA-CONTEST-VHF überlassen, wenn es seinen Panadapter öffnet
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Nur ein Programm zur Zeit kann SDRplay oder IC-7610 öffnen. Angekreuzt: öffnet das VHF-Modul den Panadapter, wird er hier geschlossen (auch der CW-Empfang vom SDR); erneutes Öffnen hier holt ihn vom Modul zurück. Aus: das Modul bekommt ein Nein.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ungültige Pause: „tt/m
 Elenco	Liste
 Tara qui	Hier abgleichen
 Riapri	Neu öffnen
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	UKW-Contests: Spalte mit den ON4KST-Nachrichten, die eine Frequenz nennen, und den Spots des Bandes
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-Conteste: ON4KST-Nachrichten mit Frequenz und Spots des Bandes. KW in RUN und Split: wer dich ruft
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF des Funkgeräts: eine starke Station genau einstellen (in SSB und RTTY einen Träger, auf Schwebungsnull) und drücken. Das Programm misst, um wie viel sie versetzt erscheint, und speichert die Korrektur für diese Betriebsart
 Riapri con {0}	Neu öffnen mit {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — Panadapter angehalten
+Chi ti chiama ({0}) · clic = ascolta lì	Es rufen dich ({0}) · Klick = dort hören
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Klick: du hörst dort und das Rufzeichen kommt ins Feld; gesendet wird weiter an derselben Stelle
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Noch niemand. Der Skimmer zeigt hier, wer dich im empfangenen Bereich ruft.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) und Cluster ({1}) · {2} · Klick = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klick: QSY auf {0} kHz und {1} ins Feld
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Keine ON4KST-Nachricht mit Frequenz und keine Spots auf diesem Band (der Chat kommt vom Modul YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (ohne Schlüssel, 
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	AirScout fragen (UDP; den Server in den AirScout-Optionen aktivieren)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Copernicus-Gelände entlang des Wegs herunterladen (etwa 3–6 MB je Quadratgrad)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Hohe Auflösung GLO-30 (etwa 10-mal größer)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Seitliche Reflexionen (Beta): auch Flugzeuge abseits der Linie, die beide sehen
 File .feed di AirScout	.feed-Datei von AirScout
 Il file non contiene le impostazioni di un server VRS.	Die Datei enthält keine Einstellungen eines VRS-Servers.
 Importato il server {0} (utente e password restano solo in questo computer).	Server {0} importiert (Benutzer und Passwort bleiben nur auf diesem Computer).
@@ -3098,13 +3105,19 @@ da collegare su {0}	zu arbeiten auf {0}
 aerei: {0} da {1}	Flugzeuge: {0} von {1}
 aerei: nessuna fonte disponibile{0}	Flugzeuge: keine Quelle verfügbar{0}
 aerei: {0}	Flugzeuge: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Seitliche Reflexionen (Beta) — beide richten auf das Flugzeug, nicht auf die andere Station. Klick = deine Antenne drehen
+Nessun aereo laterale nei prossimi 15 minuti.	Kein seitliches Flugzeug in den nächsten 15 Minuten.
+durata	Dauer
+volo	Flug
+az. mio/DX	Az. ich/DX
+piega	Winkel
+perdita	Verlust
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Eine Station in der Benutzerliste wählen (oder das Rufzeichen in YA-CONTEST eingeben).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — Flugzeuge am nächsten zum Weg (Potenzial 100 = jetzt, 50 = kann hinkommen)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  Pot. {3}  in {4} min
-durata	Dauer
-volo	Flug
 dal percorso	vom Weg
 elev. mia/DX	El. ich/DX
+zona forte	starke Zone
 Nessun dato sugli aerei (vedi la barra in alto).	Keine Flugzeugdaten (siehe Leiste oben).
 Nessuna finestra nei prossimi 15 minuti.	Kein Fenster in den nächsten 15 Minuten.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · Band {3}

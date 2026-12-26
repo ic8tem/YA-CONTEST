@@ -91,6 +91,28 @@ public sealed partial class AppServices
         return true;
     }
 
+    readonly YaContest.Core.Contest.PileupCallers _callers = new();
+
+    /// <summary>In RUN e in split (HF): si trasmette su una frequenza e chi chiama sta sulle altre.</summary>
+    public bool PileupActive => _w.IsRunMode && SplitTxKHz != null && !ContestPicker.VhfBands.Contains(_w.CurrentBand);
+
+    /// <summary>Chi sta chiamando in split: prima i moltiplicatori e i nuovi, dai più forti; in fondo i già lavorati.</summary>
+    public List<(YaContest.Core.Contest.PileupCaller Caller, string Status)> PileupList()
+    {
+        if (SplitTxKHz is not { } tx) return new();
+        var st = new Dictionary<string, string>();
+        string Status(YaContest.Core.Contest.PileupCaller c) => st.TryGetValue(c.Call, out var s) ? s : st[c.Call] = SpotStatus(new SpotItem(c.FreqKHz, c.Call, "SKM", "", c.HeardUtc, c.Mode, SpotItem.Skimmer));
+        return _callers.List(tx, DateTime.UtcNow, c => Status(c) switch { "molt.2" => 0, "molt." => 1, "doppio" or YaContest.Core.Contest.BandGaps.NotWorkable => 9, _ => 2 }).Select(c => (c, Status(c))).ToList();
+    }
+
+    /// <summary>Clic su chi chiama: l'ascolto va lì e il nominativo nel campo; si resta in RUN e la trasmissione non si sposta.</summary>
+    public void ListenToCaller(YaContest.Core.Contest.PileupCaller c)
+    {
+        if (QsyBlockedByTx()) return;
+        SetFrequency(Math.Round(c.FreqKHz + (c.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
+        _w.PutText(c.Call);
+    }
+
     void StopSkimmer() { _skimmers.Dispose(); _scopeSkim?.Dispose(); _scopeSkim = null; }
 
     /// <summary>Un nominativo dallo skimmer (thread dell'interfaccia): spot nella band map alla frequenza vera della portante.</summary>
@@ -128,6 +150,7 @@ public sealed partial class AppServices
             // MASTER.SCP è quasi tutto HF: in VHF contano anche gli archivi dei locatori, il log e la chat
             if (!VerifySkimCall(call, mode, rf, repeated, calling && !weak, ref note)) return;
         }
+        if (!beacon) _callers.Heard(new(call, rf, snrDb, note.Contains('?'), mode, DateTime.UtcNow), calling);
         var spotter = "SKM" + (locator.Length > 0 ? " " + locator : "");
         var comment = (rtty ? "RTTY" : $"{wpm:0} WPM") + $" {snrDb:0} dB" + (beacon ? " beacon" : calling ? " CQ" : " " + SpotItem.InQso) + note;
         var now = DateTime.UtcNow;

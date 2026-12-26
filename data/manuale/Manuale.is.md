@@ -952,7 +952,11 @@ Við opnun fyllist fossinn ofan frá: fyrir neðan er lægsti litur litaspjaldsi
 - **Verso dello spettro sulla IF** (Stefna rófsins á IF): ef stöð sem er ofar en stöðin þín sést fyrir neðan skaltu velja gagnstæða stefnu;
 - **Tara qui** (Kvarða hér): stöðin hliðrar IF aðeins eftir mótunarhætti og síu. Stilltu nákvæmlega á sterka stöð (í SSB og RTTY á burðarbylgju, á núllslætti) og ýttu á **Tara qui** á stiku panadaptersins: forritið mælir muninn og vistar hann fyrir þann mótunarhátt. Einnig má skrá leiðréttingarnar handvirkt í stillingunum.
 
-**12 kHz IF í Icom (aðeins CW, beta).** IC-7300, IC-7300MK2, IC-705 og IC-9700 geta sent 12 kHz IF um USB-snúruna í stað hljóðsins. Með uppsprettunni «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF úr Icom um USB-snúru) sjást og afkóðast um 10 kHz í kringum tíðni stöðvarinnar. Þessi útgangur kemur á eftir síunni, sem er þröng í CW: þess vegna tekur stöðin á móti í **AM** og fer aftur í **CW** við hver skilaboð, síðan aftur í AM. Skilaboðin fara því af stað með smá töf. Hlustað er á CW í heyrnartólum tölvunnar, ekki úr stöðinni. Þegar farið er úr CW eða panadapternum lokað fer stöðin aftur í fyrra horf. Á IC-9700 er útganginum breytt handvirkt: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**12 kHz IF í Icom (beta).** IC-7300, IC-7300MK2, IC-705 og IC-9700 geta sent 12 kHz IF um USB-snúruna í stað hljóðsins. Með uppsprettunni «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF úr Icom um USB-snúru) sjást og afkóðast um 10 kHz í kringum tíðni stöðvarinnar. Þessi útgangur kemur á eftir síunni, sem er þröng í CW: þess vegna tekur stöðin á móti í **AM** og fer aftur í **CW** við hver skilaboð, síðan aftur í AM. Skilaboðin fara því af stað með smá töf. Hlustað er á CW í heyrnartólum tölvunnar, ekki úr stöðinni. Þegar farið er úr CW eða panadapternum lokað fer stöðin aftur í fyrra horf.
+
+**IF kviknar og slokknar með mótuninni.** Þegar þú ferð í CW les forritið í stöðinni hvort USB-útgangurinn er þegar á IF og breytir honum aðeins ef þarf. Þegar þú ferð úr CW setur það hann aftur á hljóð (AF) og athugar að stöðin hafi gert það. Þegar þú kemur aftur í CW kviknar IF af sjálfu sér. Ef forritið lokaðist illa og stöðin varð eftir í AM setur það hana aftur í CW við næstu ræsingu og lætur vita. Með **Icom IF 12 kHz: anche in RTTY (beta)** gildir allt þetta líka um RTTY.
+
+**Hver kallar á þig í split.** Á HF, í RUN og með split á, sýnir dálkurinn **Elenco** í panadapternum hverjir kalla á þig: kallmerki, tíðni og styrk. Fyrst margfaldarar og nýir; þeir sem þegar eru unnir eru gráir neðst. Með smelli hlustar þú þar og kallmerkið fer í reitinn; sendingin er kyrr. Skimmerinn verður að vera á.
 
 **Hljóð stöðvarinnar.** Sýnir aðeins um 3 kHz síunnar. Þetta er varaleiðin þegar allt annað vantar; þar vinnur hljóðskimmerinn (7. kafli).
 
@@ -1704,6 +1708,8 @@ Undir notendunum er spjaldið **Sked**. Einingin les skilaboðin milli þín og 
 ### Aircraft scatter
 
 Þegar stöð er valin leitar einingin að flugvélum sem á næstu 15 mínútum fara yfir útvarpssjóndeildarhring ykkar beggja, nálægt leiðinni (25 km gangur). Fyrir hverja sýnir hún upphaf, lengd, flug, flughæð, fjarlægð frá leiðinni og hæðarhorn séð frá þér og frá DX. Í fjólubláu gluggar sem eru opnir núna, í rauðu þeir sem opnast innan 3 mínútna. **Testo AS in chat** (AS-texti í spjall) undirbýr skilaboð með næsta glugga, til að lesa yfir og senda.
+
+**Zona forte** segir í hve margar sekúndur flugvélin fer mjög nálægt línunni milli stöðvanna tveggja, þar sem speglunin er miklu sterkari: á miðri 650 km leið eru það um 5 km til hvorrar hliðar á 144 MHz og 1,7 km á 432 MHz. **Riflessi laterali (beta)**, sem kveikt er á í stillingunum, hjálpar þegar fjall lokar beinu línunni: það sýnir flugvélar utan línunnar sem báðar stöðvar sjá. Þið verðið báðir að beina að flugvélinni, ekki að hinni stöðinni; smellur á línuna snýr loftnetinu þínu. Tapið hefur tvö möt, bjartsýnt og varfærið, því mælingar vantar enn. Fjöll eru aðeins talin með Copernicus-landslaginu; með AirScout virkt birtist listinn ekki.
 
 Heimildir um flugvélar, reyndar í þessari röð:
 

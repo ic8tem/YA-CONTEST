@@ -72,15 +72,16 @@ la radio non è collegata	무선기가 연결되지 않았습니다
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF 교정: 무선기 주파수 근처에 강한 신호가 없습니다
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0}에서 IF 교정 완료: 보정 {1} Hz(어긋남 {2} Hz였음)
 Panadapter dall'audio della radio: {0}	무선기 오디오의 팬어댑터: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF는 CW와 RTTY에서만 작동합니다
+la IF 12 kHz vale solo in CW	IF 12 kHz는 CW에서만 쓸 수 있습니다
 Panadapter dalla IF 12 kHz: {0}	IF 12 kHz의 팬어댑터: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB 케이블로 연결된 Icom IC-7300, IC-7300MK2, IC-705 또는 IC-9700이 필요합니다
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	설정 › 무선기에서 «공유 포트(내부 브리지)»를 켜세요
-funziona solo in CW	CW에서만 작동합니다
 non durante la trasmissione	송신 중에는 쓸 수 없습니다
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: MENU › SET › Connectors › USB AF/IF Output › Output Select = IF를 직접 설정하세요(끝나면 다시 AF로)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	무전기가 USB 출력 {0}을(를) 확인하지 않습니다: MENU › SET › Connectors에서 확인하세요
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC 헤드폰을 쓸 수 없음 — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	무선기가 CW로 돌아오지 않아 송신을 중단했습니다: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz는 CW에서만 쓸 수 있습니다
+La radio non è tornata in {0}, trasmissione fermata: {1}	무선기가 {0}로 돌아오지 않아 송신을 중단했습니다: {1}
+La radio era rimasta in AM: rimessa in {0}	무전기가 AM에 남아 있었습니다: {0}(으)로 되돌렸습니다
 IOTA ({0} gruppi)	IOTA({0}개 그룹)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA 목록 없음(groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA 목록 없음: iota-world.org(Downloads)에서 groups.json과 dxcc_matches_one_iota.json을 내려받아 {0}에 넣으세요 — 설정 › 데이터베이스
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	상대국의 로�
 TCI (SunSDR e compatibili)	TCI(SunSDR 및 호환 기종)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO(Winrad/HDSDR DLL, Windows 전용)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	무선기 스펙트럼(Icom, Kenwood, Yaesu 스코프, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB 케이블로 연결된 Icom의 IF 12 kHz(CW 전용, 베타)
+IF 12 kHz di una Icom sul cavo USB (beta)	USB 케이블로 연결된 Icom의 IF 12 kHz(베타)
 Audio della radio (circa 3 kHz)	무선기 오디오(약 3 kHz)
 diritto	정방향
 rovesciato	반전
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	SSB의 IF 보정(Hz)
 Correzione IF in RTTY e digitali (Hz)	RTTY와 디지털의 IF 보정(Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: 보정(Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	소스 «IF 12 kHz»: USB 케이블로 연결된 IC-7300, IC-7300MK2, IC-705, IC-9700. 무선기는 AM(대역폭 10 kHz)으로 수신하고 메시지를 보낼 때마다 CW로 돌아갑니다. CW는 PC 헤드폰으로 듣습니다. 닫으면 무선기는 원래 상태로 돌아갑니다. IC-9700에서는 출력을 메뉴에서 직접 바꿉니다.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	소스 «IF 12 kHz»: USB 케이블로 연결된 IC-7300, IC-7300MK2, IC-705, IC-9700. 무선기는 AM(대역폭 10 kHz)으로 수신하고 메시지를 보낼 때마다 CW로 돌아갑니다. CW는 PC 헤드폰으로 듣습니다. 닫으면 무선기는 원래 상태로 돌아갑니다.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: 스펙트럼 반전
 scambia sopra e sotto	위아래를 바꿈
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: RTTY에서도 (베타)
+la radio riceve in AM e torna in RTTY per ogni messaggio	무전기는 AM으로 수신하고 메시지마다 RTTY로 돌아갑니다
 Panadapter nel modulo VHF	VHF 모듈의 팬어댑터
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF 모듈이 팬어댑터를 열면 SDR을 넘겨줌
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay나 IC-7610은 한 번에 한 프로그램만 열 수 있습니다. 켜짐: VHF 모듈이 팬어댑터를 열면 여기서는 닫힙니다(SDR의 CW 수신도). 여기서 다시 열면 모듈에서 되찾습니다. 꺼짐: 모듈의 요청이 거절됩니다.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	휴식이 올바르지 �
 Elenco	목록
 Tara qui	여기서 교정
 Riapri	다시 열기
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF 콘테스트: 주파수를 언급한 ON4KST 메시지와 해당 밴드 스폿의 열
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF 콘테스트: 주파수가 있는 ON4KST 메시지와 밴드 스팟. HF의 RUN 및 스플릿: 나를 부르는 국
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	무선기 IF: 강한 국에 정확히 맞추고(SSB와 RTTY에서는 반송파에 제로 비트) 누르세요. 프로그램이 어긋나 보이는 정도를 재서 이 모드의 보정값으로 저장합니다
 Riapri con {0}	{0}(으)로 다시 열기
 YA-CONTEST — panadapter fermo	YA-CONTEST — 팬어댑터 멈춤
+Chi ti chiama ({0}) · clic = ascolta lì	나를 부르는 국 ({0}) · 클릭 = 그곳 듣기
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	클릭: 그곳을 듣고 호출부호가 필드에 들어갑니다. 송신은 그대로입니다
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	아직 없습니다. 수신 대역에서 나를 부르는 국을 스키머가 여기에 표시합니다.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST({0})와 클러스터({1}) · {2} · 클릭 = QSY
 Clic: QSY a {0} kHz e {1} nel campo	클릭: {0} kHz로 QSY하고 {1}을(를) 입력란에
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	이 밴드에는 주파수가 있는 ON4KST 메시지도 스폿도 없습니다(채팅은 YA-CONTEST-VHF 모듈에서 옵니다).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi(키 없음, 개인
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	AirScout에 요청(UDP. AirScout 옵션에서 서버를 켜세요)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	경로를 따라 Copernicus 지형 내려받기(1제곱도당 약 3~6 MB)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	고해상도 GLO-30(약 10배 큼)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	측면 반사 (베타): 두 국 모두에게 보이는, 직선에서 벗어난 항공기도
 File .feed di AirScout	AirScout .feed 파일
 Il file non contiene le impostazioni di un server VRS.	파일에 VRS 서버 설정이 없습니다.
 Importato il server {0} (utente e password restano solo in questo computer).	서버 {0}을(를) 가져왔습니다(사용자와 비밀번호는 이 컴퓨터에만 남음).
@@ -3098,13 +3105,19 @@ da collegare su {0}	{0}에서 교신할 국
 aerei: {0} da {1}	항공기: {1}에서 {0}
 aerei: nessuna fonte disponibile{0}	항공기: 쓸 수 있는 출처 없음{0}
 aerei: {0}	항공기: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	측면 반사 (베타) — 두 사람 모두 상대국이 아니라 항공기를 향하세요. 클릭 = 내 안테나 돌리기
+Nessun aereo laterale nei prossimi 15 minuti.	앞으로 15분 동안 측면 항공기가 없습니다.
+durata	지속
+volo	항공편
+az. mio/DX	방위 나/DX
+piega	꺾임각
+perdita	손실
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	사용자 목록에서 국을 고르세요(또는 YA-CONTEST에 콜사인을 쓰세요).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — 경로에 가장 가까운 항공기(잠재력 100 = 지금, 50 = 도달할 수 있음)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  {4}분 뒤
-durata	지속
-volo	항공편
 dal percorso	경로에서
 elev. mia/DX	고도각 나/DX
+zona forte	강한 구역
 Nessun dato sugli aerei (vedi la barra in alto).	항공기 데이터가 없습니다(위쪽 막대 참조).
 Nessuna finestra nei prossimi 15 minuti.	앞으로 15분 안에 창이 없습니다.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · 밴드 {3}

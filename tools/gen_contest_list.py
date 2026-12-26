@@ -64,7 +64,7 @@ for f in sorted(glob.glob(os.path.join(root, "data", "contests", "*.json"))):
         continue
     d = json.load(open(f, encoding="utf-8"))
     bands = d.get("bands", [])
-    name = cell(d.get("name", fid))
+    name = cell(d.get("name", fid) + (f" ({d['altName']})" if d.get("altName") else ""))
     url = (d.get("rulesUrl") or "").strip()
     y = year(d)
     link = f"[regolamento{' ' + y if y else ''}]({url})" if url.startswith("http") else (y or "—")

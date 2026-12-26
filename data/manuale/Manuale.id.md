@@ -952,7 +952,11 @@ Saat dibuka, waterfall terisi dari atas: di bawahnya ada warna terendah palet sa
 - **Verso dello spettro sulla IF** (Arah spektrum pada IF): jika stasiun yang lebih tinggi daripada radio terlihat di bawah, pilih arah sebaliknya;
 - **Tara qui** (Kalibrasi di sini): radio menggeser IF sedikit mengikuti mode dan filter. Tala dengan tepat sebuah stasiun yang kuat (pada SSB dan RTTY sebuah carrier, pada zero beat) lalu tekan **Tara qui** di bilah panadapter: program mengukur selisihnya dan menyimpannya untuk mode tersebut. Koreksi juga bisa ditulis manual di pengaturan.
 
-**IF 12 kHz pada Icom (hanya CW, beta).** IC-7300, IC-7300MK2, IC-705, dan IC-9700 dapat mengirim IF 12 kHz lewat kabel USB sebagai ganti audio. Dengan sumber «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz dari Icom pada kabel USB), sekitar 10 kHz di sekitar frekuensi radio bisa dilihat dan didekode. Keluaran ini berada setelah filter, yang pada CW sempit: karena itu radio menerima dalam **AM** dan kembali ke **CW** pada setiap pesan, lalu ke AM lagi. Maka pesan terkirim dengan sedikit jeda. CW didengarkan dari headphone PC, bukan dari radio. Saat keluar dari CW atau menutup panadapter, radio kembali seperti semula. Pada IC-9700 keluaran diubah secara manual: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF 12 kHz pada Icom (beta).** IC-7300, IC-7300MK2, IC-705, dan IC-9700 dapat mengirim IF 12 kHz lewat kabel USB sebagai ganti audio. Dengan sumber «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz dari Icom pada kabel USB), sekitar 10 kHz di sekitar frekuensi radio bisa dilihat dan didekode. Keluaran ini berada setelah filter, yang pada CW sempit: karena itu radio menerima dalam **AM** dan kembali ke **CW** pada setiap pesan, lalu ke AM lagi. Maka pesan terkirim dengan sedikit jeda. CW didengarkan dari headphone PC, bukan dari radio. Saat keluar dari CW atau menutup panadapter, radio kembali seperti semula.
+
+**IF menyala dan mati mengikuti mode.** Saat Anda pindah ke CW, program membaca dari radio apakah keluaran USB sudah di IF dan mengubahnya hanya bila perlu. Saat Anda keluar dari CW, program mengembalikannya ke audio (AF) dan memeriksa bahwa radio sudah melakukannya. Saat kembali ke CW, IF menyala lagi sendiri. Jika program tertutup tidak normal dan radio tertinggal di AM, saat dibuka lagi program mengembalikannya ke CW dan memberi tahu. Dengan **Icom IF 12 kHz: anche in RTTY (beta)** semua ini juga berlaku untuk RTTY.
+
+**Siapa yang memanggil Anda di split.** Di HF, saat RUN dan split menyala, kolom **Elenco** pada panadapter menunjukkan siapa yang memanggil Anda: callsign, frekuensi, dan kekuatan. Pengali dan stasiun baru di atas; yang sudah dikerjakan berwarna abu-abu di bawah. Dengan satu klik Anda mendengarkan di sana dan callsign masuk ke kolom; pancaran tetap di tempatnya. Skimmer harus menyala.
 
 **Audio radio.** Hanya menampilkan sekitar 3 kHz dari filter. Ini cadangan bila semua yang lain tidak ada; di situ skimmer audio bekerja (bab 7).
 
@@ -1704,6 +1708,8 @@ Di bawah daftar pengguna ada panel **Sked**. Modul membaca pesan antara Anda dan
 ### Aircraft scatter
 
 Setelah stasiun dipilih, modul mencari pesawat yang dalam 15 menit ke depan melintas di atas cakrawala radio kedua stasiun, dekat jalurnya (koridor 25 km). Untuk masing-masing ditampilkan awal, durasi, penerbangan, flight level, jarak dari jalur, dan elevasi yang terlihat dari Anda dan dari DX. Ungu untuk jendela yang terbuka sekarang, merah untuk yang terbuka dalam 3 menit. **Testo AS in chat** (Teks AS ke chat) menyiapkan pesan dengan jendela berikutnya, untuk dibaca ulang lalu dikirim.
+
+**Zona forte** menyatakan berapa detik pesawat lewat sangat dekat dengan garis antara kedua stasiun, tempat pantulan jauh lebih kuat: di tengah lintasan 650 km sekitar 5 km di tiap sisi pada 144 MHz dan 1,7 km pada 432 MHz. **Riflessi laterali (beta)**, dinyalakan di pengaturan, berguna saat gunung menutup garis langsung: menampilkan pesawat di luar garis yang terlihat oleh kedua stasiun. Keduanya harus mengarah ke pesawat, bukan ke stasiun lawan; klik pada baris memutar antena Anda. Rugi punya dua perkiraan, optimistis dan hati-hati, karena pengukuran masih kurang. Gunung hanya diperhitungkan dengan medan Copernicus; saat AirScout aktif daftar ini tidak muncul.
 
 Sumber data pesawat, dicoba dengan urutan ini:
 

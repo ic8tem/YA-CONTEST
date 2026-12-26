@@ -33,6 +33,7 @@ public sealed class VhfSettingsDialog : Window
         var ant = new NumericUpDown { Value = (decimal)s.AntennaM, Minimum = 0, Maximum = 300, Increment = 1, FormatString = "0" };
         var kf = new NumericUpDown { Value = (decimal)s.KFactor, Minimum = 0.5m, Maximum = 4, Increment = 0.05m, FormatString = "0.00" };
         var corr = new NumericUpDown { Value = (decimal)s.CorridorKm, Minimum = 5, Maximum = 100, Increment = 5, FormatString = "0" };
+        var side = new CheckBox { Content = "Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due", IsChecked = s.SideScatter };
         var note = new TextBlock { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Opacity = 0.7 };
         var tools = Tools.VhfToolsSettings.Build(s, this);   // strumenti VHF (tropo, fascio, multibanda, EME)
 
@@ -59,7 +60,7 @@ public sealed class VhfSettingsDialog : Window
             s.OpenSkyClientId = (osId.Text ?? "").Trim(); s.OpenSkyClientSecret = osSecret.Text ?? ""; s.AirPollSeconds = (int)(poll.Value ?? 30);
             s.AirScout = asOn.IsChecked == true; s.AirScoutHost = (asHost.Text ?? "127.0.0.1").Trim(); s.AirScoutPort = (int)(asPort.Value ?? 9872);
             s.DemDownload = dem.IsChecked == true; s.DemGlo30 = glo30.IsChecked == true;
-            s.AntennaM = (double)(ant.Value ?? 10); s.KFactor = (double)(kf.Value ?? 1.33m); s.CorridorKm = (double)(corr.Value ?? 25);
+            s.AntennaM = (double)(ant.Value ?? 10); s.KFactor = (double)(kf.Value ?? 1.33m); s.CorridorKm = (double)(corr.Value ?? 25); s.SideScatter = side.IsChecked == true;
             tools.Apply();
             Close(true);
         };
@@ -77,7 +78,7 @@ public sealed class VhfSettingsDialog : Window
                     H("Aerei: server VRS (es. il tuo feed di AirScout)"), L("Indirizzo", vUrl), L("Utente", vUser), L("Password", vPwd), vGeo, imp,
                     H("Aerei: altre fonti"), fi, L("Chiave airplanes.live", alKey), L("OpenSky client_id", osId), L("OpenSky client_secret", osSecret), L("Richiesta ogni (s)", poll),
                     H("AirScout"), asOn, L("Indirizzo", asHost), L("Porta UDP", asPort),
-                    H("Calcolo interno"), dem, glo30, L("Altezza antenna (m)", ant), L("Fattore k", kf), L("Corridoio (km)", corr),
+                    H("Calcolo interno"), dem, glo30, L("Altezza antenna (m)", ant), L("Fattore k", kf), L("Corridoio (km)", corr), side,
                     new TextBlock { Text = "Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.", Opacity = 0.6, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
                     tools.Panel,
                     note,

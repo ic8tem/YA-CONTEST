@@ -72,15 +72,16 @@ la radio non è collegata	la radio n'est pas connectée
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Calibrage de l'IF : aucun signal fort près de la fréquence de la radio
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF calibrée en {0} : correction {1} Hz (elle était décalée de {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter depuis l'audio de la radio : {0}
+la IF 12 kHz vale solo in CW e RTTY	l'IF 12 kHz ne fonctionne qu'en CW et RTTY
+la IF 12 kHz vale solo in CW	l'IF 12 kHz ne vaut qu'en CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter depuis l'IF 12 kHz : {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	il faut une Icom IC-7300, IC-7300MK2, IC-705 ou IC-9700 sur le câble USB
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	activez « Port partagé (pont interne) » dans Paramètres › Radio
-funziona solo in CW	ne fonctionne qu'en CW
 non durante la trasmissione	pas pendant l'émission
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0} : réglez à la main MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (puis de nouveau AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	La radio ne confirme pas la sortie USB sur {0} : vérifiez-la dans MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz : casque du PC non disponible — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	La radio n'est pas revenue en CW, émission arrêtée : {0}
-la IF 12 kHz vale solo in CW	l'IF 12 kHz ne vaut qu'en CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	La radio n'est pas revenue en {0}, émission arrêtée : {1}
+La radio era rimasta in AM: rimessa in {0}	La radio était restée en AM : remise en {0}
 IOTA ({0} gruppi)	IOTA ({0} groupes)
 {0} — elenco IOTA assente (groups.json)	{0} — liste IOTA absente (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Liste IOTA absente : téléchargez groups.json et dxcc_matches_one_iota.json depuis iota-world.org (Downloads) et placez-les dans {0} — Paramètres › Bases de données
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Tourne tout seul v
 TCI (SunSDR e compatibili)	TCI (SunSDR et compatibles)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL de Winrad/HDSDR, Windows seulement)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spectre de la radio (scope Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz d'une Icom par le câble USB (CW seulement, bêta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz d'une Icom par le câble USB (bêta)
 Audio della radio (circa 3 kHz)	Audio de la radio (environ 3 kHz)
 diritto	normal
 rovesciato	inversé
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	Correction IF en SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	Correction IF en RTTY et numériques (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz : correction (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Source « IF 12 kHz » : IC-7300, IC-7300MK2, IC-705 et IC-9700 sur le câble USB. La radio reçoit en AM (10 kHz de bande) et revient en CW pour chaque message ; la CW s'écoute au casque du PC. À la fermeture, la radio redevient comme avant. Sur l'IC-9700, la sortie se change à la main dans le menu.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Source « IF 12 kHz » : IC-7300, IC-7300MK2, IC-705 et IC-9700 sur le câble USB. La radio reçoit en AM (10 kHz de bande) et revient en CW pour chaque message ; la CW s'écoute au casque du PC. À la fermeture, la radio redevient comme avant.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz : spectre inversé
 scambia sopra e sotto	échange le haut et le bas
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz : aussi en RTTY (bêta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	la radio reçoit en AM et revient en RTTY pour chaque message
 Panadapter nel modulo VHF	Panadapter dans le module VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	céder le SDR au module YA-CONTEST-VHF quand il ouvre son panadapter
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Un seul programme à la fois ouvre le SDRplay ou l'IC-7610. Coché : quand le module VHF ouvre le panadapter, il se ferme ici (la réception CW depuis le SDR aussi) ; le rouvrir ici le reprend au module. Décoché : le module reçoit un refus.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pause non valide : écriv
 Elenco	Liste
 Tara qui	Calibrer ici
 Riapri	Rouvrir
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	Concours VHF : colonne avec les messages ON4KST qui citent une fréquence et les spots de la bande
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Contests VHF : messages ON4KST avec une fréquence et spots de la bande. HF en RUN et en split : qui vous appelle
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF de la radio : accordez-vous bien sur une station forte (en SSB et RTTY une porteuse, au battement nul) et appuyez. Le programme mesure de combien elle apparaît décalée et enregistre la correction pour ce mode
 Riapri con {0}	Rouvrir avec {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter arrêté
+Chi ti chiama ({0}) · clic = ascolta lì	Vous appellent ({0}) · clic = écouter là
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Clic : vous écoutez là et l'indicatif va dans le champ ; l'émission reste où elle est
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Personne pour l'instant. Le skimmer met ici ceux qui vous appellent dans la bande reçue.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) et cluster ({1}) · {2} · clic = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Clic : QSY à {0} kHz et {1} dans le champ
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Aucun message ON4KST avec fréquence ni spot sur cette bande (le chat arrive du module YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (sans clé, usage 
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Demander à AirScout (UDP ; activez le serveur dans les options d'AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Télécharger le terrain Copernicus le long du trajet (environ 3–6 Mo par degré carré)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Haute résolution GLO-30 (environ 10 fois plus volumineux)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Réflexions latérales (bêta) : aussi les avions hors de la ligne vus par les deux stations
 File .feed di AirScout	Fichier .feed d'AirScout
 Il file non contiene le impostazioni di un server VRS.	Le fichier ne contient pas les paramètres d'un serveur VRS.
 Importato il server {0} (utente e password restano solo in questo computer).	Serveur {0} importé (utilisateur et mot de passe restent seulement sur cet ordinateur).
@@ -3098,13 +3105,19 @@ da collegare su {0}	à contacter sur {0}
 aerei: {0} da {1}	avions : {0} de {1}
 aerei: nessuna fonte disponibile{0}	avions : aucune source disponible{0}
 aerei: {0}	avions : {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Réflexions latérales (bêta) — pointez tous les deux l'avion, pas l'autre station. Clic = tourner votre antenne
+Nessun aereo laterale nei prossimi 15 minuti.	Aucun avion latéral dans les 15 prochaines minutes.
+durata	durée
+volo	vol
+az. mio/DX	az. moi/DX
+piega	angle
+perdita	perte
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Choisissez une station dans la liste des utilisateurs (ou saisissez l'indicatif dans YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — avions les plus proches du trajet (potentiel 100 = maintenant, 50 = peut y arriver)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  dans {4} min
-durata	durée
-volo	vol
 dal percorso	du trajet
 elev. mia/DX	élév. moi/DX
+zona forte	zone forte
 Nessun dato sugli aerei (vedi la barra in alto).	Aucune donnée sur les avions (voir la barre en haut).
 Nessuna finestra nei prossimi 15 minuti.	Aucune fenêtre dans les 15 prochaines minutes.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST : {0} {1} · {2} · bande {3}

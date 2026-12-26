@@ -72,15 +72,16 @@ la radio non è collegata	telsiz bağlı değil
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF kalibrasyonu: telsizin frekansı yakınında güçlü sinyal yok
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF {0} modunda kalibre edildi: düzeltme {1} Hz ({2} Hz kaymıştı)
 Panadapter dall'audio della radio: {0}	Telsizin sesinden panadapter: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF yalnızca CW ve RTTY'de çalışır
+la IF 12 kHz vale solo in CW	12 kHz IF yalnızca CW'de geçerlidir
 Panadapter dalla IF 12 kHz: {0}	12 kHz IF'ten panadapter: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB kablosunda bir Icom IC-7300, IC-7300MK2, IC-705 veya IC-9700 gerekli
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	Ayarlar › Telsiz içinde «Paylaşılan port (dahili köprü)» seçeneğini açın
-funziona solo in CW	yalnızca CW'de çalışır
 non durante la trasmissione	gönderim sırasında olmaz
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: MENU › SET › Connectors › USB AF/IF Output › Output Select = IF ayarını elle yapın (sonra yeniden AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Telsiz USB çıkışının {0} olduğunu doğrulamıyor: MENU › SET › Connectors'tan kontrol edin
 IF 12 kHz: cuffia del PC non disponibile — {0}	12 kHz IF: PC kulaklığı kullanılamıyor — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Telsiz CW'ye dönmedi, gönderim durduruldu: {0}
-la IF 12 kHz vale solo in CW	12 kHz IF yalnızca CW'de geçerlidir
+La radio non è tornata in {0}, trasmissione fermata: {1}	Telsiz {0}'ye dönmedi, gönderim durduruldu: {1}
+La radio era rimasta in AM: rimessa in {0}	Telsiz AM'de kalmıştı: {0} moduna geri alındı
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA listesi yok (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA listesi yok: iota-world.org (Downloads) sitesinden groups.json ve dxcc_matches_one_iota.json dosyalarını indirip şuraya koyun: {0} — Ayarlar › Veritabanları
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Lokatörü bilindi
 TCI (SunSDR e compatibili)	TCI (SunSDR ve uyumlular)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL'i, yalnızca Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Telsizin spektrumu (Icom, Kenwood, Yaesu skopu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB kablosundaki bir Icom'un 12 kHz IF'i (yalnızca CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	USB kablosundaki bir Icom'un 12 kHz IF'i (beta)
 Audio della radio (circa 3 kHz)	Telsizin sesi (yaklaşık 3 kHz)
 diritto	düz
 rovesciato	ters
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	SSB'de IF düzeltmesi (Hz)
 Correzione IF in RTTY e digitali (Hz)	RTTY ve dijitalde IF düzeltmesi (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom 12 kHz IF: düzeltme (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	«12 kHz IF» kaynağı: USB kablosunda IC-7300, IC-7300MK2, IC-705 ve IC-9700. Telsiz AM'de alır (10 kHz bant genişliği) ve her mesaj için CW'ye döner; CW, PC kulaklığından dinlenir. Kapatınca telsiz eski hâline döner. IC-9700'de çıkış menüden elle değiştirilir.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	«12 kHz IF» kaynağı: USB kablosunda IC-7300, IC-7300MK2, IC-705 ve IC-9700. Telsiz AM'de alır (10 kHz bant genişliği) ve her mesaj için CW'ye döner; CW, PC kulaklığından dinlenir. Kapatınca telsiz eski hâline döner.
 Icom IF 12 kHz: spettro invertito	Icom 12 kHz IF: ters spektrum
 scambia sopra e sotto	üst ile altı değiştirir
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: RTTY'de de (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	telsiz AM'de alır ve her mesaj için RTTY'ye döner
 Panadapter nel modulo VHF	VHF modülünde panadapter
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF modülü panadapter'ini açınca SDR'yi ona bırak
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay'i veya IC-7610'u aynı anda yalnızca bir program açabilir. İşaretliyse: VHF modülü panadapter'i açtığında burada kapanır (SDR'den CW alımı da); burada yeniden açmak onu modülden geri alır. Kapalıysa: modül ret yanıtı alır.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Geçersiz mola: «gg/aa s
 Elenco	Liste
 Tara qui	Burada kalibre et
 Riapri	Yeniden aç
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF yarışmaları: bir frekanstan söz eden ON4KST mesajları ve bandın spotları için sütun
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF yarışmaları: frekanslı ON4KST mesajları ve bant spotları. HF'de RUN ve split: sizi kim çağırıyor
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Telsizin IF'i: güçlü bir istasyonu tam ayarlayın (SSB ve RTTY'de sıfır vuruda bir taşıyıcı) ve basın. Program ne kadar kaymış göründüğünü ölçer ve düzeltmeyi bu mod için kaydeder
 Riapri con {0}	{0} ile Yeniden aç
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter durdu
+Chi ti chiama ({0}) · clic = ascolta lì	Sizi çağıranlar ({0}) · tıkla = orayı dinle
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Tıklama: orayı dinlersiniz ve çağrı işareti alana girer; gönderme yerinde kalır
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Henüz kimse yok. Skimmer, alınan bantta sizi çağıranları burada gösterir.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) ve cluster ({1}) · {2} · tıklama = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Tıklama: {0} kHz'e QSY ve {1} alana
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Bu bantta frekans içeren ON4KST mesajı veya spot yok (sohbet YA-CONTEST-VHF modülünden gelir).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (anahtarsız, tica
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	AirScout'a sor (UDP; AirScout seçeneklerinde sunucuyu açın)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Yol boyunca Copernicus arazisini indir (derece kare başına yaklaşık 3–6 MB)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Yüksek çözünürlük GLO-30 (yaklaşık 10 kat büyük)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Yan yansımalar (beta): hattın dışında, iki istasyonun da gördüğü uçaklar da
 File .feed di AirScout	AirScout .feed dosyası
 Il file non contiene le impostazioni di un server VRS.	Dosyada bir VRS sunucusunun ayarları yok.
 Importato il server {0} (utente e password restano solo in questo computer).	{0} sunucusu içe aktarıldı (kullanıcı ve parola yalnızca bu bilgisayarda kalır).
@@ -3098,13 +3105,19 @@ da collegare su {0}	{0} bandında çalışılacak
 aerei: {0} da {1}	uçaklar: {0}, kaynak {1}
 aerei: nessuna fonte disponibile{0}	uçaklar: kullanılabilir kaynak yok{0}
 aerei: {0}	uçaklar: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Yan yansımalar (beta) — ikiniz de uçağa yönelin, diğer istasyona değil. Tıkla = anteninizi çevir
+Nessun aereo laterale nei prossimi 15 minuti.	Önümüzdeki 15 dakikada yanda uçak yok.
+durata	süre
+volo	uçuş
+az. mio/DX	az. ben/DX
+piega	açı
+perdita	kayıp
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Kullanıcı listesinden bir istasyon seçin (veya çağrı işaretini YA-CONTEST'e yazın).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — yola en yakın uçaklar (potansiyel 100 = şimdi, 50 = oraya varabilir)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  {4} dk sonra
-durata	süre
-volo	uçuş
 dal percorso	yola uzaklık
 elev. mia/DX	yük. ben/DX
+zona forte	güçlü bölge
 Nessun dato sugli aerei (vedi la barra in alto).	Uçak verisi yok (üstteki çubuğa bakın).
 Nessuna finestra nei prossimi 15 minuti.	Önümüzdeki 15 dakikada pencere yok.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · bant {3}

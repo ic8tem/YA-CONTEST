@@ -72,15 +72,16 @@ la radio non è collegata	ο πομποδέκτης δεν είναι συνδε
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Βαθμονόμηση της IF: κανένα ισχυρό σήμα κοντά στη συχνότητα του πομποδέκτη
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	Η IF βαθμονομήθηκε σε {0}: διόρθωση {1} Hz (ήταν μετατοπισμένη κατά {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter από τον ήχο του πομποδέκτη: {0}
+la IF 12 kHz vale solo in CW e RTTY	η IF 12 kHz λειτουργεί μόνο σε CW και RTTY
+la IF 12 kHz vale solo in CW	η IF 12 kHz ισχύει μόνο σε CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter από την IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	χρειάζεται ένα Icom IC-7300, IC-7300MK2, IC-705 ή IC-9700 στο καλώδιο USB
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	ενεργοποίησε το «Κοινή θύρα (εσωτερική γέφυρα)» στο Ρυθμίσεις › Πομποδέκτης
-funziona solo in CW	λειτουργεί μόνο σε CW
 non durante la trasmissione	όχι κατά την εκπομπή
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: βάλε με το χέρι MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (και μετά πάλι AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Ο πομποδέκτης δεν επιβεβαιώνει την έξοδο USB σε {0}: ελέγξτε τη στο MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: τα ακουστικά του PC δεν είναι διαθέσιμα — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Ο πομποδέκτης δεν επέστρεψε σε CW, η εκπομπή σταμάτησε: {0}
-la IF 12 kHz vale solo in CW	η IF 12 kHz ισχύει μόνο σε CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	Ο πομποδέκτης δεν επέστρεψε σε {0}, η εκπομπή σταμάτησε: {1}
+La radio era rimasta in AM: rimessa in {0}	Ο πομποδέκτης είχε μείνει σε AM: επανήλθε σε {0}
 IOTA ({0} gruppi)	IOTA ({0} ομάδες)
 {0} — elenco IOTA assente (groups.json)	{0} — λείπει η λίστα IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Λείπει η λίστα IOTA: κατέβασε τα groups.json και dxcc_matches_one_iota.json από το iota-world.org (Downloads) και βάλε τα στο {0} — Ρυθμίσεις › Βάσεις δεδομένων
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Γυρίζει μ�
 TCI (SunSDR e compatibili)	TCI (SunSDR και συμβατά)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL των Winrad/HDSDR, μόνο Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Φάσμα του πομποδέκτη (scope Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz ενός Icom στο καλώδιο USB (μόνο CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz ενός Icom στο καλώδιο USB (beta)
 Audio della radio (circa 3 kHz)	Ήχος του πομποδέκτη (περίπου 3 kHz)
 diritto	κανονική
 rovesciato	ανεστραμμένη
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	Διόρθωση IF σε SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	Διόρθωση IF σε RTTY και ψηφιακά (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: διόρθωση (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Πηγή «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 και IC-9700 στο καλώδιο USB. Ο πομποδέκτης λαμβάνει σε AM (εύρος 10 kHz) και επιστρέφει σε CW για κάθε μήνυμα· το CW ακούγεται από τα ακουστικά του PC. Στο κλείσιμο ο πομποδέκτης επανέρχεται όπως ήταν. Στο IC-9700 η έξοδος αλλάζει με το χέρι από το μενού.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Πηγή «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 και IC-9700 στο καλώδιο USB. Ο πομποδέκτης λαμβάνει σε AM (εύρος 10 kHz) και επιστρέφει σε CW για κάθε μήνυμα· το CW ακούγεται από τα ακουστικά του PC. Στο κλείσιμο ο πομποδέκτης επανέρχεται όπως ήταν.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: ανεστραμμένο φάσμα
 scambia sopra e sotto	αντιστρέφει πάνω και κάτω
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: και σε RTTY (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	ο πομποδέκτης λαμβάνει σε AM και επιστρέφει σε RTTY για κάθε μήνυμα
 Panadapter nel modulo VHF	Panadapter στη μονάδα VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	παραχώρηση του SDR στη μονάδα YA-CONTEST-VHF όταν ανοίγει το panadapter της
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Μόνο ένα πρόγραμμα τη φορά ανοίγει το SDRplay ή το IC-7610. Με τσεκ: όταν η μονάδα VHF ανοίγει το panadapter, εδώ κλείνει (και η λήψη CW από το SDR)· αν το ξανανοίξεις εδώ, το παίρνει πίσω από τη μονάδα. Ανενεργό: η μονάδα παίρνει άρνηση.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Μη έγκυρο διά�
 Elenco	Λίστα
 Tara qui	Βαθμονόμηση εδώ
 Riapri	Άνοιγμα ξανά
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	Διαγωνισμοί VHF: στήλη με τα μηνύματα ON4KST που αναφέρουν συχνότητα και τα spot της μπάντας
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Διαγωνισμοί VHF: μηνύματα ON4KST με συχνότητα και spot της μπάντας. HF σε RUN και split: ποιος σας καλεί
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF του πομποδέκτη: συντονίσου ακριβώς σε έναν ισχυρό σταθμό (σε SSB και RTTY σε ένα φέρον, με μηδενικό διακρότημα) και πάτησε. Το πρόγραμμα μετρά πόσο μετατοπισμένος φαίνεται και αποθηκεύει τη διόρθωση για αυτόν τον τρόπο
 Riapri con {0}	Άνοιγμα ξανά με {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — το panadapter σταμάτησε
+Chi ti chiama ({0}) · clic = ascolta lì	Σας καλούν ({0}) · κλικ = ακρόαση εκεί
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Κλικ: ακούτε εκεί και το διακριτικό μπαίνει στο πεδίο· η εκπομπή μένει στη θέση της
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Κανείς ακόμη. Το skimmer βάζει εδώ όποιον σας καλεί στη λαμβανόμενη μπάντα.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) και cluster ({1}) · {2} · κλικ = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Κλικ: QSY στους {0} kHz και {1} στο πεδίο
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Κανένα μήνυμα ON4KST με συχνότητα ούτε spot σε αυτή τη μπάντα (το chat έρχεται από τη μονάδα YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (χωρίς κλε
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Ερώτημα στο AirScout (UDP· ενεργοποίησε τον διακομιστή στις επιλογές του AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Λήψη ανάγλυφου Copernicus κατά μήκος της διαδρομής (περίπου 3–6 MB ανά τετραγωνική μοίρα)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Υψηλή ανάλυση GLO-30 (περίπου 10 φορές μεγαλύτερο)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Πλευρικές ανακλάσεις (beta): και αεροσκάφη εκτός γραμμής ορατά και από τους δύο σταθμούς
 File .feed di AirScout	Αρχείο .feed του AirScout
 Il file non contiene le impostazioni di un server VRS.	Το αρχείο δεν περιέχει ρυθμίσεις διακομιστή VRS.
 Importato il server {0} (utente e password restano solo in questo computer).	Έγινε εισαγωγή του διακομιστή {0} (χρήστης και κωδικός μένουν μόνο σε αυτόν τον υπολογιστή).
@@ -3098,13 +3105,19 @@ da collegare su {0}	για δούλεμα στους {0}
 aerei: {0} da {1}	αεροσκάφη: {0} από {1}
 aerei: nessuna fonte disponibile{0}	αεροσκάφη: καμία διαθέσιμη πηγή{0}
 aerei: {0}	αεροσκάφη: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Πλευρικές ανακλάσεις (beta) — στρέψτε και οι δύο στο αεροσκάφος, όχι στον άλλο σταθμό. Κλικ = στροφή της κεραίας σας
+Nessun aereo laterale nei prossimi 15 minuti.	Κανένα πλευρικό αεροσκάφος στα επόμενα 15 λεπτά.
+durata	διάρκεια
+volo	πτήση
+az. mio/DX	αζ. εγώ/DX
+piega	γωνία
+perdita	απώλεια
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Διάλεξε έναν σταθμό στη λίστα χρηστών (ή γράψε το διακριτικό στο YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — τα πλησιέστερα στη διαδρομή αεροσκάφη (δυναμικό 100 = τώρα, 50 = μπορεί να φτάσει)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  δυν. {3}  σε {4} min
-durata	διάρκεια
-volo	πτήση
 dal percorso	από διαδρομή
 elev. mia/DX	ανύψ. εγώ/DX
+zona forte	ισχυρή ζώνη
 Nessun dato sugli aerei (vedi la barra in alto).	Κανένα δεδομένο για τα αεροσκάφη (δες την πάνω μπάρα).
 Nessuna finestra nei prossimi 15 minuti.	Κανένα παράθυρο στα επόμενα 15 λεπτά.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · μπάντα {3}

@@ -46,6 +46,8 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public double AntennaM { get; set; } = 10;
     public double KFactor { get; set; } = 4.0 / 3;
     public double CorridorKm { get; set; } = 25;
+    /// <summary>Anche gli aerei fuori dalla linea diretta visti da tutti e due (beta).</summary>
+    public bool SideScatter { get; set; }
 
     // sked
     /// <summary>Al clic su «Vai» il principale gira anche il rotore verso la stazione (se un rotore è configurato).</summary>

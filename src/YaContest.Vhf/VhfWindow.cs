@@ -396,13 +396,50 @@ public sealed class VhfWindow : Window
         var me = Geo.FromLocator(_link.Hello.MyLoc); var dx = Geo.FromLocator(u.Locator);
         try
         {
-            if (_dem.AllowDownload) _ = _dem.EnsurePathAsync(me, dx, 50, _fetchCts.Token);
+            if (_dem.AllowDownload) _ = TerrainAsync(me, dx, _fetchCts.Token);
             _planes = await _feed.FetchAsync(me, dx, _fetchCts.Token);
+            if (_s.SideScatter)
+            {
+                double ant = _s.AntennaM, k = _s.KFactor;
+                _sides = await Task.Run(() => (_dem.Station(me, ant, k), _dem.Station(dx, 10, k)));
+            }
             _airState = _feed.LastSource.Length > 0 ? $"aerei: {_planes.Count} da {_feed.LastSource}" : "aerei: nessuna fonte disponibile" + (_feed.LastError.Length > 0 ? " (" + _feed.LastError + ")" : "");
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { _airState = "aerei: " + ex.Message; }
         UpdateStatus(); RenderWindows(); RenderUsers();
+    }
+
+    (ScatterStation Me, ScatterStation Dx)? _sides;
+
+    /// <summary>Terreno lungo il percorso e, per i riflessi laterali, anche tutto intorno alle due stazioni: in fila, mai due volte la stessa tessera.</summary>
+    async Task TerrainAsync(GeoPoint me, GeoPoint dx, CancellationToken ct)
+    {
+        try { await _dem.EnsurePathAsync(me, dx, 50, ct); if (!_s.SideScatter) return; await _dem.EnsurePathAsync(me, me, 50, ct); await _dem.EnsurePathAsync(dx, dx, 50, ct); } catch (OperationCanceledException) { }
+    }
+
+    double BandMHz => (YaContest.Core.Model.Band.FromName(Band)?.LowKHz ?? 144000) / 1000.0;
+
+    /// <summary>Aerei fuori dalla linea diretta: tutti e due puntano l'aereo. Clic = la mia antenna va lì.</summary>
+    void RenderSides(GeoPoint dx, DateTime now)
+    {
+        if (!_s.SideScatter || _sides is not { } st || !st.Dx.P.Equals(dx)) return;
+        var l = SideScatter.Windows(st.Me, st.Dx, _planes, now, BandMHz, new ScatterOptions { K = _s.KFactor });
+        _windows.Children.Add(new TextBlock { Text = "Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna", Foreground = Muted, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+        if (l.Count == 0) { _windows.Children.Add(new TextBlock { Text = "Nessun aereo laterale nei prossimi 15 minuti.", Foreground = Muted }); return; }
+        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-8} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("az. mio/DX"),10} {Lang.T("piega"),6} {Lang.T("perdita"),12}" });
+        foreach (var w in l.Take(12))
+        {
+            var loss = w.BestLossDb is { } b && w.WorstLossDb is { } p ? $"-{b:0}…-{p:0} dB" : "?";
+            var tb = new TextBlock
+            {
+                FontFamily = Mono, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand),
+                Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.Plane.AltM / 0.3048 / 100,4:000} {$"{w.MyAz:0}°/{w.DxAz:0}°",10} {w.DeviationDeg,5:0}° {loss,12}",
+                Foreground = w.Now(now) ? Now : (w.StartUtc - now).TotalMinutes < 3 ? Soon : Text,
+            };
+            var az = w.MyAz; tb.PointerPressed += (_, _) => _link.Rotor(az);
+            _windows.Children.Add(tb);
+        }
     }
 
     List<ScatterWindow> CurrentWindows()
@@ -430,18 +467,21 @@ public sealed class VhfWindow : Window
             return;
         }
         var ws = CurrentWindows();
-        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13}" });
-        if (ws.Count == 0) { _windows.Children.Add(new TextBlock { Text = _planes.Count == 0 ? "Nessun dato sugli aerei (vedi la barra in alto)." : "Nessuna finestra nei prossimi 15 minuti.", Foreground = Muted }); return; }
+        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13} {Lang.T("zona forte"),10}" });
+        var (gMe, gDx) = (Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator));
+        if (ws.Count == 0) { _windows.Children.Add(new TextBlock { Text = _planes.Count == 0 ? "Nessun dato sugli aerei (vedi la barra in alto)." : "Nessuna finestra nei prossimi 15 minuti.", Foreground = Muted }); if (_planes.Count > 0) RenderSides(gDx, now); return; }
         foreach (var w in ws.Take(30))
         {
+            int strong = SideScatter.StrongSeconds(gMe, gDx, w, BandMHz);
             var tb = new TextBlock
             {
                 FontFamily = Mono,
-                Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.AltM / 0.3048 / 100,4:000} {w.CrossKm,9:0.0} km {w.MyElev,5:0.0}°/{w.DxElev,4:0.0}°",
+                Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.AltM / 0.3048 / 100,4:000} {w.CrossKm,9:0.0} km {w.MyElev,5:0.0}°/{w.DxElev,4:0.0}° {(strong > 0 ? strong + "s" : "–"),10}",
                 Foreground = w.Now(now) ? Now : (w.StartUtc - now).TotalMinutes < 3 ? Soon : Text,
             };
             _windows.Children.Add(tb);
         }
+        RenderSides(gDx, now);
     }
 
     void UpdateStatus()

@@ -72,15 +72,16 @@ la radio non è collegata	电台未连接
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF 校准：电台频率附近没有强信号
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	已在 {0} 下校准 IF：修正 {1} Hz（原偏移 {2} Hz）
 Panadapter dall'audio della radio: {0}	来自电台音频的全景显示：{0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF 仅在 CW 和 RTTY 下有效
+la IF 12 kHz vale solo in CW	IF 12 kHz 仅适用于 CW
 Panadapter dalla IF 12 kHz: {0}	来自 IF 12 kHz 的全景显示：{0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	需要通过 USB 电缆连接的 Icom IC-7300、IC-7300MK2、IC-705 或 IC-9700
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	请在 设置 › 电台 中开启“共用端口（内部桥接）”
-funziona solo in CW	仅在 CW 下工作
 non durante la trasmissione	发射期间不可用
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}：请手动设置 MENU › SET › Connectors › USB AF/IF Output › Output Select = IF（用完后改回 AF）
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	电台未确认 USB 输出为 {0}：请在 MENU › SET › Connectors 中检查
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz：电脑耳机不可用 — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	电台未返回 CW，已停止发射：{0}
-la IF 12 kHz vale solo in CW	IF 12 kHz 仅适用于 CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	电台未返回 {0}，已停止发射：{1}
+La radio era rimasta in AM: rimessa in {0}	电台停留在 AM：已恢复为 {0}
 IOTA ({0} gruppi)	IOTA（{0} 个组）
 {0} — elenco IOTA assente (groups.json)	{0} — 缺少 IOTA 列表 (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	缺少 IOTA 列表：请从 iota-world.org (Downloads) 下载 groups.json 和 dxcc_matches_one_iota.json，放入 {0} — 设置 › 数据库
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	已知电台的网
 TCI (SunSDR e compatibili)	TCI（SunSDR 及兼容设备）
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR 的 DLL，仅限 Windows）
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	电台频谱（Icom、Kenwood、Yaesu 频谱示波器，IP-TRX-CTRL）
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB 电缆连接的 Icom 的 IF 12 kHz（仅 CW，测试版）
+IF 12 kHz di una Icom sul cavo USB (beta)	USB 电缆连接的 Icom 的 IF 12 kHz（测试版）
 Audio della radio (circa 3 kHz)	电台音频（约 3 kHz）
 diritto	正向
 rovesciato	反向
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	SSB 的 IF 修正 (Hz)
 Correzione IF in RTTY e digitali (Hz)	RTTY 和数字模式的 IF 修正 (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz：修正 (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	信号源“IF 12 kHz”：USB 电缆连接的 IC-7300、IC-7300MK2、IC-705 和 IC-9700。电台以 AM 接收（带宽 10 kHz），每次发送报文时返回 CW；CW 从电脑耳机收听。关闭时电台恢复原状。在 IC-9700 上需在菜单中手动切换输出。
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	信号源“IF 12 kHz”：USB 电缆连接的 IC-7300、IC-7300MK2、IC-705 和 IC-9700。电台以 AM 接收（带宽 10 kHz），每次发送报文时返回 CW；CW 从电脑耳机收听。关闭时电台恢复原状。
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz：频谱反转
 scambia sopra e sotto	上下对调
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz：也用于 RTTY（测试版）
+la radio riceve in AM e torna in RTTY per ogni messaggio	电台以 AM 接收，每次发送报文时回到 RTTY
 Panadapter nel modulo VHF	VHF 模块中的全景显示
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF 模块打开其全景显示时，把 SDR 让给它
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay 或 IC-7610 同一时间只能由一个程序打开。勾选：VHF 模块打开全景显示时，此处的会关闭（从 SDR 接收 CW 也停止）；在此重新打开即可从模块收回。不勾选：模块的请求会被拒绝。
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	休息无效：请输入�
 Elenco	列表
 Tara qui	在此校准
 Riapri	重新打开
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF 竞赛：显示一栏提到频率的 ON4KST 消息和该波段的 spot
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF 竞赛：含频率的 ON4KST 消息和本波段 spot。HF 的 RUN 和异频时：谁在呼叫你
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	电台的 IF：请准确调谐到一个强台站（SSB 和 RTTY 下用载波，调到零拍）后按下。程序会测量其显示位置的偏移，并保存为此模式的修正值
 Riapri con {0}	用 {0} 重新打开
 YA-CONTEST — panadapter fermo	YA-CONTEST — 全景显示已停止
+Chi ti chiama ({0}) · clic = ascolta lì	正在呼叫你 ({0}) · 单击 = 到那里收听
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	单击：在那里收听，呼号填入输入框；发射频率不变
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	还没有。skimmer 会在这里列出接收带宽内呼叫你的电台。
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST（{0}）和集群（{1}）· {2} · 单击 = QSY
 Clic: QSY a {0} kHz e {1} nel campo	单击：QSY 到 {0} kHz 并将 {1} 放入输入栏
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	此波段没有带频率的 ON4KST 消息，也没有 spot（聊天来自 YA-CONTEST-VHF 模块）。
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi（无需密钥，�
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	向 AirScout 查询（UDP；请在 AirScout 选项中启用服务器）
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	下载沿路径的 Copernicus 地形（每平方度约 3–6 MB）
 Alta risoluzione GLO-30 (circa 10 volte più grande)	高分辨率 GLO-30（约大 10 倍）
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	侧向反射（测试版）：也包括偏离直线但双方都能看到的飞机
 File .feed di AirScout	AirScout 的 .feed 文件
 Il file non contiene le impostazioni di un server VRS.	该文件不包含 VRS 服务器的设置。
 Importato il server {0} (utente e password restano solo in questo computer).	已导入服务器 {0}（用户和密码只保存在本机）。
@@ -3098,13 +3105,19 @@ da collegare su {0}	待在 {0} 通联
 aerei: {0} da {1}	飞机：{0}，来自 {1}
 aerei: nessuna fonte disponibile{0}	飞机：没有可用来源{0}
 aerei: {0}	飞机：{0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	侧向反射（测试版）— 双方都对准飞机，而不是对方电台。单击 = 转动你的天线
+Nessun aereo laterale nei prossimi 15 minuti.	未来 15 分钟内没有侧向飞机。
+durata	时长
+volo	航班
+az. mio/DX	方位 我/DX
+piega	偏角
+perdita	损耗
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	请在用户列表中选择一个电台（或在 YA-CONTEST 中输入呼号）。
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — 离路径最近的飞机（潜势 100 = 现在，50 = 可能到达）
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  潜势 {3}  {4} 分钟后
-durata	时长
-volo	航班
 dal percorso	距路径
 elev. mia/DX	仰角 我方/DX
+zona forte	强区
 Nessun dato sugli aerei (vedi la barra in alto).	没有飞机数据（见顶部栏）。
 Nessuna finestra nei prossimi 15 minuti.	未来 15 分钟内没有窗口。
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST：{0} {1} · {2} · 波段 {3}

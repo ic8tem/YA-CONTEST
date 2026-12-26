@@ -952,7 +952,11 @@ Vid öppning fylls vattenfallet uppifrån: nedanför finns palettens lägsta fä
 - **Verso dello spettro sulla IF** (Spektrumets riktning på IF): om en station högre upp än radion syns nedanför, välj motsatt riktning;
 - **Tara qui** (Kalibrera här): radion flyttar IF lite beroende på trafiksätt och filter. Ställ in en stark station noga (i SSB och RTTY en bärvåg, på nollsvävning) och tryck på **Tara qui** i panadapterns rad: programmet mäter skillnaden och sparar den för det trafiksättet. Korrektionerna kan också skrivas in för hand i inställningarna.
 
-**Icoms IF på 12 kHz (endast CW, beta).** IC-7300, IC-7300MK2, IC-705 och IC-9700 kan skicka en IF på 12 kHz över USB-kabeln i stället för ljudet. Med källan «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz från en Icom på USB-kabeln) syns och avkodas ungefär 10 kHz runt radions frekvens. Den här utgången ligger efter filtret, som är smalt i CW: därför tar radion emot i **AM** och går tillbaka till **CW** vid varje meddelande, sedan åter till AM. Meddelandet startar därför med en liten fördröjning. CW lyssnar man på i datorns hörlurar, inte från radion. När du lämnar CW eller stänger panadaptern återgår radion till hur den var. På IC-9700 ändras utgången för hand: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icoms IF på 12 kHz (beta).** IC-7300, IC-7300MK2, IC-705 och IC-9700 kan skicka en IF på 12 kHz över USB-kabeln i stället för ljudet. Med källan «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz från en Icom på USB-kabeln) syns och avkodas ungefär 10 kHz runt radions frekvens. Den här utgången ligger efter filtret, som är smalt i CW: därför tar radion emot i **AM** och går tillbaka till **CW** vid varje meddelande, sedan åter till AM. Meddelandet startar därför med en liten fördröjning. CW lyssnar man på i datorns hörlurar, inte från radion. När du lämnar CW eller stänger panadaptern återgår radion till hur den var.
+
+**IF slås på och av med trafiksättet.** När du går till CW läser programmet i radion om USB-utgången redan står på IF och ändrar den bara om det behövs. När du lämnar CW ställer det tillbaka den till ljud (AF) och kontrollerar att radion har gjort det. Tillbaka i CW slås IF på igen av sig själv. Om programmet stängdes fel och radion blev kvar i AM ställer det tillbaka den till CW vid nästa start och talar om det. Med **Icom IF 12 kHz: anche in RTTY (beta)** gäller allt detta även RTTY.
+
+**Vem som ropar dig i split.** På HF, i RUN och med split på, visar kolumnen **Elenco** i panadaptern vem som ropar dig: signal, frekvens och styrka. Först multiplar och nya; redan körda står i grått längst ner. Med ett klick lyssnar du där och signalen hamnar i fältet; sändningen ligger kvar. Skimmern måste vara på.
 
 **Radions ljud.** Visar bara filtrets cirka 3 kHz. Det är reservlösningen när allt annat saknas; där arbetar ljudskimmern (kapitel 7).
 
@@ -1704,6 +1708,8 @@ Under användarna finns panelen **Sked**. Modulen läser meddelandena mellan dig
 ### Aircraft scatter
 
 När en station är vald letar modulen efter de flygplan som under de närmaste 15 minuterna passerar över radiohorisonten för er båda, nära vägen (korridor på 25 km). För varje plan visas start, längd, flight, flygnivå, avstånd från vägen och elevationen sedd från dig och från DX:en. I lila de fönster som är öppna nu, i rött de som öppnas inom 3 minuter. **Testo AS in chat** (AS-text i chatten) förbereder ett meddelande med nästa fönster, att läsa igenom och skicka.
+
+**Zona forte** säger under hur många sekunder flygplanet passerar mycket nära linjen mellan de två stationerna, där reflexionen är mycket starkare: mitt på en sträcka på 650 km är det ungefär 5 km åt varje sida på 144 MHz och 1,7 km på 432 MHz. **Riflessi laterali (beta)**, som slås på i inställningarna, hjälper när ett berg stänger den direkta linjen: den visar flygplan vid sidan av linjen som båda stationerna ser. Ni måste båda rikta mot flygplanet, inte mot den andra stationen; ett klick på raden vrider din antenn. Förlusten har två uppskattningar, en optimistisk och en försiktig, eftersom mätningar ännu saknas. Berg räknas bara med Copernicus-terrängen; med AirScout aktivt visas inte listan.
 
 Källorna för flygplanen, provade i denna ordning:
 

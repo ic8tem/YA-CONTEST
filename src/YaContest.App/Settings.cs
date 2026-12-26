@@ -167,6 +167,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool PanIf12Invert { get; set; }
     /// <summary>La IF è stata messa sul cavo USB e non ancora tolta (programma chiuso male): da rimettere sull'audio.</summary>
     public bool Icom12kToRestore { get; set; }
+    /// <summary>Filtro AM (Hz) che la radio aveva prima della IF 12 kHz, ancora da rimettere; 0 = niente.</summary>
+    public int Icom12kAmFilterHz { get; set; }
+    /// <summary>Modo in cui rimettere la radio lasciata in AM per la IF 12 kHz ("CW", "RTTY"); vuoto = niente da rimettere.</summary>
+    public string Icom12kMode { get; set; } = "";
+    /// <summary>IF 12 kHz anche in RTTY (beta): se no solo in CW.</summary>
+    public bool PanIf12Rtty { get; set; }
     /// <summary>TCI: ricevitore (0 = il primo) e campioni al secondo dell'I/Q (48000, 96000, 192000, 384000). L'indirizzo è TciAddress.</summary>
     public int TciIqReceiver { get; set; }
     public int TciIqRate { get; set; } = 192000;

@@ -127,6 +127,7 @@ public sealed partial class AppServices
         if (!sp.Repeated && KnownForPicker(sp.Call) == false) return;
         double rf = Math.Round(CwAudioToKHz(sp.OffsetHz), 2); string note = SpotNote(sp.Decoded, sp.Uncertain);
         if (!sp.Beacon && !VerifySkimCall(sp.Call, "CW", rf, sp.Repeated, true, ref note)) return;
+        if (!sp.Beacon) _callers.Heard(new(sp.Call, rf, sp.SnrDb, note.Contains('?'), "CW", DateTime.UtcNow), sp.Calling);
         NoteSkimUncertain(sp.Call, sp.Uncertain, sp.Uncertain ? ResolveCalls(new[] { sp.Decoded.Length > 0 ? sp.Decoded : sp.Call }, YaContest.Core.Data.ConfusionMode.CW) : null);
         if (PublishSkimSpot(rf, sp.Call, "SKM", $"{sp.Wpm:0} WPM {sp.SnrDb:0} dB" + (sp.Why.Length > 0 ? $" ({sp.Why})" : "") + note, sp.Beacon)) _askimDecodes++;
     }

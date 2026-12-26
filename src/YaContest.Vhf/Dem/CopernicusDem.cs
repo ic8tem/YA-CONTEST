@@ -211,6 +211,31 @@ public sealed class CopernicusDem
     }
 
     /// <summary>
+    /// Stazione col suo orizzonte a 360° (un valore al grado), dal terreno fino a 200 km. Dove le tessere mancano vale la terra
+    /// liscia. Serve a guardare centinaia di aerei in ogni direzione senza rifare il profilo per ciascuno.
+    /// </summary>
+    public ScatterStation Station(GeoPoint st, double antM, double k = 4.0 / 3)
+    {
+        var missing = new HashSet<(int, int)>();
+        double Ground(GeoPoint p)
+        {
+            var key = ((int)Math.Floor(p.Lat), (int)Math.Floor(p.Lon));
+            if (missing.Contains(key)) return 0;
+            if (Elevation(p.Lat, p.Lon) is { } g) return g;
+            missing.Add(key); return 0;   // non si torna sul disco per ogni punto
+        }
+        double h1 = Ground(st) + antM, re = Geo.R * k; var hor = new double[360];
+        for (int az = 0; az < 360; az++)
+        {
+            double top = Math.Tan(ScatterStation.SmoothHorizon(h1, k) * Math.PI / 180);
+            for (double x = 0.25; x < 200; x += x < 20 ? 0.25 : x < 60 ? 0.5 : 1.0)
+                if (Ground(Geo.Destination(st, az, x)) is > 0 and var g) top = Math.Max(top, (g - h1) / 1000 / x - x / (2 * re));
+            hor[az] = Math.Atan(top) * 180 / Math.PI;
+        }
+        return new ScatterStation(st, h1, hor);
+    }
+
+    /// <summary>
     /// Linea di vista dalla stazione (suolo + antenna) all'aereo (quota s.l.m.), con curvatura e rifrazione (raggio k·R):
     /// ostruita se terreno + rigonfiamento supera il raggio retto. Passo 250 m nei primi 20 km, poi 500 m, poi 1 km; al
     /// massimo 200 km. Tessere mancanti = terra liscia.

@@ -72,15 +72,16 @@ la radio non è collegata	الجهاز غير متصل
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	معايرة IF: لا توجد إشارة قوية قرب تردد الجهاز
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	تمت معايرة IF في {0}: التصحيح {1} Hz (كانت مزاحة بمقدار {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter من صوت الجهاز: {0}
+la IF 12 kHz vale solo in CW e RTTY	يعمل IF 12 kHz في CW وRTTY فقط
+la IF 12 kHz vale solo in CW	IF 12 kHz صالحة في CW فقط
 Panadapter dalla IF 12 kHz: {0}	Panadapter من IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	يلزم جهاز Icom IC-7300 أو IC-7300MK2 أو IC-705 أو IC-9700 على كابل USB
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	فعّل «منفذ مشترك (الجسر الداخلي)» في الإعدادات › الجهاز
-funziona solo in CW	يعمل في CW فقط
 non durante la trasmissione	ليس أثناء الإرسال
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: اضبط يدويًا MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (ثم أعده إلى AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	لا يؤكد الجهاز خرج USB على {0}: تحقق منه في MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: سماعات الحاسوب غير متاحة — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	لم يعد الجهاز إلى CW، أُوقف الإرسال: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz صالحة في CW فقط
+La radio non è tornata in {0}, trasmissione fermata: {1}	لم يعد الجهاز إلى {0}، أُوقف الإرسال: {1}
+La radio era rimasta in AM: rimessa in {0}	بقي الجهاز على AM: أُعيد إلى {0}
 IOTA ({0} gruppi)	IOTA ({0} مجموعة)
 {0} — elenco IOTA assente (groups.json)	{0} — قائمة IOTA غير موجودة (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	قائمة IOTA غير موجودة: نزّل groups.json وdxcc_matches_one_iota.json من iota-world.org (Downloads) وضعهما في {0} — الإعدادات › قواعد البيانات
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	يدور تلقا�
 TCI (SunSDR e compatibili)	TCI (SunSDR والأجهزة المتوافقة)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (ملف DLL لـ Winrad/HDSDR، على Windows فقط)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	طيف الجهاز (سكوب Icom وKenwood وYaesu، IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz من جهاز Icom على كابل USB (CW فقط، beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz من جهاز Icom على كابل USB (beta)
 Audio della radio (circa 3 kHz)	صوت الجهاز (نحو 3 kHz)
 diritto	مباشر
 rovesciato	معكوس
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	تصحيح IF في SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	تصحيح IF في RTTY والرقمية (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: التصحيح (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	المصدر «IF 12 kHz»: أجهزة IC-7300 وIC-7300MK2 وIC-705 وIC-9700 على كابل USB. يستقبل الجهاز في AM (عرض نطاق 10 kHz) ويعود إلى CW مع كل رسالة؛ ويُسمع CW من سماعات الحاسوب. عند الإغلاق يعود الجهاز كما كان. في IC-9700 يُغيَّر المخرج يدويًا من القائمة.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	المصدر «IF 12 kHz»: أجهزة IC-7300 وIC-7300MK2 وIC-705 وIC-9700 على كابل USB. يستقبل الجهاز في AM (عرض نطاق 10 kHz) ويعود إلى CW مع كل رسالة؛ ويُسمع CW من سماعات الحاسوب. عند الإغلاق يعود الجهاز كما كان.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: طيف معكوس
 scambia sopra e sotto	يبدّل بين الأعلى والأسفل
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: في RTTY أيضًا (تجريبي)
+la radio riceve in AM e torna in RTTY per ogni messaggio	يستقبل الجهاز في AM ويعود إلى RTTY لكل رسالة
 Panadapter nel modulo VHF	Panadapter في وحدة VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	سلّم الـ SDR لوحدة YA-CONTEST-VHF عندما تفتح panadapter لديها
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	لا يمكن إلا لبرنامج واحد في كل مرة فتح SDRplay أو IC-7610. مع العلامة: عندما تفتح وحدة VHF الـ panadapter يُغلق هنا (وكذلك استقبال CW من الـ SDR)؛ وإعادة فتحه هنا تستعيده من الوحدة. بلا علامة: تتلقى الوحدة رفضًا.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	استراحة غير ص�
 Elenco	القائمة
 Tara qui	عاير هنا
 Riapri	أعد الفتح
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	مسابقات VHF: عمود برسائل ON4KST التي تذكر ترددًا وبـ spot الحزمة
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	مسابقات VHF: رسائل ON4KST التي فيها تردد وسبوتات النطاق. في HF مع RUN وsplit: من يناديك
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF الجهاز: اضبط بدقة على محطة قوية (في SSB وRTTY على موجة حاملة، عند الضربة الصفرية) ثم اضغط. يقيس البرنامج مقدار إزاحتها الظاهرة ويحفظ التصحيح لهذا النمط
 Riapri con {0}	أعد الفتح باستخدام {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — الـ panadapter متوقف
+Chi ti chiama ({0}) · clic = ascolta lì	ينادونك ({0}) · نقرة = استمع هناك
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	نقرة: تستمع هناك ويدخل النداء في الحقل؛ ويبقى الإرسال في مكانه
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	لا أحد بعد. يضع السكيمر هنا من يناديك في النطاق المستقبَل.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) والكلاستر ({1}) · {2} · نقرة = QSY
 Clic: QSY a {0} kHz e {1} nel campo	نقرة: QSY إلى {0} kHz و{1} في الحقل
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	لا توجد رسائل ON4KST فيها تردد ولا spot على هذه الحزمة (تصل الدردشة من وحدة YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (بلا مفتاح
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	الطلب من AirScout (UDP؛ فعّل الخادم في خيارات AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	تنزيل تضاريس Copernicus على طول المسار (نحو 3–6 MB لكل درجة مربعة)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	دقة عالية GLO-30 (أكبر بنحو 10 مرات)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	انعكاسات جانبية (تجريبي): أيضًا الطائرات خارج الخط التي تراها المحطتان
 File .feed di AirScout	ملف .feed من AirScout
 Il file non contiene le impostazioni di un server VRS.	الملف لا يحتوي على إعدادات خادم VRS.
 Importato il server {0} (utente e password restano solo in questo computer).	استُورد الخادم {0} (يبقى المستخدم وكلمة المرور على هذا الحاسوب فقط).
@@ -3098,13 +3105,19 @@ da collegare su {0}	لم يُتصل به على {0}
 aerei: {0} da {1}	الطائرات: {0} من {1}
 aerei: nessuna fonte disponibile{0}	الطائرات: لا مصدر متاح{0}
 aerei: {0}	الطائرات: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	انعكاسات جانبية (تجريبي) — وجّها كلاكما الهوائي نحو الطائرة لا نحو المحطة الأخرى. نقرة = أدر هوائيك
+Nessun aereo laterale nei prossimi 15 minuti.	لا طائرات جانبية خلال 15 دقيقة القادمة.
+durata	المدة
+volo	الرحلة
+az. mio/DX	سمت أنا/DX
+piega	زاوية
+perdita	الفقد
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	اختر محطة من قائمة المستخدمين (أو اكتب النداء في YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — الطائرات الأقرب إلى المسار (الإمكانية 100 = الآن، 50 = قد تصل إليه)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  الإمكانية {3}  بعد {4} دقيقة
-durata	المدة
-volo	الرحلة
 dal percorso	عن المسار
 elev. mia/DX	ارتفاع لي/DX
+zona forte	منطقة قوية
 Nessun dato sugli aerei (vedi la barra in alto).	لا بيانات عن الطائرات (انظر الشريط في الأعلى).
 Nessuna finestra nei prossimi 15 minuti.	لا نافذة خلال الـ 15 دقيقة القادمة.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · الحزمة {3}

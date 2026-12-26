@@ -952,7 +952,11 @@ La deschidere cascada se umple de sus: dedesubt este culoarea cea mai joasă a p
 - **Verso dello spettro sulla IF** (Sensul spectrului pe IF): dacă o stație aflată mai sus de frecvența stației tale apare mai jos, alege sensul opus;
 - **Tara qui** (Calibrează aici): stația deplasează puțin IF în funcție de mod și de filtru. Acordează bine o stație puternică (în SSB și RTTY o purtătoare, la bătaie zero) și apasă **Tara qui** în bara panadapterului: programul măsoară diferența și o salvează pentru acel mod. Corecțiile se pot scrie și manual în setări.
 
-**IF de 12 kHz la Icom (doar CW, beta).** IC-7300, IC-7300MK2, IC-705 și IC-9700 pot trimite pe cablul USB o IF de 12 kHz în locul audio-ului. Cu sursa «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz a unui Icom pe cablul USB) se văd și se decodează circa 10 kHz în jurul frecvenței stației. Această ieșire vine după filtru, care în CW este îngust: de aceea stația recepționează în **AM** și revine în **CW** la fiecare mesaj, apoi din nou în AM. Mesajul pleacă deci cu o mică întârziere. CW-ul se ascultă în căștile PC-ului, nu din stație. La ieșirea din CW sau la închiderea panadapterului stația revine cum era. La IC-9700 ieșirea se schimbă manual: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF de 12 kHz la Icom (beta).** IC-7300, IC-7300MK2, IC-705 și IC-9700 pot trimite pe cablul USB o IF de 12 kHz în locul audio-ului. Cu sursa «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz a unui Icom pe cablul USB) se văd și se decodează circa 10 kHz în jurul frecvenței stației. Această ieșire vine după filtru, care în CW este îngust: de aceea stația recepționează în **AM** și revine în **CW** la fiecare mesaj, apoi din nou în AM. Mesajul pleacă deci cu o mică întârziere. CW-ul se ascultă în căștile PC-ului, nu din stație. La ieșirea din CW sau la închiderea panadapterului stația revine cum era.
+
+**IF se aprinde și se stinge odată cu modul.** Când treci în CW, programul citește din radio dacă ieșirea USB este deja pe IF și o schimbă doar dacă e nevoie. Când ieși din CW, o readuce pe audio (AF) și verifică dacă radioul a făcut-o. Revenind în CW, IF se reaprinde singură. Dacă programul s-a închis greșit și radioul a rămas în AM, la următoarea pornire îl readuce în CW și anunță. Cu **Icom IF 12 kHz: anche in RTTY (beta)** toate acestea sunt valabile și pentru RTTY.
+
+**Cine te cheamă în split.** În HF, în RUN și cu split-ul pornit, coloana **Elenco** a panadapterului arată cine te cheamă: indicativ, frecvență și tărie. Întâi multiplicatorii și cei noi; cei deja lucrați sunt gri, la sfârșit. Cu un clic asculți acolo și indicativul intră în câmp; emisia rămâne unde este. Skimmerul trebuie să fie pornit.
 
 **Audio-ul stației.** Arată doar cei circa 3 kHz ai filtrului. Este soluția de rezervă când lipsește tot restul; acolo lucrează skimmerul audio (capitolul 7).
 
@@ -1704,6 +1708,8 @@ Sub utilizatori este panoul **Sked**. Modulul citește mesajele dintre tine și 
 ### Aircraft scatter
 
 Odată aleasă o stație, modulul caută avioanele care în următoarele 15 minute trec deasupra orizontului radio al amândurora, aproape de traseu (coridor de 25 km). Pentru fiecare arată începutul, durata, zborul, nivelul de zbor, distanța față de traseu și elevația văzută de tine și de DX. În violet ferestrele deschise acum, în roșu cele care se deschid în 3 minute. **Testo AS in chat** (Text AS în chat) pregătește un mesaj cu următoarea fereastră, de recitit și trimis.
+
+**Zona forte** spune câte secunde trece avionul foarte aproape de linia dintre cele două stații, unde reflexia este mult mai puternică: la jumătatea unui traseu de 650 km sunt circa 5 km pe fiecare parte la 144 MHz și 1,7 km la 432 MHz. **Riflessi laterali (beta)**, de pornit în setări, ajută când un munte închide linia directă: listează avioanele din afara liniei văzute de ambele stații. Trebuie să îndreptați amândoi antenele spre avion, nu spre cealaltă stație; un clic pe rând rotește antena ta. Pierderea are două estimări, una optimistă și una prudentă, pentru că încă lipsesc măsurători. Munții contează doar cu relieful Copernicus; cu AirScout activ lista nu apare.
 
 Sursele avioanelor, încercate în această ordine:
 

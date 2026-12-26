@@ -952,7 +952,11 @@ Po otevření se vodopád plní shora: dole je nejnižší barva palety, dokud h
 - **Verso dello spettro sulla IF** (Směr spektra na IF): pokud se stanice výše než transceiver zobrazuje níže, zvolte opačný směr;
 - **Tara qui** (Kalibrovat zde): transceiver posouvá IF trochu podle módu a filtru. Přesně nalaďte silnou stanici (v SSB a RTTY nosnou, do nulového zázněje) a stiskněte **Tara qui** v liště panadapteru: program změří rozdíl a uloží ho pro daný mód. Korekce lze také zadat ručně v nastavení.
 
-**IF 12 kHz u transceiverů Icom (jen CW, beta).** IC-7300, IC-7300MK2, IC-705 a IC-9700 mohou po USB kabelu posílat místo audia IF na 12 kHz. Se zdrojem «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz z Icom po USB kabelu) se zobrazí a dekóduje asi 10 kHz kolem kmitočtu transceiveru. Tento výstup je až za filtrem, který je v CW úzký: proto transceiver přijímá v **AM** a při každé zprávě se vrací do **CW**, potom znovu do AM. Zpráva se tedy spustí s malým zpožděním. CW se poslouchá ve sluchátkách PC, ne z transceiveru. Po opuštění CW nebo zavření panadapteru se transceiver vrátí do původního stavu. U IC-9700 se výstup mění ručně: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF 12 kHz u transceiverů Icom (beta).** IC-7300, IC-7300MK2, IC-705 a IC-9700 mohou po USB kabelu posílat místo audia IF na 12 kHz. Se zdrojem «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz z Icom po USB kabelu) se zobrazí a dekóduje asi 10 kHz kolem kmitočtu transceiveru. Tento výstup je až za filtrem, který je v CW úzký: proto transceiver přijímá v **AM** a při každé zprávě se vrací do **CW**, potom znovu do AM. Zpráva se tedy spustí s malým zpožděním. CW se poslouchá ve sluchátkách PC, ne z transceiveru. Po opuštění CW nebo zavření panadapteru se transceiver vrátí do původního stavu.
+
+**IF se zapíná a vypíná s druhem provozu.** Při přechodu na CW program přečte z rádia, zda je výstup USB už na IF, a změní ho jen v případě potřeby. Při opuštění CW ho vrátí na zvuk (AF) a ověří, že to rádio provedlo. Po návratu do CW se IF zapne sama. Pokud se program ukončil chybně a rádio zůstalo v AM, při dalším spuštění ho vrátí do CW a oznámí to. S volbou **Icom IF 12 kHz: anche in RTTY (beta)** to vše platí i pro RTTY.
+
+**Kdo vás volá ve splitu.** Na KV, v RUN a se zapnutým splitem ukazuje sloupec **Elenco** v panadaptéru, kdo vás volá: značku, kmitočet a sílu. Nejdřív násobiče a nové stanice; už udělané jsou šedé na konci. Kliknutím posloucháte tam a značka jde do pole; vysílání zůstává na místě. Skimmer musí být zapnutý.
 
 **Audio transceiveru.** Ukazuje jen asi 3 kHz filtru. Je to záložní řešení, když chybí vše ostatní; tam pracuje audio skimmer (kapitola 7).
 
@@ -1704,6 +1708,8 @@ Pod uživateli je panel **Sked**. Modul čte zprávy mezi vámi a jinou stanicí
 ### Aircraft scatter
 
 Po výběru stanice modul hledá letadla, která v příštích 15 minutách přeletí nad rádiovým horizontem obou stanic poblíž trasy (koridor 25 km). U každého ukáže začátek, trvání, let, letovou hladinu, vzdálenost od trasy a elevaci z vašeho pohledu a z pohledu DX. Fialově okna otevřená právě teď, červeně ta, která se otevřou do 3 minut. **Testo AS in chat** (Text AS do chatu) připraví zprávu s příštím oknem, kterou si přečtete a odešlete.
+
+**Zona forte** říká, kolik sekund letadlo letí velmi blízko spojnice obou stanic, kde je odraz mnohem silnější: v polovině trasy 650 km je to asi 5 km na každou stranu na 144 MHz a 1,7 km na 432 MHz. **Riflessi laterali (beta)**, zapíná se v nastavení, pomáhá, když přímou linii uzavírá hora: vypíše letadla mimo linii, která vidí obě stanice. Oba musíte mířit na letadlo, ne na druhou stanici; kliknutí na řádek otočí vaši anténu. Ztráta má dva odhady, optimistický a opatrný, protože měření zatím chybí. Hory se počítají jen s terénem Copernicus; při aktivním AirScoutu se seznam nezobrazí.
 
 Zdroje letadel, zkoušené v tomto pořadí:
 

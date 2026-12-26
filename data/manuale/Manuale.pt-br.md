@@ -952,7 +952,11 @@ Ao abrir, a cascata se enche de cima: embaixo fica a cor mais baixa da paleta at
 - **Verso dello spettro sulla IF** (Sentido do espectro na IF): se uma estação acima da frequência do rádio aparecer abaixo, escolha o sentido oposto;
 - **Tara qui** (Calibrar aqui): o rádio desloca um pouco a IF conforme o modo e o filtro. Sintonize bem uma estação forte (em SSB e RTTY uma portadora, em batimento zero) e pressione **Tara qui** na barra do panadapter: o programa mede a diferença e a salva para aquele modo. As correções também podem ser escritas à mão nas configurações.
 
-**IF de 12 kHz dos Icom (só CW, beta).** O IC-7300, o IC-7300MK2, o IC-705 e o IC-9700 podem enviar pelo cabo USB uma IF de 12 kHz no lugar do áudio. Com a fonte «IF 12 kHz di una Icom sul cavo USB» (IF de 12 kHz de um Icom pelo cabo USB) veem-se e decodificam-se cerca de 10 kHz em torno da frequência do rádio. Essa saída vem depois do filtro, que em CW é estreito: por isso o rádio recebe em **AM** e volta para **CW** a cada mensagem, depois de novo para AM. Assim, a mensagem parte com um pequeno atraso. O CW é ouvido nos fones do PC, não no rádio. Ao sair do CW ou fechar o panadapter, o rádio volta a ficar como estava. No IC-9700 a saída é trocada à mão: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF de 12 kHz dos Icom (beta).** O IC-7300, o IC-7300MK2, o IC-705 e o IC-9700 podem enviar pelo cabo USB uma IF de 12 kHz no lugar do áudio. Com a fonte «IF 12 kHz di una Icom sul cavo USB» (IF de 12 kHz de um Icom pelo cabo USB) veem-se e decodificam-se cerca de 10 kHz em torno da frequência do rádio. Essa saída vem depois do filtro, que em CW é estreito: por isso o rádio recebe em **AM** e volta para **CW** a cada mensagem, depois de novo para AM. Assim, a mensagem parte com um pequeno atraso. O CW é ouvido nos fones do PC, não no rádio. Ao sair do CW ou fechar o panadapter, o rádio volta a ficar como estava.
+
+**A IF liga e desliga com o modo.** Quando você passa para CW, o programa lê no rádio se a saída USB já está em IF e só a muda se for preciso. Quando você sai do CW, ele a volta para áudio (AF) e confere se o rádio fez isso. Ao voltar ao CW a IF liga sozinha. Se o programa fechou mal e o rádio ficou em AM, na próxima abertura ele o coloca de volta em CW e avisa. Com **Icom IF 12 kHz: anche in RTTY (beta)** tudo isso vale também para RTTY.
+
+**Quem chama você em split.** Em HF, em RUN e com o split ligado, a coluna **Elenco** do panadapter mostra quem está chamando: indicativo, frequência e força. Primeiro os multiplicadores e os novos; os já trabalhados ficam em cinza, no fim. Com um clique a escuta vai para lá e o indicativo entra no campo; a transmissão fica onde está. O skimmer precisa estar ligado.
 
 **Áudio do rádio.** Mostra só os cerca de 3 kHz do filtro. É o fallback quando falta todo o resto; ali trabalha o skimmer de áudio (capítulo 7).
 
@@ -1704,6 +1708,8 @@ Embaixo dos usuários fica o painel **Sked**. O módulo lê as mensagens entre v
 ### Aircraft scatter
 
 Escolhida uma estação, o módulo procura os aviões que nos próximos 15 minutos passam acima do horizonte de rádio de ambas, perto do percurso (corredor de 25 km). Para cada um mostra o início, a duração, o voo, o nível de voo, a distância do percurso e a elevação vista por você e pelo DX. Em roxo as janelas abertas agora, em vermelho as que abrem em até 3 minutos. **Testo AS in chat** (Texto AS no chat) prepara uma mensagem com a próxima janela, para reler e enviar.
+
+**Zona forte** diz por quantos segundos o avião passa muito perto da linha entre as duas estações, onde a reflexão é muito mais forte: no meio de um percurso de 650 km são cerca de 5 km de cada lado em 144 MHz e 1,7 km em 432 MHz. **Riflessi laterali (beta)**, a ligar nas configurações, serve quando uma montanha fecha a linha direta: lista os aviões fora da linha vistos pelas duas estações. Os dois devem apontar para o avião, não para a outra estação; um clique na linha gira sua antena. A perda tem duas estimativas, uma otimista e uma prudente, porque ainda faltam medições. As montanhas só contam com o terreno Copernicus; com o AirScout ativo a lista não aparece.
 
 As fontes dos aviões, tentadas nesta ordem:
 

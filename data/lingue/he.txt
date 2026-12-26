@@ -72,15 +72,16 @@ la radio non è collegata	המכשיר לא מחובר
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	כיול ה-IF: אין אות חזק ליד תדר המכשיר
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	ה-IF כויל ב-{0}: תיקון {1} Hz (היה מוסט ב-{2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter מהשמע של המכשיר: {0}
+la IF 12 kHz vale solo in CW e RTTY	ה-IF של 12 kHz פועל רק ב-CW וב-RTTY
+la IF 12 kHz vale solo in CW	ה-IF 12 kHz תקף רק ב-CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter מ-IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	דרוש Icom IC-7300, IC-7300MK2, IC-705 או IC-9700 בכבל USB
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	הפעילו «יציאה משותפת (גשר פנימי)» ב-הגדרות › מכשיר
-funziona solo in CW	פועל רק ב-CW
 non durante la trasmissione	לא בזמן שידור
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: הגדירו ידנית MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (ואחר כך שוב AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	המכשיר אינו מאשר את יציאת ה-USB על {0}: בדוק ב-MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: אוזניות המחשב לא זמינות — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	המכשיר לא חזר ל-CW, השידור נעצר: {0}
-la IF 12 kHz vale solo in CW	ה-IF 12 kHz תקף רק ב-CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	המכשיר לא חזר ל-{0}, השידור נעצר: {1}
+La radio era rimasta in AM: rimessa in {0}	המכשיר נשאר ב-AM: הוחזר ל-{0}
 IOTA ({0} gruppi)	IOTA ({0} קבוצות)
 {0} — elenco IOTA assente (groups.json)	{0} — רשימת IOTA חסרה (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	רשימת IOTA חסרה: הורידו את groups.json ואת dxcc_matches_one_iota.json מ-iota-world.org (Downloads) ושימו אותם ב-{0} — הגדרות › מסדי נתונים
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	מסתובב לב�
 TCI (SunSDR e compatibili)	TCI (SunSDR ותואמים)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL של Winrad/HDSDR, רק ב-Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	הספקטרום של המכשיר (סקופ Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz של Icom בכבל USB (רק CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz של Icom בכבל USB (beta)
 Audio della radio (circa 3 kHz)	השמע של המכשיר (כ-3 kHz)
 diritto	ישר
 rovesciato	הפוך
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	תיקון IF ב-SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	תיקון IF ב-RTTY ובדיגיטלי (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: תיקון (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	המקור «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 ו-IC-9700 בכבל USB. המכשיר קולט ב-AM (רוחב פס 10 kHz) וחוזר ל-CW לכל הודעה; ל-CW מאזינים באוזניות המחשב. בסגירה המכשיר חוזר למצבו הקודם. ב-IC-9700 משנים את היציאה ידנית בתפריט.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	המקור «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 ו-IC-9700 בכבל USB. המכשיר קולט ב-AM (רוחב פס 10 kHz) וחוזר ל-CW לכל הודעה; ל-CW מאזינים באוזניות המחשב. בסגירה המכשיר חוזר למצבו הקודם.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: ספקטרום הפוך
 scambia sopra e sotto	מחליף בין למעלה ולמטה
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: גם ב-RTTY (בטא)
+la radio riceve in AM e torna in RTTY per ogni messaggio	המכשיר קולט ב-AM וחוזר ל-RTTY לכל הודעה
 Panadapter nel modulo VHF	Panadapter במודול ה-VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	העברת ה-SDR למודול YA-CONTEST-VHF כשהוא פותח את ה-panadapter שלו
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	רק תוכנה אחת בכל פעם יכולה לפתוח את ה-SDRplay או את ה-IC-7610. מסומן: כשמודול ה-VHF פותח את ה-panadapter, כאן הוא נסגר (גם קליטת ה-CW מה-SDR); פתיחה מחדש כאן מחזירה אותו מהמודול. כבוי: המודול מקבל סירוב.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	הפסקה לא תקינ�
 Elenco	רשימה
 Tara qui	כיול כאן
 Riapri	פתיחה מחדש
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	תחרויות VHF: עמודה עם הודעות ON4KST שמזכירות תדר ועם ה-spot של הפס
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	תחרויות VHF: הודעות ON4KST עם תדר וספוטים בתחום. HF ב-RUN וב-split: מי קורא לך
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF של המכשיר: כוונו היטב לתחנה חזקה (ב-SSB וב-RTTY לגל נושא, באפס פעימה) ולחצו. התוכנה מודדת בכמה היא נראית מוסטת ושומרת את התיקון לאופן הזה
 Riapri con {0}	פתיחה מחדש עם {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — ה-panadapter עצר
+Chi ti chiama ({0}) · clic = ascolta lì	קוראים לך ({0}) · לחיצה = האזנה שם
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	לחיצה: מאזינים שם ואות הקריאה נכנס לשדה; השידור נשאר במקומו
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	עדיין אין איש. הסקימר מציג כאן מי קורא לך בתחום הנקלט.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) וקלאסטר ({1}) · {2} · לחיצה = QSY
 Clic: QSY a {0} kHz e {1} nel campo	לחיצה: QSY ל-{0} kHz ו-{1} בשדה
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	אין הודעות ON4KST עם תדר ואין spot בפס הזה (הצ'אט מגיע ממודול YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (ללא מפתח, 
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	בקשה מ-AirScout (UDP; הפעילו את השרת באפשרויות של AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	הורדת פני השטח של Copernicus לאורך הנתיב (כ-3–6 MB למעלה רבועה)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	רזולוציה גבוהה GLO-30 (גדול פי 10 בערך)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	החזרות צד (בטא): גם מטוסים מחוץ לקו ששתי התחנות רואות
 File .feed di AirScout	קובץ .feed של AirScout
 Il file non contiene le impostazioni di un server VRS.	הקובץ לא מכיל הגדרות של שרת VRS.
 Importato il server {0} (utente e password restano solo in questo computer).	השרת {0} יובא (המשתמש והסיסמה נשארים רק במחשב הזה).
@@ -3098,13 +3105,19 @@ da collegare su {0}	לעבודה ב-{0}
 aerei: {0} da {1}	מטוסים: {0} מ-{1}
 aerei: nessuna fonte disponibile{0}	מטוסים: אין מקור זמין{0}
 aerei: {0}	מטוסים: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	החזרות צד (בטא) — כוונו שניכם אל המטוס, לא אל התחנה השנייה. לחיצה = סיבוב האנטנה שלך
+Nessun aereo laterale nei prossimi 15 minuti.	אין מטוס צדדי ב-15 הדקות הקרובות.
+durata	משך
+volo	טיסה
+az. mio/DX	אז' אני/DX
+piega	זווית
+perdita	הפסד
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	בחרו תחנה ברשימת המשתמשים (או הקלידו את אות הקריאה ב-YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — המטוסים הקרובים ביותר לנתיב (פוטנציאל 100 = עכשיו, 50 = יכול להגיע)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  פוט' {3}  בעוד {4} דק'
-durata	משך
-volo	טיסה
 dal percorso	מהנתיב
 elev. mia/DX	הגבהה שלי/DX
+zona forte	אזור חזק
 Nessun dato sugli aerei (vedi la barra in alto).	אין נתונים על מטוסים (ראו את הסרגל למעלה).
 Nessuna finestra nei prossimi 15 minuti.	אין חלון ב-15 הדקות הקרובות.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · פס {3}

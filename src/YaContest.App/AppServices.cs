@@ -715,7 +715,7 @@ public sealed partial class AppServices : IDisposable
         if (_rig != null)
         {
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
-            _rig.ModeChanged += r => Ui(() => { If12RigMode(r.Mode); _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); PanFollowRig(); });
+            _rig.ModeChanged += r => Ui(() => { If12RigMode(r.Mode); _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); RestoreAmFilter(); PanFollowRig(); If12Return(); });
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
             _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
             var rig = _rig;
@@ -990,9 +990,15 @@ public sealed partial class AppServices : IDisposable
     public void SetMode(Mode m)
     {
         if (RemoteActive && Transmitting) { _w.Toast("In trasmissione: cambio di modo bloccato"); return; }
-        if (_if12 != null) { if (m == Mode.CW) return; If12ModeLeft(); }
+        if (_if12 != null)
+        {
+            if (m == _if12Mode) return;
+            if (If12ModeOk(m)) If12Switch(m); else If12ModeLeft(target: m);   // spegnendosi mette lei la radio nel modo nuovo
+            UpdateRx(m); return;
+        }
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
         UpdateRx(m);
+        if (_if12Back) Ui(() => If12Return());   // tornati in CW: la IF 12 kHz si riaccende
     }
 
     async Task Run(Func<Task> f)
@@ -1692,7 +1698,8 @@ public sealed partial class AppServices : IDisposable
             }
             catch { try { _rtty.SetCallsignList(null); } catch { } }
             _rtty.CharReceived += OnRttyChar;
-            if (_lanAudio != null)
+            if (FeedRttyFromIf(_rtty)) { }
+            else if (_lanAudio != null)
             {
                 var eng = _rtty;
                 Action<float[], int, int> feed = (x, n, rate) =>
@@ -1961,7 +1968,7 @@ public sealed partial class AppServices : IDisposable
     Mode? RigModeForContest(Mode? rigMode)
     {
         if (rigMode == null) return null;
-        if (_if12 != null && rigMode is Mode.AM or Mode.FM) return Mode.CW;   // in AM solo per la IF larga: si lavora in CW
+        if (_if12 != null && rigMode is Mode.AM or Mode.FM) return _if12Mode;   // in AM solo per la IF larga: si lavora in CW (o RTTY)
         var def = _w.Session?.Def;
         bool ftOnly = def != null && def.Modes.Count > 0 && def.Modes.All(x => x.ToUpperInvariant() is "FT8" or "FT4");
         bool dataish = rigMode is Mode.RTTY or Mode.DIGI or Mode.PSK or Mode.SSB or Mode.FT8 or Mode.FT4;

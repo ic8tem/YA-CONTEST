@@ -60,6 +60,8 @@ public abstract class RigBase : DeviceWorker, IRig
     protected abstract void DoSetFreq(double khz);
     protected abstract void DoSetMode(string hamlibMode);
     protected abstract void DoSetFilter(string hamlibMode, int hz);
+    /// <summary>Modo e larghezza letti in questo momento; null se la radio non li dà.</summary>
+    protected virtual (string Raw, int Hz)? DoGetFilter() => null;
     protected abstract void DoSetPtt(bool on);
     protected abstract void DoSetSplit(bool on, double? txKHz);
     protected abstract void DoSetRit(int hz);
@@ -95,6 +97,10 @@ public abstract class RigBase : DeviceWorker, IRig
             _wantFilter = (rawMode, hz, hz, DateTime.UtcNow);
         });
     }
+
+    public Task<T> ExclusiveAsync<T>(Func<T> f) => Enqueue(f);
+
+    public Task<int> ReadFilterAsync(string rawMode) => Enqueue(() => DoGetFilter() is { } f && f.Raw == rawMode ? f.Hz : 0);
 
     /// <summary>
     /// Da chiamare a ogni lettura del modo: la radio ha solo le sue larghezze e può arrotondare per difetto. Una volta

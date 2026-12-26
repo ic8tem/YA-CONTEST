@@ -952,7 +952,11 @@ Megnyitáskor a vízesés felülről töltődik fel: alatta a paletta legalsó s
 - **Verso dello spettro sulla IF** (A spektrum iránya az IF-en): ha a rádiónál magasabban lévő állomás alatta látszik, válassza az ellenkező irányt;
 - **Tara qui** (Kalibrálás itt): a rádió az üzemmódtól és a szűrőtől függően kissé eltolja az IF-et. Hangoljon pontosan egy erős állomásra (SSB-ben és RTTY-ben egy vivőre, zéró lebegésig), és nyomja meg a **Tara qui** gombot a panadapter sávjában: a program megméri az eltérést, és elmenti az adott üzemmódhoz. A korrekciók a beállításokban kézzel is beírhatók.
 
-**Az Icom rádiók 12 kHz-es IF-je (csak CW, béta).** Az IC-7300, IC-7300MK2, IC-705 és IC-9700 a hang helyett 12 kHz-es IF-et küldhet az USB-kábelen. Az «IF 12 kHz di una Icom sul cavo USB» (Egy Icom 12 kHz-es IF-je az USB-kábelen) forrással a rádió körüli kb. 10 kHz látható és dekódolható. Ez a kimenet a szűrő után van, amely CW-ben keskeny: ezért a rádió **AM**-ben vesz, és minden üzenetnél visszavált **CW**-re, majd újra AM-re. Az üzenet ezért kis késéssel indul. A CW a PC fejhallgatójából hallható, nem a rádióból. A CW-ből kilépve vagy a panadaptert bezárva a rádió visszaáll az eredeti állapotába. Az IC-9700-on a kimenetet kézzel kell átállítani: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Az Icom rádiók 12 kHz-es IF-je (béta).** Az IC-7300, IC-7300MK2, IC-705 és IC-9700 a hang helyett 12 kHz-es IF-et küldhet az USB-kábelen. Az «IF 12 kHz di una Icom sul cavo USB» (Egy Icom 12 kHz-es IF-je az USB-kábelen) forrással a rádió körüli kb. 10 kHz látható és dekódolható. Ez a kimenet a szűrő után van, amely CW-ben keskeny: ezért a rádió **AM**-ben vesz, és minden üzenetnél visszavált **CW**-re, majd újra AM-re. Az üzenet ezért kis késéssel indul. A CW a PC fejhallgatójából hallható, nem a rádióból. A CW-ből kilépve vagy a panadaptert bezárva a rádió visszaáll az eredeti állapotába.
+
+**Az IF az üzemmóddal kapcsol be és ki.** CW-re váltáskor a program kiolvassa a rádióból, hogy az USB-kimenet már IF-en van-e, és csak szükség esetén változtatja meg. CW-ből kilépve visszaállítja hangra (AF), és ellenőrzi, hogy a rádió megtette-e. CW-be visszatérve az IF magától újra bekapcsol. Ha a program rosszul záródott be, és a rádió AM-ben maradt, a következő indításkor visszateszi CW-be, és jelzi. Az **Icom IF 12 kHz: anche in RTTY (beta)** beállítással mindez RTTY-re is érvényes.
+
+**Ki hív splitben.** HF-en, RUN-ban és bekapcsolt splittel a panadapter **Elenco** oszlopa mutatja, ki hív téged: hívójel, frekvencia és erősség. Elöl a szorzók és az újak; a már megdolgozottak szürkék, a végén. Kattintásra ott hallgatsz, és a hívójel a mezőbe kerül; az adás a helyén marad. A skimmernek bekapcsolva kell lennie.
 
 **A rádió hangja.** Csak a szűrő kb. 3 kHz-ét mutatja. Ez a tartalék megoldás, ha minden más hiányzik; itt a hangalapú skimmer dolgozik (7. fejezet).
 
@@ -1704,6 +1708,8 @@ A felhasználók alatt található a **Sked** panel. A modul olvassa az Ön és 
 ### Aircraft scatter
 
 Egy állomás kiválasztása után a modul megkeresi azokat a repülőgépeket, amelyek a következő 15 percben mindkét állomás rádióhorizontja felett haladnak el, az útvonal közelében (25 km-es folyosó). Mindegyiknél mutatja a kezdetet, az időtartamot, a járatot, a repülési szintet, az útvonaltól mért távolságot és az Ön, illetve a DX felől látott elevációt. Lilával a most nyitott ablakok, pirossal a 3 percen belül nyílók. A **Testo AS in chat** (AS-szöveg a chatbe) üzenetet készít a következő ablakkal, amelyet átolvas és elküld.
+
+A **Zona forte** megmondja, hány másodpercig halad a gép nagyon közel a két állomás közti vonalhoz, ahol a visszaverődés sokkal erősebb: egy 650 km-es út felénél ez oldalanként kb. 5 km 144 MHz-en és 1,7 km 432 MHz-en. A beállításokban bekapcsolható **Riflessi laterali (beta)** akkor segít, ha hegy zárja el a közvetlen vonalat: felsorolja a vonalon kívüli gépeket, amelyeket mindkét állomás lát. Mindkettőtöknek a gépre kell irányítania, nem a másik állomásra; a sorra kattintva az antennád elfordul. A veszteségre két becslés van, egy optimista és egy óvatos, mert mérések még hiányoznak. A hegyek csak a Copernicus-domborzattal számítanak; aktív AirScout mellett a lista nem jelenik meg.
 
 A repülőgépek forrásai, ebben a sorrendben kipróbálva:
 

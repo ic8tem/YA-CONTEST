@@ -1027,3 +1027,4 @@ FT4222_SPIMaster_Init
 FT4222_SPIMaster_SingleRead
 FT4222 chiuso
 YaContest scopio {0}
+vettori più corti della FFT

@@ -72,15 +72,16 @@ la radio non è collegata	radion är inte ansluten
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Kalibrering av IF: ingen stark signal nära radions frekvens
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kalibrerad i {0}: korrigering {1} Hz (var förskjuten {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter från radions ljud: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF fungerar bara i CW och RTTY
+la IF 12 kHz vale solo in CW	IF 12 kHz gäller bara i CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter från IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	kräver en Icom IC-7300, IC-7300MK2, IC-705 eller IC-9700 på USB-kabeln
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	slå på «Delad port (intern brygga)» i Inställningar › Radio
-funziona solo in CW	fungerar bara i CW
 non durante la trasmissione	inte under sändning
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: ställ in för hand MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (och sedan AF igen)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Radion bekräftar inte USB-utgången på {0}: kontrollera den i MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: datorns hörlurar är inte tillgängliga — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Radion gick inte tillbaka till CW, sändningen stoppad: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz gäller bara i CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	Radion gick inte tillbaka till {0}, sändningen stoppad: {1}
+La radio era rimasta in AM: rimessa in {0}	Radion hade blivit kvar i AM: återställd till {0}
 IOTA ({0} gruppi)	IOTA ({0} grupper)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lista saknas (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lista saknas: hämta groups.json och dxcc_matches_one_iota.json från iota-world.org (Downloads) och lägg dem i {0} — Inställningar › Databaser
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Vrider sig automat
 TCI (SunSDR e compatibili)	TCI (SunSDR och kompatibla)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-DLL, bara Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Radions spektrum (spektrumskop från Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz från en Icom via USB-kabeln (bara CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz från en Icom via USB-kabeln (beta)
 Audio della radio (circa 3 kHz)	Radions ljud (ungefär 3 kHz)
 diritto	normalt
 rovesciato	inverterat
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	IF-korrigering i SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	IF-korrigering i RTTY och digitala trafiksätt (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: korrigering (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Källan «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 och IC-9700 på USB-kabeln. Radion tar emot i AM (10 kHz bandbredd) och går tillbaka till CW för varje meddelande; CW hörs i datorns hörlurar. Vid stängning återställs radion som den var. På IC-9700 ändras utgången för hand i menyn.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Källan «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 och IC-9700 på USB-kabeln. Radion tar emot i AM (10 kHz bandbredd) och går tillbaka till CW för varje meddelande; CW hörs i datorns hörlurar. Vid stängning återställs radion som den var.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: inverterat spektrum
 scambia sopra e sotto	byt plats på över och under
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: även i RTTY (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	radion tar emot i AM och går tillbaka till RTTY för varje meddelande
 Panadapter nel modulo VHF	Panadapter i VHF-modulen
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	lämna SDR:en till modulen YA-CONTEST-VHF när den öppnar sin panadapter
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Bara ett program i taget kan öppna SDRplay eller IC-7610. Markerad: när VHF-modulen öppnar panadaptern stängs den här (även CW-mottagningen från SDR:en); öppnas den här igen tas den tillbaka från modulen. Avmarkerad: modulen får nej.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ogiltig paus: skriv «dd/
 Elenco	Lista
 Tara qui	Kalibrera här
 Riapri	Öppna igen
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF-contester: en kolumn med ON4KST-meddelanden som nämner en frekvens och bandets spottar
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-tester: ON4KST-meddelanden med en frekvens och spottar på bandet. HF i RUN och split: vem som ropar dig
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Radions IF: ställ in en stark station noga (i SSB och RTTY en bärvåg, på nollsvävning) och tryck. Programmet mäter hur mycket den syns förskjuten och sparar korrigeringen för detta trafiksätt
 Riapri con {0}	Öppna igen med {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadaptern har stannat
+Chi ti chiama ({0}) · clic = ascolta lì	Ropar dig ({0}) · klick = lyssna där
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Klick: du lyssnar där och signalen hamnar i fältet; sändningen ligger kvar
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Ingen ännu. Skimmern visar här vilka som ropar dig i det mottagna bandet.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) och kluster ({1}) · {2} · klick = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klick: QSY till {0} kHz och {1} i fältet
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Inga ON4KST-meddelanden med frekvens och inga spottar på detta band (chatten kommer från modulen YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (utan nyckel, pers
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Fråga AirScout (UDP; slå på servern i AirScouts alternativ)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Ladda ned Copernicus-terräng längs vägen (ungefär 3–6 MB per kvadratgrad)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Hög upplösning GLO-30 (ungefär 10 gånger större)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Sidoreflexioner (beta): även flygplan vid sidan av linjen som båda stationerna ser
 File .feed di AirScout	AirScouts .feed-fil
 Il file non contiene le impostazioni di un server VRS.	Filen innehåller inga inställningar för en VRS-server.
 Importato il server {0} (utente e password restano solo in questo computer).	Servern {0} importerad (användare och lösenord stannar på den här datorn).
@@ -3098,13 +3105,19 @@ da collegare su {0}	att köra på {0}
 aerei: {0} da {1}	flygplan: {0} från {1}
 aerei: nessuna fonte disponibile{0}	flygplan: ingen källa tillgänglig{0}
 aerei: {0}	flygplan: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Sidoreflexioner (beta) — rikta båda mot flygplanet, inte mot den andra stationen. Klick = vrid din antenn
+Nessun aereo laterale nei prossimi 15 minuti.	Inget flygplan vid sidan de närmaste 15 minuterna.
+durata	längd
+volo	flyg
+az. mio/DX	az. jag/DX
+piega	vinkel
+perdita	förlust
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Välj en station i användarlistan (eller skriv anropssignalen i YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — flygplan närmast vägen (potential 100 = nu, 50 = kan nå dit)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  om {4} min
-durata	längd
-volo	flyg
 dal percorso	från vägen
 elev. mia/DX	elev. min/DX
+zona forte	stark zon
 Nessun dato sugli aerei (vedi la barra in alto).	Inga flygplansdata (se raden högst upp).
 Nessuna finestra nei prossimi 15 minuti.	Inget fönster de närmaste 15 minuterna.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · band {3}

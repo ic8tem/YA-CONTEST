@@ -104,6 +104,14 @@ public class ScoringTests_Ovest
         Assert.Equal(2 * 3, dm.Score);
     }
 
+    [Fact] public void MarconiVhf_A1Contest_nell_elenco_ma_non_nel_log()
+    {
+        var d = Def("MARCONIVHF");
+        Assert.Equal("Marconi Memorial Contest VHF 144 MHz CW (A1 Contest)", d.ListName);
+        Assert.Equal("Marconi Memorial Contest VHF 144 MHz CW", d.Name);   // TName del log EDI
+        Assert.Equal(Def("MARCONIHF").Name, Def("MARCONIHF").ListName);
+    }
+
     [Fact] public void MarconiMemorial_CqwwCountriesPerBand()
     {
         var e = new ScoringEngine(Def("MARCONIHF"), new StationInfo { Call = "IK8ABC" }, Cty);

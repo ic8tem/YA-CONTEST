@@ -72,15 +72,16 @@ la radio non è collegata	stöðin er ekki tengd
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Kvörðun IF: ekkert sterkt merki nálægt tíðni stöðvarinnar
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kvarðað í {0}: leiðrétting {1} Hz (var hliðrað um {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter úr hljóði stöðvarinnar: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF virkar aðeins í CW og RTTY
+la IF 12 kHz vale solo in CW	IF 12 kHz gildir aðeins í CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter úr IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	þarf Icom IC-7300, IC-7300MK2, IC-705 eða IC-9700 á USB-kaplinum
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	kveiktu á «Sameiginlegt tengi (innri brú)» í Stillingar › Stöð
-funziona solo in CW	virkar aðeins í CW
 non durante la trasmissione	ekki meðan á sendingu stendur
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: stilltu handvirkt MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (og svo aftur AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Stöðin staðfestir ekki USB-útganginn á {0}: athugaðu hann í MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: heyrnartól tölvunnar ekki tiltæk — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Stöðin fór ekki aftur í CW, sending stöðvuð: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz gildir aðeins í CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	Stöðin fór ekki aftur í {0}, sending stöðvuð: {1}
+La radio era rimasta in AM: rimessa in {0}	Stöðin hafði orðið eftir í AM: sett aftur á {0}
 IOTA ({0} gruppi)	IOTA ({0} hópar)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lista vantar (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lista vantar: sæktu groups.json og dxcc_matches_one_iota.json af iota-world.org (Downloads) og settu í {0} — Stillingar › Gagnagrunnar
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Snýst sjálfkrafa
 TCI (SunSDR e compatibili)	TCI (SunSDR og samhæfðar)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-DLL, aðeins Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Róf stöðvarinnar (skjár Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz úr Icom um USB-kapal (aðeins CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz úr Icom um USB-kapal (beta)
 Audio della radio (circa 3 kHz)	Hljóð stöðvarinnar (um 3 kHz)
 diritto	rétt
 rovesciato	öfugt
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	IF-leiðrétting í SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	IF-leiðrétting í RTTY og stafrænum mótunum (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: leiðrétting (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Uppspretta «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 og IC-9700 á USB-kaplinum. Stöðin tekur á móti í AM (10 kHz bandbreidd) og fer aftur í CW fyrir hver skilaboð; hlustað er á CW í heyrnartólum tölvunnar. Við lokun fer stöðin aftur í fyrra horf. Á IC-9700 er útganginum breytt handvirkt í valmyndinni.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Uppspretta «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 og IC-9700 á USB-kaplinum. Stöðin tekur á móti í AM (10 kHz bandbreidd) og fer aftur í CW fyrir hver skilaboð; hlustað er á CW í heyrnartólum tölvunnar. Við lokun fer stöðin aftur í fyrra horf.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: öfugt róf
 scambia sopra e sotto	víxla ofan og neðan
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: líka í RTTY (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	stöðin tekur við í AM og fer aftur í RTTY fyrir hver skilaboð
 Panadapter nel modulo VHF	Panadapter í VHF-einingunni
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	láta YA-CONTEST-VHF-eininguna fá SDR þegar hún opnar panadapter sinn
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Aðeins eitt forrit í einu getur opnað SDRplay eða IC-7610. Hakað við: þegar VHF-einingin opnar panadapter lokast hann hér (líka CW-móttaka úr SDR); sé hann opnaður hér aftur er hann tekinn af einingunni. Slökkt: einingin fær neitun.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ógilt hlé: skrifaðu «
 Elenco	Listi
 Tara qui	Kvarða hér
 Riapri	Opna aftur
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF-keppnir: dálkur með ON4KST-skilaboðum sem nefna tíðni og spot á tíðnisviðinu
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-keppnir: ON4KST-skilaboð með tíðni og spottar á bandinu. HF í RUN og split: hver kallar á þig
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF stöðvarinnar: stilltu vandlega á sterka stöð (í SSB og RTTY burðarbylgju, á núllslætti) og ýttu. Forritið mælir hversu hliðruð hún birtist og vistar leiðréttinguna fyrir þessa mótun
 Riapri con {0}	Opna aftur með {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter stöðvaður
+Chi ti chiama ({0}) · clic = ascolta lì	Kalla á þig ({0}) · smellur = hlusta þar
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Smellur: þú hlustar þar og kallmerkið fer í reitinn; sendingin er kyrr
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Enginn enn. Skimmerinn sýnir hér hverjir kalla á þig á mótteknu bandi.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) og cluster ({1}) · {2} · smellur = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Smellur: QSY á {0} kHz og {1} í reitinn
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Engin ON4KST-skilaboð með tíðni og engin spot á þessu tíðnisviði (spjallið kemur úr YA-CONTEST-VHF-einingunni).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (án lykils, pers�
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Spyrja AirScout (UDP; virkjaðu þjóninn í valkostum AirScout)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Sækja Copernicus-landslag á leiðinni (um 3–6 MB á fergráðu)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Há upplausn GLO-30 (um 10 sinnum stærra)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Hliðarspeglanir (beta): líka flugvélar utan línunnar sem báðar stöðvar sjá
 File .feed di AirScout	.feed-skrá AirScout
 Il file non contiene le impostazioni di un server VRS.	Skráin inniheldur ekki stillingar VRS-þjóns.
 Importato il server {0} (utente e password restano solo in questo computer).	Þjónninn {0} fluttur inn (notandi og lykilorð eru aðeins á þessari tölvu).
@@ -3098,13 +3105,19 @@ da collegare su {0}	eftir að ná á {0}
 aerei: {0} da {1}	flugvélar: {0} frá {1}
 aerei: nessuna fonte disponibile{0}	flugvélar: engin heimild tiltæk{0}
 aerei: {0}	flugvélar: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Hliðarspeglanir (beta) — beinið báðir að flugvélinni, ekki að hinni stöðinni. Smellur = snúa loftnetinu þínu
+Nessun aereo laterale nei prossimi 15 minuti.	Engin flugvél til hliðar næstu 15 mínútur.
+durata	lengd
+volo	flug
+az. mio/DX	az. ég/DX
+piega	horn
+perdita	tap
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Veldu stöð í notendalistanum (eða sláðu kallmerkið inn í YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — flugvélar næst leiðinni (möguleiki 100 = núna, 50 = getur náð þangað)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  mögul. {3}  eftir {4} mín.
-durata	lengd
-volo	flug
 dal percorso	frá leið
 elev. mia/DX	hæð mín/DX
+zona forte	sterkt svæði
 Nessun dato sugli aerei (vedi la barra in alto).	Engin gögn um flugvélar (sjá stikuna efst).
 Nessuna finestra nei prossimi 15 minuti.	Enginn gluggi næstu 15 mínútur.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · tíðnisvið {3}

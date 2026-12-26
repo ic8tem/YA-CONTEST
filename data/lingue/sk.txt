@@ -72,15 +72,16 @@ la radio non è collegata	transceiver nie je pripojený
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	Kalibrácia IF: v blízkosti frekvencie transceivera nie je žiadny silný signál
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF skalibrovaná na {0}: korekcia {1} Hz (bola posunutá o {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapter zo zvuku transceivera: {0}
+la IF 12 kHz vale solo in CW e RTTY	IF 12 kHz funguje len v CW a RTTY
+la IF 12 kHz vale solo in CW	IF 12 kHz platí len v CW
 Panadapter dalla IF 12 kHz: {0}	Panadapter z IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	treba Icom IC-7300, IC-7300MK2, IC-705 alebo IC-9700 na kábli USB
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	zapnite «Zdieľaný port (interný mostík)» v Nastavenia › Transceiver
-funziona solo in CW	funguje len v CW
 non durante la trasmissione	nie počas vysielania
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: nastavte ručne MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (a potom zasa AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Rádio nepotvrdzuje výstup USB na {0}: skontrolujte ho v MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: slúchadlá PC nie sú k dispozícii — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Transceiver sa nevrátil do CW, vysielanie zastavené: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz platí len v CW
+La radio non è tornata in {0}, trasmissione fermata: {1}	Transceiver sa nevrátil do {0}, vysielanie zastavené: {1}
+La radio era rimasta in AM: rimessa in {0}	Rádio zostalo v AM: vrátené na {0}
 IOTA ({0} gruppi)	IOTA ({0} skupín)
 {0} — elenco IOTA assente (groups.json)	{0} — chýba zoznam IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Chýba zoznam IOTA: stiahnite groups.json a dxcc_matches_one_iota.json z iota-world.org (Downloads) a uložte ich do {0} — Nastavenia › Databázy
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Natočí sa sám k
 TCI (SunSDR e compatibili)	TCI (SunSDR a kompatibilné)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL Winrad/HDSDR, len Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spektrum transceivera (spektroskop Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	IF 12 kHz z Icomu na kábli USB (len CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	IF 12 kHz z Icomu na kábli USB (beta)
 Audio della radio (circa 3 kHz)	Zvuk transceivera (asi 3 kHz)
 diritto	priamy
 rovesciato	obrátený
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	Korekcia IF v SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	Korekcia IF v RTTY a digi (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: korekcia (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Zdroj «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 a IC-9700 na kábli USB. Transceiver prijíma v AM (šírka 10 kHz) a pre každú správu sa vracia do CW; CW sa počúva v slúchadlách PC. Pri zatvorení sa transceiver vráti do pôvodného stavu. Pri IC-9700 sa výstup prepína ručne v menu.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Zdroj «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 a IC-9700 na kábli USB. Transceiver prijíma v AM (šírka 10 kHz) a pre každú správu sa vracia do CW; CW sa počúva v slúchadlách PC. Pri zatvorení sa transceiver vráti do pôvodného stavu.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: obrátené spektrum
 scambia sopra e sotto	vymeniť hore a dole
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: aj v RTTY (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	rádio prijíma v AM a pre každú správu sa vracia do RTTY
 Panadapter nel modulo VHF	Panadapter v module VHF
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	odovzdať SDR modulu YA-CONTEST-VHF, keď otvorí svoj panadapter
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay alebo IC-7610 môže mať otvorený len jeden program. Zaškrtnuté: keď modul VHF otvorí panadapter, tu sa zatvorí (aj príjem CW z SDR); jeho otvorením tu ho modulu zasa vezmete. Vypnuté: modul dostane odmietnutie.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Neplatná prestávka: nap
 Elenco	Zoznam
 Tara qui	Kalibrovať tu
 Riapri	Znova otvoriť
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VKV preteky: stĺpec so správami ON4KST, ktoré uvádzajú frekvenciu, a so spotmi z pásma
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VKV preteky: správy ON4KST s frekvenciou a spoty z pásma. KV v RUN a v splite: kto vás volá
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF transceivera: nalaďte presne silnú stanicu (v SSB a RTTY nosnú, na nulový záznej) a stlačte. Program zmeria, o koľko ju vidno posunutú, a uloží korekciu pre tento druh prevádzky
 Riapri con {0}	Znova otvoriť: {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadapter stojí
+Chi ti chiama ({0}) · clic = ascolta lì	Volajú vás ({0}) · klik = počúvať tam
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Klik: počúvate tam a značka ide do poľa; vysielanie zostáva na mieste
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Zatiaľ nikto. Skimmer sem dáva, kto vás volá v prijímanom pásme.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) a cluster ({1}) · {2} · klik = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klik: QSY na {0} kHz a {1} v poli
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Žiadna správa ON4KST s frekvenciou ani spoty na tomto pásme (chat prichádza z modulu YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (bez kľúča, oso
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Pýtať sa AirScoutu (UDP; zapnite server v možnostiach AirScoutu)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Stiahnuť terén Copernicus pozdĺž trasy (asi 3–6 MB na štvorcový stupeň)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Vysoké rozlíšenie GLO-30 (asi 10× väčšie)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Bočné odrazy (beta): aj lietadlá mimo línie, ktoré vidia obe stanice
 File .feed di AirScout	Súbor .feed z AirScoutu
 Il file non contiene le impostazioni di un server VRS.	Súbor neobsahuje nastavenia servera VRS.
 Importato il server {0} (utente e password restano solo in questo computer).	Server {0} importovaný (používateľ a heslo zostanú len na tomto počítači).
@@ -3098,13 +3105,19 @@ da collegare su {0}	na nadviazanie na {0}
 aerei: {0} da {1}	lietadlá: {0} z {1}
 aerei: nessuna fonte disponibile{0}	lietadlá: žiadny zdroj nie je k dispozícii{0}
 aerei: {0}	lietadlá: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Bočné odrazy (beta) — obaja mierte na lietadlo, nie na druhú stanicu. Klik = otočiť vašu anténu
+Nessun aereo laterale nei prossimi 15 minuti.	Žiadne bočné lietadlo v najbližších 15 minútach.
+durata	trvanie
+volo	let
+az. mio/DX	az. môj/DX
+piega	uhol
+perdita	strata
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Vyberte stanicu v zozname používateľov (alebo napíšte značku v YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — lietadlá najbližšie k trase (potenciál 100 = teraz, 50 = môže tam doletieť)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  o {4} min
-durata	trvanie
-volo	let
 dal percorso	od trasy
 elev. mia/DX	elev. moja/DX
+zona forte	silná zóna
 Nessun dato sugli aerei (vedi la barra in alto).	Žiadne dáta o lietadlách (pozri hornú lištu).
 Nessuna finestra nei prossimi 15 minuti.	Žiadne okno v najbližších 15 minútach.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · pásmo {3}

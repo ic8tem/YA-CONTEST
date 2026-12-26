@@ -952,7 +952,11 @@ Po otwarciu wodospad wypełnia się od góry: poniżej jest najniższy kolor pal
 - **Verso dello spettro sulla IF** (kierunek widma na IF): jeśli stacja położona wyżej niż radio widoczna jest niżej, wybierz kierunek przeciwny;
 - **Tara qui** (skalibruj tutaj): IF radia przesuwa się nieco zależnie od emisji i filtru. Dostrój dokładnie, na dudnienia zerowe, silną stację (w SSB i RTTY nośną) i naciśnij **Tara qui** w pasku panadaptera: program mierzy różnicę i zapisuje ją dla tej emisji. Poprawki można też wpisać ręcznie w ustawieniach.
 
-**IF 12 kHz radiów Icom (tylko CW, beta).** IC-7300, IC-7300MK2, IC-705 i IC-9700 mogą wysyłać kablem USB IF 12 kHz zamiast audio. Ze źródłem «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz radia Icom przez kabel USB) widać i dekoduje się około 10 kHz wokół częstotliwości radia. To wyjście jest za filtrem, który w CW jest wąski: dlatego radio odbiera w **AM** i przy każdym komunikacie wraca na **CW**, a potem znów na AM. Komunikat rusza więc z małym opóźnieniem. CW słucha się w słuchawkach komputera, nie z radia. Po wyjściu z CW lub zamknięciu panadaptera radio wraca do poprzedniego stanu. W IC-9700 wyjście przełącza się ręcznie: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**IF 12 kHz radiów Icom (beta).** IC-7300, IC-7300MK2, IC-705 i IC-9700 mogą wysyłać kablem USB IF 12 kHz zamiast audio. Ze źródłem «IF 12 kHz di una Icom sul cavo USB» (IF 12 kHz radia Icom przez kabel USB) widać i dekoduje się około 10 kHz wokół częstotliwości radia. To wyjście jest za filtrem, który w CW jest wąski: dlatego radio odbiera w **AM** i przy każdym komunikacie wraca na **CW**, a potem znów na AM. Komunikat rusza więc z małym opóźnieniem. CW słucha się w słuchawkach komputera, nie z radia. Po wyjściu z CW lub zamknięciu panadaptera radio wraca do poprzedniego stanu.
+
+**IF włącza się i wyłącza razem z emisją.** Gdy przechodzisz na CW, program odczytuje z radia, czy wyjście USB jest już na IF, i zmienia je tylko w razie potrzeby. Gdy wychodzisz z CW, przywraca dźwięk (AF) i sprawdza, czy radio to zrobiło. Po powrocie do CW IF włącza się sama. Jeśli program zamknął się nieprawidłowo i radio zostało w AM, przy następnym uruchomieniu przywraca CW i informuje o tym. Z opcją **Icom IF 12 kHz: anche in RTTY (beta)** wszystko to dotyczy także RTTY.
+
+**Kto cię woła w splicie.** Na HF, w RUN i z włączonym splitem, kolumna **Elenco** w panadapterze pokazuje, kto cię woła: znak, częstotliwość i siłę. Najpierw mnożniki i nowe stacje; już zrobione są szare, na końcu. Jednym kliknięciem słuchasz tam, a znak trafia do pola; nadawanie zostaje na miejscu. Skimmer musi być włączony.
 
 **Audio radia.** Pokazuje tylko około 3 kHz pasma filtru. To rozwiązanie zastępcze, gdy brakuje wszystkiego innego; pracuje tu skimmer audio (rozdział 7).
 
@@ -1704,6 +1708,8 @@ Pod listą użytkowników znajduje się panel **Sked**. Moduł czyta wiadomości
 ### Aircraft scatter
 
 Po wybraniu stacji moduł szuka samolotów, które w ciągu najbliższych 15 minut przelecą nad horyzontem radiowym obu stacji w pobliżu trasy (korytarz 25 km). Dla każdego pokazuje początek, czas trwania, lot, poziom lotu, odległość od trasy i elewację widzianą od ciebie i od DX. Na fioletowo okna otwarte teraz, na czerwono te, które otworzą się w ciągu 3 minut. **Testo AS in chat** (Tekst AS na czat) przygotowuje wiadomość z najbliższym oknem, do przeczytania i wysłania.
+
+**Zona forte** mówi, przez ile sekund samolot przelatuje bardzo blisko linii między obiema stacjami, gdzie odbicie jest dużo silniejsze: w połowie trasy 650 km to około 5 km z każdej strony na 144 MHz i 1,7 km na 432 MHz. **Riflessi laterali (beta)**, włączane w ustawieniach, pomaga, gdy góra zamyka linię bezpośrednią: pokazuje samoloty poza linią widziane przez obie stacje. Obaj musicie skierować anteny na samolot, nie na drugą stację; kliknięcie wiersza obraca twoją antenę. Strata ma dwa oszacowania, optymistyczne i ostrożne, bo wciąż brakuje pomiarów. Góry są uwzględniane tylko z terenem Copernicus; przy aktywnym AirScout lista się nie pojawia.
 
 Źródła danych o samolotach, próbowane w tej kolejności:
 

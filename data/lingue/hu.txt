@@ -72,15 +72,16 @@ la radio non è collegata	a rádió nincs csatlakoztatva
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF-kalibrálás: nincs erős jel a rádió frekvenciája közelében
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kalibrálva ({0}): korrekció {1} Hz (az eltolódás {2} Hz volt)
 Panadapter dall'audio della radio: {0}	Panadapter a rádió hangjából: {0}
+la IF 12 kHz vale solo in CW e RTTY	a 12 kHz-es IF csak CW-ben és RTTY-ben működik
+la IF 12 kHz vale solo in CW	a 12 kHz-es IF csak CW-ben használható
 Panadapter dalla IF 12 kHz: {0}	Panadapter a 12 kHz-es IF-ből: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	Icom IC-7300, IC-7300MK2, IC-705 vagy IC-9700 kell hozzá USB-kábelen
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	kapcsolja be a „Közös port (belső híd)” beállítást: Beállítások › Rádió
-funziona solo in CW	csak CW-ben működik
 non durante la trasmissione	adás közben nem
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: állítsa be kézzel: MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (utána pedig vissza AF-re)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	A rádió nem erősíti meg az USB-kimenetet ({0}): ellenőrizd itt: MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: a számítógép fejhallgatója nem érhető el — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	A rádió nem tért vissza CW-re, adás leállítva: {0}
-la IF 12 kHz vale solo in CW	a 12 kHz-es IF csak CW-ben használható
+La radio non è tornata in {0}, trasmissione fermata: {1}	A rádió nem tért vissza {0}-re, adás leállítva: {1}
+La radio era rimasta in AM: rimessa in {0}	A rádió AM-ben maradt: visszaállítva erre: {0}
 IOTA ({0} gruppi)	IOTA ({0} csoport)
 {0} — elenco IOTA assente (groups.json)	{0} — hiányzik az IOTA-lista (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Hiányzik az IOTA-lista: töltse le a groups.json és a dxcc_matches_one_iota.json fájlt az iota-world.org oldalról (Downloads), és tegye ide: {0} — Beállítások › Adatbázisok
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Magától az állo
 TCI (SunSDR e compatibili)	TCI (SunSDR és kompatibilisek)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL, csak Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	A rádió spektruma (Icom, Kenwood, Yaesu, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	Icom 12 kHz-es IF-je USB-kábelen (csak CW, béta)
+IF 12 kHz di una Icom sul cavo USB (beta)	Icom 12 kHz-es IF-je USB-kábelen (béta)
 Audio della radio (circa 3 kHz)	A rádió hangja (kb. 3 kHz)
 diritto	egyenes
 rovesciato	fordított
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	IF-korrekció SSB-ben (Hz)
 Correzione IF in RTTY e digitali (Hz)	IF-korrekció RTTY-ben és digitális módokban (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: korrekció (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	„IF 12 kHz” forrás: IC-7300, IC-7300MK2, IC-705 és IC-9700 USB-kábelen. A rádió AM-ben vesz (10 kHz sávszélességgel), és minden üzenethez visszatér CW-re; a CW a számítógép fejhallgatójában hallható. Bezáráskor a rádió visszaáll az eredeti állapotába. Az IC-9700-on a kimenetet kézzel kell átállítani a menüben.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	„IF 12 kHz” forrás: IC-7300, IC-7300MK2, IC-705 és IC-9700 USB-kábelen. A rádió AM-ben vesz (10 kHz sávszélességgel), és minden üzenethez visszatér CW-re; a CW a számítógép fejhallgatójában hallható. Bezáráskor a rádió visszaáll az eredeti állapotába.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: fordított spektrum
 scambia sopra e sotto	a fent és a lent felcserélése
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: RTTY-ben is (béta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	a rádió AM-ben vesz, és minden üzenethez visszatér RTTY-be
 Panadapter nel modulo VHF	Panadapter a VHF-modulban
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	az SDR átadása a YA-CONTEST-VHF modulnak, amikor az megnyitja a panadapterét
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	Az SDRplayt vagy az IC-7610-et egyszerre csak egy program nyithatja meg. Bejelölve: amikor a VHF-modul megnyitja a panadaptert, itt bezárul (az SDR-ről való CW-vétel is); ha itt újra megnyitja, visszakerül a modultól. Kikapcsolva: a modul elutasítást kap.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Érvénytelen szünet: a 
 Elenco	Lista
 Tara qui	Kalibrálás itt
 Riapri	Újranyitás
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	URH-versenyek: oszlop a frekvenciát említő ON4KST üzenetekkel és a sáv spotjaival
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF versenyek: frekvenciát tartalmazó ON4KST-üzenetek és a sáv spotjai. HF RUN-ban és splitben: ki hív téged
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	A rádió IF-je: hangoljon pontosan egy erős állomásra (SSB-ben és RTTY-ben egy vivőre, nullalebegésre), és nyomja meg. A program megméri, mennyivel látszik eltolva, és elmenti a korrekciót ehhez az üzemmódhoz
 Riapri con {0}	Újranyitás: {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — a panadapter leállt
+Chi ti chiama ({0}) · clic = ascolta lì	Hívnak téged ({0}) · kattintás = hallgasd ott
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Kattintás: ott hallgatsz, és a hívójel a mezőbe kerül; az adás a helyén marad
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Még senki. A skimmer ide teszi, ki hív téged a vett sávban.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) és cluster ({1}) · {2} · kattintás = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Kattintás: QSY ide: {0} kHz, és {1} a mezőbe
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Ezen a sávon nincs frekvenciát tartalmazó ON4KST üzenet és spot sem (a chat a YA-CONTEST-VHF modulból jön).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (kulcs nélkül, s
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Lekérdezés az AirScouttól (UDP; kapcsolja be a szervert az AirScout beállításaiban)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Copernicus-domborzat letöltése az útvonal mentén (négyzetfokonként kb. 3–6 MB)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Nagy felbontású GLO-30 (kb. 10-szer nagyobb)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Oldalsó visszaverődések (béta): a vonalon kívüli, mindkét állomásról látható gépek is
 File .feed di AirScout	AirScout .feed fájl
 Il file non contiene le impostazioni di un server VRS.	A fájl nem tartalmazza egy VRS-szerver beállításait.
 Importato il server {0} (utente e password restano solo in questo computer).	A(z) {0} szerver importálva (a felhasználó és a jelszó csak ezen a számítógépen marad).
@@ -3098,13 +3105,19 @@ da collegare su {0}	megdolgozandó: {0}
 aerei: {0} da {1}	repülők: {0}, forrás: {1}
 aerei: nessuna fonte disponibile{0}	repülők: nincs elérhető forrás{0}
 aerei: {0}	repülők: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Oldalsó visszaverődések (béta) — mindketten a repülőgépre irányítsatok, ne a másik állomásra. Kattintás = az antennád forgatása
+Nessun aereo laterale nei prossimi 15 minuti.	Nincs oldalsó repülőgép a következő 15 percben.
+durata	időtartam
+volo	járat
+az. mio/DX	az. én/DX
+piega	szög
+perdita	veszteség
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Válasszon állomást a felhasználók listájából (vagy írja be a hívójelet a YA-CONTEST-be).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — az útvonalhoz legközelebbi repülők (potenciál 100 = most, 50 = odaérhet)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  {4} perc múlva
-durata	időtartam
-volo	járat
 dal percorso	az útvonaltól
 elev. mia/DX	elev. saját/DX
+zona forte	erős zóna
 Nessun dato sugli aerei (vedi la barra in alto).	Nincs adat a repülőkről (lásd a felső sávot).
 Nessuna finestra nei prossimi 15 minuti.	A következő 15 percben nincs ablak.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · sáv: {3}

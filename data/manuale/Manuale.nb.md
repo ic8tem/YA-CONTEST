@@ -952,7 +952,11 @@ Ved åpning fylles fossen ovenfra: under er palettens laveste farge til historik
 - **Verso dello spettro sulla IF** (spekterets retning på IF-en): hvis en stasjon høyere opp enn radioen vises under, velger du motsatt retning;
 - **Tara qui** (kalibrer her): radioens IF flytter seg litt med modusen og filteret. Still nøyaktig inn en sterk stasjon (i SSB og RTTY en bærebølge, på zero beat) og trykk **Tara qui** i panadapterens linje: programmet måler avviket og lagrer det for den modusen. Korreksjonene kan også skrives inn for hånd i innstillingene.
 
-**Icoms 12 kHz IF (bare CW, beta).** IC-7300, IC-7300MK2, IC-705 og IC-9700 kan sende en IF på 12 kHz over USB-kabelen i stedet for lyden. Med kilden «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF fra en Icom over USB-kabelen) kan du se og dekode omtrent 10 kHz rundt radioen. Denne utgangen kommer etter filteret, som er smalt i CW: derfor mottar radioen i **AM** og går tilbake til **CW** for hver melding, og så til AM igjen. Meldingen starter derfor med en liten forsinkelse. CW-en lyttes til i PC-ens hodetelefoner, ikke i radioen. Når du går ut av CW eller lukker panadapteren, settes radioen tilbake slik den var. På IC-9700 må utgangen endres for hånd: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icoms 12 kHz IF (beta).** IC-7300, IC-7300MK2, IC-705 og IC-9700 kan sende en IF på 12 kHz over USB-kabelen i stedet for lyden. Med kilden «IF 12 kHz di una Icom sul cavo USB» (12 kHz IF fra en Icom over USB-kabelen) kan du se og dekode omtrent 10 kHz rundt radioen. Denne utgangen kommer etter filteret, som er smalt i CW: derfor mottar radioen i **AM** og går tilbake til **CW** for hver melding, og så til AM igjen. Meldingen starter derfor med en liten forsinkelse. CW-en lyttes til i PC-ens hodetelefoner, ikke i radioen. Når du går ut av CW eller lukker panadapteren, settes radioen tilbake slik den var.
+
+**IF slås på og av med modusen.** Når du går til CW, leser programmet i radioen om USB-utgangen allerede står på IF, og endrer den bare hvis det trengs. Når du forlater CW, setter det den tilbake til lyd (AF) og sjekker at radioen har gjort det. Tilbake i CW slås IF på igjen av seg selv. Hvis programmet ble lukket feil og radioen ble stående i AM, setter det den tilbake i CW ved neste oppstart og sier fra. Med **Icom IF 12 kHz: anche in RTTY (beta)** gjelder alt dette også for RTTY.
+
+**Hvem som kaller deg i split.** På HF, i RUN og med split på, viser kolonnen **Elenco** i panadapteren hvem som kaller deg: kallesignal, frekvens og styrke. Først multiplikatorer og nye; de som allerede er kjørt, står i grått nederst. Med et klikk lytter du der, og kallesignalet går i feltet; senderen blir der den er. Skimmeren må være på.
 
 **Radioens lyd.** Viser bare de omtrent 3 kHz i filteret. Det er reserveløsningen når alt annet mangler; der arbeider lydskimmeren (kapittel 7).
 
@@ -1704,6 +1708,8 @@ Under brukerne finnes panelet **Sked**. Modulen leser meldingene mellom deg og e
 ### Aircraft scatter
 
 Når en stasjon er valgt, leter modulen etter flyene som i løpet av de neste 15 minuttene passerer over radiohorisonten til dere begge, nær ruten (korridor på 25 km). For hvert fly vises start, varighet, flyvning, flygenivå, avstand fra ruten og elevasjonen sett fra deg og fra DX-en. I lilla vinduene som er åpne nå, i rødt de som åpner innen 3 minutter. **Testo AS in chat** (AS-tekst i chatten) forbereder en melding med neste vindu, som du leser gjennom og sender.
+
+**Zona forte** sier i hvor mange sekunder flyet passerer svært nær linjen mellom de to stasjonene, der refleksjonen er mye sterkere: midt på en strekning på 650 km er det omtrent 5 km til hver side på 144 MHz og 1,7 km på 432 MHz. **Riflessi laterali (beta)**, som slås på i innstillingene, hjelper når et fjell stenger den direkte linjen: den viser fly utenfor linjen som begge stasjonene ser. Dere må begge peke mot flyet, ikke mot den andre stasjonen; et klikk på raden dreier antennen din. Tapet har to anslag, et optimistisk og et forsiktig, fordi målinger fortsatt mangler. Fjell teller bare med Copernicus-terrenget; med AirScout aktiv vises ikke listen.
 
 Kildene for flyene, prøvd i denne rekkefølgen:
 

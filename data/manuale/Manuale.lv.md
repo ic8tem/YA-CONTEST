@@ -952,7 +952,11 @@ Atverot ūdenskritums pildās no augšas: apakšā ir paletes zemākā krāsa, l
 - **Verso dello spettro sulla IF** (spektra virziens IF): ja stacija, kas ir augstāk par raiduztvērēja frekvenci, redzama zemāk, izvēlieties pretējo virzienu;
 - **Tara qui** (kalibrēt šeit): raiduztvērēja IF nedaudz nobīdās atkarībā no modulācijas un filtra. Precīzi, līdz nulles sitieniem, noskaņojiet spēcīgu staciju (SSB un RTTY gadījumā – nesēju) un panadaptera joslā nospiediet **Tara qui**: programma izmēra starpību un saglabā to šai modulācijai. Korekcijas var arī ierakstīt ar roku iestatījumos.
 
-**Icom 12 kHz IF (tikai CW, beta).** IC-7300, IC-7300MK2, IC-705 un IC-9700 var audio vietā pa USB kabeli sūtīt 12 kHz IF. Ar avotu «IF 12 kHz di una Icom sul cavo USB» (Icom 12 kHz IF pa USB kabeli) var redzēt un dekodēt aptuveni 10 kHz ap raiduztvērēja frekvenci. Šī izeja ir aiz filtra, kas CW režīmā ir šaurs: tāpēc raiduztvērējs uztver **AM** režīmā un katram ziņojumam atgriežas **CW**, pēc tam atkal AM. Tādēļ ziņojums sākas ar nelielu aizkavi. CW klausās datora austiņās, nevis raiduztvērējā. Izejot no CW vai aizverot panadapteru, raiduztvērējs atgriežas iepriekšējā stāvoklī. IC-9700 raiduztvērējā izeju pārslēdz ar roku: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icom 12 kHz IF (beta).** IC-7300, IC-7300MK2, IC-705 un IC-9700 var audio vietā pa USB kabeli sūtīt 12 kHz IF. Ar avotu «IF 12 kHz di una Icom sul cavo USB» (Icom 12 kHz IF pa USB kabeli) var redzēt un dekodēt aptuveni 10 kHz ap raiduztvērēja frekvenci. Šī izeja ir aiz filtra, kas CW režīmā ir šaurs: tāpēc raiduztvērējs uztver **AM** režīmā un katram ziņojumam atgriežas **CW**, pēc tam atkal AM. Tādēļ ziņojums sākas ar nelielu aizkavi. CW klausās datora austiņās, nevis raiduztvērējā. Izejot no CW vai aizverot panadapteru, raiduztvērējs atgriežas iepriekšējā stāvoklī.
+
+**IF ieslēdzas un izslēdzas kopā ar režīmu.** Pārejot uz CW, programma nolasa no radio, vai USB izeja jau ir uz IF, un maina to tikai vajadzības gadījumā. Izejot no CW, tā atgriež to uz skaņu (AF) un pārbauda, vai radio to izdarīja. Atgriežoties CW, IF ieslēdzas pati. Ja programma aizvērās nepareizi un radio palika AM, nākamajā palaišanā tā atgriež to CW un paziņo. Ar **Icom IF 12 kHz: anche in RTTY (beta)** tas viss attiecas arī uz RTTY.
+
+**Kas tevi sauc split režīmā.** HF, RUN un ar ieslēgtu split panadaptera kolonna **Elenco** rāda, kas tevi sauc: izsaukuma signālu, frekvenci un stiprumu. Vispirms reizinātāji un jaunie; jau nostrādātie ir pelēki, beigās. Ar klikšķi tu klausies tur, un izsaukuma signāls nonāk laukā; raidīšana paliek vietā. Skimmerim jābūt ieslēgtam.
 
 **Raiduztvērēja audio.** Rāda tikai aptuveni 3 kHz no filtra joslas. Tas ir rezerves variants, kad nav nekā cita; šeit darbojas audio skimeris (7. nodaļa).
 
@@ -1704,6 +1708,8 @@ Zem lietotājiem ir panelis **Sked**. Modulis lasa ziņojumus starp jums un citu
 ### Aircraft scatter
 
 Kad stacija izvēlēta, modulis meklē lidmašīnas, kas nākamo 15 minūšu laikā šķērso abu radiohorizontu netālu no trases (25 km koridors). Katrai rāda sākumu, ilgumu, reisu, lidojuma līmeni, attālumu no trases un pacēluma leņķi, kā redzams no jums un no DX. Violetā pašlaik atvērtie logi, sarkanā tie, kas atveras 3 minūšu laikā. **Testo AS in chat** (AS teksts tērzēšanā) sagatavo ziņojumu ar nākamo logu, ko pārlasīt un nosūtīt.
+
+**Zona forte** pasaka, cik sekundes lidmašīna lido ļoti tuvu līnijai starp abām stacijām, kur atstarojums ir daudz stiprāks: 650 km ceļa vidū tie ir apmēram 5 km uz katru pusi 144 MHz un 1,7 km 432 MHz. **Riflessi laterali (beta)**, ko ieslēdz iestatījumos, palīdz, kad kalns aizver tiešo līniju: tas uzskaita lidmašīnas ārpus līnijas, ko redz abas stacijas. Abiem jāvērš antenas pret lidmašīnu, nevis pret otru staciju; klikšķis uz rindas pagriež tavu antenu. Zudumam ir divi vērtējumi, optimistisks un piesardzīgs, jo mērījumu vēl trūkst. Kalnus ņem vērā tikai ar Copernicus reljefu; ja AirScout ir aktīvs, saraksts neparādās.
 
 Lidmašīnu avoti, mēģināti šādā secībā:
 

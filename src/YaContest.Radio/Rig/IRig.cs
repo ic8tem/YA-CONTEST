@@ -42,6 +42,10 @@ public interface IRig : IDisposable
     /// cambiato modo. Se la radio ne sceglie una più stretta di quella chiesta si prova la larghezza successiva.
     /// </summary>
     Task SetFilterAsync(string rawMode, int hz);
+    /// <summary>Legge adesso dalla radio la larghezza del filtro; 0 se è in un altro modo o non la dà.</summary>
+    Task<int> ReadFilterAsync(string rawMode) => Task.FromResult(0);
+    /// <summary>Esegue <paramref name="f"/> mentre nessun altro comando parla con la radio (per usare la sua porta a mano).</summary>
+    Task<T> ExclusiveAsync<T>(Func<T> f) => Task.Run(f);
     Task SetPttAsync(bool on);
     /// <summary>Split acceso/spento; con txKHz imposta anche la frequenza di trasmissione.</summary>
     Task SetSplitAsync(bool on, double? txKHz = null);

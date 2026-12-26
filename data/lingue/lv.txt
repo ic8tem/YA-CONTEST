@@ -72,15 +72,16 @@ la radio non è collegata	raiduztvērējs nav pieslēgts
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF kalibrēšana: raiduztvērēja frekvences tuvumā nav spēcīga signāla
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	IF kalibrēta režīmā {0}: korekcija {1} Hz (bija nobīdīta par {2} Hz)
 Panadapter dall'audio della radio: {0}	Panadapters no raiduztvērēja audio: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF darbojas tikai CW un RTTY
+la IF 12 kHz vale solo in CW	IF 12 kHz der tikai CW režīmā
 Panadapter dalla IF 12 kHz: {0}	Panadapters no IF 12 kHz: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	vajag Icom IC-7300, IC-7300MK2, IC-705 vai IC-9700, pieslēgtu ar USB kabeli
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	ieslēdziet «Koplietots ports (iekšējais tilts)» sadaļā Iestatījumi › Raiduztvērējs
-funziona solo in CW	darbojas tikai CW režīmā
 non durante la trasmissione	ne raidīšanas laikā
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: iestatiet ar roku MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (un pēc tam atkal AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	Radio neapstiprina USB izeju uz {0}: pārbaudi to MENU › SET › Connectors
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: datora austiņas nav pieejamas — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	Raiduztvērējs neatgriezās CW režīmā, raidīšana apturēta: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz der tikai CW režīmā
+La radio non è tornata in {0}, trasmissione fermata: {1}	Raiduztvērējs neatgriezās {0} režīmā, raidīšana apturēta: {1}
+La radio era rimasta in AM: rimessa in {0}	Radio bija palicis AM: atgriezts {0}
 IOTA ({0} gruppi)	IOTA (grupas: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nav IOTA saraksta (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nav IOTA saraksta: lejupielādējiet groups.json un dxcc_matches_one_iota.json no iota-world.org (Downloads) un ielieciet mapē {0} — Iestatījumi › Datubāzes
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	Pats griežas uz s
 TCI (SunSDR e compatibili)	TCI (SunSDR un saderīgie)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL, tikai Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Raiduztvērēja spektrs (Icom, Kenwood, Yaesu spektroskops, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	Icom IF 12 kHz pa USB kabeli (tikai CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	Icom IF 12 kHz pa USB kabeli (beta)
 Audio della radio (circa 3 kHz)	Raiduztvērēja audio (apmēram 3 kHz)
 diritto	tiešs
 rovesciato	apgriezts
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	IF korekcija SSB (Hz)
 Correzione IF in RTTY e digitali (Hz)	IF korekcija RTTY un ciparu režīmos (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: korekcija (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	Avots «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 un IC-9700, pieslēgti ar USB kabeli. Raiduztvērējs uztver AM režīmā (10 kHz josla) un katram ziņojumam atgriežas CW; CW klausās datora austiņās. Aizverot raiduztvērējs tiek atjaunots iepriekšējā stāvoklī. IC-9700 izeja izvēlnē jāmaina ar roku.
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	Avots «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 un IC-9700, pieslēgti ar USB kabeli. Raiduztvērējs uztver AM režīmā (10 kHz josla) un katram ziņojumam atgriežas CW; CW klausās datora austiņās. Aizverot raiduztvērējs tiek atjaunots iepriekšējā stāvoklī.
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: apgriezts spektrs
 scambia sopra e sotto	samainīt augšu un apakšu
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: arī RTTY (beta)
+la radio riceve in AM e torna in RTTY per ogni messaggio	radio uztver AM un katram ziņojumam atgriežas RTTY
 Panadapter nel modulo VHF	Panadapters VHF modulī
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	atdot SDR modulim YA-CONTEST-VHF, kad tas atver savu panadapteru
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay vai IC-7610 vienlaikus var atvērt tikai viena programma. Atzīmēts: kad VHF modulis atver panadapteru, šeit tas aizveras (arī CW uztveršana no SDR); atverot to šeit, SDR tiek atņemts modulim. Izslēgts: modulis saņem atteikumu.
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pārtraukums nav derīgs:
 Elenco	Saraksts
 Tara qui	Kalibrēt šeit
 Riapri	Atvērt no jauna
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF sacensības: kolonna ar ON4KST ziņojumiem, kuros minēta frekvence, un diapazona spotiem
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF sacensības: ON4KST ziņojumi ar frekvenci un joslas spoti. HF RUN un split režīmā: kas tevi sauc
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Raiduztvērēja IF: precīzi noskaņojiet spēcīgu staciju (SSB un RTTY režīmā nesējsignālu, uz nulles sitieniem) un nospiediet. Programma izmēra, par cik tā redzama nobīdīta, un saglabā korekciju šim režīmam
 Riapri con {0}	Atvērt no jauna: {0}
 YA-CONTEST — panadapter fermo	YA-CONTEST — panadapters apstājies
+Chi ti chiama ({0}) · clic = ascolta lì	Sauc tevi ({0}) · klikšķis = klausīties tur
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	Klikšķis: tu klausies tur, un izsaukuma signāls nonāk laukā; raidīšana paliek vietā
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	Vēl neviena. Skimmeris šeit rāda, kas tevi sauc uztvertajā joslā.
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) un klasteris ({1}) · {2} · klikšķis = QSY
 Clic: QSY a {0} kHz e {1} nel campo	Klikšķis: QSY uz {0} kHz un {1} laukā
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	Nav ne ON4KST ziņojumu ar frekvenci, ne spotu šajā diapazonā (tērzēšana nāk no moduļa YA-CONTEST-VHF).
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (bez atslēgas, pe
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	Prasīt AirScout (UDP; ieslēdziet serveri AirScout opcijās)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	Lejupielādēt Copernicus reljefu gar ceļu (apmēram 3–6 MB uz kvadrātgrādu)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	Augsta izšķirtspēja GLO-30 (apmēram 10 reizes lielāka)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	Sānu atstarojumi (beta): arī lidmašīnas ārpus līnijas, ko redz abas stacijas
 File .feed di AirScout	AirScout .feed fails
 Il file non contiene le impostazioni di un server VRS.	Failā nav VRS servera iestatījumu.
 Importato il server {0} (utente e password restano solo in questo computer).	Importēts serveris {0} (lietotājs un parole paliek tikai šajā datorā).
@@ -3098,13 +3105,19 @@ da collegare su {0}	nenostrādāts: {0}
 aerei: {0} da {1}	lidmašīnas: {0} no {1}
 aerei: nessuna fonte disponibile{0}	lidmašīnas: nav pieejams neviens avots{0}
 aerei: {0}	lidmašīnas: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	Sānu atstarojumi (beta) — abi pavērsiet antenas pret lidmašīnu, nevis pret otru staciju. Klikšķis = pagriezt tavu antenu
+Nessun aereo laterale nei prossimi 15 minuti.	Nākamajās 15 minūtēs nav sānu lidmašīnu.
+durata	ilgums
+volo	reiss
+az. mio/DX	az. es/DX
+piega	leņķis
+perdita	zudums
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	Izvēlieties staciju lietotāju sarakstā (vai ierakstiet izsaukuma signālu programmā YA-CONTEST).
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — ceļam tuvākās lidmašīnas (potenciāls 100 = tagad, 50 = var tur nokļūt)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  pot. {3}  pēc {4} min
-durata	ilgums
-volo	reiss
 dal percorso	no ceļa
 elev. mia/DX	elev. mana/DX
+zona forte	stiprā zona
 Nessun dato sugli aerei (vedi la barra in alto).	Nav datu par lidmašīnām (skat. joslu augšā).
 Nessuna finestra nei prossimi 15 minuti.	Nākamajās 15 minūtēs nav neviena loga.
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · diapazons {3}

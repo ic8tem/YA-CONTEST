@@ -952,7 +952,11 @@ Açılışta şelale yukarıdan dolar: geçmiş aşağıya ulaşana kadar altta 
 - **Verso dello spettro sulla IF** (IF üzerindeki spektrumun yönü): telsizden daha yukarıdaki bir istasyon aşağıda görünüyorsa ters yönü seçin;
 - **Tara qui** (Burada kalibre et): telsiz IF'yi moda ve filtreye göre biraz kaydırır. Güçlü bir istasyonu iyice ayarlayın (SSB ve RTTY'de bir taşıyıcıyı, zero beat ile) ve panadapter çubuğunda **Tara qui** düğmesine basın: program farkı ölçer ve o mod için kaydeder. Düzeltmeler ayarlarda elle de yazılabilir.
 
-**Icom'ların 12 kHz IF'si (yalnızca CW, beta).** IC-7300, IC-7300MK2, IC-705 ve IC-9700, USB kablosundan ses yerine 12 kHz'lik bir IF gönderebilir. «IF 12 kHz di una Icom sul cavo USB» (USB kablosunda bir Icom'un 12 kHz IF'si) kaynağıyla telsizin çevresinde yaklaşık 10 kHz görülür ve çözülür. Bu çıkış, CW'de dar olan filtreden sonra gelir: bu yüzden telsiz **AM** modunda alır, her mesajda **CW**'ye döner, sonra yeniden AM'e geçer. Dolayısıyla mesaj küçük bir gecikmeyle başlar. CW telsizden değil, bilgisayarın kulaklığından dinlenir. CW'den çıkınca veya panadapter kapatılınca telsiz eski haline döner. IC-9700'de çıkış elle değiştirilir: MENU › SET › Connectors › USB AF/IF Output › Output Select.
+**Icom'ların 12 kHz IF'si (beta).** IC-7300, IC-7300MK2, IC-705 ve IC-9700, USB kablosundan ses yerine 12 kHz'lik bir IF gönderebilir. «IF 12 kHz di una Icom sul cavo USB» (USB kablosunda bir Icom'un 12 kHz IF'si) kaynağıyla telsizin çevresinde yaklaşık 10 kHz görülür ve çözülür. Bu çıkış, CW'de dar olan filtreden sonra gelir: bu yüzden telsiz **AM** modunda alır, her mesajda **CW**'ye döner, sonra yeniden AM'e geçer. Dolayısıyla mesaj küçük bir gecikmeyle başlar. CW telsizden değil, bilgisayarın kulaklığından dinlenir. CW'den çıkınca veya panadapter kapatılınca telsiz eski haline döner.
+
+**IF moda göre açılır ve kapanır.** CW'ye geçtiğinizde program USB çıkışının zaten IF'te olup olmadığını telsizden okur ve yalnızca gerekirse değiştirir. CW'den çıktığınızda onu sese (AF) geri alır ve telsizin bunu yaptığını kontrol eder. CW'ye dönünce IF kendiliğinden yeniden açılır. Program kötü kapandıysa ve telsiz AM'de kaldıysa, sonraki açılışta onu CW'ye geri alır ve bildirir. **Icom IF 12 kHz: anche in RTTY (beta)** ile bunların hepsi RTTY için de geçerlidir.
+
+**Split'te sizi kim çağırıyor.** HF'de, RUN'da ve split açıkken panadapterin **Elenco** sütunu sizi çağıranları gösterir: çağrı işareti, frekans ve güç. Önce çarpanlar ve yeniler gelir; daha önce çalışılanlar gri olarak sondadır. Bir tıklamayla orayı dinlersiniz ve çağrı işareti alana girer; gönderme yerinde kalır. Skimmer açık olmalıdır.
 
 **Telsizin sesi.** Yalnızca filtrenin yaklaşık 3 kHz'ini gösterir. Diğer her şey yoksa kullanılan yedek yöntemdir; burada ses skimmer'ı çalışır (bölüm 7).
 
@@ -1704,6 +1708,8 @@ Kullanıcıların altında **Sked** paneli vardır. Modül sizinle başka bir is
 ### Aircraft scatter
 
 Bir istasyon seçildiğinde modül, önümüzdeki 15 dakika içinde her ikinizin de radyo ufkunun üzerinden, yolun yakınından (25 km koridor) geçecek uçakları arar. Her biri için başlangıcı, süreyi, uçuşu, uçuş seviyesini, yola olan mesafeyi ve sizden ve DX'ten görülen yükselme açısını gösterir. Şu an açık pencereler mor, 3 dakika içinde açılacaklar kırmızı. **Testo AS in chat** (Sohbete AS metni) bir sonraki pencereyle bir mesaj hazırlar; okuyup gönderirsiniz.
+
+**Zona forte**, uçağın iki istasyon arasındaki hatta kaç saniye çok yakın geçtiğini söyler; orada yansıma çok daha güçlüdür: 650 km'lik bir yolun ortasında 144 MHz'te her yanda yaklaşık 5 km, 432 MHz'te 1,7 km. Ayarlardan açılan **Riflessi laterali (beta)**, bir dağ doğrudan hattı kapattığında işe yarar: hattın dışında, iki istasyonun da gördüğü uçakları listeler. İkiniz de uçağa yönelmelisiniz, diğer istasyona değil; satıra tıklamak anteninizi çevirir. Kaybın biri iyimser biri temkinli iki tahmini vardır, çünkü ölçümler hâlâ eksiktir. Dağlar yalnızca Copernicus arazisiyle hesaba katılır; AirScout etkinken liste görünmez.
 
 Uçak kaynakları, bu sırayla denenir:
 

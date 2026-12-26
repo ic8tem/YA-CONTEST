@@ -72,15 +72,16 @@ la radio non è collegata	রেডিও যুক্ত নয়
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF ক্যালিব্রেশন: রেডিওর ফ্রিকোয়েন্সির কাছে কোনো শক্তিশালী সিগন্যাল নেই
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0}-এ IF ক্যালিব্রেট হয়েছে: সংশোধন {1} Hz ({2} Hz সরে ছিল)
 Panadapter dall'audio della radio: {0}	রেডিওর অডিও থেকে প্যানঅ্যাডাপ্টার: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF শুধু CW ও RTTY-তে কাজ করে
+la IF 12 kHz vale solo in CW	IF 12 kHz শুধু CW-তে চলে
 Panadapter dalla IF 12 kHz: {0}	IF 12 kHz থেকে প্যানঅ্যাডাপ্টার: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB কেবলে একটি Icom IC-7300, IC-7300MK2, IC-705 বা IC-9700 দরকার
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	সেটিংস › রেডিও-তে «ভাগ করা পোর্ট (অভ্যন্তরীণ ব্রিজ)» চালু করুন
-funziona solo in CW	শুধু CW-তে কাজ করে
 non durante la trasmissione	ট্রান্সমিট করার সময় নয়
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: হাতে MENU › SET › Connectors › USB AF/IF Output › Output Select = IF করুন (এবং পরে আবার AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	রেডিও {0}-এ USB আউটপুট নিশ্চিত করছে না: MENU › SET › Connectors-এ দেখুন
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC-র হেডফোন পাওয়া যাচ্ছে না — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	রেডিও CW-তে ফেরেনি, ট্রান্সমিশন থামানো হয়েছে: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz শুধু CW-তে চলে
+La radio non è tornata in {0}, trasmissione fermata: {1}	রেডিও {0}-তে ফেরেনি, ট্রান্সমিশন থামানো হয়েছে: {1}
+La radio era rimasta in AM: rimessa in {0}	রেডিও AM-এ রয়ে গিয়েছিল: {0}-এ ফেরানো হয়েছে
 IOTA ({0} gruppi)	IOTA ({0}টি গ্রুপ)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA তালিকা নেই (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA তালিকা নেই: iota-world.org (Downloads) থেকে groups.json ও dxcc_matches_one_iota.json ডাউনলোড করে {0}-এ রাখুন — সেটিংস › ডেটাবেস
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	স্টেশন
 TCI (SunSDR e compatibili)	TCI (SunSDR ও সামঞ্জস্যপূর্ণ)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-এর DLL, শুধু Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	রেডিওর স্পেকট্রাম (Icom, Kenwood, Yaesu স্কোপ, IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB কেবলে Icom-এর IF 12 kHz (শুধু CW, beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	USB কেবলে Icom-এর IF 12 kHz (beta)
 Audio della radio (circa 3 kHz)	রেডিওর অডিও (প্রায় 3 kHz)
 diritto	সোজা
 rovesciato	উল্টো
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	SSB-তে IF সংশোধন (Hz)
 Correzione IF in RTTY e digitali (Hz)	RTTY ও ডিজিটালে IF সংশোধন (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: সংশোধন (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	উৎস «IF 12 kHz»: USB কেবলে IC-7300, IC-7300MK2, IC-705 ও IC-9700। রেডিও AM-এ রিসিভ করে (10 kHz ব্যান্ডউইডথ) এবং প্রতিটি বার্তার জন্য CW-তে ফেরে; CW শোনা যায় PC-র হেডফোনে। বন্ধ করলে রেডিও আগের অবস্থায় ফেরে। IC-9700-এ আউটপুট মেনু থেকে হাতে বদলাতে হয়।
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	উৎস «IF 12 kHz»: USB কেবলে IC-7300, IC-7300MK2, IC-705 ও IC-9700। রেডিও AM-এ রিসিভ করে (10 kHz ব্যান্ডউইডথ) এবং প্রতিটি বার্তার জন্য CW-তে ফেরে; CW শোনা যায় PC-র হেডফোনে। বন্ধ করলে রেডিও আগের অবস্থায় ফেরে।
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: উল্টো স্পেকট্রাম
 scambia sopra e sotto	উপর ও নিচ অদলবদল করে
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: RTTY-তেও (বিটা)
+la radio riceve in AM e torna in RTTY per ogni messaggio	রেডিও AM-এ গ্রহণ করে এবং প্রতিটি বার্তার জন্য RTTY-তে ফেরে
 Panadapter nel modulo VHF	VHF মডিউলে প্যানঅ্যাডাপ্টার
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	YA-CONTEST-VHF মডিউল তার প্যানঅ্যাডাপ্টার খুললে SDR তাকে দিয়ে দিন
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	SDRplay বা IC-7610 একবারে একটিমাত্র প্রোগ্রাম খুলতে পারে। টিক দেওয়া: VHF মডিউল প্যানঅ্যাডাপ্টার খুললে এখানে তা বন্ধ হয় (SDR থেকে CW রিসেপশনও); এখানে আবার খুললে মডিউল থেকে ফিরে আসে। বন্ধ: মডিউলকে না বলা হয়।
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	অবৈধ বিরত
 Elenco	তালিকা
 Tara qui	এখানে ক্যালিব্রেট করুন
 Riapri	আবার খুলুন
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF কনটেস্ট: ফ্রিকোয়েন্সি উল্লেখ করা ON4KST বার্তা ও ব্যান্ডের স্পটের কলাম
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF কনটেস্ট: ফ্রিকোয়েন্সিসহ ON4KST বার্তা ও ব্যান্ডের স্পট। HF-এ RUN ও split: কে আপনাকে ডাকছে
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	রেডিওর IF: একটি শক্তিশালী স্টেশন ঠিকমতো টিউন করুন (SSB ও RTTY-তে একটি ক্যারিয়ার, জিরো বিটে) ও চাপুন। প্রোগ্রাম মাপে সেটি কতটা সরে দেখাচ্ছে এবং এই মোডের জন্য সংশোধন সংরক্ষণ করে
 Riapri con {0}	{0} দিয়ে আবার খুলুন
 YA-CONTEST — panadapter fermo	YA-CONTEST — প্যানঅ্যাডাপ্টার থেমে আছে
+Chi ti chiama ({0}) · clic = ascolta lì	আপনাকে ডাকছে ({0}) · ক্লিক = সেখানে শুনুন
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	ক্লিক: আপনি সেখানে শোনেন এবং কলসাইন ঘরে যায়; ট্রান্সমিট নিজের জায়গায় থাকে
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	এখনও কেউ নেই। গৃহীত ব্যান্ডে কে আপনাকে ডাকছে তা স্কিমার এখানে দেখায়।
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) ও ক্লাস্টার ({1}) · {2} · ক্লিক = QSY
 Clic: QSY a {0} kHz e {1} nel campo	ক্লিক: {0} kHz-এ QSY এবং ঘরে {1}
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	এই ব্যান্ডে ফ্রিকোয়েন্সিসহ কোনো ON4KST বার্তা বা স্পট নেই (চ্যাট আসে YA-CONTEST-VHF মডিউল থেকে)।
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (কী ছাড�
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	AirScout-কে জিজ্ঞাসা করুন (UDP; AirScout-এর অপশনে সার্ভার সক্রিয় করুন)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	পথ বরাবর Copernicus ভূপ্রকৃতি ডাউনলোড করুন (প্রতি বর্গ ডিগ্রিতে প্রায় 3–6 MB)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	উচ্চ রেজোলিউশন GLO-30 (প্রায় 10 গুণ বড়)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	পার্শ্ব প্রতিফলন (বিটা): রেখার বাইরের যেসব বিমান দুই স্টেশনই দেখে, সেগুলোও
 File .feed di AirScout	AirScout-এর .feed ফাইল
 Il file non contiene le impostazioni di un server VRS.	ফাইলে VRS সার্ভারের সেটিংস নেই।
 Importato il server {0} (utente e password restano solo in questo computer).	সার্ভার {0} আমদানি হয়েছে (ব্যবহারকারী ও পাসওয়ার্ড শুধু এই কম্পিউটারেই থাকে)।
@@ -3098,13 +3105,19 @@ da collegare su {0}	{0}-এ যোগাযোগ বাকি
 aerei: {0} da {1}	বিমান: {1} থেকে {0}টি
 aerei: nessuna fonte disponibile{0}	বিমান: কোনো উৎস পাওয়া যাচ্ছে না{0}
 aerei: {0}	বিমান: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	পার্শ্ব প্রতিফলন (বিটা) — দুজনেই বিমানের দিকে অ্যান্টেনা করুন, অন্য স্টেশনের দিকে নয়। ক্লিক = আপনার অ্যান্টেনা ঘোরান
+Nessun aereo laterale nei prossimi 15 minuti.	আগামী 15 মিনিটে পাশে কোনো বিমান নেই।
+durata	স্থায়িত্ব
+volo	ফ্লাইট
+az. mio/DX	দিগংশ আমি/DX
+piega	কোণ
+perdita	ক্ষয়
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	ব্যবহারকারীর তালিকায় একটি স্টেশন বাছুন (বা YA-CONTEST-এ কল সাইন লিখুন)।
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — পথের সবচেয়ে কাছের বিমান (সম্ভাবনা 100 = এখন, 50 = সেখানে পৌঁছাতে পারে)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  সম্ভাবনা {3}  {4} মিনিটে
-durata	স্থায়িত্ব
-volo	ফ্লাইট
 dal percorso	পথ থেকে
 elev. mia/DX	উচ্চতা আমার/DX
+zona forte	শক্তিশালী অঞ্চল
 Nessun dato sugli aerei (vedi la barra in alto).	বিমানের কোনো ডেটা নেই (উপরের বার দেখুন)।
 Nessuna finestra nei prossimi 15 minuti.	আগামী 15 মিনিটে কোনো সুযোগ নেই।
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · ব্যান্ড {3}

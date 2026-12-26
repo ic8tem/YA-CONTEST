@@ -110,3 +110,4 @@ Classe
 Stazione bonus
 predefinito
 Ctrl+{0}
+piega

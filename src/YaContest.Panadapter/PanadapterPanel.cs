@@ -39,7 +39,7 @@ public sealed class PanadapterPanel : UserControl
         var lbl = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
         void Upd() => lbl.Text = View.ZoomLabel;
         zin.Click += (_, _) => { View.Zoom(+1); Upd(); }; zout.Click += (_, _) => { View.Zoom(-1); Upd(); };
-        View.ZoomChanged += Upd; Upd();
+        View.ZoomChanged += Upd; Upd(); _updZoom = Upd;
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
 
         // comandi rapidi: velocità della cascata, media dello spettro, colori, spot
@@ -119,8 +119,11 @@ public sealed class PanadapterPanel : UserControl
     public void PostRow(float[] row, double centerIfHz, double rate) => Dispatcher.UIThread.Post(() => View.AddRow(row, centerIfHz, rate));
 
     /// <summary>Aggiornamento periodico (ogni secondo, thread dell'interfaccia): scala, skimmer, split, avviso, spot.</summary>
+    readonly Action _updZoom;   // la banda ricevuta cambia con la sorgente: l'etichetta la segue
+
     public void Refresh()
     {
+        _updZoom();
         if (!View.HasData) View.InvalidateVisual();
         UpdScale();
         _skimLbl.Text = _h.SkimmerStatus; _skimVisible();

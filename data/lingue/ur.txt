@@ -72,15 +72,16 @@ la radio non è collegata	ریڈیو منسلک نہیں
 Taratura della IF: nessun segnale forte vicino alla frequenza della radio	IF کی کیلیبریشن: ریڈیو کی فریکوئنسی کے قریب کوئی مضبوط سگنل نہیں
 IF tarata in {0}: correzione {1} Hz (era spostata di {2} Hz)	{0} میں IF کی کیلیبریشن ہو گئی: تصحیح {1} Hz ({2} Hz ہٹی ہوئی تھی)
 Panadapter dall'audio della radio: {0}	ریڈیو کی آڈیو سے پین اڈاپٹر: {0}
+la IF 12 kHz vale solo in CW e RTTY	12 kHz IF صرف CW اور RTTY میں کام کرتا ہے
+la IF 12 kHz vale solo in CW	IF 12 kHz صرف CW میں کارآمد ہے
 Panadapter dalla IF 12 kHz: {0}	IF 12 kHz سے پین اڈاپٹر: {0}
 serve una Icom IC-7300, IC-7300MK2, IC-705 o IC-9700 sul cavo USB	USB کیبل پر Icom IC-7300، IC-7300MK2، IC-705 یا IC-9700 درکار ہے
 accendi «Porta condivisa (ponte interno)» in Impostazioni › Radio	سیٹنگز › ریڈیو میں «مشترکہ پورٹ (اندرونی پل)» آن کریں
-funziona solo in CW	صرف CW میں کام کرتا ہے
 non durante la trasmissione	ترسیل کے دوران نہیں
-{0}: metti a mano MENU › SET › Connectors › USB AF/IF Output › Output Select = IF (e poi di nuovo AF)	{0}: ہاتھ سے MENU › SET › Connectors › USB AF/IF Output › Output Select = IF کریں (اور بعد میں دوبارہ AF)
+La radio non conferma l'uscita USB su {0}: controllala in MENU › SET › Connectors	ریڈیو {0} پر USB آؤٹ پٹ کی تصدیق نہیں کرتا: MENU › SET › Connectors میں دیکھیں
 IF 12 kHz: cuffia del PC non disponibile — {0}	IF 12 kHz: PC کے ہیڈ فون دستیاب نہیں — {0}
-La radio non è tornata in CW, trasmissione fermata: {0}	ریڈیو CW پر واپس نہیں آیا، ترسیل روک دی گئی: {0}
-la IF 12 kHz vale solo in CW	IF 12 kHz صرف CW میں کارآمد ہے
+La radio non è tornata in {0}, trasmissione fermata: {1}	ریڈیو {0} پر واپس نہیں آیا، ترسیل روک دی گئی: {1}
+La radio era rimasta in AM: rimessa in {0}	ریڈیو AM میں رہ گیا تھا: {0} میں واپس کر دیا گیا
 IOTA ({0} gruppi)	IOTA ({0} گروپ)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA فہرست موجود نہیں (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA فہرست موجود نہیں: iota-world.org (Downloads) سے groups.json اور dxcc_matches_one_iota.json ڈاؤن لوڈ کر کے {0} میں رکھیں — سیٹنگز › ڈیٹا بیس
@@ -441,7 +442,7 @@ Gira da solo verso la stazione quando il suo locatore è noto	اسٹیشن کا 
 TCI (SunSDR e compatibili)	TCI (SunSDR اور ہم آہنگ)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR کی DLL، صرف Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	ریڈیو کا اسپیکٹرم (Icom، Kenwood، Yaesu اسکوپ، IP-TRX-CTRL)
-IF 12 kHz di una Icom sul cavo USB (solo CW, beta)	USB کیبل پر Icom کی IF 12 kHz (صرف CW، beta)
+IF 12 kHz di una Icom sul cavo USB (beta)	USB کیبل پر Icom کی IF 12 kHz (beta)
 Audio della radio (circa 3 kHz)	ریڈیو کی آڈیو (تقریباً 3 kHz)
 diritto	سیدھا
 rovesciato	الٹا
@@ -574,9 +575,11 @@ La radio sposta un po' la IF con il modo e con il filtro. Sintonizza una stazion
 Correzione IF in SSB (Hz)	SSB میں IF کی تصحیح (Hz)
 Correzione IF in RTTY e digitali (Hz)	RTTY اور ڈیجیٹل میں IF کی تصحیح (Hz)
 Icom IF 12 kHz: correzione (Hz)	Icom IF 12 kHz: تصحیح (Hz)
-Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era. Sull'IC-9700 l'uscita si cambia a mano nel menu.	ماخذ «IF 12 kHz»: USB کیبل پر IC-7300، IC-7300MK2، IC-705 اور IC-9700۔ ریڈیو AM میں وصول کرتا ہے (10 kHz بینڈ وڈتھ) اور ہر پیغام کے لیے CW پر واپس آتا ہے؛ CW، PC کے ہیڈ فون میں سنی جاتی ہے۔ بند کرنے پر ریڈیو پہلے جیسا ہو جاتا ہے۔ IC-9700 پر آؤٹ پٹ مینو میں ہاتھ سے بدلا جاتا ہے۔
+Sorgente «IF 12 kHz»: IC-7300, IC-7300MK2, IC-705 e IC-9700 sul cavo USB. La radio riceve in AM (10 kHz di banda) e torna in CW per ogni messaggio; il CW si ascolta dalle cuffie del PC. Alla chiusura la radio torna com'era.	ماخذ «IF 12 kHz»: USB کیبل پر IC-7300، IC-7300MK2، IC-705 اور IC-9700۔ ریڈیو AM میں وصول کرتا ہے (10 kHz بینڈ وڈتھ) اور ہر پیغام کے لیے CW پر واپس آتا ہے؛ CW، PC کے ہیڈ فون میں سنی جاتی ہے۔ بند کرنے پر ریڈیو پہلے جیسا ہو جاتا ہے۔
 Icom IF 12 kHz: spettro invertito	Icom IF 12 kHz: الٹا اسپیکٹرم
 scambia sopra e sotto	اوپر اور نیچے کو آپس میں بدلتا ہے
+Icom IF 12 kHz: anche in RTTY (beta)	Icom IF 12 kHz: RTTY میں بھی (بیٹا)
+la radio riceve in AM e torna in RTTY per ogni messaggio	ریڈیو AM میں وصول کرتا ہے اور ہر پیغام کے لیے RTTY میں واپس جاتا ہے
 Panadapter nel modulo VHF	VHF ماڈیول میں پین اڈاپٹر
 cedi l'SDR al modulo YA-CONTEST-VHF quando apre il suo panadapter	جب YA-CONTEST-VHF ماڈیول اپنا پین اڈاپٹر کھولے تو SDR اسے دے دیں
 Un solo programma alla volta apre l'SDRplay o l'IC-7610. Spuntato: quando il modulo VHF apre il panadapter, qui si chiude (anche la ricezione CW dall'SDR); riaprirlo qui lo riprende dal modulo. Spento: il modulo riceve un no.	ایک وقت میں صرف ایک پروگرام SDRplay یا IC-7610 کھول سکتا ہے۔ نشان لگا ہو: VHF ماڈیول پین اڈاپٹر کھولے تو یہاں بند ہو جاتا ہے (SDR سے CW وصولی بھی)؛ یہاں دوبارہ کھولنے سے ماڈیول سے واپس آ جاتا ہے۔ بند: ماڈیول کو انکار ملتا ہے۔
@@ -1426,10 +1429,13 @@ Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	وقفہ درست نہی�
 Elenco	فہرست
 Tara qui	یہاں کیلیبریٹ کریں
 Riapri	دوبارہ کھولیں
-Contest VHF: colonna con i messaggi ON4KST che citano una frequenza e gli spot della banda	VHF مقابلے: فریکوئنسی والے ON4KST پیغامات اور بینڈ کے spot کا کالم
+Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF مقابلے: فریکوئنسی والے ON4KST پیغامات اور بینڈ کے اسپاٹ۔ HF میں RUN اور split: آپ کو کون پکار رہا ہے
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	ریڈیو کی IF: کوئی مضبوط اسٹیشن ٹھیک ٹھیک ٹیون کریں (SSB اور RTTY میں کوئی کیریئر، زیرو بیٹ پر) اور دبائیں۔ پروگرام ناپتا ہے کہ وہ کتنا ہٹا ہوا نظر آتا ہے اور اس موڈ کے لیے تصحیح محفوظ کر لیتا ہے
 Riapri con {0}	{0} کے ساتھ دوبارہ کھولیں
 YA-CONTEST — panadapter fermo	YA-CONTEST — پین اڈاپٹر رکا ہوا
+Chi ti chiama ({0}) · clic = ascolta lì	آپ کو پکارنے والے ({0}) · کلک = وہاں سنیں
+Clic: ascolti lì e il nominativo va nel campo; la trasmissione resta dov'è	کلک: آپ وہاں سنتے ہیں اور کال سائن خانے میں آ جاتا ہے؛ ٹرانسمٹ اپنی جگہ رہتا ہے
+Ancora nessuno. Lo skimmer mette qui chi ti chiama nella banda ricevuta.	ابھی کوئی نہیں۔ اسکیمر یہاں دکھاتا ہے کہ موصولہ بینڈ میں آپ کو کون پکار رہا ہے۔
 ON4KST ({0}) e cluster ({1}) · {2} · clic = QSY	ON4KST ({0}) اور کلسٹر ({1}) · {2} · کلک = QSY
 Clic: QSY a {0} kHz e {1} nel campo	کلک: {0} kHz پر QSY اور {1} خانے میں
 Nessun messaggio ON4KST con frequenza né spot su questa banda (la chat arriva dal modulo YA-CONTEST-VHF).	اس بینڈ پر فریکوئنسی والا کوئی ON4KST پیغام یا spot نہیں (چیٹ YA-CONTEST-VHF ماڈیول سے آتی ہے)۔
@@ -3049,6 +3055,7 @@ adsb.fi (senza chiave, uso personale non commerciale)	adsb.fi (بغیر کلید
 Chiedi ad AirScout (UDP; attiva il server nelle opzioni di AirScout)	AirScout سے پوچھیں (UDP؛ AirScout کے اختیارات میں سرور فعال کریں)
 Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)	راستے کے ساتھ Copernicus کی زمینی سطح ڈاؤن لوڈ کریں (تقریباً 3–6 MB فی مربع ڈگری)
 Alta risoluzione GLO-30 (circa 10 volte più grande)	اعلیٰ ریزولوشن GLO-30 (تقریباً 10 گنا بڑا)
+Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due	پہلو کے انعکاس (بیٹا): لائن سے ہٹ کر وہ جہاز بھی جو دونوں اسٹیشنوں کو نظر آتے ہیں
 File .feed di AirScout	AirScout کی .feed فائل
 Il file non contiene le impostazioni di un server VRS.	فائل میں VRS سرور کی سیٹنگز نہیں ہیں۔
 Importato il server {0} (utente e password restano solo in questo computer).	سرور {0} درآمد ہوا (صارف اور پاس ورڈ صرف اسی کمپیوٹر میں رہتے ہیں)۔
@@ -3098,13 +3105,19 @@ da collegare su {0}	{0} پر رابطہ باقی
 aerei: {0} da {1}	طیارے: {1} سے {0}
 aerei: nessuna fonte disponibile{0}	طیارے: کوئی ماخذ دستیاب نہیں{0}
 aerei: {0}	طیارے: {0}
+Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna	پہلو کے انعکاس (بیٹا) — دونوں جہاز کی طرف رخ کریں، دوسرے اسٹیشن کی طرف نہیں۔ کلک = اپنا اینٹینا گھمائیں
+Nessun aereo laterale nei prossimi 15 minuti.	اگلے 15 منٹ میں پہلو میں کوئی جہاز نہیں۔
+durata	دورانیہ
+volo	پرواز
+az. mio/DX	سمت میں/DX
+piega	زاویہ
+perdita	نقصان
 Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).	صارفین کی فہرست سے اسٹیشن منتخب کریں (یا YA-CONTEST میں کال سائن لکھیں)۔
 AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)	AirScout — راستے کے قریب ترین طیارے (امکان 100 = ابھی، 50 = پہنچ سکتا ہے)
 {0} {1} {2} km  pot. {3}  fra {4} min	{0} {1} {2} km  امکان {3}  {4} منٹ میں
-durata	دورانیہ
-volo	پرواز
 dal percorso	راستے سے
 elev. mia/DX	بلندی میری/DX
+zona forte	مضبوط زون
 Nessun dato sugli aerei (vedi la barra in alto).	طیاروں کا کوئی ڈیٹا نہیں (اوپر کی پٹی دیکھیں)۔
 Nessuna finestra nei prossimi 15 minuti.	اگلے 15 منٹ میں کوئی ونڈو نہیں۔
 YA-CONTEST: {0} {1} · {2} · banda {3}	YA-CONTEST: {0} {1} · {2} · بینڈ {3}

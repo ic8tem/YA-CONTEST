@@ -172,6 +172,11 @@ public class DemTests
         Assert.False(dem.LineOfSight(st, 10, new GeoPoint(41.5, 14.95), 1000));   // aereo basso dietro il monte
         Assert.True(dem.LineOfSight(st, 10, new GeoPoint(41.5, 14.95), 12000));   // aereo alto
         Assert.True(dem.LineOfSight(st, 10, new GeoPoint(41.5, 14.3), 1000));     // davanti al monte
+        // l'orizzonte a 360° dice le stesse cose: chiuso verso il monte, aperto dalle altre parti
+        var s = dem.Station(st, 10);
+        Assert.InRange(s.Horizon[90], 4, 6); Assert.InRange(s.Horizon[270], -0.5, 0);
+        Assert.False(s.Sees(new GeoPoint(41.5, 14.95), 1000, 4.0 / 3)); Assert.True(s.Sees(new GeoPoint(41.5, 14.95), 12000, 4.0 / 3));
+        Assert.True(s.Sees(new GeoPoint(41.5, 13), 5000, 4.0 / 3));
         Directory.Delete(dir, true);
         Assert.Equal("Copernicus_DSM_COG_30_S05_00_W003_00_DEM", CopernicusDem.TileName(-5, -3, false));
     }

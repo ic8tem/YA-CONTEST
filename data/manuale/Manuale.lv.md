@@ -1683,7 +1683,7 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | Attālā stacija IP-TRX-CTRL | protokols, šifrēšana, sapārošana, kodeks un Icom spektroskops pārņemti no IC8TEM IP-TRX-CTRL (AGPL-3.0, autors atkārtoti izmantojis YA-CONTEST saskaņā ar GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), balstīts uz Xiph.Org un citu libopus |
 | Italab | no IC8TEM PC Controller 1K |
-| Pateicības | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Pateicības | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Trokšņu slāpēšana SSB | RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails `RNNOISE-BSD.txt`) |
 | Valstis | AD1C cty.dat (country-files.com) |

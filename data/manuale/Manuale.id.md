@@ -1683,7 +1683,7 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 | Stasiun jarak jauh IP-TRX-CTRL | protokol, enkripsi, pemasangan, codec, dan scope Icom diambil dari IP-TRX-CTRL karya IC8TEM (AGPL-3.0, dipakai ulang oleh penulisnya di YA-CONTEST di bawah GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), dari libopus karya Xiph.Org dan lainnya |
 | Italab | dari PC Controller 1K milik IC8TEM |
-| Terima kasih kepada | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Terima kasih kepada | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Peredam derau di SSB | RNNoise 0.1.1 oleh Jean-Marc Valin, Xiph.Org, dan Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Negara | cty.dat dari AD1C (country-files.com) |

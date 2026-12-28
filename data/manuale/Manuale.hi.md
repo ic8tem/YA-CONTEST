@@ -1683,7 +1683,7 @@ YA-CONTEST मुक्त सॉफ़्टवेयर है: GNU General Pu
 | IP-TRX-CTRL रिमोट स्टेशन | प्रोटोकॉल, एन्क्रिप्शन, जोड़ी बनाना, कोडेक और Icom स्कोप IC8TEM के IP-TRX-CTRL से लिए गए (AGPL-3.0, लेखक द्वारा YA-CONTEST में GPL-3.0 के तहत फिर इस्तेमाल) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org और अन्य के libopus पर आधारित |
 | Italab | IC8TEM के PC Controller 1K से |
-| आभार | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| आभार | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | ऑडियो | miniaudio |
 | SSB में शोर में कमी | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org और Mozilla (BSD-3-Clause, फ़ाइल `RNNOISE-BSD.txt`) |
 | देश | AD1C की cty.dat (country-files.com) |

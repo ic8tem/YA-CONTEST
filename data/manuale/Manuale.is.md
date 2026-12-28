@@ -1683,7 +1683,7 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | Fjarstöð IP-TRX-CTRL | samskiptaregla, dulkóðun, pörun, kóðari og Icom-skjár teknir úr IP-TRX-CTRL eftir IC8TEM (AGPL-3.0, endurnýtt af höfundi í YA-CONTEST undir GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), byggt á libopus frá Xiph.Org og fleirum |
 | Italab | úr PC Controller 1K eftir IC8TEM |
-| Þakkir | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Þakkir | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Hljóð | miniaudio |
 | Suðdeyfing í SSB | RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin `RNNOISE-BSD.txt`) |
 | Lönd | cty.dat eftir AD1C (country-files.com) |

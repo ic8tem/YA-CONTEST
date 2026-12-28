@@ -1683,7 +1683,7 @@ YA-CONTEST はフリーソフトウェアです：GNU General Public License v3.
 | IP-TRX-CTRL リモート局 | プロトコル、暗号化、ペアリング、コーデック、Icom スコープを IC8TEM の IP-TRX-CTRL から採用（AGPL-3.0、作者が YA-CONTEST で GPL-3.0 のもとで再利用） |
 | Opus | Concentus（BSD-3-Clause、Logan Stromberg）。Xiph.Org などの libopus がベース |
 | Italab | IC8TEM の PC Controller 1K から |
-| 謝辞 | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| 謝辞 | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | オーディオ | miniaudio |
 | SSB のノイズ低減 | RNNoise 0.1.1（Jean-Marc Valin、Xiph.Org、Mozilla。BSD-3-Clause、ファイル `RNNOISE-BSD.txt`） |
 | エンティティ | AD1C の cty.dat（country-files.com） |

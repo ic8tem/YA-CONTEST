@@ -1463,6 +1463,7 @@ CREDITI
 • Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).
 • Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).
 • Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
+• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.
 
 Le definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara." } };
     }

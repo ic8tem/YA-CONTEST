@@ -1683,7 +1683,7 @@ YA-CONTEST es software libre: GNU General Public License v3.0 o posterior (archi
 | Estación remota IP-TRX-CTRL | protocolo, cifrado, emparejamiento, códec y scope Icom tomados de IP-TRX-CTRL de IC8TEM (AGPL-3.0, reutilizado por el autor en YA-CONTEST bajo GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), a partir de libopus de Xiph.Org y otros |
 | Italab | de PC Controller 1K de IC8TEM |
-| Agradecimientos | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Agradecimientos | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Reducción de ruido en SSB | RNNoise 0.1.1 de Jean-Marc Valin, Xiph.Org y Mozilla (BSD-3-Clause, archivo `RNNOISE-BSD.txt`) |
 | Países | cty.dat de AD1C (country-files.com) |

@@ -1683,7 +1683,7 @@ YA-CONTEST آزاد سافٹ ویئر ہے: GNU General Public License v3.0 یا
 | IP-TRX-CTRL ریموٹ اسٹیشن | پروٹوکول، خفیہ کاری، جوڑی، کوڈیک اور Icom اسکوپ IC8TEM کے IP-TRX-CTRL سے لیے گئے (AGPL-3.0، مصنف نے YA-CONTEST میں GPL-3.0 کے تحت دوبارہ استعمال کیا) |
 | Opus | Concentus (BSD-3-Clause، Logan Stromberg)، Xiph.Org اور دیگر کے libopus سے |
 | Italab | IC8TEM کے PC Controller 1K سے |
-| شکریہ | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| شکریہ | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | آڈیو | miniaudio |
 | SSB میں شور میں کمی | Jean-Marc Valin، Xiph.Org اور Mozilla کا RNNoise 0.1.1 (BSD-3-Clause، فائل `RNNOISE-BSD.txt`) |
 | ممالک | AD1C کی cty.dat (country-files.com) |

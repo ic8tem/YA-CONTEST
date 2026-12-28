@@ -1683,7 +1683,7 @@ YA-CONTEST মুক্ত সফটওয়্যার: GNU General Public Li
 | IP-TRX-CTRL রিমোট স্টেশন | প্রোটোকল, এনক্রিপশন, পেয়ারিং, কোডেক ও Icom স্কোপ IC8TEM-এর IP-TRX-CTRL থেকে নেওয়া (AGPL-3.0, লেখক YA-CONTEST-এ GPL-3.0-এর অধীনে পুনর্ব্যবহার করেছেন) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org ও অন্যদের libopus থেকে |
 | Italab | IC8TEM-এর PC Controller 1K থেকে |
-| কৃতজ্ঞতা | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| কৃতজ্ঞতা | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | অডিও | miniaudio |
 | SSB-তে নয়েজ কমানো | Jean-Marc Valin, Xiph.Org ও Mozilla-র RNNoise 0.1.1 (BSD-3-Clause, ফাইল `RNNOISE-BSD.txt`) |
 | দেশসমূহ | AD1C-এর cty.dat (country-files.com) |

@@ -1683,7 +1683,7 @@ YA-CONTEST برنامج حر: GNU General Public License v3.0 أو أي إصدا
 | محطة IP-TRX-CTRL عن بُعد | البروتوكول والتشفير والإقران والترميز وسكوب Icom مأخوذة من IP-TRX-CTRL لـ IC8TEM (AGPL-3.0، أعاد المؤلف استخدامه في YA-CONTEST بموجب GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause، Logan Stromberg)، عن libopus من Xiph.Org وآخرين |
 | Italab | من PC Controller 1K لـ IC8TEM |
-| شكر وتقدير | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| شكر وتقدير | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | الصوت | miniaudio |
 | تقليل الضوضاء في SSB | RNNoise 0.1.1 من Jean-Marc Valin وXiph.Org وMozilla (BSD-3-Clause، الملف `RNNOISE-BSD.txt`) |
 | الدول | cty.dat من AD1C (country-files.com) |

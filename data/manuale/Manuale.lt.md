@@ -1683,7 +1683,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Nuotolinė stotis IP-TRX-CTRL | protokolas, šifravimas, susiejimas, kodekas ir Icom spektroskopas perimti iš IC8TEM IP-TRX-CTRL (AGPL-3.0, autoriaus pakartotinai panaudota YA-CONTEST pagal GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), pagal Xiph.Org ir kitų libopus |
 | Italab | iš IC8TEM PC Controller 1K |
-| Padėka | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Padėka | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Garsas | miniaudio |
 | Triukšmo slopinimas SSB | RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas `RNNOISE-BSD.txt`) |
 | Šalys | AD1C cty.dat (country-files.com) |

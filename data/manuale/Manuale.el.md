@@ -1683,7 +1683,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Απομακρυσμένος σταθμός IP-TRX-CTRL | πρωτόκολλο, κρυπτογράφηση, σύζευξη, codec και scope Icom από το IP-TRX-CTRL του IC8TEM (AGPL-3.0, επαναχρησιμοποιημένο από τον συγγραφέα στο YA-CONTEST υπό GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), από το libopus της Xiph.Org και άλλων |
 | Italab | από το PC Controller 1K του IC8TEM |
-| Ευχαριστίες | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Ευχαριστίες | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Ήχος | miniaudio |
 | Μείωση θορύβου σε SSB | RNNoise 0.1.1 των Jean-Marc Valin, Xiph.Org και Mozilla (BSD-3-Clause, αρχείο `RNNOISE-BSD.txt`) |
 | Χώρες | cty.dat του AD1C (country-files.com) |

@@ -1683,7 +1683,7 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | Távoli állomás IP-TRX-CTRL | protokoll, titkosítás, párosítás, kodek és Icom spektrumkép az IC8TEM IP-TRX-CTRL-jéből (AGPL-3.0, a szerző újrahasznosította a YA-CONTEST-ben GPL-3.0 alatt) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), a Xiph.Org és mások libopusa alapján |
 | Italab | az IC8TEM-féle PC Controller 1K-ból |
-| Köszönet | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Köszönet | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Hang | miniaudio |
 | Zajcsökkentés SSB-ben | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, `RNNOISE-BSD.txt` fájl) |
 | Országok | AD1C cty.dat-ja (country-files.com) |

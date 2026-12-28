@@ -1683,7 +1683,7 @@ YA-CONTEST היא תוכנה חופשית: GNU General Public License v3.0 או 
 | תחנה מרוחקת IP-TRX-CTRL | פרוטוקול, הצפנה, צימוד, codec והסקופ של Icom נלקחו מ-IP-TRX-CTRL של IC8TEM ‏(AGPL-3.0, נעשה בו שימוש חוזר על ידי המחבר ב-YA-CONTEST תחת GPL-3.0) |
 | Opus | Concentus ‏(BSD-3-Clause, Logan Stromberg), על בסיס libopus של Xiph.Org ואחרים |
 | Italab | מ-PC Controller 1K של IC8TEM |
-| תודות | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| תודות | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | שמע | miniaudio |
 | הפחתת רעש ב-SSB | RNNoise 0.1.1 של Jean-Marc Valin, ‏Xiph.Org ו-Mozilla (‏BSD-3-Clause, הקובץ `RNNOISE-BSD.txt`) |
 | ארצות | cty.dat של AD1C ‏(country-files.com) |

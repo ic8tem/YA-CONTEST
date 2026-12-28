@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	遠端：寬頻 �
 {0}: in attesa delle righe…	{0}：等待資料行…
 Icom in rete: in attesa dello scopio…	區域網路 Icom：等待頻譜示波器…
 Nessuna radio con lo spettro	沒有可提供頻譜的電台
+Rotore {0}: {1}	旋轉器 {0}：{1}
+Rotore: {0}	旋轉器：{0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	遠端電台站的旋轉器：需要在 設定 › 電台 中選擇「IP-TRX-CTRL（遠端伺服器）」連線
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	旋轉器 {0}：已停止，位置已 {1} 秒沒有變化。請檢查馬達、煞車和天線
+Rotore {0}: fermato, gira da più di {1} secondi	旋轉器 {0}：已停止，轉動已超過 {1} 秒
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	旋轉器 {0}：{1}° 位於禁區內，或路徑會穿過禁區
+Rotore {0}: {1}° è fuori dalla corsa	旋轉器 {0}：{1}° 超出行程
+Nessun rotore configurato	未設定旋轉器
+Rotore → {0}°	旋轉器 → {0}°
+Rotore → {0}° (automatico)	旋轉器 → {0}°（自動）
+Direzione sconosciuta (serve il locatore)	方向未知（需要網格座標）
+Rotore fermo	旋轉器已停止
+Rotori fermi	旋轉器已全部停止
+In trasmissione: l'accordatore non si tocca	正在發射：不能操作天線調諧器
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL 伺服器 0.6.3：調諧可能使發射被鎖住幾分鐘（電台旁的操作員優先）；請將伺服器更新到 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK 未啟用（線路或連線埠無法使用）：請檢查 設定 › 電台，或選擇 AFSK
+Libreria RTTY (yartty) non trovata	找不到 RTTY 程式庫 (yartty)
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay：正被 VHF 模組的全景顯示佔用（要從 SDR 接收 CW，請在那邊關閉它）
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：分集使用音效卡音訊，不能用於網路電台
 diversity con la radio	與電台分集
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	區�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	區域網路 Icom：缺少電台 IP 位址（設定 › 電台）
 Radio non collegata: {0} (ritento)	電台未連線：{0}（正在重試）
 WinKeyer pronto	WinKeyer 已就緒
+lettera per lettera	逐個字母
 Keyer CW: {0}	CW 電鍵器：{0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT 連線埠已被 Hamlib 開啟：要在同一連線埠上使用 DTR/RTS，請開啟內部橋接。
-Rotore: {0}	旋轉器：{0}
-Rotore → {0}° (automatico)	旋轉器 → {0}°（自動）
-Nessun rotore configurato	未設定旋轉器
-Direzione sconosciuta (serve il locatore)	方向未知（需要網格座標）
-Rotore → {0}°	旋轉器 → {0}°
 Nessuna radio (Impostazioni › Radio)	無電台（設定 › 電台）
 {0} · collegamento…	{0} · 正在連線…
 {0} · errore: {1}	{0} · 錯誤：{1}
@@ -238,8 +251,7 @@ Segnale già centrato	訊號已置中
 Segnale centrato: era a {0} Hz dai toni	訊號已置中：原先偏離音調 {0} Hz
 Keyer CW non configurato (Impostazioni › Radio): {0}	未設定 CW 電鍵器（設定 › 電台）：{0}
 In fonia i tasti F suonano i messaggi registrati	話音模式下 F 鍵播放錄製的訊息
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK 未啟用（線路或連線埠無法使用）：請檢查 設定 › 電台，或選擇 AFSK
-Libreria RTTY (yartty) non trovata	找不到 RTTY 程式庫 (yartty)
+TUNE: la radio remota ora non può trasmettere	TUNE：遠端電台目前不能發射
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE：需要 CW 電鍵器（DTR/RTS、WinKeyer、音訊）或透過 CAT 連線的電台
 F{0} in coda ({1})	F{0} 已排入佇列（{1}）
 Messaggio vocale: {0}	語音訊息：{0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY 無法使用：{0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 未連線：UDP 連線埠 {0} 已被其他程式獨佔（JTAlert、GridTracker、其他日誌軟體或仍在執行的另一個 YA-CONTEST）。請關閉它，或在 WSJT-X 和此處（設定 › 網路）使用群播位址 224.0.0.1，這樣所有程式都能接收。
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log：缺少電子郵件、密碼、呼號或 API 金鑰（設定 › 網路）
 Registrato da {0}: {1}	由 {0} 記錄：{1}
-Rotore fermo	旋轉器已停止
 Cluster non collegato	叢集未連線
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	已傳送自我 spot：{0} — 請確認規則允許
 Al cluster: {0}	傳往叢集：{0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	請輸入你參加競賽使用的�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	本競賽傳送 6 位網格座標：請完整輸入，例如 JN70DN。
 In questo contest serve il locatore: scrivilo, es. JN70.	本競賽需要網格座標：請輸入，例如 JN70。
 solo 5NN	僅 5NN
+automatico (secondo la radio)	自動（依電台而定）
+a parole intere	整個單字
 ESM (come N1MM)	ESM（與 N1MM 相同）
 Stile CT/QARTest	CT/QARTest 方式
-Gira da solo verso la stazione quando il suo locatore è noto	已知電台的網格座標時自動轉向該電台
 TCI (SunSDR e compatibili)	TCI（SunSDR 及相容裝置）
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR 的 DLL，僅限 Windows）
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	電台頻譜（Icom、Kenwood、Yaesu 頻譜示波器，IP-TRX-CTRL）
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT 連線埠 (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	留空 = 如果 CW 在 DTR/RTS 上則為 CW 連線埠（例如介面在 COM2：DTR = CW，RTS = PTT），否則為 CAT 連線埠。
 Manipolazione CW	CW 鍵控
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = 向電台傳送 CW 音調（在 USB/AM/FM 下）；cat = 由電台透過 CAT 傳送 CW（如支援）。
+Tastiera CW via CAT	經 CAT 的 CW 鍵盤
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	在 CW = cat 時有效。Yaesu 只能發送整個單字：每個單字在按空白鍵或短暫停頓後發出。Icom、Kenwood 和 Elecraft 也可以逐個字母接收。
+Registro dettagliato	詳細記錄
+Scrivi cosa parte in CW via CAT, con tempi ed errori	記錄經 CAT 以 CW 發出的內容，包括時間和錯誤
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi 資料夾中的 dettaglio.log 檔案：用於找出電台問題。通常關閉。
 Porta CW / Winkeyer	CW / Winkeyer 連線埠
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	留空 = 如果 PTT 在另一連線埠的 DTR/RTS 上則為 PTT 連線埠（例如介面在 COM5：DTR = CW，RTS = PTT），否則為 CAT 連線埠。
 Velocità CW (WPM)	CW 速度 (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	回到允許的波段時恢復 OPER（僅當 STBY 是由程式設定且沒有警報時）
 Avvisa quando la banda non è del contest aperto (solo avviso)	波段不屬於已開啟的競賽時警告（僅警告）
 Rotore	旋轉器
-Tipo	類型
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = 同一台電腦上的 YA-ROT（UDP 127.0.0.1:12000，帶位置傳回）；pstrotator = PstRotator；n1mm = N1MM 格式 (12040)。Alt+L 轉向電台，Alt+Shift+L 為長路徑。
-Modello Hamlib rotore	Hamlib 旋轉器型號
-Porta rotore	旋轉器連線埠
-Indirizzo UDP	UDP 位址
-Corsa massima (gradi)	最大行程（度）
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = 無重疊的旋轉器。有重疊的旋轉器最大 450（例如使用 GS-232 的 Yaesu G-450/G-1000、SPID）：程式走最短路徑，也可超過 360°。適用於 GS-232、SPID、EasyComm 和 Hamlib（請確認 Hamlib 型號接受大於 359° 的值）；PstRotator 和 YA-ROT 自行處理重疊。
-Rotazione automatica	自動轉動
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	選用：輸入稍作停頓後，旋轉器轉向呼號的網格座標（輸入欄、call history、KST 聊天）。Alt+L 可手動執行。
+Rotori d'antenna…	天線旋轉器…
+Rotori	旋轉器
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	一到四個旋轉器，可設定波段、禁區、overlap 和主視窗中的面板。也可從選單 設定 › 天線旋轉器 開啟。
 nessuna radio	無電台
 porta COM / USB (Hamlib)	COM / USB 連線埠 (Hamlib)
 Icom in rete LAN	區域網路 Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	自動換行
 A capo prima e dopo ogni macro RTTY (consigliato)	每個 RTTY 巨集前後換行（推薦）
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	與 MMTTY 和競賽軟體相同：接收方每次都從新行開始。文字中的 {CR} = 在該處換行。
+Riquadro del testo libero	自由文字框
+Trasmetti mentre scrivo	邊輸入邊發射
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	輸入第一個字元時 PTT 按下，字母立即發出；Enter 在最後一個字母後結束，Esc 停止。關閉時：先輸入，再按 Enter 傳送。
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	話音 (SSB) 與 WavPTT 相同：每個鍵一個 WAV 檔案；發射期間按下則排入佇列（50 ms，PTT 保持按下）；Esc 中斷
 Volume	音量
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	對數刻度：0 = 靜音，1 ≈ 檔案原樣，50 ≈ ×32，100 = ×1000；超過最大值的峰值會被限幅。
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	巨集（CW、RTTY）或語音訊息 (S
 ferma la trasmissione (anche TUNE e CQ automatico)	停止發射（包括 TUNE 和自動 CQ）
 tune (solo CW)	tune（僅 CW）
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW 速度 +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW 速度 +2 / −2 WPM（用滑鼠：TUNE 旁的 − 和 +，或滾輪）
 velocità CW −2 / +2 WPM	CW 速度 −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K 或 Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW 下為 CW 鍵盤（Enter 關閉，Esc 停止）；RTTY 下為自由文字方塊
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB 降噪 (RNNoise)：開啟 / 關閉 — 只能從連接電腦的耳機聽到
 gira il rotore verso la stazione	將旋轉器轉向電台
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	停止旋轉器
+ferma tutti i rotori	停止所有旋轉器
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	旋轉器轉向電台 / 長路徑
+rotori della banda verso la stazione / percorso lungo	將本波段的旋轉器轉向該電台 / 長路徑
 CLUSTER E BAND MAP	叢集和頻段圖
 band map: appare / scompare	頻段圖：顯示 / 隱藏
 Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	自訂（否則依螢�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	自訂：每個面板放在所選分區；同一分區的多個面板變為索引標籤。分區之間的分隔線可用滑鼠拖曳，尺寸會保留。
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW 文字只在數位模式以及使用解碼器的 CW 中顯示；QTC 只在設有 QTC 的競賽中顯示。
 Ripristina le zone di serie	恢復預設分區
-Scrivi: i caratteri partono subito	輸入：字元立即送出
+Scrivi: il testo parte subito	請輸入：文字立即發出
 Tastiera CW	CW 鍵盤
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT 已按下 · Enter 或 Ctrl+K：送完最後一個字元後關閉 · Esc：立即停止
 Macro {0} {1}	巨集 {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	在某位數字上捲動滾輪 = 依該位調諧電台
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	按一下：競賽的下一個模式，HF 上還包括 RTTY · 滑鼠右鍵：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）· 或在呼號欄輸入 RTTY、CW、SSB… 並按 Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	用於調諧的載波（秒數見 設定 › 電台）。再按一次或按 ESC 停止。
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW 速度：− 和 + 每次改變 1 WPM，滾輪也一樣；PgUp / PgDn 每次 2
 Nuovo contest…	新增競賽…
 Apri log…	開啟日誌…
 Log di stazione	電台日誌
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	全部顯示（移除篩選）
 Filtri ({0})	篩選（{0}）
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	篩選已啟用：已隱藏 {0} 個 spot（CQ 空閒間隙仍會計入它們）
 Filtri della band map e del panadapter	頻段圖和全景顯示的篩選
+Togli {0}	刪除 {0}
+Togli tutti gli spot dei {0}	刪除 {0} 的所有 spot
+Togli tutti gli spot	刪除所有 spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	沒有可顯示的 spot：{0} 個被篩選隱藏。
 Nessuno spot su questa banda.	此波段沒有 spot。
 Cluster non collegato (in collegamento…).	叢集未連線（正在連線…）。
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	接收文字中顯示的解碼器：C (DeepRTTY)、A 或 B
 Decoder	解碼器
 Aiuti	輔助
+Cancella il testo	清除文字
 Serie, es. 12/7	組，例如 12/7
 Prepara dal log	從日誌準備
 Manda tutto	全部傳送
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	累計：{0} 個 QSO · {1} 分{2}
  · punteggio {0}	 · 得分 {0}
 ora non ancora arrivata	尚未到該小時
 Log precedente alla stessa ora: {0} QSO · {1} punti	以前的日誌同一時刻：{0} 個 QSO · {1} 分
+YA-ROT su questo PC (UDP)	這台電腦上的 YA-ROT (UDP)
+YA-ROT server in rete (rotctld)	網路上的 YA-ROT 伺服器 (rotctld)
+Stazione remota (IP-TRX-CTRL)	遠端電台站 (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM 格式 (UDP)
+di serie	預設
+verde	綠色
+viola	紫色
+Rotori d'antenna	天線旋轉器
+Opzioni	選項
+Pannello	面板
+Mostra il pannello dei rotori	顯示旋轉器面板
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	電台條下方的一行，僅在至少有一個旋轉器時顯示：位置、目標、→ DX、長路徑、STOP 和手動輸入度數。沒有面板時仍可使用 Alt+L、Alt+Shift+L 和 Ctrl+Shift+B（全部 STOP）。
+Rotazione automatica	自動轉動
+Gira da solo verso la stazione quando il suo locatore è noto	已知電台的網格座標時自動轉向該電台
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	選用：輸入稍作停頓後，旋轉器轉向呼號的網格座標（輸入欄、call history、KST 聊天）。Alt+L 可手動執行。
+Rotore bloccato (secondi)	旋轉器卡住（秒）
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	如果旋轉器已收到命令而位置在這段時間內沒有變化，程式會將其停止並提示。0 = 關閉檢查。
+Giro più lungo (secondi)	最長轉動時間（秒）
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	超過這段時間後旋轉器一定會停止。慢速旋轉器轉一圈需要 60–100 秒。0 = 關閉檢查。
+Rotore {0}	旋轉器 {0}
+Acceso	開啟
+Tipo	類型
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	這台電腦上的 YA-ROT：必須在 YA-ROT 中開啟「PstRotator」監聽。YA-ROT 伺服器：第一個旋轉器用連線埠 4533，第二個用 4534…… 遠端電台站：使用與電台相同的連線（伺服器 0.6.5 或更新版本）。
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	簡短名稱，例如「HF」或「144」。留空 = 類型名稱；遠端電台站則為伺服器上設定的名稱。
+Colore	顏色
+Lancetta e lobo sulla mappa.	地圖上的指針和波瓣。
+Porta COM	COM 連線埠
+Modello Hamlib	Hamlib 型號
+Indirizzo (host:porta)	位址（主機:連線埠）
+Vuoto = indirizzo di serie del tipo.	留空 = 該類型的預設位址。
+Rotore del server	伺服器的旋轉器
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	「全部」會同時轉動遠端電台站的所有旋轉器，並採用伺服器上設定的偏移。
+Scostamento con «Tutti» (gradi)	選擇「全部」時的偏移（度）
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	同時轉動多個旋轉器時增加的度數：反向安裝的天線為 180。單獨控制時，旋轉器轉到你指定的方向。
+Correzione della lettura (gradi)	讀數校正（度）
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	真實方位角 = 讀數 + 校正，用於安裝偏斜或校準不準的旋轉器。
+Inizio della corsa (gradi)	行程起點（度）
+Fine della corsa (gradi)	行程終點（度）
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = 無 overlap 的旋轉器。帶 overlap 的旋轉器（GS-232、SPID、EasyComm、Hamlib）最多 450：程式走最短路徑。行程和限位適用於直接控制的旋轉器；YA-ROT、PstRotator 和遠端伺服器自行管理行程。
+Fine corsa	行程限位
+a Sud (il rotore attraversa il nord)	在南方（旋轉器可越過正北）
+Settori vietati	禁區
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	按順時針方向寫起點-終點，用「;」分隔：旋轉器不會轉到禁區，直接控制時也不會穿過禁區（鐵塔、樹木、電纜）。使用 YA-ROT、PstRotator、N1MM 和遠端伺服器時只檢查目標。
+Larghezza del lobo (gradi)	波瓣寬度（度）
+Solo per il disegno sulla mappa.	僅用於在地圖上繪製。
+bidirezionale (dipolo rotativo): basta mezzo giro	雙向（旋轉偶極）：轉半圈即可
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L 只轉動目前波段的旋轉器。全部不勾選 = 所有波段。
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	旋轉器 {0}：禁區的寫法為：300-20; 90-110
+Rotore {0}: scegli la porta COM	旋轉器 {0}：請選擇 COM 連線埠
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	旋轉器 {0}：行程終點必須大於起點
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	調諧十字：mark 為水平，space 為垂直。兩個端正的十字交叉橢圓 = 調諧正確；傾斜 = 移動電台頻率（或在瀑布圖上按一下兩條譜線的中間）
 Invia di nuovo anche i QSO già inviati	已傳送的 QSO 也重新傳送
 Invia	傳送
@@ -1744,6 +1814,29 @@ blu notte	夜藍
 Scambio	交換資訊
 Mio call	我的呼號
 Suo call	對方呼號
+Sblocca ROS	解除駐波比鎖定
+gradi	度
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	遠端電台的濾波器頻寬：顯示電台的實際值，按一下可變更
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	伺服器因駐波比過高停止了發射。請先檢查天線，再解除鎖定
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	所控制的旋轉器。「全部」= 目前波段的旋轉器，各自採用自己的偏移
+Gira verso la stazione nel campo nominativo (Alt+L)	轉向呼號欄中的電台 (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	長路徑 (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	停止所有旋轉器 (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	輸入度數並按 Enter
+Rotore: scrivi un numero da 0 a 360	旋轉器：請輸入 0 到 360 之間的數字
+Gira solo questo rotore verso la stazione nel campo nominativo	僅將此旋轉器轉向呼號欄中的電台
+Ferma solo questo rotore	僅停止此旋轉器
+BLOCCATO	卡住
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	已停止：位置沒有變化
+Fermato: girava da troppo tempo	已停止：轉動時間過長
+Alt+L muove questo rotore	Alt+L 會轉動此旋轉器
+Non serve la banda in uso: Alt+L non lo muove	不用於目前波段：Alt+L 不會轉動它
+Radio remota	遠端電台
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	天線調諧器：電台未宣告此功能，或伺服器版本低於 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	天線調諧器已接入：按一下可斷開
+Accordatore d'antenna escluso: clic per inserirlo	天線調諧器已斷開：按一下可接入
 Il contest è iniziato	競賽已開始
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	日誌中，開始時間（{1} UTC）之前{0}。\n\n封存後它們會移出日誌，序號從 001 重新開始。日誌的完整副本保留在磁碟上，與原檔案放在一起。開始之後的 QSO 保留在日誌中，已送出的編號不變。
 c'è 1 QSO fatto	有 1 個 QSO
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL 伺服器未連線
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL：僅收聽（{0} 正在發射）
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL：不允許發射{0}
 CW attraverso IP-TRX-CTRL{0}	經 IP-TRX-CTRL 的 CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	伺服器上沒有此旋轉器（需要 IP-TRX-CTRL 0.6.5 或更新版本，並已設定旋轉器）
+sei in solo ascolto: i rotori remoti si possono solo fermare	你處於僅收聽狀態：遠端旋轉器只能停止
 Risposta di sessione non valida	工作階段回應無效
 Il server non conosce la chiave di abbinamento	伺服器不認識該配對金鑰
 Risposta di abbinamento non valida	配對回應無效

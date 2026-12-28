@@ -145,6 +145,8 @@ Uppifrån och ned:
 - **Trafiksättsknapp**. Klick: nästa trafiksätt bland contestens; på HF kommer även RTTY med när contesten inte omfattar det (ett meddelande påminner om att QSO:na ger 0 poäng). Högerklick: alla trafiksätt (CW, SSB, RTTY, PSK, FT8, FT4, FM). Ett trafiksätt som regelverket inte tillåter märks med «non previsto dal regolamento: QSO a 0 punti» (inte tillåtet enligt regelverket: QSO ger 0 poäng).
 - **RUN / S&P**. Klick: växlar mellan de två (även Alt+U). I RUN är knappen gul.
 - **TUNE**: bärvåg för avstämning (kapitel 10). Under avstämningen byter knappen färg och räknar sekunderna.
+- **− 28 WPM +** (bara i CW, bredvid TUNE): CW-hastigheten med musen, 1 WPM per klick eller med mushjulet; PgUp / PgDn med 2.
+- **Stationspanel** (valfri): en rad under remsan, bara om det finns en rotor (kapitel 10, «Rotorer») eller en fjärradio med IP-TRX-CTRL.
 - **Radions status**: radions namn och anslutningens status, split, RIT, keyer och CW-hastighet, rotorns azimut, eventuella RTTY-fel.
 - **Contestens band** (till höger, högst 10). Det aktuella bandet är markerat; för den anropssignal du skriver är de andra banden färgade: multiplikator, ny, dubblett (överstruken). Klick på ett band: QSY till den senast använda frekvensen på det bandet i aktuellt trafiksätt, annars till en typisk frekvens.
 
@@ -513,6 +515,8 @@ Med DTR/RTS används ingen separat PTT om PTT använder samma ledning som keyern
 
 **Hastighet.** PgUp / PgDn: ±2 WPM, direkt även på keyern (från 10 till 60 WPM). Hastigheten sparas. I makrona ändrar `<` och `>` den för en sträcka.
 
+**CW via CAT.** YA-CONTEST:s hastighet går även till radions keyer, om den godtar kommandot; annars gäller den som är inställd på radion. **Yaesu**-radior (t.ex. FTDX10, FT-891) sänder bara hela ord: det du skriver på CW-tangentbordet går iväg vid mellanslaget eller efter en kort paus, och varje ord väntar tills det föregående är klart. Icom, Kenwood och Elecraft tar även en bokstav i taget. **CW-tangentbord via CAT** (Inställningar › Radio, keyer och ljud) väljer: automatiskt, bokstav för bokstav, hela ord. Om något inte fungerar, slå på **Detaljerad loggfil**: filen `dettaglio.log` i diagnosmappen visar vad som sänts, när och med vilket fel.
+
 **Vikt.** **Peso del CW** (CW-vikt): 50 = normal (streck = 3 punkter), högre = tyngre tecken, från 25 till 75. Gäller för DTR/RTS, WinKeyer och audio.
 
 **Esc** stoppar sändningen direkt, var fokus än är.
@@ -524,9 +528,9 @@ Den sända texten visas i rött i panelen **Testo ricevuto** (Mottagen text), p�
 Bara i CW. **Ctrl+K** eller **Alt+K** öppnar det lilla fönstret **Tastiera CW** (CW-tangentbord):
 
 - när det öppnas slås PTT till (efter kontroll av multioperatör och slutsteg);
-- varje tecken du skriver sänds direkt; att radera tar inte tillbaka det som redan sänts;
+- varje tecken du skriver sänds direkt (med CW via CAT på Yaesu varje ord); att radera tar inte tillbaka det som redan sänts;
 - **Enter**, eller **Ctrl+K** / **Alt+K** igen, stänger fönstret efter det sista tecknet i kön och släpper PTT;
-- **Esc** stoppar sändningen direkt och stänger;
+- **Esc** stoppar sändningen direkt och stänger, även medan det sista ordet inväntas;
 - den sända texten visas i rött i Testo ricevuto medan den sänds.
 
 I RTTY flyttar **Ctrl+K** / **Alt+K** i stället markören till panelen för fri text (se kapitlet om RTTY).
@@ -592,6 +596,8 @@ Under den mottagna texten finns, bara i RTTY, en panel på 2–3 rader för att 
 | Shift+Enter | radbrytning i panelen, utan att sända |
 | Esc | tömmer panelen |
 | Ctrl+K, Alt+K | flyttar i RTTY markören till panelen |
+
+**Sänd medan jag skriver** (valfritt, makrofönstret, avsnittet RTTY): PTT sluts vid första tecknet och bokstäverna sänds direkt, utan att vänta på Enter. **Enter** (eller **TX**) stänger efter den sista, **Esc** stoppar allt; efter 20 sekunder utan skrivande avslutas sändningen av sig själv. Att radera tar inte tillbaka det som redan sänts. I FSK sänds vilotecken när du inte skriver, så att den som tar emot förblir låst; i AFSK sänds texten i grupper och i pauserna finns ingen ton.
 
 ### Mottagning
 
@@ -660,6 +666,8 @@ Idé från 2Tone (G3YYD). I en contest upprepas anropssignaler och utväxlingar 
 | högerklick på ett ord | bokstäver ↔ siffror (t.ex. «TOO» → «599», «QPQ» → «101»); igen: tillbaka som mottaget |
 
 Ord som konverterats med högerklick visas i orange.
+
+**Rensa texten.** I CW öppnar **högerklick** på den mottagna texten, och i RTTY högerklick utanför orden, menyn **Rensa texten**.
 
 **Anropssignaler på vänt.** Medan du kör en station sätter **Ctrl + klick** på en annan anropssignal den på vänt, på en rad ovanför fritexten, med bandkartans färger. I RUN går nästa själv till fältet när QSO:t är loggat; med Enter (ESM) sänds ett enda meddelande i stället för F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klick på en väntande signal: till fältet nu; högerklick: tas bort. Redan körda stationer tas inte med; vid byte av trafiksätt, eller av frekvens med mer än 1 kHz, töms raden.
 
@@ -858,6 +866,13 @@ Med **IP-TRX-CTRL** (program av IC8TEM) fungerar en dator bredvid radion som **s
 
 > ⚠ Viktigt: Fjärrradions ljud hörs bara i hörlurar eller högtalare **anslutna till datorn**. Radion är långt borta: dess hörlursuttag och högtalare finns på stationen.
 
+**Fjärradions reglage.** I panelen under radioremsan finns, så länge servern är ansluten:
+- **ATU**: radions antenntuner, inkopplad eller bortkopplad (server 0.6.3 eller senare; nedtonad om radion inte anger någon);
+- **FIL**: filterbredden som radion verkligen har; klicka för att ändra den;
+- **Häv SWR-spärr**: visas när servern har stoppat sändningen på grund av högt SWR. Kontrollera antennen och häv sedan spärren.
+
+Om tunern är tillgänglig startar knappen **TUNE** avstämningen på fjärradion. Med server **0.6.3** kan avstämningen spärra sändningen i några minuter: uppdatera servern till 0.6.4. Fjärrstationens rotorer beskrivs i avsnittet «Rotorer» (server 0.6.5 eller senare).
+
 **Ingen QSY under sändning.** Medan man sänder (programmets PTT eller radion sänder enligt servern) ändras inte frekvens, mode och split: programmet säger det med en varning. Servern vägrar också (IP-TRX-CTRL:s alternativ «inga frekvensbyten under sändning»).
 
 **Förbered servern (en gång).**
@@ -1049,7 +1064,7 @@ Avsnittet **Amplificatore** (Slutsteg) i radiofönstret:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM serie S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, eller nätverk |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, eller nätverk |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, eller nätverk |
 | FlexRadio PowerGenius XL | nätverk |
@@ -1138,19 +1153,36 @@ Förkortningar: **SP5** = stäng av slutsteget i 5 minuter och försök igen; **
 
 ### Rotorer
 
+En till fyra rotorer, i **Inställningar › Antennrotorer…**. Rotorn som var konfigurerad i tidigare versioner blir automatiskt rotor 1. Utan rotorer förblir huvudfönstret som det var.
+
 | Typ | Anslutning |
 |---|---|
-| hamlib | rotorns Hamlib-modell, port |
-| gs232, spid, easycomm, prosistel, dcu1 | serieport |
-| ya-rot | YA-ROT på samma dator: UDP-kommandon på port 12000 och återrapporterad position på 12001 (i YA-ROT måste lyssningen «PstRotator» vara aktiv); bakom YA-ROT kan vilken rotor som helst sitta |
-| pstrotator | UDP-kommandon till PstRotator (standard 127.0.0.1:12000) |
-| n1mm | N1MM:s UDP-format (port 12040) |
+| YA-ROT på den här datorn | UDP-kommandon på port 12000 och återrapporterat läge på 12001 (i YA-ROT måste lyssningen «PstRotator» vara aktiv) |
+| YA-ROT-server i nätverk | rotctld-protokoll: port 4533 för första rotorn, 4534 för andra… |
+| Fjärrstation (IP-TRX-CTRL) | serverns rotor 1–4, eller alla tillsammans, via samma anslutning som radion (server 0.6.5 eller senare) |
+| Hamlib | rotorns Hamlib-modell och port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | serieport |
+| PstRotator | UDP-kommandon (standard 127.0.0.1:12000) |
+| N1MM-format | UDP, port 12040 |
 
-**Automatisk vridning** (valfri, ruta i Impostazioni › Radio (Inställningar › Radio), fliken Rotore (Rotor)): när lokatorn för stationen i anropssignalfältet är känd (inskriven, från call history eller från KST-chatten) vrider sig rotorn själv mot den efter 1,2 sekunder utan skrivande; den rör sig inte för skillnader under 3°.
+**För varje rotor**: namn, färg (visare och lob på kartan), **band den täcker** (inget markerat = alla), lobens bredd, dubbelriktad antenn, korrigering av avläsningen, **förskjutning** för när de vrids tillsammans (180 = antenn monterad bakvänd).
 
-**Alt+L** vrider rotorn mot stationen i anropssignalfältet (utifrån landets azimut eller lokatorn); **Alt+Shift+L** long path. Azimuten visas i radions status och på lokatorkartan.
+**Panel.** En rad under radioremsan: till vänster den styrda rotorn (**Alla** = de för bandet som används), graderna att skriva för hand, **→ DX**, **LP** (långa vägen) och **STOP**; sedan en ruta per rotor med kompassrosen, läget, målet och, om de är fler än en, egna **→ DX** och **STOP**. Stängs av på fliken **Alternativ**.
 
-**Rotorer med överlapp.** Vissa rotorer vrider sig mer än ett helt varv, upp till 450° (t.ex. Yaesu G-450/G-800/G-1000 med GS-232, många SPID). I **Impostazioni › Radio, linguetta Rotore** (Inställningar › Radio, fliken Rotor) går **Corsa massima (gradi)** (Största vridning, grader) från 360 (standard: inget överlapp) till 450. Över 360 tar programmet **den kortaste vägen** från aktuellt läge: om antennen står på 400° (alltså 40° i överlappet) och du ber om 30°, går rotorn till 390° i stället för att vrida tillbaka 370°; från 350° mot 10° passerar den norr och stannar på 370°. Ett mål som med +360° skulle överskrida vridningen förblir det vanliga. Om rotorn inte rapporterar sitt läge gäller det senast kommenderade. Gäller gs232, spid, easycomm och hamlib (för Hamlib kontrollera att modellen godtar mer än 359°); PstRotator och YA-ROT hanterar överlappet själva, prosistel och dcu1 stannar mellan 0 och 360°.
+| Tangent | Vad den gör |
+|---|---|
+| Alt+L / Alt+Shift+L | vrider bandets rotorer mot stationen i anropssignalfältet / långa vägen |
+| Ctrl+Shift+B | **stoppar alla rotorer** |
+
+**Förbjudna sektorer.** De skrivs i grader, medurs och åtskilda med «;»: `300-20; 90-110`. Rotorn går inte dit och väljer, om den styrs direkt, en väg som inte går genom dem; finns det ingen rör den sig inte och programmet säger till. Med YA-ROT, PstRotator, N1MM-formatet och fjärrservern kontrolleras bara målet, eftersom de själva bestämmer vägen.
+
+**Säkerhet.** Om rotorn har fått ett kommando men läget inte ändras på 10 sekunder, eller om den vrider sig i mer än 120 sekunder, stoppar programmet den och varnar (**Rotorn blockerad** och **Längsta vridning**, 0 = kontroll av). Det kräver en rotor som rapporterar sitt läge.
+
+> ⚠ Viktigt: STOP och programmets kontroller ersätter inte rotorns ändlägesbrytare.
+
+**Automatisk vridning** (valfri, fliken **Alternativ**): när lokatorn för stationen i anropssignalfältet är känd (inskriven, från call history eller från KST-chatten) vrider sig rotorn själv mot den efter 1,2 sekunder utan skrivande; den rör sig inte för skillnader under 3°.
+
+**Vridområde och överlapp.** Vridområdets början och slut är som standard 0 och 360°. Vissa rotorer vrider sig mer än ett helt varv, upp till 450° (t.ex. Yaesu G-450/G-800/G-1000 med GS-232, många SPID): med **Vridområdets slut** över 360 tar programmet **den kortaste vägen** från aktuellt läge. Om antennen står på 400° (alltså 40° i överlappet) och du ber om 30°, går rotorn till 390° i stället för att vrida tillbaka 370°; från 350° mot 10° passerar den norr och stannar på 370°. Gäller GS-232, SPID, EasyComm och Hamlib (kontrollera att modellen godtar mer än 359°). **Ändstopp i söder** är för rotorer som passerar norr. YA-ROT, PstRotator och fjärrservern hanterar vridområdet själva.
 
 ### SO2R: OTRSP-enhet
 
@@ -1476,7 +1508,7 @@ Med OK öppnas contesten igen och poängen räknas om.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP-enhet): Dispositivo (Enhet; standard ingen), Porta COM del dispositivo (Enhetens COM-port), Velocità (Hastighet; 9600), Cuffie (Hörlurar; standard bara radion med fokus), Banda al dispositivo (Band till enheten; av) och knappen **Prova manuale…** (Manuellt test…). Detaljer i kapitel 10, «SO2R: OTRSP-enhet».
 
-**Rotore** (Rotor): Tipo (Typ), Modello Hamlib rotore (Rotorns Hamlib-modell), Porta rotore (Rotorport), Indirizzo UDP (UDP-adress, standard 127.0.0.1:12000), Corsa massima (Största vridning; grader, 360–450, standard 360: över 360 överlapp, kapitel 10).
+**Antennrotorer**: eget fönster (**Inställningar › Antennrotorer…**), med fliken Alternativ och fyra Rotor-flikar (kapitel 10).
 
 ### Rete (Nätverk)
 
@@ -1527,7 +1559,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Alt+E | avslutar programmet |
 | Ctrl+A | visar eller döljer bandmap / kluster |
 | Ctrl+O | aktiva timmar och pauser (kapitel 5) |
-| Ctrl+B / Ctrl+Shift+B | vrider rotorn mot stationen / stoppar rotorn |
+| Ctrl+B / Ctrl+Shift+B | vrider bandets rotorer mot stationen / stoppar alla rotorer |
 | Ctrl+Shift+F | radions filter smalt / brett i CW, RTTY och SSB (kapitel 10) |
 | Ctrl+Shift+N | brusreducering i SSB (RNNoise) på / av; hörs bara i hörlurarna som är anslutna till datorn (kapitel 9) |
 | Alt+F3 | spot till klustret för anropssignalen i fältet (eller för senaste QSO) |
@@ -1581,6 +1613,9 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | klick | anropssignal i Check partial | till anropssignalfältet |
 | klick | spot | QSY, anropssignal, S&P |
 | klick / Shift+klick / högerklick | Testo ricevuto (Mottagen text) | anropssignal / utväxling / bokstäver ↔ siffror |
+| högerklick | mottagen text i CW, eller utanför orden i RTTY | menyn «Rensa texten» |
+| högerklick | bandmap | tar bort spotten under musen, bandets spottar eller alla |
+| klick på − och +, mushjul | CW-hastighet bredvid TUNE | ±1 WPM |
 | klick, scrollhjul | vattenfall | kapitel 7 och 8 |
 
 ## 17. Regelverk: månatlig kontroll och medföljande contester
@@ -1648,6 +1683,7 @@ YA-CONTEST är fri programvara: GNU General Public License v3.0 eller senare (fi
 | Fjärrstation IP-TRX-CTRL | protokoll, kryptering, parkoppling, codec och Icom-spektrumskop hämtade från IP-TRX-CTRL av IC8TEM (AGPL-3.0, återanvänt av upphovspersonen i YA-CONTEST under GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), från libopus av Xiph.Org med flera |
 | Italab | från PC Controller 1K av IC8TEM |
+| Tack till | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Ljud | miniaudio |
 | Brusreducering i SSB | RNNoise 0.1.1 av Jean-Marc Valin, Xiph.Org och Mozilla (BSD-3-Clause, filen `RNNOISE-BSD.txt`) |
 | Länder | cty.dat av AD1C (country-files.com) |

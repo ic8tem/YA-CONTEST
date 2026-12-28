@@ -145,6 +145,8 @@ Ofan frá og niður:
 - **Sendingarháttarhnappur**. Smellur: næsti sendingarháttur af þeim sem keppnin leyfir; á HF er RTTY líka með þótt keppnin geri ekki ráð fyrir því (viðvörun minnir á að QSO gefa 0 stig). Hægri smellur: allir sendingarhættir (CW, SSB, RTTY, PSK, FT8, FT4, FM). Sendingarháttur sem reglurnar gera ekki ráð fyrir er merktur «non previsto dal regolamento: QSO a 0 punti» (ekki leyft samkvæmt reglum: QSO gefur 0 stig).
 - **RUN / S&P**. Smellur: skiptir á milli (einnig Alt+U). Í RUN er hnappurinn gulur.
 - **TUNE**: burðarbylgja til stillingar (kafli 10). Á meðan stillt er skiptir hnappurinn um lit og telur sekúndurnar.
+- **− 28 WPM +** (aðeins í CW, við hlið TUNE): CW-hraðinn með músinni, 1 WPM á smell eða með músarhjólinu; PgUp / PgDn um 2.
+- **Stöðvarspjald** (valfrjálst): ein lína undir röndinni, aðeins ef til er snúningsmótor (kafli 10, «Snúningsmótorar») eða fjarstýrð stöð með IP-TRX-CTRL.
 - **Staða stöðvarinnar**: heiti stöðvarinnar og staða tengingar, split, RIT, keyer og CW-hraði, stefna snúningsmótorsins, hugsanlegar RTTY-villur.
 - **Tíðnisvið keppninnar** (hægra megin, mest 10). Tíðnisviðið sem er í notkun er auðkennt; fyrir kallmerkið sem þú ert að slá inn eru hin tíðnisviðin lituð: margfaldari, nýtt, tvítekið (yfirstrikað). Smellur á tíðnisvið: QSY á síðast notuðu tíðni á því tíðnisviði í núverandi sendingarhætti, annars á dæmigerða tíðni.
 
@@ -513,6 +515,8 @@ Með DTR/RTS er ekki notað sérstakt PTT ef PTT notar sömu línu og keyerinn.
 
 **Hraði.** PgUp / PgDn: ±2 WPM, strax einnig á keyernum (frá 10 til 60 WPM). Hraðinn er vistaður. Í fjölvunum breyta `<` og `>` honum fyrir hluta.
 
+**CW um CAT.** Hraði YA-CONTEST fer líka til keyers stöðvarinnar, ef hún tekur við skipuninni; annars gildir hraðinn sem stilltur er á stöðinni. **Yaesu**-stöðvar (t.d. FTDX10, FT-891) senda aðeins heil orð: það sem þú skrifar á CW-lyklaborðið fer við bilið eða eftir stutt hlé, og hvert orð bíður þar til því fyrra lýkur. Icom, Kenwood og Elecraft taka líka einn staf í einu. **CW-lyklaborð um CAT** (Stillingar › Stöð, keyer og hljóð) velur: sjálfvirkt, staf fyrir staf, heil orð. Ef eitthvað virkar ekki skaltu kveikja á **Ítarleg skráning**: skráin `dettaglio.log` í greiningarmöppunni segir hvað var sent, hvenær og með hvaða villu.
+
 **Þyngd.** **Peso del CW** (CW-þyngd): 50 = venjulegt (strik = 3 punktar), hærra = þyngri tákn, frá 25 til 75. Gildir fyrir DTR/RTS, WinKeyer og audio.
 
 **Esc** stöðvar sendinguna strax, hvar sem fókusinn er.
@@ -524,9 +528,9 @@ Sendur texti birtist í rauðu í spjaldinu **Testo ricevuto** (Móttekinn texti
 Aðeins í CW. **Ctrl+K** eða **Alt+K** opnar litla gluggann **Tastiera CW** (CW-lyklaborð):
 
 - þegar hann opnast er PTT sett inn (eftir athugun fyrir marga stjórnendur og magnara);
-- hvert tákn sem þú skrifar er sent strax; eyðing tekur ekki til baka það sem þegar hefur verið sent;
+- hvert tákn sem þú skrifar er sent strax (með CW um CAT á Yaesu hvert orð); eyðing tekur ekki til baka það sem þegar hefur verið sent;
 - **Enter**, eða aftur **Ctrl+K** / **Alt+K**, lokar glugganum eftir síðasta táknið í biðröðinni og sleppir PTT;
-- **Esc** stöðvar sendinguna strax og lokar;
+- **Esc** stöðvar sendinguna strax og lokar, líka á meðan beðið er eftir síðasta orðinu;
 - sendur texti birtist í rauðu í Testo ricevuto á meðan hann er sendur.
 
 Í RTTY færa **Ctrl+K** / **Alt+K** hins vegar bendilinn í spjaldið fyrir frjálsan texta (sjá kaflann um RTTY).
@@ -592,6 +596,8 @@ Undir móttekna textanum er, aðeins í RTTY, 2–3 lína spjald til að skrifa 
 | Shift+Enter | ný lína inni í spjaldinu, án þess að senda |
 | Esc | tæmir spjaldið |
 | Ctrl+K, Alt+K | færa í RTTY bendilinn í spjaldið |
+
+**Senda á meðan ég skrifa** (valfrjálst, fjölvaglugginn, RTTY-hlutinn): PTT lokast við fyrsta staf og stafirnir fara strax, án þess að beðið sé eftir Enter. **Enter** (eða **TX**) lokar eftir þann síðasta, **Esc** stöðvar allt; eftir 20 sekúndur án innsláttar lýkur sendingunni sjálfkrafa. Eyðing tekur ekki til baka það sem þegar hefur verið sent. Í FSK eru send hvíldartákn þegar þú skrifar ekki, sem halda viðtakandanum læstum; í AFSK fer textinn í hópum og í hléum er enginn tónn.
 
 ### Móttaka
 
@@ -660,6 +666,8 @@ Hugmynd úr 2Tone (G3YYD). Í keppni eru kallmerki og skiptiupplýsingar endurte
 | hægri smellur á orð | bókstafir ↔ tölustafir (t.d. «TOO» → «599», «QPQ» → «101»); aftur: aftur eins og móttekið |
 
 Orð sem breytt er með hægri smelli birtast í appelsínugulu.
+
+**Að hreinsa textann.** Í CW opnar **hægri smellur** á móttekna textann, og í RTTY hægri smellur fjarri orðunum, valmyndina **Hreinsa textann**.
 
 **Kallmerki í bið.** Á meðan þú vinnur eina stöð setur **Ctrl + smellur** á annað kallmerki það í bið, á línu fyrir ofan frjálsa textann, í litum bandkortsins. Í RUN fer það næsta sjálfkrafa í reitinn þegar QSO hefur verið skráð; með Enter (ESM) fara ein skilaboð í stað F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Smellur á kallmerki í bið: strax í reitinn; hægrismellur: fjarlægt. Stöðvar sem þegar eru unnar fara ekki inn; ef skipt er um hátt, eða tíðni um meira en 1 kHz, tæmist línan.
 
@@ -858,6 +866,13 @@ Með **IP-TRX-CTRL** (forrit eftir IC8TEM) er PC við hlið stöðvarinnar **þj
 
 > ℹ Mikilvægt: Hljóð fjarstöðvarinnar heyrist aðeins í heyrnartólum eða hátölurum **tengdum tölvunni**. Stöðin er langt í burtu: heyrnartólatengi hennar og hátalari eru á stöðinni.
 
+**Stjórntæki fjarstýrðu stöðvarinnar.** Á spjaldinu undir rönd stöðvarinnar eru, meðan þjónninn er tengdur:
+- **ATU**: loftnetsstillir stöðvarinnar, tengdur inn eða framhjá (þjónn 0.6.3 eða nýrri; óvirkur ef stöðin gefur hann ekki upp);
+- **FIL**: síubreiddin sem stöðin er raunverulega með; smelltu til að breyta henni;
+- **Aflétta SWR-læsingu**: birtist þegar þjónninn hefur stöðvað sendinguna vegna hás SWR. Athugaðu loftnetið og afléttu síðan læsingunni.
+
+Ef loftnetsstillirinn er tiltækur ræsir hnappurinn **TUNE** stillingu loftnetsins á fjarstýrðu stöðinni. Með þjóni **0.6.3** getur stillingin lokað á sendingu í nokkrar mínútur: uppfærðu þjóninn í 0.6.4. Fjallað er um snúningsmótora fjarstöðvarinnar í kaflanum «Snúningsmótorar» (þjónn 0.6.5 eða nýrri).
+
 **Ekkert QSY í sendingu.** Meðan sent er (PTT forritsins eða stöð í sendingu samkvæmt þjóninum) breytast tíðni, hamur og split ekki: forritið segir frá því með viðvörun. Þjónninn hafnar því líka (valkosturinn «engar tíðnibreytingar í sendingu» í IP-TRX-CTRL).
 
 **Undirbúa þjóninn (einu sinni).**
@@ -1049,7 +1064,7 @@ Hlutinn **Amplificatore** (Magnari) í stöðvarglugganum:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM serie S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, eða net |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, eða net |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, eða net |
 | FlexRadio PowerGenius XL | net |
@@ -1138,19 +1153,36 @@ Skammstafanir: **SP5** = slökktu á magnaranum í 5 mínútur og reyndu aftur; 
 
 ### Snúningsmótorar
 
+Einn til fjórir snúningsmótorar, í **Stillingar › Snúningsmótorar loftneta…**. Mótorinn sem stilltur var í eldri útgáfum verður sjálfkrafa snúningsmótor 1. Án snúningsmótora er aðalglugginn óbreyttur.
+
 | Gerð | Tenging |
 |---|---|
-| hamlib | Hamlib-gerð snúningsmótorsins, tengi |
-| gs232, spid, easycomm, prosistel, dcu1 | raðtengi |
-| ya-rot | YA-ROT á sömu tölvu: UDP-skipanir á tengi 12000 og staða send til baka á 12001 (í YA-ROT þarf hlustunin «PstRotator» að vera virk); YA-ROT getur stýrt hvaða snúningsbúnaði sem er |
-| pstrotator | UDP-skipanir til PstRotator (sjálfgefið 127.0.0.1:12000) |
-| n1mm | UDP-snið N1MM (tengi 12040) |
+| YA-ROT á þessari tölvu | UDP-skipanir á tengi 12000 og staða send til baka á 12001 (í YA-ROT þarf hlustunin «PstRotator» að vera virk) |
+| YA-ROT-þjónn á neti | rotctld-samskiptaregla: tengi 4533 fyrir fyrsta mótorinn, 4534 fyrir annan… |
+| Fjarstöð (IP-TRX-CTRL) | snúningsmótor 1–4 á þjóninum, eða allir saman, um sömu tengingu og stöðin (þjónn 0.6.5 eða nýrri) |
+| Hamlib | Hamlib-gerð snúningsmótorsins og tengi |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | raðtengi |
+| PstRotator | UDP-skipanir (sjálfgefið 127.0.0.1:12000) |
+| N1MM-snið | UDP, tengi 12040 |
 
-**Sjálfvirkur snúningur** (valfrjálst, reitur í Impostazioni › Radio (Stillingar › Stöð), flipinn Rotore (Snúningsbúnaður)): þegar lokator stöðvarinnar í kallmerkjareitnum er þekktur (skrifaður, úr call history eða úr KST-spjallinu) snýst snúningsbúnaðurinn sjálfur að henni eftir 1,2 sekúndur án innsláttar; hann hreyfist ekki fyrir mun undir 3°.
+**Fyrir hvern snúningsmótor**: nafn, litur (vísir og geislablað á kortinu), **tíðnisvið sem hann þjónar** (ekkert hakað = öll), breidd geislablaðs, tvíátta loftnet, leiðrétting á aflestri, **hliðrun** þegar þeim er snúið saman (180 = loftnet fest öfugt).
 
-**Alt+L** snýr loftnetinu að stöðinni í kallmerkjareitnum (út frá stefnu landsins eða út frá lokatornum); **Alt+Shift+L** long path. Stefnan birtist í stöðu stöðvarinnar og á lokatorakortinu.
+**Spjald.** Ein lína undir rönd stöðvarinnar: til vinstri mótorinn sem er stýrt (**Allt** = mótorar tíðnisviðsins sem er í notkun), gráðurnar sem slá má inn handvirkt, **→ DX**, **LP** (lengri leiðin) og **STOP**; síðan reitur fyrir hvern mótor með áttavitarós, stöðu, áfangastað og, ef þeir eru fleiri en einn, eigin **→ DX** og **STOP**. Slökkt er á því á flipanum **Valkostir**.
 
-**Snúningsmótorar með yfirskörun.** Sumir snúningsmótorar snúast lengra en heilan hring, upp í 450° (t.d. Yaesu G-450/G-800/G-1000 með GS-232, margir SPID). Í **Impostazioni › Radio, linguetta Rotore** (Stillingar › Stöð, flipinn Snúningsmótor) er **Corsa massima (gradi)** (Hámarkssnúningur (gráður)) frá 360 (sjálfgefið: engin yfirskörun) upp í 450. Yfir 360 fer forritið **stystu leið** frá núverandi stöðu: ef loftnetið er á 400° (þ.e. 40° í yfirskörun) og þú biður um 30° fer mótorinn á 390° í stað þess að fara 370° til baka; frá 350° í átt að 10° fer hann um norður og stoppar á 370°. Áfangastaður sem með +360° færi yfir hámarkið verður sá venjulegi. Ef mótorinn segir ekki stöðu sína gildir sú síðasta sem skipað var. Gildir fyrir gs232, spid, easycomm og hamlib (fyrir Hamlib athugaðu að gerðin taki við meira en 359°); PstRotator og YA-ROT sjá sjálf um yfirskörun, prosistel og dcu1 haldast milli 0 og 360°.
+| Hnappur | Hvað hann gerir |
+|---|---|
+| Alt+L / Alt+Shift+L | snýr mótorum tíðnisviðsins að stöðinni í kallmerkjareitnum / lengri leiðin |
+| Ctrl+Shift+B | **stöðvar alla snúningsmótora** |
+
+**Bannaðir geirar.** Þeir eru skrifaðir í gráðum, réttsælis og aðskildir með «;»: `300-20; 90-110`. Mótorinn fer ekki þangað og velur, sé honum stýrt beint, leið sem liggur ekki um þá; sé hún ekki til hreyfist hann ekki og forritið segir frá því. Með YA-ROT, PstRotator, N1MM-sniðinu og fjarþjóninum er aðeins áfangastaðurinn athugaður, því þau ráða leiðinni sjálf.
+
+**Öryggi.** Ef mótorinn hefur fengið skipun en staðan breytist ekki í 10 sekúndur, eða hann snýst lengur en 120 sekúndur, stöðvar forritið hann og varar við (**Snúningsmótor fastur** og **Lengsti snúningur**, 0 = slökkt á eftirliti). Til þess þarf mótor sem segir stöðu sína.
+
+> ℹ Mikilvægt: STOP og eftirlit forritsins koma ekki í stað endarofa snúningsmótorsins.
+
+**Sjálfvirkur snúningur** (valfrjálst, flipinn **Valkostir**): þegar lokator stöðvarinnar í kallmerkjareitnum er þekktur (skrifaður, úr call history eða úr KST-spjallinu) snýst mótorinn sjálfur að henni eftir 1,2 sekúndur án innsláttar; hann hreyfist ekki fyrir mun undir 3°.
+
+**Snúningssvið og yfirskörun.** Upphaf og endi snúningssviðsins eru sjálfgefið 0 og 360°. Sumir snúningsmótorar snúast lengra en heilan hring, upp í 450° (t.d. Yaesu G-450/G-800/G-1000 með GS-232, margir SPID): með **Endi snúningssviðs** yfir 360 fer forritið **stystu leið** frá núverandi stöðu. Ef loftnetið er á 400° (þ.e. 40° í yfirskörun) og þú biður um 30° fer mótorinn á 390° í stað þess að fara 370° til baka; frá 350° í átt að 10° fer hann um norður og stoppar á 370°. Gildir fyrir GS-232, SPID, EasyComm og Hamlib (athugaðu að gerðin taki við meira en 359°). **Endastopp í suðri** er fyrir mótora sem fara yfir norður. YA-ROT, PstRotator og fjarþjónninn sjá sjálf um snúningssviðið.
 
 ### SO2R: OTRSP-tæki
 
@@ -1476,7 +1508,7 @@ Með OK er keppnin opnuð aftur og stigin endurreiknuð.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP-tæki): Dispositivo (Tæki; sjálfgefið ekkert), Porta COM del dispositivo (COM-tengi tækisins), Velocità (Hraði; 9600), Cuffie (Heyrnartól; sjálfgefið aðeins stöðin með fókus), Banda al dispositivo (Tíðnisvið til tækisins; slökkt) og hnappurinn **Prova manuale…** (Handvirk prófun…). Nánar í kafla 10, «SO2R: OTRSP-tæki».
 
-**Rotore** (Snúningsmótor): Tipo (Gerð), Modello Hamlib rotore (Hamlib-gerð snúningsmótors), Porta rotore (Tengi snúningsmótors), Indirizzo UDP (UDP-vistfang, sjálfgefið 127.0.0.1:12000), Corsa massima (Hámarkssnúningur; gráður, 360–450, sjálfgefið 360: yfir 360 yfirskörun, kafli 10).
+**Snúningsmótorar loftneta**: sérstakur gluggi (**Stillingar › Snúningsmótorar loftneta…**), með flipanum Valkostir og fjórum flipum Snúningsmótor (kafli 10).
 
 ### Rete (Net)
 
@@ -1527,7 +1559,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Alt+E | lokar forritinu |
 | Ctrl+A | sýnir eða felur bandmap / cluster |
 | Ctrl+O | virkir tímar og hlé (kafli 5) |
-| Ctrl+B / Ctrl+Shift+B | snýr loftnetinu að stöðinni / stöðvar snúninginn |
+| Ctrl+B / Ctrl+Shift+B | snýr mótorum tíðnisviðsins að stöðinni / stöðvar alla snúningsmótora |
 | Ctrl+Shift+F | sía stöðvarinnar þröng / breið í CW, RTTY og SSB (kafli 10) |
 | Ctrl+Shift+N | suðdeyfing í SSB (RNNoise) á / af; heyrist aðeins í heyrnartólum tengdum tölvunni (kafli 9) |
 | Alt+F3 | spot í cluster fyrir kallmerkið í reitnum (eða síðasta QSO) |
@@ -1581,6 +1613,9 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | smellur | kallmerki í Check partial | í kallmerkjareitinn |
 | smellur | spot | QSY, kallmerki, S&P |
 | smellur / Shift+smellur / hægri smellur | Testo ricevuto (Móttekinn texti) | kallmerki / skiptiupplýsingar / bókstafir ↔ tölustafir |
+| hægri smellur | móttekinn texti í CW, eða fjarri orðunum í RTTY | valmyndin «Hreinsa textann» |
+| hægri smellur | bandmap | fjarlægir spot undir músinni, spot tíðnisviðsins eða öll |
+| smellur á − og +, músarhjól | CW-hraði við hlið TUNE | ±1 WPM |
 | smellur, skrunhjól | fossrit | kaflar 7 og 8 |
 
 ## 17. Reglur: mánaðarleg athugun og innifaldar keppnir
@@ -1648,6 +1683,7 @@ YA-CONTEST er frjáls hugbúnaður: GNU General Public License v3.0 eða síðar
 | Fjarstöð IP-TRX-CTRL | samskiptaregla, dulkóðun, pörun, kóðari og Icom-skjár teknir úr IP-TRX-CTRL eftir IC8TEM (AGPL-3.0, endurnýtt af höfundi í YA-CONTEST undir GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), byggt á libopus frá Xiph.Org og fleirum |
 | Italab | úr PC Controller 1K eftir IC8TEM |
+| Þakkir | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Hljóð | miniaudio |
 | Suðdeyfing í SSB | RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin `RNNOISE-BSD.txt`) |
 | Lönd | cty.dat eftir AD1C (country-files.com) |

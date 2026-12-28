@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	রিমোট: �
 {0}: in attesa delle righe…	{0}: সারির অপেক্ষা…
 Icom in rete: in attesa dello scopio…	নেটওয়ার্ক Icom: স্কোপের অপেক্ষা…
 Nessuna radio con lo spettro	স্পেকট্রামসহ কোনো রেডিও নেই
+Rotore {0}: {1}	রোটেটর {0}: {1}
+Rotore: {0}	রোটেটর: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	রিমোট স্টেশনের রোটেটর: সেটিংস › রেডিও-তে «IP-TRX-CTRL (রিমোট সার্ভার)» সংযোগ দরকার
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	রোটেটর {0}: থামানো হয়েছে, {1} সেকেন্ড ধরে অবস্থান বদলাচ্ছে না। মোটর, ব্রেক ও অ্যান্টেনা দেখুন
+Rotore {0}: fermato, gira da più di {1} secondi	রোটেটর {0}: থামানো হয়েছে, {1} সেকেন্ডের বেশি ধরে ঘুরছে
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	রোটেটর {0}: {1}° নিষিদ্ধ সেক্টরে আছে, বা পথটি তার ভেতর দিয়ে যায়
+Rotore {0}: {1}° è fuori dalla corsa	রোটেটর {0}: {1}° ঘূর্ণনসীমার বাইরে
+Nessun rotore configurato	কোনো রোটেটর কনফিগার করা নেই
+Rotore → {0}°	রোটেটর → {0}°
+Rotore → {0}° (automatico)	রোটেটর → {0}° (স্বয়ংক্রিয়)
+Direzione sconosciuta (serve il locatore)	দিক অজানা (লোকেটর দরকার)
+Rotore fermo	রোটেটর থেমেছে
+Rotori fermi	রোটেটরগুলো থেমেছে
+In trasmissione: l'accordatore non si tocca	ট্রান্সমিশনের সময়: টিউনারে হাত দেওয়া হয় না
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL সার্ভার 0.6.3: টিউনিং কয়েক মিনিটের জন্য ট্রান্সমিশন আটকে দিতে পারে (রেডিওর কাছে যিনি আছেন তাঁর অগ্রাধিকার); সার্ভার 0.6.4-এ আপডেট করুন
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK-তে RTTY সক্রিয় নয় (লাইন বা পোর্ট পাওয়া যাচ্ছে না): সেটিংস › রেডিও দেখুন, অথবা AFSK বাছুন
+Libreria RTTY (yartty) non trovata	RTTY লাইব্রেরি (yartty) পাওয়া যায়নি
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: VHF মডিউলের প্যানঅ্যাডাপ্টার এটি ব্যবহার করছে (SDR থেকে CW রিসেপশনের জন্য সেখানে বন্ধ করুন)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity সাউন্ড কার্ডের অডিওতে কাজ করে, নেটওয়ার্ক রেডিওতে নয়
 diversity con la radio	রেডিওর সঙ্গে diversity
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	ন�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	নেটওয়ার্ক Icom: রেডিওর IP ঠিকানা দেওয়া নেই (সেটিংস › রেডিও)
 Radio non collegata: {0} (ritento)	রেডিও যুক্ত হয়নি: {0} (আবার চেষ্টা চলছে)
 WinKeyer pronto	WinKeyer প্রস্তুত
+lettera per lettera	অক্ষরে অক্ষরে
 Keyer CW: {0}	CW keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT পোর্ট Hamlib খুলেছে: একই পোর্টে DTR/RTS ব্যবহার করতে অভ্যন্তরীণ ব্রিজ চালু করুন।
-Rotore: {0}	রোটেটর: {0}
-Rotore → {0}° (automatico)	রোটেটর → {0}° (স্বয়ংক্রিয়)
-Nessun rotore configurato	কোনো রোটেটর কনফিগার করা নেই
-Direzione sconosciuta (serve il locatore)	দিক অজানা (লোকেটর দরকার)
-Rotore → {0}°	রোটেটর → {0}°
 Nessuna radio (Impostazioni › Radio)	কোনো রেডিও নেই (সেটিংস › রেডিও)
 {0} · collegamento…	{0} · সংযোগ হচ্ছে…
 {0} · errore: {1}	{0} · ত্রুটি: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	সিগন্যাল আগে থেকেই কে�
 Segnale centrato: era a {0} Hz dai toni	সিগন্যাল কেন্দ্রে আনা হয়েছে: টোন থেকে {0} Hz দূরে ছিল
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer কনফিগার করা নেই (সেটিংস › রেডিও): {0}
 In fonia i tasti F suonano i messaggi registrati	ফোনিতে F কীগুলো রেকর্ড করা বার্তা বাজায়
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK-তে RTTY সক্রিয় নয় (লাইন বা পোর্ট পাওয়া যাচ্ছে না): সেটিংস › রেডিও দেখুন, অথবা AFSK বাছুন
-Libreria RTTY (yartty) non trovata	RTTY লাইব্রেরি (yartty) পাওয়া যায়নি
+TUNE: la radio remota ora non può trasmettere	TUNE: রিমোট রেডিও এখন ট্রান্সমিট করতে পারছে না
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: একটি CW keyer (DTR/RTS, WinKeyer, অডিও) বা CAT দিয়ে যুক্ত রেডিও দরকার
 F{0} in coda ({1})	F{0} সারিতে ({1})
 Messaggio vocale: {0}	ভয়েস বার্তা: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY পাওয়া যাচ্ছে না: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X যুক্ত নয়: UDP পোর্ট {0} অন্য কোনো প্রোগ্রাম একচেটিয়াভাবে ব্যবহার করছে (JTAlert, GridTracker, অন্য কোনো লগার বা YA-CONTEST-এর এখনও খোলা একটি কপি)। সেটি বন্ধ করুন, অথবা WSJT-X-এ ও এখানে (সেটিংস › নেটওয়ার্ক) মাল্টিকাস্ট ঠিকানা 224.0.0.1 ব্যবহার করুন, তাহলে সবাই ডেটা পাবে।
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ই-মেইল, পাসওয়ার্ড, কল সাইন বা API কী দেওয়া নেই (সেটিংস › নেটওয়ার্ক)
 Registrato da {0}: {1}	{0} লগ করেছে: {1}
-Rotore fermo	রোটেটর থেমেছে
 Cluster non collegato	ক্লাস্টার যুক্ত নয়
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot পাঠানো হয়েছে: {0} — নিয়মাবলিতে এর অনুমতি আছে কি না দেখুন
 Al cluster: {0}	ক্লাস্টারে: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	যে কল সাইন দি�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	এই কনটেস্টে 6 অক্ষরের লোকেটর পাঠানো হয়: পুরোটা লিখুন, যেমন JN70DN।
 In questo contest serve il locatore: scrivilo, es. JN70.	এই কনটেস্টে লোকেটর দরকার: লিখুন, যেমন JN70।
 solo 5NN	শুধু 5NN
+automatico (secondo la radio)	স্বয়ংক্রিয় (রেডিও অনুযায়ী)
+a parole intere	পুরো শব্দ
 ESM (come N1MM)	ESM (N1MM-এর মতো)
 Stile CT/QARTest	CT/QARTest ধরন
-Gira da solo verso la stazione quando il suo locatore è noto	স্টেশনের লোকেটর জানা থাকলে নিজে থেকেই তার দিকে ঘোরে
 TCI (SunSDR e compatibili)	TCI (SunSDR ও সামঞ্জস্যপূর্ণ)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-এর DLL, শুধু Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	রেডিওর স্পেকট্রাম (Icom, Kenwood, Yaesu স্কোপ, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT পোর্ট (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	খালি = CW DTR/RTS-এ থাকলে CW-র পোর্ট (যেমন COM2-তে ইন্টারফেস: DTR = CW, RTS = PTT), নইলে CAT-এর পোর্ট।
 Manipolazione CW	CW কীইং
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = রেডিওতে CW টোন (USB/AM/FM-এ); cat = CAT দিয়ে রেডিওর পাঠানো CW, সমর্থিত হলে।
+Tastiera CW via CAT	CAT দিয়ে CW কীবোর্ড
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat হলে প্রযোজ্য। Yaesu রেডিও শুধু পুরো শব্দ পাঠায়: প্রতিটি শব্দ স্পেসে বা অল্প বিরতির পরে বের হয়। Icom, Kenwood ও Elecraft একবারে একটি অক্ষরও নেয়।
+Registro dettagliato	বিস্তারিত রেকর্ড
+Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT দিয়ে CW-তে কী বের হয় তা সময় ও ত্রুটিসহ লিখুন
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	ডায়াগনস্টিক ফোল্ডারের dettaglio.log ফাইল: রেডিওর সমস্যা বুঝতে কাজে লাগে। সাধারণত বন্ধ।
 Porta CW / Winkeyer	CW / Winkeyer পোর্ট
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	খালি = PTT অন্য পোর্টের DTR/RTS-এ থাকলে PTT-র পোর্ট (যেমন COM5-এ ইন্টারফেস: DTR = CW, RTS = PTT), নইলে CAT-এর পোর্ট।
 Velocità CW (WPM)	CW গতি (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	অনুমোদিত ব্যান্ডে ফিরলে আবার OPER করুন (শুধু STBY প্রোগ্রাম করে থাকলে এবং কোনো অ্যালার্ম না থাকলে)
 Avvisa quando la banda non è del contest aperto (solo avviso)	ব্যান্ডটি খোলা কনটেস্টের না হলে সতর্ক করুন (শুধু সতর্কবার্তা)
 Rotore	রোটেটর
-Tipo	ধরন
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = একই PC-তে YA-ROT (UDP 127.0.0.1:12000, অবস্থান ফেরতসহ); pstrotator = PstRotator; n1mm = N1MM ফরম্যাট (12040)। Alt+L স্টেশনের দিকে ঘোরায়, Alt+Shift+L দীর্ঘ পথ।
-Modello Hamlib rotore	Hamlib রোটেটর মডেল
-Porta rotore	রোটেটরের পোর্ট
-Indirizzo UDP	UDP ঠিকানা
-Corsa massima (gradi)	সর্বোচ্চ ঘূর্ণন (ডিগ্রি)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = overlap ছাড়া রোটেটর। overlap-সহ রোটেটরের জন্য 450 পর্যন্ত (যেমন GS-232-সহ Yaesu G-450/G-1000, SPID): প্রোগ্রাম সবচেয়ে ছোট পথ নেয়, 360° ছাড়িয়েও। GS-232, SPID, EasyComm ও Hamlib-এ প্রযোজ্য (Hamlib মডেল 359°-এর বেশি মানে কি না দেখুন); PstRotator ও YA-ROT নিজেরাই overlap সামলায়।
-Rotazione automatica	স্বয়ংক্রিয় ঘোরানো
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	ঐচ্ছিক: লেখায় একটু থামলে রোটেটর কল সাইনের লোকেটরের (ঘর, call history, KST চ্যাট) দিকে যায়। Alt+L তা হাতে করে।
+Rotori d'antenna…	অ্যান্টেনা রোটেটর…
+Rotori	রোটেটর
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	এক থেকে চারটি রোটেটর, ব্যান্ড, নিষিদ্ধ সেক্টর, overlap ও মূল উইন্ডোতে প্যানেলসহ। মেনু সেটিংস › অ্যান্টেনা রোটেটর থেকেও।
 nessuna radio	কোনো রেডিও নেই
 porta COM / USB (Hamlib)	COM / USB পোর্ট (Hamlib)
 Icom in rete LAN	LAN নেটওয়ার্কে Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	স্বয়ংক্রিয় নতুন লাইন
 A capo prima e dopo ogni macro RTTY (consigliato)	প্রতিটি RTTY ম্যাক্রোর আগে ও পরে নতুন লাইন (প্রস্তাবিত)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	MMTTY ও কনটেস্ট প্রোগ্রামগুলোর মতো: গ্রাহকের কাছে প্রতিটি পালা নতুন লাইনে শুরু হয়। টেক্সটে {CR} = সেই বিন্দুতে নতুন লাইন।
+Riquadro del testo libero	মুক্ত লেখার বাক্স
+Trasmetti mentre scrivo	লেখার সময়ই পাঠান
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	প্রথম অক্ষরেই PTT চাপা হয় এবং অক্ষরগুলো সঙ্গে সঙ্গে বের হয়; Enter শেষ অক্ষরের পরে বন্ধ করে, Esc থামায়। বন্ধ থাকলে: আগে লিখুন, পরে Enter দিয়ে পাঠান।
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	WavPTT-র মতো ফোনি (SSB): প্রতি কী-তে একটি WAV ফাইল; ট্রান্সমিশনের সময় চাপলে সারিতে যায় (50 ms, PTT চাপা); Esc থামায়
 Volume	ভলিউম
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	লগারিদমিক: 0 = নীরব, 1 ≈ ফাইল যেমন আছে, 50 ≈ ×32, 100 = ×1000; সর্বোচ্চের উপরের শিখরগুলো সীমিত করা হয়।
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	ম্যাক্রো (CW, RTTY) ব
 ferma la trasmissione (anche TUNE e CQ automatico)	ট্রান্সমিশন থামায় (TUNE ও স্বয়ংক্রিয় CQ-ও)
 tune (solo CW)	tune (শুধু CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW গতি +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW গতি +2 / −2 WPM (মাউস দিয়ে: TUNE-এর পাশে − ও +, বা চাকা)
 velocità CW −2 / +2 WPM	CW গতি −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K বা Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW-তে CW কীবোর্ড (Enter বন্ধ করে, Esc থামায়); RTTY-তে মুক্ত লেখার বাক্স
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB-তে নয়েজ কমানো (RNNoise): চালু / বন্ধ — শুধু PC-তে যুক্ত হেডফোনে শোনা যায়
 gira il rotore verso la stazione	রোটেটর স্টেশনের দিকে ঘোরায়
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	রোটেটর থামায়
+ferma tutti i rotori	সব রোটেটর থামায়
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	রোটেটর স্টেশনের দিকে / দীর্ঘ পথ
+rotori della banda verso la stazione / percorso lungo	ব্যান্ডের রোটেটর স্টেশনের দিকে / দীর্ঘ পথ
 CLUSTER E BAND MAP	ক্লাস্টার ও ব্যান্ড ম্যাপ
 band map: appare / scompare	ব্যান্ড ম্যাপ: দেখান / লুকান
 Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	কাস্টম (�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	কাস্টম: প্রতিটি প্যানেল বাছা জোনে; একই জোনে একাধিক প্যানেল ট্যাব হয়ে যায়। জোনগুলোর মাঝের বিভাজক মাউস দিয়ে টানা যায় এবং মাপগুলো থেকে যায়।
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW টেক্সট শুধু ডিজিটাল মোডে এবং ডিকোডার থাকলে CW-তে দেখা যায়; QTC শুধু যেসব কনটেস্টে আছে।
 Ripristina le zone di serie	ডিফল্ট জোন পুনরুদ্ধার
-Scrivi: i caratteri partono subito	লিখুন: অক্ষর সঙ্গে সঙ্গে যায়
+Scrivi: il testo parte subito	লিখুন: লেখা সঙ্গে সঙ্গে বের হয়
 Tastiera CW	CW কীবোর্ড
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT চাপা · Enter বা Ctrl+K: শেষ অক্ষরের পরে বন্ধ · Esc: এখনই থামান
 Macro {0} {1}	ম্যাক্রো {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	কোনো অঙ্কের উপর চাকা = সেই অঙ্ক ধরে রেডিও টিউন করে
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	ক্লিক: কনটেস্টের পরের মোড, HF-এ RTTY-ও · ডান ক্লিক: সব মোড (CW, SSB, RTTY, PSK, FT8, FT4, FM) · অথবা কল সাইনের ঘরে RTTY, CW, SSB… লিখে Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	টিউন করার ক্যারিয়ার (সেকেন্ড সেটিংস › রেডিও-তে)। থামাতে আবার চাপুন বা ESC।
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW গতি: − ও + দিয়ে 1 WPM বদলায়, চাকা দিয়েও; PgUp / PgDn দিয়ে 2
 Nuovo contest…	নতুন কনটেস্ট…
 Apri log…	লগ খুলুন…
 Log di stazione	স্টেশন লগ
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	সব দেখান (ফিল্টার স�
 Filtri ({0})	ফিল্টার ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	সক্রিয় ফিল্টার: {0}টি স্পট লুকানো (CQ-র ফাঁকা জায়গার হিসাবে তবু সেগুলো ধরা হয়)
 Filtri della band map e del panadapter	ব্যান্ড ম্যাপ ও প্যানঅ্যাডাপ্টারের ফিল্টার
+Togli {0}	{0} সরান
+Togli tutti gli spot dei {0}	{0}-এর সব স্পট সরান
+Togli tutti gli spot	সব স্পট সরান
 Nessuno spot da mostrare: {0} nascosti dai filtri.	দেখানোর মতো কোনো স্পট নেই: {0}টি ফিল্টারে লুকানো।
 Nessuno spot su questa banda.	এই ব্যান্ডে কোনো স্পট নেই।
 Cluster non collegato (in collegamento…).	ক্লাস্টার যুক্ত নয় (সংযোগ হচ্ছে…)।
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	প্রাপ্ত টেক্সটে দেখানো ডিকোডার: C (DeepRTTY), A বা B
 Decoder	ডিকোডার
 Aiuti	সহায়ক
+Cancella il testo	টেক্সট মুছুন
 Serie, es. 12/7	সিরিজ, যেমন 12/7
 Prepara dal log	লগ থেকে তৈরি করুন
 Manda tutto	সব পাঠান
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	ক্রমযোজিত: {0} QSO · {1} �
  · punteggio {0}	 · স্কোর {0}
 ora non ancora arrivata	এই ঘণ্টা এখনও আসেনি
 Log precedente alla stessa ora: {0} QSO · {1} punti	একই ঘণ্টায় আগের লগ: {0} QSO · {1} পয়েন্ট
+YA-ROT su questo PC (UDP)	এই PC-তে YA-ROT (UDP)
+YA-ROT server in rete (rotctld)	নেটওয়ার্কে YA-ROT সার্ভার (rotctld)
+Stazione remota (IP-TRX-CTRL)	রিমোট স্টেশন (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM ফরম্যাট (UDP)
+di serie	ডিফল্ট
+verde	সবুজ
+viola	বেগুনি
+Rotori d'antenna	অ্যান্টেনা রোটেটর
+Opzioni	বিকল্প
+Pannello	প্যানেল
+Mostra il pannello dei rotori	রোটেটর প্যানেল দেখান
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	রেডিও ফালির নিচে একটি সারি, শুধু অন্তত একটি রোটেটর থাকলে: অবস্থান, গন্তব্য, → DX, দীর্ঘ পথ, STOP ও হাতে লেখা ডিগ্রি। প্যানেল ছাড়াও Alt+L, Alt+Shift+L ও Ctrl+Shift+B (সবগুলোর STOP) থাকে।
+Rotazione automatica	স্বয়ংক্রিয় ঘোরানো
+Gira da solo verso la stazione quando il suo locatore è noto	স্টেশনের লোকেটর জানা থাকলে নিজে থেকেই তার দিকে ঘোরে
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	ঐচ্ছিক: লেখায় একটু থামলে রোটেটর কল সাইনের লোকেটরের (ঘর, call history, KST চ্যাট) দিকে যায়। Alt+L তা হাতে করে।
+Rotore bloccato (secondi)	রোটেটর আটকে গেছে (সেকেন্ড)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	রোটেটরকে নির্দেশ দেওয়ার পরে এতক্ষণ অবস্থান না বদলালে প্রোগ্রাম সেটি থামিয়ে সতর্ক করে। 0 = যাচাই বন্ধ।
+Giro più lungo (secondi)	দীর্ঘতম ঘূর্ণন (সেকেন্ড)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	এই সময়ের পরে রোটেটর যেভাবেই হোক থামে। ধীর রোটেটর 60–100 সেকেন্ডে এক পাক ঘোরে। 0 = যাচাই বন্ধ।
+Rotore {0}	রোটেটর {0}
+Acceso	চালু
+Tipo	ধরন
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	এই PC-তে YA-ROT: YA-ROT-এ «PstRotator» শোনা চালু থাকতে হবে। YA-ROT সার্ভার: প্রথম রোটেটরের জন্য পোর্ট 4533, দ্বিতীয়টির জন্য 4534… রিমোট স্টেশন: রেডিওর একই সংযোগ দিয়ে যায় (সার্ভার 0.6.5 বা পরের)।
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	ছোট, যেমন «HF» বা «144»। খালি = ধরনের নাম; রিমোট স্টেশনের জন্য সার্ভারে লেখা নাম।
+Colore	রং
+Lancetta e lobo sulla mappa.	মানচিত্রে কাঁটা ও লোব।
+Porta COM	COM পোর্ট
+Modello Hamlib	Hamlib মডেল
+Indirizzo (host:porta)	ঠিকানা (host:port)
+Vuoto = indirizzo di serie del tipo.	খালি = এই ধরনের ডিফল্ট ঠিকানা।
+Rotore del server	সার্ভারের রোটেটর
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«সব» রিমোট স্টেশনের রোটেটরগুলো একসঙ্গে ঘোরায়, সার্ভারে সেট করা অফসেটসহ।
+Scostamento con «Tutti» (gradi)	«সব»-এর সঙ্গে অফসেট (ডিগ্রি)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	একাধিক রোটেটর একসঙ্গে ঘোরালে যোগ হওয়া ডিগ্রি: উল্টো করে লাগানো অ্যান্টেনার জন্য 180। একা নির্দেশ দিলে রোটেটর যেখানে বলবেন সেখানেই যায়।
+Correzione della lettura (gradi)	রিডিংয়ের সংশোধন (ডিগ্রি)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	প্রকৃত দিগংশ = পড়া মান + সংশোধন, বাঁকা করে লাগানো বা ভুল ক্যালিব্রেট করা রোটেটরের জন্য।
+Inizio della corsa (gradi)	ঘূর্ণনের শুরু (ডিগ্রি)
+Fine della corsa (gradi)	ঘূর্ণনের শেষ (ডিগ্রি)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = overlap ছাড়া রোটেটর। overlap-সহ রোটেটরের জন্য 450 পর্যন্ত (GS-232, SPID, EasyComm, Hamlib): প্রোগ্রাম সবচেয়ে ছোট পথ নেয়। ঘূর্ণন ও শেষ সীমা সরাসরি নিয়ন্ত্রিত রোটেটরে প্রযোজ্য; YA-ROT, PstRotator ও রিমোট সার্ভার নিজেরাই ঘূর্ণন সামলায়।
+Fine corsa	শেষ সীমা
+a Sud (il rotore attraversa il nord)	দক্ষিণে (রোটেটর উত্তর পেরিয়ে যায়)
+Settori vietati	নিষিদ্ধ সেক্টর
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	থেকে-পর্যন্ত ঘড়ির কাঁটার দিকে, «;» দিয়ে আলাদা: রোটেটর সেখানে যায় না এবং সরাসরি নিয়ন্ত্রিত হলে তার ভেতর দিয়েও যায় না (টাওয়ার, গাছ, কেবল)। YA-ROT, PstRotator, N1MM ও রিমোট সার্ভারের ক্ষেত্রে শুধু গন্তব্য যাচাই হয়।
+Larghezza del lobo (gradi)	লোবের প্রস্থ (ডিগ্রি)
+Solo per il disegno sulla mappa.	শুধু মানচিত্রে আঁকার জন্য।
+bidirezionale (dipolo rotativo): basta mezzo giro	দ্বিমুখী (ঘূর্ণায়মান ডাইপোল): আধ পাকই যথেষ্ট
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L শুধু চলতি ব্যান্ডের রোটেটর ঘোরায়। কোনো টিক নেই = সব ব্যান্ড।
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	রোটেটর {0}: নিষিদ্ধ সেক্টর এভাবে লিখুন: 300-20; 90-110
+Rotore {0}: scegli la porta COM	রোটেটর {0}: COM পোর্ট বেছে নিন
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	রোটেটর {0}: ঘূর্ণনের শেষ অবশ্যই শুরুর পরে হতে হবে
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	টিউনিং ক্রস: mark অনুভূমিক, space উল্লম্ব। আড়াআড়ি দুটি সোজা উপবৃত্ত = সঠিক টিউনিং; হেলানো = রেডিও সরান (বা ওয়াটারফলে দুই ট্রেসের মাঝখানে ক্লিক করুন)
 Invia di nuovo anche i QSO già inviati	আগে পাঠানো QSO-ও আবার পাঠান
 Invia	পাঠান
@@ -1744,6 +1814,29 @@ blu notte	মিডনাইট নীল
 Scambio	এক্সচেঞ্জ
 Mio call	আমার কল
 Suo call	তার কল
+Sblocca ROS	SWR আনলক করুন
+gradi	ডিগ্রি
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	রিমোট রেডিওর ফিল্টারের প্রস্থ: রেডিওতে আসলে যা আছে তা-ই দেখায়, বদলাতে ক্লিক করুন
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	বেশি SWR-এর কারণে সার্ভার ট্রান্সমিশন থামিয়েছে। অ্যান্টেনা দেখুন, তারপর আনলক করুন
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	নিয়ন্ত্রিত রোটেটর। «সব» = চলতি ব্যান্ডের রোটেটরগুলো, প্রতিটি নিজের অফসেটসহ
+Gira verso la stazione nel campo nominativo (Alt+L)	কল সাইনের ঘরের স্টেশনের দিকে ঘোরান (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	দীর্ঘ পথ (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	সব রোটেটর থামান (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	ডিগ্রি লিখে Enter চাপুন
+Rotore: scrivi un numero da 0 a 360	রোটেটর: 0 থেকে 360-এর মধ্যে একটি সংখ্যা লিখুন
+Gira solo questo rotore verso la stazione nel campo nominativo	শুধু এই রোটেটরটি কল সাইনের ঘরের স্টেশনের দিকে ঘোরান
+Ferma solo questo rotore	শুধু এই রোটেটরটি থামান
+BLOCCATO	আটকে গেছে
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	থামানো হয়েছে: অবস্থান বদলাচ্ছিল না
+Fermato: girava da troppo tempo	থামানো হয়েছে: অনেকক্ষণ ধরে ঘুরছিল
+Alt+L muove questo rotore	Alt+L এই রোটেটরটি ঘোরায়
+Non serve la banda in uso: Alt+L non lo muove	চলতি ব্যান্ডের জন্য নয়: Alt+L এটি ঘোরায় না
+Radio remota	রিমোট রেডিও
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	টিউনার: রেডিও এটি জানায় না, অথবা সার্ভার 0.6.3-এর আগের
+Accordatore d'antenna inserito: clic per escluderlo	অ্যান্টেনা টিউনার চালু: বাইপাস করতে ক্লিক করুন
+Accordatore d'antenna escluso: clic per inserirlo	অ্যান্টেনা টিউনার বাইপাস: চালু করতে ক্লিক করুন
 Il contest è iniziato	কনটেস্ট শুরু হয়েছে
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	লগে শুরুর ({1} UTC) আগের {0}।\n\nআর্কাইভ করলে সেগুলো লগ থেকে বেরিয়ে যায় এবং ক্রমিক নম্বর আবার 001 থেকে শুরু হয়। লগের একটি সম্পূর্ণ কপি ডিস্কে মূল ফাইলের পাশে থেকে যায়। শুরুর পরের QSO আগে পাঠানো নম্বরসহ লগে থাকে।
 c'è 1 QSO fatto	1টি QSO আছে
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL সার্ভার যুক্�
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: শুধু শোনা ({0} ট্রান্সমিট করছে)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: ট্রান্সমিশনের অনুমতি নেই{0}
 CW attraverso IP-TRX-CTRL{0}	IP-TRX-CTRL দিয়ে CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	সার্ভারে এই রোটেটর নেই (IP-TRX-CTRL 0.6.5 বা পরের দরকার, রোটেটর সেট করা থাকতে হবে)
+sei in solo ascolto: i rotori remoti si possono solo fermare	আপনি শুধু শোনার মোডে আছেন: রিমোট রোটেটর শুধু থামানো যায়
 Risposta di sessione non valida	সেশনের অবৈধ জবাব
 Il server non conosce la chiave di abbinamento	সার্ভার পেয়ারিং কী চেনে না
 Risposta di abbinamento non valida	পেয়ারিংয়ের অবৈধ জবাব

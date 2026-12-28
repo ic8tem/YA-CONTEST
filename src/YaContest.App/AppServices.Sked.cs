@@ -46,15 +46,14 @@ public sealed partial class AppServices
         if (B("rotate"))
         {
             var target = loc.Length >= 4 ? loc : call.Length >= 3 ? KnownLocator(call) ?? "" : "";
-            if (_rotor == null) msg.Add("nessun rotore configurato");
+            if (!HasRotor) msg.Add("nessun rotore configurato");
             else if (target.Length < 4 || !YaContest.Core.Geo.Locator.IsValid(_s.Station.Locator)) msg.Add("rotore: direzione sconosciuta (serve il locatore)");
             else
             {
                 var az = YaContest.Core.Geo.Locator.Azimuth(_s.Station.Locator, target[..Math.Min(6, target.Length)]);
                 bool lp = B("longPath");
                 var deg = Bearing.Norm360(az + (lp ? 180 : 0));
-                TurnRotor(deg);
-                msg.Add($"rotore → {deg:0}°" + (lp ? " (percorso lungo)" : ""));
+                if (TurnRotor(deg)) msg.Add($"rotore → {deg:0}°" + (lp ? " (percorso lungo)" : ""));
             }
         }
         if (msg.Count > 0) _w.Toast(string.Join(" · ", msg));

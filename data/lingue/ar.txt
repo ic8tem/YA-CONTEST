@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	عن بُعد: ا�
 {0}: in attesa delle righe…	{0}: في انتظار الأسطر…
 Icom in rete: in attesa dello scopio…	Icom عبر الشبكة: في انتظار السكوب…
 Nessuna radio con lo spettro	لا يوجد جهاز لديه طيف
+Rotore {0}: {1}	الدوّار {0}: {1}
+Rotore: {0}	الدوّار: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	دوّار المحطة البعيدة: يلزم الاتصال «IP-TRX-CTRL (خادم عن بُعد)» في الإعدادات › الجهاز
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	الدوّار {0}: أُوقف، الموضع لا يتغير منذ {1} ثانية. تحقق من المحرك والمكبح والهوائي
+Rotore {0}: fermato, gira da più di {1} secondi	الدوّار {0}: أُوقف، يدور منذ أكثر من {1} ثانية
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	الدوّار {0}: {1}° في قطاع محظور، أو أن الطريق يعبره
+Rotore {0}: {1}° è fuori dalla corsa	الدوّار {0}: {1}° خارج مدى الدوران
+Nessun rotore configurato	لا يوجد دوّار مُهيأ
+Rotore → {0}°	الدوّار → {0}°
+Rotore → {0}° (automatico)	الدوّار → {0}° (تلقائي)
+Direzione sconosciuta (serve il locatore)	الاتجاه غير معروف (يلزم محدد الموقع)
+Rotore fermo	الدوّار متوقف
+Rotori fermi	الدوّارات متوقفة
+In trasmissione: l'accordatore non si tocca	أثناء الإرسال: لا يُمَس الموالف
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	خادم IP-TRX-CTRL 0.6.3: قد تمنع الموالفة الإرسال بضع دقائق (الأولوية لمن هو عند الجهاز)؛ حدّث الخادم إلى 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY بنمط FSK غير فعّال (الخط أو المنفذ غير متاح): راجع الإعدادات › الجهاز، أو اختر AFSK
+Libreria RTTY (yartty) non trovata	لم يُعثر على مكتبة RTTY (yartty)
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: قيد الاستخدام في panadapter وحدة VHF (أغلقه هناك لاستقبال CW من الـ SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: الـ diversity تعمل مع صوت بطاقة الصوت، لا مع جهاز عبر الشبكة
 diversity con la radio	diversity مع الجهاز
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom عبر الشبكة: عنوان IP للجهاز ناقص (الإعدادات › الجهاز)
 Radio non collegata: {0} (ritento)	الجهاز غير متصل: {0} (أعيد المحاولة)
 WinKeyer pronto	WinKeyer جاهز
+lettera per lettera	حرفًا حرفًا
 Keyer CW: {0}	keyer الـ CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	منفذ CAT مفتوح من Hamlib: لاستخدام DTR/RTS على المنفذ نفسه فعّل الجسر الداخلي.
-Rotore: {0}	الدوّار: {0}
-Rotore → {0}° (automatico)	الدوّار → {0}° (تلقائي)
-Nessun rotore configurato	لا يوجد دوّار مُهيأ
-Direzione sconosciuta (serve il locatore)	الاتجاه غير معروف (يلزم محدد الموقع)
-Rotore → {0}°	الدوّار → {0}°
 Nessuna radio (Impostazioni › Radio)	لا يوجد جهاز (الإعدادات › الجهاز)
 {0} · collegamento…	{0} · جارٍ الاتصال…
 {0} · errore: {1}	{0} · خطأ: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	الإشارة في الوسط من قبل
 Segnale centrato: era a {0} Hz dai toni	تم توسيط الإشارة: كانت على بُعد {0} Hz من النغمتين
 Keyer CW non configurato (Impostazioni › Radio): {0}	لم يُهيأ keyer الـ CW (الإعدادات › الجهاز): {0}
 In fonia i tasti F suonano i messaggi registrati	في الصوت تشغّل مفاتيح F الرسائل المسجلة
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY بنمط FSK غير فعّال (الخط أو المنفذ غير متاح): راجع الإعدادات › الجهاز، أو اختر AFSK
-Libreria RTTY (yartty) non trovata	لم يُعثر على مكتبة RTTY (yartty)
+TUNE: la radio remota ora non può trasmettere	TUNE: الجهاز البعيد لا يستطيع الإرسال الآن
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: يلزم keyer لـ CW (DTR/RTS أو WinKeyer أو الصوت) أو جهاز متصل عبر CAT
 F{0} in coda ({1})	F{0} في الانتظار ({1})
 Messaggio vocale: {0}	الرسالة الصوتية: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY غير متاح: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X غير متصل: منفذ UDP {0} يستخدمه برنامج آخر استخدامًا حصريًا (JTAlert أو GridTracker أو برنامج سجل آخر أو نسخة من YA-CONTEST ما زالت مفتوحة). أغلقه، أو استخدم في WSJT-X وهنا (الإعدادات › الشبكة) عنوان البث المتعدد 224.0.0.1 ليستقبل الجميع.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ينقص البريد الإلكتروني أو كلمة المرور أو النداء أو مفتاح API (الإعدادات › الشبكة)
 Registrato da {0}: {1}	سجّله {0}: {1}
-Rotore fermo	الدوّار متوقف
 Cluster non collegato	الكلاستر غير متصل
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	أُرسل self-spot: {0} — تأكد أن اللائحة تسمح به
 Al cluster: {0}	إلى الكلاستر: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	اكتب النداء الذي تش
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	في هذه المسابقة يُرسَل محدد الموقع من 6 أحرف: اكتبه كاملًا، مثل JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	هذه المسابقة تتطلب محدد الموقع: اكتبه، مثل JN70.
 solo 5NN	5NN فقط
+automatico (secondo la radio)	تلقائي (حسب الجهاز)
+a parole intere	كلمات كاملة
 ESM (come N1MM)	ESM (مثل N1MM)
 Stile CT/QARTest	أسلوب CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	يدور تلقائيًا نحو المحطة عندما يكون محدد موقعها معروفًا
 TCI (SunSDR e compatibili)	TCI (SunSDR والأجهزة المتوافقة)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (ملف DLL لـ Winrad/HDSDR، على Windows فقط)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	طيف الجهاز (سكوب Icom وKenwood وYaesu، IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	منفذ PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	فارغ = منفذ CW إذا كان CW على DTR/RTS (مثل واجهة على COM2: DTR = CW، RTS = PTT)، وإلا فمنفذ CAT.
 Manipolazione CW	مفتاحية CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = نغمة CW إلى الجهاز (في USB/AM/FM)؛ cat = يرسل الجهاز CW عبر CAT، إن كان مدعومًا.
+Tastiera CW via CAT	لوحة مفاتيح CW عبر CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	يسري مع CW = cat. أجهزة Yaesu ترسل كلمات كاملة فقط: تخرج كل كلمة عند المسافة أو بعد توقف قصير. أجهزة Icom وKenwood وElecraft تقبل أيضًا حرفًا واحدًا في كل مرة.
+Registro dettagliato	سجل تفصيلي
+Scrivi cosa parte in CW via CAT, con tempi ed errori	اكتب ما يخرج في CW عبر CAT، مع الأوقات والأخطاء
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	الملف dettaglio.log في مجلد التشخيص: يفيد في فهم مشكلة في الجهاز. عادةً مطفأ.
 Porta CW / Winkeyer	منفذ CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	فارغ = منفذ PTT إذا كان PTT على DTR/RTS لمنفذ آخر (مثل واجهة على COM5: DTR = CW، RTS = PTT)، وإلا فمنفذ CAT.
 Velocità CW (WPM)	سرعة CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	إعادة OPER عند العودة إلى حزمة مسموح بها (فقط إذا كان البرنامج هو من وضع STBY ودون إنذارات)
 Avvisa quando la banda non è del contest aperto (solo avviso)	التنبيه عندما لا تكون الحزمة من المسابقة المفتوحة (تنبيه فقط)
 Rotore	الدوّار
-Tipo	النوع
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT على الحاسوب نفسه (UDP 127.0.0.1:12000، مع إعادة الموضع)؛ pstrotator = PstRotator؛ n1mm = صيغة N1MM (12040). Alt+L يدير الهوائي نحو المحطة، وAlt+Shift+L المسار الطويل.
-Modello Hamlib rotore	طراز الدوّار في Hamlib
-Porta rotore	منفذ الدوّار
-Indirizzo UDP	عنوان UDP
-Corsa massima (gradi)	أقصى مدى دوران (درجات)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = دوّار بلا تداخل (overlap). حتى 450 للدوّارات ذات التداخل (مثل Yaesu G-450/G-1000 مع GS-232، وSPID): يسلك البرنامج أقصر طريق، حتى بعد 360°. يسري على GS-232 وSPID وEasyComm وHamlib (تأكد أن طراز Hamlib يقبل أكثر من 359°)؛ أما PstRotator وYA-ROT فيديران التداخل بنفسيهما.
-Rotazione automatica	دوران تلقائي
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	اختياري: بعد توقف قصير عن الكتابة يتجه الدوّار نحو محدد موقع النداء (الحقل، call history، دردشة KST). Alt+L يفعل ذلك يدويًا.
+Rotori d'antenna…	دوّارات الهوائي…
+Rotori	الدوّارات
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	من دوّار واحد إلى أربعة، مع الحزم والقطاعات المحظورة والتداخل (overlap) ولوحة في النافذة الرئيسية. أيضًا من قائمة الإعدادات › دوّارات الهوائي.
 nessuna radio	بلا جهاز
 porta COM / USB (Hamlib)	منفذ COM / USB (Hamlib)
 Icom in rete LAN	Icom على شبكة LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	سطر جديد تلقائي
 A capo prima e dopo ogni macro RTTY (consigliato)	سطر جديد قبل كل ماكرو RTTY وبعده (موصى به)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	مثل MMTTY وبرامج المسابقات: يبدأ كل إرسال على سطر جديد عند المستقبِل. {CR} في النص = سطر جديد في ذلك الموضع.
+Riquadro del testo libero	إطار النص الحر
+Trasmetti mentre scrivo	الإرسال أثناء الكتابة
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	يُغلق PTT عند أول حرف وتخرج الحروف فورًا؛ Enter ينهي بعد آخر حرف، وEsc يوقف. مطفأ: تكتب ثم ترسل بـ Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	الصوت (SSB) كما في WavPTT: ملف WAV لكل مفتاح؛ إذا ضُغط أثناء الإرسال ينتظر دوره (50 ms، PTT مغلق)؛ Esc يوقف
 Volume	مستوى الصوت
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	لوغاريتمي: 0 = صمت، 1 ≈ الملف كما هو، 50 ≈ ×32، 100 = ×1000؛ وتُحدّ الذرى التي تتجاوز الحد الأقصى.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	ماكرو (CW، RTTY) أو رسائل 
 ferma la trasmissione (anche TUNE e CQ automatico)	إيقاف الإرسال (وأيضًا TUNE وCQ التلقائي)
 tune (solo CW)	tune (CW فقط)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	سرعة CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	سرعة CW +2 / −2 WPM (بالفأرة: − و+ بجانب TUNE، أو العجلة)
 velocità CW −2 / +2 WPM	سرعة CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K أو Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	في CW لوحة مفاتيح CW (Enter يغلق، Esc يوقف)؛ في RTTY إطار النص الحر
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	تقليل الضوضاء في SSB (RNNoise): تشغيل / إيقاف — يُسمع فقط من السماعات الموصولة بالحاسوب
 gira il rotore verso la stazione	توجيه الدوّار نحو المحطة
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	إيقاف الدوّار
+ferma tutti i rotori	إيقاف كل الدوّارات
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	الدوّار نحو المحطة / المسار الطويل
+rotori della banda verso la stazione / percorso lungo	دوّارات الحزمة نحو المحطة / المسار الطويل
 CLUSTER E BAND MAP	الكلاستر والـ band map
 band map: appare / scompare	band map: إظهار / إخفاء
 Ctrl+Su / Ctrl+Giù	Ctrl+سهم أعلى / Ctrl+سهم أسفل
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	مخصص (وإلا ف�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	مخصص: كل لوح في المنطقة المختارة؛ وعدة ألواح في منطقة واحدة تصبح ألسنة. تُسحب الفواصل بين المناطق بالفأرة وتبقى المقاسات محفوظة.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	يظهر نص RTTY/CW فقط في الأنماط الرقمية وفي CW مع مفكك الشفرة؛ ويظهر QTC فقط في المسابقات التي تنص عليه.
 Ripristina le zone di serie	استعادة المناطق الافتراضية
-Scrivi: i caratteri partono subito	اكتب: تُرسَل الأحرف فورًا
+Scrivi: il testo parte subito	اكتب: يخرج النص فورًا
 Tastiera CW	لوحة مفاتيح CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT مغلق · Enter أو Ctrl+K: إغلاق بعد آخر حرف · Esc: إيقاف فوري
 Macro {0} {1}	ماكرو {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	العجلة فوق رقم = توليف الجهاز بخانة ذلك الرقم
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	نقرة: النمط التالي في المسابقة، وفي HF أيضًا RTTY · الزر الأيمن: كل الأنماط (CW، SSB، RTTY، PSK، FT8، FT4، FM) · أو اكتب RTTY أو CW أو SSB… في حقل النداء ثم Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	موجة حاملة للموالفة (الثواني في الإعدادات › الجهاز). اضغط مرة أخرى أو ESC للإيقاف.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	سرعة CW: − و+ يغيّران بمقدار 1 WPM، والعجلة أيضًا؛ PgUp / PgDn بمقدار 2
 Nuovo contest…	مسابقة جديدة…
 Apri log…	فتح سجل…
 Log di stazione	سجل المحطة
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	إظهار الكل (إزالة المرشحات)
 Filtri ({0})	المرشحات ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	المرشحات المفعّلة: {0} spot مخفية (تحسبها الفراغات المتاحة لـ CQ على أي حال)
 Filtri della band map e del panadapter	مرشحات الـ band map والـ panadapter
+Togli {0}	إزالة {0}
+Togli tutti gli spot dei {0}	إزالة كل spot على {0}
+Togli tutti gli spot	إزالة كل الـ spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	لا يوجد spot للعرض: أخفت المرشحات {0}.
 Nessuno spot su questa banda.	لا يوجد spot على هذه الحزمة.
 Cluster non collegato (in collegamento…).	الكلاستر غير متصل (جارٍ الاتصال…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	مفكك الشفرة المعروض في النص المستقبَل: C (DeepRTTY) أو A أو B
 Decoder	مفكك الشفرة
 Aiuti	أدوات مساعدة
+Cancella il testo	مسح النص
 Serie, es. 12/7	السلسلة، مثل 12/7
 Prepara dal log	تجهيز من السجل
 Manda tutto	أرسل الكل
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	التراكمي: {0} QSO · {1} نقاط{2}
  · punteggio {0}	 · النتيجة {0}
 ora non ancora arrivata	لم تأتِ هذه الساعة بعد
 Log precedente alla stessa ora: {0} QSO · {1} punti	السجل السابق في الساعة نفسها: {0} QSO · {1} نقاط
+YA-ROT su questo PC (UDP)	YA-ROT على هذا الحاسوب (UDP)
+YA-ROT server in rete (rotctld)	خادم YA-ROT على الشبكة (rotctld)
+Stazione remota (IP-TRX-CTRL)	محطة بعيدة (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	صيغة N1MM (UDP)
+di serie	افتراضي
+verde	أخضر
+viola	بنفسجي
+Rotori d'antenna	دوّارات الهوائي
+Opzioni	خيارات
+Pannello	اللوحة
+Mostra il pannello dei rotori	إظهار لوحة الدوّارات
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	سطر تحت شريط الجهاز، فقط إذا وُجد دوّار واحد على الأقل: الموضع، الوجهة، → DX، المسار الطويل، STOP والدرجات يدويًا. بدون اللوحة تبقى Alt+L وAlt+Shift+L وCtrl+Shift+B (STOP للجميع).
+Rotazione automatica	دوران تلقائي
+Gira da solo verso la stazione quando il suo locatore è noto	يدور تلقائيًا نحو المحطة عندما يكون محدد موقعها معروفًا
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	اختياري: بعد توقف قصير عن الكتابة يتجه الدوّار نحو محدد موقع النداء (الحقل، call history، دردشة KST). Alt+L يفعل ذلك يدويًا.
+Rotore bloccato (secondi)	دوّار عالق (ثوانٍ)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	إذا أُمر الدوّار بالدوران ولم يتغير الموضع طوال هذه المدة، يوقفه البرنامج وينبّه. 0 = الفحص مطفأ.
+Giro più lungo (secondi)	أطول دوران (ثوانٍ)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	بعد هذه المدة يتوقف الدوّار على أي حال. الدوّارات البطيئة تكمل دورة في 60–100 ثانية. 0 = الفحص مطفأ.
+Rotore {0}	الدوّار {0}
+Acceso	مفعّل
+Tipo	النوع
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT على هذا الحاسوب: يجب تفعيل الاستماع «PstRotator» في YA-ROT. خادم YA-ROT: المنفذ 4533 للدوّار الأول، 4534 للثاني… المحطة البعيدة: يمر عبر اتصال الجهاز نفسه (الخادم 0.6.5 أو أحدث).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	قصير، مثل «HF» أو «144». فارغ = اسم النوع؛ وللمحطة البعيدة الاسم المكتوب على الخادم.
+Colore	اللون
+Lancetta e lobo sulla mappa.	المؤشر والفص على الخريطة.
+Porta COM	منفذ COM
+Modello Hamlib	طراز Hamlib
+Indirizzo (host:porta)	العنوان (host:port)
+Vuoto = indirizzo di serie del tipo.	فارغ = العنوان الافتراضي للنوع.
+Rotore del server	دوّار الخادم
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«الكل» يحرّك دوّارات المحطة البعيدة معًا، بالإزاحات المضبوطة على الخادم.
+Scostamento con «Tutti» (gradi)	الإزاحة مع «الكل» (درجات)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	درجات تُضاف عند تدوير عدة دوّارات معًا: 180 لهوائي مركّب بالعكس. إذا أُمر الدوّار وحده يذهب إلى حيث تقول.
+Correzione della lettura (gradi)	تصحيح القراءة (درجات)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	السمت الحقيقي = المقروء + التصحيح، لدوّار مركّب بانحراف أو معاير خطأً.
+Inizio della corsa (gradi)	بداية مدى الدوران (درجات)
+Fine della corsa (gradi)	نهاية مدى الدوران (درجات)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = دوّار بلا تداخل (overlap). حتى 450 للدوّارات ذات التداخل (GS-232 وSPID وEasyComm وHamlib): يسلك البرنامج أقصر طريق. مدى الدوران وحد التوقف يسريان على الدوّارات التي يتحكم بها البرنامج مباشرةً؛ أما YA-ROT وPstRotator والخادم البعيد فتدير المدى بنفسها.
+Fine corsa	حد التوقف
+a Sud (il rotore attraversa il nord)	في الجنوب (الدوّار يعبر الشمال)
+Settori vietati	القطاعات المحظورة
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	من-إلى باتجاه عقارب الساعة، مفصولة بـ «;»: لا يذهب الدوّار إليها، وإذا كان التحكم به مباشرًا لا يعبرها (أبراج، أشجار، كابلات). مع YA-ROT وPstRotator وN1MM والخادم البعيد تُفحص الوجهة فقط.
+Larghezza del lobo (gradi)	عرض الفص (درجات)
+Solo per il disegno sulla mappa.	للرسم على الخريطة فقط.
+bidirezionale (dipolo rotativo): basta mezzo giro	ثنائي الاتجاه (ثنائي قطب دوّار): تكفي نصف دورة
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L يحرّك فقط دوّارات الحزمة المستخدمة. بلا أي علامة = كل الحزم.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	الدوّار {0}: تُكتب القطاعات المحظورة هكذا: 300-20; 90-110
+Rotore {0}: scegli la porta COM	الدوّار {0}: اختر منفذ COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	الدوّار {0}: يجب أن تكون نهاية مدى الدوران بعد بدايته
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	صليب التوليف: mark أفقيًا وspace عموديًا. قطعان ناقصان مستقيمان ومتقاطعان = توليف صحيح؛ مائلان = حرّك الجهاز (أو انقر على الشلال في منتصف المسافة بين الأثرين)
 Invia di nuovo anche i QSO già inviati	إعادة إرسال اتصالات QSO المرسَلة أيضًا
 Invia	إرسال
@@ -1744,6 +1814,29 @@ blu notte	أزرق ليلي
 Scambio	التبادل
 Mio call	ندائي
 Suo call	نداؤه
+Sblocca ROS	تحرير حماية SWR
+gradi	درجات
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	عرض مرشح الجهاز البعيد: تُقرأ القيمة الفعلية في الجهاز، انقر لتغييرها
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	أوقف الخادم الإرسال بسبب SWR مرتفع. تحقق من الهوائي، ثم حرّر الحماية
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	الدوّار المتحكَّم به. «الكل» = دوّارات الحزمة المستخدمة، كل منها بإزاحته
+Gira verso la stazione nel campo nominativo (Alt+L)	التدوير نحو المحطة الموجودة في حقل النداء (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	المسار الطويل (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	إيقاف كل الدوّارات (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	اكتب الدرجات واضغط Enter
+Rotore: scrivi un numero da 0 a 360	الدوّار: اكتب رقمًا من 0 إلى 360
+Gira solo questo rotore verso la stazione nel campo nominativo	تدوير هذا الدوّار وحده نحو المحطة الموجودة في حقل النداء
+Ferma solo questo rotore	إيقاف هذا الدوّار وحده
+BLOCCATO	عالق
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	أُوقف: الموضع لم يكن يتغير
+Fermato: girava da troppo tempo	أُوقف: كان يدور منذ وقت طويل
+Alt+L muove questo rotore	Alt+L يحرّك هذا الدوّار
+Non serve la banda in uso: Alt+L non lo muove	لا يخدم الحزمة المستخدمة: Alt+L لا يحرّكه
+Radio remota	الجهاز البعيد
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	الموالف: الجهاز لا يعلن عنه، أو أن الخادم أقدم من 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	موالف الهوائي مفعّل: انقر لاستبعاده
+Accordatore d'antenna escluso: clic per inserirlo	موالف الهوائي مستبعد: انقر لتفعيله
 Il contest è iniziato	بدأت المسابقة
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	في السجل {0} قبل البداية ({1} UTC).\n\nعند أرشفتها تخرج من السجل ويبدأ الرقم التسلسلي من 001 من جديد. تبقى نسخة كاملة من السجل على القرص بجوار الأصل. اتصالات QSO بعد البداية تبقى في السجل بالرقم الذي أُرسل فعلًا.
 c'è 1 QSO fatto	يوجد QSO واحد أُجري
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	خادم IP-TRX-CTRL غير متصل
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: استماع فقط (يرسل {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: الإرسال غير مسموح به{0}
 CW attraverso IP-TRX-CTRL{0}	CW عبر IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	الخادم ليس لديه هذا الدوّار (يلزم IP-TRX-CTRL 0.6.5 أو أحدث، مع ضبط الدوّارات)
+sei in solo ascolto: i rotori remoti si possono solo fermare	أنت في وضع الاستماع فقط: الدوّارات البعيدة يمكن إيقافها فقط
 Risposta di sessione non valida	رد الجلسة غير صالح
 Il server non conosce la chiave di abbinamento	الخادم لا يعرف مفتاح الإقران
 Risposta di abbinamento non valida	رد الإقران غير صالح

@@ -395,13 +395,13 @@ public class RadioTests
             while (r.AzimuthDeg != 275 && sw.ElapsedMilliseconds < 3000) Thread.Sleep(20);
             Assert.Equal(275.0, r.AzimuthDeg);
 
-            var mgr = new RotatorManager();
+            using var set = new RotorSet();
             var udp = new UdpRotator(RotatorUdpFormat.PstRotator, "127.0.0.1", 1, "x") { FeedbackPort = 0 };
-            mgr.Add(udp, new[] { "40", "80" }, 0, "dipolo");
-            mgr.Add(r, null, 1, "yagi");
-            Assert.Equal("yagi", mgr.For("20", 1)[0].Label);
-            Assert.Equal("dipolo", mgr.For("40", 1)[0].Label);
-            Assert.Empty(mgr.For("20", 2));
+            set.Add(new RotorConfig { Name = "dipolo", Type = "pstrotator", Bands = { "40", "80" } }, udp);
+            set.Add(new RotorConfig { Name = "yagi", Type = "gs232", Bands = { "20" } }, r);
+            Assert.Equal("yagi", set.For("20")[0].Name);
+            Assert.Equal("dipolo", set.For("40")[0].Name);
+            Assert.Equal(2, set.For("10").Count);   // banda senza rotore suo: tutti
         }
         finally { stop = true; sim.Join(1000); p.Release(); }
     }
@@ -494,6 +494,9 @@ public class RadioTests
         Assert.True(h.GetSplit());
         Assert.Equal(14030000, h.GetSplitFreqHz());
         h.SetSplit(false);
+        // velocità del keyer: il valore passato alla libreria torna uguale
+        if (h.SetLevelInt(HamlibNative.RIG_LEVEL_KEYSPD, 31)) Assert.Equal(31, h.GetLevelInt(HamlibNative.RIG_LEVEL_KEYSPD));
+        else _out.WriteLine("KEYSPD non accettato dal Dummy");
         h.SetRitHz(-120); Assert.Equal(-120, h.GetRitHz());
         h.SetVfo(HamlibNative.RIG_VFO_A);
         _out.WriteLine($"rig_get_vfo dopo VFOA: 0x{h.GetVfo():X}");
@@ -594,17 +597,24 @@ public class RadioTests
         protected override void DoSetRit(int hz) { }
     }
 
+    /// <summary>Aspetta che la radio finta non riceva più richieste di filtro da un secondo (senza contare sulla velocità del PC).</summary>
+    static async Task Fermo(NarrowRig r)
+    {
+        await Task.Delay(800);
+        for (int n = -1, giri = 0; giri < 15 && n != r.Asked.Count; giri++) { n = r.Asked.Count; await Task.Delay(1000); }
+    }
+
     [Fact]
     public async Task Filtro_almeno_largo_quanto_chiesto()
     {
         using (var r = new NarrowRig(250, 500, 800, 2400) { PollIntervalMs = 20, FilterCheckMs = 30 })
         {
-            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Task.Delay(800);
+            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Fermo(r);
             Assert.Equal(800, r.FilterHz);
         }
         using (var r = new NarrowRig(250, 500) { PollIntervalMs = 20, FilterCheckMs = 30 })
         {   // non ce n'è una più larga: resta la più vicina, senza insistere
-            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Task.Delay(1200);
+            await r.ConnectAsync(); await r.SetFilterAsync("CW", 600); await Fermo(r);
             int n = r.Asked.Count;
             Assert.Equal(500, r.FilterHz); Assert.Equal(600, r.Asked[^1]);
             await Task.Delay(300); Assert.Equal(n, r.Asked.Count);

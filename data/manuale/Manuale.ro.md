@@ -145,6 +145,8 @@ De sus în jos:
 - **Butonul modului**. Clic: modul următor dintre cele ale concursului; în HF se trece și prin RTTY când concursul nu îl prevede (un avertisment amintește că QSO-urile valorează 0 puncte). Clic dreapta: toate modurile (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un mod pe care regulamentul nu îl prevede este marcat «non previsto dal regolamento: QSO a 0 punti» (neprevăzut în regulament: QSO cu 0 puncte).
 - **RUN / S&P**. Clic: trece de la unul la celălalt (și Alt+U). În RUN butonul este galben.
 - **TUNE**: purtătoare pentru acord (capitolul 10). În timpul acordului butonul își schimbă culoarea și numără secundele.
+- **− 28 WPM +** (doar în CW, lângă TUNE): viteza CW cu mouse-ul, 1 WPM pe clic sau cu rotița; PgUp / PgDn cu 2.
+- **Panoul stației** (opțional): un rând sub bandă, doar dacă există un rotor (capitolul 10, «Rotoare») sau o stație la distanță cu IP-TRX-CTRL.
 - **Starea stației**: numele stației și starea conexiunii, split, RIT, keyerul și viteza CW, azimutul rotorului, eventualele erori RTTY.
 - **Benzile concursului** (în dreapta, cel mult 10). Banda folosită este evidențiată; pentru indicativul pe care îl scrii celelalte benzi sunt colorate: multiplicator, nou, dublură (tăiat). Clic pe o bandă: QSY pe ultima frecvență folosită pe acea bandă în modul curent, altfel pe o frecvență tipică.
 
@@ -513,6 +515,8 @@ Cu DTR/RTS, dacă PTT-ul folosește aceeași linie ca keyerul, nu se folosește 
 
 **Viteza.** PgUp / PgDn: ±2 WPM, imediat și pe keyer (de la 10 la 60 WPM). Viteza rămâne salvată. În macro-uri `<` și `>` o schimbă pe o porțiune.
 
+**CW prin CAT.** Viteza din YA-CONTEST ajunge și la keyerul stației, dacă acceptă comanda; altfel rămâne cea setată pe stație. Stațiile **Yaesu** (ex. FTDX10, FT-891) transmit doar cuvinte întregi: ce scrii pe tastatura CW pleacă la spațiu sau după o scurtă pauză, iar fiecare cuvânt așteaptă sfârșitul celui dinainte. Icom, Kenwood și Elecraft acceptă și câte o literă. **Tastatură CW prin CAT** (Setări › Stație, keyer și audio) alege: automat, literă cu literă, pe cuvinte întregi. Dacă ceva nu merge, pornește **Jurnal detaliat**: fișierul `dettaglio.log` din dosarul de diagnostic spune ce a plecat, când și cu ce eroare.
+
 **Ponderea.** **Peso del CW** (Ponderea CW): 50 = normal (linia = 3 puncte), mai mare = semne mai grele, de la 25 la 75. Este valabilă pentru DTR/RTS, WinKeyer și audio.
 
 **Esc** oprește imediat emisia, oriunde ar fi focusul.
@@ -524,9 +528,9 @@ Textul emis apare cu roșu în panoul **Testo ricevuto** (Text recepționat), pe
 Doar în CW. **Ctrl+K** sau **Alt+K** deschide fereastra mică **Tastiera CW** (Tastatură CW):
 
 - la deschidere se închide PTT-ul (după verificarea multi-operator și a amplificatorului);
-- fiecare caracter pe care îl scrii pleacă imediat; ștergerea nu retrage ce a fost deja emis;
+- fiecare caracter pe care îl scrii pleacă imediat (la CW prin CAT cu Yaesu, fiecare cuvânt); ștergerea nu retrage ce a fost deja emis;
 - **Enter**, sau din nou **Ctrl+K** / **Alt+K**, închide fereastra după ultimul caracter din coadă și deschide PTT-ul;
-- **Esc** oprește imediat emisia și închide;
+- **Esc** oprește imediat emisia și închide, chiar și în timp ce se așteaptă ultimul cuvânt;
 - textul trimis apare cu roșu în Testo ricevuto, pe măsură ce iese.
 
 În RTTY **Ctrl+K** / **Alt+K** duce în schimb cursorul în panoul de text liber (vezi capitolul RTTY).
@@ -592,6 +596,8 @@ Sub textul recepționat, doar în RTTY, există un panou de 2–3 rânduri pentr
 | Shift+Enter | trece pe rând nou în panou, fără a emite |
 | Esc | golește panoul |
 | Ctrl+K, Alt+K | în RTTY duc cursorul în panou |
+
+**Transmite în timp ce scriu** (opțional, fereastra macro-urilor, secțiunea RTTY): PTT-ul se închide la primul caracter și literele pleacă imediat, fără să aștepte Enter. **Enter** (sau **TX**) încheie după ultima, **Esc** oprește tot; după 20 de secunde fără tastare emisia se încheie singură. Ștergerea nu retrage ce a fost deja emis. În FSK, când nu scrii, pleacă caracterele de repaus care îl țin sincronizat pe cel care recepționează; în AFSK textul pleacă în grupuri, iar în pauze nu există ton.
 
 ### Recepție
 
@@ -660,6 +666,8 @@ Idee din 2Tone (G3YYD). Într-un concurs indicativele și schimburile se repetă
 | clic dreapta pe un cuvânt | litere ↔ cifre (ex. «TOO» → «599», «QPQ» → «101»); din nou, revine cum a fost recepționat |
 
 Cuvintele convertite cu clic dreapta apar în portocaliu.
+
+**Ștergerea textului.** În CW **clic dreapta** pe Text recepționat, iar în RTTY clic dreapta departe de cuvinte, deschide meniul **Șterge textul**.
 
 **Indicative în așteptare.** Cât lucrezi o stație, **Ctrl + clic** pe alt indicativ îl pune în așteptare, pe un rând deasupra textului liber, cu culorile din band map. În RUN, după înregistrarea QSO-ului, următorul trece singur în câmp; cu Enter (ESM) pleacă un singur mesaj în locul lui F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Clic pe un indicativ în așteptare: în câmp acum; clic dreapta: se scoate. Stațiile deja lucrate nu intră; la schimbarea modului sau a frecvenței cu peste 1 kHz rândul se golește.
 
@@ -858,6 +866,13 @@ Cu **IP-TRX-CTRL** (program de la IC8TEM) un PC aflat lângă stație face pe **
 
 > ⚠ Important: Audio stației la distanță se aude doar în căștile sau difuzoarele **conectate la PC**. Stația e departe: mufa ei de căști și difuzorul ei sunt la stație.
 
+**Comenzile stației la distanță.** În panoul de sub banda stației, cât timp serverul este conectat, se află:
+- **ATU**: acordorul de antenă al stației, activat sau dezactivat (server 0.6.3 sau mai nou; inactiv dacă stația nu îl declară);
+- **FIL**: lățimea filtrului pe care stația o are de fapt; clic pentru a o schimba;
+- **Deblochează SWR**: apare când serverul a oprit emisia din cauza SWR-ului mare. Verifică antena, apoi deblochează.
+
+Dacă acordorul de antenă este disponibil, butonul **TUNE** pornește acordul stației la distanță. Cu serverul **0.6.3** acordul poate bloca emisia câteva minute: actualizează serverul la 0.6.4. Rotoarele stației la distanță sunt în secțiunea «Rotoare» (server 0.6.5 sau mai nou).
+
 **Fără QSY în emisie.** Cât timp se emite (PTT-ul programului sau stația în emisie după server) frecvența, modul și split-ul nu se schimbă: programul o spune printr-un avertisment. Și serverul refuză (opțiunea «fără schimbări de frecvență în emisie» din IP-TRX-CTRL).
 
 **Pregătirea serverului (o dată).**
@@ -1049,7 +1064,7 @@ Secțiunea **Amplificatore** (Amplificator) din fereastra stației:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM seria S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, sau rețea |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, sau rețea |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, sau rețea |
 | FlexRadio PowerGenius XL | rețea |
@@ -1138,19 +1153,36 @@ Abrevieri: **SP5** = oprește amplificatorul 5 minute și reîncearcă; **RPA** 
 
 ### Rotoare
 
+De la unu la patru rotoare, în **Setări › Rotoare de antenă…**. Rotorul configurat în versiunile anterioare devine singur rotorul 1. Fără rotoare, fereastra principală rămâne cum era.
+
 | Tip | Conexiune |
 |---|---|
-| hamlib | modelul Hamlib al rotorului, portul |
-| gs232, spid, easycomm, prosistel, dcu1 | port serial |
-| ya-rot | YA-ROT pe același PC: comenzi UDP pe portul 12000 și poziția de retur pe 12001 (în YA-ROT trebuie să fie activă ascultarea «PstRotator»); în spatele YA-ROT poate fi orice rotor |
-| pstrotator | comenzi UDP către PstRotator (implicit 127.0.0.1:12000) |
-| n1mm | format UDP N1MM (port 12040) |
+| YA-ROT pe acest PC | comenzi UDP pe portul 12000 și poziția de retur pe 12001 (în YA-ROT trebuie să fie activă ascultarea «PstRotator») |
+| YA-ROT server în rețea | protocol rotctld: portul 4533 pentru primul rotor, 4534 pentru al doilea… |
+| Stație la distanță (IP-TRX-CTRL) | rotorul 1–4 al serverului sau toate împreună, pe aceeași conexiune ca stația (server 0.6.5 sau mai nou) |
+| Hamlib | modelul Hamlib al rotorului și portul |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | port serial |
+| PstRotator | comenzi UDP (implicit 127.0.0.1:12000) |
+| Format N1MM | UDP, port 12040 |
 
-**Rotire automată** (opțională, casetă în Impostazioni › Radio (Setări › Stație), fila Rotore (Rotor)): când locatorul stației din câmpul indicativului este cunoscut (scris, din call history sau din chatul KST), după 1,2 secunde fără tastare rotorul se întoarce singur spre ea; nu se mișcă pentru diferențe sub 3°.
+**Pentru fiecare rotor**: nume, culoare (acul și lobul pe hartă), **benzi deservite** (nimic bifat = toate), lățimea lobului, antenă bidirecțională, corecția citirii, **decalaj** pentru rotirea împreună (180 = antenă montată invers).
 
-**Alt+L** rotește rotorul spre stația din câmpul indicativului (după azimutul țării sau după locator); **Alt+Shift+L** pe drumul lung. Azimutul apare în starea stației și pe harta locatoarelor.
+**Panou.** Un rând sub banda stației: în stânga rotorul comandat (**Toate** = cele ale benzii folosite), gradele de scris manual, **→ DX**, **LP** (cale lungă) și **STOP**; apoi o casetă pentru fiecare rotor, cu roza vânturilor, poziția, destinația și, dacă sunt mai multe, propriile **→ DX** și **STOP**. Se oprește din fila **Opțiuni**.
 
-**Rotoare cu overlap.** Unele rotoare se rotesc peste o tură completă, până la 450° (ex. Yaesu G-450/G-800/G-1000 cu GS-232, multe SPID). În **Impostazioni › Radio, linguetta Rotore** (Setări › Stație, fila Rotor), **Corsa massima (gradi)** (Cursa maximă, grade) merge de la 360 (implicit: fără overlap) la 450. Peste 360 programul ia **drumul cel mai scurt** de la poziția actuală: dacă antena e la 400° (adică 40° în overlap) și ceri 30°, rotorul merge la 390° în loc să se întoarcă 370°; de la 350° spre 10° trece prin nord și se oprește la 370°. O destinație care cu +360° ar depăși cursa rămâne cea normală. Dacă rotorul nu-și spune poziția, contează ultima comandată. Valabil pentru gs232, spid, easycomm și hamlib (pentru Hamlib verifică dacă modelul acceptă mai mult de 359°); PstRotator și YA-ROT gestionează singure overlap-ul, prosistel și dcu1 rămân între 0 și 360°.
+| Tastă | Ce face |
+|---|---|
+| Alt+L / Alt+Shift+L | rotește rotoarele benzii spre stația din câmpul indicativului / cale lungă |
+| Ctrl+Shift+B | **oprește toate rotoarele** |
+
+**Sectoare interzise.** Se scriu în grade, în sensul acelor de ceasornic și separate prin «;»: `300-20; 90-110`. Rotorul nu merge acolo și, dacă este comandat direct, alege un drum care nu le traversează; dacă nu există, nu se mișcă și programul o spune. Cu YA-ROT, PstRotator, formatul N1MM și serverul la distanță se verifică doar destinația, pentru că drumul îl hotărăsc ele.
+
+**Siguranță.** Dacă rotorul este comandat, dar poziția nu se schimbă timp de 10 secunde, sau se rotește de peste 120 de secunde, programul îl oprește și avertizează (**Rotor blocat** și **Rotirea cea mai lungă**, 0 = control oprit). E nevoie de un rotor care își spune poziția.
+
+> ⚠ Important: STOP-ul și controalele programului nu înlocuiesc limitatoarele de cursă ale rotorului.
+
+**Rotire automată** (opțională, fila **Opțiuni**): când locatorul stației din câmpul indicativului este cunoscut (scris, din call history sau din chatul KST), după 1,2 secunde fără tastare rotorul se întoarce singur spre ea; nu se mișcă pentru diferențe sub 3°.
+
+**Cursă și overlap.** Începutul și sfârșitul cursei sunt implicit 0 și 360°. Unele rotoare se rotesc peste o tură completă, până la 450° (ex. Yaesu G-450/G-800/G-1000 cu GS-232, multe SPID): cu **Sfârșitul cursei** peste 360 programul ia **drumul cel mai scurt** de la poziția actuală. Dacă antena e la 400° (adică 40° în overlap) și ceri 30°, rotorul merge la 390° în loc să se întoarcă 370°; de la 350° spre 10° trece prin nord și se oprește la 370°. Valabil pentru GS-232, SPID, EasyComm și Hamlib (verifică dacă modelul acceptă mai mult de 359°). **Limita cursei la sud** este pentru rotoarele care traversează nordul. YA-ROT, PstRotator și serverul la distanță gestionează singure cursa.
 
 ### SO2R: dispozitiv OTRSP
 
@@ -1476,7 +1508,7 @@ Cu OK concursul se redeschide și punctele se recalculează.
 
 **SO2R (dispositivo OTRSP)** (SO2R, dispozitiv OTRSP): Dispositivo (Dispozitiv; implicit niciunul), Porta COM del dispositivo (Portul COM al dispozitivului), Velocità (Viteză; 9600), Cuffie (Căști; implicit doar stația cu focus), Banda al dispositivo (Banda la dispozitiv; oprit) și butonul **Prova manuale…** (Test manual…). Detalii în capitolul 10, «SO2R: dispozitiv OTRSP».
 
-**Rotore** (Rotor): Tipo (Tip), Modello Hamlib rotore (Model Hamlib rotor), Porta rotore (Port rotor), Indirizzo UDP (Adresă UDP; implicit 127.0.0.1:12000), Corsa massima (Cursa maximă; grade, 360–450, implicit 360: peste 360 overlap, capitolul 10).
+**Rotoare de antenă**: fereastră separată (**Setări › Rotoare de antenă…**), cu fila Opțiuni și patru file Rotor (capitolul 10).
 
 ### Rete (Rețea)
 
@@ -1527,7 +1559,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Alt+E | închide programul |
 | Ctrl+A | afișează sau ascunde bandmap-ul / clusterul |
 | Ctrl+O | ore de activitate și pauze (capitolul 5) |
-| Ctrl+B / Ctrl+Shift+B | rotește rotorul spre stație / oprește rotorul |
+| Ctrl+B / Ctrl+Shift+B | rotește rotoarele benzii spre stație / oprește toate rotoarele |
 | Ctrl+Shift+F | filtrul stației îngust / larg în CW, RTTY și SSB (capitolul 10) |
 | Ctrl+Shift+N | reducerea zgomotului în SSB (RNNoise) pornită / oprită; se aude doar în căștile conectate la PC (capitolul 9) |
 | Alt+F3 | spot în cluster pentru indicativul din câmp (sau pentru ultimul QSO) |
@@ -1581,6 +1613,9 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | clic | indicativ în Check partial | în câmpul indicativului |
 | clic | spot | QSY, indicativ, S&P |
 | clic / Shift+clic / clic dreapta | Testo ricevuto (Text recepționat) | indicativ / schimb / litere ↔ cifre |
+| clic dreapta | Text recepționat în CW, sau departe de cuvinte în RTTY | meniul «Șterge textul» |
+| clic dreapta | band map | elimină spotul de sub mouse, pe cele ale benzii sau pe toate |
+| clic pe − și +, rotiță | viteza CW lângă TUNE | ±1 WPM |
 | clic, rotiță | cascade | capitolele 7 și 8 |
 
 ## 17. Regulamente: verificare lunară și concursuri incluse
@@ -1648,6 +1683,7 @@ YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară 
 | Stație la distanță IP-TRX-CTRL | protocol, criptare, asociere, codec și spectrul Icom preluate din IP-TRX-CTRL de la IC8TEM (AGPL-3.0, refolosit de autor în YA-CONTEST sub GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), din libopus de la Xiph.Org și alții |
 | Italab | din PC Controller 1K de IC8TEM |
+| Mulțumiri | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Reducerea zgomotului în SSB | RNNoise 0.1.1 de Jean-Marc Valin, Xiph.Org și Mozilla (BSD-3-Clause, fișierul `RNNOISE-BSD.txt`) |
 | Țări | cty.dat de AD1C (country-files.com) |

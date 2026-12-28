@@ -145,6 +145,8 @@ No augšas uz leju:
 - **Režīma poga**. Klikšķis: nākamais režīms no sacensību režīmiem; HF diapazonos tiek iekļauts arī RTTY, ja sacensības to neparedz (brīdinājums atgādina, ka par QSO ir 0 punktu). Labais klikšķis: visi režīmi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režīms, ko nolikums neparedz, tiek atzīmēts «non previsto dal regolamento: QSO a 0 punti» (nolikumā nav paredzēts: QSO par 0 punktiem).
 - **RUN / S&P**. Klikšķis: pārslēdz no viena uz otru (arī Alt+U). RUN režīmā poga ir dzeltena.
 - **TUNE**: nesējs skaņošanai (10. nodaļa). Skaņošanas laikā poga maina krāsu un skaita sekundes.
+- **− 28 WPM +** (tikai CW režīmā, blakus TUNE): CW ātrums ar peli, 1 WPM ar klikšķi vai ritenīti; PgUp / PgDn par 2.
+- **Stacijas panelis** (neobligāts): rinda zem joslas, tikai ja ir rotators (10. nodaļa, «Rotatori») vai attālais raiduztvērējs ar IP-TRX-CTRL.
 - **Raiduztvērēja statuss**: raiduztvērēja nosaukums un savienojuma statuss, split, RIT, manipulators un CW ātrums, rotatora azimuts, iespējamās RTTY kļūdas.
 - **Sacensību diapazoni** (labajā pusē, ne vairāk kā 10). Izmantotais diapazons ir izcelts; rakstāmajam izsaukuma signālam pārējie diapazoni ir iekrāsoti: reizinātājs, jauns, atkārtots (pārsvītrots). Klikšķis uz diapazona: QSY uz pēdējo šajā diapazonā pašreizējā režīmā izmantoto frekvenci, citādi uz tipisku frekvenci.
 
@@ -513,6 +515,8 @@ Ar DTR/RTS, ja PTT izmanto to pašu līniju, ko manipulators, atsevišķs PTT ne
 
 **Ātrums.** PgUp / PgDn: ±2 WPM, uzreiz arī manipulatorā (no 10 līdz 60 WPM). Ātrums tiek saglabāts. Makro `<` un `>` to maina teksta daļai.
 
+**CW caur CAT.** YA-CONTEST ātrums tiek nodots arī raiduztvērēja manipulatoram, ja tas pieņem komandu; citādi paliek raiduztvērējā iestatītais. **Yaesu** (piem., FTDX10, FT-891) raida tikai veselus vārdus: CW tastatūrā rakstītais iziet pēc atstarpes vai īsas pauzes, un katrs vārds gaida iepriekšējā beigas. Icom, Kenwood un Elecraft pieņem arī pa vienam burtam. **CW tastatūra caur CAT** (Iestatījumi › Raiduztvērējs, manipulators un audio) nosaka: automātiski, pa vienam burtam, veseliem vārdiem. Ja kaut kas nedarbojas, ieslēdziet **Detalizēts žurnāls**: fails `dettaglio.log` diagnostikas mapē parāda, kas nosūtīts, kad un ar kādu kļūdu.
+
 **Svars.** **Peso del CW** (CW svars): 50 = normāls (svītra = 3 punkti), lielāks = smagākas zīmes, no 25 līdz 75. Attiecas uz DTR/RTS, WinKeyer un audio.
 
 **Esc** uzreiz aptur raidīšanu neatkarīgi no tā, kur atrodas fokuss.
@@ -524,9 +528,9 @@ Raidītais teksts sarkanā krāsā parādās panelī **Testo ricevuto** (Uztvert
 Tikai CW režīmā. **Ctrl+K** vai **Alt+K** atver mazo logu **Tastiera CW** (CW tastatūra):
 
 - atverot tiek ieslēgts PTT (pēc vairāku operatoru un pastiprinātāja pārbaudes);
-- katra ierakstītā rakstzīme tiek nosūtīta uzreiz; dzēšana neatsauc jau nosūtīto;
+- katra ierakstītā rakstzīme tiek nosūtīta uzreiz (Yaesu ar CW caur CAT – katrs vārds); dzēšana neatsauc jau nosūtīto;
 - **Enter** vai atkārtoti **Ctrl+K** / **Alt+K** aizver logu pēc pēdējās rindā esošās rakstzīmes un izslēdz PTT;
-- **Esc** uzreiz aptur raidīšanu un aizver;
+- **Esc** uzreiz aptur raidīšanu un aizver, arī kamēr tiek gaidīts pēdējais vārds;
 - nosūtītais teksts sarkanā krāsā parādās Testo ricevuto, kā tas iziet.
 
 RTTY režīmā **Ctrl+K** / **Alt+K** turpretim pārvieto kursoru uz brīvā teksta paneli (sk. RTTY nodaļu).
@@ -592,6 +596,8 @@ Zem uztvertā teksta, tikai RTTY režīmā, ir 2–3 rindu panelis brīva teksta
 | Shift+Enter | jauna rinda panelī, neraidot |
 | Esc | iztukšo paneli |
 | Ctrl+K, Alt+K | RTTY režīmā pārvieto kursoru uz paneli |
+
+**Raidīt rakstīšanas laikā** (neobligāti, makro logs, RTTY sadaļa): PTT ieslēdzas ar pirmo rakstzīmi, un burti iziet uzreiz, negaidot Enter. **Enter** (vai **TX**) beidz pēc pēdējā burta, **Esc** aptur visu; pēc 20 sekundēm bez rakstīšanas raidīšana beidzas pati. Dzēšana neatsauc jau nosūtīto. FSK režīmā, kad nerakstāt, tiek raidītas tukšgaitas rakstzīmes, kas uztur uztvērēja sinhronizāciju; AFSK režīmā teksts iziet grupās, un pauzēs toņa nav.
 
 ### Uztveršana
 
@@ -660,6 +666,8 @@ Platums, spilgtums un kontrasts tiek saglabāti. Izslēgtais tonis ir pārklāts
 | labais klikšķis uz vārda | burti ↔ cipari (piem., «TOO» → «599», «QPQ» → «101»); vēlreiz – atgriežas saņemtajā veidā |
 
 Ar labo klikšķi konvertētie vārdi ir oranžā krāsā.
+
+**Teksta notīrīšana.** CW režīmā **labais klikšķis** uz uztvertā teksta, bet RTTY režīmā labais klikšķis nost no vārdiem atver izvēlni **Notīrīt tekstu**.
 
 **Gaidošie izsaukuma signāli.** Kamēr strādājat ar vienu staciju, **Ctrl + klikšķis** uz cita izsaukuma signāla ieliek to gaidīšanā, rindā virs brīvā teksta, joslas kartes krāsās. RUN režīmā pēc QSO ierakstīšanas nākamais pats nonāk laukā; ar Enter (ESM) F3 vietā tiek raidīts viens ziņojums: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klikšķis uz gaidoša signāla: uzreiz laukā; labais klikšķis: noņemt. Jau nostrādātās stacijas netiek pievienotas; mainot modulāciju vai frekvenci par vairāk nekā 1 kHz, rinda iztukšojas.
 
@@ -858,6 +866,13 @@ Ar **IP-TRX-CTRL** (IC8TEM programma) dators blakus raiduztvērējam darbojas k�
 
 > ℹ Svarīgi: Attālā raiduztvērēja audio dzirdams tikai austiņās vai skaļruņos, **kas pieslēgti datoram**. Raiduztvērējs ir tālu: tā austiņu ligzda un skaļrunis ir stacijā.
 
+**Attālā raiduztvērēja vadība.** Panelī zem raiduztvērēja joslas, kamēr serveris ir pieslēgts, ir:
+- **ATU**: raiduztvērēja antenas skaņotājs, ieslēgts vai atslēgts (serveris 0.6.3 vai jaunāks; neaktīvs, ja raiduztvērējs par to neziņo);
+- **FIL**: raiduztvērējā tiešām iestatītais filtra platums; klikšķiniet, lai mainītu;
+- **Atbloķēt SWR**: parādās, kad serveris apturējis raidīšanu augsta SWR dēļ. Pārbaudiet antenu, tad atbloķējiet.
+
+Ja skaņotājs ir pieejams, poga **TUNE** sāk attālā raiduztvērēja skaņošanu. Ar serveri **0.6.3** skaņošana var uz dažām minūtēm bloķēt raidīšanu: atjauniniet serveri uz 0.6.4. Attālās stacijas rotatori aprakstīti sadaļā «Rotatori» (serveris 0.6.5 vai jaunāks).
+
 **Nekāda QSY raidīšanas laikā.** Raidīšanas laikā (programmas PTT vai raiduztvērējs raida pēc servera ziņām) frekvence, režīms un split nemainās: programma par to brīdina. Arī serveris to atsaka (IP-TRX-CTRL opcija «nekādas frekvences maiņas raidīšanas laikā»).
 
 **Servera sagatavošana (vienreiz).**
@@ -1049,7 +1064,7 @@ Raiduztvērēja loga sadaļa **Amplificatore** (Pastiprinātājs):
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM S sērija (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 vai tīkls |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 vai tīkls |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 vai tīkls |
 | FlexRadio PowerGenius XL | tīkls |
@@ -1138,19 +1153,36 @@ Saīsinājumi: **SP5** = izslēdziet pastiprinātāju uz 5 minūtēm un mēģini
 
 ### Rotatori
 
+No viena līdz četriem rotatoriem, **Iestatījumi › Antenu rotatori…**. Iepriekšējās versijās konfigurētais rotators pats kļūst par rotatoru 1. Bez rotatoriem galvenais logs paliek, kāds bija.
+
 | Tips | Savienojums |
 |---|---|
-| hamlib | rotatora Hamlib modelis, ports |
-| gs232, spid, easycomm, prosistel, dcu1 | seriālais ports |
-| ya-rot | YA-ROT tajā pašā datorā: UDP komandas portā 12000 un atgrieztā pozīcija portā 12001 (YA-ROT jābūt ieslēgtai «PstRotator» klausīšanai); aiz YA-ROT var būt jebkurš grozītājs |
-| pstrotator | UDP komandas PstRotator (noklusējums 127.0.0.1:12000) |
-| n1mm | N1MM UDP formāts (ports 12040) |
+| YA-ROT šajā datorā | UDP komandas portā 12000 un atgrieztā pozīcija portā 12001 (YA-ROT jābūt ieslēgtai «PstRotator» klausīšanai) |
+| YA-ROT serveris tīklā | rotctld protokols: ports 4533 pirmajam rotatoram, 4534 otrajam… |
+| Attālā stacija (IP-TRX-CTRL) | servera rotators 1–4 vai visi kopā, tajā pašā savienojumā, ko raiduztvērējs (serveris 0.6.5 vai jaunāks) |
+| Hamlib | rotatora Hamlib modelis un ports |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | seriālais ports |
+| PstRotator | UDP komandas (noklusējums 127.0.0.1:12000) |
+| N1MM formāts | UDP, ports 12040 |
 
-**Automātiska griešana** (pēc izvēles, lauks Impostazioni › Radio (Iestatījumi › Raiduztvērējs) cilnē Rotore (Grozītājs)): kad izsaukuma signāla laukā esošās stacijas lokators ir zināms (ierakstīts, no call history vai no KST tērzētavas), pēc 1,2 sekundēm bez rakstīšanas grozītājs pats pagriežas uz to; pie atšķirības zem 3° tas nekustas.
+**Katram rotatoram**: nosaukums, krāsa (rādītājs un daiva kartē), **apkalpotie diapazoni** (nekas nav atzīmēts = visi), daivas platums, divvirzienu antena, rādījuma korekcija, **nobīde**, kad tos griež kopā (180 = antena uzstādīta otrādi).
 
-**Alt+L** pagriež rotatoru uz staciju, kas ir izsaukuma signāla laukā (pēc valsts azimuta vai lokatora); **Alt+Shift+L** – pa garo ceļu. Azimuts redzams raiduztvērēja statusā un lokatoru kartē.
+**Panelis.** Rinda zem raiduztvērēja joslas: pa kreisi vadītais rotators (**Visas** = izmantotā diapazona rotatori), ar roku ierakstāmie grādi, **→ DX**, **LP** (garais ceļš) un **STOP**; tālāk katram rotatoram savs lodziņš ar vēja rozi, pozīciju, mērķi un, ja to ir vairāki, saviem **→ DX** un **STOP**. Izslēdzams cilnē **Opcijas**.
 
-**Rotatori ar pārklāšanos (overlap).** Daži rotatori griežas tālāk par pilnu apgriezienu, līdz 450° (piem., Yaesu G-450/G-800/G-1000 ar GS-232, daudzi SPID). **Impostazioni › Radio, linguetta Rotore** (Iestatījumi › Raiduztvērējs, cilne Rotators) **Corsa massima (gradi)** (Maksimālais gājiens (grādi)) ir no 360 (noklusējums: bez pārklāšanās) līdz 450. Virs 360 programma izvēlas **īsāko ceļu** no pašreizējās pozīcijas: ja antena ir 400° (t. i., 40° pārklāšanās zonā) un jūs prasāt 30°, rotators iet uz 390°, nevis griežas atpakaļ 370°; no 350° uz 10° tas iet caur ziemeļiem un apstājas pie 370°. Mērķis, kas ar +360° pārsniegtu gājienu, paliek parastais. Ja rotators neziņo savu pozīciju, derīga pēdējā komandētā. Attiecas uz gs232, spid, easycomm un hamlib (Hamlib gadījumā pārbaudiet, vai modelis pieņem vairāk nekā 359°); PstRotator un YA-ROT pārklāšanos apstrādā paši, prosistel un dcu1 paliek starp 0 un 360°.
+| Taustiņš | Ko dara |
+|---|---|
+| Alt+L / Alt+Shift+L | pagriež diapazona rotatorus uz staciju izsaukuma signāla laukā / pa garo ceļu |
+| Ctrl+Shift+B | **aptur visus rotatorus** |
+
+**Aizliegtie sektori.** Tos raksta grādos, pulksteņrādītāja virzienā, atdalītus ar «;»: `300-20; 90-110`. Rotators tur negriežas un, ja to vada tieši, izvēlas ceļu, kas tos nešķērso; ja tāda nav, tas nekustas, un programma par to paziņo. Ar YA-ROT, PstRotator, N1MM formātu un attālo serveri tiek pārbaudīts tikai mērķis, jo ceļu izvēlas tie paši.
+
+**Drošība.** Ja rotatoram dota komanda, bet pozīcija nemainās 10 sekundes, vai tas griežas ilgāk par 120 sekundēm, programma to aptur un brīdina (**Rotators iestrēdzis** un **Ilgākā griešanās**, 0 = kontrole izslēgta). Vajadzīgs rotators, kas ziņo savu pozīciju.
+
+> ℹ Svarīgi: STOP un programmas pārbaudes neaizstāj rotatora gala slēdžus.
+
+**Automātiska griešana** (pēc izvēles, cilne **Opcijas**): kad izsaukuma signāla laukā esošās stacijas lokators ir zināms (ierakstīts, no call history vai no KST tērzētavas), pēc 1,2 sekundēm bez rakstīšanas rotators pats pagriežas uz to; pie atšķirības zem 3° tas nekustas.
+
+**Gājiens un pārklāšanās (overlap).** Gājiena sākums un beigas pēc noklusējuma ir 0 un 360°. Daži rotatori griežas tālāk par pilnu apgriezienu, līdz 450° (piem., Yaesu G-450/G-800/G-1000 ar GS-232, daudzi SPID): ja **Gājiena beigas** pārsniedz 360, programma izvēlas **īsāko ceļu** no pašreizējās pozīcijas. Ja antena ir 400° (t. i., 40° pārklāšanās zonā) un jūs prasāt 30°, rotators iet uz 390°, nevis griežas atpakaļ 370°; no 350° uz 10° tas iet caur ziemeļiem un apstājas pie 370°. Attiecas uz GS-232, SPID, EasyComm un Hamlib (pārbaudiet, vai modelis pieņem vairāk nekā 359°). **Gala atdure dienvidos** ir rotatoriem, kas šķērso ziemeļus. YA-ROT, PstRotator un attālais serveris gājienu pārvalda paši.
 
 ### SO2R: OTRSP ierīce
 
@@ -1476,7 +1508,7 @@ Ar OK sacensības tiek atvērtas no jauna, un punkti tiek pārrēķināti.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP ierīce): Dispositivo (Ierīce; noklusējums nav), Porta COM del dispositivo (Ierīces COM ports), Velocità (Ātrums; 9600), Cuffie (Austiņas; noklusējums tikai raiduztvērējs ar fokusu), Banda al dispositivo (Diapazons ierīcei; izslēgts) un poga **Prova manuale…** (Manuāls tests…). Sīkāk 10. nodaļā, «SO2R: OTRSP ierīce».
 
-**Rotore** (Rotators): Tipo (Tips), Modello Hamlib rotore (Hamlib rotatora modelis), Porta rotore (Rotatora ports), Indirizzo UDP (UDP adrese; noklusējums 127.0.0.1:12000), Corsa massima (Maksimālais gājiens; grādi, 360–450, noklusējums 360: virs 360 pārklāšanās, 10. nodaļa).
+**Antenu rotatori**: atsevišķs logs (**Iestatījumi › Antenu rotatori…**) ar cilni «Opcijas» un četrām cilnēm «Rotators» (10. nodaļa).
 
 ### Rete (Tīkls)
 
@@ -1527,7 +1559,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Alt+E | iziet no programmas |
 | Ctrl+A | parāda vai paslēpj bandmap / klasteri |
 | Ctrl+O | darbības stundas un pārtraukumi (5. nodaļa) |
-| Ctrl+B / Ctrl+Shift+B | pagriež rotatoru pret staciju / aptur rotatoru |
+| Ctrl+B / Ctrl+Shift+B | pagriež diapazona rotatorus pret staciju / aptur visus rotatorus |
 | Ctrl+Shift+F | raiduztvērēja filtrs šaurs / plats CW, RTTY un SSB režīmā (10. nodaļa) |
 | Ctrl+Shift+N | trokšņu slāpēšana SSB (RNNoise) ieslēgta / izslēgta; dzirdama tikai datoram pievienotajās austiņās (9. nodaļa) |
 | Alt+F3 | spots klasterim par laukā esošo izsaukuma signālu (vai pēdējā QSO) |
@@ -1581,6 +1613,9 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | klikšķis | izsaukuma signāls Check partial | izsaukuma signāla laukā |
 | klikšķis | spots | QSY, izsaukuma signāls, S&P |
 | klikšķis / Shift+klikšķis / labais klikšķis | Testo ricevuto (Uztvertais teksts) | izsaukuma signāls / kontrolnumurs / burti ↔ cipari |
+| labais klikšķis | uztvertais teksts CW režīmā vai nost no vārdiem RTTY režīmā | izvēlne «Notīrīt tekstu» |
+| labais klikšķis | bandmap | noņem spotu zem peles, diapazona spotus vai visus |
+| klikšķis uz − un +, ritenītis | CW ātrums blakus TUNE | ±1 WPM |
 | klikšķis, ritenītis | ūdenskritumi | 7. un 8. nodaļa |
 
 ## 17. Nolikumi: ikmēneša pārbaude un iekļautās sacensības
@@ -1648,6 +1683,7 @@ YA-CONTEST ir brīva programmatūra: GNU General Public License v3.0 vai jaunāk
 | Attālā stacija IP-TRX-CTRL | protokols, šifrēšana, sapārošana, kodeks un Icom spektroskops pārņemti no IC8TEM IP-TRX-CTRL (AGPL-3.0, autors atkārtoti izmantojis YA-CONTEST saskaņā ar GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), balstīts uz Xiph.Org un citu libopus |
 | Italab | no IC8TEM PC Controller 1K |
+| Pateicības | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Trokšņu slāpēšana SSB | RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails `RNNOISE-BSD.txt`) |
 | Valstis | AD1C cty.dat (country-files.com) |

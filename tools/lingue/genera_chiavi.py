@@ -19,6 +19,7 @@ CODICE = re.compile(r"\\[bsdSwx]|\(\?|^SELECT |^</?\w|;$|\bavares:|^https?://\S+
 voci = collections.OrderedDict()
 for l in open(sys.argv[1], encoding='utf-8', newline='\n'):
     k, dove, ctx, esito = l.rstrip('\r\n').split('\t')
+    dove = dove.replace('\\', '/')   # su Windows Estrai scrive i percorsi con la barra rovescia
     if esito == 'ok' and not any(dove.startswith(f) for f in file_no): voci.setdefault(k, []).append((dove, ctx))
 
 lessico = collections.Counter()

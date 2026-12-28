@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Remote: wideband �
 {0}: in attesa delle righe…	{0}: naghihintay ng mga linya…
 Icom in rete: in attesa dello scopio…	Icom sa network: naghihintay ng scope…
 Nessuna radio con lo spettro	Walang radyong may spectrum
+Rotore {0}: {1}	Rotator {0}: {1}
+Rotore: {0}	Rotator: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator ng remote na istasyon: kailangan ang koneksyong «IP-TRX-CTRL (remote na server)» sa Mga setting › Radyo
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: pinahinto, {1} segundo nang hindi nagbabago ang posisyon. Suriin ang motor, preno at antenna
+Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: pinahinto, mahigit {1} segundo nang umiikot
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: nasa bawal na sektor ang {1}°, o dumaraan dito ang ruta
+Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: lampas sa saklaw ng ikot ang {1}°
+Nessun rotore configurato	Walang naka-configure na rotator
+Rotore → {0}°	Rotator → {0}°
+Rotore → {0}° (automatico)	Rotator → {0}° (awtomatiko)
+Direzione sconosciuta (serve il locatore)	Hindi alam ang direksyon (kailangan ang locator)
+Rotore fermo	Huminto ang rotator
+Rotori fermi	Huminto ang mga rotator
+In trasmissione: l'accordatore non si tocca	Nagpapadala: hindi magagalaw ang antenna tuner
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL server 0.6.3: maaaring harangin ng pag-tune ang pagpapadala nang ilang minuto (may prayoridad ang nasa harap ng radyo); i-update ang server sa 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	Hindi aktibo ang RTTY sa FSK (hindi available ang linya o port): suriin ang Mga setting › Radyo, o piliin ang AFSK
+Libreria RTTY (yartty) non trovata	Hindi nakita ang RTTY library (yartty)
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: ginagamit ng panadapter ng VHF module (isara roon para sa pagtanggap ng CW mula sa SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: gumagana ang diversity sa audio ng sound card, hindi sa radyong nasa network
 diversity con la radio	diversity kasama ang radyo
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom sa network: kulang ang IP address ng radyo (Mga setting › Radyo)
 Radio non collegata: {0} (ritento)	Hindi nakakonekta ang radyo: {0} (sinusubukan muli)
 WinKeyer pronto	Handa ang WinKeyer
+lettera per lettera	bawat titik
 Keyer CW: {0}	CW keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Hamlib ang nagbukas ng CAT port: para magamit ang DTR/RTS sa parehong port, i-on ang panloob na tulay.
-Rotore: {0}	Rotator: {0}
-Rotore → {0}° (automatico)	Rotator → {0}° (awtomatiko)
-Nessun rotore configurato	Walang naka-configure na rotator
-Direzione sconosciuta (serve il locatore)	Hindi alam ang direksyon (kailangan ang locator)
-Rotore → {0}°	Rotator → {0}°
 Nessuna radio (Impostazioni › Radio)	Walang radyo (Mga setting › Radyo)
 {0} · collegamento…	{0} · kumokonekta…
 {0} · errore: {1}	{0} · error: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Nasa gitna na ang signal
 Segnale centrato: era a {0} Hz dai toni	Naigitna ang signal: {0} Hz ang layo nito sa mga tono
 Keyer CW non configurato (Impostazioni › Radio): {0}	Hindi naka-configure ang CW keyer (Mga setting › Radyo): {0}
 In fonia i tasti F suonano i messaggi registrati	Sa phone, pinapatugtog ng mga F key ang mga naka-record na mensahe
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	Hindi aktibo ang RTTY sa FSK (hindi available ang linya o port): suriin ang Mga setting › Radyo, o piliin ang AFSK
-Libreria RTTY (yartty) non trovata	Hindi nakita ang RTTY library (yartty)
+TUNE: la radio remota ora non può trasmettere	TUNE: hindi makapagpadala ngayon ang remote na radyo
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: kailangan ng CW keyer (DTR/RTS, WinKeyer, audio) o radyong nakakonekta sa CAT
 F{0} in coda ({1})	Nakapila ang F{0} ({1})
 Messaggio vocale: {0}	Voice message: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	Hindi available ang RTTY: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	Hindi nakakonekta ang WSJT-X: ginagamit na nang eksklusibo ng ibang programa ang UDP port {0} (JTAlert, GridTracker, ibang logger o isa pang YA-CONTEST na bukas pa). Isara ito, o sa WSJT-X at dito (Mga setting › Network) gamitin ang multicast address na 224.0.0.1 para makatanggap ang lahat.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: kulang ang email, password, call sign o API key (Mga setting › Network)
 Registrato da {0}: {1}	Ini-log ni {0}: {1}
-Rotore fermo	Huminto ang rotator
 Cluster non collegato	Hindi nakakonekta ang cluster
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Naipadala ang self-spot: {0} — tiyaking pinapayagan ito ng patakaran
 Al cluster: {0}	Sa cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Isulat ang call sign na gagamitin m
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Sa contest na ito, 6 na karakter na locator ang ipinapadala: isulat nang buo, hal. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Kailangan ang locator sa contest na ito: isulat ito, hal. JN70.
 solo 5NN	5NN lang
+automatico (secondo la radio)	awtomatiko (ayon sa radyo)
+a parole intere	buong salita
 ESM (come N1MM)	ESM (gaya ng N1MM)
 Stile CT/QARTest	Estilong CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Kusang umiikot patungo sa istasyon kapag alam ang locator nito
 TCI (SunSDR e compatibili)	TCI (SunSDR at mga compatible)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL ng Winrad/HDSDR, Windows lang)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spectrum ng radyo (scope ng Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT port (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Walang laman = ang CW port kung nasa DTR/RTS ang CW (hal. interface sa COM2: DTR = CW, RTS = PTT), kung hindi ay ang CAT port.
 Manipolazione CW	CW keying
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW tone papunta sa radyo (sa USB/AM/FM); cat = CW na ipinapadala ng radyo sa CAT, kung suportado.
+Tastiera CW via CAT	CW keyboard sa pamamagitan ng CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Para sa CW = cat. Buong salita lang ang ipinapadala ng mga Yaesu: lumalabas ang bawat salita sa pagpindot ng space o pagkatapos ng maikling paghinto. Tumatanggap din ng paisa-isang titik ang mga Icom, Kenwood at Elecraft.
+Registro dettagliato	Detalyadong log
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Itala ang lumalabas na CW sa pamamagitan ng CAT, kasama ang mga oras at error
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	File na dettaglio.log sa folder na diagnosi: para maunawaan ang problema ng radyo. Karaniwang naka-off.
 Porta CW / Winkeyer	CW / Winkeyer port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Walang laman = ang PTT port kung nasa DTR/RTS ng ibang port ang PTT (hal. interface sa COM5: DTR = CW, RTS = PTT), kung hindi ay ang CAT port.
 Velocità CW (WPM)	Bilis ng CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Ibalik ang OPER pagbalik sa pinapayagang banda (kung ang programa lang ang naglagay ng STBY at walang alarma)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Magbabala kapag ang banda ay hindi sa nakabukas na contest (babala lang)
 Rotore	Rotator
-Tipo	Uri
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT sa parehong PC (UDP 127.0.0.1:12000, may ibinabalik na posisyon); pstrotator = PstRotator; n1mm = N1MM format (12040). Iniikot ng Alt+L patungo sa istasyon, Alt+Shift+L long path.
-Modello Hamlib rotore	Hamlib model ng rotator
-Porta rotore	Port ng rotator
-Indirizzo UDP	UDP address
-Corsa massima (gradi)	Pinakamalaking ikot (degree)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotator na walang overlap. Hanggang 450 para sa mga rotator na may overlap (hal. Yaesu G-450/G-1000 na may GS-232, SPID): kinukuha ng programa ang pinakamaikling daan, kahit lampas 360°. Para sa GS-232, SPID, EasyComm at Hamlib (tiyaking tumatanggap ang Hamlib model ng higit sa 359°); sarili nang inaasikaso ng PstRotator at YA-ROT ang overlap.
-Rotazione automatica	Awtomatikong pag-ikot
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsyonal: pagkatapos ng sandaling paghinto sa pagta-type, umiikot ang rotator sa locator ng call sign (field, call history, KST chat). Manu-mano itong ginagawa ng Alt+L.
+Rotori d'antenna…	Mga antenna rotator…
+Rotori	Mga rotator
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Isa hanggang apat na rotator, na may mga banda, bawal na sektor, overlap at panel sa pangunahing window. Mula rin sa menu na Mga setting › Mga antenna rotator.
 nessuna radio	walang radyo
 porta COM / USB (Hamlib)	COM / USB port (Hamlib)
 Icom in rete LAN	Icom sa LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Awtomatikong bagong linya
 A capo prima e dopo ogni macro RTTY (consigliato)	Bagong linya bago at pagkatapos ng bawat RTTY macro (inirerekomenda)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Gaya ng MMTTY at mga programang pang-contest: nagsisimula sa bagong linya ang bawat over sa tumatanggap. {CR} sa teksto = bagong linya sa puntong iyon.
+Riquadro del testo libero	Kahon ng malayang teksto
+Trasmetti mentre scrivo	Magpadala habang nagta-type
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	Nagsasara ang PTT sa unang karakter at agad na lumalabas ang mga titik; tinatapos ng Enter pagkatapos ng huling titik, pinahihinto ng Esc. Naka-off: mag-type muna, saka ipadala gamit ang Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Phone (SSB) gaya ng sa WavPTT: isang WAV file bawat key; pumipila kapag pinindot habang nagpapadala (50 ms, nakasara ang PTT); humihinto sa Esc
 Volume	Volume
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logarithmic: 0 = tahimik, 1 ≈ file na walang bago, 50 ≈ ×32, 100 = ×1000; nililimitahan ang mga peak na lampas sa maximum.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	mga macro (CW, RTTY) o voice message (S
 ferma la trasmissione (anche TUNE e CQ automatico)	itigil ang pagpapadala (pati TUNE at awtomatikong CQ)
 tune (solo CW)	tune (CW lang)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	bilis ng CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	bilis ng CW +2 / −2 WPM (sa mouse: − at + sa tabi ng TUNE, o ang gulong)
 velocità CW −2 / +2 WPM	bilis ng CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K o Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	sa CW, ang CW keyboard (isinasara ng Enter, inihihinto ng Esc); sa RTTY, ang kahon ng malayang teksto
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	pagbabawas ng ingay sa SSB (RNNoise): on / off — sa headphone na nakakonekta sa PC lang maririnig
 gira il rotore verso la stazione	iikot ang rotator patungo sa istasyon
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	ihinto ang rotator
+ferma tutti i rotori	pinahihinto ang lahat ng rotator
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotator patungo sa istasyon / long path
+rotori della banda verso la stazione / percorso lungo	mga rotator ng banda papunta sa istasyon / long path
 CLUSTER E BAND MAP	CLUSTER AT BAND MAP
 band map: appare / scompare	band map: ipakita / itago
 Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Pasadya (kung hindi, a
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Pasadya: nasa piniling zone ang bawat panel; nagiging mga tab ang ilang panel sa iisang zone. Nada-drag ng mouse ang mga hati ng mga zone at nananatili ang mga sukat.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Lumalabas lang ang RTTY/CW text sa mga digital mode at sa CW na may decoder; ang QTC sa mga contest lang na mayroon nito.
 Ripristina le zone di serie	Ibalik ang mga default na zone
-Scrivi: i caratteri partono subito	Mag-type: agad na ipinapadala ang mga karakter
+Scrivi: il testo parte subito	Mag-type: agad na lumalabas ang teksto
 Tastiera CW	CW keyboard
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	Nakasara ang PTT · Enter o Ctrl+K: isara pagkatapos ng huling karakter · Esc: huminto agad
 Macro {0} {1}	Macro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Gulong ng mouse sa ibabaw ng isang digit = tine-tune ang radyo ayon sa digit na iyon
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Click: susunod na mode ng contest, at sa HF pati RTTY · right-click: lahat ng mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · o isulat ang RTTY, CW, SSB… sa field ng call sign at Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Carrier para sa pag-tune (segundo sa Mga setting › Radyo). Pindutin muli o ESC para ihinto.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Bilis ng CW: 1 WPM ang bago sa bawat − at +, pati sa gulong ng mouse; 2 sa PgUp / PgDn
 Nuovo contest…	Bagong contest…
 Apri log…	Buksan ang log…
 Log di stazione	Log ng istasyon
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Ipakita lahat (alisin ang mga filter)
 Filtri ({0})	Mga filter ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Aktibo ang mga filter: {0} spot ang nakatago (binibilang pa rin ang mga ito ng mga bakanteng puwang para sa CQ)
 Filtri della band map e del panadapter	Mga filter ng band map at panadapter
+Togli {0}	Alisin ang {0}
+Togli tutti gli spot dei {0}	Alisin ang lahat ng spot ng {0}
+Togli tutti gli spot	Alisin ang lahat ng spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Walang maipapakitang spot: {0} ang itinago ng mga filter.
 Nessuno spot su questa banda.	Walang spot sa bandang ito.
 Cluster non collegato (in collegamento…).	Hindi nakakonekta ang cluster (kumokonekta…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Decoder na ipinapakita sa natanggap na teksto: C (DeepRTTY), A o B
 Decoder	Decoder
 Aiuti	Mga tulong
+Cancella il testo	Burahin ang teksto
 Serie, es. 12/7	Serye, hal. 12/7
 Prepara dal log	Ihanda mula sa log
 Manda tutto	Ipadala lahat
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Naipon: {0} QSO · {1} puntos{2}
  · punteggio {0}	 · iskor {0}
 ora non ancora arrivata	hindi pa dumarating ang oras na ito
 Log precedente alla stessa ora: {0} QSO · {1} punti	Nakaraang log sa parehong oras: {0} QSO · {1} puntos
+YA-ROT su questo PC (UDP)	YA-ROT sa PC na ito (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT server sa network (rotctld)
+Stazione remota (IP-TRX-CTRL)	Remote na istasyon (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM format (UDP)
+di serie	default
+verde	berde
+viola	lila
+Rotori d'antenna	Mga antenna rotator
+Opzioni	Mga opsyon
+Pannello	Panel
+Mostra il pannello dei rotori	Ipakita ang panel ng mga rotator
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Isang linya sa ilalim ng strip ng radyo, kung may kahit isang rotator lang: posisyon, destinasyon, → DX, long path, STOP at manu-manong degree. Kahit walang panel, gumagana pa rin ang Alt+L, Alt+Shift+L at Ctrl+Shift+B (STOP ng lahat).
+Rotazione automatica	Awtomatikong pag-ikot
+Gira da solo verso la stazione quando il suo locatore è noto	Kusang umiikot patungo sa istasyon kapag alam ang locator nito
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsyonal: pagkatapos ng sandaling paghinto sa pagta-type, umiikot ang rotator sa locator ng call sign (field, call history, KST chat). Manu-mano itong ginagawa ng Alt+L.
+Rotore bloccato (secondi)	Naka-stuck na rotator (segundo)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Kung inutusan ang rotator at hindi nagbago ang posisyon sa loob ng oras na ito, pinahihinto ito ng programa at nagbababala. 0 = naka-off ang pagsusuri.
+Giro più lungo (secondi)	Pinakamatagal na ikot (segundo)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pagkalipas ng oras na ito, hihinto ang rotator anuman ang mangyari. 60–100 segundo ang isang ikot ng mababagal na rotator. 0 = naka-off ang pagsusuri.
+Rotore {0}	Rotator {0}
+Acceso	Naka-on
+Tipo	Uri
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT sa PC na ito: sa YA-ROT, dapat naka-on ang pakikinig na «PstRotator». YA-ROT server: port 4533 para sa unang rotator, 4534 para sa ikalawa… Remote na istasyon: dumaraan sa koneksyon din ng radyo (server 0.6.5 o mas bago).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Maikli, hal. «HF» o «144». Walang laman = pangalan ng uri; para sa remote na istasyon, ang pangalang nasa server.
+Colore	Kulay
+Lancetta e lobo sulla mappa.	Karayom at lobe sa mapa.
+Porta COM	COM port
+Modello Hamlib	Hamlib model
+Indirizzo (host:porta)	Address (host:port)
+Vuoto = indirizzo di serie del tipo.	Walang laman = default na address ng uri.
+Rotore del server	Rotator ng server
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	Sabay-sabay na iniikot ng «Lahat» ang mga rotator ng remote na istasyon, gamit ang mga offset na nakatakda sa server.
+Scostamento con «Tutti» (gradi)	Offset kapag «Lahat» (degree)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Mga degree na idinadagdag kapag sabay-sabay na iniikot ang ilang rotator: 180 para sa antenna na baligtad ang pagkakabit. Kapag mag-isang inutusan, pupunta ang rotator kung saan mo sinabi.
+Correzione della lettura (gradi)	Pagtatama ng basa (degree)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Tunay na azimuth = basa + pagtatama, para sa rotator na tabingi ang pagkakabit o mali ang calibration.
+Inizio della corsa (gradi)	Simula ng saklaw ng ikot (degree)
+Fine della corsa (gradi)	Dulo ng saklaw ng ikot (degree)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotator na walang overlap. Hanggang 450 para sa mga rotator na may overlap (GS-232, SPID, EasyComm, Hamlib): kinukuha ng programa ang pinakamaikling daan. Para sa mga rotator na direktang kinokontrol ang saklaw at hangganan ng ikot; kusang hinahawakan ng YA-ROT, PstRotator at remote na server ang saklaw ng ikot.
+Fine corsa	Hangganan ng ikot
+a Sud (il rotore attraversa il nord)	sa Timog (tumatawid ang rotator sa hilaga)
+Settori vietati	Mga bawal na sektor
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Mula-hanggang, pakanan (clockwise), pinaghihiwalay ng «;»: hindi pumupunta roon ang rotator at, kung direktang kinokontrol, hindi rin dumaraan doon (mga tore, puno, kable). Sa YA-ROT, PstRotator, N1MM at remote na server, destinasyon lang ang sinusuri.
+Larghezza del lobo (gradi)	Lapad ng lobe (degree)
+Solo per il disegno sulla mappa.	Para lang sa guhit sa mapa.
+bidirezionale (dipolo rotativo): basta mezzo giro	dalawang direksyon (umiikot na dipole): sapat na ang kalahating ikot
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Mga rotator lang ng ginagamit na banda ang iniikot ng Alt+L. Walang tsek = lahat ng banda.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: ganito isinusulat ang mga bawal na sektor: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotator {0}: pumili ng COM port
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotator {0}: dapat mas mataas ang dulo ng saklaw ng ikot kaysa sa simula
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Tuning cross: pahalang ang mark, patayo ang space. Dalawang tuwid na ellipse na magkakrus = tamang tune; nakahilig = ilipat ang radyo (o i-click ang waterfall sa gitna ng dalawang bakas)
 Invia di nuovo anche i QSO già inviati	Ipadala muli pati ang mga QSO na naipadala na
 Invia	Ipadala
@@ -1744,6 +1814,29 @@ blu notte	asul ng gabi
 Scambio	Exchange
 Mio call	Call ko
 Suo call	Call niya
+Sblocca ROS	I-unlock ang SWR
+gradi	degree
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lapad ng filter ng remote na radyo: ang totoong lapad sa radyo ang ipinapakita, i-click para palitan
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Pinahinto ng server ang pagpapadala dahil sa mataas na SWR. Suriin ang antenna, saka i-unlock
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Rotator na kinokontrol. «Lahat» = mga rotator ng ginagamit na banda, bawat isa ay may sariling offset
+Gira verso la stazione nel campo nominativo (Alt+L)	Paikutin papunta sa istasyon sa field ng call sign (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Long path (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Ihinto ang lahat ng rotator (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	I-type ang degree at pindutin ang Enter
+Rotore: scrivi un numero da 0 a 360	Rotator: mag-type ng numero mula 0 hanggang 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Ito lang na rotator ang paikutin papunta sa istasyon sa field ng call sign
+Ferma solo questo rotore	Ito lang na rotator ang ihinto
+BLOCCATO	NAKA-STUCK
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Pinahinto: hindi nagbabago ang posisyon
+Fermato: girava da troppo tempo	Pinahinto: masyadong matagal nang umiikot
+Alt+L muove questo rotore	Iniikot ng Alt+L ang rotator na ito
+Non serve la banda in uso: Alt+L non lo muove	Hindi para sa ginagamit na banda: hindi ito iniikot ng Alt+L
+Radio remota	Remote na radyo
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Antenna tuner: hindi ito inihahayag ng radyo, o mas luma sa 0.6.3 ang server
+Accordatore d'antenna inserito: clic per escluderlo	Naka-on ang antenna tuner: i-click para i-off
+Accordatore d'antenna escluso: clic per inserirlo	Naka-off ang antenna tuner: i-click para i-on
 Il contest è iniziato	Nagsimula na ang contest
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Sa log, {0} bago ang simula ({1} UTC).\n\nKapag in-archive, maaalis ang mga ito sa log at magsisimula muli sa 001 ang serial number. Mananatili sa disk ang kumpletong kopya ng log, katabi ng orihinal. Mananatili sa log ang mga QSO na ginawa pagkatapos ng simula, na may numerong naipadala na.
 c'è 1 QSO fatto	may 1 QSO na ginawa
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	hindi nakakonekta ang IP-TRX-CTRL server
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: pakikinig lang (si {0} ang nagpapadala)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: hindi pinapayagan ang pagpapadala{0}
 CW attraverso IP-TRX-CTRL{0}	CW sa pamamagitan ng IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	wala sa server ang rotator na ito (kailangan ang IP-TRX-CTRL 0.6.5 o mas bago, na may nakatakdang mga rotator)
+sei in solo ascolto: i rotori remoti si possono solo fermare	nakikinig ka lang: paghinto lang ang magagawa sa mga remote na rotator
 Risposta di sessione non valida	Hindi valid ang sagot ng session
 Il server non conosce la chiave di abbinamento	Hindi kilala ng server ang key ng pagpapares
 Risposta di abbinamento non valida	Hindi valid ang sagot sa pagpapares

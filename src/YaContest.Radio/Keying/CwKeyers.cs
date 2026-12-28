@@ -178,37 +178,206 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     }
 }
 
-/// <summary>CW inviato dalla radio con il comando CAT di Hamlib (rig_send_morse). Facoltativo: non tutte le radio lo hanno.</summary>
+/// <summary>Come partono verso la radio i caratteri scritti sulla tastiera CW quando il CW è via CAT.</summary>
+public enum RigCwPacing
+{
+    /// <summary>Lettera per lettera con le radio che accodano (Icom, Kenwood, Elecraft), a parole con le altre.</summary>
+    Auto,
+    Letters,
+    Words,
+}
+
+/// <summary>
+/// CW inviato dalla radio con il comando CAT di Hamlib (rig_send_morse). Facoltativo: non tutte le radio lo hanno.
+/// Sulle Yaesu il testo passa da una memoria del keyer: Hamlib prende un carattere solo come «suona la memoria n»
+/// (una lettera è un errore, una cifra 1–5 suona quella memoria) e un testo nuovo copre quello ancora in trasmissione.
+/// Per questo le lettere battute si raccolgono in parole, mai un carattere da solo, e si aspetta la fine della parola prima.
+/// </summary>
 public sealed class RigCwKeyer : ICwKeyer
 {
+    sealed record Item(string Text, TaskCompletionSource<bool> Done);
+
     readonly IRig _rig;
-    int _wpm = 28;
-    public RigCwKeyer(IRig rig) { _rig = rig; }
+    readonly object _lock = new();
+    readonly Queue<Item> _q = new();
+    CancellationTokenSource _cts = new();
+    bool _running, _speedRefused;
+    int _wpm = 28, _rigWpm;
+    long _lastTyped;
+
+    public RigCwKeyer(IRig rig, RigCwPacing pacing = RigCwPacing.Auto)
+    {
+        _rig = rig;
+        ByWords = pacing == RigCwPacing.Words || pacing == RigCwPacing.Auto && !QueuesLetters(rig.Name);
+    }
+
     public string Name => "CW via CAT (" + _rig.Name + ")";
     public int Wpm => _wpm;
     public bool IsSending { get; private set; }
     public event Action<char>? Echo { add { } remove { } }
     public event Action<bool>? SendingChanged;
+    /// <summary>Vero se il testo battuto parte a parole intere e una alla volta.</summary>
+    public bool ByWords { get; }
+    /// <summary>Pausa della battuta (ms) dopo la quale parte anche una parola senza lo spazio finale.</summary>
+    public int WordPauseMs { get; init; } = 600;
+    /// <summary>Caratteri al massimo per comando: le Yaesu ne tengono 50, le Icom 30.</summary>
+    public int MaxChunk => ByWords ? 45 : 28;
+    /// <summary>Registro dettagliato (se acceso nelle impostazioni): cosa parte, quando e gli errori.</summary>
+    public Action<string>? Trace { get; set; }
 
-    public async Task<bool> SendAsync(string text)
+    /// <summary>Radio che accodano da sole i caratteri mandati uno per volta.</summary>
+    public static bool QueuesLetters(string rigName)
     {
-        if (!_rig.CanSendMorse) throw new NotSupportedException("questa radio o questa versione di Hamlib non inviano CW via CAT");
-        IsSending = true; SendingChanged?.Invoke(true);
-        try
-        {
-            await _rig.SendMorseAsync(text.ToUpperInvariant()).ConfigureAwait(false);
-            // la radio accetta il testo subito e lo trasmette dopo: si aspetta la durata stimata, così chi aspetta
-            // la fine del messaggio (es. il CQ automatico) non riparte mentre la radio sta ancora trasmettendo
-            await Task.Delay(MorseTiming.DurationMs(text, _wpm)).ConfigureAwait(false);
-            return true;
-        }
-        finally { IsSending = false; SendingChanged?.Invoke(false); }
+        var n = " " + (rigName ?? "").ToUpperInvariant();
+        return n.Contains("ICOM") || n.Contains(" IC-") || n.Contains("KENWOOD") || n.Contains(" TS-") || n.Contains("ELECRAFT");
     }
 
-    public void Abort() { _ = _rig.StopMorseAsync(); }
-    /// <summary>La velocità del CW via CAT è quella del keyer della radio (si imposta dalla radio).</summary>
-    public void SetSpeed(int wpm) => _wpm = wpm;
-    public void Dispose() { }
+    /// <summary>Solo caratteri che si trasmettono: «;» chiuderebbe il comando CAT a metà.</summary>
+    public static string Clean(string text)
+    {
+        var sb = new System.Text.StringBuilder(text.Length);
+        foreach (var c in text.ToUpperInvariant()) if (c >= ' ' && c < 127 && c != ';') sb.Append(c); else if (c is '\n' or '\r' or '\t') sb.Append(' ');
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Quanti caratteri di <paramref name="pending"/> mandare adesso: 0 = si aspetta il resto della parola.
+    /// </summary>
+    public static int ChunkLength(string pending, bool byWords, int max, bool paused)
+    {
+        if (pending.Length == 0) return 0;
+        if (pending.Length > max)
+        {
+            int sp = pending.LastIndexOf(' ', max - 1);
+            return sp > 0 ? sp + 1 : max;
+        }
+        if (!byWords || paused) return pending.Length;
+        return pending.LastIndexOf(' ') + 1;
+    }
+
+    public Task<bool> SendAsync(string text)
+    {
+        if (!_rig.CanSendMorse) throw new NotSupportedException("questa radio o questa versione di Hamlib non inviano CW via CAT");
+        var it = new Item(Clean(text), new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously));
+        lock (_lock)
+        {
+            _q.Enqueue(it);
+            _lastTyped = Environment.TickCount64;
+            if (!_running) { _running = true; var ct = _cts.Token; _ = Task.Run(() => PumpAsync(ct)); }
+        }
+        return it.Done.Task;
+    }
+
+    async Task PumpAsync(CancellationToken ct)
+    {
+        IsSending = true; SendingChanged?.Invoke(true);
+        var pending = new System.Text.StringBuilder();
+        var waiting = new Queue<(TaskCompletionSource<bool> Done, int End)>();   // fine di ogni testo, in caratteri ancora da mandare
+        long busyUntil = Environment.TickCount64;
+        try
+        {
+            while (true)
+            {
+                long typed;
+                lock (_lock)
+                {
+                    ct.ThrowIfCancellationRequested();   // interrotto: quello che arriva dopo è della coda nuova
+                    while (_q.Count > 0) { var it = _q.Dequeue(); pending.Append(it.Text); waiting.Enqueue((it.Done, pending.Length)); }
+                    typed = _lastTyped;
+                    if (pending.Length == 0 && Environment.TickCount64 >= busyUntil && !ct.IsCancellationRequested)
+                    {
+                        foreach (var w in waiting) w.Done.TrySetResult(true);
+                        waiting.Clear();
+                        _running = false;   // sotto lo stesso lock di SendAsync: un testo nuovo fa ripartire la coda
+                        return;
+                    }
+                }
+                ct.ThrowIfCancellationRequested();
+                long now = Environment.TickCount64;
+                // a parole: una alla volta; a lettere: la radio accoda, ma non le si riempie la memoria
+                bool free = now >= busyUntil - (ByWords ? 0 : 1200);
+                int n = free ? ChunkLength(pending.ToString(), ByWords, MaxChunk, now - typed >= WordPauseMs) : 0;
+                if (n == 0) { await Task.Delay(20, ct).ConfigureAwait(false); continue; }
+
+                var chunk = pending.ToString(0, n);
+                pending.Remove(0, n);
+                if (chunk.Trim().Length > 0)
+                {
+                    await SyncSpeedAsync().ConfigureAwait(false);
+                    ct.ThrowIfCancellationRequested();
+                    var send = ByWords ? chunk.Trim() + " " : chunk;   // mai un carattere da solo
+                    Trace?.Invoke($"CW via CAT: «{send}» a {_wpm} WPM");
+                    await _rig.SendMorseAsync(send).ConfigureAwait(false);
+                    // la radio accetta il testo subito e lo trasmette dopo: si aspetta la durata stimata, così chi aspetta
+                    // la fine del messaggio (es. il CQ automatico) non riparte mentre la radio sta ancora trasmettendo
+                    busyUntil = Math.Max(Environment.TickCount64, busyUntil) + MorseTiming.DurationMs(send, _wpm) + (ByWords ? 7 * 1200 / Math.Clamp(_wpm, 5, 60) : 0);
+                }
+                // i testi usciti per intero finiscono quando la radio li ha trasmessi
+                var rest = new Queue<(TaskCompletionSource<bool>, int)>();
+                foreach (var (done, end) in waiting)
+                    if (end <= n) _ = FinishAsync(done, busyUntil - Environment.TickCount64, ct);
+                    else rest.Enqueue((done, end - n));
+                waiting = rest;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            foreach (var w in waiting) w.Done.TrySetResult(false);
+            lock (_lock) RestartAfterAbort();
+        }
+        catch (Exception ex)
+        {
+            Trace?.Invoke("CW via CAT: errore " + ex.Message);
+            foreach (var w in waiting) w.Done.TrySetException(ex);
+            lock (_lock)
+            {
+                while (_q.Count > 0) _q.Dequeue().Done.TrySetException(ex);
+                _running = false;
+            }
+        }
+        finally { if (!_running) { IsSending = false; SendingChanged?.Invoke(false); } }
+    }
+
+    // un testo arrivato fra l'interruzione e la fine della coda vecchia non va perso
+    void RestartAfterAbort()
+    {
+        _running = _q.Count > 0;
+        if (_running) { var ct = _cts.Token; _ = Task.Run(() => PumpAsync(ct)); }
+    }
+
+    static async Task FinishAsync(TaskCompletionSource<bool> done, long ms, CancellationToken ct)
+    {
+        try { if (ms > 0) await Task.Delay((int)Math.Min(ms, 600000), ct).ConfigureAwait(false); done.TrySetResult(true); }
+        catch (OperationCanceledException) { done.TrySetResult(false); }
+    }
+
+    /// <summary>La velocità di YA-CONTEST va anche al keyer della radio, se accetta il comando; altrimenti resta la sua.</summary>
+    async Task SyncSpeedAsync()
+    {
+        int wpm = _wpm;
+        if (_speedRefused || wpm == _rigWpm) return;
+        try
+        {
+            if (await _rig.SetKeySpeedAsync(wpm).ConfigureAwait(false)) { _rigWpm = wpm; Trace?.Invoke($"velocità del keyer della radio: {wpm} WPM"); return; }
+        }
+        catch (Exception ex) { Trace?.Invoke("velocità del keyer rifiutata: " + ex.Message); }
+        _speedRefused = true;
+    }
+
+    public void Abort()
+    {
+        lock (_lock)
+        {
+            while (_q.Count > 0) _q.Dequeue().Done.TrySetResult(false);
+            _cts.Cancel(); _cts = new CancellationTokenSource();
+        }
+        Trace?.Invoke("CW via CAT: interrotto");
+        _ = _rig.StopMorseAsync();
+    }
+
+    /// <summary>Vale dalla parola seguente, anche per il keyer della radio.</summary>
+    public void SetSpeed(int wpm) => _wpm = Math.Clamp(wpm, 5, 60);
+    public void Dispose() { lock (_lock) { while (_q.Count > 0) _q.Dequeue().Done.TrySetResult(false); _cts.Cancel(); } }
 }
 
 /// <summary>Durata del CW (PARIS: un punto = 1200/WPM ms; linea 3, spazio fra elementi 1, fra caratteri 3, fra parole 7).</summary>

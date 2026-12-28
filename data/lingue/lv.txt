@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Attālais: platjos
 {0}: in attesa delle righe…	{0}: gaida rindas…
 Icom in rete: in attesa dello scopio…	Icom tīklā: gaida spektroskopu…
 Nessuna radio con lo spettro	Nav raiduztvērēja ar spektru
+Rotore {0}: {1}	Rotators {0}: {1}
+Rotore: {0}	Rotators: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Attālās stacijas rotators: vajadzīgs savienojums «IP-TRX-CTRL (attālais serveris)» sadaļā Iestatījumi › Raiduztvērējs
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotators {0}: apturēts, pozīcija nemainās jau {1} s. Pārbaudiet motoru, bremzi un antenu
+Rotore {0}: fermato, gira da più di {1} secondi	Rotators {0}: apturēts, griežas ilgāk par {1} s
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotators {0}: {1}° ir aizliegtā sektorā, vai ceļš to šķērso
+Rotore {0}: {1}° è fuori dalla corsa	Rotators {0}: {1}° ir ārpus gājiena
+Nessun rotore configurato	Rotators nav konfigurēts
+Rotore → {0}°	Rotators → {0}°
+Rotore → {0}° (automatico)	Rotators → {0}° (automātiski)
+Direzione sconosciuta (serve il locatore)	Virziens nav zināms (vajag lokatoru)
+Rotore fermo	Rotators apturēts
+Rotori fermi	Rotatori apturēti
+In trasmissione: l'accordatore non si tocca	Notiek raidīšana: skaņotāju aiztikt nedrīkst
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL serveris 0.6.3: skaņošana var uz dažām minūtēm bloķēt raidīšanu (priekšroka tam, kurš ir pie raiduztvērēja); atjauniniet serveri uz 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY ar FSK nav aktīvs (līnija vai ports nav pieejams): pārbaudiet Iestatījumi › Raiduztvērējs vai izvēlieties AFSK
+Libreria RTTY (yartty) non trovata	RTTY bibliotēka (yartty) nav atrasta
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: to lieto VHF moduļa panadapters (aizveriet to tur, lai uztvertu CW no SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity strādā ar skaņas kartes audio, nevis ar raiduztvērēju tīklā
 diversity con la radio	diversity ar raiduztvērēju
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom tīklā: trūkst raiduztvērēja IP adreses (Iestatījumi › Raiduztvērējs)
 Radio non collegata: {0} (ritento)	Raiduztvērējs nav pieslēgts: {0} (mēģina vēlreiz)
 WinKeyer pronto	WinKeyer gatavs
+lettera per lettera	pa vienam burtam
 Keyer CW: {0}	CW manipulators: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT portu ir atvērusi Hamlib: lai tajā pašā portā lietotu DTR/RTS, ieslēdziet iekšējo tiltu.
-Rotore: {0}	Rotators: {0}
-Rotore → {0}° (automatico)	Rotators → {0}° (automātiski)
-Nessun rotore configurato	Rotators nav konfigurēts
-Direzione sconosciuta (serve il locatore)	Virziens nav zināms (vajag lokatoru)
-Rotore → {0}°	Rotators → {0}°
 Nessuna radio (Impostazioni › Radio)	Nav raiduztvērēja (Iestatījumi › Raiduztvērējs)
 {0} · collegamento…	{0} · pieslēdzas…
 {0} · errore: {1}	{0} · kļūda: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Signāls jau ir centrēts
 Segnale centrato: era a {0} Hz dai toni	Signāls centrēts: tas bija {0} Hz no toņiem
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW manipulators nav konfigurēts (Iestatījumi › Raiduztvērējs): {0}
 In fonia i tasti F suonano i messaggi registrati	Telefonijā F taustiņi atskaņo ierakstītos ziņojumus
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY ar FSK nav aktīvs (līnija vai ports nav pieejams): pārbaudiet Iestatījumi › Raiduztvērējs vai izvēlieties AFSK
-Libreria RTTY (yartty) non trovata	RTTY bibliotēka (yartty) nav atrasta
+TUNE: la radio remota ora non può trasmettere	TUNE: attālais raiduztvērējs pašlaik nevar raidīt
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: vajag CW manipulatoru (DTR/RTS, WinKeyer, audio) vai raiduztvērēju, kas pieslēgts caur CAT
 F{0} in coda ({1})	F{0} rindā ({1})
 Messaggio vocale: {0}	Balss ziņojums: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY nav pieejams: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X nav pieslēgts: UDP portu {0} jau ekskluzīvi lieto cita programma (JTAlert, GridTracker, cits žurnāls vai vēl atvērta YA-CONTEST kopija). Aizveriet to vai arī programmā WSJT-X un šeit (Iestatījumi › Tīkls) lietojiet multicast adresi 224.0.0.1, tad uztver visas.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: trūkst e-pasta, paroles, izsaukuma signāla vai API atslēgas (Iestatījumi › Tīkls)
 Registrato da {0}: {1}	Ierakstīja {0}: {1}
-Rotore fermo	Rotators apturēts
 Cluster non collegato	Klasteris nav pieslēgts
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot nosūtīts: {0} — pārbaudiet, vai nolikums to atļauj
 Al cluster: {0}	Klasterim: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Ierakstiet izsaukuma signālu, ar k
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Šajās sacensībās raida 6 rakstzīmju lokatoru: ierakstiet to pilnībā, piem., JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Šajās sacensībās vajag lokatoru: ierakstiet to, piem., JN70.
 solo 5NN	tikai 5NN
+automatico (secondo la radio)	automātiski (atkarībā no raiduztvērēja)
+a parole intere	veseliem vārdiem
 ESM (come N1MM)	ESM (kā N1MM)
 Stile CT/QARTest	CT/QARTest stils
-Gira da solo verso la stazione quando il suo locatore è noto	Pats griežas uz staciju, ja zināms tās lokators
 TCI (SunSDR e compatibili)	TCI (SunSDR un saderīgie)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL, tikai Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Raiduztvērēja spektrs (Icom, Kenwood, Yaesu spektroskops, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT ports (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tukšs = CW ports, ja CW iet caur DTR/RTS (piem., interfeiss uz COM2: DTR = CW, RTS = PTT), citādi CAT ports.
 Manipolazione CW	CW manipulācija
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW tonis uz raiduztvērēju (USB/AM/FM režīmā); cat = CW raida raiduztvērējs caur CAT, ja tas to atbalsta.
+Tastiera CW via CAT	CW tastatūra caur CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Darbojas, ja CW = cat. Yaesu raida tikai veselus vārdus: katrs vārds iziet pēc atstarpes vai īsas pauzes. Icom, Kenwood un Elecraft pieņem arī pa vienam burtam.
+Registro dettagliato	Detalizēts žurnāls
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Pierakstīt, kas tiek raidīts CW caur CAT, ar laikiem un kļūdām
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Fails dettaglio.log diagnostikas mapē: palīdz izprast raiduztvērēja problēmu. Parasti izslēgts.
 Porta CW / Winkeyer	CW / Winkeyer ports
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tukšs = PTT ports, ja PTT ir cita porta DTR/RTS (piem., interfeiss uz COM5: DTR = CW, RTS = PTT), citādi CAT ports.
 Velocità CW (WPM)	CW ātrums (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Atjaunot OPER, atgriežoties atļautā diapazonā (tikai ja STBY bija ieslēgusi programma un nav trauksmju)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Brīdināt, ja diapazons nav atvērto sacensību diapazons (tikai brīdinājums)
 Rotore	Rotators
-Tipo	Tips
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT tajā pašā datorā (UDP 127.0.0.1:12000, ar atgriezto pozīciju); pstrotator = PstRotator; n1mm = N1MM formāts (12040). Alt+L griež uz staciju, Alt+Shift+L – pa garo ceļu.
-Modello Hamlib rotore	Hamlib rotatora modelis
-Porta rotore	Rotatora ports
-Indirizzo UDP	UDP adrese
-Corsa massima (gradi)	Maksimālais gājiens (grādi)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotators bez pārklāšanās. Līdz 450 rotatoriem ar pārklāšanos (piem., Yaesu G-450/G-1000 ar GS-232, SPID): programma izvēlas īsāko ceļu, arī pāri 360°. Attiecas uz GS-232, SPID, EasyComm un Hamlib (pārbaudiet, vai Hamlib modelis pieņem vairāk par 359°); PstRotator un YA-ROT pārklāšanos pārvalda paši.
-Rotazione automatica	Automātiska griešana
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobligāta: pēc īsas pauzes rakstīšanā rotators griežas uz izsaukuma signāla lokatoru (lauks, call history, KST tērzētava). Alt+L to dara manuāli.
+Rotori d'antenna…	Antenu rotatori…
+Rotori	Rotatori
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	No viena līdz četriem rotatoriem ar diapazoniem, aizliegtajiem sektoriem, pārklāšanos un paneli galvenajā logā. Arī izvēlnē Iestatījumi › Antenu rotatori.
 nessuna radio	bez raiduztvērēja
 porta COM / USB (Hamlib)	COM / USB ports (Hamlib)
 Icom in rete LAN	Icom LAN tīklā
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Automātiska jauna rinda
 A capo prima e dopo ogni macro RTTY (consigliato)	Jauna rinda pirms un pēc katra RTTY makro (ieteicams)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Kā MMTTY un sacensību programmās: katra raidīšana pie uztvērēja sākas jaunā rindā. {CR} tekstā = jauna rinda šajā vietā.
+Riquadro del testo libero	Brīvā teksta lauks
+Trasmetti mentre scrivo	Raidīt rakstīšanas laikā
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT ieslēdzas ar pirmo rakstzīmi, un burti iziet uzreiz; Enter beidz pēc pēdējā, Esc aptur. Izslēgts: vispirms uzraksta, tad nosūta ar Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Telefonija (SSB) kā WavPTT: viens WAV fails katram taustiņam; nospiests raidīšanas laikā, tas nonāk rindā (50 ms, PTT aizvērts); Esc pārtrauc
 Volume	Skaļums
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmisks: 0 = klusums, 1 ≈ fails nemainīts, 50 ≈ ×32, 100 = ×1000; virsotnes virs maksimuma tiek ierobežotas.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makro (CW, RTTY) vai balss ziņojumi (S
 ferma la trasmissione (anche TUNE e CQ automatico)	aptur raidīšanu (arī TUNE un automātisko CQ)
 tune (solo CW)	tune (tikai CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW ātrums +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW ātrums +2 / −2 WPM (ar peli: − un + blakus TUNE vai ritenītis)
 velocità CW −2 / +2 WPM	CW ātrums −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K vai Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW režīmā CW tastatūra (Enter aizver, Esc aptur); RTTY režīmā brīvā teksta lauks
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	trokšņu slāpēšana SSB (RNNoise): ieslēdz / izslēdz — dzirdama tikai datoram pieslēgtajās austiņās
 gira il rotore verso la stazione	pagriež rotatoru uz staciju
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	aptur rotatoru
+ferma tutti i rotori	aptur visus rotatorus
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotators uz staciju / pa garo ceļu
+rotori della banda verso la stazione / percorso lungo	diapazona rotatori uz staciju / pa garo ceļu
 CLUSTER E BAND MAP	KLASTERIS UN BANDMAP
 band map: appare / scompare	bandmap: rādīt / slēpt
 Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Pielāgots (citādi au
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Pielāgots: katrs panelis izvēlētajā zonā; vairāki paneļi vienā zonā kļūst par cilnēm. Dalītājus starp zonām velk ar peli, un izmēri saglabājas.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW teksts redzams tikai digitālajos režīmos un CW ar dekoderu; QTC tikai sacensībās, kurās tie paredzēti.
 Ripristina le zone di serie	Atjaunot noklusējuma zonas
-Scrivi: i caratteri partono subito	Rakstiet: rakstzīmes tiek raidītas uzreiz
+Scrivi: il testo parte subito	Rakstiet: teksts iziet uzreiz
 Tastiera CW	CW tastatūra
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT aizvērts · Enter vai Ctrl+K: aizvērt pēc pēdējās rakstzīmes · Esc: apturēt uzreiz
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Peles ritenītis virs cipara = pārskaņo raiduztvērēju par šo ciparu
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klikšķis: nākamais sacensību režīms, HF diapazonos arī RTTY · labais klikšķis: visi režīmi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · vai ierakstiet RTTY, CW, SSB… izsaukuma signāla laukā un nospiediet Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nesējsignāls skaņošanai (sekundes sadaļā Iestatījumi › Raiduztvērējs). Lai apturētu, nospiediet vēlreiz vai ESC.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW ātrums: − un + maina par 1 WPM, ritenītis arī; PgUp / PgDn par 2
 Nuovo contest…	Jaunas sacensības…
 Apri log…	Atvērt žurnālu…
 Log di stazione	Stacijas žurnāls
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Rādīt visu (noņemt filtrus)
 Filtri ({0})	Filtri ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Aktīvi filtri: paslēpti {0} spoti (brīvās vietas CQ saukšanai tos tik un tā ņem vērā)
 Filtri della band map e del panadapter	Bandmap un panadaptera filtri
+Togli {0}	Noņemt {0}
+Togli tutti gli spot dei {0}	Noņemt visus {0} spotus
+Togli tutti gli spot	Noņemt visus spotus
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Nav spotu, ko rādīt: filtri paslēpa {0}.
 Nessuno spot su questa banda.	Šajā diapazonā nav spotu.
 Cluster non collegato (in collegamento…).	Klasteris nav pieslēgts (pieslēdzas…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Uztvertajā tekstā rādītais dekoders: C (DeepRTTY), A vai B
 Decoder	Dekoders
 Aiuti	Palīgi
+Cancella il testo	Notīrīt tekstu
 Serie, es. 12/7	Sērija, piem., 12/7
 Prepara dal log	Sagatavot no žurnāla
 Manda tutto	Sūtīt visu
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Uzkrāts: {0} QSO · {1} punkti{2}
  · punteggio {0}	 · rezultāts {0}
 ora non ancora arrivata	šī stunda vēl nav pienākusi
 Log precedente alla stessa ora: {0} QSO · {1} punti	Iepriekšējais žurnāls tajā pašā stundā: {0} QSO · {1} punkti
+YA-ROT su questo PC (UDP)	YA-ROT šajā datorā (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT serveris tīklā (rotctld)
+Stazione remota (IP-TRX-CTRL)	Attālā stacija (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM formāts (UDP)
+di serie	noklusējuma
+verde	zaļa
+viola	violeta
+Rotori d'antenna	Antenu rotatori
+Opzioni	Opcijas
+Pannello	Panelis
+Mostra il pannello dei rotori	Rādīt rotatoru paneli
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Rinda zem raiduztvērēja joslas, tikai ja ir vismaz viens rotators: pozīcija, mērķis, → DX, garais ceļš, STOP un ar roku ievadāmi grādi. Bez paneļa paliek Alt+L, Alt+Shift+L un Ctrl+Shift+B (STOP visiem).
+Rotazione automatica	Automātiska griešana
+Gira da solo verso la stazione quando il suo locatore è noto	Pats griežas uz staciju, ja zināms tās lokators
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobligāta: pēc īsas pauzes rakstīšanā rotators griežas uz izsaukuma signāla lokatoru (lauks, call history, KST tērzētava). Alt+L to dara manuāli.
+Rotore bloccato (secondi)	Rotators iestrēdzis (sekundes)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Ja rotatoram dota komanda un pozīcija tik ilgi nemainās, programma to aptur un brīdina. 0 = kontrole izslēgta.
+Giro più lungo (secondi)	Ilgākā griešanās (sekundes)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pēc šī laika rotators apstājas jebkurā gadījumā. Lēni rotatori veic apgriezienu 60–100 sekundēs. 0 = kontrole izslēgta.
+Rotore {0}	Rotators {0}
+Acceso	Ieslēgts
+Tipo	Tips
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT šajā datorā: programmā YA-ROT jāieslēdz «PstRotator» klausīšanās. YA-ROT serveris: ports 4533 pirmajam rotatoram, 4534 otrajam… Attālā stacija: caur to pašu savienojumu, ko raiduztvērējs (serveris 0.6.5 vai jaunāks).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Īss, piem., «HF» vai «144». Tukšs = tipa nosaukums; attālajai stacijai – serverī ierakstītais nosaukums.
+Colore	Krāsa
+Lancetta e lobo sulla mappa.	Rādītājs un daiva kartē.
+Porta COM	COM ports
+Modello Hamlib	Hamlib modelis
+Indirizzo (host:porta)	Adrese (host:ports)
+Vuoto = indirizzo di serie del tipo.	Tukšs = tipa noklusējuma adrese.
+Rotore del server	Servera rotators
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	Izvēle «Visas» kopā griež attālās stacijas rotatorus ar serverī iestatītajām nobīdēm.
+Scostamento con «Tutti» (gradi)	Nobīde ar «Visas» (grādi)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Grādi, ko pieskaita, griežot vairākus rotatorus kopā: 180, ja antena uzstādīta otrādi. Ja vada tikai to vienu, rotators griežas, kur norādāt.
+Correzione della lettura (gradi)	Rādījuma korekcija (grādi)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Patiesais azimuts = rādījums + korekcija, ja rotators uzstādīts šķībi vai slikti kalibrēts.
+Inizio della corsa (gradi)	Gājiena sākums (grādi)
+Fine della corsa (gradi)	Gājiena beigas (grādi)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotators bez pārklāšanās. Līdz 450 rotatoriem ar pārklāšanos (GS-232, SPID, EasyComm, Hamlib): programma izvēlas īsāko ceļu. Gājiens un gala atdure attiecas uz tieši vadītiem rotatoriem; YA-ROT, PstRotator un attālais serveris gājienu pārvalda paši.
+Fine corsa	Gala atdure
+a Sud (il rotore attraversa il nord)	dienvidos (rotators šķērso ziemeļus)
+Settori vietati	Aizliegtie sektori
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	No-līdz pulksteņrādītāja virzienā, atdalīti ar «;»: rotators tur negriežas un, ja to vada tieši, tos nešķērso (masti, koki, kabeļi). Ar YA-ROT, PstRotator, N1MM un attālo serveri tiek pārbaudīts tikai mērķis.
+Larghezza del lobo (gradi)	Daivas platums (grādi)
+Solo per il disegno sulla mappa.	Tikai zīmējumam kartē.
+bidirezionale (dipolo rotativo): basta mezzo giro	divvirzienu (rotējošs dipols): pietiek ar pusapgriezienu
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L griež tikai izmantotā diapazona rotatorus. Nekas nav atzīmēts = visi diapazoni.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotators {0}: aizliegtos sektorus raksta šādi: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotators {0}: izvēlieties COM portu
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotators {0}: gājiena beigām jābūt pēc sākuma
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Skaņošanas krusts: mark horizontāli, space vertikāli. Divas taisnas, krustotas elipses = pareiza noskaņa; slīpas = pārskaņojiet raiduztvērēju (vai klikšķis ūdenskritumā pa vidu starp abām līnijām)
 Invia di nuovo anche i QSO già inviati	Vēlreiz sūtīt arī jau nosūtītos QSO
 Invia	Sūtīt
@@ -1744,6 +1814,29 @@ blu notte	nakts zila
 Scambio	Kontrolnumurs
 Mio call	Mans signāls
 Suo call	Viņa signāls
+Sblocca ROS	Atbloķēt SWR
+gradi	grādi
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Attālā raiduztvērēja filtra platums: redzams tas, kas tiešām iestatīts, klikšķiniet, lai mainītu
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveris apturēja raidīšanu augsta SWR dēļ. Pārbaudiet antenu, tad atbloķējiet
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Vadītais rotators. «Visas» = izmantotā diapazona rotatori, katrs ar savu nobīdi
+Gira verso la stazione nel campo nominativo (Alt+L)	Griezt uz staciju izsaukuma signāla laukā (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Garais ceļš (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Apturēt visus rotatorus (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Ierakstiet grādus un nospiediet Enter
+Rotore: scrivi un numero da 0 a 360	Rotators: ierakstiet skaitli no 0 līdz 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Griezt tikai šo rotatoru uz staciju izsaukuma signāla laukā
+Ferma solo questo rotore	Apturēt tikai šo rotatoru
+BLOCCATO	IESTRĒDZIS
+OVERLAP	PĀRKLĀŠANĀS
+Fermato: la posizione non cambiava	Apturēts: pozīcija nemainījās
+Fermato: girava da troppo tempo	Apturēts: griezās pārāk ilgi
+Alt+L muove questo rotore	Alt+L griež šo rotatoru
+Non serve la banda in uso: Alt+L non lo muove	Neapkalpo izmantoto diapazonu: Alt+L to negriež
+Radio remota	Attālais raiduztvērējs
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Skaņotājs: raiduztvērējs par to neziņo, vai serveris ir vecāks par 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antenas skaņotājs ieslēgts: klikšķiniet, lai atslēgtu
+Accordatore d'antenna escluso: clic per inserirlo	Antenas skaņotājs atslēgts: klikšķiniet, lai ieslēgtu
 Il contest è iniziato	Sacensības ir sākušās
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Žurnālā {0} pirms sākuma ({1} UTC).\n\nJa tos arhivē, tie pazūd no žurnāla un kārtas numurs atkal sākas no 001. Pilna žurnāla kopija paliek diskā blakus oriģinālam. Pēc sākuma veiktie QSO paliek žurnālā ar jau noraidīto numuru.
 c'è 1 QSO fatto	ir 1 QSO, kas veikts
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL serveris nav pieslēgts
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: tikai klausīšanās (raida {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: raidīšana nav atļauta{0}
 CW attraverso IP-TRX-CTRL{0}	CW caur IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	serverī šī rotatora nav (vajadzīgs IP-TRX-CTRL 0.6.5 vai jaunāks ar iestatītiem rotatoriem)
+sei in solo ascolto: i rotori remoti si possono solo fermare	jūs varat tikai klausīties: attālos rotatorus var vienīgi apturēt
 Risposta di sessione non valida	Sesijas atbilde nav derīga
 Il server non conosce la chiave di abbinamento	Serveris nepazīst sapārošanas atslēgu
 Risposta di abbinamento non valida	Sapārošanas atbilde nav derīga

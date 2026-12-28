@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	リモート：広
 {0}: in attesa delle righe…	{0}：データ行の待機中…
 Icom in rete: in attesa dello scopio…	LAN 接続の Icom：スコープ待ち…
 Nessuna radio con lo spettro	スペクトラムを出せるリグがありません
+Rotore {0}: {1}	ローテーター {0}：{1}
+Rotore: {0}	ローテーター：{0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	リモート局のローテーター：設定 › リグ で「IP-TRX-CTRL（リモートサーバー）」接続が必要です
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	ローテーター {0}：停止しました。{1} 秒間位置が変わりません。モーター、ブレーキ、アンテナを確認してください
+Rotore {0}: fermato, gira da più di {1} secondi	ローテーター {0}：停止しました。{1} 秒を超えて回転しています
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	ローテーター {0}：{1}° は禁止範囲内か、経路が禁止範囲を横切ります
+Rotore {0}: {1}° è fuori dalla corsa	ローテーター {0}：{1}° は回転範囲外です
+Nessun rotore configurato	ローテーターが設定されていません
+Rotore → {0}°	ローテーター → {0}°
+Rotore → {0}° (automatico)	ローテーター → {0}°（自動）
+Direzione sconosciuta (serve il locatore)	方向不明（ロケーターが必要）
+Rotore fermo	ローテーター停止
+Rotori fermi	ローテーター停止
+In trasmissione: l'accordatore non si tocca	送信中：アンテナチューナーは操作できません
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL サーバー 0.6.3：チューニングにより数分間送信できなくなることがあります（リグの前にいる人が優先）。サーバーを 0.6.4 に更新してください
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY の FSK が使えません（制御線またはポートが利用不可）：設定 › リグ を確認するか AFSK を選んでください
+Libreria RTTY (yartty) non trovata	RTTY ライブラリ（yartty）が見つかりません
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay：VHF モジュールのパンアダプターが使用中（SDR で CW を受信するにはそちらで閉じてください）
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：ダイバーシティはサウンドカードの音声で動作し、ネットワーク接続のリグでは使えません
 diversity con la radio	リグとのダイバーシティ
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	LAN �
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	LAN 接続の Icom：リグの IP アドレスがありません（設定 › リグ）
 Radio non collegata: {0} (ritento)	リグ未接続：{0}（再試行します）
 WinKeyer pronto	WinKeyer 準備完了
+lettera per lettera	1 文字ずつ
 Keyer CW: {0}	CW キーヤー：{0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT ポートは Hamlib が開いています：同じポートで DTR/RTS を使うには内部ブリッジを有効にしてください。
-Rotore: {0}	ローテーター：{0}
-Rotore → {0}° (automatico)	ローテーター → {0}°（自動）
-Nessun rotore configurato	ローテーターが設定されていません
-Direzione sconosciuta (serve il locatore)	方向不明（ロケーターが必要）
-Rotore → {0}°	ローテーター → {0}°
 Nessuna radio (Impostazioni › Radio)	リグなし（設定 › リグ）
 {0} · collegamento…	{0} · 接続中…
 {0} · errore: {1}	{0} · エラー：{1}
@@ -238,8 +251,7 @@ Segnale già centrato	信号はすでに中央です
 Segnale centrato: era a {0} Hz dai toni	信号を中央に合わせました：トーンから {0} Hz ずれていました
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW キーヤーが設定されていません（設定 › リグ）：{0}
 In fonia i tasti F suonano i messaggi registrati	電話モードでは F キーで録音メッセージを再生します
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY の FSK が使えません（制御線またはポートが利用不可）：設定 › リグ を確認するか AFSK を選んでください
-Libreria RTTY (yartty) non trovata	RTTY ライブラリ（yartty）が見つかりません
+TUNE: la radio remota ora non può trasmettere	TUNE：リモートリグは現在送信できません
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE：CW キーヤー（DTR/RTS、WinKeyer、オーディオ）または CAT 接続のリグが必要です
 F{0} in coda ({1})	F{0} を待機列に追加（{1}）
 Messaggio vocale: {0}	音声メッセージ：{0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY を使用できません：{0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 未接続：UDP ポート {0} は別のプログラム（JTAlert、GridTracker、別のロガー、開いたままの YA-CONTEST）が占有しています。そのプログラムを閉じるか、WSJT-X とここ（設定 › ネットワーク）の両方でマルチキャストアドレス 224.0.0.1 を使えば、すべてのプログラムが受信できます。
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log：メールアドレス、パスワード、コールサイン、API キーのいずれかがありません（設定 › ネットワーク）
 Registrato da {0}: {1}	{0} が記録：{1}
-Rotore fermo	ローテーター停止
 Cluster non collegato	クラスター未接続
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	セルフスポットを送信しました：{0} — 規約で認められているか確認してください
 Al cluster: {0}	クラスターへ：{0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	コンテストで使うコール�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	このコンテストでは 6 文字のロケーターを送ります：全桁を入力してください（例：JN70DN）。
 In questo contest serve il locatore: scrivilo, es. JN70.	このコンテストにはロケーターが必要です：入力してください（例：JN70）。
 solo 5NN	5NN のみ
+automatico (secondo la radio)	自動（リグに合わせる）
+a parole intere	単語単位
 ESM (come N1MM)	ESM（N1MM と同じ）
 Stile CT/QARTest	CT/QARTest 方式
-Gira da solo verso la stazione quando il suo locatore è noto	相手局のロケーターが分かると自動でその方向に回る
 TCI (SunSDR e compatibili)	TCI（SunSDR と互換機）
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO（Winrad/HDSDR の DLL、Windows のみ）
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	リグのスペクトラム（Icom、Kenwood、Yaesu のスコープ、IP-TRX-CTRL）
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT ポート（DTR/RTS）
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	空欄＝CW が DTR/RTS なら CW のポート（例：COM2 のインターフェース：DTR ＝ CW、RTS ＝ PTT）、それ以外は CAT のポート。
 Manipolazione CW	CW キーイング
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio ＝ リグへの CW トーン（USB/AM/FM）。cat ＝ 対応していればリグが CAT 経由で CW を送出。
+Tastiera CW via CAT	CAT 経由の CW キーボード
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat のときに有効です。Yaesu は単語単位でしか送信しません：各単語はスペースを入力するか、少し間があくと送出されます。Icom、Kenwood、Elecraft は 1 文字ずつでも受け付けます。
+Registro dettagliato	詳細ログ
+Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT 経由の CW で送出した内容を、時刻とエラーとともに記録する
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi フォルダーの dettaglio.log ファイル：リグの問題を調べるときに使います。通常はオフ。
 Porta CW / Winkeyer	CW / WinKeyer ポート
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	空欄＝PTT が別のポートの DTR/RTS なら PTT のポート（例：COM5 のインターフェース：DTR ＝ CW、RTS ＝ PTT）、それ以外は CAT のポート。
 Velocità CW (WPM)	CW 速度（WPM）
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	許可バンドに戻ったら OPER に戻す（プログラムが STBY にした場合で、アラームがないときのみ）
 Avvisa quando la banda non è del contest aperto (solo avviso)	開いているコンテストのバンドでないとき警告する（警告のみ）
 Rotore	ローテーター
-Tipo	種類
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot ＝ 同じ PC の YA-ROT（UDP 127.0.0.1:12000、現在位置も受信）、pstrotator ＝ PstRotator、n1mm ＝ N1MM 形式（12040）。Alt+L で相手局の方向に、Alt+Shift+L でロングパスに回します。
-Modello Hamlib rotore	Hamlib のローテーター機種
-Porta rotore	ローテーターのポート
-Indirizzo UDP	UDP アドレス
-Corsa massima (gradi)	最大回転範囲（度）
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 ＝ オーバーラップなしのローテーター。オーバーラップ対応のローテーターは 450 まで（例：GS-232 付き Yaesu G-450/G-1000、SPID）：360° を超えても最短の経路で回ります。GS-232、SPID、EasyComm、Hamlib に有効です（Hamlib の機種が 359° 超を受け付けるか確認してください）。PstRotator と YA-ROT はオーバーラップを自分で処理します。
-Rotazione automatica	自動回転
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	任意：入力が少し止まると、コールサインのロケーター（入力欄、コールヒストリー、KST チャット）の方向にローテーターを回します。Alt+L で手動でも回せます。
+Rotori d'antenna…	アンテナローテーター…
+Rotori	ローテーター
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	1～4 台のローテーター。バンド、禁止範囲、オーバーラップ、メインウィンドウのパネルを設定します。設定 › アンテナローテーター メニューからも開けます。
 nessuna radio	リグなし
 porta COM / USB (Hamlib)	COM / USB ポート（Hamlib）
 Icom in rete LAN	LAN 接続の Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	自動改行
 A capo prima e dopo ogni macro RTTY (consigliato)	各 RTTY メッセージの前後で改行（推奨）
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	MMTTY やコンテスト用プログラムと同じ：送信のたびに、受信側で新しい行から始まります。テキスト中の {CR} ＝ その位置で改行。
+Riquadro del testo libero	フリーテキスト欄
+Trasmetti mentre scrivo	入力しながら送信
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	最初の文字で PTT が入り、文字はすぐに送出されます。Enter で最後の文字の後に終了、Esc で停止。オフ：入力してから Enter で送信します。
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	WavPTT と同じ電話（SSB）：キーごとに 1 つの WAV ファイル。送信中に押すと待機列に入ります（50 ms、PTT 保持）。Esc で中断
 Volume	音量
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	対数：0 ＝ 無音、1 ≈ ファイルのまま、50 ≈ ×32、100 ＝ ×1000。最大値を超えるピークは制限されます。
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	メッセージ（CW、RTTY）または
 ferma la trasmissione (anche TUNE e CQ automatico)	送信を停止（TUNE と自動 CQ も）
 tune (solo CW)	TUNE（CW のみ）
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW 速度 +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW 速度 +2 / −2 WPM（マウスでは TUNE の横の − と +、またはホイール）
 velocità CW −2 / +2 WPM	CW 速度 −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K または Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW では CW キーボード（Enter で閉じる、Esc で停止）、RTTY では自由テキスト欄
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB のノイズ低減（RNNoise）：オン / オフ — PC に接続したヘッドホンからだけ聞こえます
 gira il rotore verso la stazione	ローテーターを相手局の方向に回す
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	ローテーターを停止
+ferma tutti i rotori	すべてのローテーターを止める
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	ローテーターを相手局へ / ロングパス
+rotori della banda verso la stazione / percorso lungo	そのバンドのローテーターを相手局の方向へ / ロングパス
 CLUSTER E BAND MAP	クラスターとバンドマップ
 band map: appare / scompare	バンドマップ：表示 / 非表示
 Ctrl+Su / Ctrl+Giù	Ctrl+↑ / Ctrl+↓
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	カスタム（オフ�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	カスタム：各パネルを選んだゾーンに置きます。同じゾーンに複数のパネルを置くとタブになります。ゾーンの境界はマウスでドラッグでき、サイズは保存されます。
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW テキストはデジタルモードと、デコーダー使用時の CW でのみ表示されます。QTC は QTC のあるコンテストでのみ表示されます。
 Ripristina le zone di serie	既定のゾーンに戻す
-Scrivi: i caratteri partono subito	入力してください：文字はすぐに送出されます
+Scrivi: il testo parte subito	入力：テキストはすぐに送出されます
 Tastiera CW	CW キーボード
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT オン · Enter または Ctrl+K：最後の文字の後に閉じる · Esc：すぐに停止
 Macro {0} {1}	{0} メッセージ {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	数字の上でホイール＝その桁でリグを同調
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	クリック：コンテストの次のモード（HF では RTTY も） · 右クリック：すべてのモード（CW、SSB、RTTY、PSK、FT8、FT4、FM） · またはコールサイン欄に RTTY、CW、SSB… と入力して Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	調整用キャリア（秒数は 設定 › リグ）。もう一度押すか ESC で停止します。
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW 速度：− と + で 1 WPM ずつ変更、ホイールも同じ。PgUp / PgDn は 2 ずつ
 Nuovo contest…	新規コンテスト…
 Apri log…	ログを開く…
 Log di stazione	局のログ
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	すべて表示（フィルター解除）
 Filtri ({0})	フィルター（{0}）
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	フィルター有効：{0} スポットを非表示（CQ 用の空き周波数の計算には含まれます）
 Filtri della band map e del panadapter	バンドマップとパンアダプターのフィルター
+Togli {0}	{0} を削除
+Togli tutti gli spot dei {0}	{0} のスポットをすべて削除
+Togli tutti gli spot	すべてのスポットを削除
 Nessuno spot da mostrare: {0} nascosti dai filtri.	表示するスポットがありません：{0} 件がフィルターで非表示。
 Nessuno spot su questa banda.	このバンドにスポットはありません。
 Cluster non collegato (in collegamento…).	クラスター未接続（接続中…）。
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	受信テキストに表示するデコーダー：C（DeepRTTY）、A、B
 Decoder	デコーダー
 Aiuti	補助機能
+Cancella il testo	テキストを消去
 Serie, es. 12/7	シリーズ、例：12/7
 Prepara dal log	ログから準備
 Manda tutto	すべて送る
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	累計：{0} QSO · {1} 点{2}
  · punteggio {0}	 · スコア {0}
 ora non ancora arrivata	まだ来ていない時間です
 Log precedente alla stessa ora: {0} QSO · {1} punti	以前のログの同じ時間：{0} QSO · {1} 点
+YA-ROT su questo PC (UDP)	この PC の YA-ROT（UDP）
+YA-ROT server in rete (rotctld)	ネットワーク上の YA-ROT サーバー（rotctld）
+Stazione remota (IP-TRX-CTRL)	リモート局（IP-TRX-CTRL）
+PstRotator (UDP)	PstRotator（UDP）
+Formato N1MM (UDP)	N1MM 形式（UDP）
+di serie	既定
+verde	緑
+viola	紫
+Rotori d'antenna	アンテナローテーター
+Opzioni	オプション
+Pannello	パネル
+Mostra il pannello dei rotori	ローテーターのパネルを表示する
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	リグ表示帯の下の 1 行。ローテーターが 1 台以上あるときだけ表示します：位置、目標、→ DX、ロングパス、STOP、角度の手入力。パネルがなくても Alt+L、Alt+Shift+L、Ctrl+Shift+B（全台 STOP）は使えます。
+Rotazione automatica	自動回転
+Gira da solo verso la stazione quando il suo locatore è noto	相手局のロケーターが分かると自動でその方向に回る
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	任意：入力が少し止まると、コールサインのロケーター（入力欄、コールヒストリー、KST チャット）の方向にローテーターを回します。Alt+L で手動でも回せます。
+Rotore bloccato (secondi)	ローテーターのロック検出（秒）
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	ローテーターに指示を出してもこの時間位置が変わらなければ、プログラムが停止して警告します。0 ＝ 監視オフ。
+Giro più lungo (secondi)	最長回転時間（秒）
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	この時間が過ぎるとローテーターは必ず停止します。遅いローテーターは 1 回転に 60～100 秒かかります。0 ＝ 監視オフ。
+Rotore {0}	ローテーター {0}
+Acceso	オン
+Tipo	種類
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	この PC の YA-ROT：YA-ROT で「PstRotator」の受信をオンにしてください。YA-ROT サーバー：1 台目はポート 4533、2 台目は 4534…。リモート局：リグと同じ接続を使います（サーバー 0.6.5 以降）。
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	短い名前。例：「HF」や「144」。空欄 ＝ 種類の名前。リモート局ではサーバーで付けた名前。
+Colore	色
+Lancetta e lobo sulla mappa.	地図上の針とローブ。
+Porta COM	COM ポート
+Modello Hamlib	Hamlib モデル
+Indirizzo (host:porta)	アドレス（ホスト:ポート）
+Vuoto = indirizzo di serie del tipo.	空欄 ＝ その種類の既定アドレス。
+Rotore del server	サーバーのローテーター
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	「すべて」はリモート局のローテーターを、サーバーで設定したオフセット付きでまとめて回します。
+Scostamento con «Tutti» (gradi)	「すべて」のときのオフセット（度）
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	複数のローテーターをまとめて回すときに加える角度：逆向きに取り付けたアンテナなら 180。単独で指示したときは指示どおりの方向へ回ります。
+Correzione della lettura (gradi)	読み取り値の補正（度）
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	真の方位 ＝ 読み取り値 ＋ 補正。取り付けがずれている、または校正が合っていないローテーター用。
+Inizio della corsa (gradi)	回転範囲の始点（度）
+Fine della corsa (gradi)	回転範囲の終点（度）
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 ＝ オーバーラップなしのローテーター。オーバーラップ付き（GS-232、SPID、EasyComm、Hamlib）は 450 まで：プログラムは最短経路をとります。回転範囲と端の位置は直接制御するローテーターに適用されます。YA-ROT、PstRotator、リモートサーバーは回転範囲を自分で管理します。
+Fine corsa	回転の端
+a Sud (il rotore attraversa il nord)	南（ローテーターは北を通過する）
+Settori vietati	禁止範囲
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	時計回りに「始点-終点」、「;」で区切ります：ローテーターはそこへ向かず、直接制御の場合は横切ることもありません（鉄塔、樹木、ケーブル）。YA-ROT、PstRotator、N1MM、リモートサーバーでは目標だけを確認します。
+Larghezza del lobo (gradi)	ローブの幅（度）
+Solo per il disegno sulla mappa.	地図の表示にだけ使います。
+bidirezionale (dipolo rotativo): basta mezzo giro	双方向（ロータリーダイポール）：半回転で足ります
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L は使用中のバンドのローテーターだけを回します。チェックなし ＝ すべてのバンド。
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	ローテーター {0}：禁止範囲は次のように書きます：300-20; 90-110
+Rotore {0}: scegli la porta COM	ローテーター {0}：COM ポートを選んでください
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	ローテーター {0}：回転範囲の終点は始点より後でなければなりません
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	同調クロス：マークが横、スペースが縦。まっすぐ十字に交わる 2 つの楕円＝正しい同調。傾いている場合はリグの周波数を動かしてください（またはウォーターフォールの 2 本の線の中間をクリック）
 Invia di nuovo anche i QSO già inviati	送信済みの QSO も再送信
 Invia	送信
@@ -1744,6 +1814,29 @@ blu notte	ナイトブルー
 Scambio	ナンバー
 Mio call	自局コール
 Suo call	相手コール
+Sblocca ROS	SWR ロック解除
+gradi	度
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	リモートリグのフィルター幅：リグの実際の値を表示します。クリックで変更
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	SWR が高いためサーバーが送信を止めました。アンテナを確認してからロックを解除してください
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	操作するローテーター。「すべて」＝ 使用中のバンドのもの、それぞれのオフセット付き
+Gira verso la stazione nel campo nominativo (Alt+L)	コールサイン欄の局の方向へ回す（Alt+L）
+Percorso lungo (Alt+Maiusc+L)	ロングパス（Alt+Shift+L）
+Ferma tutti i rotori (Ctrl+Maiusc+B)	すべてのローテーターを止める（Ctrl+Shift+B）
+Scrivi i gradi e premi Invio	角度を入力して Enter を押してください
+Rotore: scrivi un numero da 0 a 360	ローテーター：0～360 の数値を入力してください
+Gira solo questo rotore verso la stazione nel campo nominativo	このローテーターだけをコールサイン欄の局の方向へ回す
+Ferma solo questo rotore	このローテーターだけを止める
+BLOCCATO	ロック
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	停止しました：位置が変わりませんでした
+Fermato: girava da troppo tempo	停止しました：回転時間が長すぎました
+Alt+L muove questo rotore	Alt+L はこのローテーターを回します
+Non serve la banda in uso: Alt+L non lo muove	使用中のバンドの対象外：Alt+L では回りません
+Radio remota	リモートリグ
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	アンテナチューナー：リグが対応を通知していないか、サーバーが 0.6.3 より古いバージョンです
+Accordatore d'antenna inserito: clic per escluderlo	アンテナチューナーはオン：クリックでオフ
+Accordatore d'antenna escluso: clic per inserirlo	アンテナチューナーはオフ：クリックでオン
 Il contest è iniziato	コンテストが始まりました
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ログには開始（{1} UTC）前の {0}。\n\nアーカイブするとログから外れ、シリアルナンバーは 001 から再開します。ログの完全なコピーが元のファイルと同じ場所に残ります。開始後の QSO は、すでに送った番号のままログに残ります。
 c'è 1 QSO fatto	QSO が 1 件あります
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL サーバー未接続
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL：受信のみ（送信権は {0}）
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL：送信は許可されていません{0}
 CW attraverso IP-TRX-CTRL{0}	IP-TRX-CTRL 経由の CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	サーバーにこのローテーターがありません（ローテーターを設定した IP-TRX-CTRL 0.6.5 以降が必要）
+sei in solo ascolto: i rotori remoti si possono solo fermare	受信のみのモードです：リモートのローテーターは停止だけできます
 Risposta di sessione non valida	セッションの応答が無効です
 Il server non conosce la chiave di abbinamento	サーバーがペアリングキーを認識しません
 Risposta di abbinamento non valida	ペアリングの応答が無効です

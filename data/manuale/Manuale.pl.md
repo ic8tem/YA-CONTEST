@@ -145,6 +145,8 @@ Od góry do dołu:
 - **Przycisk emisji**. Kliknięcie: następna emisja spośród przewidzianych w zawodach; na KF przechodzi się także przez RTTY, gdy zawody jej nie przewidują (ostrzeżenie przypomina, że takie QSO dają 0 punktów). Prawy przycisk: wszystkie emisje (CW, SSB, RTTY, PSK, FT8, FT4, FM). Emisja nieprzewidziana w regulaminie jest oznaczona «non previsto dal regolamento: QSO a 0 punti» (nieprzewidziane w regulaminie: QSO za 0 punktów).
 - **RUN / S&P**. Kliknięcie: przełącza między nimi (także Alt+U). W trybie RUN przycisk jest żółty.
 - **TUNE**: nośna do strojenia (rozdział 10). Podczas strojenia przycisk zmienia kolor i odlicza sekundy.
+- **− 28 WPM +** (tylko w CW, obok TUNE): prędkość CW myszą, 1 WPM na kliknięcie lub kółkiem; PgUp / PgDn o 2.
+- **Panel stacji** (opcjonalny): jeden wiersz pod paskiem, tylko gdy jest rotor (rozdział 10, «Rotory») lub zdalne radio z IP-TRX-CTRL.
 - **Stan radia**: nazwa radia i stan połączenia, split, RIT, kluczownik i prędkość CW, azymut rotora, ewentualne błędy RTTY.
 - **Pasma zawodów** (po prawej, najwyżej 10). Bieżące pasmo jest wyróżnione; dla wpisywanego znaku pozostałe pasma są pokolorowane: mnożnik, nowy, duplikat (przekreślony). Kliknięcie pasma: QSY na ostatnią częstotliwość użytą na tym paśmie w bieżącej emisji, a w przeciwnym razie na typową częstotliwość.
 
@@ -513,6 +515,8 @@ Przy DTR/RTS, jeśli PTT używa tej samej linii co kluczownik, osobne PTT nie je
 
 **Prędkość.** PgUp / PgDn: ±2 WPM, od razu także w kluczowniku (od 10 do 60 WPM). Prędkość jest zapamiętywana. W makrach `<` i `>` zmieniają ją na odcinku.
 
+**CW przez CAT.** Prędkość z YA-CONTEST trafia także do kluczownika radia, jeśli przyjmuje ono polecenie; w przeciwnym razie zostaje ta ustawiona w radiu. Radia **Yaesu** (np. FTDX10, FT-891) nadają tylko całe słowa: to, co piszesz na klawiaturze CW, wychodzi po spacji lub po krótkiej przerwie, a każde słowo czeka na koniec poprzedniego. Icom, Kenwood i Elecraft przyjmują także pojedyncze litery. **Klawiatura CW przez CAT** (Ustawienia › Radio, kluczownik i audio) pozwala wybrać: automatycznie, litera po literze, całymi słowami. Jeśli coś nie działa, włącz **Dziennik szczegółowy**: plik `dettaglio.log` w folderze diagnostyki mówi, co wyszło, kiedy i z jakim błędem.
+
 **Waga.** **Peso del CW** (Waga CW): 50 = normalna (kreska = 3 kropki), wyżej = cięższe znaki, od 25 do 75. Dotyczy DTR/RTS, WinKeyer i audio.
 
 **Esc** natychmiast zatrzymuje nadawanie, niezależnie od tego, gdzie jest fokus.
@@ -524,9 +528,9 @@ Nadany tekst pojawia się na czerwono w panelu **Testo ricevuto** (Tekst odebran
 Tylko w CW. **Ctrl+K** lub **Alt+K** otwiera okienko **Tastiera CW** (Klawiatura CW):
 
 - przy otwarciu włącza się PTT (po sprawdzeniu pracy wielooperatorskiej i wzmacniacza);
-- każdy wpisany znak jest od razu nadawany; kasowanie nie cofa już nadanego;
+- każdy wpisany znak jest od razu nadawany (przy CW przez CAT w radiach Yaesu — każde słowo); kasowanie nie cofa już nadanego;
 - **Enter** lub ponownie **Ctrl+K** / **Alt+K** zamyka okienko po ostatnim znaku w kolejce i wyłącza PTT;
-- **Esc** natychmiast zatrzymuje nadawanie i zamyka okienko;
+- **Esc** natychmiast zatrzymuje nadawanie i zamyka okienko, także podczas czekania na ostatnie słowo;
 - nadany tekst pojawia się na czerwono w Testo ricevuto, w miarę nadawania.
 
 W RTTY **Ctrl+K** / **Alt+K** przenosi natomiast kursor do pola wolnego tekstu (patrz rozdział RTTY).
@@ -592,6 +596,8 @@ Pod tekstem odebranym, tylko w RTTY, jest pole na 2–3 wiersze do wpisywania wo
 | Shift+Enter | nowy wiersz wewnątrz pola, bez nadawania |
 | Esc | czyści pole |
 | Ctrl+K, Alt+K | w RTTY przenoszą kursor do pola |
+
+**Nadawaj podczas pisania** (opcjonalne, okno makr, sekcja RTTY): PTT włącza się przy pierwszym znaku, a litery wychodzą od razu, bez czekania na Enter. **Enter** (lub **TX**) kończy po ostatniej, **Esc** zatrzymuje wszystko; po 20 sekundach bez pisania nadawanie kończy się samo. Kasowanie nie cofa już nadanego. W FSK, gdy nie piszesz, wychodzą znaki spoczynkowe, które utrzymują synchronizację u odbierającego; w AFSK tekst wychodzi grupami, a w przerwach nie ma tonu.
 
 ### Odbiór
 
@@ -660,6 +666,8 @@ Pomysł z 2Tone (G3YYD). W zawodach znaki i wymiany się powtarzają («IC8TEM I
 | prawy przycisk na słowie | litery ↔ cyfry (np. «TOO» → «599», «QPQ» → «101»); ponownie — powrót do postaci odebranej |
 
 Słowa przekształcone prawym przyciskiem pojawiają się na pomarańczowo.
+
+**Czyszczenie tekstu.** W CW **prawy przycisk** na Tekście odebranym, a w RTTY prawy przycisk z dala od słów, otwiera menu **Wyczyść tekst**.
 
 **Znaki w kolejce.** Gdy pracujesz z jedną stacją, **Ctrl + klik** na innym znaku ustawia go w kolejce, w wierszu nad tekstem dowolnym, w kolorach band mapy. W RUN po zapisaniu QSO następny sam trafia do pola; po naciśnięciu Enter (ESM) zamiast F3 idzie jeden komunikat: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik na czekającym znaku: od razu do pola; prawy przycisk: usunięcie. Stacje już zrobione nie wchodzą; zmiana emisji lub częstotliwości o więcej niż 1 kHz opróżnia wiersz.
 
@@ -858,6 +866,13 @@ Z **IP-TRX-CTRL** (program IC8TEM) komputer obok radia działa jako **serwer**: 
 
 > ℹ Ważne: Audio zdalnego radia słychać tylko w słuchawkach lub głośnikach **podłączonych do komputera**. Radio jest daleko: jego gniazdo słuchawkowe i głośnik są na stacji.
 
+**Sterowanie zdalnym radiem.** W panelu pod paskiem radia, dopóki serwer jest połączony, są:
+- **ATU**: skrzynka antenowa radia, włączona lub wyłączona (serwer 0.6.3 lub nowszy; nieaktywne, jeśli radio jej nie zgłasza);
+- **FIL**: szerokość filtra, którą radio naprawdę ma; kliknij, aby ją zmienić;
+- **Odblokuj SWR**: pojawia się, gdy serwer zatrzymał nadawanie z powodu wysokiego SWR. Sprawdź antenę, potem odblokuj.
+
+Jeśli skrzynka antenowa jest dostępna, przycisk **TUNE** uruchamia strojenie zdalnego radia. Z serwerem **0.6.3** strojenie może zablokować nadawanie na kilka minut: zaktualizuj serwer do 0.6.4. Rotory stacji zdalnej opisano w sekcji «Rotory» (serwer 0.6.5 lub nowszy).
+
 **Bez QSY podczas nadawania.** Podczas nadawania (PTT programu lub radio nadające według serwera) częstotliwość, emisja i split się nie zmieniają: program informuje o tym komunikatem. Serwer też odmawia (opcja «brak zmian częstotliwości podczas nadawania» w IP-TRX-CTRL).
 
 **Przygotowanie serwera (raz).**
@@ -1049,7 +1064,7 @@ Sekcja **Amplificatore** (Wzmacniacz) okna radia:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM seria S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 lub sieć |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 lub sieć |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 lub sieć |
 | FlexRadio PowerGenius XL | sieć |
@@ -1138,19 +1153,36 @@ Skróty: **SP5** = wyłącz wzmacniacz na 5 minut i spróbuj ponownie; **RPA** =
 
 ### Rotory
 
+Od jednego do czterech rotorów, w **Ustawienia › Rotory antenowe…**. Rotor skonfigurowany w poprzednich wersjach sam staje się rotorem 1. Bez rotorów okno główne pozostaje takie jak wcześniej.
+
 | Typ | Połączenie |
 |---|---|
-| hamlib | model rotora w Hamlib, port |
-| gs232, spid, easycomm, prosistel, dcu1 | port szeregowy |
-| ya-rot | YA-ROT na tym samym komputerze: polecenia UDP na porcie 12000 i zwrotna pozycja na 12001 (w YA-ROT musi być włączony nasłuch «PstRotator»); za YA-ROT może stać dowolny rotor |
-| pstrotator | polecenia UDP do PstRotator (domyślnie 127.0.0.1:12000) |
-| n1mm | format UDP N1MM (port 12040) |
+| YA-ROT na tym PC | polecenia UDP na porcie 12000 i zwrotna pozycja na 12001 (w YA-ROT musi być włączony nasłuch «PstRotator») |
+| YA-ROT serwer w sieci | protokół rotctld: port 4533 dla pierwszego rotora, 4534 dla drugiego… |
+| Stacja zdalna (IP-TRX-CTRL) | rotor 1–4 serwera albo wszystkie razem, przez to samo połączenie co radio (serwer 0.6.5 lub nowszy) |
+| Hamlib | model rotora w Hamlib i port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | port szeregowy |
+| PstRotator | polecenia UDP (domyślnie 127.0.0.1:12000) |
+| Format N1MM | UDP, port 12040 |
 
-**Obrót automatyczny** (opcjonalny, pole w Impostazioni › Radio (Ustawienia › Radio), zakładka Rotore (Rotor)): gdy lokator stacji z pola znaku jest znany (wpisany, z call history lub z czatu KST), po 1,2 sekundy bez pisania rotor sam obraca się w jej stronę; nie rusza się przy różnicach poniżej 3°.
+**Dla każdego rotora**: nazwa, kolor (wskazówka i wiązka na mapie), **obsługiwane pasma** (nic nie zaznaczono = wszystkie), szerokość wiązki, antena dwukierunkowa, korekta odczytu, **przesunięcie** przy wspólnym obracaniu (180 = antena zamontowana tyłem).
 
-**Alt+L** obraca rotor w kierunku stacji z pola znaku (z azymutu kraju lub z lokatora); **Alt+Shift+L** droga długa. Azymut pojawia się w stanie radia i na mapie lokatorów.
+**Panel.** Jeden wiersz pod paskiem radia: po lewej sterowany rotor (**Wszystkie** = rotory używanego pasma), stopnie do wpisania ręcznie, **→ DX**, **LP** (długa droga) i **STOP**; dalej pole dla każdego rotora z różą, pozycją, celem i, jeśli jest ich więcej niż jeden, własnymi **→ DX** i **STOP**. Wyłącza się go w zakładce **Opcje**.
 
-**Rotory z overlapem.** Niektóre rotory obracają się ponad pełny obrót, do 450° (np. Yaesu G-450/G-800/G-1000 z GS-232, wiele SPID). W **Impostazioni › Radio, linguetta Rotore** (Ustawienia › Radio, zakładka Rotor) **Corsa massima (gradi)** (Maksymalny zakres (stopnie)) wynosi od 360 (domyślnie: bez overlapu) do 450. Powyżej 360 program wybiera **najkrótszą drogę** od bieżącej pozycji: jeśli antena jest na 400° (czyli 40° w overlapie), a prosisz o 30°, rotor idzie na 390° zamiast cofać się o 370°; z 350° w stronę 10° przechodzi przez północ i staje na 370°. Cel, który z +360° przekroczyłby zakres, pozostaje zwykły. Jeśli rotor nie podaje swojej pozycji, obowiązuje ostatnia zadana. Dotyczy gs232, spid, easycomm i hamlib (w Hamlib sprawdź, czy model przyjmuje więcej niż 359°); PstRotator i YA-ROT obsługują overlap same, prosistel i dcu1 zostają między 0 a 360°.
+| Klawisz | Działanie |
+|---|---|
+| Alt+L / Alt+Shift+L | obraca rotory pasma w stronę stacji z pola znaku / długa droga |
+| Ctrl+Shift+B | **zatrzymuje wszystkie rotory** |
+
+**Sektory zabronione.** Wpisuje się je w stopniach, zgodnie z ruchem wskazówek zegara, rozdzielone «;»: `300-20; 90-110`. Rotor tam nie wjeżdża, a jeśli jest sterowany bezpośrednio, wybiera drogę, która przez nie nie przechodzi; jeśli takiej nie ma, nie rusza się, a program o tym informuje. Przy YA-ROT, PstRotator, formacie N1MM i serwerze zdalnym sprawdzany jest tylko cel, bo o drodze decydują one same.
+
+**Bezpieczeństwo.** Jeśli rotor dostał polecenie, ale pozycja nie zmienia się przez 10 sekund, albo obraca się dłużej niż 120 sekund, program zatrzymuje go i ostrzega (**Zablokowany rotor** i **Najdłuższy obrót**, 0 = kontrola wyłączona). Potrzebny jest rotor, który podaje swoją pozycję.
+
+> ℹ Ważne: STOP i kontrole programu nie zastępują wyłączników krańcowych rotora.
+
+**Obrót automatyczny** (opcjonalny, zakładka **Opcje**): gdy lokator stacji z pola znaku jest znany (wpisany, z call history lub z czatu KST), po 1,2 sekundy bez pisania rotor sam obraca się w jej stronę; nie rusza się przy różnicach poniżej 3°.
+
+**Zakres i overlap.** Początek i koniec zakresu to domyślnie 0 i 360°. Niektóre rotory obracają się ponad pełny obrót, do 450° (np. Yaesu G-450/G-800/G-1000 z GS-232, wiele SPID): gdy **Koniec zakresu** przekracza 360, program wybiera **najkrótszą drogę** od bieżącej pozycji. Jeśli antena jest na 400° (czyli 40° w overlapie), a prosisz o 30°, rotor idzie na 390° zamiast cofać się o 370°; z 350° w stronę 10° przechodzi przez północ i staje na 370°. Dotyczy GS-232, SPID, EasyComm i Hamlib (sprawdź, czy model przyjmuje więcej niż 359°). **Ogranicznik na południu** jest dla rotorów, które przechodzą przez północ. YA-ROT, PstRotator i serwer zdalny same obsługują zakres.
 
 ### SO2R: urządzenie OTRSP
 
@@ -1476,7 +1508,7 @@ Po OK zawody otwierają się ponownie, a punkty są przeliczane.
 
 **SO2R (dispositivo OTRSP)** (SO2R, urządzenie OTRSP): Dispositivo (urządzenie; domyślnie brak), Porta COM del dispositivo (port COM urządzenia), Velocità (prędkość; 9600), Cuffie (słuchawki; domyślnie tylko radio z fokusem), Banda al dispositivo (pasmo do urządzenia; wyłączone) i przycisk **Prova manuale…** (Test ręczny…). Szczegóły w rozdziale 10, «SO2R: urządzenie OTRSP».
 
-**Rotore** (Rotor): Tipo (typ), Modello Hamlib rotore (model rotora w Hamlib), Porta rotore (port rotora), Indirizzo UDP (adres UDP; domyślnie 127.0.0.1:12000), Corsa massima (maksymalny zakres; stopnie, 360–450, domyślnie 360: powyżej 360 overlap, rozdział 10).
+**Rotory antenowe**: osobne okno (**Ustawienia › Rotory antenowe…**), z zakładką Opcje i czterema zakładkami Rotor (rozdział 10).
 
 ### Sieć (Rete)
 
@@ -1527,7 +1559,7 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | Alt+E | zamyka program |
 | Ctrl+A | pokazuje lub ukrywa mapę pasma / klaster |
 | Ctrl+O | godziny aktywności i przerwy (rozdział 5) |
-| Ctrl+B / Ctrl+Shift+B | obraca rotor w stronę stacji / zatrzymuje rotor |
+| Ctrl+B / Ctrl+Shift+B | obraca rotory pasma w stronę stacji / zatrzymuje wszystkie rotory |
 | Ctrl+Shift+F | filtr radia wąski / szeroki w CW, RTTY i SSB (rozdział 10) |
 | Ctrl+Shift+N | redukcja szumów w SSB (RNNoise) włączona / wyłączona; słychać ją tylko w słuchawkach podłączonych do komputera (rozdział 9) |
 | Alt+F3 | spot do klastra dla znaku w polu (lub dla ostatniego QSO) |
@@ -1581,6 +1613,9 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | kliknięcie | znak w Check partial | do pola znaku |
 | kliknięcie | spot | QSY, znak, S&P |
 | kliknięcie / Shift+kliknięcie / prawy przycisk | Testo ricevuto (tekst odebrany) | znak / wymiana / litery ↔ cyfry |
+| prawy przycisk | Tekst odebrany w CW albo z dala od słów w RTTY | menu «Wyczyść tekst» |
+| prawy przycisk | mapa pasma | usuwa spot pod kursorem, spoty z pasma lub wszystkie |
+| kliknięcie − i +, kółko | prędkość CW obok TUNE | ±1 WPM |
 | kliknięcie, kółko | wodospady | rozdziały 7 i 8 |
 
 ## 17. Regulaminy: comiesięczna kontrola i dołączone zawody
@@ -1648,6 +1683,7 @@ YA-CONTEST jest wolnym oprogramowaniem: GNU General Public License v3.0 lub nows
 | Stacja zdalna IP-TRX-CTRL | protokół, szyfrowanie, parowanie, kodek i skop Icom przejęte z IP-TRX-CTRL autorstwa IC8TEM (AGPL-3.0, ponownie użyte przez autora w YA-CONTEST na GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), na bazie libopus Xiph.Org i innych |
 | Italab | z PC Controller 1K autorstwa IC8TEM |
+| Podziękowania | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Redukcja szumów w SSB | RNNoise 0.1.1, autorzy Jean-Marc Valin, Xiph.Org i Mozilla (BSD-3-Clause, plik `RNNOISE-BSD.txt`) |
 | Kraje | cty.dat autorstwa AD1C (country-files.com) |

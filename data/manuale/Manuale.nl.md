@@ -145,6 +145,8 @@ Van boven naar beneden:
 - **Modusknop**. Klik: volgende modus uit die van de contest; op HF komt ook RTTY langs als de contest die modus niet kent (een melding herinnert eraan dat de QSO's 0 punten waard zijn). Rechtermuisknop: alle modi (CW, SSB, RTTY, PSK, FT8, FT4, FM). Een modus die het reglement niet toestaat, wordt gemarkeerd met «non previsto dal regolamento: QSO a 0 punti» (niet toegestaan door het reglement: QSO voor 0 punten).
 - **RUN / S&P**. Klik: wisselt tussen de twee (ook Alt+U). In RUN is de knop geel.
 - **TUNE**: draaggolf om af te stemmen (hoofdstuk 10). Tijdens het afstemmen verandert de knop van kleur en telt hij de seconden.
+- **− 28 WPM +** (alleen in CW, naast TUNE): de CW-snelheid met de muis, 1 WPM per klik of met het muiswiel; PgUp / PgDn met 2.
+- **Stationspaneel** (optioneel): een regel onder de strook, alleen als er een rotor is (hoofdstuk 10, «Rotors») of een externe radio met IP-TRX-CTRL.
 - **Status van de radio**: naam van de radio en status van de verbinding, split, RIT, keyer en CW-snelheid, azimut van de rotor, eventuele RTTY-fouten.
 - **Banden van de contest** (rechts, maximaal 10). De gebruikte band is gemarkeerd; voor de roepnaam die je aan het typen bent, zijn de andere banden gekleurd: multiplier, nieuw, dubbel (doorgestreept). Klik op een band: QSY naar de laatst gebruikte frequentie op die band in de huidige modus, anders naar een typische frequentie.
 
@@ -513,6 +515,8 @@ Met DTR/RTS wordt geen aparte PTT gebruikt als de PTT dezelfde lijn gebruikt als
 
 **Snelheid.** PgUp / PgDn: ±2 WPM, direct ook op de keyer (van 10 tot 60 WPM). De snelheid blijft opgeslagen. In de macro's veranderen `<` en `>` haar voor een stuk.
 
+**CW via CAT.** De snelheid van YA-CONTEST gaat ook naar de keyer van de radio, als die het commando accepteert; anders blijft de op de radio ingestelde snelheid gelden. **Yaesu**-radio's (bv. FTDX10, FT-891) zenden alleen hele woorden: wat je op het CW-toetsenbord typt, vertrekt bij de spatie of na een korte pauze, en elk woord wacht tot het vorige klaar is. Icom, Kenwood en Elecraft accepteren ook één letter tegelijk. **CW-toetsenbord via CAT** (Instellingen › Radio, keyer en audio) bepaalt de keuze: automatisch, letter voor letter, per heel woord. Werkt er iets niet, zet dan **Gedetailleerd logboek** aan: het bestand `dettaglio.log` in de diagnosemap vermeldt wat er is verzonden, wanneer en met welke fout.
+
 **Gewicht.** **Peso del CW** (CW-gewicht): 50 = normaal (streep = 3 punten), hoger = zwaardere tekens, van 25 tot 75. Geldt voor DTR/RTS, WinKeyer en audio.
 
 **Esc** stopt de uitzending direct, waar de focus ook staat.
@@ -524,9 +528,9 @@ De verzonden tekst verschijnt in rood in het paneel **Testo ricevuto** (Ontvange
 Alleen in CW. **Ctrl+K** of **Alt+K** opent het venstertje **Tastiera CW** (CW-toetsenbord):
 
 - bij het openen wordt de PTT ingeschakeld (na de controle van multi-operator en eindtrap);
-- elk teken dat je typt, gaat direct weg; wissen haalt niet terug wat al is verzonden;
+- elk teken dat je typt, gaat direct weg (bij CW via CAT op Yaesu-radio's elk woord); wissen haalt niet terug wat al is verzonden;
 - **Enter**, of nogmaals **Ctrl+K** / **Alt+K**, sluit het venstertje na het laatste teken in de wachtrij en laat de PTT los;
-- **Esc** stopt de uitzending direct en sluit;
+- **Esc** stopt de uitzending direct en sluit, ook terwijl op het laatste woord wordt gewacht;
 - de verzonden tekst verschijnt in rood in Testo ricevuto, terwijl hij wordt uitgezonden.
 
 In RTTY brengen **Ctrl+K** / **Alt+K** de cursor daarentegen naar het paneel voor vrije tekst (zie het hoofdstuk RTTY).
@@ -592,6 +596,8 @@ Onder de ontvangen tekst staat, alleen in RTTY, een paneel van 2–3 regels om v
 | Shift+Enter | nieuwe regel binnen het paneel, zonder te zenden |
 | Esc | maakt het paneel leeg |
 | Ctrl+K, Alt+K | brengen in RTTY de cursor naar het paneel |
+
+**Zenden tijdens het typen** (optioneel, macrovenster, onderdeel RTTY): de PTT sluit bij het eerste teken en de letters gaan meteen weg, zonder op Enter te wachten. **Enter** (of **TX**) sluit na de laatste, **Esc** stopt alles; na 20 seconden zonder typen wordt de uitzending vanzelf afgesloten. Wissen haalt niet terug wat al is verzonden. In FSK worden, als je niet typt, rusttekens gezonden die de ontvanger vergrendeld houden; in AFSK gaat de tekst in groepen weg en is er in de pauzes geen toon.
 
 ### Ontvangst
 
@@ -660,6 +666,8 @@ Idee uit 2Tone (G3YYD). In een contest worden roepnamen en uitwisselingen herhaa
 | rechtsklik op een woord | letters ↔ cijfers (bv. «TOO» → «599», «QPQ» → «101»); nogmaals: terug zoals ontvangen |
 
 Woorden die met de rechtermuisknop zijn omgezet, verschijnen in oranje.
+
+**Tekst wissen.** In CW opent de **rechtermuisknop** op de ontvangen tekst, en in RTTY de rechtermuisknop naast de woorden, het menu **Tekst wissen**.
 
 **Roepnamen in de wacht.** Terwijl je een station werkt, zet **Ctrl + klik** op een andere roepnaam die in de wacht, op een regel boven de vrije tekst, met de kleuren van de bandmap. In RUN gaat na het loggen de volgende vanzelf naar het veld; met Enter (ESM) gaat er één bericht uit in plaats van F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik op een wachtende roepnaam: nu naar het veld; rechtsklik: weg. Al gewerkte stations komen er niet in; bij een andere mode, of meer dan 1 kHz frequentiewijziging, wordt de regel geleegd.
 
@@ -858,6 +866,13 @@ Met **IP-TRX-CTRL** (programma van IC8TEM) is een pc naast de radio de **server*
 
 > ℹ Belangrijk: De audio van de remote radio is alleen te horen via de hoofdtelefoon of luidsprekers **aangesloten op de pc**. De radio staat ver weg: zijn hoofdtelefoonaansluiting en luidspreker zijn op het station.
 
+**Bediening van de externe radio.** In het paneel onder de radiostrook staan, zolang de server verbonden is:
+- **ATU**: antennetuner van de radio, in- of uitgeschakeld (server 0.6.3 of nieuwer; grijs als de radio er geen meldt);
+- **FIL**: de filterbreedte die de radio echt heeft; klik om die te wijzigen;
+- **SWR ontgrendelen**: verschijnt als de server het zenden heeft gestopt wegens hoge SWR. Controleer de antenne en ontgrendel daarna.
+
+Als de tuner beschikbaar is, start de knop **TUNE** het afstemmen van de externe radio. Met server **0.6.3** kan het afstemmen het zenden enkele minuten blokkeren: werk de server bij naar 0.6.4. De rotors van het externe station staan in de paragraaf «Rotors» (server 0.6.5 of nieuwer).
+
 **Geen QSY tijdens het zenden.** Tijdens het zenden (PTT van het programma of radio in zenden volgens de server) veranderen frequentie, mode en split niet: het programma meldt dat. Ook de server weigert het (optie «geen frequentiewijzigingen tijdens het zenden» van IP-TRX-CTRL).
 
 **De server voorbereiden (eenmalig).**
@@ -1049,7 +1064,7 @@ Sectie **Amplificatore** (Eindtrap) van het radiovenster:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM serie S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, of netwerk |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, of netwerk |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, of netwerk |
 | FlexRadio PowerGenius XL | netwerk |
@@ -1138,19 +1153,36 @@ Afkortingen: **SP5** = zet de versterker 5 minuten uit en probeer opnieuw; **RPA
 
 ### Rotors
 
+Eén tot vier rotors, in **Instellingen › Antennerotors…**. De rotor die in eerdere versies was ingesteld, wordt vanzelf rotor 1. Zonder rotors blijft het hoofdvenster zoals het was.
+
 | Type | Aansluiting |
 |---|---|
-| hamlib | Hamlib-model van de rotor, poort |
-| gs232, spid, easycomm, prosistel, dcu1 | seriële poort |
-| ya-rot | YA-ROT op dezelfde pc: UDP-commando's op poort 12000 en teruggemelde positie op 12001 (in YA-ROT moet het luisteren «PstRotator» aan staan); achter YA-ROT kan elke rotor zitten |
-| pstrotator | UDP-commando's naar PstRotator (standaard 127.0.0.1:12000) |
-| n1mm | UDP-formaat van N1MM (poort 12040) |
+| YA-ROT op deze pc | UDP-commando's op poort 12000 en teruggemelde positie op 12001 (in YA-ROT moet het luisteren «PstRotator» aan staan) |
+| YA-ROT-server via netwerk | rotctld-protocol: poort 4533 voor de eerste rotor, 4534 voor de tweede… |
+| Extern station (IP-TRX-CTRL) | rotor 1–4 van de server, of alle samen, via dezelfde verbinding als de radio (server 0.6.5 of nieuwer) |
+| Hamlib | Hamlib-model van de rotor en poort |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | seriële poort |
+| PstRotator | UDP-commando's (standaard 127.0.0.1:12000) |
+| N1MM-formaat | UDP, poort 12040 |
 
-**Automatisch draaien** (optioneel, vakje in Impostazioni › Radio (Instellingen › Radio), tabblad Rotore (Rotor)): als de locator van het station in het roepnaamveld bekend is (getypt, uit de call history of uit de KST-chat), draait de rotor na 1,2 seconde zonder typen vanzelf naar dat station; bij verschillen onder 3° beweegt hij niet.
+**Per rotor**: naam, kleur (wijzer en lob op de kaart), **bediende banden** (niets aangevinkt = alle), breedte van de lob, bidirectionele antenne, correctie van de aflezing, **verschuiving** voor als ze samen draaien (180 = achterstevoren gemonteerde antenne).
 
-**Alt+L** draait de rotor naar het station in het roepnaamveld (uit de azimut van het land of uit de locator); **Alt+Shift+L** lange weg. De azimut verschijnt in de status van de radio en op de locatorkaart.
+**Paneel.** Een regel onder de radiostrook: links de aangestuurde rotor (**Alle** = die van de gebruikte band), de graden om met de hand in te typen, **→ DX**, **LP** (lange weg) en **STOP**; daarna per rotor een vak met de windroos, de positie, het doel en, als er meer dan één is, een eigen **→ DX** en **STOP**. Uit te zetten op het tabblad **Opties**.
 
-**Rotors met overlap.** Sommige rotors draaien verder dan een volle slag, tot 450° (bv. Yaesu G-450/G-800/G-1000 met de GS-232, veel SPID). In **Impostazioni › Radio, linguetta Rotore** (Instellingen › Radio, tabblad Rotor) gaat de **Corsa massima (gradi)** (Maximale slag (graden)) van 360 (standaard: geen overlap) tot 450. Boven 360 neemt het programma de **kortste weg** vanaf de huidige positie: staat de antenne op 400° (dus 40° in de overlap) en vraag je 30°, dan gaat de rotor naar 390° in plaats van 370° terug te draaien; van 350° naar 10° gaat hij via het noorden en stopt op 370°. Een doel dat met +360° buiten de slag zou vallen, blijft het normale. Als de rotor zijn positie niet meldt, geldt de laatst gegeven. Geldt voor gs232, spid, easycomm en hamlib (controleer bij Hamlib of het model meer dan 359° accepteert); PstRotator en YA-ROT regelen de overlap zelf, prosistel en dcu1 blijven tussen 0 en 360°.
+| Toets | Wat het doet |
+|---|---|
+| Alt+L / Alt+Shift+L | draait de rotors van de band naar het station in het roepnaamveld / lange weg |
+| Ctrl+Shift+B | **stopt alle rotors** |
+
+**Verboden sectoren.** Je schrijft ze in graden, met de klok mee en gescheiden door «;»: `300-20; 90-110`. De rotor gaat er niet naartoe en kiest, als hij direct wordt aangestuurd, een weg die er niet doorheen loopt; is die er niet, dan beweegt hij niet en meldt het programma dat. Bij YA-ROT, PstRotator, het N1MM-formaat en de externe server wordt alleen het doel gecontroleerd, omdat die zelf de weg bepalen.
+
+**Veiligheid.** Als de rotor wordt aangestuurd maar de positie 10 seconden niet verandert, of als hij langer dan 120 seconden draait, stopt het programma hem en geeft het een melding (**Rotor geblokkeerd** en **Langste draai**, 0 = controle uit). Hiervoor is een rotor nodig die zijn positie meldt.
+
+> ℹ Belangrijk: STOP en de controles van het programma vervangen de eindschakelaars van de rotor niet.
+
+**Automatisch draaien** (optioneel, tabblad **Opties**): als de locator van het station in het roepnaamveld bekend is (getypt, uit de call history of uit de KST-chat), draait de rotor na 1,2 seconde zonder typen vanzelf naar dat station; bij verschillen onder 3° beweegt hij niet.
+
+**Draaibereik en overlap.** Begin en einde van het draaibereik lopen standaard van 0 tot 360°. Sommige rotors draaien verder dan een volle slag, tot 450° (bv. Yaesu G-450/G-800/G-1000 met de GS-232, veel SPID): met **Einde van het draaibereik** boven 360 neemt het programma de **kortste weg** vanaf de huidige positie. Staat de antenne op 400° (dus 40° in de overlap) en vraag je 30°, dan gaat de rotor naar 390° in plaats van 370° terug te draaien; van 350° naar 10° gaat hij via het noorden en stopt op 370°. Geldt voor GS-232, SPID, EasyComm en Hamlib (controleer of het model meer dan 359° accepteert). **Eindaanslag in het zuiden** is voor rotors die door het noorden draaien. YA-ROT, PstRotator en de externe server regelen het draaibereik zelf.
 
 ### SO2R: OTRSP-apparaat
 
@@ -1476,7 +1508,7 @@ Met OK wordt de contest heropend en worden de punten herberekend.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP-apparaat): Dispositivo (Apparaat; standaard geen), Porta COM del dispositivo (COM-poort van het apparaat), Velocità (Snelheid; 9600), Cuffie (Hoofdtelefoon; standaard alleen de radio met de focus), Banda al dispositivo (Band naar het apparaat; uit) en de knop **Prova manuale…** (Handmatige test…). Details in hoofdstuk 10, «SO2R: OTRSP-apparaat».
 
-**Rotore** (Rotor): Tipo (Type), Modello Hamlib rotore (Hamlib-model rotor), Porta rotore (Rotorpoort), Indirizzo UDP (UDP-adres, standaard 127.0.0.1:12000), Corsa massima (Maximale slag; graden, 360–450, standaard 360: boven 360 de overlap, hoofdstuk 10).
+**Antennerotors**: apart venster (**Instellingen › Antennerotors…**), met het tabblad Opties en vier tabbladen Rotor (hoofdstuk 10).
 
 ### Rete (Netwerk)
 
@@ -1527,7 +1559,7 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | Alt+E | sluit het programma af |
 | Ctrl+A | toont of verbergt de bandmap / cluster |
 | Ctrl+O | activiteitsuren en pauzes (hoofdstuk 5) |
-| Ctrl+B / Ctrl+Shift+B | draait de rotor naar het station / stopt de rotor |
+| Ctrl+B / Ctrl+Shift+B | draait de rotors van de band naar het station / stopt alle rotors |
 | Ctrl+Shift+F | filter van de radio smal / breed in CW, RTTY en SSB (hoofdstuk 10) |
 | Ctrl+Shift+N | ruisonderdrukking in SSB (RNNoise) aan / uit; alleen te horen via de koptelefoon die op de pc is aangesloten (hoofdstuk 9) |
 | Alt+F3 | spot naar het cluster van de roepnaam in het veld (of van het laatste QSO) |
@@ -1581,6 +1613,9 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | klik | roepnaam in Check partial | naar het roepnaamveld |
 | klik | spot | QSY, roepnaam, S&P |
 | klik / Shift+klik / rechtsklik | Testo ricevuto (Ontvangen tekst) | roepnaam / uitwisseling / letters ↔ cijfers |
+| rechtsklik | ontvangen tekst in CW, of naast de woorden in RTTY | menu «Tekst wissen» |
+| rechtsklik | bandmap | verwijdert de spot onder de muis, die van de band of alle |
+| klik op − en +, muiswiel | CW-snelheid naast TUNE | ±1 WPM |
 | klik, scrollwiel | watervallen | hoofdstukken 7 en 8 |
 
 ## 17. Reglementen: maandelijkse controle en meegeleverde contests
@@ -1648,6 +1683,7 @@ YA-CONTEST is vrije software: GNU General Public License v3.0 of later (bestand 
 | Remote station IP-TRX-CTRL | protocol, versleuteling, koppelen, codec en Icom-scope overgenomen uit IP-TRX-CTRL van IC8TEM (AGPL-3.0, door de auteur in YA-CONTEST hergebruikt onder GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), naar libopus van Xiph.Org en anderen |
 | Italab | uit PC Controller 1K van IC8TEM |
+| Dank aan | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Ruisonderdrukking in SSB | RNNoise 0.1.1 van Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, bestand `RNNOISE-BSD.txt`) |
 | Landen | cty.dat van AD1C (country-files.com) |

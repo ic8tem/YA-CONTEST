@@ -124,8 +124,8 @@ public enum RotatorUdpFormat { PstRotator, N1mm }
 public sealed class UdpRotator : IRotator
 {
     readonly UdpClient _tx = new();
-    UdpClient? _rx;
-    Thread? _rxThread, _pollThread;
+    FeedbackListener? _rx;
+    Thread? _pollThread;
     volatile bool _running;
 
     public UdpRotator(RotatorUdpFormat format, string host = "127.0.0.1", int port = 0, string rotorName = "")
@@ -180,9 +180,7 @@ public sealed class UdpRotator : IRotator
         {
             try
             {
-                _rx = new UdpClient(new IPEndPoint(IPAddress.Any, FeedbackPort));
-                _rxThread = new Thread(RxLoop) { IsBackground = true, Name = "YaContest rotore UDP RX" };
-                _rxThread.Start();
+                _rx = FeedbackListener.Join(FeedbackPort, OnFeedback);
             }
             catch (SocketException ex)
             {
@@ -221,19 +219,12 @@ public sealed class UdpRotator : IRotator
         return double.Parse(m.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture);
     }
 
-    void RxLoop()
+    void OnFeedback(string text, IPAddress from, bool shared)
     {
-        var ep = new IPEndPoint(IPAddress.Any, 0);
-        while (_running && _rx != null)
-        {
-            try
-            {
-                var d = _rx.Receive(ref ep);
-                var az = ParseFeedback(Encoding.UTF8.GetString(d), RotorName);
-                if (az.HasValue && az != AzimuthDeg) { AzimuthDeg = az; try { PositionChanged?.Invoke(this); } catch { } }
-            }
-            catch { if (!_running) break; }
-        }
+        // più rotori PstRotator con la stessa porta di ritorno: vale la risposta del proprio indirizzo
+        if (shared && Format == RotatorUdpFormat.PstRotator && IPAddress.TryParse(Host, out var ip) && !ip.Equals(from)) return;
+        var az = ParseFeedback(text, RotorName);
+        if (az.HasValue && az != AzimuthDeg) { AzimuthDeg = az; try { PositionChanged?.Invoke(this); } catch { } }
     }
 
     public Task DisconnectAsync() { Close(); return Task.CompletedTask; }
@@ -256,7 +247,7 @@ public sealed class UdpRotator : IRotator
     void Close()
     {
         _running = false;
-        try { _rx?.Dispose(); } catch { }
+        _rx?.Leave(OnFeedback);
         _rx = null;
         Status = DeviceStatus.Disconnected;
     }
@@ -264,68 +255,55 @@ public sealed class UdpRotator : IRotator
     public void Dispose() { Close(); _tx.Dispose(); }
 }
 
-/// <summary>Un rotore con le bande e la radio su cui si usa.</summary>
-public sealed class RotatorBinding
+/// <summary>Porta di ritorno delle posizioni, in comune fra i rotori UDP che usano la stessa.</summary>
+sealed class FeedbackListener
 {
-    public RotatorBinding(IRotator rotator) { Rotator = rotator; }
-    public IRotator Rotator { get; }
-    /// <summary>Nome dato dall'utente (es. "Yagi 20-15-10").</summary>
-    public string Label { get; set; } = "";
-    /// <summary>Bande servite (nomi di Band, es. "20", "15"); vuoto = tutte.</summary>
-    public HashSet<string> Bands { get; } = new(StringComparer.OrdinalIgnoreCase);
-    /// <summary>Radio servita (1, 2… in SO2R); 0 = tutte.</summary>
-    public int Radio { get; set; }
-    /// <summary>Correzione da sommare all'azimut (antenna montata storta, offset del controllore).</summary>
-    public double OffsetDeg { get; set; }
-    /// <summary>Antenna bidirezionale (dipolo rotativo): basta girare entro 180°.</summary>
-    public bool Bidirectional { get; set; }
-    /// <summary>Corsa massima del rotore in gradi (360 = niente overlap; fino a 450 per i rotori con overlap).</summary>
-    public double MaxAzimuthDeg { get; set; } = 360;
+    static readonly Dictionary<int, FeedbackListener> Open = new();
+    readonly int _port;
+    readonly UdpClient _rx;
+    Action<string, IPAddress, bool>[] _users = Array.Empty<Action<string, IPAddress, bool>>();
+    volatile bool _closed;
 
-    public bool Serves(string band, int radio) => (Radio == 0 || Radio == radio) && (Bands.Count == 0 || Bands.Contains(band));
-}
-
-/// <summary>Più rotori, ciascuno legato a bande e radio: si gira quello giusto per la banda e la radio in uso.</summary>
-public sealed class RotatorManager : IDisposable
-{
-    readonly List<RotatorBinding> _list = new();
-    public IReadOnlyList<RotatorBinding> Rotators { get { lock (_list) return _list.ToList(); } }
-
-    public RotatorBinding Add(IRotator r, IEnumerable<string>? bands = null, int radio = 0, string label = "")
+    FeedbackListener(int port)
     {
-        var b = new RotatorBinding(r) { Radio = radio, Label = label == "" ? r.Name : label };
-        if (bands != null) foreach (var x in bands) b.Bands.Add(x);
-        lock (_list) _list.Add(b);
-        return b;
+        _port = port;
+        _rx = new UdpClient(new IPEndPoint(IPAddress.Any, port));
+        new Thread(Loop) { IsBackground = true, Name = "YaContest rotore UDP RX" }.Start();
     }
 
-    public void Remove(RotatorBinding b) { lock (_list) _list.Remove(b); b.Rotator.Dispose(); }
-
-    /// <summary>Rotori per banda e radio: prima quelli legati esplicitamente alla banda, poi quelli per tutte le bande.</summary>
-    public IReadOnlyList<RotatorBinding> For(string band, int radio = 1)
+    public static FeedbackListener Join(int port, Action<string, IPAddress, bool> user)
     {
-        lock (_list)
-            return _list.Where(b => b.Serves(band, radio)).OrderBy(b => b.Bands.Count == 0 ? 1 : 0).ThenBy(b => b.Radio == 0 ? 1 : 0).ToList();
-    }
-
-    /// <summary>Gira verso un azimut il rotore (o i rotori, con allTheMatching) della banda e radio in uso.</summary>
-    public async Task<IReadOnlyList<RotatorBinding>> TurnAsync(string band, int radio, double azimuthDeg, bool allTheMatching = false)
-    {
-        var l = For(band, radio);
-        if (l.Count == 0) return l;
-        var targets = allTheMatching ? l : new[] { l[0] };
-        foreach (var b in targets)
+        lock (Open)
         {
-            double az = Bearing.Norm360(azimuthDeg + b.OffsetDeg);
-            if (b.Bidirectional && az >= 180) az -= 180;
-            // overlap: la strada più breve dalla posizione attuale (o dall'ultima comandata se il rotore non la dice)
-            az = Bearing.Overlap(az, b.Rotator.AzimuthDeg ?? b.Rotator.TargetDeg, b.MaxAzimuthDeg, b.Bidirectional ? 180 : 360);
-            await b.Rotator.SetAzimuthAsync(az).ConfigureAwait(false);
+            if (!Open.TryGetValue(port, out var l)) Open[port] = l = new FeedbackListener(port);
+            l._users = l._users.Append(user).ToArray();
+            return l;
         }
-        return targets;
     }
 
-    public void StopAll() { foreach (var b in Rotators) try { b.Rotator.Stop(); } catch { } }
+    public void Leave(Action<string, IPAddress, bool> user)
+    {
+        lock (Open)
+        {
+            _users = _users.Where(u => u != user).ToArray();
+            if (_users.Length > 0 || _closed) return;
+            _closed = true; Open.Remove(_port);
+            try { _rx.Dispose(); } catch { }
+        }
+    }
 
-    public void Dispose() { foreach (var b in Rotators) try { b.Rotator.Dispose(); } catch { } lock (_list) _list.Clear(); }
+    void Loop()
+    {
+        var ep = new IPEndPoint(IPAddress.Any, 0);
+        while (!_closed)
+        {
+            try
+            {
+                var text = Encoding.UTF8.GetString(_rx.Receive(ref ep));
+                var users = _users;
+                foreach (var u in users) u(text, ep.Address, users.Length > 1);
+            }
+            catch { if (!_closed) Thread.Sleep(50); }
+        }
+    }
 }

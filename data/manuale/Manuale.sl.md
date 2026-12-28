@@ -145,6 +145,8 @@ Od zgoraj navzdol:
 - **Gumb načina dela**. Klik: naslednji način dela med tistimi, ki jih tekmovanje dovoljuje; na HF je vmes tudi RTTY, če ga tekmovanje ne predvideva (opozorilo spomni, da so zveze vredne 0 točk). Desni gumb: vsi načini dela (CW, SSB, RTTY, PSK, FT8, FT4, FM). Način dela, ki ga pravilnik ne dovoljuje, je označen z «non previsto dal regolamento: QSO a 0 punti» (pravilnik ga ne predvideva: zveza za 0 točk).
 - **RUN / S&P**. Klik: preklaplja med njima (tudi Alt+U). V RUN je gumb rumen.
 - **TUNE**: nosilec za uglaševanje (poglavje 10). Med uglaševanjem gumb spremeni barvo in šteje sekunde.
+- **− 28 WPM +** (samo v CW, ob TUNE): hitrost CW z miško, 1 WPM na klik ali s kolescem; PgUp / PgDn za 2.
+- **Plošča postaje** (neobvezna): ena vrstica pod trakom, samo če obstaja rotator (poglavje 10, «Rotatorji») ali oddaljeni radio z IP-TRX-CTRL.
 - **Stanje radia**: ime radia in stanje povezave, split, RIT, keyer in hitrost CW, azimut rotatorja, morebitne napake RTTY.
 - **Pasovi tekmovanja** (desno, največ 10). Trenutni pas je poudarjen; za vpisani klicni znak so drugi pasovi obarvani: množitelj, nov, dvojnik (prečrtan). Klik na pas: QSY na zadnjo frekvenco, uporabljeno na tem pasu s trenutnim načinom dela, sicer na značilno frekvenco.
 
@@ -513,6 +515,8 @@ Pri DTR/RTS, če PTT uporablja isto linijo kot keyer, ločen PTT ni uporabljen.
 
 **Hitrost.** PgUp / PgDn: ±2 WPM, takoj tudi na keyerju (od 10 do 60 WPM). Hitrost ostane shranjena. V makrih jo `<` in `>` spreminjata za del besedila.
 
+**CW prek CAT.** Hitrost iz YA-CONTEST gre tudi v keyer radia, če ta sprejme ukaz; sicer ostane tista, ki je nastavljena na radiu. Radii **Yaesu** (npr. FTDX10, FT-891) oddajajo samo cele besede: kar natipkate na CW tipkovnici, gre ven ob presledku ali po kratkem premoru, vsaka beseda pa počaka na konec prejšnje. Icom, Kenwood in Elecraft sprejmejo tudi posamezne črke. **CW tipkovnica prek CAT** (Nastavitve › Radio, keyer in zvok) ponuja izbiro: samodejno, črka za črko, po celih besedah. Če kaj ne deluje, vklopite **Podrobni dnevnik**: datoteka `dettaglio.log` v diagnostični mapi pove, kaj je šlo ven, kdaj in s kakšno napako.
+
 **Teža.** **Peso del CW** (Teža CW): 50 = normalna (črtica = 3 pike), višja = težji znaki, od 25 do 75. Velja za DTR/RTS, WinKeyer in audio.
 
 **Esc** takoj ustavi oddajo, ne glede na to, kje je fokus.
@@ -524,9 +528,9 @@ Oddano besedilo se prikaže rdeče v plošči **Testo ricevuto** (Sprejeto besed
 Samo v CW. **Ctrl+K** ali **Alt+K** odpre okence **Tastiera CW** (CW tipkovnica):
 
 - ob odprtju se vklopi PTT (po preverjanju dela več operaterjev in ojačevalnika);
-- vsak vpisani znak se takoj odda; brisanje ne prekliče že oddanega;
+- vsak vpisani znak se takoj odda (pri CW prek CAT na radiih Yaesu vsaka beseda); brisanje ne prekliče že oddanega;
 - **Enter** ali znova **Ctrl+K** / **Alt+K** zapre okence po zadnjem znaku v vrsti in izklopi PTT;
-- **Esc** takoj ustavi oddajo in zapre okence;
+- **Esc** takoj ustavi oddajo in zapre okence, tudi med čakanjem na zadnjo besedo;
 - poslano besedilo se prikazuje rdeče v Testo ricevuto, tako kot odhaja.
 
 V RTTY pa **Ctrl+K** / **Alt+K** premakne kazalec v polje prostega besedila (glejte poglavje RTTY).
@@ -592,6 +596,8 @@ Pod sprejetim besedilom je, samo v RTTY, polje z 2–3 vrsticami za pisanje pros
 | Shift+Enter | nova vrstica znotraj polja, brez oddajanja |
 | Esc | izprazni polje |
 | Ctrl+K, Alt+K | v RTTY premakneta kazalec v polje |
+
+**Oddajaj med tipkanjem** (neobvezno, okno makrov, razdelek RTTY): PTT se vklopi ob prvem znaku in črke gredo ven takoj, brez čakanja na Enter. **Enter** (ali **TX**) konča po zadnji, **Esc** ustavi vse; po 20 sekundah brez tipkanja se oddaja konča sama. Brisanje ne prekliče že oddanega. V FSK gredo ven, ko ne tipkate, znaki mirovanja, ki sprejemno postajo ohranjajo sinhronizirano; v AFSK gre besedilo ven po skupinah in v premorih ni tona.
 
 ### Sprejem
 
@@ -660,6 +666,8 @@ Zamisel iz programa 2Tone (G3YYD). V tekmovanju se klicni znaki in tekmovalne iz
 | desna tipka na besedi | črke ↔ številke (npr. «TOO» → «599», «QPQ» → «101»); ponovno — vrnitev na sprejeto obliko |
 
 Besede, pretvorjene z desno tipko, so prikazane oranžno.
+
+**Brisanje besedila.** V CW **desna tipka** na Sprejetem besedilu, v RTTY pa desna tipka stran od besed, odpre meni **Izbriši besedilo**.
 
 **Klicni znaki na čakanju.** Medtem ko delate eno postajo, **Ctrl + klik** na drug klicni znak tega postavi na čakanje, v vrstico nad prostim besedilom, z barvami band mape. V RUN gre po vpisu zveze naslednji sam v polje; z Enter (ESM) se namesto F3 odda eno samo sporočilo: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik na čakajoči klicni znak: takoj v polje; desni klik: odstrani. Že narejene postaje se ne dodajo; ob menjavi načina ali frekvence za več kot 1 kHz se vrstica izprazni.
 
@@ -858,6 +866,13 @@ Z **IP-TRX-CTRL** (program avtorja IC8TEM) PC ob postaji deluje kot **strežnik*
 
 > ⚠ Pomembno: Zvok oddaljene postaje se sliši samo iz slušalk ali zvočnikov, **priključenih na PC**. Postaja je daleč: njen priključek za slušalke in njen zvočnik sta na postaji.
 
+**Upravljanje oddaljenega radia.** Na plošči pod trakom radia so, dokler je strežnik povezan:
+- **ATU**: antenski uglaševalnik radia, vklopljen ali izklopljen (strežnik 0.6.3 ali novejši; nedejavno, če ga radio ne javlja);
+- **FIL**: širina filtra, ki jo radio res ima; kliknite za spremembo;
+- **Odblokiraj SWR**: prikaže se, ko je strežnik ustavil oddajanje zaradi visokega SWR. Preverite anteno, nato odblokirajte.
+
+Če je antenski uglaševalnik na voljo, gumb **TUNE** zažene uglaševanje oddaljenega radia. S strežnikom **0.6.3** lahko uglaševanje za nekaj minut blokira oddajanje: posodobite strežnik na 0.6.4. Rotatorji oddaljene postaje so v razdelku «Rotatorji» (strežnik 0.6.5 ali novejši).
+
 **Brez QSY med oddajanjem.** Med oddajanjem (PTT programa ali postaja v oddaji po podatkih strežnika) se frekvenca, način dela in split ne spreminjajo: program to sporoči z opozorilom. Zavrne tudi strežnik (možnost IP-TRX-CTRL «brez sprememb frekvence med oddajanjem»).
 
 **Priprava strežnika (enkrat).**
@@ -1049,7 +1064,7 @@ Razdelek **Amplificatore** (Ojačevalnik) okna postaje:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM serija S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 ali omrežje |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 ali omrežje |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 ali omrežje |
 | FlexRadio PowerGenius XL | omrežje |
@@ -1138,19 +1153,36 @@ Okrajšave: **SP5** = izklopite ojačevalnik za 5 minut in poskusite znova; **RP
 
 ### Rotatorji
 
+Od enega do štirih rotatorjev, v **Nastavitve › Antenski rotatorji…**. Rotator, nastavljen v prejšnjih različicah, sam postane rotator 1. Brez rotatorjev glavno okno ostane tako, kot je bilo.
+
 | Vrsta | Povezava |
 |---|---|
-| hamlib | model rotatorja v Hamlib, vrata |
-| gs232, spid, easycomm, prosistel, dcu1 | serijska vrata |
-| ya-rot | YA-ROT na istem PC: ukazi UDP na vratih 12000 in povratni položaj na 12001 (v YA-ROT mora biti vklopljeno poslušanje «PstRotator»); za YA-ROT je lahko kateri koli rotator |
-| pstrotator | ukazi UDP za PstRotator (privzeto 127.0.0.1:12000) |
-| n1mm | format UDP programa N1MM (vrata 12040) |
+| YA-ROT na tem PC | ukazi UDP na vratih 12000 in povratni položaj na 12001 (v YA-ROT mora biti vklopljeno poslušanje «PstRotator») |
+| YA-ROT strežnik v omrežju | protokol rotctld: vrata 4533 za prvi rotator, 4534 za drugega… |
+| Oddaljena postaja (IP-TRX-CTRL) | rotator 1–4 strežnika ali vsi skupaj, po isti povezavi kot radio (strežnik 0.6.5 ali novejši) |
+| Hamlib | model rotatorja v Hamlib in vrata |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | serijska vrata |
+| PstRotator | ukazi UDP (privzeto 127.0.0.1:12000) |
+| Format N1MM | UDP, vrata 12040 |
 
-**Samodejno obračanje** (neobvezno, polje v Impostazioni › Radio (Nastavitve › Postaja), zavihek Rotore (Rotator)): ko je lokator postaje v polju klicnega znaka znan (vpisan, iz call history ali iz klepeta KST), se rotator po 1,2 sekunde brez tipkanja sam obrne proti njej; pri razlikah pod 3° se ne premakne.
+**Za vsak rotator**: ime, barva (kazalec in snop na zemljevidu), **pokriti pasovi** (nič označeno = vsi), širina snopa, dvosmerna antena, popravek odčitka, **zamik** za skupno obračanje (180 = antena, nameščena obrnjeno nazaj).
 
-**Alt+L** obrne rotator proti postaji v polju klicnega znaka (po azimutu države ali lokatorju); **Alt+Shift+L** dolga pot. Azimut se prikaže v stanju postaje in na zemljevidu lokatorjev.
+**Plošča.** Ena vrstica pod trakom radia: levo krmiljeni rotator (**Vsa** = rotatorji uporabljenega pasu), stopinje za ročni vnos, **→ DX**, **LP** (dolga pot) in **STOP**; nato okvir za vsak rotator z vetrovnico, položajem, ciljem in, če jih je več, z lastnima **→ DX** in **STOP**. Izklopi se na zavihku **Možnosti**.
 
-**Rotatorji s prekrivanjem (overlap).** Nekateri rotatorji se vrtijo čez poln obrat, do 450° (npr. Yaesu G-450/G-800/G-1000 z GS-232, mnogi SPID). V **Impostazioni › Radio, linguetta Rotore** (Nastavitve › Postaja, zavihek Rotator) se **Corsa massima (gradi)** (Največji hod, stopinje) nastavi od 360 (privzeto: brez prekrivanja) do 450. Nad 360 program izbere **najkrajšo pot** od trenutnega položaja: če je antena na 400° (torej 40° v prekrivanju) in zahtevate 30°, gre rotator na 390°, namesto da bi se vrnil za 370°; od 350° proti 10° gre čez sever in se ustavi na 370°. Cilj, ki bi s +360° presegel hod, ostane običajen. Če rotator ne sporoča svojega položaja, velja zadnji ukazani. Velja za gs232, spid, easycomm in hamlib (pri Hamlibu preverite, ali model sprejema več kot 359°); PstRotator in YA-ROT prekrivanje upravljata sama, prosistel in dcu1 ostaneta med 0 in 360°.
+| Tipka | Kaj naredi |
+|---|---|
+| Alt+L / Alt+Shift+L | zavrti rotatorje pasu proti postaji v polju klicnega znaka / dolga pot |
+| Ctrl+Shift+B | **ustavi vse rotatorje** |
+
+**Prepovedani sektorji.** Vpišejo se v stopinjah, v smeri urnega kazalca in ločeni s «;»: `300-20; 90-110`. Rotator tja ne gre in, če je krmiljen neposredno, izbere pot, ki jih ne prečka; če je ni, se ne premakne in program to sporoči. Pri YA-ROT, PstRotator, formatu N1MM in oddaljenem strežniku se preverja samo cilj, ker o poti odločajo sami.
+
+**Varnost.** Če je rotator dobil ukaz, položaj pa se 10 sekund ne spremeni, ali če se vrti več kot 120 sekund, ga program ustavi in opozori (**Blokiran rotator** in **Najdaljše vrtenje**, 0 = nadzor izklopljen). Potreben je rotator, ki sporoča svoj položaj.
+
+> ⚠ Pomembno: STOP in nadzor programa ne nadomeščata končnih stikal rotatorja.
+
+**Samodejno obračanje** (neobvezno, zavihek **Možnosti**): ko je lokator postaje v polju klicnega znaka znan (vpisan, iz call history ali iz klepeta KST), se rotator po 1,2 sekunde brez tipkanja sam obrne proti njej; pri razlikah pod 3° se ne premakne.
+
+**Hod in prekrivanje (overlap).** Začetek in konec hoda sta privzeto 0 in 360°. Nekateri rotatorji se vrtijo čez poln obrat, do 450° (npr. Yaesu G-450/G-800/G-1000 z GS-232, mnogi SPID): če je **Konec hoda** nad 360, program izbere **najkrajšo pot** od trenutnega položaja. Če je antena na 400° (torej 40° v prekrivanju) in zahtevate 30°, gre rotator na 390°, namesto da bi se vrnil za 370°; od 350° proti 10° gre čez sever in se ustavi na 370°. Velja za GS-232, SPID, EasyComm in Hamlib (preverite, ali model sprejema več kot 359°). **Omejilnik na jugu** je za rotatorje, ki gredo čez sever. YA-ROT, PstRotator in oddaljeni strežnik hod upravljajo sami.
 
 ### SO2R: naprava OTRSP
 
@@ -1476,7 +1508,7 @@ Ob OK se tekmovanje znova odpre in točke se preračunajo.
 
 **SO2R (dispositivo OTRSP)** (SO2R (naprava OTRSP)): Dispositivo (naprava; privzeto nobena), Porta COM del dispositivo (vrata COM naprave), Velocità (hitrost; 9600), Cuffie (slušalke; privzeto samo radio s fokusom), Banda al dispositivo (pas napravi; izklopljeno) in gumb **Prova manuale…** (Ročni preizkus…). Podrobnosti v poglavju 10, «SO2R: naprava OTRSP».
 
-**Rotore** (Rotator): Tipo (vrsta), Modello Hamlib rotore (model rotatorja v Hamlib), Porta rotore (vrata rotatorja), Indirizzo UDP (naslov UDP; privzeto 127.0.0.1:12000), Corsa massima (največji pas vrtenja; stopinje, 360–450, privzeto 360: nad 360 prekrivanje, poglavje 10).
+**Antenski rotatorji**: ločeno okno (**Nastavitve › Antenski rotatorji…**) z zavihkom Možnosti in štirimi zavihki Rotator (poglavje 10).
 
 ### Omrežje (Rete)
 
@@ -1527,7 +1559,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Alt+E | zapre program |
 | Ctrl+A | prikaže ali skrije band map / cluster |
 | Ctrl+O | ure dela in premori (poglavje 5) |
-| Ctrl+B / Ctrl+Shift+B | zavrti rotator proti postaji / ustavi rotator |
+| Ctrl+B / Ctrl+Shift+B | zavrti rotatorje pasu proti postaji / ustavi vse rotatorje |
 | Ctrl+Shift+F | filter radia ozek / širok v CW, RTTY in SSB (poglavje 10) |
 | Ctrl+Shift+N | zmanjšanje šuma v SSB (RNNoise) vklopljeno / izklopljeno; sliši se samo v slušalkah, priključenih na računalnik (poglavje 9) |
 | Alt+F3 | spot v cluster za klicni znak v polju (ali za zadnjo zvezo) |
@@ -1581,6 +1613,9 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | klik | klicni znak v Check partial | v polje klicnega znaka |
 | klik | spot | QSY, klicni znak, S&P |
 | klik / Shift+klik / desni klik | Testo ricevuto (prejeto besedilo) | klicni znak / izmenjava / črke ↔ števke |
+| desni klik | Sprejeto besedilo v CW ali stran od besed v RTTY | meni «Izbriši besedilo» |
+| desni klik | band map | odstrani spot pod miško, spote na pasu ali vse |
+| klik na − in +, kolesce | hitrost CW ob TUNE | ±1 WPM |
 | klik, kolesce | slapovi | poglavji 7 in 8 |
 
 ## 17. Pravilniki: mesečno preverjanje in vključena tekmovanja
@@ -1648,6 +1683,7 @@ YA-CONTEST je prosto programje: GNU General Public License v3.0 ali novejša (da
 | Oddaljena postaja IP-TRX-CTRL | protokol, šifriranje, seznanjanje, kodek in scope Icom, prevzeti iz IP-TRX-CTRL avtorja IC8TEM (AGPL-3.0, avtor jih je ponovno uporabil v YA-CONTEST pod GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), po libopus od Xiph.Org in drugih |
 | Italab | iz PC Controller 1K avtorja IC8TEM |
+| Zahvale | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Zvok | miniaudio |
 | Zmanjšanje šuma v SSB | RNNoise 0.1.1 avtorjev Jean-Marc Valin, Xiph.Org in Mozilla (BSD-3-Clause, datoteka `RNNOISE-BSD.txt`) |
 | Države | cty.dat avtorja AD1C (country-files.com) |

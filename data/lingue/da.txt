@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Fjernradio: bredb�
 {0}: in attesa delle righe…	{0}: venter på linjer…
 Icom in rete: in attesa dello scopio…	Icom via LAN: venter på scopet…
 Nessuna radio con lo spettro	Ingen radio med spektrum
+Rotore {0}: {1}	Rotor {0}: {1}
+Rotore: {0}	Rotor: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Fjernstationens rotor: kræver forbindelsen «IP-TRX-CTRL (fjernserver)» i Indstillinger › Radio
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: stoppet, positionen har ikke ændret sig i {1} sekunder. Kontrollér motor, bremse og antenne
+Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: stoppet, har drejet i mere end {1} sekunder
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° ligger i en forbudt sektor, eller vejen dertil går gennem den
+Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° ligger uden for drejeområdet
+Nessun rotore configurato	Ingen rotor konfigureret
+Rotore → {0}°	Rotor → {0}°
+Rotore → {0}° (automatico)	Rotor → {0}° (automatisk)
+Direzione sconosciuta (serve il locatore)	Ukendt retning (lokator kræves)
+Rotore fermo	Rotoren stoppet
+Rotori fermi	Rotorer stoppet
+In trasmissione: l'accordatore non si tocca	Under sending røres tuneren ikke
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-server 0.6.3: afstemningen kan blokere sendingen i nogle minutter (den, der sidder ved radioen, har forrang); opdatér serveren til 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY i FSK er ikke aktiv (linje eller port ikke tilgængelig): kontrollér Indstillinger › Radio, eller vælg AFSK
+Libreria RTTY (yartty) non trovata	RTTY-biblioteket (yartty) ikke fundet
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: i brug af VHF-modulets panadapter (luk den dér for CW-modtagelse fra SDR'en)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity virker med lyd fra lydkortet, ikke med en netværksradio
 diversity con la radio	diversity med radioen
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom via LAN: radioens IP-adresse mangler (Indstillinger › Radio)
 Radio non collegata: {0} (ritento)	Radioen er ikke forbundet: {0} (forsøger igen)
 WinKeyer pronto	WinKeyer klar
+lettera per lettera	bogstav for bogstav
 Keyer CW: {0}	CW-keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT-porten er åbnet af Hamlib: slå den interne bro til for at bruge DTR/RTS på samme port.
-Rotore: {0}	Rotor: {0}
-Rotore → {0}° (automatico)	Rotor → {0}° (automatisk)
-Nessun rotore configurato	Ingen rotor konfigureret
-Direzione sconosciuta (serve il locatore)	Ukendt retning (lokator kræves)
-Rotore → {0}°	Rotor → {0}°
 Nessuna radio (Impostazioni › Radio)	Ingen radio (Indstillinger › Radio)
 {0} · collegamento…	{0} · forbinder…
 {0} · errore: {1}	{0} · fejl: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Signalet er allerede centreret
 Segnale centrato: era a {0} Hz dai toni	Signalet er centreret: det lå {0} Hz fra tonerne
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer ikke konfigureret (Indstillinger › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	På fone afspiller F-tasterne de indspillede beskeder
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY i FSK er ikke aktiv (linje eller port ikke tilgængelig): kontrollér Indstillinger › Radio, eller vælg AFSK
-Libreria RTTY (yartty) non trovata	RTTY-biblioteket (yartty) ikke fundet
+TUNE: la radio remota ora non può trasmettere	TUNE: fjernradioen kan ikke sende lige nu
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: kræver en CW-keyer (DTR/RTS, WinKeyer, lyd) eller radioen forbundet via CAT
 F{0} in coda ({1})	F{0} i kø ({1})
 Messaggio vocale: {0}	Talebesked: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY ikke tilgængelig: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ikke forbundet: UDP-port {0} bruges allerede eksklusivt af et andet program (JTAlert, GridTracker, en anden logger eller en kopi af YA-CONTEST, der stadig er åben). Luk det, eller brug multicast-adressen 224.0.0.1 i WSJT-X og her (Indstillinger › Netværk), så modtager alle.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-mail, adgangskode, kaldesignal eller API-nøgle mangler (Indstillinger › Netværk)
 Registrato da {0}: {1}	Logget af {0}: {1}
-Rotore fermo	Rotoren stoppet
 Cluster non collegato	Cluster ikke forbundet
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Selvspot sendt: {0} — kontrollér, at reglementet tillader det
 Al cluster: {0}	Til clusteret: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Skriv det kaldesignal, du kører co
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	I denne contest sendes lokatoren med 6 tegn: skriv den fuldt ud, f.eks. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	I denne contest kræves lokatoren: skriv den, f.eks. JN70.
 solo 5NN	kun 5NN
+automatico (secondo la radio)	automatisk (efter radioen)
+a parole intere	hele ord
 ESM (come N1MM)	ESM (som N1MM)
 Stile CT/QARTest	CT/QARTest-stil
-Gira da solo verso la stazione quando il suo locatore è noto	Drejer automatisk mod stationen, når dens lokator er kendt
 TCI (SunSDR e compatibili)	TCI (SunSDR og kompatible)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR-DLL, kun Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Radioens spektrum (scope fra Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT-port (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tomt = CW-porten, hvis CW er på DTR/RTS (f.eks. interface på COM2: DTR = CW, RTS = PTT), ellers CAT-porten.
 Manipolazione CW	CW-nøgling
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-tone til radioen (i USB/AM/FM); cat = CW sendt af radioen via CAT, hvis det understøttes.
+Tastiera CW via CAT	CW-tastatur via CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Gælder med CW = cat. Yaesu-radioer sender kun hele ord: hvert ord sendes ved mellemrummet eller efter en kort pause. Icom, Kenwood og Elecraft tager også ét bogstav ad gangen.
+Registro dettagliato	Detaljeret logfil
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Skriv, hvad der sendes i CW via CAT, med tider og fejl
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Filen dettaglio.log i diagnosemappen: bruges til at finde årsagen til et problem med radioen. Normalt slået fra.
 Porta CW / Winkeyer	CW-/Winkeyer-port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tomt = PTT-porten, hvis PTT er på DTR/RTS på en anden port (f.eks. interface på COM5: DTR = CW, RTS = PTT), ellers CAT-porten.
 Velocità CW (WPM)	CW-hastighed (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Gendan OPER ved tilbagevenden til et tilladt bånd (kun hvis det var programmet, der satte STBY, og uden alarmer)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Advar, når båndet ikke hører til den åbne contest (kun advarsel)
 Rotore	Rotor
-Tipo	Type
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT på samme pc (UDP 127.0.0.1:12000, med positionen retur); pstrotator = PstRotator; n1mm = N1MM-format (12040). Alt+L drejer mod stationen, Alt+Shift+L lang vej.
-Modello Hamlib rotore	Hamlib-rotormodel
-Porta rotore	Rotorport
-Indirizzo UDP	UDP-adresse
-Corsa massima (gradi)	Største drejning (grader)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotor uden overlap. Op til 450 for rotorer med overlap (f.eks. Yaesu G-450/G-1000 med GS-232, SPID): programmet tager den korteste vej, også ud over 360°. Gælder GS-232, SPID, EasyComm og Hamlib (kontrollér, at Hamlib-modellen accepterer mere end 359°); PstRotator og YA-ROT håndterer selv overlappet.
-Rotazione automatica	Automatisk drejning
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valgfrit: efter en kort pause i skrivningen går rotoren mod kaldesignalets lokator (felt, call history, KST-chat). Alt+L gør det manuelt.
+Rotori d'antenna…	Antennerotorer…
+Rotori	Rotorer
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	En til fire rotorer med bånd, forbudte sektorer, overlap og et panel i hovedvinduet. Også fra menuen Indstillinger › Antennerotorer.
 nessuna radio	ingen radio
 porta COM / USB (Hamlib)	COM/USB-port (Hamlib)
 Icom in rete LAN	Icom via LAN-netværk
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Automatisk linjeskift
 A capo prima e dopo ogni macro RTTY (consigliato)	Ny linje før og efter hver RTTY-makro (anbefales)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Som MMTTY og contestprogrammerne: hver sending begynder på en ny linje hos modtageren. {CR} i teksten = ny linje på det sted.
+Riquadro del testo libero	Rude til fri tekst
+Trasmetti mentre scrivo	Send, mens jeg skriver
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT sluttes ved det første tegn, og bogstaverne sendes straks; Enter lukker efter det sidste, Esc stopper. Slået fra: man skriver først og sender derefter med Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Fone (SSB) som i WavPTT: én WAV-fil pr. tast; trykkes den under sending, lægges den i kø (50 ms, PTT sluttet); Esc afbryder
 Volume	Lydstyrke
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmisk: 0 = stille, 1 ≈ filen som den er, 50 ≈ ×32, 100 = ×1000; spidser over maksimum begrænses.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makroer (CW, RTTY) eller talebeskeder (
 ferma la trasmissione (anche TUNE e CQ automatico)	stopper sendingen (også TUNE og automatisk CQ)
 tune (solo CW)	tune (kun CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW-hastighed +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW-hastighed +2 / −2 WPM (med musen: − og + ved siden af TUNE, eller musehjulet)
 velocità CW −2 / +2 WPM	CW-hastighed −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K eller Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	i CW CW-tastaturet (Enter lukker, Esc stopper); i RTTY ruden til fri tekst
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	støjreduktion i SSB (RNNoise): til / fra — høres kun i de hovedtelefoner, der er tilsluttet pc'en
 gira il rotore verso la stazione	drejer rotoren mod stationen
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	stopper rotoren
+ferma tutti i rotori	stopper alle rotorer
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotoren mod stationen / lang vej
+rotori della banda verso la stazione / percorso lungo	båndets rotorer mod stationen / lang vej
 CLUSTER E BAND MAP	CLUSTER OG BAND MAP
 band map: appare / scompare	band map: vises / skjules
 Ctrl+Su / Ctrl+Giù	Ctrl+Op / Ctrl+Ned
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Brugerdefineret (eller
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Brugerdefineret: hvert panel i den valgte zone; flere paneler i samme zone bliver faner. Skillelinjerne mellem zonerne trækkes med musen, og målene bevares.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW-teksten vises kun i digitale modes og i CW med dekoderen; QTC kun i contests, der har dem.
 Ripristina le zone di serie	Gendan standardzoner
-Scrivi: i caratteri partono subito	Skriv: tegnene sendes med det samme
+Scrivi: il testo parte subito	Skriv: teksten sendes straks
 Tastiera CW	CW-tastatur
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT sluttet · Enter eller Ctrl+K: luk efter sidste tegn · Esc: stop med det samme
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Musehjul over et ciffer = afstemmer radioen med det ciffer
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: næste mode i contesten, og på HF også RTTY · højreklik: alle modes (CW, SSB, RTTY, PSK, FT8, FT4, FM) · eller skriv RTTY, CW, SSB… i kaldesignalfeltet og Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Bærebølge til afstemning (sekunder i Indstillinger › Radio). Tryk igen eller ESC for at stoppe.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW-hastighed: − og + ændrer med 1 WPM, musehjulet også; PgUp / PgDn med 2
 Nuovo contest…	Ny contest…
 Apri log…	Åbn log…
 Log di stazione	Stationslog
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Vis alt (fjern filtrene)
 Filtri ({0})	Filtre ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Aktive filtre: {0} spots skjult (de ledige huller til CQ regner dem alligevel med)
 Filtri della band map e del panadapter	Filtre til band map og panadapter
+Togli {0}	Fjern {0}
+Togli tutti gli spot dei {0}	Fjern alle spots på {0}
+Togli tutti gli spot	Fjern alle spots
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Ingen spots at vise: {0} skjult af filtrene.
 Nessuno spot su questa banda.	Ingen spots på dette bånd.
 Cluster non collegato (in collegamento…).	Cluster ikke forbundet (forbinder…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Dekoder, der vises i den modtagne tekst: C (DeepRTTY), A eller B
 Decoder	Dekoder
 Aiuti	Hjælpemidler
+Cancella il testo	Ryd teksten
 Serie, es. 12/7	Serie, f.eks. 12/7
 Prepara dal log	Forbered fra log
 Manda tutto	Send alt
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Akkumuleret: {0} QSO'er · {1} point{2}
  · punteggio {0}	 · pointtal {0}
 ora non ancora arrivata	timen er ikke kommet endnu
 Log precedente alla stessa ora: {0} QSO · {1} punti	Tidligere log ved samme time: {0} QSO'er · {1} point
+YA-ROT su questo PC (UDP)	YA-ROT på denne pc (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT-server på netværk (rotctld)
+Stazione remota (IP-TRX-CTRL)	Fjernstation (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM-format (UDP)
+di serie	standard
+verde	grøn
+viola	violet
+Rotori d'antenna	Antennerotorer
+Opzioni	Valgmuligheder
+Pannello	Panel
+Mostra il pannello dei rotori	Vis rotorpanelet
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	En linje under radioens stribe, kun hvis der er mindst én rotor: position, mål, → DX, lang vej, STOP og manuelle grader. Uden panelet er der stadig Alt+L, Alt+Shift+L og Ctrl+Shift+B (STOP for alle).
+Rotazione automatica	Automatisk drejning
+Gira da solo verso la stazione quando il suo locatore è noto	Drejer automatisk mod stationen, når dens lokator er kendt
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valgfrit: efter en kort pause i skrivningen går rotoren mod kaldesignalets lokator (felt, call history, KST-chat). Alt+L gør det manuelt.
+Rotore bloccato (secondi)	Rotor blokeret (sekunder)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Hvis rotoren er kommanderet, og positionen ikke ændrer sig i dette tidsrum, stopper programmet den og advarer. 0 = kontrol slået fra.
+Giro più lungo (secondi)	Længste drejning (sekunder)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Efter dette tidsrum stopper rotoren under alle omstændigheder. Langsomme rotorer tager 60–100 sekunder om en omgang. 0 = kontrol slået fra.
+Rotore {0}	Rotor {0}
+Acceso	Slået til
+Tipo	Type
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT på denne pc: i YA-ROT skal lytning «PstRotator» være slået til. YA-ROT-server: port 4533 til den første rotor, 4534 til den anden… Fjernstation: går via samme forbindelse som radioen (server 0.6.5 eller nyere).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, f.eks. «HF» eller «144». Tomt = typens navn; for fjernstationen det navn, der er skrevet på serveren.
+Colore	Farve
+Lancetta e lobo sulla mappa.	Viser og lobe på kortet.
+Porta COM	COM-port
+Modello Hamlib	Hamlib-model
+Indirizzo (host:porta)	Adresse (host:port)
+Vuoto = indirizzo di serie del tipo.	Tomt = typens standardadresse.
+Rotore del server	Serverens rotor
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Alle» drejer fjernstationens rotorer samlet med de forskydninger, der er indstillet på serveren.
+Scostamento con «Tutti» (gradi)	Forskydning med «Alle» (grader)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Grader, der lægges til, når flere rotorer drejes samlet: 180 for en antenne, der er monteret bagvendt. Kommanderet alene kører rotoren derhen, du angiver.
+Correzione della lettura (gradi)	Korrektion af aflæsningen (grader)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Sand azimut = aflæst + korrektion, til en rotor, der er monteret skævt eller dårligt kalibreret.
+Inizio della corsa (gradi)	Drejeområdets start (grader)
+Fine della corsa (gradi)	Drejeområdets slutning (grader)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotor uden overlap. Op til 450 for rotorer med overlap (GS-232, SPID, EasyComm, Hamlib): programmet tager den korteste vej. Drejeområde og endestop gælder for rotorer, der styres direkte; YA-ROT, PstRotator og fjernserveren håndterer selv drejeområdet.
+Fine corsa	Endestop
+a Sud (il rotore attraversa il nord)	i syd (rotoren passerer nord)
+Settori vietati	Forbudte sektorer
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Fra-til med uret, adskilt af «;»: rotoren kører ikke derhen, og hvis den styres direkte, drejer den heller ikke gennem dem (master, træer, kabler). Med YA-ROT, PstRotator, N1MM og fjernserveren kontrolleres kun målet.
+Larghezza del lobo (gradi)	Lobens bredde (grader)
+Solo per il disegno sulla mappa.	Kun til tegningen på kortet.
+bidirezionale (dipolo rotativo): basta mezzo giro	bidirektionel (drejelig dipol): en halv omgang er nok
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L drejer kun rotorerne for det aktuelle bånd. Intet afkrydset = alle bånd.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: forbudte sektorer skrives sådan: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotor {0}: vælg COM-porten
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotor {0}: drejeområdets slutning skal ligge efter starten
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Afstemningskryds: mark vandret, space lodret. To lige ellipser i kryds = korrekt afstemning; skrå = flyt radioen (eller klik i vandfaldet midt mellem de to spor)
 Invia di nuovo anche i QSO già inviati	Send også allerede sendte QSO'er igen
 Invia	Send
@@ -1744,6 +1814,29 @@ blu notte	natblå
 Scambio	Udveksling
 Mio call	Mit call
 Suo call	Modst. call
+Sblocca ROS	Ophæv SWR-spærring
+gradi	grader
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Fjernradioens filterbredde: her vises den, radioen faktisk har; klik for at ændre den
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveren har stoppet sendingen på grund af højt SWR. Kontrollér antennen, og ophæv derefter spærringen
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Styret rotor. «Alle» = dem for det aktuelle bånd, hver med sin egen forskydning
+Gira verso la stazione nel campo nominativo (Alt+L)	Drej mod stationen i kaldesignalfeltet (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Lang vej (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Stop alle rotorer (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Skriv graderne, og tryk på Enter
+Rotore: scrivi un numero da 0 a 360	Rotor: skriv et tal fra 0 til 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Drej kun denne rotor mod stationen i kaldesignalfeltet
+Ferma solo questo rotore	Stop kun denne rotor
+BLOCCATO	BLOKERET
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Stoppet: positionen ændrede sig ikke
+Fermato: girava da troppo tempo	Stoppet: drejede for længe
+Alt+L muove questo rotore	Alt+L drejer denne rotor
+Non serve la banda in uso: Alt+L non lo muove	Dækker ikke det aktuelle bånd: Alt+L drejer den ikke
+Radio remota	Fjernradio
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner: radioen melder ingen, eller serveren er ældre end 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antennetuner koblet til: klik for at koble den fra
+Accordatore d'antenna escluso: clic per inserirlo	Antennetuner koblet fra: klik for at koble den til
 Il contest è iniziato	Contesten er begyndt
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	I loggen {0} før starten ({1} UTC).\n\nHvis de arkiveres, udgår de af loggen, og løbenummeret begynder igen fra 001. En fuldstændig kopi af loggen bliver liggende på disken ved siden af originalen. QSO'er efter starten bliver i loggen med det nummer, der allerede er sendt.
 c'è 1 QSO fatto	er der 1 QSO
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL-serveren ikke forbundet
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: kun lytning ({0} sender)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: sending ikke tilladt{0}
 CW attraverso IP-TRX-CTRL{0}	CW via IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	serveren har ikke denne rotor (kræver IP-TRX-CTRL 0.6.5 eller nyere med rotorerne indstillet)
+sei in solo ascolto: i rotori remoti si possono solo fermare	du lytter kun: fjernrotorerne kan kun stoppes
 Risposta di sessione non valida	Ugyldigt sessionssvar
 Il server non conosce la chiave di abbinamento	Serveren kender ikke parringsnøglen
 Risposta di abbinamento non valida	Ugyldigt parringssvar

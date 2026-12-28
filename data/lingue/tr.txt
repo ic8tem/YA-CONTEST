@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Uzak: geniş bant 
 {0}: in attesa delle righe…	{0}: satırlar bekleniyor…
 Icom in rete: in attesa dello scopio…	Ağdaki Icom: skop bekleniyor…
 Nessuna radio con lo spettro	Spektrumlu telsiz yok
+Rotore {0}: {1}	Rotor {0}: {1}
+Rotore: {0}	Rotor: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Uzak istasyonun rotoru: Ayarlar › Telsiz içinde «IP-TRX-CTRL (uzak sunucu)» bağlantısı gerekli
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: durduruldu, konum {1} saniyedir değişmiyor. Motoru, freni ve anteni kontrol edin
+Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: durduruldu, {1} saniyeden uzun süredir dönüyor
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° yasak bir sektörde veya yol bu sektörden geçiyor
+Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° dönüş aralığının dışında
+Nessun rotore configurato	Rotor yapılandırılmamış
+Rotore → {0}°	Rotor → {0}°
+Rotore → {0}° (automatico)	Rotor → {0}° (otomatik)
+Direzione sconosciuta (serve il locatore)	Yön bilinmiyor (lokatör gerekli)
+Rotore fermo	Rotor durdu
+Rotori fermi	Rotorlar durdu
+In trasmissione: l'accordatore non si tocca	Gönderim sürüyor: tuner'a dokunulmaz
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL sunucusu 0.6.3: akort işlemi gönderimi birkaç dakika engelleyebilir (öncelik telsizin başındakindedir); sunucuyu 0.6.4'e güncelleyin
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK ile RTTY etkin değil (hat veya port kullanılamıyor): Ayarlar › Telsiz bölümünü denetleyin ya da AFSK seçin
+Libreria RTTY (yartty) non trovata	RTTY kütüphanesi (yartty) bulunamadı
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: VHF modülünün panadapter'i kullanıyor (SDR'den CW alımı için oradan kapatın)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ses kartının sesiyle çalışır, ağdaki telsizle çalışmaz
 diversity con la radio	telsizle diversity
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Ağda
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Ağdaki Icom: telsizin IP adresi eksik (Ayarlar › Telsiz)
 Radio non collegata: {0} (ritento)	Telsiz bağlı değil: {0} (yeniden deneniyor)
 WinKeyer pronto	WinKeyer hazır
+lettera per lettera	harf harf
 Keyer CW: {0}	CW keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT portunu Hamlib açmış: aynı portta DTR/RTS kullanmak için dahili köprüyü açın.
-Rotore: {0}	Rotor: {0}
-Rotore → {0}° (automatico)	Rotor → {0}° (otomatik)
-Nessun rotore configurato	Rotor yapılandırılmamış
-Direzione sconosciuta (serve il locatore)	Yön bilinmiyor (lokatör gerekli)
-Rotore → {0}°	Rotor → {0}°
 Nessuna radio (Impostazioni › Radio)	Telsiz yok (Ayarlar › Telsiz)
 {0} · collegamento…	{0} · bağlanıyor…
 {0} · errore: {1}	{0} · hata: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Sinyal zaten ortalı
 Segnale centrato: era a {0} Hz dai toni	Sinyal ortalandı: tonlardan {0} Hz uzaktaydı
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer yapılandırılmamış (Ayarlar › Telsiz): {0}
 In fonia i tasti F suonano i messaggi registrati	Fonide F tuşları kayıtlı mesajları çalar
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK ile RTTY etkin değil (hat veya port kullanılamıyor): Ayarlar › Telsiz bölümünü denetleyin ya da AFSK seçin
-Libreria RTTY (yartty) non trovata	RTTY kütüphanesi (yartty) bulunamadı
+TUNE: la radio remota ora non può trasmettere	TUNE: uzak telsiz şu anda gönderim yapamıyor
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: CW keyer (DTR/RTS, WinKeyer, ses) veya CAT ile bağlı telsiz gerekli
 F{0} in coda ({1})	F{0} kuyrukta ({1})
 Messaggio vocale: {0}	Sesli mesaj: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY kullanılamıyor: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X bağlı değil: UDP {0} portunu başka bir program tek başına kullanıyor (JTAlert, GridTracker, başka bir logger veya hâlâ açık bir YA-CONTEST kopyası). Onu kapatın ya da WSJT-X'te ve burada (Ayarlar › Ağ) 224.0.0.1 multicast adresini kullanın; böylece hepsi alır.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-posta, parola, çağrı işareti veya API anahtarı eksik (Ayarlar › Ağ)
 Registrato da {0}: {1}	{0} tarafından kaydedildi: {1}
-Rotore fermo	Rotor durdu
 Cluster non collegato	Cluster bağlı değil
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot gönderildi: {0} — kuralların izin verdiğini denetleyin
 Al cluster: {0}	Cluster'a: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Yarışmaya katıldığınız çağ
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Bu yarışmada 6 karakterli lokatör gönderilir: tamamını yazın, örn. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Bu yarışmada lokatör gerekli: yazın, örn. JN70.
 solo 5NN	yalnızca 5NN
+automatico (secondo la radio)	otomatik (telsize göre)
+a parole intere	tam sözcüklerle
 ESM (come N1MM)	ESM (N1MM gibi)
 Stile CT/QARTest	CT/QARTest tarzı
-Gira da solo verso la stazione quando il suo locatore è noto	Lokatörü bilindiğinde kendiliğinden istasyona döner
 TCI (SunSDR e compatibili)	TCI (SunSDR ve uyumlular)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL'i, yalnızca Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Telsizin spektrumu (Icom, Kenwood, Yaesu skopu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT portu (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Boş = CW, DTR/RTS üzerindeyse CW portu (örn. COM2'de arabirim: DTR = CW, RTS = PTT), değilse CAT portu.
 Manipolazione CW	CW manipülasyonu
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = telsize CW tonu (USB/AM/FM'de); cat = destekleniyorsa telsizin CAT ile gönderdiği CW.
+Tastiera CW via CAT	CAT üzerinden CW klavyesi
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat iken geçerlidir. Yaesu telsizler yalnızca tam sözcük gönderir: her sözcük boşlukta veya kısa bir duraklamadan sonra gider. Icom, Kenwood ve Elecraft tek tek harf de kabul eder.
+Registro dettagliato	Ayrıntılı kayıt
+Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT üzerinden CW'de ne gittiğini süreleri ve hatalarıyla yazar
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Tanılama klasöründeki dettaglio.log dosyası: telsizle ilgili bir sorunu anlamaya yarar. Normalde kapalıdır.
 Porta CW / Winkeyer	CW / Winkeyer portu
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Boş = PTT başka bir portun DTR/RTS'sindeyse PTT portu (örn. COM5'te arabirim: DTR = CW, RTS = PTT), değilse CAT portu.
 Velocità CW (WPM)	CW hızı (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	İzin verilen banda dönünce OPER'e geri al (yalnızca STBY'ı program koyduysa ve alarm yoksa)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Bant açık yarışmanın bandı değilse uyar (yalnızca uyarı)
 Rotore	Rotor
-Tipo	Tür
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = aynı PC'de YA-ROT (UDP 127.0.0.1:12000, konumu geri bildirir); pstrotator = PstRotator; n1mm = N1MM biçimi (12040). Alt+L istasyona döner, Alt+Shift+L uzun yol.
-Modello Hamlib rotore	Hamlib rotor modeli
-Porta rotore	Rotor portu
-Indirizzo UDP	UDP adresi
-Corsa massima (gradi)	Azami dönüş (derece)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = overlap'sız rotor. Overlap'lı rotorlar için 450'ye kadar (örn. GS-232 ile Yaesu G-450/G-1000, SPID): program 360°'nin ötesinde bile en kısa yolu seçer. GS-232, SPID, EasyComm ve Hamlib için geçerlidir (Hamlib modelinin 359°'den fazlasını kabul ettiğini doğrulayın); PstRotator ve YA-ROT overlap'ı kendileri yönetir.
-Rotazione automatica	Otomatik dönüş
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	İsteğe bağlı: yazarken kısa bir duraklamadan sonra rotor çağrı işaretinin lokatörüne döner (alan, call history, KST sohbeti). Alt+L bunu elle yapar.
+Rotori d'antenna…	Anten rotorları…
+Rotori	Rotorlar
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Bantlar, yasak sektörler, overlap ve ana pencerede panel ile bir ila dört rotor. Ayarlar › Anten rotorları menüsünden de açılır.
 nessuna radio	telsiz yok
 porta COM / USB (Hamlib)	COM / USB portu (Hamlib)
 Icom in rete LAN	LAN ağında Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Otomatik satır başı
 A capo prima e dopo ogni macro RTTY (consigliato)	Her RTTY makrosundan önce ve sonra satır başı (önerilir)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	MMTTY ve yarışma programlarındaki gibi: her gönderim alan tarafta yeni bir satırda başlar. Metindeki {CR} = o noktada satır başı.
+Riquadro del testo libero	Serbest metin kutusu
+Trasmetti mentre scrivo	Yazarken gönder
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT ilk karakterde kapanır ve harfler hemen gider; Enter son harften sonra bitirir, Esc durdurur. Kapalı: önce yazılır, sonra Enter ile gönderilir.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	WavPTT'deki gibi fonik (SSB): tuş başına bir WAV dosyası; gönderim sırasında basılırsa kuyruğa girer (50 ms, PTT kapalı); Esc keser
 Volume	Ses düzeyi
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmik: 0 = sessizlik, 1 ≈ dosya olduğu gibi, 50 ≈ ×32, 100 = ×1000; en yüksek değeri aşan tepeler sınırlanır.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makrolar (CW, RTTY) veya sesli mesajlar
 ferma la trasmissione (anche TUNE e CQ automatico)	gönderimi durdurur (TUNE ve otomatik CQ da)
 tune (solo CW)	tune (yalnızca CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW hızı +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW hızı +2 / −2 WPM (fareyle: TUNE yanındaki − ve + veya tekerlek)
 velocità CW −2 / +2 WPM	CW hızı −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K veya Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW'de CW klavyesi (Enter kapatır, Esc durdurur); RTTY'de serbest metin kutusu
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB'de gürültü azaltma (RNNoise): aç / kapat — yalnızca PC'ye bağlı kulaklıktan duyulur
 gira il rotore verso la stazione	rotoru istasyona çevirir
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	rotoru durdurur
+ferma tutti i rotori	tüm rotorları durdurur
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotor istasyona / uzun yol
+rotori della banda verso la stazione / percorso lungo	bandın rotorları istasyona / uzun yol
 CLUSTER E BAND MAP	CLUSTER VE BAND MAP
 band map: appare / scompare	band map: göster / gizle
 Ctrl+Su / Ctrl+Giù	Ctrl+Yukarı / Ctrl+Aşağı
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Özel (değilse ekrana
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Özel: her panel seçilen bölgede; aynı bölgedeki birden çok panel sekme olur. Bölgeler arasındaki ayırıcılar fareyle sürüklenir ve boyutlar korunur.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW metni yalnızca dijital modlarda ve çözücü açıkken CW'de görünür; QTC yalnızca QTC'li yarışmalarda.
 Ripristina le zone di serie	Varsayılan bölgeleri geri yükle
-Scrivi: i caratteri partono subito	Yazın: karakterler hemen gönderilir
+Scrivi: il testo parte subito	Yazın: metin hemen gider
 Tastiera CW	CW klavyesi
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT kapalı · Enter veya Ctrl+K: son karakterden sonra kapat · Esc: hemen durdur
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Bir rakamın üzerinde tekerlek = telsizi o basamak kadar ayarlar
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Tıklama: yarışmanın sonraki modu, HF'de RTTY de · sağ tıklama: tüm modlar (CW, SSB, RTTY, PSK, FT8, FT4, FM) · ya da çağrı işareti alanına RTTY, CW, SSB… yazıp Enter'a basın
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Akort için taşıyıcı (saniye değeri Ayarlar › Telsiz içinde). Durdurmak için yeniden veya ESC'ye basın.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW hızı: − ve + 1 WPM değiştirir, tekerlek de; PgUp / PgDn 2 WPM
 Nuovo contest…	Yeni yarışma…
 Apri log…	Log aç…
 Log di stazione	İstasyon logu
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Tümünü göster (filtreleri kaldır)
 Filtri ({0})	Filtreler ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Etkin filtreler: {0} spot gizli (CQ için boş aralıklarda yine de sayılırlar)
 Filtri della band map e del panadapter	Band map ve panadapter filtreleri
+Togli {0}	Kaldır: {0}
+Togli tutti gli spot dei {0}	Tüm spotları kaldır: {0}
+Togli tutti gli spot	Tüm spotları kaldır
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Gösterilecek spot yok: {0} tanesi filtrelerle gizli.
 Nessuno spot su questa banda.	Bu bantta spot yok.
 Cluster non collegato (in collegamento…).	Cluster bağlı değil (bağlanıyor…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Alınan metinde gösterilen çözücü: C (DeepRTTY), A veya B
 Decoder	Çözücü
 Aiuti	Yardımcılar
+Cancella il testo	Metni sil
 Serie, es. 12/7	Seri, örn. 12/7
 Prepara dal log	Logdan hazırla
 Manda tutto	Tümünü gönder
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Kümülatif: {0} QSO · {1} puan{2}
  · punteggio {0}	 · skor {0}
 ora non ancora arrivata	o saat henüz gelmedi
 Log precedente alla stessa ora: {0} QSO · {1} punti	Aynı saatte önceki log: {0} QSO · {1} puan
+YA-ROT su questo PC (UDP)	Bu PC'de YA-ROT (UDP)
+YA-ROT server in rete (rotctld)	Ağdaki YA-ROT sunucusu (rotctld)
+Stazione remota (IP-TRX-CTRL)	Uzak istasyon (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM biçimi (UDP)
+di serie	varsayılan
+verde	yeşil
+viola	mor
+Rotori d'antenna	Anten rotorları
+Opzioni	Seçenekler
+Pannello	Panel
+Mostra il pannello dei rotori	Rotor panelini göster
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Telsiz şeridinin altında bir satır, yalnızca en az bir rotor varsa: konum, hedef, → DX, uzun yol, STOP ve elle derece girişi. Panel olmadan Alt+L, Alt+Shift+L ve Ctrl+Shift+B (hepsi için STOP) kalır.
+Rotazione automatica	Otomatik dönüş
+Gira da solo verso la stazione quando il suo locatore è noto	Lokatörü bilindiğinde kendiliğinden istasyona döner
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	İsteğe bağlı: yazarken kısa bir duraklamadan sonra rotor çağrı işaretinin lokatörüne döner (alan, call history, KST sohbeti). Alt+L bunu elle yapar.
+Rotore bloccato (secondi)	Rotor sıkıştı (saniye)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Rotora komut verilir ve konum bu süre boyunca değişmezse program onu durdurur ve uyarır. 0 = denetim kapalı.
+Giro più lungo (secondi)	En uzun dönüş (saniye)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Bu süreden sonra rotor her durumda durur. Yavaş rotorlar bir turu 60–100 saniyede tamamlar. 0 = denetim kapalı.
+Rotore {0}	Rotor {0}
+Acceso	Açık
+Tipo	Tür
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	Bu PC'de YA-ROT: YA-ROT'ta «PstRotator» dinlemesi açılmalıdır. YA-ROT sunucusu: ilk rotor için port 4533, ikincisi için 4534… Uzak istasyon: telsizle aynı bağlantıdan geçer (sunucu 0.6.5 veya sonrası).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kısa, örn. «HF» veya «144». Boş = türün adı; uzak istasyon için sunucuda yazılı ad.
+Colore	Renk
+Lancetta e lobo sulla mappa.	Haritadaki ibre ve lob.
+Porta COM	COM portu
+Modello Hamlib	Hamlib modeli
+Indirizzo (host:porta)	Adres (host:port)
+Vuoto = indirizzo di serie del tipo.	Boş = türün varsayılan adresi.
+Rotore del server	Sunucunun rotoru
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Tümü», uzak istasyonun rotorlarını sunucuda ayarlanan kaydırmalarla birlikte döndürür.
+Scostamento con «Tutti» (gradi)	«Tümü» ile kaydırma (derece)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Birden çok rotor birlikte döndürüldüğünde eklenen derece: ters monte edilmiş anten için 180. Tek başına komut verildiğinde rotor söylediğiniz yere gider.
+Correzione della lettura (gradi)	Okuma düzeltmesi (derece)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Gerçek azimut = okunan + düzeltme; eğri monte edilmiş veya kötü ayarlanmış rotor için.
+Inizio della corsa (gradi)	Dönüş başlangıcı (derece)
+Fine della corsa (gradi)	Dönüş sonu (derece)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = overlap'siz rotor. Overlap'li rotorlar (GS-232, SPID, EasyComm, Hamlib) için 450'ye kadar: program en kısa yolu seçer. Dönüş aralığı ve mekanik durak, doğrudan kumanda edilen rotorlar için geçerlidir; YA-ROT, PstRotator ve uzak sunucu dönüşü kendileri yönetir.
+Fine corsa	Mekanik durak
+a Sud (il rotore attraversa il nord)	Güneyde (rotor kuzeyden geçer)
+Settori vietati	Yasak sektörler
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Saat yönünde başlangıç-bitiş, «;» ile ayrılır: rotor oraya gitmez ve doğrudan kumanda ediliyorsa içlerinden geçmez (direkler, ağaçlar, kablolar). YA-ROT, PstRotator, N1MM ve uzak sunucuda yalnızca hedef denetlenir.
+Larghezza del lobo (gradi)	Lob genişliği (derece)
+Solo per il disegno sulla mappa.	Yalnızca haritadaki çizim için.
+bidirezionale (dipolo rotativo): basta mezzo giro	çift yönlü (döner dipol): yarım tur yeterli
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L yalnızca kullanılan bandın rotorlarını döndürür. Hiçbiri işaretli değil = tüm bantlar.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: yasak sektörler şöyle yazılır: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotor {0}: COM portunu seçin
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotor {0}: dönüş sonu başlangıçtan sonra olmalı
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Ayar haçı: mark yatay, space dikey. Haç biçiminde iki düz elips = doğru ayar; eğik = telsizi kaydırın (veya şelalede iki izin ortasına tıklayın)
 Invia di nuovo anche i QSO già inviati	Zaten gönderilmiş QSO'ları da yeniden gönder
 Invia	Gönder
@@ -1744,6 +1814,29 @@ blu notte	gece mavisi
 Scambio	Değişim
 Mio call	Benim çağrım
 Suo call	Onun çağrısı
+Sblocca ROS	SWR kilidini aç
+gradi	derece
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Uzak telsizin filtre genişliği: telsizde gerçekten ayarlı olan okunur, değiştirmek için tıklayın
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Sunucu yüksek SWR nedeniyle gönderimi durdurdu. Anteni kontrol edin, sonra kilidi açın
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Kumanda edilen rotor. «Tümü» = kullanılan bandın rotorları, her biri kendi kaydırmasıyla
+Gira verso la stazione nel campo nominativo (Alt+L)	Çağrı işareti alanındaki istasyona döndür (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Uzun yol (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Tüm rotorları durdur (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Dereceyi yazın ve Enter'a basın
+Rotore: scrivi un numero da 0 a 360	Rotor: 0 ile 360 arasında bir sayı yazın
+Gira solo questo rotore verso la stazione nel campo nominativo	Yalnızca bu rotoru çağrı işareti alanındaki istasyona döndür
+Ferma solo questo rotore	Yalnızca bu rotoru durdur
+BLOCCATO	SIKIŞTI
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Durduruldu: konum değişmiyordu
+Fermato: girava da troppo tempo	Durduruldu: çok uzun süre döndü
+Alt+L muove questo rotore	Alt+L bu rotoru döndürür
+Non serve la banda in uso: Alt+L non lo muove	Kullanılan bant için değil: Alt+L onu döndürmez
+Radio remota	Uzak telsiz
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner: telsiz bildirmiyor veya sunucu 0.6.3'ten eski
+Accordatore d'antenna inserito: clic per escluderlo	Anten tuner'ı devrede: devre dışı bırakmak için tıklayın
+Accordatore d'antenna escluso: clic per inserirlo	Anten tuner'ı devre dışı: devreye almak için tıklayın
 Il contest è iniziato	Yarışma başladı
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Logda başlangıçtan ({1} UTC) önce {0}.\n\nArşivlenince logdan çıkarlar ve seri numarası 001'den yeniden başlar. Logun tam bir kopyası diskte, özgün dosyanın yanında kalır. Başlangıçtan sonra yapılan QSO'lar, zaten gönderilmiş numaralarıyla logda kalır.
 c'è 1 QSO fatto	yapılmış 1 QSO var
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL sunucusu bağlı değil
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: yalnızca dinleme (gönderen {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: gönderime izin yok{0}
 CW attraverso IP-TRX-CTRL{0}	IP-TRX-CTRL üzerinden CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	sunucuda bu rotor yok (rotorları ayarlanmış IP-TRX-CTRL 0.6.5 veya sonrası gerekli)
+sei in solo ascolto: i rotori remoti si possono solo fermare	yalnızca dinlemedesiniz: uzak rotorlar yalnızca durdurulabilir
 Risposta di sessione non valida	Geçersiz oturum yanıtı
 Il server non conosce la chiave di abbinamento	Sunucu eşleştirme anahtarını tanımıyor
 Risposta di abbinamento non valida	Geçersiz eşleştirme yanıtı

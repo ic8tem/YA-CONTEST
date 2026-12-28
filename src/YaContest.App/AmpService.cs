@@ -71,7 +71,7 @@ public abstract class AmpAdapter : IDisposable, IAmpTarget
     public static readonly Dictionary<string, string> Types = new()
     {
         ["none"] = "nessun amplificatore", ["italab"] = "Italab (Silent Remote Control ITB)", ["acom"] = "ACOM serie S (500S…2020S)",
-        ["acom2000a"] = "ACOM 2000A", ["spe"] = "SPE Expert 1.3K / 1.5K / 2K-FA", ["kpa500"] = "Elecraft KPA500",
+        ["acom2000a"] = "ACOM 2000A", ["spe"] = "SPE Expert 1.3K / 1.5K / 2K-FA / Taurus", ["kpa500"] = "Elecraft KPA500",
         ["kpa1500"] = "Elecraft KPA1500", ["pgxl"] = "FlexRadio PowerGenius XL (rete)",
     };
 

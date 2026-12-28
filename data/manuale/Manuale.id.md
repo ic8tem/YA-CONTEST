@@ -145,6 +145,8 @@ Dari atas ke bawah:
 - **Tombol mode**. Klik: mode berikutnya di antara mode kontes; di HF, RTTY juga ikut disertakan meskipun kontes tidak mengaturnya (sebuah peringatan mengingatkan bahwa QSO bernilai 0 poin). Klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Mode yang tidak diatur dalam peraturan ditandai «non previsto dal regolamento: QSO a 0 punti» (tidak diatur peraturan: QSO bernilai 0 poin).
 - **RUN / S&P**. Klik: berpindah di antara keduanya (juga Alt+U). Saat RUN tombol berwarna kuning.
 - **TUNE**: carrier untuk menala (bab 10). Selama tuning tombol berubah warna dan menghitung detik.
+- **− 28 WPM +** (hanya di CW, di samping TUNE): kecepatan CW dengan mouse, 1 WPM per klik atau dengan roda mouse; PgUp / PgDn mengubah 2.
+- **Panel stasiun** (opsional): satu baris di bawah strip, hanya jika ada rotator (bab 10, «Rotator») atau radio jarak jauh dengan IP-TRX-CTRL.
 - **Status radio**: nama radio dan status koneksi, split, RIT, keyer dan kecepatan CW, azimut rotator, kesalahan RTTY bila ada.
 - **Band kontes** (di kanan, paling banyak 10). Band yang dipakai disorot; untuk callsign yang sedang Anda ketik, band lain diberi warna: multiplier, baru, dupe (dicoret). Klik pada band: QSY ke frekuensi terakhir yang dipakai di band itu pada mode saat ini, atau ke frekuensi umum.
 
@@ -513,6 +515,8 @@ Dengan DTR/RTS, jika PTT memakai jalur yang sama dengan keyer, PTT terpisah tida
 
 **Kecepatan.** PgUp / PgDn: ±2 WPM, langsung juga pada keyer (10 sampai 60 WPM). Kecepatan disimpan. Di makro, `<` dan `>` mengubahnya untuk sebagian pesan.
 
+**CW lewat CAT.** Kecepatan YA-CONTEST juga dikirim ke keyer radio, jika radio menerima perintahnya; jika tidak, tetap berlaku kecepatan yang diatur di radio. **Yaesu** (mis. FTDX10, FT-891) hanya memancarkan kata utuh: yang Anda ketik di keyboard CW dikirim saat spasi ditekan atau setelah jeda singkat, dan setiap kata menunggu kata sebelumnya selesai. Icom, Kenwood, dan Elecraft juga menerima satu huruf demi satu huruf. **Keyboard CW lewat CAT** (Pengaturan › Radio, keyer, dan audio) menentukan pilihannya: otomatis, huruf demi huruf, per kata utuh. Jika ada yang tidak beres, aktifkan **Catatan terperinci**: file `dettaglio.log` di folder diagnosi menunjukkan apa yang dikirim, kapan, dan dengan kesalahan apa.
+
 **Weight.** **Peso del CW** (Weight CW): 50 = normal (garis = 3 titik), lebih tinggi = tanda lebih berat, dari 25 sampai 75. Berlaku untuk DTR/RTS, WinKeyer, dan audio.
 
 **Esc** langsung menghentikan pemancaran, di mana pun fokus berada.
@@ -524,9 +528,9 @@ Teks yang dipancarkan muncul berwarna merah di panel **Testo ricevuto** (Teks di
 Hanya di CW. **Ctrl+K** atau **Alt+K** membuka jendela kecil **Tastiera CW** (Keyboard CW):
 
 - saat dibuka PTT aktif (setelah pemeriksaan multi-operator dan amplifier);
-- setiap karakter yang Anda ketik langsung dikirim; menghapus tidak menarik kembali yang sudah dipancarkan;
+- setiap karakter yang Anda ketik langsung dikirim (dengan CW lewat CAT pada Yaesu, setiap kata); menghapus tidak menarik kembali yang sudah dipancarkan;
 - **Enter**, atau **Ctrl+K** / **Alt+K** lagi, menutup jendela setelah karakter terakhir dalam antrean dan melepas PTT;
-- **Esc** langsung menghentikan pemancaran dan menutup jendela;
+- **Esc** langsung menghentikan pemancaran dan menutup jendela, juga saat menunggu kata terakhir;
 - teks yang dikirim muncul berwarna merah di Teks diterima, saat keluar.
 
 Di RTTY, **Ctrl+K** / **Alt+K** justru memindahkan kursor ke kotak teks bebas (lihat bab RTTY).
@@ -592,6 +596,8 @@ Di bawah teks diterima, hanya di RTTY, ada kotak 2–3 baris untuk menulis teks 
 | Shift+Enter | baris baru di dalam kotak, tanpa memancar |
 | Esc | mengosongkan kotak |
 | Ctrl+K, Alt+K | di RTTY memindahkan kursor ke kotak |
+
+**Pancarkan sambil mengetik** (opsional, jendela makro, bagian RTTY): PTT aktif pada karakter pertama dan huruf langsung dikirim, tanpa menunggu Enter. **Enter** (atau **TX**) mengakhiri setelah huruf terakhir, **Esc** menghentikan semuanya; setelah 20 detik tanpa mengetik, pemancaran berakhir sendiri. Menghapus tidak menarik kembali yang sudah dipancarkan. Di FSK, saat Anda tidak mengetik, dikirim karakter diam yang menjaga penerima tetap terkunci; di AFSK teks dikirim per kelompok dan selama jeda tidak ada nada.
 
 ### Penerimaan
 
@@ -660,6 +666,8 @@ Ide dari 2Tone (G3YYD). Dalam kontes, callsign dan exchange diulang («IC8TEM IC
 | klik kanan pada kata | huruf ↔ angka (mis. «TOO» → «599», «QPQ» → «101»); klik lagi, kembali seperti diterima |
 
 Kata yang dikonversi dengan klik kanan tampil berwarna oranye.
+
+**Menghapus teks.** Di CW, **klik kanan** pada Teks diterima, dan di RTTY klik kanan jauh dari kata-kata, membuka menu **Hapus teks**.
 
 **Tanda panggilan yang antre.** Saat Anda mengerjakan satu stasiun, **Ctrl + klik** pada tanda panggilan lain memasukkannya ke antrean, di baris di atas teks bebas, dengan warna band map. Di RUN, setelah QSO dicatat, yang berikutnya masuk sendiri ke kolom; dengan Enter (ESM) satu pesan dikirim sebagai ganti F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik pada tanda panggilan yang antre: langsung ke kolom; klik kanan: dihapus. Stasiun yang sudah dikerjakan tidak masuk; bila mode berubah, atau frekuensi bergeser lebih dari 1 kHz, baris dikosongkan.
 
@@ -858,6 +866,13 @@ Dengan **IP-TRX-CTRL** (program karya IC8TEM) sebuah PC di samping radio menjadi
 
 > ℹ Penting: Audio radio jarak jauh hanya terdengar dari headphone atau speaker **yang tersambung ke PC**. Radionya jauh: colokan headphone dan speakernya ada di stasiun.
 
+**Kendali radio jarak jauh.** Di panel di bawah strip radio, selama server terhubung, terdapat:
+- **ATU**: tuner antena radio, aktif atau dilewati (server 0.6.3 atau lebih baru; mati jika radio tidak menyatakannya);
+- **FIL**: lebar filter yang sebenarnya di radio; klik untuk mengubahnya;
+- **Buka kunci SWR**: muncul bila server menghentikan pemancaran karena SWR tinggi. Periksa antena, lalu buka kuncinya.
+
+Jika tuner antena tersedia, tombol **TUNE** menjalankan penalaan tuner radio jarak jauh. Dengan server **0.6.3** penalaan bisa memblokir pemancaran selama beberapa menit: perbarui server ke 0.6.4. Rotator stasiun jarak jauh dijelaskan di bagian «Rotator» (server 0.6.5 atau lebih baru).
+
 **Tidak ada QSY saat memancar.** Saat memancar (PTT program atau radio memancar menurut server) frekuensi, mode, dan split tidak berubah: program memberi tahu dengan peringatan. Server juga menolaknya (opsi «tanpa perubahan frekuensi saat memancar» di IP-TRX-CTRL).
 
 **Menyiapkan server (sekali saja).**
@@ -1049,7 +1064,7 @@ Bagian **Amplificatore** (Amplifier) di jendela radio:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM seri S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, atau jaringan |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, atau jaringan |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, atau jaringan |
 | FlexRadio PowerGenius XL | jaringan |
@@ -1138,19 +1153,36 @@ Singkatan: **SP5** = matikan amplifier selama 5 menit lalu coba lagi; **RPA** = 
 
 ### Rotator
 
+Satu sampai empat rotator, di **Pengaturan › Rotator antena…**. Rotator yang dikonfigurasi di versi sebelumnya otomatis menjadi rotator 1. Tanpa rotator, jendela utama tetap seperti semula.
+
 | Jenis | Koneksi |
 |---|---|
-| hamlib | model Hamlib rotator, port |
-| gs232, spid, easycomm, prosistel, dcu1 | port serial |
-| ya-rot | YA-ROT di PC yang sama: perintah UDP di port 12000 dan posisi balik di 12001 (di YA-ROT, penerimaan «PstRotator» harus aktif); di belakang YA-ROT bisa ada rotator apa pun |
-| pstrotator | perintah UDP ke PstRotator (bawaan 127.0.0.1:12000) |
-| n1mm | format UDP N1MM (port 12040) |
+| YA-ROT di PC ini | perintah UDP di port 12000 dan posisi balik di 12001 (di YA-ROT, penerimaan «PstRotator» harus aktif) |
+| Server YA-ROT di jaringan | protokol rotctld: port 4533 untuk rotator pertama, 4534 untuk yang kedua… |
+| Stasiun jarak jauh (IP-TRX-CTRL) | rotator 1–4 milik server, atau semuanya bersamaan, lewat koneksi yang sama dengan radio (server 0.6.5 atau lebih baru) |
+| Hamlib | model Hamlib rotator dan port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | port serial |
+| PstRotator | perintah UDP (bawaan 127.0.0.1:12000) |
+| Format N1MM | UDP, port 12040 |
 
-**Putaran otomatis** (opsional, kotak di Impostazioni › Radio (Pengaturan › Radio), tab Rotore (Rotator)): bila lokator stasiun di kolom callsign diketahui (diketik, dari call history, atau dari chat KST), setelah 1,2 detik tanpa mengetik rotator berputar sendiri ke arahnya; ia tidak bergerak untuk selisih di bawah 3°.
+**Untuk setiap rotator**: nama, warna (jarum dan lobe di peta), **band yang dilayani** (tanpa centang = semua), lebar lobe, antena dua arah, koreksi pembacaan, **offset** untuk saat diputar bersamaan (180 = antena dipasang terbalik).
 
-**Alt+L** memutar rotator ke arah stasiun di kolom callsign (dari azimut negara atau dari lokator); **Alt+Shift+L** long path. Azimut tampil di status radio dan pada peta lokator.
+**Panel.** Satu baris di bawah strip radio: di kiri rotator yang dikendalikan (**Semua** = rotator untuk band yang dipakai), derajat yang diketik manual, **→ DX**, **LP** (long path), dan **STOP**; lalu satu kotak per rotator dengan mawar kompas, posisi, tujuan dan, jika lebih dari satu, **→ DX** dan **STOP** masing-masing. Panel dimatikan dari tab **Opsi**.
 
-**Rotator dengan overlap.** Beberapa rotator berputar melewati satu putaran penuh, hingga 450° (mis. Yaesu G-450/G-800/G-1000 dengan GS-232, banyak SPID). Di **Impostazioni › Radio, linguetta Rotore** (Pengaturan › Radio, tab Rotator), **Corsa massima (gradi)** (Jangkauan maksimum (derajat)) dari 360 (bawaan: tanpa overlap) sampai 450. Di atas 360 program mengambil **jalan terpendek** dari posisi saat ini: jika antena di 400° (yaitu 40° di overlap) dan Anda meminta 30°, rotator pergi ke 390° alih-alih kembali 370°; dari 350° ke arah 10° lewat utara dan berhenti di 370°. Tujuan yang dengan +360° akan melewati jangkauan tetap tujuan biasa. Jika rotator tidak melaporkan posisinya, berlaku posisi terakhir yang diperintahkan. Berlaku untuk gs232, spid, easycomm, dan hamlib (untuk Hamlib periksa apakah modelnya menerima lebih dari 359°); PstRotator dan YA-ROT menangani overlap sendiri, prosistel dan dcu1 tetap di antara 0 dan 360°.
+| Tombol | Fungsi |
+|---|---|
+| Alt+L / Alt+Shift+L | memutar rotator band ini ke arah stasiun di kolom callsign / long path |
+| Ctrl+Shift+B | **menghentikan semua rotator** |
+
+**Sektor terlarang.** Ditulis dalam derajat, searah jarum jam dan dipisahkan dengan «;»: `300-20; 90-110`. Rotator tidak menuju ke sana dan, jika dikendalikan langsung, memilih jalan yang tidak melintasinya; jika tidak ada, rotator tidak bergerak dan program memberi tahu. Dengan YA-ROT, PstRotator, format N1MM, dan server jarak jauh hanya tujuannya yang diperiksa, karena merekalah yang menentukan jalannya.
+
+**Keamanan.** Jika rotator diperintah tetapi posisinya tidak berubah selama 10 detik, atau berputar lebih dari 120 detik, program menghentikannya dan memberi tahu (**Rotator macet** dan **Putaran terlama**, 0 = pemeriksaan mati). Diperlukan rotator yang melaporkan posisinya.
+
+> ℹ Penting: STOP dan pemeriksaan program tidak menggantikan sakelar batas rotator.
+
+**Putaran otomatis** (opsional, tab **Opsi**): bila lokator stasiun di kolom callsign diketahui (diketik, dari call history, atau dari chat KST), setelah 1,2 detik tanpa mengetik rotator berputar sendiri ke arahnya; ia tidak bergerak untuk selisih di bawah 3°.
+
+**Rentang putaran dan overlap.** Awal dan akhir rentang putaran secara bawaan dari 0 sampai 360°. Beberapa rotator berputar melewati satu putaran penuh, hingga 450° (mis. Yaesu G-450/G-800/G-1000 dengan GS-232, banyak SPID): dengan **Akhir rentang putaran** di atas 360 program mengambil **jalan terpendek** dari posisi saat ini. Jika antena di 400° (yaitu 40° di overlap) dan Anda meminta 30°, rotator pergi ke 390° alih-alih kembali 370°; dari 350° ke arah 10° lewat utara dan berhenti di 370°. Berlaku untuk GS-232, SPID, EasyComm, dan Hamlib (periksa apakah modelnya menerima lebih dari 359°). **Batas putaran di Selatan** adalah untuk rotator yang melewati utara. YA-ROT, PstRotator, dan server jarak jauh mengatur rentangnya sendiri.
 
 ### SO2R: perangkat OTRSP
 
@@ -1476,7 +1508,7 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 
 **SO2R (dispositivo OTRSP)** (SO2R, perangkat OTRSP): Dispositivo (Perangkat; bawaan tidak ada), Porta COM del dispositivo (Port COM perangkat), Velocità (Kecepatan; 9600), Cuffie (Headphone; bawaan hanya radio yang difokus), Banda al dispositivo (Band ke perangkat; mati) dan tombol **Prova manuale…** (Uji manual…). Rincian di bab 10, «SO2R: perangkat OTRSP».
 
-**Rotore** (Rotator): Tipo (Jenis), Modello Hamlib rotore (Model Hamlib rotator), Porta rotore (Port rotator), Indirizzo UDP (Alamat UDP; bawaan 127.0.0.1:12000), Corsa massima (Jangkauan maksimum; derajat, 360–450, bawaan 360: di atas 360 overlap, bab 10).
+**Rotator antena**: jendela terpisah (**Pengaturan › Rotator antena…**), dengan tab Opsi dan empat tab Rotator (bab 10).
 
 ### Rete (Jaringan)
 
@@ -1527,7 +1559,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Alt+E | keluar dari program |
 | Ctrl+A | menampilkan atau menyembunyikan bandmap / cluster |
 | Ctrl+O | jam aktivitas dan jeda (bab 5) |
-| Ctrl+B / Ctrl+Shift+B | memutar rotator ke arah stasiun / menghentikan rotator |
+| Ctrl+B / Ctrl+Shift+B | memutar rotator band ini ke arah stasiun / menghentikan semua rotator |
 | Ctrl+Shift+F | filter radio sempit / lebar di CW, RTTY, dan SSB (bab 10) |
 | Ctrl+Shift+N | peredam derau di SSB (RNNoise) nyala / mati; hanya terdengar dari headphone yang terhubung ke PC (bab 9) |
 | Alt+F3 | spot ke cluster untuk callsign di kolom (atau QSO terakhir) |
@@ -1581,6 +1613,9 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | klik | callsign di Check partial (Partial check) | ke kolom callsign |
 | klik | spot | QSY, callsign, S&P |
 | klik / Shift+klik / klik kanan | Testo ricevuto (Teks diterima) | callsign / exchange / huruf ↔ angka |
+| klik kanan | Teks diterima di CW, atau jauh dari kata-kata di RTTY | menu «Hapus teks» |
+| klik kanan | bandmap | menghapus spot di bawah mouse, spot band itu, atau semuanya |
+| klik − dan +, roda mouse | kecepatan CW di samping TUNE | ±1 WPM |
 | klik, roda | waterfall | bab 7 dan 8 |
 
 ## 17. Peraturan: pemeriksaan bulanan dan kontes yang disertakan
@@ -1648,6 +1683,7 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 | Stasiun jarak jauh IP-TRX-CTRL | protokol, enkripsi, pemasangan, codec, dan scope Icom diambil dari IP-TRX-CTRL karya IC8TEM (AGPL-3.0, dipakai ulang oleh penulisnya di YA-CONTEST di bawah GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), dari libopus karya Xiph.Org dan lainnya |
 | Italab | dari PC Controller 1K milik IC8TEM |
+| Terima kasih kepada | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Peredam derau di SSB | RNNoise 0.1.1 oleh Jean-Marc Valin, Xiph.Org, dan Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Negara | cty.dat dari AD1C (country-files.com) |

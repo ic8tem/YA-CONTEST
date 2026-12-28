@@ -369,19 +369,20 @@ public sealed class ContestHeaderDialog : FormDialog
 public sealed partial class RadioDialog : FormDialog
 {
     readonly Settings _s;
-    NumericUpDown _rotMax = null!;
-    readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _rotor, _rotPort, _audIn, _audOut, _cut;
+    readonly ComboBox _rigType, _port, _ptt, _pttPort, _cw, _cwPort, _rtty, _fskPort, _audIn, _audOut, _cut;
     static readonly Dictionary<string, string> CutLabels = new() { [""] = "solo 5NN", ["T"] = "5NN, 0 → T", ["TN"] = "5NN, 0 → T, 9 → N" };
     readonly CheckBox _rfOn; readonly NumericUpDown _rfCw, _rfCwW, _rfRy, _rfRyW, _rfPh, _rfPhW, _rfDg;
-    readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _rotModel, _cwPitch;
+    static readonly Dictionary<string, string> CwPacings = new() { ["auto"] = "automatico (secondo la radio)", ["letters"] = "lettera per lettera", ["words"] = "a parole intere" };
+    readonly ComboBox _cwPacing;
+    readonly CheckBox _verbose;
+    readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes;
     readonly NumericUpDown _askCh, _askSnr;
-    readonly TextBox _rigctld, _rotHost, _hamlibPath;
-    readonly CheckBox _rotAuto = new() { Content = "Gira da solo verso la stazione quando il suo locatore è noto" };
+    readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
@@ -428,6 +429,8 @@ public sealed partial class RadioDialog : FormDialog
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
+        _cwPacing = Row("Tastiera CW via CAT", Combo(CwPacings.Values, CwPacings.GetValueOrDefault(s.CwCatPacing, CwPacings["auto"])), "Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.");
+        _verbose = Row("Registro dettagliato", new CheckBox { IsChecked = s.VerboseLog, Content = "Scrivi cosa parte in CW via CAT, con tempi ed errori" }, "File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.");
         _cwPort = Row("Porta CW / Winkeyer", Combo(ports, s.CwPort), "Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _wpm = Row("Velocità CW (WPM)", Num(s.CwWpm, 10, 60), "Resta fissa: si cambia con PagSu/PagGiù (±2 WPM).");
         _cwWeight = Row("Peso del CW", Num(s.CwWeight, 25, 75), "50 = normale (linea = 3 punti); più alto = segni più pesanti. Vale per DTR/RTS, WinKeyer e audio.");
@@ -577,13 +580,9 @@ public sealed partial class RadioDialog : FormDialog
         _ampAuto = Row("", new CheckBox { IsChecked = s.AmpAutoOperate, Content = "Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)" });
         _ampContestWarn = Row("", new CheckBox { IsChecked = s.AmpContestBandWarn, Content = "Avvisa quando la banda non è del contest aperto (solo avviso)" });
         Section("Rotore");
-        _rotor = Row("Tipo", Combo(new[] { "none", "ya-rot", "hamlib", "gs232", "spid", "easycomm", "prosistel", "dcu1", "pstrotator", "n1mm" }, s.RotorType), "ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.");
-        _rotModel = Row("Modello Hamlib rotore", Num(s.RotorHamlibModel, 1, 99999));
-        _rotPort = Row("Porta rotore", Combo(ports, s.RotorPort));
-        _rotHost = Row("Indirizzo UDP", Tb(s.RotorHost));
-        _rotMax = Row("Corsa massima (gradi)", Num(Math.Clamp(s.RotorMaxAzimuth, 360, 450), 360, 450), "360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.");
-        _rotAuto.IsChecked = s.RotorAuto;
-        Row("Rotazione automatica", _rotAuto, "Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.");
+        var rotBtn = new Button { Content = "Rotori d'antenna…", HorizontalAlignment = HorizontalAlignment.Left };
+        rotBtn.Click += (_, _) => w.OpenRotorSettings(this);
+        Row("Rotori", rotBtn, "Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.");
     }
 
     static readonly Dictionary<string, string> RigTypes = new()
@@ -692,7 +691,7 @@ public sealed partial class RadioDialog : FormDialog
 
     static readonly Dictionary<int, string> TciRates = new() { [48000] = "48 kHz", [96000] = "96 kHz", [192000] = "192 kHz", [384000] = "384 kHz" };
 
-    static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
+    internal static IEnumerable<string> SafePorts() { try { return System.IO.Ports.SerialPort.GetPortNames().OrderBy(p => p); } catch { return Array.Empty<string>(); } }
 
     protected override void Apply()
     {
@@ -714,6 +713,7 @@ public sealed partial class RadioDialog : FormDialog
         ApplySo2r();
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
+        _s.CwCatPacing = CwPacings.FirstOrDefault(kv => kv.Value == _cwPacing.SelectedItem as string).Key ?? "auto"; _s.VerboseLog = Diagnostics.Verbose = _verbose.IsChecked == true;
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
         _s.RigFilterOn = _rfOn.IsChecked == true; _s.RigFilterData = (int)(_rfDg.Value ?? 3000);
         _s.RigFilterCw = (int)(_rfCw.Value ?? 600); _s.RigFilterCwWide = (int)(_rfCwW.Value ?? 1200);
@@ -745,8 +745,6 @@ public sealed partial class RadioDialog : FormDialog
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
         _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
-        _s.RotorType = _rotor.SelectedItem as string ?? "none"; _s.RotorHamlibModel = (int)(_rotModel.Value ?? 1); _s.RotorPort = _rotPort.SelectedItem as string ?? ""; _s.RotorHost = _rotHost.Text ?? ""; _s.RotorAuto = _rotAuto.IsChecked == true;
-        _s.RotorMaxAzimuth = (int)(_rotMax.Value ?? 360);
         _s.Save();
     }
 }
@@ -997,7 +995,7 @@ public sealed class MacroDialog : FormDialog
     readonly Dictionary<string, TextBox> _t = new();
     readonly Dictionary<string, (TextBox label, TextBox text, TextBox wav, CheckBox comp)> _v = new();
     readonly Slider _vol; readonly ComboBox _filter, _compDb; readonly NumericUpDown _lead;
-    CheckBox? _autoCrLf;
+    CheckBox? _autoCrLf, _live;
 
     static readonly string[] CompNames = { "Spento", "3 dB", "5 dB", "7 dB", "9 dB", "11 dB", "13 dB" };
     static int CompIndex(int db) => db <= 0 ? 0 : Math.Clamp((db - 1) / 2, 1, 6);
@@ -1013,6 +1011,9 @@ public sealed class MacroDialog : FormDialog
             if (g == "RTTY")
                 _autoCrLf = Row("A capo automatico", new CheckBox { IsChecked = s.RttyAutoCrLf, Content = "A capo prima e dopo ogni macro RTTY (consigliato)" },
                     "Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.");
+            if (g == "RTTY")
+                _live = Row("Riquadro del testo libero", new CheckBox { IsChecked = s.RttyLiveTyping, Content = "Trasmetti mentre scrivo" },
+                    "Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.");
             for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
         }
 
@@ -1087,6 +1088,7 @@ public sealed class MacroDialog : FormDialog
     {
         foreach (var (k, t) in _t) _s.Macros[k] = t.Text ?? "";
         foreach (var (k, v) in _v) _s.Voice[k] = new VoiceMessage { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+        if (_live != null) _s.RttyLiveTyping = _live.IsChecked == true;
         if (_autoCrLf != null) _s.RttyAutoCrLf = _autoCrLf.IsChecked == true;
         _s.VoiceVolume = (int)_vol.Value; _s.VoiceFilter = Math.Max(0, _filter.SelectedIndex); _s.VoiceCompDb = CompDb(_compDb.SelectedIndex); _s.VoiceLeadMs = (int)(_lead.Value ?? 100);
         _s.Save();
@@ -1353,7 +1355,7 @@ public sealed class HelpDialog : Window
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
         ("Esc", "ferma la trasmissione (anche TUNE e CQ automatico)"),
         ("Ctrl+T", "tune (solo CW)"),
-        ("PagSu / PagGiù", "velocità CW +2 / −2 WPM"),
+        ("PagSu / PagGiù", "velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)"),
         ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),
         ("Ctrl+K o Alt+K", "in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero"),
         ("Ctrl+Z", "QTC (WAE): apre la ricezione, poi passa alla trasmissione, poi chiude; la stazione è quella nel campo del nominativo"),
@@ -1367,8 +1369,8 @@ public sealed class HelpDialog : Window
         ("Ctrl+Maiusc+F", "filtro della radio stretto / largo in CW, RTTY e SSB"),
         ("Ctrl+Maiusc+N", "riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC"),
         ("Ctrl+B", "gira il rotore verso la stazione"),
-        ("Ctrl+Maiusc+B", "ferma il rotore"),
-        ("Alt+L / Alt+Maiusc+L", "rotore verso la stazione / percorso lungo"),
+        ("Ctrl+Maiusc+B", "ferma tutti i rotori"),
+        ("Alt+L / Alt+Maiusc+L", "rotori della banda verso la stazione / percorso lungo"),
         ("", "CLUSTER E BAND MAP"),
         ("Ctrl+A", "band map: appare / scompare"),
         ("Ctrl+Su / Ctrl+Giù", "spot precedente / successivo non doppio (passa in S&P)"),
@@ -1713,7 +1715,7 @@ public sealed class LayoutDialog : FormDialog
 public sealed class CwKeyboardWindow : Window
 {
     readonly AppServices _svc;
-    readonly TextBox _box = new() { FontSize = 18, AcceptsReturn = false, MinWidth = 520, Watermark = "Scrivi: i caratteri partono subito" };
+    readonly TextBox _box = new() { FontSize = 18, AcceptsReturn = false, MinWidth = 520, Watermark = "Scrivi: il testo parte subito" };
     readonly System.Text.StringBuilder _sent = new();
     bool _open, _closing;
 
@@ -1743,7 +1745,7 @@ public sealed class CwKeyboardWindow : Window
         };
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (e.Key == Key.Escape) { e.Handled = true; Finish(true); }
+            if (e.Key == Key.Escape) { e.Handled = true; if (_closing) _svc.AbortTx(); else Finish(true); }   // anche durante l'attesa dell'ultima parola
             else if (e.Key == Key.Enter || e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { e.Handled = true; Finish(false); }
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         Opened += async (_, _) =>
@@ -1760,7 +1762,7 @@ public sealed class CwKeyboardWindow : Window
     {
         if (_closing) return;
         _closing = true;
-        _box.IsEnabled = false;
+        _box.IsReadOnly = true;   // non spento: Esc deve poter fermare anche adesso
         if (_open) await _svc.CwKeyboardStopAsync(abort, _sent.ToString());
         Close();
     }

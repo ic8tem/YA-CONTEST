@@ -145,6 +145,8 @@ Iš viršaus į apačią:
 - **Režimo mygtukas**. Spustelėjimas: kitas režimas iš varžybų režimų; HF diapazonuose pereinama ir per RTTY, kai varžybos jo nenumato (įspėjimas primena, kad QSO verti 0 taškų). Dešinysis spustelėjimas: visi režimai (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režimas, kurio nuostatai nenumato, pažymimas «non previsto dal regolamento: QSO a 0 punti» (nenumatyta nuostatuose: QSO už 0 taškų).
 - **RUN / S&P**. Spustelėjimas: perjungia iš vieno į kitą (taip pat Alt+U). RUN režime mygtukas geltonas.
 - **TUNE**: nešlys derinimui (10 skyrius). Derinant mygtukas pakeičia spalvą ir skaičiuoja sekundes.
+- **− 28 WPM +** (tik CW režimu, šalia TUNE): CW greitis pele, po 1 WPM spustelėjimu arba ratuku; PgUp / PgDn – po 2.
+- **Stoties skydelis** (nebūtinas): eilutė po juosta, tik jei yra sukimo įrenginys (10 skyrius, «Sukimo įrenginiai») arba nuotolinis transiveris su IP-TRX-CTRL.
 - **Transiverio būsena**: transiverio pavadinimas ir ryšio būsena, split, RIT, manipuliatorius ir CW greitis, sukimo įrenginio azimutas, galimos RTTY klaidos.
 - **Varžybų diapazonai** (dešinėje, ne daugiau kaip 10). Naudojamas diapazonas paryškintas; rašomam šaukiniui kiti diapazonai nuspalvinami: daugiklis, naujas, pakartotinis (perbrauktas). Spustelėjimas ant diapazono: QSY į paskutinį tame diapazone dabartiniu režimu naudotą dažnį, kitu atveju į tipinį dažnį.
 
@@ -513,6 +515,8 @@ Naudojant DTR/RTS, jei PTT naudoja tą pačią liniją kaip manipuliatorius, ats
 
 **Greitis.** PgUp / PgDn: ±2 WPM, iš karto ir manipuliatoriuje (nuo 10 iki 60 WPM). Greitis išsaugomas. Makrokomandose `<` ir `>` jį pakeičia daliai teksto.
 
+**CW per CAT.** YA-CONTEST greitis perduodamas ir transiverio manipuliatoriui, jei jis priima komandą; kitaip lieka transiveryje nustatytas greitis. **Yaesu** (pvz., FTDX10, FT-891) siunčia tik ištisus žodžius: tai, ką rašote CW klaviatūroje, išeina paspaudus tarpą arba po trumpos pauzės, ir kiekvienas žodis laukia ankstesnio pabaigos. Icom, Kenwood ir Elecraft priima ir po vieną raidę. **CW klaviatūra per CAT** (Nustatymai › Transiveris, manipuliatorius ir garsas) nustato: automatiškai, po vieną raidę, ištisais žodžiais. Jei kas neveikia, įjunkite **Išsamus žurnalas**: failas `dettaglio.log` diagnostikos aplanke parodo, kas išsiųsta, kada ir su kokia klaida.
+
 **Svoris.** **Peso del CW** (CW svoris): 50 = normalus (brūkšnys = 3 taškai), didesnis = sunkesni ženklai, nuo 25 iki 75. Galioja DTR/RTS, WinKeyer ir audio.
 
 **Esc** iš karto sustabdo siuntimą, kad ir kur būtų fokusas.
@@ -524,9 +528,9 @@ Siunčiamas tekstas raudonai rodomas skydelyje **Testo ricevuto** (Priimtas teks
 Tik CW režime. **Ctrl+K** arba **Alt+K** atidaro mažą langą **Tastiera CW** (CW klaviatūra):
 
 - atidarant įjungiamas PTT (po kelių operatorių ir stiprintuvo patikros);
-- kiekvienas įvestas simbolis išsiunčiamas iš karto; ištrynimas neatšaukia jau išsiųsto;
+- kiekvienas įvestas simbolis išsiunčiamas iš karto (Yaesu su CW per CAT – kiekvienas žodis); ištrynimas neatšaukia jau išsiųsto;
 - **Enter** arba dar kartą **Ctrl+K** / **Alt+K** uždaro langą po paskutinio eilėje esančio simbolio ir išjungia PTT;
-- **Esc** iš karto sustabdo siuntimą ir uždaro;
+- **Esc** iš karto sustabdo siuntimą ir uždaro, net kai laukiama paskutinio žodžio;
 - išsiųstas tekstas raudonai rodomas Testo ricevuto, kai išeina.
 
 RTTY režime **Ctrl+K** / **Alt+K** perkelia žymeklį į laisvo teksto skydelį (žr. RTTY skyrių).
@@ -592,6 +596,8 @@ Po priimtu tekstu, tik RTTY režime, yra 2–3 eilučių skydelis laisvam tekstu
 | Shift+Enter | nauja eilutė skydelyje, nesiunčiant |
 | Esc | išvalo skydelį |
 | Ctrl+K, Alt+K | RTTY režime perkelia žymeklį į skydelį |
+
+**Siųsti rašant** (nebūtina, makrokomandų langas, RTTY dalis): PTT įsijungia su pirmuoju simboliu ir raidės išeina iš karto, nelaukiant Enter. **Enter** (arba **TX**) baigia po paskutinės raidės, **Esc** sustabdo viską; po 20 sekundžių be rašymo siuntimas baigiasi pats. Ištrynimas neatšaukia jau išsiųsto. FSK režimu, kai nerašote, siunčiami tuščiosios eigos simboliai, išlaikantys priimančiojo sinchronizaciją; AFSK režimu tekstas siunčiamas grupėmis ir per pauzes tono nėra.
 
 ### Priėmimas
 
@@ -660,6 +666,8 @@ Plotis, ryškumas ir kontrastas išsaugomi. Išjungtas tonas rodomas pridengtas 
 | dešinysis spustelėjimas ant žodžio | raidės ↔ skaitmenys (pvz., «TOO» → «599», «QPQ» → «101»); dar kartą – grįžta į gautą pavidalą |
 
 Dešiniuoju spustelėjimu konvertuoti žodžiai rodomi oranžiškai.
+
+**Teksto išvalymas.** CW režimu **dešinysis spustelėjimas** ant priimto teksto, o RTTY režimu dešinysis spustelėjimas atokiau nuo žodžių atidaro meniu **Išvalyti tekstą**.
 
 **Laukiantys šaukiniai.** Kol dirbate su viena stotimi, **Ctrl + spustelėjimas** ant kito šaukinio įrašo jį į laukiančius, eilutėje virš laisvo teksto, juostos žemėlapio spalvomis. RUN režimu įrašius QSO kitas pats patenka į lauką; paspaudus Enter (ESM) vietoj F3 išsiunčiamas vienas pranešimas: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Spustelėjus laukiantį šaukinį: iškart į lauką; dešiniuoju: pašalinamas. Jau dirbtos stotys neįtraukiamos; pakeitus modą arba dažnį daugiau kaip 1 kHz, eilutė ištuštėja.
 
@@ -858,6 +866,13 @@ Su **IP-TRX-CTRL** (IC8TEM programa) kompiuteris šalia transiverio veikia kaip 
 
 > ℹ Svarbu: Nuotolinio transiverio garsas girdimas tik per ausines ar garsiakalbius, **prijungtus prie kompiuterio**. Transiveris toli: jo ausinių lizdas ir garsiakalbis yra stotyje.
 
+**Nuotolinio transiverio valdikliai.** Skydelyje po transiverio juosta, kol serveris prijungtas, yra:
+- **ATU**: transiverio antenos derintuvas, įjungtas arba išjungtas (serveris 0.6.3 arba naujesnis; neaktyvus, jei transiveris apie jį nepraneša);
+- **FIL**: filtro plotis, iš tikrųjų nustatytas transiveryje; spustelėkite, kad pakeistumėte;
+- **Atblokuoti SWR**: pasirodo, kai serveris sustabdo siuntimą dėl didelio SWR. Patikrinkite anteną, tada atblokuokite.
+
+Jei derintuvas pasiekiamas, mygtukas **TUNE** paleidžia nuotolinio transiverio derinimą. Su serveriu **0.6.3** derinimas gali kelioms minutėms užblokuoti siuntimą: atnaujinkite serverį iki 0.6.4. Nuotolinės stoties sukimo įrenginiai aprašyti dalyje «Sukimo įrenginiai» (serveris 0.6.5 arba naujesnis).
+
 **Jokio QSY siunčiant.** Siunčiant (programos PTT arba transiveris siunčia pagal serverį) dažnis, režimas ir split nesikeičia: programa praneša įspėjimu. Serveris taip pat atsisako (IP-TRX-CTRL parinktis «jokių dažnio pakeitimų siunčiant»).
 
 **Serverio paruošimas (vieną kartą).**
@@ -1049,7 +1064,7 @@ Transiverio lango skiltis **Amplificatore** (Stiprintuvas):
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM S serija (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 arba tinklas |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 arba tinklas |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 arba tinklas |
 | FlexRadio PowerGenius XL | tinklas |
@@ -1138,19 +1153,36 @@ Santrumpos: **SP5** = išjunkite stiprintuvą 5 minutėms ir bandykite dar kart�
 
 ### Sukimo įrenginiai
 
+Nuo vieno iki keturių sukimo įrenginių, **Nustatymai › Antenų sukimo įrenginiai…**. Ankstesnėse versijose sukonfigūruotas įrenginys pats tampa sukimo įrenginiu 1. Be sukimo įrenginių pagrindinis langas lieka toks, koks buvo.
+
 | Tipas | Ryšys |
 |---|---|
-| hamlib | sukimo įrenginio Hamlib modelis, prievadas |
-| gs232, spid, easycomm, prosistel, dcu1 | nuoseklusis prievadas |
-| ya-rot | YA-ROT tame pačiame kompiuteryje: UDP komandos 12000 prievadu ir grąžinama padėtis 12001 prievadu (YA-ROT turi būti įjungtas «PstRotator» klausymas); už YA-ROT gali būti bet koks sukiklis |
-| pstrotator | UDP komandos PstRotator (numatytasis 127.0.0.1:12000) |
-| n1mm | N1MM UDP formatas (prievadas 12040) |
+| YA-ROT šiame kompiuteryje | UDP komandos 12000 prievadu ir grąžinama padėtis 12001 prievadu (YA-ROT turi būti įjungtas «PstRotator» klausymas) |
+| YA-ROT serveris tinkle | rotctld protokolas: prievadas 4533 pirmajam sukimo įrenginiui, 4534 antrajam… |
+| Nuotolinė stotis (IP-TRX-CTRL) | serverio sukimo įrenginys 1–4 arba visi kartu, tuo pačiu ryšiu kaip transiveris (serveris 0.6.5 arba naujesnis) |
+| Hamlib | sukimo įrenginio Hamlib modelis ir prievadas |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | nuoseklusis prievadas |
+| PstRotator | UDP komandos (numatytasis 127.0.0.1:12000) |
+| N1MM formatas | UDP, prievadas 12040 |
 
-**Automatinis sukimas** (pasirenkamas, laukas Impostazioni › Radio (Nustatymai › Transiveris) kortelėje Rotore (Sukiklis)): kai stoties, esančios šaukinio lauke, lokatorius žinomas (įrašytas, iš call history arba iš KST pokalbių), po 1,2 sekundės be rašymo sukiklis pats pasisuka jos link; esant mažesniam nei 3° skirtumui jis nejuda.
+**Kiekvienam sukimo įrenginiui**: pavadinimas, spalva (rodyklė ir lapelis žemėlapyje), **aptarnaujami diapazonai** (nepažymėta nieko = visi), lapelio plotis, dvikryptė antena, rodmens pataisa, **poslinkis**, kai sukami kartu (180 = antena sumontuota atbulai).
 
-**Alt+L** pasuka sukimo įrenginį į stotį, esančią šaukinio lauke (pagal šalies azimutą arba lokatorių); **Alt+Shift+L** – ilguoju keliu. Azimutas rodomas transiverio būsenoje ir lokatorių žemėlapyje.
+**Skydelis.** Eilutė po transiverio juosta: kairėje valdomas sukimo įrenginys (**Visos** = naudojamo diapazono įrenginiai), ranka įrašomi laipsniai, **→ DX**, **LP** (ilgasis kelias) ir **STOP**; toliau po langelį kiekvienam įrenginiui su krypčių rože, padėtimi, tikslu ir, jei jų keli, savais **→ DX** ir **STOP**. Išjungiamas kortelėje **Parinktys**.
 
-**Sukimo įrenginiai su persidengimu (overlap).** Kai kurie sukimo įrenginiai sukasi daugiau nei pilną ratą, iki 450° (pvz., Yaesu G-450/G-800/G-1000 su GS-232, daug SPID). **Impostazioni › Radio, linguetta Rotore** (Nustatymai › Transiveris, kortelė Sukimo įrenginys) **Corsa massima (gradi)** (Didžiausia eiga (laipsniai)) yra nuo 360 (numatytoji: be persidengimo) iki 450. Virš 360 programa renkasi **trumpiausią kelią** nuo dabartinės padėties: jei antena ties 400° (t. y. 40° persidengime) ir prašote 30°, įrenginys suksis į 390°, o ne grįš atgal 370°; iš 350° link 10° eis per šiaurę ir sustos ties 370°. Tikslas, kuris su +360° viršytų eigą, lieka įprastas. Jei įrenginys nepraneša savo padėties, galioja paskutinė nurodyta. Taikoma gs232, spid, easycomm ir hamlib (Hamlib atveju patikrinkite, ar modelis priima daugiau nei 359°); PstRotator ir YA-ROT persidengimą tvarko patys, prosistel ir dcu1 lieka tarp 0 ir 360°.
+| Klavišas | Ką daro |
+|---|---|
+| Alt+L / Alt+Shift+L | pasuka diapazono sukimo įrenginius į stotį, esančią šaukinio lauke / ilguoju keliu |
+| Ctrl+Shift+B | **sustabdo visus sukimo įrenginius** |
+
+**Draudžiami sektoriai.** Rašomi laipsniais, pagal laikrodžio rodyklę, atskirti «;»: `300-20; 90-110`. Sukimo įrenginys ten nesisuka ir, jei valdomas tiesiogiai, renkasi kelią, kuris jų nekerta; jei tokio nėra, jis nejuda ir programa apie tai praneša. Su YA-ROT, PstRotator, N1MM formatu ir nuotoliniu serveriu tikrinamas tik tikslas, nes kelią parenka jie patys.
+
+**Sauga.** Jei sukimo įrenginiui duota komanda, bet padėtis nesikeičia 10 sekundžių, arba jis sukasi ilgiau nei 120 sekundžių, programa jį sustabdo ir įspėja (**Sukimo įrenginys užstrigo** ir **Ilgiausias sukimas**, 0 = kontrolė išjungta). Reikia sukimo įrenginio, kuris praneša savo padėtį.
+
+> ℹ Svarbu: STOP ir programos patikros nepakeičia sukimo įrenginio galinių jungiklių.
+
+**Automatinis sukimas** (pasirenkamas, kortelė **Parinktys**): kai stoties, esančios šaukinio lauke, lokatorius žinomas (įrašytas, iš call history arba iš KST pokalbių), po 1,2 sekundės be rašymo sukimo įrenginys pats pasisuka jos link; esant mažesniam nei 3° skirtumui jis nejuda.
+
+**Eiga ir persidengimas (overlap).** Eigos pradžia ir pabaiga pagal numatymą yra 0 ir 360°. Kai kurie sukimo įrenginiai sukasi daugiau nei pilną ratą, iki 450° (pvz., Yaesu G-450/G-800/G-1000 su GS-232, daug SPID): kai **Eigos pabaiga** viršija 360, programa renkasi **trumpiausią kelią** nuo dabartinės padėties. Jei antena ties 400° (t. y. 40° persidengime) ir prašote 30°, įrenginys suksis į 390°, o ne grįš atgal 370°; iš 350° link 10° eis per šiaurę ir sustos ties 370°. Taikoma GS-232, SPID, EasyComm ir Hamlib (patikrinkite, ar modelis priima daugiau nei 359°). **Galinė atrama pietuose** skirta sukimo įrenginiams, kurie pereina per šiaurę. YA-ROT, PstRotator ir nuotolinis serveris eigą valdo patys.
 
 ### SO2R: OTRSP įrenginys
 
@@ -1476,7 +1508,7 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP įrenginys): Dispositivo (Įrenginys; numatytasis jokio), Porta COM del dispositivo (Įrenginio COM prievadas), Velocità (Greitis; 9600), Cuffie (Ausinės; numatytasis tik transiveris su fokusu), Banda al dispositivo (Diapazonas įrenginiui; išjungta) ir mygtukas **Prova manuale…** (Rankinis bandymas…). Išsamiau 10 skyriuje, «SO2R: OTRSP įrenginys».
 
-**Rotore** (Sukimo įrenginys): Tipo (Tipas), Modello Hamlib rotore (Hamlib sukimo įrenginio modelis), Porta rotore (Sukimo įrenginio prievadas), Indirizzo UDP (UDP adresas; numatytasis 127.0.0.1:12000), Corsa massima (Didžiausia eiga; laipsniai, 360–450, numatytoji 360: virš 360 persidengimas, 10 skyrius).
+**Antenų sukimo įrenginiai**: atskiras langas (**Nustatymai › Antenų sukimo įrenginiai…**) su kortele «Parinktys» ir keturiomis kortelėmis «Sukimo įrenginys» (10 skyrius).
 
 ### Rete (Tinklas)
 
@@ -1527,7 +1559,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+E | išeina iš programos |
 | Ctrl+A | parodo arba paslepia bandmap / klasterį |
 | Ctrl+O | veiklos valandos ir pertraukos (5 skyrius) |
-| Ctrl+B / Ctrl+Shift+B | pasuka sukimo įrenginį į stotį / sustabdo sukimo įrenginį |
+| Ctrl+B / Ctrl+Shift+B | pasuka diapazono sukimo įrenginius į stotį / sustabdo visus sukimo įrenginius |
 | Ctrl+Shift+F | transiverio filtras siauras / platus CW, RTTY ir SSB režimuose (10 skyrius) |
 | Ctrl+Shift+N | triukšmo slopinimas SSB (RNNoise) įjungtas / išjungtas; girdimas tik per prie kompiuterio prijungtas ausines (9 skyrius) |
 | Alt+F3 | spotas į klasterį apie lauke esantį šaukinį (arba paskutinio QSO) |
@@ -1581,6 +1613,9 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | spustelėjimas | šaukinys Check partial | į šaukinio lauką |
 | spustelėjimas | spotas | QSY, šaukinys, S&P |
 | spustelėjimas / Shift+spustelėjimas / dešinysis spustelėjimas | Testo ricevuto (Priimtas tekstas) | šaukinys / kontrolinis numeris / raidės ↔ skaitmenys |
+| dešinysis spustelėjimas | priimtas tekstas CW režimu arba atokiau nuo žodžių RTTY režimu | meniu «Išvalyti tekstą» |
+| dešinysis spustelėjimas | bandmap | pašalina spotą po pelės žymekliu, diapazono spotus arba visus |
+| − ir + spustelėjimas, ratukas | CW greitis šalia TUNE | ±1 WPM |
 | spustelėjimas, ratukas | kriokliai | 7 ir 8 skyriai |
 
 ## 17. Nuostatai: mėnesinė patikra ir įtrauktos varžybos
@@ -1648,6 +1683,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Nuotolinė stotis IP-TRX-CTRL | protokolas, šifravimas, susiejimas, kodekas ir Icom spektroskopas perimti iš IC8TEM IP-TRX-CTRL (AGPL-3.0, autoriaus pakartotinai panaudota YA-CONTEST pagal GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), pagal Xiph.Org ir kitų libopus |
 | Italab | iš IC8TEM PC Controller 1K |
+| Padėka | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Garsas | miniaudio |
 | Triukšmo slopinimas SSB | RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas `RNNOISE-BSD.txt`) |
 | Šalys | AD1C cty.dat (country-files.com) |

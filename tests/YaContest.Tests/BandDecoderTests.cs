@@ -151,16 +151,15 @@ public class BandDecoderTests
     }
 
     [Fact]
-    public async Task RotatorManager_UsesOverlap()
+    public void RotorSet_UsesOverlap()
     {
         var rot = new FakeRotator { AzimuthDeg = 400 };
-        var mgr = new RotatorManager();
-        var b = mgr.Add(rot);
-        b.MaxAzimuthDeg = 450;
-        await mgr.TurnAsync("20", 1, 30);
+        using var set = new RotorSet();
+        var u = set.Add(new RotorConfig { Type = "gs232", MaxAz = 450 }, rot);
+        Assert.Empty(set.Turn("20", 30));
         Assert.Equal(390, rot.TargetDeg);
-        b.MaxAzimuthDeg = 360;
-        await mgr.TurnAsync("20", 1, 30);
+        u.Config.MaxAz = 360;
+        set.Turn("20", 30);
         Assert.Equal(30, rot.TargetDeg);
     }
 

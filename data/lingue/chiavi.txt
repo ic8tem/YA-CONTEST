@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…
 {0}: in attesa delle righe…
 Icom in rete: in attesa dello scopio…
 Nessuna radio con lo spettro
+Rotore {0}: {1}
+Rotore: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna
+Rotore {0}: fermato, gira da più di {1} secondi
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa
+Rotore {0}: {1}° è fuori dalla corsa
+Nessun rotore configurato
+Rotore → {0}°
+Rotore → {0}° (automatico)
+Direzione sconosciuta (serve il locatore)
+Rotore fermo
+Rotori fermi
+In trasmissione: l'accordatore non si tocca
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK
+Libreria RTTY (yartty) non trovata
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete
 diversity con la radio
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)
 Radio non collegata: {0} (ritento)
 WinKeyer pronto
+lettera per lettera
 Keyer CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.
-Rotore: {0}
-Rotore → {0}° (automatico)
-Nessun rotore configurato
-Direzione sconosciuta (serve il locatore)
-Rotore → {0}°
 Nessuna radio (Impostazioni › Radio)
 {0} · collegamento…
 {0} · errore: {1}
@@ -238,8 +251,7 @@ Segnale già centrato
 Segnale centrato: era a {0} Hz dai toni
 Keyer CW non configurato (Impostazioni › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK
-Libreria RTTY (yartty) non trovata
+TUNE: la radio remota ora non può trasmettere
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT
 F{0} in coda ({1})
 Messaggio vocale: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)
 Registrato da {0}: {1}
-Rotore fermo
 Cluster non collegato
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta
 Al cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.
 solo 5NN
+automatico (secondo la radio)
+a parole intere
 ESM (come N1MM)
 Stile CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto
 TCI (SunSDR e compatibili)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.
 Manipolazione CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.
+Tastiera CW via CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.
+Registro dettagliato
+Scrivi cosa parte in CW via CAT, con tempi ed errori
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.
 Porta CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.
 Velocità CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)
 Avvisa quando la banda non è del contest aperto (solo avviso)
 Rotore
-Tipo
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.
-Modello Hamlib rotore
-Porta rotore
-Indirizzo UDP
-Corsa massima (gradi)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.
-Rotazione automatica
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.
+Rotori d'antenna…
+Rotori
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.
 nessuna radio
 porta COM / USB (Hamlib)
 Icom in rete LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico
 A capo prima e dopo ogni macro RTTY (consigliato)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.
+Riquadro del testo libero
+Trasmetti mentre scrivo
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe
 Volume
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)
 ferma la trasmissione (anche TUNE e CQ automatico)
 tune (solo CW)
 PagSu / PagGiù
-velocità CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)
 velocità CW −2 / +2 WPM
 Ctrl+K o Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC
 gira il rotore verso la stazione
 Ctrl+Maiusc+B
-ferma il rotore
+ferma tutti i rotori
 Alt+L / Alt+Maiusc+L
-rotore verso la stazione / percorso lungo
+rotori della banda verso la stazione / percorso lungo
 CLUSTER E BAND MAP
 band map: appare / scompare
 Ctrl+Su / Ctrl+Giù
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.
 Ripristina le zone di serie
-Scrivi: i caratteri partono subito
+Scrivi: il testo parte subito
 Tastiera CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito
 Macro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2
 Nuovo contest…
 Apri log…
 Log di stazione
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)
 Filtri ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)
 Filtri della band map e del panadapter
+Togli {0}
+Togli tutti gli spot dei {0}
+Togli tutti gli spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.
 Nessuno spot su questa banda.
 Cluster non collegato (in collegamento…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B
 Decoder
 Aiuti
+Cancella il testo
 Serie, es. 12/7
 Prepara dal log
 Manda tutto
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}
  · punteggio {0}
 ora non ancora arrivata
 Log precedente alla stessa ora: {0} QSO · {1} punti
+YA-ROT su questo PC (UDP)
+YA-ROT server in rete (rotctld)
+Stazione remota (IP-TRX-CTRL)
+PstRotator (UDP)
+Formato N1MM (UDP)
+di serie
+verde
+viola
+Rotori d'antenna
+Opzioni
+Pannello
+Mostra il pannello dei rotori
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).
+Rotazione automatica
+Gira da solo verso la stazione quando il suo locatore è noto
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.
+Rotore bloccato (secondi)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.
+Giro più lungo (secondi)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.
+Rotore {0}
+Acceso
+Tipo
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.
+Colore
+Lancetta e lobo sulla mappa.
+Porta COM
+Modello Hamlib
+Indirizzo (host:porta)
+Vuoto = indirizzo di serie del tipo.
+Rotore del server
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.
+Scostamento con «Tutti» (gradi)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.
+Correzione della lettura (gradi)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.
+Inizio della corsa (gradi)
+Fine della corsa (gradi)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.
+Fine corsa
+a Sud (il rotore attraversa il nord)
+Settori vietati
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.
+Larghezza del lobo (gradi)
+Solo per il disegno sulla mappa.
+bidirezionale (dipolo rotativo): basta mezzo giro
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110
+Rotore {0}: scegli la porta COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)
 Invia di nuovo anche i QSO già inviati
 Invia
@@ -1744,6 +1814,29 @@ blu notte
 Scambio
 Mio call
 Suo call
+Sblocca ROS
+gradi
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca
+STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento
+Gira verso la stazione nel campo nominativo (Alt+L)
+Percorso lungo (Alt+Maiusc+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)
+Scrivi i gradi e premi Invio
+Rotore: scrivi un numero da 0 a 360
+Gira solo questo rotore verso la stazione nel campo nominativo
+Ferma solo questo rotore
+BLOCCATO
+OVERLAP
+Fermato: la posizione non cambiava
+Fermato: girava da troppo tempo
+Alt+L muove questo rotore
+Non serve la banda in uso: Alt+L non lo muove
+Radio remota
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo
+Accordatore d'antenna escluso: clic per inserirlo
 Il contest è iniziato
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.
 c'è 1 QSO fatto
@@ -2595,6 +2688,8 @@ server IP-TRX-CTRL non collegato
 IP-TRX-CTRL: solo ascolto (trasmette {0})
 IP-TRX-CTRL: trasmissione non permessa{0}
 CW attraverso IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)
+sei in solo ascolto: i rotori remoti si possono solo fermare
 Risposta di sessione non valida
 Il server non conosce la chiave di abbinamento
 Risposta di abbinamento non valida

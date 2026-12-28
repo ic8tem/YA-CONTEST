@@ -55,6 +55,8 @@ public interface IRig : IDisposable
     /// <summary>CW inviato dalla radio stessa (comando CAT), se la radio e Hamlib lo permettono.</summary>
     Task SendMorseAsync(string text);
     Task StopMorseAsync();
+    /// <summary>Velocità (WPM) del keyer della radio; false se la radio o Hamlib non accettano il comando.</summary>
+    Task<bool> SetKeySpeedAsync(int wpm) => Task.FromResult(false);
 }
 
 /// <summary>Come tradurre i modi tra il contest e la radio.</summary>

@@ -40,7 +40,7 @@ namespace YaContest.Radio.IpTrx
         public const byte SetSwrProtection = 0x32; // client -> server: u8 attiva | f32 soglia avviso | f32 soglia blocco
         public const byte Busy = 0x33;             // server -> client: str operatore collegato (server occupato, riprova più tardi)
         public const byte ServerNotice = 0x34;     // server -> client: str avviso per l'operatore (QSY rifiutato, tempo massimo…)
-        public const byte SetRadioCtl = 0x35;      // client -> server: str nome (NR NB ANF COMP SQL ATT PREAMP AGC) | f32 valore (-1 = passo successivo)
+        public const byte SetRadioCtl = 0x35;      // client -> server: str nome (NR NB ANF COMP SQL ATT PREAMP AGC, dalla 0.6.3 TUNER e TUNE) | f32 valore (-1 = passo successivo)
         public const byte Memories = 0x36;         // server -> client: i32 n | n × (str id | str nome | i64 Hz | str modo)
         public const byte MemorySave = 0x37;       // client -> server: str nome | i64 Hz | str modo
         public const byte MemoryDelete = 0x38;     // client -> server: str id
@@ -51,6 +51,11 @@ namespace YaContest.Radio.IpTrx
         public const byte RigTunnelClose = 0x62;   // i32 id
         public const byte UdpOffer = 0x70;         // candidati UDP: str elenco "ip:porta;ip:porta" | i32 passo NAT simmetrico
         public const byte UdpAudioOn = 0x71;       // u8: audio su UDP attivo
+        // rotori d'antenna della stazione remota (dalla 0.6.5; chi non li conosce li ignora)
+        public const byte RotorList = 0x80;        // server -> client: i32 n | n × (str nome | str colore | u8 elevazione)
+        public const byte RotorStatus = 0x81;      // server -> client: i32 n | n × (f32 az | f32 el | f32 destinazione | u8 in movimento | str errore)
+        public const byte RotorGoto = 0x82;        // client -> server: i32 indice (-1 = tutti, ognuno col suo scostamento) | f32 az | f32 el (NaN = niente)
+        public const byte RotorStop = 0x83;        // client -> server: i32 indice (-1 = tutti); accettato anche da chi è in solo ascolto
         public const byte AudioUnreachable = 0x30; // client -> server
         public const byte NewAudioPort = 0x31;     // server -> client
         public const byte SwapRequest = 0x40;
@@ -133,6 +138,7 @@ namespace YaContest.Radio.IpTrx
         public float TxBlockedSwr = float.NaN;  // ROS che ha fatto scattare il blocco
         // comandi della radio (-1 = sconosciuto o non disponibile con questa radio)
         public int Nr = -1, Nb = -1, Anf = -1, Comp = -1;   // 0 / 1
+        public int Tuner = -1;                               // accordatore d'antenna (dalla 0.6.3): 0 / 1
         public int Att = -1, Preamp = -1;                    // dB (o livello Hamlib), 0 = spento
         public int Agc = -1;                                 // valore Hamlib (2 FAST, 5 MID, 3 SLOW…)
         public float Sql = float.NaN;                        // 0..1
@@ -160,9 +166,18 @@ namespace YaContest.Radio.IpTrx
             .Bool(SwrProtect).F32(SwrWarnAt).F32(SwrTripAt).Bool(TxBlocked).F32(TxBlockedSwr)
             .I32(Nr).I32(Nb).I32(Anf).I32(Comp).I32(Att).I32(Preamp).I32(Agc).F32(Sql).F32(Alc)
             .I32(TxSeconds).I32(TxLimit).Bool(TxTimedOut).I32(LocalLockSec).Bool(QsyLock).Bool(TxAllowed).Str(TxDenied)
-            .Bool(PanAvailable).Str(PanStatus).Build();
+            .Bool(PanAvailable).Str(PanStatus)
+            .I32(Tuner)   // in coda: le versioni precedenti alla 0.6.3 non lo mandano e lo ignorano
+            .Build();
 
-        public static RigTelemetry Decode(MsgReader r) => new()
+        public static RigTelemetry Decode(MsgReader r)
+        {
+            var t = DecodeBase(r);
+            if (!r.AtEnd) t.Tuner = r.I32();
+            return t;
+        }
+
+        private static RigTelemetry DecodeBase(MsgReader r) => new()
         {
             // gli inizializzatori sono valutati nell'ordine scritto: è lo stesso ordine di Encode
             FreqHz = r.I64(), Mode = r.Str(), FreqBHz = r.I64(), Split = r.Bool(),
@@ -204,6 +219,32 @@ namespace YaContest.Radio.IpTrx
             if (float.IsNaN(db)) return 0;
             if (db <= 0) return Math.Clamp((db + 54) / 54.0 * 60.0, 0, 60);
             return Math.Clamp(60 + db / 60.0 * 40.0, 60, 100);
+        }
+    }
+
+    /// <summary>Un rotore della stazione remota, come lo descrive il server.</summary>
+    public sealed record RemoteRotor(string Name, string Color, bool HasElevation)
+    {
+        public float Az { get; init; } = float.NaN;
+        public float El { get; init; } = float.NaN;
+        public float Target { get; init; } = float.NaN;
+        public bool Moving { get; init; }
+        public string Error { get; init; } = "";
+
+        public static RemoteRotor[] DecodeList(MsgReader r)
+        {
+            var l = new RemoteRotor[Math.Clamp(r.I32(), 0, 16)];
+            for (int i = 0; i < l.Length; i++) l[i] = new RemoteRotor(r.Str(), r.Str(), r.U8() != 0);
+            return l;
+        }
+
+        /// <summary>Stato dei rotori sopra l'elenco già ricevuto (gli argomenti si leggono nell'ordine scritto).</summary>
+        public static RemoteRotor[] DecodeStatus(MsgReader r, IReadOnlyList<RemoteRotor> list)
+        {
+            var l = new RemoteRotor[Math.Clamp(r.I32(), 0, 16)];
+            for (int i = 0; i < l.Length; i++)
+                l[i] = (i < list.Count ? list[i] : new RemoteRotor("R" + (i + 1), "", false)) with { Az = r.F32(), El = r.F32(), Target = r.F32(), Moving = r.U8() != 0, Error = r.Str() };
+            return l;
         }
     }
 

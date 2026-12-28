@@ -81,6 +81,9 @@ public sealed class IpTrxClient : IDisposable
 
     public event Action<IpTrxState, string>? StateChanged;
     public event Action<RigTelemetry>? TelemetryReceived;
+    /// <summary>Rotori della stazione remota (server 0.6.5 o successivo); vuoto se non ne ha o non è collegato.</summary>
+    public IReadOnlyList<RemoteRotor> Rotors { get; private set; } = Array.Empty<RemoteRotor>();
+    public event Action? RotorsChanged;
     public event Action<SpectrumLine>? SpectrumReceived;
     /// <summary>Audio dal server: PCM 16 bit mono a 8 kHz, un blocco (di solito 320 campioni).</summary>
     public event Action<short[]>? AudioReceived;
@@ -205,6 +208,7 @@ public sealed class IpTrxClient : IDisposable
 
             failures = 0;
             ListenOnly = false; ListenOnlyOperator = ""; HasTelemetry = false;
+            SetRotors(Array.Empty<RemoteRotor>());
             _spectrumAsked = false;
             Meter.Reset(); Policy.Reset(); _opusRx.Reset();
             Interlocked.Exchange(ref _pingSentTicks, 0);
@@ -240,6 +244,7 @@ public sealed class IpTrxClient : IDisposable
 
             try { await recv.ConfigureAwait(false); } catch { }
             CloseChannels();
+            SetRotors(Array.Empty<RemoteRotor>());
             if (ct.IsCancellationRequested) break;
             if (State != IpTrxState.Busy) SetState(IpTrxState.Connecting, "collegamento interrotto, riconnessione…");
             try { await Task.Delay(2000, ct).ConfigureAwait(false); } catch { break; }
@@ -347,6 +352,8 @@ public sealed class IpTrxClient : IDisposable
                 SpectrumLines++;
                 if (_spectrumAsked) { try { SpectrumReceived?.Invoke(SpectrumLine.Decode(r)); } catch { } }
                 break;
+            case Msg.RotorList: SetRotors(RemoteRotor.DecodeList(r)); break;
+            case Msg.RotorStatus: SetRotors(RemoteRotor.DecodeStatus(r, Rotors)); break;
             case Msg.ServerNotice:
             case Msg.RadioStatus:
                 Notice?.Invoke(r.Str());
@@ -357,6 +364,13 @@ public sealed class IpTrxClient : IDisposable
             // UdpOffer: l'audio resta su TCP (il server ci rimane finché il client non conferma l'UDP).
             // DeviceState, Memories, Note, PeerInfo: non servono a YA-CONTEST.
         }
+    }
+
+    void SetRotors(IReadOnlyList<RemoteRotor> l)
+    {
+        if (l.Count == 0 && Rotors.Count == 0) return;
+        Rotors = l;
+        try { RotorsChanged?.Invoke(); } catch { }
     }
 
     void EmitAudio(byte[] pcm)
@@ -444,6 +458,13 @@ public sealed class IpTrxClient : IDisposable
     public void SetFreqMode(long hz, string mode) => SendNow(new MsgWriter(Msg.SetFreqMode).I64(hz).Str(mode ?? "").Build());
     /// <summary>Larghezza (Hz) del filtro della radio per un modo Hamlib.</summary>
     public void SetPassband(string mode, int hz) => SendNow(new MsgWriter(Msg.SetPassband).Str(mode).I32(hz).Build());
+    /// <summary>Comando della radio del server: TUNER 0/1 (accordatore), TUNE (avvia l'accordatura), NR, NB, ANF, COMP…</summary>
+    public void SetRadioCtl(string name, float value) => SendNow(new MsgWriter(Msg.SetRadioCtl).Str(name).F32(value).Build());
+    /// <summary>Sblocca la trasmissione che il server ha fermato per ROS alto.</summary>
+    public void SwrUnlock() => SendNow(new MsgWriter(Msg.SwrUnlock).Build());
+    /// <summary>Gira un rotore remoto (indice da 0; -1 = tutti, ognuno con lo scostamento impostato sul server).</summary>
+    public void RotorGoto(int index, double az) => SendNow(new MsgWriter(Msg.RotorGoto).I32(index).F32((float)az).F32(float.NaN).Build());
+    public void RotorStop(int index) => SendNow(new MsgWriter(Msg.RotorStop).I32(index).Build());
     public void SetVfoB(long hz) => SendNow(new MsgWriter(Msg.SetVfoB).I64(hz).Build());
     public void SetSplit(bool on) => SendNow(new MsgWriter(Msg.SetSplit).Bool(on).Build());
     /// <summary>Potenza: in watt oppure relativa 0..1.</summary>

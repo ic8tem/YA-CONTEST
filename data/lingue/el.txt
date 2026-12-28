@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Απομακρυσ
 {0}: in attesa delle righe…	{0}: αναμονή γραμμών…
 Icom in rete: in attesa dello scopio…	Icom σε δίκτυο: αναμονή του scope…
 Nessuna radio con lo spettro	Κανένας πομποδέκτης με φάσμα
+Rotore {0}: {1}	Ρότορας {0}: {1}
+Rotore: {0}	Ρότορας: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ρότορας του απομακρυσμένου σταθμού: χρειάζεται η σύνδεση «IP-TRX-CTRL (απομακρυσμένος διακομιστής)» στο Ρυθμίσεις › Πομποδέκτης
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ρότορας {0}: σταμάτησε, η θέση δεν αλλάζει εδώ και {1} δευτερόλεπτα. Έλεγξε μοτέρ, φρένο και κεραία
+Rotore {0}: fermato, gira da più di {1} secondi	Ρότορας {0}: σταμάτησε, γυρίζει πάνω από {1} δευτερόλεπτα
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ρότορας {0}: οι {1}° είναι σε απαγορευμένο τομέα, ή η διαδρομή τον διασχίζει
+Rotore {0}: {1}° è fuori dalla corsa	Ρότορας {0}: οι {1}° είναι εκτός διαδρομής
+Nessun rotore configurato	Δεν έχει ρυθμιστεί ρότορας
+Rotore → {0}°	Ρότορας → {0}°
+Rotore → {0}° (automatico)	Ρότορας → {0}° (αυτόματα)
+Direzione sconosciuta (serve il locatore)	Άγνωστη κατεύθυνση (χρειάζεται το locator)
+Rotore fermo	Ρότορας σταματημένος
+Rotori fermi	Ρότορες σταματημένοι
+In trasmissione: l'accordatore non si tocca	Σε εκπομπή: ο συντονιστής δεν αλλάζει
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Διακομιστής IP-TRX-CTRL 0.6.3: ο συντονισμός μπορεί να μπλοκάρει την εκπομπή για μερικά λεπτά (προτεραιότητα σε όποιον είναι στον πομποδέκτη)· ενημέρωσε τον διακομιστή στην 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY σε FSK μη ενεργό (γραμμή ή θύρα μη διαθέσιμη): έλεγξε Ρυθμίσεις › Πομποδέκτης ή διάλεξε AFSK
+Libreria RTTY (yartty) non trovata	Δεν βρέθηκε η βιβλιοθήκη RTTY (yartty)
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: χρησιμοποιείται από το panadapter της μονάδας VHF (κλείσε το εκεί για λήψη CW από το SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: το diversity δουλεύει με τον ήχο της κάρτας ήχου, όχι με τον πομποδέκτη σε δίκτυο
 diversity con la radio	diversity με τον πομποδέκτη
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom σε δίκτυο: λείπει η διεύθυνση IP του πομποδέκτη (Ρυθμίσεις › Πομποδέκτης)
 Radio non collegata: {0} (ritento)	Πομποδέκτης μη συνδεδεμένος: {0} (νέα προσπάθεια)
 WinKeyer pronto	WinKeyer έτοιμο
+lettera per lettera	γράμμα προς γράμμα
 Keyer CW: {0}	Keyer CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Η θύρα του CAT είναι ανοιχτή από το Hamlib: για χρήση των DTR/RTS στην ίδια θύρα ενεργοποίησε την εσωτερική γέφυρα.
-Rotore: {0}	Ρότορας: {0}
-Rotore → {0}° (automatico)	Ρότορας → {0}° (αυτόματα)
-Nessun rotore configurato	Δεν έχει ρυθμιστεί ρότορας
-Direzione sconosciuta (serve il locatore)	Άγνωστη κατεύθυνση (χρειάζεται το locator)
-Rotore → {0}°	Ρότορας → {0}°
 Nessuna radio (Impostazioni › Radio)	Κανένας πομποδέκτης (Ρυθμίσεις › Πομποδέκτης)
 {0} · collegamento…	{0} · σύνδεση…
 {0} · errore: {1}	{0} · σφάλμα: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Το σήμα είναι ήδη κεντραρισμένο
 Segnale centrato: era a {0} Hz dai toni	Το σήμα κεντραρίστηκε: ήταν {0} Hz από τους τόνους
 Keyer CW non configurato (Impostazioni › Radio): {0}	Ο keyer CW δεν έχει ρυθμιστεί (Ρυθμίσεις › Πομποδέκτης): {0}
 In fonia i tasti F suonano i messaggi registrati	Στη φωνή τα πλήκτρα F παίζουν τα ηχογραφημένα μηνύματα
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY σε FSK μη ενεργό (γραμμή ή θύρα μη διαθέσιμη): έλεγξε Ρυθμίσεις › Πομποδέκτης ή διάλεξε AFSK
-Libreria RTTY (yartty) non trovata	Δεν βρέθηκε η βιβλιοθήκη RTTY (yartty)
+TUNE: la radio remota ora non può trasmettere	TUNE: ο απομακρυσμένος πομποδέκτης δεν μπορεί να εκπέμψει τώρα
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: χρειάζεται keyer CW (DTR/RTS, WinKeyer, ήχος) ή πομποδέκτης συνδεδεμένος μέσω CAT
 F{0} in coda ({1})	F{0} σε ουρά ({1})
 Messaggio vocale: {0}	Φωνητικό μήνυμα: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY μη διαθέσιμο: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X μη συνδεδεμένο: η θύρα UDP {0} χρησιμοποιείται ήδη αποκλειστικά από άλλο πρόγραμμα (JTAlert, GridTracker, άλλο logger ή ένα YA-CONTEST που έμεινε ανοιχτό). Κλείσε το, ή χρησιμοποίησε στο WSJT-X και εδώ (Ρυθμίσεις › Δίκτυο) τη διεύθυνση multicast 224.0.0.1, ώστε να λαμβάνουν όλοι.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: λείπουν e-mail, κωδικός, διακριτικό ή κλειδί API (Ρυθμίσεις › Δίκτυο)
 Registrato da {0}: {1}	Καταχωρίστηκε από {0}: {1}
-Rotore fermo	Ρότορας σταματημένος
 Cluster non collegato	Cluster μη συνδεδεμένο
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Στάλθηκε self-spot: {0} — έλεγξε αν το επιτρέπει ο κανονισμός
 Al cluster: {0}	Προς το cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Γράψε το διακριτικ�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Σε αυτόν τον διαγωνισμό στέλνεται το locator 6 χαρακτήρων: γράψε το ολόκληρο, π.χ. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Σε αυτόν τον διαγωνισμό χρειάζεται το locator: γράψε το, π.χ. JN70.
 solo 5NN	μόνο 5NN
+automatico (secondo la radio)	αυτόματα (ανάλογα με τον πομποδέκτη)
+a parole intere	ολόκληρες λέξεις
 ESM (come N1MM)	ESM (όπως στο N1MM)
 Stile CT/QARTest	Στυλ CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Γυρίζει μόνος του προς τον σταθμό όταν το locator του είναι γνωστό
 TCI (SunSDR e compatibili)	TCI (SunSDR και συμβατά)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL των Winrad/HDSDR, μόνο Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Φάσμα του πομποδέκτη (scope Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	Θύρα PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Κενό = η θύρα του CW αν το CW είναι σε DTR/RTS (π.χ. διεπαφή στη COM2: DTR = CW, RTS = PTT), αλλιώς η θύρα του CAT.
 Manipolazione CW	Χειρισμός CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = τόνος CW προς τον πομποδέκτη (σε USB/AM/FM)· cat = CW που στέλνει ο πομποδέκτης μέσω CAT, αν υποστηρίζεται.
+Tastiera CW via CAT	Πληκτρολόγιο CW μέσω CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Ισχύει με CW = cat. Οι Yaesu εκπέμπουν μόνο ολόκληρες λέξεις: κάθε λέξη φεύγει με το κενό ή μετά από μια μικρή παύση. Οι Icom, Kenwood και Elecraft δέχονται και ένα γράμμα τη φορά.
+Registro dettagliato	Αναλυτική καταγραφή
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Γράφει τι φεύγει σε CW μέσω CAT, με χρόνους και σφάλματα
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Αρχείο dettaglio.log στον φάκελο διάγνωσης: χρησιμεύει για να βρεθεί ένα πρόβλημα του πομποδέκτη. Συνήθως ανενεργό.
 Porta CW / Winkeyer	Θύρα CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Κενό = η θύρα του PTT αν το PTT είναι σε DTR/RTS άλλης θύρας (π.χ. διεπαφή στη COM5: DTR = CW, RTS = PTT), αλλιώς η θύρα του CAT.
 Velocità CW (WPM)	Ταχύτητα CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Επαναφορά OPER στην επιστροφή σε επιτρεπόμενη μπάντα (μόνο αν το STBY το είχε βάλει το πρόγραμμα και χωρίς συναγερμούς)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Προειδοποίηση όταν η μπάντα δεν ανήκει στον ανοιχτό διαγωνισμό (μόνο προειδοποίηση)
 Rotore	Ρότορας
-Tipo	Τύπος
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT στον ίδιο υπολογιστή (UDP 127.0.0.1:12000, με επιστροφή της θέσης)· pstrotator = PstRotator· n1mm = μορφή N1MM (12040). Το Alt+L γυρίζει προς τον σταθμό, Alt+Shift+L long path.
-Modello Hamlib rotore	Μοντέλο Hamlib του ρότορα
-Porta rotore	Θύρα του ρότορα
-Indirizzo UDP	Διεύθυνση UDP
-Corsa massima (gradi)	Μέγιστη διαδρομή (μοίρες)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = ρότορας χωρίς overlap. Έως 450 για ρότορες με overlap (π.χ. Yaesu G-450/G-1000 με GS-232, SPID): το πρόγραμμα παίρνει τον συντομότερο δρόμο, και πέρα από τις 360°. Ισχύει για GS-232, SPID, EasyComm και Hamlib (έλεγξε ότι το μοντέλο Hamlib δέχεται πάνω από 359°)· τα PstRotator και YA-ROT χειρίζονται μόνα τους το overlap.
-Rotazione automatica	Αυτόματη περιστροφή
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Προαιρετική: μετά από μια μικρή παύση στην πληκτρολόγηση ο ρότορας πηγαίνει προς το locator του διακριτικού (πεδίο, call history, chat KST). Το Alt+L το κάνει χειροκίνητα.
+Rotori d'antenna…	Ρότορες κεραιών…
+Rotori	Ρότορες
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Από έναν έως τέσσερις ρότορες, με μπάντες, απαγορευμένους τομείς, overlap και πλαίσιο στο κύριο παράθυρο. Και από το μενού Ρυθμίσεις › Ρότορες κεραιών.
 nessuna radio	κανένας πομποδέκτης
 porta COM / USB (Hamlib)	θύρα COM / USB (Hamlib)
 Icom in rete LAN	Icom σε δίκτυο LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Αυτόματη αλλαγή γραμμής
 A capo prima e dopo ogni macro RTTY (consigliato)	Αλλαγή γραμμής πριν και μετά από κάθε μακροεντολή RTTY (συνιστάται)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Όπως στο MMTTY και στα προγράμματα διαγωνισμών: κάθε εκπομπή αρχίζει σε νέα γραμμή σε αυτόν που λαμβάνει. {CR} μέσα στο κείμενο = αλλαγή γραμμής σε εκείνο το σημείο.
+Riquadro del testo libero	Πλαίσιο ελεύθερου κειμένου
+Trasmetti mentre scrivo	Εκπομπή κατά την πληκτρολόγηση
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	Το PTT κλείνει με τον πρώτο χαρακτήρα και τα γράμματα φεύγουν αμέσως· το Enter τερματίζει μετά το τελευταίο, το Esc σταματά. Ανενεργό: πρώτα γράφεις και μετά στέλνεις με Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Φωνή (SSB) όπως στο WavPTT: ένα αρχείο WAV ανά πλήκτρο· αν πατηθεί κατά την εκπομπή, μπαίνει στην ουρά (50 ms, PTT κλειστό)· το Esc διακόπτει
 Volume	Ένταση
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Λογαριθμική: 0 = σιωπή, 1 ≈ το αρχείο ως έχει, 50 ≈ ×32, 100 = ×1000· οι κορυφές πάνω από το μέγιστο περιορίζονται.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	μακροεντολές (CW, RTTY) ή 
 ferma la trasmissione (anche TUNE e CQ automatico)	σταματά την εκπομπή (και TUNE και αυτόματο CQ)
 tune (solo CW)	tune (μόνο CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	ταχύτητα CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	ταχύτητα CW +2 / −2 WPM (με το ποντίκι: − και + δίπλα στο TUNE, ή η ροδέλα)
 velocità CW −2 / +2 WPM	ταχύτητα CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K ή Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	σε CW το πληκτρολόγιο CW (Enter κλείνει, Esc σταματά)· σε RTTY το πλαίσιο ελεύθερου κειμένου
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	μείωση θορύβου σε SSB (RNNoise): ενεργοποίηση / απενεργοποίηση — ακούγεται μόνο από τα ακουστικά που είναι συνδεδεμένα στο PC
 gira il rotore verso la stazione	γυρίζει τον ρότορα προς τον σταθμό
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	σταματά τον ρότορα
+ferma tutti i rotori	σταματά όλους τους ρότορες
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	ρότορας προς τον σταθμό / long path
+rotori della banda verso la stazione / percorso lungo	ρότορες της μπάντας προς τον σταθμό / long path
 CLUSTER E BAND MAP	CLUSTER ΚΑΙ BAND MAP
 band map: appare / scompare	band map: εμφάνιση / απόκρυψη
 Ctrl+Su / Ctrl+Giù	Ctrl+Πάνω / Ctrl+Κάτω
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Προσαρμοσμέ
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Προσαρμοσμένη: κάθε πλαίσιο στη ζώνη που διαλέγεις· περισσότερα πλαίσια στην ίδια ζώνη γίνονται καρτέλες. Τα διαχωριστικά ανάμεσα στις ζώνες σέρνονται με το ποντίκι και τα μεγέθη διατηρούνται.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Το κείμενο RTTY/CW εμφανίζεται μόνο στα ψηφιακά mode και σε CW με τον αποκωδικοποιητή· το QTC μόνο στους διαγωνισμούς που το προβλέπουν.
 Ripristina le zone di serie	Επαναφορά προεπιλεγμένων ζωνών
-Scrivi: i caratteri partono subito	Γράψε: οι χαρακτήρες φεύγουν αμέσως
+Scrivi: il testo parte subito	Γράψε: το κείμενο φεύγει αμέσως
 Tastiera CW	Πληκτρολόγιο CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT κλειστό · Enter ή Ctrl+K: κλείσιμο μετά τον τελευταίο χαρακτήρα · Esc: άμεση διακοπή
 Macro {0} {1}	Μακροεντολή {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Ροδέλα πάνω από ένα ψηφίο = συντονίζει τον πομποδέκτη κατά εκείνο το ψηφίο
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Κλικ: επόμενο mode του διαγωνισμού, και στα HF και RTTY · δεξί κλικ: όλα τα mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · ή γράψε RTTY, CW, SSB… στο πεδίο διακριτικού και Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Φέρον για συντονισμό (δευτερόλεπτα στο Ρυθμίσεις › Πομποδέκτης). Πάτησε ξανά ή ESC για διακοπή.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Ταχύτητα CW: τα − και + αλλάζουν κατά 1 WPM, η ροδέλα επίσης· τα PgUp / PgDn κατά 2
 Nuovo contest…	Νέος διαγωνισμός…
 Apri log…	Άνοιγμα log…
 Log di stazione	Log σταθμού
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Εμφάνιση όλων (χωρίς φίλτρα
 Filtri ({0})	Φίλτρα ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Ενεργά φίλτρα: {0} κρυμμένα spot (στα ελεύθερα κενά για CQ μετρούν κανονικά)
 Filtri della band map e del panadapter	Φίλτρα του band map και του panadapter
+Togli {0}	Αφαίρεση {0}
+Togli tutti gli spot dei {0}	Αφαίρεση όλων των spot στα {0}
+Togli tutti gli spot	Αφαίρεση όλων των spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Κανένα spot για εμφάνιση: {0} κρυμμένα από τα φίλτρα.
 Nessuno spot su questa banda.	Κανένα spot σε αυτή τη μπάντα.
 Cluster non collegato (in collegamento…).	Cluster μη συνδεδεμένο (γίνεται σύνδεση…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Αποκωδικοποιητής που φαίνεται στο ληφθέν κείμενο: C (DeepRTTY), A ή B
 Decoder	Αποκωδ.
 Aiuti	Βοηθήματα
+Cancella il testo	Διαγραφή κειμένου
 Serie, es. 12/7	Σειρά, π.χ. 12/7
 Prepara dal log	Προετοιμασία από το log
 Manda tutto	Αποστολή όλων
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Αθροιστικά: {0} QSO · {1} πόντ�
  · punteggio {0}	 · βαθμολογία {0}
 ora non ancora arrivata	η ώρα δεν έφτασε ακόμη
 Log precedente alla stessa ora: {0} QSO · {1} punti	Προηγούμενο log την ίδια ώρα: {0} QSO · {1} πόντοι
+YA-ROT su questo PC (UDP)	YA-ROT σε αυτό το PC (UDP)
+YA-ROT server in rete (rotctld)	Διακομιστής YA-ROT στο δίκτυο (rotctld)
+Stazione remota (IP-TRX-CTRL)	Απομακρυσμένος σταθμός (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	Μορφή N1MM (UDP)
+di serie	προεπιλογή
+verde	πράσινο
+viola	μωβ
+Rotori d'antenna	Ρότορες κεραιών
+Opzioni	Επιλογές
+Pannello	Πλαίσιο
+Mostra il pannello dei rotori	Εμφάνιση του πλαισίου των ροτόρων
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Μια γραμμή κάτω από τη λωρίδα του πομποδέκτη, μόνο αν υπάρχει τουλάχιστον ένας ρότορας: θέση, προορισμός, → DX, long path, STOP και μοίρες με το χέρι. Χωρίς το πλαίσιο μένουν τα Alt+L, Alt+Shift+L και Ctrl+Shift+B (STOP για όλους).
+Rotazione automatica	Αυτόματη περιστροφή
+Gira da solo verso la stazione quando il suo locatore è noto	Γυρίζει μόνος του προς τον σταθμό όταν το locator του είναι γνωστό
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Προαιρετική: μετά από μια μικρή παύση στην πληκτρολόγηση ο ρότορας πηγαίνει προς το locator του διακριτικού (πεδίο, call history, chat KST). Το Alt+L το κάνει χειροκίνητα.
+Rotore bloccato (secondi)	Μπλοκαρισμένος ρότορας (δευτερόλεπτα)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Αν δοθεί εντολή στον ρότορα και η θέση δεν αλλάζει για αυτόν τον χρόνο, το πρόγραμμα τον σταματά και ειδοποιεί. 0 = έλεγχος ανενεργός.
+Giro più lungo (secondi)	Μέγιστη διάρκεια περιστροφής (δευτερόλεπτα)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Μετά από αυτόν τον χρόνο ο ρότορας σταματά οπωσδήποτε. Οι αργοί ρότορες κάνουν μια στροφή σε 60–100 δευτερόλεπτα. 0 = έλεγχος ανενεργός.
+Rotore {0}	Ρότορας {0}
+Acceso	Ενεργός
+Tipo	Τύπος
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT σε αυτό το PC: στο YA-ROT πρέπει να είναι ενεργή η ακρόαση «PstRotator». Διακομιστής YA-ROT: θύρα 4533 για τον πρώτο ρότορα, 4534 για τον δεύτερο… Απομακρυσμένος σταθμός: περνά από την ίδια σύνδεση με τον πομποδέκτη (διακομιστής 0.6.5 ή νεότερος).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Σύντομο, π.χ. «HF» ή «144». Κενό = όνομα του τύπου· για τον απομακρυσμένο σταθμό, το όνομα που έχει οριστεί στον διακομιστή.
+Colore	Χρώμα
+Lancetta e lobo sulla mappa.	Δείκτης και λοβός στον χάρτη.
+Porta COM	Θύρα COM
+Modello Hamlib	Μοντέλο Hamlib
+Indirizzo (host:porta)	Διεύθυνση (host:θύρα)
+Vuoto = indirizzo di serie del tipo.	Κενό = προεπιλεγμένη διεύθυνση του τύπου.
+Rotore del server	Ρότορας του διακομιστή
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	Το «Όλοι» κινεί μαζί τους ρότορες του απομακρυσμένου σταθμού, με τις αποκλίσεις που έχουν οριστεί στον διακομιστή.
+Scostamento con «Tutti» (gradi)	Απόκλιση με «Όλοι» (μοίρες)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Μοίρες που προστίθενται όταν γυρίζουν πολλοί ρότορες μαζί: 180 για κεραία τοποθετημένη ανάποδα. Όταν δίνεις εντολή μόνο σε αυτόν, ο ρότορας πηγαίνει εκεί που λες.
+Correzione della lettura (gradi)	Διόρθωση της ένδειξης (μοίρες)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Πραγματικό αζιμούθιο = ένδειξη + διόρθωση, για ρότορα στραβά τοποθετημένο ή κακά βαθμονομημένο.
+Inizio della corsa (gradi)	Αρχή της διαδρομής (μοίρες)
+Fine della corsa (gradi)	Τέλος της διαδρομής (μοίρες)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = ρότορας χωρίς overlap. Έως 450 για ρότορες με overlap (GS-232, SPID, EasyComm, Hamlib): το πρόγραμμα παίρνει τον συντομότερο δρόμο. Η διαδρομή και το τερματικό ισχύουν για τους ρότορες με άμεσο έλεγχο· το YA-ROT, το PstRotator και ο απομακρυσμένος διακομιστής διαχειρίζονται μόνα τους τη διαδρομή.
+Fine corsa	Τερματικό
+a Sud (il rotore attraversa il nord)	στον Νότο (ο ρότορας περνά από τον βορρά)
+Settori vietati	Απαγορευμένοι τομείς
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Από-έως δεξιόστροφα, χωρισμένοι με «;»: ο ρότορας δεν πηγαίνει εκεί και, με άμεσο έλεγχο, δεν τους διασχίζει (πυλώνες, δέντρα, καλώδια). Με YA-ROT, PstRotator, N1MM και τον απομακρυσμένο διακομιστή ελέγχεται μόνο ο προορισμός.
+Larghezza del lobo (gradi)	Πλάτος του λοβού (μοίρες)
+Solo per il disegno sulla mappa.	Μόνο για τη σχεδίαση στον χάρτη.
+bidirezionale (dipolo rotativo): basta mezzo giro	αμφίδρομη (περιστρεφόμενο δίπολο): αρκεί μισή στροφή
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Το Alt+L κινεί μόνο τους ρότορες της τρέχουσας μπάντας. Καμία επιλογή = όλες οι μπάντες.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Ρότορας {0}: οι απαγορευμένοι τομείς γράφονται έτσι: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Ρότορας {0}: διάλεξε τη θύρα COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Ρότορας {0}: το τέλος της διαδρομής πρέπει να είναι μετά την αρχή
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Σταυρός συντονισμού: mark οριζόντια, space κατακόρυφα. Δύο ίσιες ελλείψεις σε σταυρό = σωστός συντονισμός· γερμένες = μετακίνησε τον πομποδέκτη (ή κλικ στον καταρράκτη στη μέση ανάμεσα στα δύο ίχνη)
 Invia di nuovo anche i QSO già inviati	Νέα αποστολή και των QSO που έχουν ήδη σταλεί
 Invia	Αποστολή
@@ -1744,6 +1814,29 @@ blu notte	νυχτερινό μπλε
 Scambio	Ανταλλαγή
 Mio call	Διακρ. μου
 Suo call	Διακρ. του
+Sblocca ROS	Ξεκλείδωμα SWR
+gradi	μοίρες
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Εύρος του φίλτρου του απομακρυσμένου πομποδέκτη: φαίνεται αυτό που έχει πραγματικά ο πομποδέκτης, κλικ για αλλαγή
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Ο διακομιστής σταμάτησε την εκπομπή λόγω υψηλού SWR. Έλεγξε την κεραία, μετά ξεκλείδωσε
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Ρότορας υπό έλεγχο. «Όλοι» = αυτοί της τρέχουσας μπάντας, καθένας με τη δική του απόκλιση
+Gira verso la stazione nel campo nominativo (Alt+L)	Στροφή προς τον σταθμό στο πεδίο διακριτικού (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Long path (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Σταματά όλους τους ρότορες (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Γράψε τις μοίρες και πάτησε Enter
+Rotore: scrivi un numero da 0 a 360	Ρότορας: γράψε έναν αριθμό από 0 έως 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Στρέφει μόνο αυτόν τον ρότορα προς τον σταθμό στο πεδίο διακριτικού
+Ferma solo questo rotore	Σταματά μόνο αυτόν τον ρότορα
+BLOCCATO	ΜΠΛΟΚΑΡΙΣΜΕΝΟΣ
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Σταμάτησε: η θέση δεν άλλαζε
+Fermato: girava da troppo tempo	Σταμάτησε: γύριζε για πολλή ώρα
+Alt+L muove questo rotore	Το Alt+L κινεί αυτόν τον ρότορα
+Non serve la banda in uso: Alt+L non lo muove	Δεν καλύπτει την τρέχουσα μπάντα: το Alt+L δεν τον κινεί
+Radio remota	Απομακρυσμένος πομποδέκτης
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Συντονιστής: ο πομποδέκτης δεν τον δηλώνει, ή ο διακομιστής είναι παλαιότερος από την 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Συντονιστής κεραίας ενεργός: κλικ για παράκαμψη
+Accordatore d'antenna escluso: clic per inserirlo	Συντονιστής κεραίας σε παράκαμψη: κλικ για ενεργοποίηση
 Il contest è iniziato	Ο διαγωνισμός άρχισε
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Στο log {0} πριν από την αρχή ({1} UTC).\n\nΑν αρχειοθετηθούν, βγαίνουν από το log και ο αύξων αριθμός ξαναρχίζει από 001. Ένα πλήρες αντίγραφο του log μένει στον δίσκο, δίπλα στο αρχικό. Τα QSO που έγιναν μετά την αρχή μένουν στο log με τον αριθμό που έχει ήδη σταλεί.
 c'è 1 QSO fatto	υπάρχει 1 QSO
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	ο διακομιστής IP-TRX-CTRL δεν ε
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: μόνο ακρόαση (εκπέμπει ο {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: η εκπομπή δεν επιτρέπεται{0}
 CW attraverso IP-TRX-CTRL{0}	CW μέσω IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	ο διακομιστής δεν έχει αυτόν τον ρότορα (χρειάζεται IP-TRX-CTRL 0.6.5 ή νεότερο, με ρυθμισμένους τους ρότορες)
+sei in solo ascolto: i rotori remoti si possono solo fermare	είσαι μόνο σε ακρόαση: τους απομακρυσμένους ρότορες μπορείς μόνο να τους σταματήσεις
 Risposta di sessione non valida	Μη έγκυρη απάντηση συνεδρίας
 Il server non conosce la chiave di abbinamento	Ο διακομιστής δεν γνωρίζει το κλειδί σύζευξης
 Risposta di abbinamento non valida	Μη έγκυρη απάντηση σύζευξης

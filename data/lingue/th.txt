@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	ระยะไก
 {0}: in attesa delle righe…	{0}: กำลังรอบรรทัด…
 Icom in rete: in attesa dello scopio…	Icom ผ่านเครือข่าย: กำลังรอสโคป…
 Nessuna radio con lo spettro	ไม่มีวิทยุที่ให้สเปกตรัม
+Rotore {0}: {1}	โรเตเตอร์ {0}: {1}
+Rotore: {0}	โรเตเตอร์: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	โรเตเตอร์ของสถานีระยะไกล: ต้องใช้การเชื่อมต่อ «IP-TRX-CTRL (เซิร์ฟเวอร์ระยะไกล)» ใน การตั้งค่า › วิทยุ
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	โรเตเตอร์ {0}: ถูกหยุด ตำแหน่งไม่เปลี่ยนมา {1} วินาที ตรวจมอเตอร์ เบรก และสายอากาศ
+Rotore {0}: fermato, gira da più di {1} secondi	โรเตเตอร์ {0}: ถูกหยุด หมุนมานานกว่า {1} วินาที
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	โรเตเตอร์ {0}: {1}° อยู่ในเขตห้าม หรือเส้นทางต้องผ่านเขตห้าม
+Rotore {0}: {1}° è fuori dalla corsa	โรเตเตอร์ {0}: {1}° อยู่นอกระยะหมุน
+Nessun rotore configurato	ยังไม่ได้ตั้งค่าโรเตเตอร์
+Rotore → {0}°	โรเตเตอร์ → {0}°
+Rotore → {0}° (automatico)	โรเตเตอร์ → {0}° (อัตโนมัติ)
+Direzione sconosciuta (serve il locatore)	ไม่ทราบทิศทาง (ต้องมีโลเคเตอร์)
+Rotore fermo	โรเตเตอร์หยุดแล้ว
+Rotori fermi	โรเตเตอร์หยุดแล้วทั้งหมด
+In trasmissione: l'accordatore non si tocca	กำลังส่ง: ห้ามแตะจูนเนอร์
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	เซิร์ฟเวอร์ IP-TRX-CTRL 0.6.3: การจูนอาจทำให้ส่งไม่ได้หลายนาที (ให้สิทธิ์ผู้ที่อยู่หน้าวิทยุก่อน) อัปเดตเซิร์ฟเวอร์เป็น 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY แบบ FSK ไม่ทำงาน (ไม่มีสายหรือพอร์ต): ตรวจ การตั้งค่า › วิทยุ หรือเลือก AFSK
+Libreria RTTY (yartty) non trovata	ไม่พบไลบรารี RTTY (yartty)
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: แพนอะแดปเตอร์ของโมดูล VHF ใช้อยู่ (ปิดที่นั่นเพื่อรับ CW จาก SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ทำงานกับเสียงจากการ์ดเสียง ไม่ใช่กับวิทยุผ่านเครือข่าย
 diversity con la radio	diversity กับวิทยุ
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom ผ่านเครือข่าย: ไม่มี IP แอดเดรสของวิทยุ (การตั้งค่า › วิทยุ)
 Radio non collegata: {0} (ritento)	วิทยุไม่ได้เชื่อมต่อ: {0} (กำลังลองใหม่)
 WinKeyer pronto	WinKeyer พร้อม
+lettera per lettera	ทีละตัวอักษร
 Keyer CW: {0}	คีย์เยอร์ CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Hamlib เปิดพอร์ต CAT อยู่: ถ้าจะใช้ DTR/RTS บนพอร์ตเดียวกัน ให้เปิดบริดจ์ภายใน
-Rotore: {0}	โรเตเตอร์: {0}
-Rotore → {0}° (automatico)	โรเตเตอร์ → {0}° (อัตโนมัติ)
-Nessun rotore configurato	ยังไม่ได้ตั้งค่าโรเตเตอร์
-Direzione sconosciuta (serve il locatore)	ไม่ทราบทิศทาง (ต้องมีโลเคเตอร์)
-Rotore → {0}°	โรเตเตอร์ → {0}°
 Nessuna radio (Impostazioni › Radio)	ไม่มีวิทยุ (การตั้งค่า › วิทยุ)
 {0} · collegamento…	{0} · กำลังเชื่อมต่อ…
 {0} · errore: {1}	{0} · ข้อผิดพลาด: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	สัญญาณอยู่ตรงกลางแล�
 Segnale centrato: era a {0} Hz dai toni	จัดสัญญาณให้ตรงกลางแล้ว: เดิมห่างจากโทน {0} Hz
 Keyer CW non configurato (Impostazioni › Radio): {0}	ยังไม่ได้ตั้งค่าคีย์เยอร์ CW (การตั้งค่า › วิทยุ): {0}
 In fonia i tasti F suonano i messaggi registrati	ในโหมดเสียงพูด ปุ่ม F เล่นข้อความที่บันทึกไว้
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY แบบ FSK ไม่ทำงาน (ไม่มีสายหรือพอร์ต): ตรวจ การตั้งค่า › วิทยุ หรือเลือก AFSK
-Libreria RTTY (yartty) non trovata	ไม่พบไลบรารี RTTY (yartty)
+TUNE: la radio remota ora non può trasmettere	TUNE: ตอนนี้วิทยุระยะไกลส่งไม่ได้
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: ต้องมีคีย์เยอร์ CW (DTR/RTS, WinKeyer, เสียง) หรือวิทยุที่เชื่อมต่อผ่าน CAT
 F{0} in coda ({1})	F{0} อยู่ในคิว ({1})
 Messaggio vocale: {0}	ข้อความเสียง: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY ใช้ไม่ได้: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ไม่ได้เชื่อมต่อ: โปรแกรมอื่นใช้พอร์ต UDP {0} แบบผูกขาดอยู่ (JTAlert, GridTracker, โปรแกรมล็อกอื่น หรือ YA-CONTEST อีกตัวที่ยังเปิดอยู่) ปิดโปรแกรมนั้น หรือใช้แอดเดรสมัลติคาสต์ 224.0.0.1 ทั้งใน WSJT-X และที่นี่ (การตั้งค่า › เครือข่าย) เพื่อให้ทุกโปรแกรมรับได้
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ขาดอีเมล รหัสผ่าน คอลซายน์ หรือคีย์ API (การตั้งค่า › เครือข่าย)
 Registrato da {0}: {1}	บันทึกโดย {0}: {1}
-Rotore fermo	โรเตเตอร์หยุดแล้ว
 Cluster non collegato	คลัสเตอร์ไม่ได้เชื่อมต่อ
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	ส่งสปอตตัวเองแล้ว: {0} — ตรวจว่ากติกาอนุญาต
 Al cluster: {0}	ไปยังคลัสเตอร์: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	พิมพ์คอลซาย�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	คอนเทสต์นี้ส่งโลเคเตอร์ 6 อักขระ: พิมพ์ให้ครบ เช่น JN70DN
 In questo contest serve il locatore: scrivilo, es. JN70.	คอนเทสต์นี้ต้องใช้โลเคเตอร์: พิมพ์ใส่ เช่น JN70
 solo 5NN	เฉพาะ 5NN
+automatico (secondo la radio)	อัตโนมัติ (ตามวิทยุ)
+a parole intere	ทีละคำ
 ESM (come N1MM)	ESM (แบบ N1MM)
 Stile CT/QARTest	แบบ CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	หมุนไปหาสถานีเองเมื่อรู้โลเคเตอร์
 TCI (SunSDR e compatibili)	TCI (SunSDR และรุ่นที่เข้ากันได้)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL ของ Winrad/HDSDR, Windows เท่านั้น)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	สเปกตรัมของวิทยุ (สโคป Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	พอร์ต PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	ว่าง = พอร์ตของ CW ถ้า CW อยู่บน DTR/RTS (เช่น อินเทอร์เฟซที่ COM2: DTR = CW, RTS = PTT) ไม่เช่นนั้นใช้พอร์ต CAT
 Manipolazione CW	การคีย์ CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = โทน CW ส่งเข้าวิทยุ (ใน USB/AM/FM); cat = วิทยุส่ง CW ผ่าน CAT ถ้ารองรับ
+Tastiera CW via CAT	คีย์บอร์ด CW ผ่าน CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	ใช้เมื่อ CW = cat วิทยุ Yaesu ส่งได้เฉพาะทั้งคำ: แต่ละคำจะออกเมื่อเคาะเว้นวรรคหรือหลังหยุดพิมพ์ครู่หนึ่ง ส่วน Icom, Kenwood และ Elecraft รับทีละตัวอักษรได้ด้วย
+Registro dettagliato	บันทึกโดยละเอียด
+Scrivi cosa parte in CW via CAT, con tempi ed errori	บันทึกสิ่งที่ส่งออกเป็น CW ผ่าน CAT พร้อมเวลาและข้อผิดพลาด
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	ไฟล์ dettaglio.log ในโฟลเดอร์วินิจฉัย: ใช้หาสาเหตุปัญหาของวิทยุ ปกติปิดไว้
 Porta CW / Winkeyer	พอร์ต CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	ว่าง = พอร์ตของ PTT ถ้า PTT อยู่บน DTR/RTS ของพอร์ตอื่น (เช่น อินเทอร์เฟซที่ COM5: DTR = CW, RTS = PTT) ไม่เช่นนั้นใช้พอร์ต CAT
 Velocità CW (WPM)	ความเร็ว CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	คืน OPER เมื่อกลับสู่แบนด์ที่อนุญาต (เฉพาะเมื่อโปรแกรมเป็นผู้ตั้ง STBY และไม่มีสัญญาณเตือน)
 Avvisa quando la banda non è del contest aperto (solo avviso)	เตือนเมื่อแบนด์ไม่ใช่ของคอนเทสต์ที่เปิดอยู่ (เตือนเท่านั้น)
 Rotore	โรเตเตอร์
-Tipo	ชนิด
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT บนพีซีเครื่องเดียวกัน (UDP 127.0.0.1:12000 พร้อมตำแหน่งตอบกลับ); pstrotator = PstRotator; n1mm = รูปแบบ N1MM (12040) Alt+L หมุนไปหาสถานี, Alt+Shift+L เส้นทางไกล
-Modello Hamlib rotore	รุ่นโรเตเตอร์ของ Hamlib
-Porta rotore	พอร์ตโรเตเตอร์
-Indirizzo UDP	แอดเดรส UDP
-Corsa massima (gradi)	ระยะหมุนสูงสุด (องศา)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = โรเตเตอร์ไม่มีช่วงหมุนเกิน ได้ถึง 450 สำหรับโรเตเตอร์ที่หมุนเกินได้ (เช่น Yaesu G-450/G-1000 กับ GS-232, SPID): โปรแกรมใช้ทางที่สั้นที่สุด แม้เกิน 360° ใช้กับ GS-232, SPID, EasyComm และ Hamlib (ตรวจว่ารุ่นใน Hamlib รับค่าเกิน 359° ได้); PstRotator และ YA-ROT จัดการช่วงหมุนเกินเอง
-Rotazione automatica	หมุนอัตโนมัติ
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	ไม่บังคับ: หลังหยุดพิมพ์ครู่หนึ่ง โรเตเตอร์จะหันไปตามโลเคเตอร์ของคอลซายน์ (ช่อง, call history, แชต KST) Alt+L ใช้สั่งด้วยมือ
+Rotori d'antenna…	โรเตเตอร์สายอากาศ…
+Rotori	โรเตเตอร์
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	โรเตเตอร์หนึ่งถึงสี่ตัว พร้อมแบนด์ เขตห้าม ช่วงหมุนเกิน (overlap) และแผงในหน้าต่างหลัก เปิดจากเมนู การตั้งค่า › โรเตเตอร์สายอากาศ ได้ด้วย
 nessuna radio	ไม่มีวิทยุ
 porta COM / USB (Hamlib)	พอร์ต COM / USB (Hamlib)
 Icom in rete LAN	Icom ผ่าน LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	ขึ้นบรรทัดใหม่อัตโนมัติ
 A capo prima e dopo ogni macro RTTY (consigliato)	ขึ้นบรรทัดใหม่ก่อนและหลังแมโคร RTTY ทุกตัว (แนะนำ)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	แบบ MMTTY และโปรแกรมคอนเทสต์: ทุกช่วงส่งเริ่มที่บรรทัดใหม่ทางฝั่งผู้รับ {CR} ในข้อความ = ขึ้นบรรทัดใหม่ตรงนั้น
+Riquadro del testo libero	ช่องข้อความอิสระ
+Trasmetti mentre scrivo	ส่งขณะพิมพ์
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT ปิดวงจรที่อักขระแรกและตัวอักษรออกทันที; Enter จบหลังตัวสุดท้าย, Esc หยุด เมื่อปิดไว้: พิมพ์ก่อนแล้วส่งด้วย Enter
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	เสียงพูด (SSB) แบบ WavPTT: ปุ่มละหนึ่งไฟล์ WAV; กดระหว่างส่งจะเข้าคิว (50 ms, PTT ปิดวงจรค้าง); Esc หยุด
 Volume	ระดับเสียง
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	ลอการิทึม: 0 = เงียบ, 1 ≈ ตามไฟล์, 50 ≈ ×32, 100 = ×1000; ยอดที่เกินค่าสูงสุดจะถูกจำกัด
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	แมโคร (CW, RTTY) หรือ
 ferma la trasmissione (anche TUNE e CQ automatico)	หยุดการส่ง (รวม TUNE และ CQ อัตโนมัติ)
 tune (solo CW)	tune (เฉพาะ CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	ความเร็ว CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	ความเร็ว CW +2 / −2 WPM (ด้วยเมาส์: − และ + ข้าง TUNE หรือล้อเมาส์)
 velocità CW −2 / +2 WPM	ความเร็ว CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K หรือ Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	ใน CW คีย์บอร์ด CW (Enter ปิด, Esc หยุด); ใน RTTY ช่องข้อความอิสระ
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	การลดสัญญาณรบกวนใน SSB (RNNoise): เปิด / ปิด — ได้ยินเฉพาะจากหูฟังที่ต่อกับพีซี
 gira il rotore verso la stazione	หมุนโรเตเตอร์ไปหาสถานี
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	หยุดโรเตเตอร์
+ferma tutti i rotori	หยุดโรเตเตอร์ทั้งหมด
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	โรเตเตอร์ไปหาสถานี / เส้นทางไกล
+rotori della banda verso la stazione / percorso lungo	โรเตเตอร์ของแบนด์ไปหาสถานี / เส้นทางไกล
 CLUSTER E BAND MAP	คลัสเตอร์และแบนด์แมป
 band map: appare / scompare	แบนด์แมป: แสดง / ซ่อน
 Ctrl+Su / Ctrl+Giù	Ctrl+ขึ้น / Ctrl+ลง
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	กำหนดเอ�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	กำหนดเอง: แต่ละแผงอยู่ในโซนที่เลือก; หลายแผงในโซนเดียวกันจะเป็นแท็บ ลากเส้นแบ่งโซนด้วยเมาส์ได้และขนาดจะคงอยู่
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	ข้อความ RTTY/CW ปรากฏเฉพาะในโหมดดิจิทัลและใน CW เมื่อเปิดตัวถอดรหัส; QTC เฉพาะในคอนเทสต์ที่มี
 Ripristina le zone di serie	คืนค่าโซนเริ่มต้น
-Scrivi: i caratteri partono subito	พิมพ์: ตัวอักษรส่งออกทันที
+Scrivi: il testo parte subito	พิมพ์ได้เลย: ข้อความออกทันที
 Tastiera CW	คีย์บอร์ด CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT ปิดวงจร · Enter หรือ Ctrl+K: ปิดหลังอักขระสุดท้าย · Esc: หยุดทันที
 Macro {0} {1}	แมโคร {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	หมุนล้อเมาส์เหนือตัวเลข = จูนวิทยุตามหลักนั้น
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	คลิก: โหมดถัดไปของคอนเทสต์ และใน HF รวม RTTY ด้วย · คลิกขวา: ทุกโหมด (CW, SSB, RTTY, PSK, FT8, FT4, FM) · หรือพิมพ์ RTTY, CW, SSB… ในช่องคอลซายน์แล้วกด Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	คลื่นพาห์สำหรับจูน (กำหนดวินาทีใน การตั้งค่า › วิทยุ) กดอีกครั้งหรือ ESC เพื่อหยุด
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	ความเร็ว CW: − และ + เปลี่ยนครั้งละ 1 WPM ล้อเมาส์ก็เช่นกัน; PgUp / PgDn ครั้งละ 2
 Nuovo contest…	คอนเทสต์ใหม่…
 Apri log…	เปิดล็อก…
 Log di stazione	ล็อกของสถานี
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	แสดงทั้งหมด (เอาตั
 Filtri ({0})	ตัวกรอง ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	ใช้ตัวกรองอยู่: ซ่อน {0} สปอต (ช่องว่างสำหรับ CQ ยังนับรวมสปอตเหล่านี้)
 Filtri della band map e del panadapter	ตัวกรองของแบนด์แมปและแพนอะแดปเตอร์
+Togli {0}	เอา {0} ออก
+Togli tutti gli spot dei {0}	เอาสปอตทั้งหมดของ {0} ออก
+Togli tutti gli spot	เอาสปอตทั้งหมดออก
 Nessuno spot da mostrare: {0} nascosti dai filtri.	ไม่มีสปอตให้แสดง: ตัวกรองซ่อนไว้ {0}
 Nessuno spot su questa banda.	ไม่มีสปอตในแบนด์นี้
 Cluster non collegato (in collegamento…).	คลัสเตอร์ไม่ได้เชื่อมต่อ (กำลังเชื่อมต่อ…)
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	ตัวถอดรหัสที่แสดงในข้อความที่รับได้: C (DeepRTTY), A หรือ B
 Decoder	ตัวถอดรหัส
 Aiuti	ตัวช่วย
+Cancella il testo	ลบข้อความ
 Serie, es. 12/7	ชุด เช่น 12/7
 Prepara dal log	เตรียมจากล็อก
 Manda tutto	ส่งทั้งหมด
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	สะสม: {0} QSO · {1} คะแนน{2
  · punteggio {0}	 · คะแนนรวม {0}
 ora non ancora arrivata	ยังไม่ถึงชั่วโมงนี้
 Log precedente alla stessa ora: {0} QSO · {1} punti	ล็อกก่อนหน้าที่ชั่วโมงเดียวกัน: {0} QSO · {1} คะแนน
+YA-ROT su questo PC (UDP)	YA-ROT บนพีซีเครื่องนี้ (UDP)
+YA-ROT server in rete (rotctld)	เซิร์ฟเวอร์ YA-ROT ในเครือข่าย (rotctld)
+Stazione remota (IP-TRX-CTRL)	สถานีระยะไกล (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	รูปแบบ N1MM (UDP)
+di serie	ค่าเริ่มต้น
+verde	เขียว
+viola	ม่วง
+Rotori d'antenna	โรเตเตอร์สายอากาศ
+Opzioni	ตัวเลือก
+Pannello	แผง
+Mostra il pannello dei rotori	แสดงแผงโรเตเตอร์
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	หนึ่งแถวใต้แถบวิทยุ เฉพาะเมื่อมีโรเตเตอร์อย่างน้อยหนึ่งตัว: ตำแหน่ง ปลายทาง → DX เส้นทางไกล STOP และช่องพิมพ์องศาเอง ถ้าไม่แสดงแผงยังใช้ Alt+L, Alt+Shift+L และ Ctrl+Shift+B (STOP ทุกตัว) ได้
+Rotazione automatica	หมุนอัตโนมัติ
+Gira da solo verso la stazione quando il suo locatore è noto	หมุนไปหาสถานีเองเมื่อรู้โลเคเตอร์
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	ไม่บังคับ: หลังหยุดพิมพ์ครู่หนึ่ง โรเตเตอร์จะหันไปตามโลเคเตอร์ของคอลซายน์ (ช่อง, call history, แชต KST) Alt+L ใช้สั่งด้วยมือ
+Rotore bloccato (secondi)	โรเตเตอร์ติดขัด (วินาที)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	ถ้าสั่งโรเตเตอร์แล้วตำแหน่งไม่เปลี่ยนนานเท่านี้ โปรแกรมจะหยุดและแจ้งเตือน 0 = ปิดการตรวจ
+Giro più lungo (secondi)	หมุนนานที่สุด (วินาที)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	เมื่อครบเวลานี้โรเตเตอร์จะหยุดเสมอ โรเตเตอร์ที่ช้าหมุนหนึ่งรอบใช้ 60–100 วินาที 0 = ปิดการตรวจ
+Rotore {0}	โรเตเตอร์ {0}
+Acceso	เปิดใช้
+Tipo	ชนิด
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT บนพีซีเครื่องนี้: ใน YA-ROT ต้องเปิดการรับฟัง «PstRotator» เซิร์ฟเวอร์ YA-ROT: พอร์ต 4533 สำหรับโรเตเตอร์ตัวแรก 4534 สำหรับตัวที่สอง… สถานีระยะไกล: ผ่านการเชื่อมต่อเดียวกับวิทยุ (เซิร์ฟเวอร์ 0.6.5 ขึ้นไป)
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	สั้นๆ เช่น «HF» หรือ «144» ว่าง = ชื่อของชนิด; สำหรับสถานีระยะไกลใช้ชื่อที่ตั้งไว้บนเซิร์ฟเวอร์
+Colore	สี
+Lancetta e lobo sulla mappa.	เข็มและโลบบนแผนที่
+Porta COM	พอร์ต COM
+Modello Hamlib	รุ่น Hamlib
+Indirizzo (host:porta)	แอดเดรส (host:port)
+Vuoto = indirizzo di serie del tipo.	ว่าง = แอดเดรสเริ่มต้นของชนิดนั้น
+Rotore del server	โรเตเตอร์บนเซิร์ฟเวอร์
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«ทั้งหมด» หมุนโรเตเตอร์ของสถานีระยะไกลพร้อมกัน ตามค่าชดเชยที่ตั้งไว้บนเซิร์ฟเวอร์
+Scostamento con «Tutti» (gradi)	ค่าชดเชยเมื่อใช้ «ทั้งหมด» (องศา)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	องศาที่บวกเพิ่มเมื่อหมุนโรเตเตอร์หลายตัวพร้อมกัน: 180 สำหรับสายอากาศที่ติดกลับหลัง ถ้าสั่งตัวเดียว โรเตเตอร์จะไปตามที่สั่ง
+Correzione della lettura (gradi)	ค่าแก้การอ่าน (องศา)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	มุมทิศจริง = ค่าที่อ่าน + ค่าแก้ สำหรับโรเตเตอร์ที่ติดเบี้ยวหรือปรับเทียบไม่ตรง
+Inizio della corsa (gradi)	จุดเริ่มระยะหมุน (องศา)
+Fine della corsa (gradi)	จุดสิ้นสุดระยะหมุน (องศา)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = โรเตเตอร์ไม่มีช่วงหมุนเกิน ได้ถึง 450 สำหรับโรเตเตอร์ที่หมุนเกินได้ (GS-232, SPID, EasyComm, Hamlib): โปรแกรมใช้ทางที่สั้นที่สุด ระยะหมุนและจุดหยุดสุดใช้กับโรเตเตอร์ที่สั่งโดยตรง; YA-ROT, PstRotator และเซิร์ฟเวอร์ระยะไกลจัดการระยะหมุนเอง
+Fine corsa	จุดหยุดสุด
+a Sud (il rotore attraversa il nord)	ที่ทิศใต้ (โรเตเตอร์หมุนผ่านทิศเหนือ)
+Settori vietati	เขตห้าม
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	จาก-ถึง ตามเข็มนาฬิกา คั่นด้วย «;»: โรเตเตอร์จะไม่ไปที่นั่น และถ้าสั่งโดยตรงจะไม่หมุนผ่านด้วย (เสา ต้นไม้ สายเคเบิล) กับ YA-ROT, PstRotator, N1MM และเซิร์ฟเวอร์ระยะไกลจะตรวจเฉพาะปลายทาง
+Larghezza del lobo (gradi)	ความกว้างของโลบ (องศา)
+Solo per il disegno sulla mappa.	ใช้สำหรับวาดบนแผนที่เท่านั้น
+bidirezionale (dipolo rotativo): basta mezzo giro	สองทิศทาง (ไดโพลหมุนได้): หมุนครึ่งรอบก็พอ
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L หมุนเฉพาะโรเตเตอร์ของแบนด์ที่ใช้อยู่ ไม่ทำเครื่องหมายเลย = ทุกแบนด์
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	โรเตเตอร์ {0}: เขตห้ามให้เขียนแบบนี้: 300-20; 90-110
+Rotore {0}: scegli la porta COM	โรเตเตอร์ {0}: เลือกพอร์ต COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	โรเตเตอร์ {0}: จุดสิ้นสุดระยะหมุนต้องอยู่หลังจุดเริ่ม
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	กากบาทจูน: mark แนวนอน, space แนวตั้ง วงรีตั้งตรงสองวงไขว้กัน = จูนถูกต้อง; เอียง = เลื่อนวิทยุ (หรือคลิกที่วอเตอร์ฟอลล์กึ่งกลางระหว่างสองเส้น)
 Invia di nuovo anche i QSO già inviati	ส่ง QSO ที่ส่งแล้วอีกครั้งด้วย
 Invia	ส่ง
@@ -1744,6 +1814,29 @@ blu notte	น้ำเงินกลางคืน
 Scambio	ข้อมูลแลกเปลี่ยน
 Mio call	คอลของฉัน
 Suo call	คอลของเขา
+Sblocca ROS	ปลดล็อก SWR
+gradi	องศา
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	ความกว้างฟิลเตอร์ของวิทยุระยะไกล: แสดงค่าที่วิทยุใช้อยู่จริง คลิกเพื่อเปลี่ยน
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	เซิร์ฟเวอร์หยุดการส่งเพราะ SWR สูง ตรวจสายอากาศก่อน แล้วจึงปลดล็อก
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	โรเตเตอร์ที่สั่งอยู่ «ทั้งหมด» = โรเตเตอร์ของแบนด์ที่ใช้อยู่ แต่ละตัวใช้ค่าชดเชยของตัวเอง
+Gira verso la stazione nel campo nominativo (Alt+L)	หมุนไปหาสถานีในช่องคอลซายน์ (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	เส้นทางไกล (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	หยุดโรเตเตอร์ทั้งหมด (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	พิมพ์องศาแล้วกด Enter
+Rotore: scrivi un numero da 0 a 360	โรเตเตอร์: พิมพ์ตัวเลขตั้งแต่ 0 ถึง 360
+Gira solo questo rotore verso la stazione nel campo nominativo	หมุนเฉพาะโรเตเตอร์นี้ไปหาสถานีในช่องคอลซายน์
+Ferma solo questo rotore	หยุดเฉพาะโรเตเตอร์นี้
+BLOCCATO	ติดขัด
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	ถูกหยุด: ตำแหน่งไม่เปลี่ยน
+Fermato: girava da troppo tempo	ถูกหยุด: หมุนนานเกินไป
+Alt+L muove questo rotore	Alt+L หมุนโรเตเตอร์นี้
+Non serve la banda in uso: Alt+L non lo muove	ไม่ได้ใช้กับแบนด์ปัจจุบัน: Alt+L จะไม่หมุนตัวนี้
+Radio remota	วิทยุระยะไกล
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	จูนเนอร์: วิทยุไม่ได้แจ้งว่ามี หรือเซิร์ฟเวอร์เก่ากว่า 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	จูนเนอร์สายอากาศทำงานอยู่: คลิกเพื่อบายพาส
+Accordatore d'antenna escluso: clic per inserirlo	จูนเนอร์สายอากาศถูกบายพาส: คลิกเพื่อเปิดใช้
 Il contest è iniziato	คอนเทสต์เริ่มแล้ว
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ในล็อก{0}ก่อนเวลาเริ่ม ({1} UTC)\n\nถ้าเก็บเข้าคลัง QSO เหล่านี้จะออกจากล็อกและหมายเลขลำดับจะเริ่มใหม่จาก 001 สำเนาเต็มของล็อกจะเก็บไว้ในดิสก์ข้างไฟล์ต้นฉบับ QSO ที่ทำหลังเวลาเริ่มจะยังอยู่ในล็อกพร้อมหมายเลขที่ส่งไปแล้ว
 c'è 1 QSO fatto	มี 1 QSO ที่ทำไว้
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	เซิร์ฟเวอร์ IP-TRX-CTRL �
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: ฟังอย่างเดียว ({0} กำลังส่ง)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: ไม่อนุญาตให้ส่ง{0}
 CW attraverso IP-TRX-CTRL{0}	CW ผ่าน IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	เซิร์ฟเวอร์ไม่มีโรเตเตอร์นี้ (ต้องใช้ IP-TRX-CTRL 0.6.5 ขึ้นไป และตั้งค่าโรเตเตอร์ไว้แล้ว)
+sei in solo ascolto: i rotori remoti si possono solo fermare	คุณอยู่ในโหมดฟังอย่างเดียว: โรเตเตอร์ระยะไกลสั่งหยุดได้เท่านั้น
 Risposta di sessione non valida	คำตอบของเซสชันไม่ถูกต้อง
 Il server non conosce la chiave di abbinamento	เซิร์ฟเวอร์ไม่รู้จักคีย์จับคู่
 Risposta di abbinamento non valida	คำตอบการจับคู่ไม่ถูกต้อง

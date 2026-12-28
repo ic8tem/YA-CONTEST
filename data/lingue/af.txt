@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Afgeleë: breëban
 {0}: in attesa delle righe…	{0}: wag vir reëls…
 Icom in rete: in attesa dello scopio…	Icom oor die netwerk: wag vir die scope…
 Nessuna radio con lo spettro	Geen radio met spektrum nie
+Rotore {0}: {1}	Rotor {0}: {1}
+Rotore: {0}	Rotor: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor van die afgeleë stasie: die verbinding «IP-TRX-CTRL (afgeleë bediener)» in Instellings › Radio is nodig
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: gestop, die posisie verander al {1} sekondes lank nie. Kontroleer die motor, rem en antenna
+Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: gestop, dit draai al langer as {1} sekondes
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° is in 'n verbode sektor, of die pad gaan daardeur
+Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° is buite die draaibereik
+Nessun rotore configurato	Geen rotor opgestel nie
+Rotore → {0}°	Rotor → {0}°
+Rotore → {0}° (automatico)	Rotor → {0}° (outomaties)
+Direzione sconosciuta (serve il locatore)	Rigting onbekend (lokator nodig)
+Rotore fermo	Rotor gestop
+Rotori fermi	Rotors gestop
+In trasmissione: l'accordatore non si tocca	Besig om te stuur: die antennatuner kan nie verander word nie
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-bediener 0.6.3: die instemming kan die uitsending 'n paar minute lank blokkeer (wie by die radio sit, het voorrang); werk die bediener by na 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY in FSK nie aktief nie (lyn of poort nie beskikbaar nie): kontroleer Instellings › Radio, of kies AFSK
+Libreria RTTY (yartty) non trovata	RTTY-biblioteek (yartty) nie gevind nie
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: in gebruik deur die VHF-module se panadapter (maak dit daar toe vir CW-ontvangs van die SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity werk met die klank van die klankkaart, nie met 'n netwerkradio nie
 diversity con la radio	diversity met die radio
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom oor die netwerk: die radio se IP-adres ontbreek (Instellings › Radio)
 Radio non collegata: {0} (ritento)	Radio nie gekoppel nie: {0} (probeer weer)
 WinKeyer pronto	WinKeyer gereed
+lettera per lettera	letter vir letter
 Keyer CW: {0}	CW-keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Die CAT-poort is deur Hamlib oopgemaak: skakel die interne brug aan om DTR/RTS op dieselfde poort te gebruik.
-Rotore: {0}	Rotor: {0}
-Rotore → {0}° (automatico)	Rotor → {0}° (outomaties)
-Nessun rotore configurato	Geen rotor opgestel nie
-Direzione sconosciuta (serve il locatore)	Rigting onbekend (lokator nodig)
-Rotore → {0}°	Rotor → {0}°
 Nessuna radio (Impostazioni › Radio)	Geen radio nie (Instellings › Radio)
 {0} · collegamento…	{0} · koppel tans…
 {0} · errore: {1}	{0} · fout: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Sein reeds gesentreer
 Segnale centrato: era a {0} Hz dai toni	Sein gesentreer: dit was {0} Hz van die tone af
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer nie opgestel nie (Instellings › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	In fonie speel die F-sleutels die opgeneemde boodskappe
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY in FSK nie aktief nie (lyn of poort nie beskikbaar nie): kontroleer Instellings › Radio, of kies AFSK
-Libreria RTTY (yartty) non trovata	RTTY-biblioteek (yartty) nie gevind nie
+TUNE: la radio remota ora non può trasmettere	TUNE: die afgeleë radio kan nie nou uitsaai nie
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: 'n CW-keyer (DTR/RTS, WinKeyer, klank) of 'n radio wat via CAT gekoppel is, is nodig
 F{0} in coda ({1})	F{0} in die tou ({1})
 Messaggio vocale: {0}	Stemboodskap: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY nie beskikbaar nie: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X nie gekoppel nie: UDP-poort {0} word reeds eksklusief deur 'n ander program gebruik (JTAlert, GridTracker, 'n ander logprogram of 'n kopie van YA-CONTEST wat nog oop is). Maak dit toe, of gebruik in WSJT-X en hier (Instellings › Netwerk) die multicast-adres 224.0.0.1, dan ontvang almal.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-pos, wagwoord, roepsein of API-sleutel ontbreek (Instellings › Netwerk)
 Registrato da {0}: {1}	Gelog deur {0}: {1}
-Rotore fermo	Rotor gestop
 Cluster non collegato	Cluster nie gekoppel nie
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot gestuur: {0} — kyk of die reëls dit toelaat
 Al cluster: {0}	Na die cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Tik die roepsein waarmee jy aan die
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	In hierdie kompetisie word die lokator van 6 karakters gestuur: tik dit volledig, bv. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Vir hierdie kompetisie is die lokator nodig: tik dit, bv. JN70.
 solo 5NN	net 5NN
+automatico (secondo la radio)	outomaties (volgens die radio)
+a parole intere	in heel woorde
 ESM (come N1MM)	ESM (soos N1MM)
 Stile CT/QARTest	CT/QARTest-styl
-Gira da solo verso la stazione quando il suo locatore è noto	Draai vanself na die stasie wanneer sy lokator bekend is
 TCI (SunSDR e compatibili)	TCI (SunSDR en versoenbares)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL van Winrad/HDSDR, net Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spektrum van die radio (Icom-, Kenwood-, Yaesu-scope, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT-poort (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Leeg = die CW-poort as CW op DTR/RTS is (bv. koppelvlak op COM2: DTR = CW, RTS = PTT), anders die CAT-poort.
 Manipolazione CW	CW-sleuteling
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-toon na die radio (in USB/AM/FM); cat = CW wat die radio via CAT stuur, indien ondersteun.
+Tastiera CW via CAT	CW-sleutelbord via CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Geld met CW = cat. Yaesu-radio's stuur net heel woorde: elke woord gaan uit by die spasie of ná 'n kort pouse. Icom, Kenwood en Elecraft aanvaar ook een letter op 'n slag.
+Registro dettagliato	Gedetailleerde log
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Skryf neer wat in CW via CAT uitgaan, met tye en foute
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Lêer dettaglio.log in die lêergids diagnosi: help om 'n probleem met die radio te verstaan. Gewoonlik af.
 Porta CW / Winkeyer	CW-/Winkeyer-poort
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Leeg = die PTT-poort as die PTT op DTR/RTS van 'n ander poort is (bv. koppelvlak op COM5: DTR = CW, RTS = PTT), anders die CAT-poort.
 Velocità CW (WPM)	CW-spoed (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Herstel OPER met terugkeer na 'n toegelate band (net as die program die STBY gestel het en sonder alarms)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Waarsku wanneer die band nie van die oop kompetisie is nie (slegs waarskuwing)
 Rotore	Rotor
-Tipo	Tipe
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT op dieselfde rekenaar (UDP 127.0.0.1:12000, met terugvoer van die posisie); pstrotator = PstRotator; n1mm = N1MM-formaat (12040). Alt+L draai na die stasie, Alt+Shift+L lang pad.
-Modello Hamlib rotore	Hamlib-rotormodel
-Porta rotore	Rotorpoort
-Indirizzo UDP	UDP-adres
-Corsa massima (gradi)	Maksimum draai (grade)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotor sonder oorvleueling. Tot 450 vir rotors met oorvleueling (bv. Yaesu G-450/G-1000 met GS-232, SPID): die program neem die kortste pad, ook verby 360°. Geld vir GS-232, SPID, EasyComm en Hamlib (kyk of die Hamlib-model meer as 359° aanvaar); PstRotator en YA-ROT hanteer die oorvleueling self.
-Rotazione automatica	Outomatiese draai
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsioneel: ná 'n kort pouse in die tikwerk draai die rotor na die roepsein se lokator (veld, call history, KST-klets). Alt+L doen dit met die hand.
+Rotori d'antenna…	Antennarotors…
+Rotori	Rotors
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Een tot vier rotors, met bande, verbode sektore, overlap en 'n paneel in die hoofvenster. Ook uit die kieslys Instellings › Antennarotors.
 nessuna radio	geen radio
 porta COM / USB (Hamlib)	COM/USB-poort (Hamlib)
 Icom in rete LAN	Icom oor LAN-netwerk
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Outomatiese nuwe reël
 A capo prima e dopo ogni macro RTTY (consigliato)	Nuwe reël voor en ná elke RTTY-makro (aanbeveel)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Soos MMTTY en die kompetisieprogramme: elke beurt begin op 'n nuwe reël by die ontvanger. {CR} in die teks = nuwe reël op daardie punt.
+Riquadro del testo libero	Paneel vir vrye teks
+Trasmetti mentre scrivo	Stuur terwyl ek tik
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	Die PTT sluit by die eerste karakter en die letters gaan dadelik uit; Enter sluit af ná die laaste een, Esc stop. Af: tik eers en stuur dan met Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Fonie (SSB) soos in WavPTT: een WAV-lêer per sleutel; as dit tydens uitsending gedruk word, gaan dit in die tou (50 ms, PTT gesluit); Esc onderbreek
 Volume	Volume
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmies: 0 = stilte, 1 ≈ lêer soos dit is, 50 ≈ ×32, 100 = ×1000; pieke bo die maksimum word beperk.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makro's (CW, RTTY) of stemboodskappe (S
 ferma la trasmissione (anche TUNE e CQ automatico)	stop die uitsending (ook TUNE en outomatiese CQ)
 tune (solo CW)	tune (net CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW-spoed +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW-spoed +2 / −2 WPM (met die muis: − en + langs TUNE, of die muiswiel)
 velocità CW −2 / +2 WPM	CW-spoed −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K of Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	in CW die CW-sleutelbord (Enter maak toe, Esc stop); in RTTY die blok vir vrye teks
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	geraasvermindering in SSB (RNNoise): aan / af — word net gehoor in die koptelefoon wat aan die rekenaar gekoppel is
 gira il rotore verso la stazione	draai die rotor na die stasie
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	stop die rotor
+ferma tutti i rotori	stop alle rotors
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotor na die stasie / lang pad
+rotori della banda verso la stazione / percorso lungo	rotors van die band na die stasie / lang pad
 CLUSTER E BAND MAP	CLUSTER EN BANDMAP
 band map: appare / scompare	bandmap: wys / versteek
 Ctrl+Su / Ctrl+Giù	Ctrl+Op / Ctrl+Af
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Pasgemaak (anders outo
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Pasgemaak: elke paneel in die gekose sone; verskeie panele in dieselfde sone word oortjies. Sleep die verdelers tussen die sones met die muis; die groottes bly behoue.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Die RTTY/CW-teks verskyn net in digitale modusse en in CW met die dekodeerder; QTC net in kompetisies wat dit het.
 Ripristina le zone di serie	Herstel verstek-sones
-Scrivi: i caratteri partono subito	Tik: die karakters gaan dadelik uit
+Scrivi: il testo parte subito	Tik: die teks gaan dadelik uit
 Tastiera CW	CW-sleutelbord
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT gesluit · Enter of Ctrl+K: maak toe ná die laaste karakter · Esc: stop dadelik
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Muiswiel oor 'n syfer = stem die radio met daardie syfer in
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: volgende modus van die kompetisie, en op HF ook RTTY · regsklik: al die modusse (CW, SSB, RTTY, PSK, FT8, FT4, FM) · of tik RTTY, CW, SSB… in die roepseinveld en Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Draaggolf om in te stem (sekondes in Instellings › Radio). Druk weer of ESC om te stop.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW-spoed: − en + verander dit met 1 WPM, die muiswiel ook; PgUp / PgDn met 2
 Nuovo contest…	Nuwe kompetisie…
 Apri log…	Maak logboek oop…
 Log di stazione	Stasielogboek
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Wys alles (verwyder die filters)
 Filtri ({0})	Filters ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Aktiewe filters: {0} spots versteek (die vry gapings vir CQ tel hulle steeds)
 Filtri della band map e del panadapter	Filters van die bandmap en die panadapter
+Togli {0}	Verwyder {0}
+Togli tutti gli spot dei {0}	Verwyder alle spots van {0}
+Togli tutti gli spot	Verwyder alle spots
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Geen spots om te wys nie: {0} deur die filters versteek.
 Nessuno spot su questa banda.	Geen spots op hierdie band nie.
 Cluster non collegato (in collegamento…).	Cluster nie gekoppel nie (besig om te koppel…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Dekodeerder wat in die ontvangde teks gewys word: C (DeepRTTY), A of B
 Decoder	Dekodeerder
 Aiuti	Hulpmiddels
+Cancella il testo	Vee die teks uit
 Serie, es. 12/7	Reeks, bv. 12/7
 Prepara dal log	Berei voor uit logboek
 Manda tutto	Stuur alles
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Kumulatief: {0} QSO's · {1} punte{2}
  · punteggio {0}	 · telling {0}
 ora non ancora arrivata	uur het nog nie aangebreek nie
 Log precedente alla stessa ora: {0} QSO · {1} punti	Vorige logboek op dieselfde uur: {0} QSO's · {1} punte
+YA-ROT su questo PC (UDP)	YA-ROT op hierdie rekenaar (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT-bediener op die netwerk (rotctld)
+Stazione remota (IP-TRX-CTRL)	Afgeleë stasie (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM-formaat (UDP)
+di serie	verstek
+verde	groen
+viola	pers
+Rotori d'antenna	Antennarotors
+Opzioni	Opsies
+Pannello	Paneel
+Mostra il pannello dei rotori	Wys die rotorpaneel
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Een reël onder die radiostrook, net as daar minstens een rotor is: posisie, bestemming, → DX, lang pad, STOP en grade met die hand. Sonder die paneel werk Alt+L, Alt+Shift+L en Ctrl+Shift+B (STOP vir almal) steeds.
+Rotazione automatica	Outomatiese draai
+Gira da solo verso la stazione quando il suo locatore è noto	Draai vanself na die stasie wanneer sy lokator bekend is
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsioneel: ná 'n kort pouse in die tikwerk draai die rotor na die roepsein se lokator (veld, call history, KST-klets). Alt+L doen dit met die hand.
+Rotore bloccato (secondi)	Rotor vasgeval (sekondes)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	As die rotor 'n opdrag kry en die posisie verander nie in hierdie tyd nie, stop die program dit en waarsku. 0 = kontrole af.
+Giro più lungo (secondi)	Langste draai (sekondes)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Ná hierdie tyd stop die rotor in elk geval. Stadige rotors neem 60–100 sekondes vir 'n volle draai. 0 = kontrole af.
+Rotore {0}	Rotor {0}
+Acceso	Aan
+Tipo	Tipe
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT op hierdie rekenaar: in YA-ROT moet die «PstRotator»-luister aangeskakel word. YA-ROT-bediener: poort 4533 vir die eerste rotor, 4534 vir die tweede… Afgeleë stasie: gebruik dieselfde verbinding as die radio (bediener 0.6.5 of later).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, bv. «HF» of «144». Leeg = naam van die tipe; vir die afgeleë stasie die naam wat op die bediener staan.
+Colore	Kleur
+Lancetta e lobo sulla mappa.	Wyser en lob op die kaart.
+Porta COM	COM-poort
+Modello Hamlib	Hamlib-model
+Indirizzo (host:porta)	Adres (gasheer:poort)
+Vuoto = indirizzo di serie del tipo.	Leeg = verstekadres van die tipe.
+Rotore del server	Rotor van die bediener
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Almal» draai die rotors van die afgeleë stasie saam, met die afwykings wat op die bediener gestel is.
+Scostamento con «Tutti» (gradi)	Afwyking met «Almal» (grade)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Grade wat bygetel word wanneer verskeie rotors saam gedraai word: 180 vir 'n antenna wat agterstevoor gemonteer is. As die rotor alleen beheer word, gaan dit waarheen jy sê.
+Correzione della lettura (gradi)	Korreksie van die lesing (grade)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Ware azimut = lesing + korreksie, vir 'n rotor wat skeef gemonteer of verkeerd gekalibreer is.
+Inizio della corsa (gradi)	Begin van die draaibereik (grade)
+Fine della corsa (gradi)	Einde van die draaibereik (grade)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotor sonder overlap. Tot 450 vir rotors met overlap (GS-232, SPID, EasyComm, Hamlib): die program neem die kortste pad. Die draaibereik en eindstop geld vir rotors wat direk beheer word; YA-ROT, PstRotator en die afgeleë bediener hanteer die draaibereik self.
+Fine corsa	Eindstop
+a Sud (il rotore attraversa il nord)	in die suide (die rotor gaan oor noord)
+Settori vietati	Verbode sektore
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Van-tot kloksgewys, geskei deur «;»: die rotor gaan nie daarheen nie en, as dit direk beheer word, ook nie daardeur nie (maste, bome, kabels). Met YA-ROT, PstRotator, N1MM en die afgeleë bediener word net die bestemming gekontroleer.
+Larghezza del lobo (gradi)	Breedte van die lob (grade)
+Solo per il disegno sulla mappa.	Net vir die tekening op die kaart.
+bidirezionale (dipolo rotativo): basta mezzo giro	tweerigting (draaibare dipool): 'n halwe draai is genoeg
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L draai net die rotors van die band in gebruik. Geen merkie = alle bande.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: verbode sektore word so geskryf: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotor {0}: kies die COM-poort
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotor {0}: die einde van die draaibereik moet ná die begin wees
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Instemkruis: mark horisontaal, space vertikaal. Twee regop, gekruiste ellipse = korrek ingestem; skuins = skuif die radio (of klik op die waterval halfpad tussen die twee spore)
 Invia di nuovo anche i QSO già inviati	Stuur ook die reeds gestuurde QSO's weer
 Invia	Stuur
@@ -1744,6 +1814,29 @@ blu notte	nagblou
 Scambio	Uitruiling
 Mio call	My call
 Suo call	Sy call
+Sblocca ROS	Ontsluit SWR
+gradi	grade
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Filterbreedte van die afgeleë radio: dit wys wat die radio werklik gebruik, klik om dit te verander
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Die bediener het die uitsending weens hoë SWR gestop. Kontroleer die antenna en ontsluit dan
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Rotor wat beheer word. «Almal» = dié van die band in gebruik, elkeen met sy eie afwyking
+Gira verso la stazione nel campo nominativo (Alt+L)	Draai na die stasie in die roepseinveld (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Lang pad (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Stop alle rotors (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Tik die grade en druk Enter
+Rotore: scrivi un numero da 0 a 360	Rotor: tik 'n getal van 0 tot 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Draai net hierdie rotor na die stasie in die roepseinveld
+Ferma solo questo rotore	Stop net hierdie rotor
+BLOCCATO	VASGEVAL
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Gestop: die posisie het nie verander nie
+Fermato: girava da troppo tempo	Gestop: dit het te lank gedraai
+Alt+L muove questo rotore	Alt+L draai hierdie rotor
+Non serve la banda in uso: Alt+L non lo muove	Nie vir die band in gebruik nie: Alt+L draai dit nie
+Radio remota	Afgeleë radio
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Antennatuner: die radio meld dit nie aan nie, of die bediener is ouer as 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antennatuner ingeskakel: klik om dit uit te skakel
+Accordatore d'antenna escluso: clic per inserirlo	Antennatuner uitgeskakel: klik om dit in te skakel
 Il contest è iniziato	Die kompetisie het begin
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	In die logboek {0} voor die begin ({1} UTC).\n\nAs hulle geargiveer word, gaan hulle uit die logboek en begin die volgnommer weer by 001. 'n Volledige kopie van die logboek bly op skyf, langs die oorspronklike. Die QSO's wat ná die begin gemaak is, bly in die logboek met die nommer wat reeds gestuur is.
 c'è 1 QSO fatto	is daar 1 QSO gemaak
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL-bediener nie gekoppel nie
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: slegs luister ({0} send uit)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: uitsending nie toegelaat nie{0}
 CW attraverso IP-TRX-CTRL{0}	CW deur IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	die bediener het nie hierdie rotor nie (IP-TRX-CTRL 0.6.5 of later is nodig, met die rotors opgestel)
+sei in solo ascolto: i rotori remoti si possono solo fermare	jy luister net: die afgeleë rotors kan net gestop word
 Risposta di sessione non valida	Ongeldige sessie-antwoord
 Il server non conosce la chiave di abbinamento	Die bediener ken nie die paringsleutel nie
 Risposta di abbinamento non valida	Ongeldige paringsantwoord

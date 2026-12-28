@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Jarak jauh: pita l
 {0}: in attesa delle righe…	{0}: menunggu baris…
 Icom in rete: in attesa dello scopio…	Icom lewat jaringan: menunggu scope…
 Nessuna radio con lo spettro	Tidak ada radio dengan spektrum
+Rotore {0}: {1}	Rotator {0}: {1}
+Rotore: {0}	Rotator: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator stasiun jarak jauh: perlu koneksi «IP-TRX-CTRL (server jarak jauh)» di Pengaturan › Radio
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: dihentikan, posisinya tidak berubah selama {1} detik. Periksa motor, rem, dan antena
+Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: dihentikan, sudah berputar lebih dari {1} detik
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: {1}° berada di sektor terlarang, atau jalurnya melintasi sektor itu
+Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: {1}° di luar rentang putaran
+Nessun rotore configurato	Rotator belum dikonfigurasi
+Rotore → {0}°	Rotator → {0}°
+Rotore → {0}° (automatico)	Rotator → {0}° (otomatis)
+Direzione sconosciuta (serve il locatore)	Arah tidak diketahui (perlu lokator)
+Rotore fermo	Rotator berhenti
+Rotori fermi	Semua rotator berhenti
+In trasmissione: l'accordatore non si tocca	Sedang memancar: tuner antena tidak dapat diubah
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Server IP-TRX-CTRL 0.6.3: penalaan tuner bisa memblokir pemancaran selama beberapa menit (yang berada di depan radio didahulukan); perbarui server ke 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY dengan FSK tidak aktif (jalur atau port tidak tersedia): periksa Pengaturan › Radio, atau pilih AFSK
+Libreria RTTY (yartty) non trovata	Pustaka RTTY (yartty) tidak ditemukan
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: dipakai panadapter modul VHF (tutup di sana untuk penerimaan CW dari SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity bekerja dengan audio kartu suara, bukan dengan radio lewat jaringan
 diversity con la radio	diversity dengan radio
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom lewat jaringan: alamat IP radio belum diisi (Pengaturan › Radio)
 Radio non collegata: {0} (ritento)	Radio tidak terhubung: {0} (mencoba lagi)
 WinKeyer pronto	WinKeyer siap
+lettera per lettera	huruf demi huruf
 Keyer CW: {0}	Keyer CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Port CAT dibuka oleh Hamlib: untuk memakai DTR/RTS pada port yang sama, aktifkan jembatan internal.
-Rotore: {0}	Rotator: {0}
-Rotore → {0}° (automatico)	Rotator → {0}° (otomatis)
-Nessun rotore configurato	Rotator belum dikonfigurasi
-Direzione sconosciuta (serve il locatore)	Arah tidak diketahui (perlu lokator)
-Rotore → {0}°	Rotator → {0}°
 Nessuna radio (Impostazioni › Radio)	Tidak ada radio (Pengaturan › Radio)
 {0} · collegamento…	{0} · menghubungkan…
 {0} · errore: {1}	{0} · kesalahan: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Sinyal sudah di tengah
 Segnale centrato: era a {0} Hz dai toni	Sinyal dipusatkan: tadinya {0} Hz dari nada
 Keyer CW non configurato (Impostazioni › Radio): {0}	Keyer CW belum dikonfigurasi (Pengaturan › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	Di phone, tombol F memutar pesan yang direkam
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY dengan FSK tidak aktif (jalur atau port tidak tersedia): periksa Pengaturan › Radio, atau pilih AFSK
-Libreria RTTY (yartty) non trovata	Pustaka RTTY (yartty) tidak ditemukan
+TUNE: la radio remota ora non può trasmettere	TUNE: radio jarak jauh saat ini tidak bisa memancar
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: perlu keyer CW (DTR/RTS, WinKeyer, audio) atau radio yang terhubung lewat CAT
 F{0} in coda ({1})	F{0} dalam antrean ({1})
 Messaggio vocale: {0}	Pesan suara: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY tidak tersedia: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X tidak terhubung: port UDP {0} sudah dipakai secara eksklusif oleh program lain (JTAlert, GridTracker, logger lain, atau salinan YA-CONTEST yang masih terbuka). Tutup program itu, atau di WSJT-X dan di sini (Pengaturan › Jaringan) pakai alamat multicast 224.0.0.1 supaya semuanya menerima.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: email, kata sandi, callsign, atau kunci API belum diisi (Pengaturan › Jaringan)
 Registrato da {0}: {1}	Dicatat oleh {0}: {1}
-Rotore fermo	Rotator berhenti
 Cluster non collegato	Cluster tidak terhubung
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot dikirim: {0} — pastikan peraturan mengizinkannya
 Al cluster: {0}	Ke cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Tulis callsign yang Anda pakai di k
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Di kontes ini lokator 6 karakter yang dikirim: tulis lengkap, mis. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Kontes ini memerlukan lokator: tulislah, mis. JN70.
 solo 5NN	hanya 5NN
+automatico (secondo la radio)	otomatis (sesuai radio)
+a parole intere	per kata utuh
 ESM (come N1MM)	ESM (seperti N1MM)
 Stile CT/QARTest	Gaya CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Berputar sendiri ke arah stasiun bila lokatornya diketahui
 TCI (SunSDR e compatibili)	TCI (SunSDR dan yang kompatibel)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL Winrad/HDSDR, hanya Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spektrum radio (scope Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	Port PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Kosong = port CW jika CW memakai DTR/RTS (mis. antarmuka di COM2: DTR = CW, RTS = PTT), jika tidak port CAT.
 Manipolazione CW	Keying CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = nada CW ke radio (di USB/AM/FM); cat = CW dikirim radio lewat CAT, jika didukung.
+Tastiera CW via CAT	Keyboard CW lewat CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Berlaku dengan CW = cat. Yaesu hanya memancarkan kata utuh: setiap kata dikirim saat spasi ditekan atau setelah jeda singkat. Icom, Kenwood, dan Elecraft juga menerima satu huruf demi satu huruf.
+Registro dettagliato	Catatan terperinci
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Catat apa yang dikirim di CW lewat CAT, dengan waktu dan kesalahannya
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	File dettaglio.log di folder diagnosi: berguna untuk memahami masalah radio. Biasanya mati.
 Porta CW / Winkeyer	Port CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Kosong = port PTT jika PTT memakai DTR/RTS port lain (mis. antarmuka di COM5: DTR = CW, RTS = PTT), jika tidak port CAT.
 Velocità CW (WPM)	Kecepatan CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Kembalikan OPER saat kembali ke band yang diizinkan (hanya jika STBY dipasang oleh program dan tanpa alarm)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Peringatkan jika band bukan band kontes yang dibuka (hanya peringatan)
 Rotore	Rotator
-Tipo	Tipe
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT di PC yang sama (UDP 127.0.0.1:12000, dengan posisi balik); pstrotator = PstRotator; n1mm = format N1MM (12040). Alt+L berputar ke arah stasiun, Alt+Shift+L jalur panjang.
-Modello Hamlib rotore	Model rotator Hamlib
-Porta rotore	Port rotator
-Indirizzo UDP	Alamat UDP
-Corsa massima (gradi)	Putaran maksimum (derajat)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotator tanpa overlap. Hingga 450 untuk rotator dengan overlap (mis. Yaesu G-450/G-1000 dengan GS-232, SPID): program mengambil jalan terpendek, juga di atas 360°. Berlaku untuk GS-232, SPID, EasyComm, dan Hamlib (pastikan model Hamlib menerima lebih dari 359°); PstRotator dan YA-ROT menangani overlap sendiri.
-Rotazione automatica	Putaran otomatis
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsional: setelah jeda sejenak saat mengetik, rotator menuju lokator callsign (kolom, call history, chat KST). Alt+L melakukannya secara manual.
+Rotori d'antenna…	Rotator antena…
+Rotori	Rotator
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Satu sampai empat rotator, dengan band, sektor terlarang, overlap, dan panel di jendela utama. Juga dari menu Pengaturan › Rotator antena.
 nessuna radio	tanpa radio
 porta COM / USB (Hamlib)	port COM / USB (Hamlib)
 Icom in rete LAN	Icom lewat LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Baris baru otomatis
 A capo prima e dopo ogni macro RTTY (consigliato)	Baris baru sebelum dan sesudah setiap makro RTTY (disarankan)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Seperti MMTTY dan program kontes: setiap giliran pancaran mulai di baris baru di pihak penerima. {CR} dalam teks = baris baru di titik itu.
+Riquadro del testo libero	Kotak teks bebas
+Trasmetti mentre scrivo	Pancarkan sambil mengetik
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT aktif pada karakter pertama dan huruf langsung dikirim; Enter mengakhiri setelah huruf terakhir, Esc menghentikan. Mati: ketik dulu, lalu kirim dengan Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Phone (SSB) seperti di WavPTT: satu file WAV per tombol; bila ditekan saat memancar masuk antrean (50 ms, PTT tertutup); Esc menghentikan
 Volume	Volume
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmik: 0 = hening, 1 ≈ file apa adanya, 50 ≈ ×32, 100 = ×1000; puncak di atas maksimum dibatasi.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makro (CW, RTTY) atau pesan suara (SSB)
 ferma la trasmissione (anche TUNE e CQ automatico)	hentikan pemancaran (juga TUNE dan CQ otomatis)
 tune (solo CW)	tune (hanya CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	kecepatan CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	kecepatan CW +2 / −2 WPM (dengan mouse: − dan + di samping TUNE, atau roda mouse)
 velocità CW −2 / +2 WPM	kecepatan CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K atau Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	di CW keyboard CW (Enter menutup, Esc menghentikan); di RTTY kotak teks bebas
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	peredam derau di SSB (RNNoise): nyala / mati — hanya terdengar di headphone yang terhubung ke PC
 gira il rotore verso la stazione	putar rotator ke arah stasiun
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	hentikan rotator
+ferma tutti i rotori	menghentikan semua rotator
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotator ke arah stasiun / jalur panjang
+rotori della banda verso la stazione / percorso lungo	rotator band ini ke arah stasiun / jalur panjang
 CLUSTER E BAND MAP	CLUSTER DAN BANDMAP
 band map: appare / scompare	bandmap: muncul / hilang
 Ctrl+Su / Ctrl+Giù	Ctrl+Atas / Ctrl+Bawah
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Kustom (jika tidak, ot
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Kustom: setiap panel di zona yang dipilih; beberapa panel di zona yang sama menjadi tab. Pembatas antarzona diseret dengan mouse dan ukurannya tetap tersimpan.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Teks RTTY/CW hanya tampil di mode digital dan di CW dengan dekoder; QTC hanya di kontes yang memilikinya.
 Ripristina le zone di serie	Kembalikan zona bawaan
-Scrivi: i caratteri partono subito	Ketik: karakter langsung dikirim
+Scrivi: il testo parte subito	Ketik: teks langsung dikirim
 Tastiera CW	Keyboard CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT tertutup · Enter atau Ctrl+K: tutup setelah karakter terakhir · Esc: langsung berhenti
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Roda mouse di atas sebuah angka = menala radio menurut angka itu
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: mode kontes berikutnya, dan di HF juga RTTY · klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · atau tulis RTTY, CW, SSB… di kolom callsign lalu Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Carrier untuk penalaan (detik di Pengaturan › Radio). Tekan lagi atau ESC untuk berhenti.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Kecepatan CW: − dan + mengubah 1 WPM, roda mouse juga; PgUp / PgDn mengubah 2
 Nuovo contest…	Kontes baru…
 Apri log…	Buka log…
 Log di stazione	Log stasiun
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Tampilkan semua (hapus filter)
 Filtri ({0})	Filter ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Filter aktif: {0} spot tersembunyi (celah kosong untuk CQ tetap memperhitungkannya)
 Filtri della band map e del panadapter	Filter bandmap dan panadapter
+Togli {0}	Hapus {0}
+Togli tutti gli spot dei {0}	Hapus semua spot {0}
+Togli tutti gli spot	Hapus semua spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Tidak ada spot untuk ditampilkan: {0} disembunyikan filter.
 Nessuno spot su questa banda.	Tidak ada spot di band ini.
 Cluster non collegato (in collegamento…).	Cluster tidak terhubung (menghubungkan…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Dekoder yang ditampilkan di teks diterima: C (DeepRTTY), A atau B
 Decoder	Dekoder
 Aiuti	Bantuan
+Cancella il testo	Hapus teks
 Serie, es. 12/7	Seri, mis. 12/7
 Prepara dal log	Siapkan dari log
 Manda tutto	Kirim semua
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Kumulatif: {0} QSO · {1} poin{2}
  · punteggio {0}	 · skor {0}
 ora non ancora arrivata	jam ini belum tiba
 Log precedente alla stessa ora: {0} QSO · {1} punti	Log sebelumnya pada jam yang sama: {0} QSO · {1} poin
+YA-ROT su questo PC (UDP)	YA-ROT di PC ini (UDP)
+YA-ROT server in rete (rotctld)	Server YA-ROT di jaringan (rotctld)
+Stazione remota (IP-TRX-CTRL)	Stasiun jarak jauh (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	Format N1MM (UDP)
+di serie	bawaan
+verde	hijau
+viola	ungu
+Rotori d'antenna	Rotator antena
+Opzioni	Opsi
+Pannello	Panel
+Mostra il pannello dei rotori	Tampilkan panel rotator
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Satu baris di bawah strip radio, hanya jika ada setidaknya satu rotator: posisi, tujuan, → DX, jalur panjang, STOP, dan derajat manual. Tanpa panel, Alt+L, Alt+Shift+L, dan Ctrl+Shift+B (STOP semua) tetap berfungsi.
+Rotazione automatica	Putaran otomatis
+Gira da solo verso la stazione quando il suo locatore è noto	Berputar sendiri ke arah stasiun bila lokatornya diketahui
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsional: setelah jeda sejenak saat mengetik, rotator menuju lokator callsign (kolom, call history, chat KST). Alt+L melakukannya secara manual.
+Rotore bloccato (secondi)	Rotator macet (detik)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jika rotator diperintah dan posisinya tidak berubah selama waktu ini, program menghentikannya dan memberi tahu. 0 = pemeriksaan mati.
+Giro più lungo (secondi)	Putaran terlama (detik)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Setelah waktu ini rotator tetap dihentikan. Rotator lambat butuh 60–100 detik untuk satu putaran. 0 = pemeriksaan mati.
+Rotore {0}	Rotator {0}
+Acceso	Aktif
+Tipo	Tipe
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT di PC ini: di YA-ROT, penerimaan «PstRotator» harus diaktifkan. Server YA-ROT: port 4533 untuk rotator pertama, 4534 untuk yang kedua… Stasiun jarak jauh: lewat koneksi yang sama dengan radio (server 0.6.5 atau lebih baru).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Singkat, mis. «HF» atau «144». Kosong = nama tipenya; untuk stasiun jarak jauh, nama yang ditulis di server.
+Colore	Warna
+Lancetta e lobo sulla mappa.	Jarum dan lobe di peta.
+Porta COM	Port COM
+Modello Hamlib	Model Hamlib
+Indirizzo (host:porta)	Alamat (host:port)
+Vuoto = indirizzo di serie del tipo.	Kosong = alamat bawaan tipe tersebut.
+Rotore del server	Rotator server
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Semua» memutar semua rotator stasiun jarak jauh bersamaan, dengan offset yang diatur di server.
+Scostamento con «Tutti» (gradi)	Offset dengan «Semua» (derajat)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Derajat yang ditambahkan saat beberapa rotator diputar bersamaan: 180 untuk antena yang dipasang terbalik. Jika diperintah sendiri, rotator pergi ke arah yang Anda minta.
+Correzione della lettura (gradi)	Koreksi pembacaan (derajat)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Azimut sebenarnya = pembacaan + koreksi, untuk rotator yang dipasang miring atau salah kalibrasi.
+Inizio della corsa (gradi)	Awal rentang putaran (derajat)
+Fine della corsa (gradi)	Akhir rentang putaran (derajat)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotator tanpa overlap. Hingga 450 untuk rotator dengan overlap (GS-232, SPID, EasyComm, Hamlib): program mengambil jalan terpendek. Rentang dan batas putaran berlaku untuk rotator yang dikendalikan langsung; YA-ROT, PstRotator, dan server jarak jauh mengatur rentangnya sendiri.
+Fine corsa	Batas putaran
+a Sud (il rotore attraversa il nord)	di Selatan (rotator melewati utara)
+Settori vietati	Sektor terlarang
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Dari-sampai searah jarum jam, dipisahkan dengan «;»: rotator tidak menuju ke sana dan, jika dikendalikan langsung, tidak melintasinya (menara, pohon, kabel). Dengan YA-ROT, PstRotator, N1MM, dan server jarak jauh hanya tujuannya yang diperiksa.
+Larghezza del lobo (gradi)	Lebar lobe (derajat)
+Solo per il disegno sulla mappa.	Hanya untuk gambar di peta.
+bidirezionale (dipolo rotativo): basta mezzo giro	dua arah (dipol putar): cukup setengah putaran
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L hanya memutar rotator untuk band yang dipakai. Tanpa centang = semua band.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: sektor terlarang ditulis seperti ini: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotator {0}: pilih port COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotator {0}: akhir rentang putaran harus setelah awalnya
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Silang penalaan: mark mendatar, space tegak. Dua elips lurus dan bersilang = penalaan tepat; miring = geser radio (atau klik waterfall di tengah antara kedua jejak)
 Invia di nuovo anche i QSO già inviati	Kirim lagi juga QSO yang sudah dikirim
 Invia	Kirim
@@ -1744,6 +1814,29 @@ blu notte	biru malam
 Scambio	Exchange
 Mio call	Call saya
 Suo call	Call lawan
+Sblocca ROS	Buka kunci SWR
+gradi	derajat
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lebar filter radio jarak jauh: yang tampil adalah lebar sebenarnya di radio, klik untuk mengubahnya
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Server menghentikan pemancaran karena SWR tinggi. Periksa antena, lalu buka kuncinya
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Rotator yang dikendalikan. «Semua» = rotator untuk band yang dipakai, masing-masing dengan offsetnya
+Gira verso la stazione nel campo nominativo (Alt+L)	Putar ke arah stasiun di kolom callsign (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Jalur panjang (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Hentikan semua rotator (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Ketik derajatnya lalu tekan Enter
+Rotore: scrivi un numero da 0 a 360	Rotator: ketik angka dari 0 sampai 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Putar hanya rotator ini ke arah stasiun di kolom callsign
+Ferma solo questo rotore	Hentikan hanya rotator ini
+BLOCCATO	MACET
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Dihentikan: posisinya tidak berubah
+Fermato: girava da troppo tempo	Dihentikan: berputar terlalu lama
+Alt+L muove questo rotore	Alt+L memutar rotator ini
+Non serve la banda in uso: Alt+L non lo muove	Tidak melayani band yang dipakai: Alt+L tidak memutarnya
+Radio remota	Radio jarak jauh
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner antena: radio tidak menyatakannya, atau server lebih lama dari 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Tuner antena aktif: klik untuk melewatinya
+Accordatore d'antenna escluso: clic per inserirlo	Tuner antena tidak aktif: klik untuk mengaktifkannya
 Il contest è iniziato	Kontes sudah dimulai
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Di log {0} sebelum kontes mulai ({1} UTC).\n\nJika diarsipkan, QSO itu keluar dari log dan nomor urut mulai lagi dari 001. Salinan lengkap log tetap di disk, di samping aslinya. QSO yang dibuat setelah kontes mulai tetap di log dengan nomor yang sudah dikirim.
 c'è 1 QSO fatto	ada 1 QSO yang dibuat
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	server IP-TRX-CTRL tidak terhubung
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: hanya mendengar ({0} yang memancar)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: pemancaran tidak diizinkan{0}
 CW attraverso IP-TRX-CTRL{0}	CW melalui IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	server tidak memiliki rotator ini (perlu IP-TRX-CTRL 0.6.5 atau lebih baru, dengan rotator yang sudah diatur)
+sei in solo ascolto: i rotori remoti si possono solo fermare	Anda dalam mode hanya mendengar: rotator jarak jauh hanya bisa dihentikan
 Risposta di sessione non valida	Jawaban sesi tidak valid
 Il server non conosce la chiave di abbinamento	Server tidak mengenal kunci pemasangan
 Risposta di abbinamento non valida	Jawaban pemasangan tidak valid

@@ -79,6 +79,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string PttMethod { get; set; } = "cat";
     public string PttPort { get; set; } = "";       // PTT su DTR/RTS: vuoto = porta del CW (se il CW è su DTR/RTS) o del CAT  // cat | dtr | rts | vox
     public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
+    public string CwCatPacing { get; set; } = "auto";   // tastiera CW via CAT: auto | letters | words
+    /// <summary>Registro dettagliato nella cartella diagnosi (dettaglio.log): cosa parte in CW via CAT, tempi ed errori.</summary>
+    public bool VerboseLog { get; set; }
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
@@ -95,6 +98,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool RttyAtc { get; set; } = true;
     public bool RttyRepeatMatch { get; set; } = true;
     public bool RttyAutoCrLf { get; set; } = true;     // macro RTTY: a capo prima e dopo (come MMTTY e i programmi da contest)
+    public bool RttyLiveTyping { get; set; }           // riquadro RTTY: i caratteri partono mentre si scrive (Invio chiude)
     // Disposizione dei pannelli (Impostazioni › Disposizione pannelli): automatica secondo lo schermo o a zone scelte
     public bool CustomLayout { get; set; }
     public Dictionary<string, string> PanelZones { get; set; } = new();   // pannello → zona (L, C, B, R1, R2, X = nascosto)
@@ -261,6 +265,14 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Corsa massima del rotore (360–450°): oltre 360 il programma prende la strada più breve nell'overlap
     /// (GS-232, SPID, EasyComm, Hamlib). 360 = rotore senza overlap.</summary>
     public int RotorMaxAzimuth { get; set; } = 360;
+    /// <summary>Rotori configurati (fino a 4); null = da creare dal rotore unico delle versioni fino alla 0.9.1 (campi qui sopra).</summary>
+    public List<YaContest.Radio.Rotators.RotorConfig>? Rotors { get; set; }
+    /// <summary>Riga dei rotori nella finestra principale (solo se ce n'è almeno uno).</summary>
+    public bool RotorPanelOn { get; set; } = true;
+    /// <summary>STOP se il rotore è comandato e la posizione non cambia per questi secondi (0 = mai).</summary>
+    public int RotorStallSec { get; set; } = 10;
+    /// <summary>STOP dopo questi secondi di giro (0 = mai).</summary>
+    public int RotorMaxSec { get; set; } = 120;
 
     // Rete
     public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
@@ -449,6 +461,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     {
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
         PanelFonts ??= new();
+        // 0.9.2: da un rotore solo a una lista
+        Rotors ??= YaContest.Radio.Rotators.RotorConfig.FromSingle(RotorType, RotorHamlibModel, RotorPort, RotorHost, RotorMaxAzimuth);
         // 0.3.1: nominativo e locatore generali separati da quelli di ogni contest
         if (GeneralCall.Length == 0) GeneralCall = Station.Call;
         if (GeneralLocator.Length == 0) GeneralLocator = Station.Locator;

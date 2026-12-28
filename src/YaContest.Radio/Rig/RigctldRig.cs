@@ -162,6 +162,7 @@ public sealed class RigctldRig : RigBase
     }
     protected override void DoSetRit(int hz) => Set("J " + hz.ToString(CultureInfo.InvariantCulture));
     protected override void DoSendMorse(string text) => Set("b " + text);
+    protected override bool DoSetKeySpeed(int wpm) { Set("L KEYSPD " + wpm.ToString(CultureInfo.InvariantCulture)); return true; }
     protected override int? DoGetCwPitch() { var r = Get("l CWPITCH", 1); return r != null && int.TryParse(r[0].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var p) ? p : null; }
     protected override void DoStopMorse() { try { Set("\\stop_morse"); } catch { } }
 }

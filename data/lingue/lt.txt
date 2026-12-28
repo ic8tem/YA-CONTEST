@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Nuotolinis: plači
 {0}: in attesa delle righe…	{0}: laukiama eilučių…
 Icom in rete: in attesa dello scopio…	Icom tinkle: laukiama spektroskopo…
 Nessuna radio con lo spettro	Nėra transiverio su spektru
+Rotore {0}: {1}	Sukimo įrenginys {0}: {1}
+Rotore: {0}	Sukimo įrenginys: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Nuotolinės stoties sukimo įrenginys: reikia ryšio «IP-TRX-CTRL (nuotolinis serveris)» skiltyje Nustatymai › Transiveris
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Sukimo įrenginys {0}: sustabdytas, padėtis nesikeičia jau {1} s. Patikrinkite variklį, stabdį ir anteną
+Rotore {0}: fermato, gira da più di {1} secondi	Sukimo įrenginys {0}: sustabdytas, sukasi ilgiau nei {1} s
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Sukimo įrenginys {0}: {1}° yra draudžiamame sektoriuje arba kelias eina per jį
+Rotore {0}: {1}° è fuori dalla corsa	Sukimo įrenginys {0}: {1}° yra už eigos ribų
+Nessun rotore configurato	Sukimo įrenginys nesukonfigūruotas
+Rotore → {0}°	Sukimo įrenginys → {0}°
+Rotore → {0}° (automatico)	Sukimo įrenginys → {0}° (automatiškai)
+Direzione sconosciuta (serve il locatore)	Kryptis nežinoma (reikia lokatoriaus)
+Rotore fermo	Sukimo įrenginys sustabdytas
+Rotori fermi	Sukimo įrenginiai sustabdyti
+In trasmissione: l'accordatore non si tocca	Vyksta siuntimas: derintuvo liesti negalima
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL serveris 0.6.3: derinimas gali kelioms minutėms užblokuoti siuntimą (pirmenybė tam, kas yra prie transiverio); atnaujinkite serverį iki 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY su FSK neveikia (linija arba prievadas neprieinamas): patikrinkite Nustatymai › Transiveris arba pasirinkite AFSK
+Libreria RTTY (yartty) non trovata	RTTY biblioteka (yartty) nerasta
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: jį naudoja VHF modulio panadapteris (uždarykite jį ten, kad priimtumėte CW iš SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity veikia su garso plokštės garsu, ne su transiveriu tinkle
 diversity con la radio	diversity su transiveriu
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom tinkle: trūksta transiverio IP adreso (Nustatymai › Transiveris)
 Radio non collegata: {0} (ritento)	Transiveris neprijungtas: {0} (bandoma vėl)
 WinKeyer pronto	WinKeyer pasiruošęs
+lettera per lettera	po vieną raidę
 Keyer CW: {0}	CW manipuliatorius: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT prievadą atidarė Hamlib: norėdami tame pačiame prievade naudoti DTR/RTS, įjunkite vidinį tiltą.
-Rotore: {0}	Sukimo įrenginys: {0}
-Rotore → {0}° (automatico)	Sukimo įrenginys → {0}° (automatiškai)
-Nessun rotore configurato	Sukimo įrenginys nesukonfigūruotas
-Direzione sconosciuta (serve il locatore)	Kryptis nežinoma (reikia lokatoriaus)
-Rotore → {0}°	Sukimo įrenginys → {0}°
 Nessuna radio (Impostazioni › Radio)	Nėra transiverio (Nustatymai › Transiveris)
 {0} · collegamento…	{0} · jungiamasi…
 {0} · errore: {1}	{0} · klaida: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Signalas jau centruotas
 Segnale centrato: era a {0} Hz dai toni	Signalas centruotas: jis buvo {0} Hz nuo tonų
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW manipuliatorius nesukonfigūruotas (Nustatymai › Transiveris): {0}
 In fonia i tasti F suonano i messaggi registrati	Telefonijoje F klavišai groja įrašytus pranešimus
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY su FSK neveikia (linija arba prievadas neprieinamas): patikrinkite Nustatymai › Transiveris arba pasirinkite AFSK
-Libreria RTTY (yartty) non trovata	RTTY biblioteka (yartty) nerasta
+TUNE: la radio remota ora non può trasmettere	TUNE: nuotolinis transiveris dabar negali siųsti
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: reikia CW manipuliatoriaus (DTR/RTS, WinKeyer, garsas) arba per CAT prijungto transiverio
 F{0} in coda ({1})	F{0} eilėje ({1})
 Messaggio vocale: {0}	Balso pranešimas: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY neprieinama: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X neprijungtas: UDP prievadą {0} jau išimtinai naudoja kita programa (JTAlert, GridTracker, kitas žurnalas arba dar atidaryta YA-CONTEST kopija). Uždarykite ją arba programoje WSJT-X ir čia (Nustatymai › Tinklas) naudokite multicast adresą 224.0.0.1, tada priims visos.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: trūksta el. pašto, slaptažodžio, šaukinio arba API rakto (Nustatymai › Tinklas)
 Registrato da {0}: {1}	Įrašė {0}: {1}
-Rotore fermo	Sukimo įrenginys sustabdytas
 Cluster non collegato	Klasteris neprijungtas
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot išsiųstas: {0} — patikrinkite, ar nuostatai tai leidžia
 Al cluster: {0}	Klasteriui: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Įrašykite šaukinį, kuriuo dalyv
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Šiose varžybose siunčiamas 6 simbolių lokatorius: įrašykite jį visą, pvz., JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Šioms varžyboms reikia lokatoriaus: įrašykite jį, pvz., JN70.
 solo 5NN	tik 5NN
+automatico (secondo la radio)	automatiškai (pagal transiverį)
+a parole intere	ištisais žodžiais
 ESM (come N1MM)	ESM (kaip N1MM)
 Stile CT/QARTest	CT/QARTest stilius
-Gira da solo verso la stazione quando il suo locatore è noto	Pats sukasi į stotį, kai žinomas jos lokatorius
 TCI (SunSDR e compatibili)	TCI (SunSDR ir suderinami)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR DLL, tik Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Transiverio spektras (Icom, Kenwood, Yaesu spektroskopas, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT prievadas (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tuščia = CW prievadas, jei CW eina per DTR/RTS (pvz., sąsaja per COM2: DTR = CW, RTS = PTT), kitaip CAT prievadas.
 Manipolazione CW	CW manipuliavimas
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW tonas į transiverį (USB/AM/FM režimu); cat = CW siunčia transiveris per CAT, jei tai palaikoma.
+Tastiera CW via CAT	CW klaviatūra per CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Galioja, kai CW = cat. Yaesu siunčia tik ištisus žodžius: kiekvienas žodis išeina paspaudus tarpą arba po trumpos pauzės. Icom, Kenwood ir Elecraft priima ir po vieną raidę.
+Registro dettagliato	Išsamus žurnalas
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Įrašyti, kas išsiunčiama CW per CAT, su laikais ir klaidomis
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Failas dettaglio.log diagnostikos aplanke: padeda išsiaiškinti transiverio problemą. Paprastai išjungta.
 Porta CW / Winkeyer	CW / Winkeyer prievadas
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tuščia = PTT prievadas, jei PTT yra kito prievado DTR/RTS (pvz., sąsaja per COM5: DTR = CW, RTS = PTT), kitaip CAT prievadas.
 Velocità CW (WPM)	CW greitis (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Grąžinti OPER grįžus į leidžiamą diapazoną (tik jei STBY buvo įjungusi programa ir nėra aliarmų)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Įspėti, kai diapazonas nepriklauso atidarytoms varžyboms (tik įspėjimas)
 Rotore	Sukimo įrenginys
-Tipo	Tipas
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT tame pačiame kompiuteryje (UDP 127.0.0.1:12000, su grąžinama padėtimi); pstrotator = PstRotator; n1mm = N1MM formatas (12040). Alt+L suka į stotį, Alt+Shift+L – ilguoju keliu.
-Modello Hamlib rotore	Hamlib sukimo įrenginio modelis
-Porta rotore	Sukimo įrenginio prievadas
-Indirizzo UDP	UDP adresas
-Corsa massima (gradi)	Didžiausia eiga (laipsniais)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = sukimo įrenginys be persidengimo. Iki 450 įrenginiams su persidengimu (pvz., Yaesu G-450/G-1000 su GS-232, SPID): programa renkasi trumpiausią kelią, net už 360°. Taikoma GS-232, SPID, EasyComm ir Hamlib (patikrinkite, ar Hamlib modelis priima daugiau kaip 359°); PstRotator ir YA-ROT persidengimą valdo patys.
-Rotazione automatica	Automatinis sukimas
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Nebūtina: trumpam nustojus rašyti, sukimo įrenginys sukasi į šaukinio lokatorių (laukas, call history, KST pokalbiai). Alt+L tai daro rankiniu būdu.
+Rotori d'antenna…	Antenų sukimo įrenginiai…
+Rotori	Sukimo įrenginiai
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Nuo vieno iki keturių sukimo įrenginių su diapazonais, draudžiamais sektoriais, persidengimu ir skydeliu pagrindiniame lange. Taip pat meniu Nustatymai › Antenų sukimo įrenginiai.
 nessuna radio	be transiverio
 porta COM / USB (Hamlib)	COM / USB prievadas (Hamlib)
 Icom in rete LAN	Icom LAN tinkle
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Automatinė nauja eilutė
 A capo prima e dopo ogni macro RTTY (consigliato)	Nauja eilutė prieš ir po kiekvienos RTTY makrokomandos (rekomenduojama)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Kaip MMTTY ir varžybų programose: kiekvienas perdavimas pas priimantįjį prasideda naujoje eilutėje. {CR} tekste = nauja eilutė toje vietoje.
+Riquadro del testo libero	Laisvo teksto laukas
+Trasmetti mentre scrivo	Siųsti rašant
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT įsijungia su pirmuoju simboliu ir raidės išeina iš karto; Enter baigia po paskutinės, Esc stabdo. Išjungta: pirma parašoma, tada siunčiama klavišu Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Telefonija (SSB) kaip WavPTT: po vieną WAV failą klavišui; paspaudus siuntimo metu, įtraukiama į eilę (50 ms, PTT įjungtas); Esc nutraukia
 Volume	Garsumas
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritminis: 0 = tyla, 1 ≈ failas nepakeistas, 50 ≈ ×32, 100 = ×1000; maksimumą viršijantys pikai apribojami.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makrokomandos (CW, RTTY) arba balso pra
 ferma la trasmissione (anche TUNE e CQ automatico)	stabdo siuntimą (taip pat TUNE ir automatinį CQ)
 tune (solo CW)	tune (tik CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW greitis +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW greitis +2 / −2 WPM (pele: − ir + šalia TUNE arba ratukas)
 velocità CW −2 / +2 WPM	CW greitis −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K arba Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW režimu – CW klaviatūra (Enter uždaro, Esc stabdo); RTTY režimu – laisvo teksto laukas
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	triukšmo slopinimas SSB (RNNoise): įjungia / išjungia — girdima tik prie kompiuterio prijungtose ausinėse
 gira il rotore verso la stazione	pasuka anteną į stotį
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	stabdo sukimo įrenginį
+ferma tutti i rotori	stabdo visus sukimo įrenginius
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	antena į stotį / ilguoju keliu
+rotori della banda verso la stazione / percorso lungo	diapazono sukimo įrenginiai į stotį / ilguoju keliu
 CLUSTER E BAND MAP	KLASTERIS IR BANDMAP
 band map: appare / scompare	bandmap: rodyti / slėpti
 Ctrl+Su / Ctrl+Giù	Ctrl+Up / Ctrl+Down
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Pasirinktinis (kitaip 
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Pasirinktinis: kiekvienas skydelis pasirinktoje zonoje; keli skydeliai toje pačioje zonoje tampa kortelėmis. Skirtukai tarp zonų velkami pele, matmenys išlieka.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW tekstas rodomas tik skaitmeniniais režimais ir CW su dekoderiu; QTC tik varžybose, kuriose jie numatyti.
 Ripristina le zone di serie	Atkurti numatytąsias zonas
-Scrivi: i caratteri partono subito	Rašykite: simboliai siunčiami iškart
+Scrivi: il testo parte subito	Rašykite: tekstas išeina iš karto
 Tastiera CW	CW klaviatūra
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT įjungtas · Enter arba Ctrl+K: uždaryti po paskutinio simbolio · Esc: sustabdyti iškart
 Macro {0} {1}	Makrokomanda {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Pelės ratukas ant skaitmens = perderina transiverį tuo skaitmeniu
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Spustelėjus: kitas varžybų režimas, HF diapazonuose ir RTTY · dešinysis spustelėjimas: visi režimai (CW, SSB, RTTY, PSK, FT8, FT4, FM) · arba šaukinio lauke įrašykite RTTY, CW, SSB… ir paspauskite Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nešlys derinimui (sekundės skiltyje Nustatymai › Transiveris). Kad sustabdytumėte, paspauskite dar kartą arba ESC.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW greitis: − ir + keičia po 1 WPM, ratukas taip pat; PgUp / PgDn – po 2
 Nuovo contest…	Naujos varžybos…
 Apri log…	Atidaryti žurnalą…
 Log di stazione	Stoties žurnalas
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Rodyti viską (pašalinti filtrus)
 Filtri ({0})	Filtrai ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Įjungti filtrai: paslėpta spotų {0} (laisvos vietos CQ kviesti į juos vis tiek atsižvelgia)
 Filtri della band map e del panadapter	Bandmap ir panadapterio filtrai
+Togli {0}	Pašalinti {0}
+Togli tutti gli spot dei {0}	Pašalinti visus {0} spotus
+Togli tutti gli spot	Pašalinti visus spotus
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Nėra rodytinų spotų: filtrai paslėpė {0}.
 Nessuno spot su questa banda.	Šiame diapazone spotų nėra.
 Cluster non collegato (in collegamento…).	Klasteris neprijungtas (jungiamasi…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Priimtame tekste rodomas dekoderis: C (DeepRTTY), A arba B
 Decoder	Dekoderis
 Aiuti	Pagalbinės
+Cancella il testo	Išvalyti tekstą
 Serie, es. 12/7	Serija, pvz., 12/7
 Prepara dal log	Paruošti iš žurnalo
 Manda tutto	Siųsti viską
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Sukaupta: {0} QSO · {1} tšk.{2}
  · punteggio {0}	 · rezultatas {0}
 ora non ancora arrivata	ši valanda dar neatėjo
 Log precedente alla stessa ora: {0} QSO · {1} punti	Ankstesnis žurnalas tą pačią valandą: {0} QSO · {1} tšk.
+YA-ROT su questo PC (UDP)	YA-ROT šiame kompiuteryje (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT serveris tinkle (rotctld)
+Stazione remota (IP-TRX-CTRL)	Nuotolinė stotis (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM formatas (UDP)
+di serie	numatytoji
+verde	žalia
+viola	violetinė
+Rotori d'antenna	Antenų sukimo įrenginiai
+Opzioni	Parinktys
+Pannello	Skydelis
+Mostra il pannello dei rotori	Rodyti sukimo įrenginių skydelį
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Eilutė po transiverio juosta, tik jei yra bent vienas sukimo įrenginys: padėtis, tikslas, → DX, ilgasis kelias, STOP ir ranka įvedami laipsniai. Be skydelio lieka Alt+L, Alt+Shift+L ir Ctrl+Shift+B (STOP visiems).
+Rotazione automatica	Automatinis sukimas
+Gira da solo verso la stazione quando il suo locatore è noto	Pats sukasi į stotį, kai žinomas jos lokatorius
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Nebūtina: trumpam nustojus rašyti, sukimo įrenginys sukasi į šaukinio lokatorių (laukas, call history, KST pokalbiai). Alt+L tai daro rankiniu būdu.
+Rotore bloccato (secondi)	Sukimo įrenginys užstrigo (sekundės)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jei sukimo įrenginiui duota komanda, o padėtis tiek laiko nesikeičia, programa jį sustabdo ir įspėja. 0 = kontrolė išjungta.
+Giro più lungo (secondi)	Ilgiausias sukimas (sekundės)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Praėjus šiam laikui sukimo įrenginys vis tiek sustoja. Lėti įrenginiai apsisuka per 60–100 sekundžių. 0 = kontrolė išjungta.
+Rotore {0}	Sukimo įrenginys {0}
+Acceso	Įjungta
+Tipo	Tipas
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT šiame kompiuteryje: YA-ROT reikia įjungti «PstRotator» klausymą. YA-ROT serveris: prievadas 4533 pirmajam sukimo įrenginiui, 4534 antrajam… Nuotolinė stotis: per tą patį ryšį kaip transiveris (serveris 0.6.5 arba naujesnis).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Trumpas, pvz., «HF» arba «144». Tuščia = tipo pavadinimas; nuotolinei stočiai – serveryje įrašytas pavadinimas.
+Colore	Spalva
+Lancetta e lobo sulla mappa.	Rodyklė ir lapelis žemėlapyje.
+Porta COM	COM prievadas
+Modello Hamlib	Hamlib modelis
+Indirizzo (host:porta)	Adresas (host:prievadas)
+Vuoto = indirizzo di serie del tipo.	Tuščia = numatytasis tipo adresas.
+Rotore del server	Serverio sukimo įrenginys
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	Parinktis «Visos» kartu suka nuotolinės stoties sukimo įrenginius su serveryje nustatytais poslinkiais.
+Scostamento con «Tutti» (gradi)	Poslinkis su «Visos» (laipsniais)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Laipsniai, pridedami kartu sukant kelis įrenginius: 180, jei antena sumontuota atbulai. Valdomas atskirai, įrenginys sukasi ten, kur nurodote.
+Correzione della lettura (gradi)	Rodmens pataisa (laipsniais)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Tikrasis azimutas = rodmuo + pataisa, jei sukimo įrenginys sumontuotas kreivai arba blogai sukalibruotas.
+Inizio della corsa (gradi)	Eigos pradžia (laipsniais)
+Fine della corsa (gradi)	Eigos pabaiga (laipsniais)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = sukimo įrenginys be persidengimo. Iki 450 įrenginiams su persidengimu (GS-232, SPID, EasyComm, Hamlib): programa renkasi trumpiausią kelią. Eiga ir galinė atrama galioja tiesiogiai valdomiems įrenginiams; YA-ROT, PstRotator ir nuotolinis serveris eigą valdo patys.
+Fine corsa	Galinė atrama
+a Sud (il rotore attraversa il nord)	pietuose (sukimo įrenginys pereina per šiaurę)
+Settori vietati	Draudžiami sektoriai
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Nuo-iki pagal laikrodžio rodyklę, atskirti «;»: sukimo įrenginys ten nesisuka ir, jei valdomas tiesiogiai, per juos nepereina (stiebai, medžiai, kabeliai). Su YA-ROT, PstRotator, N1MM ir nuotoliniu serveriu tikrinamas tik tikslas.
+Larghezza del lobo (gradi)	Lapelio plotis (laipsniais)
+Solo per il disegno sulla mappa.	Tik piešiniui žemėlapyje.
+bidirezionale (dipolo rotativo): basta mezzo giro	dvikryptė (sukamas dipolis): pakanka pusės apsisukimo
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L suka tik naudojamo diapazono sukimo įrenginius. Nepažymėta nieko = visi diapazonai.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Sukimo įrenginys {0}: draudžiami sektoriai rašomi taip: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Sukimo įrenginys {0}: pasirinkite COM prievadą
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Sukimo įrenginys {0}: eigos pabaiga turi būti po pradžios
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Derinimo kryžius: mark horizontaliai, space vertikaliai. Dvi tiesios sukryžiuotos elipsės = tinkamai suderinta; pakrypusios = perderinkite transiverį (arba spustelėkite krioklyje per vidurį tarp dviejų linijų)
 Invia di nuovo anche i QSO già inviati	Dar kartą siųsti ir jau išsiųstus QSO
 Invia	Siųsti
@@ -1744,6 +1814,29 @@ blu notte	nakties mėlyna
 Scambio	Kontr. numeris
 Mio call	Mano šaukinys
 Suo call	Jo šaukinys
+Sblocca ROS	Atblokuoti SWR
+gradi	laipsniai
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Nuotolinio transiverio filtro plotis: rodomas tas, kuris iš tikrųjų nustatytas, spustelėkite, kad pakeistumėte
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveris sustabdė siuntimą dėl didelio SWR. Patikrinkite anteną, tada atblokuokite
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Valdomas sukimo įrenginys. «Visos» = naudojamo diapazono įrenginiai, kiekvienas su savo poslinkiu
+Gira verso la stazione nel campo nominativo (Alt+L)	Sukti į stotį, esančią šaukinio lauke (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Ilgasis kelias (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Sustabdyti visus sukimo įrenginius (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Įrašykite laipsnius ir paspauskite Enter
+Rotore: scrivi un numero da 0 a 360	Sukimo įrenginys: įrašykite skaičių nuo 0 iki 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Sukti tik šį įrenginį į stotį, esančią šaukinio lauke
+Ferma solo questo rotore	Sustabdyti tik šį sukimo įrenginį
+BLOCCATO	UŽSTRIGO
+OVERLAP	PERSIDENGIMAS
+Fermato: la posizione non cambiava	Sustabdytas: padėtis nesikeitė
+Fermato: girava da troppo tempo	Sustabdytas: sukosi per ilgai
+Alt+L muove questo rotore	Alt+L suka šį įrenginį
+Non serve la banda in uso: Alt+L non lo muove	Neaptarnauja naudojamo diapazono: Alt+L jo nesuka
+Radio remota	Nuotolinis transiveris
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Derintuvas: transiveris apie jį nepraneša arba serveris senesnis nei 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antenos derintuvas įjungtas: spustelėkite, kad išjungtumėte
+Accordatore d'antenna escluso: clic per inserirlo	Antenos derintuvas išjungtas: spustelėkite, kad įjungtumėte
 Il contest è iniziato	Varžybos prasidėjo
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Žurnale {0} prieš pradžią ({1} UTC).\n\nSuarchyvavus jie dingsta iš žurnalo, o eilės numeris vėl prasideda nuo 001. Visa žurnalo kopija lieka diske šalia originalo. Po pradžios atlikti QSO lieka žurnale su jau išsiųstu numeriu.
 c'è 1 QSO fatto	yra 1 QSO, atliktas
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL serveris neprijungtas
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: tik klausymas (siunčia {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: siuntimas neleidžiamas{0}
 CW attraverso IP-TRX-CTRL{0}	CW per IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	serveryje šio sukimo įrenginio nėra (reikia IP-TRX-CTRL 0.6.5 arba naujesnio su nustatytais sukimo įrenginiais)
+sei in solo ascolto: i rotori remoti si possono solo fermare	jums leidžiama tik klausytis: nuotolinius sukimo įrenginius galima tik sustabdyti
 Risposta di sessione non valida	Netinkamas seanso atsakymas
 Il server non conosce la chiave di abbinamento	Serveris nežino susiejimo rakto
 Risposta di abbinamento non valida	Netinkamas susiejimo atsakymas

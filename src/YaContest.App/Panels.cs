@@ -239,6 +239,7 @@ public sealed class SpotPanel : UserControl
         var zin = new Button { Content = "+", Padding = new Thickness(6, 0), FontSize = 12 };
         var zout = new Button { Content = "−", Padding = new Thickness(6, 0), FontSize = 12 };
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
+        _view.ClearRequested += ShowClearMenu;
         zin.Click += (_, _) => _view.Zoom(1 / 1.5); zout.Click += (_, _) => _view.Zoom(1.5);
         _filterBtn.Padding = new Thickness(6, 0); _filterBtn.FontSize = 12; _filterBtn.Margin = new Thickness(0, 0, 4, 0);
         _filterBtn.Click += (_, _) => ShowFilterMenu();
@@ -305,6 +306,23 @@ public sealed class SpotPanel : UserControl
     }
 
     public IReadOnlyList<SpotItem> Spots => _spots;
+
+    /// <summary>Tasto destro sulla band map: toglie quello spot, quelli della banda o tutti (tornano se vengono rispottati).</summary>
+    void ShowClearMenu(SpotItem? hit)
+    {
+        var menu = new MenuFlyout();
+        void Add(string header, Predicate<SpotItem> match)
+        {
+            var mi = new MenuItem { Header = header };
+            mi.Click += (_, _) => { _spots.RemoveAll(match); Render(); Owner?.Services?.BandmapFiltersChanged(); };
+            menu.Items.Add(mi);
+        }
+        if (hit != null) Add($"Togli {hit.Call}", x => x.Call == hit.Call && Math.Abs(x.FreqKHz - hit.FreqKHz) < 1);
+        var band = _band;
+        if (band != null) Add($"Togli tutti gli spot dei {band}", x => Band.FromKHz(x.FreqKHz)?.Name == band);
+        Add("Togli tutti gli spot", _ => true);
+        menu.ShowAt(_view, true);
+    }
 
     /// <summary>Toglie gli spot che soddisfano la condizione (senza ridisegnare: lo fa il prossimo <see cref="Add"/>).</summary>
     public void Remove(Predicate<SpotItem> match) => _spots.RemoveAll(match);
@@ -490,6 +508,16 @@ public sealed class DigitalPanel : UserControl
             if (RttyWaterfall.WideSource) w.Settings.RttyWfSpanSdr = RttyWaterfall.SpanHz; else w.Settings.RttyWfSpanAudio = RttyWaterfall.SpanHz;
         };
         // RTTY: 2–3 righe per il testo libero da trasmettere (come la finestra TX di MMTTY)
+        // in diretta (facoltativo): ogni carattere aggiunto parte subito, quello cancellato non si richiama
+        string livePrev = "";
+        _free.PropertyChanged += (_, e) =>   // subito, non dopo come TextChanged: niente lettere perse
+        {
+            if (e.Property != TextBox.TextProperty) return;
+            var t = _free.Text ?? "";
+            if (w.Settings.RttyLiveTyping && !_liveMute && t.Length > livePrev.Length && t.StartsWith(livePrev, StringComparison.Ordinal))
+            { _liveOn = true; LiveText?.Invoke(t[livePrev.Length..].Replace("\r", "")); }
+            livePrev = t;
+        };
         _free.KeyDown += (_, e) =>
         {
             if (e.Key == Key.Enter && !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
@@ -503,6 +531,13 @@ public sealed class DigitalPanel : UserControl
         // pulsante TX dentro il riquadro, a destra: come Invio, per chi lavora col mouse
         void SendFree()
         {
+            if (w.Settings.RttyLiveTyping || _liveOn)
+            {
+                if (_liveOn) LiveFinish?.Invoke();
+                _liveMute = true; _free.Text = ""; _liveMute = false;
+                _free.Focus();
+                return;
+            }
             var t = (_free.Text ?? "").Trim();
             if (t.Length > 0) { FreeTextSend?.Invoke(t); _free.Text = ""; }
             _free.Focus();
@@ -550,6 +585,12 @@ public sealed class DigitalPanel : UserControl
     readonly TextBox _free = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 64, Margin = new Thickness(8, 4, 8, 2), IsVisible = false, Watermark = "Testo libero RTTY · Invio o TX = trasmetti" };
     /// <summary>Testo libero RTTY da trasmettere (Invio).</summary>
     public event Action<string>? FreeTextSend;
+    /// <summary>RTTY in diretta: caratteri appena scritti, e Invio (si chiude dopo l'ultimo).</summary>
+    public event Action<string>? LiveText;
+    public event Action? LiveFinish;
+    bool _liveOn, _liveMute;
+    /// <summary>La trasmissione in diretta è finita (Invio, Esc o pausa lunga): il riquadro si svuota per la prossima.</summary>
+    public void LiveEnded() { _liveOn = false; _liveMute = true; _free.Text = ""; _liveMute = false; }
     /// <summary>Porta il cursore nel riquadro del testo libero RTTY (Ctrl+K in RTTY).</summary>
     public void FocusFreeText() { if (_free.IsVisible) _free.Focus(); }
 
@@ -810,9 +851,25 @@ public sealed class DigitalPanel : UserControl
         ShowText();
     }
 
+    bool OnText(PointerEventArgs e) => _text.TextLayout.HitTestPoint(e.GetPosition(_text) - new Point(_text.Padding.Left, _text.Padding.Top)).IsInside;
+
+    void ClearMenu()
+    {
+        var clear = new MenuItem { Header = "Cancella il testo" };
+        clear.Click += (_, _) => Clear();
+        var menu = new MenuFlyout();
+        menu.Items.Add(clear);
+        menu.ShowAt(_text, true);
+    }
+
     void OnClick(object? sender, PointerReleasedEventArgs e)
     {
-        if (e.InitialPressMouseButton == MouseButton.Right) { ToggleShift(e); e.Handled = true; return; }
+        if (e.InitialPressMouseButton == MouseButton.Right)
+        {
+            // RTTY, su una parola: lettere ↔ cifre. In CW, o lontano dalle parole: menu per cancellare
+            if (_rtty && OnText(e) && WordAt(e) != null) ToggleShift(e); else ClearMenu();
+            e.Handled = true; return;
+        }
         if (e.InitialPressMouseButton != MouseButton.Left) return;
         // con una selezione usa quella, altrimenti la parola sotto il cursore
         var sel = _text.SelectedText;
@@ -1407,7 +1464,7 @@ public sealed class MapPanel : UserControl
     }
     public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
     public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }
-    public void SetRotor(double? az) { _canvas.RotorAz = az; _canvas.InvalidateVisual(); }
+    public void SetRotors(IReadOnlyList<RotorLobe> l) { if (_canvas.Rotors.SequenceEqual(l)) return; _canvas.Rotors = l; _canvas.InvalidateVisual(); }
     public void SetSpots(IEnumerable<(string call, string loc)> spots) { _canvas.Spots = spots.ToList(); _canvas.InvalidateVisual(); }
     /// <summary>Zone del nominativo in inserimento (evidenziate sulla mappa delle zone).</summary>
     public void SetCurrent(int cqZone, int ituZone) { if (_canvas.CurCq == cqZone && _canvas.CurItu == ituZone) return; _canvas.CurCq = cqZone; _canvas.CurItu = ituZone; _canvas.InvalidateVisual(); }
@@ -1512,7 +1569,7 @@ public sealed class MapCanvas : Control
 {
     public IReadOnlyList<Qso> Log { get; set; } = Array.Empty<Qso>();
     public string MyLoc { get; set; } = "";
-    public double? RotorAz { get; set; }
+    public IReadOnlyList<RotorLobe> Rotors { get; set; } = Array.Empty<RotorLobe>();
     public List<(string call, string loc)> Spots { get; set; } = new();
 
     public MapKind Kind { get; set; }
@@ -1633,13 +1690,17 @@ public sealed class MapCanvas : Control
             ctx.DrawEllipse(null, ring, me, rx, ry);
             DrawText(ctx, $"{km} km", me + new Point(rx * 0.71 + 3, -ry * 0.71 - 12), 10, Themes.Brush("YaMapText"));
         }
-        if (RotorAz is double az)
+        foreach (var lobe in Rotors)
         {
             double L = Math.Max(b.Width, b.Height) * 1.5;
             Point D(double a) => me + new Point(L * Math.Sin(a * Math.PI / 180), -L * Math.Cos(a * Math.PI / 180));
+            double h = lobe.Width / 2;
             var geo = new StreamGeometry();
-            using (var g = geo.Open()) { g.BeginFigure(me, true); g.LineTo(D(az - 15)); g.LineTo(D(az + 15)); g.EndFigure(true); }
-            ctx.DrawGeometry(Themes.Brush("YaMult", 0.12), new Pen(Themes.Brush("YaMult", 0.5)), geo);
+            using (var g = geo.Open())
+                foreach (var az in lobe.Bidirectional ? new[] { lobe.Az, lobe.Az + 180 } : new[] { lobe.Az })
+                { g.BeginFigure(me, true); g.LineTo(D(az - h)); g.LineTo(D(az)); g.LineTo(D(az + h)); g.EndFigure(true); }
+            var own = (StationBar.ColorOf(lobe.Color) as SolidColorBrush)?.Color;
+            ctx.DrawGeometry(own is { } f ? new SolidColorBrush(f, 0.12) : Themes.Brush("YaMult", 0.12), new Pen(own is { } l ? new SolidColorBrush(l, 0.5) : Themes.Brush("YaMult", 0.5)), geo);
         }
         var odx = Log.Where(q => q.Counts).OrderByDescending(q => q.DistanceKm).FirstOrDefault();
         _dots.Clear();

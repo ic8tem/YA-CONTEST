@@ -47,7 +47,6 @@ public sealed partial class AppServices : IDisposable
     PttController? _ptt;
     ICwKeyer? _cw;
     FskKeyer? _fsk;
-    IRotator? _rotor;
     int _ritHz;
     CancellationTokenSource? _txCts;
     readonly Dictionary<string, double> _lastFreqOnBand = new();
@@ -93,6 +92,7 @@ public sealed partial class AppServices : IDisposable
         _w.Digital.Waterfall.SplitClicked += CwSplitToAudio;
         _w.Digital.RttyWaterfall.CentreClicked += hz => _rttyRetune?.Invoke(hz);
         _w.Digital.FreeTextSend += t => Transmit(t, Mode.RTTY);   // riquadro del testo libero RTTY (Invio)
+        _w.Digital.LiveText += RttyLiveType; _w.Digital.LiveFinish += RttyLiveFinish;   // lo stesso, in diretta
         _w.Digital.RttyWaterfall.HamClicked += () => _rttyRetune?.Invoke(_s.RttyMark + _s.RttyShift / 2.0);
         _w.Digital.RttyWaterfall.ToneClicked += which =>
         {
@@ -174,7 +174,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _fsk?.Dispose()); _fsk = null;
         Safe(() => _ptt?.Dispose()); _ptt = null;
         Safe(() => _tci?.Dispose()); _tci = null;
-        Safe(() => _rotor?.Dispose()); _rotor = null;
+        Safe(_rotors.Dispose); _rotors.Selected = null;
         StopRemote();
         _stopping = true; CloseAudioIq(); _stopping = false;   // la IF 12 kHz si toglie finché la radio risponde
         CloseScopeTap();   // prima della radio: lo spegnimento dello scopio passa dalla sua porta
@@ -778,7 +778,10 @@ public sealed partial class AppServices : IDisposable
                     }
                     break;
                 case "cat" when _rig != null:
-                    _cw = new RigCwKeyer(_rig); _cw.SetSpeed(_s.CwWpm); break;
+                    Diagnostics.Verbose = _s.VerboseLog;
+                    _cw = new RigCwKeyer(_rig, _s.CwCatPacing switch { "letters" => RigCwPacing.Letters, "words" => RigCwPacing.Words, _ => RigCwPacing.Auto }) { Trace = Diagnostics.Trace };
+                    Diagnostics.Trace($"{_cw.Name}: testo {(((RigCwKeyer)_cw).ByWords ? "a parole" : "lettera per lettera")}");
+                    _cw.SetSpeed(_s.CwWpm); break;
                 case "audio":
                     _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
             }
@@ -803,7 +806,7 @@ public sealed partial class AppServices : IDisposable
         }
         catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ErrorText.Of(ex)); }
 
-        StartRotor();
+        StartRotors();
     }
 
     /// <summary>Guadagno dell'audio TX verso il TS-890S in rete (IP-TRX-CTRL KenwoodKnsLink.TxAttenuation).</summary>
@@ -836,89 +839,6 @@ public sealed partial class AppServices : IDisposable
         return (parts[0].Length > 0 ? parts[0] : "127.0.0.1", parts.Length > 1 && int.TryParse(parts[1], out var p) ? p : def);
     }
 
-    void StartRotor()
-    {
-        try
-        {
-            switch (_s.RotorType)
-            {
-                case "hamlib":
-                    if (!HamlibNative.IsLoaded) HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath);
-                    _rotor = new HamlibRotator(new HamlibRotatorOptions { Model = _s.RotorHamlibModel, SharedPort = _s.RotorPort.Length > 0 ? Acquire(_s.RotorPort, 9600) : null });
-                    break;
-                case "gs232": _rotor = new Gs232Rotator(Acquire(_s.RotorPort, 9600)); break;
-                case "spid": _rotor = new SpidRotator(Acquire(_s.RotorPort, 600)); break;
-                case "easycomm": _rotor = new EasyCommRotator(Acquire(_s.RotorPort, 9600)); break;
-                case "prosistel": _rotor = new ProsistelRotator(Acquire(_s.RotorPort, 9600)); break;
-                case "dcu1": _rotor = new Dcu1Rotator(Acquire(_s.RotorPort, 4800)); break;
-                case "pstrotator":
-                case "ya-rot":   // YA-ROT ascolta i comandi PstRotator su 12000 e risponde con la posizione su 12001
-                    var (h, p) = HostPort(_s.RotorType == "ya-rot" && _s.RotorHost.Trim().Length == 0 ? "127.0.0.1:12000" : _s.RotorHost, 12000);
-                    _rotor = new UdpRotator(RotatorUdpFormat.PstRotator, h, p); break;
-                case "n1mm":
-                    var (h2, p2) = HostPort(_s.RotorHost, 12040);
-                    _rotor = new UdpRotator(RotatorUdpFormat.N1mm, h2, p2); break;
-            }
-            if (_rotor != null)
-            {
-                _rotor.PositionChanged += r => Ui(() => _w.Map.SetRotor(r.AzimuthDeg));
-                var rot = _rotor;
-                _ = Task.Run(async () => { try { await rot.ConnectAsync().ConfigureAwait(false); } catch (Exception ex) { Ui(() => _w.Toast("Rotore: " + ErrorText.Of(ex))); } });
-            }
-        }
-        catch (Exception ex) { Diagnostics.Write("Rotore", ex); _w.Toast("Rotore: " + ErrorText.Of(ex)); }
-    }
-
-    /// <summary>Gira il rotore verso la stazione nel campo nominativo (Alt+L).</summary>
-    public bool HasRotor => _rotor != null;
-
-    /// <summary>Rotori che accettano comandi oltre 360° (overlap).</summary>
-    bool RotorTakesOverlap => _s.RotorType is "gs232" or "spid" or "easycomm" or "hamlib";
-
-    /// <summary>
-    /// Gira il rotore verso un azimut (0–360). Con l'overlap (corsa massima oltre 360°) prende la strada più breve dalla
-    /// posizione attuale, comandando anche 360+az quando è più vicino (es. da 400° a 30° si va a 390°, non indietro).
-    /// Restituisce l'azimut comandato.
-    /// </summary>
-    double TurnRotor(double az)
-    {
-        var r = _rotor;
-        az = Bearing.Norm360(az);
-        if (r == null) return az;
-        double cmd = RotorTakesOverlap ? Bearing.Overlap(az, r.AzimuthDeg ?? r.TargetDeg, Math.Clamp(_s.RotorMaxAzimuth, 360, 450)) : az;
-        _ = r.SetAzimuthAsync(cmd);
-        return cmd;
-    }
-    double? _lastAutoAz;
-
-    /// <summary>Rotazione automatica (facoltativa): gira verso l'azimut dato se è cambiato di più di 3°.</summary>
-    public void AutoRotate(double az)
-    {
-        if (_rotor == null || !_s.RotorAuto) return;
-        az = Bearing.Norm360(az);
-        if (_lastAutoAz is double l && Math.Abs(((az - l + 540) % 360) - 180) < 3) return;
-        _lastAutoAz = az;
-        TurnRotor(az);
-        _w.Toast($"Rotore → {az:0}° (automatico)");
-    }
-
-    public void RotateToCurrent(bool longPath = false)
-    {
-        if (_rotor == null || _w.Session == null) { _w.Toast("Nessun rotore configurato"); return; }
-        var ev = _w.Session.Engine.Evaluate(_w.Candidate(), _w.Session.Log);
-        double? az = ev.Azimuth;
-        if (az == null)
-        {
-            var loc = KnownLocator(_w.Candidate().Call);
-            if (loc != null && loc.Length >= 4 && _s.Station.Locator.Length >= 4)
-                az = YaContest.Core.Geo.Locator.Azimuth(_s.Station.Locator, loc[..Math.Min(6, loc.Length)]);
-        }
-        if (az == null) { _w.Toast("Direzione sconosciuta (serve il locatore)"); return; }
-        var target = Bearing.Norm360(az.Value + (longPath ? 180 : 0));
-        TurnRotor(target);
-        _w.Toast($"Rotore → {target:0}°");
-    }
-
     public string RadioStatus
     {
         get
@@ -933,7 +853,7 @@ public sealed partial class AppServices : IDisposable
             if (_ritHz != 0) parts.Add($"RIT {_ritHz:+0;-0} Hz");
             if (_ptt != null && _ptt.Method is PttMethod.Dtr or PttMethod.Rts) parts.Add(_ptt.Name);
             if (_cw != null) parts.Add($"{_cw.Name} {_s.CwWpm} wpm");
-            if (_rotor?.AzimuthDeg is double az) parts.Add($"rotore {az:0}°");
+            if (RotorNow?.Azimuth is double az) parts.Add($"rotore {az:0}°");
             if (_rttyError.Length > 0) parts.Add(_rttyError);
             return string.Join(" · ", parts);
         }
@@ -1349,8 +1269,9 @@ public sealed partial class AppServices : IDisposable
     public void ToggleTune()
     {
         if (_tuneCts != null) { _tuneCts.Cancel(); return; }
+        if (!CanTune) { _w.Toast(_itc!.Telemetry.TxDenied.Length > 0 ? "TUNE: " + _itc.Telemetry.TxDenied : "TUNE: la radio remota ora non può trasmettere"); return; }
         var cts = _tuneCts = new CancellationTokenSource();
-        var dur = TimeSpan.FromSeconds(Math.Clamp(_s.TuneSeconds, 1, 60));
+        var dur = TimeSpan.FromSeconds(RemoteTuner != null ? RemoteTuneMaxSec : Math.Clamp(_s.TuneSeconds, 1, 60));
         TuneEndUtc = DateTime.UtcNow + dur;
         var mode = _w.CurrentMode;
         _w.RefreshAll();
@@ -1360,6 +1281,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 if (!await TxGate().ConfigureAwait(false)) return;
+                if (await RemoteTuneAsync(cts.Token).ConfigureAwait(false)) return;   // accordatore della radio remota
                 var rig = _rig;
                 bool rigOk = rig != null && rig.Status == DeviceStatus.Connected;
                 if (mode is Mode.RTTY or Mode.PSK or Mode.DIGI)
@@ -2027,13 +1949,6 @@ public sealed partial class AppServices : IDisposable
         _w.Toast($"Registrato da {m.Id}: {q.Call}");
     }
 
-    /// <summary>Ferma il rotore (Ctrl+Maiusc+B, come QARTest).</summary>
-    public void StopRotor()
-    {
-        if (_rotor == null) { _w.Toast("Nessun rotore configurato"); return; }
-        try { _rotor.Stop(); _w.Toast("Rotore fermo"); } catch (Exception ex) { _w.Toast("Rotore: " + ErrorText.Of(ex)); }
-    }
-
     /// <summary>Self-spot: il proprio nominativo sulla frequenza attuale (AltGr+F3 / Ctrl+Alt+F3). Molti regolamenti lo vietano.</summary>
     public void SelfSpot()
     {
@@ -2310,7 +2225,8 @@ public sealed partial class AppServices : IDisposable
     public void CwKeyboardSend(string text)
     {
         if (!_cwKbd || _cw == null || text.Length == 0) return;
-        _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
+        var t = _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
+        _ = t.ContinueWith(x => { var ex = x.Exception!.GetBaseException(); Diagnostics.Write("Tastiera CW", ex); Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }, TaskContinuationOptions.OnlyOnFaulted);
     }
 
     /// <summary>Chiude: aspetta i caratteri ancora in coda (abort = Esc: subito), poi PTT giù.</summary>
@@ -2321,6 +2237,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (abort) Safe(() => _cw?.Abort());
+            else if (_cw is RigCwKeyer { ByWords: true } rk && _cwKbdLast != null) await Task.WhenAny(rk.SendAsync(" "), Task.Delay(30000)).ConfigureAwait(false);   // lo spazio fa partire l'ultima parola
             else if (_cwKbdLast is { } last) await Task.WhenAny(last, Task.Delay(30000)).ConfigureAwait(false);
         }
         finally
@@ -2407,7 +2324,7 @@ public sealed partial class AppServices : IDisposable
     VhfLinkHello VhfHello()
     {
         _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
-        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = _rotor?.AzimuthDeg };
+        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = RotorNow?.Azimuth };
         var sess = _w.Session;
         if (sess != null)
         {
@@ -2429,7 +2346,7 @@ public sealed partial class AppServices : IDisposable
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
             else if (t == "skedalert") SkedAlert(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && _rotor != null) { TurnRotor(az); _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
@@ -2549,6 +2466,7 @@ public sealed partial class AppServices : IDisposable
     public void Tick()
     {
         _ticks++;
+        RotorTick();
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
         if (_ticks % 2 == 0) { SdrFollow(); PanWatch(); UpdateSkimmer(); RefreshResolver(); }
@@ -2556,7 +2474,7 @@ public sealed partial class AppServices : IDisposable
         {
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
-            if (_rotor?.AzimuthDeg is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
+            if (RotorNow?.Azimuth is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
             VhfPanTick();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();

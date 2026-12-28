@@ -145,6 +145,8 @@ Fentről lefelé:
 - **Üzemmódgomb**. Kattintás: a verseny üzemmódjai közül a következő; rövidhullámon az RTTY is sorra kerül, ha a verseny nem engedi (figyelmeztetés emlékeztet, hogy ezek a QSO-k 0 pontot érnek). Jobb gomb: minden üzemmód (CW, SSB, RTTY, PSK, FT8, FT4, FM). A versenykiírásban nem szereplő üzemmód jelölése «non previsto dal regolamento: QSO a 0 punti» (a kiírás nem engedi: 0 pontos QSO).
 - **RUN / S&P**. Kattintás: váltás a kettő között (Alt+U is). RUN módban a gomb sárga.
 - **TUNE**: vivő hangoláshoz (10. fejezet). Hangolás közben a gomb színt vált és számolja a másodperceket.
+- **− 28 WPM +** (csak CW-ben, a TUNE mellett): a CW-sebesség egérrel, kattintásonként 1 WPM vagy a görgővel; PgUp / PgDn 2-vel.
+- **Az állomás panelje** (választható): egy sor a sáv alatt, csak ha van forgató (10. fejezet, «Forgatók») vagy távoli rádió IP-TRX-CTRL-lel.
 - **A rádió állapota**: a rádió neve és a kapcsolat állapota, split, RIT, billentyűző és CW-sebesség, a forgató azimutja, esetleges RTTY-hibák.
 - **A verseny sávjai** (jobbra, legfeljebb 10). Az aktuális sáv kiemelt; az éppen beírt hívójelhez a többi sáv színezett: szorzó, új, dupla (áthúzva). Kattintás egy sávra: QSY az adott sávon az aktuális üzemmódban utoljára használt frekvenciára, ennek hiányában egy jellemző frekvenciára.
 
@@ -513,6 +515,8 @@ DTR/RTS esetén, ha a PTT ugyanazt a vonalat használja, mint a billentyűző, k
 
 **Sebesség.** PgUp / PgDn: ±2 WPM, azonnal a billentyűzőn is (10 és 60 WPM között). A sebesség mentésre kerül. A makrókban a `<` és `>` egy szakaszra módosítja.
 
+**CW CAT-on át.** A YA-CONTEST sebessége a rádió billentyűzőjére is átmegy, ha az elfogadja a parancsot; különben a rádión beállított marad. A **Yaesu** rádiók (pl. FTDX10, FT-891) csak egész szavakat adnak: amit a CW-billentyűzeten ír, szóközre vagy rövid szünet után megy ki, és minden szó megvárja az előző végét. Az Icom, a Kenwood és az Elecraft betűnként is elfogadja. A **CW-billentyűzet CAT-on át** (Beállítások › Rádió, billentyűző és hang) választéka: automatikus, betűnként, egész szavanként. Ha valami nem működik, kapcsolja be a **Részletes napló** opciót: a diagnosztika mappájában lévő `dettaglio.log` fájl megmutatja, mi ment ki, mikor és milyen hibával.
+
 **Súlyozás.** **Peso del CW** (CW-súlyozás): 50 = normál (vonás = 3 pont), magasabb = nehezebb jelek, 25-től 75-ig. DTR/RTS, WinKeyer és audio esetén érvényes.
 
 Az **Esc** azonnal leállítja az adást, bárhol is legyen a fókusz.
@@ -524,9 +528,9 @@ A kiadott szöveg pirossal jelenik meg a **Testo ricevuto** (Vett szöveg) panel
 Csak CW-ben. A **Ctrl+K** vagy **Alt+K** megnyitja a **Tastiera CW** (CW-billentyűzet) kis ablakot:
 
 - megnyitáskor bekapcsol a PTT (a többoperátoros üzem és az erősítő ellenőrzése után);
-- minden beírt karakter azonnal kimegy; a törlés nem hívja vissza a már kiadottat;
+- minden beírt karakter azonnal kimegy (a Yaesu rádiók CAT-os CW-jénél minden szó); a törlés nem hívja vissza a már kiadottat;
 - az **Enter**, vagy ismét a **Ctrl+K** / **Alt+K**, a sorban álló utolsó karakter után bezárja az ablakot és kikapcsolja a PTT-t;
-- az **Esc** azonnal leállítja az adást és bezárja az ablakot;
+- az **Esc** azonnal leállítja az adást és bezárja az ablakot, akkor is, ha még az utolsó szóra vár;
 - az elküldött szöveg kimenet közben pirossal jelenik meg a Testo ricevuto panelen.
 
 RTTY-ben a **Ctrl+K** / **Alt+K** ehelyett a szabad szöveg mezőjébe viszi a kurzort (lásd az RTTY fejezetet).
@@ -592,6 +596,8 @@ A vett szöveg alatt, csak RTTY-ben, van egy 2–3 soros mező szabad szöveg í
 | Shift+Enter | sortörés a mezőn belül, adás nélkül |
 | Esc | kiüríti a mezőt |
 | Ctrl+K, Alt+K | RTTY-ben a mezőbe viszik a kurzort |
+
+**Adás írás közben** (választható, a makrók ablaka, RTTY szakasz): a PTT az első karakternél bekapcsol, és a betűk azonnal kimennek, az Enter megvárása nélkül. Az **Enter** (vagy a **TX**) az utolsó után zár, az **Esc** mindent leállít; 20 másodperc írás nélküli szünet után az adás magától befejeződik. A törlés nem hívja vissza a már kiadottat. FSK-ban, amikor nem ír, üresjárati karakterek mennek ki, amelyek szinkronban tartják a vevő állomást; AFSK-ban a szöveg csoportokban megy ki, és a szünetekben nincs hang.
 
 ### Vétel
 
@@ -660,6 +666,8 @@ A 2Tone (G3YYD) ötlete. Versenyben a hívójelek és a versenyszámok ismétlő
 | jobb gomb egy szón | betűk ↔ számjegyek (pl. «TOO» → «599», «QPQ» → «101»); újra: vissza a vett alakra |
 
 A jobb gombbal átalakított szavak narancssárgával jelennek meg.
+
+**A szöveg törlése.** CW-ben a Vett szövegen a **jobb gomb**, RTTY-ben pedig a szavaktól távol a jobb gomb megnyitja a **Szöveg törlése** menüt.
 
 **Várakozó hívójelek.** Miközben egy állomással dolgozik, a **Ctrl + kattintás** egy másik hívójelre várakozásba teszi azt, a szabad szöveg fölötti sorban, a sávtérkép színeivel. RUN-ban a QSO naplózása után a következő magától a mezőbe kerül; Enterrel (ESM) az F3 helyett egyetlen üzenet megy ki: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Kattintás egy várakozó hívójelre: azonnal a mezőbe; jobb kattintás: törlés. A már dolgozott állomások nem kerülnek be; üzemmódváltáskor vagy 1 kHz-nél nagyobb frekvenciaváltáskor a sor kiürül.
 
@@ -858,6 +866,13 @@ Az **IP-TRX-CTRL** (IC8TEM programja) használatával a rádió melletti PC a **
 
 > ℹ Fontos: A távoli rádió hangja csak a **PC-hez csatlakoztatott** fejhallgatóban vagy hangszórókban hallható. A rádió messze van: a fejhallgató-csatlakozója és a hangszórója az állomáson van.
 
+**A távoli rádió kezelőszervei.** A rádiósáv alatti panelen, amíg a szerver csatlakozik, ezek láthatók:
+- **ATU**: a rádió antennahangolója, bekapcsolva vagy kiiktatva (0.6.3-as vagy újabb szerver; inaktív, ha a rádió nem jelzi);
+- **FIL**: a szűrőnek a rádióban ténylegesen beállított szélessége; kattintson a módosításhoz;
+- **SWR-tiltás feloldása**: akkor jelenik meg, ha a szerver a nagy SWR miatt leállította az adást. Ellenőrizze az antennát, majd oldja fel a tiltást.
+
+Ha az antennahangoló elérhető, a **TUNE** gomb a távoli rádió hangolását indítja el. A **0.6.3**-as szerverrel a hangolás néhány percre letilthatja az adást: frissítse a szervert a 0.6.4-es verzióra. A távoli állomás forgatóiról a «Forgatók» szakasz szól (0.6.5-ös vagy újabb szerver).
+
 **Adás közben nincs QSY.** Adás közben (a program PTT-je vagy a szerver szerint adó rádió) a frekvencia, az üzemmód és a split nem változik: a program figyelmeztetéssel jelzi. A szerver is elutasítja (az IP-TRX-CTRL «adás közben nincs frekvenciaváltás» opciója).
 
 **A szerver előkészítése (egyszer).**
@@ -1049,7 +1064,7 @@ A rádióablak **Amplificatore** (Erősítő) szakasza:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM S sorozat (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, vagy hálózat |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, vagy hálózat |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, vagy hálózat |
 | FlexRadio PowerGenius XL | hálózat |
@@ -1138,19 +1153,36 @@ Rövidítések: **SP5** = kapcsolja ki az erősítőt 5 percre, és próbálja �
 
 ### Forgatók
 
+Egy–négy forgató, a **Beállítások › Antennaforgatók…** alatt. A korábbi verziókban beállított forgató magától az 1. forgató lesz. Forgatók nélkül a főablak olyan marad, mint eddig.
+
 | Típus | Csatlakozás |
 |---|---|
-| hamlib | a forgató Hamlib-modellje, port |
-| gs232, spid, easycomm, prosistel, dcu1 | soros port |
-| ya-rot | YA-ROT ugyanazon a gépen: UDP-parancsok a 12000-es porton és visszajelzett pozíció a 12001-esen (a YA-ROT-ban be kell kapcsolni a «PstRotator» figyelést); a YA-ROT mögött bármilyen rotor lehet |
-| pstrotator | UDP-parancsok a PstRotatornak (alapértelmezés 127.0.0.1:12000) |
-| n1mm | N1MM UDP-formátum (12040-es port) |
+| YA-ROT ezen a PC-n | UDP-parancsok a 12000-es porton és visszajelzett pozíció a 12001-esen (a YA-ROT-ban be kell kapcsolni a «PstRotator» figyelést) |
+| YA-ROT szerver a hálózaton | rotctld protokoll: 4533-as port az első forgatóhoz, 4534-es a másodikhoz… |
+| Távoli állomás (IP-TRX-CTRL) | a szerver 1–4. forgatója, vagy mind együtt, a rádióéval azonos kapcsolaton (0.6.5-ös vagy újabb szerver) |
+| Hamlib | a forgató Hamlib-modellje és a port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | soros port |
+| PstRotator | UDP-parancsok (alapértelmezés 127.0.0.1:12000) |
+| N1MM-formátum | UDP, 12040-es port |
 
-**Automatikus forgatás** (választható, jelölőnégyzet az Impostazioni › Radio (Beállítások › Rádió) Rotore (Rotor) fülén): ha a hívójelmezőben lévő állomás lokátora ismert (beírva, a call historyból vagy a KST chatből), 1,2 másodperc gépelés nélküli szünet után a rotor magától felé fordul; 3° alatti eltérésnél nem mozdul.
+**Minden forgatóhoz**: név, szín (mutató és nyaláb a térképen), **kiszolgált sávok** (nincs jelölés = mind), a nyaláb szélessége, kétirányú antenna, a leolvasás korrekciója, **eltolás** az együttes forgatáshoz (180 = fordítva felszerelt antenna).
 
-Az **Alt+L** a hívójelmezőben lévő állomás felé forgat (az ország azimutja vagy a lokátor alapján); **Alt+Shift+L** hosszú út. Az azimut a rádió állapotában és a lokátortérképen jelenik meg.
+**Panel.** Egy sor a rádiósáv alatt: balra a vezérelt forgató (**Mind** = a használt sáv forgatói), a kézzel beírható fok, **→ DX**, **LP** (hosszú út) és **STOP**; utána forgatónként egy mező a szélrózsával, a helyzettel, a céllal és, ha több van, a saját **→ DX** és **STOP** gombbal. Az **Opciók** fülön kapcsolható ki.
 
-**Átfedéses (overlap) forgatók.** Egyes forgatók a teljes fordulaton túl is forognak, 450°-ig (pl. Yaesu G-450/G-800/G-1000 GS-232-vel, sok SPID). Az **Impostazioni › Radio, linguetta Rotore** (Beállítások › Rádió, Rotor fül) alatt a **Corsa massima (gradi)** (Legnagyobb elfordulás (fok)) 360-tól (alapértelmezés: nincs átfedés) 450-ig állítható. 360 fölött a program a **legrövidebb utat** választja a jelenlegi helyzetből: ha az antenna 400°-on áll (azaz 40°-on az átfedésben), és 30°-ot kér, a forgató 390°-ra megy ahelyett, hogy 370°-ot visszaforogna; 350°-ról 10° felé északon át megy, és 370°-on áll meg. Az a cél, amely +360°-kal túllépné az elfordulást, a szokásos marad. Ha a forgató nem jelzi a helyzetét, az utoljára parancsolt érvényes. A gs232, spid, easycomm és hamlib típusokra vonatkozik (Hamlibnél ellenőrizze, hogy a modell elfogad-e 359°-nál többet); a PstRotator és a YA-ROT maga kezeli az átfedést, a prosistel és a dcu1 0 és 360° között marad.
+| Billentyű | Mit csinál |
+|---|---|
+| Alt+L / Alt+Shift+L | a sáv forgatóit a hívójelmezőben lévő állomás felé fordítja / hosszú út |
+| Ctrl+Shift+B | **minden forgatót leállít** |
+
+**Tiltott szektorok.** Fokban, az óramutató járása szerint kell beírni, «;» jellel elválasztva: `300-20; 90-110`. A forgató nem megy oda, és közvetlen vezérlésnél olyan utat választ, amely nem halad át rajtuk; ha nincs ilyen, nem mozdul, és a program ezt jelzi. YA-ROT, PstRotator, N1MM-formátum és távoli szerver esetén csak a cél ellenőrzése történik meg, mert az útról azok döntenek.
+
+**Biztonság.** Ha a forgató parancsot kapott, de a helyzete 10 másodpercig nem változik, vagy több mint 120 másodperce forog, a program leállítja és figyelmeztet (**Elakadt forgató** és **Leghosszabb forgás**, 0 = ellenőrzés kikapcsolva). Olyan forgató kell hozzá, amely jelzi a helyzetét.
+
+> ℹ Fontos: A STOP és a program ellenőrzései nem helyettesítik a forgató végálláskapcsolóit.
+
+**Automatikus forgatás** (választható, **Opciók** fül): ha a hívójelmezőben lévő állomás lokátora ismert (beírva, a call historyból vagy a KST chatből), 1,2 másodperc gépelés nélküli szünet után a forgató magától felé fordul; 3° alatti eltérésnél nem mozdul.
+
+**Elfordulás és átfedés (overlap).** Az elfordulás kezdete és vége alapértelmezés szerint 0 és 360°. Egyes forgatók a teljes fordulaton túl is forognak, 450°-ig (pl. Yaesu G-450/G-800/G-1000 GS-232-vel, sok SPID): ha **Az elfordulás vége** 360 fölött van, a program a **legrövidebb utat** választja a jelenlegi helyzetből. Ha az antenna 400°-on áll (azaz 40°-on az átfedésben), és 30°-ot kér, a forgató 390°-ra megy ahelyett, hogy 370°-ot visszaforogna; 350°-ról 10° felé északon át megy, és 370°-on áll meg. A GS-232, SPID, EasyComm és Hamlib típusokra érvényes (ellenőrizze, hogy a modell elfogad-e 359°-nál többet). Az **Ütköző délen** az északon áthaladó forgatókhoz való. A YA-ROT, a PstRotator és a távoli szerver maga kezeli az elfordulást.
 
 ### SO2R: OTRSP eszköz
 
@@ -1476,7 +1508,7 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP eszköz): Dispositivo (eszköz; alapértelmezés nincs), Porta COM del dispositivo (az eszköz COM-portja), Velocità (sebesség; 9600), Cuffie (fejhallgató; alapértelmezés csak a fókuszban lévő rádió), Banda al dispositivo (sáv az eszköznek; kikapcsolva) és a **Prova manuale…** (Kézi próba…) gomb. Részletek a 10. fejezetben, «SO2R: OTRSP eszköz».
 
-**Rotore** (Forgató): Tipo (típus), Modello Hamlib rotore (a forgató Hamlib-modellje), Porta rotore (a forgató portja), Indirizzo UDP (UDP-cím; alapértelmezés 127.0.0.1:12000), Corsa massima (legnagyobb elfordulás; fok, 360–450, alapértelmezés 360: 360 fölött átfedés, 10. fejezet).
+**Antennaforgatók**: külön ablak (**Beállítások › Antennaforgatók…**), az Opciók füllel és négy Forgató füllel (10. fejezet).
 
 ### Hálózat (Rete)
 
@@ -1527,7 +1559,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+E | kilép a programból |
 | Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
 | Ctrl+O | aktív órák és szünetek (5. fejezet) |
-| Ctrl+B / Ctrl+Shift+B | az állomás felé forgat / megállítja a forgatót |
+| Ctrl+B / Ctrl+Shift+B | a sáv forgatóit az állomás felé fordítja / minden forgatót leállít |
 | Ctrl+Shift+F | a rádió szűrője keskeny / széles CW-ben, RTTY-ben és SSB-ben (10. fejezet) |
 | Ctrl+Shift+N | zajcsökkentés SSB-ben (RNNoise) be / ki; csak a PC-hez csatlakoztatott fejhallgatón hallható (9. fejezet) |
 | Alt+F3 | spot a clusterbe a mezőben lévő hívójelről (vagy az utolsó QSO-ról) |
@@ -1581,6 +1613,9 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | kattintás | hívójel a Check partialban | a hívójelmezőbe |
 | kattintás | spot | QSY, hívójel, S&P |
 | kattintás / Shift+kattintás / jobb gomb | Testo ricevuto (vett szöveg) | hívójel / versenyszám / betűk ↔ számjegyek |
+| jobb gomb | Vett szöveg CW-ben, vagy RTTY-ben a szavaktól távol | «Szöveg törlése» menü |
+| jobb gomb | sávtérkép | eltávolítja az egér alatti spotot, a sáv spotjait vagy az összeset |
+| kattintás a − és + jelre, görgő | CW-sebesség a TUNE mellett | ±1 WPM |
 | kattintás, görgő | vízesések | 7. és 8. fejezet |
 
 ## 17. Versenykiírások: havi ellenőrzés és mellékelt versenyek
@@ -1648,6 +1683,7 @@ A YA-CONTEST szabad szoftver: GNU General Public License v3.0 vagy újabb (`LICE
 | Távoli állomás IP-TRX-CTRL | protokoll, titkosítás, párosítás, kodek és Icom spektrumkép az IC8TEM IP-TRX-CTRL-jéből (AGPL-3.0, a szerző újrahasznosította a YA-CONTEST-ben GPL-3.0 alatt) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), a Xiph.Org és mások libopusa alapján |
 | Italab | az IC8TEM-féle PC Controller 1K-ból |
+| Köszönet | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Hang | miniaudio |
 | Zajcsökkentés SSB-ben | RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, `RNNOISE-BSD.txt` fájl) |
 | Országok | AD1C cty.dat-ja (country-files.com) |

@@ -1028,3 +1028,22 @@ FT4222_SPIMaster_SingleRead
 FT4222 chiuso
 YaContest scopio {0}
 vettori più corti della FFT
+{0}: testo {1}
+a parole
+Expert 1.5K-Taurus
+Expert 1.0K-Taurus
+rig_set_level
+IP-TRX-CTRL
+ICOM
+KENWOOD
+ELECRAFT
+CW via CAT: «{0}» a {1} WPM
+CW via CAT: errore {0}
+velocità del keyer della radio: {0} WPM
+velocità del keyer rifiutata: {0}
+CW via CAT: interrotto
+SPE Expert 1.3K / 1.5K / 2K-FA / Taurus
+Yaesu GS-232
+SPID
+EasyComm
+Hy-Gain DCU-1

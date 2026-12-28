@@ -145,6 +145,8 @@ Andmebaasid loetakse käivitamisel taustal; **Impostazioni › Banche dati › R
 - **Režiiminupp**. Klõps: järgmine režiim võistluse režiimide hulgast; HF-is läbitakse ka RTTY, kui võistlus seda ette ei näe (hoiatus tuletab meelde, et QSO-d annavad 0 punkti). Paremklõps: kõik režiimid (CW, SSB, RTTY, PSK, FT8, FT4, FM). Režiim, mida juhend ei näe ette, on märgitud «non previsto dal regolamento: QSO a 0 punti» (juhendis ette nägemata: QSO 0 punkti).
 - **RUN / S&P**. Klõps: lülitab ühelt teisele (ka Alt+U). RUN-režiimis on nupp kollane.
 - **TUNE**: kandesagedus häälestamiseks (10. peatükk). Häälestamise ajal muudab nupp värvi ja loeb sekundeid.
+- **− 28 WPM +** (ainult CW-s, TUNE'i kõrval): CW kiirus hiirega, 1 WPM klõpsu kohta või hiirerattaga; PgUp / PgDn 2 võrra.
+- **Jaama paneel** (valikuline): rida riba all, ainult kui on rotaator (10. peatükk, «Rotaatorid») või kaugtransiiver IP-TRX-CTRL-iga.
 - **Transiiveri olek**: transiiveri nimi ja ühenduse olek, split, RIT, manipulaator ja CW-kiirus, rotaatori asimuut, võimalikud RTTY vead.
 - **Võistluse sagedusalad** (paremal, kuni 10). Kasutusel olev sagedusala on esile tõstetud; kirjutatava kutsungi jaoks on teised sagedusalad värvitud: kordaja, uus, kordus (läbikriipsutatud). Klõps sagedusalal: QSY sellel sagedusalal praeguses režiimis viimati kasutatud sagedusele, muidu tüüpilisele sagedusele.
 
@@ -513,6 +515,8 @@ DTR/RTS-i korral, kui PTT kasutab sama liini kui manipulaator, eraldi PTT-d ei k
 
 **Kiirus.** PgUp / PgDn: ±2 WPM, kohe ka manipulaatoris (10 kuni 60 WPM). Kiirus salvestatakse. Makrodes muudavad `<` ja `>` seda teksti osa jaoks.
 
+**CW CAT-i kaudu.** YA-CONTEST-i kiirus läheb ka transiiveri manipulaatorile, kui see käsu vastu võtab; muidu kehtib transiiveril seatud kiirus. **Yaesu** transiiverid (nt FTDX10, FT-891) saadavad ainult terveid sõnu: CW-klaviatuuril kirjutatu läheb välja tühiku juures või pärast lühikest pausi ning iga sõna ootab eelmise lõppu. Icom, Kenwood ja Elecraft võtavad vastu ka ühe tähe korraga. **CW-klaviatuur CAT-i kaudu** (Seaded › Transiiver, manipulaator ja heli) valib: automaatne, täht-tähelt, tervete sõnadena. Kui midagi ei tööta, lülitage sisse **Üksikasjalik logifail**: fail `dettaglio.log` diagnostikakaustas näitab, mis välja läks, millal ja millise veaga.
+
 **Kaal.** **Peso del CW** (CW kaal): 50 = tavaline (kriips = 3 punkti), suurem = raskemad märgid, 25 kuni 75. Kehtib DTR/RTS, WinKeyeri ja audio korral.
 
 **Esc** peatab saatmise kohe, ükskõik kus fookus on.
@@ -524,9 +528,9 @@ Saadetud tekst ilmub punasena paneelil **Testo ricevuto** (Vastuvõetud tekst), 
 Ainult CW-s. **Ctrl+K** või **Alt+K** avab väikese akna **Tastiera CW** (CW-klaviatuur):
 
 - avamisel lülitatakse PTT sisse (pärast mitme operaatori ja võimendi kontrolli);
-- iga kirjutatud märk saadetakse kohe; kustutamine ei võta juba saadetut tagasi;
+- iga kirjutatud märk saadetakse kohe (Yaesu puhul CW-s CAT-i kaudu iga sõna); kustutamine ei võta juba saadetut tagasi;
 - **Enter** või uuesti **Ctrl+K** / **Alt+K** sulgeb akna pärast järjekorras viimast märki ja lülitab PTT välja;
-- **Esc** peatab saatmise kohe ja sulgeb;
+- **Esc** peatab saatmise kohe ja sulgeb, ka viimase sõna ootamise ajal;
 - saadetud tekst ilmub punasena paneelile Testo ricevuto väljumise ajal.
 
 RTTY-s viivad **Ctrl+K** / **Alt+K** hoopis kursori vaba teksti paneelile (vt RTTY peatükki).
@@ -592,6 +596,8 @@ Vastuvõetud teksti all on ainult RTTY-s 2–3-realine paneel vaba teksti kirjut
 | Shift+Enter | reavahetus paneelis ilma saatmata |
 | Esc | tühjendab paneeli |
 | Ctrl+K, Alt+K | RTTY-s viivad kursori paneelile |
+
+**Saada kirjutamise ajal** (valikuline, makrode aken, RTTY jaotis): PTT sulgub esimese märgi juures ja tähed lähevad kohe välja, Enterit ootamata. **Enter** (või **TX**) sulgeb pärast viimast, **Esc** peatab kõik; kui 20 sekundit midagi ei kirjutata, lõpeb saade ise. Kustutamine ei võta juba saadetut tagasi. FSK-s saadetakse siis, kui te ei kirjuta, puhkemärke, mis hoiavad vastuvõtja lukustatuna; AFSK-s läheb tekst välja rühmadena ja pauside ajal tooni pole.
 
 ### Vastuvõtt
 
@@ -660,6 +666,8 @@ Laius, heledus ja kontrast salvestatakse. Väljajäetud toon on halli kattega ja
 | paremklõps sõnal | tähed ↔ numbrid (nt «TOO» → «599», «QPQ» → «101»); uuesti – taastub saadud kujul |
 
 Paremklõpsuga teisendatud sõnad on oranžid.
+
+**Teksti kustutamine.** CW-s avab **paremklõps** vastuvõetud tekstil ja RTTY-s paremklõps sõnadest eemal menüü **Kustuta tekst**.
 
 **Ootel kutsungid.** Samal ajal kui töötad ühe jaamaga, paneb **Ctrl + klõps** teisel kutsungil selle ootele, reale vaba teksti kohal, sagedusala kaardi värvidega. RUN-is läheb pärast QSO logimist järgmine ise väljale; Enteriga (ESM) saadetakse F3 asemel üks teade: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klõps ootel kutsungil: kohe väljale; paremklõps: eemaldatakse. Juba tehtud jaamu ei lisata; tööliigi või üle 1 kHz sagedusmuutuse korral rida tühjeneb.
 
@@ -858,6 +866,13 @@ Võrgus olevate Icomi ja Kenwoodi jaoks kirjutage transiiveri IP-aadress, port (
 
 > ⚠ Tähtis: Kaugtransiiveri heli kuuleb ainult kõrvaklappidest või kõlaritest, mis on **arvutiga ühendatud**. Transiiver on kaugel: selle kõrvaklappide pesa ja kõlar on jaamas.
 
+**Kaugtransiiveri juhtimine.** Transiiveri riba all oleval paneelil on, kuni server on ühendatud:
+- **ATU**: transiiveri antennituuner, sisse lülitatud või möödaviigul (server 0.6.3 või uuem; tuhm, kui transiiver sellest ei teata);
+- **FIL**: filtri laius, mis transiiveril tegelikult on; muutmiseks klõpsake;
+- **Vabasta SWR-lukustus**: ilmub, kui server on saate kõrge SWR-i tõttu peatanud. Kontrollige antenni ja seejärel vabastage lukustus.
+
+Kui tuuner on saadaval, käivitab nupp **TUNE** kaugtransiiveri häälestamise. Serveriga **0.6.3** võib häälestamine saatmise mõneks minutiks blokeerida: uuendage server versioonile 0.6.4. Kaugjaama rotaatoreid kirjeldab jaotis «Rotaatorid» (server 0.6.5 või uuem).
+
 **Saate ajal QSY-d pole.** Saate ajal (programmi PTT või transiiver serveri järgi saates) ei saa sagedust, režiimi ega splitti muuta: programm ütleb seda hoiatusega. Ka server keeldub (IP-TRX-CTRL-i valik «saate ajal sagedust ei muudeta»).
 
 **Serveri ettevalmistamine (üks kord).**
@@ -1049,7 +1064,7 @@ Transiiveri akna jaotis **Amplificatore** (Võimendi):
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM S-seeria (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 või võrk |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 või võrk |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 või võrk |
 | FlexRadio PowerGenius XL | võrk |
@@ -1138,19 +1153,36 @@ Lühendid: **SP5** = lülita võimendi 5 minutiks välja ja proovi uuesti; **RPA
 
 ### Rotaatorid
 
+Üks kuni neli rotaatorit, menüüs **Seaded › Antennirotaatorid…**. Varasemates versioonides seadistatud rotaatorist saab ise rotaator 1. Ilma rotaatoriteta jääb põhiaken selliseks, nagu see oli.
+
 | Tüüp | Ühendus |
 |---|---|
-| hamlib | rotaatori Hamlibi mudel, port |
-| gs232, spid, easycomm, prosistel, dcu1 | jadaport |
-| ya-rot | YA-ROT samas arvutis: UDP-käsud pordile 12000 ja tagasi saadetud asend pordil 12001 (YA-ROT-is peab olema sisse lülitatud «PstRotator» kuulamine); YA-ROT-i taga võib olla ükskõik milline rootor |
-| pstrotator | UDP-käsud PstRotatorile (vaikimisi 127.0.0.1:12000) |
-| n1mm | N1MM-i UDP-vorming (port 12040) |
+| YA-ROT selles arvutis | UDP-käsud pordile 12000 ja tagasi saadetud asend pordil 12001 (YA-ROT-is peab olema sisse lülitatud «PstRotator» kuulamine) |
+| YA-ROT-i server võrgus | rotctld-protokoll: port 4533 esimesele rotaatorile, 4534 teisele… |
+| Kaugjaam (IP-TRX-CTRL) | serveri rotaator 1–4 või kõik koos, transiiveriga sama ühenduse kaudu (server 0.6.5 või uuem) |
+| Hamlib | rotaatori Hamlibi mudel ja port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | jadaport |
+| PstRotator | UDP-käsud (vaikimisi 127.0.0.1:12000) |
+| N1MM-i vorming | UDP, port 12040 |
 
-**Automaatne pööramine** (valikuline, kast Impostazioni › Radio (Seaded › Transiiver) vahekaardil Rotore (Rootor)): kui kutsunguväljal oleva jaama lokaator on teada (kirjutatud, call historyst või KST vestlusest), pöörab rootor pärast 1,2 sekundit ilma kirjutamiseta ise selle poole; alla 3° erinevuse korral see ei liigu.
+**Iga rotaatori kohta**: nimi, värv (osuti ja kiirgusleht kaardil), **teenindatavad sagedusalad** (ühtegi märget pole = kõik), kiirguslehe laius, kahesuunaline antenn, näidu parandus, **nihe** koos pööramise jaoks (180 = tagurpidi paigaldatud antenn).
 
-**Alt+L** pöörab rotaatori kutsungi väljal oleva jaama suunas (riigi asimuudi või lokaatori järgi); **Alt+Shift+L** pikka teed pidi. Asimuut kuvatakse transiiveri olekus ja lokaatorite kaardil.
+**Paneel.** Rida transiiveri riba all: vasakul juhitav rotaator (**Kõik** = kasutatava sagedusala rotaatorid), käsitsi sisestatavad kraadid, **→ DX**, **LP** (pikk tee) ja **STOP**; seejärel iga rotaatori kohta kast tuuleroosi, asendi ja sihtkohaga ning, kui neid on rohkem kui üks, oma **→ DX** ja **STOP**. Paneeli saab välja lülitada vahekaardil **Valikud**.
 
-**Ülekattega (overlap) rotaatorid.** Mõned rotaatorid pöörlevad üle täispöörde, kuni 450° (nt Yaesu G-450/G-800/G-1000 koos GS-232-ga, paljud SPID-id). **Impostazioni › Radio, linguetta Rotore** (Seaded › Transiiver, kaart Rotaator) all on **Corsa massima (gradi)** (Maksimaalne käik (kraadid)) vahemikus 360 (vaikimisi: ülekatteta) kuni 450. Üle 360 valib programm praegusest asendist **lühima tee**: kui antenn on 400° peal (st 40° ülekattes) ja küsid 30°, läheb rotaator 390°-le, selle asemel et pöörata 370° tagasi; 350°-st 10° suunas läheb see üle põhja ja peatub 370° juures. Sihtkoht, mis +360°-ga ületaks käigu, jääb tavaliseks. Kui rotaator oma asendit ei teata, kehtib viimati käsutatud asend. Kehtib gs232, spid, easycomm ja hamlib puhul (Hamlibi puhul kontrolli, et mudel aktsepteeriks üle 359°); PstRotator ja YA-ROT käsitlevad ülekatet ise, prosistel ja dcu1 jäävad 0 ja 360° vahele.
+| Klahv | Mida teeb |
+|---|---|
+| Alt+L / Alt+Shift+L | pöörab sagedusala rotaatorid kutsunguväljal oleva jaama poole / pikk tee |
+| Ctrl+Shift+B | **peatab kõik rotaatorid** |
+
+**Keelatud sektorid.** Need kirjutatakse kraadides, päripäeva ja eraldajaga «;»: `300-20; 90-110`. Rotaator ei lähe sinna ja valib otse juhituna tee, mis neid ei läbi; kui sellist pole, siis see ei liigu ja programm teatab sellest. YA-ROT-i, PstRotatori, N1MM-i vormingu ja kaugserveri puhul kontrollitakse ainult sihtkohta, sest tee valivad nemad.
+
+**Ohutus.** Kui rotaator on saanud käsu, kuid asend 10 sekundi jooksul ei muutu, või kui see pöörleb üle 120 sekundi, peatab programm selle ja hoiatab (**Rotaator kinni jäänud** ja **Pikim pööre**, 0 = kontroll väljas). Selleks peab rotaator oma asendit teatama.
+
+> ⚠ Tähtis: STOP ja programmi kontrollid ei asenda rotaatori lõpplüliteid.
+
+**Automaatne pööramine** (valikuline, vahekaart **Valikud**): kui kutsunguväljal oleva jaama lokaator on teada (kirjutatud, call historyst või KST vestlusest), pöörab rotaator pärast 1,2 sekundit ilma kirjutamiseta ise selle poole; alla 3° erinevuse korral see ei liigu.
+
+**Pöördeulatus ja ülekate.** Pöördeulatuse algus ja lõpp on vaikimisi 0 ja 360°. Mõned rotaatorid pöörlevad üle täispöörde, kuni 450° (nt Yaesu G-450/G-800/G-1000 koos GS-232-ga, paljud SPID-id): kui **Pöördeulatuse lõpp** on üle 360, valib programm praegusest asendist **lühima tee**. Kui antenn on 400° peal (st 40° ülekattes) ja küsite 30°, läheb rotaator 390°-le, selle asemel et pöörata 370° tagasi; 350°-st 10° suunas läheb see üle põhja ja peatub 370° juures. Kehtib GS-232, SPID-i, EasyCommi ja Hamlibi puhul (kontrollige, et mudel aktsepteeriks üle 359°). **Lõppasend lõunas** on rotaatoritele, mis läbivad põhja. YA-ROT, PstRotator ja kaugserver haldavad pöördeulatust ise.
 
 ### SO2R: OTRSP-seade
 
@@ -1476,7 +1508,7 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 
 **SO2R (dispositivo OTRSP)** (SO2R (OTRSP-seade)): Dispositivo (Seade; vaikimisi puudub), Porta COM del dispositivo (Seadme COM-port), Velocità (Kiirus; 9600), Cuffie (Kõrvaklapid; vaikimisi ainult fookusega transiiver), Banda al dispositivo (Sagedusala seadmele; väljas) ja nupp **Prova manuale…** (Käsitsi proov…). Üksikasjad peatükis 10, «SO2R: OTRSP-seade».
 
-**Rotore** (Rotaator): Tipo (Tüüp), Modello Hamlib rotore (Hamlibi rotaatori mudel), Porta rotore (Rotaatori port), Indirizzo UDP (UDP-aadress; vaikimisi 127.0.0.1:12000), Corsa massima (Maksimaalne käik; kraadid, 360–450, vaikimisi 360: üle 360 ülekate, peatükk 10).
+**Antennirotaatorid**: eraldi aken (**Seaded › Antennirotaatorid…**) vahekaardiga Valikud ja nelja vahekaardiga Rotaator (10. peatükk).
 
 ### Rete (Võrk)
 
@@ -1527,7 +1559,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Alt+E | väljub programmist |
 | Ctrl+A | näitab või peidab bandmapi / klastri |
 | Ctrl+O | tegevustunnid ja pausid (peatükk 5) |
-| Ctrl+B / Ctrl+Shift+B | pöörab rotaatori jaama suunas / peatab rotaatori |
+| Ctrl+B / Ctrl+Shift+B | pöörab sagedusala rotaatorid jaama poole / peatab kõik rotaatorid |
 | Ctrl+Shift+F | transiiveri filter kitsas / lai CW-s, RTTY-s ja SSB-s (10. peatükk) |
 | Ctrl+Shift+N | SSB mürasummutus (RNNoise) sisse / välja; kuulda ainult arvutiga ühendatud kõrvaklappidest (9. peatükk) |
 | Alt+F3 | spot klastrisse väljal oleva kutsungi kohta (või viimase QSO kohta) |
@@ -1581,6 +1613,9 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | klõps | kutsung Check partial paneelil | kutsungi väljale |
 | klõps | spot | QSY, kutsung, S&P |
 | klõps / Shift+klõps / paremklõps | Testo ricevuto (Vastuvõetud tekst) | kutsung / kontrollnumber / tähed ↔ numbrid |
+| paremklõps | vastuvõetud tekst CW-s või sõnadest eemal RTTY-s | menüü «Kustuta tekst» |
+| paremklõps | bandmap | eemaldab hiire all oleva spoti, sagedusala spotid või kõik |
+| klõps − ja + peal, hiireratas | CW kiirus TUNE'i kõrval | ±1 WPM |
 | klõps, ratas | koskvaated | peatükid 7 ja 8 |
 
 ## 17. Juhendid: igakuine kontroll ja kaasatud võistlused
@@ -1648,6 +1683,7 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 | Kaugjaam IP-TRX-CTRL | protokoll, krüpteerimine, sidumine, koodek ja Icomi skoop võetud IC8TEM-i IP-TRX-CTRL-ist (AGPL-3.0, autor kasutas uuesti YA-CONTEST-is GPL-3.0 all) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org-i ja teiste libopus'i põhjal |
 | Italab | IC8TEM-i PC Controller 1K-st |
+| Tänu | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Heli | miniaudio |
 | SSB mürasummutus | RNNoise 0.1.1, autorid Jean-Marc Valin, Xiph.Org ja Mozilla (BSD-3-Clause, fail `RNNOISE-BSD.txt`) |
 | Riigid | AD1C cty.dat (country-files.com) |

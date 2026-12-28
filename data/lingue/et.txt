@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Kaugjaam: lairiba 
 {0}: in attesa delle righe…	{0}: ridade ootel…
 Icom in rete: in attesa dello scopio…	Icom võrgus: skoobi ootel…
 Nessuna radio con lo spettro	Spektriga transiiverit pole
+Rotore {0}: {1}	Rotaator {0}: {1}
+Rotore: {0}	Rotaator: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Kaugjaama rotaator: vaja on ühendust «IP-TRX-CTRL (kaugserver)» jaotises Seaded › Transiiver
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotaator {0}: peatatud, asend pole {1} sekundit muutunud. Kontrollige mootorit, pidurit ja antenni
+Rotore {0}: fermato, gira da più di {1} secondi	Rotaator {0}: peatatud, pöörles üle {1} sekundi
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotaator {0}: {1}° on keelatud sektoris või läheb tee sinna läbi selle
+Rotore {0}: {1}° è fuori dalla corsa	Rotaator {0}: {1}° on väljaspool pöördeulatust
+Nessun rotore configurato	Rotaator pole seadistatud
+Rotore → {0}°	Rotaator → {0}°
+Rotore → {0}° (automatico)	Rotaator → {0}° (automaatne)
+Direzione sconosciuta (serve il locatore)	Suund teadmata (vaja on lokaatorit)
+Rotore fermo	Rotaator seisab
+Rotori fermi	Rotaatorid seisavad
+In trasmissione: l'accordatore non si tocca	Saate ajal tuunerit ei puudutata
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-i server 0.6.3: häälestamine võib saatmise mõneks minutiks blokeerida (eelis on transiiveri juures olijal); uuendage server versioonile 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK-s ei tööta (liin või port pole saadaval): kontrollige Seaded › Transiiver või valige AFSK
+Libreria RTTY (yartty) non trovata	RTTY teeki (yartty) ei leitud
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: VHF mooduli panadapteri kasutuses (SDR-ist CW vastuvõtuks sulgege see seal)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity töötab helikaardi heliga, mitte võrgutransiiveriga
 diversity con la radio	diversity transiiveriga
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom võrgus: puudub transiiveri IP-aadress (Seaded › Transiiver)
 Radio non collegata: {0} (ritento)	Transiiver pole ühendatud: {0} (proovin uuesti)
 WinKeyer pronto	WinKeyer valmis
+lettera per lettera	täht-tähelt
 Keyer CW: {0}	CW-manipulaator: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT-pordi on avanud Hamlib: DTR/RTS-i kasutamiseks samal pordil lülitage sisse sisemine sild.
-Rotore: {0}	Rotaator: {0}
-Rotore → {0}° (automatico)	Rotaator → {0}° (automaatne)
-Nessun rotore configurato	Rotaator pole seadistatud
-Direzione sconosciuta (serve il locatore)	Suund teadmata (vaja on lokaatorit)
-Rotore → {0}°	Rotaator → {0}°
 Nessuna radio (Impostazioni › Radio)	Transiiverit pole (Seaded › Transiiver)
 {0} · collegamento…	{0} · ühendamine…
 {0} · errore: {1}	{0} · viga: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Signaal on juba keskel
 Segnale centrato: era a {0} Hz dai toni	Signaal tsentreeritud: see oli toonidest {0} Hz eemal
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-manipulaator seadistamata (Seaded › Transiiver): {0}
 In fonia i tasti F suonano i messaggi registrati	Kõnerežiimis mängivad F-klahvid salvestatud sõnumeid
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK-s ei tööta (liin või port pole saadaval): kontrollige Seaded › Transiiver või valige AFSK
-Libreria RTTY (yartty) non trovata	RTTY teeki (yartty) ei leitud
+TUNE: la radio remota ora non può trasmettere	TUNE: kaugtransiiver ei saa praegu saata
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: vaja on CW-manipulaatorit (DTR/RTS, WinKeyer, heli) või CAT-iga ühendatud transiiverit
 F{0} in coda ({1})	F{0} järjekorras ({1})
 Messaggio vocale: {0}	Häälsõnum: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY pole saadaval: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X pole ühendatud: UDP-porti {0} kasutab juba ainuõigusega teine programm (JTAlert, GridTracker, mõni teine logiprogramm või veel avatud YA-CONTEST). Sulgege see või kasutage nii WSJT-X-is kui ka siin (Seaded › Võrk) multicast-aadressi 224.0.0.1, siis võtavad kõik vastu.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: puudub e-post, parool, kutsung või API-võti (Seaded › Võrk)
 Registrato da {0}: {1}	Logis töökohalt {0}: {1}
-Rotore fermo	Rotaator seisab
 Cluster non collegato	Klaster pole ühendatud
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot saadetud: {0} — kontrollige, kas juhend seda lubab
 Al cluster: {0}	Klastrisse: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Sisestage kutsung, millega võistle
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	Sellel võistlusel saadetakse 6-märgine lokaator: sisestage see täielikult, nt JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	Sellel võistlusel on vaja lokaatorit: sisestage see, nt JN70.
 solo 5NN	ainult 5NN
+automatico (secondo la radio)	automaatne (transiiveri järgi)
+a parole intere	tervete sõnadena
 ESM (come N1MM)	ESM (nagu N1MM)
 Stile CT/QARTest	CT/QARTesti stiil
-Gira da solo verso la stazione quando il suo locatore è noto	Pöörab ise jaama poole, kui selle lokaator on teada
 TCI (SunSDR e compatibili)	TCI (SunSDR ja ühilduvad)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winradi/HDSDR-i DLL, ainult Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Transiiveri spekter (Icomi, Kenwoodi, Yaesu skoop, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT-port (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tühi = CW port, kui CW on DTR/RTS-il (nt liides COM2-l: DTR = CW, RTS = PTT), muidu CAT-i port.
 Manipolazione CW	CW manipuleerimine
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-toon transiiverisse (USB/AM/FM-is); cat = CW saadab transiiver CAT-i kaudu, kui see on toetatud.
+Tastiera CW via CAT	CW-klaviatuur CAT-i kaudu
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Kehtib, kui CW = cat. Yaesu transiiverid saadavad ainult terveid sõnu: iga sõna läheb välja tühiku juures või pärast lühikest pausi. Icom, Kenwood ja Elecraft võtavad vastu ka ühe tähe korraga.
+Registro dettagliato	Üksikasjalik logifail
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Kirjuta üles, mis läheb CW-s CAT-i kaudu välja, koos aegade ja vigadega
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Fail dettaglio.log diagnostikakaustas: aitab transiiveri probleemi põhjust leida. Tavaliselt väljas.
 Porta CW / Winkeyer	CW / Winkeyeri port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tühi = PTT-port, kui PTT on teise pordi DTR/RTS-il (nt liides COM5-l: DTR = CW, RTS = PTT), muidu CAT-i port.
 Velocità CW (WPM)	CW kiirus (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Taasta OPER lubatud sagedusalale naastes (ainult siis, kui STBY pani programm ja häireid pole)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Hoiata, kui sagedusala ei kuulu avatud võistlusse (ainult hoiatus)
 Rotore	Rotaator
-Tipo	Tüüp
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT samas arvutis (UDP 127.0.0.1:12000, koos asendi tagastamisega); pstrotator = PstRotator; n1mm = N1MM-i vorming (12040). Alt+L pöörab jaama poole, Alt+Shift+L pikka teed.
-Modello Hamlib rotore	Rotaatori Hamlibi mudel
-Porta rotore	Rotaatori port
-Indirizzo UDP	UDP-aadress
-Corsa massima (gradi)	Suurim pöördeulatus (kraadid)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = ülekatteta rotaator. Kuni 450 ülekattega rotaatorite puhul (nt Yaesu G-450/G-1000 koos GS-232-ga, SPID): programm valib lühima tee, ka üle 360°. Kehtib GS-232, SPID-i, EasyCommi ja Hamlibi kohta (kontrollige, kas Hamlibi mudel lubab üle 359°); PstRotator ja YA-ROT haldavad ülekatet ise.
-Rotazione automatica	Automaatne pööramine
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valikuline: pärast lühikest pausi sisestamisel pöördub rotaator kutsungi lokaatori poole (väli, call history, KST vestlus). Alt+L teeb seda käsitsi.
+Rotori d'antenna…	Antennirotaatorid…
+Rotori	Rotaatorid
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Üks kuni neli rotaatorit koos sagedusalade, keelatud sektorite, ülekatte ja paneeliga põhiaknas. Ka menüüst Seaded › Antennirotaatorid.
 nessuna radio	transiiverit pole
 porta COM / USB (Hamlib)	COM / USB-port (Hamlib)
 Icom in rete LAN	Icom LAN-võrgus
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Automaatne reavahetus
 A capo prima e dopo ogni macro RTTY (consigliato)	Reavahetus enne ja pärast iga RTTY-makrot (soovitatav)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Nagu MMTTY ja võistlusprogrammid: iga saade algab vastuvõtja juures uuelt realt. {CR} tekstis = reavahetus selles kohas.
+Riquadro del testo libero	Vaba teksti kast
+Trasmetti mentre scrivo	Saada kirjutamise ajal
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT sulgub esimese märgi juures ja tähed lähevad kohe välja; Enter sulgeb pärast viimast, Esc peatab. Väljas: tekst kirjutatakse valmis ja saadetakse siis Enteriga.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Kõne (SSB) nagu WavPTT-s: iga klahvi kohta üks WAV-fail; saate ajal vajutatuna läheb järjekorda (50 ms, PTT suletud); Esc katkestab
 Volume	Helitugevus
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmiline: 0 = vaikus, 1 ≈ fail muutmata kujul, 50 ≈ ×32, 100 = ×1000; maksimumi ületavad tipud piiratakse.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makrod (CW, RTTY) või häälsõnumid (
 ferma la trasmissione (anche TUNE e CQ automatico)	peatab saate (ka TUNE'i ja automaatse CQ)
 tune (solo CW)	tune (ainult CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW kiirus +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW kiirus +2 / −2 WPM (hiirega: − ja + TUNE'i kõrval või hiireratas)
 velocità CW −2 / +2 WPM	CW kiirus −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K või Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW-s CW-klaviatuur (Enter sulgeb, Esc peatab); RTTY-s vaba teksti kast
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB mürasummutus (RNNoise): sisse / välja — kuuleb ainult arvutiga ühendatud kõrvaklappidest
 gira il rotore verso la stazione	pöörab rotaatori jaama poole
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	peatab rotaatori
+ferma tutti i rotori	peatab kõik rotaatorid
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotaator jaama poole / pikk tee
+rotori della banda verso la stazione / percorso lungo	sagedusala rotaatorid jaama poole / pikk tee
 CLUSTER E BAND MAP	KLASTER JA BANDMAP
 band map: appare / scompare	bandmap: ilmub / kaob
 Ctrl+Su / Ctrl+Giù	Ctrl+↑ / Ctrl+↓
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Kohandatud (muidu auto
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Kohandatud: iga paneel valitud tsoonis; mitu paneeli samas tsoonis muutuvad kaartideks. Tsoonide vahelisi eraldajaid saab hiirega lohistada ja mõõdud jäävad alles.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW tekst ilmub ainult digirežiimides ja CW-s koos dekoodriga; QTC ainult võistlustel, kus need on ette nähtud.
 Ripristina le zone di serie	Taasta vaikimisi tsoonid
-Scrivi: i caratteri partono subito	Kirjutage: märgid lähevad kohe eetrisse
+Scrivi: il testo parte subito	Kirjutage: tekst läheb kohe välja
 Tastiera CW	CW-klaviatuur
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT suletud · Enter või Ctrl+K: sulge pärast viimast märki · Esc: peata kohe
 Macro {0} {1}	{0}-makro {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Hiireratas numbri kohal = häälestab transiiverit selle koha võrra
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klõps: võistluse järgmine režiim, HF-is ka RTTY · paremklõps: kõik režiimid (CW, SSB, RTTY, PSK, FT8, FT4, FM) · või kirjutage kutsungiväljale RTTY, CW, SSB… ja vajutage Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Kandevlaine häälestamiseks (sekundid jaotises Seaded › Transiiver). Peatamiseks vajutage uuesti või ESC.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW kiirus: − ja + muudavad 1 WPM võrra, hiireratas samuti; PgUp / PgDn 2 võrra
 Nuovo contest…	Uus võistlus…
 Apri log…	Ava logi…
 Log di stazione	Jaama logi
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Näita kõike (eemalda filtrid)
 Filtri ({0})	Filtrid ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Filtrid sees: {0} spotti peidetud (CQ vabad kohad arvestavad neid siiski)
 Filtri della band map e del panadapter	Bandmap'i ja panadapteri filtrid
+Togli {0}	Eemalda {0}
+Togli tutti gli spot dei {0}	Eemalda kõik {0} spotid
+Togli tutti gli spot	Eemalda kõik spotid
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Näidatavaid spotte pole: filtrid peidavad {0}.
 Nessuno spot su questa banda.	Sellel sagedusalal pole ühtegi spotti.
 Cluster non collegato (in collegamento…).	Klaster pole ühendatud (ühendamine…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Vastuvõetud tekstis näidatav dekooder: C (DeepRTTY), A või B
 Decoder	Dekooder
 Aiuti	Abivahendid
+Cancella il testo	Kustuta tekst
 Serie, es. 12/7	Seeria, nt 12/7
 Prepara dal log	Valmista logist ette
 Manda tutto	Saada kõik
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Kumulatiivselt: {0} QSO-d · {1} punkti{2}
  · punteggio {0}	 · tulemus {0}
 ora non ancora arrivata	tund pole veel käes
 Log precedente alla stessa ora: {0} QSO · {1} punti	Varasem logi samal tunnil: {0} QSO-d · {1} punkti
+YA-ROT su questo PC (UDP)	YA-ROT selles arvutis (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT-i server võrgus (rotctld)
+Stazione remota (IP-TRX-CTRL)	Kaugjaam (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM-i vorming (UDP)
+di serie	vaikimisi
+verde	roheline
+viola	lilla
+Rotori d'antenna	Antennirotaatorid
+Opzioni	Valikud
+Pannello	Paneel
+Mostra il pannello dei rotori	Näita rotaatorite paneeli
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Rida transiiveri riba all, ainult kui on vähemalt üks rotaator: asend, sihtkoht, → DX, pikk tee, STOP ja kraadide käsitsi sisestamine. Ilma paneelita jäävad alles Alt+L, Alt+Shift+L ja Ctrl+Shift+B (kõigi STOP).
+Rotazione automatica	Automaatne pööramine
+Gira da solo verso la stazione quando il suo locatore è noto	Pöörab ise jaama poole, kui selle lokaator on teada
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valikuline: pärast lühikest pausi sisestamisel pöördub rotaator kutsungi lokaatori poole (väli, call history, KST vestlus). Alt+L teeb seda käsitsi.
+Rotore bloccato (secondi)	Rotaator kinni jäänud (sekundid)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Kui rotaator on saanud käsu ja asend selle aja jooksul ei muutu, peatab programm selle ja hoiatab. 0 = kontroll väljas.
+Giro più lungo (secondi)	Pikim pööre (sekundid)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pärast seda aega peatub rotaator igal juhul. Aeglased rotaatorid teevad täispöörde 60–100 sekundiga. 0 = kontroll väljas.
+Rotore {0}	Rotaator {0}
+Acceso	Sees
+Tipo	Tüüp
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT selles arvutis: YA-ROT-is peab olema sisse lülitatud «PstRotator» kuulamine. YA-ROT-i server: port 4533 esimesele rotaatorile, 4534 teisele… Kaugjaam: kasutab transiiveriga sama ühendust (server 0.6.5 või uuem).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Lühike, nt «HF» või «144». Tühi = tüübi nimi; kaugjaama puhul serveris määratud nimi.
+Colore	Värv
+Lancetta e lobo sulla mappa.	Osuti ja kiirgusleht kaardil.
+Porta COM	COM-port
+Modello Hamlib	Hamlibi mudel
+Indirizzo (host:porta)	Aadress (host:port)
+Vuoto = indirizzo di serie del tipo.	Tühi = tüübi vaikeaadress.
+Rotore del server	Serveri rotaator
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Kõik» pöörab kaugjaama rotaatoreid koos, serveris määratud nihetega.
+Scostamento con «Tutti» (gradi)	Nihe valikuga «Kõik» (kraadid)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Kraadid, mis liidetakse, kui pööratakse mitut rotaatorit koos: 180 tagurpidi paigaldatud antenni puhul. Üksi juhituna läheb rotaator sinna, kuhu määrate.
+Correzione della lettura (gradi)	Näidu parandus (kraadid)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Tegelik asimuut = näit + parandus, viltu paigaldatud või halvasti kalibreeritud rotaatori jaoks.
+Inizio della corsa (gradi)	Pöördeulatuse algus (kraadid)
+Fine della corsa (gradi)	Pöördeulatuse lõpp (kraadid)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = ülekatteta rotaator. Ülekattega rotaatoritel (GS-232, SPID, EasyComm, Hamlib) kuni 450: programm valib lühima tee. Pöördeulatus ja lõppasend kehtivad otse juhitavate rotaatorite kohta; YA-ROT, PstRotator ja kaugserver haldavad pöördeulatust ise.
+Fine corsa	Lõppasend
+a Sud (il rotore attraversa il nord)	lõunas (rotaator läbib põhja)
+Settori vietati	Keelatud sektorid
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Algus-lõpp päripäeva, eraldajaks «;»: rotaator ei lähe sinna ega läbi neid, kui seda juhitakse otse (mastid, puud, kaablid). YA-ROT-i, PstRotatori, N1MM-i ja kaugserveri puhul kontrollitakse ainult sihtkohta.
+Larghezza del lobo (gradi)	Kiirguslehe laius (kraadid)
+Solo per il disegno sulla mappa.	Ainult kaardil kujutamiseks.
+bidirezionale (dipolo rotativo): basta mezzo giro	kahesuunaline (pööratav dipool): piisab poolest pöördest
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L pöörab ainult kasutatava sagedusala rotaatoreid. Ühtegi märget pole = kõik sagedusalad.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotaator {0}: keelatud sektorid kirjutatakse nii: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotaator {0}: valige COM-port
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotaator {0}: pöördeulatuse lõpp peab olema pärast algust
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Häälestusrist: mark horisontaalne, space vertikaalne. Kaks sirget ristuvat ellipsit = õige häälestus; kaldus = nihutage transiiverit (või klõpsake koskvaatel kahe joone vahel keskel)
 Invia di nuovo anche i QSO già inviati	Saada uuesti ka juba saadetud QSO-d
 Invia	Saada
@@ -1744,6 +1814,29 @@ blu notte	öösinine
 Scambio	Kontrollnr
 Mio call	Minu kutsung
 Suo call	Tema kutsung
+Sblocca ROS	Vabasta SWR-lukustus
+gradi	kraadi
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Kaugtransiiveri filtri laius: näidatakse seda, mis transiiveril tegelikult on; muutmiseks klõpsake
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Server peatas saate kõrge SWR-i tõttu. Kontrollige antenni ja seejärel vabastage lukustus
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Juhitav rotaator. «Kõik» = kasutatava sagedusala rotaatorid, igaüks oma nihkega
+Gira verso la stazione nel campo nominativo (Alt+L)	Pööra kutsunguväljal oleva jaama poole (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Pikk tee (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Peata kõik rotaatorid (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Sisestage kraadid ja vajutage Enter
+Rotore: scrivi un numero da 0 a 360	Rotaator: sisestage arv 0 kuni 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Pööra ainult seda rotaatorit kutsunguväljal oleva jaama poole
+Ferma solo questo rotore	Peata ainult see rotaator
+BLOCCATO	KINNI JÄÄNUD
+OVERLAP	ÜLEKATE
+Fermato: la posizione non cambiava	Peatatud: asend ei muutunud
+Fermato: girava da troppo tempo	Peatatud: pöörles liiga kaua
+Alt+L muove questo rotore	Alt+L pöörab seda rotaatorit
+Non serve la banda in uso: Alt+L non lo muove	Ei teeninda kasutatavat sagedusala: Alt+L seda ei pööra
+Radio remota	Kaugtransiiver
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuuner: transiiver ei teata sellest või on server vanem kui 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antennituuner sisse lülitatud: möödaviiguks klõpsake
+Accordatore d'antenna escluso: clic per inserirlo	Antennituuner möödaviigul: sisselülitamiseks klõpsake
 Il contest è iniziato	Võistlus on alanud
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Logis {0} enne algust ({1} UTC).\n\nArhiveerimisel lähevad need logist välja ja järjekorranumber algab uuesti 001-st. Logi täielik koopia jääb kettale originaali kõrvale. Pärast algust peetud QSO-d jäävad logisse juba saadetud numbriga.
 c'è 1 QSO fatto	on 1 QSO
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL server pole ühendatud
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: ainult kuulamine (saadab {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: saatmine pole lubatud{0}
 CW attraverso IP-TRX-CTRL{0}	CW IP-TRX-CTRL-i kaudu{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	serveris pole seda rotaatorit (vaja on IP-TRX-CTRL 0.6.5 või uuemat, kus rotaatorid on seadistatud)
+sei in solo ascolto: i rotori remoti si possono solo fermare	olete ainult kuulamisel: kaugjaama rotaatoreid saab ainult peatada
 Risposta di sessione non valida	Seansi vastus ei kehti
 Il server non conosce la chiave di abbinamento	Server ei tunne sidumisvõtit
 Risposta di abbinamento non valida	Sidumise vastus ei kehti

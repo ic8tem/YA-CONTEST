@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	La distanță: ban
 {0}: in attesa delle righe…	{0}: se așteaptă rândurile…
 Icom in rete: in attesa dello scopio…	Icom în rețea: se așteaptă spectrul…
 Nessuna radio con lo spettro	Nicio stație cu spectru
+Rotore {0}: {1}	Rotor {0}: {1}
+Rotore: {0}	Rotor: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotorul stației la distanță: e nevoie de conexiunea „IP-TRX-CTRL (server la distanță)” în Setări › Stație, keyer și audio
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: oprit, poziția nu se schimbă de {1} secunde. Verifică motorul, frâna și antena
+Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: oprit, se rotește de peste {1} secunde
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° este într-un sector interzis sau drumul îl traversează
+Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° este în afara cursei
+Nessun rotore configurato	Niciun rotor configurat
+Rotore → {0}°	Rotor → {0}°
+Rotore → {0}° (automatico)	Rotor → {0}° (automat)
+Direzione sconosciuta (serve il locatore)	Direcție necunoscută (e nevoie de locator)
+Rotore fermo	Rotor oprit
+Rotori fermi	Rotoare oprite
+In trasmissione: l'accordatore non si tocca	În emisie: acordorul de antenă nu se comută
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Server IP-TRX-CTRL 0.6.3: acordul poate bloca emisia câteva minute (prioritate are cine este la stație); actualizează serverul la 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY în FSK inactiv (linie sau port indisponibil): verifică Setări › Stație, keyer și audio sau alege AFSK
+Libreria RTTY (yartty) non trovata	Biblioteca RTTY (yartty) negăsită
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: folosit de panadapterul modulului VHF (închide-l acolo pentru recepția CW din SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity lucrează cu sunetul plăcii audio, nu cu stația în rețea
 diversity con la radio	diversity cu stația
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom în rețea: lipsește adresa IP a stației (Setări › Stație, keyer și audio)
 Radio non collegata: {0} (ritento)	Stație neconectată: {0} (reîncerc)
 WinKeyer pronto	WinKeyer gata
+lettera per lettera	literă cu literă
 Keyer CW: {0}	Keyer CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Portul CAT este deschis de Hamlib: pentru a folosi DTR/RTS pe același port activează puntea internă.
-Rotore: {0}	Rotor: {0}
-Rotore → {0}° (automatico)	Rotor → {0}° (automat)
-Nessun rotore configurato	Niciun rotor configurat
-Direzione sconosciuta (serve il locatore)	Direcție necunoscută (e nevoie de locator)
-Rotore → {0}°	Rotor → {0}°
 Nessuna radio (Impostazioni › Radio)	Nicio stație radio (Setări › Stație, keyer și audio)
 {0} · collegamento…	{0} · conectare…
 {0} · errore: {1}	{0} · eroare: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Semnal deja centrat
 Segnale centrato: era a {0} Hz dai toni	Semnal centrat: era la {0} Hz de tonuri
 Keyer CW non configurato (Impostazioni › Radio): {0}	Keyer CW neconfigurat (Setări › Stație, keyer și audio): {0}
 In fonia i tasti F suonano i messaggi registrati	În fonie tastele F redau mesajele înregistrate
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY în FSK inactiv (linie sau port indisponibil): verifică Setări › Stație, keyer și audio sau alege AFSK
-Libreria RTTY (yartty) non trovata	Biblioteca RTTY (yartty) negăsită
+TUNE: la radio remota ora non può trasmettere	TUNE: stația la distanță nu poate emite acum
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: e nevoie de un keyer CW (DTR/RTS, WinKeyer, audio) sau de stația conectată prin CAT
 F{0} in coda ({1})	F{0} în coadă ({1})
 Messaggio vocale: {0}	Mesaj vocal: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY indisponibil: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X neconectat: portul UDP {0} este deja folosit exclusiv de alt program (JTAlert, GridTracker, alt logger sau o copie YA-CONTEST încă deschisă). Închide-l sau, în WSJT-X și aici (Setări › Rețea), folosește adresa multicast 224.0.0.1, astfel încât să recepționeze toate.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: lipsesc e-mailul, parola, indicativul sau cheia API (Setări › Rețea)
 Registrato da {0}: {1}	Înregistrat de {0}: {1}
-Rotore fermo	Rotor oprit
 Cluster non collegato	Cluster neconectat
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot trimis: {0} — verifică dacă regulamentul îl permite
 Al cluster: {0}	Către cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Scrie indicativul cu care participi
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	În acest concurs se trimite locatorul de 6 caractere: scrie-l complet, ex. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	În acest concurs e nevoie de locator: scrie-l, ex. JN70.
 solo 5NN	doar 5NN
+automatico (secondo la radio)	automat (după stație)
+a parole intere	pe cuvinte întregi
 ESM (come N1MM)	ESM (ca N1MM)
 Stile CT/QARTest	Stil CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Se rotește singur spre stație când locatorul ei este cunoscut
 TCI (SunSDR e compatibili)	TCI (SunSDR și compatibile)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL Winrad/HDSDR, doar Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spectrul stației (Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	Port PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Gol = portul CW dacă CW-ul este pe DTR/RTS (ex. interfață pe COM2: DTR = CW, RTS = PTT), altfel portul CAT.
 Manipolazione CW	Manipulare CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = ton CW către stație (în USB/AM/FM); cat = CW trimis de stație prin CAT, dacă este suportat.
+Tastiera CW via CAT	Tastatură CW prin CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Valabil cu CW = cat. Stațiile Yaesu transmit doar cuvinte întregi: fiecare cuvânt pleacă la spațiu sau după o scurtă pauză. Icom, Kenwood și Elecraft acceptă și câte o literă.
+Registro dettagliato	Jurnal detaliat
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Scrie ce pleacă în CW prin CAT, cu timpi și erori
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Fișierul dettaglio.log din dosarul de diagnostic: ajută la înțelegerea unei probleme a stației. De obicei oprit.
 Porta CW / Winkeyer	Port CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Gol = portul PTT dacă PTT-ul este pe DTR/RTS al altui port (ex. interfață pe COM5: DTR = CW, RTS = PTT), altfel portul CAT.
 Velocità CW (WPM)	Viteză CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Repune OPER la revenirea pe o bandă admisă (doar dacă programul l-a pus în STBY și fără alarme)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Avertizează când banda nu este a concursului deschis (doar avertisment)
 Rotore	Rotor
-Tipo	Tip
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT pe același PC (UDP 127.0.0.1:12000, cu poziția returnată); pstrotator = PstRotator; n1mm = format N1MM (12040). Alt+L rotește spre stație, Alt+Shift+L pe calea lungă.
-Modello Hamlib rotore	Model Hamlib rotor
-Porta rotore	Port rotor
-Indirizzo UDP	Adresă UDP
-Corsa massima (gradi)	Cursa maximă (grade)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotor fără overlap. Până la 450 pentru rotoarele cu overlap (ex. Yaesu G-450/G-1000 cu GS-232, SPID): programul alege drumul cel mai scurt, chiar și peste 360°. Valabil pentru GS-232, SPID, EasyComm și Hamlib (verifică dacă modelul Hamlib acceptă peste 359°); PstRotator și YA-ROT gestionează singure overlap-ul.
-Rotazione automatica	Rotire automată
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opțională: după o scurtă pauză în scriere rotorul merge spre locatorul indicativului (câmp, call history, chat KST). Alt+L o face manual.
+Rotori d'antenna…	Rotoare de antenă…
+Rotori	Rotoare
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	De la unu la patru rotoare, cu benzi, sectoare interzise, overlap și panou în fereastra principală. Și din meniul Setări › Rotoare de antenă.
 nessuna radio	nicio stație
 porta COM / USB (Hamlib)	port COM / USB (Hamlib)
 Icom in rete LAN	Icom în rețea LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Rând nou automat
 A capo prima e dopo ogni macro RTTY (consigliato)	Rând nou înainte și după fiecare macro RTTY (recomandat)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Ca MMTTY și programele de concurs: fiecare transmisie începe pe un rând nou la cel care recepționează. {CR} în text = rând nou în acel punct.
+Riquadro del testo libero	Panoul de text liber
+Trasmetti mentre scrivo	Transmite în timp ce scriu
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT-ul se închide la primul caracter și literele pleacă imediat; Enter încheie după ultima, Esc oprește. Oprit: scrii și apoi trimiți cu Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Fonie (SSB) ca în WavPTT: un fișier WAV pe tastă; apăsată în timpul emisiei intră în coadă (50 ms, PTT închis); Esc întrerupe
 Volume	Volum
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritmic: 0 = liniște, 1 ≈ fișierul așa cum este, 50 ≈ ×32, 100 = ×1000; vârfurile peste maxim sunt limitate.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	macro-uri (CW, RTTY) sau mesaje vocale 
 ferma la trasmissione (anche TUNE e CQ automatico)	oprește emisia (și TUNE și CQ automat)
 tune (solo CW)	tune (doar CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	viteza CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	viteza CW +2 / −2 WPM (cu mouse-ul: − și + lângă TUNE, sau rotița)
 velocità CW −2 / +2 WPM	viteza CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K sau Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	în CW tastatura CW (Enter închide, Esc oprește); în RTTY caseta textului liber
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	reducerea zgomotului în SSB (RNNoise): pornește / oprește — se aude doar în căștile conectate la PC
 gira il rotore verso la stazione	rotește rotorul spre stație
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	oprește rotorul
+ferma tutti i rotori	oprește toate rotoarele
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotor spre stație / cale lungă
+rotori della banda verso la stazione / percorso lungo	rotoarele benzii spre stație / cale lungă
 CLUSTER E BAND MAP	CLUSTER ȘI BAND MAP
 band map: appare / scompare	band map: apare / dispare
 Ctrl+Su / Ctrl+Giù	Ctrl+Sus / Ctrl+Jos
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Personalizată (altfel
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Personalizată: fiecare panou în zona aleasă; mai multe panouri în aceeași zonă devin file. Separatoarele dintre zone se trag cu mouse-ul, iar mărimile se păstrează.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Textul RTTY/CW apare doar în modurile digitale și în CW cu decodorul; QTC doar în concursurile care îl prevăd.
 Ripristina le zone di serie	Restabilește zonele implicite
-Scrivi: i caratteri partono subito	Scrie: caracterele pleacă imediat
+Scrivi: il testo parte subito	Scrie: textul pleacă imediat
 Tastiera CW	Tastatură CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT închis · Enter sau Ctrl+K: închide după ultimul caracter · Esc: oprește imediat
 Macro {0} {1}	Macro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Rotița deasupra unei cifre = acordează stația cu acea cifră
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Clic: modul următor al concursului, iar în HF și RTTY · clic dreapta: toate modurile (CW, SSB, RTTY, PSK, FT8, FT4, FM) · sau scrie RTTY, CW, SSB… în câmpul indicativului și Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Purtătoare pentru acord (secunde în Setări › Stație, keyer și audio). Apasă din nou sau ESC pentru oprire.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Viteza CW: − și + o schimbă cu 1 WPM, la fel și rotița; PgUp / PgDn cu 2
 Nuovo contest…	Concurs nou…
 Apri log…	Deschide log…
 Log di stazione	Logul stației
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Arată tot (elimină filtrele)
 Filtri ({0})	Filtre ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Filtre active: {0} spoturi ascunse (spațiile libere pentru CQ le iau totuși în calcul)
 Filtri della band map e del panadapter	Filtrele band map-ului și ale panadapterului
+Togli {0}	Elimină {0}
+Togli tutti gli spot dei {0}	Elimină toate spoturile din banda {0}
+Togli tutti gli spot	Elimină toate spoturile
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Niciun spot de arătat: {0} ascunse de filtre.
 Nessuno spot su questa banda.	Niciun spot pe această bandă.
 Cluster non collegato (in collegamento…).	Cluster neconectat (se conectează…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Decodorul arătat în textul recepționat: C (DeepRTTY), A sau B
 Decoder	Decodor
 Aiuti	Ajutoare
+Cancella il testo	Șterge textul
 Serie, es. 12/7	Serie, ex. 12/7
 Prepara dal log	Pregătește din log
 Manda tutto	Trimite tot
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Cumulate: {0} QSO · {1} puncte{2}
  · punteggio {0}	 · punctaj {0}
 ora non ancora arrivata	oră care nu a venit încă
 Log precedente alla stessa ora: {0} QSO · {1} punti	Logul anterior la aceeași oră: {0} QSO · {1} puncte
+YA-ROT su questo PC (UDP)	YA-ROT pe acest PC (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT server în rețea (rotctld)
+Stazione remota (IP-TRX-CTRL)	Stație la distanță (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	Format N1MM (UDP)
+di serie	implicită
+verde	verde
+viola	violet
+Rotori d'antenna	Rotoare de antenă
+Opzioni	Opțiuni
+Pannello	Panou
+Mostra il pannello dei rotori	Arată panoul rotoarelor
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Un rând sub banda stației, doar dacă există cel puțin un rotor: poziție, destinație, → DX, cale lungă, STOP și grade scrise manual. Fără panou rămân Alt+L, Alt+Shift+L și Ctrl+Shift+B (STOP pentru toate).
+Rotazione automatica	Rotire automată
+Gira da solo verso la stazione quando il suo locatore è noto	Se rotește singur spre stație când locatorul ei este cunoscut
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opțională: după o scurtă pauză în scriere rotorul merge spre locatorul indicativului (câmp, call history, chat KST). Alt+L o face manual.
+Rotore bloccato (secondi)	Rotor blocat (secunde)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Dacă rotorul este comandat și poziția nu se schimbă în acest timp, programul îl oprește și avertizează. 0 = control oprit.
+Giro più lungo (secondi)	Rotirea cea mai lungă (secunde)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	După acest timp rotorul se oprește oricum. Rotoarele lente fac o tură în 60–100 de secunde. 0 = control oprit.
+Rotore {0}	Rotor {0}
+Acceso	Pornit
+Tipo	Tip
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT pe acest PC: în YA-ROT trebuie pornită ascultarea „PstRotator”. YA-ROT server: portul 4533 pentru primul rotor, 4534 pentru al doilea… Stație la distanță: trece prin aceeași conexiune ca stația (server 0.6.5 sau mai nou).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Scurt, ex. „HF” sau „144”. Gol = numele tipului; pentru stația la distanță, numele scris pe server.
+Colore	Culoare
+Lancetta e lobo sulla mappa.	Acul și lobul pe hartă.
+Porta COM	Port COM
+Modello Hamlib	Model Hamlib
+Indirizzo (host:porta)	Adresă (host:port)
+Vuoto = indirizzo di serie del tipo.	Gol = adresa implicită a tipului.
+Rotore del server	Rotorul serverului
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	„Toate” mișcă împreună rotoarele stației la distanță, cu decalajele setate pe server.
+Scostamento con «Tutti» (gradi)	Decalaj cu „Toate” (grade)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Grade adăugate când se rotesc mai multe rotoare împreună: 180 pentru o antenă montată invers. Comandat singur, rotorul merge unde îi spui.
+Correzione della lettura (gradi)	Corecția citirii (grade)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Azimut real = citit + corecție, pentru un rotor montat strâmb sau calibrat greșit.
+Inizio della corsa (gradi)	Începutul cursei (grade)
+Fine della corsa (gradi)	Sfârșitul cursei (grade)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotor fără overlap. Până la 450 pentru rotoarele cu overlap (GS-232, SPID, EasyComm, Hamlib): programul ia drumul cel mai scurt. Cursa și limita cursei sunt valabile pentru rotoarele comandate direct; YA-ROT, PstRotator și serverul la distanță gestionează singure cursa.
+Fine corsa	Limita cursei
+a Sud (il rotore attraversa il nord)	la sud (rotorul traversează nordul)
+Settori vietati	Sectoare interzise
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	De la-până la, în sensul acelor de ceasornic, separate prin „;”: rotorul nu merge acolo și, dacă este comandat direct, nu le traversează (piloni, copaci, cabluri). Cu YA-ROT, PstRotator, N1MM și serverul la distanță se verifică doar destinația.
+Larghezza del lobo (gradi)	Lățimea lobului (grade)
+Solo per il disegno sulla mappa.	Doar pentru desenul de pe hartă.
+bidirezionale (dipolo rotativo): basta mezzo giro	bidirecțională (dipol rotativ): ajunge o jumătate de tură
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L mișcă doar rotoarele benzii folosite. Nimic bifat = toate benzile.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: sectoarele interzise se scriu așa: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotor {0}: alege portul COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotor {0}: sfârșitul cursei trebuie să fie după început
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Cruce de acord: mark pe orizontală, space pe verticală. Două elipse drepte, în cruce = acord corect; înclinate = mută stația (sau clic pe cascadă la mijloc între cele două urme)
 Invia di nuovo anche i QSO già inviati	Trimite din nou și QSO-urile deja trimise
 Invia	Trimite
@@ -1744,6 +1814,29 @@ blu notte	albastru de noapte
 Scambio	Schimb
 Mio call	Indicativul meu
 Suo call	Indicativul lui
+Sblocca ROS	Deblochează SWR
+gradi	grade
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lățimea filtrului stației la distanță: se arată cea pe care stația o are de fapt; clic pentru a o schimba
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serverul a oprit emisia din cauza SWR-ului mare. Verifică antena, apoi deblochează
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Rotorul comandat. „Toate” = cele ale benzii folosite, fiecare cu decalajul lui
+Gira verso la stazione nel campo nominativo (Alt+L)	Rotește spre stația din câmpul indicativului (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Cale lungă (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Oprește toate rotoarele (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Scrie gradele și apasă Enter
+Rotore: scrivi un numero da 0 a 360	Rotor: scrie un număr de la 0 la 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Rotește doar acest rotor spre stația din câmpul indicativului
+Ferma solo questo rotore	Oprește doar acest rotor
+BLOCCATO	BLOCAT
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	Oprit: poziția nu se schimba
+Fermato: girava da troppo tempo	Oprit: se rotea de prea mult timp
+Alt+L muove questo rotore	Alt+L mișcă acest rotor
+Non serve la banda in uso: Alt+L non lo muove	Nu servește banda folosită: Alt+L nu îl mișcă
+Radio remota	Stație la distanță
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Acordor de antenă: stația nu îl declară sau serverul este mai vechi de 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Acordor de antenă activat: clic pentru a-l dezactiva
+Accordatore d'antenna escluso: clic per inserirlo	Acordor de antenă dezactivat: clic pentru a-l activa
 Il contest è iniziato	Concursul a început
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	În log {0} înainte de început ({1} UTC).\n\nArhivându-le, ies din log și numărul de ordine o ia de la 001. O copie completă a logului rămâne pe disc, lângă original. QSO-urile făcute după început rămân în log cu numărul deja transmis.
 c'è 1 QSO fatto	există 1 QSO făcut
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	server IP-TRX-CTRL neconectat
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: doar ascultare (transmite {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: emisie nepermisă{0}
 CW attraverso IP-TRX-CTRL{0}	CW prin IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	serverul nu are acest rotor (e nevoie de IP-TRX-CTRL 0.6.5 sau mai nou, cu rotoarele setate)
+sei in solo ascolto: i rotori remoti si possono solo fermare	ești în doar ascultare: rotoarele la distanță pot fi doar oprite
 Risposta di sessione non valida	Răspuns de sesiune nevalid
 Il server non conosce la chiave di abbinamento	Serverul nu cunoaște cheia de asociere
 Risposta di abbinamento non valida	Răspuns de asociere nevalid

@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	מרוחק: פס �
 {0}: in attesa delle righe…	{0}: ממתין לשורות…
 Icom in rete: in attesa dello scopio…	Icom ברשת: ממתין לסקופ…
 Nessuna radio con lo spettro	אין מכשיר עם ספקטרום
+Rotore {0}: {1}	רוטור {0}: {1}
+Rotore: {0}	רוטור: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	רוטור של התחנה המרוחקת: דרוש החיבור «IP-TRX-CTRL (שרת מרוחק)» ב-הגדרות › מכשיר
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	רוטור {0}: נעצר, המיקום לא משתנה כבר {1} שניות. בדקו מנוע, בלם ואנטנה
+Rotore {0}: fermato, gira da più di {1} secondi	רוטור {0}: נעצר, מסתובב כבר יותר מ-{1} שניות
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	רוטור {0}: {1}° נמצא בגזרה אסורה, או שהדרך חוצה אותה
+Rotore {0}: {1}° è fuori dalla corsa	רוטור {0}: {1}° מחוץ לטווח הסיבוב
+Nessun rotore configurato	לא הוגדר רוטור
+Rotore → {0}°	רוטור → {0}°
+Rotore → {0}° (automatico)	רוטור → {0}° (אוטומטי)
+Direzione sconosciuta (serve il locatore)	כיוון לא ידוע (דרוש לוקייטור)
+Rotore fermo	הרוטור עצר
+Rotori fermi	הרוטורים עצרו
+In trasmissione: l'accordatore non si tocca	בזמן שידור: לא נוגעים במכוונן
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	שרת IP-TRX-CTRL 0.6.3: הכוונון עלול לחסום את השידור לכמה דקות (עדיפות למי שנמצא ליד המכשיר); עדכנו את השרת ל-0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY ב-FSK לא פעיל (הקו או היציאה לא זמינים): בדקו את הגדרות › מכשיר, או בחרו AFSK
+Libreria RTTY (yartty) non trovata	ספריית ה-RTTY (yartty) לא נמצאה
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: בשימוש ה-panadapter של מודול ה-VHF (סגרו אותו שם לקליטת CW מה-SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: ה-diversity עובדת עם השמע של כרטיס הקול, לא עם מכשיר ברשת
 diversity con la radio	diversity עם המכשיר
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom ברשת: חסרה כתובת ה-IP של המכשיר (הגדרות › מכשיר)
 Radio non collegata: {0} (ritento)	המכשיר לא מחובר: {0} (מנסה שוב)
 WinKeyer pronto	WinKeyer מוכן
+lettera per lettera	אות אחר אות
 Keyer CW: {0}	keyer CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	יציאת ה-CAT פתוחה על ידי Hamlib: כדי להשתמש ב-DTR/RTS באותה יציאה הפעילו את הגשר הפנימי.
-Rotore: {0}	רוטור: {0}
-Rotore → {0}° (automatico)	רוטור → {0}° (אוטומטי)
-Nessun rotore configurato	לא הוגדר רוטור
-Direzione sconosciuta (serve il locatore)	כיוון לא ידוע (דרוש לוקייטור)
-Rotore → {0}°	רוטור → {0}°
 Nessuna radio (Impostazioni › Radio)	אין מכשיר (הגדרות › מכשיר)
 {0} · collegamento…	{0} · מתחבר…
 {0} · errore: {1}	{0} · שגיאה: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	האות כבר ממורכז
 Segnale centrato: era a {0} Hz dai toni	האות מורכז: הוא היה במרחק {0} Hz מהצלילים
 Keyer CW non configurato (Impostazioni › Radio): {0}	keyer ה-CW לא הוגדר (הגדרות › מכשיר): {0}
 In fonia i tasti F suonano i messaggi registrati	בקול מקשי F משמיעים את ההודעות המוקלטות
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY ב-FSK לא פעיל (הקו או היציאה לא זמינים): בדקו את הגדרות › מכשיר, או בחרו AFSK
-Libreria RTTY (yartty) non trovata	ספריית ה-RTTY (yartty) לא נמצאה
+TUNE: la radio remota ora non può trasmettere	TUNE: המכשיר המרוחק לא יכול לשדר כעת
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: דרוש keyer CW (DTR/RTS, WinKeyer, שמע) או מכשיר מחובר דרך CAT
 F{0} in coda ({1})	F{0} בתור ({1})
 Messaggio vocale: {0}	הודעה קולית: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY לא זמין: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X לא מחובר: יציאת UDP {0} כבר בשימוש בלעדי של תוכנה אחרת (JTAlert, GridTracker, תוכנת יומן אחרת או עותק של YA-CONTEST שעדיין פתוח). סגרו אותה, או השתמשו ב-WSJT-X וגם כאן (הגדרות › רשת) בכתובת ה-multicast 224.0.0.1, וכך כולם יקלטו.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: חסרים דוא"ל, סיסמה, אות קריאה או מפתח API (הגדרות › רשת)
 Registrato da {0}: {1}	נרשם על ידי {0}: {1}
-Rotore fermo	הרוטור עצר
 Cluster non collegato	הקלאסטר לא מחובר
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	self-spot נשלח: {0} — בדקו שהתקנון מתיר זאת
 Al cluster: {0}	לקלאסטר: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	הקלידו את אות הקריא
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	בתחרות הזו נשלח לוקייטור של 6 תווים: הקלידו אותו במלואו, למשל JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	בתחרות הזו דרוש לוקייטור: הקלידו אותו, למשל JN70.
 solo 5NN	רק 5NN
+automatico (secondo la radio)	אוטומטי (לפי המכשיר)
+a parole intere	מילים שלמות
 ESM (come N1MM)	ESM (כמו N1MM)
 Stile CT/QARTest	סגנון CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	מסתובב לבד לעבר התחנה כשהלוקייטור שלה ידוע
 TCI (SunSDR e compatibili)	TCI (SunSDR ותואמים)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL של Winrad/HDSDR, רק ב-Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	הספקטרום של המכשיר (סקופ Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	יציאת PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	ריק = יציאת ה-CW אם ה-CW על DTR/RTS (למשל ממשק על COM2: DTR = CW, RTS = PTT), אחרת יציאת ה-CAT.
 Manipolazione CW	מפתוח CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = צליל CW אל המכשיר (ב-USB/AM/FM); cat = CW שהמכשיר משדר דרך CAT, אם נתמך.
+Tastiera CW via CAT	מקלדת CW דרך CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	תקף כאשר CW = cat. מכשירי Yaesu משדרים רק מילים שלמות: כל מילה יוצאת ברווח או אחרי הפסקה קצרה. מכשירי Icom, Kenwood ו-Elecraft מקבלים גם אות אחת בכל פעם.
+Registro dettagliato	רישום מפורט
+Scrivi cosa parte in CW via CAT, con tempi ed errori	כתיבת מה שיוצא ב-CW דרך CAT, עם זמנים ושגיאות
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	הקובץ dettaglio.log בתיקיית האבחון: עוזר להבין בעיה במכשיר. בדרך כלל כבוי.
 Porta CW / Winkeyer	יציאת CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	ריק = יציאת ה-PTT אם ה-PTT על DTR/RTS של יציאה אחרת (למשל ממשק על COM5: DTR = CW, RTS = PTT), אחרת יציאת ה-CAT.
 Velocità CW (WPM)	מהירות CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	החזרת OPER בחזרה לפס מותר (רק אם התוכנה היא שהעבירה ל-STBY וללא אזעקות)
 Avvisa quando la banda non è del contest aperto (solo avviso)	התראה כשהפס אינו של התחרות הפתוחה (אזהרה בלבד)
 Rotore	רוטור
-Tipo	סוג
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT באותו מחשב (UDP 127.0.0.1:12000, עם החזרת המיקום); pstrotator = PstRotator; n1mm = פורמט N1MM (12040). Alt+L מסובב לעבר התחנה, Alt+Shift+L נתיב ארוך.
-Modello Hamlib rotore	דגם הרוטור ב-Hamlib
-Porta rotore	יציאת הרוטור
-Indirizzo UDP	כתובת UDP
-Corsa massima (gradi)	טווח סיבוב מרבי (מעלות)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = רוטור ללא חפיפה (overlap). עד 450 לרוטורים עם חפיפה (למשל Yaesu G-450/G-1000 עם GS-232, SPID): התוכנה בוחרת בדרך הקצרה ביותר, גם מעבר ל-360°. תקף ל-GS-232, SPID, EasyComm ו-Hamlib (בדקו שדגם ה-Hamlib מקבל יותר מ-359°); PstRotator ו-YA-ROT מנהלים את החפיפה בעצמם.
-Rotazione automatica	סיבוב אוטומטי
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	רשות: אחרי הפסקה קצרה בהקלדה הרוטור פונה אל הלוקייטור של אות הקריאה (שדה, call history, צ'אט KST). Alt+L עושה זאת ידנית.
+Rotori d'antenna…	רוטורים לאנטנה…
+Rotori	רוטורים
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	מאחד עד ארבעה רוטורים, עם פסים, גזרות אסורות, חפיפה (overlap) ולוח בחלון הראשי. גם מהתפריט הגדרות › רוטורים לאנטנה.
 nessuna radio	ללא מכשיר
 porta COM / USB (Hamlib)	יציאת COM / USB (Hamlib)
 Icom in rete LAN	Icom ברשת LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	ירידת שורה אוטומטית
 A capo prima e dopo ogni macro RTTY (consigliato)	ירידת שורה לפני ואחרי כל מאקרו RTTY (מומלץ)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	כמו MMTTY ותוכנות התחרויות: כל שידור מתחיל בשורה חדשה אצל הקולט. {CR} בטקסט = ירידת שורה בנקודה הזו.
+Riquadro del testo libero	מסגרת הטקסט החופשי
+Trasmetti mentre scrivo	שידור תוך כדי הקלדה
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	ה-PTT נסגר בתו הראשון והאותיות יוצאות מיד; Enter מסיים אחרי האחרונה, Esc עוצר. כבוי: כותבים ואז שולחים עם Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	קול (SSB) כמו ב-WavPTT: קובץ WAV לכל מקש; לחיצה בזמן שידור מכניסה לתור (50 ms, PTT סגור); Esc עוצר
 Volume	עוצמה
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	לוגריתמי: 0 = שקט, 1 ≈ הקובץ כמות שהוא, 50 ≈ ×32, 100 = ×1000; שיאים מעל המקסימום מוגבלים.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	מאקרו (CW, RTTY) או הודעות
 ferma la trasmissione (anche TUNE e CQ automatico)	עצירת השידור (גם TUNE ו-CQ אוטומטי)
 tune (solo CW)	tune (רק CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	מהירות CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	מהירות CW +2 / −2 WPM (בעכבר: − ו-+ ליד TUNE, או הגלגלת)
 velocità CW −2 / +2 WPM	מהירות CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K או Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	ב-CW מקלדת CW (Enter סוגר, Esc עוצר); ב-RTTY מסגרת הטקסט החופשי
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	הפחתת רעש ב-SSB (RNNoise): הפעלה / כיבוי — נשמע רק באוזניות המחוברות למחשב
 gira il rotore verso la stazione	סיבוב הרוטור לעבר התחנה
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	עצירת הרוטור
+ferma tutti i rotori	עצירת כל הרוטורים
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	רוטור לעבר התחנה / נתיב ארוך
+rotori della banda verso la stazione / percorso lungo	רוטורי הפס לעבר התחנה / נתיב ארוך
 CLUSTER E BAND MAP	קלאסטר ו-band map
 band map: appare / scompare	band map: הצגה / הסתרה
 Ctrl+Su / Ctrl+Giù	Ctrl+חץ למעלה / Ctrl+חץ למטה
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	מותאמת אישי�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	מותאמת אישית: כל לוח באזור שנבחר; כמה לוחות באותו אזור הופכים ללשוניות. גוררים את המפרידים בין האזורים עם העכבר והמידות נשמרות.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	טקסט ה-RTTY/CW מופיע רק במצבים דיגיטליים וב-CW עם המפענח; ה-QTC רק בתחרויות שכוללות אותם.
 Ripristina le zone di serie	שחזור אזורי ברירת המחדל
-Scrivi: i caratteri partono subito	הקלידו: התווים יוצאים מיד
+Scrivi: il testo parte subito	הקלידו: הטקסט יוצא מיד
 Tastiera CW	מקלדת CW
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT סגור · Enter או Ctrl+K: סגירה אחרי התו האחרון · Esc: עצירה מיידית
 Macro {0} {1}	מאקרו {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	גלגלת מעל ספרה = כוונון המכשיר לפי הספרה הזו
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	לחיצה: המצב הבא של התחרות, וב-HF גם RTTY · לחיצה ימנית: כל המצבים (CW, SSB, RTTY, PSK, FT8, FT4, FM) · או הקלידו RTTY, CW, SSB… בשדה אות הקריאה ו-Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	גל נושא לכוונון (שניות ב-הגדרות › מכשיר). לחיצה נוספת או ESC לעצירה.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	מהירות CW: − ו-+ משנים ב-1 WPM, וגם הגלגלת; PgUp / PgDn ב-2
 Nuovo contest…	תחרות חדשה…
 Apri log…	פתיחת יומן…
 Log di stazione	יומן התחנה
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	הצג הכול (הסרת המסננים)
 Filtri ({0})	מסננים ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	מסננים פעילים: {0} spot מוסתרים (המרווחים הפנויים ל-CQ מתחשבים בהם בכל זאת)
 Filtri della band map e del panadapter	מסנני ה-band map וה-panadapter
+Togli {0}	הסרת {0}
+Togli tutti gli spot dei {0}	הסרת כל ה-spot של {0}
+Togli tutti gli spot	הסרת כל ה-spot
 Nessuno spot da mostrare: {0} nascosti dai filtri.	אין spot להצגה: {0} הוסתרו על ידי המסננים.
 Nessuno spot su questa banda.	אין spot בפס הזה.
 Cluster non collegato (in collegamento…).	הקלאסטר לא מחובר (מתחבר…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	המפענח המוצג בטקסט המתקבל: C (DeepRTTY), A או B
 Decoder	מפענח
 Aiuti	עזרים
+Cancella il testo	מחיקת הטקסט
 Serie, es. 12/7	סדרה, למשל 12/7
 Prepara dal log	הכנה מהיומן
 Manda tutto	שלח הכול
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	מצטבר: {0} QSO · {1} נקודות{2}
  · punteggio {0}	 · ניקוד {0}
 ora non ancora arrivata	השעה הזו עוד לא הגיעה
 Log precedente alla stessa ora: {0} QSO · {1} punti	היומן הקודם באותה שעה: {0} QSO · {1} נקודות
+YA-ROT su questo PC (UDP)	YA-ROT במחשב הזה (UDP)
+YA-ROT server in rete (rotctld)	שרת YA-ROT ברשת (rotctld)
+Stazione remota (IP-TRX-CTRL)	תחנה מרוחקת (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	פורמט N1MM (UDP)
+di serie	ברירת מחדל
+verde	ירוק
+viola	סגול
+Rotori d'antenna	רוטורים לאנטנה
+Opzioni	אפשרויות
+Pannello	לוח
+Mostra il pannello dei rotori	הצגת לוח הרוטורים
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	שורה מתחת לרצועת המכשיר, רק אם יש לפחות רוטור אחד: מיקום, יעד, → DX, נתיב ארוך, STOP ומעלות ידנית. בלי הלוח נשארים Alt+L, Alt+Shift+L ו-Ctrl+Shift+B (STOP לכולם).
+Rotazione automatica	סיבוב אוטומטי
+Gira da solo verso la stazione quando il suo locatore è noto	מסתובב לבד לעבר התחנה כשהלוקייטור שלה ידוע
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	רשות: אחרי הפסקה קצרה בהקלדה הרוטור פונה אל הלוקייטור של אות הקריאה (שדה, call history, צ'אט KST). Alt+L עושה זאת ידנית.
+Rotore bloccato (secondi)	רוטור תקוע (שניות)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	אם הרוטור קיבל פקודה והמיקום לא משתנה במשך הזמן הזה, התוכנה עוצרת אותו ומתריעה. 0 = הבדיקה כבויה.
+Giro più lungo (secondi)	הסיבוב הארוך ביותר (שניות)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	אחרי הזמן הזה הרוטור נעצר בכל מקרה. רוטורים איטיים משלימים סיבוב ב-60–100 שניות. 0 = הבדיקה כבויה.
+Rotore {0}	רוטור {0}
+Acceso	פעיל
+Tipo	סוג
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT במחשב הזה: ב-YA-ROT צריך להפעיל את ההאזנה «PstRotator». שרת YA-ROT: יציאה 4533 לרוטור הראשון, 4534 לשני… תחנה מרוחקת: עובר באותו חיבור של המכשיר (שרת 0.6.5 ומעלה).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	קצר, למשל «HF» או «144». ריק = שם הסוג; בתחנה המרוחקת השם שנכתב בשרת.
+Colore	צבע
+Lancetta e lobo sulla mappa.	מחוג ואונה על המפה.
+Porta COM	יציאת COM
+Modello Hamlib	דגם Hamlib
+Indirizzo (host:porta)	כתובת (host:port)
+Vuoto = indirizzo di serie del tipo.	ריק = כתובת ברירת המחדל של הסוג.
+Rotore del server	רוטור בשרת
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«הכול» מזיז יחד את הרוטורים של התחנה המרוחקת, עם ההיסטים שהוגדרו בשרת.
+Scostamento con «Tutti» (gradi)	היסט עם «הכול» (מעלות)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	מעלות שמתווספות כשמסובבים כמה רוטורים יחד: 180 לאנטנה שהורכבה הפוך. כשהוא מופעל לבדו, הרוטור הולך לאן שאמרתם.
+Correzione della lettura (gradi)	תיקון הקריאה (מעלות)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	אזימוט אמיתי = נקרא + תיקון, לרוטור שהורכב עקום או לא כויל היטב.
+Inizio della corsa (gradi)	תחילת טווח הסיבוב (מעלות)
+Fine della corsa (gradi)	סוף טווח הסיבוב (מעלות)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = רוטור ללא חפיפה (overlap). עד 450 לרוטורים עם חפיפה (GS-232, SPID, EasyComm, Hamlib): התוכנה בוחרת בדרך הקצרה ביותר. הטווח ונקודת העצירה תקפים לרוטורים שהתוכנה מפעילה ישירות; YA-ROT, PstRotator והשרת המרוחק מנהלים את הטווח בעצמם.
+Fine corsa	נקודת עצירה
+a Sud (il rotore attraversa il nord)	בדרום (הרוטור חוצה את הצפון)
+Settori vietati	גזרות אסורות
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	מ-עד בכיוון השעון, מופרדות ב-«;»: הרוטור לא מגיע אליהן, ואם הוא מופעל ישירות גם לא חוצה אותן (תרנים, עצים, כבלים). עם YA-ROT, PstRotator, N1MM והשרת המרוחק נבדק רק היעד.
+Larghezza del lobo (gradi)	רוחב האונה (מעלות)
+Solo per il disegno sulla mappa.	רק לציור על המפה.
+bidirezionale (dipolo rotativo): basta mezzo giro	דו-כיווני (דיפול מסתובב): די בחצי סיבוב
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L מזיז רק את הרוטורים של הפס שבשימוש. בלי שום סימון = כל הפסים.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	רוטור {0}: גזרות אסורות כותבים כך: 300-20; 90-110
+Rotore {0}: scegli la porta COM	רוטור {0}: בחרו את יציאת ה-COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	רוטור {0}: סוף טווח הסיבוב חייב להיות אחרי תחילתו
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	צלב כוונון: mark באופקי, space באנכי. שתי אליפסות ישרות ומוצלבות = כוונון נכון; נטויות = הזיזו את המכשיר (או לחצו על המפל באמצע בין שני הפסים)
 Invia di nuovo anche i QSO già inviati	שליחה חוזרת גם של QSO שכבר נשלחו
 Invia	שליחה
@@ -1744,6 +1814,29 @@ blu notte	כחול לילה
 Scambio	החלפה
 Mio call	האות שלי
 Suo call	האות שלו
+Sblocca ROS	שחרור SWR
+gradi	מעלות
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	רוחב המסנן של המכשיר המרוחק: מוצג הרוחב שיש למכשיר בפועל, לחיצה כדי לשנות
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	השרת עצר את השידור בגלל SWR גבוה. בדקו את האנטנה ואז שחררו
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	הרוטור המופעל. «הכול» = הרוטורים של הפס שבשימוש, כל אחד עם ההיסט שלו
+Gira verso la stazione nel campo nominativo (Alt+L)	סיבוב לעבר התחנה שבשדה אות הקריאה (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	נתיב ארוך (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	עצירת כל הרוטורים (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	כתבו את המעלות והקישו Enter
+Rotore: scrivi un numero da 0 a 360	רוטור: כתבו מספר מ-0 עד 360
+Gira solo questo rotore verso la stazione nel campo nominativo	סיבוב הרוטור הזה בלבד לעבר התחנה שבשדה אות הקריאה
+Ferma solo questo rotore	עצירת הרוטור הזה בלבד
+BLOCCATO	תקוע
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	נעצר: המיקום לא השתנה
+Fermato: girava da troppo tempo	נעצר: הסתובב זמן רב מדי
+Alt+L muove questo rotore	Alt+L מזיז את הרוטור הזה
+Non serve la banda in uso: Alt+L non lo muove	לא משרת את הפס שבשימוש: Alt+L לא מזיז אותו
+Radio remota	מכשיר מרוחק
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	מכוונן: המכשיר לא מצהיר עליו, או שהשרת קודם לגרסה 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	מכוונן האנטנה פעיל: לחיצה כדי לעקוף אותו
+Accordatore d'antenna escluso: clic per inserirlo	מכוונן האנטנה נעקף: לחיצה כדי להפעיל אותו
 Il contest è iniziato	התחרות התחילה
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ביומן {0} לפני ההתחלה ({1} UTC).\n\nארכוב מוציא אותם מהיומן והמספר הסידורי מתחיל שוב מ-001. עותק מלא של היומן נשאר בדיסק, ליד המקור. QSO שנעשו אחרי ההתחלה נשארים ביומן עם המספר שכבר שודר.
 c'è 1 QSO fatto	יש QSO אחד שנעשה
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	שרת IP-TRX-CTRL לא מחובר
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: האזנה בלבד ({0} משדר)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: השידור לא מותר{0}
 CW attraverso IP-TRX-CTRL{0}	CW דרך IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	בשרת אין רוטור כזה (דרוש IP-TRX-CTRL 0.6.5 ומעלה, עם רוטורים מוגדרים)
+sei in solo ascolto: i rotori remoti si possono solo fermare	אתם בהאזנה בלבד: את הרוטורים המרוחקים אפשר רק לעצור
 Risposta di sessione non valida	תשובת חיבור לא תקינה
 Il server non conosce la chiave di abbinamento	השרת לא מכיר את מפתח הצימוד
 Risposta di abbinamento non valida	תשובת צימוד לא תקינה

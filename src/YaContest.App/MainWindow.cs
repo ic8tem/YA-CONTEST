@@ -40,6 +40,11 @@ public sealed partial class MainWindow : Window
     readonly Button _modeBtn = new() { Padding = new Thickness(8, 2), FontSize = 12 };
     readonly Button _runBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, FontWeight = FontWeight.Bold };
     readonly Button _tuneBtn = new() { Padding = new Thickness(8, 2), FontSize = 12, Content = "TUNE", MinWidth = 64 };
+    // velocità CW a portata di mouse: − / + e rotella (solo in CW)
+    readonly Button _wpmDown = new() { Padding = new Thickness(7, 2), FontSize = 12, Content = "−" }, _wpmUp = new() { Padding = new Thickness(7, 2), FontSize = 12, Content = "+" };
+    readonly TextBlock _wpmText = Ui.Text("", 13, true, "YaText", true);
+    readonly StackPanel _wpmBox = new() { Orientation = Orientation.Horizontal, Spacing = 4, IsVisible = false, VerticalAlignment = VerticalAlignment.Center, Background = Brushes.Transparent };
+    readonly StationBar _station;
     DispatcherTimer? _tuneTimer;
     readonly TextBlock _radioInfo = Ui.Text("", 12, false, "YaMuted");
     readonly StackPanel _bandPanel = new() { Orientation = Orientation.Horizontal };
@@ -114,6 +119,7 @@ public sealed partial class MainWindow : Window
         PanelFontScope.Init(_s);
         FontFamily = Ui.Sans;
         // dimensione di tutta la finestra (Impostazioni › Caratteri)
+        _station = new StationBar(this, _s);
         _zoom.Child = Build();
         ApplyScale();
         Content = _zoom;
@@ -146,6 +152,7 @@ public sealed partial class MainWindow : Window
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
+            _station.Attach(Services);
             Services.Start();
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
@@ -224,7 +231,7 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
         _meInfo.VerticalAlignment = VerticalAlignment.Center;
-        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_radioInfo); sp.Children.Add(_odx);
+        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_wpmBox); sp.Children.Add(_radioInfo); sp.Children.Add(_odx);
         // accanto al punteggio (o all'ODX): QSO, punti, moltiplicatori e rate, in grande
         _status.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_status);
         _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
@@ -264,8 +271,14 @@ public sealed partial class MainWindow : Window
         _runBtn.Click += (_, _) => { _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); _call.Focus(); };
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
+        foreach (var c in new Control[] { _wpmDown, _wpmText, _wpmUp }) { c.VerticalAlignment = VerticalAlignment.Center; _wpmBox.Children.Add(c); }
+        ToolTip.SetTip(_wpmBox, "Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2");
+        _wpmDown.Click += (_, _) => { Services?.ChangeCwSpeed(-1); _call.Focus(); };
+        _wpmUp.Click += (_, _) => { Services?.ChangeCwSpeed(1); _call.Focus(); };
+        _wpmBox.PointerWheelChanged += (_, e) => { if (e.Delta.Y != 0) Services?.ChangeCwSpeed(e.Delta.Y > 0 ? 1 : -1); e.Handled = true; };
         var stripB = new Border { Child = strip, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(stripB, Dock.Top); root.Children.Add(stripB);
+        DockPanel.SetDock(_station, Dock.Top); root.Children.Add(_station);   // radio remota e rotori (nascosta se non ci sono)
 
 
         // barra di stato
@@ -394,6 +407,7 @@ public sealed partial class MainWindow : Window
             LanguageMenu(),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
+            Item("Rotori d'antenna…", () => OpenRotorSettings()),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             new Separator(),
@@ -633,6 +647,12 @@ public sealed partial class MainWindow : Window
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Activate();
         _ = new RadioDialog(_s, this) { InitialTab = tab }.ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); });
+    }
+
+    public async void OpenRotorSettings(Window? owner = null)
+    {
+        if (!await new RotorsDialog(_s).ShowDialog<bool>(owner ?? this)) return;
+        Services?.Restart();
     }
 
     /// <summary>Panadapter (SDRplay o IC-7610) in una finestra a parte (si può mettere su un altro schermo).</summary>
@@ -1119,6 +1139,9 @@ public sealed partial class MainWindow : Window
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
+        _wpmText.Text = $"{_s.CwWpm} WPM";
+        if (_wpmBox.IsVisible != (_mode == Mode.CW)) { _wpmBox.IsVisible = _mode == Mode.CW; _fitStrip(); }
+        _tuneBtn.IsEnabled = Services?.CanTune ?? true;
         // TUNE: conto alla rovescia sul pulsante mentre la portante è accesa
         if (Services?.Tuning == true)
         {
@@ -1516,7 +1539,7 @@ public sealed partial class MainWindow : Window
         _info1.Text = _info1Base = string.Join(" · ", parts);
         ShowEvaluation(ev);
         _lastEv = ev;
-        // rotazione automatica (Impostazioni › Radio › Rotore): dopo 1,2 s senza scrivere, verso il locatore noto
+        // rotazione automatica (Impostazioni › Rotori d'antenna): dopo 1,2 s senza scrivere, verso il locatore noto
         if (_s.RotorAuto && Services?.HasRotor == true && ev.Azimuth is int azNow)
         {
             _autoRotTimer?.Stop();

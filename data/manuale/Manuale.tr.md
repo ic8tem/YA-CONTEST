@@ -145,6 +145,8 @@ Yukarıdan aşağıya:
 - **Mod düğmesi**. Tıklama: yarışmanın modları arasından bir sonraki mod; HF'de, yarışma öngörmese bile RTTY'den de geçilir (bir uyarı QSO'ların 0 puan olduğunu hatırlatır). Sağ tıklama: tüm modlar (CW, SSB, RTTY, PSK, FT8, FT4, FM). Kuralların öngörmediği bir mod «non previsto dal regolamento: QSO a 0 punti» (kurallarda öngörülmemiş: QSO 0 puan) olarak işaretlenir.
 - **RUN / S&P**. Tıklama: biri ile diğeri arasında geçiş (Alt+U ile de). RUN'da düğme sarıdır.
 - **TUNE**: akort için taşıyıcı (bölüm 10). Akort sırasında düğmenin rengi değişir ve saniyeleri sayar.
+- **− 28 WPM +** (yalnızca CW'de, TUNE yanında): fareyle CW hızı, tıklama başına veya tekerlekle 1 WPM; PgUp / PgDn 2 WPM.
+- **İstasyon paneli** (isteğe bağlı): şeridin altında bir satır, yalnızca bir rotor (bölüm 10, «Rotorlar») veya IP-TRX-CTRL ile uzak telsiz varsa.
 - **Telsiz durumu**: telsiz adı ve bağlantı durumu, split, RIT, keyer ve CW hızı, rotorun azimutu, olası RTTY hataları.
 - **Yarışmanın bantları** (sağda, en fazla 10). Kullanılan bant vurgulanır; yazmakta olduğunuz çağrı işareti için diğer bantlar renklendirilir: çarpan, yeni, tekrar (üstü çizili). Bir banda tıklama: o bantta mevcut modda en son kullanılan frekansa, yoksa tipik bir frekansa QSY.
 
@@ -513,6 +515,8 @@ DTR/RTS ile, PTT keyer ile aynı hattı kullanıyorsa ayrı bir PTT kullanılmaz
 
 **Hız.** PgUp / PgDn: ±2 WPM, keyer'da da hemen (10'dan 60 WPM'ye). Hız kaydedilir. Makrolarda `<` ve `>` hızı bir bölüm için değiştirir.
 
+**CAT üzerinden CW.** YA-CONTEST'in hızı, komutu kabul ediyorsa telsizin keyer'ına da gider; etmiyorsa telsizde ayarlı hız kalır. **Yaesu** telsizler (örn. FTDX10, FT-891) yalnızca tam sözcük gönderir: CW klavyesinde yazdığınız, boşlukta veya kısa bir duraklamadan sonra gider ve her sözcük bir öncekinin bitmesini bekler. Icom, Kenwood ve Elecraft tek tek harf de kabul eder. **CAT üzerinden CW klavyesi** (Ayarlar › Telsiz, keyer ve ses) şunu seçer: otomatik, harf harf, tam sözcüklerle. Bir şey çalışmıyorsa **Ayrıntılı kayıt** seçeneğini açın: tanılama klasöründeki `dettaglio.log` dosyası neyin, ne zaman ve hangi hatayla gittiğini söyler.
+
 **Ağırlık.** **Peso del CW** (CW ağırlığı): 50 = normal (çizgi = 3 nokta), daha yüksek = daha ağır işaretler, 25'ten 75'e. DTR/RTS, WinKeyer ve audio için geçerlidir.
 
 **Esc**, odak nerede olursa olsun gönderimi hemen durdurur.
@@ -524,9 +528,9 @@ Gönderilen metin **Testo ricevuto** (Alınan metin) panelinde, yeni bir satırd
 Yalnızca CW'de. **Ctrl+K** veya **Alt+K**, **Tastiera CW** (CW klavyesi) küçük penceresini açar:
 
 - açılışta PTT kapanır (çoklu operatör ve amplifikatör kontrolünden sonra);
-- yazdığınız her karakter hemen gider; silmek, önceden gönderileni geri almaz;
+- yazdığınız her karakter hemen gider (Yaesu'larda CAT üzerinden CW ile her sözcük); silmek, önceden gönderileni geri almaz;
 - **Enter** veya yeniden **Ctrl+K** / **Alt+K**, kuyruktaki son karakterden sonra pencereyi kapatır ve PTT'yi açar;
-- **Esc** gönderimi hemen durdurur ve kapatır;
+- **Esc**, son sözcük beklenirken bile gönderimi hemen durdurur ve kapatır;
 - gönderilen metin çıktıkça Testo ricevuto içinde kırmızı olarak görünür.
 
 RTTY'de ise **Ctrl+K** / **Alt+K** imleci serbest metin paneline götürür (RTTY bölümüne bakın).
@@ -592,6 +596,8 @@ Alınan metnin altında, yalnızca RTTY'de, MMTTY'nin gönderim penceresi gibi s
 | Shift+Enter | gönderim yapmadan panel içinde satır başı yapar |
 | Esc | paneli boşaltır |
 | Ctrl+K, Alt+K | RTTY'de imleci panele götürür |
+
+**Yazarken gönder** (isteğe bağlı, makro penceresi, RTTY bölümü): PTT ilk karakterde kapanır ve harfler Enter beklemeden hemen gider. **Enter** (veya **TX**) son harften sonra bitirir, **Esc** her şeyi durdurur; 20 saniye yazılmazsa gönderim kendiliğinden biter. Silmek, önceden gönderileni geri almaz. FSK'de yazmadığınız zaman, alan tarafı kilitli tutan boşta karakterleri gider; AFSK'de metin gruplar halinde gider ve duraklamalarda ton yoktur.
 
 ### Alım
 
@@ -660,6 +666,8 @@ Genişlik, parlaklık ve kontrast kaydedilir. Dışlanmış ton, etiketinde «�
 | bir sözcüğe sağ tıklama | harfler ↔ rakamlar (örn. «TOO» → «599», «QPQ» → «101»); yeniden yapılırsa alındığı haline döner |
 
 Sağ tıklamayla dönüştürülen sözcükler turuncu görünür.
+
+**Metni silme.** CW'de alınan metne **sağ tıklama**, RTTY'de ise sözcüklerden uzağa sağ tıklama **Metni sil** menüsünü açar.
 
 **Bekleyen çağrı işaretleri.** Bir istasyonla çalışırken başka bir çağrı işaretine **Ctrl + tıklama** onu beklemeye alır; serbest metnin üstündeki satırda, band haritasının renkleriyle görünür. RUN'da QSO kaydedilince sıradaki kendiliğinden alana geçer; Enter ile (ESM) F3 yerine tek bir mesaj gönderilir: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Bekleyen çağrı işaretine tıklama: hemen alana; sağ tıklama: kaldırılır. Daha önce çalışılmış istasyonlar eklenmez; mod ya da frekans 1 kHz'ten fazla değişirse satır boşalır.
 
@@ -858,6 +866,13 @@ Ağdaki Icom ve Kenwood için telsizin IP adresini, portunu (0 = standart: Icom 
 
 > ⚠ Önemli: Uzak telsizin sesi yalnızca **PC'ye bağlı** kulaklık veya hoparlörlerden duyulur. Telsiz uzaktadır: kulaklık girişi ve hoparlörü istasyondadır.
 
+**Uzak telsizin kumandaları.** Telsiz şeridinin altındaki panelde, sunucu bağlı olduğu sürece şunlar vardır:
+- **ATU**: telsizin anten tuner'ı, devrede veya devre dışı (sunucu 0.6.3 veya sonrası; telsiz bildirmiyorsa kapalı);
+- **FIL**: telsizde gerçekten ayarlı olan filtre genişliği; değiştirmek için tıklayın;
+- **SWR kilidini aç**: sunucu yüksek SWR nedeniyle gönderimi durdurduğunda görünür. Anteni kontrol edin, sonra kilidi açın.
+
+Tuner kullanılabiliyorsa **TUNE** düğmesi uzak telsizin akort işlemini başlatır. **0.6.3** sunucusunda bu işlem gönderimi birkaç dakika engelleyebilir: sunucuyu 0.6.4'e güncelleyin. Uzak istasyonun rotorları «Rotorlar» kısmındadır (sunucu 0.6.5 veya sonrası).
+
 **Yayın sırasında QSY yok.** Yayın yapılırken (programın PTT'si veya sunucuya göre yayında olan telsiz) frekans, mod ve split değişmez: program bunu bir uyarıyla söyler. Sunucu da reddeder (IP-TRX-CTRL'nin «yayın sırasında frekans değişikliği yok» seçeneği).
 
 **Sunucuyu hazırlama (bir kez).**
@@ -1049,7 +1064,7 @@ Telsiz penceresinin **Amplificatore** (Amplifikatör) bölümü:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM S serisi (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200 veya ağ |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200 veya ağ |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400 veya ağ |
 | FlexRadio PowerGenius XL | ağ |
@@ -1138,19 +1153,36 @@ Kısaltmalar: **SP5** = amplifikatörü 5 dakika kapatın ve yeniden deneyin; **
 
 ### Rotorlar
 
+**Ayarlar › Anten rotorları…** içinde bir ila dört rotor. Önceki sürümlerde yapılandırılan rotor kendiliğinden rotor 1 olur. Rotor yoksa ana pencere eskisi gibi kalır.
+
 | Tür | Bağlantı |
 |---|---|
-| hamlib | rotorun Hamlib modeli, port |
-| gs232, spid, easycomm, prosistel, dcu1 | seri port |
-| ya-rot | Aynı PC'de YA-ROT: 12000 portunda UDP komutları ve 12001'de geri bildirilen konum (YA-ROT'ta «PstRotator» dinlemesi açık olmalı); YA-ROT'un arkasında herhangi bir rotor olabilir |
-| pstrotator | PstRotator'a UDP komutları (varsayılan 127.0.0.1:12000) |
-| n1mm | N1MM UDP biçimi (port 12040) |
+| Bu PC'de YA-ROT | 12000 portunda UDP komutları ve 12001'de geri bildirilen konum (YA-ROT'ta «PstRotator» dinlemesi açık olmalı) |
+| Ağdaki YA-ROT sunucusu | rotctld protokolü: ilk rotor için port 4533, ikincisi için 4534… |
+| Uzak istasyon (IP-TRX-CTRL) | sunucunun 1–4 numaralı rotoru veya hepsi birlikte, telsizle aynı bağlantı üzerinden (sunucu 0.6.5 veya sonrası) |
+| Hamlib | rotorun Hamlib modeli ve port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | seri port |
+| PstRotator | UDP komutları (varsayılan 127.0.0.1:12000) |
+| N1MM biçimi | UDP, port 12040 |
 
-**Otomatik döndürme** (isteğe bağlı, Impostazioni › Radio (Ayarlar › Telsiz) içinde Rotore (Rotor) sekmesindeki kutu): çağrı işareti alanındaki istasyonun lokatörü biliniyorsa (yazılmış, call history'den veya KST sohbetinden), 1,2 saniye yazılmadığında rotor kendiliğinden ona döner; 3°'nin altındaki farklarda hareket etmez.
+**Her rotor için**: ad, renk (haritadaki ibre ve lob), **hizmet verdiği bantlar** (hiçbiri işaretli değil = hepsi), lob genişliği, çift yönlü anten, okuma düzeltmesi, birlikte döndürüldüklerinde kullanılan **kaydırma** (180 = ters monte edilmiş anten).
 
-**Alt+L** rotoru çağrı işareti alanındaki istasyona doğru çevirir (ülkenin azimutundan veya lokatörden); **Alt+Shift+L** uzun yol. Azimut, telsiz durumunda ve lokatör haritasında görünür.
+**Panel.** Telsiz şeridinin altında bir satır: solda kumanda edilen rotor (**Tümü** = kullanılan bandın rotorları), elle yazılacak derece, **→ DX**, **LP** (uzun yol) ve **STOP**; ardından her rotor için pusula gülü, konum, hedef ve birden fazlaysa kendi **→ DX** ve **STOP** düğmelerini içeren bir kutu. **Seçenekler** sekmesinden kapatılır.
 
-**Overlap'li rotorlar.** Bazı rotorlar tam turun ötesine, 450°'ye kadar döner (örn. GS-232 ile Yaesu G-450/G-800/G-1000, birçok SPID). **Impostazioni › Radio, linguetta Rotore** (Ayarlar › Telsiz, Rotor sekmesi) içinde **Corsa massima (gradi)** (Azami dönüş, derece) 360 (varsayılan: overlap yok) ile 450 arasındadır. 360'ın üstünde program mevcut konumdan **en kısa yolu** seçer: anten 400°'deyse (yani overlap'te 40°) ve 30° isterseniz, rotor 370° geri dönmek yerine 390°'ye gider; 350°'den 10°'ye kuzeyden geçer ve 370°'de durur. +360° ile dönüşü aşacak bir hedef normal hedef olarak kalır. Rotor konumunu bildirmiyorsa son komut verilen konum geçerlidir. gs232, spid, easycomm ve hamlib için geçerlidir (Hamlib için modelin 359°'den fazlasını kabul ettiğini kontrol edin); PstRotator ve YA-ROT overlap'i kendileri yönetir, prosistel ve dcu1 0 ile 360° arasında kalır.
+| Tuş | Ne yapar |
+|---|---|
+| Alt+L / Alt+Shift+L | bandın rotorlarını çağrı işareti alanındaki istasyona çevirir / uzun yol |
+| Ctrl+Shift+B | **tüm rotorları durdurur** |
+
+**Yasak sektörler.** Derece olarak, saat yönünde ve «;» ile ayrılarak yazılır: `300-20; 90-110`. Rotor oraya gitmez ve doğrudan kumanda ediliyorsa içlerinden geçmeyen bir yol seçer; böyle bir yol yoksa hareket etmez ve program bunu bildirir. YA-ROT, PstRotator, N1MM biçimi ve uzak sunucuda yalnızca hedef denetlenir, çünkü yolu onlar belirler.
+
+**Güvenlik.** Rotora komut verilmiş ama konum 10 saniye değişmiyorsa veya rotor 120 saniyeden uzun süredir dönüyorsa program onu durdurur ve uyarır (**Rotor sıkıştı** ve **En uzun dönüş**, 0 = denetim kapalı). Konumunu bildiren bir rotor gerekir.
+
+> ⚠ Önemli: STOP ve programın denetimleri rotorun sınır anahtarlarının yerini tutmaz.
+
+**Otomatik döndürme** (isteğe bağlı, **Seçenekler** sekmesi): çağrı işareti alanındaki istasyonun lokatörü biliniyorsa (yazılmış, call history'den veya KST sohbetinden), 1,2 saniye yazılmadığında rotor kendiliğinden ona döner; 3°'nin altındaki farklarda hareket etmez.
+
+**Dönüş aralığı ve overlap.** Dönüş başlangıcı ve sonu varsayılan olarak 0 ile 360°'dir. Bazı rotorlar tam turun ötesine, 450°'ye kadar döner (örn. GS-232 ile Yaesu G-450/G-800/G-1000, birçok SPID): **Dönüş sonu** 360'ın üstündeyse program mevcut konumdan **en kısa yolu** seçer. Anten 400°'deyse (yani overlap'te 40°) ve 30° isterseniz, rotor 370° geri dönmek yerine 390°'ye gider; 350°'den 10°'ye kuzeyden geçer ve 370°'de durur. GS-232, SPID, EasyComm ve Hamlib için geçerlidir (modelin 359°'den fazlasını kabul ettiğini kontrol edin). **Mekanik durak Güneyde**, kuzeyden geçen rotorlar içindir. YA-ROT, PstRotator ve uzak sunucu dönüşü kendileri yönetir.
 
 ### SO2R: OTRSP cihazı
 
@@ -1476,7 +1508,7 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP cihazı): Dispositivo (Cihaz; varsayılan yok), Porta COM del dispositivo (Cihazın COM portu), Velocità (Hız; 9600), Cuffie (Kulaklık; varsayılan yalnızca odaktaki telsiz), Banda al dispositivo (Cihaza bant; kapalı) ve **Prova manuale…** (Elle deneme…) düğmesi. Ayrıntılar bölüm 10'da, «SO2R: OTRSP cihazı».
 
-**Rotore** (Rotor): Tipo (Tür), Modello Hamlib rotore (Hamlib rotor modeli), Porta rotore (Rotor portu), Indirizzo UDP (UDP adresi; varsayılan 127.0.0.1:12000), Corsa massima (Azami dönüş; derece, 360–450, varsayılan 360: 360'ın üstü overlap, bölüm 10).
+**Anten rotorları**: Seçenekler sekmesi ve dört Rotor sekmesi olan ayrı pencere (**Ayarlar › Anten rotorları…**) (bölüm 10).
 
 ### Rete (Ağ)
 
@@ -1527,7 +1559,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+E | programdan çıkar |
 | Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
 | Ctrl+O | etkinlik saatleri ve molalar (bölüm 5) |
-| Ctrl+B / Ctrl+Shift+B | rotoru istasyona çevirir / rotoru durdurur |
+| Ctrl+B / Ctrl+Shift+B | bandın rotorlarını istasyona çevirir / tüm rotorları durdurur |
 | Ctrl+Shift+F | CW, RTTY ve SSB'de telsiz filtresi dar / geniş (bölüm 10) |
 | Ctrl+Shift+N | SSB'de gürültü azaltma (RNNoise) açık / kapalı; yalnızca bilgisayara bağlı kulaklıktan duyulur (bölüm 9) |
 | Alt+F3 | alandaki çağrı işareti (veya son QSO) için cluster'a spot |
@@ -1581,6 +1613,9 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | tıklama | Check partial içindeki çağrı işareti | çağrı işareti alanına |
 | tıklama | spot | QSY, çağrı işareti, S&P |
 | tıklama / Shift+tıklama / sağ tıklama | Testo ricevuto (Alınan metin) | çağrı işareti / değişim / harfler ↔ rakamlar |
+| sağ tıklama | CW'de alınan metin veya RTTY'de sözcüklerden uzak bir yer | «Metni sil» menüsü |
+| sağ tıklama | band map | fare altındaki spotu, bandın spotlarını veya hepsini kaldırır |
+| − ve + üzerine tıklama, tekerlek | TUNE yanındaki CW hızı | ±1 WPM |
 | tıklama, tekerlek | şelaleler | 7. ve 8. bölümler |
 
 ## 17. Kurallar: aylık kontrol ve dahil yarışmalar
@@ -1648,6 +1683,7 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 | IP-TRX-CTRL uzak istasyon | protokol, şifreleme, eşleştirme, codec ve Icom skopu IC8TEM'in IP-TRX-CTRL'sinden alındı (AGPL-3.0, yazarı tarafından YA-CONTEST'te GPL-3.0 altında yeniden kullanıldı) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), Xiph.Org ve diğerlerinin libopus'undan |
 | Italab | IC8TEM'in PC Controller 1K'sinden |
+| Teşekkürler | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Ses | miniaudio |
 | SSB'de gürültü azaltma | Jean-Marc Valin, Xiph.Org ve Mozilla'nın RNNoise 0.1.1'i (BSD-3-Clause, `RNNOISE-BSD.txt` dosyası) |
 | Ülkeler | AD1C'nin cty.dat'ı (country-files.com) |

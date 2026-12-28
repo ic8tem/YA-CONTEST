@@ -85,6 +85,13 @@ public sealed class FskKeyer : IDisposable
     public bool Invert { get; set; }
     /// <summary>Caratteri LTRS mandati all'inizio di ogni trasmissione per agganciare il ricevitore.</summary>
     public int PreambleLtrs { get; set; } = 2;
+    /// <summary>
+    /// Trasmissione tenuta aperta (testo scritto in diretta): con la coda vuota il PTT resta chiuso e si mandano
+    /// caratteri LTRS a riposo, così chi riceve resta agganciato.
+    /// </summary>
+    public bool Hold { get => _hold; set => _hold = value; }
+    volatile bool _hold;
+    bool _figs;   // il ricevitore è rimasto in cifre dopo l'ultimo testo
     public bool IsSending { get; private set; }
     public event Action<char>? Echo;
     public event Action<bool>? SendingChanged;
@@ -139,8 +146,14 @@ public sealed class FskKeyer : IDisposable
                     first = false;
                     cur.Done.TrySetResult(ok);
                     if (!ok || _abort) break;
-                    if (!_q.TryTake(out cur, 0)) break;
+                    while (!_q.TryTake(out cur, 0))
+                    {
+                        if (!_hold || _abort || _disposed) goto done;
+                        _figs = false;
+                        if (!SendPlan(new List<(byte Code, char? Echo)> { (Baudot.LTRS, null) })) goto done;
+                    }
                 }
+                done:;
             }
             catch (Exception) { job.Done.TrySetResult(false); }
             finally
@@ -159,7 +172,7 @@ public sealed class FskKeyer : IDisposable
         // si codifica carattere per carattere per poter mandare l'eco al momento giusto
         var plan = new List<(byte Code, char? Echo)>();
         foreach (var c in codes) plan.Add((c, null));
-        var enc = Baudot.Encode(text, Variant, UnshiftOnSpace, sendInitialShift: !preamble);
+        var enc = Baudot.Encode(text, Variant, UnshiftOnSpace, sendInitialShift: !preamble && (!_hold || _figs));
         string decoded = Baudot.Decode(enc, Variant, UnshiftOnSpace);
         int di = 0;
         foreach (var code in enc)
@@ -169,6 +182,19 @@ public sealed class FskKeyer : IDisposable
             plan.Add((code, e));
         }
 
+        _figs = enc.Length > 0 && EndsInFigures(enc, UnshiftOnSpace);
+        return SendPlan(plan);
+    }
+
+    static bool EndsInFigures(byte[] codes, bool usos)
+    {
+        bool f = false;
+        foreach (var c in codes) if (c == Baudot.FIGS) f = true; else if (c == Baudot.LTRS || c == Baudot.SPACE && usos) f = false;
+        return f;
+    }
+
+    bool SendPlan(List<(byte Code, char? Echo)> plan)
+    {
         if (_uart != null) return SendUart(plan);
         var sw = Stopwatch.StartNew();
         double t = 0, bit = BitMs;

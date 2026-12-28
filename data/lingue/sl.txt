@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Oddaljeno: široko
 {0}: in attesa delle righe…	{0}: čakanje na vrstice…
 Icom in rete: in attesa dello scopio…	Icom v omrežju: čakanje na spektroskop…
 Nessuna radio con lo spettro	Noben radio s spektrom
+Rotore {0}: {1}	Rotator {0}: {1}
+Rotore: {0}	Rotator: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator oddaljene postaje: potrebna je povezava »IP-TRX-CTRL (oddaljeni strežnik)« v Nastavitve › Radio
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: ustavljen, položaj se ne spreminja že {1} sekund. Preverite motor, zavoro in anteno
+Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: ustavljen, vrti se več kot {1} sekund
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: {1}° je v prepovedanem sektorju ali pa pot vodi skozenj
+Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: {1}° je zunaj hoda
+Nessun rotore configurato	Rotator ni nastavljen
+Rotore → {0}°	Rotator → {0}°
+Rotore → {0}° (automatico)	Rotator → {0}° (samodejno)
+Direzione sconosciuta (serve il locatore)	Neznana smer (potreben je lokator)
+Rotore fermo	Rotator ustavljen
+Rotori fermi	Rotatorji ustavljeni
+In trasmissione: l'accordatore non si tocca	Med oddajanjem antenskega uglaševalnika ni mogoče preklapljati
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Strežnik IP-TRX-CTRL 0.6.3: uglaševanje lahko za nekaj minut blokira oddajanje (prednost ima operater ob radiu); posodobite strežnik na 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY v FSK ni dejaven (linija ali vrata niso na voljo): preverite Nastavitve › Radio ali izberite AFSK
+Libreria RTTY (yartty) non trovata	Knjižnica RTTY (yartty) ni najdena
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: v uporabi v panadapterju modula VHF (zaprite ga tam za sprejem CW iz SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity deluje z zvokom zvočne kartice, ne z radiem v omrežju
 diversity con la radio	diversity z radiem
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom v omrežju: manjka naslov IP radia (Nastavitve › Radio)
 Radio non collegata: {0} (ritento)	Radio ni povezan: {0} (poskušam znova)
 WinKeyer pronto	WinKeyer pripravljen
+lettera per lettera	črka za črko
 Keyer CW: {0}	CW keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Vrata CAT je odprl Hamlib: za uporabo DTR/RTS na istih vratih vklopite notranji most.
-Rotore: {0}	Rotator: {0}
-Rotore → {0}° (automatico)	Rotator → {0}° (samodejno)
-Nessun rotore configurato	Rotator ni nastavljen
-Direzione sconosciuta (serve il locatore)	Neznana smer (potreben je lokator)
-Rotore → {0}°	Rotator → {0}°
 Nessuna radio (Impostazioni › Radio)	Ni radia (Nastavitve › Radio)
 {0} · collegamento…	{0} · povezovanje…
 {0} · errore: {1}	{0} · napaka: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Signal je že na sredini
 Segnale centrato: era a {0} Hz dai toni	Signal centriran: bil je {0} Hz od tonov
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer ni nastavljen (Nastavitve › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	V foniji tipke F predvajajo posneta sporočila
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY v FSK ni dejaven (linija ali vrata niso na voljo): preverite Nastavitve › Radio ali izberite AFSK
-Libreria RTTY (yartty) non trovata	Knjižnica RTTY (yartty) ni najdena
+TUNE: la radio remota ora non può trasmettere	TUNE: oddaljeni radio zdaj ne more oddajati
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: potreben je CW keyer (DTR/RTS, WinKeyer, zvok) ali radio, povezan prek CAT
 F{0} in coda ({1})	F{0} v čakalni vrsti ({1})
 Messaggio vocale: {0}	Glasovno sporočilo: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY ni na voljo: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ni povezan: vrata UDP {0} že izključno uporablja drug program (JTAlert, GridTracker, drug dnevnik ali še odprta kopija YA-CONTEST). Zaprite ga ali pa v WSJT-X in tukaj (Nastavitve › Omrežje) uporabite naslov multicast 224.0.0.1, da sprejemajo vsi.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: manjkajo e-pošta, geslo, klicni znak ali ključ API (Nastavitve › Omrežje)
 Registrato da {0}: {1}	Vpisal {0}: {1}
-Rotore fermo	Rotator ustavljen
 Cluster non collegato	Cluster ni povezan
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot poslan: {0} — preverite, ali ga pravilnik dovoljuje
 Al cluster: {0}	V cluster: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Vpišite klicni znak, s katerim del
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	V tem tekmovanju se pošilja 6-mestni lokator: vpišite ga v celoti, npr. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	V tem tekmovanju je potreben lokator: vpišite ga, npr. JN70.
 solo 5NN	samo 5NN
+automatico (secondo la radio)	samodejno (glede na radio)
+a parole intere	po celih besedah
 ESM (come N1MM)	ESM (kot N1MM)
 Stile CT/QARTest	Slog CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Sam se zavrti proti postaji, ko je njen lokator znan
 TCI (SunSDR e compatibili)	TCI (SunSDR in združljivi)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL za Winrad/HDSDR, samo Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Spekter radia (spektroskop Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	Vrata PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Prazno = vrata CW, če je CW na DTR/RTS (npr. vmesnik na COM2: DTR = CW, RTS = PTT), sicer vrata CAT.
 Manipolazione CW	Tipkanje CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = ton CW proti radiu (v USB/AM/FM); cat = CW oddaja radio prek CAT, če to podpira.
+Tastiera CW via CAT	CW tipkovnica prek CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Velja pri CW = cat. Radii Yaesu oddajajo samo cele besede: vsaka beseda gre ven ob presledku ali po kratkem premoru. Icom, Kenwood in Elecraft sprejmejo tudi posamezne črke.
+Registro dettagliato	Podrobni dnevnik
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Zapisuj, kaj gre ven v CW prek CAT, s časi in napakami
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Datoteka dettaglio.log v diagnostični mapi: pomaga razumeti težavo z radiem. Običajno izklopljeno.
 Porta CW / Winkeyer	Vrata CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Prazno = vrata PTT, če je PTT na DTR/RTS drugih vrat (npr. vmesnik na COM5: DTR = CW, RTS = PTT), sicer vrata CAT.
 Velocità CW (WPM)	Hitrost CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Vrni OPER ob vrnitvi na dovoljen pas (samo če je STBY nastavil program in brez alarmov)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Opozori, ko pas ne pripada odprtemu tekmovanju (samo opozorilo)
 Rotore	Rotator
-Tipo	Vrsta
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT na istem PC (UDP 127.0.0.1:12000, s povratno informacijo o položaju); pstrotator = PstRotator; n1mm = oblika N1MM (12040). Alt+L zavrti proti postaji, Alt+Shift+L dolga pot.
-Modello Hamlib rotore	Model rotatorja Hamlib
-Porta rotore	Vrata rotatorja
-Indirizzo UDP	Naslov UDP
-Corsa massima (gradi)	Največji hod (stopinje)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = rotator brez prekrivanja. Do 450 za rotatorje s prekrivanjem (npr. Yaesu G-450/G-1000 z GS-232, SPID): program izbere najkrajšo pot, tudi prek 360°. Velja za GS-232, SPID, EasyComm in Hamlib (preverite, ali model Hamlib sprejme več kot 359°); PstRotator in YA-ROT prekrivanje urejata sama.
-Rotazione automatica	Samodejno vrtenje
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobvezno: po kratkem premoru pri tipkanju gre rotator proti lokatorju klicnega znaka (polje, call history, klepet KST). Alt+L to naredi ročno.
+Rotori d'antenna…	Antenski rotatorji…
+Rotori	Rotatorji
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	Od enega do štirih rotatorjev s pasovi, prepovedanimi sektorji, prekrivanjem in ploščo v glavnem oknu. Tudi v meniju Nastavitve › Antenski rotatorji.
 nessuna radio	brez radia
 porta COM / USB (Hamlib)	vrata COM / USB (Hamlib)
 Icom in rete LAN	Icom v omrežju LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Samodejna nova vrstica
 A capo prima e dopo ogni macro RTTY (consigliato)	Nova vrstica pred vsakim makrom RTTY in po njem (priporočeno)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Kot MMTTY in tekmovalni programi: vsaka oddaja se pri sprejemniku začne v novi vrstici. {CR} v besedilu = nova vrstica na tem mestu.
+Riquadro del testo libero	Polje prostega besedila
+Trasmetti mentre scrivo	Oddajaj med tipkanjem
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT se vklopi ob prvem znaku in črke gredo ven takoj; Enter konča po zadnji, Esc ustavi. Izklopljeno: najprej tipkate, nato pošljete z Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Fonija (SSB) kot v WavPTT: ena datoteka WAV na tipko; če jo pritisnete med oddajanjem, gre v vrsto (50 ms, PTT vklopljen); Esc prekine
 Volume	Glasnost
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Logaritemsko: 0 = tišina, 1 ≈ datoteka nespremenjena, 50 ≈ ×32, 100 = ×1000; vrhovi nad največjo vrednostjo se omejijo.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	makri (CW, RTTY) ali glasovna sporočil
 ferma la trasmissione (anche TUNE e CQ automatico)	ustavi oddajanje (tudi TUNE in samodejni CQ)
 tune (solo CW)	tune (samo CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	hitrost CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	hitrost CW +2 / −2 WPM (z miško: − in + ob TUNE ali kolesce)
 velocità CW −2 / +2 WPM	hitrost CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K ali Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	v CW CW tipkovnica (Enter zapre, Esc ustavi); v RTTY polje za prosto besedilo
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	zmanjšanje šuma v SSB (RNNoise): vklop / izklop — sliši se samo v slušalkah, priključenih na PC
 gira il rotore verso la stazione	zavrti rotator proti postaji
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	ustavi rotator
+ferma tutti i rotori	ustavi vse rotatorje
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	rotator proti postaji / dolga pot
+rotori della banda verso la stazione / percorso lungo	rotatorji pasu proti postaji / dolga pot
 CLUSTER E BAND MAP	CLUSTER IN BAND MAP
 band map: appare / scompare	band map: pokaži / skrij
 Ctrl+Su / Ctrl+Giù	Ctrl+gor / Ctrl+dol
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Lastna (sicer samodejn
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Lastna: vsaka plošča v izbranem območju; več plošč v istem območju postane zavihki. Ločnice med območji povlecite z miško; mere se ohranijo.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Besedilo RTTY/CW se prikaže samo v digitalnih načinih in v CW z dekoderjem; QTC samo v tekmovanjih, ki jih predvidevajo.
 Ripristina le zone di serie	Obnovi privzeta območja
-Scrivi: i caratteri partono subito	Pišite: znaki se oddajajo takoj
+Scrivi: il testo parte subito	Tipkajte: besedilo gre ven takoj
 Tastiera CW	CW tipkovnica
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT vklopljen · Enter ali Ctrl+K: zapri po zadnjem znaku · Esc: takoj ustavi
 Macro {0} {1}	Makro {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Kolesce nad številko = uglašuje radio za to mesto
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: naslednji način dela tekmovanja, na HF tudi RTTY · desni klik: vsi načini (CW, SSB, RTTY, PSK, FT8, FT4, FM) · ali v polje klicnega znaka vpišite RTTY, CW, SSB… in Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nosilec za uglaševanje (sekunde v Nastavitve › Radio). Znova pritisnite ali ESC za ustavitev.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Hitrost CW: − in + spreminjata za 1 WPM, kolesce prav tako; PgUp / PgDn za 2
 Nuovo contest…	Novo tekmovanje…
 Apri log…	Odpri dnevnik…
 Log di stazione	Dnevnik postaje
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Prikaži vse (odstrani filtre)
 Filtri ({0})	Filtri ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Dejavni filtri: {0} skritih spotov (prosti prostori za CQ jih vseeno upoštevajo)
 Filtri della band map e del panadapter	Filtri za band map in panadapter
+Togli {0}	Odstrani {0}
+Togli tutti gli spot dei {0}	Odstrani vse spote na pasu {0}
+Togli tutti gli spot	Odstrani vse spote
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Ni spotov za prikaz: {0} jih skrivajo filtri.
 Nessuno spot su questa banda.	Na tem pasu ni spotov.
 Cluster non collegato (in collegamento…).	Cluster ni povezan (povezovanje…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Dekoder, prikazan v sprejetem besedilu: C (DeepRTTY), A ali B
 Decoder	Dekoder
 Aiuti	Pomoč
+Cancella il testo	Izbriši besedilo
 Serie, es. 12/7	Serija, npr. 12/7
 Prepara dal log	Pripravi iz dnevnika
 Manda tutto	Pošlji vse
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Kumulativno: {0} zvez · {1} točk{2}
  · punteggio {0}	 · rezultat {0}
 ora non ancora arrivata	ura še ni nastopila
 Log precedente alla stessa ora: {0} QSO · {1} punti	Prejšnji dnevnik ob isti uri: {0} zvez · {1} točk
+YA-ROT su questo PC (UDP)	YA-ROT na tem PC (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT strežnik v omrežju (rotctld)
+Stazione remota (IP-TRX-CTRL)	Oddaljena postaja (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	Format N1MM (UDP)
+di serie	privzeta
+verde	zelena
+viola	vijolična
+Rotori d'antenna	Antenski rotatorji
+Opzioni	Možnosti
+Pannello	Plošča
+Mostra il pannello dei rotori	Pokaži ploščo rotatorjev
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Ena vrstica pod trakom radia, samo če je vsaj en rotator: položaj, cilj, → DX, dolga pot, STOP in ročni vnos stopinj. Brez plošče ostanejo Alt+L, Alt+Shift+L in Ctrl+Shift+B (STOP vseh).
+Rotazione automatica	Samodejno vrtenje
+Gira da solo verso la stazione quando il suo locatore è noto	Sam se zavrti proti postaji, ko je njen lokator znan
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobvezno: po kratkem premoru pri tipkanju gre rotator proti lokatorju klicnega znaka (polje, call history, klepet KST). Alt+L to naredi ročno.
+Rotore bloccato (secondi)	Blokiran rotator (sekunde)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Če je rotator dobil ukaz in se položaj toliko časa ne spremeni, ga program ustavi in opozori. 0 = nadzor izklopljen.
+Giro più lungo (secondi)	Najdaljše vrtenje (sekunde)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Po tem času se rotator v vsakem primeru ustavi. Počasni rotatorji naredijo obrat v 60–100 sekundah. 0 = nadzor izklopljen.
+Rotore {0}	Rotator {0}
+Acceso	Vklopljeno
+Tipo	Vrsta
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT na tem PC: v YA-ROT je treba vklopiti poslušanje »PstRotator«. YA-ROT strežnik: vrata 4533 za prvi rotator, 4534 za drugega… Oddaljena postaja: gre po isti povezavi kot radio (strežnik 0.6.5 ali novejši).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kratko, npr. »HF« ali »144«. Prazno = ime vrste; pri oddaljeni postaji ime, vpisano na strežniku.
+Colore	Barva
+Lancetta e lobo sulla mappa.	Kazalec in snop na zemljevidu.
+Porta COM	Vrata COM
+Modello Hamlib	Model Hamlib
+Indirizzo (host:porta)	Naslov (gostitelj:vrata)
+Vuoto = indirizzo di serie del tipo.	Prazno = privzeti naslov za to vrsto.
+Rotore del server	Rotator strežnika
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	»Vsa« skupaj obrača rotatorje oddaljene postaje, z zamiki, nastavljenimi na strežniku.
+Scostamento con «Tutti» (gradi)	Zamik pri »Vsa« (stopinje)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Stopinje, ki se prištejejo pri skupnem obračanju več rotatorjev: 180 za anteno, nameščeno obrnjeno nazaj. Posamično krmiljen rotator gre tja, kamor določite.
+Correzione della lettura (gradi)	Popravek odčitka (stopinje)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Pravi azimut = odčitek + popravek, za postrani nameščen ali slabo umerjen rotator.
+Inizio della corsa (gradi)	Začetek hoda (stopinje)
+Fine della corsa (gradi)	Konec hoda (stopinje)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = rotator brez prekrivanja. Do 450 za rotatorje s prekrivanjem (GS-232, SPID, EasyComm, Hamlib): program izbere najkrajšo pot. Hod in omejilnik veljata za neposredno krmiljene rotatorje; YA-ROT, PstRotator in oddaljeni strežnik hod upravljajo sami.
+Fine corsa	Omejilnik
+a Sud (il rotore attraversa il nord)	na jugu (rotator gre čez sever)
+Settori vietati	Prepovedani sektorji
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	Od-do v smeri urnega kazalca, ločeno s »;«: rotator tja ne gre in jih, če je krmiljen neposredno, tudi ne prečka (stolpi, drevesa, kabli). Pri YA-ROT, PstRotator, N1MM in oddaljenem strežniku se preverja samo cilj.
+Larghezza del lobo (gradi)	Širina snopa (stopinje)
+Solo per il disegno sulla mappa.	Samo za risbo na zemljevidu.
+bidirezionale (dipolo rotativo): basta mezzo giro	dvosmerna (vrtljivi dipol): zadošča pol obrata
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L obrača samo rotatorje uporabljenega pasu. Nič označeno = vsi pasovi.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: prepovedani sektorji se vpišejo tako: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Rotator {0}: izberite vrata COM
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Rotator {0}: konec hoda mora biti za začetkom
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Uglaševalni križ: mark vodoravno, space navpično. Dve pokončni prekrižani elipsi = pravilna uglasitev; nagnjeni = premaknite radio (ali kliknite slap na sredini med sledema)
 Invia di nuovo anche i QSO già inviati	Znova pošlji tudi že poslane zveze
 Invia	Pošlji
@@ -1744,6 +1814,29 @@ blu notte	nočna modra
 Scambio	Izmenjava
 Mio call	Moj znak
 Suo call	Njegov znak
+Sblocca ROS	Odblokiraj SWR
+gradi	stopinje
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Širina filtra oddaljenega radia: prikazana je tista, ki jo radio res ima; kliknite za spremembo
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Strežnik je ustavil oddajanje zaradi visokega SWR. Preverite anteno, nato odblokirajte
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Krmiljeni rotator. »Vsa« = rotatorji uporabljenega pasu, vsak s svojim zamikom
+Gira verso la stazione nel campo nominativo (Alt+L)	Zavrti proti postaji v polju klicnega znaka (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Dolga pot (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Ustavi vse rotatorje (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Vpišite stopinje in pritisnite Enter
+Rotore: scrivi un numero da 0 a 360	Rotator: vpišite število od 0 do 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Zavrti samo ta rotator proti postaji v polju klicnega znaka
+Ferma solo questo rotore	Ustavi samo ta rotator
+BLOCCATO	BLOKIRAN
+OVERLAP	PREKRIVANJE
+Fermato: la posizione non cambiava	Ustavljen: položaj se ni spreminjal
+Fermato: girava da troppo tempo	Ustavljen: predolgo se je vrtel
+Alt+L muove questo rotore	Alt+L obrača ta rotator
+Non serve la banda in uso: Alt+L non lo muove	Ne pokriva uporabljenega pasu: Alt+L ga ne obrača
+Radio remota	Oddaljeni radio
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Antenski uglaševalnik: radio ga ne javlja ali pa je strežnik starejši od 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Antenski uglaševalnik vklopljen: kliknite za izklop
+Accordatore d'antenna escluso: clic per inserirlo	Antenski uglaševalnik izklopljen: kliknite za vklop
 Il contest è iniziato	Tekmovanje se je začelo
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	V dnevniku {0} pred začetkom ({1} UTC).\n\nZ arhiviranjem se odstranijo iz dnevnika in zaporedna številka se začne znova od 001. Popolna kopija dnevnika ostane na disku poleg izvirnika. Zveze po začetku ostanejo v dnevniku z že oddano številko.
 c'è 1 QSO fatto	je 1 zveza, narejena
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	strežnik IP-TRX-CTRL ni povezan
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: samo poslušanje (oddaja {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: oddajanje ni dovoljeno{0}
 CW attraverso IP-TRX-CTRL{0}	CW prek IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	strežnik nima tega rotatorja (potreben je IP-TRX-CTRL 0.6.5 ali novejši z nastavljenimi rotatorji)
+sei in solo ascolto: i rotori remoti si possono solo fermare	ste v načinu samo poslušanje: oddaljene rotatorje lahko le ustavite
 Risposta di sessione non valida	Odgovor seje ni veljaven
 Il server non conosce la chiave di abbinamento	Strežnik ne pozna ključa seznanitve
 Risposta di abbinamento non valida	Odgovor za seznanjanje ni veljaven

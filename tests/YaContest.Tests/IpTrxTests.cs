@@ -309,7 +309,7 @@ sealed class FakeIpTrxServer : IDisposable
                 }
                 if (c != null && tick % 5 == 0)
                 {
-                    var t = new RigTelemetry { FreqHz = FreqHz, Mode = Mode, CatOk = true, Transmitting = Ptt, RigName = "Hamlib Dummy", PttInfo = "PTT CAT · CW via CAT", PanAvailable = true };
+                    var t = new RigTelemetry { FreqHz = FreqHz, Mode = Mode, CatOk = true, Transmitting = Ptt, RigName = "Hamlib Dummy", PttInfo = "PTT CAT · CW via CAT", PanAvailable = true, Tuner = 1 };
                     await c.SendAsync(t.Encode());
                 }
                 if (c != null && SpectrumOn && tick % 3 == 0)

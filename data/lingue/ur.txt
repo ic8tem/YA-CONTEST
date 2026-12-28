@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	ریموٹ: وائ
 {0}: in attesa delle righe…	{0}: لائنوں کا انتظار…
 Icom in rete: in attesa dello scopio…	نیٹ ورک پر Icom: اسکوپ کا انتظار…
 Nessuna radio con lo spettro	اسپیکٹرم والا کوئی ریڈیو نہیں
+Rotore {0}: {1}	روٹیٹر {0}: {1}
+Rotore: {0}	روٹیٹر: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	ریموٹ اسٹیشن کا روٹیٹر: سیٹنگز › ریڈیو میں «IP-TRX-CTRL (ریموٹ سرور)» کنکشن درکار ہے
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	روٹیٹر {0}: روک دیا گیا، {1} سیکنڈ سے پوزیشن نہیں بدل رہی۔ موٹر، بریک اور اینٹینا دیکھیں
+Rotore {0}: fermato, gira da più di {1} secondi	روٹیٹر {0}: روک دیا گیا، {1} سیکنڈ سے زیادہ سے گھوم رہا ہے
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	روٹیٹر {0}: {1}° ممنوعہ سیکٹر میں ہے، یا راستہ اس سے گزرتا ہے
+Rotore {0}: {1}° è fuori dalla corsa	روٹیٹر {0}: {1}° گردش کی حد سے باہر ہے
+Nessun rotore configurato	کوئی روٹیٹر سیٹ نہیں
+Rotore → {0}°	روٹیٹر → {0}°
+Rotore → {0}° (automatico)	روٹیٹر → {0}° (خودکار)
+Direzione sconosciuta (serve il locatore)	سمت نامعلوم (لوکیٹر درکار ہے)
+Rotore fermo	روٹیٹر رک گیا
+Rotori fermi	روٹیٹر رک گئے
+In trasmissione: l'accordatore non si tocca	ترسیل کے دوران: ٹیونر کو نہیں چھیڑا جاتا
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL سرور 0.6.3: ٹیوننگ چند منٹ کے لیے ترسیل روک سکتی ہے (ریڈیو پر موجود شخص کو ترجیح)؛ سرور کو 0.6.4 پر اپ ڈیٹ کریں
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK میں RTTY فعال نہیں (لائن یا پورٹ دستیاب نہیں): سیٹنگز › ریڈیو دیکھیں، یا AFSK منتخب کریں
+Libreria RTTY (yartty) non trovata	RTTY لائبریری (yartty) نہیں ملی
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: VHF ماڈیول کے پین اڈاپٹر کے زیر استعمال (SDR سے CW وصولی کے لیے اسے وہاں بند کریں)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity ساؤنڈ کارڈ کی آڈیو کے ساتھ چلتی ہے، نیٹ ورک ریڈیو کے ساتھ نہیں
 diversity con la radio	ریڈیو کے ساتھ diversity
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	نی�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	نیٹ ورک پر Icom: ریڈیو کا IP پتہ درج نہیں (سیٹنگز › ریڈیو)
 Radio non collegata: {0} (ritento)	ریڈیو منسلک نہیں: {0} (دوبارہ کوشش جاری)
 WinKeyer pronto	WinKeyer تیار
+lettera per lettera	حرف بہ حرف
 Keyer CW: {0}	CW keyer: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT پورٹ Hamlib نے کھولی ہوئی ہے: اسی پورٹ پر DTR/RTS استعمال کرنے کے لیے اندرونی پل آن کریں۔
-Rotore: {0}	روٹیٹر: {0}
-Rotore → {0}° (automatico)	روٹیٹر → {0}° (خودکار)
-Nessun rotore configurato	کوئی روٹیٹر سیٹ نہیں
-Direzione sconosciuta (serve il locatore)	سمت نامعلوم (لوکیٹر درکار ہے)
-Rotore → {0}°	روٹیٹر → {0}°
 Nessuna radio (Impostazioni › Radio)	کوئی ریڈیو نہیں (سیٹنگز › ریڈیو)
 {0} · collegamento…	{0} · منسلک ہو رہا ہے…
 {0} · errore: {1}	{0} · خرابی: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	سگنل پہلے سے مرکز میں ہے
 Segnale centrato: era a {0} Hz dai toni	سگنل مرکز میں آ گیا: یہ ٹونز سے {0} Hz ہٹا ہوا تھا
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer سیٹ نہیں (سیٹنگز › ریڈیو): {0}
 In fonia i tasti F suonano i messaggi registrati	فونی میں F کلیدیں ریکارڈ شدہ پیغامات چلاتی ہیں
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK میں RTTY فعال نہیں (لائن یا پورٹ دستیاب نہیں): سیٹنگز › ریڈیو دیکھیں، یا AFSK منتخب کریں
-Libreria RTTY (yartty) non trovata	RTTY لائبریری (yartty) نہیں ملی
+TUNE: la radio remota ora non può trasmettere	TUNE: ریموٹ ریڈیو ابھی ترسیل نہیں کر سکتا
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: CW keyer (DTR/RTS، WinKeyer، آڈیو) یا CAT سے منسلک ریڈیو درکار ہے
 F{0} in coda ({1})	F{0} قطار میں ({1})
 Messaggio vocale: {0}	صوتی پیغام: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY دستیاب نہیں: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X منسلک نہیں: UDP پورٹ {0} کوئی اور پروگرام پہلے سے تنہا استعمال کر رہا ہے (JTAlert، GridTracker، کوئی اور لاگر یا YA-CONTEST کی کھلی رہ گئی نقل)۔ اسے بند کریں، یا WSJT-X میں اور یہاں (سیٹنگز › نیٹ ورک) ملٹی کاسٹ پتہ 224.0.0.1 استعمال کریں تاکہ سب وصول کر سکیں۔
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ای میل، پاس ورڈ، کال سائن یا API کلید درج نہیں (سیٹنگز › نیٹ ورک)
 Registrato da {0}: {1}	{0} نے درج کیا: {1}
-Rotore fermo	روٹیٹر رک گیا
 Cluster non collegato	کلسٹر منسلک نہیں
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Self-spot بھیجا گیا: {0} — دیکھ لیں کہ قواعد اس کی اجازت دیتے ہیں
 Al cluster: {0}	کلسٹر کو: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	وہ کال سائن لکھیں ج�
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	اس مقابلے میں 6 حروف کا لوکیٹر بھیجا جاتا ہے: پورا لکھیں، مثلاً JN70DN۔
 In questo contest serve il locatore: scrivilo, es. JN70.	اس مقابلے میں لوکیٹر درکار ہے: لکھیں، مثلاً JN70۔
 solo 5NN	صرف 5NN
+automatico (secondo la radio)	خودکار (ریڈیو کے مطابق)
+a parole intere	پورے الفاظ
 ESM (come N1MM)	ESM (N1MM کی طرح)
 Stile CT/QARTest	CT/QARTest انداز
-Gira da solo verso la stazione quando il suo locatore è noto	اسٹیشن کا لوکیٹر معلوم ہو تو خود اس کی طرف گھومتا ہے
 TCI (SunSDR e compatibili)	TCI (SunSDR اور ہم آہنگ)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (Winrad/HDSDR کی DLL، صرف Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	ریڈیو کا اسپیکٹرم (Icom، Kenwood، Yaesu اسکوپ، IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT پورٹ (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	خالی = CW کی پورٹ اگر CW، DTR/RTS پر ہو (مثلاً COM2 پر انٹرفیس: DTR = CW، RTS = PTT)، ورنہ CAT کی پورٹ۔
 Manipolazione CW	CW کیئنگ
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = ریڈیو کی طرف CW ٹون (USB/AM/FM میں)؛ cat = CAT کے ذریعے ریڈیو کی بھیجی ہوئی CW، اگر سہولت ہو۔
+Tastiera CW via CAT	CAT کے ذریعے CW کی بورڈ
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat کے ساتھ لاگو۔ Yaesu ریڈیو صرف پورے الفاظ بھیجتے ہیں: ہر لفظ اسپیس پر یا مختصر وقفے کے بعد نکلتا ہے۔ Icom، Kenwood اور Elecraft ایک وقت میں ایک حرف بھی لیتے ہیں۔
+Registro dettagliato	تفصیلی ریکارڈ
+Scrivi cosa parte in CW via CAT, con tempi ed errori	لکھیں کہ CAT کے ذریعے CW میں کیا نکلتا ہے، وقت اور غلطیوں کے ساتھ
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	تشخیص کے فولڈر میں dettaglio.log فائل: ریڈیو کا مسئلہ سمجھنے کے لیے۔ عام طور پر بند۔
 Porta CW / Winkeyer	CW / Winkeyer پورٹ
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	خالی = PTT کی پورٹ اگر PTT کسی اور پورٹ کے DTR/RTS پر ہو (مثلاً COM5 پر انٹرفیس: DTR = CW، RTS = PTT)، ورنہ CAT کی پورٹ۔
 Velocità CW (WPM)	CW کی رفتار (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	اجازت یافتہ بینڈ پر واپسی پر OPER بحال کریں (صرف اگر STBY پروگرام نے لگایا تھا اور کوئی الارم نہیں)
 Avvisa quando la banda non è del contest aperto (solo avviso)	انتباہ دیں جب بینڈ کھلے مقابلے کا نہ ہو (صرف انتباہ)
 Rotore	روٹیٹر
-Tipo	قسم
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = اسی PC پر YA-ROT (UDP 127.0.0.1:12000، پوزیشن کی واپسی کے ساتھ)؛ pstrotator = PstRotator؛ n1mm = N1MM فارمیٹ (12040)۔ Alt+L اسٹیشن کی طرف گھماتا ہے، Alt+Shift+L لمبا راستہ۔
-Modello Hamlib rotore	Hamlib روٹیٹر ماڈل
-Porta rotore	روٹیٹر کی پورٹ
-Indirizzo UDP	UDP پتہ
-Corsa massima (gradi)	زیادہ سے زیادہ گردش (ڈگری)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = اوورلیپ کے بغیر روٹیٹر۔ اوورلیپ والے روٹیٹر کے لیے 450 تک (مثلاً GS-232 کے ساتھ Yaesu G-450/G-1000، SPID): پروگرام مختصر ترین راستہ لیتا ہے، 360° سے آگے بھی۔ GS-232، SPID، EasyComm اور Hamlib پر لاگو (دیکھ لیں کہ Hamlib ماڈل 359° سے زیادہ قبول کرتا ہے)؛ PstRotator اور YA-ROT اوورلیپ خود سنبھالتے ہیں۔
-Rotazione automatica	خودکار گردش
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	اختیاری: لکھنے میں ذرا وقفے کے بعد روٹیٹر کال سائن کے لوکیٹر کی طرف جاتا ہے (خانہ، call history، KST چیٹ)۔ Alt+L یہی کام ہاتھ سے کرتا ہے۔
+Rotori d'antenna…	اینٹینا روٹیٹر…
+Rotori	روٹیٹر
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	ایک سے چار روٹیٹر، بینڈز، ممنوعہ سیکٹرز، اوورلیپ اور مرکزی کھڑکی میں پینل کے ساتھ۔ مینو سیٹنگز › اینٹینا روٹیٹر سے بھی۔
 nessuna radio	کوئی ریڈیو نہیں
 porta COM / USB (Hamlib)	COM / USB پورٹ (Hamlib)
 Icom in rete LAN	LAN نیٹ ورک پر Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	خودکار نئی سطر
 A capo prima e dopo ogni macro RTTY (consigliato)	ہر RTTY میکرو سے پہلے اور بعد نئی سطر (تجویز کردہ)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	MMTTY اور مقابلوں کے پروگراموں کی طرح: ہر ترسیل وصول کرنے والے کے ہاں نئی سطر سے شروع ہوتی ہے۔ متن میں {CR} = اس جگہ نئی سطر۔
+Riquadro del testo libero	آزاد متن کا خانہ
+Trasmetti mentre scrivo	لکھتے وقت بھیجیں
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	پہلے حرف پر PTT دب جاتا ہے اور حروف فوراً نکلتے ہیں؛ Enter آخری حرف کے بعد بند کرتا ہے، Esc روکتا ہے۔ بند ہو تو: پہلے لکھیں پھر Enter سے بھیجیں۔
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	فونی (SSB) WavPTT کی طرح: ہر کلید کے لیے ایک WAV فائل؛ ترسیل کے دوران دبانے پر قطار میں لگتی ہے (50 ms، PTT بند)؛ Esc روکتا ہے
 Volume	والیوم
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	لوگارتھمی: 0 = خاموشی، 1 ≈ فائل جوں کی توں، 50 ≈ ×32، 100 = ×1000؛ حد سے اوپر کی چوٹیاں محدود کر دی جاتی ہیں۔
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	میکرو (CW، RTTY) یا صوتی پ
 ferma la trasmissione (anche TUNE e CQ automatico)	ترسیل روکتا ہے (TUNE اور خودکار CQ بھی)
 tune (solo CW)	tune (صرف CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW کی رفتار +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW کی رفتار +2 / −2 WPM (ماؤس سے: TUNE کے ساتھ − اور +، یا وہیل)
 velocità CW −2 / +2 WPM	CW کی رفتار −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K یا Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW میں CW کی بورڈ (Enter بند کرتا ہے، Esc روکتا ہے)؛ RTTY میں آزاد متن کا خانہ
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB میں شور میں کمی (RNNoise): آن / آف — صرف PC سے جڑے ہیڈ فون میں سنائی دیتی ہے
 gira il rotore verso la stazione	روٹیٹر کو اسٹیشن کی طرف گھماتا ہے
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	روٹیٹر روکتا ہے
+ferma tutti i rotori	تمام روٹیٹر روکتا ہے
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	روٹیٹر اسٹیشن کی طرف / لمبا راستہ
+rotori della banda verso la stazione / percorso lungo	بینڈ کے روٹیٹر اسٹیشن کی طرف / لمبا راستہ
 CLUSTER E BAND MAP	کلسٹر اور band map
 band map: appare / scompare	band map: دکھائیں / چھپائیں
 Ctrl+Su / Ctrl+Giù	Ctrl+اوپر / Ctrl+نیچے
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	حسبِ منشا (و�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	حسبِ منشا: ہر پینل منتخب جگہ پر؛ ایک ہی جگہ پر کئی پینل ٹیب بن جاتے ہیں۔ جگہوں کے درمیان کی لکیریں ماؤس سے گھسیٹی جاتی ہیں اور سائز محفوظ رہتے ہیں۔
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW متن صرف ڈیجیٹل موڈز میں اور ڈیکوڈر کے ساتھ CW میں آتا ہے؛ QTC صرف ان مقابلوں میں جن میں یہ ہوتے ہیں۔
 Ripristina le zone di serie	پہلے سے طے شدہ جگہیں بحال کریں
-Scrivi: i caratteri partono subito	لکھیں: حروف فوراً بھیجے جاتے ہیں
+Scrivi: il testo parte subito	لکھیں: متن فوراً نکلتا ہے
 Tastiera CW	CW کی بورڈ
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT بند · Enter یا Ctrl+K: آخری حرف کے بعد بند کریں · Esc: فوراً روکیں
 Macro {0} {1}	میکرو {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	کسی ہندسے پر وہیل = ریڈیو کو اسی ہندسے کے حساب سے ٹیون کرتا ہے
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	کلک: مقابلے کا اگلا موڈ، اور HF میں RTTY بھی · دایاں کلک: تمام موڈ (CW، SSB، RTTY، PSK، FT8، FT4، FM) · یا کال سائن کے خانے میں RTTY، CW، SSB… لکھ کر Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	ٹیوننگ کے لیے کیریئر (سیکنڈ سیٹنگز › ریڈیو میں)۔ روکنے کے لیے دوبارہ یا ESC دبائیں۔
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW کی رفتار: − اور + سے 1 WPM بدلتی ہے، وہیل سے بھی؛ PgUp / PgDn سے 2
 Nuovo contest…	نیا مقابلہ…
 Apri log…	لاگ کھولیں…
 Log di stazione	اسٹیشن لاگ
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	سب دکھائیں (فلٹر ہٹائیں)
 Filtri ({0})	فلٹرز ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	فعال فلٹر: {0} spot چھپے ہوئے (CQ کی خالی جگہیں انہیں پھر بھی شمار کرتی ہیں)
 Filtri della band map e del panadapter	band map اور پین اڈاپٹر کے فلٹر
+Togli {0}	{0} ہٹائیں
+Togli tutti gli spot dei {0}	{0} کے تمام spot ہٹائیں
+Togli tutti gli spot	تمام spot ہٹائیں
 Nessuno spot da mostrare: {0} nascosti dai filtri.	دکھانے کو کوئی spot نہیں: فلٹرز نے {0} چھپا دیے۔
 Nessuno spot su questa banda.	اس بینڈ پر کوئی spot نہیں۔
 Cluster non collegato (in collegamento…).	کلسٹر منسلک نہیں (منسلک ہو رہا ہے…)۔
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	موصول شدہ متن میں دکھایا جانے والا ڈیکوڈر: C (DeepRTTY)، A یا B
 Decoder	ڈیکوڈر
 Aiuti	معاون آلات
+Cancella il testo	متن مٹائیں
 Serie, es. 12/7	سلسلہ، مثلاً 12/7
 Prepara dal log	لاگ سے تیار کریں
 Manda tutto	سب بھیجیں
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	مجموعی: {0} QSO · {1} پوائنٹس{2}
  · punteggio {0}	 · اسکور {0}
 ora non ancora arrivata	یہ گھنٹہ ابھی نہیں آیا
 Log precedente alla stessa ora: {0} QSO · {1} punti	پچھلا لاگ اسی گھنٹے پر: {0} QSO · {1} پوائنٹس
+YA-ROT su questo PC (UDP)	اس PC پر YA-ROT (UDP)
+YA-ROT server in rete (rotctld)	نیٹ ورک پر YA-ROT سرور (rotctld)
+Stazione remota (IP-TRX-CTRL)	ریموٹ اسٹیشن (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	N1MM فارمیٹ (UDP)
+di serie	پہلے سے طے شدہ
+verde	سبز
+viola	جامنی
+Rotori d'antenna	اینٹینا روٹیٹر
+Opzioni	اختیارات
+Pannello	پینل
+Mostra il pannello dei rotori	روٹیٹر پینل دکھائیں
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	ریڈیو کی پٹی کے نیچے ایک سطر، صرف جب کم از کم ایک روٹیٹر ہو: پوزیشن، منزل، → DX، لمبا راستہ، STOP اور ہاتھ سے ڈگری۔ پینل کے بغیر Alt+L، Alt+Shift+L اور Ctrl+Shift+B (سب کا STOP) باقی رہتے ہیں۔
+Rotazione automatica	خودکار گردش
+Gira da solo verso la stazione quando il suo locatore è noto	اسٹیشن کا لوکیٹر معلوم ہو تو خود اس کی طرف گھومتا ہے
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	اختیاری: لکھنے میں ذرا وقفے کے بعد روٹیٹر کال سائن کے لوکیٹر کی طرف جاتا ہے (خانہ، call history، KST چیٹ)۔ Alt+L یہی کام ہاتھ سے کرتا ہے۔
+Rotore bloccato (secondi)	روٹیٹر اٹکا ہوا (سیکنڈ)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	اگر روٹیٹر کو حکم دیا گیا ہو اور اتنی دیر تک پوزیشن نہ بدلے تو پروگرام اسے روک کر خبردار کرتا ہے۔ 0 = جانچ بند۔
+Giro più lungo (secondi)	سب سے لمبی گردش (سیکنڈ)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	اس وقت کے بعد روٹیٹر بہرحال رک جاتا ہے۔ سست روٹیٹر 60–100 سیکنڈ میں ایک چکر پورا کرتے ہیں۔ 0 = جانچ بند۔
+Rotore {0}	روٹیٹر {0}
+Acceso	آن
+Tipo	قسم
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	اس PC پر YA-ROT: YA-ROT میں «PstRotator» سننا آن ہونا چاہیے۔ YA-ROT سرور: پہلے روٹیٹر کے لیے پورٹ 4533، دوسرے کے لیے 4534… ریموٹ اسٹیشن: ریڈیو والے کنکشن ہی سے گزرتا ہے (سرور 0.6.5 یا بعد کا)۔
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	مختصر، مثلاً «HF» یا «144»۔ خالی = قسم کا نام؛ ریموٹ اسٹیشن کے لیے سرور پر لکھا ہوا نام۔
+Colore	رنگ
+Lancetta e lobo sulla mappa.	نقشے پر سوئی اور لوب۔
+Porta COM	COM پورٹ
+Modello Hamlib	Hamlib ماڈل
+Indirizzo (host:porta)	پتہ (host:port)
+Vuoto = indirizzo di serie del tipo.	خالی = اس قسم کا پہلے سے طے شدہ پتہ۔
+Rotore del server	سرور کا روٹیٹر
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«سب» ریموٹ اسٹیشن کے روٹیٹر ایک ساتھ گھماتا ہے، سرور پر سیٹ کیے گئے آفسیٹ کے ساتھ۔
+Scostamento con «Tutti» (gradi)	«سب» کے ساتھ آفسیٹ (ڈگری)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	کئی روٹیٹر ایک ساتھ گھمانے پر شامل ہونے والی ڈگری: الٹے لگے اینٹینا کے لیے 180۔ اکیلے حکم دینے پر روٹیٹر وہیں جاتا ہے جہاں آپ کہیں۔
+Correzione della lettura (gradi)	ریڈنگ کی درستی (ڈگری)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	اصل سمت = پڑھی گئی + درستی، ٹیڑھے لگے یا غلط کیلیبریٹ شدہ روٹیٹر کے لیے۔
+Inizio della corsa (gradi)	گردش کا آغاز (ڈگری)
+Fine della corsa (gradi)	گردش کا اختتام (ڈگری)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = اوورلیپ کے بغیر روٹیٹر۔ اوورلیپ والے روٹیٹر کے لیے 450 تک (GS-232، SPID، EasyComm، Hamlib): پروگرام مختصر ترین راستہ لیتا ہے۔ گردش اور آخری حد براہِ راست کنٹرول ہونے والے روٹیٹر پر لاگو ہیں؛ YA-ROT، PstRotator اور ریموٹ سرور گردش خود سنبھالتے ہیں۔
+Fine corsa	آخری حد
+a Sud (il rotore attraversa il nord)	جنوب میں (روٹیٹر شمال سے گزرتا ہے)
+Settori vietati	ممنوعہ سیکٹر
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	از-تا گھڑی کی سمت میں، «;» سے الگ: روٹیٹر وہاں نہیں جاتا اور براہِ راست کنٹرول ہو تو ان سے گزرتا بھی نہیں (ٹاور، درخت، کیبل)۔ YA-ROT، PstRotator، N1MM اور ریموٹ سرور کے ساتھ صرف منزل جانچی جاتی ہے۔
+Larghezza del lobo (gradi)	لوب کی چوڑائی (ڈگری)
+Solo per il disegno sulla mappa.	صرف نقشے پر ڈرائنگ کے لیے۔
+bidirezionale (dipolo rotativo): basta mezzo giro	دو طرفہ (گھومنے والا ڈائی پول): آدھا چکر کافی ہے
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L صرف زیرِ استعمال بینڈ کے روٹیٹر گھماتا ہے۔ کوئی نشان نہیں = تمام بینڈ۔
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	روٹیٹر {0}: ممنوعہ سیکٹر یوں لکھیں: 300-20; 90-110
+Rotore {0}: scegli la porta COM	روٹیٹر {0}: COM پورٹ منتخب کریں
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	روٹیٹر {0}: گردش کا اختتام آغاز کے بعد ہونا چاہیے
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	ٹیوننگ کراس: mark افقی، space عمودی۔ دو سیدھے ایک دوسرے کو کاٹتے بیضوی = درست ٹیوننگ؛ ترچھے = ریڈیو کو ہلائیں (یا واٹرفال پر دونوں لکیروں کے بیچ کلک کریں)
 Invia di nuovo anche i QSO già inviati	پہلے بھیجے گئے QSO بھی دوبارہ بھیجیں
 Invia	بھیجیں
@@ -1744,6 +1814,29 @@ blu notte	رات کا نیلا
 Scambio	ایکسچینج
 Mio call	میرا کال
 Suo call	اس کا کال
+Sblocca ROS	SWR ان لاک کریں
+gradi	ڈگری
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	ریموٹ ریڈیو کے فلٹر کی چوڑائی: وہی دکھائی جاتی ہے جو ریڈیو میں واقعی ہے، بدلنے کے لیے کلک کریں
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	سرور نے زیادہ SWR کی وجہ سے ترسیل روک دی۔ اینٹینا دیکھیں، پھر ان لاک کریں
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	زیرِ کنٹرول روٹیٹر۔ «سب» = زیرِ استعمال بینڈ والے، ہر ایک اپنے آفسیٹ کے ساتھ
+Gira verso la stazione nel campo nominativo (Alt+L)	کال سائن کے خانے والے اسٹیشن کی طرف گھمائیں (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	لمبا راستہ (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	تمام روٹیٹر روکیں (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	ڈگری لکھیں اور Enter دبائیں
+Rotore: scrivi un numero da 0 a 360	روٹیٹر: 0 سے 360 تک کوئی عدد لکھیں
+Gira solo questo rotore verso la stazione nel campo nominativo	صرف یہ روٹیٹر کال سائن کے خانے والے اسٹیشن کی طرف گھمائیں
+Ferma solo questo rotore	صرف یہ روٹیٹر روکیں
+BLOCCATO	اٹکا ہوا
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	روک دیا گیا: پوزیشن نہیں بدل رہی تھی
+Fermato: girava da troppo tempo	روک دیا گیا: بہت دیر سے گھوم رہا تھا
+Alt+L muove questo rotore	Alt+L یہ روٹیٹر گھماتا ہے
+Non serve la banda in uso: Alt+L non lo muove	زیرِ استعمال بینڈ کے لیے نہیں: Alt+L اسے نہیں گھماتا
+Radio remota	ریموٹ ریڈیو
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	ٹیونر: ریڈیو اسے ظاہر نہیں کرتا، یا سرور 0.6.3 سے پرانا ہے
+Accordatore d'antenna inserito: clic per escluderlo	اینٹینا ٹیونر آن ہے: بائی پاس کرنے کے لیے کلک کریں
+Accordatore d'antenna escluso: clic per inserirlo	اینٹینا ٹیونر بائی پاس ہے: آن کرنے کے لیے کلک کریں
 Il contest è iniziato	مقابلہ شروع ہو گیا
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	لاگ میں آغاز ({1} UTC) سے پہلے {0}۔\n\nآرکائیو میں ڈالنے سے یہ لاگ سے نکل جاتے ہیں اور سیریل نمبر دوبارہ 001 سے شروع ہوتا ہے۔ لاگ کی مکمل نقل اصل کے ساتھ ڈسک پر رہتی ہے۔ آغاز کے بعد کے QSO لاگ میں اسی نمبر کے ساتھ رہتے ہیں جو بھیجا جا چکا ہے۔
 c'è 1 QSO fatto	1 QSO کیا گیا
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL سرور منسلک نہیں
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: صرف سننا ({0} ترسیل کر رہا ہے)
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: ترسیل کی اجازت نہیں{0}
 CW attraverso IP-TRX-CTRL{0}	IP-TRX-CTRL کے ذریعے CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	سرور پر یہ روٹیٹر نہیں ہے (IP-TRX-CTRL 0.6.5 یا بعد کا درکار ہے، روٹیٹر سیٹ ہوں)
+sei in solo ascolto: i rotori remoti si possono solo fermare	آپ صرف سننے کے موڈ میں ہیں: ریموٹ روٹیٹر صرف روکے جا سکتے ہیں
 Risposta di sessione non valida	سیشن کا جواب درست نہیں
 Il server non conosce la chiave di abbinamento	سرور جوڑی کی کلید نہیں جانتا
 Risposta di abbinamento non valida	جوڑی کا جواب درست نہیں

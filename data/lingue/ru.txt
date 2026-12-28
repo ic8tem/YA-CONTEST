@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	Удалённо: 
 {0}: in attesa delle righe…	{0}: ожидание строк…
 Icom in rete: in attesa dello scopio…	Icom в сети: ожидание спектроскопа…
 Nessuna radio con lo spettro	Нет трансивера со спектром
+Rotore {0}: {1}	Ротатор {0}: {1}
+Rotore: {0}	Ротатор: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ротатор удалённой станции: нужно подключение «IP-TRX-CTRL (удалённый сервер)» в Настройки › Трансивер
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ротатор {0}: остановлен, положение не меняется уже {1} с. Проверьте двигатель, тормоз и антенну
+Rotore {0}: fermato, gira da più di {1} secondi	Ротатор {0}: остановлен, вращается дольше {1} с
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ротатор {0}: {1}° в запретном секторе, или путь проходит через него
+Rotore {0}: {1}° è fuori dalla corsa	Ротатор {0}: {1}° за пределами хода
+Nessun rotore configurato	Ротатор не настроен
+Rotore → {0}°	Ротатор → {0}°
+Rotore → {0}° (automatico)	Ротатор → {0}° (автоматически)
+Direzione sconosciuta (serve il locatore)	Направление неизвестно (нужен локатор)
+Rotore fermo	Ротатор остановлен
+Rotori fermi	Ротаторы остановлены
+In trasmissione: l'accordatore non si tocca	Идёт передача: тюнер трогать нельзя
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Сервер IP-TRX-CTRL 0.6.3: настройка тюнера может заблокировать передачу на несколько минут (приоритет у того, кто находится у трансивера); обновите сервер до 0.6.4
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY в FSK не активен (линия или порт недоступны): проверьте Настройки › Трансивер или выберите AFSK
+Libreria RTTY (yartty) non trovata	Библиотека RTTY (yartty) не найдена
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: занят панорамой модуля УКВ (закройте её там, чтобы принимать CW с SDR)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: разнесённый приём работает со звуком звуковой карты, а не с трансивером в сети
 diversity con la radio	разнесённый приём с трансивером
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom в сети: не указан IP-адрес трансивера (Настройки › Трансивер)
 Radio non collegata: {0} (ritento)	Трансивер не подключён: {0} (повторяю попытку)
 WinKeyer pronto	WinKeyer готов
+lettera per lettera	по буквам
 Keyer CW: {0}	Манипулятор CW: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Порт CAT открыт Hamlib: чтобы использовать DTR/RTS на том же порту, включите внутренний мост.
-Rotore: {0}	Ротатор: {0}
-Rotore → {0}° (automatico)	Ротатор → {0}° (автоматически)
-Nessun rotore configurato	Ротатор не настроен
-Direzione sconosciuta (serve il locatore)	Направление неизвестно (нужен локатор)
-Rotore → {0}°	Ротатор → {0}°
 Nessuna radio (Impostazioni › Radio)	Нет трансивера (Настройки › Трансивер)
 {0} · collegamento…	{0} · подключение…
 {0} · errore: {1}	{0} · ошибка: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	Сигнал уже по центру
 Segnale centrato: era a {0} Hz dai toni	Сигнал выведен в центр: он был на {0} Гц в стороне от тонов
 Keyer CW non configurato (Impostazioni › Radio): {0}	Манипулятор CW не настроен (Настройки › Трансивер): {0}
 In fonia i tasti F suonano i messaggi registrati	В телефоне клавиши F воспроизводят записанные сообщения
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY в FSK не активен (линия или порт недоступны): проверьте Настройки › Трансивер или выберите AFSK
-Libreria RTTY (yartty) non trovata	Библиотека RTTY (yartty) не найдена
+TUNE: la radio remota ora non può trasmettere	TUNE: удалённый трансивер сейчас не может передавать
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: нужен манипулятор CW (DTR/RTS, WinKeyer, звук) или трансивер, подключённый по CAT
 F{0} in coda ({1})	F{0} в очереди ({1})
 Messaggio vocale: {0}	Голосовое сообщение: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY недоступен: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X не подключён: порт UDP {0} уже монопольно занят другой программой (JTAlert, GridTracker, другой журнал или ещё открытая копия YA-CONTEST). Закройте её либо укажите в WSJT-X и здесь (Настройки › Сеть) адрес multicast 224.0.0.1, тогда принимать смогут все.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: не указаны e-mail, пароль, позывной или ключ API (Настройки › Сеть)
 Registrato da {0}: {1}	Записано с {0}: {1}
-Rotore fermo	Ротатор остановлен
 Cluster non collegato	Кластер не подключён
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	Селф-спот отправлен: {0} — проверьте, допускает ли это положение
 Al cluster: {0}	В кластер: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	Введите позывной, к
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	В этом соревновании передаётся локатор из 6 символов: введите его полностью, напр. JN70DN.
 In questo contest serve il locatore: scrivilo, es. JN70.	В этом соревновании нужен локатор: введите его, напр. JN70.
 solo 5NN	только 5NN
+automatico (secondo la radio)	автоматически (по трансиверу)
+a parole intere	целыми словами
 ESM (come N1MM)	ESM (как в N1MM)
 Stile CT/QARTest	Стиль CT/QARTest
-Gira da solo verso la stazione quando il suo locatore è noto	Поворачивается к станции сам, если её локатор известен
 TCI (SunSDR e compatibili)	TCI (SunSDR и совместимые)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO (DLL от Winrad/HDSDR, только Windows)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	Спектр трансивера (спектроскоп Icom, Kenwood, Yaesu, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	Порт PTT (DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Пусто = порт CW, если CW на DTR/RTS (напр. интерфейс на COM2: DTR = CW, RTS = PTT), иначе порт CAT.
 Manipolazione CW	Манипуляция CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = тон CW на трансивер (в USB/AM/FM); cat = CW передаёт трансивер по CAT, если поддерживается.
+Tastiera CW via CAT	CW-клавиатура через CAT
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Действует при CW = cat. Yaesu передают только целые слова: каждое слово уходит по пробелу или после короткой паузы. Icom, Kenwood и Elecraft принимают и по одной букве.
+Registro dettagliato	Подробный журнал
+Scrivi cosa parte in CW via CAT, con tempi ed errori	Записывать, что уходит в CW через CAT, со временем и ошибками
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Файл dettaglio.log в папке диагностики: нужен, чтобы разобраться в неполадке трансивера. Обычно выключено.
 Porta CW / Winkeyer	Порт CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Пусто = порт PTT, если PTT на DTR/RTS другого порта (напр. интерфейс на COM5: DTR = CW, RTS = PTT), иначе порт CAT.
 Velocità CW (WPM)	Скорость CW (WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Вернуть OPER при возврате на разрешённый диапазон (только если STBY включила программа и нет аварий)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Предупреждать, если диапазон не входит в открытое соревнование (только предупреждение)
 Rotore	Поворотное устройство
-Tipo	Тип
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = YA-ROT на том же ПК (UDP 127.0.0.1:12000, с возвратом положения); pstrotator = PstRotator; n1mm = формат N1MM (12040). Alt+L поворачивает к станции, Alt+Shift+L — длинный путь.
-Modello Hamlib rotore	Модель ротатора в Hamlib
-Porta rotore	Порт ротатора
-Indirizzo UDP	Адрес UDP
-Corsa massima (gradi)	Максимальный ход (градусы)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = ротатор без перекрытия. До 450 для ротаторов с перекрытием (напр. Yaesu G-450/G-1000 с GS-232, SPID): программа выбирает кратчайший путь, в том числе за 360°. Действует для GS-232, SPID, EasyComm и Hamlib (проверьте, что модель Hamlib принимает более 359°); PstRotator и YA-ROT управляют перекрытием сами.
-Rotazione automatica	Автоматический поворот
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Необязательно: после короткой паузы во вводе ротатор поворачивается на локатор позывного (поле, call history, чат KST). Alt+L делает это вручную.
+Rotori d'antenna…	Антенные ротаторы…
+Rotori	Ротаторы
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	От одного до четырёх ротаторов: диапазоны, запретные секторы, перекрытие и панель в главном окне. Также в меню Настройки › Антенные ротаторы.
 nessuna radio	без трансивера
 porta COM / USB (Hamlib)	порт COM / USB (Hamlib)
 Icom in rete LAN	Icom по сети LAN
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	Автоматический перевод строки
 A capo prima e dopo ogni macro RTTY (consigliato)	Перевод строки до и после каждого макроса RTTY (рекомендуется)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	Как в MMTTY и программах для соревнований: каждая передача у принимающего начинается с новой строки. {CR} в тексте = перевод строки в этом месте.
+Riquadro del testo libero	Поле свободного текста
+Trasmetti mentre scrivo	Передавать во время набора
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	PTT включается с первым символом, и буквы уходят сразу; Enter завершает после последней, Esc останавливает. Выключено: сначала набрать, затем передать клавишей Enter.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	Телефон (SSB) как в WavPTT: один файл WAV на клавишу; нажатая во время передачи встаёт в очередь (50 мс, PTT включён); Esc прерывает
 Volume	Громкость
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	Логарифмическая: 0 = тишина, 1 ≈ файл как есть, 50 ≈ ×32, 100 = ×1000; пики выше максимума ограничиваются.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	макросы (CW, RTTY) или гол
 ferma la trasmissione (anche TUNE e CQ automatico)	остановить передачу (также TUNE и автоматический CQ)
 tune (solo CW)	tune (только CW)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	скорость CW +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	скорость CW +2 / −2 WPM (мышью: − и + рядом с TUNE или колесо)
 velocità CW −2 / +2 WPM	скорость CW −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K или Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	в CW — CW-клавиатура (Enter закрывает, Esc останавливает); в RTTY — поле свободного текста
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	шумоподавление в SSB (RNNoise): включить / выключить — слышно только в наушниках, подключённых к ПК
 gira il rotore verso la stazione	повернуть антенну к станции
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	остановить ротатор
+ferma tutti i rotori	остановить все ротаторы
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	ротатор к станции / длинный путь
+rotori della banda verso la stazione / percorso lungo	ротаторы диапазона к станции / длинный путь
 CLUSTER E BAND MAP	КЛАСТЕР И BAND MAP
 band map: appare / scompare	band map: показать / скрыть
 Ctrl+Su / Ctrl+Giù	Ctrl+Вверх / Ctrl+Вниз
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	Пользовател
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	Пользовательская: каждая панель в выбранной зоне; несколько панелей в одной зоне становятся вкладками. Границы между зонами перетаскиваются мышью, размеры сохраняются.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	Текст RTTY/CW появляется только в цифровых видах и в CW с декодером; QTC — только в соревнованиях, где они предусмотрены.
 Ripristina le zone di serie	Восстановить зоны по умолчанию
-Scrivi: i caratteri partono subito	Печатайте: символы передаются сразу
+Scrivi: il testo parte subito	Набирайте: текст уходит сразу
 Tastiera CW	CW-клавиатура
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT включён · Enter или Ctrl+K: закрыть после последнего символа · Esc: остановить сразу
 Macro {0} {1}	Макрос {0} {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Колесо мыши над цифрой = настройка трансивера по этой цифре
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Щелчок: следующий вид работы соревнования, на КВ также RTTY · правая кнопка: все виды работы (CW, SSB, RTTY, PSK, FT8, FT4, FM) · или введите RTTY, CW, SSB… в поле позывного и нажмите Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Несущая для настройки (секунды в Настройки › Трансивер). Нажмите ещё раз или ESC, чтобы остановить.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	Скорость CW: − и + меняют на 1 WPM, колесо тоже; PgUp / PgDn — на 2
 Nuovo contest…	Новое соревнование…
 Apri log…	Открыть журнал…
 Log di stazione	Журнал станции
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	Показать всё (снять фильтры
 Filtri ({0})	Фильтры ({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	Фильтры включены: скрыто спотов {0} (при поиске свободных мест для CQ они всё равно учитываются)
 Filtri della band map e del panadapter	Фильтры band map и панорамы
+Togli {0}	Убрать {0}
+Togli tutti gli spot dei {0}	Убрать все споты {0}
+Togli tutti gli spot	Убрать все споты
 Nessuno spot da mostrare: {0} nascosti dai filtri.	Нет спотов для показа: фильтрами скрыто {0}.
 Nessuno spot su questa banda.	На этом диапазоне нет спотов.
 Cluster non collegato (in collegamento…).	Кластер не подключён (подключение…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	Декодер, показываемый в принятом тексте: C (DeepRTTY), A или B
 Decoder	Декодер
 Aiuti	Помощь
+Cancella il testo	Очистить текст
 Serie, es. 12/7	Серия, напр. 12/7
 Prepara dal log	Подготовить из журнала
 Manda tutto	Передать всё
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	Всего: QSO {0} · очков {1}{2}
  · punteggio {0}	 · счёт {0}
 ora non ancora arrivata	этот час ещё не наступил
 Log precedente alla stessa ora: {0} QSO · {1} punti	Предыдущий журнал в тот же час: QSO {0} · очков {1}
+YA-ROT su questo PC (UDP)	YA-ROT на этом ПК (UDP)
+YA-ROT server in rete (rotctld)	YA-ROT, сервер в сети (rotctld)
+Stazione remota (IP-TRX-CTRL)	Удалённая станция (IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator (UDP)
+Formato N1MM (UDP)	Формат N1MM (UDP)
+di serie	по умолчанию
+verde	зелёный
+viola	фиолетовый
+Rotori d'antenna	Антенные ротаторы
+Opzioni	Параметры
+Pannello	Панель
+Mostra il pannello dei rotori	Показывать панель ротаторов
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Строка под полосой трансивера, только если есть хотя бы один ротатор: положение, цель, → DX, длинный путь, STOP и ввод градусов вручную. Без панели остаются Alt+L, Alt+Shift+L и Ctrl+Shift+B (STOP для всех).
+Rotazione automatica	Автоматический поворот
+Gira da solo verso la stazione quando il suo locatore è noto	Поворачивается к станции сам, если её локатор известен
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Необязательно: после короткой паузы во вводе ротатор поворачивается на локатор позывного (поле, call history, чат KST). Alt+L делает это вручную.
+Rotore bloccato (secondi)	Ротатор заблокирован (секунды)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Если ротатору дана команда, а положение не меняется в течение этого времени, программа останавливает его и предупреждает. 0 = контроль выключен.
+Giro più lungo (secondi)	Самый долгий поворот (секунды)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	По истечении этого времени ротатор останавливается в любом случае. Медленные ротаторы делают оборот за 60–100 секунд. 0 = контроль выключен.
+Rotore {0}	Ротатор {0}
+Acceso	Включён
+Tipo	Тип
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT на этом ПК: в YA-ROT нужно включить приём «PstRotator». Сервер YA-ROT: порт 4533 для первого ротатора, 4534 для второго… Удалённая станция: через то же подключение, что и трансивер (сервер 0.6.5 или новее).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Короткое, напр. «HF» или «144». Пусто = название типа; для удалённой станции — имя, заданное на сервере.
+Colore	Цвет
+Lancetta e lobo sulla mappa.	Стрелка и лепесток на карте.
+Porta COM	COM-порт
+Modello Hamlib	Модель Hamlib
+Indirizzo (host:porta)	Адрес (host:порт)
+Vuoto = indirizzo di serie del tipo.	Пусто = адрес по умолчанию для этого типа.
+Rotore del server	Ротатор сервера
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«Все» поворачивает вместе ротаторы удалённой станции, со смещениями, заданными на сервере.
+Scostamento con «Tutti» (gradi)	Смещение при «Все» (градусы)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	Градусы, добавляемые при повороте нескольких ротаторов вместе: 180 для антенны, установленной задом наперёд. При отдельном управлении ротатор идёт туда, куда указано.
+Correzione della lettura (gradi)	Поправка показаний (градусы)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	Истинный азимут = показание + поправка, если ротатор установлен криво или плохо откалиброван.
+Inizio della corsa (gradi)	Начало хода (градусы)
+Fine della corsa (gradi)	Конец хода (градусы)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = ротатор без перекрытия. До 450 для ротаторов с перекрытием (GS-232, SPID, EasyComm, Hamlib): программа выбирает кратчайший путь. Ход и концевой упор действуют для ротаторов с прямым управлением; YA-ROT, PstRotator и удалённый сервер управляют ходом сами.
+Fine corsa	Концевой упор
+a Sud (il rotore attraversa il nord)	на юге (ротатор проходит через север)
+Settori vietati	Запретные секторы
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	От-до по часовой стрелке, через «;»: ротатор туда не идёт и, при прямом управлении, не проходит через них (мачты, деревья, кабели). С YA-ROT, PstRotator, N1MM и удалённым сервером проверяется только цель.
+Larghezza del lobo (gradi)	Ширина лепестка (градусы)
+Solo per il disegno sulla mappa.	Только для рисунка на карте.
+bidirezionale (dipolo rotativo): basta mezzo giro	двунаправленная (вращающийся диполь): достаточно пол-оборота
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L поворачивает только ротаторы текущего диапазона. Ничего не отмечено = все диапазоны.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Ротатор {0}: запретные секторы записываются так: 300-20; 90-110
+Rotore {0}: scegli la porta COM	Ротатор {0}: выберите COM-порт
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	Ротатор {0}: конец хода должен быть после начала
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	Крест настройки: mark по горизонтали, space по вертикали. Два прямых эллипса крест-накрест = точная настройка; наклонённые = подстройте трансивер (или щёлкните на водопаде посередине между двумя следами)
 Invia di nuovo anche i QSO già inviati	Отправить снова и уже отправленные QSO
 Invia	Отправить
@@ -1744,6 +1814,29 @@ blu notte	ночной синий
 Scambio	Контр. номер
 Mio call	Мой позывной
 Suo call	Его позывной
+Sblocca ROS	Сбросить КСВ
+gradi	градусы
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Ширина фильтра удалённого трансивера: показана та, что действительно установлена; щёлкните, чтобы изменить
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Сервер остановил передачу из-за высокого КСВ. Проверьте антенну, затем сбросьте блокировку
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	Управляемый ротатор. «Все» = ротаторы текущего диапазона, каждый со своим смещением
+Gira verso la stazione nel campo nominativo (Alt+L)	Повернуть к станции из поля позывного (Alt+L)
+Percorso lungo (Alt+Maiusc+L)	Длинный путь (Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	Остановить все ротаторы (Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	Введите градусы и нажмите Enter
+Rotore: scrivi un numero da 0 a 360	Ротатор: введите число от 0 до 360
+Gira solo questo rotore verso la stazione nel campo nominativo	Повернуть только этот ротатор к станции из поля позывного
+Ferma solo questo rotore	Остановить только этот ротатор
+BLOCCATO	ЗАБЛОКИРОВАН
+OVERLAP	ПЕРЕКРЫТИЕ
+Fermato: la posizione non cambiava	Остановлен: положение не менялось
+Fermato: girava da troppo tempo	Остановлен: вращался слишком долго
+Alt+L muove questo rotore	Alt+L поворачивает этот ротатор
+Non serve la banda in uso: Alt+L non lo muove	Не обслуживает текущий диапазон: Alt+L его не поворачивает
+Radio remota	Удалённый трансивер
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Тюнер: трансивер о нём не сообщает, либо сервер старше 0.6.3
+Accordatore d'antenna inserito: clic per escluderlo	Антенный тюнер включён: щёлкните, чтобы отключить
+Accordatore d'antenna escluso: clic per inserirlo	Антенный тюнер отключён: щёлкните, чтобы включить
 Il contest è iniziato	Соревнование началось
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	В журнале {0} до начала ({1} UTC).\n\nПри архивировании они уходят из журнала, и порядковые номера снова начинаются с 001. Полная копия журнала остаётся на диске рядом с оригиналом. QSO, проведённые после начала, остаются в журнале с уже переданным номером.
 c'è 1 QSO fatto	есть 1 QSO, проведённое
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	сервер IP-TRX-CTRL не подключё�
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: только прослушивание (передаёт {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: передача не разрешена{0}
 CW attraverso IP-TRX-CTRL{0}	CW через IP-TRX-CTRL{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	на сервере нет этого ротатора (нужен IP-TRX-CTRL 0.6.5 или новее с настроенными ротаторами)
+sei in solo ascolto: i rotori remoti si possono solo fermare	вы в режиме только прослушивания: удалённые ротаторы можно лишь остановить
 Risposta di sessione non valida	Недопустимый ответ сеанса
 Il server non conosce la chiave di abbinamento	Сервер не знает ключа сопряжения
 Risposta di abbinamento non valida	Недопустимый ответ сопряжения

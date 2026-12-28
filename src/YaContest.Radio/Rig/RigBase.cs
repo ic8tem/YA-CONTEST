@@ -140,6 +140,9 @@ public abstract class RigBase : DeviceWorker, IRig
     public Task SetRitAsync(int hz) => Enqueue(() => { DoSetRit(hz); Publish(_s with { RitHz = hz }); });
     public Task SendMorseAsync(string text) => Enqueue(() => DoSendMorse(text));
     public Task StopMorseAsync() => Enqueue(DoStopMorse);
+    public Task<bool> SetKeySpeedAsync(int wpm) => Enqueue(() => { try { return DoSetKeySpeed(wpm); } catch { return false; } });
+    /// <summary>Velocità del keyer della radio (livello KEYSPD di Hamlib); false = non accettata.</summary>
+    protected virtual bool DoSetKeySpeed(int wpm) => false;
     public Task<int?> GetCwPitchAsync() => Enqueue(() => { try { return DoGetCwPitch(); } catch { return (int?)null; } });
 }
 

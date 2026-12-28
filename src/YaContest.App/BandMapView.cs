@@ -29,6 +29,8 @@ public sealed class BandMapView : Control
     /// degli spazi liberi per il CQ. Null = quelle degli spot disegnati.</summary>
     public IReadOnlyList<double>? OccupiedKHz { get; set; }
     public string EmptyMessage { get; set; } = "";
+    /// <summary>Tasto destro: menu per togliere gli spot (quello sotto il mouse, se c'è).</summary>
+    public event Action<SpotItem?>? ClearRequested;
     double _offsetKHz;                       // spostamento con la rotella rispetto alla frequenza della radio
     readonly List<(Rect Box, SpotItem Spot)> _hits = new();
 
@@ -194,8 +196,13 @@ public sealed class BandMapView : Control
     {
         base.OnPointerPressed(e);
         var p = e.GetCurrentPoint(this);
-        if (!p.Properties.IsLeftButtonPressed) return;
         var pos = p.Position;
+        if (p.Properties.IsRightButtonPressed)
+        {
+            ClearRequested?.Invoke(_hits.FirstOrDefault(t => t.Box.Contains(pos)).Spot);
+            e.Handled = true; return;
+        }
+        if (!p.Properties.IsLeftButtonPressed) return;
         // in trasmissione niente QSY né selezione di spot: solo un avviso
         if (Owner?.Services?.QsyBlockedByTx() == true) { e.Handled = true; return; }
         if (pos.X <= RulerW)

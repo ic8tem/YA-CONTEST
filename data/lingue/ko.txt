@@ -143,6 +143,23 @@ Remoto: banda larga — in attesa dello spettro dal server…	원격: 광대역 
 {0}: in attesa delle righe…	{0}: 줄 대기 중…
 Icom in rete: in attesa dello scopio…	네트워크 Icom: 스코프 대기 중…
 Nessuna radio con lo spettro	스펙트럼을 제공하는 무선기 없음
+Rotore {0}: {1}	로테이터 {0}: {1}
+Rotore: {0}	로테이터: {0}
+Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	원격 국의 로테이터: 설정 › 무선기에서 «IP-TRX-CTRL(원격 서버)» 연결이 필요합니다
+Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	로테이터 {0}: 정지했습니다. {1}초 동안 위치가 바뀌지 않습니다. 모터, 브레이크, 안테나를 확인하세요
+Rotore {0}: fermato, gira da più di {1} secondi	로테이터 {0}: 정지했습니다. {1}초 넘게 돌고 있습니다
+Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	로테이터 {0}: {1}°는 금지 구간 안에 있거나 경로가 금지 구간을 지나갑니다
+Rotore {0}: {1}° è fuori dalla corsa	로테이터 {0}: {1}°는 회전 범위를 벗어납니다
+Nessun rotore configurato	설정된 로테이터 없음
+Rotore → {0}°	로테이터 → {0}°
+Rotore → {0}° (automatico)	로테이터 → {0}°(자동)
+Direzione sconosciuta (serve il locatore)	방향을 알 수 없음(로케이터 필요)
+Rotore fermo	로테이터 멈춤
+Rotori fermi	로테이터 모두 멈춤
+In trasmissione: l'accordatore non si tocca	송신 중: 안테나 튜너를 조작할 수 없습니다
+Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL 서버 0.6.3: 튜닝 때문에 몇 분 동안 송신이 막힐 수 있습니다(무선기 앞에 있는 사람이 우선). 서버를 0.6.4로 업데이트하세요
+RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK를 쓸 수 없습니다(선 또는 포트 사용 불가): 설정 › 무선기를 확인하거나 AFSK를 고르세요
+Libreria RTTY (yartty) non trovata	RTTY 라이브러리(yartty)를 찾을 수 없습니다
 SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW dall'SDR)	SDRplay: VHF 모듈의 팬어댑터가 사용 중(SDR로 CW를 수신하려면 그쪽에서 닫으세요)
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: 다이버시티는 사운드 카드 오디오로 동작하며 네트워크 무선기에서는 쓸 수 없습니다
 diversity con la radio	무선기와의 다이버시티
@@ -218,13 +235,9 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네트워크 Icom: 무선기 IP 주소가 없습니다(설정 › 무선기)
 Radio non collegata: {0} (ritento)	무선기 연결 안 됨: {0}(다시 시도)
 WinKeyer pronto	WinKeyer 준비됨
+lettera per lettera	한 글자씩
 Keyer CW: {0}	CW 키어: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT 포트를 Hamlib이 열고 있습니다: 같은 포트에서 DTR/RTS를 쓰려면 내부 브리지를 켜세요.
-Rotore: {0}	로테이터: {0}
-Rotore → {0}° (automatico)	로테이터 → {0}°(자동)
-Nessun rotore configurato	설정된 로테이터 없음
-Direzione sconosciuta (serve il locatore)	방향을 알 수 없음(로케이터 필요)
-Rotore → {0}°	로테이터 → {0}°
 Nessuna radio (Impostazioni › Radio)	무선기 없음(설정 › 무선기)
 {0} · collegamento…	{0} · 연결 중…
 {0} · errore: {1}	{0} · 오류: {1}
@@ -238,8 +251,7 @@ Segnale già centrato	신호가 이미 가운데에 있습니다
 Segnale centrato: era a {0} Hz dai toni	신호를 가운데로 맞췄습니다: 톤에서 {0} Hz 벗어나 있었습니다
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW 키어가 설정되지 않았습니다(설정 › 무선기): {0}
 In fonia i tasti F suonano i messaggi registrati	음성 모드에서는 F 키가 녹음된 메시지를 재생합니다
-RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK를 쓸 수 없습니다(선 또는 포트 사용 불가): 설정 › 무선기를 확인하거나 AFSK를 고르세요
-Libreria RTTY (yartty) non trovata	RTTY 라이브러리(yartty)를 찾을 수 없습니다
+TUNE: la radio remota ora non può trasmettere	TUNE: 원격 무선기가 지금은 송신할 수 없습니다
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: CW 키어(DTR/RTS, WinKeyer, 오디오) 또는 CAT로 연결된 무선기가 필요합니다
 F{0} in coda ({1})	F{0} 대기열에 추가({1})
 Messaggio vocale: {0}	음성 메시지: {0}
@@ -252,7 +264,6 @@ RTTY non disponibile: {0}	RTTY를 쓸 수 없습니다: {0}
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 연결 안 됨: UDP 포트 {0}을(를) 다른 프로그램(JTAlert, GridTracker, 다른 로거 또는 아직 열려 있는 YA-CONTEST)이 독점하고 있습니다. 그 프로그램을 닫거나, WSJT-X와 여기(설정 › 네트워크)에서 멀티캐스트 주소 224.0.0.1을 쓰면 모두 받을 수 있습니다.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: 이메일, 비밀번호, 콜사인 또는 API 키가 없습니다(설정 › 네트워크)
 Registrato da {0}: {1}	{0}이(가) 기록: {1}
-Rotore fermo	로테이터 멈춤
 Cluster non collegato	클러스터 연결 안 됨
 Self-spot inviato: {0} — controlla che il regolamento lo ammetta	셀프 스폿을 보냈습니다: {0} — 규정이 허용하는지 확인하세요
 Al cluster: {0}	클러스터로: {0}
@@ -436,9 +447,10 @@ Scrivi il nominativo con cui fai il contest.	콘테스트에 쓰는 콜사인을
 In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.	이 콘테스트에서는 6자 로케이터를 보냅니다: 모두 입력하세요(예: JN70DN).
 In questo contest serve il locatore: scrivilo, es. JN70.	이 콘테스트에는 로케이터가 필요합니다: 입력하세요(예: JN70).
 solo 5NN	5NN만
+automatico (secondo la radio)	자동(무선기에 따라)
+a parole intere	단어 단위
 ESM (come N1MM)	ESM(N1MM 방식)
 Stile CT/QARTest	CT/QARTest 방식
-Gira da solo verso la stazione quando il suo locatore è noto	상대국의 로케이터를 알면 그쪽으로 자동 회전
 TCI (SunSDR e compatibili)	TCI(SunSDR 및 호환 기종)
 ExtIO (DLL di Winrad/HDSDR, solo Windows)	ExtIO(Winrad/HDSDR DLL, Windows 전용)
 Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)	무선기 스펙트럼(Icom, Kenwood, Yaesu 스코프, IP-TRX-CTRL)
@@ -489,6 +501,11 @@ Porta PTT (DTR/RTS)	PTT 포트(DTR/RTS)
 Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	비움 = CW가 DTR/RTS이면 CW 포트(예: COM2 인터페이스: DTR = CW, RTS = PTT), 아니면 CAT 포트.
 Manipolazione CW	CW 키잉
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = 무선기로 보내는 CW 톤(USB/AM/FM). cat = 지원되면 무선기가 CAT로 받아 CW를 송출.
+Tastiera CW via CAT	CAT을 통한 CW 키보드
+Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat일 때 적용됩니다. Yaesu는 단어 단위로만 송신합니다. 각 단어는 스페이스를 누르거나 잠깐 멈추면 나갑니다. Icom, Kenwood, Elecraft는 한 글자씩도 받습니다.
+Registro dettagliato	상세 기록
+Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT을 통해 CW로 나간 내용을 시간 및 오류와 함께 기록
+File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi 폴더의 dettaglio.log 파일: 무선기 문제를 파악할 때 씁니다. 보통은 꺼 둡니다.
 Porta CW / Winkeyer	CW / WinKeyer 포트
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	비움 = PTT가 다른 포트의 DTR/RTS이면 PTT 포트(예: COM5 인터페이스: DTR = CW, RTS = PTT), 아니면 CAT 포트.
 Velocità CW (WPM)	CW 속도(WPM)
@@ -684,15 +701,9 @@ STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma asp
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	허용 밴드로 돌아오면 OPER 복귀(프로그램이 STBY로 바꿨고 경보가 없을 때만)
 Avvisa quando la banda non è del contest aperto (solo avviso)	열린 콘테스트의 밴드가 아니면 경고(경고만)
 Rotore	로테이터
-Tipo	종류
-ya-rot = YA-ROT sullo stesso PC (UDP 127.0.0.1:12000, con la posizione di ritorno); pstrotator = PstRotator; n1mm = formato N1MM (12040). Alt+L gira verso la stazione, Alt+Maiusc+L percorso lungo.	ya-rot = 같은 PC의 YA-ROT(UDP 127.0.0.1:12000, 현재 위치도 받음). pstrotator = PstRotator. n1mm = N1MM 형식(12040). Alt+L은 상대국 쪽으로, Alt+Shift+L은 롱 패스로 돌립니다.
-Modello Hamlib rotore	Hamlib 로테이터 모델
-Porta rotore	로테이터 포트
-Indirizzo UDP	UDP 주소
-Corsa massima (gradi)	최대 회전 범위(도)
-360 = rotore senza overlap. Fino a 450 per i rotori con overlap (es. Yaesu G-450/G-1000 con GS-232, SPID): il programma prende la strada più breve, anche oltre 360°. Vale per GS-232, SPID, EasyComm e Hamlib (verifica che il modello Hamlib accetti più di 359°); PstRotator e YA-ROT gestiscono l'overlap da sé.	360 = 오버랩 없는 로테이터. 오버랩이 있는 로테이터는 450까지(예: GS-232를 쓰는 Yaesu G-450/G-1000, SPID): 360°를 넘더라도 가장 짧은 길로 돌립니다. GS-232, SPID, EasyComm, Hamlib에 적용됩니다(Hamlib 모델이 359° 초과를 받아들이는지 확인하세요). PstRotator와 YA-ROT는 오버랩을 스스로 처리합니다.
-Rotazione automatica	자동 회전
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	선택 사항: 입력을 잠깐 멈추면 로테이터가 콜사인의 로케이터(입력란, 콜 히스토리, KST 채팅) 쪽으로 돕니다. Alt+L로 직접 할 수도 있습니다.
+Rotori d'antenna…	안테나 로테이터…
+Rotori	로테이터
+Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.	로테이터 1~4대. 밴드, 금지 구간, 오버랩, 메인 창의 패널을 설정합니다. 설정 › 안테나 로테이터 메뉴에서도 열 수 있습니다.
 nessuna radio	무선기 없음
 porta COM / USB (Hamlib)	COM / USB 포트(Hamlib)
 Icom in rete LAN	LAN 연결 Icom
@@ -879,6 +890,9 @@ Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} =
 A capo automatico	자동 줄 바꿈
 A capo prima e dopo ogni macro RTTY (consigliato)	모든 RTTY 매크로 앞뒤에서 줄 바꿈(권장)
 Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.	MMTTY와 콘테스트 프로그램처럼: 송신할 때마다 수신 측에서 새 줄로 시작합니다. 텍스트 안의 {CR} = 그 자리에서 줄 바꿈.
+Riquadro del testo libero	자유 텍스트 입력란
+Trasmetti mentre scrivo	입력하면서 송신
+Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.	첫 글자에서 PTT가 켜지고 글자가 곧바로 나갑니다. Enter는 마지막 글자 뒤에 끝내고, Esc는 멈춥니다. 꺼짐: 다 입력한 뒤 Enter로 보냅니다.
 Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe	WavPTT 방식의 음성(SSB): 키마다 WAV 파일 하나. 송신 중에 누르면 대기열에 들어감(50 ms, PTT 유지). Esc로 중단
 Volume	볼륨
 Logaritmico: 0 = silenzio, 1 ≈ file così com'è, 50 ≈ ×32, 100 = ×1000; i picchi oltre il massimo vengono limitati.	로그 단위: 0 = 무음, 1 ≈ 파일 그대로, 50 ≈ ×32, 100 = ×1000. 최대를 넘는 피크는 제한됩니다.
@@ -960,7 +974,7 @@ macro (CW, RTTY) o messaggi vocali (SSB)	매크로(CW, RTTY) 또는 음성 메�
 ferma la trasmissione (anche TUNE e CQ automatico)	송신 중지(TUNE과 자동 CQ도)
 tune (solo CW)	TUNE(CW만)
 PagSu / PagGiù	PgUp / PgDn
-velocità CW +2 / −2 WPM	CW 속도 +2 / −2 WPM
+velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)	CW 속도 +2 / −2 WPM(마우스: TUNE 옆의 −와 + 또는 휠)
 velocità CW −2 / +2 WPM	CW 속도 −2 / +2 WPM
 Ctrl+K o Alt+K	Ctrl+K 또는 Alt+K
 in CW tastiera CW (Invio chiude, Esc ferma); in RTTY il riquadro del testo libero	CW에서는 CW 키보드(Enter로 닫기, Esc로 중지), RTTY에서는 자유 텍스트 상자
@@ -981,9 +995,9 @@ Ctrl+Maiusc+N	Ctrl+Shift+N
 riduzione del rumore in SSB (RNNoise): accende / spegne — si sente solo dalle cuffie collegate al PC	SSB 잡음 감소(RNNoise): 켜기 / 끄기 — PC에 연결된 헤드폰에서만 들림
 gira il rotore verso la stazione	로테이터를 상대국 쪽으로 돌리기
 Ctrl+Maiusc+B	Ctrl+Shift+B
-ferma il rotore	로테이터 멈추기
+ferma tutti i rotori	모든 로테이터 정지
 Alt+L / Alt+Maiusc+L	Alt+L / Alt+Shift+L
-rotore verso la stazione / percorso lungo	로테이터를 상대국 쪽으로 / 롱 패스
+rotori della banda verso la stazione / percorso lungo	해당 밴드의 로테이터를 상대국 방향으로 / 롱 패스
 CLUSTER E BAND MAP	클러스터와 밴드맵
 band map: appare / scompare	밴드맵: 표시 / 숨김
 Ctrl+Su / Ctrl+Giù	Ctrl+↑ / Ctrl+↓
@@ -1063,7 +1077,7 @@ Personalizzata (altrimenti automatica secondo lo schermo)	사용자 지정(아�
 Personalizzata: ogni pannello nella zona scelta; più pannelli nella stessa zona diventano schede. I divisori tra le zone si trascinano col mouse e le misure restano.	사용자 지정: 각 패널을 고른 영역에 둡니다. 같은 영역에 여러 패널이 있으면 탭이 됩니다. 영역 사이 구분선은 마우스로 끌 수 있고 크기가 유지됩니다.
 Il testo RTTY/CW compare solo nei modi digitali e in CW col decoder; il QTC solo nei contest che li prevedono.	RTTY/CW 텍스트는 디지털 모드와 디코더를 쓰는 CW에서만 나타나고, QTC는 QTC가 있는 콘테스트에서만 나타납니다.
 Ripristina le zone di serie	기본 영역 복원
-Scrivi: i caratteri partono subito	입력하세요: 글자가 바로 송출됩니다
+Scrivi: il testo parte subito	입력하세요: 텍스트가 곧바로 나갑니다
 Tastiera CW	CW 키보드
 PTT chiuso · Invio o Ctrl+K: chiudi dopo l'ultimo carattere · Esc: ferma subito	PTT 켜짐 · Enter 또는 Ctrl+K: 마지막 글자 뒤에 닫기 · Esc: 바로 중지
 Macro {0} {1}	{0} 매크로 {1}
@@ -1142,6 +1156,7 @@ Multi-op: il master non risponde, il progressivo è quello di questo PC e può r
 Rotella sopra una cifra = sintonizza la radio di quella cifra	숫자 위에서 휠 = 그 자릿수로 무선기 동조
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	클릭: 콘테스트의 다음 모드(HF에서는 RTTY도) · 오른쪽 클릭: 모든 모드(CW, SSB, RTTY, PSK, FT8, FT4, FM) · 또는 콜사인 입력란에 RTTY, CW, SSB…를 쓰고 Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	튜닝용 반송파(초는 설정 › 무선기). 다시 누르거나 ESC로 중지합니다.
+Velocità CW: − e + cambiano di 1 WPM, la rotella anche; PagSu / PagGiù di 2	CW 속도: −와 +는 1 WPM씩, 휠도 같음. PgUp / PgDn은 2씩
 Nuovo contest…	새 콘테스트…
 Apri log…	로그 열기…
 Log di stazione	국 로그
@@ -1477,6 +1492,9 @@ Mostra tutto (togli i filtri)	모두 보기(필터 해제)
 Filtri ({0})	필터({0})
 Filtri attivi: {0} spot nascosti (gli spazi liberi per il CQ li contano lo stesso)	필터 켜짐: 스폿 {0}개 숨김(CQ용 빈 자리 계산에는 여전히 포함)
 Filtri della band map e del panadapter	밴드맵과 팬어댑터 필터
+Togli {0}	{0} 지우기
+Togli tutti gli spot dei {0}	{0}의 스폿 모두 지우기
+Togli tutti gli spot	모든 스폿 지우기
 Nessuno spot da mostrare: {0} nascosti dai filtri.	표시할 스폿 없음: 필터로 {0}개 숨김.
 Nessuno spot su questa banda.	이 밴드에 스폿이 없습니다.
 Cluster non collegato (in collegamento…).	클러스터 연결 안 됨(연결 중…).
@@ -1499,6 +1517,7 @@ Impostazioni › Radio, keyer e audio: trasmissione AFSK o FSK, ritardi, larghez
 Decoder mostrato nel testo ricevuto: C (DeepRTTY), A o B	수신 텍스트에 표시할 디코더: C(DeepRTTY), A 또는 B
 Decoder	디코더
 Aiuti	보조 기능
+Cancella il testo	텍스트 지우기
 Serie, es. 12/7	시리즈, 예: 12/7
 Prepara dal log	로그에서 준비
 Manda tutto	모두 보내기
@@ -1712,6 +1731,57 @@ Cumulati: {0} QSO · {1} punti{2}	누계: QSO {0}개 · {1}점{2}
  · punteggio {0}	 · 총점 {0}
 ora non ancora arrivata	아직 오지 않은 시간
 Log precedente alla stessa ora: {0} QSO · {1} punti	이전 로그의 같은 시간: QSO {0}개 · {1}점
+YA-ROT su questo PC (UDP)	이 PC의 YA-ROT(UDP)
+YA-ROT server in rete (rotctld)	네트워크의 YA-ROT 서버(rotctld)
+Stazione remota (IP-TRX-CTRL)	원격 국(IP-TRX-CTRL)
+PstRotator (UDP)	PstRotator(UDP)
+Formato N1MM (UDP)	N1MM 형식(UDP)
+di serie	기본
+verde	초록
+viola	보라
+Rotori d'antenna	안테나 로테이터
+Opzioni	옵션
+Pannello	패널
+Mostra il pannello dei rotori	로테이터 패널 표시
+Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	무선기 표시줄 아래의 한 줄이며 로테이터가 하나 이상 있을 때만 나옵니다: 위치, 목표, → DX, 롱 패스, STOP, 각도 직접 입력. 패널이 없어도 Alt+L, Alt+Shift+L, Ctrl+Shift+B(모두 STOP)는 쓸 수 있습니다.
+Rotazione automatica	자동 회전
+Gira da solo verso la stazione quando il suo locatore è noto	상대국의 로케이터를 알면 그쪽으로 자동 회전
+Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	선택 사항: 입력을 잠깐 멈추면 로테이터가 콜사인의 로케이터(입력란, 콜 히스토리, KST 채팅) 쪽으로 돕니다. Alt+L로 직접 할 수도 있습니다.
+Rotore bloccato (secondi)	로테이터 걸림(초)
+Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	로테이터에 지시했는데 이 시간 동안 위치가 바뀌지 않으면 프로그램이 정지시키고 알려 줍니다. 0 = 감시 꺼짐.
+Giro più lungo (secondi)	최장 회전 시간(초)
+Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	이 시간이 지나면 로테이터는 무조건 멈춥니다. 느린 로테이터는 한 바퀴에 60~100초가 걸립니다. 0 = 감시 꺼짐.
+Rotore {0}	로테이터 {0}
+Acceso	켜짐
+Tipo	종류
+YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	이 PC의 YA-ROT: YA-ROT에서 «PstRotator» 수신을 켜야 합니다. YA-ROT 서버: 첫 번째 로테이터는 포트 4533, 두 번째는 4534… 원격 국: 무선기와 같은 연결을 씁니다(서버 0.6.5 이상).
+Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	짧게, 예: «HF» 또는 «144». 비움 = 종류의 이름. 원격 국은 서버에 적힌 이름.
+Colore	색
+Lancetta e lobo sulla mappa.	지도의 바늘과 로브.
+Porta COM	COM 포트
+Modello Hamlib	Hamlib 모델
+Indirizzo (host:porta)	주소(호스트:포트)
+Vuoto = indirizzo di serie del tipo.	비움 = 해당 종류의 기본 주소.
+Rotore del server	서버의 로테이터
+«Tutti» muove insieme i rotori della stazione remota, con gli scostamenti impostati sul server.	«전체»는 원격 국의 로테이터를 서버에 설정된 오프셋을 적용해 함께 돌립니다.
+Scostamento con «Tutti» (gradi)	«전체»일 때의 오프셋(도)
+Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.	여러 로테이터를 함께 돌릴 때 더하는 각도: 거꾸로 설치한 안테나는 180. 따로 지시하면 로테이터는 지시한 방향으로 갑니다.
+Correzione della lettura (gradi)	읽은 값 보정(도)
+Azimut vero = letto + correzione, per un rotore montato storto o tarato male.	실제 방위각 = 읽은 값 + 보정. 비뚤게 설치했거나 교정이 맞지 않는 로테이터용.
+Inizio della corsa (gradi)	회전 범위 시작(도)
+Fine della corsa (gradi)	회전 범위 끝(도)
+360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.	360 = 오버랩 없는 로테이터. 오버랩이 있는 로테이터(GS-232, SPID, EasyComm, Hamlib)는 450까지: 프로그램이 가장 짧은 경로를 택합니다. 회전 범위와 회전 끝 지점은 직접 제어하는 로테이터에 적용됩니다. YA-ROT, PstRotator, 원격 서버는 회전 범위를 스스로 관리합니다.
+Fine corsa	회전 끝 지점
+a Sud (il rotore attraversa il nord)	남쪽(로테이터가 북쪽을 지나감)
+Settori vietati	금지 구간
+Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.	시계 방향으로 시작-끝, «;»로 구분: 로테이터가 그쪽으로 가지 않으며, 직접 제어할 때는 지나가지도 않습니다(철탑, 나무, 케이블). YA-ROT, PstRotator, N1MM, 원격 서버에서는 목표만 확인합니다.
+Larghezza del lobo (gradi)	로브 폭(도)
+Solo per il disegno sulla mappa.	지도에 그릴 때만 씁니다.
+bidirezionale (dipolo rotativo): basta mezzo giro	양방향(회전 다이폴): 반 바퀴면 충분
+Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L은 사용 중인 밴드의 로테이터만 돌립니다. 선택 없음 = 모든 밴드.
+Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	로테이터 {0}: 금지 구간은 이렇게 씁니다: 300-20; 90-110
+Rotore {0}: scegli la porta COM	로테이터 {0}: COM 포트를 고르세요
+Rotore {0}: la fine della corsa dev'essere dopo l'inizio	로테이터 {0}: 회전 범위의 끝은 시작보다 뒤여야 합니다
 Croce di sintonia: mark in orizzontale, space in verticale. Due ellissi dritte e in croce = sintonia giusta; inclinate = sposta la radio (o clic sulla cascata a metà fra le due tracce)	동조 십자: 마크는 가로, 스페이스는 세로. 두 타원이 똑바로 십자로 교차 = 올바른 동조. 기울어짐 = 무선기를 움직이세요(또는 워터폴에서 두 줄 사이 가운데를 클릭)
 Invia di nuovo anche i QSO già inviati	이미 보낸 QSO도 다시 보내기
 Invia	보내기
@@ -1744,6 +1814,29 @@ blu notte	밤하늘 파랑
 Scambio	교환 정보
 Mio call	내 콜
 Suo call	상대 콜
+Sblocca ROS	SWR 잠금 해제
+gradi	도
+Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	원격 무선기의 필터 폭: 무선기의 실제 값을 표시합니다. 클릭하면 변경
+Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	SWR이 높아 서버가 송신을 멈췄습니다. 안테나를 확인한 뒤 잠금을 해제하세요
+STOP	STOP
+Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento	제어할 로테이터. «전체» = 사용 중인 밴드의 로테이터, 각각의 오프셋 적용
+Gira verso la stazione nel campo nominativo (Alt+L)	콜사인 입력란의 국 쪽으로 돌리기(Alt+L)
+Percorso lungo (Alt+Maiusc+L)	롱 패스(Alt+Shift+L)
+Ferma tutti i rotori (Ctrl+Maiusc+B)	모든 로테이터 정지(Ctrl+Shift+B)
+Scrivi i gradi e premi Invio	각도를 입력하고 Enter를 누르세요
+Rotore: scrivi un numero da 0 a 360	로테이터: 0에서 360 사이의 숫자를 입력하세요
+Gira solo questo rotore verso la stazione nel campo nominativo	이 로테이터만 콜사인 입력란의 국 쪽으로 돌리기
+Ferma solo questo rotore	이 로테이터만 정지
+BLOCCATO	걸림
+OVERLAP	OVERLAP
+Fermato: la posizione non cambiava	정지함: 위치가 바뀌지 않았습니다
+Fermato: girava da troppo tempo	정지함: 너무 오래 돌았습니다
+Alt+L muove questo rotore	Alt+L이 이 로테이터를 돌립니다
+Non serve la banda in uso: Alt+L non lo muove	사용 중인 밴드용이 아님: Alt+L로 움직이지 않습니다
+Radio remota	원격 무선기
+Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	안테나 튜너: 무선기가 지원을 알리지 않거나 서버가 0.6.3 이전 버전입니다
+Accordatore d'antenna inserito: clic per escluderlo	안테나 튜너 켜짐: 클릭하면 끕니다
+Accordatore d'antenna escluso: clic per inserirlo	안테나 튜너 꺼짐: 클릭하면 켭니다
 Il contest è iniziato	콘테스트가 시작되었습니다
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	로그에 시작({1} UTC) 전에 한 {0}.\n\n보관하면 로그에서 빠지고 일련번호가 001부터 다시 시작합니다. 로그의 전체 사본이 디스크의 원본 옆에 남습니다. 시작 후에 한 QSO는 이미 보낸 번호 그대로 로그에 남습니다.
 c'è 1 QSO fatto	QSO가 1개 있습니다
@@ -2594,6 +2687,8 @@ server IP-TRX-CTRL non collegato	IP-TRX-CTRL 서버 연결 안 됨
 IP-TRX-CTRL: solo ascolto (trasmette {0})	IP-TRX-CTRL: 수신만(송신은 {0})
 IP-TRX-CTRL: trasmissione non permessa{0}	IP-TRX-CTRL: 송신이 허용되지 않음{0}
 CW attraverso IP-TRX-CTRL{0}	IP-TRX-CTRL을 통한 CW{0}
+il server non ha questo rotore (serve IP-TRX-CTRL 0.6.5 o successivo, con i rotori impostati)	서버에 이 로테이터가 없습니다(로테이터가 설정된 IP-TRX-CTRL 0.6.5 이상 필요)
+sei in solo ascolto: i rotori remoti si possono solo fermare	수신만 하는 상태입니다: 원격 로테이터는 정지만 할 수 있습니다
 Risposta di sessione non valida	잘못된 세션 응답
 Il server non conosce la chiave di abbinamento	서버가 페어링 키를 모름
 Risposta di abbinamento non valida	잘못된 페어링 응답

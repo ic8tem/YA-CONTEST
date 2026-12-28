@@ -145,6 +145,8 @@ Mula itaas pababa:
 - **Button ng mode**. Click: susunod na mode sa mga mode ng contest; sa HF, dumadaan din ito sa RTTY kahit hindi ito saklaw ng contest (may paalalang 0 puntos ang mga QSO). Right-click: lahat ng mode (CW, SSB, RTTY, PSK, FT8, FT4, FM). Ang mode na hindi saklaw ng regulasyon ay may markang «non previsto dal regolamento: QSO a 0 punti» (hindi saklaw ng regulasyon: QSO na 0 puntos).
 - **RUN / S&P**. Click: lumilipat mula sa isa patungo sa isa (o Alt+U). Sa RUN, dilaw ang button.
 - **TUNE**: carrier para sa pag-tune (kabanata 10). Habang nagtu-tune, nagbabago ang kulay ng button at binibilang nito ang mga segundo.
+- **− 28 WPM +** (sa CW lamang, sa tabi ng TUNE): bilis ng CW gamit ang mouse, 1 WPM bawat click o sa gulong ng mouse; 2 sa PgUp / PgDn.
+- **Panel ng istasyon** (opsiyonal): isang linya sa ilalim ng strip, kung may rotator lamang (kabanata 10, «Mga rotator») o remote na radyo gamit ang IP-TRX-CTRL.
 - **Kalagayan ng radyo**: pangalan ng radyo at kalagayan ng koneksyon, split, RIT, keyer at bilis ng CW, azimuth ng rotator, at anumang error ng RTTY.
 - **Mga banda ng contest** (sa kanan, hanggang 10). Naka-highlight ang bandang ginagamit; para sa call sign na tina-type mo, may kulay ang ibang banda: multiplier, bago, dupe (may guhit). Click sa isang banda: QSY sa huling frequency na ginamit sa bandang iyon sa kasalukuyang mode, kung wala ay sa isang karaniwang frequency.
 
@@ -513,6 +515,8 @@ Sa DTR/RTS, kung ginagamit ng PTT ang parehong linya ng keyer, hindi gumagamit n
 
 **Bilis.** PgUp / PgDn: ±2 WPM, agad din sa keyer (mula 10 hanggang 60 WPM). Nananatiling naka-save ang bilis. Sa mga macro, binabago ito ng `<` at `>` para sa isang bahagi.
 
+**CW sa pamamagitan ng CAT.** Ipinapadala rin sa keyer ng radyo ang bilis ng YA-CONTEST, kung tinatanggap nito ang command; kung hindi, mananatili ang nakatakda sa radyo. Buong salita lang ang ipinapadala ng mga **Yaesu** (hal. FTDX10, FT-891): ang tina-type mo sa CW keyboard ay lumalabas sa pagpindot ng space o pagkatapos ng maikling paghinto, at hinihintay ng bawat salita na matapos ang nauna. Tumatanggap din ng paisa-isang titik ang mga Icom, Kenwood at Elecraft. Sa **CW keyboard sa pamamagitan ng CAT** (Mga setting › Radyo, keyer at audio) pinipili kung: awtomatiko, bawat titik, buong salita. Kung may hindi gumagana, i-on ang **Detalyadong log**: sinasabi ng file na `dettaglio.log` sa folder na diagnosi kung ano ang lumabas, kailan at anong error ang nangyari.
+
 **Weight.** **Peso del CW** (Weight ng CW): 50 = normal (dash = 3 dot), mas mataas = mas mabibigat na tanda, mula 25 hanggang 75. Para sa DTR/RTS, WinKeyer at audio.
 
 Agad na pinahihinto ng **Esc** ang pagpapadala, nasaan man ang focus.
@@ -524,9 +528,9 @@ Lumalabas ang naipadalang teksto nang pula sa panel na **Testo ricevuto** (Natan
 Sa CW lamang. Ang **Ctrl+K** o **Alt+K** ay nagbubukas ng maliit na window na **Tastiera CW** (CW keyboard):
 
 - sa pagbukas, isinasara ang PTT (matapos suriin ang multi-operator at amplifier);
-- bawat karakter na isinusulat mo ay agad na lumalabas; hindi binabawi ng pagbura ang naipadala na;
+- bawat karakter na isinusulat mo ay agad na lumalabas (sa CW sa pamamagitan ng CAT ng mga Yaesu, bawat salita); hindi binabawi ng pagbura ang naipadala na;
 - ang **Enter**, o muling **Ctrl+K** / **Alt+K**, ay nagsasara ng maliit na window pagkatapos ng huling karakter sa pila at binubuksan ang PTT;
-- agad na pinahihinto ng **Esc** ang pagpapadala at isinasara;
+- agad na pinahihinto ng **Esc** ang pagpapadala at isinasara, kahit habang hinihintay ang huling salita;
 - lumalabas nang pula ang naipadalang teksto sa Testo ricevuto (Natanggap na teksto), habang lumalabas.
 
 Sa RTTY, inililipat naman ng **Ctrl+K** / **Alt+K** ang cursor sa kahon ng malayang teksto (tingnan ang kabanata ng RTTY).
@@ -592,6 +596,8 @@ Sa ilalim ng natanggap na teksto, sa RTTY lamang, may kahong 2–3 linya para ma
 | Shift+Enter | bagong linya sa loob ng kahon, nang hindi nagpapadala |
 | Esc | inaalisan ng laman ang kahon |
 | Ctrl+K, Alt+K | sa RTTY, inililipat ang cursor sa kahon |
+
+**Magpadala habang nagta-type** (opsiyonal, window ng mga macro, seksyong RTTY): nagsasara ang PTT sa unang karakter at agad na lumalabas ang mga titik, nang hindi hinihintay ang Enter. Tinatapos ng **Enter** (o **TX**) pagkatapos ng huling titik, pinahihinto ng **Esc** ang lahat; pagkalipas ng 20 segundo nang walang pagta-type, kusang natatapos ang pagpapadala. Hindi binabawi ng pagbura ang naipadala na. Sa FSK, kapag hindi ka nagta-type, lumalabas ang mga idle na karakter na nagpapanatiling naka-lock sa tumatanggap; sa AFSK, grupo-grupong lumalabas ang teksto at walang tono sa mga paghinto.
 
 ### Pagtanggap
 
@@ -660,6 +666,8 @@ Ideya ng 2Tone (G3YYD). Sa isang contest, inuulit ang mga call sign at exchange 
 | right-click sa isang salita | titik ↔ numero (hal. «TOO» → «599», «QPQ» → «101»); muli, bumabalik gaya ng natanggap |
 
 Ang mga salitang na-convert sa right-click ay lumalabas na kulay-kahel.
+
+**Pagbura ng teksto.** Sa CW, ang **right-click** sa Natanggap na teksto, at sa RTTY ang right-click na malayo sa mga salita, ay nagbubukas ng menu na **Burahin ang teksto**.
 
 **Mga callsign na nakapila.** Habang kausap mo ang isang istasyon, ang **Ctrl + click** sa ibang callsign ay naglalagay nito sa pila, sa linyang nasa itaas ng malayang teksto, na may mga kulay ng band map. Sa RUN, kapag nai-log ang QSO, kusang pumapasok sa field ang susunod; sa Enter (ESM) iisang mensahe ang ipinapadala kapalit ng F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Click sa nakapilang callsign: sa field agad; right-click: aalisin. Hindi isinasama ang mga nakausap na; kapag nagpalit ng mode, o ng frequency nang higit sa 1 kHz, nabubura ang linya.
 
@@ -858,6 +866,13 @@ Gamit ang **IP-TRX-CTRL** (programa ni IC8TEM), ang isang PC sa tabi ng radyo ay
 
 > ⚠ Mahalaga: Ang audio ng remote na radyo ay maririnig lamang sa headphone o speaker na **nakakonekta sa PC**. Malayo ang radyo: ang headphone jack at speaker nito ay nasa istasyon.
 
+**Mga kontrol ng remote na radyo.** Sa panel sa ilalim ng strip ng radyo, habang nakakonekta ang server, naroon ang:
+- **ATU**: antenna tuner ng radyo, naka-on o naka-off (server 0.6.3 o mas bago; hindi magagamit kung hindi ito inihahayag ng radyo);
+- **FIL**: ang totoong lapad ng filter sa radyo; i-click para palitan;
+- **I-unlock ang SWR**: lumalabas kapag pinahinto ng server ang pagpapadala dahil sa mataas na SWR. Suriin ang antenna, saka i-unlock.
+
+Kung available ang antenna tuner, sinisimulan ng button na **TUNE** ang pag-tune ng remote na radyo. Sa server na **0.6.3**, maaaring harangin ng pag-tune ang pagpapadala nang ilang minuto: i-update ang server sa 0.6.4. Ang mga rotator ng remote na istasyon ay nasa seksyong «Mga rotator» (server 0.6.5 o mas bago).
+
 **Walang QSY habang nagpapadala.** Habang nagpapadala (PTT ng programa o radyong nagpapadala ayon sa server), hindi nagbabago ang frequency, mode at split: sinasabi ito ng programa sa isang babala. Tinatanggihan din ito ng server (opsyong «walang pagbabago ng frequency habang nagpapadala» ng IP-TRX-CTRL).
 
 **Ihanda ang server (minsan lang).**
@@ -1049,7 +1064,7 @@ Seksyong **Amplificatore** (Amplifier) ng window ng radyo:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM serye S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, o network |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, o network |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, o network |
 | FlexRadio PowerGenius XL | network |
@@ -1138,19 +1153,36 @@ Mga daglat: **SP5** = i-off ang amplifier nang 5 minuto at subukan ulit; **RPA**
 
 ### Mga rotator
 
+Isa hanggang apat na rotator, sa **Mga setting › Mga antenna rotator…**. Kusang nagiging rotator 1 ang rotator na na-configure sa mga naunang bersyon. Kung walang rotator, mananatiling tulad ng dati ang pangunahing window.
+
 | Uri | Koneksyon |
 |---|---|
-| hamlib | Hamlib model ng rotator, port |
-| gs232, spid, easycomm, prosistel, dcu1 | serial port |
-| ya-rot | YA-ROT sa parehong PC: mga UDP command sa port 12000 at ibinabalik na posisyon sa 12001 (sa YA-ROT dapat naka-on ang pakikinig na «PstRotator»); puwedeng nasa likod ng YA-ROT ang kahit anong rotator |
-| pstrotator | mga UDP command sa PstRotator (default 127.0.0.1:12000) |
-| n1mm | UDP format ng N1MM (port 12040) |
+| YA-ROT sa PC na ito | mga UDP command sa port 12000 at ibinabalik na posisyon sa 12001 (sa YA-ROT dapat naka-on ang pakikinig na «PstRotator») |
+| YA-ROT server sa network | rotctld protocol: port 4533 para sa unang rotator, 4534 para sa ikalawa… |
+| Remote na istasyon (IP-TRX-CTRL) | rotator 1–4 ng server, o lahat nang sabay-sabay, sa koneksyon din ng radyo (server 0.6.5 o mas bago) |
+| Hamlib | Hamlib model ng rotator at port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | serial port |
+| PstRotator | mga UDP command (default 127.0.0.1:12000) |
+| N1MM format | UDP, port 12040 |
 
-**Awtomatikong pag-ikot** (opsiyonal, kahon sa Impostazioni › Radio (Mga setting › Radyo), tab na Rotore (Rotator)): kapag kilala ang locator ng istasyon sa field ng call sign (tina-type, mula sa call history o mula sa KST chat), pagkalipas ng 1,2 segundo nang walang pagta-type, kusang iikot ang rotator patungo rito; hindi ito gumagalaw para sa pagkakaibang mas mababa sa 3°.
+**Para sa bawat rotator**: pangalan, kulay (karayom at lobe sa mapa), **mga bandang sakop** (walang tsek = lahat), lapad ng lobe, antenna na dalawang direksyon, pagtatama ng basa, **offset** kapag sabay-sabay na iniikot (180 = antenna na baligtad ang pagkakabit).
 
-Ang **Alt+L** ay umiikot ng rotator patungo sa istasyon sa field ng call sign (mula sa azimuth ng bansa o mula sa locator); **Alt+Shift+L** long path. Lumalabas ang azimuth sa kalagayan ng radyo at sa mapa ng mga locator.
+**Panel.** Isang linya sa ilalim ng strip ng radyo: sa kaliwa ang rotator na kinokontrol (**Lahat** = mga rotator ng ginagamit na banda), ang mga degree na manu-manong itina-type, **→ DX**, **LP** (long path) at **STOP**; pagkatapos ay isang kahon bawat rotator na may compass rose, posisyon, destinasyon at, kung mahigit sa isa, ang sariling **→ DX** at **STOP** nito. Ino-off ito mula sa tab na **Mga opsyon**.
 
-**Mga rotator na may overlap.** May mga rotator na umiikot nang higit sa isang buong ikot, hanggang 450° (hal. Yaesu G-450/G-800/G-1000 na may GS-232, maraming SPID). Sa **Impostazioni › Radio, linguetta Rotore** (Mga setting › Radyo, tab na Rotator), ang **Corsa massima (gradi)** (Pinakamalaking ikot, degree) ay mula 360 (default: walang overlap) hanggang 450. Lampas sa 360, kinukuha ng programa ang **pinakamaikling daan** mula sa kasalukuyang posisyon: kung nasa 400° ang antenna (ibig sabihin 40° sa overlap) at humingi ka ng 30°, pupunta ang rotator sa 390° sa halip na bumalik nang 370°; mula 350° papuntang 10° dumaraan ito sa hilaga at humihinto sa 370°. Ang destinasyong lalampas sa ikot kapag dinagdagan ng 360° ay mananatiling normal. Kung hindi sinasabi ng rotator ang posisyon nito, ang huling iniutos ang ginagamit. Para ito sa gs232, spid, easycomm at hamlib (para sa Hamlib, tiyaking tumatanggap ang modelo ng higit sa 359°); kusang hinahawakan ng PstRotator at YA-ROT ang overlap, ang prosistel at dcu1 ay nananatili sa pagitan ng 0 at 360°.
+| Key | Ginagawa |
+|---|---|
+| Alt+L / Alt+Shift+L | iniikot ang mga rotator ng banda papunta sa istasyon sa field ng call sign / long path |
+| Ctrl+Shift+B | **pinahihinto ang lahat ng rotator** |
+
+**Mga bawal na sektor.** Isinusulat sa degree, pakanan (clockwise) at pinaghihiwalay ng «;»: `300-20; 90-110`. Hindi pumupunta roon ang rotator at, kung direktang kinokontrol, pumipili ito ng daang hindi tumatawid doon; kung wala, hindi ito gagalaw at sasabihin ito ng programa. Sa YA-ROT, PstRotator, N1MM format at remote na server, destinasyon lang ang sinusuri, dahil sila ang nagpapasya sa daan.
+
+**Kaligtasan.** Kung inutusan ang rotator ngunit hindi nagbago ang posisyon sa loob ng 10 segundo, o mahigit 120 segundo na itong umiikot, pinahihinto ito ng programa at nagbababala (**Naka-stuck na rotator** at **Pinakamatagal na ikot**, 0 = naka-off ang pagsusuri). Kailangan ng rotator na nagsasabi ng posisyon nito.
+
+> ⚠ Mahalaga: Ang STOP at mga pagsusuri ng programa ay hindi kapalit ng mga limit switch ng rotator.
+
+**Awtomatikong pag-ikot** (opsiyonal, tab na **Mga opsyon**): kapag kilala ang locator ng istasyon sa field ng call sign (tina-type, mula sa call history o mula sa KST chat), pagkalipas ng 1,2 segundo nang walang pagta-type, kusang iikot ang rotator patungo rito; hindi ito gumagalaw para sa pagkakaibang mas mababa sa 3°.
+
+**Saklaw ng ikot at overlap.** Bilang default, mula 0 hanggang 360° ang simula at dulo ng saklaw ng ikot. May mga rotator na umiikot nang higit sa isang buong ikot, hanggang 450° (hal. Yaesu G-450/G-800/G-1000 na may GS-232, maraming SPID): kapag lampas sa 360 ang **Dulo ng saklaw ng ikot**, kinukuha ng programa ang **pinakamaikling daan** mula sa kasalukuyang posisyon. Kung nasa 400° ang antenna (ibig sabihin 40° sa overlap) at humingi ka ng 30°, pupunta ang rotator sa 390° sa halip na bumalik nang 370°; mula 350° papuntang 10° dumaraan ito sa hilaga at humihinto sa 370°. Para ito sa GS-232, SPID, EasyComm at Hamlib (tiyaking tumatanggap ang modelo ng higit sa 359°). Ang **Hangganan ng ikot sa Timog** ay para sa mga rotator na tumatawid sa hilaga. Kusang hinahawakan ng YA-ROT, PstRotator at remote na server ang saklaw ng ikot.
 
 ### SO2R: OTRSP na device
 
@@ -1476,7 +1508,7 @@ Sa OK, muling binubuksan ang contest at kinukuwenta muli ang puntos.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP na device): Dispositivo (default wala), Porta COM del dispositivo, Velocità (9600), Cuffie (default ang radyong may focus lamang), Banda al dispositivo (naka-off) at ang button na **Prova manuale…** (Manu-manong pagsubok…). Mga detalye sa kabanata 10, «SO2R: OTRSP na device».
 
-**Rotore** (Rotator): Tipo, Modello Hamlib rotore, Porta rotore, Indirizzo UDP (default 127.0.0.1:12000), Corsa massima (degree, 360–450, default 360: lampas sa 360 ang overlap, kabanata 10).
+**Mga antenna rotator**: hiwalay na window (**Mga setting › Mga antenna rotator…**), na may tab na Mga opsyon at apat na tab na Rotator (kabanata 10).
 
 ### Rete (Network)
 
@@ -1527,7 +1559,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Alt+E | lumalabas sa programa |
 | Ctrl+A | ipinapakita o itinatago ang band map / cluster |
 | Ctrl+O | mga oras ng aktibidad at mga pahinga (kabanata 5) |
-| Ctrl+B / Ctrl+Shift+B | iniikot ang rotator papunta sa istasyon / pinahihinto ang rotator |
+| Ctrl+B / Ctrl+Shift+B | iniikot ang mga rotator ng banda papunta sa istasyon / pinahihinto ang lahat ng rotator |
 | Ctrl+Shift+F | filter ng radyo makitid / malapad sa CW, RTTY at SSB (kabanata 10) |
 | Ctrl+Shift+N | pagbabawas ng ingay sa SSB (RNNoise) on / off; naririnig lamang sa headphone na nakakonekta sa PC (kabanata 9) |
 | Alt+F3 | spot sa cluster ng callsign sa field (o ng huling QSO) |
@@ -1581,6 +1613,9 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | click | call sign sa Check partial | sa field ng call sign |
 | click | spot | QSY, call sign, S&P |
 | click / Shift+click / right-click | Testo ricevuto | call sign / exchange / titik ↔ numero |
+| right-click | Natanggap na teksto sa CW, o malayo sa mga salita sa RTTY | menu na «Burahin ang teksto» |
+| right-click | band map | inaalis ang spot sa ilalim ng mouse, ang mga spot ng banda o lahat |
+| click sa − at +, gulong ng mouse | bilis ng CW sa tabi ng TUNE | ±1 WPM |
 | click, scroll wheel | mga waterfall | mga kabanata 7 at 8 |
 
 ## 17. Mga regulasyon: buwanang pagsuri at mga kasamang contest
@@ -1648,6 +1683,7 @@ Ang YA-CONTEST ay malayang software: GNU General Public License v3.0 o mas bagon
 | Remote na istasyon gamit ang IP-TRX-CTRL | protocol, encryption, pagpapares, codec at scope ng Icom na kinuha mula sa IP-TRX-CTRL ni IC8TEM (AGPL-3.0, muling ginamit ng may-akda sa YA-CONTEST sa ilalim ng GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), mula sa libopus ng Xiph.Org at iba pa |
 | Italab | mula sa PC Controller 1K ni IC8TEM |
+| Pasasalamat | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Audio | miniaudio |
 | Pagbabawas ng ingay sa SSB | RNNoise 0.1.1 ni Jean-Marc Valin, Xiph.Org at Mozilla (BSD-3-Clause, file na `RNNOISE-BSD.txt`) |
 | Mga bansa | cty.dat ni AD1C (country-files.com) |

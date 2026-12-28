@@ -145,6 +145,8 @@ Shora dolů:
 - **Tlačítko druhu provozu**. Klepnutí: další druh provozu z těch, které závod připouští; na KV se prochází i přes RTTY, když ho závod nepřipouští (upozornění připomene, že taková spojení jsou za 0 bodů). Pravé tlačítko: všechny druhy provozu (CW, SSB, RTTY, PSK, FT8, FT4, FM). Druh provozu, který propozice nepřipouštějí, je označen «non previsto dal regolamento: QSO a 0 punti» (propozice nepřipouštějí: spojení za 0 bodů).
 - **RUN / S&P**. Klepnutí: přepíná mezi nimi (také Alt+U). V RUN je tlačítko žluté.
 - **TUNE**: nosná pro ladění (kapitola 10). Během ladění tlačítko mění barvu a počítá sekundy.
+- **− 28 WPM +** (jen v CW, vedle TUNE): rychlost CW myší, 1 WPM na klepnutí nebo kolečkem; PgUp / PgDn o 2.
+- **Panel stanice** (volitelný): jeden řádek pod pruhem, jen když je k dispozici rotátor (kapitola 10, «Rotátory») nebo vzdálený transceiver s IP-TRX-CTRL.
 - **Stav transceiveru**: název transceiveru a stav spojení, split, RIT, klíčovač a rychlost CW, azimut rotátoru, případné chyby RTTY.
 - **Pásma závodu** (vpravo, nejvýše 10). Aktuální pásmo je zvýrazněné; pro psanou značku jsou ostatní pásma obarvena: násobič, nové, duplicitní (přeškrtnuté). Klepnutí na pásmo: QSY na poslední kmitočet použitý na tom pásmu aktuálním druhem provozu, jinak na typický kmitočet.
 
@@ -513,6 +515,8 @@ U DTR/RTS, pokud PTT používá stejnou linku jako klíčovač, samostatné PTT 
 
 **Rychlost.** PgUp / PgDn: ±2 WPM, ihned i na klíčovači (od 10 do 60 WPM). Rychlost zůstane uložená. V makrech ji `<` a `>` mění pro úsek textu.
 
+**CW přes CAT.** Rychlost z YA-CONTEST jde i do klíčovače transceiveru, pokud příkaz přijímá; jinak zůstane ta nastavená na transceiveru. Transceivery **Yaesu** (např. FTDX10, FT-891) vysílají jen celá slova: co napíšete na CW klávesnici, odejde po mezeře nebo po krátké pauze a každé slovo čeká na konec předchozího. Icom, Kenwood a Elecraft přijímají i jednotlivá písmena. **CW klávesnice přes CAT** (Nastavení › Transceiver, klíčovač a zvuk) nabízí volby: automaticky, písmeno po písmenu, po celých slovech. Pokud něco nefunguje, zapněte **Podrobný protokol**: soubor `dettaglio.log` ve složce diagnostiky říká, co odešlo, kdy a s jakou chybou.
+
 **Váha.** **Peso del CW** (Váha CW): 50 = normální (čárka = 3 tečky), vyšší = těžší značky, od 25 do 75. Platí pro DTR/RTS, WinKeyer a audio.
 
 **Esc** okamžitě zastaví vysílání, ať je fokus kdekoli.
@@ -524,9 +528,9 @@ Odvysílaný text se zobrazí červeně v panelu **Testo ricevuto** (Přijatý t
 Jen v CW. **Ctrl+K** nebo **Alt+K** otevře okénko **Tastiera CW** (CW klávesnice):
 
 - při otevření se zapne PTT (po kontrole provozu více operátorů a zesilovače);
-- každý napsaný znak se ihned odvysílá; mazání nevrátí již odvysílané;
+- každý napsaný znak se ihned odvysílá (u CW přes CAT na Yaesu každé slovo); mazání nevrátí již odvysílané;
 - **Enter**, nebo znovu **Ctrl+K** / **Alt+K**, zavře okénko po posledním znaku ve frontě a vypne PTT;
-- **Esc** okamžitě zastaví vysílání a zavře okénko;
+- **Esc** okamžitě zastaví vysílání a zavře okénko, i když se čeká na poslední slovo;
 - odeslaný text se zobrazuje červeně v Testo ricevuto, tak jak odchází.
 
 V RTTY naopak **Ctrl+K** / **Alt+K** přesune kurzor do pole volného textu (viz kapitola RTTY).
@@ -592,6 +596,8 @@ Pod přijatým textem, jen v RTTY, je pole o 2–3 řádcích pro psaní volnéh
 | Shift+Enter | nový řádek uvnitř pole, bez vysílání |
 | Esc | vyprázdní pole |
 | Ctrl+K, Alt+K | v RTTY přesunou kurzor do pole |
+
+**Vysílat při psaní** (volitelné, okno maker, část RTTY): PTT se zapne s prvním znakem a písmena odcházejí hned, bez čekání na Enter. **Enter** (nebo **TX**) ukončí po posledním, **Esc** zastaví vše; po 20 sekundách bez psaní se vysílání ukončí samo. Mazání nevrátí již odvysílané. V FSK, když nepíšete, odcházejí klidové znaky, které udržují protistanici zachycenou; v AFSK odchází text po skupinách a v pauzách není žádný tón.
 
 ### Příjem
 
@@ -660,6 +666,8 @@ Nápad z 2Tone (G3YYD). V závodě se značky a soutěžní kódy opakují («IC
 | pravé tlačítko na slově | písmena ↔ číslice (např. «TOO» → «599», «QPQ» → «101»); znovu — návrat k přijaté podobě |
 
 Slova převedená pravým tlačítkem se zobrazují oranžově.
+
+**Vymazání textu.** V CW **pravé tlačítko** na Přijatém textu a v RTTY pravé tlačítko mimo slova otevře nabídku **Vymazat text**.
 
 **Čekající značky.** Když děláte jednu stanici, **Ctrl + klik** na jinou značku ji zařadí mezi čekající, do řádku nad volným textem, v barvách bandmapy. V RUN po zapsání QSO přejde další sama do pole; s Enter (ESM) se místo F3 vyšle jediná zpráva: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klik na čekající značku: hned do pole; pravé tlačítko: odebrat. Už udělané stanice se nezařadí; při změně módu nebo kmitočtu o více než 1 kHz se řádek vyprázdní.
 
@@ -858,6 +866,13 @@ S **IP-TRX-CTRL** (program od IC8TEM) slouží PC vedle transceiveru jako **serv
 
 > ⚠ Důležité: Zvuk vzdáleného transceiveru je slyšet jen ze sluchátek nebo reproduktorů **připojených k PC**. Transceiver je daleko: jeho konektor sluchátek a jeho reproduktor jsou na stanici.
 
+**Ovládání vzdáleného transceiveru.** V panelu pod pruhem transceiveru jsou, dokud je server připojen:
+- **ATU**: anténní tuner transceiveru, zapnutý nebo vyřazený (server 0.6.3 nebo novější; neaktivní, pokud ho transceiver nehlásí);
+- **FIL**: šířka filtru, kterou transceiver opravdu má; klepnutím ji změníte;
+- **Odblokovat SWR**: objeví se, když server zastavil vysílání kvůli vysokému SWR. Zkontrolujte anténu, pak odblokujte.
+
+Je-li anténní tuner k dispozici, tlačítko **TUNE** spustí ladění vzdáleného transceiveru. Se serverem **0.6.3** může ladění na několik minut zablokovat vysílání: aktualizujte server na 0.6.4. Rotátory vzdálené stanice jsou v části «Rotátory» (server 0.6.5 nebo novější).
+
 **Žádné QSY při vysílání.** Během vysílání (PTT programu nebo transceiver vysílá podle serveru) nelze měnit kmitočet, druh provozu ani split: program to oznámí upozorněním. Server to také odmítne (volba IP-TRX-CTRL «žádné změny kmitočtu při vysílání»).
 
 **Příprava serveru (jednou).**
@@ -1049,7 +1064,7 @@ Sekce **Amplificatore** (Zesilovač) okna transceiveru:
 | Italab (Silent Remote Control ITB) | COM, 115200 |
 | ACOM řada S (500S…2020S) | COM, 9600 |
 | ACOM 2000A | COM, 1200 |
-| SPE Expert 1.3K / 1.5K / 2K-FA | COM 115200, nebo síť |
+| SPE Expert 1.3K / 1.5K / 2K-FA / Taurus | COM 115200, nebo síť |
 | Elecraft KPA500 | COM, 38400 |
 | Elecraft KPA1500 | COM 38400, nebo síť |
 | FlexRadio PowerGenius XL | síť |
@@ -1138,19 +1153,36 @@ Zkratky: **SP5** = vypněte zesilovač na 5 minut a zkuste znovu; **RPA** = sni�
 
 ### Rotátory
 
+Jeden až čtyři rotátory, v **Nastavení › Anténní rotátory…**. Rotátor nastavený v předchozích verzích se sám stane rotátorem 1. Bez rotátorů zůstává hlavní okno stejné jako dřív.
+
 | Typ | Připojení |
 |---|---|
-| hamlib | model rotátoru v Hamlib, port |
-| gs232, spid, easycomm, prosistel, dcu1 | sériový port |
-| ya-rot | YA-ROT na stejném PC: příkazy UDP na portu 12000 a zpětně hlášená poloha na 12001 (v YA-ROT musí být zapnutý poslech «PstRotator»); za YA-ROT může být jakýkoli rotátor |
-| pstrotator | příkazy UDP pro PstRotator (výchozí 127.0.0.1:12000) |
-| n1mm | formát UDP N1MM (port 12040) |
+| YA-ROT na tomto PC | příkazy UDP na portu 12000 a zpětně hlášená poloha na 12001 (v YA-ROT musí být zapnutý poslech «PstRotator») |
+| YA-ROT server v síti | protokol rotctld: port 4533 pro první rotátor, 4534 pro druhý… |
+| Vzdálená stanice (IP-TRX-CTRL) | rotátor 1–4 serveru, nebo všechny společně, stejným spojením jako transceiver (server 0.6.5 nebo novější) |
+| Hamlib | model rotátoru v Hamlib a port |
+| GS-232, SPID, EasyComm, Prosistel, DCU-1 | sériový port |
+| PstRotator | příkazy UDP (výchozí 127.0.0.1:12000) |
+| Formát N1MM | UDP, port 12040 |
 
-**Automatické natáčení** (volitelné, pole v Impostazioni › Radio (Nastavení › Transceiver), karta Rotore (Rotátor)): když je lokátor stanice v poli značky známý (napsaný, z call history nebo z chatu KST), rotátor se po 1,2 sekundy bez psaní sám natočí jejím směrem; při rozdílech pod 3° se nehýbe.
+**Pro každý rotátor**: název, barva (ručička a svazek na mapě), **obsluhovaná pásma** (nic nezaškrtnuto = všechna), šířka svazku, obousměrná anténa, korekce čtení, **posun** pro společné otáčení (180 = anténa namontovaná obráceně).
 
-**Alt+L** natočí rotátor ke stanici v poli značky (podle azimutu země nebo lokátoru); **Alt+Shift+L** dlouhá cesta. Azimut se zobrazí ve stavu transceiveru a na mapě lokátorů.
+**Panel.** Jeden řádek pod pruhem transceiveru: vlevo ovládaný rotátor (**Vše** = rotátory používaného pásma), stupně k ručnímu zadání, **→ DX**, **LP** (dlouhá cesta) a **STOP**; pak pole pro každý rotátor s růžicí, polohou, cílem a, je-li jich víc, s vlastními **→ DX** a **STOP**. Vypíná se na kartě **Možnosti**.
 
-**Rotátory s přesahem (overlap).** Některé rotátory se otáčejí přes celou otáčku, až do 450° (např. Yaesu G-450/G-800/G-1000 s GS-232, mnoho SPID). V **Impostazioni › Radio, linguetta Rotore** (Nastavení › Transceiver, karta Rotátor) jde **Corsa massima (gradi)** (Maximální rozsah (stupně)) od 360 (výchozí: bez přesahu) do 450. Nad 360 program volí **nejkratší cestu** z aktuální polohy: je-li anténa na 400° (tj. 40° v přesahu) a požádáte o 30°, rotátor jde na 390° místo otočení o 370° zpět; z 350° směrem k 10° projde přes sever a zastaví na 370°. Cíl, který by s +360° překročil rozsah, zůstává normální. Pokud rotátor nehlásí svou polohu, platí poslední zadaná. Platí pro gs232, spid, easycomm a hamlib (u Hamlibu ověřte, že model přijímá více než 359°); PstRotator a YA-ROT řeší přesah samy, prosistel a dcu1 zůstávají mezi 0 a 360°.
+| Klávesa | Co dělá |
+|---|---|
+| Alt+L / Alt+Shift+L | natočí rotátory pásma ke stanici v poli značky / dlouhá cesta |
+| Ctrl+Shift+B | **zastaví všechny rotátory** |
+
+**Zakázané sektory.** Zapisují se ve stupních, ve směru hodinových ručiček a oddělené «;»: `300-20; 90-110`. Rotátor do nich nejde, a pokud je ovládán přímo, zvolí cestu, která jimi neprochází; když taková není, nepohne se a program to oznámí. S YA-ROT, PstRotator, formátem N1MM a vzdáleným serverem se kontroluje jen cíl, protože o cestě rozhodují samy.
+
+**Bezpečnost.** Pokud rotátor dostal povel, ale poloha se 10 sekund nemění, nebo se otáčí déle než 120 sekund, program ho zastaví a upozorní (**Zablokovaný rotátor** a **Nejdelší otáčení**, 0 = kontrola vypnuta). Je potřeba rotátor, který hlásí svou polohu.
+
+> ⚠ Důležité: STOP a kontroly programu nenahrazují koncové spínače rotátoru.
+
+**Automatické natáčení** (volitelné, karta **Možnosti**): když je lokátor stanice v poli značky známý (napsaný, z call history nebo z chatu KST), rotátor se po 1,2 sekundy bez psaní sám natočí jejím směrem; při rozdílech pod 3° se nehýbe.
+
+**Rozsah a přesah (overlap).** Začátek a konec rozsahu jsou ve výchozím stavu 0 a 360°. Některé rotátory se otáčejí přes celou otáčku, až do 450° (např. Yaesu G-450/G-800/G-1000 s GS-232, mnoho SPID): je-li **Konec rozsahu** nad 360, program volí **nejkratší cestu** z aktuální polohy. Je-li anténa na 400° (tj. 40° v přesahu) a požádáte o 30°, rotátor jde na 390° místo otočení o 370° zpět; z 350° směrem k 10° projde přes sever a zastaví na 370°. Platí pro GS-232, SPID, EasyComm a Hamlib (ověřte, že model přijímá více než 359°). **Doraz na jihu** je pro rotátory, které procházejí severem. YA-ROT, PstRotator a vzdálený server řídí rozsah samy.
 
 ### SO2R: zařízení OTRSP
 
@@ -1476,7 +1508,7 @@ Po OK se závod znovu otevře a body se přepočítají.
 
 **SO2R (dispositivo OTRSP)** (SO2R (zařízení OTRSP)): Dispositivo (zařízení; výchozí žádné), Porta COM del dispositivo (port COM zařízení), Velocità (rychlost; 9600), Cuffie (sluchátka; výchozí jen transceiver s fokusem), Banda al dispositivo (pásmo do zařízení; vypnuto) a tlačítko **Prova manuale…** (Ruční zkouška…). Podrobnosti v kapitole 10, «SO2R: zařízení OTRSP».
 
-**Rotore** (Rotátor): Tipo (typ), Modello Hamlib rotore (model rotátoru v Hamlib), Porta rotore (port rotátoru), Indirizzo UDP (adresa UDP; výchozí 127.0.0.1:12000), Corsa massima (maximální rozsah; stupně, 360–450, výchozí 360: nad 360 přesah, kapitola 10).
+**Anténní rotátory**: samostatné okno (**Nastavení › Anténní rotátory…**) s kartou Možnosti a čtyřmi kartami Rotátor (kapitola 10).
 
 ### Síť (Rete)
 
@@ -1527,7 +1559,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Alt+E | ukončí program |
 | Ctrl+A | zobrazí nebo skryje mapu pásma / cluster |
 | Ctrl+O | hodiny provozu a přestávky (kapitola 5) |
-| Ctrl+B / Ctrl+Shift+B | natočí rotátor ke stanici / zastaví rotátor |
+| Ctrl+B / Ctrl+Shift+B | natočí rotátory pásma ke stanici / zastaví všechny rotátory |
 | Ctrl+Shift+F | filtr transceiveru úzký / široký v CW, RTTY a SSB (kapitola 10) |
 | Ctrl+Shift+N | potlačení šumu v SSB (RNNoise) zapnuto / vypnuto; slyšet jen ve sluchátkách připojených k PC (kapitola 9) |
 | Alt+F3 | spot do clusteru pro značku v poli (nebo pro poslední QSO) |
@@ -1581,6 +1613,9 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | klepnutí | značka v Check partial | do pole značky |
 | klepnutí | spot | QSY, značka, S&P |
 | klepnutí / Shift+klepnutí / pravé tlačítko | Testo ricevuto (přijatý text) | značka / soutěžní kód / písmena ↔ číslice |
+| pravé tlačítko | Přijatý text v CW, nebo mimo slova v RTTY | nabídka «Vymazat text» |
+| pravé tlačítko | mapa pásma | odebere spot pod myší, spoty z pásma nebo všechny |
+| klepnutí na − a +, kolečko | rychlost CW vedle TUNE | ±1 WPM |
 | klepnutí, kolečko | vodopády | kapitoly 7 a 8 |
 
 ## 17. Propozice: měsíční kontrola a přiložené závody
@@ -1648,6 +1683,7 @@ YA-CONTEST je svobodný software: GNU General Public License v3.0 nebo novějš�
 | Vzdálená stanice IP-TRX-CTRL | protokol, šifrování, párování, kodek a scope Icom převzaty z IP-TRX-CTRL od IC8TEM (AGPL-3.0, autorem znovu použito v YA-CONTEST pod GPL-3.0) |
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), podle libopus od Xiph.Org a dalších |
 | Italab | z PC Controller 1K od IC8TEM |
+| Poděkování | IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
 | Zvuk | miniaudio |
 | Potlačení šumu v SSB | RNNoise 0.1.1 od Jean-Marca Valina, Xiph.Org a Mozilla (BSD-3-Clause, soubor `RNNOISE-BSD.txt`) |
 | Země | cty.dat od AD1C (country-files.com) |

@@ -117,6 +117,7 @@ Finestra("edi", () => new EdiPackageWindow(main, svc));
 Finestra("panadapter", () => new PanadapterWindow(svc, main));
 Finestra("manuale", () => new ManualWindow());
 Finestra("rumore", () => new NoticeDialog("Riduzione del rumore in SSB", MainWindow.DenoiseNotice));
+Finestra("rotori", () => new RotorsDialog(s));
 Finestra("qso-prova", () => new TestQsosDialog(DateTime.UtcNow, 3, () => { }));
 Finestra("vhf-impostazioni", () => new YaContest.Vhf.VhfSettingsDialog(new YaContest.Vhf.VhfSettings()));
 Finestra("vhf-sked", () => new YaContest.Vhf.SkedDialog(null, _ => ""));

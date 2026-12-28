@@ -21,6 +21,8 @@
 //    Esempio del documento: ",20K,S,R,x,1,00,1a,0r,L,0000, 0.00, 0.00, 0.0, 0.0, 33,  0,  0,N,N," (somma 0x25 0x0D).
 //  - Non c'è un comando diretto per la banda o per il livello di potenza: si premono BAND± e POWER finché lo stato
 //    non dice il valore voluto (di solito la banda la sceglie l'amplificatore dal CAT della radio).
+//  - Serie Taurus: stesso protocollo, identificativi 15T (1.5K-Taurus) e 10T (1.0K-Taurus). Il dato viene da AmpSuite di
+//    M9XDT (solo il fatto, nessun codice: https://github.com/Craig-M-M9XDT/M9XDT-SPE-Firmware-Editor), non da SPE.
 //  - Il vecchio Expert 1K-FA usa un altro protocollo (stato binario di 35 byte): non è gestito qui.
 // NON PROVATO SU UN AMPLIFICATORE VERO: le prove usano le risposte d'esempio del documento.
 using System.Globalization;
@@ -47,7 +49,7 @@ public sealed record SpeExpertSettings
 /// <summary>Stato letto da un SPE Expert (stessa forma degli altri amplificatori).</summary>
 public sealed record SpeExpertStatus
 {
-    /// <summary>"Expert 2K-FA", "Expert 1.3K-FA", "Expert 1.5K-FA" o l'identificativo così com'è.</summary>
+    /// <summary>"Expert 2K-FA", "Expert 1.3K-FA", "Expert 1.5K-FA", "Expert 1.5K-Taurus", "Expert 1.0K-Taurus" o l'identificativo così com'è.</summary>
     public string Model { get; init; } = "";
     public bool Operate { get; init; }
     public bool Transmitting { get; init; }
@@ -177,7 +179,8 @@ public static class SpeExpertProtocol
 
     public static string ModelName(string id) => id switch
     {
-        "20K" => "Expert 2K-FA", "13K" => "Expert 1.3K-FA", "15K" => "Expert 1.5K-FA", _ => id,
+        "20K" => "Expert 2K-FA", "13K" => "Expert 1.3K-FA", "15K" => "Expert 1.5K-FA",
+        "15T" => "Expert 1.5K-Taurus", "10T" => "Expert 1.0K-Taurus", _ => id,
     };
 
     static double? Num(string s)

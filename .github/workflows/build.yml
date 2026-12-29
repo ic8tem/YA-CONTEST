@@ -54,11 +54,19 @@ jobs:
   native-altri:
     runs-on: ubuntu-22.04
     strategy:
+      fail-fast: false   # se un sistema fallisce gli altri vanno avanti: si vedono tutti gli errori in un giro
       matrix:
         gruppo: [arm, alpine, win-arm64]
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/nativi-altri.sh ${{ matrix.gruppo }}
+      - name: Librerie native (${{ matrix.gruppo }})
+        run: |
+          set -o pipefail
+          bash tools/nativi-altri.sh ${{ matrix.gruppo }} 2>&1 | tee "$RUNNER_TEMP/nativi.log" || {
+            # le ultime righe anche come annotazione: si leggono nella pagina senza aprire il log
+            echo "::error title=nativi-altri ${{ matrix.gruppo }}::$(tail -n 40 "$RUNNER_TEMP/nativi.log" | tail -c 3500 | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: nativi-altri-${{ matrix.gruppo }}
@@ -132,6 +140,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     needs: [native-linux-windows, native-altri, native-mac, test]
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { gruppo: windows,      os: ubuntu-22.04 }

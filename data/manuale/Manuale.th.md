@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") เป็นโปรแกรมบ�
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 บิต | มี Hamlib, มี DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 บิต | ตัวติดตั้งของแพ็กเกจเดียวกัน |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 บิต | มี Hamlib, มี DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | มี Hamlib, มี DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ขึ้นไป, 32 บิต | .NET 6, มี Hamlib, **ไม่มี DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ขึ้นไป | ตัวติดตั้งของแพ็กเกจเดียวกัน |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ขึ้นไป, 64 บิต | .NET 6, มี Hamlib, **ไม่มี DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 บิต | Hamlib จากแพ็กเกจ `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib จาก Homebrew; แอปไม่มีการลงนาม |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib จากแพ็กเกจ `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib จากแพ็กเกจ `libhamlib4`, **ไม่มี DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **ไม่มี DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib จาก Homebrew; แอปไม่มีการลงนาม |
 
 แพ็กเกจอยู่ในหน้า *Releases* ของโครงการบน GitHub
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") เป็นโปรแกรมบ�
 
 **Linux** แตกไฟล์แล้วเรียก `./YA-CONTEST` การควบคุมวิทยุต้องใช้แพ็กเกจ `libhamlib4` การใช้พอร์ตอนุกรม ผู้ใช้ของคุณต้องอยู่ในกลุ่ม `dialout`
 
-**macOS** แตกไฟล์; แอปไม่มีการลงนาม ระบบจึงขอให้ยืนยันเมื่อเปิดครั้งแรก ติดตั้ง Hamlib ด้วย Homebrew
+**macOS** แตกไฟล์; แอปไม่มีการลงนาม ระบบจึงขอให้ยืนยันเมื่อเปิดครั้งแรก ติดตั้ง Hamlib ด้วย Homebrew `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### โฟลเดอร์ข้อมูล
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") เป็นโปรแกรมบ�
 |---|---|
 | Windows ด้วยตัวติดตั้ง | เมื่อปิดโปรแกรม ตัวติดตั้งใหม่จะทำงานแบบเงียบ (ถ้าติดตั้งไว้สำหรับผู้ใช้ทุกคน Windows จะขอสิทธิ์ผู้ดูแลระบบ) |
 | Linux ด้วยแพ็กเกจ .deb | ผ่าน apt เหมือนส่วนอื่นของระบบ: แพ็กเกจเพิ่มคลังที่ลงนามของ YA-CONTEST ให้เอง การอัปเดตจึงมาทาง **Software Updater** หรือด้วย `sudo apt update && sudo apt upgrade` ถ้าระบบเปิดการอัปเดตอัตโนมัติ (unattended-upgrades) ก็จะติดตั้งเองด้วย ในกรณีนี้โปรแกรมเพียงแจ้งเตือน |
-| โฟลเดอร์แบบพกพา (zip ของ Windows, tar.gz ของ Linux, zip ของ macOS) | เมื่อปิดโปรแกรม แพ็กเกจใหม่จะถูกคัดลอกทับโฟลเดอร์ ไฟล์ของคุณ (โปรไฟล์, portable.txt) จะไม่ถูกแตะต้อง โฟลเดอร์ต้องเขียนได้ ถ้าเขียนไม่ได้จะเปิดหน้ารีลีส |
+| Linux: `.rpm`, Arch, Slackware | ติดตั้งด้วยแพ็กเกจ rpm, Arch หรือ Slackware: ดาวน์โหลดแพ็กเกจใหม่จากหน้ารีลีสแล้วติดตั้งทับของเดิม |
+| โฟลเดอร์แบบพกพา (zip ของ Windows, tar.gz ของ Linux, zip ของ macOS), `.AppImage`, `YA-CONTEST.app` | เมื่อปิดโปรแกรม แพ็กเกจใหม่จะถูกคัดลอกทับโฟลเดอร์ ไฟล์ของคุณ (โปรไฟล์, portable.txt) จะไม่ถูกแตะต้อง โฟลเดอร์ต้องเขียนได้ ถ้าเขียนไม่ได้จะเปิดหน้ารีลีส |
 
 **Aiuto › Aggiornamenti del programma** (วิธีใช้ › การอัปเดตโปรแกรม) มี: **Controlla adesso** (ตรวจตอนนี้); **Installa ora l'aggiornamento scaricato (e riapri)** (ติดตั้งการอัปเดตที่ดาวน์โหลดแล้วตอนนี้และเปิดใหม่); **Controllo automatico all'avvio e ogni 6 ore** (ตรวจอัตโนมัติเมื่อเปิดและทุก 6 ชั่วโมง) ใช่/ไม่; **Scarica da solo e installa alla chiusura** (ดาวน์โหลดเองและติดตั้งเมื่อปิด) ใช่/ไม่ (ถ้าเลือก «ไม่» จะมีหน้าต่างถาม: **Installa ora e riapri** (ติดตั้งตอนนี้และเปิดใหม่), **Alla chiusura** (เมื่อปิด), **Più tardi** (ภายหลัง), **Salta questa versione** (ข้ามรุ่นนี้)); **Anche le versioni di prova** (รวมรุ่นทดสอบด้วย) ใช่/ไม่ (ถ้าเลือก «ไม่» จะได้เฉพาะรุ่นทางการ)
 
@@ -103,7 +115,7 @@ YA-CONTEST ("Yet Another CONTEST logger") เป็นโปรแกรมบ�
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

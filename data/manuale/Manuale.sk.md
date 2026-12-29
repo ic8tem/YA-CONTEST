@@ -36,10 +36,21 @@ Program má **jediné okno**, ktoré sa prispôsobí obrazovke: od notebooku 102
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib priložený, s DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | inštalátor toho istého balíka |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib priložený, s DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib priložený, s DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 a novšie, 32 bit | .NET 6, Hamlib priložený, **bez DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 a novšie | inštalátor toho istého balíka |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 a novšie, 64 bit | .NET 6, Hamlib priložený, **bez DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib z balíka `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib z Homebrew; aplikácia nie je podpísaná |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib z balíka `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib z balíka `libhamlib4`, **bez DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **bez DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib z Homebrew; aplikácia nie je podpísaná |
 
 Balíky sú na stránke *Releases* projektu na GitHube.
 
@@ -47,7 +58,7 @@ Balíky sú na stránke *Releases* projektu na GitHube.
 
 **Linux.** Rozbaľte a spustite `./YA-CONTEST`. Pre transceiver je potrebný balík `libhamlib4`; pre sériové porty musí byť váš používateľ v skupine `dialout`.
 
-**macOS.** Rozbaľte; aplikácia nie je podpísaná, preto systém pri prvom otvorení žiada potvrdenie. Hamlib sa inštaluje cez Homebrew.
+**macOS.** Rozbaľte; aplikácia nie je podpísaná, preto systém pri prvom otvorení žiada potvrdenie. Hamlib sa inštaluje cez Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Priečinky s údajmi
 
@@ -94,7 +105,8 @@ V priečinku profilu:
 |---|---|
 | Windows s inštalátorom | Pri zatvorení sa nový inštalátor spustí potichu (ak ste inštalovali pre všetkých používateľov, Windows požiada o povolenie správcu). |
 | Linux s balíkom .deb | Cez apt, ako zvyšok systému: balík sám pridá podpísaný archív YA-CONTEST, takže aktualizácia príde cez **Aktualizácie softvéru** alebo príkazom `sudo apt update && sudo apt upgrade`; ak má systém automatické aktualizácie (unattended-upgrades), nainštaluje sa aj sama. Program tu len upozorňuje. |
-| Prenosný priečinok (zip pre Windows, tar.gz pre Linux, zip pre macOS) | Pri zatvorení sa nový balík skopíruje cez priečinok: vaše súbory (profil, portable.txt) sa nemenia. Priečinok musí byť zapisovateľný; ak nie je, otvorí sa stránka vydania. |
+| Linux: `.rpm`, Arch, Slackware | Nainštalované z balíka rpm, Arch alebo Slackware: stiahnite nový zo stránky vydania a nainštalujte ho cez starý. |
+| Prenosný priečinok (zip pre Windows, tar.gz pre Linux, zip pre macOS), `.AppImage`, `YA-CONTEST.app` | Pri zatvorení sa nový balík skopíruje cez priečinok: vaše súbory (profil, portable.txt) sa nemenia. Priečinok musí byť zapisovateľný; ak nie je, otvorí sa stránka vydania. |
 
 **Aiuto › Aggiornamenti del programma** (Pomocník › Aktualizácie programu) obsahuje: **Controlla adesso** (Skontrolovať teraz); **Installa ora l'aggiornamento scaricato (e riapri)** (Nainštalovať stiahnutú aktualizáciu teraz a znova otvoriť); **Controllo automatico all'avvio e ogni 6 ore** (Automatická kontrola pri spustení a každých 6 hodín) áno/nie; **Scarica da solo e installa alla chiusura** (Sťahovať samo a inštalovať pri zatvorení) áno/nie (pri «nie» sa otvorí okno s otázkou: **Installa ora e riapri** (Nainštalovať teraz a znova otvoriť), **Alla chiusura** (Pri zatvorení), **Più tardi** (Neskôr), **Salta questa versione** (Preskočiť túto verziu)); **Anche le versioni di prova** (Aj skúšobné verzie) áno/nie (pri «nie» prichádzajú len oficiálne verzie).
 
@@ -103,7 +115,7 @@ Inštalácia v Linuxe cez apt (iba raz; potom aktualizácie prichádzajú samy):
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

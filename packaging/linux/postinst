@@ -7,7 +7,7 @@ if [ "$1" = "configure" ]; then
   if [ ! -e "$LIST" ] && ! grep -rqs "ic8tem/YA-CONTEST" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; then
     cat > "$LIST" <<LST
 # Archivio di YA-CONTEST (aggiornamenti del programma). Per toglierlo: sudo rm $LIST
-deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
+deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
 LST
   fi
   # aggiornamenti automatici anche di YA-CONTEST se il sistema usa unattended-upgrades

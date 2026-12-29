@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} tiks instal
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Žurnāls un iestatījumi paliek: instalēšana aizstāj tikai programmu.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Pakotne tiek pārkopēta pāri programmas mapei: žurnāls, iestatījumi un pārnēsājamais profils paliek.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Instalēts ar .deb pakotni: to atjaunina kopā ar sistēmu (Programmatūras atjauninājumi vai sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Instalēts ar rpm, Arch vai Slackware pakotni: lejupielādējiet jauno no laidiena lapas un instalējiet to pa virsu.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Programmas mapē nevar rakstīt: lejupielādējiet savas sistēmas pakotni no laidiena lapas.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Pieejams YA-CONTEST {0} (jums ir {1}).
 forse {0}	varbūt {0}

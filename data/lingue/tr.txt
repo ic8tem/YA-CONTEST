@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} programı k
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Log ve ayarlar kalır: kurulum yalnızca programı değiştirir.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Paket program klasörünün üzerine kopyalanır: log, ayarlar ve taşınabilir profil kalır.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	.deb paketiyle kurulu: sistemle birlikte güncellenir (Yazılım güncellemeleri veya sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	rpm, Arch veya Slackware paketiyle kurulu: yenisini sürüm sayfasından indirin ve üzerine kurun.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Program klasörüne yazılamıyor: sisteminizin paketini sürüm sayfasından indirin.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} hazır (sizdeki sürüm {1}).
 forse {0}	belki {0}

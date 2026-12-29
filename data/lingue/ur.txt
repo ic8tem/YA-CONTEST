@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} پروگر�
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	لاگ اور سیٹنگز باقی رہتی ہیں: انسٹالیشن صرف پروگرام کو بدلتی ہے۔
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	پیکیج پروگرام کے فولڈر پر کاپی ہوتا ہے: لاگ، سیٹنگز اور پورٹیبل پروفائل باقی رہتے ہیں۔
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	.deb پیکیج سے انسٹال شدہ: سسٹم کے ساتھ اپ ڈیٹ ہوتا ہے (سافٹ ویئر اپ ڈیٹس، یا sudo apt update && sudo apt upgrade)۔
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	rpm، Arch یا Slackware پیکیج سے انسٹال شدہ: ریلیز کے صفحے سے نیا پیکیج ڈاؤن لوڈ کریں اور اسی کے اوپر انسٹال کریں۔
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	پروگرام کے فولڈر میں لکھا نہیں جا سکتا: ریلیز کے صفحے سے اپنے سسٹم کا پیکیج ڈاؤن لوڈ کریں۔
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} دستیاب ہے (آپ کے پاس {1} ہے)۔
 forse {0}	شاید {0}

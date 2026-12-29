@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	يُثبَّت YA-CONTEST 
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	يبقى السجل والإعدادات: التثبيت يستبدل البرنامج فقط.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	تُنسخ الحزمة فوق مجلد البرنامج: يبقى السجل والإعدادات والملف الشخصي المحمول.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	مثبَّت بحزمة .deb: يُحدَّث مع النظام (تحديثات البرمجيات، أو sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	مثبَّت بحزمة rpm أو Arch أو Slackware: نزّل الحزمة الجديدة من صفحة الإصدار وثبّتها فوق القديمة.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	لا يمكن الكتابة في مجلد البرنامج: نزّل حزمة نظامك من صفحة الإصدار.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	يتوفر YA-CONTEST {0} (لديك {1}).
 forse {0}	ربما {0}

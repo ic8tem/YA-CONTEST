@@ -36,10 +36,21 @@ Hindi kailangang mag-install ng .NET: bawat package ay may laman nang lahat.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | kasama ang Hamlib, may DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer ng parehong package |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | kasama ang Hamlib, may DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | kasama ang Hamlib, may DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 at mas bago, 32 bit | .NET 6, kasama ang Hamlib, **walang DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 at mas bago | installer ng parehong package |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 at mas bago, 64 bit | .NET 6, kasama ang Hamlib, **walang DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib mula sa package na `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib mula sa Homebrew; hindi naka-sign ang app |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib mula sa package na `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib mula sa package na `libhamlib4`, **walang DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **walang DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib mula sa Homebrew; hindi naka-sign ang app |
 
 Ang mga package ay nasa pahinang *Releases* ng proyekto sa GitHub.
 
@@ -47,7 +58,7 @@ Ang mga package ay nasa pahinang *Releases* ng proyekto sa GitHub.
 
 **Linux.** I-extract at patakbuhin ang `./YA-CONTEST`. Para sa radyo kailangan ang package na `libhamlib4`; para sa mga serial port, dapat nasa grupong `dialout` ang iyong user.
 
-**macOS.** I-extract; hindi naka-sign ang app, kaya humihingi ng kumpirmasyon ang sistema sa unang pagbukas. Ang Hamlib ay ini-install gamit ang Homebrew.
+**macOS.** I-extract; hindi naka-sign ang app, kaya humihingi ng kumpirmasyon ang sistema sa unang pagbukas. Ang Hamlib ay ini-install gamit ang Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Mga folder ng datos
 
@@ -94,7 +105,8 @@ Ang **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**
 |---|---|
 | Windows gamit ang setup | Sa pagsara, tahimik na tumatakbo ang bagong setup (kung in-install mo para sa lahat ng user, hihingi ang Windows ng pahintulot ng administrator). |
 | Linux gamit ang .deb na package | Sa pamamagitan ng apt, gaya ng iba pang bahagi ng sistema: kusang idinaragdag ng package ang pinirmahang archive ng YA-CONTEST, kaya dumarating ang update sa **Software Updater** o sa `sudo apt update && sudo apt upgrade`; kung may awtomatikong update ang sistema (unattended-upgrades), kusa rin itong nai-install. Nagbababala lamang dito ang programa. |
-| Portable na folder (zip ng Windows, tar.gz ng Linux, zip ng macOS) | Sa pagsara, kinokopya ang bagong package sa ibabaw ng folder: hindi ginagalaw ang iyong mga file (profile, portable.txt). Kailangang masusulatan ang folder; kung hindi, nagbubukas ang pahina ng release. |
+| Linux: `.rpm`, Arch, Slackware | Na-install gamit ang rpm, Arch o Slackware na package: i-download ang bago mula sa pahina ng release at i-install ito sa ibabaw ng luma. |
+| Portable na folder (zip ng Windows, tar.gz ng Linux, zip ng macOS), `.AppImage`, `YA-CONTEST.app` | Sa pagsara, kinokopya ang bagong package sa ibabaw ng folder: hindi ginagalaw ang iyong mga file (profile, portable.txt). Kailangang masusulatan ang folder; kung hindi, nagbubukas ang pahina ng release. |
 
 Ang **Aiuto › Aggiornamenti del programma** (Tulong › Mga update ng programa) ay may: **Controlla adesso** (Suriin ngayon); **Installa ora l'aggiornamento scaricato (e riapri)** (I-install ngayon ang na-download na update at buksan muli); **Controllo automatico all'avvio e ogni 6 ore** (Awtomatikong pagsuri sa pagbukas at bawat 6 na oras) oo/hindi; **Scarica da solo e installa alla chiusura** (Kusang i-download at i-install sa pagsara) oo/hindi (kapag «hindi», nagbubukas ang isang window na nagtatanong: **Installa ora e riapri** (I-install ngayon at buksan muli), **Alla chiusura** (Sa pagsara), **Più tardi** (Mamaya), **Salta questa versione** (Laktawan ang bersyong ito)); **Anche le versioni di prova** (Pati ang mga pansubok na bersyon) oo/hindi (kapag «hindi», ang mga opisyal na bersyon lamang ang dumarating).
 
@@ -103,7 +115,7 @@ Para mag-install sa Linux gamit ang apt (isang beses lamang; pagkatapos ay kusan
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

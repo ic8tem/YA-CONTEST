@@ -3,6 +3,7 @@
 ; Lo prepara la compilazione GitHub (.github/workflows/build.yml), con:
 ;   ISCC /DAppVersion=0.1.0 /DArch=x64 /DRid=win-x64 /DSrc=<cartella del pacchetto> YA-CONTEST.iss
 ;   ISCC /DAppVersion=0.1.0 /DArch=x86 /DRid=win7-x86 /DSrc=<cartella del pacchetto> YA-CONTEST.iss
+; Arch: x64, x86 o arm64. Rid: win-x64, win-x86, win-arm64 (Windows 10/11), win7-x64, win7-x86 (Windows 7 SP1, 8, 8.1).
 ; Le impostazioni e i log dell'utente restano nei Documenti/AppData: la disinstallazione non li tocca.
 
 #ifndef AppVersion
@@ -41,11 +42,19 @@ UninstallDisplayIcon={app}\YA-CONTEST.exe
 ; installazione per tutti (Programmi) o solo per l'utente, a scelta all'avvio
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
-; Windows 7 SP1 e successivi
+; .NET 8 vuole Windows 10; i pacchetti win7-* (.NET 6) vanno da Windows 7 SP1 in su
+#if Copy(Rid, 1, 5) == "win7-"
 MinVersion=6.1sp1
+#else
+MinVersion=10.0
+#endif
 #if Arch == "x64"
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+#endif
+#if Arch == "arm64"
+ArchitecturesAllowed=arm64
+ArchitecturesInstallIn64BitMode=arm64
 #endif
 CloseApplications=yes
 ; in silenzio rifà l'installazione come la volta prima (per tutti o solo per l'utente)

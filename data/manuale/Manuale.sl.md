@@ -36,10 +36,21 @@ Kaj počne, na kratko:
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib priložen, z DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | namestitveni program istega paketa |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib priložen, z DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib priložen, z DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 in novejši, 32 bit | .NET 6, Hamlib priložen, **brez DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 in novejši | namestitveni program istega paketa |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 in novejši, 64 bit | .NET 6, Hamlib priložen, **brez DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib iz paketa `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib iz Homebrew; aplikacija ni podpisana |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib iz paketa `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib iz paketa `libhamlib4`, **brez DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **brez DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib iz Homebrew; aplikacija ni podpisana |
 
 Paketi so na strani *Releases* projekta na GitHubu.
 
@@ -47,7 +58,7 @@ Paketi so na strani *Releases* projekta na GitHubu.
 
 **Linux.** Razpakirajte in zaženite `./YA-CONTEST`. Za radio potrebujete paket `libhamlib4`; za serijska vrata mora biti vaš uporabnik v skupini `dialout`.
 
-**macOS.** Razpakirajte; aplikacija ni podpisana, zato sistem ob prvem odpiranju zahteva potrditev. Hamlib se namesti prek Homebrew.
+**macOS.** Razpakirajte; aplikacija ni podpisana, zato sistem ob prvem odpiranju zahteva potrditev. Hamlib se namesti prek Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Mape s podatki
 
@@ -94,7 +105,8 @@ Znotraj mape profila:
 |---|---|
 | Windows z namestitvenim programom | Ob zaprtju se novi namestitveni program tiho zažene (če ste namestili za vse uporabnike, Windows zahteva skrbniško dovoljenje). |
 | Linux s paketom .deb | Prek apt, kot preostali sistem: paket sam doda podpisani arhiv YA-CONTEST, zato posodobitev pride prek **Posodobitve programske opreme** ali z ukazom `sudo apt update && sudo apt upgrade`; če ima sistem samodejne posodobitve (unattended-upgrades), se namesti tudi sama. Program tu samo opozarja. |
-| Prenosna mapa (zip za Windows, tar.gz za Linux, zip za macOS) | Ob zaprtju se novi paket prekopira čez mapo: vaše datoteke (profil, portable.txt) ostanejo nespremenjene. Mapa mora biti zapisljiva; če ni, se odpre stran izdaje. |
+| Linux: `.rpm`, Arch, Slackware | Nameščeno iz paketa rpm, Arch ali Slackware: prenesite novega s strani izdaje in ga namestite čez starega. |
+| Prenosna mapa (zip za Windows, tar.gz za Linux, zip za macOS), `.AppImage`, `YA-CONTEST.app` | Ob zaprtju se novi paket prekopira čez mapo: vaše datoteke (profil, portable.txt) ostanejo nespremenjene. Mapa mora biti zapisljiva; če ni, se odpre stran izdaje. |
 
 **Aiuto › Aggiornamenti del programma** (Pomoč › Posodobitve programa) vsebuje: **Controlla adesso** (Preveri zdaj); **Installa ora l'aggiornamento scaricato (e riapri)** (Namesti preneseno posodobitev zdaj in znova odpri); **Controllo automatico all'avvio e ogni 6 ore** (Samodejno preverjanje ob zagonu in vsakih 6 ur) da/ne; **Scarica da solo e installa alla chiusura** (Prenesi samodejno in namesti ob zaprtju) da/ne (pri «ne» se odpre okno z vprašanjem: **Installa ora e riapri** (Namesti zdaj in znova odpri), **Alla chiusura** (Ob zaprtju), **Più tardi** (Pozneje), **Salta questa versione** (Preskoči to različico)); **Anche le versioni di prova** (Tudi preizkusne različice) da/ne (pri «ne» prihajajo samo uradne različice).
 
@@ -103,7 +115,7 @@ Namestitev v Linuxu prek apt (samo enkrat; nato posodobitve prihajajo same):
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

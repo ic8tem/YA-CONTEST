@@ -36,10 +36,21 @@ Mida see lühidalt teeb:
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64-bitine | Hamlib kaasas, koos DeepCW-ga |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64-bitine | sama paketi paigaldusprogramm |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32-bitine | Hamlib kaasas, koos DeepCW-ga |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib kaasas, koos DeepCW-ga |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ja uuemad, 32-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ja uuemad | sama paketi paigaldusprogramm |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ja uuemad, 64-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64-bitine | Hamlib paketist `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib Homebrew'st; rakendus pole allkirjastatud |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib paketist `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib paketist `libhamlib4`, **ilma DeepCW-ta** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **ilma DeepCW-ta** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib Homebrew'st; rakendus pole allkirjastatud |
 
 Paketid asuvad projekti GitHubi lehel *Releases*.
 
@@ -47,7 +58,7 @@ Paketid asuvad projekti GitHubi lehel *Releases*.
 
 **Linux.** Pakkige lahti ja käivitage `./YA-CONTEST`. Transiiveri jaoks on vaja paketti `libhamlib4`; jadaportide jaoks peab teie kasutaja kuuluma gruppi `dialout`.
 
-**macOS.** Pakkige lahti; rakendus pole allkirjastatud, seetõttu küsib süsteem esimesel avamisel kinnitust. Hamlib paigaldatakse Homebrew'ga.
+**macOS.** Pakkige lahti; rakendus pole allkirjastatud, seetõttu küsib süsteem esimesel avamisel kinnitust. Hamlib paigaldatakse Homebrew'ga. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Andmekaustad
 
@@ -94,7 +105,8 @@ Profiili kaustas:
 |---|---|
 | Windows paigaldusfailiga | Sulgemisel käivitub uus paigaldusfail vaikselt (kui paigaldasite kõigile kasutajatele, küsib Windows administraatori luba). |
 | Linux .deb-paketiga | apt-iga nagu ülejäänud süsteem: pakett lisab ise YA-CONTESTi allkirjastatud hoidla, nii et uuendus tuleb **Aggiornamenti software** (Tarkvarauuendused) kaudu või käsuga `sudo apt update && sudo apt upgrade`; kui süsteemis on automaatsed uuendused (unattended-upgrades), paigaldub see ka ise. Programm ainult teavitab. |
-| Kaasaskantav kaust (Windowsi zip, Linuxi tar.gz, macOS-i zip) | Sulgemisel kopeeritakse uus pakett kausta peale: teie enda faile (profiil, portable.txt) ei puudutata. Kaust peab olema kirjutatav; kui ei ole, avaneb väljalaske leht. |
+| Linux: `.rpm`, Arch, Slackware | Paigaldatud rpm-, Archi või Slackware'i paketist: laadi uus väljalaske lehelt alla ja paigalda see vana peale. |
+| Kaasaskantav kaust (Windowsi zip, Linuxi tar.gz, macOS-i zip), `.AppImage`, `YA-CONTEST.app` | Sulgemisel kopeeritakse uus pakett kausta peale: teie enda faile (profiil, portable.txt) ei puudutata. Kaust peab olema kirjutatav; kui ei ole, avaneb väljalaske leht. |
 
 **Aiuto › Aggiornamenti del programma** (Abi › Programmi uuendused) sisaldab: **Controlla adesso** (Kontrolli kohe); **Installa ora l'aggiornamento scaricato (e riapri)** (Paigalda allalaaditud uuendus kohe (ja ava uuesti)); **Controllo automatico all'avvio e ogni 6 ore** (Automaatne kontroll käivitamisel ja iga 6 tunni järel) jah/ei; **Scarica da solo e installa alla chiusura** (Laadi ise alla ja paigalda sulgemisel) jah/ei (valikuga «ei» avaneb aken, mis küsib: **Installa ora e riapri** (Paigalda kohe ja ava uuesti), **Alla chiusura** (Sulgemisel), **Più tardi** (Hiljem), **Salta questa versione** (Jäta see versioon vahele)); **Anche le versioni di prova** (Ka testversioonid) jah/ei (valikuga «ei» tulevad ainult ametlikud versioonid).
 
@@ -103,7 +115,7 @@ Paigaldamiseks Linuxis apt-iga (ainult üks kord; edaspidi tulevad uuendused ise
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

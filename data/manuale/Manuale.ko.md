@@ -36,10 +36,21 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64비트 | Hamlib 포함, DeepCW 포함 |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64비트 | 같은 패키지의 설치 프로그램 |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32비트 | Hamlib 포함, DeepCW 포함 |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib 포함, DeepCW 포함 |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 이상, 32비트 | .NET 6, Hamlib 포함, **DeepCW 없음** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 이상 | 같은 패키지의 설치 프로그램 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 이상, 64비트 | .NET 6, Hamlib 포함, **DeepCW 없음** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64비트 | Hamlib은 `libhamlib4` 패키지에서 |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib은 Homebrew에서. 앱은 서명되지 않음 |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib은 `libhamlib4` 패키지에서 |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib은 `libhamlib4` 패키지에서, **DeepCW 없음** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **DeepCW 없음** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib은 Homebrew에서. 앱은 서명되지 않음 |
 
 패키지는 GitHub 프로젝트의 *Releases* 페이지에 있습니다.
 
@@ -47,7 +58,7 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 
 **Linux.** 압축을 풀고 `./YA-CONTEST`를 실행합니다. 무선기 제어에는 `libhamlib4` 패키지가 필요합니다. 시리얼 포트를 쓰려면 사용자가 `dialout` 그룹에 속해야 합니다.
 
-**macOS.** 압축을 풉니다. 앱이 서명되지 않았으므로 처음 열 때 시스템이 확인을 요청합니다. Hamlib은 Homebrew로 설치합니다.
+**macOS.** 압축을 풉니다. 앱이 서명되지 않았으므로 처음 열 때 시스템이 확인을 요청합니다. Hamlib은 Homebrew로 설치합니다. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### 데이터 폴더
 
@@ -94,7 +105,8 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 |---|---|
 | Windows 설치 파일 | 닫을 때 새 설치 파일이 조용히 실행됩니다(모든 사용자용으로 설치했다면 Windows가 관리자 권한을 요청합니다). |
 | Linux .deb 패키지 | 시스템의 나머지와 마찬가지로 apt로: 패키지가 서명된 YA-CONTEST 저장소를 스스로 추가하므로 **소프트웨어 업데이트** 또는 `sudo apt update && sudo apt upgrade`로 받습니다. 시스템에 자동 업데이트(unattended-upgrades)가 있으면 저절로 설치되기도 합니다. 여기서 프로그램은 알리기만 합니다. |
-| 포터블 폴더(Windows zip, Linux tar.gz, macOS zip) | 닫을 때 새 패키지가 폴더 위에 복사됩니다: 사용자 파일(프로필, portable.txt)은 건드리지 않습니다. 폴더에 쓰기 권한이 있어야 하며, 없으면 릴리스 페이지가 열립니다. |
+| Linux: `.rpm`, Arch, Slackware | rpm, Arch 또는 Slackware 패키지로 설치됨: 릴리스 페이지에서 새 패키지를 내려받아 덮어 설치하세요. |
+| 포터블 폴더(Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | 닫을 때 새 패키지가 폴더 위에 복사됩니다: 사용자 파일(프로필, portable.txt)은 건드리지 않습니다. 폴더에 쓰기 권한이 있어야 하며, 없으면 릴리스 페이지가 열립니다. |
 
 **Aiuto › Aggiornamenti del programma**(도움말 › 프로그램 업데이트)에는 다음이 있습니다: **Controlla adesso**(지금 확인); **Installa ora l'aggiornamento scaricato (e riapri)**(내려받은 업데이트를 지금 설치(하고 다시 열기)); **Controllo automatico all'avvio e ogni 6 ore**(시작할 때와 6시간마다 자동 확인) 예/아니요; **Scarica da solo e installa alla chiusura**(스스로 내려받고 닫을 때 설치) 예/아니요(«아니요»이면 다음을 묻는 창이 열립니다: **Installa ora e riapri**(지금 설치하고 다시 열기), **Alla chiusura**(닫을 때), **Più tardi**(나중에), **Salta questa versione**(이 버전 건너뛰기)); **Anche le versioni di prova**(테스트 버전도) 예/아니요(«아니요»이면 정식 버전만 받습니다).
 
@@ -103,7 +115,7 @@ Linux에서 apt로 설치하려면(한 번만; 그 뒤에는 업데이트가 저
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

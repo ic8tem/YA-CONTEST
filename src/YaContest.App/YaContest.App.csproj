@@ -26,4 +26,8 @@
     <ProjectReference Include="..\YaContest.Sdr\YaContest.Sdr.csproj" />
     <ProjectReference Include="..\YaContest.Panadapter\YaContest.Panadapter.csproj" />
   </ItemGroup>
+  <!-- Alpine: la libreria delle porte seriali per musl c'è solo dalla versione 9 -->
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('linux-musl'))">
+    <PackageReference Include="System.IO.Ports" Version="9.0.23" />
+  </ItemGroup>
 </Project>

@@ -37,12 +37,21 @@ larga oltre (1920×1080, con bandmap fissa).
 Dalla pagina *Releases* (o dagli artefatti delle Actions): scegliere il pacchetto, decomprimere e avviare.
 Non serve installare .NET. Istruzioni rapide in [docs/LEGGIMI-PRIMA.txt](docs/LEGGIMI-PRIMA.txt).
 
-| Pacchetto | Sistema |
-|---|---|
-| `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit, Hamlib 4.6.5 incluso |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e successivi, 32 bit (.NET 6), Hamlib incluso |
-| `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit (Hamlib dal pacchetto `libhamlib4`) |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS (Hamlib da Homebrew; app non firmata) |
+Nella pagina di ogni versione c'è la tabella con i collegamenti diretti. In breve (DeepCW manca in Windows 7/8, ARM a 32 bit e Alpine):
+
+| Sistema | Installatore | Senza installare |
+|---|---|---|
+| Windows 10/11 (64 bit, 32 bit, ARM64) | `-win-x64-setup.exe`, `-win-x86-setup.exe`, `-win-arm64-setup.exe` | `.zip` con lo stesso nome |
+| Windows 7 SP1, 8, 8.1 (64 e 32 bit) | `-win7-x64-setup.exe`, `-win7-x86-setup.exe` | `.zip` con lo stesso nome |
+| macOS (Apple Silicon e Intel) | `-mac-apple-silicon.dmg`, `-mac-intel.dmg` | `-mac-…-app.zip` |
+| Debian, Ubuntu, Mint, Raspberry Pi OS | `_amd64.deb`, `_arm64.deb`, `_armhf.deb` | `-linux-x64`, `-linux-arm64`, `-linux-armv7l` `.tar.gz` |
+| Fedora, openSUSE | `.x86_64.rpm`, `.aarch64.rpm`, `.armv7hl.rpm` | come sopra |
+| Arch, Manjaro; Slackware (x86_64 e ARM64) | `.pkg.tar.zst`; `.txz` | come sopra |
+| Qualsiasi Linux con glibc (x86_64 e ARM64) | | `.AppImage` |
+| Alpine e altri Linux con musl | | `-alpine-x64.tar.gz`, `-alpine-arm64.tar.gz` |
+
+In Windows Hamlib è inclusa; su Linux si prende dal sistema (`libhamlib4` o `hamlib`), su macOS da Homebrew. L'app per macOS non ha la firma di Apple.
+`YA-CONTEST --prova-pacchetto` controlla che le librerie del pacchetto si carichino.
 
 ## Compilare
 
@@ -54,7 +63,8 @@ dotnet test tests/YaContest.Tests
 dotnet run --project src/YaContest.App
 ```
 
-Libreria RTTY nativa (CMake, MinGW per Windows): `native/ionotty/build.sh all`. Pacchetti: `tools/publish.sh all`.
+Libreria RTTY nativa (CMake, MinGW per Windows): `native/ionotty/build.sh all`. Altri sistemi (ARM, Alpine, Windows ARM64), con Docker: `tools/nativi-altri.sh`. Pacchetti: `tools/publish.sh all`,
+poi `packaging/linux/make-*.sh` e `packaging/macos/make-app.sh`.
 
 ## Crediti
 

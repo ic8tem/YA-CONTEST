@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} sa nainšta
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Denník a nastavenia zostanú: inštalácia nahradí len program.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Balík sa prekopíruje cez priečinok programu: denník, nastavenia aj prenosný profil zostanú.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Nainštalované z balíka .deb: aktualizuje sa so systémom (Aktualizácie softvéru, alebo sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Nainštalované z balíka rpm, Arch alebo Slackware: stiahnite nový zo stránky vydania a nainštalujte ho cez starý.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Do priečinka programu sa nedá zapisovať: stiahnite balík pre svoj systém zo stránky vydania.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	K dispozícii je YA-CONTEST {0} (máte {1}).
 forse {0}	možno {0}

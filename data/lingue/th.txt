@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} จะต�
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	ล็อกและการตั้งค่ายังอยู่: การติดตั้งแทนที่เฉพาะตัวโปรแกรม
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	แพ็กเกจจะถูกคัดลอกทับโฟลเดอร์โปรแกรม: ล็อก การตั้งค่า และโปรไฟล์แบบพกพายังอยู่
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	ติดตั้งด้วยแพ็กเกจ .deb: อัปเดตไปพร้อมระบบ (Software Updater หรือ sudo apt update && sudo apt upgrade)
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	ติดตั้งด้วยแพ็กเกจ rpm, Arch หรือ Slackware: ดาวน์โหลดแพ็กเกจใหม่จากหน้ารีลีสแล้วติดตั้งทับของเดิม
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	เขียนลงโฟลเดอร์โปรแกรมไม่ได้: ดาวน์โหลดแพ็กเกจสำหรับระบบของคุณจากหน้ารีลีส
 È disponibile YA-CONTEST {0} (tu hai la {1}).	มี YA-CONTEST {0} แล้ว (คุณใช้ {1})
 forse {0}	อาจเป็น {0}

@@ -36,10 +36,21 @@ Non serve installare .NET: ogni pacchetto contiene già tutto.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib incluso, con DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer dello stesso pacchetto |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib incluso, con DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib incluso, con DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e successivi, 32 bit | .NET 6, Hamlib incluso, **senza DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 e successivi | installer dello stesso pacchetto |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 e successivi, 64 bit | .NET 6, Hamlib incluso, **senza DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib dal pacchetto `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib da Homebrew; app non firmata |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib dal pacchetto `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib dal pacchetto `libhamlib4`, **senza DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **senza DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib da Homebrew; app non firmata |
 
 I pacchetti stanno nella pagina *Releases* del progetto su GitHub.
 
@@ -47,7 +58,7 @@ I pacchetti stanno nella pagina *Releases* del progetto su GitHub.
 
 **Linux.** Decomprimi e avvia `./YA-CONTEST`. Per la radio serve il pacchetto `libhamlib4`; per le porte seriali il tuo utente deve stare nel gruppo `dialout`.
 
-**macOS.** Decomprimi; l'app non è firmata, quindi il sistema chiede conferma alla prima apertura. Hamlib si installa con Homebrew.
+**macOS.** Decomprimi; l'app non è firmata, quindi il sistema chiede conferma alla prima apertura. Hamlib si installa con Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Cartelle dei dati
 
@@ -94,7 +105,8 @@ Dentro la cartella del profilo:
 |---|---|
 | Windows col setup | Alla chiusura parte il setup nuovo in silenzio (se avevi installato per tutti gli utenti, Windows chiede il permesso di amministratore). |
 | Linux col pacchetto .deb | Con apt, come il resto del sistema: il pacchetto aggiunge da solo l'archivio firmato di YA-CONTEST, quindi arriva con **Aggiornamenti software** o con `sudo apt update && sudo apt upgrade`; se il sistema ha gli aggiornamenti automatici (unattended-upgrades) si installa anche da solo. Il programma qui avvisa soltanto. |
-| Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS) | Alla chiusura il pacchetto nuovo si ricopia sopra la cartella: i file tuoi (profilo, portable.txt) non si toccano. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
+| Linux: `.rpm`, Arch, Slackware | Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra. |
+| Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS), `.AppImage`, `YA-CONTEST.app` | Alla chiusura il pacchetto nuovo si ricopia sopra la cartella: i file tuoi (profilo, portable.txt) non si toccano. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
 
 **Aiuto › Aggiornamenti del programma** ha: **Controlla adesso**; **Installa ora l'aggiornamento scaricato (e riapri)**; **Controllo automatico all'avvio e ogni 6 ore** sì/no; **Scarica da solo e installa alla chiusura** sì/no (con «no» si apre una finestra che chiede: **Installa ora e riapri**, **Alla chiusura**, **Più tardi**, **Salta questa versione**); **Anche le versioni di prova** sì/no (con «no» arrivano solo le versioni ufficiali).
 
@@ -103,7 +115,7 @@ Per installare su Linux con apt (una volta sola; poi gli aggiornamenti arrivano 
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

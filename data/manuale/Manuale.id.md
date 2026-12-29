@@ -36,10 +36,21 @@ Tidak perlu memasang .NET: setiap paket sudah berisi semua yang diperlukan.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | termasuk Hamlib, dengan DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer untuk paket yang sama |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | termasuk Hamlib, dengan DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | termasuk Hamlib, dengan DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 dan lebih baru, 32 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 dan lebih baru | installer untuk paket yang sama |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 dan lebih baru, 64 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib dari paket `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib dari Homebrew; aplikasi tidak ditandatangani |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib dari paket `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib dari paket `libhamlib4`, **tanpa DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **tanpa DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib dari Homebrew; aplikasi tidak ditandatangani |
 
 Paket tersedia di halaman *Releases* proyek di GitHub.
 
@@ -47,7 +58,7 @@ Paket tersedia di halaman *Releases* proyek di GitHub.
 
 **Linux.** Ekstrak dan jalankan `./YA-CONTEST`. Untuk radio diperlukan paket `libhamlib4`; untuk port serial, pengguna Anda harus berada di grup `dialout`.
 
-**macOS.** Ekstrak; aplikasi tidak ditandatangani, jadi sistem meminta konfirmasi saat pertama kali dibuka. Hamlib dipasang dengan Homebrew.
+**macOS.** Ekstrak; aplikasi tidak ditandatangani, jadi sistem meminta konfirmasi saat pertama kali dibuka. Hamlib dipasang dengan Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Folder data
 
@@ -94,7 +105,8 @@ Isi folder profil:
 |---|---|
 | Windows dengan setup | Saat ditutup, setup baru berjalan diam-diam (jika Anda memasang untuk semua pengguna, Windows meminta izin administrator). |
 | Linux dengan paket .deb | Dengan apt, seperti bagian sistem lainnya: paket menambahkan sendiri arsip YA-CONTEST yang bertanda tangan, jadi pembaruan datang lewat **Pembaruan Perangkat Lunak** atau dengan `sudo apt update && sudo apt upgrade`; jika sistem memakai pembaruan otomatis (unattended-upgrades), pembaruan juga terpasang sendiri. Di sini program hanya memberi tahu. |
-| Folder portabel (zip Windows, tar.gz Linux, zip macOS) | Saat ditutup, paket baru disalin menimpa folder: file Anda sendiri (profil, portable.txt) tidak disentuh. Folder harus dapat ditulisi; jika tidak, halaman rilis dibuka. |
+| Linux: `.rpm`, Arch, Slackware | Dipasang dengan paket rpm, Arch, atau Slackware: unduh yang baru dari halaman rilis dan pasang menimpa yang lama. |
+| Folder portabel (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | Saat ditutup, paket baru disalin menimpa folder: file Anda sendiri (profil, portable.txt) tidak disentuh. Folder harus dapat ditulisi; jika tidak, halaman rilis dibuka. |
 
 **Aiuto › Aggiornamenti del programma** (Bantuan › Pembaruan program) berisi: **Controlla adesso** (Periksa sekarang); **Installa ora l'aggiornamento scaricato (e riapri)** (Pasang sekarang pembaruan yang sudah diunduh (dan buka lagi)); **Controllo automatico all'avvio e ogni 6 ore** (Pemeriksaan otomatis saat mulai dan setiap 6 jam) ya/tidak; **Scarica da solo e installa alla chiusura** (Unduh sendiri dan pasang saat ditutup) ya/tidak (dengan «tidak» sebuah jendela bertanya: **Installa ora e riapri** (Pasang sekarang dan buka lagi), **Alla chiusura** (Saat ditutup), **Più tardi** (Nanti), **Salta questa versione** (Lewati versi ini)); **Anche le versioni di prova** (Termasuk versi uji) ya/tidak (dengan «tidak» hanya versi resmi yang datang).
 
@@ -103,7 +115,7 @@ Untuk memasang di Linux dengan apt (cukup sekali; setelah itu pembaruan datang s
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} installeras
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Loggen och inställningarna finns kvar: installationen byter bara ut programmet.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Paketet kopieras över programmappen: loggen, inställningarna och den portabla profilen finns kvar.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Installerat med .deb-paketet: det uppdateras med systemet (Programuppdateringar, eller sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Installerat med ett rpm-, Arch- eller Slackware-paket: ladda ner det nya från utgåvans sida och installera det ovanpå.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Programmappen är inte skrivbar: hämta paketet för ditt system från utgåvans sida.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} finns tillgänglig (du har {1}).
 forse {0}	kanske {0}

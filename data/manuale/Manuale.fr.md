@@ -36,10 +36,21 @@ Inutile d'installer .NET : chaque paquet contient déjà tout le nécessaire.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bits | Hamlib inclus, avec DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bits | installeur du même paquet |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bits | Hamlib inclus, avec DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib inclus, avec DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 et ultérieurs, 32 bits | .NET 6, Hamlib inclus, **sans DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 et ultérieurs | installeur du même paquet |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 et ultérieurs, 64 bits | .NET 6, Hamlib inclus, **sans DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bits | Hamlib depuis le paquet `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib depuis Homebrew ; application non signée |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib depuis le paquet `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib depuis le paquet `libhamlib4`, **sans DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **sans DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib depuis Homebrew ; application non signée |
 
 Les paquets se trouvent sur la page *Releases* du projet sur GitHub.
 
@@ -47,7 +58,7 @@ Les paquets se trouvent sur la page *Releases* du projet sur GitHub.
 
 **Linux.** Décompressez et lancez `./YA-CONTEST`. Pour la radio il faut le paquet `libhamlib4` ; pour les ports série votre utilisateur doit faire partie du groupe `dialout`.
 
-**macOS.** Décompressez ; l'application n'est pas signée, le système demande donc une confirmation à la première ouverture. Hamlib s'installe avec Homebrew.
+**macOS.** Décompressez ; l'application n'est pas signée, le système demande donc une confirmation à la première ouverture. Hamlib s'installe avec Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Dossiers des données
 
@@ -94,7 +105,8 @@ Dans le dossier du profil :
 |---|---|
 | Windows avec le setup | À la fermeture, le nouveau setup se lance en silence (si vous aviez installé pour tous les utilisateurs, Windows demande l'autorisation d'administrateur). |
 | Linux avec le paquet .deb | Avec apt, comme le reste du système : le paquet ajoute tout seul le dépôt signé de YA-CONTEST, la mise à jour arrive donc par **Aggiornamenti software** (Mises à jour logicielles) ou avec `sudo apt update && sudo apt upgrade` ; si le système a les mises à jour automatiques (unattended-upgrades), elle s'installe aussi toute seule. Ici, le programme ne fait que prévenir. |
-| Dossier portable (zip Windows, tar.gz Linux, zip macOS) | À la fermeture, le nouveau paquet est recopié par-dessus le dossier : vos fichiers (profil, portable.txt) ne sont pas touchés. Le dossier doit être accessible en écriture ; sinon, la page de la release s'ouvre. |
+| Linux: `.rpm`, Arch, Slackware | Installé avec un paquet rpm, Arch ou Slackware : téléchargez le nouveau depuis la page de la release et installez-le par-dessus. |
+| Dossier portable (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | À la fermeture, le nouveau paquet est recopié par-dessus le dossier : vos fichiers (profil, portable.txt) ne sont pas touchés. Le dossier doit être accessible en écriture ; sinon, la page de la release s'ouvre. |
 
 **Aiuto › Aggiornamenti del programma** (Aide › Mises à jour du programme) contient : **Controlla adesso** (Vérifier maintenant) ; **Installa ora l'aggiornamento scaricato (e riapri)** (Installer maintenant la mise à jour téléchargée (et rouvrir)) ; **Controllo automatico all'avvio e ogni 6 ore** (Vérification automatique au démarrage et toutes les 6 heures) oui/non ; **Scarica da solo e installa alla chiusura** (Télécharger tout seul et installer à la fermeture) oui/non (avec « non », une fenêtre s'ouvre et demande : **Installa ora e riapri** (Installer maintenant et rouvrir), **Alla chiusura** (À la fermeture), **Più tardi** (Plus tard), **Salta questa versione** (Ignorer cette version)) ; **Anche le versioni di prova** (Aussi les versions de test) oui/non (avec « non », seules les versions officielles arrivent).
 
@@ -103,7 +115,7 @@ Pour installer sous Linux avec apt (une seule fois ; ensuite les mises à jour a
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	Mai-install ang YA-CONTEST
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Mananatili ang log at mga setting: ang programa lang ang pinapalitan ng pag-install.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Kinokopya ang package sa ibabaw ng folder ng programa: mananatili ang log, mga setting at portable na profile.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Na-install gamit ang .deb na package: nag-a-update ito kasama ng sistema (Software Updater, o sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Na-install gamit ang rpm, Arch o Slackware na package: i-download ang bago mula sa pahina ng release at i-install ito sa ibabaw ng luma.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Hindi masusulatan ang folder ng programa: i-download ang package para sa sistema mo mula sa pahina ng release.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Available na ang YA-CONTEST {0} (nasa iyo ang {1}).
 forse {0}	baka {0}

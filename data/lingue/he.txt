@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} תותקן 
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	היומן וההגדרות נשארים: ההתקנה מחליפה רק את התוכנה.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	החבילה מועתקת על תיקיית התוכנה: היומן, ההגדרות והפרופיל הנייד נשארים.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	הותקנה מחבילת .deb: מתעדכנת עם המערכת (עדכוני תוכנה, או sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	הותקנה מחבילת rpm, Arch או Slackware: הורידו את החדשה מדף הגרסה והתקינו אותה מעל הקיימת.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	אי אפשר לכתוב בתיקיית התוכנה: הורידו את החבילה למערכת שלכם מדף המהדורה.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} זמינה (יש לכם {1}).
 forse {0}	אולי {0}

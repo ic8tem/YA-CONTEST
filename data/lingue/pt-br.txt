@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	O YA-CONTEST {0} será ins
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	O log e as configurações são mantidos: a instalação substitui apenas o programa.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	O pacote é copiado sobre a pasta do programa: o log, as configurações e o perfil portátil são mantidos.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Instalado com o pacote .deb: é atualizado com o sistema (Atualizações de programas, ou sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Instalado com um pacote rpm, Arch ou Slackware: baixe o novo na página da versão e instale-o por cima.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	A pasta do programa não permite gravação: baixe o pacote do seu sistema na página da release.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	O YA-CONTEST {0} está disponível (você tem a {1}).
 forse {0}	talvez {0}

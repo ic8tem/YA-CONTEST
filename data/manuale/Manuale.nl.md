@@ -36,10 +36,21 @@ Wat het doet, in het kort:
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib inbegrepen, met DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer van hetzelfde pakket |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib inbegrepen, met DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib inbegrepen, met DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 en later, 32 bit | .NET 6, Hamlib inbegrepen, **zonder DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 en later | installer van hetzelfde pakket |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 en later, 64 bit | .NET 6, Hamlib inbegrepen, **zonder DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib uit het pakket `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib via Homebrew; app niet ondertekend |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib uit het pakket `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib uit het pakket `libhamlib4`, **zonder DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **zonder DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib via Homebrew; app niet ondertekend |
 
 De pakketten staan op de pagina *Releases* van het project op GitHub.
 
@@ -47,7 +58,7 @@ De pakketten staan op de pagina *Releases* van het project op GitHub.
 
 **Linux.** Uitpakken en `./YA-CONTEST` starten. Voor de radio is het pakket `libhamlib4` nodig; voor de seriële poorten moet je gebruiker in de groep `dialout` zitten.
 
-**macOS.** Uitpakken; de app is niet ondertekend, dus het systeem vraagt bij de eerste keer openen om bevestiging. Hamlib installeer je met Homebrew.
+**macOS.** Uitpakken; de app is niet ondertekend, dus het systeem vraagt bij de eerste keer openen om bevestiging. Hamlib installeer je met Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Gegevensmappen
 
@@ -94,7 +105,8 @@ In de profielmap:
 |---|---|
 | Windows met de setup | Bij het sluiten start de nieuwe setup stil (als je voor alle gebruikers had geïnstalleerd, vraagt Windows om beheerderstoestemming). |
 | Linux met het .deb-pakket | Met apt, zoals de rest van het systeem: het pakket voegt zelf het ondertekende archief van YA-CONTEST toe, dus de update komt via **Software-updates** of met `sudo apt update && sudo apt upgrade`; als het systeem automatische updates heeft (unattended-upgrades), wordt hij ook vanzelf geïnstalleerd. Het programma meldt hier alleen. |
-| Draagbare map (zip voor Windows, tar.gz voor Linux, zip voor macOS) | Bij het sluiten wordt het nieuwe pakket over de map gekopieerd: je eigen bestanden (profiel, portable.txt) worden niet aangeraakt. De map moet beschrijfbaar zijn; zo niet, dan opent de releasepagina. |
+| Linux: `.rpm`, Arch, Slackware | Geïnstalleerd met een rpm-, Arch- of Slackware-pakket: download het nieuwe van de releasepagina en installeer het eroverheen. |
+| Draagbare map (zip voor Windows, tar.gz voor Linux, zip voor macOS), `.AppImage`, `YA-CONTEST.app` | Bij het sluiten wordt het nieuwe pakket over de map gekopieerd: je eigen bestanden (profiel, portable.txt) worden niet aangeraakt. De map moet beschrijfbaar zijn; zo niet, dan opent de releasepagina. |
 
 **Aiuto › Aggiornamenti del programma** (Help › Programma-updates) bevat: **Controlla adesso** (Nu controleren); **Installa ora l'aggiornamento scaricato (e riapri)** (De gedownloade update nu installeren (en heropenen)); **Controllo automatico all'avvio e ogni 6 ore** (Automatische controle bij het starten en elke 6 uur) ja/nee; **Scarica da solo e installa alla chiusura** (Zelf downloaden en installeren bij het sluiten) ja/nee (met «nee» opent een venster dat vraagt: **Installa ora e riapri** (Nu installeren en heropenen), **Alla chiusura** (Bij het sluiten), **Più tardi** (Later), **Salta questa versione** (Deze versie overslaan)); **Anche le versioni di prova** (Ook testversies) ja/nee (met «nee» komen alleen de officiële versies).
 
@@ -103,7 +115,7 @@ Installeren op Linux met apt (eenmalig; daarna komen de updates vanzelf):
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

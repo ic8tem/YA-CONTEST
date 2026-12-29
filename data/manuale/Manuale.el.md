@@ -36,10 +36,21 @@
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | με Hamlib, με DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | πρόγραμμα εγκατάστασης του ίδιου πακέτου |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | με Hamlib, με DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | με Hamlib, με DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 και νεότερα, 32 bit | .NET 6, με Hamlib, **χωρίς DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 και νεότερα | πρόγραμμα εγκατάστασης του ίδιου πακέτου |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 και νεότερα, 64 bit | .NET 6, με Hamlib, **χωρίς DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib από το πακέτο `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib από το Homebrew· εφαρμογή χωρίς υπογραφή |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib από το πακέτο `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib από το πακέτο `libhamlib4`, **χωρίς DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **χωρίς DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib από το Homebrew· εφαρμογή χωρίς υπογραφή |
 
 Τα πακέτα βρίσκονται στη σελίδα *Releases* του έργου στο GitHub.
 
@@ -47,7 +58,7 @@
 
 **Linux.** Αποσυμπίεσε και εκκίνησε το `./YA-CONTEST`. Για τον πομποδέκτη χρειάζεται το πακέτο `libhamlib4`· για τις σειριακές θύρες ο χρήστης σου πρέπει να ανήκει στην ομάδα `dialout`.
 
-**macOS.** Αποσυμπίεσε· η εφαρμογή δεν είναι υπογεγραμμένη, γι' αυτό το σύστημα ζητά επιβεβαίωση στο πρώτο άνοιγμα. Το Hamlib εγκαθίσταται με το Homebrew.
+**macOS.** Αποσυμπίεσε· η εφαρμογή δεν είναι υπογεγραμμένη, γι' αυτό το σύστημα ζητά επιβεβαίωση στο πρώτο άνοιγμα. Το Hamlib εγκαθίσταται με το Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Φάκελοι δεδομένων
 
@@ -94,7 +105,8 @@
 |---|---|
 | Windows με το setup | Στο κλείσιμο ξεκινά σιωπηλά το νέο setup (αν το είχες εγκαταστήσει για όλους τους χρήστες, τα Windows ζητούν άδεια διαχειριστή). |
 | Linux με το πακέτο .deb | Με το apt, όπως το υπόλοιπο σύστημα: το πακέτο προσθέτει μόνο του το υπογεγραμμένο αποθετήριο του YA-CONTEST, οπότε η ενημέρωση έρχεται με τις **Aggiornamenti software** (Ενημερώσεις λογισμικού) ή με `sudo apt update && sudo apt upgrade`· αν το σύστημα έχει αυτόματες ενημερώσεις (unattended-upgrades), εγκαθίσταται και μόνη της. Το πρόγραμμα εδώ μόνο ειδοποιεί. |
-| Φορητός φάκελος (zip των Windows, tar.gz του Linux, zip του macOS) | Στο κλείσιμο το νέο πακέτο αντιγράφεται πάνω στον φάκελο: τα δικά σου αρχεία (προφίλ, portable.txt) δεν αγγίζονται. Ο φάκελος πρέπει να είναι εγγράψιμος· αν δεν είναι, ανοίγει η σελίδα της έκδοσης. |
+| Linux: `.rpm`, Arch, Slackware | Εγκατεστημένο από πακέτο rpm, Arch ή Slackware: κατέβασε το νέο από τη σελίδα της έκδοσης και εγκατάστησέ το από πάνω. |
+| Φορητός φάκελος (zip των Windows, tar.gz του Linux, zip του macOS), `.AppImage`, `YA-CONTEST.app` | Στο κλείσιμο το νέο πακέτο αντιγράφεται πάνω στον φάκελο: τα δικά σου αρχεία (προφίλ, portable.txt) δεν αγγίζονται. Ο φάκελος πρέπει να είναι εγγράψιμος· αν δεν είναι, ανοίγει η σελίδα της έκδοσης. |
 
 Το **Aiuto › Aggiornamenti del programma** (Βοήθεια › Ενημερώσεις του προγράμματος) έχει: **Controlla adesso** (Έλεγχος τώρα)· **Installa ora l'aggiornamento scaricato (e riapri)** (Εγκατάσταση τώρα της ενημέρωσης που κατέβηκε (και επανεκκίνηση))· **Controllo automatico all'avvio e ogni 6 ore** (Αυτόματος έλεγχος στην εκκίνηση και κάθε 6 ώρες) ναι/όχι· **Scarica da solo e installa alla chiusura** (Αυτόματη λήψη και εγκατάσταση στο κλείσιμο) ναι/όχι (με «όχι» ανοίγει ένα παράθυρο που ρωτά: **Installa ora e riapri** (Εγκατάσταση τώρα και επανεκκίνηση), **Alla chiusura** (Στο κλείσιμο), **Più tardi** (Αργότερα), **Salta questa versione** (Παράλειψη αυτής της έκδοσης))· **Anche le versioni di prova** (Και οι δοκιμαστικές εκδόσεις) ναι/όχι (με «όχι» έρχονται μόνο οι επίσημες εκδόσεις).
 
@@ -103,7 +115,7 @@
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

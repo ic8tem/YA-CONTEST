@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") היא תוכנת לוג לתחרוי�
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 ביט | Hamlib כלול, עם DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 ביט | תוכנית התקנה של אותה חבילה |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 ביט | Hamlib כלול, עם DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib כלול, עם DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ואילך, 32 ביט | .NET 6, Hamlib כלול, **ללא DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ואילך | תוכנית התקנה של אותה חבילה |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ואילך, 64 ביט | .NET 6, Hamlib כלול, **ללא DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 ביט | Hamlib מהחבילה `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib מ-Homebrew; האפליקציה אינה חתומה |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib מהחבילה `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib מהחבילה `libhamlib4`, **ללא DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **ללא DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib מ-Homebrew; האפליקציה אינה חתומה |
 
 החבילות נמצאות בדף *Releases* של הפרויקט ב-GitHub.
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") היא תוכנת לוג לתחרוי�
 
 **Linux.** חלצו והפעילו את `./YA-CONTEST`. עבור המכשיר נדרשת החבילה `libhamlib4`; עבור היציאות הטוריות המשתמש שלכם צריך להיות בקבוצה `dialout`.
 
-**macOS.** חלצו; האפליקציה אינה חתומה, ולכן המערכת מבקשת אישור בפתיחה הראשונה. את Hamlib מתקינים עם Homebrew.
+**macOS.** חלצו; האפליקציה אינה חתומה, ולכן המערכת מבקשת אישור בפתיחה הראשונה. את Hamlib מתקינים עם Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### תיקיות הנתונים
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") היא תוכנת לוג לתחרוי�
 |---|---|
 | Windows עם קובץ ההתקנה | בסגירה מופעל קובץ ההתקנה החדש בשקט (אם התקנתם לכל המשתמשים, Windows מבקש הרשאת מנהל). |
 | Linux עם חבילת ה-.deb | עם apt, כמו שאר המערכת: החבילה מוסיפה בעצמה את המאגר החתום של YA-CONTEST, כך שהעדכון מגיע דרך **Aggiornamenti software** (עדכוני תוכנה) או עם `sudo apt update && sudo apt upgrade`; אם במערכת יש עדכונים אוטומטיים (unattended-upgrades), הוא גם מותקן לבד. כאן התוכנה רק מודיעה. |
-| תיקייה ניידת (zip של Windows, ‏tar.gz של Linux, ‏zip של macOS) | בסגירה החבילה החדשה מועתקת מעל התיקייה: הקבצים שלכם (פרופיל, portable.txt) לא נוגעים בהם. התיקייה צריכה להיות ניתנת לכתיבה; אם לא, נפתח דף הגרסה. |
+| Linux: `.rpm`, Arch, Slackware | הותקנה מחבילת rpm, Arch או Slackware: הורידו את החדשה מדף הגרסה והתקינו אותה מעל הקיימת. |
+| תיקייה ניידת (zip של Windows, ‏tar.gz של Linux, ‏zip של macOS), `.AppImage`, `YA-CONTEST.app` | בסגירה החבילה החדשה מועתקת מעל התיקייה: הקבצים שלכם (פרופיל, portable.txt) לא נוגעים בהם. התיקייה צריכה להיות ניתנת לכתיבה; אם לא, נפתח דף הגרסה. |
 
 ב-**Aiuto › Aggiornamenti del programma** (עזרה › עדכוני התוכנה) יש: **Controlla adesso** (בדיקה עכשיו); **Installa ora l'aggiornamento scaricato (e riapri)** (התקנת העדכון שהורד עכשיו (ופתיחה מחדש)); **Controllo automatico all'avvio e ogni 6 ore** (בדיקה אוטומטית בהפעלה וכל 6 שעות) כן/לא; **Scarica da solo e installa alla chiusura** (הורדה לבד והתקנה בסגירה) כן/לא (עם «לא» נפתח חלון ששואל: **Installa ora e riapri** (התקנה עכשיו ופתיחה מחדש), **Alla chiusura** (בסגירה), **Più tardi** (מאוחר יותר), **Salta questa versione** (דילוג על גרסה זו)); **Anche le versioni di prova** (גם גרסאות ניסיון) כן/לא (עם «לא» מגיעות רק הגרסאות הרשמיות).
 
@@ -103,7 +115,7 @@ YA-CONTEST ("Yet Another CONTEST logger") היא תוכנת לוג לתחרוי�
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

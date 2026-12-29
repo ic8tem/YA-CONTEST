@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") शौकिया रेडियो 
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 बिट | Hamlib शामिल, DeepCW सहित |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 बिट | उसी पैकेज का इंस्टॉलर |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 बिट | Hamlib शामिल, DeepCW सहित |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib शामिल, DeepCW सहित |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 और बाद के, 32 बिट | .NET 6, Hamlib शामिल, **DeepCW के बिना** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 और बाद के | उसी पैकेज का इंस्टॉलर |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 और बाद के, 64 बिट | .NET 6, Hamlib शामिल, **DeepCW के बिना** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 बिट | Hamlib पैकेज `libhamlib4` से |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib, Homebrew से; ऐप हस्ताक्षरित नहीं है |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib पैकेज `libhamlib4` से |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib पैकेज `libhamlib4` से, **DeepCW के बिना** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **DeepCW के बिना** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib, Homebrew से; ऐप हस्ताक्षरित नहीं है |
 
 पैकेज GitHub पर प्रोजेक्ट के *Releases* पेज पर हैं।
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") शौकिया रेडियो 
 
 **Linux।** अनज़िप करें और `./YA-CONTEST` चलाएँ। रेडियो के लिए पैकेज `libhamlib4` आवश्यक है; सीरियल पोर्ट के लिए आपका यूज़र समूह `dialout` में होना चाहिए।
 
-**macOS।** अनज़िप करें; ऐप हस्ताक्षरित नहीं है, इसलिए पहली बार खोलने पर सिस्टम पुष्टि माँगता है। Hamlib, Homebrew से इंस्टॉल होता है।
+**macOS।** अनज़िप करें; ऐप हस्ताक्षरित नहीं है, इसलिए पहली बार खोलने पर सिस्टम पुष्टि माँगता है। Hamlib, Homebrew से इंस्टॉल होता है। `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### डेटा फ़ोल्डर
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") शौकिया रेडियो 
 |---|---|
 | Windows, सेटअप से | बंद करते समय नया सेटअप चुपचाप चलता है (यदि आपने सभी उपयोगकर्ताओं के लिए इंस्टॉल किया था, तो Windows व्यवस्थापक की अनुमति माँगता है)। |
 | Linux, .deb पैकेज से | apt से, बाकी सिस्टम की तरह: पैकेज अपने आप YA-CONTEST का हस्ताक्षरित रिपॉज़िटरी जोड़ देता है, इसलिए अपडेट **सॉफ़्टवेयर अपडेट** से या `sudo apt update && sudo apt upgrade` से आता है; यदि सिस्टम में स्वचालित अपडेट (unattended-upgrades) हैं, तो यह अपने आप इंस्टॉल भी हो जाता है। यहाँ प्रोग्राम केवल सूचित करता है। |
-| पोर्टेबल फ़ोल्डर (Windows का zip, Linux का tar.gz, macOS का zip) | बंद करते समय नया पैकेज फ़ोल्डर के ऊपर कॉपी हो जाता है: आपकी अपनी फ़ाइलें (प्रोफ़ाइल, portable.txt) छुई नहीं जातीं। फ़ोल्डर लिखने योग्य होना चाहिए; न हो तो रिलीज़ का पेज खुलता है। |
+| Linux: `.rpm`, Arch, Slackware | rpm, Arch या Slackware पैकेज से इंस्टॉल: रिलीज़ के पेज से नया पैकेज डाउनलोड करें और इसी के ऊपर इंस्टॉल करें। |
+| पोर्टेबल फ़ोल्डर (Windows का zip, Linux का tar.gz, macOS का zip), `.AppImage`, `YA-CONTEST.app` | बंद करते समय नया पैकेज फ़ोल्डर के ऊपर कॉपी हो जाता है: आपकी अपनी फ़ाइलें (प्रोफ़ाइल, portable.txt) छुई नहीं जातीं। फ़ोल्डर लिखने योग्य होना चाहिए; न हो तो रिलीज़ का पेज खुलता है। |
 
 **Aiuto › Aggiornamenti del programma** (सहायता › प्रोग्राम अपडेट) में हैं: **Controlla adesso** (अभी जाँचें); **Installa ora l'aggiornamento scaricato (e riapri)** (डाउनलोड किया गया अपडेट अभी इंस्टॉल करें (और फिर खोलें)); **Controllo automatico all'avvio e ogni 6 ore** (शुरू होने पर और हर 6 घंटे में स्वचालित जाँच) हाँ/नहीं; **Scarica da solo e installa alla chiusura** (अपने आप डाउनलोड करें और बंद करते समय इंस्टॉल करें) हाँ/नहीं («नहीं» पर एक विंडो खुलती है जो पूछती है: **Installa ora e riapri** (अभी इंस्टॉल करें और फिर खोलें), **Alla chiusura** (बंद करते समय), **Più tardi** (बाद में), **Salta questa versione** (यह संस्करण छोड़ें)); **Anche le versioni di prova** (परीक्षण संस्करण भी) हाँ/नहीं («नहीं» पर केवल आधिकारिक संस्करण आते हैं)।
 
@@ -103,7 +115,7 @@ Linux पर apt से इंस्टॉल करने के लिए (क
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

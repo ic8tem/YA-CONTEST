@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	Το YA-CONTEST {0} θα �
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Το log και οι ρυθμίσεις μένουν: η εγκατάσταση αντικαθιστά μόνο το πρόγραμμα.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Το πακέτο αντιγράφεται πάνω στον φάκελο του προγράμματος: το log, οι ρυθμίσεις και το φορητό προφίλ μένουν.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Εγκατεστημένο από το πακέτο .deb: ενημερώνεται με το σύστημα (Ενημερώσεις λογισμικού ή sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Εγκατεστημένο από πακέτο rpm, Arch ή Slackware: κατέβασε το νέο από τη σελίδα της έκδοσης και εγκατάστησέ το από πάνω.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Ο φάκελος του προγράμματος δεν είναι εγγράψιμος: κατέβασε το πακέτο για το σύστημά σου από τη σελίδα της έκδοσης.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Διατίθεται το YA-CONTEST {0} (εσύ έχεις το {1}).
 forse {0}	ίσως {0}

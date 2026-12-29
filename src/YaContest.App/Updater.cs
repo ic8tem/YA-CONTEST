@@ -15,6 +15,12 @@ public enum InstallKind
     Apt,
     /// <summary>Cartella scrivibile (zip di Windows, tar.gz di Linux, zip di macOS): si scarica il pacchetto e si ricopia alla chiusura.</summary>
     Folder,
+    /// <summary>Linux, pacchetto rpm, Arch o Slackware: non c'è un archivio, il pacchetto nuovo si prende dalla pagina della release.</summary>
+    Package,
+    /// <summary>Linux, file .AppImage: si scarica quello nuovo e si mette al posto del vecchio alla chiusura.</summary>
+    AppImage,
+    /// <summary>macOS, YA-CONTEST.app (dal .dmg o dallo zip dell'app): si sostituisce tutta l'app alla chiusura.</summary>
+    MacApp,
     /// <summary>Cartella non scrivibile: si apre solo la pagina della release.</summary>
     None,
 }
@@ -66,7 +72,26 @@ public static class Updater
     {
         if (OperatingSystem.IsWindows() && File.Exists(Path.Combine(baseDir, "unins000.exe"))) return InstallKind.WindowsSetup;
         if (OperatingSystem.IsLinux() && File.Exists(Path.Combine(baseDir, "installato-con-apt"))) return InstallKind.Apt;
+        if (OperatingSystem.IsLinux() && File.Exists(Path.Combine(baseDir, "installato-con-pacchetto"))) return InstallKind.Package;
+        if (OperatingSystem.IsLinux() && AppImageFile(baseDir) is { } ai) return CanWrite(Path.GetDirectoryName(ai)!) ? InstallKind.AppImage : InstallKind.None;
+        if (OperatingSystem.IsMacOS() && MacBundle(baseDir) is { } app)
+            return CanWrite(Path.GetDirectoryName(app)!) && CanWrite(baseDir) ? InstallKind.MacApp : InstallKind.None;
         return CanWrite(baseDir) ? InstallKind.Folder : InstallKind.None;
+    }
+
+    /// <summary>File .AppImage da cui gira il programma, o null (APPIMAGE può venire da un'altra AppImage: si guarda anche APPDIR).</summary>
+    public static string? AppImageFile(string baseDir)
+    {
+        var f = Environment.GetEnvironmentVariable("APPIMAGE");
+        var d = Environment.GetEnvironmentVariable("APPDIR");
+        return f is { Length: > 0 } && d is { Length: > 0 } && baseDir.StartsWith(d.TrimEnd('/') + "/", StringComparison.Ordinal) && File.Exists(f) ? f : null;
+    }
+
+    /// <summary>Cartella «….app» che contiene il programma, o null se non è un'app di macOS.</summary>
+    public static string? MacBundle(string baseDir)
+    {
+        int i = baseDir.IndexOf(".app/Contents/", StringComparison.OrdinalIgnoreCase);
+        return i < 0 ? null : baseDir[..(i + 4)];
     }
 
     static bool CanWrite(string dir)
@@ -81,14 +106,29 @@ public static class Updater
         catch { return false; }
     }
 
-    /// <summary>Fine del nome del file da scaricare per questo sistema.</summary>
-    public static string AssetSuffix(InstallKind kind)
+    /// <summary>Nome del pacchetto di questo programma (tools/publish.sh): win-x64, win7-x86, linux-arm64, alpine-x64, osx-arm64…</summary>
+    public static string PackageName() => PackageName(
+        OperatingSystem.IsWindows() ? "win" : OperatingSystem.IsMacOS() ? "osx" : "linux",
+        RuntimeInformation.ProcessArchitecture, Environment.Version.Major, RuntimeInformation.RuntimeIdentifier.Contains("musl"));
+
+    public static string PackageName(string os, Architecture arch, int net, bool musl)
     {
-        bool old = RuntimeInformation.ProcessArchitecture == Architecture.X86 || (OperatingSystem.IsWindows() && Environment.OSVersion.Version.Major < 10);
-        if (OperatingSystem.IsWindows()) return kind == InstallKind.WindowsSetup ? (old ? "-win7-x86-setup.exe" : "-win-x64-setup.exe") : (old ? "-win7-x86.zip" : "-win-x64.zip");
-        if (OperatingSystem.IsMacOS()) return RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "-osx-arm64.zip" : "-osx-x64.zip";
-        return "-linux-x64.tar.gz";
+        string a = arch switch { Architecture.X86 => "x86", Architecture.Arm64 => "arm64", Architecture.Arm => "armv7l", _ => "x64" };
+        // i pacchetti per Windows 7 sono quelli con .NET 6: restano tali anche su un Windows più nuovo
+        if (os == "win") return (net < 8 ? "win7-" : "win-") + a;
+        return (os == "osx" ? "osx-" : musl ? "alpine-" : "linux-") + a;
     }
+
+    /// <summary>Fine del nome del file da scaricare per questo sistema.</summary>
+    public static string AssetSuffix(InstallKind kind) => AssetSuffix(kind, PackageName());
+
+    public static string AssetSuffix(InstallKind kind, string package) => kind switch
+    {
+        InstallKind.WindowsSetup => "-" + package + "-setup.exe",
+        InstallKind.AppImage => package.EndsWith("arm64") ? "-aarch64.AppImage" : "-x86_64.AppImage",
+        InstallKind.MacApp => package.EndsWith("arm64") ? "-mac-apple-silicon-app.zip" : "-mac-intel-app.zip",
+        _ => "-" + package + (package.StartsWith("win") || package.StartsWith("osx") ? ".zip" : ".tar.gz"),
+    };
 
     public static string Sha256Of(string path)
     {
@@ -134,10 +174,35 @@ public static class Updater
         static string Q(string s) => "'" + s.Replace("'", "'\\''") + "'";
         sb.Append("#!/bin/sh\n");
         sb.Append($"while kill -0 {pid} 2>/dev/null; do sleep 1; done\n");
+        // via prima i file che cambiano: su macOS un programma firmato riscritto sul posto non parte più
+        sb.Append($"(cd {Q(staging)} && find . -type f) | while IFS= read -r f; do rm -f {Q(app)}/\"$f\"; done\n");
         sb.Append($"cp -Rf {Q(staging)}/. {Q(app)}/ || exit 1\n");
         sb.Append($"chmod +x {Q(Path.Combine(app, exeName))} {Q(Path.Combine(app, exeName + "-VHF"))} 2>/dev/null\n");
         sb.Append($"rm -rf {Q(staging)}\n");
         if (restart) sb.Append($"nohup {Q(Path.Combine(app, exeName))} >/dev/null 2>&1 &\n");
+        sb.Append("rm -f \"$0\"\n");
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Copione per macOS (YA-CONTEST.app) e per le AppImage: aspetta la chiusura e mette il nuovo al posto del vecchio, tutto intero.
+    /// Il vecchio si cancella solo quando il nuovo è al suo posto; se qualcosa va storto torna quello di prima.
+    /// </summary>
+    public static string ReplaceScript(int pid, string fresh, string target, bool restart, bool macApp)
+    {
+        static string Q(string s) => "'" + s.Replace("'", "'\\''") + "'";
+        string neu = Q(target + ".nuovo"), old = Q(target + ".vecchio"), t = Q(target);
+        var sb = new StringBuilder();
+        sb.Append("#!/bin/sh\n");
+        sb.Append($"while kill -0 {pid} 2>/dev/null; do sleep 1; done\n");
+        sb.Append($"rm -rf {neu} {old}\n");
+        // prima la copia accanto al programma (stesso disco), poi due cambi di nome immediati
+        sb.Append($"cp -R {Q(fresh)} {neu} || {{ rm -rf {neu}; exit 1; }}\n");
+        if (!macApp) sb.Append($"chmod +x {neu}\n");
+        sb.Append($"mv {t} {old} || {{ rm -rf {neu}; exit 1; }}\n");
+        sb.Append($"mv {neu} {t} || {{ mv {old} {t}; exit 1; }}\n");
+        sb.Append($"rm -rf {old} {Q(fresh)}\n");
+        if (restart) sb.Append(macApp ? $"open {t}\n" : $"nohup {t} >/dev/null 2>&1 &\n");
         sb.Append("rm -f \"$0\"\n");
         return sb.ToString();
     }

@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") হলো অপেশাদার র
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 বিট | Hamlib অন্তর্ভুক্ত, DeepCW-সহ |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 বিট | একই প্যাকেজের ইনস্টলার |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 বিট | Hamlib অন্তর্ভুক্ত, DeepCW-সহ |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib অন্তর্ভুক্ত, DeepCW-সহ |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ও পরবর্তী, 32 বিট | .NET 6, Hamlib অন্তর্ভুক্ত, **DeepCW ছাড়া** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ও পরবর্তী | একই প্যাকেজের ইনস্টলার |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ও পরবর্তী, 64 বিট | .NET 6, Hamlib অন্তর্ভুক্ত, **DeepCW ছাড়া** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 বিট | Hamlib, `libhamlib4` প্যাকেজ থেকে |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib, Homebrew থেকে; অ্যাপটি স্বাক্ষরিত নয় |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib, `libhamlib4` প্যাকেজ থেকে |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib, `libhamlib4` প্যাকেজ থেকে, **DeepCW ছাড়া** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **DeepCW ছাড়া** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib, Homebrew থেকে; অ্যাপটি স্বাক্ষরিত নয় |
 
 প্যাকেজগুলো GitHub-এ প্রকল্পের *Releases* পাতায় আছে।
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") হলো অপেশাদার র
 
 **Linux।** আনজিপ করুন এবং `./YA-CONTEST` চালান। রেডিওর জন্য `libhamlib4` প্যাকেজ লাগবে; সিরিয়াল পোর্টের জন্য আপনার ব্যবহারকারীকে `dialout` গ্রুপে থাকতে হবে।
 
-**macOS।** আনজিপ করুন; অ্যাপটি স্বাক্ষরিত নয়, তাই প্রথমবার খোলার সময় সিস্টেম নিশ্চিতকরণ চায়। Hamlib, Homebrew দিয়ে ইনস্টল হয়।
+**macOS।** আনজিপ করুন; অ্যাপটি স্বাক্ষরিত নয়, তাই প্রথমবার খোলার সময় সিস্টেম নিশ্চিতকরণ চায়। Hamlib, Homebrew দিয়ে ইনস্টল হয়। `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### ডেটা ফোল্ডার
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") হলো অপেশাদার র
 |---|---|
 | সেটআপ দিয়ে Windows | বন্ধ করার সময় নতুন সেটআপ নিঃশব্দে চলে (সব ব্যবহারকারীর জন্য ইনস্টল করে থাকলে Windows অ্যাডমিনিস্ট্রেটরের অনুমতি চায়)। |
 | .deb প্যাকেজ দিয়ে Linux | সিস্টেমের বাকি অংশের মতো apt দিয়ে: প্যাকেজটি নিজেই YA-CONTEST-এর স্বাক্ষরিত আর্কাইভ যোগ করে, তাই আপডেট আসে **Aggiornamenti software** (সফটওয়্যার আপডেট) দিয়ে বা `sudo apt update && sudo apt upgrade` দিয়ে; সিস্টেমে স্বয়ংক্রিয় আপডেট (unattended-upgrades) থাকলে নিজে থেকেই ইনস্টলও হয়। এখানে প্রোগ্রাম শুধু জানায়। |
-| পোর্টেবল ফোল্ডার (Windows-এর zip, Linux-এর tar.gz, macOS-এর zip) | বন্ধ করার সময় নতুন প্যাকেজ ফোল্ডারের ওপর কপি হয়: আপনার নিজের ফাইল (প্রোফাইল, portable.txt) ছোঁয়া হয় না। ফোল্ডারটি লেখার যোগ্য হতে হবে; না হলে রিলিজের পেজ খোলে। |
+| Linux: `.rpm`, Arch, Slackware | rpm, Arch বা Slackware প্যাকেজ দিয়ে ইনস্টল করা: রিলিজের পাতা থেকে নতুনটি ডাউনলোড করে এর উপরেই ইনস্টল করুন। |
+| পোর্টেবল ফোল্ডার (Windows-এর zip, Linux-এর tar.gz, macOS-এর zip), `.AppImage`, `YA-CONTEST.app` | বন্ধ করার সময় নতুন প্যাকেজ ফোল্ডারের ওপর কপি হয়: আপনার নিজের ফাইল (প্রোফাইল, portable.txt) ছোঁয়া হয় না। ফোল্ডারটি লেখার যোগ্য হতে হবে; না হলে রিলিজের পেজ খোলে। |
 
 **Aiuto › Aggiornamenti del programma** (সাহায্য › প্রোগ্রামের আপডেট)-এ আছে: **Controlla adesso** (এখনই দেখুন); **Installa ora l'aggiornamento scaricato (e riapri)** (ডাউনলোড করা আপডেট এখনই ইনস্টল করুন (এবং আবার খুলুন)); **Controllo automatico all'avvio e ogni 6 ore** (চালু হলে ও প্রতি 6 ঘণ্টায় স্বয়ংক্রিয় যাচাই) হ্যাঁ/না; **Scarica da solo e installa alla chiusura** (নিজে ডাউনলোড করে বন্ধ করার সময় ইনস্টল) হ্যাঁ/না («না» হলে একটি উইন্ডো খোলে যা জিজ্ঞেস করে: **Installa ora e riapri** (এখনই ইনস্টল করে আবার খুলুন), **Alla chiusura** (বন্ধ করার সময়), **Più tardi** (পরে), **Salta questa versione** (এই সংস্করণ এড়িয়ে যান)); **Anche le versioni di prova** (পরীক্ষামূলক সংস্করণও) হ্যাঁ/না («না» হলে কেবল অফিসিয়াল সংস্করণ আসে)।
 
@@ -103,7 +115,7 @@ Linux-এ apt দিয়ে ইনস্টল করতে (একবার�
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

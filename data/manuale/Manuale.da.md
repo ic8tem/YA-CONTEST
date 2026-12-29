@@ -36,10 +36,21 @@ Det er ikke nødvendigt at installere .NET: hver pakke indeholder allerede alt.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bit | Hamlib medfølger, med DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installationsprogram for samme pakke |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib medfølger, med DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib medfølger, med DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 og senere, 32 bit | .NET 6, Hamlib medfølger, **uden DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 og senere | installationsprogram for samme pakke |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 og senere, 64 bit | .NET 6, Hamlib medfølger, **uden DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib fra pakken `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib fra Homebrew; appen er ikke signeret |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib fra pakken `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib fra pakken `libhamlib4`, **uden DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **uden DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib fra Homebrew; appen er ikke signeret |
 
 Pakkerne ligger på projektets side *Releases* på GitHub.
 
@@ -47,7 +58,7 @@ Pakkerne ligger på projektets side *Releases* på GitHub.
 
 **Linux.** Pak ud og start `./YA-CONTEST`. Til radioen kræves pakken `libhamlib4`; til de serielle porte skal din bruger være med i gruppen `dialout`.
 
-**macOS.** Pak ud; appen er ikke signeret, så systemet beder om bekræftelse første gang den åbnes. Hamlib installeres med Homebrew.
+**macOS.** Pak ud; appen er ikke signeret, så systemet beder om bekræftelse første gang den åbnes. Hamlib installeres med Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Datamapper
 
@@ -94,7 +105,8 @@ I profilmappen:
 |---|---|
 | Windows med setup | Ved lukning kører den nye setup lydløst (hvis du havde installeret for alle brugere, beder Windows om administratortilladelse). |
 | Linux med .deb-pakken | Med apt, som resten af systemet: pakken tilføjer selv det signerede arkiv for YA-CONTEST, så opdateringen kommer med **Aggiornamenti software** (Softwareopdatering) eller med `sudo apt update && sudo apt upgrade`; har systemet automatiske opdateringer (unattended-upgrades), installeres den også af sig selv. Programmet giver her kun besked. |
-| Bærbar mappe (Windows-zip, Linux-tar.gz, macOS-zip) | Ved lukning kopieres den nye pakke ind over mappen: dine egne filer (profil, portable.txt) røres ikke. Mappen skal være skrivbar; er den ikke det, åbnes release-siden. |
+| Linux: `.rpm`, Arch, Slackware | Installeret med en rpm-, Arch- eller Slackware-pakke: hent den nye fra udgivelsessiden, og installer den oven på. |
+| Bærbar mappe (Windows-zip, Linux-tar.gz, macOS-zip), `.AppImage`, `YA-CONTEST.app` | Ved lukning kopieres den nye pakke ind over mappen: dine egne filer (profil, portable.txt) røres ikke. Mappen skal være skrivbar; er den ikke det, åbnes release-siden. |
 
 **Aiuto › Aggiornamenti del programma** (Hjælp › Programopdateringer) indeholder: **Controlla adesso** (Søg nu); **Installa ora l'aggiornamento scaricato (e riapri)** (Installer den hentede opdatering nu (og genåbn)); **Controllo automatico all'avvio e ogni 6 ore** (Automatisk søgning ved start og hver 6. time) ja/nej; **Scarica da solo e installa alla chiusura** (Hent automatisk og installer ved lukning) ja/nej (med «nej» åbnes et vindue, der spørger: **Installa ora e riapri** (Installer nu og genåbn), **Alla chiusura** (Ved lukning), **Più tardi** (Senere), **Salta questa versione** (Spring denne version over)); **Anche le versioni di prova** (Også testversioner) ja/nej (med «nej» kommer kun de officielle versioner).
 
@@ -103,7 +115,7 @@ Sådan installeres på Linux med apt (kun én gang; derefter kommer opdateringer
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

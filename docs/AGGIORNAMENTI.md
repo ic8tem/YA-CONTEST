@@ -2,6 +2,14 @@
 
 Come si aggiorna il programma su ogni sistema, cosa serve per pubblicare, e lo studio per macOS.
 
+## Pacchetti e nomi
+
+L'elenco dei pacchetti e la tabella della release stanno in `packaging/note-release.md`; `tools/note-release.py` controlla che tabella e file compilati coincidano, e senza un pacchetto la release non esce. Il programma cerca il file nuovo per nome (`Updater.PackageName` e `AssetSuffix`), quindi **i nomi non si cambiano**: chi ha una versione vecchia cerca quelli. Per questo restano nella release anche `osx-arm64.zip` e `osx-x64.zip`, usati fino alla 0.9.2.
+
+La release si pubblica tutta insieme, alla fine, dopo le prove: ogni pacchetto carica le sue librerie (`--prova-pacchetto`) e, dove si può, apre le finestre su uno schermo finto (`tools/prova-pacchetto.sh`).
+
+Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft non pubblica .NET per questi sistemi.
+
 ## Windows
 
 - **Col setup** (`YA-CONTEST-<ver>-win-x64-setup.exe` o `-win7-x86-setup.exe`): il programma scarica il setup nuovo in sottofondo e controlla lo SHA-256 che GitHub dichiara per ogni file della release. Alla chiusura lo avvia in silenzio con `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS`.
@@ -21,9 +29,15 @@ Come si aggiorna il programma su ogni sistema, cosa serve per pubblicare, e lo s
   - indirizzo: `deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./`;
   - la chiave pubblica è `packaging/linux/ya-contest-archive-keyring.gpg` (Ed25519, impronta `8D4E 0251 7292 0111 4A37  5A61 BED7 499D 57DD CCB4`);
   - **la chiave privata sta solo nel segreto `APT_GPG_PRIVATE_KEY` del repository** (Settings › Secrets and variables › Actions). Senza il segreto la compilazione pubblica comunque il .deb nella release, ma non aggiorna l'archivio. Se la chiave privata si perde, se ne crea una nuova e chi ha già installato deve rifare il passo della chiave.
+- **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST avvisa e apre la pagina della release.
+- **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`).
 - **tar.gz portatile**: come lo zip di Windows, con un copione `sh` che usa `cp -Rf`.
 
 Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggiornamento da 0.4.0 a 0.4.1 con `apt upgrade`, `apt purge` che toglie sorgente e regola. La sostituzione della cartella portatile è stata provata col programma vero sotto Xvfb: una release finta 0.4.9 è stata scaricata, verificata, installata con «Installa ora e riapri», e il programma si è riaperto aggiornato.
+
+## macOS: app e .dmg
+
+`packaging/macos/make-app.sh` prepara YA-CONTEST.app, lo zip e il .dmg su Linux. Il programma sta in `Contents/Resources/app`; in `Contents/MacOS` c'è solo l'avviatore, perché la firma lì vuole soltanto programmi. La firma è «ad hoc» (rcodesign): basta ai Mac Apple Silicon per avviare il programma, ma non è quella di Apple, quindi alla prima apertura macOS chiede conferma. L'app si aggiorna sostituendola per intero. Da provare su un Mac vero.
 
 ## macOS: compilazione
 
@@ -31,7 +45,7 @@ I pacchetti per Mac si fanno su Linux. Un computer Mac di GitHub serve solo per 
 
 ## macOS: studio
 
-Oggi YA-CONTEST per macOS è uno zip con una cartella (osx-arm64 e osx-x64), non un pacchetto `.app`, e non è firmato da Apple. Ci sono tre strade.
+YA-CONTEST per macOS non è firmato da Apple (fino alla 0.9.2 era uno zip con una cartella, poi anche un'app). Ci sono tre strade.
 
 1. **Come la cartella portatile (già nel programma).** Il programma scarica lo zip, controlla lo SHA-256 e alla chiusura ricopia la cartella con un copione `sh`.
    - Un file scaricato dal programma con HttpClient non riceve l'attributo `com.apple.quarantine`, che lo mettono i browser. Quindi Gatekeeper non blocca la versione nuova: se lo zip ha funzionato la prima volta, l'aggiornamento funziona allo stesso modo.

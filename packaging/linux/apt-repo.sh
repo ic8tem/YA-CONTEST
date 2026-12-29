@@ -18,7 +18,7 @@ gzip -9nk Packages
   echo "Label: YA-CONTEST"
   echo "Suite: stable"
   echo "Codename: stable"
-  echo "Architectures: amd64"
+  echo "Architectures: amd64 arm64 armhf"
   echo "Date: $(LC_ALL=C date -Ru)"
   echo "Description: Archivio apt di YA-CONTEST (https://github.com/ic8tem/YA-CONTEST)"
   for h in MD5Sum:md5sum SHA1:sha1sum SHA256:sha256sum SHA512:sha512sum; do

@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} bus įdiegt
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Žurnalas ir nustatymai lieka: diegimas pakeičia tik programą.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Paketas nukopijuojamas ant programos aplanko: žurnalas, nustatymai ir nešiojamasis profilis lieka.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Įdiegta iš .deb paketo: atnaujinama kartu su sistema (Programinės įrangos atnaujinimai arba sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Įdiegta iš rpm, Arch arba Slackware paketo: atsisiųskite naują iš laidos puslapio ir įdiekite ant viršaus.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Į programos aplanką rašyti negalima: atsisiųskite savo sistemos paketą iš leidimo puslapio.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	Yra naujas YA-CONTEST {0} (jūs turite {1}).
 forse {0}	galbūt {0}

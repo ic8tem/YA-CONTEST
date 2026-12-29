@@ -36,10 +36,21 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 位 | 含 Hamlib，含 DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 位 | 同一安装包的安装程序 |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 位 | 含 Hamlib，含 DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | 含 Hamlib，含 DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 及以上，32 位 | .NET 6，含 Hamlib，**不含 DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 及以上 | 同一安装包的安装程序 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 及以上，64 位 | .NET 6，含 Hamlib，**不含 DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 位 | Hamlib 来自 `libhamlib4` 软件包 |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib 来自 Homebrew；应用未签名 |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib 来自 `libhamlib4` 软件包 |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib 来自 `libhamlib4` 软件包, **不含 DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **不含 DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib 来自 Homebrew；应用未签名 |
 
 安装包位于 GitHub 项目的 *Releases* 页面。
 
@@ -47,7 +58,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 
 **Linux。** 解压后运行 `./YA-CONTEST`。控制电台需要 `libhamlib4` 软件包；使用串口时，你的用户必须属于 `dialout` 组。
 
-**macOS。** 解压即可；应用未签名，因此首次打开时系统会要求确认。Hamlib 用 Homebrew 安装。
+**macOS。** 解压即可；应用未签名，因此首次打开时系统会要求确认。Hamlib 用 Homebrew 安装。 `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### 数据文件夹
 
@@ -94,7 +105,8 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 |---|---|
 | Windows 安装程序 | 关闭时新的安装程序静默运行（如果当初为所有用户安装，Windows 会请求管理员权限）。 |
 | Linux 的 .deb 软件包 | 与系统其他部分一样通过 apt：软件包会自动添加 YA-CONTEST 的签名软件源，因此更新通过**软件更新器**或 `sudo apt update && sudo apt upgrade` 到来；如果系统开启了自动更新（unattended-upgrades），也会自动安装。此时程序只做提示。 |
-| 便携文件夹（Windows 的 zip、Linux 的 tar.gz、macOS 的 zip） | 关闭时新软件包复制覆盖到文件夹上：你自己的文件（配置、portable.txt）不会被改动。文件夹必须可写；否则会打开发布页面。 |
+| Linux: `.rpm`, Arch, Slackware | 由 rpm、Arch 或 Slackware 软件包安装：请从发布页面下载新软件包并覆盖安装。 |
+| 便携文件夹（Windows 的 zip、Linux 的 tar.gz、macOS 的 zip）, `.AppImage`, `YA-CONTEST.app` | 关闭时新软件包复制覆盖到文件夹上：你自己的文件（配置、portable.txt）不会被改动。文件夹必须可写；否则会打开发布页面。 |
 
 **Aiuto › Aggiornamenti del programma**（帮助 › 程序更新）包括：**Controlla adesso**（立即检查）；**Installa ora l'aggiornamento scaricato (e riapri)**（立即安装已下载的更新并重新打开）；**Controllo automatico all'avvio e ogni 6 ore**（启动时及每 6 小时自动检查）是／否；**Scarica da solo e installa alla chiusura**（自动下载并在关闭时安装）是／否（选«否»时会弹出窗口询问：**Installa ora e riapri**（立即安装并重新打开）、**Alla chiusura**（关闭时）、**Più tardi**（稍后）、**Salta questa versione**（跳过此版本））；**Anche le versioni di prova**（也包括测试版）是／否（选«否»时只接收正式版本）。
 
@@ -103,7 +115,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

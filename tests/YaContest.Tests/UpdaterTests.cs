@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using YaContest.App;
 using Xunit;
 
@@ -36,6 +37,45 @@ public class UpdaterTests
         var r = Updater.PickLatest(Json, includePrereleases: false)!;
         Assert.Equal(new Version(0, 4, 0), r.Version);
         Assert.False(r.Prerelease);
+    }
+
+    [Theory]
+    // i nomi già usati fino alla 0.9.2 non devono cambiare: chi ha quelle versioni cerca proprio questi
+    [InlineData("win", Architecture.X64, 8, false, InstallKind.WindowsSetup, "-win-x64-setup.exe")]
+    [InlineData("win", Architecture.X64, 8, false, InstallKind.Folder, "-win-x64.zip")]
+    [InlineData("win", Architecture.X86, 6, false, InstallKind.WindowsSetup, "-win7-x86-setup.exe")]
+    [InlineData("win", Architecture.X86, 6, false, InstallKind.Folder, "-win7-x86.zip")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Folder, "-linux-x64.tar.gz")]
+    [InlineData("osx", Architecture.Arm64, 8, false, InstallKind.Folder, "-osx-arm64.zip")]
+    [InlineData("osx", Architecture.X64, 8, false, InstallKind.Folder, "-osx-x64.zip")]
+    [InlineData("win", Architecture.X86, 8, false, InstallKind.WindowsSetup, "-win-x86-setup.exe")]
+    [InlineData("win", Architecture.Arm64, 8, false, InstallKind.Folder, "-win-arm64.zip")]
+    [InlineData("win", Architecture.X64, 6, false, InstallKind.WindowsSetup, "-win7-x64-setup.exe")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Folder, "-linux-arm64.tar.gz")]
+    [InlineData("linux", Architecture.Arm, 8, false, InstallKind.Folder, "-linux-armv7l.tar.gz")]
+    [InlineData("linux", Architecture.X64, 8, true, InstallKind.Folder, "-alpine-x64.tar.gz")]
+    [InlineData("linux", Architecture.Arm64, 8, true, InstallKind.Folder, "-alpine-arm64.tar.gz")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.AppImage, "-x86_64.AppImage")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.AppImage, "-aarch64.AppImage")]
+    [InlineData("osx", Architecture.Arm64, 8, false, InstallKind.MacApp, "-mac-apple-silicon-app.zip")]
+    [InlineData("osx", Architecture.X64, 8, false, InstallKind.MacApp, "-mac-intel-app.zip")]
+    public void Nome_del_pacchetto_per_ogni_sistema(string os, Architecture arch, int net, bool musl, InstallKind kind, string atteso) =>
+        Assert.Equal(atteso, Updater.AssetSuffix(kind, Updater.PackageName(os, arch, net, musl)));
+
+    [Fact]
+    public void App_di_macOS_riconosciuta()
+    {
+        Assert.Equal("/Applications/YA-CONTEST.app", Updater.MacBundle("/Applications/YA-CONTEST.app/Contents/Resources/app/"));
+        Assert.Null(Updater.MacBundle("/Users/a/YA-CONTEST-1.0-osx-arm64/"));
+    }
+
+    [Fact]
+    public void Copione_che_sostituisce_AppImage_e_app()
+    {
+        var s = Updater.ReplaceScript(7, "/tmp/n", "/home/a/YA'C.AppImage", true, false);
+        Assert.Contains("mv '/home/a/YA'\\''C.AppImage.nuovo' '/home/a/YA'\\''C.AppImage'", s);
+        Assert.Contains("nohup '/home/a/YA'\\''C.AppImage'", s);
+        Assert.Contains("open '/Applications/YA-CONTEST.app'", Updater.ReplaceScript(7, "/tmp/n", "/Applications/YA-CONTEST.app", true, true));
     }
 
     [Fact]

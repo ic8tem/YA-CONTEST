@@ -1,4 +1,5 @@
-# Compila YA-CONTEST per Windows (x64 e Windows 7 x86), Linux e macOS.
+# Compila YA-CONTEST per Windows (10/11 e 7, x64, x86, ARM64), Linux (x64, ARM64, ARMv7, Alpine) e macOS.
+# Elenco dei pacchetti e tabella della release: packaging/note-release.md. Si pubblica solo se ci sono tutti e si avviano.
 # Pubblica i pacchetti come rilascio GitHub (stabile):
 #  - su un tag v*;
 #  - su un commit con «[rilascio]» nel messaggio (tag v<Version> di Directory.Build.props, creato qui);
@@ -48,6 +49,24 @@ jobs:
         run: native/extio/build.sh && test -f native/extio/out/yaextio32.exe && test -f native/extio/out/yaextio64.exe
       - uses: actions/upload-artifact@v4
         with: { name: yaextio-win, path: native/extio/out/ }
+
+  # Raspberry Pi e altri ARM, Alpine, Windows su ARM (con Hamlib): in contenitori Docker, vedi tools/nativi-altri.sh
+  native-altri:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        gruppo: [arm, alpine, win-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/nativi-altri.sh ${{ matrix.gruppo }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nativi-altri-${{ matrix.gruppo }}
+          path: |
+            native/ionotty/out/
+            native/rnnoise/out/
+            native/hamlib-arm64/
+            README.md
 
   # I computer Mac di GitHub sono pochi e a volte non si trovano: servono solo quando cambiano native/ionotty o
   # native/rnnoise. Se sono uguali all'ultima versione pubblicata, le librerie si riprendono dal suo pacchetto
@@ -110,99 +129,103 @@ jobs:
       - run: dotnet test tests/YaContest.Sdr.Tests -c Release
 
   package:
-    runs-on: ubuntu-22.04
-    needs: [native-linux-windows, native-mac, test]
+    runs-on: ${{ matrix.os }}
+    needs: [native-linux-windows, native-altri, native-mac, test]
+    strategy:
+      matrix:
+        include:
+          - { gruppo: windows,      os: ubuntu-22.04 }
+          - { gruppo: linux-x64,    os: ubuntu-22.04 }
+          - { gruppo: linux-arm64,  os: ubuntu-22.04-arm }   # un processore ARM vero: AppImage e prova di avvio
+          - { gruppo: linux-armv7l, os: ubuntu-22.04 }
+          - { gruppo: alpine-x64,   os: ubuntu-22.04 }
+          - { gruppo: alpine-arm64, os: ubuntu-22.04-arm }
+          - { gruppo: mac,          os: ubuntu-22.04 }
+    env:
+      GRUPPO: ${{ matrix.gruppo }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "8.0.x\n6.0.x" }
       - uses: actions/download-artifact@v4
-        with: { name: yartty-linux-win, path: native/ionotty/out/ }
+        with: { pattern: "yartty-*", path: native/ionotty/out/, merge-multiple: true }
       - uses: actions/download-artifact@v4
-        with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
+        with: { pattern: "yadenoise-*", path: native/rnnoise/out/, merge-multiple: true }
       - uses: actions/download-artifact@v4
+        with: { pattern: "nativi-altri-*", path: ., merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: matrix.gruppo == 'windows'
         with: { name: yaextio-win, path: native/extio/out/ }
-      - uses: actions/download-artifact@v4
-        with: { name: yartty-mac, path: native/ionotty/out/ }
-      - uses: actions/download-artifact@v4
-        with: { name: yadenoise-mac, path: native/rnnoise/out/ }
+      - name: Versione
+        run: echo "V=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)" >> "$GITHUB_ENV"
       - name: Hamlib per Windows
+        if: matrix.gruppo == 'windows'
         run: |
           mkdir -p /tmp/hamlib && cd /tmp/hamlib
           for a in w64 w32; do
-            curl -sSL -o $a.zip "https://github.com/Hamlib/Hamlib/releases/download/$HAMLIB_VERSION/hamlib-$a-$HAMLIB_VERSION.zip"
+            curl -fsSL --retry 3 -o $a.zip "https://github.com/Hamlib/Hamlib/releases/download/$HAMLIB_VERSION/hamlib-$a-$HAMLIB_VERSION.zip"
             unzip -q $a.zip
           done
-      - name: Pacchetti
+          echo "HAMLIB_W64=/tmp/hamlib/hamlib-w64-$HAMLIB_VERSION/bin" >> "$GITHUB_ENV"
+          echo "HAMLIB_W32=/tmp/hamlib/hamlib-w32-$HAMLIB_VERSION/bin" >> "$GITHUB_ENV"
+          echo "HAMLIB_WARM=$GITHUB_WORKSPACE/native/hamlib-arm64/bin" >> "$GITHUB_ENV"
+      - name: Firma per macOS (rcodesign)
+        if: matrix.gruppo == 'mac'
         run: |
-          export HAMLIB_W64=/tmp/hamlib/hamlib-w64-$HAMLIB_VERSION/bin HAMLIB_W32=/tmp/hamlib/hamlib-w32-$HAMLIB_VERSION/bin
-          tools/publish.sh all
-          tools/publish.sh mac
-      - name: Pacchetto .deb (Linux, per apt)
+          sudo apt-get update -qq && sudo apt-get install -y -qq xorriso p7zip-full >/dev/null
+          mkdir -p /tmp/rc && curl -fsSL --retry 3 "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz" | tar xz -C /tmp/rc --strip-components=1
+          echo "RCODESIGN=/tmp/rc/rcodesign" >> "$GITHUB_ENV"; /tmp/rc/rcodesign --version
+      - name: Pacchetti portatili
+        run: bash tools/publish.sh $GRUPPO
+      - name: Pacchetti Linux
+        if: startsWith(matrix.gruppo, 'linux-')
         run: |
-          v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
-          packaging/linux/make-deb.sh "publish/YA-CONTEST-$v-linux-x64" "$v" publish
+          command -v rpmbuild >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq rpm >/dev/null; }
+          tipi="deb rpm"; [ $GRUPPO = linux-armv7l ] || tipi="$tipi arch txz appimage"
+          for t in $tipi; do bash packaging/linux/make-$t.sh $GRUPPO "publish/YA-CONTEST-$V-$GRUPPO" "$V" publish; done
+      - name: App e immagini per macOS
+        if: matrix.gruppo == 'mac'
+        run: |
+          for r in osx-arm64 osx-x64; do bash packaging/macos/make-app.sh $r "publish/YA-CONTEST-$V-$r" "$V" publish; done
+          for f in publish/*.dmg; do 7z t "$f" | tail -5; done
+      # ---- prove: ogni pacchetto Linux carica le sue librerie e apre le finestre
+      - name: Prova del pacchetto (Linux)
+        if: matrix.gruppo == 'linux-x64' || matrix.gruppo == 'linux-arm64'
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libfontconfig1 libice6 libsm6 libx11-6 >/dev/null
+          bash tools/prova-pacchetto.sh "publish/YA-CONTEST-$V-$GRUPPO"
+          chmod +x native/ionotty/out/$GRUPPO/test_yartty && native/ionotty/out/$GRUPPO/test_yartty loop
+          # AppImage e .deb: si aprono e trovano le loro librerie
+          chmod +x publish/*.AppImage; publish/*.AppImage --appimage-extract-and-run --prova-pacchetto
+          sudo apt-get install -y ./publish/*.deb >/dev/null && ya-contest --prova-pacchetto && cat /etc/apt/sources.list.d/ya-contest.list
+      - name: Prova del pacchetto (Fedora e Arch)
+        if: matrix.gruppo == 'linux-x64'
+        run: |
+          docker run --rm -v "$PWD/publish:/p" fedora:latest sh -c 'dnf install -y -q /p/ya-contest-*.rpm >/dev/null && ya-contest --prova-pacchetto'
+          docker run --rm -v "$PWD/publish:/p" archlinux:latest sh -c '(pacman --disable-sandbox -Sy --noconfirm >/dev/null; pacman --disable-sandbox -U --noconfirm /p/ya-contest-*.pkg.tar.zst >/dev/null) && ya-contest --prova-pacchetto'
+      - name: Prova del pacchetto (Raspberry Pi 32 bit, emulato)
+        if: matrix.gruppo == 'linux-armv7l'
+        continue-on-error: true   # .NET sotto qemu a volte si blocca: la prova informa, non ferma
+        timeout-minutes: 8
+        run: |
+          docker run --privileged --rm tonistiigi/binfmt --install arm >/dev/null
+          docker run --rm --platform linux/arm/v7 -v "$PWD/publish:/p" debian:12 sh -c 'apt-get update -qq && apt-get install -y -qq /p/ya-contest_*_armhf.deb >/dev/null && ya-contest --prova-pacchetto'
+      - name: Prova del pacchetto (Alpine)
+        if: startsWith(matrix.gruppo, 'alpine-')
+        run: |
+          docker run --rm -v "$PWD:/w" alpine:3.20 sh -c "apk add -q bash icu-libs libstdc++ libgcc fontconfig ttf-dejavu libx11 libice libsm libxrandr libxi libxcursor xvfb-run coreutils && bash /w/tools/prova-pacchetto.sh /w/publish/YA-CONTEST-$V-$GRUPPO"
       - uses: actions/upload-artifact@v4
         with:
-          name: YA-CONTEST-pacchetti
+          name: YA-CONTEST-pacchetti-${{ matrix.gruppo }}
           path: |
             publish/*.zip
             publish/*.tar.gz
             publish/*.deb
-      - name: Versione
-        id: ver
-        run: echo "v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)" >> "$GITHUB_OUTPUT"
-      - name: Rilascio
-        id: rilascio
-        continue-on-error: true   # errori passeggeri di GitHub: si riprova sotto
-        if: >-
-          startsWith(github.ref, 'refs/tags/v') ||
-          (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
-          (github.event_name == 'workflow_dispatch' && inputs.rilascio)
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
-          target_commitish: ${{ github.sha }}
-          name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
-          prerelease: false
-          make_latest: true
-          body: |
-            YA-CONTEST, logger per contest HF e VHF. Pacchetti:
-            - Windows 10/11 64 bit (win-x64), con DeepCW
-            - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
-            - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
-            - Linux 64 bit (linux-x64): tar.gz portatile, oppure ya-contest_<versione>_amd64.deb (si aggiorna poi con apt)
-            - macOS Apple Silicon (osx-arm64) e Intel (osx-x64)
-            Da provare con la radio: CAT, PTT, CW, FSK, rotori, audio. Elenco dei contest: docs/CONTEST.md.
-          files: |
-            publish/*.zip
-            publish/*.tar.gz
-            publish/*.deb
-      - name: Attesa prima di riprovare
-        if: steps.rilascio.outcome == 'failure'
-        shell: bash
-        run: sleep 60
-      - name: Rilascio (secondo tentativo)
-        if: steps.rilascio.outcome == 'failure'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
-          target_commitish: ${{ github.sha }}
-          name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
-          prerelease: false
-          make_latest: true
-          body: |
-            YA-CONTEST, logger per contest HF e VHF. Pacchetti:
-            - Windows 10/11 64 bit (win-x64), con DeepCW
-            - Windows 7 SP1 e successivi, 32 bit (win7-x86), senza DeepCW
-            - Installer per Windows: YA-CONTEST-<versione>-win-x64-setup.exe e -win7-x86-setup.exe
-            - Linux 64 bit (linux-x64): tar.gz portatile, oppure ya-contest_<versione>_amd64.deb (si aggiorna poi con apt)
-            - macOS Apple Silicon (osx-arm64) e Intel (osx-x64)
-            Da provare con la radio: CAT, PTT, CW, FSK, rotori, audio. Elenco dei contest: docs/CONTEST.md.
-          files: |
-            publish/*.zip
-            publish/*.tar.gz
-            publish/*.deb
+            publish/*.rpm
+            publish/*.zst
+            publish/*.txz
+            publish/*.AppImage
+            publish/*.dmg
 
   installer-windows:
     runs-on: windows-latest
@@ -210,30 +233,62 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: YA-CONTEST-pacchetti, path: publish }
+        with: { name: YA-CONTEST-pacchetti-windows, path: publish }
       - name: Inno Setup
         shell: pwsh
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
-      - name: Installer (Windows 10/11 64 bit e Windows 7 32 bit)
-        id: inst
+      - name: Prova dei pacchetti e installer
         shell: pwsh
         run: |
           $ver = (Select-String -Path Directory.Build.props -Pattern '<Version>([^<]+)</Version>').Matches[0].Groups[1].Value
-          "v=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          foreach ($p in @(@{rid='win-x64';arch='x64'}, @{rid='win7-x86';arch='x86'})) {
-            $zip = "publish/YA-CONTEST-$ver-$($p.rid).zip"
-            Expand-Archive $zip -DestinationPath "stage" -Force
-            $src = (Resolve-Path "stage/YA-CONTEST-$ver-$($p.rid)").Path
-            & $iscc "/DAppVersion=$ver" "/DArch=$($p.arch)" "/DRid=$($p.rid)" "/DSrc=$src" installer\YA-CONTEST.iss
-            if ($LASTEXITCODE -ne 0) { throw "ISCC $($p.rid): $LASTEXITCODE" }
+          foreach ($rid in 'win-x64', 'win-x86', 'win-arm64', 'win7-x64', 'win7-x86') {
+            $arch = $rid.Split('-')[1]
+            Expand-Archive "publish/YA-CONTEST-$ver-$rid.zip" -DestinationPath "stage" -Force
+            $src = (Resolve-Path "stage/YA-CONTEST-$ver-$rid").Path
+            if ($arch -ne 'arm64') {   # qui il processore è x64
+              & "$src\YA-CONTEST.exe" --prova-pacchetto | Tee-Object -Variable prova
+              if ($LASTEXITCODE -ne 0 -or -not ($prova -match '^  s.*Hamlib:')) { throw "il pacchetto $rid non è completo" }
+            }
+            & $iscc /Q "/DAppVersion=$ver" "/DArch=$arch" "/DRid=$rid" "/DSrc=$src" installer\YA-CONTEST.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC ${rid}: $LASTEXITCODE" }
           }
           Get-ChildItem publish/*-setup.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: YA-CONTEST-installer-windows
+          name: YA-CONTEST-pacchetti-installer
           path: publish/*-setup.exe
+
+  # Windows su ARM: prova su un processore ARM vero
+  prova-windows-arm:
+    runs-on: windows-11-arm
+    needs: package
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: YA-CONTEST-pacchetti-windows, path: publish }
+      - shell: pwsh
+        run: |
+          Expand-Archive (Get-Item publish/*-win-arm64.zip) -DestinationPath stage
+          $exe = (Get-ChildItem stage -Recurse -Filter YA-CONTEST.exe).FullName
+          & $exe --prova-pacchetto | Tee-Object -Variable prova
+          if ($LASTEXITCODE -ne 0 -or -not ($prova -match '^  s.*Hamlib:')) { throw "il pacchetto win-arm64 non è completo" }
+
+  # Tutti i pacchetti insieme: la tabella deve corrispondere ai file (anche quando non si pubblica); poi, se richiesto, la release.
+  rilascio:
+    runs-on: ubuntu-22.04
+    needs: [package, installer-windows, prova-windows-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "YA-CONTEST-pacchetti-*", path: publish, merge-multiple: true }
+      - name: Tabella dei pacchetti e impronte
+        id: ver
+        run: |
+          v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props); echo "v=$v" >> "$GITHUB_OUTPUT"
+          (cd publish && sha256sum -- * > ../SHA256SUMS.txt && mv ../SHA256SUMS.txt .)
+          python3 tools/note-release.py "$v" publish > note.md
+          cat note.md >> "$GITHUB_STEP_SUMMARY"; ls -la publish
       - name: Rilascio
         id: rilascio
         continue-on-error: true   # errori passeggeri di GitHub: si riprova sotto
@@ -243,31 +298,34 @@ jobs:
           (github.event_name == 'workflow_dispatch' && inputs.rilascio)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           target_commitish: ${{ github.sha }}
+          name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           prerelease: false
           make_latest: true
-          files: publish/*-setup.exe
+          body_path: note.md
+          files: publish/*
       - name: Attesa prima di riprovare
         if: steps.rilascio.outcome == 'failure'
-        shell: bash
         run: sleep 60
       - name: Rilascio (secondo tentativo)
         if: steps.rilascio.outcome == 'failure'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.inst.outputs.v) }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           target_commitish: ${{ github.sha }}
+          name: YA-CONTEST ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           prerelease: false
           make_latest: true
-          files: publish/*-setup.exe
+          body_path: note.md
+          files: publish/*
 
   # Archivio apt firmato (release GitHub col tag «apt», sempre l'ultima versione):
   #   deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
   # Il pacchetto .deb lo aggiunge da solo all'installazione. Serve il segreto APT_GPG_PRIVATE_KEY (Settings › Secrets › Actions).
   apt:
     runs-on: ubuntu-22.04
-    needs: package
+    needs: rilascio
     if: >-
       startsWith(github.ref, 'refs/tags/v') ||
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[rilascio]')) ||
@@ -279,7 +337,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: YA-CONTEST-pacchetti, path: publish }
+        with: { pattern: "YA-CONTEST-pacchetti-linux-*", path: publish, merge-multiple: true }
       - name: Archivio apt
         run: |
           if [ -z "$APT_GPG_PRIVATE_KEY" ]; then

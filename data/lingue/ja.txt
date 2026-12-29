@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} はプロ�
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	ログと設定はそのまま残ります：インストールで置き換わるのはプログラムだけです。
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	パッケージはプログラムフォルダーに上書きコピーされます：ログ、設定、ポータブルプロファイルはそのまま残ります。
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	.deb パッケージでインストール済み：システムと一緒に更新します（ソフトウェアの更新、または sudo apt update && sudo apt upgrade）。
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	rpm、Arch、Slackware のパッケージでインストール済み：リリースのページから新しいパッケージをダウンロードし、上書きインストールしてください。
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	プログラムフォルダーに書き込めません：リリースのページからお使いのシステム用のパッケージをダウンロードしてください。
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} が利用できます（現在は {1}）。
 forse {0}	もしかすると {0}

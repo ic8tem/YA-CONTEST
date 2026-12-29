@@ -1,29 +1,21 @@
 #!/usr/bin/env bash
-# Crea il pacchetto .deb di YA-CONTEST dalla cartella pubblicata linux-x64 (tools/publish.sh linux).
-# Uso: packaging/linux/make-deb.sh <cartella pubblicata> <versione> <cartella di uscita>
+# Crea il pacchetto .deb di YA-CONTEST (Debian, Ubuntu, Mint, Raspberry Pi OS) dalla cartella pubblicata (tools/publish.sh linux).
+# Uso: packaging/linux/make-deb.sh <linux-x64|linux-arm64|linux-armv7l> <cartella pubblicata> <versione> <cartella di uscita>
 # Il pacchetto mette il programma in /opt/ya-contest, i comandi ya-contest e ya-contest-vhf, le voci del menu,
 # e (postinst) l'archivio apt firmato di YA-CONTEST, così gli aggiornamenti arrivano con apt.
 # GPL-3.0-or-later.
 set -euo pipefail
+. "$(dirname "$0")/comune.sh"
+arch_di "$1"; shift
 src="$(cd "$1" && pwd)"; ver="$2"; out="$(mkdir -p "$3" && cd "$3" && pwd)"
-here="$(cd "$(dirname "$0")" && pwd)"; root="$here/../.."
+here="$(cd "$(dirname "$0")" && pwd)"
 pkg="$(mktemp -d)"; chmod 755 "$pkg"; trap 'rm -rf "$pkg"' EXIT
 
-mkdir -p "$pkg/opt/ya-contest" "$pkg/usr/bin" "$pkg/usr/share/applications" \
-         "$pkg/usr/share/icons/hicolor/256x256/apps" "$pkg/usr/share/icons/hicolor/scalable/apps" \
-         "$pkg/usr/share/keyrings" "$pkg/usr/share/doc/ya-contest" "$pkg/DEBIAN"
-cp -a "$src"/. "$pkg/opt/ya-contest/"
-rm -f "$pkg/opt/ya-contest/portable.txt" "$pkg/opt/ya-contest/portable.txt.esempio"
+albero "$src" "$pkg"
+mkdir -p "$pkg/usr/share/keyrings" "$pkg/DEBIAN"
 # segno per il programma: installato con apt, gli aggiornamenti li fa il sistema
 echo "Installato col pacchetto .deb: si aggiorna con apt." > "$pkg/opt/ya-contest/installato-con-apt"
-chmod 755 "$pkg/opt/ya-contest/YA-CONTEST" "$pkg/opt/ya-contest/YA-CONTEST-VHF"
-ln -s /opt/ya-contest/YA-CONTEST "$pkg/usr/bin/ya-contest"
-ln -s /opt/ya-contest/YA-CONTEST-VHF "$pkg/usr/bin/ya-contest-vhf"
-cp "$root/src/YaContest.App/Assets/Icon/icon-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/ya-contest.png"
-cp "$root/src/YaContest.App/Assets/Icon/icon.svg" "$pkg/usr/share/icons/hicolor/scalable/apps/ya-contest.svg"
-cp "$here/ya-contest.desktop" "$here/ya-contest-vhf.desktop" "$pkg/usr/share/applications/"
 cp "$here/ya-contest-archive-keyring.gpg" "$pkg/usr/share/keyrings/ya-contest-archive-keyring.gpg"
-cp "$root/LICENSE" "$pkg/usr/share/doc/ya-contest/copyright"
 cp "$here/postinst" "$here/postrm" "$pkg/DEBIAN/"
 chmod 755 "$pkg/DEBIAN/postinst" "$pkg/DEBIAN/postrm"
 
@@ -33,7 +25,7 @@ Package: ya-contest
 Version: $ver
 Section: hamradio
 Priority: optional
-Architecture: amd64
+Architecture: $DEB
 Maintainer: YA-CONTEST (IC8TEM) <https://github.com/ic8tem/YA-CONTEST/issues>
 Installed-Size: $size
 Depends: libc6 (>= 2.27), libgcc-s1 | libgcc1, libstdc++6, zlib1g, libfontconfig1, libx11-6, libice6, libsm6,
@@ -47,5 +39,5 @@ Description: logger per contest radioamatoriali HF e VHF
  YA-CONTEST-VHF (chat ON4KST, aircraft scatter, tropo, sked).
 CTL
 fakeroot=""; command -v fakeroot >/dev/null && fakeroot=fakeroot
-$fakeroot dpkg-deb --root-owner-group -Zxz --build "$pkg" "$out/ya-contest_${ver}_amd64.deb" >/dev/null
-echo "$out/ya-contest_${ver}_amd64.deb"
+$fakeroot dpkg-deb --root-owner-group -Zxz --build "$pkg" "$out/ya-contest_${ver}_${DEB}.deb" >/dev/null
+echo "$out/ya-contest_${ver}_${DEB}.deb"

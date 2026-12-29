@@ -36,10 +36,21 @@ Nu trebuie instalat .NET: fiecare pachet conține deja tot ce trebuie.
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 pe 64 de biți | Hamlib inclus, cu DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 pe 64 de biți | programul de instalare al aceluiași pachet |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 pe 32 de biți | Hamlib inclus, cu DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib inclus, cu DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 și ulterioare, 32 de biți | .NET 6, Hamlib inclus, **fără DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 și ulterioare | programul de instalare al aceluiași pachet |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 și ulterioare, 64 de biți | .NET 6, Hamlib inclus, **fără DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux pe 64 de biți | Hamlib din pachetul `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib din Homebrew; aplicație nesemnată |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib din pachetul `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib din pachetul `libhamlib4`, **fără DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **fără DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib din Homebrew; aplicație nesemnată |
 
 Pachetele se găsesc pe pagina *Releases* a proiectului pe GitHub.
 
@@ -47,7 +58,7 @@ Pachetele se găsesc pe pagina *Releases* a proiectului pe GitHub.
 
 **Linux.** Dezarhivează și pornește `./YA-CONTEST`. Pentru stația radio este nevoie de pachetul `libhamlib4`; pentru porturile seriale utilizatorul tău trebuie să fie în grupul `dialout`.
 
-**macOS.** Dezarhivează; aplicația nu este semnată, deci sistemul cere confirmare la prima deschidere. Hamlib se instalează cu Homebrew.
+**macOS.** Dezarhivează; aplicația nu este semnată, deci sistemul cere confirmare la prima deschidere. Hamlib se instalează cu Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Dosarele de date
 
@@ -94,7 +105,8 @@ Setările, logurile și bazele de date nu stau în dosarul programului, ci în d
 |---|---|
 | Windows cu setup-ul | La închidere pornește noul setup în mod silențios (dacă ai instalat pentru toți utilizatorii, Windows cere permisiunea de administrator). |
 | Linux cu pachetul .deb | Cu apt, ca restul sistemului: pachetul adaugă singur arhiva semnată a YA-CONTEST, deci actualizarea vine prin **Actualizări software** sau cu `sudo apt update && sudo apt upgrade`; dacă sistemul are actualizările automate (unattended-upgrades) se instalează și singur. Aici programul doar anunță. |
-| Dosar portabil (zip pentru Windows, tar.gz pentru Linux, zip pentru macOS) | La închidere noul pachet se copiază peste dosar: fișierele tale (profilul, portable.txt) nu sunt atinse. Dosarul trebuie să poată fi scris; dacă nu, se deschide pagina release-ului. |
+| Linux: `.rpm`, Arch, Slackware | Instalat cu un pachet rpm, Arch sau Slackware: descarcă-l pe cel nou din pagina versiunii și instalează-l peste cel vechi. |
+| Dosar portabil (zip pentru Windows, tar.gz pentru Linux, zip pentru macOS), `.AppImage`, `YA-CONTEST.app` | La închidere noul pachet se copiază peste dosar: fișierele tale (profilul, portable.txt) nu sunt atinse. Dosarul trebuie să poată fi scris; dacă nu, se deschide pagina release-ului. |
 
 **Aiuto › Aggiornamenti del programma** (Ajutor › Actualizările programului) are: **Controlla adesso** (Verifică acum); **Installa ora l'aggiornamento scaricato (e riapri)** (Instalează acum actualizarea descărcată și redeschide); **Controllo automatico all'avvio e ogni 6 ore** (Verificare automată la pornire și la fiecare 6 ore) da/nu; **Scarica da solo e installa alla chiusura** (Descarcă singur și instalează la închidere) da/nu (cu «nu» se deschide o fereastră care întreabă: **Installa ora e riapri** (Instalează acum și redeschide), **Alla chiusura** (La închidere), **Più tardi** (Mai târziu), **Salta questa versione** (Sari peste această versiune)); **Anche le versioni di prova** (Și versiunile de test) da/nu (cu «nu» vin doar versiunile oficiale).
 
@@ -103,7 +115,7 @@ Pentru a instala pe Linux cu apt (o singură dată; apoi actualizările vin sing
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

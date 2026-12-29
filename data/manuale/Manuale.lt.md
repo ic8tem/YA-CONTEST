@@ -36,10 +36,21 @@ Ką ji daro, trumpai:
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 bitų | su Hamlib, su DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bitų | to paties paketo diegimo programa |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bitų | su Hamlib, su DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | su Hamlib, su DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ir naujesnės, 32 bitų | .NET 6, su Hamlib, **be DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ir naujesnės | to paties paketo diegimo programa |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ir naujesnės, 64 bitų | .NET 6, su Hamlib, **be DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bitų | Hamlib iš paketo `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib iš Homebrew; programa nepasirašyta |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib iš paketo `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib iš paketo `libhamlib4`, **be DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **be DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib iš Homebrew; programa nepasirašyta |
 
 Paketai yra projekto *Releases* puslapyje GitHub svetainėje.
 
@@ -47,7 +58,7 @@ Paketai yra projekto *Releases* puslapyje GitHub svetainėje.
 
 **Linux.** Išskleiskite ir paleiskite `./YA-CONTEST`. Transiveriui reikia paketo `libhamlib4`; nuosekliesiems prievadams jūsų naudotojas turi būti grupėje `dialout`.
 
-**macOS.** Išskleiskite; programa nepasirašyta, todėl pirmą kartą atidarant sistema prašo patvirtinimo. Hamlib diegiamas su Homebrew.
+**macOS.** Išskleiskite; programa nepasirašyta, todėl pirmą kartą atidarant sistema prašo patvirtinimo. Hamlib diegiamas su Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Duomenų aplankai
 
@@ -94,7 +105,8 @@ Profilio aplanke:
 |---|---|
 | Windows su diegimo programa | Uždarant tyliai paleidžiama nauja diegimo programa (jei diegėte visiems naudotojams, Windows paprašo administratoriaus leidimo). |
 | Linux su .deb paketu | Su apt, kaip ir likusi sistema: paketas pats prideda pasirašytą YA-CONTEST saugyklą, todėl atnaujinimas ateina per **Programinės įrangos atnaujinimus** arba su `sudo apt update && sudo apt upgrade`; jei sistemoje įjungti automatiniai atnaujinimai (unattended-upgrades), jis įdiegiamas ir savaime. Programa čia tik praneša. |
-| Nešiojamasis aplankas (Windows zip, Linux tar.gz, macOS zip) | Uždarant naujas paketas nukopijuojamas ant aplanko: jūsų failai (profilis, portable.txt) neliečiami. Aplankas turi būti įrašomas; jei ne, atsidaro leidimo puslapis. |
+| Linux: `.rpm`, Arch, Slackware | Įdiegta iš rpm, Arch arba Slackware paketo: atsisiųskite naują iš laidos puslapio ir įdiekite ant viršaus. |
+| Nešiojamasis aplankas (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Uždarant naujas paketas nukopijuojamas ant aplanko: jūsų failai (profilis, portable.txt) neliečiami. Aplankas turi būti įrašomas; jei ne, atsidaro leidimo puslapis. |
 
 **Aiuto › Aggiornamenti del programma** (Pagalba › Programos atnaujinimai) turi: **Controlla adesso** (Tikrinti dabar); **Installa ora l'aggiornamento scaricato (e riapri)** (Įdiegti atsisiųstą atnaujinimą dabar (ir vėl atidaryti)); **Controllo automatico all'avvio e ogni 6 ore** (Automatinė patikra paleidžiant ir kas 6 valandas) taip/ne; **Scarica da solo e installa alla chiusura** (Atsisiųsti pačiai ir įdiegti uždarant) taip/ne (pasirinkus «ne», atsidaro langas, kuris klausia: **Installa ora e riapri** (Įdiegti dabar ir vėl atidaryti), **Alla chiusura** (Uždarant), **Più tardi** (Vėliau), **Salta questa versione** (Praleisti šią versiją)); **Anche le versioni di prova** (Taip pat bandomosios versijos) taip/ne (pasirinkus «ne», ateina tik oficialios versijos).
 
@@ -103,7 +115,7 @@ Norėdami įdiegti Linux su apt (tik vieną kartą; vėliau atnaujinimai ateina 
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

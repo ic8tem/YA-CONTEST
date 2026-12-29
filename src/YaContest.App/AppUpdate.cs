@@ -89,7 +89,7 @@ public sealed partial class AppServices
         if (!manual && (_s.SkipAppVersion == rel.Tag || _offered == rel.Tag)) return;   // «Più tardi»: non di nuovo nella stessa sessione
         _offered = rel.Tag;
         var kind = Kind;
-        if (!manual && _s.AppUpdateAuto && kind is InstallKind.WindowsSetup or InstallKind.Folder)
+        if (!manual && _s.AppUpdateAuto && kind is InstallKind.WindowsSetup or InstallKind.Folder or InstallKind.AppImage or InstallKind.MacApp)
         {
             // in sottofondo: niente finestre durante il contest, solo un avviso quando è pronto
             if (await DownloadAsync(rel, kind, null).ConfigureAwait(false) is { } p)
@@ -133,12 +133,18 @@ public sealed partial class AppServices
                 File.Move(file + ".part", file, true);
                 if (Updater.Sha256Of(file) != asset.Sha256) { File.Delete(file); throw new InvalidDataException("il file scaricato non corrisponde (SHA-256)"); }
             }
-            if (kind == InstallKind.WindowsSetup) return new PendingUpdate(rel, kind, file);
+            if (kind is InstallKind.WindowsSetup or InstallKind.AppImage) return new PendingUpdate(rel, kind, file);
             progress?.Invoke("Estraggo il pacchetto…");
             var ex = Path.Combine(dir, "estratto");
             if (Directory.Exists(ex)) Directory.Delete(ex, true);
             Directory.CreateDirectory(ex);
             await Task.Run(() => Extract(file, ex)).ConfigureAwait(false);
+            if (kind == InstallKind.MacApp)
+            {
+                var app = Path.Combine(ex, "YA-CONTEST.app");
+                if (!File.Exists(Path.Combine(app, "Contents", "MacOS", "YA-CONTEST"))) throw new InvalidDataException("nel pacchetto manca " + Path.GetFileName(app));
+                return new PendingUpdate(rel, kind, app);
+            }
             var root = Updater.PackageRoot(ex);
             var exe = OperatingSystem.IsWindows() ? "YA-CONTEST.exe" : "YA-CONTEST";
             if (!File.Exists(Path.Combine(root, exe))) throw new InvalidDataException("nel pacchetto manca " + exe);
@@ -189,7 +195,15 @@ public sealed partial class AppServices
             else
             {
                 var sh = Path.Combine(Path.GetTempPath(), "ya-contest-aggiorna.sh");
-                File.WriteAllText(sh, Updater.SwapScript(false, pid, p.Path, AppContext.BaseDirectory.TrimEnd('/'), "YA-CONTEST", restart));
+                var target = p.Kind switch
+                {
+                    InstallKind.AppImage => Updater.AppImageFile(AppContext.BaseDirectory),
+                    InstallKind.MacApp => Updater.MacBundle(AppContext.BaseDirectory),
+                    _ => null,
+                };
+                File.WriteAllText(sh, target != null
+                    ? Updater.ReplaceScript(pid, p.Path, target, restart, p.Kind == InstallKind.MacApp)
+                    : Updater.SwapScript(false, pid, p.Path, AppContext.BaseDirectory.TrimEnd('/'), "YA-CONTEST", restart));
                 var psi = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
                 psi.ArgumentList.Add(sh);
                 Process.Start(psi);
@@ -213,7 +227,7 @@ public sealed partial class AppServices
     void ShowUpdateDialog(AppRelease rel)
     {
         var kind = Kind;
-        bool canInstall = kind is InstallKind.WindowsSetup or InstallKind.Folder && rel.Asset(Updater.AssetSuffix(kind)) != null;
+        bool canInstall = kind is InstallKind.WindowsSetup or InstallKind.Folder or InstallKind.AppImage or InstallKind.MacApp && rel.Asset(Updater.AssetSuffix(kind)) != null;
         var w = new Window { Title = "Aggiornamento di YA-CONTEST", Width = 560, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
         var status = new TextBlock { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
         var now = new Button { Content = "Installa ora e riapri", IsDefault = canInstall, IsVisible = canInstall };
@@ -247,12 +261,15 @@ public sealed partial class AppServices
             _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} si installa quando chiudi il programma");
             w.Close();
         };
-        var notes = rel.Notes.Length > 600 ? rel.Notes[..600] + "…" : rel.Notes;
+        // solo le novità: dopo il primo titolo c'è la tabella dei pacchetti
+        var notes = rel.Notes.Replace("\r", "").Split("\n## ")[0].Trim();
+        if (notes.Length > 600) notes = notes[..600] + "…";
         string how = kind switch
         {
-            InstallKind.WindowsSetup => "Il log e le impostazioni restano: l'installazione sostituisce solo il programma.",
+            InstallKind.WindowsSetup or InstallKind.AppImage or InstallKind.MacApp => "Il log e le impostazioni restano: l'installazione sostituisce solo il programma.",
             InstallKind.Folder => "Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.",
             InstallKind.Apt => "Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).",
+            InstallKind.Package => "Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.",
             _ => "La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.",
         };
         w.Content = new StackPanel

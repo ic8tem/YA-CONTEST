@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") — аппаратный журнал 
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 бит | Hamlib в комплекте, с DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 бит | установщик того же пакета |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 бит | Hamlib в комплекте, с DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib в комплекте, с DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 и новее, 32 бит | .NET 6, Hamlib в комплекте, **без DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 и новее | установщик того же пакета |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 и новее, 64 бит | .NET 6, Hamlib в комплекте, **без DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 бит | Hamlib из пакета `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib из Homebrew; приложение не подписано |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib из пакета `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib из пакета `libhamlib4`, **без DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **без DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib из Homebrew; приложение не подписано |
 
 Пакеты находятся на странице *Releases* проекта на GitHub.
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") — аппаратный журнал 
 
 **Linux.** Распакуйте и запустите `./YA-CONTEST`. Для трансивера нужен пакет `libhamlib4`; для последовательных портов ваш пользователь должен входить в группу `dialout`.
 
-**macOS.** Распакуйте; приложение не подписано, поэтому при первом открытии система просит подтверждения. Hamlib устанавливается через Homebrew.
+**macOS.** Распакуйте; приложение не подписано, поэтому при первом открытии система просит подтверждения. Hamlib устанавливается через Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Папки данных
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") — аппаратный журнал 
 |---|---|
 | Windows с установщиком | При закрытии новый установщик запускается в тихом режиме (если программа была установлена для всех пользователей, Windows запросит права администратора). |
 | Linux с пакетом .deb | Через apt, как остальная система: пакет сам добавляет подписанный репозиторий YA-CONTEST, поэтому обновление приходит через **Обновление приложений** или командой `sudo apt update && sudo apt upgrade`; если в системе включены автоматические обновления (unattended-upgrades), оно устанавливается и само. Программа здесь только сообщает. |
-| Переносная папка (zip для Windows, tar.gz для Linux, zip для macOS) | При закрытии новый пакет копируется поверх папки: ваши файлы (профиль, portable.txt) не затрагиваются. Папка должна быть доступна для записи; если нет, открывается страница релиза. |
+| Linux: `.rpm`, Arch, Slackware | Установлен из пакета rpm, Arch или Slackware: скачайте новый со страницы выпуска и установите поверх старого. |
+| Переносная папка (zip для Windows, tar.gz для Linux, zip для macOS), `.AppImage`, `YA-CONTEST.app` | При закрытии новый пакет копируется поверх папки: ваши файлы (профиль, portable.txt) не затрагиваются. Папка должна быть доступна для записи; если нет, открывается страница релиза. |
 
 **Aiuto › Aggiornamenti del programma** (Справка › Обновления программы) содержит: **Controlla adesso** (Проверить сейчас); **Installa ora l'aggiornamento scaricato (e riapri)** (Установить загруженное обновление сейчас и перезапустить); **Controllo automatico all'avvio e ogni 6 ore** (Автоматическая проверка при запуске и каждые 6 часов) да/нет; **Scarica da solo e installa alla chiusura** (Загружать самостоятельно и устанавливать при закрытии) да/нет (при «нет» открывается окно с вопросом: **Installa ora e riapri** (Установить сейчас и перезапустить), **Alla chiusura** (При закрытии), **Più tardi** (Позже), **Salta questa versione** (Пропустить эту версию)); **Anche le versioni di prova** (Также пробные версии) да/нет (при «нет» приходят только официальные версии).
 
@@ -103,7 +115,7 @@ YA-CONTEST ("Yet Another CONTEST logger") — аппаратный журнал 
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

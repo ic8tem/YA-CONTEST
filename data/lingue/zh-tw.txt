@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} 將在關�
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	日誌和設定會保留：安裝只取代程式本身。
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	套件會複製覆蓋到程式資料夾：日誌、設定和可攜設定檔都會保留。
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	由 .deb 套件安裝：隨系統更新（軟體更新器，或 sudo apt update && sudo apt upgrade）。
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	由 rpm、Arch 或 Slackware 套件安裝：請從發行頁面下載新套件並覆蓋安裝。
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	程式資料夾無法寫入：請從發布頁面下載適用於你系統的套件。
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} 已可用（你的版本是 {1}）。
 forse {0}	可能是 {0}

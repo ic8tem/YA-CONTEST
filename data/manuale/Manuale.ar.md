@@ -36,10 +36,21 @@ YA-CONTEST ("Yet Another CONTEST logger") برنامج تسجيل (logger) لم�
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 بت | Hamlib مضمّن، مع DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 بت | برنامج تثبيت للحزمة نفسها |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 بت | Hamlib مضمّن، مع DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib مضمّن، مع DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 وما بعده، 32 بت | .NET 6، Hamlib مضمّن، **بدون DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 وما بعده | برنامج تثبيت للحزمة نفسها |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 وما بعده، 64 بت | .NET 6، Hamlib مضمّن، **بدون DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 بت | Hamlib من الحزمة `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib من Homebrew؛ التطبيق غير موقَّع |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib من الحزمة `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib من الحزمة `libhamlib4`, **بدون DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **بدون DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib من Homebrew؛ التطبيق غير موقَّع |
 
 الحزم موجودة في صفحة *Releases* للمشروع على GitHub.
 
@@ -47,7 +58,7 @@ YA-CONTEST ("Yet Another CONTEST logger") برنامج تسجيل (logger) لم�
 
 **Linux.** فك الضغط وشغّل `./YA-CONTEST`. للجهاز تلزم الحزمة `libhamlib4`؛ وللمنافذ التسلسلية يجب أن يكون مستخدمك في المجموعة `dialout`.
 
-**macOS.** فك الضغط؛ التطبيق غير موقَّع، لذلك يطلب النظام تأكيدًا عند الفتح الأول. يُثبَّت Hamlib عبر Homebrew.
+**macOS.** فك الضغط؛ التطبيق غير موقَّع، لذلك يطلب النظام تأكيدًا عند الفتح الأول. يُثبَّت Hamlib عبر Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### مجلدات البيانات
 
@@ -94,7 +105,8 @@ YA-CONTEST ("Yet Another CONTEST logger") برنامج تسجيل (logger) لم�
 |---|---|
 | Windows بملف الإعداد | عند الإغلاق يعمل ملف الإعداد الجديد بصمت (إذا كنت قد ثبّته لجميع المستخدمين، يطلب Windows إذن المسؤول). |
 | Linux بالحزمة ‎.deb | عبر apt، مثل بقية النظام: تضيف الحزمة وحدها المستودع الموقَّع لـ YA-CONTEST، فيصل التحديث عبر **Aggiornamenti software** (تحديثات البرمجيات) أو عبر `sudo apt update && sudo apt upgrade`؛ وإذا كان في النظام تحديثات تلقائية (unattended-upgrades) يُثبَّت وحده أيضًا. هنا يكتفي البرنامج بالتنبيه. |
-| مجلد محمول (zip لـ Windows، وtar.gz لـ Linux، وzip لـ macOS) | عند الإغلاق تُنسخ الحزمة الجديدة فوق المجلد: لا تُمَسّ ملفاتك (الملف الشخصي، portable.txt). يجب أن يكون المجلد قابلًا للكتابة؛ وإلا تُفتح صفحة الإصدار. |
+| Linux: `.rpm`, Arch, Slackware | مثبَّت بحزمة rpm أو Arch أو Slackware: نزّل الحزمة الجديدة من صفحة الإصدار وثبّتها فوق القديمة. |
+| مجلد محمول (zip لـ Windows، وtar.gz لـ Linux، وzip لـ macOS), `.AppImage`, `YA-CONTEST.app` | عند الإغلاق تُنسخ الحزمة الجديدة فوق المجلد: لا تُمَسّ ملفاتك (الملف الشخصي، portable.txt). يجب أن يكون المجلد قابلًا للكتابة؛ وإلا تُفتح صفحة الإصدار. |
 
 تحتوي **Aiuto › Aggiornamenti del programma** (مساعدة › تحديثات البرنامج) على: **Controlla adesso** (تحقق الآن)؛ **Installa ora l'aggiornamento scaricato (e riapri)** (ثبّت التحديث المنزَّل الآن (وأعد الفتح))؛ **Controllo automatico all'avvio e ogni 6 ore** (تحقق تلقائي عند التشغيل وكل 6 ساعات) نعم/لا؛ **Scarica da solo e installa alla chiusura** (نزّل تلقائيًا وثبّت عند الإغلاق) نعم/لا (مع «لا» تُفتح نافذة تسأل: **Installa ora e riapri** (ثبّت الآن وأعد الفتح)، **Alla chiusura** (عند الإغلاق)، **Più tardi** (لاحقًا)، **Salta questa versione** (تخطَّ هذا الإصدار))؛ **Anche le versioni di prova** (الإصدارات التجريبية أيضًا) نعم/لا (مع «لا» لا تصل إلا الإصدارات الرسمية).
 
@@ -103,7 +115,7 @@ YA-CONTEST ("Yet Another CONTEST logger") برنامج تسجيل (logger) لم�
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

@@ -7,12 +7,13 @@ namespace YaContest.App;
 internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
+        if (args.Contains("--prova-pacchetto")) return PackageCheck.Run(Console.Out);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
         Render = RenderChoice(args);
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
     /// <summary>Disegno scelto con "--render=software|gpu|wgl" o con la variabile YA_RENDER; "" = automatico.</summary>

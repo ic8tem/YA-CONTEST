@@ -352,6 +352,7 @@ YA-CONTEST {0} si installa quando chiudi il programma	YA-CONTEST {0} dipasang sa
 Il log e le impostazioni restano: l'installazione sostituisce solo il programma.	Log dan pengaturan tetap ada: pemasangan hanya mengganti program.
 Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.	Paket disalin menimpa folder program: log, pengaturan, dan profil portabel tetap ada.
 Installato col pacchetto .deb: si aggiorna con il sistema (Aggiornamenti software, oppure sudo apt update && sudo apt upgrade).	Dipasang dengan paket .deb: diperbarui bersama sistem (Pembaruan Perangkat Lunak, atau sudo apt update && sudo apt upgrade).
+Installato con un pacchetto rpm, Arch o Slackware: scarica quello nuovo dalla pagina della release e installalo sopra.	Dipasang dengan paket rpm, Arch, atau Slackware: unduh yang baru dari halaman rilis dan pasang menimpa yang lama.
 La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.	Folder program tidak dapat ditulisi: unduh paket untuk sistem Anda dari halaman rilis.
 È disponibile YA-CONTEST {0} (tu hai la {1}).	YA-CONTEST {0} tersedia (Anda memakai {1}).
 forse {0}	mungkin {0}

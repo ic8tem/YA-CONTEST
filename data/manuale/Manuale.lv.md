@@ -36,10 +36,21 @@ Ko tā dara, īsumā:
 |---|---|---|
 | `YA-CONTEST-x.y.z-win-x64.zip` | Windows 10/11 64 biti | ar Hamlib, ar DeepCW |
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 biti | tās pašas pakotnes instalētājs |
+| `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 biti | ar Hamlib, ar DeepCW |
+| `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | ar Hamlib, ar DeepCW |
 | `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 un jaunākas, 32 biti | .NET 6, ar Hamlib, **bez DeepCW** |
 | `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 un jaunākas | tās pašas pakotnes instalētājs |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 un jaunākas, 64 biti | .NET 6, ar Hamlib, **bez DeepCW** |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 biti | Hamlib no pakotnes `libhamlib4` |
-| `YA-CONTEST-x.y.z-osx-arm64.zip` / `osx-x64.zip` | macOS Apple Silicon / Intel | Hamlib no Homebrew; lietotne nav parakstīta |
+| `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib no pakotnes `libhamlib4` |
+| `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib no pakotnes `libhamlib4`, **bez DeepCW** |
+| `YA-CONTEST-x.y.z-alpine-x64.tar.gz` / `alpine-arm64.tar.gz` | Alpine, musl | `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`; **bez DeepCW** |
+| `ya-contest_x.y.z_amd64.deb` / `arm64.deb` / `armhf.deb` | Debian, Ubuntu, Mint, Raspberry Pi OS | `sudo apt install ./ya-contest_…deb` |
+| `ya-contest-x.y.z.x86_64.rpm` / `aarch64.rpm` / `armv7hl.rpm` | Fedora, openSUSE | `sudo dnf install ./ya-contest-…rpm`, `sudo zypper install ./ya-contest-…rpm` |
+| `ya-contest-x.y.z-1-x86_64.pkg.tar.zst` / `aarch64.pkg.tar.zst` | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `sudo pacman -U ya-contest-…pkg.tar.zst` |
+| `ya-contest-x.y.z-x86_64-1_ic8tem.txz` / `aarch64-1_ic8tem.txz` | Slackware | `installpkg ya-contest-…txz`, `upgradepkg ya-contest-…txz` |
+| `YA-CONTEST-x.y.z-x86_64.AppImage` / `aarch64.AppImage` | Linux (AppImage) | `chmod +x YA-CONTEST-…AppImage`; YA-CONTEST-VHF: `--vhf` |
+| `YA-CONTEST-x.y.z-mac-apple-silicon.dmg` / `mac-intel.dmg` / `…-app.zip` | macOS Apple Silicon / Intel | Hamlib no Homebrew; lietotne nav parakstīta |
 
 Pakotnes atrodas projekta *Releases* lapā GitHub vietnē.
 
@@ -47,7 +58,7 @@ Pakotnes atrodas projekta *Releases* lapā GitHub vietnē.
 
 **Linux.** Atarhivējiet un palaidiet `./YA-CONTEST`. Raiduztvērējam vajadzīga pakotne `libhamlib4`; seriālajiem portiem jūsu lietotājam jābūt grupā `dialout`.
 
-**macOS.** Atarhivējiet; lietotne nav parakstīta, tāpēc sistēma pirmajā atvēršanas reizē prasa apstiprinājumu. Hamlib instalē ar Homebrew.
+**macOS.** Atarhivējiet; lietotne nav parakstīta, tāpēc sistēma pirmajā atvēršanas reizē prasa apstiprinājumu. Hamlib instalē ar Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
 
 ### Datu mapes
 
@@ -94,7 +105,8 @@ Profila mapē:
 |---|---|
 | Windows ar instalētāju | Aizverot klusi palaižas jaunais instalētājs (ja instalējāt visiem lietotājiem, Windows prasa administratora atļauju). |
 | Linux ar .deb pakotni | Ar apt, tāpat kā pārējo sistēmu: pakotne pati pievieno parakstīto YA-CONTEST krātuvi, tāpēc atjauninājums pienāk ar **Programmatūras atjauninājumiem** vai ar `sudo apt update && sudo apt upgrade`; ja sistēmā ir automātiskie atjauninājumi (unattended-upgrades), tas instalējas arī pats. Programma šeit tikai paziņo. |
-| Pārnēsājamā mape (Windows zip, Linux tar.gz, macOS zip) | Aizverot jaunā pakotne tiek pārkopēta pāri mapei: jūsu faili (profils, portable.txt) netiek aizskarti. Mapei jābūt rakstāmai; ja tā nav, atveras laidiena lapa. |
+| Linux: `.rpm`, Arch, Slackware | Instalēts ar rpm, Arch vai Slackware pakotni: lejupielādējiet jauno no laidiena lapas un instalējiet to pa virsu. |
+| Pārnēsājamā mape (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Aizverot jaunā pakotne tiek pārkopēta pāri mapei: jūsu faili (profils, portable.txt) netiek aizskarti. Mapei jābūt rakstāmai; ja tā nav, atveras laidiena lapa. |
 
 **Aiuto › Aggiornamenti del programma** (Palīdzība › Programmas atjauninājumi) satur: **Controlla adesso** (Pārbaudīt tagad); **Installa ora l'aggiornamento scaricato (e riapri)** (Instalēt lejupielādēto atjauninājumu tagad (un atvērt no jauna)); **Controllo automatico all'avvio e ogni 6 ore** (Automātiska pārbaude startējot un ik pēc 6 stundām) jā/nē; **Scarica da solo e installa alla chiusura** (Lejupielādēt pašai un instalēt aizverot) jā/nē (ar «nē» atveras logs, kas jautā: **Installa ora e riapri** (Instalēt tagad un atvērt no jauna), **Alla chiusura** (Aizverot), **Più tardi** (Vēlāk), **Salta questa versione** (Izlaist šo versiju)); **Anche le versioni di prova** (Arī testa versijas) jā/nē (ar «nē» pienāk tikai oficiālās versijas).
 
@@ -103,7 +115,7 @@ Lai instalētu Linux ar apt (tikai vienu reizi; pēc tam atjauninājumi pienāk 
 ```
 wget https://github.com/ic8tem/YA-CONTEST/releases/download/apt/ya-contest-archive-keyring.gpg
 sudo install -m 644 ya-contest-archive-keyring.gpg /usr/share/keyrings/
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./" | sudo tee /etc/apt/sources.list.d/ya-contest.list
 sudo apt update && sudo apt install ya-contest
 ```
 

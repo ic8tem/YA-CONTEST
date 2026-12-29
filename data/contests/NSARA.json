@@ -1,0 +1,131 @@
+{
+ "id": "NSARA",
+ "name": "NSARA Contest (Nova Scotia)",
+ "cabrillo": "NSARA",
+ "sponsor": "NSARA - Nova Scotia Amateur Radio Association",
+ "rulesUrl": "https://qsl.net/n/nsara/nsara-contest-rules/",
+ "rulesVersion": "agg. 16-02-2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "prima domenica di marzo, 12:00–16:00 e 18:00–22:00 UTC (08–12 e 14–18 AST)",
+ "modes": [
+  "SSB",
+  "CW",
+  "DIGI"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "NS": {
+   "field": "qth",
+   "regex": "^(ANNAPOLIS|ANTIGONISH|CAPEBRETON|COLCHESTER|CUMBERLAND|DIGBY|GUYSBOROUGH|HALIFAX|HANTS|INVERNESS|KINGS|LUNENBURG|PICTOU|QUEENS|RICHMOND|SHELBURNE|VICTORIA|YARMOUTH)$",
+   "myStates": [
+    "NS"
+   ]
+  }
+ },
+ "sent": {
+  "NS": [
+   "rst",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea NS / Nr",
+    "list": "ns_counties"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!NS",
+    "his": "!NS"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea NS",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "NS"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Solo 80 m, due sessioni di 4 ore. Scambio: le stazioni della Nuova Scozia RS(T) + contea (sigla nel campo Provincia), le altre RS(T) + numero progressivo. 1 punto per QSO; la stessa stazione vale una volta per modo (fonia, CW, digitale). Moltiplicatori: le 18 contee della Nuova Scozia (elenco ns_counties: nome senza spazi, es. CAPEBRETON), una volta per modo. Bonus (da aggiungere a mano, dopo la moltiplicazione): 10 punti per ogni stazione rover/field day lavorata in ogni modo; 100 punti alle stazioni portatili per ogni contea da cui operano. Il regolamento non dice se valgono i QSO tra due stazioni fuori dalla Nuova Scozia: il programma li conta 0. Log su carta, email o file di testo a VE1PJS entro 30 giorni (nessun formato Cabrillo previsto). Il regolamento chiede il log su carta, nel testo dell'e-mail o come file ASCII/foglio di calcolo: si può mandare il Cabrillo esportato (è testo).",
+ "rules": {
+  "source": "https://qsl.net/n/nsara/nsara-contest-rules/ (NSARA Contest, regolamento aggiornato al 16 febbraio 2026), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 10
+  },
+  "categories": [
+   {
+    "id": "PHONE",
+    "label": "Fonia",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "SSB",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "CW",
+    "label": "CW",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "CW",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "DIGITAL",
+    "label": "Digitale (tutti i modi digitali tranne il CW)",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   },
+   {
+    "id": "MIXED",
+    "label": "Modo misto",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "MIXED",
+    "notes": "Un solo trasmettitore, operatori senza limiti (singolo o multi-operatore). Si contano solo i QSO della categoria scelta: evidenziare nel log quelli da contare e segnare ogni nuovo moltiplicatore."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "ve1pjs@eastlink.ca",
+   "deadlineDays": 30,
+   "format": "other",
+   "notes": "Al coordinatore Peter Surette VE1PJS (per posta: 20 Dresden Way, Debert, N.S. B0M 1G0): log cartaceo, testo semplice nell'e-mail, immagine o file ASCII/foglio di calcolo; un foglio per modo con stazione, ora (UTC o locale), modo, rapporto, contea o numero e bonus richiesti. Due sessioni: 08:00-12:00 e 14:00-18:00 AST. QSO nelle porzioni del band plan RAC per il modo usato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

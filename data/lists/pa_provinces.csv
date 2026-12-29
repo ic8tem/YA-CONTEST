@@ -1,0 +1,15 @@
+# Province dei Paesi Bassi (2 lettere): scambio delle stazioni PA e moltiplicatori del Dutch PACC Contest e del PACCdigi (VERON).
+# Dal regolamento ufficiale PACC 2026 https://veron.nl/wp-content/uploads/2025/12/PACC_2026_rules_eng.pdf (letto il 2026-12-20): 12 province.
+code;name
+DR;Drenthe
+FL;Flevoland
+FR;Friesland
+GD;Gelderland
+GR;Groningen
+LB;Limburg
+NB;Noord-Brabant
+NH;Noord-Holland
+OV;Overijssel
+UT;Utrecht
+ZH;Zuid-Holland
+ZL;Zeeland

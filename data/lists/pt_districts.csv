@@ -1,0 +1,52 @@
+# Distretti del Portogallo e concelhos di Madeira e Azzorre: scambio delle stazioni CT/CT3/CU e moltiplicatori del Portugal Day Contest (REP).
+# Dal PDF ufficiale https://portugaldaycontest.rep.pt/rules_regras/Portugal_Day_Contest_EN.pdf (edizione 2023, letto il 2026-12-20): 18 + 11 + 19 codici.
+# Attenzione: CA = Calheta (Azzorre), CAL = Calheta (Madeira).
+code;name
+AV;Aveiro
+BJ;Beja
+BR;Braga
+BG;Bragança
+CB;Castelo Branco
+CO;Coimbra
+EV;Évora
+FR;Faro
+GD;Guarda
+LR;Leiria
+LX;Lisboa
+PG;Portalegre
+PT;Porto
+SR;Santarém
+ST;Setúbal
+VC;Viana do Castelo
+VR;Vila Real
+VS;Viseu
+CAL;Calheta (Madeira)
+CMB;Câmara de Lobos (Madeira)
+FU;Funchal (Madeira)
+MC;Machico (Madeira)
+PS;Ponta do Sol (Madeira)
+PM;Porto Moniz (Madeira)
+PTS;Porto Santo (Madeira)
+RB;Ribeira Brava (Madeira)
+SCM;Santa Cruz (Madeira)
+STM;Santana (Madeira)
+SV;São Vicente (Madeira)
+AH;Angra do Heroísmo (Azzorre)
+CA;Calheta (Azzorre)
+SCG;Santa Cruz da Graciosa (Azzorre)
+VL;Velas (Azzorre)
+PV;Vila da Praia da Vitória (Azzorre)
+CV;Corvo (Azzorre)
+HT;Horta (Azzorre)
+LJF;Lajes das Flores (Azzorre)
+LJP;Lajes do Pico (Azzorre)
+MD;Madalena (Azzorre)
+SCF;Santa Cruz das Flores (Azzorre)
+SRP;São Roque do Pico (Azzorre)
+LG;Lagoa (Azzorre)
+ND;Nordeste (Azzorre)
+PD;Ponta Delgada (Azzorre)
+PO;Povoação (Azzorre)
+RG;Ribeira Grande (Azzorre)
+FC;Vila Franca do Campo (Azzorre)
+VP;Vila do Porto (Azzorre)

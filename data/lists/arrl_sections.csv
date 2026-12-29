@@ -1,0 +1,87 @@
+# Sezioni ARRL (71) e RAC (14) usate in Sweepstakes, Field Day, ecc.
+code;name;division
+CT;Connecticut;New England
+EMA;Eastern Massachusetts;New England
+ME;Maine;New England
+NH;New Hampshire;New England
+RI;Rhode Island;New England
+VT;Vermont;New England
+WMA;Western Massachusetts;New England
+ENY;Eastern New York;Hudson
+NLI;New York City - Long Island;Hudson
+NNJ;Northern New Jersey;Hudson
+DE;Delaware;Atlantic
+EPA;Eastern Pennsylvania;Atlantic
+MDC;Maryland - DC;Atlantic
+NNY;Northern New York;Atlantic
+SNJ;Southern New Jersey;Atlantic
+WNY;Western New York;Atlantic
+WPA;Western Pennsylvania;Atlantic
+AL;Alabama;Southeastern
+GA;Georgia;Southeastern
+NFL;Northern Florida;Southeastern
+PR;Puerto Rico;Southeastern
+SFL;Southern Florida;Southeastern
+VI;US Virgin Islands;Southeastern
+WCF;West Central Florida;Southeastern
+NC;North Carolina;Roanoke
+SC;South Carolina;Roanoke
+VA;Virginia;Roanoke
+WV;West Virginia;Roanoke
+AR;Arkansas;Delta
+LA;Louisiana;Delta
+MS;Mississippi;Delta
+TN;Tennessee;Delta
+KY;Kentucky;Great Lakes
+MI;Michigan;Great Lakes
+OH;Ohio;Great Lakes
+IL;Illinois;Central
+IN;Indiana;Central
+WI;Wisconsin;Central
+MN;Minnesota;Dakota
+ND;North Dakota;Dakota
+SD;South Dakota;Dakota
+IA;Iowa;Midwest
+KS;Kansas;Midwest
+MO;Missouri;Midwest
+NE;Nebraska;Midwest
+CO;Colorado;Rocky Mountain
+NM;New Mexico;Rocky Mountain
+UT;Utah;Rocky Mountain
+WY;Wyoming;Rocky Mountain
+NTX;North Texas;West Gulf
+OK;Oklahoma;West Gulf
+STX;South Texas;West Gulf
+WTX;West Texas;West Gulf
+EB;East Bay;Pacific
+NV;Nevada;Pacific
+PAC;Pacific (Hawaii);Pacific
+SCV;Santa Clara Valley;Pacific
+SF;San Francisco;Pacific
+SJV;San Joaquin Valley;Pacific
+SV;Sacramento Valley;Pacific
+AZ;Arizona;Southwestern
+LAX;Los Angeles;Southwestern
+ORG;Orange;Southwestern
+SB;Santa Barbara;Southwestern
+SDG;San Diego;Southwestern
+AK;Alaska;Northwestern
+EWA;Eastern Washington;Northwestern
+ID;Idaho;Northwestern
+MT;Montana;Northwestern
+OR;Oregon;Northwestern
+WWA;Western Washington;Northwestern
+AB;Alberta;RAC
+BC;British Columbia;RAC
+GH;Golden Horseshoe;RAC
+MB;Manitoba;RAC
+NB;New Brunswick;RAC
+NL;Newfoundland and Labrador;RAC
+NS;Nova Scotia;RAC
+ONE;Ontario East;RAC
+ONN;Ontario North;RAC
+ONS;Ontario South;RAC
+PE;Prince Edward Island;RAC
+QC;Quebec;RAC
+SK;Saskatchewan;RAC
+TER;Territories (NT, NU, YT);RAC

@@ -1,0 +1,138 @@
+{
+ "id": "MEXICORTTY",
+ "name": "México RTTY International Contest",
+ "cabrillo": "XE-RTTY",
+ "sponsor": "FMRE",
+ "rulesUrl": "https://rtty.fmre.mx/reglas/Rules_FMRE_RTTY_2026.pdf",
+ "rulesVersion": "2026 (28ª edizione) · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'esempio su rtty.fmre.mx/cabrillo.html)",
+ "when": "primo weekend completo di febbraio, 12:00 sab – 23:59 dom UTC (36 h)",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "XE": {
+   "countries": [
+    "XE"
+   ]
+  }
+ },
+ "sent": {
+  "XE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "XE": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "state",
+    "kind": "state",
+    "label": "Stato XE",
+    "list": "mx_states"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "sameCountry"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "his": "XE"
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 3
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC"
+  },
+  {
+   "id": "state",
+   "source": "rcvd:state",
+   "per": "band",
+   "label": "Stato XE",
+   "when": {
+    "his": "XE"
+   }
+  }
+ ],
+ "notes": "Solo RTTY Baudot, 80-10 m senza WARC. XE passano RST + stato (32 sigle, CDMX compresa); gli altri RST + progressivo da 001. Punti: stesso paese 2, altro paese 3, qualunque stazione XE 4 (per un XE che lavora un XE il regolamento è ambiguo: qui 2). Moltiplicatori: stati messicani e paesi DXCC, una volta per banda. Cabrillo per e-mail a rtty@fmre.mx o upload su rtty.fmre.mx.",
+ "rules": {
+  "source": "https://rtty.fmre.mx/reglas/Rules_FMRE_RTTY_2026.pdf (México RTTY International Contest 2026, 28ª edizione), verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 36
+  },
+  "categories": [
+   {
+    "id": "SOAB-LP",
+    "label": "Singolo operatore tutte le bande bassa potenza",
+    "operator": "SINGLE-OP",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "SO2R ammesso. Il regolamento non indica il limite di potenza."
+   },
+   {
+    "id": "SOAB-HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "operator": "SINGLE-OP",
+    "power": "HIGH",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "SO2R ammesso."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "rtty@fmre.mx",
+   "deadlineDays": 38,
+   "format": "cabrillo",
+   "notes": "Cabrillo come allegato, nell'oggetto SOLO il proprio nominativo (robot automatico); in alternativa upload su https://rtty.fmre.mx/uploadfile.html. Indicare la categoria (Low o High). 2026: entro il 18 marzo, dopo = checklog."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

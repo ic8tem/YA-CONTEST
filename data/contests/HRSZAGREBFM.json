@@ -1,0 +1,124 @@
+{
+ "id": "HRSZAGREBFM",
+ "name": "Zagreb FM Contest (RK Zagreb) 144 MHz FM, 4 periodi",
+ "cabrillo": "9A-ZAGREBFM",
+ "sponsor": "Radio klub «Zagreb» 9A1ADE",
+ "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/zagreb-fm-contest",
+ "rulesVersion": "Pravila natjecanja «Zagreb FM Contest 2026» (RK Zagreb, 02-12-2025) su hrvhf.net e annuncio del 4° periodo 2026 · verificato il 2026-12-21",
+ "when": "4 periodi, il primo weekend completo di marzo, maggio, luglio e settembre, da sabato 14:00 UTC a domenica 14:00 UTC (insieme ai kup invernale, primaverile ed estivo HRS e all'IARU R1 VHF). 2026: 7–8/3, 2–3/5, 4–5/7, 5–6/9; 2027 (presunti, regolamento 2027 non ancora pubblicato): 6–7/3, 1–2/5, 3–4/7, 4–5/9",
+ "modes": [
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MOB": {
+   "callSuffixes": [
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Zagreb» per avvicinare ai contest chi ha solo apparati FM. Possono partecipare tutte le stazioni con licenza valida croate e dei paesi della Regione 1 IARU. Quattro periodi di 24 ore (sabato 14:00 – domenica 14:00 UTC) il primo weekend completo di marzo, maggio, luglio e settembre, in parallelo con gli altri contest UKV (kup HRS, IARU R1 VHF). Solo FM, 144–146 MHz nel rispetto del band plan; non valgono i QSO via ripetitore, con stazioni mobili (/M) e sui canali simplex V40 (145,500 MHz, ex S20) e V46 (145,575 MHz, ex S23, ora canale ripetitore). In un periodo non si può cambiare località né nominativo. Scambio: RS (59) + progressivo da 001 + locatore di 6 caratteri; chi partecipa contemporaneamente a un contest tutti i modi può lavorare anche in FM proseguendo la sua numerazione. Punti: 1 km = 1 punto; un solo QSO con la stessa stazione per periodo; i doppi segnati nel log e senza punti. Categorie: A singolo operatore (un apparato, antenna e log gestiti da un solo operatore), B multi operatore e stazioni di club (i nominativi di club solo qui); la categoria scelta vale per tutto l'anno. Controllo: annullati doppi, nominativo errato, NIL, progressivo, rapporto o locatore ricevuti errati. Classifica per periodo e cumulativa; finale = somma dei 4 periodi. Log EDI sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni da ogni periodo; testata EDI completa (nome o club, nominativo, indirizzo, località, locatore, quota, categoria, e-mail, operatori, ODX, apparati, numero QSO, punti). Risultati su www.rkz.hr, reclami entro 8 giorni. Premi: coppa o targa e diploma ai primi tre di ogni categoria, diploma PDF agli altri. Per il resto valgono le regole generali UKV HRS e IARU R1. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/zagreb-fm-contest (letto con Chromium, regolamento 2026), annuncio hrvhf.net del 4° periodo 2026, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "AM",
+      "DIG"
+     ]
+    },
+    "reason": "Zagreb FM Contest: gara solo FM, valgono solo i QSO in FM"
+   },
+   {
+    "when": {
+     "his": "MOB"
+    },
+    "reason": "Zagreb FM Contest: i QSO con stazioni mobili (/M) non valgono"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Un apparato con i suoi accessori; antenna e log gestiti da un solo operatore. La categoria vale per tutto l'anno."
+   },
+   {
+    "id": "B",
+    "label": "Multi operatore e stazioni di club",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "mode": "FM",
+    "notes": "I nominativi di club solo qui. La categoria vale per tutto l'anno."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 145494,
+    "maxKHz": 145506,
+    "forbidden": true,
+    "reason": "Zagreb FM Contest: i QSO sul canale V40 (145,500 MHz, ex S20) non valgono"
+   },
+   {
+    "band": "2",
+    "minKHz": 145569,
+    "maxKHz": 145581,
+    "forbidden": true,
+    "reason": "Zagreb FM Contest: i QSO sul canale V46 (145,575 MHz, ex S23, canale ripetitore) non valgono"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni da ogni periodo. Testata EDI completa: nome o club, nominativo, indirizzo della licenza, località, locatore, quota, categoria, e-mail, operatori e aiutanti, ODX con locatore e QRB, apparati, numero QSO, punti, commento. I doppi restano nel log, segnati e senza punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

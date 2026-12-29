@@ -1,0 +1,142 @@
+{
+ "id": "PROVINCE50",
+ "name": "Contest delle Province Italiane 50 MHz",
+ "cabrillo": "PROVINCE-50",
+ "sponsor": "ARI Fidenza",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8774-25d-edizione-contest-delle-province-italiane-50-mhz.html",
+ "rulesVersion": "25ª edizione 2026 (13 settembre 2026) · verificato il 2026-12-21; regolamento 2027 non ancora pubblicato",
+ "when": "una domenica di settembre, 07:00–15:00 UTC (2026: 13 settembre)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "mode",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "IT": [
+   "rst",
+   "serial",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "text:WW"
+  ]
+ },
+ "rcvd": {
+  "IT": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Prov.",
+    "list": "it_prov"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "prov",
+    "kind": "text",
+    "label": "WW"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "contest",
+   "label": "Provincia/WW"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "1 punto per QSO; ogni stazione una volta in CW e una in SSB. Moltiplicatori: province italiane (una volta sola indipendentemente dal modo) + il moltiplicatore speciale «WW», unico per tutti i paesi esteri (gli stranieri passano WW). Punteggio = punti QSO × moltiplicatori. Ammessi i QSO con la propria provincia e tra stranieri. Stazioni italiane: suffisso /call-area consigliato fuori dall'indirizzo di licenza e in portatile (senza suffisso vale l'area del nominativo). Nominativi o prefissi speciali non entrano in classifica (non lo sono quelli permanenti di Sezioni/Radio Club e le stazioni marconiane). Chiamata «CQ PRI» in CW, «CQ Contest Province Italiane» in fonia. Il nome del contest nel Cabrillo non è indicato.",
+ "rules": {
+  "source": "Regolamento 25° Contest delle Province Italiane 50 MHz 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8774-25d-edizione-contest-delle-province-italiane-50-mhz.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest delle Province Italiane: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest delle Province Italiane: solo SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Stazione fissa",
+    "band": "6M"
+   },
+   {
+    "id": "B",
+    "label": "Stazione portatile",
+    "band": "6M"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "contest(at)arifidenza.it",
+   "deadlineDays": 17,
+   "format": "cabrillo",
+   "notes": "Solo log elettronici Cabrillo (nominativo.log) con il foglio riassuntivo (nominativo.sum, o nel corpo del messaggio), oggetto «nominativo_categoria» (es. IK4XYZ/4_A), entro il 30 settembre. QSO doppi lasciati nel log, evidenziati, a punteggio zero. Squalifica possibile con doppi oltre il 2,5% o punteggio dichiarato oltre il 5% di quello verificato. Diploma a chi invia almeno 10 QSO."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

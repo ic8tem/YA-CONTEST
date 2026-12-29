@@ -1,0 +1,155 @@
+{
+ "id": "SSAMTSSB",
+ "name": "SSA Månadstest (MT) SSB",
+ "cabrillo": "SSA-MT-SSB",
+ "sponsor": "SSA (Sveriges Sändareamatörer)",
+ "rulesUrl": "https://hfcontest.ssa.se/ssa-mt/regler.html",
+ "rulesVersion": "Regler för SSA Månadstest, aggiornamento 2026-02-06 (nome Cabrillo SSA-MT-SSB dallo SFLE ufficiale https://hfcontest.ssa.se/ssa-mt/sfle/) · verificato il 2026-12-21",
+ "when": "ogni mese, la domenica più vicina al 15; due sessioni separate CW e SSB: 1ª 14:00–15:00 UTC, 2ª 15:15–16:15 UTC (mesi dispari prima il CW, mesi pari prima l'SSB). 2027: 17/1 (CW prima), 14/2 (SSB prima), 14/3 (CW), 18/4 (SSB), 16/5 (CW), 13/6 (SSB), 18/7 (CW), 15/8 (SSB), 12/9 (CW), 17/10 (SSB), 14/11 (CW), 12/12 (SSB)",
+ "modes": [
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "SM": {
+   "countries": [
+    "SM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "!SM"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato",
+   "when": {
+    "his": "SM"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Contest nazionale svedese mensile della SSA (obiettivo: collegare più stazioni svedesi possibile; il programma dà 0 punti ai non SM). Le parti CW e SSB sono gare separate con log separati (questa definizione è la parte SSB; CW in SSAMTCW). Bande 80 e 40 m: SSB 3650–3750 e 7060–7130 kHz. Chiamata «CQ MT». Scambio RS(T) + progressivo da 01 in ogni parte + locatore a 6 caratteri (es. 599 01 JP75XX; il programma manda il progressivo a 3 cifre: 001). Ogni stazione una volta per banda in ogni parte; 2 punti per QSO corretto; errori nel nominativo o nello scambio = QSO annullato; nominativi unici (senza log o con meno di 5 QSO) 0 punti. Moltiplicatori: quadrati di locatore (4 caratteri) per banda (64 possibili in Svezia). Punteggio = punti × moltiplicatori. Classifica annuale «Bäst-av-8» (8 gare migliori, vincitore di ogni gara = 1000 punti) e gara dei club (soci entro 150 km dalla sede, indicare il club nel log). Cluster, skimmer e RBN ammessi, autospot vietato; niente multi-operatore. QSO validi solo tra :00 e :59 della sessione. Log Cabrillo (nome consigliato SM5XYZ_MT2701_SSB.log) sul robot https://hfcontest.ssa.se/ssa-mt/ entro le 23:59 UTC del 7° giorno; se il robot non va, e-mail a mtest(at)ssa.se. I QSO MT valgono doppio nella SSA HF Contest Cup.",
+ "rules": {
+  "source": "Regler för SSA Månadstest (aggiornamento 2026-02-06), https://hfcontest.ssa.se/ssa-mt/regler.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!SM"
+    },
+    "reason": "SSA MT: contest nazionale svedese, contano le stazioni svedesi"
+   }
+  ],
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "Singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Potenza libera nei limiti di licenza (lo SFLE ufficiale indica HIGH fino a 1000 W, LOW fino a 100 W); chi usa più di 100 W è segnato con un asterisco nella classifica. SO2R ammesso, ma un solo trasmettitore alla volta."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP SSB (max 5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "power": "QRP",
+    "powerMaxW": 5
+   },
+   {
+    "id": "SO-INSTEG",
+    "label": "Singolo operatore Insteg (licenza svedese d'ingresso) QRP/LP SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Classe per i titolari dell'Instegscertifikat (dal 2026-02-06). Come indicarla nell'intestazione Cabrillo: non indicato dal regolamento."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Check log",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3650,
+    "maxKHz": 3750,
+    "forbidden": false,
+    "reason": "SSA MT SSB: SSB 3650–3750 e 7060–7130 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7060,
+    "maxKHz": 7130,
+    "forbidden": false,
+    "reason": "SSA MT SSB: SSB 3650–3750 e 7060–7130 kHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://hfcontest.ssa.se/ssa-mt/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59 UTC del 7° giorno dopo la gara; in alternativa e-mail a mtest(at)ssa.se con oggetto «NOMINATIVO MT AAMM MODO». Il robot rifiuta log con date o orari fuori gara. Se il rapporto non è 599/59 scriverlo corretto nel log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

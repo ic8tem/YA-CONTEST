@@ -1,0 +1,125 @@
+{
+ "id": "SSAJULVHF",
+ "name": "NRAU VHF-UHF-SHF Christmas Contest (SSA Jultest VHF) 144/432/1296 MHz",
+ "cabrillo": "SSA-JULTEST-VHF",
+ "sponsor": "SSA (Sveriges Sändareamatörer), per NRAU",
+ "rulesUrl": "https://la-contest.ssa.se/?document=RULES-VHF-JULTESTEN",
+ "rulesVersion": "Regolamento VHF-UHF-SHF Christmas Contest su la-contest.ssa.se + annuncio SSA dell'8/12/2026 (FM ammesso) · verificato il 2026-12-21",
+ "when": "26 dicembre (Santo Stefano): 144 e 432 MHz 08:00–11:00 UTC, 1,3 GHz 11:00–12:00 UTC. 2026: sabato 26/12; 2027: domenica 26/12",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato WWL (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Gara natalizia NRAU organizzata dall'SSA, aperta a tutte le stazioni nordiche; le stazioni fuori dai paesi nordici gareggiano nelle Open Class. Punti: 1 per km più 500 per ogni quadrato WW (4 caratteri) per banda. Scambio: RS(T) + progressivo da 001 + locatore (es. 539 001 JO55WW). SSB e CW, cross-mode ammesso; dal 2026 ammesso anche l'FM, solo in traffico diretto (annuncio SSA), e il progressivo può essere per banda o unico per le tre bande. Vietati ripetitori attivi ed EME. Il 1,3 GHz si fa solo dalle 11 alle 12 UTC (il programma non controlla l'orario per banda). Premi ai primi 3 di ogni sezione e al migliore di ogni paese; il vincitore della 144 MHz nordica riceve per un anno la TACLog Challenge Cup.",
+ "rules": {
+  "source": "NRAU VHF-UHF-SHF Christmas Contest (SSA), https://la-contest.ssa.se/?document=RULES-VHF-JULTESTEN (letto con Chromium) e annuncio SSA https://www.ssa.se/vushf/jultesten-26-12-2026-nu-aven-med-fm/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Jultest VHF: solo SSB, CW e (dal 2026) FM diretto"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "144 MHz Nordic",
+    "label": "144 MHz (stazioni nordiche)",
+    "band": "2M",
+    "notes": "Singolo e multi operatore insieme."
+   },
+   {
+    "id": "144 MHz Open",
+    "label": "144 MHz Open Class (fuori dai paesi nordici)",
+    "band": "2M",
+    "notes": "Per entrare in classifica servono QSO con almeno due quadrati nordici diversi (es. JO65, JO66) oppure con almeno tre stazioni nordiche nello stesso quadrato."
+   },
+   {
+    "id": "432 MHz Nordic",
+    "label": "432 MHz (stazioni nordiche)",
+    "band": "432",
+    "notes": "Singolo e multi operatore insieme."
+   },
+   {
+    "id": "432 MHz Open",
+    "label": "432 MHz Open Class (fuori dai paesi nordici)",
+    "band": "432",
+    "notes": "Per entrare in classifica servono QSO con almeno due quadrati nordici diversi (es. JO65, JO66) oppure con almeno tre stazioni nordiche nello stesso quadrato."
+   },
+   {
+    "id": "1,3 GHz Nordic",
+    "label": "1,3 GHz (stazioni nordiche)",
+    "band": "1.2G",
+    "notes": "Singolo e multi operatore insieme."
+   },
+   {
+    "id": "1,3 GHz Open",
+    "label": "1,3 GHz Open Class (fuori dai paesi nordici)",
+    "band": "1.2G",
+    "notes": "Per entrare in classifica servono QSO con almeno due quadrati nordici diversi (es. JO65, JO66) oppure con almeno tre stazioni nordiche nello stesso quadrato."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://la-contest.ssa.se/",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Log REG1TEST (EDI), uno per banda con foglio riassuntivo, caricato su la-contest.ssa.se entro il 3 gennaio; in caso di problemi e-mail all'indirizzo indicato sul sito."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

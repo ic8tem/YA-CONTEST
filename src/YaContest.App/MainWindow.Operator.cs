@@ -1,0 +1,632 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Comportamenti per l'operatore: tasti globali (annulla, aiuto, QTC), testo digitato dopo un clic sul log,
+// controllo dello scambio prima di registrare, zone precompilate da cty.dat, numeri tagliati in CW, messaggi a tempo.
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Threading;
+using YaContest.Core.Contest;
+using YaContest.Core.Data;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+public sealed partial class MainWindow
+{
+    // ------------------------------------------------------------------ tasti validi ovunque nella finestra
+    /// <summary>
+    /// Tasti che non dipendono dal campo col fuoco: Ctrl+Maiusc+Z, tasti stile QARTest (Ctrl/Alt+F1, F2…), Ctrl+Z (QTC). Poi, se il fuoco è sul log,
+    /// sulle schede o sulla mappa, le lettere e l'Invio tornano al campo nominativo invece di perdersi.
+    /// </summary>
+    bool GlobalKey(KeyEventArgs e)
+    {
+        if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
+        // tasti come QARTest (le macro restano su F1–F12 senza modificatori)
+        if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt) { _ = new HelpDialog().ShowDialog(this); return true; }
+        if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Control) { CycleMode(e.Key == Key.F1 ? 1 : -1); return true; }   // modo avanti/indietro
+        if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Alt) { StepBand(e.Key == Key.F1 ? 1 : -1); return true; }      // banda avanti/indietro
+        if (e.Key is Key.F9 or Key.F10 && e.KeyModifiers == KeyModifiers.Alt) { Services?.ChangeCwSpeed(e.Key == Key.F10 ? 2 : -2); return true; }   // velocità CW ±2 WPM
+        if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Control && _mode == Mode.CW) { Services?.ToggleTune(); return true; }    // tune (solo CW)
+        if (e.Key is Key.Home or Key.End && e.KeyModifiers == KeyModifiers.Control && _rows.Count > 0)
+        {   // primo / ultimo QSO del log
+            var r = e.Key == Key.Home ? _rows[0] : _rows[^1];
+            _grid.SelectedItem = r; _grid.ScrollIntoView(r, null); return true;
+        }
+        if (e.Key == Key.E && e.KeyModifiers == KeyModifiers.Alt) { Close(); return true; }   // esce dal programma
+        var ca = KeyModifiers.Control | KeyModifiers.Alt;
+        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Control) { ToggleBandmap(); return true; }                        // band map: appare / scompare
+        if (e.Key == Key.B && e.KeyModifiers == KeyModifiers.Control) { Services?.RotateToCurrent(); return true; }             // puntamento rotore
+        if (e.Key == Key.B && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.StopRotor(); return true; }   // stop rotore
+        if (e.Key == Key.F3 && e.KeyModifiers == KeyModifiers.Alt)
+        {   // spot al cluster: il nominativo nel campo, altrimenti l'ultimo QSO
+            var c = (_call.Text ?? "").Trim();
+            if (c.Length == 0 && _rows.Count > 0) c = _rows[^1].Q.Call;
+            Services?.SpotCurrent(c); return true;
+        }
+        if (e.Key == Key.F3 && e.KeyModifiers == ca) { Services?.SelfSpot(); return true; }                                     // self-spot (AltGr+F3)
+        if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Alt) { AskClusterCommand(); return true; }                         // comando al cluster
+        if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
+        if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.ToggleRigFilter(); return true; }   // filtro della radio stretto / largo
+        if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
+        if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato
+        if (e.Key is Key.R or Key.S or Key.Z or Key.M && e.KeyModifiers == KeyModifiers.Alt) { ShowPanel(_score); return true; }
+        if (e.Key == Key.M && e.KeyModifiers == KeyModifiers.Control) { OpenMultWindow(); return true; }   // moltiplicatori per banda e modo
+        if (e.Key == Key.O && e.KeyModifiers == KeyModifiers.Control) { OpenOffTimeWindow(); return true; }   // ore di attività e pause
+        if (e.Key == Key.R && e.KeyModifiers == KeyModifiers.Control) { OpenRateWindow(); return true; }   // andamento del rate
+        if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
+        if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
+        if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Alt && _session?.Def.Qtc?.Enabled == true)
+        {   // finestra dei QTC per il nominativo nel campo, altrimenti per l'ultimo QSO
+            var c = (_call.Text ?? "").Trim();
+            if (c.Length < 3 && _rows.Count > 0) c = _rows[^1].Q.Call;
+            QtcWindow.Open(this, c); return true;
+        }
+        if (e.Key == Key.Q && e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift) && _session?.Def.Qtc?.Enabled == true) { AskQtc(); return true; }
+        if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
+        {
+            // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
+            _qtc.Cycle(); return true;
+        }
+        if (_qtc.Active && _qtc.IsKeyboardFocusWithin) return false;   // pulsanti del riquadro QTC: Invio li preme
+        var focused = FocusManager?.GetFocusedElement();
+        if (focused is TextBox || focused is MenuItem || focused is ComboBox { IsDropDownOpen: true }) return false;
+        if (e.Key == Key.Enter && e.KeyModifiers is KeyModifiers.None or KeyModifiers.Control)
+        {
+            _call.Focus();
+            OnEnter(e.KeyModifiers == KeyModifiers.Control);
+            return true;
+        }
+        if (e.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift && IsTypingKey(e.Key))
+        {
+            // il carattere arriva subito dopo come TextInput all'elemento col fuoco: basta spostare il fuoco
+            _call.Focus();
+            var len = (_call.Text ?? "").Length;
+            _call.SelectionStart = _call.SelectionEnd = len;
+            _call.CaretIndex = len;
+        }
+        return false;
+    }
+
+    static bool IsTypingKey(Key k) =>
+        k is >= Key.A and <= Key.Z or >= Key.D0 and <= Key.D9 or >= Key.NumPad0 and <= Key.NumPad9 or Key.Oem2 or Key.Divide or Key.OemQuestion;
+
+    /// <summary>Maiusc+Alt+Q: chiede «QTC?» in CW o RTTY (in fonia si chiede a voce).</summary>
+    void AskQtc()
+    {
+        if (_mode is Mode.SSB or Mode.FM or Mode.AM) { Toast("In fonia chiedi i QTC a voce"); return; }
+        SendMacro(_mode == Mode.CW ? "QTC?" : " QTC? QTC? ");
+    }
+
+    /// <summary>Dopo un QSO nel WAE: se la stazione può ancora dare (o ricevere) QTC, un promemoria con quanti ne restano.</summary>
+    void QtcReminder(Qso q)
+    {
+        if (_session?.Def.Qtc is not { Enabled: true }) return;
+        var (rx, tx) = QtcRules.Allowed(_session.Engine, q.Call);
+        int left = QtcRules.Remaining(_session.Engine, _session.Qtcs, q.Call);
+        if (left <= 0) return;
+        if (rx) Toast($"QTC? {left} ancora possibil{(left == 1 ? "e" : "i")} con {q.Call} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»");
+        else if (tx && QtcRules.Pending(_session.Engine, _session.Log, _session.Qtcs).Any(x => x.Call != q.Call))
+            Toast($"QTC: puoi passarne {left} a {q.Call} — Ctrl+Z prepara la serie");
+    }
+
+    // ------------------------------------------------------------------ sessione QTC (WAE)
+    /// <summary>Nominativo nel campo in basso a sinistra: nella sessione QTC è la stazione con cui si scambiano.</summary>
+    public string EntryCall => (_call.Text ?? "").Trim().ToUpperInvariant();
+
+    Button? _qtcRx, _qtcTx;
+
+    /// <summary>I due pulsanti accanto al nominativo, solo nei contest coi QTC.</summary>
+    Control QtcButtons()
+    {
+        Button B(string text, string tip, bool send)
+        {
+            var b = new Button { Content = text, FontSize = 12, Width = 112, Height = 24, Padding = new Avalonia.Thickness(0), Focusable = false, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center };
+            ToolTip.SetTip(b, tip); b.Click += (_, _) => _qtc.Press(send); return b;
+        }
+        _qtcRx = B("Ricevi QTC", "QTC dalla stazione nel campo «Nominativo» (Ctrl+Z). Di nuovo: chiude", false);
+        _qtcTx = B("Trasmetti QTC", "QTC alla stazione nel campo «Nominativo» (Ctrl+Z due volte). Di nuovo: chiude", true);
+        return new StackPanel { Spacing = 3, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom, IsVisible = false, Children = { _qtcRx, _qtcTx } };
+    }
+
+    public void RefreshQtcButtons()
+    {
+        if (_qtcRx?.Parent is not Control p) return;
+        p.IsVisible = _session?.Def.Qtc?.Enabled == true;
+        _qtcRx.Classes.Set("on", _qtc.Receiving); _qtcTx!.Classes.Set("on", _qtc.Sending);
+    }
+
+    /// <summary>Sessione QTC aperta o chiusa: il riquadro compare o sparisce e, se sta in una scheda, va in primo piano.</summary>
+    public void QtcLayoutChanged()
+    {
+        if (_qtc.Active && _s.CustomLayout && ZoneOf("qtc") == "X")
+        {   // messo su «Nascosto» nella disposizione personalizzata: torna nella sua zona
+            _s.PanelZones["qtc"] = Panels.First(p => p.Key == "qtc").Zone; _s.Save();
+        }
+        RelayoutNow();
+        RefreshQtcButtons();
+    }
+
+    /// <summary>Messaggio della sessione QTC (<see cref="QtcMsg"/>): roger, ripetizioni, pronto. In fonia suona il suo file WAV, se c'è.</summary>
+    public void SendQtcMessage(int key, string rows = "")
+    {
+        if (MacroGroup() != "SSB")
+        {
+            var m = Macro(key).Replace("{N}", rows);
+            if (m.Trim().Length == 0) { if (key == QtcMsg.Roger) m = "R"; else { Toast("Messaggio vuoto: tasto destro sul pulsante per scriverlo"); return; } }
+            SendMacro(m); return;
+        }
+        if (_s.Voice.GetValueOrDefault($"F{key}") is { WavPath.Length: > 0 }) { Services?.PlayVoice(key, ""); _txLine.Text = "▶ " + QtcMsg.Name(key); }
+        else if (_qtcTold.Add(key)) Toast(key == QtcMsg.Roger ? "Roger in fonia: dillo a voce, o scegli un file WAV col tasto destro su «Roger»" : "In fonia dillo a voce, o scegli un file WAV col tasto destro sul pulsante");
+    }
+    readonly HashSet<int> _qtcTold = new();
+
+    /// <summary>Riga che chiude in RTTY una serie mandata tutta insieme («QSL?? BK DE … K»), con l'a capo davanti; "" se vuota o non in RTTY.</summary>
+    public string QtcClosing => _mode == Mode.RTTY && Macro(QtcMsg.AskQsl) is { Length: > 0 } m ? "{CR}" + m : "";
+
+    /// <summary>Intestazione o righe QTC da mandare: testo in CW e RTTY; in fonia le compongono i file delle lettere e delle cifre, se ci sono.</summary>
+    public void SendQtcText(string text)
+    {
+        if (MacroGroup() != "SSB") { SendMacro(text); return; }
+        text = text.Replace("{CR}", " ");
+        if (Services?.CanSpell(text) == true) { Services.SpeakText(text); _txLine.Text = "▶ " + text; }
+        else if (_qtcTold.Add(0)) Toast("In fonia leggi a voce. Con i file delle lettere e delle cifre (a.wav … 9.wav, vedi Messaggi) lo dice il programma");
+    }
+
+    public void OpenQtcMessage(int key) => OpenMacroPopup(key);
+
+    /// <summary>Nominativo del log o di MASTER.SCP.</summary>
+    public bool IsKnownCall(string call) => Services?.KnowsCall(call) == true || _session?.Log.Any(q => q.Call == call) == true;
+
+    /// <summary>Il fuoco torna al campo del nominativo.</summary>
+    public void FocusCall() => _call.Focus();
+
+    void UndoLast()
+    {
+        if (_session == null) return;
+        if (_session.Undo()) Toast("Annullato: " + _session.LastUndo);
+        else Toast("Niente da annullare");
+        _call.Focus();
+    }
+
+    // ------------------------------------------------------------------ controllo dello scambio
+    ValueLists? _lists;
+    public ValueLists Lists => _lists ??= LoadLists();
+
+    static ValueLists LoadLists()
+    {
+        try { return ValueLists.LoadFolder(Path.Combine(AppContext.BaseDirectory, "data", "lists")); }
+        catch (Exception ex) { Diagnostics.Write("Elenchi", ex); return new ValueLists(); }
+    }
+
+    /// <summary>
+    /// Primo campo dello scambio scritto in modo non valido per il suo tipo (locatore, progressivo, zona, elenco),
+    /// con il motivo; null se va tutto bene. Nei campi numerici T/N/O dei numeri tagliati diventano 0/9/0.
+    /// </summary>
+    (int index, string message)? InvalidExchange()
+    {
+        if (_session == null) return null;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            var f = fields[i];
+            var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
+            if (v.Length == 0) continue;
+            var label = f.Label.Length > 0 ? f.Label : f.Id;
+            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone")   // numeri abbreviati: N = 9, T/O = 0, A = 1
+            {
+                var n = ScoringEngine.CutNumbers(v);
+                if (n != v) { _exch[i].Text = n; v = n; }
+            }
+            string? err = f.Kind switch
+            {
+                "locator" when !((v.Length is 6 or 8 || v.Length == 4 && _session.Engine.AllowsLocator4(CurrentBand)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
+                "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
+                // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)
+                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) && !_session.Engine.IsMixedExchangeValue("serial", v) => $"{label}: «{v}» non è un numero progressivo",
+                "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
+                "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
+                _ => null,
+            };
+            // ListWarnOnly (UBA DX: sezione non in elenco): si accetta com'è scritto, l'avviso è nella riga (OffListWarnings)
+            if (err == null && !f.ListWarnOnly && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
+                err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
+            if (err != null) return (i, err);
+        }
+        return null;
+    }
+
+    /// <summary>Vero se si può registrare; altrimenti avvisa, mette il fuoco sul campo sbagliato e non registra (Ctrl+Invio forza).</summary>
+    /// <remarks>Contest VHF: se il locatore scritto non torna con quello atteso si chiede conferma; con Sì si rifà
+    /// <paramref name="retry"/> (lo stesso Invio, che ora passa).</remarks>
+    bool ExchangeValidOrWarn(bool force, Action? retry = null)
+    {
+        if (force) return true;
+        var bad = InvalidExchange();
+        if (bad == null)
+        {
+            if (retry != null && AskLocatorConfirm(retry)) return false;
+            // avvisi morbidi (gli errori più frequenti nei controlli dei log): al primo Invio si avvisa, al secondo si registra
+            var w = SoftWarnings();
+            var sig = (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
+            if (w.Count == 0 || sig == _warnedSig) { _warnedSig = ""; return true; }
+            _warnedSig = sig;
+            _info2.Text = "⚠ " + string.Join(" · ", w.Select(x => x.message)) + " — Invio di nuovo per registrare";
+            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
+            var i = w[0].index;
+            TextBox box = i >= 0 && i < _exch.Count ? _exch[i] : _call;
+            box.Focus(); box.SelectAll();
+            return false;
+        }
+        _info2.Text = "⚠ " + bad.Value.message + " — correggi, o Ctrl+Invio per registrare comunque";
+        _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
+        var tb = _exch[bad.Value.index];
+        tb.Focus(); tb.SelectAll();
+        return false;
+    }
+
+    string _warnedSig = "";
+    string _locConfirmedSig = "";
+    bool _locAsking;
+
+    /// <summary>Indice del campo locatore se il contest è VHF (banda da 50 MHz in su) con scambio di locatore, altrimenti -1.</summary>
+    int VhfLocatorField(string call)
+    {
+        if (_session == null || Band.FromName(CurrentBand) is not { LowKHz: >= 50000 }) return -1;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        int li = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
+        return li < _exch.Count ? li : -1;
+    }
+
+    /// <summary>
+    /// Contest VHF: locatore diverso da quello atteso (QSO precedente in questo log, call history, MasterVHF.dta, CALL3, vhf.csv):
+    /// domanda «JN61FW atteso (call history): registro JN61FX?». Invio = Sì (registra), Esc = No (torna sul locatore).
+    /// Vero se la domanda è aperta (non registrare ora).
+    /// </summary>
+    bool AskLocatorConfirm(Action retry)
+    {
+        if (Services == null || _locAsking) return _locAsking;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        int li = VhfLocatorField(call);
+        if (li < 0) return false;
+        var v = (_exch[li].Text ?? "").Trim().ToUpperInvariant();
+        var sig = call + "|" + v;
+        if (v.Length < 4 || sig == _locConfirmedSig) return false;
+        var exp = Services.LocatorMismatch(call, v);
+        if (exp == null) return false;
+        _locAsking = true;
+        var box = _exch[li];
+        var d = new QuickConfirmDialog("Locatore da confermare — " + call, YaContest.Core.Data.LocatorConfirm.Question(exp, v));
+        _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        {
+            _locAsking = false;
+            if (d.Yes && (_call.Text ?? "").Trim().ToUpperInvariant() == call && (box.Text ?? "").Trim().ToUpperInvariant() == v)
+            {
+                _locConfirmedSig = sig;
+                retry();
+            }
+            else { box.Focus(); box.SelectAll(); }
+        }));
+        return true;
+    }
+
+    /// <summary>
+    /// Dubbi sullo scambio che non bloccano: nominativo assente dai database con simili presenti, locatore diverso
+    /// da quello noto (fuori dai contest VHF, dove si chiede conferma), progressivo fuori scala.
+    /// </summary>
+    List<(int index, string message)> SoftWarnings()
+    {
+        var res = new List<(int, string)>();
+        if (_session == null) return res;
+        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        if (call.Length < 3) return res;
+        try
+        {
+            if (Services?.KnowsCall(call) == false && !_session.Log.Any(q => q.Call == call))
+            {
+                var near = Services.NPlusOne(call, _mode, 3);
+                if (near.Count > 0) res.Add((-1, $"{call} non è nel database; forse {string.Join(", ", near)}"));
+            }
+            var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+            for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+            {
+                var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
+                if (v.Length == 0) continue;
+                switch (fields[i].Kind)
+                {
+                    case "iota" when Services != null:
+                        foreach (var w in Services.Iotas.Warnings(call, v, Services.ExpectedIota(call))) res.Add((i, "IOTA: " + w));
+                        break;
+                    case "locator" or "locator4" when VhfLocatorField(call) == i:
+                        break;   // contest VHF: lo chiede AskLocatorConfirm prima di registrare
+                    case "locator" or "locator4":
+                        var known = Services?.KnownLocator(call);
+                        if (known != null && known.Length >= 4 && v.Length >= 4)
+                        {
+                            int n = Math.Min(Math.Min(known.Length, v.Length), 6);
+                            if (!string.Equals(known[..n], v[..n], StringComparison.OrdinalIgnoreCase))
+                                res.Add((i, $"locatore: per {call} risulta {known.ToUpperInvariant()} (scritto {v})"));
+                        }
+                        break;
+                    case "serial" when int.TryParse(v, out var nr):
+                        var since = DateTime.UtcNow.AddHours(-2);
+                        var got = _session.Log.Where(q => q.TimeUtc >= since && q.Counts)
+                            .Select(q => { var f = _session.Engine.FieldsFor(q.Call, q.RcvdExch); for (int k = 0; k < f.Count && k < q.RcvdExch.Length; k++) if (f[k].Kind == "serial" && int.TryParse(q.RcvdExch[k], out var x)) return x; return -1; })
+                            .Where(x => x > 0).ToList();
+                        if (got.Count >= 10)
+                        {
+                            int max = got.Max();
+                            if (nr > Math.Max(2 * max, max + 100)) res.Add((i, $"progressivo {nr} molto più alto di quelli ricevuti finora (massimo {max})"));
+                        }
+                        break;
+                }
+            }
+            // distanza VHF insolita: solo in File › Verifica del regolamento (RiskyQsos.ImplausibleDistance), non durante il traffico
+        }
+        catch { }
+        return res;
+    }
+
+    // ------------------------------------------------------------------ IOTA e moltiplicatore nell'altro modo
+    string _info1Base = "", _info2Base = "", _info2Res = "YaNew";
+
+    /// <summary>
+    /// Campo IOTA vuoto: si propone il riferimento atteso (log, call history, spot del cluster, paese DXCC con un solo gruppo).
+    /// Se il valore è ancora quello proposto e il nominativo cambia, si aggiorna; se l'operatore l'ha scritto, resta il suo.
+    /// </summary>
+    void PrefillIota(string call)
+    {
+        if (_session == null || Services == null) return;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (fields[i].Kind != "iota") continue;
+            var tb = _exch[i];
+            var cur = tb.Text ?? "";
+            bool auto = _autoZone.TryGetValue(tb, out var prev) && prev == cur;
+            if (cur.Length > 0 && !auto) return;
+            var exp = Services.ExpectedIota(call)?.Ref ?? "";
+            Propose(tb, exp);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// Sotto il nominativo: "EU-013 · nome del gruppo" se il campo IOTA ha un riferimento, avvisi se il riferimento non torna
+    /// (non esiste, è di un altro paese, per quel nominativo ne risulta un altro) e il moltiplicatore che manca nell'altro modo
+    /// ("IOTA EU-005 lavorata in CW su 20 m, manca in SSB").
+    /// </summary>
+    /// <summary>
+    /// Zona CQ/ITU scritta diversa da quella attesa (cty.dat, o call history nei paesi con più zone): solo un avviso,
+    /// la zona scritta resta valida (la stazione può essersi spostata). Le stazioni senza paese (/MM nel CQ WW) dichiarano
+    /// la zona dove si trovano: nessun avviso.
+    /// </summary>
+    List<string> ZoneWarnings(string call, IList<YaContest.Core.Contest.ExchangeField> fields, string[] vals)
+    {
+        var res = new List<string>();
+        if (_session?.Engine.IsZoneOnly(call) == true) return res;
+        IReadOnlyDictionary<string, string>? h = null; bool hDone = false;
+        for (int i = 0; i < fields.Count && i < vals.Length; i++)
+        {
+            bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
+            if (!cq && !itu || !int.TryParse(vals[i], out var got)) continue;
+            if (!hDone) { h = Services?.HistoryFor(call); hDone = true; }
+            if (YaContest.Core.Contest.RiskyQsos.ExpectedZone(call, cq, _cty, h, out var from) is int e && e != got)
+                res.Add($"zona {(cq ? "CQ" : "ITU")} {got}: attesa {e} ({from}) — accettata come scritta");
+        }
+        return res;
+    }
+
+    void UpdateIotaInfo(string call)
+    {
+        if (_session == null || Services == null || call.Length < 3) return;
+        var warn = new List<string>();
+        string? desc = null;
+        try
+        {
+            var vals = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray();
+            var fields = _session.Engine.FieldsFor(call, vals);
+            int ii = fields.ToList().FindIndex(f => f.Kind == "iota");
+            if (ii >= 0 && ii < vals.Length)
+            {
+                var iotas = Services.Iotas;
+                desc = iotas.Describe(vals[ii]);
+                if (desc != null && !iotas.HasList) desc += " (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)";
+                warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
+            }
+            warn.AddRange(ZoneWarnings(call, fields, vals));
+            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(fields, vals, Lists).Select(w => w + " — accettata come scritta"));
+            // clic su una riga RTTY con ripetizioni discordanti: l'avviso resta finché i campi sono quelli letti
+            if (_uncertain.Msg.Length > 0 && _uncertain.Sig == string.Join("|", _exch.Select(t => t.Text ?? ""))) warn.Add(_uncertain.Msg);
+            List<OtherModeMult> om;
+            lock (_session.Log) om = _session.Engine.OtherModeMults(Candidate(), _session.Log);
+            warn.AddRange(om.Select(o => o.Message));
+        }
+        catch (Exception ex) { Diagnostics.Write("IOTA", ex); }
+        _info1.Text = desc != null ? (_info1Base.Length > 0 ? _info1Base + " · " : "") + desc : _info1Base;
+        if (warn.Count > 0)
+        {
+            _info2.Text = "⚠ " + string.Join(" · ", warn) + "   " + _info2Base;
+            _info2.Res(TextBlock.ForegroundProperty, "YaMult");
+        }
+        else
+        {
+            _info2.Text = _info2Base;
+            _info2.Res(TextBlock.ForegroundProperty, _info2Res);
+        }
+    }
+
+    // ------------------------------------------------------------------ zone da cty.dat
+    readonly Dictionary<TextBox, string> _autoZone = new();
+
+    /// <summary>Il campo contiene ancora il valore proposto dal programma, non confermato né riscritto dall'operatore.</summary>
+    bool IsProposed(TextBox tb) => _autoZone.TryGetValue(tb, out var v) && v.Length > 0 && v == (tb.Text ?? "");
+
+    void Propose(TextBox tb, string value)
+    {
+        _autoZone[tb] = value;
+        if ((tb.Text ?? "") != value) tb.Text = value; else MarkProposed(tb);
+    }
+
+    /// <summary>Valore proposto: tenue e corsivo; confermato (Spazio, Tab o Invio nel campo) o riscritto: testo normale.</summary>
+    void MarkProposed(TextBox tb)
+    {
+        // riscritto dall'operatore: da qui in poi è suo, anche se alla fine è uguale al valore proposto
+        if (_autoZone.TryGetValue(tb, out var v) && v != (tb.Text ?? "")) _autoZone.Remove(tb);
+        bool p = IsProposed(tb);
+        tb.Res(TextBox.ForegroundProperty, p ? "YaMuted" : "YaText");
+        tb.FontStyle = p ? Avalonia.Media.FontStyle.Italic : Avalonia.Media.FontStyle.Normal;
+        ToolTip.SetTip(tb, p ? "Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo" : null);
+    }
+
+    void ConfirmProposed(TextBox tb)
+    {
+        if (!IsProposed(tb)) return;
+        _autoZone.Remove(tb);
+        MarkProposed(tb);
+    }
+
+    // ------------------------------------------------------------------ progressivo prenotato dal master (multi-operatore)
+    int _resNr;
+    string _resBand = "";
+    ContestSession? _resSession;
+    bool _resPending, _resWarned;
+
+    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.Def.IsSerialPerBand || _resBand == band);
+
+    /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
+    int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);
+
+    public void ClearSerialReservation() { _resNr = 0; UpdateSentInfo(); }
+
+    /// <summary>
+    /// Con più postazioni collegate prenota dal master il numero per il QSO in corso (una volta sola) e poi esegue
+    /// <paramref name="then"/>: quello che si trasmette è quello che va nel log. Senza rete, o se il contest non manda un
+    /// progressivo, esegue subito. Se il master non risponde si usa il contatore di questo PC, con un avviso.
+    /// </summary>
+    void WithSerial(Action then)
+    {
+        if (_session == null || Services?.SharedSerials != true || HasReservation(CurrentBand) || !_session.Def.Sent.Values.Any(l => l.Contains("serial"))) { then(); return; }
+        if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
+        var s = _session; var band = CurrentBand; var call = _call.Text ?? "";
+        void Done(int? nr)
+        {
+            if (nr == null && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");
+            _resWarned = nr == null;
+            // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
+            if (_session != s || CurrentBand != band || (_call.Text ?? "") != call) return;
+            _resNr = nr ?? s.NextSerial(band); _resBand = band; _resSession = s;
+            UpdateSentInfo();
+            then();
+        }
+        var t = Services.ReserveSerialAsync(band);
+        if (t.IsCompletedSuccessfully) { Done(t.Result); return; }
+        _resPending = true;
+        _ = t.ContinueWith(x => Avalonia.Threading.Dispatcher.UIThread.Post(() => { _resPending = false; Done(x.IsCompletedSuccessfully ? x.Result : null); }));
+    }
+
+    /// <summary>
+    /// Campi zona CQ/ITU vuoti: si compilano con la zona di cty.dat (come N1MM). Se il valore è ancora quello messo
+    /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
+    /// </summary>
+    void PrefillZones(string call)
+    {
+        if (_session == null || _cty == null || call.Length < 3) return;
+        if (_session.Engine.IsZoneOnly(call))
+        {
+            // /MM nel CQ WW: la zona è quella dove si trova la nave, la dice lui; si toglie quella messa da qui per il nominativo di casa
+            foreach (var (tb, v) in _autoZone.ToList()) if ((tb.Text ?? "") == v) { tb.Text = ""; _autoZone.Remove(tb); }
+            return;
+        }
+        CtyMatch? m;
+        try { m = _cty.Lookup(call); } catch { return; }
+        if (m == null) return;
+        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            int z = fields[i].Kind switch { "cqzone" => m.CqZone, "ituzone" => m.ItuZone, _ => 0 };
+            if (z <= 0) continue;
+            var tb = _exch[i];
+            var cur = tb.Text ?? "";
+            if (cur.Length > 0 && !(_autoZone.TryGetValue(tb, out var prev) && prev == cur)) continue;
+            var v = z.ToString();
+            Propose(tb, v);
+        }
+    }
+
+    // ------------------------------------------------------------------ numeri tagliati in CW
+    /// <summary>Progressivo con i numeri tagliati scelti nelle impostazioni (0 → T, 9 → N).</summary>
+    string CutSerial(string s) => ScoringEngine.CutSerial(s, _s.CwCutNumbers);
+
+    // ------------------------------------------------------------------ Run / S&P e messaggi
+    /// <summary>Passa a Run o S&amp;P (un clic su uno spot porta in S&amp;P, come N1MM).</summary>
+    public void SetRunMode(bool run)
+    {
+        if (_run == run) return;
+        _run = run;
+        RefreshRadio();
+    }
+
+    /// <summary>Cambia modo da fuori (sked del modulo VHF), come Ctrl+F1/Ctrl+F2.</summary>
+    public void ApplyMode(Mode m) { if (m != _mode) ChangeMode(m); }
+
+    /// <summary>Scrive il locatore nel campo locatore del contest (se c'è), senza spostare la tastiera.</summary>
+    public bool PutLocator(string loc)
+    {
+        loc = (loc ?? "").Trim().ToUpperInvariant();
+        if (_session == null || loc.Length < 4) return false;
+        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
+        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
+        {
+            if (fields[i].Kind is not ("locator" or "locator4")) continue;
+            _exch[i].Text = fields[i].Kind == "locator4" ? loc[..4] : loc;
+            return true;
+        }
+        return false;
+    }
+
+    DispatcherTimer? _toastTimer;
+
+    /// <summary>Messaggio nella barra di stato; sparisce dopo 8 secondi se nel frattempo non è stato sostituito.</summary>
+    public void Toast(string msg)
+    {
+        if (!Dispatcher.UIThread.CheckAccess()) { Dispatcher.UIThread.Post(() => Toast(msg)); return; }
+        Diagnostics.Trace(LogTopic.All, "Avviso", msg.StartsWith("Chat da ", StringComparison.Ordinal) ? "messaggio di chat ricevuto" : msg);
+        _txLine.Text = msg;
+        _toastTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
+        _toastTimer.Stop();
+        _toastTimer.Tick -= ToastExpired;
+        _toastTimer.Tick += ToastExpired;
+        _toastShown = msg;
+        _toastTimer.Start();
+    }
+
+    string _toastShown = "";
+    void ToastExpired(object? sender, EventArgs e)
+    {
+        _toastTimer?.Stop();
+        if (_txLine.Text == Lang.T(_toastShown)) _txLine.Text = "";
+    }
+
+    /// <summary>Contest con scambio di locatori o punti a distanza: mappa dei locatori e disposizione VHF.</summary>
+    static bool IsLocatorContest(ContestDefinition d) =>
+        d.Distance != null
+        || d.Rcvd.Values.Any(l => l.Any(f => f.Kind is "locator" or "locator4"))
+        || d.Mults.Any(m => m.Source.StartsWith("locator", StringComparison.OrdinalIgnoreCase));
+
+    static MapKind MapKindFor(ContestDefinition d) =>
+        IsLocatorContest(d) ? MapKind.Locators
+        : d.Rcvd.Values.Any(l => l.Any(f => f.Kind == "ituzone")) || d.Mults.Any(m => m.Source.Contains("itu", StringComparison.OrdinalIgnoreCase)) || d.Cabrillo == "IARU-HF"
+            ? MapKind.ItuZones : MapKind.CqZones;
+}
+
+/// <summary>Testo leggibile di un'eccezione: per AggregateException e simili il messaggio dell'errore interno.</summary>
+public static class ErrorText
+{
+    public static string Of(Exception ex)
+    {
+        while (ex is AggregateException { InnerException: { } inner }) ex = inner;
+        while (ex is System.Reflection.TargetInvocationException { InnerException: { } inner2 }) ex = inner2;
+        return ex.Message;
+    }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "INORC",
+ "name": "Contest INORC (Biagio Venanzoni IK0PRH memorial)",
+ "cabrillo": "INORC",
+ "sponsor": "I.N.O.R.C. - Italian Naval Old Rhythmers Club",
+ "rulesUrl": "https://www.inorc.it/wp/2026/10/20/6087/",
+ "rulesVersion": "45ª edizione 2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend di dicembre (2026: 5–6 dicembre), sabato 1400Z – domenica 1359Z",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NAVAL": {
+   "field": "nr",
+   "regex": "[A-Z]"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "member"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Club+nr / Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "NAVAL"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "naval",
+   "source": "call",
+   "per": "contest",
+   "label": "Stazioni Naval",
+   "when": {
+    "his": "NAVAL"
+   }
+  }
+ ],
+ "logFormat": "adif",
+ "notes": "Solo CW manuale (vietata la trasmissione dal computer: usare il tasto). Soci INORC/MF/MARAC/RNARS passano RST + sigla del club e numero; gli indipendenti RST + progressivo. QSO con stazioni Naval 10 punti, con gli altri 1; ogni stazione Naval è un moltiplicatore una sola volta. Il /N in chiamata non va nel log. Log ADIF su hamlog.online o a contestmanager@inorc.it entro il 31 dicembre.",
+ "rules": {
+  "source": "XLV Contest INORC «Biagio Venanzoni IK0PRH» memorial, 5-6 dicembre 2026, https://www.inorc.it/wp/2026/10/20/6087/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "N",
+    "label": "N - Naval: iscritti all'INORC o a un club navale equivalente (MARAC, MF, RNARS…)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Solo singolo operatore / un solo RTX, un solo segnale alla volta. CW solo manuale: vietato trasmettere con il computer (squalifica). Cluster ammesso, autospot vietato. Si può chiamare con /N, ma nel log il nominativo va senza /N."
+   },
+   {
+    "id": "I",
+    "label": "I - Indipendenti: non iscritti a club navali",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "CW",
+    "notes": "Solo singolo operatore / un solo RTX, un solo segnale alla volta. CW solo manuale: vietato trasmettere con il computer (squalifica). Cluster ammesso, autospot vietato."
+   },
+   {
+    "id": "SWL",
+    "label": "SWL (solo attestato di partecipazione)",
+    "transmitter": "SWL"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://hamlog.online",
+   "deadlineDays": 25,
+   "format": "adif",
+   "notes": "Su hamlog.online o in ADIF a contestmanager@inorc.it entro il 31 dicembre (2026); niente log cartacei; dopo il termine: control log. QSO in ordine cronologico con rapporto completo dato e ricevuto."
+  }
+ }
+}

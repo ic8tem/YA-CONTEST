@@ -1,0 +1,262 @@
+{
+ "id": "IAC",
+ "name": "IAC - Italian Activity Contest",
+ "cabrillo": "IAC",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/iac/8943.html",
+ "rulesVersion": "I.A.C. 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "144 MHz 1° martedì, 432 MHz 2° martedì, 1296 MHz 3° martedì, 2,3 GHz e sup. 4° martedì, 50 MHz 2° giovedì, 70 MHz 3° giovedì (subordinato alla concessione della banda); aprile–ottobre 17:00–21:00 UTC, novembre–marzo 18:00–22:00 UTC",
+ "modes": [
+  "CW",
+  "SSB",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "MM": {
+   "callSuffixes": [
+    "/MM"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "3cm": 1,
+   "1.2cm": 5,
+   "6mm": 5,
+   "4mm": 5
+  }
+ },
+ "bonuses": [
+  {
+   "label": "Quadrato italiano",
+   "source": "locator4",
+   "values": {
+    "JN35": 250,
+    "JN44": 250,
+    "JN45": 250,
+    "JN53": 250,
+    "JN54": 250,
+    "JN55": 250,
+    "JN65": 250,
+    "JN33": 500,
+    "JN34": 500,
+    "JN40": 500,
+    "JN41": 500,
+    "JN43": 500,
+    "JN46": 500,
+    "JN52": 500,
+    "JN56": 500,
+    "JN61": 500,
+    "JN62": 500,
+    "JN63": 500,
+    "JN64": 500,
+    "JN66": 500,
+    "JN72": 500,
+    "JM48": 1000,
+    "JM49": 1000,
+    "JM56": 1000,
+    "JM65": 1000,
+    "JM66": 1000,
+    "JM67": 1000,
+    "JM68": 1000,
+    "JM76": 1000,
+    "JM77": 1000,
+    "JM78": 1000,
+    "JM79": 1000,
+    "JM87": 1000,
+    "JM88": 1000,
+    "JM89": 1000,
+    "JM99": 1000,
+    "JN36": 1000,
+    "JN51": 1000,
+    "JN57": 1000,
+    "JN60": 1000,
+    "JN67": 1000,
+    "JN70": 1000,
+    "JN71": 1000,
+    "JN80": 1000,
+    "JN81": 1000,
+    "JN90": 1000
+   },
+   "when": {
+    "his": "!MM",
+    "band": [
+     "6",
+     "4",
+     "2",
+     "70cm",
+     "23cm"
+    ]
+   }
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Regolamento 2027. Scambio RST + locatore a 6 caratteri (QSO con locatore a 4 caratteri non validi). Un solo QSO con una stazione per tornata, in qualsiasi modo (la tornata 2,3 GHz e sup. vale banda per banda: per questo il controllo dei doppi è per banda). SSB e CW su tutte le bande, cross-mode ammesso; solo a 50 MHz anche JT6M, MSK144, FSK441 con scambio completo e rapporti reali. Niente EME, satelliti, ripetitori. Vietato aggiungere /QRP, /P o /M al proprio nominativo (control log). Punti: 1 per km; da 50 a 1296 MHz bonus per ogni primo QSO con un quadrato italiano (250/500/1000), non con le stazioni /MM; nessun bonus da 2,3 GHz. Categoria 5IT/5EC: fattori 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e sup. ×5; il fattore della banda 3,4 GHz non è indicato (qui ×1). Classifiche 50 e 70 MHz in percentuale sul vincitore (LP/HP) calcolate dal comitato; il programma mostra solo punti QRB + bonus. Classifiche LP (<100 W) e HP per 1IT-2IT-3IT; classifica annuale = somma dei mensili × mesi di partecipazione (+1 per IARU e Trofei); classifica sezioni con PClub = codice sezione (es. T01) e fattori di banda propri. Il log vale solo con almeno un QSO con una stazione italiana. Distanza come QARTest (raggio 6378,137 km, arrotondata): verificata su log EDI IAC reali.",
+ "rules": {
+  "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-21",
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "1IT",
+    "label": "OM italiani 50 MHz (2° giovedì del mese)",
+    "band": "6M",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Ammessi anche JT6M, MSK144, FSK441 con scambio completo. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "2IT",
+    "label": "OM italiani 144 MHz (1° martedì del mese)",
+    "band": "2M",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "3IT",
+    "label": "OM italiani 432 MHz (2° martedì del mese)",
+    "band": "432",
+    "notes": "Classifiche separate LP (sotto 100 W) e HP (oltre 100 W) in base alla potenza dichiarata nel log (senza potenza: HP). Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "4IT",
+    "label": "OM italiani 1296 MHz (3° martedì del mese)",
+    "band": "1.2G",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "5IT",
+    "label": "OM italiani 2,3 GHz e superiori (4° martedì del mese)",
+    "notes": "Un file EDI per banda con PSect 51IT (2,3 GHz), 52IT (5,7), 53IT (10), 54IT (24), 55IT (47)…; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "6IT",
+    "label": "OM italiani 70 MHz (3° giovedì del mese)",
+    "band": "4M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "1EC",
+    "label": "OM stranieri 50 MHz (2° giovedì del mese)",
+    "band": "6M",
+    "notes": "Ammessi anche JT6M, MSK144, FSK441 con scambio completo. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "2EC",
+    "label": "OM stranieri 144 MHz (1° martedì del mese)",
+    "band": "2M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "3EC",
+    "label": "OM stranieri 432 MHz (2° martedì del mese)",
+    "band": "432",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "4EC",
+    "label": "OM stranieri 1296 MHz (3° martedì del mese)",
+    "band": "1.2G",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "5EC",
+    "label": "OM stranieri 2,3 GHz e superiori (4° martedì del mese)",
+    "notes": "Un file EDI per banda; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "6EC",
+    "label": "OM stranieri 70 MHz (3° giovedì del mese)",
+    "band": "4M",
+    "notes": "Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+   },
+   {
+    "id": "NEWBIE",
+    "label": "Sottocategoria Newbie",
+    "overlay": "NOVICE",
+    "notes": "Licenza da meno di tre anni (dopo il 1° gennaio 2024), qualunque età, oppure meno di 26 anni al 1° gennaio 2024; da indicare nel campo [Remarks] dell'EDI."
+   },
+   {
+    "id": "PORTATILE",
+    "label": "Sottocategoria Portatile",
+    "notes": "Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne fisse; da indicare nel campo [Remarks] dell'EDI."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Solo EDI, tramite contest.ari.it entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. Categoria 5IT/5EC: un file EDI per banda con PSect 51IT/51EC (2,3 GHz), 52 (5,7), 53 (10), 54 (24), 55 (47 GHz)… Sottocategorie NEWBIE/PORTATILE nel campo [Remarks]; per la classifica sezioni PClub = codice sezione. Orario: aprile–ottobre 17–21 UTC, novembre–marzo 18–22 UTC."
+  },
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ],
+     "band": [
+      "4",
+      "2",
+      "70cm",
+      "23cm",
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ]
+    },
+    "reason": "IAC: i modi digitali (JT6M, MSK144, FSK441) sono ammessi solo a 50 MHz"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "IAC: modi ammessi SSB e CW (a 50 MHz anche JT6M, MSK144, FSK441)"
+   }
+  ]
+ }
+}

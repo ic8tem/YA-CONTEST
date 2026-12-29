@@ -1,0 +1,230 @@
+{
+ "id": "TRCDIGI",
+ "name": "TRC Digi Contest",
+ "cabrillo": "TRC-DIGI",
+ "sponsor": "Thracian Rose Club (LZ)",
+ "rulesUrl": "https://trcdx.org/rules-trc-digi/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo dall'intestazione d'esempio del regolamento)",
+ "when": "secondo weekend completo di dicembre (2026: 12–13 dicembre), sab 06:00 – dom 18:00 UTC; single-op max 24 ore su 36, pause di almeno 60 minuti",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "TRC": {
+   "field": "nr",
+   "regex": "TRC$"
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "text",
+    "label": "Nr (+TRC)"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "TRC"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "rel": "otherContinent"
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC"
+  },
+  {
+   "id": "trc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "DXCC TRC",
+   "when": {
+    "his": "TRC"
+   }
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Versione per i NON soci TRC (i soci usano la definizione 'soci TRC'). Scambio: RS(T) + progressivo; i soci TRC aggiungono TRC attaccato al numero (599 001TRC): scrivi il numero ricevuto così com'è (es. 012TRC). Punti: QSO con stazione TRC 10 (tra soci TRC 1); altro continente 2; stesso continente (anche stesso paese) 1. Solo RTTY; ogni stazione una volta per banda. Moltiplicatori per banda: paesi DXCC, più i paesi DXCC dei soci TRC lavorati (moltiplicatore separato). Punteggio: punti × (DXCC + DXCC TRC). Log Cabrillo su trcdx.org/upload-logs entro 7 giorni.",
+ "rules": {
+  "source": "TRC DIGI Contest 2026 (12–13 dicembre 2026), https://trcdx.org/rules-trc-digi/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 36
+  },
+  "categories": [
+   {
+    "id": "SO/AB/HP",
+    "label": "Singolo operatore tutte le bande alta potenza",
+    "band": "ALL",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/TB/HP",
+    "label": "Singolo operatore tre bande alta potenza",
+    "power": "HIGH",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/LP",
+    "label": "Singolo operatore tutte le bande bassa potenza (max 100 W)",
+    "band": "ALL",
+    "power": "LOW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO/TB/LP",
+    "label": "Singolo operatore tre bande bassa potenza (max 100 W)",
+    "power": "LOW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60,
+    "powerMaxW": 100
+   },
+   {
+    "id": "SO/10",
+    "label": "Singolo operatore monobanda 10 m",
+    "band": "10M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/15",
+    "label": "Singolo operatore monobanda 15 m",
+    "band": "15M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/20",
+    "label": "Singolo operatore monobanda 20 m",
+    "band": "20M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/40",
+    "label": "Singolo operatore monobanda 40 m",
+    "band": "40M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/80",
+    "label": "Singolo operatore monobanda 80 m",
+    "band": "80M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/160",
+    "label": "Singolo operatore monobanda 160 m",
+    "band": "160M",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SO/AB/QRP",
+    "label": "Singolo operatore tutte le bande QRP (max 5 W)",
+    "band": "ALL",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "mode": "RTTY",
+    "maxOperatingHours": 24,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "MO",
+    "label": "Multi-operatore un trasmettitore, tutte le bande",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "notes": "Può operare per tutte le 36 ore."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://trcdx.org/upload-logs/",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo (CONTEST: TRC-DIGI) entro 7 giorni dalla fine; file nominativo.log; in caso di problemi email a logs-trcdigi@trcdx.org con il nominativo nell'oggetto. Non togliere né segnare i doppi."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

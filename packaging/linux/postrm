@@ -1,0 +1,7 @@
+#!/bin/sh
+# YA-CONTEST: con «apt purge» toglie anche l'archivio apt e la regola degli aggiornamenti automatici.
+set -e
+if [ "$1" = "purge" ]; then
+  rm -f /etc/apt/sources.list.d/ya-contest.list /etc/apt/apt.conf.d/52ya-contest-unattended
+fi
+exit 0

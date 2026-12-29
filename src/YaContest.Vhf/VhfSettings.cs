@@ -1,0 +1,135 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Impostazioni del modulo VHF, nella stessa cartella del profilo di YA-CONTEST (modulo-vhf.json).
+// Contengono credenziali (ON4KST, server VRS, OpenSky, chiave airplanes.live): restano solo su questo computer,
+// non vanno nei log né nei file di diagnosi; su Linux/macOS il file è leggibile solo dall'utente (600).
+using System.Text.Json;
+
+namespace YaContest.Vhf;
+
+public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
+{
+    // ON4KST
+    public string KstCall { get; set; } = "";
+    public string KstPassword { get; set; } = "";
+    public int KstRoom { get; set; } = 0;            // 0 = automatica dalla banda
+    public bool KstAutoConnect { get; set; }
+    /// <summary>"telnet" = porta 23000 come NBMODES-IC8TEM (predefinito); "23001" = protocollo a campi di KST4Contest.</summary>
+    public string KstMode { get; set; } = "telnet";
+    // elenco utenti
+    /// <summary>"nominativo", "azimut" o "distanza".</summary>
+    public string UserSort { get; set; } = "nominativo";
+    public int UserMaxKm { get; set; }               // 0 = nessun limite
+    public bool UserHideAway { get; set; }
+    /// <summary>Nasconde chi nel nome dichiara solo altre bande.</summary>
+    public bool UserOnlyBand { get; set; }
+
+    // aerei: fonti in ordine di prova
+    public string VrsUrl { get; set; } = "";
+    public string VrsUser { get; set; } = "";
+    public string VrsPassword { get; set; } = "";
+    public bool VrsUseGeoAlt { get; set; } = true;
+    public bool AdsbFi { get; set; } = true;           // opendata.adsb.fi, senza chiave, uso personale
+    public string AirplanesLiveKey { get; set; } = ""; // airplanes.live ora chiede una chiave (piano a pagamento)
+    public string OpenSkyClientId { get; set; } = "";
+    public string OpenSkyClientSecret { get; set; } = "";
+    public int AirPollSeconds { get; set; } = 30;
+
+    // AirScout
+    public bool AirScout { get; set; } = true;
+    public string AirScoutHost { get; set; } = "127.0.0.1";
+    public int AirScoutPort { get; set; } = 9872;
+    public string AirScoutClient { get; set; } = "KST";
+
+    // terreno
+    public bool DemDownload { get; set; }              // scaricare le tessere Copernicus (chiesto la prima volta)
+    public bool DemGlo30 { get; set; }
+    public double AntennaM { get; set; } = 10;
+    public double KFactor { get; set; } = 4.0 / 3;
+    public double CorridorKm { get; set; } = 25;
+    /// <summary>Anche gli aerei fuori dalla linea diretta visti da tutti e due (beta).</summary>
+    public bool SideScatter { get; set; }
+
+    // sked
+    /// <summary>Al clic su «Vai» il principale gira anche il rotore verso la stazione (se un rotore è configurato).</summary>
+    public bool SkedRotate { get; set; } = true;
+    /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
+    public bool SkedSound { get; set; } = true;
+
+    // strumenti VHF (linguette Tropo, Nel fascio, Multibanda, MS/EME)
+    /// <summary>Larghezza del fascio a −3 dB per banda (gradi).</summary>
+    public Dictionary<string, double> BeamWidths { get; set; } = new() { ["6"] = 60, ["4"] = 50, ["2"] = 30, ["70cm"] = 20, ["23cm"] = 12, ["13cm"] = 8, ["3cm"] = 4 };
+    public double BeamMaxKm { get; set; } = 1500;
+    /// <summary>Nel fascio anche le stazioni delle banche dati dei locatori (non solo chat e cluster).</summary>
+    public bool BeamUseDb { get; set; } = true;
+    /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>
+    public bool TropoDownload { get; set; } = true;
+    /// <summary>Regioni delle mappe (chiavi di LIVETROPOVHF, separate da virgola).</summary>
+    public string TropoRegions { get; set; } = "hep_eur,f5_eu";
+    /// <summary>"media", "hepburn" o "f5len" (come in LIVETROPOVHF).</summary>
+    public string TropoSource { get; set; } = "media";
+    /// <summary>Cartella di un LIVETROPOVHF installato (portatile): se ha mappe recenti in Dati si usano quelle.</summary>
+    public string LiveTropoDir { get; set; } = "";
+    /// <summary>Messaggio di QSY dell'aiuto multibanda ({freq} in MHz, {call}, {band}).</summary>
+    public string QsyTemplate { get; set; } = "QSY {freq}?";
+    /// <summary>Frequenze di QSY per banda, es. "70cm=432.200;23cm=1296.200" (vuoto = valori tipici).</summary>
+    public string QsyFreqs { get; set; } = "";
+    /// <summary>Gli sked multibanda partono fra questi minuti, uno ogni banda.</summary>
+    public int MultibandSkedMinutes { get; set; } = 3;
+    public double EmeMinEl { get; set; } = 5;
+    /// <summary>Ultimo locatore scelto per MS/EME.</summary>
+    public string MsEmeLocator { get; set; } = "";
+    // panadapter (la sorgente e i transverter arrivano da YA-CONTEST; qui solo l'aspetto e lo skimmer)
+    public int PanWfRowsPerSec { get; set; } = 12;
+    public int PanAvg { get; set; } = 3;
+    public string PanPalette { get; set; } = "blu notte";
+    public bool PanSpots { get; set; } = true;
+    public double PanFloorDb { get; set; } = -100;
+    public double PanRangeDb { get; set; } = 50;
+    public bool PanAutoFloor { get; set; }
+    public bool SkimmerOn { get; set; } = true;
+    public bool RttySkimmerOn { get; set; } = true;
+    public bool ScopeSkimmerOn { get; set; }          // il modulo non riceve lo scopio della radio
+
+    // finestra
+    public double Width { get; set; } = 1400;
+    public double Height { get; set; } = 900;
+    public int X { get; set; } = int.MinValue;
+    public int Y { get; set; } = int.MinValue;
+
+    public static string ConfigDir
+    {
+        get
+        {
+            // stessa regola di YA-CONTEST: portable.txt accanto all'eseguibile = profilo nella cartella del programma
+            if (File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"))) return Path.Combine(AppContext.BaseDirectory, "profilo");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
+        }
+    }
+    static string FilePath => Path.Combine(ConfigDir, "modulo-vhf.json");
+    public static string DemDir => Path.Combine(ConfigDir, "dem");
+    /// <summary>Elenchi degli sked, un file per sessione (log) di YA-CONTEST.</summary>
+    public static string SkedDir => Path.Combine(ConfigDir, "sked");
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    public static VhfSettings Load()
+    {
+        try { if (File.Exists(FilePath)) return JsonSerializer.Deserialize<VhfSettings>(File.ReadAllText(FilePath), Opts) ?? new(); }
+        catch { }
+        return new();
+    }
+
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(ConfigDir);
+            var tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
+#if NET7_0_OR_GREATER
+            if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(tmp, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+#endif
+            File.Move(tmp, FilePath, true);
+        }
+        catch { }
+    }
+}

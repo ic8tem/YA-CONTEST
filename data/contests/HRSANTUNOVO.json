@@ -1,0 +1,138 @@
+{
+ "id": "HRSANTUNOVO",
+ "name": "UKV natjecanje «Antunovo» (RK Našice) 144 MHz",
+ "cabrillo": "9A-ANTUNOVO",
+ "sponsor": "Radio klub «Našice» 9A1DAB",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/antunovo",
+ "rulesVersion": "Pravila «Antunovo 2025» (RK Našice 9A1DAB) su hrvhf.net, ultima edizione pubblicata; gara svolta anche il 21-06-2026 (6° periodo del 9A Activity, elenco gare del robot UKV HRS) · verificato il 2026-12-21",
+ "when": "domenica del 6° periodo del 9A Activity (terza domenica di giugno), 07:00–12:00 UTC (il 9A Activity quel giorno prosegue fino alle 15:00). 2026: 21/6; 2027 (presunta, non annunciata): 20/6",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Našice» 9A1DAB, con il 6° periodo del 9A Activity (giugno): Antunovo dura 07:00–12:00 UTC anche se quel periodo del 9A Activity arriva alle 15:00. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,550 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo + locatore WW (es. 59(9)001 JN95MI). Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi, C1 singolo operatore solo FM, C2 multi operatore solo FM, D stazioni fuori 9A tutti i modi; le stazioni di club che usano tutti i modi solo in multi operatore. Log EDI (testata con categoria, locatore, dichiarazione di rispetto del regolamento) sul robot UKV www.hrvhf.net entro 8 giorni. Risultati non ufficiali entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; sanzioni secondo le regole IARU R1. Premi: regali e diploma ai primi tre di A, B, C1, C2, diploma a tutti gli altri, consegnati in un hamfest. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/antunovo (letto con Chromium), elenco gare del robot UKV HRS (2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Antunovo: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Antunovo: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore, tutti i modi",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "B",
+    "label": "Multi operatore, tutti i modi",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni 9A; le stazioni di club che usano tutti i modi solo qui."
+   },
+   {
+    "id": "C1",
+    "label": "Singolo operatore, solo FM",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "C2",
+    "label": "Multi operatore, solo FM",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "mode": "FM",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "D",
+    "label": "Stazioni fuori 9A, tutti i modi",
+    "band": "2M",
+    "notes": "Stazioni straniere."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144000,
+    "maxKHz": 145550,
+    "forbidden": false,
+    "reason": "Antunovo: solo 144,000–145,550 MHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni dalla gara (per il 9A Activity 2027 entro 48 ore). Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

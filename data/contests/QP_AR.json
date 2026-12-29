@@ -1,0 +1,268 @@
+{
+ "id": "QP_AR",
+ "name": "Arkansas QSO Party (ARQP)",
+ "cabrillo": "AR-QSO-PARTY",
+ "sponsor": "Noise Blankers Radio Group",
+ "rulesUrl": "https://arkqp.com/arkansas-qso-party-rules/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "terzo sabato di maggio, 14:00Z – 02:00Z (2026: 16 maggio)",
+ "modes": [
+  "CW",
+  "SSB",
+  "RTTY"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10",
+  "6",
+  "2"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(ARK|ASH|BAX|BEN|BOO|BRA|CAL|CAR|CHI|CLA|CLE|CLK|CLV|COL|CON|CRA|CRG|CRI|CRO|DAL|DES|DRE|FAU|FRA|FUL|GAR|GNT|GRE|HEM|HOW|HSP|IND|IZA|JAK|JEF|JON|LAF|LAW|LEE|LIN|LOG|LON|LRV|MAD|MGY|MIL|MIS|MON|MRN|NEV|NEW|OUA|PER|PHI|PIK|PLK|POI|POP|PRA|PUL|RAN|SAL|SCO|SCY|SEB|SFR|SHA|STO|SVR|UNI|VBN|WAS|WHI|WOO|YEL)$",
+   "myStates": [
+    "AR"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_ar"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "DIG"
+    ]
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  },
+  {
+   "id": "dx",
+   "label": "DX",
+   "source": "rcvd:qth",
+   "per": "contest",
+   "when": {
+    "my": "IN",
+    "his": "!W/VE&!IN"
+   },
+   "regex": "^DX$"
+  },
+  {
+   "id": "bonus_wr5p",
+   "label": "Stazione bonus",
+   "source": "call",
+   "per": "bandmode",
+   "regex": "^WR5P$",
+   "bonusPoints": 200,
+   "bandWeight": {
+    "*": 0
+   }
+  }
+ ],
+ "score": "pointsTimesMultsPlusBonus",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: rapporto + contea a 3 lettere (AR), stato/provincia (DC come MD), \"DX\". 1 punto per QSO in ogni modo (2 per i mobili/portatili/rover che li dichiarano: non modellato); ogni stazione una volta per banda e modo. I QSO tra stazioni fuori AR non valgono. Moltiplicatori una volta sola: fuori AR le 75 contee; stazioni AR contee + 49 stati + 13 province + 1 DX. Bonus dopo i moltiplicatori: 200 punti per ogni QSO valido con WR5P (qui per banda e modo); non modellati: 200 punti per contea dei mobili/rover, 500 per la diretta streaming, mobili che cambiano contea, linee di contea. Log solo dal modulo web entro il 1° giugno. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "Arkansas QSO Party Rules 2026, https://arkqp.com/arkansas-qso-party-rules/, verificato il 2026-12-20 (il regolamento indica solo il giorno, terzo sabato di maggio, non l'orario)",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "ARQP: i QSO tra stazioni fuori dall'Arkansas non contano"
+   }
+  ],
+  "categories": [
+   {
+    "id": "SO-SSB-HP",
+    "label": "Singolo operatore SSB alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "SSB",
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-SSB-LP",
+    "label": "Singolo operatore SSB bassa potenza (<150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "SSB",
+    "powerMaxW": 150,
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP modo misto (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-CW-HP",
+    "label": "Singolo operatore CW alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "CW",
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-CW-LP",
+    "label": "Singolo operatore CW bassa potenza (<150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "CW",
+    "powerMaxW": 150,
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-MIXED-HP",
+    "label": "Singolo operatore misto alta potenza (>150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "mode": "MIXED",
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "SO-MIXED-LP",
+    "label": "Singolo operatore misto bassa potenza (<150 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "mode": "MIXED",
+    "powerMaxW": 150,
+    "notes": "Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "DIGITAL",
+    "label": "Digitale",
+    "mode": "DIGI",
+    "notes": "Solo modi digitali, qualunque numero di operatori e potenza. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MULTI-OP",
+    "label": "Multi-operatore (stazione fissa)",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Qualunque potenza, modo e numero di trasmettitori (es. gruppo a casa o in un club). Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "PORTABLE-IN",
+    "label": "Portatile in Arkansas",
+    "notes": "Stazione temporanea in un solo luogo; qualunque potenza, modo, numero di trasmettitori e operatori. 2 punti per QSO. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "PORTABLE-OUT",
+    "label": "Portatile fuori dall'Arkansas",
+    "notes": "Stazione temporanea in un solo luogo per tutto il contest; qualunque potenza, modo, trasmettitori e operatori. 2 punti per QSO. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "notes": "Stazione temporanea che attiva contee dell'Arkansas da almeno due luoghi, da ferma. 2 punti per QSO; 200 punti di bonus per ogni contea attivata. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOBILE-IN",
+    "label": "Mobile in Arkansas",
+    "notes": "Su veicolo, tutta in Arkansas; qualunque potenza, modo, trasmettitori e operatori. 2 punti per QSO; 200 punti di bonus per ogni contea attivata. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "MOBILE-OUT",
+    "label": "Mobile fuori dall'Arkansas",
+    "notes": "Su veicolo, fuori dall'Arkansas. 2 punti per QSO. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   },
+   {
+    "id": "DX",
+    "label": "DX",
+    "notes": "Stazioni fuori dai 50 stati. Tutte le bande o alcune; spotting e self-spotting ammessi."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://arkansasqp.netlify.app/",
+   "deadlineDays": 15,
+   "format": "other",
+   "notes": "Entro il 1° giugno (15 giorni nel 2026), solo con il modulo online ARQP indicando il punteggio dichiarato (i programmi possono non calcolare bonus e 2 punti di mobile/portatili/rover). Per la State QSO Party Challenge anche su 3830scores.com."
+  }
+ }
+}

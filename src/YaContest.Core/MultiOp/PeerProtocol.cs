@@ -1,0 +1,197 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.MultiOp;
+
+/// <summary>Stato di una stazione della rete: banda, modo, frequenza, ruolo run/mult, trasmettitore, se sta trasmettendo.</summary>
+public sealed class StationStatus
+{
+    public string Station { get; set; } = "";
+    public string Operator { get; set; } = "";
+    public string Band { get; set; } = "";
+    public Mode Mode { get; set; }
+    public double FreqKHz { get; set; }
+    public TxRole Role { get; set; }
+    /// <summary>Numero del trasmettitore (Qso.Radio) usato da questa stazione.</summary>
+    public int Tx { get; set; } = 1;
+    public bool Transmitting { get; set; }
+    public string Version { get; set; } = "";
+    public DateTime TimeUtc { get; set; }
+
+    public StationStatus Clone() => (StationStatus)MemberwiseClone();
+}
+
+/// <summary>Messaggio di chat fra le istanze; <see cref="To"/> vuoto = a tutti.</summary>
+public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, string Text);
+
+/// <summary>
+/// Protocollo fra istanze: una riga JSON per messaggio, terminata da '\n', su TCP.
+/// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
+/// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
+/// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, error.
+/// </summary>
+public static class PeerProtocol
+{
+    public const int Version = 1;
+    public const int DefaultPort = 12070;
+    public const int MaxLineBytes = 64 * 1024 * 1024;
+    public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(10);
+
+    public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
+        Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
+        Ping = "ping", Error = "error";
+
+    public sealed class Envelope
+    {
+        public string T { get; set; } = "";
+        public string From { get; set; } = "";
+        public long Seq { get; set; }
+        public long Ts { get; set; }
+        public string B { get; set; } = "{}";
+        public string? Mac { get; set; }
+
+        public T1? Body<T1>() where T1 : class
+        {
+            try { return JsonSerializer.Deserialize<T1>(B, PeerJson.Options); } catch (JsonException) { return null; }
+        }
+    }
+
+    public sealed class HelloBody { public string Station { get; set; } = ""; public string Operator { get; set; } = ""; public string Version { get; set; } = ""; public string Contest { get; set; } = ""; public int Proto { get; set; } = PeerProtocol.Version; }
+    public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); }
+    public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
+    public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
+    public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }
+    public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
+    public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } }
+    public sealed class PeersBody { public List<StationStatus> Peers { get; set; } = new(); }
+    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } }
+    public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } }
+    public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
+    public sealed class ErrorBody { public string Text { get; set; } = ""; }
+    public sealed class Empty { }
+
+    static string MacOf(string secret, Envelope e)
+    {
+        var data = Encoding.UTF8.GetBytes($"{e.T}\n{e.From}\n{e.Seq}\n{e.Ts}\n{e.B}");
+        return Convert.ToBase64String(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), data));
+    }
+
+    /// <summary>Codifica un messaggio come riga JSON (senza '\n').</summary>
+    public static string Encode(string type, string from, long seq, object body, string secret, DateTime? nowUtc = null)
+    {
+        var e = new Envelope
+        {
+            T = type, From = from, Seq = seq, Ts = new DateTimeOffset(nowUtc ?? DateTime.UtcNow).ToUnixTimeMilliseconds(),
+            B = JsonSerializer.Serialize(body, body.GetType(), PeerJson.Options),
+        };
+        if (!string.IsNullOrEmpty(secret)) e.Mac = MacOf(secret, e);
+        return JsonSerializer.Serialize(e, PeerJson.Options);
+    }
+
+    /// <summary>Decodifica e verifica una riga. Null (con il motivo in <paramref name="error"/>) se non valida.</summary>
+    public static Envelope? Decode(string line, string secret, long lastSeq, out string error, DateTime? nowUtc = null)
+    {
+        error = "";
+        Envelope? e;
+        try { e = JsonSerializer.Deserialize<Envelope>(line, PeerJson.Options); }
+        catch (JsonException) { error = "JSON non valido"; return null; }
+        if (e == null || e.T.Length == 0) { error = "messaggio vuoto"; return null; }
+        if (!string.IsNullOrEmpty(secret))
+        {
+            if (string.IsNullOrEmpty(e.Mac)) { error = "messaggio senza firma"; return null; }
+            var want = Convert.FromBase64String(MacOf(secret, e));
+            byte[] got;
+            try { got = Convert.FromBase64String(e.Mac); } catch (FormatException) { error = "firma non valida"; return null; }
+            if (!CryptographicOperations.FixedTimeEquals(want, got)) { error = "firma non valida (segreto diverso?)"; return null; }
+            if (e.Seq <= lastSeq) { error = "messaggio ripetuto"; return null; }
+            var ts = DateTimeOffset.FromUnixTimeMilliseconds(e.Ts).UtcDateTime;
+            if ((ts - (nowUtc ?? DateTime.UtcNow)).Duration() > MaxClockSkew) { error = "ora del messaggio fuori tolleranza (orologi sincronizzati?)"; return null; }
+        }
+        return e;
+    }
+}
+
+/// <summary>Una connessione TCP del protocollo: lettura a righe con limite di lunghezza, scrittura serializzata, firma.</summary>
+internal sealed class PeerConnection : IDisposable
+{
+    readonly TcpClient _tcp;
+    readonly NetworkStream _s;
+    readonly SemaphoreSlim _wl = new(1, 1);
+    readonly string _self, _secret;
+    readonly byte[] _buf = new byte[65536];
+    int _bufLen, _bufPos;
+    long _seqOut, _lastSeqIn;
+    volatile bool _closed;
+
+    public string Remote { get; set; } = "";
+    public DateTime LastRxUtc { get; private set; } = DateTime.UtcNow;
+    public bool Synced { get; set; }
+    public bool IsOpen => !_closed;
+    public string LastDropReason { get; private set; } = "";
+    public int Dropped { get; private set; }
+
+    public PeerConnection(TcpClient tcp, string self, string secret)
+    {
+        _tcp = tcp; _tcp.NoDelay = true; _s = tcp.GetStream(); _self = self; _secret = secret ?? "";
+    }
+
+    public async Task<bool> SendAsync(string type, object body)
+    {
+        if (_closed) return false;
+        await _wl.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var line = PeerProtocol.Encode(type, _self, ++_seqOut, body, _secret) + "\n";
+            var data = Encoding.UTF8.GetBytes(line);
+            await _s.WriteAsync(data, 0, data.Length).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception) { Dispose(); return false; }
+        finally { try { _wl.Release(); } catch (ObjectDisposedException) { } }
+    }
+
+    /// <summary>Prossimo messaggio valido; null a connessione chiusa. I messaggi non validi vengono saltati.</summary>
+    public async Task<PeerProtocol.Envelope?> ReadAsync(CancellationToken ct, bool stopOnInvalid = false)
+    {
+        using var reg = ct.Register(Dispose);
+        var acc = new MemoryStream();
+        while (true)
+        {
+            if (_bufPos >= _bufLen)
+            {
+                int n;
+                try { n = await _s.ReadAsync(_buf, 0, _buf.Length).ConfigureAwait(false); }
+                catch (Exception) when (_closed || ct.IsCancellationRequested) { return null; }
+                catch (IOException) { return null; }
+                if (n <= 0) return null;
+                _bufLen = n; _bufPos = 0;
+            }
+            int nl = Array.IndexOf(_buf, (byte)'\n', _bufPos, _bufLen - _bufPos);
+            if (nl < 0) { acc.Write(_buf, _bufPos, _bufLen - _bufPos); _bufPos = _bufLen; }
+            else { acc.Write(_buf, _bufPos, nl - _bufPos); _bufPos = nl + 1; }
+            if (acc.Length > PeerProtocol.MaxLineBytes) throw new InvalidDataException("riga troppo lunga");
+            if (nl < 0) continue;
+
+            var line = Encoding.UTF8.GetString(acc.GetBuffer(), 0, (int)acc.Length).Trim();
+            acc.SetLength(0);
+            if (line.Length == 0) continue;
+            var e = PeerProtocol.Decode(line, _secret, _lastSeqIn, out var err);
+            if (e == null) { LastDropReason = err; Dropped++; if (stopOnInvalid) return null; continue; }
+            _lastSeqIn = e.Seq;
+            LastRxUtc = DateTime.UtcNow;
+            return e;
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_closed) return;
+        _closed = true;
+        try { _tcp.Dispose(); } catch { }
+    }
+}

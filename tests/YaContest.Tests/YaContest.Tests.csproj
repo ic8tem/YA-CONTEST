@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <ProjectReference Include="../../src/YaContest.Core/YaContest.Core.csproj" />
+    <ProjectReference Include="../../src/YaContest.Radio/YaContest.Radio.csproj" />
+    <ProjectReference Include="../../src/YaContest.Rtty/YaContest.Rtty.csproj" />
+    <ProjectReference Include="../../src/YaContest.Sdr/YaContest.Sdr.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- diario della sessione (JSONL) per la simulazione: si compila il solo file, senza referenziare l'app Avalonia -->
+    <Compile Include="../../src/YaContest.App/ContestSession.cs" Link="Sim/ContestSession.cs" />
+    <Compile Include="../../src/YaContest.App/ContestHeader.cs" Link="Sim/ContestHeader.cs" />
+    <!-- confinamento delle bande dell'amplificatore: provato con un amplificatore finto -->
+    <Compile Include="../../src/YaContest.App/AmpBandGuard.cs" Link="App/AmpBandGuard.cs" />
+    <!-- aggiornamento del programma: scelta della release, file per sistema, copioni di installazione -->
+    <Compile Include="../../src/YaContest.App/Updater.cs" Link="App/Updater.cs" />
+    <!-- banco della decodifica guidata dei nominativi (tools/bench): una prova rapida con audio sintetico -->
+    <Compile Include="../../tools/bench/YaBench/CallBench.cs" Link="Bench/CallBench.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- schema del database di QLog (migrazioni 001..045 di QLog, GPL-3.0) per i test dell'invio a QLog -->
+    <None Include="Data/qlog_schema_v45.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

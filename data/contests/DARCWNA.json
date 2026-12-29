@@ -1,0 +1,123 @@
+{
+ "id": "DARCWNA",
+ "name": "WNA – Westfalen Nord Aktivitätsabend (DARC Distrikt N) 2 m / 70 cm",
+ "cabrillo": "WNA",
+ "sponsor": "DARC Distrikt Westfalen Nord (N), Funkbetriebsreferat (DC2CB)",
+ "rulesUrl": "https://www.darc.de/fileadmin/filemounts/distrikte/n/Vorstand_Referenten/Funkbetrieb/WNA_Ausschreibung_2026.pdf",
+ "rulesVersion": "Aktivitätsabend im Distrikt N (WNA), Neufassung der Ausschreibung 2026 (https://www.darc.de/fileadmin/filemounts/distrikte/n/Vorstand_Referenten/Funkbetrieb/WNA_Ausschreibung_2026.pdf) + pagina Funkbetrieb N · verificato il 2026-12-21",
+ "when": "primo martedì di ogni mese, 19:00–21:00 ora locale tedesca (18:00–20:00 UTC con l'ora solare, 17:00–19:00 UTC con l'ora legale). 2027 (calcolate dalla regola, calendario 2027 non pubblicato): 5/1, 2/2, 2/3, 6/4, 4/5, 1/6, 6/7, 3/8, 7/9, 5/10, 2/11, 7/12",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "section"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (se c'è)",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 6
+  },
+  {
+   "when": {
+    "mode": [
+     "SSB"
+    ]
+   },
+   "points": 4
+  },
+  {
+   "when": {
+    "mode": [
+     "FM"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "band",
+   "label": "DOK N / WN, DVN, YLN, Z14, Z34, Z41, Z60, Z95",
+   "regex": "^(N[0-9]{2}|WN|DVN|YLN|Z14|Z34|Z41|Z60|Z95)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Attenzione: il Distretto DARC «N» è Westfalen Nord (Münster, Münsterland), non la Bassa Sassonia (che è il distretto H); la lista DJ5AR lo indicava come «DARC, District N». Serata di attività organizzata dal Funkbetriebsreferat del distretto: ogni 1° martedì del mese, 19:00–21:00 ora locale (18–20 UTC d'inverno, 17–19 UTC d'estate). Bande 2 m e 70 cm, ripetitori ammessi; modi CW, SSB, FM; ammessi anche /P e /M. Ogni stazione una volta per banda (dal 2026: prima valeva una sola volta in tutto). Scambio: RS(T) + DOK (se ce l'ha). Punti QSO: FM 2, SSB 4, CW 6. Moltiplicatori per banda: ogni DOK del distretto N (N01…) e i DOK speciali WN, DVN, YLN, Z14, Z34, Z41, Z60 e, dal 2026, Z95: 1 punto ciascuno. Punteggio mensile = somma punti QSO × somma moltiplicatori; QSO errati cancellati. Classifica semestrale (somma dei 6 log mensili, gennaio–giugno e luglio–dicembre) con premi ai primi 3 Einmann e Mehrmann. Classi: Einmann e Mehrmann (una stazione di club usata da più operatori nel semestre va automaticamente in Mehrmann); ogni altro nominativo dello stesso operatore nella stessa classe è checklog; conta il miglior risultato. Log: solo file CBR (Cabrillo) o STF, con nome e indirizzo (per i club tutti gli operatori), nominativo, DOK, riepilogo QSO e moltiplicatori; nome file con nominativo, mese, anno e «WNA» (es. DA0XX_01_2026_WNA); per e-mail a WNA@lists.darc.de entro il 17 del mese della gara alle 24:00. Log cartacei non più accettati. Il nome CONTEST: del Cabrillo non è indicato («WNA» è una scelta del programma). Regolamento senza limiti di potenza. Risultati mensili e semestrali sulla pagina del distretto (dicembre 2026 già pubblicato).",
+ "rules": {
+  "source": "WNA Ausschreibung 2026 https://www.darc.de/fileadmin/filemounts/distrikte/n/Vorstand_Referenten/Funkbetrieb/WNA_Ausschreibung_2026.pdf; pagina https://www.darc.de/der-club/distrikte/n/funkbetrieb-n/; risultati https://www.darc.de/der-club/distrikte/n/wna-ergebnis-datenbank/ (letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "DIGI",
+      "RTTY",
+      "PSK",
+      "AM"
+     ]
+    },
+    "reason": "WNA: solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "Einmann",
+    "label": "Einmann (singolo operatore)",
+    "operator": "SINGLE-OP"
+   },
+   {
+    "id": "Mehrmann",
+    "label": "Mehrmann (multi operatore / stazione di club)",
+    "operator": "MULTI-OP",
+    "notes": "Una stazione di club con più operatori nel semestre va in questa classe."
+   },
+   {
+    "id": "Checklog",
+    "label": "Checklog",
+    "operator": "CHECKLOG"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "WNA@lists.darc.de",
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo (CBR) o STF; nome file CALL_MM_AAAA_WNA; entro il 17 del mese della gara alle 24:00."
+  }
+ }
+}

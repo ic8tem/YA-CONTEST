@@ -1,0 +1,507 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Text.Json;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+/// <summary>Un unico profilo di configurazione, salvato in JSON ed esportabile.</summary>
+public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
+{
+    public static string ConfigDir
+    {
+        get
+        {
+            var portable = Path.Combine(AppContext.BaseDirectory, "portable.txt");
+            if (File.Exists(portable)) return Path.Combine(AppContext.BaseDirectory, "profilo");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
+        }
+    }
+    public static string LogDir => Path.Combine(ConfigDir, "log");
+    static string FilePath => Path.Combine(ConfigDir, "impostazioni.json");
+
+    public StationInfo Station { get; set; } = new();
+    /// <summary>Tema dell'interfaccia: uno dei temi di Themes.All (sei di NBMODES più Arancione, Verde, Rosso); «dark»/«light» dei file vecchi si convertono all'avvio.</summary>
+    public string Theme { get; set; } = Themes.DefaultKey;
+    /// <summary>Lingua delle finestre (codice di Lang.Languages); vuota = mai scelta: quella del sistema se è tradotta, altrimenti italiano.</summary>
+    public string Language { get; set; } = "";
+    /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
+    public string ManualLanguage { get; set; } = "";
+    public string EnterMode { get; set; } = "esm";   // esm | ct
+    public string LastContest { get; set; } = "CQWWCW";
+    public string LastLogFile { get; set; } = "";
+    public int RunSerial { get; set; } = 1;
+    /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da AppServices.ParseCategory.</summary>
+    public string Category { get; set; } = "SINGLE-OP ALL HIGH";
+
+    // Radio
+    public string RigType { get; set; } = "none";   // none | hamlib | rigctld
+    public int HamlibModel { get; set; } = 1;
+    public string RigPort { get; set; } = "";
+    public string RigLanHost { get; set; } = "";     // radio in rete: indirizzo IP
+    public int RigLanPort { get; set; }                // 0 = standard (Icom 50001, Kenwood 60000)
+    public string RigLanUser { get; set; } = "";
+    public string RigLanPassword { get; set; } = "";
+    public bool RigLanAdmin { get; set; } = true;
+    public bool RigLanAudio { get; set; }                // radio in rete: audio dalla rete (decodificatori e AFSK) invece della scheda audio
+    // IP-TRX-CTRL (server remoto accanto alla radio, di IC8TEM): YA-CONTEST fa da client
+    public string RemoteHost { get; set; } = "";         // indirizzo del server (IP, nome o indirizzo VPN)
+    public int RemoteControlPort { get; set; }           // porte fisse impostate sul server (Impostazioni › Porte aperte sul router)
+    public int RemoteAudioPort { get; set; }
+    public string RemoteKey { get; set; } = "";          // chiave dell'abbinamento (segreta, Base64): come una password
+    public string RemoteFingerprint { get; set; } = "";  // impronta dell'abbinamento (si può mostrare)
+    public string RemoteWideband { get; set; } = "auto"; // flusso a banda larga (panadapter): auto | always | never
+    public string RemoteAudioOut { get; set; } = "";     // cuffie del PC per l'audio del server ("" = predefinita)
+    public string RemoteMicIn { get; set; } = "";        // microfono del PC verso la radio ("" = predefinito)
+    public bool RemoteMicOn { get; set; } = true;        // microfono del PC in SSB/AM/FM durante il PTT
+    public int RemoteAudioBufferMs { get; set; } = 150;  // riserva dell'audio in cuffia (la rete arriva a raffiche)
+    // Amplificatore: italab | acom | acom2000a | spe | kpa500 | kpa1500 | pgxl | none
+    public string AmpType { get; set; } = "none";
+    public string AmpPort { get; set; } = "";
+    public int AmpBaud { get; set; }                    // 0 = velocità standard del modello
+    public string AmpHost { get; set; } = "";           // per KPA1500/SPE via rete e PowerGenius XL
+    public int AmpTcpPort { get; set; }                 // 0 = standard
+    // confinamento delle bande dell'amplificatore: bande escluse dall'operatore (oltre a quelle non coperte dal modello),
+    // azione fuori banda (stby | block | warn), OPER rimesso da solo dopo uno STBY del programma, avviso fuori contest
+    public List<string> AmpExcludedBands { get; set; } = new();
+    public string AmpOutOfBand { get; set; } = "stby";
+    public bool AmpAutoOperate { get; set; } = true;
+    public bool AmpContestBandWarn { get; set; }
+    // SO2R: dispositivo OTRSP (none | otrsp), porta, velocità, cuffie (mono | stereo | reverse), banda su AUX/BAND
+    public string So2rDevice { get; set; } = "none";
+    public string So2rPort { get; set; } = "";
+    public int So2rBaud { get; set; } = 9600;
+    public string So2rHeadphones { get; set; } = "mono";
+    public bool So2rSendBand { get; set; }
+    public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
+    public int RigBaud { get; set; } = 19200;
+    public bool RigShareThroughBridge { get; set; } = true;
+    public string RigctldHost { get; set; } = "127.0.0.1:4532";
+    public string PttMethod { get; set; } = "cat";
+    public string PttPort { get; set; } = "";       // PTT su DTR/RTS: vuoto = porta del CW (se il CW è su DTR/RTS) o del CAT  // cat | dtr | rts | vox
+    public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
+    public string CwCatPacing { get; set; } = "auto";   // tastiera CW via CAT: auto | letters | words
+    /// <summary>Registro dettagliato nella cartella diagnosi (dettaglio.log): cosa fa il programma, con tempi ed errori.</summary>
+    public bool VerboseLog { get; set; }
+    /// <summary>Argomenti del registro dettagliato (LogTopic); di serie tutti.</summary>
+    public int VerboseTopics { get; set; } = (int)LogTopic.All;
+    public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
+    public int CwWpm { get; set; } = 28;
+    public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
+    public int RttyLeadMs { get; set; } = 150;       // ritardo tra PTT e primo carattere RTTY (ms): AFSK con la nota del mark
+    public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)
+    public int TuneSeconds { get; set; } = 5;        // durata del TUNE (portante per accordare)
+    /// <summary>Numeri tagliati nel progressivo in CW: "" = solo 599 → 5NN, "T" = anche 0 → T, "TN" = 0 → T e 9 → N.</summary>
+    public string CwCutNumbers { get; set; } = "";
+    public string RttyTx { get; set; } = "afsk";    // afsk | fsk-dtr | fsk-rts | fsk-uart
+    public string RttyFskPort { get; set; } = "";
+    public int RttyMark { get; set; } = 2125;
+    public int RttyShift { get; set; } = 170;
+    public bool RttyAfc { get; set; } = true;          // AFC: segue il centro della coppia (±60 Hz)
+    public bool RttyAtc { get; set; } = true;
+    public bool RttyRepeatMatch { get; set; } = true;
+    public bool RttyAutoCrLf { get; set; } = true;     // macro RTTY: a capo prima e dopo (come MMTTY e i programmi da contest)
+    public bool RttyLiveTyping { get; set; }           // riquadro RTTY: i caratteri partono mentre si scrive (Invio chiude)
+    // Disposizione dei pannelli (Impostazioni › Disposizione pannelli): automatica secondo lo schermo o a zone scelte
+    public bool CustomLayout { get; set; }
+    public Dictionary<string, string> PanelZones { get; set; } = new();   // pannello → zona (L, C, B, R1, R2, X = nascosto)
+    public double LayoutLeftW { get; set; } = 330;
+    public double LayoutRightW { get; set; } = 340;
+    public double LayoutBottomH { get; set; } = 260;
+    public double LayoutRightTopShare { get; set; } = 0.5;
+    public int RttyDecoderShown { get; set; }          // decoder mostrato: 0 = C (DeepRTTY), 1 = A, 2 = B (indice della scelta)
+    // Caratteri dell'interfaccia (Impostazioni › Caratteri): nome della famiglia («Inter» e «Roboto Mono» sono inclusi)
+    public string FontUi { get; set; } = "Inter";
+    public string FontMono { get; set; } = "Roboto Mono";
+    /// <summary>Carattere per sezione della finestra (chiave = sezione, vedi PanelFontScope.Sections): famiglia vuota e dimensione 0 = come il resto.</summary>
+    public Dictionary<string, PanelFont> PanelFonts { get; set; } = new();
+    public int FontScale { get; set; } = 100;          // % di tutta la finestra  // Repeat Match (2Tone): parole ripetute combinate, tra { }          // ATC: livellamento dei toni contro il fading selettivo (MMTTY)
+    public int RttyWfSpan { get; set; }                // vecchia larghezza unica della cascata RTTY: non più usata
+    public int RttyWfSpanAudio { get; set; } = 600;    // larghezza con scheda audio / audio LAN (600, 500, 350 Hz)
+    public int RttyWfSpanSdr { get; set; }             // larghezza con un SDR (0 = 0–3000 Hz, poi 1000…350)
+    public int RttyWfBrightness { get; set; } = 50;
+    public int RttyWfContrast { get; set; } = 50;
+    public bool CwDecoder { get; set; } = true;     // decodificatore CW (CWKey di IZ0JNY) sull'ingresso audio
+    public int CwPitchHz { get; set; } = 600;
+    /// <summary>In S&amp;P il nominativo riconosciuto dal decodificatore CW va da solo nel campo vuoto (in RUN è solo proposto).</summary>
+    public bool CwDecoderAutoCall { get; set; } = true;
+    /// <summary>
+    /// Decodifica guidata da MASTER.SCP e call history (CW e RTTY): i nominativi del decodificatore e dello skimmer si
+    /// confrontano con quelli attesi (MASTER.SCP, call history, log, band map) con gli errori tipici del modo; quelli
+    /// incerti si mostrano con «?», il testo decodificato resta sempre visibile.
+    /// </summary>
+    public bool CallResolverOn { get; set; } = true;
+    // skimmer audio: tutti i CW nella banda passante del ricevitore (~3 kHz) decodificati insieme, spot «SKM» anche in HF
+    public bool AudioSkimmerOn { get; set; } = true;
+    public int AudioSkimmerMaxChannels { get; set; } = 8;     // segnali decodificati insieme (1–16), i più forti
+    public double AudioSkimmerMinSnrDb { get; set; } = 10;    // dB sopra il rumore (canale di circa 30 Hz) per aprire un canale
+    // SDRplay in ricezione per il CW (API SDRplay installata a parte): solo SDR oppure diversity con l'audio della radio
+    public bool SdrplayOn { get; set; }
+    public bool SdrplayDiversity { get; set; } = true;
+    public int SdrplayGainReduction { get; set; } = 40;      // dB (20–59)
+    public int SdrplayLna { get; set; } = 2;
+    public bool SdrplayAgc { get; set; }
+    public double SdrplayRate { get; set; } = 192000;
+    // transverter: la radio (o l'SDR) lavora sulla frequenza intermedia; RF = IF + LO (Invertito: RF = LO − IF)
+    /// <summary>Niente trasmissione nei segmenti dei beacon (144.400–144.500, 432.400–432.490, 1296.800–1296.994 MHz): si può ascoltare, non trasmettere.</summary>
+    public bool TxBlockBeacons { get; set; } = true;
+    public bool RigXvtrOn { get; set; }
+    public double RigXvtrLoMHz { get; set; } = 116;
+    public bool RigXvtrInverted { get; set; }
+    public bool SdrXvtrOn { get; set; }
+    /// <summary>L'SDR è collegato sulla IF del transverter della radio: si sintonizza su RF − oscillatore come la radio (vale se l'SDR non ha un suo transverter).</summary>
+    public bool SdrXvtrSameAsRig { get; set; } = true;
+    /// <summary>LO lock come in SDRuno: il centro (LO) dell'SDR resta fermo e si sposta solo il canale; si ricentra solo se la frequenza esce dalla banda ricevuta.</summary>
+    public bool SdrplayLoLock { get; set; } = true;
+    public double SdrXvtrLoMHz { get; set; } = 116;
+    public bool SdrXvtrInverted { get; set; }
+    // ---- Panadapter (spettro e cascata): sorgente I/Q, velocità, media, colori, spot ed elenco laterale ----
+    public const string PanSourceSdrplay = "sdrplay", PanSourceIc7610 = "ic7610", PanSourceRig = "rig", PanSourceTci = "tci", PanSourceExtIo = "extio",
+        PanSourceAudio = "audio", PanSourceIf12 = "if12";
+    /// <summary>Sorgente I/Q del panadapter e dello skimmer: SDRplay l'uscita I/Q USB 3 dell'IC-7610, il TCI (SunSDR), una DLL ExtIO, oppure lo scopio della radio.</summary>
+    public string PanSource { get; set; } = PanSourceSdrplay;
+    /// <summary>L'SDR (SDRplay, ExtIO) è sulla presa IF della radio (Elecraft K3: 8215 kHz): resta fermo lì e la frequenza vera si calcola da quella della radio.</summary>
+    public bool PanIfTap { get; set; }
+    public double PanIfKHz { get; set; } = 8215;
+    /// <summary>Verso dello spettro sulla IF: 0 diritto, 1 rovesciato, 2 rovesciato sotto i 50 MHz, 3 rovesciato dai 50 MHz (IfTapSide).</summary>
+    public int PanIfSide { get; set; } = 2;
+    /// <summary>Correzione della IF (Hz) per modo: la radio la sposta un po' con il modo e il filtro.</summary>
+    public double PanIfCorrCwHz { get; set; }
+    public double PanIfCorrSsbHz { get; set; }
+    public double PanIfCorrRttyHz { get; set; }
+    /// <summary>Icom, uscita IF 12 kHz: correzione (Hz) e verso, da verificare con la radio.</summary>
+    public double PanIf12CorrHz { get; set; }
+    public bool PanIf12Invert { get; set; }
+    /// <summary>La IF è stata messa sul cavo USB e non ancora tolta (programma chiuso male): da rimettere sull'audio.</summary>
+    public bool Icom12kToRestore { get; set; }
+    /// <summary>Filtro AM (Hz) che la radio aveva prima della IF 12 kHz, ancora da rimettere; 0 = niente.</summary>
+    public int Icom12kAmFilterHz { get; set; }
+    /// <summary>Modo in cui rimettere la radio lasciata in AM per la IF 12 kHz ("CW", "RTTY"); vuoto = niente da rimettere.</summary>
+    public string Icom12kMode { get; set; } = "";
+    /// <summary>IF 12 kHz anche in RTTY (beta): se no solo in CW.</summary>
+    public bool PanIf12Rtty { get; set; }
+    /// <summary>TCI: ricevitore (0 = il primo) e campioni al secondo dell'I/Q (48000, 96000, 192000, 384000). L'indirizzo è TciAddress.</summary>
+    public int TciIqReceiver { get; set; }
+    public int TciIqRate { get; set; } = 192000;
+    /// <summary>DLL ExtIO del ricevitore (Winrad/HDSDR), dell'utente; la sua finestra si mostra all'apertura.</summary>
+    public string ExtIoDll { get; set; } = "";
+    public bool ExtIoShowGui { get; set; } = true;
+    /// <summary>Panadapter nel modulo VHF: quando YA-CONTEST-VHF apre il suo panadapter, qui l'SDR si chiude e passa a lui.</summary>
+    public bool PanLendToVhf { get; set; } = true;
+    /// <summary>IC-7610: libreria D3XX di FTDI (file o cartella); vuoto = percorsi standard. Non è inclusa in YA-CONTEST.</summary>
+    public string Ic7610D3xxPath { get; set; } = "";
+    /// <summary>FTDX10 e FTDX101: porta seriale dell'adattatore sulla presa ACC, da cui esce lo scopio (vuoto = nessuno).</summary>
+    public string YaesuScopePort { get; set; } = "";
+    /// <summary>FT-710: cartella delle librerie FTDI D2XX e LibFT4222; vuoto = percorsi standard. Non sono incluse in YA-CONTEST.</summary>
+    public string Ft4222Path { get; set; } = "";
+    /// <summary>IC-7610: centro dell'I/Q rispetto alla frequenza della radio (Hz), da verificare alla prima prova.</summary>
+    public double Ic7610CenterOffsetHz { get; set; }
+    /// <summary>IC-7610: spettro invertito (segno di Q), da verificare alla prima prova; di serie spento.</summary>
+    public bool Ic7610InvertIq { get; set; }
+    public int PanWfRowsPerSec { get; set; } = 12;      // righe della cascata al secondo (2–40)
+    public int PanAvg { get; set; } = 3;                // media dello spettro: 1 = nessuna, N = esponenziale su circa N righe
+    public string PanPalette { get; set; } = "blu notte"; // tavolozza della cascata (WaterfallPalette.Names)
+    public bool PanSpots { get; set; } = true;           // etichette degli spot (cluster e ON4KST) sopra lo spettro
+    public bool PanSideList { get; set; } = true;        // nei contest VHF: colonna con chat ON4KST e spot della banda
+    public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
+    public double PanRangeDb { get; set; } = 50;         // scala fissa: dinamica (dB) dal livello di base al colore più chiaro
+    public bool PanAutoFloor { get; set; }               // livello di base che segue il rumore (di serie spento)
+    // skimmer CW e RTTY sull'IQ dell'SDR: nominativi decodificati come spot nella band map; un interruttore per ciascuno
+    public bool SkimmerOn { get; set; } = true;
+    public bool RttySkimmerOn { get; set; } = true;
+    [System.Text.Json.Serialization.JsonPropertyName("ScopeSkimmerAuto")]   // nome nuovo: nella 0.8 era spento di serie
+    public bool ScopeSkimmerOn { get; set; } = true;     // CW dalle righe dello scopio della radio, quando lo spettro è più largo di 3 kHz
+    public int SkimmerMaxChannels { get; set; } = 24;    // portanti decodificate insieme (4–64), le più forti
+    public double SkimmerMinSnrDb { get; set; } = 10;    // rapporto segnale/rumore minimo (dB nel canale) per aprire un canale
+    // ---- fine panadapter ----
+    public int CwFilterHz { get; set; } = 500;       // larghezza del filtro CW della radio: il decodificatore cerca il segnale in questa banda
+    // filtro di ricezione dedicato per ogni modo, mandato alla radio al cambio di modo; «largo» si sceglie con Ctrl+Maiusc+F
+    public bool RigFilterOn { get; set; } = true;
+    public int RigFilterCw { get; set; } = 600;
+    public double QtcWidth { get; set; } = 385;          // larghezza del riquadro QTC accanto al testo ricevuto (divisione da trascinare)
+    public int RigFilterCwWide { get; set; } = 1200;
+    public int RigFilterRtty { get; set; } = 250;        // attorno ai toni RTTY (mark + metà shift)
+    public int RigFilterRttyWide { get; set; } = 500;
+    public int RigFilterSsb { get; set; } = 2400;
+    public int RigFilterSsbWide { get; set; } = 3000;
+    public int RigFilterData { get; set; } = 3000;       // FT8, FT4, PSK…: tutta la banda, senza stretto e largo
+    public int CwWaterfallSeconds { get; set; } = 10;
+    public bool RulesMonthlyCheck { get; set; } = true;
+    /// <summary>All'avvio si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>
+    public bool ClockCheckNtp { get; set; } = true;
+    /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
+    public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
+    public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
+    /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>
+    public bool CwSerialLeadingZeros { get; set; } = true;
+    /// <summary>Pausa (s) fra la fine di un CQ (F1) e il CQ successivo con la ripetizione automatica (comandi RPT / NORPT).</summary>
+    public double CqRepeatSeconds { get; set; } = 3;
+    /// <summary>Operatore attuale (comando OPON): va nel campo Operatore dei QSO; vuoto = il nominativo della stazione.</summary>
+    public string CurrentOperator { get; set; } = "";
+    public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1
+    public bool CwDeep { get; set; } = true;         // DeepCW (rete neurale di e04) per il testo CW, dove c'è (.NET 8)
+    public int AudioInDevice { get; set; } = -1;
+    public int AudioOutDevice { get; set; } = -1;
+    /// <summary>Riduzione del rumore in SSB (RNNoise): audio RX della radio ripulito sull'uscita del PC (cuffie). Spenta di serie.</summary>
+    public bool DenoiseOn { get; set; }
+    /// <summary>Uscita del PC per ascoltare l'audio ripulito ("" = predefinita).</summary>
+    public string DenoiseOutDevice { get; set; } = "";
+    /// <summary>Quantità di audio ripulito, 0..100 % (il resto è l'audio originale).</summary>
+    public int DenoiseMix { get; set; } = 70;
+    /// <summary>Riserva tra ingresso e uscita (ms): più alta = meno buchi, più ritardo.</summary>
+    public int DenoiseBufferMs { get; set; } = 30;
+    /// <summary>L'avviso «ascolta dalle cuffie del PC» è già stato mostrato una volta.</summary>
+    public bool DenoiseNoticeShown { get; set; }
+    public string HamlibPath { get; set; } = "";
+    /// <summary>Disegno dell'interfaccia: "auto" | "software" (PC e schede video vecchie) | "wgl" (OpenGL). Vale dal prossimo avvio;
+    /// --render=… sulla riga di comando o YA_RENDER hanno la precedenza.</summary>
+    public string RenderMode { get; set; } = "auto";
+
+    // Rotori
+    public string RotorType { get; set; } = "none"; // none | hamlib | gs232 | spid | easycomm | prosistel | pstrotator
+    public int RotorHamlibModel { get; set; } = 1;
+    public string RotorPort { get; set; } = "";
+    public string RotorHost { get; set; } = "127.0.0.1:12000";
+    /// <summary>Gira il rotore da solo verso la stazione appena il suo locatore è noto (campo, call history, chat KST).</summary>
+    public bool RotorAuto { get; set; }
+    /// <summary>Corsa massima del rotore (360–450°): oltre 360 il programma prende la strada più breve nell'overlap
+    /// (GS-232, SPID, EasyComm, Hamlib). 360 = rotore senza overlap.</summary>
+    public int RotorMaxAzimuth { get; set; } = 360;
+    /// <summary>Rotori configurati (fino a 4); null = da creare dal rotore unico delle versioni fino alla 0.9.1 (campi qui sopra).</summary>
+    public List<YaContest.Radio.Rotators.RotorConfig>? Rotors { get; set; }
+    /// <summary>Riga dei rotori nella finestra principale (solo se ce n'è almeno uno).</summary>
+    public bool RotorPanelOn { get; set; } = true;
+    /// <summary>STOP se il rotore è comandato e la posizione non cambia per questi secondi (0 = mai).</summary>
+    public int RotorStallSec { get; set; } = 10;
+    /// <summary>STOP dopo questi secondi di giro (0 = mai).</summary>
+    public int RotorMaxSec { get; set; } = 120;
+
+    // Rete
+    public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
+    public string ClusterCustom1 { get; set; } = "";   // indirizzi scritti dall'utente (host:porta)
+    public string ClusterCustom2 { get; set; } = "";
+    public bool ClusterAutoConnect { get; set; }
+    /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
+    public bool AutoUpdateDatabases { get; set; } = true;
+    public DateTime? LastDbUpdate { get; set; }
+    /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
+    public bool AutoCheckAppUpdates { get; set; } = true;
+    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma (Windows e cartelle portatili; con apt ci pensa il sistema).</summary>
+    public bool AppUpdateAuto { get; set; } = true;
+    /// <summary>Anche le versioni di prova (prerelease), oltre a quelle stabili.</summary>
+    public bool AppUpdatePrereleases { get; set; }
+    /// <summary>Obiettivo della finestra «Andamento del rate» (0 = nessuno), in QSO o in punti.</summary>
+    public long RateTarget { get; set; }
+    public bool RateTargetIsScore { get; set; }
+    public DateTime? LastAppUpdateCheck { get; set; }
+    public string SkipAppVersion { get; set; } = "";
+    /// <summary>Elenco dei contest: colonna dell'ordinamento (0 = data) e verso.</summary>
+    public int ContestSortColumn { get; set; }
+    public bool ContestSortDown { get; set; }
+    /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
+    public bool MapLocatorLabels { get; set; } = true;
+    public bool MapBorders { get; set; } = true;
+    /// <summary>Larghezze delle colonne scelte trascinando le divisioni, per disposizione automatica.</summary>
+    public Dictionary<string, string> AutoLayoutWidths { get; set; } = new();
+    // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
+    /// <summary>Nei contest VHF la mappa è un riquadro facoltativo (scheda «Mappa»); la band map resta sempre a sinistra.</summary>
+    public bool ShowVhfMap { get; set; } = true;
+    public bool BandmapDescending { get; set; }               // true = frequenze che scendono dall'alto in basso
+    public bool BandmapShowGaps { get; set; }                 // evidenzia gli spazi senza spot
+    public string BandmapGapColor { get; set; } = "#3338B000"; // colore degli spazi liberi (#AARRGGBB)
+    public int BandmapGapNarrowHz { get; set; } = 500;         // CW, RTTY e digitali
+    public int BandmapGapWideHz { get; set; } = 3500;          // SSB, AM, FM
+    public double BandmapKHzPerPixel { get; set; } = 0.04;     // zoom (pulsanti + e −)
+    // filtri della band map e delle etichette del panadapter (gli spazi liberi per il CQ contano sempre tutti gli spot)
+    public bool BandmapHideDupes { get; set; }
+    public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
+    public bool BandmapOnlyMults { get; set; }
+    public int BandmapMinPoints { get; set; }                  // 0 = nessun limite
+    public string BandmapHiddenSources { get; set; } = "";     // es. "rbn,kst" (cluster, rbn, skimmer, kst)
+    public bool N1mmUdp { get; set; } = true;
+    /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
+    public bool VhfLink { get; set; } = true;
+    public string N1mmUdpTarget { get; set; } = "127.0.0.1:12060";
+    /// <summary>RadioInfo UDP: spostamento di frequenza (Hz) che fa partire subito un pacchetto (band decoder di rete).</summary>
+    public int N1mmRadioInfoThresholdHz { get; set; } = 1000;
+    public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
+    public int WsjtxPort { get; set; } = 2237;
+    public string WsjtxMulticast { get; set; } = "";   // es. 224.0.0.1 (lo stesso impostato in WSJT-X): più programmi ricevono insieme
+    /// <summary>Punteggio online (Impostazioni › Rete): spento di serie, si accende per contest o per tutti.</summary>
+    public YaContest.Core.Net.OnlineScoreSettings? OnlineScore { get; set; }
+    /// <summary>Vecchie impostazioni (fino alla 0.x): lette una volta e convertite in <see cref="OnlineScore"/>.</summary>
+    public bool ScoreUpload { get; set; }
+    public int ScoreUploadMinutes { get; set; } = 5;
+    public List<string> ScoreServers { get; set; } = new();
+    /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
+    public string BackupFolder { get; set; } = "";
+    // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
+    public bool ClubLogEnabled { get; set; }
+    public bool ClubLogAllContests { get; set; }
+    public string ClubLogEmail { get; set; } = "";
+    public string ClubLogPassword { get; set; } = "";
+    public string ClubLogCallsign { get; set; } = "";   // vuoto = nominativo della stazione
+    public string ClubLogApiKey { get; set; } = "";
+    // QRZ.com: ricerca nominativi (abbonamento XML) e logbook QRZ
+    public bool QrzLookup { get; set; }
+    public string QrzUser { get; set; } = "";
+    public string QrzPassword { get; set; } = "";
+    public bool QrzLogbookUpload { get; set; }
+    public bool QrzAllContests { get; set; }
+    public string QrzLogbookKey { get; set; } = "";
+    /// <summary>LoTW: Station Location di TQSL usata per l'invio e percorso di tqsl (vuoto = quello di serie).</summary>
+    public string LotwStation { get; set; } = "";
+    public string LotwTqslPath { get; set; } = "";
+    // Multi-operatore: più copie di YA-CONTEST in rete, log condiviso e interlock
+    public bool MultiOpEnabled { get; set; }
+    public bool MultiOpMaster { get; set; } = true;
+    public string MultiOpStation { get; set; } = "";       // nome di questa postazione (es. RUN1); vuoto = nome del PC
+    public string MultiOpHost { get; set; } = "";          // indirizzo del PC principale (per le altre postazioni)
+    public int MultiOpPort { get; set; } = 12070;
+    public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
+    public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
+    public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
+
+    // Macro: chiave "CW.F1" → testo
+    public Dictionary<string, string> Macros { get; set; } = new();
+    // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
+    public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
+    // Fonia come in WavPTT: volume logaritmico 0..100 (1000^(v/100)), filtro, compressore, ritardo PTT → voce
+    public int VoiceVolume { get; set; } = 1;          // ×1: il file così com'è
+    public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
+    public int VoiceCompDb { get; set; } = 3;          // 0 = spento, 3..13 dB
+    public int VoiceLeadMs { get; set; } = 100;        // attesa tra PTT e voce (0–300 ms)
+    // Audio di trasmissione e PTT tramite TCI (SunSDR / ExpertSDR) invece di scheda audio e porta
+    public bool TxAudioTci { get; set; }
+    public string TciAddress { get; set; } = "127.0.0.1:40001";
+
+    /// <summary>Cartella dei messaggi WAV (come la cartella WAV di WavPTT).</summary>
+    public static string WavDir => Path.Combine(ConfigDir, "WAV");
+    /// <summary>Percorso del file di un messaggio: i nomi semplici stanno nella cartella WAV.</summary>
+    public static string WavFile(string p) => string.IsNullOrEmpty(p) || Path.IsPathRooted(p) ? p : Path.Combine(WavDir, p);
+
+    public static Settings Load()
+    {
+        try
+        {
+            if (File.Exists(FilePath))
+            {
+                var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath), Opts) ?? new Settings();
+                s.FillDefaults(); return s;
+            }
+        }
+        catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
+        var d = new Settings(); d.FillDefaults(); return d;
+    }
+
+    /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
+    public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
+
+    /// <summary>Nominativo e locatore generali (Impostazioni › Stazione): valgono in ogni contest che non ne ha di suoi.</summary>
+    public string GeneralCall { get; set; } = "";
+    public string GeneralLocator { get; set; } = "";
+
+    /// <summary>
+    /// Carica nei dati della stazione e nella categoria quelli del contest <paramref name="id"/>; la prima volta il
+    /// contest parte dai valori in uso.
+    /// </summary>
+    /// <summary>Sezione EDI scelta per il contest (vuota se non scelta).</summary>
+    public string EdiSectionFor(string id) => ContestHeaders.TryGetValue(id, out var h) ? h.EdiSection : "";
+
+    public ContestHeader UseContest(string id)
+    {
+        var h = HeaderFor(id);
+        h.ApplyTo(Station, GeneralStation()); Category = h.Category;
+        return h;
+    }
+
+    /// <summary>Dati del contest senza metterli in uso; la prima volta partono dai valori in uso.</summary>
+    public ContestHeader HeaderFor(string id)
+    {
+        if (!ContestHeaders.TryGetValue(id, out var h))
+            ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
+        return h;
+    }
+
+    /// <summary>Dati generali della stazione (Impostazioni › Stazione): <see cref="Station"/> invece è quella del log aperto.</summary>
+    public StationInfo? General { get; set; }
+    public StationInfo GeneralStation()
+    {
+        General ??= Station.Copy();
+        General.Call = GeneralCall; General.Locator = GeneralLocator;
+        return General;
+    }
+
+    /// <summary>Dati del contest scritti per esteso, da tenere nel log.</summary>
+    public ContestHeader HeaderForLog(string id) => HeaderFor(id).Resolved(GeneralStation());
+
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(ConfigDir);
+            var tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
+            File.Move(tmp, FilePath, true);
+        }
+        catch (Exception ex) { Diagnostics.Write("Salvataggio impostazioni", ex); }
+    }
+
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+
+    /// <summary>Versione delle impostazioni, per le conversioni una tantum.</summary>
+    public int SettingsVersion { get; set; }
+
+    /// <summary>Vie d'invio dei QSO via UDP (HamConnect/N1MM, log di stazione in formato WSJT-X, ADIF semplice).</summary>
+    public List<YaContest.Core.Net.QsoRoute>? QsoRoutes { get; set; }
+
+    /// <summary>Invio dei QSO a QLog (scrittura diretta in qlog.db o UDP WSJT-X).</summary>
+    public YaContest.Core.Export.QLogSettings? QLog { get; set; }
+
+    void FillDefaults()
+    {
+        // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
+        PanelFonts ??= new();
+        // 0.9.2: da un rotore solo a una lista
+        Rotors ??= YaContest.Radio.Rotators.RotorConfig.FromSingle(RotorType, RotorHamlibModel, RotorPort, RotorHost, RotorMaxAzimuth);
+        // 0.3.1: nominativo e locatore generali separati da quelli di ogni contest
+        if (GeneralCall.Length == 0) GeneralCall = Station.Call;
+        if (GeneralLocator.Length == 0) GeneralLocator = Station.Locator;
+        GeneralStation();
+        QsoRoutes ??= YaContest.Core.Net.QsoRoute.Defaults(N1mmUdp, N1mmUdpTarget);
+        if (SettingsVersion < 2)
+        {
+            // 0.1.2: la ricezione da WSJT-X era accesa per default e occupava la porta 2237 anche a chi non la usa
+            WsjtxUdp = false;
+            SettingsVersion = 2;
+        }
+        if (OnlineScore == null)
+        {
+            // punteggio online: dalle vecchie impostazioni (ScoreUpload era spento di serie: se è acceso è una scelta dell'utente e resta)
+            var (os, notice) = YaContest.Core.Net.OnlineScoreSettings.FromLegacy(ScoreUpload, ScoreUploadMinutes, ScoreServers);
+            OnlineScore = os; StartupNotice = notice;
+            ScoreUpload = false; ScoreServers = new();
+        }
+        void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
+        // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio
+        D("CW.F1", "CQ TEST * * TEST"); D("CW.F2", "{EXCH}"); D("CW.F3", "TU *"); D("CW.F4", "*"); D("CW.F5", "!");
+        D("CW.F6", "QSO B4"); D("CW.F7", "?"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *"); D("CW.F13", "R");
+        D("CW.F14", "AGN {N}"); D("CW.F15", "QTC NR AGN"); D("CW.F16", "ALL AGN"); D("CW.F17", "QRV"); D("CW.F18", "QRV QTC?");
+        D("RTTY.F14", "AGN {N} AGN {N}"); D("RTTY.F15", "HEADER AGN HEADER AGN"); D("RTTY.F16", "ALL AGN ALL AGN"); D("RTTY.F17", "QRV QRV"); D("RTTY.F18", "R U QRV BK"); D("RTTY.F19", "QSL?? BK DE * K");
+        D("RTTY.F1", "CQ TEST * * TEST"); D("RTTY.F2", "! {EXCH} {EXCH} !"); D("RTTY.F3", "TU * TEST"); D("RTTY.F4", "* *"); D("RTTY.F5", "!");
+        D("RTTY.F6", "QSO B4 TU"); D("RTTY.F7", "AGN?"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
+        string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "QSO B4", "?", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
+        for (int i = 1; i <= 12; i++)
+            if (!Voice.ContainsKey($"F{i}")) Voice[$"F{i}"] = new VoiceMessage { Label = labels[i - 1] };
+    }
+}
+
+public sealed class VoiceMessage
+{
+    public string Label { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string WavPath { get; set; } = "";
+    /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
+    public bool Composed { get; set; }
+}

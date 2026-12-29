@@ -1,0 +1,182 @@
+{
+ "id": "SEZVUSHF",
+ "name": "Contest delle Sezioni ARI V-U-SHF",
+ "cabrillo": "ARI-SEZ-VUSHF",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html",
+ "rulesVersion": "regolamento 2026 (l'unico pubblicato sulla pagina ufficiale ARI; date 2027 dal calendario ARI) · verificato il 2026-12-21",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator",
+   "asc"
+  ]
+ },
+ "serialPerBand": true,
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "asc",
+    "kind": "asc",
+    "label": "Sezione",
+    "list": "asc",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari",
+  "bandFactor": {
+   "13cm": 2,
+   "6cm": 3,
+   "3cm": 4,
+   "1.2cm": 5,
+   "6mm": 6,
+   "4mm": 6,
+   "2.5mm": 6,
+   "2mm": 6,
+   "1.2mm": 6
+  }
+ },
+ "mults": [
+  {
+   "id": "asc",
+   "source": "rcvd:asc",
+   "per": "band",
+   "label": "Sezione",
+   "when": {
+    "his": "IT"
+   }
+  }
+ ],
+ "logFormat": "edi",
+ "dupe": "band",
+ "when": "144 MHz: domenica di metà marzo 09:00–15:00 UTC (2027: 21 marzo); 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC (2027: 11 aprile)",
+ "pointFactors": [
+  {
+   "when": {
+    "his": "!IT"
+   },
+   "factor": 0
+  }
+ ],
+ "notes": "Regolamento 2026 (il 2027 non è ancora pubblicato; il calendario 2027 conferma le tornate del 21 marzo e dell'11 aprile, manager IU4FNO). Validi solo i QSO con stazioni in Italia (con l'estero 0 punti). Scambio RS(T) + progressivo + locatore + codice della sezione ARI (i non soci non lo passano). Punti per km: 144, 432 e 1,2 GHz ×1, 2,3 ×2, 5,7 ×3, 10 ×4, 24 ×5, 47 GHz e sup. ×6; la banda 3,4 GHz non è nel regolamento. Moltiplicatori = sezioni ARI, sommati banda per banda. Punteggio = punti QRB × moltiplicatori. Categoria 3A/3B unica per 1,2 GHz e sup. con progressivi distinti per banda. Classifica sezioni (1A+1B) + 3×(2A+2B) + 5×(3A+3B) per gruppi A/B/C calcolata dall'organizzazione. Per quanto non previsto vale il regolamento del Trofeo ARI dell'anno. Distanza come QARTest (metodo 'ari').",
+ "rules": {
+  "source": "Contest delle Sezioni ARI V-U-SHF 2026, https://www.ari.it/contest-vhf-up/contest-delle-sezioni-v-up.html, verificato il 2026-12-21 (regolamento 2027 non ancora pubblicato)",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!IT"
+    },
+    "reason": "Contest Sezioni V-U-SHF: valgono solo i QSO con stazioni in Italia (punti zero con l'estero)"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Sezioni V-U-SHF: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Sezioni V-U-SHF: solo SSB e CW"
+   }
+  ],
+  "categories": [
+   {
+    "id": "1A",
+    "label": "144 MHz stazione fissa",
+    "band": "2M",
+    "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC."
+   },
+   {
+    "id": "1B",
+    "label": "144 MHz stazione portatile",
+    "band": "2M",
+    "notes": "Tornata 144 MHz: domenica di metà marzo 09:00–15:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   },
+   {
+    "id": "2A",
+    "label": "432 MHz stazione fissa",
+    "band": "432",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC."
+   },
+   {
+    "id": "2B",
+    "label": "432 MHz stazione portatile",
+    "band": "432",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   },
+   {
+    "id": "3A",
+    "label": "1,2 GHz e superiori stazione fissa (categoria unica, progressivi distinti per banda)",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC."
+   },
+   {
+    "id": "3B",
+    "label": "1,2 GHz e superiori stazione portatile (categoria unica, progressivi distinti per banda)",
+    "notes": "Tornata 432 MHz e superiori: domenica di metà aprile 08:00–12:00 UTC. Portatile: fuori dalla propria abitazione indicata in licenza, alimentazione autonoma, niente antenne già installate né tralicci o strutture permanenti."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Tramite contest.ari.it entro le 23:59 del mercoledì dopo ciascuna tornata (2026: 18 marzo e 15 aprile; scadenze 2027 non ancora pubblicate). Log EDI secondo il regolamento dei Trofei ARI, con il codice della propria sezione ben evidenziato. Niente ripetitori, transponder, link o EME. Vietato cambiare nominativo durante la gara."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "id": "HRSDAC",
+ "name": "9A Digital Activity Contest (HRS DAC) FT8/FT4 144/432/1296 MHz",
+ "cabrillo": "9A-DAC",
+ "sponsor": "HRS (Hrvatski radioamaterski savez)",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-digital-activity-contest",
+ "rulesVersion": "«9A Digital Activity Contest – 9A DAC», pagina regolamento su hrvhf.net (in vigore per il 2027), calendario UKV HRS 2027 e istruzioni del robot DAC (hamradio.hr/dacc) · verificato il 2026-12-21",
+ "when": "Mercoledì 17:00–21:00 UTC tutto l'anno, 12 periodi per banda: 144 MHz il 1°, 432 MHz il 2°, 1296 MHz il 3° mercoledì del mese. 2027 — 144 MHz: 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz: 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 1296 MHz: 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12",
+ "modes": [
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (locatore a 4 caratteri)"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Organizza HRS, commissione UKV, per promuovere i modi digitali (MGM). Partecipano le stazioni licenziate croate e dei paesi membri IARU. 12 periodi per banda, mercoledì 17:00–21:00 UTC: 144 MHz 1° mercoledì, 432 MHz 2°, 1296 MHz 3°. Frequenze: 144,174 – 432,174 – 1296,174 MHz. Modi: solo FT8 e FT4 standard; vietata la modalità «VHF Contest» di WSJT-X e qualsiasi emissione di più segnali contemporanei (Fox/Hound e simili). Un solo nominativo e un solo segnale per banda; vietato usare più nominativi dalla stessa stazione. Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. DX cluster e reti simili (ON4KST) ammessi; self-spot permesso alla prima chiamata CQ su una nuova frequenza e poi al massimo una volta ogni 10 minuti. Scambio obbligatorio: nominativo, rapporto e locatore a 4 caratteri (es. JN85). Punti: 1 per QSO; moltiplicatori i quadrati grandi (JN65, JN75…) per banda; il robot calcola QSO × quadrati. Contano anche i QSO unique. Categorie: stazioni 9A alta potenza, 9A bassa potenza, straniere alta potenza, straniere bassa potenza (bassa potenza = non oltre 100 W; alta = limiti di legge e classe di licenza); a 23 cm solo stazioni 9A e straniere, senza divisione per potenza. Log: ADIF, uno per banda (NOMINATIVO.adi); si può caricare l'intero wsjtx_log.adi di WSJT-X/JTDX/MSHV: il robot DAC (hamradio.hr/dacc, «Upload ADIF») tiene solo i QSO del periodo e chiede nominativo, locatore e categoria. Scadenza 48 ore dalla fine del periodo. Ogni periodo il primo prende 100%, gli altri in percentuale; classifica finale per banda sommando le percentuali (almeno 3 periodi), 9A e stranieri separati; classifica generale sommando le percentuali di tutte le bande e categorie (a parità vince l'LP). Reclami entro 8 giorni dai risultati non ufficiali del periodo; secondo grado al Comitato esecutivo HRS. Sanzioni e casi dubbi: regole generali HRS. Regole generali HRS («Opća pravila 24 satnih UKV natjecanja», https://www.hrvhf.net/index.php/pravila-ukv-natjecanja): in controllo si annullano i doppi, i QSO con nominativo errato (/P, /M, /QRP non contano), i NIL, i QSO con progressivo, rapporto o locatore ricevuti errati; non si può cambiare località durante la gara; /P facoltativo (il robot lo ignora); numero di RX/TX libero ma un solo segnale per banda alla volta, tutti entro 500 m con lo stesso locatore; i nominativi di club solo multi operatore; le stazioni che operano dal territorio croato si classificano come croate. Prove audio/video valide solo se consegnate prima della scadenza dei log. Bassa potenza: fino a 100 W e un solo sistema d'antenna (direttivo o omnidirezionale). Reclami ai risultati non ufficiali entro 7 giorni; ricorso al Comitato esecutivo HRS.",
+ "rules": {
+  "source": "9A Digital Activity Contest – 9A DAC, https://www.hrvhf.net/index.php/9a-digital-activity-contest (letto con Chromium), robot https://www.hamradio.hr/dacc/naputak.php, calendario UKV HRS 2027, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "PH"
+     ]
+    },
+    "reason": "9A DAC: ammessi solo FT8 e FT4"
+   },
+   {
+    "when": {
+     "mode": [
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "9A DAC: ammessi solo FT8 e FT4 standard (vietata la modalità VHF Contest e i segnali multipli)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "HP",
+    "label": "Alta potenza",
+    "power": "HIGH",
+    "notes": "Limiti di legge e classe di licenza. Non prevista a 23 cm. Stazioni 9A e straniere classificate separatamente."
+   },
+   {
+    "id": "LP",
+    "label": "Bassa potenza (fino a 100 W)",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "A 23 cm non c'è divisione per potenza. Stazioni 9A e straniere classificate separatamente."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/dacc/upload_dadi.php",
+   "deadlineDays": 2,
+   "format": "adif",
+   "notes": "ADIF, uno per banda (NOMINATIVO.adi), entro 48 ore dalla fine del periodo; va bene anche l'intero log di WSJT-X/JTDX/MSHV, il robot estrae i QSO del periodo e chiede nominativo, locatore e categoria."
+  }
+ }
+}

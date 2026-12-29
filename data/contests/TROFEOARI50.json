@@ -1,0 +1,145 @@
+{
+ "id": "TROFEOARI50",
+ "name": "Trofeo ARI 50 MHz",
+ "cabrillo": "TROFEOARI50",
+ "sponsor": "ARI",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8945.html",
+ "rulesVersion": "XXIX edizione Trofeo ARI 50 MHz 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
+ "when": "6 gare, 08:00–14:00 UTC. 2027 secondo il calendario ARI: Contest Romagna (Memorial I4CIL) 2 gennaio, Gargano 30 maggio, Summer VHF 27 giugno, Lario 11 luglio, Field Day Sicilia 29 agosto, Città di Grosseto 17 ottobre (il regolamento del Trofeo riporta invece 03/01, 30/05, 27/06, 12/07, 30/08, 18/10)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "1 punto per km, nessun moltiplicatore; scambio RS(T) + progressivo da 001 + locatore a 6 caratteri. Solo CW e SSB (niente digitali, ripetitori, transponder, satelliti, EME); band plan IARU R1: CW 50,030–50,100, CW-SSB 50,100–50,300, 50,100–50,130 solo QSO intercontinentali. QSO con nominativi italiani /P o /M non validi; vietato cambiare nominativo. Categorie 6F fisse e 6P portatili. Classifica del Trofeo: almeno 5 gare su 6, punti per posizione (25, 21, 18, 16, 15, 14, 13, 12, 11, poi 1). Stazioni straniere e italiane all'estero ammesse alle gare ma non alla classifica del Trofeo. Self-spotting e announce su cluster e chat non ammessi. Contest Romagna 50 MHz (regolamento proprio, https://www.ari.it/contest-vhf-up/trofei-ari/8951.html, 2 gennaio 2027 08–14 UTC, manager IZ4GWE): stesse regole di punteggio, categorie e invio (contest.ari.it entro 3 giorni); premi ai primi 3 per categoria e ai 3 migliori romagnoli (sezioni del Gruppo Romagna), che devono indicare nel log la sezione. Distanza come QARTest (metodo 'ari').",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "rules": {
+  "source": "XXIX edizione Trofeo ARI 50 MHz 2027, regolamento, https://www.ari.it/contest-vhf-up/trofei-ari/8945.html (vale per tutto il 2027); Contest Romagna 50 MHz 2027, https://www.ari.it/contest-vhf-up/trofei-ari/8951.html; verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Trofei ARI: i QSO con nominativi italiani /P o /M non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Trofeo ARI 50 MHz: solo CW e SSB, i QSO in modi digitali non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Trofeo ARI 50 MHz: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "6F",
+    "label": "Stazioni fisse",
+    "band": "6M",
+    "notes": "Codice da scrivere in PSect del file EDI."
+   },
+   {
+    "id": "6P",
+    "label": "Stazioni portatili",
+    "band": "6M",
+    "notes": "Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne installate in modo permanente; altrimenti classificata come fissa. Codice in PSect."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "mode": "CW",
+    "minKHz": 50030,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Trofeo ARI 50 MHz: band plan IARU R1, CW 50,030–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "mode": "SSB",
+    "minKHz": 50100,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Trofeo ARI 50 MHz: band plan IARU R1, SSB 50,100–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Trofeo ARI 50 MHz: 50,100–50,130 MHz solo per QSO intercontinentali"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Entro tre giorni dalla gara, solo EDI IARU R1, con RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = 6F o 6P; TDate uguale alla data del contest. Nome consigliato categoria-nominativo.EDI (es. 6F-I7CSB.EDI). Contest Romagna: i romagnoli indicano nel log la sezione. Log in ritardo = control log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

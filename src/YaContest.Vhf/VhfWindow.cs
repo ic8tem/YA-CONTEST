@@ -1,0 +1,495 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Finestra del modulo VHF (pensata per il secondo schermo): a sinistra la chat ON4KST, a destra gli utenti con
+// distanza, azimut e stato nel log (da collegare a colori, già collegati in grigio sulla banda attuale), sotto le
+// finestre di aircraft scatter verso la stazione scelta (AirScout se risponde, altrimenti calcolo interno con gli
+// aerei delle fonti ADS-B e, se c'è, il terreno Copernicus).
+using System.Collections.ObjectModel;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using YaContest.Vhf.Air;
+using YaContest.Vhf.Dem;
+using YaContest.Vhf.Kst;
+
+namespace YaContest.Vhf;
+
+public sealed class VhfWindow : Window
+{
+    static readonly IBrush Bg = new SolidColorBrush(Color.Parse("#11161D")), Panel = new SolidColorBrush(Color.Parse("#171E27"));
+    static readonly IBrush Text = new SolidColorBrush(Color.Parse("#E6EDF3")), Muted = new SolidColorBrush(Color.Parse("#7D8896"));
+    static readonly IBrush ToMe = new SolidColorBrush(Color.Parse("#F5A040")), Mine = new SolidColorBrush(Color.Parse("#8A97A8"));
+    static readonly IBrush NotWorked = new SolidColorBrush(Color.Parse("#4BD97A")), WorkedGrey = new SolidColorBrush(Color.Parse("#5C6670"));
+    static readonly IBrush Dx = new SolidColorBrush(Color.Parse("#FFD54F")), Now = new SolidColorBrush(Color.Parse("#C77DFF")), Soon = new SolidColorBrush(Color.Parse("#FF6B6B"));
+    static readonly IBrush OtherBand = new SolidColorBrush(Color.Parse("#6FA8DC"));
+    static readonly FontFamily Mono = new("Cascadia Mono, Consolas, DejaVu Sans Mono, monospace");
+
+    readonly VhfSettings _s = VhfSettings.Load();
+    readonly MainLink _link = new();
+    // YA_KST_SERVER=host:porta solo per le prove con un server finto (mai il server vero durante i test)
+    readonly IKstClient _kst;
+    readonly AircraftFeed _feed;
+    readonly CopernicusDem _dem;
+    AirScoutClient? _as;
+    readonly Dictionary<string, KstUser> _users = new(StringComparer.OrdinalIgnoreCase);
+    readonly ObservableCollection<Control> _chat = new();
+    readonly ListBox _chatList = new() { Background = Brushes.Transparent };
+    readonly ListBox _userList = new() { Background = Brushes.Transparent };
+    readonly StackPanel _windows = new() { Spacing = 2 };
+    readonly TextBox _input = new() { Watermark = "Messaggio (Invio = invia; con una stazione scelta: /cq diretto)", FontFamily = Mono };
+    readonly TextBlock _status = new() { Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 10, 0) };
+    readonly TextBlock _dxTitle = new() { FontWeight = FontWeight.SemiBold, Foreground = Dx, FontSize = 15 };
+    readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
+    readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
+    readonly SkedPanel _sked;
+    readonly Tools.VhfTools _tools;   // linguette Tropo, Nel fascio, Multibanda, MS/EME
+    readonly VhfPanadapter _pan;
+    string _skedKey = "";
+    string _sel = "";
+    List<Aircraft> _planes = new();
+    DateTime _planesAt;
+    AsNearest? _asLast;
+    readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
+    int _tick;
+    CancellationTokenSource? _fetchCts;
+    string _kstState = "ON4KST: non collegato", _airState = "";
+
+    public VhfWindow()
+    {
+        Title = "YA-CONTEST VHF — chat ON4KST e aircraft scatter";
+        Width = _s.Width; Height = _s.Height; Background = Bg;
+        if (_s.X != int.MinValue) Position = new PixelPoint(_s.X, _s.Y);
+        _feed = new AircraftFeed(_s);
+        var test = Environment.GetEnvironmentVariable("YA_KST_SERVER") is { Length: > 0 } t && t.Split(':') is [var th, var tp] && int.TryParse(tp, out var tport) ? (th, tport) : ((string, int)?)null;
+        _kst = _s.KstMode == "23001"
+            ? (test is { } a ? new KstClient(a.Item1, a.Item2) : new KstClient())
+            : (test is { } b ? new KstTelnetClient(b.Item1, b.Item2) : new KstTelnetClient());
+        _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
+        _dem.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Terreno", m, true);
+        _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
+
+        _chatList.ItemsSource = _chat;
+        var connect = new Button { Content = "Collega ON4KST" };
+        connect.Click += (_, _) => ToggleKst(connect);
+        var settings = new Button { Content = "Impostazioni…" };
+        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools?.SettingsChanged(); } };
+        var top = new DockPanel { Margin = new Thickness(10, 8), LastChildFill = true };
+        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _hideWorked, connect, settings } };
+        DockPanel.SetDock(btns, Dock.Right); top.Children.Add(btns); top.Children.Add(_status);
+        _hideWorked.IsCheckedChanged += (_, _) => RenderUsers();
+
+        // chat
+        _input.KeyDown += (_, e) => { if (e.Key == Key.Enter) { SendInput(); e.Handled = true; } };
+        var send = new Button { Content = "Invia" }; send.Click += (_, _) => SendInput();
+        var inRow = new DockPanel { Margin = new Thickness(0, 6, 0, 0) };
+        DockPanel.SetDock(send, Dock.Right); inRow.Children.Add(send);
+        DockPanel.SetDock(_direct, Dock.Right); inRow.Children.Add(_direct);
+        inRow.Children.Add(_input);
+        var chat = new DockPanel { Margin = new Thickness(10, 0, 5, 10) };
+        DockPanel.SetDock(inRow, Dock.Bottom); chat.Children.Add(inRow);
+        chat.Children.Add(Box("Chat", _chatList));
+
+        // utenti
+        _userList.SelectionChanged += (_, _) => { if (_userList.SelectedItem is Control { Tag: string c }) Select(c); };
+        _userList.DoubleTapped += (_, _) => { if (_sel.Length > 0) PutInMain(); };
+        var users = new DockPanel { Margin = new Thickness(5, 0, 10, 10) };
+        var head = new TextBlock { FontFamily = Mono, Foreground = Muted, Text = Row("Nominativo", "Loc", "km", "az", "✈", "Bande") };
+        DockPanel.SetDock(head, Dock.Top);
+        var filters = UserFilters(); DockPanel.SetDock(filters, Dock.Top); users.Children.Add(filters); users.Children.Add(head);
+        users.Children.Add(Box("Utenti: verde = da collegare, azzurro = altre bande, grigio = già collegato", _userList));
+
+        // sked dalla chat (sotto gli utenti)
+        _sked = new SkedPanel(_s, UserLocator, SkedGo, SkedAlert);
+        var right = new Grid { RowDefinitions = new RowDefinitions("1*,Auto,1*") };
+        right.Children.Add(users);
+        var rs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(5, 0, 10, 0) }; Grid.SetRow(rs, 1); right.Children.Add(rs);
+        var skedBox = new Border { Background = Panel, CornerRadius = new CornerRadius(4), Margin = new Thickness(5, 0, 10, 10), Child = _sked };
+        Grid.SetRow(skedBox, 2); right.Children.Add(skedBox);
+
+        // finestre di scatter
+        var put = new Button { Content = "Metti nel campo (YA-CONTEST)" }; put.Click += (_, _) => PutInMain();
+        var rot = new Button { Content = "Gira il rotore" }; rot.Click += (_, _) => Rotate();
+        var asText = new Button { Content = "Testo AS in chat" }; asText.Click += (_, _) => FillAsText();
+        var showAs = new Button { Content = "Mostra in AirScout" }; showAs.Click += (_, _) => { if (TryDx(out var u)) _as?.ShowPath(Band, _link.Hello.MyCall, _link.Hello.MyLoc, u.Call, u.Locator); };
+        var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _dxTitle, put, rot, asText, showAs } };
+        var air = new DockPanel { Margin = new Thickness(10, 0, 10, 10) };
+        DockPanel.SetDock(bar, Dock.Top); air.Children.Add(bar);
+        air.Children.Add(Box("Aircraft scatter", new ScrollViewer { Content = _windows }));
+
+        var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,3*,Auto,2*"), ColumnDefinitions = new ColumnDefinitions("3*,Auto,2*") };
+        Grid.SetColumnSpan(top, 3); grid.Children.Add(top);
+        Grid.SetRow(chat, 1); grid.Children.Add(chat);
+        var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
+        Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
+        var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
+        // in basso: aircraft scatter, panadapter (SDRplay o IC-7610, preso in prestito da YA-CONTEST) e gli strumenti VHF
+        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList());
+        _pan = new VhfPanadapter(_s, _link);
+        var bottomTabs = new TabControl { Margin = new Thickness(10, 0, 10, 10) };
+        air.Margin = new Thickness(0);
+        bottomTabs.Items.Add(new TabItem { Header = "Aircraft scatter", Content = air, FontSize = 13 });
+        bottomTabs.Items.Add(new TabItem { Header = "Panadapter", Content = _pan, FontSize = 13 });
+        foreach (var tab in _tools.Tabs) bottomTabs.Items.Add(tab);
+        Grid.SetRow(bottomTabs, 3); Grid.SetColumnSpan(bottomTabs, 3); grid.Children.Add(bottomTabs);
+        Content = grid;
+
+        _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
+        _kst.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "ON4KST", m, true);
+        _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
+        _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => { _sked.OnQso(call, band); _tools.OnQso(call, band); });
+        _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
+        RestartAirScout();
+        RenderWindows();
+        _timer.Tick += (_, _) => OnTick();
+        Opened += async (_, _) =>
+        {
+            if (!await _link.ConnectAsync()) { MainGone(); return; }
+            _timer.Start();
+            if (_s.KstAutoConnect && _s.KstCall.Length > 0) ToggleKst(connect);
+        };
+        Closing += (_, _) =>
+        {
+            _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
+            _pan.Shutdown();   // l'SDR torna libero per YA-CONTEST
+            _timer.Stop(); _fetchCts?.Cancel(); _tools.Dispose(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
+        };
+        // a finestra chiusa il modulo esce davvero (nessun thread di rete deve tenerlo in vita)
+        Closed += (_, _) =>
+        {
+            if (Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime d) d.Shutdown();
+            _ = Task.Delay(2000).ContinueWith(_ => Environment.Exit(0));
+        };
+        UpdateStatus();
+    }
+
+    string Band => _link.Band.Length > 0 ? _link.Band : "2";
+
+    static Border Box(string title, Control body)
+    {
+        var dp = new DockPanel();
+        var t = new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, FontSize = 12, Margin = new Thickness(8, 6), Foreground = Muted };
+        DockPanel.SetDock(t, Dock.Top); dp.Children.Add(t); dp.Children.Add(body);
+        return new Border { Background = Panel, CornerRadius = new CornerRadius(4), Child = dp };
+    }
+
+    static string Row(string call, string loc, string km, string az, string air, string bands) => $"{Lang.T(call, 11),-11} {loc,-6} {km,5} {az,4} {air,-6} {Lang.T(bands)}";
+
+    void MainGone()
+    {
+        _timer.Stop();
+        var w = new Window { Title = "YA-CONTEST VHF", Width = 460, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
+        var ok = new Button { Content = "Chiudi", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true };
+        ok.Click += (_, _) => w.Close();
+        w.Content = new StackPanel { Margin = new Thickness(20), Spacing = 12, Children = { new TextBlock { Text = "YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.", TextWrapping = TextWrapping.Wrap }, ok } };
+        w.Closed += (_, _) => Close();
+        w.ShowDialog(this);
+    }
+
+    void ToggleKst(Button b)
+    {
+        if (_kst.Connected) { _kst.Stop(); _kstState = "ON4KST: scollegato"; b.Content = "Collega ON4KST"; UpdateStatus(); return; }
+        if (_s.KstCall.Length == 0 || _s.KstPassword.Length == 0) { _kstState = "ON4KST: inserisci nominativo e password in Impostazioni"; UpdateStatus(); return; }
+        var room = _s.KstRoom > 0 ? _s.KstRoom : KstProtocol.RoomForBand(Band);
+        _users.Clear(); RenderUsers();
+        var ver = typeof(VhfWindow).Assembly.GetName().Version;
+        _kst.Start(_s.KstCall, _s.KstPassword, room, $"YA-CONTEST-VHF {ver?.Major}.{ver?.Minor}.{ver?.Build}");
+    }
+
+    void OnKst(KstFrame f)
+    {
+        switch (f.Kind)
+        {
+            case KstFrameKind.UserList or KstFrameKind.UserJoined or KstFrameKind.UserUpdate when f.User != null:
+                _users[f.User.Call] = f.User; if (f.Kind != KstFrameKind.UserList) RenderUsers(); break;
+            case KstFrameKind.UserListStart: _users.Clear(); break;
+            case KstFrameKind.UserListEnd: RenderUsers(); break;
+            case KstFrameKind.UserLeft: _users.Remove(f.Call); RenderUsers(); break;
+            case KstFrameKind.UserState when _users.TryGetValue(f.Call, out var u): _users[f.Call] = u with { State = f.Status }; RenderUsers(); break;
+            case KstFrameKind.Locator when _users.TryGetValue(f.Call, out var u2): _users[f.Call] = u2 with { Locator = f.Locator }; RenderUsers(); break;
+            case KstFrameKind.Chat or KstFrameKind.History when f.Chat != null: AddChat(f.Chat); break;
+        }
+    }
+
+    void AddChat(KstChat c)
+    {
+        var me = MainLink.Base(_s.KstCall.Length > 0 ? _s.KstCall : _link.Hello.MyCall);
+        IBrush color = MainLink.Base(c.Call) == me ? Mine
+            : c.Direct && MainLink.Base(c.To) == me ? ToMe
+            : _sel.Length > 0 && MainLink.Base(c.Call) == MainLink.Base(_sel) ? Dx : Text;
+        var tb = new TextBlock
+        {
+            FontFamily = Mono, FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = color, Tag = c.Call,
+            Text = $"{c.TimeUtc:HHmm} {c.Call,-9} " + (c.Direct && !c.Text.StartsWith("(") ? $"({c.To}) " : "") + c.Text,
+        };
+        if (c.History) tb.Opacity = 0.6;
+        if (MainLink.Base(c.Call) != me) ForwardFreqs(c);
+        _sked.OnChat(c, me.Length >= 3 ? (_s.KstCall.Length > 0 ? _s.KstCall : _link.Hello.MyCall) : "", ContestBands(), Band);
+        _chat.Add(tb);
+        while (_chat.Count > 1500) _chat.RemoveAt(0);
+        _chatList.ScrollIntoView(tb);
+    }
+
+    /// <summary>Frequenze scritte nel messaggio (dentro le bande del contest) al panadapter di YA-CONTEST.</summary>
+    void ForwardFreqs(KstChat c)
+    {
+        if (!_link.Connected || (DateTime.UtcNow - c.TimeUtc).TotalMinutes > 30) return;
+        var bands = ContestBands();
+        var freqs = YaContest.Core.Net.KstFreq.Find(c.Text, bands.Count > 0 ? bands : null, Band);
+        if (freqs.Count == 0) return;
+        var loc = _users.TryGetValue(c.Call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator : YaContest.Core.Net.KstFreq.Locator(c.Text);
+        var text = c.Text.Length > 200 ? c.Text[..200] : c.Text;
+        foreach (var f in freqs)
+            _link.KstFreq(new YaContest.Core.Net.VhfLinkKstSpot { Call = c.Call, Loc = loc, FreqKHz = f, Text = text, TimeUtc = c.TimeUtc });
+    }
+
+    /// <summary>Bande del contest da 50 MHz in su (vuoto = nessun contest: tutte).</summary>
+    List<YaContest.Core.Model.Band> ContestBands() =>
+        _link.Hello.Bands.Select(YaContest.Core.Model.Band.FromName).Where(b => b != null && b.LowKHz >= 50000).Select(b => b!).ToList();
+
+    /// <summary>Locatore della stazione dall'elenco utenti della chat ("" se non c'è).</summary>
+    string UserLocator(string call) =>
+        _users.TryGetValue(call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator
+        : _users.Values.FirstOrDefault(x => MainLink.Base(x.Call) == MainLink.Base(call) && YaContest.Core.Geo.Locator.IsValid(x.Locator))?.Locator ?? "";
+
+    /// <summary>Elenco degli sked della sessione aperta in YA-CONTEST (un file per log).</summary>
+    void LoadSkeds()
+    {
+        var h = _link.Hello;
+        var key = h.Session.Length > 0 ? h.Session : h.Contest.Length > 0 ? h.Contest : "sked";
+        if (key == _skedKey) return;
+        _skedKey = key;
+        var safe = new string(key.Select(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_' or '.' ? ch : '_').ToArray()).Trim('.');
+        if (safe.Length == 0) safe = "sked";
+        _sked.Load(Path.Combine(VhfSettings.SkedDir, safe + ".json"));
+    }
+
+    /// <summary>«Vai» su uno sked: il principale fa QSY, mette nominativo e locatore nel campo e gira il rotore.</summary>
+    void SkedGo(YaContest.Core.Net.Sked s, bool longPath)
+    {
+        if (!_link.Connected) return;
+        var loc = s.Locator.Length > 0 ? s.Locator : UserLocator(s.Call);
+        _link.SkedGo(new YaContest.Core.Net.VhfLinkSkedGo { Call = s.Call, Loc = loc, FreqKHz = s.FreqKHz, Mode = s.Mode, Rotate = _s.SkedRotate, LongPath = longPath });
+        if (_users.ContainsKey(s.Call)) Select(s.Call);
+    }
+
+    void SkedAlert(YaContest.Core.Net.Sked s, YaContest.Core.Net.SkedAlertStage st) =>
+        _link.SkedAlert(new YaContest.Core.Net.VhfLinkSkedAlert { Call = s.Call, FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Stage = st == YaContest.Core.Net.SkedAlertStage.At ? "at" : "before" });
+
+    /// <summary>Ordine e filtri dell'elenco utenti (restano salvati).</summary>
+    Control UserFilters()
+    {
+        var names = new[] { "nominativo", "azimut", "distanza" };
+        var sort = new ComboBox { ItemsSource = names, SelectedIndex = Math.Max(0, Array.IndexOf(names, _s.UserSort)), FontSize = 12 };
+        ToolTip.SetTip(sort, "Ordine dell'elenco; chi è già collegato va sempre in fondo");
+        sort.SelectionChanged += (_, _) => { _s.UserSort = names[Math.Max(0, sort.SelectedIndex)]; _s.Save(); RenderUsers(); };
+        var km = new TextBox { Text = _s.UserMaxKm > 0 ? _s.UserMaxKm.ToString() : "", Watermark = "km max", Width = 76, FontSize = 12 };
+        ToolTip.SetTip(km, "Nasconde chi è più lontano (vuoto = nessun limite)");
+        km.TextChanged += (_, _) => { _s.UserMaxKm = int.TryParse(km.Text, out var v) && v > 0 ? v : 0; RenderUsers(); };
+        km.LostFocus += (_, _) => _s.Save();
+        var away = new CheckBox { Content = "Nascondi assenti", IsChecked = _s.UserHideAway, FontSize = 12 };
+        away.IsCheckedChanged += (_, _) => { _s.UserHideAway = away.IsChecked == true; _s.Save(); RenderUsers(); };
+        var band = new CheckBox { Content = "Solo questa banda", IsChecked = _s.UserOnlyBand, FontSize = 12 };
+        ToolTip.SetTip(band, "Nasconde chi nel nome dichiara solo altre bande, o di non essere QRV; chi non dichiara niente resta");
+        band.IsCheckedChanged += (_, _) => { _s.UserOnlyBand = band.IsChecked == true; _s.Save(); RenderUsers(); };
+        var p = new WrapPanel { Margin = new Thickness(0, 0, 0, 4), Children = { new TextBlock { Text = "Ordina per", Foreground = Muted, FontSize = 12, VerticalAlignment = VerticalAlignment.Center }, sort, km, away, band } };
+        foreach (var c in p.Children) c.Margin = new Thickness(0, 0, 8, 0);
+        return p;
+    }
+
+    void RenderUsers()
+    {
+        var myLoc = _link.Hello.MyLoc;
+        var items = new List<Control>();
+        var next = _sel.Length > 0 ? CurrentWindows().FirstOrDefault(w => w.EndUtc >= DateTime.UtcNow) : null;
+        var my = myLoc.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(myLoc) ? Geo.FromLocator(myLoc) : (GeoPoint?)null;
+        var opt = new KstListOptions { Sort = _s.UserSort, MaxKm = _s.UserMaxKm, HideAway = _s.UserHideAway, OnlyBand = _s.UserOnlyBand, HideWorked = _hideWorked.IsChecked == true };
+        var rows = _users.Values.Select(u => my != null && YaContest.Core.Geo.Locator.IsValid(u.Locator)
+            ? new KstUserRow(u, (int)YaContest.Core.Geo.Locator.IaruKm(myLoc, u.Locator), (int)YaContest.Core.Geo.Locator.Azimuth(myLoc, u.Locator), _link.Worked(u.Call))
+            : new KstUserRow(u, null, null, _link.Worked(u.Call)));
+        foreach (var r in KstUserList.Apply(rows, opt, Band, _sel))
+        {
+            var u = r.User; var worked = r.Worked;
+            string km = r.Km?.ToString() ?? "", az = r.Az?.ToString() ?? "", air = "";
+            if (u.Call == _sel && next != null) air = next.Now(DateTime.UtcNow) ? "ORA" : $"{(next.StartUtc - DateTime.UtcNow).TotalMinutes:0}m";
+            var done = _link.WorkedBands(u.Call);
+            var other = r.Qrv.Bands.Where(b => !done.Contains(b, StringComparer.OrdinalIgnoreCase)).ToList();   // dichiarate nel nome, da fare
+            var bands = string.Join(" ", done) + (r.Qrv.NotQrv ? " non QRV" : other.Count > 0 ? (done.Count > 0 ? " " : "") + "+" + string.Join(" ", other) : "");
+            var tb = new TextBlock
+            {
+                FontFamily = Mono, FontSize = 13, Tag = u.Call,
+                Text = Row(u.Call, u.Locator, km, az, air, bands),
+                Foreground = u.Call == _sel ? Dx : worked || r.Qrv.NotQrv ? WorkedGrey : r.Qrv.Has(Band) == false ? OtherBand : NotWorked,
+                FontStyle = u.Away ? FontStyle.Italic : FontStyle.Normal,
+            };
+            ToolTip.SetTip(tb, (u.Name.Length > 0 ? u.Name + " · " : "") + (worked ? "già collegato su " + Band : "da collegare su " + Band) + (r.Qrv.NotQrv ? " · nel nome dice di non essere QRV" : r.Qrv.Known ? " · bande dichiarate nel nome: " + string.Join(" ", r.Qrv.Bands) : "") + (u.Away ? " · assente" : ""));
+            items.Add(tb);
+        }
+        _userList.ItemsSource = items;
+        UpdateStatus();
+        _tools?.OnUsersChanged();
+    }
+
+    void Select(string call)
+    {
+        if (call == _sel) return;
+        _sel = call; _asLast = null; _planesAt = default;
+        _dxTitle.Text = TryDx(out var u) ? $"{u.Call} {u.Locator}" : call;
+        _tools.OnSelected(call, TryDx(out var su) ? su.Locator : "");
+        RenderUsers(); RenderWindows();
+        _tick = 0;
+    }
+
+    bool TryDx(out KstUser u)
+    {
+        if (_sel.Length > 0 && _users.TryGetValue(_sel, out u!) && YaContest.Core.Geo.Locator.IsValid(u.Locator)) return true;
+        u = null!; return false;
+    }
+
+    void SendInput()
+    {
+        var t = (_input.Text ?? "").Trim();
+        if (t.Length == 0 || !_kst.Connected) return;
+        if (_direct.IsChecked == true && _sel.Length > 0 && !t.StartsWith("/")) _kst.SayTo(_sel, t); else _kst.Say(t);
+        _input.Text = "";
+    }
+
+    void PutInMain() { if (TryDx(out var u)) _link.PutCall(u.Call, u.Locator); }
+
+    void Rotate()
+    {
+        if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return;
+        _link.Rotor(YaContest.Core.Geo.Locator.Azimuth(_link.Hello.MyLoc, u.Locator));
+    }
+
+    void FillAsText()
+    {
+        var w = CurrentWindows().FirstOrDefault(x => x.EndUtc >= DateTime.UtcNow);
+        if (w != null) { _input.Text = Scatter.KstText(w, Band); _input.Focus(); }
+    }
+
+    void RestartAirScout()
+    {
+        _as?.Dispose(); _as = null;
+        if (!_s.AirScout) return;
+        try { _as = new AirScoutClient(_s.AirScoutHost, _s.AirScoutPort, _s.AirScoutClient); _as.Nearest += n => Dispatcher.UIThread.Post(() => { if (TryDx(out var u) && n.DxCall.Equals(u.Call, StringComparison.OrdinalIgnoreCase)) { _asLast = n; RenderWindows(); } }); }
+        catch (Exception ex) { _airState = "AirScout: " + ex.Message; }
+    }
+
+    void OnTick()
+    {
+        _tick++;
+        _sked.Tick();
+        _tools.Tick();
+        if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return;
+        // AirScout ogni 10 s; se non risponde da 30 s si usa il calcolo interno
+        if (_as != null && _tick % 10 == 1) _as.AskPath(Band, _link.Hello.MyCall, _link.Hello.MyLoc, u.Call, u.Locator);
+        bool asAlive = _as != null && (DateTime.UtcNow - _as.LastAnswerUtc).TotalSeconds < 30;
+        if (!asAlive && (DateTime.UtcNow - _planesAt).TotalSeconds >= Math.Max(15, _s.AirPollSeconds)) _ = FetchAsync(u);
+        if (_tick % 5 == 0) RenderWindows();
+    }
+
+    async Task FetchAsync(KstUser u)
+    {
+        _planesAt = DateTime.UtcNow;
+        _fetchCts?.Cancel(); _fetchCts = new CancellationTokenSource();
+        var me = Geo.FromLocator(_link.Hello.MyLoc); var dx = Geo.FromLocator(u.Locator);
+        try
+        {
+            if (_dem.AllowDownload) _ = TerrainAsync(me, dx, _fetchCts.Token);
+            _planes = await _feed.FetchAsync(me, dx, _fetchCts.Token);
+            if (_s.SideScatter)
+            {
+                double ant = _s.AntennaM, k = _s.KFactor;
+                _sides = await Task.Run(() => (_dem.Station(me, ant, k), _dem.Station(dx, 10, k)));
+            }
+            _airState = _feed.LastSource.Length > 0 ? $"aerei: {_planes.Count} da {_feed.LastSource}" : "aerei: nessuna fonte disponibile" + (_feed.LastError.Length > 0 ? " (" + _feed.LastError + ")" : "");
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { _airState = "aerei: " + ex.Message; }
+        UpdateStatus(); RenderWindows(); RenderUsers();
+    }
+
+    (ScatterStation Me, ScatterStation Dx)? _sides;
+
+    /// <summary>Terreno lungo il percorso e, per i riflessi laterali, anche tutto intorno alle due stazioni: in fila, mai due volte la stessa tessera.</summary>
+    async Task TerrainAsync(GeoPoint me, GeoPoint dx, CancellationToken ct)
+    {
+        try { await _dem.EnsurePathAsync(me, dx, 50, ct); if (!_s.SideScatter) return; await _dem.EnsurePathAsync(me, me, 50, ct); await _dem.EnsurePathAsync(dx, dx, 50, ct); } catch (OperationCanceledException) { }
+    }
+
+    double BandMHz => (YaContest.Core.Model.Band.FromName(Band)?.LowKHz ?? 144000) / 1000.0;
+
+    /// <summary>Aerei fuori dalla linea diretta: tutti e due puntano l'aereo. Clic = la mia antenna va lì.</summary>
+    void RenderSides(GeoPoint dx, DateTime now)
+    {
+        if (!_s.SideScatter || _sides is not { } st || !st.Dx.P.Equals(dx)) return;
+        var l = SideScatter.Windows(st.Me, st.Dx, _planes, now, BandMHz, new ScatterOptions { K = _s.KFactor });
+        _windows.Children.Add(new TextBlock { Text = "Riflessi laterali (beta) — puntate tutti e due l'aereo, non l'altra stazione. Clic = gira la tua antenna", Foreground = Muted, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap });
+        if (l.Count == 0) { _windows.Children.Add(new TextBlock { Text = "Nessun aereo laterale nei prossimi 15 minuti.", Foreground = Muted }); return; }
+        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-8} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("az. mio/DX"),10} {Lang.T("piega"),6} {Lang.T("perdita"),12}" });
+        foreach (var w in l.Take(12))
+        {
+            var loss = w.BestLossDb is { } b && w.WorstLossDb is { } p ? $"-{b:0}…-{p:0} dB" : "?";
+            var tb = new TextBlock
+            {
+                FontFamily = Mono, Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand),
+                Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.Plane.AltM / 0.3048 / 100,4:000} {$"{w.MyAz:0}°/{w.DxAz:0}°",10} {w.DeviationDeg,5:0}° {loss,12}",
+                Foreground = w.Now(now) ? Now : (w.StartUtc - now).TotalMinutes < 3 ? Soon : Text,
+            };
+            var az = w.MyAz; tb.PointerPressed += (_, _) => _link.Rotor(az);
+            _windows.Children.Add(tb);
+        }
+    }
+
+    List<ScatterWindow> CurrentWindows()
+    {
+        if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return new();
+        var o = new ScatterOptions { CorridorKm = _s.CorridorKm, K = _s.KFactor, MyAntM = _s.AntennaM };
+        o.LineOfSight = (st, pl, alt) => _dem.LineOfSight(st, st.Equals(Geo.FromLocator(_link.Hello.MyLoc)) ? _s.AntennaM : 10, pl, alt, _s.KFactor);
+        return Scatter.Windows(Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator), _planes, DateTime.UtcNow, o);
+    }
+
+    void RenderWindows()
+    {
+        _windows.Children.Clear();
+        if (!TryDx(out var u)) { _windows.Children.Add(new TextBlock { Text = "Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).", Foreground = Muted }); return; }
+        var now = DateTime.UtcNow;
+        if (_asLast != null && (now - _as!.LastAnswerUtc).TotalSeconds < 30)
+        {
+            _windows.Children.Add(new TextBlock { Text = "AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)", Foreground = Muted });
+            foreach (var p in _asLast.Planes.OrderByDescending(p => p.Potential).ThenBy(p => p.Minutes))
+                _windows.Children.Add(new TextBlock
+                {
+                    FontFamily = Mono, Text = $"{p.Flight,-9} {p.Category,-4} {p.DistKm,6:0} km  pot. {p.Potential,3}  fra {p.Minutes,4:0.0} min",
+                    Foreground = p.Potential >= 100 ? Now : p.Potential >= 50 ? Soon : Muted,
+                });
+            return;
+        }
+        var ws = CurrentWindows();
+        _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13} {Lang.T("zona forte"),10}" });
+        var (gMe, gDx) = (Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator));
+        if (ws.Count == 0) { _windows.Children.Add(new TextBlock { Text = _planes.Count == 0 ? "Nessun dato sugli aerei (vedi la barra in alto)." : "Nessuna finestra nei prossimi 15 minuti.", Foreground = Muted }); if (_planes.Count > 0) RenderSides(gDx, now); return; }
+        foreach (var w in ws.Take(30))
+        {
+            int strong = SideScatter.StrongSeconds(gMe, gDx, w, BandMHz);
+            var tb = new TextBlock
+            {
+                FontFamily = Mono,
+                Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.AltM / 0.3048 / 100,4:000} {w.CrossKm,9:0.0} km {w.MyElev,5:0.0}°/{w.DxElev,4:0.0}° {(strong > 0 ? strong + "s" : "–"),10}",
+                Foreground = w.Now(now) ? Now : (w.StartUtc - now).TotalMinutes < 3 ? Soon : Text,
+            };
+            _windows.Children.Add(tb);
+        }
+        RenderSides(gDx, now);
+    }
+
+    void UpdateStatus()
+    {
+        var link = _link.Connected ? $"YA-CONTEST: {_link.Hello.MyCall} {_link.Hello.MyLoc} · {_link.Hello.Contest} · banda {Band}" : "YA-CONTEST: in collegamento…";
+        var asTxt = _as == null ? "AirScout spento" : (DateTime.UtcNow - _as.LastAnswerUtc).TotalSeconds < 30 ? "AirScout attivo" : "AirScout non risponde (calcolo interno)";
+        _status.Text = $"{link}   ·   {_kstState} ({_users.Count} utenti)   ·   {asTxt}" + (_airState.Length > 0 ? "   ·   " + _airState : "");
+    }
+}

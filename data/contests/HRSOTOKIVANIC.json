@@ -1,0 +1,137 @@
+{
+ "id": "HRSOTOKIVANIC",
+ "name": "UKV natjecanje «Otok Ivanić» (RK Ivanić) 144 MHz",
+ "cabrillo": "9A-OTOKIVANIC",
+ "sponsor": "Radio klub «Ivanić» 9A1CEQ/9A1I, Ivanić Grad",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/otok-ivanic",
+ "rulesVersion": "Pravila «Otok Ivanić 2020» (RK Ivanić 9A1CEQ, 27-02-2020) su hrvhf.net, ultima edizione pubblicata; gara svolta anche il 19-07-2026 (7° periodo del 9A Activity, robot UKV HRS e annuncio dei risultati 2026 su hrvhf.net) · verificato il 2026-12-21",
+ "when": "domenica del 7° periodo del 9A Activity (terza domenica di luglio), 07:00–12:00 UTC. 2026: 19/7; 2027 (presunta, non annunciata): 18/7",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Radio klub «Ivanić» 9A1CEQ/9A1I di Ivanić Grad, con il 7° periodo del 9A Activity. Il regolamento pubblicato è quello del 2020, ma la gara si è svolta ogni anno fino al 2026 (risultati e hamfest annunciati su hrvhf.net): verificare eventuali novità. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,550 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo + locatore WW (es. 59(9)001 JN75VU). Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (unica per le stazioni di club), C singolo operatore solo FM, D YL qualunque modo, E stazioni fuori 9A qualunque modo; possibile premio al miglior concorrente sotto i 18 anni. Log EDI sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni. Risultati non ufficiali sul sito del club (web.hamradio.hr/9a1ceq) entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; per il resto regolamento IARU R1. Premi: coppa o targa ai primi tre di A, B, C, D, diploma fino al decimo posto, ai primi cinque della E e attestato a tutti; consegna in un hamfest a Ivanić Grad. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/otok-ivanic (letto con Chromium, regolamento 2020), annuncio hrvhf.net dei risultati 2026, elenco gare del robot UKV HRS (2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Otok Ivanić: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Otok Ivanić: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "A",
+    "label": "Singolo operatore, tutti i modi",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "B",
+    "label": "Multi operatore, tutti i modi",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni 9A; unica categoria per le stazioni di club."
+   },
+   {
+    "id": "C",
+    "label": "Singolo operatore, solo FM",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "D",
+    "label": "YL",
+    "band": "2M",
+    "overlay": "YL",
+    "notes": "Operatrici 9A, qualunque modo."
+   },
+   {
+    "id": "E",
+    "label": "Stazioni fuori 9A",
+    "band": "2M",
+    "notes": "Stazioni straniere, qualunque modo."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144000,
+    "maxKHz": 145550,
+    "forbidden": false,
+    "reason": "Otok Ivanić: solo 144,000–145,550 MHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni dalla gara (per il 9A Activity 2027 entro 48 ore). Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

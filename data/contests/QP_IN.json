@@ -1,0 +1,197 @@
+{
+ "id": "QP_IN",
+ "name": "Indiana QSO Party (INQP)",
+ "cabrillo": "IN-QSO-PARTY",
+ "sponsor": "Hoosier DX and Contest Club (HDXCC)",
+ "rulesUrl": "http://www.hdxcc.org/inqp/rules.html",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20",
+ "when": "primo weekend completo di maggio, sabato 15:00Z – 02:59Z (2026: 2 maggio; 2027: 1 maggio)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "IN": {
+   "field": "qth",
+   "regex": "^(INADA|INALL|INBAR|INBEN|INBLA|INBOO|INBRO|INCAR|INCAS|INCLI|INCLR|INCLY|INCRA|INDAV|INDEA|INDEC|INDEK|INDEL|INDUB|INELK|INFAY|INFLO|INFOU|INFRA|INFUL|INGIB|INGRA|INGRE|INHAM|INHAN|INHAR|INHND|INHNR|INHOW|INHUN|INJAC|INJAS|INJAY|INJEF|INJEN|INJOH|INKNO|INKOS|INLAG|INLAK|INLAP|INLAW|INMAD|INMIA|INMNR|INMNT|INMOR|INMRN|INMRS|INMRT|INNEW|INNOB|INOHI|INORA|INOWE|INPAR|INPER|INPIK|INPOR|INPOS|INPUL|INPUT|INRAN|INRIP|INRUS|INSCO|INSHE|INSPE|INSTA|INSTE|INSTJ|INSUL|INSWI|INTPP|INTPT|INUNI|INVAN|INVER|INVIG|INWAB|INWAS|INWAY|INWEL|INWHL|INWHT|INWRK|INWRN)$",
+   "myStates": [
+    "IN"
+   ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KH6",
+    "KL7",
+    "VE"
+   ]
+  }
+ },
+ "sent": {
+  "IN": [
+   "rst",
+   "province"
+  ],
+  "W/VE": [
+   "rst",
+   "state"
+  ],
+  "*": [
+   "rst",
+   "text:DX"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "qth",
+    "kind": "qth",
+    "label": "Contea/Stato/DX",
+    "list": "qp_in"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "my": "!IN",
+    "his": "!IN"
+   },
+   "points": 0
+  },
+  {
+   "when": {
+    "mode": [
+     "CW",
+     "PH"
+    ]
+   },
+   "points": 2
+  }
+ ],
+ "mults": [
+  {
+   "id": "cty",
+   "label": "Contea",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "his": "IN"
+   }
+  },
+  {
+   "id": "st",
+   "label": "Stato/Prov.",
+   "source": "rcvd:qth",
+   "per": "mode",
+   "when": {
+    "my": "IN",
+    "his": "W/VE&!IN"
+   },
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|QC|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "cabrillo",
+ "notes": "Scambio: RS(T) + sigla a 5 lettere \"IN\" + contea (IN), stato/provincia/territorio (W/VE), \"DX\". 2 punti per QSO in CW e in fonia (novità 2026); ogni stazione una volta per banda e modo (al massimo 12 QSO). Fuori IN si lavorano solo stazioni IN; moltiplicatori le 92 contee, una volta per modo. Stazioni IN, una volta per modo: 92 contee + 49 stati (DC = MD) + 13 province; i DX valgono solo punti. Non modellati: mobili/rover che cambiano contea (si rilavorano), stazioni su confine di contea (un QSO per contea), stazioni di 7QP/NEQP/DEQP concomitanti. Log Cabrillo a inqplogs@fastmail.com entro il 1° giugno. Nome Cabrillo non indicato: nome standard WWROF.",
+ "rules": {
+  "source": "2026 Indiana QSO Party Rules, http://www.hdxcc.org/inqp/rules.html, verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "my": "!IN",
+     "his": "!IN"
+    },
+    "reason": "INQP: le stazioni fuori dall'Indiana possono collegare solo stazioni dell'Indiana"
+   }
+  ],
+  "timing": {
+   "durationHours": 12
+  },
+  "categories": [
+   {
+    "id": "SO-HP",
+    "label": "Singolo operatore alta potenza",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "HIGH",
+    "notes": "Una persona fa tutto (registrazione, spotting, operazioni). Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Una persona fa tutto. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (5 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Una persona fa tutto. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "MS",
+    "label": "Multi-operatore un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "notes": "Un solo segnale alla volta. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "MM",
+    "label": "Multi-operatore più trasmettitori",
+    "operator": "MULTI-OP",
+    "transmitter": "UNLIMITED",
+    "notes": "Senza limiti di operatori, trasmettitori e segnali per banda; obbligatoria per chi trasmette più segnali insieme. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "MOBILE",
+    "label": "Mobile",
+    "notes": "Stazione autonoma, uno o più operatori, capace di muoversi; un solo segnale alla volta. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "PORTABLE-1",
+    "label": "Portatile (una contea)",
+    "transmitter": "ONE",
+    "notes": "Un trasmettitore, luogo e antenne temporanee, uno o più operatori, una sola contea. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "PORTABLE-LINE",
+    "label": "Portatile (confine di contea)",
+    "transmitter": "ONE",
+    "notes": "Un trasmettitore, luogo e antenne temporanee, sul confine tra due contee. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   },
+   {
+    "id": "ROVER",
+    "label": "Rover",
+    "notes": "Portatile o mobile con antenne grandi da più luoghi; al massimo due contee alla volta. Spotting (cluster ecc.) e self-spotting ammessi in tutte le categorie. Stazioni fisse solo singolo operatore, multi-single o multi-multi."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "inqplogs@fastmail.com",
+   "deadlineDays": 29,
+   "format": "cabrillo",
+   "notes": "Entro il 1° giugno (29 giorni nel 2026). Solo Cabrillo (niente ADIF, Excel, Word, PDF), file NOMINATIVO.LOG."
+  }
+ }
+}

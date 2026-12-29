@@ -1,0 +1,249 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Riga facoltativa sotto la striscia della radio: comandi della radio remota (solo col server IP-TRX-CTRL) e rotori
+// d'antenna (solo se ce n'è almeno uno e il pannello è acceso). Senza l'una e gli altri la riga non c'è.
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using YaContest.Radio;
+using YaContest.Radio.IpTrx;
+using YaContest.Radio.Rotators;
+
+namespace YaContest.App;
+
+public sealed class StationBar : Border
+{
+    readonly MainWindow _w;
+    readonly Settings _s;
+    readonly WrapPanel _wrap = new() { Margin = new Thickness(12, 3) };
+    AppServices? _svc;
+    IpTrxClient? _client;
+
+    // radio remota
+    readonly StackPanel _remote = Line();
+    readonly TextBlock _remoteName = Ui.Text("", 12, true);
+    readonly ToggleButtonLite _atu = new("ATU");
+    readonly Button _fil = Small("FIL"), _swr = Small("Sblocca ROS");
+    DateTime _atuHold;
+
+    // rotori
+    readonly StackPanel _cmd = Line();
+    readonly ComboBox _which = new() { FontSize = 12, MinHeight = 24, Padding = new Thickness(6, 1), VerticalAlignment = VerticalAlignment.Center };
+    readonly TextBox _deg = new() { Width = 52, MinHeight = 24, FontSize = 12, Padding = new Thickness(4, 2), Watermark = "gradi", VerticalAlignment = VerticalAlignment.Center, FontFamily = Ui.Mono };
+    readonly List<Chip> _chips = new();
+    bool _filling;
+
+    sealed record Chip(RotorUnit Unit, Border Box, TextBlock Name, CompassRose Rose, TextBlock Az, TextBlock Target, TextBlock Flag, Button Dx, Button Stop);
+
+    public StationBar(MainWindow w, Settings s)
+    {
+        _w = w; _s = s;
+        Child = _wrap; IsVisible = false; BorderThickness = new Thickness(0, 0, 0, 1);
+        this.Res(BackgroundProperty, "YaStrip"); this.Res(BorderBrushProperty, "YaBorder");
+
+        _remote.Children.Add(_remoteName); _remote.Children.Add(_atu); _remote.Children.Add(_fil); _remote.Children.Add(_swr);
+        _atu.Click += (_, _) =>
+        {
+            if (_svc?.RemoteTuner is not bool on) return;
+            _svc.SetRemoteTuner(!on);
+            _atuHold = DateTime.UtcNow.AddSeconds(5);   // il server rilegge la radio ogni qualche secondo
+            Refresh(); _w.FocusCall();
+        };
+        _fil.Click += (_, _) => OpenFilterMenu();
+        ToolTip.SetTip(_fil, "Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla");
+        ToolTip.SetTip(_swr, "Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca");
+        _swr.Click += (_, _) => { _svc?.UnlockRemoteSwr(); _w.FocusCall(); };
+
+        var dx = Small("→ DX"); var lp = Small("LP"); var stop = Small("STOP");
+        stop.FontWeight = FontWeight.Bold;
+        ToolTip.SetTip(_which, "Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento");
+        ToolTip.SetTip(dx, "Gira verso la stazione nel campo nominativo (Alt+L)");
+        ToolTip.SetTip(lp, "Percorso lungo (Alt+Maiusc+L)");
+        ToolTip.SetTip(stop, "Ferma tutti i rotori (Ctrl+Maiusc+B)");
+        ToolTip.SetTip(_deg, "Scrivi i gradi e premi Invio");
+        dx.Click += (_, _) => { _svc?.RotateToCurrent(); _w.FocusCall(); };
+        lp.Click += (_, _) => { _svc?.RotateToCurrent(true); _w.FocusCall(); };
+        stop.Click += (_, _) => { _svc?.StopRotor(); _w.FocusCall(); };
+        _deg.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape) { _deg.Text = ""; _w.FocusCall(); return; }
+            if (e.Key != Key.Enter) return;
+            e.Handled = true;
+            if (double.TryParse((_deg.Text ?? "").Trim().TrimEnd('°').Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var d) && d is >= 0 and <= 360)
+            { _svc?.RotateTo(d); _deg.Text = ""; _w.FocusCall(); }
+            else { _w.Toast("Rotore: scrivi un numero da 0 a 360"); _deg.SelectAll(); }
+        };
+        _which.SelectionChanged += (_, _) =>
+        {
+            if (_filling || _svc == null) return;
+            int i = _which.SelectedIndex;
+            _svc.Rotors.Selected = i > 0 && i <= _svc.Rotors.Units.Count ? _svc.Rotors.Units[i - 1] : null;
+            Refresh(); _w.FocusCall();
+        };
+        foreach (var c in new Control[] { _which, _deg, dx, lp, stop }) _cmd.Children.Add(c);
+    }
+
+    static StackPanel Line() => new() { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 2, 14, 2), VerticalAlignment = VerticalAlignment.Center };
+    static Button Small(string t) => new() { Content = t, FontSize = 12, Padding = new Thickness(7, 2), MinHeight = 24, VerticalAlignment = VerticalAlignment.Center };
+
+    /// <summary>I servizi sono (ri)partiti: rotori e radio remota possono essere altri.</summary>
+    public void Attach(AppServices? svc)
+    {
+        if (_svc != null) _svc.RotorsChanged -= Refresh;
+        _svc = svc;
+        if (svc != null) svc.RotorsChanged += Refresh;
+        Rebuild(); Refresh();
+    }
+
+    void Rebuild()
+    {
+        _wrap.Children.Clear(); _chips.Clear();
+        _client = _svc?.RemoteClient;
+        if (_client != null) _wrap.Children.Add(_remote);
+        var units = _s.RotorPanelOn && _svc != null ? _svc.Rotors.Units : Array.Empty<RotorUnit>();
+        if (units.Count > 0)
+        {
+            _which.IsVisible = units.Count > 1;
+            _wrap.Children.Add(_cmd);
+            foreach (var u in units) { var c = MakeChip(u, units.Count > 1); _chips.Add(c); _wrap.Children.Add(c.Box); }
+            FillWhich();
+        }
+        IsVisible = _wrap.Children.Count > 0;
+    }
+
+    void FillWhich()
+    {
+        if (_svc == null) return;
+        var items = new List<string> { "Tutti" }; items.AddRange(_svc.Rotors.Units.Select(u => u.Name));
+        if (_which.ItemsSource is List<string> old && old.SequenceEqual(items)) return;
+        _filling = true;
+        _which.ItemsSource = items;
+        _which.SelectedIndex = _svc.Rotors.Selected is { } s ? _svc.Rotors.Units.ToList().IndexOf(s) + 1 : 0;
+        _filling = false;
+    }
+
+    Chip MakeChip(RotorUnit u, bool own)
+    {
+        var name = Ui.Text(u.Name, 12, true);
+        var rose = new CompassRose { Width = 24, Height = 24 };
+        var az = Ui.Text("", 17, true, "YaText", true); az.MinWidth = 44; az.TextAlignment = TextAlignment.Right;
+        var target = Ui.Text("", 12, false, "YaMuted", true);
+        var flag = Ui.Text("", 11, true, "YaMult1");
+        var dx = Small("→ DX"); var stop = Small("STOP");
+        dx.IsVisible = stop.IsVisible = own;
+        ToolTip.SetTip(dx, "Gira solo questo rotore verso la stazione nel campo nominativo");
+        ToolTip.SetTip(stop, "Ferma solo questo rotore");
+        dx.Click += (_, _) => { _svc?.RotateToCurrent(false, u); _w.FocusCall(); };
+        stop.Click += (_, _) => { _svc?.StopRotor(u); _w.FocusCall(); };
+        var line = Line(); line.Margin = new Thickness(0);
+        foreach (var c in new Control[] { name, rose, az, target, flag, dx, stop }) { c.VerticalAlignment = VerticalAlignment.Center; line.Children.Add(c); }
+        var box = new Border { Child = line, CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1), Padding = new Thickness(6, 1), Margin = new Thickness(0, 2, 8, 2) };
+        return new Chip(u, box, name, rose, az, target, flag, dx, stop);
+    }
+
+    public void Refresh()
+    {
+        var svc = _svc;
+        if (svc == null) return;
+        if (svc.RemoteClient != _client || !_chips.Select(x => x.Unit).SequenceEqual(_s.RotorPanelOn ? svc.Rotors.Units : Array.Empty<RotorUnit>())) Rebuild();
+        if (_client is { } c) RefreshRemote(svc, c);
+        if (_chips.Count == 0) return;
+        FillWhich();
+        var active = svc.Rotors.For(_w.CurrentBand);
+        foreach (var x in _chips)
+        {
+            var u = x.Unit;
+            var brush = ColorOf(u.Color);
+            if (x.Name.Text != u.Name) x.Name.Text = u.Name;
+            if (brush != null) x.Name.Foreground = brush; else x.Name.Res(TextBlock.ForegroundProperty, "YaMult");
+            x.Rose.Set(u.Azimuth, u.Target, u.Config.Bidirectional, brush);
+            x.Az.Text = u.Azimuth is double a ? $"{a:0}°" : "—";
+            x.Target.Text = u.Target is double t ? $"→ {t:0}°" : "";
+            bool ok = u.Rotator.Status == DeviceStatus.Connected;
+            x.Flag.Text = u.Alarm != RotorAlarm.None ? "BLOCCATO" : !ok ? "non collegato" : u.InOverlap ? "OVERLAP" : "";
+            // bordo acceso = lo muove Alt+L (banda in uso o rotore scelto)
+            bool on = active.Contains(u);
+            x.Box.Res(BorderBrushProperty, u.Alarm != RotorAlarm.None ? "YaMult1" : on ? "YaAccent" : "YaBorder");
+            x.Box.Opacity = on ? 1 : 0.65;
+            var tip = u.Alarm == RotorAlarm.Stalled ? "Fermato: la posizione non cambiava" : u.Alarm == RotorAlarm.TooLong ? "Fermato: girava da troppo tempo"
+                : u.CommandError.Length > 0 ? u.CommandError : !ok && u.Rotator.LastError.Length > 0 ? u.Rotator.LastError
+                : on ? "Alt+L muove questo rotore" : "Non serve la banda in uso: Alt+L non lo muove";
+            if (ToolTip.GetTip(x.Box) as string != tip) ToolTip.SetTip(x.Box, tip);
+        }
+    }
+
+    void RefreshRemote(AppServices svc, IpTrxClient c)
+    {
+        var t = c.Telemetry;
+        bool ok = c.Connected && c.HasTelemetry && t.CatOk;
+        var name = ok && t.RigName.Length > 0 ? t.RigName : "Radio remota";
+        if (_remoteName.Text != name) _remoteName.Text = name;
+        var atu = svc.RemoteTuner;
+        _atu.IsEnabled = ok && atu != null && !t.Transmitting && DateTime.UtcNow >= _atuHold;
+        if (DateTime.UtcNow >= _atuHold) _atu.SetOn(atu == true);
+        var tip = atu == null ? "Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3" : atu == true ? "Accordatore d'antenna inserito: clic per escluderlo" : "Accordatore d'antenna escluso: clic per inserirlo";
+        if (ToolTip.GetTip(_atu) as string != tip) ToolTip.SetTip(_atu, tip);
+        _fil.IsEnabled = ok && !t.Transmitting;
+        _fil.Content = t.PassbandHz > 0 ? $"FIL {t.PassbandHz} Hz" : "FIL";
+        _swr.IsVisible = t.TxBlocked;
+        if (t.TxBlocked) _swr.Res(Button.BackgroundProperty, "YaDupe");
+    }
+
+    void OpenFilterMenu()
+    {
+        if (_client is not { } c) return;
+        int now = c.Telemetry.PassbandHz;
+        var items = new List<MenuItem>();
+        foreach (var hz in IpTrxFilters.Widths(c.Telemetry.Mode))
+        {
+            var m = new MenuItem { Header = $"{hz} Hz", FontWeight = hz == now ? FontWeight.Bold : FontWeight.Normal };
+            m.Click += (_, _) => { _svc?.SetRemoteFilter(hz); _w.FocusCall(); };
+            items.Add(m);
+        }
+        if (items.Count > 0) new MenuFlyout { ItemsSource = items }.ShowAt(_fil);
+    }
+
+    public static IBrush? ColorOf(string c) => c.Length > 0 && Color.TryParse(c, out var x) ? new SolidColorBrush(x) : null;
+}
+
+/// <summary>Pulsante acceso / spento secondo quello che dice la radio, non secondo il clic.</summary>
+public sealed class ToggleButtonLite : Button
+{
+    protected override Type StyleKeyOverride => typeof(Button);
+    bool? _on;
+    public ToggleButtonLite(string text) { Content = text; FontSize = 12; Padding = new Thickness(7, 2); MinHeight = 24; VerticalAlignment = VerticalAlignment.Center; }
+    public void SetOn(bool on)
+    {
+        if (_on == on) return;
+        _on = on;
+        if (on) { this.Res(BackgroundProperty, "YaMult"); Foreground = Brushes.Black; }
+        else { ClearValue(BackgroundProperty); ClearValue(ForegroundProperty); }
+    }
+}
+
+/// <summary>Piccola rosa dei venti: lancetta della posizione, tacca della destinazione.</summary>
+public sealed class CompassRose : Control
+{
+    double? _az, _target; bool _bidir; IBrush? _brush;
+
+    public void Set(double? az, double? target, bool bidir, IBrush? brush)
+    {
+        bool same = _az == az && _target == target && _bidir == bidir && (_brush as SolidColorBrush)?.Color == (brush as SolidColorBrush)?.Color;
+        _az = az; _target = target; _bidir = bidir; _brush = brush;
+        if (!same) InvalidateVisual();
+    }
+
+    public override void Render(DrawingContext ctx)
+    {
+        double r = Math.Min(Bounds.Width, Bounds.Height) / 2 - 1;
+        var c = new Point(Bounds.Width / 2, Bounds.Height / 2);
+        Point P(double a, double k) => c + new Point(k * r * Math.Sin(a * Math.PI / 180), -k * r * Math.Cos(a * Math.PI / 180));
+        ctx.DrawEllipse(null, new Pen(Themes.Brush("YaMuted"), 1), c, r, r);
+        for (int a = 0; a < 360; a += 90) ctx.DrawLine(new Pen(Themes.Brush("YaMuted"), 1), P(a, a == 0 ? 0.6 : 0.8), P(a, 1));
+        var b = _brush ?? Themes.Brush("YaMult");
+        if (_target is double t) ctx.DrawEllipse(Themes.Brush("YaText"), null, P(t, 0.9), 2, 2);
+        if (_az is double az) ctx.DrawLine(new Pen(b, 2.5), _bidir ? P(az + 180, 0.85) : c, P(az, 0.85));
+    }
+}

@@ -1,0 +1,164 @@
+{
+ "id": "RSGBMGM",
+ "name": "RSGB MGM Contest 50/144 MHz",
+ "cabrillo": "RSGB-MGM",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=1stmgmcontest",
+ "rulesVersion": "RSGB 2027: regole MGM Contest (contest_rules.pl?year=2027&contest=1stmgmcontest), regola speciale MGM, bonus B4, linee guida MGM e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: 14-15 agosto, 14:00–14:00 UTC (24 ore), 50 e 144 MHz",
+ "modes": [
+  "FT8",
+  "FT4",
+  "DIGI",
+  "RTTY",
+  "PSK"
+ ],
+ "bands": [
+  "6",
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "locator4",
+  "sameSquarePoints": 50
+ },
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "adif",
+ "notes": "Contest RSGB di 24 ore in modi digitali (MGM) a 6 m e 2 m. Modi: qualsiasi MGM riconosciuto (FT4, FT8, FSK441, ISCAT, JT65, RTTY, PSK…); CW ed EME non ammessi. Scambio: rapporto (come previsto dal modo) + quadrato a 4 caratteri (es. IO91), senza progressivo. Punti su ogni banda: 1 per km tra i centri dei quadrati grandi (es. IO84MM–IO91MM), 50 punti nello stesso quadrato, più 500 punti di bonus per ogni quadrato lavorato (B4); le bande sono classificate separatamente. Una stazione una sola volta per banda; non trasmettere contemporaneamente su più frequenze o canali FT8 (per banda). Nominativi speciali da contest UK non ammessi. Sezioni UK&CD e non UK&CD, Open e Low Power (≤100 W, una sola antenna), anche da 6 ore. Trofeo Bill Somerville G4WJS al vincitore UKO. Log: i file ADIF di WSJT-X e MSHV si caricano direttamente sul portale.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole MGM Contest 2027 (https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=1stmgmcontest), regola speciale MGM, bonus B4, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "MGM Contest: solo modi digitali (CW ed EME non ammessi)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24
+  },
+  "categories": [
+   {
+    "id": "UKO",
+    "label": "Stazioni UK&CD Open",
+    "mode": "DIGI",
+    "notes": "Condizioni di licenza standard, nessuna restrizione d'antenna."
+   },
+   {
+    "id": "UKL",
+    "label": "Stazioni UK&CD Low Power",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP all'uscita dello stadio finale; una sola antenna, niente stack/bayed/slot."
+   },
+   {
+    "id": "EUO",
+    "label": "Stazioni non UK&CD Open",
+    "mode": "DIGI",
+    "notes": "Condizioni di licenza standard, nessuna restrizione d'antenna."
+   },
+   {
+    "id": "EUL",
+    "label": "Stazioni non UK&CD Low Power",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP all'uscita dello stadio finale; una sola antenna, niente stack/bayed/slot."
+   },
+   {
+    "id": "UKO6",
+    "label": "Stazioni UK&CD Open 6 ore",
+    "mode": "DIGI",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Come UKO. Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande."
+   },
+   {
+    "id": "UKL6",
+    "label": "Stazioni UK&CD Low Power 6 ore",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Come UKL. Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande."
+   },
+   {
+    "id": "EUO6",
+    "label": "Stazioni non UK&CD Open 6 ore",
+    "mode": "DIGI",
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Come EUO. Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande."
+   },
+   {
+    "id": "EUL6",
+    "label": "Stazioni non UK&CD Low Power 6 ore",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "maxOperatingHours": 6,
+    "minOffTimeMinutes": 60,
+    "notes": "Come EUL. Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Finestra DX 50,100–50,130 MHz: solo QSO intercontinentali",
+    "when": {
+     "rel": "sameContinentAny"
+    }
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "Log entro 7 giorni sul portale RSGB («MGM contest»): si possono caricare direttamente i file ADIF di WSJT-X e MSHV (accettati anche EDI REG1TEST e Cabrillo), con un indirizzo e-mail controllato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

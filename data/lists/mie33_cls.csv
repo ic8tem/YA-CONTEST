@@ -1,0 +1,4 @@
+# Suffisso dello scambio nell'All Mie 33 Contest: ME = stazioni di Mie (anche JL), MEJ = stazioni «kenjin»; le stazioni fuori prefettura non passano suffisso. Regolamento JARL Mie https://www.ztv.ne.jp/isoda/33/annual/49/49rule.pdf (verificato il 2026-12-20).
+code;name
+ME;Stazione nella prefettura di Mie (県内局 / JL局)
+MEJ;Stazione kenjin fuori prefettura (県人局)

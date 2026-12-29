@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Apre tutte le finestre senza schermo in una lingua: fotografie e controllo dei testi (vedi Program.cs). Non fa parte della soluzione. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><RollForward>LatestMajor</RollForward><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Skia" Version="11.2.3" />
+    <ProjectReference Include="..\..\..\src\YaContest.App\YaContest.App.csproj" />
+    <ProjectReference Include="..\..\..\src\YaContest.Vhf\YaContest.Vhf.csproj" />
+  </ItemGroup>
+</Project>

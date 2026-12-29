@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <YaSrc Condition="'$(YaSrc)' == ''">$(MSBuildThisFileDirectory)../../../src</YaSrc>
+    <YaTfm>net8.0</YaTfm>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(YaSrc)/YaContest.App/YaContest.App.csproj" />
+  </ItemGroup>
+</Project>

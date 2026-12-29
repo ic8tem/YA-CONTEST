@@ -1,0 +1,106 @@
+{
+ "id": "OKMOONCONTEST",
+ "name": "MOON Contest (OK2VBZ) 50 MHz / 144 MHz / 432 MHz / 1,3 GHz",
+ "cabrillo": "MOON-CONTEST",
+ "sponsor": "OK2VBZ (Repubblica Ceca)",
+ "rulesUrl": "https://ok2vbz.waypoint.cz/mc/en/conditions/",
+ "rulesVersion": "MOON contest conditions 2026 (OK2VBZ, 31-12-2025; PDF https://ok2vbz.waypoint.cz/mc/en/conditions/moon_contest_2026_rules_en.pdf) e calendario 2026 (https://ok2vbz.waypoint.cz/mc/en/dates/) · verificato il 2026-12-21",
+ "when": "ogni mercoledì, 20:00–22:00 ora di Praga = 19:00–21:00 UTC (1/11–31/3) e 18:00–20:00 UTC (1/4–31/10): 144 MHz 1° mercoledì, 432 MHz 2°, 50 MHz 3°, 1,3 GHz 4° mercoledì del mese. 2027 (calendario non ancora pubblicato, date calcolate dalla regola): 144 MHz 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 50 MHz 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12; 1,3 GHz 27/1, 24/2, 24/3, 28/4, 26/5, 23/6, 28/7, 25/8, 22/9, 27/10, 24/11, 22/12. Attenzione: nel 2026, nei mesi che iniziano di mercoledì (aprile, luglio), l'organizzatore ha spostato il 144 MHz al secondo mercoledì (8/4, 8/7), il 432 al terzo e messo 50 MHz e 1,3 GHz nello stesso giorno (22/4, 22/7): settembre e dicembre 2027 iniziano di mercoledì, verificare sul calendario ufficiale.",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "bandmode",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "qth",
+    "kind": "text",
+    "label": "Nome QTH",
+    "optional": true
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest di attività serale ceco organizzato da OK2VBZ, aperto a tutti; ogni turno (una banda per mercoledì) ha classifica propria e a fine anno c'è la classifica annuale per somma dei punteggi di tutti i turni (diploma elettronico al primo di ogni categoria; marcatura JUNIOR per il campionato ceco junior). Orario: 20:00–22:00 ora locale di Praga (19:00–21:00 UTC da novembre a marzo, 18:00–20:00 UTC da aprile a ottobre). Chiamata «CQ MOON CONTEST» o «CQ CONTEST». Scambio: nominativo, RST, progressivo da 001, locatore a 6 caratteri e nome della località (QTH): il programma non ha un campo «nome QTH» da trasmettere, va scritto nel profilo/annotato a mano; in ricezione c'è il campo facoltativo «Nome QTH». Potenza massima in uscita: 50 W a 145, 435 e 1300 MHz, 25 W a 50 MHz. Modi: fonia (SSB o FM), CW e digitale (PSK31, Feldhell, SSTV, D-Star, C4FM ecc.) secondo il band plan IARU. Ogni stazione si può collegare una volta per modo e per turno (al massimo 3 QSO: uno in fonia, uno in CW, uno in digitale; SSB e FM sono lo stesso modo «fonia») – nel programma dupe per banda e gruppo di modo (fonia/CW/digitale). Punti: 1 punto per km (numero intero; metodo IARU R1, 111,2 km per grado, WGS-84); 1 punto per un QSO nello stesso locatore a 6 caratteri; punteggio = somma dei punti dei QSO, nessun moltiplicatore. Valido il QSO con stazione non in gara se passa lo scambio completo (progressivo 001). Niente QSO via ripetitori o nodi packet; un solo segnale per banda; non si cambiano nominativo né QTH durante il turno. Log in EDI o ADIF entro il 5° giorno dopo il turno (il lunedì successivo) sull'applicazione web https://ok2vbz.waypoint.cz/mc/en/report, con i dati del rapporto (QSO per modo, ODX, TRX, antenna, potenza, dichiarazione). Risultati entro 10 giorni su https://ok2vbz.waypoint.cz/mc (classifiche 2026 pubblicate, ultimo turno 16/12/2026 a 50 MHz).",
+ "rules": {
+  "source": "MOON contest conditions 2026, https://ok2vbz.waypoint.cz/mc/en/conditions/ e calendario https://ok2vbz.waypoint.cz/mc/en/dates/ (letti con Chromium), verificato il 2026-12-21",
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "145",
+    "label": "145 MHz (1° mercoledì)",
+    "band": "2M",
+    "powerMaxW": 50,
+    "notes": "Massimo 50 W in uscita dal trasmettitore."
+   },
+   {
+    "id": "435",
+    "label": "435 MHz (2° mercoledì)",
+    "band": "432",
+    "powerMaxW": 50,
+    "notes": "Massimo 50 W in uscita dal trasmettitore."
+   },
+   {
+    "id": "50",
+    "label": "50 MHz (3° mercoledì)",
+    "band": "6M",
+    "powerMaxW": 25,
+    "notes": "Massimo 25 W in uscita dal trasmettitore."
+   },
+   {
+    "id": "1300",
+    "label": "1300 MHz (4° mercoledì)",
+    "band": "1.2G",
+    "powerMaxW": 50,
+    "notes": "Massimo 50 W in uscita dal trasmettitore."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ok2vbz.waypoint.cz/mc/en/report",
+   "deadlineDays": 5,
+   "format": "edi",
+   "notes": "Rapporto on-line entro il 5° giorno dopo il turno (il lunedì successivo) con il log in EDI o ADIF (tutti i QSO, scambio completo, data e ora UTC); il modulo chiede anche categoria, marcatura JUNIOR, locatore e nome del QTH, numero di QSO per modo (FM, SSB, digitale, CW), punteggio, ODX, operatore, e-mail, TRX, antenna, potenza e la dichiarazione di rispetto delle regole."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

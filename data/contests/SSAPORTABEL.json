@@ -1,0 +1,203 @@
+{
+ "id": "SSAPORTABEL",
+ "name": "SSA Portabeltest (SMP)",
+ "cabrillo": "SMP",
+ "sponsor": "SSA (Sveriges Sändareamatörer)",
+ "rulesUrl": "https://hfcontest.ssa.se/ssa-smp/regler.html",
+ "rulesVersion": "Rules for SSA Portabeltest - SMP, aggiornamento 2025-08-11 (copia su hfcontest.ssa.se; la versione «più recente» indicata è su contestspalten.ssa.se/rules-ssa-portabeltest/, non raggiungibile dal container); nome Cabrillo SMP dallo SFLE ufficiale https://hfcontest.ssa.se/ssa-smp/sfle/; date 2026 e 2027 dagli annunci SSA · verificato il 2026-12-21",
+ "when": "due sessioni, 07:00–11:00 UTC: primavera la domenica del terzo weekend completo di maggio, autunno la domenica del terzo weekend completo di agosto (2027: 16 maggio e 22 agosto)",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "NORD": {
+   "countries": [
+    "JW",
+    "JW/b",
+    "JX",
+    "LA",
+    "OH",
+    "OH0",
+    "OJ0",
+    "OX",
+    "OY",
+    "OZ",
+    "SM",
+    "TF"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "memberOpt",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "pwr",
+    "kind": "number",
+    "label": "Molt. potenza (01–04)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "80": 0.1,
+   "40": 0.1
+  }
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 0
+  }
+ ],
+ "qrpMaxW": 4.99,
+ "lowPowerMaxW": 20,
+ "powerScoreFactor": {
+  "QRP": 3,
+  "LOW": 2,
+  "HIGH": 1
+ },
+ "score": "sumPoints",
+ "logFormat": "cabrillo",
+ "notes": "Contest per stazioni portatili dei paesi nordici (JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM, TF); contano solo i QSO tra stazioni di questi paesi. 80 e 40 m, 4 ore (07:00–11:00 UTC): CW 3525–3575 e 7010–7040 kHz, SSB 3600–3670 e 7060–7130 kHz. Chiamata «CQ SMP DE SM3XYZ/P». Scambio: RST + moltiplicatore di potenza a 2 cifre + locatore (es. 599 04 JP82QK). Il moltiplicatore di potenza inviato va scritto in Stazione › Club e numero socio (01 oltre 20 W, 02 da 5 a 20 W, 03 da 1 a meno di 5 W, 04 sotto 1 W; potenza al connettore d'antenna del trasmettitore): il motore non ha un campo apposito. Ogni stazione una volta per banda e per modo; punti = 1 ogni 10 km di distanza (il programma usa i km IARU × 0,1 arrotondati: l'arrotondamento non è indicato dal regolamento). Punteggio = somma dei punti × moltiplicatore di potenza (×1, ×2, ×3, ×4): il programma applica ×1 oltre 20 W, ×2 da 5 a 20 W, ×3 sotto 5 W; il ×4 sotto 1 W non è gestito dal motore (va corretto a mano). Le stazioni fisse lavorano solo portatili e non chiamano CQ; QSO tra fisse non ammessi. Cluster, skimmer e RBN ammessi in tutte le classi, autospot vietato. Log Cabrillo via e-mail a smp(at)ssa.se entro 14 giorni (esiste anche un robot su https://hfcontest.ssa.se/ssa-smp/robot/). Premi ai primi tre di ogni paese in ogni classe.",
+ "rules": {
+  "source": "Rules for SSA Portabeltest - SMP (aggiornamento 2025-08-11), https://hfcontest.ssa.se/ssa-smp/regler.html; annunci SSA 2026 https://www.ssa.se/portabeltest-17-maj-2026/ e https://www.ssa.se/resultat-portabeltest-host-2026/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "!NORD"
+    },
+    "reason": "SMP: contano solo i QSO tra stazioni di JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM e TF"
+   },
+   {
+    "when": {
+     "my": "!NORD"
+    },
+    "reason": "SMP: contest riservato alle stazioni di JW, JX, LA, OH, OH0, OJ0, OX, OY, OZ, SM e TF"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "SINGLE-OP-CW",
+    "label": "Singolo operatore portatile CW",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "CW",
+    "notes": "Tutto da soli, anche montaggio antenne (gli accompagnatori non possono aiutare). Stazione portatile = alimentazione portatile e antenne provvisorie; i mobili valgono come portatili."
+   },
+   {
+    "id": "MULTI-CW",
+    "label": "Multi-operatore portatile CW",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SINGLE-OP-SSB",
+    "label": "Singolo operatore portatile SSB",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "SSB",
+    "notes": "Tutto da soli, anche montaggio antenne (gli accompagnatori non possono aiutare). Stazione portatile = alimentazione portatile e antenne provvisorie; i mobili valgono come portatili."
+   },
+   {
+    "id": "MULTI-SSB",
+    "label": "Multi-operatore portatile SSB",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SINGLE-OP-MIXED",
+    "label": "Singolo operatore portatile MIXED",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Tutto da soli, anche montaggio antenne (gli accompagnatori non possono aiutare). Stazione portatile = alimentazione portatile e antenne provvisorie; i mobili valgono come portatili."
+   },
+   {
+    "id": "MULTI-MIXED",
+    "label": "Multi-operatore portatile MIXED",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "FIXED-OP-MIXED",
+    "label": "Stazione fissa misto (solo QSO con stazioni portatili, niente CQ)",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "MIXED",
+    "notes": "Le stazioni fisse possono collegare solo stazioni portatili e non possono chiamare CQ; QSO tra stazioni fisse non ammessi (il programma non distingue fisse e portatili)."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "CW",
+    "minKHz": 3525,
+    "maxKHz": 3575,
+    "forbidden": false,
+    "reason": "SSA Portabeltest CW: 3525–3575 e 7010–7040 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "CW",
+    "minKHz": 7010,
+    "maxKHz": 7040,
+    "forbidden": false,
+    "reason": "SSA Portabeltest CW: 3525–3575 e 7010–7040 kHz"
+   },
+   {
+    "band": "80",
+    "mode": "SSB",
+    "minKHz": 3600,
+    "maxKHz": 3670,
+    "forbidden": false,
+    "reason": "SSA Portabeltest SSB: 3600–3670 e 7060–7130 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "SSB",
+    "minKHz": 7060,
+    "maxKHz": 7130,
+    "forbidden": false,
+    "reason": "SSA Portabeltest SSB: 3600–3670 e 7060–7130 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "smp(at)ssa.se",
+   "deadlineDays": 14,
+   "format": "cabrillo",
+   "notes": "Log Cabrillo con l'intestazione completa entro 14 giorni; conferma via e-mail. Gradito un breve racconto e foto. Chi ha usato carta e penna può inserire il log con il programma di SM2EZT (o con lo SFLE ufficiale)."
+  }
+ }
+}

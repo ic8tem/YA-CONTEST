@@ -1,0 +1,125 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+
+namespace YaContest.Core.MultiOp;
+
+/// <summary>Un master trovato in rete locale.</summary>
+public sealed record DiscoveredMaster(string Station, string ContestId, string Host, int Port, string Version, bool Signed, DateTime SeenUtc);
+
+/// <summary>
+/// Scoperta dei master in rete locale via UDP broadcast (porta 12070): il master annuncia ogni 2 secondi
+/// "YACONTEST1 {json}" con nome stazione, contest e porta TCP; i client in ascolto sollevano <see cref="MasterFound"/>.
+/// L'annuncio non è firmato (dice solo dove collegarsi): la sicurezza sta nel segreto del collegamento TCP.
+/// </summary>
+public sealed class PeerDiscovery : IDisposable
+{
+    public const string Magic = "YACONTEST1 ";
+
+    sealed class Announce
+    {
+        public string Station { get; set; } = "";
+        public string Contest { get; set; } = "";
+        public int Port { get; set; }
+        public string Version { get; set; } = "";
+        public bool Signed { get; set; }
+    }
+
+    readonly UdpClient _udp;
+    readonly bool _announcer;
+    readonly Announce _ann = new();
+    readonly IPEndPoint[] _targets;
+    CancellationTokenSource? _cts;
+    Task? _loop;
+
+    public TimeSpan Interval { get; set; } = TimeSpan.FromSeconds(2);
+    /// <summary>Porta UDP locale (utile se si è chiesto 0).</summary>
+    public int LocalPort => ((IPEndPoint)_udp.Client.LocalEndPoint!).Port;
+
+    /// <summary>Master trovato (o annuncio ripetuto): arriva da un thread di rete.</summary>
+    public event Action<DiscoveredMaster>? MasterFound;
+
+    PeerDiscovery(UdpClient udp, bool announcer, IPEndPoint[] targets) { _udp = udp; _announcer = announcer; _targets = targets; }
+
+    /// <summary>Annunciatore per il master. <paramref name="targets"/> predefinito: 255.255.255.255 sulla porta di scoperta.</summary>
+    public static PeerDiscovery CreateAnnouncer(string station, string contestId, int tcpPort, string version = "", bool signed = false,
+        int udpPort = PeerProtocol.DefaultPort, IEnumerable<IPEndPoint>? targets = null)
+    {
+        var udp = new UdpClient(new IPEndPoint(IPAddress.Any, 0)) { EnableBroadcast = true };
+        var t = targets?.ToArray() ?? new[] { new IPEndPoint(IPAddress.Broadcast, udpPort) };
+        var d = new PeerDiscovery(udp, true, t);
+        d._ann.Station = station; d._ann.Contest = contestId; d._ann.Port = tcpPort; d._ann.Version = version; d._ann.Signed = signed;
+        return d;
+    }
+
+    /// <summary>Ascoltatore per i client (più istanze sullo stesso computer possono ascoltare la stessa porta).</summary>
+    public static PeerDiscovery CreateListener(int udpPort = PeerProtocol.DefaultPort)
+    {
+        var udp = new UdpClient(AddressFamily.InterNetwork);
+        udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+        udp.Client.Bind(new IPEndPoint(IPAddress.Any, udpPort));
+        return new PeerDiscovery(udp, false, Array.Empty<IPEndPoint>());
+    }
+
+    public static byte[] Encode(string station, string contestId, int tcpPort, string version, bool signed) =>
+        Encoding.UTF8.GetBytes(Magic + JsonSerializer.Serialize(new Announce { Station = station, Contest = contestId, Port = tcpPort, Version = version, Signed = signed }, PeerJson.Options));
+
+    /// <summary>Decodifica un annuncio; null se non è di YA-CONTEST.</summary>
+    public static DiscoveredMaster? Decode(byte[] data, IPAddress from)
+    {
+        try
+        {
+            var s = Encoding.UTF8.GetString(data);
+            if (!s.StartsWith(Magic, StringComparison.Ordinal)) return null;
+            var a = JsonSerializer.Deserialize<Announce>(s.Substring(Magic.Length), PeerJson.Options);
+            if (a == null || a.Port <= 0 || a.Port > 65535 || a.Station.Length == 0) return null;
+            return new DiscoveredMaster(a.Station, a.Contest, from.ToString(), a.Port, a.Version, a.Signed, DateTime.UtcNow);
+        }
+        catch (Exception) { return null; }
+    }
+
+    public void Start()
+    {
+        if (_loop != null) return;
+        _cts = new CancellationTokenSource();
+        var ct = _cts.Token;
+        _loop = Task.Run(() => _announcer ? AnnounceLoopAsync(ct) : ListenLoopAsync(ct));
+    }
+
+    async Task AnnounceLoopAsync(CancellationToken ct)
+    {
+        var data = Encode(_ann.Station, _ann.Contest, _ann.Port, _ann.Version, _ann.Signed);
+        while (!ct.IsCancellationRequested)
+        {
+            foreach (var t in _targets)
+                try { await _udp.SendAsync(data, data.Length, t).ConfigureAwait(false); } catch (Exception) { /* rete assente: si riprova */ }
+            try { await Task.Delay(Interval, ct).ConfigureAwait(false); } catch (OperationCanceledException) { break; }
+        }
+    }
+
+    async Task ListenLoopAsync(CancellationToken ct)
+    {
+        using var reg = ct.Register(() => { try { _udp.Dispose(); } catch { } });
+        while (!ct.IsCancellationRequested)
+        {
+            UdpReceiveResult r;
+            try { r = await _udp.ReceiveAsync().ConfigureAwait(false); }
+            catch (ObjectDisposedException) { break; }
+            catch (SocketException) { if (ct.IsCancellationRequested) break; continue; }
+            var m = Decode(r.Buffer, r.RemoteEndPoint.Address);
+            if (m != null) try { MasterFound?.Invoke(m); } catch { }
+        }
+    }
+
+    public void Stop()
+    {
+        _cts?.Cancel();
+        try { _udp.Dispose(); } catch { }
+        try { _loop?.Wait(2000); } catch { }
+        _loop = null;
+    }
+
+    public void Dispose() { Stop(); _cts?.Dispose(); }
+}

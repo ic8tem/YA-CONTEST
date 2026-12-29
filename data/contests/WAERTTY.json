@@ -1,0 +1,158 @@
+{
+ "id": "WAERTTY",
+ "name": "WAE DX RTTY",
+ "cabrillo": "DARC-WAEDC-RTTY",
+ "sponsor": "DARC",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/",
+ "rulesVersion": "regolamento DARC del 2025-06-17 (edizioni 2026) · riverificato su darc.de il 2026-12-20",
+ "modes": [
+  "RTTY"
+ ],
+ "bands": [
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "score": "qsoPlusQtcTimesMults",
+ "qtc": {
+  "enabled": true,
+  "maxPerStation": 10,
+  "direction": "anyOtherContinent"
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "when": "secondo weekend completo di novembre (2027: 13–14 novembre, dal calendario DARC Conteste 2027)",
+ "mults": [
+  {
+   "id": "eu",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "WAE",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "EU"
+   }
+  },
+  {
+   "id": "dx",
+   "source": "waeCallArea",
+   "per": "band",
+   "label": "DXCC/area",
+   "bandWeight": {
+    "80": 4,
+    "40": 3,
+    "*": 2
+   },
+   "when": {
+    "his": "!EU"
+   }
+  }
+ ],
+ "dupe": "band",
+ "rules": {
+  "source": "Worked All Europe DX Contest – Rules (DARC, 2025-06-17, date 2026), https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 48,
+   "maxOperatingHours": 36,
+   "minOffTimeMinutes": 60,
+   "startTimeUtc": "00:00",
+   "notes": "Singolo operatore: 36 delle 48 ore; pause di almeno 60 minuti senza QSO né QTC (anche i QTC sono attività). Multi-operatore: tutte le 48 ore, cambio di banda ogni 10 minuti. Il vecchio limite di «tre periodi» non c'è più nel regolamento attuale. Fonte: WAE DX Contest rules (DARC), verificato il 2026-12-21."
+  },
+  "categories": [
+   {
+    "id": "SINGLE-OP-LOW",
+    "label": "Singolo operatore bassa potenza (100 W)",
+    "power": "LOW",
+    "powerMaxW": 100,
+    "notes": "Un solo segnale alla volta; cluster ammesso. 36 ore su 48, pause di almeno 60 minuti senza QSO né QTC.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "maxOperatingHours": 36,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "SINGLE-OP-HIGH",
+    "label": "Singolo operatore alta potenza (oltre 100 W)",
+    "power": "HIGH",
+    "notes": "Un solo segnale alla volta; cluster ammesso. 36 ore su 48, pause di almeno 60 minuti senza QSO né QTC.",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "RTTY",
+    "maxOperatingHours": 36,
+    "minOffTimeMinutes": 60
+   },
+   {
+    "id": "MULTI-OP",
+    "maxOperatingHours": 48,
+    "label": "Multi-operatore",
+    "operator": "MULTI-OP",
+    "band": "ALL",
+    "mode": "RTTY",
+    "tenMinuteRule": true,
+    "notes": "Cambio di banda ogni 10 minuti (vale per tutta l'attività della stazione principale, QTC e CQ compresi); eccezione: altri trasmettitori in parallelo solo per lavorare moltiplicatori su altre bande. Tutto entro un cerchio di 2 km."
+   }
+  ],
+  "segments": [
+   {
+    "band": "20",
+    "mode": "RTTY",
+    "minKHz": 14099,
+    "maxKHz": 14101,
+    "forbidden": true,
+    "reason": "WAE: nessuna attività di contest in 14099–14101 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~waerttylog/upload.cgi",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Cabrillo entro 7 giorni dalla fine (2026: 22 novembre 23:59 UTC). Club nella riga CLUB; i DL possono mettere il DOK nella riga SPECIFIC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

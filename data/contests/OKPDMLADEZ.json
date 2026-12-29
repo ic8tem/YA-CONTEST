@@ -1,0 +1,149 @@
+{
+ "id": "OKPDMLADEZ",
+ "name": "Polní den mládeže na VKV (ČRK)",
+ "cabrillo": "OK-PD-MLADEZE",
+ "sponsor": "ČRK (Český radioklub)",
+ "rulesUrl": "https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/polni-den-mladeze-na-vkv",
+ "rulesVersion": "Podmínky Polní den mládeže na VKV (pagina ČRK) e Všeobecné podmínky závodů na VKV 2025 · verificato il 2026-12-21",
+ "when": "sabato del primo weekend completo di luglio, 10:00–13:00 UTC (2027: 3 luglio), durante il Polní den",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest nazionale per i giovani del Český radioklub: classificati solo stazioni con tutti gli operatori sotto i 18 anni il giorno del contest, ma contano i QSO con tutti, anche stranieri. Bande 144 e 432 MHz (sul portale «145 MHz» e «435 MHz»). Categorie per banda: singolo e multi operatore, N (≤10 W) e A (oltre 10 W); la categoria va indicata chiaramente nel log, con nome, cognome e data di nascita dell'operatore (in multi di tutti); in multi A anche nominativo o numero HAREC classe A di ogni operatore. Postazione e alimentazione libere. Scambio: RS(T) + progressivo da 001 + locatore WW; con ogni stazione un solo QSO valido (il programma: uno per banda, dato che ogni banda è una categoria a sé). Valgono anche i QSO con stazioni che non partecipano e non passano il progressivo: in quel caso si scrive 999 come numero. Per il resto valgono le Condizioni generali VKV del ČRK (2025): 1 punto per km (111,2 km/grado), 1 punto nello stesso locatore, nessun moltiplicatore; stazione entro 500 m; cluster/chat ammessi ma niente autospot né scambio del codice fuori banda; log EDI entro la 3ª giornata sul portale vkvzavody.crk.cz (riserva vkvzavody@crk.cz). Il programma non conosce l'età degli operatori: va scritta nel log a mano.",
+ "rules": {
+  "source": "ČRK, Polní den mládeže na VKV, https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/polni-den-mladeze-na-vkv, e Všeobecné podmínky závodů na VKV 2025, https://www.ceskyradioklub.cz/zavody/vkv-zavody/podminky-vkv-zavodu/download/76_0d93d7fc81fb0bcc92dc25499b893449, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Polní den mládeže: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "144 SO-N",
+    "label": "144 MHz singolo operatore N (≤10 W)",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Solo operatori sotto i 18 anni il giorno del contest; potenza massima 10 W."
+   },
+   {
+    "id": "144 SO-A",
+    "label": "144 MHz singolo operatore A (oltre 10 W)",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Solo operatori sotto i 18 anni; per chi supera 10 W."
+   },
+   {
+    "id": "144 MO-N",
+    "label": "144 MHz multi-operatore N (≤10 W)",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "powerMaxW": 10,
+    "notes": "Solo operatori sotto i 18 anni il giorno del contest; potenza massima 10 W."
+   },
+   {
+    "id": "144 MO-A",
+    "label": "144 MHz multi-operatore A (oltre 10 W)",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Solo operatori sotto i 18 anni; per chi supera 10 W. In multi A per ogni operatore va indicato il nominativo o il numero di autorizzazione HAREC classe A."
+   },
+   {
+    "id": "432 SO-N",
+    "label": "432 MHz singolo operatore N (≤10 W)",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Solo operatori sotto i 18 anni il giorno del contest; potenza massima 10 W."
+   },
+   {
+    "id": "432 SO-A",
+    "label": "432 MHz singolo operatore A (oltre 10 W)",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "notes": "Solo operatori sotto i 18 anni; per chi supera 10 W."
+   },
+   {
+    "id": "432 MO-N",
+    "label": "432 MHz multi-operatore N (≤10 W)",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "powerMaxW": 10,
+    "notes": "Solo operatori sotto i 18 anni il giorno del contest; potenza massima 10 W."
+   },
+   {
+    "id": "432 MO-A",
+    "label": "432 MHz multi-operatore A (oltre 10 W)",
+    "band": "432",
+    "operator": "MULTI-OP",
+    "notes": "Solo operatori sotto i 18 anni; per chi supera 10 W. In multi A per ogni operatore va indicato il nominativo o il numero di autorizzazione HAREC classe A."
+   },
+   {
+    "id": "CHECK",
+    "label": "Check-log",
+    "operator": "CHECKLOG",
+    "notes": "Log solo per controllo (nel 2026 vi sono finiti i log senza età degli operatori)."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vkvzavody.crk.cz",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Log EDI per banda entro il mercoledì dopo il contest sul portale vkvzavody.crk.cz; nel log nome, cognome e data di nascita degli operatori, categoria N o A."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

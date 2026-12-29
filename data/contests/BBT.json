@@ -1,0 +1,180 @@
+{
+ "id": "BBT",
+ "name": "Bayerischer Bergtag (BBT) – Winter e Sommer, 144 MHz e oltre",
+ "cabrillo": "BBT",
+ "sponsor": "Distretti DARC bavaresi B, C, T, U (organizzatore DC4RH, valutatore DF3MC)",
+ "rulesUrl": "http://bergtag.de/pdf/BBT_Ausschreibung_2026.pdf",
+ "rulesVersion": "BBT-Ausschreibung 2026 (ultima modifica 12.10.2025/23.11.25, http://bergtag.de/pdf/BBT_Ausschreibung_2026.pdf) + Wettbewerbstermine 2027 (https://bergtag.de/termine.html) · verificato il 2026-12-21",
+ "when": "Winter-BBT 2027: sab 6/2 23 cm 09:00–11:00 UTC, 13/9/6 cm 11:00–13:30 UTC; dom 7/2 70 cm 09:00–11:00, 2 m 11:00–13:00; sab 27/2 24 GHz e oltre 09:00–13:00; dom 28/2 10 GHz 09:00–13:00. Sommer-BBT 2027: sab 29/5 24 GHz e oltre 07:00–12:00 UTC; dom 30/5 10 GHz 07:00–12:00; sab 7/8 23 cm 07:00–09:30, 13/9/6 cm 09:30–12:30; dom 8/8 70 cm 07:00–09:30, 2 m 09:30–12:00 (date pubblicate da bergtag.de)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Gara per stazioni portatili e autonome (senza rete elettrica), tipicamente dalle montagne, organizzata dai quattro distretti DARC bavaresi; vale per tutte le gare BBT; valgono anche le «Allgemeine Contestregeln des DARC». Date: Winter-BBT – 23 cm…6 cm il sabato del primo weekend completo di febbraio, 2 m e 70 cm la domenica; 24 GHz e oltre il sabato dell'ultimo weekend completo di febbraio, 10 GHz la domenica. Sommer-BBT – 24 GHz e oltre il sabato dell'ultimo weekend completo di maggio, 10 GHz la domenica; 23 cm…6 cm il sabato del primo weekend completo di agosto, 2 m e 70 cm la domenica (orari UTC di ogni banda nel campo «Quando»: le sessioni durano da 2 a 5 ore). Partecipanti: tutti i radioamatori, tedeschi e stranieri. Condizioni per i concorrenti: peso massimo della stazione 10 kg (tutto ciò che serve per la banda: apparato, antenna, cavi, microfono, tasto, cuffie, alimentazione; escluso il sostegno dell'antenna), potenza d'uscita max 10 W PEP, alimentazione non dalla rete pubblica; solo singolo operatore con il proprio nominativo personale (più concorrenti possono usare la stessa stazione, ognuno con il proprio log); nominativi di formazione (/T obbligatorio) con allievi sotto supervisione. Da 47 GHz in su si può cambiare postazione una volta (non tornare indietro), con un log per postazione. Le altre stazioni non in gara possono mandare un log di controllo (facoltativo) con numerazione progressiva. Scambio: RST + numero progressivo (Codenummer) + locatore; nei log con QSO di gare non BBT si può usare la numerazione originale. Punti: km secondo il metodo IARU; ogni banda (sezione) ha classifica propria, formata solo con almeno 3 log validi. Almeno il 20 % dei QSO deve essere con stazioni nei grandi quadrati JO40–JO71, JN47–JN79 (Baviera e dintorni) se la propria postazione è fuori da essi; non vale da 10 GHz in su. Errori in numero, locatore o km: 1 errore −10 %, 2 errori −50 %, 3 errori −100 % del QSO; doppi a 0 punti (altrimenti cancellati); squalifica per locatore volutamente errato o, per i tedeschi, per la mancanza del «Deckblatt». Classifica annuale (Gesamtwertung): punti di ogni gara × moltiplicatore di sezione (A 144 MHz 1, B 432 MHz 2, C 1,2 GHz 3, D 2,3 GHz 4, E 3,4 GHz 6, F 5,7 GHz 8, G 10 GHz 8, H 24 GHz 10, I 47 GHz 16, J 76 GHz 20, K 122/245 GHz 20, L 300 GHz 20) e punti del Winter-BBT × 1,5. LIMITI DEL PROGRAMMA: il moltiplicatore di sezione e il ×1,5 invernale valgono solo per la classifica annuale e non sono applicati qui (il punteggio mostrato è quello della singola gara, in km); peso, potenza, regola del 20 % e postazione non sono controllati; la banda oltre 300 GHz non è gestita. Log: NESSUN log elettronico EDI o STF; serve il foglio di copertina BBT (Deckblatt/Auswertebogen) e un log con colonne Ora UTC | Nominativo | RST inviato | RST ricevuto | Locatore | km | Note, generabili da un file EDI con il programma «BBT Deckblatt» di bergtag.de/software.html: per questo qui il log si esporta in EDI. Invio per e-mail (logs@bergtag.de) o per posta al valutatore DF3MC; scadenze 2027: 22/2 (Winter, 1° weekend), 15/3 (Winter, ultimo weekend), 14/6 (Sommer maggio), 23/8 (Sommer agosto). Diplomi ai primi 3 di ogni sezione valida; premiazione al BBT-Treffen (2027: 9–10/10 a St. Englmar). Risultati su bergtag.de (Winter e Sommer 2026, Gesamtwertung aggiornata al 9/9/2026).",
+ "rules": {
+  "source": "BBT-Ausschreibung 2026 http://bergtag.de/pdf/BBT_Ausschreibung_2026.pdf, termini 2027 https://bergtag.de/termine.html, risultati https://bergtag.de/ergebnis.html (letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "DIGI",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "BBT: il regolamento non prevede modi digitali (log con rapporti RST)"
+   }
+  ],
+  "categories": [
+   {
+    "id": "A",
+    "label": "Sezione A – 144 MHz",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Stazione ≤10 kg, ≤10 W PEP, senza rete elettrica. Coefficiente annuale ×1."
+   },
+   {
+    "id": "B",
+    "label": "Sezione B – 432 MHz",
+    "band": "432",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×2."
+   },
+   {
+    "id": "C",
+    "label": "Sezione C – 1,2 GHz",
+    "band": "1.2G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×3."
+   },
+   {
+    "id": "D",
+    "label": "Sezione D – 2,3 GHz",
+    "band": "2.3G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×4."
+   },
+   {
+    "id": "E",
+    "label": "Sezione E – 3,4 GHz",
+    "band": "3.4G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×6."
+   },
+   {
+    "id": "F",
+    "label": "Sezione F – 5,7 GHz",
+    "band": "5.7G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×8."
+   },
+   {
+    "id": "G",
+    "label": "Sezione G – 10 GHz",
+    "band": "10G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×8; la regola del 20 % non vale."
+   },
+   {
+    "id": "H",
+    "label": "Sezione H – 24 GHz",
+    "band": "24G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×10."
+   },
+   {
+    "id": "I",
+    "label": "Sezione I – 47 GHz",
+    "band": "47G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×16; un cambio di postazione ammesso."
+   },
+   {
+    "id": "J",
+    "label": "Sezione J – 76 GHz",
+    "band": "75G",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Coefficiente annuale ×20; un cambio di postazione ammesso."
+   },
+   {
+    "id": "K",
+    "label": "Sezione K – 122/245 GHz",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Due bande (122 e 245 GHz) in una sezione, nessun codice Cabrillo unico. Coefficiente annuale ×20."
+   },
+   {
+    "id": "L",
+    "label": "Sezione L – 300 GHz",
+    "operator": "SINGLE-OP",
+    "powerMaxW": 10,
+    "notes": "Banda non gestita dal programma. Coefficiente annuale ×20."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "logs@bergtag.de",
+   "format": "other",
+   "notes": "Deckblatt BBT + log tabellare (niente EDI/STF), da creare dal file EDI con il programma BBT Deckblatt (bergtag.de/software.html); e-mail o posta a DF3MC; scadenze 2027: 22/2, 15/3, 14/6, 23/8."
+  }
+ }
+}

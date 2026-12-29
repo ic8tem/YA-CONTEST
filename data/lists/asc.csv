@@ -1,0 +1,280 @@
+codice;sezione;iq;regione
+A01;L'Aquila;IQ6VP;Abruzzo
+A02;Avezzano;IQ6EZ;Abruzzo
+A03;Chieti;IQ6TH;Abruzzo
+A04;Lanciano;IQ6LN;Abruzzo
+A05;Nereto;IQ6NE;Abruzzo
+A06;Pescara;IQ6PE;Abruzzo
+A07;Roseto Abruzzi;IQ6RS;Abruzzo
+A08;Teramo;IQ6TX;Abruzzo
+A09;Vasto - S. Salvo;IQ6VW;Abruzzo
+B01;Potenza;IQ8PZ;Basilicata
+B03;Melfi;IQ8MJ;Basilicata
+B04;Matera;IQ7EY;Basilicata
+K01;Catanzaro;IQ8CZ;Calabria
+K02;Cetraro Marina;IQ8CT;Calabria
+K03;Cosenza;IQ8CS;Calabria
+K04;Crotone;IQ8AAS;Calabria
+K05;Lamezia Terme;IQ8LR;Calabria
+K06;Locride;IQ8LD;Calabria
+K08;Paola;IQ8PL;Calabria
+K11;Reggio Calabria;IQ8RC;Calabria
+K12;Soverato;IQ8SN;Calabria
+K13;Vibo Valentia;IQ8HP;Calabria
+K14;Villa S. Giovanni;IQ8VX;Calabria
+K16;Amantea;IQ8IB;Calabria
+C01;Napoli;IQ8NA;Campania
+C02;Avellino;IQ8EP;Campania
+C03;Battipaglia;IQ8EO;Campania
+C04;Benevento C. Viesti;IQ8EB;Campania
+C05;Capri;IQ8CK;Campania
+C06;Caserta;IQ8DO;Campania
+C07;Castellammare di Stabia;IQ8ST;Campania
+C08;Cava de' Tirreni;IQ8DL;Campania
+C09;Frattamaggiore;IQ8FT;Campania
+C10;Mugnano di Napoli F. Cossiga;IQ8GT;Campania
+C11;Ischia;IQ8UC;Campania
+C12;Nocera Inferiore;IQ8NC;Campania
+C13;Palma Campania;IQ8TJ;Campania
+C14;Penisola Sorrentina;IQ8SO;Campania
+C15;Pomigliano d'Arco;IQ8PD;Campania
+C16;Pompei;IQ8BI;Campania
+C17;Portici;IQ8PC;Campania
+C18;Pozzuoli;IQ8PQ;Campania
+C20;Salerno;IQ8BB;Campania
+C21;Procida;IQ8OJ;Campania
+E01;Bologna;IQ4UXJ;Emilia Romagna
+E03;Carpi;IQ4DJ;Emilia Romagna
+E04;Casalecchio di Reno;IQ4FJ;Emilia Romagna
+E05;Cesena;IQ4FD;Emilia Romagna
+E06;Faenza;IQ4FH;Emilia Romagna
+E07;Ferrara;IQ4FA;Emilia Romagna
+E08;Fidenza;IQ4FE;Emilia Romagna
+E09;Forli';IQ4FC;Emilia Romagna
+E10;Imola;IQ4HI;Emilia Romagna
+E12;Modena;IQ4AX;Emilia Romagna
+E13;Parma;IQ4AD;Emilia Romagna
+E14;Piacenza;IQ4PI;Emilia Romagna
+E15;Ravenna;IQ4RA;Emilia Romagna
+E16;Reggio Emilia;IQ4RE;Emilia Romagna
+E17;Rimini;IQ4RN;Emilia Romagna
+E18;Scandiano;IQ4SC;Emilia Romagna
+E19;Vignola;IQ4LH;Emilia Romagna
+V01;Trieste;IQ3TS;Friuli Venezia Giulia
+V02;Gorizia;IQ3GO;Friuli Venezia Giulia
+V03;Grado;IQ3AZ;Friuli Venezia Giulia
+V04;Manzano;IQ3MO;Friuli Venezia Giulia
+V05;Monfalcone;IQ3MF;Friuli Venezia Giulia
+V06;Pordenone;IQ3PN;Friuli Venezia Giulia
+V07;San Daniele del Friuli;IQ3FX;Friuli Venezia Giulia
+V08;Udine;IQ3UD;Friuli Venezia Giulia
+R01;Roma;IQ0RM;Lazio
+R02;Alto Lazio;IQ0HL;Lazio
+R03;Aprilia;IQ0FB;Lazio
+R04;Basso Lazio;IQ0FM;Lazio
+R05;Cassino;IQ0MA;Lazio
+R06;Castelli Romani;IQ0AP;Lazio
+R07;Ciociaria;IQ0DC;Lazio
+R08;Cisterna;IQ0CI;Lazio
+R09;Civitavecchia;IQ0CV;Lazio
+R10;Colli Albani;IQ0HV;Lazio
+R11;Frascati;IQ0FR;Lazio
+R12;Frosinone;IQ0FN;Lazio
+R13;Latina;IQ0LT;Lazio
+R14;Monterosi;IQ0AAN;Lazio
+R15;Ostia;IQ0OS;Lazio
+R16;Pomezia;;Lazio
+R17;Rieti;IQ0RI;Lazio
+R18;Tivoli;IQ0EF;Lazio
+R19;Velletri;IQ0VL;Lazio
+R20;Viterbo;IQ0VT;Lazio
+R21;Valle del Liri;IQ0WL;Lazio
+G01;Genova;IQ1GE;Liguria
+G02;Alassio-Albenga-Diano Marina;IQ1EE;Liguria
+G03;Bordighera;IQ1DZ;Liguria
+G04;Imperia;IQ1IM;Liguria
+G05;La Spezia;IQ1SP;Liguria
+G06;Loano;IQ1LA;Liguria
+G07;Rapallo;IQ1BK;Liguria
+G08;Sanremo;IQ1SM;Liguria
+G09;Savona;IQ1SV;Liguria
+G10;Sestri Levante;IQ1SL;Liguria
+G11;Val Bormida;IQ1II;Liguria
+L02;Albino;IQ2CP;Lombardia
+L03;Bergamo;IQ2BG;Lombardia
+L04;Brescia;IQ2BOJ;Lombardia
+L05;Broni Stradella;IQ2ZY;Lombardia
+L06;Busto Arsizio;IQ2VA;Lombardia
+L08;Cernusco S.N.;IQ2CU;Lombardia
+L09;Cinisello Balsamo;IQ2CJ;Lombardia
+L10;Como;IQ2DB;Lombardia
+L11;Cremona;IQ2CY;Lombardia
+L12;Erba;IQ2ER;Lombardia
+L13;Gallarate;IQ2GM;Lombardia
+L14;Lecco;IQ2LC;Lombardia
+L15;Limbiate;IQ2LB;Lombardia
+L16;Lissone;IQ2LS;Lombardia
+L17;Lodi;IQ2LO;Lombardia
+L18;Lomazzo;IQ2LZ;Lombardia
+L19;Magenta;IQ2MG;Lombardia
+L20;Mantova;IQ2MM;Lombardia
+L01;Milano;IQ2MI;Lombardia
+L21;Monza;IQ2MZ;Lombardia
+L22;Pavia;IQ2PV;Lombardia
+L23;Peschiera Borromeo;IQ2PB;Lombardia
+L24;Sud Est Milano;IQ2DP;Lombardia
+L25;San Felice Benaco;IQ2SF;Lombardia
+L26;Saronno;IQ2SW;Lombardia
+L27;Settimo Milanese;IQ2XX;Lombardia
+L28;Sondrio;IQ2UL;Lombardia
+L29;Treviglio;IQ2DN;Lombardia
+L30;Vallecamonica;IQ2VC;Lombardia
+L31;Varese;IQ2BJ;Lombardia
+L32;Vigevano;IQ2VJ;Lombardia
+L33;Voghera;;Lombardia
+M01;Ancona;IQ6AN;Marche
+M02;Ascoli Piceno;IQ6DH;Marche
+M04;Fano;IQ6FU;Marche
+M05;Fermo Porto Sg;IQ6TC;Marche
+M06;Jesi;IQ6JE;Marche
+M07;Macerata;IQ6MC;Marche
+M08;Pesaro;IQ6PS;Marche
+M09;San Benedetto T.;IQ6SB;Marche
+M10;Senigallia;IQ6SE;Marche
+D01;Campobasso;IQ8AY;Molise
+D02;Isernia;IQ8IS;Molise
+D03;Termoli ;IQ8EI;Molise
+P02;Acqui Terme;IQ1CQ;Piemonte
+P03;Alba;IQ1DX;Piemonte
+P04;Alessandria;IQ1ZM;Piemonte
+P05;Alpignano;IQ1DR;Piemonte
+P06;Arona;IQ1LM;Piemonte
+P07;Asti;IQ1DI;Piemonte
+P08;Biella;IQ1CM;Piemonte
+P09;Borgosesia;IQ1VY;Piemonte
+P10;Bra;IQ1RY;Piemonte
+P11;Casale Monferrato;IQ1AO;Piemonte
+P12;Cavour;IQ1CH;Piemonte
+P14;Chivasso;IQ1GJ;Piemonte
+P15;Cuneo;IQ1CN;Piemonte
+P16;Domodossola;IQ1UE;Piemonte
+P17;Ivrea;IQ1IV;Piemonte
+P18;Moncalieri;;Piemonte
+P19;Mondovi';IQ1BP;Piemonte
+P20;Nizza Monfer.;IQ1MN;Piemonte
+P21;Novara;IQ1NO;Piemonte
+P22;Novi Ligure;IQ1NL;Piemonte
+P24;Ovada;IQ1OV;Piemonte
+P25;Pinerolo;IQ1CL;Piemonte
+P27;Rivarolo Canavese;IQ1GP;Piemonte
+P29;Saluzzo;IQ1SX;Piemonte
+P01;Torino;IQ1TO;Piemonte
+P30;Tortona;IQ1TW;Piemonte
+P31;Trivero;IQ1VM;Piemonte
+P32;Verbania;IQ1VB;Piemonte
+P33;Vercelli;IQ1BD;Piemonte
+J02;Andria;IQ7KM;Puglia
+J01;Bari;IQ7DV;Puglia
+J03;Barletta;IQ7DG;Puglia
+J05;Brindisi;IQ7PU;Puglia
+J06;Canosa;IQ7KJ;Puglia
+J07;Cassano Murge;IQ7MU;Puglia
+J08;Castellana Grotte;IQ7GC;Puglia
+J09;Cerignola;;Puglia
+J10;Foggia;IQ7RZ;Puglia
+J11;Gravina In Puglia;IQ7IC;Puglia
+J12;Lecce;IQ7AF;Puglia
+J14;Molfetta;IQ7ML;Puglia
+J15;San Severo;IQ7FG;Puglia
+J16;Taranto;IQ7TA;Puglia
+J17;Trani;;Puglia
+S02;Arbatax Tortoli';IQ0EH;Sardegna
+S01;Cagliari;IQ0AG;Sardegna
+S03;Capoterra;IQ0AL;Sardegna
+S04;Carbonia;IQ0AI;Sardegna
+S05;Olbia;IQ0AH;Sardegna
+S07;Porto Torres;IQ0AK;Sardegna
+S09;Sassari;IQ0SS;Sardegna
+T02;Acireale;IQ9BF;Sicilia
+T03;Agrigento;IQ9LP;Sicilia
+T04;Alcamo;IQ9GD;Sicilia
+T18;Augusta Megara Iblea;IQ9USG;Sicilia
+T05;Caltanissetta;IQ9NI;Sicilia
+T06;Castelvetrano;IQ9VH;Sicilia
+T07;Catania;IQ9DE;Sicilia
+T17;Enna;IQ9EN;Sicilia
+T08;Marsala;IQ9VG;Sicilia
+T16;Mazara Del Vallo;IQ9WS;Sicilia
+T09;Messina;IQ9MK;Sicilia
+T10;Milazzo;IQ9MY;Sicilia
+T01;Palermo;IQ9PA;Sicilia
+T11;Ragusa;IQ9RG;Sicilia
+T12;Santa Teresa Di Riva;IQ9SR;Sicilia
+T13;Siracusa;IQ9SY;Sicilia
+T14;Termini Imerese;IQ9BH;Sicilia
+T15;Trapani;IQ9TP;Sicilia
+F02;Altopascio E Montecarlo;IQ5KG;Toscana
+F03;Arezzo;IQ5ARI;Toscana
+F04;Cecina;IQ5AAR;Toscana
+F05;Empoli;IQ5EM;Toscana
+F32;Fiesole;;Toscana
+F01;Firenze;IQ5FI;Toscana
+F06;Grosseto;IQ5GR;Toscana
+F08;Livorno;IQ5LI;Toscana
+F09;Lucca;IQ5LU;Toscana
+F10;Lunigiana;IQ5MR;Toscana
+F11;Massa Carrara;IQ5MS;Toscana
+F12;Montagna Pist.;IQ5AE;Toscana
+F13;Montecatini;IQ5MT;Toscana
+F14;Piombino;IQ5BA;Toscana
+F15;Pisa;IQ5PJ;Toscana
+F16;Pistoia;IQ5PT;Toscana
+F17;Pontassieve;IQ5HC;Toscana
+F18;Pontedera;IQ5DY;Toscana
+F19;Prato;IQ5PO;Toscana
+F21;San Vincenzo;IQ5SK;Toscana
+F22;Santa Maria A Monte;IQ5QD;Toscana
+F23;Scandicci;IQ5BL;Toscana
+F24;Siena;IQ5AA;Toscana
+F31;Toscana Sud Est;IQ5TSE;Toscana
+F25;Valdarno;IQ5GX;Toscana
+F30;Versilia-Viareggio;IQ5VR;Toscana
+F29;Vinci;IQ5LV;Toscana
+N02;Bolzano;IQ3CG;Trentino Alto Adige
+N03;Brunico;IQ3ED;Trentino Alto Adige
+N05;Merano;IQ3MP;Trentino Alto Adige
+N06;Primiero;IQ3TF;Trentino Alto Adige
+N07;Rovereto;IQ3MB;Trentino Alto Adige
+N01;Trento;IQ3TN;Trentino Alto Adige
+U02;Citta' Di Castello;IQ0GH;Umbria
+U03;Foligno;IQ0FO;Umbria
+U04;Orvieto;IQ0OR;Umbria
+U01;Perugia;IQ0PG;Umbria
+U05;Spoleto;;Umbria
+U06;Terni;IQ0TE;Umbria
+X01;Aosta;IQ1VD;Valle d'Aosta
+W02;Abano Terme;IQ3IY;Veneto
+W03;Adria;IQ3EY;Veneto
+W04;Agno Chiampo;IQ3CO;Veneto
+W05;Bassano Del Grappa;IQ3CW;Veneto
+W06;Belluno;IQ3UCY;Veneto
+W07;Cadore;IQ3DD;Veneto
+W08;Camponogara;IQ3RW;Veneto
+W09;Castelmassa;IQ3AAG;Veneto
+W10;Chioggia;IQ3YCM;Veneto
+W11;Feltre;IQ3FL;Veneto
+W12;Marcon;IQ3GA;Veneto
+W13;Mestre;IQ3ME;Veneto
+W14;Montebelluna;IQ3QR;Veneto
+W15;Montegrappa;IQ3RP;Veneto
+W16;Padova;IQ3WW;Veneto
+W17;Portogruaro;IQ3MV;Veneto
+W18;Rovigo;IQ3RO;Veneto
+W19;San Dona Di Piave;IQ3SD;Veneto
+W20;San Martino Buon Albergo ;IQ3VQ;Veneto
+W21;Thiene;IQ3BM;Veneto
+W22;Treviso;IQ3TR;Veneto
+W01;Venezia;IQ3VE;Veneto
+W23;Verona;IQ3VO;Veneto
+W24;Vicenza;IQ3VI;Veneto
+W25;Vittorio Veneto;IQ3VV;Veneto

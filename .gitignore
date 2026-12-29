@@ -1,0 +1,10 @@
+bin/
+obj/
+out/
+publish/
+*.user
+.vs/
+native/build*/
+
+# profilo creato dalle prove quando manca la cartella di configurazione
+/YA-CONTEST/

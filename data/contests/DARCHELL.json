@@ -1,0 +1,151 @@
+{
+ "id": "DARCHELL",
+ "name": "DARC Hell-Contest",
+ "cabrillo": "DARC-HELL",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/hell-contest/ausschreibung/",
+ "rulesVersion": "Ausschreibung DARC Hell-Contest (termini 2026) + calendario DARC Conteste 2027 · verificato il 2026-12-21 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE; il log si manda per e-mail, anche in formato STF o TXT)",
+ "when": "primo weekend completo di ottobre: 80 m sabato 16:00–18:00 UTC, 40 m domenica 09:00–11:00 UTC (2027: 2 e 3 ottobre)",
+ "modes": [
+  "DIGI"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "EU": {
+   "continents": [
+    "EU"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "wae",
+   "source": "waeDxcc",
+   "per": "band",
+   "label": "WAE",
+   "when": {
+    "his": "EU"
+   }
+  },
+  {
+   "id": "dx",
+   "source": "waeCallArea",
+   "per": "band",
+   "label": "DXCC/distretto JA-W-VE",
+   "when": {
+    "his": "!EU"
+   }
+  }
+ ],
+ "callAreaCountries": [
+  "K",
+  "VE",
+  "JA"
+ ],
+ "qtc": {
+  "enabled": true,
+  "maxPerStation": 10,
+  "direction": "any"
+ },
+ "score": "qsoPlusQtcTimesMults",
+ "notes": "Contest in HELL (Feld-Hell) in due sessioni nel primo weekend completo di ottobre: 80 m (3580–3600 kHz) il sabato 16:00–18:00 UTC, 40 m (7040–7050 kHz) la domenica 09:00–11:00 UTC. Chiamata «CQ HELL TEST». Ogni stazione una volta per banda. Scambio: RST + progressivo da 001, che la domenica sui 40 m continua (non ripartire da 001). 1 punto per QSO; moltiplicatori per banda: ogni paese WAE (Europa), ogni paese DXCC fuori Europa e ogni distretto di chiamata JA, W, VE. QTC: rimandare a un'altra stazione un QSO del contest (ora, nominativo, numero ricevuto), 1 punto a chi lo manda e a chi lo riceve; ogni QSO una sola volta e non alla stazione che contiene; al massimo 10 QTC tra due stazioni, in serie numerate (es. QTC 3/7); vanno registrati stazione, numero della serie, ora e banda; i QSO di sabato sui 80 m si possono mandare la domenica sui 40 m. Punteggio = (punti QSO + punti QTC di tutte le bande) × somma dei moltiplicatori di tutte le bande. Classi: stazioni trasmittenti e SWL. Il programma non ha un modo HELL: registra i QSO come DIGI (Cabrillo DG); i QTC si scambiano in qualunque direzione (il programma non lo limita). Log elettronico in STF, Cabrillo o TXT per e-mail a DARC-Hell-Contest@mail.de entro una settimana. Valgono le «Allgemeine DARC Contestregeln».",
+ "rules": {
+  "source": "DARC Hell-Contest, Ausschreibung https://www.darc.de/der-club/referate/conteste/hell-contest/ausschreibung/ (termini 2026; date 2027 dal calendario DARC Conteste 2027), più Allgemeine DARC Contestregeln, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "RTTY",
+      "PSK",
+      "FT8",
+      "FT4"
+     ]
+    },
+    "reason": "DARC Hell-Contest: solo HELL (registrato come DIGI)"
+   }
+  ],
+  "timing": {
+   "durationHours": 19
+  },
+  "categories": [
+   {
+    "id": "TX",
+    "label": "Stazioni trasmittenti",
+    "operator": "SINGLE-OP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "notes": "Unica classe di stazioni trasmittenti (il regolamento non divide per potenza o numero di operatori). 80 m solo sabato 16:00–18:00 UTC, 40 m solo domenica 09:00–11:00 UTC: il contest dura 19 ore dall'inizio alla fine ma si opera 4 ore. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SWL",
+    "label": "Stazioni d'ascolto (SWL)",
+    "transmitter": "SWL",
+    "notes": "Il regolamento prevede la classe SWL ma non ne descrive il punteggio."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "DIGI",
+    "minKHz": 3580,
+    "maxKHz": 3600,
+    "forbidden": false,
+    "reason": "Hell-Contest: 80 m solo 3580–3600 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "DIGI",
+    "minKHz": 7040,
+    "maxKHz": 7050,
+    "forbidden": false,
+    "reason": "Hell-Contest: 40 m solo 7040–7050 kHz"
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "DARC-Hell-Contest@mail.de",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo elettronico, formato STF, Cabrillo o TXT; gli altri formati vengono respinti con richiesta di correzione. 2027: entro il 10 ottobre 23:59 UTC. Per ogni serie di QTC indicare stazione, numero della serie, ora e banda, altrimenti i QTC non valgono."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Quick check of the YaContest.Rtty wrapper + native yartty (not part of the app). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(YaTfm)</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../src/YaContest.Rtty/YaContest.Rtty.csproj" /></ItemGroup>
+</Project>

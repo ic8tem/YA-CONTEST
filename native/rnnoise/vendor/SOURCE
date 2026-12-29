@@ -1,0 +1,16 @@
+RNNoise — noise suppression with a recurrent neural network (Jean-Marc Valin, Xiph.Org / Mozilla)
+Licence: BSD-3-Clause (COPYING). The network weights (src/rnn_data.c) are part of
+the same source release and are covered by the same COPYING.
+
+Upstream:  https://gitlab.xiph.org/xiph/rnnoise  (mirror https://github.com/xiph/rnnoise)
+Version:   tag v0.1.1, commit 6cbfd53eb348a8d394e0757b4025c6ded34eb2b6
+           (model of 2018 = commit 231b9c0 «Modularizing the RNN model»: ~425 KB of
+           int8 weights in src/rnn_data.c, nothing to download at build time)
+
+Copied unchanged: include/rnnoise.h, src/*.c src/*.h (without rnn_reader.c,
+rnn_train.py, compile.sh), COPYING, AUTHORS, README.
+
+Why v0.1.1 and not the 2024/2025 model (v0.2, model 0a8755f8…, 58 MB download):
+measured in YA-CONTEST (native/rnnoise/README.md) the new model removes SSB speech
+whose low end is cut at 250–300 Hz, as every SSB receive filter does (gain −18…−20 dB
+and STOI 0.05–0.16 on clean speech); the 2018 model keeps it (STOI 0.998).

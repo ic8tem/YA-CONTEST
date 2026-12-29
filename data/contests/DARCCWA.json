@@ -1,0 +1,119 @@
+{
+ "id": "DARCCWA",
+ "name": "DARC CW Ausbildungscontest",
+ "cabrillo": "AUSBILDUNG",
+ "sponsor": "DARC (Deutscher Amateur-Radio-Club)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/cwa/darc-cwa-ausschreibung/",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE, è quello di DXLog)",
+ "when": "secondo martedì del terzo mese di ogni trimestre, 18:00–18:59 UTC (2026: 10 marzo, 9 giugno, 8 settembre, 8 dicembre) (2027: 9 marzo, 8 giugno, 7 settembre, 7 dicembre, dal calendario DARC Conteste 2027)",
+ "modes": [
+  "CW"
+ ],
+ "bands": [
+  "80"
+ ],
+ "dupe": "contest",
+ "stationTypes": {
+  "DL": {
+   "countries": [
+    "DL"
+   ]
+  },
+  "DOK": {
+   "field": "dok",
+   "regex": "^(?!NM$)[0-9]*[A-Z]"
+  }
+ },
+ "sent": {
+  "DL": [
+   "rst",
+   "section"
+  ],
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "DL": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "dok",
+    "kind": "text",
+    "label": "DOK (NM = non socio)"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "dok",
+   "source": "rcvd:dok",
+   "per": "contest",
+   "label": "DOK",
+   "when": {
+    "his": "DOK"
+   }
+  },
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest di addestramento CW di un'ora sugli 80 m, velocità consigliata 12–22 WPM. Ogni stazione una sola volta. Scambio: tedeschi RST + DOK (in Stazione › Sezione) o NM se non soci; fuori DL RST + progressivo da 001. 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta (NM non vale). Punteggio = punti × moltiplicatori. Unica classe SOP LP, un solo apparato, max 100 W. Log Cabrillo via https://dxhf2.darc.de/~accwlog/upload.cgi entro 7 giorni.",
+ "rules": {
+  "source": "DARC CW Ausbildungscontest, Ausschreibung (termini 2026), https://www.darc.de/der-club/referate/conteste/cwa/darc-cwa-ausschreibung/, verificato il 2026-12-20",
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "SOP-LP",
+    "label": "Singolo operatore bassa potenza, un solo apparato (max 100 W)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "80M",
+    "mode": "CW",
+    "powerMaxW": 100,
+    "notes": "Contest di addestramento: velocità CW tra 12 e 22 WPM. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~accwlog/upload.cgi",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo elettronico, formato Cabrillo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

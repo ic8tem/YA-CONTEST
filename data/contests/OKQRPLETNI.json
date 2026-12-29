@@ -1,0 +1,101 @@
+{
+ "id": "OKQRPLETNI",
+ "name": "Letní QRP závod na VKV (ČAV)",
+ "cabrillo": "OK-QRP-LETNI",
+ "sponsor": "ČAV – Českoslovenští amatéři vysílači",
+ "rulesUrl": "https://ok5cav.cz/index.php/letni-qrp-zavod-pravidla/",
+ "rulesVersion": "Letní QRP závod – podmínky valide dal 1° luglio 2011 (pagina ČAV pubblicata il 17-09-2021) · verificato il 2026-12-21",
+ "when": "domenica del primo weekend completo di agosto, 07:00–13:00 UTC (2027: 8 agosto)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest QRP estivo internazionale a 144 MHz indetto dai ČAV (Českoslovenští amatéři vysílači), con risultati ogni anno (2026 compreso); dal 2015 chiamato anche «OK QRP závod – Memoriál Karla Běhounka, OK1AIJ». Categorie 144 MHz SO (un operatore senza alcun aiuto: apparati, antenne, log, packet/internet) e MO. Modi CW e fonia secondo le raccomandazioni IARU R1. I QSO con stazioni che cambiano QTH durante il contest (rover /R) valgono 0 punti (il programma non li riconosce). Stazione in un posto qualsiasi, tutta entro un cerchio di 500 m, senza cambiare posto; vietati RX/TX remoti; un segnale per volta; più stazioni possono trasmettere dallo stesso posto. Potenza massima 10 W (somma degli stadi finali). Non valgono EME, cross-band e ripetitori. Una stazione una sola volta per banda; i doppi vanno segnati (RPT, DUPE) a 0 punti. DX cluster, chat e telefono non limitati. Scambio: RS(T) + progressivo da 001 + locatore WW; anche chi non partecipa deve passare il codice completo; 000 non è un progressivo valido (QSO annullato). Punti: 1 per km (111,2 km/grado, WGS-84), 1 punto nello stesso locatore; nessun moltiplicatore. QSO annullato per qualsiasi errore nel codice ricevuto o orario sbagliato di oltre 10 minuti. Log EDI (REG1TEST) oppure cartaceo (fotocopia leggibile o scansione con i punti segnati), via e-mail a qrp@seznam.cz o per posta a Miroslav Bečev, Neustupného 1831, 155 00 Praha 5. Log entro il 7° giorno. Lo stesso giorno c'è il Závod mládeže del ČRK (07–13 UTC).",
+ "rules": {
+  "source": "ČAV, Letní QRP závod, https://ok5cav.cz/index.php/letni-qrp-zavod-pravidla/, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Letní QRP závod: solo CW e fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "SO",
+    "label": "144 MHz singolo operatore QRP (≤10 W)",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Un solo operatore senza alcun aiuto esterno."
+   },
+   {
+    "id": "MO",
+    "label": "144 MHz multi-operatore QRP (≤10 W)",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "power": "QRP",
+    "powerMaxW": 10,
+    "notes": "Tutte le altre stazioni."
+   }
+  ],
+  "submission": {
+   "method": "email",
+   "address": "qrp@seznam.cz",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log EDI o cartaceo entro il 7° giorno via e-mail a qrp@seznam.cz o per posta a Miroslav Bečev, Neustupného 1831, 155 00 Praha 5."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ },
+ "qrpMaxW": 10
+}

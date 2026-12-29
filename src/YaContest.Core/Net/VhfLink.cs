@@ -1,0 +1,162 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Collegamento locale con il modulo VHF (YA-CONTEST-VHF, secondo eseguibile per il secondo schermo).
+// JSON a righe su TCP 127.0.0.1:12071, solo loopback. Il principale fa da server:
+//   → {"t":"hello","myCall","myLoc","contest","session","bands":[..],"band","freqKHz","qsos":[{"call","loc","band"}]}  appena il modulo si collega
+//   → {"t":"qso","call","loc","band"}   ogni QSO registrato (non i doppi)
+//   → {"t":"band","band","freqKHz"}      quando cambia la banda
+//   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
+//   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
+//   → {"t":"rotaz","az"}                 azimut attuale del rotore (quando cambia di almeno 1°; anche "rotorAz" nell'hello)
+//   → {"t":"spot","call","loc","freqKHz","time"}  spot del cluster da 50 MHz in su (loc = locatore nel commento o "")
+//   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
+//   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
+//   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
+//   ← {"t":"sked","call","loc","freqKHz","mode","rotate","longPath"}  clic su uno sked: QSY (frequenza vera), modo,
+//                                        nominativo e locatore nel campo, rotore verso il locatore (se chiesto)
+//   ← {"t":"skedalert","call","freqKHz","mode","time","stage"}  sked fra un minuto ("before") o adesso ("at")
+//                                        un principale più vecchio ignora i tipi che non conosce (e viceversa)
+//   panadapter nel modulo (proprietà dell'SDR, stato della radio, etichette, QSY/split, skimmer): vedi VhfLinkPan.cs
+// Il modulo VHF capisce che il principale è avviato perché questa porta risponde. YA_VHF_PORT (solo prove) cambia
+// la porta in entrambi, per due copie sulla stessa macchina.
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace YaContest.Core.Net;
+
+public sealed class VhfLinkQso
+{
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("loc")] public string Loc { get; set; } = "";
+    [JsonPropertyName("band")] public string Band { get; set; } = "";
+}
+
+public sealed class VhfLinkHello
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "hello";
+    [JsonPropertyName("myCall")] public string MyCall { get; set; } = "";
+    [JsonPropertyName("myLoc")] public string MyLoc { get; set; } = "";
+    [JsonPropertyName("contest")] public string Contest { get; set; } = "";
+    /// <summary>Nome del file del log aperto (senza cartella né estensione): gli sked si salvano per sessione.</summary>
+    [JsonPropertyName("session")] public string Session { get; set; } = "";
+    [JsonPropertyName("bands")] public List<string> Bands { get; set; } = new();
+    [JsonPropertyName("band")] public string Band { get; set; } = "";
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("qsos")] public List<VhfLinkQso> Qsos { get; set; } = new();
+    /// <summary>Azimut del rotore se ce n'è uno configurato (null = nessun rotore o posizione non nota).</summary>
+    [JsonPropertyName("rotorAz")] public double? RotorAz { get; set; }
+}
+
+/// <summary>Stazione che nella chat ON4KST ha scritto una frequenza (es. "QRV 144.300"): va sul panadapter.</summary>
+public sealed class VhfLinkKstSpot
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "kstfreq";
+    [JsonPropertyName("call")] public string Call { get; set; } = "";
+    [JsonPropertyName("loc")] public string Loc { get; set; } = "";
+    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
+    [JsonPropertyName("text")] public string Text { get; set; } = "";
+    /// <summary>Ora UTC del messaggio (ISO 8601).</summary>
+    [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
+}
+
+public sealed class VhfLinkServer : IDisposable
+{
+    public const int DefaultPort = 12071;
+    /// <summary>Porta in uso: <see cref="DefaultPort"/>, oppure YA_VHF_PORT solo per le prove (due copie sulla stessa macchina).</summary>
+    public static int Port => int.TryParse(Environment.GetEnvironmentVariable("YA_VHF_PORT"), out var p) && p is > 1024 and < 65536 ? p : DefaultPort;
+    readonly Func<VhfLinkHello> _hello;
+    readonly int _port;
+    TcpListener? _listener;
+    readonly List<(TcpClient C, StreamWriter W)> _clients = new();
+    readonly object _lock = new();
+    CancellationTokenSource? _cts;
+
+    /// <summary>Comando arrivato dal modulo VHF (t = "call" | "rotor"), sul thread di rete.</summary>
+    public event Action<string, JsonElement>? Command;
+    /// <summary>Un modulo si è scollegato (sul thread di rete): chi aveva l'SDR in prestito lo lascia.</summary>
+    public event Action? ClientDropped;
+    public int Clients { get { lock (_lock) return _clients.Count; } }
+
+    public VhfLinkServer(Func<VhfLinkHello> hello, int port = 0) { _hello = hello; _port = port > 0 ? port : Port; }
+
+    public void Start()
+    {
+        _cts = new CancellationTokenSource();
+        _listener = new TcpListener(IPAddress.Loopback, _port);
+        _listener.Start();
+        _ = AcceptLoop(_cts.Token);
+    }
+
+    async Task AcceptLoop(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            TcpClient c;
+            try { c = await _listener!.AcceptTcpClientAsync(ct); } catch { return; }
+            var w = new StreamWriter(c.GetStream(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
+            lock (_lock) _clients.Add((c, w));
+            try { Write(w, _hello()); } catch { Drop(c); continue; }
+            _ = ReadLoop(c, ct);
+        }
+    }
+
+    async Task ReadLoop(TcpClient c, CancellationToken ct)
+    {
+        try
+        {
+            using var r = new StreamReader(c.GetStream(), Encoding.UTF8);
+            while (!ct.IsCancellationRequested)
+            {
+                var line = await r.ReadLineAsync().WaitAsync(ct);
+                if (line == null) break;
+                if (line.Length == 0 || line.Length > 4096) continue;
+                try
+                {
+                    using var doc = JsonDocument.Parse(line);
+                    if (doc.RootElement.TryGetProperty("t", out var t) && t.GetString() is { } kind) Command?.Invoke(kind, doc.RootElement.Clone());
+                }
+                catch (JsonException) { }
+            }
+        }
+        catch { }
+        Drop(c);
+    }
+
+    void Drop(TcpClient c)
+    {
+        int n;
+        lock (_lock) n = _clients.RemoveAll(x => x.C == c);
+        try { c.Dispose(); } catch { }
+        if (n > 0) ClientDropped?.Invoke();
+    }
+
+    static void Write(StreamWriter w, object msg) => w.WriteLine(JsonSerializer.Serialize(msg, msg.GetType()));
+
+    void Broadcast(object msg)
+    {
+        List<(TcpClient C, StreamWriter W)> l;
+        lock (_lock) l = _clients.ToList();
+        foreach (var (c, w) in l) { try { lock (w) Write(w, msg); } catch { Drop(c); } }
+    }
+
+    public void SendQso(string call, string loc, string band) => Broadcast(new { t = "qso", call, loc, band });
+    public void SendBand(string band, double freqKHz) => Broadcast(new { t = "band", band, freqKHz });
+    public void SendDx(string call) => Broadcast(new { t = "dx", call });
+    /// <summary>Azimut attuale del rotore (per «chi è nel mio fascio»).</summary>
+    public void SendRotor(double az) => Broadcast(new { t = "rotaz", az = Math.Round(az, 1) });
+    /// <summary>Spot del cluster da 50 MHz in su, con il locatore se il commento lo dice.</summary>
+    public void SendSpot(string call, string loc, double freqKHz, DateTime timeUtc) => Broadcast(new { t = "spot", call, loc, freqKHz, time = timeUtc });
+    /// <summary>Messaggio qualsiasi a tutti i moduli collegati (panadapter: rig, panspots, sdrgrant, sdrrevoke).</summary>
+    public void Send(object msg) => Broadcast(msg);
+    /// <summary>Nuovo contest aperto: si rimanda l'hello completo.</summary>
+    public void SendHello() => Broadcast(_hello());
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        try { _listener?.Stop(); } catch { }
+        lock (_lock) { foreach (var (c, _) in _clients) try { c.Dispose(); } catch { } _clients.Clear(); }
+    }
+}

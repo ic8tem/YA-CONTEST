@@ -1,0 +1,110 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="YaContest.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
+    </Style>
+    <Style Selector="TextBox.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
+    </Style>
+    <Style Selector="DataGrid.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource YaMonoFont}"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Padding" Value="8,0,0,0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="MinHeight" Value="28"/>
+    </Style>
+    <Style Selector="TextBlock.h">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource YaMuted}"/>
+    </Style>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="{DynamicResource YaPanel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource YaBorder}"/>
+      <Setter Property="BorderThickness" Value="0,0,1,1"/>
+    </Style>
+    <Style Selector="Button.fk">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Padding" Value="6,3"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="MinHeight" Value="26"/>
+    </Style>
+    <!-- TX dentro il testo libero RTTY: rosso, come in trasmissione -->
+    <Style Selector="Button.tx /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#D92D20"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.tx:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F04438"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.tx:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#A3170C"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <!-- Ricevi / Trasmetti QTC: acceso quello della sessione aperta -->
+    <Style Selector="Button.on /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#12873F"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="DataGridCell">
+      <Setter Property="MinHeight" Value="20"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <!-- barra dei menu sulla barra scura (come la barra blu di NBMODES): voci principali coi testi della barra -->
+    <Style Selector="Menu.bar > MenuItem">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:selected /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:open /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource YaBarBtn}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
+    <Style Selector="Menu.bar > MenuItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource YaBarText}"/>
+    </Style>
+  </Application.Styles>
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="YaMonoFont">avares://YA-CONTEST/Assets/Fonts#Roboto Mono</FontFamily>
+      <FontFamily x:Key="YaSansFont">avares://YA-CONTEST/Assets/Fonts#Inter</FontFamily>
+      <!-- colori dei temi: Themes.cs (i sei temi di NBMODES-IC8TEM) li imposta all'avvio e a ogni cambio dal menu
+           Visualizza › Tema; qui solo i valori di partenza del tema «Notte» -->
+      <SolidColorBrush x:Key="YaBg" Color="#0B1220"/>
+      <SolidColorBrush x:Key="YaBar" Color="#060B16"/>
+      <SolidColorBrush x:Key="YaBarBorder" Color="#24314F"/>
+      <SolidColorBrush x:Key="YaBarText" Color="#DBE4F5"/>
+      <SolidColorBrush x:Key="YaBarMuted" Color="#7F8DB0"/>
+      <SolidColorBrush x:Key="YaBarBtn" Color="#2E4870"/>
+      <SolidColorBrush x:Key="YaStrip" Color="#1A2640"/>
+      <SolidColorBrush x:Key="YaPanel" Color="#121B2E"/>
+      <SolidColorBrush x:Key="YaBorder" Color="#24314F"/>
+      <SolidColorBrush x:Key="YaText" Color="#DBE4F5"/>
+      <SolidColorBrush x:Key="YaMuted" Color="#7F8DB0"/>
+      <SolidColorBrush x:Key="YaMult" Color="#FFB340"/>
+      <SolidColorBrush x:Key="YaMult1" Color="#FF6B6B"/>
+      <SolidColorBrush x:Key="YaMult2" Color="#3DDC84"/>
+      <SolidColorBrush x:Key="YaMultBg" Color="#4A3A1A"/>
+      <SolidColorBrush x:Key="YaNew" Color="#5FA8FF"/>
+      <SolidColorBrush x:Key="YaNewBg" Color="#162846"/>
+      <SolidColorBrush x:Key="YaDupe" Color="#7584A8"/>
+      <SolidColorBrush x:Key="YaInput" Color="#121B2E"/>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

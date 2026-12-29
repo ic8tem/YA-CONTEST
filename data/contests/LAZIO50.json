@@ -1,0 +1,145 @@
+{
+ "id": "LAZIO50",
+ "name": "Contest Lazio 50 MHz",
+ "cabrillo": "LAZIO-50",
+ "sponsor": "ARI Roma",
+ "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8659.html",
+ "rulesVersion": "Trofeo ARI – Contest Lazio 50 MHz 2026 (26 aprile 2026, pagina ufficiale ARI) · verificato il 2026-12-21; edizione 2027 non pubblicata e assente dal calendario ARI VHF & Up 2027 e dal Trofeo ARI 50 MHz 2027",
+ "when": "una domenica di aprile, 08:00–14:00 UTC (2026: 26 aprile, una settimana dopo il Contest Lazio 144/432); nel calendario ARI 2027 non compare",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "6"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "ari"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Gara del Trofeo ARI 50 MHz 2026 organizzata da ARI Roma (manager I0XJ); il regolamento integra quello generale dei Trofei ARI 50 MHz. 08:00–14:00 UTC, solo CW e SSB secondo il band plan IARU R1 (CW 50,030–50,100; CW-SSB 50,100–50,300; 50,100–50,130 solo QSO intercontinentali); niente digitali, ripetitori, transponder, satelliti, EME. Scambio RS(T) + progressivo + locatore a 6 caratteri. Punteggio 1 punto per km, senza moltiplicatori e — diversamente dal Contest Lazio 144/432 — senza coefficienti di area. Categorie 6F fisse e 6P portatili. Vietato cambiare nominativo (il /call-area, se usato, va mantenuto per tutta la gara); lo stesso operatore non può partecipare sia con il nominativo di Sezione sia con il proprio. Dal regolamento generale dei Trofei: QSO con nominativi italiani /P o /M non validi. I soci ARI del Lazio indicano la Sezione: il Trofeo delle Sezioni ARI del Lazio somma i 10 migliori risultati di ogni Sezione (almeno 3 OM) nelle tornate 50, 144 e 432 MHz (25, 23, 21, 18, 16, poi un punto in meno), × il numero di contest con partecipanti della Sezione: classifica non calcolata dal programma. Premi: targa ai primi tre di ogni categoria. Il regolamento 2027 non è ancora pubblicato e la gara non è nel calendario ARI 2027 né tra le gare del Trofeo ARI 50 MHz 2027. Distanza come QARTest (metodo 'ari'). Il nome del contest nel Cabrillo non è indicato (log solo EDI).",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IT9",
+    "IG9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "rules": {
+  "source": "Trofeo ARI – Contest Lazio 50 MHz 2026, https://www.ari.it/contest-vhf-up/trofei-ari/8659.html (ARI Roma, contest manager I0XJ), con il regolamento generale Trofeo ARI 50 MHz 2026 https://contest.ari.it/rules/regoltrofeiari50mhz2026.pdf; verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Trofei ARI: i QSO con nominativi italiani /P o /M non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Lazio 50 MHz: solo CW e SSB, i QSO in modi digitali non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Lazio 50 MHz: solo CW e SSB"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "6F",
+    "label": "Stazioni fisse",
+    "band": "6M",
+    "notes": "Codice 6F da scrivere in PSect del file EDI."
+   },
+   {
+    "id": "6P",
+    "label": "Stazioni portatili",
+    "band": "6M",
+    "notes": "Codice 6P in PSect. Alimentazione autonoma, niente immobili o prefabbricati (ammessi roulotte, tenda, auto, camper), niente antenne installate in modo permanente; altrimenti classificata come fissa (6F). A differenza del Contest Lazio 144/432 il regolamento 50 MHz non pone un limite di potenza ai portatili."
+   }
+  ],
+  "segments": [
+   {
+    "band": "6",
+    "mode": "CW",
+    "minKHz": 50030,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Contest Lazio 50 MHz: band plan IARU R1, CW 50,030–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "mode": "SSB",
+    "minKHz": 50100,
+    "maxKHz": 50300,
+    "forbidden": false,
+    "reason": "Contest Lazio 50 MHz: band plan IARU R1, SSB 50,100–50,300 MHz"
+   },
+   {
+    "band": "6",
+    "minKHz": 50100,
+    "maxKHz": 50130,
+    "forbidden": true,
+    "reason": "Contest Lazio 50 MHz: 50,100–50,130 MHz solo per QSO intercontinentali"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it/index_trofei.php",
+   "deadlineDays": 3,
+   "format": "edi",
+   "notes": "Log EDI entro 3 giorni dal contest con il Log-Contest-Robot del sito ARI (VUSHF – Contest – Trofei ARI – Upload e Classifiche – 50 MHz); conferma automatica via email, reinvio possibile entro la scadenza. Dal regolamento generale dei Trofei: RCall, RHBBS (email), SAnte, SPowe (solo numero) obbligatori, PSect = 6F o 6P, TDate uguale alla data del contest. I soci ARI del Lazio indicano nel log nome o sigla della Sezione. QSO annullati per errore di nominativo, locatore, rapporto, progressivo, orario oltre 10 minuti o doppio non dichiarato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

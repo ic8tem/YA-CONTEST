@@ -1,0 +1,229 @@
+{
+ "id": "ALPEADRIA",
+ "name": "Alpe Adria VHF / UHF-SHF",
+ "cabrillo": "ALPEADRIA",
+ "sponsor": "ARI, ÖVSV, HRS, ZRS",
+ "rulesUrl": "https://contest.ari.it/regolamenti.php",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-19; confrontato con la pagina ÖVSV contestalpeadria (date 2027) e i regolamenti ÖVSV VHF 2026 / UHF-SHF 2019 il 2026-12-21",
+ "when": "VHF: domenica del primo weekend completo di agosto 06:00–13:59Z (2026: 2/8; 2027: 8/8); UHF-SHF: domenica del terzo weekend completo di giugno 07:00–14:59Z (2026: 21/6; 2027: 20/6)",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "rules": {
+  "source": "Regolamenti Contest Alpe Adria VHF 2026 e Alpe Adria UHF-SHF 2026 (ARI-OVSV-HRS-ZRS), https://contest.ari.it/rules/regolamentoalpeadriavhf2026.pdf e https://contest.ari.it/rules/regolamentocontestalpeadriauhf2026.pdf, verificato il 2026-12-20; per il resto vale il regolamento IARU Regione 1",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Alpe Adria: non sono validi i QSO con nominativi italiani /P o /M (usare il nominativo con la call-area, es. IU0XYZ/1)"
+   }
+  ],
+  "timing": {
+   "durationHours": 8
+  },
+  "categories": [
+   {
+    "id": "VHF-A",
+    "label": "VHF cat. A – fisse e portatili, potenza da licenza",
+    "band": "2M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "VHF-B",
+    "label": "VHF cat. B – solo CW, fisse e portatili, potenza da licenza",
+    "band": "2M",
+    "mode": "CW"
+   },
+   {
+    "id": "VHF-C",
+    "label": "VHF cat. C – fisse e portatili, massimo 100 W",
+    "band": "2M",
+    "mode": "MIXED",
+    "powerMaxW": 100
+   },
+   {
+    "id": "VHF-D",
+    "label": "VHF cat. D – portatili QRP (5 W) sopra 1000 m s.l.m.",
+    "power": "QRP",
+    "band": "2M",
+    "mode": "MIXED",
+    "powerMaxW": 5,
+    "notes": "Apparati e antenne portatili, alimentazione indipendente dalla rete, niente installazioni preesistenti; montaggio non prima di 24 ore dall'inizio."
+   },
+   {
+    "id": "VHF-YOUNG",
+    "label": "VHF classifica YOUNG (meno di 25 anni)",
+    "band": "2M",
+    "notes": "In aggiunta a una delle categorie A–D; nel file EDI PClub=YOUNG."
+   },
+   {
+    "id": "UHF-A",
+    "label": "UHF-SHF cat. A – 70 cm (432 MHz)",
+    "band": "432",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-B",
+    "label": "UHF-SHF cat. B – 23 cm (1,2 GHz)",
+    "band": "1.2G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-C",
+    "label": "UHF-SHF cat. C – 13 cm (2,3 GHz)",
+    "band": "2.3G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-D",
+    "label": "UHF-SHF cat. D – 9 cm (3,4 GHz), non ammessa in Italia",
+    "band": "3.4G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-E",
+    "label": "UHF-SHF cat. E – 6 cm (5,7 GHz)",
+    "band": "5.7G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-F",
+    "label": "UHF-SHF cat. F – 3 cm (10 GHz)",
+    "band": "10G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-G",
+    "label": "UHF-SHF cat. G – 1,2 cm (24 GHz)",
+    "band": "24G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-H",
+    "label": "UHF-SHF cat. H – 6 mm (47 GHz)",
+    "band": "47G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-I",
+    "label": "UHF-SHF cat. I – 4 mm (76 GHz)",
+    "band": "75G",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-J",
+    "label": "UHF-SHF cat. J – 3 mm (120 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-K",
+    "label": "UHF-SHF cat. K – 2 mm (136 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-L",
+    "label": "UHF-SHF cat. L – 1 mm (248 GHz)",
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+   },
+   {
+    "id": "UHF-YOUNG",
+    "label": "UHF-SHF classifica YOUNG (meno di 25 anni, 70 cm)",
+    "band": "432",
+    "notes": "Nel file EDI PClub=YOUNG."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144000,
+    "maxKHz": 144399,
+    "forbidden": false,
+    "reason": "Alpe Adria VHF: solo 144,000–144,399 MHz secondo il regolamento ARI 2026 (la versione inglese ÖVSV 2026 scrive 144,025–144,400 MHz); QRP da 144,350 in su, QRO sotto: raccomandazione"
+   },
+   {
+    "band": "70cm",
+    "mode": "FM",
+    "minKHz": 430000,
+    "maxKHz": 440000,
+    "forbidden": true,
+    "reason": "Alpe Adria UHF: FM ammessa solo oltre 1 GHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://contest.ari.it",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Log EDI (standard IARU) dalla pagina Log-Upload (Altri Contest) entro 8 giorni. Log in ritardo o compilati male = control log. UHF-SHF: se i QSO doppi superano il 3% del totale il log è squalificato. Regolamento ÖVSV: chi abita in uno dei quattro paesi organizzatori manda il log al proprio contest manager nazionale (stazioni OE: upload su https://ukwauswertung.oevsv.at, scadenza secondo lunedì dopo la gara 00:00 UTC); gli altri per e-mail a uno degli organizzatori (oe8fnk at oevsv.at, alpeadria at hamradio.hr, alpeadria at ariudine.it, vhfctest at hamradio.si). Organizzatore di turno: 2026 ZRS, 2027 ÖVSV, 2028 HRS, 2029 ARI."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

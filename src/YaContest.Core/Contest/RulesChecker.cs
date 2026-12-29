@@ -1,0 +1,237 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Controlli del regolamento sul log intero (ContestRules, docs/REGOLE-SCHEMA.md): ore di attività e pause,
+// regola dei 10 minuti e cambi di banda, progressivi che crescono, QSO non ammessi, segmenti, scadenza d'invio.
+// Sono avvisi per l'operatore: il log resta com'è e lo giudica il log checker dell'organizzatore.
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+public static class RulesChecker
+{
+    /// <summary>Categoria del regolamento che corrisponde alla categoria Cabrillo scelta (es. "SINGLE-OP ALL HIGH").</summary>
+    public static CategoryRule? MatchCategory(ContestDefinition def, string cabrilloCategory)
+    {
+        if (def.Rules?.Categories is not { Count: > 0 } cats) return null;
+        var words = cabrilloCategory.ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+        int Score(CategoryRule c)
+        {
+            int n = 0;
+            foreach (var f in new[] { c.Operator, c.Transmitter, c.Power, c.Assisted, c.Band, c.Mode, c.Overlay })
+            {
+                if (string.IsNullOrEmpty(f)) continue;
+                if (words.Contains(f.ToUpperInvariant())) n += 2; else n -= 1;
+            }
+            if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
+            // sezioni con spazi nel nome (robot HRS: «Single 144 HP»): conta la stringa intera
+            else if (c.Id.Contains(' ') && (" " + cabrilloCategory.ToUpperInvariant() + " ").Contains(" " + c.Id.ToUpperInvariant() + " ")) n += 5;
+            return n;
+        }
+        var best = cats.OrderByDescending(Score).First();
+        return Score(best) > 0 ? best : null;
+    }
+
+    /// <summary>
+    /// Tempo di attività: i QSO separati da pause più corte di <paramref name="minOffMinutes"/> sono attività continua
+    /// (ogni QSO conta almeno un minuto); restituisce le ore di attività e le pause valide.
+    /// </summary>
+    public static (double Hours, List<(DateTime From, DateTime To)> Breaks) OperatingTime(IReadOnlyList<Qso> log, int minOffMinutes)
+    {
+        var t = log.Select(q => q.TimeUtc).OrderBy(x => x).ToList();
+        var breaks = new List<(DateTime, DateTime)>();
+        if (t.Count == 0) return (0, breaks);
+        double minutes = 1;
+        for (int i = 1; i < t.Count; i++)
+        {
+            var gap = (t[i] - t[i - 1]).TotalMinutes;
+            if (minOffMinutes > 0 && gap >= minOffMinutes) { breaks.Add((t[i - 1], t[i])); minutes += 1; }
+            else minutes += Math.Max(gap, 0);
+        }
+        return (minutes / 60.0, breaks);
+    }
+
+    /// <summary>Violazioni della regola dei 10 minuti: QSO su un'altra banda prima di 10 minuti dal primo QSO sulla banda corrente.</summary>
+    public static List<Qso> TenMinuteViolations(IReadOnlyList<Qso> log)
+    {
+        var bad = new List<Qso>();
+        string? band = null; DateTime since = DateTime.MinValue;
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            if (band == null) { band = q.Band; since = q.TimeUtc; continue; }
+            if (q.Band == band) continue;
+            if ((q.TimeUtc - since).TotalMinutes < 10) bad.Add(q);
+            else { band = q.Band; since = q.TimeUtc; }
+        }
+        return bad;
+    }
+
+    /// <summary>Ore d'orologio con più cambi di banda di <paramref name="max"/>.</summary>
+    public static List<(DateTime Hour, int Changes)> BandChangesOver(IReadOnlyList<Qso> log, int max)
+    {
+        var res = new List<(DateTime, int)>();
+        string? band = null;
+        var perHour = new Dictionary<DateTime, int>();
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            if (band != null && q.Band != band)
+            {
+                var h = new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc);
+                perHour[h] = perHour.GetValueOrDefault(h) + 1;
+            }
+            band = q.Band;
+        }
+        foreach (var (h, n) in perHour.OrderBy(k => k.Key)) if (n > max) res.Add((h, n));
+        return res;
+    }
+
+    /// <summary>Progressivi ricevuti che non crescono, per nominativo. <paramref name="serialIndex"/> dà la posizione del
+    /// progressivo nello scambio ricevuto (dal campo di tipo «serial»); senza, il primo numero che non sia un RST.</summary>
+    /// <summary>Singolo operatore: QSO in cui si torna a una banda dopo un QSO su un'altra, tutto entro lo stesso minuto (A, B, A):
+    /// segno di trasmissione su due bande in contemporanea. Un solo cambio di banda nel minuto è normale.</summary>
+    public static List<Qso> SingleOpOverlaps(IReadOnlyList<Qso> log)
+    {
+        var q = log.OrderBy(x => x.TimeUtc).ToList();
+        var bad = new List<Qso>();
+        for (int i = 2; i < q.Count; i++)
+            if (q[i].Band == q[i - 2].Band && q[i - 1].Band != q[i].Band && (q[i].TimeUtc - q[i - 2].TimeUtc).TotalSeconds < 60) bad.Add(q[i]);
+        return bad;
+    }
+
+    public static List<Qso> SerialNotIncreasing(IReadOnlyList<Qso> log, Func<Qso, int>? serialIndex = null, bool perBand = false)
+    {
+        var bad = new List<Qso>();
+        var last = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        {
+            int? nr = null;
+            var i = serialIndex?.Invoke(q) ?? -1;
+            if (i >= 0) { if (i < q.RcvdExch.Length && int.TryParse(q.RcvdExch[i], out var v)) nr = v; }
+            else nr = q.RcvdExch.Where(e => !IsRst(e)).Select(e => int.TryParse(e, out var v) ? v : (int?)null).FirstOrDefault(v => v != null);
+            if (nr is not int n) continue;
+            // VHF e oltre: il progressivo riparte da 001 su ogni banda, quindi si confronta per stazione e banda
+            var key = perBand ? q.Call + "|" + q.Band : q.Call;
+            if (last.TryGetValue(key, out var prev) && n <= prev) bad.Add(q);
+            last[key] = n;
+        }
+        return bad;
+    }
+
+    static bool IsRst(string? e) => e != null && (e.Length == 2 || e.Length == 3) && e[0] >= '1' && e[0] <= '5' && e[1] >= '1' && e[1] <= '9' && (e.Length == 2 || e[2] >= '1' && e[2] <= '9');
+
+    /// <summary>
+    /// Potenza mandata nello scambio (campo «power», come registrato nello scambio inviato di ogni QSO; senza QSO quella dei
+    /// dati della stazione) sopra <paramref name="maxW"/>: il valore più alto e quanti QSO; null se va bene o se il
+    /// contest non fa mandare la potenza. «KW»/«K» valgono 1000 W, «1K5» 1500 W.
+    /// </summary>
+    public static (string Text, int Count)? SentPowerOver(ScoringEngine engine, IReadOnlyList<Qso> log, double maxW)
+    {
+        int idx = engine.SentExchangeParts(1, Mode.CW).FindIndex(p => p.Kind == "power");
+        if (idx < 0) return null;
+        var vals = new List<(string Text, double W)>();
+        foreach (var q in log)
+        {
+            var t = (q.SentExch ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (idx < t.Length && ParsePower(t[idx]) is double w) vals.Add((t[idx].ToUpperInvariant(), w));
+        }
+        if (log.Count == 0 || vals.Count == 0)
+        {
+            var me = engine.SentExchangeParts(1, Mode.CW)[idx].Text;
+            if (ParsePower(me) is double w0) vals.Add((me, w0));
+        }
+        var bad = vals.Where(v => v.W > maxW + 1e-9).ToList();
+        if (bad.Count == 0) return null;
+        var top = bad.OrderByDescending(v => v.W).First();
+        return (top.Text, log.Count == 0 ? 0 : bad.Count);
+    }
+
+    /// <summary>Potenza scritta nello scambio in watt: «100», «1500», «KW»/«K» = 1000, «1K5» = 1500; null se non si legge.</summary>
+    public static double? ParsePower(string? s)
+    {
+        s = (s ?? "").Trim().ToUpperInvariant().Replace('T', '0').Replace('O', '0').Replace('N', '9');
+        if (s.EndsWith("W") && s.Length > 1 && char.IsDigit(s[0])) s = s[..^1];
+        if (double.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var w)) return w;
+        if (s is "K" or "KW") return 1000;
+        var m = System.Text.RegularExpressions.Regex.Match(s, @"^(\d+)K(\d*)$");
+        if (m.Success) return int.Parse(m.Groups[1].Value) * 1000 + (m.Groups[2].Value.Length > 0 ? int.Parse(m.Groups[2].Value) * Math.Pow(10, 3 - m.Groups[2].Value.Length) : 0);
+        return null;
+    }
+
+    /// <summary>Tutti gli avvisi del regolamento sul log, in testo per l'operatore.</summary>
+    public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null)
+    {
+        var def = engine.Def;
+        var r = def.Rules;
+        var msgs = new List<string>();
+        if (r == null) { msgs.Add("Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi."); return msgs; }
+        var valid = log.Where(q => q.Counts).ToList();
+        int xq = log.Count(q => q.XQso);
+        if (xq > 0) msgs.Add($"{xq} QSO segnati «Non contare»: 0 punti, nel Cabrillo escono come X-QSO.");
+        var cat = MatchCategory(def, cabrilloCategory);
+        if (r.Categories.Count > 0)
+            msgs.Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".");
+
+        // potenza inviata nello scambio (ARRL DX da fuori W/VE) oltre il massimo della categoria dichiarata
+        if (cat?.PowerMaxW is double maxW && SentPowerOver(engine, valid, maxW) is { } pw)
+            msgs.Add($"Potenza inviata {pw.Text} W, categoria {cat.Power ?? cat.Id} (max {maxW:0.#} W): controlla la potenza nei dati della stazione o la categoria ({pw.Count} QSO).");
+
+        // QSO non ammessi e fuori segmento
+        var forb = valid.Select(q => (q, why: engine.ForbiddenReason(q))).Where(t => t.why != null).ToList();
+        foreach (var g in forb.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
+        var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
+        foreach (var g in segs.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO fuori segmento: {g.Key}.");
+
+        // tempi: ore di attività e pause col metodo a minuti dei log checker (OperatingTimeCalc)
+        var lim = TimeLimits.For(def, cabrilloCategory);
+        if ((lim.HasHourLimit || lim.MinOffFromRules || lim.MaxOperatingPeriods != null) && log.Count > 0)
+        {
+            var now = contestEndUtc ?? log.Max(q => q.TimeUtc).AddDays(30);
+            lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;   // regola dei 10 minuti e cambi di banda: più sotto
+            var rep = OperatingTimeCalc.Compute(lim, log, null, null, now);
+            msgs.Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
+                + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
+            foreach (var w in rep.Warnings) msgs.Add(w);
+        }
+
+        // overlay con limite di ore dichiarato (Classic del CQ WW e del CQ WPX): punteggio delle sole ore che contano
+        if (OverlayScore.Compute(engine, log, cabrilloCategory) is { } ov) msgs.Add(ov.Text() + ".");
+
+        // singolo operatore nei contest VHF e oltre: una banda alla volta, fa fede l'orario del log
+        if ((cat?.Operator ?? (cabrilloCategory.Contains("SINGLE-OP", StringComparison.OrdinalIgnoreCase) ? "SINGLE-OP" : null)) == "SINGLE-OP" && def.Distance != null && def.Bands.Count > 1)
+        {
+            var par = SingleOpOverlaps(valid);
+            if (par.Count > 0) msgs.Add($"Singolo operatore: {par.Count} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {string.Join(", ", par.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.");
+        }
+
+        // multi-operatore
+        if (cat?.TenMinuteRule == true)
+        {
+            var ten = TenMinuteViolations(valid);
+            msgs.Add(ten.Count == 0 ? "Regola dei 10 minuti rispettata." : $"Regola dei 10 minuti: {ten.Count} QSO su un'altra banda prima dei 10 minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).");
+        }
+        if (cat?.MaxBandChangesPerHour is int mx)
+        {
+            var over = BandChangesOver(valid, mx);
+            msgs.Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h: {o.Changes}"))}).");
+        }
+
+        // scambio
+        if (r.Checks?.SerialIncreasing == true)
+        {
+            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand);
+            if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
+        }
+
+        if (r.Checks?.MixedExchange == true)
+        {
+            var mix = valid.Where(q => engine.MixedExchangeWarning(q) != null).ToList();
+            if (mix.Count > 0) msgs.Add($"{mix.Count} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {string.Join(", ", mix.Take(5).Select(q => q.Call + " " + string.Join(" ", q.RcvdExch)))}).");
+        }
+
+        // invio del log
+        if (r.Submission is { } sub)
+        {
+            var when = sub.DeadlineDays is int d && contestEndUtc is DateTime end ? $" entro il {end.AddDays(d):dd/MM/yyyy}" : sub.DeadlineDays is int d2 ? $" entro {d2} giorni dalla fine" : "";
+            msgs.Add($"Invio del log ({sub.Format.ToUpperInvariant()}): {sub.Method} {sub.Address}{when}." + (sub.Notes.Length > 0 ? " " + sub.Notes : ""));
+        }
+        return msgs;
+    }
+}

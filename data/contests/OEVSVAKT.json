@@ -1,0 +1,169 @@
+{
+ "id": "OEVSVAKT",
+ "name": "ÖVSV VHF/UHF/Mikrowellen Aktivitätskontest (Austria)",
+ "cabrillo": "OE-AKTIVITAET",
+ "sponsor": "ÖVSV (Österreichischer Versuchssenderverband), Referat Mikrowelle (OE8FNK)",
+ "rulesUrl": "https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/Mikrowellen-Referat-Downloads/Aktivitaetskontest-Adaption-der-Kontestregeln-ab-2022.pdf",
+ "rulesVersion": "Wettbewerbsregeln für den Aktivitätskontest (OE8FNK, «gültig ab 2021», adattamento 2022) + pagina ÖVSV contestsaktivitaet (date 2026) + elenco contest del robot mikrowelle.oevsv.at · verificato il 2026-12-21",
+ "when": "terza domenica di ogni mese (12 gare l'anno), 07:00–13:00 UTC; a giugno 07:00–15:00 UTC (il robot e la pagina 2026 riportano 07:00–14:59 / 15:00). 2027 (calcolate dalla regola, ÖVSV non ha ancora pubblicato il calendario 2027; coincidono con contestclock.com): 17/1, 21/2, 21/3, 18/4, 16/5, 20/6 (07–15), 18/7, 15/8, 19/9, 17/10, 21/11, 19/12",
+ "modes": [
+  "CW",
+  "SSB",
+  "AM",
+  "FM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm",
+  "6mm",
+  "4mm",
+  "2.5mm",
+  "2mm",
+  "1.2mm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "OE": {
+   "countries": [
+    "OE"
+   ]
+  },
+  "MOBILE": {
+   "callSuffixes": [
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Organizza il Referat Mikrowelle dell'ÖVSV (Fred Kuneth, OE8FNK; info mikrowelle@oevsv.at). Partecipano tutti i radioamatori licenziati, austriaci e stranieri, senza obbligo di iscrizione all'ÖVSV. Data: terza domenica di ogni mese, 07:00–13:00 UTC (giugno 07:00–15:00). Classi (ognuna con classifica propria, si può partecipare a tutte; la scelta delle frequenze è libera): 1) VHF low 6 m; 2) VHF 2 m; 3) UHF low 70 cm; 4) UHF high 23 + 13 cm; 5) MW low 3,4 + 5,7 + 10 + 24 GHz; 6) MW high 47 + 76 + 122 + 134 + 241 GHz; 7) Lichtsprechen (comunicazioni ottiche, banda non gestita dal programma). Il regolamento non prevede 70 MHz (4 m). Nel programma 2.5mm = 122 GHz, 2mm = 134 GHz, 1.2mm = 241 GHz. Scambio: RS(T) + progressivo + locatore a 6 caratteri. Ogni stazione una volta per banda. Punti: 1 punto per QSO, +1 se il corrispondente è in un altro «Großfeld», al massimo 2 punti per QSO; dagli esempi del regolamento (JN88–JN57 = 2 punti, JN88–JN88 = 1) il Großfeld è il quadrato del locatore a 4 caratteri. Nessun moltiplicatore per banda né punti extra per i QSO con l'estero. Il punteggio è calcolato dal server ÖVSV sul log caricato. LIMITE DEL PROGRAMMA: il motore non ha una condizione «quadrato a 4 caratteri diverso dal mio», quindi qui ogni QSO vale 1 punto e il +1 per il quadrato diverso NON è conteggiato (punteggio mostrato inferiore a quello ufficiale). Modi: tutte le modulazioni analogiche (CW, SSB, AM, FM), FM anche a larga banda (es. deviazione 12 o 50 kHz); simplex e duplex ammessi. Non ammessi ripetitori, transponder, crossband, EME e voce digitale. Digitale (MGM: FT8, FT4, JT65, Q65, MSK144…, nel log codice modo 7): ammesso solo nella classe 4 (23 e 13 cm), introdotto in prova nel 2022 e confermato dalla pagina ÖVSV («ab 2022»). Stazioni fisse o portatili; spostamento ammesso solo all'interno dello stesso locatore a 6 caratteri; il mobile (/M) non è ammesso. Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda. Potenza: secondo la classe di licenza. DX cluster e chat (ON4KST) ammessi; ammesso usare un ripetitore solo per concordare il QSY su una frequenza diretta. Per il resto valgono le regole IARU R1 VHF & up. Log: uno per banda in formato EDI (data, ora UTC, nominativo, rapporto e progressivo dati e ricevuti, proprio locatore e locatore del corrispondente), da caricare su https://mikrowelle.oevsv.at (anche aktivitaetskontest.oevsv.at) entro 8 giorni dalla gara alle 23:00 (UTC secondo il robot; nel 2026 il robot ha tenuto aperto l'upload 8–11 giorni). Lo stesso log EDI della UKW-Meisterschaft va bene senza modifiche. Valutazione mensile; classifica annuale per somma dei risultati mensili, separata per stazioni OE e «ohne OE» (internazionale). Premi: coppa ai primi 3 della classifica OE (se in una classe ci sono meno di 10 partecipanti solo al primo), diplomi agli altri; nella classifica internazionale diplomi secondo il budget. Il calendario contest ÖVSV 2026 riporta per febbraio il 22/2, ma la terza domenica era il 15/2 (come la pagina del contest e il robot). Il regolamento non indica categorie di potenza, sanzioni né scadenze per i reclami.",
+ "rules": {
+  "source": "Wettbewerbsregeln für den Aktivitätskontest (OE8FNK), https://www.oevsv.at/export/shared/.content/.galleries/Downloads_Referate/Mikrowellen-Referat-Downloads/Aktivitaetskontest-Adaption-der-Kontestregeln-ab-2022.pdf; pagina https://www.oevsv.at/funkbetrieb/contests-wettbewerbe/contestsaktivitaet/; robot https://mikrowelle.oevsv.at (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ],
+     "band": [
+      "6",
+      "2",
+      "70cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm",
+      "2.5mm",
+      "2mm",
+      "1.2mm"
+     ]
+    },
+    "reason": "Aktivitätskontest: modi digitali (MGM) validi solo nella classe 4 (23 e 13 cm)"
+   },
+   {
+    "when": {
+     "his": "MOBILE"
+    },
+    "reason": "Aktivitätskontest: il mobile (/M) non è ammesso"
+   }
+  ],
+  "timing": {
+   "durationHours": 6
+  },
+  "categories": [
+   {
+    "id": "1",
+    "label": "Classe 1 – VHF low 6 m",
+    "band": "6M",
+    "notes": "Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "2",
+    "label": "Classe 2 – VHF 2 m",
+    "band": "2M",
+    "notes": "Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "3",
+    "label": "Classe 3 – UHF low 70 cm",
+    "band": "432",
+    "notes": "Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "4",
+    "label": "Classe 4 – UHF high 23 + 13 cm",
+    "notes": "Comprende 1,3 e 2,3 GHz (due bande, nessun codice Cabrillo unico); unica classe in cui valgono anche i modi digitali (MGM). Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "5",
+    "label": "Classe 5 – MW low 3,4 + 5,7 + 10 + 24 GHz",
+    "notes": "Quattro bande, nessun codice Cabrillo unico. Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "6",
+    "label": "Classe 6 – MW high 47 + 76 + 122 + 134 + 241 GHz",
+    "notes": "Cinque bande, nessun codice Cabrillo unico (134 GHz è la banda «2mm» del programma). Single e multi operatore ammessi nella stessa classifica; una stazione può essere usata a turno da più singoli operatori; un operatore non può usare due nominativi sulla stessa banda."
+   },
+   {
+    "id": "7",
+    "label": "Classe 7 – Lichtsprechen (comunicazioni ottiche)",
+    "band": "LIGHT",
+    "notes": "Banda ottica: il programma non ha una banda per la luce."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://mikrowelle.oevsv.at",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un log EDI per banda caricato sul server ÖVSV (mikrowelle.oevsv.at o aktivitaetskontest.oevsv.at) entro 8 giorni dalla fine della gara, ore 23:00; il programma controlla i log per confronto incrociato. Per ricostruire un log cartaceo il regolamento suggerisce http://ok2kjt.net/edi/."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "id": "NAC",
+ "name": "NAC – NRAU Activity Contest, Open Class (EDR, Danimarca) 50 MHz–24 GHz",
+ "cabrillo": "NAC",
+ "sponsor": "EDR (Experimenterende Danske Radioamatører), VUSHF-udvalget, per conto della NRAU",
+ "rulesUrl": "https://vushf.dk/contest/rules/nac-open/",
+ "rulesVersion": "NAC Open Class rules «Valid from 1 January 2027» (ultimo aggiornamento 20/12/2026, https://vushf.dk/contest/rules/nac-open/, PDF https://vushf.dk/vushf/wp-content/uploads/2026/12/NAC-Open-rules-2027.pdf) + regole NAC OZ 2027 (https://vushf.dk/contest/rules/nac-oz/) + annuncio «Nye regler i NAC fra 2027» del 29/11/2026 · verificato il 2026-12-21",
+ "when": "ogni mese, 19:00–23:00 ora danese (18:00–22:00 UTC con l'ora solare CET, 17:00–21:00 UTC con l'ora legale CEST): 144 MHz 1° martedì, 432 MHz 2° martedì, 1,3 GHz 3° martedì, microonde (2,3 GHz e oltre) 4° martedì (non il 24 dicembre), 50 MHz 2° giovedì, 70 MHz 3° giovedì. 2027 (calcolate dalla regola, coincidono con il calendario NRAU per gennaio): 144 MHz 5/1, 2/2, 2/3, 6/4, 4/5, 1/6, 6/7, 3/8, 7/9, 5/10, 2/11, 7/12; 432 MHz 12/1, 9/2, 9/3, 13/4, 11/5, 8/6, 13/7, 10/8, 14/9, 12/10, 9/11, 14/12; 1,3 GHz 19/1, 16/2, 16/3, 20/4, 18/5, 15/6, 20/7, 17/8, 21/9, 19/10, 16/11, 21/12; microonde 26/1, 23/2, 23/3, 27/4, 25/5, 22/6, 27/7, 24/8, 28/9, 26/10, 23/11, 28/12; 50 MHz 14/1, 11/2, 11/3, 8/4, 13/5, 10/6, 8/7, 12/8, 9/9, 14/10, 11/11, 9/12; 70 MHz 21/1, 18/2, 18/3, 15/4, 20/5, 17/6, 15/7, 19/8, 16/9, 21/10, 18/11, 16/12",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "6",
+  "4",
+  "2",
+  "70cm",
+  "23cm",
+  "13cm",
+  "9cm",
+  "6cm",
+  "3cm",
+  "1.2cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru",
+  "bandFactor": {
+   "13cm": 2,
+   "9cm": 3,
+   "6cm": 4,
+   "3cm": 5,
+   "1.2cm": 6
+  }
+ },
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato WWL (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "NRAU Activity Contest (NAC), contest mensile di attività dei paesi nordici; la classe «Open» di EDR è per i radioamatori fuori da Åland, Danimarca, Finlandia, Islanda, Norvegia e Svezia (SM, LA e OH hanno regole e robot propri; esiste anche un NAC 28 MHz il 1° giovedì, non gestito qui). Differenze della classe nazionale danese «NAC OZ» (solo stazioni in Danimarca, https://vushf.dk/contest/rules/nac-oz/): stessi bande, giorni, scambio e punteggio, ma classi separate per potenza e operatori – Low Power sotto 100 W, High Power 100–1000 W; 50 MHz 1L/1H (single) 2L/2H (multi), 144 MHz 3L/3H/4L/4H, 432 MHz 5L/5H/6L/6H, 1,3 GHz 7S/7M (limite 250 W), 70 MHz 70, 2,3 GHz 72, 3,4 GHz 73, 5,7 GHz 74, 10 GHz 75, 24 GHz 76, 47 GHz 77, 76 GHz 78, 122 GHz 79; orario indicato come 19–23 «DNT» (dansk normal tid); internet solo per combinare e confermare i QSO; i log possono essere scelti a caso per il controllo incrociato, un errore nei dati ricevuti annulla il QSO e un log con lo stesso RS(T) in tutti i QSO può essere rifiutato; log entro l'8° giorno. Orario: 19:00–23:00 ora danese, quindi 18:00–22:00 UTC d'inverno e 17:00–21:00 UTC con l'ora legale (2027: ora legale dal 28/3 al 31/10). Bande e giorni: 144 MHz 1° martedì, 432 MHz 2° martedì, 1,3 GHz 3° martedì, 2,3 GHz e oltre 4° martedì (non il 24/12), 50 MHz 2° giovedì, 70 MHz 3° giovedì. Single e multi operatore nella stessa sezione; ogni banda è una gara con la sua sezione (PSect): 50 MHz 2X, 70 MHz 80, 144 MHz 4X, 432 MHz 6X, 1,3 GHz 7X, 2,3 GHz 82, 3,4 GHz 83, 5,7 GHz 84, 10 GHz 85, 24 GHz 86. Modi dal 2027: 50 e 70 MHz tutti i modi della licenza, digitali compresi, per tutta la gara; da 144 MHz in su nelle prime 2 ore solo SSB e CW (l'annuncio danese cita anche FM), nelle ultime 2 ore (21–23 ora danese) anche digitali (FT8, FT4, MSK144, Q65) in contest mode, perché da 144 MHz in su va scambiato il locatore a 6 caratteri; nei digitali si logga un rapporto RS (es. 59), non i dB; nell'EDI i QSO digitali hanno codice modo 7. Vietati QSO completamente automatici, ripetitori attivi ed EME; rispettare il band plan IARU R1. Ogni stazione vale una volta per banda (anche /A, /P): un QSO in CW/SSB e poi in digitale con la stessa stazione è un doppio. Scambio: RS(T) + locatore, nessun numero progressivo (quello del contest mode si può loggare); a 50 e 70 MHz basta il locatore a 4 caratteri. Il log deve contenere almeno un QSO con una stazione nordica in un quadrato che copre territorio nordico (JO65, JO66…); valgono anche i QSO con stazioni non nordiche. Punti: 1 per km + 500 punti bonus per ogni quadrato WWL (4 caratteri) lavorato; da 2,3 GHz km × moltiplicatore di banda (2,3 GHz ×2, 3,4 ×3, 5,7 ×4, 10 ×5, 24 ×6 «e così via»: per 47 GHz e oltre il valore non è indicato) + 500 per WWL. A 50 e 70 MHz la distanza è calcolata dal proprio locatore a 6 caratteri al centro del quadrato a 4 caratteri del corrispondente (il robot corregge i punti). LIMITI DEL PROGRAMMA: qui la distanza a 50/70 MHz è calcolata sul locatore completo ricevuto (differenza minima rispetto al robot); l'obbligo di almeno un QSO nordico non è controllato; il divieto dei digitali nelle prime 2 ore da 144 MHz in su è controllato solo tra 18:00 e 18:59 UTC (fascia comune a ora solare e legale), perché le condizioni orarie del programma non distinguono le stagioni. I doppi non vanno cancellati ma lasciati nel log a 0 punti: chi reclama punti per un doppio perde 10 volte i punti reclamati. Log solo EDI (REG1TEST), niente cartacei, da caricare sul robot EDR https://vushf.dk/contest con PBand (es. «144 MHz») e PSect corretti e orari UTC; il regolamento Open non indica la scadenza, quello OZ dice entro l'8° giorno dopo la gara (dopo il log è rifiutato). Classifica annuale sui 9 migliori contest; i primi 3 di ogni sezione ricevono l'EDR Contest Award. Risultati sul robot vushf.dk/contest (anni fino al 2026) e diplomi NAC 2025 pubblicati il 2/10/2026. Domande: nac@vushf.dk. Valgono anche le EDR Basic Contest Rules.",
+ "rules": {
+  "source": "NAC Open Class rules 2027 https://vushf.dk/contest/rules/nac-open/, NAC OZ https://vushf.dk/contest/rules/nac-oz/, annuncio https://vushf.dk/nye-regler-i-nac-fra-2027/, calendario NRAU https://nrau.net/events/nac-144-mhz/ (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "DIGI",
+      "RTTY",
+      "PSK"
+     ],
+     "band": [
+      "2",
+      "70cm",
+      "23cm",
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm"
+     ],
+     "utc": "18:00-18:59"
+    },
+    "reason": "NAC: da 144 MHz in su i modi digitali sono ammessi solo nelle ultime 2 ore (21–23 ora danese)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "NAC: da 144 MHz in su solo SSB e CW (e digitali nelle ultime 2 ore)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "2X",
+    "label": "50 MHz (PSect 2X)",
+    "band": "6M",
+    "notes": "Single e multi operatore insieme; tutti i modi, digitali compresi, per tutta la gara; locatore a 4 caratteri sufficiente."
+   },
+   {
+    "id": "80",
+    "label": "70 MHz (PSect 80)",
+    "band": "4M",
+    "notes": "Single e multi operatore insieme; tutti i modi, digitali compresi, per tutta la gara."
+   },
+   {
+    "id": "4X",
+    "label": "144 MHz (PSect 4X)",
+    "band": "2M",
+    "notes": "Single e multi operatore insieme; digitali solo nelle ultime 2 ore."
+   },
+   {
+    "id": "6X",
+    "label": "432 MHz (PSect 6X)",
+    "band": "432",
+    "notes": "Single e multi operatore insieme; digitali solo nelle ultime 2 ore."
+   },
+   {
+    "id": "7X",
+    "label": "1,3 GHz (PSect 7X)",
+    "band": "1.2G",
+    "notes": "Single e multi operatore insieme; digitali solo nelle ultime 2 ore."
+   },
+   {
+    "id": "82",
+    "label": "2,3 GHz (PSect 82)",
+    "band": "2.3G",
+    "notes": "Gara microonde del 4° martedì; km ×2."
+   },
+   {
+    "id": "83",
+    "label": "3,4 GHz (PSect 83)",
+    "band": "3.4G",
+    "notes": "Gara microonde del 4° martedì; km ×3."
+   },
+   {
+    "id": "84",
+    "label": "5,7 GHz (PSect 84)",
+    "band": "5.7G",
+    "notes": "Gara microonde del 4° martedì; km ×4."
+   },
+   {
+    "id": "85",
+    "label": "10 GHz (PSect 85)",
+    "band": "10G",
+    "notes": "Gara microonde del 4° martedì; km ×5."
+   },
+   {
+    "id": "86",
+    "label": "24 GHz (PSect 86)",
+    "band": "24G",
+    "notes": "Gara microonde del 4° martedì; km ×6."
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vushf.dk/contest",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Un log EDI (REG1TEST) per banda sul robot EDR; PBand e PSect devono corrispondere alla gara (es. PBand=144 MHz, PSect=4X), orari UTC, altrimenti il log è rifiutato. Scadenza: 8° giorno dopo la gara secondo le regole NAC OZ (le regole Open non la indicano). Nessun log cartaceo."
+  }
+ }
+}

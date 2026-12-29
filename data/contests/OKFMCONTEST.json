@@ -1,0 +1,136 @@
+{
+ "id": "OKFMCONTEST",
+ "name": "FM pohár / FM Contest (OK5KL)",
+ "cabrillo": "OK-FM-POHAR",
+ "sponsor": "FM pohár, valutazione OK5KL (sito OK1ZIA)",
+ "rulesUrl": "https://fmpohar.nagano.cz/prop.php",
+ "rulesVersion": "FM pohár – podmínky pro rok 2019 a další (con l'aggiunta del 10-04-2021), https://fmpohar.nagano.cz/prop.php · verificato il 2026-12-21",
+ "when": "ogni seconda sabato del mese, 10:00–12:00 ora locale ceca (09–11 UTC d'inverno, 08–10 UTC con l'ora legale). 2027: 9/1, 13/2, 13/3 (09–11 UTC); 10/4, 8/5, 12/6, 10/7, 14/8, 11/9, 9/10 (08–10 UTC); 13/11, 11/12 (09–11 UTC)",
+ "modes": [
+  "FM"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "squareRing"
+ },
+ "pointAdds": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "Contest mensile solo FM (ex «FM Contest», oggi «FM pohár»), valutato da OK5KL: seconda sabato di ogni mese 10–12 ora locale. Solo FM fonia sulle frequenze dirette: 145,200–145,5625 MHz e 433,400–433,575 MHz (passo 12,5 kHz consigliato); i QSO via ripetitore non valgono. Chiamata «Výzva FM pohár» o «Výzva závod». Scambio: RS + progressivo da 001 + locatore WW. Punti come nel Provozní aktiv: 2 nel proprio quadrato grande (4 caratteri), 3 negli 8 confinanti e 1 in più per ogni anello successivo; valgono solo QSO completi, anche con chi non partecipa. Nessun moltiplicatore: risultato = somma dei punti. Doppi: il regolamento non lo dice (il programma: una volta per banda). Categorie: I. 145 MHz QRP (≤5 W), II. 145 MHz QRO (>5 W), III. 433 MHz QRP, IV. 433 MHz QRO. Il rapporto si manda compilando il modulo «Přidat hlášení» su fmpohar.nagano.cz entro il mercoledì successivo (correzioni rimandando il rapporto giusto); dal 10-04-2021 i primi tre di ogni categoria devono mandare il log all'organizzatore entro il mercoledì alle 12:00, altrimenti sono squalificati. Classifica mensile e annuale (somma dei 12 turni); coppa al primo di ogni categoria (consegnata a Holice). Formato del log non indicato (il programma: EDI). Il vecchio Mistrovství ČR juniorů (categorie 3–4) si svolgeva insieme a questo contest. Limite del programma: con un locatore ricevuto non valido il QSO prende 1 punto invece di 0.",
+ "rules": {
+  "source": "FM pohár – podmínky, https://fmpohar.nagano.cz/prop.php, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "AM",
+      "DIGI",
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "FM pohár: solo FM fonia"
+   }
+  ],
+  "timing": {
+   "durationHours": 2
+  },
+  "categories": [
+   {
+    "id": "I",
+    "label": "145 MHz QRP (≤5 W)",
+    "band": "2M",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Frequenze dirette 145,200–145,5625 MHz."
+   },
+   {
+    "id": "II",
+    "label": "145 MHz QRO (>5 W)",
+    "band": "2M",
+    "notes": "Frequenze dirette 145,200–145,5625 MHz."
+   },
+   {
+    "id": "III",
+    "label": "433 MHz QRP (≤5 W)",
+    "band": "432",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Frequenze dirette 433,400–433,575 MHz."
+   },
+   {
+    "id": "IV",
+    "label": "433 MHz QRO (>5 W)",
+    "band": "432",
+    "notes": "Frequenze dirette 433,400–433,575 MHz."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "mode": "FM",
+    "minKHz": 145200,
+    "maxKHz": 145562.5,
+    "forbidden": false,
+    "reason": "FM pohár: a 2 m solo 145,200–145,5625 MHz"
+   },
+   {
+    "band": "70cm",
+    "mode": "FM",
+    "minKHz": 433400,
+    "maxKHz": 433575,
+    "forbidden": false,
+    "reason": "FM pohár: a 70 cm solo 433,400–433,575 MHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://fmpohar.nagano.cz",
+   "deadlineDays": 4,
+   "format": "edi",
+   "notes": "Rapporto (punti) col modulo «Přidat hlášení» entro il mercoledì; i primi tre di ogni categoria mandano anche il log all'organizzatore (ok5kl@seznam.cz) entro il mercoledì alle 12:00. Formato del log non indicato."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

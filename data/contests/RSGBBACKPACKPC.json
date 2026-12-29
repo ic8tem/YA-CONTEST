@@ -1,0 +1,166 @@
+{
+ "id": "RSGBBACKPACKPC",
+ "name": "RSGB 144 MHz Backpackers (1ª e 4ª sessione, bonus area postale)",
+ "cabrillo": "RSGB-BACKPACKERS",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=144backpack1",
+ "rulesVersion": "RSGB 2027: regole 1st e 4th 144MHz Backpackers (contest_rules.pl?year=2027&contest=144backpack1, 144backpack4), bonus B6, regole Backpackers (https://www.rsgbcc.org/vhf/rules/2027/BACKPACK.shtml) e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "2027: 1ª domenica 16 maggio 10:00–14:00 UTC (durante il 144 MHz May); 4ª sabato 7 agosto 14:00–18:00 UTC (durante il 144 MHz Low Power); 4 ore, 144 MHz",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM",
+  "AM",
+  "DIGI"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "UK": {
+   "countries": [
+    "G",
+    "GM",
+    "GW",
+    "GI",
+    "GD",
+    "GU",
+    "GJ"
+   ]
+  }
+ },
+ "sent": {
+  "UK": [
+   "rst",
+   "serial",
+   "locator",
+   "province"
+  ],
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "UK": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   },
+   {
+    "id": "pc",
+    "kind": "text",
+    "label": "Postcode"
+   }
+  ],
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "mults": [
+  {
+   "id": "dxcc",
+   "source": "dxcc",
+   "per": "band",
+   "label": "Paese DXCC (bonus 200)",
+   "bonusPoints": 200
+  },
+  {
+   "id": "pc",
+   "source": "rcvd:pc",
+   "per": "band",
+   "label": "Area postale UK (bonus 200)",
+   "bonusPoints": 200,
+   "when": {
+    "his": "UK"
+   },
+   "regex": "^[A-Z]{2}$"
+  },
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 200)",
+   "bonusPoints": 200
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "edi",
+ "notes": "Serie di 5 contest di 4 ore a 2 m per stazioni portatili (/P), quasi tutti in contemporanea con un grande contest a 2 m; ogni sessione è un contest a sé (un log per sessione). Tutti gli operatori devono essere soci RSGB. Vietati ON4KST e ogni chat dal vivo (anche solo in ascolto) e l'autospot sul DX Cluster. Niente torri, gru o strutture di sostegno oltre 2\" di diametro; apparati non in grado di erogare più di 10 volte la potenza della sezione (indicare nel log come è stata misurata la potenza); niente generatori o motore del veicolo per ricaricare le batterie. Modi: SSB, CW, FM, AM, JT6M, FSK441. Trofeo Backpackers al vincitore della sezione 5B sulle 3 migliori sessioni normalizzate su 5. Chi lavora i Backpackers dal contest principale li ritrova come doppi: i Backpackers sono contest indipendenti. Sessioni 1 e 4: scambio RS(T) + progressivo + locatore a 6 caratteri; le stazioni UK&CD aggiungono l'area postale; punti 1 per km + bonus B6. Scambio con area postale: le stazioni UK&CD aggiungono le prime 2 lettere del codice postale (es. EN da EN5 7JE; un'iniziale di una sola lettera si completa a 2, es. B6 9AA → BM): il programma invia il campo «Provincia» della stazione come area postale (impostarlo a 2 lettere). Bonus B6: 200 punti per ogni paese DXCC, area postale UK e quadrato grande (es. IO91) diversi su ogni banda. Le aree scozzesi valgono fino a 3 volte, BT (Irlanda del Nord) fino a 6 volte, TD 3 volte (General Rule 7c): il programma le conta una volta sola. Le sessioni 2, 3 e 5 sono nella definizione RSGBBACKPACK. Nominativi speciali da contest UK non ammessi. Regole generali RSGB 2027: stazione entro un cerchio di 500 m di raggio; locatore invariato per tutto il contest; una stazione una sola volta per banda indipendentemente da suffissi (/P, /M) o prefissi (G, GW, GM…); niente QSO via ripetitori, satelliti o EME né cross-band; progressivo da 001 su ogni banda. Punti: 1 per km o frazione (137,3 km = 138), 1 punto nello stesso quadratino (il metodo IARU del programma, troncato +1, coincide salvo distanze intere esatte). Cluster e ON4KST ammessi (autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti); vietato ottenere parti dello scambio fuori banda. Sulle frequenze di chiamata (50,110, 70,200, 144,300, 432,200 MHz ±5 kHz) non si chiama CQ per il contest; nella finestra 50,100–50,130 MHz solo QSO intercontinentali. Errori di ricezione = perdita di tutti i punti del QSO. Le stazioni UK&CD devono usare il prefisso regionale (G, GM, GW…). Gli stranieri possono partecipare ma concorrono solo per i propri premi.",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 2027 https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=144backpack1 e https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=144backpack4, bonus B6, regole Backpackers https://www.rsgbcc.org/vhf/rules/2027/BACKPACK.shtml, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FT8",
+      "FT4",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "Contest RSGB non MGM: ammessi solo SSB, CW, FM, AM, JT6M e FSK441 (General Rule 2i)"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "5B",
+    "label": "2m 5W Backpacker",
+    "operator": "SINGLE-OP",
+    "power": "QRP",
+    "powerMaxW": 5,
+    "notes": "Al massimo 5 W in uscita dal trasmettitore; una sola antenna con non più di 20 elementi a mezz'onda (o equivalente), senza commutare tra antenne; elemento attivo a non più di 6 m dal suolo; niente operazione da veicolo né alimentazione/ricarica dal veicolo; solo batterie, vento o sole; apparati portati e usati ad almeno 100 m dal veicolo; suffisso /P obbligatorio."
+   },
+   {
+    "id": "25H",
+    "label": "25W Hill Toppers",
+    "power": "LOW",
+    "powerMaxW": 25,
+    "notes": "Al massimo 25 W in uscita dal trasmettitore; una o più antenne con non più di 20 elementi a mezz'onda in totale, senza commutare tra antenne; elemento attivo a non più di 6 m dal suolo; operazione dal veicolo ammessa (a motore spento se alimentati dal veicolo); solo batterie, vento o sole; suffisso /P obbligatorio."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "edi",
+   "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "id": "RSGBMGMAC",
+ "name": "RSGB FT4 & FT8 Activity Contests 144/432 MHz",
+ "cabrillo": "RSGB-FT8-AC",
+ "sponsor": "RSGB (VHF Contest Committee)",
+ "rulesUrl": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=2mmgmac",
+ "rulesVersion": "RSGB 2027: regole 144MHz FT4 & FT8 AC e 432MHz FT4 & FT8 AC (contest_rules.pl?year=2027&contest=2mmgmac, 70cmsgmac), regole speciali S12/UKACMGM, bonus B4 (mults.pl?year=2027&mult=B4), linee guida MGM (https://www.rsgbcc.org/vhf/MGMGuidelines.pdf) e General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml) · verificato il 2026-12-21",
+ "when": "ogni mese, 17:00–21:00 UTC: 144 MHz 1° mercoledì, 432 MHz 2° mercoledì. 2027: 144 MHz 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12",
+ "modes": [
+  "FT8",
+  "FT4"
+ ],
+ "bands": [
+  "2",
+  "70cm"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "distance": {
+  "method": "locator4",
+  "sameSquarePoints": 50
+ },
+ "mults": [
+  {
+   "id": "sq",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (bonus 500)",
+   "bonusPoints": 500
+  }
+ ],
+ "score": "pointsPlusBonus",
+ "logFormat": "adif",
+ "notes": "Contest di attività mensili in FT4/FT8 della RSGB, allineati ai contest FT europei; dal 2027 un solo contest di 4 ore (17:00–21:00 UTC) con sezioni da 4 e da 2 ore (nel 2026 erano due contest distinti, 2 ore 19:00–21:00 e 4 ore 17:00–21:00). Ogni banda è un contest a sé (classifica per sessione e annuale normalizzata: contano le 8 sessioni migliori). Modi: solo FT4 e FT8. Scambio: rapporto (come previsto dal modo) + quadrato a 4 caratteri (es. IO91), senza progressivo. Punti: 1 per km tra i centri dei quadrati grandi (es. IO84MM–IO91MM); QSO nello stesso quadrato 50 punti; in più (B4) 500 punti per il primo QSO con ogni quadrato. Non trasmettere contemporaneamente su più frequenze o canali FT8. Nominativi speciali da contest UK non ammessi. Una stazione una sola volta per banda; niente ripetitori, satelliti o EME. Log: i file ADIF di WSJT-X e MSHV si caricano direttamente sul portale (accettati anche EDI e Cabrillo).",
+ "rules": {
+  "source": "RSGB VHF Contest Committee: regole 144MHz e 432MHz FT4 & FT8 AC 2027 (https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=2mmgmac e https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2027&contest=70cmsgmac), regole speciali S12 e UKACMGM, bonus B4, linee guida MGM https://www.rsgbcc.org/vhf/MGMGuidelines.pdf, General Rules 2027 (https://www.rsgbcc.org/vhf/rules/27rules/General.shtml), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "RTTY",
+      "PSK"
+     ]
+    },
+    "reason": "FT4 & FT8 AC: solo FT4 e FT8"
+   }
+  ],
+  "timing": {
+   "durationHours": 4
+  },
+  "categories": [
+   {
+    "id": "4AO",
+    "label": "Open 4 ore",
+    "mode": "DIGI",
+    "notes": "Condizioni di licenza standard, nessuna restrizione d'antenna."
+   },
+   {
+    "id": "4AR",
+    "label": "Restricted 4 ore",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Al massimo 100 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot."
+   },
+   {
+    "id": "4AL",
+    "label": "Low Power 4 ore",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 10,
+    "notes": "Al massimo 10 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot."
+   },
+   {
+    "id": "2AO",
+    "label": "Open 2 ore",
+    "mode": "DIGI",
+    "maxOperatingHours": 2,
+    "minOffTimeMinutes": 60,
+    "notes": "Condizioni di licenza standard, nessuna restrizione d'antenna. Al massimo 2 ore, in un periodo continuo o in più segmenti separati da almeno 1 ora di pausa; i QSO dopo le 2 ore vanno nel log ma non contano; non si può partecipare sia alla sezione da 4 ore sia a quella da 2."
+   },
+   {
+    "id": "2AR",
+    "label": "Restricted 2 ore",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "maxOperatingHours": 2,
+    "minOffTimeMinutes": 60,
+    "notes": "Al massimo 100 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot. Al massimo 2 ore (il testo della sezione 2AR cita solo il periodo continuo); non si può partecipare sia alla sezione da 4 ore sia a quella da 2."
+   },
+   {
+    "id": "2AL",
+    "label": "Low Power 2 ore",
+    "mode": "DIGI",
+    "power": "LOW",
+    "powerMaxW": 10,
+    "maxOperatingHours": 2,
+    "minOffTimeMinutes": 60,
+    "notes": "Al massimo 10 W PEP all'uscita dello stadio finale; una sola antenna per tutto il contest, niente stack/bayed/slot. Al massimo 2 ore, in un periodo continuo o in più segmenti separati da almeno 1 ora di pausa; i QSO dopo le 2 ore vanno nel log ma non contano; non si può partecipare sia alla sezione da 4 ore sia a quella da 2."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "Un log per ogni sessione entro 7 giorni sul portale RSGB («144MHz FT4 & FT8 AC» o «432MHz FT4 & FT8 AC»): si possono caricare direttamente i file ADIF di WSJT-X e MSHV (accettati anche EDI REG1TEST e Cabrillo), con un indirizzo e-mail controllato. Mandare i log di tutte le sessioni: il giudice sceglie le 8 migliori."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

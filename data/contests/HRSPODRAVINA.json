@@ -1,0 +1,152 @@
+{
+ "id": "HRSPODRAVINA",
+ "name": "UKV natjecanje «Podravina» (RK Koprivnica) 144 MHz",
+ "cabrillo": "9A-PODRAVINA",
+ "sponsor": "Radio klub «Koprivnica» 9A1CUV",
+ "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/podravina",
+ "rulesVersion": "PROVVISORIA – Pravila «Podravina 2019» (RK Koprivnica 9A1CUV, testo del 29-01-2018 aggiornato per il 2019) su hrvhf.net, ultima edizione pubblicata; la gara si è svolta anche il 19-04-2026 (4° periodo del 9A Activity, elenco gare del robot UKV HRS) ma un regolamento recente non è stato trovato · verificato il 2026-12-21",
+ "when": "domenica del 4° periodo del 9A Activity (terza domenica di aprile), 07:00–12:00 UTC. 2026: 19/4; 2027 (presunta, non annunciata): 18/4",
+ "modes": [
+  "CW",
+  "SSB",
+  "FM"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "9A": {
+   "countries": [
+    "9A"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "distance": {
+  "method": "iaru"
+ },
+ "score": "sumPoints",
+ "logFormat": "edi",
+ "notes": "DEFINIZIONE PROVVISORIA: l'ultimo regolamento pubblicato è quello del 2019 (con riferimenti ancora al 2018); la gara esiste ancora (robot UKV HRS: «Podravina 2026», 19-04-2026, con il 4° periodo del 9A Activity) ma le regole attuali non sono state trovate: verificare prima della gara. Organizza il Radio klub «Koprivnica» 9A1CUV. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,575 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: a singolo operatore tutti i modi, b multi operatore tutti i modi (obbligatoria per le stazioni di club che usano tutti i modi), c-1 solo FM singolo operatore, c-2 solo FM multi operatore, d YL, e stazioni fuori 9A tutti i modi, f stazioni fuori 9A solo FM. Log EDI sul robot UKV www.hrvhf.net → Contest → Upload EDI oppure per e-mail a 9a2hm@hamradio.hr entro 8 giorni; i log in ritardo valgono come controllo. Risultati non ufficiali su hrvhf.net entro tre settimane. Premi (2019): targa o medaglia ai primi tre delle categorie a, b, c1, c2, d (solo al primo se ci sono meno di 5 partecipanti) e ai primi delle categorie e, f; diploma a richiesta a tutti. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "rules": {
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/podravina (letto con Chromium, regolamento 2019), elenco gare del robot UKV HRS (2026), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Podravina: ammessi solo CW, SSB e FM (il digitale ha il 9A DAC)"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "Podravina: ammessi solo CW, SSB e FM"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "a",
+    "label": "Singolo operatore, tutti i modi",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "b",
+    "label": "Multi operatore, tutti i modi",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "notes": "Stazioni 9A; le stazioni di club che usano tutti i modi solo in questa categoria."
+   },
+   {
+    "id": "c-1",
+    "label": "Solo FM, singolo operatore",
+    "band": "2M",
+    "operator": "SINGLE-OP",
+    "mode": "FM",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "c-2",
+    "label": "Solo FM, multi operatore",
+    "band": "2M",
+    "operator": "MULTI-OP",
+    "mode": "FM",
+    "notes": "Stazioni 9A."
+   },
+   {
+    "id": "d",
+    "label": "YL",
+    "band": "2M",
+    "overlay": "YL",
+    "notes": "Operatrici 9A."
+   },
+   {
+    "id": "e",
+    "label": "Stazioni fuori 9A, tutti i modi",
+    "band": "2M",
+    "notes": "Stazioni straniere."
+   },
+   {
+    "id": "f",
+    "label": "Stazioni fuori 9A, solo FM",
+    "band": "2M",
+    "mode": "FM",
+    "notes": "Stazioni straniere."
+   }
+  ],
+  "segments": [
+   {
+    "band": "2",
+    "minKHz": 144000,
+    "maxKHz": 145575,
+    "forbidden": false,
+    "reason": "Podravina: solo 144,000–145,575 MHz"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Robot UKV www.hrvhf.net → Contest → Upload EDI, oppure EDI per e-mail a 9a2hm@hamradio.hr (indirizzo del regolamento 2019: da verificare), entro 8 giorni dalla gara. I log in ritardo valgono come controllo."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

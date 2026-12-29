@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=YA-CONTEST
+GenericName=Contest logger
+Comment=Logger per contest radioamatoriali HF e VHF
+Exec=ya-contest
+Icon=ya-contest
+Terminal=false
+Categories=HamRadio;Network;
+Keywords=contest;log;radio;hamradio;
+StartupWMClass=YA-CONTEST

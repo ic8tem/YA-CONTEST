@@ -1,0 +1,132 @@
+{
+ "id": "PADDAC",
+ "name": "VERON Digital Dutch Activity Contest (DDAC) 144/432/1296 MHz",
+ "cabrillo": "DDAC",
+ "sponsor": "VERON (Vereniging voor Experimenteel Radio Onderzoek in Nederland), commissie VHF-en-hoger",
+ "rulesUrl": "https://vhf-uhf.veron.nl/wp-content/uploads/2022/12/Reglement-VERON-DDAC-VHF-UHF-DIGI-V2023.pdf",
+ "rulesVersion": "Reglement VERON Digital Dutch Activity Contest (DDAC) versie 2023 (in vigore dal 1-1-2023, versie 2022-12-05; ancora quello in vigore sulla pagina https://vhf-uhf.veron.nl/contesten/rules-en-logs/, nessuna versione 2026/2027) · verificato il 2026-12-21",
+ "when": "ogni mese di mercoledì, 19:00–22:00 ora olandese (18:00–21:00 UTC con l'ora solare, 17:00–20:00 UTC con l'ora legale): 144 MHz 1° mercoledì, 432 MHz 2°, 1296 MHz 3°. 2027 (dalla regola): 144 MHz 6/1, 3/2, 3/3, 7/4, 5/5, 2/6, 7/7, 4/8, 1/9, 6/10, 3/11, 1/12; 432 MHz 13/1, 10/2, 10/3, 14/4, 12/5, 9/6, 14/7, 11/8, 8/9, 13/10, 10/11, 8/12; 1296 MHz 20/1, 17/2, 17/3, 21/4, 19/5, 16/6, 21/7, 18/8, 15/9, 20/10, 17/11, 15/12",
+ "modes": [
+  "FT8",
+  "FT4",
+  "DIGI"
+ ],
+ "bands": [
+  "2",
+  "70cm",
+  "23cm"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "NL": {
+   "countries": [
+    "PA"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RS(T)"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {},
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "wwl",
+   "source": "locator4",
+   "per": "band",
+   "label": "Quadrato (locatore a 4 caratteri)"
+  }
+ ],
+ "score": "sumBandPointsTimesMults",
+ "logFormat": "adif",
+ "notes": "Contest mensile della VERON per i modi digitali a banda stretta (in pratica FT8 su 144,174 / 432,174 / 1296,174 MHz; ammessi anche MSK144, FSK441, JT65, Q65, FT4…; a 23 cm funzionano meglio FT4 o Q65), in contemporanea con la FT8 Activity di YO2KQT; dal 2021 la IARU R1 ha adottato i contest digitali del mercoledì (proposta VERON NS20_C5_21). In classifica i radioamatori con licenza valida nei Paesi Bassi, antenne in territorio olandese; nominativi diversi nell'anno vanno segnalati per sommarli. Orario 19:00–22:00 ora locale olandese (18–21 UTC d'inverno, 17–20 UTC con l'ora legale; 2027: ora legale dal 28/3 al 31/10), log in UTC. Scambio: nominativi, rapporto nel formato usuale del modo (es. dB) e locatore di almeno 4 caratteri; NESSUN progressivo e niente «contest mode» del software. Ogni nominativo vale una volta per gara (ogni banda è una gara). Punti: 1 per QSO; punteggio della gara = punti × numero di quadrati (4 caratteri) diversi lavorati; contano solo i QSO accettati al controllo incrociato. Cluster e chat ammessi purché non vi si scambino dati del QSO; riflessioni passive sì, EME no. Classi automatiche dalla potenza: LP ≤ 50 W, HP > 50 W. Classifica annuale per banda e classe: somma degli 8 migliori dei 12 mesi. Log ADIF o EDI REG1TEST (nell'EDI codice modo 7), un file per banda, entro 7 giorni sul robot VERON https://vhf-uhf.veron.nl/contesten/contestrobot/ (contestrobot.pe1itr.com); i log caricati sono subito visibili. Esiste anche il programma DDAC Exporter di PD3PAM per estrarre i QSO della serata da un ADIF di WSJT-X (notizia del 5/12/2026). Risultati: classifica DDAC 2026 aggiornata al 18/11/2026 su https://contestrobot.pe1itr.com/result_competitie_ddac.php. Il programma somma le bande come gare separate (punti di banda × quadrati della banda). Contatto: vhf-contest@veron.nl.",
+ "rules": {
+  "source": "Reglement VERON DDAC versie 2023 https://vhf-uhf.veron.nl/wp-content/uploads/2022/12/Reglement-VERON-DDAC-VHF-UHF-DIGI-V2023.pdf, pagine https://vhf-uhf.veron.nl/contesten/over-contesten/ e https://vhf-uhf.veron.nl/contesten/rules-en-logs/, classifica https://contestrobot.pe1itr.com/result_competitie_ddac.php (tutti letti con Chromium), verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "PH"
+     ]
+    },
+    "reason": "DDAC: solo modi digitali (MGM) a banda stretta"
+   }
+  ],
+  "timing": {
+   "durationHours": 3
+  },
+  "categories": [
+   {
+    "id": "LP 2M",
+    "label": "144 MHz – LP (≤ 50 W)",
+    "power": "LOW",
+    "powerMaxW": 50,
+    "band": "2M",
+    "notes": "Classe assegnata automaticamente dalla potenza dichiarata; chi è LP può chiedere per e-mail di stare in HP."
+   },
+   {
+    "id": "HP 2M",
+    "label": "144 MHz – HP (> 50 W)",
+    "power": "HIGH",
+    "band": "2M"
+   },
+   {
+    "id": "LP 432",
+    "label": "432 MHz – LP (≤ 50 W)",
+    "power": "LOW",
+    "powerMaxW": 50,
+    "band": "432",
+    "notes": "Classe assegnata automaticamente dalla potenza dichiarata; chi è LP può chiedere per e-mail di stare in HP."
+   },
+   {
+    "id": "HP 432",
+    "label": "432 MHz – HP (> 50 W)",
+    "power": "HIGH",
+    "band": "432"
+   },
+   {
+    "id": "LP 1.2G",
+    "label": "1296 MHz – LP (≤ 50 W)",
+    "power": "LOW",
+    "powerMaxW": 50,
+    "band": "1.2G",
+    "notes": "Classe assegnata automaticamente dalla potenza dichiarata; chi è LP può chiedere per e-mail di stare in HP."
+   },
+   {
+    "id": "HP 1.2G",
+    "label": "1296 MHz – HP (> 50 W)",
+    "power": "HIGH",
+    "band": "1.2G"
+   }
+  ],
+  "submission": {
+   "method": "robot",
+   "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
+   "deadlineDays": 7,
+   "format": "adif",
+   "notes": "ADIF oppure EDI REG1TEST (codice modo 7), un file per banda, sul robot VERON entro 7 giorni dalla gara; nel log tutti i QSO, doppi compresi, con proprio nominativo e locatore, nominativo e locatore del corrispondente, rapporti e modo."
+  }
+ }
+}

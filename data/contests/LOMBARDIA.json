@@ -1,0 +1,136 @@
+{
+ "id": "LOMBARDIA",
+ "name": "Contest Lombardia 144 MHz",
+ "cabrillo": "LOMBARDIA",
+ "sponsor": "ARI Lissone (Sezione Brianza)",
+ "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8620-39d-contest-lombardia.html",
+ "rulesVersion": "39° Contest Lombardia 2026 (PDF https://www.ari.it/images/stories/VHF2026/regol_39contest_lombardia26_reva.pdf) · verificato il 2026-12-21; il regolamento 2027 (21 febbraio 2027) non è ancora pubblicato",
+ "when": "una domenica di febbraio, 09:00–14:00 UTC (2026: 15 febbraio; calendario ARI 2027: 21 febbraio)",
+ "modes": [
+  "SSB",
+  "CW"
+ ],
+ "bands": [
+  "2"
+ ],
+ "dupe": "band",
+ "stationTypes": {
+  "IT": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9"
+   ]
+  },
+  "PM": {
+   "callSuffixes": [
+    "/P",
+    "/M"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "serial",
+   "locator"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   },
+   {
+    "id": "loc",
+    "kind": "locator",
+    "label": "Locatore"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "wpx",
+   "source": "wpx",
+   "per": "contest",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "logFormat": "edi",
+ "notes": "Punteggio QRB ad «anelli» di quadrati: 1 punto con una stazione del proprio square (locatore a 4 caratteri), 2 negli 8 square adiacenti, 3 nell'anello successivo e così via. Moltiplicatori: prefissi italiani ed esteri secondo le regole CQ-WPX, una volta sola (IW2AAA/5 vale IW5). Punteggio = punti QRB × prefissi. Scambio RS(T) + progressivo + locatore completo (59 001 JN45OO); nei QSO cross-mode attenzione a RS/RST. Non sono validi i QSO con nominativi italiani /P o /M. Ripetizione della stessa stazione: non indicato (qui una volta sola). Qualsiasi errore in un QSO lo annulla. Stranieri in classifica ma senza premi. Sottocategoria Youngsters/Rookie (under 26 o licenza da meno di 3 anni) da indicare in [Remarks] dell'EDI.",
+ "rules": {
+  "source": "Regolamento 39° Contest Lombardia 2026, https://www.ari.it/component/content/article/312-altri-regolamenti/8620-39d-contest-lombardia.html, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "his": "IT&PM"
+    },
+    "reason": "Contest Lombardia: i QSO con nominativi italiani /P o /M non sono validi"
+   },
+   {
+    "when": {
+     "mode": [
+      "DIG"
+     ]
+    },
+    "reason": "Contest Lombardia: solo SSB e CW"
+   },
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "Contest Lombardia: solo SSB e CW"
+   }
+  ],
+  "timing": {
+   "durationHours": 5
+  },
+  "categories": [
+   {
+    "id": "1F",
+    "label": "Stazioni fisse",
+    "band": "2M",
+    "notes": "Nessuna distinzione tra singolo e multi operatore. Sottocategoria Youngsters/Rookie da indicare in [Remarks]."
+   },
+   {
+    "id": "1P",
+    "label": "Stazioni portatili",
+    "band": "2M",
+    "notes": "Alimentazione autonoma, niente strutture abitative permanenti né antenne fisse (altrimenti fissa). Dichiarare la call area solo se fuori da quella del domicilio. Nessuna distinzione tra singolo e multi operatore."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.aribrianza.it",
+   "deadlineDays": 8,
+   "format": "edi",
+   "notes": "Upload sul sito della Sezione entro 8 giorni (secondo lunedì dopo il contest); EDI oppure .LOG del programma ContestLombardia. Log completi di data e ora di ogni QSO, controllati automaticamente."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ },
+ "distance": {
+  "method": "squareRing"
+ }
+}

@@ -1,0 +1,131 @@
+// YA-CONTEST — GPL-3.0-or-later
+// QSO da rivedere prima di mandare il log (File › Verifica del regolamento): nominativi che non sono in MASTER.SCP,
+// unici (lavorati una volta sola), zone diverse da quella attesa, distanze VHF poco plausibili. Sono gli errori che il log checker trova più spesso
+// (nominativo sbagliato = QSO tolto e penalità); l'operatore li rivede uno per uno e corregge quelli sbagliati.
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>Un QSO da rivedere, con i motivi (uno o più, già in italiano).</summary>
+public sealed record RiskyQso(Qso Q, IReadOnlyList<string> Reasons)
+{
+    public string ReasonText => string.Join(" · ", Reasons);
+}
+
+public static class RiskyQsos
+{
+    /// <summary>Paesi con più zone CQ/ITU (prefisso principale di cty.dat): la zona di cty.dat non dice quella vera della
+    /// stazione, quindi per loro la zona si confronta solo con la call history.</summary>
+    public static readonly HashSet<string> MultiZone = new(StringComparer.OrdinalIgnoreCase)
+        { "K", "VE", "UA9", "VK", "BY", "PY", "LU", "CE", "JA", "ZL", "UN", "XE", "OA", "YB", "VU" };
+
+    static readonly string[] CqKeys = { "CQZone", "CQZ", "Zone", "CQ" };
+    static readonly string[] ItuKeys = { "ITUZone", "ITUZ", "ITU" };
+
+    /// <summary>
+    /// Zona attesa per il nominativo: prima la call history (colonne CQZone/ITUZone e simili), poi cty.dat ma solo per i
+    /// paesi con una zona sola. Null = nessuna attesa (paese con più zone senza call history, nominativo sconosciuto,
+    /// stazioni senza paese come le /MM del CQ WW).
+    /// </summary>
+    public static int? ExpectedZone(string call, bool cq, CtyDat? cty, IReadOnlyDictionary<string, string>? history, out string source)
+    {
+        source = "";
+        if (history != null)
+            foreach (var k in cq ? CqKeys : ItuKeys)
+                foreach (var kv in history)
+                    if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out var hz) && hz > 0) { source = "call history"; return hz; }
+        var m = cty?.Lookup(call);
+        if (m == null || MultiZone.Contains(m.Entity.MainPrefix)) return null;
+        source = "cty.dat";
+        int z = cq ? m.CqZone : m.ItuZone;
+        return z > 0 ? z : null;
+    }
+
+    /// <summary>Nominativo da cercare in MASTER.SCP: com'è scritto, poi senza le aggiunte (/P, /MM, DL/…): il nominativo di casa.</summary>
+    internal static bool InScp(string call, Func<string, bool> inScp)
+    {
+        if (inScp(call)) return true;
+        var parts = call.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length < 2) return false;
+        var home = parts.OrderByDescending(p => p.Length).First();
+        return inScp(home) || inScp(CtyDat.EffectiveCall(call));
+    }
+
+    /// <summary>
+    /// QSO da rivedere (doppi esclusi), in ordine di tempo.
+    /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
+    /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
+    /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
+    /// es. sezione UBA non in elenco).
+    /// </summary>
+    public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null)
+    {
+        var res = new List<RiskyQso>();
+        var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
+        var times = valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).ToDictionary(g => g.Key, g => g.Count());
+        var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        foreach (var q in valid)
+        {
+            var call = q.Call.Trim().ToUpperInvariant();
+            var reasons = new List<string>();
+            int n = times[call];
+            bool? known = null;
+            if (inScp != null)
+            {
+                if (!scpCache.TryGetValue(call, out var k)) scpCache[call] = k = InScp(call, inScp);
+                known = k;
+            }
+            if (known == false)
+                reasons.Add(n == 1 ? "unico, non in MASTER.SCP" : $"non in MASTER.SCP (lavorato {n} volte)");
+            else if (known == null && n == 1)
+                reasons.Add("unico (MASTER.SCP non caricato)");
+
+            // zone ricevute diverse da quella attesa (le stazioni senza paese, /MM nel CQ WW, dichiarano la zona dove sono)
+            if (!engine.IsZoneOnly(call))
+            {
+                var fields = engine.FieldsFor(call, q.RcvdExch);
+                IReadOnlyDictionary<string, string>? h = null; bool hDone = false;
+                for (int i = 0; i < fields.Count && i < q.RcvdExch.Length; i++)
+                {
+                    bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
+                    if (!cq && !itu || !int.TryParse(q.RcvdExch[i], out var got)) continue;
+                    if (!hDone) { h = history?.Invoke(call); hDone = true; }
+                    if (ExpectedZone(call, cq, engine.Cty, h, out var from) is int exp && exp != got)
+                        reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
+                }
+            }
+            // VHF: distanza oltre il massimo plausibile per banda e modo (quasi sempre un locatore copiato male)
+            if (DistancePlausibility.Check(engine, q) is { } far) reasons.Add(far);
+            // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
+            if (engine.SectionMismatch(q) is { } sm)
+                reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
+            if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
+            if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
+        }
+        return res;
+    }
+
+    /// <summary>
+    /// Valori ricevuti fuori dall'elenco nei campi che li accettano lo stesso (ExchangeField.ListWarnOnly): un avviso per
+    /// campo, es. «sezione QQQ non in elenco». Gli elenchi che il programma non conosce non danno avvisi.
+    /// </summary>
+    public static List<string> OffListWarnings(IList<ExchangeField> fields, IReadOnlyList<string> vals, YaContest.Core.Data.ValueLists lists)
+    {
+        var res = new List<string>();
+        for (int i = 0; i < fields.Count && i < vals.Count; i++)
+        {
+            var f = fields[i];
+            var v = (vals[i] ?? "").Trim().ToUpperInvariant();
+            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v)) continue;
+            res.Add($"{OffListNoun(f)} {v} non in elenco");
+        }
+        return res;
+    }
+
+    /// <summary>Nome del campo negli avvisi: «sezione» per le sezioni (UBA, ARRL…), altrimenti l'etichetta del campo.</summary>
+    static string OffListNoun(ExchangeField f) =>
+        f.Kind == "section" || (f.List ?? "").Contains("section", StringComparison.OrdinalIgnoreCase) ? "sezione"
+        : (f.Label.Length > 0 ? f.Label : f.Id);
+}

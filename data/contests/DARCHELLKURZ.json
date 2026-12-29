@@ -1,0 +1,165 @@
+{
+ "id": "DARCHELLKURZ",
+ "name": "DARC HELL-Kurzcontest",
+ "cabrillo": "ShortHell",
+ "sponsor": "DARC (Referat Conteste)",
+ "rulesUrl": "https://www.darc.de/der-club/referate/conteste/hell-kurz/hell-kurz-regeln/",
+ "rulesVersion": "Ausschreibung DARC HELL-Kurzcontest (termini 2026) + calendario DARC Conteste 2027 · verificato il 2026-12-21 (nome Cabrillo non indicato dal regolamento: «ShortHell» è quello del DARC-Contest-Hub, DA VERIFICARE)",
+ "when": "terzo martedì del secondo mese di ogni trimestre, 18:00–18:59 UTC (2027: 16 febbraio, 18 maggio, 17 agosto, 16 novembre)",
+ "modes": [
+  "DIGI"
+ ],
+ "bands": [
+  "80",
+  "40"
+ ],
+ "dupe": "band",
+ "sent": {
+  "*": [
+   "rst",
+   "serial"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "nr",
+    "kind": "serial",
+    "label": "Nr"
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "pfx",
+   "source": "wpx",
+   "per": "band",
+   "label": "Prefisso"
+  }
+ ],
+ "score": "pointsTimesMults",
+ "notes": "Contest in HELL (Feld-Hell) di un'ora, quattro volte l'anno (3° martedì di febbraio, maggio, agosto, novembre, 18:00–18:59 UTC). Bande 80 m (3580–3600 kHz) e 40 m (7040–7050 kHz); ogni stazione una volta per banda. Scambio per tutti: RST + progressivo da 001 (000 se il corrispondente non lo dà). 1 punto per QSO; moltiplicatori: ogni prefisso una volta per banda. Punteggio = punti × moltiplicatori. Classi Single Operator Low Power (≤100 W) e QRP (≤5 W); Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Il programma non ha un modo HELL: registra i QSO come DIGI, che nel Cabrillo esce come DG (il regolamento chiede proprio DG). Log Cabrillo sul DARC-Contest-Hub entro 7 giorni. Classifica annuale = somma delle 4 gare. Valgono le «Allgemeine Contestregeln» DARC.",
+ "rules": {
+  "source": "DARC HELL-Kurzcontest, Ausschreibung https://www.darc.de/der-club/referate/conteste/hell-kurz/hell-kurz-regeln/ (termini 2026; date 2027 dal calendario DARC Conteste 2027), più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "CW",
+      "SSB",
+      "FM",
+      "AM",
+      "RTTY",
+      "PSK",
+      "FT8",
+      "FT4"
+     ]
+    },
+    "reason": "DARC HELL-Kurzcontest: solo HELL (registrato come DIGI)"
+   }
+  ],
+  "timing": {
+   "durationHours": 1
+  },
+  "categories": [
+   {
+    "id": "DL-SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Classifica separata per le stazioni in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni in Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Classifica separata per le stazioni in Germania. Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "DL-TRAINEE",
+    "label": "Trainee (solo Germania: prefissi DN1–DN8 e stazioni /T)",
+    "band": "ALL",
+    "mode": "DIGI",
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-LP",
+    "label": "Singolo operatore bassa potenza (fino a 100 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 100,
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "SO-QRP",
+    "label": "Singolo operatore QRP (max 5 W) (stazioni fuori dalla Germania)",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "powerMaxW": 5,
+    "notes": "Regole generali DARC: cluster e skimmer ammessi, self-spotting vietato, un solo segnale alla volta, niente QSO cross-band, rispettare i band plan IARU."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Checklog",
+    "operator": "CHECKLOG",
+    "notes": "Solo per il controllo dei log, senza punteggio (il regolamento non lo nomina: valgono le regole generali DARC)."
+   }
+  ],
+  "segments": [
+   {
+    "band": "80",
+    "mode": "DIGI",
+    "minKHz": 3580,
+    "maxKHz": 3600,
+    "forbidden": false,
+    "reason": "HELL-Kurzcontest: 80 m solo 3580–3600 kHz"
+   },
+   {
+    "band": "40",
+    "mode": "DIGI",
+    "minKHz": 7040,
+    "maxKHz": 7050,
+    "forbidden": false,
+    "reason": "HELL-Kurzcontest: 40 m solo 7040–7050 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://dxhf2.darc.de/~shorthelllog/upload.cgi?form=referat&lang=de",
+   "deadlineDays": 7,
+   "format": "cabrillo",
+   "notes": "Solo Cabrillo, con modo DG nelle righe QSO. 2027: entro il 23 febbraio, 25 maggio, 24 agosto, 23 novembre 23:59 UTC."
+  },
+  "checks": {
+   "serialIncreasing": true
+  }
+ }
+}

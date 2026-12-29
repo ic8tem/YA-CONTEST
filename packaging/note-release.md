@@ -1,5 +1,11 @@
 YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Aiuto › Aggiornamenti.
 
+## Novità di questa versione
+
+- **Pacchetti per molti più sistemi**: Windows a 32 bit e ARM, Raspberry Pi, Fedora, openSUSE, Arch, Slackware, Alpine, AppImage, e immagini .dmg per Mac.
+- **Registro dettagliato** (Aiuto › Registro dettagliato): spento di base, scrive cosa fa il programma per capire un problema. Se la finestra non si apre, avvia il programma con `--verboso`.
+- **File di diagnosi più riservato**: nella 0.9.2 poteva contenere la chiave di abbinamento della radio a distanza (IP-TRX-CTRL). Se ne hai mandato uno a qualcuno, rifai l'abbinamento.
+
 ## Scarica la versione per il tuo sistema
 
 | Sistema | Installatore | Zip / archivio (senza installare) |

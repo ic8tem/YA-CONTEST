@@ -53,17 +53,23 @@ case "${1:-}" in
     v="${HAMLIB_VERSION:?manca HAMLIB_VERSION}"
     mkdir -p "$root/native/hamlib-arm64"
     curl -fsSL -o "$root/native/hamlib-arm64/hamlib.tar.gz" "https://github.com/Hamlib/Hamlib/releases/download/$v/hamlib-$v.tar.gz"
+    # Hamlib 4.6.5, lib/precise_time.c, ramo Windows: manca assert.h, clang ignora il costruttore scritto con
+    # __declspec(allocate) e monotonic_seconds() darebbe millesimi invece di secondi. Si corregge la copia.
     # l'opzione -muse-unaligned-vector-move è dell'assemblatore x86: per ARM si toglie dalla copia
     docker run --rm -v "$root:/w" mstorsjo/llvm-mingw:latest bash -c "$COMPILA
       sed -i '/-muse-unaligned-vector-move/d' /tmp/n/ionotty/CMakeLists.txt
       compila win-arm64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=ARM64 -DCMAKE_C_COMPILER=aarch64-w64-mingw32-clang -DCMAKE_RC_COMPILER=aarch64-w64-mingw32-windres
       mkdir -p /tmp/h && cd /tmp/h && tar xzf /w/native/hamlib-arm64/hamlib.tar.gz --strip-components=1
+      sed -i -e 's|^#include <errno.h>|#include <assert.h>\n#include <errno.h>|' \
+             -e 's|^__declspec(allocate(.*|static void __attribute__((constructor)) init_pcfreq_run(void) { init_pcfreq(); }|' \
+             -e 's|li.QuadPart) / 1000.0;|li.QuadPart);|' lib/precise_time.c
+      grep -q init_pcfreq_run lib/precise_time.c && ! grep -qF 'QuadPart) / 1000' lib/precise_time.c || { echo 'precise_time.c è cambiato: rivedere la correzione'; exit 1; }
       ./configure --host=aarch64-w64-mingw32 --prefix=/tmp/hi --disable-static --enable-shared --without-libusb --without-readline --without-cxx-binding CC=aarch64-w64-mingw32-clang >/tmp/conf.log || { tail -40 /tmp/conf.log; exit 1; }
-      make -j\$(nproc) >/tmp/make.log 2>&1 || { tail -60 /tmp/make.log; exit 1; }
+      make -k -j\$(nproc) >/tmp/make.log 2>&1 || { tail -60 /tmp/make.log; echo '== errori'; grep -E 'error:|undefined symbol|Error [0-9]' /tmp/make.log | head -30; exit 1; }
       make install >/dev/null 2>&1
       mkdir -p /w/native/hamlib-arm64/bin && cp /tmp/hi/bin/*.dll /w/native/hamlib-arm64/bin/
       cp /opt/llvm-mingw/aarch64-w64-mingw32/bin/libwinpthread-1.dll /w/native/hamlib-arm64/bin/
-      cp COPYING.LIB /w/native/hamlib-arm64/COPYING.LIB.txt
+      { echo \"Hamlib $v, compiled for Windows ARM64 by YA-CONTEST. lib/precise_time.c was modified: see tools/nativi-altri.sh in https://github.com/ic8tem/YA-CONTEST\"; echo; cat COPYING.LIB; } > /w/native/hamlib-arm64/COPYING.LIB.txt
       aarch64-w64-mingw32-objdump -p /w/native/hamlib-arm64/bin/libhamlib-4.dll | grep 'DLL Name'
       chown -R $me /w/native/ionotty/out /w/native/rnnoise/out /w/native/hamlib-arm64"
     rm -f "$root/native/hamlib-arm64/hamlib.tar.gz"

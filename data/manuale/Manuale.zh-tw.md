@@ -80,7 +80,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 | `voce` | 用於拼合語音的字母和數字錄音 |
 | `WAV` | 語音訊息檔案 |
 | `contest` | 匯入的競賽定義（UDC） |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | 下載的 cty.dat（優先於程式自帶的版本） |
 | `regolamenti.json` | 最近一次規則檢查的結果 |
 
@@ -1549,7 +1549,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 | Modifica（編輯） | 復原對日誌的最後一次修改（Ctrl+Maiusc+Z）；修改所選或最後一筆 QSO（Ctrl+Maiusc+S）；刪除所選 QSO（Canc）；不計入／重新計入所選 QSO（X-QSO）；目前 QSO 的備註（Alt+N） |
 | Visualizza（檢視） | 依波段和模式的乘數（Ctrl+M）；活動時間和休息（Ctrl+O）；速率走勢（Ctrl+R）；得分（Alt+S）；顯示/隱藏 band map（Ctrl+A）；全景顯示（SDRplay / IC-7610）；電台濾波器 窄／寬（Ctrl+Shift+F）；VHF 競賽中的地圖 是／否；日誌行數（全部、最近 5、10、15、20 行）；面板佈局；字型和大小；**Tema**（NBMODES 的六個主題以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（設定） | 電台；本競賽的資料和類別；電台、電鍵器和音訊；網路；巨集和語音訊息（帶 `voce` 資料夾按鈕）；**Banche dati**（資料庫：下載 cty.dat 和 MASTER.SCP、開啟 `dati` 資料夾、IOTA 清單：下載頁面和資料夾、重新載入資料庫） |
-| Aiuto（說明） | 使用手冊（Maiusc+F1；全文搜尋 Ctrl+F，下一個結果 F3）、PDF 手冊、快速鍵（Alt+H）；規則變更、立即檢查規則；程式更新（立即檢查、立即安裝、自動檢查、關閉時安裝、測試版）；診斷檔案；關於與致謝 |
+| Aiuto（說明） | 使用手冊（Maiusc+F1；全文搜尋 Ctrl+F，下一個結果 F3）、PDF 手冊、快速鍵（Alt+H）；規則變更、立即檢查規則；程式更新（立即檢查、立即安裝、自動檢查、關閉時安裝、測試版）；診斷檔案；關於與致謝; 詳細記錄 |
 
 ## 16. 快捷鍵
 
@@ -1654,10 +1654,18 @@ Cabrillo 的特殊之處（依各競賽規則）：
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**（說明 › 建立診斷檔案（傳送給開發者）…）在你選擇的位置儲存一個 zip，內含：
 
 - `sistema.txt`：版本、系統、處理器、AVX2、音訊、DeepRTTY、DeepCW、競賽、QSO、資料庫、電台；
-- `errori.log`（及 `errori.log.1`）；
+- `errori.log`（及 `errori.log.1`）, `dettaglio.log`, `dettaglio-vhf.log`；
 - `impostazioni-senza-password.json`：去掉密碼、金鑰、電子郵件、使用者名稱和位址後的設定。
 
 不會自動傳送任何內容：如有需要，由你自己傳送 zip。
+
+### 詳細記錄
+
+**Aiuto › Registro dettagliato › Acceso** (說明 › 詳細記錄 › 開啟)會把程式所做的事連同時間與錯誤寫入 `dettaglio.log`（`diagnosi` 資料夾）。預設為關閉：請開啟它、重現問題，再建立診斷檔案。在同一選單中可選擇主題（電台、音訊、網路、全景接收、競賽）並刪除記錄。
+
+時間為 UTC，相近的相同行只計次數。最多保留 4 個 5 MB 的檔案。密碼、金鑰與電子郵件會移除，網格定位縮短為 6 個字元；呼號與已發送的訊息會保留。
+
+如果程式無法開啟，請加上 `--verboso` 啟動：僅在該次從第一刻起記錄一切。VHF 模組寫入 `dettaglio-vhf.log`。
 
 ### 常見問題
 

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	रिमोट: �
 {0}: in attesa delle righe…	{0}: पंक्तियों की प्रतीक्षा…
 Icom in rete: in attesa dello scopio…	नेटवर्क Icom: स्कोप की प्रतीक्षा…
 Nessuna radio con lo spettro	स्पेक्ट्रम वाला कोई रेडियो नहीं
+Rotore {0}	रोटेटर {0}
 Rotore {0}: {1}	रोटेटर {0}: {1}
 Rotore: {0}	रोटेटर: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	रिमोट स्टेशन का रोटेटर: सेटिंग्स › रेडियो में «IP-TRX-CTRL (रिमोट सर्वर)» कनेक्शन चाहिए
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity साउंड कार्ड के ऑडियो के साथ काम करता है, नेटवर्क रेडियो के साथ नहीं
 diversity con la radio	रेडियो के साथ diversity
 ricezione CW dall'SDR	SDR से CW रिसेप्शन
+chiuso	बंद
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	पैनअडैप्टर: SDRplay API इंस्टॉल नहीं है (इसे SDRplay की वेबसाइट से डाउनलोड करें)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	पैनअडैप्टर: सेटिंग्स › रेडियो, keyer और ऑडियो में SDRplay चालू करें
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (रेडियो {1} dB, SDR {2} dB, विलंब {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF मॉड्यूल �
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark बहिष्कृत: केवल space पर डिकोड होता है (डिकोडर A और B; C चुना हो तो A दिखता है)। वापस लाने के लिए टोन पर या बीच में फिर क्लिक करें
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space बहिष्कृत: केवल mark पर डिकोड होता है (डिकोडर A और B; C चुना हो तो A दिखता है)। वापस लाने के लिए टोन पर या बीच में फिर क्लिक करें
 Di nuovo su entrambi i toni	फिर से दोनों टोन पर
+spento	बंद
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	कोई डेटाबेस नहीं (Master.dta, MASTER.SCP, call history को {0} में रखें या सेटिंग्स › अद्यतन cty.dat और MASTER.SCP डाउनलोड करें)
 Banche dati: {0}	डेटाबेस: {0}
 file troppo corto	फ़ाइल बहुत छोटी है
@@ -230,6 +233,9 @@ Amplificatore	एम्पलीफ़ायर
 Accendi	चालू करें
 Ampli: impulso di accensione…	एम्प: चालू करने का पल्स…
 Ampli: impulso di accensione mandato	एम्प: चालू करने का पल्स भेजा गया
+Radio	रेडियो
+sì	हाँ
+no	नहीं
 Hamlib non trovata: {0}	Hamlib नहीं मिला: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	नेटवर्क Kenwood: रेडियो का IP पता नहीं दिया गया (सेटिंग्स › रेडियो)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	नेटवर्क Icom: रेडियो का IP पता नहीं दिया गया (सेटिंग्स › रेडियो)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	केंद्र में लाएँ: क�
 Centra: nessun segnale RTTY agganciato	केंद्र में लाएँ: कोई RTTY सिग्नल लॉक नहीं है
 Segnale già centrato	सिग्नल पहले से केंद्र में है
 Segnale centrato: era a {0} Hz dai toni	सिग्नल केंद्र में लाया गया: वह टोन से {0} Hz दूर था
+Trasmissione	ट्रांसमिशन
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer कॉन्फ़िगर नहीं है (सेटिंग्स › रेडियो): {0}
 In fonia i tasti F suonano i messaggi registrati	फ़ोनी में F कुंजियाँ रिकॉर्ड किए गए संदेश बजाती हैं
 TUNE: la radio remota ora non può trasmettere	TUNE: रिमोट रेडियो अभी ट्रांसमिट नहीं कर सकता
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} कतार में ({1})
 Messaggio vocale: {0}	वॉइस संदेश: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: कोई WAV फ़ाइल नहीं (सेटिंग्स के लिए बटन पर राइट क्लिक करें)
 Pitch CW letto dalla radio: {0} Hz	रेडियो से पढ़ा गया CW पिच: {0} Hz
+Ricezione CW	CW रिसेप्शन
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW डिकोडर: {0} — नया प्रयास {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW डिकोडर उपलब्ध नहीं: {0} (सेटिंग्स › रेडियो में ऑडियो इनपुट जाँचें)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY ट्यून हुआ: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	ऑनलाइन स्कोर: contestonlinescore.com के लिए प्रोफ़ाइल का कॉल साइन और पासवर्ड चाहिए (सेटिंग्स › नेटवर्क)
 In avvio	शुरू हो रहा है
 Spento	बंद
+Punteggio online	ऑनलाइन स्कोर
 Punteggio online — {0}	ऑनलाइन स्कोर — {0}
 Punteggio online inviato: {0}	ऑनलाइन स्कोर भेजा गया: {0}
 Punteggio online spento	ऑनलाइन स्कोर बंद
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	निर्यात विफल: {0}
 Categoria: {0}	श्रेणी: {0}
 Salva il file di diagnosi	डायग्नोस्टिक फ़ाइल सहेजें
 Audio	ऑडियो
-sì	हाँ
 Contest	कॉन्टेस्ट
 Banche dati	डेटाबेस
-Radio	रेडियो
 File di diagnosi salvato: {0}	डायग्नोस्टिक फ़ाइल सहेजी गई: {0}
 File di diagnosi non creato: {0}	डायग्नोस्टिक फ़ाइल नहीं बनी: {0}
 Password	पासवर्ड
@@ -359,11 +366,17 @@ forse {0}	शायद {0}
 da verificare	जाँचना बाकी
 in QSO · 	QSO में · 
 QSY a {0} kHz	{0} kHz पर QSY
+Log	लॉग
 inserimento di {0}	{0} की प्रविष्टि
 modifica di {0}	{0} का संपादन
 cancellazione di {0}	{0} का विलोपन
 modifica del QTC {0}	QTC {0} का संपादन
 cancellazione del QTC {0}	QTC {0} का विलोपन
+chiusura	बंद करना
+Registro dettagliato	विस्तृत रिकॉर्ड
+Interfaccia	इंटरफ़ेस
+Stato	स्थिति
+ERRORE	त्रुटि
 Annulla	रद्द करें
 Generale	सामान्य
 Stazione	स्टेशन
@@ -438,7 +451,6 @@ Trasmettitori	ट्रांसमीटर
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Multi-op के लिए: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi)।
 Tempo	समय
 Solo se il regolamento prevede categorie a tempo.	केवल यदि नियमावली में समय आधारित श्रेणियाँ हों।
-Punteggio online	ऑनलाइन स्कोर
 Invia il punteggio	स्कोर भेजें
 Già acceso per tutti i contest (Impostazioni › Rete)	सभी कॉन्टेस्ट के लिए पहले से चालू (सेटिंग्स › नेटवर्क)
 Pubblica il punteggio di questo contest durante la gara	प्रतियोगिता के दौरान इस कॉन्टेस्ट का स्कोर प्रकाशित करें
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	�
 Tasto Invio	Enter कुंजी
 Con Invio	Enter दबाने पर
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (N1MM की तरह): Enter QSO के उस चरण का सही संदेश भेजता है और अंत में दर्ज करता है। CT/QARTest शैली: एक्सचेंज पूरा होने पर Enter दर्ज करता है; + TU भेजकर दर्ज करता है।
-Trasmissione	ट्रांसमिशन
 Ritardo PTT → CW (ms)	PTT → CW विलंब (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT दबने और पहले CW चिह्न के बीच प्रतीक्षा, ताकि पहले अक्षर न खोएँ (रेडियो और एम्प के रिले; जैसे 50–100 ms)।
 Ritardo PTT → RTTY (ms)	PTT → RTTY विलंब (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW कीइंग
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = रेडियो को CW टोन (USB/AM/FM में); cat = CAT से रेडियो द्वारा भेजा गया CW, यदि समर्थित हो।
 Tastiera CW via CAT	CAT से CW कीबोर्ड
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat के साथ लागू। Yaesu रेडियो केवल पूरे शब्द भेजते हैं: हर शब्द स्पेस पर या थोड़े विराम के बाद निकलता है। Icom, Kenwood और Elecraft एक-एक अक्षर भी लेते हैं।
-Registro dettagliato	विस्तृत रिकॉर्ड
-Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT से CW में क्या निकलता है, समय और त्रुटियों सहित लिखें
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	निदान फ़ोल्डर में dettaglio.log फ़ाइल: रेडियो की समस्या समझने के लिए। आम तौर पर बंद।
+Scrivi cosa fa il programma, con tempi ed errori	प्रोग्राम क्या करता है, समय और त्रुटियों सहित लिखता है
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	डायग्नोस्टिक फ़ोल्डर में dettaglio.log फ़ाइल: समस्या समझने में मदद करती है। आम तौर पर बंद; विषय सहायता › विस्तृत रिकॉर्ड में चुने जाते हैं।
 Porta CW / Winkeyer	CW / Winkeyer पोर्ट
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	खाली = PTT किसी दूसरे पोर्ट के DTR/RTS पर हो तो PTT का पोर्ट (जैसे COM5 पर इंटरफ़ेस: DTR = CW, RTS = PTT), अन्यथा CAT का पोर्ट।
 Velocità CW (WPM)	CW गति (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, चौड़ा (Hz)
 SSB, stretto (Hz)	SSB, संकरा (Hz)
 SSB, largo (Hz)	SSB, चौड़ा (Hz)
-Ricezione CW	CW रिसेप्शन
 Decodificatore CW	CW डिकोडर
 Decodifica il CW dall'ingresso audio	ऑडियो इनपुट से CW डिकोड करें
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey का डिकोडर (IZ0JNY): CW मोड में प्राप्त टेक्स्ट «प्राप्त टेक्स्ट» पैनल में दिखता है।
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	PC का माइक्रोफ़ोन
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT के दौरान माइक्रोफ़ोन रेडियो को भेजें (केवल SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	वॉइस संदेश (WAV), AFSK और TUNE हर हाल में नेटवर्क ऑडियो से जाते हैं। PTT और CW हमेशा सर्वर से होकर जाते हैं: CW का तरीका (रेडियो का keyer या DTR/RTS) सर्वर पर चुना जाता है।
-Stato	स्थिति
  · sul server: {0}	 · सर्वर पर: {0}
 STBY automatico	स्वचालित STBY
 blocca la trasmissione del programma	प्रोग्राम का ट्रांसमिशन रोकें
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	कोई नियमावली नहीं ब
 come il resto	बाकी जैसा
 {0} (incluso, zero barrato)	{0} (शामिल, कटा हुआ शून्य)
 Caratteri e dimensione	फ़ॉन्ट और आकार
-Interfaccia	इंटरफ़ेस
 Menu, pannelli, pulsanti, finestre.	मेनू, पैनल, बटन, विंडो।
 Spaziatura fissa	स्थिर चौड़ाई
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	कॉल साइन, एक्सचेंज फ़ील्ड, लॉग, प्राप्त RTTY/CW टेक्स्ट। कटे हुए शून्य के लिए ऐसा फ़ॉन्ट चाहिए जिसमें वह हो (शामिल फ़ॉन्ट में है)।
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} ज़ोन {1}: 
 {0} — accettata come scritta	{0} — जैसा लिखा वैसा स्वीकार
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	प्रोग्राम का सुझाया मान, अभी पुष्ट नहीं: पुष्टि के लिए फ़ील्ड में Space, Tab या Enter दबाएँ, या फिर से लिखें
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: मुख्य PC जवाब नहीं दे रहा, क्रमांक इसी PC का है और दोहराया जा सकता है
+Avviso	चेतावनी
 Rotella sopra una cifra = sintonizza la radio di quella cifra	किसी अंक पर व्हील = उसी अंक से रेडियो ट्यून करता है
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	क्लिक: कॉन्टेस्ट का अगला मोड, और HF में RTTY भी · राइट क्लिक: सभी मोड (CW, SSB, RTTY, PSK, FT8, FT4, FM) · या कॉल साइन फ़ील्ड में RTTY, CW, SSB… लिखकर Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	ट्यूनिंग के लिए कैरियर (सेकंड सेटिंग्स › रेडियो में)। रोकने के लिए फिर दबाएँ या ESC।
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	चयनित QSO हटाएँ
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	चयनित QSO की गिनती न करें / फिर से गिनें (X-QSO)
 Nota per il QSO in corso…	वर्तमान QSO की टिप्पणी…
 Mappa nei contest VHF: {0} — cambia	VHF कॉन्टेस्ट में नक्शा: {0} — बदलें
-no	नहीं
 Visualizza	दृश्य
 Moltiplicatori per banda e per modo…	बैंड और मोड के अनुसार मल्टीप्लायर…
 Ore di attività e pause…	गतिविधि के घंटे और विराम…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	QTC को चौड़ा या स�
 Trascina per allargare o stringere le colonne	स्तंभों को चौड़ा या संकरा करने के लिए खींचें
 Band map nascosta (Ctrl+A per mostrarla)	बैंड मैप छिपा है (दिखाने के लिए Ctrl+A)
 Band map visibile	बैंड मैप दिख रहा है
-Log	लॉग
 Testo RTTY/CW	RTTY/CW टेक्स्ट
 Sinistra	बायाँ
 Centro	बीच
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	पहले लॉग में कोई QSO �
 {0}: non conta (X-QSO), resta nel log	{0}: गिना नहीं जाता (X-QSO), लॉग में रहता है
 {0}: conta di nuovo	{0}: फिर से गिना जाता है
 Manuale PDF non trovato: {0}	PDF पुस्तिका नहीं मिली: {0}
+Acceso	चालू
+Radio, PTT, rotori e amplificatore	रेडियो, PTT, रोटर और एम्पलीफ़ायर
+CW, RTTY e audio	CW, RTTY और ऑडियो
+Cluster, rete e multi-operatore	क्लस्टर, नेटवर्क और मल्टी-ऑपरेटर
+Panadapter e skimmer	पैनाडैप्टर और स्किमर
+Contest, salvataggio e avvio	कॉन्टेस्ट, सहेजना और शुरुआत
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	विस्तृत रिकॉर्ड चालू: समस्या दोहराएँ, फिर सहायता › डायग्नोस्टिक फ़ाइल बनाएँ
+Registro dettagliato spento	विस्तृत रिकॉर्ड बंद
+Cancella il registro	रिकॉर्ड मिटाएँ
+Registro dettagliato cancellato	विस्तृत रिकॉर्ड मिटाया गया
 Controlla adesso	अभी जाँचें
 Installa ora l'aggiornamento scaricato (e riapri)	डाउनलोड किया गया अपडेट अभी इंस्टॉल करें (और फिर खोलें)
 Aggiornamenti del programma	प्रोग्राम अपडेट
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	रोटेटर अटका (सेकंड)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	यदि रोटेटर को कमांड दी गई हो और इतने समय तक स्थिति न बदले, तो प्रोग्राम उसे रोककर चेतावनी देता है। 0 = जाँच बंद।
 Giro più lungo (secondi)	सबसे लंबा घुमाव (सेकंड)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	इस समय के बाद रोटेटर हर हाल में रुक जाता है। धीमे रोटेटर 60–100 सेकंड में एक चक्कर लगाते हैं। 0 = जाँच बंद।
-Rotore {0}	रोटेटर {0}
-Acceso	चालू
 Tipo	प्रकार
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	इस PC पर YA-ROT: YA-ROT में «PstRotator» सुनना चालू होना चाहिए। YA-ROT सर्वर: पहले रोटेटर के लिए पोर्ट 4533, दूसरे के लिए 4534… रिमोट स्टेशन: रेडियो वाले कनेक्शन से ही जाता है (सर्वर 0.6.5 या बाद का)।
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	छोटा, जैसे «HF» या «144»। खाली = प्रकार का नाम; रिमोट स्टेशन के लिए सर्वर पर लिखा नाम।
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	पंक्ति {0}: अमान्य QTC
 QSO con troppo pochi campi	QSO में बहुत कम फ़ील्ड हैं
 data/ora non valida	अमान्य तारीख/समय
 nominativo corrispondente non trovato	सामने वाले स्टेशन का कॉल साइन नहीं मिला
-ERRORE	त्रुटि
-Avviso	चेतावनी
 Nota	टिप्पणी
 2 cifre (fonia)	2 अंक (फ़ोनी)
 3 cifre (CW)	3 अंक (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	चेतावनी {0}
 Unità d'antenna: errore 	एंटेना यूनिट: त्रुटि 
 Errore 	त्रुटि 
 ACOM 600S (nuovi LPF)	ACOM 600S (नए LPF)
-spento	बंद
 riavvio	पुनः आरंभ
 avvio	आरंभ
 servizio	सर्विस
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500 इस बैंड को नहीं
 indicare la porta dell'amplificatore	एम्पलीफ़ायर का पोर्ट बताएँ
 cambio porta	पोर्ट बदलना
 errore {0}: {1}	त्रुटि {0}: {1}
-chiusura	बंद करना
 connesso a {0} ({1})	{0} से कनेक्ट ({1})
  (senza DTR/RTS)	 (DTR/RTS के बिना)
 {0} (apertura Win32: {1})	{0} (Win32 से खोलना: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	रोटेटर खोलना
 rotore Hamlib chiuso	Hamlib रोटेटर बंद
 lettura posizione	स्थिति पढ़ना
 comando di posizione	स्थिति का कमांड
-chiuso	बंद
 Icom LAN: manca l'indirizzo della radio	Icom LAN: रेडियो का पता नहीं दिया गया
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: अमान्य कंट्रोल पोर्ट ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} जवाब नहीं दे रहा (रेडियो बंद, पता या पोर्ट गलत, रेडियो का LAN बंद)

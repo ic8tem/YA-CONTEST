@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	রিমোট: �
 {0}: in attesa delle righe…	{0}: সারির অপেক্ষা…
 Icom in rete: in attesa dello scopio…	নেটওয়ার্ক Icom: স্কোপের অপেক্ষা…
 Nessuna radio con lo spettro	স্পেকট্রামসহ কোনো রেডিও নেই
+Rotore {0}	রোটেটর {0}
 Rotore {0}: {1}	রোটেটর {0}: {1}
 Rotore: {0}	রোটেটর: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	রিমোট স্টেশনের রোটেটর: সেটিংস › রেডিও-তে «IP-TRX-CTRL (রিমোট সার্ভার)» সংযোগ দরকার
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity সাউন্ড কার্ডের অডিওতে কাজ করে, নেটওয়ার্ক রেডিওতে নয়
 diversity con la radio	রেডিওর সঙ্গে diversity
 ricezione CW dall'SDR	SDR থেকে CW রিসেপশন
+chiuso	বন্ধ
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	প্যানঅ্যাডাপ্টার: SDRplay API ইনস্টল করা নেই (SDRplay-এর ওয়েবসাইট থেকে ডাউনলোড করুন)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	প্যানঅ্যাডাপ্টার: সেটিংস › রেডিও, keyer ও অডিও-তে SDRplay চালু করুন
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (রেডিও {1} dB, SDR {2} dB, বিলম্ব {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF মডিউল বি�
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark বাদ: শুধু space-এ ডিকোড হচ্ছে (ডিকোডার A ও B; C বাছা থাকলে A দেখানো হয়)। ফিরিয়ে আনতে টোনে বা মাঝখানে আবার ক্লিক করুন
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space বাদ: শুধু mark-এ ডিকোড হচ্ছে (ডিকোডার A ও B; C বাছা থাকলে A দেখানো হয়)। ফিরিয়ে আনতে টোনে বা মাঝখানে আবার ক্লিক করুন
 Di nuovo su entrambi i toni	আবার দুটি টোনেই
+spento	বন্ধ
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	কোনো ডেটাবেস নেই (Master.dta, MASTER.SCP, call history {0}-এ রাখুন অথবা সেটিংস › হালনাগাদ cty.dat ও MASTER.SCP ডাউনলোড)
 Banche dati: {0}	ডেটাবেস: {0}
 file troppo corto	ফাইলটি খুব ছোট
@@ -230,6 +233,9 @@ Amplificatore	অ্যামপ্লিফায়ার
 Accendi	চালু করুন
 Ampli: impulso di accensione…	অ্যাম্প: চালু করার পালস…
 Ampli: impulso di accensione mandato	অ্যাম্প: চালু করার পালস পাঠানো হয়েছে
+Radio	রেডিও
+sì	হ্যাঁ
+no	না
 Hamlib non trovata: {0}	Hamlib পাওয়া যায়নি: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	নেটওয়ার্ক Kenwood: রেডিওর IP ঠিকানা দেওয়া নেই (সেটিংস › রেডিও)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	নেটওয়ার্ক Icom: রেডিওর IP ঠিকানা দেওয়া নেই (সেটিংস › রেডিও)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	কেন্দ্রে আনুন: কোন
 Centra: nessun segnale RTTY agganciato	কেন্দ্রে আনুন: কোনো RTTY সিগন্যাল লক হয়নি
 Segnale già centrato	সিগন্যাল আগে থেকেই কেন্দ্রে
 Segnale centrato: era a {0} Hz dai toni	সিগন্যাল কেন্দ্রে আনা হয়েছে: টোন থেকে {0} Hz দূরে ছিল
+Trasmissione	ট্রান্সমিশন
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer কনফিগার করা নেই (সেটিংস › রেডিও): {0}
 In fonia i tasti F suonano i messaggi registrati	ফোনিতে F কীগুলো রেকর্ড করা বার্তা বাজায়
 TUNE: la radio remota ora non può trasmettere	TUNE: রিমোট রেডিও এখন ট্রান্সমিট করতে পারছে না
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} সারিতে ({1})
 Messaggio vocale: {0}	ভয়েস বার্তা: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: কোনো WAV ফাইল নেই (সেটিংসের জন্য বোতামে ডান ক্লিক করুন)
 Pitch CW letto dalla radio: {0} Hz	রেডিও থেকে পড়া CW পিচ: {0} Hz
+Ricezione CW	CW রিসেপশন
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW ডিকোডার: {0} — নতুন চেষ্টা {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW ডিকোডার পাওয়া যাচ্ছে না: {0} (সেটিংস › রেডিও-তে অডিও ইনপুট দেখুন)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY টিউন হয়েছে: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	অনলাইন স্কোর: contestonlinescore.com-এর জন্য প্রোফাইলের কল সাইন ও পাসওয়ার্ড দরকার (সেটিংস › নেটওয়ার্ক)
 In avvio	চালু হচ্ছে
 Spento	বন্ধ
+Punteggio online	অনলাইন স্কোর
 Punteggio online — {0}	অনলাইন স্কোর — {0}
 Punteggio online inviato: {0}	অনলাইন স্কোর পাঠানো হয়েছে: {0}
 Punteggio online spento	অনলাইন স্কোর বন্ধ
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	রপ্তানি ব্যর্থ: {0}
 Categoria: {0}	বিভাগ: {0}
 Salva il file di diagnosi	ডায়াগনস্টিক ফাইল সংরক্ষণ করুন
 Audio	অডিও
-sì	হ্যাঁ
 Contest	কনটেস্ট
 Banche dati	ডেটাবেস
-Radio	রেডিও
 File di diagnosi salvato: {0}	ডায়াগনস্টিক ফাইল সংরক্ষিত: {0}
 File di diagnosi non creato: {0}	ডায়াগনস্টিক ফাইল তৈরি হয়নি: {0}
 Password	পাসওয়ার্ড
@@ -359,11 +366,17 @@ forse {0}	হয়তো {0}
 da verificare	যাচাই বাকি
 in QSO · 	QSO-তে · 
 QSY a {0} kHz	{0} kHz-এ QSY
+Log	লগ
 inserimento di {0}	{0} এন্ট্রি
 modifica di {0}	{0} সম্পাদনা
 cancellazione di {0}	{0} মোছা
 modifica del QTC {0}	QTC {0} সম্পাদনা
 cancellazione del QTC {0}	QTC {0} মোছা
+chiusura	বন্ধ করা
+Registro dettagliato	বিস্তারিত রেকর্ড
+Interfaccia	ইন্টারফেস
+Stato	অবস্থা
+ERRORE	ত্রুটি
 Annulla	বাতিল
 Generale	সাধারণ
 Stazione	স্টেশন
@@ -438,7 +451,6 @@ Trasmettitori	ট্রান্সমিটার
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Multi-op-এর জন্য: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi)।
 Tempo	সময়
 Solo se il regolamento prevede categorie a tempo.	শুধু নিয়মাবলিতে সময়ভিত্তিক বিভাগ থাকলে।
-Punteggio online	অনলাইন স্কোর
 Invia il punteggio	স্কোর পাঠান
 Già acceso per tutti i contest (Impostazioni › Rete)	সব কনটেস্টের জন্য আগে থেকেই চালু (সেটিংস › নেটওয়ার্ক)
 Pubblica il punteggio di questo contest durante la gara	প্রতিযোগিতা চলাকালে এই কনটেস্টের স্কোর প্রকাশ করুন
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	�
 Tasto Invio	Enter কী
 Con Invio	Enter চাপলে
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (N1MM-এর মতো): Enter QSO-র সেই ধাপের সঠিক বার্তা পাঠায় এবং শেষে লগ করে। CT/QARTest ধরন: এক্সচেঞ্জ সম্পূর্ণ হলে Enter লগ করে; + TU পাঠিয়ে লগ করে।
-Trasmissione	ট্রান্সমিশন
 Ritardo PTT → CW (ms)	PTT → CW বিলম্ব (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT চাপা ও প্রথম CW চিহ্নের মধ্যে অপেক্ষা, যাতে প্রথম অক্ষরগুলো না হারায় (রেডিও ও অ্যাম্পের রিলে; যেমন 50–100 ms)।
 Ritardo PTT → RTTY (ms)	PTT → RTTY বিলম্ব (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW কীইং
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = রেডিওতে CW টোন (USB/AM/FM-এ); cat = CAT দিয়ে রেডিওর পাঠানো CW, সমর্থিত হলে।
 Tastiera CW via CAT	CAT দিয়ে CW কীবোর্ড
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat হলে প্রযোজ্য। Yaesu রেডিও শুধু পুরো শব্দ পাঠায়: প্রতিটি শব্দ স্পেসে বা অল্প বিরতির পরে বের হয়। Icom, Kenwood ও Elecraft একবারে একটি অক্ষরও নেয়।
-Registro dettagliato	বিস্তারিত রেকর্ড
-Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT দিয়ে CW-তে কী বের হয় তা সময় ও ত্রুটিসহ লিখুন
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	ডায়াগনস্টিক ফোল্ডারের dettaglio.log ফাইল: রেডিওর সমস্যা বুঝতে কাজে লাগে। সাধারণত বন্ধ।
+Scrivi cosa fa il programma, con tempi ed errori	প্রোগ্রাম কী করে তা সময় ও ত্রুটিসহ লেখে
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	ডায়াগনস্টিক ফোল্ডারে dettaglio.log ফাইল: কোনো সমস্যা বুঝতে কাজে লাগে। সাধারণত বন্ধ; বিষয়গুলি সাহায্য › বিস্তারিত রেকর্ড-এ বেছে নেওয়া হয়।
 Porta CW / Winkeyer	CW / Winkeyer পোর্ট
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	খালি = PTT অন্য পোর্টের DTR/RTS-এ থাকলে PTT-র পোর্ট (যেমন COM5-এ ইন্টারফেস: DTR = CW, RTS = PTT), নইলে CAT-এর পোর্ট।
 Velocità CW (WPM)	CW গতি (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, চওড়া (Hz)
 SSB, stretto (Hz)	SSB, সরু (Hz)
 SSB, largo (Hz)	SSB, চওড়া (Hz)
-Ricezione CW	CW রিসেপশন
 Decodificatore CW	CW ডিকোডার
 Decodifica il CW dall'ingresso audio	অডিও ইনপুট থেকে CW ডিকোড করুন
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey-এর ডিকোডার (IZ0JNY): CW মোডে প্রাপ্ত টেক্সট «প্রাপ্ত টেক্সট» প্যানেলে দেখা যায়।
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	PC-র মাইক্রোফোন
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT-র সময় মাইক্রোফোন রেডিওতে পাঠান (শুধু SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	ভয়েস বার্তা (WAV), AFSK ও TUNE সব অবস্থায় নেটওয়ার্ক অডিও দিয়েই যায়। PTT ও CW সবসময় সার্ভার হয়ে যায়: CW-র পদ্ধতি (রেডিওর keyer বা DTR/RTS) সার্ভারে বাছা হয়।
-Stato	অবস্থা
  · sul server: {0}	 · সার্ভারে: {0}
 STBY automatico	স্বয়ংক্রিয় STBY
 blocca la trasmissione del programma	প্রোগ্রামের ট্রান্সমিশন আটকান
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	কোনো নিয়মাবলি বদল�
 come il resto	বাকিটার মতো
 {0} (incluso, zero barrato)	{0} (অন্তর্ভুক্ত, কাটা শূন্য)
 Caratteri e dimensione	ফন্ট ও আকার
-Interfaccia	ইন্টারফেস
 Menu, pannelli, pulsanti, finestre.	মেনু, প্যানেল, বোতাম, উইন্ডো।
 Spaziatura fissa	সমান প্রস্থ
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	কল সাইন, এক্সচেঞ্জের ঘর, লগ, প্রাপ্ত RTTY/CW টেক্সট। কাটা শূন্যের জন্য এমন ফন্ট দরকার যাতে সেটি আছে (অন্তর্ভুক্তটিতে আছে)।
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} জোন {1}: প
 {0} — accettata come scritta	{0} — যেমন লেখা তেমনই গৃহীত
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	প্রোগ্রামের প্রস্তাবিত মান, এখনও নিশ্চিত নয়: নিশ্চিত করতে ঘরে Space, Tab বা Enter চাপুন, অথবা আবার লিখুন
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: প্রধান PC সাড়া দিচ্ছে না, ক্রমিক নম্বরটি এই PC-র এবং পুনরাবৃত্ত হতে পারে
+Avviso	সতর্কবার্তা
 Rotella sopra una cifra = sintonizza la radio di quella cifra	কোনো অঙ্কের উপর চাকা = সেই অঙ্ক ধরে রেডিও টিউন করে
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	ক্লিক: কনটেস্টের পরের মোড, HF-এ RTTY-ও · ডান ক্লিক: সব মোড (CW, SSB, RTTY, PSK, FT8, FT4, FM) · অথবা কল সাইনের ঘরে RTTY, CW, SSB… লিখে Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	টিউন করার ক্যারিয়ার (সেকেন্ড সেটিংস › রেডিও-তে)। থামাতে আবার চাপুন বা ESC।
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	নির্বাচিত QSO মুছুন
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	নির্বাচিত QSO গণনা করবেন না / আবার গণনা করুন (X-QSO)
 Nota per il QSO in corso…	চলতি QSO-র নোট…
 Mappa nei contest VHF: {0} — cambia	VHF কনটেস্টে মানচিত্র: {0} — বদলান
-no	না
 Visualizza	ভিউ
 Moltiplicatori per banda e per modo…	ব্যান্ড ও মোড অনুযায়ী মাল্টিপ্লায়ার…
 Ore di attività e pause…	কার্যকলাপের ঘণ্টা ও বিরতি…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	QTC চওড়া বা সরু �
 Trascina per allargare o stringere le colonne	কলাম চওড়া বা সরু করতে টানুন
 Band map nascosta (Ctrl+A per mostrarla)	ব্যান্ড ম্যাপ লুকানো (দেখাতে Ctrl+A)
 Band map visibile	ব্যান্ড ম্যাপ দৃশ্যমান
-Log	লগ
 Testo RTTY/CW	RTTY/CW টেক্সট
 Sinistra	বাঁ
 Centro	মাঝখান
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	আগে লগে একটি QSO নির্
 {0}: non conta (X-QSO), resta nel log	{0}: গণনা হয় না (X-QSO), লগে থাকে
 {0}: conta di nuovo	{0}: আবার গণনা হয়
 Manuale PDF non trovato: {0}	PDF নির্দেশিকা পাওয়া যায়নি: {0}
+Acceso	চালু
+Radio, PTT, rotori e amplificatore	রেডিও, PTT, রোটর ও অ্যামপ্লিফায়ার
+CW, RTTY e audio	CW, RTTY ও অডিও
+Cluster, rete e multi-operatore	ক্লাস্টার, নেটওয়ার্ক ও মাল্টি-অপারেটর
+Panadapter e skimmer	প্যানাডাপ্টার ও স্কিমার
+Contest, salvataggio e avvio	কনটেস্ট, সংরক্ষণ ও চালু হওয়া
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	বিস্তারিত রেকর্ড চালু: সমস্যাটি আবার ঘটান, তারপর সাহায্য › ডায়াগনস্টিক ফাইল তৈরি করুন
+Registro dettagliato spento	বিস্তারিত রেকর্ড বন্ধ
+Cancella il registro	রেকর্ড মুছুন
+Registro dettagliato cancellato	বিস্তারিত রেকর্ড মোছা হয়েছে
 Controlla adesso	এখনই দেখুন
 Installa ora l'aggiornamento scaricato (e riapri)	ডাউনলোড করা আপডেট এখনই ইনস্টল করুন (ও আবার খুলুন)
 Aggiornamenti del programma	প্রোগ্রামের আপডেট
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	রোটেটর আটকে গেছে (সে�
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	রোটেটরকে নির্দেশ দেওয়ার পরে এতক্ষণ অবস্থান না বদলালে প্রোগ্রাম সেটি থামিয়ে সতর্ক করে। 0 = যাচাই বন্ধ।
 Giro più lungo (secondi)	দীর্ঘতম ঘূর্ণন (সেকেন্ড)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	এই সময়ের পরে রোটেটর যেভাবেই হোক থামে। ধীর রোটেটর 60–100 সেকেন্ডে এক পাক ঘোরে। 0 = যাচাই বন্ধ।
-Rotore {0}	রোটেটর {0}
-Acceso	চালু
 Tipo	ধরন
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	এই PC-তে YA-ROT: YA-ROT-এ «PstRotator» শোনা চালু থাকতে হবে। YA-ROT সার্ভার: প্রথম রোটেটরের জন্য পোর্ট 4533, দ্বিতীয়টির জন্য 4534… রিমোট স্টেশন: রেডিওর একই সংযোগ দিয়ে যায় (সার্ভার 0.6.5 বা পরের)।
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	ছোট, যেমন «HF» বা «144»। খালি = ধরনের নাম; রিমোট স্টেশনের জন্য সার্ভারে লেখা নাম।
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	সারি {0}: অবৈধ QTC
 QSO con troppo pochi campi	QSO-তে ঘরের সংখ্যা খুব কম
 data/ora non valida	অবৈধ তারিখ/সময়
 nominativo corrispondente non trovato	অপর স্টেশনের কল সাইন পাওয়া যায়নি
-ERRORE	ত্রুটি
-Avviso	সতর্কবার্তা
 Nota	নোট
 2 cifre (fonia)	2 অঙ্ক (ফোনি)
 3 cifre (CW)	3 অঙ্ক (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	সতর্কবার্তা {0}
 Unità d'antenna: errore 	অ্যান্টেনা ইউনিট: ত্রুটি 
 Errore 	ত্রুটি 
 ACOM 600S (nuovi LPF)	ACOM 600S (নতুন LPF)
-spento	বন্ধ
 riavvio	পুনরায় চালু
 avvio	চালু হচ্ছে
 servizio	সার্ভিস
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500 এই ব্যান্ড সাম�
 indicare la porta dell'amplificatore	অ্যামপ্লিফায়ারের পোর্ট দিন
 cambio porta	পোর্ট বদল
 errore {0}: {1}	ত্রুটি {0}: {1}
-chiusura	বন্ধ করা
 connesso a {0} ({1})	{0}-এ যুক্ত ({1})
  (senza DTR/RTS)	 (DTR/RTS ছাড়া)
 {0} (apertura Win32: {1})	{0} (Win32 দিয়ে খোলা: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	রোটেটর খোলা
 rotore Hamlib chiuso	Hamlib রোটেটর বন্ধ
 lettura posizione	অবস্থান পড়া
 comando di posizione	অবস্থানের কমান্ড
-chiuso	বন্ধ
 Icom LAN: manca l'indirizzo della radio	Icom LAN: রেডিওর ঠিকানা দেওয়া নেই
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: অবৈধ নিয়ন্ত্রণ পোর্ট ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} সাড়া দিচ্ছে না (রেডিও বন্ধ, ঠিকানা বা পোর্ট ভুল, রেডিওর LAN বন্ধ)

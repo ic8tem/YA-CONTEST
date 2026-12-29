@@ -80,7 +80,7 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 编写的 HF 和 VHF �
 | `voce` | 用于拼合语音的字母和数字录音 |
 | `WAV` | 语音消息文件 |
 | `contest` | 导入的竞赛定义（UDC） |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | 下载的 cty.dat（优先于程序自带的版本） |
 | `regolamenti.json` | 最近一次规则检查的结果 |
 
@@ -1549,7 +1549,7 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 | Modifica（编辑） | 撤销对日志的最后一次修改（Ctrl+Maiusc+Z）；修改所选或最后一个 QSO（Ctrl+Maiusc+S）；删除所选 QSO（Canc）；不计入／重新计入所选 QSO（X-QSO）；当前 QSO 的备注（Alt+N） |
 | Visualizza（视图） | 按波段和模式的乘数（Ctrl+M）；活动时间和休息（Ctrl+O）；速率走势（Ctrl+R）；得分（Alt+S）；显示/隐藏 band map（Ctrl+A）；全景显示（SDRplay / IC-7610）；电台滤波器 窄／宽（Ctrl+Shift+F）；VHF 竞赛中的地图 是／否；日志行数（全部、最近 5、10、15、20 行）；面板布局；字体和大小；**Tema**（NBMODES 的六个主题以及 Arancione、Verde 和 Rosso） |
 | Impostazioni（设置） | 电台；本竞赛的数据和类别；电台、电键器和音频；网络；宏和语音消息（带 `voce` 文件夹按钮）；**Banche dati**（数据库：下载 cty.dat 和 MASTER.SCP、打开 `dati` 文件夹、IOTA 列表：下载页面和文件夹、重新载入数据库） |
-| Aiuto（帮助） | 用户手册（Maiusc+F1；全文搜索 Ctrl+F，下一处 F3）、PDF 手册、快捷键（Alt+H）；规则变更、立即检查规则；程序更新（立即检查、立即安装、自动检查、关闭时安装、测试版）；诊断文件；关于与致谢 |
+| Aiuto（帮助） | 用户手册（Maiusc+F1；全文搜索 Ctrl+F，下一处 F3）、PDF 手册、快捷键（Alt+H）；规则变更、立即检查规则；程序更新（立即检查、立即安装、自动检查、关闭时安装、测试版）；诊断文件；关于与致谢; 详细记录 |
 
 ## 16. 快捷键
 
@@ -1654,10 +1654,18 @@ Cabrillo 的特殊之处（依各竞赛规则）：
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**（帮助 › 创建诊断文件（发送给开发者）…）在你选择的位置保存一个 zip，内含：
 
 - `sistema.txt`：版本、系统、处理器、AVX2、音频、DeepRTTY、DeepCW、竞赛、QSO、数据库、电台；
-- `errori.log`（及 `errori.log.1`）；
+- `errori.log`（及 `errori.log.1`）, `dettaglio.log`, `dettaglio-vhf.log`；
 - `impostazioni-senza-password.json`：去掉密码、密钥、邮箱、用户名和地址后的设置。
 
 不会自动发送任何内容：如有需要，由你自己发送 zip。
+
+### 详细记录
+
+**Aiuto › Registro dettagliato › Acceso** (帮助 › 详细记录 › 开启)会把程序所做的事连同时间与错误写入 `dettaglio.log`（`diagnosi` 文件夹）。默认关闭：请开启它、重现问题，再创建诊断文件。在同一菜单中可选择主题（电台、音频、网络、全景接收、竞赛）并删除记录。
+
+时间为 UTC，相近的相同行只计次数。最多保留 4 个 5 MB 的文件。密码、密钥和电子邮件会移除，网格定位缩短为 6 个字符；呼号和已发送的消息会保留。
+
+如果程序无法打开，请加上 `--verboso` 启动：仅在该次从第一刻起记录一切。VHF 模块写入 `dettaglio-vhf.log`。
 
 ### 常见问题
 

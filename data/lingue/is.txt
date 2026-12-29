@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Fjarstöð: breið
 {0}: in attesa delle righe…	{0}: beðið eftir línum…
 Icom in rete: in attesa dello scopio…	Icom á neti: beðið eftir skjá stöðvarinnar…
 Nessuna radio con lo spettro	Engin stöð með róf
+Rotore {0}	Snúningsmótor {0}
 Rotore {0}: {1}	Snúningsmótor {0}: {1}
 Rotore: {0}	Snúningsmótor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Snúningsmótor fjarstöðvarinnar: þarf tenginguna «IP-TRX-CTRL (fjarþjónn)» í Stillingar › Stöð
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity vinnur með hljóði hljóðkortsins, ekki með nettengdri stöð
 diversity con la radio	diversity með stöðinni
 ricezione CW dall'SDR	CW-móttaka úr SDR
+chiuso	lokað
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API ekki uppsett (fæst á vef SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: kveiktu á SDRplay í Stillingar › Stöð, keyer og hljóð
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (stöð {1} dB, SDR {2} dB, töf {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF-eining aftengd: SDR er a
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark þaggað: afkóðað aðeins á space (afkóðarar A og B; sé C valinn birtist A). Smelltu aftur á tóninn eða í miðjuna til að fá það til baka
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space þaggað: afkóðað aðeins á mark (afkóðarar A og B; sé C valinn birtist A). Smelltu aftur á tóninn eða í miðjuna til að fá það til baka
 Di nuovo su entrambi i toni	Aftur á báðum tónum
+spento	slökkt
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Enginn gagnagrunnur (settu Master.dta, MASTER.SCP, call history í {0} eða notaðu Stillingar › Sækja uppfærð cty.dat og MASTER.SCP)
 Banche dati: {0}	Gagnagrunnar: {0}
 file troppo corto	skráin er of stutt
@@ -230,6 +233,9 @@ Amplificatore	Magnari
 Accendi	Kveikja
 Ampli: impulso di accensione…	Magnari: ræsipúls…
 Ampli: impulso di accensione mandato	Magnari: ræsipúls sendur
+Radio	Stöð
+sì	já
+no	nei
 Hamlib non trovata: {0}	Hamlib fannst ekki: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood á neti: IP-vistfang stöðvarinnar vantar (Stillingar › Stöð)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom á neti: IP-vistfang stöðvarinnar vantar (Stillingar › Stöð)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Miðja: engin stöð tengd
 Centra: nessun segnale RTTY agganciato	Miðja: ekkert RTTY-merki læst
 Segnale già centrato	Merkið er þegar í miðju
 Segnale centrato: era a {0} Hz dai toni	Merki miðjað: það var {0} Hz frá tónunum
+Trasmissione	Sending
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer ekki stilltur (Stillingar › Stöð): {0}
 In fonia i tasti F suonano i messaggi registrati	Í tali spila F-lyklarnir upptekin skilaboð
 TUNE: la radio remota ora non può trasmettere	TUNE: fjarstýrða stöðin getur ekki sent núna
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} í biðröð ({1})
 Messaggio vocale: {0}	Talskilaboð: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: engin WAV-skrá (hægrismelltu á hnappinn til að stilla)
 Pitch CW letto dalla radio: {0} Hz	CW-tónhæð lesin úr stöðinni: {0} Hz
+Ricezione CW	CW-móttaka
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-afkóðari: {0} — ný tilraun {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-afkóðari ekki tiltækur: {0} (athugaðu hljóðinnganginn í Stillingar › Stöð)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY stillt: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Stig á netinu: contestonlinescore.com þarf kallmerki og lykilorð prófílsins (Stillingar › Net)
 In avvio	Ræsist
 Spento	Slökkt
+Punteggio online	Stig á netinu
 Punteggio online — {0}	Stig á netinu — {0}
 Punteggio online inviato: {0}	Stig send á netið: {0}
 Punteggio online spento	Slökkt á stigum á netinu
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Útflutningur mistókst: {0}
 Categoria: {0}	Flokkur: {0}
 Salva il file di diagnosi	Vista greiningarskrána
 Audio	Hljóð
-sì	já
 Contest	Keppni
 Banche dati	Gagnagrunnar
-Radio	Stöð
 File di diagnosi salvato: {0}	Greiningarskrá vistuð: {0}
 File di diagnosi non creato: {0}	Greiningarskrá ekki búin til: {0}
 Password	Lykilorð
@@ -359,11 +366,17 @@ forse {0}	kannski {0}
 da verificare	þarf að athuga
 in QSO · 	í QSO · 
 QSY a {0} kHz	QSY á {0} kHz
+Log	Dagbók
 inserimento di {0}	innsláttur {0}
 modifica di {0}	breyting á {0}
 cancellazione di {0}	eyðing {0}
 modifica del QTC {0}	breyting á QTC {0}
 cancellazione del QTC {0}	eyðing QTC {0}
+chiusura	lokun
+Registro dettagliato	Ítarleg skráning
+Interfaccia	Viðmót
+Stato	Staða
+ERRORE	VILLA
 Annulla	Hætta við
 Generale	Almennt
 Stazione	Stöð
@@ -438,7 +451,6 @@ Trasmettitori	Sendar
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Fyrir multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Tími
 Solo se il regolamento prevede categorie a tempo.	Aðeins ef reglurnar gera ráð fyrir tímaflokkum.
-Punteggio online	Stig á netinu
 Invia il punteggio	Senda stig
 Già acceso per tutti i contest (Impostazioni › Rete)	Þegar kveikt fyrir allar keppnir (Stillingar › Net)
 Pubblica il punteggio di questo contest durante la gara	Birta stig þessarar keppni á meðan hún stendur
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	T�
 Tasto Invio	Enter-lykill
 Con Invio	Með Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (eins og N1MM): Enter sendir réttu skilaboðin eftir stöðu QSO og skráir í lokin. CT/QARTest-stíll: Enter skráir þegar skiptiupplýsingarnar eru komnar; + sendir TU og skráir.
-Trasmissione	Sending
 Ritardo PTT → CW (ms)	Töf PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Bið frá því PTT lokast þar til fyrsta CW-táknið er sent, svo að fyrstu stafirnir glatist ekki (stöð og rafliðar magnarans; t.d. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Töf PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW-lyklun
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-tónn í stöðina (í USB/AM/FM); cat = CW sent af stöðinni um CAT, ef það er stutt.
 Tastiera CW via CAT	CW-lyklaborð um CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Gildir með CW = cat. Yaesu-stöðvar senda aðeins heil orð: hvert orð fer við bilið eða eftir stutt hlé. Icom, Kenwood og Elecraft taka líka einn staf í einu.
-Registro dettagliato	Ítarleg skráning
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Skrá hvað er sent í CW um CAT, með tímum og villum
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Skráin dettaglio.log í greiningarmöppunni: hjálpar til við að skilja vandamál í stöðinni. Venjulega slökkt.
+Scrivi cosa fa il programma, con tempi ed errori	Skrifar hvað forritið gerir, með tímum og villum
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Skráin dettaglio.log í greiningarmöppunni: hjálpar til við að skilja vanda. Yfirleitt slökkt; efnin eru valin í Hjálp › Ítarleg skráning.
 Porta CW / Winkeyer	CW-/Winkeyer-tengi
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tómt = PTT-tengið ef PTT er á DTR/RTS á öðru tengi (t.d. tengibúnaður á COM5: DTR = CW, RTS = PTT), annars CAT-tengið.
 Velocità CW (WPM)	CW-hraði (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, breið (Hz)
 SSB, stretto (Hz)	SSB, þröng (Hz)
 SSB, largo (Hz)	SSB, breið (Hz)
-Ricezione CW	CW-móttaka
 Decodificatore CW	CW-afkóðari
 Decodifica il CW dall'ingresso audio	Afkóða CW úr hljóðinnganginum
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey-afkóðarinn (IZ0JNY): í CW birtist móttekni textinn í spjaldinu «Móttekinn texti».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Hljóðnemi tölvunnar
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Senda hljóðnemann í stöðina meðan PTT er á (aðeins SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Talskilaboð (WAV), AFSK og TUNE fara hvort sem er um nethljóðið. PTT og CW fara alltaf um þjóninn: CW-aðferðin (keyer stöðvarinnar eða DTR/RTS) er valin á þjóninum.
-Stato	Staða
  · sul server: {0}	 · á þjóninum: {0}
 STBY automatico	Sjálfvirkt STBY
 blocca la trasmissione del programma	loka fyrir sendingu forritsins
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Engar reglur hafa breyst.
 come il resto	eins og annað
 {0} (incluso, zero barrato)	{0} (fylgir, núll með striki)
 Caratteri e dimensione	Letur og stærð
-Interfaccia	Viðmót
 Menu, pannelli, pulsanti, finestre.	Valmyndir, spjöld, hnappar, gluggar.
 Spaziatura fissa	Jafnbreitt letur
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Kallmerki, reitir skiptiupplýsinga, dagbók, móttekinn RTTY/CW-texti. Fyrir núll með striki þarf letur sem hefur það (það sem fylgir hefur það).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0}-svæði {1}: búis
 {0} — accettata come scritta	{0} — samþykkt eins og slegið inn
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Gildi sem forritið leggur til, enn óstaðfest: bilslá, Tab eða Enter í reitnum til að staðfesta það, eða sláðu það inn aftur
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: aðalstöðin svarar ekki, raðnúmerið kemur frá þessari tölvu og getur endurtekið sig
+Avviso	Viðvörun
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Músarhjól yfir tölustaf = stillir stöðina um þann tölustaf
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Smellur: næsti sendingarháttur keppninnar, á HF einnig RTTY · hægrismellur: allir sendingarhættir (CW, SSB, RTTY, PSK, FT8, FT4, FM) · eða sláðu inn RTTY, CW, SSB… í kallmerkjareitinn og Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Burðarbylgja til að stilla loftnet (sekúndur í Stillingar › Stöð). Ýttu aftur eða á ESC til að stöðva.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Eyða völdu QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Ekki telja / telja aftur valið QSO (X-QSO)
 Nota per il QSO in corso…	Athugasemd við yfirstandandi QSO…
 Mappa nei contest VHF: {0} — cambia	Kort í VHF-keppnum: {0} — breyta
-no	nei
 Visualizza	Skoða
 Moltiplicatori per banda e per modo…	Margfaldarar eftir tíðnisviði og sendingarhætti…
 Ore di attività e pause…	Virkir tímar og hlé…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Dragðu til að breikka eða þrengja Q
 Trascina per allargare o stringere le colonne	Dragðu til að breikka eða þrengja dálkana
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap falið (Ctrl+A til að sýna það)
 Band map visibile	Bandmap sýnilegt
-Log	Dagbók
 Testo RTTY/CW	RTTY/CW-texti
 Sinistra	Vinstri
 Centro	Miðja
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Veldu fyrst QSO í dagbókinni
 {0}: non conta (X-QSO), resta nel log	{0}: telur ekki (X-QSO), er áfram í dagbókinni
 {0}: conta di nuovo	{0}: telur aftur
 Manuale PDF non trovato: {0}	PDF-handbók fannst ekki: {0}
+Acceso	Kveikt
+Radio, PTT, rotori e amplificatore	Talstöð, PTT, snúningsmótorar og magnari
+CW, RTTY e audio	CW, RTTY og hljóð
+Cluster, rete e multi-operatore	Klasi, net og fleiri stjórnendur
+Panadapter e skimmer	Panadapter og skimmer
+Contest, salvataggio e avvio	Keppni, vistun og ræsing
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Ítarleg skráning í gangi: endurtaktu vandann, síðan Hjálp › Búa til greiningarskrá
+Registro dettagliato spento	Ítarleg skráning slökkt
+Cancella il registro	Eyða skráningunni
+Registro dettagliato cancellato	Ítarleg skráning: eytt
 Controlla adesso	Athuga núna
 Installa ora l'aggiornamento scaricato (e riapri)	Setja núna upp sóttu uppfærsluna (og opna aftur)
 Aggiornamenti del programma	Uppfærslur forritsins
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Snúningsmótor fastur (sekúndur)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Ef mótorinn hefur fengið skipun og staðan breytist ekki í þennan tíma stöðvar forritið hann og varar við. 0 = slökkt á eftirliti.
 Giro più lungo (secondi)	Lengsti snúningur (sekúndur)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Eftir þennan tíma stöðvast mótorinn hvað sem öðru líður. Hægir mótorar eru 60–100 sekúndur með einn hring. 0 = slökkt á eftirliti.
-Rotore {0}	Snúningsmótor {0}
-Acceso	Kveikt
 Tipo	Tegund
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT á þessari tölvu: í YA-ROT þarf að vera kveikt á hlustuninni «PstRotator». YA-ROT-þjónn: tengi 4533 fyrir fyrsta mótorinn, 4534 fyrir annan… Fjarstöð: fer um sömu tengingu og stöðin (þjónn 0.6.5 eða nýrri).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Stutt, t.d. «HF» eða «144». Tómt = heiti gerðarinnar; fyrir fjarstöðina nafnið sem skráð er á þjóninum.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Lína {0}: ógilt QTC
 QSO con troppo pochi campi	QSO með of fáum reitum
 data/ora non valida	ógild dagsetning/tími
 nominativo corrispondente non trovato	kallmerki mótstöðvar fannst ekki
-ERRORE	VILLA
-Avviso	Viðvörun
 Nota	Athugasemd
 2 cifre (fonia)	2 tölustafir (tal)
 3 cifre (CW)	3 tölustafir (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Viðvörun {0}
 Unità d'antenna: errore 	Loftnetseining: villa 
 Errore 	Villa 
 ACOM 600S (nuovi LPF)	ACOM 600S (nýjar LPF)
-spento	slökkt
 riavvio	endurræsing
 avvio	ræsing
 servizio	þjónusta
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	tíðnisvið sem KPA500 styður ekki: {0}
 indicare la porta dell'amplificatore	gefðu upp tengi magnarans
 cambio porta	skipt um tengi
 errore {0}: {1}	villa {0}: {1}
-chiusura	lokun
 connesso a {0} ({1})	tengt við {0} ({1})
  (senza DTR/RTS)	 (án DTR/RTS)
 {0} (apertura Win32: {1})	{0} (Win32-opnun: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	opnun snúningsmótors
 rotore Hamlib chiuso	Hamlib-snúningsmótor lokað
 lettura posizione	lestur stöðu
 comando di posizione	stöðuskipun
-chiuso	lokað
 Icom LAN: manca l'indirizzo della radio	Icom LAN: vistfang stöðvarinnar vantar
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: ógilt stýringartengi ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} svarar ekki (slökkt á stöðinni, rangt vistfang eða tengi, slökkt á LAN í stöðinni)

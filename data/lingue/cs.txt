@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Vzdáleně: širok
 {0}: in attesa delle righe…	{0}: čeká se na řádky…
 Icom in rete: in attesa dello scopio…	Icom v síti: čeká se na scope…
 Nessuna radio con lo spettro	Žádný transceiver se spektrem
+Rotore {0}	Rotátor {0}
 Rotore {0}: {1}	Rotátor {0}: {1}
 Rotore: {0}	Rotátor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotátor vzdálené stanice: je třeba spojení «IP-TRX-CTRL (vzdálený server)» v Nastavení › Transceiver
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity pracuje se zvukem zvukové karty, ne s transceiverem v síti
 diversity con la radio	diversity s transceiverem
 ricezione CW dall'SDR	příjem CW z SDR
+chiuso	zavřeno
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay není nainstalováno (stáhnete ho ze stránek SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: zapněte SDRplay v Nastavení › Transceiver, klíčovač a zvuk
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transceiver {1} dB, SDR {2} dB, zpoždění {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Modul VHF odpojen: SDR je zd
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark vyřazen: dekóduje se jen space (dekodéry A a B; je-li zvolen C, zobrazí se A). Novým klepnutím na tón nebo doprostřed ho vrátíte
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space vyřazen: dekóduje se jen mark (dekodéry A a B; je-li zvolen C, zobrazí se A). Novým klepnutím na tón nebo doprostřed ho vrátíte
 Di nuovo su entrambi i toni	Znovu na obou tónech
+spento	vypnuto
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Žádná databáze (uložte Master.dta, MASTER.SCP, call history do {0} nebo Nastavení › Stáhnout aktuální cty.dat a MASTER.SCP)
 Banche dati: {0}	Databáze: {0}
 file troppo corto	soubor je příliš krátký
@@ -230,6 +233,9 @@ Amplificatore	Zesilovač
 Accendi	Zapnout
 Ampli: impulso di accensione…	PA: zapínací impuls…
 Ampli: impulso di accensione mandato	PA: zapínací impuls odeslán
+Radio	Transceiver
+sì	ano
+no	ne
 Hamlib non trovata: {0}	Hamlib nenalezen: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood v síti: chybí IP adresa transceiveru (Nastavení › Transceiver)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom v síti: chybí IP adresa transceiveru (Nastavení › Transceiver)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Vystředit: není připojen žádný transceiver
 Centra: nessun segnale RTTY agganciato	Vystředit: žádný zachycený signál RTTY
 Segnale già centrato	Signál už je vystředěný
 Segnale centrato: era a {0} Hz dai toni	Signál vystředěn: byl {0} Hz mimo tóny
+Trasmissione	Vysílání
 Keyer CW non configurato (Impostazioni › Radio): {0}	Klíčovač CW není nastaven (Nastavení › Transceiver): {0}
 In fonia i tasti F suonano i messaggi registrati	Na fone klávesy F přehrávají nahrané zprávy
 TUNE: la radio remota ora non può trasmettere	TUNE: vzdálený transceiver teď nemůže vysílat
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} ve frontě ({1})
 Messaggio vocale: {0}	Hlasová zpráva: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: žádný soubor WAV (nastavení otevřete pravým tlačítkem myši na tlačítku)
 Pitch CW letto dalla radio: {0} Hz	Výška tónu CW přečtená z transceiveru: {0} Hz
+Ricezione CW	Příjem CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekodér CW: {0} — nový pokus {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekodér CW není k dispozici: {0} (zkontrolujte zvukový vstup v Nastavení › Transceiver)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY naladěno: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Online skóre: pro contestonlinescore.com je třeba značka a heslo profilu (Nastavení › Síť)
 In avvio	Spouští se
 Spento	Vypnuto
+Punteggio online	Online skóre
 Punteggio online — {0}	Online skóre — {0}
 Punteggio online inviato: {0}	Online skóre odesláno: {0}
 Punteggio online spento	Online skóre vypnuto
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Export se nezdařil: {0}
 Categoria: {0}	Kategorie: {0}
 Salva il file di diagnosi	Uložit diagnostický soubor
 Audio	Zvuk
-sì	ano
 Contest	Závod
 Banche dati	Databáze
-Radio	Transceiver
 File di diagnosi salvato: {0}	Diagnostický soubor uložen: {0}
 File di diagnosi non creato: {0}	Diagnostický soubor nebyl vytvořen: {0}
 Password	Heslo
@@ -359,11 +366,17 @@ forse {0}	možná {0}
 da verificare	k ověření
 in QSO · 	v QSO · 
 QSY a {0} kHz	QSY na {0} kHz
+Log	Deník
 inserimento di {0}	zápis {0}
 modifica di {0}	změna {0}
 cancellazione di {0}	smazání {0}
 modifica del QTC {0}	změna QTC {0}
 cancellazione del QTC {0}	smazání QTC {0}
+chiusura	zavření
+Registro dettagliato	Podrobný protokol
+Interfaccia	Rozhraní
+Stato	Stav
+ERRORE	CHYBA
 Annulla	Zrušit
 Generale	Obecné
 Stazione	Stanice
@@ -438,7 +451,6 @@ Trasmettitori	Vysílače
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Pro multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Čas
 Solo se il regolamento prevede categorie a tempo.	Jen když propozice obsahují časové kategorie.
-Punteggio online	Online skóre
 Invia il punteggio	Odesílat skóre
 Già acceso per tutti i contest (Impostazioni › Rete)	Už zapnuto pro všechny závody (Nastavení › Síť)
 Pubblica il punteggio di questo contest durante la gara	Zveřejňovat skóre tohoto závodu během soutěže
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Pr
 Tasto Invio	Klávesa Enter
 Con Invio	S Enterem
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (jako N1MM): Enter pošle správnou zprávu pro danou fázi spojení a nakonec ho zapíše. Styl CT/QARTest: Enter zapíše, když je kód úplný; + pošle TU a zapíše.
-Trasmissione	Vysílání
 Ritardo PTT → CW (ms)	Zpoždění PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Čekání mezi sepnutím PTT a prvním prvkem CW, aby se neztratila první písmena (transceiver a relé zesilovače; např. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Zpoždění PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Klíčování CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = tón CW do transceiveru (v USB/AM/FM); cat = CW vysílá transceiver přes CAT, pokud to umí.
 Tastiera CW via CAT	CW klávesnice přes CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Platí pro CW = cat. Transceivery Yaesu vysílají jen celá slova: každé slovo odejde po mezeře nebo po krátké pauze. Icom, Kenwood a Elecraft přijímají i jednotlivá písmena.
-Registro dettagliato	Podrobný protokol
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Zapisovat, co odchází v CW přes CAT, s časy a chybami
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Soubor dettaglio.log ve složce diagnostiky: pomáhá najít příčinu potíží s transceiverem. Obvykle vypnuto.
+Scrivi cosa fa il programma, con tempi ed errori	Zapisuje, co program dělá, s časy a chybami
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Soubor dettaglio.log ve složce diagnostiky: pomáhá pochopit problém. Obvykle vypnuto; témata se volí v Nápověda › Podrobný protokol.
 Porta CW / Winkeyer	Port CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Prázdné = port PTT, je-li PTT na DTR/RTS jiného portu (např. interface na COM5: DTR = CW, RTS = PTT), jinak port CAT.
 Velocità CW (WPM)	Rychlost CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, široký (Hz)
 SSB, stretto (Hz)	SSB, úzký (Hz)
 SSB, largo (Hz)	SSB, široký (Hz)
-Ricezione CW	Příjem CW
 Decodificatore CW	Dekodér CW
 Decodifica il CW dall'ingresso audio	Dekódovat CW ze zvukového vstupu
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Dekodér z CWKey (IZ0JNY): v CW se přijatý text zobrazuje v panelu «Přijatý text».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Mikrofon PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Posílat mikrofon do transceiveru při PTT (jen SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Hlasové zprávy (WAV), AFSK a TUNE jdou stejně přes síťový zvuk. PTT a CW jdou vždy přes server: metoda CW (klíčovač transceiveru nebo DTR/RTS) se volí na serveru.
-Stato	Stav
  · sul server: {0}	 · na serveru: {0}
 STBY automatico	automatické STBY
 blocca la trasmissione del programma	blokovat vysílání programu
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Žádné propozice se nezměnily.
 come il resto	jako zbytek
 {0} (incluso, zero barrato)	{0} (přiložené, přeškrtnutá nula)
 Caratteri e dimensione	Písma a velikost
-Interfaccia	Rozhraní
 Menu, pannelli, pulsanti, finestre.	Nabídky, panely, tlačítka, okna.
 Spaziatura fissa	Neproporcionální
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Značky, pole soutěžního kódu, deník, přijatý text RTTY/CW. Pro přeškrtnutou nulu je třeba písmo, které ji má (přiložené ano).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	zóna {0} {1}: očeká
 {0} — accettata come scritta	{0} — přijato, jak je zapsáno
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Hodnota navržená programem, zatím nepotvrzená: potvrdíte ji mezerníkem, Tab nebo Enter v poli, nebo ji přepište
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: hlavní neodpovídá, pořadové číslo je z tohoto PC a může se opakovat
+Avviso	Upozornění
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Kolečko nad číslicí = ladí transceiver o tuto číslici
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klepnutí: další druh provozu závodu, na KV i RTTY · pravé tlačítko: všechny druhy provozu (CW, SSB, RTTY, PSK, FT8, FT4, FM) · nebo napište RTTY, CW, SSB… do pole značky a Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nosná pro ladění (sekundy v Nastavení › Transceiver). Zastavíte novým stiskem nebo ESC.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Smazat vybrané spojení
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Nepočítat / znovu počítat vybrané spojení (X-QSO)
 Nota per il QSO in corso…	Poznámka k aktuálnímu spojení…
 Mappa nei contest VHF: {0} — cambia	Mapa ve VKV závodech: {0} — změnit
-no	ne
 Visualizza	Zobrazení
 Moltiplicatori per banda e per modo…	Násobiče podle pásma a druhu provozu…
 Ore di attività e pause…	Hodiny provozu a přestávky…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Tažením rozšíříte nebo zúžíte 
 Trascina per allargare o stringere le colonne	Tažením rozšíříte nebo zúžíte sloupce
 Band map nascosta (Ctrl+A per mostrarla)	Mapa pásma skrytá (Ctrl+A ji zobrazí)
 Band map visibile	Mapa pásma zobrazená
-Log	Deník
 Testo RTTY/CW	Text RTTY/CW
 Sinistra	Vlevo
 Centro	Střed
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Nejdřív vyberte spojení v deníku
 {0}: non conta (X-QSO), resta nel log	{0}: nepočítá se (X-QSO), zůstává v deníku
 {0}: conta di nuovo	{0}: znovu se počítá
 Manuale PDF non trovato: {0}	Příručka PDF nenalezena: {0}
+Acceso	Zapnuto
+Radio, PTT, rotori e amplificatore	Rádio, PTT, rotátory a zesilovač
+CW, RTTY e audio	CW, RTTY a zvuk
+Cluster, rete e multi-operatore	Cluster, síť a více operátorů
+Panadapter e skimmer	Panadaptér a skimmer
+Contest, salvataggio e avvio	Závod, ukládání a spuštění
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Podrobný protokol zapnut: zopakujte problém, pak Nápověda › Vytvořit diagnostický soubor
+Registro dettagliato spento	Podrobný protokol vypnut
+Cancella il registro	Smazat protokol
+Registro dettagliato cancellato	Podrobný protokol smazán
 Controlla adesso	Zkontrolovat nyní
 Installa ora l'aggiornamento scaricato (e riapri)	Nainstalovat staženou aktualizaci nyní (a znovu otevřít)
 Aggiornamenti del programma	Aktualizace programu
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Zablokovaný rotátor (sekundy)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Pokud rotátor dostal povel a poloha se po tuto dobu nemění, program ho zastaví a upozorní. 0 = kontrola vypnuta.
 Giro più lungo (secondi)	Nejdelší otáčení (sekundy)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Po této době se rotátor v každém případě zastaví. Pomalé rotátory udělají otáčku za 60–100 sekund. 0 = kontrola vypnuta.
-Rotore {0}	Rotátor {0}
-Acceso	Zapnuto
 Tipo	Typ
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT na tomto PC: v YA-ROT je třeba zapnout poslech «PstRotator». YA-ROT server: port 4533 pro první rotátor, 4534 pro druhý… Vzdálená stanice: jde stejným spojením jako transceiver (server 0.6.5 nebo novější).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Krátký, např. «HF» nebo «144». Prázdné = název typu; u vzdálené stanice název zadaný na serveru.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Řádek {0}: neplatné QTC
 QSO con troppo pochi campi	spojení s příliš málo poli
 data/ora non valida	neplatné datum/čas
 nominativo corrispondente non trovato	značka protistanice nenalezena
-ERRORE	CHYBA
-Avviso	Upozornění
 Nota	Poznámka
 2 cifre (fonia)	2 číslice (fone)
 3 cifre (CW)	3 číslice (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Upozornění {0}
 Unità d'antenna: errore 	Anténní jednotka: chyba 
 Errore 	Chyba 
 ACOM 600S (nuovi LPF)	ACOM 600S (nové LPF)
-spento	vypnuto
 riavvio	restart
 avvio	spouštění
 servizio	servis
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	pásmo KPA500 nepodporuje: {0}
 indicare la porta dell'amplificatore	zadejte port zesilovače
 cambio porta	změna portu
 errore {0}: {1}	chyba {0}: {1}
-chiusura	zavření
 connesso a {0} ({1})	připojeno k {0} ({1})
  (senza DTR/RTS)	 (bez DTR/RTS)
 {0} (apertura Win32: {1})	{0} (otevření Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	otevření rotátoru
 rotore Hamlib chiuso	rotátor Hamlib zavřen
 lettura posizione	čtení polohy
 comando di posizione	příkaz polohy
-chiuso	zavřeno
 Icom LAN: manca l'indirizzo della radio	Icom LAN: chybí adresa transceiveru
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: neplatný port řízení ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} neodpovídá (transceiver vypnutý, chybná adresa nebo port, LAN transceiveru vypnutá)

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	リモート：広
 {0}: in attesa delle righe…	{0}：データ行の待機中…
 Icom in rete: in attesa dello scopio…	LAN 接続の Icom：スコープ待ち…
 Nessuna radio con lo spettro	スペクトラムを出せるリグがありません
+Rotore {0}	ローテーター {0}
 Rotore {0}: {1}	ローテーター {0}：{1}
 Rotore: {0}	ローテーター：{0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	リモート局のローテーター：設定 › リグ で「IP-TRX-CTRL（リモートサーバー）」接続が必要です
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：ダイバーシティはサウンドカードの音声で動作し、ネットワーク接続のリグでは使えません
 diversity con la radio	リグとのダイバーシティ
 ricezione CW dall'SDR	SDR による CW 受信
+chiuso	閉じました
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	パンアダプター：SDRplay API がインストールされていません（SDRplay のサイトからダウンロードできます）
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	パンアダプター：設定 › リグ、キーヤー、オーディオ で SDRplay をオンにしてください
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · ダイバーシティ：{0}（リグ {1} dB、SDR {2} dB、遅延 {3} ms）
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF モジュールの接続
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	マークをミュート：スペースだけでデコードします（デコーダー A と B。C を選んでいる場合は A を表示）。戻すにはトーンか中央をもう一度クリック
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	スペースをミュート：マークだけでデコードします（デコーダー A と B。C を選んでいる場合は A を表示）。戻すにはトーンか中央をもう一度クリック
 Di nuovo su entrambi i toni	両方のトーンに戻しました
+spento	オフ
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	データベースなし（{0} に Master.dta、MASTER.SCP、コールヒストリーを置くか、設定 › 最新の cty.dat と MASTER.SCP をダウンロード）
 Banche dati: {0}	データベース：{0}
 file troppo corto	ファイルが短すぎます
@@ -230,6 +233,9 @@ Amplificatore	リニアアンプ
 Accendi	電源オン
 Ampli: impulso di accensione…	アンプ：電源投入パルス…
 Ampli: impulso di accensione mandato	アンプ：電源投入パルスを送りました
+Radio	リグ
+sì	はい
+no	いいえ
 Hamlib non trovata: {0}	Hamlib が見つかりません：{0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	LAN 接続の Kenwood：リグの IP アドレスがありません（設定 › リグ）
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	LAN 接続の Icom：リグの IP アドレスがありません（設定 › リグ）
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	中央に合わせる：リグが接続されて
 Centra: nessun segnale RTTY agganciato	中央に合わせる：ロックした RTTY 信号がありません
 Segnale già centrato	信号はすでに中央です
 Segnale centrato: era a {0} Hz dai toni	信号を中央に合わせました：トーンから {0} Hz ずれていました
+Trasmissione	送信
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW キーヤーが設定されていません（設定 › リグ）：{0}
 In fonia i tasti F suonano i messaggi registrati	電話モードでは F キーで録音メッセージを再生します
 TUNE: la radio remota ora non può trasmettere	TUNE：リモートリグは現在送信できません
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} を待機列に追加（{1}）
 Messaggio vocale: {0}	音声メッセージ：{0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}：WAV ファイルなし（ボタンを右クリックで設定）
 Pitch CW letto dalla radio: {0} Hz	リグから読み取った CW ピッチ：{0} Hz
+Ricezione CW	CW 受信
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW デコーダー：{0} — 再試行 {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW デコーダーを使用できません：{0}（設定 › リグ でオーディオ入力を確認してください）
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 同調：マーク {0} Hz、スペース {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	オンラインスコア：contestonlinescore.com にはプロフィールのコールサインとパスワードが必要です（設定 › ネットワーク）
 In avvio	起動中
 Spento	オフ
+Punteggio online	オンラインスコア
 Punteggio online — {0}	オンラインスコア — {0}
 Punteggio online inviato: {0}	オンラインスコアを送信しました：{0}
 Punteggio online spento	オンラインスコアはオフです
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	エクスポートに失敗しました：{0}
 Categoria: {0}	部門：{0}
 Salva il file di diagnosi	診断ファイルを保存
 Audio	オーディオ
-sì	はい
 Contest	コンテスト
 Banche dati	データベース
-Radio	リグ
 File di diagnosi salvato: {0}	診断ファイルを保存しました：{0}
 File di diagnosi non creato: {0}	診断ファイルを作成できませんでした：{0}
 Password	パスワード
@@ -359,11 +366,17 @@ forse {0}	もしかすると {0}
 da verificare	要確認
 in QSO · 	交信中 · 
 QSY a {0} kHz	{0} kHz へ QSY
+Log	ログ
 inserimento di {0}	{0} の入力
 modifica di {0}	{0} の変更
 cancellazione di {0}	{0} の削除
 modifica del QTC {0}	QTC {0} の変更
 cancellazione del QTC {0}	QTC {0} の削除
+chiusura	閉じています
+Registro dettagliato	詳細ログ
+Interfaccia	インターフェース
+Stato	状態
+ERRORE	エラー
 Annulla	キャンセル
 Generale	共通
 Stazione	局
@@ -438,7 +451,6 @@ Trasmettitori	送信機
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	マルチオペ用：ONE（マルチシングル）、TWO（マルチツー）、UNLIMITED（マルチマルチ）。
 Tempo	時間
 Solo se il regolamento prevede categorie a tempo.	規約に時間別の部門がある場合のみ。
-Punteggio online	オンラインスコア
 Invia il punteggio	スコアを送信
 Già acceso per tutti i contest (Impostazioni › Rete)	すべてのコンテストですでにオンです（設定 › ネットワーク）
 Pubblica il punteggio di questo contest durante la gara	競技中にこのコンテストのスコアを公開する
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	�
 Tasto Invio	Enter キー
 Con Invio	Enter の動作
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM（N1MM と同じ）：Enter で QSO の段階に合ったメッセージを送り、最後に記録します。CT/QARTest 方式：ナンバー交換がそろうと Enter で記録、+ で TU を送って記録します。
-Trasmissione	送信
 Ritardo PTT → CW (ms)	PTT → CW 遅延（ms）
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT が入ってから最初の CW 符号までの待ち時間。最初の文字が欠けるのを防ぎます（リグとアンプのリレー。例：50～100 ms）。
 Ritardo PTT → RTTY (ms)	PTT → RTTY 遅延（ms）
@@ -504,9 +515,8 @@ Manipolazione CW	CW キーイング
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio ＝ リグへの CW トーン（USB/AM/FM）。cat ＝ 対応していればリグが CAT 経由で CW を送出。
 Tastiera CW via CAT	CAT 経由の CW キーボード
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat のときに有効です。Yaesu は単語単位でしか送信しません：各単語はスペースを入力するか、少し間があくと送出されます。Icom、Kenwood、Elecraft は 1 文字ずつでも受け付けます。
-Registro dettagliato	詳細ログ
-Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT 経由の CW で送出した内容を、時刻とエラーとともに記録する
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi フォルダーの dettaglio.log ファイル：リグの問題を調べるときに使います。通常はオフ。
+Scrivi cosa fa il programma, con tempi ed errori	プログラムの動作を時刻とエラー付きで記録
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	診断フォルダーの dettaglio.log ファイル：問題の原因を調べるのに役立ちます。通常はオフ。項目は ヘルプ › 詳細ログ で選びます。
 Porta CW / Winkeyer	CW / WinKeyer ポート
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	空欄＝PTT が別のポートの DTR/RTS なら PTT のポート（例：COM5 のインターフェース：DTR ＝ CW、RTS ＝ PTT）、それ以外は CAT のポート。
 Velocità CW (WPM)	CW 速度（WPM）
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY、広（Hz）
 SSB, stretto (Hz)	SSB、狭（Hz）
 SSB, largo (Hz)	SSB、広（Hz）
-Ricezione CW	CW 受信
 Decodificatore CW	CW デコーダー
 Decodifica il CW dall'ingresso audio	オーディオ入力から CW をデコードする
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey（IZ0JNY）のデコーダー：CW モードでは受信テキストが「受信テキスト」パネルに表示されます。
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	PC のマイク
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT 中にマイクの音声をリグに送る（SSB、AM、FM のみ）
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	音声メッセージ（WAV）、AFSK、TUNE は、いずれにしてもネットワーク音声を通ります。PTT と CW は常にサーバー経由です：CW の方式（リグのキーヤーまたは DTR/RTS）はサーバーで選びます。
-Stato	状態
  · sul server: {0}	 · サーバー側：{0}
 STBY automatico	自動 STBY
 blocca la trasmissione del programma	プログラムの送信を禁止
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	変更された規約はありません。
 come il resto	他と同じ
 {0} (incluso, zero barrato)	{0}（同梱、斜線付きゼロ）
 Caratteri e dimensione	フォントとサイズ
-Interfaccia	インターフェース
 Menu, pannelli, pulsanti, finestre.	メニュー、パネル、ボタン、ウィンドウ。
 Spaziatura fissa	等幅
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	コールサイン、ナンバー欄、ログ、RTTY/CW 受信テキスト。斜線付きゼロには対応フォントが必要です（同梱のものは対応しています）。
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} ゾーン {1}：�
 {0} — accettata come scritta	{0} — 入力どおり受理
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	プログラムが提案した未確認の値です：欄で Space、Tab、Enter を押して確定するか、入力し直してください
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	マルチオペ：メインが応答しません。シリアルナンバーはこの PC のもので、重複する可能性があります
+Avviso	警告
 Rotella sopra una cifra = sintonizza la radio di quella cifra	数字の上でホイール＝その桁でリグを同調
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	クリック：コンテストの次のモード（HF では RTTY も） · 右クリック：すべてのモード（CW、SSB、RTTY、PSK、FT8、FT4、FM） · またはコールサイン欄に RTTY、CW、SSB… と入力して Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	調整用キャリア（秒数は 設定 › リグ）。もう一度押すか ESC で停止します。
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	選択した QSO を削除
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	選択した QSO を数えない / 再び数える（X-QSO）
 Nota per il QSO in corso…	現在の QSO のメモ…
 Mappa nei contest VHF: {0} — cambia	VHF コンテストの地図：{0} — 変更
-no	いいえ
 Visualizza	表示
 Moltiplicatori per banda e per modo…	バンド別・モード別マルチ…
 Ore di attività e pause…	運用時間と休憩…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	ドラッグして QTC の幅を変更
 Trascina per allargare o stringere le colonne	ドラッグして列の幅を変更
 Band map nascosta (Ctrl+A per mostrarla)	バンドマップ非表示（Ctrl+A で表示）
 Band map visibile	バンドマップ表示
-Log	ログ
 Testo RTTY/CW	RTTY/CW テキスト
 Sinistra	左
 Centro	中央
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	先にログで QSO を選択してください
 {0}: non conta (X-QSO), resta nel log	{0}：数えません（X-QSO）、ログには残ります
 {0}: conta di nuovo	{0}：再び数えます
 Manuale PDF non trovato: {0}	PDF マニュアルが見つかりません：{0}
+Acceso	オン
+Radio, PTT, rotori e amplificatore	リグ、PTT、ローテーター、アンプ
+CW, RTTY e audio	CW、RTTY、オーディオ
+Cluster, rete e multi-operatore	クラスター、ネットワーク、マルチオペレーター
+Panadapter e skimmer	パナダプターとスキマー
+Contest, salvataggio e avvio	コンテスト、保存、起動
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	詳細ログオン：問題を再現してから ヘルプ › 診断ファイルを作成
+Registro dettagliato spento	詳細ログオフ
+Cancella il registro	ログを削除
+Registro dettagliato cancellato	詳細ログを削除しました
 Controlla adesso	今すぐ確認
 Installa ora l'aggiornamento scaricato (e riapri)	ダウンロード済みの更新を今すぐインストール（して再起動）
 Aggiornamenti del programma	プログラムの更新
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	ローテーターのロック検出（秒）
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	ローテーターに指示を出してもこの時間位置が変わらなければ、プログラムが停止して警告します。0 ＝ 監視オフ。
 Giro più lungo (secondi)	最長回転時間（秒）
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	この時間が過ぎるとローテーターは必ず停止します。遅いローテーターは 1 回転に 60～100 秒かかります。0 ＝ 監視オフ。
-Rotore {0}	ローテーター {0}
-Acceso	オン
 Tipo	種類
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	この PC の YA-ROT：YA-ROT で「PstRotator」の受信をオンにしてください。YA-ROT サーバー：1 台目はポート 4533、2 台目は 4534…。リモート局：リグと同じ接続を使います（サーバー 0.6.5 以降）。
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	短い名前。例：「HF」や「144」。空欄 ＝ 種類の名前。リモート局ではサーバーで付けた名前。
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	{0} 行目：QTC が無効です
 QSO con troppo pochi campi	項目が不足している QSO
 data/ora non valida	日付／時刻が無効です
 nominativo corrispondente non trovato	相手局のコールサインが見つかりません
-ERRORE	エラー
-Avviso	警告
 Nota	メモ
 2 cifre (fonia)	2 桁（電話）
 3 cifre (CW)	3 桁（CW）
@@ -2411,7 +2423,6 @@ Avviso {0}	警告 {0}
 Unità d'antenna: errore 	アンテナユニット：エラー 
 Errore 	エラー 
 ACOM 600S (nuovi LPF)	ACOM 600S（新 LPF）
-spento	オフ
 riavvio	再起動
 avvio	起動
 servizio	サービス
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500 が対応していないバンドです
 indicare la porta dell'amplificatore	アンプのポートを指定してください
 cambio porta	ポート変更
 errore {0}: {1}	エラー {0}：{1}
-chiusura	閉じています
 connesso a {0} ({1})	{0} に接続しました（{1}）
  (senza DTR/RTS)	 （DTR/RTS なし）
 {0} (apertura Win32: {1})	{0}（Win32 オープン：{1}）
@@ -2594,7 +2604,6 @@ apertura del rotore	ローテーターのオープン
 rotore Hamlib chiuso	Hamlib のローテーターを閉じました
 lettura posizione	位置の読み取り
 comando di posizione	位置コマンド
-chiuso	閉じました
 Icom LAN: manca l'indirizzo della radio	Icom LAN：リグのアドレスがありません
 Icom LAN: porta di controllo non valida ({0})	Icom LAN：制御ポートが無効です（{0}）
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} が応答しません（リグの電源オフ、アドレスかポートの誤り、リグの LAN が無効）

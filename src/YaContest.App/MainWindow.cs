@@ -432,6 +432,7 @@ public sealed partial class MainWindow : Window
             new Separator(),
             AppUpdMenu(),
             new Separator(),
+            VerboseMenu(),
             Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()),
             Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)),
             new Separator(),
@@ -2194,6 +2195,36 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Aiuto › Aggiornamenti del programma.</summary>
+    /// <summary>Aiuto › Registro dettagliato: acceso o spento, e di quali argomenti.</summary>
+    MenuItem VerboseMenu()
+    {
+        var on = new MenuItem { Header = "Acceso", ToggleType = MenuItemToggleType.CheckBox };
+        var topics = new (string Name, LogTopic T)[]
+        {
+            ("Radio, PTT, rotori e amplificatore", LogTopic.Radio), ("CW, RTTY e audio", LogTopic.Audio), ("Cluster, rete e multi-operatore", LogTopic.Net),
+            ("Panadapter e skimmer", LogTopic.Pan), ("Contest, salvataggio e avvio", LogTopic.Contest),
+        }.Select(x => (x.T, Mi: new MenuItem { Header = x.Name, ToggleType = MenuItemToggleType.CheckBox })).ToList();
+        void Show()
+        {
+            on.IsChecked = _s.VerboseLog || Diagnostics.Forced; on.IsEnabled = !Diagnostics.Forced;
+            foreach (var (t, mi) in topics) { mi.IsChecked = Diagnostics.Forced || (_s.VerboseTopics & (int)t) != 0; mi.IsEnabled = !Diagnostics.Forced; }
+        }
+        on.Click += (_, _) =>
+        {
+            _s.VerboseLog = !_s.VerboseLog;
+            if (_s.VerboseLog && ((LogTopic)_s.VerboseTopics & LogTopic.All) == LogTopic.None) _s.VerboseTopics = (int)LogTopic.All;
+            _s.Save(); Diagnostics.Apply(_s); Show();
+            Toast(_s.VerboseLog ? "Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi" : "Registro dettagliato spento");
+        };
+        foreach (var (t, mi) in topics) mi.Click += (_, _) => { _s.VerboseTopics ^= (int)t; _s.Save(); Diagnostics.Apply(_s); Show(); };
+        var clear = new MenuItem { Header = "Cancella il registro" };
+        clear.Click += (_, _) => { Diagnostics.Detail.Clear(); Toast("Registro dettagliato cancellato"); };
+        var sub = new MenuItem { Header = "Registro dettagliato", ItemsSource = new object[] { on, new Separator() }.Concat(topics.Select(x => (object)x.Mi)).Append(new Separator()).Append(clear).ToArray() };
+        sub.SubmenuOpened += (_, _) => Show();
+        Show();
+        return sub;
+    }
+
     MenuItem AppUpdMenu()
     {
         MenuItem Toggle(Func<string> label, Action flip)

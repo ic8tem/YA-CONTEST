@@ -591,6 +591,7 @@ public sealed partial class MainWindow
     public void Toast(string msg)
     {
         if (!Dispatcher.UIThread.CheckAccess()) { Dispatcher.UIThread.Post(() => Toast(msg)); return; }
+        Diagnostics.Trace(LogTopic.All, "Avviso", msg.StartsWith("Chat da ", StringComparison.Ordinal) ? "messaggio di chat ricevuto" : msg);
         _txLine.Text = msg;
         _toastTimer ??= new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
         _toastTimer.Stop();

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Afgeleë: breëban
 {0}: in attesa delle righe…	{0}: wag vir reëls…
 Icom in rete: in attesa dello scopio…	Icom oor die netwerk: wag vir die scope…
 Nessuna radio con lo spettro	Geen radio met spektrum nie
+Rotore {0}	Rotor {0}
 Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor van die afgeleë stasie: die verbinding «IP-TRX-CTRL (afgeleë bediener)» in Instellings › Radio is nodig
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity werk met die klank van die klankkaart, nie met 'n netwerkradio nie
 diversity con la radio	diversity met die radio
 ricezione CW dall'SDR	CW-ontvangs van die SDR
+chiuso	toe
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay-API nie geïnstalleer nie (laai dit van SDRplay se werf af)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: skakel die SDRplay aan in Instellings › Radio, keyer en klank
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, vertraging {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF-module ontkoppel: die SD
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark gedemp: daar word net op space gedekodeer (dekodeerders A en B; met C gekies word A gewys). Klik weer op die toon of in die middel om dit terug te kry
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space gedemp: daar word net op mark gedekodeer (dekodeerders A en B; met C gekies word A gewys). Klik weer op die toon of in die middel om dit terug te kry
 Di nuovo su entrambi i toni	Weer op albei tone
+spento	af
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Geen databasis nie (sit Master.dta, MASTER.SCP, call history in {0} of gebruik Instellings › Laai bygewerkte cty.dat en MASTER.SCP af)
 Banche dati: {0}	Databasisse: {0}
 file troppo corto	lêer te kort
@@ -230,6 +233,9 @@ Amplificatore	Versterker
 Accendi	Skakel aan
 Ampli: impulso di accensione…	Versterker: aanskakelpuls…
 Ampli: impulso di accensione mandato	Versterker: aanskakelpuls gestuur
+Radio	Radio
+sì	ja
+no	nee
 Hamlib non trovata: {0}	Hamlib nie gevind nie: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood oor die netwerk: die radio se IP-adres ontbreek (Instellings › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom oor die netwerk: die radio se IP-adres ontbreek (Instellings › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Sentreer: geen radio gekoppel nie
 Centra: nessun segnale RTTY agganciato	Sentreer: geen RTTY-sein vasgevang nie
 Segnale già centrato	Sein reeds gesentreer
 Segnale centrato: era a {0} Hz dai toni	Sein gesentreer: dit was {0} Hz van die tone af
+Trasmissione	Uitsending
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer nie opgestel nie (Instellings › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	In fonie speel die F-sleutels die opgeneemde boodskappe
 TUNE: la radio remota ora non può trasmettere	TUNE: die afgeleë radio kan nie nou uitsaai nie
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} in die tou ({1})
 Messaggio vocale: {0}	Stemboodskap: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: geen WAV-lêer nie (regsklik op die knoppie vir die instellings)
 Pitch CW letto dalla radio: {0} Hz	CW-toonhoogte uit die radio gelees: {0} Hz
+Ricezione CW	CW-ontvangs
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-dekodeerder: {0} — nuwe poging {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-dekodeerder nie beskikbaar nie: {0} (kontroleer die klankinset in Instellings › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY ingestem: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Aanlyn telling: vir contestonlinescore.com is die profiel se roepsein en wagwoord nodig (Instellings › Netwerk)
 In avvio	Begin tans
 Spento	Af
+Punteggio online	Aanlyn telling
 Punteggio online — {0}	Aanlyn telling — {0}
 Punteggio online inviato: {0}	Aanlyn telling gestuur: {0}
 Punteggio online spento	Aanlyn telling af
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Uitvoer het misluk: {0}
 Categoria: {0}	Kategorie: {0}
 Salva il file di diagnosi	Stoor die diagnoselêer
 Audio	Klank
-sì	ja
 Contest	Kompetisie
 Banche dati	Databasisse
-Radio	Radio
 File di diagnosi salvato: {0}	Diagnoselêer gestoor: {0}
 File di diagnosi non creato: {0}	Diagnoselêer nie geskep nie: {0}
 Password	Wagwoord
@@ -359,11 +366,17 @@ forse {0}	dalk {0}
 da verificare	moet nog gekontroleer word
 in QSO · 	in QSO · 
 QSY a {0} kHz	QSY na {0} kHz
+Log	Logboek
 inserimento di {0}	byvoeging van {0}
 modifica di {0}	wysiging van {0}
 cancellazione di {0}	skrapping van {0}
 modifica del QTC {0}	wysiging van QTC {0}
 cancellazione del QTC {0}	skrapping van QTC {0}
+chiusura	sluiting
+Registro dettagliato	Gedetailleerde log
+Interfaccia	Koppelvlak
+Stato	Status
+ERRORE	FOUT
 Annulla	Kanselleer
 Generale	Algemeen
 Stazione	Stasie
@@ -438,7 +451,6 @@ Trasmettitori	Senders
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Vir multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Tyd
 Solo se il regolamento prevede categorie a tempo.	Net as die reëls tydkategorieë het.
-Punteggio online	Aanlyn telling
 Invia il punteggio	Stuur telling
 Già acceso per tutti i contest (Impostazioni › Rete)	Reeds aan vir al die kompetisies (Instellings › Netwerk)
 Pubblica il punteggio di questo contest durante la gara	Publiseer hierdie kompetisie se telling terwyl dit aan die gang is
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Le
 Tasto Invio	Enter-sleutel
 Con Invio	Met Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (soos N1MM): Enter stuur die regte boodskap vir die stadium van die QSO en log aan die einde. CT/QARTest-styl: Enter log wanneer die uitruiling volledig is; + stuur TU en log.
-Trasmissione	Uitsending
 Ritardo PTT → CW (ms)	Vertraging PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Wagtyd tussen die sluit van die PTT en die eerste CW-element, sodat die eerste letters nie verlore gaan nie (radio en versterkerrelês; bv. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Vertraging PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW-sleuteling
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-toon na die radio (in USB/AM/FM); cat = CW wat die radio via CAT stuur, indien ondersteun.
 Tastiera CW via CAT	CW-sleutelbord via CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Geld met CW = cat. Yaesu-radio's stuur net heel woorde: elke woord gaan uit by die spasie of ná 'n kort pouse. Icom, Kenwood en Elecraft aanvaar ook een letter op 'n slag.
-Registro dettagliato	Gedetailleerde log
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Skryf neer wat in CW via CAT uitgaan, met tye en foute
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Lêer dettaglio.log in die lêergids diagnosi: help om 'n probleem met die radio te verstaan. Gewoonlik af.
+Scrivi cosa fa il programma, con tempi ed errori	Skryf wat die program doen, met tye en foute
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Lêer dettaglio.log in die diagnosevouer: help om 'n probleem te verstaan. Gewoonlik af; die onderwerpe word gekies in Hulp › Gedetailleerde log.
 Porta CW / Winkeyer	CW-/Winkeyer-poort
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Leeg = die PTT-poort as die PTT op DTR/RTS van 'n ander poort is (bv. koppelvlak op COM5: DTR = CW, RTS = PTT), anders die CAT-poort.
 Velocità CW (WPM)	CW-spoed (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, breed (Hz)
 SSB, stretto (Hz)	SSB, smal (Hz)
 SSB, largo (Hz)	SSB, breed (Hz)
-Ricezione CW	CW-ontvangs
 Decodificatore CW	CW-dekodeerder
 Decodifica il CW dall'ingresso audio	Dekodeer CW uit die klankinset
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey se dekodeerder (IZ0JNY): in CW-modus verskyn die ontvangde teks in die blok «Ontvangde teks».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Rekenaar se mikrofoon
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Stuur die mikrofoon na die radio tydens PTT (net SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Stemboodskappe (WAV), AFSK en TUNE gaan in elk geval deur die netwerkklank. PTT en CW gaan altyd deur die bediener: die CW-metode (radio se keyer of DTR/RTS) word op die bediener gekies.
-Stato	Status
  · sul server: {0}	 · op die bediener: {0}
 STBY automatico	outomatiese STBY
 blocca la trasmissione del programma	blokkeer die program se uitsending
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Geen reëls het verander nie.
 come il resto	soos die res
 {0} (incluso, zero barrato)	{0} (ingesluit, deurgestreepte nul)
 Caratteri e dimensione	Lettertipes en grootte
-Interfaccia	Koppelvlak
 Menu, pannelli, pulsanti, finestre.	Kieslyste, panele, knoppies, vensters.
 Spaziatura fissa	Vaste breedte
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Roepseine, uitruilvelde, logboek, ontvangde RTTY/CW-teks. Vir die deurgestreepte nul is 'n lettertipe nodig wat dit het (die ingeslote een het dit).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0}-sone {1}: verwag {
 {0} — accettata come scritta	{0} — aanvaar soos getik
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Waarde deur die program voorgestel, nog nie bevestig nie: Spasie, Tab of Enter in die veld om dit te bevestig, of tik dit oor
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: die hoofposisie antwoord nie, die volgnommer is hierdie rekenaar s'n en kan herhaal word
+Avviso	Waarskuwing
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Muiswiel oor 'n syfer = stem die radio met daardie syfer in
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: volgende modus van die kompetisie, en op HF ook RTTY · regsklik: al die modusse (CW, SSB, RTTY, PSK, FT8, FT4, FM) · of tik RTTY, CW, SSB… in die roepseinveld en Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Draaggolf om in te stem (sekondes in Instellings › Radio). Druk weer of ESC om te stop.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Skrap gekose QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Moenie die gekose QSO tel nie / tel dit weer (X-QSO)
 Nota per il QSO in corso…	Nota vir die huidige QSO…
 Mappa nei contest VHF: {0} — cambia	Kaart in VHF-kompetisies: {0} — verander
-no	nee
 Visualizza	Aansig
 Moltiplicatori per banda e per modo…	Vermenigvuldigers per band en per modus…
 Ore di attività e pause…	Aktiwiteitsure en pouses…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Sleep om die QTC's breër of smaller te
 Trascina per allargare o stringere le colonne	Sleep om die kolomme breër of smaller te maak
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap versteek (Ctrl+A om dit te wys)
 Band map visibile	Bandmap sigbaar
-Log	Logboek
 Testo RTTY/CW	RTTY/CW-teks
 Sinistra	Links
 Centro	Middel
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Kies eers 'n QSO in die logboek
 {0}: non conta (X-QSO), resta nel log	{0}: tel nie (X-QSO), bly in die logboek
 {0}: conta di nuovo	{0}: tel weer
 Manuale PDF non trovato: {0}	PDF-handleiding nie gevind nie: {0}
+Acceso	Aan
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotors en versterker
+CW, RTTY e audio	CW, RTTY en oudio
+Cluster, rete e multi-operatore	Cluster, netwerk en multi-operateur
+Panadapter e skimmer	Panadapter en skimmer
+Contest, salvataggio e avvio	Kontes, berging en opstart
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Gedetailleerde log aan: herhaal die probleem, dan Hulp › Skep diagnoselêer
+Registro dettagliato spento	Gedetailleerde log af
+Cancella il registro	Vee die log uit
+Registro dettagliato cancellato	Gedetailleerde log uitgevee
 Controlla adesso	Kontroleer nou
 Installa ora l'aggiornamento scaricato (e riapri)	Installeer die afgelaaide opdatering nou (en maak weer oop)
 Aggiornamenti del programma	Programopdaterings
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Rotor vasgeval (sekondes)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	As die rotor 'n opdrag kry en die posisie verander nie in hierdie tyd nie, stop die program dit en waarsku. 0 = kontrole af.
 Giro più lungo (secondi)	Langste draai (sekondes)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Ná hierdie tyd stop die rotor in elk geval. Stadige rotors neem 60–100 sekondes vir 'n volle draai. 0 = kontrole af.
-Rotore {0}	Rotor {0}
-Acceso	Aan
 Tipo	Tipe
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT op hierdie rekenaar: in YA-ROT moet die «PstRotator»-luister aangeskakel word. YA-ROT-bediener: poort 4533 vir die eerste rotor, 4534 vir die tweede… Afgeleë stasie: gebruik dieselfde verbinding as die radio (bediener 0.6.5 of later).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, bv. «HF» of «144». Leeg = naam van die tipe; vir die afgeleë stasie die naam wat op die bediener staan.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Reël {0}: ongeldige QTC
 QSO con troppo pochi campi	QSO met te min velde
 data/ora non valida	datum/tyd ongeldig
 nominativo corrispondente non trovato	ander stasie se roepsein nie gevind nie
-ERRORE	FOUT
-Avviso	Waarskuwing
 Nota	Nota
 2 cifre (fonia)	2 syfers (fonie)
 3 cifre (CW)	3 syfers (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Waarskuwing {0}
 Unità d'antenna: errore 	Antenna-eenheid: fout 
 Errore 	Fout 
 ACOM 600S (nuovi LPF)	ACOM 600S (nuwe LPF)
-spento	af
 riavvio	herbegin
 avvio	begin
 servizio	diens
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	band nie deur die KPA500 ondersteun nie: {0}
 indicare la porta dell'amplificatore	dui die versterker se poort aan
 cambio porta	poortverandering
 errore {0}: {1}	fout {0}: {1}
-chiusura	sluiting
 connesso a {0} ({1})	gekoppel aan {0} ({1})
  (senza DTR/RTS)	 (sonder DTR/RTS)
 {0} (apertura Win32: {1})	{0} (Win32-oopmaak: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	oopmaak van die rotor
 rotore Hamlib chiuso	Hamlib-rotor toegemaak
 lettura posizione	lees van posisie
 comando di posizione	posisie-opdrag
-chiuso	toe
 Icom LAN: manca l'indirizzo della radio	Icom LAN: die radio se adres ontbreek
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: ongeldige beheerpoort ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} antwoord nie (radio af, verkeerde adres of poort, radio se LAN gedeaktiveer)

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Віддалено
 {0}: in attesa delle righe…	{0}: очікування рядків…
 Icom in rete: in attesa dello scopio…	Icom у мережі: очікування спектроскопа…
 Nessuna radio con lo spettro	Немає трансивера зі спектром
+Rotore {0}	Ротатор {0}
 Rotore {0}: {1}	Ротатор {0}: {1}
 Rotore: {0}	Ротатор: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ротатор віддаленої станції: потрібне підключення «IP-TRX-CTRL (віддалений сервер)» у Налаштування › Трансивер
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: рознесене приймання працює зі звуком звукової карти, а не з трансивером у мережі
 diversity con la radio	рознесене приймання з трансивером
 ricezione CW dall'SDR	приймання CW із SDR
+chiuso	закрито
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Панорама: API SDRplay не встановлено (завантажується із сайту SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Панорама: увімкніть SDRplay в Налаштування › Трансивер, маніпулятор і звук
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · рознесене приймання: {0} (трансивер {1} дБ, SDR {2} дБ, затримка {3} мс)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Модуль УКХ від'�
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark виключено: декодування лише за space (декодери A і B; якщо вибрано C, показується A). Клацніть ще раз по тону або в центрі, щоб повернути його
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space виключено: декодування лише за mark (декодери A і B; якщо вибрано C, показується A). Клацніть ще раз по тону або в центрі, щоб повернути його
 Di nuovo su entrambi i toni	Знову за обома тонами
+spento	вимкнений
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Немає бази даних (покладіть Master.dta, MASTER.SCP, call history у {0} або скористайтеся Налаштування › Завантажити свіжі cty.dat і MASTER.SCP)
 Banche dati: {0}	Бази даних: {0}
 file troppo corto	файл надто короткий
@@ -230,6 +233,9 @@ Amplificatore	Підсилювач
 Accendi	Увімкнути
 Ampli: impulso di accensione…	Підсилювач: імпульс увімкнення…
 Ampli: impulso di accensione mandato	Підсилювач: імпульс увімкнення подано
+Radio	Трансивер
+sì	так
+no	ні
 Hamlib non trovata: {0}	Hamlib не знайдено: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood у мережі: не вказано IP-адресу трансивера (Налаштування › Трансивер)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom у мережі: не вказано IP-адресу трансивера (Налаштування › Трансивер)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	По центру: трансивер не пі�
 Centra: nessun segnale RTTY agganciato	По центру: немає захопленого сигналу RTTY
 Segnale già centrato	Сигнал уже по центру
 Segnale centrato: era a {0} Hz dai toni	Сигнал виведено в центр: він був на {0} Гц осторонь тонів
+Trasmissione	Передавання
 Keyer CW non configurato (Impostazioni › Radio): {0}	Маніпулятор CW не налаштовано (Налаштування › Трансивер): {0}
 In fonia i tasti F suonano i messaggi registrati	У телефоні клавіші F відтворюють записані повідомлення
 TUNE: la radio remota ora non può trasmettere	TUNE: віддалений трансивер зараз не може передавати
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} у черзі ({1})
 Messaggio vocale: {0}	Голосове повідомлення: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: немає файлу WAV (права кнопка миші на кнопці — налаштування)
 Pitch CW letto dalla radio: {0} Hz	Тон CW, прочитаний із трансивера: {0} Гц
+Ricezione CW	Приймання CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Декодер CW: {0} — нова спроба {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Декодер CW недоступний: {0} (перевірте вхід звуку в Налаштування › Трансивер)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY налаштовано: mark {0} Гц, space {1} Гц
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Онлайн-рахунок: для contestonlinescore.com потрібні позивний і пароль профілю (Налаштування › Мережа)
 In avvio	Запуск
 Spento	Вимкнено
+Punteggio online	Онлайн-рахунок
 Punteggio online — {0}	Онлайн-рахунок — {0}
 Punteggio online inviato: {0}	Онлайн-рахунок надіслано: {0}
 Punteggio online spento	Онлайн-рахунок вимкнено
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Експорт не вдався: {0}
 Categoria: {0}	Категорія: {0}
 Salva il file di diagnosi	Зберегти файл діагностики
 Audio	Звук
-sì	так
 Contest	Змагання
 Banche dati	Бази даних
-Radio	Трансивер
 File di diagnosi salvato: {0}	Файл діагностики збережено: {0}
 File di diagnosi non creato: {0}	Файл діагностики не створено: {0}
 Password	Пароль
@@ -359,11 +366,17 @@ forse {0}	можливо, {0}
 da verificare	потребує перевірки
 in QSO · 	у QSO · 
 QSY a {0} kHz	QSY на {0} кГц
+Log	Журнал
 inserimento di {0}	введення {0}
 modifica di {0}	зміна {0}
 cancellazione di {0}	видалення {0}
 modifica del QTC {0}	зміна QTC {0}
 cancellazione del QTC {0}	видалення QTC {0}
+chiusura	закриття
+Registro dettagliato	Докладний журнал
+Interfaccia	Інтерфейс
+Stato	Стан
+ERRORE	ПОМИЛКА
 Annulla	Скасувати
 Generale	Загальні
 Stazione	Станція
@@ -438,7 +451,6 @@ Trasmettitori	Передавачі
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Для multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Час
 Solo se il regolamento prevede categorie a tempo.	Лише якщо положення має категорії за часом.
-Punteggio online	Онлайн-рахунок
 Invia il punteggio	Надсилати рахунок
 Già acceso per tutti i contest (Impostazioni › Rete)	Уже ввімкнено для всіх змагань (Налаштування › Мережа)
 Pubblica il punteggio di questo contest durante la gara	Публікувати рахунок цього змагання під час його проведення
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	П
 Tasto Invio	Клавіша Enter
 Con Invio	За Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (як у N1MM): Enter передає повідомлення, потрібне на цьому етапі QSO, і наприкінці записує. Стиль CT/QARTest: Enter записує, коли контрольний номер повний; + передає TU і записує.
-Trasmissione	Передавання
 Ritardo PTT → CW (ms)	Затримка PTT → CW (мс)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Пауза між увімкненням PTT і першим знаком CW, щоб не втрачати перші літери (трансивер і реле підсилювача; напр. 50–100 мс).
 Ritardo PTT → RTTY (ms)	Затримка PTT → RTTY (мс)
@@ -504,9 +515,8 @@ Manipolazione CW	Маніпуляція CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = тон CW на трансивер (в USB/AM/FM); cat = CW передає трансивер через CAT, якщо підтримується.
 Tastiera CW via CAT	CW-клавіатура через CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Діє, коли CW = cat. Yaesu передають лише цілі слова: кожне слово йде після пробілу або короткої паузи. Icom, Kenwood та Elecraft приймають і по одній літері.
-Registro dettagliato	Докладний журнал
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Записувати, що йде в CW через CAT, із часом і помилками
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Файл dettaglio.log у теці діагностики: потрібен, щоб з'ясувати проблему трансивера. Зазвичай вимкнено.
+Scrivi cosa fa il programma, con tempi ed errori	Записує, що робить програма, з часом і помилками
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Файл dettaglio.log у теці діагностики: допомагає зрозуміти проблему. Зазвичай вимкнено; теми вибирають у Довідка › Докладний журнал.
 Porta CW / Winkeyer	Порт CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Порожньо = порт PTT, якщо PTT на DTR/RTS іншого порту (напр. інтерфейс на COM5: DTR = CW, RTS = PTT), інакше порт CAT.
 Velocità CW (WPM)	Швидкість CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, широкий (Гц)
 SSB, stretto (Hz)	SSB, вузький (Гц)
 SSB, largo (Hz)	SSB, широкий (Гц)
-Ricezione CW	Приймання CW
 Decodificatore CW	Декодер CW
 Decodifica il CW dall'ingresso audio	Декодувати CW зі звукового входу
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Декодер із CWKey (IZ0JNY): у режимі CW прийнятий текст з'являється на панелі «Прийнятий текст».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Мікрофон ПК
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Передавати мікрофон на трансивер під час PTT (лише SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Голосові повідомлення (WAV), AFSK і TUNE у будь-якому разі йдуть через мережевий звук. PTT і CW завжди йдуть через сервер: спосіб CW (маніпулятор трансивера або DTR/RTS) вибирається на сервері.
-Stato	Стан
  · sul server: {0}	 · на сервері: {0}
 STBY automatico	автоматичний STBY
 blocca la trasmissione del programma	блокувати передавання програми
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Жодне положення не змінилос
 come il resto	як решта
 {0} (incluso, zero barrato)	{0} (у комплекті, перекреслений нуль)
 Caratteri e dimensione	Шрифти й масштаб
-Interfaccia	Інтерфейс
 Menu, pannelli, pulsanti, finestre.	Меню, панелі, кнопки, вікна.
 Spaziatura fissa	Моноширинний
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Позивні, поля контрольного номера, журнал, прийнятий текст RTTY/CW. Для перекресленого нуля потрібен шрифт, у якому він є (у доданому є).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	зона {0} {1}: оч
 {0} — accettata come scritta	{0} — прийнято як введено
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Значення запропоноване програмою і ще не підтверджене: Пробіл, Tab або Enter у полі підтверджує його, або введіть його заново
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: головний ПК не відповідає, порядковий номер узято з цього ПК, і він може повторитися
+Avviso	Попередження
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Коліщатко миші над цифрою = настроювання трансивера за цією цифрою
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Клацання: наступний вид роботи змагання, на КХ також RTTY · права кнопка: усі види роботи (CW, SSB, RTTY, PSK, FT8, FT4, FM) · або введіть RTTY, CW, SSB… у поле позивного й натисніть Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Несуча для настроювання (секунди в Налаштування › Трансивер). Натисніть ще раз або ESC, щоб зупинити.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Видалити вибране QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Не рахувати / знову рахувати вибране QSO (X-QSO)
 Nota per il QSO in corso…	Нотатка до поточного QSO…
 Mappa nei contest VHF: {0} — cambia	Карта в змаганнях УКХ: {0} — змінити
-no	ні
 Visualizza	Вигляд
 Moltiplicatori per banda e per modo…	Множники за діапазонами й видами роботи…
 Ore di attività e pause…	Години роботи й перерви…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Перетягніть, щоб розш
 Trascina per allargare o stringere le colonne	Перетягніть, щоб розширити або звузити стовпці
 Band map nascosta (Ctrl+A per mostrarla)	Band map приховано (Ctrl+A — показати)
 Band map visibile	Band map показано
-Log	Журнал
 Testo RTTY/CW	Текст RTTY/CW
 Sinistra	Ліворуч
 Centro	Центр
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Спершу виберіть QSO в журнал
 {0}: non conta (X-QSO), resta nel log	{0}: не рахується (X-QSO), залишається в журналі
 {0}: conta di nuovo	{0}: знову рахується
 Manuale PDF non trovato: {0}	Посібник у PDF не знайдено: {0}
+Acceso	Увімкнено
+Radio, PTT, rotori e amplificatore	Трансивер, PTT, поворотні пристрої та підсилювач
+CW, RTTY e audio	CW, RTTY і звук
+Cluster, rete e multi-operatore	Кластер, мережа та кілька операторів
+Panadapter e skimmer	Панадаптер і скімер
+Contest, salvataggio e avvio	Змагання, збереження та запуск
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Докладний журнал увімкнено: повторіть проблему, потім Довідка › Створити файл діагностики для розробника
+Registro dettagliato spento	Докладний журнал вимкнено
+Cancella il registro	Видалити журнал
+Registro dettagliato cancellato	Докладний журнал видалено
 Controlla adesso	Перевірити зараз
 Installa ora l'aggiornamento scaricato (e riapri)	Встановити завантажене оновлення зараз і перезапустити
 Aggiornamenti del programma	Оновлення програми
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Ротатор заблоковано (секунди)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Якщо ротатору дано команду, а положення не змінюється протягом цього часу, програма зупиняє його й попереджає. 0 = контроль вимкнено.
 Giro più lungo (secondi)	Найдовший поворот (секунди)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Після цього часу ротатор зупиняється в будь-якому разі. Повільні ротатори роблять оберт за 60–100 секунд. 0 = контроль вимкнено.
-Rotore {0}	Ротатор {0}
-Acceso	Увімкнено
 Tipo	Тип
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT на цьому ПК: у YA-ROT треба ввімкнути приймання «PstRotator». Сервер YA-ROT: порт 4533 для першого ротатора, 4534 для другого… Віддалена станція: через те саме підключення, що й трансивер (сервер 0.6.5 або новіший).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Коротка, напр. «HF» або «144». Порожньо = назва типу; для віддаленої станції — назва, задана на сервері.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Рядок {0}: неприпустимий QTC
 QSO con troppo pochi campi	У QSO замало полів
 data/ora non valida	неприпустима дата/час
 nominativo corrispondente non trovato	позивний кореспондента не знайдено
-ERRORE	ПОМИЛКА
-Avviso	Попередження
 Nota	Нотатка
 2 cifre (fonia)	2 цифри (телефон)
 3 cifre (CW)	3 цифри (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Попередження {0}
 Unità d'antenna: errore 	Антенний блок: помилка 
 Errore 	Помилка 
 ACOM 600S (nuovi LPF)	ACOM 600S (нові LPF)
-spento	вимкнений
 riavvio	перезапуск
 avvio	запуск
 servizio	обслуговування
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500 не працює на діапазон
 indicare la porta dell'amplificatore	вкажіть порт підсилювача
 cambio porta	зміна порту
 errore {0}: {1}	помилка {0}: {1}
-chiusura	закриття
 connesso a {0} ({1})	під'єднано до {0} ({1})
  (senza DTR/RTS)	 (без DTR/RTS)
 {0} (apertura Win32: {1})	{0} (відкриття Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	відкриття ротатора
 rotore Hamlib chiuso	ротатор Hamlib закрито
 lettura posizione	читання положення
 comando di posizione	команда положення
-chiuso	закрито
 Icom LAN: manca l'indirizzo della radio	Icom LAN: не вказано адресу трансивера
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: неприпустимий порт керування ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} не відповідає (трансивер вимкнений, неправильна адреса або порт, LAN трансивера вимкнено)

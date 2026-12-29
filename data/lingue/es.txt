@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Remoto: banda anch
 {0}: in attesa delle righe…	{0}: esperando las filas…
 Icom in rete: in attesa dello scopio…	Icom en red: esperando el scope…
 Nessuna radio con lo spettro	Ninguna radio con espectro
+Rotore {0}	Rotor {0}
 Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor de la estación remota: hace falta la conexión «IP-TRX-CTRL (servidor remoto)» en Configuración › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: la diversity trabaja con el audio de la tarjeta de sonido, no con la radio en red
 diversity con la radio	diversity con la radio
 ricezione CW dall'SDR	recepción CW desde el SDR
+chiuso	cerrado
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay no instalada (se descarga del sitio de SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: activa el SDRplay en Configuración › Radio, manipulador y audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, retardo {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Módulo VHF desconectado: el
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark excluido: se decodifica solo con space (decodificadores A y B; con C elegido se muestra A). Haz clic otra vez en el tono o en el centro para recuperarlo
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space excluido: se decodifica solo con mark (decodificadores A y B; con C elegido se muestra A). Haz clic otra vez en el tono o en el centro para recuperarlo
 Di nuovo su entrambi i toni	De nuevo en ambos tonos
+spento	apagado
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Ninguna base de datos (pon Master.dta, MASTER.SCP, call history en {0} o usa Configuración › Descargar cty.dat y MASTER.SCP actualizados)
 Banche dati: {0}	Bases de datos: {0}
 file troppo corto	archivo demasiado corto
@@ -230,6 +233,9 @@ Amplificatore	Amplificador
 Accendi	Encender
 Ampli: impulso di accensione…	Ampli: impulso de encendido…
 Ampli: impulso di accensione mandato	Ampli: impulso de encendido enviado
+Radio	Radio
+sì	sí
+no	no
 Hamlib non trovata: {0}	Hamlib no encontrada: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood en red: falta la dirección IP de la radio (Configuración › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom en red: falta la dirección IP de la radio (Configuración › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Centrar: ninguna radio conectada
 Centra: nessun segnale RTTY agganciato	Centrar: ninguna señal RTTY enganchada
 Segnale già centrato	Señal ya centrada
 Segnale centrato: era a {0} Hz dai toni	Señal centrada: estaba a {0} Hz de los tonos
+Trasmissione	Transmisión
 Keyer CW non configurato (Impostazioni › Radio): {0}	Manipulador CW no configurado (Configuración › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	En fonía las teclas F reproducen los mensajes grabados
 TUNE: la radio remota ora non può trasmettere	TUNE: la radio remota ahora no puede transmitir
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} en cola ({1})
 Messaggio vocale: {0}	Mensaje de voz: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: ningún archivo WAV (clic derecho en el botón para la configuración)
 Pitch CW letto dalla radio: {0} Hz	Tono CW leído de la radio: {0} Hz
+Ricezione CW	Recepción CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Decodificador CW: {0} — nuevo intento {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Decodificador CW no disponible: {0} (comprueba la entrada de audio en Configuración › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY sintonizado: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Puntuación en línea: para contestonlinescore.com hacen falta el indicativo y la contraseña del perfil (Configuración › Red)
 In avvio	Iniciando
 Spento	Apagado
+Punteggio online	Puntuación en línea
 Punteggio online — {0}	Puntuación en línea — {0}
 Punteggio online inviato: {0}	Puntuación en línea enviada: {0}
 Punteggio online spento	Puntuación en línea desactivada
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	La exportación ha fallado: {0}
 Categoria: {0}	Categoría: {0}
 Salva il file di diagnosi	Guardar el archivo de diagnóstico
 Audio	Audio
-sì	sí
 Contest	Concurso
 Banche dati	Bases de datos
-Radio	Radio
 File di diagnosi salvato: {0}	Archivo de diagnóstico guardado: {0}
 File di diagnosi non creato: {0}	Archivo de diagnóstico no creado: {0}
 Password	Contraseña
@@ -359,11 +366,17 @@ forse {0}	quizá {0}
 da verificare	por verificar
 in QSO · 	en QSO · 
 QSY a {0} kHz	QSY a {0} kHz
+Log	Log
 inserimento di {0}	introducción de {0}
 modifica di {0}	modificación de {0}
 cancellazione di {0}	borrado de {0}
 modifica del QTC {0}	modificación del QTC {0}
 cancellazione del QTC {0}	borrado del QTC {0}
+chiusura	cierre
+Registro dettagliato	Registro detallado
+Interfaccia	Interfaz
+Stato	Estado
+ERRORE	ERROR
 Annulla	Cancelar
 Generale	General
 Stazione	Estación
@@ -438,7 +451,6 @@ Trasmettitori	Transmisores
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Para los multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Tiempo
 Solo se il regolamento prevede categorie a tempo.	Solo si el reglamento prevé categorías por tiempo.
-Punteggio online	Puntuación en línea
 Invia il punteggio	Enviar la puntuación
 Già acceso per tutti i contest (Impostazioni › Rete)	Ya activada para todos los concursos (Configuración › Red)
 Pubblica il punteggio di questo contest durante la gara	Publicar la puntuación de este concurso durante la prueba
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Va
 Tasto Invio	Tecla Intro
 Con Invio	Con Intro
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (como N1MM): Intro envía el mensaje adecuado para el punto del QSO y al final registra. Estilo CT/QARTest: Intro registra cuando el intercambio está completo; + envía TU y registra.
-Trasmissione	Transmisión
 Ritardo PTT → CW (ms)	Retardo PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Espera entre el cierre del PTT y el primer signo CW, para no perder las primeras letras (radio y relés del ampli; p. ej. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Retardo PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Manipulación CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = tono CW hacia la radio (en USB/AM/FM); cat = CW enviado por la radio vía CAT, si lo admite.
 Tastiera CW via CAT	Teclado CW vía CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Vale con CW = cat. Las Yaesu solo transmiten palabras enteras: cada palabra sale con el espacio o tras una breve pausa. Las Icom, Kenwood y Elecraft aceptan también una letra cada vez.
-Registro dettagliato	Registro detallado
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Escribe lo que sale en CW vía CAT, con tiempos y errores
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Archivo dettaglio.log en la carpeta de diagnóstico: sirve para entender un problema de la radio. Normalmente apagado.
+Scrivi cosa fa il programma, con tempi ed errori	Escribe lo que hace el programa, con tiempos y errores
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Archivo dettaglio.log en la carpeta de diagnóstico: sirve para entender un problema. Normalmente desactivado; los temas se eligen en Ayuda › Registro detallado.
 Porta CW / Winkeyer	Puerto CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Vacío = el puerto del PTT si el PTT está en DTR/RTS de otro puerto (p. ej. interfaz en COM5: DTR = CW, RTS = PTT); si no, el puerto del CAT.
 Velocità CW (WPM)	Velocidad CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, ancho (Hz)
 SSB, stretto (Hz)	SSB, estrecho (Hz)
 SSB, largo (Hz)	SSB, ancho (Hz)
-Ricezione CW	Recepción CW
 Decodificatore CW	Decodificador CW
 Decodifica il CW dall'ingresso audio	Decodificar el CW desde la entrada de audio
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Decodificador de CWKey (IZ0JNY): en modo CW el texto recibido aparece en el panel «Texto recibido».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Micrófono del PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Enviar el micrófono a la radio durante el PTT (solo SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Los mensajes de voz (WAV), el AFSK y el TUNE pasan de todos modos por el audio de red. El PTT y el CW pasan siempre por el servidor: el método CW (keyer de la radio o DTR/RTS) se elige en el servidor.
-Stato	Estado
  · sul server: {0}	 · en el servidor: {0}
 STBY automatico	STBY automático
 blocca la trasmissione del programma	bloquear la transmisión del programa
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Ningún reglamento modificado.
 come il resto	como el resto
 {0} (incluso, zero barrato)	{0} (incluida, cero con barra)
 Caratteri e dimensione	Fuentes y tamaño
-Interfaccia	Interfaz
 Menu, pannelli, pulsanti, finestre.	Menús, paneles, botones, ventanas.
 Spaziatura fissa	Monoespaciada
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Indicativos, campos del intercambio, log, texto recibido RTTY/CW. Para el cero con barra hace falta una fuente que lo tenga (la incluida sí).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	zona {0} {1}: se esper
 {0} — accettata come scritta	{0} — aceptada tal como está escrita
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Valor propuesto por el programa, aún sin confirmar: Espacio, Tab o Intro en el campo para confirmarlo, o vuelve a escribirlo
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: el principal no responde, el número de serie es el de este PC y puede repetirse
+Avviso	Aviso
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Rueda sobre una cifra = sintoniza la radio en esa cifra
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Clic: modo siguiente del concurso, y en HF también RTTY · clic derecho: todos los modos (CW, SSB, RTTY, PSK, FT8, FT4, FM) · o escribe RTTY, CW, SSB… en el campo del indicativo e Intro
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Portadora para ajustar (segundos en Configuración › Radio). Vuelve a pulsar o ESC para detener.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Borrar QSO seleccionado
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	No contar / volver a contar el QSO seleccionado (X-QSO)
 Nota per il QSO in corso…	Nota para el QSO en curso…
 Mappa nei contest VHF: {0} — cambia	Mapa en los concursos VHF: {0} — cambiar
-no	no
 Visualizza	Ver
 Moltiplicatori per banda e per modo…	Multiplicadores por banda y por modo…
 Ore di attività e pause…	Horas de actividad y pausas…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Arrastra para ensanchar o estrechar los
 Trascina per allargare o stringere le colonne	Arrastra para ensanchar o estrechar las columnas
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap oculto (Ctrl+A para mostrarlo)
 Band map visibile	Bandmap visible
-Log	Log
 Testo RTTY/CW	Texto RTTY/CW
 Sinistra	Izquierda
 Centro	Centro
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Selecciona primero un QSO en el log
 {0}: non conta (X-QSO), resta nel log	{0}: no cuenta (X-QSO), queda en el log
 {0}: conta di nuovo	{0}: vuelve a contar
 Manuale PDF non trovato: {0}	Manual PDF no encontrado: {0}
+Acceso	Activado
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotores y amplificador
+CW, RTTY e audio	CW, RTTY y audio
+Cluster, rete e multi-operatore	Cluster, red y multioperador
+Panadapter e skimmer	Panadapter y skimmer
+Contest, salvataggio e avvio	Concurso, guardado y arranque
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Registro detallado activado: repite el problema y luego Ayuda › Crear archivo de diagnóstico
+Registro dettagliato spento	Registro detallado desactivado
+Cancella il registro	Borrar el registro
+Registro dettagliato cancellato	Registro detallado borrado
 Controlla adesso	Comprobar ahora
 Installa ora l'aggiornamento scaricato (e riapri)	Instalar ahora la actualización descargada (y reabrir)
 Aggiornamenti del programma	Actualizaciones del programa
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Rotor bloqueado (segundos)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Si el rotor tiene una orden y la posición no cambia durante este tiempo, el programa lo detiene y avisa. 0 = control apagado.
 Giro più lungo (secondi)	Giro más largo (segundos)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pasado este tiempo el rotor se detiene de todos modos. Los rotores lentos dan una vuelta en 60–100 segundos. 0 = control apagado.
-Rotore {0}	Rotor {0}
-Acceso	Activado
 Tipo	Tipo
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT en este PC: en YA-ROT hay que activar la escucha «PstRotator». YA-ROT servidor: puerto 4533 para el primer rotor, 4534 para el segundo… Estación remota: pasa por la misma conexión de la radio (servidor 0.6.5 o posterior).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Breve, p. ej. «HF» o «144». Vacío = nombre del tipo; para la estación remota, el nombre escrito en el servidor.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Línea {0}: QTC no válido
 QSO con troppo pochi campi	QSO con muy pocos campos
 data/ora non valida	fecha/hora no válida
 nominativo corrispondente non trovato	indicativo del corresponsal no encontrado
-ERRORE	ERROR
-Avviso	Aviso
 Nota	Nota
 2 cifre (fonia)	2 cifras (fonía)
 3 cifre (CW)	3 cifras (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Aviso {0}
 Unità d'antenna: errore 	Unidad de antena: error 
 Errore 	Error 
 ACOM 600S (nuovi LPF)	ACOM 600S (nuevos LPF)
-spento	apagado
 riavvio	reinicio
 avvio	arranque
 servizio	servicio
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	banda no gestionada por el KPA500: {0}
 indicare la porta dell'amplificatore	indicar el puerto del amplificador
 cambio porta	cambio de puerto
 errore {0}: {1}	error {0}: {1}
-chiusura	cierre
 connesso a {0} ({1})	conectado a {0} ({1})
  (senza DTR/RTS)	 (sin DTR/RTS)
 {0} (apertura Win32: {1})	{0} (apertura Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	apertura del rotor
 rotore Hamlib chiuso	rotor Hamlib cerrado
 lettura posizione	lectura de la posición
 comando di posizione	comando de posición
-chiuso	cerrado
 Icom LAN: manca l'indirizzo della radio	Icom LAN: falta la dirección de la radio
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: puerto de control no válido ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} no responde (radio apagada, dirección o puerto equivocados, LAN de la radio desactivada)

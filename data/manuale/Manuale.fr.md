@@ -80,7 +80,7 @@ Dans le dossier du profil :
 | `voce` | lettres et chiffres enregistrés pour la voix composée |
 | `WAV` | les fichiers des messages vocaux |
 | `contest` | définitions de concours importées (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat téléchargé (prioritaire sur celui du programme) |
 | `regolamenti.json` | résultat de la dernière vérification des règlements |
 
@@ -1549,7 +1549,7 @@ Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes cha
 | Modifica (Édition) | Annuler la dernière modification du log (Ctrl+Shift+Z) ; Modifier le QSO sélectionné ou le dernier (Ctrl+Shift+S) ; Supprimer le QSO sélectionné (Suppr) ; Ne pas compter / compter à nouveau le QSO sélectionné (X-QSO) ; Note pour le QSO en cours (Alt+N) |
 | Visualizza (Affichage) | Multiplicateurs par bande et par mode (Ctrl+M) ; Heures d'activité et pauses (Ctrl+O) ; Évolution du rate (Ctrl+R) ; Score (Alt+S) ; Bandmap afficher/masquer (Ctrl+A) ; Panadapter (SDRplay / IC-7610) ; Filtre de la radio étroit / large (Ctrl+Shift+F) ; Carte dans les concours VHF oui/non ; Lignes du log (toutes, les 5, 10, 15, 20 dernières) ; Disposition des panneaux ; Polices et taille ; **Tema** (Thème : les six thèmes de NBMODES plus Arancione, Verde et Rosso) |
 | Impostazioni (Paramètres) | Station ; Données et catégorie de ce concours ; Radio, manipulateur et audio ; Réseau ; Macros et messages vocaux (avec le bouton pour le dossier `voce`) ; **Banche dati** (Bases de données : télécharger cty.dat et MASTER.SCP, ouvrir le dossier `dati`, liste IOTA : page de téléchargement et dossier, recharger les bases de données) |
-| Aiuto (Aide) | Manuel d'utilisation (Shift+F1; recherche dans le texte Ctrl+F, occurrence suivante F3), Manuel en PDF, Raccourcis clavier (Alt+H) ; Règlements modifiés, Vérifier les règlements maintenant ; Mises à jour du programme (Vérifier maintenant, Installer maintenant, vérification automatique, installation à la fermeture, versions de test) ; fichier de diagnostic ; À propos et crédits |
+| Aiuto (Aide) | Manuel d'utilisation (Shift+F1; recherche dans le texte Ctrl+F, occurrence suivante F3), Manuel en PDF, Raccourcis clavier (Alt+H) ; Règlements modifiés, Vérifier les règlements maintenant ; Mises à jour du programme (Vérifier maintenant, Installer maintenant, vérification automatique, installation à la fermeture, versions de test) ; fichier de diagnostic ; À propos et crédits; Journal détaillé |
 
 ## 16. Raccourcis clavier
 
@@ -1654,10 +1654,18 @@ Les erreurs sont écrites dans `errori.log` dans le dossier `diagnosi` du profil
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Aide › Créer un fichier de diagnostic (à envoyer aux développeurs)…) enregistre un zip à l'endroit choisi, avec :
 
 - `sistema.txt` : version, système, processeurs, AVX2, audio, DeepRTTY, DeepCW, concours, QSO, bases de données, radio ;
-- `errori.log` (et `errori.log.1`) ;
+- `errori.log` (et `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log` ;
 - `impostazioni-senza-password.json` : les paramètres sans mots de passe, clés, adresses e-mail, utilisateurs ni adresses.
 
 Rien n'est envoyé automatiquement : c'est vous qui envoyez le zip si vous le souhaitez.
+
+### Journal détaillé
+
+**Aiuto › Registro dettagliato › Acceso** (Aide › Journal détaillé › Activé) écrit dans `dettaglio.log` (dossier `diagnosi`) ce que fait le programme, avec les temps et les erreurs. Il est désactivé par défaut : activez-le, reproduisez le problème et créez le fichier de diagnostic. Dans le même menu, vous choisissez les sujets (radio, audio, réseau, panadapter, contest) et effacez le journal.
+
+Les heures sont en UTC et les lignes identiques rapprochées sont comptées. Il reste au plus 4 fichiers de 5 Mo. Mots de passe, clés et e-mails sont retirés et le locator est raccourci à 6 caractères ; les indicatifs et les messages émis restent.
+
+Si le programme ne s'ouvre pas, lancez-le avec `--verboso` : il enregistre tout dès le premier instant, pour cette fois seulement. Le module VHF écrit dans `dettaglio-vhf.log`.
 
 ### Problèmes fréquents
 

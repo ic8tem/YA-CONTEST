@@ -80,7 +80,7 @@ In de profielmap:
 | `voce` | opgenomen letters en cijfers voor de samengestelde spraak |
 | `WAV` | de bestanden van de spraakberichten |
 | `contest` | geïmporteerde contestdefinities (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | gedownloade cty.dat (heeft voorrang op die van het programma) |
 | `regolamenti.json` | resultaat van de laatste controle van de reglementen |
 
@@ -1549,7 +1549,7 @@ Secties **Macro CW** (CW-macro's) en **Macro RTTY** (RTTY-macro's) (12 regels el
 | Modifica (Bewerken) | Laatste wijziging aan het log ongedaan maken (Ctrl+Shift+Z); Geselecteerde of laatste QSO bewerken (Ctrl+Shift+S); Geselecteerde QSO verwijderen (Del); Geselecteerde QSO niet tellen / weer tellen (X-QSO); Notitie bij de lopende QSO (Alt+N) |
 | Visualizza (Beeld) | Multipliers per band en per mode (Ctrl+M); Activiteitsuren en pauzes (Ctrl+O); Verloop van de rate (Ctrl+R); Score (Alt+S); Band map tonen/verbergen (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter van de radio smal / breed (Ctrl+Shift+F); Kaart in VHF-contests ja/nee; Logregels (alle, laatste 5, 10, 15, 20); Indeling van de panelen; Lettertypen en grootte; **Tema** (Thema: de zes thema's van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellingen) | Station; Gegevens en categorie van deze contest; Radio, keyer en audio; Netwerk; Macro's en spraakberichten (met de knop voor de map `voce`); **Banche dati** (Databases: cty.dat en MASTER.SCP downloaden, de map `dati` openen, IOTA-lijst: downloadpagina en map, databases opnieuw laden) |
-| Aiuto (Help) | Handleiding (Shift+F1; zoeken in de tekst Ctrl+F, volgende resultaat F3), Handleiding als PDF, Sneltoetsen (Alt+H); Gewijzigde reglementen, Reglementen nu controleren; Programma-updates (Nu controleren, Nu installeren, automatische controle, installatie bij het sluiten, testversies); diagnosebestand; Info en credits |
+| Aiuto (Help) | Handleiding (Shift+F1; zoeken in de tekst Ctrl+F, volgende resultaat F3), Handleiding als PDF, Sneltoetsen (Alt+H); Gewijzigde reglementen, Reglementen nu controleren; Programma-updates (Nu controleren, Nu installeren, automatische controle, installatie bij het sluiten, testversies); diagnosebestand; Info en credits; Gedetailleerd logboek |
 
 ## 16. Sneltoetsen
 
@@ -1654,10 +1654,18 @@ De fouten worden geschreven naar `errori.log` in de map `diagnosi` van het profi
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Help › Diagnosebestand maken (om naar de ontwikkelaar te sturen)…) slaat een zip op waar je wilt, met:
 
 - `sistema.txt`: versie, systeem, processors, AVX2, audio, DeepRTTY, DeepCW, contest, QSO's, databases, radio;
-- `errori.log` (en `errori.log.1`);
+- `errori.log` (en `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: de instellingen zonder wachtwoorden, sleutels, e-mailadressen, gebruikers en adressen.
 
 Er wordt niets automatisch verstuurd: de zip stuur je zelf op als je dat wilt.
+
+### Gedetailleerd logboek
+
+**Aiuto › Registro dettagliato › Acceso** (Help › Gedetailleerd logboek › Aan) schrijft in `dettaglio.log` (map `diagnosi`) wat het programma doet, met tijden en fouten. Het staat standaard uit: zet het aan, herhaal het probleem en maak het diagnosebestand. In hetzelfde menu kies je de onderwerpen (radio, audio, netwerk, panadapter, contest) en wis je het logboek.
+
+De tijden zijn in UTC en gelijke regels kort na elkaar worden geteld. Er blijven hoogstens 4 bestanden van 5 MB over. Wachtwoorden, sleutels en e-mailadressen worden verwijderd en de locator wordt ingekort tot 6 tekens; roepnamen en uitgezonden berichten blijven staan.
+
+Opent het programma niet, start het dan met `--verboso`: het legt alles vast vanaf het eerste moment, alleen voor die keer. De VHF-module schrijft in `dettaglio-vhf.log`.
 
 ### Veelvoorkomende problemen
 

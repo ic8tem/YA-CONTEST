@@ -67,6 +67,7 @@ public sealed class VhfWindow : Window
             ? (test is { } a ? new KstClient(a.Item1, a.Item2) : new KstClient())
             : (test is { } b ? new KstTelnetClient(b.Item1, b.Item2) : new KstTelnetClient());
         _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
+        _dem.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Terreno", m, true);
         _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
 
         _chatList.ItemsSource = _chat;
@@ -135,6 +136,7 @@ public sealed class VhfWindow : Window
         Content = grid;
 
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
+        _kst.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "ON4KST", m, true);
         _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
         _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
         _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => { _sked.OnQso(call, band); _tools.OnQso(call, band); });

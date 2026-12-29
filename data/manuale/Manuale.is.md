@@ -80,7 +80,7 @@ Stillingar, dagbækur og gagnagrunnar eru ekki í forritsmöppunni heldur í pr�
 | `voce` | uppteknir stafir og tölustafir fyrir samsett tal |
 | `WAV` | skrár talskilaboðanna |
 | `contest` | innfluttar keppnisskilgreiningar (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | sótt cty.dat (gengur framar þeirri sem fylgir forritinu) |
 | `regolamenti.json` | niðurstaða síðustu athugunar á reglunum |
 
@@ -1549,7 +1549,7 @@ Hlutarnir **Macro CW** (CW-fjölvar) og **Macro RTTY** (RTTY-fjölvar) (12 línu
 | Modifica (Breyta) | Afturkalla síðustu breytingu á dagbókinni (Ctrl+Shift+Z); Breyta völdu eða síðasta QSO (Ctrl+Shift+S); Eyða völdu QSO (Del); Ekki telja / telja aftur valið QSO (X-QSO); Athugasemd við QSO í gangi (Alt+N) |
 | Visualizza (Skoða) | Margfaldarar eftir tíðnisviði og sendingarhætti (Ctrl+M); Virkir tímar og hlé (Ctrl+O); Þróun hraðans (Ctrl+R); Stig (Alt+S); Sýna/fela band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Sía stöðvarinnar þröng / breið (Ctrl+Shift+F); Kort í VHF-keppnum já/nei; Línur dagbókar (allar, síðustu 5, 10, 15, 20); Uppröðun spjalda; Letur og stærð; **Tema** (Þema: sex þemu NBMODES auk Arancione, Verde og Rosso) |
 | Impostazioni (Stillingar) | Stöð; Gögn og flokkur þessarar keppni; Stöð, keyer og hljóð; Net; Fjölvar og talskilaboð (með hnappi fyrir möppuna `voce`); **Banche dati** (Gagnagrunnar: sækja cty.dat og MASTER.SCP, opna möppuna `dati`, IOTA-listi: niðurhalssíða og mappa, hlaða gagnagrunnum aftur) |
-| Aiuto (Hjálp) | Notendahandbók (Shift+F1; leit í textanum Ctrl+F, næsta niðurstaða F3), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir |
+| Aiuto (Hjálp) | Notendahandbók (Shift+F1; leit í textanum Ctrl+F, næsta niðurstaða F3), Handbók á PDF, Flýtilyklar (Alt+H); Breyttar reglur, Athuga reglurnar núna; Uppfærslur forritsins (Athuga núna, Setja upp núna, sjálfvirk athugun, uppsetning við lokun, prufuútgáfur); greiningarskrá; Um forritið og þakkir; Ítarleg skráning |
 
 ## 16. Flýtilyklar
 
@@ -1654,10 +1654,18 @@ Villur eru skrifaðar í `errori.log` í möppunni `diagnosi` í prófílnum (**
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hjálp › Búa til greiningarskrá (til að senda forritaranum)…) vistar zip-skrá þar sem þú velur, með:
 
 - `sistema.txt`: útgáfa, kerfi, örgjörvar, AVX2, hljóð, DeepRTTY, DeepCW, keppni, QSO, gagnagrunnar, stöð;
-- `errori.log` (og `errori.log.1`);
+- `errori.log` (og `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: stillingarnar án lykilorða, lykla, netfanga, notenda og vistfanga.
 
 Ekkert er sent sjálfkrafa: þú sendir zip-skrána sjálf(ur) ef þú vilt.
+
+### Ítarleg skráning
+
+**Aiuto › Registro dettagliato › Acceso** (Hjálp › Ítarleg skráning › Kveikt) skrifar í `dettaglio.log` (mappan `diagnosi`) hvað forritið gerir, með tímum og villum. Slökkt er á þessu í upphafi: kveiktu á því, endurtaktu vandann og búðu til greiningarskrána. Í sömu valmynd velurðu efnin (talstöð, hljóð, net, panadapter, keppni) og eyðir skráningunni.
+
+Tímar eru í UTC og eins línur sem koma þétt eru taldar. Mest eru geymdar 4 skrár, 5 MB hver. Lykilorð, lyklar og netföng eru fjarlægð og staðsetningarreiturinn styttur í 6 stafi; kallmerki og send skeyti standa eftir.
+
+Ef forritið opnast ekki skaltu ræsa það með `--verboso`: það skráir allt frá fyrstu stundu, aðeins í það skipti. VHF-einingin skrifar í `dettaglio-vhf.log`.
 
 ### Algeng vandamál
 

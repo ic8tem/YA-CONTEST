@@ -80,7 +80,7 @@ In die profielvouer:
 | `voce` | opgeneemde letters en syfers vir die saamgestelde stem |
 | `WAV` | die lêers van die stemboodskappe |
 | `contest` | ingevoerde kompetisiedefinisies (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | afgelaaide cty.dat (het voorrang bo dié van die program) |
 | `regolamenti.json` | uitslag van die laaste kontrole van die reëls |
 
@@ -1549,7 +1549,7 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 | Modifica (Wysig) | Ontdoen laaste wysiging aan logboek (Ctrl+Shift+Z); Wysig gekose QSO of die laaste (Ctrl+Shift+S); Skrap gekose QSO (Del); Moenie die gekose QSO tel nie / tel dit weer (X-QSO); Nota vir die huidige QSO (Alt+N) |
 | Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Radio se filter smal / breed (Ctrl+Shift+F); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso) |
 | Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe (met die knoppie vir die vouer `voce`); **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer) |
-| Aiuto (Hulp) | Gebruikershandleiding (Shift+F1; soek in die teks Ctrl+F, volgende treffer F3), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Programopdaterings (Kontroleer nou, Installeer nou, outomatiese kontrole, installasie by toemaak, toetsweergawes); diagnoselêer; Inligting en erkennings |
+| Aiuto (Hulp) | Gebruikershandleiding (Shift+F1; soek in die teks Ctrl+F, volgende treffer F3), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Programopdaterings (Kontroleer nou, Installeer nou, outomatiese kontrole, installasie by toemaak, toetsweergawes); diagnoselêer; Inligting en erkennings; Gedetailleerde log |
 
 ## 16. Kortpadsleutels
 
@@ -1654,10 +1654,18 @@ Die foute word geskryf in `errori.log` in die vouer `diagnosi` van die profiel (
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hulp › Skep diagnoselêer (om na die ontwikkelaar te stuur)…) stoor 'n zip waar jy kies, met:
 
 - `sistema.txt`: weergawe, stelsel, verwerkers, AVX2, klank, DeepRTTY, DeepCW, kompetisie, QSO's, databasisse, radio;
-- `errori.log` (en `errori.log.1`);
+- `errori.log` (en `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: die instellings sonder wagwoorde, sleutels, e-posadresse, gebruikers en adresse.
 
 Niks word vanself gestuur nie: die zip stuur jy self as jy wil.
+
+### Gedetailleerde log
+
+**Aiuto › Registro dettagliato › Acceso** (Hulp › Gedetailleerde log › Aan) skryf in `dettaglio.log` (vouer `diagnosi`) wat die program doen, met tye en foute. By verstek is dit af: skakel dit aan, herhaal die probleem en skep die diagnoselêer. In dieselfde kieslys kies jy die onderwerpe (radio, oudio, netwerk, panadapter, kontes) en vee jy die log uit.
+
+Tye is in UTC, en gelyke reëls kort ná mekaar word getel. Hoogstens 4 lêers van 5 MB bly oor. Wagwoorde, sleutels en e-posse word verwyder en die lokator word tot 6 karakters verkort; roepseine en gestuurde boodskappe bly.
+
+As die program nie oopmaak nie, begin dit met `--verboso`: dit teken alles van die eerste oomblik af aan, net vir daardie keer. Die VHF-module skryf in `dettaglio-vhf.log`.
 
 ### Algemene probleme
 

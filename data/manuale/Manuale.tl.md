@@ -80,7 +80,7 @@ Sa loob ng folder ng profile:
 | `voce` | mga naitalang titik at numero para sa binuong boses |
 | `WAV` | ang mga file ng voice message |
 | `contest` | mga in-import na kahulugan ng contest (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | ang na-download na cty.dat (nangingibabaw sa nasa programa) |
 | `regolamenti.json` | resulta ng huling pagsuri ng mga regulasyon |
 
@@ -1549,7 +1549,7 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 | Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Huwag bilangin / bilangin muli ang napiling QSO (X-QSO); Tala para sa kasalukuyang QSO (Alt+N) |
 | Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter ng radyo makitid / malapad (Ctrl+Shift+F); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
 | Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message (may button para sa folder na `voce`); **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database) |
-| Aiuto | Manwal ng paggamit (Maiusc+F1; paghahanap sa teksto Ctrl+F, susunod na resulta F3), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Mga update ng programa (Suriin ngayon, I-install ngayon, awtomatikong pagsuri, pag-install sa pagsara, mga pansubok na bersyon); file ng diagnosis; Impormasyon at pagkilala |
+| Aiuto | Manwal ng paggamit (Maiusc+F1; paghahanap sa teksto Ctrl+F, susunod na resulta F3), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Mga update ng programa (Suriin ngayon, I-install ngayon, awtomatikong pagsuri, pag-install sa pagsara, mga pansubok na bersyon); file ng diagnosis; Impormasyon at pagkilala; Detalyadong log |
 
 ## 16. Mga shortcut key
 
@@ -1654,10 +1654,18 @@ Isinusulat ang mga error sa `errori.log` sa folder na `diagnosi` ng profile (**A
 Ang **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Tulong › Gumawa ng diagnostic file, para ipadala sa developer…) ay nagse-save ng zip kung saan mo pipiliin, na may:
 
 - `sistema.txt`: bersyon, sistema, mga processor, AVX2, audio, DeepRTTY, DeepCW, contest, QSO, mga database, radyo;
-- `errori.log` (at `errori.log.1`);
+- `errori.log` (at `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: ang mga setting nang walang password, key, email, user at address.
 
 Walang kusang ipinapadala: ikaw ang magpapadala ng zip kung gusto mo.
+
+### Detalyadong log
+
+Isinusulat ng **Aiuto › Registro dettagliato › Acceso** (Tulong › Detalyadong log › Naka-on) sa `dettaglio.log` (folder na `diagnosi`) ang ginagawa ng programa, may oras at mga error. Naka-off ito sa simula: i-on, ulitin ang problema at gawin ang diagnostic file. Sa parehong menu pinipili ang mga paksa (radyo, audio, network, panadapter, contest) at binubura ang log.
+
+Nasa UTC ang mga oras, at binibilang ang magkakaparehong linyang magkakalapit. Hanggang 4 na file na tig-5 MB ang natitira. Inaalis ang mga password, key at e-mail at pinaiikli ang locator sa 6 na karakter; nananatili ang mga callsign at ang mga ipinadalang mensahe.
+
+Kung hindi bumubukas ang programa, simulan ito nang may `--verboso`: itinatala nito ang lahat mula sa unang sandali, para sa pagkakataong iyon lamang. Sumusulat ang VHF module sa `dettaglio-vhf.log`.
 
 ### Madalas na problema
 

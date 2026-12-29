@@ -80,7 +80,7 @@ Ve složce profilu:
 | `voce` | nahraná písmena a číslice pro skládaný hlas |
 | `WAV` | soubory hlasových zpráv |
 | `contest` | importované definice závodů (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | stažený cty.dat (má přednost před souborem programu) |
 | `regolamenti.json` | výsledek poslední kontroly propozic |
 
@@ -1549,7 +1549,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Modifica (Úpravy) | Vrátit poslední změnu deníku (Ctrl+Shift+Z); Upravit vybrané nebo poslední spojení (Ctrl+Shift+S); Smazat vybrané spojení (Del); Nepočítat / znovu počítat vybrané spojení (X-QSO); Poznámka k aktuálnímu spojení (Alt+N) |
 | Visualizza (Zobrazení) | Násobiče podle pásma a druhu provozu (Ctrl+M); Hodiny provozu a přestávky (Ctrl+O); Průběh rate (Ctrl+R); Skóre (Alt+S); Band map zobrazit/skrýt (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtr transceiveru úzký / široký (Ctrl+Shift+F); Mapa ve VKV závodech ano/ne; Řádky deníku (všechny, posledních 5, 10, 15, 20); Rozvržení panelů; Písma a velikost; **Tema** (Motiv: šest motivů NBMODES a navíc Arancione, Verde a Rosso) |
 | Impostazioni (Nastavení) | Stanice; Údaje a kategorie tohoto závodu; Transceiver, klíčovač a zvuk; Síť; Makra a hlasové zprávy (s tlačítkem pro složku `voce`); **Banche dati** (Databáze: stáhnout cty.dat a MASTER.SCP, otevřít složku `dati`, seznam IOTA: stránka ke stažení a složka, znovu načíst databáze) |
-| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1; hledání v textu Ctrl+F, další výskyt F3), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Aktualizace programu (Zkontrolovat nyní, Nainstalovat nyní, automatická kontrola, instalace při zavření, testovací verze); diagnostický soubor; O programu a poděkování |
+| Aiuto (Nápověda) | Uživatelská příručka (Shift+F1; hledání v textu Ctrl+F, další výskyt F3), Příručka v PDF, Klávesové zkratky (Alt+H); Změněná pravidla, Zkontrolovat pravidla nyní; Aktualizace programu (Zkontrolovat nyní, Nainstalovat nyní, automatická kontrola, instalace při zavření, testovací verze); diagnostický soubor; O programu a poděkování; Podrobný protokol |
 
 ## 16. Klávesové zkratky
 
@@ -1654,10 +1654,18 @@ Chyby se zapisují do `errori.log` ve složce `diagnosi` profilu (**Aiuto › Ap
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Nápověda › Vytvořit diagnostický soubor pro vývojáře…) uloží zip na zvolené místo, s obsahem:
 
 - `sistema.txt`: verze, systém, procesory, AVX2, zvuk, DeepRTTY, DeepCW, závod, spojení, databáze, transceiver;
-- `errori.log` (a `errori.log.1`);
+- `errori.log` (a `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: nastavení bez hesel, klíčů, e-mailů, uživatelů a adres.
 
 Nic se neodesílá samo: zip pošlete sami, pokud chcete.
+
+### Podrobný protokol
+
+**Aiuto › Registro dettagliato › Acceso** (Nápověda › Podrobný protokol › Zapnuto) zapisuje do `dettaglio.log` (složka `diagnosi`), co program dělá, s časy a chybami. Ve výchozím stavu je vypnutý: zapněte ho, zopakujte problém a vytvořte diagnostický soubor. Ve stejné nabídce zvolíte témata (rádio, zvuk, síť, panadaptér, závod) a protokol smažete.
+
+Časy jsou v UTC a stejné řádky krátce po sobě se počítají. Zůstávají nejvýše 4 soubory po 5 MB. Hesla, klíče a e-maily se odstraní a lokátor se zkrátí na 6 znaků; volací značky a vyslané zprávy zůstávají.
+
+Pokud se program neotevře, spusťte ho s `--verboso`: zaznamenává vše od prvního okamžiku, jen pro toto spuštění. Modul VHF zapisuje do `dettaglio-vhf.log`.
 
 ### Časté problémy
 

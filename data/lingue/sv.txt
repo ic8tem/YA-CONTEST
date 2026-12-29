@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Fjärradio: bredba
 {0}: in attesa delle righe…	{0}: väntar på rader…
 Icom in rete: in attesa dello scopio…	Icom via LAN: väntar på spektrumskopet…
 Nessuna radio con lo spettro	Ingen radio med spektrum
+Rotore {0}	Rotor {0}
 Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Fjärrstationens rotor: kräver anslutningen «IP-TRX-CTRL (fjärrserver)» i Inställningar › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity fungerar med ljudkortets ljud, inte med en nätverksradio
 diversity con la radio	diversity med radion
 ricezione CW dall'SDR	CW-mottagning från SDR:en
+chiuso	stängd
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay-API:et är inte installerat (hämtas från SDRplays webbplats)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: slå på SDRplay i Inställningar › Radio, keyer och ljud
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, fördröjning {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF-modulen frånkopplad: SD
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark utesluten: avkodning bara på space (avkodarna A och B; med C vald visas A). Klicka på tonen igen eller i mitten för att ta tillbaka den
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space utesluten: avkodning bara på mark (avkodarna A och B; med C vald visas A). Klicka på tonen igen eller i mitten för att ta tillbaka den
 Di nuovo su entrambi i toni	Åter på båda tonerna
+spento	avstängt
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Ingen databas (lägg Master.dta, MASTER.SCP, call history i {0} eller Inställningar › Hämta uppdaterade cty.dat och MASTER.SCP)
 Banche dati: {0}	Databaser: {0}
 file troppo corto	filen är för kort
@@ -230,6 +233,9 @@ Amplificatore	Slutsteg
 Accendi	Slå på
 Ampli: impulso di accensione…	Slutsteg: tillslagspuls…
 Ampli: impulso di accensione mandato	Slutsteg: tillslagspuls skickad
+Radio	Radio
+sì	ja
+no	nej
 Hamlib non trovata: {0}	Hamlib hittades inte: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood via LAN: radions IP-adress saknas (Inställningar › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom via LAN: radions IP-adress saknas (Inställningar › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Centrera: ingen radio ansluten
 Centra: nessun segnale RTTY agganciato	Centrera: ingen RTTY-signal låst
 Segnale già centrato	Signalen redan centrerad
 Segnale centrato: era a {0} Hz dai toni	Signalen centrerad: den låg {0} Hz från tonerna
+Trasmissione	Sändning
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer inte konfigurerad (Inställningar › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	På foni spelar F-tangenterna upp de inspelade meddelandena
 TUNE: la radio remota ora non può trasmettere	TUNE: fjärradion kan inte sända just nu
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} i kö ({1})
 Messaggio vocale: {0}	Röstmeddelande: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: ingen WAV-fil (högerklicka på knappen för inställningarna)
 Pitch CW letto dalla radio: {0} Hz	CW-pitch läst från radion: {0} Hz
+Ricezione CW	CW-mottagning
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-avkodare: {0} — nytt försök {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-avkodaren inte tillgänglig: {0} (kontrollera ljudingången i Inställningar › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY avstämt: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Onlinepoäng: contestonlinescore.com kräver profilens anropssignal och lösenord (Inställningar › Nätverk)
 In avvio	Startar
 Spento	Av
+Punteggio online	Onlinepoäng
 Punteggio online — {0}	Onlinepoäng — {0}
 Punteggio online inviato: {0}	Onlinepoäng skickade: {0}
 Punteggio online spento	Onlinepoäng av
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Exporten misslyckades: {0}
 Categoria: {0}	Klass: {0}
 Salva il file di diagnosi	Spara diagnosfilen
 Audio	Ljud
-sì	ja
 Contest	Contest
 Banche dati	Databaser
-Radio	Radio
 File di diagnosi salvato: {0}	Diagnosfil sparad: {0}
 File di diagnosi non creato: {0}	Diagnosfil inte skapad: {0}
 Password	Lösenord
@@ -359,11 +366,17 @@ forse {0}	kanske {0}
 da verificare	behöver kontrolleras
 in QSO · 	i QSO · 
 QSY a {0} kHz	QSY till {0} kHz
+Log	Logg
 inserimento di {0}	inmatning av {0}
 modifica di {0}	ändring av {0}
 cancellazione di {0}	borttagning av {0}
 modifica del QTC {0}	ändring av QTC {0}
 cancellazione del QTC {0}	borttagning av QTC {0}
+chiusura	stängning
+Registro dettagliato	Detaljerad loggfil
+Interfaccia	Gränssnitt
+Stato	Status
+ERRORE	FEL
 Annulla	Avbryt
 Generale	Allmänt
 Stazione	Station
@@ -438,7 +451,6 @@ Trasmettitori	Sändare
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	För multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Tid
 Solo se il regolamento prevede categorie a tempo.	Bara om regelverket har tidsklasser.
-Punteggio online	Onlinepoäng
 Invia il punteggio	Skicka poäng
 Già acceso per tutti i contest (Impostazioni › Rete)	Redan på för alla contester (Inställningar › Nätverk)
 Pubblica il punteggio di questo contest durante la gara	Publicera poängen för denna contest under tävlingen
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	To
 Tasto Invio	Enter-tangenten
 Con Invio	Med Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (som N1MM): Enter sänder rätt meddelande för läget i QSO:t och loggar i slutet. CT/QARTest-stil: Enter loggar när utväxlingen är komplett; + sänder TU och loggar.
-Trasmissione	Sändning
 Ritardo PTT → CW (ms)	Fördröjning PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Väntetid mellan att PTT sluts och första CW-tecknet, så att de första bokstäverna inte går förlorade (radio och slutstegets relä; t.ex. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Fördröjning PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW-nyckling
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW-ton till radion (i USB/AM/FM); cat = CW sänds av radion via CAT, om det stöds.
 Tastiera CW via CAT	CW-tangentbord via CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Gäller med CW = cat. Yaesu-radior sänder bara hela ord: varje ord går iväg vid mellanslaget eller efter en kort paus. Icom, Kenwood och Elecraft tar även en bokstav i taget.
-Registro dettagliato	Detaljerad loggfil
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Skriv vad som sänds i CW via CAT, med tider och fel
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Filen dettaglio.log i diagnosmappen: behövs för att förstå ett problem med radion. Normalt av.
+Scrivi cosa fa il programma, con tempi ed errori	Skriver vad programmet gör, med tider och fel
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Filen dettaglio.log i diagnosmappen: hjälper till att förstå ett problem. Normalt av; ämnena väljs i Hjälp › Detaljerad loggfil.
 Porta CW / Winkeyer	CW-/Winkeyer-port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Tomt = PTT-porten om PTT ligger på DTR/RTS på en annan port (t.ex. gränssnitt på COM5: DTR = CW, RTS = PTT), annars CAT-porten.
 Velocità CW (WPM)	CW-hastighet (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, brett (Hz)
 SSB, stretto (Hz)	SSB, smalt (Hz)
 SSB, largo (Hz)	SSB, brett (Hz)
-Ricezione CW	CW-mottagning
 Decodificatore CW	CW-avkodare
 Decodifica il CW dall'ingresso audio	Avkoda CW från ljudingången
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey-avkodare (IZ0JNY): i CW visas den mottagna texten i rutan «Mottagen text».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Datorns mikrofon
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Skicka mikrofonen till radion under PTT (bara SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Röstmeddelanden (WAV), AFSK och TUNE går ändå via nätverksljudet. PTT och CW går alltid via servern: CW-metoden (radions keyer eller DTR/RTS) väljs på servern.
-Stato	Status
  · sul server: {0}	 · på servern: {0}
 STBY automatico	automatisk STBY
 blocca la trasmissione del programma	spärra programmets sändning
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Inga regelverk ändrade.
 come il resto	som resten
 {0} (incluso, zero barrato)	{0} (medföljer, överstruken nolla)
 Caratteri e dimensione	Typsnitt och storlek
-Interfaccia	Gränssnitt
 Menu, pannelli, pulsanti, finestre.	Menyer, paneler, knappar, fönster.
 Spaziatura fissa	Fast teckenbredd
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Anropssignaler, utväxlingsfält, logg, mottagen RTTY/CW-text. För överstruken nolla krävs ett typsnitt som har den (det medföljande har det).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0}-zon {1}: väntad {
 {0} — accettata come scritta	{0} — godtagen som skriven
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Värde föreslaget av programmet, inte bekräftat än: Mellanslag, Tab eller Enter i fältet för att bekräfta det, eller skriv om det
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: huvudplatsen svarar inte, löpnumret är denna dators eget och kan upprepas
+Avviso	Varning
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Mushjul över en siffra = ställer in radion med den siffran
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klick: nästa trafiksätt i contesten, och på HF även RTTY · högerklick: alla trafiksätt (CW, SSB, RTTY, PSK, FT8, FT4, FM) · eller skriv RTTY, CW, SSB… i anropsfältet och Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Bärvåg för avstämning (sekunder i Inställningar › Radio). Tryck igen eller ESC för att stoppa.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Ta bort markerat QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Räkna inte / räkna markerat QSO igen (X-QSO)
 Nota per il QSO in corso…	Anteckning till pågående QSO…
 Mappa nei contest VHF: {0} — cambia	Karta i VHF-contester: {0} — ändra
-no	nej
 Visualizza	Visa
 Moltiplicatori per banda e per modo…	Multiplikatorer per band och per mode…
 Ore di attività e pause…	Aktiva timmar och pauser…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Dra för att göra QTC-rutan bredare el
 Trascina per allargare o stringere le colonne	Dra för att göra kolumnerna bredare eller smalare
 Band map nascosta (Ctrl+A per mostrarla)	Band map dold (Ctrl+A visar den)
 Band map visibile	Band map synlig
-Log	Logg
 Testo RTTY/CW	RTTY/CW-text
 Sinistra	Vänster
 Centro	Mitten
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Markera först ett QSO i loggen
 {0}: non conta (X-QSO), resta nel log	{0}: räknas inte (X-QSO), stannar i loggen
 {0}: conta di nuovo	{0}: räknas igen
 Manuale PDF non trovato: {0}	PDF-manualen hittades inte: {0}
+Acceso	På
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotorer och slutsteg
+CW, RTTY e audio	CW, RTTY och ljud
+Cluster, rete e multi-operatore	Kluster, nätverk och multi-operatör
+Panadapter e skimmer	Panadapter och skimmer
+Contest, salvataggio e avvio	Contest, lagring och start
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Detaljerad loggfil på: upprepa problemet, sedan Hjälp › Skapa diagnosfil
+Registro dettagliato spento	Detaljerad loggfil av
+Cancella il registro	Radera loggfilen
+Registro dettagliato cancellato	Detaljerad loggfil raderad
 Controlla adesso	Kontrollera nu
 Installa ora l'aggiornamento scaricato (e riapri)	Installera den hämtade uppdateringen nu (och öppna igen)
 Aggiornamenti del programma	Programuppdateringar
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Rotorn blockerad (sekunder)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Om rotorn har fått ett kommando och läget inte ändras under den här tiden stoppar programmet den och varnar. 0 = kontroll av.
 Giro più lungo (secondi)	Längsta vridning (sekunder)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Efter den här tiden stoppas rotorn i vilket fall som helst. Långsamma rotorer tar 60–100 sekunder på ett varv. 0 = kontroll av.
-Rotore {0}	Rotor {0}
-Acceso	På
 Tipo	Typ
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT på den här datorn: i YA-ROT måste lyssningen «PstRotator» vara påslagen. YA-ROT-server: port 4533 för första rotorn, 4534 för andra… Fjärrstation: går via samma anslutning som radion (server 0.6.5 eller senare).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, t.ex. «HF» eller «144». Tomt = typens namn; för fjärrstationen namnet som skrivits på servern.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Rad {0}: ogiltig QTC
 QSO con troppo pochi campi	QSO med för få fält
 data/ora non valida	ogiltigt datum/tid
 nominativo corrispondente non trovato	motstationens anropssignal hittades inte
-ERRORE	FEL
-Avviso	Varning
 Nota	Anmärkning
 2 cifre (fonia)	2 siffror (foni)
 3 cifre (CW)	3 siffror (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Varning {0}
 Unità d'antenna: errore 	Antennenhet: fel 
 Errore 	Fel 
 ACOM 600S (nuovi LPF)	ACOM 600S (nya LPF)
-spento	avstängt
 riavvio	omstart
 avvio	start
 servizio	service
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	bandet hanteras inte av KPA500: {0}
 indicare la porta dell'amplificatore	ange slutstegets port
 cambio porta	byte av port
 errore {0}: {1}	fel {0}: {1}
-chiusura	stängning
 connesso a {0} ({1})	ansluten till {0} ({1})
  (senza DTR/RTS)	 (utan DTR/RTS)
 {0} (apertura Win32: {1})	{0} (Win32-öppning: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	öppning av rotorn
 rotore Hamlib chiuso	Hamlib-rotorn stängd
 lettura posizione	läsning av position
 comando di posizione	positionskommando
-chiuso	stängd
 Icom LAN: manca l'indirizzo della radio	Icom LAN: radions adress saknas
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: ogiltig styrport ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} svarar inte (radion avstängd, fel adress eller port, radions LAN inaktiverat)

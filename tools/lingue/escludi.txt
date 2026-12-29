@@ -1047,3 +1047,101 @@ Yaesu GS-232
 SPID
 EasyComm
 Hy-Gain DCU-1
+Avvio
+finestra principale creata
+apertura della sorgente {0}
+aperto
+NON aperto
+{0} {1} kHz; {2}; ricezione CW {3}, RTTY {4}; cluster {5} ({6} righe, {7} spot); WSJT-X {8} messaggi; panadapter {9}; QSO {10}
+accesa
+spenta
+tipo {0}, {1} (modello Hamlib {2}), porta {3} {4} baud, ponte interno {5}, PTT {6} {7}, CW {8} {9}, RTTY {10} {11}
+Kenwood LAN
+Icom LAN
+CI-V in rete
+CAT
+{0} kHz {1} filtro {2} Hz{3}
+ split TX {0}
+ RIT {0}
+chiuso (trasmette)
+aperto (riceve)
+Porta {0}
+apertura a {0} baud
+GUASTO: {0}
+CW finito
+CW interrotto o non riuscito
+RTTY finito
+interruzione (ESC o arresto)
+accesa: ingresso «{0}», {1} Hz, DeepCW {2}, pitch {3} Hz, {4}
+audio della radio in rete
+Ricezione RTTY
+accesa: ingresso «{0}», {1} Hz, mark {2}, {3}
+Modulo VHF
+comando {0}
+WSJT-X
+{0} {1} kHz
+errore: 
+Processori
+aperto {0}, {1}: {2} QSO, {3} QTC in {4} ms
+SCRITTURA NON RIUSCITA: {0}
+{0} su disco in {1} ms
+{0} righe, ultima: 
+ {0} {1} {2} {3} kHz
+Programma
+registro spento
+YA-CONTEST {0}, {1}, {2} / processo {3}, {4}, {5} processori{6}
+, avviato con --verboso
+ore in UTC; le righe uguali e ravvicinate si contano, non si ripetono
+CPU {0} % di un processore, memoria {1} MB (.NET {2} MB), {3} thread, {4} pulizie complete
+ferma per {0} ms
+dettaglio-vhf.log{0}
+messaggio di chat ricevuto
+YA-CONTEST {0} ({1}) .NET {2} {3}
+CQ TEST
+{0} caratteri
+SQLite
+Data Source=:memory:
+Riduzione del rumore
+Porte seriali
+libreria caricata
+libSystem.IO.Ports.Native
+Dati
+ESITO: pacchetto a posto
+ESITO: mancano {0} librerie
+  sì  {0}: {1}
+--prova-pacchetto
+disegno: {0}; cartella {1}
+win7-
+win-
+linux-
+-{0}-setup.exe
+-mac-apple-silicon-app.zip
+-mac-intel-app.zip
+(cd {0} && find . -type f) | while IFS= read -r f; do rm -f {1}/"$f"; done\n
+{0}.nuovo
+{0}.vecchio
+cp -R {0} {1} || { rm -rf {2}; exit 1; }\n
+chmod +x {0}\n
+mv {0} {1} || { rm -rf {2}; exit 1; }\n
+mv {0} {1} || { mv {2} {3}; exit 1; }\n
+open {0}\n
+YaContest registro
+  [uguale altre {0} volte]
+rete
+panadapter
+generale
+RX dati dello scopio
+(scartate {0} righe: il disco non stava dietro)\n
+{0}: comando non riuscito — {1}
+arresto
+Type
+Programma principale
+collegamento perso
+programma principale trovato
+programma principale NON trovato
+impostazioni.json
+modulo-vhf.json
+avvio, {0}, {1}
+ aperto
+ NON aperto: {0}
+Terreno

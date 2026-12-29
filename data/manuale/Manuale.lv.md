@@ -80,7 +80,7 @@ Profila mapē:
 | `voce` | ierakstītie burti un cipari saliktajai balsij |
 | `WAV` | balss ziņojumu faili |
 | `contest` | importētie sacensību apraksti (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | lejupielādētais cty.dat (tam ir prioritāte pār programmas failu) |
 | `regolamenti.json` | pēdējās nolikumu pārbaudes rezultāts |
 
@@ -1549,7 +1549,7 @@ Sadaļas **Macro CW** (CW makro) un **Macro RTTY** (RTTY makro; katrā 12 rindas
 | Modifica (Rediģēt) | Atsaukt pēdējo žurnāla labojumu (Ctrl+Shift+Z); Labot atlasīto vai pēdējo QSO (Ctrl+Shift+S); Dzēst atlasīto QSO (Del); Neskaitīt / atkal skaitīt atlasīto QSO (X-QSO); Piezīme notiekošajam QSO (Alt+N) |
 | Visualizza (Skats) | Reizinātāji pa diapazoniem un režīmiem (Ctrl+M); Darbības stundas un pārtraukumi (Ctrl+O); Tempa gaita (Ctrl+R); Rezultāts (Alt+S); Rādīt/slēpt band map (Ctrl+A); Panadapters (SDRplay / IC-7610); Raiduztvērēja filtrs šaurs / plats (Ctrl+Shift+F); Karte VHF sacensībās jā/nē; Žurnāla rindas (visas, pēdējās 5, 10, 15, 20); Paneļu izkārtojums; Fonti un izmērs; **Tema** (Tēma: sešas NBMODES tēmas un Arancione, Verde un Rosso) |
 | Impostazioni (Iestatījumi) | Stacija; Šo sacensību dati un kategorija; Raiduztvērējs, manipulators un audio; Tīkls; Makro un balss ziņojumi (ar pogu mapei `voce`); **Banche dati** (Datubāzes: lejupielādēt cty.dat un MASTER.SCP, atvērt mapi `dati`, IOTA saraksts: lejupielādes lapa un mape, pārlādēt datubāzes) |
-| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1; meklēšana tekstā Ctrl+F, nākamais rezultāts F3), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Programmas atjauninājumi (Pārbaudīt tagad, Instalēt tagad, automātiska pārbaude, instalēšana aizverot, testa versijas); diagnostikas fails; Par programmu un pateicības |
+| Aiuto (Palīdzība) | Lietotāja rokasgrāmata (Shift+F1; meklēšana tekstā Ctrl+F, nākamais rezultāts F3), Rokasgrāmata PDF, Īsinājumtaustiņi (Alt+H); Mainītie nolikumi, Pārbaudīt nolikumus tagad; Programmas atjauninājumi (Pārbaudīt tagad, Instalēt tagad, automātiska pārbaude, instalēšana aizverot, testa versijas); diagnostikas fails; Par programmu un pateicības; Detalizēts žurnāls |
 
 ## 16. Īsinājumtaustiņi
 
@@ -1654,10 +1654,18 @@ Kļūdas tiek rakstītas failā `errori.log` profila mapē `diagnosi` (**Aiuto �
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Palīdzība › Izveidot diagnostikas failu, ko nosūtīt izstrādātājam…) jūsu izvēlētajā vietā saglabā zip arhīvu ar:
 
 - `sistema.txt`: versija, sistēma, procesori, AVX2, audio, DeepRTTY, DeepCW, sacensības, QSO, datubāzes, raiduztvērējs;
-- `errori.log` (un `errori.log.1`);
+- `errori.log` (un `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: iestatījumi bez parolēm, atslēgām, e-pasta adresēm, lietotājiem un adresēm.
 
 Nekas netiek nosūtīts automātiski: zip arhīvu, ja vēlaties, nosūtāt jūs.
+
+### Detalizēts žurnāls
+
+**Aiuto › Registro dettagliato › Acceso** (Palīdzība › Detalizēts žurnāls › Ieslēgts) raksta failā `dettaglio.log` (mape `diagnosi`), ko dara programma, ar laikiem un kļūdām. Sākumā tas ir izslēgts: ieslēdziet, atkārtojiet problēmu un izveidojiet diagnostikas failu. Tajā pašā izvēlnē izvēlaties tēmas (radio, audio, tīkls, panadapteris, sacensības) un dzēšat žurnālu.
+
+Laiki ir UTC, un vienādas tuvu esošas rindas tiek skaitītas. Paliek ne vairāk kā 4 faili pa 5 MB. Paroles, atslēgas un e-pasta adreses tiek izņemtas, un lokators tiek saīsināts līdz 6 zīmēm; izsaukuma signāli un noraidītie ziņojumi paliek.
+
+Ja programma neatveras, palaidiet to ar `--verboso`: tā reģistrē visu no pirmā brīža, tikai tajā reizē. VHF modulis raksta failā `dettaglio-vhf.log`.
 
 ### Biežākās problēmas
 

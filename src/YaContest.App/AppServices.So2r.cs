@@ -31,6 +31,7 @@ public sealed partial class AppServices
         if (_s.So2rDevice != "otrsp" || string.IsNullOrWhiteSpace(_s.So2rPort)) return;
         var d = new OtrspDevice(new OtrspSettings { PortName = _s.So2rPort.Trim(), Baud = _s.So2rBaud > 0 ? _s.So2rBaud : 9600 });
         d.Abort += () => Ui(() => { AbortTx(); _w.Toast("SO2R: il dispositivo ha chiesto di interrompere la trasmissione"); });
+        d.Log += Diagnostics.Tap(LogTopic.Radio, "SO2R");
         d.Faulted += m => Ui(() => _w.Toast("SO2R: " + m));
         int gen = _startGen;
         _ = Task.Run(async () =>

@@ -37,6 +37,7 @@ public sealed partial class AppServices
     /// <summary>Registro del collegamento remoto (diagnosi/remoto.log): stati e misure, mai chiavi né codici.</summary>
     static void RemoteLog(string line)
     {
+        Diagnostics.Trace(LogTopic.Radio, "IP-TRX-CTRL", line, true);
         try
         {
             lock (RemoteLogLock)

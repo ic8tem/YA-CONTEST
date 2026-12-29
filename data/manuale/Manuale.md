@@ -80,7 +80,7 @@ Dentro la cartella del profilo:
 | `voce` | lettere e cifre registrate per la voce composta |
 | `WAV` | i file dei messaggi vocali |
 | `contest` | definizioni di contest importate (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat scaricato (ha la precedenza su quello del programma) |
 | `regolamenti.json` | esito dell'ultimo controllo dei regolamenti |
 
@@ -1549,7 +1549,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Nota per il QSO in corso (Alt+N) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
-| Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti |
+| Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti; Registro dettagliato |
 
 ## 16. Tasti rapidi
 
@@ -1654,10 +1654,18 @@ Gli errori si scrivono in `errori.log` nella cartella `diagnosi` del profilo (**
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** salva uno zip dove scegli, con:
 
 - `sistema.txt`: versione, sistema, processori, AVX2, audio, DeepRTTY, DeepCW, contest, QSO, banche dati, radio;
-- `errori.log` (e `errori.log.1`);
+- `errori.log` (e `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: le impostazioni senza password, chiavi, e-mail, utenti e indirizzi.
 
 Niente parte da solo: lo zip lo mandi tu se vuoi.
+
+### Registro dettagliato
+
+**Aiuto › Registro dettagliato › Acceso** scrive in `dettaglio.log` (cartella `diagnosi`) cosa fa il programma, con tempi ed errori. È spento di base: accendilo, ripeti il problema e crea il file di diagnosi. Nello stesso menu scegli gli argomenti (radio, audio, rete, panadapter, contest) e cancelli il registro.
+
+Le ore sono in UTC e le righe uguali e ravvicinate si contano. Restano al massimo 4 file da 5 MB. Password, chiavi ed e-mail si tolgono e il locatore si accorcia a 6 caratteri; restano i nominativi e i messaggi trasmessi.
+
+Se il programma non si apre, avvialo con `--verboso`: registra tutto dal primo istante, solo per quella volta. Il modulo VHF scrive in `dettaglio-vhf.log`.
 
 ### Problemi frequenti
 

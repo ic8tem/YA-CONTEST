@@ -82,6 +82,7 @@ public sealed class VhfPanadapter : UserControl
         _link.PanSpotsChanged += () => Dispatcher.UIThread.Post(() => _panel?.View.RefreshSpots());
         _engine.Row += (row, c, rate) => _panel?.PostRow(row, c, rate);
         _engine.SkimmerSpot += (sp, mode, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Mode = mode, Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated, Calling = sp.Calling, Weak = sp.Weak });
+        _engine.StatusChanged += st => VhfLog.Write(YaContest.Core.Diag.LogTopic.Pan, _engine.SourceName, st, true);
         _engine.StatusChanged += st => Dispatcher.UIThread.Post(() => { if (_state == State.Open) SetStatus(_engine.SourceName + ": " + st); });
         _timer.Tick += (_, _) => OnTick();
         _timer.Start();
@@ -115,7 +116,9 @@ public sealed class VhfPanadapter : UserControl
         if (!g.Ok) { _state = State.Closed; SetStatus(g.Reason.Length > 0 ? g.Reason : "YA-CONTEST non cede l'SDR."); return; }
         var rig = _link.Rig ?? new VhfLinkRig();
         if (g.Source.Length > 0) rig.Source = g.Source;
-        if (!_engine.Open(rig, out var err))
+        bool opened = _engine.Open(rig, out var err);
+        VhfLog.Write(YaContest.Core.Diag.LogTopic.Pan, "Panadapter", _engine.SourceName + (opened ? " aperto" : " NON aperto: " + err));
+        if (!opened)
         {
             _state = State.Closed; _link.ReleaseSdr();
             SetStatus(err.Length > 0 ? err : "Panadapter: la sorgente non parte.");

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Oddaljeno: široko
 {0}: in attesa delle righe…	{0}: čakanje na vrstice…
 Icom in rete: in attesa dello scopio…	Icom v omrežju: čakanje na spektroskop…
 Nessuna radio con lo spettro	Noben radio s spektrom
+Rotore {0}	Rotator {0}
 Rotore {0}: {1}	Rotator {0}: {1}
 Rotore: {0}	Rotator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator oddaljene postaje: potrebna je povezava »IP-TRX-CTRL (oddaljeni strežnik)« v Nastavitve › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity deluje z zvokom zvočne kartice, ne z radiem v omrežju
 diversity con la radio	diversity z radiem
 ricezione CW dall'SDR	sprejem CW iz SDR
+chiuso	zaprto
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay ni nameščen (prenese se s spletne strani SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: vklopite SDRplay v Nastavitve › Radio, keyer in zvok
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, zakasnitev {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Modul VHF odklopljen: SDR je
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark izločen: dekodiranje samo na space (dekoderja A in B; če je izbran C, se prikaže A). Za vrnitev znova kliknite ton ali sredino
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space izločen: dekodiranje samo na mark (dekoderja A in B; če je izbran C, se prikaže A). Za vrnitev znova kliknite ton ali sredino
 Di nuovo su entrambi i toni	Spet na obeh tonih
+spento	izklopljen
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Ni baze podatkov (shranite Master.dta, MASTER.SCP, call history v {0} ali uporabite Nastavitve › Prenesi posodobljena cty.dat in MASTER.SCP)
 Banche dati: {0}	Podatkovne zbirke: {0}
 file troppo corto	datoteka je prekratka
@@ -230,6 +233,9 @@ Amplificatore	Ojačevalnik
 Accendi	Vklopi
 Ampli: impulso di accensione…	Ojačevalnik: vklopni impulz…
 Ampli: impulso di accensione mandato	Ojačevalnik: vklopni impulz poslan
+Radio	Radio
+sì	da
+no	ne
 Hamlib non trovata: {0}	Hamlib ni najden: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood v omrežju: manjka naslov IP radia (Nastavitve › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom v omrežju: manjka naslov IP radia (Nastavitve › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Centriranje: noben radio ni povezan
 Centra: nessun segnale RTTY agganciato	Centriranje: noben signal RTTY ni ujet
 Segnale già centrato	Signal je že na sredini
 Segnale centrato: era a {0} Hz dai toni	Signal centriran: bil je {0} Hz od tonov
+Trasmissione	Oddajanje
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer ni nastavljen (Nastavitve › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	V foniji tipke F predvajajo posneta sporočila
 TUNE: la radio remota ora non può trasmettere	TUNE: oddaljeni radio zdaj ne more oddajati
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} v čakalni vrsti ({1})
 Messaggio vocale: {0}	Glasovno sporočilo: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: ni datoteke WAV (desni klik na gumb za nastavitve)
 Pitch CW letto dalla radio: {0} Hz	Višina tona CW, prebrana iz radia: {0} Hz
+Ricezione CW	Sprejem CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekoder CW: {0} — nov poskus {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekoder CW ni na voljo: {0} (preverite zvočni vhod v Nastavitve › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY uglašen: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Sprotni rezultat: za contestonlinescore.com sta potrebna klicni znak in geslo profila (Nastavitve › Omrežje)
 In avvio	Zagon
 Spento	Izklopljeno
+Punteggio online	Sprotni rezultat
 Punteggio online — {0}	Sprotni rezultat — {0}
 Punteggio online inviato: {0}	Sprotni rezultat poslan: {0}
 Punteggio online spento	Sprotni rezultat izklopljen
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Izvoz ni uspel: {0}
 Categoria: {0}	Kategorija: {0}
 Salva il file di diagnosi	Shrani diagnostično datoteko
 Audio	Zvok
-sì	da
 Contest	Tekmovanje
 Banche dati	Podatkovne zbirke
-Radio	Radio
 File di diagnosi salvato: {0}	Diagnostična datoteka shranjena: {0}
 File di diagnosi non creato: {0}	Diagnostična datoteka ni ustvarjena: {0}
 Password	Geslo
@@ -359,11 +366,17 @@ forse {0}	morda {0}
 da verificare	še za preverjanje
 in QSO · 	v zvezi · 
 QSY a {0} kHz	QSY na {0} kHz
+Log	Dnevnik
 inserimento di {0}	vnos {0}
 modifica di {0}	sprememba {0}
 cancellazione di {0}	izbris {0}
 modifica del QTC {0}	sprememba QTC {0}
 cancellazione del QTC {0}	izbris QTC {0}
+chiusura	zapiranje
+Registro dettagliato	Podrobni dnevnik
+Interfaccia	Vmesnik
+Stato	Stanje
+ERRORE	NAPAKA
 Annulla	Prekliči
 Generale	Splošno
 Stazione	Postaja
@@ -438,7 +451,6 @@ Trasmettitori	Oddajniki
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Za multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Čas
 Solo se il regolamento prevede categorie a tempo.	Samo če pravilnik predvideva časovne kategorije.
-Punteggio online	Sprotni rezultat
 Invia il punteggio	Pošiljaj rezultat
 Già acceso per tutti i contest (Impostazioni › Rete)	Že vklopljeno za vsa tekmovanja (Nastavitve › Omrežje)
 Pubblica il punteggio di questo contest durante la gara	Objavljaj rezultat tega tekmovanja med tekmovanjem
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Pr
 Tasto Invio	Tipka Enter
 Con Invio	Z Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (kot N1MM): Enter pošlje pravo sporočilo za trenutno točko zveze in na koncu vpiše. Slog CT/QARTest: Enter vpiše, ko je izmenjava popolna; + pošlje TU in vpiše.
-Trasmissione	Oddajanje
 Ritardo PTT → CW (ms)	Zakasnitev PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Čakanje med vklopom PTT in prvim znakom CW, da se prve črke ne izgubijo (radio in releji ojačevalnika; npr. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Zakasnitev PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Tipkanje CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = ton CW proti radiu (v USB/AM/FM); cat = CW oddaja radio prek CAT, če to podpira.
 Tastiera CW via CAT	CW tipkovnica prek CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Velja pri CW = cat. Radii Yaesu oddajajo samo cele besede: vsaka beseda gre ven ob presledku ali po kratkem premoru. Icom, Kenwood in Elecraft sprejmejo tudi posamezne črke.
-Registro dettagliato	Podrobni dnevnik
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Zapisuj, kaj gre ven v CW prek CAT, s časi in napakami
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Datoteka dettaglio.log v diagnostični mapi: pomaga razumeti težavo z radiem. Običajno izklopljeno.
+Scrivi cosa fa il programma, con tempi ed errori	Zapisuje, kaj program počne, s časi in napakami
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Datoteka dettaglio.log v diagnostični mapi: pomaga razumeti težavo. Običajno izklopljeno; teme izberete v Pomoč › Podrobni dnevnik.
 Porta CW / Winkeyer	Vrata CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Prazno = vrata PTT, če je PTT na DTR/RTS drugih vrat (npr. vmesnik na COM5: DTR = CW, RTS = PTT), sicer vrata CAT.
 Velocità CW (WPM)	Hitrost CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, širok (Hz)
 SSB, stretto (Hz)	SSB, ozek (Hz)
 SSB, largo (Hz)	SSB, širok (Hz)
-Ricezione CW	Sprejem CW
 Decodificatore CW	Dekoder CW
 Decodifica il CW dall'ingresso audio	Dekodiraj CW iz zvočnega vhoda
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Dekoder CWKey (IZ0JNY): v načinu CW se sprejeto besedilo prikaže v plošči »Sprejeto besedilo«.
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Mikrofon PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Med PTT pošiljaj mikrofon v radio (samo SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Glasovna sporočila (WAV), AFSK in TUNE gredo v vsakem primeru prek omrežnega zvoka. PTT in CW gresta vedno prek strežnika: način CW (keyer radia ali DTR/RTS) se izbere na strežniku.
-Stato	Stanje
  · sul server: {0}	 · na strežniku: {0}
 STBY automatico	samodejni STBY
 blocca la trasmissione del programma	blokiraj oddajanje programa
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Noben pravilnik ni spremenjen.
 come il resto	kot ostalo
 {0} (incluso, zero barrato)	{0} (priložena, prečrtana ničla)
 Caratteri e dimensione	Pisave in velikost
-Interfaccia	Vmesnik
 Menu, pannelli, pulsanti, finestre.	Meniji, plošče, gumbi, okna.
 Spaziatura fissa	Nespremenljiva širina
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Klicni znaki, polja izmenjave, dnevnik, sprejeto besedilo RTTY/CW. Za prečrtano ničlo je potrebna pisava, ki jo ima (priložena jo ima).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	cona {0} {1}: pričako
 {0} — accettata come scritta	{0} — sprejeto, kot je vpisano
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Vrednost je predlagal program in še ni potrjena: potrdite jo v polju s preslednico, Tab ali Enter ali jo vpišite znova
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: glavno mesto ne odgovarja, zaporedna številka je od tega PC in se lahko ponovi
+Avviso	Opozorilo
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Kolesce nad številko = uglašuje radio za to mesto
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: naslednji način dela tekmovanja, na HF tudi RTTY · desni klik: vsi načini (CW, SSB, RTTY, PSK, FT8, FT4, FM) · ali v polje klicnega znaka vpišite RTTY, CW, SSB… in Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nosilec za uglaševanje (sekunde v Nastavitve › Radio). Znova pritisnite ali ESC za ustavitev.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Izbriši izbrano zvezo
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Ne štej / znova štej izbrano zvezo (X-QSO)
 Nota per il QSO in corso…	Opomba k trenutni zvezi…
 Mappa nei contest VHF: {0} — cambia	Zemljevid v tekmovanjih VHF: {0} — spremeni
-no	ne
 Visualizza	Pogled
 Moltiplicatori per banda e per modo…	Množitelji po pasovih in načinih dela…
 Ore di attività e pause…	Ure delovanja in premori…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Povlecite, da razširite ali zožite QT
 Trascina per allargare o stringere le colonne	Povlecite, da razširite ali zožite stolpce
 Band map nascosta (Ctrl+A per mostrarla)	Band map skrit (Ctrl+A za prikaz)
 Band map visibile	Band map viden
-Log	Dnevnik
 Testo RTTY/CW	Besedilo RTTY/CW
 Sinistra	Levo
 Centro	Sredina
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Najprej izberite zvezo v dnevniku
 {0}: non conta (X-QSO), resta nel log	{0}: ne šteje (X-QSO), ostane v dnevniku
 {0}: conta di nuovo	{0}: spet šteje
 Manuale PDF non trovato: {0}	Priročnik PDF ni najden: {0}
+Acceso	Vklopljeno
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotatorji in ojačevalnik
+CW, RTTY e audio	CW, RTTY in zvok
+Cluster, rete e multi-operatore	Cluster, omrežje in več operaterjev
+Panadapter e skimmer	Panadapter in skimmer
+Contest, salvataggio e avvio	Tekmovanje, shranjevanje in zagon
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Podrobni dnevnik vklopljen: ponovite težavo, nato Pomoč › Ustvari diagnostično datoteko
+Registro dettagliato spento	Podrobni dnevnik izklopljen
+Cancella il registro	Izbriši dnevnik
+Registro dettagliato cancellato	Podrobni dnevnik izbrisan
 Controlla adesso	Preveri zdaj
 Installa ora l'aggiornamento scaricato (e riapri)	Namesti preneseno posodobitev zdaj (in znova odpri)
 Aggiornamenti del programma	Posodobitve programa
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Blokiran rotator (sekunde)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Če je rotator dobil ukaz in se položaj toliko časa ne spremeni, ga program ustavi in opozori. 0 = nadzor izklopljen.
 Giro più lungo (secondi)	Najdaljše vrtenje (sekunde)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Po tem času se rotator v vsakem primeru ustavi. Počasni rotatorji naredijo obrat v 60–100 sekundah. 0 = nadzor izklopljen.
-Rotore {0}	Rotator {0}
-Acceso	Vklopljeno
 Tipo	Vrsta
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT na tem PC: v YA-ROT je treba vklopiti poslušanje »PstRotator«. YA-ROT strežnik: vrata 4533 za prvi rotator, 4534 za drugega… Oddaljena postaja: gre po isti povezavi kot radio (strežnik 0.6.5 ali novejši).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kratko, npr. »HF« ali »144«. Prazno = ime vrste; pri oddaljeni postaji ime, vpisano na strežniku.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Vrstica {0}: QTC ni veljaven
 QSO con troppo pochi campi	zveza s premalo polji
 data/ora non valida	datum/ura ni veljaven
 nominativo corrispondente non trovato	klicni znak korespondenta ni najden
-ERRORE	NAPAKA
-Avviso	Opozorilo
 Nota	Opomba
 2 cifre (fonia)	2 številki (fonija)
 3 cifre (CW)	3 številke (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Opozorilo {0}
 Unità d'antenna: errore 	Antenska enota: napaka 
 Errore 	Napaka 
 ACOM 600S (nuovi LPF)	ACOM 600S (novi LPF)
-spento	izklopljen
 riavvio	ponovni zagon
 avvio	zagon
 servizio	servis
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	pas, ki ga KPA500 ne podpira: {0}
 indicare la porta dell'amplificatore	navedite vrata ojačevalnika
 cambio porta	menjava vrat
 errore {0}: {1}	napaka {0}: {1}
-chiusura	zapiranje
 connesso a {0} ({1})	povezan z {0} ({1})
  (senza DTR/RTS)	 (brez DTR/RTS)
 {0} (apertura Win32: {1})	{0} (odpiranje Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	odpiranje rotatorja
 rotore Hamlib chiuso	rotator Hamlib zaprt
 lettura posizione	branje položaja
 comando di posizione	ukaz za položaj
-chiuso	zaprto
 Icom LAN: manca l'indirizzo della radio	Icom LAN: manjka naslov radia
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: vrata za upravljanje niso veljavna ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} ne odgovarja (radio izklopljen, napačen naslov ali vrata, LAN radia onemogočen)

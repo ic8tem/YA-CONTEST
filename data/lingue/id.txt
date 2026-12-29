@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Jarak jauh: pita l
 {0}: in attesa delle righe…	{0}: menunggu baris…
 Icom in rete: in attesa dello scopio…	Icom lewat jaringan: menunggu scope…
 Nessuna radio con lo spettro	Tidak ada radio dengan spektrum
+Rotore {0}	Rotator {0}
 Rotore {0}: {1}	Rotator {0}: {1}
 Rotore: {0}	Rotator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator stasiun jarak jauh: perlu koneksi «IP-TRX-CTRL (server jarak jauh)» di Pengaturan › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity bekerja dengan audio kartu suara, bukan dengan radio lewat jaringan
 diversity con la radio	diversity dengan radio
 ricezione CW dall'SDR	penerimaan CW dari SDR
+chiuso	ditutup
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay belum terpasang (unduh dari situs SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: aktifkan SDRplay di Pengaturan › Radio, keyer, dan audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, tunda {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Modul VHF terputus: SDR beba
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark dibisukan: dekode hanya dari space (dekoder A dan B; jika C dipilih, A yang ditampilkan). Klik lagi nadanya atau bagian tengah untuk mengembalikannya
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space dibisukan: dekode hanya dari mark (dekoder A dan B; jika C dipilih, A yang ditampilkan). Klik lagi nadanya atau bagian tengah untuk mengembalikannya
 Di nuovo su entrambi i toni	Kembali memakai kedua nada
+spento	mati
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Tidak ada basis data (taruh Master.dta, MASTER.SCP, call history di {0} atau Pengaturan › Unduh cty.dat dan MASTER.SCP terbaru)
 Banche dati: {0}	Basis data: {0}
 file troppo corto	file terlalu pendek
@@ -230,6 +233,9 @@ Amplificatore	Amplifier
 Accendi	Nyalakan
 Ampli: impulso di accensione…	Amp: pulsa penyalaan…
 Ampli: impulso di accensione mandato	Amp: pulsa penyalaan dikirim
+Radio	Radio
+sì	ya
+no	tidak
 Hamlib non trovata: {0}	Hamlib tidak ditemukan: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood lewat jaringan: alamat IP radio belum diisi (Pengaturan › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom lewat jaringan: alamat IP radio belum diisi (Pengaturan › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Pusatkan: tidak ada radio yang terhubung
 Centra: nessun segnale RTTY agganciato	Pusatkan: tidak ada sinyal RTTY yang terkunci
 Segnale già centrato	Sinyal sudah di tengah
 Segnale centrato: era a {0} Hz dai toni	Sinyal dipusatkan: tadinya {0} Hz dari nada
+Trasmissione	Pemancaran
 Keyer CW non configurato (Impostazioni › Radio): {0}	Keyer CW belum dikonfigurasi (Pengaturan › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	Di phone, tombol F memutar pesan yang direkam
 TUNE: la radio remota ora non può trasmettere	TUNE: radio jarak jauh saat ini tidak bisa memancar
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} dalam antrean ({1})
 Messaggio vocale: {0}	Pesan suara: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: tidak ada file WAV (klik kanan pada tombol untuk pengaturan)
 Pitch CW letto dalla radio: {0} Hz	Pitch CW dibaca dari radio: {0} Hz
+Ricezione CW	Penerimaan CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekoder CW: {0} — percobaan baru {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekoder CW tidak tersedia: {0} (periksa input audio di Pengaturan › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY ditala: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Skor online: untuk contestonlinescore.com perlu callsign dan kata sandi profil (Pengaturan › Jaringan)
 In avvio	Memulai
 Spento	Mati
+Punteggio online	Skor online
 Punteggio online — {0}	Skor online — {0}
 Punteggio online inviato: {0}	Skor online dikirim: {0}
 Punteggio online spento	Skor online mati
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Ekspor gagal: {0}
 Categoria: {0}	Kategori: {0}
 Salva il file di diagnosi	Simpan file diagnosis
 Audio	Audio
-sì	ya
 Contest	Kontes
 Banche dati	Basis data
-Radio	Radio
 File di diagnosi salvato: {0}	File diagnosis disimpan: {0}
 File di diagnosi non creato: {0}	File diagnosis tidak dibuat: {0}
 Password	Kata sandi
@@ -359,11 +366,17 @@ forse {0}	mungkin {0}
 da verificare	perlu diverifikasi
 in QSO · 	dalam QSO · 
 QSY a {0} kHz	QSY ke {0} kHz
+Log	Log
 inserimento di {0}	penambahan {0}
 modifica di {0}	perubahan {0}
 cancellazione di {0}	penghapusan {0}
 modifica del QTC {0}	perubahan QTC {0}
 cancellazione del QTC {0}	penghapusan QTC {0}
+chiusura	penutupan
+Registro dettagliato	Catatan terperinci
+Interfaccia	Antarmuka
+Stato	Status
+ERRORE	KESALAHAN
 Annulla	Batal
 Generale	Umum
 Stazione	Stasiun
@@ -438,7 +451,6 @@ Trasmettitori	Pemancar
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Untuk multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Waktu
 Solo se il regolamento prevede categorie a tempo.	Hanya jika peraturan memiliki kategori waktu.
-Punteggio online	Skor online
 Invia il punteggio	Kirim skor
 Già acceso per tutti i contest (Impostazioni › Rete)	Sudah aktif untuk semua kontes (Pengaturan › Jaringan)
 Pubblica il punteggio di questo contest durante la gara	Publikasikan skor kontes ini selama lomba
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Ko
 Tasto Invio	Tombol Enter
 Con Invio	Dengan Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (seperti N1MM): Enter mengirim pesan yang tepat untuk tahap QSO dan mencatat di akhir. Gaya CT/QARTest: Enter mencatat bila exchange lengkap; + mengirim TU dan mencatat.
-Trasmissione	Pemancaran
 Ritardo PTT → CW (ms)	Tunda PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Jeda antara PTT tertutup dan elemen CW pertama, supaya huruf-huruf awal tidak hilang (relai radio dan amp; mis. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Tunda PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Keying CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = nada CW ke radio (di USB/AM/FM); cat = CW dikirim radio lewat CAT, jika didukung.
 Tastiera CW via CAT	Keyboard CW lewat CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Berlaku dengan CW = cat. Yaesu hanya memancarkan kata utuh: setiap kata dikirim saat spasi ditekan atau setelah jeda singkat. Icom, Kenwood, dan Elecraft juga menerima satu huruf demi satu huruf.
-Registro dettagliato	Catatan terperinci
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Catat apa yang dikirim di CW lewat CAT, dengan waktu dan kesalahannya
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	File dettaglio.log di folder diagnosi: berguna untuk memahami masalah radio. Biasanya mati.
+Scrivi cosa fa il programma, con tempi ed errori	Menulis apa yang dilakukan program, dengan waktu dan kesalahan
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Berkas dettaglio.log di folder diagnostik: membantu memahami masalah. Biasanya nonaktif; topik dipilih di Bantuan › Catatan terperinci.
 Porta CW / Winkeyer	Port CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Kosong = port PTT jika PTT memakai DTR/RTS port lain (mis. antarmuka di COM5: DTR = CW, RTS = PTT), jika tidak port CAT.
 Velocità CW (WPM)	Kecepatan CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, lebar (Hz)
 SSB, stretto (Hz)	SSB, sempit (Hz)
 SSB, largo (Hz)	SSB, lebar (Hz)
-Ricezione CW	Penerimaan CW
 Decodificatore CW	Dekoder CW
 Decodifica il CW dall'ingresso audio	Dekode CW dari input audio
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Dekoder CWKey (IZ0JNY): di mode CW teks yang diterima tampil di panel «Teks diterima».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Mikrofon PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Kirim mikrofon ke radio selama PTT (hanya SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Pesan suara (WAV), AFSK, dan TUNE tetap lewat audio jaringan. PTT dan CW selalu lewat server: metode CW (keyer radio atau DTR/RTS) dipilih di server.
-Stato	Status
  · sul server: {0}	 · di server: {0}
 STBY automatico	STBY otomatis
 blocca la trasmissione del programma	blokir pemancaran program
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Tidak ada peraturan yang berubah.
 come il resto	seperti yang lain
 {0} (incluso, zero barrato)	{0} (disertakan, nol bergaris)
 Caratteri e dimensione	Font dan ukuran
-Interfaccia	Antarmuka
 Menu, pannelli, pulsanti, finestre.	Menu, panel, tombol, jendela.
 Spaziatura fissa	Lebar tetap
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Callsign, kolom exchange, log, teks RTTY/CW yang diterima. Untuk nol bergaris perlu font yang memilikinya (yang disertakan punya).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	zona {0} {1}: seharusn
 {0} — accettata come scritta	{0} — diterima seperti tertulis
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Nilai yang diusulkan program, belum dikonfirmasi: Spasi, Tab, atau Enter di kolom untuk mengonfirmasi, atau tulis ulang
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: stasiun utama tidak menjawab, nomor urut berasal dari PC ini dan bisa berulang
+Avviso	Peringatan
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Roda mouse di atas sebuah angka = menala radio menurut angka itu
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Klik: mode kontes berikutnya, dan di HF juga RTTY · klik kanan: semua mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · atau tulis RTTY, CW, SSB… di kolom callsign lalu Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Carrier untuk penalaan (detik di Pengaturan › Radio). Tekan lagi atau ESC untuk berhenti.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Hapus QSO terpilih
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Jangan hitung / hitung lagi QSO terpilih (X-QSO)
 Nota per il QSO in corso…	Catatan untuk QSO yang sedang berlangsung…
 Mappa nei contest VHF: {0} — cambia	Peta pada kontes VHF: {0} — ganti
-no	tidak
 Visualizza	Tampilan
 Moltiplicatori per banda e per modo…	Multiplier per band dan per mode…
 Ore di attività e pause…	Jam aktivitas dan jeda…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Seret untuk melebarkan atau menyempitka
 Trascina per allargare o stringere le colonne	Seret untuk melebarkan atau menyempitkan kolom
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap tersembunyi (Ctrl+A untuk menampilkannya)
 Band map visibile	Bandmap ditampilkan
-Log	Log
 Testo RTTY/CW	Teks RTTY/CW
 Sinistra	Kiri
 Centro	Tengah
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Pilih dulu sebuah QSO di log
 {0}: non conta (X-QSO), resta nel log	{0}: tidak dihitung (X-QSO), tetap di log
 {0}: conta di nuovo	{0}: dihitung lagi
 Manuale PDF non trovato: {0}	Panduan PDF tidak ditemukan: {0}
+Acceso	Aktif
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotator, dan amplifier
+CW, RTTY e audio	CW, RTTY, dan audio
+Cluster, rete e multi-operatore	Cluster, jaringan, dan multi-operator
+Panadapter e skimmer	Panadapter dan skimmer
+Contest, salvataggio e avvio	Kontes, penyimpanan, dan awal program
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Catatan terperinci aktif: ulangi masalahnya, lalu Bantuan › Buat file diagnosis
+Registro dettagliato spento	Catatan terperinci nonaktif
+Cancella il registro	Hapus catatan
+Registro dettagliato cancellato	Catatan terperinci dihapus
 Controlla adesso	Periksa sekarang
 Installa ora l'aggiornamento scaricato (e riapri)	Pasang sekarang pembaruan yang sudah diunduh (dan buka lagi)
 Aggiornamenti del programma	Pembaruan program
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Rotator macet (detik)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jika rotator diperintah dan posisinya tidak berubah selama waktu ini, program menghentikannya dan memberi tahu. 0 = pemeriksaan mati.
 Giro più lungo (secondi)	Putaran terlama (detik)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Setelah waktu ini rotator tetap dihentikan. Rotator lambat butuh 60–100 detik untuk satu putaran. 0 = pemeriksaan mati.
-Rotore {0}	Rotator {0}
-Acceso	Aktif
 Tipo	Tipe
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT di PC ini: di YA-ROT, penerimaan «PstRotator» harus diaktifkan. Server YA-ROT: port 4533 untuk rotator pertama, 4534 untuk yang kedua… Stasiun jarak jauh: lewat koneksi yang sama dengan radio (server 0.6.5 atau lebih baru).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Singkat, mis. «HF» atau «144». Kosong = nama tipenya; untuk stasiun jarak jauh, nama yang ditulis di server.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Baris {0}: QTC tidak valid
 QSO con troppo pochi campi	QSO dengan kolom terlalu sedikit
 data/ora non valida	tanggal/jam tidak valid
 nominativo corrispondente non trovato	callsign lawan tidak ditemukan
-ERRORE	KESALAHAN
-Avviso	Peringatan
 Nota	Catatan
 2 cifre (fonia)	2 angka (phone)
 3 cifre (CW)	3 angka (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Peringatan {0}
 Unità d'antenna: errore 	Unit antena: kesalahan 
 Errore 	Kesalahan 
 ACOM 600S (nuovi LPF)	ACOM 600S (LPF baru)
-spento	mati
 riavvio	mulai ulang
 avvio	mulai
 servizio	servis
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	band tidak didukung KPA500: {0}
 indicare la porta dell'amplificatore	sebutkan port amplifier
 cambio porta	ganti port
 errore {0}: {1}	kesalahan {0}: {1}
-chiusura	penutupan
 connesso a {0} ({1})	terhubung ke {0} ({1})
  (senza DTR/RTS)	 (tanpa DTR/RTS)
 {0} (apertura Win32: {1})	{0} (pembukaan Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	pembukaan rotator
 rotore Hamlib chiuso	rotator Hamlib ditutup
 lettura posizione	pembacaan posisi
 comando di posizione	perintah posisi
-chiuso	ditutup
 Icom LAN: manca l'indirizzo della radio	Icom LAN: alamat radio belum diisi
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: port kontrol tidak valid ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} tidak menjawab (radio mati, alamat atau port salah, LAN radio dinonaktifkan)

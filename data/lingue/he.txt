@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	מרוחק: פס �
 {0}: in attesa delle righe…	{0}: ממתין לשורות…
 Icom in rete: in attesa dello scopio…	Icom ברשת: ממתין לסקופ…
 Nessuna radio con lo spettro	אין מכשיר עם ספקטרום
+Rotore {0}	רוטור {0}
 Rotore {0}: {1}	רוטור {0}: {1}
 Rotore: {0}	רוטור: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	רוטור של התחנה המרוחקת: דרוש החיבור «IP-TRX-CTRL (שרת מרוחק)» ב-הגדרות › מכשיר
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: ה-diversity עובדת עם השמע של כרטיס הקול, לא עם מכשיר ברשת
 diversity con la radio	diversity עם המכשיר
 ricezione CW dall'SDR	קליטת CW מה-SDR
+chiuso	סגור
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: ה-API של SDRplay לא מותקן (מורידים אותו מאתר SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: הפעילו את SDRplay ב-הגדרות › מכשיר, keyer ושמע
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (מכשיר {1} dB, SDR {2} dB, השהיה {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	מודול ה-VHF התנתק
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark מושתק: פענוח לפי space בלבד (מפענחים A ו-B; כשנבחר C מוצג A). לחיצה נוספת על הצליל או במרכז מחזירה אותו
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space מושתק: פענוח לפי mark בלבד (מפענחים A ו-B; כשנבחר C מוצג A). לחיצה נוספת על הצליל או במרכז מחזירה אותו
 Di nuovo su entrambi i toni	שוב על שני הצלילים
+spento	כבוי
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	אין מסד נתונים (שימו Master.dta, MASTER.SCP, call history ב-{0} או הגדרות › הורדת cty.dat ו-MASTER.SCP מעודכנים)
 Banche dati: {0}	מסדי נתונים: {0}
 file troppo corto	הקובץ קצר מדי
@@ -230,6 +233,9 @@ Amplificatore	מגבר
 Accendi	הדלק
 Ampli: impulso di accensione…	מגבר: פולס הדלקה…
 Ampli: impulso di accensione mandato	מגבר: פולס ההדלקה נשלח
+Radio	מכשיר
+sì	כן
+no	לא
 Hamlib non trovata: {0}	Hamlib לא נמצאה: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood ברשת: חסרה כתובת ה-IP של המכשיר (הגדרות › מכשיר)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom ברשת: חסרה כתובת ה-IP של המכשיר (הגדרות › מכשיר)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	מרכוז: אין מכשיר מחובר
 Centra: nessun segnale RTTY agganciato	מרכוז: אין אות RTTY נעול
 Segnale già centrato	האות כבר ממורכז
 Segnale centrato: era a {0} Hz dai toni	האות מורכז: הוא היה במרחק {0} Hz מהצלילים
+Trasmissione	שידור
 Keyer CW non configurato (Impostazioni › Radio): {0}	keyer ה-CW לא הוגדר (הגדרות › מכשיר): {0}
 In fonia i tasti F suonano i messaggi registrati	בקול מקשי F משמיעים את ההודעות המוקלטות
 TUNE: la radio remota ora non può trasmettere	TUNE: המכשיר המרוחק לא יכול לשדר כעת
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} בתור ({1})
 Messaggio vocale: {0}	הודעה קולית: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: אין קובץ WAV (לחיצה ימנית על הלחצן להגדרות)
 Pitch CW letto dalla radio: {0} Hz	גובה צליל ה-CW שנקרא מהמכשיר: {0} Hz
+Ricezione CW	קליטת CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	מפענח CW: {0} — ניסיון חדש {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	מפענח ה-CW לא זמין: {0} (בדקו את כניסת השמע ב-הגדרות › מכשיר)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY מכוון: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	ניקוד מקוון: ל-contestonlinescore.com דרושים אות הקריאה והסיסמה של הפרופיל (הגדרות › רשת)
 In avvio	בהפעלה
 Spento	כבוי
+Punteggio online	ניקוד מקוון
 Punteggio online — {0}	ניקוד מקוון — {0}
 Punteggio online inviato: {0}	הניקוד המקוון נשלח: {0}
 Punteggio online spento	הניקוד המקוון כבוי
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	הייצוא נכשל: {0}
 Categoria: {0}	קטגוריה: {0}
 Salva il file di diagnosi	שמירת קובץ האבחון
 Audio	שמע
-sì	כן
 Contest	תחרות
 Banche dati	מסדי נתונים
-Radio	מכשיר
 File di diagnosi salvato: {0}	קובץ האבחון נשמר: {0}
 File di diagnosi non creato: {0}	קובץ האבחון לא נוצר: {0}
 Password	סיסמה
@@ -359,11 +366,17 @@ forse {0}	אולי {0}
 da verificare	לבדיקה
 in QSO · 	ב-QSO · 
 QSY a {0} kHz	QSY ל-{0} kHz
+Log	יומן
 inserimento di {0}	הוספת {0}
 modifica di {0}	עריכת {0}
 cancellazione di {0}	מחיקת {0}
 modifica del QTC {0}	עריכת QTC {0}
 cancellazione del QTC {0}	מחיקת QTC {0}
+chiusura	סגירה
+Registro dettagliato	רישום מפורט
+Interfaccia	ממשק
+Stato	מצב
+ERRORE	שגיאה
 Annulla	ביטול
 Generale	כללי
 Stazione	תחנה
@@ -438,7 +451,6 @@ Trasmettitori	משדרים
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	לריבוי מפעילים: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	זמן
 Solo se il regolamento prevede categorie a tempo.	רק אם התקנון כולל קטגוריות זמן.
-Punteggio online	ניקוד מקוון
 Invia il punteggio	שליחת הניקוד
 Già acceso per tutti i contest (Impostazioni › Rete)	כבר פועל לכל התחרויות (הגדרות › רשת)
 Pubblica il punteggio di questo contest durante la gara	פרסום הניקוד של התחרות הזו בזמן התחרות
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	ר
 Tasto Invio	מקש Enter
 Con Invio	עם Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (כמו N1MM): Enter שולח את ההודעה המתאימה לשלב ב-QSO ורושם בסוף. סגנון CT/QARTest: Enter רושם כשההחלפה שלמה; + שולח TU ורושם.
-Trasmissione	שידור
 Ritardo PTT → CW (ms)	השהיית PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	המתנה בין סגירת ה-PTT לסימן ה-CW הראשון, כדי לא לאבד את האותיות הראשונות (ממסרי המכשיר והמגבר; למשל 50–100 ms).
 Ritardo PTT → RTTY (ms)	השהיית PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	מפתוח CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = צליל CW אל המכשיר (ב-USB/AM/FM); cat = CW שהמכשיר משדר דרך CAT, אם נתמך.
 Tastiera CW via CAT	מקלדת CW דרך CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	תקף כאשר CW = cat. מכשירי Yaesu משדרים רק מילים שלמות: כל מילה יוצאת ברווח או אחרי הפסקה קצרה. מכשירי Icom, Kenwood ו-Elecraft מקבלים גם אות אחת בכל פעם.
-Registro dettagliato	רישום מפורט
-Scrivi cosa parte in CW via CAT, con tempi ed errori	כתיבת מה שיוצא ב-CW דרך CAT, עם זמנים ושגיאות
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	הקובץ dettaglio.log בתיקיית האבחון: עוזר להבין בעיה במכשיר. בדרך כלל כבוי.
+Scrivi cosa fa il programma, con tempi ed errori	רושם מה התוכנית עושה, עם זמנים ושגיאות
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	הקובץ dettaglio.log בתיקיית האבחון: עוזר להבין בעיה. בדרך כלל כבוי; הנושאים נבחרים ב-עזרה › רישום מפורט.
 Porta CW / Winkeyer	יציאת CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	ריק = יציאת ה-PTT אם ה-PTT על DTR/RTS של יציאה אחרת (למשל ממשק על COM5: DTR = CW, RTS = PTT), אחרת יציאת ה-CAT.
 Velocità CW (WPM)	מהירות CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, רחב (Hz)
 SSB, stretto (Hz)	SSB, צר (Hz)
 SSB, largo (Hz)	SSB, רחב (Hz)
-Ricezione CW	קליטת CW
 Decodificatore CW	מפענח CW
 Decodifica il CW dall'ingresso audio	פענוח CW מכניסת השמע
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	המפענח של CWKey (IZ0JNY): במצב CW הטקסט המתקבל מופיע במסגרת «טקסט מתקבל».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	מיקרופון המחשב
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	שליחת המיקרופון למכשיר בזמן PTT (רק SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	ההודעות הקוליות (WAV), ה-AFSK וה-TUNE עוברים בכל מקרה דרך השמע ברשת. ה-PTT וה-CW עוברים תמיד דרך השרת: את שיטת ה-CW (keyer של המכשיר או DTR/RTS) בוחרים בשרת.
-Stato	מצב
  · sul server: {0}	 · בשרת: {0}
 STBY automatico	STBY אוטומטי
 blocca la trasmissione del programma	חסימת השידור של התוכנה
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	אף תקנון לא השתנה.
 come il resto	כמו השאר
 {0} (incluso, zero barrato)	{0} (כלול, אפס חצוי)
 Caratteri e dimensione	גופנים וגודל
-Interfaccia	ממשק
 Menu, pannelli, pulsanti, finestre.	תפריטים, לוחות, לחצנים, חלונות.
 Spaziatura fissa	ברוחב קבוע
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	אותות קריאה, שדות ההחלפה, יומן, טקסט RTTY/CW מתקבל. לאפס חצוי דרוש גופן שיש בו כזה (בגופן הכלול יש).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	אזור {0} {1}: צפ
 {0} — accettata come scritta	{0} — התקבל כפי שהוקלד
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	ערך שהוצע על ידי התוכנה ועדיין לא אושר: רווח, Tab או Enter בשדה לאישור, או הקלידו אותו מחדש
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	ריבוי מפעילים: העמדה הראשית לא עונה, המספר הסידורי הוא של המחשב הזה ועלול לחזור
+Avviso	אזהרה
 Rotella sopra una cifra = sintonizza la radio di quella cifra	גלגלת מעל ספרה = כוונון המכשיר לפי הספרה הזו
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	לחיצה: המצב הבא של התחרות, וב-HF גם RTTY · לחיצה ימנית: כל המצבים (CW, SSB, RTTY, PSK, FT8, FT4, FM) · או הקלידו RTTY, CW, SSB… בשדה אות הקריאה ו-Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	גל נושא לכוונון (שניות ב-הגדרות › מכשיר). לחיצה נוספת או ESC לעצירה.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	מחיקת ה-QSO הנבחר
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	לא לספור / לספור שוב את ה-QSO הנבחר (X-QSO)
 Nota per il QSO in corso…	הערה ל-QSO הנוכחי…
 Mappa nei contest VHF: {0} — cambia	מפה בתחרויות VHF: {0} — שינוי
-no	לא
 Visualizza	תצוגה
 Moltiplicatori per banda e per modo…	מכפילים לפי פס ולפי מצב…
 Ore di attività e pause…	שעות פעילות והפסקות…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	גררו כדי להרחיב או לה�
 Trascina per allargare o stringere le colonne	גררו כדי להרחיב או להצר את העמודות
 Band map nascosta (Ctrl+A per mostrarla)	ה-band map מוסתר (Ctrl+A להצגה)
 Band map visibile	ה-band map מוצג
-Log	יומן
 Testo RTTY/CW	טקסט RTTY/CW
 Sinistra	שמאל
 Centro	מרכז
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	בחרו קודם QSO ביומן
 {0}: non conta (X-QSO), resta nel log	{0}: לא נספר (X-QSO), נשאר ביומן
 {0}: conta di nuovo	{0}: נספר שוב
 Manuale PDF non trovato: {0}	המדריך ב-PDF לא נמצא: {0}
+Acceso	פעיל
+Radio, PTT, rotori e amplificatore	מכשיר קשר, PTT, רוטורים ומגבר
+CW, RTTY e audio	CW, RTTY ושמע
+Cluster, rete e multi-operatore	קלאסטר, רשת וריבוי מפעילים
+Panadapter e skimmer	פנאדפטר וסקימר
+Contest, salvataggio e avvio	תחרות, שמירה והפעלה
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	רישום מפורט פעיל: חזרו על הבעיה, ואז עזרה › יצירת קובץ אבחון
+Registro dettagliato spento	רישום מפורט כבוי
+Cancella il registro	מחק את הרישום
+Registro dettagliato cancellato	רישום מפורט נמחק
 Controlla adesso	בדיקה עכשיו
 Installa ora l'aggiornamento scaricato (e riapri)	התקנת העדכון שהורד עכשיו (ופתיחה מחדש)
 Aggiornamenti del programma	עדכוני התוכנה
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	רוטור תקוע (שניות)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	אם הרוטור קיבל פקודה והמיקום לא משתנה במשך הזמן הזה, התוכנה עוצרת אותו ומתריעה. 0 = הבדיקה כבויה.
 Giro più lungo (secondi)	הסיבוב הארוך ביותר (שניות)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	אחרי הזמן הזה הרוטור נעצר בכל מקרה. רוטורים איטיים משלימים סיבוב ב-60–100 שניות. 0 = הבדיקה כבויה.
-Rotore {0}	רוטור {0}
-Acceso	פעיל
 Tipo	סוג
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT במחשב הזה: ב-YA-ROT צריך להפעיל את ההאזנה «PstRotator». שרת YA-ROT: יציאה 4533 לרוטור הראשון, 4534 לשני… תחנה מרוחקת: עובר באותו חיבור של המכשיר (שרת 0.6.5 ומעלה).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	קצר, למשל «HF» או «144». ריק = שם הסוג; בתחנה המרוחקת השם שנכתב בשרת.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	שורה {0}: QTC לא תקין
 QSO con troppo pochi campi	QSO עם מעט מדי שדות
 data/ora non valida	תאריך/שעה לא תקינים
 nominativo corrispondente non trovato	אות הקריאה של התחנה שמנגד לא נמצא
-ERRORE	שגיאה
-Avviso	אזהרה
 Nota	הערה
 2 cifre (fonia)	2 ספרות (קול)
 3 cifre (CW)	3 ספרות (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	אזהרה {0}
 Unità d'antenna: errore 	יחידת האנטנה: שגיאה 
 Errore 	שגיאה 
 ACOM 600S (nuovi LPF)	ACOM 600S (LPF חדשים)
-spento	כבוי
 riavvio	הפעלה מחדש
 avvio	הפעלה
 servizio	שירות
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	פס שלא נתמך ב-KPA500: {0}
 indicare la porta dell'amplificatore	ציינו את יציאת המגבר
 cambio porta	שינוי יציאה
 errore {0}: {1}	שגיאה {0}: {1}
-chiusura	סגירה
 connesso a {0} ({1})	מחובר ל-{0} ({1})
  (senza DTR/RTS)	 (ללא DTR/RTS)
 {0} (apertura Win32: {1})	{0} (פתיחת Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	פתיחת הרוטור
 rotore Hamlib chiuso	רוטור Hamlib נסגר
 lettura posizione	קריאת המיקום
 comando di posizione	פקודת מיקום
-chiuso	סגור
 Icom LAN: manca l'indirizzo della radio	Icom LAN: חסרה כתובת המכשיר
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: יציאת בקרה לא תקינה ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} לא עונה (המכשיר כבוי, כתובת או יציאה שגויות, ה-LAN של המכשיר מושבת)

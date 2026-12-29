@@ -80,7 +80,7 @@ I profilmappen:
 | `voce` | inspelade bokstäver och siffror för den sammansatta rösten |
 | `WAV` | filerna med röstmeddelanden |
 | `contest` | importerade contestdefinitioner (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | nedladdad cty.dat (har företräde framför programmets egen) |
 | `regolamenti.json` | resultatet av den senaste kontrollen av regelverken |
 
@@ -1549,7 +1549,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Modifica (Redigera) | Ångra senaste ändringen i loggen (Ctrl+Maiusc+Z); Redigera markerat eller senaste QSO (Ctrl+Maiusc+S); Ta bort markerat QSO (Canc); Räkna inte / räkna markerat QSO igen (X-QSO); Anteckning för pågående QSO (Alt+N) |
 | Visualizza (Visa) | Multiplikatorer per band och per mode (Ctrl+M); Aktiva timmar och pauser (Ctrl+O); Rateförlopp (Ctrl+R); Poäng (Alt+S); Visa/dölj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Radions filter smalt / brett (Ctrl+Shift+F); Karta i VHF-contester ja/nej; Loggrader (alla, senaste 5, 10, 15, 20); Panellayout; Typsnitt och storlek; **Tema** (NBMODES sex teman plus Arancione, Verde och Rosso) |
 | Impostazioni (Inställningar) | Station; Data och klass för denna contest; Radio, keyer och ljud; Nätverk; Makron och röstmeddelanden (med knappen för mappen `voce`); **Banche dati** (Databaser: hämta cty.dat och MASTER.SCP, öppna mappen `dati`, IOTA-lista: nedladdningssidan och mappen, läs in databaserna igen) |
-| Aiuto (Hjälp) | Användarhandbok (Maiusc+F1; sökning i texten Ctrl+F, nästa träff F3), Handbok i PDF, Kortkommandon (Alt+H); Ändrade regler, Kontrollera reglerna nu; Programuppdateringar (Kontrollera nu, Installera nu, automatisk kontroll, installation vid stängning, testversioner); diagnosfil; Om och tack |
+| Aiuto (Hjälp) | Användarhandbok (Maiusc+F1; sökning i texten Ctrl+F, nästa träff F3), Handbok i PDF, Kortkommandon (Alt+H); Ändrade regler, Kontrollera reglerna nu; Programuppdateringar (Kontrollera nu, Installera nu, automatisk kontroll, installation vid stängning, testversioner); diagnosfil; Om och tack; Detaljerad loggfil |
 
 ## 16. Kortkommandon
 
@@ -1654,10 +1654,18 @@ Felen skrivs i `errori.log` i profilens mapp `diagnosi` (**Aiuto › Apri cartel
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hjälp › Skapa diagnosfil (att skicka till utvecklaren)…) sparar en zip-fil där du väljer, med:
 
 - `sistema.txt`: version, system, processorer, AVX2, ljud, DeepRTTY, DeepCW, contest, QSO, databaser, radio;
-- `errori.log` (och `errori.log.1`);
+- `errori.log` (och `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: inställningarna utan lösenord, nycklar, e-postadresser, användare och adresser.
 
 Inget skickas automatiskt: zip-filen skickar du själv om du vill.
+
+### Detaljerad loggfil
+
+**Aiuto › Registro dettagliato › Acceso** (Hjälp › Detaljerad loggfil › På) skriver i `dettaglio.log` (mappen `diagnosi`) vad programmet gör, med tider och fel. Den är av från början: slå på den, upprepa problemet och skapa diagnosfilen. I samma meny väljer du ämnena (radio, ljud, nätverk, panadapter, contest) och raderar loggfilen.
+
+Tiderna är i UTC och lika rader tätt efter varandra räknas. Högst 4 filer på 5 MB sparas. Lösenord, nycklar och e-postadresser tas bort och lokatorn kortas till 6 tecken; anropssignaler och sända meddelanden finns kvar.
+
+Om programmet inte öppnas, starta det med `--verboso`: det registrerar allt från första ögonblicket, bara den gången. VHF-modulen skriver i `dettaglio-vhf.log`.
 
 ### Vanliga problem
 

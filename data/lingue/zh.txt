@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	远程：宽带 �
 {0}: in attesa delle righe…	{0}：等待数据行…
 Icom in rete: in attesa dello scopio…	局域网 Icom：等待频谱示波器…
 Nessuna radio con lo spettro	没有可提供频谱的电台
+Rotore {0}	旋转器 {0}
 Rotore {0}: {1}	旋转器 {0}：{1}
 Rotore: {0}	旋转器：{0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	远程台站的旋转器：需要在 设置 › 电台 中选择“IP-TRX-CTRL（远程服务器）”连接
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay：分集使用声卡音频，不能用于网络电台
 diversity con la radio	与电台分集
 ricezione CW dall'SDR	从 SDR 接收 CW
+chiuso	已关闭
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	全景显示：未安装 SDRplay API（可从 SDRplay 网站下载）
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	全景显示：请在 设置 › 电台、电键器和音频 中开启 SDRplay
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 分集：{0}（电台 {1} dB，SDR {2} dB，延迟 {3} ms）
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF 模块已断开：SDR �
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	已排除 mark：仅用 space 解码（解码器 A 和 B；选择 C 时显示 A）。再次单击该音调或中心即可恢复
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	已排除 space：仅用 mark 解码（解码器 A 和 B；选择 C 时显示 A）。再次单击该音调或中心即可恢复
 Di nuovo su entrambi i toni	已恢复使用两个音调
+spento	已关机
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	无数据库（请将 Master.dta、MASTER.SCP、call history 放入 {0}，或使用 设置 › 下载最新的 cty.dat 和 MASTER.SCP）
 Banche dati: {0}	数据库：{0}
 file troppo corto	文件太短
@@ -230,6 +233,9 @@ Amplificatore	功放
 Accendi	开机
 Ampli: impulso di accensione…	功放：开机脉冲…
 Ampli: impulso di accensione mandato	功放：开机脉冲已发送
+Radio	电台
+sì	是
+no	否
 Hamlib non trovata: {0}	找不到 Hamlib：{0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	局域网 Kenwood：缺少电台 IP 地址（设置 › 电台）
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	局域网 Icom：缺少电台 IP 地址（设置 › 电台）
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	居中：未连接电台
 Centra: nessun segnale RTTY agganciato	居中：未锁定 RTTY 信号
 Segnale già centrato	信号已居中
 Segnale centrato: era a {0} Hz dai toni	信号已居中：原先偏离音调 {0} Hz
+Trasmissione	发射
 Keyer CW non configurato (Impostazioni › Radio): {0}	未配置 CW 电键器（设置 › 电台）：{0}
 In fonia i tasti F suonano i messaggi registrati	话音模式下 F 键播放录制的消息
 TUNE: la radio remota ora non può trasmettere	TUNE：远程电台目前不能发射
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} 已排队（{1}）
 Messaggio vocale: {0}	语音消息：{0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}：没有 WAV 文件（右键单击按钮进行设置）
 Pitch CW letto dalla radio: {0} Hz	从电台读取的 CW 音调：{0} Hz
+Ricezione CW	CW 接收
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW 解码器：{0} — 第 {1}/5 次重试…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW 解码器不可用：{0}（请检查 设置 › 电台 中的音频输入）
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 已调谐：mark {0} Hz，space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	在线得分：contestonlinescore.com 需要个人资料的呼号和密码（设置 › 网络）
 In avvio	正在启动
 Spento	关
+Punteggio online	在线得分
 Punteggio online — {0}	在线得分 — {0}
 Punteggio online inviato: {0}	在线得分已发送：{0}
 Punteggio online spento	在线得分已关闭
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	导出失败：{0}
 Categoria: {0}	类别：{0}
 Salva il file di diagnosi	保存诊断文件
 Audio	音频
-sì	是
 Contest	竞赛
 Banche dati	数据库
-Radio	电台
 File di diagnosi salvato: {0}	诊断文件已保存：{0}
 File di diagnosi non creato: {0}	诊断文件未创建：{0}
 Password	密码
@@ -359,11 +366,17 @@ forse {0}	可能是 {0}
 da verificare	待核实
 in QSO · 	QSO 中 · 
 QSY a {0} kHz	QSY 到 {0} kHz
+Log	日志
 inserimento di {0}	录入 {0}
 modifica di {0}	修改 {0}
 cancellazione di {0}	删除 {0}
 modifica del QTC {0}	修改 QTC {0}
 cancellazione del QTC {0}	删除 QTC {0}
+chiusura	关闭
+Registro dettagliato	详细记录
+Interfaccia	界面
+Stato	状态
+ERRORE	错误
 Annulla	取消
 Generale	常规
 Stazione	电台信息
@@ -438,7 +451,6 @@ Trasmettitori	发射机
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	用于多人操作：ONE（多人单机）、TWO（多人双机）、UNLIMITED（多人多机）。
 Tempo	时间
 Solo se il regolamento prevede categorie a tempo.	仅当规则有按时间划分的类别时使用。
-Punteggio online	在线得分
 Invia il punteggio	发送得分
 Già acceso per tutti i contest (Impostazioni › Rete)	已对所有竞赛开启（设置 › 网络）
 Pubblica il punteggio di questo contest durante la gara	比赛期间发布本竞赛的得分
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	�
 Tasto Invio	Enter 键
 Con Invio	按 Enter 时
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM（与 N1MM 相同）：Enter 根据 QSO 所处阶段发送合适的消息，并在最后记录。CT/QARTest 方式：交换信息完整时按 Enter 记录；+ 发送 TU 并记录。
-Trasmissione	发射
 Ritardo PTT → CW (ms)	PTT → CW 延迟 (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT 按下到第一个 CW 符号之间的等待时间，避免丢失开头的字母（电台和功放继电器；例如 50–100 ms）。
 Ritardo PTT → RTTY (ms)	PTT → RTTY 延迟 (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW 键控
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = 向电台发送 CW 音调（在 USB/AM/FM 下）；cat = 由电台通过 CAT 发送 CW（如支持）。
 Tastiera CW via CAT	经 CAT 的 CW 键盘
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	在 CW = cat 时有效。Yaesu 只能发送整个单词：每个单词在按空格或短暂停顿后发出。Icom、Kenwood 和 Elecraft 也可以逐个字母接收。
-Registro dettagliato	详细记录
-Scrivi cosa parte in CW via CAT, con tempi ed errori	记录经 CAT 以 CW 发出的内容，包括时间和错误
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi 文件夹中的 dettaglio.log 文件：用于查找电台问题。通常关闭。
+Scrivi cosa fa il programma, con tempi ed errori	写下程序所做的事，附时间与错误
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	诊断文件夹中的 dettaglio.log 文件：有助于了解问题。通常关闭；主题在 帮助 › 详细记录 中选择。
 Porta CW / Winkeyer	CW / Winkeyer 端口
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	留空 = 如果 PTT 在另一端口的 DTR/RTS 上则为 PTT 端口（例如接口在 COM5：DTR = CW，RTS = PTT），否则为 CAT 端口。
 Velocità CW (WPM)	CW 速度 (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY，宽 (Hz)
 SSB, stretto (Hz)	SSB，窄 (Hz)
 SSB, largo (Hz)	SSB，宽 (Hz)
-Ricezione CW	CW 接收
 Decodificatore CW	CW 解码器
 Decodifica il CW dall'ingresso audio	解码音频输入中的 CW
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey (IZ0JNY) 解码器：在 CW 模式下，接收到的文本显示在“接收文本”面板中。
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	电脑麦克风
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT 期间将麦克风送到电台（仅 SSB、AM、FM）
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	语音消息 (WAV)、AFSK 和 TUNE 仍通过网络音频传送。PTT 和 CW 始终经过服务器：CW 方式（电台电键器或 DTR/RTS）在服务器上选择。
-Stato	状态
  · sul server: {0}	 · 服务器端：{0}
 STBY automatico	自动 STBY
 blocca la trasmissione del programma	禁止程序发射
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	没有规则变更。
 come il resto	与其余部分相同
 {0} (incluso, zero barrato)	{0}（内置，带斜线的零）
 Caratteri e dimensione	字体和大小
-Interfaccia	界面
 Menu, pannelli, pulsanti, finestre.	菜单、面板、按钮、窗口。
 Spaziatura fissa	等宽
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	呼号、交换信息栏、日志、RTTY/CW 接收文本。要显示带斜线的零，需要支持它的字体（内置字体支持）。
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} 分区 {1}：预�
 {0} — accettata come scritta	{0} — 已按输入接受
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	程序建议的值，尚未确认：在该栏按空格、Tab 或 Enter 确认，或重新输入
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	多人操作：主工位无应答，流水号由本机自行编排，可能重复
+Avviso	警告
 Rotella sopra una cifra = sintonizza la radio di quella cifra	在某位数字上滚动滚轮 = 按该位调谐电台
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	单击：竞赛的下一个模式，HF 上还包括 RTTY · 右键：所有模式（CW、SSB、RTTY、PSK、FT8、FT4、FM）· 或在呼号栏输入 RTTY、CW、SSB… 并按 Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	用于调谐的载波（秒数见 设置 › 电台）。再按一次或按 ESC 停止。
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	删除所选 QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	不计入 / 重新计入所选 QSO (X-QSO)
 Nota per il QSO in corso…	当前 QSO 的备注…
 Mappa nei contest VHF: {0} — cambia	VHF 竞赛中的地图：{0} — 更改
-no	否
 Visualizza	视图
 Moltiplicatori per banda e per modo…	按波段和模式的乘数…
 Ore di attività e pause…	活动时间和休息…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	拖动以加宽或收窄 QTC
 Trascina per allargare o stringere le colonne	拖动以加宽或收窄各列
 Band map nascosta (Ctrl+A per mostrarla)	频段图已隐藏（按 Ctrl+A 显示）
 Band map visibile	频段图已显示
-Log	日志
 Testo RTTY/CW	RTTY/CW 文本
 Sinistra	左
 Centro	中
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	请先在日志中选择一个 QSO
 {0}: non conta (X-QSO), resta nel log	{0}：不计入 (X-QSO)，保留在日志中
 {0}: conta di nuovo	{0}：重新计入
 Manuale PDF non trovato: {0}	找不到 PDF 手册：{0}
+Acceso	开启
+Radio, PTT, rotori e amplificatore	电台、PTT、旋转器与放大器
+CW, RTTY e audio	CW、RTTY 与音频
+Cluster, rete e multi-operatore	集群、网络与多操作员
+Panadapter e skimmer	全景接收与 Skimmer
+Contest, salvataggio e avvio	竞赛、保存与启动
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	详细记录已开启：请重现问题，然后选 帮助 › 创建诊断文件
+Registro dettagliato spento	详细记录已关闭
+Cancella il registro	删除记录
+Registro dettagliato cancellato	详细记录已删除
 Controlla adesso	立即检查
 Installa ora l'aggiornamento scaricato (e riapri)	立即安装已下载的更新（并重新打开）
 Aggiornamenti del programma	程序更新
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	旋转器卡住（秒）
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	如果旋转器已收到命令而位置在这段时间内没有变化，程序会将其停止并提示。0 = 关闭检查。
 Giro più lungo (secondi)	最长转动时间（秒）
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	超过这段时间后旋转器一定会停止。慢速旋转器转一圈需要 60–100 秒。0 = 关闭检查。
-Rotore {0}	旋转器 {0}
-Acceso	开启
 Tipo	类型
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	本机上的 YA-ROT：必须在 YA-ROT 中开启“PstRotator”监听。YA-ROT 服务器：第一个旋转器用端口 4533，第二个用 4534…… 远程台站：使用与电台相同的连接（服务器 0.6.5 或更高版本）。
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	简短名称，例如“HF”或“144”。留空 = 类型名称；远程台站则为服务器上设置的名称。
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	第 {0} 行：QTC 无效
 QSO con troppo pochi campi	QSO 的字段太少
 data/ora non valida	日期/时间无效
 nominativo corrispondente non trovato	未找到对方呼号
-ERRORE	错误
-Avviso	警告
 Nota	备注
 2 cifre (fonia)	2 位数字（话音）
 3 cifre (CW)	3 位数字 (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	警告 {0}
 Unità d'antenna: errore 	天线单元：错误 
 Errore 	错误 
 ACOM 600S (nuovi LPF)	ACOM 600S（新 LPF）
-spento	已关机
 riavvio	重新启动
 avvio	启动
 servizio	维护
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500 不支持的波段：{0}
 indicare la porta dell'amplificatore	请指定功放的端口
 cambio porta	更换端口
 errore {0}: {1}	错误 {0}：{1}
-chiusura	关闭
 connesso a {0} ({1})	已连接 {0}（{1}）
  (senza DTR/RTS)	 （无 DTR/RTS）
 {0} (apertura Win32: {1})	{0}（Win32 打开：{1}）
@@ -2594,7 +2604,6 @@ apertura del rotore	打开旋转器
 rotore Hamlib chiuso	Hamlib 旋转器已关闭
 lettura posizione	读取位置
 comando di posizione	位置命令
-chiuso	已关闭
 Icom LAN: manca l'indirizzo della radio	Icom LAN：缺少电台地址
 Icom LAN: porta di controllo non valida ({0})	Icom LAN：控制端口无效（{0}）
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} 没有应答（电台已关机、地址或端口错误、电台的 LAN 已停用）

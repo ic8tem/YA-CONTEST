@@ -48,7 +48,7 @@ public sealed partial class AppServices
             var dev = new Ic7610Iq(lib, _s.Ic7610InvertIq);
             dev.SetCenterHz(IcomCenterHz);
             dev.Samples += (i, q, n) => { _pan?.Push(i, q, n, Ic7610Iq.Rate); _skimmers.Push(i, q, n, Ic7610Iq.Rate, dev.CenterHz); };
-            dev.StatusChanged += st => { _icomStatus = st; Ui(() => { if (_icom == dev) _w.Toast("IC-7610: " + st); }); };
+            dev.StatusChanged += st => { Diagnostics.Trace(LogTopic.Pan, "IC-7610", st, true); _icomStatus = st; Ui(() => { if (_icom == dev) _w.Toast("IC-7610: " + st); }); };
             dev.Start();   // libreria assente: eccezione qui; radio assente: si riprova da soli
             _icom = dev;
             UpdateSkimmer();

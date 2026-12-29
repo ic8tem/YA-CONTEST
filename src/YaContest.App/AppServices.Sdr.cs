@@ -125,6 +125,7 @@ public sealed partial class AppServices
         _sdrCh = null; _div = null;
         lock (_sdrOnly) _sdrOnly.Clear();
         if (_pan != null && PanFromSdr) return;   // il panadapter è aperto: il dispositivo resta acceso
+        if (_sdr != null) Diagnostics.Trace(LogTopic.Pan, "SDR", "chiuso");
         Safe(() => _sdr?.Dispose());
         _sdr = null;
         if (PanDevice == null) StopSkimmer();
@@ -132,6 +133,15 @@ public sealed partial class AppServices
 
     /// <summary>Accende la sorgente in uso (<see cref="PanSrc"/>); false col motivo se non parte.</summary>
     bool OpenPanSource()
+    {
+        Diagnostics.Trace(LogTopic.Pan, "Panadapter", "apertura della sorgente " + PanSrc);
+        var t = System.Diagnostics.Stopwatch.StartNew();
+        bool ok = OpenPanSourceCore();
+        Diagnostics.Trace(LogTopic.Pan, "Panadapter", $"{(ok ? "aperto" : "NON aperto")} in {t.ElapsedMilliseconds} ms");
+        return ok;
+    }
+
+    bool OpenPanSourceCore()
     {
         if (PanFromAudio) return OpenAudioPanadapter();
         if (PanFromIf12) return OpenIf12Panadapter();

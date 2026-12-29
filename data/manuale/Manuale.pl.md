@@ -80,7 +80,7 @@ W folderze profilu:
 | `voce` | nagrane litery i cyfry do składanego głosu |
 | `WAV` | pliki komunikatów głosowych |
 | `contest` | zaimportowane definicje zawodów (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | pobrany cty.dat (ma pierwszeństwo przed plikiem programu) |
 | `regolamenti.json` | wynik ostatniego sprawdzenia regulaminów |
 
@@ -1549,7 +1549,7 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | Modifica (Edycja) | Cofnij ostatnią zmianę w logu (Ctrl+Shift+Z); Edytuj zaznaczone lub ostatnie QSO (Ctrl+Shift+S); Usuń zaznaczone QSO (Del); Nie licz / licz ponownie zaznaczone QSO (X-QSO); Notatka do bieżącego QSO (Alt+N) |
 | Visualizza (Widok) | Mnożniki według pasma i emisji (Ctrl+M); Godziny aktywności i przerwy (Ctrl+O); Przebieg rate (Ctrl+R); Wynik (Alt+S); Pokaż/ukryj band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtr radia wąski / szeroki (Ctrl+Shift+F); Mapa w zawodach UKF tak/nie; Wiersze logu (wszystkie, ostatnie 5, 10, 15, 20); Układ paneli; Czcionki i rozmiar; **Tema** (Motyw: sześć motywów NBMODES oraz Arancione, Verde i Rosso) |
 | Impostazioni (Ustawienia) | Stacja; Dane i kategoria tych zawodów; Radio, kluczownik i audio; Sieć; Makra i komunikaty głosowe (z przyciskiem do folderu `voce`); **Banche dati** (Bazy danych: pobierz cty.dat i MASTER.SCP, otwórz folder `dati`, lista IOTA: strona pobierania i folder, wczytaj ponownie bazy danych) |
-| Aiuto (Pomoc) | Instrukcja obsługi (Shift+F1; wyszukiwanie w tekście Ctrl+F, następne wystąpienie F3), Instrukcja w PDF, Skróty klawiszowe (Alt+H); Zmienione regulaminy, Sprawdź regulaminy teraz; Aktualizacje programu (Sprawdź teraz, Zainstaluj teraz, automatyczne sprawdzanie, instalacja przy zamykaniu, wersje testowe); plik diagnostyczny; Informacje i podziękowania |
+| Aiuto (Pomoc) | Instrukcja obsługi (Shift+F1; wyszukiwanie w tekście Ctrl+F, następne wystąpienie F3), Instrukcja w PDF, Skróty klawiszowe (Alt+H); Zmienione regulaminy, Sprawdź regulaminy teraz; Aktualizacje programu (Sprawdź teraz, Zainstaluj teraz, automatyczne sprawdzanie, instalacja przy zamykaniu, wersje testowe); plik diagnostyczny; Informacje i podziękowania; Dziennik szczegółowy |
 
 ## 16. Skróty klawiszowe
 
@@ -1654,10 +1654,18 @@ Błędy zapisywane są w `errori.log` w folderze `diagnosi` profilu (**Aiuto ›
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pomoc › Utwórz plik diagnostyczny dla twórców…) zapisuje plik zip w wybranym miejscu, zawierający:
 
 - `sistema.txt`: wersja, system, procesory, AVX2, audio, DeepRTTY, DeepCW, zawody, QSO, bazy danych, radio;
-- `errori.log` (i `errori.log.1`);
+- `errori.log` (i `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: ustawienia bez haseł, kluczy, adresów e-mail, użytkowników i adresów.
 
 Nic nie jest wysyłane automatycznie: zip wysyłasz sam, jeśli chcesz.
+
+### Dziennik szczegółowy
+
+**Aiuto › Registro dettagliato › Acceso** (Pomoc › Dziennik szczegółowy › Włączony) zapisuje w `dettaglio.log` (folder `diagnosi`), co robi program, z czasami i błędami. Domyślnie jest wyłączony: włącz go, powtórz problem i utwórz plik diagnostyczny. W tym samym menu wybierasz tematy (radio, dźwięk, sieć, panadapter, zawody) i usuwasz dziennik.
+
+Czasy są w UTC, a jednakowe wiersze blisko siebie są zliczane. Zostają najwyżej 4 pliki po 5 MB. Hasła, klucze i adresy e-mail są usuwane, a lokator skracany do 6 znaków; znaki wywoławcze i nadane komunikaty zostają.
+
+Jeśli program się nie otwiera, uruchom go z `--verboso`: zapisuje wszystko od pierwszej chwili, tylko ten jeden raz. Moduł VHF zapisuje w `dettaglio-vhf.log`.
 
 ### Częste problemy
 

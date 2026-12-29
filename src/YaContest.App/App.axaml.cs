@@ -16,6 +16,7 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         var settings = Settings.Load();
+        Diagnostics.Apply(settings);
         // i sei temi di NBMODES-IC8TEM più Arancione, Verde e Rosso; i vecchi valori «dark»/«light» diventano «Notte»/«Chiaro»
         // lingua delle finestre: prima di crearle (Impostazioni › Lingua)
         Lang.UserDir = Path.Combine(Settings.ConfigDir, "lingue");
@@ -32,7 +33,10 @@ public partial class App : Application
         }
         catch (Exception ex) { Diagnostics.Write("Icona", ex); }
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
             desktop.MainWindow = new MainWindow(settings) { Icon = AppIcon };
+            Diagnostics.Trace(LogTopic.Contest, "Avvio", "finestra principale creata");
+        }
         base.OnFrameworkInitializationCompleted();
     }
 }

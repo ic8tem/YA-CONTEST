@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Remote: wideband �
 {0}: in attesa delle righe…	{0}: waiting for lines…
 Icom in rete: in attesa dello scopio…	Networked Icom: waiting for the scope…
 Nessuna radio con lo spettro	No radio with a spectrum
+Rotore {0}	Rotator {0}
 Rotore {0}: {1}	Rotator {0}: {1}
 Rotore: {0}	Rotator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Remote station rotator: needs the “IP-TRX-CTRL (remote server)” connection in Settings › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity works with sound card audio, not with a networked radio
 diversity con la radio	diversity with the radio
 ricezione CW dall'SDR	CW reception from the SDR
+chiuso	closed
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API not installed (download it from the SDRplay site)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: turn on the SDRplay in Settings › Radio, keyer and audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, delay {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF module disconnected: the
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark muted: decoding on space only (decoders A and B; with C selected, A is shown). Click the tone again or the centre to bring it back
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space muted: decoding on mark only (decoders A and B; with C selected, A is shown). Click the tone again or the centre to bring it back
 Di nuovo su entrambi i toni	Back on both tones
+spento	off
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	No database (put Master.dta, MASTER.SCP, call history in {0} or use Settings › Download updated cty.dat and MASTER.SCP)
 Banche dati: {0}	Databases: {0}
 file troppo corto	file too short
@@ -230,6 +233,9 @@ Amplificatore	Amplifier
 Accendi	Power on
 Ampli: impulso di accensione…	Amp: power-on pulse…
 Ampli: impulso di accensione mandato	Amp: power-on pulse sent
+Radio	Radio
+sì	yes
+no	no
 Hamlib non trovata: {0}	Hamlib not found: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Networked Kenwood: the radio's IP address is missing (Settings › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Networked Icom: the radio's IP address is missing (Settings › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Centre: no radio connected
 Centra: nessun segnale RTTY agganciato	Centre: no RTTY signal locked
 Segnale già centrato	Signal already centred
 Segnale centrato: era a {0} Hz dai toni	Signal centred: it was {0} Hz off the tones
+Trasmissione	Transmission
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer not configured (Settings › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	On phone the F keys play the recorded messages
 TUNE: la radio remota ora non può trasmettere	TUNE: the remote radio cannot transmit now
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} queued ({1})
 Messaggio vocale: {0}	Voice message: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: no WAV file (right-click the button for the settings)
 Pitch CW letto dalla radio: {0} Hz	CW pitch read from the radio: {0} Hz
+Ricezione CW	CW reception
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW decoder: {0} — new attempt {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW decoder not available: {0} (check the audio input in Settings › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY tuned: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Online score: contestonlinescore.com needs the callsign and password of the profile (Settings › Network)
 In avvio	Starting
 Spento	Off
+Punteggio online	Online score
 Punteggio online — {0}	Online score — {0}
 Punteggio online inviato: {0}	Online score sent: {0}
 Punteggio online spento	Online score off
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Export failed: {0}
 Categoria: {0}	Category: {0}
 Salva il file di diagnosi	Save the diagnostics file
 Audio	Audio
-sì	yes
 Contest	Contest
 Banche dati	Databases
-Radio	Radio
 File di diagnosi salvato: {0}	Diagnostics file saved: {0}
 File di diagnosi non creato: {0}	Diagnostics file not created: {0}
 Password	Password
@@ -359,11 +366,17 @@ forse {0}	maybe {0}
 da verificare	to be verified
 in QSO · 	in QSO · 
 QSY a {0} kHz	QSY to {0} kHz
+Log	Log
 inserimento di {0}	entry of {0}
 modifica di {0}	change to {0}
 cancellazione di {0}	deletion of {0}
 modifica del QTC {0}	change to QTC {0}
 cancellazione del QTC {0}	deletion of QTC {0}
+chiusura	closing
+Registro dettagliato	Detailed log
+Interfaccia	Interface
+Stato	Status
+ERRORE	ERROR
 Annulla	Cancel
 Generale	General
 Stazione	Station
@@ -438,7 +451,6 @@ Trasmettitori	Transmitters
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	For multi-ops: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Time
 Solo se il regolamento prevede categorie a tempo.	Only if the rules have time categories.
-Punteggio online	Online score
 Invia il punteggio	Send the score
 Già acceso per tutti i contest (Impostazioni › Rete)	Already on for all contests (Settings › Network)
 Pubblica il punteggio di questo contest durante la gara	Publish the score of this contest during the event
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Em
 Tasto Invio	Enter key
 Con Invio	With Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (like N1MM): Enter sends the right message for the stage of the QSO and logs at the end. CT/QARTest style: Enter logs when the exchange is complete; + sends TU and logs.
-Trasmissione	Transmission
 Ritardo PTT → CW (ms)	PTT → CW delay (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Wait between closing the PTT and the first CW element, so the first letters are not lost (radio and amp relays; e.g. 50–100 ms).
 Ritardo PTT → RTTY (ms)	PTT → RTTY delay (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW keying
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW tone to the radio (in USB/AM/FM); cat = CW sent by the radio via CAT, if supported.
 Tastiera CW via CAT	CW keyboard via CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Applies with CW = cat. Yaesu radios transmit only whole words: each word is sent at the space or after a short pause. Icom, Kenwood and Elecraft also accept one letter at a time.
-Registro dettagliato	Detailed log
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Records what is sent in CW via CAT, with times and errors
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	File dettaglio.log in the diagnostics folder: helps to understand a problem with the radio. Normally off.
+Scrivi cosa fa il programma, con tempi ed errori	Records what the program does, with times and errors
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	File dettaglio.log in the diagnostics folder: helps to understand a problem. Normally off; the topics are chosen in Help › Detailed log.
 Porta CW / Winkeyer	CW / Winkeyer port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Empty = the PTT port if the PTT is on DTR/RTS of another port (e.g. interface on COM5: DTR = CW, RTS = PTT), otherwise the CAT port.
 Velocità CW (WPM)	CW speed (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, wide (Hz)
 SSB, stretto (Hz)	SSB, narrow (Hz)
 SSB, largo (Hz)	SSB, wide (Hz)
-Ricezione CW	CW reception
 Decodificatore CW	CW decoder
 Decodifica il CW dall'ingresso audio	Decode CW from the audio input
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey decoder (IZ0JNY): in CW mode the received text appears in the “Received text” panel.
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	PC microphone
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Send the microphone to the radio during PTT (only SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Voice messages (WAV), AFSK and TUNE go through the network audio anyway. PTT and CW always go through the server: the CW method (radio's keyer or DTR/RTS) is chosen on the server.
-Stato	Status
  · sul server: {0}	 · on the server: {0}
 STBY automatico	automatic STBY
 blocca la trasmissione del programma	block the program's transmission
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	No rules changed.
 come il resto	like the rest
 {0} (incluso, zero barrato)	{0} (included, slashed zero)
 Caratteri e dimensione	Fonts and size
-Interfaccia	Interface
 Menu, pannelli, pulsanti, finestre.	Menus, panels, buttons, windows.
 Spaziatura fissa	Monospaced
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Callsigns, exchange fields, log, received RTTY/CW text. For the slashed zero you need a font that has it (the included one does).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} zone {1}: expected
 {0} — accettata come scritta	{0} — accepted as typed
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Value proposed by the program, not confirmed yet: Space, Tab or Enter in the field to confirm it, or type it again
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: the master does not answer, the serial is this PC's own and may repeat
+Avviso	Warning
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Wheel over a digit = tunes the radio by that digit
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Click: next mode of the contest, and on HF RTTY too · right-click: all modes (CW, SSB, RTTY, PSK, FT8, FT4, FM) · or type RTTY, CW, SSB… in the callsign field and Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Carrier for tuning up (seconds in Settings › Radio). Press again or ESC to stop.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Delete selected QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Do not count / count again the selected QSO (X-QSO)
 Nota per il QSO in corso…	Note for the current QSO…
 Mappa nei contest VHF: {0} — cambia	Map in VHF contests: {0} — change
-no	no
 Visualizza	View
 Moltiplicatori per banda e per modo…	Multipliers per band and per mode…
 Ore di attività e pause…	Operating hours and breaks…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Drag to widen or narrow the QTCs
 Trascina per allargare o stringere le colonne	Drag to widen or narrow the columns
 Band map nascosta (Ctrl+A per mostrarla)	Band map hidden (Ctrl+A to show it)
 Band map visibile	Band map visible
-Log	Log
 Testo RTTY/CW	RTTY/CW text
 Sinistra	Left
 Centro	Centre
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	First select a QSO in the log
 {0}: non conta (X-QSO), resta nel log	{0}: does not count (X-QSO), stays in the log
 {0}: conta di nuovo	{0}: counts again
 Manuale PDF non trovato: {0}	PDF manual not found: {0}
+Acceso	On
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotators and amplifier
+CW, RTTY e audio	CW, RTTY and audio
+Cluster, rete e multi-operatore	Cluster, network and multi-operator
+Panadapter e skimmer	Panadapter and skimmer
+Contest, salvataggio e avvio	Contest, saving and start-up
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Detailed log on: repeat the problem, then Help › Create a diagnostics file
+Registro dettagliato spento	Detailed log off
+Cancella il registro	Delete the log
+Registro dettagliato cancellato	Detailed log deleted
 Controlla adesso	Check now
 Installa ora l'aggiornamento scaricato (e riapri)	Install the downloaded update now (and reopen)
 Aggiornamenti del programma	Program updates
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Rotator stuck (seconds)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	If the rotator is commanded and the position does not change for this time, the program stops it and warns you. 0 = check off.
 Giro più lungo (secondi)	Longest turn (seconds)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	After this time the rotator is stopped anyway. Slow rotators make a full turn in 60–100 seconds. 0 = check off.
-Rotore {0}	Rotator {0}
-Acceso	On
 Tipo	Type
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT on this PC: in YA-ROT the “PstRotator” listener must be on. YA-ROT server: port 4533 for the first rotator, 4534 for the second… Remote station: uses the same connection as the radio (server 0.6.5 or later).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Short, e.g. “HF” or “144”. Empty = name of the type; for the remote station the name set on the server.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Line {0}: QTC not valid
 QSO con troppo pochi campi	QSO with too few fields
 data/ora non valida	date/time not valid
 nominativo corrispondente non trovato	other station's callsign not found
-ERRORE	ERROR
-Avviso	Warning
 Nota	Note
 2 cifre (fonia)	2 digits (phone)
 3 cifre (CW)	3 digits (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Warning {0}
 Unità d'antenna: errore 	Antenna unit: error 
 Errore 	Error 
 ACOM 600S (nuovi LPF)	ACOM 600S (new LPF)
-spento	off
 riavvio	restart
 avvio	start
 servizio	service
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	band not handled by the KPA500: {0}
 indicare la porta dell'amplificatore	give the amplifier's port
 cambio porta	port change
 errore {0}: {1}	error {0}: {1}
-chiusura	closing
 connesso a {0} ({1})	connected to {0} ({1})
  (senza DTR/RTS)	 (without DTR/RTS)
 {0} (apertura Win32: {1})	{0} (Win32 open: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	opening the rotator
 rotore Hamlib chiuso	Hamlib rotator closed
 lettura posizione	reading the position
 comando di posizione	position command
-chiuso	closed
 Icom LAN: manca l'indirizzo della radio	Icom LAN: the radio's address is missing
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: control port not valid ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} does not answer (radio off, wrong address or port, radio's LAN disabled)

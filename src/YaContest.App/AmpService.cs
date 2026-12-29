@@ -91,6 +91,7 @@ sealed class ItalabAdapter : AmpAdapter
     public ItalabAdapter(Settings s)
     {
         _a = new ItalabAmplifier(new ItalabSettings { Port = s.AmpPort, Baud = s.AmpBaud > 0 ? s.AmpBaud : ItalabAmplifier.DefaultBaud, FollowBand = s.AmpFollowBand });
+        _a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
         _a.StatusChanged += st => Raise(Map(st));
         _a.ConnectionChanged += (ok, msg) => { if (!ok) Raise(AmpView.Off(msg)); };
         _a.Fault += (ind, on, st) => { if (on) Warn("Ampli Italab: allarme " + ind); };
@@ -115,6 +116,7 @@ sealed class AcomAdapter : AmpAdapter
         {
             PortName = s.AmpPort, Family = s.AmpType == "acom2000a" ? AcomFamily.Acom2000A : AcomFamily.SolidState, Baud = s.AmpBaud, FollowRigBand = s.AmpFollowBand,
         });
+        _a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
         _a.StatusChanged += st => Raise(Map(st, CanPowerOn));
         _a.ConnectionChanged += (dst, msg) => { if (dst != DeviceStatus.Connected) Raise(AmpView.Off(msg)); };
         _a.Fault += f => Warn("Ampli ACOM: " + f.Text);
@@ -164,6 +166,7 @@ sealed class GenericAdapter : AmpAdapter
             case "spe":
             {
                 var a = tcp ? SpeExpertAmplifier.OverTcp(s.AmpHost, s.AmpTcpPort) : SpeExpertAmplifier.OverSerial(s.AmpPort, Ser(115200));
+                a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
                 a.StatusChanged += st => Raise(new AmpView(true, st.Operate, st.Transmitting, st.Band, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Fault, ""));
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli SPE: " + f);
@@ -173,6 +176,7 @@ sealed class GenericAdapter : AmpAdapter
             case "kpa500":
             {
                 var a = tcp ? ElecraftKpa500Amplifier.OverTcp(s.AmpHost, s.AmpTcpPort) : ElecraftKpa500Amplifier.OverSerial(s.AmpPort, Ser(38400));
+                a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
                 a.StatusChanged += st => Raise(new AmpView(true, st.Operate, st.Transmitting, st.Band, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Fault, ""));
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli KPA500: " + f);
@@ -183,6 +187,7 @@ sealed class GenericAdapter : AmpAdapter
             {
                 var a = tcp ? ElecraftKpa1500Amplifier.OverTcp(s.AmpHost, s.AmpTcpPort > 0 ? s.AmpTcpPort : ElecraftKpa1500Amplifier.DefaultTcpPort)
                             : ElecraftKpa1500Amplifier.OverSerial(s.AmpPort, Ser(38400));
+                a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
                 a.StatusChanged += st => Raise(new AmpView(true, st.Operate, st.Transmitting, st.Band, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Fault, ""));
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli KPA1500: " + f);
@@ -192,6 +197,7 @@ sealed class GenericAdapter : AmpAdapter
             default:
             {
                 var a = PowerGeniusAmplifier.OverTcp(s.AmpHost, s.AmpTcpPort > 0 ? s.AmpTcpPort : PowerGeniusAmplifier.DefaultTcpPort);
+                a.Trace = Diagnostics.Tap(LogTopic.Radio, "Ampli " + s.AmpType);
                 a.StatusChanged += st => Raise(new AmpView(true, st.Operate, st.Transmitting, st.Band, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Fault, ""));
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli PowerGenius: " + f);

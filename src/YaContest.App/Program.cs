@@ -10,10 +10,13 @@ internal static class Program
     public static int Main(string[] args)
     {
         if (args.Contains("--prova-pacchetto")) return PackageCheck.Run(Console.Out);
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
+        Diagnostics.Begin(args);   // --verboso: registro dettagliato dal primo istante
         Render = RenderChoice(args);
-        return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        Diagnostics.Trace(LogTopic.Contest, "Avvio", $"disegno: {(Render.Length > 0 ? Render : "automatico")}; cartella {Settings.ConfigDir}");
+        try { return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args); }
+        catch (Exception ex) { Diagnostics.Write("Avvio", ex); Diagnostics.Detail.Flush(); throw; }
     }
 
     /// <summary>Disegno scelto con "--render=software|gpu|wgl" o con la variabile YA_RENDER; "" = automatico.</summary>
@@ -64,47 +67,5 @@ internal static class Program
                 break;
         }
         return b.LogToTrace();
-    }
-}
-
-/// <summary>File di diagnosi locale: l'utente lo invia solo se vuole.</summary>
-public static class Diagnostics
-{
-    static readonly object Lock = new();
-    public static string Folder => Path.Combine(Settings.ConfigDir, "diagnosi");
-
-    /// <summary>Registro dettagliato acceso (Impostazioni › Radio).</summary>
-    public static volatile bool Verbose;
-
-    /// <summary>Riga del registro dettagliato (dettaglio.log), solo se acceso.</summary>
-    public static void Trace(string what)
-    {
-        if (!Verbose) return;
-        try
-        {
-            lock (Lock)
-            {
-                Directory.CreateDirectory(Folder);
-                var f = Path.Combine(Folder, "dettaglio.log");
-                if (File.Exists(f) && new FileInfo(f).Length > 2_000_000) File.Move(f, f + ".1", true);
-                File.AppendAllText(f, $"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss.fff} {what}\n");
-            }
-        }
-        catch { }
-    }
-
-    public static void Write(string what, Exception? ex)
-    {
-        try
-        {
-            lock (Lock)
-            {
-                Directory.CreateDirectory(Folder);
-                var f = Path.Combine(Folder, "errori.log");
-                if (File.Exists(f) && new FileInfo(f).Length > 2_000_000) File.Move(f, f + ".1", true);
-                File.AppendAllText(f, $"{DateTime.UtcNow:u} {what}: {ex}\n");
-            }
-        }
-        catch { }
     }
 }

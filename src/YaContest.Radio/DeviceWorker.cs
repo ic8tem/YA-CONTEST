@@ -73,7 +73,7 @@ public abstract class DeviceWorker : IDisposable
         {
             if (Status != DeviceStatus.Connected) { tcs.TrySetException(new IOException($"{WorkerName}: non collegato" + (LastError == "" ? "" : " (" + LastError + ")"))); return; }
             try { a(); tcs.TrySetResult(true); }
-            catch (Exception ex) { tcs.TrySetException(ex); OnCommandError(ex); }
+            catch (Exception ex) { Trace?.Invoke($"{WorkerName}: comando non riuscito — {ex.Message}"); tcs.TrySetException(ex); OnCommandError(ex); }
         });
         return tcs.Task;
     }

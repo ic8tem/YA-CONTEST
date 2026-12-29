@@ -80,7 +80,7 @@ Inside the profile folder:
 | `voce` | recorded letters and digits for the composed voice |
 | `WAV` | the voice message files |
 | `contest` | imported contest definitions (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | downloaded cty.dat (takes precedence over the program's one) |
 | `regolamenti.json` | result of the last rules check |
 
@@ -1549,7 +1549,7 @@ Sections **Macro CW** (CW macros) and **Macro RTTY** (RTTY macros) (12 rows each
 | Modifica (Edit) | Undo last change to the log (Ctrl+Shift+Z); Edit selected QSO or the last one (Ctrl+Shift+S); Delete selected QSO (Del); Do not count / count again the selected QSO (X-QSO); Note for the current QSO (Alt+N) |
 | Visualizza (View) | Multipliers by band and mode (Ctrl+M); Operating hours and breaks (Ctrl+O); Rate trend (Ctrl+R); Score (Alt+S); Band map show/hide (Ctrl+A); Panadapter (SDRplay / IC-7610); Radio filter narrow / wide (Ctrl+Shift+F); Map in VHF contests yes/no; Log rows (all, last 5, 10, 15, 20); Pane layout; Fonts and size; **Tema** (Theme: the six NBMODES themes plus Arancione, Verde and Rosso) |
 | Impostazioni (Settings) | Station; Data and category of this contest; Radio, keyer and audio; Network; Macros and voice messages (with the button for the `voce` folder); **Banche dati** (Databases: download cty.dat and MASTER.SCP, open the `dati` folder, IOTA list: download page and folder, reload the databases) |
-| Aiuto (Help) | User manual (Shift+F1; text search Ctrl+F, next match F3), PDF manual, Shortcut keys (Alt+H); Changed rules, Check the rules now; Program updates (Check now, Install now, automatic check, install on closing, test versions); diagnostic file; About and credits |
+| Aiuto (Help) | User manual (Shift+F1; text search Ctrl+F, next match F3), PDF manual, Shortcut keys (Alt+H); Changed rules, Check the rules now; Program updates (Check now, Install now, automatic check, install on closing, test versions); diagnostic file; About and credits; Detailed log |
 
 ## 16. Keyboard shortcuts
 
@@ -1654,10 +1654,18 @@ Errors are written to `errori.log` in the profile's `diagnosi` folder (**Aiuto �
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Help › Create diagnostic file (to send to the developers)…) saves a zip where you choose, with:
 
 - `sistema.txt`: version, system, processors, AVX2, audio, DeepRTTY, DeepCW, contest, QSOs, databases, radio;
-- `errori.log` (and `errori.log.1`);
+- `errori.log` (and `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: the settings without passwords, keys, e-mails, users and addresses.
 
 Nothing is sent automatically: you send the zip yourself if you want.
+
+### Detailed log
+
+**Aiuto › Registro dettagliato › Acceso** (Help › Detailed log › On) writes to `dettaglio.log` (`diagnosi` folder) what the program does, with times and errors. It is off by default: turn it on, repeat the problem and create the diagnostic file. In the same menu you choose the topics (radio, audio, network, panadapter, contest) and delete the log.
+
+Times are in UTC, and identical lines close together are counted. At most 4 files of 5 MB are kept. Passwords, keys and e-mails are removed and the locator is shortened to 6 characters; callsigns and transmitted messages remain.
+
+If the program does not open, start it with `--verboso`: it records everything from the first moment, for that run only. The VHF module writes to `dettaglio-vhf.log`.
 
 ### Common problems
 

@@ -80,7 +80,7 @@ A profilmappán belül:
 | `voce` | felvett betűk és számjegyek az összerakott hanghoz |
 | `WAV` | a hangüzenetek fájljai |
 | `contest` | importált versenydefiníciók (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | letöltött cty.dat (elsőbbséget élvez a program sajátjával szemben) |
 | `regolamenti.json` | a versenykiírások legutóbbi ellenőrzésének eredménye |
 
@@ -1549,7 +1549,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Modifica (Szerkesztés) | Utolsó naplómódosítás visszavonása (Ctrl+Shift+Z); Kijelölt vagy utolsó QSO módosítása (Ctrl+Shift+S); Kijelölt QSO törlése (Del); A kijelölt QSO ne számítson / újra számítson (X-QSO); Megjegyzés a folyamatban lévő QSO-hoz (Alt+N) |
 | Visualizza (Nézet) | Szorzók sávonként és üzemmódonként (Ctrl+M); Aktív órák és szünetek (Ctrl+O); A rate alakulása (Ctrl+R); Pontszám (Alt+S); Band map megjelenítése/elrejtése (Ctrl+A); Panadapter (SDRplay / IC-7610); A rádió szűrője keskeny / széles (Ctrl+Shift+F); Térkép URH-versenyekben igen/nem; Naplósorok (mind, utolsó 5, 10, 15, 20); Panelelrendezés; Betűtípusok és méret; **Tema** (Téma: az NBMODES hat témája, valamint az Arancione, a Verde és a Rosso) |
 | Impostazioni (Beállítások) | Állomás; A verseny adatai és kategóriája; Rádió, billentyűző és hang; Hálózat; Makrók és hangüzenetek (gombbal a `voce` mappához); **Banche dati** (Adatbázisok: cty.dat és MASTER.SCP letöltése, a `dati` mappa megnyitása, IOTA-lista: letöltési oldal és mappa, adatbázisok újratöltése) |
-| Aiuto (Súgó) | Kézikönyv (Shift+F1; keresés a szövegben Ctrl+F, következő találat F3), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás |
+| Aiuto (Súgó) | Kézikönyv (Shift+F1; keresés a szövegben Ctrl+F, következő találat F3), PDF kézikönyv, Gyorsbillentyűk (Alt+H); Módosult szabályzatok, Szabályzatok ellenőrzése most; Programfrissítések (Ellenőrzés most, Telepítés most, automatikus ellenőrzés, telepítés bezáráskor, tesztverziók); diagnosztikai fájl; Névjegy és köszönetnyilvánítás; Részletes napló |
 
 ## 16. Gyorsbillentyűk
 
@@ -1654,10 +1654,18 @@ A hibák a profil `diagnosi` mappájában lévő `errori.log` fájlba íródnak 
 Az **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Súgó › Diagnosztikai fájl létrehozása a fejlesztőnek…) egy zip-fájlt ment a választott helyre, a következőkkel:
 
 - `sistema.txt`: verzió, rendszer, processzorok, AVX2, hang, DeepRTTY, DeepCW, verseny, QSO-k, adatbázisok, rádió;
-- `errori.log` (és `errori.log.1`);
+- `errori.log` (és `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: a beállítások jelszavak, kulcsok, e-mail-címek, felhasználók és címek nélkül.
 
 Semmi sem megy el magától: a zipet Ön küldi el, ha akarja.
+
+### Részletes napló
+
+**Aiuto › Registro dettagliato › Acceso** (Súgó › Részletes napló › Bekapcsolva) a `dettaglio.log` fájlba (`diagnosi` mappa) írja, mit csinál a program, időkkel és hibákkal. Alapból ki van kapcsolva: kapcsold be, ismételd meg a hibát, és készítsd el a diagnosztikai fájlt. Ugyanebben a menüben választod ki a témákat (rádió, hang, hálózat, panadapter, verseny), és törlöd a naplót.
+
+Az idők UTC-ben vannak, az egymáshoz közeli azonos sorokat a program megszámolja. Legfeljebb 4 darab 5 MB-os fájl marad meg. A jelszavak, kulcsok és e-mail-címek kimaradnak, a lokátor 6 karakterre rövidül; a hívójelek és az elküldött üzenetek megmaradnak.
+
+Ha a program nem nyílik meg, indítsd a `--verboso` kapcsolóval: az első pillanattól mindent rögzít, csak arra az egy alkalomra. A VHF-modul a `dettaglio-vhf.log` fájlba ír.
 
 ### Gyakori problémák
 

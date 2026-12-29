@@ -80,7 +80,7 @@ Im Profilordner:
 | `voce` | aufgenommene Buchstaben und Ziffern für die zusammengesetzte Sprache |
 | `WAV` | die Dateien der Sprachnachrichten |
 | `contest` | importierte Contest-Definitionen (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | heruntergeladene cty.dat (hat Vorrang vor der des Programms) |
 | `regolamenti.json` | Ergebnis der letzten Prüfung der Ausschreibungen |
 
@@ -1549,7 +1549,7 @@ Abschnitte **Macro CW** (CW-Makros) und **Macro RTTY** (RTTY-Makros) (je 12 Zeil
 | Modifica (Bearbeiten) | Letzte Änderung am Log rückgängig (Ctrl+Shift+Z); Ausgewähltes oder letztes QSO bearbeiten (Ctrl+Shift+S); Ausgewähltes QSO löschen (Entf); Ausgewähltes QSO nicht zählen / wieder zählen (X-QSO); Notiz zum laufenden QSO (Alt+N) |
 | Visualizza (Ansicht) | Multiplikatoren nach Band und Betriebsart (Ctrl+M); Betriebsstunden und Pausen (Ctrl+O); Rate-Verlauf (Ctrl+R); Punktestand (Alt+S); Bandmap ein/aus (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter des Funkgeräts schmal / breit (Ctrl+Shift+F); Karte in UKW-Contests ja/nein; Logzeilen (alle, letzte 5, 10, 15, 20); Anordnung der Bereiche; Schriften und Größe; **Tema** (Thema: die sechs NBMODES-Themen sowie Arancione, Verde und Rosso) |
 | Impostazioni (Einstellungen) | Station; Daten und Kategorie dieses Contests; Funkgerät, Keyer und Audio; Netzwerk; Makros und Sprachnachrichten (mit der Schaltfläche für den Ordner `voce`); **Banche dati** (Datenbanken: cty.dat und MASTER.SCP herunterladen, Ordner `dati` öffnen, IOTA-Liste: Download-Seite und Ordner, Datenbanken neu laden) |
-| Aiuto (Hilfe) | Handbuch (Shift+F1; Suche im Text Ctrl+F, nächste Fundstelle F3), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen (Jetzt prüfen, Jetzt installieren, automatische Prüfung, Installation beim Schließen, Testversionen); Diagnosedatei; Info und Danksagungen |
+| Aiuto (Hilfe) | Handbuch (Shift+F1; Suche im Text Ctrl+F, nächste Fundstelle F3), Handbuch als PDF, Tastenkürzel (Alt+H); Geänderte Regeln, Regeln jetzt prüfen; Programmaktualisierungen (Jetzt prüfen, Jetzt installieren, automatische Prüfung, Installation beim Schließen, Testversionen); Diagnosedatei; Info und Danksagungen; Ausführliches Protokoll |
 
 ## 16. Tastenkürzel
 
@@ -1654,10 +1654,18 @@ Fehler werden in `errori.log` im Ordner `diagnosi` des Profils geschrieben (**Ai
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hilfe › Diagnosedatei erstellen (zum Senden an die Entwickler)…) speichert ein Zip am gewählten Ort, mit:
 
 - `sistema.txt`: Version, System, Prozessoren, AVX2, Audio, DeepRTTY, DeepCW, Contest, QSOs, Datenbanken, Funkgerät;
-- `errori.log` (und `errori.log.1`);
+- `errori.log` (und `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: die Einstellungen ohne Passwörter, Schlüssel, E-Mail-Adressen, Benutzer und Adressen.
 
 Nichts wird automatisch gesendet: Das Zip schicken Sie selbst, wenn Sie möchten.
+
+### Ausführliches Protokoll
+
+**Aiuto › Registro dettagliato › Acceso** (Hilfe › Ausführliches Protokoll › Ein) schreibt in `dettaglio.log` (Ordner `diagnosi`), was das Programm tut, mit Zeiten und Fehlern. Es ist standardmäßig aus: Schalten Sie es ein, wiederholen Sie das Problem und erstellen Sie die Diagnosedatei. Im selben Menü wählen Sie die Themen (Funkgerät, Audio, Netzwerk, Panadapter, Contest) und löschen das Protokoll.
+
+Die Zeiten sind in UTC, und gleiche, dicht aufeinanderfolgende Zeilen werden gezählt. Es bleiben höchstens 4 Dateien zu 5 MB. Passwörter, Schlüssel und E-Mail-Adressen werden entfernt und der Locator auf 6 Zeichen gekürzt; Rufzeichen und gesendete Nachrichten bleiben.
+
+Öffnet sich das Programm nicht, starten Sie es mit `--verboso`: Es protokolliert alles vom ersten Augenblick an, nur für dieses eine Mal. Das VHF-Modul schreibt in `dettaglio-vhf.log`.
 
 ### Häufige Probleme
 

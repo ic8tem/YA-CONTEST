@@ -80,7 +80,7 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 | `voce` | 조합 음성용으로 녹음한 문자와 숫자 |
 | `WAV` | 음성 메시지 파일 |
 | `contest` | 가져온 콘테스트 정의(UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | 내려받은 cty.dat(프로그램에 포함된 것보다 우선) |
 | `regolamenti.json` | 마지막 규정 검사 결과 |
 
@@ -1549,7 +1549,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | Modifica(편집) | 로그의 마지막 변경 취소(Ctrl+Shift+Z); 선택한 QSO 또는 마지막 QSO 편집(Ctrl+Shift+S); 선택한 QSO 삭제(Del); 선택한 QSO 계산하지 않기/다시 계산하기(X-QSO); 진행 중인 QSO 메모(Alt+N) |
 | Visualizza(보기) | 밴드별·모드별 멀티플라이어(Ctrl+M); 운용 시간과 휴식(Ctrl+O); 레이트 추이(Ctrl+R); 점수(Alt+S); 밴드맵 표시/숨기기(Ctrl+A); 팬어댑터(SDRplay / IC-7610); 무선기 필터 좁게 / 넓게(Ctrl+Shift+F); VHF 콘테스트의 지도 예/아니요; 로그 줄 수(전체, 최근 5, 10, 15, 20); 패널 배치; 글꼴과 크기; **Tema**(테마: NBMODES의 테마 6개와 Arancione, Verde, Rosso) |
 | Impostazioni(설정) | 국; 이 콘테스트의 데이터와 부문; 무선기, 키어, 오디오; 네트워크; 매크로와 음성 메시지(`voce` 폴더용 버튼 포함); **Banche dati**(데이터베이스: cty.dat 및 MASTER.SCP 내려받기, `dati` 폴더 열기, IOTA 목록: 내려받기 페이지와 폴더, 데이터베이스 다시 읽기) |
-| Aiuto(도움말) | 사용 설명서(Shift+F1; 본문 검색 Ctrl+F, 다음 결과 F3), PDF 설명서, 단축키(Alt+H); 바뀐 규정, 지금 규정 확인; 프로그램 업데이트(지금 확인, 지금 설치, 자동 확인, 닫을 때 설치, 테스트 버전); 진단 파일; 정보와 감사의 글 |
+| Aiuto(도움말) | 사용 설명서(Shift+F1; 본문 검색 Ctrl+F, 다음 결과 F3), PDF 설명서, 단축키(Alt+H); 바뀐 규정, 지금 규정 확인; 프로그램 업데이트(지금 확인, 지금 설치, 자동 확인, 닫을 때 설치, 테스트 버전); 진단 파일; 정보와 감사의 글; 상세 기록 |
 
 ## 16. 단축키
 
@@ -1654,10 +1654,18 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**(도움말 › 진단 파일 만들기(개발자에게 보낼 용도)…)는 고른 곳에 zip을 저장하며, 내용은 다음과 같습니다:
 
 - `sistema.txt`: 버전, 운영 체제, 프로세서, AVX2, 오디오, DeepRTTY, DeepCW, 콘테스트, QSO, 데이터베이스, 무선기.
-- `errori.log`(와 `errori.log.1`).
+- `errori.log`(와 `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`.
 - `impostazioni-senza-password.json`: 비밀번호, 키, 이메일, 사용자, 주소를 뺀 설정.
 
 자동으로 전송되는 것은 없습니다. zip은 원하면 직접 보내세요.
+
+### 상세 기록
+
+**Aiuto › Registro dettagliato › Acceso** (도움말 › 상세 기록 › 켜짐): 프로그램이 하는 일을 시각 및 오류와 함께 `dettaglio.log`(`diagnosi` 폴더)에 씁니다. 기본값은 꺼짐입니다. 켜고 문제를 다시 일으킨 다음 진단 파일을 만드세요. 같은 메뉴에서 항목(무전기, 오디오, 네트워크, 파나어댑터, 콘테스트)을 고르고 기록을 삭제합니다.
+
+시각은 UTC이며, 가까이 반복되는 같은 줄은 횟수만 셉니다. 5 MB 파일이 최대 4개 남습니다. 비밀번호, 키, 이메일은 지워지고 로케이터는 6자로 줄어듭니다. 호출부호와 송신한 메시지는 남습니다.
+
+프로그램이 열리지 않으면 `--verboso`로 시작하세요. 그때 한 번만, 첫 순간부터 모든 것을 기록합니다. VHF 모듈은 `dettaglio-vhf.log`에 씁니다.
 
 ### 자주 생기는 문제
 

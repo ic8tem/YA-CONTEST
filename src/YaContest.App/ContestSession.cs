@@ -2,6 +2,7 @@
 using System.Text.Json;
 using YaContest.Core.Contest;
 using YaContest.Core.Geo;
+using YaContest.Core.Diag;
 using YaContest.Core.Model;
 
 namespace YaContest.App;
@@ -33,9 +34,11 @@ public sealed class ContestSession
     {
         Def = def; Me = me; FilePath = filePath;
         Engine = new ScoringEngine(def, me, cty);
+        var t = System.Diagnostics.Stopwatch.StartNew();
         if (File.Exists(filePath)) Replay();
         FillMissingSent();
         Rescore();
+        Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
     }
 
     /// <summary>
@@ -200,6 +203,18 @@ public sealed class ContestSession
     {
         if (_headToWrite != null) { recs = recs.Prepend(_headToWrite).ToList(); _headToWrite = null; }
         if (recs.Count == 0) return;
+        var t = System.Diagnostics.Stopwatch.StartNew();
+        try { AppendToDisk(recs); }
+        catch (Exception ex) { Diagnostics.Trace(LogTopic.Contest, "Log", "SCRITTURA NON RIUSCITA: " + ex.Message); throw; }
+        if (Diagnostics.On(LogTopic.Contest))
+        {
+            var r = recs.Last();
+            Diagnostics.Trace(LogTopic.Contest, "Log", $"{(recs.Count > 1 ? recs.Count + " righe, ultima: " : "")}{r.Op}{(r.Q is { } q ? $" {q.Call} {q.Band} {q.Mode} {q.FreqKHz:0.0} kHz" : "")} su disco in {t.ElapsedMilliseconds} ms");
+        }
+    }
+
+    void AppendToDisk(IReadOnlyCollection<Rec> recs)
+    {
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         if (!_tailChecked)
         {

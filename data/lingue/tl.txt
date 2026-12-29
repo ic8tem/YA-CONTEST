@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Remote: wideband �
 {0}: in attesa delle righe…	{0}: naghihintay ng mga linya…
 Icom in rete: in attesa dello scopio…	Icom sa network: naghihintay ng scope…
 Nessuna radio con lo spettro	Walang radyong may spectrum
+Rotore {0}	Rotator {0}
 Rotore {0}: {1}	Rotator {0}: {1}
 Rotore: {0}	Rotator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator ng remote na istasyon: kailangan ang koneksyong «IP-TRX-CTRL (remote na server)» sa Mga setting › Radyo
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: gumagana ang diversity sa audio ng sound card, hindi sa radyong nasa network
 diversity con la radio	diversity kasama ang radyo
 ricezione CW dall'SDR	pagtanggap ng CW mula sa SDR
+chiuso	sarado
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: hindi naka-install ang SDRplay API (i-download mula sa site ng SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: i-on ang SDRplay sa Mga setting › Radyo, keyer at audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radyo {1} dB, SDR {2} dB, antala {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Nadiskonekta ang VHF module:
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Naka-mute ang mark: space lang ang dine-decode (decoder A at B; kapag C ang napili, A ang ipinapakita). I-click muli ang tono o ang gitna para ibalik ito
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Naka-mute ang space: mark lang ang dine-decode (decoder A at B; kapag C ang napili, A ang ipinapakita). I-click muli ang tono o ang gitna para ibalik ito
 Di nuovo su entrambi i toni	Balik sa dalawang tono
+spento	naka-off
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Walang database (ilagay ang Master.dta, MASTER.SCP, call history sa {0} o Mga setting › I-download ang bagong cty.dat at MASTER.SCP)
 Banche dati: {0}	Mga database: {0}
 file troppo corto	masyadong maikli ang file
@@ -230,6 +233,9 @@ Amplificatore	Amplifier
 Accendi	I-on
 Ampli: impulso di accensione…	Amp: power-on pulse…
 Ampli: impulso di accensione mandato	Amp: naipadala ang power-on pulse
+Radio	Radyo
+sì	oo
+no	hindi
 Hamlib non trovata: {0}	Hindi nakita ang Hamlib: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood sa network: kulang ang IP address ng radyo (Mga setting › Radyo)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom sa network: kulang ang IP address ng radyo (Mga setting › Radyo)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Igitna: walang nakakonektang radyo
 Centra: nessun segnale RTTY agganciato	Igitna: walang naka-lock na RTTY signal
 Segnale già centrato	Nasa gitna na ang signal
 Segnale centrato: era a {0} Hz dai toni	Naigitna ang signal: {0} Hz ang layo nito sa mga tono
+Trasmissione	Pagpapadala
 Keyer CW non configurato (Impostazioni › Radio): {0}	Hindi naka-configure ang CW keyer (Mga setting › Radyo): {0}
 In fonia i tasti F suonano i messaggi registrati	Sa phone, pinapatugtog ng mga F key ang mga naka-record na mensahe
 TUNE: la radio remota ora non può trasmettere	TUNE: hindi makapagpadala ngayon ang remote na radyo
@@ -257,6 +264,7 @@ F{0} in coda ({1})	Nakapila ang F{0} ({1})
 Messaggio vocale: {0}	Voice message: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: walang WAV file (i-right-click ang button para sa mga setting)
 Pitch CW letto dalla radio: {0} Hz	CW pitch na nabasa sa radyo: {0} Hz
+Ricezione CW	Pagtanggap ng CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW decoder: {0} — bagong subok {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Hindi available ang CW decoder: {0} (suriin ang audio input sa Mga setting › Radyo)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	Na-tune ang RTTY: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Online na iskor: kailangan ng contestonlinescore.com ang call sign at password ng profile (Mga setting › Network)
 In avvio	Nagsisimula
 Spento	Naka-off
+Punteggio online	Online na iskor
 Punteggio online — {0}	Online na iskor — {0}
 Punteggio online inviato: {0}	Naipadala ang online na iskor: {0}
 Punteggio online spento	Naka-off ang online na iskor
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Hindi nagtagumpay ang pag-export: {0}
 Categoria: {0}	Kategorya: {0}
 Salva il file di diagnosi	I-save ang diagnostic file
 Audio	Audio
-sì	oo
 Contest	Contest
 Banche dati	Mga database
-Radio	Radyo
 File di diagnosi salvato: {0}	Na-save ang diagnostic file: {0}
 File di diagnosi non creato: {0}	Hindi nagawa ang diagnostic file: {0}
 Password	Password
@@ -359,11 +366,17 @@ forse {0}	baka {0}
 da verificare	titiyakin pa
 in QSO · 	nasa QSO · 
 QSY a {0} kHz	QSY sa {0} kHz
+Log	Log
 inserimento di {0}	pagpasok ng {0}
 modifica di {0}	pagbabago ng {0}
 cancellazione di {0}	pagbura ng {0}
 modifica del QTC {0}	pagbabago ng QTC {0}
 cancellazione del QTC {0}	pagbura ng QTC {0}
+chiusura	pagsara
+Registro dettagliato	Detalyadong log
+Interfaccia	Interface
+Stato	Status
+ERRORE	ERROR
 Annulla	Kanselahin
 Generale	Pangkalahatan
 Stazione	Istasyon
@@ -438,7 +451,6 @@ Trasmettitori	Mga transmitter
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Para sa mga multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Panahon
 Solo se il regolamento prevede categorie a tempo.	Kung may mga kategoryang ayon sa oras lang ang patakaran.
-Punteggio online	Online na iskor
 Invia il punteggio	Ipadala ang iskor
 Già acceso per tutti i contest (Impostazioni › Rete)	Naka-on na para sa lahat ng contest (Mga setting › Network)
 Pubblica il punteggio di questo contest durante la gara	I-publish ang iskor ng contest na ito habang nagaganap
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Wa
 Tasto Invio	Enter key
 Con Invio	Sa Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (gaya ng N1MM): ipinapadala ng Enter ang tamang mensahe para sa yugto ng QSO at nagla-log sa dulo. Estilong CT/QARTest: nagla-log ang Enter kapag kumpleto ang exchange; ang + ay nagpapadala ng TU at nagla-log.
-Trasmissione	Pagpapadala
 Ritardo PTT → CW (ms)	Antala PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Hintay mula sa pagsara ng PTT hanggang sa unang CW element, para hindi mawala ang mga unang titik (mga relay ng radyo at amp; hal. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Antala PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW keying
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = CW tone papunta sa radyo (sa USB/AM/FM); cat = CW na ipinapadala ng radyo sa CAT, kung suportado.
 Tastiera CW via CAT	CW keyboard sa pamamagitan ng CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Para sa CW = cat. Buong salita lang ang ipinapadala ng mga Yaesu: lumalabas ang bawat salita sa pagpindot ng space o pagkatapos ng maikling paghinto. Tumatanggap din ng paisa-isang titik ang mga Icom, Kenwood at Elecraft.
-Registro dettagliato	Detalyadong log
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Itala ang lumalabas na CW sa pamamagitan ng CAT, kasama ang mga oras at error
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	File na dettaglio.log sa folder na diagnosi: para maunawaan ang problema ng radyo. Karaniwang naka-off.
+Scrivi cosa fa il programma, con tempi ed errori	Isinusulat ang ginagawa ng programa, may oras at mga error
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	File na dettaglio.log sa folder ng diagnostics: tumutulong na maunawaan ang problema. Karaniwang naka-off; pinipili ang mga paksa sa Tulong › Detalyadong log.
 Porta CW / Winkeyer	CW / Winkeyer port
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Walang laman = ang PTT port kung nasa DTR/RTS ng ibang port ang PTT (hal. interface sa COM5: DTR = CW, RTS = PTT), kung hindi ay ang CAT port.
 Velocità CW (WPM)	Bilis ng CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, malapad (Hz)
 SSB, stretto (Hz)	SSB, makitid (Hz)
 SSB, largo (Hz)	SSB, malapad (Hz)
-Ricezione CW	Pagtanggap ng CW
 Decodificatore CW	CW decoder
 Decodifica il CW dall'ingresso audio	I-decode ang CW mula sa audio input
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Decoder ng CWKey (IZ0JNY): sa mode na CW, lumalabas ang natanggap na teksto sa panel na «Natanggap na teksto».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Mikropono ng PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Ipadala ang mikropono sa radyo habang PTT (SSB, AM, FM lang)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Dumadaan pa rin sa network audio ang mga voice message (WAV), AFSK at TUNE. Laging dumadaan sa server ang PTT at CW: sa server pinipili ang paraan ng CW (keyer ng radyo o DTR/RTS).
-Stato	Status
  · sul server: {0}	 · sa server: {0}
 STBY automatico	awtomatikong STBY
 blocca la trasmissione del programma	harangan ang pagpapadala ng programa
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Walang nabagong patakaran.
 come il resto	gaya ng iba
 {0} (incluso, zero barrato)	{0} (kasama, may guhit ang zero)
 Caratteri e dimensione	Mga font at laki
-Interfaccia	Interface
 Menu, pannelli, pulsanti, finestre.	Mga menu, panel, button, window.
 Spaziatura fissa	Monospaced
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Mga call sign, field ng exchange, log, natanggap na RTTY/CW text. Para sa zero na may guhit, kailangan ng font na mayroon nito (mayroon ang kasama).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} zone {1}: inaasaha
 {0} — accettata come scritta	{0} — tinanggap ayon sa isinulat
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Halagang iminungkahi ng programa, hindi pa kumpirmado: Space, Tab o Enter sa field para kumpirmahin, o isulat muli
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: hindi sumasagot ang pangunahin, sa PC na ito ang serial number at maaaring maulit
+Avviso	Babala
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Gulong ng mouse sa ibabaw ng isang digit = tine-tune ang radyo ayon sa digit na iyon
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Click: susunod na mode ng contest, at sa HF pati RTTY · right-click: lahat ng mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · o isulat ang RTTY, CW, SSB… sa field ng call sign at Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Carrier para sa pag-tune (segundo sa Mga setting › Radyo). Pindutin muli o ESC para ihinto.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Burahin ang napiling QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Huwag bilangin / bilangin muli ang napiling QSO (X-QSO)
 Nota per il QSO in corso…	Tala para sa kasalukuyang QSO…
 Mappa nei contest VHF: {0} — cambia	Mapa sa mga VHF contest: {0} — palitan
-no	hindi
 Visualizza	View
 Moltiplicatori per banda e per modo…	Mga multiplier ayon sa banda at mode…
 Ore di attività e pause…	Mga oras ng aktibidad at mga pahinga…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	I-drag para palaparin o paliitin ang mg
 Trascina per allargare o stringere le colonne	I-drag para palaparin o paliitin ang mga column
 Band map nascosta (Ctrl+A per mostrarla)	Nakatago ang band map (Ctrl+A para ipakita)
 Band map visibile	Nakikita ang band map
-Log	Log
 Testo RTTY/CW	RTTY/CW text
 Sinistra	Kaliwa
 Centro	Gitna
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Pumili muna ng QSO sa log
 {0}: non conta (X-QSO), resta nel log	{0}: hindi binibilang (X-QSO), mananatili sa log
 {0}: conta di nuovo	{0}: binibilang muli
 Manuale PDF non trovato: {0}	Hindi nakita ang PDF na manwal: {0}
+Acceso	Naka-on
+Radio, PTT, rotori e amplificatore	Radyo, PTT, mga rotor at amplifier
+CW, RTTY e audio	CW, RTTY at audio
+Cluster, rete e multi-operatore	Cluster, network at multi-operator
+Panadapter e skimmer	Panadapter at skimmer
+Contest, salvataggio e avvio	Contest, pag-save at pagsisimula
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Detalyadong log naka-on: ulitin ang problema, saka Tulong › Gumawa ng diagnostic file
+Registro dettagliato spento	Detalyadong log naka-off
+Cancella il registro	Burahin ang log
+Registro dettagliato cancellato	Detalyadong log nabura na
 Controlla adesso	Suriin ngayon
 Installa ora l'aggiornamento scaricato (e riapri)	I-install ngayon ang na-download na update (at buksan muli)
 Aggiornamenti del programma	Mga update ng programa
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Naka-stuck na rotator (segundo)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Kung inutusan ang rotator at hindi nagbago ang posisyon sa loob ng oras na ito, pinahihinto ito ng programa at nagbababala. 0 = naka-off ang pagsusuri.
 Giro più lungo (secondi)	Pinakamatagal na ikot (segundo)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pagkalipas ng oras na ito, hihinto ang rotator anuman ang mangyari. 60–100 segundo ang isang ikot ng mababagal na rotator. 0 = naka-off ang pagsusuri.
-Rotore {0}	Rotator {0}
-Acceso	Naka-on
 Tipo	Uri
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT sa PC na ito: sa YA-ROT, dapat naka-on ang pakikinig na «PstRotator». YA-ROT server: port 4533 para sa unang rotator, 4534 para sa ikalawa… Remote na istasyon: dumaraan sa koneksyon din ng radyo (server 0.6.5 o mas bago).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Maikli, hal. «HF» o «144». Walang laman = pangalan ng uri; para sa remote na istasyon, ang pangalang nasa server.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Linya {0}: hindi validong QTC
 QSO con troppo pochi campi	QSO na kulang sa mga field
 data/ora non valida	hindi valid ang petsa/oras
 nominativo corrispondente non trovato	hindi nakita ang call sign ng kausap
-ERRORE	ERROR
-Avviso	Babala
 Nota	Tala
 2 cifre (fonia)	2 digit (phone)
 3 cifre (CW)	3 digit (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Babala {0}
 Unità d'antenna: errore 	Antenna unit: error 
 Errore 	Error 
 ACOM 600S (nuovi LPF)	ACOM 600S (bagong LPF)
-spento	naka-off
 riavvio	restart
 avvio	pagsisimula
 servizio	serbisyo
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	bandang hindi sakop ng KPA500: {0}
 indicare la porta dell'amplificatore	tukuyin ang port ng amplifier
 cambio porta	pagpalit ng port
 errore {0}: {1}	error {0}: {1}
-chiusura	pagsara
 connesso a {0} ({1})	nakakonekta sa {0} ({1})
  (senza DTR/RTS)	 (walang DTR/RTS)
 {0} (apertura Win32: {1})	{0} (pagbukas sa Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	pagbukas ng rotator
 rotore Hamlib chiuso	sarado ang Hamlib na rotator
 lettura posizione	pagbasa ng posisyon
 comando di posizione	utos ng posisyon
-chiuso	sarado
 Icom LAN: manca l'indirizzo della radio	Icom LAN: kulang ang address ng radyo
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: hindi valid ang control port ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	hindi sumasagot ang {0}:{1} (naka-off ang radyo, maling address o port, naka-disable ang LAN ng radyo)

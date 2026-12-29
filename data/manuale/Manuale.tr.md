@@ -80,7 +80,7 @@ Profil klasörünün içinde:
 | `voce` | oluşturulan ses için kaydedilmiş harfler ve rakamlar |
 | `WAV` | sesli mesaj dosyaları |
 | `contest` | içe aktarılmış yarışma tanımları (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | indirilen cty.dat (programınkinden önceliklidir) |
 | `regolamenti.json` | kuralların son kontrolünün sonucu |
 
@@ -1549,7 +1549,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Modifica (Düzen) | Loga yapılan son değişikliği geri al (Ctrl+Shift+Z); Seçili veya son QSO'yu değiştir (Ctrl+Shift+S); Seçili QSO'yu sil (Del); Seçili QSO'yu sayma / yeniden say (X-QSO); Devam eden QSO için not (Alt+N) |
 | Visualizza (Görünüm) | Banda ve moda göre çarpanlar (Ctrl+M); Etkinlik saatleri ve molalar (Ctrl+O); Rate gidişatı (Ctrl+R); Skor (Alt+S); Band map göster/gizle (Ctrl+A); Panadapter (SDRplay / IC-7610); Telsiz filtresi dar / geniş (Ctrl+Shift+F); VHF yarışmalarında harita evet/hayır; Log satırları (tümü, son 5, 10, 15, 20); Panel yerleşimi; Yazı tipleri ve boyut; **Tema** (NBMODES'in altı teması ile Arancione, Verde ve Rosso) |
 | Impostazioni (Ayarlar) | İstasyon; Bu yarışmanın verileri ve kategorisi; Telsiz, keyer ve ses; Ağ; Makrolar ve sesli mesajlar (`voce` klasörü düğmesiyle); **Banche dati** (Veritabanları: cty.dat ve MASTER.SCP indir, `dati` klasörünü aç, IOTA listesi: indirme sayfası ve klasör, veritabanlarını yeniden yükle) |
-| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1; metinde arama Ctrl+F, sonraki sonuç F3), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler |
+| Aiuto (Yardım) | Kullanım kılavuzu (Maiusc+F1; metinde arama Ctrl+F, sonraki sonuç F3), PDF kılavuz, Kısayol tuşları (Alt+H); Değişen kurallar, Kuralları şimdi denetle; Program güncellemeleri (Şimdi denetle, Şimdi kur, otomatik denetim, kapanışta kurulum, deneme sürümleri); tanılama dosyası; Bilgi ve teşekkürler; Ayrıntılı kayıt |
 
 ## 16. Kısayol tuşları
 
@@ -1654,10 +1654,18 @@ Hatalar profilin `diagnosi` klasöründeki `errori.log` dosyasına yazılır (**
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Yardım › Tanılama dosyası oluştur, geliştiriciye gönderilmek üzere…) seçtiğiniz yere şunları içeren bir zip kaydeder:
 
 - `sistema.txt`: sürüm, sistem, işlemciler, AVX2, ses, DeepRTTY, DeepCW, yarışma, QSO'lar, veritabanları, telsiz;
-- `errori.log` (ve `errori.log.1`);
+- `errori.log` (ve `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: parolalar, anahtarlar, e-postalar, kullanıcılar ve adresler olmadan ayarlar.
 
 Hiçbir şey kendiliğinden gönderilmez: zip'i isterseniz siz gönderirsiniz.
+
+### Ayrıntılı kayıt
+
+**Aiuto › Registro dettagliato › Acceso** (Yardım › Ayrıntılı kayıt › Açık), programın ne yaptığını zamanlar ve hatalarla `dettaglio.log` dosyasına (`diagnosi` klasörü) yazar. Başlangıçta kapalıdır: açın, sorunu tekrarlayın ve tanılama dosyasını oluşturun. Aynı menüde konuları (telsiz, ses, ağ, panadaptör, yarışma) seçer ve kaydı silersiniz.
+
+Saatler UTC'dir; birbirine yakın aynı satırlar sayılır. En çok 5 MB'lık 4 dosya kalır. Parolalar, anahtarlar ve e-postalar çıkarılır, lokatör 6 karaktere kısaltılır; çağrı işaretleri ve gönderilen mesajlar kalır.
+
+Program açılmıyorsa `--verboso` ile başlatın: yalnızca o seferlik, ilk andan itibaren her şeyi kaydeder. VHF modülü `dettaglio-vhf.log` dosyasına yazar.
 
 ### Sık karşılaşılan sorunlar
 

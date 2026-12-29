@@ -80,7 +80,7 @@ Znotraj mape profila:
 | `voce` | posnete črke in številke za sestavljeni glas |
 | `WAV` | datoteke glasovnih sporočil |
 | `contest` | uvožene definicije tekmovanj (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | prenesen cty.dat (ima prednost pred tistim iz programa) |
 | `regolamenti.json` | izid zadnjega preverjanja pravilnikov |
 
@@ -1549,7 +1549,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Modifica (Urejanje) | Razveljavi zadnjo spremembo dnevnika (Ctrl+Shift+Z); Uredi izbrano ali zadnjo zvezo (Ctrl+Shift+S); Izbriši izbrano zvezo (Del); Ne štej / znova štej izbrano zvezo (X-QSO); Opomba k trenutni zvezi (Alt+N) |
 | Visualizza (Pogled) | Množitelji po pasovih in načinih dela (Ctrl+M); Ure dela in premori (Ctrl+O); Potek rate (Ctrl+R); Rezultat (Alt+S); Band map prikaži/skrij (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter radia ozek / širok (Ctrl+Shift+F); Zemljevid v VHF tekmovanjih da/ne; Vrstice dnevnika (vse, zadnjih 5, 10, 15, 20); Razporeditev plošč; Pisave in velikost; **Tema** (Tema: šest tem NBMODES in še Arancione, Verde in Rosso) |
 | Impostazioni (Nastavitve) | Postaja; Podatki in kategorija tega tekmovanja; Radio, keyer in zvok; Omrežje; Makri in glasovna sporočila (z gumbom za mapo `voce`); **Banche dati** (Baze podatkov: prenesi cty.dat in MASTER.SCP, odpri mapo `dati`, seznam IOTA: stran za prenos in mapa, znova naloži baze podatkov) |
-| Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1; iskanje po besedilu Ctrl+F, naslednji zadetek F3), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale |
+| Aiuto (Pomoč) | Uporabniški priročnik (Shift+F1; iskanje po besedilu Ctrl+F, naslednji zadetek F3), Priročnik v PDF, Bližnjice na tipkovnici (Alt+H); Spremenjeni pravilniki, Preveri pravilnike zdaj; Posodobitve programa (Preveri zdaj, Namesti zdaj, samodejno preverjanje, namestitev ob zaprtju, preizkusne različice); diagnostična datoteka; O programu in zahvale; Podrobni dnevnik |
 
 ## 16. Bližnjice na tipkovnici
 
@@ -1654,10 +1654,18 @@ Napake se zapisujejo v `errori.log` v mapi `diagnosi` profila (**Aiuto › Apri 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pomoč › Ustvari diagnostično datoteko (za razvijalca)…) shrani zip, kamor izberete, z:
 
 - `sistema.txt`: različica, sistem, procesorji, AVX2, zvok, DeepRTTY, DeepCW, tekmovanje, zveze, baze podatkov, radio;
-- `errori.log` (in `errori.log.1`);
+- `errori.log` (in `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: nastavitve brez gesel, ključev, e-naslovov, uporabnikov in naslovov.
 
 Nič ne odide samo: zip pošljete sami, če želite.
+
+### Podrobni dnevnik
+
+**Aiuto › Registro dettagliato › Acceso** (Pomoč › Podrobni dnevnik › Vklopljeno) zapisuje v `dettaglio.log` (mapa `diagnosi`), kaj program počne, s časi in napakami. Privzeto je izklopljen: vklopite ga, ponovite težavo in ustvarite diagnostično datoteko. V istem meniju izberete teme (radio, zvok, omrežje, panadapter, tekmovanje) in izbrišete dnevnik.
+
+Časi so v UTC, enake zaporedne vrstice pa se štejejo. Ostanejo največ 4 datoteke po 5 MB. Gesla, ključi in e-naslovi se odstranijo, lokator se skrajša na 6 znakov; klicni znaki in oddana sporočila ostanejo.
+
+Če se program ne odpre, ga zaženite z `--verboso`: zapisuje vse od prvega trenutka, samo tisti krat. Modul VHF zapisuje v `dettaglio-vhf.log`.
 
 ### Pogoste težave
 

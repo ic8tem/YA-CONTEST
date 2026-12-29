@@ -80,7 +80,7 @@ Profiili kaustas:
 | `voce` | salvestatud tähed ja numbrid kokkupandud hääle jaoks |
 | `WAV` | häälsõnumite failid |
 | `contest` | imporditud võistluste kirjeldused (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | allalaaditud cty.dat (on programmi omast eelistatud) |
 | `regolamenti.json` | juhendite viimase kontrolli tulemus |
 
@@ -1549,7 +1549,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Ära arvesta valitud QSO-d / arvesta uuesti (X-QSO); Märkus jooksva QSO kohta (Alt+N) |
 | Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Transiiveri filter kitsas / lai (Ctrl+Shift+F); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid (nupuga kausta `voce` jaoks); **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti) |
-| Aiuto (Abi) | Kasutusjuhend (Shift+F1; otsing tekstist Ctrl+F, järgmine vaste F3), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused |
+| Aiuto (Abi) | Kasutusjuhend (Shift+F1; otsing tekstist Ctrl+F, järgmine vaste F3), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused; Üksikasjalik logifail |
 
 ## 16. Kiirklahvid
 
@@ -1654,10 +1654,18 @@ Vead kirjutatakse faili `errori.log` profiili kaustas `diagnosi` (**Aiuto › Ap
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Abi › Loo diagnostikafail, arendajale saatmiseks…) salvestab teie valitud kohta zip-faili, milles on:
 
 - `sistema.txt`: versioon, süsteem, protsessorid, AVX2, heli, DeepRTTY, DeepCW, võistlus, QSO-d, andmebaasid, transiiver;
-- `errori.log` (ja `errori.log.1`);
+- `errori.log` (ja `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: seaded ilma paroolide, võtmete, e-posti aadresside, kasutajate ja aadressideta.
 
 Midagi ei saadeta ise: zip-faili saadate teie, kui soovite.
+
+### Üksikasjalik logifail
+
+**Aiuto › Registro dettagliato › Acceso** (Abi › Üksikasjalik logifail › Sees) kirjutab faili `dettaglio.log` (kaust `diagnosi`), mida programm teeb, koos aegade ja vigadega. Vaikimisi on see väljas: lülita sisse, korda probleemi ja loo diagnostikafail. Samas menüüs valid teemad (raadio, heli, võrk, panadapter, võistlus) ja kustutad logifaili.
+
+Ajad on UTC-s ja lähestikku olevad ühesugused read loetakse kokku. Alles jääb kuni 4 faili, igaüks 5 MB. Paroolid, võtmed ja e-posti aadressid eemaldatakse ning lokaator lühendatakse 6 märgini; kutsungid ja saadetud sõnumid jäävad alles.
+
+Kui programm ei avane, käivita see võtmega `--verboso`: see salvestab kõik esimesest hetkest, ainult selleks korraks. VHF-moodul kirjutab faili `dettaglio-vhf.log`.
 
 ### Sagedased probleemid
 

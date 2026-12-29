@@ -65,6 +65,8 @@ case "${1:-}" in
              -e 's|li.QuadPart) / 1000.0;|li.QuadPart);|' lib/precise_time.c
       grep -q init_pcfreq_run lib/precise_time.c && ! grep -qF 'QuadPart) / 1000' lib/precise_time.c || { echo 'precise_time.c è cambiato: rivedere la correzione'; exit 1; }
       ./configure --host=aarch64-w64-mingw32 --prefix=/tmp/hi --disable-static --enable-shared --without-libusb --without-readline --without-cxx-binding CC=aarch64-w64-mingw32-clang >/tmp/conf.log || { tail -40 /tmp/conf.log; exit 1; }
+      # opzione per i nomi _nome@n di Windows a 32 bit: il collegatore lld non la conosce e per ARM64 non serve
+      grep -rl --include=Makefile add-stdcall-alias . | xargs -r sed -i 's/-Wl,--add-stdcall-alias//g'
       make -k -j\$(nproc) >/tmp/make.log 2>&1 || { tail -60 /tmp/make.log; echo '== errori'; grep -E 'error:|undefined symbol|Error [0-9]' /tmp/make.log | head -30; exit 1; }
       make install >/dev/null 2>&1
       mkdir -p /w/native/hamlib-arm64/bin && cp /tmp/hi/bin/*.dll /w/native/hamlib-arm64/bin/

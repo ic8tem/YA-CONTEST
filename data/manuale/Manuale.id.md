@@ -80,7 +80,7 @@ Isi folder profil:
 | `voce` | rekaman huruf dan angka untuk suara rangkaian |
 | `WAV` | file pesan suara |
 | `contest` | definisi kontes yang diimpor (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat yang diunduh (diutamakan daripada milik program) |
 | `regolamenti.json` | hasil pemeriksaan peraturan terakhir |
 
@@ -1549,7 +1549,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Modifica (Edit) | Batalkan perubahan terakhir pada log (Ctrl+Shift+Z); Edit QSO terpilih atau yang terakhir (Ctrl+Shift+S); Hapus QSO terpilih (Del); Jangan hitung / hitung lagi QSO terpilih (X-QSO); Catatan untuk QSO yang sedang berlangsung (Alt+N) |
 | Visualizza (Tampilan) | Multiplier per band dan per mode (Ctrl+M); Jam aktivitas dan jeda (Ctrl+O); Perkembangan rate (Ctrl+R); Skor (Alt+S); Tampilkan/sembunyikan band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter radio sempit / lebar (Ctrl+Shift+F); Peta pada kontes VHF ya/tidak; Baris log (semua, 5, 10, 15, 20 terakhir); Tata letak panel; Font dan ukuran; **Tema** (enam tema NBMODES ditambah Arancione, Verde, dan Rosso) |
 | Impostazioni (Pengaturan) | Stasiun; Data dan kategori kontes ini; Radio, keyer, dan audio; Jaringan; Makro dan pesan suara (dengan tombol untuk folder `voce`); **Banche dati** (Basis data: unduh cty.dat dan MASTER.SCP, buka folder `dati`, daftar IOTA: halaman unduhan dan folder, muat ulang basis data) |
-| Aiuto (Bantuan) | Panduan penggunaan (Shift+F1; pencarian teks Ctrl+F, hasil berikutnya F3), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Pembaruan program (Periksa sekarang, Pasang sekarang, pemeriksaan otomatis, pemasangan saat ditutup, versi uji); file diagnostik; Tentang dan kredit |
+| Aiuto (Bantuan) | Panduan penggunaan (Shift+F1; pencarian teks Ctrl+F, hasil berikutnya F3), Panduan PDF, Tombol pintas (Alt+H); Peraturan yang berubah, Periksa peraturan sekarang; Pembaruan program (Periksa sekarang, Pasang sekarang, pemeriksaan otomatis, pemasangan saat ditutup, versi uji); file diagnostik; Tentang dan kredit; Catatan terperinci |
 
 ## 16. Tombol pintas
 
@@ -1654,10 +1654,18 @@ Kesalahan ditulis ke `errori.log` di folder `diagnosi` profil (**Aiuto › Apri 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Bantuan › Buat file diagnosis (untuk dikirim ke pengembang)…) menyimpan sebuah zip di tempat yang Anda pilih, berisi:
 
 - `sistema.txt`: versi, sistem, prosesor, AVX2, audio, DeepRTTY, DeepCW, kontes, QSO, basis data, radio;
-- `errori.log` (dan `errori.log.1`);
+- `errori.log` (dan `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: pengaturan tanpa kata sandi, kunci, e-mail, pengguna, dan alamat.
 
 Tidak ada yang terkirim sendiri: zip itu Anda kirim sendiri jika mau.
+
+### Catatan terperinci
+
+**Aiuto › Registro dettagliato › Acceso** (Bantuan › Catatan terperinci › Aktif) menulis ke `dettaglio.log` (folder `diagnosi`) apa yang dilakukan program, dengan waktu dan kesalahan. Awalnya nonaktif: aktifkan, ulangi masalahnya, lalu buat berkas diagnostik. Di menu yang sama Anda memilih topik (radio, audio, jaringan, panadapter, kontes) dan menghapus catatan.
+
+Waktu dalam UTC, dan baris sama yang berdekatan dihitung. Paling banyak tersimpan 4 berkas 5 MB. Kata sandi, kunci, dan e-mail dihapus, dan locator dipendekkan menjadi 6 karakter; callsign dan pesan yang dikirim tetap ada.
+
+Jika program tidak terbuka, jalankan dengan `--verboso`: semuanya dicatat sejak saat pertama, hanya untuk kali itu. Modul VHF menulis ke `dettaglio-vhf.log`.
 
 ### Masalah umum
 

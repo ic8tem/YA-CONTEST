@@ -6,4 +6,6 @@ namespace YaContest.App;
 internal static class Diagnostics
 {
     public static void Write(string what, Exception? ex) { }
+    public static bool On(YaContest.Core.Diag.LogTopic t) => false;
+    public static void Trace(YaContest.Core.Diag.LogTopic t, string source, string text, bool collapse = false) { }
 }

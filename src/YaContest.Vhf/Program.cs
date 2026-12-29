@@ -13,8 +13,11 @@ namespace YaContest.Vhf;
 internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args) =>
+    public static void Main(string[] args)
+    {
+        VhfLog.Begin(args);
         AppBuilder.Configure<VhfApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+    }
 }
 
 public sealed class VhfApp : Application
@@ -48,6 +51,7 @@ public sealed class VhfApp : Application
         {
             d.ShutdownMode = ShutdownMode.OnMainWindowClose;
             var running = Task.Run(() => MainLink.MainRunningAsync()).GetAwaiter().GetResult();   // fuori dal thread dell'interfaccia: niente stallo
+            VhfLog.Write(YaContest.Core.Diag.LogTopic.Contest, "Avvio", running ? "programma principale trovato" : "programma principale NON trovato");
             d.MainWindow = running ? new VhfWindow() : NotRunning();
         }
         base.OnFrameworkInitializationCompleted();

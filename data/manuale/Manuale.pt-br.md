@@ -80,7 +80,7 @@ Dentro da pasta do perfil:
 | `voce` | letras e algarismos gravados para a voz composta |
 | `WAV` | os arquivos das mensagens de voz |
 | `contest` | definições de concursos importadas (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat baixado (tem prioridade sobre o do programa) |
 | `regolamenti.json` | resultado da última verificação dos regulamentos |
 
@@ -1549,7 +1549,7 @@ Seções **Macro CW** (Macros CW) e **Macro RTTY** (Macros RTTY) (12 linhas cada
 | Modifica (Editar) | Desfazer a última alteração no log (Ctrl+Shift+Z); Editar o QSO selecionado ou o último (Ctrl+Shift+S); Apagar o QSO selecionado (Del); Não contar / contar de novo o QSO selecionado (X-QSO); Nota para o QSO em curso (Alt+N) |
 | Visualizza (Exibir) | Multiplicadores por banda e por modo (Ctrl+M); Horas de atividade e pausas (Ctrl+O); Andamento do rate (Ctrl+R); Pontuação (Alt+S); Mostrar/ocultar band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtro do rádio estreito / largo (Ctrl+Shift+F); Mapa nos concursos VHF sim/não; Linhas do log (todas, últimas 5, 10, 15, 20); Disposição dos painéis; Fontes e tamanho; **Tema** (os seis temas do NBMODES mais Arancione, Verde e Rosso) |
 | Impostazioni (Configurações) | Estação; Dados e categoria deste concurso; Rádio, manipulador e áudio; Rede; Macros e mensagens de voz (com o botão para a pasta `voce`); **Banche dati** (Bancos de dados: baixar cty.dat e MASTER.SCP, abrir a pasta `dati`, lista IOTA: página de downloads e pasta, recarregar os bancos de dados) |
-| Aiuto (Ajuda) | Manual de uso (Shift+F1; busca no texto Ctrl+F, próxima ocorrência F3), Manual em PDF, Teclas de atalho (Alt+H); Regulamentos alterados, Verificar agora os regulamentos; Atualizações do programa (Verificar agora, Instalar agora, verificação automática, instalação ao fechar, versões de teste); arquivo de diagnóstico; Sobre e créditos |
+| Aiuto (Ajuda) | Manual de uso (Shift+F1; busca no texto Ctrl+F, próxima ocorrência F3), Manual em PDF, Teclas de atalho (Alt+H); Regulamentos alterados, Verificar agora os regulamentos; Atualizações do programa (Verificar agora, Instalar agora, verificação automática, instalação ao fechar, versões de teste); arquivo de diagnóstico; Sobre e créditos; Registro detalhado |
 
 ## 16. Atalhos de teclado
 
@@ -1654,10 +1654,18 @@ Os erros são escritos em `errori.log` na pasta `diagnosi` do perfil (**Aiuto �
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Ajuda › Criar arquivo de diagnóstico (para enviar aos desenvolvedores)…) salva um zip onde escolher, com:
 
 - `sistema.txt`: versão, sistema, processadores, AVX2, áudio, DeepRTTY, DeepCW, concurso, QSO, bancos de dados, rádio;
-- `errori.log` (e `errori.log.1`);
+- `errori.log` (e `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: as configurações sem senhas, chaves, e-mails, usuários e endereços.
 
 Nada é enviado sozinho: o zip é enviado por você, se quiser.
+
+### Registro detalhado
+
+**Aiuto › Registro dettagliato › Acceso** (Ajuda › Registro detalhado › Ligado) escreve em `dettaglio.log` (pasta `diagnosi`) o que o programa faz, com tempos e erros. Vem desativado: ative-o, repita o problema e crie o arquivo de diagnóstico. No mesmo menu você escolhe os assuntos (rádio, áudio, rede, panadapter, contest) e apaga o registro.
+
+Os horários estão em UTC e as linhas iguais e próximas são contadas. Ficam no máximo 4 arquivos de 5 MB. Senhas, chaves e e-mails são removidos e o locator é encurtado para 6 caracteres; ficam os indicativos e as mensagens transmitidas.
+
+Se o programa não abrir, inicie-o com `--verboso`: ele registra tudo desde o primeiro instante, só naquela vez. O módulo VHF escreve em `dettaglio-vhf.log`.
 
 ### Problemas frequentes
 

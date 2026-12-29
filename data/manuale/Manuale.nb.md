@@ -80,7 +80,7 @@ I profilmappen:
 | `voce` | innspilte bokstaver og sifre for den sammensatte talen |
 | `WAV` | filene med talemeldinger |
 | `contest` | importerte testdefinisjoner (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | nedlastet cty.dat (har forrang foran programmets egen) |
 | `regolamenti.json` | resultatet av siste kontroll av reglene |
 
@@ -1549,7 +1549,7 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | Modifica (Rediger) | Angre siste endring i loggen (Ctrl+Shift+Z); Rediger valgt eller siste QSO (Ctrl+Shift+S); Slett valgt QSO (Del); Ikke tell / tell valgt QSO igjen (X-QSO); Notat til pågående QSO (Alt+N) |
 | Visualizza (Vis) | Multiplikatorer per bånd og per modus (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rateforløp (Ctrl+R); Poengsum (Alt+S); Vis/skjul band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Radioens filter smalt / bredt (Ctrl+Shift+F); Kart i VHF-tester ja/nei; Logglinjer (alle, siste 5, 10, 15, 20); Paneloppsett; Skrifttyper og størrelse; **Tema** (Tema: de seks temaene fra NBMODES pluss Arancione, Verde og Rosso) |
 | Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Radio, keyer og lyd; Nettverk; Makroer og talemeldinger (med knappen for mappen `voce`); **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt) |
-| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1; søk i teksten Ctrl+F, neste treff F3), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Programoppdateringer (Sjekk nå, Installer nå, automatisk sjekk, installasjon ved lukking, testversjoner); diagnosefil; Om og takk |
+| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1; søk i teksten Ctrl+F, neste treff F3), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Programoppdateringer (Sjekk nå, Installer nå, automatisk sjekk, installasjon ved lukking, testversjoner); diagnosefil; Om og takk; Detaljert loggfil |
 
 ## 16. Hurtigtaster
 
@@ -1654,10 +1654,18 @@ Feil skrives til `errori.log` i profilens mappe `diagnosi` (**Aiuto › Apri car
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hjelp › Lag diagnosefil (til å sende til utvikleren)…) lagrer en zip-fil der du velger, med:
 
 - `sistema.txt`: versjon, system, prosessorer, AVX2, lyd, DeepRTTY, DeepCW, test, QSO-er, databaser, radio;
-- `errori.log` (og `errori.log.1`);
+- `errori.log` (og `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: innstillingene uten passord, nøkler, e-postadresser, brukere og adresser.
 
 Ingenting sendes automatisk: zip-filen sender du selv hvis du vil.
+
+### Detaljert loggfil
+
+**Aiuto › Registro dettagliato › Acceso** (Hjelp › Detaljert loggfil › På) skriver i `dettaglio.log` (mappen `diagnosi`) hva programmet gjør, med tider og feil. Den er av som standard: slå den på, gjenta problemet og lag diagnosefilen. I samme meny velger du emnene (radio, lyd, nettverk, panadapter, contest) og sletter loggfilen.
+
+Tidene er i UTC, og like linjer tett etter hverandre telles. Høyst 4 filer på 5 MB beholdes. Passord, nøkler og e-postadresser fjernes, og lokatoren kortes til 6 tegn; kallesignaler og sendte meldinger blir værende.
+
+Hvis programmet ikke åpnes, start det med `--verboso`: det registrerer alt fra første øyeblikk, bare den ene gangen. VHF-modulen skriver i `dettaglio-vhf.log`.
 
 ### Vanlige problemer
 

@@ -38,6 +38,7 @@ public sealed partial class AppServices
             try
             {
                 if (CreateRotor(c) is not { } r) continue;
+                if (r is YaContest.Radio.DeviceWorker rw) rw.Trace = Diagnostics.Tap(LogTopic.Radio, "Rotore " + c.Type);
                 var u = _rotors.Add(c, r);
                 r.PositionChanged += _ => Ui(OnRotorMoved);
                 r.StatusChanged += (_, _) => Ui(() => RotorsChanged?.Invoke());

@@ -80,7 +80,7 @@ Setările, logurile și bazele de date nu stau în dosarul programului, ci în d
 | `voce` | literele și cifrele înregistrate pentru vocea compusă |
 | `WAV` | fișierele mesajelor vocale |
 | `contest` | definiții de concurs importate (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat descărcat (are prioritate față de cel al programului) |
 | `regolamenti.json` | rezultatul ultimei verificări a regulamentelor |
 
@@ -1549,7 +1549,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Modifica (Editare) | Anulează ultima modificare a logului (Ctrl+Maiusc+Z); Modifică QSO-ul selectat sau ultimul (Ctrl+Maiusc+S); Șterge QSO-ul selectat (Canc); Nu număra / numără din nou QSO-ul selectat (X-QSO); Notă pentru QSO-ul în curs (Alt+N) |
 | Visualizza (Vizualizare) | Multiplicatori pe bandă și pe mod (Ctrl+M); Ore de activitate și pauze (Ctrl+O); Evoluția rate-ului (Ctrl+R); Punctaj (Alt+S); Afișează/ascunde band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtrul stației îngust / larg (Ctrl+Shift+F); Hartă în concursurile VHF da/nu; Rânduri în log (toate, ultimele 5, 10, 15, 20); Aranjarea panourilor; Fonturi și mărime; **Tema** (Temă: cele șase teme din NBMODES plus Arancione, Verde și Rosso) |
 | Impostazioni (Setări) | Stație; Datele și categoria acestui concurs; Stație, keyer și audio; Rețea; Macro-uri și mesaje vocale (cu butonul pentru dosarul `voce`); **Banche dati** (Baze de date: descarcă cty.dat și MASTER.SCP, deschide dosarul `dati`, lista IOTA: pagina de descărcări și dosarul, reîncarcă bazele de date) |
-| Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1; căutare în text Ctrl+F, rezultatul următor F3), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Actualizările programului (Verifică acum, Instalează acum, verificare automată, instalare la închidere, versiuni de test); fișier de diagnostic; Informații și credite |
+| Aiuto (Ajutor) | Manual de utilizare (Maiusc+F1; căutare în text Ctrl+F, rezultatul următor F3), Manual în PDF, Taste rapide (Alt+H); Regulamente schimbate, Verifică acum regulamentele; Actualizările programului (Verifică acum, Instalează acum, verificare automată, instalare la închidere, versiuni de test); fișier de diagnostic; Informații și credite; Jurnal detaliat |
 
 ## 16. Taste rapide
 
@@ -1654,10 +1654,18 @@ Erorile se scriu în `errori.log` în dosarul `diagnosi` al profilului (**Aiuto 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Ajutor › Creează fișier de diagnostic, de trimis dezvoltatorului…) salvează o arhivă zip unde alegi, cu:
 
 - `sistema.txt`: versiune, sistem, procesoare, AVX2, audio, DeepRTTY, DeepCW, concurs, QSO-uri, baze de date, stație;
-- `errori.log` (și `errori.log.1`);
+- `errori.log` (și `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: setările fără parole, chei, e-mailuri, utilizatori și adrese.
 
 Nimic nu pleacă singur: arhiva zip o trimiți tu, dacă vrei.
+
+### Jurnal detaliat
+
+**Aiuto › Registro dettagliato › Acceso** (Ajutor › Jurnal detaliat › Pornit) scrie în `dettaglio.log` (dosarul `diagnosi`) ce face programul, cu timpi și erori. Implicit este oprit: pornește-l, repetă problema și creează fișierul de diagnostic. În același meniu alegi subiectele (radio, audio, rețea, panadapter, concurs) și ștergi jurnalul.
+
+Orele sunt în UTC, iar liniile identice și apropiate se numără. Rămân cel mult 4 fișiere de 5 MB. Parolele, cheile și adresele de e-mail se elimină, iar locatorul se scurtează la 6 caractere; rămân indicativele și mesajele transmise.
+
+Dacă programul nu se deschide, pornește-l cu `--verboso`: înregistrează totul din prima clipă, doar de acea dată. Modulul VHF scrie în `dettaglio-vhf.log`.
 
 ### Probleme frecvente
 

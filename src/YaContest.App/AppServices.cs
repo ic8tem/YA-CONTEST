@@ -86,6 +86,7 @@ public sealed partial class AppServices : IDisposable
     public AppServices(MainWindow w, Settings s)
     {
         _w = w; _s = s;
+        Diagnostics.Summary = DetailSummary;
         // clic sulla cascata: CW = aggancio del segnale; RTTY (cascata verticale) = sintonia a metà tra mark e space
         // CW: clic sinistro = la radio si sposta sul segnale (che finisce sul pitch); clic destro = split TX sul segnale
         _w.Digital.Waterfall.FrequencyClicked += CwTuneToAudio;
@@ -136,8 +137,17 @@ public sealed partial class AppServices : IDisposable
         if (_s.StartupNotice is { Length: > 0 } notice) { _s.StartupNotice = null; _s.Save(); _w.Toast(notice); }
     }
 
+    int _clusterLines, _clusterSpots, _wsjtxPackets;
+
+    /// <summary>Riga di stato del registro dettagliato, una al minuto.</summary>
+    string DetailSummary() =>
+        $"{_w.CurrentMode} {_w.FreqKHz:0.0} kHz; {RadioStatus}; ricezione CW {(_cwRx != null ? "accesa" : "spenta")}, RTTY {(_rtty != null ? "accesa" : "spenta")}; " +
+        $"cluster {_cluster?.LastStatus ?? "spento"} ({Interlocked.Exchange(ref _clusterLines, 0)} righe, {Interlocked.Exchange(ref _clusterSpots, 0)} spot); " +
+        $"WSJT-X {Interlocked.Exchange(ref _wsjtxPackets, 0)} messaggi; panadapter {(_pan != null ? "aperto" : "chiuso")}; QSO {_w.Session?.Log.Count ?? 0}";
+
     public void Restart()
     {
+        Diagnostics.Apply(_s);   // password, chiavi e locatore possono essere cambiati
         StopAll();
         StartRadio();
         StartDenoise();
@@ -648,6 +658,7 @@ public sealed partial class AppServices : IDisposable
     {
         try
         {
+            Diagnostics.Trace(LogTopic.Radio, "Radio", $"tipo {_s.RigType}, {RigName(_s.HamlibModel)} (modello Hamlib {_s.HamlibModel}), porta {_s.RigPort} {_s.RigBaud} baud, ponte interno {(_s.RigShareThroughBridge ? "sì" : "no")}, PTT {_s.PttMethod} {_s.PttPort}, CW {_s.CwKeyer} {_s.CwPort}, RTTY {_s.RttyTx} {_s.RttyFskPort}");
             switch (_s.RigType)
             {
                 case "hamlib":
@@ -673,6 +684,7 @@ public sealed partial class AppServices : IDisposable
                         Host = _s.RigLanHost, Port = _s.RigLanPort > 0 ? _s.RigLanPort : 60000, User = _s.RigLanUser, Password = _s.RigLanPassword,
                         IsAdmin = _s.RigLanAdmin, Model = is990 ? YaContest.Radio.Kenwood.KenwoodLanModel.Ts990 : YaContest.Radio.Kenwood.KenwoodLanModel.Ts890,
                     });
+                    lan.Trace = Diagnostics.Tap(LogTopic.Radio, "Kenwood LAN");
                     lan.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Kenwood LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(lan); _kenwoodLan = lan;
                     // audio TX attenuato come IP-TRX-CTRL di IC8TEM (misura di open890rc su ARCP-890: la radio arriva al fondo scala
@@ -695,8 +707,9 @@ public sealed partial class AppServices : IDisposable
                     });
                     if (_s.RigLanAudio && icom.Audio != null) AttachLanAudio(icom.Audio);
                     _icomLan = icom;   // scopio della radio per il panadapter (sorgente «spettro della radio»)
+                    icom.Trace = Diagnostics.Tap(LogTopic.Radio, "Icom LAN");
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
-                    _lanPort = new SharedPort(icom);
+                    _lanPort = new SharedPort(icom) { Trace = Diagnostics.Tap(LogTopic.Radio, "CI-V in rete") };
                     _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
                     break;
                 }
@@ -714,6 +727,9 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
+            if (_rig is YaContest.Radio.DeviceWorker dw) dw.Trace = Diagnostics.Tap(LogTopic.Radio, "CAT");
+            void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
+            _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
             _rig.ModeChanged += r => Ui(() => { If12RigMode(r.Mode); _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); RestoreAmFilter(); PanFollowRig(); If12Return(); });
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
@@ -738,6 +754,7 @@ public sealed partial class AppServices : IDisposable
                 _ => null,   // VOX o nessuno
             };
             // ritardo tra PTT e inizio dell'emissione (relè di radio e ampli) e coda prima di chiudere
+            if (_ptt != null) _ptt.Changed += on => Diagnostics.Trace(LogTopic.Radio, "PTT", on ? "chiuso (trasmette)" : "aperto (riceve)");
             if (_ptt != null) { _ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); _ptt.TailMs = Math.Clamp(_s.PttTailMs, 0, 2000); }
         }
         catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ErrorText.Of(ex)); }
@@ -778,9 +795,8 @@ public sealed partial class AppServices : IDisposable
                     }
                     break;
                 case "cat" when _rig != null:
-                    Diagnostics.Verbose = _s.VerboseLog;
-                    _cw = new RigCwKeyer(_rig, _s.CwCatPacing switch { "letters" => RigCwPacing.Letters, "words" => RigCwPacing.Words, _ => RigCwPacing.Auto }) { Trace = Diagnostics.Trace };
-                    Diagnostics.Trace($"{_cw.Name}: testo {(((RigCwKeyer)_cw).ByWords ? "a parole" : "lettera per lettera")}");
+                    _cw = new RigCwKeyer(_rig, _s.CwCatPacing switch { "letters" => RigCwPacing.Letters, "words" => RigCwPacing.Words, _ => RigCwPacing.Auto }) { Trace = Diagnostics.Tap(LogTopic.Audio, "CW via CAT", false) };
+                    Diagnostics.Trace(LogTopic.Audio, "CW via CAT", $"{_cw.Name}: testo {(((RigCwKeyer)_cw).ByWords ? "a parole" : "lettera per lettera")}");
                     _cw.SetSpeed(_s.CwWpm); break;
                 case "audio":
                     _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
@@ -818,7 +834,10 @@ public sealed partial class AppServices : IDisposable
     {
         var p = SerialPortManager.Default.Find(name);
         if (p != null) { p.Acquire(); _ports.Add(p); return p; }
+        Diagnostics.Trace(LogTopic.Radio, "Porta " + name, $"apertura a {baud} baud");
         p = SerialPortManager.Default.Acquire(name, new SerialSettings(baud));
+        p.Trace = Diagnostics.Tap(LogTopic.Radio, "Porta " + name);
+        p.Faulted += m => Diagnostics.Trace(LogTopic.Radio, "Porta " + name, "GUASTO: " + m);
         _ports.Add(p);
         return p;
     }
@@ -1039,6 +1058,7 @@ public sealed partial class AppServices : IDisposable
     {
         text = text.Trim();
         if (text.Length == 0) return;
+        Diagnostics.Trace(LogTopic.Audio, "Trasmissione", $"{mode}: «{text}»");
         switch (mode)
         {
             case Mode.CW:
@@ -1094,6 +1114,7 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
         finally
         {
+            Diagnostics.Trace(LogTopic.Audio, "Trasmissione", sentOk ? "CW finito" : "CW interrotto o non riuscito");
             TxDone();
             Ui(() =>
             {
@@ -1163,7 +1184,7 @@ public sealed partial class AppServices : IDisposable
             await echo.ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
-        finally { _rtty?.SetTransmitting(false); TxDone(); Ui(() => _w.Digital.EndTx()); }
+        finally { Diagnostics.Trace(LogTopic.Audio, "Trasmissione", "RTTY finito"); _rtty?.SetTransmitting(false); TxDone(); Ui(() => _w.Digital.EndTx()); }
     }
 
     /// <summary>Numero di trasmissione: ESC lo incrementa, così un messaggio ancora in preparazione non parte.</summary>
@@ -1339,6 +1360,7 @@ public sealed partial class AppServices : IDisposable
 
     public void AbortTx()
     {
+        Diagnostics.Trace(LogTopic.Audio, "Trasmissione", "interruzione (ESC o arresto)");
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
@@ -1532,6 +1554,7 @@ public sealed partial class AppServices : IDisposable
             _cwTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             _cwTimer.Tick += (_, _) => { PollCw(); wf.Refresh(); };
             _cwTimer.Start();
+            Diagnostics.Trace(LogTopic.Audio, "Ricezione CW", $"accesa: ingresso «{(_lanAudio != null ? "audio della radio in rete" : _s.AudioInDevice)}», {_cwRx.CaptureRate} Hz, DeepCW {(_cwRx.UseDeep ? "sì" : "no")}, pitch {_s.CwPitchHz} Hz, {RttyEngine.AudioBackend}");
             _w.Digital.SetStatus($"CW{(_cwRx.UseDeep ? " · DeepCW" : "")} · pitch {_s.CwPitchHz} Hz · {RttyEngine.AudioBackend}");
         }
         catch (Exception ex)
@@ -1562,7 +1585,7 @@ public sealed partial class AppServices : IDisposable
         StopSdr();
         if (_cwLanFeed != null) { LanAudioIn -= _cwLanFeed; _cwLanFeed = null; }
         _cwTimer?.Stop(); _cwTimer = null;
-        if (_cwRx != null) { Safe(() => _cwRx.Dispose()); _cwRx = null; }
+        if (_cwRx != null) { Diagnostics.Trace(LogTopic.Audio, "Ricezione CW", "spenta"); Safe(() => _cwRx.Dispose()); _cwRx = null; }
     }
 
     void PollCw()
@@ -1703,6 +1726,7 @@ public sealed partial class AppServices : IDisposable
                 PollRtty();
             };
             _rttyTimer.Start();
+            Diagnostics.Trace(LogTopic.Audio, "Ricezione RTTY", $"accesa: ingresso «{(_lanAudio != null ? "audio della radio in rete" : _s.AudioInDevice)}», {_rtty.SampleRate} Hz, mark {_s.RttyMark}, {RttyEngine.AudioBackend}");
             _w.Digital.SetStatus($"RTTY {_s.RttyMark}/{_s.RttyShift} Hz · {RttyEngine.AudioBackend}");
         }
         catch (Exception ex)
@@ -1735,7 +1759,7 @@ public sealed partial class AppServices : IDisposable
         _rttyRetune = null;
         _rttyTimer?.Stop(); _rttyTimer = null;
         if (_rttyLanFeed != null) { LanAudioIn -= _rttyLanFeed; _rttyLanFeed = null; }
-        if (_rtty != null) { Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
+        if (_rtty != null) { Diagnostics.Trace(LogTopic.Audio, "Ricezione RTTY", "spenta"); Safe(() => _rtty.StopCapture()); Safe(() => _rtty.Dispose()); _rtty = null; }
     }
 
     // Repeat Match (2Tone): parole ripetute combinate; A/B bit per bit con gli LLR, C carattere per carattere
@@ -1786,6 +1810,8 @@ public sealed partial class AppServices : IDisposable
             {
                 var (h, p) = HostPort(_s.ClusterHost, 23);
                 _cluster = new ClusterClient(h, p, _s.Station.Call);
+                _cluster.LineReceived += l => { Interlocked.Increment(ref _clusterLines); if (!l.StartsWith("DX de", StringComparison.OrdinalIgnoreCase)) Diagnostics.Trace(LogTopic.Net, "Cluster", l, true); };
+                _cluster.SpotReceived += s => Interlocked.Increment(ref _clusterSpots);
                 _cluster.SpotReceived += s => Ui(() => AddSpot(s));
                 _cluster.StatusChanged += st => Ui(() => _w.Toast("Cluster: " + st));
                 _cluster.Start();
@@ -1813,6 +1839,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 _vhf = new VhfLinkServer(VhfHello);
+                _vhf.Command += (t, _) => Diagnostics.Trace(LogTopic.Net, "Modulo VHF", "comando " + t, true);
                 _vhf.Command += (t, e) => Dispatcher.UIThread.Post(() => OnVhfCommand(t, e));
                 _vhf.ClientDropped += () => Dispatcher.UIThread.Post(OnVhfClientDropped);
                 _vhf.Start();
@@ -1828,6 +1855,8 @@ public sealed partial class AppServices : IDisposable
                 _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc);
                 _wsjtx.QsoLogged += m => { if (m.Id != QsoRouter.ClientId) Ui(() => LogFromWsjtx(m)); };   // mai i propri QSO rimandati indietro
                 // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
+                _wsjtx.Decoded += _ => Interlocked.Increment(ref _wsjtxPackets);
+                _wsjtx.Status += st => { if (Diagnostics.On(LogTopic.Net)) Diagnostics.Trace(LogTopic.Net, "WSJT-X", $"{st.Mode} {st.DialFrequencyHz / 1000.0:0.0} kHz", true); };
                 _wsjtx.Decoded += d => Ui(() => { _wsjtxSeen = DateTime.UtcNow; _w.Digital.Append($"\n{d.Snr,3} {d.DeltaFrequency,4} {d.Message}"); });
                 _wsjtx.Status += st => Ui(() =>
                 {
@@ -2446,6 +2475,7 @@ public sealed partial class AppServices : IDisposable
 
     void OnScoreStatus(string text, bool error)
     {
+        Diagnostics.Trace(LogTopic.Net, "Punteggio online", (error ? "errore: " : "") + text);
         // un avviso solo quando l'errore cambia (non a ogni tentativo)
         var key = error ? System.Text.RegularExpressions.Regex.Replace(text, @"\d\d:\d\dZ", "") : "";
         if (key == _lastScoreError) return;
@@ -2680,17 +2710,13 @@ public sealed partial class AppServices : IDisposable
                 w.Write(text);
             }
             Add("sistema.txt", info.ToString());
-            foreach (var log in new[] { "errori.log", "errori.log.1" })
-            {
-                var lp = Path.Combine(Diagnostics.Folder, log);
-                if (File.Exists(lp)) Add(log, await File.ReadAllTextAsync(lp));
-            }
+            foreach (var (name, text) in await Task.Run(() => Diagnostics.LogsForReport().ToList())) Add(name, text);
             // impostazioni senza segreti: password, chiavi API, e-mail
             var node = System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(_s)) as System.Text.Json.Nodes.JsonObject;
             if (node != null)
             {
                 Redact(node);
-                Add("impostazioni-senza-password.json", node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+                Add("impostazioni-senza-password.json", Diagnostics.Detail.Scrub(node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })));
             }
             _w.Toast("File di diagnosi salvato: " + path);
         }
@@ -2704,7 +2730,7 @@ public sealed partial class AppServices : IDisposable
         {
             foreach (var k in o.Select(kv => kv.Key).ToList())
             {
-                if (new[] { "Password", "ApiKey", "LogbookKey", "Secret", "Token", "Email", "QrzUser", "Address" }.Any(w => k.Contains(w, StringComparison.OrdinalIgnoreCase)))
+                if (YaContest.Core.Diag.DetailLog.IsPrivateName(k) || k.Contains("Address", StringComparison.OrdinalIgnoreCase))
                     o[k] = o[k] is null ? null : "(tolto)";
                 else Redact(o[k]);
             }

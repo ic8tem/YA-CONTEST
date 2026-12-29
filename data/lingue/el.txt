@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Απομακρυσ
 {0}: in attesa delle righe…	{0}: αναμονή γραμμών…
 Icom in rete: in attesa dello scopio…	Icom σε δίκτυο: αναμονή του scope…
 Nessuna radio con lo spettro	Κανένας πομποδέκτης με φάσμα
+Rotore {0}	Ρότορας {0}
 Rotore {0}: {1}	Ρότορας {0}: {1}
 Rotore: {0}	Ρότορας: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ρότορας του απομακρυσμένου σταθμού: χρειάζεται η σύνδεση «IP-TRX-CTRL (απομακρυσμένος διακομιστής)» στο Ρυθμίσεις › Πομποδέκτης
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: το diversity δουλεύει με τον ήχο της κάρτας ήχου, όχι με τον πομποδέκτη σε δίκτυο
 diversity con la radio	diversity με τον πομποδέκτη
 ricezione CW dall'SDR	λήψη CW από το SDR
+chiuso	κλειστός
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: το API του SDRplay δεν είναι εγκατεστημένο (κατεβαίνει από τον ιστότοπο του SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: ενεργοποίησε το SDRplay στο Ρυθμίσεις › Πομποδέκτης, keyer και ήχος
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (πομποδέκτης {1} dB, SDR {2} dB, καθυστέρηση {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Μονάδα VHF αποσυ�
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark σε σίγαση: αποκωδικοποίηση μόνο από το space (αποκωδικοποιητές A και B· με επιλεγμένο το C εμφανίζεται το A). Κλικ ξανά στον τόνο ή στο κέντρο για επαναφορά
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space σε σίγαση: αποκωδικοποίηση μόνο από το mark (αποκωδικοποιητές A και B· με επιλεγμένο το C εμφανίζεται το A). Κλικ ξανά στον τόνο ή στο κέντρο για επαναφορά
 Di nuovo su entrambi i toni	Πάλι και στους δύο τόνους
+spento	σβηστός
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Καμία βάση δεδομένων (βάλε Master.dta, MASTER.SCP, call history στο {0} ή Ρυθμίσεις › Λήψη ενημερωμένων cty.dat και MASTER.SCP)
 Banche dati: {0}	Βάσεις δεδομένων: {0}
 file troppo corto	πολύ μικρό αρχείο
@@ -230,6 +233,9 @@ Amplificatore	Ενισχυτής
 Accendi	Άναμμα
 Ampli: impulso di accensione…	Ενισχυτής: παλμός ενεργοποίησης…
 Ampli: impulso di accensione mandato	Ενισχυτής: στάλθηκε ο παλμός ενεργοποίησης
+Radio	Πομποδέκτης
+sì	ναι
+no	όχι
 Hamlib non trovata: {0}	Δεν βρέθηκε το Hamlib: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood σε δίκτυο: λείπει η διεύθυνση IP του πομποδέκτη (Ρυθμίσεις › Πομποδέκτης)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom σε δίκτυο: λείπει η διεύθυνση IP του πομποδέκτη (Ρυθμίσεις › Πομποδέκτης)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Κεντράρισμα: κανένας συνδ�
 Centra: nessun segnale RTTY agganciato	Κεντράρισμα: κανένα κλειδωμένο σήμα RTTY
 Segnale già centrato	Το σήμα είναι ήδη κεντραρισμένο
 Segnale centrato: era a {0} Hz dai toni	Το σήμα κεντραρίστηκε: ήταν {0} Hz από τους τόνους
+Trasmissione	Εκπομπή
 Keyer CW non configurato (Impostazioni › Radio): {0}	Ο keyer CW δεν έχει ρυθμιστεί (Ρυθμίσεις › Πομποδέκτης): {0}
 In fonia i tasti F suonano i messaggi registrati	Στη φωνή τα πλήκτρα F παίζουν τα ηχογραφημένα μηνύματα
 TUNE: la radio remota ora non può trasmettere	TUNE: ο απομακρυσμένος πομποδέκτης δεν μπορεί να εκπέμψει τώρα
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} σε ουρά ({1})
 Messaggio vocale: {0}	Φωνητικό μήνυμα: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: κανένα αρχείο WAV (δεξί κλικ στο κουμπί για τις ρυθμίσεις)
 Pitch CW letto dalla radio: {0} Hz	Pitch CW που διαβάστηκε από τον πομποδέκτη: {0} Hz
+Ricezione CW	Λήψη CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Αποκωδικοποιητής CW: {0} — νέα προσπάθεια {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Αποκωδικοποιητής CW μη διαθέσιμος: {0} (έλεγξε την είσοδο ήχου στο Ρυθμίσεις › Πομποδέκτης)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY συντονισμένο: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Online βαθμολογία: για το contestonlinescore.com χρειάζονται διακριτικό και κωδικός του προφίλ (Ρυθμίσεις › Δίκτυο)
 In avvio	Εκκίνηση
 Spento	Ανενεργό
+Punteggio online	Online βαθμολογία
 Punteggio online — {0}	Online βαθμολογία — {0}
 Punteggio online inviato: {0}	Η online βαθμολογία στάλθηκε: {0}
 Punteggio online spento	Online βαθμολογία ανενεργή
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Η εξαγωγή απέτυχε: {0}
 Categoria: {0}	Κατηγορία: {0}
 Salva il file di diagnosi	Αποθήκευση του αρχείου διάγνωσης
 Audio	Ήχος
-sì	ναι
 Contest	Διαγωνισμός
 Banche dati	Βάσεις δεδομένων
-Radio	Πομποδέκτης
 File di diagnosi salvato: {0}	Το αρχείο διάγνωσης αποθηκεύτηκε: {0}
 File di diagnosi non creato: {0}	Το αρχείο διάγνωσης δεν δημιουργήθηκε: {0}
 Password	Κωδικός
@@ -359,11 +366,17 @@ forse {0}	ίσως {0}
 da verificare	προς επαλήθευση
 in QSO · 	σε QSO · 
 QSY a {0} kHz	QSY στους {0} kHz
+Log	Log
 inserimento di {0}	καταχώριση {0}
 modifica di {0}	τροποποίηση {0}
 cancellazione di {0}	διαγραφή {0}
 modifica del QTC {0}	τροποποίηση του QTC {0}
 cancellazione del QTC {0}	διαγραφή του QTC {0}
+chiusura	κλείσιμο
+Registro dettagliato	Αναλυτική καταγραφή
+Interfaccia	Διεπαφή
+Stato	Κατάσταση
+ERRORE	ΣΦΑΛΜΑ
 Annulla	Άκυρο
 Generale	Γενικά
 Stazione	Σταθμός
@@ -438,7 +451,6 @@ Trasmettitori	Πομποί
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Για τα multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Χρόνος
 Solo se il regolamento prevede categorie a tempo.	Μόνο αν ο κανονισμός προβλέπει κατηγορίες χρόνου.
-Punteggio online	Online βαθμολογία
 Invia il punteggio	Αποστολή βαθμολογίας
 Già acceso per tutti i contest (Impostazioni › Rete)	Ήδη ενεργή για όλους τους διαγωνισμούς (Ρυθμίσεις › Δίκτυο)
 Pubblica il punteggio di questo contest durante la gara	Δημοσίευση της βαθμολογίας αυτού του διαγωνισμού κατά τη διάρκειά του
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Κ
 Tasto Invio	Πλήκτρο Enter
 Con Invio	Με το Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (όπως στο N1MM): το Enter στέλνει το σωστό μήνυμα για το στάδιο του QSO και στο τέλος καταχωρίζει. Στυλ CT/QARTest: το Enter καταχωρίζει όταν η ανταλλαγή είναι πλήρης· το + στέλνει TU και καταχωρίζει.
-Trasmissione	Εκπομπή
 Ritardo PTT → CW (ms)	Καθυστέρηση PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Αναμονή ανάμεσα στο κλείσιμο του PTT και το πρώτο στοιχείο CW, για να μη χάνονται τα πρώτα γράμματα (πομποδέκτης και ρελέ του ενισχυτή· π.χ. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Καθυστέρηση PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Χειρισμός CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = τόνος CW προς τον πομποδέκτη (σε USB/AM/FM)· cat = CW που στέλνει ο πομποδέκτης μέσω CAT, αν υποστηρίζεται.
 Tastiera CW via CAT	Πληκτρολόγιο CW μέσω CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Ισχύει με CW = cat. Οι Yaesu εκπέμπουν μόνο ολόκληρες λέξεις: κάθε λέξη φεύγει με το κενό ή μετά από μια μικρή παύση. Οι Icom, Kenwood και Elecraft δέχονται και ένα γράμμα τη φορά.
-Registro dettagliato	Αναλυτική καταγραφή
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Γράφει τι φεύγει σε CW μέσω CAT, με χρόνους και σφάλματα
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Αρχείο dettaglio.log στον φάκελο διάγνωσης: χρησιμεύει για να βρεθεί ένα πρόβλημα του πομποδέκτη. Συνήθως ανενεργό.
+Scrivi cosa fa il programma, con tempi ed errori	Γράφει τι κάνει το πρόγραμμα, με χρόνους και σφάλματα
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Αρχείο dettaglio.log στον φάκελο διάγνωσης: βοηθά να κατανοηθεί ένα πρόβλημα. Συνήθως ανενεργό· τα θέματα επιλέγονται στο Βοήθεια › Αναλυτική καταγραφή.
 Porta CW / Winkeyer	Θύρα CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Κενό = η θύρα του PTT αν το PTT είναι σε DTR/RTS άλλης θύρας (π.χ. διεπαφή στη COM5: DTR = CW, RTS = PTT), αλλιώς η θύρα του CAT.
 Velocità CW (WPM)	Ταχύτητα CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, φαρδύ (Hz)
 SSB, stretto (Hz)	SSB, στενό (Hz)
 SSB, largo (Hz)	SSB, φαρδύ (Hz)
-Ricezione CW	Λήψη CW
 Decodificatore CW	Αποκωδικοποιητής CW
 Decodifica il CW dall'ingresso audio	Αποκωδικοποίηση CW από την είσοδο ήχου
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Αποκωδικοποιητής του CWKey (IZ0JNY): σε mode CW το ληφθέν κείμενο εμφανίζεται στο πλαίσιο «Ληφθέν κείμενο».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Μικρόφωνο του PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Αποστολή του μικροφώνου στον πομποδέκτη κατά το PTT (μόνο SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Τα φωνητικά μηνύματα (WAV), το AFSK και το TUNE περνούν ούτως ή άλλως από τον ήχο δικτύου. Το PTT και το CW περνούν πάντα από τον διακομιστή: η μέθοδος CW (keyer του πομποδέκτη ή DTR/RTS) επιλέγεται στον διακομιστή.
-Stato	Κατάσταση
  · sul server: {0}	 · στον διακομιστή: {0}
 STBY automatico	αυτόματο STBY
 blocca la trasmissione del programma	μπλοκάρισμα εκπομπής του προγράμματος
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Δεν άλλαξε κανένας κανονισμ
 come il resto	όπως τα υπόλοιπα
 {0} (incluso, zero barrato)	{0} (περιλαμβάνεται, μηδέν με κάθετο)
 Caratteri e dimensione	Γραμματοσειρές και μέγεθος
-Interfaccia	Διεπαφή
 Menu, pannelli, pulsanti, finestre.	Μενού, πλαίσια, κουμπιά, παράθυρα.
 Spaziatura fissa	Σταθερό πλάτος
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Διακριτικά, πεδία της ανταλλαγής, log, ληφθέν κείμενο RTTY/CW. Για το μηδέν με κάθετο χρειάζεται γραμματοσειρά που το έχει (αυτή που περιλαμβάνεται το έχει).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	ζώνη {0} {1}: αν
 {0} — accettata come scritta	{0} — έγινε δεκτή όπως γράφτηκε
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Τιμή που προτείνει το πρόγραμμα, δεν έχει ακόμη επιβεβαιωθεί: Διάστημα, Tab ή Enter στο πεδίο για επιβεβαίωση, ή ξαναγράψ' την
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: ο κύριος σταθμός δεν απαντά, ο αύξων αριθμός είναι εκείνος αυτού του PC και μπορεί να επαναληφθεί
+Avviso	Προειδοποίηση
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Ροδέλα πάνω από ένα ψηφίο = συντονίζει τον πομποδέκτη κατά εκείνο το ψηφίο
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Κλικ: επόμενο mode του διαγωνισμού, και στα HF και RTTY · δεξί κλικ: όλα τα mode (CW, SSB, RTTY, PSK, FT8, FT4, FM) · ή γράψε RTTY, CW, SSB… στο πεδίο διακριτικού και Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Φέρον για συντονισμό (δευτερόλεπτα στο Ρυθμίσεις › Πομποδέκτης). Πάτησε ξανά ή ESC για διακοπή.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Διαγραφή επιλεγμένου QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Να μη μετρήσει / να μετρήσει ξανά το επιλεγμένο QSO (X-QSO)
 Nota per il QSO in corso…	Σημείωση για το τρέχον QSO…
 Mappa nei contest VHF: {0} — cambia	Χάρτης στους διαγωνισμούς VHF: {0} — αλλαγή
-no	όχι
 Visualizza	Προβολή
 Moltiplicatori per banda e per modo…	Πολλαπλασιαστές ανά μπάντα και ανά mode…
 Ore di attività e pause…	Ώρες δραστηριότητας και διαλείμματα…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Σύρε για να φαρδύνουν
 Trascina per allargare o stringere le colonne	Σύρε για να φαρδύνουν ή να στενέψουν οι στήλες
 Band map nascosta (Ctrl+A per mostrarla)	Band map κρυμμένο (Ctrl+A για εμφάνιση)
 Band map visibile	Band map ορατό
-Log	Log
 Testo RTTY/CW	Κείμενο RTTY/CW
 Sinistra	Αριστερά
 Centro	Κέντρο
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Επίλεξε πρώτα ένα QSO στο log
 {0}: non conta (X-QSO), resta nel log	{0}: δεν μετρά (X-QSO), μένει στο log
 {0}: conta di nuovo	{0}: μετρά ξανά
 Manuale PDF non trovato: {0}	Το εγχειρίδιο PDF δεν βρέθηκε: {0}
+Acceso	Ενεργός
+Radio, PTT, rotori e amplificatore	Πομποδέκτης, PTT, ρότορες και ενισχυτής
+CW, RTTY e audio	CW, RTTY και ήχος
+Cluster, rete e multi-operatore	Cluster, δίκτυο και πολλοί χειριστές
+Panadapter e skimmer	Panadapter και skimmer
+Contest, salvataggio e avvio	Διαγωνισμός, αποθήκευση και εκκίνηση
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Αναλυτική καταγραφή: ενεργή. Επανάλαβε το πρόβλημα, μετά Βοήθεια › Δημιουργία αρχείου διάγνωσης
+Registro dettagliato spento	Αναλυτική καταγραφή: ανενεργή
+Cancella il registro	Διαγραφή της καταγραφής
+Registro dettagliato cancellato	Αναλυτική καταγραφή: διαγράφηκε
 Controlla adesso	Έλεγχος τώρα
 Installa ora l'aggiornamento scaricato (e riapri)	Εγκατάσταση τώρα της ενημέρωσης που κατέβηκε (και επανεκκίνηση)
 Aggiornamenti del programma	Ενημερώσεις του προγράμματος
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Μπλοκαρισμένος ρότορας (δευτ�
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Αν δοθεί εντολή στον ρότορα και η θέση δεν αλλάζει για αυτόν τον χρόνο, το πρόγραμμα τον σταματά και ειδοποιεί. 0 = έλεγχος ανενεργός.
 Giro più lungo (secondi)	Μέγιστη διάρκεια περιστροφής (δευτερόλεπτα)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Μετά από αυτόν τον χρόνο ο ρότορας σταματά οπωσδήποτε. Οι αργοί ρότορες κάνουν μια στροφή σε 60–100 δευτερόλεπτα. 0 = έλεγχος ανενεργός.
-Rotore {0}	Ρότορας {0}
-Acceso	Ενεργός
 Tipo	Τύπος
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT σε αυτό το PC: στο YA-ROT πρέπει να είναι ενεργή η ακρόαση «PstRotator». Διακομιστής YA-ROT: θύρα 4533 για τον πρώτο ρότορα, 4534 για τον δεύτερο… Απομακρυσμένος σταθμός: περνά από την ίδια σύνδεση με τον πομποδέκτη (διακομιστής 0.6.5 ή νεότερος).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Σύντομο, π.χ. «HF» ή «144». Κενό = όνομα του τύπου· για τον απομακρυσμένο σταθμό, το όνομα που έχει οριστεί στον διακομιστή.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Γραμμή {0}: μη έγκυρο QTC
 QSO con troppo pochi campi	QSO με πολύ λίγα πεδία
 data/ora non valida	μη έγκυρη ημερομηνία/ώρα
 nominativo corrispondente non trovato	δεν βρέθηκε το διακριτικό του ανταποκριτή
-ERRORE	ΣΦΑΛΜΑ
-Avviso	Προειδοποίηση
 Nota	Σημείωση
 2 cifre (fonia)	2 ψηφία (φωνή)
 3 cifre (CW)	3 ψηφία (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Προειδοποίηση {0}
 Unità d'antenna: errore 	Μονάδα κεραίας: σφάλμα 
 Errore 	Σφάλμα 
 ACOM 600S (nuovi LPF)	ACOM 600S (νέα LPF)
-spento	σβηστός
 riavvio	επανεκκίνηση
 avvio	εκκίνηση
 servizio	σέρβις
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	μπάντα που δεν υποστηρίζ�
 indicare la porta dell'amplificatore	όρισε τη θύρα του ενισχυτή
 cambio porta	αλλαγή θύρας
 errore {0}: {1}	σφάλμα {0}: {1}
-chiusura	κλείσιμο
 connesso a {0} ({1})	συνδέθηκε στο {0} ({1})
  (senza DTR/RTS)	 (χωρίς DTR/RTS)
 {0} (apertura Win32: {1})	{0} (άνοιγμα Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	άνοιγμα του ρότορα
 rotore Hamlib chiuso	ο ρότορας Hamlib έκλεισε
 lettura posizione	ανάγνωση θέσης
 comando di posizione	εντολή θέσης
-chiuso	κλειστός
 Icom LAN: manca l'indirizzo della radio	Icom LAN: λείπει η διεύθυνση του πομποδέκτη
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: μη έγκυρη θύρα ελέγχου ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} δεν απαντά (σβηστός πομποδέκτης, λάθος διεύθυνση ή θύρα, απενεργοποιημένο LAN του πομποδέκτη)

@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	원격: 광대역 
 {0}: in attesa delle righe…	{0}: 줄 대기 중…
 Icom in rete: in attesa dello scopio…	네트워크 Icom: 스코프 대기 중…
 Nessuna radio con lo spettro	스펙트럼을 제공하는 무선기 없음
+Rotore {0}	로테이터 {0}
 Rotore {0}: {1}	로테이터 {0}: {1}
 Rotore: {0}	로테이터: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	원격 국의 로테이터: 설정 › 무선기에서 «IP-TRX-CTRL(원격 서버)» 연결이 필요합니다
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: 다이버시티는 사운드 카드 오디오로 동작하며 네트워크 무선기에서는 쓸 수 없습니다
 diversity con la radio	무선기와의 다이버시티
 ricezione CW dall'SDR	SDR의 CW 수신
+chiuso	닫힘
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	팬어댑터: SDRplay API가 설치되지 않았습니다(SDRplay 사이트에서 내려받을 수 있음)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	팬어댑터: 설정 › 무선기, 키어, 오디오에서 SDRplay를 켜세요
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 다이버시티: {0}(무선기 {1} dB, SDR {2} dB, 지연 {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	VHF 모듈 연결이 끊겼�
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	마크 뮤트: 스페이스만으로 디코딩합니다(디코더 A와 B. C를 골랐으면 A 표시). 톤이나 가운데를 다시 클릭하면 되돌아옵니다
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	스페이스 뮤트: 마크만으로 디코딩합니다(디코더 A와 B. C를 골랐으면 A 표시). 톤이나 가운데를 다시 클릭하면 되돌아옵니다
 Di nuovo su entrambi i toni	다시 두 톤 모두 사용
+spento	꺼짐
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	데이터베이스 없음({0}에 Master.dta, MASTER.SCP, 콜 히스토리를 넣거나 설정 › 최신 cty.dat 및 MASTER.SCP 내려받기)
 Banche dati: {0}	데이터베이스: {0}
 file troppo corto	파일이 너무 짧습니다
@@ -230,6 +233,9 @@ Amplificatore	앰프
 Accendi	켜기
 Ampli: impulso di accensione…	앰프: 전원 켜기 펄스…
 Ampli: impulso di accensione mandato	앰프: 전원 켜기 펄스를 보냈습니다
+Radio	무선기
+sì	예
+no	아니요
 Hamlib non trovata: {0}	Hamlib을 찾을 수 없습니다: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네트워크 Kenwood: 무선기 IP 주소가 없습니다(설정 › 무선기)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네트워크 Icom: 무선기 IP 주소가 없습니다(설정 › 무선기)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	가운데 맞춤: 연결된 무선기 없음
 Centra: nessun segnale RTTY agganciato	가운데 맞춤: 포착된 RTTY 신호 없음
 Segnale già centrato	신호가 이미 가운데에 있습니다
 Segnale centrato: era a {0} Hz dai toni	신호를 가운데로 맞췄습니다: 톤에서 {0} Hz 벗어나 있었습니다
+Trasmissione	송신
 Keyer CW non configurato (Impostazioni › Radio): {0}	CW 키어가 설정되지 않았습니다(설정 › 무선기): {0}
 In fonia i tasti F suonano i messaggi registrati	음성 모드에서는 F 키가 녹음된 메시지를 재생합니다
 TUNE: la radio remota ora non può trasmettere	TUNE: 원격 무선기가 지금은 송신할 수 없습니다
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} 대기열에 추가({1})
 Messaggio vocale: {0}	음성 메시지: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: WAV 파일 없음(버튼을 오른쪽 클릭하면 설정)
 Pitch CW letto dalla radio: {0} Hz	무선기에서 읽은 CW 피치: {0} Hz
+Ricezione CW	CW 수신
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW 디코더: {0} — 다시 시도 {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW 디코더를 쓸 수 없습니다: {0}(설정 › 무선기에서 오디오 입력을 확인하세요)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 동조됨: 마크 {0} Hz, 스페이스 {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	온라인 점수: contestonlinescore.com에는 프로필의 콜사인과 비밀번호가 필요합니다(설정 › 네트워크)
 In avvio	시작 중
 Spento	꺼짐
+Punteggio online	온라인 점수
 Punteggio online — {0}	온라인 점수 — {0}
 Punteggio online inviato: {0}	온라인 점수 보냄: {0}
 Punteggio online spento	온라인 점수 꺼짐
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	내보내기 실패: {0}
 Categoria: {0}	부문: {0}
 Salva il file di diagnosi	진단 파일 저장
 Audio	오디오
-sì	예
 Contest	콘테스트
 Banche dati	데이터베이스
-Radio	무선기
 File di diagnosi salvato: {0}	진단 파일 저장됨: {0}
 File di diagnosi non creato: {0}	진단 파일을 만들지 못했습니다: {0}
 Password	비밀번호
@@ -359,11 +366,17 @@ forse {0}	아마 {0}
 da verificare	확인 필요
 in QSO · 	교신 중 · 
 QSY a {0} kHz	{0} kHz로 QSY
+Log	로그
 inserimento di {0}	{0} 입력
 modifica di {0}	{0} 수정
 cancellazione di {0}	{0} 삭제
 modifica del QTC {0}	QTC {0} 수정
 cancellazione del QTC {0}	QTC {0} 삭제
+chiusura	닫기
+Registro dettagliato	상세 기록
+Interfaccia	인터페이스
+Stato	상태
+ERRORE	오류
 Annulla	취소
 Generale	공통
 Stazione	국
@@ -438,7 +451,6 @@ Trasmettitori	송신기
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	멀티 오퍼레이터용: ONE(멀티 싱글), TWO(멀티 투), UNLIMITED(멀티 멀티).
 Tempo	시간
 Solo se il regolamento prevede categorie a tempo.	규정에 시간별 부문이 있을 때만.
-Punteggio online	온라인 점수
 Invia il punteggio	점수 보내기
 Già acceso per tutti i contest (Impostazioni › Rete)	모든 콘테스트에서 이미 켜져 있음(설정 › 네트워크)
 Pubblica il punteggio di questo contest durante la gara	대회 중에 이 콘테스트의 점수 공개
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	�
 Tasto Invio	Enter 키
 Con Invio	Enter 동작
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM(N1MM 방식): Enter가 QSO 단계에 맞는 메시지를 보내고 마지막에 기록합니다. CT/QARTest 방식: 교환 정보가 완성되면 Enter로 기록하고, +는 TU를 보내고 기록합니다.
-Trasmissione	송신
 Ritardo PTT → CW (ms)	PTT → CW 지연(ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	PTT를 켠 뒤 첫 CW 부호까지의 대기 시간. 첫 글자가 잘리지 않게 합니다(무선기와 앰프 릴레이. 예: 50~100 ms).
 Ritardo PTT → RTTY (ms)	PTT → RTTY 지연(ms)
@@ -504,9 +515,8 @@ Manipolazione CW	CW 키잉
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = 무선기로 보내는 CW 톤(USB/AM/FM). cat = 지원되면 무선기가 CAT로 받아 CW를 송출.
 Tastiera CW via CAT	CAT을 통한 CW 키보드
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	CW = cat일 때 적용됩니다. Yaesu는 단어 단위로만 송신합니다. 각 단어는 스페이스를 누르거나 잠깐 멈추면 나갑니다. Icom, Kenwood, Elecraft는 한 글자씩도 받습니다.
-Registro dettagliato	상세 기록
-Scrivi cosa parte in CW via CAT, con tempi ed errori	CAT을 통해 CW로 나간 내용을 시간 및 오류와 함께 기록
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	diagnosi 폴더의 dettaglio.log 파일: 무선기 문제를 파악할 때 씁니다. 보통은 꺼 둡니다.
+Scrivi cosa fa il programma, con tempi ed errori	프로그램이 하는 일을 시각 및 오류와 함께 기록
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	진단 폴더의 dettaglio.log 파일: 문제를 이해하는 데 도움이 됩니다. 보통은 꺼 둡니다. 항목은 도움말 › 상세 기록에서 고릅니다.
 Porta CW / Winkeyer	CW / WinKeyer 포트
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	비움 = PTT가 다른 포트의 DTR/RTS이면 PTT 포트(예: COM5 인터페이스: DTR = CW, RTS = PTT), 아니면 CAT 포트.
 Velocità CW (WPM)	CW 속도(WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, 넓게(Hz)
 SSB, stretto (Hz)	SSB, 좁게(Hz)
 SSB, largo (Hz)	SSB, 넓게(Hz)
-Ricezione CW	CW 수신
 Decodificatore CW	CW 디코더
 Decodifica il CW dall'ingresso audio	오디오 입력에서 CW 디코딩
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	CWKey(IZ0JNY) 디코더: CW 모드에서 받은 텍스트가 «수신 텍스트» 패널에 나타납니다.
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	PC 마이크
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	PTT 동안 마이크를 무선기로 보내기(SSB, AM, FM만)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	음성 메시지(WAV), AFSK, TUNE은 어쨌든 네트워크 오디오로 갑니다. PTT와 CW는 항상 서버를 거칩니다: CW 방식(무선기 키어 또는 DTR/RTS)은 서버에서 고릅니다.
-Stato	상태
  · sul server: {0}	 · 서버 쪽: {0}
 STBY automatico	자동 STBY
 blocca la trasmissione del programma	프로그램 송신 차단
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	바뀐 규정이 없습니다.
 come il resto	나머지와 같게
 {0} (incluso, zero barrato)	{0}(포함됨, 사선 있는 0)
 Caratteri e dimensione	글꼴과 크기
-Interfaccia	인터페이스
 Menu, pannelli, pulsanti, finestre.	메뉴, 패널, 버튼, 창.
 Spaziatura fissa	고정폭
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	콜사인, 교환 정보 입력란, 로그, RTTY/CW 수신 텍스트. 사선 있는 0을 쓰려면 이를 지원하는 글꼴이 필요합니다(포함된 글꼴은 지원).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	{0} 존 {1}: 예상 {2
 {0} — accettata come scritta	{0} — 쓴 그대로 받아들임
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	프로그램이 제안한 값으로 아직 확인되지 않았습니다: 입력란에서 Space, Tab 또는 Enter로 확인하거나 다시 쓰세요
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	멀티 오퍼레이터: 주 스테이션이 응답하지 않습니다. 일련번호는 이 PC의 것이며 겹칠 수 있습니다
+Avviso	경고
 Rotella sopra una cifra = sintonizza la radio di quella cifra	숫자 위에서 휠 = 그 자릿수로 무선기 동조
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	클릭: 콘테스트의 다음 모드(HF에서는 RTTY도) · 오른쪽 클릭: 모든 모드(CW, SSB, RTTY, PSK, FT8, FT4, FM) · 또는 콜사인 입력란에 RTTY, CW, SSB…를 쓰고 Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	튜닝용 반송파(초는 설정 › 무선기). 다시 누르거나 ESC로 중지합니다.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	선택한 QSO 삭제
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	선택한 QSO 계산하지 않음 / 다시 계산(X-QSO)
 Nota per il QSO in corso…	현재 QSO의 메모…
 Mappa nei contest VHF: {0} — cambia	VHF 콘테스트의 지도: {0} — 변경
-no	아니요
 Visualizza	보기
 Moltiplicatori per banda e per modo…	밴드별·모드별 멀티플라이어…
 Ore di attività e pause…	운용 시간과 휴식…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	끌어서 QTC 폭 조절
 Trascina per allargare o stringere le colonne	끌어서 열 폭 조절
 Band map nascosta (Ctrl+A per mostrarla)	밴드맵 숨김(Ctrl+A로 표시)
 Band map visibile	밴드맵 표시
-Log	로그
 Testo RTTY/CW	RTTY/CW 텍스트
 Sinistra	왼쪽
 Centro	가운데
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	먼저 로그에서 QSO를 선택하세요
 {0}: non conta (X-QSO), resta nel log	{0}: 계산하지 않음(X-QSO), 로그에는 남음
 {0}: conta di nuovo	{0}: 다시 계산함
 Manuale PDF non trovato: {0}	PDF 설명서를 찾을 수 없습니다: {0}
+Acceso	켜짐
+Radio, PTT, rotori e amplificatore	무전기, PTT, 로테이터, 앰프
+CW, RTTY e audio	CW, RTTY, 오디오
+Cluster, rete e multi-operatore	클러스터, 네트워크, 멀티 오퍼레이터
+Panadapter e skimmer	파나어댑터와 스키머
+Contest, salvataggio e avvio	콘테스트, 저장, 시작
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	상세 기록 켜짐: 문제를 다시 일으킨 다음 도움말 › 진단 파일 만들기
+Registro dettagliato spento	상세 기록 꺼짐
+Cancella il registro	기록 삭제
+Registro dettagliato cancellato	상세 기록 삭제됨
 Controlla adesso	지금 확인
 Installa ora l'aggiornamento scaricato (e riapri)	내려받은 업데이트 지금 설치(하고 다시 열기)
 Aggiornamenti del programma	프로그램 업데이트
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	로테이터 걸림(초)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	로테이터에 지시했는데 이 시간 동안 위치가 바뀌지 않으면 프로그램이 정지시키고 알려 줍니다. 0 = 감시 꺼짐.
 Giro più lungo (secondi)	최장 회전 시간(초)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	이 시간이 지나면 로테이터는 무조건 멈춥니다. 느린 로테이터는 한 바퀴에 60~100초가 걸립니다. 0 = 감시 꺼짐.
-Rotore {0}	로테이터 {0}
-Acceso	켜짐
 Tipo	종류
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	이 PC의 YA-ROT: YA-ROT에서 «PstRotator» 수신을 켜야 합니다. YA-ROT 서버: 첫 번째 로테이터는 포트 4533, 두 번째는 4534… 원격 국: 무선기와 같은 연결을 씁니다(서버 0.6.5 이상).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	짧게, 예: «HF» 또는 «144». 비움 = 종류의 이름. 원격 국은 서버에 적힌 이름.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	{0}번 줄: 잘못된 QTC
 QSO con troppo pochi campi	항목이 너무 적은 QSO
 data/ora non valida	날짜/시각이 올바르지 않음
 nominativo corrispondente non trovato	상대국 콜사인을 찾을 수 없음
-ERRORE	오류
-Avviso	경고
 Nota	참고
 2 cifre (fonia)	2자리(음성)
 3 cifre (CW)	3자리(CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	경고 {0}
 Unità d'antenna: errore 	안테나 유닛: 오류 
 Errore 	오류 
 ACOM 600S (nuovi LPF)	ACOM 600S(새 LPF)
-spento	꺼짐
 riavvio	재시작
 avvio	시작
 servizio	서비스
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	KPA500이 지원하지 않는 밴드: {0}
 indicare la porta dell'amplificatore	앰프 포트를 지정하세요
 cambio porta	포트 변경
 errore {0}: {1}	오류 {0}: {1}
-chiusura	닫기
 connesso a {0} ({1})	{0}에 연결됨({1})
  (senza DTR/RTS)	 (DTR/RTS 없음)
 {0} (apertura Win32: {1})	{0}(Win32 열기: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	로테이터 열기
 rotore Hamlib chiuso	Hamlib 로테이터 닫힘
 lettura posizione	위치 읽기
 comando di posizione	위치 명령
-chiuso	닫힘
 Icom LAN: manca l'indirizzo della radio	Icom LAN: 무선기 주소 없음
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: 잘못된 제어 포트({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} 응답 없음(무선기가 꺼짐, 잘못된 주소나 포트, 무선기의 LAN이 꺼짐)

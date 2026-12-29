@@ -44,7 +44,7 @@ public sealed class MainLink : IDisposable
     public event Action<string>? SdrRevoke;
     public event Action? PanSpotsChanged;
 
-    public MainLink(int port = 0) { _port = port > 0 ? port : VhfLinkServer.Port; }
+    public MainLink(int port = 0) { Lost += () => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Programma principale", "collegamento perso"); _port = port > 0 ? port : VhfLinkServer.Port; }
 
     /// <summary>True se YA-CONTEST risponde sulla porta del collegamento (cioè è avviato).</summary>
     public static async Task<bool> MainRunningAsync(int port = 0, int timeoutMs = 1500)

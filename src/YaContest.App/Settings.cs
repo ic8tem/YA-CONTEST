@@ -80,8 +80,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string PttPort { get; set; } = "";       // PTT su DTR/RTS: vuoto = porta del CW (se il CW è su DTR/RTS) o del CAT  // cat | dtr | rts | vox
     public string CwKeyer { get; set; } = "none";   // none | dtr | rts | winkeyer
     public string CwCatPacing { get; set; } = "auto";   // tastiera CW via CAT: auto | letters | words
-    /// <summary>Registro dettagliato nella cartella diagnosi (dettaglio.log): cosa parte in CW via CAT, tempi ed errori.</summary>
+    /// <summary>Registro dettagliato nella cartella diagnosi (dettaglio.log): cosa fa il programma, con tempi ed errori.</summary>
     public bool VerboseLog { get; set; }
+    /// <summary>Argomenti del registro dettagliato (LogTopic); di serie tutti.</summary>
+    public int VerboseTopics { get; set; } = (int)LogTopic.All;
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere

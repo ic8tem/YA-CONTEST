@@ -80,7 +80,7 @@ Profilio aplanke:
 | `voce` | įrašytos raidės ir skaitmenys sudedamajam balsui |
 | `WAV` | balso pranešimų failai |
 | `contest` | importuoti varžybų aprašai (UDC) |
-| `diagnosi` | `errori.log` |
+| `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | atsisiųstas cty.dat (turi pirmenybę prieš programos failą) |
 | `regolamenti.json` | paskutinės nuostatų patikros rezultatas |
 
@@ -1549,7 +1549,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Neskaičiuoti / vėl skaičiuoti pažymėtą QSO (X-QSO); Pastaba vykstančiam QSO (Alt+N) |
 | Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Transiverio filtras siauras / platus (Ctrl+Shift+F); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
-| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1; paieška tekste Ctrl+F, kitas rezultatas F3), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos |
+| Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1; paieška tekste Ctrl+F, kitas rezultatas F3), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos; Išsamus žurnalas |
 
 ## 16. Spartieji klavišai
 
@@ -1654,10 +1654,18 @@ Klaidos rašomos į `errori.log` profilio aplanke `diagnosi` (**Aiuto › Apri c
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pagalba › Sukurti diagnostikos failą, siųsti kūrėjui…) jūsų pasirinktoje vietoje išsaugo zip archyvą, kuriame yra:
 
 - `sistema.txt`: versija, sistema, procesoriai, AVX2, garsas, DeepRTTY, DeepCW, varžybos, QSO, duomenų bazės, transiveris;
-- `errori.log` (ir `errori.log.1`);
+- `errori.log` (ir `errori.log.1`), `dettaglio.log`, `dettaglio-vhf.log`;
 - `impostazioni-senza-password.json`: nustatymai be slaptažodžių, raktų, el. pašto adresų, naudotojų ir adresų.
 
 Niekas nesiunčiama savaime: zip archyvą, jei norite, siunčiate jūs.
+
+### Išsamus žurnalas
+
+**Aiuto › Registro dettagliato › Acceso** (Pagalba › Išsamus žurnalas › Įjungta) rašo į `dettaglio.log` (aplankas `diagnosi`), ką daro programa, su laikais ir klaidomis. Iš pradžių jis išjungtas: įjunkite, pakartokite problemą ir sukurkite diagnostikos failą. Tame pačiame meniu pasirenkate temas (radijas, garsas, tinklas, panadapteris, varžybos) ir ištrinate žurnalą.
+
+Laikai yra UTC, o vienodos greta esančios eilutės skaičiuojamos. Lieka daugiausia 4 failai po 5 MB. Slaptažodžiai, raktai ir el. pašto adresai pašalinami, lokatorius sutrumpinamas iki 6 ženklų; šaukiniai ir išsiųsti pranešimai lieka.
+
+Jei programa neatsidaro, paleiskite ją su `--verboso`: ji įrašo viską nuo pirmos akimirkos, tik tą kartą. VHF modulis rašo į `dettaglio-vhf.log`.
 
 ### Dažnos problemos
 

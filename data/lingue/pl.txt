@@ -143,6 +143,7 @@ Remoto: banda larga — in attesa dello spettro dal server…	Zdalnie: szerokie 
 {0}: in attesa delle righe…	{0}: oczekiwanie na wiersze…
 Icom in rete: in attesa dello scopio…	Icom w sieci: oczekiwanie na skop…
 Nessuna radio con lo spettro	Żadnego radia z widmem
+Rotore {0}	Rotor {0}
 Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor stacji zdalnej: potrzebne połączenie «IP-TRX-CTRL (serwer zdalny)» w Ustawienia › Radio
@@ -164,6 +165,7 @@ SDRplay: in uso dal panadapter del modulo VHF (chiudilo lì per la ricezione CW 
 SDRplay: la diversity lavora con l'audio della scheda audio, non con la radio in rete	SDRplay: diversity działa z dźwiękiem karty dźwiękowej, nie z radiem w sieci
 diversity con la radio	diversity z radiem
 ricezione CW dall'SDR	odbiór CW z SDR
+chiuso	zamknięty
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay niezainstalowane (do pobrania ze strony SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: włącz SDRplay w Ustawienia › Radio, kluczownik i audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, opóźnienie {3} ms)
@@ -206,6 +208,7 @@ Modulo VHF scollegato: l'SDR è di nuovo libero qui	Moduł VHF odłączony: SDR 
 Mark escluso: si decodifica sul solo space (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Mark wyciszony: dekodowanie tylko na space (dekodery A i B; przy wybranym C widać A). Kliknij ponownie ton lub środek, aby go przywrócić
 Space escluso: si decodifica sul solo mark (decoder A e B; con C scelto si mostra A). Clic di nuovo sul tono o al centro per riprenderlo	Space wyciszony: dekodowanie tylko na mark (dekodery A i B; przy wybranym C widać A). Kliknij ponownie ton lub środek, aby go przywrócić
 Di nuovo su entrambi i toni	Znowu na obu tonach
+spento	wyłączony
 Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in {0} oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)	Brak bazy danych (umieść Master.dta, MASTER.SCP, call history w {0} albo Ustawienia › Pobierz aktualne cty.dat i MASTER.SCP)
 Banche dati: {0}	Bazy danych: {0}
 file troppo corto	plik zbyt krótki
@@ -230,6 +233,9 @@ Amplificatore	Wzmacniacz
 Accendi	Włącz
 Ampli: impulso di accensione…	PA: impuls włączający…
 Ampli: impulso di accensione mandato	PA: impuls włączający wysłany
+Radio	Radio
+sì	tak
+no	nie
 Hamlib non trovata: {0}	Nie znaleziono Hamlib: {0}
 Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwood w sieci: brak adresu IP radia (Ustawienia › Radio)
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom w sieci: brak adresu IP radia (Ustawienia › Radio)
@@ -249,6 +255,7 @@ Centra: nessuna radio collegata	Wyśrodkuj: brak podłączonego radia
 Centra: nessun segnale RTTY agganciato	Wyśrodkuj: brak uchwyconego sygnału RTTY
 Segnale già centrato	Sygnał już wyśrodkowany
 Segnale centrato: era a {0} Hz dai toni	Sygnał wyśrodkowany: był {0} Hz od tonów
+Trasmissione	Nadawanie
 Keyer CW non configurato (Impostazioni › Radio): {0}	Kluczownik CW nieskonfigurowany (Ustawienia › Radio): {0}
 In fonia i tasti F suonano i messaggi registrati	Na fonii klawisze F odtwarzają nagrane komunikaty
 TUNE: la radio remota ora non può trasmettere	TUNE: zdalne radio nie może teraz nadawać
@@ -257,6 +264,7 @@ F{0} in coda ({1})	F{0} w kolejce ({1})
 Messaggio vocale: {0}	Komunikat głosowy: {0}
 F{0}: nessun file WAV (tasto destro sul pulsante per le impostazioni)	F{0}: brak pliku WAV (prawy przycisk myszy na przycisku otwiera ustawienia)
 Pitch CW letto dalla radio: {0} Hz	Ton CW odczytany z radia: {0} Hz
+Ricezione CW	Odbiór CW
 Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekoder CW: {0} — ponowna próba {1}/5…
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekoder CW niedostępny: {0} (sprawdź wejście audio w Ustawienia › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY dostrojone: mark {0} Hz, space {1} Hz
@@ -285,6 +293,7 @@ Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punte
 Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)	Wynik online: contestonlinescore.com wymaga znaku i hasła profilu (Ustawienia › Sieć)
 In avvio	Uruchamianie
 Spento	Wyłączone
+Punteggio online	Wynik online
 Punteggio online — {0}	Wynik online — {0}
 Punteggio online inviato: {0}	Wynik online wysłany: {0}
 Punteggio online spento	Wynik online wyłączony
@@ -306,10 +315,8 @@ Esportazione non riuscita: {0}	Eksport nieudany: {0}
 Categoria: {0}	Kategoria: {0}
 Salva il file di diagnosi	Zapisz plik diagnostyczny
 Audio	Audio
-sì	tak
 Contest	Zawody
 Banche dati	Bazy danych
-Radio	Radio
 File di diagnosi salvato: {0}	Plik diagnostyczny zapisany: {0}
 File di diagnosi non creato: {0}	Nie utworzono pliku diagnostycznego: {0}
 Password	Hasło
@@ -359,11 +366,17 @@ forse {0}	może {0}
 da verificare	do sprawdzenia
 in QSO · 	w QSO · 
 QSY a {0} kHz	QSY na {0} kHz
+Log	Log
 inserimento di {0}	wpisanie {0}
 modifica di {0}	zmiana {0}
 cancellazione di {0}	usunięcie {0}
 modifica del QTC {0}	zmiana QTC {0}
 cancellazione del QTC {0}	usunięcie QTC {0}
+chiusura	zamykanie
+Registro dettagliato	Dziennik szczegółowy
+Interfaccia	Interfejs
+Stato	Stan
+ERRORE	BŁĄD
 Annulla	Anuluj
 Generale	Ogólne
 Stazione	Stacja
@@ -438,7 +451,6 @@ Trasmettitori	Nadajniki
 Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).	Dla multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).
 Tempo	Czas
 Solo se il regolamento prevede categorie a tempo.	Tylko jeśli regulamin przewiduje kategorie czasowe.
-Punteggio online	Wynik online
 Invia il punteggio	Wysyłaj wynik
 Già acceso per tutti i contest (Impostazioni › Rete)	Już włączone dla wszystkich zawodów (Ustawienia › Sieć)
 Pubblica il punteggio di questo contest durante la gara	Publikuj wynik tych zawodów w ich trakcie
@@ -491,7 +503,6 @@ Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.	Pu
 Tasto Invio	Klawisz Enter
 Con Invio	Po Enter
 ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.	ESM (jak N1MM): Enter wysyła komunikat właściwy dla etapu QSO, a na końcu loguje. Styl CT/QARTest: Enter loguje, gdy wymiana jest kompletna; + nadaje TU i loguje.
-Trasmissione	Nadawanie
 Ritardo PTT → CW (ms)	Opóźnienie PTT → CW (ms)
 Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).	Czas między zamknięciem PTT a pierwszym znakiem CW, żeby nie gubić pierwszych liter (radio i przekaźniki wzmacniacza; np. 50–100 ms).
 Ritardo PTT → RTTY (ms)	Opóźnienie PTT → RTTY (ms)
@@ -504,9 +515,8 @@ Manipolazione CW	Kluczowanie CW
 audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.	audio = ton CW do radia (w USB/AM/FM); cat = CW nadawane przez radio poleceniem CAT, jeśli obsługiwane.
 Tastiera CW via CAT	Klawiatura CW przez CAT
 Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.	Dotyczy CW = cat. Radia Yaesu nadają tylko całe słowa: każde słowo wychodzi po spacji lub po krótkiej przerwie. Icom, Kenwood i Elecraft przyjmują także pojedyncze litery.
-Registro dettagliato	Dziennik szczegółowy
-Scrivi cosa parte in CW via CAT, con tempi ed errori	Zapisuj, co wychodzi w CW przez CAT, z czasami i błędami
-File dettaglio.log nella cartella diagnosi: serve per capire un problema della radio. Di solito spento.	Plik dettaglio.log w folderze diagnostyki: pomaga ustalić przyczynę problemu z radiem. Zwykle wyłączony.
+Scrivi cosa fa il programma, con tempi ed errori	Zapisuje, co robi program, z czasami i błędami
+File dettaglio.log nella cartella diagnosi: serve per capire un problema. Di solito spento; gli argomenti si scelgono in Aiuto › Registro dettagliato.	Plik dettaglio.log w folderze diagnostyki: pomaga zrozumieć problem. Zwykle wyłączony; tematy wybiera się w Pomoc › Dziennik szczegółowy.
 Porta CW / Winkeyer	Port CW / Winkeyer
 Vuoto = la porta del PTT se il PTT è su DTR/RTS di un'altra porta (es. interfaccia su COM5: DTR = CW, RTS = PTT), altrimenti la porta del CAT.	Puste = port PTT, jeśli PTT jest na DTR/RTS innego portu (np. interfejs na COM5: DTR = CW, RTS = PTT), w przeciwnym razie port CAT.
 Velocità CW (WPM)	Prędkość CW (WPM)
@@ -539,7 +549,6 @@ Attorno ai toni (Tono mark e Shift qui sopra). In FSK il filtro lo centra la rad
 RTTY, largo (Hz)	RTTY, szeroki (Hz)
 SSB, stretto (Hz)	SSB, wąski (Hz)
 SSB, largo (Hz)	SSB, szeroki (Hz)
-Ricezione CW	Odbiór CW
 Decodificatore CW	Dekoder CW
 Decodifica il CW dall'ingresso audio	Dekoduj CW z wejścia audio
 Decodificatore di CWKey (IZ0JNY): in modo CW il testo ricevuto compare nel riquadro «Testo ricevuto».	Dekoder z CWKey (IZ0JNY): w CW odebrany tekst pojawia się w panelu «Tekst odebrany».
@@ -742,7 +751,6 @@ Su internet l'audio arriva a raffiche: 150 ms va bene quasi sempre; più alta = 
 Microfono del PC	Mikrofon PC
 Manda il microfono alla radio durante il PTT (solo SSB, AM, FM)	Wysyłaj mikrofon do radia podczas PTT (tylko SSB, AM, FM)
 I messaggi vocali (WAV), l'AFSK e il TUNE passano comunque dall'audio di rete. Il PTT e il CW passano sempre dal server: il metodo CW (keyer della radio o DTR/RTS) si sceglie sul server.	Komunikaty głosowe (WAV), AFSK i TUNE i tak idą przez audio sieciowe. PTT i CW zawsze przechodzą przez serwer: metodę CW (kluczownik radia lub DTR/RTS) wybiera się na serwerze.
-Stato	Stan
  · sul server: {0}	 · na serwerze: {0}
 STBY automatico	automatyczne STBY
 blocca la trasmissione del programma	blokuj nadawanie programu
@@ -1059,7 +1067,6 @@ Nessun regolamento cambiato.	Żaden regulamin się nie zmienił.
 come il resto	jak reszta
 {0} (incluso, zero barrato)	{0} (dołączona, przekreślone zero)
 Caratteri e dimensione	Czcionki i rozmiar
-Interfaccia	Interfejs
 Menu, pannelli, pulsanti, finestre.	Menu, panele, przyciski, okna.
 Spaziatura fissa	Stała szerokość
 Nominativi, campi dello scambio, log, testo ricevuto RTTY/CW. Per lo zero barrato serve un carattere che lo abbia (quello incluso sì).	Znaki, pola wymiany, log, odebrany tekst RTTY/CW. Przekreślone zero wymaga czcionki, która je ma (dołączona ma).
@@ -1154,6 +1161,7 @@ zona {0} {1}: attesa {2} ({3}) — accettata come scritta	strefa {0} {1}: oczeki
 {0} — accettata come scritta	{0} — przyjęto tak, jak wpisano
 Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo	Wartość zaproponowana przez program, jeszcze niepotwierdzona: Spacja, Tab lub Enter w polu potwierdza ją; można też wpisać ją od nowa
 Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi	Multi-op: główny nie odpowiada, numer kolejny pochodzi z tego PC i może się powtórzyć
+Avviso	Ostrzeżenie
 Rotella sopra una cifra = sintonizza la radio di quella cifra	Kółko myszy nad cyfrą = przestraja radio o tę cyfrę
 Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio	Kliknięcie: następna emisja zawodów, a na KF także RTTY · prawy przycisk: wszystkie emisje (CW, SSB, RTTY, PSK, FT8, FT4, FM) · albo wpisz RTTY, CW, SSB… w polu znaku i Enter
 Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.	Nośna do strojenia (sekundy w Ustawienia › Radio). Naciśnij ponownie lub ESC, aby zatrzymać.
@@ -1183,7 +1191,6 @@ Cancella QSO selezionato	Usuń zaznaczone QSO
 Non contare / conta di nuovo il QSO selezionato (X-QSO)	Nie licz / licz ponownie zaznaczone QSO (X-QSO)
 Nota per il QSO in corso…	Notatka do bieżącego QSO…
 Mappa nei contest VHF: {0} — cambia	Mapa w zawodach UKF: {0} — zmień
-no	nie
 Visualizza	Widok
 Moltiplicatori per banda e per modo…	Mnożniki według pasma i emisji…
 Ore di attività e pause…	Godziny aktywności i przerwy…
@@ -1219,7 +1226,6 @@ Trascina per allargare o stringere i QTC	Przeciągnij, aby poszerzyć lub zwęzi
 Trascina per allargare o stringere le colonne	Przeciągnij, aby poszerzyć lub zwęzić kolumny
 Band map nascosta (Ctrl+A per mostrarla)	Mapa pasma ukryta (Ctrl+A ją pokazuje)
 Band map visibile	Mapa pasma widoczna
-Log	Log
 Testo RTTY/CW	Tekst RTTY/CW
 Sinistra	Lewo
 Centro	Środek
@@ -1328,6 +1334,16 @@ Seleziona prima un QSO nel log	Najpierw zaznacz QSO w logu
 {0}: non conta (X-QSO), resta nel log	{0}: nie liczy się (X-QSO), zostaje w logu
 {0}: conta di nuovo	{0}: liczy się ponownie
 Manuale PDF non trovato: {0}	Nie znaleziono podręcznika PDF: {0}
+Acceso	Włączony
+Radio, PTT, rotori e amplificatore	Radio, PTT, rotory i wzmacniacz
+CW, RTTY e audio	CW, RTTY i dźwięk
+Cluster, rete e multi-operatore	Cluster, sieć i wielu operatorów
+Panadapter e skimmer	Panadapter i skimmer
+Contest, salvataggio e avvio	Zawody, zapis i uruchamianie
+Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Dziennik szczegółowy włączony: powtórz problem, potem Pomoc › Utwórz plik diagnostyczny
+Registro dettagliato spento	Dziennik szczegółowy wyłączony
+Cancella il registro	Usuń dziennik
+Registro dettagliato cancellato	Dziennik szczegółowy usunięty
 Controlla adesso	Sprawdź teraz
 Installa ora l'aggiornamento scaricato (e riapri)	Zainstaluj teraz pobraną aktualizację (i otwórz ponownie)
 Aggiornamenti del programma	Aktualizacje programu
@@ -1752,8 +1768,6 @@ Rotore bloccato (secondi)	Zablokowany rotor (sekundy)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jeśli rotor dostał polecenie, a pozycja nie zmienia się przez ten czas, program zatrzymuje go i ostrzega. 0 = kontrola wyłączona.
 Giro più lungo (secondi)	Najdłuższy obrót (sekundy)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Po tym czasie rotor i tak się zatrzymuje. Wolne rotory wykonują obrót w 60–100 sekund. 0 = kontrola wyłączona.
-Rotore {0}	Rotor {0}
-Acceso	Włączony
 Tipo	Typ
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT na tym PC: w YA-ROT trzeba włączyć nasłuch «PstRotator». YA-ROT serwer: port 4533 dla pierwszego rotora, 4534 dla drugiego… Stacja zdalna: korzysta z tego samego połączenia co radio (serwer 0.6.5 lub nowszy).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Krótka, np. «HF» lub «144». Puste = nazwa typu; dla stacji zdalnej nazwa wpisana na serwerze.
@@ -2022,8 +2036,6 @@ Riga {0}: QTC non valido	Wiersz {0}: nieprawidłowe QTC
 QSO con troppo pochi campi	QSO z za małą liczbą pól
 data/ora non valida	nieprawidłowa data/godzina
 nominativo corrispondente non trovato	nie znaleziono znaku korespondenta
-ERRORE	BŁĄD
-Avviso	Ostrzeżenie
 Nota	Uwaga
 2 cifre (fonia)	2 cyfry (fonia)
 3 cifre (CW)	3 cyfry (CW)
@@ -2411,7 +2423,6 @@ Avviso {0}	Ostrzeżenie {0}
 Unità d'antenna: errore 	Jednostka antenowa: błąd 
 Errore 	Błąd 
 ACOM 600S (nuovi LPF)	ACOM 600S (nowe LPF)
-spento	wyłączony
 riavvio	restart
 avvio	uruchamianie
 servizio	serwis
@@ -2458,7 +2469,6 @@ banda non gestita dal KPA500: {0}	pasmo nieobsługiwane przez KPA500: {0}
 indicare la porta dell'amplificatore	podaj port wzmacniacza
 cambio porta	zmiana portu
 errore {0}: {1}	błąd {0}: {1}
-chiusura	zamykanie
 connesso a {0} ({1})	połączono z {0} ({1})
  (senza DTR/RTS)	 (bez DTR/RTS)
 {0} (apertura Win32: {1})	{0} (otwarcie Win32: {1})
@@ -2594,7 +2604,6 @@ apertura del rotore	otwieranie rotora
 rotore Hamlib chiuso	rotor Hamlib zamknięty
 lettura posizione	odczyt pozycji
 comando di posizione	polecenie pozycji
-chiuso	zamknięty
 Icom LAN: manca l'indirizzo della radio	Icom LAN: brak adresu radia
 Icom LAN: porta di controllo non valida ({0})	Icom LAN: nieprawidłowy port sterowania ({0})
 {0}:{1} non risponde (radio spenta, indirizzo o porta sbagliati, LAN della radio disattivata)	{0}:{1} nie odpowiada (radio wyłączone, błędny adres lub port, wyłączona sieć LAN radia)

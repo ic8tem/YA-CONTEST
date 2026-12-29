@@ -202,16 +202,7 @@ jobs:
         if: matrix.gruppo == 'linux-x64' || matrix.gruppo == 'linux-arm64'
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libfontconfig1 libice6 libsm6 libx11-6 >/dev/null
-          bash tools/prova-pacchetto.sh "publish/YA-CONTEST-$V-$GRUPPO"
-          chmod +x native/ionotty/out/$GRUPPO/test_yartty && native/ionotty/out/$GRUPPO/test_yartty loop
-          # AppImage e .deb: si aprono e trovano le loro librerie
-          chmod +x publish/*.AppImage; publish/*.AppImage --appimage-extract-and-run --prova-pacchetto
-          sudo apt-get install -y ./publish/*.deb >/dev/null && ya-contest --prova-pacchetto && cat /etc/apt/sources.list.d/ya-contest.list
-      - name: Prova del pacchetto (Fedora e Arch)
-        if: matrix.gruppo == 'linux-x64'
-        run: |
-          docker run --rm -v "$PWD/publish:/p" fedora:latest sh -c 'dnf install -y -q /p/ya-contest-*.rpm >/dev/null && ya-contest --prova-pacchetto'
-          docker run --rm -v "$PWD/publish:/p" archlinux:latest sh -c '(pacman --disable-sandbox -Sy --noconfirm >/dev/null; pacman --disable-sandbox -U --noconfirm /p/ya-contest-*.pkg.tar.zst >/dev/null) && ya-contest --prova-pacchetto'
+          bash tools/prova-linux.sh "$GRUPPO" "$V"   # portatile, RTTY, AppImage, .deb; su x64 anche Fedora e Arch
       - name: Prova del pacchetto (Raspberry Pi 32 bit, emulato)
         if: matrix.gruppo == 'linux-armv7l'
         continue-on-error: true   # .NET sotto qemu a volte si blocca: la prova informa, non ferma

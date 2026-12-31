@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radio tertinggal di AM: dikembalikan 
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — daftar IOTA tidak ada (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Daftar IOTA tidak ada: unduh groups.json dan dxcc_matches_one_iota.json dari iota-world.org (Downloads) lalu taruh di {0} — Pengaturan › Basis data
+fine	akhir
+pausa	jeda
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: sisa 2 menit, lalu jeda {1}
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: sesi selesai, kembali pada {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: jeda selesai, band bebas lagi
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Jam aktivitas habis ({0} jam): QSO mulai sekarang mungkin tidak dihitung — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Sisa {0} menit aktivitas dari {1} jam — Ctrl+O untuk jeda
 Nessun QSO di prova da archiviare	Tidak ada QSO uji untuk diarsipkan
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (salinan cadangan: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO dikirim lewat UDP (QLog sendiri membuang yang sudah ada)
 In trasmissione: QSY bloccato	Sedang memancar: QSY diblokir
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Perekam aktif: satu file audio untuk setiap QSO, bisa diputar ulang dengan klik kanan di log
+Registratore: {0}	Perekam: {0}
+Audio del QSO non salvato: {0}	Audio QSO tidak tersimpan: {0}
+L'audio di questo QSO è ancora in registrazione	Audio QSO ini masih direkam
+Nessuna registrazione per questo QSO	Tidak ada rekaman untuk QSO ini
+Sta trasmettendo: riascolta dopo	Sedang memancar: putar ulang nanti
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Keluaran yang dipilih menuju radio: pilih headphone PC di Pengaturan › Radio, keyer, dan audio › Audio
+Riascolto non riuscito: {0}	Gagal memutar ulang: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: alamat dan port server belum diisi (Pengaturan › Radio › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: belum dipasangkan. Pengaturan › Radio › IP-TRX-CTRL: tulis nomor yang ditampilkan server lalu tekan «Pasangkan»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: audio headphone tidak tersedia (pustaka yadenoise tidak ada); audio hanya menuju dekoder
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotator {0}: {1}
 Rotore: {0}	Rotator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotator stasiun jarak jauh: perlu koneksi «IP-TRX-CTRL (server jarak jauh)» di Pengaturan › Radio
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: dihentikan, posisinya tidak berubah selama {1} detik. Periksa motor, rem, dan antena
+Rotore {0}: non si muove, ripeto il comando	Rotator {0}: tidak bergerak, perintah dikirim ulang
 Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: dihentikan, sudah berputar lebih dari {1} detik
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: {1}° berada di sektor terlarang, atau jalurnya melintasi sektor itu
 Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: {1}° di luar rentang putaran
@@ -169,6 +183,11 @@ chiuso	ditutup
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay belum terpasang (unduh dari situs SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: aktifkan SDRplay di Pengaturan › Radio, keyer, dan audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, tunda {3} ms)
+Spot di questa stazione	Spot stasiun ini
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} men-spot Anda di {1}, padahal Anda memanggil di {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} men-spot Anda sebagai {1} di {2}: callsign salah, ulangi lebih sering
+L'RBN ti sente: {0} su {1}, {2} dB	RBN mendengar Anda: {0} di {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} men-spot Anda di {1} {2}
 QSY non fatto: in trasmissione	QSY tidak dilakukan: sedang memancar
 Sked con {0}	Sked dengan {0}
 nessun rotore configurato	rotator belum dikonfigurasi
@@ -319,8 +338,6 @@ Contest	Kontes
 Banche dati	Basis data
 File di diagnosi salvato: {0}	File diagnosis disimpan: {0}
 File di diagnosi non creato: {0}	File diagnosis tidak dibuat: {0}
-Password	Kata sandi
-Email	Email
 Salva {0}	Simpan {0}
 Salvato {0}	{0} disimpan
 Importa log Cabrillo o ADIF nel contest aperto	Impor log Cabrillo atau ADIF ke kontes yang dibuka
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Nomor berlanjut saat berganti band.
 Per l'intestazione dei log	Untuk header log
 Nome	Nama
+Email	Email
 Club	Klub
 Operatori (multi-op)	Operator (multi-op)
 Sezione del contest (file EDI)	Seksi kontes (file EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Campuran (% audio yang dibersihkan)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = hanya audio bersih (derau di antara kata −20…−25 dB, tetapi pada sinyal lemah suara ikut hilang); 70 (disarankan) = derau −10 dB tanpa mengurangi kejelasan; 50 = −6 dB.
 Riserva audio (ms)	Cadangan audio (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Lebih tinggi = lebih sedikit celah pada audio tetapi tunda lebih lama. 30 ms hampir selalu cukup.
+Registratore dei QSO	Perekam QSO
+salva l'audio di ogni QSO, da riascoltare dal log	menyimpan audio setiap QSO, bisa diputar ulang dari log
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Mengambil audio dari masukan di atas (atau dari audio jaringan radio). File WAV disimpan dalam folder di samping log, sekitar 0,4 MB per QSO. Klik kanan di log: Putar ulang QSO ini.
+Da quanti secondi prima	Mulai berapa detik sebelumnya
+Secondi di audio prima della registrazione del QSO nel log.	Detik audio sebelum QSO dicatat di log.
+Fino a quanti secondi dopo	Sampai berapa detik sesudahnya
+Spazio massimo per ogni log (GB)	Ruang maksimum per log (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Bila melebihi ruang ini, rekaman tertua dari log tersebut dihapus.
 Schermo	Layar
 Disegno software	Gambar perangkat lunak
 Disegno software (PC/schede video vecchie)	Gambar perangkat lunak (PC/kartu video lama)
@@ -781,6 +807,11 @@ Colore degli spazi	Warna celah
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB atau #RRGGBB, mis. #3338B000 (hijau transparan).
 Spazio minimo CW/RTTY/digitali (Hz)	Celah minimum CW/RTTY/digital (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Celah minimum SSB/AM/FM (Hz)
+Voci in SSB	Suara di SSB
+segnala «SSB?» dove il panadapter vede una voce	menandai «SSB?» di tempat panadapter melihat suara
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Hanya melihat spektrum, tanpa mendengarkan: panadapter harus terbuka. Klik pada tanda memindahkan radio ke frekuensi itu.
+Il segno SSB? svanisce dopo (s)	Tanda SSB? memudar setelah (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Detik sejak suara terakhir; muncul lagi jika ada yang berbicara lagi.
 Altri programmi	Program lain
 Messaggi UDP come N1MM	Pesan UDP seperti N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo dan spot (QSO keluar lewat jalur pengiriman di bawah)
@@ -894,7 +925,7 @@ Regole di trasmissione	Aturan pemancaran
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Otomatis = menurut peraturan kontes yang dibuka dan kategorinya (multi-single, multi-two, multi-multi).{0} Pilihan lain memaksakan satu aturan.
 Trasmettitore	Pemancar
 Macro e messaggi vocali	Makro dan pesan suara
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Makro {0}  ·  * = callsign saya, ! = callsign lawan, # = nomor urut, {EXCH} = exchange, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Makro {0}  ·  * = callsign saya, ! = callsign lawan, # = nomor urut, {EXCH} = exchange, {LOG} = catat QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < lebih cepat, > lebih lambat
 A capo automatico	Baris baru otomatis
 A capo prima e dopo ogni macro RTTY (consigliato)	Baris baru sebelum dan sesudah setiap makro RTTY (disarankan)
@@ -916,6 +947,8 @@ File WAV	File WAV
 Il file scelto viene copiato nella cartella WAV: {0}	File yang dipilih disalin ke folder WAV: {0}
 composta	rangkaian
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Suara rangkaian: setelah file, callsign dieja huruf demi huruf dengan rekaman di folder «voce»
+registra	catat
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: tombol mengirim pesan dan mencatat QSO (juga tanpa file WAV, jika salamnya Anda ucapkan sendiri)
 Scegli il file WAV	Pilih file WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Dengarkan uji di kartu suara bawaan, tanpa PTT, dengan volume, filter, dan kompresor yang dipilih di sini
 Ascolto non riuscito: {0}	Pemutaran gagal: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Huruf, angka, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	setelah klik pada log, tab, atau peta kembali ke kolom callsign
 Tasti rapidi	Tombol pintas
 Informazioni e crediti	Informasi dan kredit
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger untuk kontes HF dan VHF.\nPerangkat lunak bebas: GNU General Public License v3.0 atau yang lebih baru. Tanpa jaminan.\n\nKREDIT\n• Mesin RTTY: IonoTTY dari OK2ZAW (GPL-3). Dekoder C: DeepRTTY dari e04, dijalankan seperti di IonoSpotter (GPL-3).\n• Dekoder CW: CWKey dari IZ0JNY (GPL-3), dikembangkan bersama IC8TEM; jaringan DeepCW dari e04 (MIT).\n• Rotator dan CALL3: gagasan dan driver dari YA-ROT karya IC8TEM (GPL-3).\n• CAT dan rotator: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domain publik / MIT-0).\n• Peredam derau di SSB: RNNoise 0.1.1 dari Jean-Marc Valin, Xiph.Org, dan Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Antarmuka: Avalonia (MIT). Font: Inter dan Roboto Mono (SIL Open Font License).\n• Aturan kontes: dari peraturan resmi penyelenggara (lihat docs/CONTEST.md).\n• Inspirasi: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Terima kasih kepada: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinisi bertanda 'perlu diverifikasi' harus dibandingkan dengan peraturan resmi sebelum dipakai dalam lomba.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger untuk kontes HF dan VHF.\nPerangkat lunak bebas: GNU General Public License v3.0 atau yang lebih baru. Tanpa jaminan.\n\nKREDIT\n• Mesin RTTY: IonoTTY dari OK2ZAW (GPL-3). Dekoder C: DeepRTTY dari e04, dijalankan seperti di IonoSpotter (GPL-3).\n• Dekoder CW: CWKey dari IZ0JNY (GPL-3), dikembangkan bersama IC8TEM; jaringan DeepCW dari e04 (MIT).\n• Rotator dan CALL3: gagasan dan driver dari YA-ROT karya IC8TEM (GPL-3).\n• CAT dan rotator: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domain publik / MIT-0).\n• Peredam derau di SSB: RNNoise 0.1.1 dari Jean-Marc Valin, Xiph.Org, dan Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Peta: Natural Earth (domain publik). Call area: YA-PROP dari IC8TEM (GPL-3) dan situs Tim Makins EI8IC.\n• Antarmuka: Avalonia (MIT). Font: Inter dan Roboto Mono (SIL Open Font License).\n• Aturan kontes: dari peraturan resmi penyelenggara (lihat docs/CONTEST.md).\n• Inspirasi: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Terima kasih kepada: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinisi bertanda 'perlu diverifikasi' harus dibandingkan dengan peraturan resmi sebelum dipakai dalam lomba.
 RBN digitali	RBN digital
 Regolamenti cambiati	Peraturan yang berubah
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Belum ada pemeriksaan: Bantuan › Periksa peraturan sekarang (pertama kali hanya mencatat keadaan awal).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Label tombol
 File WAV (copiato nella cartella WAV)	File WAV (disalin ke folder WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Dengarkan uji di kartu suara bawaan, tanpa PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = callsign saya · ! = callsign lawan · # = nomor urut · {EXCH} = exchange · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Catat juga QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = callsign saya · ! = callsign lawan · # = nomor urut · {EXCH} = exchange · {LOG} = catat QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < lebih cepat · > lebih lambat
  · {CR} = a capo	 · {CR} = baris baru
 Tutte le macro…	Semua makro…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Tidak ada masalah.
 Tutte le bande	Semua band
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: pilih QSO di log (klik ganda pada log untuk mengeditnya)
 {0} s  bianco {1}%	{0} s  putih {1}%
+Dove mi sentono (RBN)	Di mana saya terdengar (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster tidak terhubung: pilih node dengan spot RBN di Pengaturan › Jaringan.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Tidak ada skimmer yang mendengar Anda dalam 15 menit terakhir. Panggil CQ di CW atau RTTY dan periksa apakah node mengirim spot RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmer yang mendengar Anda dalam 15 menit terakhir dan median kekuatan sinyal; batang menunjukkan 3 jam terakhir. Skimmer hanya mengulang spot yang sama kira-kira setiap 10 menit.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} tombol)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter mengirim pesan yang tepat untuk tahap QSO dan mencatat di akhir. Mati: Enter hanya mencatat
+ESM acceso: Invio manda i messaggi e registra	ESM aktif: Enter mengirim pesan dan mencatat
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM mati: Enter mencatat QSO bila exchange lengkap
+scambio incompleto: messaggio non mandato e QSO non registrato	exchange belum lengkap: pesan tidak dikirim dan QSO tidak dicatat
 In fonia chiedi i QTC a voce	Di phone, tanyakan QTC dengan suara
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Masih bisa {0} lagi dengan {2} — Ctrl+Z menerima, Shift+Alt+Q menanyakan «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: Anda bisa meneruskan {0} ke {1} — Ctrl+Z menyiapkan seri
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Salin kontes ini ke log stasiun
 Invia tutto il log a Club Log	Kirim seluruh log ke Club Log
 Invia tutto il log a QLog	Kirim seluruh log ke QLog
 Verifica del regolamento…	Pemeriksaan peraturan…
+Statistiche e verifica dei log…	Statistik dan verifikasi log…
 Esci	Keluar
 Modifica	Edit
 Annulla ultima modifica al log	Batalkan perubahan terakhir pada log
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Catatan untuk QSO yang sedang berlangsung…
 Mappa nei contest VHF: {0} — cambia	Peta pada kontes VHF: {0} — ganti
 Visualizza	Tampilan
 Moltiplicatori per banda e per modo…	Multiplier per band dan per mode…
+Aperture di banda (dagli spot)…	Pembukaan band (dari spot)…
+Dove mi sentono (RBN)…	Di mana saya terdengar (RBN)…
 Ore di attività e pause…	Jam aktivitas dan jeda…
 Andamento del rate…	Perkembangan rate…
 Band map: mostra / nascondi	Bandmap: tampilkan / sembunyikan
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Edit QSO terpilih
 Cancella QTC selezionato	Hapus QTC terpilih
 Conta di nuovo il QSO selezionato	Hitung lagi QSO terpilih
 Non contare il QSO selezionato (X-QSO)	Jangan hitung QSO terpilih (X-QSO)
+■ Ferma il riascolto	■ Hentikan putar ulang
+▶ Riascolta questo QSO	▶ Putar ulang QSO ini
+Apri la cartella delle registrazioni	Buka folder rekaman
    (non previsto dal regolamento: QSO a 0 punti)	   (tidak ada di peraturan: QSO bernilai 0 poin)
 Tema	Tema
   (scuro)	  (gelap)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY, dan audio
 Cluster, rete e multi-operatore	Cluster, jaringan, dan multi-operator
 Panadapter e skimmer	Panadapter dan skimmer
 Contest, salvataggio e avvio	Kontes, penyimpanan, dan awal program
+Tutti gli spot e la band map	Semua spot dan band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Catatan terperinci aktif: ulangi masalahnya, lalu Bantuan › Buat file diagnosis
 Registro dettagliato spento	Catatan terperinci nonaktif
 Cancella il registro	Hapus catatan
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Tambah jeda
 Modifica pausa	Edit jeda
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Awal dan akhir dalam UTC, dipisah tanda hubung: «hh/bb jj:mm - hh/bb jj:mm» (atau cukup «jj:mm - jj:mm»). Akhir kosong = jeda sedang berlangsung. Setelah titik koma boleh ada catatan.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Jeda tidak valid: tulis «hh/bb jj:mm - hh/bb jj:mm»
+Aperture di banda (dagli spot)	Pembukaan band (dari spot)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Cluster tidak terhubung: tanpa spot tidak ada yang bisa ditampilkan.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Callsign stasiun belum diisi: tidak diketahui dari benua mana Anda mendengar.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Stasiun berbeda yang terdengar dari {0} dalam 10 menit terakhir; batang menunjukkan 3 jam terakhir. Disorot: band terbuka (minimal {1} stasiun).
 Elenco	Daftar
 Tara qui	Kalibrasi di sini
 Riapri	Buka lagi
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate 10 QSO
 Ingrandisci (anche Ctrl + rotella)	Perbesar (juga Ctrl + roda mouse)
 Riduci (anche Ctrl + rotella)	Perkecil (juga Ctrl + roda mouse)
 Filtri	Filter
+Mostra i collegati sulla loro frequenza	Tampilkan yang sudah dihubungi di frekuensinya
+Tieni i collegati per	Simpan yang sudah dihubungi selama
+30 minuti	30 menit
+1 ora	1 jam
+2 ore	2 jam
+tutto il contest	sepanjang kontes
+Segnala le voci viste sul panadapter (SSB?)	Tandai suara yang terlihat di panadapter (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Beri tahu bila saya di-spot (juga dengan frekuensi atau callsign yang salah)
+Scarta gli spot FT8 e FT4	Buang spot FT8 dan FT4
 Nascondi i doppi	Sembunyikan dupe
 Nascondi i già collegati (banda e modo)	Sembunyikan yang sudah dihubungi (band dan mode)
 Solo moltiplicatori	Hanya multiplier
@@ -1852,6 +1914,39 @@ Radio remota	Radio jarak jauh
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner antena: radio tidak menyatakannya, atau server lebih lama dari 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Tuner antena aktif: klik untuk melewatinya
 Accordatore d'antenna escluso: clic per inserirlo	Tuner antena tidak aktif: klik untuk mengaktifkannya
+Il contest aperto	Kontes yang sedang dibuka
+Una cartella di log (Cabrillo, EDI, .yalog)	Folder berisi log (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Perbandingan 2–4 log dari kontes yang sama (milik Anda atau orang lain)
+Una pagina per ogni stazione	Satu halaman untuk setiap stasiun
+Crea le pagine	Buat halaman
+Apri la pagina	Buka halaman
+Statistiche e verifica dei log	Statistik dan verifikasi log
+Riconosci dai log	Kenali dari log
+Scegli…	Pilih…
+Cartella coi log del contest	Folder berisi log kontes
+Cartella dei log:	Folder log:
+Contest:	Kontes:
+Inizio del contest (UTC):	Awal kontes (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Kosong = QSO di luar waktu tidak diperiksa.
+Differenza d'orario (min):	Selisih waktu (menit):
+Ammessa fra i due log.	Yang diizinkan antara kedua log.
+Penalità per QSO errato:	Penalti per QSO salah:
+Punti tolti in più, in multipli di quelli del QSO.	Poin tambahan yang dikurangi, dalam kelipatan poin QSO tersebut.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Setiap QSO dicari di log lawan bicara. Laporan berisi kesalahan disimpan di folder «rapporti-privati»: jangan dipublikasikan, kirim kepada masing-masing laporannya sendiri.
+Scegli i log…	Pilih log…
+Da 2 a 4 log dello stesso contest	2 sampai 4 log dari kontes yang sama
+Log da confrontare:	Log yang dibandingkan:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Misalnya log Anda tahun lalu, atau log teman.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Halaman ini memuat callsign dan waktu dari log yang dibandingkan: jika bukan milik Anda, publikasikan hanya bila pembuatnya setuju.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Halaman bisa dibuka tanpa Internet dan dapat ditaruh apa adanya di ruang web mana pun. Tidak berisi e-mail, alamat, atau lokator yang tepat, hanya kotak grid (JN70).
+Scegli almeno due log.	Pilih minimal dua log.
+Confronto dei log in corso…	Sedang membandingkan log…
+Pagina pronta: {0}. {1}.	Halaman siap: {0}. {1}.
+Scegli prima la cartella dei log.	Pilih dulu folder log.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Tanggal mulai tidak valid: tulis seperti 2027-01-09 12:00.
+Controllo dei log in corso…	Sedang memeriksa log…
+Pagina pronta: {0} QSO.	Halaman siap: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Halaman siap: {0} log, {1} QSO, {2} dibatalkan. {3}.
 Il contest è iniziato	Kontes sudah dimulai
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Di log {0} sebelum kontes mulai ({1} UTC).\n\nJika diarsipkan, QSO itu keluar dari log dan nomor urut mulai lagi dari 001. Salinan lengkap log tetap di disk, di samping aslinya. QSO yang dibuat setelah kontes mulai tetap di log dengan nomor yang sudah dikirim.
 c'è 1 QSO fatto	ada 1 QSO yang dibuat
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Panduan: bab tentang panel ini
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klik di tengah antara kedua jejak = penalaan (AFC dalam ±60 Hz) · klik satu nada = membisukannya jika ada QRM (sekali lagi atau di tengah = mengembalikannya) · klik kanan = nada HAM · roda = lebar · Ctrl+roda = kecerahan · Shift+roda = kontras
 in ascolto	mendengarkan
 non collegabile	tidak dapat dihubungi
+{0} m: fino alle {1} ({2})	{0} m: sampai {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: jeda sampai {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (hari belum ditetapkan)
 {0} (passata)	{0} (sudah lewat)
 solo stazioni di {0}	hanya stasiun dari {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (per pemancar)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Pergantian band paling banyak: {0} per jam menurut jam dinding{1}
  per trasmettitore	 per pemancar
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: paling lama {1} menit sejak QSO pertama, lalu jeda {2} menit; QSO di band lain menutup sesi
 Limiti provvisori: da confermare sul regolamento ufficiale	Batas sementara: perlu dikonfirmasi pada peraturan resmi
-pausa	jeda
 oltre le {0} pause ammesse	melebihi {0} jeda yang diizinkan
 troppo corta (meno di {0} minuti)	terlalu pendek (kurang dari {0} menit)
 inizio	awal
 prima del primo QSO	sebelum QSO pertama
 prima del primo QSO, troppo corta	sebelum QSO pertama, terlalu pendek
-fine	akhir
 dopo l'ultimo QSO	setelah QSO terakhir
 dopo l'ultimo QSO, troppo corta	setelah QSO terakhir, terlalu pendek
 pausa in corso, già valida	jeda berlangsung, sudah sah
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	baris {0}: {1} tidak ada di MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	baris {0}: QSO {1} {2} sudah dikirim sebagai QTC
 unico, non in MASTER.SCP	unik, tidak ada di MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	tidak ada di MASTER.SCP (dihubungi {0} kali)
+simile a {0}, collegato {1} volte	mirip {0}, dihubungi {1} kali
 unico (MASTER.SCP non caricato)	unik (MASTER.SCP tidak dimuat)
 zona {0} {1}, attesa {2} ({3})	zona {0} {1}, seharusnya {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, di QSO lain {2}
 sezione {0}, attesa {1} ({2})	seksi {0}, seharusnya {1} ({2})
 {0} {1} non in elenco	{0} {1} tidak ada di daftar
 sezione	seksi
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategori: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategori «{0}» tidak cocok dengan kategori mana pun di kontes ini: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Daya yang dikirim {0} W, kategori {1} (maks. {2} W): periksa daya di data stasiun atau kategorinya ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO tidak diizinkan: {1} (mis. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO perlu diperiksa: {1} (mis. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO di luar segmen: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Aktivitas: {0} jam{1}, {2} jeda minimal {3} menit{4}.
  su {0} ammesse	 dari {0} yang diizinkan
 , {0} periodi di attività	, {0} periode aktivitas
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: sesi {1} menit dan jeda {2} dipatuhi.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO selama jeda wajib {2} menit (mis. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Operator tunggal: {0} QSO berselang-seling di dua band dalam menit yang sama, seolah memancar di dua band sekaligus (mis. {1}). Operator tunggal boleh berganti band kapan saja, tetapi satu band pada satu waktu.
 Regola dei 10 minuti rispettata.	Aturan 10 menit dipatuhi.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Aturan 10 menit: {0} QSO di band lain sebelum 10 menit (mis. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Lebih dari {0} pergantian band 
  entro {0} giorni dalla fine	 dalam {0} hari setelah selesai
 Invio del log ({0}): {1} {2}.{3}	Pengiriman log ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO tidak diizinkan oleh peraturan
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m dalam jeda wajib sampai {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz di luar kontes
 {0} ammesso solo in {1}	{0} hanya diizinkan di {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} seharusnya mengirim nomor urut, bukan «{1}» — diterima seperti tertulis
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Multiplier UDC tidak didukung: {0}
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact dengan tabel jarak tidak dikonversi ({0}): ditetapkan perhitungan km IARU, perlu diverifikasi.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: entri tidak dikonversi '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact tidak dikonversi: {0}. Dipakai 1 poin.
+Password	Kata sandi
 Riga {0}: QTC non valido	Baris {0}: QTC tidak valid
 QSO con troppo pochi campi	QSO dengan kolom terlalu sedikit
 data/ora non valida	tanggal/jam tidak valid
 nominativo corrispondente non trovato	callsign lawan tidak ditemukan
 Nota	Catatan
 2 cifre (fonia)	2 angka (phone)
-3 cifre (CW)	3 angka (CW)
+3 cifre (CW, RTTY)	3 angka (CW, RTTY)
 {0} cifre	{0} angka
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	kode mode {0} memerlukan RST dikirim {1} dan diterima {2}, di log tertulis «{3}» dan «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Lokator stasiun berbeda antarband ({0}): di kontes IARU Region 1 Anda beroperasi dari satu lokator sepanjang kontes.
 Nominativo della stazione diverso fra le bande ({0}).	Callsign stasiun berbeda antarband ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Lokator berbeda antarband: {0}. Robot membandingkan log: periksa mana yang benar.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Hampir sama dengan {0}, dihubungi dari lokator yang sama {1}: apakah salah satunya salah salin?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Baris «[Remarks]» sebelum QSO tidak ada: beberapa robot memintanya walaupun kosong.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Ada baris kosong di dalam header: beberapa robot berhenti di situ.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Baris lebih dari 75 karakter ({0}): format hanya menerima 75 dan sisanya bisa hilang.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Karakter yang tidak boleh ada di file ({0}), baris {1}: menjadi «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Huruf beraksen atau tanda khusus di baris {0}: beberapa robot salah membacanya, lebih baik tanpa aksen.
+«{0}» compare {1} volte nell'intestazione.	«{0}» muncul {1} kali di header.
+Parole chiave non previste nell'intestazione: {0}.	Kata kunci tak terduga di header: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Urutan header berbeda dari urutan format («{0}» setelah «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Baris pertama «[REG1TEST;1]» tidak ada: robot tidak mengenali file.
 Manca il nominativo della stazione (PCall).	Callsign stasiun tidak ada (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Callsign stasiun «{0}» tidak valid (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Callsign kosong.
 Nominativo «{0}» non ha la forma di un nominativo.	Callsign «{0}» tidak berbentuk callsign.
 QSO con il proprio nominativo.	QSO dengan callsign sendiri.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Callsign «{0}» berbentuk lokator: kolomnya tertukar?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Callsign {0} karakter: format hanya menerima 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Callsign belum pernah terlihat; dari {0} yang dikenal adalah {1}: salah salin?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Dupe tidak ditandai: {0} sudah dihubungi pukul {1} di band ini. Robot menghapusnya dan bisa memberi penalti.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Dupe (sudah ada pukul {0}), ditandai D dengan 0 poin: tidak masalah.
 Doppio con punti: deve valere 0.	Dupe dengan poin: harus bernilai 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Jarak {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Jarak {0} km tidak lazim di {1}: periksa lokator {2}.
 Punti scritti {0}, ricalcolati {1}.	Poin tertulis {0}, dihitung ulang {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokator {0} belum pernah terlihat untuk {1}: biasanya {2} ({3} dari {4} kali).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokator di log {0}, di basis data {1}: mungkin salah salin.
  (quadrato diverso)	 (grid berbeda)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frekuensi {0} kHz di luar semua band amatir.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP ke {
 Indirizzo UDP non valido.	Alamat UDP tidak valid.
 Log di QLog trovato: {0} (schema {1}).	Log QLog ditemukan: {0} (skema {1}).
 Locatore non valido: {0}	Lokator tidak valid: {0}
+fuori dall'orario del contest	di luar waktu kontes
+banda non prevista dal contest	band tidak termasuk dalam kontes
+QSO col proprio nominativo	QSO dengan callsign sendiri
+{0}: scritto {1}, trasmesso {2}	{0}: ditulis {1}, dikirim {2}
+confermato	dikonfirmasi
+non verificabile	tidak dapat diverifikasi
+nominativo errato	callsign salah
+scambio errato	exchange salah
+non nell'altro log	tidak ada di log lawan
+banda diversa	band berbeda
+orario diverso	waktu berbeda
+non ammesso	tidak diizinkan
+{0} — {1}: rapporto del controllo	{0} — {1}: laporan pemeriksaan
+QSO nel log: {0}	QSO di log: {0}
+Punteggio dichiarato: {0}	Skor yang diklaim: {0}
+Punteggio ricalcolato: {0}	Skor hitung ulang: {0}
+Punteggio dopo il controllo: {0}	Skor setelah pemeriksaan: {0}
+QSO annullati: {0} ({1} %)	QSO dibatalkan: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Callsign Anda yang salah disalin orang lain
+Caratteri CW copiati male (trasmesso → scritto)	Karakter CW yang salah disalin (dikirim → ditulis)
+Righe del log non lette	Baris log yang tidak terbaca
+{0}: manca il nominativo della stazione	{0}: callsign stasiun tidak ada
+{0}: {1} ha un altro log, vale {2}	{0}: {1} punya log lain, yang berlaku {2}
+Banda «{0}» non riconosciuta	Band «{0}» tidak dikenali
+QSO {0}: data/ora non valida	QSO {0}: tanggal/waktu tidak valid
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Tidak ada log yang bisa dibaca (Cabrillo, EDI, atau .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Kontes tidak dikenali ({0}): pilih dari daftar.
+è di un altro contest ({0})	dari kontes lain ({0})
+è di un'altra data ({0})	dari tanggal lain ({0})
+{0}: {1} righe non lette	{0}: {1} baris tidak terbaca
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Daftar IOTA (groups.json) tidak ada: pulau tidak akan muncul di peta. Unduh dari Pengaturan › Basis data.
+Per il confronto servono da 2 a 4 log leggibili.	Perbandingan memerlukan 2 sampai 4 log yang dapat dibaca.
+I log sono di contest diversi: non si possono confrontare.	Log berasal dari kontes yang berbeda: tidak dapat dibandingkan.
+Confronto	Perbandingan
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Skor dihitung ulang oleh program, tanpa pemeriksaan silang log.
+Punteggio ora per ora	Skor jam demi jam
+QSO accumulati	QSO kumulatif
+QSO per banda	QSO per band
+Moltiplicatori per banda	Multiplier per band
+Moltiplicatori mancati	Multiplier yang terlewat
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Yang sudah dikerjakan minimal satu stasiun lain, dengan waktu dan callsign. Yang dikerjakan paling banyak stasiun ada di atas.
+Log ricevuti	Log diterima
+QSO nei log	QSO dalam log
+Nominativi diversi	Callsign berbeda
+Paesi collegati	Negara yang dihubungi
+QSO verificati	QSO terverifikasi
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Skor setelah log dicocokkan; di sebelahnya skor yang diklaim. Bukan hasil resmi kontes.
+Mappa dei collegamenti	Peta kontak
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Penuh: sudah dihubungi. Hanya garis tepi: dihubungi di band lain. Seret untuk menggeser, roda mouse atau dua jari untuk memperbesar.
+QSO per ora	QSO per jam
+Tutti i log insieme, ore UTC	Semua log digabung, jam UTC
+Le prime cinque stazioni	Lima stasiun teratas
+Paesi più collegati	Negara paling banyak dihubungi
+Caratteri CW copiati male	Karakter CW yang salah disalin
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Dari pemeriksaan silang semua log: callsign dan exchange yang dikirim serta bagaimana ditulisnya.
+Moltiplicatori	Multiplier
+Ora migliore	Jam terbaik
+QSO più lontano	QSO terjauh
+Ore UTC, senza doppi	Jam UTC, tanpa dupe
+QSO per continente e banda	QSO per benua dan band
+QSO per distanza	QSO per jarak
+QSO più lontani	Daftar QSO terjauh
+Controllo	Pemeriksaan
+Mostra come tabella	Tampilkan sebagai tabel
+Collegato su	Dihubungi di
+Manca su	Belum di
+Paesi DXCC	Negara DXCC
+Quadrati	Grid
+Percorsi	Lintasan
+Azimutale dalla stazione	Azimut dari stasiun
+Proiezione	Proyeksi
+Vista iniziale	Tampilan awal
+Sigla	Kode
+Moltiplicatore	Multiplier
+Paese	Negara
+Dichiarato	Diklaim
+Annullati	Dibatalkan
+Rivedi il contest	Putar ulang kontes
+Pausa	Jeda
+Ora UTC	Waktu UTC
+Trasmesso	Dikirim
+Scritto	Ditulis
+Volte	Kali
+Solo suoi	Hanya dia
+Pause ≥ 30 min	Jeda ≥ 30 menit
+Manca a	Terlewat oleh
+Collegato da	Dikerjakan oleh
+Chiaro / scuro	Terang / gelap
+Pagina creata con	Halaman dibuat dengan
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Garis pantai dan batas: Natural Earth. Negara: cty.dat dari AD1C. Call area: EI8IC dan YA-PROP. Area ditentukan dari callsign.
 l'amplificatore non copre i {0}	amplifier tidak mencakup {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} dikecualikan untuk amplifier (Pengaturan › Radio)
 frequenza fuori dalle bande radioamatoriali	frekuensi di luar band amatir
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Terhubung ke {0}:{1}
 Connessione chiusa dal server	Koneksi ditutup oleh server
 Errore: {0}	Kesalahan: {0}
 proposto	diusulkan
-confermato	dikonfirmasi
 fatto	selesai
 scaduto	kedaluwarsa
 tqsl non parte	tqsl tidak mau berjalan
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	Pengaturan modul VHF
 automatica (dalla banda)	otomatis (menurut band)
 Collega all'avvio	Sambungkan saat mulai
+Riconosci le frequenze annunciate nei messaggi	Kenali frekuensi yang diumumkan dalam pesan
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stasiun yang menulis frekuensi muncul di panadapter; yang sudah dihubungi berpindah di band map. Mati: teks chat tidak memindahkan apa pun.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (seperti NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (protokol berbasis kolom, seperti KST4Contest)
 Quota geometrica (GAlt) se c'è	Ketinggian geometrik (GAlt) jika ada
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta terlalu pendek
 Master.dta: offset non valido nel bucket {0}	Master.dta: offset tidak valid di bucket {0}
 simulatore IC-7610	simulator IC-7610
  ({0} utenti)	 ({0} pengguna)
-Paese	Negara
 Zona	Zona
 Contea	County
 Contea/Stato/DX	County/Neg. bagian/DX
@@ -3248,7 +3453,6 @@ Rapporto	Laporan
 Prefisso	Prefiks
 Regione	Wilayah
 Distretto	Distrik
-Quadrati	Grid
 Paese DXCC	Negara DXCC
 Anno	Tahun
 Classe	Kelas

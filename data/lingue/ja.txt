@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	無線機が AM のままでした: {
 IOTA ({0} gruppi)	IOTA（{0} グループ）
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA リストがありません（groups.json）
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA リストがありません：iota-world.org（Downloads）から groups.json と dxcc_matches_one_iota.json をダウンロードし、{0} に置いてください — 設定 › データベース
+fine	終了
+pausa	休憩
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m：残り 2 分、その後 {1} の休止
+{0} m: sessione finita, si torna alle {1} UTC	{0} m：セッション終了、再開は {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m：休止終了、バンドは再び使えます
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	運用時間を使い切りました（{0} 時間）：これ以降の QSO は数えられない恐れがあります — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	運用時間は残り {0} 分（全 {1} 時間） — 休憩は Ctrl+O
 Nessun QSO di prova da archiviare	アーカイブするテスト QSO はありません
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 （バックアップ：{0}）
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog：{0} QSO を UDP で送信しました（既にあるものは QLog が自動で除外します）
 In trasmissione: QSY bloccato	送信中：QSY ロック
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	レコーダーはオンです：QSO ごとに音声ファイルを 1 つ保存し、ログの右クリックで再生できます
+Registratore: {0}	レコーダー：{0}
+Audio del QSO non salvato: {0}	QSO の音声を保存できませんでした：{0}
+L'audio di questo QSO è ancora in registrazione	この QSO の音声はまだ録音中です
+Nessuna registrazione per questo QSO	この QSO の録音はありません
+Sta trasmettendo: riascolta dopo	送信中です：後で再生してください
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	選んだ出力はリグに向かう出力です：設定 › リグ、キーヤー、オーディオ › オーディオ で PC のヘッドホンを選んでください
+Riascolto non riuscito: {0}	再生できませんでした：{0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL：サーバーのアドレスとポートがありません（設定 › リグ › IP-TRX-CTRL）
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL：ペアリングされていません。設定 › リグ › IP-TRX-CTRL：サーバーに表示された番号を入力して「ペアリング」を押してください
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL：ヘッドホン音声は使用できません（yadenoise ライブラリがありません）。音声はデコーダーにだけ送られます
@@ -148,6 +161,7 @@ Rotore {0}: {1}	ローテーター {0}：{1}
 Rotore: {0}	ローテーター：{0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	リモート局のローテーター：設定 › リグ で「IP-TRX-CTRL（リモートサーバー）」接続が必要です
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	ローテーター {0}：停止しました。{1} 秒間位置が変わりません。モーター、ブレーキ、アンテナを確認してください
+Rotore {0}: non si muove, ripeto il comando	ローテーター {0}：動きません。コマンドを再送します
 Rotore {0}: fermato, gira da più di {1} secondi	ローテーター {0}：停止しました。{1} 秒を超えて回転しています
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	ローテーター {0}：{1}° は禁止範囲内か、経路が禁止範囲を横切ります
 Rotore {0}: {1}° è fuori dalla corsa	ローテーター {0}：{1}° は回転範囲外です
@@ -169,6 +183,11 @@ chiuso	閉じました
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	パンアダプター：SDRplay API がインストールされていません（SDRplay のサイトからダウンロードできます）
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	パンアダプター：設定 › リグ、キーヤー、オーディオ で SDRplay をオンにしてください
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · ダイバーシティ：{0}（リグ {1} dB、SDR {2} dB、遅延 {3} ms）
+Spot di questa stazione	自局のスポット
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} が {1} であなたをスポットしましたが、CQ は {2} で出しています
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} が {2} であなたを {1} としてスポットしました：コールサインが違います。もっと頻繁に繰り返してください
+L'RBN ti sente: {0} su {1}, {2} dB	RBN で受信されています：{0}、{1}、{2} dB
+{0} ti ha spottato su {1} {2}	{0} が {1} であなたをスポットしました {2}
 QSY non fatto: in trasmissione	QSY できません：送信中
 Sked con {0}	{0} とのスケジュール
 nessun rotore configurato	ローテーターが設定されていません
@@ -319,8 +338,6 @@ Contest	コンテスト
 Banche dati	データベース
 File di diagnosi salvato: {0}	診断ファイルを保存しました：{0}
 File di diagnosi non creato: {0}	診断ファイルを作成できませんでした：{0}
-Password	パスワード
-Email	メール
 Salva {0}	{0} を保存
 Salvato {0}	{0} を保存しました
 Importa log Cabrillo o ADIF nel contest aperto	開いているコンテストに Cabrillo または ADIF のログをインポート
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	バンドを変えても番号は続きます。
 Per l'intestazione dei log	ログのヘッダー用
 Nome	名前
+Email	メール
 Club	クラブ
 Operatori (multi-op)	オペレーター（マルチオペ）
 Sezione del contest (file EDI)	コンテストのセクション（EDI ファイル）
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	ミックス（ノイズ除去音声の %）
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 ＝ ノイズ除去音声のみ（言葉の間のノイズ −20…−25 dB。ただし弱い信号では声が欠けます）。70（推奨）＝ 明瞭度を保ったままノイズ −10 dB。50 ＝ −6 dB。
 Riserva audio (ms)	オーディオバッファー（ms）
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	大きいほど音の途切れが減りますが、遅延が増えます。ほとんどの場合 30 ms で十分です。
+Registratore dei QSO	QSO レコーダー
+salva l'audio di ogni QSO, da riascoltare dal log	QSO ごとの音声を保存し、ログから再生できます
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	上の入力（またはリグのネットワーク音声）から録音します。WAV ファイルはログの隣のフォルダーに入り、QSO 1 件あたり約 0.4 MB です。ログを右クリック：この QSO を再生。
+Da quanti secondi prima	何秒前から
+Secondi di audio prima della registrazione del QSO nel log.	QSO をログに記録する前の音声の秒数です。
+Fino a quanti secondi dopo	何秒後まで
+Spazio massimo per ogni log (GB)	ログごとの最大容量（GB）
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	この容量を超えると、そのログの古い録音から削除します。
 Schermo	画面
 Disegno software	ソフトウェア描画
 Disegno software (PC/schede video vecchie)	ソフトウェア描画（古い PC／ビデオカード）
@@ -781,6 +807,11 @@ Colore degli spazi	空きの色
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB または #RRGGBB。例：#3338B000（半透明の緑）。
 Spazio minimo CW/RTTY/digitali (Hz)	最小の空き CW/RTTY/デジタル（Hz）
 Spazio minimo SSB/AM/FM (Hz)	最小の空き SSB/AM/FM（Hz）
+Voci in SSB	SSB の声
+segnala «SSB?» dove il panadapter vede una voce	パンアダプターが声を検出した場所に「SSB?」を付ける
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	聞かずにスペクトラムだけを見ます。パンアダプターを開いておく必要があります。印をクリックするとリグがその周波数に移ります。
+Il segno SSB? svanisce dopo (s)	SSB? の印が消えるまで（秒）
+Secondi dall'ultima voce; torna se qualcuno riparla.	最後の声からの秒数。誰かがまた話すと再表示します。
 Altri programmi	他のプログラム
 Messaggi UDP come N1MM	N1MM 形式の UDP メッセージ
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo とスポット（QSO は下の送信経路から送られます）
@@ -894,7 +925,7 @@ Regole di trasmissione	送信ルール
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	自動＝開いているコンテストの規約と部門に従います（マルチシングル、マルチツー、マルチマルチ）。{0} ほかの項目は特定のルールを強制します。
 Trasmettitore	送信機
 Macro e messaggi vocali	メッセージと音声メッセージ
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} メッセージ  ·  * ＝ 自局コール、! ＝ 相手コール、# ＝ シリアルナンバー、{EXCH} ＝ 送信ナンバー、{WIPE}、{SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0} メッセージ  ·  * ＝ 自局コール、! ＝ 相手コール、# ＝ シリアルナンバー、{EXCH} ＝ 送信ナンバー、{LOG} ＝ QSO を記録、{WIPE}、{SPOT}{1}
 , < più veloce, > più lento	、< 速く、> 遅く
 A capo automatico	自動改行
 A capo prima e dopo ogni macro RTTY (consigliato)	各 RTTY メッセージの前後で改行（推奨）
@@ -916,6 +947,8 @@ File WAV	WAV ファイル
 Il file scelto viene copiato nella cartella WAV: {0}	選んだファイルは WAV フォルダーにコピーされます：{0}
 composta	合成
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	合成音声：ファイルの後に、「voce」フォルダーの録音でコールサインを 1 文字ずつ読み上げます
+registra	記録
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}：キーを押すとメッセージを送って QSO を記録します（あいさつを声で言う場合など、WAV ファイルがなくても有効）
 Scegli il file WAV	WAV ファイルを選択
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	ここで選んだ音量、フィルター、コンプレッサーで、PTT なしで既定のサウンドカードから試聴します
 Ascolto non riuscito: {0}	試聴に失敗しました：{0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	文字、数字、Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	ログ、タブ、地図をクリックした後もコールサイン欄に戻ります
 Tasti rapidi	ショートカットキー
 Informazioni e crediti	情報とクレジット
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF・VHF コンテスト用ロガー。\nフリーソフトウェア：GNU General Public License v3.0 またはそれ以降。無保証です。\n\nクレジット\n• RTTY エンジン：OK2ZAW の IonoTTY（GPL-3）。デコーダー C：e04 の DeepRTTY、IonoSpotter と同じ方法で実行（GPL-3）。\n• CW デコーダー：IZ0JNY の CWKey（GPL-3）、IC8TEM と共同開発。e04 の DeepCW ネットワーク（MIT）。\n• ローテーターと CALL3：IC8TEM の YA-ROT のアイデアとドライバー（GPL-3）。\n• CAT とローテーター：Hamlib（LGPL-2.1）。\n• オーディオ：miniaudio（パブリックドメイン / MIT-0）。\n• SSB のノイズ低減：Jean-Marc Valin、Xiph.Org、Mozilla の RNNoise 0.1.1（BSD-3-Clause、ファイル RNNOISE-BSD.txt）。\n• cty.dat：AD1C、www.country-files.com。\n• インターフェース：Avalonia（MIT）。フォント：Inter と Roboto Mono（SIL Open Font License）。\n• コンテストの規則：主催者の公式規約より（docs/CONTEST.md を参照）。\n• 参考にしたソフト：QARTest（IK3QAR）、N1MM Logger+、CT（K1EA）。\n• 謝辞: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n「要確認」と記された定義は、コンテストで使う前に公式規約と照合してください。
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF・VHF コンテスト用ロガー。\nフリーソフトウェア：GNU General Public License v3.0 またはそれ以降。無保証です。\n\nクレジット\n• RTTY エンジン：OK2ZAW の IonoTTY（GPL-3）。デコーダー C：e04 の DeepRTTY、IonoSpotter と同じ方法で実行（GPL-3）。\n• CW デコーダー：IZ0JNY の CWKey（GPL-3）、IC8TEM と共同開発。e04 の DeepCW ネットワーク（MIT）。\n• ローテーターと CALL3：IC8TEM の YA-ROT のアイデアとドライバー（GPL-3）。\n• CAT とローテーター：Hamlib（LGPL-2.1）。\n• オーディオ：miniaudio（パブリックドメイン / MIT-0）。\n• SSB のノイズ低減：Jean-Marc Valin、Xiph.Org、Mozilla の RNNoise 0.1.1（BSD-3-Clause、ファイル RNNOISE-BSD.txt）。\n• cty.dat：AD1C、www.country-files.com。\n• 地図：Natural Earth（パブリックドメイン）。コールエリア：IC8TEM の YA-PROP（GPL-3）と Tim Makins EI8IC のサイト。\n• インターフェース：Avalonia（MIT）。フォント：Inter と Roboto Mono（SIL Open Font License）。\n• コンテストの規則：主催者の公式規約より（docs/CONTEST.md を参照）。\n• 参考にしたソフト：QARTest（IK3QAR）、N1MM Logger+、CT（K1EA）。\n• 謝辞: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n「要確認」と記された定義は、コンテストで使う前に公式規約と照合してください。
 RBN digitali	RBN デジタル
 Regolamenti cambiati	変更された規約
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	まだチェックしていません：ヘルプ › 今すぐ規約をチェック（初回は最初の状態を記録するだけです）。
@@ -1092,7 +1125,8 @@ Macro {0} {1}	{0} メッセージ {1}
 Etichetta del pulsante	ボタンのラベル
 File WAV (copiato nella cartella WAV)	WAV ファイル（WAV フォルダーにコピーされます）
 Ascolto di prova sulla scheda audio predefinita, senza PTT	PTT なしで既定のサウンドカードから試聴します
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* ＝ 自局コール · ! ＝ 相手コール · # ＝ シリアルナンバー · {EXCH} ＝ 送信ナンバー · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	QSO も記録（{LOG}）
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* ＝ 自局コール · ! ＝ 相手コール · # ＝ シリアルナンバー · {EXCH} ＝ 送信ナンバー · {LOG} ＝ QSO を記録 · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < 速く · > 遅く
  · {CR} = a capo	 · {CR} ＝ 改行
 Tutte le macro…	すべてのメッセージ…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	問題は見つかりませんでした。
 Tutte le bande	全バンド
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	クリック：ログの QSO を選択（編集するにはログ上でダブルクリック）
 {0} s  bianco {1}%	{0} s  白 {1}%
+Dove mi sentono (RBN)	どこで聞こえているか（RBN）
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	クラスターが未接続です：設定 › ネットワーク で RBN スポットのあるノードを選んでください。
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	直近 15 分間、どのスキマーにも受信されていません。CW か RTTY で CQ を出し、ノードが RBN スポットを送っているか確認してください。
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	直近 15 分間にあなたを受信したスキマーと信号強度の中央値です。バーは直近 3 時間を表します。スキマーが同じスポットを繰り返すのは約 10 分に 1 回だけです。
 {0} → {1} ({2} tasti)	{0} → {1}（{2} キー）
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM：Enter で QSO の段階に合ったメッセージを送り、最後に記録します。オフ：Enter は記録だけ
+ESM acceso: Invio manda i messaggi e registra	ESM オン：Enter でメッセージを送って記録します
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM オフ：ナンバー交換がそろうと Enter で QSO を記録します
+scambio incompleto: messaggio non mandato e QSO non registrato	ナンバー未完成：メッセージは送らず、QSO も記録していません
 In fonia chiedi i QTC a voce	電話モードでは口頭で QTC を依頼してください
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {2} とあと {0} 件可能 — Ctrl+Z で受信、Shift+Alt+Q で「QTC?」と尋ねる
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC：{1} に {0} 件渡せます — Ctrl+Z でシリーズを準備
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	このコンテストを局のログに
 Invia tutto il log a Club Log	ログ全体を Club Log へ送信
 Invia tutto il log a QLog	ログ全体を QLog へ送信
 Verifica del regolamento…	規約チェック…
+Statistiche e verifica dei log…	ログの統計とチェック…
 Esci	終了
 Modifica	編集
 Annulla ultima modifica al log	ログの最後の変更を取り消す
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	現在の QSO のメモ…
 Mappa nei contest VHF: {0} — cambia	VHF コンテストの地図：{0} — 変更
 Visualizza	表示
 Moltiplicatori per banda e per modo…	バンド別・モード別マルチ…
+Aperture di banda (dagli spot)…	バンドのオープン状況（スポットから）…
+Dove mi sentono (RBN)…	どこで聞こえているか（RBN）…
 Ore di attività e pause…	運用時間と休憩…
 Andamento del rate…	レートの推移…
 Band map: mostra / nascondi	バンドマップ：表示 / 非表示
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	選択した QSO を編集
 Cancella QTC selezionato	選択した QTC を削除
 Conta di nuovo il QSO selezionato	選択した QSO を再び数える
 Non contare il QSO selezionato (X-QSO)	選択した QSO を数えない（X-QSO）
+■ Ferma il riascolto	■ 再生を停止
+▶ Riascolta questo QSO	▶ この QSO を再生
+Apri la cartella delle registrazioni	録音フォルダーを開く
    (non previsto dal regolamento: QSO a 0 punti)	   （規約外：QSO は 0 点）
 Tema	テーマ
   (scuro)	  （ダーク）
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW、RTTY、オーディオ
 Cluster, rete e multi-operatore	クラスター、ネットワーク、マルチオペレーター
 Panadapter e skimmer	パナダプターとスキマー
 Contest, salvataggio e avvio	コンテスト、保存、起動
+Tutti gli spot e la band map	全スポットとバンドマップ
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	詳細ログオン：問題を再現してから ヘルプ › 診断ファイルを作成
 Registro dettagliato spento	詳細ログオフ
 Cancella il registro	ログを削除
@@ -1458,6 +1507,10 @@ Aggiungi pausa	休憩を追加
 Modifica pausa	休憩を編集
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	開始と終了を UTC で、ハイフンで区切って入力：「dd/mm hh:mm - dd/mm hh:mm」（「hh:mm - hh:mm」だけでも可）。終了が空＝休憩中。セミコロンの後に任意のメモを書けます。
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	休憩が無効です：「dd/mm hh:mm - dd/mm hh:mm」の形式で入力してください
+Aperture di banda (dagli spot)	バンドのオープン状況（スポットから）
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	クラスターに接続していません：スポットがないと表示するものがありません。
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	局のコールサインがありません：どの大陸で受信しているか分かりません。
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	直近 10 分間に {0} から受信された局の数（重複なし）。棒は直近 3 時間。強調表示：バンドがオープン（{1} 局以上）。
 Elenco	リスト
 Tara qui	ここで校正
 Riapri	開き直す
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	レート �
 Ingrandisci (anche Ctrl + rotella)	拡大（Ctrl＋ホイールでも可）
 Riduci (anche Ctrl + rotella)	縮小（Ctrl＋ホイールでも可）
 Filtri	フィルター
+Mostra i collegati sulla loro frequenza	交信済み局をその周波数に表示する
+Tieni i collegati per	交信済み局を残す時間
+30 minuti	30分
+1 ora	1時間
+2 ore	2時間
+tutto il contest	コンテスト終了まで
+Segnala le voci viste sul panadapter (SSB?)	パンアダプターで見えた声を表示する（SSB?）
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	自局がスポットされたら知らせる（周波数やコールサインが違う場合も）
+Scarta gli spot FT8 e FT4	FT8 と FT4 のスポットを捨てる
 Nascondi i doppi	デュープを隠す
 Nascondi i già collegati (banda e modo)	交信済みを隠す（バンドとモード）
 Solo moltiplicatori	マルチのみ
@@ -1852,6 +1914,39 @@ Radio remota	リモートリグ
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	アンテナチューナー：リグが対応を通知していないか、サーバーが 0.6.3 より古いバージョンです
 Accordatore d'antenna inserito: clic per escluderlo	アンテナチューナーはオン：クリックでオフ
 Accordatore d'antenna escluso: clic per inserirlo	アンテナチューナーはオフ：クリックでオン
+Il contest aperto	開いているコンテスト
+Una cartella di log (Cabrillo, EDI, .yalog)	ログのフォルダー（Cabrillo、EDI、.yalog）
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	同じコンテストのログ 2～4 件の比較（自分や他局のもの）
+Una pagina per ogni stazione	局ごとに 1 ページ
+Crea le pagine	ページを作成
+Apri la pagina	ページを開く
+Statistiche e verifica dei log	ログの統計とチェック
+Riconosci dai log	ログから判別
+Scegli…	選択…
+Cartella coi log del contest	コンテストのログがあるフォルダー
+Cartella dei log:	ログのフォルダー：
+Contest:	コンテスト：
+Inizio del contest (UTC):	コンテスト開始（UTC）：
+Vuoto = i QSO fuori orario non si controllano.	空欄＝時間外の QSO はチェックしません。
+Differenza d'orario (min):	時刻のずれ（分）：
+Ammessa fra i due log.	2 つのログの間で許容する差です。
+Penalità per QSO errato:	誤った QSO のペナルティ：
+Punti tolti in più, in multipli di quelli del QSO.	追加で差し引く点数（その QSO の点数の倍数）。
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	QSO は 1 件ずつ相手局のログと照合します。エラーを含むレポートは「rapporti-privati」フォルダーに入ります：公開せず、各局にその局の分だけを送ってください。
+Scegli i log…	ログを選択…
+Da 2 a 4 log dello stesso contest	同じコンテストのログを 2～4 件
+Log da confrontare:	比較するログ：
+Per esempio il tuo dell'anno scorso, o quello di un amico.	たとえば昨年の自分のログや、友人のログ。
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	ページには比較したログのコールサインと時刻が含まれます。自分のログでない場合は、作成者の同意があるときだけ公開してください。
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	ページはインターネットがなくても開け、そのままどんな Web スペースにも置けます。メールアドレス、住所、正確なロケーターは含まれず、グリッド（JN70）だけです。
+Scegli almeno due log.	ログを 2 件以上選んでください。
+Confronto dei log in corso…	ログを比較中…
+Pagina pronta: {0}. {1}.	ページができました：{0}。{1}。
+Scegli prima la cartella dei log.	先にログのフォルダーを選んでください。
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	開始日時が無効です：2027-01-09 12:00 の形式で入力してください。
+Controllo dei log in corso…	ログをチェック中…
+Pagina pronta: {0} QSO.	ページを作成しました：{0} QSO。
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	ページを作成しました：ログ {0} 件、{1} QSO、無効 {2} 件。{3}。
 Il contest è iniziato	コンテストが始まりました
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ログには開始（{1} UTC）前の {0}。\n\nアーカイブするとログから外れ、シリアルナンバーは 001 から再開します。ログの完全なコピーが元のファイルと同じ場所に残ります。開始後の QSO は、すでに送った番号のままログに残ります。
 c'è 1 QSO fatto	QSO が 1 件あります
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	マニュアル：このパネルの章
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	2 本の線の中間をクリック＝同調（AFC は ±60 Hz 以内） · トーンをクリック＝QRM があるときミュート（もう一度または中央をクリックで戻す） · 右クリック＝HAM トーン · ホイール＝幅 · Ctrl+ホイール＝明るさ · Shift+ホイール＝コントラスト
 in ascolto	受信中
 non collegabile	交信対象外
+{0} m: fino alle {1} ({2})	{0} m：{1} まで（{2}）
+{0} m: pausa fino alle {1} ({2})	{0} m：{1} まで休止（{2}）
 {0} {1} (giorno da fissare)	{0} {1}（日は未定）
 {0} (passata)	{0}（終了）
 solo stazioni di {0}	{0} の局のみ
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 （送信機ごと）
 Cambi di banda al massimo: {0} per ora d'orologio{1}	最大バンド変更回数：毎正時からの 1 時間に {0} 回{1}
  per trasmettitore	 （送信機ごと）
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m：最初の QSO から最大 {1} 分、その後 {2} 分の休止。他のバンドで QSO するとセッションは終了します
 Limiti provvisori: da confermare sul regolamento ufficiale	暫定の制限：公式規約で確認が必要です
-pausa	休憩
 oltre le {0} pause ammesse	認められた {0} 回の休憩を超過
 troppo corta (meno di {0} minuti)	短すぎます（{0} 分未満）
 inizio	開始
 prima del primo QSO	最初の QSO より前
 prima del primo QSO, troppo corta	最初の QSO より前、短すぎます
-fine	終了
 dopo l'ultimo QSO	最後の QSO より後
 dopo l'ultimo QSO, troppo corta	最後の QSO より後、短すぎます
 pausa in corso, già valida	休憩中、すでに有効
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	{0} 行目：{1} は MASTER.SCP にありませ�
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	{0} 行目：QSO {1} {2} は QTC として送信済みです
 unico, non in MASTER.SCP	ユニーク、MASTER.SCP になし
 non in MASTER.SCP (lavorato {0} volte)	MASTER.SCP になし（{0} 回交信済み）
+simile a {0}, collegato {1} volte	{0} に似ています（{1} 回交信）
 unico (MASTER.SCP non caricato)	ユニーク（MASTER.SCP 未読み込み）
 zona {0} {1}, attesa {2} ({3})	{0} ゾーン {1}、予想は {2}（{3}）
+{0} {1}, negli altri QSO {2}	{0} {1}、他の QSO では {2}
 sezione {0}, attesa {1} ({2})	セクション {0}、予想は {1}（{2}）
 {0} {1} non in elenco	{0} {1} はリストにありません
 sezione	セクション
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	部門：{0}（{1}）。
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	部門「{0}」はこのコンテストのどの部門にも該当しません：{1}。
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	送信した出力 {0} W、部門 {1}（最大 {2} W）：局のデータの出力か部門を確認してください（{3} QSO）。
 {0} QSO non ammessi: {1} (es. {2}).	認められない QSO {0} 件：{1}（例：{2}）。
+{0} QSO da controllare: {1} (es. {2}).	確認が必要な QSO が {0} 件：{1}（例：{2}）。
 {0} QSO fuori segmento: {1}.	区間外の QSO {0} 件：{1}。
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	運用：{0} 時間{1}、{3} 分以上の休憩 {2} 回{4}。
  su {0} ammesse	 （上限 {0}）
 , {0} periodi di attività	、運用期間 {0} 回
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m：{1} 分のセッションと {2} 分の休止は守られています。
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m：{2} 分の必須休止中に {1} 件の QSO（例：{3}）。
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	シングルオペ：同じ分に 2 つのバンドを行き来した QSO が {0} 件あり、2 バンド同時送信のように見えます（例：{1}）。シングルオペはいつでもバンドを変えられますが、一度に使えるのは 1 バンドだけです。
 Regola dei 10 minuti rispettata.	10 分ルールは守られています。
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 分ルール：10 分経過前に別のバンドで {0} QSO（例：{1}）。
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	{0} 回を超えるバンド変
  entro {0} giorni dalla fine	 終了後 {0} 日以内
 Invio del log ({0}): {1} {2}.{3}	ログの提出（{0}）：{1} {2}。{3}
 QSO non ammesso dal regolamento	規約で認められない QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m は必須休止中、{1} UTC まで
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz はコンテスト範囲外
 {0} ammesso solo in {1}	{0} は {1} でのみ許可
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} は「{1}」ではなくシリアルナンバーを送るはずです — 入力どおり受理
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	未対応の UDC マルチ：{0}�
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	距離表による PointsPerContact は変換していません（{0}）：IARU の km 計算を設定しました（要確認）。
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact：変換していない項目 '{0}, {1}'。
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact は変換していません：{0}。1 点を使います。
+Password	パスワード
 Riga {0}: QTC non valido	{0} 行目：QTC が無効です
 QSO con troppo pochi campi	項目が不足している QSO
 data/ora non valida	日付／時刻が無効です
 nominativo corrispondente non trovato	相手局のコールサインが見つかりません
 Nota	メモ
 2 cifre (fonia)	2 桁（電話）
-3 cifre (CW)	3 桁（CW）
+3 cifre (CW, RTTY)	3 桁（CW、RTTY）
 {0} cifre	{0} 桁
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	モードコード {0} では送信 RST は {1}、受信 RST は {2} のはずですが、ログには「{3}」と「{4}」があります
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	局のロケーターがバンド間で異なります（{0}）：IARU 第 1 地域のコンテストでは、全期間を通じて 1 つのロケーターから運用します。
 Nominativo della stazione diverso fra le bande ({0}).	局のコールサインがバンド間で異なります（{0}）。
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	バンド間でロケーターが異なります：{0}。ロボットはログを照合します：どれが正しいか確認してください。
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	{0} とほぼ同じで、同じロケーター {1} から交信しています：どちらかのコピーミスでは？
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	QSO の前に「[Remarks]」行がありません：空でも必要とするロボットがあります。
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	ヘッダー内に空行があります：そこで読み込みを止めるロボットがあります。
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75 文字を超える行があります（{0}）：この形式は 75 文字までで、残りは失われることがあります。
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	ファイルに含められない文字があります（{0}）、行 {1}：「?」になります。
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	行 {0} にアクセント付き文字や特殊記号があります：正しく読めないロボットがあるため、アクセントなしが安全です。
+«{0}» compare {1} volte nell'intestazione.	「{0}」がヘッダーに {1} 回あります。
+Parole chiave non previste nell'intestazione: {0}.	ヘッダーに想定外のキーワードがあります：{0}。
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	ヘッダーの順序が形式と異なります（「{1}」の後に「{0}」）。
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	最初の行「[REG1TEST;1]」がありません：ロボットがファイルを認識できません。
 Manca il nominativo della stazione (PCall).	局のコールサインがありません（PCall）。
 Nominativo della stazione «{0}» non valido (PCall).	局のコールサイン「{0}」が無効です（PCall）。
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	コールサインが空です。
 Nominativo «{0}» non ha la forma di un nominativo.	「{0}」はコールサインの形式ではありません。
 QSO con il proprio nominativo.	自分のコールサインとの QSO です。
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	コールサイン「{0}」がロケーターの形式です：欄を取り違えていませんか？
+Nominativo di {0} caratteri: il formato ne ammette 14.	コールサインが {0} 文字です：この形式は 14 文字までです。
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	初めて見るコールサインです。{0} からは {1} が知られています：コピーミスでは？
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	印のないデュープ：{0} はこのバンドで {1} に交信済みです。ロボットが除外し、減点することもあります。
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	デュープ（{0} に交信済み）、D の印で 0 点：問題ありません。
 Doppio con punti: deve valere 0.	得点のあるデュープ：0 点にする必要があります。
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	距離 {0} km。
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	{1} で距離 {0} km は異例です：ロケーター {2} を確認してください。
 Punti scritti {0}, ricalcolati {1}.	記載された得点 {0}、再計算 {1}。
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	{1} でロケーター {0} は初めてです：通常は {2} です（{4} 回中 {3} 回）。
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	ログのロケーターは {0}、データベースでは {1}：写し間違いの可能性があります。
  (quadrato diverso)	 （別のグリッド）
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	周波数 {0} kHz はどのアマチュアバンドにも入っていません。
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	{0} へ�
 Indirizzo UDP non valido.	UDP アドレスが無効です。
 Log di QLog trovato: {0} (schema {1}).	QLog のログが見つかりました：{0}（スキーマ {1}）。
 Locatore non valido: {0}	ロケーターが無効です：{0}
+fuori dall'orario del contest	コンテストの時間外
+banda non prevista dal contest	コンテストの対象外のバンド
+QSO col proprio nominativo	自局コールサインとの QSO
+{0}: scritto {1}, trasmesso {2}	{0}：記録は {1}、送信されたのは {2}
+confermato	確認済み
+non verificabile	確認不可
+nominativo errato	コールサイン誤り
+scambio errato	ナンバー誤り
+non nell'altro log	相手のログにない
+banda diversa	バンド不一致
+orario diverso	時刻不一致
+non ammesso	不可
+{0} — {1}: rapporto del controllo	{0} — {1}：チェックレポート
+QSO nel log: {0}	ログの QSO：{0}
+Punteggio dichiarato: {0}	申告スコア：{0}
+Punteggio ricalcolato: {0}	再計算スコア：{0}
+Punteggio dopo il controllo: {0}	チェック後のスコア：{0}
+QSO annullati: {0} ({1} %)	無効の QSO：{0}（{1} %）
+Il tuo nominativo copiato male da altri	他局がコピーミスしたあなたのコールサイン
+Caratteri CW copiati male (trasmesso → scritto)	取り違えた CW の文字（送信 → 記録）
+Righe del log non lette	読み込めなかったログの行
+{0}: manca il nominativo della stazione	{0}：局のコールサインがありません
+{0}: {1} ha un altro log, vale {2}	{0}：{1} には別のログがあるため、{2} を採用します
+Banda «{0}» non riconosciuta	バンド「{0}」を認識できません
+QSO {0}: data/ora non valida	QSO {0}：日付／時刻が無効です
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	読み込めるログ（Cabrillo、EDI、.yalog）がありません。
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	コンテストを判別できません（{0}）：一覧から選んでください。
+è di un altro contest ({0})	別のコンテストのログです（{0}）
+è di un'altra data ({0})	別の日付のログです（{0}）
+{0}: {1} righe non lette	{0}：{1} 行を読み込めませんでした
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA リスト（groups.json）がありません：島は地図に表示されません。設定 › データベース からダウンロードできます。
+Per il confronto servono da 2 a 4 log leggibili.	比較には読み込めるログが 2～4 件必要です。
+I log sono di contest diversi: non si possono confrontare.	ログのコンテストが異なるため、比較できません。
+Confronto	比較
+Punteggi ricalcolati dal programma, senza incrocio dei log.	スコアはプログラムが再計算したもので、ログの突き合わせはしていません。
+Punteggio ora per ora	時間ごとのスコア
+QSO accumulati	累計 QSO
+QSO per banda	バンド別 QSO
+Moltiplicatori per banda	バンド別マルチ
+Moltiplicatori mancati	取り逃したマルチ
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	ほかの 1 局以上が交信したマルチを、時刻とコールサイン付きで表示します。交信した局が多いものが上に並びます。
+Log ricevuti	受け付けたログ
+QSO nei log	ログの QSO
+Nominativi diversi	異なるコールサイン
+Paesi collegati	交信したエンティティ
+QSO verificati	確認済みの QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	ログ照合後のスコア。横は申告スコアです。コンテストの公式結果ではありません。
+Mappa dei collegamenti	交信マップ
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	塗りつぶし：交信済み。輪郭のみ：他のバンドで交信済み。ドラッグで移動、ホイールまたは 2 本指で拡大。
+QSO per ora	時間ごとの QSO
+Tutti i log insieme, ore UTC	全ログの合計、UTC
+Le prime cinque stazioni	上位 5 局
+Paesi più collegati	交信の多いエンティティ
+Caratteri CW copiati male	取り違えた CW の文字
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	全ログの突き合わせによる、送られたコールサインとナンバー、およびその記録のされ方。
+Moltiplicatori	マルチ
+Ora migliore	最も良かった時間
+QSO più lontano	最も遠い QSO
+Ore UTC, senza doppi	UTC、デュープを除く
+QSO per continente e banda	大陸・バンド別の QSO
+QSO per distanza	距離別の QSO
+QSO più lontani	遠距離の QSO
+Controllo	チェック
+Mostra come tabella	表で表示
+Collegato su	交信済みバンド
+Manca su	未交信バンド
+Paesi DXCC	DXCC エンティティ
+Quadrati	グリッド
+Percorsi	パス
+Azimutale dalla stazione	自局中心の方位図
+Proiezione	投影法
+Vista iniziale	初期表示
+Sigla	略号
+Moltiplicatore	マルチ
+Paese	エンティティ
+Dichiarato	申告
+Annullati	無効
+Rivedi il contest	コンテストを再生
+Pausa	一時停止
+Ora UTC	UTC 時刻
+Trasmesso	送信
+Scritto	記録
+Volte	回数
+Solo suoi	単独
+Pause ≥ 30 min	30 分以上の休憩
+Manca a	未交信の局
+Collegato da	交信した局
+Chiaro / scuro	ライト／ダーク
+Pagina creata con	作成ソフト
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	海岸線と国境：Natural Earth。エンティティ：AD1C の cty.dat。コールエリア：EI8IC と YA-PROP。エリアはコールサインから判定しています。
 l'amplificatore non copre i {0}	アンプは {0} に対応していません
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} はアンプから除外されています（設定 › リグ）
 frequenza fuori dalle bande radioamatoriali	アマチュアバンド外の周波数です
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	{0}:{1} に接続しました
 Connessione chiusa dal server	サーバーが接続を閉じました
 Errore: {0}	エラー：{0}
 proposto	提案
-confermato	確認済み
 fatto	完了
 scaduto	期限切れ
 tqsl non parte	tqsl を起動できません
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	パン�
 Impostazioni del modulo VHF	VHF モジュールの設定
 automatica (dalla banda)	自動（バンドによる）
 Collega all'avvio	起動時に接続
+Riconosci le frequenze annunciate nei messaggi	メッセージで告知された周波数を認識する
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	周波数を書いた局はパンアダプターに表示され、交信済みの局はバンドマップ上で移動します。オフ：チャットの文章では何も移動しません。
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet、ポート 23000（NBMODES-IC8TEM と同じ）
 porta 23001 (protocollo a campi, come KST4Contest)	ポート 23001（フィールド形式のプロトコル、KST4Contest と同じ）
 Quota geometrica (GAlt) se c'è	幾何高度（GAlt）があれば使う
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta が短すぎます
 Master.dta: offset non valido nel bucket {0}	Master.dta：バケット {0} のオフセットが無効です
 simulatore IC-7610	IC-7610 シミュレーター
  ({0} utenti)	 （{0} ユーザー）
-Paese	エンティティ
 Zona	ゾーン
 Contea	郡
 Contea/Stato/DX	郡/州/DX
@@ -3248,7 +3453,6 @@ Rapporto	レポート
 Prefisso	プリフィックス
 Regione	地域
 Distretto	地区
-Quadrati	グリッド
 Paese DXCC	DXCC エンティティ
 Anno	年
 Classe	クラス

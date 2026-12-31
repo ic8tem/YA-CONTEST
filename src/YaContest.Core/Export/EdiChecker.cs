@@ -56,21 +56,36 @@ public sealed class EdiFile
     /// <summary>Numero dichiarato in «[QSORecords;N]»; null se manca.</summary>
     public int? DeclaredRecords { get; private set; }
 
+    /// <summary>Righe più lunghe dei 75 caratteri previsti dal formato (numero di riga).</summary>
+    public List<int> LongLines { get; } = new();
+    /// <summary>Righe con caratteri fuori dall'ASCII (numero di riga, caratteri).</summary>
+    public List<(int Line, string Chars)> NonAscii { get; } = new();
+    /// <summary>Parole chiave dell'intestazione nell'ordine in cui compaiono, ripetizioni comprese.</summary>
+    public List<string> HeaderKeys { get; } = new();
+    public bool HasRemarks { get; private set; }
+    public bool BlankInHeader { get; private set; }
+
     public string H(string key) => Header.TryGetValue(key, out var v) ? v.Trim() : "";
 
     public static EdiFile Parse(string text)
     {
         var f = new EdiFile();
         string section = "";
+        int line = 0; bool blank = false;
         foreach (var raw in text.Replace("\r\n", "\n").Split('\n'))
         {
-            var l = raw.TrimEnd('\r');
-            if (l.Length == 0) continue;
+            var l = raw.TrimEnd('\r'); line++;
+            if (l.Length == 0) { blank = true; continue; }
+            if (blank && section == "H" && !l.StartsWith("[", StringComparison.Ordinal)) f.BlankInHeader = true;
+            blank = false;
+            if (l.Length > 75) f.LongLines.Add(line);
+            var odd = new string(l.Where(c => c is < ' ' or > '~').Distinct().ToArray());
+            if (odd.Length > 0) f.NonAscii.Add((line, odd));
             if (l.StartsWith("[", StringComparison.Ordinal))
             {
                 var tag = l.Trim('[', ']', ' ');
                 if (tag.StartsWith("REG1TEST", StringComparison.OrdinalIgnoreCase)) { f.HasSignature = true; section = "H"; }
-                else if (tag.Equals("Remarks", StringComparison.OrdinalIgnoreCase)) section = "R";
+                else if (tag.Equals("Remarks", StringComparison.OrdinalIgnoreCase)) { section = "R"; f.HasRemarks = true; }
                 else if (tag.StartsWith("QSORecords", StringComparison.OrdinalIgnoreCase))
                 {
                     section = "Q";
@@ -84,7 +99,7 @@ public sealed class EdiFile
             {
                 case "H":
                     int eq = l.IndexOf('=');
-                    if (eq > 0) f.Header[l[..eq].Trim()] = l[(eq + 1)..];
+                    if (eq > 0) { f.Header[l[..eq].Trim()] = l[(eq + 1)..]; f.HeaderKeys.Add(l[..eq].Trim()); }
                     break;
                 case "R": f.Remarks.Add(l); break;
                 case "Q": f.Records.Add(new EdiRecord(f.Records.Count, l.Split(';'))); break;
@@ -103,6 +118,12 @@ public sealed class EdiCheckOptions
 {
     /// <summary>Locatore noto del nominativo nelle banche dati (call history, MasterVHF, vhf.csv, CALL3…), senza il log in esame.</summary>
     public Func<string, string?>? KnownLocator { get; set; }
+    /// <summary>Il nominativo è in qualche banca dati (call history, Master, vhf.csv…).</summary>
+    public Func<string, bool>? KnownCall { get; set; }
+    /// <summary>Nominativi noti da un locatore di 6 caratteri.</summary>
+    public Func<string, IEnumerable<string>>? CallsFrom { get; set; }
+    /// <summary>Locatori già visti per un nominativo e quante volte.</summary>
+    public Func<string, IReadOnlyList<(string Locator, int Count)>>? LocatorHistory { get; set; }
     /// <summary>Inizio e fine del contest (UTC), se noti.</summary>
     public DateTime? PeriodStartUtc { get; set; }
     public DateTime? PeriodEndUtc { get; set; }
@@ -158,10 +179,10 @@ public static class EdiChecker
         why = "";
         static int Digits(string r) => r.TakeWhile(char.IsDigit).Count();
         int s = Digits(sent), r = Digits(rcvd);
-        (int, int)? want = code switch { "1" => (2, 2), "2" => (3, 3), "3" => (2, 3), "4" => (3, 2), "5" or "6" => (2, 2), _ => null };
+        (int, int)? want = code switch { "1" => (2, 2), "2" => (3, 3), "3" => (2, 3), "4" => (3, 2), "5" or "6" => (2, 2), "7" => (3, 3), _ => null };
         if (want is not (int ws, int wr)) return true;
         if (s == ws && r == wr) return true;
-        string Name(int n) => n == 2 ? "2 cifre (fonia)" : n == 3 ? "3 cifre (CW)" : $"{n} cifre";
+        string Name(int n) => n == 2 ? "2 cifre (fonia)" : n == 3 ? "3 cifre (CW, RTTY)" : $"{n} cifre";
         why = $"codice di modo {code} vuole RST inviato di {Name(ws)} e ricevuto di {Name(wr)}, nel log ci sono «{sent}» e «{rcvd}»";
         return false;
     }
@@ -205,7 +226,52 @@ public static class EdiChecker
                 $"Locatore diverso fra le bande: {string.Join(", ", g.GroupBy(x => x.Rec.Wwl[..6]).Select(x => x.Key + " (" + string.Join("/", x.Select(y => y.Band).Distinct()) + ")"))}. I robot confrontano i log: controlla quale è giusto.",
                 QsoIdFor(log, first.Band, first.Rec, parsed[first.Band]), "wwl-bands"));
         }
+
+        // nominativi quasi uguali dallo stesso locatore, su qualunque banda: uno dei due è copiato male
+        var sites = parsed.SelectMany(kv => kv.Value.Records.Where(r => !r.IsDupe && !r.IsError && r.When != null && Loc6Rx.IsMatch(r.Wwl)).Select(r => (Band: kv.Key, Rec: r)))
+            .GroupBy(x => x.Rec.Wwl);
+        foreach (var g in sites)
+        {
+            var byBase = g.GroupBy(x => BaseCall(x.Rec.Call)).Select(x => (Call: x.Key, N: x.Count(), Known: o.KnownCall?.Invoke(x.Key) == true, First: x.OrderBy(y => y.Rec.When).First())).ToList();
+            for (int i = 0; i < byBase.Count; i++)
+                for (int j = i + 1; j < byBase.Count; j++)
+                {
+                    var (a, b) = (byBase[i], byBase[j]);
+                    if (Net.CallDistance.Of(a.Call, b.Call) != 1 || a.Known && b.Known) continue;   // due nominativi noti vicini: amici o familiari
+                    var bad = a.Known != b.Known ? (a.Known ? b : a) : a.N <= b.N ? a : b; var good = bad.Call == a.Call ? b : a;
+                    if (res.Any(x => x.Rule == "call-near" && BaseCall(x.Call) == bad.Call)) continue;
+                    res.Add(new(EdiSeverity.Warning, "tutte", bad.First.Rec.When, bad.First.Rec.Call,
+                        $"Quasi uguale a {good.Call}, collegato dallo stesso locatore {g.Key}: uno dei due è copiato male?",
+                        QsoIdFor(log, bad.First.Band, bad.First.Rec, parsed[bad.First.Band]), "call-near"));
+                }
+        }
         return Sort(res);
+    }
+
+    /// <summary>Parole chiave dell'intestazione EDI (IARU Regione 1), nell'ordine del formato.</summary>
+    static readonly string[] HeaderOrder =
+    {
+        "TName", "TDate", "PCall", "PWWLo", "PExch", "PAdr1", "PAdr2", "PSect", "PBand", "PClub", "RName", "RCall", "RAdr1", "RAdr2", "RPoCo", "RCity", "RCoun", "RPhon", "RHBBS",
+        "MOpe1", "MOpe2", "STXEq", "SPowe", "SRXEq", "SAnte", "SAntH", "CQSOs", "CQSOP", "CWWLs", "CWWLB", "CExcs", "CExcB", "CDXCs", "CDXCB", "CToSc", "CODXC",
+    };
+
+    /// <summary>Forma del file, come la vuole il formato: utile soprattutto per i file ritoccati a mano o scritti da altri programmi.</summary>
+    static void CheckFormat(EdiFile f, Action<EdiSeverity, string, string> h)
+    {
+        static string Lines(IEnumerable<int> l) => string.Join(", ", l.Take(5)) + (l.Count() > 5 ? "…" : "");
+        if (!f.HasRemarks) h(EdiSeverity.Warning, "Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.", "format");
+        if (f.BlankInHeader) h(EdiSeverity.Warning, "Righe vuote dentro l'intestazione: alcuni robot si fermano lì.", "format");
+        if (f.LongLines.Count > 0) h(EdiSeverity.Info, $"Righe più lunghe di 75 caratteri ({Lines(f.LongLines)}): il formato ne ammette 75 e il resto può andare perso.", "format");
+        var foreign = f.NonAscii.Where(x => x.Chars.Any(c => c > 255 || c < ' ')).ToList();
+        if (foreign.Count > 0) h(EdiSeverity.Warning, $"Caratteri che il file non può contenere ({string.Join(" ", foreign.SelectMany(x => x.Chars.Where(c => c > 255)).Distinct().Take(8))}), righe {Lines(foreign.Select(x => x.Line))}: diventano «?».", "format");
+        else if (f.NonAscii.Count > 0) h(EdiSeverity.Info, $"Lettere accentate o segni speciali alle righe {Lines(f.NonAscii.Select(x => x.Line))}: qualche robot li legge male, meglio senza accenti.", "format");
+        foreach (var g in f.HeaderKeys.GroupBy(k => k, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1))
+            h(EdiSeverity.Error, $"«{g.Key}» compare {g.Count()} volte nell'intestazione.", "format");
+        var unknown = f.HeaderKeys.Where(k => !HeaderOrder.Contains(k, StringComparer.OrdinalIgnoreCase)).Distinct().ToList();
+        if (unknown.Count > 0) h(EdiSeverity.Warning, $"Parole chiave non previste nell'intestazione: {string.Join(", ", unknown)}.", "format");
+        var pos = f.HeaderKeys.Select(k => Array.FindIndex(HeaderOrder, x => x.Equals(k, StringComparison.OrdinalIgnoreCase))).Where(i => i >= 0).ToList();
+        for (int i = 1; i < pos.Count; i++)
+            if (pos[i] < pos[i - 1]) { h(EdiSeverity.Info, $"Intestazione in ordine diverso da quello del formato («{HeaderOrder[pos[i]]}» dopo «{HeaderOrder[pos[i - 1]]}»).", "format"); break; }
     }
 
     static List<EdiFinding> Sort(List<EdiFinding> l)
@@ -239,6 +305,7 @@ public static class EdiChecker
 
         // ---------------------------------------------------------------- intestazione
         if (!f.HasSignature) H(EdiSeverity.Error, "Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.", "signature");
+        CheckFormat(f, H);
         var pcall = f.H("PCall").ToUpperInvariant();
         if (pcall.Length == 0) H(EdiSeverity.Error, "Manca il nominativo della stazione (PCall).", "pcall");
         else if (!LooksLikeCall(pcall)) H(EdiSeverity.Error, $"Nominativo della stazione «{pcall}» non valido (PCall).", "pcall");
@@ -304,6 +371,14 @@ public static class EdiChecker
             else if (!LooksLikeCall(r.Call)) R(EdiSeverity.Error, r, $"Nominativo «{r.Call}» non ha la forma di un nominativo.", "call");
             else if (r.Call.Equals(pcall, StringComparison.OrdinalIgnoreCase)) R(EdiSeverity.Error, r, "QSO con il proprio nominativo.", "call");
             else if (Loc6Rx.IsMatch(r.Call)) R(EdiSeverity.Warning, r, $"Il nominativo «{r.Call}» ha la forma di un locatore: campi scambiati?", "call");
+            if (r.Call.Length > 14) R(EdiSeverity.Warning, r, $"Nominativo di {r.Call.Length} caratteri: il formato ne ammette 14.", "call");
+            // nominativo mai visto, quasi uguale a uno noto da quel locatore
+            if (LooksLikeCall(r.Call) && !r.IsDupe && Loc6Rx.IsMatch(r.Wwl) && o.KnownCall is { } kc && !kc(r.Call) && !kc(BaseCall(r.Call)) && o.CallsFrom is { } from)
+            {
+                var bc = BaseCall(r.Call);
+                var near = from(r.Wwl).Select(BaseCall).Distinct().Select(c => (c, d: Net.CallDistance.Of(c, bc))).Where(x => x.d is 1 or 2).OrderBy(x => x.d).ToList();
+                if (near.Count > 0) R(EdiSeverity.Warning, r, $"Nominativo mai visto; da {r.Wwl} si conosce {near[0].c}: copiato male?", "call-near");
+            }
 
             // doppi
             var key = r.Call;
@@ -359,8 +434,21 @@ public static class EdiChecker
                 if (!r.IsDupe && km > odxKm) { odxKm = km; odx = r; }
             }
 
+            // locatore abituale: quasi sempre lo stesso, e questo non si è mai visto
+            bool habit = false;
+            if (wOk && !IsPortable(r.Call) && o.LocatorHistory?.Invoke(r.Call) is { Count: > 0 } hist)
+            {
+                var six = hist.Where(x => x.Locator.Length >= 6).GroupBy(x => x.Locator[..6].ToUpperInvariant()).Select(x => (Loc: x.Key, N: x.Sum(y => y.Count))).OrderByDescending(x => x.N).ToList();
+                int all = six.Sum(x => x.N);
+                if (all >= 3 && six[0].N >= 0.6 * all && six.All(x => x.Loc != w))
+                {
+                    habit = true;
+                    R(EdiSeverity.Warning, r, $"Locatore {w} mai visto per {r.Call}: di solito è {six[0].Loc} ({six[0].N} volte su {all}).", "wwl-habit");
+                }
+            }
+
             // locatore noto per quel nominativo
-            if (wOk && o.KnownLocator?.Invoke(r.Call) is { Length: >= 4 } known && Locator.IsValid(known))
+            if (wOk && !habit && o.KnownLocator?.Invoke(r.Call) is { Length: >= 4 } known && Locator.IsValid(known))
             {
                 known = known.ToUpperInvariant();
                 int n = Math.Min(known.Length, 6);

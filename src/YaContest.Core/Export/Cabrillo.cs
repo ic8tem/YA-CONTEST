@@ -44,6 +44,8 @@ public sealed class CabrilloOptions
     public Func<Qso, IList<string>>? RcvdFields { get; set; }
     /// <summary>Colonna finale con i punti del QSO, 3 cifre (Volta RTTY: "... rst exch zn pts").</summary>
     public bool PointsColumn { get; set; }
+    /// <summary>Testata Cabrillo 2.0 e campi mancanti in fondo alla riga lasciati vuoti (CQ Bande Basse).</summary>
+    public bool V2 { get; set; }
     /// <summary>Mette l'RST inviato davanti a SentExch se manca. No per i contest senza RST nello scambio (Sweepstakes, Field Day, NAQP...).</summary>
     public bool SentRst { get; set; } = true;
     /// <summary>Mette l'RST ricevuto davanti ai campi ricevuti se non c'è già.</summary>
@@ -52,6 +54,8 @@ public sealed class CabrilloOptions
     public bool IotaForm { get; set; } = true;
     /// <summary>Campi ricevuti da scrivere al posto di Qso.RcvdExch (es. progressivi a 3 cifre: "7" → "007").</summary>
     public Func<Qso, string[]>? RcvdExchOf { get; set; }
+    /// <summary>GRID-LOCATOR a 4 caratteri, come nello scambio (FT4 Field Day «GRID-LOCATOR: IO75», WW Digi).</summary>
+    public bool Grid4 { get; set; }
     /// <summary>Esclude i doppi dal file (default: no, i doppi si lasciano: li toglie il controllore).</summary>
     public bool SkipDupes { get; set; }
 }
@@ -118,15 +122,23 @@ public static class CabrilloWriter
     {
         var sb = new StringBuilder();
         void H(string k, string? v) { if (!string.IsNullOrWhiteSpace(v)) sb.Append(k).Append(": ").Append(v!.Trim()).Append("\r\n"); }
-        sb.Append("START-OF-LOG: 3.0\r\n");
+        sb.Append(o.V2 ? "START-OF-LOG: 2.0\r\n" : "START-OF-LOG: 3.0\r\n");
         H("CREATED-BY", o.CreatedBy);
         H("CONTEST", o.Contest);
         H("CALLSIGN", me.Call.ToUpperInvariant());
         H("LOCATION", o.Location);
         var c = o.Category;
+        if (o.V2)
+        {
+            bool multi = c.Operator.StartsWith("MULTI", StringComparison.OrdinalIgnoreCase);
+            H("CATEGORY", multi ? "MULTI-ONE" : $"{c.Operator} {c.Band} {c.Mode}");
+            H("CATEGORY-MEMBER", me.MemberNr.Trim().Length > 0 ? "MEMBER" : "NOTMEMBER");
+        }
+        else {
         H("CATEGORY-OPERATOR", c.Operator); H("CATEGORY-ASSISTED", c.Assisted); H("CATEGORY-BAND", c.Band);
         H("CATEGORY-MODE", c.Mode); H("CATEGORY-POWER", c.Power); H("CATEGORY-STATION", c.Station);
         H("CATEGORY-TIME", c.Time); H("CATEGORY-TRANSMITTER", c.Transmitter); H("CATEGORY-OVERLAY", c.Overlay);
+        }
         foreach (var kv in o.ExtraHeaders) H(kv.Key, kv.Value);
         H("CERTIFICATE", o.Certificate);
         if (o.ClaimedScore != null) H("CLAIMED-SCORE", o.ClaimedScore.Value.ToString(CultureInfo.InvariantCulture));
@@ -134,7 +146,7 @@ public static class CabrilloWriter
         H("NAME", me.Name);
         foreach (var a in (me.Address ?? "").Split('\n').Select(x => x.Trim()).Where(x => x.Length > 0)) H("ADDRESS", a);
         H("EMAIL", me.Email);
-        H("GRID-LOCATOR", me.Locator.ToUpperInvariant());
+        H("GRID-LOCATOR", (o.Grid4 && me.Locator.Length > 4 ? me.Locator[..4] : me.Locator).ToUpperInvariant());
         H("OPERATORS", me.Operators);
         foreach (var s in o.Soapbox) H("SOAPBOX", s);
 
@@ -158,9 +170,9 @@ public static class CabrilloWriter
               .Append(o.ModeCodes.TryGetValue(q.Mode.ToString(), out var mc) ? mc : ModeCode(q.Mode)).Append(' ')
               .Append(q.TimeUtc.ToString("yyyy-MM-dd HHmm", CultureInfo.InvariantCulture)).Append(' ');
             sb.Append(q.Station.Length > 0 ? q.Station.ToUpperInvariant().PadRight(wcall) : mycall).Append(' ');
-            for (int i = 0; i < ns; i++) sb.Append((i < s.Count ? s[i] : "-").PadRight(ws[i])).Append(' ');
+            for (int i = 0; i < ns; i++) sb.Append((i < s.Count ? s[i] : o.V2 ? "" : "-").PadRight(ws[i])).Append(' ');
             sb.Append(q.Call.ToUpperInvariant().PadRight(wcall)).Append(' ');
-            for (int i = 0; i < nr; i++) sb.Append((i < r.Count ? r[i] : "-").PadRight(wr[i])).Append(' ');
+            for (int i = 0; i < nr; i++) sb.Append((i < r.Count ? r[i] : o.V2 ? "" : "-").PadRight(wr[i])).Append(' ');
             if (o.PointsColumn) sb.Append(q.Points.ToString("000", CultureInfo.InvariantCulture)).Append(' ');
             if (o.TransmitterId) sb.Append(q.Radio <= 1 ? '0' : '1');
             TrimEnd(sb); sb.Append("\r\n");

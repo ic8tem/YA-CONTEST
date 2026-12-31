@@ -87,13 +87,28 @@ public class RotorAndCwCatTests
     }
 
     [Fact]
+    public void Unit_RepeatsCommandWhenRotorDoesNotStart_SameStopTime()
+    {
+        var t0 = new DateTime(2026, 12, 28, 12, 0, 0, DateTimeKind.Utc);
+        var r = new Rotor { AzimuthDeg = 10 }; var u = new RotorUnit(new RotorConfig { Type = "gs232" }, r);
+        u.Goto(100, t0); var a = Enumerable.Range(1, 11).Select(s => u.Tick(t0.AddSeconds(s), 10, 120)).ToList();
+        Assert.Equal(new[] { 4, 7 }, a.Select((x, i) => (x, i)).Where(x => x.x == RotorAlarm.Repeated).Select(x => x.i + 1));
+        Assert.Equal(RotorAlarm.Stalled, a[^1]); Assert.Equal(1, r.Stops); Assert.False(u.Moving);
+        // partito al primo colpo: nessuna ripetizione, nemmeno se poi si blocca
+        u.Goto(100, t0); r.AzimuthDeg = 14; Assert.Equal(RotorAlarm.None, u.Tick(t0.AddSeconds(1), 10, 120));
+        Assert.All(Enumerable.Range(2, 9), s => Assert.Equal(RotorAlarm.None, u.Tick(t0.AddSeconds(s), 10, 120)));
+        // fermato a mano: niente comandi dopo lo STOP
+        r.AzimuthDeg = 10; u.Goto(100, t0); u.Stop(); Assert.Equal(RotorAlarm.None, u.Tick(t0.AddSeconds(5), 10, 120));
+    }
+
+    [Fact]
     public void Unit_StopsWhenStalledOrTooLong_NotWhenArrived()
     {
         var t0 = new DateTime(2026, 12, 28, 12, 0, 0, DateTimeKind.Utc);
         var r = new Rotor { AzimuthDeg = 10 };
         var u = new RotorUnit(new RotorConfig { Type = "gs232" }, r);
         u.Goto(100, t0);
-        Assert.Equal(RotorAlarm.None, u.Tick(t0.AddSeconds(9), 10, 120));
+        Assert.Equal(RotorAlarm.Repeated, u.Tick(t0.AddSeconds(9), 10, 120));
         r.AzimuthDeg = 20;
         Assert.Equal(RotorAlarm.None, u.Tick(t0.AddSeconds(12), 10, 120));
         Assert.Equal(RotorAlarm.Stalled, u.Tick(t0.AddSeconds(23), 10, 120));

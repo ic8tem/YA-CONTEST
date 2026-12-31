@@ -1,0 +1,58 @@
+// YA-CONTEST — GPL-3.0-or-later
+// ESM (Enter Sends Message): che cosa parte quando si preme Invio, secondo il punto del QSO. Il comportamento è quello
+// noto dei programmi da contest (N1MM Logger+); il codice è nostro. La stessa risposta serve a evidenziare i tasti F.
+using System.Text.RegularExpressions;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>Punto del QSO quando si preme Invio.</summary>
+/// <param name="Run">RUN (si chiama CQ) o S&amp;P.</param>
+/// <param name="Call">Nominativo nel campo.</param>
+/// <param name="Dupe">Già collegato.</param>
+/// <param name="Complete">I campi dello scambio ricevuto sono tutti pieni (anche solo coi valori proposti dal programma).</param>
+/// <param name="Typed">Almeno un campo dello scambio l'ha scritto o confermato l'operatore.</param>
+/// <param name="AnsweredCall">Nominativo a cui si è già mandato qualcosa in questo QSO; "" se non ancora.</param>
+/// <param name="InExchange">Il cursore è in un campo dello scambio.</param>
+public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange);
+
+/// <summary>Messaggi da mandare (tasti F, nell'ordine), se si registra e se il cursore passa allo scambio.</summary>
+public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = false)
+{
+    public static readonly EsmStep Nothing = new(Array.Empty<int>());
+}
+
+public static class EsmFlow
+{
+    public static EsmStep Next(in EsmState s)
+    {
+        var call = s.Call.Trim();
+        bool answered = s.AnsweredCall.Length > 0;
+        // uno scambio pieno solo di valori proposti (zona, rapporto 599) non è ancora ricevuto: prima si manda il proprio
+        bool received = s.Complete && (answered || s.Typed);
+        if (!s.Run)
+            return call.Length == 0 ? EsmStep.Nothing
+                : received ? new(new[] { 2 }, Log: true)
+                : new(new[] { 4 }, ToExchange: true);
+        if (call.Length == 0) return new(new[] { 1 });                       // CQ
+        if (s.Dupe) return new(new[] { 6 });                                 // QSO B4
+        if (!received)
+            return answered && s.InExchange && Same(call, s.AnsweredCall)
+                ? new(new[] { 8 })                                           // ho già risposto e manca il rapporto: AGN
+                : new(new[] { 5, 2 }, ToExchange: true);                     // suo nominativo e rapporto
+        // nominativo corretto dopo la risposta: si ripete giusto prima del TU
+        return answered && !Same(call, s.AnsweredCall) ? new(new[] { 5, 3 }, Log: true) : new(new[] { 3 }, Log: true);
+    }
+
+    static bool Same(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);
+}
+
+/// <summary>Parole delle macro che fanno qualcosa invece di trasmettere: {LOG} registra il QSO, {WIPE} pulisce, {SPOT} manda lo spot.</summary>
+public static class MacroActions
+{
+    static readonly Regex LogRx = new(@"\s*\{LOG\}", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    public static bool HasLog(string? text) => text != null && LogRx.IsMatch(text);
+    /// <summary>Testo da trasmettere, senza {LOG} e senza gli spazi che lo separavano.</summary>
+    public static string WithoutLog(string text) => LogRx.Replace(text, "");
+    /// <summary>Messaggio vocale: accende o spegne {LOG} nel suo testo.</summary>
+    public static string SetLog(string? text, bool on) => on ? (HasLog(text) ? text! : ((text ?? "").Trim() + " {LOG}").Trim()) : WithoutLog(text ?? "").Trim();
+}

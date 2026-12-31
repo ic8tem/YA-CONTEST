@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	המכשיר נשאר ב-AM: הוחז
 IOTA ({0} gruppi)	IOTA ({0} קבוצות)
 {0} — elenco IOTA assente (groups.json)	{0} — רשימת IOTA חסרה (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	רשימת IOTA חסרה: הורידו את groups.json ואת dxcc_matches_one_iota.json מ-iota-world.org (Downloads) ושימו אותם ב-{0} — הגדרות › מסדי נתונים
+fine	סיום
+pausa	הפסקה
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: נותרו 2 דקות, ואז {1} הפסקה
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: ה-session הסתיים, חוזרים ב-{1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: ההפסקה הסתיימה, הפס שוב פנוי
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	שעות הפעילות נגמרו ({0} h): ה-QSO מעכשיו עלולים לא להיספר — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	נותרו {0} דקות פעילות מתוך {1} שעות — Ctrl+O להפסקות
 Nessun QSO di prova da archiviare	אין QSO ניסיון לארכוב
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (עותק גיבוי: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO נשלחו דרך UDP (QLog מתעלם בעצמו מאלה שכבר יש לו)
 In trasmissione: QSY bloccato	בשידור: QSY חסום
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	המקליט פועל: קובץ שמע לכל QSO, להאזנה חוזרת בלחצן ימני על היומן
+Registratore: {0}	מקליט: {0}
+Audio del QSO non salvato: {0}	שמע ה-QSO לא נשמר: {0}
+L'audio di questo QSO è ancora in registrazione	השמע של ה-QSO הזה עדיין בהקלטה
+Nessuna registrazione per questo QSO	אין הקלטה ל-QSO הזה
+Sta trasmettendo: riascolta dopo	המכשיר משדר כעת: האזינו אחר כך
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	היציאה שנבחרה היא זו שאל המכשיר: בחרו את אוזניות המחשב בהגדרות › מכשיר, keyer ושמע › שמע
+Riascolto non riuscito: {0}	ההאזנה החוזרת נכשלה: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: חסרות הכתובת והיציאות של השרת (הגדרות › מכשיר › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: לא מצומד. הגדרות › מכשיר › IP-TRX-CTRL: הקלידו את המספר שהשרת מציג ולחצו «צמד»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: שמע באוזניות לא זמין (חסרה הספרייה yadenoise); השמע עובר רק למפענחים
@@ -148,6 +161,7 @@ Rotore {0}: {1}	רוטור {0}: {1}
 Rotore: {0}	רוטור: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	רוטור של התחנה המרוחקת: דרוש החיבור «IP-TRX-CTRL (שרת מרוחק)» ב-הגדרות › מכשיר
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	רוטור {0}: נעצר, המיקום לא משתנה כבר {1} שניות. בדקו מנוע, בלם ואנטנה
+Rotore {0}: non si muove, ripeto il comando	רוטור {0}: לא זז, שולח את הפקודה שוב
 Rotore {0}: fermato, gira da più di {1} secondi	רוטור {0}: נעצר, מסתובב כבר יותר מ-{1} שניות
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	רוטור {0}: {1}° נמצא בגזרה אסורה, או שהדרך חוצה אותה
 Rotore {0}: {1}° è fuori dalla corsa	רוטור {0}: {1}° מחוץ לטווח הסיבוב
@@ -169,6 +183,11 @@ chiuso	סגור
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: ה-API של SDRplay לא מותקן (מורידים אותו מאתר SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: הפעילו את SDRplay ב-הגדרות › מכשיר, keyer ושמע
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (מכשיר {1} dB, SDR {2} dB, השהיה {3} ms)
+Spot di questa stazione	spot של התחנה הזו
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} שלח עליכם spot ב-{1}, אבל אתם קוראים ב-{2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} שלח עליכם spot בתור {1} ב-{2}: אות קריאה שגוי, חזרו עליו לעתים קרובות יותר
+L'RBN ti sente: {0} su {1}, {2} dB	ה-RBN שומע אתכם: {0} ב-{1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} שלח עליכם spot ב-{1} {2}
 QSY non fatto: in trasmissione	QSY לא בוצע: בשידור
 Sked con {0}	Sked עם {0}
 nessun rotore configurato	לא הוגדר רוטור
@@ -319,8 +338,6 @@ Contest	תחרות
 Banche dati	מסדי נתונים
 File di diagnosi salvato: {0}	קובץ האבחון נשמר: {0}
 File di diagnosi non creato: {0}	קובץ האבחון לא נוצר: {0}
-Password	סיסמה
-Email	דוא"ל
 Salva {0}	שמירת {0}
 Salvato {0}	נשמר {0}
 Importa log Cabrillo o ADIF nel contest aperto	ייבוא יומן Cabrillo או ADIF לתחרות הפתוחה
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	המספור ממשיך כשמחליפים פס.
 Per l'intestazione dei log	לכותרת היומנים
 Nome	שם
+Email	דוא"ל
 Club	מועדון
 Operatori (multi-op)	מפעילים (ריבוי מפעילים)
 Sezione del contest (file EDI)	סקציית התחרות (קובץ EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	ערבוב (% שמע מנוקה)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = רק שמע מנוקה (רעש בין המילים −20…−25 dB, אבל באותות חלשים הולך לאיבוד דיבור); 70 (מומלץ) = רעש −10 dB בלי לאבד מובנות; 50 = −6 dB.
 Riserva audio (ms)	רזרבת שמע (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	גבוה יותר = פחות פערים בשמע אבל יותר השהיה. 30 ms מתאים כמעט תמיד.
+Registratore dei QSO	מקליט ה-QSO
+salva l'audio di ogni QSO, da riascoltare dal log	שומר את השמע של כל QSO, להאזנה חוזרת מהיומן
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	לוקח את השמע מהכניסה שלמעלה (או משמע הרשת של המכשיר). קובצי ה-WAV נמצאים בתיקייה ליד היומן, בערך 0,4 MB ל-QSO. לחצן ימני על היומן: האזנה חוזרת ל-QSO הזה.
+Da quanti secondi prima	כמה שניות לפני
+Secondi di audio prima della registrazione del QSO nel log.	שניות שמע לפני רישום ה-QSO ביומן.
+Fino a quanti secondi dopo	עד כמה שניות אחרי
+Spazio massimo per ogni log (GB)	מקום מרבי לכל יומן (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	מעבר למקום הזה נמחקות ההקלטות הישנות ביותר של אותו יומן.
 Schermo	מסך
 Disegno software	ציור בתוכנה
 Disegno software (PC/schede video vecchie)	ציור בתוכנה (מחשבים/כרטיסי מסך ישנים)
@@ -781,6 +807,11 @@ Colore degli spazi	צבע המרווחים
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB או #RRGGBB, למשל #3338B000 (ירוק שקוף).
 Spazio minimo CW/RTTY/digitali (Hz)	מרווח מינימלי CW/RTTY/דיגיטלי (Hz)
 Spazio minimo SSB/AM/FM (Hz)	מרווח מינימלי SSB/AM/FM (Hz)
+Voci in SSB	קולות ב-SSB
+segnala «SSB?» dove il panadapter vede una voce	מסמן «SSB?» היכן שה-panadapter רואה קול
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	מסתכל רק על הספקטרום, בלי להאזין: נדרש panadapter פתוח. לחיצה על הסימון מעבירה את המכשיר לתדר הזה.
+Il segno SSB? svanisce dopo (s)	הסימון SSB? נעלם אחרי (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	שניות מאז הקול האחרון; חוזר אם מישהו מדבר שוב.
 Altri programmi	תוכנות אחרות
 Messaggi UDP come N1MM	הודעות UDP כמו ב-N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo ו-spot (ה-QSO יוצאים מנתיבי השליחה שלמטה)
@@ -894,7 +925,7 @@ Regole di trasmissione	כללי שידור
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	אוטומטי = לפי תקנון התחרות הפתוחה והקטגוריה (multi-single, multi-two, multi-multi).{0} שאר האפשרויות כופות תקנון מסוים.
 Trasmettitore	משדר
 Macro e messaggi vocali	מאקרו והודעות קוליות
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	מאקרו {0}  ·  * = אות הקריאה שלי, ! = אות הקריאה שלו, # = מספר סידורי, {EXCH} = החלפה, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	מאקרו {0}  ·  * = אות הקריאה שלי, ! = אות הקריאה שלו, # = מספר סידורי, {EXCH} = החלפה, {LOG} = רושם את ה-QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < מהר יותר, > לאט יותר
 A capo automatico	ירידת שורה אוטומטית
 A capo prima e dopo ogni macro RTTY (consigliato)	ירידת שורה לפני ואחרי כל מאקרו RTTY (מומלץ)
@@ -916,6 +947,8 @@ File WAV	קובץ WAV
 Il file scelto viene copiato nella cartella WAV: {0}	הקובץ שנבחר מועתק לתיקיית ה-WAV: {0}
 composta	מורכב
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	קול מורכב: אחרי הקובץ, אות הקריאה נאמר אות אחר אות עם ההקלטות שבתיקייה «voce»
+registra	רושם
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: המקש שולח את ההודעה ורושם את ה-QSO (גם בלי קובץ WAV, אם את הברכה אומרים בקול)
 Scegli il file WAV	בחירת קובץ WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	האזנת ניסיון בכרטיס הקול שבברירת המחדל, ללא PTT, עם העוצמה, המסנן והמדחס שנבחרו כאן
 Ascolto non riuscito: {0}	ההאזנה נכשלה: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	אותיות, ספרות, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	אחרי לחיצה על היומן, הלשוניות או המפה הם חוזרים לשדה אות הקריאה
 Tasti rapidi	מקשי קיצור
 Informazioni e crediti	אודות וקרדיטים
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — תוכנת יומן לתחרויות HF ו-VHF.\nתוכנה חופשית: GNU General Public License v3.0 או גרסה מאוחרת יותר. ללא אחריות.\n\nקרדיטים\n• מנוע RTTY: IonoTTY של OK2ZAW (GPL-3). מפענח C: DeepRTTY של e04, מופעל כמו ב-IonoSpotter (GPL-3).\n• מפענח CW: CWKey של IZ0JNY (GPL-3), בפיתוח משותף עם IC8TEM; רשת DeepCW של e04 (MIT).\n• רוטורים ו-CALL3: רעיונות ומנהלי התקן מ-YA-ROT של IC8TEM (GPL-3).\n• CAT ורוטורים: Hamlib (LGPL-2.1).\n• שמע: miniaudio (נחלת הכלל / MIT-0).\n• הפחתת רעש ב-SSB: RNNoise 0.1.1 של Jean-Marc Valin, Xiph.Org ו-Mozilla (BSD-3-Clause, קובץ RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• ממשק: Avalonia (MIT). גופנים: Inter ו-Roboto Mono (SIL Open Font License).\n• כללי התחרויות: מהתקנונים הרשמיים של המארגנים (ראו docs/CONTEST.md).\n• השראה: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• תודות: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nהגדרות המסומנות 'לבדיקה' יש להשוות לתקנון הרשמי לפני שימוש בתחרות.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — תוכנת יומן לתחרויות HF ו-VHF.\nתוכנה חופשית: GNU General Public License v3.0 או גרסה מאוחרת יותר. ללא אחריות.\n\nקרדיטים\n• מנוע RTTY: IonoTTY של OK2ZAW (GPL-3). מפענח C: DeepRTTY של e04, מופעל כמו ב-IonoSpotter (GPL-3).\n• מפענח CW: CWKey של IZ0JNY (GPL-3), בפיתוח משותף עם IC8TEM; רשת DeepCW של e04 (MIT).\n• רוטורים ו-CALL3: רעיונות ומנהלי התקן מ-YA-ROT של IC8TEM (GPL-3).\n• CAT ורוטורים: Hamlib (LGPL-2.1).\n• שמע: miniaudio (נחלת הכלל / MIT-0).\n• הפחתת רעש ב-SSB: RNNoise 0.1.1 של Jean-Marc Valin, Xiph.Org ו-Mozilla (BSD-3-Clause, קובץ RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• מפות: Natural Earth (נחלת הכלל). אזורי קריאה: YA-PROP של IC8TEM (GPL-3) והאתר של Tim Makins EI8IC.\n• ממשק: Avalonia (MIT). גופנים: Inter ו-Roboto Mono (SIL Open Font License).\n• כללי התחרויות: מהתקנונים הרשמיים של המארגנים (ראו docs/CONTEST.md).\n• השראה: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• תודות: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nהגדרות המסומנות 'לבדיקה' יש להשוות לתקנון הרשמי לפני שימוש בתחרות.
 RBN digitali	RBN דיגיטלי
 Regolamenti cambiati	תקנונים שהשתנו
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	עדיין לא בוצעה בדיקה: עזרה › בדיקת התקנונים עכשיו (בפעם הראשונה נרשם רק מצב ההתחלה).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	מאקרו {0} {1}
 Etichetta del pulsante	תווית הלחצן
 File WAV (copiato nella cartella WAV)	קובץ WAV (מועתק לתיקיית ה-WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	האזנת ניסיון בכרטיס הקול שבברירת המחדל, ללא PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = אות הקריאה שלי · ! = אות הקריאה שלו · # = מספר סידורי · {EXCH} = החלפה · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	רושם גם את ה-QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = אות הקריאה שלי · ! = אות הקריאה שלו · # = מספר סידורי · {EXCH} = החלפה · {LOG} = רושם את ה-QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < מהר יותר · > לאט יותר
  · {CR} = a capo	 · {CR} = ירידת שורה
 Tutte le macro…	כל המאקרו…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	לא נמצאו בעיות.
 Tutte le bande	כל הפסים
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	לחיצה: בחירת ה-QSO ביומן (לחיצה כפולה ביומן לעריכה)
 {0} s  bianco {1}%	{0} s  לבן {1}%
+Dove mi sentono (RBN)	איפה שומעים אותי (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	הקלאסטר לא מחובר: בחרו בהגדרות › רשת צומת ששולח spot של RBN.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	אף skimmer לא שמע אתכם ב-15 הדקות האחרונות. קראו CQ ב-CW או ב-RTTY ובדקו שהצומת שולח spot של RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	ה-skimmer ששמעו אתכם ב-15 הדקות האחרונות ועוצמת האות החציונית; העמודות הן 3 השעות האחרונות. skimmer חוזר על אותו spot רק פעם ב-10 דקות בערך.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} הקשות)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter שולח את ההודעה המתאימה לשלב ב-QSO ורושם בסוף. כבוי: Enter רק רושם
+ESM acceso: Invio manda i messaggi e registra	ESM פועל: Enter שולח את ההודעות ורושם
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM כבוי: Enter רושם את ה-QSO כשההחלפה שלמה
+scambio incompleto: messaggio non mandato e QSO non registrato	החלפה לא שלמה: ההודעה לא נשלחה וה-QSO לא נרשם
 In fonia chiedi i QTC a voce	בקול בקשו את ה-QTC בדיבור
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? עוד {0} אפשריים עם {2} — Ctrl+Z קולט, Shift+Alt+Q שואל «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: אפשר להעביר {0} ל-{1} — Ctrl+Z מכין את הסדרה
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	העתקת התחרות הזו ליומ
 Invia tutto il log a Club Log	שליחת כל היומן ל-Club Log
 Invia tutto il log a QLog	שליחת כל היומן ל-QLog
 Verifica del regolamento…	בדיקת התקנון…
+Statistiche e verifica dei log…	סטטיסטיקה ובדיקת יומנים…
 Esci	יציאה
 Modifica	עריכה
 Annulla ultima modifica al log	ביטול השינוי האחרון ביומן
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	הערה ל-QSO הנוכחי…
 Mappa nei contest VHF: {0} — cambia	מפה בתחרויות VHF: {0} — שינוי
 Visualizza	תצוגה
 Moltiplicatori per banda e per modo…	מכפילים לפי פס ולפי מצב…
+Aperture di banda (dagli spot)…	פתיחות פסים (לפי spots)…
+Dove mi sentono (RBN)…	איפה שומעים אותי (RBN)…
 Ore di attività e pause…	שעות פעילות והפסקות…
 Andamento del rate…	מגמת ה-rate…
 Band map: mostra / nascondi	Band map: הצגה / הסתרה
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	עריכת ה-QSO הנבחר
 Cancella QTC selezionato	מחיקת ה-QTC הנבחר
 Conta di nuovo il QSO selezionato	לספור שוב את ה-QSO הנבחר
 Non contare il QSO selezionato (X-QSO)	לא לספור את ה-QSO הנבחר (X-QSO)
+■ Ferma il riascolto	■ עצירת ההאזנה החוזרת
+▶ Riascolta questo QSO	▶ האזנה חוזרת ל-QSO הזה
+Apri la cartella delle registrazioni	פתיחת תיקיית ההקלטות
    (non previsto dal regolamento: QSO a 0 punti)	   (לא כלול בתקנון: QSO שווה 0 נקודות)
 Tema	ערכת נושא
   (scuro)	  (כהה)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY ושמע
 Cluster, rete e multi-operatore	קלאסטר, רשת וריבוי מפעילים
 Panadapter e skimmer	פנאדפטר וסקימר
 Contest, salvataggio e avvio	תחרות, שמירה והפעלה
+Tutti gli spot e la band map	כל ה-spot-ים וה-band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	רישום מפורט פעיל: חזרו על הבעיה, ואז עזרה › יצירת קובץ אבחון
 Registro dettagliato spento	רישום מפורט כבוי
 Cancella il registro	מחק את הרישום
@@ -1458,6 +1507,10 @@ Aggiungi pausa	הוספת הפסקה
 Modifica pausa	עריכת הפסקה
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	התחלה וסיום ב-UTC, מופרדים במקף: «dd/mm hh:mm - dd/mm hh:mm» (או רק «hh:mm - hh:mm»). סיום ריק = הפסקה מתמשכת. אחרי נקודה-פסיק (;) הערה, רשות.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	הפסקה לא תקינה: הקלידו «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	פתיחות פסים (לפי spots)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	הקלאסטר לא מחובר: בלי spots אין מה להציג.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	חסר אות הקריאה של התחנה: לא ידוע מאיזו יבשת אתם מאזינים.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	תחנות שונות שנשמעו על ידי {0} ב-10 הדקות האחרונות; העמודות הן 3 השעות האחרונות. מודגש: הפס פתוח (לפחות {1} תחנות).
 Elenco	רשימה
 Tara qui	כיול כאן
 Riapri	פתיחה מחדש
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate של 1
 Ingrandisci (anche Ctrl + rotella)	הגדלה (גם Ctrl + גלגלת)
 Riduci (anche Ctrl + rotella)	הקטנה (גם Ctrl + גלגלת)
 Filtri	מסננים
+Mostra i collegati sulla loro frequenza	הצג את מי שנעבדו בתדר שלהם
+Tieni i collegati per	שמור את מי שנעבדו למשך
+30 minuti	30 דקות
+1 ora	שעה אחת
+2 ore	שעתיים
+tutto il contest	כל התחרות
+Segnala le voci viste sul panadapter (SSB?)	סמן קולות שנראו ב-panadapter (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	התראה כששולחים עליי spot (גם בתדר או באות קריאה שגויים)
+Scarta gli spot FT8 e FT4	התעלם מ-spot-ים של FT8 ו-FT4
 Nascondi i doppi	הסתר כפולים
 Nascondi i già collegati (banda e modo)	הסתר את מי שכבר נעבדו (פס ומצב)
 Solo moltiplicatori	מכפילים בלבד
@@ -1852,6 +1914,39 @@ Radio remota	מכשיר מרוחק
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	מכוונן: המכשיר לא מצהיר עליו, או שהשרת קודם לגרסה 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	מכוונן האנטנה פעיל: לחיצה כדי לעקוף אותו
 Accordatore d'antenna escluso: clic per inserirlo	מכוונן האנטנה נעקף: לחיצה כדי להפעיל אותו
+Il contest aperto	התחרות הפתוחה
+Una cartella di log (Cabrillo, EDI, .yalog)	תיקיית יומנים (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	השוואה בין 2–4 יומנים של אותה תחרות (שלכם או של אחרים)
+Una pagina per ogni stazione	דף לכל תחנה
+Crea le pagine	יצירת הדפים
+Apri la pagina	פתיחת הדף
+Statistiche e verifica dei log	סטטיסטיקה ובדיקת יומנים
+Riconosci dai log	זיהוי מהיומנים
+Scegli…	בחירה…
+Cartella coi log del contest	תיקייה עם יומני התחרות
+Cartella dei log:	תיקיית היומנים:
+Contest:	תחרות:
+Inizio del contest (UTC):	תחילת התחרות (UTC):
+Vuoto = i QSO fuori orario non si controllano.	ריק = QSO מחוץ לזמן אינם נבדקים.
+Differenza d'orario (min):	הפרש זמן (דק'):
+Ammessa fra i due log.	מותר בין שני היומנים.
+Penalità per QSO errato:	קנס על QSO שגוי:
+Punti tolti in più, in multipli di quelli del QSO.	נקודות נוספות שמורדות, בכפולות של נקודות ה-QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	כל QSO מחופש ביומן של התחנה שמנגד. הדוחות עם השגיאות נכנסים לתיקייה «rapporti-privati»: אל תפרסמו אותה, שלחו לכל אחד את שלו.
+Scegli i log…	בחירת יומנים…
+Da 2 a 4 log dello stesso contest	2 עד 4 יומנים של אותה תחרות
+Log da confrontare:	יומנים להשוואה:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	למשל היומן שלכם מהשנה שעברה, או של חבר.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	הדף מכיל אותות קריאה ושעות מהיומנים שהושוו: אם הם לא שלכם, פרסמו אותו רק בהסכמת מי שיצר אותם.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	הדפים נפתחים גם בלי אינטרנט ומועלים כמות שהם לכל אחסון אתרים. אין בהם דוא"ל, כתובות או לוקייטורים מדויקים, רק הריבוע (JN70).
+Scegli almeno due log.	בחרו לפחות שני יומנים.
+Confronto dei log in corso…	השוואת היומנים מתבצעת…
+Pagina pronta: {0}. {1}.	הדף מוכן: {0}. {1}.
+Scegli prima la cartella dei log.	בחרו קודם את תיקיית היומנים.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	תאריך ההתחלה אינו תקין: כתבו אותו כך: 2027-01-09 12:00.
+Controllo dei log in corso…	בדיקת היומנים מתבצעת…
+Pagina pronta: {0} QSO.	הדף מוכן: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	הדפים מוכנים: {0} יומנים, {1} QSO, {2} בוטלו. {3}.
 Il contest è iniziato	התחרות התחילה
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ביומן {0} לפני ההתחלה ({1} UTC).\n\nארכוב מוציא אותם מהיומן והמספר הסידורי מתחיל שוב מ-001. עותק מלא של היומן נשאר בדיסק, ליד המקור. QSO שנעשו אחרי ההתחלה נשארים ביומן עם המספר שכבר שודר.
 c'è 1 QSO fatto	יש QSO אחד שנעשה
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	מדריך: הפרק על המסגרת הז
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	לחיצה באמצע בין שני הפסים = כוונון (AFC בטווח ±60 Hz) · לחיצה על צליל = משתיקה אותו אם יש בו QRM (שוב או במרכז = מחזירה אותו) · לחיצה ימנית = צלילי HAM · גלגלת = רוחב · Ctrl+גלגלת = בהירות · Shift+גלגלת = ניגודיות
 in ascolto	מאזין
 non collegabile	לא ניתן לעבוד איתה
+{0} m: fino alle {1} ({2})	{0} m: עד {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: הפסקה עד {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (היום טרם נקבע)
 {0} (passata)	{0} (עברה)
 solo stazioni di {0}	רק תחנות של {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (לכל משדר)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	מקסימום החלפות פס: {0} לכל שעת שעון{1}
  per trasmettitore	 לכל משדר
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: לכל היותר {1} דקות מה-QSO הראשון, ואז {2} דקות הפסקה; QSO בפס אחר סוגר את ה-session
 Limiti provvisori: da confermare sul regolamento ufficiale	מגבלות זמניות: טעונות אישור מול התקנון הרשמי
-pausa	הפסקה
 oltre le {0} pause ammesse	מעבר ל-{0} ההפסקות המותרות
 troppo corta (meno di {0} minuti)	קצרה מדי (פחות מ-{0} דקות)
 inizio	התחלה
 prima del primo QSO	לפני ה-QSO הראשון
 prima del primo QSO, troppo corta	לפני ה-QSO הראשון, קצרה מדי
-fine	סיום
 dopo l'ultimo QSO	אחרי ה-QSO האחרון
 dopo l'ultimo QSO, troppo corta	אחרי ה-QSO האחרון, קצרה מדי
 pausa in corso, già valida	הפסקה מתמשכת, כבר תקפה
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	שורה {0}: {1} לא ב-MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	שורה {0}: ה-QSO {1} {2} כבר נשלח כ-QTC
 unico, non in MASTER.SCP	יחיד, לא ב-MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	לא ב-MASTER.SCP (נעבד {0} פעמים)
+simile a {0}, collegato {1} volte	דומה ל-{0}, שנעבד {1} פעמים
 unico (MASTER.SCP non caricato)	יחיד (MASTER.SCP לא נטען)
 zona {0} {1}, attesa {2} ({3})	אזור {0} {1}, צפוי {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, ב-QSO האחרים {2}
 sezione {0}, attesa {1} ({2})	סקציה {0}, צפויה {1} ({2})
 {0} {1} non in elenco	{0} {1} לא ברשימה
 sezione	סקציה
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	קטגוריה: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	הקטגוריה «{0}» לא תואמת אף אחת של התחרות הזו: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	הספק שנשלח {0} W, קטגוריה {1} (מקס' {2} W): בדקו את ההספק בנתוני התחנה או את הקטגוריה ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO לא מותרים: {1} (למשל {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO לבדיקה: {1} (לדוגמה {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO מחוץ למקטע: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	פעילות: {0} שעות{1}, {2} הפסקות של {3} דקות לפחות{4}.
  su {0} ammesse	 מתוך {0} מותרות
 , {0} periodi di attività	, {0} תקופות פעילות
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: ה-session-ים של {1} דקות וההפסקות של {2} נשמרו.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO בזמן הפסקת החובה של {2} דקות (לדוגמה {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	מפעיל יחיד: {0} QSO שמתחלפים בין שני פסים באותה דקה, כאילו שודרו בשני פסים יחד (למשל {1}). מפעיל יחיד יכול להחליף פס מתי שירצה, אבל פס אחד בכל פעם.
 Regola dei 10 minuti rispettata.	כלל 10 הדקות נשמר.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	כלל 10 הדקות: {0} QSO בפס אחר לפני 10 הדקות (למשל {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	יותר מ-{0} החלפות פ
  entro {0} giorni dalla fine	 בתוך {0} ימים מהסיום
 Invio del log ({0}): {1} {2}.{3}	שליחת היומן ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO לא מותר לפי התקנון
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m בהפסקת חובה עד {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz מחוץ לתחרות
 {0} ammesso solo in {1}	{0} מותר רק ב-{1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} אמור לשלוח מספר סידורי, לא «{1}» — התקבל כפי שהוקלד
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	מכפיל UDC לא נתמך: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact עם טבלת מרחקים לא הומר ({0}): הוגדר חישוב לפי ק"מ של IARU, לבדיקה.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: פריט שלא הומר '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact לא הומר: {0}. נעשה שימוש בנקודה אחת.
+Password	סיסמה
 Riga {0}: QTC non valido	שורה {0}: QTC לא תקין
 QSO con troppo pochi campi	QSO עם מעט מדי שדות
 data/ora non valida	תאריך/שעה לא תקינים
 nominativo corrispondente non trovato	אות הקריאה של התחנה שמנגד לא נמצא
 Nota	הערה
 2 cifre (fonia)	2 ספרות (קול)
-3 cifre (CW)	3 ספרות (CW)
+3 cifre (CW, RTTY)	3 ספרות (CW, RTTY)
 {0} cifre	{0} ספרות
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	קוד מצב {0} דורש RST שנשלח של {1} ושהתקבל של {2}, ביומן יש «{3}» ו-«{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	לוקייטור התחנה שונה בין הפסים ({0}): בתחרויות IARU אזור 1 פועלים מלוקייטור אחד לכל אורך התחרות.
 Nominativo della stazione diverso fra le bande ({0}).	אות הקריאה של התחנה שונה בין הפסים ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	לוקייטור שונה בין הפסים: {0}. הרובוטים משווים יומנים: בדקו איזה מהם נכון.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	כמעט זהה ל-{0}, שנעבד מאותו לוקייטור {1}: אחד מהשניים הועתק לא נכון?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	חסרה השורה «[Remarks]» לפני ה-QSO: יש רובוטים שדורשים אותה גם כשהיא ריקה.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	שורות ריקות בתוך הכותרת: יש רובוטים שנעצרים שם.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	שורות ארוכות מ-75 תווים ({0}): הפורמט מתיר 75 והשאר עלול ללכת לאיבוד.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	תווים שהקובץ אינו יכול להכיל ({0}), שורות {1}: יהפכו ל-«?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	אותיות עם סימנים או תווים מיוחדים בשורות {0}: יש רובוטים שקוראים אותם לא נכון, עדיף בלעדיהם.
+«{0}» compare {1} volte nell'intestazione.	«{0}» מופיע {1} פעמים בכותרת.
+Parole chiave non previste nell'intestazione: {0}.	מילות מפתח לא צפויות בכותרת: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	סדר הכותרת שונה מזה של הפורמט («{0}» אחרי «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	חסרה השורה הראשונה «[REG1TEST;1]»: הרובוט לא מזהה את הקובץ.
 Manca il nominativo della stazione (PCall).	חסר אות הקריאה של התחנה (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	אות הקריאה של התחנה «{0}» לא תקין (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	אות קריאה ריק.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» אינו במבנה של אות קריאה.
 QSO con il proprio nominativo.	QSO עם אות הקריאה שלכם עצמכם.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	אות הקריאה «{0}» במבנה של לוקייטור: השדות התחלפו?
+Nominativo di {0} caratteri: il formato ne ammette 14.	אות קריאה בן {0} תווים: הפורמט מתיר 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	אות קריאה שלא נראה מעולם; מ-{0} מוכר {1}: הועתק לא נכון?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	כפול שלא סומן: {0} כבר נעבד ב-{1} בפס הזה. הרובוט מסיר אותו ועלול להטיל קנס.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	כפול (כבר ב-{0}), סומן D עם 0 נקודות: זה בסדר.
 Doppio con punti: deve valere 0.	כפול עם נקודות: חייב להיות שווה 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	מרחק {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	מרחק {0} km חריג ב-{1}: בדקו את הלוקייטור {2}.
 Punti scritti {0}, ricalcolati {1}.	נקודות כתובות {0}, חושבו מחדש {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	הלוקייטור {0} לא נראה מעולם אצל {1}: בדרך כלל הוא {2} ({3} פעמים מתוך {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	לוקייטור ביומן {0}, במסדי הנתונים {1}: ייתכן טעות העתקה.
  (quadrato diverso)	 (ריבוע שונה)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	תדר {0} kHz מחוץ לכל פסי החובבים.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP אל
 Indirizzo UDP non valido.	כתובת UDP לא תקינה.
 Log di QLog trovato: {0} (schema {1}).	יומן QLog נמצא: {0} (סכמה {1}).
 Locatore non valido: {0}	לוקייטור לא תקין: {0}
+fuori dall'orario del contest	מחוץ לזמן התחרות
+banda non prevista dal contest	פס שאינו כלול בתחרות
+QSO col proprio nominativo	QSO עם אות הקריאה העצמי
+{0}: scritto {1}, trasmesso {2}	{0}: נכתב {1}, שודר {2}
+confermato	אושר
+non verificabile	לא ניתן לאימות
+nominativo errato	אות קריאה שגוי
+scambio errato	החלפה שגויה
+non nell'altro log	לא ביומן של הצד השני
+banda diversa	פס שונה
+orario diverso	זמן שונה
+non ammesso	לא קביל
+{0} — {1}: rapporto del controllo	{0} — {1}: דוח הבדיקה
+QSO nel log: {0}	QSO ביומן: {0}
+Punteggio dichiarato: {0}	ניקוד מוצהר: {0}
+Punteggio ricalcolato: {0}	ניקוד מחושב מחדש: {0}
+Punteggio dopo il controllo: {0}	ניקוד אחרי הבדיקה: {0}
+QSO annullati: {0} ({1} %)	QSO שבוטלו: {0} ({1} %)
+Il tuo nominativo copiato male da altri	אות הקריאה שלכם שהועתק לא נכון על ידי אחרים
+Caratteri CW copiati male (trasmesso → scritto)	תווי CW שהועתקו לא נכון (שודר ← נכתב)
+Righe del log non lette	שורות יומן שלא נקראו
+{0}: manca il nominativo della stazione	{0}: חסר אות הקריאה של התחנה
+{0}: {1} ha un altro log, vale {2}	{0}: ל-{1} יש יומן נוסף, קובע {2}
+Banda «{0}» non riconosciuta	הפס «{0}» לא מזוהה
+QSO {0}: data/ora non valida	QSO {0}: תאריך/שעה לא תקינים
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	אין אף יומן קריא (Cabrillo, EDI או .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	התחרות לא זוהתה ({0}): בחרו אותה מהרשימה.
+è di un altro contest ({0})	שייך לתחרות אחרת ({0})
+è di un'altra data ({0})	מתאריך אחר ({0})
+{0}: {1} righe non lette	{0}: {1} שורות לא נקראו
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	רשימת IOTA חסרה (groups.json): האיים לא יופיעו במפה. מורידים אותה מהגדרות › מסדי נתונים.
+Per il confronto servono da 2 a 4 log leggibili.	להשוואה דרושים 2 עד 4 יומנים קריאים.
+I log sono di contest diversi: non si possono confrontare.	היומנים הם מתחרויות שונות: אי אפשר להשוות ביניהם.
+Confronto	השוואה
+Punteggi ricalcolati dal programma, senza incrocio dei log.	הניקוד חושב מחדש על ידי התוכנה, בלי הצלבת יומנים.
+Punteggio ora per ora	ניקוד שעה אחר שעה
+QSO accumulati	QSO מצטברים
+QSO per banda	QSO לפי פס
+Moltiplicatori per banda	מכפילים לפי פס
+Moltiplicatori mancati	מכפילים שהוחמצו
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	אלה שלפחות תחנה אחרת אחת קשרה, עם שעה ואות קריאה. למעלה אלה שיותר תחנות קשרו.
+Log ricevuti	יומנים שהתקבלו
+QSO nei log	QSO ביומנים
+Nominativi diversi	אותות קריאה שונים
+Paesi collegati	מדינות שנעבדו
+QSO verificati	QSO מאומתים
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	הניקוד אחרי הצלבת היומנים; לידו המוצהר. אינו התוצאה הרשמית של התחרות.
+Mappa dei collegamenti	מפת הקשרים
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	מלא: נעבד. מתאר בלבד: נעבד בפס אחר. גררו כדי לזוז, גלגלת או שתי אצבעות להגדלה.
+QSO per ora	QSO לפי שעה
+Tutti i log insieme, ore UTC	כל היומנים יחד, שעות UTC
+Le prime cinque stazioni	חמש התחנות הראשונות
+Paesi più collegati	המדינות שנעבדו הכי הרבה
+Caratteri CW copiati male	תווי CW שהועתקו לא נכון
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	מהצלבת כל היומנים: אותות הקריאה וההחלפות ששודרו, ואיך נכתבו.
+Moltiplicatori	מכפילים
+Ora migliore	השעה הטובה ביותר
+QSO più lontano	ה-QSO הרחוק ביותר
+Ore UTC, senza doppi	שעות UTC, בלי כפולים
+QSO per continente e banda	QSO לפי יבשת ופס
+QSO per distanza	QSO לפי מרחק
+QSO più lontani	ה-QSO הרחוקים ביותר
+Controllo	בדיקה
+Mostra come tabella	הצגה כטבלה
+Collegato su	נעבד ב-
+Manca su	חסר ב-
+Paesi DXCC	מדינות DXCC
+Quadrati	ריבועים
+Percorsi	מסלולים
+Azimutale dalla stazione	אזימוטלי מהתחנה
+Proiezione	היטל
+Vista iniziale	תצוגה התחלתית
+Sigla	קוד
+Moltiplicatore	מכפיל
+Paese	ארץ
+Dichiarato	מוצהר
+Annullati	בוטלו
+Rivedi il contest	צפייה חוזרת בתחרות
+Pausa	השהיה
+Ora UTC	שעה UTC
+Trasmesso	שודר
+Scritto	נכתב
+Volte	פעמים
+Solo suoi	רק שלה
+Pause ≥ 30 min	הפסקות ≥ 30 דק׳
+Manca a	חסר אצל
+Collegato da	נקשר על ידי
+Chiaro / scuro	בהיר / כהה
+Pagina creata con	הדף נוצר באמצעות
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	חופים וגבולות: Natural Earth. מדינות: cty.dat של AD1C. אזורי קריאה: EI8IC ו-YA-PROP. האזור נגזר מאות הקריאה.
 l'amplificatore non copre i {0}	המגבר לא מכסה את {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} מוחרג למגבר (הגדרות › מכשיר)
 frequenza fuori dalle bande radioamatoriali	תדר מחוץ לפסי החובבים
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	מחובר ל-{0}:{1}
 Connessione chiusa dal server	החיבור נסגר על ידי השרת
 Errore: {0}	שגיאה: {0}
 proposto	הוצע
-confermato	אושר
 fatto	בוצע
 scaduto	פג
 tqsl non parte	tqsl לא נפתח
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	ה-panad
 Impostazioni del modulo VHF	הגדרות מודול ה-VHF
 automatica (dalla banda)	אוטומטי (לפי הפס)
 Collega all'avvio	התחברות בהפעלה
+Riconosci le frequenze annunciate nei messaggi	זהה תדרים שמוכרזים בהודעות
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	תחנות שכותבות תדר מופיעות ב-panadapter; אלה שכבר נעבדו זזות ב-band map. כבוי: טקסט הצ'אט לא מזיז כלום.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, יציאה 23000 (כמו NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	יציאה 23001 (פרוטוקול שדות, כמו KST4Contest)
 Quota geometrica (GAlt) se c'è	גובה גאומטרי (GAlt) אם קיים
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta קצר מדי
 Master.dta: offset non valido nel bucket {0}	Master.dta: היסט לא תקין ב-bucket {0}
 simulatore IC-7610	סימולטור IC-7610
  ({0} utenti)	 ({0} משתמשים)
-Paese	ארץ
 Zona	אזור
 Contea	מחוז
 Contea/Stato/DX	מחוז/מדינה/DX
@@ -3248,7 +3453,6 @@ Rapporto	דיווח
 Prefisso	קידומת
 Regione	חבל
 Distretto	נפה
-Quadrati	ריבועים
 Paese DXCC	ארץ DXCC
 Anno	שנה
 Classe	סיווג

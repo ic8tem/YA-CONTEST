@@ -143,7 +143,7 @@ public static class SimChecker
 
     /// <summary>Le note dicono che i /MM non valgono come moltiplicatore (CQ 160, CQMM, PACC...).</summary>
     public static bool NotesSayMmNoMult(ContestDefinition def) =>
-        (def.Notes ?? "").Split('.', ';').Any(x => x.Contains("/MM") && x.Contains("moltiplicator", StringComparison.OrdinalIgnoreCase)
+        (def.Notes ?? "").Split('.', ';').Any(x => x.Contains("/MM") && !x.Contains("/MM compres") && x.Contains("moltiplicator", StringComparison.OrdinalIgnoreCase)
             && !x.Contains("zona", StringComparison.OrdinalIgnoreCase)
             && System.Text.RegularExpressions.Regex.IsMatch(x, @"\b(nessun|niente|senza|non)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
 

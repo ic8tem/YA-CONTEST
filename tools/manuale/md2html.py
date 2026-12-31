@@ -2,7 +2,7 @@
 # YA-CONTEST — GPL-3.0-or-later
 # Manuale (data/manuale/Manuale*.md, formato semplice) → HTML da stampare in PDF con Chromium (tools/manuale/pdf.js).
 # Formato: # titolo, ## capitolo, ### paragrafo, #### sottoparagrafo, "- " elenchi, "1. " elenchi numerati,
-# tabelle | a | b | con riga |---|, "> NOTA:" / "> ATTENZIONE:" (o "> ℹ" / "> ⚠" nelle traduzioni), **grassetto**, `codice`.
+# tabelle | a | b | con riga |---|, "> NOTA:" / "> ATTENZIONE:" (o "> ℹ" / "> ⚠" nelle traduzioni), **grassetto**, `codice`, righe fra ``` e ```.
 import base64, html, os, re, sys
 
 # icona del programma in copertina (src/YaContest.App/Assets/Icon/icon-256.png)
@@ -32,8 +32,14 @@ def convert(md, lang):
                 tag = "th" if i == 0 else "td"
                 h += "<tr>" + "".join(f"<{tag}>{inline(c)}</{tag}>" for c in cells) + "</tr>"
             out.append(h + "</table>"); tbl = []
+    code = None
     for raw in md.splitlines():
         l = raw.rstrip()
+        if l.startswith("```"):   # righe da copiare così come sono, fino al ``` di chiusura
+            if code is None: flush(); code = []
+            else: out.append('<pre dir="ltr">' + html.escape("\n".join(code), quote=False) + "</pre>"); code = None
+            continue
+        if code is not None: code.append(l); continue
         if l.startswith("|"):
             if para or lst: flush()
             tbl.append(l); continue
@@ -77,6 +83,7 @@ h3 { font-size: 13pt; margin-top: 14pt; } h4 { font-size: 11pt; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; }
 th, td { border: 1px solid #bbb; padding: 3pt 5pt; vertical-align: top; text-align: start; } th { background: #eef3fa; }
 code { font-family: 'DejaVu Sans Mono',monospace; background: #f1f1f1; padding: 0 2px; font-size: 9.5pt; }
+pre { font-family: 'DejaVu Sans Mono',Consolas,monospace; background: #f1f1f1; border-radius: 4px; padding: 6pt 8pt; margin: 6pt 0; font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; page-break-inside: avoid; }
 .note, .warn { border-radius: 4px; padding: 6pt 8pt; margin: 6pt 0; } .note { background: #e8f0fd; } .warn { background: #fdf0e1; }
 tr, li, .note, .warn { page-break-inside: avoid; }
 """

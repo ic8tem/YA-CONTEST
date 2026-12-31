@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	무전기가 AM에 남아 있었습�
 IOTA ({0} gruppi)	IOTA({0}개 그룹)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA 목록 없음(groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA 목록 없음: iota-world.org(Downloads)에서 groups.json과 dxcc_matches_one_iota.json을 내려받아 {0}에 넣으세요 — 설정 › 데이터베이스
+fine	끝
+pausa	휴식
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2분 남음, 이후 {1} 휴식
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: 세션 종료, {1} UTC에 복귀
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: 휴식 종료, 밴드를 다시 사용할 수 있습니다
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	운용 시간을 다 썼습니다({0}시간): 지금부터의 QSO는 인정되지 않을 수 있습니다 — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	운용 시간 {0}분 남음(총 {1}시간) — 휴식은 Ctrl+O
 Nessun QSO di prova da archiviare	보관할 시험 QSO가 없습니다
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (백업: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: QSO {0}개를 UDP로 보냈습니다(이미 있는 것은 QLog가 스스로 걸러 냅니다)
 In trasmissione: QSY bloccato	송신 중: QSY 잠김
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	녹음기 켜짐: QSO마다 오디오 파일 하나, 로그에서 오른쪽 클릭으로 다시 듣기
+Registratore: {0}	녹음기: {0}
+Audio del QSO non salvato: {0}	QSO 오디오를 저장하지 못함: {0}
+L'audio di questo QSO è ancora in registrazione	이 QSO의 오디오는 아직 녹음 중입니다
+Nessuna registrazione per questo QSO	이 QSO의 녹음이 없습니다
+Sta trasmettendo: riascolta dopo	송신 중입니다: 나중에 다시 들으세요
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	선택한 출력은 무선기로 가는 출력입니다: 설정 › 무선기, 키어, 오디오 › 오디오에서 PC 헤드폰을 고르세요
+Riascolto non riuscito: {0}	다시 듣기 실패: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: 서버 주소와 포트가 없습니다(설정 › 무선기 › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: 페어링되지 않았습니다. 설정 › 무선기 › IP-TRX-CTRL: 서버에 표시된 번호를 입력하고 «페어링»을 누르세요
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: 헤드폰 오디오를 쓸 수 없습니다(yadenoise 라이브러리 없음). 오디오는 디코더로만 갑니다
@@ -148,6 +161,7 @@ Rotore {0}: {1}	로테이터 {0}: {1}
 Rotore: {0}	로테이터: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	원격 국의 로테이터: 설정 › 무선기에서 «IP-TRX-CTRL(원격 서버)» 연결이 필요합니다
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	로테이터 {0}: 정지했습니다. {1}초 동안 위치가 바뀌지 않습니다. 모터, 브레이크, 안테나를 확인하세요
+Rotore {0}: non si muove, ripeto il comando	로테이터 {0}: 움직이지 않아 명령을 다시 보냅니다
 Rotore {0}: fermato, gira da più di {1} secondi	로테이터 {0}: 정지했습니다. {1}초 넘게 돌고 있습니다
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	로테이터 {0}: {1}°는 금지 구간 안에 있거나 경로가 금지 구간을 지나갑니다
 Rotore {0}: {1}° è fuori dalla corsa	로테이터 {0}: {1}°는 회전 범위를 벗어납니다
@@ -169,6 +183,11 @@ chiuso	닫힘
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	팬어댑터: SDRplay API가 설치되지 않았습니다(SDRplay 사이트에서 내려받을 수 있음)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	팬어댑터: 설정 › 무선기, 키어, 오디오에서 SDRplay를 켜세요
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · 다이버시티: {0}(무선기 {1} dB, SDR {2} dB, 지연 {3} ms)
+Spot di questa stazione	이 국의 스폿
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0}이(가) {1}에서 당신을 스폿했지만, CQ는 {2}에서 내고 있습니다
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0}이(가) {2}에서 당신을 {1}(으)로 스폿했습니다: 콜사인이 틀렸으니 더 자주 반복하세요
+L'RBN ti sente: {0} su {1}, {2} dB	RBN이 수신함: {0}, {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0}이(가) {1}에서 당신을 스폿했습니다 {2}
 QSY non fatto: in trasmissione	QSY 안 됨: 송신 중
 Sked con {0}	{0}와(과)의 스케드
 nessun rotore configurato	설정된 로테이터 없음
@@ -319,8 +338,6 @@ Contest	콘테스트
 Banche dati	데이터베이스
 File di diagnosi salvato: {0}	진단 파일 저장됨: {0}
 File di diagnosi non creato: {0}	진단 파일을 만들지 못했습니다: {0}
-Password	비밀번호
-Email	이메일
 Salva {0}	{0} 저장
 Salvato {0}	{0} 저장됨
 Importa log Cabrillo o ADIF nel contest aperto	열린 콘테스트에 Cabrillo 또는 ADIF 로그 가져오기
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	밴드를 바꿔도 번호가 이어집니다.
 Per l'intestazione dei log	로그 헤더용
 Nome	이름
+Email	이메일
 Club	클럽
 Operatori (multi-op)	운용자(멀티 오퍼레이터)
 Sezione del contest (file EDI)	콘테스트 섹션(EDI 파일)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	혼합(잡음 감소 오디오의 %)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = 잡음 감소 오디오만(말 사이 잡음 −20…−25 dB, 그러나 약한 신호에서는 목소리 손실). 70(권장) = 명료도 손실 없이 잡음 −10 dB. 50 = −6 dB.
 Riserva audio (ms)	오디오 여유(ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	클수록 오디오 끊김이 줄지만 지연이 늘어납니다. 거의 항상 30 ms면 됩니다.
+Registratore dei QSO	QSO 녹음기
+salva l'audio di ogni QSO, da riascoltare dal log	QSO마다 오디오를 저장해 로그에서 다시 듣기
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	위의 입력(또는 무선기의 네트워크 오디오)에서 녹음합니다. WAV 파일은 로그 옆 폴더에 저장되며 QSO당 약 0.4 MB입니다. 로그에서 오른쪽 클릭: 이 QSO 다시 듣기.
+Da quanti secondi prima	몇 초 전부터
+Secondi di audio prima della registrazione del QSO nel log.	QSO가 로그에 기록되기 전의 오디오 초 수입니다.
+Fino a quanti secondi dopo	몇 초 후까지
+Spazio massimo per ogni log (GB)	로그당 최대 용량(GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	이 용량을 넘으면 그 로그의 가장 오래된 녹음부터 삭제합니다.
 Schermo	화면
 Disegno software	소프트웨어 렌더링
 Disegno software (PC/schede video vecchie)	소프트웨어 렌더링(오래된 PC/그래픽 카드)
@@ -781,6 +807,11 @@ Colore degli spazi	빈 자리 색
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB 또는 #RRGGBB, 예: #3338B000(투명한 녹색).
 Spazio minimo CW/RTTY/digitali (Hz)	최소 빈 자리 CW/RTTY/디지털(Hz)
 Spazio minimo SSB/AM/FM (Hz)	최소 빈 자리 SSB/AM/FM(Hz)
+Voci in SSB	SSB 음성
+segnala «SSB?» dove il panadapter vede una voce	팬어댑터가 음성을 감지한 곳에 «SSB?» 표시
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	듣지 않고 스펙트럼만 봅니다. 팬어댑터가 열려 있어야 합니다. 표시를 클릭하면 무선기가 그 주파수로 이동합니다.
+Il segno SSB? svanisce dopo (s)	SSB? 표시가 사라지는 시간(초)
+Secondi dall'ultima voce; torna se qualcuno riparla.	마지막 음성 이후의 초. 누군가 다시 말하면 다시 나타납니다.
 Altri programmi	다른 프로그램
 Messaggi UDP come N1MM	N1MM 방식 UDP 메시지
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo와 스폿(QSO는 아래 전송 경로로 나감)
@@ -894,7 +925,7 @@ Regole di trasmissione	송신 규칙
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	자동 = 열린 콘테스트의 규정과 부문에 따름(멀티 싱글, 멀티 투, 멀티 멀티).{0} 다른 항목은 특정 규칙을 강제합니다.
 Trasmettitore	송신기
 Macro e messaggi vocali	매크로와 음성 메시지
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} 매크로  ·  * = 내 콜사인, ! = 상대 콜사인, # = 일련번호, {EXCH} = 교환 정보, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0} 매크로  ·  * = 내 콜사인, ! = 상대 콜사인, # = 일련번호, {EXCH} = 교환 정보, {LOG} = QSO 기록, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < 빠르게, > 느리게
 A capo automatico	자동 줄 바꿈
 A capo prima e dopo ogni macro RTTY (consigliato)	모든 RTTY 매크로 앞뒤에서 줄 바꿈(권장)
@@ -916,6 +947,8 @@ File WAV	WAV 파일
 Il file scelto viene copiato nella cartella WAV: {0}	고른 파일은 WAV 폴더로 복사됩니다: {0}
 composta	조합
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	조합 음성: 파일 다음에 «voce» 폴더의 녹음으로 콜사인을 한 글자씩 말함
+registra	기록
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: 키를 누르면 메시지를 보내고 QSO를 기록합니다(인사를 육성으로 하는 경우처럼 WAV 파일이 없어도 됨)
 Scegli il file WAV	WAV 파일 선택
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	여기서 고른 볼륨, 필터, 컴프레서로 기본 사운드 카드에서 PTT 없이 미리 듣기
 Ascolto non riuscito: {0}	듣기 실패: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	문자, 숫자, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	로그, 탭, 지도를 클릭한 뒤에도 콜사인 입력란으로 돌아감
 Tasti rapidi	단축키
 Informazioni e crediti	정보와 크레딧
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF·VHF 콘테스트용 로거.\n자유 소프트웨어: GNU General Public License v3.0 또는 그 이후 버전. 어떠한 보증도 없습니다.\n\n크레딧\n• RTTY 엔진: OK2ZAW의 IonoTTY(GPL-3). 디코더 C: e04의 DeepRTTY, IonoSpotter와 같은 방식으로 실행(GPL-3).\n• CW 디코더: IZ0JNY의 CWKey(GPL-3), IC8TEM 공동 개발. e04의 DeepCW 신경망(MIT).\n• 로테이터와 CALL3: IC8TEM의 YA-ROT에서 가져온 아이디어와 드라이버(GPL-3).\n• CAT와 로테이터: Hamlib(LGPL-2.1).\n• 오디오: miniaudio(퍼블릭 도메인 / MIT-0).\n• SSB 잡음 감소: Jean-Marc Valin, Xiph.Org, Mozilla의 RNNoise 0.1.1(BSD-3-Clause, 파일 RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• 인터페이스: Avalonia(MIT). 글꼴: Inter와 Roboto Mono(SIL Open Font License).\n• 콘테스트 규칙: 주최자의 공식 규정에서(docs/CONTEST.md 참조).\n• 참고한 프로그램: QARTest(IK3QAR), N1MM Logger+, CT(K1EA).\n• 감사의 말: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'확인 필요'로 표시된 정의는 대회에서 쓰기 전에 공식 규정과 대조해야 합니다.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF·VHF 콘테스트용 로거.\n자유 소프트웨어: GNU General Public License v3.0 또는 그 이후 버전. 어떠한 보증도 없습니다.\n\n크레딧\n• RTTY 엔진: OK2ZAW의 IonoTTY(GPL-3). 디코더 C: e04의 DeepRTTY, IonoSpotter와 같은 방식으로 실행(GPL-3).\n• CW 디코더: IZ0JNY의 CWKey(GPL-3), IC8TEM 공동 개발. e04의 DeepCW 신경망(MIT).\n• 로테이터와 CALL3: IC8TEM의 YA-ROT에서 가져온 아이디어와 드라이버(GPL-3).\n• CAT와 로테이터: Hamlib(LGPL-2.1).\n• 오디오: miniaudio(퍼블릭 도메인 / MIT-0).\n• SSB 잡음 감소: Jean-Marc Valin, Xiph.Org, Mozilla의 RNNoise 0.1.1(BSD-3-Clause, 파일 RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• 지도: Natural Earth(퍼블릭 도메인). 콜 에어리어: IC8TEM의 YA-PROP(GPL-3)과 Tim Makins EI8IC의 사이트.\n• 인터페이스: Avalonia(MIT). 글꼴: Inter와 Roboto Mono(SIL Open Font License).\n• 콘테스트 규칙: 주최자의 공식 규정에서(docs/CONTEST.md 참조).\n• 참고한 프로그램: QARTest(IK3QAR), N1MM Logger+, CT(K1EA).\n• 감사의 말: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'확인 필요'로 표시된 정의는 대회에서 쓰기 전에 공식 규정과 대조해야 합니다.
 RBN digitali	RBN 디지털
 Regolamenti cambiati	바뀐 규정
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	아직 검사한 적이 없습니다: 도움말 › 지금 규정 검사(처음에는 시작 상태만 기록합니다).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	{0} 매크로 {1}
 Etichetta del pulsante	버튼 라벨
 File WAV (copiato nella cartella WAV)	WAV 파일(WAV 폴더로 복사됨)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	기본 사운드 카드에서 PTT 없이 미리 듣기
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = 내 콜사인 · ! = 상대 콜사인 · # = 일련번호 · {EXCH} = 교환 정보 · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	QSO도 기록({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = 내 콜사인 · ! = 상대 콜사인 · # = 일련번호 · {EXCH} = 교환 정보 · {LOG} = QSO 기록 · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < 빠르게 · > 느리게
  · {CR} = a capo	 · {CR} = 줄 바꿈
 Tutte le macro…	모든 매크로…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	문제가 없습니다.
 Tutte le bande	모든 밴드
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	클릭: 로그에서 QSO 선택(편집하려면 로그에서 더블 클릭)
 {0} s  bianco {1}%	{0} s  흰색 {1}%
+Dove mi sentono (RBN)	내 신호가 들리는 곳(RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	클러스터가 연결되지 않았습니다: 설정 › 네트워크에서 RBN 스폿이 있는 노드를 고르세요.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	최근 15분 동안 당신을 수신한 스키머가 없습니다. CW나 RTTY로 CQ를 내고 노드가 RBN 스폿을 보내는지 확인하세요.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	최근 15분 동안 당신을 수신한 스키머와 신호 세기 중앙값입니다. 막대는 최근 3시간입니다. 스키머는 같은 스폿을 약 10분마다 한 번만 반복합니다.
 {0} → {1} ({2} tasti)	{0} → {1}({2}개 키)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter가 QSO 단계에 맞는 메시지를 보내고 마지막에 기록합니다. 끄면: Enter는 기록만 합니다
+ESM acceso: Invio manda i messaggi e registra	ESM 켜짐: Enter가 메시지를 보내고 기록합니다
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM 꺼짐: 교환 정보가 완성되면 Enter로 QSO를 기록합니다
+scambio incompleto: messaggio non mandato e QSO non registrato	교환 정보 미완성: 메시지를 보내지 않았고 QSO도 기록하지 않았습니다
 In fonia chiedi i QTC a voce	음성 모드에서는 말로 QTC를 요청하세요
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {2}와(과) 아직 {0}개 가능 — Ctrl+Z 수신, Shift+Alt+Q로 «QTC?» 묻기
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: {1}에 {0}개 넘길 수 있습니다 — Ctrl+Z로 시리즈 준비
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	이 콘테스트를 국 로그에 복�
 Invia tutto il log a Club Log	로그 전체를 Club Log로 보내기
 Invia tutto il log a QLog	로그 전체를 QLog로 보내기
 Verifica del regolamento…	규정 검사…
+Statistiche e verifica dei log…	로그 통계 및 검사…
 Esci	종료
 Modifica	편집
 Annulla ultima modifica al log	로그의 마지막 변경 취소
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	현재 QSO의 메모…
 Mappa nei contest VHF: {0} — cambia	VHF 콘테스트의 지도: {0} — 변경
 Visualizza	보기
 Moltiplicatori per banda e per modo…	밴드별·모드별 멀티플라이어…
+Aperture di banda (dagli spot)…	밴드 오프닝(스폿 기준)…
+Dove mi sentono (RBN)…	내 신호가 들리는 곳(RBN)…
 Ore di attività e pause…	운용 시간과 휴식…
 Andamento del rate…	레이트 추이…
 Band map: mostra / nascondi	밴드맵: 표시 / 숨기기
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	선택한 QSO 편집
 Cancella QTC selezionato	선택한 QTC 삭제
 Conta di nuovo il QSO selezionato	선택한 QSO 다시 계산
 Non contare il QSO selezionato (X-QSO)	선택한 QSO 계산하지 않음(X-QSO)
+■ Ferma il riascolto	■ 다시 듣기 정지
+▶ Riascolta questo QSO	▶ 이 QSO 다시 듣기
+Apri la cartella delle registrazioni	녹음 폴더 열기
    (non previsto dal regolamento: QSO a 0 punti)	   (규정에 없음: QSO 0점)
 Tema	테마
   (scuro)	  (어둡게)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY, 오디오
 Cluster, rete e multi-operatore	클러스터, 네트워크, 멀티 오퍼레이터
 Panadapter e skimmer	파나어댑터와 스키머
 Contest, salvataggio e avvio	콘테스트, 저장, 시작
+Tutti gli spot e la band map	모든 스폿과 밴드맵
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	상세 기록 켜짐: 문제를 다시 일으킨 다음 도움말 › 진단 파일 만들기
 Registro dettagliato spento	상세 기록 꺼짐
 Cancella il registro	기록 삭제
@@ -1458,6 +1507,10 @@ Aggiungi pausa	휴식 추가
 Modifica pausa	휴식 편집
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	시작과 끝을 UTC로, 붙임표로 구분: «dd/mm hh:mm - dd/mm hh:mm»(«hh:mm - hh:mm»만 써도 됨). 끝을 비움 = 휴식 중. 세미콜론 뒤에 메모를 쓸 수 있습니다.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	휴식이 올바르지 않습니다: «dd/mm hh:mm - dd/mm hh:mm» 형식으로 쓰세요
+Aperture di banda (dagli spot)	밴드 오프닝(스폿 기준)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	클러스터가 연결되지 않았습니다: 스폿이 없으면 보여줄 것이 없습니다.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	국 콜사인이 없습니다: 어느 대륙에서 듣는지 알 수 없습니다.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	최근 10분 동안 {0}에서 수신된 서로 다른 국 수; 막대는 최근 3시간입니다. 강조: 밴드 열림({1}국 이상).
 Elenco	목록
 Tara qui	여기서 교정
 Riapri	다시 열기
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	레이트 �
 Ingrandisci (anche Ctrl + rotella)	확대(Ctrl + 휠도 가능)
 Riduci (anche Ctrl + rotella)	축소(Ctrl + 휠도 가능)
 Filtri	필터
+Mostra i collegati sulla loro frequenza	교신한 국을 해당 주파수에 표시
+Tieni i collegati per	교신한 국 유지 시간
+30 minuti	30분
+1 ora	1시간
+2 ore	2시간
+tutto il contest	대회 내내
+Segnala le voci viste sul panadapter (SSB?)	팬어댑터에서 보인 음성 표시(SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	내가 스폿되면 알리기(주파수나 콜사인이 틀려도)
+Scarta gli spot FT8 e FT4	FT8 및 FT4 스폿 버리기
 Nascondi i doppi	중복 숨기기
 Nascondi i già collegati (banda e modo)	교신한 국 숨기기(밴드와 모드)
 Solo moltiplicatori	멀티플라이어만
@@ -1852,6 +1914,39 @@ Radio remota	원격 무선기
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	안테나 튜너: 무선기가 지원을 알리지 않거나 서버가 0.6.3 이전 버전입니다
 Accordatore d'antenna inserito: clic per escluderlo	안테나 튜너 켜짐: 클릭하면 끕니다
 Accordatore d'antenna escluso: clic per inserirlo	안테나 튜너 꺼짐: 클릭하면 켭니다
+Il contest aperto	열린 콘테스트
+Una cartella di log (Cabrillo, EDI, .yalog)	로그 폴더(Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	같은 콘테스트의 로그 2–4개 비교(내 것 또는 다른 사람 것)
+Una pagina per ogni stazione	국마다 한 페이지
+Crea le pagine	페이지 만들기
+Apri la pagina	페이지 열기
+Statistiche e verifica dei log	로그 통계 및 검사
+Riconosci dai log	로그에서 인식
+Scegli…	선택…
+Cartella coi log del contest	콘테스트 로그가 있는 폴더
+Cartella dei log:	로그 폴더:
+Contest:	콘테스트:
+Inizio del contest (UTC):	콘테스트 시작(UTC):
+Vuoto = i QSO fuori orario non si controllano.	비우면 시간 밖 QSO는 검사하지 않습니다.
+Differenza d'orario (min):	시각 차이(분):
+Ammessa fra i due log.	두 로그 사이에 허용하는 차이.
+Penalità per QSO errato:	잘못된 QSO의 벌점:
+Punti tolti in più, in multipli di quelli del QSO.	추가로 빼는 점수(해당 QSO 점수의 배수).
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	각 QSO를 상대국 로그에서 찾습니다. 오류가 담긴 보고서는 «rapporti-privati» 폴더에 저장됩니다: 공개하지 말고 각자에게 자기 것만 보내세요.
+Scegli i log…	로그 선택…
+Da 2 a 4 log dello stesso contest	같은 콘테스트의 로그 2~4개
+Log da confrontare:	비교할 로그:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	예를 들어 작년의 내 로그나 친구의 로그.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	페이지에는 비교한 로그의 콜사인과 시각이 담깁니다. 내 로그가 아니면 작성자가 동의할 때만 공개하세요.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	페이지는 인터넷 없이도 열리며 어떤 웹 공간에든 그대로 올리면 됩니다. 이메일, 주소, 정확한 로케이터는 없고 그리드(JN70)만 있습니다.
+Scegli almeno due log.	로그를 두 개 이상 고르세요.
+Confronto dei log in corso…	로그를 비교하는 중…
+Pagina pronta: {0}. {1}.	페이지가 준비되었습니다: {0}. {1}.
+Scegli prima la cartella dei log.	먼저 로그 폴더를 고르세요.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	시작 날짜가 잘못되었습니다: 2027-01-09 12:00 형식으로 입력하세요.
+Controllo dei log in corso…	로그 검사 중…
+Pagina pronta: {0} QSO.	페이지 준비됨: QSO {0}개.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	페이지 준비됨: 로그 {0}개, QSO {1}개, 무효 {2}개. {3}.
 Il contest è iniziato	콘테스트가 시작되었습니다
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	로그에 시작({1} UTC) 전에 한 {0}.\n\n보관하면 로그에서 빠지고 일련번호가 001부터 다시 시작합니다. 로그의 전체 사본이 디스크의 원본 옆에 남습니다. 시작 후에 한 QSO는 이미 보낸 번호 그대로 로그에 남습니다.
 c'è 1 QSO fatto	QSO가 1개 있습니다
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	설명서: 이 패널에 관한 장
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	두 줄 사이 가운데 클릭 = 동조(AFC ±60 Hz 이내) · 톤 클릭 = QRM이 있으면 뮤트(다시 또는 가운데 클릭 = 복귀) · 오른쪽 클릭 = HAM 톤 · 휠 = 폭 · Ctrl+휠 = 밝기 · Shift+휠 = 대비
 in ascolto	수신 중
 non collegabile	교신 대상 아님
+{0} m: fino alle {1} ({2})	{0} m: {1}까지({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: {1}까지 휴식({2})
 {0} {1} (giorno da fissare)	{0} {1}(날짜 미정)
 {0} (passata)	{0}(지남)
 solo stazioni di {0}	{0} 국만
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (송신기별)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	최대 밴드 변경: 시계 기준 1시간에 {0}회{1}
  per trasmettitore	 (송신기별)
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: 첫 QSO부터 최대 {1}분, 이후 {2}분 휴식. 다른 밴드에서 QSO를 하면 세션이 종료됩니다
 Limiti provvisori: da confermare sul regolamento ufficiale	임시 제한: 공식 규정으로 확인해야 함
-pausa	휴식
 oltre le {0} pause ammesse	허용된 휴식 {0}회 초과
 troppo corta (meno di {0} minuti)	너무 짧음({0}분 미만)
 inizio	시작
 prima del primo QSO	첫 QSO 전
 prima del primo QSO, troppo corta	첫 QSO 전, 너무 짧음
-fine	끝
 dopo l'ultimo QSO	마지막 QSO 뒤
 dopo l'ultimo QSO, troppo corta	마지막 QSO 뒤, 너무 짧음
 pausa in corso, già valida	휴식 중, 이미 유효
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	{0}번 줄: {1}, MASTER.SCP에 없음
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	{0}번 줄: QSO {1} {2}은(는) 이미 QTC로 보냈습니다
 unico, non in MASTER.SCP	유일, MASTER.SCP에 없음
 non in MASTER.SCP (lavorato {0} volte)	MASTER.SCP에 없음({0}번 교신)
+simile a {0}, collegato {1} volte	{0}과(와) 비슷함, {1}번 교신
 unico (MASTER.SCP non caricato)	유일(MASTER.SCP 읽지 않음)
 zona {0} {1}, attesa {2} ({3})	{0} 존 {1}, 예상 {2}({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, 다른 QSO에서는 {2}
 sezione {0}, attesa {1} ({2})	섹션 {0}, 예상 {1}({2})
 {0} {1} non in elenco	{0} {1}, 목록에 없음
 sezione	섹션
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	부문: {0}({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	부문 «{0}»은(는) 이 콘테스트의 어느 부문과도 맞지 않습니다: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	보낸 출력 {0} W, 부문 {1}(최대 {2} W): 국 정보의 출력이나 부문을 확인하세요(QSO {3}개).
 {0} QSO non ammessi: {1} (es. {2}).	허용되지 않는 QSO {0}개: {1}(예: {2}).
+{0} QSO da controllare: {1} (es. {2}).	확인할 QSO {0}개: {1}(예: {2}).
 {0} QSO fuori segmento: {1}.	구간 밖의 QSO {0}개: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	운용: {0}시간{1}, 최소 {3}분의 휴식 {2}회{4}.
  su {0} ammesse	 (허용 {0})
 , {0} periodi di attività	, 운용 구간 {0}개
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1}분 세션과 {2}분 휴식을 지켰습니다.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {2}분 의무 휴식 중 QSO {1}개(예: {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	싱글 오퍼레이터: 같은 분에 두 밴드를 오간 QSO {0}개, 두 밴드에서 동시에 송신한 것처럼 보입니다(예: {1}). 싱글 오퍼레이터는 언제든 밴드를 바꿀 수 있지만 한 번에 한 밴드만 쓸 수 있습니다.
 Regola dei 10 minuti rispettata.	10분 규칙을 지켰습니다.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10분 규칙: 10분 전에 다른 밴드에서 QSO {0}개(예: {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	밴드 변경 {0}회 초과: {1
  entro {0} giorni dalla fine	 종료 후 {0}일 이내
 Invio del log ({0}): {1} {2}.{3}	로그 제출({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	규정에서 허용되지 않는 QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m 의무 휴식 중, {1} UTC까지
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz는 콘테스트 범위 밖
 {0} ammesso solo in {1}	{0}은(는) {1}에서만 허용
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0}은(는) «{1}»이(가) 아니라 일련번호를 보내야 합니다 — 쓴 그대로 받아들임
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	지원하지 않는 UDC 멀티플�
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	거리 표 방식의 PointsPerContact는 변환되지 않음({0}): IARU km 계산으로 설정, 확인 필요.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: 변환되지 않은 항목 '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact가 변환되지 않음: {0}. 1점 사용.
+Password	비밀번호
 Riga {0}: QTC non valido	{0}번 줄: 잘못된 QTC
 QSO con troppo pochi campi	항목이 너무 적은 QSO
 data/ora non valida	날짜/시각이 올바르지 않음
 nominativo corrispondente non trovato	상대국 콜사인을 찾을 수 없음
 Nota	참고
 2 cifre (fonia)	2자리(음성)
-3 cifre (CW)	3자리(CW)
+3 cifre (CW, RTTY)	3자리(CW, RTTY)
 {0} cifre	{0}자리
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	모드 코드 {0}은(는) 보낸 RST {1}, 받은 RST {2}이어야 하는데 로그에는 «{3}»와 «{4}»가 있습니다
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	밴드마다 국 로케이터가 다릅니다({0}): IARU 제1지역 콘테스트에서는 콘테스트 내내 한 로케이터에서만 운용합니다.
 Nominativo della stazione diverso fra le bande ({0}).	밴드마다 국 콜사인이 다릅니다({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	밴드마다 로케이터가 다름: {0}. 로봇이 로그를 대조합니다: 어느 것이 맞는지 확인하세요.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	{0}과(와) 거의 같고 같은 로케이터 {1}에서 교신함: 둘 중 하나를 잘못 받았나요?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	QSO 앞에 «[Remarks]» 줄이 없습니다: 비어 있어도 요구하는 로봇이 있습니다.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	헤더 안에 빈 줄이 있습니다: 거기서 읽기를 멈추는 로봇이 있습니다.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75자를 넘는 줄({0}): 형식은 75자까지만 허용하며 나머지는 사라질 수 있습니다.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	파일에 넣을 수 없는 문자({0}), {1}번 줄: «?»로 바뀝니다.
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	{0}번 줄에 악센트 문자나 특수 기호가 있습니다: 잘못 읽는 로봇이 있으니 악센트 없이 쓰는 것이 좋습니다.
+«{0}» compare {1} volte nell'intestazione.	«{0}»이(가) 헤더에 {1}번 나옵니다.
+Parole chiave non previste nell'intestazione: {0}.	헤더에 예정되지 않은 키워드: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	헤더 순서가 형식과 다릅니다(«{1}» 다음에 «{0}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	첫 줄 «[REG1TEST;1]»이 없습니다: 로봇이 파일을 인식하지 못합니다.
 Manca il nominativo della stazione (PCall).	국 콜사인이 없습니다(PCall).
 Nominativo della stazione «{0}» non valido (PCall).	국 콜사인 «{0}»이(가) 올바르지 않습니다(PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	콜사인이 비었습니다.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}»은(는) 콜사인 형식이 아닙니다.
 QSO con il proprio nominativo.	자기 콜사인과의 QSO입니다.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	콜사인 «{0}»이(가) 로케이터 형식입니다: 항목이 바뀌었습니까?
+Nominativo di {0} caratteri: il formato ne ammette 14.	콜사인이 {0}자입니다: 형식은 14자까지 허용합니다.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	처음 보는 콜사인입니다. {0}에서는 {1}이(가) 알려져 있습니다: 잘못 받았나요?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	표시되지 않은 중복: {0}, 이 밴드에서 {1}에 이미 교신했습니다. 로봇이 제거하고 감점할 수 있습니다.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	중복({0}에 이미 교신), D로 표시되고 0점: 정상입니다.
 Doppio con punti: deve valere 0.	점수가 있는 중복: 0점이어야 합니다.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	거리 {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	{1}에서 거리 {0} km는 이례적입니다: 로케이터 {2}을(를) 확인하세요.
 Punti scritti {0}, ricalcolati {1}.	적힌 점수 {0}, 재계산 {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	{1}에게서 로케이터 {0}은(는) 처음입니다: 보통은 {2}입니다({4}번 중 {3}번).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	로그의 로케이터 {0}, 데이터베이스에는 {1}: 잘못 옮겨 적었을 수 있습니다.
  (quadrato diverso)	 (다른 그리드)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	주파수 {0} kHz는 모든 아마추어 밴드 밖입니다.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	{0}(으)
 Indirizzo UDP non valido.	UDP 주소가 올바르지 않습니다.
 Log di QLog trovato: {0} (schema {1}).	QLog 로그 찾음: {0}(스키마 {1}).
 Locatore non valido: {0}	잘못된 로케이터: {0}
+fuori dall'orario del contest	콘테스트 시간 밖
+banda non prevista dal contest	콘테스트에 없는 밴드
+QSO col proprio nominativo	자기 콜사인과의 QSO
+{0}: scritto {1}, trasmesso {2}	{0}: 기록은 {1}, 실제 송신은 {2}
+confermato	확인됨
+non verificabile	확인 불가
+nominativo errato	콜사인 오류
+scambio errato	교환 정보 오류
+non nell'altro log	상대 로그에 없음
+banda diversa	밴드 불일치
+orario diverso	시각 불일치
+non ammesso	허용 안 됨
+{0} — {1}: rapporto del controllo	{0} — {1}: 검사 보고서
+QSO nel log: {0}	로그의 QSO: {0}
+Punteggio dichiarato: {0}	신고 점수: {0}
+Punteggio ricalcolato: {0}	다시 계산한 점수: {0}
+Punteggio dopo il controllo: {0}	검사 후 점수: {0}
+QSO annullati: {0} ({1} %)	무효 QSO: {0}({1} %)
+Il tuo nominativo copiato male da altri	다른 국이 잘못 받은 내 콜사인
+Caratteri CW copiati male (trasmesso → scritto)	잘못 받아 적은 CW 문자(송신 → 기록)
+Righe del log non lette	읽지 못한 로그 줄
+{0}: manca il nominativo della stazione	{0}: 국 콜사인이 없습니다
+{0}: {1} ha un altro log, vale {2}	{0}: {1}에게 다른 로그가 있어 {2}을(를) 사용합니다
+Banda «{0}» non riconosciuta	밴드 «{0}»을(를) 인식할 수 없습니다
+QSO {0}: data/ora non valida	QSO {0}: 날짜/시각이 잘못됨
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	읽을 수 있는 로그(Cabrillo, EDI, .yalog)가 없습니다.
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	콘테스트를 인식하지 못했습니다({0}): 목록에서 고르세요.
+è di un altro contest ({0})	다른 콘테스트의 로그({0})
+è di un'altra data ({0})	다른 날짜의 로그({0})
+{0}: {1} righe non lette	{0}: {1}줄을 읽지 못함
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA 목록(groups.json)이 없습니다: 섬이 지도에 표시되지 않습니다. 설정 › 데이터베이스에서 내려받습니다.
+Per il confronto servono da 2 a 4 log leggibili.	비교하려면 읽을 수 있는 로그가 2~4개 필요합니다.
+I log sono di contest diversi: non si possono confrontare.	서로 다른 콘테스트의 로그여서 비교할 수 없습니다.
+Confronto	비교
+Punteggi ricalcolati dal programma, senza incrocio dei log.	점수는 프로그램이 다시 계산한 것이며 로그 교차 검증은 하지 않았습니다.
+Punteggio ora per ora	시간대별 점수
+QSO accumulati	누적 QSO
+QSO per banda	밴드별 QSO
+Moltiplicatori per banda	밴드별 멀티플라이어
+Moltiplicatori mancati	놓친 멀티플라이어
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	다른 국이 하나라도 교신한 멀티플라이어를 시각, 콜사인과 함께 보여 줍니다. 교신한 국이 많은 것이 위에 옵니다.
+Log ricevuti	접수된 로그
+QSO nei log	로그의 QSO
+Nominativi diversi	서로 다른 콜사인
+Paesi collegati	교신한 국가
+QSO verificati	확인된 QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	로그 대조 후의 점수이며 옆은 신고 점수입니다. 콘테스트의 공식 결과가 아닙니다.
+Mappa dei collegamenti	교신 지도
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	채움: 교신함. 윤곽선만: 다른 밴드에서 교신함. 끌어서 이동, 휠이나 두 손가락으로 확대.
+QSO per ora	시간당 QSO
+Tutti i log insieme, ore UTC	모든 로그 합산, UTC 시각
+Le prime cinque stazioni	상위 5개 국
+Paesi più collegati	가장 많이 교신한 국가
+Caratteri CW copiati male	잘못 받아 적은 CW 문자
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	모든 로그를 교차 검증한 결과: 송신된 콜사인과 교환 정보, 그리고 어떻게 기록되었는지.
+Moltiplicatori	멀티플라이어
+Ora migliore	최고의 시간
+QSO più lontano	가장 먼 QSO
+Ore UTC, senza doppi	UTC 시각, 중복 제외
+QSO per continente e banda	대륙·밴드별 QSO
+QSO per distanza	거리별 QSO
+QSO più lontani	가장 먼 QSO 목록
+Controllo	검사
+Mostra come tabella	표로 보기
+Collegato su	교신한 밴드
+Manca su	빠진 밴드
+Paesi DXCC	DXCC 국가
+Quadrati	그리드
+Percorsi	경로
+Azimutale dalla stazione	내 국 중심 방위도
+Proiezione	투영법
+Vista iniziale	처음 화면
+Sigla	약호
+Moltiplicatore	멀티플라이어
+Paese	국가
+Dichiarato	신고
+Annullati	무효
+Rivedi il contest	콘테스트 다시 보기
+Pausa	일시 정지
+Ora UTC	UTC 시각
+Trasmesso	송신
+Scritto	기록
+Volte	횟수
+Solo suoi	단독
+Pause ≥ 30 min	30분 이상 휴식
+Manca a	놓친 국
+Collegato da	교신한 국
+Chiaro / scuro	밝게 / 어둡게
+Pagina creata con	페이지 제작 도구
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	해안선과 국경: Natural Earth. 국가: AD1C의 cty.dat. 콜 에어리어: EI8IC와 YA-PROP. 에어리어는 콜사인에서 추정합니다.
 l'amplificatore non copre i {0}	앰프가 {0}을(를) 지원하지 않습니다
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0}은(는) 앰프에서 제외됨(설정 › 무선기)
 frequenza fuori dalle bande radioamatoriali	아마추어 밴드 밖의 주파수
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	{0}:{1}에 연결됨
 Connessione chiusa dal server	서버가 연결을 닫음
 Errore: {0}	오류: {0}
 proposto	제안됨
-confermato	확인됨
 fatto	완료
 scaduto	만료
 tqsl non parte	tqsl이 시작되지 않음
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	팬어�
 Impostazioni del modulo VHF	VHF 모듈 설정
 automatica (dalla banda)	자동(밴드에 따라)
 Collega all'avvio	시작 시 연결
+Riconosci le frequenze annunciate nei messaggi	메시지에서 알린 주파수 인식
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	주파수를 적은 국은 팬어댑터에 나타나고, 이미 교신한 국은 밴드맵에서 이동합니다. 끔: 채팅 글은 아무것도 옮기지 않습니다.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, 포트 23000(NBMODES-IC8TEM과 같음)
 porta 23001 (protocollo a campi, come KST4Contest)	포트 23001(필드 프로토콜, KST4Contest와 같음)
 Quota geometrica (GAlt) se c'è	기하 고도(GAlt)가 있으면 사용
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta가 너무 짧음
 Master.dta: offset non valido nel bucket {0}	Master.dta: 버킷 {0}의 오프셋이 잘못됨
 simulatore IC-7610	IC-7610 시뮬레이터
  ({0} utenti)	 (사용자 {0}명)
-Paese	국가
 Zona	존
 Contea	카운티
 Contea/Stato/DX	카운티/주/DX
@@ -3248,7 +3453,6 @@ Rapporto	리포트
 Prefisso	프리픽스
 Regione	지역
 Distretto	구역
-Quadrati	그리드
 Paese DXCC	DXCC 국가
 Anno	연도
 Classe	클래스

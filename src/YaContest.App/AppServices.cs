@@ -169,7 +169,7 @@ public sealed partial class AppServices : IDisposable
         AbortTx();
         StopRttyRx();
         StopCwRx();
-        StopDenoise();
+        StopDenoise(); StopRecorder();
         Safe(() => _cluster?.Dispose()); _cluster = null;
         Safe(() => _n1mm?.Dispose()); _n1mm = null;
         // il collegamento col modulo VHF resta aperto (il modulo si chiuderebbe, col panadapter che ha in prestito l'SDR):
@@ -968,7 +968,7 @@ public sealed partial class AppServices : IDisposable
                 ("160", Mode.FT8) => 1840, ("80", Mode.FT8) => 3573, ("40", Mode.FT8) => 7074, ("30", Mode.FT8) => 10136, ("20", Mode.FT8) => 14074,
                 ("17", Mode.FT8) => 18100, ("15", Mode.FT8) => 21074, ("12", Mode.FT8) => 24915, ("10", Mode.FT8) => 28074, ("6", Mode.FT8) => 50313,
                 ("4", Mode.FT8) => 70154, ("2", Mode.FT8) => 144174, ("70cm", Mode.FT8) => 432174, ("23cm", Mode.FT8) => 1296174,
-                ("80", Mode.FT4) => 3575.5, ("40", Mode.FT4) => 7047.5, ("20", Mode.FT4) => 14080, ("15", Mode.FT4) => 21140, ("10", Mode.FT4) => 28180,
+                ("160", Mode.FT4) => 1843, ("80", Mode.FT4) => 3575, ("40", Mode.FT4) => 7047.5, ("20", Mode.FT4) => 14080, ("15", Mode.FT4) => 21140, ("10", Mode.FT4) => 28180,
                 ("6", Mode.FT4) => 50318, ("2", Mode.FT4) => 144170, ("70cm", Mode.FT4) => 432170,
                 _ => 0.0,
             };
@@ -1810,7 +1810,8 @@ public sealed partial class AppServices : IDisposable
             {
                 var (h, p) = HostPort(_s.ClusterHost, 23);
                 _cluster = new ClusterClient(h, p, _s.Station.Call);
-                _cluster.LineReceived += l => { Interlocked.Increment(ref _clusterLines); if (!l.StartsWith("DX de", StringComparison.OrdinalIgnoreCase)) Diagnostics.Trace(LogTopic.Net, "Cluster", l, true); };
+                _cluster.LineReceived += l => { Interlocked.Increment(ref _clusterLines); if (!l.StartsWith("DX de", StringComparison.OrdinalIgnoreCase)) Diagnostics.Trace(LogTopic.Net, "Cluster", l, true); else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Cluster", l); };
+                _cluster.StatusChanged += st => Diagnostics.Trace(LogTopic.Net, "Cluster", $"{_s.ClusterHost}: {st}");
                 _cluster.SpotReceived += s => Interlocked.Increment(ref _clusterSpots);
                 _cluster.SpotReceived += s => Ui(() => AddSpot(s));
                 _cluster.StatusChanged += st => Ui(() => _w.Toast("Cluster: " + st));
@@ -2151,6 +2152,7 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> TxGate()
     {
+        StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore().ConfigureAwait(false)) return false;
         if (await If12BeforeTxAsync().ConfigureAwait(false)) return true;
         TxDone();   // la radio è rimasta in AM: non si trasmette
@@ -2394,6 +2396,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoLogged(Qso q)
     {
+        Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
@@ -2499,6 +2502,7 @@ public sealed partial class AppServices : IDisposable
         RotorTick();
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
+        SsbTick(); RecorderTick(); SelfSpotTick();
         if (_ticks % 2 == 0) { SdrFollow(); PanWatch(); UpdateSkimmer(); RefreshResolver(); }
         if (_vhf != null && _vhf.Clients > 0)
         {
@@ -2585,12 +2589,13 @@ public sealed partial class AppServices : IDisposable
                         Location = CabrilloLocation(),
                         ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
                         TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" },
-                        PointsColumn = s.Def.CabrilloPoints,
+                        PointsColumn = s.Def.CabrilloPoints, V2 = s.Def.CabrilloV2,
                         // RST davanti allo scambio solo se il contest lo prevede (non Sweepstakes, Field Day, NAQP, QSO party...)
                         SentRst = s.Def.Sent.Count == 0 || s.Def.Sent.Values.Any(l => l.Contains("rst")),
                         RcvdRst = s.Def.Rcvd.Count == 0 || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
                         // "eu031" → "EU-031" solo se il contest ha un campo IOTA (i VK Shires "NA4" restano così)
                         IotaForm = s.Def.Sent.Values.Any(l => l.Contains("iota")) || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
+                        Grid4 = s.Def.Sent.Values.Any(l => l.Contains("locator4")) && !s.Def.Sent.Values.Any(l => l.Contains("locator")),
                         RcvdExchOf = s.Engine.RcvdWithPaddedSerials,   // progressivo ricevuto "7" → "007"
                     };
                     if (s.Def.Cabrillo == "CQ-WW-RTTY")
@@ -2643,6 +2648,7 @@ public sealed partial class AppServices : IDisposable
         if (id is "ARI-SEZ" or "ARI-40-80") return _s.Station.AriAsc.Length > 0 ? _s.Station.AriAsc : "NM";   // regolamento ARI: codice ASC o NM
         var mp = _w.Cty?.Lookup(_s.Station.Call)?.Entity.MainPrefix ?? "";
         bool wve = mp is "K" or "VE" or "KL" or "KH6";
+        if (id == "TA-WW-DX" && (mp is "TA" or "TA1")) return "TA";
         return wve ? _s.Station.Section : "DX";
     }
 

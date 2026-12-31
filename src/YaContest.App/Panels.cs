@@ -218,7 +218,9 @@ public sealed class ScorePanel : UserControl
 /// </summary>
 public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode, string Source = "")
 {
-    public const string Skimmer = "skim", Beacon = "beacon";
+    public const string Skimmer = "skim", Beacon = "beacon", Worked = "log", Presence = "ssb";
+    /// <summary>Voce vista sul panadapter, senza nominativo.</summary>
+    public bool IsPresence => Source == Presence;
     public bool IsBeacon => Source == Beacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
     /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
@@ -262,6 +264,19 @@ public sealed class SpotPanel : UserControl
             return mi;
         }
         var menu = new MenuFlyout();
+        menu.Items.Add(Check("Mostra i collegati sulla loro frequenza", s.BandmapShowWorked, v => s.BandmapShowWorked = v));
+        var keep = new MenuItem { Header = "Tieni i collegati per", IsEnabled = s.BandmapShowWorked };
+        foreach (var (min, label) in new[] { (30, "30 minuti"), (60, "1 ora"), (120, "2 ore"), (0, "tutto il contest") })
+        {
+            var mi = new MenuItem { Header = label, ToggleType = MenuItemToggleType.Radio, GroupName = "ya-bm-keep", IsChecked = s.BandmapWorkedMinutes == min };
+            mi.Click += (_, _) => { s.BandmapWorkedMinutes = min; Changed(); };
+            keep.Items.Add(mi);
+        }
+        menu.Items.Add(keep);
+        menu.Items.Add(Check("Segnala le voci viste sul panadapter (SSB?)", s.SsbPresenceOn, v => s.SsbPresenceOn = v));
+        menu.Items.Add(Check("Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)", s.SelfSpotAlert, v => s.SelfSpotAlert = v));
+        menu.Items.Add(new Separator());
+        menu.Items.Add(Check("Scarta gli spot FT8 e FT4", s.BandmapHideFt8, v => s.BandmapHideFt8 = v));
         menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));
         menu.Items.Add(Check("Nascondi i già collegati (banda e modo)", s.BandmapHideWorked, v => s.BandmapHideWorked = v));
         menu.Items.Add(Check("Solo moltiplicatori", s.BandmapOnlyMults, v => s.BandmapOnlyMults = v));
@@ -302,6 +317,7 @@ public sealed class SpotPanel : UserControl
         _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
         _spots.Add(s);
         if (_spots.Count > 400) _spots.RemoveAt(0);
+        Owner?.Services?.NoteWorkedSpot(s);   // una stazione già collegata che si è spostata
         Render();
     }
 
@@ -314,7 +330,7 @@ public sealed class SpotPanel : UserControl
         void Add(string header, Predicate<SpotItem> match)
         {
             var mi = new MenuItem { Header = header };
-            mi.Click += (_, _) => { _spots.RemoveAll(match); Render(); Owner?.Services?.BandmapFiltersChanged(); };
+            mi.Click += (_, _) => { _spots.RemoveAll(match); Owner?.Services?.HideWorked(match); Render(); Owner?.Services?.BandmapFiltersChanged(); };
             menu.Items.Add(mi);
         }
         if (hit != null) Add($"Togli {hit.Call}", x => x.Call == hit.Call && Math.Abs(x.FreqKHz - hit.FreqKHz) < 1);
@@ -338,8 +354,9 @@ public sealed class SpotPanel : UserControl
         if (band != _band) { _band = band; _view.ResetScroll(); }
         var svc = Owner?.Services;
         _view.Band = band;
-        var all = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true))
-            .OrderBy(x => x.FreqKHz).ToList();
+        var received = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true));
+        // le stazioni già collegate stanno alla frequenza del log (o dell'ultimo spot), una volta sola
+        var all = (svc?.WithWorked(received, f => band == null || Band.FromKHz(f)?.Name == band) ?? received.ToList()).OrderBy(x => x.FreqKHz).ToList();
         // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti
         var visible = svc?.SpotVisibility() ?? ((_, _, _) => true);
         var items = new List<(SpotItem, string, string?, string)>();
@@ -354,8 +371,12 @@ public sealed class SpotPanel : UserControl
             if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
             items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
         }
+        // voci viste sul panadapter: senza nominativo, i filtri non le riguardano
+        var voices = svc?.SsbItems(band).ToList() ?? new();
+        items.AddRange(voices.Select(v => (v, "", (string?)null, v.Comment)));
         _view.Items = items;
-        _view.OccupiedKHz = all.Select(x => x.FreqKHz).ToList();
+        // chi è stato visto più di mezz'ora fa non occupa più la frequenza
+        _view.OccupiedKHz = all.Where(x => (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
         UpdateFilterButton(svc?.BandmapFilter().IsActive == true, hiddenCount);
         _view.EmptyMessage = hiddenCount > 0 ? $"Nessuno spot da mostrare: {hiddenCount} nascosti dai filtri."
             : svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."

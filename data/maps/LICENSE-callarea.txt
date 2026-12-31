@@ -1,0 +1,3 @@
+callarea.csv: aree di chiamata dei paesi, da YA-PROP di IC8TEM (GPL-3.0), riusato dall'autore in YA-CONTEST.
+Quale area copre quale regione: fatti ricavati dal sito di Tim Makins EI8IC, https://www.mapability.com/ei8ic/
+Testi e coordinate (punto rappresentativo, approssimato) sono di YA-PROP; nessuna immagine o tabella del sito e' riprodotta.

@@ -324,6 +324,8 @@ Kontrollnumbri väljad muutuvad sõltuvalt võistlusest ja, kui juhend nii ette 
 
 See valitakse jaotises **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Seaded › Transiiver, manipulaator ja heli… › Enter-klahv). Vaikimisi on ESM.
 
+Selle sisse- ja väljalülitamiseks töö ajal on RUN-i kõrval nupp **ESM**: roheline = sees. Sisselülitatud ESM-iga on raam neil F-nuppudel, mis lähevad teele järgmise Enteriga. Töötab CW-s, RTTY-s ja kõnes.
+
 **ESM (nagu N1MM-is)**, RUN-režiimis:
 
 | Olukord | Enter teeb |
@@ -331,7 +333,9 @@ See valitakse jaotises **Impostazioni › Radio, keyer e audio… › Tasto Invi
 | kutsungi väli tühi | F1 (CQ) |
 | korduv kutsung | F6 (QSO B4) |
 | kontrollnumber puudulik | F5 + F2 (tema kutsung ja kontrollnumber) ja fookus järgmisele väljale |
+| olete sellele kutsungile juba vastanud ja kursor on veel tühjal kontrollnumbril | F8 (AGN): palub korrata |
 | kontrollnumber täielik | F3 (TU) ja salvestab QSO |
+| kontrollnumber täielik, kuid parandasite kutsungit pärast vastust | F5 + F3 (õige kutsung ja TU) ja salvestab QSO |
 
 S&P-režiimis:
 
@@ -439,7 +443,11 @@ Paljud reeglid piiravad üksikoperaatori tegevustunde: CQ WPX 36 tundi 48-st, WA
 
 **Classic-tulemus.** Kui kategoorias on overlay CLASSIC (CQ WW, CQ WPX), ilmub tulemuse alla «Classic (prime 24 h di attività)» (Classic (esimesed 24 h tegevust)) ainult esimese 24 tegevustunni tulemusega, arvestatuna nagu eespool vähemalt 60-minutiliste pausidega: reeglite järgi loetakse siis, kui logis on rohkem, ainult esimesed 24. Kui olete need ületanud, ütleb rida, mis kellaajast alates QSO-d Classicu jaoks ei loe; tavaline tulemus jääb kogu logi omaks. Sama rida on kokkuvõttes ja reeglite kontrollis.
 
+**FT4 Field Day, 12 tunni kategooriad.** Vali väljal «Aeg» 12-HOURS: programm arvestab ise 12 UTC kellatundi, mis andsid kõige rohkem punkte, ka siis, kui need pole järjestikused; tulemuse kõrval on näiteks «(12/20 h)».
+
 **Deklareeritud pausid.** «Inizio pausa» (Pausi algus) ja «Fine pausa» (Pausi lõpp) märgivad pausi, mida parajasti teete; «Aggiungi pausa…» (Lisa paus…) kirjutab pausi käsitsi (`gg/mm hh:mm - gg/mm hh:mm`, ka lihtsalt `hh:mm - hh:mm`, märkusega semikooloni järel). Programm ütleb, kas see kehtib, kas see on liiga lühike või kas selle sees on QSO. Alati loevad logi QSO-deta minutid: pausi deklareerimine aitab seda jälgida. Võistluse algus tuletatakse reeglitest ja esimesest QSO-st; nupuga «Cambia inizio…» (Muuda algust…) valite selle ise. **Proovi-QSO-d.** Kui algusajal on logis vähe QSO-sid (kuni 30), mis on tehtud eelneva kolme tunni jooksul, küsib programm, kas need arhiveerida ja alustada uuesti numbrist 001; logi täielik koopia jääb logide kausta faili `.prova-….yalog`. Aken ei võta fookust, nii et võite edasi kirjutada. Kui reeglites pole kellaaega, ilmub küsimus alles pärast selle valimist nupuga «Cambia inizio…».
+
+**CQ Bande Basse Italia, 160 m.** Reeglid lubavad 160 m-l kõige rohkem 10 minutit esimesest QSO-st, seejärel 10 minutit pausi; QSO teisel sagedusalal lõpetab seansi. Kella kõrval on mahaloendus («160 m: kuni 18:42» või «160 m: paus kuni 18:53») koos hoiatusega 2 minutit enne lõppu. Pausi ajal tehtud QSO saab logida, kuid programm hoiatab. Vastuvõetud MDXC number kirjutatakse kolmandale väljale: see annab 10 punkti (IQ ja IY puhul 20).
 
 Kui tegevust on jäänud 30 ja 10 minutit ning kui see on otsas, ilmub alumisele ribale hoiatus (see lülitatakse välja samas aknas).
 
@@ -455,6 +463,8 @@ Kui tegevust on jäänud 30 ja 10 minutit ning kui see on otsas, ilmub alumisele
 - VHF-võistlused: kaugus üle sagedusala ja režiimi usutava maksimumi, «spesso un locatore copiato male» (sageli valesti üles kirjutatud lokaator). Maksimumid kõnes ja CW-s: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 ja 9 cm 1000, 6 ja 3 cm 900, 24 GHz 600, millimeeterlained 400–200; FT8/FT4 ja meteor scatteriga (MSK144, JT6M, FSK441) veidi rohkem (2 m: 2500 ja 2400 km). 6 m (Es, F2) ei kontrollita.
 - ARRL 160 m: ARRL/RAC sektsioon, mis ei klapi kutsungi piirkonnaga (nt W1ABC, kes annab STX; KH6 = PAC, KL7 = AK, KP4 = PR või VI, VE3 = ONE/ONN/ONS/GH). QSO ajal ilmub sama hoiatus väljade alla («— accettata come scritta» (aktsepteeritud nagu kirjutatud)) ja QSO salvestatakse nii, nagu on: USA-s võib töötada väljaspool oma piirkonda, portatiivne «W1ABC/5» loeb piirkonna 5 alla.
 - nimekirjaväliselt aktsepteeritud väärtus (nt «sezione QQQ non in elenco» (sektsioon QQQ pole nimekirjas) UBA võistlustel või SP DX RTTY powiat, mida ametlikus nimekirjas pole).
+- tsoon, provints, sektsioon, saar või lokaator, mis erineb sellest, mida sama jaam saatis teistes QSO-des: «Tsoon 04, teistes QSO-des 05»;
+- ainult kord töötatud kutsung, mis on peaaegu sama mis mitu korda töötatud: «sarnane kutsungiga K5ZD, töötatud 3 korda».
 
 **ARRL 10 m, segatud kontrollnumber.** W/VE ja XE (ka KH6 ja KL7) annavad osariigi või provintsi, DX-jaamad järjekorranumbri. Kui DX-jaam annab lühendi või W/VE/XE numbri, salvestatakse QSO nii, nagu kirjutatud, väljade all oleva mitteblokeeriva hoiatusega («… — accettato come scritto» (… — aktsepteeritud nagu kirjutatud)); reeglite kontroll ütleb, mitu neid on. QSO annab oma punktid; number osariigi asemel kordajat ei anna, DX-jaama puhul tuleb kordaja aga niikuinii kutsungist.
 
@@ -496,10 +506,13 @@ Klahvid F1–F12 (või sisestusrea paremal olevad nupud) saadavad praeguse reži
 | `{LOC}` | teie lokaatoriga |
 | `{WIPE}` | ei saada: tühjendab sisestusrea |
 | `{SPOT}` | ei saada: saadab klastrisse väljal oleva kutsungi spoti praegusel sagedusel |
+| `{LOG}` | salvestab pärast sõnumit QSO, CW-s, RTTY-s ja kõnes. Puuduliku kontrollnumbriga ei saada ja hoiatab; tühja kutsungiväljaga saadab ainult sõnumi |
 | `<` ja `>` (ainult CW) | kiirus +2 või −2 WPM sellest kohast; sõnumi lõpus taastub eelmine |
 | `{CR}` (ainult RTTY) | reavahetus selles kohas |
 
 CW-s muutub 599 alati 5NN-iks; järjekorranumbris lühendatakse nulle ja üheksaid vastavalt seadele **Numeri tagliati in CW** (Lühendatud numbrid CW-s; 15. peatükk). Tsoonid ja muud väljad jäävad alati numbritesse: CQ WW-s saadetakse «5NN 15» ka siis, kui QSO järjekorranumber on sama arv kui tsoon. ARRL DX-is väljastpoolt W/VE-d saadetakse võimsus täpselt nii, nagu kirjutate selle jaama andmete väljale *Potenza (W)* (Võimsus (W)) («5NN 100», «5NN 1000»): mingit automaatset 1K-d või KW-d ega lühendatud numbreid; kui eelistate «KW» või «1TT», kirjutage need makrodesse.
+
+Vaikemakrodes `{LOG}` puudub: selle kasutamiseks kirjutage see tervitussõnumi lõppu, näiteks F3 = `TU * {LOG}`. Sisselülitatud ESM-iga salvestatakse QSO ikkagi ainult üks kord.
 
 ### Automaatne reavahetus RTTY-s
 
@@ -720,6 +733,7 @@ Iga klahvi jaoks on rida **SSB F1…F12**:
 | ▶ | prooviks kuulamine vaikimisi helikaardil, ilma PTT-ta, valitud helitugevuse, filtri ja kompressoriga |
 | ■ | peatab kuulamise |
 | composta (kokku pandud) | pärast faili öeldakse kutsung tähthaaval |
+| salvestab | nupp salvestab ka QSO, nagu `{LOG}`; kehtib ka ilma WAV-failita, kui ütlete tervituse ise |
 
 **Kokkupandud hääl.** Profiili kausta `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Seaded › Makrod ja häälsõnumid… › Kokkupandud hääl › Ava kaust) pange iga tähe ja numbri kohta üks salvestis: `a.wav` … `z.wav`, `0.wav` … `9.wav` ning `stroke.wav` kaldkriipsu «/» jaoks. Sõnum, mis on märgitud «composta», ütleb nende salvestistega väljal oleva kutsungi.
 
@@ -728,6 +742,12 @@ Iga klahvi jaoks on rida **SSB F1…F12**:
 **TCI.** Valikuga **Audio e PTT via TCI** (Heli ja PTT üle TCI; 10. peatükk) lähevad sõnumid helikaardi asemel SunSDR/ExpertSDR transiiverisse üle TCI, koos PTT-ga.
 
 Saatmise ajal näitab F-nupp all paremal `▶ Fn etichetta` (silt). Kui fail puudub, annab programm sellest teada.
+
+### QSO salvesti
+
+Jaotises **Seaded › Transiiver, manipulaator ja heli… › Heli** salvestab **QSO salvesti** iga QSO kohta helilõigu: vaikimisi 10 sekundit enne kuni 15 sekundit pärast logisse salvestamist. Kuni te seda sisse ei lülita, on see väljas. Heli võetakse samas jaotises valitud sisendist, võrgutransiiverite puhul võrgust.
+
+WAV-failid on logi kõrval olevas kaustas, umbes 0,4 MB QSO kohta. Suurima mahu ületamisel (vaikimisi 2 GB logi kohta) kustutatakse vanimad. Uuesti kuulamine: paremklõps QSO-l logis, **▶ Kuula see QSO uuesti**. Taasesitus läheb arvuti kõrvaklappidesse, mitte kunagi transiiverisse, ja peatub, kui saadate.
 
 ### Mürasummutus vastuvõtul (RNNoise)
 
@@ -947,7 +967,7 @@ Nagu NBMODES-IC8TEM-is, võib SDRplay vastuvõtja (RSP1A, RSPdx, RSPduo…) tran
 
 **Spotid spektril.** Clusteri spotid ilmuvad spektri kohale oma sagedusele, nagu band mapis: kutsung oleku järgi värvitud (kordaja, kordus läbi kriipsutatud, uus), sildid mitmele reale jaotatud, et need ei kattuks (mis ruumi ei leia, jäävad sagedusele kriipsuna). **Klõps kutsungil** = QSY, kutsung välja ja S&P, nagu band mapis; hiir sildi kohal näitab, kes spotis, ja kommentaari. Riba kast **Spot** peidab need.
 
-**UKV-võistlused: ON4KST vestlus ja cluster.** Kui moodul **YA-CONTEST-VHF** on avatud ja ühendatud ON4KST vestlusega, jõuavad võistluse sagedusala sagedust sisaldavad sõnumid («QRV 144.300», «cq 144,050 cw», «144300», ka lühend «.370», mis kehtib praegusel sagedusalal) panadapterisse: jaam ilmub spektrile **lilla** sildi ja raamiga. UKV-võistlustel (sagedusalad alates 50 MHz) on paremal **veerg** sagedusega ON4KST sõnumite (märgitud KST) ja sagedusala clusteri spotidega, uusimad üleval; klõps real = QSY ja kutsung välja. Kast **Elenco** (Loend) näitab või peidab selle.
+**UKV-võistlused: ON4KST vestlus ja cluster.** Kui moodul **YA-CONTEST-VHF** on avatud ja ühendatud ON4KST vestlusega, jõuavad võistluse sagedusala sagedust sisaldavad sõnumid («QRV 144.300», «cq 144,050 cw», «144300», ka lühend «.370», mis kehtib praegusel sagedusalal) panadapterisse: jaam ilmub spektrile **lilla** sildi ja raamiga. UKV-võistlustel (sagedusalad alates 50 MHz) on paremal **veerg** sagedusega ON4KST sõnumite (märgitud KST) ja sagedusala clusteri spotidega, uusimad üleval; klõps real = QSY ja kutsung välja. Kast **Elenco** (Loend) näitab või peidab selle. Kui te ei soovi, et vestluse tekst jaamu liigutaks, lülitage VHF-mooduli seadetes välja **Tuvasta sõnumites teatatud sagedused**.
 
 **Kiirus, keskmistamine ja värvid.** Panadapteri ribal ja **Impostazioni › Radio, keyer e audio… › Panadapter** (Seaded › Transiiver, manipulaator ja heli… › Panadapter) all:
 
@@ -959,6 +979,8 @@ Nagu NBMODES-IC8TEM-is, võib SDRplay vastuvõtja (RSP1A, RSPdx, RSPduo…) tran
 Avamisel täitub koseriba ülalt: allpool on paleti madalaim värv, kuni ajalugu jõuab alla.
 
 **CW skimmer.** Nii KL-il kui ka UKV-l, võistlustel, kus on CW, ja kõigi nelja I/Q allikaga, kuni SDR võtab vastu (panadapter avatud või CW vastuvõtt SDR-ist), dekodeerib YA-CONTEST ise kogu vastuvõetava sagedusala CW-d: leiab mürast kõrgemal olevad kitsad kandjad (tugevaimad esimesena, vaikimisi kuni 24 korraga), dekodeerib igaühe klassikalise dekoodriga ja eraldab neist kutsungid. **CQ kutsumine pole vajalik:** näidatakse ka side sees loetud kutsungeid, isegi kui mujale suunatud antenniga kuulete ainult üht pooltest. Nii saate antenni pöörata ja proovida ühega neist sidet pidada. Kutsujal on **täidetud** romb ja tekst «CQ»; sidet pidaval jaamal on **tühi** romb ja «in QSO» (QSO-s) (alati pole teada, kumb kahest parasjagu saadab: «IK1ABC 599012» ütleb IK1ABC korrespondent). Iga kutsungit **kontrollitakse**: kui see on tuntud (MASTER.SCP, lokaatorite andmebaasid, logi, band map, ON4KST vestlus), lisatakse see kohe; kui see on tundmatu, lisatakse see ainult siis, kui seda on loetud kaks korda või kui see kutsub CQ-d, ja sellel on «?», kuni seda kuuldakse uuesti rohkem kui minut hiljem. Juba kontrollitud jaama vigased koopiad samal sagedusel jäetakse kõrvale. Kohe järel saadetud lokaator läheb kõrvale (SKM JN45). Skimmeri spotidel on kutsungi ees **helesinine romb** (täidetud või tühi) ja paremal «SKM» koos kiirusega; panadapteris on sildil punktiirraam ja külgveerus tähis SKM. Sagedus on kandja tegelik sagedus (transverteritega). Kutsungid, mis lõpevad **/B**-ga, on **majakad**, ja seda on ka kõik dekodeeringud majakate lõikudes (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **merevaigukarva**, kaldkirjas, sõnaga «beacon»; need pole uued ega kordajad, Ctrl+Üles/Alla jätab need vahele ja klõps viib ainult raadio neid kuulama, ilma kutsungita väljal. Panadapteri riba kast **Skimmer CW** lülitab selle sisse või välja (kõrval: avatud kanalid ja leitud kutsungid); **Impostazioni › Radio, keyer e audio… › Panadapter** (Seaded › Transiiver, manipulaator ja heli… › Panadapter) all on ka **kanalite** arv ja **minimaalne SNR** (vaikimisi 10 dB, mõõdetud umbes 100 Hz kanalis). Dekodeerimine tuleb hästi toime signaalidega alates umbes 6 dB üle müra 500 Hz ribas; sellest allpool või tugeva QSB ja ebaühtlase käsitsi manipuleerimise korral võib see märke kaotada või valesti lugeda: «?»-ga kutsung band mapis võib olla vale (seda pole MASTER.SCP-s, kuid sarnane on).
+
+**SSB hääled.** Kui panadapter on avatud, tuvastab programm SSB-ga võistlustel spektri järgi, kus keegi räägib, häält kuulamata, ja paneb band mapile sellele sagedusele **SSB?**. Klõps (või Ctrl+Üles/Alla) viib transiiveri sinna, väljale midagi kirjutamata. Märk ei ütle, kes see on: see ilmub ka juba töötatud jaama sagedusele, sest seal võib olla keegi teine. Märk kaob 20 sekundit pärast viimast häält ja ilmub tagasi, kui keegi jälle räägib. Selle saab välja lülitada valikust **Filtrid › Märgi panadapteril nähtud hääled (SSB?)**; sekundeid saab muuta jaotises **Seaded › Võrk… › Band map**. Vaja on umbes 6–10 dB üle müra olevaid signaale ja vähemalt 12 kHz laiust spektrit; sagedus on õige umbes 100–200 Hz täpsusega. Töötab ka VHF-mooduli panadapterist.
 
 **RTTY skimmer.** Samade nelja allikaga leiab see võistlustel, kus on RTTY, 170 Hz vahega toonipaarid ja dekodeerib korraga kuni 8 jaama kiirusel 45,45 Bd. Kutsungid lähevad band mapi samade reeglite järgi nagu CW skimmeril, märkusega «RTTY». Spoti sagedus on **mark**-tooni sagedus: ühe klõpsuga läheb transiiver õigesse kohta nii FSK-s kui ka AFSK-s LSB-l. Seda saab eraldi sisse ja välja lülitada kastiga **Skimmer RTTY** panadapteri ribal või seadetes.
 
@@ -1190,6 +1212,8 @@ Lühendid: **SP5** = lülita võimendi 5 minutiks välja ja proovi uuesti; **RPA
 
 **Ohutus.** Kui rotaator on saanud käsu, kuid asend 10 sekundi jooksul ei muutu, või kui see pöörleb üle 120 sekundi, peatab programm selle ja hoiatab (**Rotaator kinni jäänud** ja **Pikim pööre**, 0 = kontroll väljas). Selleks peab rotaator oma asendit teatama.
 
+Kui rootor ei hakka üldse liikuma, võis käsk kaduma minna: programm kordab seda hoiatusega kaks korda, enne kui rootori peatab. Koguaeg peatamiseni jääb samaks.
+
 > ⚠ Tähtis: STOP ja programmi kontrollid ei asenda rotaatori lõpplüliteid.
 
 **Automaatne pööramine** (valikuline, vahekaart **Valikud**): kui kutsunguväljal oleva jaama lokaator on teada (kirjutatud, call historyst või KST vestlusest), pöörab rotaator pärast 1,2 sekundit ilma kirjutamiseta ise selle poole; alla 3° erinevuse korral see ei liigu.
@@ -1254,18 +1278,30 @@ Paneel **Bandmap e cluster** (Bandmap ja klaster) näitab praeguse sagedusala vi
 
 **Filtrid.** Band mapi pealkirjas olev nupp **Filtri** (Filtrid) avab menüü; valikud säilivad ühest käivitusest teiseni ja kehtivad ka panadapteri (ja VHF-mooduli panadapteri) siltidele ning Ctrl+↑/↓-le:
 
+- **Näita töötatud jaamu nende sagedusel**: S&P režiimis töötatud jaamad jäävad band mapile sinna, kus neid töötasite, valikus **Hoia töötatud jaamu** määratud ajaks (vaikimisi 1 tund). Kui klastri spot näitab neid mujal, liiguvad nad kohe. Run režiimis tehtud QSO-sid ei märgita: seal on sagedus teie oma;
+- **Märgi panadapteril nähtud hääled (SSB?)**: vt panadapter;
+- **Eira FT8 ja FT4 spotte**: vaikimisi sees, eemaldab spotid, mida mõne klastri FT8 skimmerid saadavad kümnete kaupa samal sagedusel. Need tuntakse ära režiimi, kommentaari või sageduse järgi. Ei kehti, kui töötate FT8 või FT4 režiimis või ainult digivõistlusel;
 - **Nascondi i doppi** (Peida kordused);
 - **Nascondi i già collegati (banda e modo)** (Peida juba töötatud (sagedusala ja režiim)): ka jaamad, mida reeglid lubaksid uuesti töötada;
 - **Solo moltiplicatori** (Ainult kordajad);
 - **Punti minimi** (Minimaalsed punktid): ainult spotid, mis oleksid väärt vähemalt nii palju punkte (töötamatud jaamad kaovad);
 - **allikad**: klastri spotid, RBN ja klastri skimmerid, selle arvuti skimmer, ON4KST vestlus (ainult panadapter);
 - **Mostra tutto** (Näita kõike) eemaldab filtrid.
+- **Hoiata, kui mind spotitakse**: hoiatus, kui teie kutsung ilmub klastrisse ajal, mil kutsute CQ-d, eriti kui sagedus või kutsung on vale. Vaikimisi sees. Kui teie kategooria juhend keelab klastri, ärge seda kasutage.
 
 Sisselülitatud filtriga on nupp paksus kirjas ja ütleb, mitu spotti see peidab, nt «Filtri (12)». Hallid töötamatud jaamad jäävad nähtavaks, kuni filter need eemaldab. Peidetud spotid **loevad ikkagi** hõivatud sagedustena CQ vabade kohtade juures: peidetud kordus ei tekita vaba kohta sinna, kus eetris on keegi.
 
 Ilma klastrita ütleb paneel «Cluster non collegato: Impostazioni › Rete.» (Klaster pole ühendatud: Seaded › Võrk.).
 
 **Spoti saatmine.** Makro `{SPOT}` (vaikimisi CW F10) saadab väljal oleva kutsungi kohta `DX frequenza nominativo` (DX sagedus kutsung).
+
+### Sagedusalade avanemised (spottide põhjal)
+
+**Vaade › Sagedusalade avanemised (spottide põhjal)…** näitab iga HF-sagedusala ja mandri kohta, mitut eri jaama on teie mandril viimase 10 minuti jooksul kuuldud, ning viimase 3 tunni käiku. Vähemalt 5 jaama korral on sagedusala esile tõstetud: see on avatud. Klõps sagedusalal häälestab transiiveri sinna. Vaja on ühendatud klastrit, soovitatavalt RBN-iga.
+
+### Kus mind kuuldakse (RBN)
+
+**Vaade › Kus mind kuuldakse (RBN)…** näitab, millised skimmerid kuulevad teie CQ-d: iga sagedusala ja mandri kohta, mitu neid oli viimase 15 minuti jooksul, signaalitugevuse mediaani ja viimase 3 tunni käiku. All on skimmerite loend, alates tugevaimast. See aitab valida sagedusala ja antenni või otsustada, kas tasub sagedust vahetada. Skimmerid kuulevad ainult CW-d ja RTTY-d ning vaja on klastri sõlme, mis saadab RBN-spotte.
 
 ## 12. Mitu operaatorit
 
@@ -1426,6 +1462,48 @@ Logi saatmine korraldajale toimub tema veebilehe kaudu või e-postiga, ekspordit
 
 **File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab kohe iga töötatud sagedusala kohta ühe EDI-faili kausta `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (nupuga **Cambia cartella…** (Muuda kausta…) valite teise), lisaks aruande `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ja kontrollib neid nii, nagu teevad kontrollrobotid (IARU/ARI robot, VHFcc, UBN aruanded). Üleval kokkuvõte sagedusalade kaupa: QSO-d, kordused, punktid, tulemus, ODX, sektsioon ja kategooria. Selle all märkused, sagedusala kaupa ja esmalt vead: puuduvad, vigased või 4-märgilised lokaatorid; lokaator, mis erineb andmebaasides olevast (call history, MasterVHF, CALL3, vhf.csv: näidatakse mõlemat) või sama jaama poolt teisel sagedusalal antust; teie omaga sama lokaator; sagedus väljaspool faili sagedusala; märkimata kordused; QSO-d väljaspool kuupäevi või võistluse kestusest pikemad; puuduvad, mittenumbrilised, korduvad või lünkadega RST-d ja järjekorranumbrid; režiimikood, mis ei klapi RST-dega; vigased kutsungid; puudulik päis (PCall, PWWLo, PSect, PBand, RName, e-post RHBBS-is, operaatorid mitme operaatori korral, TName); ümberarvutatud punktid, summad ja ODX; ebatavalised kaugused mikrolainetel. Euroopas võistluse ajal lokaatorit ei vahetata: teise lokaatoriga saadetud QSO või eri sagedusalade erineva PWWLo-ga failid on vead. Klõps märkusel valib QSO logis (topeltklõps logis selle parandamiseks); seejärel **Ricontrolla e riscrivi** (Kontrolli uuesti ja kirjuta üle). Kui juhendi sektsiooni pole valitud, ütleb aken seda ja **Dati e categoria…** (Andmed ja kategooria…) laseb selle valida. **Apri cartella** (Ava kaust) näitab faile, mis on valmis võistluse veebisaidile üleslaadimiseks.
 
+Kontroll annab teada ka: kunagi nägemata kutsungist, mis on peaaegu sama mis samast lokaatorist tuntud, jaama tavapärasest erinevast lokaatorist, üle 14 märgi pikkustest kutsungitest, üle 75 märgi pikkustest ridadest, täpitähtedest, korduvatest või vales järjekorras päisekirjetest.
+
+### Statistika ja logide kontroll
+
+**Fail › Statistika ja logide kontroll…** loob avaldamiseks veebilehed: tulemus, QSO-d tunnis ja sagedusalade kaupa, mandrid, kordajad, riigid ja suurendatav kaart DXCC riikide, call area'de, ruutude ja IOTA rühmadega. Lokaatoriga võistlustel on ka kaugused ja kaugeimad QSO-d. Lehed avanevad ka ilma internetita ja neid saab muutmata kujul kopeerida mis tahes veebiserverisse.
+
+**Avatud võistlus**: teie logi leht.
+
+**Logide kaust**: mitme jaama Cabrillo-, EDI- või `.yalog`-logid, näiteks need, mille võistluse korraldaja on saanud. Programm tuvastab võistluse, arvutab tulemused uuesti ja otsib iga QSO-d korrespondendi logist. Võimalikud tulemid:
+
+| Tulem | Tähendus |
+|---|---|
+| kinnitatud | kaks logi klapivad |
+| pole kontrollitav | teine jaam logi ei saatnud: QSO kehtib |
+| vale kutsung | QSO on peaaegu sama kutsungiga jaama logis: tühistatud |
+| vale kontrollnumber | kirja pandud kontrollnumber pole see, mis saadeti: tühistatud |
+| teises logis puudub | teine jaam saatis logi, kuid QSO-d seal pole: tühistatud |
+| erinev sagedusala | kaks jaama märkisid selle eri sagedusaladele: tühistatud |
+| erinev aeg | kaks aega erinevad liiga palju: QSO kehtib, hoiatusega |
+| pole lubatud | väljaspool aega, ette nägemata sagedusala või juhendiga keelatud: tühistatud |
+
+Lubatud ajaerinevus ja karistus valitakse aknas. RST-d ei võrrelda. WAE QTC-ridu ei ristkontrollita. Paremusjärjestus on programmi arvutus, mitte võistluse ametlik tulemus.
+
+**Sama võistluse 2–4 logi võrdlus**: leht, kus on tulemus ja QSO-d tundide kaupa, QSO-d ja kordajad sagedusalade kaupa, pausid ning ainult ühe poolt töötatud jaamad. Iga jaama kohta loetletakse vahele jäänud kordajad koos kellaaja ja nende töötajate kutsungiga. Sobivad ka teie eri aastate logid. Leht sisaldab kõigi võrreldud logide QSO-sid: avaldage see ainult nende koostajate nõusolekul.
+
+Iga jaama kaardi all näitab **Vaata võistlust uuesti** sidesid nende toimumise järjekorras; liuguriga saab liikuda kindlale kellaajale.
+
+CW-võistlustel loetleb kontroll ka kõige sagedamini valesti vastu võetud märgid, näiteks 5 kirja pandud kui H: igaüks saab enda omad privaatses aruandes, kõigi omad on avalehel.
+
+Tulemus läheb kausta `Documenti/YA-CONTEST/statistiche`: kaust `sito` on avaldamiseks; kaustas `rapporti-privati` on iga jaama kohta fail tema vigadega ja seda **ei tohi avaldada**: igaühele saadetakse tema oma. Lehtedel pole nimesid, e-posti, aadresse ega jaama täpseid lokaatoreid, ainult ruut (JN70).
+
+IOTA rühmad ilmuvad kaardile, kui olete nimekirja alla laadinud (**Seaded › Andmebaasid**): valitud sagedusalal töötatud on täidetud, teistel sagedusaladel töötatud ainult kontuuriga. Lehtedele jõuavad ainult töötatud rühmad, mitte nimekiri.
+
+Sama ilma akendeta, käsurealt:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+Esimene käsk vajab ainult `--statistiche`, teine kahte logi; ülejäänu võib ära jätta.
+
 ## 15. Seaded, üks aken korraga
 
 ### Stazione (Jaam)
@@ -1545,9 +1623,9 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 
 | Menüü | Valikud |
 |---|---|
-| File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Saada kogu logi QLogi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E) |
+| File (Fail) | Uus võistlus, Ava logi, Ava logide kaust; **Esporta** (Ekspordi: Cabrillo, ADIF, EDI, CSV, QSL-sildid, tulemuse kokkuvõte); **Importa** (Impordi: Cabrillo või ADIF logi, N1MM-i kirjeldus, N1MM-i makrod); Saada kogu logi Club Logi; Saada kogu logi QLogi; Valmista EDI logid saatmiseks ette; Reeglite kontroll; Välju (Alt+E); Statistika ja logide kontroll |
 | Modifica (Muuda) | Võta logi viimane muudatus tagasi (Ctrl+Shift+Z); Muuda valitud või viimast QSO-d (Ctrl+Shift+S); Kustuta valitud QSO (Del); Ära arvesta valitud QSO-d / arvesta uuesti (X-QSO); Märkus jooksva QSO kohta (Alt+N) |
-| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Transiiveri filter kitsas / lai (Ctrl+Shift+F); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso) |
+| Visualizza (Vaade) | Kordajad sagedusala ja režiimi kaupa (Ctrl+M); Tegevustunnid ja pausid (Ctrl+O); Rate'i kulg (Ctrl+R); Tulemus (Alt+S); Band map näita/peida (Ctrl+A); Panadapter (SDRplay / IC-7610); Transiiveri filter kitsas / lai (Ctrl+Shift+F); Kaart UKV-võistlustel jah/ei; Logi read (kõik, viimased 5, 10, 15, 20); Paneelide paigutus; Fondid ja suurus; **Tema** (Teema: NBMODES-i kuus teemat pluss Arancione, Verde ja Rosso); Sagedusalade avanemised (spottide põhjal); Kus mind kuuldakse (RBN) |
 | Impostazioni (Seaded) | Jaam; Selle võistluse andmed ja kategooria; Transiiver, manipulaator ja heli; Võrk; Makrod ja häälsõnumid (nupuga kausta `voce` jaoks); **Banche dati** (Andmebaasid: laadi alla cty.dat ja MASTER.SCP, ava kaust `dati`, IOTA nimekiri: allalaadimisleht ja kaust, laadi andmebaasid uuesti) |
 | Aiuto (Abi) | Kasutusjuhend (Shift+F1; otsing tekstist Ctrl+F, järgmine vaste F3), PDF-juhend, Kiirklahvid (Alt+H); Muudetud reeglid, Kontrolli reegleid kohe; Programmi uuendused (Kontrolli kohe, Paigalda kohe, automaatne kontroll, paigaldus sulgemisel, testversioonid); diagnostikafail; Teave ja tänuavaldused; Üksikasjalik logifail |
 
@@ -1663,6 +1741,8 @@ Midagi ei saadeta ise: zip-faili saadate teie, kui soovite.
 
 **Aiuto › Registro dettagliato › Acceso** (Abi › Üksikasjalik logifail › Sees) kirjutab faili `dettaglio.log` (kaust `diagnosi`), mida programm teeb, koos aegade ja vigadega. Vaikimisi on see väljas: lülita sisse, korda probleemi ja loo diagnostikafail. Samas menüüs valid teemad (raadio, heli, võrk, panadapter, võistlus) ja kustutad logifaili.
 
+Teema **Kõik spotid ja band map** kirjutab üles iga klastri rea, eiratud spotid koos põhjusega, liigutatud jaamad, SSB? märgid ja klõpsud. Ridu on palju: kui neid pole vaja, lülitage see välja.
+
 Ajad on UTC-s ja lähestikku olevad ühesugused read loetakse kokku. Alles jääb kuni 4 faili, igaüks 5 MB. Paroolid, võtmed ja e-posti aadressid eemaldatakse ning lokaator lühendatakse 6 märgini; kutsungid ja saadetud sõnumid jäävad alles.
 
 Kui programm ei avane, käivita see võtmega `--verboso`: see salvestab kõik esimesest hetkest, ainult selleks korraks. VHF-moodul kirjutab faili `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 | SSB mürasummutus | RNNoise 0.1.1, autorid Jean-Marc Valin, Xiph.Org ja Mozilla (BSD-3-Clause, fail `RNNOISE-BSD.txt`) |
 | Riigid | AD1C cty.dat (country-files.com) |
 | CQ- ja ITU-tsoonid | HB9HIL/hamradio-zones-geojson (MIT) |
+| Statistika kaart | Natural Earthi rannajooned ja piirid (avalik omand); kaardi stiil ja call area IC8TEM-i YA-PROP-ist (GPL-3), alad tuletatud Tim Makinsi EI8IC veebilehelt |
 | Saatmine QLogi | andmebaasi ja UDP-sõnumite vorming tuletatud OK1MLG QLogi koodist (GPL-3) |
 | Kasutajaliides | Avalonia (MIT); fondid Inter ja Roboto Mono (SIL Open Font License) |
 | RTTY ideed | MMTTY (AFC, ATC, koskvaade), G3YYD 2Tone (raised cosine, ühe tooni mute, Repeat Match) |

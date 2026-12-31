@@ -30,6 +30,8 @@ public sealed class ContestDefinition
     public string Dupe { get; set; } = "band";
     /// <summary>Se impostato, la stessa stazione si può rilavorare in ogni periodo di tanti minuti dall'inizio dell'ora (AGB: 15).</summary>
     public int? DupePeriodMinutes { get; set; }
+    /// <summary>Suffissi di stazione mobile che si possono ricollegare sulla stessa banda da un altro quadrato (FT4 Field Day: /M, /MM).</summary>
+    public List<string> DupeGridSuffixes { get; set; } = new();
     /// <summary>Tipi di stazione usati nelle regole (es. "W/VE", "IT", "RU", "EU", "ISLAND").</summary>
     public Dictionary<string, StationType> StationTypes { get; set; } = new();
     /// <summary>Cosa invio io, per tipo della MIA stazione ("*" = tutti). Valori: rst, serial, powerW (RSGB: "1W5", "QRO"), cqzone, ituzone, locator, locator4, section, power, agcwclass (A/B/C dalla potenza), text:XYZ, iota, year, member, memberOpt (numero socio o niente), memberNm (numero socio o NM), name.</summary>
@@ -74,6 +76,8 @@ public sealed class ContestDefinition
     public Dictionary<string, string> CabrilloModes { get; set; } = new();
     /// <summary>Il Cabrillo ha in fondo a ogni riga QSO la colonna dei punti del QSO (Volta RTTY: "pts", 3 cifre).</summary>
     public bool CabrilloPoints { get; set; }
+    /// <summary>Testata Cabrillo 2.0 (riga CATEGORY unica) e campi facoltativi mancanti lasciati vuoti, come chiede il CQ Bande Basse.</summary>
+    public bool CabrilloV2 { get; set; }
     /// <summary>Paesi (prefisso cty principale) divisi in aree di chiamata per le sorgenti "callArea" e "dxccCallArea" (paese DXCC o area) e la relazione
     /// "sameCallArea"/"otherCallArea"; vuoto = elenco predefinito del motore (K, VE, VK, ZL, ZS, JA, BY, PY, UA9, UA0, UA).
     /// Volta RTTY: solo K, VE, VK, ZL, JA.</summary>
@@ -151,6 +155,8 @@ public sealed class StationType
     public string? Regex { get; set; }
     /// <summary>Suffissi del nominativo (es. "/MM").</summary>
     public List<string> CallSuffixes { get; set; } = new();
+    /// <summary>Espressione che il nominativo deve rispettare (CQ Bande Basse: stazioni IQ e IY).</summary>
+    public string? CallRegex { get; set; }
     /// <summary>Stazione senza paese (CQ WW: marittime mobili «/MM» valgono solo come moltiplicatore di zona). Vale con
     /// <see cref="CallSuffixes"/>: nessun paese né moltiplicatore di paese, nessun continente da cty.dat; la zona viene solo
     /// dallo scambio ricevuto e il continente (per i punti) dalla zona CQ quando questa sta in un solo continente,
@@ -215,6 +221,7 @@ public sealed class FactorRule
 public sealed class DistanceRule
 {
     /// <summary>iaru (km da centri, 111,2 km/°, tronca +1) | stew (1 + 1 ogni StepKm, default 500, km tra quadrati a 4 car.) | locator4
+    /// | km4 (km arrotondati tra i centri dei quadrati a 4 car., R 6378,16; FT4 Field Day)
     /// | makrothen (km troncati tra quadrati a 4 car., R 6378,16, × fattore banda troncato; stesso quadrato 100) | raem (coordinate scambiate)</summary>
     public string Method { get; set; } = "iaru";
     /// <summary>Fattore per banda (IAC ≥2,3 GHz, Contest Sezioni V-U-SHF).</summary>
@@ -279,6 +286,10 @@ public sealed class ContestRules
     public string Source { get; set; } = "";
     /// <summary>QSO non ammessi (es. ARI DX: italiani con italiani). Il programma avvisa ma lascia registrare.</summary>
     public List<ForbiddenRule> Forbidden { get; set; } = new();
+    /// <summary>Cluster, chat e skimmer ammessi a tutte le categorie (CQBBI): nessun avviso sulla categoria NON-ASSISTED.</summary>
+    public bool AssistanceFree { get; set; }
+    /// <summary>Avvisi all'operatore su QSO che restano validi (es. nominativo con /P dove serve la call area).</summary>
+    public List<ForbiddenRule> Cautions { get; set; } = new();
     /// <summary>Durata del contest e limiti comuni a tutte le categorie (le categorie possono ridefinirli).</summary>
     public ContestTiming? Timing { get; set; }
     /// <summary>Categorie ammesse con i loro limiti.</summary>
@@ -316,6 +327,8 @@ public sealed class ContestTiming
     /// <summary>Ogni minuto del contest è attività o pausa (Stew Perry): anche i minuti prima del primo QSO e dopo l'ultimo
     /// contano come attività se il buco è più corto della pausa minima.</summary>
     public bool CalendarMinutes { get; set; }
+    /// <summary>Bande con sessioni a tempo e pausa obbligatoria (CQ Bande Basse, 160 m: 10 minuti e 10 di pausa).</summary>
+    public List<BandSession> BandSessions { get; set; } = new();
     /// <summary>Limiti da confermare sul regolamento ufficiale (mostrati come «provvisori»).</summary>
     public bool Provisional { get; set; }
     /// <summary>Spiegazione delle regole sui tempi (in italiano), mostrata nella finestra delle ore di attività.</summary>
@@ -336,6 +349,11 @@ public sealed class CategoryRule
     public string? Band { get; set; }
     public string? Mode { get; set; }
     public string? Overlay { get; set; }
+    /// <summary>CATEGORY-STATION (FIXED, PORTABLE…; più valori separati da «|») e CATEGORY-TIME (12-HOURS, 24-HOURS…).</summary>
+    public string? Station { get; set; }
+    public string? Time { get; set; }
+    /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante, anche non di seguito (FT4 Field Day: 12 o 24).</summary>
+    public int? BestClockHours { get; set; }
     /// <summary>Potenza massima in watt (es. LOW 100, QRP 5).</summary>
     public double? PowerMaxW { get; set; }
     /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>

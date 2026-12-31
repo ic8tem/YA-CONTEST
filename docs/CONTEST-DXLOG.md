@@ -78,7 +78,7 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | CIS DX PSK Contest | LEGACY CONTEST | CIS-DX | — | segnato da DXLog come LEGACY (non più svolto o sostituito): non esaminato |  |
 | CN de Sufijos | LEGACY CONTEST | SUFFIXES-XXIX | — | segnato da DXLog come LEGACY (non più svolto o sostituito): non esaminato |  |
 | CNCW | EA LOCAL CONTEST | CNCW | — | contest nazionale/locale (EA): non esaminato in questo giro | [link DXLog](https://concursos.ure.es/cncw/bases) (non verificato) |
-| CQ Bande Basse Italia | I LOCAL CONTEST | CQBB | — | nessun regolamento ufficiale trovato | [link DXLog](https://www.mdxc.org/cqbbi/regolamento/) (non verificato) |
+| CQ Bande Basse Italia | I LOCAL CONTEST | CQBB | `CQBBI.json` |  | [regolamento](https://www.mdxc.org/cqbbi/regolamento/) |
 | CQ Vojvodina | YU LOCAL CONTEST | CQV-SRB | — | contest nazionale/locale (YU): non esaminato in questo giro | [link DXLog](http://radiosport.yu1srs.org.rs/HF/razno/CQV_rules.pdf) (non verificato) |
 | CQ WPX | — | CQ-WPX-{MODE} | `CQWPXCW.json`, `CQWPXSSB.json` |  | [regolamento](https://www.cqwpx.com/rules.htm) |
 | CQ WPX RTTY Contest | DIGITAL MODES | CQ-WPX-RTTY | `CQWPXRTTY.json` |  | [regolamento](https://www.cqwpxrtty.com/rules.htm) |
@@ -422,8 +422,8 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | Stew Perry Top Band Distance Challenge | — | STEW-PERRY | `STEWPERRY.json` |  | [regolamento](https://www.kkn.net/stew/stew_rules.html) |
 | Swiss Activity Contest | VHF/UHF/SHF | — | — | contest VHF/UHF: non esaminato in questo giro | [link DXLog](https://uska.ch/en/radio-amateurs/radio-sport/uska-vhf-contests/) (non verificato) |
 | TA VHF UHF Contest | VHF/UHF/SHF | — | `TAVHFUHF.json` |  | [regolamento](https://trac.org.tr/tr/ta-vhf-uhf-contest-2026-english) |
-| TA World-Wide DX Contest | — | TA-WW-DX-{MODE} | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](https://tawwdx.com/rules) (non verificato) |
-| TA World-Wide DX Contest RTTY | DIGITAL MODES | TA-WW-DX-RTTY | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](https://tawwdx.com/rules) (non verificato) |
+| TA World-Wide DX Contest | — | TA-WW-DX | `TAWWCW.json`, `TAWWSSB.json` | verificato sul regolamento ufficiale il 2026-12-31 | [regolamento](https://tawwdx.com/rules) |
+| TA World-Wide DX Contest RTTY | DIGITAL MODES | TA-WW-DX | `TAWWRTTY.json` | verificato sul regolamento ufficiale il 2026-12-31 | [regolamento](https://tawwdx.com/rules) |
 | TARA RTTY Melee Contest | DIGITAL MODES | TARA-RTTY | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](http://www.n2ty.org/seasons/tara_melee_rules.html) (non verificato) |
 | TESLA Memorial HF CW Contest | — | HF-TESLA | — | regolamento letto (SRS, 2026; il sito https ha un certificato non valido, letto in http) ma il punteggio a scaglioni di distanza (10–45 punti) non è gestito dal motore | [link DXLog](https://radiosport.yu1srs.org.rs/HFTeslaMemorial/index.php/rules) (non verificato) |
 | TRC DIGI Contest | DIGITAL MODES | TRC-DIGI | `TRCDIGI.json`, `TRCDIGITRC.json` |  | [regolamento](https://trcdx.org/rules-trc-digi/) |

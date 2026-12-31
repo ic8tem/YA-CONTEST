@@ -379,7 +379,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
-    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf;
+    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
     readonly CheckBox _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
@@ -557,6 +557,11 @@ public sealed partial class RadioDialog : FormDialog
         _nrMix = Row("Miscela (% di audio ripulito)", Num(s.DenoiseMix, 0, 100),
             "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
+        _recOn = Row("Registratore dei QSO", new CheckBox { IsChecked = s.RecOn, Content = "salva l'audio di ogni QSO, da riascoltare dal log" },
+            "Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.");
+        _recBef = Row("Da quanti secondi prima", Num(s.RecBeforeS, 1, 120), "Secondi di audio prima della registrazione del QSO nel log.");
+        _recAft = Row("Fino a quanti secondi dopo", Num(s.RecAfterS, 0, 120));
+        _recGb = Row("Spazio massimo per ogni log (GB)", new NumericUpDown { Value = (decimal)s.RecMaxGB, Minimum = 0.1m, Maximum = 500, Increment = 0.5m, FormatString = "0.0", MinWidth = 140 }, "Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.");
         Section("Schermo");
         _swRender = Row("Disegno software", new CheckBox { IsChecked = s.RenderMode == "software", Content = "Disegno software (PC/schede video vecchie)" }, "Per finestra nera, sfarfallio o blocchi con driver video vecchi. Vale dal prossimo avvio del programma.");
         BuildSo2r(s, ports);
@@ -744,6 +749,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
+        _s.RecOn = _recOn.IsChecked == true; _s.RecBeforeS = (int)(_recBef.Value ?? 10); _s.RecAfterS = (int)(_recAft.Value ?? 15); _s.RecMaxGB = (double)(_recGb.Value ?? 2);
         _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
         _s.Save();
     }
@@ -808,9 +814,9 @@ public sealed class NetworkDialog : FormDialog
         return q;
     }
     static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
-    readonly CheckBox _bmDesc, _bmGaps;
+    readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
     readonly TextBox _bmColor;
-    readonly NumericUpDown _bmNarrow, _bmWide;
+    readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
@@ -837,6 +843,8 @@ public sealed class NetworkDialog : FormDialog
         _bmColor = Row("Colore degli spazi", Tb(s.BandmapGapColor), "#AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).");
         _bmNarrow = Row("Spazio minimo CW/RTTY/digitali (Hz)", Num(s.BandmapGapNarrowHz, 100, 10000));
         _bmWide = Row("Spazio minimo SSB/AM/FM (Hz)", Num(s.BandmapGapWideHz, 500, 20000));
+        _ssbOn = Row("Voci in SSB", new CheckBox { IsChecked = s.SsbPresenceOn, Content = "segnala «SSB?» dove il panadapter vede una voce" }, "Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.");
+        _ssbSec = Row("Il segno SSB? svanisce dopo (s)", Num(s.SsbPresenceSeconds, 3, 600), "Secondi dall'ultima voce; torna se qualcuno riparla.");
         Section("Altri programmi");
         _n1mm = Row("Messaggi UDP come N1MM", new CheckBox { IsChecked = s.N1mmUdp, Content = "RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)" });
         _udp = Row("Destinazione", Tb(s.N1mmUdpTarget), "Es. 127.0.0.1:12060 (programmi come HamContestMap). Per un band decoder di rete (StationLink, HRS) aggiungi il suo indirizzo, es. 192.168.1.50:12060, o il broadcast della rete, es. 192.168.1.255:12060.");
@@ -966,7 +974,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
@@ -1007,7 +1015,7 @@ public sealed class MacroDialog : FormDialog
         _s = s;
         foreach (var g in new[] { "CW", "RTTY" })
         {
-            Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{WIPE}}, {{SPOT}}" + (g == "CW" ? ", < più veloce, > più lento" : ""));
+            Section($"Macro {g}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {{EXCH}} = scambio, {{LOG}} = registra il QSO, {{WIPE}}, {{SPOT}}" + (g == "CW" ? ", < più veloce, > più lento" : ""));
             if (g == "RTTY")
                 _autoCrLf = Row("A capo automatico", new CheckBox { IsChecked = s.RttyAutoCrLf, Content = "A capo prima e dopo ogni macro RTTY (consigliato)" },
                     "Come MMTTY e i programmi da contest: ogni passaggio comincia su una riga nuova da chi riceve. {CR} nel testo = a capo in quel punto.");
@@ -1037,6 +1045,10 @@ public sealed class MacroDialog : FormDialog
             ToolTip.SetTip(wav, "Il file scelto viene copiato nella cartella WAV: " + Settings.WavDir);
             var comp = new CheckBox { IsChecked = v.Composed, Content = "composta" };
             ToolTip.SetTip(comp, "Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»");
+            var log = new CheckBox { IsChecked = MacroActions.HasLog(v.Text), Content = "registra" };
+            ToolTip.SetTip(log, "{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)");
+            log.IsCheckedChanged += (_, _) => txt.Text = MacroActions.SetLog(txt.Text, log.IsChecked == true);
+            txt.TextChanged += (_, _) => log.IsChecked = MacroActions.HasLog(txt.Text);
             var browse = new Button { Content = "…" };
             ToolTip.SetTip(browse, "Scegli il file WAV");
             browse.Click += async (_, _) =>
@@ -1064,7 +1076,7 @@ public sealed class MacroDialog : FormDialog
             var stop = new Button { Content = "■" };
             ToolTip.SetTip(stop, "Ferma l'ascolto");
             stop.Click += (_, _) => AppServices.StopPreview();
-            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp);
+            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp); p.Children.Add(log);
             _v[$"F{i}"] = (lab, txt, wav, comp);
             Row($"SSB F{i}", p);
         }
@@ -1460,6 +1472,7 @@ CREDITI
 • Audio: miniaudio (pubblico dominio / MIT-0).
 • Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).
 • cty.dat: AD1C, www.country-files.com.
+• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.
 • Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).
 • Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).
 • Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
@@ -1815,15 +1828,17 @@ public sealed class MacroPopup : Window
             var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(6, 0, 0, 0) };
             btns.Children.Add(browse); btns.Children.Add(play); btns.Children.Add(stop);
             DockPanel.SetDock(btns, Dock.Right); row.Children.Add(btns); row.Children.Add(wav);
-            sp.Children.Add(lab); sp.Children.Add(row);
+            var log = new CheckBox { IsChecked = MacroActions.HasLog(v.Text), Content = "Registra anche il QSO ({LOG})" };
+            ToolTip.SetTip(log, "{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)");
+            sp.Children.Add(lab); sp.Children.Add(row); sp.Children.Add(log);
             Closed += (_, _) => AppServices.StopPreview();
-            save = () => s.Voice[$"F{key}"] = new VoiceMessage { Label = lab.Text ?? "", Text = v.Text, WavPath = wav.Text ?? "", Composed = v.Composed };
+            save = () => s.Voice[$"F{key}"] = new VoiceMessage { Label = lab.Text ?? "", Text = MacroActions.SetLog(v.Text, log.IsChecked == true), WavPath = wav.Text ?? "", Composed = v.Composed };
         }
         else
         {
             var tb = new TextBox { Text = s.Macros.GetValueOrDefault($"{group}.F{key}") ?? "", FontFamily = Ui.Mono, FontSize = 15 };
             sp.Children.Add(tb);
-            var hint = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}"
+            var hint = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}"
                                + (group == "CW" ? " · < più veloce · > più lento" : " · {CR} = a capo"), 11, false, "YaMuted");
             hint.TextWrapping = TextWrapping.Wrap; hint.MaxWidth = 520;
             sp.Children.Add(hint);

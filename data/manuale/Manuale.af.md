@@ -324,6 +324,8 @@ Die uitruilvelde verander volgens die kompetisie en, as die reëls dit voorsien,
 
 Dit word gekies in **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Instellings › Radio, keyer en klank… › Enter-sleutel). By verstek is dit ESM.
 
+Om dit aan en af te skakel terwyl jy werk, is daar die knoppie **ESM** langs RUN: groen = aan. Met ESM aan het die F-knoppies wat met die volgende Enter gestuur word 'n rand. Dit werk in CW, RTTY en spraak.
+
 **ESM (soos N1MM)**, in RUN:
 
 | Situasie | Enter doen |
@@ -331,7 +333,9 @@ Dit word gekies in **Impostazioni › Radio, keyer e audio… › Tasto Invio** 
 | roepseinveld leeg | F1 (CQ) |
 | duplikaat-roepsein | F6 (QSO B4) |
 | uitruiling onvolledig | F5 + F2 (sy roepsein en uitruiling) en fokus op die volgende veld |
+| jy het daardie roepsein reeds geantwoord en die wyser is op die uitruiling, nog leeg | F8 (AGN): vra om herhaling |
 | uitruiling volledig | F3 (TU) en log die QSO |
+| uitruiling volledig, maar jy het die roepsein ná die antwoord reggestel | F5 + F3 (regte roepsein en TU) en log die QSO |
 
 In S&P:
 
@@ -439,7 +443,11 @@ Baie reëls beperk die aktiwiteitsure van die enkeloperateur: CQ WPX 36 uit 48 u
 
 **Classic-telling.** As die kategorie die CLASSIC-overlay het (CQ WW, CQ WPX), verskyn onder die telling «Classic (prime 24 h di attività)» (Classic (eerste 24 h aktiwiteit)) met die telling van net die eerste 24 uur aktiwiteit, getel soos hierbo met pouses van minstens 60 minute: die reëls sê dat as die logboek meer het, net die eerste 24 tel. As jy dit oorskry het, sê die ry vanaf watter tyd die QSO's nie vir die Classic tel nie; die gewone telling bly dié van die hele logboek. Dieselfde ry is in die opsomming en in die reëlkontrole.
 
+**FT4 Field Day, 12-uur-kategorieë.** Kies 12-HOURS onder «Tyd»: die program tel self die 12 UTC-klokure met die meeste punte, ook as hulle nie opeenvolgend is nie; langs die telling staan byvoorbeeld «(12/20 h)».
+
 **Verklaarde pouses.** «Inizio pausa» (Begin pouse) en «Fine pausa» (Einde pouse) merk die pouse wat jy nou neem; «Aggiungi pausa…» (Voeg pouse by…) skryf een met die hand in (`gg/mm hh:mm - gg/mm hh:mm`, of net `hh:mm - hh:mm`, met 'n nota ná die kommapunt). Die program sê of dit geldig is, te kort is of 'n QSO daarin het. Dit is altyd die minute sonder QSO's in die logboek wat tel: om die pouse te verklaar dien om dit te volg. Die begin van die kompetisie word uit die reëls en die eerste QSO afgelei; met «Cambia inizio…» (Verander begin…) kies jy dit self. **Toets-QSO's.** Op die begintyd, as die logboek min QSO's (hoogstens 30) uit die drie uur vantevore bevat, vra die program of jy hulle wil argiveer en weer by 001 wil begin; 'n volledige kopie van die logboek bly in die loglêergids, in 'n lêer `.prova-….yalog`. Die venster neem nie die fokus nie, dus kan jy aanhou tik. As die reëls nie die tyd aandui nie, verskyn die vraag eers nadat jy dit met «Cambia inizio…» gekies het.
+
+**CQ Bande Basse Italia, 160 m.** Die reëls laat hoogstens 10 minute vanaf die eerste QSO op 160 toe, dan 10 minute pouse; ’n QSO op ’n ander band sluit die sessie. Langs die horlosie is die aftelling («160 m: tot 18:42» of «160 m: pouse tot 18:53»), met ’n waarskuwing 2 minute voor die einde. ’n QSO tydens die pouse kan aangeteken word, maar die program waarsku. Die ontvangde MDXC-nommer word in die derde veld geskryf: dit is 10 punte werd (20 vir IQ en IY).
 
 Wanneer 30 en 10 minute aktiwiteit oorbly, en wanneer hulle op is, verskyn 'n waarskuwing in die onderste balk (dit word in dieselfde venster afgeskakel).
 
@@ -455,6 +463,8 @@ Wanneer 30 en 10 minute aktiwiteit oorbly, en wanneer hulle op is, verskyn 'n wa
 - VHF-kompetisies: afstand bo die geloofwaardige maksimum vir die band en die modus, «spesso un locatore copiato male» (dikwels 'n verkeerd afgeskryfde lokator). Maksimums in foon en CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 en 9 cm 1000, 6 en 3 cm 900, 24 GHz 600, millimetergolwe 400–200; met FT8/FT4 en meteor scatter (MSK144, JT6M, FSK441) 'n bietjie meer (2 m: 2500 en 2400 km). 6 m (Es, F2) word nie gekontroleer nie.
 - ARRL 160 m: ARRL/RAC-afdeling wat nie met die gebied van die roepsein klop nie (bv. W1ABC wat STX stuur; KH6 = PAC, KL7 = AK, KP4 = PR of VI, VE3 = ONE/ONN/ONS/GH). Tydens die QSO verskyn dieselfde waarskuwing onder die velde («— accettata come scritta» (aanvaar soos geskryf)) en die QSO word aangeteken soos dit is: in die VSA mag jy buite jou eie gebied werk, die draagbare «W1ABC/5» tel vir gebied 5.
 - waarde buite die lys aanvaar (bv. «sezione QQQ non in elenco» (afdeling QQQ nie in lys nie) in die UBA-kompetisies, of 'n powiat van die SP DX RTTY wat nie in die amptelike lys is nie).
+- sone, provinsie, seksie, eiland of lokator wat verskil van wat dieselfde stasie in die ander QSO's gestuur het: «Sone 04, in die ander QSO's 05»;
+- 'n roepsein wat net een keer gewerk is en byna dieselfde is as een wat meer kere gewerk is: «lyk soos K5ZD, 3 keer gewerk».
 
 **ARRL 10 m, gemengde uitruil.** W/VE en XE (ook KH6 en KL7) stuur staat of provinsie, DX-stasies 'n volgnommer. As 'n DX-stasie 'n afkorting stuur of 'n W/VE/XE 'n getal, word die QSO aangeteken soos geskryf, met 'n waarskuwing onder die velde («… — accettato come scritto» (… — aanvaar soos geskryf)) wat nie blokkeer nie; die reëlkontrole sê hoeveel daar is. Die QSO is sy punte werd; 'n getal in plaas van die staat gee geen vermenigvuldiger nie, terwyl die vermenigvuldiger vir 'n DX-stasie in elk geval uit die roepsein kom.
 
@@ -496,10 +506,13 @@ Die sleutels F1–F12 (of die knoppies regs van die invoerreël) stuur die makro
 | `{LOC}` | jou lokator |
 | `{WIPE}` | saai nie uit nie: maak die invoerreël skoon |
 | `{SPOT}` | saai nie uit nie: stuur 'n spot van die roepsein in die veld op die huidige frekwensie na die cluster |
+| `{LOG}` | log die QSO ná die boodskap, in CW, RTTY en spraak. Met 'n onvolledige uitruiling saai dit nie uit nie en waarsku; met 'n leë roepseinveld stuur dit net die boodskap |
 | `<` en `>` (net CW) | spoed +2 of −2 WPM vanaf daardie punt; aan die einde van die boodskap keer dit terug na die vorige |
 | `{CR}` (net RTTY) | nuwe reël op daardie punt |
 
 In CW word 599 altyd 5NN; in die volgnommer word nulle en neges verkort volgens **Numeri tagliati in CW** (Verkorte syfers in CW, hoofstuk 15). Sones en die ander velde bly altyd in syfers: in die CQ WW word «5NN 15» gestuur, selfs wanneer die volgnommer van die QSO dieselfde getal as die sone is. In die ARRL DX van buite W/VE word die krag presies gestuur soos jy dit in *Potenza (W)* (Krag (W)) van die stasiedata skryf («5NN 100», «5NN 1000»): geen outomatiese 1K of KW en geen verkorte getalle nie; as jy «KW» of «1TT» verkies, skryf dit in die makro's.
+
+Die standaardmakro's het nie `{LOG}` nie: om dit te gebruik, skryf dit aan die einde van die groetboodskap, byvoorbeeld F3 = `TU * {LOG}`. Met ESM aan word die QSO in elk geval net een keer gelog.
 
 ### Outomatiese nuwe reël in RTTY
 
@@ -720,6 +733,7 @@ Vir elke sleutel 'n reël **SSB F1…F12**:
 | ▶ | toetsluister op die verstek-klankkaart, sonder PTT, met die gekose volume, filter en kompressor |
 | ■ | stop die luister |
 | composta (saamgestel) | ná die lêer word die roepsein letter vir letter gesê |
+| log | die sleutel log ook die QSO, soos `{LOG}`; geld ook sonder WAV-lêer, as jy die groet self sê |
 
 **Saamgestelde stem.** Sit in die vouer `voce` van die profiel (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Instellings › Makro's en stemboodskappe… › Saamgestelde stem › Maak die vouer oop) een opname per letter en syfer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, en `stroke.wav` vir die skuinsstreep «/». 'n Boodskap wat as «composta» gemerk is, sê die roepsein in die veld met hierdie opnames.
 
@@ -728,6 +742,12 @@ Vir elke sleutel 'n reël **SSB F1…F12**:
 **TCI.** Met **Audio e PTT via TCI** (Klank en PTT via TCI, hoofstuk 10) gaan die boodskappe via TCI na die SunSDR/ExpertSDR-radio, PTT ingesluit, in plaas van van die klankkaart.
 
 Die F-knoppie wys regs onder `▶ Fn etiket` tydens die uitsending. As die lêer ontbreek, sê die program dit.
+
+### QSO-opnemer
+
+In **Instellings › Radio, keyer en klank… › Klank** stoor die **QSO-opnemer** 'n stukkie klank vir elke QSO: by verstek van 10 sekondes voor tot 15 sekondes nadat dit gelog is. Dit is af totdat jy dit aanskakel. Dit neem die klank van die invoer wat in dieselfde afdeling gekies is, of uit die netwerk vir netwerkradio's.
+
+Die WAV-lêers is in 'n vouer langs die logboek, ongeveer 0,4 MB per QSO. Bo die maksimum spasie (by verstek 2 GB per logboek) word die oudstes uitgevee. Om weer te luister: regsklik op die QSO in die logboek, **▶ Luister weer na hierdie QSO**. Die klank gaan na die rekenaar se koptelefoon, nooit na die radio nie, en stop as jy uitsaai.
 
 ### Geraasvermindering by ontvangs (RNNoise)
 
@@ -947,7 +967,7 @@ Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die ra
 
 **Spots op die spektrum.** Die cluster-spots verskyn bo die spektrum op hul frekwensie, soos in die band map: roepsein in kleur volgens status (vermenigvuldiger, duplikaat deurgehaal, nuut), etikette oor verskeie reëls versprei sodat hulle nie oorvleuel nie (dié wat geen plek kry nie, bly 'n strepie op die frekwensie). **Klik op die roepsein** = QSY, roepsein in die veld en S&P, soos in die band map; die muis bo die etiket sê wie dit gespot het en die kommentaar. Die veld **Spot** in die balk versteek hulle.
 
-**VHF-kompetisies: ON4KST-klets en cluster.** Met die module **YA-CONTEST-VHF** oop en aan die ON4KST-klets gekoppel, bereik boodskappe met 'n frekwensie in die kompetisieband («QRV 144.300», «cq 144,050 cw», «144300», ook die afkorting «.370», wat in die huidige band geld) die panadapter: die stasie verskyn op die spektrum met 'n **pers** etiket en 'n raam. In VHF-kompetisies (bande vanaf 50 MHz) is daar regs 'n **kolom** met die ON4KST-boodskappe met frekwensie (gemerk KST) en die cluster-spots van die band, die nuutste bo; 'n klik op 'n reël = QSY en roepsein in die veld. Die veld **Elenco** (Lys) wys of versteek dit.
+**VHF-kompetisies: ON4KST-klets en cluster.** Met die module **YA-CONTEST-VHF** oop en aan die ON4KST-klets gekoppel, bereik boodskappe met 'n frekwensie in die kompetisieband («QRV 144.300», «cq 144,050 cw», «144300», ook die afkorting «.370», wat in die huidige band geld) die panadapter: die stasie verskyn op die spektrum met 'n **pers** etiket en 'n raam. In VHF-kompetisies (bande vanaf 50 MHz) is daar regs 'n **kolom** met die ON4KST-boodskappe met frekwensie (gemerk KST) en die cluster-spots van die band, die nuutste bo; 'n klik op 'n reël = QSY en roepsein in die veld. Die veld **Elenco** (Lys) wys of versteek dit. As jy nie wil hê dat die kletsteks stasies skuif nie, skakel **Herken frekwensies wat in boodskappe aangekondig word** in die instellings van die VHF-module af.
 
 **Spoed, gemiddeld en kleure.** In die balk van die panadapter, en in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter):
 
@@ -959,6 +979,8 @@ Soos in NBMODES-IC8TEM kan 'n SDRplay-ontvanger (RSP1A, RSPdx, RSPduo…) die ra
 By die oopmaak vul die waterval van bo af: onder is die laagste kleur van die palet totdat die geskiedenis onder aankom.
 
 **CW-skimmer.** Op HF en op VHF, in kompetisies met CW en met al vier I/Q-bronne, solank die SDR ontvang (panadapter oop of CW-ontvangs vanaf die SDR), dekodeer YA-CONTEST self die CW van die hele ontvangde band: dit vind die smal draers bo die ruis (die sterkstes eerste, by verstek tot 24 tegelyk), dekodeer elkeen met die klassieke dekodeerder en haal die roepseine daaruit. **Die stasie hoef nie CQ te roep nie:** roepseine wat binne 'n verbinding gelees word, word ook gewys, selfs al hoor jy net een van die twee omdat die antenna elders heen wys. So kan jy die antenna draai en een van hulle probeer werk. Wie roep, het 'n **vol** ruit en die woord «CQ»; wie in 'n verbinding is, het 'n **leë** ruit en «in QSO» (in QSO) (dit is nie altyd bekend wie van die twee uitsaai nie: «IK1ABC 599012» word deur IK1ABC se teenstasie gesê). Elke roepsein word **geverifieer**: as dit bekend is (MASTER.SCP, lokatordatabasisse, logboek, band map, ON4KST-klets), kom dit dadelik in; as dit onbekend is, kom dit net in as dit twee keer gelees is of CQ roep, en dit dra die «?» totdat dit ná meer as 'n minuut weer gehoor word. Verkeerde kopieë van 'n reeds geverifieerde stasie op dieselfde frekwensie word weggegooi. Die lokator wat direk daarna gestuur word, gaan langsaan (SKM JN45). Skimmer-spots het 'n **ligblou ruit** (vol of leeg) voor die roepsein en «SKM» met die spoed regs; in die panadapter het die etiket 'n gestippelde raam en in die sykolom die afkorting SKM. Die frekwensie is die werklike een van die draer (met transverters). Roepseine wat op **/B** eindig, is **bakens**, en so ook alle dekoderings in die bakensegmente (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **amber**, kursief, met die woord «beacon»; hulle is nie nuut nie en ook nie vermenigvuldigers nie, Ctrl+Op/Af slaan hulle oor en die klik bring net die radio om na hulle te luister, sonder roepsein in die veld. Die blokkie **Skimmer CW** in die balk van die panadapter skakel dit aan of af (langsaan: oop kanale en gevonde roepseine); in **Impostazioni › Radio, keyer e audio… › Panadapter** (Instellings › Radio, keyer en klank… › Panadapter) is daar ook die aantal **kanale** en die **minimum SNR** (by verstek 10 dB, gemeet in die kanaal van ongeveer 100 Hz). Die dekodering hanteer seine van ongeveer 6 dB bo die ruis in 500 Hz goed; daaronder, of met sterk QSB en onreëlmatige handsleutel, kan dit karakters verloor of verkeerd lees: 'n roepsein met «?» in die band map is dalk verkeerd (dit is nie in MASTER.SCP nie, maar 'n soortgelyke een wel).
+
+**Stemme in SSB.** Met die panadapter oop, in kompetisies met SSB, herken die program uit die spektrum waar iemand praat, sonder om na die stem te luister, en sit **SSB?** op die band map by daardie frekwensie. ’n Klik (of Ctrl+Op/Af) bring die radio daarheen, sonder om iets in die veld te skryf. Die merk sê nie wie dit is nie: dit verskyn ook op die frekwensie van ’n stasie wat reeds gewerk is, want dit kan ’n ander een wees. Dit vervaag 20 sekondes ná die laaste stem en kom terug as iemand weer praat. Dit word afgeskakel by **Filters › Merk stemme wat op die panadapter gesien word (SSB?)**; die sekondes word verander by **Instellings › Netwerk… › Band map**. Seine van ongeveer 6–10 dB bo die geraas en ’n spektrum van minstens 12 kHz breed is nodig; die frekwensie is reg binne ongeveer 100–200 Hz. Dit werk ook vanaf die panadapter van die VHF-module.
 
 **RTTY-skimmer.** Met dieselfde vier bronne, in kompetisies met RTTY, vind dit die toonpare met 170 Hz skuif en dekodeer tot 8 stasies tegelyk teen 45,45 Bd. Die roepseine gaan na die band map volgens dieselfde reëls as dié van die CW-skimmer, met die opmerking «RTTY». Die frekwensie van die spot is dié van die **mark**: met een klik gaan die radio na die regte plek, in FSK sowel as in AFSK op LSB. Dit word apart aan- en afgeskakel met die blokkie **Skimmer RTTY**, in die balk van die panadapter of in die instellings.
 
@@ -1190,6 +1212,8 @@ Een tot vier rotors, in **Instellings › Antennarotors…**. Die rotor wat in v
 
 **Veiligheid.** As die rotor 'n opdrag kry maar die posisie 10 sekondes lank nie verander nie, of as dit langer as 120 sekondes draai, stop die program dit en waarsku (**Rotor vasgeval** en **Langste draai**, 0 = kontrole af). Dit vereis 'n rotor wat sy posisie meld.
 
+As die rotor glad nie begin draai nie, kon die opdrag verlore gegaan het: die program herhaal dit twee keer, met 'n waarskuwing, voordat dit die rotor stop. Die totale tyd voor die stop bly dieselfde.
+
 > ⚠ Belangrik: Die STOP en die kontroles van die program vervang nie die rotor se eindskakelaars nie.
 
 **Outomatiese draai** (opsioneel, oortjie **Opsies**): as die lokator van die stasie in die roepseinveld bekend is (getik, uit die call history of uit die KST-klets), draai die rotor ná 1,2 sekondes sonder tik vanself na dit; dit beweeg nie vir verskille onder 3° nie.
@@ -1254,18 +1278,30 @@ Die paneel **Bandmap e cluster** (Bandmap en cluster) wys die spots van die huid
 
 **Filters.** Die knoppie **Filtri** (Filters) in die titel van die bandmap open 'n kieslys; die keuses bly behou van een begin tot die volgende en geld ook vir die etikette van die panadapter (en van die panadapter in die VHF-module) en vir Ctrl+↑/↓:
 
+- **Wys gewerkte stasies op hul frekwensie**: stasies wat in S&P gewerk is, bly op die band map waar jy hulle gewerk het, vir die tyd wat in **Hou gewerkte stasies vir** gekies is (verstek 1 uur). As ’n cluster-spot hulle elders plaas, skuif hulle dadelik. QSO's in Run word nie gemerk nie: daar is die frekwensie joune;
+- **Merk stemme wat op die panadapter gesien word (SSB?)**: sien die panadapter;
+- **Verwerp FT8- en FT4-spots**: by verstek aan, verwyder die spots wat FT8-skimmers van sommige clusters by die dosyne op dieselfde frekwensie stuur. Hulle word aan die modus, die kommentaar of die frekwensie herken. Geld nie as jy in FT8 of FT4 of in ’n suiwer digitale kompetisie werk nie;
 - **Nascondi i doppi** (Versteek duplikate);
 - **Nascondi i già collegati (banda e modo)** (Versteek reeds gewerkte (band en modus)): ook die stasies wat die reëls sou toelaat om weer te werk;
 - **Solo moltiplicatori** (Slegs vermenigvuldigers);
 - **Punti minimi** (Minimum punte): slegs die spots wat minstens soveel punte werd sou wees (stasies wat nie gewerk kan word nie, verdwyn);
 - die **bronne**: cluster-spots, RBN en skimmers van die cluster, skimmer van hierdie rekenaar, ON4KST-klets (slegs panadapter);
 - **Mostra tutto** (Wys alles) verwyder die filters.
+- **Waarsku wanneer ek gespot word**: 'n waarskuwing wanneer jou roepsein in die cluster verskyn terwyl jy CQ roep, veral as die frekwensie of roepsein verkeerd is. By verstek aan. As die reëls van jou kategorie die cluster verbied, moenie dit gebruik nie.
 
 Met 'n filter aan is die knoppie vetgedruk en sê dit hoeveel spots dit versteek, bv. «Filtri (12)». Die grys stasies wat nie gewerk kan word nie, bly sigbaar totdat 'n filter hulle verwyder. Versteekte spots **tel steeds** as besette frekwensies in die vrye ruimtes vir CQ: 'n versteekte duplikaat laat nie 'n vrye ruimte verskyn waar iemand in die lug is nie.
 
 Sonder cluster sê die paneel «Cluster non collegato: Impostazioni › Rete.» (Cluster nie gekoppel nie: Instellings › Netwerk.).
 
 **'n Spot stuur.** Die makro `{SPOT}` (verstek CW F10) stuur `DX frequenza nominativo` (DX frekwensie roepsein) vir die roepsein in die veld.
+
+### Bandopenings (uit die spots)
+
+**Aansig › Bandopenings (uit die spots)…** wys vir elke HF-band en kontinent hoeveel verskillende stasies in die laaste 10 minute vanaf jou kontinent gehoor is, en die verloop van die laaste 3 uur. Met minstens 5 stasies word die band uitgelig: dit is oop. 'n Klik op die band stel die radio daarheen. Die cluster moet gekoppel wees, verkieslik met die RBN.
+
+### Waar word ek gehoor (RBN)
+
+**Aansig › Waar word ek gehoor (RBN)…** wys watter skimmers jou CQ hoor: vir elke band en kontinent hoeveel daar in die afgelope 15 minute is, die mediaan seinsterkte en die verloop oor die laaste 3 uur. Daaronder is die lys van skimmers, die sterkste eerste. Dit help om band en antenna te kies, of om te sien of dit die moeite werd is om van frekwensie te verander. Skimmers hoor net CW en RTTY, en 'n cluster-nodus wat die RBN-spots stuur, is nodig.
 
 ## 12. Multi-operateur
 
@@ -1426,6 +1462,48 @@ Die logboek word by die organiseerder ingedien via sy webwerf of per e-pos, met 
 
 **File › Prepara i log EDI per l'invio…** (Lêer › Berei EDI-logboeke vir indiening voor…) skryf dadelik een EDI-lêer vir elke gewerkte band in `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (met **Cambia cartella…** (Verander vouer…) kies jy 'n ander een), plus die verslag `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, en kontroleer hulle soos die nasienrobotte doen (IARU/ARI-robot, VHFcc, UBN-verslae). Bo die opsomming per band: QSO's, duplikate, punte, telling, ODX, afdeling en kategorie. Daaronder die bevindings, band vir band en eers die foute: ontbrekende, ongeldige of 4-karakter-lokators; lokator wat verskil van dié in die databasisse (call history, MasterVHF, CALL3, vhf.csv: albei word gewys) of van dié wat dieselfde stasie op 'n ander band gegee het; lokator gelyk aan joune; frekwensie buite die band van die lêer; ongemerkte duplikate; QSO's buite die datums of langer as die duur van die kompetisie; RST en volgnommers wat ontbreek, nie numeries is nie, herhaal word of gapings het; moduskode wat nie met die RST's klop nie; ongeldige roepseine; onvolledige opskrif (PCall, PWWLo, PSect, PBand, RName, e-pos in RHBBS, operateurs vir multi-operateur, TName); punte, totale en ODX herbereken; ongewone afstande op die mikrogolwe. In Europa word die lokator nie tydens die kompetisie verander nie: 'n QSO wat met 'n ander lokator gestuur is, of lêers van verskillende bande met verskillende PWWLo, is foute. 'n Klik op 'n bevinding kies die QSO in die logboek (dubbelklik op die logboek om dit reg te stel); dan **Ricontrolla e riscrivi** (Kontroleer weer en herskryf). As die afdeling van die reëls nie gekies is nie, sê die venster so en **Dati e categoria…** (Data en kategorie…) laat jou dit kies. **Apri cartella** (Maak vouer oop) wys die lêers wat gereed is om na die kompetisie se webwerf op te laai.
 
+Die kontrole meld ook: 'n nog nooit gesiene roepsein wat byna dieselfde is as 'n bekende een uit dieselfde lokator, 'n lokator wat verskil van 'n stasie se gewone een, roepseine van meer as 14 karakters, reëls van meer as 75 karakters, letters met aksente, herhaalde of verkeerd geordende inskrywings in die opskrif.
+
+### Statistiek en logboekkontrole
+
+**Lêer › Statistiek en logboekkontrole…** skep webbladsye om te publiseer: telling, QSO's per uur en per band, kontinente, vermenigvuldigers, lande en 'n zoembare kaart met DXCC-lande, call areas, blokke en IOTA-groepe. In kompetisies met lokator is daar ook die afstande en die verste QSO's. Die bladsye maak ook sonder internet oop en kan net so na enige webruimte gekopieer word.
+
+**Die oop kompetisie**: die bladsy van jou logboek.
+
+**'n Vouer met logboeke**: die Cabrillo-, EDI- of `.yalog`-logboeke van verskeie stasies, byvoorbeeld dié wat 'n organiseerder ontvang het. Die program herken die kompetisie, herbereken die tellings en soek elke QSO in die logboek van die teenstasie. Die uitslae is:
+
+| Uitslag | Betekenis |
+|---|---|
+| bevestig | die twee logboeke stem ooreen |
+| nie verifieerbaar nie | die ander stasie het nie 'n logboek gestuur nie: die QSO tel |
+| verkeerde roepsein | die QSO is in die logboek van 'n stasie met byna dieselfde roepsein: geskrap |
+| verkeerde uitruiling | die geskrewe uitruiling is nie dié wat gestuur is nie: geskrap |
+| nie in die ander logboek nie | die ander stasie het sy logboek gestuur, maar die QSO is nie daar nie: geskrap |
+| ander band | die twee stasies het dit op verskillende bande geskryf: geskrap |
+| ander tyd | die twee tye is te ver uitmekaar: die QSO tel, met 'n waarskuwing |
+| nie toegelaat nie | buite die tyd, band nie deel nie of nie deur die reëls toegelaat nie: geskrap |
+
+Die toegelate tydsverskil en straf word in die venster gekies. Die RST word nie vergelyk nie. Die QTC-reëls van die WAE word nie gekruiskontroleer nie. Die ranglys is 'n berekening van die program, nie die amptelike uitslag van die kompetisie nie.
+
+**Vergelyking van 2–4 logboeke van dieselfde kompetisie**: 'n bladsy met telling en QSO's uur vir uur, QSO's en vermenigvuldigers per band, pouses en stasies wat net een gewerk het. Vir elke stasie word die gemiste vermenigvuldigers gelys, met die tyd en die roepsein van wie hulle gewerk het. Jou eie logboek van verskillende jare werk ook. Die bladsy bevat die QSO's van al die vergelykte logboeke: publiseer dit net as die mense wat hulle gemaak het, instem.
+
+Onder elke stasie se kaart wys **Speel die kompetisie terug** die verbindings in die volgorde waarin hulle gekom het; met die skuifknop gaan jy na 'n bepaalde tyd.
+
+In CW-kompetisies lys die kontrole ook die karakters wat die meeste verkeerd ontvang is, byvoorbeeld 5 as H geskryf: elkeen s'n in die private verslag, almal s'n op die beginbladsy.
+
+Die resultaat kom in `Documenti/YA-CONTEST/statistiche`: die vouer `sito` is om te publiseer; die vouer `rapporti-privati` het 'n lêer per stasie met sy foute en **moet nie gepubliseer word nie**: elkeen kry sy eie. Op die bladsye is daar geen name, e-posadresse, adresse of presiese lokators van die stasie nie, net die blok (JN70).
+
+Die IOTA-groepe verskyn op die kaart as jy die lys afgelaai het (**Instellings › Databasisse**): gevul dié wat op die gekose band gewerk is, met net 'n buitelyn dié wat op ander bande gewerk is. Net die gewerkte groepe kom op die bladsye, nie die lys nie.
+
+Dieselfde sonder vensters, vanaf die opdragreël:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+Die eerste opdrag benodig net `--statistiche`, die tweede twee logboeke; die res kan weggelaat word.
+
 ## 15. Instellings, een venster op 'n slag
 
 ### Stazione (Stasie)
@@ -1545,9 +1623,9 @@ Afdelings **Macro CW** (CW-makro's) en **Macro RTTY** (RTTY-makro's) (12 reëls 
 
 | Kieslys | Items |
 |---|---|
-| File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Stuur hele logboek na QLog; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E) |
+| File (Lêer) | Nuwe kompetisie, Maak logboek oop, Maak logboekvouer oop; **Esporta** (Voer uit: Cabrillo, ADIF, EDI, CSV, QSL-etikette, opsomming van die telling); **Importa** (Voer in: Cabrillo- of ADIF-logboek, N1MM-definisie, N1MM-makro's); Stuur hele logboek na Club Log; Stuur hele logboek na QLog; Berei die EDI-logboeke vir instuur voor; Kontrole van die reëls; Verlaat (Alt+E); Statistiek en logboekkontrole |
 | Modifica (Wysig) | Ontdoen laaste wysiging aan logboek (Ctrl+Shift+Z); Wysig gekose QSO of die laaste (Ctrl+Shift+S); Skrap gekose QSO (Del); Moenie die gekose QSO tel nie / tel dit weer (X-QSO); Nota vir die huidige QSO (Alt+N) |
-| Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Radio se filter smal / breed (Ctrl+Shift+F); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso) |
+| Visualizza (Aansig) | Vermenigvuldigers per band en per modus (Ctrl+M); Aktiwiteitsure en pouses (Ctrl+O); Rate-verloop (Ctrl+R); Telling (Alt+S); Band map wys/versteek (Ctrl+A); Panadapter (SDRplay / IC-7610); Radio se filter smal / breed (Ctrl+Shift+F); Kaart in VHF-kompetisies ja/nee; Logboekreëls (almal, laaste 5, 10, 15, 20); Paneeluitleg; Lettertipes en grootte; **Tema** (Tema: die ses temas van NBMODES plus Arancione, Verde en Rosso); Bandopenings (uit die spots); Waar word ek gehoor (RBN) |
 | Impostazioni (Instellings) | Stasie; Data en kategorie van hierdie kompetisie; Radio, keyer en klank; Netwerk; Makro's en stemboodskappe (met die knoppie vir die vouer `voce`); **Banche dati** (Databasisse: laai cty.dat en MASTER.SCP af, maak die vouer `dati` oop, IOTA-lys: aflaaibladsy en vouer, laai die databasisse weer) |
 | Aiuto (Hulp) | Gebruikershandleiding (Shift+F1; soek in die teks Ctrl+F, volgende treffer F3), PDF-handleiding, Kortpadsleutels (Alt+H); Gewysigde reëls, Kontroleer nou die reëls; Programopdaterings (Kontroleer nou, Installeer nou, outomatiese kontrole, installasie by toemaak, toetsweergawes); diagnoselêer; Inligting en erkennings; Gedetailleerde log |
 
@@ -1663,6 +1741,8 @@ Niks word vanself gestuur nie: die zip stuur jy self as jy wil.
 
 **Aiuto › Registro dettagliato › Acceso** (Hulp › Gedetailleerde log › Aan) skryf in `dettaglio.log` (vouer `diagnosi`) wat die program doen, met tye en foute. By verstek is dit af: skakel dit aan, herhaal die probleem en skep die diagnoselêer. In dieselfde kieslys kies jy die onderwerpe (radio, oudio, netwerk, panadapter, kontes) en vee jy die log uit.
 
+Die onderwerp **Alle spots en die band map** skryf elke cluster-reël, die verworpe spots met die rede, die geskuifde stasies, die SSB?-merke en die klikke. Dit is baie reëls: as jy dit nie nodig het nie, skakel dit af.
+
 Tye is in UTC, en gelyke reëls kort ná mekaar word getel. Hoogstens 4 lêers van 5 MB bly oor. Wagwoorde, sleutels en e-posse word verwyder en die lokator word tot 6 karakters verkort; roepseine en gestuurde boodskappe bly.
 
 As die program nie oopmaak nie, begin dit met `--verboso`: dit teken alles van die eerste oomblik af aan, net vir daardie keer. Die VHF-module skryf in `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ YA-CONTEST is vrye sagteware: GNU General Public License v3.0 of later (lêer `L
 | Geraasvermindering in SSB | RNNoise 0.1.1 deur Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, lêer `RNNOISE-BSD.txt`) |
 | Lande | cty.dat van AD1C (country-files.com) |
 | CQ- en ITU-sones | HB9HIL/hamradio-zones-geojson (MIT) |
+| Kaart van die statistiek | kuslyne en grense van Natural Earth (openbare domein); kaartstyl en call areas uit YA-PROP deur IC8TEM (GPL-3), gebiede afgelei van Tim Makins se webwerf EI8IC |
 | Stuur na QLog | formaat van die databasis en van die UDP-boodskappe afgelei uit die kode van QLog van OK1MLG (GPL-3) |
 | Koppelvlak | Avalonia (MIT); lettertipes Inter en Roboto Mono (SIL Open Font License) |
 | Idees vir RTTY | MMTTY (AFC, ATC, waterval), 2Tone van G3YYD (raised cosine, demping van een toon, Repeat Match) |

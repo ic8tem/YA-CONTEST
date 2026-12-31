@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Радіо залишилося в AM
 IOTA ({0} gruppi)	IOTA (груп: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — немає списку IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Немає списку IOTA: завантажте groups.json і dxcc_matches_one_iota.json з iota-world.org (Downloads) і покладіть їх у {0} — Налаштування › Бази даних
+fine	кінець
+pausa	перерва
+{0} m: restano 2 minuti, poi {1} di pausa	{0} м: залишилося 2 хвилини, потім пауза {1}
+{0} m: sessione finita, si torna alle {1} UTC	{0} м: сесію завершено, повернення о {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} м: пауза закінчилася, діапазон знову вільний
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Години роботи вичерпано ({0} год): QSO відтепер можуть не зараховуватися — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Залишилося хвилин роботи: {0} із {1} год — Ctrl+O: перерви
 Nessun QSO di prova da archiviare	Немає пробних QSO для архівування
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (резервна копія: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: надіслано QSO через UDP: {0} (ті, що вже є, QLog відкине сам)
 In trasmissione: QSY bloccato	Триває передавання: QSY заблоковано
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Реєстратор увімкнено: для кожного QSO свій аудіофайл, його можна прослухати правою кнопкою миші в журналі
+Registratore: {0}	Реєстратор: {0}
+Audio del QSO non salvato: {0}	Звук QSO не збережено: {0}
+L'audio di questo QSO è ancora in registrazione	Звук цього QSO ще записується
+Nessuna registrazione per questo QSO	Для цього QSO немає запису
+Sta trasmettendo: riascolta dopo	Триває передавання: прослухайте пізніше
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Вибраний вихід іде на трансивер: виберіть навушники ПК у Налаштування › Трансивер, маніпулятор і звук › Звук
+Riascolto non riuscito: {0}	Не вдалося прослухати: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: не вказано адресу й порти сервера (Налаштування › Трансивер › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: не спаровано. Налаштування › Трансивер › IP-TRX-CTRL: введіть номер, показаний сервером, і натисніть «Спарувати»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: звук у навушниках недоступний (немає бібліотеки yadenoise); звук іде лише на декодери
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Ротатор {0}: {1}
 Rotore: {0}	Ротатор: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ротатор віддаленої станції: потрібне підключення «IP-TRX-CTRL (віддалений сервер)» у Налаштування › Трансивер
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ротатор {0}: зупинено, положення не змінюється вже {1} с. Перевірте двигун, гальмо й антену
+Rotore {0}: non si muove, ripeto il comando	Ротатор {0}: не рухається, повторюю команду
 Rotore {0}: fermato, gira da più di {1} secondi	Ротатор {0}: зупинено, обертається довше {1} с
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ротатор {0}: {1}° у забороненому секторі, або шлях проходить через нього
 Rotore {0}: {1}° è fuori dalla corsa	Ротатор {0}: {1}° за межами ходу
@@ -169,6 +183,11 @@ chiuso	закрито
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Панорама: API SDRplay не встановлено (завантажується із сайту SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Панорама: увімкніть SDRplay в Налаштування › Трансивер, маніпулятор і звук
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · рознесене приймання: {0} (трансивер {1} дБ, SDR {2} дБ, затримка {3} мс)
+Spot di questa stazione	Споти цієї станції
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} дав на вас спот на {1}, а ви викликаєте на {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} дав на вас спот як {1} на {2}: позивний неправильний, повторюйте його частіше
+L'RBN ti sente: {0} su {1}, {2} dB	RBN вас чує: {0} на {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} дав на вас спот на {1} {2}
 QSY non fatto: in trasmissione	QSY не виконано: триває передавання
 Sked con {0}	Скед із {0}
 nessun rotore configurato	ротатор не налаштовано
@@ -319,8 +338,6 @@ Contest	Змагання
 Banche dati	Бази даних
 File di diagnosi salvato: {0}	Файл діагностики збережено: {0}
 File di diagnosi non creato: {0}	Файл діагностики не створено: {0}
-Password	Пароль
-Email	E-mail
 Salva {0}	Зберегти {0}
 Salvato {0}	Збережено: {0}
 Importa log Cabrillo o ADIF nel contest aperto	Імпорт журналу Cabrillo або ADIF у відкрите змагання
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Після зміни діапазону нумерація триває далі.
 Per l'intestazione dei log	Для заголовка журналів
 Nome	Ім'я
+Email	E-mail
 Club	Клуб
 Operatori (multi-op)	Оператори (multi-op)
 Sezione del contest (file EDI)	Секція змагання (файл EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Суміш (% очищеного звуку)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = лише очищений звук (шум між словами −20…−25 дБ, але за слабких сигналів губиться голос); 70 (рекомендовано) = шум −10 дБ без втрати розбірливості; 50 = −6 дБ.
 Riserva audio (ms)	Звуковий запас (мс)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Більше = менше пропусків у звуці, але більша затримка. 30 мс підходить майже завжди.
+Registratore dei QSO	Реєстратор QSO
+salva l'audio di ogni QSO, da riascoltare dal log	зберігає звук кожного QSO, прослухати можна з журналу
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Бере звук із вибраного вище входу (або з мережевого аудіо трансивера). Файли WAV лежать у теці поруч із журналом, близько 0,4 МБ на QSO. Права кнопка миші в журналі: Прослухати це QSO.
+Da quanti secondi prima	За скільки секунд до
+Secondi di audio prima della registrazione del QSO nel log.	Секунди звуку до запису QSO в журнал.
+Fino a quanti secondi dopo	До скількох секунд після
+Spazio massimo per ogni log (GB)	Максимум місця на кожен журнал (ГБ)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Понад цей обсяг найстаріші записи цього журналу видаляються.
 Schermo	Екран
 Disegno software	Програмне малювання
 Disegno software (PC/schede video vecchie)	Програмне малювання (старі ПК і відеокарти)
@@ -781,6 +807,11 @@ Colore degli spazi	Колір вільних місць
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB або #RRGGBB, напр. #3338B000 (прозорий зелений).
 Spazio minimo CW/RTTY/digitali (Hz)	Мінімальний проміжок CW/RTTY/цифрові (Гц)
 Spazio minimo SSB/AM/FM (Hz)	Мінімальний проміжок SSB/AM/FM (Гц)
+Voci in SSB	Голоси в SSB
+segnala «SSB?» dove il panadapter vede una voce	позначати «SSB?» там, де панорама бачить голос
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Лише дивиться на спектр, не слухаючи: потрібна відкрита панорама. Клацання по позначці перестроює трансивер на цю частоту.
+Il segno SSB? svanisce dopo (s)	Позначка SSB? зникає через (с)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Секунди від останнього голосу; повертається, якщо хтось знову заговорить.
 Altri programmi	Інші програми
 Messaggi UDP come N1MM	UDP-повідомлення як у N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo і споти (QSO йдуть шляхами надсилання нижче)
@@ -894,7 +925,7 @@ Regole di trasmissione	Правила передавання
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Автоматично = за положенням відкритого змагання і категорією (multi-single, multi-two, multi-multi).{0} Решта пунктів задає правила примусово.
 Trasmettitore	Передавач
 Macro e messaggi vocali	Макроси й голосові повідомлення
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Макроси {0}  ·  * = мій позивний, ! = його позивний, # = порядковий номер, {EXCH} = контрольний номер, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Макроси {0}  ·  * = мій позивний, ! = його позивний, # = порядковий номер, {EXCH} = контрольний номер, {LOG} = записати QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < швидше, > повільніше
 A capo automatico	Автоматичний перехід на новий рядок
 A capo prima e dopo ogni macro RTTY (consigliato)	Новий рядок до і після кожного макросу RTTY (рекомендовано)
@@ -916,6 +947,8 @@ File WAV	Файл WAV
 Il file scelto viene copiato nella cartella WAV: {0}	Вибраний файл копіюється до теки WAV: {0}
 composta	складене
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Складене повідомлення: після файлу позивний вимовляється по літерах записами з теки «voce»
+registra	записує
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: клавіша передає повідомлення й записує QSO (навіть без файлу WAV, якщо прощання ви кажете голосом)
 Scegli il file WAV	Виберіть файл WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Пробне прослуховування на звуковій карті за замовчуванням, без PTT, з вибраними тут гучністю, фільтром і компресором
 Ascolto non riuscito: {0}	Прослуховування не вдалося: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Літери, цифри, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	після клацання по журналу, вкладках або карті введення повертається в поле позивного
 Tasti rapidi	Гарячі клавіші
 Informazioni e crediti	Про програму й подяки
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — журнал для змагань КХ і УКХ.\nВільне ПЗ: GNU General Public License v3.0 або новіша. Без жодних гарантій.\n\nПОДЯКИ\n• Рушій RTTY: IonoTTY від OK2ZAW (GPL-3). Декодер C: DeepRTTY від e04, працює як в IonoSpotter (GPL-3).\n• Декодер CW: CWKey від IZ0JNY (GPL-3), спільна розробка з IC8TEM; нейромережа DeepCW від e04 (MIT).\n• Ротатори й CALL3: ідеї та драйвери з YA-ROT від IC8TEM (GPL-3).\n• CAT і ротатори: Hamlib (LGPL-2.1).\n• Звук: miniaudio (суспільне надбання / MIT-0).\n• Шумозаглушення в SSB: RNNoise 0.1.1 від Jean-Marc Valin, Xiph.Org і Mozilla (BSD-3-Clause, файл RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Інтерфейс: Avalonia (MIT). Шрифти: Inter і Roboto Mono (SIL Open Font License).\n• Правила змагань: з офіційних положень організаторів (див. docs/CONTEST.md).\n• Джерела натхнення: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Подяки: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nОписи з позначкою «потребує перевірки» треба звірити з офіційним положенням до використання у змаганні.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — журнал для змагань КХ і УКХ.\nВільне ПЗ: GNU General Public License v3.0 або новіша. Без жодних гарантій.\n\nПОДЯКИ\n• Рушій RTTY: IonoTTY від OK2ZAW (GPL-3). Декодер C: DeepRTTY від e04, працює як в IonoSpotter (GPL-3).\n• Декодер CW: CWKey від IZ0JNY (GPL-3), спільна розробка з IC8TEM; нейромережа DeepCW від e04 (MIT).\n• Ротатори й CALL3: ідеї та драйвери з YA-ROT від IC8TEM (GPL-3).\n• CAT і ротатори: Hamlib (LGPL-2.1).\n• Звук: miniaudio (суспільне надбання / MIT-0).\n• Шумозаглушення в SSB: RNNoise 0.1.1 від Jean-Marc Valin, Xiph.Org і Mozilla (BSD-3-Clause, файл RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Карти: Natural Earth (суспільне надбання). Call area: YA-PROP від IC8TEM (GPL-3) і сайт Tim Makins EI8IC.\n• Інтерфейс: Avalonia (MIT). Шрифти: Inter і Roboto Mono (SIL Open Font License).\n• Правила змагань: з офіційних положень організаторів (див. docs/CONTEST.md).\n• Джерела натхнення: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Подяки: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nОписи з позначкою «потребує перевірки» треба звірити з офіційним положенням до використання у змаганні.
 RBN digitali	RBN цифрові
 Regolamenti cambiati	Змінені положення
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Перевірок поки не було: Довідка › Перевірити положення зараз (першого разу записується лише початковий стан).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Макрос {0} {1}
 Etichetta del pulsante	Мітка кнопки
 File WAV (copiato nella cartella WAV)	Файл WAV (копіюється до теки WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Пробне прослуховування на звуковій карті за замовчуванням, без PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = мій позивний · ! = його позивний · # = порядковий номер · {EXCH} = контрольний номер · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Також записує QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = мій позивний · ! = його позивний · # = порядковий номер · {EXCH} = контрольний номер · {LOG} = записати QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < швидше · > повільніше
  · {CR} = a capo	 · {CR} = новий рядок
 Tutte le macro…	Усі макроси…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Проблем не знайдено.
 Tutte le bande	Усі діапазони
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Клацання: вибрати QSO в журналі (подвійне клацання в журналі — змінити його)
 {0} s  bianco {1}%	{0} с  білого {1}%
+Dove mi sentono (RBN)	Де мене чують (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Кластер не підключено: виберіть у Налаштування › Мережа вузол зі спотами RBN.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	За останні 15 хвилин жоден скімер вас не почув. Дайте CQ в CW або RTTY і перевірте, що вузол передає споти RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Скімери, які чують вас за останні 15 хвилин, і медіанний рівень; стовпчики — останні 3 години. Один і той самий спот скімер повторює лише приблизно раз на 10 хвилин.
 {0} → {1} ({2} tasti)	{0} → {1} (натискань: {2})
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter передає повідомлення, потрібне на цьому етапі QSO, і наприкінці записує. Вимкнено: Enter лише записує
+ESM acceso: Invio manda i messaggi e registra	ESM увімкнено: Enter передає повідомлення й записує
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM вимкнено: Enter записує QSO, коли контрольний номер повний
+scambio incompleto: messaggio non mandato e QSO non registrato	контрольний номер неповний: повідомлення не передано, QSO не записано
 In fonia chiedi i QTC a voce	У телефоні запитуйте QTC голосом
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Ще можливо: {0} з {2} — Ctrl+Z приймає, Shift+Alt+Q запитує «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: можна передати {0} для {1} — Ctrl+Z готує серію
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Скопіювати це змаган�
 Invia tutto il log a Club Log	Надіслати весь журнал до Club Log
 Invia tutto il log a QLog	Надіслати весь журнал до QLog
 Verifica del regolamento…	Перевірка за положенням…
+Statistiche e verifica dei log…	Статистика та перевірка журналів…
 Esci	Вихід
 Modifica	Редагування
 Annulla ultima modifica al log	Скасувати останню зміну журналу
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Нотатка до поточного QSO…
 Mappa nei contest VHF: {0} — cambia	Карта в змаганнях УКХ: {0} — змінити
 Visualizza	Вигляд
 Moltiplicatori per banda e per modo…	Множники за діапазонами й видами роботи…
+Aperture di banda (dagli spot)…	Відкриття діапазонів (за спотами)…
+Dove mi sentono (RBN)…	Де мене чують (RBN)…
 Ore di attività e pause…	Години роботи й перерви…
 Andamento del rate…	Динаміка темпу…
 Band map: mostra / nascondi	Band map: показати / приховати
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Змінити вибране QSO
 Cancella QTC selezionato	Видалити вибраний QTC
 Conta di nuovo il QSO selezionato	Знову рахувати вибране QSO
 Non contare il QSO selezionato (X-QSO)	Не рахувати вибране QSO (X-QSO)
+■ Ferma il riascolto	■ Зупинити прослуховування
+▶ Riascolta questo QSO	▶ Прослухати це QSO
+Apri la cartella delle registrazioni	Відкрити теку записів
    (non previsto dal regolamento: QSO a 0 punti)	   (не передбачено положенням: QSO дають 0 очок)
 Tema	Тема
   (scuro)	  (темна)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY і звук
 Cluster, rete e multi-operatore	Кластер, мережа та кілька операторів
 Panadapter e skimmer	Панадаптер і скімер
 Contest, salvataggio e avvio	Змагання, збереження та запуск
+Tutti gli spot e la band map	Усі споти та band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Докладний журнал увімкнено: повторіть проблему, потім Довідка › Створити файл діагностики для розробника
 Registro dettagliato spento	Докладний журнал вимкнено
 Cancella il registro	Видалити журнал
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Додати перерву
 Modifica pausa	Змінити перерву
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Початок і кінець в UTC через дефіс: «дд/мм гг:хх - дд/мм гг:хх» (можна й просто «гг:хх - гг:хх»). Порожній кінець = перерва триває. Після крапки з комою — необов'язкова нотатка.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Неприпустима перерва: введіть «дд/мм гг:хх - дд/мм гг:хх»
+Aperture di banda (dagli spot)	Відкриття діапазонів (за спотами)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Кластер не під'єднано: без спотів нічого показувати.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Немає позивного станції: невідомо, з якого континенту ви слухаєте.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Різні станції, почуті з {0} за останні 10 хвилин; стовпчики — останні 3 години. Виділено: діапазон відкритий (щонайменше {1} станцій).
 Elenco	Список
 Tara qui	Калібрувати тут
 Riapri	Відкрити знову
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Темп з
 Ingrandisci (anche Ctrl + rotella)	Збільшити (також Ctrl + коліщатко миші)
 Riduci (anche Ctrl + rotella)	Зменшити (також Ctrl + коліщатко миші)
 Filtri	Фільтри
+Mostra i collegati sulla loro frequenza	Показувати пророблені станції на їхній частоті
+Tieni i collegati per	Зберігати пророблені станції
+30 minuti	30 хвилин
+1 ora	1 година
+2 ore	2 години
+tutto il contest	усе змагання
+Segnala le voci viste sul panadapter (SSB?)	Позначати голоси, видимі на панорамі (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Попереджати, коли на мене дають спот (також із неправильною частотою чи позивним)
+Scarta gli spot FT8 e FT4	Відкидати споти FT8 і FT4
 Nascondi i doppi	Приховати повтори
 Nascondi i già collegati (banda e modo)	Приховати вже проведені (діапазон і вид роботи)
 Solo moltiplicatori	Лише множники
@@ -1852,6 +1914,39 @@ Radio remota	Віддалений трансивер
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Тюнер: трансивер про нього не повідомляє, або сервер старіший за 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Антенний тюнер увімкнено: клацніть, щоб вимкнути
 Accordatore d'antenna escluso: clic per inserirlo	Антенний тюнер вимкнено: клацніть, щоб увімкнути
+Il contest aperto	Відкрите змагання
+Una cartella di log (Cabrillo, EDI, .yalog)	Тека з журналами (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Порівняння 2–4 журналів того самого змагання (ваших або чужих)
+Una pagina per ogni stazione	Сторінка для кожної станції
+Crea le pagine	Створити сторінки
+Apri la pagina	Відкрити сторінку
+Statistiche e verifica dei log	Статистика та перевірка журналів
+Riconosci dai log	Визначити за журналами
+Scegli…	Вибрати…
+Cartella coi log del contest	Тека з журналами змагання
+Cartella dei log:	Тека журналів:
+Contest:	Змагання:
+Inizio del contest (UTC):	Початок змагання (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Порожньо = QSO поза часом не перевіряються.
+Differenza d'orario (min):	Різниця в часі (хв):
+Ammessa fra i due log.	Допустима між двома журналами.
+Penalità per QSO errato:	Штраф за помилкове QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Додатково зняті очки, кратно очкам за це QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Кожне QSO шукається в журналі кореспондента. Звіти з помилками потрапляють у теку «rapporti-privati»: не публікуйте її, надішліть кожному його звіт.
+Scegli i log…	Вибрати журнали…
+Da 2 a 4 log dello stesso contest	Від 2 до 4 журналів того самого змагання
+Log da confrontare:	Журнали для порівняння:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Наприклад, ваш торішній або журнал друга.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Сторінка містить позивні та час із порівнюваних журналів: якщо вони не ваші, публікуйте її лише за згодою їхніх авторів.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Сторінки відкриваються й без Інтернету та викладаються як є на будь-який вебхостинг. У них немає e-mail, адрес і точних локаторів, лише квадрат (JN70).
+Scegli almeno due log.	Виберіть щонайменше два журнали.
+Confronto dei log in corso…	Триває порівняння журналів…
+Pagina pronta: {0}. {1}.	Сторінка готова: {0}. {1}.
+Scegli prima la cartella dei log.	Спершу виберіть теку журналів.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Неправильна дата початку: напишіть так: 2027-01-09 12:00.
+Controllo dei log in corso…	Триває перевірка журналів…
+Pagina pronta: {0} QSO.	Сторінка готова: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Сторінки готові: журналів {0}, QSO {1}, знято {2}. {3}.
 Il contest è iniziato	Змагання почалося
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	У журналі {0} до початку ({1} UTC).\n\nПід час архівування вони йдуть із журналу, і порядкові номери знову починаються з 001. Повна копія журналу залишається на диску поруч з оригіналом. QSO, проведені після початку, залишаються в журналі з уже переданим номером.
 c'è 1 QSO fatto	є 1 QSO, проведене
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Посібник: розділ про цю 
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Клацання посередині між двома слідами = настроювання (AFC у межах ±60 Гц) · клацання по тону = виключити його за QRM (ще раз або в центрі = повернути) · права кнопка = тони HAM · коліщатко = ширина · Ctrl+коліщатко = яскравість · Shift+коліщатко = контраст
 in ascolto	прослуховування
 non collegabile	QSO неможливе
+{0} m: fino alle {1} ({2})	{0} м: до {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} м: пауза до {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (день не призначено)
 {0} (passata)	{0} (минуло)
 solo stazioni di {0}	лише станції з {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (для кожного передавача)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Максимум змін діапазону: {0} за календарну годину{1}
  per trasmettitore	 на передавач
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} м: не більше {1} хвилин від першого QSO, потім {2} хвилин паузи; QSO на іншому діапазоні закриває сесію
 Limiti provvisori: da confermare sul regolamento ufficiale	Попередні обмеження: потребують підтвердження за офіційним положенням
-pausa	перерва
 oltre le {0} pause ammesse	понад дозволену кількість перерв ({0})
 troppo corta (meno di {0} minuti)	надто коротка (менше {0} хвилин)
 inizio	початок
 prima del primo QSO	до першого QSO
 prima del primo QSO, troppo corta	до першого QSO, надто коротка
-fine	кінець
 dopo l'ultimo QSO	після останнього QSO
 dopo l'ultimo QSO, troppo corta	після останнього QSO, надто коротка
 pausa in corso, già valida	перерва триває, уже дійсна
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	рядок {0}: {1} немає в MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	рядок {0}: QSO {1} {2} уже передано як QTC
 unico, non in MASTER.SCP	унікальний, немає в MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	немає в MASTER.SCP (QSO з ним: {0})
+simile a {0}, collegato {1} volte	схожий на {0}, зв'язків із ним: {1}
 unico (MASTER.SCP non caricato)	унікальний (MASTER.SCP не завантажено)
 zona {0} {1}, attesa {2} ({3})	зона {0} {1}, очікувалася {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, в інших QSO {2}
 sezione {0}, attesa {1} ({2})	секція {0}, очікувалася {1} ({2})
 {0} {1} non in elenco	{0} {1} немає у списку
 sezione	секція
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Категорія: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Категорія «{0}» не відповідає жодній із категорій цього змагання: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Передана потужність {0} Вт, категорія {1} (максимум {2} Вт): перевірте потужність у даних станції або категорію (QSO: {3}).
 {0} QSO non ammessi: {1} (es. {2}).	Недозволених QSO: {0}: {1} (напр. {2}).
+{0} QSO da controllare: {1} (es. {2}).	QSO для перевірки: {0}: {1} (напр. {2}).
 {0} QSO fuori segmento: {1}.	QSO поза ділянкою: {0}: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Робота: {0} год{1}, перерв не менше {3} хвилин — {2}{4}.
  su {0} ammesse	 із дозволених {0}
 , {0} periodi di attività	, періодів роботи: {0}
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} м: сесії по {1} хвилин і паузи по {2} дотримано.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} м: QSO під час обов'язкової паузи {2} хвилин: {1} (напр. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Один оператор: {0} QSO чергуються між двома діапазонами в ту саму хвилину, ніби передавання йшло на двох діапазонах одразу (напр. {1}). Один оператор може змінювати діапазон будь-коли, але працювати на одному діапазоні за раз.
 Regola dei 10 minuti rispettata.	Правила 10 хвилин дотримано.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Правило 10 хвилин: QSO на іншому діапазоні до завершення 10 хвилин — {0} (напр. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Понад {0} змін діа�
  entro {0} giorni dalla fine	 протягом {0} днів після закінчення
 Invio del log ({0}): {1} {2}.{3}	Надсилання журналу ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO не дозволене положенням
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} м на обов'язковій паузі до {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} кГц поза змаганням
 {0} ammesso solo in {1}	{0} дозволено лише в {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} має передавати порядковий номер, а не «{1}» — прийнято як введено
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Множник UDC не підтр
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact із таблицею відстаней не перетворено ({0}): встановлено розрахунок за км IARU, потребує перевірки.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: пункт не перетворено '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact не перетворено: {0}. Використовується 1 очко.
+Password	Пароль
 Riga {0}: QTC non valido	Рядок {0}: неприпустимий QTC
 QSO con troppo pochi campi	У QSO замало полів
 data/ora non valida	неприпустима дата/час
 nominativo corrispondente non trovato	позивний кореспондента не знайдено
 Nota	Нотатка
 2 cifre (fonia)	2 цифри (телефон)
-3 cifre (CW)	3 цифри (CW)
+3 cifre (CW, RTTY)	3 цифри (CW, RTTY)
 {0} cifre	цифр: {0}
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	код виду роботи {0} потребує переданий RST: {1}, прийнятий: {2}, а в журналі «{3}» і «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Локатор станції на різних діапазонах відрізняється ({0}): у змаганнях IARU Регіону 1 усе змагання проводять з одного локатора.
 Nominativo della stazione diverso fra le bande ({0}).	Позивний станції на різних діапазонах відрізняється ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Різні локатори на різних діапазонах: {0}. Роботи порівнюють журнали: перевірте, який правильний.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Майже збігається з {0}, зв'язок із того самого локатора {1}: один із двох прийнято з помилкою?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Немає рядка «[Remarks]» перед QSO: деякі роботи вимагають його, навіть порожнього.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Порожні рядки всередині заголовка: деякі роботи на них зупиняються.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Рядки, довші за 75 символів ({0}): формат допускає 75, решта може загубитися.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Символи, неприпустимі у файлі ({0}), рядки {1}: замінюються на «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Літери з діакритикою або особливі знаки в рядках {0}: деякі роботи читають їх неправильно, краще без них.
+«{0}» compare {1} volte nell'intestazione.	«{0}» трапляється в заголовку {1} раз(и).
+Parole chiave non previste nell'intestazione: {0}.	Непередбачені ключові слова в заголовку: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Порядок заголовка відрізняється від формату («{0}» після «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Немає першого рядка «[REG1TEST;1]»: робот не розпізнає файл.
 Manca il nominativo della stazione (PCall).	Немає позивного станції (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Недійсний позивний станції «{0}» (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Порожній позивний.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» не схоже на позивний.
 QSO con il proprio nominativo.	QSO з власним позивним.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Позивний «{0}» схожий на локатор: поля переплутано?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Позивний із {0} символів: формат допускає 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Позивний ніде не траплявся; з {0} відомий {1}: прийнято з помилкою?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Непозначений повтор: з {0} уже було QSO о {1} на цьому діапазоні. Робот видалить його й може нарахувати штраф.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Повтор (уже було о {0}), позначено D з 0 очок: усе гаразд.
 Doppio con punti: deve valere 0.	Повтор з очками: має бути 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Відстань {0} км.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Відстань {0} км незвична для {1}: перевірте локатор {2}.
 Punti scritti {0}, ricalcolati {1}.	Записано очок {0}, перераховано {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Локатор {0} ніколи не траплявся в {1}: зазвичай це {2} ({3} разів із {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Локатор у журналі {0}, у базах даних {1}: можлива помилка приймання.
  (quadrato diverso)	 (інший квадрат)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Частота {0} кГц поза всіма аматорськими діапазонами.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP на
 Indirizzo UDP non valido.	Недійсна адреса UDP.
 Log di QLog trovato: {0} (schema {1}).	Знайдено журнал QLog: {0} (схема {1}).
 Locatore non valido: {0}	Недійсний локатор: {0}
+fuori dall'orario del contest	поза часом змагання
+banda non prevista dal contest	діапазон не передбачений змаганням
+QSO col proprio nominativo	QSO із власним позивним
+{0}: scritto {1}, trasmesso {2}	{0}: записано {1}, передано {2}
+confermato	підтверджено
+non verificabile	перевірити неможливо
+nominativo errato	неправильний позивний
+scambio errato	неправильний контрольний номер
+non nell'altro log	немає в іншому журналі
+banda diversa	інший діапазон
+orario diverso	інший час
+non ammesso	не допускається
+{0} — {1}: rapporto del controllo	{0} — {1}: звіт про перевірку
+QSO nel log: {0}	QSO в журналі: {0}
+Punteggio dichiarato: {0}	Заявлений рахунок: {0}
+Punteggio ricalcolato: {0}	Перерахований рахунок: {0}
+Punteggio dopo il controllo: {0}	Рахунок після перевірки: {0}
+QSO annullati: {0} ({1} %)	Зняті QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Ваш позивний, прийнятий іншими з помилкою
+Caratteri CW copiati male (trasmesso → scritto)	Помилки приймання знаків CW (передано → записано)
+Righe del log non lette	Непрочитані рядки журналу
+{0}: manca il nominativo della stazione	{0}: немає позивного станції
+{0}: {1} ha un altro log, vale {2}	{0}: у {1} є ще один журнал, зараховується {2}
+Banda «{0}» non riconosciuta	Діапазон «{0}» не розпізнано
+QSO {0}: data/ora non valida	QSO {0}: неправильні дата/час
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Немає жодного читабельного журналу (Cabrillo, EDI або .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Змагання не розпізнано ({0}): виберіть зі списку.
+è di un altro contest ({0})	з іншого змагання ({0})
+è di un'altra data ({0})	за іншу дату ({0})
+{0}: {1} righe non lette	{0}: не прочитано рядків: {1}
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Немає списку IOTA (groups.json): островів не буде на карті. Завантажується в Налаштування › Бази даних.
+Per il confronto servono da 2 a 4 log leggibili.	Для порівняння потрібно від 2 до 4 читабельних журналів.
+I log sono di contest diversi: non si possono confrontare.	Журнали з різних змагань: порівняти їх не можна.
+Confronto	Порівняння
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Рахунки перераховані програмою, без перехресної перевірки журналів.
+Punteggio ora per ora	Рахунок по годинах
+QSO accumulati	QSO наростаючим підсумком
+QSO per banda	QSO за діапазонами
+Moltiplicatori per banda	Множники за діапазонами
+Moltiplicatori mancati	Пропущені множники
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Ті, що спрацювала принаймні одна інша станція, з часом і позивним. Угорі ті, що є в більшої кількості станцій.
+Log ricevuti	Отримано журналів
+QSO nei log	QSO в журналах
+Nominativi diversi	Різні позивні
+Paesi collegati	Зароблені країни
+QSO verificati	Перевірені QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Рахунок після перехресної перевірки журналів; поруч заявлений. Це не офіційний результат змагання.
+Mappa dei collegamenti	Карта зв'язків
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Зафарбована мітка: проведено зв'язок. Лише контур: зв'язок на іншому діапазоні. Перетягуйте, щоб переміщатися; коліщатко миші або два пальці — масштаб.
+QSO per ora	QSO за годинами
+Tutti i log insieme, ore UTC	Усі журнали разом, години UTC
+Le prime cinque stazioni	Перші п'ять станцій
+Paesi più collegati	Найчастіші країни
+Caratteri CW copiati male	Помилки приймання знаків CW
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	За перехресною перевіркою всіх журналів: передані позивні й контрольні номери та як їх записали.
+Moltiplicatori	Множники
+Ora migliore	Найкраща година
+QSO più lontano	Найдальше QSO
+Ore UTC, senza doppi	Години UTC, без повторів
+QSO per continente e banda	QSO за континентами й діапазонами
+QSO per distanza	QSO за відстанню
+QSO più lontani	Найдальші QSO
+Controllo	Перевірка
+Mostra come tabella	Показати таблицею
+Collegato su	Є на
+Manca su	Немає на
+Paesi DXCC	Країни DXCC
+Quadrati	Квадрати
+Percorsi	Траси
+Azimutale dalla stazione	Азимутальна від станції
+Proiezione	Проєкція
+Vista iniziale	Початковий вигляд
+Sigla	Код
+Moltiplicatore	Множник
+Paese	Країна
+Dichiarato	Заявлено
+Annullati	Знято
+Rivedi il contest	Повтор змагання
+Pausa	Пауза
+Ora UTC	Час UTC
+Trasmesso	Передано
+Scritto	Записано
+Volte	Разів
+Solo suoi	Лише свої
+Pause ≥ 30 min	Перерви ≥ 30 хв
+Manca a	Немає в
+Collegato da	Спрацювали
+Chiaro / scuro	Світла / темна
+Pagina creata con	Сторінку створено в
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Берегові лінії та кордони: Natural Earth. Країни: cty.dat від AD1C. Call area: EI8IC і YA-PROP. Район визначається за позивним.
 l'amplificatore non copre i {0}	підсилювач не підтримує {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0}: діапазон виключено для підсилювача (Налаштування › Трансивер)
 frequenza fuori dalle bande radioamatoriali	частота поза аматорськими діапазонами
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Під'єднано до {0}:{1}
 Connessione chiusa dal server	З'єднання закрив сервер
 Errore: {0}	Помилка: {0}
 proposto	запропоновано
-confermato	підтверджено
 fatto	виконано
 scaduto	прострочено
 tqsl non parte	tqsl не запускається
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Пано
 Impostazioni del modulo VHF	Налаштування модуля УКХ
 automatica (dalla banda)	автоматично (за діапазоном)
 Collega all'avvio	Підключатися під час запуску
+Riconosci le frequenze annunciate nei messaggi	Розпізнавати частоти, оголошені в повідомленнях
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Станції, які пишуть частоту, з'являються на панорамі; уже пророблені переміщуються на band map. Вимкнено: текст чату нічого не переміщує.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, порт 23000 (як у NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	порт 23001 (протокол із полями, як у KST4Contest)
 Quota geometrica (GAlt) se c'è	Геометрична висота (GAlt), якщо є
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta надто короткий
 Master.dta: offset non valido nel bucket {0}	Master.dta: неприпустиме зміщення в bucket {0}
 simulatore IC-7610	симулятор IC-7610
  ({0} utenti)	 (користувачів: {0})
-Paese	Країна
 Zona	Зона
 Contea	Округ
 Contea/Stato/DX	Округ/Штат/DX
@@ -3248,7 +3453,6 @@ Rapporto	Рапорт
 Prefisso	Префікс
 Regione	Регіон
 Distretto	Район
-Quadrati	Квадрати
 Paese DXCC	Країна DXCC
 Anno	Рік
 Classe	Клас

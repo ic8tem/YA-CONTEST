@@ -320,6 +320,15 @@ public sealed class ManualWindow : Window
         {
             var l = lines[k];
             if (l.Trim().Length == 0) { Flush(); continue; }
+            if (l.StartsWith("```"))
+            {
+                // righe da copiare così come sono, fino al ``` di chiusura
+                Flush();
+                var code = new StackPanel { FlowDirection = FlowDirection.LeftToRight };
+                for (k++; k < lines.Count && !lines[k].StartsWith("```"); k++) code.Children.Add(Rich("`" + lines[k].TrimEnd() + "`", 14));
+                _body.Children.Add(new Border { Background = CodeBg, CornerRadius = new CornerRadius(8), Padding = new Thickness(12, 8), Child = code });
+                continue;
+            }
             if (l.StartsWith("#### ")) { Flush(); _body.Children.Add(_anchors[k] = Heading(l[5..], 15)); continue; }
             if (l.StartsWith("### ")) { Flush(); _body.Children.Add(_anchors[k] = Heading(l[4..], 18)); continue; }
             if (l.StartsWith("> "))

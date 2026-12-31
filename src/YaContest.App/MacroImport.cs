@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Importazione dei file di macro di N1MM Logger+ (.mc).
 using System.Text.RegularExpressions;
+using YaContest.Core.Contest;
 
 namespace YaContest.App;
 
@@ -31,6 +32,7 @@ public static class MacroImport
                     v.WavPath = cands.FirstOrDefault(File.Exists) ?? Path.Combine(AppServices.VoiceDir, file);
                 }
                 v.Composed = text.Contains('!');
+                v.Text = MacroActions.SetLog(v.Text, MacroActions.HasLog(text));
                 s.Voice[$"F{k}"] = v;
             }
             else s.Macros[$"{group}.F{k}"] = Convert(text);
@@ -62,12 +64,13 @@ public static class MacroImport
     /// <summary>Variabili N1MM → YA-CONTEST.</summary>
     public static string Convert(string t)
     {
-        t = Regex.Replace(t, @"\{(TX|RX|ENTER|END|CLEARRIT|LOGTHENPOP|F\d+)\}", " ", RegexOptions.IgnoreCase);
+        t = Regex.Replace(t, @"\{LOGTHENPOP\}", "{LOG}", RegexOptions.IgnoreCase);
+        t = Regex.Replace(t, @"\{(TX|RX|ENTER|END|CLEARRIT|F\d+)\}", " ", RegexOptions.IgnoreCase);
         t = Regex.Replace(t, @"\{SENTRST(CUT)?\}", "599", RegexOptions.IgnoreCase);
-        t = Regex.Replace(t, @"\{(EXCH|MYCALL|CALL|WIPE|LOC)\}", m => "{" + m.Groups[1].Value.ToUpperInvariant() + "}", RegexOptions.IgnoreCase);
+        t = Regex.Replace(t, @"\{(EXCH|MYCALL|CALL|WIPE|LOC|LOG)\}", m => "{" + m.Groups[1].Value.ToUpperInvariant() + "}", RegexOptions.IgnoreCase);
         t = Regex.Replace(t, @"\{NR\}|#", "{NR}");
         t = t.Replace("<<", "").Replace(">>", "").Replace("<", "").Replace(">", "");   // prosegni e testi opzionali di N1MM
-        t = Regex.Replace(t, @"\{(?!(EXCH|MYCALL|CALL|WIPE|LOC|NR|SPOT)\})[A-Z0-9_]+\}", "", RegexOptions.IgnoreCase);              // altre variabili non gestite
+        t = Regex.Replace(t, @"\{(?!(EXCH|MYCALL|CALL|WIPE|LOC|LOG|NR|SPOT)\})[A-Z0-9_]+\}", "", RegexOptions.IgnoreCase);              // altre variabili non gestite
         return Regex.Replace(t, @"\s+", " ").Trim();
     }
 }

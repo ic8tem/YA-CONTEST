@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radijas buvo likęs AM: grąžintas �
 IOTA ({0} gruppi)	IOTA (grupės: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nėra IOTA sąrašo (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nėra IOTA sąrašo: atsisiųskite groups.json ir dxcc_matches_one_iota.json iš iota-world.org (Downloads) ir įdėkite į {0} — Nustatymai › Duomenų bazės
+fine	pabaiga
+pausa	pertrauka
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: liko 2 minutės, paskui {1} pertrauka
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: seansas baigtas, grįžtama {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: pertrauka baigta, diapazonas vėl laisvas
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Veiklos valandos išnaudotos ({0} h): tolesni QSO gali būti neįskaityti — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Liko {0} veiklos min. iš {1} val. — Ctrl+O pertraukoms peržiūrėti
 Nessun QSO di prova da archiviare	Nėra bandomųjų QSO archyvuoti
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (atsarginė kopija: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO išsiųsta per UDP (QLog pats atmeta tuos, kuriuos jau turi)
 In trasmissione: QSY bloccato	Vyksta siuntimas: QSY užblokuotas
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Įrašymo įrenginys įjungtas: kiekvienam QSO atskiras garso failas, kurį galima perklausyti dešiniuoju spustelėjimu žurnale
+Registratore: {0}	Įrašymo įrenginys: {0}
+Audio del QSO non salvato: {0}	QSO garsas neišsaugotas: {0}
+L'audio di questo QSO è ancora in registrazione	Šio QSO garsas dar įrašomas
+Nessuna registrazione per questo QSO	Šiam QSO įrašo nėra
+Sta trasmettendo: riascolta dopo	Vyksta siuntimas: perklausykite vėliau
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Pasirinkta išvestis eina į transiverį: pasirinkite kompiuterio ausines skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas › Garsas
+Riascolto non riuscito: {0}	Perklausyti nepavyko: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: trūksta serverio adreso ir prievadų (Nustatymai › Transiveris › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: nesusieta. Nustatymai › Transiveris › IP-TRX-CTRL: įrašykite serverio rodomą skaičių ir paspauskite «Susieti»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: garsas ausinėse neprieinamas (trūksta bibliotekos yadenoise); garsą gauna tik dekoderiai
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Sukimo įrenginys {0}: {1}
 Rotore: {0}	Sukimo įrenginys: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Nuotolinės stoties sukimo įrenginys: reikia ryšio «IP-TRX-CTRL (nuotolinis serveris)» skiltyje Nustatymai › Transiveris
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Sukimo įrenginys {0}: sustabdytas, padėtis nesikeičia jau {1} s. Patikrinkite variklį, stabdį ir anteną
+Rotore {0}: non si muove, ripeto il comando	Rotatorius {0}: nejuda, kartoju komandą
 Rotore {0}: fermato, gira da più di {1} secondi	Sukimo įrenginys {0}: sustabdytas, sukasi ilgiau nei {1} s
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Sukimo įrenginys {0}: {1}° yra draudžiamame sektoriuje arba kelias eina per jį
 Rotore {0}: {1}° è fuori dalla corsa	Sukimo įrenginys {0}: {1}° yra už eigos ribų
@@ -169,6 +183,11 @@ chiuso	uždaryta
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapteris: SDRplay API neįdiegta (atsisiunčiama iš SDRplay svetainės)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapteris: įjunkite SDRplay skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transiveris {1} dB, SDR {2} dB, delsa {3} ms)
+Spot di questa stazione	Šios stoties spotai
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} paskelbė jūsų spotą dažniu {1}, bet jūs kviečiate dažniu {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} paskelbė jūsų spotą kaip {1} dažniu {2}: neteisingas šaukinys, kartokite jį dažniau
+L'RBN ti sente: {0} su {1}, {2} dB	RBN jus girdi: {0} dažniu {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} paskelbė jūsų spotą: {1} {2}
 QSY non fatto: in trasmissione	QSY neatliktas: vyksta siuntimas
 Sked con {0}	Sked su {0}
 nessun rotore configurato	sukimo įrenginys nesukonfigūruotas
@@ -319,8 +338,6 @@ Contest	Varžybos
 Banche dati	Duomenų bazės
 File di diagnosi salvato: {0}	Diagnostikos failas įrašytas: {0}
 File di diagnosi non creato: {0}	Diagnostikos failas nesukurtas: {0}
-Password	Slaptažodis
-Email	El. paštas
 Salva {0}	Įrašyti {0}
 Salvato {0}	Įrašyta {0}
 Importa log Cabrillo o ADIF nel contest aperto	Importuoti Cabrillo arba ADIF žurnalą į atidarytas varžybas
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Keičiant diapazoną numeracija tęsiama.
 Per l'intestazione dei log	Žurnalų antraštei
 Nome	Vardas
+Email	El. paštas
 Club	Klubas
 Operatori (multi-op)	Operatoriai (multi-op)
 Sezione del contest (file EDI)	Varžybų sekcija (EDI failas)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Maišymas (% išvalyto garso)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = tik išvalytas garsas (triukšmas tarp žodžių −20…−25 dB, bet esant silpniems signalams dingsta balsas); 70 (rekomenduojama) = triukšmas −10 dB neprarandant suprantamumo; 50 = −6 dB.
 Riserva audio (ms)	Garso rezervas (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Didesnis = mažiau garso trūkių, bet didesnė delsa. 30 ms beveik visada tinka.
+Registratore dei QSO	QSO įrašymo įrenginys
+salva l'audio di ogni QSO, da riascoltare dal log	išsaugo kiekvieno QSO garsą, kurį galima perklausyti iš žurnalo
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Garsą ima iš aukščiau nurodytos įvesties (arba iš transiverio tinklo garso). WAV failai laikomi aplanke šalia žurnalo, apie 0,4 MB vienam QSO. Dešinysis spustelėjimas žurnale: Perklausyti šį QSO.
+Da quanti secondi prima	Kiek sekundžių prieš
+Secondi di audio prima della registrazione del QSO nel log.	Garso sekundės prieš QSO įrašymą į žurnalą.
+Fino a quanti secondi dopo	Iki kiek sekundžių po
+Spazio massimo per ogni log (GB)	Didžiausia vieta kiekvienam žurnalui (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Viršijus šią vietą, trinami seniausi to žurnalo įrašai.
 Schermo	Ekranas
 Disegno software	Programinis piešimas
 Disegno software (PC/schede video vecchie)	Programinis piešimas (seni kompiuteriai/vaizdo plokštės)
@@ -781,6 +807,11 @@ Colore degli spazi	Laisvų vietų spalva
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB arba #RRGGBB, pvz., #3338B000 (skaidri žalia).
 Spazio minimo CW/RTTY/digitali (Hz)	Mažiausia vieta CW/RTTY/skaitm. (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Mažiausia vieta SSB/AM/FM (Hz)
+Voci in SSB	Balsai SSB
+segnala «SSB?» dove il panadapter vede una voce	žymi «SSB?» ten, kur panadapteris mato balsą
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Žiūri tik į spektrą, nesiklausydama: turi būti atidarytas panadapteris. Spustelėjus žymą, transiveris pereina į tą dažnį.
+Il segno SSB? svanisce dopo (s)	Žyma SSB? išnyksta po (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekundės nuo paskutinio balso; grįžta, jei kas nors vėl prabyla.
 Altri programmi	Kitos programos
 Messaggi UDP come N1MM	UDP pranešimai kaip N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo ir spotai (QSO eina žemiau nurodytais siuntimo keliais)
@@ -894,7 +925,7 @@ Regole di trasmissione	Siuntimo taisyklės
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatiškai = pagal atidarytų varžybų nuostatus ir kategoriją (multi-single, multi-two, multi-multi).{0} Kiti punktai priverstinai nustato taisykles.
 Trasmettitore	Siųstuvas
 Macro e messaggi vocali	Makrokomandos ir balso pranešimai
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} makrokomandos  ·  * = mano šaukinys, ! = jo šaukinys, # = eilės numeris, {EXCH} = kontrolinis numeris, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0} makrokomandos  ·  * = mano šaukinys, ! = jo šaukinys, # = eilės numeris, {EXCH} = kontrolinis numeris, {LOG} = įrašyti QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < greičiau, > lėčiau
 A capo automatico	Automatinė nauja eilutė
 A capo prima e dopo ogni macro RTTY (consigliato)	Nauja eilutė prieš ir po kiekvienos RTTY makrokomandos (rekomenduojama)
@@ -916,6 +947,8 @@ File WAV	WAV failas
 Il file scelto viene copiato nella cartella WAV: {0}	Pasirinktas failas kopijuojamas į WAV aplanką: {0}
 composta	sudedamas
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Sudedamas balsas: po failo šaukinys ištariamas paraidžiui aplanko «voce» įrašais
+registra	įrašo
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: klavišas išsiunčia pranešimą ir įrašo QSO (net be WAV failo, jei atsisveikinimą sakote balsu)
 Scegli il file WAV	Pasirinkite WAV failą
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Bandomasis klausymas per numatytąją garso plokštę, be PTT, su čia pasirinktu garsumu, filtru ir kompresoriumi
 Ascolto non riuscito: {0}	Paklausyti nepavyko: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Raidės, skaitmenys, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	spustelėjus žurnalą, korteles ar žemėlapį jie grįžta į šaukinio lauką
 Tasti rapidi	Spartieji klavišai
 Informazioni e crediti	Informacija ir padėkos
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — žurnalas HF ir VHF varžyboms.\nLaisvoji programinė įranga: GNU General Public License v3.0 arba naujesnė. Be jokios garantijos.\n\nPADĖKOS\n• RTTY variklis: IonoTTY, autorius OK2ZAW (GPL-3). Dekoderis C: DeepRTTY, autorius e04, vykdomas kaip IonoSpotter (GPL-3).\n• CW dekoderis: CWKey, autorius IZ0JNY (GPL-3), kartu kūrė IC8TEM; DeepCW tinklas, autorius e04 (MIT).\n• Sukimo įrenginiai ir CALL3: idėjos ir tvarkyklės iš YA-ROT, autorius IC8TEM (GPL-3).\n• CAT ir sukimo įrenginiai: Hamlib (LGPL-2.1).\n• Garsas: miniaudio (viešoji nuosavybė / MIT-0).\n• Triukšmo slopinimas SSB: RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Sąsaja: Avalonia (MIT). Šriftai: Inter ir Roboto Mono (SIL Open Font License).\n• Varžybų taisyklės: iš oficialių rengėjų nuostatų (žr. docs/CONTEST.md).\n• Įkvėpimas: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Padėka: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nŽyma 'patikrinti' pažymėtus aprašus prieš naudojant varžybose reikia palyginti su oficialiais nuostatais.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — žurnalas HF ir VHF varžyboms.\nLaisvoji programinė įranga: GNU General Public License v3.0 arba naujesnė. Be jokios garantijos.\n\nPADĖKOS\n• RTTY variklis: IonoTTY, autorius OK2ZAW (GPL-3). Dekoderis C: DeepRTTY, autorius e04, vykdomas kaip IonoSpotter (GPL-3).\n• CW dekoderis: CWKey, autorius IZ0JNY (GPL-3), kartu kūrė IC8TEM; DeepCW tinklas, autorius e04 (MIT).\n• Sukimo įrenginiai ir CALL3: idėjos ir tvarkyklės iš YA-ROT, autorius IC8TEM (GPL-3).\n• CAT ir sukimo įrenginiai: Hamlib (LGPL-2.1).\n• Garsas: miniaudio (viešoji nuosavybė / MIT-0).\n• Triukšmo slopinimas SSB: RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Žemėlapiai: Natural Earth (viešoji nuosavybė). Call area: IC8TEM YA-PROP (GPL-3) ir Tim Makins EI8IC svetainė.\n• Sąsaja: Avalonia (MIT). Šriftai: Inter ir Roboto Mono (SIL Open Font License).\n• Varžybų taisyklės: iš oficialių rengėjų nuostatų (žr. docs/CONTEST.md).\n• Įkvėpimas: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Padėka: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nŽyma 'patikrinti' pažymėtus aprašus prieš naudojant varžybose reikia palyginti su oficialiais nuostatais.
 RBN digitali	RBN skaitmeniniai
 Regolamenti cambiati	Pasikeitę nuostatai
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Kol kas nė karto netikrinta: Pagalba › Tikrinti nuostatus dabar (pirmą kartą užfiksuojama tik pradinė būklė).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makrokomanda {0} {1}
 Etichetta del pulsante	Mygtuko etiketė
 File WAV (copiato nella cartella WAV)	WAV failas (kopijuojamas į WAV aplanką)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Bandomasis klausymas per numatytąją garso plokštę, be PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mano šaukinys · ! = jo šaukinys · # = eilės numeris · {EXCH} = kontrolinis numeris · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Taip pat įrašo QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mano šaukinys · ! = jo šaukinys · # = eilės numeris · {EXCH} = kontrolinis numeris · {LOG} = įrašyti QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < greičiau · > lėčiau
  · {CR} = a capo	 · {CR} = nauja eilutė
 Tutte le macro…	Visos makrokomandos…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Problemų nerasta.
 Tutte le bande	Visi diapazonai
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Spustelėjus: pažymimas QSO žurnale (dvigubas spustelėjimas žurnale – keisti)
 {0} s  bianco {1}%	{0} s  baltas {1}%
+Dove mi sentono (RBN)	Kur mane girdi (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klasteris neprijungtas: Nustatymai › Tinklas pasirinkite mazgą su RBN spotais.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Per pastarąsias 15 minučių joks skimeris jūsų negirdėjo. Kvieskite CQ CW arba RTTY ir patikrinkite, ar mazgas siunčia RBN spotus.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimeriai, girdintys jus per pastarąsias 15 minučių, ir signalo stiprio mediana; stulpeliai rodo pastarąsias 3 valandas. Tą patį spotą skimeris pakartoja tik maždaug kas 10 minučių.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} klav.)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter siunčia pranešimą, tinkantį tam QSO etapui, ir pabaigoje įrašo. Išjungta: Enter tik įrašo
+ESM acceso: Invio manda i messaggi e registra	ESM įjungtas: Enter siunčia pranešimus ir įrašo
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM išjungtas: Enter įrašo QSO, kai kontrolinis numeris pilnas
+scambio incompleto: messaggio non mandato e QSO non registrato	kontrolinis numeris nepilnas: pranešimas neišsiųstas ir QSO neįrašytas
 In fonia chiedi i QTC a voce	Telefonijoje QTC prašykite balsu
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Su {2} dar galima {0} — Ctrl+Z priima, Shift+Alt+Q klausia «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: galite perduoti {0} stočiai {1} — Ctrl+Z paruošia seriją
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Kopijuoti šias varžybas į stoties ž
 Invia tutto il log a Club Log	Siųsti visą žurnalą į Club Log
 Invia tutto il log a QLog	Siųsti visą žurnalą į QLog
 Verifica del regolamento…	Nuostatų patikra…
+Statistiche e verifica dei log…	Statistika ir žurnalų patikra…
 Esci	Išeiti
 Modifica	Taisa
 Annulla ultima modifica al log	Atšaukti paskutinį žurnalo pakeitimą
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Dabartinio QSO pastaba…
 Mappa nei contest VHF: {0} — cambia	Žemėlapis VHF varžybose: {0} — keisti
 Visualizza	Rodinys
 Moltiplicatori per banda e per modo…	Daugikliai pagal diapazoną ir režimą…
+Aperture di banda (dagli spot)…	Diapazonų atsivėrimai (pagal spotus)…
+Dove mi sentono (RBN)…	Kur mane girdi (RBN)…
 Ore di attività e pause…	Veiklos valandos ir pertraukos…
 Andamento del rate…	Tempo eiga…
 Band map: mostra / nascondi	Bandmap: rodyti / slėpti
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Keisti pažymėtą QSO
 Cancella QTC selezionato	Ištrinti pažymėtą QTC
 Conta di nuovo il QSO selezionato	Vėl skaičiuoti pažymėtą QSO
 Non contare il QSO selezionato (X-QSO)	Neskaičiuoti pažymėto QSO (X-QSO)
+■ Ferma il riascolto	■ Stabdyti perklausą
+▶ Riascolta questo QSO	▶ Perklausyti šį QSO
+Apri la cartella delle registrazioni	Atidaryti įrašų aplanką
    (non previsto dal regolamento: QSO a 0 punti)	   (nuostatuose nenumatyta: QSO verti 0 taškų)
 Tema	Tema
   (scuro)	  (tamsi)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY ir garsas
 Cluster, rete e multi-operatore	Klasteris, tinklas ir keli operatoriai
 Panadapter e skimmer	Panadapteris ir skimeris
 Contest, salvataggio e avvio	Varžybos, įrašymas ir paleidimas
+Tutti gli spot e la band map	Visi spotai ir band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Išsamus žurnalas įjungtas: pakartokite problemą, tada Pagalba › Sukurti diagnostikos failą
 Registro dettagliato spento	Išsamus žurnalas išjungtas
 Cancella il registro	Ištrinti žurnalą
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Pridėti pertrauką
 Modifica pausa	Keisti pertrauką
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Pradžia ir pabaiga UTC, atskirtos brūkšneliu: «dd/mm hh:mm - dd/mm hh:mm» (galima ir tik «hh:mm - hh:mm»). Tuščia pabaiga = pertrauka tebevyksta. Po kabliataškio galima pridėti pastabą.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pertrauka netinkama: rašykite «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	Diapazonų atsivėrimai (pagal spotus)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Klasteris neprijungtas: be spotų nėra ko rodyti.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Trūksta stoties šaukinio: nežinoma, iš kurio žemyno klausotės.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Skirtingos stotys, girdėtos iš {0} per pastarąsias 10 minučių; stulpeliai rodo pastarąsias 3 valandas. Paryškinta: diapazonas atviras (bent {1} stotys).
 Elenco	Sąrašas
 Tara qui	Kalibruoti čia
 Riapri	Vėl atidaryti
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Tempas: pas
 Ingrandisci (anche Ctrl + rotella)	Didinti (taip pat Ctrl + pelės ratukas)
 Riduci (anche Ctrl + rotella)	Mažinti (taip pat Ctrl + pelės ratukas)
 Filtri	Filtrai
+Mostra i collegati sulla loro frequenza	Rodyti dirbtas stotis jų dažnyje
+Tieni i collegati per	Laikyti dirbtas stotis
+30 minuti	30 minučių
+1 ora	1 valanda
+2 ore	2 valandos
+tutto il contest	visas varžybas
+Segnala le voci viste sul panadapter (SSB?)	Žymėti panadapteryje matomus balsus (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Įspėti, kai paskelbiamas mano spotas (taip pat su neteisingu dažniu ar šaukiniu)
+Scarta gli spot FT8 e FT4	Atmesti FT8 ir FT4 spotus
 Nascondi i doppi	Slėpti pakartotinius
 Nascondi i già collegati (banda e modo)	Slėpti jau dirbtus (diapazonas ir režimas)
 Solo moltiplicatori	Tik daugikliai
@@ -1852,6 +1914,39 @@ Radio remota	Nuotolinis transiveris
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Derintuvas: transiveris apie jį nepraneša arba serveris senesnis nei 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Antenos derintuvas įjungtas: spustelėkite, kad išjungtumėte
 Accordatore d'antenna escluso: clic per inserirlo	Antenos derintuvas išjungtas: spustelėkite, kad įjungtumėte
+Il contest aperto	Atidarytos varžybos
+Una cartella di log (Cabrillo, EDI, .yalog)	Žurnalų aplankas (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	2–4 tų pačių varžybų žurnalų palyginimas (jūsų ar kitų)
+Una pagina per ogni stazione	Po puslapį kiekvienai stočiai
+Crea le pagine	Sukurti puslapius
+Apri la pagina	Atidaryti puslapį
+Statistiche e verifica dei log	Statistika ir žurnalų patikra
+Riconosci dai log	Atpažinti iš žurnalų
+Scegli…	Pasirinkti…
+Cartella coi log del contest	Aplankas su varžybų žurnalais
+Cartella dei log:	Žurnalų aplankas:
+Contest:	Varžybos:
+Inizio del contest (UTC):	Varžybų pradžia (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Tuščia = QSO ne varžybų laiku netikrinami.
+Differenza d'orario (min):	Laiko skirtumas (min):
+Ammessa fra i due log.	Leidžiamas tarp dviejų žurnalų.
+Penalità per QSO errato:	Bauda už klaidingą QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Papildomai atimami taškai, kaip to QSO taškų kartotinis.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Kiekvieno QSO ieškoma korespondento žurnale. Ataskaitos su klaidomis dedamos į aplanką «rapporti-privati»: jo neskelbkite, kiekvienam nusiųskite jo ataskaitą.
+Scegli i log…	Pasirinkti žurnalus…
+Da 2 a 4 log dello stesso contest	Nuo 2 iki 4 tų pačių varžybų žurnalų
+Log da confrontare:	Lyginami žurnalai:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Pavyzdžiui, jūsų pernykštis arba draugo.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Puslapyje yra lyginamų žurnalų šaukiniai ir laikai: jei jie ne jūsų, skelbkite jį tik sutikus jų autoriams.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Puslapiai atsidaro ir be interneto ir įkeliami tokie, kokie yra, į bet kurią interneto svetainių talpyklą. Juose nėra el. pašto, adresų nei tikslių lokatorių, tik kvadratas (JN70).
+Scegli almeno due log.	Pasirinkite bent du žurnalus.
+Confronto dei log in corso…	Lyginami žurnalai…
+Pagina pronta: {0}. {1}.	Puslapis paruoštas: {0}. {1}.
+Scegli prima la cartella dei log.	Pirmiausia pasirinkite žurnalų aplanką.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Neteisinga pradžios data: rašykite taip: 2027-01-09 12:00.
+Controllo dei log in corso…	Tikrinami žurnalai…
+Pagina pronta: {0} QSO.	Puslapis paruoštas: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Puslapiai paruošti: žurnalų {0}, QSO {1}, anuliuota {2}. {3}.
 Il contest è iniziato	Varžybos prasidėjo
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Žurnale {0} prieš pradžią ({1} UTC).\n\nSuarchyvavus jie dingsta iš žurnalo, o eilės numeris vėl prasideda nuo 001. Visa žurnalo kopija lieka diske šalia originalo. Po pradžios atlikti QSO lieka žurnale su jau išsiųstu numeriu.
 c'è 1 QSO fatto	yra 1 QSO, atliktas
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Vadovas: skyrius apie šį skydelį
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Spustelėjimas per vidurį tarp dviejų linijų = derinimas (AFC ±60 Hz ribose) · spustelėjimas ant tono = jį išjungia, jei ant jo QRM (dar kartą arba centre = grąžina) · dešinysis spustelėjimas = HAM tonai · pelės ratukas = plotis · Ctrl+ratukas = šviesumas · Shift+ratukas = kontrastas
 in ascolto	klausomasi
 non collegabile	dirbti negalima
+{0} m: fino alle {1} ({2})	{0} m: iki {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: pertrauka iki {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (diena dar nenustatyta)
 {0} (passata)	{0} (praėjo)
 solo stazioni di {0}	tik stotys: {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (kiekvienam siųstuvui)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Daugiausia diapazono keitimų: {0} per laikrodžio valandą{1}
  per trasmettitore	 kiekvienam siųstuvui
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: daugiausia {1} min. nuo pirmojo QSO, paskui {2} min. pertrauka; QSO kitame diapazone užbaigia seansą
 Limiti provvisori: da confermare sul regolamento ufficiale	Laikinos ribos: reikia patvirtinti pagal oficialius nuostatus
-pausa	pertrauka
 oltre le {0} pause ammesse	viršija leidžiamas pertraukas ({0})
 troppo corta (meno di {0} minuti)	per trumpa (mažiau kaip {0} min.)
 inizio	pradžia
 prima del primo QSO	prieš pirmąjį QSO
 prima del primo QSO, troppo corta	prieš pirmąjį QSO, per trumpa
-fine	pabaiga
 dopo l'ultimo QSO	po paskutinio QSO
 dopo l'ultimo QSO, troppo corta	po paskutinio QSO, per trumpa
 pausa in corso, già valida	pertrauka vyksta, jau tinkama
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	eilutė {0}: {1} nėra MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	eilutė {0}: QSO {1} {2} jau išsiųstas kaip QTC
 unico, non in MASTER.SCP	unikalus, nėra MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	nėra MASTER.SCP (dirbta {0} k.)
+simile a {0}, collegato {1} volte	panašus į {0}, ryšių su juo: {1}
 unico (MASTER.SCP non caricato)	unikalus (MASTER.SCP neįkeltas)
 zona {0} {1}, attesa {2} ({3})	zona {0} {1}, laukta {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, kituose QSO {2}
 sezione {0}, attesa {1} ({2})	sekcija {0}, laukta {1} ({2})
 {0} {1} non in elenco	{0} {1} nėra sąraše
 sezione	sekcija
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategorija: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategorija «{0}» neatitinka jokios šių varžybų kategorijos: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Siunčiama galia {0} W, kategorija {1} (maks. {2} W): patikrinkite galią stoties duomenyse arba kategoriją ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	Neleidžiami QSO: {0}: {1} (pvz., {2}).
+{0} QSO da controllare: {1} (es. {2}).	Tikrintinų QSO: {0}: {1} (pvz., {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO už segmento ribų: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Veikla: {0} val.{1}, pertraukos, trunkančios bent {3} min.: {2}{4}.
  su {0} ammesse	 iš leidžiamų {0}
 , {0} periodi di attività	, veiklos laikotarpiai: {0}
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: laikytasi {1} min. seansų ir {2} min. pertraukų.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO per privalomą {2} min. pertrauką (pvz., {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Vienas operatorius: {0} QSO per tą pačią minutę kaitaliojasi tarp dviejų diapazonų, tarsi būtų siunčiama dviem diapazonais iš karto (pvz., {1}). Vienas operatorius gali keisti diapazoną kada nori, bet vienu metu dirba tik viename.
 Regola dei 10 minuti rispettata.	10 minučių taisyklės laikytasi.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 minučių taisyklė: {0} QSO kitame diapazone nepraėjus 10 minučių (pvz., {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Daugiau kaip {0} diapazono keit
  entro {0} giorni dalla fine	 per {0} d. nuo pabaigos
 Invio del log ({0}): {1} {2}.{3}	Žurnalo siuntimas ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	nuostatuose neleidžiamas QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m: privaloma pertrauka iki {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz ne varžybų ribose
 {0} ammesso solo in {1}	{0} leidžiama tik: {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} turėtų siųsti eilės numerį, o ne «{1}» — priimta, kaip įrašyta
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC daugiklis nepalaikomas: {0} ({
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact su atstumų lentele nekonvertuotas ({0}): nustatytas IARU skaičiavimas pagal km, reikia patikrinti.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: įrašas nekonvertuotas '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact nekonvertuotas: {0}. Naudojamas 1 taškas.
+Password	Slaptažodis
 Riga {0}: QTC non valido	Eilutė {0}: QTC netinkamas
 QSO con troppo pochi campi	QSO turi per mažai laukų
 data/ora non valida	data/laikas netinkami
 nominativo corrispondente non trovato	korespondento šaukinys nerastas
 Nota	Pastaba
 2 cifre (fonia)	2 skaitmenų (telefonija)
-3 cifre (CW)	3 skaitmenų (CW)
+3 cifre (CW, RTTY)	3 skaitmenų (CW, RTTY)
 {0} cifre	{0} skaitm.
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	režimo kodui {0} reikia išsiųsto RST iš {1} ir priimto iš {2}, o žurnale yra «{3}» ir «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Stoties lokatorius skirtinguose diapazonuose skiriasi ({0}): IARU 1-ojo regiono varžybose visą laiką dirbama iš vieno lokatoriaus.
 Nominativo della stazione diverso fra le bande ({0}).	Stoties šaukinys skirtinguose diapazonuose skiriasi ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Lokatorius skirtinguose diapazonuose skiriasi: {0}. Robotai lygina žurnalus: patikrinkite, kuris teisingas.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Beveik toks pat kaip {0}, su kuriuo ryšys iš to paties lokatoriaus {1}: vienas iš dviejų nukopijuotas klaidingai?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Prieš QSO trūksta eilutės «[Remarks]»: kai kurie robotai jos reikalauja net tuščios.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Tuščios eilutės antraštės viduje: kai kurie robotai ties jomis sustoja.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Eilutės, ilgesnės nei 75 ženklai ({0}): formatas leidžia 75, likusi dalis gali dingti.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Ženklai, kurių failas negali turėti ({0}), eilutės {1}: jie virsta «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Raidės su diakritikais ar specialūs ženklai eilutėse {0}: kai kurie robotai juos skaito blogai, geriau be jų.
+«{0}» compare {1} volte nell'intestazione.	«{0}» antraštėje pasikartoja {1} kartus.
+Parole chiave non previste nell'intestazione: {0}.	Nenumatyti raktažodžiai antraštėje: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Antraštės tvarka skiriasi nuo formato («{0}» po «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Trūksta pirmosios eilutės «[REG1TEST;1]»: robotas failo neatpažįsta.
 Manca il nominativo della stazione (PCall).	Trūksta stoties šaukinio (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Stoties šaukinys «{0}» netinkamas (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Tuščias šaukinys.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» nepanašus į šaukinį.
 QSO con il proprio nominativo.	QSO su savo paties šaukiniu.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Šaukinys «{0}» panašus į lokatorių: gal sukeisti laukai?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} ženklų šaukinys: formatas leidžia 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Niekur nematytas šaukinys; iš {0} žinomas {1}: nukopijuota klaidingai?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Nepažymėtas pakartotinis: su {0} šiame diapazone jau dirbta {1}. Robotas jį pašalina ir gali skirti baudą.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Pakartotinis (jau {0}), pažymėtas D su 0 taškų: gerai.
 Doppio con punti: deve valere 0.	Pakartotinis su taškais: turi būti 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Atstumas {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Atstumas {0} km neįprastas diapazone {1}: patikrinkite lokatorių {2}.
 Punti scritti {0}, ricalcolati {1}.	Įrašyti taškai {0}, perskaičiuoti {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokatorius {0} niekada nematytas stočiai {1}: paprastai būna {2} ({3} kartus iš {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokatorius žurnale {0}, duomenų bazėse {1}: galima priėmimo klaida.
  (quadrato diverso)	 (kitas kvadratas)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Dažnis {0} kHz yra už visų radijo mėgėjų diapazonų.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP į {
 Indirizzo UDP non valido.	Netinkamas UDP adresas.
 Log di QLog trovato: {0} (schema {1}).	QLog žurnalas rastas: {0} (schema {1}).
 Locatore non valido: {0}	Netinkamas lokatorius: {0}
+fuori dall'orario del contest	ne varžybų laiku
+banda non prevista dal contest	varžybose nenumatytas diapazonas
+QSO col proprio nominativo	QSO su savo paties šaukiniu
+{0}: scritto {1}, trasmesso {2}	{0}: užrašyta {1}, perduota {2}
+confermato	patvirtintas
+non verificabile	nepatikrinama
+nominativo errato	neteisingas šaukinys
+scambio errato	neteisingas kontrolinis numeris
+non nell'altro log	nėra kitame žurnale
+banda diversa	kitas diapazonas
+orario diverso	kitas laikas
+non ammesso	neleidžiama
+{0} — {1}: rapporto del controllo	{0} — {1}: patikros ataskaita
+QSO nel log: {0}	QSO žurnale: {0}
+Punteggio dichiarato: {0}	Deklaruotas rezultatas: {0}
+Punteggio ricalcolato: {0}	Perskaičiuotas rezultatas: {0}
+Punteggio dopo il controllo: {0}	Rezultatas po patikros: {0}
+QSO annullati: {0} ({1} %)	Anuliuoti QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Jūsų šaukinys, kitų nukopijuotas klaidingai
+Caratteri CW copiati male (trasmesso → scritto)	Klaidingai priimti CW ženklai (perduota → įrašyta)
+Righe del log non lette	Neperskaitytos žurnalo eilutės
+{0}: manca il nominativo della stazione	{0}: trūksta stoties šaukinio
+{0}: {1} ha un altro log, vale {2}	{0}: {1} turi kitą žurnalą, galioja {2}
+Banda «{0}» non riconosciuta	Neatpažintas diapazonas «{0}»
+QSO {0}: data/ora non valida	QSO {0}: neteisinga data arba laikas
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nėra nė vieno perskaitomo žurnalo (Cabrillo, EDI ar .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Varžybos neatpažintos ({0}): pasirinkite jas iš sąrašo.
+è di un altro contest ({0})	yra kitų varžybų ({0})
+è di un'altra data ({0})	yra kitos datos ({0})
+{0}: {1} righe non lette	{0}: neperskaitytų eilučių: {1}
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Trūksta IOTA sąrašo (groups.json): salų žemėlapyje nebus. Atsisiunčiama skiltyje Nustatymai › Duomenų bazės.
+Per il confronto servono da 2 a 4 log leggibili.	Palyginimui reikia nuo 2 iki 4 nuskaitomų žurnalų.
+I log sono di contest diversi: non si possono confrontare.	Žurnalai yra skirtingų varžybų: jų palyginti negalima.
+Confronto	Palyginimas
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Rezultatai perskaičiuoti programos, be kryžminio žurnalų tikrinimo.
+Punteggio ora per ora	Rezultatas kas valandą
+QSO accumulati	Sukaupti QSO
+QSO per banda	QSO pagal diapazoną
+Moltiplicatori per banda	Daugikliai pagal diapazoną
+Moltiplicatori mancati	Praleisti daugikliai
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Tie, kuriuos susisiekė bent viena kita stotis, su laiku ir šaukiniu. Viršuje tie, kuriuos turi daugiausia stočių.
+Log ricevuti	Gauta žurnalų
+QSO nei log	QSO žurnaluose
+Nominativi diversi	Skirtingi šaukiniai
+Paesi collegati	Susisiektos šalys
+QSO verificati	Patikrinti QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Rezultatas po žurnalų kryžminės patikros; šalia deklaruotas. Tai nėra oficialus varžybų rezultatas.
+Mappa dei collegamenti	Ryšių žemėlapis
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Užpildyta: susisiekta. Tik kontūras: susisiekta kitame diapazone. Vilkite, kad perslinktumėte; pelės ratuku arba dviem pirštais didinkite.
+QSO per ora	QSO per valandą
+Tutti i log insieme, ore UTC	Visi žurnalai kartu, UTC valandos
+Le prime cinque stazioni	Pirmosios penkios stotys
+Paesi più collegati	Dažniausiai susisiektos šalys
+Caratteri CW copiati male	Klaidingai priimti CW ženklai
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Iš kryžminio visų žurnalų tikrinimo: perduoti šaukiniai ir kontroliniai numeriai ir kaip jie buvo įrašyti.
+Moltiplicatori	Daugikliai
+Ora migliore	Geriausia valanda
+QSO più lontano	Tolimiausias QSO
+Ore UTC, senza doppi	UTC valandos, be pakartotinių
+QSO per continente e banda	QSO pagal žemyną ir diapazoną
+QSO per distanza	QSO pagal atstumą
+QSO più lontani	Tolimiausi QSO
+Controllo	Patikra
+Mostra come tabella	Rodyti kaip lentelę
+Collegato su	Susisiekta
+Manca su	Trūksta
+Paesi DXCC	DXCC šalys
+Quadrati	Kvadratai
+Percorsi	Trasos
+Azimutale dalla stazione	Azimutinė nuo stoties
+Proiezione	Projekcija
+Vista iniziale	Pradinis vaizdas
+Sigla	Kodas
+Moltiplicatore	Daugiklis
+Paese	Šalis
+Dichiarato	Deklaruota
+Annullati	Anuliuoti
+Rivedi il contest	Peržiūrėti varžybų eigą
+Pausa	Pauzė
+Ora UTC	UTC laikas
+Trasmesso	Perduota
+Scritto	Įrašyta
+Volte	Kartai
+Solo suoi	Tik savi
+Pause ≥ 30 min	Pertraukos ≥ 30 min
+Manca a	Trūksta stočiai
+Collegato da	Susisiekė
+Chiaro / scuro	Šviesi / tamsi
+Pagina creata con	Puslapis sukurtas su
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Krantų linijos ir sienos: Natural Earth. Šalys: AD1C cty.dat. Call area: EI8IC ir YA-PROP. Rajonas nustatomas pagal šaukinį.
 l'amplificatore non copre i {0}	stiprintuvas neapima {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} stiprintuvui išskirtas (Nustatymai › Transiveris)
 frequenza fuori dalle bande radioamatoriali	dažnis už radijo mėgėjų diapazonų
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Prisijungta prie {0}:{1}
 Connessione chiusa dal server	Serveris uždarė ryšį
 Errore: {0}	Klaida: {0}
 proposto	pasiūlytas
-confermato	patvirtintas
 fatto	įvykęs
 scaduto	pasibaigęs
 tqsl non parte	tqsl nepasileidžia
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	VHF modulio nustatymai
 automatica (dalla banda)	automatiškai (pagal diapazoną)
 Collega all'avvio	Prisijungti paleidžiant
+Riconosci le frequenze annunciate nei messaggi	Atpažinti žinutėse paskelbtus dažnius
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Dažnį parašiusios stotys atsiranda panadapteryje; jau dirbtos perkeliamos band map. Išjungta: pokalbių tekstas nieko neperkelia.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, prievadas 23000 (kaip NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	prievadas 23001 (laukų protokolas, kaip KST4Contest)
 Quota geometrica (GAlt) se c'è	Geometrinis aukštis (GAlt), jei yra
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta per trumpas
 Master.dta: offset non valido nel bucket {0}	Master.dta: netinkamas poslinkis grupėje {0}
 simulatore IC-7610	IC-7610 simuliatorius
  ({0} utenti)	 (naudotojų: {0})
-Paese	Šalis
 Zona	Zona
 Contea	Apygarda
 Contea/Stato/DX	Apygarda/valstija/DX
@@ -3248,7 +3453,6 @@ Rapporto	Raportas
 Prefisso	Prefiksas
 Regione	Regionas
 Distretto	Apylinkė
-Quadrati	Kvadratai
 Paese DXCC	DXCC šalis
 Anno	Metai
 Classe	Klasė

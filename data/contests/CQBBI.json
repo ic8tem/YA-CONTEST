@@ -1,0 +1,268 @@
+{
+ "id": "CQBBI",
+ "name": "CQ Bande Basse Italia",
+ "altName": "CQBBI",
+ "eligibleCountries": [
+  "I",
+  "IS",
+  "T7",
+  "HV",
+  "1A",
+  "HB"
+ ],
+ "eligibleLabel": "solo Italia, San Marino, Vaticano, SMOM e Svizzera italiana",
+ "cabrillo": "CQBB",
+ "cabrilloV2": true,
+ "sponsor": "Mediterraneo DX Club",
+ "rulesUrl": "https://www.mdxc.org/cqbbi/regolamento/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-31",
+ "when": "secondo weekend completo di gennaio, 13:00–12:59Z",
+ "modes": [
+  "CW",
+  "SSB"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40"
+ ],
+ "dupe": "bandmode",
+ "stationTypes": {
+  "AREA": {
+   "countries": [
+    "I",
+    "IS",
+    "IG9",
+    "IT9",
+    "T7",
+    "HV",
+    "1A",
+    "HB"
+   ]
+  },
+  "IQIY": {
+   "callRegex": "^I[QY]\\d"
+  },
+  "MDXC": {
+   "field": "mdxc",
+   "regex": "^\\d+$"
+  },
+  "P": {
+   "callSuffixes": [
+    "/P"
+   ]
+  }
+ },
+ "sent": {
+  "*": [
+   "rst",
+   "province",
+   "memberOpt"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "RST"
+   },
+   {
+    "id": "prov",
+    "kind": "province",
+    "label": "Provincia",
+    "list": "cqbbi_prov",
+    "listWarnOnly": true
+   },
+   {
+    "id": "mdxc",
+    "kind": "number",
+    "label": "MDXC",
+    "optional": true
+   }
+  ]
+ },
+ "points": [
+  {
+   "when": {
+    "his": "IQIY&MDXC"
+   },
+   "points": 20
+  },
+  {
+   "when": {
+    "his": "IQIY|MDXC"
+   },
+   "points": 10
+  },
+  {
+   "when": {
+    "mode": [
+     "CW"
+    ]
+   },
+   "points": 2
+  },
+  {
+   "when": {
+    "rel": "any"
+   },
+   "points": 1
+  }
+ ],
+ "mults": [
+  {
+   "id": "prov",
+   "source": "rcvd:prov",
+   "per": "bandmode",
+   "label": "Provincia"
+  }
+ ],
+ "notes": "Il numero MDXC ricevuto vale come socio: 10 punti (IQ e IY che lo mandano: 20). Fa fede l'elenco ufficiale dei soci su mdxc.org. Province: TI, GRI, SCV, RSM e SMM valgono come le italiane.",
+ "rules": {
+  "source": "Regolamento CQ Bande Basse Italia 2027, https://www.mdxc.org/cqbbi/regolamento/ e https://www.mdxc.org/cqbbi/la-regola-dei-10-10/, verificato il 2026-12-31",
+  "assistanceFree": true,
+  "forbidden": [
+   {
+    "when": {
+     "his": "!AREA"
+    },
+    "reason": "CQ Bande Basse: valgono solo i QSO con Italia, San Marino, Vaticano, SMOM e Svizzera italiana"
+   }
+  ],
+  "cautions": [
+   {
+    "when": {
+     "his": "P"
+    },
+    "reason": "/P non ammesso: chiedi la call area (es. IZ2KXC/2)"
+   }
+  ],
+  "timing": {
+   "durationHours": 24,
+   "startTimeUtc": "13:00",
+   "bandSessions": [
+    {
+     "band": "160",
+     "maxMinutes": 10,
+     "pauseMinutes": 10
+    }
+   ],
+   "notes": "160 m, regola dei 10 e 10: al massimo 10 minuti dal primo QSO, in qualunque modo, poi almeno 10 minuti senza QSO in 160 (primo QSO alle 18:33, ultimo entro le 18:42, si riprende dalle 18:53). Un QSO su un'altra banda chiude la sessione. I multi rispettano insieme anche i 10 minuti minimi per banda."
+  },
+  "categories": [
+   {
+    "id": "SO-SSB",
+    "label": "Singolo operatore SSB",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB"
+   },
+   {
+    "id": "SO-CW",
+    "label": "Singolo operatore CW",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "CW"
+   },
+   {
+    "id": "SO-MIX",
+    "label": "Singolo operatore misto",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED"
+   },
+   {
+    "id": "MO-MIX",
+    "label": "Multi-operatore misto, un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "MIXED",
+    "tenMinuteRule": true,
+    "notes": "Un solo segnale alla volta, anche su bande diverse; almeno 10 minuti su ogni banda. Le stazioni IQ e IY partecipano solo come multi."
+   },
+   {
+    "id": "MO-SSB",
+    "label": "Multi-operatore SSB, un trasmettitore",
+    "operator": "MULTI-OP",
+    "transmitter": "ONE",
+    "band": "ALL",
+    "mode": "SSB",
+    "tenMinuteRule": true,
+    "notes": "Un solo segnale alla volta, anche su bande diverse; almeno 10 minuti su ogni banda. Le stazioni IQ e IY partecipano solo come multi."
+   },
+   {
+    "id": "SO-40",
+    "label": "Singolo operatore misto 40 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "40M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-80",
+    "label": "Singolo operatore misto 80 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "80M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "SO-160",
+    "label": "Singolo operatore misto 160 m",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "band": "160M",
+    "mode": "MIXED"
+   },
+   {
+    "id": "YL",
+    "label": "Overlay YL",
+    "operator": "SINGLE-OP",
+    "overlay": "YL",
+    "notes": "Un solo overlay; non si vince lo stesso per due anni di fila."
+   },
+   {
+    "id": "ROOKIE",
+    "label": "Overlay Rookies (patente da 3 anni al massimo)",
+    "operator": "SINGLE-OP",
+    "overlay": "ROOKIE",
+    "notes": "Foto della patente a contest@mdxc.org."
+   }
+  ],
+  "segments": [
+   {
+    "band": "160",
+    "minKHz": 1830,
+    "maxKHz": 1850,
+    "forbidden": false,
+    "reason": "In 160 m valgono solo i QSO fra 1830 e 1850 kHz"
+   },
+   {
+    "band": "80",
+    "minKHz": 3500,
+    "maxKHz": 3800,
+    "forbidden": false,
+    "reason": "In 80 m valgono solo i QSO fra 3500 e 3800 kHz"
+   },
+   {
+    "band": "40",
+    "minKHz": 7000,
+    "maxKHz": 7200,
+    "forbidden": false,
+    "reason": "In 40 m valgono solo i QSO fra 7000 e 7200 kHz"
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://www.mdxc.org/cqbbi/",
+   "deadlineDays": 5,
+   "format": "cabrillo",
+   "notes": "Entro le 23:59 UTC di venerdì 15 gennaio 2027; dopo è check log. La categoria si dichiara al caricamento: i QSO fuori categoria valgono 0 punti senza penalità. QSO errato o non verificabile: −2 punti. Autospot ammesso."
+  }
+ }
+}

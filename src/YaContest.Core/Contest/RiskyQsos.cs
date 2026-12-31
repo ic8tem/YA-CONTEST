@@ -66,6 +66,8 @@ public static class RiskyQsos
         var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
         var times = valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).ToDictionary(g => g.Key, g => g.Count());
         var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        // scambi che una stazione manda uguali per tutto il contest: zona, provincia, isola, locatore…
+        var usual = Usual(engine, valid);
         foreach (var q in valid)
         {
             var call = q.Call.Trim().ToUpperInvariant();
@@ -78,7 +80,12 @@ public static class RiskyQsos
                 known = k;
             }
             if (known == false)
+            {
                 reasons.Add(n == 1 ? "unico, non in MASTER.SCP" : $"non in MASTER.SCP (lavorato {n} volte)");
+                // quasi uguale a una stazione collegata più volte: l'errore di copiatura più comune
+                if (n == 1 && times.Where(t => t.Value >= 2 && Math.Abs(t.Key.Length - call.Length) <= 1 && YaContest.Core.Net.CallDistance.Of(t.Key, call) == 1).OrderByDescending(t => t.Value).Select(t => t.Key).FirstOrDefault() is { } near)
+                    reasons.Add($"simile a {near}, collegato {times[near]} volte");
+            }
             else if (known == null && n == 1)
                 reasons.Add("unico (MASTER.SCP non caricato)");
 
@@ -96,6 +103,13 @@ public static class RiskyQsos
                         reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
                 }
             }
+            if (usual.TryGetValue(call, out var ex))
+            {
+                var fs = engine.FieldsFor(call, q.RcvdExch);
+                for (int i = 0; i < fs.Count && i < q.RcvdExch.Length; i++)
+                    if (ex.TryGetValue(fs[i].Id, out var v) && !SameValue(q.RcvdExch[i], v))
+                        reasons.Add($"{(fs[i].Label.Length > 0 ? fs[i].Label : fs[i].Id)} {q.RcvdExch[i]}, negli altri QSO {v}");
+            }
             // VHF: distanza oltre il massimo plausibile per banda e modo (quasi sempre un locatore copiato male)
             if (DistancePlausibility.Check(engine, q) is { } far) reasons.Add(far);
             // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
@@ -103,6 +117,41 @@ public static class RiskyQsos
                 reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
             if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
+        }
+        return res;
+    }
+
+    static bool Constant(string kind) => kind is "cqzone" or "ituzone" or "province" or "section" or "state" or "asc" or "iota" or "locator" or "locator4";
+    static bool SameValue(string a, string b)
+    {
+        a = a.Trim().ToUpperInvariant(); b = b.Trim().ToUpperInvariant();
+        return a == b || a.Length == 0 || int.TryParse(a, out var x) && int.TryParse(b, out var y) && x == y || a.Length >= 4 && b.Length >= 4 && (a.StartsWith(b, StringComparison.Ordinal) || b.StartsWith(a, StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Per ogni stazione collegata più volte con uno scambio che non torna: il valore più frequente di ogni campo fisso. Con
+    /// due soli QSO diversi fra loro non si sa quale sia giusto: vale il secondo, così si segnala il primo e si guardano entrambi.
+    /// </summary>
+    static Dictionary<string, Dictionary<string, string>> Usual(ScoringEngine engine, List<Qso> valid)
+    {
+        var res = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+        if (!engine.Def.Rcvd.Values.Any(l => l.Any(f => Constant(f.Kind)))) return res;
+        foreach (var g in valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).Where(g => g.Count() > 1))
+        {
+            if (g.Key.EndsWith("/M", StringComparison.Ordinal) || g.Key.EndsWith("/MM", StringComparison.Ordinal)) continue;   // chi si muove cambia scambio
+            var seen = new Dictionary<string, List<string>>();
+            foreach (var q in g)
+            {
+                var fs = engine.FieldsFor(g.Key, q.RcvdExch);
+                for (int i = 0; i < fs.Count && i < q.RcvdExch.Length; i++)
+                    if (Constant(fs[i].Kind) && q.RcvdExch[i].Trim().Length > 0) { if (!seen.TryGetValue(fs[i].Id, out var l)) seen[fs[i].Id] = l = new(); l.Add(q.RcvdExch[i].Trim().ToUpperInvariant()); }
+            }
+            foreach (var (id, l) in seen)
+            {
+                if (l.All(v => SameValue(v, l[0]))) continue;
+                var best = l.Select((v, i) => (v, i)).GroupBy(x => x.v).OrderByDescending(x => x.Count()).ThenByDescending(x => x.Max(y => y.i)).First().Key;
+                if (!res.TryGetValue(g.Key, out var d)) res[g.Key] = d = new(); d[id] = best;
+            }
         }
         return res;
     }

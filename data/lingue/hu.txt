@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	A rádió AM-ben maradt: visszaállí
 IOTA ({0} gruppi)	IOTA ({0} csoport)
 {0} — elenco IOTA assente (groups.json)	{0} — hiányzik az IOTA-lista (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Hiányzik az IOTA-lista: töltse le a groups.json és a dxcc_matches_one_iota.json fájlt az iota-world.org oldalról (Downloads), és tegye ide: {0} — Beállítások › Adatbázisok
+fine	vége
+pausa	szünet
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: még 2 perc, utána {1} szünet
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: a szakasz véget ért, vissza ekkor: {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: a szünetnek vége, a sáv újra szabad
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Elfogyott az aktív idő ({0} óra): a mostantól rögzített QSO-k lehet, hogy nem számítanak — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Még {0} perc aktív idő maradt a(z) {1} órából — Ctrl+O: szünetek
 Nessun QSO di prova da archiviare	Nincs archiválandó próba-QSO
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (biztonsági mentés: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO elküldve UDP-n (a QLog magától kihagyja azokat, amelyek már megvannak)
 In trasmissione: QSY bloccato	Adás közben: QSY letiltva
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Felvevő bekapcsolva: minden QSO-hoz hangfájl, a naplón jobb gombbal visszahallgatható
+Registratore: {0}	Felvevő: {0}
+Audio del QSO non salvato: {0}	A QSO hangja nem lett elmentve: {0}
+L'audio di questo QSO è ancora in registrazione	Ennek a QSO-nak a hangja még rögzítés alatt áll
+Nessuna registrazione per questo QSO	Ehhez a QSO-hoz nincs felvétel
+Sta trasmettendo: riascolta dopo	Adás folyik: hallgassa vissza később
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	A kiválasztott kimenet a rádió felé megy: válassza a PC fejhallgatóját itt: Beállítások › Rádió, billentyűző és hang › Hang
+Riascolto non riuscito: {0}	A visszajátszás nem sikerült: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: hiányzik a szerver címe és portjai (Beállítások › Rádió › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: nincs párosítva. Beállítások › Rádió › IP-TRX-CTRL: írja be a szerveren látható számot, és nyomja meg a „Párosítás” gombot
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: a fejhallgató hangja nem érhető el (hiányzik a yadenoise könyvtár); a hang csak a dekóderekhez jut el
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Forgató {0}: {1}
 Rotore: {0}	Forgató: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	A távoli állomás forgatója: az „IP-TRX-CTRL (távoli szerver)” kapcsolat kell hozzá a Beállítások › Rádió alatt
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Forgató {0}: leállítva, a helyzet {1} másodperce nem változik. Ellenőrizze a motort, a féket és az antennát
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: nem mozdul, megismétlem a parancsot
 Rotore {0}: fermato, gira da più di {1} secondi	Forgató {0}: leállítva, több mint {1} másodperce forog
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Forgató {0}: {1}° tiltott szektorban van, vagy az út azon halad át
 Rotore {0}: {1}° è fuori dalla corsa	Forgató {0}: {1}° kívül esik az elfordulási tartományon
@@ -169,6 +183,11 @@ chiuso	lezárva
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: az SDRplay API nincs telepítve (az SDRplay webhelyéről tölthető le)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: kapcsolja be az SDRplayt: Beállítások › Rádió, billentyűző és hang
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (rádió {1} dB, SDR {2} dB, késleltetés {3} ms)
+Spot di questa stazione	Ennek az állomásnak a spotjai
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} itt spottolta Önt: {1}, de Ön itt hív: {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} így spottolta Önt: {1}, itt: {2}. Hibás hívójel, ismételje gyakrabban
+L'RBN ti sente: {0} su {1}, {2} dB	Az RBN hallja Önt: {0} itt: {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} spottolta Önt: {1} {2}
 QSY non fatto: in trasmissione	QSY elmaradt: adás közben
 Sked con {0}	Sked: {0}
 nessun rotore configurato	nincs beállított forgató
@@ -319,8 +338,6 @@ Contest	Verseny
 Banche dati	Adatbázisok
 File di diagnosi salvato: {0}	Diagnosztikai fájl mentve: {0}
 File di diagnosi non creato: {0}	A diagnosztikai fájl nem jött létre: {0}
-Password	Jelszó
-Email	E-mail
 Salva {0}	{0} mentése
 Salvato {0}	{0} mentve
 Importa log Cabrillo o ADIF nel contest aperto	Cabrillo- vagy ADIF-napló importálása a megnyitott versenybe
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	A sorszám sávváltáskor folytatódik.
 Per l'intestazione dei log	A naplók fejlécéhez
 Nome	Név
+Email	E-mail
 Club	Klub
 Operatori (multi-op)	Operátorok (multi-op)
 Sezione del contest (file EDI)	Versenyszekció (EDI-fájl)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Keverés (megtisztított hang, %)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = csak a megtisztított hang (a szavak közti zaj −20…−25 dB, de gyenge jeleknél a beszédből is elvész); 70 (ajánlott) = −10 dB zaj az érthetőség romlása nélkül; 50 = −6 dB.
 Riserva audio (ms)	Hangtartalék (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Nagyobb = kevesebb kiesés a hangban, de több késleltetés. A 30 ms szinte mindig jó.
+Registratore dei QSO	QSO-felvevő
+salva l'audio di ogni QSO, da riascoltare dal log	menti minden QSO hangját, a naplóból visszahallgatható
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	A hangot a fenti bemenetről veszi (vagy a rádió hálózati hangjából). A WAV-fájlok a napló melletti mappában vannak, QSO-nként kb. 0,4 MB. Jobb gomb a naplón: A QSO visszahallgatása.
+Da quanti secondi prima	Hány másodperccel előtte
+Secondi di audio prima della registrazione del QSO nel log.	Ennyi másodperc hang a QSO naplóba rögzítése előtt.
+Fino a quanti secondi dopo	Legfeljebb hány másodperccel utána
+Spazio massimo per ogni log (GB)	Legnagyobb hely naplónként (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	E hely fölött a napló legrégebbi felvételei törlődnek.
 Schermo	Képernyő
 Disegno software	Szoftveres rajzolás
 Disegno software (PC/schede video vecchie)	Szoftveres rajzolás (régi PC-k/videokártyák)
@@ -781,6 +807,11 @@ Colore degli spazi	A szabad helyek színe
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB vagy #RRGGBB, pl. #3338B000 (átlátszó zöld).
 Spazio minimo CW/RTTY/digitali (Hz)	Legkisebb hely CW/RTTY/digitális (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Legkisebb hely SSB/AM/FM (Hz)
+Voci in SSB	Hangok SSB-ben
+segnala «SSB?» dove il panadapter vede una voce	«SSB?» jelzés ott, ahol a panadapter hangot lát
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Csak a spektrumot figyeli, hallgatás nélkül: nyitott panadapter szükséges. A jelre kattintva a rádió arra a frekvenciára áll.
+Il segno SSB? svanisce dopo (s)	Az SSB? jel ennyi idő után tűnik el (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Másodpercek az utolsó hang óta; visszatér, ha valaki újra megszólal.
 Altri programmi	Más programok
 Messaggi UDP come N1MM	N1MM-szerű UDP-üzenetek
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo és spotok (a QSO-k a lenti küldési utakon mennek ki)
@@ -894,7 +925,7 @@ Regole di trasmissione	Adási szabályok
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatikus = a megnyitott verseny kiírása és a kategória szerint (multi-single, multi-two, multi-multi).{0} A többi lehetőség egy adott szabályt kényszerít ki.
 Trasmettitore	Adó
 Macro e messaggi vocali	Makrók és hangüzenetek
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0}-makrók  ·  * = saját hívójel, ! = az ő hívójele, # = sorszám, {EXCH} = versenyszám, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0}-makrók  ·  * = saját hívójel, ! = az ő hívójele, # = sorszám, {EXCH} = versenyszám, {LOG} = rögzíti a QSO-t, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < gyorsabb, > lassabb
 A capo automatico	Automatikus sortörés
 A capo prima e dopo ogni macro RTTY (consigliato)	Sortörés minden RTTY-makró előtt és után (ajánlott)
@@ -916,6 +947,8 @@ File WAV	WAV-fájl
 Il file scelto viene copiato nella cartella WAV: {0}	A kiválasztott fájl a WAV mappába másolódik: {0}
 composta	összerakott
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Összerakott hang: a fájl után a hívójel betűnként bemondva, a „voce” mappa felvételeivel
+registra	rögzít
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: a gomb elküldi az üzenetet és rögzíti a QSO-t (WAV-fájl nélkül is, ha a köszönést élőszóban mondja)
 Scegli il file WAV	WAV-fájl kiválasztása
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Próbahallgatás az alapértelmezett hangkártyán, PTT nélkül, az itt megadott hangerővel, szűrővel és kompresszorral
 Ascolto non riuscito: {0}	A meghallgatás nem sikerült: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Betűk, számjegyek, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	a naplóra, fülre vagy térképre kattintás után visszatérnek a hívójelmezőbe
 Tasti rapidi	Gyorsbillentyűk
 Informazioni e crediti	Névjegy és köszönetnyilvánítás
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — naplózóprogram rövidhullámú és URH-versenyekhez.\nSzabad szoftver: GNU General Public License v3.0 vagy újabb. Garancia nélkül.\n\nKÖSZÖNETNYILVÁNÍTÁS\n• RTTY-motor: IonoTTY, OK2ZAW (GPL-3). C dekóder: DeepRTTY, e04, az IonoSpotterhez hasonlóan futtatva (GPL-3).\n• CW-dekóder: CWKey, IZ0JNY (GPL-3), IC8TEM közreműködésével; DeepCW hálózat, e04 (MIT).\n• Forgatók és CALL3: ötletek és meghajtók IC8TEM YA-ROT programjából (GPL-3).\n• CAT és forgatók: Hamlib (LGPL-2.1).\n• Hang: miniaudio (közkincs / MIT-0).\n• Zajcsökkentés SSB-ben: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, RNNOISE-BSD.txt fájl).\n• cty.dat: AD1C, www.country-files.com.\n• Felület: Avalonia (MIT). Betűtípusok: Inter és Roboto Mono (SIL Open Font License).\n• Versenyszabályok: a szervezők hivatalos versenykiírásaiból (lásd docs/CONTEST.md).\n• Ihletforrások: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Köszönet: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nAz „ellenőrizendő” jelölésű definíciókat versenyben való használat előtt össze kell vetni a hivatalos versenykiírással.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — naplózóprogram rövidhullámú és URH-versenyekhez.\nSzabad szoftver: GNU General Public License v3.0 vagy újabb. Garancia nélkül.\n\nKÖSZÖNETNYILVÁNÍTÁS\n• RTTY-motor: IonoTTY, OK2ZAW (GPL-3). C dekóder: DeepRTTY, e04, az IonoSpotterhez hasonlóan futtatva (GPL-3).\n• CW-dekóder: CWKey, IZ0JNY (GPL-3), IC8TEM közreműködésével; DeepCW hálózat, e04 (MIT).\n• Forgatók és CALL3: ötletek és meghajtók IC8TEM YA-ROT programjából (GPL-3).\n• CAT és forgatók: Hamlib (LGPL-2.1).\n• Hang: miniaudio (közkincs / MIT-0).\n• Zajcsökkentés SSB-ben: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org és Mozilla (BSD-3-Clause, RNNOISE-BSD.txt fájl).\n• cty.dat: AD1C, www.country-files.com.\n• Térképek: Natural Earth (közkincs). Call area: IC8TEM YA-PROP programja (GPL-3) és Tim Makins EI8IC webhelye.\n• Felület: Avalonia (MIT). Betűtípusok: Inter és Roboto Mono (SIL Open Font License).\n• Versenyszabályok: a szervezők hivatalos versenykiírásaiból (lásd docs/CONTEST.md).\n• Ihletforrások: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Köszönet: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nAz „ellenőrizendő” jelölésű definíciókat versenyben való használat előtt össze kell vetni a hivatalos versenykiírással.
 RBN digitali	RBN digitális
 Regolamenti cambiati	Megváltozott versenykiírások
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Eddig még nem volt ellenőrzés: Súgó › Versenykiírások ellenőrzése most (első alkalommal csak a kiinduló állapotot rögzíti).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makró {0} {1}
 Etichetta del pulsante	A gomb felirata
 File WAV (copiato nella cartella WAV)	WAV-fájl (a WAV mappába másolva)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Próbahallgatás az alapértelmezett hangkártyán, PTT nélkül
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = saját hívójel · ! = az ő hívójele · # = sorszám · {EXCH} = versenyszám · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Rögzíti a QSO-t is ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = saját hívójel · ! = az ő hívójele · # = sorszám · {EXCH} = versenyszám · {LOG} = rögzíti a QSO-t · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < gyorsabb · > lassabb
  · {CR} = a capo	 · {CR} = sortörés
 Tutte le macro…	Minden makró…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Nincs hiba.
 Tutte le bande	Minden sáv
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Kattintás: kijelöli a QSO-t a naplóban (módosítás: dupla kattintás a naplóban)
 {0} s  bianco {1}%	{0} s  fehér {1}%
+Dove mi sentono (RBN)	Hol hallanak (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	A cluster nincs csatlakoztatva: válasszon RBN-spotokat küldő csomópontot a Beállítások › Hálózat alatt.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Az utolsó 15 percben egyetlen skimmer sem hallotta Önt. Hívjon CQ-t CW-ben vagy RTTY-ben, és ellenőrizze, hogy a csomópont küld-e RBN-spotokat.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Az Önt az utolsó 15 percben halló skimmerek és a jelerősség mediánja; az oszlopok az utolsó 3 órát mutatják. Egy skimmer ugyanazt a spotot csak kb. 10 percenként ismétli meg.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} billentyű)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: az Enter a QSO szakaszának megfelelő üzenetet küldi, a végén pedig rögzít. Kikapcsolva: az Enter csak rögzít
+ESM acceso: Invio manda i messaggi e registra	ESM be: az Enter üzeneteket küld és rögzít
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM ki: az Enter rögzíti a QSO-t, ha a versenyszám teljes
+scambio incompleto: messaggio non mandato e QSO non registrato	hiányos versenyszám: az üzenet nem lett elküldve, a QSO nem lett rögzítve
 In fonia chiedi i QTC a voce	Fóniában szóban kérje a QTC-ket
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? még {0} lehetséges: {2} — Ctrl+Z: vétel, Shift+Alt+Q: „QTC?” kérése
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: {0} adható át: {1} — Ctrl+Z előkészíti a sorozatot
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	A verseny másolása az állomásnapló
 Invia tutto il log a Club Log	A teljes napló elküldése a Club Lognak
 Invia tutto il log a QLog	A teljes napló elküldése a QLognak
 Verifica del regolamento…	Szabályzat-ellenőrzés…
+Statistiche e verifica dei log…	Statisztika és naplóellenőrzés…
 Esci	Kilépés
 Modifica	Szerkesztés
 Annulla ultima modifica al log	A napló utolsó módosításának visszavonása
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Megjegyzés a folyamatban lévő QSO-hoz…
 Mappa nei contest VHF: {0} — cambia	Térkép URH-versenyekben: {0} — módosítás
 Visualizza	Nézet
 Moltiplicatori per banda e per modo…	Szorzók sávonként és üzemmódonként…
+Aperture di banda (dagli spot)…	Sávnyitások (spotok alapján)…
+Dove mi sentono (RBN)…	Hol hallanak (RBN)…
 Ore di attività e pause…	Aktív órák és szünetek…
 Andamento del rate…	A rate alakulása…
 Band map: mostra / nascondi	Sávtérkép: mutatás / elrejtés
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Kijelölt QSO módosítása
 Cancella QTC selezionato	Kijelölt QTC törlése
 Conta di nuovo il QSO selezionato	A kijelölt QSO újra számítson
 Non contare il QSO selezionato (X-QSO)	A kijelölt QSO ne számítson (X-QSO)
+■ Ferma il riascolto	■ Visszajátszás leállítása
+▶ Riascolta questo QSO	▶ A QSO visszahallgatása
+Apri la cartella delle registrazioni	A felvételek mappájának megnyitása
    (non previsto dal regolamento: QSO a 0 punti)	   (a versenykiírásban nem szerepel: 0 pontos QSO-k)
 Tema	Téma
   (scuro)	  (sötét)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY és hang
 Cluster, rete e multi-operatore	Cluster, hálózat és több operátor
 Panadapter e skimmer	Panadapter és skimmer
 Contest, salvataggio e avvio	Verseny, mentés és indítás
+Tutti gli spot e la band map	Minden spot és a band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Részletes napló bekapcsolva: ismételd meg a hibát, majd Súgó › Diagnosztikai fájl létrehozása
 Registro dettagliato spento	Részletes napló kikapcsolva
 Cancella il registro	A napló törlése
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Szünet hozzáadása
 Modifica pausa	Szünet módosítása
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Kezdet és vég UTC-ben, kötőjellel elválasztva: „nn/hh óó:pp - nn/hh óó:pp” (vagy csak „óó:pp - óó:pp”). Üres vég = folyamatban lévő szünet. Pontosvessző után megjegyzés írható.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Érvénytelen szünet: a formátum „nn/hh óó:pp - nn/hh óó:pp”
+Aperture di banda (dagli spot)	Sávnyitások (spotok alapján)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	A cluster nincs csatlakoztatva: spotok nélkül nincs mit mutatni.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Hiányzik az állomás hívójele: nem tudni, melyik földrészről hallgat.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Innen hallott különböző állomások az utolsó 10 percben: {0}; az oszlopok az utolsó 3 órát mutatják. Kiemelve: nyitott sáv (legalább {1} állomás).
 Elenco	Lista
 Tara qui	Kalibrálás itt
 Riapri	Újranyitás
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate: utols
 Ingrandisci (anche Ctrl + rotella)	Nagyítás (Ctrl + görgő is)
 Riduci (anche Ctrl + rotella)	Kicsinyítés (Ctrl + görgő is)
 Filtri	Szűrők
+Mostra i collegati sulla loro frequenza	A megdolgozottak mutatása a frekvenciájukon
+Tieni i collegati per	A megdolgozottak megtartása
+30 minuti	30 perc
+1 ora	1 óra
+2 ore	2 óra
+tutto il contest	az egész verseny alatt
+Segnala le voci viste sul panadapter (SSB?)	A panadapteren látott hangok jelzése (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Figyelmeztessen, ha spottolnak (hibás frekvenciával vagy hívójellel is)
+Scarta gli spot FT8 e FT4	Az FT8 és FT4 spotok eldobása
 Nascondi i doppi	Duplák elrejtése
 Nascondi i già collegati (banda e modo)	A már megdolgozottak elrejtése (sáv és üzemmód)
 Solo moltiplicatori	Csak szorzók
@@ -1852,6 +1914,39 @@ Radio remota	Távoli rádió
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Antennahangoló: a rádió nem jelzi, vagy a szerver 0.6.3-nál régebbi
 Accordatore d'antenna inserito: clic per escluderlo	Antennahangoló bekapcsolva: kattintson a kiiktatásához
 Accordatore d'antenna escluso: clic per inserirlo	Antennahangoló kiiktatva: kattintson a bekapcsolásához
+Il contest aperto	A megnyitott verseny
+Una cartella di log (Cabrillo, EDI, .yalog)	Naplómappa (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Ugyanazon verseny 2–4 naplójának összehasonlítása (saját vagy másoké)
+Una pagina per ogni stazione	Állomásonként egy oldal
+Crea le pagine	Oldalak készítése
+Apri la pagina	Az oldal megnyitása
+Statistiche e verifica dei log	Statisztika és naplóellenőrzés
+Riconosci dai log	Felismerés a naplókból
+Scegli…	Tallózás…
+Cartella coi log del contest	A verseny naplóit tartalmazó mappa
+Cartella dei log:	Naplómappa:
+Contest:	Verseny:
+Inizio del contest (UTC):	A verseny kezdete (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Üresen = az időn kívüli QSO-kat nem ellenőrzi.
+Differenza d'orario (min):	Időeltérés (perc):
+Ammessa fra i due log.	A két napló között megengedett.
+Penalità per QSO errato:	Büntetés hibás QSO-ért:
+Punti tolti in più, in multipli di quelli del QSO.	Pluszban levont pontok, a QSO pontjainak többszöröseként.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Minden QSO-t megkeres az ellenállomás naplójában. A hibajelentések a „rapporti-privati” mappába kerülnek: ne tegye közzé, mindenkinek a sajátját küldje el.
+Scegli i log…	Naplók kiválasztása…
+Da 2 a 4 log dello stesso contest	Ugyanazon verseny 2–4 naplója
+Log da confrontare:	Összehasonlítandó naplók:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Például a tavalyi sajátja vagy egy barátjáé.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Az oldal az összehasonlított naplók hívójeleit és időpontjait tartalmazza: ha nem a sajátjai, csak a készítőik hozzájárulásával tegye közzé.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Az oldalak internet nélkül is megnyílnak, és változtatás nélkül feltölthetők bármely tárhelyre. Nem tartalmaznak e-mail-címet, postacímet vagy pontos lokátort, csak a négyzetet (JN70).
+Scegli almeno due log.	Válasszon legalább két naplót.
+Confronto dei log in corso…	A naplók összehasonlítása folyamatban…
+Pagina pronta: {0}. {1}.	Az oldal elkészült: {0}. {1}.
+Scegli prima la cartella dei log.	Előbb válassza ki a naplómappát.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Érvénytelen kezdődátum: így írja: 2027-01-09 12:00.
+Controllo dei log in corso…	Naplók ellenőrzése folyamatban…
+Pagina pronta: {0} QSO.	Az oldal elkészült: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Az oldalak elkészültek: {0} napló, {1} QSO, {2} törölve. {3}.
 Il contest è iniziato	A verseny elkezdődött
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	A naplóban {0} a kezdet ({1} UTC) előtt.\n\nArchiváláskor kikerülnek a naplóból, és a sorszám 001-től újraindul. A napló teljes másolata a lemezen marad, az eredeti mellett. A kezdet utáni QSO-k a naplóban maradnak a már leadott sorszámmal.
 c'è 1 QSO fatto	1 QSO van
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Útmutató: a panelről szóló fejezet
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Kattintás a két nyom közé félútra = hangolás (AFC ±60 Hz-en belül) · kattintás egy hangra = némítja, ha QRM van rajta (újra vagy középen = visszaveszi) · jobb gomb = HAM hangok · görgő = szélesség · Ctrl+görgő = fényerő · Shift+görgő = kontraszt
 in ascolto	hallgatás
 non collegabile	nem dolgozható meg
+{0} m: fino alle {1} ({2})	{0} m: eddig: {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: szünet eddig: {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (a nap még nincs kitűzve)
 {0} (passata)	{0} (elmúlt)
 solo stazioni di {0}	csak innen való állomások: {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (adónként)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Sávváltások naptári óránként, legfeljebb: {0}{1}
  per trasmettitore	 (adónként)
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: legfeljebb {1} perc az első QSO-tól, utána {2} perc szünet; egy másik sávon készült QSO lezárja a szakaszt
 Limiti provvisori: da confermare sul regolamento ufficiale	Ideiglenes korlátok: a hivatalos versenykiírásban ellenőrizendők
-pausa	szünet
 oltre le {0} pause ammesse	a megengedett {0} szüneten felül
 troppo corta (meno di {0} minuti)	túl rövid ({0} percnél kevesebb)
 inizio	kezdet
 prima del primo QSO	az első QSO előtt
 prima del primo QSO, troppo corta	az első QSO előtt, túl rövid
-fine	vége
 dopo l'ultimo QSO	az utolsó QSO után
 dopo l'ultimo QSO, troppo corta	az utolsó QSO után, túl rövid
 pausa in corso, già valida	folyamatban lévő szünet, már érvényes
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	{0}. sor: {1} nincs a MASTER.SCP-ben
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	{0}. sor: a(z) {1} {2} QSO már át lett adva QTC-ként
 unico, non in MASTER.SCP	egyedi, nincs a MASTER.SCP-ben
 non in MASTER.SCP (lavorato {0} volte)	nincs a MASTER.SCP-ben ({0} alkalommal megdolgozva)
+simile a {0}, collegato {1} volte	hasonló ehhez: {0}, {1} alkalommal megdolgozva
 unico (MASTER.SCP non caricato)	egyedi (a MASTER.SCP nincs betöltve)
 zona {0} {1}, attesa {2} ({3})	{0}-zóna {1}, várt {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, a többi QSO-ban {2}
 sezione {0}, attesa {1} ({2})	szekció: {0}, várt {1} ({2})
 {0} {1} non in elenco	{0} {1} nincs a listában
 sezione	szekció
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategória: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	A „{0}” kategória nem felel meg a verseny egyik kategóriájának sem: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Adott teljesítmény {0} W, kategória: {1} (max. {2} W): ellenőrizze a teljesítményt az állomás adataiban vagy a kategóriát ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} nem megengedett QSO: {1} (pl. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} ellenőrizendő QSO: {1} (pl. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO a szegmensen kívül: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Aktív idő: {0} óra{1}, {2} legalább {3} perces szünet{4}.
  su {0} ammesse	 (megengedett: {0})
 , {0} periodi di attività	, {0} aktív időszak
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: a(z) {1} perces szakaszok és a(z) {2} perces szünetek betartva.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO a {2} perces kötelező szünet alatt (pl. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Egy operátor: {0} QSO váltakozik két sáv között ugyanabban a percben, mintha egyszerre két sávon folyna az adás (pl. {1}). Az egyedüli operátor bármikor válthat sávot, de egyszerre csak egy sávon dolgozhat.
 Regola dei 10 minuti rispettata.	A 10 perces szabály betartva.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 perces szabály: {0} QSO másik sávon a 10 perc letelte előtt (pl. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Több mint {0} sávváltás {1}
  entro {0} giorni dalla fine	 a befejezés után {0} napon belül
 Invio del log ({0}): {1} {2}.{3}	A napló beküldése ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	a versenykiírás szerint nem megengedett QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m kötelező szünetben eddig: {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz a versenyen kívül
 {0} ammesso solo in {1}	{0} csak itt megengedett: {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} állomásnak sorszámot kellene adnia, nem ezt: „{1}” — a beírt érték elfogadva
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Nem támogatott UDC-szorzó: {0} (
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	A távolságtáblás PointsPerContact nincs konvertálva ({0}): IARU km-alapú számítás beállítva, ellenőrizendő.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: nem konvertált elem: '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	A PointsPerContact nincs konvertálva: {0}. 1 pont lett használva.
+Password	Jelszó
 Riga {0}: QTC non valido	{0}. sor: érvénytelen QTC
 QSO con troppo pochi campi	túl kevés mezőt tartalmazó QSO
 data/ora non valida	érvénytelen dátum/idő
 nominativo corrispondente non trovato	az ellenállomás hívójele nem található
 Nota	Megjegyzés
 2 cifre (fonia)	2 számjegy (fónia)
-3 cifre (CW)	3 számjegy (CW)
+3 cifre (CW, RTTY)	3 számjegy (CW, RTTY)
 {0} cifre	{0} számjegy
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	a(z) {0} üzemmódkódhoz adott RST: {1}, vett RST: {2} kell, a naplóban „{3}” és „{4}” áll
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Az állomás lokátora sávonként eltér ({0}): az IARU 1. régió versenyein az egész verseny alatt egyetlen lokátorból kell dolgozni.
 Nominativo della stazione diverso fra le bande ({0}).	Az állomás hívójele sávonként eltér ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Sávonként eltérő lokátor: {0}. A robotok összevetik a naplókat: ellenőrizze, melyik a helyes.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Majdnem azonos ezzel: {0}, ugyanabból a lokátorból ({1}) megdolgozva: nem rosszul vették az egyiket?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Hiányzik a „[Remarks]” sor a QSO-k előtt: egyes robotok üresen is megkövetelik.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Üres sorok a fejlécben: egyes robotok ott megállnak.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75 karakternél hosszabb sorok ({0}): a formátum 75-öt enged, a többi elveszhet.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	A fájlban nem megengedett karakterek ({0}), sorok: {1}; „?” lesz belőlük.
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Ékezetes betűk vagy különleges jelek ezekben a sorokban: {0}. Egyes robotok rosszul olvassák, jobb ékezet nélkül.
+«{0}» compare {1} volte nell'intestazione.	„{0}” {1} alkalommal szerepel a fejlécben.
+Parole chiave non previste nell'intestazione: {0}.	Nem várt kulcsszavak a fejlécben: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	A fejléc sorrendje eltér a formátumétól („{0}” „{1}” után).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Hiányzik az első sor, a „[REG1TEST;1]”: a robot nem ismeri fel a fájlt.
 Manca il nominativo della stazione (PCall).	Hiányzik az állomás hívójele (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Az állomás hívójele érvénytelen: „{0}” (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Üres hívójel.
 Nominativo «{0}» non ha la forma di un nominativo.	„{0}” nem hívójel formájú.
 QSO con il proprio nominativo.	QSO a saját hívójellel.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	A hívójel („{0}”) lokátor formájú: felcserélt mezők?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} karakteres hívójel: a formátum 14-et enged.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Még nem látott hívójel; innen: {0} ez ismert: {1}. Rosszul vették?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Jelöletlen dupla: {0} ezen a sávon már szerepelt: {1}. A robot törli, és büntetést adhat érte.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Dupla (már szerepelt: {0}), D jelöléssel, 0 ponttal: rendben.
 Doppio con punti: deve valere 0.	Pontot kapott dupla: 0 pontot kell érnie.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Távolság: {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Szokatlan távolság: {0} km itt: {1}. Ellenőrizze a lokátort: {2}.
 Punti scritti {0}, ricalcolati {1}.	Beírt pont {0}, újraszámolva {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	A(z) {0} lokátor még nem fordult elő ennél: {1}; általában {2} ({4} esetből {3}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokátor a naplóban {0}, az adatbázisokban {1}: lehetséges vételi hiba.
  (quadrato diverso)	 (más négyzet)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	A(z) {0} kHz minden rádióamatőr sávon kívül esik.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP ide:
 Indirizzo UDP non valido.	Érvénytelen UDP-cím.
 Log di QLog trovato: {0} (schema {1}).	QLog-napló megtalálva: {0} (séma: {1}).
 Locatore non valido: {0}	Érvénytelen lokátor: {0}
+fuori dall'orario del contest	a verseny idején kívül
+banda non prevista dal contest	a versenyben nem szereplő sáv
+QSO col proprio nominativo	QSO saját hívójellel
+{0}: scritto {1}, trasmesso {2}	{0}: beírva {1}, leadva {2}
+confermato	megerősített
+non verificabile	nem ellenőrizhető
+nominativo errato	hibás hívójel
+scambio errato	hibás versenyszám
+non nell'altro log	nincs a másik naplóban
+banda diversa	eltérő sáv
+orario diverso	eltérő időpont
+non ammesso	nem megengedett
+{0} — {1}: rapporto del controllo	{0} — {1}: ellenőrzési jelentés
+QSO nel log: {0}	QSO a naplóban: {0}
+Punteggio dichiarato: {0}	Bejelentett pontszám: {0}
+Punteggio ricalcolato: {0}	Újraszámolt pontszám: {0}
+Punteggio dopo il controllo: {0}	Ellenőrzés utáni pontszám: {0}
+QSO annullati: {0} ({1} %)	Törölt QSO-k: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Az Ön hívójele, ahogy mások hibásan vették
+Caratteri CW copiati male (trasmesso → scritto)	Rosszul vett CW-karakterek (leadva → beírva)
+Righe del log non lette	A napló be nem olvasott sorai
+{0}: manca il nominativo della stazione	{0}: hiányzik az állomás hívójele
+{0}: {1} ha un altro log, vale {2}	{0}: {1} másik naplót is küldött, ez számít: {2}
+Banda «{0}» non riconosciuta	Ismeretlen sáv: „{0}”
+QSO {0}: data/ora non valida	QSO {0}: érvénytelen dátum/idő
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nincs egyetlen olvasható napló sem (Cabrillo, EDI vagy .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Ismeretlen verseny ({0}): válassza ki a listából.
+è di un altro contest ({0})	másik verseny naplója ({0})
+è di un'altra data ({0})	más dátumú ({0})
+{0}: {1} righe non lette	{0}: {1} be nem olvasott sor
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Hiányzik az IOTA-lista (groups.json): a szigetek nem lesznek a térképen. Itt tölthető le: Beállítások › Adatbázisok.
+Per il confronto servono da 2 a 4 log leggibili.	Az összehasonlításhoz 2–4 olvasható napló kell.
+I log sono di contest diversi: non si possono confrontare.	A naplók különböző versenyekből származnak: nem hasonlíthatók össze.
+Confronto	Összehasonlítás
+Punteggi ricalcolati dal programma, senza incrocio dei log.	A program által újraszámolt pontszámok, a naplók keresztellenőrzése nélkül.
+Punteggio ora per ora	Pontszám óráról órára
+QSO accumulati	QSO összesítve
+QSO per banda	QSO sávonként
+Moltiplicatori per banda	Szorzók sávonként
+Moltiplicatori mancati	Kimaradt szorzók
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Amelyeket legalább egy másik állomás megdolgozott, időponttal és hívójellel. Elöl azok, amelyek a legtöbb állomásnál megvannak.
+Log ricevuti	Beérkezett naplók
+QSO nei log	QSO a naplókban
+Nominativi diversi	Különböző hívójelek
+Paesi collegati	Megdolgozott országok
+QSO verificati	Ellenőrzött QSO-k
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	A naplók keresztellenőrzése utáni pontszám; mellette a bejelentett. Ez nem a verseny hivatalos eredménye.
+Mappa dei collegamenti	Az összeköttetések térképe
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Kitöltve: megdolgozva. Csak körvonal: másik sávon megdolgozva. Húzással mozgatható, görgővel vagy két ujjal nagyítható.
+QSO per ora	QSO óránként
+Tutti i log insieme, ore UTC	Az összes napló együtt, UTC-órák
+Le prime cinque stazioni	Az első öt állomás
+Paesi più collegati	Leggyakrabban megdolgozott országok
+Caratteri CW copiati male	Rosszul vett CW-karakterek
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Az összes napló keresztellenőrzéséből: a leadott hívójelek és csereadatok, és hogy hogyan írták be őket.
+Moltiplicatori	Szorzók
+Ora migliore	Legjobb óra
+QSO più lontano	Legtávolabbi QSO
+Ore UTC, senza doppi	UTC-órák, duplák nélkül
+QSO per continente e banda	QSO földrészenként és sávonként
+QSO per distanza	QSO távolság szerint
+QSO più lontani	Legtávolabbi QSO-k
+Controllo	Ellenőrzés
+Mostra come tabella	Megjelenítés táblázatként
+Collegato su	Megdolgozva ezen
+Manca su	Hiányzik ezen
+Paesi DXCC	DXCC-országok
+Quadrati	Négyzetek
+Percorsi	Útvonalak
+Azimutale dalla stazione	Azimutális az állomástól
+Proiezione	Vetület
+Vista iniziale	Kezdőnézet
+Sigla	Rövidítés
+Moltiplicatore	Szorzó
+Paese	Ország
+Dichiarato	Bejelentett
+Annullati	Törölt
+Rivedi il contest	Verseny visszajátszása
+Pausa	Szünet
+Ora UTC	UTC-idő
+Trasmesso	Leadva
+Scritto	Beírva
+Volte	Alkalom
+Solo suoi	Csak nála
+Pause ≥ 30 min	Szünetek ≥ 30 perc
+Manca a	Ennek hiányzik:
+Collegato da	Megdolgozta
+Chiaro / scuro	Világos / sötét
+Pagina creata con	Az oldalt készítette:
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Partvonalak és határok: Natural Earth. Országok: AD1C cty.dat fájlja. Call area: EI8IC és YA-PROP. A körzet a hívójelből származik.
 l'amplificatore non copre i {0}	az erősítő nem támogatja ezt a sávot: {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} kizárva az erősítőből (Beállítások › Rádió)
 frequenza fuori dalle bande radioamatoriali	rádióamatőr sávokon kívüli frekvencia
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Csatlakozva ide: {0}:{1}
 Connessione chiusa dal server	A szerver lezárta a kapcsolatot
 Errore: {0}	Hiba: {0}
 proposto	javasolt
-confermato	megerősített
 fatto	kész
 scaduto	lejárt
 tqsl non parte	a tqsl nem indul el
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	A panada
 Impostazioni del modulo VHF	A VHF-modul beállításai
 automatica (dalla banda)	automatikus (a sávból)
 Collega all'avvio	Csatlakozás induláskor
+Riconosci le frequenze annunciate nei messaggi	Az üzenetekben bejelentett frekvenciák felismerése
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	A frekvenciát író állomások megjelennek a panadapteren; a már megdolgozottak a band mapen kerülnek át. Kikapcsolva: a chat szövege semmit sem mozdít el.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, 23000-es port (mint az NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	23001-es port (mezős protokoll, mint a KST4Contest)
 Quota geometrica (GAlt) se c'è	Geometriai magasság (GAlt), ha van
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	a Master.dta túl rövid
 Master.dta: offset non valido nel bucket {0}	Master.dta: érvénytelen eltolás ebben a bucketben: {0}
 simulatore IC-7610	IC-7610-szimulátor
  ({0} utenti)	 ({0} felhasználó)
-Paese	Ország
 Zona	Zóna
 Contea	Megye
 Contea/Stato/DX	Megye/Állam/DX
@@ -3248,7 +3453,6 @@ Rapporto	Riport
 Prefisso	Prefix
 Regione	Régió
 Distretto	Körzet
-Quadrati	Négyzetek
 Paese DXCC	DXCC-ország
 Anno	Év
 Classe	Osztály

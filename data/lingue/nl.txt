@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	De radio was in AM blijven staan: ter
 IOTA ({0} gruppi)	IOTA ({0} groepen)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lijst ontbreekt (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lijst ontbreekt: download groups.json en dxcc_matches_one_iota.json van iota-world.org (Downloads) en zet ze in {0} — Instellingen › Databases
+fine	einde
+pausa	pauze
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: nog 2 minuten, daarna {1} pauze
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: sessie voorbij, terug om {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: pauze voorbij, de band is weer vrij
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Activiteitsuren op ({0} u): QSO's vanaf nu tellen mogelijk niet mee — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Nog {0} minuten activiteit over van {1} uur — Ctrl+O voor de pauzes
 Nessun QSO di prova da archiviare	Geen test-QSO's om te archiveren
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (reservekopie: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO's via UDP verstuurd (QLog slaat zelf over wat het al heeft)
 In trasmissione: QSY bloccato	Bezig met zenden: QSY geblokkeerd
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Recorder aan: voor elke QSO een audiobestand, terug te luisteren met de rechtermuisknop op het log
+Registratore: {0}	Recorder: {0}
+Audio del QSO non salvato: {0}	Audio van de QSO niet opgeslagen: {0}
+L'audio di questo QSO è ancora in registrazione	De audio van deze QSO wordt nog opgenomen
+Nessuna registrazione per questo QSO	Geen opname voor deze QSO
+Sta trasmettendo: riascolta dopo	Er wordt gezonden: luister later terug
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	De gekozen uitgang is die naar de radio: kies de hoofdtelefoon van de pc in Instellingen › Radio, keyer en audio › Audio
+Riascolto non riuscito: {0}	Terugluisteren mislukt: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: adres en poorten van de server ontbreken (Instellingen › Radio › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: niet gekoppeld. Instellingen › Radio › IP-TRX-CTRL: typ het nummer dat de server toont en druk op «Koppelen»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: audio in de hoofdtelefoon niet beschikbaar (bibliotheek yadenoise ontbreekt); de audio gaat alleen naar de decoders
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor van het externe station: hiervoor is de verbinding «IP-TRX-CTRL (externe server)» in Instellingen › Radio nodig
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: gestopt, de positie verandert al {1} seconden niet. Controleer motor, rem en antenne
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: beweegt niet, ik herhaal het commando
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: gestopt, draait al langer dan {1} seconden
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° ligt in een verboden sector, of de weg erheen loopt erdoor
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° ligt buiten het draaibereik
@@ -169,6 +183,11 @@ chiuso	gesloten
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay-API niet geïnstalleerd (te downloaden van de site van SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: zet de SDRplay aan in Instellingen › Radio, keyer en audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, vertraging {3} ms)
+Spot di questa stazione	Spot van dit station
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} heeft je gespot op {1}, maar je roept op {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} heeft je gespot als {1} op {2}: verkeerde roepnaam, herhaal hem vaker
+L'RBN ti sente: {0} su {1}, {2} dB	Het RBN hoort je: {0} op {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} heeft je gespot op {1} {2}
 QSY non fatto: in trasmissione	QSY niet uitgevoerd: bezig met zenden
 Sked con {0}	Sked met {0}
 nessun rotore configurato	geen rotor ingesteld
@@ -319,8 +338,6 @@ Contest	Contest
 Banche dati	Databases
 File di diagnosi salvato: {0}	Diagnosebestand opgeslagen: {0}
 File di diagnosi non creato: {0}	Diagnosebestand niet gemaakt: {0}
-Password	Wachtwoord
-Email	E-mail
 Salva {0}	{0} opslaan
 Salvato {0}	{0} opgeslagen
 Importa log Cabrillo o ADIF nel contest aperto	Cabrillo- of ADIF-log importeren in de geopende contest
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Het nummer loopt door als je van band wisselt.
 Per l'intestazione dei log	Voor de header van de logs
 Nome	Naam
+Email	E-mail
 Club	Club
 Operatori (multi-op)	Operators (multi-op)
 Sezione del contest (file EDI)	Sectie van de contest (EDI-bestand)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Menging (% opgeschoonde audio)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = alleen opgeschoonde audio (ruis tussen de woorden −20…−25 dB, maar bij zwakke signalen gaat stem verloren); 70 (aanbevolen) = ruis −10 dB zonder verlies van verstaanbaarheid; 50 = −6 dB.
 Riserva audio (ms)	Audiobuffer (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Hoger = minder gaten in de audio maar meer vertraging. 30 ms is bijna altijd goed.
+Registratore dei QSO	QSO-recorder
+salva l'audio di ogni QSO, da riascoltare dal log	slaat de audio van elke QSO op, terug te luisteren vanuit het log
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Neemt de audio van de ingang hierboven (of de netwerkaudio van de radio). De WAV-bestanden staan in een map naast het log, ongeveer 0,4 MB per QSO. Rechtermuisknop op het log: Deze QSO terugluisteren.
+Da quanti secondi prima	Vanaf hoeveel seconden ervoor
+Secondi di audio prima della registrazione del QSO nel log.	Seconden audio vóór het loggen van de QSO.
+Fino a quanti secondi dopo	Tot hoeveel seconden erna
+Spazio massimo per ogni log (GB)	Maximale ruimte per log (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Boven deze ruimte worden de oudste opnamen van dat log gewist.
 Schermo	Scherm
 Disegno software	Softwarematig tekenen
 Disegno software (PC/schede video vecchie)	Softwarematig tekenen (oude pc's/videokaarten)
@@ -781,6 +807,11 @@ Colore degli spazi	Kleur van de ruimtes
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB of #RRGGBB, bv. #3338B000 (doorzichtig groen).
 Spazio minimo CW/RTTY/digitali (Hz)	Minimale ruimte CW/RTTY/digitaal (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minimale ruimte SSB/AM/FM (Hz)
+Voci in SSB	Stemmen in SSB
+segnala «SSB?» dove il panadapter vede una voce	markeert «SSB?» waar de panadapter een stem ziet
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Kijkt alleen naar het spectrum, zonder te luisteren: de panadapter moet open zijn. Een klik op het merkteken zet de radio op die frequentie.
+Il segno SSB? svanisce dopo (s)	Het merkteken SSB? verdwijnt na (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Seconden na de laatste stem; komt terug als iemand weer praat.
 Altri programmi	Andere programma's
 Messaggi UDP come N1MM	UDP-berichten zoals N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo en spots (de QSO's gaan via de verzendroutes hieronder)
@@ -894,7 +925,7 @@ Regole di trasmissione	Zendregels
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatisch = volgens het reglement van de geopende contest en de categorie (multi-single, multi-two, multi-multi).{0} De andere keuzes leggen een reglement op.
 Trasmettitore	Zender
 Macro e messaggi vocali	Macro's en spraakberichten
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Macro's {0}  ·  * = mijn roepnaam, ! = zijn roepnaam, # = volgnummer, {EXCH} = uitwisseling, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Macro's {0}  ·  * = mijn roepnaam, ! = zijn roepnaam, # = volgnummer, {EXCH} = uitwisseling, {LOG} = QSO loggen, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < sneller, > langzamer
 A capo automatico	Automatische nieuwe regel
 A capo prima e dopo ogni macro RTTY (consigliato)	Nieuwe regel vóór en na elke RTTY-macro (aanbevolen)
@@ -916,6 +947,8 @@ File WAV	WAV-bestand
 Il file scelto viene copiato nella cartella WAV: {0}	Het gekozen bestand wordt naar de map WAV gekopieerd: {0}
 composta	samengesteld
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Samengestelde spraak: na het bestand de roepnaam letter voor letter gesproken met de opnamen uit de map «voce»
+registra	loggen
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: de toets zendt het bericht en logt de QSO (ook zonder WAV-bestand, als je de groet zelf inspreekt)
 Scegli il file WAV	WAV-bestand kiezen
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Proefbeluisteren op de standaardgeluidskaart, zonder PTT, met het hier gekozen volume, filter en compressor
 Ascolto non riuscito: {0}	Beluisteren mislukt: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Letters, cijfers, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	na een klik op log, tabbladen of kaart gaan ze terug naar het roepnaamveld
 Tasti rapidi	Sneltoetsen
 Informazioni e crediti	Info en credits
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger voor HF- en VHF-contests.\nVrije software: GNU General Public License v3.0 of later. Geen garantie.\n\nCREDITS\n• RTTY-engine: IonoTTY van OK2ZAW (GPL-3). Decoder C: DeepRTTY van e04, uitgevoerd zoals in IonoSpotter (GPL-3).\n• CW-decoder: CWKey van IZ0JNY (GPL-3), mede ontwikkeld door IC8TEM; DeepCW-netwerk van e04 (MIT).\n• Rotors en CALL3: ideeën en drivers uit YA-ROT van IC8TEM (GPL-3).\n• CAT en rotors: Hamlib (LGPL-2.1).\n• Audio: miniaudio (publiek domein / MIT-0).\n• Ruisonderdrukking in SSB: RNNoise 0.1.1 van Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, bestand RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interface: Avalonia (MIT). Lettertypen: Inter en Roboto Mono (SIL Open Font License).\n• Contestregels: uit de officiële reglementen van de organisatoren (zie docs/CONTEST.md).\n• Inspiratie: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Dank aan: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinities met de aanduiding 'te controleren' moeten vóór gebruik in de contest met het officiële reglement worden vergeleken.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger voor HF- en VHF-contests.\nVrije software: GNU General Public License v3.0 of later. Geen garantie.\n\nCREDITS\n• RTTY-engine: IonoTTY van OK2ZAW (GPL-3). Decoder C: DeepRTTY van e04, uitgevoerd zoals in IonoSpotter (GPL-3).\n• CW-decoder: CWKey van IZ0JNY (GPL-3), mede ontwikkeld door IC8TEM; DeepCW-netwerk van e04 (MIT).\n• Rotors en CALL3: ideeën en drivers uit YA-ROT van IC8TEM (GPL-3).\n• CAT en rotors: Hamlib (LGPL-2.1).\n• Audio: miniaudio (publiek domein / MIT-0).\n• Ruisonderdrukking in SSB: RNNoise 0.1.1 van Jean-Marc Valin, Xiph.Org en Mozilla (BSD-3-Clause, bestand RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kaarten: Natural Earth (publiek domein). Call areas: YA-PROP van IC8TEM (GPL-3) en de website van Tim Makins EI8IC.\n• Interface: Avalonia (MIT). Lettertypen: Inter en Roboto Mono (SIL Open Font License).\n• Contestregels: uit de officiële reglementen van de organisatoren (zie docs/CONTEST.md).\n• Inspiratie: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Dank aan: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinities met de aanduiding 'te controleren' moeten vóór gebruik in de contest met het officiële reglement worden vergeleken.
 RBN digitali	RBN digitaal
 Regolamenti cambiati	Gewijzigde reglementen
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Nog geen controle uitgevoerd: Help › Reglementen nu controleren (de eerste keer wordt alleen de beginsituatie vastgelegd).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Macro {0} {1}
 Etichetta del pulsante	Label van de knop
 File WAV (copiato nella cartella WAV)	WAV-bestand (gekopieerd naar de map WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Proefbeluisteren op de standaardgeluidskaart, zonder PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mijn roepnaam · ! = zijn roepnaam · # = volgnummer · {EXCH} = uitwisseling · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Logt ook de QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mijn roepnaam · ! = zijn roepnaam · # = volgnummer · {EXCH} = uitwisseling · {LOG} = QSO loggen · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < sneller · > langzamer
  · {CR} = a capo	 · {CR} = nieuwe regel
 Tutte le macro…	Alle macro's…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Geen problemen gevonden.
 Tutte le bande	Alle banden
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: selecteert de QSO in het log (dubbelklik in het log om hem te bewerken)
 {0} s  bianco {1}%	{0} s  wit {1}%
+Dove mi sentono (RBN)	Waar word ik gehoord (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	De cluster is niet verbonden: kies een node met RBN-spots in Instellingen › Netwerk.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Geen enkele skimmer heeft je de afgelopen 15 minuten gehoord. Roep CQ in CW of RTTY en controleer of de node de RBN-spots doorstuurt.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmers die je de afgelopen 15 minuten hoorden en de mediane signaalsterkte; de balkjes zijn de laatste 3 uur. Een skimmer herhaalt dezelfde spot maar ongeveer om de 10 minuten.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} toetsen)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter zendt het juiste bericht voor de fase van de QSO en logt aan het eind. Uit: Enter logt alleen
+ESM acceso: Invio manda i messaggi e registra	ESM aan: Enter zendt de berichten en logt
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM uit: Enter logt de QSO als de uitwisseling compleet is
+scambio incompleto: messaggio non mandato e QSO non registrato	uitwisseling onvolledig: bericht niet gezonden en QSO niet gelogd
 In fonia chiedi i QTC a voce	Vraag in fonie mondeling om de QTC's
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {0} nog mogelijk met {2} — Ctrl+Z ontvangt, Shift+Alt+Q vraagt «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: je kunt er {0} doorgeven aan {1} — Ctrl+Z bereidt de serie voor
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Deze contest naar het stationslog kopi�
 Invia tutto il log a Club Log	Hele log naar Club Log versturen
 Invia tutto il log a QLog	Hele log naar QLog sturen
 Verifica del regolamento…	Reglementscontrole…
+Statistiche e verifica dei log…	Statistieken en logcontrole…
 Esci	Afsluiten
 Modifica	Bewerken
 Annulla ultima modifica al log	Laatste wijziging in het log ongedaan maken
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Notitie bij de huidige QSO…
 Mappa nei contest VHF: {0} — cambia	Kaart in VHF-contests: {0} — wijzigen
 Visualizza	Beeld
 Moltiplicatori per banda e per modo…	Multipliers per band en per mode…
+Aperture di banda (dagli spot)…	Bandopeningen (uit de spots)…
+Dove mi sentono (RBN)…	Waar word ik gehoord (RBN)…
 Ore di attività e pause…	Activiteitsuren en pauzes…
 Andamento del rate…	Verloop van de rate…
 Band map: mostra / nascondi	Bandmap: tonen / verbergen
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Geselecteerde QSO bewerken
 Cancella QTC selezionato	Geselecteerde QTC verwijderen
 Conta di nuovo il QSO selezionato	Geselecteerde QSO weer meetellen
 Non contare il QSO selezionato (X-QSO)	Geselecteerde QSO niet tellen (X-QSO)
+■ Ferma il riascolto	■ Terugluisteren stoppen
+▶ Riascolta questo QSO	▶ Deze QSO terugluisteren
+Apri la cartella delle registrazioni	Map met opnamen openen
    (non previsto dal regolamento: QSO a 0 punti)	   (niet voorzien in het reglement: QSO's voor 0 punten)
 Tema	Thema
   (scuro)	  (donker)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY en audio
 Cluster, rete e multi-operatore	Cluster, netwerk en multi-operator
 Panadapter e skimmer	Panadapter en skimmer
 Contest, salvataggio e avvio	Contest, opslaan en opstarten
+Tutti gli spot e la band map	Alle spots en de band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Gedetailleerd logboek aan: herhaal het probleem, daarna Help › Diagnosebestand maken
 Registro dettagliato spento	Gedetailleerd logboek uit
 Cancella il registro	Logboek wissen
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Pauze toevoegen
 Modifica pausa	Pauze bewerken
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Begin en einde in UTC, gescheiden door een streepje: «dd/mm uu:mm - dd/mm uu:mm» (of alleen «uu:mm - uu:mm»). Einde leeg = lopende pauze. Na een puntkomma een optionele notitie.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ongeldige pauze: schrijf «dd/mm uu:mm - dd/mm uu:mm»
+Aperture di banda (dagli spot)	Bandopeningen (uit de spots)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Het cluster is niet verbonden: zonder spots is er niets te tonen.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	De roepnaam van het station ontbreekt: het is niet bekend vanaf welk continent je luistert.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Verschillende stations gehoord vanuit {0} in de laatste 10 minuten; de balken zijn de laatste 3 uur. Gemarkeerd: band open (minstens {1} stations).
 Elenco	Lijst
 Tara qui	Hier kalibreren
 Riapri	Heropenen
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate laatst
 Ingrandisci (anche Ctrl + rotella)	Inzoomen (ook Ctrl + muiswiel)
 Riduci (anche Ctrl + rotella)	Uitzoomen (ook Ctrl + muiswiel)
 Filtri	Filters
+Mostra i collegati sulla loro frequenza	Gewerkte stations op hun frequentie tonen
+Tieni i collegati per	Gewerkte stations bewaren gedurende
+30 minuti	30 minuten
+1 ora	1 uur
+2 ore	2 uur
+tutto il contest	de hele contest
+Segnala le voci viste sul panadapter (SSB?)	Op de panadapter geziene stemmen markeren (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Waarschuwen als ik gespot word (ook met verkeerde frequentie of roepnaam)
+Scarta gli spot FT8 e FT4	FT8- en FT4-spots weggooien
 Nascondi i doppi	Dubbele verbergen
 Nascondi i già collegati (banda e modo)	Al gewerkte verbergen (band en mode)
 Solo moltiplicatori	Alleen multipliers
@@ -1852,6 +1914,39 @@ Radio remota	Externe radio
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner: de radio meldt er geen, of de server is ouder dan 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Antennetuner ingeschakeld: klik om hem uit te schakelen
 Accordatore d'antenna escluso: clic per inserirlo	Antennetuner uitgeschakeld: klik om hem in te schakelen
+Il contest aperto	De geopende contest
+Una cartella di log (Cabrillo, EDI, .yalog)	Een map met logs (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Vergelijking van 2–4 logs van dezelfde contest (van jou of van anderen)
+Una pagina per ogni stazione	Een pagina voor elk station
+Crea le pagine	Pagina's maken
+Apri la pagina	Pagina openen
+Statistiche e verifica dei log	Statistieken en logcontrole
+Riconosci dai log	Herkennen uit de logs
+Scegli…	Kiezen…
+Cartella coi log del contest	Map met de logs van de contest
+Cartella dei log:	Logmap:
+Contest:	Contest:
+Inizio del contest (UTC):	Begin van de contest (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Leeg = QSO's buiten de tijd worden niet gecontroleerd.
+Differenza d'orario (min):	Tijdsverschil (min):
+Ammessa fra i due log.	Toegestaan tussen de twee logs.
+Penalità per QSO errato:	Straf per foute QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Extra afgetrokken punten, in veelvouden van die van de QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Elke QSO wordt gezocht in het log van het tegenstation. De rapporten met de fouten komen in de map «rapporti-privati»: publiceer die niet, stuur ieder zijn eigen rapport.
+Scegli i log…	Logs kiezen…
+Da 2 a 4 log dello stesso contest	2 tot 4 logs van dezelfde contest
+Log da confrontare:	Te vergelijken logs:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Bijvoorbeeld je eigen log van vorig jaar, of dat van een vriend.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	De pagina bevat roepnamen en tijden uit de vergeleken logs: als ze niet van jou zijn, publiceer haar dan alleen als de makers ervan akkoord gaan.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	De pagina's gaan ook zonder internet open en kunnen zo op elke webruimte worden gezet. Ze bevatten geen e-mailadressen, adressen of precieze locators, alleen het vak (JN70).
+Scegli almeno due log.	Kies minstens twee logs.
+Confronto dei log in corso…	Logs worden vergeleken…
+Pagina pronta: {0}. {1}.	Pagina klaar: {0}. {1}.
+Scegli prima la cartella dei log.	Kies eerst de logmap.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Ongeldige begindatum: schrijf die als 2027-01-09 12:00.
+Controllo dei log in corso…	Logs worden gecontroleerd…
+Pagina pronta: {0} QSO.	Pagina klaar: {0} QSO's.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Pagina's klaar: {0} logs, {1} QSO's, {2} geschrapt. {3}.
 Il contest è iniziato	De contest is begonnen
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	In het log {0} vóór het begin ({1} UTC).\n\nBij archiveren verdwijnen ze uit het log en begint het volgnummer weer bij 001. Een volledige kopie van het log blijft op schijf staan, naast het origineel. De QSO's na het begin blijven in het log met het al verzonden nummer.
 c'è 1 QSO fatto	staat 1 QSO van
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Handleiding: hoofdstuk over dit paneel
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klik midden tussen de twee sporen = afstemmen (AFC binnen ±60 Hz) · klik op een toon = dempt hem bij QRM (nogmaals of in het midden = haalt hem terug) · rechtsklik = HAM-tonen · muiswiel = breedte · Ctrl+muiswiel = helderheid · Shift+muiswiel = contrast
 in ascolto	luistert
 non collegabile	niet te werken
+{0} m: fino alle {1} ({2})	{0} m: tot {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: pauze tot {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (dag nog vast te stellen)
 {0} (passata)	{0} (voorbij)
 solo stazioni di {0}	alleen stations uit {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (per zender)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Maximaal aantal bandwissels: {0} per klokuur{1}
  per trasmettitore	 per zender
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: hoogstens {1} minuten vanaf het eerste QSO, daarna {2} minuten pauze; een QSO op een andere band sluit de sessie
 Limiti provvisori: da confermare sul regolamento ufficiale	Voorlopige limieten: nog te bevestigen in het officiële reglement
-pausa	pauze
 oltre le {0} pause ammesse	boven de {0} toegestane pauzes
 troppo corta (meno di {0} minuti)	te kort (minder dan {0} minuten)
 inizio	begin
 prima del primo QSO	vóór de eerste QSO
 prima del primo QSO, troppo corta	vóór de eerste QSO, te kort
-fine	einde
 dopo l'ultimo QSO	na de laatste QSO
 dopo l'ultimo QSO, troppo corta	na de laatste QSO, te kort
 pausa in corso, già valida	lopende pauze, al geldig
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	regel {0}: {1} niet in MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	regel {0}: QSO {1} {2} is al als QTC verzonden
 unico, non in MASTER.SCP	uniek, niet in MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	niet in MASTER.SCP ({0} keer gewerkt)
+simile a {0}, collegato {1} volte	lijkt op {0}, {1} keer gewerkt
 unico (MASTER.SCP non caricato)	uniek (MASTER.SCP niet geladen)
 zona {0} {1}, attesa {2} ({3})	{0}-zone {1}, verwacht {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, in de andere QSO's {2}
 sezione {0}, attesa {1} ({2})	sectie {0}, verwacht {1} ({2})
 {0} {1} non in elenco	{0} {1} niet in de lijst
 sezione	sectie
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Categorie: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	De categorie «{0}» komt met geen enkele van deze contest overeen: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Verzonden vermogen {0} W, categorie {1} (max. {2} W): controleer het vermogen in de stationsgegevens of de categorie ({3} QSO's).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO's niet toegestaan: {1} (bv. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO te controleren: {1} (bv. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO's buiten het segment: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Activiteit: {0} uur{1}, {2} pauzes van minstens {3} minuten{4}.
  su {0} ammesse	 van {0} toegestaan
 , {0} periodi di attività	, {0} activiteitsperioden
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: sessies van {1} minuten en pauzes van {2} nageleefd.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO tijdens de verplichte pauze van {2} minuten (bv. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Single-operator: {0} QSO's die binnen dezelfde minuut tussen twee banden wisselen, alsof er op twee banden tegelijk werd gezonden (bv. {1}). Een single-operator mag van band wisselen wanneer hij wil, maar één band tegelijk.
 Regola dei 10 minuti rispettata.	10-minutenregel nageleefd.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10-minutenregel: {0} QSO's op een andere band vóór de 10 minuten (bv. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Meer dan {0} bandwissels in {1}
  entro {0} giorni dalla fine	 binnen {0} dagen na het einde
 Invio del log ({0}): {1} {2}.{3}	Inzending van het log ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO niet toegestaan volgens het reglement
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m in verplichte pauze tot {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz buiten de contest
 {0} ammesso solo in {1}	{0} alleen toegestaan in {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} zou het volgnummer moeten zenden, niet «{1}» — geaccepteerd zoals ingevoerd
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC-multiplier niet ondersteund: {
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact met afstandstabel niet omgezet ({0}): berekening in IARU-km ingesteld, te controleren.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: item niet omgezet '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact niet omgezet: {0}. 1 punt gebruikt.
+Password	Wachtwoord
 Riga {0}: QTC non valido	Regel {0}: ongeldige QTC
 QSO con troppo pochi campi	QSO met te weinig velden
 data/ora non valida	datum/tijd ongeldig
 nominativo corrispondente non trovato	roepnaam van het tegenstation niet gevonden
 Nota	Notitie
 2 cifre (fonia)	2 cijfers (fonie)
-3 cifre (CW)	3 cijfers (CW)
+3 cifre (CW, RTTY)	3 cijfers (CW, RTTY)
 {0} cifre	{0} cijfers
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	modecode {0} vereist een verzonden RST van {1} en een ontvangen RST van {2}, in het log staan «{3}» en «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Locator van het station verschilt tussen de banden ({0}): in IARU Regio 1-contests werk je de hele contest vanuit één locator.
 Nominativo della stazione diverso fra le bande ({0}).	Roepnaam van het station verschilt tussen de banden ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Locator verschilt tussen de banden: {0}. De robots vergelijken de logs: controleer welke juist is.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Bijna gelijk aan {0}, gewerkt vanuit dezelfde locator {1}: is een van de twee verkeerd genomen?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	De regel «[Remarks]» vóór de QSO's ontbreekt: sommige robots willen die ook als hij leeg is.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Lege regels in de header: sommige robots stoppen daar.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Regels langer dan 75 tekens ({0}): het formaat staat er 75 toe en de rest kan verloren gaan.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Tekens die het bestand niet kan bevatten ({0}), regels {1}: ze worden «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Letters met accenten of speciale tekens op de regels {0}: sommige robots lezen ze slecht, liever zonder accenten.
+«{0}» compare {1} volte nell'intestazione.	«{0}» komt {1} keer voor in de header.
+Parole chiave non previste nell'intestazione: {0}.	Niet voorziene sleutelwoorden in de header: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Header in een andere volgorde dan die van het formaat («{0}» na «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	De eerste regel «[REG1TEST;1]» ontbreekt: de robot herkent het bestand niet.
 Manca il nominativo della stazione (PCall).	De roepnaam van het station ontbreekt (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Roepnaam van het station «{0}» ongeldig (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Lege roepnaam.
 Nominativo «{0}» non ha la forma di un nominativo.	Roepnaam «{0}» heeft niet de vorm van een roepnaam.
 QSO con il proprio nominativo.	QSO met de eigen roepnaam.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	De roepnaam «{0}» heeft de vorm van een locator: velden verwisseld?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Roepnaam van {0} tekens: het formaat staat er 14 toe.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Nooit eerder gezien roepnaam; vanuit {0} is {1} bekend: verkeerd genomen?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Dubbele niet gemarkeerd: {0} al gewerkt om {1} op deze band. De robot haalt hem weg en kan strafpunten geven.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Dubbele (al om {0}), gemarkeerd met D en 0 punten: in orde.
 Doppio con punti: deve valere 0.	Dubbele met punten: moet 0 waard zijn.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Afstand {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Afstand {0} km ongebruikelijk op {1}: controleer de locator {2}.
 Punti scritti {0}, ricalcolati {1}.	Vermelde punten {0}, herberekend {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Locator {0} nooit eerder gezien bij {1}: meestal is het {2} ({3} van de {4} keer).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Locator in het log {0}, in de databases {1}: mogelijk een opneemfout.
  (quadrato diverso)	 (ander vak)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frequentie {0} kHz buiten elke amateurband.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP naar
 Indirizzo UDP non valido.	UDP-adres ongeldig.
 Log di QLog trovato: {0} (schema {1}).	QLog-log gevonden: {0} (schema {1}).
 Locatore non valido: {0}	Locator ongeldig: {0}
+fuori dall'orario del contest	buiten de contesttijd
+banda non prevista dal contest	band niet voorzien in de contest
+QSO col proprio nominativo	QSO met de eigen roepnaam
+{0}: scritto {1}, trasmesso {2}	{0}: genoteerd {1}, gezonden {2}
+confermato	bevestigd
+non verificabile	niet te controleren
+nominativo errato	foute roepnaam
+scambio errato	foute uitwisseling
+non nell'altro log	niet in het andere log
+banda diversa	andere band
+orario diverso	andere tijd
+non ammesso	niet toegestaan
+{0} — {1}: rapporto del controllo	{0} — {1}: controlerapport
+QSO nel log: {0}	QSO's in het log: {0}
+Punteggio dichiarato: {0}	Geclaimde score: {0}
+Punteggio ricalcolato: {0}	Herberekende score: {0}
+Punteggio dopo il controllo: {0}	Score na controle: {0}
+QSO annullati: {0} ({1} %)	Geschrapte QSO's: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Jouw roepnaam, door anderen verkeerd genomen
+Caratteri CW copiati male (trasmesso → scritto)	Verkeerd opgenomen CW-tekens (gezonden → geschreven)
+Righe del log non lette	Niet gelezen logregels
+{0}: manca il nominativo della stazione	{0}: de roepnaam van het station ontbreekt
+{0}: {1} ha un altro log, vale {2}	{0}: {1} heeft nog een log, {2} geldt
+Banda «{0}» non riconosciuta	Band «{0}» niet herkend
+QSO {0}: data/ora non valida	QSO {0}: ongeldige datum/tijd
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Er is geen leesbaar log (Cabrillo, EDI of .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Contest niet herkend ({0}): kies hem uit de lijst.
+è di un altro contest ({0})	is van een andere contest ({0})
+è di un'altra data ({0})	is van een andere datum ({0})
+{0}: {1} righe non lette	{0}: {1} regels niet gelezen
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	De IOTA-lijst (groups.json) ontbreekt: de eilanden komen niet op de kaart. Je downloadt haar via Instellingen › Databases.
+Per il confronto servono da 2 a 4 log leggibili.	Voor de vergelijking zijn 2 tot 4 leesbare logs nodig.
+I log sono di contest diversi: non si possono confrontare.	De logs zijn van verschillende contests: ze kunnen niet worden vergeleken.
+Confronto	Vergelijking
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Scores opnieuw berekend door het programma, zonder kruiscontrole van de logs.
+Punteggio ora per ora	Score uur per uur
+QSO accumulati	Gecumuleerde QSO's
+QSO per banda	QSO's per band
+Moltiplicatori per banda	Multipliers per band
+Moltiplicatori mancati	Gemiste multipliers
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Die welke minstens één ander station heeft gewerkt, met tijd en roepnaam. Bovenaan die welke de meeste stations hebben.
+Log ricevuti	Ontvangen logs
+QSO nei log	QSO's in de logs
+Nominativi diversi	Verschillende roepnamen
+Paesi collegati	Gewerkte landen
+QSO verificati	Gecontroleerde QSO's
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Score na de kruiscontrole van de logs; ernaast de geclaimde. Dit is niet de officiële uitslag van de contest.
+Mappa dei collegamenti	Kaart van de verbindingen
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Gevuld: gewerkt. Alleen omtrek: op een andere band gewerkt. Sleep om te verschuiven, muiswiel of twee vingers om te zoomen.
+QSO per ora	QSO's per uur
+Tutti i log insieme, ore UTC	Alle logs samen, uren in UTC
+Le prime cinque stazioni	De eerste vijf stations
+Paesi più collegati	Meest gewerkte landen
+Caratteri CW copiati male	Verkeerd opgenomen CW-tekens
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Uit de kruiscontrole van alle logs: gezonden roepnamen en uitwisselingen en hoe ze zijn geschreven.
+Moltiplicatori	Multipliers
+Ora migliore	Beste uur
+QSO più lontano	Verste QSO
+Ore UTC, senza doppi	Uren in UTC, zonder dubbele
+QSO per continente e banda	QSO's per continent en band
+QSO per distanza	QSO's per afstand
+QSO più lontani	Verste QSO's
+Controllo	Controle
+Mostra come tabella	Als tabel tonen
+Collegato su	Gewerkt op
+Manca su	Ontbreekt op
+Paesi DXCC	DXCC-landen
+Quadrati	Vakken
+Percorsi	Paden
+Azimutale dalla stazione	Azimutaal vanaf het station
+Proiezione	Projectie
+Vista iniziale	Beginweergave
+Sigla	Code
+Moltiplicatore	Multiplier
+Paese	Land
+Dichiarato	Geclaimd
+Annullati	Geschrapt
+Rivedi il contest	Contest terugspelen
+Pausa	Pauze
+Ora UTC	UTC-tijd
+Trasmesso	Gezonden
+Scritto	Geschreven
+Volte	Keren
+Solo suoi	Uniek
+Pause ≥ 30 min	Pauzes ≥ 30 min
+Manca a	Ontbreekt bij
+Collegato da	Gewerkt door
+Chiaro / scuro	Licht / donker
+Pagina creata con	Pagina gemaakt met
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Kusten en grenzen: Natural Earth. Landen: cty.dat van AD1C. Call areas: EI8IC en YA-PROP. Het gebied wordt uit de roepnaam afgeleid.
 l'amplificatore non copre i {0}	de versterker dekt {0} niet
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} uitgesloten voor de versterker (Instellingen › Radio)
 frequenza fuori dalle bande radioamatoriali	frequentie buiten de amateurbanden
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Verbonden met {0}:{1}
 Connessione chiusa dal server	Verbinding gesloten door de server
 Errore: {0}	Fout: {0}
 proposto	voorgesteld
-confermato	bevestigd
 fatto	gedaan
 scaduto	verlopen
 tqsl non parte	tqsl start niet
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	De panad
 Impostazioni del modulo VHF	Instellingen van de VHF-module
 automatica (dalla banda)	automatisch (volgens de band)
 Collega all'avvio	Verbinden bij opstarten
+Riconosci le frequenze annunciate nei messaggi	In berichten genoemde frequenties herkennen
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stations die een frequentie schrijven, verschijnen op de panadapter; de al gewerkte verhuizen op de band map. Uit: de chattekst verplaatst niets.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, poort 23000 (zoals NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	poort 23001 (protocol met velden, zoals KST4Contest)
 Quota geometrica (GAlt) se c'è	Geometrische hoogte (GAlt) indien beschikbaar
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta te kort
 Master.dta: offset non valido nel bucket {0}	Master.dta: ongeldige offset in bucket {0}
 simulatore IC-7610	IC-7610-simulator
  ({0} utenti)	 ({0} gebruikers)
-Paese	Land
 Zona	Zone
 Contea	County
 Contea/Stato/DX	County/Staat/DX
@@ -3248,7 +3453,6 @@ Rapporto	Rapport
 Prefisso	Prefix
 Regione	Regio
 Distretto	District
-Quadrati	Vakken
 Paese DXCC	DXCC-land
 Anno	Jaar
 Classe	Klasse

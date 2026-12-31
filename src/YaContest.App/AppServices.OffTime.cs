@@ -19,6 +19,31 @@ public sealed partial class AppServices
         return OperatingTimeCalc.Compute(lim, s.Log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, s.StartOverrideUtc);
     }
 
+    string _sessionToast = "";
+
+    /// <summary>Bande con sessioni a tempo (CQ Bande Basse, 160 m): conto alla rovescia accanto all'orologio, con avvisi.</summary>
+    internal string BandSessionText()
+    {
+        if (_w.Session is not { } s || s.Def.Rules?.Timing?.BandSessions is not { Count: > 0 } rules) return "";
+        var now = DateTime.UtcNow; var parts = new List<string>();
+        foreach (var r in rules)
+        {
+            var st = BandSessionStatus.Compute(r, s.Log, now);
+            var txt = st.Text(now);
+            if (txt.Length > 0) parts.Add(YaContest.Core.Lang.T(txt));   // insieme all'orologio non si riconoscerebbe
+            var stage = st.OpenUntilUtc is { } o ? (o - now).TotalSeconds <= 120 ? "fine" : "aperta" : st.FreeAtUtc != null ? "pausa" : "libera";
+            var key = s.FilePath + "|" + r.Band + "|" + stage;
+            if (key == _sessionToast) continue;
+            bool same = _sessionToast.StartsWith(s.FilePath + "|" + r.Band + "|", StringComparison.Ordinal);
+            _sessionToast = key;
+            if (!same) continue;   // niente avvisi vecchi all'apertura
+            if (stage == "fine") _w.Toast($"{r.Band} m: restano 2 minuti, poi {r.PauseMinutes} di pausa");
+            else if (stage == "pausa") _w.Toast($"{r.Band} m: sessione finita, si torna alle {st.FreeAtUtc:HH:mm} UTC");
+            else if (stage == "libera") _w.Toast($"{r.Band} m: pausa finita, la banda è di nuovo libera");
+        }
+        return string.Join("   ", parts);
+    }
+
     string _offToastKey = "";
     int _offToastLevel = int.MaxValue;
 

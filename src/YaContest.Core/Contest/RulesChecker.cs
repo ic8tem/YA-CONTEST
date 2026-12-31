@@ -16,10 +16,10 @@ public static class RulesChecker
         int Score(CategoryRule c)
         {
             int n = 0;
-            foreach (var f in new[] { c.Operator, c.Transmitter, c.Power, c.Assisted, c.Band, c.Mode, c.Overlay })
+            foreach (var f in new[] { c.Operator, c.Transmitter, c.Power, c.Assisted, c.Band, c.Mode, c.Overlay, c.Station, c.Time })
             {
                 if (string.IsNullOrEmpty(f)) continue;
-                if (words.Contains(f.ToUpperInvariant())) n += 2; else n -= 1;
+                if (f.ToUpperInvariant().Split('|').Any(words.Contains)) n += 2; else n -= 1;
             }
             if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
             // sezioni con spazi nel nome (robot HRS: «Single 144 HP»): conta la stringa intera
@@ -29,6 +29,10 @@ public static class RulesChecker
         var best = cats.OrderByDescending(Score).First();
         return Score(best) > 0 ? best : null;
     }
+
+    /// <summary>Ore d'orologio che contano nella categoria scelta (null = tutte).</summary>
+    public static int? BestClockHours(ContestDefinition def, string? cabrilloCategory) =>
+        def.Rules?.Categories.Any(c => c.BestClockHours != null) == true ? MatchCategory(def, cabrilloCategory ?? "")?.BestClockHours : null;
 
     /// <summary>
     /// Tempo di attività: i QSO separati da pause più corte di <paramref name="minOffMinutes"/> sono attività continua
@@ -176,6 +180,8 @@ public static class RulesChecker
         // QSO non ammessi e fuori segmento
         var forb = valid.Select(q => (q, why: engine.ForbiddenReason(q))).Where(t => t.why != null).ToList();
         foreach (var g in forb.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
+        foreach (var g in valid.Select(q => (q, why: engine.CautionFor(q))).Where(t => t.why != null).GroupBy(t => t.why))
+            msgs.Add($"{g.Count()} QSO da controllare: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
         var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
         foreach (var g in segs.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO fuori segmento: {g.Key}.");
 
@@ -189,6 +195,14 @@ public static class RulesChecker
             msgs.Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
                 + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
             foreach (var w in rep.Warnings) msgs.Add(w);
+        }
+
+        // bande con sessioni a tempo e pausa obbligatoria (CQ Bande Basse: 160 m)
+        foreach (var bs in r.Timing?.BandSessions ?? new())
+        {
+            var bad = BandSessionStatus.Compute(bs, log, DateTime.MaxValue).Violations;
+            msgs.Add(bad.Count == 0 ? $"{bs.Band} m: sessioni di {bs.MaxMinutes} minuti e pause di {bs.PauseMinutes} rispettate."
+                : $"{bs.Band} m: {bad.Count} QSO durante la pausa obbligatoria di {bs.PauseMinutes} minuti (es. {string.Join(", ", bad.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Call}"))}).");
         }
 
         // overlay con limite di ore dichiarato (Classic del CQ WW e del CQ WPX): punteggio delle sole ore che contano

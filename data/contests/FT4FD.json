@@ -1,0 +1,184 @@
+{
+ "id": "FT4FD",
+ "name": "FT4 Field Day",
+ "cabrillo": "FT4-FIELD-DAY",
+ "sponsor": "FT4 Field Day (ft4fd.com)",
+ "rulesUrl": "https://ft4fd.com/rules/",
+ "rulesVersion": "2027 · verificato sul regolamento ufficiale il 2026-12-31",
+ "when": "primo weekend completo di gennaio, luglio e ottobre e ultimo weekend completo di aprile, da sabato 12:00 UTC a domenica 12:00 UTC (2027: 2–3 gennaio, 24–25 aprile, 3–4 luglio, 2–3 ottobre; 2028: 1–2 gennaio, 29–30 aprile, 1–2 luglio, 7–8 ottobre)",
+ "modes": [
+  "FT4"
+ ],
+ "bands": [
+  "160",
+  "80",
+  "40",
+  "20",
+  "15",
+  "10"
+ ],
+ "dupe": "band",
+ "dupeGridSuffixes": [
+  "/M",
+  "/MM"
+ ],
+ "sent": {
+  "*": [
+   "rst",
+   "locator4"
+  ]
+ },
+ "rcvd": {
+  "*": [
+   {
+    "id": "rst",
+    "kind": "rst",
+    "label": "Rapporto"
+   },
+   {
+    "id": "loc",
+    "kind": "locator4",
+    "label": "Quadrato"
+   }
+  ]
+ },
+ "points": [],
+ "distance": {
+  "method": "km4",
+  "sameSquarePoints": 10
+ },
+ "mults": [],
+ "score": "sumPoints",
+ "notes": "Solo FT4, frequenze 1843, 3575, 7047,5, 14080, 21140 e 28180 kHz. Scambio: rapporto in dB e quadrato a 4 caratteri. Punti: 1 per km tra i centri dei due quadrati (sfera di raggio 6378,16 km), 10 nello stesso quadrato; nessun moltiplicatore. Il regolamento non dice come si arrotondano i km: il programma arrotonda al più vicino, perciò il totale ufficiale può differire di pochi punti. Una stazione si collega una volta per banda; un mobile (/M, /MM) che ha cambiato quadrato si può ricollegare. Categorie 12 ore: contano le 12 ore d'orologio con più punti, scelte dal programma. Solo singolo operatore, massimo 100 W, un ricetrasmettitore e un segnale, stazione dentro un cerchio di 300 m; per fare i QSO non sono ammessi cluster, Internet né telefono. Prima edizione: inverno 2027.",
+ "rules": {
+  "source": "FT4 Field Day rules, https://ft4fd.com/rules/, verificato il 2026-12-31",
+  "timing": {
+   "durationHours": 24,
+   "startTimeUtc": "12:00",
+   "notes": "24 ore, dalle 12:00 di sabato alle 12:00 di domenica UTC (un QSO delle 12:00 di domenica non vale). Nessun limite di attività: nelle categorie 12 ore contano le 12 ore d'orologio con più punti."
+  },
+  "categories": [
+   {
+    "id": "FB-LP-24H",
+    "label": "Postazione fissa, 100 W, 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "FIXED",
+    "time": "24-HOURS",
+    "powerMaxW": 100,
+    "notes": "Contano tutte le ore del contest."
+   },
+   {
+    "id": "FB-LP-12H",
+    "label": "Postazione fissa, 100 W, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "FIXED",
+    "time": "12-HOURS",
+    "powerMaxW": 100,
+    "bestClockHours": 12,
+    "notes": "Contano le 12 ore d'orologio UTC con più punti, anche non di seguito: le sceglie il programma, si può trasmettere per tutto il contest."
+   },
+   {
+    "id": "FB-QRP-24H",
+    "label": "Postazione fissa, 5 W, 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "FIXED",
+    "time": "24-HOURS",
+    "powerMaxW": 5,
+    "notes": "Contano tutte le ore del contest."
+   },
+   {
+    "id": "FB-QRP-12H",
+    "label": "Postazione fissa, 5 W, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "FIXED",
+    "time": "12-HOURS",
+    "powerMaxW": 5,
+    "bestClockHours": 12,
+    "notes": "Contano le 12 ore d'orologio UTC con più punti, anche non di seguito: le sceglie il programma, si può trasmettere per tutto il contest."
+   },
+   {
+    "id": "PM-LP-24H",
+    "label": "Portatile o mobile, 100 W, 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "PORTABLE|MOBILE",
+    "time": "24-HOURS",
+    "powerMaxW": 100,
+    "notes": "Contano tutte le ore del contest. Nel Cabrillo CATEGORY-STATION: PORTABLE; il mobile si sceglie nella pagina di invio."
+   },
+   {
+    "id": "PM-LP-12H",
+    "label": "Portatile o mobile, 100 W, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "LOW",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "PORTABLE|MOBILE",
+    "time": "12-HOURS",
+    "powerMaxW": 100,
+    "bestClockHours": 12,
+    "notes": "Contano le 12 ore d'orologio UTC con più punti, anche non di seguito: le sceglie il programma, si può trasmettere per tutto il contest. Nel Cabrillo CATEGORY-STATION: PORTABLE; il mobile si sceglie nella pagina di invio."
+   },
+   {
+    "id": "PM-QRP-24H",
+    "label": "Portatile o mobile, 5 W, 24 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "PORTABLE|MOBILE",
+    "time": "24-HOURS",
+    "powerMaxW": 5,
+    "notes": "Contano tutte le ore del contest. Nel Cabrillo CATEGORY-STATION: PORTABLE; il mobile si sceglie nella pagina di invio."
+   },
+   {
+    "id": "PM-QRP-12H",
+    "label": "Portatile o mobile, 5 W, 12 ore",
+    "operator": "SINGLE-OP",
+    "transmitter": "ONE",
+    "power": "QRP",
+    "band": "ALL",
+    "mode": "DIGI",
+    "station": "PORTABLE|MOBILE",
+    "time": "12-HOURS",
+    "powerMaxW": 5,
+    "bestClockHours": 12,
+    "notes": "Contano le 12 ore d'orologio UTC con più punti, anche non di seguito: le sceglie il programma, si può trasmettere per tutto il contest. Nel Cabrillo CATEGORY-STATION: PORTABLE; il mobile si sceglie nella pagina di invio."
+   },
+   {
+    "id": "CHECKLOG",
+    "label": "Log di controllo",
+    "operator": "CHECKLOG",
+    "notes": "Il log serve solo ai controlli."
+   }
+  ],
+  "submission": {
+   "method": "web",
+   "address": "https://ft4fd.com/upload/",
+   "deadlineDays": 2,
+   "format": "cabrillo",
+   "notes": "Entro 48 ore dalla fine (gennaio 2027: martedì 5 gennaio 11:59:59 UTC). GRID-LOCATOR a 4 caratteri. La categoria mobile si sceglie nella pagina di invio."
+  }
+ }
+}

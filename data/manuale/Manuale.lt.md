@@ -324,6 +324,8 @@ Kontrolinio numerio laukai keičiasi pagal varžybas ir, jei numato nuostatai, p
 
 Pasirenkama **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Enter klavišas). Numatytasis yra ESM.
 
+Norint jį įjungti ir išjungti dirbant, šalia RUN yra mygtukas **ESM**: žalias = įjungtas. Kai ESM įjungtas, F mygtukai, kurie suveiks paspaudus kitą Enter, turi rėmelį. Veikia CW, RTTY ir telefonijoje.
+
 **ESM (kaip N1MM)**, RUN režime:
 
 | Situacija | Enter atlieka |
@@ -331,7 +333,9 @@ Pasirenkama **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Nustat
 | šaukinio laukas tuščias | F1 (CQ) |
 | pakartotinis šaukinys | F6 (QSO B4) |
 | kontrolinis numeris nepilnas | F5 + F2 (jo šaukinys ir kontrolinis numeris) ir fokusas į kitą lauką |
+| jau atsakėte tam šaukiniui ir žymeklis yra dar tuščiame kontroliniame numeryje | F8 (AGN): prašo pakartoti |
 | kontrolinis numeris pilnas | F3 (TU) ir įrašo QSO |
+| kontrolinis numeris pilnas, bet po atsakymo pataisėte šaukinį | F5 + F3 (teisingas šaukinys ir TU) ir įrašo QSO |
 
 S&P režime:
 
@@ -439,7 +443,11 @@ Daugelis nuostatų riboja vieno operatoriaus veiklos valandas: CQ WPX 36 val. i�
 
 **Classic rezultatas.** Jei kategorijoje yra papildoma kategorija CLASSIC (CQ WW, CQ WPX), po rezultatu pasirodo «Classic (prime 24 h di attività)» (Classic (pirmosios 24 veiklos valandos)) su tik pirmųjų 24 veiklos valandų rezultatu, skaičiuojant kaip aukščiau su bent 60 minučių pertraukomis: nuostatuose sakoma, kad jei žurnale jų daugiau, skaičiuojamos tik pirmosios 24. Jei jas viršijote, eilutė nurodo, nuo kurios valandos QSO neįskaitomi į Classic; įprastinis rezultatas lieka viso žurnalo. Ta pati eilutė yra santraukoje ir nuostatų patikroje.
 
+**FT4 Field Day, 12 valandų kategorijos.** Lauke «Laikas» pasirinkite 12-HOURS: programa pati įskaito 12 UTC valandų, davusių daugiausia taškų, net jei jos ne iš eilės; šalia rezultato matyti, pavyzdžiui, «(12/20 h)».
+
 **Deklaruotos pertraukos.** «Inizio pausa» (Pertraukos pradžia) ir «Fine pausa» (Pertraukos pabaiga) pažymi dabar daromą pertrauką; «Aggiungi pausa…» (Pridėti pertrauką…) įrašo ją rankiniu būdu (`gg/mm hh:mm - gg/mm hh:mm`, arba tik `hh:mm - hh:mm`, su pastaba po kabliataškio). Programa nurodo, ar ji galioja, ar per trumpa, ar joje yra QSO. Visada skaičiuojamos žurnalo minutės be QSO: deklaruoti pertrauką reikia tam, kad ją sektumėte. Varžybų pradžia nustatoma iš nuostatų ir pirmojo QSO; su «Cambia inizio…» (Keisti pradžią…) ją pasirenkate patys. **Bandomieji QSO.** Pradžios valandą, jei žurnale yra nedaug QSO (ne daugiau kaip 30), padarytų per tris ankstesnes valandas, programa klausia, ar juos archyvuoti ir pradėti iš naujo nuo 001; visa žurnalo kopija lieka žurnalų aplanke, faile `.prova-….yalog`. Langas neperima fokusavimo, todėl galite rašyti toliau. Jei nuostatuose laikas nenurodytas, klausimas pasirodo tik pasirinkus jį su «Cambia inizio…».
+
+**CQ Bande Basse Italia, 160 m.** Nuostatai leidžia daugiausia 10 minučių nuo pirmojo QSO 160 m diapazone, paskui 10 minučių pertrauką; QSO kitame diapazone užbaigia seansą. Šalia laikrodžio rodomas atgalinis skaičiavimas («160 m: iki 18:42» arba «160 m: pertrauka iki 18:53») su įspėjimu likus 2 minutėms iki pabaigos. QSO per pertrauką galima įrašyti, bet programa įspėja. Gautas MDXC numeris rašomas trečiame lauke: jis vertas 10 taškų (20 už IQ ir IY).
 
 Kai lieka 30 ir 10 veiklos minučių ir kai jos baigiasi, apatinėje juostoje pasirodo įspėjimas (išjungiamas tame pačiame lange).
 
@@ -455,6 +463,8 @@ Kai lieka 30 ir 10 veiklos minučių ir kai jos baigiasi, apatinėje juostoje pa
 - VHF varžybos: atstumas, viršijantis tikėtiną diapazono ir režimo maksimumą, «spesso un locatore copiato male» (dažnai neteisingai nurašytas lokatorius). Maksimumai telefonijoje ir CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 ir 9 cm 1000, 6 ir 3 cm 900, 24 GHz 600, milimetrinės bangos 400–200; su FT8/FT4 ir meteorų sklaida (MSK144, JT6M, FSK441) šiek tiek daugiau (2 m: 2500 ir 2400 km). 6 m (Es, F2) netikrinami.
 - ARRL 160 m: ARRL/RAC sekcija, nesutampanti su šaukinio sritimi (pvz., W1ABC, perduodantis STX; KH6 = PAC, KL7 = AK, KP4 = PR arba VI, VE3 = ONE/ONN/ONS/GH). QSO metu tas pats įspėjimas pasirodo po laukais («— accettata come scritta» (priimta kaip parašyta)), o QSO įrašomas toks, koks yra: JAV galima dirbti už savo srities ribų, nešiojamasis «W1ABC/5» priskiriamas 5 sričiai.
 - už sąrašo ribų priimta reikšmė (pvz., «sezione QQQ non in elenco» (sekcijos QQQ nėra sąraše) UBA varžybose arba SP DX RTTY powiatas, kurio nėra oficialiame sąraše).
+- zona, provincija, sekcija, sala ar lokatorius, besiskiriantys nuo tų, kuriuos ta pati stotis siuntė kituose QSO: «Zona 04, negli altri QSO 05» (zona 04, kituose QSO 05);
+- tik vieną kartą dirbtas šaukinys, beveik toks pat kaip kelis kartus susisiektas: «simile a K5ZD, collegato 3 volte» (panašus į K5ZD, ryšių: 3).
 
 **ARRL 10 m, mišrus kontrolinis numeris.** W/VE ir XE (taip pat KH6 ir KL7) perduoda valstiją ar provinciją, DX – eilės numerį. Jei DX perduoda santrumpą arba W/VE/XE – skaičių, QSO įrašomas taip, kaip parašyta, su neblokuojančiu įspėjimu po laukais («… — accettato come scritto» (priimta kaip parašyta)); nuostatų patikra nurodo, kiek tokių yra. QSO vertas savo taškų; skaičius vietoj valstijos daugiklio neduoda, o DX daugiklis vis tiek nustatomas iš šaukinio.
 
@@ -496,10 +506,13 @@ Klavišai F1–F12 (arba mygtukai įvedimo eilutės dešinėje) siunčia dabarti
 | `{LOC}` | jūsų lokatorių |
 | `{WIPE}` | nesiunčia: išvalo įvedimo eilutę |
 | `{SPOT}` | nesiunčia: į klasterį siunčia lauke esančio šaukinio spotą dabartiniu dažniu |
+| `{LOG}` | įrašo QSO po pranešimo, CW, RTTY ir telefonijoje. Jei kontrolinis numeris nepilnas, nesiunčia ir įspėja; jei šaukinio laukas tuščias, tik išsiunčia pranešimą |
 | `<` ir `>` (tik CW) | greitis +2 arba −2 WPM nuo tos vietos; pranešimo pabaigoje grįžtama prie ankstesnio |
 | `{CR}` (tik RTTY) | nauja eilutė toje vietoje |
 
 CW režime 599 visada virsta 5NN; eilės numeryje nuliai ir devynetai trumpinami pagal **Numeri tagliati in CW** (Sutrumpinti skaičiai CW; 15 skyrius). Zonos ir kiti laukai visada lieka skaitmenimis: CQ WW siunčiama «5NN 15», net kai QSO eilės numeris yra tas pats skaičius kaip zona. ARRL DX už W/VE ribų galia siunčiama tiksliai taip, kaip ją parašote stoties duomenų lauke *Potenza (W)* (Galia (W)) («5NN 100», «5NN 1000»): jokių automatinių 1K ar KW ir jokių sutrumpintų skaičių; jei norite «KW» ar «1TT», įrašykite juos į makrokomandas.
+
+Numatytosiose makrokomandose `{LOG}` nėra: norėdami jį naudoti, įrašykite atsisveikinimo pranešimo gale, pavyzdžiui, F3 = `TU * {LOG}`. Kai ESM įjungtas, QSO vis tiek įrašomas tik vieną kartą.
 
 ### Automatinė nauja eilutė RTTY
 
@@ -720,6 +733,7 @@ Kiekvienam klavišui – eilutė **SSB F1…F12**:
 | ▶ | bandomasis perklausymas per numatytąją garso plokštę, be PTT, su pasirinktu garsumu, filtru ir kompresoriumi |
 | ■ | sustabdo perklausymą |
 | composta (sudedamas) | po failo šaukinys ištariamas raidė po raidės |
+| įrašo | klavišas taip pat įrašo QSO, kaip `{LOG}`; galioja ir be WAV failo, jei atsisveikinimą sakote balsu |
 
 **Sudedamas balsas.** Profilio aplanke `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Nustatymai › Makrokomandos ir balso pranešimai… › Sudedamas balsas › Atidaryti aplanką) įdėkite po vieną įrašą kiekvienai raidei ir skaitmeniui: `a.wav` … `z.wav`, `0.wav` … `9.wav`, ir `stroke.wav` brūkšniui «/». Pranešimas, pažymėtas «composta», šiais įrašais ištaria lauke esantį šaukinį.
 
@@ -728,6 +742,12 @@ Kiekvienam klavišui – eilutė **SSB F1…F12**:
 **TCI.** Su **Audio e PTT via TCI** (Garsas ir PTT per TCI; 10 skyrius) pranešimai vietoj garso plokštės siunčiami į SunSDR/ExpertSDR transiverį per TCI, įskaitant PTT.
 
 Siuntimo metu F mygtukas apačioje dešinėje rodo `▶ Fn etichetta` (etiketė). Jei failo nėra, programa apie tai praneša.
+
+### QSO įrašymo įrenginys
+
+Skiltyje **Nustatymai › Transiveris, manipuliatorius ir garsas… › Garsas** funkcija **QSO įrašymo įrenginys** išsaugo garso atkarpą kiekvienam QSO: pagal numatymą nuo 10 sekundžių prieš iki 15 sekundžių po įrašymo į žurnalą. Ji išjungta, kol jos neįjungiate. Garsą ima iš toje pačioje skiltyje pasirinktos įvesties arba iš tinklo, kai transiveriai tinkliniai.
+
+WAV failai laikomi aplanke šalia žurnalo, apie 0,4 MB vienam QSO. Viršijus didžiausią vietą (pagal numatymą 2 GB žurnalui), trinami seniausi. Norėdami perklausyti: dešiniuoju spustelėkite QSO žurnale, **▶ Perklausyti šį QSO**. Perklausa eina į kompiuterio ausines, niekada į transiverį, ir sustoja, jei siunčiate.
 
 ### Triukšmo slopinimas priimant (RNNoise)
 
@@ -947,7 +967,7 @@ Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti tran
 
 **Spotai spektre.** Klasterio spotai rodomi virš spektro savo dažniu, kaip band map: šaukinys spalvotas pagal būseną (daugiklis, pakartotinis perbrauktas, naujas), žymės išdėstytos keliomis eilutėmis, kad nepersidengtų (kurioms neužtenka vietos, lieka brūkšneliu ties dažniu). **Spustelėjimas ant šaukinio** = QSY, šaukinys į lauką ir S&P, kaip band map; pelė virš žymės parodo, kas paskelbė spotą, ir komentarą. Juostos laukas **Spot** juos paslepia.
 
-**UTB varžybos: ON4KST pokalbiai ir klasteris.** Kai modulis **YA-CONTEST-VHF** atidarytas ir prisijungęs prie ON4KST pokalbių, žinutės su varžybų diapazono dažniu («QRV 144.300», «cq 144,050 cw», «144300», taip pat santrumpa «.370», galiojanti dabartiniame diapazone) pasiekia panadapterį: stotis atsiranda spektre su **violetine** žyme ir rėmeliu. UTB varžybose (diapazonai nuo 50 MHz) dešinėje yra **stulpelis** su ON4KST žinutėmis, kuriose yra dažnis (pažymėtos KST), ir diapazono klasterio spotais, naujausi viršuje; spustelėjus eilutę = QSY ir šaukinys į lauką. Laukas **Elenco** (Sąrašas) jį rodo arba slepia.
+**UTB varžybos: ON4KST pokalbiai ir klasteris.** Kai modulis **YA-CONTEST-VHF** atidarytas ir prisijungęs prie ON4KST pokalbių, žinutės su varžybų diapazono dažniu («QRV 144.300», «cq 144,050 cw», «144300», taip pat santrumpa «.370», galiojanti dabartiniame diapazone) pasiekia panadapterį: stotis atsiranda spektre su **violetine** žyme ir rėmeliu. UTB varžybose (diapazonai nuo 50 MHz) dešinėje yra **stulpelis** su ON4KST žinutėmis, kuriose yra dažnis (pažymėtos KST), ir diapazono klasterio spotais, naujausi viršuje; spustelėjus eilutę = QSY ir šaukinys į lauką. Laukas **Elenco** (Sąrašas) jį rodo arba slepia. Jei nenorite, kad pokalbių tekstas perkeltų stotis, VHF modulio nustatymuose išjunkite **Atpažinti žinutėse paskelbtus dažnius**.
 
 **Greitis, vidurkinimas ir spalvos.** Panadapterio juostoje ir **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris):
 
@@ -959,6 +979,8 @@ Kaip NBMODES-IC8TEM, SDRplay imtuvas (RSP1A, RSPdx, RSPduo…) gali padėti tran
 Atidarius krioklys pildomas nuo viršaus: apačioje yra žemiausia paletės spalva, kol istorija pasiekia apačią.
 
 **CW skimeris.** Ir KB, ir UTB, varžybose, kuriose yra CW, ir su visais keturiais I/Q šaltiniais, kol SDR priima (panadapteris atidarytas arba CW priėmimas iš SDR), YA-CONTEST pats dekoduoja viso priimamo diapazono CW: randa siauras nešlius virš triukšmo (pirmiausia stipriausius, numatytai iki 24 vienu metu), kiekvieną dekoduoja klasikiniu dekoderiu ir išgauna šaukinius. **Nebūtina, kad stotis kviestų CQ:** rodomi ir ryšio metu perskaityti šaukiniai, net jei, antenai esant nukreiptai kitur, girdite tik vieną iš dviejų stočių. Taip galite pasukti anteną ir pabandyti su viena iš jų užmegzti ryšį. Kviečianti stotis turi **pilną** rombą ir užrašą «CQ»; ryšį palaikanti – **tuščią** rombą ir «in QSO» (vyksta QSO) (ne visada žinoma, kuri iš dviejų siunčia: «IK1ABC 599012» sako IK1ABC korespondentas). Kiekvienas šaukinys **patikrinamas**: jei jis žinomas (MASTER.SCP, lokatorių duomenų bazės, žurnalas, band map, ON4KST pokalbiai), įtraukiamas iš karto; jei nežinomas, įtraukiamas tik tada, kai perskaitytas du kartus arba kviečia CQ, ir turi «?», kol vėl neišgirstamas praėjus daugiau nei minutei. Klaidingos jau patikrintos stoties kopijos tuo pačiu dažniu atmetamos. Iškart po jo išsiųstas lokatorius dedamas šalia (SKM JN45). Skimerio spotai turi **žydrą rombą** (pilną arba tuščią) prieš šaukinį ir «SKM» su greičiu dešinėje; panadapteryje žymė turi punktyrinį rėmelį, o šoniniame stulpelyje – santrumpą SKM. Dažnis yra tikrasis nešlio dažnis (su transverteriais). Šaukiniai, kurie baigiasi **/B**, yra **švyturiai**, kaip ir visi dekodavimai švyturių ruožuose (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): **gintaro** spalva, kursyvu, su užrašu «beacon»; jie nėra nei nauji, nei daugikliai, Ctrl+Aukštyn/Žemyn juos praleidžia, o spustelėjimas tik nuveda radiją jų paklausyti, be šaukinio lauke. Panadapterio juostos laukas **Skimmer CW** jį įjungia arba išjungia (šalia: atidaryti kanalai ir rasti šaukiniai); **Impostazioni › Radio, keyer e audio… › Panadapter** (Nustatymai › Transiveris, manipuliatorius ir garsas… › Panadapteris) taip pat yra **kanalų** skaičius ir **mažiausias SNR** (numatytai 10 dB, matuojamas maždaug 100 Hz kanale). Dekodavimas gerai susidoroja su signalais nuo maždaug 6 dB virš triukšmo 500 Hz juostoje; žemiau, arba esant stipriam QSB ir netolygiam rankiniam manipuliavimui, gali prarasti ženklų arba juos supainioti: šaukinys su «?» band map galbūt klaidingas (jo nėra MASTER.SCP, bet panašus yra).
+
+**Balsai SSB.** Kai panadapteris atidarytas, varžybose, kuriose yra SSB, programa iš spektro atpažįsta, kur kas nors kalba, nesiklausydama balso, ir band map tame dažnyje padeda **SSB?**. Spustelėjimas (arba Ctrl+Aukštyn/Žemyn) nuveda transiverį ten, nieko neįrašydamas į lauką. Žyma nepasako, kas tai: ji atsiranda ir jau dirbtos stoties dažnyje, nes tai gali būti kita stotis. Ji išnyksta praėjus 20 sekundžių po paskutinio balso ir grįžta, jei kas nors vėl prabyla. Išjungiama per **Filtrai › Žymėti panadapteryje matomus balsus (SSB?)**; sekundės keičiamos **Nustatymai › Tinklas… › Band map**. Reikia signalų, maždaug 6–10 dB viršijančių triukšmą, ir bent 12 kHz pločio spektro; dažnis tikslus maždaug 100–200 Hz ribose. Veikia ir iš VHF modulio panadapterio.
 
 **RTTY skimeris.** Su tais pačiais keturiais šaltiniais varžybose, kuriose yra RTTY, jis randa 170 Hz tarpo tonų poras ir vienu metu dekoduoja iki 8 stočių 45,45 Bd sparta. Šaukiniai patenka į band map pagal tas pačias taisykles kaip ir CW skimerio, su komentaru «RTTY». Spoto dažnis yra **mark** tono dažnis: vienu spustelėjimu transiveris atsiduria tinkamoje vietoje ir FSK, ir AFSK per LSB. Jis įjungiamas ir išjungiamas atskirai lauku **Skimmer RTTY** panadapterio juostoje arba nustatymuose.
 
@@ -1190,6 +1212,8 @@ Nuo vieno iki keturių sukimo įrenginių, **Nustatymai › Antenų sukimo įren
 
 **Sauga.** Jei sukimo įrenginiui duota komanda, bet padėtis nesikeičia 10 sekundžių, arba jis sukasi ilgiau nei 120 sekundžių, programa jį sustabdo ir įspėja (**Sukimo įrenginys užstrigo** ir **Ilgiausias sukimas**, 0 = kontrolė išjungta). Reikia sukimo įrenginio, kuris praneša savo padėtį.
 
+Jei rotatorius visai nepajuda, komanda galėjo pasimesti: programa ją pakartoja du kartus su įspėjimu, prieš sustabdydama rotatorių. Bendras laikas iki sustabdymo nesikeičia.
+
 > ℹ Svarbu: STOP ir programos patikros nepakeičia sukimo įrenginio galinių jungiklių.
 
 **Automatinis sukimas** (pasirenkamas, kortelė **Parinktys**): kai stoties, esančios šaukinio lauke, lokatorius žinomas (įrašytas, iš call history arba iš KST pokalbių), po 1,2 sekundės be rašymo sukimo įrenginys pats pasisuka jos link; esant mažesniam nei 3° skirtumui jis nejuda.
@@ -1254,18 +1278,30 @@ Skydelis **Bandmap e cluster** (Bandmap ir klasteris) rodo dabartinio diapazono 
 
 **Filtrai.** Mygtukas **Filtri** (Filtrai) band map pavadinime atidaro meniu; pasirinkimai išlieka tarp paleidimų ir galioja ir panadapterio žymėms (bei VHF modulio panadapteriui) ir Ctrl+↑/↓:
 
+- **Rodyti dirbtas stotis jų dažnyje**: S&P režimu dirbtos stotys lieka band map ten, kur jas dirbote, tiek laiko, kiek pasirinkta **Laikyti dirbtas stotis** (numatyta 1 valanda). Jei klasterio spotas rodo jas kitur, jos iškart perkeliamos. Run režimu padaryti QSO nežymimi: ten dažnis yra jūsų;
+- **Žymėti panadapteryje matomus balsus (SSB?)**: žr. panadapterį;
+- **Atmesti FT8 ir FT4 spotus**: numatytai įjungta, pašalina spotus, kuriuos kai kurių klasterių FT8 skimmer dešimtimis siunčia tame pačiame dažnyje. Jie atpažįstami iš režimo, komentaro arba dažnio. Netaikoma, jei dirbate FT8 ar FT4 režimu arba vien skaitmeninėse varžybose;
 - **Nascondi i doppi** (Slėpti pakartotinius);
 - **Nascondi i già collegati (banda e modo)** (Slėpti jau užmegztus (diapazonas ir režimas)): ir stotis, kurias taisyklės leistų užmegzti dar kartą;
 - **Solo moltiplicatori** (Tik daugikliai);
 - **Punti minimi** (Mažiausi taškai): tik spotai, kurie būtų verti bent tiek taškų (stotys, su kuriomis negalima užmegzti ryšio, dingsta);
 - **šaltiniai**: klasterio spotai, klasterio RBN ir skimmer, šio kompiuterio skimmer, ON4KST pokalbiai (tik panadapteris);
 - **Mostra tutto** (Rodyti viską) panaikina filtrus.
+- **Įspėti, kai paskelbiamas mano spotas**: įspėjimas, kai jūsų šaukinys pasirodo klasteryje, kol kviečiate CQ, ypač jei dažnis ar šaukinys neteisingi. Pagal numatymą įjungta. Jei jūsų kategorijos nuostatai draudžia klasterį, šios funkcijos nenaudokite.
 
 Įjungus filtrą mygtukas paryškinamas ir rodo, kiek spotų slepia, pvz., «Filtri (12)». Pilkos stotys, su kuriomis negalima užmegzti ryšio, lieka matomos, kol jų nepašalina filtras. Paslėpti spotai **vis tiek skaičiuojami** kaip užimti dažniai laisvose CQ vietose: paslėptas pakartotinis nesukuria laisvos vietos ten, kur eteryje kažkas yra.
 
 Be klasterio skydelyje rašoma «Cluster non collegato: Impostazioni › Rete.» (Klasteris neprijungtas: Nustatymai › Tinklas.).
 
 **Spoto siuntimas.** Makrokomanda `{SPOT}` (numatytoji CW F10) siunčia `DX frequenza nominativo` (DX dažnis šaukinys) lauke esančiam šaukiniui.
+
+### Diapazonų atsivėrimai (pagal spotus)
+
+**Rodinys › Diapazonų atsivėrimai (pagal spotus)…** rodo kiekvienam HF diapazonui ir žemynui, kiek skirtingų stočių girdėta iš jūsų žemyno per pastarąsias 10 minučių ir kaip tai kito per pastarąsias 3 valandas. Kai stočių bent 5, diapazonas paryškinamas: jis atviras. Spustelėjus diapazoną, transiveris pereina į jį. Reikia prijungto klasterio, geriausia su RBN.
+
+### Kur mane girdi (RBN)
+
+**Rodinys › Kur mane girdi (RBN)…** parodo, kurie skimeriai girdi jūsų CQ: kiekvienam diapazonui ir žemynui – kiek jų per pastarąsias 15 minučių, signalo stiprio medianą ir pastarųjų 3 valandų eigą. Žemiau yra skimerių sąrašas, pradedant stipriausiu. Tai padeda pasirinkti diapazoną ir anteną arba pamatyti, ar verta keisti dažnį. Skimeriai girdi tik CW ir RTTY, ir reikia klasterio mazgo, siunčiančio RBN spotus.
 
 ## 12. Keli operatoriai
 
@@ -1426,6 +1462,48 @@ Cabrillo ypatumai pagal nuostatus:
 
 **File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) iš karto įrašo po EDI failą kiekvienam diapazonui, kuriame dirbta, į `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (mygtuku **Cambia cartella…** (Keisti aplanką…) pasirenkate kitą), taip pat ataskaitą `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ir patikrina juos taip, kaip tai daro tikrinimo robotai (IARU/ARI robotas, VHFcc, UBN ataskaitos). Viršuje suvestinė pagal diapazonus: QSO, pakartotiniai, taškai, rezultatas, ODX, sekcija ir kategorija. Žemiau pastabos, pagal diapazonus ir pirmiausia klaidos: trūkstami, neteisingi arba 4 ženklų lokatoriai; lokatorius, kuris skiriasi nuo esančio duomenų bazėse (call history, MasterVHF, CALL3, vhf.csv: rodomi abu) arba nuo tos pačios stoties nurodyto kitame diapazone; lokatorius, sutampantis su jūsų; dažnis už failo diapazono ribų; nepažymėti pakartotiniai; QSO už datų ribų arba ilgesni už varžybų trukmę; trūkstami, neskaitiniai, pasikartojantys arba su spragomis RST ir eilės numeriai; režimo kodas, nesutampantis su RST; neteisingi šaukiniai; nepilna antraštė (PCall, PWWLo, PSect, PBand, RName, el. paštas RHBBS, operatoriai kelių operatorių kategorijoje, TName); perskaičiuoti taškai, sumos ir ODX; neįprasti atstumai mikrobangose. Europoje lokatorius varžybų metu nekeičiamas: QSO, išsiųstas su kitu lokatoriumi, arba skirtingų diapazonų failai su skirtingu PWWLo yra klaidos. Spustelėjus pastabą QSO pažymimas žurnale (dukart spustelėkite žurnale, kad pataisytumėte); tada **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti). Jei nuostatų sekcija nepasirinkta, langas tai praneša, o **Dati e categoria…** (Duomenys ir kategorija…) leidžia ją pasirinkti. **Apri cartella** (Atidaryti aplanką) parodo failus, paruoštus įkelti į varžybų svetainę.
 
+Patikra taip pat pažymi: niekur nematytą šaukinį, beveik tokį pat kaip žinomas iš to paties lokatoriaus, lokatorių, besiskiriantį nuo įprasto stoties lokatoriaus, ilgesnius nei 14 ženklų šaukinius, ilgesnes nei 75 ženklų eilutes, raides su diakritikais, pasikartojančius ar ne savo vietoje esančius antraštės įrašus.
+
+### Statistika ir žurnalų patikra
+
+**Failas › Statistika ir žurnalų patikra…** sukuria skelbti skirtus tinklalapius: rezultatą, QSO per valandą ir pagal diapazonus, žemynus, daugiklius, šalis ir didinamą žemėlapį su DXCC šalimis, call area, kvadratais ir IOTA grupėmis. Varžybose su lokatoriumi yra ir atstumai bei tolimiausi QSO. Puslapiai atsidaro ir be interneto ir nukopijuojami tokie, kokie yra, į bet kurią interneto svetainių talpyklą.
+
+**Atidarytos varžybos**: jūsų žurnalo puslapis.
+
+**Žurnalų aplankas**: kelių stočių Cabrillo, EDI arba `.yalog` žurnalai, pavyzdžiui, gauti varžybų organizatoriaus. Programa atpažįsta varžybas, perskaičiuoja rezultatus ir ieško kiekvieno QSO korespondento žurnale. Galimi įvertinimai:
+
+| Įvertinimas | Reikšmė |
+|---|---|
+| patvirtintas | abu žurnalai sutampa |
+| nepatikrinama | kita stotis žurnalo neatsiuntė: QSO galioja |
+| neteisingas šaukinys | QSO yra stoties su beveik tokiu pat šaukiniu žurnale: anuliuojamas |
+| neteisingas kontrolinis numeris | užrašytas kontrolinis numeris nėra tas, kuris buvo perduotas: anuliuojamas |
+| nėra kitame žurnale | kita stotis žurnalą atsiuntė, bet QSO jame nėra: anuliuojamas |
+| kitas diapazonas | dvi stotys jį užrašė skirtinguose diapazonuose: anuliuojamas |
+| kitas laikas | abu laikai per daug skiriasi: QSO galioja, su įspėjimu |
+| neleidžiama | ne varžybų laiku, nenumatytas diapazonas arba draudžiama nuostatų: anuliuojamas |
+
+Leidžiamas laiko skirtumas ir bauda pasirenkami lange. RST nelyginamas. WAE QTC eilutės kryžmiškai netikrinamos. Rezultatų lentelė yra programos skaičiavimas, o ne oficialus varžybų rezultatas.
+
+**2–4 tų pačių varžybų žurnalų palyginimas**: puslapis su rezultatu ir QSO kas valandą, QSO ir daugikliais pagal diapazoną, pertraukomis ir stotimis, kurias susisiekė tik vienas. Kiekvienai stočiai išvardijami praleisti daugikliai su laiku ir šaukiniu to, kas juos susisiekė. Tinka ir jūsų skirtingų metų žurnalai. Puslapyje yra visų lyginamų žurnalų QSO: skelbkite jį tik sutikus jų autoriams.
+
+Po kiekvienos stoties žemėlapiu **Peržiūrėti varžybų eigą** rodo ryšius ta tvarka, kuria jie buvo užmegzti; slankikliu pereinama į tikslų laiką.
+
+CW varžybose patikra taip pat išvardija dažniausiai klaidingai priimamus ženklus, pavyzdžiui, 5 įrašytas kaip H: kiekvienam – jo paties asmeniniame faile, visų – pradiniame puslapyje.
+
+Rezultatas įrašomas į `Documenti/YA-CONTEST/statistiche`: aplankas `sito` skirtas skelbti; aplanke `rapporti-privati` yra po failą kiekvienai stočiai su jos klaidomis, ir jo **skelbti negalima**: kiekvienam nusiunčiamas jo failas. Puslapiuose nėra vardų, el. pašto, adresų nei tikslių stoties lokatorių, tik kvadratas (JN70).
+
+IOTA grupės rodomos žemėlapyje, jei atsisiuntėte sąrašą (**Nustatymai › Duomenų bazės**): užpildytos – susisiektos pasirinktame diapazone, tik su kontūru – susisiektos kituose diapazonuose. Į puslapius patenka tik susisiektos grupės, o ne visas sąrašas.
+
+Tas pats be langų, iš komandinės eilutės:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+Pirmajai komandai reikia tik `--statistiche`, antrajai – dviejų žurnalų; visa kita galima praleisti.
+
 ## 15. Nustatymai, po vieną langą
 
 ### Stazione (Stotis)
@@ -1545,9 +1623,9 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 
 | Meniu | Punktai |
 |---|---|
-| File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Siųsti visą žurnalą į QLog; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E) |
+| File (Failas) | Naujos varžybos, Atidaryti žurnalą, Atidaryti žurnalų aplanką; **Esporta** (Eksportuoti: Cabrillo, ADIF, EDI, CSV, QSL etiketės, rezultatų suvestinė); **Importa** (Importuoti: Cabrillo arba ADIF žurnalas, N1MM aprašas, N1MM makrokomandos); Siųsti visą žurnalą į Club Log; Siųsti visą žurnalą į QLog; Paruošti EDI žurnalus siuntimui; Taisyklių patikra; Išeiti (Alt+E); Statistika ir žurnalų patikra |
 | Modifica (Taisa) | Atšaukti paskutinį žurnalo pakeitimą (Ctrl+Shift+Z); Keisti pažymėtą arba paskutinį QSO (Ctrl+Shift+S); Ištrinti pažymėtą QSO (Del); Neskaičiuoti / vėl skaičiuoti pažymėtą QSO (X-QSO); Pastaba vykstančiam QSO (Alt+N) |
-| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Transiverio filtras siauras / platus (Ctrl+Shift+F); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso) |
+| Visualizza (Rodinys) | Daugikliai pagal diapazoną ir režimą (Ctrl+M); Veiklos valandos ir pertraukos (Ctrl+O); Tempo eiga (Ctrl+R); Rezultatas (Alt+S); Rodyti / slėpti band map (Ctrl+A); Panadapteris (SDRplay / IC-7610); Transiverio filtras siauras / platus (Ctrl+Shift+F); Žemėlapis VHF varžybose taip/ne; Žurnalo eilutės (visos, paskutinės 5, 10, 15, 20); Skydelių išdėstymas; Šriftai ir dydis; **Tema** (Tema: šešios NBMODES temos ir Arancione, Verde bei Rosso); Diapazonų atsivėrimai (pagal spotus); Kur mane girdi (RBN) |
 | Impostazioni (Nustatymai) | Stotis; Šių varžybų duomenys ir kategorija; Transiveris, manipuliatorius ir garsas; Tinklas; Makrokomandos ir balso pranešimai (su mygtuku aplankui `voce`); **Banche dati** (Duomenų bazės: atsisiųsti cty.dat ir MASTER.SCP, atidaryti aplanką `dati`, IOTA sąrašas: atsisiuntimo puslapis ir aplankas, iš naujo įkelti duomenų bazes) |
 | Aiuto (Pagalba) | Naudotojo vadovas (Shift+F1; paieška tekste Ctrl+F, kitas rezultatas F3), Vadovas PDF formatu, Spartieji klavišai (Alt+H); Pasikeitusios taisyklės, Tikrinti taisykles dabar; Programos atnaujinimai (Tikrinti dabar, Įdiegti dabar, automatinė patikra, diegimas uždarant, bandomosios versijos); diagnostikos failas; Apie ir padėkos; Išsamus žurnalas |
 
@@ -1663,6 +1741,8 @@ Niekas nesiunčiama savaime: zip archyvą, jei norite, siunčiate jūs.
 
 **Aiuto › Registro dettagliato › Acceso** (Pagalba › Išsamus žurnalas › Įjungta) rašo į `dettaglio.log` (aplankas `diagnosi`), ką daro programa, su laikais ir klaidomis. Iš pradžių jis išjungtas: įjunkite, pakartokite problemą ir sukurkite diagnostikos failą. Tame pačiame meniu pasirenkate temas (radijas, garsas, tinklas, panadapteris, varžybos) ir ištrinate žurnalą.
 
+Tema **Visi spotai ir band map** įrašo kiekvieną klasterio eilutę, atmestus spotus su priežastimi, perkeltas stotis, SSB? žymas ir spustelėjimus. Eilučių daug: jei jų nereikia, išjunkite.
+
 Laikai yra UTC, o vienodos greta esančios eilutės skaičiuojamos. Lieka daugiausia 4 failai po 5 MB. Slaptažodžiai, raktai ir el. pašto adresai pašalinami, lokatorius sutrumpinamas iki 6 ženklų; šaukiniai ir išsiųsti pranešimai lieka.
 
 Jei programa neatsidaro, paleiskite ją su `--verboso`: ji įrašo viską nuo pirmos akimirkos, tik tą kartą. VHF modulis rašo į `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 | Triukšmo slopinimas SSB | RNNoise 0.1.1, autoriai Jean-Marc Valin, Xiph.Org ir Mozilla (BSD-3-Clause, failas `RNNOISE-BSD.txt`) |
 | Šalys | AD1C cty.dat (country-files.com) |
 | CQ ir ITU zonos | HB9HIL/hamradio-zones-geojson (MIT) |
+| Statistikos žemėlapis | Natural Earth krantų linijos ir sienos (viešoji nuosavybė); žemėlapio stilius ir call area iš IC8TEM YA-PROP (GPL-3), sritys gautos iš Tim Makins EI8IC svetainės |
 | Siuntimas į QLog | duomenų bazės ir UDP pranešimų formatas nustatytas iš OK1MLG QLog kodo (GPL-3) |
 | Sąsaja | Avalonia (MIT); šriftai Inter ir Roboto Mono (SIL Open Font License) |
 | RTTY idėjos | MMTTY (AFC, ATC, krioklys), G3YYD 2Tone (raised cosine, vieno tono mute, Repeat Match) |

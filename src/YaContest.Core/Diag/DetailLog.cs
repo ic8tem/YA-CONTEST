@@ -25,7 +25,9 @@ public enum LogTopic
     Pan = 8,
     /// <summary>Contest, salvataggio dei QSO, avvio e interfaccia.</summary>
     Contest = 16,
-    All = 31,
+    /// <summary>Ogni spot ricevuto e cosa ne fa la band map (tante righe: si spegne a parte).</summary>
+    Spots = 32,
+    All = 63,
 }
 
 public sealed class DetailLog : IDisposable

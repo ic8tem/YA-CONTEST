@@ -14,6 +14,8 @@ public enum SpotSource
     Skimmer,
     /// <summary>Frequenza annunciata nella chat ON4KST (modulo VHF).</summary>
     Kst,
+    /// <summary>Stazione già collegata, tenuta sulla sua frequenza (si accende e si spegne a parte, non è una fonte da nascondere).</summary>
+    Log,
 }
 
 /// <summary>Quello che serve sapere di uno spot per filtrarlo.</summary>
@@ -46,7 +48,7 @@ public sealed class SpotFilter
 
     // ---------- salvataggio nelle impostazioni ("rbn,kst") ----------
 
-    public static string Key(SpotSource s) => s switch { SpotSource.Cluster => "cluster", SpotSource.Rbn => "rbn", SpotSource.Skimmer => "skimmer", _ => "kst" };
+    public static string Key(SpotSource s) => s switch { SpotSource.Cluster => "cluster", SpotSource.Rbn => "rbn", SpotSource.Skimmer => "skimmer", SpotSource.Log => "log", _ => "kst" };
 
     public static HashSet<SpotSource> ParseSources(string? text)
     {

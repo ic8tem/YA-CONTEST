@@ -180,6 +180,7 @@ public sealed class MainLink : IDisposable
     public void SplitOff() => Send(new { t = "splitoff" });
     public void GoSpot(string call, double rfKHz, string source) => Send(new VhfLinkGoSpot { Call = call, FreqKHz = rfKHz, Source = source });
     public void SkimSpot(VhfLinkSkimSpot s) => Send(s);
+    public void SsbHeard(VhfLinkSsb s) => Send(s);
     public void OpenSettings(string page) => Send(new VhfLinkOpenSettings { Page = page });
 
     public void Dispose() { _cts.Cancel(); try { _tcp?.Dispose(); } catch { } }

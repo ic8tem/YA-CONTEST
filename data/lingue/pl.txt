@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radio pozostało w AM: przywrócono {
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — brak listy IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Brak listy IOTA: pobierz groups.json i dxcc_matches_one_iota.json z iota-world.org (Downloads) i umieść je w {0} — Ustawienia › Bazy danych
+fine	koniec
+pausa	przerwa
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: zostały 2 minuty, potem {1} przerwy
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: koniec sesji, powrót o {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: koniec przerwy, pasmo znów jest wolne
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Godziny aktywności wyczerpane ({0} h): kolejne QSO mogą się nie liczyć — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Zostało {0} minut aktywności z {1} godzin — Ctrl+O pokazuje przerwy
 Nessun QSO di prova da archiviare	Brak próbnych QSO do zarchiwizowania
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (kopia zapasowa: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: wysłano {0} QSO przez UDP (QLog sam odrzuca te, które już ma)
 In trasmissione: QSY bloccato	Trwa nadawanie: QSY zablokowane
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Rejestrator włączony: dla każdego QSO plik audio, do odsłuchania prawym przyciskiem na logu
+Registratore: {0}	Rejestrator: {0}
+Audio del QSO non salvato: {0}	Nie zapisano dźwięku QSO: {0}
+L'audio di questo QSO è ancora in registrazione	Dźwięk tego QSO jest jeszcze nagrywany
+Nessuna registrazione per questo QSO	Brak nagrania dla tego QSO
+Sta trasmettendo: riascolta dopo	Trwa nadawanie: odsłuchaj później
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Wybrane wyjście to to, które idzie do radia: wybierz słuchawki komputera w Ustawienia › Radio, kluczownik i audio › Audio
+Riascolto non riuscito: {0}	Odtwarzanie nieudane: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: brak adresu i portów serwera (Ustawienia › Radio › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: niesparowany. Ustawienia › Radio › IP-TRX-CTRL: wpisz numer pokazany przez serwer i naciśnij «Sparuj»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: dźwięk w słuchawkach niedostępny (brak biblioteki yadenoise); dźwięk trafia tylko do dekoderów
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotor stacji zdalnej: potrzebne połączenie «IP-TRX-CTRL (serwer zdalny)» w Ustawienia › Radio
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: zatrzymany, pozycja nie zmienia się od {1} sekund. Sprawdź silnik, hamulec i antenę
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: nie rusza, powtarzam polecenie
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: zatrzymany, obraca się dłużej niż {1} sekund
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° leży w sektorze zabronionym albo droga przez niego przechodzi
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° jest poza zakresem obrotu
@@ -169,6 +183,11 @@ chiuso	zamknięty
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay niezainstalowane (do pobrania ze strony SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: włącz SDRplay w Ustawienia › Radio, kluczownik i audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, opóźnienie {3} ms)
+Spot di questa stazione	Spoty tej stacji
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} wysłał twój spot na {1}, a ty wołasz na {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} wysłał twój spot jako {1} na {2}: błędny znak, powtarzaj go częściej
+L'RBN ti sente: {0} su {1}, {2} dB	RBN cię słyszy: {0} na {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} wysłał twój spot na {1} {2}
 QSY non fatto: in trasmissione	QSY niewykonane: trwa nadawanie
 Sked con {0}	Sked z {0}
 nessun rotore configurato	rotor nieskonfigurowany
@@ -319,8 +338,6 @@ Contest	Zawody
 Banche dati	Bazy danych
 File di diagnosi salvato: {0}	Plik diagnostyczny zapisany: {0}
 File di diagnosi non creato: {0}	Nie utworzono pliku diagnostycznego: {0}
-Password	Hasło
-Email	E-mail
 Salva {0}	Zapisz {0}
 Salvato {0}	Zapisano {0}
 Importa log Cabrillo o ADIF nel contest aperto	Importuj log Cabrillo lub ADIF do otwartych zawodów
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Po zmianie pasma numeracja biegnie dalej.
 Per l'intestazione dei log	Do nagłówka logów
 Nome	Imię
+Email	E-mail
 Club	Klub
 Operatori (multi-op)	Operatorzy (multi-op)
 Sezione del contest (file EDI)	Sekcja zawodów (plik EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Miks (% oczyszczonego dźwięku)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = tylko oczyszczony dźwięk (szum między słowami −20…−25 dB, ale przy słabych sygnałach traci się głos); 70 (zalecane) = szum −10 dB bez utraty zrozumiałości; 50 = −6 dB.
 Riserva audio (ms)	Bufor audio (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Większy = mniej luk w dźwięku, ale większe opóźnienie. 30 ms prawie zawsze wystarcza.
+Registratore dei QSO	Rejestrator QSO
+salva l'audio di ogni QSO, da riascoltare dal log	zapisuje dźwięk każdego QSO, do odsłuchania z logu
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Bierze dźwięk z wejścia powyżej (lub z sieciowego audio radia). Pliki WAV są w folderze obok logu, ok. 0,4 MB na QSO. Prawy przycisk na logu: Odsłuchaj to QSO.
+Da quanti secondi prima	Od ilu sekund przed
+Secondi di audio prima della registrazione del QSO nel log.	Sekundy dźwięku przed zapisaniem QSO w logu.
+Fino a quanti secondi dopo	Do ilu sekund po
+Spazio massimo per ogni log (GB)	Maksymalne miejsce na każdy log (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Po przekroczeniu usuwane są najstarsze nagrania tego logu.
 Schermo	Ekran
 Disegno software	Renderowanie programowe
 Disegno software (PC/schede video vecchie)	Renderowanie programowe (starsze PC/karty graficzne)
@@ -781,6 +807,11 @@ Colore degli spazi	Kolor wolnych miejsc
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB lub #RRGGBB, np. #3338B000 (przezroczysta zieleń).
 Spazio minimo CW/RTTY/digitali (Hz)	Minimalny odstęp CW/RTTY/cyfrowe (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minimalny odstęp SSB/AM/FM (Hz)
+Voci in SSB	Głosy w SSB
+segnala «SSB?» dove il panadapter vede una voce	oznacza «SSB?» tam, gdzie panadapter widzi głos
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Patrzy tylko na widmo, bez słuchania: potrzebny jest otwarty panadapter. Kliknięcie znacznika przestraja radio na tę częstotliwość.
+Il segno SSB? svanisce dopo (s)	Znacznik SSB? znika po (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekundy od ostatniego głosu; wraca, gdy ktoś znów mówi.
 Altri programmi	Inne programy
 Messaggi UDP come N1MM	Komunikaty UDP jak N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo i spoty (QSO wychodzą drogami wysyłki poniżej)
@@ -894,7 +925,7 @@ Regole di trasmissione	Reguły nadawania
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatycznie = według regulaminu otwartych zawodów i kategorii (multi-single, multi-two, multi-multi).{0} Pozostałe pozycje wymuszają dany regulamin.
 Trasmettitore	Nadajnik
 Macro e messaggi vocali	Makra i komunikaty głosowe
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Makra {0}  ·  * = mój znak, ! = jego znak, # = numer kolejny, {EXCH} = wymiana, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Makra {0}  ·  * = mój znak, ! = jego znak, # = numer kolejny, {EXCH} = wymiana, {LOG} = loguje QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < szybciej, > wolniej
 A capo automatico	Automatyczny nowy wiersz
 A capo prima e dopo ogni macro RTTY (consigliato)	Nowy wiersz przed i po każdym makrze RTTY (zalecane)
@@ -916,6 +947,8 @@ File WAV	Plik WAV
 Il file scelto viene copiato nella cartella WAV: {0}	Wybrany plik jest kopiowany do folderu WAV: {0}
 composta	składany
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Głos składany: po pliku znak przeliterowany z nagrań z folderu «voce»
+registra	loguje
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: przycisk nadaje komunikat i loguje QSO (także bez pliku WAV, jeśli pozdrowienie mówisz głosem)
 Scegli il file WAV	Wybierz plik WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Próbny odsłuch na domyślnej karcie dźwiękowej, bez PTT, z wybranymi tu głośnością, filtrem i kompresorem
 Ascolto non riuscito: {0}	Odsłuch nieudany: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Litery, cyfry, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	po kliknięciu logu, zakładek lub mapy wracają do pola znaku
 Tasti rapidi	Skróty klawiszowe
 Informazioni e crediti	Informacje i podziękowania
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger do zawodów KF i UKF.\nWolne oprogramowanie: GNU General Public License v3.0 lub nowsza. Bez gwarancji.\n\nPODZIĘKOWANIA\n• Silnik RTTY: IonoTTY autorstwa OK2ZAW (GPL-3). Dekoder C: DeepRTTY autorstwa e04, uruchamiany jak w IonoSpotter (GPL-3).\n• Dekoder CW: CWKey autorstwa IZ0JNY (GPL-3), współtworzony przez IC8TEM; sieć DeepCW autorstwa e04 (MIT).\n• Rotory i CALL3: pomysły i sterowniki z YA-ROT autorstwa IC8TEM (GPL-3).\n• CAT i rotory: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domena publiczna / MIT-0).\n• Redukcja szumów w SSB: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org i Mozilla (BSD-3-Clause, plik RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfejs: Avalonia (MIT). Czcionki: Inter i Roboto Mono (SIL Open Font License).\n• Reguły zawodów: z oficjalnych regulaminów organizatorów (zob. docs/CONTEST.md).\n• Inspiracja: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Podziękowania: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinicje oznaczone jako 'do sprawdzenia' trzeba porównać z oficjalnym regulaminem przed użyciem w zawodach.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger do zawodów KF i UKF.\nWolne oprogramowanie: GNU General Public License v3.0 lub nowsza. Bez gwarancji.\n\nPODZIĘKOWANIA\n• Silnik RTTY: IonoTTY autorstwa OK2ZAW (GPL-3). Dekoder C: DeepRTTY autorstwa e04, uruchamiany jak w IonoSpotter (GPL-3).\n• Dekoder CW: CWKey autorstwa IZ0JNY (GPL-3), współtworzony przez IC8TEM; sieć DeepCW autorstwa e04 (MIT).\n• Rotory i CALL3: pomysły i sterowniki z YA-ROT autorstwa IC8TEM (GPL-3).\n• CAT i rotory: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domena publiczna / MIT-0).\n• Redukcja szumów w SSB: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org i Mozilla (BSD-3-Clause, plik RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mapy: Natural Earth (domena publiczna). Call area: YA-PROP autorstwa IC8TEM (GPL-3) i strona Tima Makinsa EI8IC.\n• Interfejs: Avalonia (MIT). Czcionki: Inter i Roboto Mono (SIL Open Font License).\n• Reguły zawodów: z oficjalnych regulaminów organizatorów (zob. docs/CONTEST.md).\n• Inspiracja: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Podziękowania: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinicje oznaczone jako 'do sprawdzenia' trzeba porównać z oficjalnym regulaminem przed użyciem w zawodach.
 RBN digitali	RBN cyfrowe
 Regolamenti cambiati	Zmienione regulaminy
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Dotąd nie było sprawdzania: Pomoc › Sprawdź teraz regulaminy (za pierwszym razem zapisuje tylko stan wyjściowy).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Etykieta przycisku
 File WAV (copiato nella cartella WAV)	Plik WAV (skopiowany do folderu WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Próbny odsłuch na domyślnej karcie dźwiękowej, bez PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mój znak · ! = jego znak · # = numer kolejny · {EXCH} = wymiana · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Loguje także QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mój znak · ! = jego znak · # = numer kolejny · {EXCH} = wymiana · {LOG} = loguje QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < szybciej · > wolniej
  · {CR} = a capo	 · {CR} = nowy wiersz
 Tutte le macro…	Wszystkie makra…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Nie znaleziono problemów.
 Tutte le bande	Wszystkie pasma
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Kliknięcie: zaznacza QSO w logu (podwójne kliknięcie w logu, aby je edytować)
 {0} s  bianco {1}%	{0} s  biały {1}%
+Dove mi sentono (RBN)	Gdzie mnie słyszą (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klaster niepołączony: wybierz węzeł ze spotami RBN w Ustawienia › Sieć.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Żaden skimmer nie słyszał cię przez ostatnie 15 minut. Zawołaj CQ w CW lub RTTY i sprawdź, czy węzeł przesyła spoty RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmery, które słyszały cię w ostatnich 15 minutach, i mediana siły sygnału; słupki to ostatnie 3 godziny. Skimmer powtarza ten sam spot tylko mniej więcej co 10 minut.
 {0} → {1} ({2} tasti)	{0} → {1} (klawisze: {2})
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter wysyła komunikat właściwy dla etapu QSO, a na końcu loguje. Wyłączony: Enter tylko loguje
+ESM acceso: Invio manda i messaggi e registra	ESM włączony: Enter wysyła komunikaty i loguje
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM wyłączony: Enter loguje QSO, gdy wymiana jest kompletna
+scambio incompleto: messaggio non mandato e QSO non registrato	niepełna wymiana: komunikat niewysłany i QSO niezalogowane
 In fonia chiedi i QTC a voce	Na fonii poproś o QTC głosem
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Jeszcze {0} możliwych z {2} — Ctrl+Z odbiera, Shift+Alt+Q pyta «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: możesz przekazać {0} do {1} — Ctrl+Z przygotowuje serię
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Kopiuj te zawody do logu stacji
 Invia tutto il log a Club Log	Wyślij cały log do Club Log
 Invia tutto il log a QLog	Wyślij cały log do QLog
 Verifica del regolamento…	Sprawdzenie regulaminu…
+Statistiche e verifica dei log…	Statystyki i weryfikacja logów…
 Esci	Zakończ
 Modifica	Edycja
 Annulla ultima modifica al log	Cofnij ostatnią zmianę w logu
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Notatka do bieżącego QSO…
 Mappa nei contest VHF: {0} — cambia	Mapa w zawodach UKF: {0} — zmień
 Visualizza	Widok
 Moltiplicatori per banda e per modo…	Mnożniki według pasma i emisji…
+Aperture di banda (dagli spot)…	Otwarcia pasm (ze spotów)…
+Dove mi sentono (RBN)…	Gdzie mnie słyszą (RBN)…
 Ore di attività e pause…	Godziny aktywności i przerwy…
 Andamento del rate…	Przebieg rate…
 Band map: mostra / nascondi	Mapa pasma: pokaż / ukryj
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Edytuj zaznaczone QSO
 Cancella QTC selezionato	Usuń zaznaczone QTC
 Conta di nuovo il QSO selezionato	Licz ponownie zaznaczone QSO
 Non contare il QSO selezionato (X-QSO)	Nie licz zaznaczonego QSO (X-QSO)
+■ Ferma il riascolto	■ Zatrzymaj odsłuch
+▶ Riascolta questo QSO	▶ Odsłuchaj to QSO
+Apri la cartella delle registrazioni	Otwórz folder nagrań
    (non previsto dal regolamento: QSO a 0 punti)	   (nieprzewidziane w regulaminie: QSO za 0 punktów)
 Tema	Motyw
   (scuro)	  (ciemny)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY i dźwięk
 Cluster, rete e multi-operatore	Cluster, sieć i wielu operatorów
 Panadapter e skimmer	Panadapter i skimmer
 Contest, salvataggio e avvio	Zawody, zapis i uruchamianie
+Tutti gli spot e la band map	Wszystkie spoty i band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Dziennik szczegółowy włączony: powtórz problem, potem Pomoc › Utwórz plik diagnostyczny
 Registro dettagliato spento	Dziennik szczegółowy wyłączony
 Cancella il registro	Usuń dziennik
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Dodaj przerwę
 Modifica pausa	Edytuj przerwę
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Początek i koniec w UTC, oddzielone myślnikiem: «dd/mm hh:mm - dd/mm hh:mm» (albo samo «hh:mm - hh:mm»). Pusty koniec = przerwa trwa. Po średniku opcjonalna notatka.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Nieprawidłowa przerwa: wpisz «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	Otwarcia pasm (ze spotów)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Klaster niepołączony: bez spotów nie ma czego pokazać.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Brak znaku stacji: nie wiadomo, z którego kontynentu słuchasz.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Różne stacje słyszane z {0} w ostatnich 10 minutach; słupki to ostatnie 3 godziny. Wyróżnione: pasmo otwarte (co najmniej {1} stacji).
 Elenco	Lista
 Tara qui	Skalibruj tutaj
 Riapri	Otwórz ponownie
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate ostatn
 Ingrandisci (anche Ctrl + rotella)	Powiększ (także Ctrl + kółko myszy)
 Riduci (anche Ctrl + rotella)	Pomniejsz (także Ctrl + kółko myszy)
 Filtri	Filtry
+Mostra i collegati sulla loro frequenza	Pokazuj zrobione stacje na ich częstotliwości
+Tieni i collegati per	Trzymaj zrobione stacje przez
+30 minuti	30 minut
+1 ora	1 godzina
+2 ore	2 godziny
+tutto il contest	całe zawody
+Segnala le voci viste sul panadapter (SSB?)	Oznaczaj głosy widziane na panadapterze (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Ostrzegaj, gdy ktoś wyśle mój spot (także z błędną częstotliwością lub znakiem)
+Scarta gli spot FT8 e FT4	Odrzucaj spoty FT8 i FT4
 Nascondi i doppi	Ukryj duplikaty
 Nascondi i già collegati (banda e modo)	Ukryj już zrobione (pasmo i emisja)
 Solo moltiplicatori	Tylko mnożniki
@@ -1852,6 +1914,39 @@ Radio remota	Zdalne radio
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Skrzynka antenowa: radio jej nie zgłasza albo serwer jest starszy niż 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Skrzynka antenowa włączona: kliknij, aby ją wyłączyć
 Accordatore d'antenna escluso: clic per inserirlo	Skrzynka antenowa wyłączona: kliknij, aby ją włączyć
+Il contest aperto	Otwarte zawody
+Una cartella di log (Cabrillo, EDI, .yalog)	Folder z logami (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Porównanie 2–4 logów z tych samych zawodów (twoich lub cudzych)
+Una pagina per ogni stazione	Jedna strona dla każdej stacji
+Crea le pagine	Utwórz strony
+Apri la pagina	Otwórz stronę
+Statistiche e verifica dei log	Statystyki i weryfikacja logów
+Riconosci dai log	Rozpoznaj z logów
+Scegli…	Wybierz…
+Cartella coi log del contest	Folder z logami zawodów
+Cartella dei log:	Folder logów:
+Contest:	Zawody:
+Inizio del contest (UTC):	Początek zawodów (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Puste = QSO poza czasem nie są sprawdzane.
+Differenza d'orario (min):	Różnica czasu (min):
+Ammessa fra i due log.	Dopuszczalna między dwoma logami.
+Penalità per QSO errato:	Kara za błędne QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Dodatkowo odejmowane punkty, jako wielokrotność punktów tego QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Każde QSO jest szukane w logu korespondenta. Raporty z błędami trafiają do folderu «rapporti-privati»: nie publikuj go, wyślij każdemu jego raport.
+Scegli i log…	Wybierz logi…
+Da 2 a 4 log dello stesso contest	Od 2 do 4 logów z tych samych zawodów
+Log da confrontare:	Logi do porównania:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Na przykład twój z zeszłego roku albo kolegi.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Strona zawiera znaki i czasy z porównywanych logów: jeśli nie są twoje, opublikuj ją tylko za zgodą ich autorów.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Strony otwierają się także bez Internetu i można je umieścić bez zmian na dowolnym serwerze WWW. Nie zawierają e-maili, adresów ani dokładnych lokatorów, tylko kwadrat (JN70).
+Scegli almeno due log.	Wybierz co najmniej dwa logi.
+Confronto dei log in corso…	Porównywanie logów…
+Pagina pronta: {0}. {1}.	Strona gotowa: {0}. {1}.
+Scegli prima la cartella dei log.	Najpierw wybierz folder z logami.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Nieprawidłowa data początku: wpisz ją jak 2027-01-09 12:00.
+Controllo dei log in corso…	Trwa sprawdzanie logów…
+Pagina pronta: {0} QSO.	Strona gotowa: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Strony gotowe: {0} logów, {1} QSO, {2} unieważnionych. {3}.
 Il contest è iniziato	Zawody się rozpoczęły
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	W logu {0} przed początkiem ({1} UTC).\n\nPo zarchiwizowaniu znikają z logu, a numer kolejny zaczyna się znowu od 001. Pełna kopia logu zostaje na dysku, obok oryginału. QSO zrobione po początku zostają w logu z numerem już nadanym.
 c'è 1 QSO fatto	jest 1 QSO zrobione
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Podręcznik: rozdział o tym panelu
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Kliknięcie w połowie między śladami = strojenie (AFC w granicach ±60 Hz) · kliknięcie tonu = wycisza go, gdy ma QRM (ponownie lub w środku = przywraca) · prawy przycisk = tony HAM · kółko = szerokość · Ctrl+kółko = jasność · Shift+kółko = kontrast
 in ascolto	nasłuch
 non collegabile	nie do zrobienia
+{0} m: fino alle {1} ({2})	{0} m: do {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: przerwa do {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (dzień do ustalenia)
 {0} (passata)	{0} (miniona)
 solo stazioni di {0}	tylko stacje z {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (na nadajnik)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Maksimum zmian pasma: {0} na godzinę zegarową{1}
  per trasmettitore	 na nadajnik
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: najwyżej {1} minut od pierwszego QSO, potem {2} minut przerwy; QSO na innym paśmie kończy sesję
 Limiti provvisori: da confermare sul regolamento ufficiale	Limity tymczasowe: do potwierdzenia w oficjalnym regulaminie
-pausa	przerwa
 oltre le {0} pause ammesse	ponad {0} dozwolonych przerw
 troppo corta (meno di {0} minuti)	za krótka (poniżej {0} minut)
 inizio	początek
 prima del primo QSO	przed pierwszym QSO
 prima del primo QSO, troppo corta	przed pierwszym QSO, za krótka
-fine	koniec
 dopo l'ultimo QSO	po ostatnim QSO
 dopo l'ultimo QSO, troppo corta	po ostatnim QSO, za krótka
 pausa in corso, già valida	trwająca przerwa, już ważna
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	wiersz {0}: {1} nie ma w MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	wiersz {0}: QSO {1} {2} zostało już nadane jako QTC
 unico, non in MASTER.SCP	unikalny, nie ma w MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	nie ma w MASTER.SCP (zrobiony {0} razy)
+simile a {0}, collegato {1} volte	podobny do {0}, zrobiony {1} razy
 unico (MASTER.SCP non caricato)	unikalny (MASTER.SCP niewczytany)
 zona {0} {1}, attesa {2} ({3})	strefa {0} {1}, oczekiwana {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, w innych QSO {2}
 sezione {0}, attesa {1} ({2})	sekcja {0}, oczekiwana {1} ({2})
 {0} {1} non in elenco	{0} {1} nie ma na liście
 sezione	sekcja
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategoria: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategoria «{0}» nie odpowiada żadnej z tych zawodów: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Nadawana moc {0} W, kategoria {1} (maks. {2} W): sprawdź moc w danych stacji lub kategorię ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} niedozwolonych QSO: {1} (np. {2}).
+{0} QSO da controllare: {1} (es. {2}).	QSO do sprawdzenia: {0}: {1} (np. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO poza segmentem: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Aktywność: {0} godzin{1}, przerwy co najmniej {3} minut: {2}{4}.
  su {0} ammesse	 z {0} dozwolonych
 , {0} periodi di attività	, okresy aktywności: {0}
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: sesje po {1} minut i przerwy po {2} zachowane.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO podczas obowiązkowej przerwy {2} minut (np. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Pojedynczy operator: {0} QSO na przemian na dwóch pasmach w tej samej minucie, jakby nadawano na dwóch pasmach naraz (np. {1}). Pojedynczy operator może zmieniać pasmo, kiedy chce, ale pracuje na jednym paśmie naraz.
 Regola dei 10 minuti rispettata.	Reguła 10 minut zachowana.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Reguła 10 minut: {0} QSO na innym paśmie przed upływem 10 minut (np. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Ponad {0} zmian pasma w {1} god
  entro {0} giorni dalla fine	 w ciągu {0} dni od zakończenia
 Invio del log ({0}): {1} {2}.{3}	Wysłanie logu ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO niedozwolone przez regulamin
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m w obowiązkowej przerwie do {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz poza zawodami
 {0} ammesso solo in {1}	{0} dozwolone tylko w {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} powinien nadawać numer kolejny, a nie «{1}» — przyjęto tak, jak wpisano
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Nieobsługiwany mnożnik UDC: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact z tabelą odległości nie został przekształcony ({0}): ustawiono liczenie w km IARU, do sprawdzenia.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: nieprzekształcona pozycja '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact nieprzekształcone: {0}. Użyto 1 punktu.
+Password	Hasło
 Riga {0}: QTC non valido	Wiersz {0}: nieprawidłowe QTC
 QSO con troppo pochi campi	QSO z za małą liczbą pól
 data/ora non valida	nieprawidłowa data/godzina
 nominativo corrispondente non trovato	nie znaleziono znaku korespondenta
 Nota	Uwaga
 2 cifre (fonia)	2 cyfry (fonia)
-3 cifre (CW)	3 cyfry (CW)
+3 cifre (CW, RTTY)	3 cyfry (CW, RTTY)
 {0} cifre	{0} cyfr
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	kod emisji {0} wymaga RST nadanego {1} i odebranego {2}, a w logu są «{3}» i «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Lokator stacji różny na różnych pasmach ({0}): w zawodach 1. Regionu IARU przez całe zawody pracuje się z jednego lokatora.
 Nominativo della stazione diverso fra le bande ({0}).	Znak stacji różny na różnych pasmach ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Różny lokator na różnych pasmach: {0}. Roboty porównują logi: sprawdź, który jest prawidłowy.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Prawie taki sam jak {0}, zrobiony z tego samego lokatora {1}: czy jeden z nich jest źle odebrany?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Brak wiersza «[Remarks]» przed QSO: niektóre roboty wymagają go nawet pustego.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Puste wiersze w nagłówku: niektóre roboty tam się zatrzymują.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Wiersze dłuższe niż 75 znaków ({0}): format dopuszcza 75, reszta może zginąć.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Znaki, których plik nie może zawierać ({0}), wiersze {1}: zamienią się w «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Litery z ogonkami lub znaki specjalne w wierszach {0}: niektóre roboty źle je czytają, lepiej bez nich.
+«{0}» compare {1} volte nell'intestazione.	«{0}» występuje w nagłówku {1} razy.
+Parole chiave non previste nell'intestazione: {0}.	Nieprzewidziane słowa kluczowe w nagłówku: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Nagłówek w innej kolejności niż w formacie («{0}» po «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Brak pierwszego wiersza «[REG1TEST;1]»: robot nie rozpozna pliku.
 Manca il nominativo della stazione (PCall).	Brak znaku stacji (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Nieprawidłowy znak stacji «{0}» (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Pusty znak.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» nie ma postaci znaku wywoławczego.
 QSO con il proprio nominativo.	QSO z własnym znakiem.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Znak «{0}» ma postać lokatora: zamienione pola?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Znak z {0} znaków: format dopuszcza 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Znak nigdy nie widziany; z {0} znany jest {1}: źle odebrany?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Nieoznaczony duplikat: {0} zrobiony już o {1} na tym paśmie. Robot go usunie i może nałożyć karę.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Duplikat (już o {0}), oznaczony D z 0 punktów: w porządku.
 Doppio con punti: deve valere 0.	Duplikat z punktami: musi mieć 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Odległość {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Odległość {0} km nietypowa na {1}: sprawdź lokator {2}.
 Punti scritti {0}, ricalcolati {1}.	Punkty zapisane {0}, przeliczone {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokator {0} nigdy nie widziany dla {1}: zwykle to {2} ({3} razy na {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokator w logu {0}, w bazach danych {1}: możliwy błąd odbioru.
  (quadrato diverso)	 (inny kwadrat)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Częstotliwość {0} kHz poza wszystkimi pasmami amatorskimi.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP do {
 Indirizzo UDP non valido.	Nieprawidłowy adres UDP.
 Log di QLog trovato: {0} (schema {1}).	Znaleziono log QLog: {0} (schemat {1}).
 Locatore non valido: {0}	Nieprawidłowy lokator: {0}
+fuori dall'orario del contest	poza czasem zawodów
+banda non prevista dal contest	pasmo nieprzewidziane w zawodach
+QSO col proprio nominativo	QSO z własnym znakiem
+{0}: scritto {1}, trasmesso {2}	{0}: zapisano {1}, nadano {2}
+confermato	potwierdzony
+non verificabile	nie do sprawdzenia
+nominativo errato	błędny znak
+scambio errato	błędna wymiana
+non nell'altro log	brak w drugim logu
+banda diversa	inne pasmo
+orario diverso	inny czas
+non ammesso	niedozwolone
+{0} — {1}: rapporto del controllo	{0} — {1}: raport z weryfikacji
+QSO nel log: {0}	QSO w logu: {0}
+Punteggio dichiarato: {0}	Wynik deklarowany: {0}
+Punteggio ricalcolato: {0}	Wynik przeliczony: {0}
+Punteggio dopo il controllo: {0}	Wynik po weryfikacji: {0}
+QSO annullati: {0} ({1} %)	QSO unieważnione: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Twój znak źle odebrany przez innych
+Caratteri CW copiati male (trasmesso → scritto)	Źle odebrane znaki CW (nadane → zapisane)
+Righe del log non lette	Nieodczytane wiersze logu
+{0}: manca il nominativo della stazione	{0}: brak znaku stacji
+{0}: {1} ha un altro log, vale {2}	{0}: {1} ma jeszcze inny log, liczy się {2}
+Banda «{0}» non riconosciuta	Nierozpoznane pasmo «{0}»
+QSO {0}: data/ora non valida	QSO {0}: nieprawidłowa data/godzina
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nie ma żadnego czytelnego logu (Cabrillo, EDI lub .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Nierozpoznane zawody ({0}): wybierz je z listy.
+è di un altro contest ({0})	jest z innych zawodów ({0})
+è di un'altra data ({0})	jest z innej daty ({0})
+{0}: {1} righe non lette	{0}: {1} wierszy nieodczytanych
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Brak listy IOTA (groups.json): wysp nie będzie na mapie. Pobiera się ją z Ustawienia › Bazy danych.
+Per il confronto servono da 2 a 4 log leggibili.	Do porównania potrzeba od 2 do 4 czytelnych logów.
+I log sono di contest diversi: non si possono confrontare.	Logi pochodzą z różnych zawodów: nie można ich porównać.
+Confronto	Porównanie
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Wyniki przeliczone przez program, bez krzyżowej weryfikacji logów.
+Punteggio ora per ora	Wynik godzina po godzinie
+QSO accumulati	QSO narastająco
+QSO per banda	QSO według pasm
+Moltiplicatori per banda	Mnożniki według pasma
+Moltiplicatori mancati	Pominięte mnożniki
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Te, które zrobiła co najmniej jedna inna stacja, z czasem i znakiem. Na górze te, które ma najwięcej stacji.
+Log ricevuti	Otrzymane logi
+QSO nei log	QSO w logach
+Nominativi diversi	Różne znaki
+Paesi collegati	Zrobione kraje
+QSO verificati	QSO zweryfikowane
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Wynik po porównaniu logów; obok deklarowany. To nie jest oficjalny wynik zawodów.
+Mappa dei collegamenti	Mapa łączności
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Wypełnione: zrobione. Sam kontur: zrobione na innym paśmie. Przeciągnij, aby przesunąć; kółko myszy lub dwa palce, aby powiększyć.
+QSO per ora	QSO na godzinę
+Tutti i log insieme, ore UTC	Wszystkie logi razem, czas UTC
+Le prime cinque stazioni	Pięć pierwszych stacji
+Paesi più collegati	Najczęściej robione kraje
+Caratteri CW copiati male	Źle odebrane znaki CW
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Z krzyżowej weryfikacji wszystkich logów: nadane znaki i wymiany oraz to, jak je zapisano.
+Moltiplicatori	Mnożniki
+Ora migliore	Najlepsza godzina
+QSO più lontano	Najdalsze QSO
+Ore UTC, senza doppi	Godziny UTC, bez duplikatów
+QSO per continente e banda	QSO według kontynentu i pasma
+QSO per distanza	QSO według odległości
+QSO più lontani	Najdalsze QSO
+Controllo	Weryfikacja
+Mostra come tabella	Pokaż jako tabelę
+Collegato su	Zrobione na
+Manca su	Brakuje na
+Paesi DXCC	Kraje DXCC
+Quadrati	Kwadraty
+Percorsi	Trasy
+Azimutale dalla stazione	Azymutalne od stacji
+Proiezione	Odwzorowanie
+Vista iniziale	Widok początkowy
+Sigla	Skrót
+Moltiplicatore	Mnożnik
+Paese	Kraj
+Dichiarato	Deklarowany
+Annullati	Unieważnione
+Rivedi il contest	Odtwórz zawody
+Pausa	Pauza
+Ora UTC	Czas UTC
+Trasmesso	Nadano
+Scritto	Zapisano
+Volte	Ile razy
+Solo suoi	Tylko u niej
+Pause ≥ 30 min	Przerwy ≥ 30 min
+Manca a	Brakuje u
+Collegato da	Zrobione przez
+Chiaro / scuro	Jasny / ciemny
+Pagina creata con	Stronę utworzono w
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Wybrzeża i granice: Natural Earth. Kraje: cty.dat autorstwa AD1C. Call area: EI8IC i YA-PROP. Obszar wynika ze znaku.
 l'amplificatore non copre i {0}	wzmacniacz nie obsługuje pasma {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	pasmo {0} wykluczone dla wzmacniacza (Ustawienia › Radio)
 frequenza fuori dalle bande radioamatoriali	częstotliwość poza pasmami amatorskimi
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Połączono z {0}:{1}
 Connessione chiusa dal server	Połączenie zamknięte przez serwer
 Errore: {0}	Błąd: {0}
 proposto	zaproponowany
-confermato	potwierdzony
 fatto	zrobiony
 scaduto	wygasły
 tqsl non parte	tqsl się nie uruchamia
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	Ustawienia modułu VHF
 automatica (dalla banda)	automatycznie (z pasma)
 Collega all'avvio	Połącz przy uruchomieniu
+Riconosci le frequenze annunciate nei messaggi	Rozpoznawaj częstotliwości podawane w wiadomościach
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stacje, które piszą częstotliwość, pojawiają się na panadapterze; te już zrobione przesuwają się na band map. Wyłączone: tekst czatu niczego nie przesuwa.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (jak NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (protokół z polami, jak KST4Contest)
 Quota geometrica (GAlt) se c'è	Wysokość geometryczna (GAlt), jeśli jest
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta za krótki
 Master.dta: offset non valido nel bucket {0}	Master.dta: nieprawidłowy offset w kubełku {0}
 simulatore IC-7610	symulator IC-7610
  ({0} utenti)	 (użytkownicy: {0})
-Paese	Kraj
 Zona	Strefa
 Contea	Hrabstwo
 Contea/Stato/DX	Hrabstwo/Stan/DX
@@ -3248,7 +3453,6 @@ Rapporto	Raport
 Prefisso	Prefiks
 Regione	Region
 Distretto	Dystrykt
-Quadrati	Kwadraty
 Paese DXCC	Kraj DXCC
 Anno	Rok
 Classe	Klasa

@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	วิทยุค้างอยู�
 IOTA ({0} gruppi)	IOTA ({0} กลุ่ม)
 {0} — elenco IOTA assente (groups.json)	{0} — ไม่มีรายการ IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	ไม่มีรายการ IOTA: ดาวน์โหลด groups.json และ dxcc_matches_one_iota.json จาก iota-world.org (Downloads) แล้ววางไว้ใน {0} — การตั้งค่า › ฐานข้อมูล
+fine	จบ
+pausa	พัก
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: เหลือ 2 นาที จากนั้นพัก {1}
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: จบรอบ กลับมาได้เวลา {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: หมดช่วงพัก ใช้แบนด์ได้อีกครั้ง
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	ชั่วโมงทำงานหมดแล้ว ({0} ชม.): QSO ตั้งแต่ตอนนี้อาจไม่ถูกนับ — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	เหลือเวลาทำงาน {0} นาทีจาก {1} ชั่วโมง — Ctrl+O เพื่อดูการพัก
 Nessun QSO di prova da archiviare	ไม่มี QSO ทดสอบให้เก็บ
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (สำเนาสำรอง: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: ส่ง {0} QSO ผ่าน UDP แล้ว (QLog จะทิ้งรายการที่มีอยู่แล้วเอง)
 In trasmissione: QSY bloccato	กำลังส่ง: ระงับ QSY
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	เปิดเครื่องบันทึกแล้ว: ไฟล์เสียงหนึ่งไฟล์ต่อ QSO คลิกขวาที่ล็อกเพื่อฟังซ้ำ
+Registratore: {0}	เครื่องบันทึก: {0}
+Audio del QSO non salvato: {0}	บันทึกเสียงของ QSO ไม่สำเร็จ: {0}
+L'audio di questo QSO è ancora in registrazione	เสียงของ QSO นี้ยังบันทึกอยู่
+Nessuna registrazione per questo QSO	QSO นี้ไม่มีเสียงบันทึก
+Sta trasmettendo: riascolta dopo	วิทยุกำลังส่ง: ค่อยฟังซ้ำภายหลัง
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	เอาต์พุตที่เลือกคือทางเข้าวิทยุ: เลือกหูฟังของพีซีใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง › เสียง
+Riascolto non riuscito: {0}	ฟังซ้ำไม่สำเร็จ: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: ไม่มีแอดเดรสและพอร์ตของเซิร์ฟเวอร์ (การตั้งค่า › วิทยุ › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: ยังไม่ได้จับคู่ การตั้งค่า › วิทยุ › IP-TRX-CTRL: พิมพ์หมายเลขที่เซิร์ฟเวอร์แสดงแล้วกด «จับคู่»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: เสียงทางหูฟังใช้ไม่ได้ (ไม่มีไลบรารี yadenoise); เสียงจะไปที่ตัวถอดรหัสเท่านั้น
@@ -148,6 +161,7 @@ Rotore {0}: {1}	โรเตเตอร์ {0}: {1}
 Rotore: {0}	โรเตเตอร์: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	โรเตเตอร์ของสถานีระยะไกล: ต้องใช้การเชื่อมต่อ «IP-TRX-CTRL (เซิร์ฟเวอร์ระยะไกล)» ใน การตั้งค่า › วิทยุ
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	โรเตเตอร์ {0}: ถูกหยุด ตำแหน่งไม่เปลี่ยนมา {1} วินาที ตรวจมอเตอร์ เบรก และสายอากาศ
+Rotore {0}: non si muove, ripeto il comando	โรเตเตอร์ {0}: ไม่ขยับ กำลังส่งคำสั่งซ้ำ
 Rotore {0}: fermato, gira da più di {1} secondi	โรเตเตอร์ {0}: ถูกหยุด หมุนมานานกว่า {1} วินาที
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	โรเตเตอร์ {0}: {1}° อยู่ในเขตห้าม หรือเส้นทางต้องผ่านเขตห้าม
 Rotore {0}: {1}° è fuori dalla corsa	โรเตเตอร์ {0}: {1}° อยู่นอกระยะหมุน
@@ -169,6 +183,11 @@ chiuso	ปิดแล้ว
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	แพนอะแดปเตอร์: ยังไม่ได้ติดตั้ง API ของ SDRplay (ดาวน์โหลดจากเว็บไซต์ SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	แพนอะแดปเตอร์: เปิด SDRplay ใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (วิทยุ {1} dB, SDR {2} dB, หน่วง {3} ms)
+Spot di questa stazione	สปอตของสถานีนี้
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} สปอตคุณที่ {1} แต่คุณเรียกอยู่ที่ {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} สปอตคุณเป็น {1} ที่ {2}: คอลซายน์ผิด ควรขานให้บ่อยขึ้น
+L'RBN ti sente: {0} su {1}, {2} dB	RBN ได้ยินคุณ: {0} ที่ {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} สปอตคุณที่ {1} {2}
 QSY non fatto: in trasmissione	ไม่ได้ทำ QSY: กำลังส่ง
 Sked con {0}	สเก็ดกับ {0}
 nessun rotore configurato	ยังไม่ได้ตั้งค่าโรเตเตอร์
@@ -319,8 +338,6 @@ Contest	คอนเทสต์
 Banche dati	ฐานข้อมูล
 File di diagnosi salvato: {0}	บันทึกไฟล์วินิจฉัยแล้ว: {0}
 File di diagnosi non creato: {0}	ไม่ได้สร้างไฟล์วินิจฉัย: {0}
-Password	รหัสผ่าน
-Email	อีเมล
 Salva {0}	บันทึก {0}
 Salvato {0}	บันทึก {0} แล้ว
 Importa log Cabrillo o ADIF nel contest aperto	นำเข้าล็อก Cabrillo หรือ ADIF ลงในคอนเทสต์ที่เปิดอยู่
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	หมายเลขนับต่อเมื่อเปลี่ยนแบนด์
 Per l'intestazione dei log	สำหรับส่วนหัวของล็อก
 Nome	ชื่อ
+Email	อีเมล
 Club	ชมรม
 Operatori (multi-op)	ผู้ควบคุม (multi-op)
 Sezione del contest (file EDI)	Section ของคอนเทสต์ (ไฟล์ EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	การผสม (% เสียงที่ท�
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = เฉพาะเสียงที่ทำความสะอาด (สัญญาณรบกวนระหว่างคำ −20…−25 dB แต่ถ้าสัญญาณอ่อนจะเสียเสียงพูด); 70 (แนะนำ) = สัญญาณรบกวน −10 dB โดยยังฟังรู้เรื่องเท่าเดิม; 50 = −6 dB
 Riserva audio (ms)	บัฟเฟอร์เสียง (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	สูงขึ้น = เสียงขาดช่วงน้อยลงแต่หน่วงมากขึ้น 30 ms ใช้ได้เกือบทุกกรณี
+Registratore dei QSO	เครื่องบันทึก QSO
+salva l'audio di ogni QSO, da riascoltare dal log	บันทึกเสียงของทุก QSO เพื่อฟังซ้ำจากล็อก
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	รับเสียงจากอินพุตด้านบน (หรือจากเสียงผ่านเครือข่ายของวิทยุ) ไฟล์ WAV อยู่ในโฟลเดอร์ข้างล็อก ประมาณ 0,4 MB ต่อ QSO คลิกขวาที่ล็อก: ฟัง QSO นี้ซ้ำ
+Da quanti secondi prima	ก่อนหน้ากี่วินาที
+Secondi di audio prima della registrazione del QSO nel log.	จำนวนวินาทีของเสียงก่อนบันทึก QSO ลงล็อก
+Fino a quanti secondi dopo	ต่อหลังได้ถึงกี่วินาที
+Spazio massimo per ogni log (GB)	พื้นที่สูงสุดต่อล็อก (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	เมื่อเกินพื้นที่นี้ เสียงบันทึกเก่าที่สุดของล็อกนั้นจะถูกลบ
 Schermo	หน้าจอ
 Disegno software	การวาดด้วยซอฟต์แวร์
 Disegno software (PC/schede video vecchie)	การวาดด้วยซอฟต์แวร์ (พีซี/การ์ดจอรุ่นเก่า)
@@ -781,6 +807,11 @@ Colore degli spazi	สีของช่องว่าง
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB หรือ #RRGGBB เช่น #3338B000 (เขียวโปร่งใส)
 Spazio minimo CW/RTTY/digitali (Hz)	ช่องว่างต่ำสุด CW/RTTY/ดิจิทัล (Hz)
 Spazio minimo SSB/AM/FM (Hz)	ช่องว่างต่ำสุด SSB/AM/FM (Hz)
+Voci in SSB	เสียงพูดใน SSB
+segnala «SSB?» dove il panadapter vede una voce	แสดง «SSB?» ตรงที่แพนอะแดปเตอร์เห็นเสียง
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	ดูเฉพาะสเปกตรัม ไม่ฟังเสียง: ต้องเปิดแพนอะแดปเตอร์ คลิกที่เครื่องหมายเพื่อปรับวิทยุไปยังความถี่นั้น
+Il segno SSB? svanisce dopo (s)	เครื่องหมาย SSB? จางหายหลังจาก (วินาที)
+Secondi dall'ultima voce; torna se qualcuno riparla.	จำนวนวินาทีนับจากเสียงล่าสุด จะกลับมาเมื่อมีคนพูดอีก
 Altri programmi	โปรแกรมอื่น
 Messaggi UDP come N1MM	ข้อความ UDP แบบ N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo และสปอต (QSO ออกทางเส้นทางการส่งด้านล่าง)
@@ -894,7 +925,7 @@ Regole di trasmissione	กฎการส่ง
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	อัตโนมัติ = ตามกติกาของคอนเทสต์ที่เปิดอยู่และประเภท (multi-single, multi-two, multi-multi){0} ตัวเลือกอื่นบังคับใช้กฎชุดใดชุดหนึ่ง
 Trasmettitore	เครื่องส่ง
 Macro e messaggi vocali	แมโครและข้อความเสียง
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	แมโคร {0}  ·  * = คอลซายน์ของฉัน, ! = คอลซายน์ของเขา, # = หมายเลขลำดับ, {EXCH} = ข้อมูลแลกเปลี่ยน, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	แมโคร {0}  ·  * = คอลซายน์ของฉัน, ! = คอลซายน์ของเขา, # = หมายเลขลำดับ, {EXCH} = ข้อมูลแลกเปลี่ยน, {LOG} = บันทึก QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < เร็วขึ้น, > ช้าลง
 A capo automatico	ขึ้นบรรทัดใหม่อัตโนมัติ
 A capo prima e dopo ogni macro RTTY (consigliato)	ขึ้นบรรทัดใหม่ก่อนและหลังแมโคร RTTY ทุกตัว (แนะนำ)
@@ -916,6 +947,8 @@ File WAV	ไฟล์ WAV
 Il file scelto viene copiato nella cartella WAV: {0}	ไฟล์ที่เลือกจะถูกคัดลอกไปยังโฟลเดอร์ WAV: {0}
 composta	ประกอบ
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	เสียงประกอบ: ต่อจากไฟล์ จะสะกดคอลซายน์ทีละตัวด้วยเสียงที่บันทึกในโฟลเดอร์ «voce»
+registra	บันทึก
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: ปุ่มจะส่งข้อความและบันทึก QSO (แม้ไม่มีไฟล์ WAV ถ้าคุณกล่าวคำลาด้วยเสียงเอง)
 Scegli il file WAV	เลือกไฟล์ WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	ทดลองฟังผ่านการ์ดเสียงเริ่มต้น ไม่มี PTT ด้วยระดับเสียง ฟิลเตอร์ และคอมเพรสเซอร์ที่เลือกที่นี่
 Ascolto non riuscito: {0}	เล่นเสียงไม่สำเร็จ: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	ตัวอักษร ตัวเลข Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	หลังคลิกที่ล็อก แท็บ หรือแผนที่ จะกลับไปที่ช่องคอลซายน์
 Tasti rapidi	ปุ่มลัด
 Informazioni e crediti	ข้อมูลและเครดิต
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — โปรแกรมล็อกสำหรับคอนเทสต์ HF และ VHF\nซอฟต์แวร์เสรี: GNU General Public License v3.0 หรือใหม่กว่า ไม่มีการรับประกัน\n\nเครดิต\n• เอนจิน RTTY: IonoTTY ของ OK2ZAW (GPL-3) ตัวถอดรหัส C: DeepRTTY ของ e04 ทำงานแบบเดียวกับใน IonoSpotter (GPL-3)\n• ตัวถอดรหัส CW: CWKey ของ IZ0JNY (GPL-3) ร่วมพัฒนาโดย IC8TEM; โครงข่าย DeepCW ของ e04 (MIT)\n• โรเตเตอร์และ CALL3: แนวคิดและไดรเวอร์จาก YA-ROT ของ IC8TEM (GPL-3)\n• CAT และโรเตเตอร์: Hamlib (LGPL-2.1)\n• เสียง: miniaudio (สาธารณสมบัติ / MIT-0)\n• การลดสัญญาณรบกวนใน SSB: RNNoise 0.1.1 ของ Jean-Marc Valin, Xiph.Org และ Mozilla (BSD-3-Clause, ไฟล์ RNNOISE-BSD.txt)\n• cty.dat: AD1C, www.country-files.com\n• ส่วนติดต่อ: Avalonia (MIT) ฟอนต์: Inter และ Roboto Mono (SIL Open Font License)\n• กฎของคอนเทสต์: จากกติกาทางการของผู้จัด (ดู docs/CONTEST.md)\n• แรงบันดาลใจ: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)\n• ขอขอบคุณ: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nนิยามที่มีเครื่องหมาย 'ต้องตรวจสอบ' ต้องเทียบกับกติกาทางการก่อนใช้ในการแข่งขัน
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — โปรแกรมล็อกสำหรับคอนเทสต์ HF และ VHF\nซอฟต์แวร์เสรี: GNU General Public License v3.0 หรือใหม่กว่า ไม่มีการรับประกัน\n\nเครดิต\n• เอนจิน RTTY: IonoTTY ของ OK2ZAW (GPL-3) ตัวถอดรหัส C: DeepRTTY ของ e04 ทำงานแบบเดียวกับใน IonoSpotter (GPL-3)\n• ตัวถอดรหัส CW: CWKey ของ IZ0JNY (GPL-3) ร่วมพัฒนาโดย IC8TEM; โครงข่าย DeepCW ของ e04 (MIT)\n• โรเตเตอร์และ CALL3: แนวคิดและไดรเวอร์จาก YA-ROT ของ IC8TEM (GPL-3)\n• CAT และโรเตเตอร์: Hamlib (LGPL-2.1)\n• เสียง: miniaudio (สาธารณสมบัติ / MIT-0)\n• การลดสัญญาณรบกวนใน SSB: RNNoise 0.1.1 ของ Jean-Marc Valin, Xiph.Org และ Mozilla (BSD-3-Clause, ไฟล์ RNNOISE-BSD.txt)\n• cty.dat: AD1C, www.country-files.com\n• แผนที่: Natural Earth (สาธารณสมบัติ) คอลแอเรีย: YA-PROP ของ IC8TEM (GPL-3) และเว็บไซต์ของ Tim Makins EI8IC\n• ส่วนติดต่อ: Avalonia (MIT) ฟอนต์: Inter และ Roboto Mono (SIL Open Font License)\n• กฎของคอนเทสต์: จากกติกาทางการของผู้จัด (ดู docs/CONTEST.md)\n• แรงบันดาลใจ: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)\n• ขอขอบคุณ: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nนิยามที่มีเครื่องหมาย 'ต้องตรวจสอบ' ต้องเทียบกับกติกาทางการก่อนใช้ในการแข่งขัน
 RBN digitali	RBN ดิจิทัล
 Regolamenti cambiati	กติกาที่เปลี่ยน
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	ยังไม่เคยตรวจ: วิธีใช้ › ตรวจกติกาเดี๋ยวนี้ (ครั้งแรกจะบันทึกเฉพาะสถานะเริ่มต้น)
@@ -1092,7 +1125,8 @@ Macro {0} {1}	แมโคร {0} {1}
 Etichetta del pulsante	ป้ายชื่อของปุ่ม
 File WAV (copiato nella cartella WAV)	ไฟล์ WAV (คัดลอกไปยังโฟลเดอร์ WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	ทดลองฟังผ่านการ์ดเสียงเริ่มต้น ไม่มี PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = คอลซายน์ของฉัน · ! = คอลซายน์ของเขา · # = หมายเลขลำดับ · {EXCH} = ข้อมูลแลกเปลี่ยน · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	บันทึก QSO ด้วย ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = คอลซายน์ของฉัน · ! = คอลซายน์ของเขา · # = หมายเลขลำดับ · {EXCH} = ข้อมูลแลกเปลี่ยน · {LOG} = บันทึก QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < เร็วขึ้น · > ช้าลง
  · {CR} = a capo	 · {CR} = ขึ้นบรรทัดใหม่
 Tutte le macro…	แมโครทั้งหมด…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	ไม่พบปัญหา
 Tutte le bande	ทุกแบนด์
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	คลิก: เลือก QSO ในล็อก (ดับเบิลคลิกที่ล็อกเพื่อแก้ไข)
 {0} s  bianco {1}%	{0} s  ขาว {1}%
+Dove mi sentono (RBN)	ได้ยินฉันที่ไหนบ้าง (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	คลัสเตอร์ไม่ได้เชื่อมต่อ: เลือกโหนดที่ส่งสปอต RBN ใน การตั้งค่า › เครือข่าย
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	ไม่มีสกิมเมอร์ได้ยินคุณเลยใน 15 นาทีล่าสุด ให้เรียก CQ ในโหมด CW หรือ RTTY และตรวจว่าโหนดส่งสปอต RBN
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	สกิมเมอร์ที่ได้ยินคุณใน 15 นาทีล่าสุดและค่ามัธยฐานของความแรงสัญญาณ แท่งกราฟคือ 3 ชั่วโมงล่าสุด สกิมเมอร์จะส่งสปอตเดิมซ้ำประมาณทุก 10 นาทีเท่านั้น
 {0} → {1} ({2} tasti)	{0} → {1} ({2} ปุ่ม)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter ส่งข้อความที่ตรงกับขั้นตอนของ QSO และบันทึกเมื่อจบ ปิด: Enter บันทึกอย่างเดียว
+ESM acceso: Invio manda i messaggi e registra	เปิด ESM: Enter ส่งข้อความและบันทึก
+ESM spento: Invio registra il QSO quando lo scambio è completo	ปิด ESM: Enter บันทึก QSO เมื่อข้อมูลแลกเปลี่ยนครบ
+scambio incompleto: messaggio non mandato e QSO non registrato	ข้อมูลแลกเปลี่ยนยังไม่ครบ: ไม่ได้ส่งข้อความและไม่ได้บันทึก QSO
 In fonia chiedi i QTC a voce	ในโหมดเสียงพูดให้ถาม QTC ด้วยเสียง
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? ยังได้อีก {0} รายการกับ {2} — Ctrl+Z รับ, Shift+Alt+Q ถาม «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: ส่งได้ {0} รายการให้ {1} — Ctrl+Z เตรียมชุด
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	คัดลอกคอนเทสต
 Invia tutto il log a Club Log	ส่งล็อกทั้งหมดไปยัง Club Log
 Invia tutto il log a QLog	ส่งล็อกทั้งหมดไปยัง QLog
 Verifica del regolamento…	ตรวจกติกา…
+Statistiche e verifica dei log…	สถิติและตรวจสอบล็อก…
 Esci	ออก
 Modifica	แก้ไข
 Annulla ultima modifica al log	เลิกทำการเปลี่ยนแปลงล่าสุดในล็อก
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	หมายเหตุสำหรับ QSO ป�
 Mappa nei contest VHF: {0} — cambia	แผนที่ในคอนเทสต์ VHF: {0} — เปลี่ยน
 Visualizza	มุมมอง
 Moltiplicatori per banda e per modo…	ตัวคูณแยกตามแบนด์และโหมด…
+Aperture di banda (dagli spot)…	แบนด์เปิด (จากสปอต)…
+Dove mi sentono (RBN)…	ได้ยินฉันที่ไหนบ้าง (RBN)…
 Ore di attività e pause…	ชั่วโมงทำงานและการพัก…
 Andamento del rate…	แนวโน้มเรต…
 Band map: mostra / nascondi	แบนด์แมป: แสดง / ซ่อน
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	แก้ไข QSO ที่เลือก
 Cancella QTC selezionato	ลบ QTC ที่เลือก
 Conta di nuovo il QSO selezionato	นับ QSO ที่เลือกอีกครั้ง
 Non contare il QSO selezionato (X-QSO)	ไม่นับ QSO ที่เลือก (X-QSO)
+■ Ferma il riascolto	■ หยุดฟังซ้ำ
+▶ Riascolta questo QSO	▶ ฟัง QSO นี้ซ้ำ
+Apri la cartella delle registrazioni	เปิดโฟลเดอร์เสียงบันทึก
    (non previsto dal regolamento: QSO a 0 punti)	   (ไม่มีในกติกา: QSO ได้ 0 คะแนน)
 Tema	ธีม
   (scuro)	  (มืด)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY และเสียง
 Cluster, rete e multi-operatore	คลัสเตอร์ เครือข่าย และหลายผู้ปฏิบัติงาน
 Panadapter e skimmer	พาแนดาปเตอร์และสกิมเมอร์
 Contest, salvataggio e avvio	การแข่งขัน การบันทึก และการเริ่มโปรแกรม
+Tutti gli spot e la band map	สปอตทั้งหมดและแบนด์แมป
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	บันทึกโดยละเอียดเปิดอยู่: ทำให้เกิดปัญหาอีกครั้ง แล้วไปที่ วิธีใช้ › สร้างไฟล์วินิจฉัย
 Registro dettagliato spento	บันทึกโดยละเอียดปิดอยู่
 Cancella il registro	ลบบันทึก
@@ -1458,6 +1507,10 @@ Aggiungi pausa	เพิ่มการพัก
 Modifica pausa	แก้ไขการพัก
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	เวลาเริ่มและจบเป็น UTC คั่นด้วยขีด: «วว/ดด hh:mm - วว/ดด hh:mm» (หรือเพียง «hh:mm - hh:mm») เวลาจบว่าง = กำลังพักอยู่ หลังเครื่องหมายอัฒภาคใส่หมายเหตุได้ (ไม่บังคับ)
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	การพักไม่ถูกต้อง: พิมพ์ «วว/ดด hh:mm - วว/ดด hh:mm»
+Aperture di banda (dagli spot)	แบนด์เปิด (จากสปอต)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	ยังไม่ได้เชื่อมต่อคลัสเตอร์: ไม่มีสปอตก็ไม่มีอะไรให้แสดง
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	ไม่มีคอลซายน์ของสถานี: ไม่ทราบว่าคุณฟังจากทวีปใด
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	จำนวนสถานีต่างกันที่ {0} ได้ยินใน 10 นาทีล่าสุด แท่งกราฟคือ 3 ชั่วโมงล่าสุด ที่เน้น: แบนด์เปิด (อย่างน้อย {1} สถานี)
 Elenco	รายการ
 Tara qui	ปรับเทียบที่นี่
 Riapri	เปิดใหม่
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	เรต 1
 Ingrandisci (anche Ctrl + rotella)	ขยาย (Ctrl + ล้อเมาส์ก็ได้)
 Riduci (anche Ctrl + rotella)	ย่อ (Ctrl + ล้อเมาส์ก็ได้)
 Filtri	ตัวกรอง
+Mostra i collegati sulla loro frequenza	แสดงสถานีที่ติดต่อแล้วที่ความถี่ของเขา
+Tieni i collegati per	เก็บสถานีที่ติดต่อแล้วไว้
+30 minuti	30 นาที
+1 ora	1 ชั่วโมง
+2 ore	2 ชั่วโมง
+tutto il contest	ตลอดคอนเทสต์
+Segnala le voci viste sul panadapter (SSB?)	แจ้งเสียงที่เห็นบนแพนอะแดปเตอร์ (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	เตือนเมื่อมีคนสปอตฉัน (แม้ความถี่หรือคอลซายน์จะผิด)
+Scarta gli spot FT8 e FT4	ตัดสปอต FT8 และ FT4 ทิ้ง
 Nascondi i doppi	ซ่อนที่ซ้ำ
 Nascondi i già collegati (banda e modo)	ซ่อนที่ติดต่อแล้ว (แบนด์และโหมด)
 Solo moltiplicatori	เฉพาะตัวคูณ
@@ -1852,6 +1914,39 @@ Radio remota	วิทยุระยะไกล
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	จูนเนอร์: วิทยุไม่ได้แจ้งว่ามี หรือเซิร์ฟเวอร์เก่ากว่า 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	จูนเนอร์สายอากาศทำงานอยู่: คลิกเพื่อบายพาส
 Accordatore d'antenna escluso: clic per inserirlo	จูนเนอร์สายอากาศถูกบายพาส: คลิกเพื่อเปิดใช้
+Il contest aperto	คอนเทสต์ที่เปิดอยู่
+Una cartella di log (Cabrillo, EDI, .yalog)	โฟลเดอร์ล็อก (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	เปรียบเทียบล็อก 2–4 ไฟล์ของคอนเทสต์เดียวกัน (ของคุณหรือของคนอื่น)
+Una pagina per ogni stazione	หนึ่งหน้าต่อหนึ่งสถานี
+Crea le pagine	สร้างหน้าเว็บ
+Apri la pagina	เปิดหน้าเว็บ
+Statistiche e verifica dei log	สถิติและตรวจสอบล็อก
+Riconosci dai log	ตรวจหาจากล็อก
+Scegli…	เลือก…
+Cartella coi log del contest	โฟลเดอร์ที่มีล็อกของคอนเทสต์
+Cartella dei log:	โฟลเดอร์ล็อก:
+Contest:	คอนเทสต์:
+Inizio del contest (UTC):	เวลาเริ่มคอนเทสต์ (UTC):
+Vuoto = i QSO fuori orario non si controllano.	เว้นว่าง = ไม่ตรวจ QSO ที่อยู่นอกเวลา
+Differenza d'orario (min):	เวลาต่างกัน (นาที):
+Ammessa fra i due log.	ยอมรับได้ระหว่างสองล็อก
+Penalità per QSO errato:	บทลงโทษ QSO ที่ผิด:
+Punti tolti in più, in multipli di quelli del QSO.	คะแนนที่หักเพิ่ม คิดเป็นจำนวนเท่าของคะแนน QSO นั้น
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	ค้นหาทุก QSO ในล็อกของสถานีคู่สถานี รายงานที่มีข้อผิดพลาดจะอยู่ในโฟลเดอร์ «rapporti-privati»: อย่าเผยแพร่ ให้ส่งของแต่ละคนให้เจ้าตัว
+Scegli i log…	เลือกล็อก…
+Da 2 a 4 log dello stesso contest	ล็อก 2 ถึง 4 ไฟล์ของคอนเทสต์เดียวกัน
+Log da confrontare:	ล็อกที่จะเปรียบเทียบ:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	เช่น ล็อกปีที่แล้วของคุณ หรือของเพื่อน
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	หน้าเว็บมีคอลซายน์และเวลาจากล็อกที่นำมาเปรียบเทียบ: ถ้าไม่ใช่ของคุณ ให้เผยแพร่ต่อเมื่อเจ้าของล็อกยินยอมเท่านั้น
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	หน้าเว็บเปิดได้แม้ไม่มีอินเทอร์เน็ต และนำขึ้นพื้นที่เว็บใดก็ได้ตามสภาพเดิม ไม่มีอีเมล ที่อยู่ หรือโลเคเตอร์ละเอียด มีเพียงกริดสี่หลัก (JN70)
+Scegli almeno due log.	เลือกล็อกอย่างน้อยสองไฟล์
+Confronto dei log in corso…	กำลังเปรียบเทียบล็อก…
+Pagina pronta: {0}. {1}.	หน้าเว็บพร้อมแล้ว: {0} {1}
+Scegli prima la cartella dei log.	เลือกโฟลเดอร์ล็อกก่อน
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	วันที่เริ่มไม่ถูกต้อง: ให้เขียนแบบ 2027-01-09 12:00
+Controllo dei log in corso…	กำลังตรวจสอบล็อก…
+Pagina pronta: {0} QSO.	หน้าเว็บพร้อมแล้ว: {0} QSO
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	หน้าเว็บพร้อมแล้ว: {0} ล็อก, {1} QSO, ยกเลิก {2} {3}
 Il contest è iniziato	คอนเทสต์เริ่มแล้ว
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	ในล็อก{0}ก่อนเวลาเริ่ม ({1} UTC)\n\nถ้าเก็บเข้าคลัง QSO เหล่านี้จะออกจากล็อกและหมายเลขลำดับจะเริ่มใหม่จาก 001 สำเนาเต็มของล็อกจะเก็บไว้ในดิสก์ข้างไฟล์ต้นฉบับ QSO ที่ทำหลังเวลาเริ่มจะยังอยู่ในล็อกพร้อมหมายเลขที่ส่งไปแล้ว
 c'è 1 QSO fatto	มี 1 QSO ที่ทำไว้
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	คู่มือ: บทเกี่ย�
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	คลิกกึ่งกลางระหว่างสองเส้น = จูน (AFC ภายใน ±60 Hz) · คลิกที่โทน = ปิดโทนนั้นถ้ามี QRM (คลิกอีกครั้งหรือตรงกลาง = เปิดกลับ) · คลิกขวา = โทน HAM · ล้อเมาส์ = ความกว้าง · Ctrl+ล้อ = ความสว่าง · Shift+ล้อ = คอนทราสต์
 in ascolto	กำลังฟัง
 non collegabile	ติดต่อไม่ได้
+{0} m: fino alle {1} ({2})	{0} m: ถึง {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: พักถึง {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (ยังไม่กำหนดวัน)
 {0} (passata)	{0} (ผ่านไปแล้ว)
 solo stazioni di {0}	เฉพาะสถานีของ {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (ต่อเครื่องส่ง)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	เปลี่ยนแบนด์ได้สูงสุด: {0} ครั้งต่อชั่วโมงนาฬิกา{1}
  per trasmettitore	 ต่อเครื่องส่ง
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: ไม่เกิน {1} นาทีนับจาก QSO แรก แล้วพัก {2} นาที; QSO บนแบนด์อื่นจะปิดรอบ
 Limiti provvisori: da confermare sul regolamento ufficiale	ขีดจำกัดชั่วคราว: ต้องยืนยันกับกติกาทางการ
-pausa	พัก
 oltre le {0} pause ammesse	เกินจำนวนการพัก {0} ครั้งที่อนุญาต
 troppo corta (meno di {0} minuti)	สั้นเกินไป (น้อยกว่า {0} นาที)
 inizio	เริ่ม
 prima del primo QSO	ก่อน QSO แรก
 prima del primo QSO, troppo corta	ก่อน QSO แรก สั้นเกินไป
-fine	จบ
 dopo l'ultimo QSO	หลัง QSO สุดท้าย
 dopo l'ultimo QSO, troppo corta	หลัง QSO สุดท้าย สั้นเกินไป
 pausa in corso, già valida	กำลังพัก นับได้แล้ว
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	บรรทัด {0}: {1} ไม่อยู�
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	บรรทัด {0}: QSO {1} {2} ส่งเป็น QTC ไปแล้ว
 unico, non in MASTER.SCP	พบครั้งเดียว ไม่อยู่ใน MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	ไม่อยู่ใน MASTER.SCP (ติดต่อแล้ว {0} ครั้ง)
+simile a {0}, collegato {1} volte	คล้ายกับ {0} ซึ่งติดต่อแล้ว {1} ครั้ง
 unico (MASTER.SCP non caricato)	พบครั้งเดียว (ไม่ได้โหลด MASTER.SCP)
 zona {0} {1}, attesa {2} ({3})	โซน {0} {1}, ที่คาดไว้ {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1} ใน QSO อื่นเป็น {2}
 sezione {0}, attesa {1} ({2})	section {0}, ที่คาดไว้ {1} ({2})
 {0} {1} non in elenco	{0} {1} ไม่อยู่ในรายการ
 sezione	section
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	ประเภท: {0} ({1})
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	ประเภท «{0}» ไม่ตรงกับประเภทใดของคอนเทสต์นี้: {1}
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	กำลังส่งที่แจ้ง {0} W, ประเภท {1} (สูงสุด {2} W): ตรวจกำลังส่งในข้อมูลสถานีหรือประเภท ({3} QSO)
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO ไม่อนุญาต: {1} (เช่น {2})
+{0} QSO da controllare: {1} (es. {2}).	QSO ที่ต้องตรวจสอบ {0} รายการ: {1} (เช่น {2})
 {0} QSO fuori segmento: {1}.	{0} QSO อยู่นอกช่วงความถี่: {1}
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	เวลาทำงาน: {0} ชั่วโมง{1}, การพักอย่างน้อย {3} นาที {2} ครั้ง{4}
  su {0} ammesse	 จาก {0} ที่อนุญาต
 , {0} periodi di attività	, {0} ช่วงทำงาน
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: ทำตามรอบ {1} นาทีและช่วงพัก {2} ครบถ้วน
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: มี {1} QSO ระหว่างช่วงพักบังคับ {2} นาที (เช่น {3})
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	ผู้ควบคุมคนเดียว: {0} QSO สลับไปมาระหว่างสองแบนด์ในนาทีเดียวกัน เหมือนส่งพร้อมกันสองแบนด์ (เช่น {1}) ผู้ควบคุมคนเดียวเปลี่ยนแบนด์ได้เมื่อต้องการ แต่ครั้งละหนึ่งแบนด์
 Regola dei 10 minuti rispettata.	ปฏิบัติตามกฎ 10 นาทีแล้ว
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	กฎ 10 นาที: {0} QSO ในแบนด์อื่นก่อนครบ 10 นาที (เช่น {1})
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	เปลี่ยนแบน�
  entro {0} giorni dalla fine	 ภายใน {0} วันหลังจบ
 Invio del log ({0}): {1} {2}.{3}	การส่งล็อก ({0}): {1} {2}{3}
 QSO non ammesso dal regolamento	กติกาไม่อนุญาต QSO นี้
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m อยู่ในช่วงพักบังคับจนถึง {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz อยู่นอกคอนเทสต์
 {0} ammesso solo in {1}	{0} อนุญาตเฉพาะใน {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} ควรส่งหมายเลขลำดับ ไม่ใช่ «{1}» — รับตามที่พิมพ์
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	ไม่รองรับตั�
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	ไม่ได้แปลง PointsPerContact แบบตารางระยะทาง ({0}): ตั้งเป็นการคำนวณ km แบบ IARU ต้องตรวจสอบ
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: ไม่ได้แปลงรายการ '{0}, {1}'
 PointsPerContact non convertito: {0}. Usato 1 punto.	ไม่ได้แปลง PointsPerContact: {0} ใช้ 1 คะแนน
+Password	รหัสผ่าน
 Riga {0}: QTC non valido	บรรทัด {0}: QTC ไม่ถูกต้อง
 QSO con troppo pochi campi	QSO มีช่องข้อมูลน้อยเกินไป
 data/ora non valida	วันที่/เวลาไม่ถูกต้อง
 nominativo corrispondente non trovato	ไม่พบคอลซายน์ของคู่สถานี
 Nota	หมายเหตุ
 2 cifre (fonia)	2 หลัก (เสียงพูด)
-3 cifre (CW)	3 หลัก (CW)
+3 cifre (CW, RTTY)	3 หลัก (CW, RTTY)
 {0} cifre	{0} หลัก
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	รหัสโหมด {0} ต้องใช้ RST ที่ส่งแบบ {1} และที่รับแบบ {2} แต่ในล็อกเป็น «{3}» และ «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	โลเคเตอร์ของสถานีต่างกันระหว่างแบนด์ ({0}): ในคอนเทสต์ IARU Region 1 ต้องออกอากาศจากโลเคเตอร์เดียวตลอดคอนเทสต์
 Nominativo della stazione diverso fra le bande ({0}).	คอลซายน์ของสถานีต่างกันระหว่างแบนด์ ({0})
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	โลเคเตอร์ต่างกันระหว่างแบนด์: {0} โรบ็อตจะเทียบล็อกกัน: ตรวจว่าอันไหนถูก
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	เกือบเหมือน {0} ซึ่งติดต่อจากโลเคเตอร์เดียวกัน {1}: มีอันใดคัดลอกผิดหรือไม่
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	ไม่มีบรรทัด «[Remarks]» ก่อน QSO: บางโรบอตต้องการแม้จะว่าง
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	มีบรรทัดว่างในส่วนหัว: บางโรบอตจะหยุดตรงนั้น
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	บรรทัดยาวเกิน 75 ตัวอักษร ({0}): รูปแบบรับได้ 75 ส่วนที่เหลืออาจหาย
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	ตัวอักษรที่ไฟล์เก็บไม่ได้ ({0}) บรรทัด {1}: จะกลายเป็น «?»
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	มีอักษรกำกับเสียงหรือสัญลักษณ์พิเศษในบรรทัด {0}: บางโรบอตอ่านผิด ไม่ใช้จะดีกว่า
+«{0}» compare {1} volte nell'intestazione.	«{0}» ปรากฏ {1} ครั้งในส่วนหัว
+Parole chiave non previste nell'intestazione: {0}.	คีย์เวิร์ดที่ไม่รู้จักในส่วนหัว: {0}
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	ลำดับในส่วนหัวต่างจากรูปแบบ («{0}» อยู่หลัง «{1}»)
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	ไม่มีบรรทัดแรก «[REG1TEST;1]»: โรบ็อตจะไม่รู้จักไฟล์
 Manca il nominativo della stazione (PCall).	ไม่มีคอลซายน์ของสถานี (PCall)
 Nominativo della stazione «{0}» non valido (PCall).	คอลซายน์ของสถานี «{0}» ไม่ถูกต้อง (PCall)
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	คอลซายน์ว่าง
 Nominativo «{0}» non ha la forma di un nominativo.	คอลซายน์ «{0}» ไม่มีรูปแบบของคอลซายน์
 QSO con il proprio nominativo.	QSO กับคอลซายน์ของตัวเอง
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	คอลซายน์ «{0}» มีรูปแบบของโลเคเตอร์: สลับช่องกันหรือไม่?
+Nominativo di {0} caratteri: il formato ne ammette 14.	คอลซายน์ยาว {0} ตัวอักษร: รูปแบบรับได้ 14
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	ไม่เคยพบคอลซายน์นี้ จาก {0} รู้จัก {1}: คัดลอกผิดหรือไม่
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	รายการซ้ำที่ไม่ได้ทำเครื่องหมาย: {0} ติดต่อแล้วเมื่อ {1} ในแบนด์นี้ โรบ็อตจะตัดออกและอาจหักคะแนน
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	ซ้ำ (มีแล้วเมื่อ {0}) ทำเครื่องหมาย D ด้วย 0 คะแนน: ถูกต้อง
 Doppio con punti: deve valere 0.	รายการซ้ำที่มีคะแนน: ต้องเป็น 0
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	ระยะทาง {0} km
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	ระยะทาง {0} km ผิดปกติบน {1}: ตรวจโลเคเตอร์ {2}
 Punti scritti {0}, ricalcolati {1}.	คะแนนที่เขียน {0}, คำนวณใหม่ได้ {1}
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	ไม่เคยพบโลเคเตอร์ {0} ของ {1}: ปกติคือ {2} ({3} จาก {4} ครั้ง)
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	โลเคเตอร์ในล็อก {0}, ในฐานข้อมูล {1}: อาจจดผิด
  (quadrato diverso)	 (คนละกริด)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	ความถี่ {0} kHz อยู่นอกแบนด์วิทยุสมัครเล่นทั้งหมด
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP ไ�
 Indirizzo UDP non valido.	แอดเดรส UDP ไม่ถูกต้อง
 Log di QLog trovato: {0} (schema {1}).	พบล็อกของ QLog แล้ว: {0} (สคีมา {1})
 Locatore non valido: {0}	โลเคเตอร์ไม่ถูกต้อง: {0}
+fuori dall'orario del contest	นอกเวลาคอนเทสต์
+banda non prevista dal contest	แบนด์ที่ไม่อยู่ในคอนเทสต์
+QSO col proprio nominativo	QSO กับคอลซายน์ของตนเอง
+{0}: scritto {1}, trasmesso {2}	{0}: บันทึกว่า {1} แต่ที่ส่งคือ {2}
+confermato	ยืนยันแล้ว
+non verificabile	ตรวจยืนยันไม่ได้
+nominativo errato	คอลซายน์ผิด
+scambio errato	ข้อมูลแลกเปลี่ยนผิด
+non nell'altro log	ไม่อยู่ในล็อกอีกฝั่ง
+banda diversa	แบนด์ไม่ตรง
+orario diverso	เวลาไม่ตรง
+non ammesso	ไม่ยอมรับ
+{0} — {1}: rapporto del controllo	{0} — {1}: รายงานการตรวจล็อก
+QSO nel log: {0}	QSO ในล็อก: {0}
+Punteggio dichiarato: {0}	คะแนนที่แจ้ง: {0}
+Punteggio ricalcolato: {0}	คะแนนคำนวณใหม่: {0}
+Punteggio dopo il controllo: {0}	คะแนนหลังตรวจล็อก: {0}
+QSO annullati: {0} ({1} %)	QSO ที่ถูกยกเลิก: {0} ({1} %)
+Il tuo nominativo copiato male da altri	คอลซายน์ของคุณที่ผู้อื่นคัดลอกผิด
+Caratteri CW copiati male (trasmesso → scritto)	อักขระ CW ที่รับผิด (ที่ส่ง → ที่บันทึก)
+Righe del log non lette	บรรทัดในล็อกที่อ่านไม่ได้
+{0}: manca il nominativo della stazione	{0}: ไม่มีคอลซายน์ของสถานี
+{0}: {1} ha un altro log, vale {2}	{0}: {1} มีล็อกอีกไฟล์ ใช้ {2}
+Banda «{0}» non riconosciuta	ไม่รู้จักแบนด์ «{0}»
+QSO {0}: data/ora non valida	QSO {0}: วันที่/เวลาไม่ถูกต้อง
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	ไม่มีล็อกที่อ่านได้เลย (Cabrillo, EDI หรือ .yalog)
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	ไม่รู้จักคอนเทสต์ ({0}): เลือกจากรายการ
+è di un altro contest ({0})	เป็นของคอนเทสต์อื่น ({0})
+è di un'altra data ({0})	เป็นของวันอื่น ({0})
+{0}: {1} righe non lette	{0}: อ่านไม่ได้ {1} บรรทัด
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	ไม่มีรายการ IOTA (groups.json): จะไม่มีเกาะบนแผนที่ ดาวน์โหลดได้จาก การตั้งค่า › ฐานข้อมูล
+Per il confronto servono da 2 a 4 log leggibili.	การเปรียบเทียบต้องใช้ล็อกที่อ่านได้ 2 ถึง 4 ไฟล์
+I log sono di contest diversi: non si possono confrontare.	ล็อกเป็นของคนละคอนเทสต์: เปรียบเทียบกันไม่ได้
+Confronto	การเปรียบเทียบ
+Punteggi ricalcolati dal programma, senza incrocio dei log.	โปรแกรมคำนวณคะแนนใหม่ โดยไม่ได้ตรวจไขว้ล็อก
+Punteggio ora per ora	คะแนนรายชั่วโมง
+QSO accumulati	QSO สะสม
+QSO per banda	QSO แยกตามแบนด์
+Moltiplicatori per banda	ตัวคูณตามแบนด์
+Moltiplicatori mancati	ตัวคูณที่พลาด
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	ตัวคูณที่มีสถานีอื่นอย่างน้อยหนึ่งสถานีติดต่อได้ พร้อมเวลาและคอลซายน์ ด้านบนสุดคือตัวที่มีสถานีติดต่อได้มากที่สุด
+Log ricevuti	ล็อกที่ได้รับ
+QSO nei log	QSO ในล็อก
+Nominativi diversi	คอลซายน์ที่ต่างกัน
+Paesi collegati	ประเทศที่ติดต่อได้
+QSO verificati	QSO ที่ตรวจยืนยันแล้ว
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	คะแนนหลังเทียบล็อกไขว้กัน ข้าง ๆ คือคะแนนที่แจ้ง ไม่ใช่ผลอย่างเป็นทางการของคอนเทสต์
+Mappa dei collegamenti	แผนที่การติดต่อ
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	ระบายทึบ: ติดต่อแล้ว เฉพาะเส้นขอบ: ติดต่อแล้วในแบนด์อื่น ลากเพื่อเลื่อน ใช้ลูกกลิ้งหรือสองนิ้วเพื่อขยาย
+QSO per ora	QSO ต่อชั่วโมง
+Tutti i log insieme, ore UTC	รวมทุกล็อก เวลา UTC
+Le prime cinque stazioni	ห้าสถานีอันดับแรก
+Paesi più collegati	ประเทศที่ติดต่อมากที่สุด
+Caratteri CW copiati male	อักขระ CW ที่รับผิด
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	จากการตรวจไขว้ล็อกทั้งหมด: คอลซายน์และข้อมูลแลกเปลี่ยนที่ส่ง และถูกบันทึกไว้อย่างไร
+Moltiplicatori	ตัวคูณ
+Ora migliore	ชั่วโมงที่ดีที่สุด
+QSO più lontano	QSO ที่ไกลที่สุด
+Ore UTC, senza doppi	ชั่วโมง UTC ไม่นับรายการซ้ำ
+QSO per continente e banda	QSO ตามทวีปและแบนด์
+QSO per distanza	QSO ตามระยะทาง
+QSO più lontani	QSO ที่ไกลที่สุด
+Controllo	การตรวจล็อก
+Mostra come tabella	แสดงเป็นตาราง
+Collegato su	ติดต่อแล้วใน
+Manca su	ยังขาดใน
+Paesi DXCC	ประเทศ DXCC
+Quadrati	กริด
+Percorsi	เส้นทาง
+Azimutale dalla stazione	อะซิมัทจากสถานี
+Proiezione	การฉายแผนที่
+Vista iniziale	มุมมองเริ่มต้น
+Sigla	รหัส
+Moltiplicatore	ตัวคูณ
+Paese	ประเทศ
+Dichiarato	ที่แจ้ง
+Annullati	ยกเลิก
+Rivedi il contest	ดูคอนเทสต์ย้อนหลัง
+Pausa	หยุดชั่วคราว
+Ora UTC	เวลา UTC
+Trasmesso	ที่ส่ง
+Scritto	ที่บันทึก
+Volte	จำนวนครั้ง
+Solo suoi	เฉพาะสถานีนี้
+Pause ≥ 30 min	ช่วงพัก ≥ 30 นาที
+Manca a	ที่ยังขาดของ
+Collegato da	ติดต่อได้โดย
+Chiaro / scuro	สว่าง / มืด
+Pagina creata con	หน้าเว็บสร้างด้วย
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	ชายฝั่งและพรมแดน: Natural Earth ประเทศ: cty.dat ของ AD1C คอลแอเรีย: EI8IC และ YA-PROP พื้นที่พิจารณาจากคอลซายน์
 l'amplificatore non copre i {0}	แอมป์ไม่รองรับ {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} ถูกยกเว้นสำหรับแอมป์ (การตั้งค่า › วิทยุ)
 frequenza fuori dalle bande radioamatoriali	ความถี่อยู่นอกแบนด์วิทยุสมัครเล่น
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	เชื่อมต่อ {0}:{1} แล้ว
 Connessione chiusa dal server	เซิร์ฟเวอร์ปิดการเชื่อมต่อ
 Errore: {0}	ข้อผิดพลาด: {0}
 proposto	เสนอแล้ว
-confermato	ยืนยันแล้ว
 fatto	เสร็จแล้ว
 scaduto	หมดเวลา
 tqsl non parte	tqsl ไม่เริ่มทำงาน
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	แพ�
 Impostazioni del modulo VHF	การตั้งค่าโมดูล VHF
 automatica (dalla banda)	อัตโนมัติ (ตามแบนด์)
 Collega all'avvio	เชื่อมต่อเมื่อเริ่มโปรแกรม
+Riconosci le frequenze annunciate nei messaggi	จดจำความถี่ที่แจ้งในข้อความ
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	สถานีที่พิมพ์ความถี่จะปรากฏบนแพนอะแดปเตอร์ สถานีที่ติดต่อแล้วจะย้ายบนแบนด์แมป เมื่อปิด: ข้อความแชตจะไม่ย้ายอะไร
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, พอร์ต 23000 (แบบ NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	พอร์ต 23001 (โปรโตคอลแบบฟิลด์ เหมือน KST4Contest)
 Quota geometrica (GAlt) se c'è	ความสูงเรขาคณิต (GAlt) ถ้ามี
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta สั้นเกินไป
 Master.dta: offset non valido nel bucket {0}	Master.dta: ออฟเซ็ตไม่ถูกต้องใน bucket {0}
 simulatore IC-7610	ตัวจำลอง IC-7610
  ({0} utenti)	 ({0} ผู้ใช้)
-Paese	ประเทศ
 Zona	โซน
 Contea	เคาน์ตี
 Contea/Stato/DX	เคาน์ตี/รัฐ/DX
@@ -3248,7 +3453,6 @@ Rapporto	รายงาน
 Prefisso	พรีฟิกซ์
 Regione	ภูมิภาค
 Distretto	เขต
-Quadrati	กริด
 Paese DXCC	ประเทศ DXCC
 Anno	ปี
 Classe	คลาส

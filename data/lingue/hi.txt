@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	रेडियो AM में र�
 IOTA ({0} gruppi)	IOTA ({0} समूह)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA सूची नहीं है (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA सूची नहीं है: iota-world.org (Downloads) से groups.json और dxcc_matches_one_iota.json डाउनलोड करें और उन्हें {0} में रखें — सेटिंग्स › डेटाबेस
+fine	अंत
+pausa	विराम
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 मिनट बाकी, फिर {1} का विराम
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: सत्र समाप्त, वापसी {1} UTC पर
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: विराम समाप्त, बैंड फिर से खाली है
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	गतिविधि के घंटे समाप्त ({0} h): अब से किए QSO शायद न गिने जाएँ — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{1} घंटों में से गतिविधि के {0} मिनट बचे हैं — विरामों के लिए Ctrl+O
 Nessun QSO di prova da archiviare	संग्रहित करने के लिए कोई परीक्षण QSO नहीं
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (बैकअप प्रति: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO UDP से भेजे गए (जो QLog के पास पहले से हैं उन्हें वह खुद छोड़ देता है)
 In trasmissione: QSY bloccato	ट्रांसमिशन चल रहा है: QSY रोका गया
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	रिकॉर्डर चालू: हर QSO की एक ऑडियो फ़ाइल, लॉग पर राइट क्लिक से दोबारा सुनें
+Registratore: {0}	रिकॉर्डर: {0}
+Audio del QSO non salvato: {0}	QSO का ऑडियो सहेजा नहीं गया: {0}
+L'audio di questo QSO è ancora in registrazione	इस QSO का ऑडियो अभी रिकॉर्ड हो रहा है
+Nessuna registrazione per questo QSO	इस QSO की कोई रिकॉर्डिंग नहीं
+Sta trasmettendo: riascolta dopo	रेडियो ट्रांसमिट कर रहा है: बाद में सुनें
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	चुना गया आउटपुट रेडियो वाला है: सेटिंग्स › रेडियो, keyer और ऑडियो › ऑडियो में PC के हेडफ़ोन चुनें
+Riascolto non riuscito: {0}	दोबारा सुनना विफल: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: सर्वर का पता और पोर्ट नहीं दिए गए (सेटिंग्स › रेडियो › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: जोड़ी नहीं बनी। सेटिंग्स › रेडियो › IP-TRX-CTRL: सर्वर पर दिखी संख्या लिखें और «जोड़ी बनाएँ» दबाएँ
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: हेडफ़ोन में ऑडियो उपलब्ध नहीं (yadenoise लाइब्रेरी नहीं है); ऑडियो केवल डिकोडरों को जाता है
@@ -148,6 +161,7 @@ Rotore {0}: {1}	रोटेटर {0}: {1}
 Rotore: {0}	रोटेटर: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	रिमोट स्टेशन का रोटेटर: सेटिंग्स › रेडियो में «IP-TRX-CTRL (रिमोट सर्वर)» कनेक्शन चाहिए
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	रोटेटर {0}: रोका गया, {1} सेकंड से स्थिति नहीं बदल रही। मोटर, ब्रेक और एंटेना जाँचें
+Rotore {0}: non si muove, ripeto il comando	रोटेटर {0}: घूम नहीं रहा, कमांड दोबारा भेज रहा हूँ
 Rotore {0}: fermato, gira da più di {1} secondi	रोटेटर {0}: रोका गया, {1} सेकंड से अधिक समय से घूम रहा है
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	रोटेटर {0}: {1}° वर्जित सेक्टर में है, या रास्ता उससे होकर जाता है
 Rotore {0}: {1}° è fuori dalla corsa	रोटेटर {0}: {1}° घुमाव की सीमा से बाहर है
@@ -169,6 +183,11 @@ chiuso	बंद
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	पैनअडैप्टर: SDRplay API इंस्टॉल नहीं है (इसे SDRplay की वेबसाइट से डाउनलोड करें)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	पैनअडैप्टर: सेटिंग्स › रेडियो, keyer और ऑडियो में SDRplay चालू करें
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (रेडियो {1} dB, SDR {2} dB, विलंब {3} ms)
+Spot di questa stazione	इस स्टेशन के spot
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} ने आपको {1} पर spot किया, लेकिन आप {2} पर कॉल कर रहे हैं
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} ने आपको {2} पर {1} के रूप में spot किया: गलत कॉल साइन, इसे अधिक बार दोहराएँ
+L'RBN ti sente: {0} su {1}, {2} dB	RBN आपको सुन रहा है: {0}, {1} पर, {2} dB
+{0} ti ha spottato su {1} {2}	{0} ने आपको {1} {2} पर spot किया
 QSY non fatto: in trasmissione	QSY नहीं हुआ: ट्रांसमिशन चल रहा है
 Sked con {0}	{0} के साथ sked
 nessun rotore configurato	कोई रोटेटर कॉन्फ़िगर नहीं है
@@ -319,8 +338,6 @@ Contest	कॉन्टेस्ट
 Banche dati	डेटाबेस
 File di diagnosi salvato: {0}	डायग्नोस्टिक फ़ाइल सहेजी गई: {0}
 File di diagnosi non creato: {0}	डायग्नोस्टिक फ़ाइल नहीं बनी: {0}
-Password	पासवर्ड
-Email	ई-मेल
 Salva {0}	{0} सहेजें
 Salvato {0}	{0} सहेजा गया
 Importa log Cabrillo o ADIF nel contest aperto	खुले कॉन्टेस्ट में Cabrillo या ADIF लॉग आयात करें
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	बैंड बदलने पर संख्या आगे चलती रहती है।
 Per l'intestazione dei log	लॉग के हेडर के लिए
 Nome	नाम
+Email	ई-मेल
 Club	क्लब
 Operatori (multi-op)	ऑपरेटर (multi-op)
 Sezione del contest (file EDI)	कॉन्टेस्ट का सेक्शन (EDI फ़ाइल)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	मिश्रण (साफ़ ऑडियो �
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = केवल साफ़ ऑडियो (शब्दों के बीच शोर −20…−25 dB, पर कमज़ोर सिग्नलों में आवाज़ खोती है); 70 (अनुशंसित) = बोधगम्यता खोए बिना शोर −10 dB; 50 = −6 dB।
 Riserva audio (ms)	ऑडियो रिज़र्व (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	अधिक = ऑडियो में कम अंतराल पर अधिक विलंब। 30 ms लगभग हमेशा ठीक रहता है।
+Registratore dei QSO	QSO रिकॉर्डर
+salva l'audio di ogni QSO, da riascoltare dal log	हर QSO का ऑडियो सहेजता है, ताकि लॉग से दोबारा सुन सकें
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	ऑडियो ऊपर वाले इनपुट से (या रेडियो के नेटवर्क ऑडियो से) लेता है। WAV फ़ाइलें लॉग के पास वाले फ़ोल्डर में रहती हैं, प्रति QSO लगभग 0,4 MB। लॉग पर राइट क्लिक: इस QSO को दोबारा सुनें।
+Da quanti secondi prima	कितने सेकंड पहले से
+Secondi di audio prima della registrazione del QSO nel log.	लॉग में QSO दर्ज होने से पहले के ऑडियो के सेकंड।
+Fino a quanti secondi dopo	कितने सेकंड बाद तक
+Spazio massimo per ogni log (GB)	हर लॉग के लिए अधिकतम जगह (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	इस जगह से अधिक होने पर उस लॉग की सबसे पुरानी रिकॉर्डिंग हटा दी जाती हैं।
 Schermo	स्क्रीन
 Disegno software	सॉफ़्टवेयर रेंडरिंग
 Disegno software (PC/schede video vecchie)	सॉफ़्टवेयर रेंडरिंग (पुराने PC/वीडियो कार्ड)
@@ -781,6 +807,11 @@ Colore degli spazi	खाली जगहों का रंग
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB या #RRGGBB, जैसे #3338B000 (पारदर्शी हरा)।
 Spazio minimo CW/RTTY/digitali (Hz)	न्यूनतम जगह CW/RTTY/डिजिटल (Hz)
 Spazio minimo SSB/AM/FM (Hz)	न्यूनतम जगह SSB/AM/FM (Hz)
+Voci in SSB	SSB में आवाज़ें
+segnala «SSB?» dove il panadapter vede una voce	जहाँ panadapter को आवाज़ दिखे वहाँ «SSB?» लगाता है
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	बिना सुने केवल स्पेक्ट्रम देखता है: panadapter खुला होना चाहिए। निशान पर क्लिक करने से रेडियो उस फ़्रीक्वेंसी पर चला जाता है।
+Il segno SSB? svanisce dopo (s)	SSB? निशान इतने समय बाद मिटता है (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	आख़िरी आवाज़ के बाद के सेकंड; कोई फिर बोले तो लौट आता है।
 Altri programmi	अन्य प्रोग्राम
 Messaggi UDP come N1MM	N1MM जैसे UDP संदेश
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo और स्पॉट (QSO नीचे के भेजने के मार्गों से जाते हैं)
@@ -894,7 +925,7 @@ Regole di trasmissione	ट्रांसमिशन नियम
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	स्वचालित = खुले कॉन्टेस्ट की नियमावली और श्रेणी के अनुसार (multi-single, multi-two, multi-multi)।{0} अन्य विकल्प किसी एक नियमावली को बाध्य करते हैं।
 Trasmettitore	ट्रांसमीटर
 Macro e messaggi vocali	मैक्रो और वॉइस संदेश
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	मैक्रो {0}  ·  * = मेरा कॉल साइन, ! = उनका कॉल साइन, # = क्रमांक, {EXCH} = एक्सचेंज, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	मैक्रो {0}  ·  * = मेरा कॉल साइन, ! = उनका कॉल साइन, # = क्रमांक, {EXCH} = एक्सचेंज, {LOG} = QSO दर्ज करता है, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < तेज़, > धीमा
 A capo automatico	स्वचालित नई पंक्ति
 A capo prima e dopo ogni macro RTTY (consigliato)	हर RTTY मैक्रो से पहले और बाद नई पंक्ति (अनुशंसित)
@@ -916,6 +947,8 @@ File WAV	WAV फ़ाइल
 Il file scelto viene copiato nella cartella WAV: {0}	चुनी गई फ़ाइल WAV फ़ोल्डर में कॉपी होती है: {0}
 composta	जोड़ी गई
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	जोड़ी गई आवाज़: फ़ाइल के बाद, «voce» फ़ोल्डर की रिकॉर्डिंग से अक्षर-दर-अक्षर बोला गया कॉल साइन
+registra	दर्ज करता है
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: कुंजी संदेश भेजती है और QSO दर्ज करती है (WAV फ़ाइल के बिना भी, अगर आप अभिवादन खुद बोलें)
 Scegli il file WAV	WAV फ़ाइल चुनें
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	डिफ़ॉल्ट साउंड कार्ड पर परीक्षण के लिए सुनना, PTT के बिना, यहाँ चुने वॉल्यूम, फ़िल्टर और कंप्रेसर के साथ
 Ascolto non riuscito: {0}	सुनना विफल: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	अक्षर, अंक, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	लॉग, टैब या नक्शे पर क्लिक के बाद कॉल साइन फ़ील्ड में लौटते हैं
 Tasti rapidi	शॉर्टकट कुंजियाँ
 Informazioni e crediti	जानकारी और श्रेय
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF और VHF कॉन्टेस्ट के लिए लॉगर।\nमुक्त सॉफ़्टवेयर: GNU General Public License v3.0 या बाद का। कोई वारंटी नहीं।\n\nश्रेय\n• RTTY इंजन: OK2ZAW का IonoTTY (GPL-3)। डिकोडर C: e04 का DeepRTTY, IonoSpotter की तरह चलाया गया (GPL-3)।\n• CW डिकोडर: IZ0JNY का CWKey (GPL-3), सह-विकास IC8TEM; e04 का DeepCW नेटवर्क (MIT)।\n• रोटेटर और CALL3: IC8TEM के YA-ROT से विचार और ड्राइवर (GPL-3)।\n• CAT और रोटेटर: Hamlib (LGPL-2.1)।\n• ऑडियो: miniaudio (सार्वजनिक डोमेन / MIT-0)।\n• SSB में शोर में कमी: Jean-Marc Valin, Xiph.Org और Mozilla का RNNoise 0.1.1 (BSD-3-Clause, फ़ाइल RNNOISE-BSD.txt)।\n• cty.dat: AD1C, www.country-files.com।\n• इंटरफ़ेस: Avalonia (MIT)। फ़ॉन्ट: Inter और Roboto Mono (SIL Open Font License)।\n• कॉन्टेस्ट के नियम: आयोजकों की आधिकारिक नियमावलियों से (docs/CONTEST.md देखें)।\n• प्रेरणा: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)।\n• आभार: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'सत्यापन हेतु' चिह्नित परिभाषाओं को प्रतियोगिता में उपयोग से पहले आधिकारिक नियमावली से मिलाना चाहिए।
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF और VHF कॉन्टेस्ट के लिए लॉगर।\nमुक्त सॉफ़्टवेयर: GNU General Public License v3.0 या बाद का। कोई वारंटी नहीं।\n\nश्रेय\n• RTTY इंजन: OK2ZAW का IonoTTY (GPL-3)। डिकोडर C: e04 का DeepRTTY, IonoSpotter की तरह चलाया गया (GPL-3)।\n• CW डिकोडर: IZ0JNY का CWKey (GPL-3), सह-विकास IC8TEM; e04 का DeepCW नेटवर्क (MIT)।\n• रोटेटर और CALL3: IC8TEM के YA-ROT से विचार और ड्राइवर (GPL-3)।\n• CAT और रोटेटर: Hamlib (LGPL-2.1)।\n• ऑडियो: miniaudio (सार्वजनिक डोमेन / MIT-0)।\n• SSB में शोर में कमी: Jean-Marc Valin, Xiph.Org और Mozilla का RNNoise 0.1.1 (BSD-3-Clause, फ़ाइल RNNOISE-BSD.txt)।\n• cty.dat: AD1C, www.country-files.com।\n• नक्शे: Natural Earth (पब्लिक डोमेन)। कॉल एरिया: IC8TEM का YA-PROP (GPL-3) और Tim Makins EI8IC की साइट।\n• इंटरफ़ेस: Avalonia (MIT)। फ़ॉन्ट: Inter और Roboto Mono (SIL Open Font License)।\n• कॉन्टेस्ट के नियम: आयोजकों की आधिकारिक नियमावलियों से (docs/CONTEST.md देखें)।\n• प्रेरणा: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)।\n• आभार: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'सत्यापन हेतु' चिह्नित परिभाषाओं को प्रतियोगिता में उपयोग से पहले आधिकारिक नियमावली से मिलाना चाहिए।
 RBN digitali	RBN डिजिटल
 Regolamenti cambiati	बदली हुई नियमावलियाँ
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	अब तक कोई जाँच नहीं हुई: सहायता › नियमावलियाँ अभी जाँचें (पहली बार केवल आरंभिक स्थिति दर्ज होती है)।
@@ -1092,7 +1125,8 @@ Macro {0} {1}	मैक्रो {0} {1}
 Etichetta del pulsante	बटन का लेबल
 File WAV (copiato nella cartella WAV)	WAV फ़ाइल (WAV फ़ोल्डर में कॉपी की जाती है)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	डिफ़ॉल्ट साउंड कार्ड पर परीक्षण के लिए सुनना, PTT के बिना
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = मेरा कॉल साइन · ! = उनका कॉल साइन · # = क्रमांक · {EXCH} = एक्सचेंज · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	QSO भी दर्ज करता है ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = मेरा कॉल साइन · ! = उनका कॉल साइन · # = क्रमांक · {EXCH} = एक्सचेंज · {LOG} = QSO दर्ज करता है · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < तेज़ · > धीमा
  · {CR} = a capo	 · {CR} = नई पंक्ति
 Tutte le macro…	सभी मैक्रो…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	कोई समस्या नहीं मिली�
 Tutte le bande	सभी बैंड
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	क्लिक: लॉग में QSO चुनता है (संपादन के लिए लॉग पर डबल क्लिक)
 {0} s  bianco {1}%	{0} s  सफ़ेद {1}%
+Dove mi sentono (RBN)	मुझे कहाँ सुना जा रहा है (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	क्लस्टर कनेक्ट नहीं है: सेटिंग्स › नेटवर्क में ऐसा नोड चुनें जो RBN के spot भेजता हो।
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	पिछले 15 मिनट में किसी skimmer ने आपको नहीं सुना। CW या RTTY में CQ कॉल करें और जाँचें कि नोड RBN के spot भेज रहा है।
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	पिछले 15 मिनट में आपको सुनने वाले skimmer और सिग्नल की माध्यिका (median) तीव्रता; पट्टियाँ पिछले 3 घंटे हैं। एक skimmer वही spot लगभग हर 10 मिनट में ही दोहराता है।
 {0} → {1} ({2} tasti)	{0} → {1} ({2} कुंजियाँ)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter QSO के चरण के अनुसार सही संदेश भेजता है और अंत में दर्ज करता है। बंद: Enter केवल दर्ज करता है
+ESM acceso: Invio manda i messaggi e registra	ESM चालू: Enter संदेश भेजता और दर्ज करता है
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM बंद: एक्सचेंज पूरा होने पर Enter QSO दर्ज करता है
+scambio incompleto: messaggio non mandato e QSO non registrato	एक्सचेंज अधूरा: संदेश नहीं भेजा गया और QSO दर्ज नहीं हुआ
 In fonia chiedi i QTC a voce	फ़ोनी में QTC बोलकर माँगें
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {2} के साथ {0} और संभव — Ctrl+Z प्राप्त करता है, Shift+Alt+Q «QTC?» पूछता है
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: आप {1} को {0} दे सकते हैं — Ctrl+Z श्रृंखला तैयार करता है
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	यह कॉन्टेस्ट स�
 Invia tutto il log a Club Log	पूरा लॉग Club Log को भेजें
 Invia tutto il log a QLog	पूरा लॉग QLog को भेजें
 Verifica del regolamento…	नियमावली जाँच…
+Statistiche e verifica dei log…	लॉग के आँकड़े और जाँच…
 Esci	बाहर निकलें
 Modifica	संपादन
 Annulla ultima modifica al log	लॉग का अंतिम बदलाव पूर्ववत करें
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	वर्तमान QSO की टिप्पण�
 Mappa nei contest VHF: {0} — cambia	VHF कॉन्टेस्ट में नक्शा: {0} — बदलें
 Visualizza	दृश्य
 Moltiplicatori per banda e per modo…	बैंड और मोड के अनुसार मल्टीप्लायर…
+Aperture di banda (dagli spot)…	बैंड खुलना (spot से)…
+Dove mi sentono (RBN)…	मुझे कहाँ सुना जा रहा है (RBN)…
 Ore di attività e pause…	गतिविधि के घंटे और विराम…
 Andamento del rate…	रेट की प्रगति…
 Band map: mostra / nascondi	बैंड मैप: दिखाएँ / छिपाएँ
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	चयनित QSO संपादित करें
 Cancella QTC selezionato	चयनित QTC हटाएँ
 Conta di nuovo il QSO selezionato	चयनित QSO को फिर से गिनें
 Non contare il QSO selezionato (X-QSO)	चयनित QSO की गिनती न करें (X-QSO)
+■ Ferma il riascolto	■ दोबारा सुनना रोकें
+▶ Riascolta questo QSO	▶ इस QSO को दोबारा सुनें
+Apri la cartella delle registrazioni	रिकॉर्डिंग का फ़ोल्डर खोलें
    (non previsto dal regolamento: QSO a 0 punti)	   (नियमावली में शामिल नहीं: QSO के 0 अंक)
 Tema	थीम
   (scuro)	  (गहरी)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY और ऑडियो
 Cluster, rete e multi-operatore	क्लस्टर, नेटवर्क और मल्टी-ऑपरेटर
 Panadapter e skimmer	पैनाडैप्टर और स्किमर
 Contest, salvataggio e avvio	कॉन्टेस्ट, सहेजना और शुरुआत
+Tutti gli spot e la band map	सभी spot और band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	विस्तृत रिकॉर्ड चालू: समस्या दोहराएँ, फिर सहायता › डायग्नोस्टिक फ़ाइल बनाएँ
 Registro dettagliato spento	विस्तृत रिकॉर्ड बंद
 Cancella il registro	रिकॉर्ड मिटाएँ
@@ -1458,6 +1507,10 @@ Aggiungi pausa	विराम जोड़ें
 Modifica pausa	विराम संपादन
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	शुरुआत और अंत UTC में, डैश से अलग: «dd/mm hh:mm - dd/mm hh:mm» (केवल «hh:mm - hh:mm» भी)। अंत खाली = विराम जारी। अर्धविराम (;) के बाद वैकल्पिक टिप्पणी।
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	अमान्य विराम: «dd/mm hh:mm - dd/mm hh:mm» लिखें
+Aperture di banda (dagli spot)	बैंड खुलना (spot से)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	क्लस्टर कनेक्ट नहीं है: spot के बिना दिखाने को कुछ नहीं।
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	स्टेशन का कॉल साइन नहीं दिया गया: पता नहीं आप किस महाद्वीप से सुन रहे हैं।
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	पिछले 10 मिनट में {0} से सुने गए अलग-अलग स्टेशन; पट्टियाँ पिछले 3 घंटे हैं। हाइलाइट: बैंड खुला है (कम से कम {1} स्टेशन)।
 Elenco	सूची
 Tara qui	यहाँ कैलिब्रेट करें
 Riapri	फिर खोलें
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	रेट �
 Ingrandisci (anche Ctrl + rotella)	बड़ा करें (Ctrl + व्हील से भी)
 Riduci (anche Ctrl + rotella)	छोटा करें (Ctrl + व्हील से भी)
 Filtri	फ़िल्टर
+Mostra i collegati sulla loro frequenza	संपर्क हो चुके स्टेशन उनकी फ़्रीक्वेंसी पर दिखाएँ
+Tieni i collegati per	संपर्क हो चुके स्टेशन इतनी देर रखें
+30 minuti	30 मिनट
+1 ora	1 घंटा
+2 ore	2 घंटे
+tutto il contest	पूरा कॉन्टेस्ट
+Segnala le voci viste sul panadapter (SSB?)	panadapter पर दिखी आवाज़ें चिह्नित करें (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	जब मुझे spot किया जाए तो चेतावनी दें (गलत फ़्रीक्वेंसी या कॉल साइन के साथ भी)
+Scarta gli spot FT8 e FT4	FT8 और FT4 के spot हटाएँ
 Nascondi i doppi	डुप्लिकेट छिपाएँ
 Nascondi i già collegati (banda e modo)	जिनसे संपर्क हो चुका उन्हें छिपाएँ (बैंड और मोड)
 Solo moltiplicatori	केवल मल्टीप्लायर
@@ -1852,6 +1914,39 @@ Radio remota	रिमोट रेडियो
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	ट्यूनर: रेडियो इसे घोषित नहीं करता, या सर्वर 0.6.3 से पुराना है
 Accordatore d'antenna inserito: clic per escluderlo	एंटेना ट्यूनर चालू: बाइपास करने के लिए क्लिक करें
 Accordatore d'antenna escluso: clic per inserirlo	एंटेना ट्यूनर बाइपास: चालू करने के लिए क्लिक करें
+Il contest aperto	खुला कॉन्टेस्ट
+Una cartella di log (Cabrillo, EDI, .yalog)	लॉग का फ़ोल्डर (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	एक ही कॉन्टेस्ट के 2–4 लॉग की तुलना (आपके या दूसरों के)
+Una pagina per ogni stazione	हर स्टेशन के लिए एक पेज
+Crea le pagine	पेज बनाएँ
+Apri la pagina	पेज खोलें
+Statistiche e verifica dei log	लॉग के आँकड़े और जाँच
+Riconosci dai log	लॉग से पहचानें
+Scegli…	चुनें…
+Cartella coi log del contest	कॉन्टेस्ट के लॉग वाला फ़ोल्डर
+Cartella dei log:	लॉग फ़ोल्डर:
+Contest:	कॉन्टेस्ट:
+Inizio del contest (UTC):	कॉन्टेस्ट की शुरुआत (UTC):
+Vuoto = i QSO fuori orario non si controllano.	खाली = समय से बाहर के QSO नहीं जाँचे जाते।
+Differenza d'orario (min):	समय का अंतर (मिनट):
+Ammessa fra i due log.	दोनों लॉग के बीच मान्य।
+Penalità per QSO errato:	गलत QSO पर जुर्माना:
+Punti tolti in più, in multipli di quelli del QSO.	अतिरिक्त काटे जाने वाले अंक, QSO के अंकों के गुणज में।
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	हर QSO दूसरे स्टेशन के लॉग में खोजा जाता है। गलतियों वाली रिपोर्टें «rapporti-privati» फ़ोल्डर में जाती हैं: इसे प्रकाशित न करें, हर एक को उसकी रिपोर्ट भेजें।
+Scegli i log…	लॉग चुनें…
+Da 2 a 4 log dello stesso contest	एक ही कॉन्टेस्ट के 2 से 4 लॉग
+Log da confrontare:	तुलना के लिए लॉग:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	उदाहरण के लिए आपका पिछले साल का लॉग, या किसी मित्र का।
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	पेज में तुलना किए गए लॉग के कॉल साइन और समय शामिल हैं: यदि वे आपके नहीं हैं, तो इसे तभी प्रकाशित करें जब उन्हें बनाने वाले सहमत हों।
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	पेज बिना इंटरनेट के भी खुलते हैं और जैसे हैं वैसे ही किसी भी वेब स्पेस पर रखे जा सकते हैं। इनमें ई-मेल, पते या सटीक लोकेटर नहीं होते, केवल वर्ग (JN70)।
+Scegli almeno due log.	कम से कम दो लॉग चुनें।
+Confronto dei log in corso…	लॉग की तुलना हो रही है…
+Pagina pronta: {0}. {1}.	पेज तैयार: {0}। {1}।
+Scegli prima la cartella dei log.	पहले लॉग फ़ोल्डर चुनें।
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	शुरुआत की तारीख मान्य नहीं: इसे ऐसे लिखें: 2027-01-09 12:00।
+Controllo dei log in corso…	लॉग की जाँच जारी है…
+Pagina pronta: {0} QSO.	पेज तैयार: {0} QSO।
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	पेज तैयार: {0} लॉग, {1} QSO, {2} रद्द। {3}।
 Il contest è iniziato	कॉन्टेस्ट शुरू हो गया है
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	लॉग में {0}, शुरुआत ({1} UTC) से पहले के।\n\nसंग्रहित करने पर वे लॉग से निकल जाते हैं और क्रमांक फिर 001 से शुरू होता है। लॉग की पूरी प्रति डिस्क पर, मूल फ़ाइल के पास, बनी रहती है। शुरुआत के बाद के QSO पहले भेजी गई संख्या के साथ लॉग में रहते हैं।
 c'è 1 QSO fatto	1 QSO है
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	पुस्तिका: इस पैन�
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	दोनों ट्रेस के बीच क्लिक = ट्यूनिंग (AFC ±60 Hz के भीतर) · किसी टोन पर क्लिक = QRM हो तो उसे बाहर करता है (फिर से या बीच में = वापस लाता है) · राइट क्लिक = HAM टोन · व्हील = चौड़ाई · Ctrl+व्हील = चमक · Shift+व्हील = कंट्रास्ट
 in ascolto	सुना जा रहा है
 non collegabile	संपर्क योग्य नहीं
+{0} m: fino alle {1} ({2})	{0} m: {1} तक ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: {1} तक विराम ({2})
 {0} {1} (giorno da fissare)	{0} {1} (दिन तय होना बाकी)
 {0} (passata)	{0} (बीत चुकी)
 solo stazioni di {0}	केवल {0} के स्टेशन
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (प्रति ट्रांसमीटर)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	अधिकतम बैंड परिवर्तन: घड़ी के प्रति घंटे {0}{1}
  per trasmettitore	 प्रति ट्रांसमीटर
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: पहले QSO से अधिकतम {1} मिनट, फिर {2} मिनट का विराम; किसी दूसरे बैंड पर QSO सत्र बंद कर देता है
 Limiti provvisori: da confermare sul regolamento ufficiale	अस्थायी सीमाएँ: आधिकारिक नियमावली से पुष्टि बाकी
-pausa	विराम
 oltre le {0} pause ammesse	अनुमत {0} विरामों से अधिक
 troppo corta (meno di {0} minuti)	बहुत छोटा ({0} मिनट से कम)
 inizio	शुरुआत
 prima del primo QSO	पहले QSO से पहले
 prima del primo QSO, troppo corta	पहले QSO से पहले, बहुत छोटा
-fine	अंत
 dopo l'ultimo QSO	अंतिम QSO के बाद
 dopo l'ultimo QSO, troppo corta	अंतिम QSO के बाद, बहुत छोटा
 pausa in corso, già valida	विराम जारी, पहले से मान्य
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	पंक्ति {0}: {1} MASTER.SCP में
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	पंक्ति {0}: QSO {1} {2} पहले ही QTC के रूप में भेजा जा चुका है
 unico, non in MASTER.SCP	केवल एक बार, MASTER.SCP में नहीं
 non in MASTER.SCP (lavorato {0} volte)	MASTER.SCP में नहीं ({0} बार संपर्क)
+simile a {0}, collegato {1} volte	{0} जैसा, जिससे {1} बार संपर्क हुआ
 unico (MASTER.SCP non caricato)	केवल एक बार (MASTER.SCP लोड नहीं है)
 zona {0} {1}, attesa {2} ({3})	{0} ज़ोन {1}, अपेक्षित {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, दूसरे QSO में {2}
 sezione {0}, attesa {1} ({2})	सेक्शन {0}, अपेक्षित {1} ({2})
 {0} {1} non in elenco	{0} {1} सूची में नहीं है
 sezione	सेक्शन
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	श्रेणी: {0} ({1})।
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	श्रेणी «{0}» इस कॉन्टेस्ट की किसी श्रेणी से मेल नहीं खाती: {1}।
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	भेजी गई पावर {0} W, श्रेणी {1} (अधिकतम {2} W): स्टेशन के डेटा में पावर या श्रेणी जाँचें ({3} QSO)।
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO की अनुमति नहीं: {1} (जैसे {2})।
+{0} QSO da controllare: {1} (es. {2}).	जाँचने के लिए {0} QSO: {1} (जैसे {2})।
 {0} QSO fuori segmento: {1}.	{0} QSO खंड से बाहर: {1}।
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	गतिविधि: {0} घंटे{1}, कम से कम {3} मिनट के {2} विराम{4}।
  su {0} ammesse	 (अनुमत {0} में से)
 , {0} periodi di attività	, गतिविधि की {0} अवधियाँ
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1} मिनट के सत्र और {2} के विराम का पालन हुआ।
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {2} मिनट के अनिवार्य विराम के दौरान {1} QSO (जैसे {3})।
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	एकल ऑपरेटर: {0} QSO एक ही मिनट में दो बैंडों के बीच बदलते हैं, मानो एक साथ दो बैंडों पर ट्रांसमिट हो रहा हो (जैसे {1})। एकल ऑपरेटर जब चाहे बैंड बदल सकता है, पर एक समय में एक ही बैंड।
 Regola dei 10 minuti rispettata.	10 मिनट के नियम का पालन हुआ।
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 मिनट का नियम: 10 मिनट से पहले दूसरे बैंड पर {0} QSO (जैसे {1})।
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	{1} घंटों में {
  entro {0} giorni dalla fine	 समाप्ति से {0} दिनों के भीतर
 Invio del log ({0}): {1} {2}.{3}	लॉग भेजना ({0}): {1} {2}।{3}
 QSO non ammesso dal regolamento	नियमावली इस QSO की अनुमति नहीं देती
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m अनिवार्य विराम में, {1} UTC तक
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz कॉन्टेस्ट से बाहर
 {0} ammesso solo in {1}	{0} की अनुमति केवल {1} में
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} को क्रमांक भेजना चाहिए, «{1}» नहीं — जैसा लिखा वैसा स्वीकार
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC मल्टीप्लाय
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	दूरी तालिका वाला PointsPerContact परिवर्तित नहीं हुआ ({0}): IARU की km गणना सेट की गई, जाँच लें।
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: प्रविष्टि परिवर्तित नहीं हुई '{0}, {1}'।
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact परिवर्तित नहीं हुआ: {0}। 1 अंक उपयोग किया गया।
+Password	पासवर्ड
 Riga {0}: QTC non valido	पंक्ति {0}: अमान्य QTC
 QSO con troppo pochi campi	QSO में बहुत कम फ़ील्ड हैं
 data/ora non valida	अमान्य तारीख/समय
 nominativo corrispondente non trovato	सामने वाले स्टेशन का कॉल साइन नहीं मिला
 Nota	टिप्पणी
 2 cifre (fonia)	2 अंक (फ़ोनी)
-3 cifre (CW)	3 अंक (CW)
+3 cifre (CW, RTTY)	3 अंक (CW, RTTY)
 {0} cifre	{0} अंक
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	मोड कोड {0} में भेजा गया RST {1} और प्राप्त {2} का होना चाहिए, लॉग में «{3}» और «{4}» हैं
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	बैंडों में स्टेशन का लोकेटर अलग-अलग है ({0}): IARU क्षेत्र 1 के कॉन्टेस्ट में पूरे कॉन्टेस्ट में एक ही लोकेटर से ऑपरेट किया जाता है।
 Nominativo della stazione diverso fra le bande ({0}).	बैंडों में स्टेशन का कॉल साइन अलग-अलग है ({0})।
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	बैंडों में लोकेटर अलग-अलग है: {0}। रोबोट लॉग की तुलना करते हैं: जाँचें कौन-सा सही है।
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	{0} से लगभग एक जैसा, जिससे उसी लोकेटर {1} से संपर्क हुआ: क्या दोनों में से एक गलत कॉपी हुआ?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	QSO से पहले «[Remarks]» पंक्ति नहीं है: कुछ रोबोट इसे खाली होने पर भी चाहते हैं।
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	हेडर के अंदर खाली पंक्तियाँ: कुछ रोबोट वहीं रुक जाते हैं।
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75 अक्षरों से लंबी पंक्तियाँ ({0}): फ़ॉर्मेट 75 की अनुमति देता है और बाकी खो सकता है।
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	ऐसे अक्षर जो फ़ाइल में नहीं आ सकते ({0}), पंक्तियाँ {1}: वे «?» बन जाएँगे।
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	पंक्तियों {0} में मात्रा-चिह्न वाले अक्षर या विशेष चिह्न: कुछ रोबोट इन्हें गलत पढ़ते हैं, इनके बिना बेहतर है।
+«{0}» compare {1} volte nell'intestazione.	«{0}» हेडर में {1} बार आया है।
+Parole chiave non previste nell'intestazione: {0}.	हेडर में अनपेक्षित कीवर्ड: {0}।
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	हेडर का क्रम फ़ॉर्मेट से अलग है («{0}», «{1}» के बाद)।
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	पहली पंक्ति «[REG1TEST;1]» नहीं है: रोबोट फ़ाइल नहीं पहचानेगा।
 Manca il nominativo della stazione (PCall).	स्टेशन का कॉल साइन नहीं है (PCall)।
 Nominativo della stazione «{0}» non valido (PCall).	स्टेशन का कॉल साइन «{0}» अमान्य (PCall)।
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	खाली कॉल साइन।
 Nominativo «{0}» non ha la forma di un nominativo.	कॉल साइन «{0}» का रूप कॉल साइन जैसा नहीं है।
 QSO con il proprio nominativo.	अपने ही कॉल साइन से QSO।
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	कॉल साइन «{0}» का रूप लोकेटर जैसा है: क्या फ़ील्ड बदल गए?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} अक्षरों का कॉल साइन: फ़ॉर्मेट 14 की अनुमति देता है।
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	कॉल साइन पहले कभी नहीं देखा; {0} से {1} ज्ञात है: क्या गलत कॉपी हुआ?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	अचिह्नित डुप्लिकेट: {0} से इस बैंड पर {1} पर पहले संपर्क हो चुका। रोबोट इसे हटाता है और दंड दे सकता है।
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	डुप्लिकेट (पहले {0} पर), 0 अंकों के साथ D चिह्नित: ठीक है।
 Doppio con punti: deve valere 0.	अंकों वाला डुप्लिकेट: 0 अंक होने चाहिए।
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	दूरी {0} km।
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	{1} पर {0} km की दूरी असामान्य है: लोकेटर {2} जाँचें।
 Punti scritti {0}, ricalcolati {1}.	लिखे गए अंक {0}, फिर से गिने गए {1}।
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	लोकेटर {0} {1} के लिए कभी नहीं देखा गया: आम तौर पर {2} होता है ({4} में से {3} बार)।
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	लॉग में लोकेटर {0}, डेटाबेस में {1}: लिखने की संभावित गलती।
  (quadrato diverso)	 (अलग वर्ग)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	फ़्रीक्वेंसी {0} kHz किसी भी शौकिया रेडियो बैंड में नहीं है।
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	{0} क�
 Indirizzo UDP non valido.	अमान्य UDP पता।
 Log di QLog trovato: {0} (schema {1}).	QLog का लॉग मिला: {0} (स्कीमा {1})।
 Locatore non valido: {0}	अमान्य लोकेटर: {0}
+fuori dall'orario del contest	कॉन्टेस्ट के समय से बाहर
+banda non prevista dal contest	बैंड कॉन्टेस्ट में शामिल नहीं
+QSO col proprio nominativo	अपने ही कॉल साइन से QSO
+{0}: scritto {1}, trasmesso {2}	{0}: लिखा गया {1}, भेजा गया {2}
+confermato	पुष्ट
+non verificabile	सत्यापन संभव नहीं
+nominativo errato	गलत कॉल साइन
+scambio errato	गलत एक्सचेंज
+non nell'altro log	दूसरे लॉग में नहीं
+banda diversa	अलग बैंड
+orario diverso	अलग समय
+non ammesso	अमान्य
+{0} — {1}: rapporto del controllo	{0} — {1}: जाँच रिपोर्ट
+QSO nel log: {0}	लॉग में QSO: {0}
+Punteggio dichiarato: {0}	घोषित स्कोर: {0}
+Punteggio ricalcolato: {0}	दोबारा गिना गया स्कोर: {0}
+Punteggio dopo il controllo: {0}	जाँच के बाद स्कोर: {0}
+QSO annullati: {0} ({1} %)	रद्द QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	आपका कॉल साइन जिसे दूसरों ने गलत कॉपी किया
+Caratteri CW copiati male (trasmesso → scritto)	गलत कॉपी हुए CW अक्षर (भेजा गया → लिखा गया)
+Righe del log non lette	लॉग की न पढ़ी गई पंक्तियाँ
+{0}: manca il nominativo della stazione	{0}: स्टेशन का कॉल साइन नहीं दिया गया
+{0}: {1} ha un altro log, vale {2}	{0}: {1} का एक और लॉग है, {2} मान्य है
+Banda «{0}» non riconosciuta	बैंड «{0}» पहचाना नहीं गया
+QSO {0}: data/ora non valida	QSO {0}: तारीख/समय मान्य नहीं
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	कोई पढ़ने योग्य लॉग नहीं (Cabrillo, EDI या .yalog)।
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	कॉन्टेस्ट पहचाना नहीं गया ({0}): सूची से चुनें।
+è di un altro contest ({0})	किसी और कॉन्टेस्ट का है ({0})
+è di un'altra data ({0})	किसी और तारीख का है ({0})
+{0}: {1} righe non lette	{0}: {1} पंक्तियाँ नहीं पढ़ी गईं
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA सूची (groups.json) मौजूद नहीं: द्वीप नक्शे पर नहीं होंगे। सेटिंग्स › डेटाबेस से डाउनलोड होती है।
+Per il confronto servono da 2 a 4 log leggibili.	तुलना के लिए पढ़े जा सकने वाले 2 से 4 लॉग चाहिए।
+I log sono di contest diversi: non si possono confrontare.	लॉग अलग-अलग कॉन्टेस्ट के हैं: उनकी तुलना नहीं हो सकती।
+Confronto	तुलना
+Punteggi ricalcolati dal programma, senza incrocio dei log.	स्कोर प्रोग्राम ने दोबारा गिने हैं, लॉग के आपसी मिलान के बिना।
+Punteggio ora per ora	घंटे-दर-घंटे स्कोर
+QSO accumulati	संचित QSO
+QSO per banda	बैंड के अनुसार QSO
+Moltiplicatori per banda	बैंड के अनुसार मल्टीप्लायर
+Moltiplicatori mancati	छूटे हुए मल्टीप्लायर
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	वे जिनसे कम से कम एक अन्य स्टेशन ने संपर्क किया, समय और कॉल साइन के साथ। सबसे ऊपर वे जिनसे अधिक स्टेशनों ने संपर्क किया।
+Log ricevuti	प्राप्त लॉग
+QSO nei log	लॉग में QSO
+Nominativi diversi	अलग-अलग कॉल साइन
+Paesi collegati	संपर्क किए गए देश
+QSO verificati	सत्यापित QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	लॉग के आपसी मिलान के बाद स्कोर; साथ में घोषित स्कोर। यह कॉन्टेस्ट का आधिकारिक परिणाम नहीं है।
+Mappa dei collegamenti	संपर्कों का नक्शा
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	भरा हुआ: संपर्क हुआ। केवल रूपरेखा: दूसरे बैंड पर संपर्क हुआ। खिसकाने के लिए खींचें, बड़ा करने के लिए व्हील या दो उँगलियाँ।
+QSO per ora	प्रति घंटा QSO
+Tutti i log insieme, ore UTC	सभी लॉग एक साथ, UTC घंटे
+Le prime cinque stazioni	पहले पाँच स्टेशन
+Paesi più collegati	सबसे अधिक संपर्क वाले देश
+Caratteri CW copiati male	गलत कॉपी हुए CW अक्षर
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	सभी लॉग के आपसी मिलान से: भेजे गए कॉल साइन और एक्सचेंज, और वे कैसे लिखे गए।
+Moltiplicatori	मल्टीप्लायर
+Ora migliore	सबसे अच्छा घंटा
+QSO più lontano	सबसे दूर का QSO
+Ore UTC, senza doppi	UTC घंटे, डुप्लिकेट के बिना
+QSO per continente e banda	महाद्वीप और बैंड के अनुसार QSO
+QSO per distanza	दूरी के अनुसार QSO
+QSO più lontani	सबसे दूर के QSO
+Controllo	जाँच
+Mostra come tabella	तालिका के रूप में दिखाएँ
+Collegato su	संपर्क हुआ
+Manca su	बाकी है
+Paesi DXCC	DXCC देश
+Quadrati	वर्ग
+Percorsi	मार्ग
+Azimutale dalla stazione	स्टेशन से एज़ीमुथल
+Proiezione	प्रोजेक्शन
+Vista iniziale	आरंभिक दृश्य
+Sigla	कोड
+Moltiplicatore	मल्टीप्लायर
+Paese	देश
+Dichiarato	घोषित
+Annullati	रद्द
+Rivedi il contest	कॉन्टेस्ट दोबारा देखें
+Pausa	रोकें
+Ora UTC	UTC समय
+Trasmesso	भेजा गया
+Scritto	लिखा गया
+Volte	बार
+Solo suoi	केवल इसके
+Pause ≥ 30 min	विराम ≥ 30 मिनट
+Manca a	जिसके पास नहीं
+Collegato da	संपर्क करने वाले
+Chiaro / scuro	हल्का / गहरा
+Pagina creata con	पेज इससे बनाया गया:
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	तट और सीमाएँ: Natural Earth। देश: AD1C की cty.dat। कॉल एरिया: EI8IC और YA-PROP। एरिया कॉल साइन से निकाला जाता है।
 l'amplificatore non copre i {0}	एम्पलीफ़ायर {0} को कवर नहीं करता
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} एम्पलीफ़ायर के लिए बहिष्कृत (सेटिंग्स › रेडियो)
 frequenza fuori dalle bande radioamatoriali	फ़्रीक्वेंसी शौकिया रेडियो बैंडों से बाहर
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	{0}:{1} से कनेक्ट
 Connessione chiusa dal server	सर्वर ने कनेक्शन बंद किया
 Errore: {0}	त्रुटि: {0}
 proposto	प्रस्तावित
-confermato	पुष्ट
 fatto	पूरा
 scaduto	समय बीता
 tqsl non parte	tqsl शुरू नहीं हो रहा
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	पै�
 Impostazioni del modulo VHF	VHF मॉड्यूल की सेटिंग्स
 automatica (dalla banda)	स्वचालित (बैंड से)
 Collega all'avvio	शुरू होने पर कनेक्ट करें
+Riconosci le frequenze annunciate nei messaggi	संदेशों में बताई गई फ़्रीक्वेंसी पहचानें
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	जो स्टेशन फ़्रीक्वेंसी लिखते हैं वे panadapter पर दिखते हैं; जिनसे पहले ही संपर्क हो चुका है वे band map पर खिसकते हैं। बंद: चैट का टेक्स्ट कुछ नहीं खिसकाता।
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, पोर्ट 23000 (NBMODES-IC8TEM की तरह)
 porta 23001 (protocollo a campi, come KST4Contest)	पोर्ट 23001 (फ़ील्ड वाला प्रोटोकॉल, KST4Contest की तरह)
 Quota geometrica (GAlt) se c'è	ज्यामितीय ऊँचाई (GAlt), यदि हो
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta बहुत छोटी है
 Master.dta: offset non valido nel bucket {0}	Master.dta: bucket {0} में अमान्य offset
 simulatore IC-7610	IC-7610 सिम्युलेटर
  ({0} utenti)	 ({0} उपयोगकर्ता)
-Paese	देश
 Zona	ज़ोन
 Contea	काउंटी
 Contea/Stato/DX	काउंटी/राज्य/DX
@@ -3248,7 +3453,6 @@ Rapporto	रिपोर्ट
 Prefisso	प्रीफ़िक्स
 Regione	क्षेत्र
 Distretto	ज़िला
-Quadrati	वर्ग
 Paese DXCC	DXCC देश
 Anno	वर्ष
 Classe	क्लास

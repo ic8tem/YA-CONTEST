@@ -395,12 +395,14 @@ public sealed class ContestSession
     /// (a 5000+ QSO il ricalcolo completo a ogni QSO pesa sui PC vecchi); se non si può, ricalcola tutto.</summary>
     void RescoreAppended()
     {
+        Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
         Score = Engine.ScoreAppended(Log, Qtcs) ?? Engine.Score(Log, Qtcs);
         Changed?.Invoke();
     }
 
     public void Rescore()
     {
+        Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
         Score = Engine.Score(Log, Qtcs);
         Changed?.Invoke();
     }

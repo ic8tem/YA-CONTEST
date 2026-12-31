@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-427 contest: **287 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
+432 contest: **292 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
 
 «Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
 
@@ -68,6 +68,7 @@
 | Contest ARI 40/80 | ARI | 80/40 m | CW/SSB/RTTY | [regolamento 2026](https://contest.ari.it/hf_web/rules/contest_40-80_2026.pdf) | verificate, regolamento completo | `ARI-40-80` | `ARI4080.json` |
 | Contest delle Sezioni ARI HF | ARI | 160/80/40/20/15/10 m | CW/SSB/RTTY | [regolamento 2026](https://contest.ari.it/hf_web/index_hf.php) | verificate, regolamento completo | `ARI-SEZ` | `ARISEZHF.json` |
 | Contest INORC (Biagio Venanzoni IK0PRH memorial) | I.N.O.R.C. - Italian Naval Old Rhythmers Club | 80/40/20/15/10 m | CW | [regolamento 2026](https://www.inorc.it/wp/2026/10/20/6087/) | verificate, regolamento completo | ADIF (`INORC`) | `INORC.json` |
+| CQ Bande Basse Italia (CQBBI) | Mediterraneo DX Club | 160/80/40 m | CW/SSB | [regolamento 2027](https://www.mdxc.org/cqbbi/regolamento/) | verificate, regolamento completo | `CQBB` | `CQBBI.json` |
 | CQ WPX CW | CQ | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://www.cqwpx.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-CW` | `CQWPXCW.json` |
 | CQ WPX RTTY | CQ | 80/40/20/15/10 m | RTTY | [regolamento 2026](https://www.cqwpxrtty.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-RTTY` | `CQWPXRTTY.json` |
 | CQ WPX SSB | CQ | 160/80/40/20/15/10 m | SSB | [regolamento 2026](https://www.cqwpx.com/rules.htm) | verificate, regolamento completo | `CQ-WPX-SSB` | `CQWPXSSB.json` |
@@ -108,6 +109,7 @@
 | Florida QSO Party | Florida Contest Group | 40/20/15/10 m | CW/SSB | [regolamento 2026](https://floridaqsoparty.org/rules/) | verificate (dettagli nelle note), regolamento completo | `FL-QSO-PARTY` | `QP_FL.json` |
 | Flying Pigs QRP Run for the Bacon | Flying Pigs QRP Club International | 160/80/40/20/15/10 m | CW | [regolamento 2026](https://qrpcontest.com/pigrun/) | verificate, regolamento completo | ADIF (`RUN-FOR-THE-BACON`) | `PIGRUN.json` |
 | Four States QRP Group Second Sunday Sprint | Four States QRP Group (4SQRP) | 160/80/40/20/15/10 m | CW/SSB/DIGI | [regolamento 2026](https://www.4sqrp.com/SSS/sss_rules_revised_02_2026.pdf) | verificate, regolamento completo | ADIF (`4SQRP-SSS`) | `4SQRPSSS.json` |
+| FT4 Field Day | FT4 Field Day (ft4fd.com) | 160/80/40/20/15/10 m | FT4 | [regolamento 2027](https://ft4fd.com/rules/) | verificate, regolamento completo | `FT4-FIELD-DAY` | `FT4FD.json` |
 | GACW WWSA CW DX Contest (World Wide South America) | GACW – Grupo Argentino de CW | 80/40/20/15/10 m | CW | [regolamento 2024](https://gacw.ar/wp-content/uploads/2024/02/WWSA_Reglas_Ingles.pdf) | verificate, regolamento completo | `WWSA` | `GACWWWSA.json` |
 | Georgia QSO Party (GQP) | Southeastern Contest Club (SECC) e Southeast DX Club (SEDXC) | 160/80/40/20/15/10 m, 50 MHz | CW/SSB | [regolamento 2026](https://gaqsoparty.com/georgia-qso-party-rules/) | verificate (dettagli nelle note), regolamento completo | `GA-QSO-PARTY` | `QP_GA.json` |
 | HA-DX Contest (Hungarian DX Contest) | MRASZ (Magyar Rádióamatőr Szövetség) | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2027](https://ha-dx.com/en/contest-rules) | verificate, regolamento completo | `HA-DX` | `HADX.json` |
@@ -249,6 +251,9 @@
 | SSA Månadstest (MT) SSB | SSA (Sveriges Sändareamatörer) | 80/40 m | SSB | [regolamento 2026](https://hfcontest.ssa.se/ssa-mt/regler.html) | verificate, regolamento completo | `SSA-MT-SSB` | `SSAMTSSB.json` |
 | SSA Portabeltest (SMP) | SSA (Sveriges Sändareamatörer) | 80/40 m | CW/SSB | [regolamento 2025](https://hfcontest.ssa.se/ssa-smp/regler.html) | verificate, regolamento completo | `SMP` | `SSAPORTABEL.json` |
 | Stew Perry Topband Distance Challenge | BARC | 160 m | CW | [regolamento 2025](https://www.kkn.net/stew/stew_rules.html) | verificate, regolamento completo | `STEW-PERRY` | `STEWPERRY.json` |
+| TA WW DX CW | TA WW DX Contest (tawwdx.com) | 160/80/40/20/15/10 m | CW | [regolamento 2027](https://tawwdx.com/rules) | verificate, regolamento completo | `TA-WW-DX` | `TAWWCW.json` |
+| TA WW DX RTTY | TA WW DX Contest (tawwdx.com) | 80/40/20/15/10 m | RTTY | [regolamento 2027](https://tawwdx.com/rules) | verificate, regolamento completo | `TA-WW-DX` | `TAWWRTTY.json` |
+| TA WW DX SSB | TA WW DX Contest (tawwdx.com) | 160/80/40/20/15/10 m | SSB | [regolamento 2027](https://tawwdx.com/rules) | verificate, regolamento completo | `TA-WW-DX` | `TAWWSSB.json` |
 | Tennessee QSO Party | Tennessee Contest Group | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://tnqp.org/wp-content/uploads/2026/08/Tennessee-QSO-Party-2026-Rules.pdf) | verificate (dettagli nelle note), regolamento completo | `TN-QSO-PARTY` | `QP_TN.json` |
 | Texas QSO Party | Texas DX Society | 160/80/40/20/15/10 m, 50/144/222/432 MHz | CW/SSB/RTTY | [regolamento 2026](https://txqp.net/?page_id=23) | verificate (dettagli nelle note), regolamento completo | `TX-QSO-PARTY` | `QP_TX.json` |
 | Tisza Cup International HF Contest | Debrecen University Radio Club (HG0UD), HA0KDA, Comune di Debrecen | 160/80/40/20/15/10 m | CW/SSB | [regolamento 2026](https://www.tiszacup.eu/index.php/en/contest-rules) | verificate, regolamento completo | `TISZA-CUP` | `TISZACUP.json` |

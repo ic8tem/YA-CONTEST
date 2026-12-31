@@ -2,9 +2,19 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
-- **Pacchetti per molti più sistemi**: Windows a 32 bit e ARM, Raspberry Pi, Fedora, openSUSE, Arch, Slackware, Alpine, AppImage, e immagini .dmg per Mac.
-- **Registro dettagliato** (Aiuto › Registro dettagliato): spento di base, scrive cosa fa il programma per capire un problema. Se la finestra non si apre, avvia il programma con `--verboso`.
-- **File di diagnosi più riservato**: nella 0.9.2 poteva contenere la chiave di abbinamento della radio a distanza (IP-TRX-CTRL). Se ne hai mandato uno a qualcuno, rifai l'abbinamento.
+- **Contest nuovi**: FT4 Field Day (dal 2 gennaio 2027), CQ Bande Basse Italia 2027 (9–10 gennaio) con il conto alla rovescia dei 10 minuti in 160 m, TA WW DX in CW, RTTY e SSB.
+- **ESM con pulsante** accanto a RUN: Invio manda il messaggio giusto al momento giusto. Con `{LOG}` in fondo a un messaggio il QSO si registra da solo, in CW, RTTY e SSB.
+- **Statistiche e verifica dei log** (menu File): pagine web con punteggi, grafici e mappa, controllo incrociato dei log di più stazioni, confronto fra 2–4 log, replay del contest.
+- **Registratore dei QSO**: riascolti ogni collegamento dal log (spento di base).
+- **Band map**: i collegati restano sulla loro frequenza, le voci in SSB viste sul panadapter hanno il segno «SSB?», gli spot FT8 e FT4 si scartano. Tutto si può spegnere.
+- **Cluster**: aperture di banda, «Dove mi sentono (RBN)» e avviso quando ti spottano, anche se il nominativo o la frequenza sono sbagliati.
+- **VHF**: più controlli sui log EDI; le frequenze scritte in chat ON4KST compaiono sul panadapter.
+- **Rotori**: se il rotore non parte, il comando si ripete prima dell'avviso.
+- Manuale e finestre aggiornati in 38 lingue.
+
+Registratore, avvisi del cluster, segno «SSB?» e ripetizione del comando al rotore sono stati provati solo con segnali e apparati simulati: se qualcosa non va, scrivilo nelle segnalazioni del progetto.
+
+Se hai mandato a qualcuno un file di diagnosi fatto con la 0.9.2, rifai l'abbinamento della radio a distanza (IP-TRX-CTRL): poteva contenerne la chiave.
 
 ## Scarica la versione per il tuo sistema
 

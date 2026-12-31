@@ -112,7 +112,11 @@ public sealed class ScoringEngine
 
     /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
     /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
-    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty);
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours };
+
+    /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante (null = tutte): dipende dalla categoria,
+    /// vedi <see cref="RulesChecker.BestClockHours"/>. Vale per i contest a somma di punti.</summary>
+    public int? BestClockHours { get; set; }
 
     List<string> TypesOf(string call, string country, string continent, IList<ExchangeField>? fields, string[] rcvd)
     {
@@ -123,6 +127,7 @@ public sealed class ScoringEngine
             if (t.Countries.Count > 0 && t.Countries.Contains(country, StringComparer.OrdinalIgnoreCase)) ok = true;
             if (t.Continents.Count > 0 && t.Continents.Contains(continent, StringComparer.OrdinalIgnoreCase)) ok = true;
             if (t.CallSuffixes.Count > 0 && t.CallSuffixes.Any(s => call.EndsWith(s, StringComparison.OrdinalIgnoreCase))) ok = true;
+            if (t.CallRegex != null && Rx(t.CallRegex).IsMatch(call)) ok = true;
             if (t.Field != null && fields != null)
             {
                 int i = fields.ToList().FindIndex(f => f.Id == t.Field);
@@ -290,6 +295,10 @@ public sealed class ScoringEngine
                 case "stew":
                     var km4 = Locator.Km(Me.Locator[..4], loc[..4]);
                     pts = 1 + Math.Floor(km4 / (Def.Distance.StepKm ?? 500)); break;   // WW Digi: StepKm 3000
+                case "km4":
+                    if (loc[..4].Equals(Me.Locator[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 0; }
+                    x.Q.DistanceKm = (int)Math.Round(Locator.Km(Me.Locator[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180), MidpointRounding.AwayFromZero);
+                    return x.Q.DistanceKm;
                 case "makrothen":
                     // Makrothen RTTY: km tra i centri dei quadrati a 4 caratteri (sfera di raggio 6378,16 km) troncati,
                     // × fattore di banda e di nuovo troncati; stesso quadrato 100 punti senza fattore
@@ -509,9 +518,9 @@ public sealed class ScoringEngine
     static readonly System.Text.RegularExpressions.Regex Grid4Rx = new(@"^[A-R]{2}[0-9]{2}", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     /// <summary>Rover (/R): da un quadrato nuovo è un QSO nuovo (ARRL VHF, CQ VHF), il quadrato entra nella chiave dei doppi.</summary>
-    static string RoverGrid(Qso q)
+    string RoverGrid(Qso q)
     {
-        if (!q.Call.EndsWith("/R", StringComparison.OrdinalIgnoreCase)) return "";
+        if (!q.Call.EndsWith("/R", StringComparison.OrdinalIgnoreCase) && !Def.DupeGridSuffixes.Any(s => q.Call.EndsWith(s, StringComparison.OrdinalIgnoreCase))) return "";
         foreach (var v in q.RcvdExch) if (v != null && Grid4Rx.IsMatch(v)) return "|" + v[..4].ToUpperInvariant();
         return "";
     }
@@ -555,6 +564,8 @@ public sealed class ScoringEngine
         public readonly Dictionary<string, int> MultsById = new();
         public double WeightedMults;
         public long Points, BonusPts;
+        /// <summary>Punti per ora d'orologio UTC.</summary>
+        public readonly Dictionary<long, long> ByHour = new();
         public int Valid, Qsos, Dupes_, OdxKm;
         public string OdxCall = "";
         public DateTime MaxTime = DateTime.MinValue;
@@ -632,6 +643,7 @@ public sealed class ScoringEngine
             if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && st.Bonuses.Add($"{b.Label}|{v}")) { pts += bonus; q.Bonuses.Add($"+{bonus} {v}"); }
         }
         q.Points = pts; st.Points += pts; if (pts > 0) st.Valid++;
+        long hour = q.TimeUtc.Ticks / TimeSpan.TicksPerHour; st.ByHour[hour] = st.ByHour.GetValueOrDefault(hour) + pts;
         // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente
         if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) st.Continents.Add(q.Continent);
         if (!st.ByBand.TryGetValue(q.Band, out var bs)) st.ByBand[q.Band] = bs = new BandScore { Band = q.Band };
@@ -710,6 +722,11 @@ public sealed class ScoringEngine
             "pointsTimesMultsTimesContinents" => $"{points} × {weightedMults} × {res.Continents}",
             _ => Def.Mults.Count == 0 ? $"{points}" : $"{points} × {weightedMults}",
         };
+        if (BestClockHours is int best && best < st.ByHour.Count && Def.Score == "sumPoints")
+        {
+            res.Score = (long)Math.Round(st.ByHour.Values.OrderByDescending(v => v).Take(best).Sum() * factor);
+            res.Formula = $"{res.Formula} → {res.Score} ({best}/{st.ByHour.Count} h)";
+        }
         return res;
     }
 
@@ -737,6 +754,22 @@ public sealed class ScoringEngine
         var x = Prepare(q);
         foreach (var r in rules) if (Match(r.When, x)) return r.Reason.Length > 0 ? r.Reason : "QSO non ammesso dal regolamento";
         return null;
+    }
+
+    /// <summary>Avviso su un QSO che resta valido (Rules.Cautions), o null.</summary>
+    public string? CautionFor(Qso q)
+    {
+        if (Def.Rules?.Cautions is not { Count: > 0 } rules) return null;
+        var x = Prepare(q);
+        return rules.FirstOrDefault(r => Match(r.When, x))?.Reason;
+    }
+
+    /// <summary>Banda in pausa obbligatoria all'ora di questo QSO (Rules.Timing.BandSessions), o null.</summary>
+    public string? BandPauseWarning(Qso q, IEnumerable<Qso> log)
+    {
+        if (Def.Rules?.Timing?.BandSessions.FirstOrDefault(s => s.Band.Equals(q.Band, StringComparison.OrdinalIgnoreCase)) is not { } rule) return null;
+        var st = BandSessionStatus.Compute(rule, log.Where(x => x.Id != q.Id || q.Id == 0), q.TimeUtc);
+        return st.FreeAtUtc is { } f ? $"{rule.Band} m in pausa obbligatoria fino alle {f:HH:mm} UTC" : null;
     }
 
     /// <summary>Avviso se la frequenza è in un segmento vietato o fuori da quello ammesso per il modo (Rules.Segments), o null.</summary>
@@ -815,6 +848,8 @@ public sealed class ScoringEngine
         var ev = new Evaluation();
         if (ForbiddenReason(candidate) is { } why) ev.RuleWarnings.Add(why);
         if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
+        if (CautionFor(candidate) is { } caution) ev.RuleWarnings.Add(caution);
+        if (BandPauseWarning(candidate, log) is { } pause) ev.RuleWarnings.Add(pause);
         if (MixedExchangeWarning(candidate) is { } mix) ev.RuleWarnings.Add(mix);
         if (SectionWarning(candidate) is { } sec) ev.RuleWarnings.Add(sec);
         var x = Prepare(candidate);

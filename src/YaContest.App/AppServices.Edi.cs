@@ -50,6 +50,31 @@ public sealed partial class AppServices
         catch { return null; }
     }
 
+    /// <summary>Il nominativo è in una banca dati (Master, call history, locatori), senza guardare il log.</summary>
+    bool KnownInDatabases(string call)
+    {
+        if (_scp.Contains(call) || _history?.Lookup(call) != null) return true;
+        lock (_locLock) return _locators.Lookup(call).Best != null;
+    }
+
+    /// <summary>Nominativi per locatore di 6 caratteri: l'indice si fa una volta per ogni controllo.</summary>
+    Func<string, IEnumerable<string>> CallsByLocator()
+    {
+        ILookup<string, string>? idx = null;
+        return loc =>
+        {
+            if (idx == null)
+                lock (_locLock)
+                    idx = _locators.Calls.SelectMany(c => _locators.Lookup(c).Candidates.Where(x => x.Locator.Length >= 6).Select(x => (L: x.Locator[..6], C: c))).Distinct().ToLookup(x => x.L, x => x.C);
+            return idx[loc];
+        };
+    }
+
+    IReadOnlyList<(string, int)> LocatorCounts(string call)
+    {
+        lock (_locLock) return _locators.Lookup(call).Candidates.Select(x => (x.Locator, x.Count)).ToList();
+    }
+
     /// <summary>Punti attesi di un QSO nei contest a distanza con un metodo che il controllo sa rifare (IARU e ARI, con fattore di banda).</summary>
     static Func<string, string, string, int?>? ExpectedPoints(ContestDefinition def)
     {
@@ -90,7 +115,7 @@ public sealed partial class AppServices
         bool chosen = _s.EdiSectionFor(s.Def.Id).Length > 0;
         var co = new EdiCheckOptions
         {
-            KnownLocator = DatabaseLocator,
+            KnownLocator = DatabaseLocator, KnownCall = KnownInDatabases, CallsFrom = CallsByLocator(), LocatorHistory = LocatorCounts,
             DurationHours = s.Def.Rules?.Timing?.DurationHours,
             AllowedSections = cats,
             // senza categorie nel regolamento SINGLE/MULTI vanno bene; con le categorie la sezione va scelta

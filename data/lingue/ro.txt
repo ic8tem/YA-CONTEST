@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radioul rămăsese în AM: readus în
 IOTA ({0} gruppi)	IOTA ({0} grupuri)
 {0} — elenco IOTA assente (groups.json)	{0} — lista IOTA lipsește (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Lista IOTA lipsește: descarcă groups.json și dxcc_matches_one_iota.json de pe iota-world.org (Downloads) și pune-le în {0} — Setări › Baze de date
+fine	sfârșit
+pausa	pauză
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: mai sunt 2 minute, apoi {1} de pauză
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: sesiune încheiată, revenire la {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: pauza s-a încheiat, banda este din nou liberă
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Orele de activitate s-au terminat ({0} h): QSO-urile de acum riscă să nu conteze — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Mai sunt {0} minute de activitate din {1} ore — Ctrl+O pentru pauze
 Nessun QSO di prova da archiviare	Niciun QSO de probă de arhivat
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (copie de siguranță: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO trimise prin UDP (QLog le respinge singur pe cele pe care le are deja)
 In trasmissione: QSY bloccato	În emisie: QSY blocat
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Înregistrator pornit: câte un fișier audio pentru fiecare QSO, de reascultat cu clic dreapta pe log
+Registratore: {0}	Înregistrator: {0}
+Audio del QSO non salvato: {0}	Sunetul QSO-ului nu a fost salvat: {0}
+L'audio di questo QSO è ancora in registrazione	Sunetul acestui QSO este încă în curs de înregistrare
+Nessuna registrazione per questo QSO	Nu există nicio înregistrare pentru acest QSO
+Sta trasmettendo: riascolta dopo	Se emite: reascultă după aceea
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Ieșirea aleasă este cea către stație: alege căștile PC-ului în Setări › Stație, keyer și audio › Audio
+Riascolto non riuscito: {0}	Reascultare nereușită: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: lipsesc adresa și porturile serverului (Setări › Stație, keyer și audio › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: neasociat. Setări › Stație, keyer și audio › IP-TRX-CTRL: scrie numărul afișat de server și apasă „Asociază”
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: sunet în căști indisponibil (lipsește biblioteca yadenoise); sunetul merge doar la decodoare
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotorul stației la distanță: e nevoie de conexiunea „IP-TRX-CTRL (server la distanță)” în Setări › Stație, keyer și audio
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: oprit, poziția nu se schimbă de {1} secunde. Verifică motorul, frâna și antena
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: nu se mișcă, repet comanda
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: oprit, se rotește de peste {1} secunde
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° este într-un sector interzis sau drumul îl traversează
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° este în afara cursei
@@ -169,6 +183,11 @@ chiuso	închis
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API-ul SDRplay nu este instalat (se descarcă de pe site-ul SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: activează SDRplay în Setări › Stație, keyer și audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (stație {1} dB, SDR {2} dB, întârziere {3} ms)
+Spot di questa stazione	Spoturile acestei stații
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} te-a spotat pe {1}, dar chemi pe {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} te-a spotat ca {1} pe {2}: indicativ greșit, repetă-l mai des
+L'RBN ti sente: {0} su {1}, {2} dB	RBN te aude: {0} pe {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} te-a spotat pe {1} {2}
 QSY non fatto: in trasmissione	QSY neefectuat: în emisie
 Sked con {0}	Sked cu {0}
 nessun rotore configurato	niciun rotor configurat
@@ -319,8 +338,6 @@ Contest	Concurs
 Banche dati	Baze de date
 File di diagnosi salvato: {0}	Fișier de diagnostic salvat: {0}
 File di diagnosi non creato: {0}	Fișier de diagnostic necreat: {0}
-Password	Parolă
-Email	E-mail
 Salva {0}	Salvează {0}
 Salvato {0}	Salvat {0}
 Importa log Cabrillo o ADIF nel contest aperto	Importă un log Cabrillo sau ADIF în concursul deschis
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Numărul continuă la schimbarea benzii.
 Per l'intestazione dei log	Pentru antetul logurilor
 Nome	Nume
+Email	E-mail
 Club	Club
 Operatori (multi-op)	Operatori (multi-op)
 Sezione del contest (file EDI)	Secțiunea concursului (fișier EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Amestec (% de audio curățat)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = doar audio curățat (zgomot între cuvinte −20…−25 dB, dar cu semnale slabe se pierde din voce); 70 (recomandat) = zgomot −10 dB fără a pierde inteligibilitatea; 50 = −6 dB.
 Riserva audio (ms)	Rezervă audio (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Mai mare = mai puține goluri în sunet, dar întârziere mai mare. 30 ms e bine aproape mereu.
+Registratore dei QSO	Înregistrator de QSO-uri
+salva l'audio di ogni QSO, da riascoltare dal log	salvează sunetul fiecărui QSO, de reascultat din log
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Preia sunetul de la intrarea de mai sus (sau din sunetul de rețea al stației). Fișierele WAV stau într-un dosar lângă log, circa 0,4 MB pe QSO. Clic dreapta pe log: Reascultă acest QSO.
+Da quanti secondi prima	De la câte secunde înainte
+Secondi di audio prima della registrazione del QSO nel log.	Secunde de sunet dinaintea înregistrării QSO-ului în log.
+Fino a quanti secondi dopo	Până la câte secunde după
+Spazio massimo per ogni log (GB)	Spațiu maxim pentru fiecare log (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Peste acest spațiu se șterg cele mai vechi înregistrări ale acelui log.
 Schermo	Ecran
 Disegno software	Desenare software
 Disegno software (PC/schede video vecchie)	Desenare software (PC-uri/plăci video vechi)
@@ -781,6 +807,11 @@ Colore degli spazi	Culoarea spațiilor
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB sau #RRGGBB, ex. #3338B000 (verde transparent).
 Spazio minimo CW/RTTY/digitali (Hz)	Spațiu minim CW/RTTY/digitale (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Spațiu minim SSB/AM/FM (Hz)
+Voci in SSB	Voci în SSB
+segnala «SSB?» dove il panadapter vede una voce	semnalează „SSB?” acolo unde panadapterul vede o voce
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Privește doar spectrul, fără să asculte: este nevoie de panadapter deschis. Un clic pe semn duce stația pe acea frecvență.
+Il segno SSB? svanisce dopo (s)	Semnul SSB? dispare după (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Secunde de la ultima voce; revine dacă cineva vorbește din nou.
 Altri programmi	Alte programe
 Messaggi UDP come N1MM	Mesaje UDP ca N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo și spoturi (QSO-urile pleacă pe căile de trimitere de mai jos)
@@ -894,7 +925,7 @@ Regole di trasmissione	Reguli de emisie
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automată = conform regulamentului concursului deschis și categoriei (multi-single, multi-two, multi-multi).{0} Celelalte opțiuni impun un regulament.
 Trasmettitore	Emițător
 Macro e messaggi vocali	Macro-uri și mesaje vocale
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Macro-uri {0}  ·  * = indicativul meu, ! = indicativul lui, # = număr de ordine, {EXCH} = schimb, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Macro-uri {0}  ·  * = indicativul meu, ! = indicativul lui, # = număr de ordine, {EXCH} = schimb, {LOG} = înregistrează QSO-ul, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < mai repede, > mai lent
 A capo automatico	Rând nou automat
 A capo prima e dopo ogni macro RTTY (consigliato)	Rând nou înainte și după fiecare macro RTTY (recomandat)
@@ -916,6 +947,8 @@ File WAV	Fișier WAV
 Il file scelto viene copiato nella cartella WAV: {0}	Fișierul ales se copiază în dosarul WAV: {0}
 composta	compusă
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Voce compusă: după fișier, indicativul rostit literă cu literă cu înregistrările din dosarul „voce”
+registra	înregistrează
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: tasta trimite mesajul și înregistrează QSO-ul (și fără fișier WAV, dacă salutul îl spui cu vocea)
 Scegli il file WAV	Alege fișierul WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Ascultare de probă pe placa audio implicită, fără PTT, cu volumul, filtrul și compresorul alese aici
 Ascolto non riuscito: {0}	Ascultare nereușită: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Litere, cifre, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	după un clic pe log, file sau hartă revin în câmpul indicativului
 Tasti rapidi	Taste rapide
 Informazioni e crediti	Informații și credite
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger pentru concursuri HF și VHF.\nSoftware liber: GNU General Public License v3.0 sau ulterioară. Fără nicio garanție.\n\nCREDITE\n• Motor RTTY: IonoTTY de OK2ZAW (GPL-3). Decodor C: DeepRTTY de e04, rulat ca în IonoSpotter (GPL-3).\n• Decodor CW: CWKey de IZ0JNY (GPL-3), dezvoltat împreună cu IC8TEM; rețeaua DeepCW de e04 (MIT).\n• Rotoare și CALL3: idei și drivere din YA-ROT de IC8TEM (GPL-3).\n• CAT și rotoare: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domeniu public / MIT-0).\n• Reducerea zgomotului în SSB: RNNoise 0.1.1 de Jean-Marc Valin, Xiph.Org și Mozilla (BSD-3-Clause, fișierul RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfață: Avalonia (MIT). Fonturi: Inter și Roboto Mono (SIL Open Font License).\n• Regulile concursurilor: din regulamentele oficiale ale organizatorilor (vezi docs/CONTEST.md).\n• Inspirație: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Mulțumiri: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinițiile marcate „de verificat” trebuie comparate cu regulamentul oficial înainte de folosirea în concurs.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger pentru concursuri HF și VHF.\nSoftware liber: GNU General Public License v3.0 sau ulterioară. Fără nicio garanție.\n\nCREDITE\n• Motor RTTY: IonoTTY de OK2ZAW (GPL-3). Decodor C: DeepRTTY de e04, rulat ca în IonoSpotter (GPL-3).\n• Decodor CW: CWKey de IZ0JNY (GPL-3), dezvoltat împreună cu IC8TEM; rețeaua DeepCW de e04 (MIT).\n• Rotoare și CALL3: idei și drivere din YA-ROT de IC8TEM (GPL-3).\n• CAT și rotoare: Hamlib (LGPL-2.1).\n• Audio: miniaudio (domeniu public / MIT-0).\n• Reducerea zgomotului în SSB: RNNoise 0.1.1 de Jean-Marc Valin, Xiph.Org și Mozilla (BSD-3-Clause, fișierul RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Hărți: Natural Earth (domeniu public). Call areas: YA-PROP de IC8TEM (GPL-3) și site-ul lui Tim Makins EI8IC.\n• Interfață: Avalonia (MIT). Fonturi: Inter și Roboto Mono (SIL Open Font License).\n• Regulile concursurilor: din regulamentele oficiale ale organizatorilor (vezi docs/CONTEST.md).\n• Inspirație: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Mulțumiri: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinițiile marcate „de verificat” trebuie comparate cu regulamentul oficial înainte de folosirea în concurs.
 RBN digitali	RBN digitale
 Regolamenti cambiati	Regulamente modificate
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Nicio verificare făcută până acum: Ajutor › Verifică acum regulamentele (prima dată înregistrează doar situația de pornire).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Macro {0} {1}
 Etichetta del pulsante	Eticheta butonului
 File WAV (copiato nella cartella WAV)	Fișier WAV (copiat în dosarul WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Ascultare de probă pe placa audio implicită, fără PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = indicativul meu · ! = indicativul lui · # = număr de ordine · {EXCH} = schimb · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Înregistrează și QSO-ul ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = indicativul meu · ! = indicativul lui · # = număr de ordine · {EXCH} = schimb · {LOG} = înregistrează QSO-ul · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < mai repede · > mai lent
  · {CR} = a capo	 · {CR} = rând nou
 Tutte le macro…	Toate macro-urile…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Nicio problemă găsită.
 Tutte le bande	Toate benzile
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Clic: selectează QSO-ul în log (dublu clic pe log pentru a-l modifica)
 {0} s  bianco {1}%	{0} s  alb {1}%
+Dove mi sentono (RBN)	Unde sunt auzit (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Clusterul nu este conectat: alege un nod cu spoturi RBN în Setări › Rețea.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Niciun skimmer nu te-a auzit în ultimele 15 minute. Cheamă CQ în CW sau RTTY și verifică dacă nodul trimite spoturile RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerele care te aud în ultimele 15 minute și intensitatea mediană; barele reprezintă ultimele 3 ore. Un skimmer repetă același spot doar la circa 10 minute.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} taste)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter trimite mesajul potrivit pentru etapa QSO-ului și la sfârșit înregistrează. Oprit: Enter doar înregistrează
+ESM acceso: Invio manda i messaggi e registra	ESM pornit: Enter trimite mesajele și înregistrează
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM oprit: Enter înregistrează QSO-ul când schimbul este complet
+scambio incompleto: messaggio non mandato e QSO non registrato	schimb incomplet: mesajul nu a fost trimis și QSO-ul nu a fost înregistrat
 In fonia chiedi i QTC a voce	În fonie cere QTC-urile prin viu grai
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? încă {0} posibile cu {2} — Ctrl+Z primește, Shift+Alt+Q cere „QTC?”
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: poți transmite {0} către {1} — Ctrl+Z pregătește seria
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Copiază acest concurs în logul stați
 Invia tutto il log a Club Log	Trimite tot logul la Club Log
 Invia tutto il log a QLog	Trimite tot logul la QLog
 Verifica del regolamento…	Verificarea regulamentului…
+Statistiche e verifica dei log…	Statistici și verificarea logurilor…
 Esci	Ieșire
 Modifica	Editare
 Annulla ultima modifica al log	Anulează ultima modificare a logului
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Notă pentru QSO-ul curent…
 Mappa nei contest VHF: {0} — cambia	Hartă în concursurile VHF: {0} — schimbă
 Visualizza	Vizualizare
 Moltiplicatori per banda e per modo…	Multiplicatori pe bandă și pe mod…
+Aperture di banda (dagli spot)…	Deschideri de bandă (din spoturi)…
+Dove mi sentono (RBN)…	Unde sunt auzit (RBN)…
 Ore di attività e pause…	Ore de activitate și pauze…
 Andamento del rate…	Evoluția rate-ului…
 Band map: mostra / nascondi	Band map: arată / ascunde
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Modifică QSO-ul selectat
 Cancella QTC selezionato	Șterge QTC-ul selectat
 Conta di nuovo il QSO selezionato	Numără din nou QSO-ul selectat
 Non contare il QSO selezionato (X-QSO)	Nu număra QSO-ul selectat (X-QSO)
+■ Ferma il riascolto	■ Oprește reascultarea
+▶ Riascolta questo QSO	▶ Reascultă acest QSO
+Apri la cartella delle registrazioni	Deschide dosarul înregistrărilor
    (non previsto dal regolamento: QSO a 0 punti)	   (neprevăzut în regulament: QSO-uri cu 0 puncte)
 Tema	Temă
   (scuro)	  (închisă)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY și audio
 Cluster, rete e multi-operatore	Cluster, rețea și multi-operator
 Panadapter e skimmer	Panadapter și skimmer
 Contest, salvataggio e avvio	Concurs, salvare și pornire
+Tutti gli spot e la band map	Toate spoturile și band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Jurnal detaliat pornit: repetă problema, apoi Ajutor › Creează fișier de diagnostic
 Registro dettagliato spento	Jurnal detaliat oprit
 Cancella il registro	Șterge jurnalul
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Adaugă pauză
 Modifica pausa	Modifică pauza
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Început și sfârșit în UTC, separate printr-o liniuță: „zz/ll hh:mm - zz/ll hh:mm” (sau doar „hh:mm - hh:mm”). Sfârșit gol = pauză în curs. După punct și virgulă o notă opțională.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pauză nevalidă: scrie „zz/ll hh:mm - zz/ll hh:mm”
+Aperture di banda (dagli spot)	Deschideri de bandă (din spoturi)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Clusterul nu este conectat: fără spoturi nu e nimic de arătat.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Lipsește indicativul stației: nu se știe de pe ce continent asculți.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Stații diferite auzite din {0} în ultimele 10 minute; barele sunt ultimele 3 ore. Evidențiat: bandă deschisă (cel puțin {1} stații).
 Elenco	Listă
 Tara qui	Calibrează aici
 Riapri	Redeschide
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate ultime
 Ingrandisci (anche Ctrl + rotella)	Mărește (și Ctrl + rotiță)
 Riduci (anche Ctrl + rotella)	Micșorează (și Ctrl + rotiță)
 Filtri	Filtre
+Mostra i collegati sulla loro frequenza	Arată stațiile lucrate pe frecvența lor
+Tieni i collegati per	Păstrează stațiile lucrate timp de
+30 minuti	30 de minute
+1 ora	1 oră
+2 ore	2 ore
+tutto il contest	tot concursul
+Segnala le voci viste sul panadapter (SSB?)	Semnalează vocile văzute pe panadapter (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Anunță-mă când sunt spotat (și cu frecvență sau indicativ greșite)
+Scarta gli spot FT8 e FT4	Ignoră spoturile FT8 și FT4
 Nascondi i doppi	Ascunde dublurile
 Nascondi i già collegati (banda e modo)	Ascunde stațiile deja lucrate (bandă și mod)
 Solo moltiplicatori	Doar multiplicatori
@@ -1852,6 +1914,39 @@ Radio remota	Stație la distanță
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Acordor de antenă: stația nu îl declară sau serverul este mai vechi de 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Acordor de antenă activat: clic pentru a-l dezactiva
 Accordatore d'antenna escluso: clic per inserirlo	Acordor de antenă dezactivat: clic pentru a-l activa
+Il contest aperto	Concursul deschis
+Una cartella di log (Cabrillo, EDI, .yalog)	Un dosar de loguri (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Comparație între 2–4 loguri din același concurs (ale tale sau ale altora)
+Una pagina per ogni stazione	Câte o pagină pentru fiecare stație
+Crea le pagine	Creează paginile
+Apri la pagina	Deschide pagina
+Statistiche e verifica dei log	Statistici și verificarea logurilor
+Riconosci dai log	Recunoaște din loguri
+Scegli…	Alege…
+Cartella coi log del contest	Dosarul cu logurile concursului
+Cartella dei log:	Dosarul logurilor:
+Contest:	Concurs:
+Inizio del contest (UTC):	Începutul concursului (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Gol = QSO-urile din afara orarului nu se verifică.
+Differenza d'orario (min):	Diferență de oră (min):
+Ammessa fra i due log.	Admisă între cele două loguri.
+Penalità per QSO errato:	Penalizare pentru QSO greșit:
+Punti tolti in più, in multipli di quelli del QSO.	Puncte scăzute în plus, în multipli ai celor ale QSO-ului.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Fiecare QSO este căutat în logul corespondentului. Rapoartele cu greșelile ajung în dosarul «rapporti-privati»: nu îl publica, trimite fiecăruia raportul lui.
+Scegli i log…	Alege logurile…
+Da 2 a 4 log dello stesso contest	De la 2 la 4 loguri din același concurs
+Log da confrontare:	Loguri de comparat:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	De exemplu al tău de anul trecut sau al unui prieten.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Pagina conține indicativele și orele din logurile comparate: dacă nu sunt ale tale, public-o numai dacă autorii lor sunt de acord.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Paginile se deschid și fără Internet și se pun așa cum sunt pe orice spațiu web. Nu conțin e-mailuri, adrese sau locatoare precise, doar pătratul (JN70).
+Scegli almeno due log.	Alege cel puțin două loguri.
+Confronto dei log in corso…	Se compară logurile…
+Pagina pronta: {0}. {1}.	Pagina este gata: {0}. {1}.
+Scegli prima la cartella dei log.	Alege mai întâi dosarul logurilor.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Data de început nu este validă: scrie-o ca 2027-01-09 12:00.
+Controllo dei log in corso…	Verificarea logurilor în curs…
+Pagina pronta: {0} QSO.	Pagina este gata: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Paginile sunt gata: {0} loguri, {1} QSO, {2} anulate. {3}.
 Il contest è iniziato	Concursul a început
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	În log {0} înainte de început ({1} UTC).\n\nArhivându-le, ies din log și numărul de ordine o ia de la 001. O copie completă a logului rămâne pe disc, lângă original. QSO-urile făcute după început rămân în log cu numărul deja transmis.
 c'è 1 QSO fatto	există 1 QSO făcut
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Manual: capitolul despre acest panou
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Clic la mijloc între cele două urme = acord (AFC în limita a ±60 Hz) · clic pe un ton = îl exclude dacă are QRM (din nou sau pe centru = îl reia) · clic dreapta = tonuri HAM · rotiță = lățime · Ctrl+rotiță = luminozitate · Shift+rotiță = contrast
 in ascolto	în ascultare
 non collegabile	nu se poate lucra
+{0} m: fino alle {1} ({2})	{0} m: până la {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: pauză până la {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (zi de stabilit)
 {0} (passata)	{0} (trecută)
 solo stazioni di {0}	doar stații din {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (pe emițător)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Schimbări de bandă maxime: {0} pe oră de ceas{1}
  per trasmettitore	 pe emițător
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: cel mult {1} minute de la primul QSO, apoi {2} minute de pauză; un QSO în altă bandă încheie sesiunea
 Limiti provvisori: da confermare sul regolamento ufficiale	Limite provizorii: de confirmat în regulamentul oficial
-pausa	pauză
 oltre le {0} pause ammesse	peste cele {0} pauze admise
 troppo corta (meno di {0} minuti)	prea scurtă (sub {0} minute)
 inizio	început
 prima del primo QSO	înaintea primului QSO
 prima del primo QSO, troppo corta	înaintea primului QSO, prea scurtă
-fine	sfârșit
 dopo l'ultimo QSO	după ultimul QSO
 dopo l'ultimo QSO, troppo corta	după ultimul QSO, prea scurtă
 pausa in corso, già valida	pauză în curs, deja valabilă
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	rândul {0}: {1} nu este în MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	rândul {0}: QSO-ul {1} {2} a fost deja trimis ca QTC
 unico, non in MASTER.SCP	unic, nu este în MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	nu este în MASTER.SCP (lucrat de {0} ori)
+simile a {0}, collegato {1} volte	asemănător cu {0}, lucrat de {1} ori
 unico (MASTER.SCP non caricato)	unic (MASTER.SCP neîncărcat)
 zona {0} {1}, attesa {2} ({3})	zona {0} {1}, așteptată {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, în celelalte QSO-uri {2}
 sezione {0}, attesa {1} ({2})	secția {0}, așteptată {1} ({2})
 {0} {1} non in elenco	{0} {1} nu este în listă
 sezione	secție
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Categorie: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Categoria „{0}” nu corespunde niciuneia din acest concurs: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Putere trimisă {0} W, categoria {1} (max {2} W): verifică puterea în datele stației sau categoria ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO neadmise: {1} (ex. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO de verificat: {1} (ex. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO în afara segmentului: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Activitate: {0} ore{1}, {2} pauze de cel puțin {3} minute{4}.
  su {0} ammesse	 din {0} admise
 , {0} periodi di attività	, {0} perioade de activitate
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: sesiunile de {1} minute și pauzele de {2} respectate.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO în timpul pauzei obligatorii de {2} minute (ex. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Un singur operator: {0} QSO care alternează între două benzi în același minut, ca și cum s-ar transmite pe două benzi deodată (ex. {1}). Operatorul unic poate schimba banda când vrea, dar o singură bandă o dată.
 Regola dei 10 minuti rispettata.	Regula celor 10 minute respectată.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Regula celor 10 minute: {0} QSO pe altă bandă înainte de cele 10 minute (ex. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Mai mult de {0} schimbări de b
  entro {0} giorni dalla fine	 în {0} zile de la sfârșit
 Invio del log ({0}): {1} {2}.{3}	Trimiterea logului ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO neadmis de regulament
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m în pauză obligatorie până la {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz în afara concursului
 {0} ammesso solo in {1}	{0} admis doar în {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} ar trebui să trimită numărul de ordine, nu „{1}” — acceptat cum e scris
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Multiplicator UDC nesuportat: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact cu tabel de distanțe neconvertit ({0}): s-a setat calculul pe km IARU, de verificat.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: element neconvertit '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact neconvertit: {0}. S-a folosit 1 punct.
+Password	Parolă
 Riga {0}: QTC non valido	Rândul {0}: QTC nevalid
 QSO con troppo pochi campi	QSO cu prea puține câmpuri
 data/ora non valida	dată/oră nevalidă
 nominativo corrispondente non trovato	indicativul corespondentului negăsit
 Nota	Notă
 2 cifre (fonia)	2 cifre (fonie)
-3 cifre (CW)	3 cifre (CW)
+3 cifre (CW, RTTY)	3 cifre (CW, RTTY)
 {0} cifre	{0} cifre
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	codul de mod {0} cere RST trimis de {1} și primit de {2}, în log sunt „{3}” și „{4}”
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Locatorul stației diferă între benzi ({0}): în concursurile IARU Regiunea 1 se operează dintr-un singur locator pe tot concursul.
 Nominativo della stazione diverso fra le bande ({0}).	Indicativul stației diferă între benzi ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Locator diferit între benzi: {0}. Roboții compară logurile: verifică care e corect.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Aproape identic cu {0}, lucrat din același locator {1}: unul dintre cele două e copiat greșit?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Lipsește rândul «[Remarks]» dinaintea QSO-urilor: unii roboți îl cer chiar și gol.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Rânduri goale în antet: unii roboți se opresc acolo.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Rânduri mai lungi de 75 de caractere ({0}): formatul admite 75, iar restul se poate pierde.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Caractere pe care fișierul nu le poate conține ({0}), rândurile {1}: devin «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Litere cu diacritice sau semne speciale pe rândurile {0}: unii roboți le citesc greșit, mai bine fără diacritice.
+«{0}» compare {1} volte nell'intestazione.	«{0}» apare de {1} ori în antet.
+Parole chiave non previste nell'intestazione: {0}.	Cuvinte-cheie neprevăzute în antet: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Antet în altă ordine decât cea a formatului («{0}» după «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Lipsește primul rând „[REG1TEST;1]”: robotul nu recunoaște fișierul.
 Manca il nominativo della stazione (PCall).	Lipsește indicativul stației (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Indicativul stației „{0}” nu este valid (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Indicativ gol.
 Nominativo «{0}» non ha la forma di un nominativo.	Indicativul „{0}” nu are forma unui indicativ.
 QSO con il proprio nominativo.	QSO cu propriul indicativ.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Indicativul „{0}” are forma unui locator: câmpuri inversate?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Indicativ de {0} caractere: formatul admite 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Indicativ nevăzut până acum; din {0} se cunoaște {1}: copiat greșit?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Dublură nemarcată: {0} deja lucrat la {1} pe această bandă. Robotul o elimină și poate penaliza.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Dublură (deja la {0}), marcată D cu 0 puncte: e în regulă.
 Doppio con punti: deve valere 0.	Dublură cu puncte: trebuie să valoreze 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Distanță {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Distanță {0} km neobișnuită pe {1}: verifică locatorul {2}.
 Punti scritti {0}, ricalcolati {1}.	Puncte scrise {0}, recalculate {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Locatorul {0} nu a fost văzut niciodată pentru {1}: de obicei este {2} ({3} ori din {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Locator în log {0}, în bazele de date {1}: posibilă eroare de copiere.
  (quadrato diverso)	 (pătrat diferit)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frecvența {0} kHz este în afara oricărei benzi de radioamatori.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP căt
 Indirizzo UDP non valido.	Adresă UDP nevalidă.
 Log di QLog trovato: {0} (schema {1}).	Log QLog găsit: {0} (schema {1}).
 Locatore non valido: {0}	Locator nevalid: {0}
+fuori dall'orario del contest	în afara orarului concursului
+banda non prevista dal contest	bandă neprevăzută de concurs
+QSO col proprio nominativo	QSO cu propriul indicativ
+{0}: scritto {1}, trasmesso {2}	{0}: notat {1}, transmis {2}
+confermato	confirmat
+non verificabile	neverificabil
+nominativo errato	indicativ greșit
+scambio errato	schimb greșit
+non nell'altro log	nu este în celălalt log
+banda diversa	bandă diferită
+orario diverso	oră diferită
+non ammesso	neadmis
+{0} — {1}: rapporto del controllo	{0} — {1}: raportul verificării
+QSO nel log: {0}	QSO în log: {0}
+Punteggio dichiarato: {0}	Punctaj declarat: {0}
+Punteggio ricalcolato: {0}	Punctaj recalculat: {0}
+Punteggio dopo il controllo: {0}	Punctaj după verificare: {0}
+QSO annullati: {0} ({1} %)	QSO anulate: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Indicativul tău copiat greșit de alții
+Caratteri CW copiati male (trasmesso → scritto)	Caractere CW copiate greșit (transmis → scris)
+Righe del log non lette	Rânduri din log necitite
+{0}: manca il nominativo della stazione	{0}: lipsește indicativul stației
+{0}: {1} ha un altro log, vale {2}	{0}: {1} are alt log, contează {2}
+Banda «{0}» non riconosciuta	Banda «{0}» nu este recunoscută
+QSO {0}: data/ora non valida	QSO {0}: dată/oră nevalidă
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nu există niciun log care să poată fi citit (Cabrillo, EDI sau .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Concurs nerecunoscut ({0}): alege-l din listă.
+è di un altro contest ({0})	este de la alt concurs ({0})
+è di un'altra data ({0})	este de la altă dată ({0})
+{0}: {1} righe non lette	{0}: {1} rânduri necitite
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Lipsește lista IOTA (groups.json): insulele nu vor apărea pe hartă. Se descarcă din Setări › Baze de date.
+Per il confronto servono da 2 a 4 log leggibili.	Pentru comparație sunt necesare 2–4 loguri lizibile.
+I log sono di contest diversi: non si possono confrontare.	Logurile sunt din concursuri diferite: nu pot fi comparate.
+Confronto	Comparație
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Punctaje recalculate de program, fără verificarea încrucișată a logurilor.
+Punteggio ora per ora	Punctajul oră de oră
+QSO accumulati	QSO cumulate
+QSO per banda	QSO pe bandă
+Moltiplicatori per banda	Multiplicatori pe bandă
+Moltiplicatori mancati	Multiplicatori ratați
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Cei lucrați de cel puțin o altă stație, cu ora și indicativul. Sus sunt cei cu cele mai multe stații.
+Log ricevuti	Loguri primite
+QSO nei log	QSO în loguri
+Nominativi diversi	Indicative diferite
+Paesi collegati	Țări lucrate
+QSO verificati	QSO verificate
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Punctaj după încrucișarea logurilor; alături, cel declarat. Nu este rezultatul oficial al concursului.
+Mappa dei collegamenti	Harta legăturilor
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Plin: lucrat. Doar contur: lucrat pe altă bandă. Trage pentru a te deplasa, rotița sau două degete pentru a mări.
+QSO per ora	QSO pe oră
+Tutti i log insieme, ore UTC	Toate logurile împreună, ore UTC
+Le prime cinque stazioni	Primele cinci stații
+Paesi più collegati	Cele mai lucrate țări
+Caratteri CW copiati male	Caractere CW copiate greșit
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Din verificarea încrucișată a tuturor logurilor: indicativele și schimburile așa cum au fost transmise și cum au fost scrise.
+Moltiplicatori	Multiplicatori
+Ora migliore	Cea mai bună oră
+QSO più lontano	Cel mai îndepărtat QSO
+Ore UTC, senza doppi	Ore UTC, fără dubluri
+QSO per continente e banda	QSO pe continent și bandă
+QSO per distanza	QSO după distanță
+QSO più lontani	Cele mai îndepărtate QSO-uri
+Controllo	Verificare
+Mostra come tabella	Arată ca tabel
+Collegato su	Lucrat pe
+Manca su	Lipsește pe
+Paesi DXCC	Țări DXCC
+Quadrati	Pătrate
+Percorsi	Trasee
+Azimutale dalla stazione	Azimutală din stație
+Proiezione	Proiecție
+Vista iniziale	Vedere inițială
+Sigla	Siglă
+Moltiplicatore	Multiplicator
+Paese	Țară
+Dichiarato	Declarat
+Annullati	Anulate
+Rivedi il contest	Revezi concursul
+Pausa	Pauză
+Ora UTC	Ora UTC
+Trasmesso	Transmis
+Scritto	Scris
+Volte	Ori
+Solo suoi	Numai ale sale
+Pause ≥ 30 min	Pauze ≥ 30 min
+Manca a	Îi lipsește lui
+Collegato da	Lucrat de
+Chiaro / scuro	Deschisă / întunecată
+Pagina creata con	Pagină creată cu
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Coaste și frontiere: Natural Earth. Țări: cty.dat de AD1C. Call areas: EI8IC și YA-PROP. Zona este dedusă din indicativ.
 l'amplificatore non copre i {0}	amplificatorul nu acoperă {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} exclusă pentru amplificator (Setări › Stație, keyer și audio)
 frequenza fuori dalle bande radioamatoriali	frecvență în afara benzilor de radioamatori
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Conectat la {0}:{1}
 Connessione chiusa dal server	Conexiune închisă de server
 Errore: {0}	Eroare: {0}
 proposto	propus
-confermato	confirmat
 fatto	făcut
 scaduto	expirat
 tqsl non parte	tqsl nu pornește
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	Setările modulului VHF
 automatica (dalla banda)	automată (din bandă)
 Collega all'avvio	Conectare la pornire
+Riconosci le frequenze annunciate nei messaggi	Recunoaște frecvențele anunțate în mesaje
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stațiile care scriu o frecvență apar pe panadapter; cele deja lucrate se mută în band map. Oprit: textul din chat nu mută nimic.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (ca NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (protocol cu câmpuri, ca KST4Contest)
 Quota geometrica (GAlt) se c'è	Altitudine geometrică (GAlt), dacă există
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta prea scurt
 Master.dta: offset non valido nel bucket {0}	Master.dta: offset nevalid în bucket-ul {0}
 simulatore IC-7610	simulator IC-7610
  ({0} utenti)	 ({0} utilizatori)
-Paese	Țară
 Zona	Zonă
 Contea	Comitat
 Contea/Stato/DX	Comitat/Stat/DX
@@ -3248,7 +3453,6 @@ Rapporto	Raport
 Prefisso	Prefix
 Regione	Regiune
 Distretto	District
-Quadrati	Pătrate
 Paese DXCC	Țară DXCC
 Anno	An
 Classe	Clasă

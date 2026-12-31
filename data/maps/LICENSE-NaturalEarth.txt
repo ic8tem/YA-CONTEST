@@ -2,3 +2,6 @@ Confini e coste: Natural Earth (https://www.naturalearthdata.com), scala 1:50m,
 file ne_50m_coastline e ne_50m_admin_0_boundary_lines_land. Pubblico dominio
 ("All versions of Natural Earth raster + vector map data found on this website are in the public domain").
 Convertiti in data/maps/borders.json (coordinate arrotondate a 0,001°).
+
+land50.txt e borders50.txt: terre emerse e confini di Natural Earth 1:50m (stesso pubblico dominio), nella forma
+semplificata preparata per YA-PROP di IC8TEM. Servono alle pagine web delle statistiche.

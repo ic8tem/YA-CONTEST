@@ -137,7 +137,7 @@ public sealed class BandMapView : Control
             var (s, status, bust, extra) = it.i;
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
-            var color = s.IsBeacon ? Beacon : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
+            var color = s.IsBeacon ? Beacon : s.IsPresence ? Skimmer : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray)
                       : status == YaContest.Core.Contest.BandGaps.NotWorkable ? muted   // non collegabile dal regolamento: visibile ma spento
                       : Br("YaNew", text);

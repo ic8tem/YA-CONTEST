@@ -1145,3 +1145,63 @@ avvio, {0}, {1}
  aperto
  NON aperto: {0}
 Terreno
+aperta
+libera
+ssb
+ya-bm-keep
+SSB?
+MULTI-ONE
+START-OF-LOG: 2.0\n
+{0} {1}: scartato, FT8/FT4 ({2} in tutto)
+{0} {1}: scartato, banda fuori dal contest
+{0} {1}: nascosto, modo {2} fuori dal contest
+{0} già collegata: spostata a {1} kHz ({2})
+scelto {0} a {1} kHz
+voce a {0} kHz, {1} dB
+lan {0}
+card{0} {1}
+main
+<!DOCTYPE
+{0}_{1}.yalog
+Club tx
+ya-theme
+ya-lang
+--statistiche
+sorgente
+--statistiche CARTELLA
+--contest
+--contest {0}
+--tolleranza
+--inizio
+--inizio {0}
+--uscita
+{0}: {1} log, {2} QSO
+{0}_{1}_{2}_{3}.wav
+{0} {LOG}
+call-near
+TName
+RName
+class
+CHECK LOG
+{0}.html
+Check log
+"></div></section>
+ya-stat.css
+ya-stat.js
+html
+ESM
+<!DOCTYPE html>\n<html lang="{0}"{1}>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{2}</title>\n<meta name="generator" content="YA-CONTEST {3}">\n<link rel="stylesheet" href="ya-stat.css">\n</head>\n<body>\n<header><div class="in"><div><h1>{4}</h1><p>{5}</p></div><button type="button" id="theme">{6}</button></div></header>\n<main>\n{7}\n</main>\n<footer>{8} <a href="https://github.com/ic8tem/YA-CONTEST">YA-CONTEST {9}</a>. {10}</footer>\n<script>window.YA={11}</script>\n<script src="ya-mappa.js"></script>\n<script src="ya-stat.js"></script>\n</body>\n</html>\n
+{0}nwe.html
+{0}eeu.html
+{0}ent.html
+{0}nsa.html
+{0}sam.html
+{0}nat.html
+{0}eam.html
+{0}mid.html
+{0}nca.html
+{0}sea.html
+{0}eas.html
+--confronta
+--confronta LOG1 LOG2 [LOG3] [LOG4]
+Cabrillo, EDI, yalog

@@ -324,6 +324,8 @@ Nagbabago ang mga field ng exchange ayon sa contest at, kung itinatakda ng regul
 
 Pinipili ito sa **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Mga setting › Radyo, keyer at audio… › Enter key). Default ang ESM.
 
+Para buksan at isara ito habang nag-ooperate, may button na **ESM** katabi ng RUN: berde = naka-on. Kapag naka-on ang ESM, may border ang mga F button na ipapadala sa susunod na Enter. Gumagana sa CW, RTTY at phone.
+
 **ESM (tulad ng N1MM)**, sa RUN:
 
 | Sitwasyon | Ginagawa ng Enter |
@@ -331,7 +333,9 @@ Pinipili ito sa **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Mg
 | walang laman ang field ng call sign | F1 (CQ) |
 | dupe na call sign | F6 (QSO B4) |
 | kulang ang exchange | F5 + F2 (kanyang call sign at exchange) at focus sa susunod na field |
+| nasagot mo na ang call sign na iyon at nasa exchange field na blangko pa ang cursor | F8 (AGN): humihiling na ulitin |
 | kumpleto ang exchange | F3 (TU) at itinatala ang QSO |
+| kumpleto ang exchange, pero itinama mo ang call sign pagkatapos sumagot | F5 + F3 (tamang call sign at TU) at itinatala ang QSO |
 
 Sa S&P:
 
@@ -439,7 +443,11 @@ Maraming regulasyon ang naglilimita sa mga oras ng aktibidad ng iisang operator:
 
 **Classic na iskor.** Kung may overlay na CLASSIC sa kategorya (CQ WW, CQ WPX), lumalabas sa ilalim ng iskor ang «Classic (prime 24 h di attività)» (Classic, unang 24 na oras ng aktibidad) kasama ang iskor ng unang 24 na oras lamang ng aktibidad, binibilang gaya ng nasa itaas na may mga pahingang hindi bababa sa 60 minuto: sinasabi ng patakaran na kung higit doon ang nasa log, ang unang 24 lamang ang binibilang. Kung nalampasan mo ang mga ito, sinasabi ng linya kung mula anong oras hindi na binibilang ang mga QSO para sa Classic; ang karaniwang iskor ay nananatiling sa buong log. Ang parehong linya ay nasa buod at sa pagsusuri ng patakaran.
 
+**FT4 Field Day, mga kategoryang 12 oras.** Sa «Panahon» piliin ang 12-HOURS: ang programa mismo ang bumibilang sa 12 oras ng UTC na may pinakamaraming puntos, kahit hindi magkakasunod; sa tabi ng iskor ay mababasa halimbawa ang «(12/20 h)».
+
 **Mga idineklarang pahinga.** Minamarkahan ng «Inizio pausa» (Simula ng pahinga) at «Fine pausa» (Katapusan ng pahinga) ang pahingang ginagawa mo; ang «Aggiungi pausa…» (Magdagdag ng pahinga…) ay nagsusulat ng isa nang mano-mano (`gg/mm hh:mm - gg/mm hh:mm`, o `hh:mm - hh:mm` lamang, na may tala pagkatapos ng semicolon). Sasabihin ng programa kung balido ito, kung masyadong maikli o kung may QSO sa loob. Laging ang mga minutong walang QSO sa log ang binibilang: ang pagdedeklara ng pahinga ay para masubaybayan ito. Ang simula ng contest ay kinukuha mula sa regulasyon at sa unang QSO; sa «Cambia inizio…» (Palitan ang simula…) ikaw ang pipili nito. **Mga pagsubok na QSO.** Sa oras ng simula, kung may kaunting QSO sa log (hindi hihigit sa 30) na ginawa sa nakaraang tatlong oras, itinatanong ng programa kung ia-archive ang mga ito at magsisimula muli sa 001; ang buong kopya ng log ay nananatili sa folder ng mga log, sa file na `.prova-….yalog`. Hindi kinukuha ng window ang focus, kaya makapagpapatuloy kang mag-type. Kung walang oras sa regulasyon, lilitaw lamang ang tanong matapos mo itong piliin sa «Cambia inizio…».
+
+**CQ Bande Basse Italia, 160 m.** Pinapayagan ng patakaran ang hanggang 10 minuto mula sa unang QSO sa 160, pagkatapos ay 10 minutong pahinga; isinasara ng QSO sa ibang banda ang sesyon. Katabi ng orasan ang countdown («160 m: hanggang 18:42» o «160 m: pahinga hanggang 18:53»), na may babala 2 minuto bago matapos. Maaaring i-log ang QSO habang nakapahinga, pero magbababala ang programa. Isinusulat sa ikatlong field ang natanggap na numerong MDXC: 10 puntos ito (20 para sa IQ at IY).
 
 Kapag 30 at 10 minuto na lang ng aktibidad ang natitira, at kapag naubos na, may lumalabas na babala sa bar sa ibaba (pinapatay ito sa parehong window).
 
@@ -455,6 +463,8 @@ Sinusuri ng **File › Verifica del regolamento** (File › Pagsusuri ng patakar
 - mga VHF contest: distansyang lampas sa kapani-paniwalang maximum para sa banda at mode, «spesso un locatore copiato male» (madalas ay maling nakopyang locator). Mga maximum sa phone at CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 at 9 cm 1000, 6 at 3 cm 900, 24 GHz 600, millimeter wave 400–200; sa FT8/FT4 at meteor scatter (MSK144, JT6M, FSK441) medyo mas mataas (2 m: 2500 at 2400 km). Hindi sinusuri ang 6 m (Es, F2).
 - ARRL 160 m: seksyon ng ARRL/RAC na hindi tugma sa area ng callsign (hal. W1ABC na nagpapadala ng STX; KH6 = PAC, KL7 = AK, KP4 = PR o VI, VE3 = ONE/ONN/ONS/GH). Habang may QSO, lumalabas ang parehong babala sa ilalim ng mga field («— accettata come scritta», tinanggap gaya ng pagkakasulat) at naitatala ang QSO gaya ng dati: sa USA maaaring mag-operate sa labas ng sariling area, ang portable na «W1ABC/5» ay para sa area 5.
 - halagang tinanggap kahit wala sa listahan (hal. «sezione QQQ non in elenco» sa mga contest ng UBA, o isang powiat ng SP DX RTTY na wala sa opisyal na listahan).
+- zone, probinsya, seksyon ng club, isla o locator na iba sa ipinadala ng parehong istasyon sa ibang mga QSO: «Zona 04, sa ibang mga QSO 05»;
+- call sign na minsan lang nakontak at halos kapareho ng isang nakontak nang ilang beses: «katulad ng K5ZD, nakontak nang 3 beses».
 
 **ARRL 10 m, halong exchange.** Ang W/VE at XE (pati KH6 at KL7) ay nagpapadala ng state o province, ang mga DX ay serial number. Kung nagpadala ang isang DX ng code o ang isang W/VE/XE ng numero, naitatala ang QSO gaya ng pagkakasulat, na may babala sa ilalim ng mga field («… — accettato come scritto», tinanggap gaya ng pagkakasulat) na hindi humaharang; sinasabi ng pagsusuri ng patakaran kung ilan ang mga ito. May halaga ang QSO na mga puntos nito; ang numero sa halip na state ay hindi nagbibigay ng multiplier, samantalang para sa isang DX ang multiplier ay galing pa rin sa callsign.
 
@@ -496,10 +506,13 @@ Ang mga key na F1–F12 (o ang mga button sa kanan ng linya ng pagpasok) ay nagp
 | `{LOC}` | ang iyong locator |
 | `{WIPE}` | hindi nagpapadala: binubura ang linya ng pagpasok |
 | `{SPOT}` | hindi nagpapadala: ipinapadala sa cluster ang spot ng call sign sa field sa kasalukuyang frequency |
+| `{LOG}` | itinatala ang QSO pagkatapos ng mensahe, sa CW, RTTY at phone. Kapag kulang ang exchange, hindi nagta-transmit at nagbababala; kapag blangko ang call sign field, mensahe lang ang ipinapadala |
 | `<` at `>` (CW lamang) | bilis na +2 o −2 WPM mula sa puntong iyon; sa dulo ng mensahe bumabalik ang dating bilis |
 | `{CR}` (RTTY lamang) | bagong linya sa puntong iyon |
 
 Sa CW, ang 599 ay laging nagiging 5NN; sa serial number, pinaiikli ang mga zero at siyam ayon sa **Numeri tagliati in CW** (Pinaikling numero sa CW, kabanata 15). Ang mga zone at iba pang field ay laging nananatiling digit: sa CQ WW ipinapadala ang «5NN 15», kahit kapareho ng numero ng zone ang serial number ng QSO. Sa ARRL DX mula sa labas ng W/VE, ipinapadala ang power nang eksakto gaya ng pagkakasulat mo sa *Potenza (W)* (Power (W)) ng datos ng istasyon («5NN 100», «5NN 1000»): walang awtomatikong 1K o KW at walang pinaikling numero; kung mas gusto mo ang «KW» o «1TT», isulat ang mga ito sa mga macro.
+
+Walang `{LOG}` ang mga default na macro: para gamitin ito, isulat sa dulo ng mensahe ng pagbati, halimbawa F3 = `TU * {LOG}`. Kahit naka-on ang ESM, isang beses lang itinatala ang QSO.
 
 ### Awtomatikong bagong linya sa RTTY
 
@@ -720,6 +733,7 @@ Para sa bawat key, isang hanay na **SSB F1…F12**:
 | ▶ | pansubok na pakikinig sa default na sound card, walang PTT, gamit ang napiling volume, filter at compressor |
 | ■ | pinahihinto ang pakikinig |
 | composta | pagkatapos ng file, binibigkas ang call sign titik por titik |
+| itala | itinatala rin ng key ang QSO, gaya ng `{LOG}`; gumagana kahit walang WAV file, kung binibigkas mo ang pagbati |
 
 **Binuong boses.** Sa folder na `voce` ng profile (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Mga setting › Mga macro at voice message… › Binuong boses › Buksan ang folder) maglagay ng isang recording bawat titik at numero: `a.wav` … `z.wav`, `0.wav` … `9.wav`, at `stroke.wav` para sa slash «/». Ang mensaheng may markang «composta» (binuo) ay binibigkas ang call sign sa field gamit ang mga recording na ito.
 
@@ -728,6 +742,12 @@ Para sa bawat key, isang hanay na **SSB F1…F12**:
 **TCI.** Gamit ang **Audio e PTT via TCI** (Audio at PTT sa pamamagitan ng TCI, kabanata 10), napupunta ang mga mensahe sa radyong SunSDR/ExpertSDR sa pamamagitan ng TCI, kasama ang PTT, sa halip na mula sa sound card.
 
 Ipinapakita ng F button sa ibabang kanan ang `▶ Fn etichetta` habang nagpapadala. Kung wala ang file, sinasabi ito ng programa.
+
+### Recorder ng mga QSO
+
+Sa **Mga setting › Radyo, keyer at audio… › Audio**, ang **Recorder ng mga QSO** ay nagse-save ng piraso ng audio para sa bawat QSO: default mula 10 segundo bago hanggang 15 segundo pagkatapos itala sa log. Naka-off ito hanggang buksan mo. Kinukuha ang audio mula sa input na pinili sa parehong seksyon, o sa network para sa mga radyong naka-network.
+
+Ang mga WAV file ay nasa folder katabi ng log, mga 0,4 MB bawat QSO. Kapag lumampas sa pinakamalaking espasyo (default 2 GB bawat log), binubura ang pinakaluma. Para pakinggan muli: right-click sa QSO sa log, **▶ Pakinggan muli ang QSO na ito**. Sa headphones ng PC ito lumalabas, hindi kailanman sa radyo, at humihinto kapag nag-transmit ka.
 
 ### Pagbabawas ng ingay sa pagtanggap (RNNoise)
 
@@ -947,7 +967,7 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 
 **Mga spot sa spectrum.** Lumalabas ang mga spot ng cluster sa itaas ng spectrum sa kanilang frequency, gaya sa band map: call sign na may kulay ayon sa status (multiplier, dupe na may guhit, bago), mga label na nakaayos sa ilang linya para hindi magpatong (ang mga walang puwang ay nananatiling gitling sa frequency). **Click sa call sign** = QSY, call sign sa field at S&P, gaya sa band map; sinasabi ng mouse sa ibabaw ng label kung sino ang nag-spot at ang komento. Itinatago sila ng kahong **Spot** sa bar.
 
-**Mga VHF contest: chat ng ON4KST at cluster.** Kapag nakabukas ang module na **YA-CONTEST-VHF** at nakakonekta sa chat ng ON4KST, ang mga mensaheng may frequency sa banda ng contest («QRV 144.300», «cq 144,050 cw», «144300», pati ang daglat na «.370», na umiiral sa kasalukuyang banda) ay umaabot sa panadapter: lumalabas ang istasyon sa spectrum na may **lilang** label at kahon. Sa mga VHF contest (mga banda mula 50 MHz pataas) may **kolum** sa kanan na may mga mensahe ng ON4KST na may frequency (may markang KST) at ang mga spot ng cluster sa banda, ang pinakabago sa itaas; click sa isang linya = QSY at call sign sa field. Ipinapakita o itinatago ito ng kahong **Elenco** (Listahan).
+**Mga VHF contest: chat ng ON4KST at cluster.** Kapag nakabukas ang module na **YA-CONTEST-VHF** at nakakonekta sa chat ng ON4KST, ang mga mensaheng may frequency sa banda ng contest («QRV 144.300», «cq 144,050 cw», «144300», pati ang daglat na «.370», na umiiral sa kasalukuyang banda) ay umaabot sa panadapter: lumalabas ang istasyon sa spectrum na may **lilang** label at kahon. Sa mga VHF contest (mga banda mula 50 MHz pataas) may **kolum** sa kanan na may mga mensahe ng ON4KST na may frequency (may markang KST) at ang mga spot ng cluster sa banda, ang pinakabago sa itaas; click sa isang linya = QSY at call sign sa field. Ipinapakita o itinatago ito ng kahong **Elenco** (Listahan). Kung ayaw mong ilipat ng teksto ng chat ang mga istasyon, sa mga setting ng VHF module ay i-off ang **Kilalanin ang mga frequency na inaanunsiyo sa mga mensahe**.
 
 **Bilis, average at mga kulay.** Sa bar ng panadapter, at sa **Impostazioni › Radio, keyer e audio… › Panadapter** (Mga setting › Radyo, keyer at audio… › Panadapter):
 
@@ -959,6 +979,8 @@ Gaya ng sa NBMODES-IC8TEM, puwedeng samahan ng isang SDRplay receiver (RSP1A, RS
 Sa pagbukas, napupuno ang waterfall mula sa itaas: sa ilalim ay ang pinakamababang kulay ng palette hanggang umabot sa ibaba ang kasaysayan.
 
 **CW skimmer.** Sa HF at sa VHF, sa mga contest na may CW at sa alinman sa apat na pinagmumulan ng I/Q, habang tumatanggap ang SDR (bukas ang panadapter o may pagtanggap ng CW mula sa SDR), kusang dine-decode ng YA-CONTEST ang CW ng buong natanggap na banda: hinahanap nito ang makikitid na carrier sa itaas ng ingay (ang pinakamalalakas muna, hanggang 24 nang sabay bilang default), dine-decode ang bawat isa gamit ang klasikong decoder at kinukuha ang mga call sign. **Hindi kailangang tumatawag ito ng CQ:** ipinapakita rin ang mga call sign na nabasa sa loob ng isang QSO, kahit isa lamang sa dalawa ang naririnig mo dahil nakaharap sa iba ang antenna. Sa ganitong paraan, maaari mong ipihit ang antenna at subukang kontakin ang isa sa kanila. Ang tumatawag ng CQ ay may diyamanteng **puno** at salitang «CQ»; ang nasa QSO ay may diyamanteng **hungkag** at «in QSO» (nasa QSO) (hindi laging alam kung sino sa dalawa ang nagpapadala: ang «IK1ABC 599012» ay ipinapadala ng kausap ni IK1ABC). **Bineberipika** ang bawat call sign: kung kilala ito (MASTER.SCP, mga database ng locator, log, band map, chat ng ON4KST), pumapasok ito kaagad; kung hindi kilala, pumapasok lamang ito kung dalawang beses nang nabasa o tumatawag ng CQ, at may «?» ito hanggang marinig itong muli matapos ang mahigit isang minuto. Itinatapon ang mga maling kopya ng istasyong beripikado na sa parehong frequency. Ang locator na ipinadala kaagad pagkatapos ay inilalagay sa tabi (SKM JN45). May **mapusyaw na asul na diyamante** (puno o hungkag) ang mga spot ng skimmer sa harap ng call sign at «SKM» na may bilis sa kanan; sa panadapter, may putol-putol na kahon ang label at sa kolum sa gilid ang markang SKM. Ang frequency ay ang tunay na frequency ng carrier (kasama ang mga transverter). Ang mga call sign na nagtatapos sa **/B** ay mga **beacon**, gayundin ang lahat ng decode sa mga segment ng beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): kulay **amber**, naka-italic, may salitang «beacon»; hindi sila bago at hindi multiplier, nilalaktawan sila ng Ctrl+Up/Down at dinadala lamang ng click ang radyo para pakinggan sila, nang walang call sign sa field. Ino-on o ino-off ito ng kahong **Skimmer CW** (CW skimmer) sa bar ng panadapter (sa tabi: mga bukas na channel at mga nahanap na call sign); sa **Impostazioni › Radio, keyer e audio… › Panadapter** (Mga setting › Radyo, keyer at audio… › Panadapter) naroon din ang bilang ng mga **channel** at ang **minimum na SNR** (10 dB bilang default, sinusukat sa channel na humigit-kumulang 100 Hz). Mahusay ang pag-decode sa mga signal mula humigit-kumulang 6 dB sa itaas ng ingay sa 500 Hz; sa ibaba nito, o kapag malakas ang QSB at hindi regular ang manu-manong pag-key, maaari itong mawalan ng mga character o magkamali: ang call sign na may «?» sa band map ay maaaring mali (wala ito sa MASTER.SCP pero may kahawig).
+
+**Mga boses sa SSB.** Kapag bukas ang panadapter, sa mga contest na may SSB, nakikilala ng programa mula sa spectrum kung saan may nagsasalita, nang hindi pinakikinggan ang boses, at naglalagay ng **SSB?** sa band map sa frequency na iyon. Isang click (o Ctrl+Up/Down) at pupunta roon ang radyo, nang walang isinusulat sa field. Hindi sinasabi ng marka kung sino iyon: lumalabas din ito sa frequency ng istasyong nakontak na, dahil maaaring iba iyon. Nawawala ito 20 segundo pagkatapos ng huling boses at bumabalik kapag may nagsalita ulit. Ino-off ito sa **Mga filter › Markahan ang mga boses na nakikita sa panadapter (SSB?)**; ang bilang ng segundo ay binabago sa **Mga setting › Network… › Band map**. Kailangan ng mga signal na mga 6–10 dB sa ibabaw ng ingay at spectrum na hindi bababa sa 12 kHz ang lapad; tama ang frequency sa loob ng mga 100–200 Hz. Gumagana rin mula sa panadapter ng VHF module.
 
 **RTTY skimmer.** Gamit ang apat na pinagmumulan ding iyon, sa mga contest na may RTTY, hinahanap nito ang mga pares ng tono na 170 Hz ang pagitan at nagde-decode ng hanggang 8 istasyon nang sabay sa 45,45 Bd. Pumapasok ang mga call sign sa band map ayon sa parehong mga patakaran ng CW skimmer at may komentong «RTTY». Ang frequency ng spot ay ang sa **mark**: sa isang click, napupunta ang radyo sa tamang lugar, sa FSK man o sa AFSK sa LSB. Hiwalay itong ino-on at ino-off gamit ang kahong **Skimmer RTTY** (RTTY skimmer), sa bar ng panadapter o sa mga setting.
 
@@ -1190,6 +1212,8 @@ Isa hanggang apat na rotator, sa **Mga setting › Mga antenna rotator…**. Kus
 
 **Kaligtasan.** Kung inutusan ang rotator ngunit hindi nagbago ang posisyon sa loob ng 10 segundo, o mahigit 120 segundo na itong umiikot, pinahihinto ito ng programa at nagbababala (**Naka-stuck na rotator** at **Pinakamatagal na ikot**, 0 = naka-off ang pagsusuri). Kailangan ng rotator na nagsasabi ng posisyon nito.
 
+Kung hindi man lang umandar ang rotator, maaaring nawala ang command: inuulit ito ng programa nang dalawang beses, na may babala, bago ito pahintuin. Pareho pa rin ang kabuuang oras bago huminto.
+
 > ⚠ Mahalaga: Ang STOP at mga pagsusuri ng programa ay hindi kapalit ng mga limit switch ng rotator.
 
 **Awtomatikong pag-ikot** (opsiyonal, tab na **Mga opsyon**): kapag kilala ang locator ng istasyon sa field ng call sign (tina-type, mula sa call history o mula sa KST chat), pagkalipas ng 1,2 segundo nang walang pagta-type, kusang iikot ang rotator patungo rito; hindi ito gumagalaw para sa pagkakaibang mas mababa sa 3°.
@@ -1254,18 +1278,30 @@ Ipinapakita ng panel na **Bandmap e cluster** ang mga spot ng kasalukuyang banda
 
 **Mga filter.** Ang button na **Filtri** (Mga filter) sa pamagat ng band map ay nagbubukas ng menu; nananatili ang mga pinili mula sa isang pagsisimula hanggang sa susunod at umiiral din sa mga label ng panadapter (at ng panadapter ng VHF module) at sa Ctrl+Up/Down:
 
+- **Ipakita ang mga nakontak sa kanilang frequency**: ang mga istasyong nakontak sa S&P ay nananatili sa band map kung saan mo sila nakontak, sa tagal na pinili sa **Panatilihin ang mga nakontak nang** (default na 1 oras). Kung sinasabi ng spot ng cluster na nasa iba sila, inililipat agad. Hindi minamarkahan ang mga QSO sa Run: sa iyo ang frequency doon;
+- **Markahan ang mga boses na nakikita sa panadapter (SSB?)**: tingnan ang panadapter;
+- **Itapon ang mga spot na FT8 at FT4**: naka-on bilang default, inaalis ang mga spot na ipinapadala nang dose-dosena sa iisang frequency ng mga FT8 skimmer ng ilang cluster. Nakikilala ang mga ito sa mode, sa komento o sa frequency. Hindi ito umiiral kung nagtatrabaho ka sa FT8 o FT4 o sa contest na digital lang;
 - **Nascondi i doppi** (Itago ang mga dupe);
 - **Nascondi i già collegati (banda e modo)** (Itago ang mga nakontak na, banda at mode): pati ang mga istasyong papayagan ng patakaran na kontakin ulit;
 - **Solo moltiplicatori** (Mga multiplier lamang);
 - **Punti minimi** (Pinakamababang puntos): ang mga spot lang na magkakahalaga ng kahit ganoong puntos (nawawala ang mga istasyong hindi makokontak);
 - ang mga **pinagmulan**: mga spot ng cluster, RBN at skimmer ng cluster, skimmer ng PC na ito, ON4KST chat (panadapter lamang);
 - **Mostra tutto** (Ipakita lahat) ay nag-aalis ng mga filter.
+- **Magbabala kapag na-spot ako**: babala kapag lumabas ang call sign mo sa cluster habang tumatawag ka ng CQ, lalo na kung mali ang frequency o call sign. Default na naka-on. Kung ipinagbabawal ng patakaran ng kategorya mo ang cluster, huwag itong gamitin.
 
 Kapag may naka-on na filter, naka-bold ang button at sinasabi kung ilang spot ang itinatago nito, hal. «Filtri (12)». Nananatiling nakikita ang mga kulay-abong istasyong hindi makokontak hangga't hindi sila inaalis ng filter. Ang mga nakatagong spot ay **binibilang pa rin** bilang okupadong frequency sa mga bakanteng puwesto para sa CQ: ang nakatagong dupe ay hindi nagpapalabas ng bakanteng puwesto kung saan may tao sa ere.
 
 Kapag walang cluster, sinasabi ng panel ang «Cluster non collegato: Impostazioni › Rete.» (Hindi nakakonekta ang cluster: Mga setting › Network).
 
 **Pagpapadala ng spot.** Ang macro na `{SPOT}` (default CW F10) ay nagpapadala ng `DX frequenza nominativo` para sa call sign sa field.
+
+### Pagbubukas ng banda (mula sa mga spot)
+
+Ipinapakita ng **View › Pagbubukas ng banda (mula sa mga spot)…**, para sa bawat HF band at kontinente, kung ilang magkakaibang istasyon ang narinig mula sa kontinente mo sa huling 10 minuto at ang takbo sa huling 3 oras. Kapag hindi bababa sa 5 istasyon, naka-highlight ang banda: bukas ito. Ang click sa banda ay naglilipat ng radyo roon. Kailangang nakakonekta ang cluster, mas mabuti kung may RBN.
+
+### Saan ako naririnig (RBN)
+
+Ipinapakita ng **View › Saan ako naririnig (RBN)…** kung aling mga skimmer ang nakaririnig sa CQ mo: sa bawat banda at kontinente, kung ilan sa huling 15 minuto, ang median na lakas ng signal at ang takbo sa huling 3 oras. Nasa ibaba ang listahan ng mga skimmer, mula sa pinakamalakas. Magagamit ito sa pagpili ng banda at antenna, o para makita kung mas mabuting lumipat ng frequency. CW at RTTY lang ang naririnig ng mga skimmer, at kailangan ng cluster node na nagpapadala ng mga RBN spot.
 
 ## 12. Multi-operator
 
@@ -1426,6 +1462,48 @@ Ang pagpapadala ng log sa organizer ay ginagawa mula sa website nito o sa email,
 
 Agad na sinusulat ng **File › Prepara i log EDI per l'invio…** (File › Ihanda ang mga EDI log para ipadala…) ang isang EDI file para sa bawat bandang nagamit sa `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (sa **Cambia cartella…** (Palitan ang folder…) pipili ka ng iba), kasama ang report na `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, at sinusuri ang mga ito gaya ng ginagawa ng mga robot na tagasuri (robot ng IARU/ARI, VHFcc, mga report ng UBN). Sa itaas ang buod bawat banda: QSO, dupe, puntos, iskor, ODX, seksyon at kategorya. Sa ibaba ang mga puna, banda-banda at nauuna ang mga mali: mga locator na kulang, hindi wasto o 4 na character; locator na iba sa nasa mga database (call history, MasterVHF, CALL3, vhf.csv: parehong ipinapakita) o sa ibinigay ng parehong istasyon sa ibang banda; locator na kapareho ng sa iyo; frequency na labas sa banda ng file; mga dupe na walang marka; mga QSO na labas sa mga petsa o mas mahaba sa tagal ng contest; mga RST at serial number na kulang, hindi numero, inulit o may puwang; mode code na hindi tugma sa mga RST; mga hindi wastong call sign; kulang na header (PCall, PWWLo, PSect, PBand, RName, e-mail sa RHBBS, mga operator para sa multi-operator, TName); muling kinuwentang puntos, kabuuan at ODX; di-pangkaraniwang distansya sa microwave. Sa Europa hindi binabago ang locator habang may contest: ang QSO na ipinadala gamit ang ibang locator, o mga file ng magkakaibang banda na may magkakaibang PWWLo, ay mga mali. Ang click sa isang puna ay pumipili sa QSO sa log (double-click sa log para itama ito); pagkatapos **Ricontrolla e riscrivi** (Suriin muli at isulat muli). Kung hindi pa napipili ang seksyon ng regulasyon, sinasabi ito ng window at ipinapapili ito ng **Dati e categoria…** (Datos at kategorya…). Ipinapakita ng **Apri cartella** (Buksan ang folder) ang mga file na handa nang i-upload sa site ng contest.
 
+Tinutukoy din ng pagsusuri: call sign na ngayon lang nakita at halos kapareho ng kilalang call sign mula sa parehong locator, locator na iba sa karaniwan ng isang istasyon, mga call sign na mahigit 14 character, mga linyang mahigit 75 character, mga letrang may tuldik, at mga entry sa header na inulit o wala sa ayos.
+
+### Estadistika at pagpapatunay ng mga log
+
+Gumagawa ang **File › Estadistika at pagpapatunay ng mga log…** ng mga web page na mailalathala: iskor, QSO bawat oras at bawat banda, mga kontinente, multiplier, bansa at isang mapang mapapalaki na may mga bansang DXCC, call area, grid square at grupo ng IOTA. Sa mga contest na may locator, may mga distansya rin at ang pinakamalayong QSO. Nabubuksan ang mga pahina kahit walang Internet at makokopya nang ganoon sa anumang web space.
+
+**Ang nakabukas na contest**: ang pahina ng log mo.
+
+**Folder ng mga log**: mga log na Cabrillo, EDI o `.yalog` ng ilang istasyon, halimbawa ang mga natanggap ng nag-oorganisa ng paligsahan. Kinikilala ng programa ang contest, muling kinukuwenta ang mga iskor at hinahanap ang bawat QSO sa log ng kausap. Ang mga resulta ay:
+
+| Resulta | Kahulugan |
+|---|---|
+| kumpirmado | magkatugma ang dalawang log |
+| hindi mapatunayan | hindi nagpadala ng log ang kabilang istasyon: balido ang QSO |
+| maling call sign | ang QSO ay nasa log ng istasyong halos kapareho ang call sign: pinawalang-bisa |
+| maling exchange | ang isinulat na exchange ay hindi ang ipinadala: pinawalang-bisa |
+| wala sa kabilang log | nagpadala ng log ang kabilang istasyon, pero wala ang QSO: pinawalang-bisa |
+| magkaibang banda | isinulat ito ng dalawang istasyon sa magkaibang banda: pinawalang-bisa |
+| magkaibang oras | masyadong magkalayo ang dalawang oras: balido ang QSO, may babala |
+| hindi pinapayagan | labas sa oras, bandang hindi kasama o bawal sa patakaran: pinawalang-bisa |
+
+Sa window pinipili ang pinapayagang pagkakaiba ng oras at ang parusa. Hindi pinagkukumpara ang RST. Hindi pinagtatapat ang mga linya ng QTC ng WAE. Ang ranggo ay kuwenta ng programa, hindi ang opisyal na resulta ng contest.
+
+**Paghahambing ng 2–4 na log ng iisang contest**: isang pahinang may iskor at QSO kada oras, QSO at multiplier ayon sa banda, mga pahinga at mga istasyong iisa lang ang nakakontak. Para sa bawat istasyon, nakalista ang mga hindi nakuhang multiplier, kasama ang oras at call sign ng nakakontak sa mga ito. Puwede rin ang sarili mong mga log mula sa magkakaibang taon. Nasa pahina ang mga QSO ng lahat ng inihambing na log: ilathala lang kung pumayag ang mga gumawa.
+
+Sa ilalim ng mapa ng bawat istasyon, ipinapakita ng **I-replay ang contest** ang mga kontak ayon sa pagkakasunod-sunod; gamit ang slider, makapupunta sa tiyak na oras.
+
+Sa mga CW contest, inililista rin ng pagsusuri ng log ang mga character na pinakamadalas mali ang pagkakopya, halimbawa 5 na isinulat na H: ang sa bawat isa ay nasa pribadong ulat niya, ang sa lahat ay nasa unang pahina.
+
+Ang resulta ay napupunta sa `Documenti/YA-CONTEST/statistiche`: ang folder na `sito` ang ilalathala; ang folder na `rapporti-privati` ay may isang file bawat istasyon na may mga mali nito at **hindi dapat ilathala**: ipinapadala sa bawat isa ang sa kanya. Walang pangalan, e-mail, address o eksaktong locator ng istasyon sa mga pahina, ang grid square lang (JN70).
+
+Lumilitaw sa mapa ang mga grupo ng IOTA kung na-download mo ang listahan (**Mga setting › Mga database**): puno ang mga nakontak sa napiling banda, balangkas lang ang mga nakontak sa ibang banda. Mga nakontak na grupo lang ang napupunta sa mga pahina, hindi ang buong listahan.
+
+Ganoon din nang walang window, mula sa command line:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+`--statistiche` lang ang kailangan ng unang command, dalawang log naman ang sa ikalawa; puwedeng alisin ang iba.
+
 ## 15. Mga setting, isang window sa isang pagkakataon
 
 ### Stazione (Istasyon)
@@ -1545,9 +1623,9 @@ Mga seksyong **Macro CW** at **Macro RTTY** (12 hanay bawat isa; sa seksyong RTT
 
 | Menu | Mga item |
 |---|---|
-| File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ipadala ang buong log sa QLog; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E) |
+| File | Bagong contest, Buksan ang log, Buksan ang folder ng mga log; **Esporta** (I-export: Cabrillo, ADIF, EDI, CSV, mga label ng QSL, buod); **Importa** (I-import: log na Cabrillo o ADIF, kahulugan ng N1MM, mga macro ng N1MM); Ipadala ang buong log sa Club Log; Ipadala ang buong log sa QLog; Ihanda ang mga EDI log para ipadala; Pagsuri ng patakaran; Lumabas (Alt+E); Estadistika at pagpapatunay ng mga log |
 | Modifica | Bawiin ang huling pagbabago sa log (Ctrl+Maiusc+Z); Baguhin ang napiling QSO o ang huli (Ctrl+Maiusc+S); Burahin ang napiling QSO (Canc); Huwag bilangin / bilangin muli ang napiling QSO (X-QSO); Tala para sa kasalukuyang QSO (Alt+N) |
-| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter ng radyo makitid / malapad (Ctrl+Shift+F); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso) |
+| Visualizza | Mga multiplier ayon sa banda at mode (Ctrl+M); Mga oras ng aktibidad at mga pahinga (Ctrl+O); Takbo ng rate (Ctrl+R); Iskor (Alt+S); Ipakita/itago ang band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Filter ng radyo makitid / malapad (Ctrl+Shift+F); Mapa sa mga VHF contest oo/hindi; Mga hanay ng log (lahat, huling 5, 10, 15, 20); Ayos ng mga panel; Mga font at laki; **Tema** (ang anim na tema ng NBMODES at Arancione, Verde at Rosso); Pagbubukas ng banda (mula sa mga spot); Saan ako naririnig (RBN) |
 | Impostazioni | Istasyon; Datos at kategorya ng contest na ito; Radyo, keyer at audio; Network; Mga macro at voice message (may button para sa folder na `voce`); **Banche dati** (Mga database: i-download ang cty.dat at MASTER.SCP, buksan ang folder na `dati`, listahan ng IOTA: pahina ng mga download at folder, i-reload ang mga database) |
 | Aiuto | Manwal ng paggamit (Maiusc+F1; paghahanap sa teksto Ctrl+F, susunod na resulta F3), Manwal sa PDF, Mga shortcut key (Alt+H); Mga nagbagong patakaran, Suriin ngayon ang mga patakaran; Mga update ng programa (Suriin ngayon, I-install ngayon, awtomatikong pagsuri, pag-install sa pagsara, mga pansubok na bersyon); file ng diagnosis; Impormasyon at pagkilala; Detalyadong log |
 
@@ -1663,6 +1741,8 @@ Walang kusang ipinapadala: ikaw ang magpapadala ng zip kung gusto mo.
 
 Isinusulat ng **Aiuto › Registro dettagliato › Acceso** (Tulong › Detalyadong log › Naka-on) sa `dettaglio.log` (folder na `diagnosi`) ang ginagawa ng programa, may oras at mga error. Naka-off ito sa simula: i-on, ulitin ang problema at gawin ang diagnostic file. Sa parehong menu pinipili ang mga paksa (radyo, audio, network, panadapter, contest) at binubura ang log.
 
+Isinusulat ng paksang **Lahat ng spot at ang band map** ang bawat linya ng cluster, ang mga itinapong spot kasama ang dahilan, ang mga inilipat na istasyon, ang mga markang SSB? at ang mga click. Marami ang linya: kung hindi kailangan, i-off ito.
+
 Nasa UTC ang mga oras, at binibilang ang magkakaparehong linyang magkakalapit. Hanggang 4 na file na tig-5 MB ang natitira. Inaalis ang mga password, key at e-mail at pinaiikli ang locator sa 6 na karakter; nananatili ang mga callsign at ang mga ipinadalang mensahe.
 
 Kung hindi bumubukas ang programa, simulan ito nang may `--verboso`: itinatala nito ang lahat mula sa unang sandali, para sa pagkakataong iyon lamang. Sumusulat ang VHF module sa `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ Ang YA-CONTEST ay malayang software: GNU General Public License v3.0 o mas bagon
 | Pagbabawas ng ingay sa SSB | RNNoise 0.1.1 ni Jean-Marc Valin, Xiph.Org at Mozilla (BSD-3-Clause, file na `RNNOISE-BSD.txt`) |
 | Mga bansa | cty.dat ni AD1C (country-files.com) |
 | Mga CQ at ITU zone | HB9HIL/hamradio-zones-geojson (MIT) |
+| Mapa ng estadistika | mga baybayin at hangganan ng Natural Earth (public domain); estilo ng mapa at call area mula sa YA-PROP ni IC8TEM (GPL-3), mga area na kinuha sa site ni Tim Makins EI8IC |
 | Pagpapadala sa QLog | format ng database at ng mga UDP message na hinango mula sa code ng QLog ni OK1MLG (GPL-3) |
 | Interface | Avalonia (MIT); mga font na Inter at Roboto Mono (SIL Open Font License) |
 | Mga ideya para sa RTTY | MMTTY (AFC, ATC, waterfall), 2Tone ni G3YYD (raised cosine, mute ng isang tono, Repeat Match) |

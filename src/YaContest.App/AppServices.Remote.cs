@@ -342,6 +342,7 @@ public sealed partial class AppServices
         if (_s.ScopeSkimmerOn && endHz - startHz > 3000) { if (!Transmitting && _scopeSkim is { } sk) { sk.RangeDb = _scopeTap?.RangeDb ?? 80; sk.Push(startHz, endHz, bins, Environment.TickCount64); } }
         var row = RigLineToDb(bins, _scopeTap is { RangeDb: > 100 } t ? t.RangeDb : 100);
         double center = (startHz + endHz) / 2.0, span = endHz - startHz;
+        PushSsbScope(row, center, span);
         Ui(() => PanadapterRow?.Invoke(row, center, span));
     }
 

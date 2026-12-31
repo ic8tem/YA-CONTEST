@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Telsiz AM'de kalmıştı: {0} moduna 
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA listesi yok (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA listesi yok: iota-world.org (Downloads) sitesinden groups.json ve dxcc_matches_one_iota.json dosyalarını indirip şuraya koyun: {0} — Ayarlar › Veritabanları
+fine	bitiş
+pausa	mola
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 dakika kaldı, sonra {1} mola
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: oturum bitti, {1} UTC'de dönülür
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: mola bitti, bant yeniden serbest
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Etkinlik saatleri bitti ({0} saat): bundan sonraki QSO'lar sayılmayabilir — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{0} dakika etkinlik kaldı, toplam {1} saat — molalar için Ctrl+O
 Nessun QSO di prova da archiviare	Arşivlenecek deneme QSO'su yok
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (yedek kopya: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO UDP ile gönderildi (QLog zaten var olanları kendisi atar)
 In trasmissione: QSY bloccato	Gönderimde: QSY engellendi
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Kaydedici açık: her QSO için bir ses dosyası, log'da sağ tıklayarak yeniden dinlenir
+Registratore: {0}	Kaydedici: {0}
+Audio del QSO non salvato: {0}	QSO sesi kaydedilemedi: {0}
+L'audio di questo QSO è ancora in registrazione	Bu QSO'nun sesi hâlâ kaydediliyor
+Nessuna registrazione per questo QSO	Bu QSO için ses kaydı yok
+Sta trasmettendo: riascolta dopo	Gönderim yapılıyor: sonra dinleyin
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Seçilen çıkış telsize gidiyor: Ayarlar › Telsiz, keyer ve ses › Ses bölümünden PC kulaklığını seçin
+Riascolto non riuscito: {0}	Yeniden dinleme başarısız: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: sunucu adresi ve portları eksik (Ayarlar › Telsiz › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: eşleştirilmemiş. Ayarlar › Telsiz › IP-TRX-CTRL: sunucunun gösterdiği numarayı yazıp «Eşleştir» düğmesine basın
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: kulaklık sesi kullanılamıyor (yadenoise kütüphanesi eksik); ses yalnızca çözücülere gider
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Uzak istasyonun rotoru: Ayarlar › Telsiz içinde «IP-TRX-CTRL (uzak sunucu)» bağlantısı gerekli
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: durduruldu, konum {1} saniyedir değişmiyor. Motoru, freni ve anteni kontrol edin
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: dönmüyor, komutu yineliyorum
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: durduruldu, {1} saniyeden uzun süredir dönüyor
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° yasak bir sektörde veya yol bu sektörden geçiyor
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° dönüş aralığının dışında
@@ -169,6 +183,11 @@ chiuso	kapalı
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API kurulu değil (SDRplay sitesinden indirilir)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: Ayarlar › Telsiz, keyer ve ses içinde SDRplay'i açın
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (telsiz {1} dB, SDR {2} dB, gecikme {3} ms)
+Spot di questa stazione	Bu istasyonun spotları
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} sizi {1} üzerinde spotladı, ama siz {2} üzerinde çağırıyorsunuz
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} sizi {2} üzerinde {1} olarak spotladı: yanlış çağrı işareti, daha sık tekrarlayın
+L'RBN ti sente: {0} su {1}, {2} dB	RBN sizi duyuyor: {0}, {1} üzerinde, {2} dB
+{0} ti ha spottato su {1} {2}	{0} sizi {1} {2} üzerinde spotladı
 QSY non fatto: in trasmissione	QSY yapılmadı: gönderimde
 Sked con {0}	Sked: {0}
 nessun rotore configurato	rotor yapılandırılmamış
@@ -319,8 +338,6 @@ Contest	Yarışma
 Banche dati	Veritabanları
 File di diagnosi salvato: {0}	Tanılama dosyası kaydedildi: {0}
 File di diagnosi non creato: {0}	Tanılama dosyası oluşturulamadı: {0}
-Password	Parola
-Email	E-posta
 Salva {0}	{0} kaydet
 Salvato {0}	{0} kaydedildi
 Importa log Cabrillo o ADIF nel contest aperto	Cabrillo veya ADIF logunu açık yarışmaya içe aktar
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Bant değiştirince numara devam eder.
 Per l'intestazione dei log	Log başlığı için
 Nome	Ad
+Email	E-posta
 Club	Kulüp
 Operatori (multi-op)	Operatörler (multi-op)
 Sezione del contest (file EDI)	Yarışma bölümü (EDI dosyası)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Karışım (temizlenmiş ses %)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = yalnızca temizlenmiş ses (kelimeler arası gürültü −20…−25 dB, ama zayıf sinyallerde konuşma kaybolur); 70 (önerilir) = anlaşılırlık kaybı olmadan gürültü −10 dB; 50 = −6 dB.
 Riserva audio (ms)	Ses tamponu (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Daha yüksek = seste daha az boşluk ama daha çok gecikme. 30 ms hemen her zaman uygundur.
+Registratore dei QSO	QSO kaydedici
+salva l'audio di ogni QSO, da riascoltare dal log	her QSO'nun sesini kaydeder, log'dan yeniden dinlenir
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Sesi yukarıdaki girişten (veya telsizin ağ sesinden) alır. WAV dosyaları log'un yanındaki bir klasördedir, QSO başına yaklaşık 0,4 MB. Log'da sağ tık: Bu QSO'yu yeniden dinle.
+Da quanti secondi prima	Kaç saniye öncesinden
+Secondi di audio prima della registrazione del QSO nel log.	QSO'nun log'a kaydedilmesinden önceki ses saniyeleri.
+Fino a quanti secondi dopo	En çok kaç saniye sonrasına kadar
+Spazio massimo per ogni log (GB)	Her log için en fazla alan (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Bu alan aşılınca o log'un en eski kayıtları silinir.
 Schermo	Ekran
 Disegno software	Yazılımla çizim
 Disegno software (PC/schede video vecchie)	Yazılımla çizim (eski PC'ler/ekran kartları)
@@ -781,6 +807,11 @@ Colore degli spazi	Aralık rengi
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB veya #RRGGBB, örn. #3338B000 (saydam yeşil).
 Spazio minimo CW/RTTY/digitali (Hz)	En küçük aralık CW/RTTY/dijital (Hz)
 Spazio minimo SSB/AM/FM (Hz)	En küçük aralık SSB/AM/FM (Hz)
+Voci in SSB	SSB'de sesler
+segnala «SSB?» dove il panadapter vede una voce	panadapter'in ses gördüğü yerde «SSB?» işaretle
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Yalnızca spektruma bakar, dinlemez: panadapter'in açık olması gerekir. İşarete tıklamak telsizi o frekansa götürür.
+Il segno SSB? svanisce dopo (s)	SSB? işareti şu süre sonra kaybolur (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Son sesten bu yana geçen saniye; biri yeniden konuşursa geri gelir.
 Altri programmi	Diğer programlar
 Messaggi UDP come N1MM	N1MM gibi UDP mesajları
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo ve spotlar (QSO'lar aşağıdaki gönderim yollarından gider)
@@ -894,7 +925,7 @@ Regole di trasmissione	Gönderim kuralları
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Otomatik = açık yarışmanın kurallarına ve kategoriye göre (multi-single, multi-two, multi-multi).{0} Diğer seçenekler belirli kuralları zorunlu kılar.
 Trasmettitore	Verici
 Macro e messaggi vocali	Makrolar ve sesli mesajlar
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} makroları  ·  * = benim çağrı işaretim, ! = onun çağrı işareti, # = seri numarası, {EXCH} = değişim, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0} makroları  ·  * = benim çağrı işaretim, ! = onun çağrı işareti, # = seri numarası, {EXCH} = değişim, {LOG} = QSO'yu kaydet, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < daha hızlı, > daha yavaş
 A capo automatico	Otomatik satır başı
 A capo prima e dopo ogni macro RTTY (consigliato)	Her RTTY makrosundan önce ve sonra satır başı (önerilir)
@@ -916,6 +947,8 @@ File WAV	WAV dosyası
 Il file scelto viene copiato nella cartella WAV: {0}	Seçilen dosya WAV klasörüne kopyalanır: {0}
 composta	oluşturulan
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Oluşturulan ses: dosyadan sonra, «voce» klasöründeki kayıtlarla harf harf söylenen çağrı işareti
+registra	kaydeder
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: tuş mesajı gönderir ve QSO'yu kaydeder (vedayı sesle söylüyorsanız WAV dosyası olmadan da)
 Scegli il file WAV	WAV dosyasını seçin
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Varsayılan ses kartında PTT'siz deneme dinlemesi; burada seçilen ses düzeyi, filtre ve kompresörle
 Ascolto non riuscito: {0}	Dinleme başarısız: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Harfler, rakamlar, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	log, sekmeler veya haritaya tıkladıktan sonra çağrı işareti alanına döner
 Tasti rapidi	Kısayol tuşları
 Informazioni e crediti	Bilgi ve katkılar
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF ve VHF yarışmaları için logger.\nÖzgür yazılım: GNU General Public License v3.0 veya sonrası. Garanti yoktur.\n\nKATKILAR\n• RTTY motoru: OK2ZAW'ın IonoTTY'si (GPL-3). C çözücüsü: e04'ün DeepRTTY'si, IonoSpotter'daki gibi çalıştırılır (GPL-3).\n• CW çözücü: IZ0JNY'nin CWKey'i (GPL-3), IC8TEM ile ortak geliştirme; e04'ün DeepCW ağı (MIT).\n• Rotorlar ve CALL3: IC8TEM'in YA-ROT programından fikirler ve sürücüler (GPL-3).\n• CAT ve rotorlar: Hamlib (LGPL-2.1).\n• Ses: miniaudio (kamu malı / MIT-0).\n• SSB'de gürültü azaltma: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org ve Mozilla (BSD-3-Clause, RNNOISE-BSD.txt dosyası).\n• cty.dat: AD1C, www.country-files.com.\n• Arayüz: Avalonia (MIT). Yazı tipleri: Inter ve Roboto Mono (SIL Open Font License).\n• Yarışma kuralları: düzenleyicilerin resmî kurallarından (bkz. docs/CONTEST.md).\n• Esin kaynakları: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Teşekkürler: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n«Doğrulanacak» olarak işaretli tanımlar, yarışmada kullanılmadan önce resmî kurallarla karşılaştırılmalıdır.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF ve VHF yarışmaları için logger.\nÖzgür yazılım: GNU General Public License v3.0 veya sonrası. Garanti yoktur.\n\nKATKILAR\n• RTTY motoru: OK2ZAW'ın IonoTTY'si (GPL-3). C çözücüsü: e04'ün DeepRTTY'si, IonoSpotter'daki gibi çalıştırılır (GPL-3).\n• CW çözücü: IZ0JNY'nin CWKey'i (GPL-3), IC8TEM ile ortak geliştirme; e04'ün DeepCW ağı (MIT).\n• Rotorlar ve CALL3: IC8TEM'in YA-ROT programından fikirler ve sürücüler (GPL-3).\n• CAT ve rotorlar: Hamlib (LGPL-2.1).\n• Ses: miniaudio (kamu malı / MIT-0).\n• SSB'de gürültü azaltma: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org ve Mozilla (BSD-3-Clause, RNNOISE-BSD.txt dosyası).\n• cty.dat: AD1C, www.country-files.com.\n• Haritalar: Natural Earth (kamu malı). Call area: IC8TEM'in YA-PROP'u (GPL-3) ve Tim Makins EI8IC'nin sitesi.\n• Arayüz: Avalonia (MIT). Yazı tipleri: Inter ve Roboto Mono (SIL Open Font License).\n• Yarışma kuralları: düzenleyicilerin resmî kurallarından (bkz. docs/CONTEST.md).\n• Esin kaynakları: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Teşekkürler: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n«Doğrulanacak» olarak işaretli tanımlar, yarışmada kullanılmadan önce resmî kurallarla karşılaştırılmalıdır.
 RBN digitali	RBN dijital
 Regolamenti cambiati	Değişen kurallar
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Şimdiye kadar denetim yapılmadı: Yardım › Kuralları şimdi kontrol et (ilk seferinde yalnızca başlangıç durumunu kaydeder).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Düğme etiketi
 File WAV (copiato nella cartella WAV)	WAV dosyası (WAV klasörüne kopyalanır)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Varsayılan ses kartında PTT'siz deneme dinlemesi
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = benim çağrı işaretim · ! = onun çağrı işareti · # = seri numarası · {EXCH} = değişim · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	QSO'yu da kaydeder ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = benim çağrı işaretim · ! = onun çağrı işareti · # = seri numarası · {EXCH} = değişim · {LOG} = QSO'yu kaydet · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < daha hızlı · > daha yavaş
  · {CR} = a capo	 · {CR} = satır başı
 Tutte le macro…	Tüm makrolar…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Sorun bulunmadı.
 Tutte le bande	Tüm bantlar
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Tıklama: QSO'yu logda seçer (düzenlemek için logda çift tıklayın)
 {0} s  bianco {1}%	{0} s  beyaz {1}%
+Dove mi sentono (RBN)	Nerede duyuluyorum (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster bağlı değil: Ayarlar › Ağ içinden RBN spotları veren bir düğüm seçin.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Son 15 dakikada hiçbir skimmer sizi duymadı. CW veya RTTY ile CQ çağırın ve düğümün RBN spotlarını gönderdiğini denetleyin.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Son 15 dakikada sizi duyan skimmer'lar ve ortanca sinyal gücü; çubuklar son 3 saati gösterir. Bir skimmer aynı spotu yalnızca yaklaşık 10 dakikada bir yineler.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} tuş)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter, QSO'nun aşamasına uygun mesajı gönderir ve sonunda kaydeder. Kapalı: Enter yalnızca kaydeder
+ESM acceso: Invio manda i messaggi e registra	ESM açık: Enter mesajları gönderir ve kaydeder
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM kapalı: değişim tamamsa Enter QSO'yu kaydeder
+scambio incompleto: messaggio non mandato e QSO non registrato	değişim eksik: mesaj gönderilmedi ve QSO kaydedilmedi
 In fonia chiedi i QTC a voce	Fonide QTC'leri sesle isteyin
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {2} ile {0} tane daha mümkün — Ctrl+Z alır, Shift+Alt+Q «QTC?» sorar
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: {0} tane aktarabilirsiniz, alıcı {1} — Ctrl+Z seriyi hazırlar
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Bu yarışmayı istasyon loguna kopyala
 Invia tutto il log a Club Log	Tüm logu Club Log'a gönder
 Invia tutto il log a QLog	Tüm logu QLog'a gönder
 Verifica del regolamento…	Kural denetimi…
+Statistiche e verifica dei log…	İstatistikler ve log doğrulama…
 Esci	Çıkış
 Modifica	Düzen
 Annulla ultima modifica al log	Logdaki son değişikliği geri al
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Süren QSO için not…
 Mappa nei contest VHF: {0} — cambia	VHF yarışmalarında harita: {0} — değiştir
 Visualizza	Görünüm
 Moltiplicatori per banda e per modo…	Banda ve moda göre çarpanlar…
+Aperture di banda (dagli spot)…	Bant açılımları (spotlardan)…
+Dove mi sentono (RBN)…	Nerede duyuluyorum (RBN)…
 Ore di attività e pause…	Etkinlik saatleri ve molalar…
 Andamento del rate…	Rate gidişatı…
 Band map: mostra / nascondi	Band map: göster / gizle
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Seçili QSO'yu düzenle
 Cancella QTC selezionato	Seçili QTC'yi sil
 Conta di nuovo il QSO selezionato	Seçili QSO'yu yeniden say
 Non contare il QSO selezionato (X-QSO)	Seçili QSO'yu sayma (X-QSO)
+■ Ferma il riascolto	■ Dinlemeyi durdur
+▶ Riascolta questo QSO	▶ Bu QSO'yu yeniden dinle
+Apri la cartella delle registrazioni	Ses kayıtları klasörünü aç
    (non previsto dal regolamento: QSO a 0 punti)	   (kurallarda yok: QSO'lar 0 puan)
 Tema	Tema
   (scuro)	  (koyu)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY ve ses
 Cluster, rete e multi-operatore	Cluster, ağ ve çoklu operatör
 Panadapter e skimmer	Panadaptör ve skimmer
 Contest, salvataggio e avvio	Yarışma, kaydetme ve başlatma
+Tutti gli spot e la band map	Tüm spotlar ve band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Ayrıntılı kayıt açık: sorunu tekrarlayın, sonra Yardım › Tanılama dosyası oluştur
 Registro dettagliato spento	Ayrıntılı kayıt kapalı
 Cancella il registro	Kaydı sil
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Mola ekle
 Modifica pausa	Molayı düzenle
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	UTC olarak başlangıç ve bitiş, tireyle ayrılmış: «gg/aa ss:dd - gg/aa ss:dd» (veya yalnızca «ss:dd - ss:dd»). Bitiş boş = süren mola. Noktalı virgülden sonra isteğe bağlı bir not.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Geçersiz mola: «gg/aa ss:dd - gg/aa ss:dd» biçiminde yazın
+Aperture di banda (dagli spot)	Bant açılımları (spotlardan)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Cluster bağlı değil: spot olmadan gösterilecek bir şey yok.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	İstasyonun çağrı işareti eksik: hangi kıtadan dinlediğiniz bilinmiyor.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Son 10 dakikada {0} kıtasından duyulan farklı istasyonlar; çubuklar son 3 saattir. Vurgulu: bant açık (en az {1} istasyon).
 Elenco	Liste
 Tara qui	Burada kalibre et
 Riapri	Yeniden aç
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate son 10
 Ingrandisci (anche Ctrl + rotella)	Yakınlaştır (Ctrl + tekerlek de)
 Riduci (anche Ctrl + rotella)	Uzaklaştır (Ctrl + tekerlek de)
 Filtri	Filtreler
+Mostra i collegati sulla loro frequenza	Çalışılan istasyonları kendi frekanslarında göster
+Tieni i collegati per	Çalışılanları tutma süresi
+30 minuti	30 dakika
+1 ora	1 saat
+2 ore	2 saat
+tutto il contest	tüm yarışma
+Segnala le voci viste sul panadapter (SSB?)	Panadapter'de görülen sesleri işaretle (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Spotlandığımda uyar (frekans veya çağrı işareti yanlış olsa da)
+Scarta gli spot FT8 e FT4	FT8 ve FT4 spotlarını at
 Nascondi i doppi	Tekrarları gizle
 Nascondi i già collegati (banda e modo)	Zaten çalışılanları gizle (bant ve mod)
 Solo moltiplicatori	Yalnızca çarpanlar
@@ -1852,6 +1914,39 @@ Radio remota	Uzak telsiz
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner: telsiz bildirmiyor veya sunucu 0.6.3'ten eski
 Accordatore d'antenna inserito: clic per escluderlo	Anten tuner'ı devrede: devre dışı bırakmak için tıklayın
 Accordatore d'antenna escluso: clic per inserirlo	Anten tuner'ı devre dışı: devreye almak için tıklayın
+Il contest aperto	Açık olan yarışma
+Una cartella di log (Cabrillo, EDI, .yalog)	Bir log klasörü (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Aynı yarışmanın 2–4 log'unun karşılaştırması (sizin veya başkalarının)
+Una pagina per ogni stazione	Her istasyon için bir sayfa
+Crea le pagine	Sayfaları oluştur
+Apri la pagina	Sayfayı aç
+Statistiche e verifica dei log	İstatistikler ve log doğrulama
+Riconosci dai log	Loglardan tanı
+Scegli…	Seç…
+Cartella coi log del contest	Yarışma loglarının klasörü
+Cartella dei log:	Log klasörü:
+Contest:	Yarışma:
+Inizio del contest (UTC):	Yarışmanın başlangıcı (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Boş = saat dışındaki QSO'lar denetlenmez.
+Differenza d'orario (min):	Saat farkı (dk):
+Ammessa fra i due log.	İki log arasında izin verilen.
+Penalità per QSO errato:	Hatalı QSO başına ceza:
+Punti tolti in più, in multipli di quelli del QSO.	Ek olarak düşülen puanlar, o QSO'nun puanının katları olarak.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Her QSO karşı istasyonun log'unda aranır. Hataları içeren raporlar «rapporti-privati» klasörüne gider: bu klasörü yayımlamayın, herkese kendi raporunu gönderin.
+Scegli i log…	Logları seç…
+Da 2 a 4 log dello stesso contest	Aynı yarışmadan 2 ila 4 log
+Log da confrontare:	Karşılaştırılacak loglar:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Örneğin geçen yılki kendi log'unuz veya bir arkadaşınızınki.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Sayfada karşılaştırılan logların çağrı işaretleri ve saatleri bulunur: loglar sizin değilse, yalnızca sahipleri kabul ederse yayımlayın.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Sayfalar İnternet olmadan da açılır ve olduğu gibi herhangi bir web alanına konur. E-posta, adres veya tam lokatör içermez, yalnızca kare (JN70).
+Scegli almeno due log.	En az iki log seçin.
+Confronto dei log in corso…	Loglar karşılaştırılıyor…
+Pagina pronta: {0}. {1}.	Sayfa hazır: {0}. {1}.
+Scegli prima la cartella dei log.	Önce log klasörünü seçin.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Başlangıç tarihi geçersiz: 2027-01-09 12:00 biçiminde yazın.
+Controllo dei log in corso…	Loglar denetleniyor…
+Pagina pronta: {0} QSO.	Sayfa hazır: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Sayfalar hazır: {0} log, {1} QSO, {2} iptal. {3}.
 Il contest è iniziato	Yarışma başladı
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Logda başlangıçtan ({1} UTC) önce {0}.\n\nArşivlenince logdan çıkarlar ve seri numarası 001'den yeniden başlar. Logun tam bir kopyası diskte, özgün dosyanın yanında kalır. Başlangıçtan sonra yapılan QSO'lar, zaten gönderilmiş numaralarıyla logda kalır.
 c'è 1 QSO fatto	yapılmış 1 QSO var
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Kılavuz: bu panelle ilgili bölüm
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	İki izin ortasına tıklama = ayar (±60 Hz içinde AFC) · bir tona tıklama = QRM varsa onu dışlar (yeniden veya ortaya tıklama = geri alır) · sağ tıklama = HAM tonları · tekerlek = genişlik · Ctrl+tekerlek = parlaklık · Shift+tekerlek = karşıtlık
 in ascolto	dinleniyor
 non collegabile	çalışılamaz
+{0} m: fino alle {1} ({2})	{0} m: {1} saatine kadar ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: {1} saatine kadar mola ({2})
 {0} {1} (giorno da fissare)	{0} {1} (günü belirlenecek)
 {0} (passata)	{0} (geçti)
 solo stazioni di {0}	yalnızca {0} istasyonları
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (verici başına)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	En çok bant değişimi: saat başına {0}{1}
  per trasmettitore	 (verici başına)
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: ilk QSO'dan itibaren en fazla {1} dakika, sonra {2} dakika mola; başka bantta yapılan bir QSO oturumu kapatır
 Limiti provvisori: da confermare sul regolamento ufficiale	Geçici sınırlar: resmî kurallardan doğrulanacak
-pausa	mola
 oltre le {0} pause ammesse	izin verilen {0} moladan fazla
 troppo corta (meno di {0} minuti)	çok kısa ({0} dakikadan az)
 inizio	başlangıç
 prima del primo QSO	ilk QSO'dan önce
 prima del primo QSO, troppo corta	ilk QSO'dan önce, çok kısa
-fine	bitiş
 dopo l'ultimo QSO	son QSO'dan sonra
 dopo l'ultimo QSO, troppo corta	son QSO'dan sonra, çok kısa
 pausa in corso, già valida	süren mola, şimdiden geçerli
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	satır {0}: {1} MASTER.SCP'de yok
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	satır {0}: {1} {2} QSO'su zaten QTC olarak gönderildi
 unico, non in MASTER.SCP	tek geçiyor, MASTER.SCP'de yok
 non in MASTER.SCP (lavorato {0} volte)	MASTER.SCP'de yok ({0} kez çalışıldı)
+simile a {0}, collegato {1} volte	{0} ile benzer, onunla {1} kez bağlantı kuruldu
 unico (MASTER.SCP non caricato)	tek geçiyor (MASTER.SCP yüklü değil)
 zona {0} {1}, attesa {2} ({3})	{0} zonu {1}, beklenen {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, diğer QSO'larda {2}
 sezione {0}, attesa {1} ({2})	bölüm {0}, beklenen {1} ({2})
 {0} {1} non in elenco	{0} {1} listede yok
 sezione	bölüm
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategori: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	«{0}» kategorisi bu yarışmanın hiçbir kategorisine uymuyor: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Gönderilen güç {0} W, kategori {1} (en çok {2} W): istasyon bilgilerindeki gücü veya kategoriyi denetleyin ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	İzin verilmeyen {0} QSO: {1} (örn. {2}).
+{0} QSO da controllare: {1} (es. {2}).	Kontrol edilecek {0} QSO: {1} (örn. {2}).
 {0} QSO fuori segmento: {1}.	Segment dışında {0} QSO: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Etkinlik: {0} saat{1}, en az {3} dakikalık {2} mola{4}.
  su {0} ammesse	 / izin verilen {0}
 , {0} periodi di attività	, {0} etkinlik dönemi
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1} dakikalık oturumlara ve {2} dakikalık molalara uyuldu.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {2} dakikalık zorunlu mola sırasında {1} QSO (örn. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Tek operatör: aynı dakikada iki bant arasında gidip gelen {0} QSO, sanki aynı anda iki bantta gönderim yapılıyormuş gibi (örn. {1}). Tek operatör istediği zaman bant değiştirebilir, ama her seferinde tek bant.
 Regola dei 10 minuti rispettata.	10 dakika kuralına uyuldu.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 dakika kuralı: 10 dakikadan önce başka bantta {0} QSO (örn. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	{1} saatte {0} bant değişimin
  entro {0} giorni dalla fine	 bitişten sonra {0} gün içinde
 Invio del log ({0}): {1} {2}.{3}	Logun gönderilmesi ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	Kuralların izin vermediği QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m, {1} UTC'ye kadar zorunlu molada
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz yarışma dışı
 {0} ammesso solo in {1}	{0} yalnızca şurada serbest: {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} «{1}» değil, seri numarası göndermeliydi — yazıldığı gibi kabul edildi
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Desteklenmeyen UDC çarpanı: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	Mesafe tablolu PointsPerContact dönüştürülmedi ({0}): IARU km hesabı ayarlandı, doğrulanmalı.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: dönüştürülmeyen öğe '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact dönüştürülmedi: {0}. 1 puan kullanıldı.
+Password	Parola
 Riga {0}: QTC non valido	Satır {0}: geçersiz QTC
 QSO con troppo pochi campi	çok az alanlı QSO
 data/ora non valida	geçersiz tarih/saat
 nominativo corrispondente non trovato	karşı istasyonun çağrı işareti bulunamadı
 Nota	Not
 2 cifre (fonia)	2 rakam (fonik)
-3 cifre (CW)	3 rakam (CW)
+3 cifre (CW, RTTY)	3 rakam (CW, RTTY)
 {0} cifre	{0} rakam
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	{0} mod kodu gönderilen RST için {1}, alınan RST için {2} ister; logda «{3}» ve «{4}» var
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	İstasyon lokatörü bantlar arasında farklı ({0}): IARU 1. Bölge yarışmalarında tüm yarışma boyunca tek bir lokatörden çalışılır.
 Nominativo della stazione diverso fra le bande ({0}).	İstasyonun çağrı işareti bantlar arasında farklı ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Bantlar arasında farklı lokatör: {0}. Robotlar logları karşılaştırır: hangisinin doğru olduğunu denetleyin.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	{0} ile neredeyse aynı, onunla aynı {1} lokatöründen bağlantı kurulmuş: ikisinden biri yanlış mı alındı?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	QSO'lardan önce «[Remarks]» satırı eksik: bazı robotlar boş olsa da ister.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Başlığın içinde boş satırlar: bazı robotlar orada durur.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75 karakterden uzun satırlar ({0}): biçim 75'e izin verir, kalanı kaybolabilir.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Dosyanın içeremeyeceği karakterler ({0}), satırlar {1}: «?» olur.
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	{0} satırlarında aksanlı harfler veya özel işaretler: bazı robotlar yanlış okur, aksansız olması daha iyi.
+«{0}» compare {1} volte nell'intestazione.	«{0}» başlıkta {1} kez geçiyor.
+Parole chiave non previste nell'intestazione: {0}.	Başlıkta öngörülmeyen anahtar sözcükler: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Başlık sırası biçimdekinden farklı («{0}», «{1}» öğesinden sonra).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	İlk satır «[REG1TEST;1]» eksik: robot dosyayı tanımaz.
 Manca il nominativo della stazione (PCall).	İstasyonun çağrı işareti eksik (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	İstasyonun çağrı işareti «{0}» geçersiz (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Boş çağrı işareti.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» çağrı işareti biçiminde değil.
 QSO con il proprio nominativo.	Kendi çağrı işaretinizle QSO.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	«{0}» çağrı işareti lokatör biçiminde: alanlar mı karıştı?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} karakterlik çağrı işareti: biçim 14'e izin verir.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Hiç görülmemiş çağrı işareti; {0} lokatöründen {1} biliniyor: yanlış mı alındı?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	İşaretlenmemiş tekrar: {0} bu bantta saat {1} için zaten çalışılmış. Robot onu çıkarır ve ceza verebilir.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Tekrar (daha önce saat {0}), 0 puanla D işaretli: sorun yok.
 Doppio con punti: deve valere 0.	Puanlı tekrar: değeri 0 olmalı.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Mesafe {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	{1} için olağandışı mesafe {0} km: {2} lokatörünü denetleyin.
 Punti scritti {0}, ricalcolati {1}.	Yazılan puan {0}, yeniden hesaplanan {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	{0} lokatörü {1} için hiç görülmedi: genellikle {2} olur ({4} seferin {3} tanesinde).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Logdaki lokatör {0}, veritabanlarında {1}: olası alım hatası.
  (quadrato diverso)	 (farklı kare)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frekans {0} kHz, tüm amatör bantların dışında.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	{0} adre
 Indirizzo UDP non valido.	Geçersiz UDP adresi.
 Log di QLog trovato: {0} (schema {1}).	QLog logu bulundu: {0} (şema {1}).
 Locatore non valido: {0}	Geçersiz lokatör: {0}
+fuori dall'orario del contest	yarışma saati dışında
+banda non prevista dal contest	yarışmada öngörülmeyen bant
+QSO col proprio nominativo	kendi çağrı işaretiyle QSO
+{0}: scritto {1}, trasmesso {2}	{0}: yazılan {1}, gönderilen {2}
+confermato	onaylandı
+non verificabile	doğrulanamaz
+nominativo errato	hatalı çağrı işareti
+scambio errato	hatalı değişim
+non nell'altro log	diğer log'da yok
+banda diversa	farklı bant
+orario diverso	farklı saat
+non ammesso	izin verilmiyor
+{0} — {1}: rapporto del controllo	{0} — {1}: denetim raporu
+QSO nel log: {0}	Log'daki QSO: {0}
+Punteggio dichiarato: {0}	Beyan edilen skor: {0}
+Punteggio ricalcolato: {0}	Yeniden hesaplanan skor: {0}
+Punteggio dopo il controllo: {0}	Denetimden sonraki skor: {0}
+QSO annullati: {0} ({1} %)	İptal edilen QSO'lar: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Başkalarının yanlış aldığı çağrı işaretiniz
+Caratteri CW copiati male (trasmesso → scritto)	Yanlış alınan CW karakterleri (gönderilen → yazılan)
+Righe del log non lette	Log'un okunamayan satırları
+{0}: manca il nominativo della stazione	{0}: istasyonun çağrı işareti eksik
+{0}: {1} ha un altro log, vale {2}	{0}: {1} için başka bir log daha var, {2} geçerli
+Banda «{0}» non riconosciuta	«{0}» bandı tanınmadı
+QSO {0}: data/ora non valida	QSO {0}: tarih/saat geçersiz
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Okunabilir hiçbir log yok (Cabrillo, EDI veya .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Yarışma tanınmadı ({0}): listeden seçin.
+è di un altro contest ({0})	başka bir yarışmaya ait ({0})
+è di un'altra data ({0})	başka bir tarihe ait ({0})
+{0}: {1} righe non lette	{0}: {1} satır okunamadı
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA listesi (groups.json) eksik: adalar haritada olmayacak. Ayarlar › Veritabanları bölümünden indirilir.
+Per il confronto servono da 2 a 4 log leggibili.	Karşılaştırma için okunabilir 2 ila 4 log gerekir.
+I log sono di contest diversi: non si possono confrontare.	Loglar farklı yarışmalara ait: karşılaştırılamaz.
+Confronto	Karşılaştırma
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Skorlar program tarafından, logların çapraz denetimi olmadan yeniden hesaplandı.
+Punteggio ora per ora	Saat saat skor
+QSO accumulati	Birikimli QSO
+QSO per banda	Banda göre QSO
+Moltiplicatori per banda	Banda göre çarpanlar
+Moltiplicatori mancati	Kaçırılan çarpanlar
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	En az bir başka istasyonun çalıştıkları, saat ve çağrı işaretiyle. En çok istasyonda olanlar üstte.
+Log ricevuti	Alınan loglar
+QSO nei log	Loglardaki QSO'lar
+Nominativi diversi	Farklı çağrı işaretleri
+Paesi collegati	Bağlantı kurulan ülkeler
+QSO verificati	Doğrulanan QSO'lar
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Logların çapraz denetiminden sonraki skor; yanında beyan edilen. Yarışmanın resmî sonucu değildir.
+Mappa dei collegamenti	Bağlantı haritası
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Dolu: bağlantı kuruldu. Yalnızca çerçeve: başka bir bantta bağlantı kuruldu. Kaydırmak için sürükleyin, yakınlaştırmak için tekerlek veya iki parmak.
+QSO per ora	Saat başına QSO
+Tutti i log insieme, ore UTC	Tüm loglar birlikte, UTC saatleri
+Le prime cinque stazioni	İlk beş istasyon
+Paesi più collegati	En çok bağlantı kurulan ülkeler
+Caratteri CW copiati male	Yanlış alınan CW karakterleri
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Tüm logların çapraz denetiminden: gönderilen çağrı işaretleri ve değişim bilgileri ile nasıl yazıldıkları.
+Moltiplicatori	Çarpanlar
+Ora migliore	En iyi saat
+QSO più lontano	En uzak QSO
+Ore UTC, senza doppi	UTC saatleri, tekrarlar hariç
+QSO per continente e banda	Kıta ve banda göre QSO
+QSO per distanza	Mesafeye göre QSO
+QSO più lontani	En uzak QSO'lar
+Controllo	Denetim
+Mostra come tabella	Tablo olarak göster
+Collegato su	Bağlantı kurulan
+Manca su	Eksik olan
+Paesi DXCC	DXCC ülkeleri
+Quadrati	Kareler
+Percorsi	Yollar
+Azimutale dalla stazione	İstasyondan azimutal
+Proiezione	Projeksiyon
+Vista iniziale	Başlangıç görünümü
+Sigla	Kod
+Moltiplicatore	Çarpan
+Paese	Ülke
+Dichiarato	Beyan edilen
+Annullati	İptal edilen
+Rivedi il contest	Yarışmayı yeniden oynat
+Pausa	Duraklat
+Ora UTC	UTC saati
+Trasmesso	Gönderilen
+Scritto	Yazılan
+Volte	Kez
+Solo suoi	Yalnız onda
+Pause ≥ 30 min	Molalar ≥ 30 dk
+Manca a	Eksik olan
+Collegato da	Çalışanlar
+Chiaro / scuro	Açık / koyu
+Pagina creata con	Sayfayı oluşturan
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Kıyılar ve sınırlar: Natural Earth. Ülkeler: AD1C'nin cty.dat dosyası. Call area: EI8IC ve YA-PROP. Bölge çağrı işaretinden çıkarılır.
 l'amplificatore non copre i {0}	amplifikatör şunu kapsamıyor: {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} amplifikatör için hariç tutuldu (Ayarlar › Telsiz)
 frequenza fuori dalle bande radioamatoriali	frekans amatör bantların dışında
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Bağlandı: {0}:{1}
 Connessione chiusa dal server	Bağlantıyı sunucu kapattı
 Errore: {0}	Hata: {0}
 proposto	önerildi
-confermato	onaylandı
 fatto	yapıldı
 scaduto	süresi doldu
 tqsl non parte	tqsl başlamıyor
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	VHF modülü ayarları
 automatica (dalla banda)	otomatik (banda göre)
 Collega all'avvio	Açılışta bağlan
+Riconosci le frequenze annunciate nei messaggi	Mesajlarda duyurulan frekansları tanı
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Frekans yazan istasyonlar panadapter'de görünür; daha önce çalışılanlar band map'te taşınır. Kapalı: sohbet metni hiçbir şeyi taşımaz.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (NBMODES-IC8TEM gibi)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (alanlı protokol, KST4Contest gibi)
 Quota geometrica (GAlt) se c'è	Varsa geometrik irtifa (GAlt)
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta çok kısa
 Master.dta: offset non valido nel bucket {0}	Master.dta: {0} numaralı bucket'ta geçersiz offset
 simulatore IC-7610	IC-7610 simülatörü
  ({0} utenti)	 ({0} kullanıcı)
-Paese	Ülke
 Zona	Zon
 Contea	Kontluk
 Contea/Stato/DX	Kontluk/Eyalet/DX
@@ -3248,7 +3453,6 @@ Rapporto	Rapor
 Prefisso	Önek
 Regione	Bölge
 Distretto	İlçe
-Quadrati	Kareler
 Paese DXCC	DXCC ülkesi
 Anno	Yıl
 Classe	Sınıf

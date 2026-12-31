@@ -41,6 +41,7 @@ public sealed partial class AppServices
     public void UpdateSkimmer()
     {
         if (!_skimHooked) { _skimHooked = true; _skimmers.Spot += (sp, mode, center) => Ui(() => AddSkimmerSpot(sp, mode, center)); }
+        UpdateSsb();
         // IC-7610 senza transverter sopra i 50 MHz: frequenze false, niente skimmer
         var dev = PanDevice; bool ok = dev != null && PanScaleWarning == null;
         var xv = PanXvtr;

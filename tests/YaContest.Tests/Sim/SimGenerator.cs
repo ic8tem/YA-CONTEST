@@ -133,7 +133,7 @@ public static class SimGenerator
         Email = "test2@example.org", Club = "ARI Milano", Operators = "IK2TST", PowerW = 100,
     };
 
-    static readonly HashSet<string> ItalianOnly = new(StringComparer.OrdinalIgnoreCase) { "ARI4080", "ARISEZHF", "SEZVUSHF", "IAC", "TROFEOARI50", "TROFEOARIVHF", "MQC144", "ARIFT8" };
+    static readonly HashSet<string> ItalianOnly = new(StringComparer.OrdinalIgnoreCase) { "ARI4080", "ARISEZHF", "SEZVUSHF", "IAC", "TROFEOARI50", "TROFEOARIVHF", "MQC144", "ARIFT8", "CQBBI" };
 
     /// <summary>Ricava locatore, zone e campi dello scambio inviato per una stazione nel paese indicato.</summary>
     static StationInfo Foreign(SimWorld w, string mp, string call, ContestDefinition def, Random r)

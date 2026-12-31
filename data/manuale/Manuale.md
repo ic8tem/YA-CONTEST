@@ -324,6 +324,8 @@ I campi dello scambio cambiano secondo il contest e, se il regolamento lo preved
 
 Si sceglie in **Impostazioni › Radio, keyer e audio… › Tasto Invio**. Di serie è ESM.
 
+Per accenderlo e spegnerlo mentre operi c'è il pulsante **ESM** accanto a RUN: verde = acceso. Con ESM acceso hanno un bordo i pulsanti F che partiranno col prossimo Invio. Funziona in CW, RTTY e fonia.
+
 **ESM (come N1MM)**, in RUN:
 
 | Situazione | Invio fa |
@@ -331,7 +333,9 @@ Si sceglie in **Impostazioni › Radio, keyer e audio… › Tasto Invio**. Di s
 | campo nominativo vuoto | F1 (CQ) |
 | nominativo doppio | F6 (QSO B4) |
 | scambio incompleto | F5 + F2 (suo nominativo e scambio) e fuoco sul campo successivo |
+| hai già risposto a quel nominativo e il cursore è sullo scambio, ancora vuoto | F8 (AGN): chiede di ripetere |
 | scambio completo | F3 (TU) e registra il QSO |
+| scambio completo, ma hai corretto il nominativo dopo la risposta | F5 + F3 (nominativo giusto e TU) e registra il QSO |
 
 In S&P:
 
@@ -439,7 +443,11 @@ Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 
 
 **Punteggio Classic.** Se nella categoria c'è l'overlay CLASSIC (CQ WW, CQ WPX), sotto il punteggio compare «Classic (prime 24 h di attività)» con il punteggio delle sole prime 24 ore di attività, contate come sopra con pause di almeno 60 minuti: il regolamento dice che, se il log ne ha di più, contano solo le prime 24. Se le hai superate, la riga dice da che ora i QSO non contano per il Classic; il punteggio normale resta quello di tutto il log. La stessa riga è nel riepilogo e nella verifica del regolamento.
 
+**FT4 Field Day, categorie 12 ore.** In «Tempo» scegli 12-HOURS: il programma conta da solo le 12 ore d'orologio UTC con più punti, anche non di seguito; accanto al punteggio leggi per esempio «(12/20 h)».
+
 **Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu. **QSO di prova.** All'ora d'inizio, se nel log ci sono pochi QSO (al massimo 30) fatti nelle tre ore prima, il programma chiede se archiviarli e ripartire da 001; una copia completa del log resta nella cartella dei log, in un file `.prova-….yalog`. La finestra non prende il fuoco, quindi puoi continuare a scrivere. Se il regolamento non indica l'ora, la domanda compare solo dopo averla scelta con «Cambia inizio…».
+
+**CQ Bande Basse Italia, 160 m.** Il regolamento permette al massimo 10 minuti dal primo QSO in 160, poi 10 di pausa; un QSO su un'altra banda chiude la sessione. Accanto all'orologio c'è il conto alla rovescia («160 m: fino alle 18:42» o «160 m: pausa fino alle 18:53»), con un avviso 2 minuti prima della fine. Un QSO durante la pausa si può registrare, ma il programma avvisa. Il numero MDXC ricevuto si scrive nel terzo campo: vale 10 punti (20 per IQ e IY).
 
 Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avviso nella barra in basso (si spegne nella stessa finestra).
 
@@ -455,6 +463,8 @@ Quando restano 30 e 10 minuti di attività, e quando finiscono, compare un avvis
 - contest VHF: distanza oltre il massimo plausibile per la banda e il modo, «spesso un locatore copiato male». Massimi in fonia e CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 e 9 cm 1000, 6 e 3 cm 900, 24 GHz 600, onde millimetriche 400–200; con FT8/FT4 e meteor scatter (MSK144, JT6M, FSK441) un po' di più (2 m: 2500 e 2400 km). I 6 m (Es, F2) non si controllano.
 - ARRL 160 m: sezione ARRL/RAC che non torna con l'area del nominativo (es. W1ABC che passa STX; KH6 = PAC, KL7 = AK, KP4 = PR o VI, VE3 = ONE/ONN/ONS/GH). Durante il QSO lo stesso avviso compare sotto i campi («— accettata come scritta») e il QSO si registra com'è: negli USA si può operare fuori dalla propria area, il portatile «W1ABC/5» vale per l'area 5.
 - valore accettato fuori dall'elenco (es. «sezione QQQ non in elenco» nei contest UBA, o un powiat dello SP DX RTTY che non è nell'elenco ufficiale).
+- zona, provincia, sezione, isola o locatore diversi da quelli che la stessa stazione ha mandato negli altri QSO: «Zona 04, negli altri QSO 05»;
+- nominativo lavorato una volta sola e quasi uguale a uno collegato più volte: «simile a K5ZD, collegato 3 volte».
 
 **ARRL 10 m, scambio misto.** W/VE e XE (anche KH6 e KL7) mandano stato o provincia, i DX un progressivo. Se un DX manda una sigla o un W/VE/XE manda un numero, il QSO si registra come scritto, con un avviso sotto i campi («… — accettato come scritto») che non blocca; la verifica del regolamento dice quanti sono. Il QSO vale i suoi punti; un numero al posto dello stato non dà il moltiplicatore, mentre per un DX il moltiplicatore viene comunque dal nominativo.
 
@@ -496,10 +506,13 @@ I tasti F1–F12 (o i pulsanti a destra della riga di inserimento) mandano la ma
 | `{LOC}` | il tuo locatore |
 | `{WIPE}` | non trasmette: cancella la riga di inserimento |
 | `{SPOT}` | non trasmette: manda al cluster lo spot del nominativo nel campo sulla frequenza attuale |
+| `{LOG}` | registra il QSO dopo il messaggio, in CW, RTTY e fonia. Con lo scambio incompleto non trasmette e avvisa; col campo nominativo vuoto manda solo il messaggio |
 | `<` e `>` (solo CW) | velocità +2 o −2 WPM da quel punto; a fine messaggio torna quella di prima |
 | `{CR}` (solo RTTY) | a capo in quel punto |
 
 In CW 599 diventa sempre 5NN; nel progressivo gli zeri e i nove si tagliano secondo **Numeri tagliati in CW** (capitolo 15). Le zone e gli altri campi restano sempre in cifre: nel CQ WW si manda «5NN 15», anche quando il progressivo del QSO è lo stesso numero della zona. Nell'ARRL DX da fuori W/VE la potenza si manda esattamente come la scrivi in *Potenza (W)* dei dati della stazione («5NN 100», «5NN 1000»): niente 1K o KW automatici e niente numeri tagliati; se preferisci «KW» o «1TT» scrivili nelle macro.
+
+Le macro di serie non hanno `{LOG}`: per usarlo scrivilo in fondo al messaggio di saluto, per esempio F3 = `TU * {LOG}`. Con ESM acceso il QSO si registra comunque una volta sola.
 
 ### A capo automatico in RTTY
 
@@ -720,6 +733,7 @@ Per ogni tasto, una riga **SSB F1…F12**:
 | ▶ | ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti |
 | ■ | ferma l'ascolto |
 | composta | dopo il file, il nominativo detto lettera per lettera |
+| registra | il tasto registra anche il QSO, come `{LOG}`; vale anche senza file WAV, se il saluto lo dici a voce |
 
 **Voce composta.** Nella cartella `voce` del profilo (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**) metti una registrazione per lettera e cifra: `a.wav` … `z.wav`, `0.wav` … `9.wav`, e `stroke.wav` per la barra «/». Un messaggio segnato «composta» dice il nominativo nel campo con queste registrazioni.
 
@@ -728,6 +742,12 @@ Per ogni tasto, una riga **SSB F1…F12**:
 **TCI.** Con **Audio e PTT via TCI** (capitolo 10) i messaggi vanno alla radio SunSDR/ExpertSDR via TCI, PTT compreso, invece che dalla scheda audio.
 
 Il pulsante F mostra in basso a destra `▶ Fn etichetta` durante la trasmissione. Se il file manca il programma lo dice.
+
+### Registratore dei QSO
+
+In **Impostazioni › Radio, keyer e audio… › Audio**, **Registratore dei QSO** salva un pezzo di audio per ogni QSO: di serie da 10 secondi prima a 15 secondi dopo la registrazione nel log. È spento finché non lo accendi. Prende l'audio dall'ingresso scelto nella stessa sezione, o dalla rete per le radio in rete.
+
+I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Oltre lo spazio massimo (di serie 2 GB per log) si cancellano i più vecchi. Per riascoltare: tasto destro sul QSO nel log, **▶ Riascolta questo QSO**. Il riascolto va alle cuffie del PC, mai alla radio, e si ferma se trasmetti.
 
 ### Riduzione del rumore in ricezione (RNNoise)
 
@@ -947,7 +967,7 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 
 **Spot sullo spettro.** Gli spot del cluster compaiono sopra lo spettro alla loro frequenza, come nella band map: nominativo in colore secondo lo stato (moltiplicatore, doppio barrato, nuovo), etichette disposte su più righe per non sovrapporsi (quelle che non trovano posto restano un trattino sulla frequenza). **Clic sul nominativo** = QSY, nominativo nel campo e S&P, come nella band map; il mouse sopra l'etichetta dice chi l'ha spottata e il commento. La casella **Spot** nella barra le nasconde.
 
-**Contest VHF: chat ON4KST e cluster.** Con il modulo **YA-CONTEST-VHF** aperto e collegato alla chat ON4KST, i messaggi che contengono una frequenza della banda del contest («QRV 144.300», «cq 144,050 cw», «144300», anche l'abbreviazione «.370» che vale nella banda attuale) arrivano al panadapter: la stazione compare sullo spettro con l'etichetta **viola** e un riquadro. Nei contest VHF (bande da 50 MHz in su) a destra c'è una **colonna** con i messaggi ON4KST con frequenza (segnati KST) e gli spot del cluster della banda, i più recenti in alto; un clic su una riga = QSY e nominativo nel campo. La casella **Elenco** la mostra o la nasconde.
+**Contest VHF: chat ON4KST e cluster.** Con il modulo **YA-CONTEST-VHF** aperto e collegato alla chat ON4KST, i messaggi che contengono una frequenza della banda del contest («QRV 144.300», «cq 144,050 cw», «144300», anche l'abbreviazione «.370» che vale nella banda attuale) arrivano al panadapter: la stazione compare sullo spettro con l'etichetta **viola** e un riquadro. Nei contest VHF (bande da 50 MHz in su) a destra c'è una **colonna** con i messaggi ON4KST con frequenza (segnati KST) e gli spot del cluster della banda, i più recenti in alto; un clic su una riga = QSY e nominativo nel campo. La casella **Elenco** la mostra o la nasconde. Se non vuoi che il testo della chat sposti le stazioni, nelle impostazioni del modulo VHF spegni **Riconosci le frequenze annunciate nei messaggi**.
 
 **Velocità, media e colori.** Nella barra del panadapter, e in **Impostazioni › Radio, keyer e audio… › Panadapter**:
 
@@ -959,6 +979,8 @@ Come in NBMODES-IC8TEM, un ricevitore SDRplay (RSP1A, RSPdx, RSPduo…) può aff
 All'apertura la cascata si riempie dall'alto: sotto c'è il colore più basso della tavolozza finché la storia non arriva in fondo.
 
 **Skimmer CW.** In HF e in VHF, nei contest che hanno il CW e con tutte e quattro le sorgenti I/Q, finché l'SDR riceve (panadapter aperto o ricezione CW dall'SDR), YA-CONTEST decodifica da solo il CW di tutta la banda ricevuta: trova le portanti strette sopra il rumore (le più forti per prime, fino a 24 insieme di serie), decodifica ognuna con il decodificatore classico e ne ricava i nominativi. **Non serve che chiami CQ:** si segnalano anche i nominativi letti dentro un collegamento, anche se con l'antenna girata altrove ne senti uno solo. Così puoi girare l'antenna e provare a lavorarne uno. Chi chiama ha il rombo **pieno** e la scritta «CQ»; chi è in collegamento ha il rombo **vuoto** e «in QSO» (non si sa sempre chi dei due sta trasmettendo: «IK1ABC 599012» lo dice il corrispondente di IK1ABC). Ogni nominativo viene **verificato**: se è conosciuto (MASTER.SCP, archivi dei locatori, log, band map, chat ON4KST) entra subito; se è sconosciuto entra solo se è stato letto due volte o chiama CQ, e porta il «?» finché non lo si risente per più di un minuto. Le copie sbagliate di una stazione già verificata sulla stessa frequenza si scartano. Il locatore trasmesso subito dopo va accanto (SKM JN45). Gli spot dello skimmer hanno un **rombo azzurro** (pieno o vuoto) davanti al nominativo e «SKM» con la velocità a destra; nel panadapter l'etichetta ha un riquadro tratteggiato e nella colonna laterale la sigla SKM. La frequenza è quella vera della portante (con i transverter). I nominativi che finiscono in **/B** sono **beacon**, e lo sono anche tutte le decodifiche nei segmenti dei beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): in **ambra**, in corsivo, con la scritta «beacon»; non sono né nuovi né moltiplicatori, Ctrl+Su/Giù li salta e il clic porta solo la radio ad ascoltarli, senza nominativo nel campo. La casella **Skimmer CW** nella barra del panadapter lo accende o lo spegne (accanto: canali aperti e nominativi trovati); in **Impostazioni › Radio, keyer e audio… › Panadapter** ci sono anche il numero di **canali** e l'**SNR minimo** (10 dB di serie, misurato nel canale di circa 100 Hz). La decodifica regge bene i segnali da circa 6 dB sopra il rumore in 500 Hz; sotto, o con QSB forte e manipolazione a mano irregolare, può perdere caratteri o sbagliarli: un nominativo con «?» nella band map è forse sbagliato (non è nel MASTER.SCP ma uno simile sì).
+
+**Voci in SSB.** Con il panadapter aperto, nei contest che hanno la SSB, il programma riconosce dallo spettro dove qualcuno parla, senza ascoltare la voce, e mette **SSB?** sulla band map a quella frequenza. Un clic (o Ctrl+Su/Giù) porta la radio lì, senza scrivere nulla nel campo. Il segno non dice chi è: compare anche sulla frequenza di una stazione già collegata, perché può essere un'altra. Svanisce 20 secondi dopo l'ultima voce e torna se qualcuno riparla. Si spegne da **Filtri › Segnala le voci viste sul panadapter (SSB?)**; i secondi si cambiano in **Impostazioni › Rete… › Band map**. Servono segnali di circa 6–10 dB sopra il rumore e uno spettro largo almeno 12 kHz; la frequenza è giusta entro circa 100–200 Hz. Funziona anche dal panadapter del modulo VHF.
 
 **Skimmer RTTY.** Con le stesse quattro sorgenti, nei contest che hanno la RTTY, trova le coppie di toni a 170 Hz e decodifica fino a 8 stazioni insieme a 45,45 Bd. I nominativi vanno nella band map con le stesse regole dello skimmer CW e il commento «RTTY». La frequenza dello spot è quella del **mark**: con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB. Ha il suo interruttore, separato da quello del CW: la casella **Skimmer RTTY**, nella barra del panadapter o nelle impostazioni.
 
@@ -1190,6 +1212,8 @@ Da uno a quattro rotori, in **Impostazioni › Rotori d'antenna…**. Il rotore 
 
 **Sicurezza.** Se il rotore è comandato ma la posizione non cambia per 10 secondi, oppure gira da più di 120 secondi, il programma lo ferma e avvisa (**Rotore bloccato** e **Giro più lungo**, 0 = controllo spento). Serve un rotore che dica la sua posizione.
 
+Se il rotore non parte affatto, il comando può essersi perso: il programma lo ripete due volte, con un avviso, prima di fermarlo. Il tempo totale prima dello stop resta lo stesso.
+
 > IMPORTANTE: Lo STOP e i controlli del programma non sostituiscono i fine corsa del rotore.
 
 **Rotazione automatica** (facoltativa, linguetta **Opzioni**): quando il locatore della stazione nel campo nominativo è noto (scritto, dalla call history o dalla chat KST), dopo 1,2 secondi senza scrivere il rotore gira da solo verso di lei; non si muove per differenze sotto i 3°.
@@ -1254,18 +1278,30 @@ Il pannello **Bandmap e cluster** mostra gli spot della banda attuale degli ulti
 
 **Filtri.** Il pulsante **Filtri** nel titolo della band map apre un menu; le scelte restano da un avvio all'altro e valgono anche per le etichette del panadapter (e del panadapter del modulo VHF) e per Ctrl+Su/Giù:
 
+- **Mostra i collegati sulla loro frequenza**: le stazioni collegate in S&P restano sulla band map dove le hai lavorate, per il tempo scelto in **Tieni i collegati per** (di serie 1 ora). Se uno spot del cluster le dà altrove, si spostano subito. I QSO fatti in Run non si segnano: lì la frequenza è la tua;
+- **Segnala le voci viste sul panadapter (SSB?)**: vedi il panadapter;
+- **Scarta gli spot FT8 e FT4**: di serie acceso, toglie gli spot che gli skimmer FT8 di alcuni cluster mandano a decine sulla stessa frequenza. Si riconoscono dal modo, dal commento o dalla frequenza. Non vale se stai lavorando in FT8 o FT4 o in un contest solo digitale;
 - **Nascondi i doppi**;
 - **Nascondi i già collegati (banda e modo)**: anche le stazioni che il regolamento lascerebbe ricollegare;
 - **Solo moltiplicatori**;
 - **Punti minimi**: solo gli spot che varrebbero almeno quei punti (le stazioni non collegabili spariscono);
 - le **fonti**: spot del cluster, RBN e skimmer del cluster, skimmer di questo PC, chat ON4KST (solo panadapter);
 - **Mostra tutto** toglie i filtri.
+- **Avvisa quando mi spottano**: un avviso quando il tuo nominativo compare nel cluster mentre chiami CQ, e in particolare se la frequenza o il nominativo sono sbagliati. Di serie è acceso. Se il regolamento della tua categoria vieta il cluster, non usarlo.
 
 Con un filtro acceso il pulsante è in grassetto e dice quanti spot nasconde, es. «Filtri (12)». Le stazioni grigie non collegabili restano visibili finché un filtro non le toglie. Gli spot nascosti **contano comunque** come frequenze occupate negli spazi liberi per il CQ: un doppio nascosto non fa apparire uno spazio libero dove in aria c'è qualcuno.
 
 Senza cluster il pannello dice «Cluster non collegato: Impostazioni › Rete.».
 
 **Mandare uno spot.** La macro `{SPOT}` (di serie CW F10) manda `DX frequenza nominativo` per il nominativo nel campo.
+
+### Aperture di banda (dagli spot)
+
+**Visualizza › Aperture di banda (dagli spot)…** mostra, per ogni banda HF e continente, quante stazioni diverse sono state sentite dal tuo continente negli ultimi 10 minuti e l'andamento delle ultime 3 ore. Con almeno 5 stazioni la banda è in evidenza: è aperta. Un clic sulla banda ci porta la radio. Serve il cluster collegato, meglio se con l'RBN.
+
+### Dove mi sentono (RBN)
+
+**Visualizza › Dove mi sentono (RBN)…** mostra quali skimmer sentono il tuo CQ: per ogni banda e continente quanti sono negli ultimi 15 minuti, l'intensità mediana e l'andamento delle ultime 3 ore. Sotto c'è l'elenco degli skimmer, dal più forte. Serve per scegliere banda e antenna, o per vedere se conviene cambiare frequenza. Gli skimmer sentono solo CW e RTTY, e serve un nodo del cluster che mandi gli spot RBN.
 
 ## 12. Multi-operatore
 
@@ -1426,6 +1462,48 @@ L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file C
 
 **File › Prepara i log EDI per l'invio…** scrive subito un file EDI per ogni banda lavorata in `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (con **Cambia cartella…** ne scegli un'altra), più il rapporto `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, e li controlla come fanno i robot di correzione (robot IARU/ARI, VHFcc, rapporti UBN). In alto il riepilogo per banda: QSO, doppi, punti, punteggio, ODX, sezione e categoria. Sotto le segnalazioni, banda per banda e prima gli errori: locatori mancanti, non validi o a 4 caratteri; locatore diverso da quello delle banche dati (call history, MasterVHF, CALL3, vhf.csv: si vedono tutti e due) o da quello dato dalla stessa stazione su un'altra banda; locatore uguale al tuo; frequenza fuori dalla banda del file; doppi non segnati; QSO fuori dalle date o più lunghi della durata del contest; RST e progressivi mancanti, non numerici, ripetuti o con buchi; codice di modo che non torna con gli RST; nominativi non validi; intestazione incompleta (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operatori per il multi-operatore, TName); punti, totali e ODX ricalcolati; distanze insolite sulle microonde. In Europa il locatore non si cambia durante il contest: un QSO inviato con un altro locatore, o file di bande diverse con PWWLo diversi, sono errori. Un clic su una segnalazione seleziona il QSO nel log (doppio clic sul log per correggerlo); poi **Ricontrolla e riscrivi**. Se la sezione del regolamento non è stata scelta, la finestra lo dice e **Dati e categoria…** la fa scegliere. **Apri cartella** mostra i file pronti da caricare sul sito del contest.
 
+Il controllo segnala anche: nominativo mai visto e quasi uguale a uno noto dallo stesso locatore, locatore diverso da quello solito di una stazione, nominativi di più di 14 caratteri, righe oltre 75 caratteri, lettere accentate, voci ripetute o fuori ordine nell'intestazione.
+
+### Statistiche e verifica dei log
+
+**File › Statistiche e verifica dei log…** crea pagine web da pubblicare: punteggio, QSO per ora e per banda, continenti, moltiplicatori, paesi e una mappa da ingrandire con paesi DXCC, call area, quadrati e gruppi IOTA. Nei contest con il locatore ci sono anche le distanze e i QSO più lontani. Le pagine si aprono anche senza Internet e si copiano così come sono su qualunque spazio web.
+
+**Il contest aperto**: la pagina del tuo log.
+
+**Una cartella di log**: i log Cabrillo, EDI o `.yalog` di più stazioni, per esempio quelli ricevuti da chi organizza una gara. Il programma riconosce il contest, ricalcola i punteggi e cerca ogni QSO nel log del corrispondente. Gli esiti sono:
+
+| Esito | Significato |
+|---|---|
+| confermato | i due log concordano |
+| non verificabile | l'altra stazione non ha mandato il log: il QSO vale |
+| nominativo errato | il QSO è nel log di una stazione dal nominativo quasi uguale: annullato |
+| scambio errato | lo scambio scritto non è quello trasmesso: annullato |
+| non nell'altro log | l'altra stazione ha mandato il log, ma il QSO non c'è: annullato |
+| banda diversa | le due stazioni l'hanno scritto su bande diverse: annullato |
+| orario diverso | i due orari distano troppo: il QSO vale, con un avviso |
+| non ammesso | fuori orario, banda non prevista o non permesso dal regolamento: annullato |
+
+Differenza d'orario ammessa e penalità si scelgono nella finestra. L'RST non si confronta. Le righe QTC del WAE non si incrociano. La classifica è un calcolo del programma, non il risultato ufficiale del contest.
+
+**Confronto fra 2–4 log dello stesso contest**: una pagina con punteggio e QSO ora per ora, QSO e moltiplicatori per banda, pause e stazioni collegate da uno solo. Per ogni stazione elenca i moltiplicatori mancati, con l'ora e il nominativo di chi li ha collegati. Va bene anche il tuo log di anni diversi. La pagina contiene i QSO di tutti i log confrontati: pubblicala solo se chi li ha fatti è d'accordo.
+
+Sotto la mappa di ogni stazione, **Rivedi il contest** mostra i collegamenti nell'ordine in cui sono arrivati; con il cursore si va a un'ora precisa.
+
+Nei contest CW la verifica elenca anche i caratteri copiati male più spesso, per esempio 5 scritto H: a ciascuno i propri nel rapporto privato, quelli di tutti nella pagina iniziale.
+
+Il risultato va in `Documenti/YA-CONTEST/statistiche`: la cartella `sito` è da pubblicare; la cartella `rapporti-privati` ha un file per stazione con i suoi errori e **non va pubblicata**: si manda a ciascuno il suo. Nelle pagine non ci sono nomi, e-mail, indirizzi né locatori precisi della stazione, solo il quadrato (JN70).
+
+I gruppi IOTA compaiono sulla mappa se hai scaricato l'elenco (**Impostazioni › Banche dati**): pieni quelli collegati sulla banda scelta, col solo contorno quelli collegati su altre bande. Nelle pagine finiscono solo i gruppi collegati, non l'elenco.
+
+Lo stesso senza finestre, da riga di comando:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+Il primo comando ha bisogno solo di `--statistiche`, il secondo di due log; il resto si può omettere.
+
 ## 15. Impostazioni, una finestra alla volta
 
 ### Stazione
@@ -1545,9 +1623,9 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 
 | Menu | Voci |
 |---|---|
-| File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E) |
+| File | Nuovo contest, Apri log, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo o ADIF, definizione N1MM, macro N1MM); Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Verifica del regolamento; Esci (Alt+E); Statistiche e verifica dei log |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Nota per il QSO in corso (Alt+N) |
-| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso) |
+| Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso); Aperture di banda (dagli spot); Dove mi sentono (RBN) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Radio, keyer e audio; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
 | Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti; Registro dettagliato |
 
@@ -1663,6 +1741,8 @@ Niente parte da solo: lo zip lo mandi tu se vuoi.
 
 **Aiuto › Registro dettagliato › Acceso** scrive in `dettaglio.log` (cartella `diagnosi`) cosa fa il programma, con tempi ed errori. È spento di base: accendilo, ripeti il problema e crea il file di diagnosi. Nello stesso menu scegli gli argomenti (radio, audio, rete, panadapter, contest) e cancelli il registro.
 
+L'argomento **Tutti gli spot e la band map** scrive ogni riga del cluster, gli spot scartati col motivo, le stazioni spostate, i segni SSB? e i clic. Sono tante righe: se non servono, spegnilo.
+
 Le ore sono in UTC e le righe uguali e ravvicinate si contano. Restano al massimo 4 file da 5 MB. Password, chiavi ed e-mail si tolgono e il locatore si accorcia a 6 caratteri; restano i nominativi e i messaggi trasmessi.
 
 Se il programma non si apre, avvialo con `--verboso`: registra tutto dal primo istante, solo per quella volta. Il modulo VHF scrive in `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Riduzione del rumore in SSB | RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Paesi | cty.dat di AD1C (country-files.com) |
 | Zone CQ e ITU | HB9HIL/hamradio-zones-geojson (MIT) |
+| Mappa delle statistiche | coste e confini Natural Earth (pubblico dominio); stile della mappa e call area da YA-PROP di IC8TEM (GPL-3), aree ricavate dal sito di Tim Makins EI8IC |
 | Invio a QLog | formato del database e dei messaggi UDP ricavato dal codice di QLog di OK1MLG (GPL-3) |
 | Interfaccia | Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License) |
 | Idee per l'RTTY | MMTTY (AFC, ATC, cascata), 2Tone di G3YYD (raised cosine, mute di un tono, Repeat Match) |

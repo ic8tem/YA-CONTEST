@@ -38,6 +38,31 @@
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
       <Setter Property="MinHeight" Value="26"/>
     </Style>
+    <!-- ESM: col bordo il tasto F che parte col prossimo Invio -->
+    <Style Selector="Button.fk.next">
+      <Setter Property="BorderBrush" Value="{DynamicResource YaMult}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="Padding" Value="5,2"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <!-- pulsante ESM: a pillola, spento solo il contorno, acceso pieno -->
+    <Style Selector="Button.esm">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Padding" Value="11,2"/>
+      <Setter Property="CornerRadius" Value="13"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource YaMuted}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource YaMuted}"/>
+    </Style>
+    <Style Selector="Button.esm.lit">
+      <Setter Property="BorderBrush" Value="#12873F"/>
+    </Style>
+    <Style Selector="Button.esm.lit /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#12873F"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
     <!-- TX dentro il testo libero RTTY: rosso, come in trasmissione -->
     <Style Selector="Button.tx /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="#D92D20"/>

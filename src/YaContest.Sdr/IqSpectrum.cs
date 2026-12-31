@@ -13,6 +13,13 @@ public sealed class IqSpectrum
     /// <summary>Righe della cascata al secondo (si può cambiare mentre gira: vale dalla riga successiva).</summary>
     public double RowsPerSecond { get => _rps; set { _rps = Math.Clamp(value, 0.5, 100); _rate = 0; } }
     public event Action<float[]>? Row;
+    /// <summary>
+    /// Potenza lineare per bin a ~<see cref="FastPerSecond"/> righe al secondo, qualunque sia la velocità della cascata: serve a
+    /// chi guarda le sillabe. Null = non si calcola niente. Il vettore si riusa: va letto subito, sul thread del flusso.
+    /// </summary>
+    public Action<float[], double>? Fast { get; set; }
+    public const double FastPerSecond = 16;
+    float[]? _fastAcc, _fastRow; int _fastFrames;
 
     readonly float[] _win, _re, _im, _bufI, _bufQ;
     readonly double[] _acc;
@@ -43,6 +50,7 @@ public sealed class IqSpectrum
             Radix2Fft.Multiply(_bufI, _win, _re); Radix2Fft.Multiply(_bufQ, _win, _im);
             _fft.Run(_re, _im);
             for (int j = 0; j < Size; j++) _acc[j] += _re[j] * _re[j] + _im[j] * _im[j];
+            if (Fast is { } fast) AddFast(fast, sampleRate); else _fastAcc = null;
             if (++_frames < _framesPerRow) continue;
             var row = new float[Size];
             int half = Size / 2;
@@ -55,6 +63,18 @@ public sealed class IqSpectrum
             Array.Clear(_acc); _frames = 0;
             Row?.Invoke(row);
         }
+    }
+
+    void AddFast(Action<float[], double> fast, double sampleRate)
+    {
+        if (_fastAcc == null) { _fastAcc = new float[Size]; _fastRow = new float[Size]; _fastFrames = 0; }
+        var acc = _fastAcc;
+        for (int j = 0; j < Size; j++) acc[j] += _re[j] * _re[j] + _im[j] * _im[j];
+        if (++_fastFrames < Math.Max(1, (int)Math.Round(sampleRate / Size / FastPerSecond))) return;
+        int half = Size / 2; float norm = (float)(1.0 / _fastFrames / ((double)Size * Size));
+        for (int j = 0; j < Size; j++) _fastRow![j] = acc[(j + half) % Size] * norm;
+        Array.Clear(acc); _fastFrames = 0;
+        fast(_fastRow!, sampleRate);
     }
 
     /// <summary>Frequenza (Hz, relativa al centro dell'SDR) del bin <paramref name="bin"/> di una riga.</summary>

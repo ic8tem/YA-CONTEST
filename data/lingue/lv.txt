@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radio bija palicis AM: atgriezts {0}
 IOTA ({0} gruppi)	IOTA (grupas: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nav IOTA saraksta (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nav IOTA saraksta: lejupielādējiet groups.json un dxcc_matches_one_iota.json no iota-world.org (Downloads) un ielieciet mapē {0} — Iestatījumi › Datubāzes
+fine	beigas
+pausa	pārtraukums
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: atlikušas 2 minūtes, tad {1} pauze
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: sesija beigusies, atgriezties varēs {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: pauze beigusies, diapazons atkal ir brīvs
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Darbības stundas izlietotas ({0} h): turpmākie QSO var netikt ieskaitīti — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Atlikušas {0} darbības minūtes no {1} stundām — Ctrl+O, lai redzētu pārtraukumus
 Nessun QSO di prova da archiviare	Nav testa QSO, ko arhivēt
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (rezerves kopija: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO nosūtīti pa UDP (QLog pats atmet tos, kas tam jau ir)
 In trasmissione: QSY bloccato	Notiek raidīšana: QSY bloķēts
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Ierakstītājs ieslēgts: katram QSO savs audio fails, ko noklausīties ar labo klikšķi žurnālā
+Registratore: {0}	Ierakstītājs: {0}
+Audio del QSO non salvato: {0}	QSO audio nav saglabāts: {0}
+L'audio di questo QSO è ancora in registrazione	Šī QSO audio vēl tiek ierakstīts
+Nessuna registrazione per questo QSO	Šim QSO nav ieraksta
+Sta trasmettendo: riascolta dopo	Notiek raidīšana: noklausieties vēlāk
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Izvēlētā izeja iet uz raiduztvērēju: izvēlieties datora austiņas sadaļā Iestatījumi › Raiduztvērējs, manipulators un audio › Audio
+Riascolto non riuscito: {0}	Noklausīšanās neizdevās: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: trūkst servera adreses un portu (Iestatījumi › Raiduztvērējs › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: nav sapārots. Iestatījumi › Raiduztvērējs › IP-TRX-CTRL: ierakstiet servera parādīto skaitli un nospiediet «Sapārot»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: audio austiņās nav pieejams (trūkst bibliotēkas yadenoise); audio saņem tikai dekoderi
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotators {0}: {1}
 Rotore: {0}	Rotators: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Attālās stacijas rotators: vajadzīgs savienojums «IP-TRX-CTRL (attālais serveris)» sadaļā Iestatījumi › Raiduztvērējs
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotators {0}: apturēts, pozīcija nemainās jau {1} s. Pārbaudiet motoru, bremzi un antenu
+Rotore {0}: non si muove, ripeto il comando	Rotators {0}: nekustas, atkārtoju komandu
 Rotore {0}: fermato, gira da più di {1} secondi	Rotators {0}: apturēts, griežas ilgāk par {1} s
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotators {0}: {1}° ir aizliegtā sektorā, vai ceļš to šķērso
 Rotore {0}: {1}° è fuori dalla corsa	Rotators {0}: {1}° ir ārpus gājiena
@@ -169,6 +183,11 @@ chiuso	aizvērts
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapters: SDRplay API nav instalēts (lejupielādējams SDRplay vietnē)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapters: ieslēdziet SDRplay sadaļā Iestatījumi › Raiduztvērējs, manipulators un audio
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (raiduztvērējs {1} dB, SDR {2} dB, aizture {3} ms)
+Spot di questa stazione	Šīs stacijas spoti
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} jūs ievietoja spotā frekvencē {1}, bet jūs saucat frekvencē {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} jūs ievietoja spotā kā {1} frekvencē {2}: nepareizs izsaukuma signāls, atkārtojiet to biežāk
+L'RBN ti sente: {0} su {1}, {2} dB	RBN jūs dzird: {0} frekvencē {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} jūs ievietoja spotā: {1} {2}
 QSY non fatto: in trasmissione	QSY nav veikts: notiek raidīšana
 Sked con {0}	Sked ar {0}
 nessun rotore configurato	rotators nav konfigurēts
@@ -319,8 +338,6 @@ Contest	Sacensības
 Banche dati	Datubāzes
 File di diagnosi salvato: {0}	Diagnostikas fails saglabāts: {0}
 File di diagnosi non creato: {0}	Diagnostikas fails nav izveidots: {0}
-Password	Parole
-Email	E-pasts
 Salva {0}	Saglabāt {0}
 Salvato {0}	Saglabāts {0}
 Importa log Cabrillo o ADIF nel contest aperto	Importēt Cabrillo vai ADIF žurnālu atvērtajās sacensībās
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Mainot diapazonu, numerācija turpinās.
 Per l'intestazione dei log	Žurnālu galvenei
 Nome	Vārds
+Email	E-pasts
 Club	Klubs
 Operatori (multi-op)	Operatori (multi-op)
 Sezione del contest (file EDI)	Sacensību sekcija (EDI fails)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Sajaukums (% attīrītā audio)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = tikai attīrītais audio (troksnis starp vārdiem −20…−25 dB, bet vājiem signāliem zūd balss); 70 (ieteicams) = troksnis −10 dB, nezaudējot saprotamību; 50 = −6 dB.
 Riserva audio (ms)	Audio rezerve (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Lielāka = mazāk pārtraukumu audio, bet lielāka aizture. 30 ms gandrīz vienmēr der.
+Registratore dei QSO	QSO ierakstītājs
+salva l'audio di ogni QSO, da riascoltare dal log	saglabā katra QSO audio, ko noklausīties no žurnāla
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Ņem audio no augstāk norādītās ieejas (vai no raiduztvērēja tīkla audio). WAV faili atrodas mapē blakus žurnālam, apmēram 0,4 MB uz QSO. Labais klikšķis žurnālā: Noklausīties šo QSO.
+Da quanti secondi prima	Cik sekundes pirms
+Secondi di audio prima della registrazione del QSO nel log.	Audio sekundes pirms QSO ierakstīšanas žurnālā.
+Fino a quanti secondi dopo	Līdz cik sekundēm pēc
+Spazio massimo per ogni log (GB)	Maksimālā vieta katram žurnālam (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Pārsniedzot šo vietu, tiek dzēsti šī žurnāla vecākie ieraksti.
 Schermo	Ekrāns
 Disegno software	Programmatiska zīmēšana
 Disegno software (PC/schede video vecchie)	Programmatiska zīmēšana (veci datori/videokartes)
@@ -781,6 +807,11 @@ Colore degli spazi	Brīvo vietu krāsa
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB vai #RRGGBB, piem., #3338B000 (caurspīdīgi zaļa).
 Spazio minimo CW/RTTY/digitali (Hz)	Minimālā vieta CW/RTTY/digitāli (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minimālā vieta SSB/AM/FM (Hz)
+Voci in SSB	Balsis SSB
+segnala «SSB?» dove il panadapter vede una voce	atzīmē «SSB?» tur, kur panadapteris redz balsi
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Skatās tikai spektru, neklausoties: vajag atvērtu panadapteri. Klikšķis uz atzīmes noskaņo raiduztvērēju uz šo frekvenci.
+Il segno SSB? svanisce dopo (s)	Atzīme SSB? pazūd pēc (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekundes kopš pēdējās balss; atgriežas, ja kāds atkal runā.
 Altri programmi	Citas programmas
 Messaggi UDP come N1MM	UDP ziņojumi kā N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo un spoti (QSO iet pa zemāk norādītajiem sūtīšanas ceļiem)
@@ -894,7 +925,7 @@ Regole di trasmissione	Raidīšanas noteikumi
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automātiski = pēc atvērto sacensību nolikuma un kategorijas (multi-single, multi-two, multi-multi).{0} Pārējie ieraksti uzspiež noteiktus noteikumus.
 Trasmettitore	Raidītājs
 Macro e messaggi vocali	Makro un balss ziņojumi
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0} makro  ·  * = mans izsaukuma signāls, ! = viņa izsaukuma signāls, # = kārtas numurs, {EXCH} = kontrolnumurs, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0} makro  ·  * = mans izsaukuma signāls, ! = viņa izsaukuma signāls, # = kārtas numurs, {EXCH} = kontrolnumurs, {LOG} = ierakstīt QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < ātrāk, > lēnāk
 A capo automatico	Automātiska jauna rinda
 A capo prima e dopo ogni macro RTTY (consigliato)	Jauna rinda pirms un pēc katra RTTY makro (ieteicams)
@@ -916,6 +947,8 @@ File WAV	WAV fails
 Il file scelto viene copiato nella cartella WAV: {0}	Izvēlētais fails tiek kopēts WAV mapē: {0}
 composta	salikta
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Salikta balss: pēc faila izsaukuma signāls tiek nosaukts pa burtiem ar mapes «voce» ierakstiem
+registra	ieraksta
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: taustiņš nosūta ziņojumu un ieraksta QSO (arī bez WAV faila, ja atvadas sakāt balsī)
 Scegli il file WAV	Izvēlieties WAV failu
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Izmēģinājuma atskaņošana noklusējuma skaņas kartē, bez PTT, ar šeit izvēlēto skaļumu, filtru un kompresoru
 Ascolto non riuscito: {0}	Atskaņošana neizdevās: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Burti, cipari, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	pēc klikšķa uz žurnāla, cilnēm vai kartes tie atgriežas izsaukuma signāla laukā
 Tasti rapidi	Īsinājumtaustiņi
 Informazioni e crediti	Informācija un pateicības
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — žurnāls HF un VHF sacensībām.\nBrīva programmatūra: GNU General Public License v3.0 vai jaunāka. Bez garantijas.\n\nPATEICĪBAS\n• RTTY dzinējs: IonoTTY, autors OK2ZAW (GPL-3). Dekoders C: DeepRTTY, autors e04, darbināts kā IonoSpotter (GPL-3).\n• CW dekoders: CWKey, autors IZ0JNY (GPL-3), līdzizstrādātājs IC8TEM; DeepCW tīkls, autors e04 (MIT).\n• Rotatori un CALL3: idejas un draiveri no YA-ROT, autors IC8TEM (GPL-3).\n• CAT un rotatori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (publiskais īpašums / MIT-0).\n• Trokšņu slāpēšana SSB: RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Saskarne: Avalonia (MIT). Fonti: Inter un Roboto Mono (SIL Open Font License).\n• Sacensību noteikumi: no rīkotāju oficiālajiem nolikumiem (skat. docs/CONTEST.md).\n• Iedvesma: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Pateicības: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nAr atzīmi 'jāpārbauda' norādītie apraksti pirms lietošanas sacensībās jāsalīdzina ar oficiālo nolikumu.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — žurnāls HF un VHF sacensībām.\nBrīva programmatūra: GNU General Public License v3.0 vai jaunāka. Bez garantijas.\n\nPATEICĪBAS\n• RTTY dzinējs: IonoTTY, autors OK2ZAW (GPL-3). Dekoders C: DeepRTTY, autors e04, darbināts kā IonoSpotter (GPL-3).\n• CW dekoders: CWKey, autors IZ0JNY (GPL-3), līdzizstrādātājs IC8TEM; DeepCW tīkls, autors e04 (MIT).\n• Rotatori un CALL3: idejas un draiveri no YA-ROT, autors IC8TEM (GPL-3).\n• CAT un rotatori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (publiskais īpašums / MIT-0).\n• Trokšņu slāpēšana SSB: RNNoise 0.1.1, autori Jean-Marc Valin, Xiph.Org un Mozilla (BSD-3-Clause, fails RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kartes: Natural Earth (sabiedriskais īpašums). Call area: IC8TEM YA-PROP (GPL-3) un Tim Makins EI8IC vietne.\n• Saskarne: Avalonia (MIT). Fonti: Inter un Roboto Mono (SIL Open Font License).\n• Sacensību noteikumi: no rīkotāju oficiālajiem nolikumiem (skat. docs/CONTEST.md).\n• Iedvesma: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Pateicības: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nAr atzīmi 'jāpārbauda' norādītie apraksti pirms lietošanas sacensībās jāsalīdzina ar oficiālo nolikumu.
 RBN digitali	RBN digitālie
 Regolamenti cambiati	Mainītie nolikumi
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Pārbaude līdz šim nav veikta: Palīdzība › Pārbaudīt nolikumus tagad (pirmajā reizē tiek reģistrēts tikai sākuma stāvoklis).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Pogas etiķete
 File WAV (copiato nella cartella WAV)	WAV fails (tiek kopēts WAV mapē)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Izmēģinājuma atskaņošana noklusējuma skaņas kartē, bez PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mans izsaukuma signāls · ! = viņa izsaukuma signāls · # = kārtas numurs · {EXCH} = kontrolnumurs · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Ieraksta arī QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mans izsaukuma signāls · ! = viņa izsaukuma signāls · # = kārtas numurs · {EXCH} = kontrolnumurs · {LOG} = ierakstīt QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < ātrāk · > lēnāk
  · {CR} = a capo	 · {CR} = jauna rinda
 Tutte le macro…	Visi makro…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Problēmas nav atrastas.
 Tutte le bande	Visi diapazoni
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klikšķis: atlasa QSO žurnālā (dubultklikšķis žurnālā, lai to labotu)
 {0} s  bianco {1}%	{0} s  balts {1}%
+Dove mi sentono (RBN)	Kur mani dzird (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klasteris nav pieslēgts: sadaļā Iestatījumi › Tīkls izvēlieties mezglu ar RBN spotiem.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Pēdējās 15 minūtēs neviens skimeris jūs nav dzirdējis. Sauciet CQ ar CW vai RTTY un pārbaudiet, vai mezgls sūta RBN spotus.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimeri, kas jūs dzird pēdējās 15 minūtēs, un signāla stipruma mediāna; stabiņi ir pēdējās 3 stundas. Vienu un to pašu spotu skimeris atkārto tikai apmēram reizi 10 minūtēs.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} taust.)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter nosūta QSO posmam atbilstošo ziņojumu un beigās ieraksta. Izslēgts: Enter tikai ieraksta
+ESM acceso: Invio manda i messaggi e registra	ESM ieslēgts: Enter nosūta ziņojumus un ieraksta
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM izslēgts: Enter ieraksta QSO, kad kontrolnumurs ir pilnīgs
+scambio incompleto: messaggio non mandato e QSO non registrato	kontrolnumurs nepilnīgs: ziņojums nav nosūtīts un QSO nav ierakstīts
 In fonia chiedi i QTC a voce	Telefonijā QTC prasiet balsī
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Ar {2} vēl iespējami {0} — Ctrl+Z uztver, Shift+Alt+Q jautā «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: varat nodot {0} stacijai {1} — Ctrl+Z sagatavo sēriju
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Kopēt šīs sacensības stacijas žurn
 Invia tutto il log a Club Log	Sūtīt visu žurnālu uz Club Log
 Invia tutto il log a QLog	Sūtīt visu žurnālu uz QLog
 Verifica del regolamento…	Nolikuma pārbaude…
+Statistiche e verifica dei log…	Statistika un žurnālu pārbaude…
 Esci	Iziet
 Modifica	Rediģēt
 Annulla ultima modifica al log	Atsaukt pēdējo žurnāla izmaiņu
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Pašreizējā QSO piezīme…
 Mappa nei contest VHF: {0} — cambia	Karte VHF sacensībās: {0} — mainīt
 Visualizza	Skats
 Moltiplicatori per banda e per modo…	Reizinātāji pa diapazoniem un režīmiem…
+Aperture di banda (dagli spot)…	Diapazonu atvēršanās (pēc spotiem)…
+Dove mi sentono (RBN)…	Kur mani dzird (RBN)…
 Ore di attività e pause…	Darbības stundas un pārtraukumi…
 Andamento del rate…	Tempa gaita…
 Band map: mostra / nascondi	Bandmap: rādīt / slēpt
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Labot atlasīto QSO
 Cancella QTC selezionato	Dzēst atlasīto QTC
 Conta di nuovo il QSO selezionato	Atkal skaitīt atlasīto QSO
 Non contare il QSO selezionato (X-QSO)	Neskaitīt atlasīto QSO (X-QSO)
+■ Ferma il riascolto	■ Apturēt noklausīšanos
+▶ Riascolta questo QSO	▶ Noklausīties šo QSO
+Apri la cartella delle registrazioni	Atvērt ierakstu mapi
    (non previsto dal regolamento: QSO a 0 punti)	   (nolikumā nav paredzēts: QSO par 0 punktiem)
 Tema	Tēma
   (scuro)	  (tumša)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY un audio
 Cluster, rete e multi-operatore	Klasteris, tīkls un vairāki operatori
 Panadapter e skimmer	Panadapteris un skimmeris
 Contest, salvataggio e avvio	Sacensības, saglabāšana un palaišana
+Tutti gli spot e la band map	Visi spoti un band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Detalizēts žurnāls ieslēgts: atkārtojiet problēmu, pēc tam Palīdzība › Izveidot diagnostikas failu
 Registro dettagliato spento	Detalizēts žurnāls izslēgts
 Cancella il registro	Dzēst žurnālu
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Pievienot pārtraukumu
 Modifica pausa	Labot pārtraukumu
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Sākums un beigas UTC, atdalīti ar domuzīmi: «dd/mm hh:mm - dd/mm hh:mm» (var arī tikai «hh:mm - hh:mm»). Tukšas beigas = pārtraukums turpinās. Aiz semikola var pievienot piezīmi.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Pārtraukums nav derīgs: rakstiet «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	Diapazonu atvēršanās (pēc spotiem)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Klasteris nav pieslēgts: bez spotiem nav ko rādīt.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Trūkst stacijas izsaukuma signāla: nav zināms, no kura kontinenta klausāties.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Dažādas stacijas, kas dzirdētas no {0} pēdējās 10 minūtēs; stabiņi ir pēdējās 3 stundas. Izcelts: diapazons atvērts (vismaz {1} stacijas).
 Elenco	Saraksts
 Tara qui	Kalibrēt šeit
 Riapri	Atvērt no jauna
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Temps: pēd
 Ingrandisci (anche Ctrl + rotella)	Tuvināt (arī Ctrl + peles ritenītis)
 Riduci (anche Ctrl + rotella)	Tālināt (arī Ctrl + peles ritenītis)
 Filtri	Filtri
+Mostra i collegati sulla loro frequenza	Rādīt sastrādātās stacijas to frekvencē
+Tieni i collegati per	Sastrādātās stacijas paturēt
+30 minuti	30 minūtes
+1 ora	1 stunda
+2 ore	2 stundas
+tutto il contest	visas sacensības
+Segnala le voci viste sul panadapter (SSB?)	Atzīmēt panadapterī redzētās balsis (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Brīdināt, kad mani ievieto spotā (arī ar nepareizu frekvenci vai izsaukuma signālu)
+Scarta gli spot FT8 e FT4	Atmest FT8 un FT4 spotus
 Nascondi i doppi	Slēpt atkārtotos
 Nascondi i già collegati (banda e modo)	Slēpt jau strādātos (diapazons un režīms)
 Solo moltiplicatori	Tikai reizinātāji
@@ -1852,6 +1914,39 @@ Radio remota	Attālais raiduztvērējs
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Skaņotājs: raiduztvērējs par to neziņo, vai serveris ir vecāks par 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Antenas skaņotājs ieslēgts: klikšķiniet, lai atslēgtu
 Accordatore d'antenna escluso: clic per inserirlo	Antenas skaņotājs atslēgts: klikšķiniet, lai ieslēgtu
+Il contest aperto	Atvērtās sacensības
+Una cartella di log (Cabrillo, EDI, .yalog)	Žurnālu mape (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	2–4 vienu un to pašu sacensību žurnālu salīdzinājums (jūsu vai citu)
+Una pagina per ogni stazione	Lapa katrai stacijai
+Crea le pagine	Izveidot lapas
+Apri la pagina	Atvērt lapu
+Statistiche e verifica dei log	Statistika un žurnālu pārbaude
+Riconosci dai log	Noteikt pēc žurnāliem
+Scegli…	Izvēlēties…
+Cartella coi log del contest	Mape ar sacensību žurnāliem
+Cartella dei log:	Žurnālu mape:
+Contest:	Sacensības:
+Inizio del contest (UTC):	Sacensību sākums (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Tukšs = QSO ārpus sacensību laika netiek pārbaudīti.
+Differenza d'orario (min):	Laika starpība (min):
+Ammessa fra i due log.	Pieļaujamā starp abiem žurnāliem.
+Penalità per QSO errato:	Sods par kļūdainu QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Papildus atņemtie punkti, kā šī QSO punktu reizinājums.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Katrs QSO tiek meklēts korespondenta žurnālā. Pārskati ar kļūdām nonāk mapē «rapporti-privati»: nepublicējiet to, nosūtiet katram viņa pārskatu.
+Scegli i log…	Izvēlēties žurnālus…
+Da 2 a 4 log dello stesso contest	No 2 līdz 4 vienu un to pašu sacensību žurnāliem
+Log da confrontare:	Salīdzināmie žurnāli:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Piemēram, jūsu pagājušā gada žurnāls vai drauga žurnāls.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Lapā ir salīdzināto žurnālu izsaukuma signāli un laiki: ja tie nav jūsu, publicējiet to tikai ar to autoru piekrišanu.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Lapas atveras arī bez interneta un ir ievietojamas tādas, kādas ir, jebkurā tīmekļa vietnē. Tajās nav e-pasta adrešu, adrešu vai precīzu lokatoru, tikai kvadrāts (JN70).
+Scegli almeno due log.	Izvēlieties vismaz divus žurnālus.
+Confronto dei log in corso…	Notiek žurnālu salīdzināšana…
+Pagina pronta: {0}. {1}.	Lapa gatava: {0}. {1}.
+Scegli prima la cartella dei log.	Vispirms izvēlieties žurnālu mapi.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Nederīgs sākuma datums: rakstiet to kā 2027-01-09 12:00.
+Controllo dei log in corso…	Notiek žurnālu pārbaude…
+Pagina pronta: {0} QSO.	Lapa gatava: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Lapas gatavas: žurnāli {0}, QSO {1}, anulēti {2}. {3}.
 Il contest è iniziato	Sacensības ir sākušās
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Žurnālā {0} pirms sākuma ({1} UTC).\n\nJa tos arhivē, tie pazūd no žurnāla un kārtas numurs atkal sākas no 001. Pilna žurnāla kopija paliek diskā blakus oriģinālam. Pēc sākuma veiktie QSO paliek žurnālā ar jau noraidīto numuru.
 c'è 1 QSO fatto	ir 1 QSO, kas veikts
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Rokasgrāmata: nodaļa par šo paneli
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klikšķis pa vidu starp abām līnijām = noskaņošana (AFC ±60 Hz robežās) · klikšķis uz toņa = to izslēdz, ja uz tā ir QRM (vēlreiz vai centrā = atjauno) · labais klikšķis = HAM toņi · peles ritenītis = platums · Ctrl+ritenītis = spilgtums · Shift+ritenītis = kontrasts
 in ascolto	klausās
 non collegabile	nav strādājams
+{0} m: fino alle {1} ({2})	{0} m: līdz {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: pauze līdz {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (diena vēl jānosaka)
 {0} (passata)	{0} (pagājis)
 solo stazioni di {0}	tikai stacijas: {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (katram raidītājam)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Maksimālais diapazona maiņu skaits: {0} pulksteņa stundā{1}
  per trasmettitore	 katram raidītājam
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: ne vairāk kā {1} minūtes no pirmā QSO, tad {2} minūšu pauze; QSO citā diapazonā noslēdz sesiju
 Limiti provvisori: da confermare sul regolamento ufficiale	Pagaidu robežas: jāapstiprina pēc oficiālā nolikuma
-pausa	pārtraukums
 oltre le {0} pause ammesse	pārsniedz atļautos {0} pārtraukumus
 troppo corta (meno di {0} minuti)	pārāk īss (mazāk par {0} minūtēm)
 inizio	sākums
 prima del primo QSO	pirms pirmā QSO
 prima del primo QSO, troppo corta	pirms pirmā QSO, pārāk īss
-fine	beigas
 dopo l'ultimo QSO	pēc pēdējā QSO
 dopo l'ultimo QSO, troppo corta	pēc pēdējā QSO, pārāk īss
 pausa in corso, già valida	pārtraukums notiek, jau derīgs
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	rinda {0}: {1} nav MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	rinda {0}: QSO {1} {2} jau ir nosūtīts kā QTC
 unico, non in MASTER.SCP	unikāls, nav MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	nav MASTER.SCP (strādāts {0} reizes)
+simile a {0}, collegato {1} volte	līdzīgs {0}, sakari ar to: {1}
 unico (MASTER.SCP non caricato)	unikāls (MASTER.SCP nav ielādēts)
 zona {0} {1}, attesa {2} ({3})	zona {0} {1}, gaidīta {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, pārējos QSO {2}
 sezione {0}, attesa {1} ({2})	sekcija {0}, gaidīta {1} ({2})
 {0} {1} non in elenco	{0} {1} nav sarakstā
 sezione	sekcija
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategorija: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategorija «{0}» neatbilst nevienai šo sacensību kategorijai: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Raidītā jauda {0} W, kategorija {1} (maks. {2} W): pārbaudiet jaudu stacijas datos vai kategoriju ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	Neatļauti QSO: {0}: {1} (piem., {2}).
+{0} QSO da controllare: {1} (es. {2}).	Pārbaudāmi QSO: {0}: {1} (piem., {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO ārpus segmenta: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Darbība: {0} stundas{1}, pārtraukumi, kas ilgst vismaz {3} minūtes: {2}{4}.
  su {0} ammesse	 no atļautajām {0}
 , {0} periodi di attività	, darbības periodi: {0}
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: ievērotas {1} minūšu sesijas un {2} minūšu pauzes.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO obligātās {2} minūšu pauzes laikā (piem., {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Viens operators: {0} QSO, kas vienas minūtes laikā mijas starp diviem diapazoniem, it kā raidītu divos diapazonos vienlaikus (piem., {1}). Viens operators var mainīt diapazonu, kad vēlas, bet strādā tikai vienā diapazonā reizē.
 Regola dei 10 minuti rispettata.	10 minūšu kārtula ievērota.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 minūšu kārtula: {0} QSO citā diapazonā pirms 10 minūtēm (piem., {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Vairāk nekā {0} diapazona mai
  entro {0} giorni dalla fine	 {0} dienu laikā pēc beigām
 Invio del log ({0}): {1} {2}.{3}	Žurnāla iesūtīšana ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	nolikumā neatļauts QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m obligātā pauzē līdz {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz ārpus sacensībām
 {0} ammesso solo in {1}	{0} atļauts tikai: {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} vajadzētu raidīt kārtas numuru, nevis «{1}» — pieņemts, kā rakstīts
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC reizinātājs netiek atbalstī
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact ar attāluma tabulu nav konvertēts ({0}): iestatīts IARU aprēķins pēc km, jāpārbauda.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: ieraksts nav konvertēts '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact nav konvertēts: {0}. Lietots 1 punkts.
+Password	Parole
 Riga {0}: QTC non valido	Rinda {0}: QTC nav derīgs
 QSO con troppo pochi campi	QSO ar pārāk maz laukiem
 data/ora non valida	datums/laiks nav derīgs
 nominativo corrispondente non trovato	korespondenta izsaukuma signāls nav atrasts
 Nota	Piezīme
 2 cifre (fonia)	2 cipariem (telefonija)
-3 cifre (CW)	3 cipariem (CW)
+3 cifre (CW, RTTY)	3 cipariem (CW, RTTY)
 {0} cifre	{0} cipariem
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	režīma kods {0} prasa raidīto RST ar {1} un saņemto ar {2}, bet žurnālā ir «{3}» un «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Stacijas lokators diapazonos atšķiras ({0}): IARU 1. reģiona sacensībās visu laiku strādā no viena lokatora.
 Nominativo della stazione diverso fra le bande ({0}).	Stacijas izsaukuma signāls diapazonos atšķiras ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Lokators diapazonos atšķiras: {0}. Roboti žurnālus salīdzina: pārbaudiet, kurš ir pareizs.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Gandrīz tāds pats kā {0}, ar ko sakars no tā paša lokatora {1}: viens no abiem nokopēts nepareizi?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Pirms QSO trūkst rindas «[Remarks]»: daži roboti to prasa pat tukšu.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Tukšas rindas galvenes iekšienē: daži roboti pie tām apstājas.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Rindas, kas garākas par 75 rakstzīmēm ({0}): formāts atļauj 75, pārējais var pazust.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Rakstzīmes, ko fails nevar saturēt ({0}), rindas {1}: tās kļūst par «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Burti ar diakritiskajām zīmēm vai īpašas zīmes rindās {0}: daži roboti tās nolasa slikti, labāk bez tām.
+«{0}» compare {1} volte nell'intestazione.	«{0}» galvenē parādās {1} reizes.
+Parole chiave non previste nell'intestazione: {0}.	Neparedzēti atslēgvārdi galvenē: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Galvenes secība atšķiras no formāta («{0}» aiz «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Trūkst pirmās rindas «[REG1TEST;1]»: robots failu neatpazīst.
 Manca il nominativo della stazione (PCall).	Trūkst stacijas izsaukuma signāla (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Stacijas izsaukuma signāls «{0}» nav derīgs (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Tukšs izsaukuma signāls.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» neizskatās pēc izsaukuma signāla.
 QSO con il proprio nominativo.	QSO ar savu izsaukuma signālu.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Izsaukuma signāls «{0}» izskatās pēc lokatora: vai lauki nav samainīti?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} rakstzīmju izsaukuma signāls: formāts atļauj 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Nekad neredzēts izsaukuma signāls; no {0} zināms {1}: nokopēts nepareizi?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Neatzīmēts atkārtojums: ar {0} šajā diapazonā jau strādāts {1}. Robots to noņem un var piešķirt soda punktus.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Atkārtots (jau {0}), atzīmēts ar D un 0 punktiem: kārtībā.
 Doppio con punti: deve valere 0.	Atkārtots ar punktiem: jābūt 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Attālums {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Attālums {0} km ir neparasts diapazonam {1}: pārbaudiet lokatoru {2}.
 Punti scritti {0}, ricalcolati {1}.	Ierakstītie punkti {0}, pārrēķinātie {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokators {0} nekad nav redzēts stacijai {1}: parasti ir {2} ({3} reizes no {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokators žurnālā {0}, datubāzēs {1}: iespējama uztveršanas kļūda.
  (quadrato diverso)	 (cits kvadrāts)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frekvence {0} kHz ir ārpus visiem radioamatieru diapazoniem.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP uz {
 Indirizzo UDP non valido.	UDP adrese nav derīga.
 Log di QLog trovato: {0} (schema {1}).	QLog žurnāls atrasts: {0} (shēma {1}).
 Locatore non valido: {0}	Lokators nav derīgs: {0}
+fuori dall'orario del contest	ārpus sacensību laika
+banda non prevista dal contest	sacensībās neparedzēts diapazons
+QSO col proprio nominativo	QSO ar savu izsaukuma signālu
+{0}: scritto {1}, trasmesso {2}	{0}: ierakstīts {1}, pārraidīts {2}
+confermato	apstiprināts
+non verificabile	nav pārbaudāms
+nominativo errato	nepareizs izsaukuma signāls
+scambio errato	nepareizs kontrolnumurs
+non nell'altro log	nav otrā žurnālā
+banda diversa	cits diapazons
+orario diverso	cits laiks
+non ammesso	nav atļauts
+{0} — {1}: rapporto del controllo	{0} — {1}: pārbaudes pārskats
+QSO nel log: {0}	QSO žurnālā: {0}
+Punteggio dichiarato: {0}	Pieteiktais rezultāts: {0}
+Punteggio ricalcolato: {0}	Pārrēķinātais rezultāts: {0}
+Punteggio dopo il controllo: {0}	Rezultāts pēc pārbaudes: {0}
+QSO annullati: {0} ({1} %)	Anulētie QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Jūsu izsaukuma signāls, ko citi nokopējuši nepareizi
+Caratteri CW copiati male (trasmesso → scritto)	Nepareizi uztvertās CW zīmes (raidīts → ierakstīts)
+Righe del log non lette	Nenolasītās žurnāla rindas
+{0}: manca il nominativo della stazione	{0}: trūkst stacijas izsaukuma signāla
+{0}: {1} ha un altro log, vale {2}	{0}: {1} ir vēl viens žurnāls, derīgs ir {2}
+Banda «{0}» non riconosciuta	Neatpazīts diapazons «{0}»
+QSO {0}: data/ora non valida	QSO {0}: nederīgs datums vai laiks
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nav neviena nolasāma žurnāla (Cabrillo, EDI vai .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Sacensības nav atpazītas ({0}): izvēlieties tās sarakstā.
+è di un altro contest ({0})	ir no citām sacensībām ({0})
+è di un'altra data ({0})	ir no cita datuma ({0})
+{0}: {1} righe non lette	{0}: nenolasītas rindas: {1}
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Trūkst IOTA saraksta (groups.json): salas kartē nebūs. To lejupielādē sadaļā Iestatījumi › Datubāzes.
+Per il confronto servono da 2 a 4 log leggibili.	Salīdzināšanai vajag no 2 līdz 4 nolasāmus žurnālus.
+I log sono di contest diversi: non si possono confrontare.	Žurnāli ir no dažādām sacensībām: tos nevar salīdzināt.
+Confronto	Salīdzinājums
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Rezultātus pārrēķinājusi programma, bez žurnālu savstarpējās pārbaudes.
+Punteggio ora per ora	Rezultāts pa stundām
+QSO accumulati	Uzkrātie QSO
+QSO per banda	QSO pa diapazoniem
+Moltiplicatori per banda	Reizinātāji pa diapazoniem
+Moltiplicatori mancati	Palaistie garām reizinātāji
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Tie, ar kuriem sazinājusies vismaz viena cita stacija, ar laiku un izsaukuma signālu. Augšā tie, kuri ir visvairāk stacijām.
+Log ricevuti	Saņemtie žurnāli
+QSO nei log	QSO žurnālos
+Nominativi diversi	Dažādi izsaukuma signāli
+Paesi collegati	Sasniegtās valstis
+QSO verificati	Pārbaudītie QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Rezultāts pēc žurnālu krusteniskās pārbaudes; blakus pieteiktais. Tas nav sacensību oficiālais rezultāts.
+Mappa dei collegamenti	Sakaru karte
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Aizpildīts: sakars ir. Tikai kontūra: sakars citā diapazonā. Velciet, lai pārvietotos; peles ritenītis vai divi pirksti, lai tuvinātu.
+QSO per ora	QSO pa stundām
+Tutti i log insieme, ore UTC	Visi žurnāli kopā, UTC stundas
+Le prime cinque stazioni	Pirmās piecas stacijas
+Paesi più collegati	Biežāk sasniegtās valstis
+Caratteri CW copiati male	Nepareizi uztvertās CW zīmes
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	No visu žurnālu savstarpējās pārbaudes: raidītie izsaukuma signāli un kontrolnumuri un tas, kā tie ierakstīti.
+Moltiplicatori	Reizinātāji
+Ora migliore	Labākā stunda
+QSO più lontano	Tālākais QSO
+Ore UTC, senza doppi	UTC stundas, bez atkārtotajiem
+QSO per continente e banda	QSO pa kontinentiem un diapazoniem
+QSO per distanza	QSO pēc attāluma
+QSO più lontani	Tālākie QSO
+Controllo	Pārbaude
+Mostra come tabella	Rādīt kā tabulu
+Collegato su	Sakars ir
+Manca su	Trūkst
+Paesi DXCC	DXCC valstis
+Quadrati	Kvadrāti
+Percorsi	Trases
+Azimutale dalla stazione	Azimutāla no stacijas
+Proiezione	Projekcija
+Vista iniziale	Sākuma skats
+Sigla	Kods
+Moltiplicatore	Reizinātājs
+Paese	Valsts
+Dichiarato	Pieteikts
+Annullati	Anulēti
+Rivedi il contest	Atkārtot sacensību gaitu
+Pausa	Pauze
+Ora UTC	UTC laiks
+Trasmesso	Raidīts
+Scritto	Ierakstīts
+Volte	Reizes
+Solo suoi	Tikai savi
+Pause ≥ 30 min	Pārtraukumi ≥ 30 min
+Manca a	Trūkst stacijai
+Collegato da	Sazinājušies
+Chiaro / scuro	Gaišs / tumšs
+Pagina creata con	Lapa izveidota ar
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Krasta līnijas un robežas: Natural Earth. Valstis: AD1C cty.dat. Call area: EI8IC un YA-PROP. Rajons noteikts pēc izsaukuma signāla.
 l'amplificatore non copre i {0}	pastiprinātājs neaptver {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} pastiprinātājam izslēgts (Iestatījumi › Raiduztvērējs)
 frequenza fuori dalle bande radioamatoriali	frekvence ārpus radioamatieru diapazoniem
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Savienots ar {0}:{1}
 Connessione chiusa dal server	Serveris aizvēra savienojumu
 Errore: {0}	Kļūda: {0}
 proposto	piedāvāts
-confermato	apstiprināts
 fatto	notika
 scaduto	beidzies
 tqsl non parte	tqsl nestartē
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	VHF moduļa iestatījumi
 automatica (dalla banda)	automātiski (pēc diapazona)
 Collega all'avvio	Pieslēgties palaišanas laikā
+Riconosci le frequenze annunciate nei messaggi	Atpazīt ziņojumos paziņotās frekvences
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stacijas, kas uzraksta frekvenci, parādās panadapterī; jau sastrādātās pārvietojas band map. Izslēgts: tērzētavas teksts neko nepārvieto.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, ports 23000 (kā NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	ports 23001 (lauku protokols, kā KST4Contest)
 Quota geometrica (GAlt) se c'è	Ģeometriskais augstums (GAlt), ja ir
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta pārāk īss
 Master.dta: offset non valido nel bucket {0}	Master.dta: nederīga nobīde grupā {0}
 simulatore IC-7610	IC-7610 simulators
  ({0} utenti)	 ({0} lietotāji)
-Paese	Valsts
 Zona	Zona
 Contea	Apgabals
 Contea/Stato/DX	Apgabals/štats/DX
@@ -3248,7 +3453,6 @@ Rapporto	Raports
 Prefisso	Prefikss
 Regione	Reģions
 Distretto	Distrikts
-Quadrati	Kvadrāti
 Paese DXCC	DXCC valsts
 Anno	Gads
 Classe	Klase

@@ -130,13 +130,15 @@ public static class RotorPlanner
     public static double AngDiff(double a, double b) { double d = (a - b) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; }
 }
 
-public enum RotorAlarm { None, Stalled, TooLong }
+/// <summary>Repeated: il rotore non è partito e il comando è stato ripetuto (il giro continua).</summary>
+public enum RotorAlarm { None, Stalled, TooLong, Repeated }
 
 /// <summary>Un rotore acceso: apparecchio, configurazione, movimento in corso.</summary>
 public sealed class RotorUnit : IDisposable
 {
     readonly object _lock = new();
     double _command, _lastPos;
+    int _repeats;
     DateTime _started, _moved;
 
     public RotorUnit(RotorConfig config, IRotator rotator) { Config = config; Rotator = rotator; }
@@ -166,15 +168,17 @@ public sealed class RotorUnit : IDisposable
         lock (_lock)
         {
             _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN;
-            Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = "";
+            Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
-        _ = Rotator.SetAzimuthAsync(c).ContinueWith(t =>
-        {
-            var ex = t.Exception!.InnerException ?? t.Exception;
-            lock (_lock) { CommandError = ex.Message; Moving = false; }
-        }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+        Send(c);
         return RotorRefusal.None;
     }
+
+    void Send(double c) => _ = Rotator.SetAzimuthAsync(c).ContinueWith(t =>
+    {
+        var ex = t.Exception!.InnerException ?? t.Exception;
+        lock (_lock) { CommandError = ex.Message; Moving = false; }
+    }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
 
     public void Stop()
     {
@@ -186,9 +190,12 @@ public sealed class RotorUnit : IDisposable
     /// Controllo del movimento (una volta al secondo): arrivato, oppure STOP se la posizione non cambia per
     /// <paramref name="stallSec"/> o se il giro dura più di <paramref name="maxSec"/> (0 = controllo spento). Senza una posizione
     /// letta non si può giudicare: il giro si considera finito dopo il tempo massimo, senza allarme.
+    /// Se il rotore non parte (comando perso) il comando si ripete a un terzo e a due terzi del tempo di blocco: lo STOP arriva
+    /// comunque quando arrivava prima, un motore bloccato non resta alimentato di più.
     /// </summary>
     public RotorAlarm Tick(DateTime now, int stallSec, int maxSec)
     {
+        double? again = null;
         lock (_lock)
         {
             if (!Moving) return RotorAlarm.None;
@@ -203,13 +210,16 @@ public sealed class RotorUnit : IDisposable
                 // arrivato (molti controllori si fermano qualche grado prima)
                 Moving = false; Target = null; return RotorAlarm.None;
             }
-            if (double.IsNaN(_lastPos) || Math.Abs(p - _lastPos) >= 1) { _lastPos = p; _moved = now; }
+            if (double.IsNaN(_lastPos)) _lastPos = p;
+            else if (Math.Abs(p - _lastPos) >= 1) { _lastPos = p; _moved = now; _repeats = 2; }   // partito: da qui in poi non si ripete
             // apparecchio scollegato: la posizione è vecchia, non è un blocco del rotore
             if (Rotator.Status != DeviceStatus.Connected) { _moved = now; if (maxSec <= 0 || running <= maxSec) return RotorAlarm.None; }
             Alarm = maxSec > 0 && running > maxSec ? RotorAlarm.TooLong : stallSec > 0 && (now - _moved).TotalSeconds > stallSec ? RotorAlarm.Stalled : RotorAlarm.None;
-            if (Alarm == RotorAlarm.None) return Alarm;
-            Moving = false; Target = null;
+            if (Alarm != RotorAlarm.None) { Moving = false; Target = null; }
+            else if (stallSec >= 6 && _repeats < 2 && running >= stallSec * (_repeats + 1) / 3.0) { _repeats++; again = _command; }
         }
+        if (again is double c) { Send(c); return RotorAlarm.Repeated; }
+        if (Alarm == RotorAlarm.None) return Alarm;
         Rotator.Stop();
         return Alarm;
     }

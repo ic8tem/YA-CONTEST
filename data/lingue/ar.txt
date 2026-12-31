@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	بقي الجهاز على AM: أُع
 IOTA ({0} gruppi)	IOTA ({0} مجموعة)
 {0} — elenco IOTA assente (groups.json)	{0} — قائمة IOTA غير موجودة (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	قائمة IOTA غير موجودة: نزّل groups.json وdxcc_matches_one_iota.json من iota-world.org (Downloads) وضعهما في {0} — الإعدادات › قواعد البيانات
+fine	النهاية
+pausa	استراحة
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: بقيت دقيقتان، ثم توقف {1}
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: انتهت الجلسة، العودة عند {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: انتهى التوقف، الحزمة متاحة من جديد
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	انتهت ساعات النشاط ({0} h): اتصالات QSO من الآن قد لا تُحتسب — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	تبقّى {0} دقيقة نشاط من {1} ساعة — Ctrl+O للاستراحات
 Nessun QSO di prova da archiviare	لا توجد اتصالات QSO تجريبية للأرشفة
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (نسخة احتياطية: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: أُرسل {0} QSO عبر UDP (يتجاهل QLog بنفسه ما لديه منها)
 In trasmissione: QSY bloccato	أثناء الإرسال: QSY ممنوع
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	المسجّل يعمل: ملف صوتي لكل QSO، يُعاد سماعه بالزر الأيمن على السجل
+Registratore: {0}	المسجّل: {0}
+Audio del QSO non salvato: {0}	لم يُحفظ صوت الـ QSO: {0}
+L'audio di questo QSO è ancora in registrazione	صوت هذا الـ QSO ما زال قيد التسجيل
+Nessuna registrazione per questo QSO	لا يوجد تسجيل لهذا الـ QSO
+Sta trasmettendo: riascolta dopo	الجهاز يرسل الآن: أعد السماع بعد قليل
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	المخرج المختار هو المتجه إلى الجهاز: اختر سماعات الحاسوب من الإعدادات › الجهاز والـ keyer والصوت › الصوت
+Riascolto non riuscito: {0}	تعذرت إعادة السماع: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: عنوان الخادم ومنافذه ناقصة (الإعدادات › الجهاز › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: غير مقترن. الإعدادات › الجهاز › IP-TRX-CTRL: اكتب الرقم الذي يعرضه الخادم واضغط «إقران»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: الصوت في السماعات غير متاح (مكتبة yadenoise مفقودة)؛ الصوت يصل إلى مفككات الشفرة فقط
@@ -148,6 +161,7 @@ Rotore {0}: {1}	الدوّار {0}: {1}
 Rotore: {0}	الدوّار: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	دوّار المحطة البعيدة: يلزم الاتصال «IP-TRX-CTRL (خادم عن بُعد)» في الإعدادات › الجهاز
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	الدوّار {0}: أُوقف، الموضع لا يتغير منذ {1} ثانية. تحقق من المحرك والمكبح والهوائي
+Rotore {0}: non si muove, ripeto il comando	الدوّار {0}: لا يتحرك، أعيد إرسال الأمر
 Rotore {0}: fermato, gira da più di {1} secondi	الدوّار {0}: أُوقف، يدور منذ أكثر من {1} ثانية
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	الدوّار {0}: {1}° في قطاع محظور، أو أن الطريق يعبره
 Rotore {0}: {1}° è fuori dalla corsa	الدوّار {0}: {1}° خارج مدى الدوران
@@ -169,6 +183,11 @@ chiuso	مغلق
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: واجهة SDRplay API غير مثبتة (تُنزَّل من موقع SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: فعّل SDRplay في الإعدادات › الجهاز والـ keyer والصوت
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (الجهاز {1} dB، SDR {2} dB، التأخير {3} ms)
+Spot di questa stazione	spot هذه المحطة
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} أرسل لك spot على {1}، لكنك تنادي على {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} أرسل لك spot باسم {1} على {2}: نداء خاطئ، كرره أكثر
+L'RBN ti sente: {0} su {1}, {2} dB	الـ RBN يسمعك: {0} على {1}، {2} dB
+{0} ti ha spottato su {1} {2}	{0} أرسل لك spot على {1} {2}
 QSY non fatto: in trasmissione	لم يتم QSY: الإرسال جارٍ
 Sked con {0}	Sked مع {0}
 nessun rotore configurato	لا يوجد دوّار مُهيأ
@@ -319,8 +338,6 @@ Contest	المسابقة
 Banche dati	قواعد البيانات
 File di diagnosi salvato: {0}	حُفظ ملف التشخيص: {0}
 File di diagnosi non creato: {0}	لم يُنشأ ملف التشخيص: {0}
-Password	كلمة المرور
-Email	البريد الإلكتروني
 Salva {0}	حفظ {0}
 Salvato {0}	حُفظ {0}
 Importa log Cabrillo o ADIF nel contest aperto	استيراد سجل Cabrillo أو ADIF إلى المسابقة المفتوحة
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	يستمر الترقيم عند تغيير الحزمة.
 Per l'intestazione dei log	لترويسة السجلات
 Nome	الاسم
+Email	البريد الإلكتروني
 Club	النادي
 Operatori (multi-op)	المشغلون (تعدد المشغلين)
 Sezione del contest (file EDI)	قسم المسابقة (ملف EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	المزج (% من الصوت المنقّى)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = الصوت المنقّى فقط (الضجيج بين الكلمات −20…−25 dB، لكن مع الإشارات الضعيفة يضيع بعض الكلام)؛ 70 (موصى به) = الضجيج −10 dB دون فقدان الوضوح؛ 50 = −6 dB.
 Riserva audio (ms)	احتياطي الصوت (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	أعلى = فجوات أقل في الصوت لكن تأخير أكبر. 30 ms مناسبة في معظم الأحيان.
+Registratore dei QSO	مسجّل اتصالات QSO
+salva l'audio di ogni QSO, da riascoltare dal log	يحفظ صوت كل QSO لإعادة سماعه من السجل
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	يأخذ الصوت من المدخل أعلاه (أو من صوت الجهاز عبر الشبكة). ملفات WAV في مجلد بجانب السجل، نحو 0,4 MB لكل QSO. بالزر الأيمن على السجل: إعادة سماع هذا الـ QSO.
+Da quanti secondi prima	كم ثانية قبل
+Secondi di audio prima della registrazione del QSO nel log.	ثوانٍ من الصوت قبل تسجيل الـ QSO في السجل.
+Fino a quanti secondi dopo	حتى كم ثانية بعد
+Spazio massimo per ogni log (GB)	أقصى مساحة لكل سجل (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	عند تجاوز هذه المساحة تُحذف أقدم تسجيلات ذلك السجل.
 Schermo	الشاشة
 Disegno software	رسم برمجي
 Disegno software (PC/schede video vecchie)	رسم برمجي (حواسيب/بطاقات عرض قديمة)
@@ -781,6 +807,11 @@ Colore degli spazi	لون الفراغات
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB أو #RRGGBB، مثل #3338B000 (أخضر شفاف).
 Spazio minimo CW/RTTY/digitali (Hz)	أدنى فراغ CW/RTTY/رقمي (Hz)
 Spazio minimo SSB/AM/FM (Hz)	أدنى فراغ SSB/AM/FM (Hz)
+Voci in SSB	الأصوات في SSB
+segnala «SSB?» dove il panadapter vede una voce	وضع «SSB?» حيث يرصد الـ panadapter صوتًا
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	ينظر إلى الطيف فقط دون استماع: يلزم أن يكون الـ panadapter مفتوحًا. النقر على العلامة ينقل الجهاز إلى ذلك التردد.
+Il segno SSB? svanisce dopo (s)	تختفي العلامة SSB? بعد (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	الثواني منذ آخر صوت؛ تعود العلامة إذا تكلّم أحد من جديد.
 Altri programmi	برامج أخرى
 Messaggi UDP come N1MM	رسائل UDP مثل N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo والـ spot (تخرج اتصالات QSO من مسارات الإرسال أدناه)
@@ -894,7 +925,7 @@ Regole di trasmissione	قواعد الإرسال
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	تلقائية = بحسب لائحة المسابقة المفتوحة والفئة (multi-single، multi-two، multi-multi).{0} الخيارات الأخرى تفرض لائحة معينة.
 Trasmettitore	المرسِل
 Macro e messaggi vocali	الماكرو والرسائل الصوتية
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	ماكرو {0}  ·  * = ندائي، ! = نداؤه، # = الرقم التسلسلي، {EXCH} = التبادل، {WIPE}، {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	ماكرو {0}  ·  * = ندائي، ! = نداؤه، # = الرقم التسلسلي، {EXCH} = التبادل، {LOG} = يسجّل الـ QSO، {WIPE}، {SPOT}{1}
 , < più veloce, > più lento	، < أسرع، > أبطأ
 A capo automatico	سطر جديد تلقائي
 A capo prima e dopo ogni macro RTTY (consigliato)	سطر جديد قبل كل ماكرو RTTY وبعده (موصى به)
@@ -916,6 +947,8 @@ File WAV	ملف WAV
 Il file scelto viene copiato nella cartella WAV: {0}	يُنسخ الملف المختار إلى مجلد WAV: {0}
 composta	مركّب
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	الصوت المركّب: بعد الملف يُنطق النداء حرفًا حرفًا بتسجيلات مجلد «voce»
+registra	يسجّل
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: يرسل المفتاح الرسالة ويسجّل الـ QSO (حتى بدون ملف WAV، إذا قلت التحية بصوتك)
 Scegli il file WAV	اختر ملف WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	استماع تجريبي على بطاقة الصوت الافتراضية، بلا PTT، بمستوى الصوت والمرشح والضاغط المختارة هنا
 Ascolto non riuscito: {0}	تعذّر الاستماع: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	الأحرف والأرقام وEnter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	بعد نقرة على السجل أو الألسنة أو الخريطة تعود إلى حقل النداء
 Tasti rapidi	اختصارات لوحة المفاتيح
 Informazioni e crediti	معلومات واعتمادات
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — برنامج سجل لمسابقات HF وVHF.\nبرنامج حر: GNU General Public License v3.0 أو أحدث. بلا أي ضمان.\n\nالاعتمادات\n• محرك RTTY: IonoTTY من OK2ZAW (GPL-3). مفكك الشفرة C: DeepRTTY من e04، يعمل كما في IonoSpotter (GPL-3).\n• مفكك شفرة CW: CWKey من IZ0JNY (GPL-3)، بتطوير مشترك مع IC8TEM؛ شبكة DeepCW من e04 (MIT).\n• الدوّارات وCALL3: أفكار ومشغّلات من YA-ROT لـ IC8TEM (GPL-3).\n• CAT والدوّارات: Hamlib (LGPL-2.1).\n• الصوت: miniaudio (ملك عام / MIT-0).\n• تقليل الضوضاء في SSB: RNNoise 0.1.1 من Jean-Marc Valin وXiph.Org وMozilla (BSD-3-Clause، الملف RNNOISE-BSD.txt).\n• cty.dat: AD1C، www.country-files.com.\n• الواجهة: Avalonia (MIT). الخطوط: Inter وRoboto Mono (SIL Open Font License).\n• قواعد المسابقات: من اللوائح الرسمية للمنظمين (انظر docs/CONTEST.md).\n• الإلهام: QARTest (IK3QAR)، N1MM Logger+، CT (K1EA).\n• شكر وتقدير: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nالتعريفات المعلَّمة 'للتحقق' يجب مقارنتها باللائحة الرسمية قبل استخدامها في المسابقة.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — برنامج سجل لمسابقات HF وVHF.\nبرنامج حر: GNU General Public License v3.0 أو أحدث. بلا أي ضمان.\n\nالاعتمادات\n• محرك RTTY: IonoTTY من OK2ZAW (GPL-3). مفكك الشفرة C: DeepRTTY من e04، يعمل كما في IonoSpotter (GPL-3).\n• مفكك شفرة CW: CWKey من IZ0JNY (GPL-3)، بتطوير مشترك مع IC8TEM؛ شبكة DeepCW من e04 (MIT).\n• الدوّارات وCALL3: أفكار ومشغّلات من YA-ROT لـ IC8TEM (GPL-3).\n• CAT والدوّارات: Hamlib (LGPL-2.1).\n• الصوت: miniaudio (ملك عام / MIT-0).\n• تقليل الضوضاء في SSB: RNNoise 0.1.1 من Jean-Marc Valin وXiph.Org وMozilla (BSD-3-Clause، الملف RNNOISE-BSD.txt).\n• cty.dat: AD1C، www.country-files.com.\n• الخرائط: Natural Earth (ملك عام). مناطق النداء: YA-PROP من IC8TEM (GPL-3) وموقع Tim Makins EI8IC.\n• الواجهة: Avalonia (MIT). الخطوط: Inter وRoboto Mono (SIL Open Font License).\n• قواعد المسابقات: من اللوائح الرسمية للمنظمين (انظر docs/CONTEST.md).\n• الإلهام: QARTest (IK3QAR)، N1MM Logger+، CT (K1EA).\n• شكر وتقدير: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nالتعريفات المعلَّمة 'للتحقق' يجب مقارنتها باللائحة الرسمية قبل استخدامها في المسابقة.
 RBN digitali	RBN رقمي
 Regolamenti cambiati	اللوائح المتغيرة
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	لم يُجرَ أي فحص حتى الآن: مساعدة › افحص اللوائح الآن (في المرة الأولى يُسجَّل الوضع الابتدائي فقط).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	ماكرو {0} {1}
 Etichetta del pulsante	تسمية الزر
 File WAV (copiato nella cartella WAV)	ملف WAV (يُنسخ إلى مجلد WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	استماع تجريبي على بطاقة الصوت الافتراضية، بلا PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = ندائي · ! = نداؤه · # = الرقم التسلسلي · {EXCH} = التبادل · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	يسجّل الـ QSO أيضًا ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = ندائي · ! = نداؤه · # = الرقم التسلسلي · {EXCH} = التبادل · {LOG} = يسجّل الـ QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < أسرع · > أبطأ
  · {CR} = a capo	 · {CR} = سطر جديد
 Tutte le macro…	كل الماكرو…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	لم يُعثر على مشاكل.
 Tutte le bande	كل الحزم
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	نقرة: تحديد الـ QSO في السجل (نقر مزدوج على السجل لتعديله)
 {0} s  bianco {1}%	{0} s  أبيض {1}%
+Dove mi sentono (RBN)	أين يسمعونني (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	الكلاستر غير متصل: اختر في الإعدادات › الشبكة عقدة ترسل spot الخاصة بـ RBN.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	لم يسمعك أي skimmer في آخر 15 دقيقة. نادِ CQ بنمط CW أو RTTY وتأكد أن العقدة ترسل spot الخاصة بـ RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	الـ skimmer التي سمعتك في آخر 15 دقيقة وشدة الإشارة الوسيطة؛ الأعمدة هي آخر 3 ساعات. لا يكرر الـ skimmer الـ spot نفسه إلا كل 10 دقائق تقريبًا.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} ضغطة)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: يرسل Enter الرسالة المناسبة لمرحلة الـ QSO ويسجّل في النهاية. متوقف: Enter يسجّل فقط
+ESM acceso: Invio manda i messaggi e registra	ESM يعمل: Enter يرسل الرسائل ويسجّل
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM متوقف: Enter يسجّل الـ QSO عندما يكتمل التبادل
+scambio incompleto: messaggio non mandato e QSO non registrato	التبادل غير مكتمل: لم تُرسل الرسالة ولم يُسجّل الـ QSO
 In fonia chiedi i QTC a voce	في الصوت اطلب QTC بصوتك
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? ما زال ممكنًا {0} مع {2} — Ctrl+Z يستقبل، Shift+Alt+Q يطلب «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: يمكنك تمرير {0} إلى {1} — Ctrl+Z يجهّز السلسلة
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	نسخ هذه المسابقة إلى �
 Invia tutto il log a Club Log	إرسال السجل كله إلى Club Log
 Invia tutto il log a QLog	إرسال السجل كله إلى QLog
 Verifica del regolamento…	التحقق من اللائحة…
+Statistiche e verifica dei log…	إحصاءات السجلات والتحقق منها…
 Esci	خروج
 Modifica	تحرير
 Annulla ultima modifica al log	التراجع عن آخر تعديل في السجل
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	ملاحظة للـ QSO الجاري…
 Mappa nei contest VHF: {0} — cambia	الخريطة في مسابقات VHF: {0} — تغيير
 Visualizza	عرض
 Moltiplicatori per banda e per modo…	المضاعِفات حسب الحزمة والنمط…
+Aperture di banda (dagli spot)…	انفتاحات الحزم (من الـ spots)…
+Dove mi sentono (RBN)…	أين يسمعونني (RBN)…
 Ore di attività e pause…	ساعات النشاط والاستراحات…
 Andamento del rate…	تطوّر الـ rate…
 Band map: mostra / nascondi	Band map: إظهار / إخفاء
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	تعديل QSO المحدد
 Cancella QTC selezionato	حذف QTC المحدد
 Conta di nuovo il QSO selezionato	إعادة احتساب الـ QSO المحدد
 Non contare il QSO selezionato (X-QSO)	عدم احتساب الـ QSO المحدد (X-QSO)
+■ Ferma il riascolto	■ إيقاف إعادة السماع
+▶ Riascolta questo QSO	▶ إعادة سماع هذا الـ QSO
+Apri la cartella delle registrazioni	فتح مجلد التسجيلات
    (non previsto dal regolamento: QSO a 0 punti)	   (غير منصوص عليه في اللائحة: QSO بـ 0 نقاط)
 Tema	السمة
   (scuro)	  (داكنة)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW وRTTY والصوت
 Cluster, rete e multi-operatore	الكلستر والشبكة وتعدد المشغّلين
 Panadapter e skimmer	البانادابتر والسكيمر
 Contest, salvataggio e avvio	المسابقة والحفظ وبدء التشغيل
+Tutti gli spot e la band map	كل الـ spots والـ band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	سجل تفصيلي مفعّل: كرّر المشكلة ثم مساعدة › إنشاء ملف تشخيص
 Registro dettagliato spento	سجل تفصيلي متوقف
 Cancella il registro	امسح السجل
@@ -1458,6 +1507,10 @@ Aggiungi pausa	إضافة استراحة
 Modifica pausa	تعديل استراحة
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	البداية والنهاية بتوقيت UTC، تفصل بينهما شرطة: «dd/mm hh:mm - dd/mm hh:mm» (أو «hh:mm - hh:mm» فقط). نهاية فارغة = استراحة جارية. بعد فاصلة منقوطة (;) ملاحظة اختيارية.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	استراحة غير صالحة: اكتب «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	انفتاحات الحزم (من الـ spots)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	الكلاستر غير متصل: بدون spots لا يوجد ما يُعرض.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	نداء المحطة ناقص: لا يُعرف من أي قارة تستمع.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	المحطات المختلفة التي سمعها {0} في آخر 10 دقائق؛ الأعمدة هي آخر 3 ساعات. المميَّز: الحزمة مفتوحة ({1} محطات على الأقل).
 Elenco	القائمة
 Tara qui	عاير هنا
 Riapri	أعد الفتح
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate آخر
 Ingrandisci (anche Ctrl + rotella)	تكبير (أيضًا Ctrl + العجلة)
 Riduci (anche Ctrl + rotella)	تصغير (أيضًا Ctrl + العجلة)
 Filtri	المرشحات
+Mostra i collegati sulla loro frequenza	إظهار المحطات المتصل بها على ترددها
+Tieni i collegati per	إبقاء المحطات المتصل بها لمدة
+30 minuti	30 دقيقة
+1 ora	ساعة واحدة
+2 ore	ساعتان
+tutto il contest	المسابقة كلها
+Segnala le voci viste sul panadapter (SSB?)	الإشارة إلى الأصوات المرصودة على الـ panadapter (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	التنبيه عندما يُرسَل spot لي (حتى بتردد أو نداء خاطئ)
+Scarta gli spot FT8 e FT4	تجاهل spots FT8 وFT4
 Nascondi i doppi	إخفاء المكررات
 Nascondi i già collegati (banda e modo)	إخفاء من اتُّصل بهم (الحزمة والنمط)
 Solo moltiplicatori	المضاعِفات فقط
@@ -1852,6 +1914,39 @@ Radio remota	الجهاز البعيد
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	الموالف: الجهاز لا يعلن عنه، أو أن الخادم أقدم من 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	موالف الهوائي مفعّل: انقر لاستبعاده
 Accordatore d'antenna escluso: clic per inserirlo	موالف الهوائي مستبعد: انقر لتفعيله
+Il contest aperto	المسابقة المفتوحة
+Una cartella di log (Cabrillo, EDI, .yalog)	مجلد سجلات (Cabrillo، EDI، .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	مقارنة بين 2–4 سجلات للمسابقة نفسها (سجلاتك أو سجلات غيرك)
+Una pagina per ogni stazione	صفحة لكل محطة
+Crea le pagine	إنشاء الصفحات
+Apri la pagina	فتح الصفحة
+Statistiche e verifica dei log	إحصاءات السجلات والتحقق منها
+Riconosci dai log	التعرّف من السجلات
+Scegli…	اختيار…
+Cartella coi log del contest	مجلد سجلات المسابقة
+Cartella dei log:	مجلد السجلات:
+Contest:	المسابقة:
+Inizio del contest (UTC):	بداية المسابقة (UTC):
+Vuoto = i QSO fuori orario non si controllano.	فارغ = لا تُفحص اتصالات QSO خارج الوقت.
+Differenza d'orario (min):	فرق التوقيت (دقيقة):
+Ammessa fra i due log.	المسموح به بين السجلين.
+Penalità per QSO errato:	عقوبة الـ QSO الخاطئ:
+Punti tolti in più, in multipli di quelli del QSO.	نقاط تُخصم إضافةً، بمضاعفات نقاط الـ QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	يُبحث عن كل QSO في سجل المراسل. التقارير التي فيها الأخطاء توضع في المجلد «rapporti-privati»: لا تنشره، بل أرسل لكل محطة تقريرها.
+Scegli i log…	اختر السجلات…
+Da 2 a 4 log dello stesso contest	من 2 إلى 4 سجلات للمسابقة نفسها
+Log da confrontare:	السجلات المراد مقارنتها:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	مثلًا سجلك من العام الماضي، أو سجل أحد الأصدقاء.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	تحتوي الصفحة على نداءات وأوقات من السجلات المقارَنة: إن لم تكن سجلاتك، فلا تنشرها إلا بموافقة أصحابها.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	تُفتح الصفحات حتى بدون إنترنت وتوضع كما هي على أي استضافة ويب. لا تحتوي على بريد إلكتروني ولا عناوين ولا محددات موقع دقيقة، فقط المربع (JN70).
+Scegli almeno due log.	اختر سجلين على الأقل.
+Confronto dei log in corso…	تجري مقارنة السجلات…
+Pagina pronta: {0}. {1}.	الصفحة جاهزة: {0}. {1}.
+Scegli prima la cartella dei log.	اختر مجلد السجلات أولًا.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	تاريخ البداية غير صالح: اكتبه مثل 2027-01-09 12:00.
+Controllo dei log in corso…	جارٍ التحقق من السجلات…
+Pagina pronta: {0} QSO.	الصفحة جاهزة: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	الصفحات جاهزة: {0} سجل، {1} QSO، {2} ملغى. {3}.
 Il contest è iniziato	بدأت المسابقة
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	في السجل {0} قبل البداية ({1} UTC).\n\nعند أرشفتها تخرج من السجل ويبدأ الرقم التسلسلي من 001 من جديد. تبقى نسخة كاملة من السجل على القرص بجوار الأصل. اتصالات QSO بعد البداية تبقى في السجل بالرقم الذي أُرسل فعلًا.
 c'è 1 QSO fatto	يوجد QSO واحد أُجري
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	الدليل: الفصل الخاص بهذ�
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	نقرة في منتصف المسافة بين الأثرين = توليف (AFC ضمن ±60 Hz) · نقرة على نغمة = استبعادها إذا كان فيها QRM (مرة أخرى أو في الوسط = استعادتها) · الزر الأيمن = نغمات HAM · العجلة = العرض · Ctrl+العجلة = السطوع · Shift+العجلة = التباين
 in ascolto	قيد الاستماع
 non collegabile	لا يمكن الاتصال بها
+{0} m: fino alle {1} ({2})	{0} m: حتى {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: توقف حتى {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (اليوم لم يُحدَّد)
 {0} (passata)	{0} (انقضت)
 solo stazioni di {0}	محطات {0} فقط
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (لكل مرسِل)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	الحد الأقصى لتغييرات الحزمة: {0} لكل ساعة من ساعات اليوم{1}
  per trasmettitore	 لكل مرسِل
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: {1} دقيقة على الأكثر من أول QSO، ثم توقف {2} دقيقة؛ أي QSO على حزمة أخرى يُنهي الجلسة
 Limiti provvisori: da confermare sul regolamento ufficiale	حدود مؤقتة: يجب تأكيدها من اللائحة الرسمية
-pausa	استراحة
 oltre le {0} pause ammesse	زيادة على الاستراحات المسموح بها ({0})
 troppo corta (meno di {0} minuti)	قصيرة جدًا (أقل من {0} دقيقة)
 inizio	البداية
 prima del primo QSO	قبل أول QSO
 prima del primo QSO, troppo corta	قبل أول QSO، قصيرة جدًا
-fine	النهاية
 dopo l'ultimo QSO	بعد آخر QSO
 dopo l'ultimo QSO, troppo corta	بعد آخر QSO، قصيرة جدًا
 pausa in corso, già valida	استراحة جارية، صالحة من الآن
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	السطر {0}: {1} ليس في MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	السطر {0}: الـ QSO {1} {2} أُرسل من قبل كـ QTC
 unico, non in MASTER.SCP	فريد، ليس في MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	ليس في MASTER.SCP (اتُّصل به {0} مرة)
+simile a {0}, collegato {1} volte	يشبه {0}، اتُّصل به {1} مرات
 unico (MASTER.SCP non caricato)	فريد (لم يُحمَّل MASTER.SCP)
 zona {0} {1}, attesa {2} ({3})	منطقة {0} {1}، المتوقعة {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}، وفي اتصالات QSO الأخرى {2}
 sezione {0}, attesa {1} ({2})	القسم {0}، المتوقع {1} ({2})
 {0} {1} non in elenco	{0} {1} ليس في القائمة
 sezione	القسم
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	الفئة: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	الفئة «{0}» لا تطابق أي فئة في هذه المسابقة: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	القدرة المرسَلة {0} W، والفئة {1} (الأقصى {2} W): راجع القدرة في بيانات المحطة أو الفئة ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO غير مسموح بها: {1} (مثل {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO يجب التحقق منها: {1} (مثل {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO خارج المقطع: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	النشاط: {0} ساعة{1}، {2} استراحات من {3} دقيقة على الأقل{4}.
  su {0} ammesse	 من {0} مسموح بها
 , {0} periodi di attività	، {0} فترات نشاط
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: تم احترام جلسات مدتها {1} دقيقة وتوقفات مدتها {2}.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO خلال التوقف الإلزامي ومدته {2} دقيقة (مثل {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	مشغّل واحد: {0} QSO تتناوب بين حزمتين في الدقيقة نفسها، كأن الإرسال جرى على حزمتين معًا (مثل {1}). يمكن للمشغّل الواحد تغيير الحزمة متى شاء، لكن حزمة واحدة في كل مرة.
 Regola dei 10 minuti rispettata.	قاعدة الـ 10 دقائق محترمة.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	قاعدة الـ 10 دقائق: {0} QSO على حزمة أخرى قبل مرور 10 دقائق (مثل {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	أكثر من {0} تغييرا�
  entro {0} giorni dalla fine	 خلال {0} أيام من النهاية
 Invio del log ({0}): {1} {2}.{3}	إرسال السجل ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	اللائحة لا تسمح بهذا الـ QSO
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m في توقف إلزامي حتى {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz خارج المسابقة
 {0} ammesso solo in {1}	{0} مسموح به فقط في {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} يُفترض أن يرسل الرقم التسلسلي لا «{1}» — قُبل كما كُتب
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	مضاعِف UDC غير مدعوم
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact بجدول مسافات لم يُحوَّل ({0}): ضُبط الحساب بالكيلومترات على طريقة IARU، للتحقق.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: عنصر لم يُحوَّل '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact لم يُحوَّل: {0}. استُخدمت نقطة واحدة.
+Password	كلمة المرور
 Riga {0}: QTC non valido	السطر {0}: QTC غير صالح
 QSO con troppo pochi campi	QSO بحقول أقل من اللازم
 data/ora non valida	تاريخ/وقت غير صالح
 nominativo corrispondente non trovato	لم يُعثر على نداء المحطة المقابلة
 Nota	ملاحظة
 2 cifre (fonia)	رقمان (الصوت)
-3 cifre (CW)	3 أرقام (CW)
+3 cifre (CW, RTTY)	3 أرقام (CW، RTTY)
 {0} cifre	{0} أرقام
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	رمز النمط {0} يتطلب RST مرسَلًا من {1} ومستقبَلًا من {2}، وفي السجل «{3}» و«{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	محدد موقع المحطة يختلف بين الحزم ({0}): في مسابقات IARU المنطقة 1 يُعمل من محدد موقع واحد طوال المسابقة.
 Nominativo della stazione diverso fra le bande ({0}).	نداء المحطة يختلف بين الحزم ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	محدد موقع يختلف بين الحزم: {0}. الروبوتات تقارن السجلات: تحقق أيهما صحيح.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	يكاد يطابق {0}، اتُّصل به من محدد الموقع نفسه {1}: هل أحدهما منسوخ خطأ؟
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	السطر «[Remarks]» ناقص قبل اتصالات QSO: بعض الروبوتات تريده حتى لو كان فارغًا.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	أسطر فارغة داخل الترويسة: بعض الروبوتات تتوقف عندها.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	أسطر أطول من 75 حرفًا ({0}): الصيغة تسمح بـ 75 وقد يضيع الباقي.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	أحرف لا يستطيع الملف احتواءها ({0})، الأسطر {1}: تصبح «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	حروف بعلامات تشكيل أو رموز خاصة في الأسطر {0}: بعض الروبوتات تقرؤها خطأ، الأفضل بدونها.
+«{0}» compare {1} volte nell'intestazione.	«{0}» يظهر {1} مرات في الترويسة.
+Parole chiave non previste nell'intestazione: {0}.	كلمات مفتاحية غير متوقعة في الترويسة: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	ترتيب الترويسة يختلف عن ترتيب الصيغة («{0}» بعد «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	السطر الأول «[REG1TEST;1]» ناقص: لا يتعرف الروبوت على الملف.
 Manca il nominativo della stazione (PCall).	نداء المحطة ناقص (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	نداء المحطة «{0}» غير صالح (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	نداء فارغ.
 Nominativo «{0}» non ha la forma di un nominativo.	النداء «{0}» ليس على شكل نداء.
 QSO con il proprio nominativo.	QSO بندائك أنت.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	النداء «{0}» على شكل محدد موقع: هل تبادل الحقلان؟
+Nominativo di {0} caratteri: il formato ne ammette 14.	نداء من {0} حرفًا: الصيغة تسمح بـ 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	نداء لم يُرَ من قبل؛ من {0} يُعرف {1}: هل نُسخ خطأ؟
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	مكرر غير معلَّم: {0} اتُّصل به من قبل في {1} على هذه الحزمة. يحذفه الروبوت وقد يفرض عقوبة.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	مكرر (سبق في {0})، معلَّم D بـ 0 نقاط: لا مشكلة.
 Doppio con punti: deve valere 0.	مكرر له نقاط: يجب أن يساوي 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	المسافة {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	المسافة {0} km غير معتادة على {1}: تحقق من محدد الموقع {2}.
 Punti scritti {0}, ricalcolati {1}.	النقاط المكتوبة {0}، والمحسوبة من جديد {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	محدد الموقع {0} لم يُرَ قط لـ {1}: عادةً هو {2} ({3} مرات من {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	محدد الموقع في السجل {0}، وفي قواعد البيانات {1}: احتمال خطأ في النسخ.
  (quadrato diverso)	 (مربع مختلف)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	التردد {0} kHz خارج كل حزم الهواة.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP إل
 Indirizzo UDP non valido.	عنوان UDP غير صالح.
 Log di QLog trovato: {0} (schema {1}).	عُثر على سجل QLog: {0} (المخطط {1}).
 Locatore non valido: {0}	محدد موقع غير صالح: {0}
+fuori dall'orario del contest	خارج وقت المسابقة
+banda non prevista dal contest	حزمة غير مقررة في المسابقة
+QSO col proprio nominativo	QSO مع النداء نفسه
+{0}: scritto {1}, trasmesso {2}	{0}: المكتوب {1}، المرسَل {2}
+confermato	مؤكَّد
+non verificabile	لا يمكن التحقق منه
+nominativo errato	نداء خاطئ
+scambio errato	تبادل خاطئ
+non nell'altro log	غير موجود في السجل الآخر
+banda diversa	حزمة مختلفة
+orario diverso	وقت مختلف
+non ammesso	غير مقبول
+{0} — {1}: rapporto del controllo	{0} — {1}: تقرير التحقق
+QSO nel log: {0}	اتصالات QSO في السجل: {0}
+Punteggio dichiarato: {0}	النتيجة المعلنة: {0}
+Punteggio ricalcolato: {0}	النتيجة المعاد حسابها: {0}
+Punteggio dopo il controllo: {0}	النتيجة بعد التحقق: {0}
+QSO annullati: {0} ({1} %)	اتصالات QSO الملغاة: {0} ({1} %)
+Il tuo nominativo copiato male da altri	ندائك كما نسخه الآخرون خطأ
+Caratteri CW copiati male (trasmesso → scritto)	حروف CW المنسوخة خطأً (المُرسَل ← المكتوب)
+Righe del log non lette	أسطر السجل غير المقروءة
+{0}: manca il nominativo della stazione	{0}: نداء المحطة ناقص
+{0}: {1} ha un altro log, vale {2}	{0}: لـ {1} سجل آخر، يُعتمد {2}
+Banda «{0}» non riconosciuta	الحزمة «{0}» غير معروفة
+QSO {0}: data/ora non valida	QSO {0}: تاريخ/وقت غير صالح
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	لا يوجد أي سجل مقروء (Cabrillo أو EDI أو .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	المسابقة غير معروفة ({0}): اخترها من القائمة.
+è di un altro contest ({0})	يخص مسابقة أخرى ({0})
+è di un'altra data ({0})	من تاريخ آخر ({0})
+{0}: {1} righe non lette	{0}: {1} أسطر غير مقروءة
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	قائمة IOTA غير موجودة (groups.json): لن تظهر الجزر على الخريطة. تُنزَّل من الإعدادات › قواعد البيانات.
+Per il confronto servono da 2 a 4 log leggibili.	تحتاج المقارنة إلى 2–4 سجلات قابلة للقراءة.
+I log sono di contest diversi: non si possono confrontare.	السجلات من مسابقات مختلفة: لا يمكن مقارنتها.
+Confronto	مقارنة
+Punteggi ricalcolati dal programma, senza incrocio dei log.	أعاد البرنامج حساب النتائج، دون مطابقة السجلات.
+Punteggio ora per ora	النتيجة ساعةً بساعة
+QSO accumulati	اتصالات QSO المتراكمة
+QSO per banda	QSO حسب الحزمة
+Moltiplicatori per banda	المضاعِفات حسب الحزمة
+Moltiplicatori mancati	المضاعِفات الفائتة
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	المضاعِفات التي اتصلت بها محطة أخرى واحدة على الأقل، مع الوقت والنداء. في الأعلى ما اتصل به أكبر عدد من المحطات.
+Log ricevuti	السجلات المستلمة
+QSO nei log	اتصالات QSO في السجلات
+Nominativi diversi	النداءات المختلفة
+Paesi collegati	البلدان المتصل بها
+QSO verificati	اتصالات QSO المتحقق منها
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	النتيجة بعد مقاطعة السجلات؛ وبجانبها المعلنة. ليست النتيجة الرسمية للمسابقة.
+Mappa dei collegamenti	خريطة الاتصالات
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	ممتلئ: متصل به. إطار فقط: متصل به على حزمة أخرى. اسحب للتحرك، وبالعجلة أو بإصبعين للتكبير.
+QSO per ora	اتصالات QSO في الساعة
+Tutti i log insieme, ore UTC	كل السجلات معًا، بتوقيت UTC
+Le prime cinque stazioni	المحطات الخمس الأولى
+Paesi più collegati	أكثر البلدان اتصالًا
+Caratteri CW copiati male	حروف CW المنسوخة خطأً
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	من مطابقة جميع السجلات: النداءات والتبادلات المرسَلة وكيف كُتبت.
+Moltiplicatori	المضاعِفات
+Ora migliore	أفضل ساعة
+QSO più lontano	أبعد QSO
+Ore UTC, senza doppi	ساعات UTC، بدون مكررات
+QSO per continente e banda	اتصالات QSO حسب القارة والحزمة
+QSO per distanza	اتصالات QSO حسب المسافة
+QSO più lontani	أبعد اتصالات QSO
+Controllo	التحقق
+Mostra come tabella	عرض كجدول
+Collegato su	متصل به على
+Manca su	ينقص على
+Paesi DXCC	بلدان DXCC
+Quadrati	المربعات
+Percorsi	المسارات
+Azimutale dalla stazione	سمتي من المحطة
+Proiezione	الإسقاط
+Vista iniziale	العرض الأولي
+Sigla	الرمز
+Moltiplicatore	المضاعِف
+Paese	الدولة
+Dichiarato	المعلنة
+Annullati	الملغاة
+Rivedi il contest	أعد مشاهدة المسابقة
+Pausa	إيقاف مؤقت
+Ora UTC	وقت UTC
+Trasmesso	المُرسَل
+Scritto	المكتوب
+Volte	المرات
+Solo suoi	له وحده
+Pause ≥ 30 min	استراحات ≥ 30 دقيقة
+Manca a	الفائتة لدى
+Collegato da	اتصل بها
+Chiaro / scuro	فاتح / داكن
+Pagina creata con	أُنشئت الصفحة بواسطة
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	السواحل والحدود: Natural Earth. البلدان: cty.dat من AD1C. مناطق النداء: EI8IC وYA-PROP. المنطقة مستنتجة من النداء.
 l'amplificatore non copre i {0}	المضخم لا يغطي {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} مستبعد للمضخم (الإعدادات › الجهاز)
 frequenza fuori dalle bande radioamatoriali	التردد خارج حزم الهواة
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	متصل بـ {0}:{1}
 Connessione chiusa dal server	أغلق الخادم الاتصال
 Errore: {0}	خطأ: {0}
 proposto	مقترح
-confermato	مؤكَّد
 fatto	تم
 scaduto	انتهى وقته
 tqsl non parte	tqsl لا يبدأ
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	الـ p
 Impostazioni del modulo VHF	إعدادات وحدة VHF
 automatica (dalla banda)	تلقائي (من الحزمة)
 Collega all'avvio	الاتصال عند بدء التشغيل
+Riconosci le frequenze annunciate nei messaggi	التعرّف على الترددات المعلنة في الرسائل
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	المحطات التي تكتب ترددًا تظهر على الـ panadapter؛ والمحطات التي سبق الاتصال بها تُنقل على الـ band map. متوقف: نص الدردشة لا ينقل شيئًا.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet، المنفذ 23000 (مثل NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	المنفذ 23001 (بروتوكول بالحقول، مثل KST4Contest)
 Quota geometrica (GAlt) se c'è	الارتفاع الهندسي (GAlt) إن وُجد
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta قصير جدًا
 Master.dta: offset non valido nel bucket {0}	Master.dta: إزاحة غير صالحة في bucket {0}
 simulatore IC-7610	محاكي IC-7610
  ({0} utenti)	 ({0} مستخدم)
-Paese	الدولة
 Zona	المنطقة
 Contea	المقاطعة المحلية
 Contea/Stato/DX	مقاطعة محلية/ولاية/DX
@@ -3248,7 +3453,6 @@ Rapporto	التقرير
 Prefisso	البادئة
 Regione	الإقليم
 Distretto	الدائرة
-Quadrati	المربعات
 Paese DXCC	دولة DXCC
 Anno	السنة
 Classe	الصنف

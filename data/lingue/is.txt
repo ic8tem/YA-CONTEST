@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Stöðin hafði orðið eftir í AM: 
 IOTA ({0} gruppi)	IOTA ({0} hópar)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lista vantar (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lista vantar: sæktu groups.json og dxcc_matches_one_iota.json af iota-world.org (Downloads) og settu í {0} — Stillingar › Gagnagrunnar
+fine	lok
+pausa	hlé
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 mínútur eftir, síðan {1} hlé
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: lotu lokið, aftur kl. {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: hléi lokið, tíðnisviðið er aftur laust
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Virkir tímar búnir ({0} klst.): QSO héðan í frá telja hugsanlega ekki — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{0} mínútur eftir af {1} virkum klukkustundum — Ctrl+O fyrir hlé
 Nessun QSO di prova da archiviare	Engin prufu-QSO til að setja í geymslu
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (öryggisafrit: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO send um UDP (QLog hafnar sjálft þeim sem það á þegar)
 In trasmissione: QSY bloccato	Í sendingu: QSY lokað
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Upptaka í gangi: hljóðskrá fyrir hvert QSO, hlustaðu aftur með hægrismelli á dagbókina
+Registratore: {0}	Upptökutæki: {0}
+Audio del QSO non salvato: {0}	Hljóð QSO var ekki vistað: {0}
+L'audio di questo QSO è ancora in registrazione	Enn er verið að taka upp hljóð þessa QSO
+Nessuna registrazione per questo QSO	Engin upptaka fyrir þetta QSO
+Sta trasmettendo: riascolta dopo	Verið er að senda: hlustaðu aftur á eftir
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Valinn útgangur fer í stöðina: veldu heyrnartól tölvunnar í Stillingar › Stöð, keyer og hljóð › Hljóð
+Riascolto non riuscito: {0}	Afspilun mistókst: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: vistfang og tengi þjónsins vantar (Stillingar › Stöð › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: ekki parað. Stillingar › Stöð › IP-TRX-CTRL: sláðu inn númerið sem þjónninn sýnir og ýttu á «Para»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: hljóð í heyrnartól ekki tiltækt (yadenoise-safnið vantar); hljóðið fer aðeins í afkóðarana
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Snúningsmótor {0}: {1}
 Rotore: {0}	Snúningsmótor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Snúningsmótor fjarstöðvarinnar: þarf tenginguna «IP-TRX-CTRL (fjarþjónn)» í Stillingar › Stöð
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Snúningsmótor {0}: stöðvaður, staðan hefur ekki breyst í {1} sekúndur. Athugaðu mótor, bremsu og loftnet
+Rotore {0}: non si muove, ripeto il comando	Snúningsmótor {0}: hreyfist ekki, ég endurtek skipunina
 Rotore {0}: fermato, gira da più di {1} secondi	Snúningsmótor {0}: stöðvaður, hefur snúist lengur en {1} sekúndur
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Snúningsmótor {0}: {1}° er í bönnuðum geira, eða leiðin þangað liggur um hann
 Rotore {0}: {1}° è fuori dalla corsa	Snúningsmótor {0}: {1}° er utan snúningssviðsins
@@ -169,6 +183,11 @@ chiuso	lokað
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API ekki uppsett (fæst á vef SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: kveiktu á SDRplay í Stillingar › Stöð, keyer og hljóð
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (stöð {1} dB, SDR {2} dB, töf {3} ms)
+Spot di questa stazione	Spot frá þessari stöð
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} spotaði þig á {1}, en þú kallar á {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} spotaði þig sem {1} á {2}: rangt kallmerki, endurtaktu það oftar
+L'RBN ti sente: {0} su {1}, {2} dB	RBN heyrir í þér: {0} á {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} spotaði þig á {1} {2}
 QSY non fatto: in trasmissione	QSY ekki framkvæmt: í sendingu
 Sked con {0}	Sked við {0}
 nessun rotore configurato	enginn snúningsmótor stilltur
@@ -319,8 +338,6 @@ Contest	Keppni
 Banche dati	Gagnagrunnar
 File di diagnosi salvato: {0}	Greiningarskrá vistuð: {0}
 File di diagnosi non creato: {0}	Greiningarskrá ekki búin til: {0}
-Password	Lykilorð
-Email	Netfang
 Salva {0}	Vista {0}
 Salvato {0}	Vistað {0}
 Importa log Cabrillo o ADIF nel contest aperto	Flytja Cabrillo- eða ADIF-dagbók inn í opnu keppnina
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Númerið heldur áfram þegar skipt er um tíðnisvið.
 Per l'intestazione dei log	Fyrir haus dagbókanna
 Nome	Nafn
+Email	Netfang
 Club	Klúbbur
 Operatori (multi-op)	Stjórnendur (multi-op)
 Sezione del contest (file EDI)	Hluti keppninnar (EDI-skrá)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Blöndun (% af hreinsuðu hljóði)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = aðeins hreinsað hljóð (suð milli orða −20…−25 dB, en með veikum merkjum tapast tal); 70 (mælt með) = suð −10 dB án þess að skiljanleiki minnki; 50 = −6 dB.
 Riserva audio (ms)	Hljóðforði (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Hærra = færri eyður í hljóðinu en meiri töf. 30 ms dugar næstum alltaf.
+Registratore dei QSO	QSO-upptökutæki
+salva l'audio di ogni QSO, da riascoltare dal log	vistar hljóð hvers QSO, hægt að hlusta aftur úr dagbókinni
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Tekur hljóðið af innganginum hér fyrir ofan (eða nethljóð stöðvarinnar). WAV-skrárnar eru í möppu við hlið dagbókarinnar, um 0,4 MB á hvert QSO. Hægrismellur á dagbókina: Hlusta aftur á þetta QSO.
+Da quanti secondi prima	Frá hve mörgum sekúndum á undan
+Secondi di audio prima della registrazione del QSO nel log.	Sekúndur af hljóði áður en QSO er skráð.
+Fino a quanti secondi dopo	Allt að hve mörgum sekúndum á eftir
+Spazio massimo per ogni log (GB)	Hámarkspláss fyrir hverja dagbók (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Umfram þetta pláss er elstu upptökum þeirrar dagbókar eytt.
 Schermo	Skjár
 Disegno software	Hugbúnaðarteiknun
 Disegno software (PC/schede video vecchie)	Hugbúnaðarteiknun (gamlar tölvur/skjákort)
@@ -781,6 +807,11 @@ Colore degli spazi	Litur bila
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB eða #RRGGBB, t.d. #3338B000 (gegnsætt grænt).
 Spazio minimo CW/RTTY/digitali (Hz)	Minnsta bil CW/RTTY/stafrænt (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minnsta bil SSB/AM/FM (Hz)
+Voci in SSB	Raddir í SSB
+segnala «SSB?» dove il panadapter vede una voce	merkir «SSB?» þar sem panadapterinn sér rödd
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Skoðar aðeins rófið, án þess að hlusta: panadapter þarf að vera opinn. Smellur á merkið færir stöðina á þá tíðni.
+Il segno SSB? svanisce dopo (s)	Merkið SSB? hverfur eftir (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekúndur frá síðustu rödd; kemur aftur ef einhver talar á ný.
 Altri programmi	Önnur forrit
 Messaggi UDP come N1MM	UDP-skilaboð eins og N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo og spot (QSO fara um sendileiðirnar hér fyrir neðan)
@@ -894,7 +925,7 @@ Regole di trasmissione	Sendireglur
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Sjálfvirkt = samkvæmt reglum opnu keppninnar og flokknum (multi-single, multi-two, multi-multi).{0} Aðrir valkostir þvinga fram ákveðnar reglur.
 Trasmettitore	Sendir
 Macro e messaggi vocali	Fjölvar og talskilaboð
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0}-fjölvar  ·  * = mitt kallmerki, ! = kallmerki hins, # = raðnúmer, {EXCH} = skiptiupplýsingar, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0}-fjölvar  ·  * = mitt kallmerki, ! = kallmerki hins, # = raðnúmer, {EXCH} = skiptiupplýsingar, {LOG} = skrá QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < hraðar, > hægar
 A capo automatico	Sjálfvirk ný lína
 A capo prima e dopo ogni macro RTTY (consigliato)	Ný lína á undan og eftir hverjum RTTY-fjölva (mælt með)
@@ -916,6 +947,8 @@ File WAV	WAV-skrá
 Il file scelto viene copiato nella cartella WAV: {0}	Valda skráin er afrituð í WAV-möppuna: {0}
 composta	samsett
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Samsett tal: á eftir skránni er kallmerkið stafað með upptökunum í möppunni «voce»
+registra	skrá
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: lykillinn sendir skilaboðin og skráir QSO (líka án WAV-skrár, ef þú segir kveðjuna sjálf/ur)
 Scegli il file WAV	Veldu WAV-skrá
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Prufuhlustun á sjálfgefnu hljóðkorti, án PTT, með hljóðstyrk, síu og þjöppu sem valin eru hér
 Ascolto non riuscito: {0}	Hlustun mistókst: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Bókstafir, tölustafir, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	eftir smell á dagbók, flipa eða kort fara þeir aftur í kallmerkjareitinn
 Tasti rapidi	Flýtilyklar
 Informazioni e crediti	Um forritið og þakkir
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — dagbókarforrit fyrir HF- og VHF-keppnir.\nFrjáls hugbúnaður: GNU General Public License v3.0 eða síðari. Engin ábyrgð.\n\nÞAKKIR\n• RTTY-vél: IonoTTY eftir OK2ZAW (GPL-3). Afkóðari C: DeepRTTY eftir e04, keyrður eins og í IonoSpotter (GPL-3).\n• CW-afkóðari: CWKey eftir IZ0JNY (GPL-3), þróaður í samvinnu við IC8TEM; DeepCW-net eftir e04 (MIT).\n• Snúningsmótorar og CALL3: hugmyndir og reklar úr YA-ROT eftir IC8TEM (GPL-3).\n• CAT og snúningsmótorar: Hamlib (LGPL-2.1).\n• Hljóð: miniaudio (almenningseign / MIT-0).\n• Suðdeyfing í SSB: RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Viðmót: Avalonia (MIT). Letur: Inter og Roboto Mono (SIL Open Font License).\n• Keppnisreglur: úr opinberum reglum skipuleggjenda (sjá docs/CONTEST.md).\n• Innblástur: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Þakkir: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nSkilgreiningar merktar 'þarf að staðfesta' þarf að bera saman við opinberu reglurnar fyrir notkun í keppni.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — dagbókarforrit fyrir HF- og VHF-keppnir.\nFrjáls hugbúnaður: GNU General Public License v3.0 eða síðari. Engin ábyrgð.\n\nÞAKKIR\n• RTTY-vél: IonoTTY eftir OK2ZAW (GPL-3). Afkóðari C: DeepRTTY eftir e04, keyrður eins og í IonoSpotter (GPL-3).\n• CW-afkóðari: CWKey eftir IZ0JNY (GPL-3), þróaður í samvinnu við IC8TEM; DeepCW-net eftir e04 (MIT).\n• Snúningsmótorar og CALL3: hugmyndir og reklar úr YA-ROT eftir IC8TEM (GPL-3).\n• CAT og snúningsmótorar: Hamlib (LGPL-2.1).\n• Hljóð: miniaudio (almenningseign / MIT-0).\n• Suðdeyfing í SSB: RNNoise 0.1.1 eftir Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, skráin RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kort: Natural Earth (almenningseign). Call areas: YA-PROP eftir IC8TEM (GPL-3) og vefur Tim Makins, EI8IC.\n• Viðmót: Avalonia (MIT). Letur: Inter og Roboto Mono (SIL Open Font License).\n• Keppnisreglur: úr opinberum reglum skipuleggjenda (sjá docs/CONTEST.md).\n• Innblástur: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Þakkir: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nSkilgreiningar merktar 'þarf að staðfesta' þarf að bera saman við opinberu reglurnar fyrir notkun í keppni.
 RBN digitali	RBN stafrænt
 Regolamenti cambiati	Breyttar reglur
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Engin athugun gerð hingað til: Hjálp › Athuga reglurnar núna (í fyrsta sinn er aðeins skráð upphafsstaða).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	{0}-fjölvi {1}
 Etichetta del pulsante	Merki hnappsins
 File WAV (copiato nella cartella WAV)	WAV-skrá (afrituð í WAV-möppuna)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Prufuhlustun á sjálfgefnu hljóðkorti, án PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mitt kallmerki · ! = kallmerki hins · # = raðnúmer · {EXCH} = skiptiupplýsingar · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Skráir líka QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mitt kallmerki · ! = kallmerki hins · # = raðnúmer · {EXCH} = skiptiupplýsingar · {LOG} = skrá QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < hraðar · > hægar
  · {CR} = a capo	 · {CR} = ný lína
 Tutte le macro…	Allir fjölvar…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Ekkert vandamál fannst.
 Tutte le bande	Öll tíðnisvið
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Smellur: velur QSO í dagbókinni (tvísmelltu í dagbókinni til að breyta því)
 {0} s  bianco {1}%	{0} s  hvítt {1}%
+Dove mi sentono (RBN)	Hvar heyrist í mér (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster er ekki tengdur: veldu hnút með RBN-spotum í Stillingar › Net.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Enginn skimmer hefur heyrt í þér síðustu 15 mínútur. Kallaðu CQ á CW eða RTTY og athugaðu að hnúturinn sendi RBN-spot.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerar sem hafa heyrt í þér síðustu 15 mínútur og miðgildi styrks; súlurnar sýna síðustu 3 klukkustundir. Skimmer endurtekur sama spot aðeins á um 10 mínútna fresti.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} lyklar)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter sendir réttu skilaboðin eftir stöðu QSO og skráir í lokin. Slökkt: Enter skráir aðeins
+ESM acceso: Invio manda i messaggi e registra	ESM kveikt: Enter sendir skilaboðin og skráir
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM slökkt: Enter skráir QSO þegar skiptiupplýsingarnar eru komnar
+scambio incompleto: messaggio non mandato e QSO non registrato	skiptiupplýsingar vantar: skilaboð ekki send og QSO ekki skráð
 In fonia chiedi i QTC a voce	Í tali skaltu biðja um QTC munnlega
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {0} enn möguleg við {2} — Ctrl+Z tekur við, Shift+Alt+Q spyr «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: þú getur sent {0} til {1} — Ctrl+Z undirbýr röðina
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Afrita þessa keppni í stöðvardagbó
 Invia tutto il log a Club Log	Senda alla dagbókina til Club Log
 Invia tutto il log a QLog	Senda alla dagbókina til QLog
 Verifica del regolamento…	Reglnaathugun…
+Statistiche e verifica dei log…	Tölfræði og yfirferð dagbóka…
 Esci	Hætta
 Modifica	Breyta
 Annulla ultima modifica al log	Afturkalla síðustu breytingu á dagbók
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Athugasemd við yfirstandandi QSO…
 Mappa nei contest VHF: {0} — cambia	Kort í VHF-keppnum: {0} — breyta
 Visualizza	Skoða
 Moltiplicatori per banda e per modo…	Margfaldarar eftir tíðnisviði og sendingarhætti…
+Aperture di banda (dagli spot)…	Opnanir á tíðnisviðum (úr spotum)…
+Dove mi sentono (RBN)…	Hvar heyrist í mér (RBN)…
 Ore di attività e pause…	Virkir tímar og hlé…
 Andamento del rate…	Þróun hraðans…
 Band map: mostra / nascondi	Bandmap: sýna / fela
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Breyta völdu QSO
 Cancella QTC selezionato	Eyða völdu QTC
 Conta di nuovo il QSO selezionato	Telja valið QSO aftur
 Non contare il QSO selezionato (X-QSO)	Ekki telja valið QSO (X-QSO)
+■ Ferma il riascolto	■ Stöðva afspilun
+▶ Riascolta questo QSO	▶ Hlusta aftur á þetta QSO
+Apri la cartella delle registrazioni	Opna upptökumöppuna
    (non previsto dal regolamento: QSO a 0 punti)	   (ekki í reglunum: QSO á 0 stig)
 Tema	Þema
   (scuro)	  (dökkt)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY og hljóð
 Cluster, rete e multi-operatore	Klasi, net og fleiri stjórnendur
 Panadapter e skimmer	Panadapter og skimmer
 Contest, salvataggio e avvio	Keppni, vistun og ræsing
+Tutti gli spot e la band map	Öll spot og band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Ítarleg skráning í gangi: endurtaktu vandann, síðan Hjálp › Búa til greiningarskrá
 Registro dettagliato spento	Ítarleg skráning slökkt
 Cancella il registro	Eyða skráningunni
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Bæta við hléi
 Modifica pausa	Breyta hléi
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Upphaf og lok í UTC, aðskilin með bandstriki: «dd/mm kk:mm - dd/mm kk:mm» (eða bara «kk:mm - kk:mm»). Tóm lok = hlé stendur yfir. Á eftir semíkommu má setja athugasemd.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ógilt hlé: skrifaðu «dd/mm kk:mm - dd/mm kk:mm»
+Aperture di banda (dagli spot)	Opnanir á tíðnisviðum (úr spotum)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Cluster er ekki tengt: án spota er ekkert að sýna.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Kallmerki stöðvarinnar vantar: ekki er vitað frá hvaða heimsálfu þú hlustar.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Ólíkar stöðvar sem heyrðust frá {0} síðustu 10 mínútur; súlurnar sýna síðustu 3 klst. Auðkennt: tíðnisviðið er opið (að minnsta kosti {1} stöðvar).
 Elenco	Listi
 Tara qui	Kvarða hér
 Riapri	Opna aftur
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Hraði sí�
 Ingrandisci (anche Ctrl + rotella)	Stækka (einnig Ctrl + músarhjól)
 Riduci (anche Ctrl + rotella)	Minnka (einnig Ctrl + músarhjól)
 Filtri	Síur
+Mostra i collegati sulla loro frequenza	Sýna þær sem haft hefur verið samband við á tíðni þeirra
+Tieni i collegati per	Halda þeim sem haft hefur verið samband við í
+30 minuti	30 mínútur
+1 ora	1 klukkustund
+2 ore	2 klukkustundir
+tutto il contest	alla keppnina
+Segnala le voci viste sul panadapter (SSB?)	Merkja raddir sem sjást á panadapternum (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Vara við þegar ég er spotaður (líka með rangri tíðni eða röngu kallmerki)
+Scarta gli spot FT8 e FT4	Henda FT8- og FT4-spotum
 Nascondi i doppi	Fela tvítekningar
 Nascondi i già collegati (banda e modo)	Fela þær sem þegar hefur verið haft samband við (tíðnisvið og sendingarháttur)
 Solo moltiplicatori	Aðeins margfaldarar
@@ -1852,6 +1914,39 @@ Radio remota	Fjarstýrð stöð
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Loftnetsstillir: stöðin gefur hann ekki upp, eða þjónninn er eldri en 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Loftnetsstillir tengdur inn: smelltu til að tengja framhjá
 Accordatore d'antenna escluso: clic per inserirlo	Loftnetsstillir tengdur framhjá: smelltu til að tengja hann inn
+Il contest aperto	Opna keppnin
+Una cartella di log (Cabrillo, EDI, .yalog)	Mappa með dagbókum (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Samanburður á 2–4 dagbókum úr sömu keppni (þínum eða annarra)
+Una pagina per ogni stazione	Síða fyrir hverja stöð
+Crea le pagine	Búa til síðurnar
+Apri la pagina	Opna síðuna
+Statistiche e verifica dei log	Tölfræði og yfirferð dagbóka
+Riconosci dai log	Þekkja úr dagbókunum
+Scegli…	Velja…
+Cartella coi log del contest	Mappa með dagbókum keppninnar
+Cartella dei log:	Dagbókamappa:
+Contest:	Keppni:
+Inizio del contest (UTC):	Upphaf keppninnar (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Tómt = QSO utan tíma eru ekki athuguð.
+Differenza d'orario (min):	Tímamunur (mín):
+Ammessa fra i due log.	Leyfður munur milli dagbókanna tveggja.
+Penalità per QSO errato:	Refsing fyrir rangt QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Viðbótarfrádráttur stiga, sem margfeldi af stigum QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Hvert QSO er leitað uppi í dagbók mótaðilans. Skýrslurnar með villunum fara í möppuna «rapporti-privati»: ekki birta hana, sendu hverjum sína.
+Scegli i log…	Velja dagbækur…
+Da 2 a 4 log dello stesso contest	2 til 4 dagbækur úr sömu keppni
+Log da confrontare:	Dagbækur til samanburðar:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Til dæmis þín eigin frá í fyrra eða dagbók vinar.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Síðan inniheldur kallmerki og tíma úr samanburðardagbókunum: ef þær eru ekki þínar, birtu hana aðeins ef þeir sem gerðu þær samþykkja.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Síðurnar opnast líka án internets og hægt er að setja þær óbreyttar á hvaða vefsvæði sem er. Þær innihalda hvorki netföng, heimilisföng né nákvæma lokatora, aðeins reitinn (JN70).
+Scegli almeno due log.	Veldu að minnsta kosti tvær dagbækur.
+Confronto dei log in corso…	Ber saman dagbækur…
+Pagina pronta: {0}. {1}.	Síðan er tilbúin: {0}. {1}.
+Scegli prima la cartella dei log.	Veldu fyrst dagbókamöppuna.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Ógild upphafsdagsetning: skrifaðu hana sem 2027-01-09 12:00.
+Controllo dei log in corso…	Verið að fara yfir dagbækurnar…
+Pagina pronta: {0} QSO.	Síðan er tilbúin: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Síðurnar eru tilbúnar: {0} dagbækur, {1} QSO, {2} felld út. {3}.
 Il contest è iniziato	Keppnin er hafin
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Í dagbókinni {0} fyrir upphaf ({1} UTC).\n\nSéu þau sett í geymslu fara þau úr dagbókinni og raðnúmerið byrjar aftur frá 001. Heilt afrit af dagbókinni er áfram á diski, við hlið frumritsins. QSO eftir upphafið haldast í dagbókinni með númerinu sem þegar var sent.
 c'è 1 QSO fatto	er 1 QSO
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Handbók: kafli um þetta spjald
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Smellur mitt á milli ferlanna tveggja = stilling (AFC innan ±60 Hz) · smellur á tón = þaggar hann ef QRM er á honum (aftur eða í miðjuna = fær hann til baka) · hægrismellur = HAM-tónar · músarhjól = breidd · Ctrl+hjól = birta · Shift+hjól = birtuskil
 in ascolto	hlustað
 non collegabile	ekki hægt að hafa samband við
+{0} m: fino alle {1} ({2})	{0} m: til {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: hlé til {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (dagur óákveðinn)
 {0} (passata)	{0} (liðin)
 solo stazioni di {0}	aðeins stöðvar í {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (á hvern sendi)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Mesti fjöldi skipta um tíðnisvið: {0} á klukkustund{1}
  per trasmettitore	 á hvern sendi
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: mest {1} mínútur frá fyrsta QSO, síðan {2} mínútna hlé; QSO á öðru tíðnisviði lokar lotunni
 Limiti provvisori: da confermare sul regolamento ufficiale	Bráðabirgðatakmörk: þarf að staðfesta í opinberu reglunum
-pausa	hlé
 oltre le {0} pause ammesse	umfram {0} leyfð hlé
 troppo corta (meno di {0} minuti)	of stutt (innan við {0} mínútur)
 inizio	upphaf
 prima del primo QSO	fyrir fyrsta QSO
 prima del primo QSO, troppo corta	fyrir fyrsta QSO, of stutt
-fine	lok
 dopo l'ultimo QSO	eftir síðasta QSO
 dopo l'ultimo QSO, troppo corta	eftir síðasta QSO, of stutt
 pausa in corso, già valida	hlé stendur yfir, þegar gilt
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	lína {0}: {1} ekki í MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	lína {0}: QSO {1} {2} hefur þegar verið sent sem QTC
 unico, non in MASTER.SCP	stakt, ekki í MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	ekki í MASTER.SCP (haft samband {0} sinnum)
+simile a {0}, collegato {1} volte	líkist {0}, náð {1} sinnum
 unico (MASTER.SCP non caricato)	stakt (MASTER.SCP ekki hlaðið)
 zona {0} {1}, attesa {2} ({3})	{0}-svæði {1}, búist við {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, í hinum QSO {2}
 sezione {0}, attesa {1} ({2})	deild {0}, búist við {1} ({2})
 {0} {1} non in elenco	{0} {1} ekki á listanum
 sezione	deild
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Flokkur: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Flokkurinn «{0}» passar ekki við neinn flokk þessarar keppni: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Sent afl {0} W, flokkur {1} (hám. {2} W): athugaðu aflið í gögnum stöðvarinnar eða flokkinn ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO ekki leyfð: {1} (t.d. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO til að yfirfara: {1} (t.d. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO utan leyfðs tíðnibils: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Virkni: {0} klst.{1}, {2} hlé sem eru minnst {3} mínútur{4}.
  su {0} ammesse	 af {0} leyfðum
 , {0} periodi di attività	, {0} virknitímabil
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1} mínútna lotur og {2} mínútna hlé virt.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO í {2} mínútna skylduhléinu (t.d. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Einn stjórnandi: {0} QSO skiptast á milli tveggja tíðnisviða á sömu mínútu, eins og sent væri á tveimur tíðnisviðum í einu (t.d. {1}). Einn stjórnandi má skipta um tíðnisvið hvenær sem er, en aðeins vera á einu í einu.
 Regola dei 10 minuti rispettata.	10 mínútna reglunni er fylgt.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 mínútna regla: {0} QSO á öðru tíðnisviði áður en 10 mínútur voru liðnar (t.d. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Fleiri en {0} skipti um tíðni
  entro {0} giorni dalla fine	 innan {0} daga frá lokum
 Invio del log ({0}): {1} {2}.{3}	Sending dagbókar ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO ekki leyft samkvæmt reglunum
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m í skylduhléi til {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz utan keppninnar
 {0} ammesso solo in {1}	{0} aðeins leyft í {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} ætti að senda raðnúmer, ekki «{1}» — samþykkt eins og slegið inn
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC-margfaldari ekki studdur: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact með fjarlægðartöflu ekki breytt ({0}): stilltur IARU-km-útreikningur, þarf að staðfesta.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: lið ekki breytt '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact ekki breytt: {0}. Notað 1 stig.
+Password	Lykilorð
 Riga {0}: QTC non valido	Lína {0}: ógilt QTC
 QSO con troppo pochi campi	QSO með of fáum reitum
 data/ora non valida	ógild dagsetning/tími
 nominativo corrispondente non trovato	kallmerki mótstöðvar fannst ekki
 Nota	Athugasemd
 2 cifre (fonia)	2 tölustafir (tal)
-3 cifre (CW)	3 tölustafir (CW)
+3 cifre (CW, RTTY)	3 tölustafir (CW, RTTY)
 {0} cifre	{0} tölustafir
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	háttarkóði {0} krefst sents RST {1} og móttekins {2}, í dagbókinni eru «{3}» og «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Lokator stöðvarinnar er ekki sá sami á öllum tíðnisviðum ({0}): í keppnum IARU Region 1 er sent frá einum lokator alla keppnina.
 Nominativo della stazione diverso fra le bande ({0}).	Kallmerki stöðvarinnar er ekki það sama á öllum tíðnisviðum ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Ólíkur lokator milli tíðnisviða: {0}. Vélmennin bera dagbækur saman: athugaðu hvor er réttur.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Næstum eins og {0}, náð úr sama lokator {1}: er annað þeirra rangt skráð?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Línuna «[Remarks]» vantar á undan QSO: sumir róbótar vilja hana þótt hún sé tóm.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Auðar línur í hausnum: sumir róbótar stöðvast þar.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Línur lengri en 75 stafir ({0}): sniðið leyfir 75 og afgangurinn getur glatast.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Stafir sem skráin getur ekki innihaldið ({0}), línur {1}: þeir verða «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Stafir með broddum eða sértákn í línum {0}: sumir róbótar lesa þá rangt, betra án þeirra.
+«{0}» compare {1} volte nell'intestazione.	«{0}» kemur {1} sinnum fyrir í hausnum.
+Parole chiave non previste nell'intestazione: {0}.	Óvænt lykilorð í hausnum: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Hausinn er í annarri röð en sniðið segir til um («{0}» á eftir «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Fyrstu línuna «[REG1TEST;1]» vantar: vélmennið þekkir ekki skrána.
 Manca il nominativo della stazione (PCall).	Kallmerki stöðvarinnar vantar (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Kallmerki stöðvarinnar «{0}» er ógilt (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Tómt kallmerki.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» lítur ekki út eins og kallmerki.
 QSO con il proprio nominativo.	QSO við eigið kallmerki.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Kallmerkið «{0}» lítur út eins og lokator: víxluðust reitirnir?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Kallmerki með {0} stöfum: sniðið leyfir 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Kallmerki hefur aldrei sést; frá {0} er þekkt {1}: rangt skráð?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Ómerkt tvítekning: þegar haft samband við {0} kl. {1} á þessu tíðnisviði. Vélmennið fjarlægir hana og getur gefið refsistig.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Tvítekning (þegar kl. {0}), merkt D með 0 stigum: í lagi.
 Doppio con punti: deve valere 0.	Tvítekning með stigum: á að gefa 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Fjarlægð {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Óvenjuleg fjarlægð {0} km á {1}: athugaðu lokatorinn {2}.
 Punti scritti {0}, ricalcolati {1}.	Skráð stig {0}, endurreiknuð {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokator {0} hefur aldrei sést hjá {1}: yfirleitt er hann {2} ({3} sinnum af {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokator í dagbókinni {0}, í gagnagrunnunum {1}: hugsanleg innsláttarvilla.
  (quadrato diverso)	 (annar reitur)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Tíðnin {0} kHz er utan allra tíðnisviða radíóamatöra.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP til 
 Indirizzo UDP non valido.	Ógilt UDP-vistfang.
 Log di QLog trovato: {0} (schema {1}).	QLog-dagbók fannst: {0} (skema {1}).
 Locatore non valido: {0}	Ógildur lokator: {0}
+fuori dall'orario del contest	utan keppnistímans
+banda non prevista dal contest	tíðnisviðið er ekki í keppninni
+QSO col proprio nominativo	QSO við eigið kallmerki
+{0}: scritto {1}, trasmesso {2}	{0}: skráð {1}, sent {2}
+confermato	staðfest
+non verificabile	ekki hægt að sannreyna
+nominativo errato	rangt kallmerki
+scambio errato	rangar skiptiupplýsingar
+non nell'altro log	ekki í hinni dagbókinni
+banda diversa	annað tíðnisvið
+orario diverso	annar tími
+non ammesso	ekki leyft
+{0} — {1}: rapporto del controllo	{0} — {1}: yfirferðarskýrsla
+QSO nel log: {0}	QSO í dagbók: {0}
+Punteggio dichiarato: {0}	Uppgefin stig: {0}
+Punteggio ricalcolato: {0}	Endurreiknuð stig: {0}
+Punteggio dopo il controllo: {0}	Stig eftir yfirferð: {0}
+QSO annullati: {0} ({1} %)	Felld QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Kallmerkið þitt rangt skráð hjá öðrum
+Caratteri CW copiati male (trasmesso → scritto)	Rangt móttekin CW-tákn (sent → skrifað)
+Righe del log non lette	Ólesnar dagbókarlínur
+{0}: manca il nominativo della stazione	{0}: kallmerki stöðvarinnar vantar
+{0}: {1} ha un altro log, vale {2}	{0}: {1} er með aðra dagbók, {2} gildir
+Banda «{0}» non riconosciuta	Tíðnisviðið «{0}» þekkist ekki
+QSO {0}: data/ora non valida	QSO {0}: ógild dagsetning/tími
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Engin læsileg dagbók finnst (Cabrillo, EDI eða .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Keppnin þekkist ekki ({0}): veldu hana af listanum.
+è di un altro contest ({0})	tilheyrir annarri keppni ({0})
+è di un'altra data ({0})	er frá annarri dagsetningu ({0})
+{0}: {1} righe non lette	{0}: {1} línur ekki lesnar
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA-listann (groups.json) vantar: eyjarnar verða ekki á kortinu. Hann er sóttur í Stillingar › Gagnagrunnar.
+Per il confronto servono da 2 a 4 log leggibili.	Samanburðurinn þarf 2 til 4 læsilegar dagbækur.
+I log sono di contest diversi: non si possono confrontare.	Dagbækurnar eru úr mismunandi keppnum: ekki er hægt að bera þær saman.
+Confronto	Samanburður
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Stig endurreiknuð af forritinu, án krossathugunar dagbókanna.
+Punteggio ora per ora	Stig klukkustund fyrir klukkustund
+QSO accumulati	Uppsöfnuð QSO
+QSO per banda	QSO eftir tíðnisviði
+Moltiplicatori per banda	Margfaldarar eftir tíðnisviði
+Moltiplicatori mancati	Margfaldarar sem misstust
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Þeir sem að minnsta kosti ein önnur stöð hefur haft samband við, með tíma og kallmerki. Efst eru þeir sem flestar stöðvar hafa.
+Log ricevuti	Mótteknar dagbækur
+QSO nei log	QSO í dagbókunum
+Nominativi diversi	Ólík kallmerki
+Paesi collegati	Lönd sem náðust
+QSO verificati	Sannreynd QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Stig eftir krossathugun dagbókanna; við hliðina þau uppgefnu. Þetta eru ekki opinber úrslit keppninnar.
+Mappa dei collegamenti	Kort af samböndunum
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Fyllt: náð. Aðeins útlína: náð á öðru tíðnisviði. Dragðu til að færa, músarhjól eða tveir fingur til að stækka.
+QSO per ora	QSO á klukkustund
+Tutti i log insieme, ore UTC	Allar dagbækur saman, klukkustundir í UTC
+Le prime cinque stazioni	Fimm efstu stöðvarnar
+Paesi più collegati	Lönd sem oftast náðust
+Caratteri CW copiati male	Rangt móttekin CW-tákn
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Úr krossathugun allra dagbóka: send kallmerki og skiptiupplýsingar og hvernig þau voru skrifuð.
+Moltiplicatori	Margfaldarar
+Ora migliore	Besta klukkustundin
+QSO più lontano	Lengsta QSO
+Ore UTC, senza doppi	Klukkustundir í UTC, án tvítekninga
+QSO per continente e banda	QSO eftir heimsálfu og tíðnisviði
+QSO per distanza	QSO eftir fjarlægð
+QSO più lontani	Lengstu QSO
+Controllo	Yfirferð
+Mostra come tabella	Sýna sem töflu
+Collegato su	Náð á
+Manca su	Vantar á
+Paesi DXCC	DXCC-lönd
+Quadrati	Reitir
+Percorsi	Leiðir
+Azimutale dalla stazione	Stefnuvarp frá stöðinni
+Proiezione	Vörpun
+Vista iniziale	Upphafssýn
+Sigla	Kóði
+Moltiplicatore	Margfaldari
+Paese	Land
+Dichiarato	Uppgefið
+Annullati	Felld
+Rivedi il contest	Spila keppnina aftur
+Pausa	Hlé
+Ora UTC	UTC-tími
+Trasmesso	Sent
+Scritto	Skrifað
+Volte	Skipti
+Solo suoi	Aðeins hjá þessari
+Pause ≥ 30 min	Hlé ≥ 30 mín
+Manca a	Vantar hjá
+Collegato da	Samband haft af
+Chiaro / scuro	Ljóst / dökkt
+Pagina creata con	Síða búin til með
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Strandlínur og landamæri: Natural Earth. Lönd: cty.dat eftir AD1C. Call areas: EI8IC og YA-PROP. Svæðið er leitt af kallmerkinu.
 l'amplificatore non copre i {0}	magnarinn nær ekki yfir {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} útilokað fyrir magnarann (Stillingar › Stöð)
 frequenza fuori dalle bande radioamatoriali	tíðni utan tíðnisviða radíóamatöra
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Tengt við {0}:{1}
 Connessione chiusa dal server	Þjónninn lokaði tengingunni
 Errore: {0}	Villa: {0}
 proposto	lagt til
-confermato	staðfest
 fatto	lokið
 scaduto	útrunnið
 tqsl non parte	tqsl fer ekki í gang
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	Stillingar VHF-einingar
 automatica (dalla banda)	sjálfvirkt (eftir tíðnisviði)
 Collega all'avvio	Tengjast við ræsingu
+Riconosci le frequenze annunciate nei messaggi	Þekkja tíðnir sem tilkynntar eru í skilaboðum
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stöðvar sem skrifa tíðni birtast á panadapternum; þær sem þegar hefur verið haft samband við færast á band map. Slökkt: texti spjallsins færir ekkert.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, tengi 23000 (eins og NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	tengi 23001 (reitasamskiptaregla, eins og KST4Contest)
 Quota geometrica (GAlt) se c'è	Hæð yfir sporvölu (GAlt) ef hún er til
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta of stutt
 Master.dta: offset non valido nel bucket {0}	Master.dta: ógilt offset í bucket {0}
 simulatore IC-7610	IC-7610-hermir
  ({0} utenti)	 ({0} notendur)
-Paese	Land
 Zona	Svæði
 Contea	Sýsla
 Contea/Stato/DX	Sýsla/Ríki/DX
@@ -3248,7 +3453,6 @@ Rapporto	RST
 Prefisso	Forskeyti
 Regione	Svæði
 Distretto	Umdæmi
-Quadrati	Reitir
 Paese DXCC	DXCC-land
 Anno	Ár
 Classe	Flokkur

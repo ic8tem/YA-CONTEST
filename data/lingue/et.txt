@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Raadio oli jäänud AM-i: tagasi rež
 IOTA ({0} gruppi)	IOTA ({0} rühma)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA nimekiri puudub (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA nimekiri puudub: laadige alla groups.json ja dxcc_matches_one_iota.json saidilt iota-world.org (Downloads) ja pange kausta {0} — Seaded › Andmebaasid
+fine	lõpp
+pausa	paus
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: jäänud on 2 minutit, seejärel {1} pausi
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: seanss läbi, tagasi saab kell {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: paus läbi, sagedusala on jälle vaba
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Tegevustunnid täis ({0} h): edasised QSO-d ei pruugi arvesse minna — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Jäänud {0} tegevusminutit {1} tunnist — Ctrl+O näitab pause
 Nessun QSO di prova da archiviare	Arhiveeritavaid proovi-QSO-sid pole
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (varukoopia: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO-d saadetud UDP-ga (QLog jätab juba olemasolevad ise välja)
 In trasmissione: QSY bloccato	Saade käib: QSY blokeeritud
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Salvesti sees: iga QSO kohta helifail, uuesti kuulamiseks paremklõps logil
+Registratore: {0}	Salvesti: {0}
+Audio del QSO non salvato: {0}	QSO heli ei salvestatud: {0}
+L'audio di questo QSO è ancora in registrazione	Selle QSO heli on veel salvestamisel
+Nessuna registrazione per questo QSO	Selle QSO kohta salvestis puudub
+Sta trasmettendo: riascolta dopo	Käib saatmine: kuulake hiljem
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Valitud väljund läheb transiiverisse: valige arvuti kõrvaklapid jaotises Seaded › Transiiver, manipulaator ja heli › Heli
+Riascolto non riuscito: {0}	Taasesitus ebaõnnestus: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: puuduvad serveri aadress ja pordid (Seaded › Transiiver › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: sidumata. Seaded › Transiiver › IP-TRX-CTRL: sisestage serveri näidatud number ja vajutage «Seo»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: heli kõrvaklappidesse pole saadaval (puudub yadenoise teek); heli läheb ainult dekoodritesse
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotaator {0}: {1}
 Rotore: {0}	Rotaator: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Kaugjaama rotaator: vaja on ühendust «IP-TRX-CTRL (kaugserver)» jaotises Seaded › Transiiver
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotaator {0}: peatatud, asend pole {1} sekundit muutunud. Kontrollige mootorit, pidurit ja antenni
+Rotore {0}: non si muove, ripeto il comando	Rootor {0}: ei liigu, kordan käsku
 Rotore {0}: fermato, gira da più di {1} secondi	Rotaator {0}: peatatud, pöörles üle {1} sekundi
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotaator {0}: {1}° on keelatud sektoris või läheb tee sinna läbi selle
 Rotore {0}: {1}° è fuori dalla corsa	Rotaator {0}: {1}° on väljaspool pöördeulatust
@@ -169,6 +183,11 @@ chiuso	suletud
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay API pole paigaldatud (saab alla laadida SDRplay saidilt)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: lülitage SDRplay sisse jaotises Seaded › Transiiver, manipulaator ja heli
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transiiver {1} dB, SDR {2} dB, viide {3} ms)
+Spot di questa stazione	Selle jaama spotid
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} spottis teid sagedusel {1}, aga kutsute sagedusel {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} spottis teid kui {1} sagedusel {2}: vale kutsung, korrake seda sagedamini
+L'RBN ti sente: {0} su {1}, {2} dB	RBN kuuleb teid: {0} sagedusel {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} spottis teid: {1} {2}
 QSY non fatto: in trasmissione	QSY tegemata: saade käib
 Sked con {0}	Sked jaamaga {0}
 nessun rotore configurato	rotaator pole seadistatud
@@ -319,8 +338,6 @@ Contest	Võistlus
 Banche dati	Andmebaasid
 File di diagnosi salvato: {0}	Diagnostikafail salvestatud: {0}
 File di diagnosi non creato: {0}	Diagnostikafail loomata: {0}
-Password	Parool
-Email	E-post
 Salva {0}	Salvesta {0}
 Salvato {0}	Salvestatud {0}
 Importa log Cabrillo o ADIF nel contest aperto	Impordi Cabrillo või ADIF logi avatud võistlusse
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Sagedusala vahetamisel number jätkub.
 Per l'intestazione dei log	Logide päise jaoks
 Nome	Nimi
+Email	E-post
 Club	Klubi
 Operatori (multi-op)	Operaatorid (multi-op)
 Sezione del contest (file EDI)	Võistluse sektsioon (EDI-fail)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Segu (% puhastatud heli)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = ainult puhastatud heli (müra sõnade vahel −20…−25 dB, kuid nõrkade signaalide puhul läheb häält kaduma); 70 (soovitatav) = müra −10 dB arusaadavust kaotamata; 50 = −6 dB.
 Riserva audio (ms)	Helivaru (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Suurem = vähem auke helis, kuid suurem viide. 30 ms sobib peaaegu alati.
+Registratore dei QSO	QSO salvesti
+salva l'audio di ogni QSO, da riascoltare dal log	salvestab iga QSO heli, mida saab logist uuesti kuulata
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Võtab heli ülaltoodud sisendist (või transiiveri võrguhelist). WAV-failid on logi kõrval olevas kaustas, umbes 0,4 MB QSO kohta. Paremklõps logil: Kuula see QSO uuesti.
+Da quanti secondi prima	Mitu sekundit enne
+Secondi di audio prima della registrazione del QSO nel log.	Heli sekundid enne QSO logisse salvestamist.
+Fino a quanti secondi dopo	Kuni mitu sekundit pärast
+Spazio massimo per ogni log (GB)	Suurim maht iga logi kohta (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Selle mahu ületamisel kustutatakse selle logi vanimad salvestised.
 Schermo	Ekraan
 Disegno software	Tarkvaraline joonistamine
 Disegno software (PC/schede video vecchie)	Tarkvaraline joonistamine (vanad arvutid/videokaardid)
@@ -781,6 +807,11 @@ Colore degli spazi	Vahede värv
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB või #RRGGBB, nt #3338B000 (läbipaistev roheline).
 Spazio minimo CW/RTTY/digitali (Hz)	Vähim vahe CW/RTTY/digi (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Vähim vahe SSB/AM/FM (Hz)
+Voci in SSB	SSB hääled
+segnala «SSB?» dove il panadapter vede una voce	märgi «SSB?», kus panadapter näeb häält
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Vaata ainult spektrit, ilma kuulamata: panadapter peab olema avatud. Klõps märgil viib transiiveri sellele sagedusele.
+Il segno SSB? svanisce dopo (s)	Märk SSB? kaob pärast (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekundid viimasest häälest; ilmub tagasi, kui keegi jälle räägib.
 Altri programmi	Muud programmid
 Messaggi UDP come N1MM	UDP-sõnumid nagu N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo ja spotid (QSO-d lähevad allpool olevate saateteede kaudu)
@@ -894,7 +925,7 @@ Regole di trasmissione	Saatmisreeglid
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automaatne = avatud võistluse juhendi ja kategooria järgi (multi-single, multi-two, multi-multi).{0} Teised valikud sunnivad peale kindlad reeglid.
 Trasmettitore	Saatja
 Macro e messaggi vocali	Makrod ja häälsõnumid
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0}-makrod  ·  * = minu kutsung, ! = tema kutsung, # = järjekorranumber, {EXCH} = kontrollnumber, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0}-makrod  ·  * = minu kutsung, ! = tema kutsung, # = järjekorranumber, {EXCH} = kontrollnumber, {LOG} = salvestab QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < kiiremini, > aeglasemalt
 A capo automatico	Automaatne reavahetus
 A capo prima e dopo ogni macro RTTY (consigliato)	Reavahetus enne ja pärast iga RTTY-makrot (soovitatav)
@@ -916,6 +947,8 @@ File WAV	WAV-fail
 Il file scelto viene copiato nella cartella WAV: {0}	Valitud fail kopeeritakse WAV-kausta: {0}
 composta	kokku pandud
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Kokku pandud hääl: faili järel öeldakse kutsung tähthaaval kausta «voce» salvestistega
+registra	salvestab
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: nupp saadab sõnumi ja salvestab QSO (ka ilma WAV-failita, kui ütlete tervituse ise)
 Scegli il file WAV	Valige WAV-fail
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Proovikuulamine vaikimisi helikaardil, ilma PTT-ta, siin valitud helitugevuse, filtri ja kompressoriga
 Ascolto non riuscito: {0}	Kuulamine ebaõnnestus: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Tähed, numbrid, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	pärast klõpsu logil, kaartidel või kaardil lähevad need tagasi kutsungiväljale
 Tasti rapidi	Kiirklahvid
 Informazioni e crediti	Teave ja tänuavaldused
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF- ja VHF-võistluste logiprogramm.\nVaba tarkvara: GNU General Public License v3.0 või uuem. Garantiid ei ole.\n\nTÄNUAVALDUSED\n• RTTY mootor: OK2ZAW IonoTTY (GPL-3). Dekooder C: e04 DeepRTTY, käitatakse nagu IonoSpotteris (GPL-3).\n• CW-dekooder: IZ0JNY CWKey (GPL-3), kaasarendaja IC8TEM; e04 DeepCW võrk (MIT).\n• Rotaatorid ja CALL3: ideed ja draiverid IC8TEM-i YA-ROT-ist (GPL-3).\n• CAT ja rotaatorid: Hamlib (LGPL-2.1).\n• Heli: miniaudio (avalik omand / MIT-0).\n• SSB mürasummutus: RNNoise 0.1.1, autorid Jean-Marc Valin, Xiph.Org ja Mozilla (BSD-3-Clause, fail RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kasutajaliides: Avalonia (MIT). Fondid: Inter ja Roboto Mono (SIL Open Font License).\n• Võistluste reeglid: korraldajate ametlikest juhenditest (vt docs/CONTEST.md).\n• Inspiratsioon: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Tänu: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nMärkega 'kontrollimisel' kirjeldusi tuleb enne võistlusel kasutamist võrrelda ametliku juhendiga.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF- ja VHF-võistluste logiprogramm.\nVaba tarkvara: GNU General Public License v3.0 või uuem. Garantiid ei ole.\n\nTÄNUAVALDUSED\n• RTTY mootor: OK2ZAW IonoTTY (GPL-3). Dekooder C: e04 DeepRTTY, käitatakse nagu IonoSpotteris (GPL-3).\n• CW-dekooder: IZ0JNY CWKey (GPL-3), kaasarendaja IC8TEM; e04 DeepCW võrk (MIT).\n• Rotaatorid ja CALL3: ideed ja draiverid IC8TEM-i YA-ROT-ist (GPL-3).\n• CAT ja rotaatorid: Hamlib (LGPL-2.1).\n• Heli: miniaudio (avalik omand / MIT-0).\n• SSB mürasummutus: RNNoise 0.1.1, autorid Jean-Marc Valin, Xiph.Org ja Mozilla (BSD-3-Clause, fail RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kaardid: Natural Earth (avalik omand). Call area: IC8TEM-i YA-PROP (GPL-3) ja Tim Makinsi EI8IC veebileht.\n• Kasutajaliides: Avalonia (MIT). Fondid: Inter ja Roboto Mono (SIL Open Font License).\n• Võistluste reeglid: korraldajate ametlikest juhenditest (vt docs/CONTEST.md).\n• Inspiratsioon: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Tänu: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nMärkega 'kontrollimisel' kirjeldusi tuleb enne võistlusel kasutamist võrrelda ametliku juhendiga.
 RBN digitali	RBN digi
 Regolamenti cambiati	Muutunud juhendid
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Seni pole kontrollitud: Abi › Kontrolli juhendeid kohe (esimesel korral salvestatakse ainult lähteseis).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	{0}-makro {1}
 Etichetta del pulsante	Nupu silt
 File WAV (copiato nella cartella WAV)	WAV-fail (kopeeritakse WAV-kausta)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Proovikuulamine vaikimisi helikaardil, ilma PTT-ta
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = minu kutsung · ! = tema kutsung · # = järjekorranumber · {EXCH} = kontrollnumber · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Salvestab ka QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = minu kutsung · ! = tema kutsung · # = järjekorranumber · {EXCH} = kontrollnumber · {LOG} = salvestab QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < kiiremini · > aeglasemalt
  · {CR} = a capo	 · {CR} = reavahetus
 Tutte le macro…	Kõik makrod…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Probleeme ei leitud.
 Tutte le bande	Kõik sagedusalad
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klõps: valib QSO logis (muutmiseks topeltklõps logil)
 {0} s  bianco {1}%	{0} s  valge {1}%
+Dove mi sentono (RBN)	Kus mind kuuldakse (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klaster pole ühendatud: valige Seaded › Võrk all RBN-spotte saatev sõlm.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Viimase 15 minuti jooksul pole ükski skimmer teid kuulnud. Kutsuge CQ CW-s või RTTY-s ja kontrollige, et sõlm saadaks RBN-spotte.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerid, mis on teid viimase 15 minuti jooksul kuulnud, ja signaalitugevuse mediaan; tulbad näitavad viimast 3 tundi. Skimmer kordab sama spotti ainult umbes iga 10 minuti järel.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} klahvi)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter saadab QSO hetkeseisule vastava sõnumi ja salvestab lõpus. Väljas: Enter ainult salvestab
+ESM acceso: Invio manda i messaggi e registra	ESM sees: Enter saadab sõnumid ja salvestab
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM väljas: Enter salvestab QSO, kui kontrollnumber on täielik
+scambio incompleto: messaggio non mandato e QSO non registrato	kontrollnumber puudulik: sõnumit ei saadetud ja QSO-d ei salvestatud
 In fonia chiedi i QTC a voce	Kõnerežiimis küsige QTC-sid häälega
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {0} veel võimalik jaamaga {2} — Ctrl+Z võtab vastu, Shift+Alt+Q küsib «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: saate edastada {0} jaamale {1} — Ctrl+Z valmistab seeria ette
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Kopeeri see võistlus jaama logisse
 Invia tutto il log a Club Log	Saada kogu logi Club Logi
 Invia tutto il log a QLog	Saada kogu logi QLogi
 Verifica del regolamento…	Reeglite kontroll…
+Statistiche e verifica dei log…	Statistika ja logide kontroll…
 Esci	Välju
 Modifica	Muuda
 Annulla ultima modifica al log	Võta logi viimane muudatus tagasi
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Märkus käimasoleva QSO kohta…
 Mappa nei contest VHF: {0} — cambia	Kaart VHF-võistlustel: {0} — muuda
 Visualizza	Vaade
 Moltiplicatori per banda e per modo…	Kordajad sagedusalade ja režiimide kaupa…
+Aperture di banda (dagli spot)…	Sagedusalade avanemised (spottide põhjal)…
+Dove mi sentono (RBN)…	Kus mind kuuldakse (RBN)…
 Ore di attività e pause…	Tegevustunnid ja pausid…
 Andamento del rate…	Rate'i kulg…
 Band map: mostra / nascondi	Bandmap: näita / peida
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Muuda valitud QSO-d
 Cancella QTC selezionato	Kustuta valitud QTC
 Conta di nuovo il QSO selezionato	Arvesta valitud QSO uuesti
 Non contare il QSO selezionato (X-QSO)	Ära arvesta valitud QSO-d (X-QSO)
+■ Ferma il riascolto	■ Peata taasesitus
+▶ Riascolta questo QSO	▶ Kuula see QSO uuesti
+Apri la cartella delle registrazioni	Ava salvestiste kaust
    (non previsto dal regolamento: QSO a 0 punti)	   (juhendis pole ette nähtud: QSO-d 0 punktiga)
 Tema	Teema
   (scuro)	  (tume)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY ja heli
 Cluster, rete e multi-operatore	Klaster, võrk ja mitu operaatorit
 Panadapter e skimmer	Panadapter ja skimmer
 Contest, salvataggio e avvio	Võistlus, salvestamine ja käivitus
+Tutti gli spot e la band map	Kõik spotid ja band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Üksikasjalik logifail sisse lülitatud: korda probleemi, siis Abi › Loo diagnostikafail
 Registro dettagliato spento	Üksikasjalik logifail välja lülitatud
 Cancella il registro	Kustuta logifail
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Lisa paus
 Modifica pausa	Muuda pausi
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Algus ja lõpp UTC-s, sidekriipsuga eraldatud: «pp/kk hh:mm - pp/kk hh:mm» (või ainult «hh:mm - hh:mm»). Tühi lõpp = paus käib. Semikooloni järel soovi korral märkus.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Vigane paus: kirjutage «pp/kk hh:mm - pp/kk hh:mm»
+Aperture di banda (dagli spot)	Sagedusalade avanemised (spottide põhjal)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Klaster pole ühendatud: ilma spottideta pole midagi näidata.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Jaama kutsung puudub: pole teada, millisel mandril te kuulate.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Eri jaamad, mida on {0} viimase 10 minuti jooksul kuuldud; tulbad näitavad viimast 3 tundi. Esile tõstetud: sagedusala on avatud (vähemalt {1} jaama).
 Elenco	Loend
 Tara qui	Kalibreeri siin
 Riapri	Ava uuesti
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate viimas
 Ingrandisci (anche Ctrl + rotella)	Suurenda (ka Ctrl + hiireratas)
 Riduci (anche Ctrl + rotella)	Vähenda (ka Ctrl + hiireratas)
 Filtri	Filtrid
+Mostra i collegati sulla loro frequenza	Näita töötatud jaamu nende sagedusel
+Tieni i collegati per	Hoia töötatud jaamu
+30 minuti	30 minutit
+1 ora	1 tund
+2 ore	2 tundi
+tutto il contest	kogu võistluse ajal
+Segnala le voci viste sul panadapter (SSB?)	Märgi panadapteril nähtud hääled (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Hoiata, kui mind spotitakse (ka vale sageduse või kutsungiga)
+Scarta gli spot FT8 e FT4	Eira FT8 ja FT4 spotte
 Nascondi i doppi	Peida kordused
 Nascondi i già collegati (banda e modo)	Peida juba töötatud (sagedusala ja režiim)
 Solo moltiplicatori	Ainult kordajad
@@ -1852,6 +1914,39 @@ Radio remota	Kaugtransiiver
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuuner: transiiver ei teata sellest või on server vanem kui 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Antennituuner sisse lülitatud: möödaviiguks klõpsake
 Accordatore d'antenna escluso: clic per inserirlo	Antennituuner möödaviigul: sisselülitamiseks klõpsake
+Il contest aperto	Avatud võistlus
+Una cartella di log (Cabrillo, EDI, .yalog)	Logide kaust (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Sama võistluse 2–4 logi võrdlus (teie või teiste omad)
+Una pagina per ogni stazione	Üks leht iga jaama kohta
+Crea le pagine	Loo lehed
+Apri la pagina	Ava leht
+Statistiche e verifica dei log	Statistika ja logide kontroll
+Riconosci dai log	Tuvasta logidest
+Scegli…	Vali…
+Cartella coi log del contest	Võistluse logide kaust
+Cartella dei log:	Logide kaust:
+Contest:	Võistlus:
+Inizio del contest (UTC):	Võistluse algus (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Tühi = väljaspool aega tehtud QSO-sid ei kontrollita.
+Differenza d'orario (min):	Ajaerinevus (min):
+Ammessa fra i due log.	Lubatud kahe logi vahel.
+Penalità per QSO errato:	Karistus vigase QSO eest:
+Punti tolti in più, in multipli di quelli del QSO.	Lisaks maha võetavad punktid selle QSO punktide kordsetena.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Iga QSO-d otsitakse korrespondendi logist. Vigadega aruanded lähevad kausta «rapporti-privati»: ärge avaldage seda, saatke igaühele tema oma.
+Scegli i log…	Vali logid…
+Da 2 a 4 log dello stesso contest	Sama võistluse 2 kuni 4 logi
+Log da confrontare:	Võrreldavad logid:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Näiteks teie eelmise aasta logi või sõbra oma.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Leht sisaldab võrreldud logide kutsungeid ja kellaaegu: kui need pole teie omad, avaldage see ainult nende koostajate nõusolekul.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Lehed avanevad ka ilma internetita ja neid saab muutmata kujul panna mis tahes veebiserverisse. Neis pole e-posti, aadresse ega täpseid lokaatoreid, ainult ruut (JN70).
+Scegli almeno due log.	Valige vähemalt kaks logi.
+Confronto dei log in corso…	Logide võrdlemine käib…
+Pagina pronta: {0}. {1}.	Leht valmis: {0}. {1}.
+Scegli prima la cartella dei log.	Valige kõigepealt logide kaust.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Alguskuupäev ei kehti: kirjutage see kujul 2027-01-09 12:00.
+Controllo dei log in corso…	Logide kontroll käib…
+Pagina pronta: {0} QSO.	Leht valmis: {0} QSO-d.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Lehed valmis: {0} logi, {1} QSO-d, {2} tühistatud. {3}.
 Il contest è iniziato	Võistlus on alanud
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Logis {0} enne algust ({1} UTC).\n\nArhiveerimisel lähevad need logist välja ja järjekorranumber algab uuesti 001-st. Logi täielik koopia jääb kettale originaali kõrvale. Pärast algust peetud QSO-d jäävad logisse juba saadetud numbriga.
 c'è 1 QSO fatto	on 1 QSO
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Juhend: peatükk selle paneeli kohta
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klõps kahe joone vahel keskel = häälestus (AFC ±60 Hz piires) · klõps toonil = vaigistab selle QRM-i korral (uuesti või keskel = taastab) · paremklõps = HAM-toonid · ratas = laius · Ctrl+ratas = heledus · Shift+ratas = kontrast
 in ascolto	kuulamine
 non collegabile	sidet ei saa pidada
+{0} m: fino alle {1} ({2})	{0} m: kuni {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: paus kuni {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (päev määramata)
 {0} (passata)	{0} (möödas)
 solo stazioni di {0}	ainult {0} jaamad
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (saatja kohta)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Sagedusala vahetusi kõige rohkem: {0} kellatunnis{1}
  per trasmettitore	 saatja kohta
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: kõige rohkem {1} minutit esimesest QSO-st, seejärel {2} minutit pausi; QSO teisel sagedusalal lõpetab seansi
 Limiti provvisori: da confermare sul regolamento ufficiale	Esialgsed piirangud: kinnitada ametliku juhendi järgi
-pausa	paus
 oltre le {0} pause ammesse	üle lubatud {0} pausi
 troppo corta (meno di {0} minuti)	liiga lühike (alla {0} minuti)
 inizio	algus
 prima del primo QSO	enne esimest QSO-d
 prima del primo QSO, troppo corta	enne esimest QSO-d, liiga lühike
-fine	lõpp
 dopo l'ultimo QSO	pärast viimast QSO-d
 dopo l'ultimo QSO, troppo corta	pärast viimast QSO-d, liiga lühike
 pausa in corso, già valida	paus käib, juba kehtiv
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	rida {0}: {1} pole MASTER.SCP-s
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	rida {0}: QSO {1} {2} on juba QTC-na saadetud
 unico, non in MASTER.SCP	ainukordne, pole MASTER.SCP-s
 non in MASTER.SCP (lavorato {0} volte)	pole MASTER.SCP-s (töötatud {0} korda)
+simile a {0}, collegato {1} volte	sarnane kutsungiga {0}, töötatud {1} korda
 unico (MASTER.SCP non caricato)	ainukordne (MASTER.SCP laadimata)
 zona {0} {1}, attesa {2} ({3})	{0}-tsoon {1}, oodati {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, teistes QSO-des {2}
 sezione {0}, attesa {1} ({2})	sektsioon {0}, oodati {1} ({2})
 {0} {1} non in elenco	{0} {1} pole loendis
 sezione	sektsioon
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategooria: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategooria «{0}» ei vasta ühelegi selle võistluse omale: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Saadetud võimsus {0} W, kategooria {1} (max {2} W): kontrollige võimsust jaama andmetes või kategooriat ({3} QSO-d).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO-d pole lubatud: {1} (nt {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} kontrollitavat QSO-d: {1} (nt {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO-d väljaspool lõiku: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Tegevus: {0} tundi{1}, {2} vähemalt {3}-minutilist pausi{4}.
  su {0} ammesse	 lubatud {0}-st
 , {0} periodi di attività	, {0} tegevusperioodi
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1}-minutilistest seanssidest ja {2}-minutilistest pausidest on kinni peetud.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO-d {2}-minutilise kohustusliku pausi ajal (nt {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Üksikoperaator: {0} QSO-d vahelduvad samal minutil kahe sagedusala vahel, nagu saadetaks korraga kahel (nt {1}). Üksikoperaator võib sagedusala vahetada millal tahes, kuid olla korraga ainult ühel.
 Regola dei 10 minuti rispettata.	10 minuti reegel on täidetud.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 minuti reegel: {0} QSO-d teisel sagedusalal enne 10 minuti täitumist (nt {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Üle {0} sagedusala vahetuse {1
  entro {0} giorni dalla fine	 {0} päeva jooksul pärast lõppu
 Invio del log ({0}): {1} {2}.{3}	Logi saatmine ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO pole juhendi järgi lubatud
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m kohustuslikul pausil kuni {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz väljaspool võistlust
 {0} ammesso solo in {1}	{0} lubatud ainult: {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} peaks saatma järjekorranumbri, mitte «{1}» — võetud vastu nii nagu sisestatud
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC kordaja pole toetatud: {0} ({1
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact kaugustabeliga teisendamata ({0}): seatud IARU km-arvutus, tuleb kontrollida.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: kirje teisendamata '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact teisendamata: {0}. Kasutatud 1 punkt.
+Password	Parool
 Riga {0}: QTC non valido	Rida {0}: vigane QTC
 QSO con troppo pochi campi	QSO-l on liiga vähe välju
 data/ora non valida	vigane kuupäev/kellaaeg
 nominativo corrispondente non trovato	korrespondendi kutsungit ei leitud
 Nota	Märkus
 2 cifre (fonia)	2 numbrit (kõne)
-3 cifre (CW)	3 numbrit (CW)
+3 cifre (CW, RTTY)	3 numbrit (CW, RTTY)
 {0} cifre	{0} numbrit
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	režiimi kood {0} nõuab saadetud RST-d {1} ja vastuvõetud RST-d {2}, logis on «{3}» ja «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Jaama lokaator on sagedusaladel erinev ({0}): IARU 1. regiooni võistlustel töötatakse kogu võistluse ajal ühest lokaatorist.
 Nominativo della stazione diverso fra le bande ({0}).	Jaama kutsung on sagedusaladel erinev ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Lokaator on sagedusaladel erinev: {0}. Robotid võrdlevad logisid: kontrollige, kumb on õige.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Peaaegu sama mis {0}, töötatud samast lokaatorist {1}: kas üks neist on valesti vastu võetud?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Rida «[Remarks]» enne QSO-sid puudub: mõni robot nõuab seda ka tühjana.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Tühjad read päise sees: mõni robot jääb seal pidama.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Üle 75 märgi pikkused read ({0}): vorming lubab 75 ja ülejäänu võib kaduma minna.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Märgid, mida fail ei tohi sisaldada ({0}), read {1}: neist saab «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Täpitähed või erimärgid ridadel {0}: mõni robot loeb neid valesti, parem ilma täppideta.
+«{0}» compare {1} volte nell'intestazione.	«{0}» esineb päises {1} korda.
+Parole chiave non previste nell'intestazione: {0}.	Päises on ootamatud võtmesõnad: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Päise järjekord erineb vormingu omast («{0}» pärast «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Puudub esimene rida «[REG1TEST;1]»: robot ei tunne faili ära.
 Manca il nominativo della stazione (PCall).	Puudub jaama kutsung (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Jaama kutsung «{0}» ei kehti (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Kutsung on tühi.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» pole kutsungi kujuga.
 QSO con il proprio nominativo.	QSO enda kutsungiga.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Kutsung «{0}» on lokaatori kujuga: kas väljad on vahetusse läinud?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Kutsungis on {0} märki: vorming lubab 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Kutsungit pole kunagi nähtud; lokaatorist {0} on teada {1}: valesti vastu võetud?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Märkimata kordus: {0} on sellel sagedusalal juba töötatud kell {1}. Robot eemaldab selle ja võib karistada.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Kordus (juba kell {0}), märgitud D, 0 punkti: korras.
 Doppio con punti: deve valere 0.	Kordus punktidega: peab andma 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Kaugus {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Ebatavaline kaugus {0} km sagedusalal {1}: kontrollige lokaatorit {2}.
 Punti scritti {0}, ricalcolati {1}.	Kirjas {0} punkti, uuesti arvutatuna {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokaatorit {0} pole jaama {1} puhul kunagi nähtud: tavaliselt on see {2} ({3} korda {4}-st).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokaator logis {0}, andmebaasides {1}: võimalik kirjaviga.
  (quadrato diverso)	 (erinev ruut)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Sagedus {0} kHz on väljaspool kõiki amatöörsagedusalasid.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP aadr
 Indirizzo UDP non valido.	UDP-aadress ei kehti.
 Log di QLog trovato: {0} (schema {1}).	QLogi logi leitud: {0} (skeem {1}).
 Locatore non valido: {0}	Lokaator ei kehti: {0}
+fuori dall'orario del contest	väljaspool võistluse aega
+banda non prevista dal contest	sagedusala pole võistluses ette nähtud
+QSO col proprio nominativo	QSO oma kutsungiga
+{0}: scritto {1}, trasmesso {2}	{0}: kirjas {1}, saadetud {2}
+confermato	kinnitatud
+non verificabile	pole kontrollitav
+nominativo errato	vale kutsung
+scambio errato	vale kontrollnumber
+non nell'altro log	teises logis puudub
+banda diversa	erinev sagedusala
+orario diverso	erinev aeg
+non ammesso	pole lubatud
+{0} — {1}: rapporto del controllo	{0} — {1}: kontrolli aruanne
+QSO nel log: {0}	QSO-d logis: {0}
+Punteggio dichiarato: {0}	Deklareeritud tulemus: {0}
+Punteggio ricalcolato: {0}	Uuesti arvutatud tulemus: {0}
+Punteggio dopo il controllo: {0}	Tulemus pärast kontrolli: {0}
+QSO annullati: {0} ({1} %)	Tühistatud QSO-d: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Teie kutsung teiste poolt valesti vastu võetud
+Caratteri CW copiati male (trasmesso → scritto)	Valesti vastu võetud CW-märgid (saadetud → kirjas)
+Righe del log non lette	Lugemata logiread
+{0}: manca il nominativo della stazione	{0}: jaama kutsung puudub
+{0}: {1} ha un altro log, vale {2}	{0}: {1} on saatnud veel ühe logi, arvesse läheb {2}
+Banda «{0}» non riconosciuta	Sagedusala «{0}» ei tuvastatud
+QSO {0}: data/ora non valida	QSO {0}: kuupäev/kellaaeg ei kehti
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Ühtegi loetavat logi pole (Cabrillo, EDI ega .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Võistlust ei tuvastatud ({0}): valige see loendist.
+è di un altro contest ({0})	on teise võistluse oma ({0})
+è di un'altra data ({0})	on teise kuupäevaga ({0})
+{0}: {1} righe non lette	{0}: {1} rida lugemata
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA nimekiri (groups.json) puudub: saari kaardil ei näidata. Selle saab alla laadida jaotises Seaded › Andmebaasid.
+Per il confronto servono da 2 a 4 log leggibili.	Võrdluseks on vaja 2 kuni 4 loetavat logi.
+I log sono di contest diversi: non si possono confrontare.	Logid on eri võistlustest: neid ei saa võrrelda.
+Confronto	Võrdlus
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Programmi poolt ümber arvutatud tulemused, ilma logide ristkontrollita.
+Punteggio ora per ora	Tulemus tundide kaupa
+QSO accumulati	QSO-d kumulatiivselt
+QSO per banda	QSO-d sagedusalade kaupa
+Moltiplicatori per banda	Kordajad sagedusalade kaupa
+Moltiplicatori mancati	Vahele jäänud kordajad
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Need, mida on töötanud vähemalt üks teine jaam, koos kellaaja ja kutsungiga. Ülal need, mis on kõige rohkematel jaamadel.
+Log ricevuti	Saabunud logid
+QSO nei log	QSO-d logides
+Nominativi diversi	Eri kutsungid
+Paesi collegati	Töötatud riigid
+QSO verificati	Kontrollitud QSO-d
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Tulemus pärast logide ristkontrolli; kõrval deklareeritud. See pole võistluse ametlik tulemus.
+Mappa dei collegamenti	Sidede kaart
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Täidetud: töötatud. Ainult kontuur: töötatud teisel sagedusalal. Liigutamiseks lohistage, suurendamiseks kasutage hiireratast või kaht sõrme.
+QSO per ora	QSO-d tunnis
+Tutti i log insieme, ore UTC	Kõik logid kokku, UTC tunnid
+Le prime cinque stazioni	Esimesed viis jaama
+Paesi più collegati	Enim töötatud riigid
+Caratteri CW copiati male	Valesti vastu võetud CW-märgid
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Kõigi logide ristkontrollist: saadetud kutsungid ja vahetused ning kuidas need kirja pandi.
+Moltiplicatori	Kordajad
+Ora migliore	Parim tund
+QSO più lontano	Kaugeim QSO
+Ore UTC, senza doppi	UTC tunnid, ilma korduvateta
+QSO per continente e banda	QSO-d mandrite ja sagedusalade kaupa
+QSO per distanza	QSO-d kauguse järgi
+QSO più lontani	Kaugeimad QSO-d
+Controllo	Kontroll
+Mostra come tabella	Näita tabelina
+Collegato su	Töötatud sagedusalal
+Manca su	Puudub sagedusalal
+Paesi DXCC	DXCC riigid
+Quadrati	Ruudud
+Percorsi	Trassid
+Azimutale dalla stazione	Asimutaalne jaamast
+Proiezione	Projektsioon
+Vista iniziale	Algvaade
+Sigla	Lühend
+Moltiplicatore	Kordaja
+Paese	Riik
+Dichiarato	Deklareeritud
+Annullati	Tühistatud
+Rivedi il contest	Vaata võistlust uuesti
+Pausa	Paus
+Ora UTC	UTC-aeg
+Trasmesso	Saadetud
+Scritto	Kirjas
+Volte	Kordi
+Solo suoi	Ainult tal
+Pause ≥ 30 min	Pausid ≥ 30 min
+Manca a	Puudub jaamal
+Collegato da	Töötanud
+Chiaro / scuro	Hele / tume
+Pagina creata con	Lehe lõi
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Rannajooned ja piirid: Natural Earth. Riigid: AD1C cty.dat. Call area: EI8IC ja YA-PROP. Piirkond tuletatakse kutsungist.
 l'amplificatore non copre i {0}	võimendi ei kata sagedusala {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} on võimendi jaoks välistatud (Seaded › Transiiver)
 frequenza fuori dalle bande radioamatoriali	sagedus väljaspool amatöörsagedusalasid
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Ühendatud: {0}:{1}
 Connessione chiusa dal server	Server sulges ühenduse
 Errore: {0}	Viga: {0}
 proposto	pakutud
-confermato	kinnitatud
 fatto	tehtud
 scaduto	aegunud
 tqsl non parte	tqsl ei käivitu
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	VHF mooduli seaded
 automatica (dalla banda)	automaatne (sagedusala järgi)
 Collega all'avvio	Ühenda käivitamisel
+Riconosci le frequenze annunciate nei messaggi	Tuvasta sõnumites teatatud sagedused
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Jaamad, kes kirjutavad sageduse, ilmuvad panadapterile; juba töötatud jaamad liiguvad band mapil. Väljas: vestluse tekst ei liiguta midagi.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (nagu NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (väljadega protokoll, nagu KST4Contest)
 Quota geometrica (GAlt) se c'è	Geomeetriline kõrgus (GAlt), kui on olemas
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta on liiga lühike
 Master.dta: offset non valido nel bucket {0}	Master.dta: vigane offset bucket'is {0}
 simulatore IC-7610	IC-7610 simulaator
  ({0} utenti)	 ({0} kasutajat)
-Paese	Riik
 Zona	Tsoon
 Contea	Maakond
 Contea/Stato/DX	Maakond/Osar./DX
@@ -3248,7 +3453,6 @@ Rapporto	Raport
 Prefisso	Prefiks
 Regione	Piirkond
 Distretto	Ringkond
-Quadrati	Ruudud
 Paese DXCC	DXCC riik
 Anno	Aasta
 Classe	Klass

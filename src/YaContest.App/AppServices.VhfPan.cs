@@ -38,7 +38,7 @@ public sealed partial class AppServices
         Source = _s.PanSource == Settings.PanSourceIc7610 ? VhfLinkRig.SourceIc7610 : SdrKind,
         TciAddress = _s.TciAddress, TciReceiver = _s.TciIqReceiver, TciRate = _s.TciIqRate, ExtIoDll = _s.ExtIoDll, ExtIoGui = _s.ExtIoShowGui, ExtIoSettingsFile = ExtIoSettingsFile(_s.ExtIoDll),
         TapIfHz = SdrOnIfTap && _s.PanSource != Settings.PanSourceIc7610 ? TapIfHz : 0, TapBaseHz = _s.PanIfKHz * 1000, TapSide = _s.PanIfSide, RitHz = _rig?.RitHz ?? 0,
-        SkimCw = ContestHasMode("CW"), SkimRtty = ContestHasMode("RTTY"),
+        SkimCw = ContestHasMode("CW"), SkimRtty = ContestHasMode("RTTY"), Ssb = SsbWanted,
         SdrRate = _s.SdrplayRate, SdrGainReduction = _s.SdrplayGainReduction, SdrLna = _s.SdrplayLna, SdrAgc = _s.SdrplayAgc, SdrLoLock = _s.SdrplayLoLock,
         IcomOffsetHz = _s.Ic7610CenterOffsetHz, IcomInvert = _s.Ic7610InvertIq, IcomD3xxPath = _s.Ic7610D3xxPath,
         SkimMaxChannels = _s.SkimmerMaxChannels, SkimMinSnrDb = _s.SkimmerMinSnrDb,
@@ -133,6 +133,12 @@ public sealed partial class AppServices
                 var s = VhfLinkMsg.Parse<VhfLinkSkimSpot>(e);
                 if (s == null || !_sdrLentToVhf || s.FreqKHz <= 0 || s.Call.Length < 3) return true;   // solo dallo skimmer che ha l'SDR
                 AddSkimmerSpotRf(s.Call.Trim().ToUpperInvariant(), s.Loc.Trim().ToUpperInvariant(), s.Beacon, s.Repeated, s.Wpm, s.SnrDb, Math.Round(s.FreqKHz, 2), s.Calling, s.Weak, s.Mode == "RTTY" ? "RTTY" : "CW");
+                return true;
+            }
+            case "ssb":
+            {
+                var v = VhfLinkMsg.Parse<VhfLinkSsb>(e);
+                if (v != null && _sdrLentToVhf && v.LoKHz > 0 && v.HiKHz > 0) SsbHeardAt(v.LoKHz, v.HiKHz, v.SnrDb);
                 return true;
             }
             case "opensettings":

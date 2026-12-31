@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Rádio zostalo v AM: vrátené na {0}
 IOTA ({0} gruppi)	IOTA ({0} skupín)
 {0} — elenco IOTA assente (groups.json)	{0} — chýba zoznam IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Chýba zoznam IOTA: stiahnite groups.json a dxcc_matches_one_iota.json z iota-world.org (Downloads) a uložte ich do {0} — Nastavenia › Databázy
+fine	koniec
+pausa	prestávka
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: zostávajú 2 minúty, potom {1} prestávka
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: relácia sa skončila, návrat o {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: prestávka sa skončila, pásmo je opäť voľné
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Hodiny činnosti vyčerpané ({0} h): ďalšie spojenia sa nemusia počítať — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Zostáva {0} minút činnosti z {1} hodín — Ctrl+O pre prestávky
 Nessun QSO di prova da archiviare	Žiadne skúšobné spojenia na archiváciu
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (záložná kópia: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO odoslaných cez UDP (QLog sám zahodí tie, ktoré už má)
 In trasmissione: QSY bloccato	Vysiela sa: QSY zablokované
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Záznamník zapnutý: pre každé spojenie zvukový súbor, na prehratie pravým tlačidlom na denníku
+Registratore: {0}	Záznamník: {0}
+Audio del QSO non salvato: {0}	Zvuk spojenia sa neuložil: {0}
+L'audio di questo QSO è ancora in registrazione	Zvuk tohto spojenia sa ešte nahráva
+Nessuna registrazione per questo QSO	K tomuto spojeniu nie je žiadna nahrávka
+Sta trasmettendo: riascolta dopo	Prebieha vysielanie: prehrajte neskôr
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Zvolený výstup je ten do transceivera: zvoľte slúchadlá PC v Nastavenia › Transceiver, kľúčovač a zvuk › Zvuk
+Riascolto non riuscito: {0}	Prehratie zlyhalo: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: chýba adresa a porty servera (Nastavenia › Transceiver › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: nespárované. Nastavenia › Transceiver › IP-TRX-CTRL: zadajte číslo zobrazené serverom a stlačte «Spárovať»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: zvuk do slúchadiel nie je k dispozícii (chýba knižnica yadenoise); zvuk ide len do dekodérov
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotátor {0}: {1}
 Rotore: {0}	Rotátor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Rotátor vzdialenej stanice: treba pripojenie «IP-TRX-CTRL (vzdialený server)» v Nastavenia › Transceiver
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotátor {0}: zastavený, poloha sa nemení už {1} sekúnd. Skontrolujte motor, brzdu a anténu
+Rotore {0}: non si muove, ripeto il comando	Rotátor {0}: nepohybuje sa, opakujem príkaz
 Rotore {0}: fermato, gira da più di {1} secondi	Rotátor {0}: zastavený, otáča sa dlhšie ako {1} sekúnd
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotátor {0}: {1}° je v zakázanom sektore alebo ním cesta prechádza
 Rotore {0}: {1}° è fuori dalla corsa	Rotátor {0}: {1}° je mimo rozsahu otáčania
@@ -169,6 +183,11 @@ chiuso	zatvorené
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: API SDRplay nie je nainštalované (stiahnete ho zo stránky SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: zapnite SDRplay v Nastavenia › Transceiver, kľúčovač a zvuk
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (transceiver {1} dB, SDR {2} dB, oneskorenie {3} ms)
+Spot di questa stazione	Spoty tejto stanice
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} vás spotol na {1}, ale voláte na {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} vás spotol ako {1} na {2}: nesprávna značka, opakujte ju častejšie
+L'RBN ti sente: {0} su {1}, {2} dB	RBN vás počuje: {0} na {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} vás spotol na {1} {2}
 QSY non fatto: in trasmissione	QSY nevykonané: vysiela sa
 Sked con {0}	Sked s {0}
 nessun rotore configurato	žiadny rotátor nie je nastavený
@@ -319,8 +338,6 @@ Contest	Preteky
 Banche dati	Databázy
 File di diagnosi salvato: {0}	Diagnostický súbor uložený: {0}
 File di diagnosi non creato: {0}	Diagnostický súbor nebol vytvorený: {0}
-Password	Heslo
-Email	E-mail
 Salva {0}	Uložiť {0}
 Salvato {0}	Uložené {0}
 Importa log Cabrillo o ADIF nel contest aperto	Importovať denník Cabrillo alebo ADIF do otvorených pretekov
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Pri zmene pásma číslo pokračuje.
 Per l'intestazione dei log	Do hlavičky denníkov
 Nome	Meno
+Email	E-mail
 Club	Klub
 Operatori (multi-op)	Operátori (multi-op)
 Sezione del contest (file EDI)	Sekcia pretekov (súbor EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Zmes (% vyčisteného zvuku)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = len vyčistený zvuk (šum medzi slovami −20…−25 dB, ale pri slabých signáloch sa stráca hlas); 70 (odporúčané) = šum −10 dB bez straty zrozumiteľnosti; 50 = −6 dB.
 Riserva audio (ms)	Zvuková rezerva (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Vyššia = menej výpadkov zvuku, ale väčšie oneskorenie. 30 ms vyhovuje takmer vždy.
+Registratore dei QSO	Záznamník spojení
+salva l'audio di ogni QSO, da riascoltare dal log	ukladá zvuk každého spojenia na prehratie z denníka
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Berie zvuk zo vstupu vyššie (alebo zo sieťového zvuku transceivera). Súbory WAV sú v priečinku vedľa denníka, asi 0,4 MB na spojenie. Pravé tlačidlo na denníku: Prehrať toto spojenie.
+Da quanti secondi prima	Od koľkých sekúnd pred
+Secondi di audio prima della registrazione del QSO nel log.	Sekundy zvuku pred zápisom spojenia do denníka.
+Fino a quanti secondi dopo	Do koľkých sekúnd po
+Spazio massimo per ogni log (GB)	Najväčší priestor pre každý denník (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Nad tento priestor sa mažú najstaršie nahrávky daného denníka.
 Schermo	Obrazovka
 Disegno software	Softvérové vykresľovanie
 Disegno software (PC/schede video vecchie)	Softvérové vykresľovanie (staré PC/grafické karty)
@@ -781,6 +807,11 @@ Colore degli spazi	Farba voľných miest
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB alebo #RRGGBB, napr. #3338B000 (priehľadná zelená).
 Spazio minimo CW/RTTY/digitali (Hz)	Minimálna medzera CW/RTTY/digi (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minimálna medzera SSB/AM/FM (Hz)
+Voci in SSB	Hlasy v SSB
+segnala «SSB?» dove il panadapter vede una voce	označí «SSB?» tam, kde panadapter vidí hlas
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Sleduje len spektrum, bez počúvania: treba otvorený panadapter. Klik na značku naladí transceiver na ten kmitočet.
+Il segno SSB? svanisce dopo (s)	Značka SSB? zmizne po (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekundy od posledného hlasu; vráti sa, ak niekto znova prehovorí.
 Altri programmi	Ostatné programy
 Messaggi UDP come N1MM	UDP správy ako N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo a spoty (QSO odchádzajú odosielacími cestami nižšie)
@@ -894,7 +925,7 @@ Regole di trasmissione	Pravidlá vysielania
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automaticky = podľa propozícií otvorených pretekov a kategórie (multi-single, multi-two, multi-multi).{0} Ostatné položky vynútia dané pravidlá.
 Trasmettitore	Vysielač
 Macro e messaggi vocali	Makrá a hlasové správy
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Makrá {0}  ·  * = moja značka, ! = jeho značka, # = poradové číslo, {EXCH} = súťažný kód, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Makrá {0}  ·  * = moja značka, ! = jeho značka, # = poradové číslo, {EXCH} = súťažný kód, {LOG} = zapíše spojenie, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < rýchlejšie, > pomalšie
 A capo automatico	Automatický nový riadok
 A capo prima e dopo ogni macro RTTY (consigliato)	Nový riadok pred a po každom makre RTTY (odporúčané)
@@ -916,6 +947,8 @@ File WAV	Súbor WAV
 Il file scelto viene copiato nella cartella WAV: {0}	Zvolený súbor sa skopíruje do priečinka WAV: {0}
 composta	skladaný
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Skladaný hlas: po súbore značka hláskovaná z nahrávok v priečinku «voce»
+registra	zapíše
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: tlačidlo pošle správu a zapíše spojenie (aj bez súboru WAV, ak pozdrav hovoríte hlasom)
 Scegli il file WAV	Zvoľte súbor WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Skúšobné počúvanie na predvolenej zvukovej karte, bez PTT, s hlasitosťou, filtrom a kompresorom zvolenými tu
 Ascolto non riuscito: {0}	Počúvanie zlyhalo: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Písmená, číslice, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	po kliku na denník, karty alebo mapu sa vracajú do poľa značky
 Tasti rapidi	Klávesové skratky
 Informazioni e crediti	O programe a poďakovania
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger na KV a VKV preteky.\nSlobodný softvér: GNU General Public License v3.0 alebo novšia. Bez záruky.\n\nPOĎAKOVANIA\n• RTTY engine: IonoTTY od OK2ZAW (GPL-3). Dekodér C: DeepRTTY od e04, spúšťaný ako v IonoSpotter (GPL-3).\n• Dekodér CW: CWKey od IZ0JNY (GPL-3), spoluvývoj IC8TEM; sieť DeepCW od e04 (MIT).\n• Rotátory a CALL3: nápady a ovládače z YA-ROT od IC8TEM (GPL-3).\n• CAT a rotátory: Hamlib (LGPL-2.1).\n• Zvuk: miniaudio (voľné dielo / MIT-0).\n• Potlačenie šumu v SSB: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org a Mozilla (BSD-3-Clause, súbor RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Rozhranie: Avalonia (MIT). Písma: Inter a Roboto Mono (SIL Open Font License).\n• Pravidlá pretekov: z oficiálnych propozícií usporiadateľov (pozri docs/CONTEST.md).\n• Inšpirácia: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Poďakovanie: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinície označené 'na overenie' treba pred použitím v pretekoch porovnať s oficiálnymi propozíciami.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger na KV a VKV preteky.\nSlobodný softvér: GNU General Public License v3.0 alebo novšia. Bez záruky.\n\nPOĎAKOVANIA\n• RTTY engine: IonoTTY od OK2ZAW (GPL-3). Dekodér C: DeepRTTY od e04, spúšťaný ako v IonoSpotter (GPL-3).\n• Dekodér CW: CWKey od IZ0JNY (GPL-3), spoluvývoj IC8TEM; sieť DeepCW od e04 (MIT).\n• Rotátory a CALL3: nápady a ovládače z YA-ROT od IC8TEM (GPL-3).\n• CAT a rotátory: Hamlib (LGPL-2.1).\n• Zvuk: miniaudio (voľné dielo / MIT-0).\n• Potlačenie šumu v SSB: RNNoise 0.1.1, Jean-Marc Valin, Xiph.Org a Mozilla (BSD-3-Clause, súbor RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mapy: Natural Earth (voľné dielo). Call area: YA-PROP od IC8TEM (GPL-3) a web Tima Makinsa EI8IC.\n• Rozhranie: Avalonia (MIT). Písma: Inter a Roboto Mono (SIL Open Font License).\n• Pravidlá pretekov: z oficiálnych propozícií usporiadateľov (pozri docs/CONTEST.md).\n• Inšpirácia: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Poďakovanie: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinície označené 'na overenie' treba pred použitím v pretekoch porovnať s oficiálnymi propozíciami.
 RBN digitali	RBN digi
 Regolamenti cambiati	Zmenené propozície
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Zatiaľ neprebehla žiadna kontrola: Pomocník › Skontrolovať propozície teraz (prvý raz sa len zaznamená východiskový stav).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Popis tlačidla
 File WAV (copiato nella cartella WAV)	Súbor WAV (skopírovaný do priečinka WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Skúšobné počúvanie na predvolenej zvukovej karte, bez PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = moja značka · ! = jeho značka · # = poradové číslo · {EXCH} = súťažný kód · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Zapíše aj spojenie ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = moja značka · ! = jeho značka · # = poradové číslo · {EXCH} = súťažný kód · {LOG} = zapíše spojenie · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < rýchlejšie · > pomalšie
  · {CR} = a capo	 · {CR} = nový riadok
 Tutte le macro…	Všetky makrá…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Nenašiel sa žiadny problém.
 Tutte le bande	Všetky pásma
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: vyberie spojenie v denníku (dvojklikom v denníku ho upravíte)
 {0} s  bianco {1}%	{0} s  biela {1}%
+Dove mi sentono (RBN)	Kde ma počuť (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster nie je pripojený: v Nastavenia › Sieť zvoľte uzol so spotmi RBN.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Za posledných 15 minút vás nepočul žiadny skimmer. Zavolajte CQ v CW alebo RTTY a skontrolujte, či uzol posiela spoty RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmery, ktoré vás počuli za posledných 15 minút, a medián sily signálu; stĺpce ukazujú posledné 3 hodiny. Skimmer opakuje ten istý spot len približne každých 10 minút.
 {0} → {1} ({2} tasti)	{0} → {1} (klávesov: {2})
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter pošle správnu správu pre danú fázu spojenia a nakoniec ho zapíše. Vypnuté: Enter len zapíše
+ESM acceso: Invio manda i messaggi e registra	ESM zapnuté: Enter posiela správy a zapisuje
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM vypnuté: Enter zapíše spojenie, keď je kód úplný
+scambio incompleto: messaggio non mandato e QSO non registrato	neúplný kód: správa neodoslaná a spojenie nezapísané
 In fonia chiedi i QTC a voce	Na fónii si o QTC povedzte hlasom
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Ešte {0} možných s {2} — Ctrl+Z prijíma, Shift+Alt+Q sa spýta «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: môžete ich odovzdať {0} stanici {1} — Ctrl+Z pripraví sériu
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Skopírovať tieto preteky do staničn�
 Invia tutto il log a Club Log	Odoslať celý denník do Club Log
 Invia tutto il log a QLog	Odoslať celý denník do QLog
 Verifica del regolamento…	Kontrola propozícií…
+Statistiche e verifica dei log…	Štatistiky a kontrola denníkov…
 Esci	Ukončiť
 Modifica	Úpravy
 Annulla ultima modifica al log	Vrátiť poslednú zmenu denníka
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Poznámka k aktuálnemu spojeniu…
 Mappa nei contest VHF: {0} — cambia	Mapa vo VKV pretekoch: {0} — zmeniť
 Visualizza	Zobraziť
 Moltiplicatori per banda e per modo…	Násobiče podľa pásma a druhu prevádzky…
+Aperture di banda (dagli spot)…	Otvorenia pásiem (zo spotov)…
+Dove mi sentono (RBN)…	Kde ma počuť (RBN)…
 Ore di attività e pause…	Hodiny činnosti a prestávky…
 Andamento del rate…	Priebeh rate…
 Band map: mostra / nascondi	Mapa pásma: zobraziť / skryť
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Upraviť vybrané spojenie
 Cancella QTC selezionato	Zmazať vybrané QTC
 Conta di nuovo il QSO selezionato	Znova počítať vybrané spojenie
 Non contare il QSO selezionato (X-QSO)	Nepočítať vybrané spojenie (X-QSO)
+■ Ferma il riascolto	■ Zastaviť prehrávanie
+▶ Riascolta questo QSO	▶ Prehrať toto spojenie
+Apri la cartella delle registrazioni	Otvoriť priečinok nahrávok
    (non previsto dal regolamento: QSO a 0 punti)	   (nie je v propozíciách: spojenia za 0 bodov)
 Tema	Motív
   (scuro)	  (tmavý)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY a zvuk
 Cluster, rete e multi-operatore	Cluster, sieť a viac operátorov
 Panadapter e skimmer	Panadaptér a skimmer
 Contest, salvataggio e avvio	Preteky, ukladanie a spustenie
+Tutti gli spot e la band map	Všetky spoty a band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Podrobný záznam zapnutý: zopakujte problém, potom Pomocník › Vytvoriť diagnostický súbor
 Registro dettagliato spento	Podrobný záznam vypnutý
 Cancella il registro	Vymazať záznam
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Pridať prestávku
 Modifica pausa	Upraviť prestávku
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Začiatok a koniec v UTC, oddelené pomlčkou: «dd/mm hh:mm - dd/mm hh:mm» (alebo len «hh:mm - hh:mm»). Prázdny koniec = prestávka prebieha. Za bodkočiarkou voliteľná poznámka.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Neplatná prestávka: napíšte «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	Otvorenia pásiem (zo spotov)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Cluster nie je pripojený: bez spotov nie je čo zobraziť.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Chýba značka stanice: nie je známe, z ktorého kontinentu počúvate.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Rôzne stanice počuté z {0} za posledných 10 minút; stĺpce ukazujú posledné 3 hodiny. Zvýraznené: pásmo otvorené (aspoň {1} staníc).
 Elenco	Zoznam
 Tara qui	Kalibrovať tu
 Riapri	Znova otvoriť
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate posled
 Ingrandisci (anche Ctrl + rotella)	Zväčšiť (aj Ctrl + koliesko)
 Riduci (anche Ctrl + rotella)	Zmenšiť (aj Ctrl + koliesko)
 Filtri	Filtre
+Mostra i collegati sulla loro frequenza	Zobrazovať urobené stanice na ich kmitočte
+Tieni i collegati per	Urobené stanice držať
+30 minuti	30 minút
+1 ora	1 hodina
+2 ore	2 hodiny
+tutto il contest	celé preteky
+Segnala le voci viste sul panadapter (SSB?)	Označovať hlasy videné na panadapteri (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Upozorniť, keď ma niekto spotne (aj s nesprávnou frekvenciou alebo značkou)
+Scarta gli spot FT8 e FT4	Zahadzovať spoty FT8 a FT4
 Nascondi i doppi	Skryť duplicitné
 Nascondi i già collegati (banda e modo)	Skryť už nadviazané (pásmo a druh prevádzky)
 Solo moltiplicatori	Len násobiče
@@ -1852,6 +1914,39 @@ Radio remota	Vzdialený transceiver
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Anténny tuner: transceiver ho nehlási alebo je server starší ako 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Anténny tuner zapnutý: kliknutím ho vyradíte
 Accordatore d'antenna escluso: clic per inserirlo	Anténny tuner vyradený: kliknutím ho zapnete
+Il contest aperto	Otvorené preteky
+Una cartella di log (Cabrillo, EDI, .yalog)	Priečinok s denníkmi (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Porovnanie 2–4 denníkov z tých istých pretekov (vašich alebo cudzích)
+Una pagina per ogni stazione	Jedna stránka pre každú stanicu
+Crea le pagine	Vytvoriť stránky
+Apri la pagina	Otvoriť stránku
+Statistiche e verifica dei log	Štatistiky a kontrola denníkov
+Riconosci dai log	Rozpoznať z denníkov
+Scegli…	Zvoliť…
+Cartella coi log del contest	Priečinok s denníkmi z pretekov
+Cartella dei log:	Priečinok denníkov:
+Contest:	Preteky:
+Inizio del contest (UTC):	Začiatok pretekov (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Prázdne = spojenia mimo času sa nekontrolujú.
+Differenza d'orario (min):	Rozdiel času (min):
+Ammessa fra i due log.	Povolený medzi oboma denníkmi.
+Penalità per QSO errato:	Pokuta za chybné spojenie:
+Punti tolti in più, in multipli di quelli del QSO.	Body odpočítané navyše, v násobkoch bodov daného spojenia.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Každé spojenie sa hľadá v denníku protistanice. Správy s chybami idú do priečinka «rapporti-privati»: nezverejňujte ho, každému pošlite jeho správu.
+Scegli i log…	Vybrať denníky…
+Da 2 a 4 log dello stesso contest	2 až 4 denníky z tých istých pretekov
+Log da confrontare:	Denníky na porovnanie:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Napríklad váš z minulého roka alebo denník kolegu.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Stránka obsahuje značky a časy z porovnávaných denníkov: ak nie sú vaše, zverejnite ju len so súhlasom ich autorov.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Stránky sa otvoria aj bez internetu a dajú sa bez zmeny nahrať na akýkoľvek web. Neobsahujú e-maily, adresy ani presné lokátory, len štvorec (JN70).
+Scegli almeno due log.	Vyberte aspoň dva denníky.
+Confronto dei log in corso…	Prebieha porovnanie denníkov…
+Pagina pronta: {0}. {1}.	Stránka je hotová: {0}. {1}.
+Scegli prima la cartella dei log.	Najprv zvoľte priečinok s denníkmi.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Neplatný dátum začiatku: napíšte ho ako 2027-01-09 12:00.
+Controllo dei log in corso…	Prebieha kontrola denníkov…
+Pagina pronta: {0} QSO.	Stránka hotová: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Stránky hotové: {0} denníkov, {1} QSO, {2} zrušených. {3}.
 Il contest è iniziato	Preteky sa začali
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	V denníku {0} pred začiatkom ({1} UTC).\n\nArchiváciou z denníka zmiznú a poradové číslo začne znova od 001. Úplná kópia denníka zostane na disku vedľa originálu. Spojenia nadviazané po začiatku zostanú v denníku s už odoslaným číslom.
 c'è 1 QSO fatto	je 1 spojenie nadviazané
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Príručka: kapitola o tomto paneli
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klik uprostred medzi stopami = naladenie (AFC v rozmedzí ±60 Hz) · klik na tón = vyradí ho pri QRM (znova alebo do stredu = vráti) · pravé tlačidlo = tóny HAM · koliesko = šírka · Ctrl+koliesko = jas · Shift+koliesko = kontrast
 in ascolto	počúvanie
 non collegabile	nedá sa nadviazať
+{0} m: fino alle {1} ({2})	{0} m: do {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: prestávka do {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (deň sa určí)
 {0} (passata)	{0} (prebehlo)
 solo stazioni di {0}	len stanice z {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (na vysielač)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Najviac zmien pásma: {0} za celú hodinu na hodinách{1}
  per trasmettitore	 na vysielač
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: najviac {1} minút od prvého QSO, potom {2} minút prestávka; QSO na inom pásme ukončí reláciu
 Limiti provvisori: da confermare sul regolamento ufficiale	Predbežné limity: treba potvrdiť v oficiálnych propozíciách
-pausa	prestávka
 oltre le {0} pause ammesse	nad {0} povolených prestávok
 troppo corta (meno di {0} minuti)	príliš krátka (menej ako {0} minút)
 inizio	začiatok
 prima del primo QSO	pred prvým spojením
 prima del primo QSO, troppo corta	pred prvým spojením, príliš krátka
-fine	koniec
 dopo l'ultimo QSO	po poslednom spojení
 dopo l'ultimo QSO, troppo corta	po poslednom spojení, príliš krátka
 pausa in corso, già valida	prebiehajúca prestávka, už platná
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	riadok {0}: {1} nie je v MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	riadok {0}: spojenie {1} {2} už bolo odoslané ako QTC
 unico, non in MASTER.SCP	unikátna, nie je v MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	nie je v MASTER.SCP (nadviazané {0}×)
+simile a {0}, collegato {1} volte	podobná {0}, nadviazané {1}-krát
 unico (MASTER.SCP non caricato)	unikátna (MASTER.SCP nie je načítaný)
 zona {0} {1}, attesa {2} ({3})	zóna {0} {1}, očakávaná {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, v ostatných spojeniach {2}
 sezione {0}, attesa {1} ({2})	sekcia {0}, očakávaná {1} ({2})
 {0} {1} non in elenco	{0} {1} nie je v zozname
 sezione	sekcia
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Kategória: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Kategória «{0}» nezodpovedá žiadnej z týchto pretekov: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Vysielaný výkon {0} W, kategória {1} (max. {2} W): skontrolujte výkon v údajoch stanice alebo kategóriu ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} nepovolených QSO: {1} (napr. {2}).
+{0} QSO da controllare: {1} (es. {2}).	QSO na kontrolu: {0}: {1} (napr. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO mimo segmentu: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Činnosť: {0} hodín{1}, prestávky aspoň {3} minút: {2}{4}.
  su {0} ammesse	 z {0} povolených
 , {0} periodi di attività	, obdobia činnosti: {0}
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: relácie po {1} minút a prestávky po {2} dodržané.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO počas povinnej prestávky {2} minút (napr. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Jeden operátor: {0} QSO striedavo na dvoch pásmach v tej istej minúte, akoby sa vysielalo na dvoch pásmach naraz (napr. {1}). Jeden operátor môže meniť pásmo, kedy chce, ale vždy len jedno pásmo naraz.
 Regola dei 10 minuti rispettata.	Pravidlo 10 minút dodržané.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Pravidlo 10 minút: {0} QSO na inom pásme pred uplynutím 10 minút (napr. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Viac ako {0} zmien pásma v {1}
  entro {0} giorni dalla fine	 do {0} dní po skončení
 Invio del log ({0}): {1} {2}.{3}	Odoslanie denníka ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	spojenie, ktoré propozície nedovoľujú
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m v povinnej prestávke do {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz mimo pretekov
 {0} ammesso solo in {1}	{0} povolené len v {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} by mal vysielať poradové číslo, nie «{1}» — prijaté, ako je zapísané
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Nepodporovaný násobič UDC: {0} 
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact s tabuľkou vzdialeností nebolo prevedené ({0}): nastavený výpočet v km IARU, overte.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: neprevedená položka '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact neprevedené: {0}. Použitý 1 bod.
+Password	Heslo
 Riga {0}: QTC non valido	Riadok {0}: neplatné QTC
 QSO con troppo pochi campi	spojenie s príliš málo poľami
 data/ora non valida	neplatný dátum/čas
 nominativo corrispondente non trovato	značka protistanice sa nenašla
 Nota	Poznámka
 2 cifre (fonia)	2 číslice (fónia)
-3 cifre (CW)	3 číslice (CW)
+3 cifre (CW, RTTY)	3 číslice (CW, RTTY)
 {0} cifre	{0} číslic
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	kód prevádzky {0} vyžaduje odoslané RST {1} a prijaté {2}, v denníku sú «{3}» a «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Lokátor stanice sa medzi pásmami líši ({0}): v pretekoch 1. oblasti IARU sa celé preteky vysiela z jediného lokátora.
 Nominativo della stazione diverso fra le bande ({0}).	Značka stanice sa medzi pásmami líši ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Rôzny lokátor medzi pásmami: {0}. Roboty denníky porovnávajú: zistite, ktorý je správny.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Takmer rovnaká ako {0}, nadviazané z rovnakého lokátora {1}: nie je jedna z nich zle zapísaná?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Chýba riadok «[Remarks]» pred spojeniami: niektoré roboty ho chcú aj prázdny.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Prázdne riadky vnútri hlavičky: niektoré roboty sa tam zastavia.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Riadky dlhšie ako 75 znakov ({0}): formát ich dovoľuje 75 a zvyšok sa môže stratiť.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Znaky, ktoré súbor nesmie obsahovať ({0}), riadky {1}: zmenia sa na «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Písmená s diakritikou alebo zvláštne znaky v riadkoch {0}: niektoré roboty ich čítajú zle, lepšie bez diakritiky.
+«{0}» compare {1} volte nell'intestazione.	«{0}» sa v hlavičke vyskytuje {1}-krát.
+Parole chiave non previste nell'intestazione: {0}.	Neočakávané kľúčové slová v hlavičke: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Hlavička v inom poradí, ako udáva formát («{0}» po «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Chýba prvý riadok «[REG1TEST;1]»: robot súbor nerozpozná.
 Manca il nominativo della stazione (PCall).	Chýba značka stanice (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Neplatná značka stanice «{0}» (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Prázdna značka.
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» nemá tvar volacej značky.
 QSO con il proprio nominativo.	Spojenie s vlastnou značkou.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Značka «{0}» má tvar lokátora: vymenené polia?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Značka má {0} znakov: formát ich dovoľuje 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Značka nikdy nevidená; z {0} je známa {1}: zle zapísaná?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Neoznačené duplicitné spojenie: {0} už nadviazané o {1} na tomto pásme. Robot ho vyradí a môže udeliť penalizáciu.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Duplicitné (už o {0}), označené D s 0 bodmi: v poriadku.
 Doppio con punti: deve valere 0.	Duplicitné spojenie s bodmi: musí mať 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Vzdialenosť {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Vzdialenosť {0} km je na {1} nezvyčajná: skontrolujte lokátor {2}.
 Punti scritti {0}, ricalcolati {1}.	Zapísané body {0}, prepočítané {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokátor {0} pri {1} nikdy nevidený: zvyčajne je to {2} ({3}-krát zo {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokátor v denníku {0}, v databázach {1}: možná chyba pri príjme.
  (quadrato diverso)	 (iný štvorec)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frekvencia {0} kHz je mimo všetkých rádioamatérskych pásiem.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP na {
 Indirizzo UDP non valido.	Neplatná UDP adresa.
 Log di QLog trovato: {0} (schema {1}).	Nájdený denník QLog: {0} (schéma {1}).
 Locatore non valido: {0}	Neplatný lokátor: {0}
+fuori dall'orario del contest	mimo času pretekov
+banda non prevista dal contest	pásmo v pretekoch neplatí
+QSO col proprio nominativo	spojenie s vlastnou značkou
+{0}: scritto {1}, trasmesso {2}	{0}: zapísané {1}, vyslané {2}
+confermato	potvrdený
+non verificabile	nedá sa overiť
+nominativo errato	chybná značka
+scambio errato	chybný kód
+non nell'altro log	nie je v druhom denníku
+banda diversa	iné pásmo
+orario diverso	iný čas
+non ammesso	neprípustné
+{0} — {1}: rapporto del controllo	{0} — {1}: správa z kontroly
+QSO nel log: {0}	QSO v denníku: {0}
+Punteggio dichiarato: {0}	Deklarované skóre: {0}
+Punteggio ricalcolato: {0}	Prepočítané skóre: {0}
+Punteggio dopo il controllo: {0}	Skóre po kontrole: {0}
+QSO annullati: {0} ({1} %)	Zrušené spojenia: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Vaša značka zle zapísaná ostatnými
+Caratteri CW copiati male (trasmesso → scritto)	Zle prijaté znaky CW (vyslané → zapísané)
+Righe del log non lette	Neprečítané riadky denníka
+{0}: manca il nominativo della stazione	{0}: chýba značka stanice
+{0}: {1} ha un altro log, vale {2}	{0}: {1} má ešte iný denník, platí {2}
+Banda «{0}» non riconosciuta	Pásmo «{0}» nerozpoznané
+QSO {0}: data/ora non valida	QSO {0}: neplatný dátum/čas
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Nie je žiadny čitateľný denník (Cabrillo, EDI alebo .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Preteky nerozpoznané ({0}): zvoľte ich zo zoznamu.
+è di un altro contest ({0})	patrí k iným pretekom ({0})
+è di un'altra data ({0})	je z iného dátumu ({0})
+{0}: {1} righe non lette	{0}: {1} riadkov neprečítaných
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Chýba zoznam IOTA (groups.json): ostrovy nebudú na mape. Stiahne sa v Nastavenia › Databázy.
+Per il confronto servono da 2 a 4 log leggibili.	Na porovnanie treba 2 až 4 čitateľné denníky.
+I log sono di contest diversi: non si possono confrontare.	Denníky sú z rôznych pretekov: nedajú sa porovnať.
+Confronto	Porovnanie
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Skóre prepočítané programom, bez krížovej kontroly denníkov.
+Punteggio ora per ora	Skóre hodinu po hodine
+QSO accumulati	QSO kumulatívne
+QSO per banda	QSO podľa pásiem
+Moltiplicatori per banda	Násobiče podľa pásma
+Moltiplicatori mancati	Zmeškané násobiče
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Tie, s ktorými nadviazala spojenie aspoň jedna iná stanica, s časom a značkou. Hore tie, ktoré má najviac staníc.
+Log ricevuti	Prijaté denníky
+QSO nei log	QSO v denníkoch
+Nominativi diversi	Rôzne značky
+Paesi collegati	Nadviazané krajiny
+QSO verificati	Overené spojenia
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Skóre po krížovej kontrole denníkov; vedľa deklarované. Nejde o oficiálny výsledok pretekov.
+Mappa dei collegamenti	Mapa spojení
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Vyplnené: nadviazané. Len obrys: nadviazané na inom pásme. Ťahaním posuniete, kolieskom alebo dvoma prstami zväčšíte.
+QSO per ora	QSO za hodinu
+Tutti i log insieme, ore UTC	Všetky denníky spolu, čas UTC
+Le prime cinque stazioni	Prvých päť staníc
+Paesi più collegati	Najčastejšie nadviazané krajiny
+Caratteri CW copiati male	Zle prijaté znaky CW
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Z krížovej kontroly všetkých denníkov: vyslané značky a súťažné kódy a ako boli zapísané.
+Moltiplicatori	Násobiče
+Ora migliore	Najlepšia hodina
+QSO più lontano	Najvzdialenejšie spojenie
+Ore UTC, senza doppi	Hodiny UTC, bez duplicít
+QSO per continente e banda	QSO podľa kontinentu a pásma
+QSO per distanza	QSO podľa vzdialenosti
+QSO più lontani	Najvzdialenejšie spojenia
+Controllo	Kontrola
+Mostra come tabella	Zobraziť ako tabuľku
+Collegato su	Nadviazané na
+Manca su	Chýba na
+Paesi DXCC	Krajiny DXCC
+Quadrati	Štvorce
+Percorsi	Trasy
+Azimutale dalla stazione	Azimutálna od stanice
+Proiezione	Projekcia
+Vista iniziale	Východiskové zobrazenie
+Sigla	Skratka
+Moltiplicatore	Násobič
+Paese	Krajina
+Dichiarato	Deklarované
+Annullati	Zrušené
+Rivedi il contest	Prehrať preteky
+Pausa	Pauza
+Ora UTC	Čas UTC
+Trasmesso	Vyslané
+Scritto	Zapísané
+Volte	Koľkokrát
+Solo suoi	Len u nej
+Pause ≥ 30 min	Prestávky ≥ 30 min
+Manca a	Chýba stanici
+Collegato da	Spojenie nadviazali
+Chiaro / scuro	Svetlý / tmavý
+Pagina creata con	Stránku vytvoril
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Pobrežia a hranice: Natural Earth. Krajiny: cty.dat od AD1C. Call area: EI8IC a YA-PROP. Oblasť sa odvodzuje zo značky.
 l'amplificatore non copre i {0}	zosilňovač nepokrýva pásmo {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	pásmo {0} vylúčené pre zosilňovač (Nastavenia › Transceiver)
 frequenza fuori dalle bande radioamatoriali	frekvencia mimo rádioamatérskych pásiem
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Pripojené k {0}:{1}
 Connessione chiusa dal server	Pripojenie ukončil server
 Errore: {0}	Chyba: {0}
 proposto	navrhnutý
-confermato	potvrdený
 fatto	hotový
 scaduto	vypršaný
 tqsl non parte	tqsl sa nespustí
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	Nastavenia modulu VHF
 automatica (dalla banda)	automaticky (podľa pásma)
 Collega all'avvio	Pripojiť pri spustení
+Riconosci le frequenze annunciate nei messaggi	Rozpoznávať kmitočty ohlásené v správach
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stanice, ktoré napíšu kmitočet, sa zobrazia na panadapteri; už urobené sa presunú v band map. Vypnuté: text z chatu nič nepresúva.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (ako NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (protokol s poľami, ako KST4Contest)
 Quota geometrica (GAlt) se c'è	Geometrická výška (GAlt), ak je k dispozícii
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta je príliš krátky
 Master.dta: offset non valido nel bucket {0}	Master.dta: neplatný offset v buckete {0}
 simulatore IC-7610	simulátor IC-7610
  ({0} utenti)	 ({0} používateľov)
-Paese	Krajina
 Zona	Zóna
 Contea	Okres
 Contea/Stato/DX	Okres/Štát/DX
@@ -3248,7 +3453,6 @@ Rapporto	Report
 Prefisso	Prefix
 Regione	Región
 Distretto	Dištrikt
-Quadrati	Štvorce
 Paese DXCC	Krajina DXCC
 Anno	Rok
 Classe	Trieda

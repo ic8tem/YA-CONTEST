@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	রেডিও AM-এ রয়ে �
 IOTA ({0} gruppi)	IOTA ({0}টি গ্রুপ)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA তালিকা নেই (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA তালিকা নেই: iota-world.org (Downloads) থেকে groups.json ও dxcc_matches_one_iota.json ডাউনলোড করে {0}-এ রাখুন — সেটিংস › ডেটাবেস
+fine	শেষ
+pausa	বিরতি
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 মিনিট বাকি, তারপর {1} বিরতি
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: সেশন শেষ, {1} UTC-তে ফেরা
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: বিরতি শেষ, ব্যান্ডটি আবার মুক্ত
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	কার্যকলাপের ঘণ্টা শেষ ({0} h): এখন থেকে QSO হয়তো গণনা হবে না — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{1} ঘণ্টার মধ্যে কার্যকলাপের {0} মিনিট বাকি — বিরতির জন্য Ctrl+O
 Nessun QSO di prova da archiviare	আর্কাইভ করার মতো কোনো পরীক্ষামূলক QSO নেই
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (ব্যাকআপ কপি: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0}টি QSO UDP দিয়ে পাঠানো হয়েছে (যেগুলো আগে থেকে আছে QLog নিজেই বাদ দেয়)
 In trasmissione: QSY bloccato	ট্রান্সমিশন চলছে: QSY আটকানো
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	রেকর্ডার চালু: প্রতিটি QSO-র জন্য একটি অডিও ফাইল, লগে রাইট ক্লিক করে আবার শোনা যায়
+Registratore: {0}	রেকর্ডার: {0}
+Audio del QSO non salvato: {0}	QSO-র অডিও সংরক্ষিত হয়নি: {0}
+L'audio di questo QSO è ancora in registrazione	এই QSO-র অডিও এখনও রেকর্ড হচ্ছে
+Nessuna registrazione per questo QSO	এই QSO-র কোনো রেকর্ডিং নেই
+Sta trasmettendo: riascolta dopo	রেডিও ট্রান্সমিট করছে: পরে আবার শুনুন
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	বেছে নেওয়া আউটপুটটি রেডিওর দিকের: সেটিংস › রেডিও, keyer ও অডিও › অডিও-তে PC-র হেডফোন বেছে নিন
+Riascolto non riuscito: {0}	আবার শোনা ব্যর্থ: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: সার্ভারের ঠিকানা ও পোর্ট দেওয়া নেই (সেটিংস › রেডিও › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: পেয়ার করা নেই। সেটিংস › রেডিও › IP-TRX-CTRL: সার্ভারে দেখানো নম্বরটি লিখে «পেয়ার করুন» চাপুন
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: হেডফোনে অডিও পাওয়া যাচ্ছে না (yadenoise লাইব্রেরি নেই); অডিও শুধু ডিকোডারে যায়
@@ -148,6 +161,7 @@ Rotore {0}: {1}	রোটেটর {0}: {1}
 Rotore: {0}	রোটেটর: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	রিমোট স্টেশনের রোটেটর: সেটিংস › রেডিও-তে «IP-TRX-CTRL (রিমোট সার্ভার)» সংযোগ দরকার
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	রোটেটর {0}: থামানো হয়েছে, {1} সেকেন্ড ধরে অবস্থান বদলাচ্ছে না। মোটর, ব্রেক ও অ্যান্টেনা দেখুন
+Rotore {0}: non si muove, ripeto il comando	রোটেটর {0}: নড়ছে না, কমান্ডটি আবার পাঠাচ্ছি
 Rotore {0}: fermato, gira da più di {1} secondi	রোটেটর {0}: থামানো হয়েছে, {1} সেকেন্ডের বেশি ধরে ঘুরছে
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	রোটেটর {0}: {1}° নিষিদ্ধ সেক্টরে আছে, বা পথটি তার ভেতর দিয়ে যায়
 Rotore {0}: {1}° è fuori dalla corsa	রোটেটর {0}: {1}° ঘূর্ণনসীমার বাইরে
@@ -169,6 +183,11 @@ chiuso	বন্ধ
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	প্যানঅ্যাডাপ্টার: SDRplay API ইনস্টল করা নেই (SDRplay-এর ওয়েবসাইট থেকে ডাউনলোড করুন)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	প্যানঅ্যাডাপ্টার: সেটিংস › রেডিও, keyer ও অডিও-তে SDRplay চালু করুন
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (রেডিও {1} dB, SDR {2} dB, বিলম্ব {3} ms)
+Spot di questa stazione	এই স্টেশনের spot
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} আপনাকে {1}-এ spot করেছে, কিন্তু আপনি {2}-এ কল করছেন
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} আপনাকে {2}-এ {1} হিসেবে spot করেছে: ভুল কল সাইন, এটি বেশি বার বলুন
+L'RBN ti sente: {0} su {1}, {2} dB	RBN আপনাকে শুনছে: {0}, {1}-এ, {2} dB
+{0} ti ha spottato su {1} {2}	{0} আপনাকে {1} {2}-এ spot করেছে
 QSY non fatto: in trasmissione	QSY হয়নি: ট্রান্সমিশন চলছে
 Sked con {0}	{0}-এর সঙ্গে sked
 nessun rotore configurato	কোনো রোটেটর কনফিগার করা নেই
@@ -319,8 +338,6 @@ Contest	কনটেস্ট
 Banche dati	ডেটাবেস
 File di diagnosi salvato: {0}	ডায়াগনস্টিক ফাইল সংরক্ষিত: {0}
 File di diagnosi non creato: {0}	ডায়াগনস্টিক ফাইল তৈরি হয়নি: {0}
-Password	পাসওয়ার্ড
-Email	ই-মেইল
 Salva {0}	{0} সংরক্ষণ করুন
 Salvato {0}	{0} সংরক্ষিত
 Importa log Cabrillo o ADIF nel contest aperto	খোলা কনটেস্টে Cabrillo বা ADIF লগ আমদানি করুন
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	ব্যান্ড বদলালেও নম্বর চলতে থাকে।
 Per l'intestazione dei log	লগের হেডারের জন্য
 Nome	নাম
+Email	ই-মেইল
 Club	ক্লাব
 Operatori (multi-op)	অপারেটর (multi-op)
 Sezione del contest (file EDI)	কনটেস্টের সেকশন (EDI ফাইল)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	মিশ্রণ (পরিষ্কার অ�
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = শুধু পরিষ্কার অডিও (শব্দের মাঝে নয়েজ −20…−25 dB, তবে দুর্বল সিগন্যালে কণ্ঠ হারায়); 70 (প্রস্তাবিত) = বোধগম্যতা না হারিয়ে নয়েজ −10 dB; 50 = −6 dB।
 Riserva audio (ms)	অডিও রিজার্ভ (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	বেশি = অডিওতে কম ফাঁক, তবে বেশি বিলম্ব। 30 ms প্রায় সবসময়ই ঠিক।
+Registratore dei QSO	QSO রেকর্ডার
+salva l'audio di ogni QSO, da riascoltare dal log	প্রতিটি QSO-র অডিও সংরক্ষণ করে, যাতে লগ থেকে আবার শোনা যায়
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	অডিও নেয় ওপরের ইনপুট থেকে (বা রেডিওর নেটওয়ার্ক অডিও থেকে)। WAV ফাইল থাকে লগের পাশের একটি ফোল্ডারে, প্রতি QSO প্রায় 0,4 MB। লগে রাইট ক্লিক: এই QSO আবার শুনুন।
+Da quanti secondi prima	কত সেকেন্ড আগে থেকে
+Secondi di audio prima della registrazione del QSO nel log.	লগে QSO লেখার আগের অডিওর সেকেন্ড।
+Fino a quanti secondi dopo	কত সেকেন্ড পরে পর্যন্ত
+Spazio massimo per ogni log (GB)	প্রতি লগের সর্বোচ্চ জায়গা (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	এই জায়গা ছাড়ালে সেই লগের সবচেয়ে পুরোনো রেকর্ডিংগুলো মুছে যায়।
 Schermo	স্ক্রিন
 Disegno software	সফটওয়্যার রেন্ডারিং
 Disegno software (PC/schede video vecchie)	সফটওয়্যার রেন্ডারিং (পুরনো PC/ভিডিও কার্ড)
@@ -781,6 +807,11 @@ Colore degli spazi	ফাঁকা জায়গার রং
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB বা #RRGGBB, যেমন #3338B000 (স্বচ্ছ সবুজ)।
 Spazio minimo CW/RTTY/digitali (Hz)	ন্যূনতম ফাঁক CW/RTTY/ডিজিটাল (Hz)
 Spazio minimo SSB/AM/FM (Hz)	ন্যূনতম ফাঁক SSB/AM/FM (Hz)
+Voci in SSB	SSB-তে কণ্ঠস্বর
+segnala «SSB?» dove il panadapter vede una voce	প্যানঅ্যাডাপ্টার যেখানে কণ্ঠস্বর দেখে সেখানে «SSB?» চিহ্ন দিন
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	না শুনে শুধু স্পেকট্রাম দেখে: প্যানঅ্যাডাপ্টার খোলা থাকতে হবে। চিহ্নে ক্লিক করলে রেডিও সেই ফ্রিকোয়েন্সিতে চলে যায়।
+Il segno SSB? svanisce dopo (s)	SSB? চিহ্নটি মিলিয়ে যায় (s) পরে
+Secondi dall'ultima voce; torna se qualcuno riparla.	শেষ কণ্ঠস্বরের পর থেকে সেকেন্ড; কেউ আবার কথা বললে ফিরে আসে।
 Altri programmi	অন্যান্য প্রোগ্রাম
 Messaggi UDP come N1MM	N1MM-এর মতো UDP বার্তা
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo ও স্পট (QSO যায় নিচের পাঠানোর পথগুলো দিয়ে)
@@ -894,7 +925,7 @@ Regole di trasmissione	ট্রান্সমিশনের নিয়ম
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	স্বয়ংক্রিয় = খোলা কনটেস্টের নিয়মাবলি ও বিভাগ অনুযায়ী (multi-single, multi-two, multi-multi)।{0} অন্য বিকল্পগুলো নির্দিষ্ট একটি নিয়ম চাপিয়ে দেয়।
 Trasmettitore	ট্রান্সমিটার
 Macro e messaggi vocali	ম্যাক্রো ও ভয়েস বার্তা
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	ম্যাক্রো {0}  ·  * = আমার কল সাইন, ! = তার কল সাইন, # = ক্রমিক নম্বর, {EXCH} = এক্সচেঞ্জ, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	ম্যাক্রো {0}  ·  * = আমার কল সাইন, ! = তার কল সাইন, # = ক্রমিক নম্বর, {EXCH} = এক্সচেঞ্জ, {LOG} = QSO লিপিবদ্ধ করে, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < দ্রুত, > ধীর
 A capo automatico	স্বয়ংক্রিয় নতুন লাইন
 A capo prima e dopo ogni macro RTTY (consigliato)	প্রতিটি RTTY ম্যাক্রোর আগে ও পরে নতুন লাইন (প্রস্তাবিত)
@@ -916,6 +947,8 @@ File WAV	WAV ফাইল
 Il file scelto viene copiato nella cartella WAV: {0}	বাছা ফাইলটি WAV ফোল্ডারে কপি হয়: {0}
 composta	জোড়া
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	জোড়া কণ্ঠ: ফাইলের পরে, «voce» ফোল্ডারের রেকর্ডিং দিয়ে অক্ষরে অক্ষরে বলা কল সাইন
+registra	লিপিবদ্ধ করে
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: কীটি বার্তা পাঠায় ও QSO লিপিবদ্ধ করে (WAV ফাইল ছাড়াও, যদি বিদায়ী কথাটি আপনি নিজে বলেন)
 Scegli il file WAV	WAV ফাইল বাছুন
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	ডিফল্ট সাউন্ড কার্ডে পরীক্ষামূলক শোনা, PTT ছাড়া, এখানে বাছা ভলিউম, ফিল্টার ও কম্প্রেসরসহ
 Ascolto non riuscito: {0}	শোনা ব্যর্থ: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	অক্ষর, অঙ্ক, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	লগ, ট্যাব বা মানচিত্রে ক্লিকের পরে কল সাইনের ঘরে ফেরে
 Tasti rapidi	শর্টকাট কী
 Informazioni e crediti	পরিচিতি ও কৃতজ্ঞতা
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF ও VHF কনটেস্টের লগার।\nমুক্ত সফটওয়্যার: GNU General Public License v3.0 বা পরবর্তী। কোনো ওয়ারেন্টি নেই।\n\nকৃতজ্ঞতা\n• RTTY ইঞ্জিন: OK2ZAW-এর IonoTTY (GPL-3)। ডিকোডার C: e04-এর DeepRTTY, IonoSpotter-এর মতো চালানো (GPL-3)।\n• CW ডিকোডার: IZ0JNY-এর CWKey (GPL-3), সহ-উন্নয়নে IC8TEM; e04-এর DeepCW নেটওয়ার্ক (MIT)।\n• রোটেটর ও CALL3: IC8TEM-এর YA-ROT থেকে ধারণা ও ড্রাইভার (GPL-3)।\n• CAT ও রোটেটর: Hamlib (LGPL-2.1)।\n• অডিও: miniaudio (পাবলিক ডোমেইন / MIT-0)।\n• SSB-তে নয়েজ কমানো: Jean-Marc Valin, Xiph.Org ও Mozilla-র RNNoise 0.1.1 (BSD-3-Clause, ফাইল RNNOISE-BSD.txt)।\n• cty.dat: AD1C, www.country-files.com।\n• ইন্টারফেস: Avalonia (MIT)। ফন্ট: Inter ও Roboto Mono (SIL Open Font License)।\n• কনটেস্টের নিয়ম: আয়োজকদের অফিসিয়াল নিয়মাবলি থেকে (docs/CONTEST.md দেখুন)।\n• অনুপ্রেরণা: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)।\n• কৃতজ্ঞতা: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'যাচাই সাপেক্ষ' চিহ্নিত সংজ্ঞাগুলো প্রতিযোগিতায় ব্যবহারের আগে অফিসিয়াল নিয়মাবলির সঙ্গে মিলিয়ে নিতে হবে।
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — HF ও VHF কনটেস্টের লগার।\nমুক্ত সফটওয়্যার: GNU General Public License v3.0 বা পরবর্তী। কোনো ওয়ারেন্টি নেই।\n\nকৃতজ্ঞতা\n• RTTY ইঞ্জিন: OK2ZAW-এর IonoTTY (GPL-3)। ডিকোডার C: e04-এর DeepRTTY, IonoSpotter-এর মতো চালানো (GPL-3)।\n• CW ডিকোডার: IZ0JNY-এর CWKey (GPL-3), সহ-উন্নয়নে IC8TEM; e04-এর DeepCW নেটওয়ার্ক (MIT)।\n• রোটেটর ও CALL3: IC8TEM-এর YA-ROT থেকে ধারণা ও ড্রাইভার (GPL-3)।\n• CAT ও রোটেটর: Hamlib (LGPL-2.1)।\n• অডিও: miniaudio (পাবলিক ডোমেইন / MIT-0)।\n• SSB-তে নয়েজ কমানো: Jean-Marc Valin, Xiph.Org ও Mozilla-র RNNoise 0.1.1 (BSD-3-Clause, ফাইল RNNOISE-BSD.txt)।\n• cty.dat: AD1C, www.country-files.com।\n• মানচিত্র: Natural Earth (পাবলিক ডোমেইন)। কল এরিয়া: IC8TEM-এর YA-PROP (GPL-3) এবং Tim Makins EI8IC-র সাইট।\n• ইন্টারফেস: Avalonia (MIT)। ফন্ট: Inter ও Roboto Mono (SIL Open Font License)।\n• কনটেস্টের নিয়ম: আয়োজকদের অফিসিয়াল নিয়মাবলি থেকে (docs/CONTEST.md দেখুন)।\n• অনুপ্রেরণা: QARTest (IK3QAR), N1MM Logger+, CT (K1EA)।\n• কৃতজ্ঞতা: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\n'যাচাই সাপেক্ষ' চিহ্নিত সংজ্ঞাগুলো প্রতিযোগিতায় ব্যবহারের আগে অফিসিয়াল নিয়মাবলির সঙ্গে মিলিয়ে নিতে হবে।
 RBN digitali	RBN ডিজিটাল
 Regolamenti cambiati	বদলানো নিয়মাবলি
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	এখনও কোনো যাচাই হয়নি: সাহায্য › এখনই নিয়মাবলি যাচাই করুন (প্রথমবার শুধু প্রাথমিক অবস্থা সংরক্ষিত হয়)।
@@ -1092,7 +1125,8 @@ Macro {0} {1}	ম্যাক্রো {0} {1}
 Etichetta del pulsante	বোতামের লেবেল
 File WAV (copiato nella cartella WAV)	WAV ফাইল (WAV ফোল্ডারে কপি হয়)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	ডিফল্ট সাউন্ড কার্ডে পরীক্ষামূলক শোনা, PTT ছাড়া
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = আমার কল সাইন · ! = তার কল সাইন · # = ক্রমিক নম্বর · {EXCH} = এক্সচেঞ্জ · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	QSO-ও লিপিবদ্ধ করে ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = আমার কল সাইন · ! = তার কল সাইন · # = ক্রমিক নম্বর · {EXCH} = এক্সচেঞ্জ · {LOG} = QSO লিপিবদ্ধ করে · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < দ্রুত · > ধীর
  · {CR} = a capo	 · {CR} = নতুন লাইন
 Tutte le macro…	সব ম্যাক্রো…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	কোনো সমস্যা পাওয়া য�
 Tutte le bande	সব ব্যান্ড
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	ক্লিক: লগে QSO নির্বাচন করে (সম্পাদনার জন্য লগে ডাবল ক্লিক)
 {0} s  bianco {1}%	{0} s  সাদা {1}%
+Dove mi sentono (RBN)	আমাকে কোথায় শোনা যাচ্ছে (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	ক্লাস্টার যুক্ত নয়: সেটিংস › নেটওয়ার্ক-এ এমন একটি নোড বেছে নিন যা RBN-এর spot পাঠায়।
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	গত 15 মিনিটে কোনো skimmer আপনাকে শোনেনি। CW বা RTTY-তে CQ কল করুন এবং দেখুন নোডটি RBN-এর spot পাঠাচ্ছে কিনা।
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	গত 15 মিনিটে যেসব skimmer আপনাকে শুনেছে এবং সিগনালের মধ্যমা (median) তীব্রতা; বারগুলো শেষ 3 ঘণ্টা। একটি skimmer একই spot প্রায় প্রতি 10 মিনিটে একবারই পুনরায় পাঠায়।
 {0} → {1} ({2} tasti)	{0} → {1} ({2}টি কী)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter QSO-র ধাপ অনুযায়ী সঠিক বার্তা পাঠায় ও শেষে লিপিবদ্ধ করে। বন্ধ: Enter শুধু লিপিবদ্ধ করে
+ESM acceso: Invio manda i messaggi e registra	ESM চালু: Enter বার্তা পাঠায় ও লিপিবদ্ধ করে
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM বন্ধ: এক্সচেঞ্জ সম্পূর্ণ হলে Enter QSO লিপিবদ্ধ করে
+scambio incompleto: messaggio non mandato e QSO non registrato	এক্সচেঞ্জ অসম্পূর্ণ: বার্তা পাঠানো হয়নি, QSO লিপিবদ্ধ হয়নি
 In fonia chiedi i QTC a voce	ফোনিতে মুখে QTC চান
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {2}-এর সঙ্গে আরও {0}টি সম্ভব — Ctrl+Z গ্রহণ করে, Shift+Alt+Q «QTC?» জিজ্ঞাসা করে
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: আপনি {1}-কে {0}টি দিতে পারেন — Ctrl+Z সিরিজ তৈরি করে
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	এই কনটেস্ট স্ট�
 Invia tutto il log a Club Log	পুরো লগ Club Log-এ পাঠান
 Invia tutto il log a QLog	পুরো লগ QLog-এ পাঠান
 Verifica del regolamento…	নিয়মাবলি যাচাই…
+Statistiche e verifica dei log…	লগের পরিসংখ্যান ও যাচাই…
 Esci	প্রস্থান
 Modifica	সম্পাদনা
 Annulla ultima modifica al log	লগের শেষ পরিবর্তন বাতিল
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	চলতি QSO-র নোট…
 Mappa nei contest VHF: {0} — cambia	VHF কনটেস্টে মানচিত্র: {0} — বদলান
 Visualizza	ভিউ
 Moltiplicatori per banda e per modo…	ব্যান্ড ও মোড অনুযায়ী মাল্টিপ্লায়ার…
+Aperture di banda (dagli spot)…	ব্যান্ড খোলা (spot থেকে)…
+Dove mi sentono (RBN)…	আমাকে কোথায় শোনা যাচ্ছে (RBN)…
 Ore di attività e pause…	কার্যকলাপের ঘণ্টা ও বিরতি…
 Andamento del rate…	রেটের গতিধারা…
 Band map: mostra / nascondi	ব্যান্ড ম্যাপ: দেখান / লুকান
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	নির্বাচিত QSO সম্পাদন�
 Cancella QTC selezionato	নির্বাচিত QTC মুছুন
 Conta di nuovo il QSO selezionato	নির্বাচিত QSO আবার গণনা করুন
 Non contare il QSO selezionato (X-QSO)	নির্বাচিত QSO গণনা করবেন না (X-QSO)
+■ Ferma il riascolto	■ আবার শোনা থামান
+▶ Riascolta questo QSO	▶ এই QSO আবার শুনুন
+Apri la cartella delle registrazioni	রেকর্ডিংয়ের ফোল্ডার খুলুন
    (non previsto dal regolamento: QSO a 0 punti)	   (নিয়মাবলিতে নেই: QSO-র 0 পয়েন্ট)
 Tema	থিম
   (scuro)	  (গাঢ়)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY ও অডিও
 Cluster, rete e multi-operatore	ক্লাস্টার, নেটওয়ার্ক ও মাল্টি-অপারেটর
 Panadapter e skimmer	প্যানাডাপ্টার ও স্কিমার
 Contest, salvataggio e avvio	কনটেস্ট, সংরক্ষণ ও চালু হওয়া
+Tutti gli spot e la band map	সব spot ও band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	বিস্তারিত রেকর্ড চালু: সমস্যাটি আবার ঘটান, তারপর সাহায্য › ডায়াগনস্টিক ফাইল তৈরি করুন
 Registro dettagliato spento	বিস্তারিত রেকর্ড বন্ধ
 Cancella il registro	রেকর্ড মুছুন
@@ -1458,6 +1507,10 @@ Aggiungi pausa	বিরতি যোগ করুন
 Modifica pausa	বিরতি সম্পাদনা
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	UTC-তে শুরু ও শেষ, ড্যাশ দিয়ে আলাদা: «dd/mm hh:mm - dd/mm hh:mm» (শুধু «hh:mm - hh:mm»-ও চলে)। শেষ খালি = বিরতি চলছে। সেমিকোলনের (;) পরে ঐচ্ছিক নোট।
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	অবৈধ বিরতি: «dd/mm hh:mm - dd/mm hh:mm» লিখুন
+Aperture di banda (dagli spot)	ব্যান্ড খোলা (spot থেকে)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	ক্লাস্টার যুক্ত নয়: spot ছাড়া দেখানোর কিছু নেই।
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	স্টেশনের কল সাইন দেওয়া নেই: আপনি কোন মহাদেশ থেকে শুনছেন জানা যাচ্ছে না।
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	গত 10 মিনিটে {0} থেকে শোনা আলাদা স্টেশন; বারগুলো শেষ 3 ঘণ্টা। হাইলাইট: ব্যান্ড খোলা (অন্তত {1}টি স্টেশন)।
 Elenco	তালিকা
 Tara qui	এখানে ক্যালিব্রেট করুন
 Riapri	আবার খুলুন
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	রেট �
 Ingrandisci (anche Ctrl + rotella)	বড় করুন (Ctrl + চাকা দিয়েও)
 Riduci (anche Ctrl + rotella)	ছোট করুন (Ctrl + চাকা দিয়েও)
 Filtri	ফিল্টার
+Mostra i collegati sulla loro frequenza	যোগাযোগ করা স্টেশনগুলো তাদের ফ্রিকোয়েন্সিতে দেখান
+Tieni i collegati per	যোগাযোগ করা স্টেশনগুলো রাখুন
+30 minuti	30 মিনিট
+1 ora	1 ঘণ্টা
+2 ore	2 ঘণ্টা
+tutto il contest	পুরো কনটেস্ট
+Segnala le voci viste sul panadapter (SSB?)	প্যানঅ্যাডাপ্টারে দেখা কণ্ঠস্বর চিহ্নিত করুন (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	আমাকে spot করলে সতর্ক করুন (ভুল ফ্রিকোয়েন্সি বা কল সাইন হলেও)
+Scarta gli spot FT8 e FT4	FT8 ও FT4 spot বাদ দিন
 Nascondi i doppi	ডুপ্লিকেট লুকান
 Nascondi i già collegati (banda e modo)	আগেই যোগাযোগ হওয়াগুলো লুকান (ব্যান্ড ও মোড)
 Solo moltiplicatori	শুধু মাল্টিপ্লায়ার
@@ -1852,6 +1914,39 @@ Radio remota	রিমোট রেডিও
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	টিউনার: রেডিও এটি জানায় না, অথবা সার্ভার 0.6.3-এর আগের
 Accordatore d'antenna inserito: clic per escluderlo	অ্যান্টেনা টিউনার চালু: বাইপাস করতে ক্লিক করুন
 Accordatore d'antenna escluso: clic per inserirlo	অ্যান্টেনা টিউনার বাইপাস: চালু করতে ক্লিক করুন
+Il contest aperto	খোলা কনটেস্ট
+Una cartella di log (Cabrillo, EDI, .yalog)	লগের একটি ফোল্ডার (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	একই কনটেস্টের 2–4টি লগের তুলনা (আপনার বা অন্যদের)
+Una pagina per ogni stazione	প্রতিটি স্টেশনের জন্য একটি পাতা
+Crea le pagine	পাতা তৈরি করুন
+Apri la pagina	পাতা খুলুন
+Statistiche e verifica dei log	লগের পরিসংখ্যান ও যাচাই
+Riconosci dai log	লগ থেকে শনাক্ত করুন
+Scegli…	বেছে নিন…
+Cartella coi log del contest	কনটেস্টের লগসহ ফোল্ডার
+Cartella dei log:	লগের ফোল্ডার:
+Contest:	কনটেস্ট:
+Inizio del contest (UTC):	কনটেস্ট শুরু (UTC):
+Vuoto = i QSO fuori orario non si controllano.	ফাঁকা = সময়ের বাইরের QSO যাচাই হয় না।
+Differenza d'orario (min):	সময়ের পার্থক্য (মিনিট):
+Ammessa fra i due log.	দুই লগের মধ্যে গ্রহণযোগ্য।
+Penalità per QSO errato:	ভুল QSO-র জরিমানা:
+Punti tolti in più, in multipli di quelli del QSO.	বাড়তি কাটা পয়েন্ট, QSO-র পয়েন্টের গুণিতকে।
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	প্রতিটি QSO অপর স্টেশনের লগে খোঁজা হয়। ভুলসহ প্রতিবেদনগুলো «rapporti-privati» ফোল্ডারে যায়: এটি প্রকাশ করবেন না, প্রত্যেককে তারটি পাঠান।
+Scegli i log…	লগ বেছে নিন…
+Da 2 a 4 log dello stesso contest	একই কনটেস্টের 2 থেকে 4টি লগ
+Log da confrontare:	তুলনার লগ:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	যেমন আপনার গত বছরের লগ, বা কোনো বন্ধুর।
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	পাতাটিতে তুলনা করা লগগুলোর কল সাইন ও সময় আছে: সেগুলো আপনার না হলে, যাঁরা তৈরি করেছেন তাঁরা রাজি থাকলেই কেবল প্রকাশ করুন।
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	পাতাগুলো ইন্টারনেট ছাড়াও খোলে এবং যেমন আছে তেমনই যেকোনো ওয়েব স্পেসে রাখা যায়। এতে ই-মেইল, ঠিকানা বা সুনির্দিষ্ট লোকেটর নেই, শুধু বর্গ (JN70)।
+Scegli almeno due log.	অন্তত দুটি লগ বেছে নিন।
+Confronto dei log in corso…	লগ তুলনা করা হচ্ছে…
+Pagina pronta: {0}. {1}.	পাতা প্রস্তুত: {0}। {1}।
+Scegli prima la cartella dei log.	আগে লগের ফোল্ডার বেছে নিন।
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	শুরুর তারিখ সঠিক নয়: এভাবে লিখুন 2027-01-09 12:00।
+Controllo dei log in corso…	লগ যাচাই চলছে…
+Pagina pronta: {0} QSO.	পাতা প্রস্তুত: {0} QSO।
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	পাতাগুলো প্রস্তুত: {0}টি লগ, {1} QSO, {2}টি বাতিল। {3}।
 Il contest è iniziato	কনটেস্ট শুরু হয়েছে
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	লগে শুরুর ({1} UTC) আগের {0}।\n\nআর্কাইভ করলে সেগুলো লগ থেকে বেরিয়ে যায় এবং ক্রমিক নম্বর আবার 001 থেকে শুরু হয়। লগের একটি সম্পূর্ণ কপি ডিস্কে মূল ফাইলের পাশে থেকে যায়। শুরুর পরের QSO আগে পাঠানো নম্বরসহ লগে থাকে।
 c'è 1 QSO fatto	1টি QSO আছে
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	নির্দেশিকা: এই প�
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	দুই ট্রেসের মাঝখানে ক্লিক = টিউনিং (AFC ±60 Hz-এর মধ্যে) · টোনে ক্লিক = QRM থাকলে সেটি বাদ দেয় (আবার বা মাঝখানে = ফিরিয়ে আনে) · ডান ক্লিক = HAM টোন · চাকা = প্রস্থ · Ctrl+চাকা = উজ্জ্বলতা · Shift+চাকা = কনট্রাস্ট
 in ascolto	শোনা হচ্ছে
 non collegabile	যোগাযোগযোগ্য নয়
+{0} m: fino alle {1} ({2})	{0} m: {1} পর্যন্ত ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: {1} পর্যন্ত বিরতি ({2})
 {0} {1} (giorno da fissare)	{0} {1} (দিন ঠিক হওয়া বাকি)
 {0} (passata)	{0} (পেরিয়ে গেছে)
 solo stazioni di {0}	শুধু {0}-এর স্টেশন
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (প্রতি ট্রান্সমিটারে)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	সর্বোচ্চ ব্যান্ড বদল: ঘড়ির ঘণ্টাপ্রতি {0}{1}
  per trasmettitore	 প্রতি ট্রান্সমিটারে
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: প্রথম QSO থেকে সর্বোচ্চ {1} মিনিট, তারপর {2} মিনিট বিরতি; অন্য ব্যান্ডে একটি QSO সেশন শেষ করে
 Limiti provvisori: da confermare sul regolamento ufficiale	অস্থায়ী সীমা: অফিসিয়াল নিয়মাবলি থেকে নিশ্চিত করা বাকি
-pausa	বিরতি
 oltre le {0} pause ammesse	অনুমোদিত {0}টি বিরতির বেশি
 troppo corta (meno di {0} minuti)	খুব ছোট ({0} মিনিটের কম)
 inizio	শুরু
 prima del primo QSO	প্রথম QSO-র আগে
 prima del primo QSO, troppo corta	প্রথম QSO-র আগে, খুব ছোট
-fine	শেষ
 dopo l'ultimo QSO	শেষ QSO-র পরে
 dopo l'ultimo QSO, troppo corta	শেষ QSO-র পরে, খুব ছোট
 pausa in corso, già valida	বিরতি চলছে, ইতিমধ্যে বৈধ
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	সারি {0}: {1} MASTER.SCP-তে নে�
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	সারি {0}: QSO {1} {2} আগেই QTC হিসেবে পাঠানো হয়েছে
 unico, non in MASTER.SCP	একবারই আসা, MASTER.SCP-তে নেই
 non in MASTER.SCP (lavorato {0} volte)	MASTER.SCP-তে নেই ({0} বার যোগাযোগ)
+simile a {0}, collegato {1} volte	{0}-এর মতো, যার সঙ্গে {1} বার যোগাযোগ হয়েছে
 unico (MASTER.SCP non caricato)	একবারই আসা (MASTER.SCP লোড হয়নি)
 zona {0} {1}, attesa {2} ({3})	{0} জোন {1}, প্রত্যাশিত {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, অন্য QSO-তে {2}
 sezione {0}, attesa {1} ({2})	সেকশন {0}, প্রত্যাশিত {1} ({2})
 {0} {1} non in elenco	{0} {1} তালিকায় নেই
 sezione	সেকশন
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	বিভাগ: {0} ({1})।
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	«{0}» বিভাগ এই কনটেস্টের কোনোটির সঙ্গে মেলে না: {1}।
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	প্রেরিত পাওয়ার {0} W, বিভাগ {1} (সর্বোচ্চ {2} W): স্টেশনের তথ্যে পাওয়ার বা বিভাগ দেখুন ({3}টি QSO)।
 {0} QSO non ammessi: {1} (es. {2}).	{0}টি QSO অনুমোদিত নয়: {1} (যেমন {2})।
+{0} QSO da controllare: {1} (es. {2}).	যাচাই করার {0}টি QSO: {1} (যেমন {2})।
 {0} QSO fuori segmento: {1}.	{0}টি QSO অংশের বাইরে: {1}।
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	কার্যকলাপ: {0} ঘণ্টা{1}, অন্তত {3} মিনিটের {2}টি বিরতি{4}।
  su {0} ammesse	 (অনুমোদিত {0}-এর মধ্যে)
 , {0} periodi di attività	, কার্যকলাপের {0}টি পর্ব
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: {1} মিনিটের সেশন ও {2} মিনিটের বিরতি মানা হয়েছে।
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {2} মিনিটের বাধ্যতামূলক বিরতির মধ্যে {1}টি QSO (যেমন {3})।
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	একক অপারেটর: {0}টি QSO একই মিনিটে দুই ব্যান্ডের মধ্যে অদলবদল করছে, যেন একসঙ্গে দুই ব্যান্ডে ট্রান্সমিট হচ্ছে (যেমন {1})। একক অপারেটর যখন খুশি ব্যান্ড বদলাতে পারেন, তবে একবারে একটি ব্যান্ড।
 Regola dei 10 minuti rispettata.	10 মিনিটের নিয়ম মানা হয়েছে।
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10 মিনিটের নিয়ম: 10 মিনিটের আগে অন্য ব্যান্ডে {0}টি QSO (যেমন {1})।
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	{1} ঘণ্টায় {0}�
  entro {0} giorni dalla fine	 শেষ হওয়ার {0} দিনের মধ্যে
 Invio del log ({0}): {1} {2}.{3}	লগ পাঠানো ({0}): {1} {2}।{3}
 QSO non ammesso dal regolamento	নিয়মাবলিতে এই QSO অনুমোদিত নয়
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m {1} UTC পর্যন্ত বাধ্যতামূলক বিরতিতে
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz কনটেস্টের বাইরে
 {0} ammesso solo in {1}	{0} শুধু {1}-এ অনুমোদিত
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0}-এর ক্রমিক নম্বর পাঠানোর কথা, «{1}» নয় — যেমন লেখা তেমনই গৃহীত
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC মাল্টিপ্লা
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	দূরত্ব-সারণির PointsPerContact রূপান্তরিত হয়নি ({0}): IARU km হিসাব ঠিক করা হয়েছে, যাচাই করুন।
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: রূপান্তরিত হয়নি '{0}, {1}'।
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact রূপান্তরিত হয়নি: {0}। 1 পয়েন্ট ব্যবহৃত।
+Password	পাসওয়ার্ড
 Riga {0}: QTC non valido	সারি {0}: অবৈধ QTC
 QSO con troppo pochi campi	QSO-তে ঘরের সংখ্যা খুব কম
 data/ora non valida	অবৈধ তারিখ/সময়
 nominativo corrispondente non trovato	অপর স্টেশনের কল সাইন পাওয়া যায়নি
 Nota	নোট
 2 cifre (fonia)	2 অঙ্ক (ফোনি)
-3 cifre (CW)	3 অঙ্ক (CW)
+3 cifre (CW, RTTY)	3 অঙ্ক (CW, RTTY)
 {0} cifre	{0} অঙ্ক
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	মোড কোড {0}-এ প্রেরিত RST {1} ও প্রাপ্ত {2} হওয়ার কথা, লগে আছে «{3}» ও «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	ব্যান্ডভেদে স্টেশনের লোকেটর আলাদা ({0}): IARU অঞ্চল 1-এর কনটেস্টে পুরো কনটেস্টে একটিমাত্র লোকেটর থেকে অপারেট করতে হয়।
 Nominativo della stazione diverso fra le bande ({0}).	ব্যান্ডভেদে স্টেশনের কল সাইন আলাদা ({0})।
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	ব্যান্ডভেদে লোকেটর আলাদা: {0}। রোবট লগগুলো তুলনা করে: কোনটি সঠিক দেখুন।
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	{0}-এর প্রায় সমান, একই লোকেটর {1} থেকে যোগাযোগ হওয়া: দুটির একটি কি ভুল কপি হয়েছে?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	QSO-র আগে «[Remarks]» লাইনটি নেই: কিছু রোবট খালি হলেও এটি চায়।
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	হেডারের ভেতরে ফাঁকা লাইন: কিছু রোবট সেখানেই থেমে যায়।
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	75 অক্ষরের বেশি লম্বা লাইন ({0}): ফরম্যাটে 75 পর্যন্ত, বাকিটা হারাতে পারে।
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	ফাইল যে অক্ষরগুলো ধারণ করতে পারে না ({0}), লাইন {1}: সেগুলো «?» হয়ে যাবে।
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	{0} লাইনে অ্যাকসেন্টযুক্ত অক্ষর বা বিশেষ চিহ্ন: কিছু রোবট ভুল পড়ে, এগুলো ছাড়াই ভালো।
+«{0}» compare {1} volte nell'intestazione.	«{0}» হেডারে {1} বার আছে।
+Parole chiave non previste nell'intestazione: {0}.	হেডারে অপ্রত্যাশিত কীওয়ার্ড: {0}।
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	হেডারের ক্রম ফরম্যাটের থেকে আলাদা («{0}», «{1}»-এর পরে)।
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	প্রথম লাইন «[REG1TEST;1]» নেই: রোবট ফাইলটি চিনতে পারবে না।
 Manca il nominativo della stazione (PCall).	স্টেশনের কল সাইন নেই (PCall)।
 Nominativo della stazione «{0}» non valido (PCall).	স্টেশনের কল সাইন «{0}» অবৈধ (PCall)।
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	খালি কল সাইন।
 Nominativo «{0}» non ha la forma di un nominativo.	«{0}» কল সাইনটির গঠন কল সাইনের মতো নয়।
 QSO con il proprio nominativo.	নিজের কল সাইনের সঙ্গে QSO।
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	«{0}» কল সাইনটির গঠন লোকেটরের মতো: ঘর অদলবদল হয়েছে কি?
+Nominativo di {0} caratteri: il formato ne ammette 14.	{0} অক্ষরের কল সাইন: ফরম্যাটে 14 পর্যন্ত।
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	কল সাইনটি আগে কখনো দেখা যায়নি; {0} থেকে {1} জানা: ভুল কপি হয়েছে কি?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	অচিহ্নিত ডুপ্লিকেট: এই ব্যান্ডে {0}-এর সঙ্গে আগেই {1}-এ যোগাযোগ হয়েছে। রোবট এটি বাদ দেয় ও জরিমানা করতে পারে।
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	ডুপ্লিকেট (আগেই {0}-এ), 0 পয়েন্টসহ D চিহ্নিত: ঠিক আছে।
 Doppio con punti: deve valere 0.	পয়েন্টসহ ডুপ্লিকেট: 0 হওয়ার কথা।
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	দূরত্ব {0} km।
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	{1}-এ {0} km দূরত্ব অস্বাভাবিক: লোকেটর {2} দেখুন।
 Punti scritti {0}, ricalcolati {1}.	লেখা পয়েন্ট {0}, আবার হিসাবে {1}।
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	লোকেটর {0} কখনো {1}-এর জন্য দেখা যায়নি: সাধারণত {2} ({4} বারের মধ্যে {3} বার)।
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	লগে লোকেটর {0}, ডেটাবেসে {1}: টোকার ভুল হতে পারে।
  (quadrato diverso)	 (আলাদা বর্গ)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	ফ্রিকোয়েন্সি {0} kHz কোনো অপেশাদার রেডিও ব্যান্ডে পড়ে না।
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	{0}-এ 
 Indirizzo UDP non valido.	অবৈধ UDP ঠিকানা।
 Log di QLog trovato: {0} (schema {1}).	QLog-এর লগ পাওয়া গেছে: {0} (স্কিমা {1})।
 Locatore non valido: {0}	অবৈধ লোকেটর: {0}
+fuori dall'orario del contest	কনটেস্টের সময়ের বাইরে
+banda non prevista dal contest	কনটেস্টে অন্তর্ভুক্ত নয় এমন ব্যান্ড
+QSO col proprio nominativo	নিজের কল সাইনের সঙ্গে QSO
+{0}: scritto {1}, trasmesso {2}	{0}: লেখা হয়েছে {1}, পাঠানো হয়েছে {2}
+confermato	নিশ্চিত
+non verificabile	যাচাই করা যায় না
+nominativo errato	ভুল কল সাইন
+scambio errato	ভুল এক্সচেঞ্জ
+non nell'altro log	অন্য লগে নেই
+banda diversa	ভিন্ন ব্যান্ড
+orario diverso	ভিন্ন সময়
+non ammesso	গ্রহণযোগ্য নয়
+{0} — {1}: rapporto del controllo	{0} — {1}: যাচাই প্রতিবেদন
+QSO nel log: {0}	লগে QSO: {0}
+Punteggio dichiarato: {0}	ঘোষিত স্কোর: {0}
+Punteggio ricalcolato: {0}	পুনর্গণিত স্কোর: {0}
+Punteggio dopo il controllo: {0}	যাচাইয়ের পর স্কোর: {0}
+QSO annullati: {0} ({1} %)	বাতিল QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	অন্যরা আপনার যে কল সাইন ভুল কপি করেছে
+Caratteri CW copiati male (trasmesso → scritto)	ভুল কপি হওয়া CW অক্ষর (পাঠানো → লেখা)
+Righe del log non lette	লগের না-পড়া লাইন
+{0}: manca il nominativo della stazione	{0}: স্টেশনের কল সাইন দেওয়া নেই
+{0}: {1} ha un altro log, vale {2}	{0}: {1}-এর আরেকটি লগ আছে, {2} ধরা হবে
+Banda «{0}» non riconosciuta	ব্যান্ড «{0}» চেনা যায়নি
+QSO {0}: data/ora non valida	QSO {0}: তারিখ/সময় সঠিক নয়
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	পড়ার মতো কোনো লগ নেই (Cabrillo, EDI বা .yalog)।
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	কনটেস্ট চেনা যায়নি ({0}): তালিকা থেকে বেছে নিন।
+è di un altro contest ({0})	অন্য কনটেস্টের ({0})
+è di un'altra data ({0})	অন্য তারিখের ({0})
+{0}: {1} righe non lette	{0}: {1}টি লাইন পড়া হয়নি
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA তালিকা (groups.json) নেই: দ্বীপগুলো মানচিত্রে থাকবে না। সেটিংস › ডেটাবেস থেকে ডাউনলোড হয়।
+Per il confronto servono da 2 a 4 log leggibili.	তুলনার জন্য 2 থেকে 4টি পাঠযোগ্য লগ লাগে।
+I log sono di contest diversi: non si possono confrontare.	লগগুলো ভিন্ন ভিন্ন কনটেস্টের: তুলনা করা যাবে না।
+Confronto	তুলনা
+Punteggi ricalcolati dal programma, senza incrocio dei log.	স্কোর প্রোগ্রাম আবার গণনা করেছে, লগ মিলিয়ে দেখা ছাড়া।
+Punteggio ora per ora	ঘণ্টা ধরে ধরে স্কোর
+QSO accumulati	ক্রমযোজিত QSO
+QSO per banda	ব্যান্ড অনুযায়ী QSO
+Moltiplicatori per banda	ব্যান্ড অনুযায়ী মাল্টিপ্লায়ার
+Moltiplicatori mancati	বাদ পড়া মাল্টিপ্লায়ার
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	যেগুলোর সঙ্গে অন্তত আরেকটি স্টেশন যোগাযোগ করেছে, সময় ও কল সাইনসহ। উপরে সেগুলো যেগুলোর সঙ্গে বেশি স্টেশন যোগাযোগ করেছে।
+Log ricevuti	প্রাপ্ত লগ
+QSO nei log	লগে QSO
+Nominativi diversi	আলাদা কল সাইন
+Paesi collegati	যোগাযোগ হওয়া দেশ
+QSO verificati	যাচাই করা QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	লগ মিলিয়ে দেখার পরের স্কোর; পাশে ঘোষিত স্কোর। এটি কনটেস্টের সরকারি ফলাফল নয়।
+Mappa dei collegamenti	যোগাযোগের মানচিত্র
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	ভরাট: যোগাযোগ হয়েছে। শুধু রূপরেখা: অন্য ব্যান্ডে যোগাযোগ হয়েছে। সরাতে টানুন, বড় করতে হুইল বা দুই আঙুল।
+QSO per ora	ঘণ্টাপ্রতি QSO
+Tutti i log insieme, ore UTC	সব লগ একসঙ্গে, UTC ঘণ্টা
+Le prime cinque stazioni	প্রথম পাঁচটি স্টেশন
+Paesi più collegati	সবচেয়ে বেশি যোগাযোগ হওয়া দেশ
+Caratteri CW copiati male	ভুল কপি হওয়া CW অক্ষর
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	সব লগ মিলিয়ে দেখা থেকে: পাঠানো কল সাইন ও এক্সচেঞ্জ, এবং সেগুলো কীভাবে লেখা হয়েছে।
+Moltiplicatori	মাল্টিপ্লায়ার
+Ora migliore	সেরা ঘণ্টা
+QSO più lontano	সবচেয়ে দূরের QSO
+Ore UTC, senza doppi	UTC ঘণ্টা, ডুপ্লিকেট ছাড়া
+QSO per continente e banda	মহাদেশ ও ব্যান্ড অনুযায়ী QSO
+QSO per distanza	দূরত্ব অনুযায়ী QSO
+QSO più lontani	সবচেয়ে দূরের QSO-গুলো
+Controllo	যাচাই
+Mostra come tabella	সারণি হিসেবে দেখান
+Collegato su	যোগাযোগ হয়েছে
+Manca su	বাকি আছে
+Paesi DXCC	DXCC দেশ
+Quadrati	বর্গ
+Percorsi	পথ
+Azimutale dalla stazione	স্টেশন থেকে অ্যাজিমুথাল
+Proiezione	প্রজেকশন
+Vista iniziale	প্রারম্ভিক দৃশ্য
+Sigla	কোড
+Moltiplicatore	মাল্টিপ্লায়ার
+Paese	দেশ
+Dichiarato	ঘোষিত
+Annullati	বাতিল
+Rivedi il contest	কনটেস্ট আবার দেখুন
+Pausa	থামান
+Ora UTC	UTC সময়
+Trasmesso	পাঠানো
+Scritto	লেখা
+Volte	বার
+Solo suoi	শুধু এর
+Pause ≥ 30 min	বিরতি ≥ 30 মিনিট
+Manca a	যার নেই
+Collegato da	যোগাযোগ করেছে
+Chiaro / scuro	হালকা / গাঢ়
+Pagina creata con	পাতাটি তৈরি হয়েছে
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	উপকূল ও সীমানা: Natural Earth। দেশ: AD1C-র cty.dat। কল এরিয়া: EI8IC ও YA-PROP। এরিয়া কল সাইন থেকে নির্ণয় করা।
 l'amplificatore non copre i {0}	অ্যামপ্লিফায়ার {0} কভার করে না
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} অ্যামপ্লিফায়ারের জন্য বাদ (সেটিংস › রেডিও)
 frequenza fuori dalle bande radioamatoriali	ফ্রিকোয়েন্সি অপেশাদার রেডিও ব্যান্ডের বাইরে
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	{0}:{1}-এ যুক্ত
 Connessione chiusa dal server	সার্ভার সংযোগ বন্ধ করেছে
 Errore: {0}	ত্রুটি: {0}
 proposto	প্রস্তাবিত
-confermato	নিশ্চিত
 fatto	সম্পন্ন
 scaduto	মেয়াদ শেষ
 tqsl non parte	tqsl চালু হচ্ছে না
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	প্�
 Impostazioni del modulo VHF	VHF মডিউলের সেটিংস
 automatica (dalla banda)	স্বয়ংক্রিয় (ব্যান্ড থেকে)
 Collega all'avvio	চালু হলে সংযোগ করুন
+Riconosci le frequenze annunciate nei messaggi	বার্তায় ঘোষিত ফ্রিকোয়েন্সি চিনে নিন
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	যেসব স্টেশন কোনো ফ্রিকোয়েন্সি লেখে সেগুলো প্যানঅ্যাডাপ্টারে দেখা যায়; আগে যোগাযোগ করা স্টেশনগুলো band map-এ সরে যায়। বন্ধ: চ্যাটের লেখা কিছুই সরায় না।
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, পোর্ট 23000 (NBMODES-IC8TEM-এর মতো)
 porta 23001 (protocollo a campi, come KST4Contest)	পোর্ট 23001 (ঘরভিত্তিক প্রোটোকল, KST4Contest-এর মতো)
 Quota geometrica (GAlt) se c'è	জ্যামিতিক উচ্চতা (GAlt), থাকলে
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta খুব ছোট
 Master.dta: offset non valido nel bucket {0}	Master.dta: bucket {0}-এ অবৈধ offset
 simulatore IC-7610	IC-7610 সিমুলেটর
  ({0} utenti)	 ({0} জন ব্যবহারকারী)
-Paese	দেশ
 Zona	জোন
 Contea	কাউন্টি
 Contea/Stato/DX	কাউন্টি/অঙ্গরাজ্য/DX
@@ -3248,7 +3453,6 @@ Rapporto	রিপোর্ট
 Prefisso	প্রিফিক্স
 Regione	অঞ্চল
 Distretto	জেলা
-Quadrati	বর্গ
 Paese DXCC	DXCC দেশ
 Anno	বছর
 Classe	শ্রেণি

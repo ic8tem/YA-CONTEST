@@ -16,6 +16,9 @@ public sealed class PanadapterEngine : IDisposable
     IqSpectrum? _pan;
     readonly SkimmerSet _skim = new();
     int _cwSpots, _rttySpots;
+    readonly SsbPresence _ssb = new();
+    /// <summary>Voce in SSB vista sullo spettro: bordi in frequenza vera (kHz) e SNR, sul thread della sorgente.</summary>
+    public event Action<double, double, double>? SsbHeard;
     string _status = "";
     readonly object _lock = new();
 
@@ -26,12 +29,22 @@ public sealed class PanadapterEngine : IDisposable
     /// <summary>Stato della sorgente cambiato (IC-7610: in attesa, flusso, errori), sul thread del driver.</summary>
     public event Action<string>? StatusChanged;
 
-    public PanadapterEngine() => _skim.Spot += (sp, mode, center) =>
+    public PanadapterEngine()
+    {
+        _ssb.Heard += l =>
+        {
+            if (_dev == null || ScaleWarning != null) return;
+            foreach (var h in l) SsbHeard?.Invoke(IfToRfKHz(h.LoHz), IfToRfKHz(h.HiHz), h.SnrDb);
+        };
+        _skim.Spot += OnSkim;
+    }
+
+    void OnSkim(SkimmerSpot sp, string mode, double center)
     {
         if (_dev == null || ScaleWarning != null) return;
         if (mode == "RTTY") _rttySpots++; else _cwSpots++;
         SkimmerSpot?.Invoke(sp, mode, Math.Round(IfToRfKHz(center + sp.OffsetHz), 2));
-    };
+    }
 
     public bool Running => _dev != null;
     public string Source => _rig.Source;
@@ -173,6 +186,11 @@ public sealed class PanadapterEngine : IDisposable
     /// <summary>Accende, spegne o aggiorna gli skimmer (ogni 2 s) secondo gli interruttori della barra e i modi del contest.</summary>
     public void UpdateSkimmer(bool cw, bool rtty)
     {
+        if (_pan is { } p)
+        {
+            if (!_rig.Ssb) p.Fast = null;
+            else p.Fast ??= (row, rate) => { if (_pan == p && _dev is { } d && rate >= 12000) _ssb.Push(row, d.CenterHz, rate, Environment.TickCount64); };
+        }
         bool ok = _dev != null && ScaleWarning == null;   // con la scala falsa le frequenze degli spot sarebbero sbagliate
         _skim.Update(_dev?.SampleRate ?? 0, new SkimmerWant(ok && cw && _rig.SkimCw, ok && rtty && _rig.SkimRtty, _rig.SkimMaxChannels, _rig.SkimMinSnrDb, Inverted: PanXvtr.Enabled && PanXvtr.Inverted));
     }

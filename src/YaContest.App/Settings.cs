@@ -84,6 +84,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool VerboseLog { get; set; }
     /// <summary>Argomenti del registro dettagliato (LogTopic); di serie tutti.</summary>
     public int VerboseTopics { get; set; } = (int)LogTopic.All;
+    /// <summary>L'argomento «spot» è arrivato dopo la 0.9.3: chi li aveva tutti accesi (31) lo riceve una volta.</summary>
+    public bool VerboseSpotsAdded { get; set; }
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
@@ -250,6 +252,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int DenoiseMix { get; set; } = 70;
     /// <summary>Riserva tra ingresso e uscita (ms): più alta = meno buchi, più ritardo.</summary>
     public int DenoiseBufferMs { get; set; } = 30;
+    /// <summary>Registratore: un file audio per ogni QSO, nella cartella del log. Spento di serie (occupa spazio).</summary>
+    public bool RecOn { get; set; }
+    public int RecBeforeS { get; set; } = 10;
+    public int RecAfterS { get; set; } = 15;
+    /// <summary>Spazio massimo per ogni log: oltre, si tolgono le registrazioni più vecchie.</summary>
+    public double RecMaxGB { get; set; } = 2;
     /// <summary>L'avviso «ascolta dalle cuffie del PC» è già stato mostrato una volta.</summary>
     public bool DenoiseNoticeShown { get; set; }
     public string HamlibPath { get; set; } = "";
@@ -312,6 +320,15 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int BandmapGapNarrowHz { get; set; } = 500;         // CW, RTTY e digitali
     public int BandmapGapWideHz { get; set; } = 3500;          // SSB, AM, FM
     public double BandmapKHzPerPixel { get; set; } = 0.04;     // zoom (pulsanti + e −)
+    /// <summary>Le stazioni collegate in S&amp;P restano sulla band map alla frequenza del QSO (o a quella di uno spot successivo).</summary>
+    public bool BandmapShowWorked { get; set; } = true;
+    public int BandmapWorkedMinutes { get; set; } = 60;        // per quanto restano dall'ultima volta viste (0 = tutto il contest)
+    /// <summary>Gli spot FT8/FT4 degli skimmer dei cluster non entrano (salvo che si lavori in FT8/FT4).</summary>
+    public bool BandmapHideFt8 { get; set; } = true;
+    /// <summary>«SSB?» sulla band map dove il panadapter vede una voce, senza ascoltarla.</summary>
+    public bool SsbPresenceOn { get; set; } = true;
+    public bool SelfSpotAlert { get; set; } = true;             // avviso quando spottano questa stazione
+    public int SsbPresenceSeconds { get; set; } = 20;          // quanto resta il segno dopo l'ultima voce
     // filtri della band map e delle etichette del panadapter (gli spazi liberi per il CQ contano sempre tutti gli spot)
     public bool BandmapHideDupes { get; set; }
     public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
@@ -388,6 +405,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             if (File.Exists(FilePath))
             {
                 var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath), Opts) ?? new Settings();
+                if (!s.VerboseSpotsAdded && s.VerboseTopics == 31) s.VerboseTopics = (int)LogTopic.All;
+                s.VerboseSpotsAdded = true;
                 s.FillDefaults(); return s;
             }
         }

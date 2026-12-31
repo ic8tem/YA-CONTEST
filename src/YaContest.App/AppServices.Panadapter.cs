@@ -43,6 +43,9 @@ public sealed partial class AppServices
             _kstSpots.RemoveAll(x => (DateTime.UtcNow - x.TimeUtc).TotalMinutes > 60);
             while (_kstSpots.Count > 300) _kstSpots.RemoveAt(0);
         }
+        // anche la stazione già collegata che annuncia un'altra frequenza si sposta sulla band map
+        MoveWorked(KstSpotItem(s));
+        _w.SpotsPanel.Render(_w.CurrentBand);
         KstSpotsChanged?.Invoke();
     }
 
@@ -56,7 +59,7 @@ public sealed partial class AppServices
         var res = new List<PanSpot>();
         var visible = SpotVisibility();   // gli stessi filtri della band map
         var cluster = new List<SpotItem>();
-        foreach (var s in _w.SpotsPanel.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.Time).TotalMinutes < 30 && SpotAllowed(x)))
+        foreach (var s in WithWorked(_w.SpotsPanel.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.Time).TotalMinutes < 30 && SpotAllowed(x)), f => f >= loKHz && f <= hiKHz))
         {
             cluster.Add(s);
             var st = SpotStatus(s, out _, out var pts);

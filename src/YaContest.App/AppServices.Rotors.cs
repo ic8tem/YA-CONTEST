@@ -95,6 +95,7 @@ public sealed partial class AppServices
             var moving = u.Moving;
             var alarm = u.Tick(DateTime.UtcNow, Math.Max(0, _s.RotorStallSec), Math.Max(0, _s.RotorMaxSec));
             if (moving && alarm == RotorAlarm.Stalled) _w.Toast($"Rotore {u.Name}: fermato, la posizione non cambia da {_s.RotorStallSec} secondi. Controlla motore, freno e antenna");
+            else if (alarm == RotorAlarm.Repeated) _w.Toast($"Rotore {u.Name}: non si muove, ripeto il comando");
             else if (moving && alarm == RotorAlarm.TooLong) _w.Toast($"Rotore {u.Name}: fermato, gira da più di {_s.RotorMaxSec} secondi");
         }
         if (_rotorBand != _w.CurrentBand) { _rotorBand = _w.CurrentBand; OnRotorMoved(); }

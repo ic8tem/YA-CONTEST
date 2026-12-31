@@ -324,6 +324,8 @@ Udvekslingsfelterne skifter efter contesten og, hvis reglementet foreskriver det
 
 Det vælges i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Indstillinger › Radio, keyer og lyd… › Enter-tasten). Standard er ESM.
 
+Til at slå det til og fra, mens du kører, er der knappen **ESM** ved siden af RUN: grøn = til. Med ESM slået til har de F-knapper, der sendes ved næste Enter, en ramme. Det virker i CW, RTTY og tale.
+
 **ESM (som N1MM)**, i RUN:
 
 | Situation | Enter gør |
@@ -331,7 +333,9 @@ Det vælges i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Inds
 | kaldesignalfelt tomt | F1 (CQ) |
 | dobbelt kaldesignal | F6 (QSO B4) |
 | udveksling ufuldstændig | F5 + F2 (hans kaldesignal og udveksling) og fokus på næste felt |
+| du har allerede svaret det kaldesignal, og markøren står på den endnu tomme udveksling | F8 (AGN): beder om gentagelse |
 | udveksling fuldstændig | F3 (TU) og logger QSO'en |
+| udvekslingen er komplet, men du har rettet kaldesignalet efter svaret | F5 + F3 (rigtigt kaldesignal og TU) og logger QSO'en |
 
 I S&P:
 
@@ -439,7 +443,11 @@ Mange regler begrænser enkeltoperatørens aktivitetstimer: CQ WPX 36 timer ud a
 
 **Classic-pointtal.** Hvis kategorien har overlayet CLASSIC (CQ WW, CQ WPX), vises under pointtallet «Classic (prime 24 h di attività)» (Classic (første 24 timers aktivitet)) med pointtallet for kun de første 24 timers aktivitet, talt som ovenfor med pauser på mindst 60 minutter: reglerne siger, at hvis loggen har flere, tæller kun de første 24. Har du overskredet dem, siger rækken, fra hvilket klokkeslæt QSO'erne ikke tæller til Classic; det normale pointtal er stadig hele loggens. Samme række findes i oversigten og i kontrollen af reglerne.
 
+**FT4 Field Day, 12-timers kategorier.** Vælg 12-HOURS under «Tid»: programmet tæller selv de 12 UTC-klokketimer med flest point, også når de ikke følger efter hinanden; ved siden af pointtallet står for eksempel «(12/20 h)».
+
 **Anmeldte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slut pause) markerer den pause, du er i gang med; «Aggiungi pausa…» (Tilføj pause…) skriver en ind manuelt (`gg/mm hh:mm - gg/mm hh:mm`, eller bare `hh:mm - hh:mm`, med en note efter semikolonet). Programmet fortæller, om den er gyldig, for kort, eller om der er en QSO inde i den. Det er altid loggens minutter uden QSO, der tæller: at anmelde pausen tjener til at følge den. Contestens start udledes af reglerne og første QSO; med «Cambia inizio…» (Skift start…) vælger du den selv. **Prøve-QSO'er.** Hvis der ved starttidspunktet er få QSO'er i loggen (højst 30) fra de tre foregående timer, spørger programmet, om de skal arkiveres, så du begynder igen fra 001; en fuld kopi af loggen bliver i logmappen i en fil `.prova-….yalog`. Vinduet tager ikke fokus, så du kan skrive videre. Hvis reglerne ikke angiver tidspunktet, kommer spørgsmålet først, når du har valgt det med «Cambia inizio…».
+
+**CQ Bande Basse Italia, 160 m.** Reglerne tillader højst 10 minutter fra første QSO på 160, derefter 10 minutters pause; et QSO på et andet bånd afslutter sessionen. Ved siden af uret står nedtællingen («160 m: indtil 18:42» eller «160 m: pause indtil 18:53»), med en advarsel 2 minutter før slutningen. Et QSO under pausen kan logges, men programmet advarer. Det modtagne MDXC-nummer skrives i det tredje felt: det giver 10 point (20 for IQ og IY).
 
 Når der er 30 og 10 minutters aktivitet tilbage, og når de er brugt op, vises en advarsel i den nederste bjælke (den slås fra i samme vindue).
 
@@ -455,6 +463,8 @@ Når der er 30 og 10 minutters aktivitet tilbage, og når de er brugt op, vises 
 - VHF-contests: afstand over det sandsynlige maksimum for båndet og moden, «spesso un locatore copiato male» (ofte en forkert noteret lokator). Maksimum i telefoni og CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 og 9 cm 1000, 6 og 3 cm 900, 24 GHz 600, millimeterbølger 400–200; med FT8/FT4 og meteor scatter (MSK144, JT6M, FSK441) lidt mere (2 m: 2500 og 2400 km). 6 m (Es, F2) kontrolleres ikke.
 - ARRL 160 m: ARRL/RAC-sektion, der ikke passer med kaldesignalets område (f.eks. W1ABC, der sender STX; KH6 = PAC, KL7 = AK, KP4 = PR eller VI, VE3 = ONE/ONN/ONS/GH). Under QSO'en vises samme advarsel under felterne («— accettata come scritta» (accepteret som skrevet)), og QSO'en logges, som den er: i USA må man køre uden for sit eget område, den bærbare «W1ABC/5» gælder for område 5.
 - værdi accepteret uden for listen (f.eks. «sezione QQQ non in elenco» (sektion QQQ ikke på listen) i UBA-contests, eller en powiat i SP DX RTTY, der ikke er på den officielle liste).
+- zone, provins, sektion, ø eller locator, der afviger fra det, samme station har sendt i de andre QSO'er: «Zone 04, i de andre QSO'er 05»;
+- et kaldesignal kørt kun én gang og næsten magen til et, der er kørt flere gange: «ligner K5ZD, kørt 3 gange».
 
 **ARRL 10 m, blandet udveksling.** W/VE og XE (også KH6 og KL7) sender stat eller provins, DX-stationer et løbenummer. Sender en DX-station en forkortelse, eller en W/VE/XE et tal, logges QSO'en som skrevet, med en advarsel under felterne («… — accettato come scritto» (… — accepteret som skrevet)), der ikke blokerer; kontrollen af reglerne siger, hvor mange der er. QSO'en giver sine point; et tal i stedet for staten giver ingen multiplikator, mens multiplikatoren for en DX-station alligevel kommer fra kaldesignalet.
 
@@ -496,10 +506,13 @@ Tasterne F1–F12 (eller knapperne til højre for indtastningslinjen) sender mak
 | `{LOC}` | din lokator |
 | `{WIPE}` | sender ikke: rydder indtastningslinjen |
 | `{SPOT}` | sender ikke: sender et spot af kaldesignalet i feltet på den aktuelle frekvens til clusteret |
+| `{LOG}` | logger QSO'en efter beskeden, i CW, RTTY og tale. Med ufuldstændig udveksling sender den ikke og advarer; med tomt kaldesignalfelt sender den kun beskeden |
 | `<` og `>` (kun CW) | hastighed +2 eller −2 WPM fra det punkt; ved beskedens slutning vendes tilbage til den tidligere |
 | `{CR}` (kun RTTY) | linjeskift på det punkt |
 
 I CW bliver 599 altid til 5NN; i løbenummeret forkortes nuller og nitaller efter **Numeri tagliati in CW** (Forkortede tal i CW, kapitel 15). Zoner og de andre felter forbliver altid i cifre: i CQ WW sendes «5NN 15», også når QSO'ens løbenummer er samme tal som zonen. I ARRL DX uden for W/VE sendes effekten nøjagtigt, som du skriver den i *Potenza (W)* (Effekt (W)) i stationsdataene («5NN 100», «5NN 1000»): ingen automatisk 1K eller KW og ingen forkortede tal; foretrækker du «KW» eller «1TT», så skriv dem i makroerne.
+
+Standardmakroerne har ikke `{LOG}`: vil du bruge det, så skriv det sidst i hilsenbeskeden, for eksempel F3 = `TU * {LOG}`. Med ESM slået til logges QSO'en alligevel kun én gang.
 
 ### Automatisk linjeskift i RTTY
 
@@ -720,6 +733,7 @@ For hver tast en linje **SSB F1…F12**:
 | ▶ | prøveafspilning på standardlydkortet, uden PTT, med valgt lydstyrke, filter og kompressor |
 | ■ | stopper afspilningen |
 | composta (sammensat) | efter filen siges kaldesignalet bogstav for bogstav |
+| log | tasten logger også QSO'en, ligesom `{LOG}`; gælder også uden WAV-fil, hvis du selv siger hilsenen |
 
 **Sammensat tale.** Læg i profilens mappe `voce` (**Impostazioni › Macro e messaggi vocali… › Voce composta › Apri la cartella**, Indstillinger › Makroer og talebeskeder… › Sammensat tale › Åbn mappen) en optagelse pr. bogstav og ciffer: `a.wav` … `z.wav`, `0.wav` … `9.wav`, og `stroke.wav` for skråstregen «/». En besked markeret «composta» siger kaldesignalet i feltet med disse optagelser.
 
@@ -728,6 +742,12 @@ For hver tast en linje **SSB F1…F12**:
 **TCI.** Med **Audio e PTT via TCI** (Lyd og PTT via TCI, kapitel 10) går beskederne til SunSDR/ExpertSDR-radioen via TCI, inklusive PTT, i stedet for fra lydkortet.
 
 F-knappen viser nederst til højre `▶ Fn etiket` under sending. Hvis filen mangler, siger programmet det.
+
+### QSO-optager
+
+I **Indstillinger › Radio, keyer og lyd… › Lyd** gemmer **QSO-optager** et stykke lyd for hver QSO: som standard fra 10 sekunder før til 15 sekunder efter logningen. Den er slået fra, indtil du slår den til. Den tager lyden fra den indgang, der er valgt i samme sektion, eller fra netværket ved netværksradioer.
+
+WAV-filerne ligger i en mappe ved siden af loggen, ca. 0,4 MB pr. QSO. Over den maksimale plads (som standard 2 GB pr. log) slettes de ældste. For at lytte igen: højreklik på QSO'en i loggen, **▶ Lyt til denne QSO igen**. Afspilningen går til pc'ens hovedtelefoner, aldrig til radioen, og stopper, hvis du sender.
 
 ### Støjreduktion ved modtagelse (RNNoise)
 
@@ -947,7 +967,7 @@ Som i NBMODES-IC8TEM kan en SDRplay-modtager (RSP1A, RSPdx, RSPduo…) støtte r
 
 **Spots på spektret.** Clusterspots vises over spektret på deres frekvens, som i band map: kaldesignal i farve efter status (multiplikator, dobbelt overstreget, ny), etiketter fordelt på flere linjer, så de ikke overlapper (de, der ikke finder plads, bliver en streg på frekvensen). **Klik på kaldesignalet** = QSY, kaldesignal i feltet og S&P, som i band map; musen over etiketten fortæller, hvem der har spottet, og kommentaren. Feltet **Spot** i bjælken skjuler dem.
 
-**VHF-contests: ON4KST-chat og cluster.** Med modulet **YA-CONTEST-VHF** åbent og forbundet til ON4KST-chatten når beskeder med en frekvens i contestbåndet («QRV 144.300», «cq 144,050 cw», «144300», også forkortelsen «.370», der gælder i det aktuelle bånd) frem til panadapteren: stationen vises på spektret med en **lilla** etiket og en ramme. I VHF-contests (bånd fra 50 MHz og op) er der til højre en **kolonne** med ON4KST-beskederne med frekvens (mærket KST) og båndets clusterspots, de nyeste øverst; et klik på en linje = QSY og kaldesignal i feltet. Feltet **Elenco** (Liste) viser eller skjuler den.
+**VHF-contests: ON4KST-chat og cluster.** Med modulet **YA-CONTEST-VHF** åbent og forbundet til ON4KST-chatten når beskeder med en frekvens i contestbåndet («QRV 144.300», «cq 144,050 cw», «144300», også forkortelsen «.370», der gælder i det aktuelle bånd) frem til panadapteren: stationen vises på spektret med en **lilla** etiket og en ramme. I VHF-contests (bånd fra 50 MHz og op) er der til højre en **kolonne** med ON4KST-beskederne med frekvens (mærket KST) og båndets clusterspots, de nyeste øverst; et klik på en linje = QSY og kaldesignal i feltet. Feltet **Elenco** (Liste) viser eller skjuler den. Hvis chatteksten ikke skal flytte stationer, så slå **Genkend frekvenser annonceret i beskeder** fra i VHF-modulets indstillinger.
 
 **Hastighed, middelværdi og farver.** I panadapterens bjælke og i **Impostazioni › Radio, keyer e audio… › Panadapter** (Indstillinger › Radio, keyer og lyd… › Panadapter):
 
@@ -959,6 +979,8 @@ Som i NBMODES-IC8TEM kan en SDRplay-modtager (RSP1A, RSPdx, RSPduo…) støtte r
 Ved åbning fyldes vandfaldet oppefra: nedenunder er paletten laveste farve, indtil historikken når bunden.
 
 **CW-skimmer.** På HF og VHF, i contests med CW og med alle fire I/Q-kilder, afkoder YA-CONTEST, så længe SDR'en modtager (panadapter åben eller CW-modtagelse fra SDR'en), selv CW i hele det modtagne bånd: den finder de smalle bærebølger over støjen (de stærkeste først, som standard op til 24 ad gangen), afkoder hver med den klassiske dekoder og udtrækker kaldesignalerne. **Der behøver ikke blive kaldt CQ:** også kaldesignaler, der er læst inde i en forbindelse, meldes, selv om du med antennen drejet et andet sted hen kun hører den ene af de to. Så kan du dreje antennen og prøve at køre en af dem. En station, der kalder, har en **udfyldt** rombe og teksten «CQ»; en station, der er i forbindelse, har en **hul** rombe og «in QSO» (i QSO) (man ved ikke altid, hvem af de to der sender: «IK1ABC 599012» siges af IK1ABC's modstation). Hvert kaldesignal bliver **verificeret**: er det kendt (MASTER.SCP, locatordatabaser, log, band map, ON4KST-chat), kommer det med straks; er det ukendt, kommer det kun med, hvis det er læst to gange eller kalder CQ, og det bærer «?», indtil det høres igen efter mere end et minut. Forkerte kopier af en allerede verificeret station på samme frekvens kasseres. Den locator, der sendes lige efter, kommer ved siden af (SKM JN45). Skimmerspots har en **lyseblå rombe** (udfyldt eller hul) foran kaldesignalet og «SKM» med hastigheden til højre; i panadapteren har etiketten en stiplet ramme og i sidekolonnen forkortelsen SKM. Frekvensen er bærebølgens rigtige (med transvertere). Kaldesignaler, der ender på **/B**, er **fyr**, og det er alle afkodninger i fyrsegmenterne også (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **rav**, i kursiv, med ordet «beacon»; de er hverken nye eller multiplikatorer, Ctrl+Op/Ned springer dem over, og klikket bringer kun radioen derhen for at lytte, uden kaldesignal i feltet. Feltet **Skimmer CW** (CW-skimmer) i panadapterens bjælke slår den til eller fra (ved siden af: åbne kanaler og fundne kaldesignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter** (Indstillinger › Radio, keyer og lyd… › Panadapter) er der også antallet af **kanaler** og **mindste SNR** (10 dB som standard, målt i kanalen på ca. 100 Hz). Afkodningen klarer signaler fra ca. 6 dB over støjen i 500 Hz godt; derunder, eller med kraftig QSB og uregelmæssig håndnøgling, kan den miste tegn eller læse dem forkert: et kaldesignal med «?» i band map er måske forkert (det står ikke i MASTER.SCP, men et lignende gør).
+
+**Stemmer i SSB.** Med panadapteren åben, i contests med SSB, genkender programmet ud fra spektret, hvor nogen taler, uden at lytte til stemmen, og sætter **SSB?** i band map'en på den frekvens. Et klik (eller Ctrl+Op/Ned) stiller radioen dertil uden at skrive noget i feltet. Mærket siger ikke, hvem det er: det vises også på frekvensen for en allerede kørt station, fordi det kan være en anden. Det forsvinder 20 sekunder efter sidste stemme og kommer igen, hvis nogen taler igen. Det slås fra under **Filtre › Markér stemmer set på panadapteren (SSB?)**; sekunderne ændres under **Indstillinger › Netværk… › Band map**. Der kræves signaler omkring 6–10 dB over støjen og et spektrum på mindst 12 kHz; frekvensen passer inden for ca. 100–200 Hz. Det virker også fra VHF-modulets panadapter.
 
 **RTTY-skimmer.** Med de samme fire kilder finder den i contests med RTTY tonepar med 170 Hz skift og afkoder op til 8 stationer ad gangen ved 45,45 Bd. Kaldesignalerne kommer i band map efter de samme regler som for CW-skimmeren og med kommentaren «RTTY». Spottets frekvens er **mark**-tonens: med et klik går radioen til det rigtige sted både i FSK og i AFSK på LSB. Den slås til og fra for sig selv med feltet **Skimmer RTTY** (RTTY-skimmer), i panadapterens bjælke eller i indstillingerne.
 
@@ -1190,6 +1212,8 @@ En til fire rotorer, i **Indstillinger › Antennerotorer…**. Den rotor, der v
 
 **Sikkerhed.** Hvis rotoren er kommanderet, men positionen ikke ændrer sig i 10 sekunder, eller den drejer i mere end 120 sekunder, stopper programmet den og advarer (**Rotor blokeret** og **Længste drejning**, 0 = kontrol slået fra). Det kræver en rotor, der oplyser sin position.
 
+Hvis rotoren slet ikke starter, kan kommandoen være gået tabt: programmet gentager den to gange, med en advarsel, før den stoppes. Den samlede tid før stop er den samme.
+
 > ⚠ Vigtigt: STOP og programmets kontroller erstatter ikke rotorens endestop.
 
 **Automatisk drejning** (valgfri, fanen **Valgmuligheder**): når locatoren for stationen i kaldesignalfeltet er kendt (skrevet, fra call history eller fra KST-chatten), drejer rotoren efter 1,2 sekunder uden indtastning selv mod den; den flytter sig ikke for forskelle under 3°.
@@ -1254,18 +1278,30 @@ Panelet **Bandmap e cluster** (Bandmap og cluster) viser spots på det aktuelle 
 
 **Filtre.** Knappen **Filtri** (Filtre) i band map'ens titel åbner en menu; valgene huskes fra start til start og gælder også for panadapterens etiketter (og for panadapteren i VHF-modulet) og for Ctrl+↑/↓:
 
+- **Vis kørte stationer på deres frekvens**: stationer kørt i S&P bliver i band map'en, hvor du kørte dem, i den tid, der er valgt under **Behold kørte stationer i** (som standard 1 time). Hvis et cluster-spot placerer dem et andet sted, flyttes de straks. QSO'er kørt i Run markeres ikke: der er frekvensen din egen;
+- **Markér stemmer set på panadapteren (SSB?)**: se panadapteren;
+- **Kassér FT8- og FT4-spots**: slået til som standard, fjerner de spots, som FT8-skimmere i nogle clustere sender i snesevis på samme frekvens. De genkendes på mode, kommentar eller frekvens. Gælder ikke, hvis du kører FT8 eller FT4 eller en rent digital contest;
 - **Nascondi i doppi** (Skjul dobbelte);
 - **Nascondi i già collegati (banda e modo)** (Skjul allerede kørte (bånd og mode)): også stationer, som reglerne ville tillade at køre igen;
 - **Solo moltiplicatori** (Kun multiplikatorer);
 - **Punti minimi** (Mindste point): kun spots, der ville være mindst så mange point værd (stationer, der ikke kan køres, forsvinder);
 - **kilderne**: cluster-spots, RBN og clusterets skimmere, denne pc's skimmer, ON4KST-chat (kun panadapter);
 - **Mostra tutto** (Vis alt) fjerner filtrene.
+- **Advar, når jeg bliver spottet**: en advarsel, når dit kaldesignal dukker op i clusteret, mens du kalder CQ, især hvis frekvensen eller kaldesignalet er forkert. Slået til som standard. Hvis reglerne for din klasse forbyder cluster, så brug det ikke.
 
 Med et filter slået til er knappen fed og siger, hvor mange spots den skjuler, f.eks. «Filtri (12)». De grå stationer, der ikke kan køres, forbliver synlige, indtil et filter fjerner dem. Skjulte spots **tæller stadig** som optagne frekvenser i de ledige huller til CQ: en skjult dobbelt får ikke et ledigt hul til at dukke op, hvor der er nogen i luften.
 
 Uden cluster siger panelet «Cluster non collegato: Impostazioni › Rete.» (Cluster ikke forbundet: Indstillinger › Netværk.).
 
 **Send et spot.** Makroen `{SPOT}` (standard CW F10) sender `DX frequenza nominativo` (DX frekvens kaldesignal) for kaldesignalet i feltet.
+
+### Båndåbninger (fra spots)
+
+**Vis › Båndåbninger (fra spots)…** viser for hvert HF-bånd og kontinent, hvor mange forskellige stationer der er hørt fra dit kontinent i de sidste 10 minutter, og udviklingen i de sidste 3 timer. Med mindst 5 stationer fremhæves båndet: det er åbent. Et klik på båndet stiller radioen dertil. Clusteret skal være forbundet, helst med RBN.
+
+### Hvor jeg høres (RBN)
+
+**Vis › Hvor jeg høres (RBN)…** viser, hvilke skimmere der hører dit CQ: for hvert bånd og kontinent hvor mange der er de seneste 15 minutter, medianstyrken og udviklingen de seneste 3 timer. Nedenunder står listen over skimmerne, den stærkeste først. Den hjælper med at vælge bånd og antenne eller med at se, om det kan betale sig at skifte frekvens. Skimmere hører kun CW og RTTY, og der skal bruges en cluster-node, der sender RBN-spots.
 
 ## 12. Multi-operatør
 
@@ -1426,6 +1462,48 @@ Loggen indsendes til arrangøren via arrangørens hjemmeside eller pr. e-mail, m
 
 **File › Prepara i log EDI per l'invio…** (Fil › Klargør EDI-logs til indsendelse…) skriver straks en EDI-fil for hvert kørt bånd i `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (med **Cambia cartella…** (Skift mappe…) vælger du en anden), plus rapporten `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, og kontrollerer dem, som rettelsesrobotterne gør (IARU/ARI-robot, VHFcc, UBN-rapporter). Øverst oversigten pr. bånd: QSO'er, dobbelte, point, pointtal, ODX, sektion og kategori. Nedenunder bemærkningerne, bånd for bånd og fejlene først: manglende, ugyldige eller 4-tegns locatorer; locator forskellig fra den i databaserne (call history, MasterVHF, CALL3, vhf.csv: begge vises) eller fra den, samme station har givet på et andet bånd; locator lig med din; frekvens uden for filens bånd; ikke-markerede dobbelte; QSO'er uden for datoerne eller længere end contestens varighed; RST og løbenumre manglende, ikke-numeriske, gentagne eller med huller; modekode, der ikke passer med RST'erne; ugyldige kaldesignaler; ufuldstændig header (PCall, PWWLo, PSect, PBand, RName, e-mail i RHBBS, operatører ved multi-operatør, TName); point, totaler og ODX genberegnet; usædvanlige afstande på mikrobølgerne. I Europa skiftes locatoren ikke under contesten: en QSO sendt med en anden locator, eller filer for forskellige bånd med forskellig PWWLo, er fejl. Et klik på en bemærkning markerer QSO'en i loggen (dobbeltklik i loggen for at rette den); derefter **Ricontrolla e riscrivi** (Kontrollér igen og skriv om). Er reglementets sektion ikke valgt, siger vinduet det, og **Dati e categoria…** (Data og kategori…) lader dig vælge den. **Apri cartella** (Åbn mappe) viser filerne, der er klar til at blive uploadet til contestens hjemmeside.
 
+Kontrollen melder også: aldrig set kaldesignal næsten magen til et kendt fra samme locator, locator, der afviger fra en stations sædvanlige, kaldesignaler på mere end 14 tegn, linjer over 75 tegn, bogstaver med accent, gentagne eller forkert ordnede poster i headeren.
+
+### Statistik og logkontrol
+
+**Fil › Statistik og logkontrol…** laver websider til offentliggørelse: pointtal, QSO'er pr. time og pr. bånd, kontinenter, multiplikatorer, lande og et zoombart kort med DXCC-lande, call areas, felter og IOTA-grupper. I contests med locator er afstandene og de længste QSO'er også med. Siderne kan åbnes også uden internet og kopieres, som de er, til et hvilket som helst webområde.
+
+**Den åbne contest**: siden for din log.
+
+**En mappe med logs**: Cabrillo-, EDI- eller `.yalog`-logs fra flere stationer, for eksempel dem, en arrangør har modtaget. Programmet genkender contesten, genberegner pointtallene og søger hver QSO i modstationens log. Udfaldene er:
+
+| Udfald | Betydning |
+|---|---|
+| bekræftet | de to logs stemmer overens |
+| kan ikke verificeres | den anden station har ikke indsendt log: QSO'en tæller |
+| forkert kaldesignal | QSO'en står i loggen hos en station med næsten samme kaldesignal: strøget |
+| forkert udveksling | den skrevne udveksling er ikke den sendte: strøget |
+| ikke i den anden log | den anden station har indsendt log, men QSO'en er der ikke: strøget |
+| andet bånd | de to stationer har skrevet den på forskellige bånd: strøget |
+| afvigende tid | de to tidspunkter ligger for langt fra hinanden: QSO'en tæller, med en advarsel |
+| ikke tilladt | uden for tiden, bånd, der ikke indgår, eller ikke tilladt efter reglerne: strøget |
+
+Tilladt tidsforskel og straf vælges i vinduet. RST sammenlignes ikke. QTC-linjerne i WAE krydskontrolleres ikke. Resultatlisten er programmets beregning, ikke contestens officielle resultat.
+
+**Sammenligning af 2–4 logs fra samme contest**: en side med pointtal og QSO'er time for time, QSO'er og multiplikatorer pr. bånd, pauser og stationer, kun én har kørt. For hver station vises de missede multiplikatorer med tid og kaldesignal på den, der kørte dem. Din egen log fra forskellige år kan også bruges. Siden indeholder QSO'erne fra alle de sammenlignede logs: offentliggør den kun, hvis dem, der har lavet dem, er indforstået.
+
+Under hver stations kort viser **Afspil contesten** forbindelserne i den rækkefølge, de kom; med skyderen går man til et bestemt tidspunkt.
+
+I CW-contests viser kontrollen også de tegn, der oftest er modtaget forkert, for eksempel 5 skrevet som H: hver især får sine egne i den private rapport, alles vises på startsiden.
+
+Resultatet havner i `Documenti/YA-CONTEST/statistiche`: mappen `sito` skal offentliggøres; mappen `rapporti-privati` har en fil pr. station med dens fejl og **må ikke offentliggøres**: hver får sin egen. På siderne er der ingen navne, e-mailadresser, adresser eller præcise locatorer for stationen, kun feltet (JN70).
+
+IOTA-grupperne vises på kortet, hvis du har hentet listen (**Indstillinger › Databaser**): udfyldte dem, der er kørt på det valgte bånd, kun med omrids dem, der er kørt på andre bånd. På siderne havner kun de kørte grupper, ikke listen.
+
+Det samme uden vinduer, fra kommandolinjen:
+
+```
+YA-CONTEST --statistiche CARTELLA --uscita CARTELLA --contest ID --inizio "2027-01-09 12:00" --tolleranza 10 --penalita 1
+YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
+```
+
+Den første kommando behøver kun `--statistiche`, den anden to logs; resten kan udelades.
+
 ## 15. Indstillinger, ét vindue ad gangen
 
 ### Stazione (Station)
@@ -1545,9 +1623,9 @@ Sektionerne **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linje
 
 | Menu | Punkter |
 |---|---|
-| File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E) |
+| File (Fil) | Ny contest, Åbn log, Åbn logmappen; **Esporta** (Eksportér: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, pointoversigt); **Importa** (Importér: Cabrillo- eller ADIF-log, N1MM-definition, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Forbered EDI-logs til indsendelse; Regelkontrol; Afslut (Alt+E); Statistik og logkontrol |
 | Modifica (Rediger) | Fortryd sidste ændring af loggen (Ctrl+Shift+Z); Rediger valgt eller sidste QSO (Ctrl+Shift+S); Slet valgt QSO (Del); Tæl ikke valgt QSO / tæl det igen (X-QSO); Note til igangværende QSO (Alt+N) |
-| Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Radioens filter smalt / bredt (Ctrl+Shift+F); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso) |
+| Visualizza (Vis) | Multiplikatorer pr. bånd og mode (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rate-forløb (Ctrl+R); Point (Alt+S); Bandmap vis/skjul (Ctrl+A); Panadapter (SDRplay / IC-7610); Radioens filter smalt / bredt (Ctrl+Shift+F); Kort i VHF-contests ja/nej; Loglinjer (alle, seneste 5, 10, 15, 20); Panelernes placering; Skrifttyper og størrelse; **Tema** (Tema: de seks NBMODES-temaer plus Arancione, Verde og Rosso); Båndåbninger (fra spots); Hvor jeg høres (RBN) |
 | Impostazioni (Indstillinger) | Station; Data og kategori for denne contest; Radio, keyer og lyd; Netværk; Makroer og talebeskeder (med knappen til mappen `voce`); **Banche dati** (Databaser: hent cty.dat og MASTER.SCP, åbn mappen `dati`, IOTA-liste: downloadside og mappe, genindlæs databaserne) |
 | Aiuto (Hjælp) | Brugervejledning (Shift+F1; søgning i teksten Ctrl+F, næste forekomst F3), Vejledning som PDF, Genvejstaster (Alt+H); Ændrede regler, Kontrollér reglerne nu; Programopdateringer (Søg nu, Installer nu, automatisk søgning, installation ved lukning, testversioner); diagnosefil; Om og tak; Detaljeret logfil |
 
@@ -1663,6 +1741,8 @@ Intet sendes automatisk: zip-filen sender du selv, hvis du vil.
 
 **Aiuto › Registro dettagliato › Acceso** (Hjælp › Detaljeret logfil › Slået til) skriver i `dettaglio.log` (mappen `diagnosi`), hvad programmet gør, med tider og fejl. Den er slået fra som standard: slå den til, gentag problemet, og opret diagnosefilen. I samme menu vælger du emnerne (radio, lyd, netværk, panadapter, contest) og sletter logfilen.
 
+Emnet **Alle spots og band map'en** skriver hver cluster-linje, de kasserede spots med årsag, de flyttede stationer, SSB?-mærkerne og klikkene. Det er mange linjer: hvis du ikke har brug for dem, så slå det fra.
+
 Tiderne er i UTC, og ens linjer lige efter hinanden tælles. Der gemmes højst 4 filer på 5 MB. Adgangskoder, nøgler og e-mails fjernes, og lokatoren forkortes til 6 tegn; kaldesignaler og sendte meddelelser bliver.
 
 Hvis programmet ikke åbner, så start det med `--verboso`: det registrerer alt fra første øjeblik, kun den ene gang. VHF-modulet skriver i `dettaglio-vhf.log`.
@@ -1708,6 +1788,7 @@ YA-CONTEST er fri software: GNU General Public License v3.0 eller senere (filen 
 | Støjreduktion i SSB | RNNoise 0.1.1 af Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, fil `RNNOISE-BSD.txt`) |
 | Lande | cty.dat af AD1C (country-files.com) |
 | CQ- og ITU-zoner | HB9HIL/hamradio-zones-geojson (MIT) |
+| Statistikkens kort | kyster og grænser fra Natural Earth (public domain); kortstil og call areas fra YA-PROP af IC8TEM (GPL-3), områder udledt fra Tim Makins' websted EI8IC |
 | Afsendelse til QLog | database- og UDP-beskedformat udledt af koden til QLog af OK1MLG (GPL-3) |
 | Brugerflade | Avalonia (MIT); skrifttyper Inter og Roboto Mono (SIL Open Font License) |
 | Idéer til RTTY | MMTTY (AFC, ATC, vandfald), 2Tone af G3YYD (raised cosine, mute af én tone, Repeat Match) |

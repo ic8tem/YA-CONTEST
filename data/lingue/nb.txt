@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Radioen var blitt stående i AM: satt
 IOTA ({0} gruppi)	IOTA ({0} grupper)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-liste mangler (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-liste mangler: last ned groups.json og dxcc_matches_one_iota.json fra iota-world.org (Downloads) og legg dem i {0} — Innstillinger › Databaser
+fine	slutt
+pausa	pause
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 minutter igjen, deretter {1} pause
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: økten er over, du kan tilbake {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: pausen er over, båndet er ledig igjen
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Aktivitetstimene er brukt opp ({0} t): QSO-er fra nå av teller kanskje ikke — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	{0} minutter aktivitet igjen av {1} timer — Ctrl+O for pausene
 Nessun QSO di prova da archiviare	Ingen prøve-QSO-er å arkivere
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (sikkerhetskopi: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: {0} QSO-er sendt via UDP (QLog forkaster selv dem den allerede har)
 In trasmissione: QSY bloccato	Sender: QSY blokkert
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Opptaker på: en lydfil for hver QSO, lytt igjen med høyreklikk på loggen
+Registratore: {0}	Opptaker: {0}
+Audio del QSO non salvato: {0}	Lyden til QSO-en ble ikke lagret: {0}
+L'audio di questo QSO è ancora in registrazione	Lyden til denne QSO-en tas fortsatt opp
+Nessuna registrazione per questo QSO	Ingen opptak for denne QSO-en
+Sta trasmettendo: riascolta dopo	Sender nå: lytt igjen etterpå
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Den valgte utgangen går til radioen: velg PC-ens hodetelefoner i Innstillinger › Radio, keyer og lyd › Lyd
+Riascolto non riuscito: {0}	Avspillingen mislyktes: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: serverens adresse og porter mangler (Innstillinger › Radio › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: ikke paret. Innstillinger › Radio › IP-TRX-CTRL: skriv tallet som serveren viser, og trykk på «Par»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: lyd i hodetelefoner er ikke tilgjengelig (biblioteket yadenoise mangler); lyden går bare til dekoderne
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Rotor {0}: {1}
 Rotore: {0}	Rotor: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Fjernstasjonens rotor: krever tilkoblingen «IP-TRX-CTRL (ekstern server)» i Innstillinger › Radio
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: stoppet, posisjonen har ikke endret seg på {1} sekunder. Sjekk motor, brems og antenne
+Rotore {0}: non si muove, ripeto il comando	Rotor {0}: beveger seg ikke, jeg gjentar kommandoen
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: stoppet, har dreid i mer enn {1} sekunder
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° ligger i en forbudt sektor, eller veien dit går gjennom den
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° ligger utenfor dreieområdet
@@ -169,6 +183,11 @@ chiuso	lukket
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: SDRplay-API-et er ikke installert (lastes ned fra SDRplays nettsted)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: slå på SDRplay i Innstillinger › Radio, keyer og lyd
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (radio {1} dB, SDR {2} dB, forsinkelse {3} ms)
+Spot di questa stazione	Spott av denne stasjonen
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ {0} har spottet deg på {1}, men du roper på {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ {0} har spottet deg som {1} på {2}: feil kallesignal, gjenta det oftere
+L'RBN ti sente: {0} su {1}, {2} dB	RBN hører deg: {0} på {1}, {2} dB
+{0} ti ha spottato su {1} {2}	{0} har spottet deg på {1} {2}
 QSY non fatto: in trasmissione	QSY ikke utført: sender
 Sked con {0}	Sked med {0}
 nessun rotore configurato	ingen rotor konfigurert
@@ -319,8 +338,6 @@ Contest	Test
 Banche dati	Databaser
 File di diagnosi salvato: {0}	Diagnosefil lagret: {0}
 File di diagnosi non creato: {0}	Diagnosefil ikke opprettet: {0}
-Password	Passord
-Email	E-post
 Salva {0}	Lagre {0}
 Salvato {0}	{0} lagret
 Importa log Cabrillo o ADIF nel contest aperto	Importer Cabrillo- eller ADIF-logg til den åpne testen
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Nummeret fortsetter når du bytter bånd.
 Per l'intestazione dei log	Til hodet i loggene
 Nome	Navn
+Email	E-post
 Club	Klubb
 Operatori (multi-op)	Operatører (multi-op)
 Sezione del contest (file EDI)	Testens seksjon (EDI-fil)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Blanding (% renset lyd)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = bare renset lyd (støy mellom ordene −20…−25 dB, men ved svake signaler går tale tapt); 70 (anbefales) = støy −10 dB uten tap av forståelighet; 50 = −6 dB.
 Riserva audio (ms)	Lydbuffer (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Høyere = færre hull i lyden, men mer forsinkelse. 30 ms er nesten alltid bra.
+Registratore dei QSO	QSO-opptaker
+salva l'audio di ogni QSO, da riascoltare dal log	lagrer lyden til hver QSO, til å høre igjen fra loggen
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Tar lyden fra inngangen over (eller radioens nettverkslyd). WAV-filene ligger i en mappe ved siden av loggen, omtrent 0,4 MB per QSO. Høyreklikk på loggen: Lytt til denne QSO-en igjen.
+Da quanti secondi prima	Fra hvor mange sekunder før
+Secondi di audio prima della registrazione del QSO nel log.	Sekunder med lyd før logging av QSO-en.
+Fino a quanti secondi dopo	Til hvor mange sekunder etter
+Spazio massimo per ogni log (GB)	Maksimal plass per logg (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Over denne plassen slettes de eldste opptakene for den loggen.
 Schermo	Skjerm
 Disegno software	Programvaretegning
 Disegno software (PC/schede video vecchie)	Programvaretegning (eldre PC-er/skjermkort)
@@ -781,6 +807,11 @@ Colore degli spazi	Farge på lukene
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB eller #RRGGBB, f.eks. #3338B000 (gjennomsiktig grønt).
 Spazio minimo CW/RTTY/digitali (Hz)	Minste luke CW/RTTY/digitalt (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Minste luke SSB/AM/FM (Hz)
+Voci in SSB	Stemmer i SSB
+segnala «SSB?» dove il panadapter vede una voce	merk «SSB?» der panadapteren ser en stemme
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Ser bare på spekteret, uten å lytte: panadapteren må være åpen. Et klikk på merket stiller radioen til den frekvensen.
+Il segno SSB? svanisce dopo (s)	Merket SSB? forsvinner etter (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Sekunder siden siste stemme; kommer tilbake hvis noen snakker igjen.
 Altri programmi	Andre programmer
 Messaggi UDP come N1MM	UDP-meldinger som N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo og spotter (QSO-ene går ut via sendeveiene nedenfor)
@@ -894,7 +925,7 @@ Regole di trasmissione	Senderegler
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatisk = etter reglene for den åpne testen og klassen (multi-single, multi-two, multi-multi).{0} De andre valgene tvinger fram et bestemt regelsett.
 Trasmettitore	Sender
 Macro e messaggi vocali	Makroer og talemeldinger
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	{0}-makroer  ·  * = mitt kallesignal, ! = motstasjonens kallesignal, # = løpenummer, {EXCH} = utveksling, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	{0}-makroer  ·  * = mitt kallesignal, ! = motstasjonens kallesignal, # = løpenummer, {EXCH} = utveksling, {LOG} = logg QSO-en, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < raskere, > langsommere
 A capo automatico	Automatisk linjeskift
 A capo prima e dopo ogni macro RTTY (consigliato)	Ny linje før og etter hver RTTY-makro (anbefales)
@@ -916,6 +947,8 @@ File WAV	WAV-fil
 Il file scelto viene copiato nella cartella WAV: {0}	Den valgte filen kopieres til WAV-mappen: {0}
 composta	sammensatt
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Sammensatt tale: etter filen sies kallesignalet bokstav for bokstav med opptakene i mappen «voce»
+registra	logg
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: tasten sender meldingen og logger QSO-en (også uten WAV-fil, hvis du sier hilsenen selv)
 Scegli il file WAV	Velg WAV-fil
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Prøvelytting på standardlydkortet, uten PTT, med volum, filter og kompressor valgt her
 Ascolto non riuscito: {0}	Avspillingen mislyktes: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Bokstaver, sifre, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	etter et klikk på logg, faner eller kart går de tilbake til kallesignalfeltet
 Tasti rapidi	Hurtigtaster
 Informazioni e crediti	Om og bidragsytere
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger for HF- og VHF-tester.\nFri programvare: GNU General Public License v3.0 eller nyere. Ingen garanti.\n\nBIDRAGSYTERE\n• RTTY-motor: IonoTTY av OK2ZAW (GPL-3). Dekoder C: DeepRTTY av e04, kjørt som i IonoSpotter (GPL-3).\n• CW-dekoder: CWKey av IZ0JNY (GPL-3), utviklet sammen med IC8TEM; nettverket DeepCW av e04 (MIT).\n• Rotorer og CALL3: ideer og drivere fra YA-ROT av IC8TEM (GPL-3).\n• CAT og rotorer: Hamlib (LGPL-2.1).\n• Lyd: miniaudio (public domain / MIT-0).\n• Støyreduksjon i SSB: RNNoise 0.1.1 av Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, filen RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Grensesnitt: Avalonia (MIT). Skrifttyper: Inter og Roboto Mono (SIL Open Font License).\n• Testregler: fra arrangørenes offisielle regler (se docs/CONTEST.md).\n• Inspirasjon: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Takk til: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinisjoner merket 'må kontrolleres' må sammenlignes med de offisielle reglene før bruk i en test.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger for HF- og VHF-tester.\nFri programvare: GNU General Public License v3.0 eller nyere. Ingen garanti.\n\nBIDRAGSYTERE\n• RTTY-motor: IonoTTY av OK2ZAW (GPL-3). Dekoder C: DeepRTTY av e04, kjørt som i IonoSpotter (GPL-3).\n• CW-dekoder: CWKey av IZ0JNY (GPL-3), utviklet sammen med IC8TEM; nettverket DeepCW av e04 (MIT).\n• Rotorer og CALL3: ideer og drivere fra YA-ROT av IC8TEM (GPL-3).\n• CAT og rotorer: Hamlib (LGPL-2.1).\n• Lyd: miniaudio (public domain / MIT-0).\n• Støyreduksjon i SSB: RNNoise 0.1.1 av Jean-Marc Valin, Xiph.Org og Mozilla (BSD-3-Clause, filen RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Kart: Natural Earth (offentlig eiendom). Call areas: YA-PROP av IC8TEM (GPL-3) og Tim Makins' nettsted EI8IC.\n• Grensesnitt: Avalonia (MIT). Skrifttyper: Inter og Roboto Mono (SIL Open Font License).\n• Testregler: fra arrangørenes offisielle regler (se docs/CONTEST.md).\n• Inspirasjon: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Takk til: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nDefinisjoner merket 'må kontrolleres' må sammenlignes med de offisielle reglene før bruk i en test.
 RBN digitali	RBN digitalt
 Regolamenti cambiati	Endrede regler
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Ingen kontroll gjort så langt: Hjelp › Kontroller reglene nå (første gang lagres bare utgangspunktet).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Makro {0} {1}
 Etichetta del pulsante	Knappens etikett
 File WAV (copiato nella cartella WAV)	WAV-fil (kopieres til WAV-mappen)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Prøvelytting på standardlydkortet, uten PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = mitt kallesignal · ! = motstasjonens kallesignal · # = løpenummer · {EXCH} = utveksling · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Logger også QSO-en ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = mitt kallesignal · ! = motstasjonens kallesignal · # = løpenummer · {EXCH} = utveksling · {LOG} = logg QSO-en · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < raskere · > langsommere
  · {CR} = a capo	 · {CR} = ny linje
 Tutte le macro…	Alle makroer…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Ingen problemer funnet.
 Tutte le bande	Alle bånd
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klikk: merker QSO-en i loggen (dobbeltklikk i loggen for å redigere den)
 {0} s  bianco {1}%	{0} s  hvitt {1}%
+Dove mi sentono (RBN)	Hvor jeg høres (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Clusteret er ikke tilkoblet: velg en node med RBN-spotter i Innstillinger › Nettverk.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Ingen skimmer har hørt deg de siste 15 minuttene. Rop CQ på CW eller RTTY og kontroller at noden sender RBN-spotter.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmere som har hørt deg de siste 15 minuttene, og medianstyrken; søylene viser de siste 3 timene. En skimmer gjentar samme spot bare omtrent hvert 10. minutt.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} taster)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: Enter sender riktig melding for hvor i QSO-en du er, og logger til slutt. Av: Enter bare logger
+ESM acceso: Invio manda i messaggi e registra	ESM på: Enter sender meldingene og logger
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM av: Enter logger QSO-en når utvekslingen er komplett
+scambio incompleto: messaggio non mandato e QSO non registrato	ufullstendig utveksling: meldingen ble ikke sendt og QSO-en ikke logget
 In fonia chiedi i QTC a voce	På fone spør du etter QTC-er muntlig
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? {0} til mulig med {2} — Ctrl+Z mottar, Shift+Alt+Q spør «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: du kan gi {0} til {1} — Ctrl+Z klargjør serien
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Kopier denne testen til stasjonsloggen
 Invia tutto il log a Club Log	Send hele loggen til Club Log
 Invia tutto il log a QLog	Send hele loggen til QLog
 Verifica del regolamento…	Regelkontroll…
+Statistiche e verifica dei log…	Statistikk og loggkontroll…
 Esci	Avslutt
 Modifica	Rediger
 Annulla ultima modifica al log	Angre siste endring i loggen
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Notat til pågående QSO…
 Mappa nei contest VHF: {0} — cambia	Kart i VHF-tester: {0} — endre
 Visualizza	Vis
 Moltiplicatori per banda e per modo…	Multiplikatorer per bånd og per modus…
+Aperture di banda (dagli spot)…	Båndåpninger (fra spotter)…
+Dove mi sentono (RBN)…	Hvor jeg høres (RBN)…
 Ore di attività e pause…	Aktivitetstimer og pauser…
 Andamento del rate…	Rateforløp…
 Band map: mostra / nascondi	Band map: vis / skjul
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Rediger valgt QSO
 Cancella QTC selezionato	Slett valgt QTC
 Conta di nuovo il QSO selezionato	Tell valgt QSO igjen
 Non contare il QSO selezionato (X-QSO)	Ikke tell valgt QSO (X-QSO)
+■ Ferma il riascolto	■ Stopp avspillingen
+▶ Riascolta questo QSO	▶ Lytt til denne QSO-en igjen
+Apri la cartella delle registrazioni	Åpne opptaksmappen
    (non previsto dal regolamento: QSO a 0 punti)	   (ikke med i reglene: QSO-er til 0 poeng)
 Tema	Tema
   (scuro)	  (mørkt)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY og lyd
 Cluster, rete e multi-operatore	Cluster, nettverk og multi-operatør
 Panadapter e skimmer	Panadapter og skimmer
 Contest, salvataggio e avvio	Contest, lagring og oppstart
+Tutti gli spot e la band map	Alle spotter og band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Detaljert loggfil på: gjenta problemet, deretter Hjelp › Opprett diagnosefil
 Registro dettagliato spento	Detaljert loggfil av
 Cancella il registro	Slett loggfilen
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Legg til pause
 Modifica pausa	Rediger pause
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Start og slutt i UTC, atskilt med en bindestrek: «dd/mm hh:mm - dd/mm hh:mm» (eller bare «hh:mm - hh:mm»). Tom slutt = pågående pause. Etter et semikolon et valgfritt notat.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Ugyldig pause: skriv «dd/mm hh:mm - dd/mm hh:mm»
+Aperture di banda (dagli spot)	Båndåpninger (fra spotter)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Clusteret er ikke tilkoblet: uten spotter er det ingenting å vise.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Stasjonens kallesignal mangler: det er ukjent hvilket kontinent du lytter fra.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Ulike stasjoner hørt fra {0} de siste 10 minuttene; stolpene er de siste 3 timene. Uthevet: båndet er åpent (minst {1} stasjoner).
 Elenco	Liste
 Tara qui	Kalibrer her
 Riapri	Åpne igjen
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate siste 
 Ingrandisci (anche Ctrl + rotella)	Forstørr (også Ctrl + musehjul)
 Riduci (anche Ctrl + rotella)	Forminsk (også Ctrl + musehjul)
 Filtri	Filtre
+Mostra i collegati sulla loro frequenza	Vis kjørte stasjoner på frekvensen deres
+Tieni i collegati per	Behold kjørte stasjoner i
+30 minuti	30 minutter
+1 ora	1 time
+2 ore	2 timer
+tutto il contest	hele testen
+Segnala le voci viste sul panadapter (SSB?)	Merk stemmer sett på panadapteren (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Varsle når jeg blir spottet (også med feil frekvens eller kallesignal)
+Scarta gli spot FT8 e FT4	Forkast FT8- og FT4-spotter
 Nascondi i doppi	Skjul dubletter
 Nascondi i già collegati (banda e modo)	Skjul allerede kjørte (bånd og modus)
 Solo moltiplicatori	Bare multiplikatorer
@@ -1852,6 +1914,39 @@ Radio remota	Fjernradio
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Tuner: radioen melder ingen, eller serveren er eldre enn 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Antennetuner koblet inn: klikk for å koble den ut
 Accordatore d'antenna escluso: clic per inserirlo	Antennetuner koblet ut: klikk for å koble den inn
+Il contest aperto	Den åpne testen
+Una cartella di log (Cabrillo, EDI, .yalog)	En mappe med logger (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Sammenligning av 2–4 logger fra samme test (dine eller andres)
+Una pagina per ogni stazione	En side for hver stasjon
+Crea le pagine	Lag sidene
+Apri la pagina	Åpne siden
+Statistiche e verifica dei log	Statistikk og loggkontroll
+Riconosci dai log	Gjenkjenn fra loggene
+Scegli…	Velg…
+Cartella coi log del contest	Mappe med testens logger
+Cartella dei log:	Loggmappe:
+Contest:	Test:
+Inizio del contest (UTC):	Testens start (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Tomt = QSO-er utenfor tiden kontrolleres ikke.
+Differenza d'orario (min):	Tidsforskjell (min):
+Ammessa fra i due log.	Tillatt mellom de to loggene.
+Penalità per QSO errato:	Straff per feil QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Ekstra poengtrekk, i multipler av QSO-ens poeng.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Hver QSO søkes i motstasjonens logg. Rapportene med feilene havner i mappen «rapporti-privati»: ikke publiser den, send hver enkelt sin egen.
+Scegli i log…	Velg logger…
+Da 2 a 4 log dello stesso contest	2 til 4 logger fra samme test
+Log da confrontare:	Logger som skal sammenlignes:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	For eksempel din egen fra i fjor, eller loggen til en venn.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Siden inneholder kallesignaler og tider fra de sammenlignede loggene: hvis de ikke er dine, må du bare publisere den hvis de som laget dem, samtykker.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Sidene kan åpnes også uten Internett og legges ut som de er på et hvilket som helst webområde. De inneholder ingen e-postadresser, adresser eller nøyaktige lokatorer, bare ruten (JN70).
+Scegli almeno due log.	Velg minst to logger.
+Confronto dei log in corso…	Sammenligner loggene…
+Pagina pronta: {0}. {1}.	Siden er klar: {0}. {1}.
+Scegli prima la cartella dei log.	Velg loggmappen først.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Ugyldig startdato: skriv den som 2027-01-09 12:00.
+Controllo dei log in corso…	Loggene kontrolleres…
+Pagina pronta: {0} QSO.	Siden er klar: {0} QSO-er.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Sidene er klare: {0} logger, {1} QSO-er, {2} strøket. {3}.
 Il contest è iniziato	Testen har begynt
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	I loggen {0} før starten ({1} UTC).\n\nHvis de arkiveres, går de ut av loggen, og løpenummeret starter igjen fra 001. En fullstendig kopi av loggen blir liggende på disken, ved siden av originalen. QSO-er etter starten blir i loggen med nummeret som allerede er sendt.
 c'è 1 QSO fatto	er det 1 QSO
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Manual: kapittelet om denne ruten
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Klikk midt mellom de to sporene = avstemming (AFC innenfor ±60 Hz) · klikk på en tone = utelater den ved QRM (på nytt eller i midten = tar den tilbake) · høyreklikk = HAM-toner · musehjul = bredde · Ctrl+musehjul = lysstyrke · Shift+musehjul = kontrast
 in ascolto	lytter
 non collegabile	kan ikke kjøres
+{0} m: fino alle {1} ({2})	{0} m: til {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: pause til {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (dag ikke fastsatt)
 {0} (passata)	{0} (over)
 solo stazioni di {0}	bare stasjoner i {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (per sender)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Maks. båndskifter: {0} per klokketime{1}
  per trasmettitore	 per sender
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: maks. {1} minutter fra første QSO, deretter {2} minutters pause; en QSO på et annet bånd avslutter økten
 Limiti provvisori: da confermare sul regolamento ufficiale	Foreløpige grenser: må bekreftes i de offisielle reglene
-pausa	pause
 oltre le {0} pause ammesse	utover de {0} tillatte pausene
 troppo corta (meno di {0} minuti)	for kort (under {0} minutter)
 inizio	start
 prima del primo QSO	før første QSO
 prima del primo QSO, troppo corta	før første QSO, for kort
-fine	slutt
 dopo l'ultimo QSO	etter siste QSO
 dopo l'ultimo QSO, troppo corta	etter siste QSO, for kort
 pausa in corso, già valida	pågående pause, allerede gyldig
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	linje {0}: {1} ikke i MASTER.SCP
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	linje {0}: QSO {1} {2} er allerede sendt som QTC
 unico, non in MASTER.SCP	unik, ikke i MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	ikke i MASTER.SCP (kjørt {0} ganger)
+simile a {0}, collegato {1} volte	ligner {0}, kjørt {1} ganger
 unico (MASTER.SCP non caricato)	unik (MASTER.SCP ikke lastet inn)
 zona {0} {1}, attesa {2} ({3})	{0}-sone {1}, forventet {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, i de andre QSO-ene {2}
 sezione {0}, attesa {1} ({2})	seksjon {0}, forventet {1} ({2})
 {0} {1} non in elenco	{0} {1} ikke på listen
 sezione	seksjon
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Klasse: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Klassen «{0}» svarer ikke til noen i denne testen: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Sendt effekt {0} W, klasse {1} (maks. {2} W): kontroller effekten i stasjonsdataene eller klassen ({3} QSO-er).
 {0} QSO non ammessi: {1} (es. {2}).	{0} QSO-er ikke tillatt: {1} (f.eks. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO må kontrolleres: {1} (f.eks. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO-er utenfor segmentet: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Aktivitet: {0} timer{1}, {2} pauser på minst {3} minutter{4}.
  su {0} ammesse	 av {0} tillatte
 , {0} periodi di attività	, {0} aktivitetsperioder
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: økter på {1} minutter og pauser på {2} er overholdt.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO under den obligatoriske pausen på {2} minutter (f.eks. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Enkeltoperatør: {0} QSO-er som veksler mellom to bånd i samme minutt, som om man sendte på to bånd samtidig (f.eks. {1}). En enkeltoperatør kan skifte bånd når som helst, men bare ett bånd om gangen.
 Regola dei 10 minuti rispettata.	10-minuttersregelen er fulgt.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	10-minuttersregelen: {0} QSO-er på et annet bånd før de 10 minuttene var gått (f.eks. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Mer enn {0} båndskifter i {1} 
  entro {0} giorni dalla fine	 innen {0} dager etter slutten
 Invio del log ({0}): {1} {2}.{3}	Innsending av loggen ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO ikke tillatt ifølge reglene
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m har obligatorisk pause til {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz utenfor testen
 {0} ammesso solo in {1}	{0} tillatt bare i {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	{0} skulle sende løpenummer, ikke «{1}» — godtatt som skrevet
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	UDC-multiplikatoren støttes ikke:
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	PointsPerContact med avstandstabell ikke konvertert ({0}): IARUs km-beregning er satt, må kontrolleres.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: post ikke konvertert '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	PointsPerContact ikke konvertert: {0}. 1 poeng brukes.
+Password	Passord
 Riga {0}: QTC non valido	Linje {0}: ugyldig QTC
 QSO con troppo pochi campi	QSO med for få felt
 data/ora non valida	ugyldig dato/tid
 nominativo corrispondente non trovato	motstasjonens kallesignal ikke funnet
 Nota	Merknad
 2 cifre (fonia)	2 sifre (fone)
-3 cifre (CW)	3 sifre (CW)
+3 cifre (CW, RTTY)	3 sifre (CW, RTTY)
 {0} cifre	{0} sifre
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	moduskode {0} krever sendt RST med {1} og mottatt med {2}, i loggen står «{3}» og «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Stasjonens lokator er forskjellig mellom båndene ({0}): i tester i IARU Region 1 kjører man fra én lokator under hele testen.
 Nominativo della stazione diverso fra le bande ({0}).	Stasjonens kallesignal er forskjellig mellom båndene ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Forskjellig lokator på båndene: {0}. Robotene sammenligner loggene: kontroller hvilken som er riktig.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Nesten lik {0}, kjørt fra samme lokator {1}: er en av de to mottatt feil?
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Linjen «[Remarks]» før QSO-ene mangler: noen roboter vil ha den selv om den er tom.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Tomme linjer i hodet: noen roboter stopper der.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Linjer lengre enn 75 tegn ({0}): formatet tillater 75, og resten kan gå tapt.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Tegn filen ikke kan inneholde ({0}), linjene {1}: de blir «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Æ, ø, å, aksenter eller spesialtegn på linjene {0}: noen roboter leser dem feil, best uten.
+«{0}» compare {1} volte nell'intestazione.	«{0}» forekommer {1} ganger i hodet.
+Parole chiave non previste nell'intestazione: {0}.	Uventede nøkkelord i hodet: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Hodet har en annen rekkefølge enn formatets («{0}» etter «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Første linje «[REG1TEST;1]» mangler: roboten gjenkjenner ikke filen.
 Manca il nominativo della stazione (PCall).	Stasjonens kallesignal mangler (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Stasjonens kallesignal «{0}» er ugyldig (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Tomt kallesignal.
 Nominativo «{0}» non ha la forma di un nominativo.	Kallesignalet «{0}» har ikke form som et kallesignal.
 QSO con il proprio nominativo.	QSO med eget kallesignal.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Kallesignalet «{0}» har form som en lokator: er feltene byttet om?
+Nominativo di {0} caratteri: il formato ne ammette 14.	Kallesignal på {0} tegn: formatet tillater 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Aldri sett kallesignal; fra {0} kjenner vi {1}: mottatt feil?
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Dublett ikke merket: {0} allerede kjørt kl. {1} på dette båndet. Roboten fjerner den og kan gi straff.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Dublett (allerede kl. {0}), merket D med 0 poeng: i orden.
 Doppio con punti: deve valere 0.	Dublett med poeng: skal gi 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Avstand {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Avstanden {0} km er uvanlig på {1}: kontroller lokatoren {2}.
 Punti scritti {0}, ricalcolati {1}.	Skrevne poeng {0}, omregnet {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Lokator {0} aldri sett for {1}: vanligvis er det {2} ({3} av {4} ganger).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Lokator i loggen {0}, i databasene {1}: mulig skrivefeil.
  (quadrato diverso)	 (annen rute)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Frekvensen {0} kHz er utenfor alle amatørbånd.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP til 
 Indirizzo UDP non valido.	Ugyldig UDP-adresse.
 Log di QLog trovato: {0} (schema {1}).	QLog-logg funnet: {0} (skjema {1}).
 Locatore non valido: {0}	Ugyldig lokator: {0}
+fuori dall'orario del contest	utenfor testens tid
+banda non prevista dal contest	båndet inngår ikke i testen
+QSO col proprio nominativo	QSO med eget kallesignal
+{0}: scritto {1}, trasmesso {2}	{0}: skrevet {1}, sendt {2}
+confermato	bekreftet
+non verificabile	kan ikke verifiseres
+nominativo errato	feil kallesignal
+scambio errato	feil utveksling
+non nell'altro log	ikke i den andre loggen
+banda diversa	annet bånd
+orario diverso	avvikende tid
+non ammesso	ikke tillatt
+{0} — {1}: rapporto del controllo	{0} — {1}: kontrollrapport
+QSO nel log: {0}	QSO-er i loggen: {0}
+Punteggio dichiarato: {0}	Oppgitt poengsum: {0}
+Punteggio ricalcolato: {0}	Omregnet poengsum: {0}
+Punteggio dopo il controllo: {0}	Poengsum etter kontrollen: {0}
+QSO annullati: {0} ({1} %)	Strøkne QSO-er: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Ditt kallesignal mottatt feil av andre
+Caratteri CW copiati male (trasmesso → scritto)	Feilmottatte CW-tegn (sendt → skrevet)
+Righe del log non lette	Logglinjer som ikke er lest
+{0}: manca il nominativo della stazione	{0}: stasjonens kallesignal mangler
+{0}: {1} ha un altro log, vale {2}	{0}: {1} har en annen logg, {2} gjelder
+Banda «{0}» non riconosciuta	Båndet «{0}» gjenkjennes ikke
+QSO {0}: data/ora non valida	QSO {0}: ugyldig dato/tid
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Det finnes ingen lesbar logg (Cabrillo, EDI eller .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Testen gjenkjennes ikke ({0}): velg den fra listen.
+è di un altro contest ({0})	tilhører en annen test ({0})
+è di un'altra data ({0})	er fra en annen dato ({0})
+{0}: {1} righe non lette	{0}: {1} linjer ikke lest
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	IOTA-listen (groups.json) mangler: øyene kommer ikke på kartet. Den lastes ned fra Innstillinger › Databaser.
+Per il confronto servono da 2 a 4 log leggibili.	Sammenligningen krever 2 til 4 lesbare logger.
+I log sono di contest diversi: non si possono confrontare.	Loggene er fra forskjellige tester: de kan ikke sammenlignes.
+Confronto	Sammenligning
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Poengsummer beregnet på nytt av programmet, uten krysskontroll av loggene.
+Punteggio ora per ora	Poengsum time for time
+QSO accumulati	Akkumulerte QSO-er
+QSO per banda	QSO-er per bånd
+Moltiplicatori per banda	Multiplikatorer per bånd
+Moltiplicatori mancati	Tapte multiplikatorer
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	De som minst én annen stasjon har kjørt, med tid og kallesignal. Øverst de som flest stasjoner har.
+Log ricevuti	Mottatte logger
+QSO nei log	QSO-er i loggene
+Nominativi diversi	Ulike kallesignaler
+Paesi collegati	Kjørte land
+QSO verificati	Verifiserte QSO-er
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Poengsum etter krysskontrollen av loggene; ved siden av den oppgitte. Det er ikke testens offisielle resultat.
+Mappa dei collegamenti	Kart over forbindelsene
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Fylt: kjørt. Bare omriss: kjørt på et annet bånd. Dra for å flytte, musehjul eller to fingre for å zoome.
+QSO per ora	QSO-er per time
+Tutti i log insieme, ore UTC	Alle loggene samlet, timer i UTC
+Le prime cinque stazioni	De fem beste stasjonene
+Paesi più collegati	Mest kjørte land
+Caratteri CW copiati male	Feilmottatte CW-tegn
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Fra krysskontrollen av alle loggene: sendte kallesignaler og utvekslinger og hvordan de ble skrevet.
+Moltiplicatori	Multiplikatorer
+Ora migliore	Beste time
+QSO più lontano	Lengste QSO
+Ore UTC, senza doppi	Timer i UTC, uten dubletter
+QSO per continente e banda	QSO-er per kontinent og bånd
+QSO per distanza	QSO-er per avstand
+QSO più lontani	Lengste QSO-er
+Controllo	Kontroll
+Mostra come tabella	Vis som tabell
+Collegato su	Kjørt på
+Manca su	Mangler på
+Paesi DXCC	DXCC-land
+Quadrati	Ruter
+Percorsi	Baner
+Azimutale dalla stazione	Asimutal fra stasjonen
+Proiezione	Projeksjon
+Vista iniziale	Startvisning
+Sigla	Kode
+Moltiplicatore	Multiplikator
+Paese	Land
+Dichiarato	Oppgitt
+Annullati	Strøket
+Rivedi il contest	Spill av testen
+Pausa	Pause
+Ora UTC	UTC-tid
+Trasmesso	Sendt
+Scritto	Skrevet
+Volte	Antall
+Solo suoi	Unike
+Pause ≥ 30 min	Pauser ≥ 30 min
+Manca a	Mangler hos
+Collegato da	Kjørt av
+Chiaro / scuro	Lys / mørk
+Pagina creata con	Siden er laget med
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Kyster og grenser: Natural Earth. Land: cty.dat av AD1C. Call areas: EI8IC og YA-PROP. Området utledes av kallesignalet.
 l'amplificatore non copre i {0}	forsterkeren dekker ikke {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0} utelukket for forsterkeren (Innstillinger › Radio)
 frequenza fuori dalle bande radioamatoriali	frekvens utenfor amatørbåndene
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Tilkoblet {0}:{1}
 Connessione chiusa dal server	Tilkoblingen lukket av serveren
 Errore: {0}	Feil: {0}
 proposto	foreslått
-confermato	bekreftet
 fatto	utført
 scaduto	utløpt
 tqsl non parte	tqsl starter ikke
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapt
 Impostazioni del modulo VHF	VHF-modulens innstillinger
 automatica (dalla banda)	automatisk (etter båndet)
 Collega all'avvio	Koble til ved oppstart
+Riconosci le frequenze annunciate nei messaggi	Gjenkjenn frekvenser som oppgis i meldingene
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stasjoner som skriver en frekvens, vises på panadapteren; de som allerede er kjørt, flyttes i band map. Av: chatteksten flytter ingenting.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (som NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	port 23001 (feltbasert protokoll, som KST4Contest)
 Quota geometrica (GAlt) se c'è	Geometrisk høyde (GAlt) hvis den finnes
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Master.dta er for kort
 Master.dta: offset non valido nel bucket {0}	Master.dta: ugyldig offset i bucket {0}
 simulatore IC-7610	IC-7610-simulator
  ({0} utenti)	 ({0} brukere)
-Paese	Land
 Zona	Sone
 Contea	County
 Contea/Stato/DX	County/Stat/DX
@@ -3248,7 +3453,6 @@ Rapporto	Rapport
 Prefisso	Prefiks
 Regione	Region
 Distretto	Distrikt
-Quadrati	Ruter
 Paese DXCC	DXCC-land
 Anno	År
 Classe	Klasse

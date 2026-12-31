@@ -109,6 +109,8 @@ public sealed class CtyDat
         if (_exact.TryGetValue(call, out var ex)) return Make(ex);
         string key = EffectiveCall(call);
         if (_exact.TryGetValue(key, out ex)) return Make(ex);
+        // KG4 è Guantanamo solo con due lettere dopo il numero (KG4AB) o come prefisso portatile (W1AW/KG4): KG4W e KG4ABC sono USA
+        if (key.Length > 3 && key.Length != 5 && key.StartsWith("KG4", StringComparison.Ordinal)) key = "K4" + key[3..];
         for (int len = Math.Min(_maxLen, key.Length); len > 0; len--)
             if (_prefix.TryGetValue(key[..len], out var v)) return Make(v);
         return null;

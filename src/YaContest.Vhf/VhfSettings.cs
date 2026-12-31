@@ -15,6 +15,8 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public bool KstAutoConnect { get; set; }
     /// <summary>"telnet" = porta 23000 come NBMODES-IC8TEM (predefinito); "23001" = protocollo a campi di KST4Contest.</summary>
     public string KstMode { get; set; } = "telnet";
+    /// <summary>Riconosce le frequenze scritte nei messaggi della chat e le manda a YA-CONTEST (panadapter e band map).</summary>
+    public bool KstReadFreqs { get; set; } = true;
     // elenco utenti
     /// <summary>"nominativo", "azimut" o "distanza".</summary>
     public string UserSort { get; set; } = "nominativo";

@@ -77,6 +77,9 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _status = Ui.Text("", 20, true, "YaText", true);
     readonly TextBlock _ampStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Riduzione del rumore RNNoise: % di CPU nella barra in basso (vuota se spenta).</summary>
+    readonly TextBlock _recStatus = Ui.Text("", 12, true, "YaDupe", true);
+    /// <summary>Segno del registratore nella barra in basso ("" = spento).</summary>
+    public void SetRecStatus(string text, string? tip) { _recStatus.Text = text; ToolTip.SetTip(_recStatus, tip); }
     readonly TextBlock _nrStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _filterStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Radio remota (IP-TRX-CTRL): «Remoto: banda larga» / «Remoto: solo comandi e audio» (vuota senza).</summary>
@@ -125,7 +128,7 @@ public sealed partial class MainWindow : Window
         Content = _zoom;
         HookKeys();
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        t.Tick += (_, _) => { _clock.Text = DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; Services?.Tick(); };
+        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; Services?.Tick(); };
         t.Start();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         Opened += (_, _) =>
@@ -231,7 +234,7 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(_bandPanel, Dock.Right); strip.Children.Add(_bandPanel);
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
         _meInfo.VerticalAlignment = VerticalAlignment.Center;
-        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_wpmBox); sp.Children.Add(_radioInfo); sp.Children.Add(_odx);
+        sp.Children.Add(_meInfo); sp.Children.Add(_freq); sp.Children.Add(_modeBtn); sp.Children.Add(_runBtn); sp.Children.Add(_esmBtn); sp.Children.Add(_tuneBtn); sp.Children.Add(_wpmBox); sp.Children.Add(_radioInfo); sp.Children.Add(_odx);
         // accanto al punteggio (o all'ODX): QSO, punti, moltiplicatori e rate, in grande
         _status.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_status);
         _scoreStatus.VerticalAlignment = VerticalAlignment.Center; sp.Children.Add(_scoreStatus);   // VHF: punteggio dopo l'ODX
@@ -269,6 +272,7 @@ public sealed partial class MainWindow : Window
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
         ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
         _runBtn.Click += (_, _) => { _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); _call.Focus(); };
+        InitEsm();
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
         foreach (var c in new Control[] { _wpmDown, _wpmText, _wpmUp }) { c.VerticalAlignment = VerticalAlignment.Center; _wpmBox.Children.Add(c); }
@@ -286,7 +290,7 @@ public sealed partial class MainWindow : Window
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stL.Children.Add(_ampStatus);
         stL.Children.Add(_filterStatus);
-        stL.Children.Add(_nrStatus);
+        stL.Children.Add(_nrStatus); stL.Children.Add(_recStatus);
         stL.Children.Add(_remoteStatus);
         _filterStatus.PointerPressed += (_, _) => Services?.ToggleRigFilter();
         _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
@@ -361,6 +365,7 @@ public sealed partial class MainWindow : Window
             Item("Invia tutto il log a QLog", () => _ = Services?.SendLogToQLogAsync()),
             new Separator(),
             Item("Verifica del regolamento…", ShowRulesCheck),
+            Item("Statistiche e verifica dei log…", () => new StatsWindow(this, _defs).Show(this)),
             new Separator(),
             Item("Esci", Close, G(Key.E, KeyModifiers.Alt)),
         };
@@ -381,6 +386,8 @@ public sealed partial class MainWindow : Window
         view.ItemsSource = new object[]
         {
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Aperture di banda (dagli spot)…", OpenOpenings),
+            Item("Dove mi sentono (RBN)…", OpenHeard),
             Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),
             Item("Andamento del rate…", OpenRateWindow, G(Key.R, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
@@ -478,7 +485,7 @@ public sealed partial class MainWindow : Window
         }
         Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
         box.Children.Add(_fkeys);
-        _call.TextChanged += (_, _) => OnCallChanged();
+        _call.TextChanged += (_, _) => { OnCallChanged(); ShowEsm(); };
         _call.LostFocus += (_, _) => Services?.Lookup(_call.Text ?? "");
         StyleInput(_call, true);
         return new Border { Child = box, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
@@ -822,7 +829,7 @@ public sealed partial class MainWindow : Window
         _map.Kind = MapKindFor(def);
         // gli spot si rivalutano (doppio / molt. / nuovo) quando il log cambia
         _session.Changed += () => Dispatcher.UIThread.Post(() => _spots.Render(CurrentBand));
-        BuildExchangeFields(_call.Text ?? "");
+        BuildExchangeFields(_call.Text ?? ""); PrefillRst();   // campi uguali a quelli del contest di prima: il rapporto può essere dell'altro modo
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
         Services?.OnContestChanged();
@@ -985,7 +992,7 @@ public sealed partial class MainWindow : Window
         {
             var k = sentSpec[i];
             if (k is "locator" or "locator4") continue;
-            var h = k switch { "rst" => "RST tx", "serial" => "Nr tx", "cqzone" => "Zona tx", "ituzone" => "ITU tx", "province" => "Prov. tx", "asc" => "ASC tx", "iota" => "IOTA tx", _ => k + " tx" };
+            var h = k switch { "rst" => "RST tx", "serial" => "Nr tx", "cqzone" => "Zona tx", "ituzone" => "ITU tx", "province" => "Prov. tx", "asc" => "ASC tx", "iota" => "IOTA tx", "member" or "memberOpt" or "memberNm" => "Club tx", _ => k + " tx" };
             Col(h, $"S[{i}]", k == "rst" ? 54 : k == "serial" ? 60 : 80);
         }
         // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
@@ -1170,6 +1177,7 @@ public sealed partial class MainWindow : Window
             _fk[i].Content = $"F{i + 1} {Short(label)}";
         }
         SetBandStatus(_lastEv);
+        ShowEsm();
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
@@ -1379,6 +1387,18 @@ public sealed partial class MainWindow : Window
         var del = new MenuItem { Header = isQtc ? "Cancella QTC selezionato" : "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
         var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null && !isQtc };
         xq.Click += (_, _) => ToggleXQso(); menu.Items.Add(xq);
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
+        {
+            var file = sv.RecordingOf(rq);
+            if (file != null || _s.RecOn)
+            {
+                menu.Items.Add(new Separator());
+                var play = new MenuItem { Header = sv.Replaying ? "■ Ferma il riascolto" : "▶ Riascolta questo QSO", IsEnabled = sv.Replaying || file != null };
+                play.Click += (_, _) => { if (sv.Replaying) sv.StopReplay(); else sv.Replay(rq); }; menu.Items.Add(play);
+                var dir = new MenuItem { Header = "Apri la cartella delle registrazioni", IsEnabled = file != null };
+                dir.Click += (_, _) => OpenFolder(System.IO.Path.GetDirectoryName(file!)!); menu.Items.Add(dir);
+            }
+        }
         menu.Open(_grid);
     }
 
@@ -1472,7 +1492,8 @@ public sealed partial class MainWindow : Window
                     var n = ScoringEngine.CutNumbers(t);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
-            tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); };
+            tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
+            tb.GotFocus += (_, _) => ShowEsm();
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             var lab = f.Label.Length > 0 ? f.Label : f.Id;
@@ -1493,7 +1514,7 @@ public sealed partial class MainWindow : Window
         {
             var kind = i < spec.Count ? spec[i] : "";
             if (kind is "rst" or "locator" or "locator4") continue;   // l'RST ha la sua casella; il proprio locatore non serve vederlo
-            var label = kind switch { "serial" => "Nr tx", "province" => "Prov. tx", "asc" => "ASC tx", "cqzone" => "Zona CQ tx", "ituzone" => "Zona ITU tx", "" => "tx", _ => kind + " tx" };
+            var label = kind switch { "serial" => "Nr tx", "province" => "Prov. tx", "asc" => "ASC tx", "cqzone" => "Zona CQ tx", "ituzone" => "Zona ITU tx", "member" or "memberOpt" or "memberNm" => "Club tx", "" => "tx", _ => kind + " tx" };
             var t = new TextBlock { Text = toks[i], FontFamily = Ui.Mono, FontSize = 20, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 6, 4, 0) };
             t.Res(TextBlock.ForegroundProperty, "YaMult");
             _sentInfo.Children.Add(Labeled(label, t));
@@ -1755,10 +1776,10 @@ public sealed partial class MainWindow : Window
     /// Fine del QSO in RUN: «TU» e registrazione. In RTTY, se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
     /// prossimo col suo scambio («DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ»), senza rifare il CQ.
     /// </summary>
-    void FinishRunQso() => WithSerial(() =>
+    void FinishRunQso(params int[] keys) => WithSerial(() =>
     {
         if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !IsDupeNow(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
-        { SendFKey(3); LogIt(); return; }
+        { SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys); LogNow(); return; }
         var done = (_call.Text ?? "").Trim().ToUpperInvariant();
         LogNow();
         if (!HasCall) return;
@@ -1766,6 +1787,7 @@ public sealed partial class MainWindow : Window
         var exch = Macro(2);
         if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
         SendMacro($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}");
+        _esmCall = (_call.Text ?? "").Trim();   // il prossimo ha già avuto il suo scambio
         FocusNext(_call);
     });
 
@@ -1939,6 +1961,7 @@ public sealed partial class MainWindow : Window
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
                 if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
+                _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus when _s.EnterMode == "ct": if (ExchangeValidOrWarn(false, () => { if (ExchangeValidOrWarn(false)) FinishRunQso(); })) FinishRunQso(); e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
@@ -2055,27 +2078,7 @@ public sealed partial class MainWindow : Window
         // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
         if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
         if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (ExchangeComplete() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
-        // ESM
-        var ev = call.Length >= 3 && _session != null ? _session.Engine.Evaluate(Candidate(), _session.Log) : null;
-        if (_run)
-        {
-            if (call.Length == 0) { SendFKey(1); return; }
-            if (ev?.IsDupe == true) { SendFKey(6); return; }
-            if (!ExchangeComplete())
-            {
-                if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro($"{Macro(5)} {Macro(2)}");
-                FocusNext(_call); return;
-            }
-            if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
-            FinishRunQso();
-        }
-        else
-        {
-            if (call.Length == 0) return;
-            if (!ExchangeComplete()) { SendFKey(4); FocusNext(_call); return; }
-            if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
-            WithSerial(() => { SendFKey(2); LogIt(); });
-        }
+        EsmEnter(force);
     }
 
     string Macro(int k) => _s.Macros.GetValueOrDefault($"{MacroGroup()}.F{k}") ?? "";
@@ -2101,7 +2104,18 @@ public sealed partial class MainWindow : Window
         _rptTimer.Start();
     }
 
-    void SendFKey(int k) => SendFKey(k, fromLoop: false);
+    /// <summary>Tasto F premuto dall'operatore: con {LOG} nella macro registra anche il QSO.</summary>
+    void SendFKey(int k)
+    {
+        if (MacroActions.HasLog(KeyText(k))) SendAndLog(k);
+        else
+        {
+            SendKey(k);
+            if (k is 2 or 4 or 5 && (_call.Text ?? "").Trim() is { Length: >= 3 } c) { _esmCall = c; ShowEsm(); }   // mandato a mano: per ESM è già una risposta
+        }
+    }
+
+    void SendKey(int k) => SendFKey(k, fromLoop: false);
 
     void SendFKey(int k, bool fromLoop)
     {
@@ -2145,7 +2159,7 @@ public sealed partial class MainWindow : Window
             nr = CutSerial(nr);
         }
         else exch = _session?.Engine.SentExchange(q.SentNr, _mode) ?? "";
-        return text.Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
+        return MacroActions.WithoutLog(text).Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
             .Replace("{NR}", nr).Replace("{LOC}", _s.Station.Locator)
             .Replace("*", _s.Station.Call).Replace("!", call).Replace("#", nr)
             .Replace("{SPOT}", "").Replace("{WIPE}", "");
@@ -2202,7 +2216,7 @@ public sealed partial class MainWindow : Window
         var topics = new (string Name, LogTopic T)[]
         {
             ("Radio, PTT, rotori e amplificatore", LogTopic.Radio), ("CW, RTTY e audio", LogTopic.Audio), ("Cluster, rete e multi-operatore", LogTopic.Net),
-            ("Panadapter e skimmer", LogTopic.Pan), ("Contest, salvataggio e avvio", LogTopic.Contest),
+            ("Panadapter e skimmer", LogTopic.Pan), ("Contest, salvataggio e avvio", LogTopic.Contest), ("Tutti gli spot e la band map", LogTopic.Spots),
         }.Select(x => (x.T, Mi: new MenuItem { Header = x.Name, ToggleType = MenuItemToggleType.CheckBox })).ToList();
         void Show()
         {
@@ -2276,6 +2290,20 @@ public sealed partial class MainWindow : Window
         _offWin.Show(this);
     }
     /// <summary>Finestra dei moltiplicatori collegati per banda e per modo (si aggiorna da sola dopo ogni QSO).</summary>
+    OpeningsWindow? _openWin;
+    void OpenOpenings()
+    {
+        if (_openWin != null) { _openWin.Activate(); return; }
+        _openWin = new OpeningsWindow(this); _openWin.Closed += (_, _) => _openWin = null; _openWin.Show(this);
+    }
+
+    HeardWindow? _heardWin;
+    void OpenHeard()
+    {
+        if (_heardWin != null) { _heardWin.Activate(); return; }
+        _heardWin = new HeardWindow(this); _heardWin.Closed += (_, _) => _heardWin = null; _heardWin.Show(this);
+    }
+
     void OpenMultWindow()
     {
         if (_session == null) return;

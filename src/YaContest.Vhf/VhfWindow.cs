@@ -235,7 +235,7 @@ public sealed class VhfWindow : Window
     /// <summary>Frequenze scritte nel messaggio (dentro le bande del contest) al panadapter di YA-CONTEST.</summary>
     void ForwardFreqs(KstChat c)
     {
-        if (!_link.Connected || (DateTime.UtcNow - c.TimeUtc).TotalMinutes > 30) return;
+        if (!_s.KstReadFreqs || !_link.Connected || (DateTime.UtcNow - c.TimeUtc).TotalMinutes > 30) return;
         var bands = ContestBands();
         var freqs = YaContest.Core.Net.KstFreq.Find(c.Text, bands.Count > 0 ? bands : null, Band);
         if (freqs.Count == 0) return;

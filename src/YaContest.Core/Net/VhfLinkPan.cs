@@ -69,6 +69,8 @@ public sealed class VhfLinkRig
     /// <summary>Il contest ha il CW / la RTTY: se no lo skimmer di quel modo non serve.</summary>
     [JsonPropertyName("skimCw")] public bool SkimCw { get; set; } = true;
     [JsonPropertyName("skimRtty")] public bool SkimRtty { get; set; }
+    /// <summary>Segnalare le voci in SSB viste sullo spettro (messaggio "ssb").</summary>
+    [JsonPropertyName("ssb")] public bool Ssb { get; set; }
     [JsonPropertyName("skimSnr")] public double SkimMinSnrDb { get; set; } = 10;
     /// <summary>Il principale cede l'SDR al modulo quando lo chiede (impostazione «Panadapter nel modulo VHF»).</summary>
     [JsonPropertyName("lend")] public bool Lend { get; set; } = true;
@@ -134,6 +136,15 @@ public sealed class VhfLinkGoSpot
     [JsonPropertyName("call")] public string Call { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
     [JsonPropertyName("src")] public string Source { get; set; } = "";
+}
+
+/// <summary>Voce in SSB vista sullo spettro del modulo, fra due frequenze vere.</summary>
+public sealed class VhfLinkSsb
+{
+    [JsonPropertyName("t")] public string T { get; set; } = "ssb";
+    [JsonPropertyName("loKHz")] public double LoKHz { get; set; }
+    [JsonPropertyName("hiKHz")] public double HiKHz { get; set; }
+    [JsonPropertyName("snr")] public double SnrDb { get; set; }
 }
 
 /// <summary>Nominativo trovato dallo skimmer CW del modulo, alla frequenza vera della portante.</summary>

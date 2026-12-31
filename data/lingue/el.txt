@@ -85,6 +85,11 @@ La radio era rimasta in AM: rimessa in {0}	Ο πομποδέκτης είχε μ
 IOTA ({0} gruppi)	IOTA ({0} ομάδες)
 {0} — elenco IOTA assente (groups.json)	{0} — λείπει η λίστα IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Λείπει η λίστα IOTA: κατέβασε τα groups.json και dxcc_matches_one_iota.json από το iota-world.org (Downloads) και βάλε τα στο {0} — Ρυθμίσεις › Βάσεις δεδομένων
+fine	τέλος
+pausa	διάλειμμα
+{0} m: restano 2 minuti, poi {1} di pausa	{0} m: μένουν 2 λεπτά, μετά {1} διάλειμμα
+{0} m: sessione finita, si torna alle {1} UTC	{0} m: τέλος συνεδρίας, επιστροφή στις {1} UTC
+{0} m: pausa finita, la banda è di nuovo libera	{0} m: τέλος διαλείμματος, η μπάντα είναι πάλι ελεύθερη
 Ore di attività finite ({0} h): i QSO da adesso rischiano di non contare — Ctrl+O	Οι ώρες δραστηριότητας τελείωσαν ({0} h): τα QSO από εδώ και πέρα ίσως δεν μετρήσουν — Ctrl+O
 Restano {0} minuti di attività su {1} ore — Ctrl+O per le pause	Απομένουν {0} λεπτά δραστηριότητας από {1} ώρες — Ctrl+O για τα διαλείμματα
 Nessun QSO di prova da archiviare	Κανένα δοκιμαστικό QSO για αρχειοθέτηση
@@ -106,6 +111,14 @@ QLog: {0} QSO scritti, {1} già presenti{2}. In QLog aggiorna la vista del log (
  (copia di sicurezza: {0})	 (αντίγραφο ασφαλείας: {0})
 QLog: {0} QSO inviati via UDP (QLog scarta da sé quelli che ha già)	QLog: στάλθηκαν {0} QSO μέσω UDP (το QLog απορρίπτει μόνο του όσα έχει ήδη)
 In trasmissione: QSY bloccato	Σε εκπομπή: το QSY είναι μπλοκαρισμένο
+Registratore acceso: per ogni QSO un file audio, da riascoltare col tasto destro sul log	Η εγγραφή είναι ενεργή: ένα αρχείο ήχου για κάθε QSO, για νέα ακρόαση με δεξί κλικ στο log
+Registratore: {0}	Καταγραφέας: {0}
+Audio del QSO non salvato: {0}	Ο ήχος του QSO δεν αποθηκεύτηκε: {0}
+L'audio di questo QSO è ancora in registrazione	Ο ήχος αυτού του QSO ηχογραφείται ακόμη
+Nessuna registrazione per questo QSO	Δεν υπάρχει ηχογράφηση για αυτό το QSO
+Sta trasmettendo: riascolta dopo	Γίνεται εκπομπή: άκουσέ το μετά
+L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio	Η επιλεγμένη έξοδος πηγαίνει στον πομποδέκτη: διάλεξε τα ακουστικά του PC στο Ρυθμίσεις › Πομποδέκτης, keyer και ήχος › Ήχος
+Riascolto non riuscito: {0}	Η αναπαραγωγή απέτυχε: {0}
 IP-TRX-CTRL: mancano indirizzo e porte del server (Impostazioni › Radio › IP-TRX-CTRL)	IP-TRX-CTRL: λείπουν η διεύθυνση και οι θύρες του διακομιστή (Ρυθμίσεις › Πομποδέκτης › IP-TRX-CTRL)
 IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»	IP-TRX-CTRL: χωρίς σύζευξη. Ρυθμίσεις › Πομποδέκτης › IP-TRX-CTRL: γράψε τον αριθμό που δείχνει ο διακομιστής και πάτησε «Σύζευξη»
 IP-TRX-CTRL: audio in cuffia non disponibile (manca la libreria yadenoise); l'audio va solo ai decodificatori	IP-TRX-CTRL: ο ήχος στα ακουστικά δεν είναι διαθέσιμος (λείπει η βιβλιοθήκη yadenoise)· ο ήχος πηγαίνει μόνο στους αποκωδικοποιητές
@@ -148,6 +161,7 @@ Rotore {0}: {1}	Ρότορας {0}: {1}
 Rotore: {0}	Ρότορας: {0}
 Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto)» in Impostazioni › Radio	Ρότορας του απομακρυσμένου σταθμού: χρειάζεται η σύνδεση «IP-TRX-CTRL (απομακρυσμένος διακομιστής)» στο Ρυθμίσεις › Πομποδέκτης
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ρότορας {0}: σταμάτησε, η θέση δεν αλλάζει εδώ και {1} δευτερόλεπτα. Έλεγξε μοτέρ, φρένο και κεραία
+Rotore {0}: non si muove, ripeto il comando	Ρότορας {0}: δεν κινείται, επαναλαμβάνω την εντολή
 Rotore {0}: fermato, gira da più di {1} secondi	Ρότορας {0}: σταμάτησε, γυρίζει πάνω από {1} δευτερόλεπτα
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ρότορας {0}: οι {1}° είναι σε απαγορευμένο τομέα, ή η διαδρομή τον διασχίζει
 Rotore {0}: {1}° è fuori dalla corsa	Ρότορας {0}: οι {1}° είναι εκτός διαδρομής
@@ -169,6 +183,11 @@ chiuso	κλειστός
 Panadapter: API SDRplay non installata (si scarica dal sito di SDRplay)	Panadapter: το API του SDRplay δεν είναι εγκατεστημένο (κατεβαίνει από τον ιστότοπο του SDRplay)
 Panadapter: accendi l'SDRplay in Impostazioni › Radio, keyer e audio	Panadapter: ενεργοποίησε το SDRplay στο Ρυθμίσεις › Πομποδέκτης, keyer και ήχος
  · diversity: {0} (radio {1} dB, SDR {2} dB, ritardo {3} ms)	 · diversity: {0} (πομποδέκτης {1} dB, SDR {2} dB, καθυστέρηση {3} ms)
+Spot di questa stazione	Spot αυτού του σταθμού
+⚠ {0} ti ha spottato su {1}, ma chiami su {2}	⚠ Ο {0} σε έκανε spot στο {1}, αλλά καλείς στο {2}
+⚠ {0} ti ha spottato come {1} su {2}: nominativo sbagliato, ripetilo più spesso	⚠ Ο {0} σε έκανε spot ως {1} στο {2}: λάθος διακριτικό, επανάλαβέ το πιο συχνά
+L'RBN ti sente: {0} su {1}, {2} dB	Το RBN σε ακούει: {0} στο {1}, {2} dB
+{0} ti ha spottato su {1} {2}	Ο {0} σε έκανε spot στο {1} {2}
 QSY non fatto: in trasmissione	Το QSY δεν έγινε: σε εκπομπή
 Sked con {0}	Sked με {0}
 nessun rotore configurato	δεν έχει ρυθμιστεί ρότορας
@@ -319,8 +338,6 @@ Contest	Διαγωνισμός
 Banche dati	Βάσεις δεδομένων
 File di diagnosi salvato: {0}	Το αρχείο διάγνωσης αποθηκεύτηκε: {0}
 File di diagnosi non creato: {0}	Το αρχείο διάγνωσης δεν δημιουργήθηκε: {0}
-Password	Κωδικός
-Email	Email
 Salva {0}	Αποθήκευση {0}
 Salvato {0}	Αποθηκεύτηκε {0}
 Importa log Cabrillo o ADIF nel contest aperto	Εισαγωγή log Cabrillo ή ADIF στον ανοιχτό διαγωνισμό
@@ -431,6 +448,7 @@ Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazi
 Il numero continua cambiando banda.	Ο αριθμός συνεχίζει όταν αλλάζεις μπάντα.
 Per l'intestazione dei log	Για την επικεφαλίδα των log
 Nome	Όνομα
+Email	Email
 Club	Σύλλογος
 Operatori (multi-op)	Χειριστές (multi-op)
 Sezione del contest (file EDI)	Τμήμα του διαγωνισμού (αρχείο EDI)
@@ -690,6 +708,14 @@ Miscela (% di audio ripulito)	Μίξη (% καθαρισμένου ήχου)
 100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.	100 = μόνο καθαρισμένος ήχος (θόρυβος ανάμεσα στις λέξεις −20…−25 dB, αλλά με αδύναμα σήματα χάνεται φωνή)· 70 (συνιστάται) = θόρυβος −10 dB χωρίς απώλεια καταληπτότητας· 50 = −6 dB.
 Riserva audio (ms)	Απόθεμα ήχου (ms)
 Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.	Μεγαλύτερο = λιγότερα κενά στον ήχο αλλά μεγαλύτερη καθυστέρηση. Τα 30 ms είναι σχεδόν πάντα εντάξει.
+Registratore dei QSO	Καταγραφέας QSO
+salva l'audio di ogni QSO, da riascoltare dal log	αποθηκεύει τον ήχο κάθε QSO, για νέα ακρόαση από το log
+Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.	Παίρνει τον ήχο από την είσοδο παραπάνω (ή από τον ήχο δικτύου του πομποδέκτη). Τα αρχεία WAV βρίσκονται σε φάκελο δίπλα στο log, περίπου 0,4 MB ανά QSO. Δεξί κλικ στο log: Ακρόαση αυτού του QSO.
+Da quanti secondi prima	Από πόσα δευτερόλεπτα πριν
+Secondi di audio prima della registrazione del QSO nel log.	Δευτερόλεπτα ήχου πριν από την καταχώριση του QSO στο log.
+Fino a quanti secondi dopo	Έως πόσα δευτερόλεπτα μετά
+Spazio massimo per ogni log (GB)	Μέγιστος χώρος για κάθε log (GB)
+Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.	Πέρα από αυτόν τον χώρο διαγράφονται οι παλαιότερες ηχογραφήσεις εκείνου του log.
 Schermo	Οθόνη
 Disegno software	Σχεδίαση λογισμικού
 Disegno software (PC/schede video vecchie)	Σχεδίαση λογισμικού (παλιά PC/κάρτες γραφικών)
@@ -781,6 +807,11 @@ Colore degli spazi	Χρώμα των κενών
 #AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).	#AARRGGBB ή #RRGGBB, π.χ. #3338B000 (διαφανές πράσινο).
 Spazio minimo CW/RTTY/digitali (Hz)	Ελάχιστο κενό CW/RTTY/ψηφιακά (Hz)
 Spazio minimo SSB/AM/FM (Hz)	Ελάχιστο κενό SSB/AM/FM (Hz)
+Voci in SSB	Φωνές σε SSB
+segnala «SSB?» dove il panadapter vede una voce	επισήμανση «SSB?» όπου το panadapter βλέπει φωνή
+Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.	Κοιτάζει μόνο το φάσμα, χωρίς να ακούει: χρειάζεται ανοιχτό το panadapter. Ένα κλικ στο σημάδι πηγαίνει τον πομποδέκτη σε αυτή τη συχνότητα.
+Il segno SSB? svanisce dopo (s)	Το σημάδι SSB? σβήνει μετά από (s)
+Secondi dall'ultima voce; torna se qualcuno riparla.	Δευτερόλεπτα από την τελευταία φωνή· επανέρχεται αν κάποιος ξαναμιλήσει.
 Altri programmi	Άλλα προγράμματα
 Messaggi UDP come N1MM	Μηνύματα UDP όπως στο N1MM
 RadioInfo e spot (i QSO partono dalle vie d'invio qui sotto)	RadioInfo και spot (τα QSO φεύγουν από τις οδούς αποστολής πιο κάτω)
@@ -894,7 +925,7 @@ Regole di trasmissione	Κανόνες εκπομπής
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Αυτόματα = σύμφωνα με τον κανονισμό του ανοιχτού διαγωνισμού και την κατηγορία (multi-single, multi-two, multi-multi).{0} Οι άλλες επιλογές επιβάλλουν έναν κανονισμό.
 Trasmettitore	Πομπός
 Macro e messaggi vocali	Μακροεντολές και φωνητικά μηνύματα
-Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {WIPE}, {SPOT}{1}	Μακροεντολές {0}  ·  * = το διακριτικό μου, ! = το διακριτικό του, # = αύξων αριθμός, {EXCH} = ανταλλαγή, {WIPE}, {SPOT}{1}
+Macro {0}  ·  * = mio nominativo, ! = suo nominativo, # = progressivo, {EXCH} = scambio, {LOG} = registra il QSO, {WIPE}, {SPOT}{1}	Μακροεντολές {0}  ·  * = το διακριτικό μου, ! = το διακριτικό του, # = αύξων αριθμός, {EXCH} = ανταλλαγή, {LOG} = καταχώριση του QSO, {WIPE}, {SPOT}{1}
 , < più veloce, > più lento	, < πιο γρήγορα, > πιο αργά
 A capo automatico	Αυτόματη αλλαγή γραμμής
 A capo prima e dopo ogni macro RTTY (consigliato)	Αλλαγή γραμμής πριν και μετά από κάθε μακροεντολή RTTY (συνιστάται)
@@ -916,6 +947,8 @@ File WAV	Αρχείο WAV
 Il file scelto viene copiato nella cartella WAV: {0}	Το αρχείο που επιλέγεται αντιγράφεται στον φάκελο WAV: {0}
 composta	σύνθετη
 Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»	Σύνθετη φωνή: μετά το αρχείο, το διακριτικό γράμμα προς γράμμα με τις ηχογραφήσεις του φακέλου «voce»
+registra	καταχωρίζει
+{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)	{LOG}: το πλήκτρο στέλνει το μήνυμα και καταχωρίζει το QSO (και χωρίς αρχείο WAV, αν τον χαιρετισμό τον λες με τη φωνή σου)
 Scegli il file WAV	Επιλογή του αρχείου WAV
 Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui	Δοκιμαστική ακρόαση στην προεπιλεγμένη κάρτα ήχου, χωρίς PTT, με την ένταση, το φίλτρο και τον συμπιεστή που επιλέχθηκαν εδώ
 Ascolto non riuscito: {0}	Η ακρόαση απέτυχε: {0}
@@ -1058,7 +1091,7 @@ Lettere, cifre, Invio	Γράμματα, ψηφία, Enter
 dopo un clic su log, schede o mappa tornano nel campo nominativo	μετά από κλικ σε log, καρτέλες ή χάρτη επιστρέφουν στο πεδίο διακριτικού
 Tasti rapidi	Συντομεύσεις πληκτρολογίου
 Informazioni e crediti	Πληροφορίες και ευχαριστίες
-YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger για διαγωνισμούς HF και VHF.\nΕλεύθερο λογισμικό: GNU General Public License v3.0 ή μεταγενέστερη. Καμία εγγύηση.\n\nΕΥΧΑΡΙΣΤΙΕΣ\n• Μηχανή RTTY: IonoTTY του OK2ZAW (GPL-3). Αποκωδικοποιητής C: DeepRTTY του e04, εκτελείται όπως στο IonoSpotter (GPL-3).\n• Αποκωδικοποιητής CW: CWKey του IZ0JNY (GPL-3), συνανάπτυξη IC8TEM· δίκτυο DeepCW του e04 (MIT).\n• Ρότορες και CALL3: ιδέες και οδηγοί από το YA-ROT του IC8TEM (GPL-3).\n• CAT και ρότορες: Hamlib (LGPL-2.1).\n• Ήχος: miniaudio (κοινό κτήμα / MIT-0).\n• Μείωση θορύβου σε SSB: RNNoise 0.1.1 των Jean-Marc Valin, Xiph.Org και Mozilla (BSD-3-Clause, αρχείο RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Διεπαφή: Avalonia (MIT). Γραμματοσειρές: Inter και Roboto Mono (SIL Open Font License).\n• Κανόνες των διαγωνισμών: από τους επίσημους κανονισμούς των διοργανωτών (βλ. docs/CONTEST.md).\n• Έμπνευση: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Ευχαριστίες: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nΟι ορισμοί με την ένδειξη «προς έλεγχο» πρέπει να συγκριθούν με τον επίσημο κανονισμό πριν χρησιμοποιηθούν σε διαγωνισμό.
+YA-CONTEST {0} — logger per contest HF e VHF.\nSoftware libero: GNU General Public License v3.0 o successiva. Nessuna garanzia.\n\nCREDITI\n• Motore RTTY: IonoTTY di OK2ZAW (GPL-3). Decoder C: DeepRTTY di e04, eseguito come in IonoSpotter (GPL-3).\n• Decoder CW: CWKey di IZ0JNY (GPL-3), co-sviluppo IC8TEM; rete DeepCW di e04 (MIT).\n• Rotori e CALL3: idee e driver da YA-ROT di IC8TEM (GPL-3).\n• CAT e rotori: Hamlib (LGPL-2.1).\n• Audio: miniaudio (pubblico dominio / MIT-0).\n• Riduzione del rumore in SSB: RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Mappe: Natural Earth (pubblico dominio). Call area: YA-PROP di IC8TEM (GPL-3) e sito di Tim Makins EI8IC.\n• Interfaccia: Avalonia (MIT). Caratteri: Inter e Roboto Mono (SIL Open Font License).\n• Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).\n• Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nLe definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara.	YA-CONTEST {0} — logger για διαγωνισμούς HF και VHF.\nΕλεύθερο λογισμικό: GNU General Public License v3.0 ή μεταγενέστερη. Καμία εγγύηση.\n\nΕΥΧΑΡΙΣΤΙΕΣ\n• Μηχανή RTTY: IonoTTY του OK2ZAW (GPL-3). Αποκωδικοποιητής C: DeepRTTY του e04, εκτελείται όπως στο IonoSpotter (GPL-3).\n• Αποκωδικοποιητής CW: CWKey του IZ0JNY (GPL-3), συνανάπτυξη IC8TEM· δίκτυο DeepCW του e04 (MIT).\n• Ρότορες και CALL3: ιδέες και οδηγοί από το YA-ROT του IC8TEM (GPL-3).\n• CAT και ρότορες: Hamlib (LGPL-2.1).\n• Ήχος: miniaudio (κοινό κτήμα / MIT-0).\n• Μείωση θορύβου σε SSB: RNNoise 0.1.1 των Jean-Marc Valin, Xiph.Org και Mozilla (BSD-3-Clause, αρχείο RNNOISE-BSD.txt).\n• cty.dat: AD1C, www.country-files.com.\n• Χάρτες: Natural Earth (κοινό κτήμα). Call area: YA-PROP του IC8TEM (GPL-3) και ιστότοπος του Tim Makins EI8IC.\n• Διεπαφή: Avalonia (MIT). Γραμματοσειρές: Inter και Roboto Mono (SIL Open Font License).\n• Κανόνες των διαγωνισμών: από τους επίσημους κανονισμούς των διοργανωτών (βλ. docs/CONTEST.md).\n• Έμπνευση: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).\n• Ευχαριστίες: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.\n\nΟι ορισμοί με την ένδειξη «προς έλεγχο» πρέπει να συγκριθούν με τον επίσημο κανονισμό πριν χρησιμοποιηθούν σε διαγωνισμό.
 RBN digitali	RBN ψηφιακά
 Regolamenti cambiati	Κανονισμοί που άλλαξαν
 Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza).	Κανένας έλεγχος μέχρι τώρα: Βοήθεια › Έλεγχος κανονισμών τώρα (την πρώτη φορά καταγράφει μόνο την αρχική κατάσταση).
@@ -1092,7 +1125,8 @@ Macro {0} {1}	Μακροεντολή {0} {1}
 Etichetta del pulsante	Ετικέτα του κουμπιού
 File WAV (copiato nella cartella WAV)	Αρχείο WAV (αντιγράφεται στον φάκελο WAV)
 Ascolto di prova sulla scheda audio predefinita, senza PTT	Δοκιμαστική ακρόαση στην προεπιλεγμένη κάρτα ήχου, χωρίς PTT
-* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {WIPE} · {SPOT}{0}	* = το διακριτικό μου · ! = το διακριτικό του · # = αύξων αριθμός · {EXCH} = ανταλλαγή · {WIPE} · {SPOT}{0}
+Registra anche il QSO ({LOG})	Καταχωρίζει και το QSO ({LOG})
+* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}{0}	* = το διακριτικό μου · ! = το διακριτικό του · # = αύξων αριθμός · {EXCH} = ανταλλαγή · {LOG} = καταχώριση του QSO · {WIPE} · {SPOT}{0}
  · < più veloce · > più lento	 · < πιο γρήγορα · > πιο αργά
  · {CR} = a capo	 · {CR} = αλλαγή γραμμής
 Tutte le macro…	Όλες οι μακροεντολές…
@@ -1130,7 +1164,15 @@ Nessun problema trovato.	Δεν βρέθηκε κανένα πρόβλημα.
 Tutte le bande	Όλες οι μπάντες
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Κλικ: επιλέγει το QSO στο log (διπλό κλικ στο log για τροποποίηση)
 {0} s  bianco {1}%	{0} s  λευκό {1}%
+Dove mi sentono (RBN)	Πού με ακούνε (RBN)
+Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Το cluster δεν είναι συνδεδεμένο: διάλεξε έναν κόμβο με spot RBN στο Ρυθμίσεις › Δίκτυο.
+Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Κανένα skimmer δεν σε άκουσε τα τελευταία 15 λεπτά. Κάλεσε CQ σε CW ή RTTY και έλεγξε ότι ο κόμβος στέλνει τα spot RBN.
+Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmer που σε ακούνε τα τελευταία 15 λεπτά και διάμεση ένταση· οι μπάρες είναι οι τελευταίες 3 ώρες. Ένα skimmer επαναλαμβάνει το ίδιο spot μόνο κάθε 10 λεπτά περίπου.
 {0} → {1} ({2} tasti)	{0} → {1} ({2} πλήκτρα)
+ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto	ESM: το Enter στέλνει το σωστό μήνυμα για το σημείο του QSO και στο τέλος καταχωρίζει. Ανενεργό: το Enter μόνο καταχωρίζει
+ESM acceso: Invio manda i messaggi e registra	ESM ενεργό: το Enter στέλνει τα μηνύματα και καταχωρίζει
+ESM spento: Invio registra il QSO quando lo scambio è completo	ESM ανενεργό: το Enter καταχωρίζει το QSO όταν η ανταλλαγή είναι πλήρης
+scambio incompleto: messaggio non mandato e QSO non registrato	ελλιπής ανταλλαγή: το μήνυμα δεν στάλθηκε και το QSO δεν καταχωρίστηκε
 In fonia chiedi i QTC a voce	Στη φωνή ζήτησε τα QTC προφορικά
 QTC? {0} ancora possibil{1} con {2} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»	QTC? Ακόμη {0} δυνατά με {2} — Ctrl+Z λήψη, Shift+Alt+Q ρωτά «QTC?»
 QTC: puoi passarne {0} a {1} — Ctrl+Z prepara la serie	QTC: μπορείς να μεταβιβάσεις {0} στον {1} — το Ctrl+Z ετοιμάζει τη σειρά
@@ -1183,6 +1225,7 @@ Copia questo contest nel log di stazione	Αντιγραφή αυτού του δ
 Invia tutto il log a Club Log	Αποστολή όλου του log στο Club Log
 Invia tutto il log a QLog	Αποστολή όλου του log στο QLog
 Verifica del regolamento…	Έλεγχος κανονισμού…
+Statistiche e verifica dei log…	Στατιστικά και επαλήθευση των log…
 Esci	Έξοδος
 Modifica	Επεξεργασία
 Annulla ultima modifica al log	Αναίρεση τελευταίας αλλαγής στο log
@@ -1193,6 +1236,8 @@ Nota per il QSO in corso…	Σημείωση για το τρέχον QSO…
 Mappa nei contest VHF: {0} — cambia	Χάρτης στους διαγωνισμούς VHF: {0} — αλλαγή
 Visualizza	Προβολή
 Moltiplicatori per banda e per modo…	Πολλαπλασιαστές ανά μπάντα και ανά mode…
+Aperture di banda (dagli spot)…	Ανοίγματα μπαντών (από τα spot)…
+Dove mi sentono (RBN)…	Πού με ακούνε (RBN)…
 Ore di attività e pause…	Ώρες δραστηριότητας και διαλείμματα…
 Andamento del rate…	Πορεία του rate…
 Band map: mostra / nascondi	Band map: εμφάνιση / απόκρυψη
@@ -1283,6 +1328,9 @@ Modifica QSO selezionato	Τροποποίηση επιλεγμένου QSO
 Cancella QTC selezionato	Διαγραφή επιλεγμένου QTC
 Conta di nuovo il QSO selezionato	Να μετρήσει ξανά το επιλεγμένο QSO
 Non contare il QSO selezionato (X-QSO)	Να μη μετρήσει το επιλεγμένο QSO (X-QSO)
+■ Ferma il riascolto	■ Διακοπή ακρόασης
+▶ Riascolta questo QSO	▶ Ακρόαση αυτού του QSO
+Apri la cartella delle registrazioni	Άνοιγμα του φακέλου ηχογραφήσεων
    (non previsto dal regolamento: QSO a 0 punti)	   (δεν προβλέπεται στον κανονισμό: QSO με 0 πόντους)
 Tema	Θέμα
   (scuro)	  (σκούρο)
@@ -1340,6 +1388,7 @@ CW, RTTY e audio	CW, RTTY και ήχος
 Cluster, rete e multi-operatore	Cluster, δίκτυο και πολλοί χειριστές
 Panadapter e skimmer	Panadapter και skimmer
 Contest, salvataggio e avvio	Διαγωνισμός, αποθήκευση και εκκίνηση
+Tutti gli spot e la band map	Όλα τα spot και το band map
 Registro dettagliato acceso: ripeti il problema, poi Aiuto › Crea file di diagnosi	Αναλυτική καταγραφή: ενεργή. Επανάλαβε το πρόβλημα, μετά Βοήθεια › Δημιουργία αρχείου διάγνωσης
 Registro dettagliato spento	Αναλυτική καταγραφή: ανενεργή
 Cancella il registro	Διαγραφή της καταγραφής
@@ -1458,6 +1507,10 @@ Aggiungi pausa	Προσθήκη διαλείμματος
 Modifica pausa	Τροποποίηση διαλείμματος
 Inizio e fine in UTC, separati da un trattino: «gg/mm hh:mm - gg/mm hh:mm» (anche solo «hh:mm - hh:mm»). Fine vuota = pausa in corso. Dopo un punto e virgola una nota facoltativa.	Αρχή και τέλος σε UTC, χωρισμένα με παύλα: «ηη/μμ ωω:λλ - ηη/μμ ωω:λλ» (ή μόνο «ωω:λλ - ωω:λλ»). Κενό τέλος = διάλειμμα σε εξέλιξη. Μετά από ελληνικό ερωτηματικό (;) μια προαιρετική σημείωση.
 Pausa non valida: scrivi «gg/mm hh:mm - gg/mm hh:mm»	Μη έγκυρο διάλειμμα: γράψε «ηη/μμ ωω:λλ - ηη/μμ ωω:λλ»
+Aperture di banda (dagli spot)	Ανοίγματα μπαντών (από τα spot)
+Il cluster non è collegato: senza spot non c'è niente da mostrare.	Το cluster δεν είναι συνδεδεμένο: χωρίς spot δεν υπάρχει τίποτα να δείξω.
+Manca il nominativo della stazione: non si sa da quale continente ascolti.	Λείπει το διακριτικό του σταθμού: δεν ξέρουμε από ποια ήπειρο ακούς.
+Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 3 ore. In evidenza: banda aperta (almeno {1} stazioni).	Διαφορετικοί σταθμοί που ακούστηκαν από {0} τα τελευταία 10 λεπτά· οι ράβδοι είναι οι τελευταίες 3 ώρες. Με έμφαση: ανοιχτή μπάντα (τουλάχιστον {1} σταθμοί).
 Elenco	Λίστα
 Tara qui	Βαθμονόμηση εδώ
 Riapri	Άνοιγμα ξανά
@@ -1495,6 +1548,15 @@ Rate ultimi 10 QSO {0}/h · ultimi 100 {1}/h · durata {2} h {3} min	Rate τελ
 Ingrandisci (anche Ctrl + rotella)	Μεγέθυνση (και Ctrl + ροδέλα)
 Riduci (anche Ctrl + rotella)	Σμίκρυνση (και Ctrl + ροδέλα)
 Filtri	Φίλτρα
+Mostra i collegati sulla loro frequenza	Εμφάνιση των σταθμών που έγιναν στη συχνότητά τους
+Tieni i collegati per	Διατήρηση των σταθμών που έγιναν για
+30 minuti	30 λεπτά
+1 ora	1 ώρα
+2 ore	2 ώρες
+tutto il contest	όλο τον διαγωνισμό
+Segnala le voci viste sul panadapter (SSB?)	Επισήμανση των φωνών που φαίνονται στο panadapter (SSB?)
+Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)	Ειδοποίηση όταν με κάνουν spot (και με λάθος συχνότητα ή διακριτικό)
+Scarta gli spot FT8 e FT4	Απόρριψη των spot FT8 και FT4
 Nascondi i doppi	Απόκρυψη διπλών
 Nascondi i già collegati (banda e modo)	Απόκρυψη ήδη δουλεμένων (μπάντα και mode)
 Solo moltiplicatori	Μόνο πολλαπλασιαστές
@@ -1852,6 +1914,39 @@ Radio remota	Απομακρυσμένος πομποδέκτης
 Accordatore: la radio non lo dichiara, oppure il server è precedente alla 0.6.3	Συντονιστής: ο πομποδέκτης δεν τον δηλώνει, ή ο διακομιστής είναι παλαιότερος από την 0.6.3
 Accordatore d'antenna inserito: clic per escluderlo	Συντονιστής κεραίας ενεργός: κλικ για παράκαμψη
 Accordatore d'antenna escluso: clic per inserirlo	Συντονιστής κεραίας σε παράκαμψη: κλικ για ενεργοποίηση
+Il contest aperto	Ο ανοιχτός διαγωνισμός
+Una cartella di log (Cabrillo, EDI, .yalog)	Ένας φάκελος με log (Cabrillo, EDI, .yalog)
+Confronto fra 2–4 log dello stesso contest (tuoi o di altri)	Σύγκριση 2–4 log του ίδιου διαγωνισμού (δικών σου ή άλλων)
+Una pagina per ogni stazione	Μία σελίδα για κάθε σταθμό
+Crea le pagine	Δημιουργία σελίδων
+Apri la pagina	Άνοιγμα της σελίδας
+Statistiche e verifica dei log	Στατιστικά και επαλήθευση των log
+Riconosci dai log	Αναγνώριση από τα log
+Scegli…	Επιλογή…
+Cartella coi log del contest	Φάκελος με τα log του διαγωνισμού
+Cartella dei log:	Φάκελος των log:
+Contest:	Διαγωνισμός:
+Inizio del contest (UTC):	Έναρξη του διαγωνισμού (UTC):
+Vuoto = i QSO fuori orario non si controllano.	Κενό = τα QSO εκτός ωραρίου δεν ελέγχονται.
+Differenza d'orario (min):	Διαφορά ώρας (λεπτά):
+Ammessa fra i due log.	Επιτρεπόμενη μεταξύ των δύο log.
+Penalità per QSO errato:	Ποινή ανά λανθασμένο QSO:
+Punti tolti in più, in multipli di quelli del QSO.	Επιπλέον πόντοι που αφαιρούνται, σε πολλαπλάσια των πόντων του QSO.
+Ogni QSO si cerca nel log del corrispondente. I rapporti con gli errori vanno nella cartella «rapporti-privati»: non pubblicarla, manda a ciascuno il suo.	Κάθε QSO αναζητείται στο log του ανταποκριτή. Οι αναφορές με τα λάθη πηγαίνουν στον φάκελο «rapporti-privati»: μην τον δημοσιεύσεις, στείλε στον καθένα τη δική του.
+Scegli i log…	Επιλογή των log…
+Da 2 a 4 log dello stesso contest	Από 2 έως 4 log του ίδιου διαγωνισμού
+Log da confrontare:	Log προς σύγκριση:
+Per esempio il tuo dell'anno scorso, o quello di un amico.	Για παράδειγμα το δικό σου από πέρσι, ή ενός φίλου.
+La pagina contiene nominativi e orari dei log confrontati: se non sono tuoi, pubblicala solo se chi li ha fatti è d'accordo.	Η σελίδα περιέχει διακριτικά και ώρες από τα log που συγκρίνονται: αν δεν είναι δικά σου, δημοσίευσέ τη μόνο αν συμφωνούν όσοι τα έκαναν.
+Le pagine si aprono anche senza Internet e si mettono così come sono su qualunque spazio web. Non contengono e-mail, indirizzi né locatori precisi, solo il quadrato (JN70).	Οι σελίδες ανοίγουν και χωρίς Internet και ανεβαίνουν όπως είναι σε οποιονδήποτε χώρο web. Δεν περιέχουν e-mail, διευθύνσεις ούτε ακριβείς locator, μόνο το τετράγωνο (JN70).
+Scegli almeno due log.	Διάλεξε τουλάχιστον δύο log.
+Confronto dei log in corso…	Γίνεται σύγκριση των log…
+Pagina pronta: {0}. {1}.	Η σελίδα είναι έτοιμη: {0}. {1}.
+Scegli prima la cartella dei log.	Διάλεξε πρώτα τον φάκελο των log.
+Data d'inizio non valida: scrivila come 2027-01-09 12:00.	Μη έγκυρη ημερομηνία έναρξης: γράψε την ως 2027-01-09 12:00.
+Controllo dei log in corso…	Γίνεται έλεγχος των log…
+Pagina pronta: {0} QSO.	Η σελίδα είναι έτοιμη: {0} QSO.
+Pagine pronte: {0} log, {1} QSO, {2} annullati. {3}.	Οι σελίδες είναι έτοιμες: {0} log, {1} QSO, {2} ακυρωμένα. {3}.
 Il contest è iniziato	Ο διαγωνισμός άρχισε
 Nel log {0} prima dell'inizio ({1} UTC).\n\nArchiviandoli escono dal log e il progressivo riparte da 001. Una copia completa del log resta su disco, accanto all'originale. I QSO fatti dopo l'inizio restano nel log con il numero già trasmesso.	Στο log {0} πριν από την αρχή ({1} UTC).\n\nΑν αρχειοθετηθούν, βγαίνουν από το log και ο αύξων αριθμός ξαναρχίζει από 001. Ένα πλήρες αντίγραφο του log μένει στον δίσκο, δίπλα στο αρχικό. Τα QSO που έγιναν μετά την αρχή μένουν στο log με τον αριθμό που έχει ήδη σταλεί.
 c'è 1 QSO fatto	υπάρχει 1 QSO
@@ -1880,6 +1975,8 @@ Manuale: capitolo su questo riquadro	Εγχειρίδιο: κεφάλαιο γι
 Clic a metà tra le due tracce = sintonia (AFC entro ±60 Hz) · clic su un tono = lo esclude se ha QRM (di nuovo o al centro = lo riprende) · clic destro = toni HAM · rotella = larghezza · Ctrl+rotella = luminosità · Maiusc+rotella = contrasto	Κλικ στη μέση ανάμεσα στα δύο ίχνη = συντονισμός (AFC εντός ±60 Hz) · κλικ σε έναν τόνο = σίγαση αν έχει QRM (ξανά ή στο κέντρο = επαναφορά) · δεξί κλικ = τόνοι HAM · ροδέλα = εύρος · Ctrl+ροδέλα = φωτεινότητα · Shift+ροδέλα = αντίθεση
 in ascolto	σε ακρόαση
 non collegabile	δεν δουλεύεται
+{0} m: fino alle {1} ({2})	{0} m: έως τις {1} ({2})
+{0} m: pausa fino alle {1} ({2})	{0} m: διάλειμμα έως τις {1} ({2})
 {0} {1} (giorno da fissare)	{0} {1} (η ημέρα δεν ορίστηκε)
 {0} (passata)	{0} (πέρασε)
 solo stazioni di {0}	μόνο σταθμοί: {0}
@@ -1900,14 +1997,13 @@ Regola dei 10 minuti: si resta su una banda{0} almeno 10 minuti dal primo QSO{1}
  (per trasmettitore)	 (ανά πομπό)
 Cambi di banda al massimo: {0} per ora d'orologio{1}	Μέγιστες αλλαγές μπάντας: {0} ανά ώρα ρολογιού{1}
  per trasmettitore	 ανά πομπό
+{0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: το πολύ {1} λεπτά από το πρώτο QSO, μετά {2} λεπτά διάλειμμα· ένα QSO σε άλλη μπάντα κλείνει τη συνεδρία
 Limiti provvisori: da confermare sul regolamento ufficiale	Προσωρινά όρια: να επιβεβαιωθούν από τον επίσημο κανονισμό
-pausa	διάλειμμα
 oltre le {0} pause ammesse	πέρα από τα {0} επιτρεπόμενα διαλείμματα
 troppo corta (meno di {0} minuti)	πολύ μικρό (κάτω από {0} λεπτά)
 inizio	αρχή
 prima del primo QSO	πριν από το πρώτο QSO
 prima del primo QSO, troppo corta	πριν από το πρώτο QSO, πολύ μικρό
-fine	τέλος
 dopo l'ultimo QSO	μετά το τελευταίο QSO
 dopo l'ultimo QSO, troppo corta	μετά το τελευταίο QSO, πολύ μικρό
 pausa in corso, già valida	διάλειμμα σε εξέλιξη, ήδη έγκυρο
@@ -1965,8 +2061,10 @@ riga {0}: {1} non in MASTER.SCP	γραμμή {0}: το {1} δεν υπάρχει
 riga {0}: il QSO {1} {2} è già stato mandato come QTC	γραμμή {0}: το QSO {1} {2} έχει ήδη σταλεί ως QTC
 unico, non in MASTER.SCP	μοναδικό, όχι στο MASTER.SCP
 non in MASTER.SCP (lavorato {0} volte)	όχι στο MASTER.SCP (δουλεύτηκε {0} φορές)
+simile a {0}, collegato {1} volte	παρόμοιο με {0}, συνδέθηκε {1} φορές
 unico (MASTER.SCP non caricato)	μοναδικό (το MASTER.SCP δεν φορτώθηκε)
 zona {0} {1}, attesa {2} ({3})	ζώνη {0} {1}, αναμενόταν {2} ({3})
+{0} {1}, negli altri QSO {2}	{0} {1}, στα άλλα QSO {2}
 sezione {0}, attesa {1} ({2})	τμήμα {0}, αναμενόταν {1} ({2})
 {0} {1} non in elenco	{0} {1} εκτός λίστας
 sezione	τμήμα
@@ -1976,10 +2074,13 @@ Categoria: {0} ({1}).	Κατηγορία: {0} ({1}).
 La categoria «{0}» non corrisponde a nessuna di questo contest: {1}.	Η κατηγορία «{0}» δεν αντιστοιχεί σε καμία αυτού του διαγωνισμού: {1}.
 Potenza inviata {0} W, categoria {1} (max {2} W): controlla la potenza nei dati della stazione o la categoria ({3} QSO).	Σταλμένη ισχύς {0} W, κατηγορία {1} (μέγ. {2} W): έλεγξε την ισχύ στα στοιχεία του σταθμού ή την κατηγορία ({3} QSO).
 {0} QSO non ammessi: {1} (es. {2}).	{0} μη επιτρεπτά QSO: {1} (π.χ. {2}).
+{0} QSO da controllare: {1} (es. {2}).	{0} QSO προς έλεγχο: {1} (π.χ. {2}).
 {0} QSO fuori segmento: {1}.	{0} QSO εκτός τμήματος συχνοτήτων: {1}.
 Attività: {0} ore{1}, {2} pause di almeno {3} minuti{4}.	Δραστηριότητα: {0} ώρες{1}, {2} διαλείμματα τουλάχιστον {3} λεπτών{4}.
  su {0} ammesse	 από {0} επιτρεπόμενες
 , {0} periodi di attività	, {0} περίοδοι δραστηριότητας
+{0} m: sessioni di {1} minuti e pause di {2} rispettate.	{0} m: τηρήθηκαν οι συνεδρίες {1} λεπτών και τα διαλείμματα {2}.
+{0} m: {1} QSO durante la pausa obbligatoria di {2} minuti (es. {3}).	{0} m: {1} QSO κατά το υποχρεωτικό διάλειμμα {2} λεπτών (π.χ. {3}).
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Ένας χειριστής: {0} QSO που εναλλάσσονται ανάμεσα σε δύο μπάντες μέσα στο ίδιο λεπτό, σαν να γινόταν εκπομπή σε δύο μπάντες μαζί (π.χ. {1}). Ο ένας χειριστής μπορεί να αλλάζει μπάντα όποτε θέλει, αλλά μία μπάντα τη φορά.
 Regola dei 10 minuti rispettata.	Ο κανόνας των 10 λεπτών τηρήθηκε.
 Regola dei 10 minuti: {0} QSO su un'altra banda prima dei 10 minuti (es. {1}).	Κανόνας των 10 λεπτών: {0} QSO σε άλλη μπάντα πριν από τα 10 λεπτά (π.χ. {1}).
@@ -1991,6 +2092,7 @@ Più di {0} cambi di banda in {1} ore (es. {2}).	Πάνω από {0} αλλαγ�
  entro {0} giorni dalla fine	 εντός {0} ημερών από το τέλος
 Invio del log ({0}): {1} {2}.{3}	Αποστολή του log ({0}): {1} {2}.{3}
 QSO non ammesso dal regolamento	QSO που δεν επιτρέπει ο κανονισμός
+{0} m in pausa obbligatoria fino alle {1} UTC	{0} m σε υποχρεωτικό διάλειμμα έως τις {1} UTC
 {0}–{1} kHz fuori dal contest	{0}–{1} kHz εκτός διαγωνισμού
 {0} ammesso solo in {1}	{0} επιτρέπεται μόνο σε {1}
 {0} dovrebbe mandare il progressivo, non «{1}» — accettato come scritto	Ο {0} θα έπρεπε να στείλει αύξοντα αριθμό, όχι «{1}» — έγινε δεκτό όπως γράφτηκε
@@ -2032,18 +2134,28 @@ Moltiplicatore UDC non supportato: {0} ({1}).	Μη υποστηριζόμενο�
 PointsPerContact a tabella di distanza non convertito ({0}): impostato il calcolo a km IARU, da verificare.	Το PointsPerContact με πίνακα αποστάσεων δεν μετατράπηκε ({0}): ορίστηκε ο υπολογισμός σε km της IARU, προς έλεγχο.
 PointsPerContact: voce non convertita '{0}, {1}'.	PointsPerContact: στοιχείο που δεν μετατράπηκε '{0}, {1}'.
 PointsPerContact non convertito: {0}. Usato 1 punto.	Το PointsPerContact δεν μετατράπηκε: {0}. Χρησιμοποιήθηκε 1 πόντος.
+Password	Κωδικός
 Riga {0}: QTC non valido	Γραμμή {0}: μη έγκυρο QTC
 QSO con troppo pochi campi	QSO με πολύ λίγα πεδία
 data/ora non valida	μη έγκυρη ημερομηνία/ώρα
 nominativo corrispondente non trovato	δεν βρέθηκε το διακριτικό του ανταποκριτή
 Nota	Σημείωση
 2 cifre (fonia)	2 ψηφία (φωνή)
-3 cifre (CW)	3 ψηφία (CW)
+3 cifre (CW, RTTY)	3 ψηφία (CW, RTTY)
 {0} cifre	{0} ψηφία
 codice di modo {0} vuole RST inviato di {1} e ricevuto di {2}, nel log ci sono «{3}» e «{4}»	ο κωδικός mode {0} απαιτεί RST σταλμένο {1} και ληφθέν {2}, στο log υπάρχουν «{3}» και «{4}»
 Locatore della stazione diverso fra le bande ({0}): nei contest IARU Regione 1 si opera da un solo locatore per tutto il contest.	Το locator του σταθμού διαφέρει ανάμεσα στις μπάντες ({0}): στους διαγωνισμούς της IARU Region 1 ο σταθμός λειτουργεί από ένα μόνο locator σε όλο τον διαγωνισμό.
 Nominativo della stazione diverso fra le bande ({0}).	Το διακριτικό του σταθμού διαφέρει ανάμεσα στις μπάντες ({0}).
 Locatore diverso fra le bande: {0}. I robot confrontano i log: controlla quale è giusto.	Διαφορετικό locator ανάμεσα στις μπάντες: {0}. Τα robot συγκρίνουν τα log: έλεγξε ποιο είναι το σωστό.
+Quasi uguale a {0}, collegato dallo stesso locatore {1}: uno dei due è copiato male?	Σχεδόν ίδιο με το {0}, που συνδέθηκε από τον ίδιο locator {1}: μήπως ένα από τα δύο αντιγράφηκε λάθος;
+Manca la riga «[Remarks]» prima dei QSO: alcuni robot la vogliono anche vuota.	Λείπει η γραμμή «[Remarks]» πριν από τα QSO: μερικά ρομπότ τη θέλουν ακόμη και κενή.
+Righe vuote dentro l'intestazione: alcuni robot si fermano lì.	Κενές γραμμές μέσα στην επικεφαλίδα: μερικά ρομπότ σταματούν εκεί.
+Righe più lunghe di 75 caratteri ({0}): il formato ne ammette 75 e il resto può andare perso.	Γραμμές μεγαλύτερες από 75 χαρακτήρες ({0}): η μορφή δέχεται 75 και οι υπόλοιποι μπορεί να χαθούν.
+Caratteri che il file non può contenere ({0}), righe {1}: diventano «?».	Χαρακτήρες που το αρχείο δεν μπορεί να περιέχει ({0}), γραμμές {1}: γίνονται «?».
+Lettere accentate o segni speciali alle righe {0}: qualche robot li legge male, meglio senza accenti.	Τονισμένα γράμματα ή ειδικά σύμβολα στις γραμμές {0}: μερικά ρομπότ τα διαβάζουν λάθος, καλύτερα χωρίς τόνους.
+«{0}» compare {1} volte nell'intestazione.	Το «{0}» εμφανίζεται {1} φορές στην επικεφαλίδα.
+Parole chiave non previste nell'intestazione: {0}.	Μη προβλεπόμενες λέξεις-κλειδιά στην επικεφαλίδα: {0}.
+Intestazione in ordine diverso da quello del formato («{0}» dopo «{1}»).	Η επικεφαλίδα έχει διαφορετική σειρά από αυτήν της μορφής («{0}» μετά το «{1}»).
 Manca la prima riga «[REG1TEST;1]»: il robot non riconosce il file.	Λείπει η πρώτη γραμμή «[REG1TEST;1]»: το robot δεν αναγνωρίζει το αρχείο.
 Manca il nominativo della stazione (PCall).	Λείπει το διακριτικό του σταθμού (PCall).
 Nominativo della stazione «{0}» non valido (PCall).	Μη έγκυρο διακριτικό σταθμού «{0}» (PCall).
@@ -2073,6 +2185,8 @@ Nominativo vuoto.	Κενό διακριτικό.
 Nominativo «{0}» non ha la forma di un nominativo.	Το «{0}» δεν έχει τη μορφή διακριτικού.
 QSO con il proprio nominativo.	QSO με το δικό σου διακριτικό.
 Il nominativo «{0}» ha la forma di un locatore: campi scambiati?	Το διακριτικό «{0}» έχει τη μορφή locator: μήπως μπερδεύτηκαν τα πεδία;
+Nominativo di {0} caratteri: il formato ne ammette 14.	Διακριτικό {0} χαρακτήρων: η μορφή δέχεται 14.
+Nominativo mai visto; da {0} si conosce {1}: copiato male?	Διακριτικό που δεν έχει ξαναφανεί· από τον {0} είναι γνωστό το {1}: αντιγράφηκε λάθος;
 Doppio non segnato: {0} già collegato alle {1} in questa banda. Il robot lo toglie e può penalizzare.	Διπλό χωρίς σήμανση: το {0} δουλεύτηκε ήδη στις {1} σε αυτή τη μπάντα. Το robot το αφαιρεί και μπορεί να επιβάλει ποινή.
 Doppio (già alle {0}), segnato D con 0 punti: va bene.	Διπλό (ήδη στις {0}), με σήμανση D και 0 πόντους: εντάξει.
 Doppio con punti: deve valere 0.	Διπλό με πόντους: πρέπει να αξίζει 0.
@@ -2096,6 +2210,7 @@ Locatore uguale al tuo ({0}): controlla di non aver scritto il tuo locatore al p
 Distanza {0} km.	Απόσταση {0} km.
 Distanza {0} km insolita su {1}: controlla il locatore {2}.	Ασυνήθιστη απόσταση {0} km στους {1}: έλεγξε το locator {2}.
 Punti scritti {0}, ricalcolati {1}.	Γραμμένοι πόντοι {0}, από νέο υπολογισμό {1}.
+Locatore {0} mai visto per {1}: di solito è {2} ({3} volte su {4}).	Ο locator {0} δεν έχει ξαναφανεί για τον {1}: συνήθως είναι {2} ({3} φορές στις {4}).
 Locatore nel log {0}, nelle banche dati {1}: possibile errore di copiatura.	Locator στο log {0}, στις βάσεις δεδομένων {1}: πιθανό λάθος αντιγραφής.
  (quadrato diverso)	 (διαφορετικό τετράγωνο)
 Frequenza {0} kHz fuori da ogni banda radioamatoriale.	Συχνότητα {0} kHz έξω από κάθε ραδιοερασιτεχνική μπάντα.
@@ -2125,6 +2240,96 @@ UDP verso {0}: QLog deve avere attivo l'ascolto WSJT-X su quella porta.	UDP πρ
 Indirizzo UDP non valido.	Μη έγκυρη διεύθυνση UDP.
 Log di QLog trovato: {0} (schema {1}).	Βρέθηκε log του QLog: {0} (σχήμα {1}).
 Locatore non valido: {0}	Μη έγκυρο locator: {0}
+fuori dall'orario del contest	εκτός του ωραρίου του διαγωνισμού
+banda non prevista dal contest	μπάντα που δεν προβλέπεται από τον διαγωνισμό
+QSO col proprio nominativo	QSO με το ίδιο σου το διακριτικό
+{0}: scritto {1}, trasmesso {2}	{0}: γράφτηκε {1}, εκπέμφθηκε {2}
+confermato	επιβεβαιωμένο
+non verificabile	μη επαληθεύσιμο
+nominativo errato	λανθασμένο διακριτικό
+scambio errato	λανθασμένη ανταλλαγή
+non nell'altro log	δεν υπάρχει στο άλλο log
+banda diversa	διαφορετική μπάντα
+orario diverso	διαφορετική ώρα
+non ammesso	μη αποδεκτό
+{0} — {1}: rapporto del controllo	{0} — {1}: αναφορά ελέγχου
+QSO nel log: {0}	QSO στο log: {0}
+Punteggio dichiarato: {0}	Δηλωμένη βαθμολογία: {0}
+Punteggio ricalcolato: {0}	Βαθμολογία μετά τον επανυπολογισμό: {0}
+Punteggio dopo il controllo: {0}	Βαθμολογία μετά τον έλεγχο: {0}
+QSO annullati: {0} ({1} %)	Ακυρωμένα QSO: {0} ({1} %)
+Il tuo nominativo copiato male da altri	Το διακριτικό σου αντιγραμμένο λάθος από άλλους
+Caratteri CW copiati male (trasmesso → scritto)	Χαρακτήρες CW που αντιγράφηκαν λάθος (στάλθηκε → γράφτηκε)
+Righe del log non lette	Γραμμές του log που δεν διαβάστηκαν
+{0}: manca il nominativo della stazione	{0}: λείπει το διακριτικό του σταθμού
+{0}: {1} ha un altro log, vale {2}	{0}: ο {1} έχει και άλλο log, ισχύει το {2}
+Banda «{0}» non riconosciuta	Η μπάντα «{0}» δεν αναγνωρίζεται
+QSO {0}: data/ora non valida	QSO {0}: μη έγκυρη ημερομηνία/ώρα
+Non c'è nessun log leggibile (Cabrillo, EDI o .yalog).	Δεν υπάρχει κανένα αναγνώσιμο log (Cabrillo, EDI ή .yalog).
+Contest non riconosciuto ({0}): sceglilo dall'elenco.	Ο διαγωνισμός δεν αναγνωρίστηκε ({0}): διάλεξέ τον από τη λίστα.
+è di un altro contest ({0})	είναι άλλου διαγωνισμού ({0})
+è di un'altra data ({0})	είναι άλλης ημερομηνίας ({0})
+{0}: {1} righe non lette	{0}: {1} γραμμές δεν διαβάστηκαν
+Manca l'elenco IOTA (groups.json): le isole non saranno sulla mappa. Si scarica da Impostazioni › Banche dati.	Λείπει ο κατάλογος IOTA (groups.json): τα νησιά δεν θα είναι στον χάρτη. Κατεβαίνει από Ρυθμίσεις › Βάσεις δεδομένων.
+Per il confronto servono da 2 a 4 log leggibili.	Για τη σύγκριση χρειάζονται 2 έως 4 αναγνώσιμα log.
+I log sono di contest diversi: non si possono confrontare.	Τα log είναι από διαφορετικούς διαγωνισμούς: δεν μπορούν να συγκριθούν.
+Confronto	Σύγκριση
+Punteggi ricalcolati dal programma, senza incrocio dei log.	Βαθμολογίες υπολογισμένες ξανά από το πρόγραμμα, χωρίς διασταύρωση των log.
+Punteggio ora per ora	Βαθμολογία ώρα με την ώρα
+QSO accumulati	Αθροιστικά QSO
+QSO per banda	QSO ανά μπάντα
+Moltiplicatori per banda	Πολλαπλασιαστές ανά μπάντα
+Moltiplicatori mancati	Πολλαπλασιαστές που χάθηκαν
+Quelli che almeno un'altra stazione ha collegato, con ora e nominativo. In cima quelli che hanno più stazioni.	Όσους έκανε τουλάχιστον ένας άλλος σταθμός, με ώρα και διακριτικό. Πρώτοι όσοι έχουν τους περισσότερους σταθμούς.
+Log ricevuti	Log που παραλήφθηκαν
+QSO nei log	QSO στα log
+Nominativi diversi	Διαφορετικά διακριτικά
+Paesi collegati	Χώρες που συνδέθηκαν
+QSO verificati	Επαληθευμένα QSO
+Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Βαθμολογία μετά τη διασταύρωση των log· δίπλα η δηλωμένη. Δεν είναι το επίσημο αποτέλεσμα του διαγωνισμού.
+Mappa dei collegamenti	Χάρτης των επαφών
+Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Γεμάτο: συνδέθηκε. Μόνο περίγραμμα: συνδέθηκε σε άλλη μπάντα. Σύρε για μετακίνηση, ροδέλα ή δύο δάχτυλα για μεγέθυνση.
+QSO per ora	QSO ανά ώρα
+Tutti i log insieme, ore UTC	Όλα τα log μαζί, ώρες UTC
+Le prime cinque stazioni	Οι πρώτοι πέντε σταθμοί
+Paesi più collegati	Χώρες με τις περισσότερες επαφές
+Caratteri CW copiati male	Χαρακτήρες CW που αντιγράφηκαν λάθος
+Dall'incrocio di tutti i log: nominativi e scambi trasmessi e come sono stati scritti.	Από τη διασταύρωση όλων των log: διακριτικά και ανταλλαγές που στάλθηκαν και πώς γράφτηκαν.
+Moltiplicatori	Πολλαπλασιαστές
+Ora migliore	Καλύτερη ώρα
+QSO più lontano	Το πιο μακρινό QSO
+Ore UTC, senza doppi	Ώρες UTC, χωρίς διπλά
+QSO per continente e banda	QSO ανά ήπειρο και μπάντα
+QSO per distanza	QSO ανά απόσταση
+QSO più lontani	Τα πιο μακρινά QSO
+Controllo	Έλεγχος
+Mostra come tabella	Εμφάνιση ως πίνακα
+Collegato su	Συνδέθηκε σε
+Manca su	Λείπει σε
+Paesi DXCC	Χώρες DXCC
+Quadrati	Τετράγωνα
+Percorsi	Διαδρομές
+Azimutale dalla stazione	Αζιμουθιακή από τον σταθμό
+Proiezione	Προβολή
+Vista iniziale	Αρχική όψη
+Sigla	Κωδικός
+Moltiplicatore	Πολλαπλασιαστής
+Paese	Χώρα
+Dichiarato	Δηλωμένη
+Annullati	Ακυρωμένα
+Rivedi il contest	Επανάληψη του διαγωνισμού
+Pausa	Παύση
+Ora UTC	Ώρα UTC
+Trasmesso	Στάλθηκε
+Scritto	Γράφτηκε
+Volte	Φορές
+Solo suoi	Μόνο δικοί του
+Pause ≥ 30 min	Διαλείμματα ≥ 30 λεπτά
+Manca a	Λείπουν από
+Collegato da	Συνδέθηκε από
+Chiaro / scuro	Φωτεινό / σκοτεινό
+Pagina creata con	Η σελίδα δημιουργήθηκε με
+Coste e confini: Natural Earth. Paesi: cty.dat di AD1C. Call area: EI8IC e YA-PROP. L'area è ricavata dal nominativo.	Ακτές και σύνορα: Natural Earth. Χώρες: cty.dat του AD1C. Call area: EI8IC και YA-PROP. Η περιοχή προκύπτει από το διακριτικό.
 l'amplificatore non copre i {0}	ο ενισχυτής δεν καλύπτει τα {0}
 {0} esclusi per l'amplificatore (Impostazioni › Radio)	{0}: εξαίρεση για τον ενισχυτή (Ρυθμίσεις › Πομποδέκτης)
 frequenza fuori dalle bande radioamatoriali	συχνότητα εκτός ραδιοερασιτεχνικών μπαντών
@@ -2199,7 +2404,6 @@ Connesso a {0}:{1}	Συνδέθηκε στο {0}:{1}
 Connessione chiusa dal server	Ο διακομιστής έκλεισε τη σύνδεση
 Errore: {0}	Σφάλμα: {0}
 proposto	προτεινόμενο
-confermato	επιβεβαιωμένο
 fatto	έγινε
 scaduto	έληξε
 tqsl non parte	το tqsl δεν ξεκινά
@@ -3152,6 +3356,8 @@ Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Το pan
 Impostazioni del modulo VHF	Ρυθμίσεις της μονάδας VHF
 automatica (dalla banda)	αυτόματα (από τη μπάντα)
 Collega all'avvio	Σύνδεση κατά την εκκίνηση
+Riconosci le frequenze annunciate nei messaggi	Αναγνώριση των συχνοτήτων που ανακοινώνονται στα μηνύματα
+Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Οι σταθμοί που γράφουν μια συχνότητα εμφανίζονται στο panadapter· όσοι έχουν ήδη γίνει μετακινούνται στο band map. Ανενεργό: το κείμενο του chat δεν μετακινεί τίποτα.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, θύρα 23000 (όπως στο NBMODES-IC8TEM)
 porta 23001 (protocollo a campi, come KST4Contest)	θύρα 23001 (πρωτόκολλο με πεδία, όπως στο KST4Contest)
 Quota geometrica (GAlt) se c'è	Γεωμετρικό ύψος (GAlt) αν υπάρχει
@@ -3235,7 +3441,6 @@ Master.dta troppo corto	Πολύ μικρό Master.dta
 Master.dta: offset non valido nel bucket {0}	Master.dta: μη έγκυρο offset στο bucket {0}
 simulatore IC-7610	προσομοιωτής IC-7610
  ({0} utenti)	 ({0} χρήστες)
-Paese	Χώρα
 Zona	Ζώνη
 Contea	Κομητεία
 Contea/Stato/DX	Κομητεία/Πολιτεία/DX
@@ -3248,7 +3453,6 @@ Rapporto	Ραπόρτο
 Prefisso	Πρόθεμα
 Regione	Περιοχή
 Distretto	Περιφέρεια
-Quadrati	Τετράγωνα
 Paese DXCC	Χώρα DXCC
 Anno	Έτος
 Classe	Κλάση

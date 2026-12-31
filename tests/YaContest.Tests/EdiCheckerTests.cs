@@ -312,4 +312,33 @@ public class EdiCheckerTests
         var f = EdiChecker.CheckAll(files, log, new EdiCheckOptions { ExpectedPoints = (b, a, c) => Locator.IaruKm(a, c), DurationHours = def.Rules?.Timing?.DurationHours });
         Assert.DoesNotContain(f, x => x.Severity != EdiSeverity.Info);
     }
+
+    [Fact]
+    public void NearCall_KnownFromSameLocator_AndHabitualLocator()
+    {
+        var log = GoodLog();
+        log[0].Call = "IK8ABD";                      // da JN70GR si conosce IK8ABC
+        var o = CheckOpt();
+        o.KnownCall = c => c == "IK8ABC" || Db.ContainsKey(c);
+        o.CallsFrom = l => l == "JN70GR" ? new[] { "IK8ABC" } : Array.Empty<string>();
+        Has(Run(log, co: o), "call-near", EdiSeverity.Warning, "IK8ABD");
+        Assert.DoesNotContain(Run(GoodLog(), co: o), x => x.Rule == "call-near");
+        var h = CheckOpt();
+        h.LocatorHistory = c => c == "IK8ABC" ? new[] { ("JN71AA", 4), ("JN70GA", 1) } : Array.Empty<(string, int)>();
+        Has(Run(GoodLog(), co: h), "wwl-habit", EdiSeverity.Warning, "IK8ABC");
+    }
+
+    [Fact]
+    public void FileFormat()
+    {
+        var t = EdiWriter.WriteAll(Me(), Opt(), GoodLog())["2"].Replace("\r\n", "\n");
+        Assert.DoesNotContain(EdiChecker.Check("2", t), x => x.Rule == "format" && x.Severity != EdiSeverity.Info);
+        int Bad(string s) => EdiChecker.Check("2", s).Count(x => x.Rule == "format");
+        int ok = Bad(t);
+        Assert.Equal(ok + 1, Bad(t.Replace("[Remarks]\n", "")));
+        Assert.Equal(ok + 1, Bad(t.Replace("PBand=", "\nPBand=")));
+        Assert.Equal(ok + 1, Bad(t.Replace("PBand=", "Pippo=1\nPBand=")));
+        Assert.Equal(ok + 1, Bad(t.Replace("PBand=", "PSect=SO\nPBand=")));
+        Assert.True(Bad(t.Replace("PClub=", "PClub=Ω" + new string('x', 80))) >= ok + 2);
+    }
 }

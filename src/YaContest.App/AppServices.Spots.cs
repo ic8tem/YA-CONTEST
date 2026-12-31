@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Bandmap: spot dal cluster filtrati per i modi del contest, stato (doppio / molt. / nuovo) sempre ricalcolato sul log attuale.
 using YaContest.Core.Contest;
+using YaContest.Core.Diag;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
 
@@ -21,6 +22,7 @@ public sealed partial class AppServices
     void NoteAssistance(string source)
     {
         if (!string.Equals(ParseCategory(_s.Category).Assisted, "NON-ASSISTED", StringComparison.OrdinalIgnoreCase)) return;
+        if (_w.Session?.Def.Rules?.AssistanceFree == true) return;
         var key = (_w.Session?.Def.Id ?? "") + "|" + source;
         if (!_assistWarned.Add(key)) return;
         Ui(() => _w.Toast($"⚠ Categoria NON-ASSISTED ma {source} è attivo: per il regolamento è ASSISTED. Cambia la categoria (Impostazioni › Dati e categoria di questo contest) o spegni {source}."));
@@ -29,11 +31,23 @@ public sealed partial class AppServices
     void AddSpot(Spot s)
     {
         NoteAssistance(s.IsRbn ? "l'RBN" : "il cluster");
+        NoteSelfSpot(s); NoteHeard(s);
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
+        if (DropFt8 && Ft8Spots.Is(s.FreqKHz, s.Mode, s.Comment))
+        {
+            _ft8Dropped++;
+            if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: scartato, FT8/FT4 ({_ft8Dropped} in tutto)");
+            return;
+        }
+        NoteOpening(s);
         // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»)
         if (_vhf != null && s.FreqKHz >= 50000 && _vhf.Clients > 0) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
-        if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name)) return;   // bande fuori dal contest
+        if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name))
+        {   // bande fuori dal contest
+            if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: scartato, banda fuori dal contest");
+            return;
+        }
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);
         var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode);
@@ -41,6 +55,7 @@ public sealed partial class AppServices
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
             if (SpotAllowed(item)) ToastOtherMode(item);
+            else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: nascosto, modo {SpotMode(item)} fuori dal contest");
         }
         _w.SpotsPanel.Add(item);
     }
@@ -50,8 +65,9 @@ public sealed partial class AppServices
     {
         var m = NormalizeSpotMode(s.Mode);
         if (m.Length > 0) return m;
+        if (Ft8Spots.ModeIn(s.Comment) is { Length: > 0 } ft) return ft;   // parola intera: FT8WW è un nominativo
         var c = " " + s.Comment.ToUpperInvariant() + " ";
-        foreach (var (word, mode) in new[] { ("RTTY", "RTTY"), ("FT8", "FT8"), ("FT4", "FT4"), ("PSK", "PSK"), (" CW ", "CW"), ("SSB", "PH"), ("USB", "PH"), ("LSB", "PH"), (" FM ", "PH") })
+        foreach (var (word, mode) in new[] { ("RTTY", "RTTY"), ("PSK", "PSK"), (" CW ", "CW"), ("SSB", "PH"), ("USB", "PH"), ("LSB", "PH"), (" FM ", "PH") })
             if (c.Contains(word)) return mode;
         return s.IsRbn ? "CW" : "";
     }
@@ -74,7 +90,6 @@ public sealed partial class AppServices
     {
         ["160"] = 1843, ["80"] = 3600, ["40"] = 7060, ["20"] = 14150, ["17"] = 18110, ["15"] = 21150, ["12"] = 24930, ["10"] = 28300, ["6"] = 50100,
     };
-    static readonly double[] Ft8Freqs = { 1840, 3573, 7074, 10136, 14074, 18100, 21074, 24915, 28074, 50313, 144174, 432174 };
 
     /// <summary>
     /// Modo dello spot: quello dichiarato, altrimenti dedotto dalla frequenza: "FT8" sulle frequenze standard,
@@ -83,7 +98,7 @@ public sealed partial class AppServices
     public static string SpotMode(SpotItem s)
     {
         if (s.Mode.Length > 0) return s.Mode;
-        if (Ft8Freqs.Any(f => Math.Abs(s.FreqKHz - f) <= 3)) return "FT8";
+        if (Ft8Spots.FrequencySaysFt8(s.FreqKHz)) return "FT8";
         var b = Band.FromKHz(s.FreqKHz);
         if (b == null || b.LowKHz >= 70000) return "";
         if (s.FreqKHz < b.LowKHz + 25) return "CW";
@@ -94,6 +109,7 @@ public sealed partial class AppServices
     /// <summary>Lo spot ha un modo del contest? (spot CW nascosti in un contest solo RTTY, ecc.)</summary>
     public bool SpotAllowed(SpotItem s)
     {
+        if (DropFt8 && IsFt8(s)) return false;
         var def = _w.Session?.Def;
         if (def == null || def.Modes.Count == 0) return true;
         var modes = def.Modes.Select(m => NormalizeSpotMode(m)).ToHashSet();
@@ -127,6 +143,7 @@ public sealed partial class AppServices
     public string SpotStatus(SpotItem s, out string weight, out int? points)
     {
         weight = ""; points = null;
+        if (s.IsPresence) return "";
         if (s.IsBeacon) return "beacon";   // si ascolta, non si lavora: né nuovo né moltiplicatore
         var session = _w.Session;
         var band = Band.FromKHz(s.FreqKHz);
@@ -180,13 +197,13 @@ public sealed partial class AppServices
     {
         if (QsyBlockedByTx()) return;
         var band = _w.CurrentBand;
-        var list = _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x))
-            .OrderBy(x => x.FreqKHz).ToList();
+        var list = WithWorked(_w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x)), f => Band.FromKHz(f)?.Name == band)
+            .Concat(SsbItems(band)).OrderBy(x => x.FreqKHz).ToList();
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
         var visible = SpotVisibility();   // i filtri della band map valgono anche qui
-        var next = cand.FirstOrDefault(x => SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts));
+        var next = cand.FirstOrDefault(x => x.IsPresence || SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
     }
@@ -201,12 +218,82 @@ public sealed partial class AppServices
 
     /// <summary>Fonte dello spot: skimmer di questo PC, RBN/skimmer del cluster, chat ON4KST o cluster.</summary>
     public static SpotSource SourceOf(SpotItem s) =>
-        s.IsSkimmer ? SpotSource.Skimmer
+        s.Source == SpotItem.Worked ? SpotSource.Log
+        : s.IsSkimmer ? SpotSource.Skimmer
         : s.Spotter.StartsWith("RBN", StringComparison.OrdinalIgnoreCase) ? SpotSource.Rbn
         : s.Spotter.StartsWith("ON4KST", StringComparison.OrdinalIgnoreCase) ? SpotSource.Kst
         : SpotSource.Cluster;
 
-    static int ModeGroup(Mode m) => m switch { Mode.CW => 0, Mode.SSB or Mode.AM or Mode.FM => 1, _ => 2 };
+    static int ModeGroup(Mode m) => WorkedPositions.ModeGroup(m);
+
+    // ------------------------------------------------------------------ stazioni collegate sulla loro frequenza
+
+    readonly WorkedPositions _worked = new();
+    string _workedLog = "";
+
+    /// <summary>Le posizioni spostate dagli spot valgono per il log aperto: con un altro log si riparte.</summary>
+    IReadOnlyList<Qso>? WorkedLog()
+    {
+        var session = _w.Session;
+        if (session == null) return null;
+        var id = session.FilePath;
+        if (id != _workedLog) { _workedLog = id; _worked.Clear(); }
+        lock (session.Log) return session.Log.ToList();
+    }
+
+    /// <summary>
+    /// Spot appena arrivato (cluster, RBN, skimmer): se la stazione è nel log e si è spostata, la band map la segue subito.
+    /// Non contano i beacon, chi lo skimmer ha sentito rispondere a un altro e i nominativi letti con incertezza.
+    /// </summary>
+    internal void NoteWorkedSpot(SpotItem s)
+    {
+        if (s.IsBeacon || s.HeardInQso || s.IsSkimmer && _skimUnsure.ContainsKey(s.Call) || !SpotAllowed(s)) return;
+        MoveWorked(s);
+    }
+
+    void MoveWorked(SpotItem s)
+    {
+        var log = WorkedLog();
+        if (log == null) return;
+        var sm = SpotMode(s);
+        // modo non dichiarato né deducibile: vale quello dell'ultimo QSO con la stazione in banda
+        var last = log.Where(q => string.Equals(q.Call, s.Call, StringComparison.OrdinalIgnoreCase) && q.Band == Band.FromKHz(s.FreqKHz)?.Name).MaxBy(q => q.TimeUtc);
+        if (last == null) return;
+        var mode = ModeForEvaluation(sm, last.Mode);
+        double off = mode == Mode.RTTY ? RttyDialOffsetKHz : 0;
+        if (_worked.Spotted(log, s.Call, mode, Math.Round(s.FreqKHz + (s.IsSkimmer ? off : 0), 2), s.Time, s.IsSkimmer ? 0 : off))
+            Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} già collegata: spostata a {s.FreqKHz:0.0} kHz ({s.Spotter})");
+    }
+
+    List<WorkedPosition> WorkedNow() => WorkedLog() is { } log
+        ? _worked.Current(log, _s.BandmapWorkedMinutes > 0 ? DateTime.UtcNow.AddMinutes(-_s.BandmapWorkedMinutes) : DateTime.MinValue) : new();
+
+    static SpotItem WorkedItem(WorkedPosition p) => new(p.FreqKHz, p.Call, "log", "", p.Time, NormalizeSpotMode(p.Mode.ToString()), SpotItem.Worked);
+
+    /// <summary>
+    /// Spot con le stazioni collegate al loro posto: una sola etichetta per stazione, banda e modo, alla frequenza del QSO
+    /// o dell'ultimo spot (spariscono gli spot delle frequenze lasciate). Con l'opzione spenta gli spot restano come sono.
+    /// </summary>
+    internal List<SpotItem> WithWorked(IEnumerable<SpotItem> spots, Func<double, bool> inRange)
+    {
+        var list = spots.ToList();
+        if (!_s.BandmapShowWorked) return list;
+        var worked = WorkedNow();
+        if (worked.Count == 0) return list;
+        var byCall = worked.ToLookup(p => p.Call + "|" + p.Band);
+        list.RemoveAll(s => !s.IsBeacon && Band.FromKHz(s.FreqKHz) is { } b
+            && byCall[s.Call.ToUpperInvariant() + "|" + b.Name].Any(p => ModeGroup(ModeForEvaluation(SpotMode(s), p.Mode)) == ModeGroup(p.Mode)));
+        list.AddRange(worked.Where(p => inRange(p.FreqKHz)).Select(WorkedItem));
+        return list;
+    }
+
+    /// <summary>«Togli…» dal menu del tasto destro: vale anche per le stazioni collegate (tornano con un QSO o uno spot nuovo).</summary>
+    internal void HideWorked(Predicate<SpotItem> match)
+    {
+        _ssbMarks.Remove(m => match(SsbItem(m)));
+        if (!_s.BandmapShowWorked) return;
+        foreach (var p in WorkedNow().Where(p => match(WorkedItem(p)))) _worked.Hide(p);
+    }
 
     /// <summary>
     /// Funzione (spot, stato, punti) → si vede? con i filtri di adesso; l'elenco dei già collegati (banda e modo) si legge
@@ -245,6 +332,13 @@ public sealed partial class AppServices
             // beacon: si va solo ad ascoltare (il nominativo non va nel campo, la trasmissione lì resta bloccata)
             SetFrequency(s.FreqKHz);
             _w.Toast($"Beacon {s.Call} su {s.FreqKHz:0.00} kHz: in ascolto");
+            return;
+        }
+        Diagnostics.Trace(LogTopic.Spots, "Band map", $"scelto {s.Call} a {s.FreqKHz:0.0} kHz");
+        if (s.IsPresence)
+        {   // una voce senza nominativo: si va ad ascoltare, il campo resta com'è
+            SetFrequency(s.FreqKHz);
+            _w.SetRunMode(false);
             return;
         }
         SetFrequency(Math.Round(s.FreqKHz + (s.IsSkimmer && s.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));

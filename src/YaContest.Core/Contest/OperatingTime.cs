@@ -41,6 +41,7 @@ public sealed class TimeLimits
     public int? MaxBandChangesPerHour { get; set; }
     /// <summary>Contatori dei cambi di banda e regola dei 10 minuti per trasmettitore (colonna radio del log) invece che per stazione.</summary>
     public bool PerTransmitter { get; set; }
+    public List<BandSession> BandSessions { get; set; } = new();
     public bool Provisional { get; set; }
     public string Notes { get; set; } = "";
     public string Source { get; set; } = "";
@@ -67,6 +68,7 @@ public sealed class TimeLimits
             TenMinuteRule = cat?.TenMinuteRule == true,
             TenMinuteIncludesMode = cat?.TenMinuteIncludesMode == true,
             MaxBandChangesPerHour = cat?.MaxBandChangesPerHour,
+            BandSessions = t?.BandSessions ?? new(),
             Provisional = t?.Provisional == true,
             Notes = t?.Notes ?? "",
             Source = r?.Source ?? "",
@@ -134,6 +136,7 @@ public sealed class TimeLimits
         if (CalendarMinutes) l.Add("Ogni minuto del contest è attività o pausa, anche prima del primo QSO e dopo l'ultimo");
         if (TenMinuteRule) l.Add("Regola dei 10 minuti: si resta su una banda" + (TenMinuteIncludesMode ? " e un modo" : "") + " almeno 10 minuti dal primo QSO" + (PerTransmitter ? " (per trasmettitore)" : ""));
         if (MaxBandChangesPerHour is int bc) l.Add($"Cambi di banda al massimo: {bc} per ora d'orologio" + (PerTransmitter ? " per trasmettitore" : ""));
+        foreach (var b in BandSessions) l.Add($"{b.Band} m: al massimo {b.MaxMinutes} minuti dal primo QSO, poi {b.PauseMinutes} minuti di pausa; un QSO su un'altra banda chiude la sessione");
         if (Provisional) l.Add("Limiti provvisori: da confermare sul regolamento ufficiale");
         return l;
     }

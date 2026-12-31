@@ -43,7 +43,7 @@ public sealed class ManualSearch
                 var l = lines[i].Trim();
                 if (l.StartsWith("### ")) { Flush(); title = h3 = Plain(l[4..]); path = chapter; line = i; }
                 else if (l.StartsWith("#### ")) { Flush(); title = Plain(l[5..]); path = h3.Length > 0 ? chapter + " › " + h3 : chapter; line = i; }
-                else if (l.Length == 0) Para();
+                else if (l.Length == 0 || l.StartsWith("```")) Para();
                 else if (Regex.IsMatch(l, @"^\|?\s*:?-{2,}[\s|:-]*$")) Para();
                 else if (l.StartsWith("|")) { Para(); blocks.Add(string.Join(" · ", l.Trim('|').Split('|').Select(x => Plain(x.Trim())))); }
                 else if (l.StartsWith("- ") || l.StartsWith("> ")) { Para(); blocks.Add(Plain(l[2..])); }

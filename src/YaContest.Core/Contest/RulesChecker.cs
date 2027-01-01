@@ -239,7 +239,8 @@ public static class RulesChecker
         // scambio
         if (r.Checks?.SerialIncreasing == true)
         {
-            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand);
+            // per banda anche se lo è solo in certe categorie: quella del corrispondente non si sa (un M/M del CQ WPX riparte da 001 su ogni banda)
+            var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand || r.Categories.Any(c => c.SerialPerBand == true));
             if (ser.Count > 0) Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).", true, ser, "Il progressivo ricevuto non cresce rispetto al QSO prima con la stessa stazione");
         }
 

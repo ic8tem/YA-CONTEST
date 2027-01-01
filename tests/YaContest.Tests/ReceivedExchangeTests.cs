@@ -63,6 +63,16 @@ public class ReceivedExchangeTests
         finally { File.Delete(f); }
     }
 
+    [Fact]
+    public void CqWpx_ProgressiviRicevutiDaUnMM_NonSonoErrori()
+    {
+        var a = Q("K3LR", "20", "599", "900"); var b = Q("K3LR", "40", "599", "12"); var c = Q("K3LR", "20", "599", "850");
+        b.TimeUtc = a.TimeUtc.AddMinutes(10); c.TimeUtc = a.TimeUtc.AddMinutes(20);
+        bool Warned(params Qso[] log) => RulesChecker.Check(Engine("CQWPXCW"), log, "SINGLE-OP ALL HIGH").Any(m => m.Contains("progressivi ricevuti"));
+        Assert.False(Warned(a, b));
+        Assert.True(Warned(a, b, c));
+    }
+
     // ------------------------------------------------------------------ Gagarin
     [Fact]
     public void Gagarin_ZonaItuUnaSola_ESigleSpeciali()

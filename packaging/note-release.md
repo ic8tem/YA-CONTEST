@@ -2,6 +2,8 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
+La 0.9.9 è una versione di prova, non pubblicata: gli aggiornamenti automatici e apt non la propongono, si installa a mano.
+
 - **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
 - **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete.
 - **Run e S&P in HF**: F1 mette in RUN, girando il VFO si passa in S&P e Ctrl+Q torna al CQ. In S&P Invio manda il tuo nominativo finché non vai nello scambio. In RUN si lavorano anche i doppi, e Alt+A mette in attesa chi ti chiama mentre lavori un altro, anche in CW e SSB.
@@ -14,11 +16,12 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 - **Orologio**: pausa in corso con l'ora da cui vale, regola dei 10 minuti e cambi di banda all'ora. L'ora del PC si controlla ogni ora, e durante la gara il PC non va in sospensione.
 - **Moltiplicatori**: in Ctrl+M le lettere dei modi fatti su ogni banda; stati, province e sezioni controllati contest per contest; puoi dare tu il paese giusto a un nominativo.
 - **WAE**: una serie di QTC completa si salva da sola, una incompleta chiede cosa farne; le righe non salvate si ritrovano alla riapertura. Un QSO già mandato non si rimanda se lo correggi.
-- **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest; anche i QTC sono condivisi.
+- **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest, e quando vietano di trasmettere sopra il log lampeggia «TX VIETATO». Nuova finestra «Postazioni in rete» (Alt+J) con messaggi (Alt+G) e nominativi da passare. Se la postazione principale si ferma un'altra prende il suo posto con «Diventa principale». Un log di un'altra gara non si unisce più da solo, CLEARLOG si dà solo dalla principale e prima fa una copia, e un avviso dice se gli orologi dei PC non vanno d'accordo. Anche i QTC sono condivisi. Aggiorna tutte le postazioni alla stessa versione.
+- **Un operatore con due PC**: il messaggio di un QSO ferma il CQ dell'altra radio.
 
 Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. I testi nuovi del manuale e delle finestre per ora sono solo in italiano.
 
-**Chi usa .rpm, Arch o Slackware** installa questa versione a mano, come le altre volte: da quella dopo ci pensa il programma. Con .deb arriva da apt.
+**Chi usa .rpm, Arch o Slackware**: l'aggiornamento automatico vale dalla versione successiva a questa.
 
 ## Scarica la versione per il tuo sistema
 

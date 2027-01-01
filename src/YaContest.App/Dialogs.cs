@@ -212,7 +212,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
-    readonly CheckBox _score, _catCheck;
+    readonly CheckBox _score, _catCheck, _remind;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -319,6 +319,8 @@ public sealed class ContestHeaderDialog : FormDialog
         _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
         _catCheck = Row("Controllo della categoria", new CheckBox { IsChecked = s.CategoryCheck, Content = "Prima dell'invio controlla i QSO fuori dalla categoria" },
             "Vale per tutti i contest. Acceso: il punteggio dichiarato nel Cabrillo è quello della categoria scelta (File › Quale categoria?). Spento: è quello di tutto il log.");
+        _remind = Row("Promemoria d'invio", new CheckBox { IsChecked = s.LogReminder, Content = "All'avvio ricordami i log ancora da mandare" },
+            "Vale per tutti i contest: dopo la gara, finché non segni «Log inviato», all'avvio compaiono la scadenza e il tempo che resta.");
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _score = Row("Invia il punteggio", new CheckBox
@@ -362,7 +364,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
-        _s.CategoryCheck = _catCheck.IsChecked == true;
+        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();

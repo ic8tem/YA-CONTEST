@@ -159,6 +159,7 @@ public sealed partial class MainWindow : Window
             Services.Start();
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
+            RemindLogs();
         };
         Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }

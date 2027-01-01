@@ -357,6 +357,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
     [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
     public string BackupFolder { get; set; } = "";
+    /// <summary>All'avvio ricorda i log di gara finiti e non ancora mandati.</summary>
+    public bool LogReminder { get; set; } = true;
     /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>
     public bool AskBeforeDelete { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>

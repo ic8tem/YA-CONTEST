@@ -57,4 +57,22 @@ public class TransmitterRulesTests
         rep = OperatingTimeCalc.Compute(TimeLimits.For(Def("CQWWCW"), MS), log, null, null, T0.AddMinutes(20), T0);
         Assert.Equal(new[] { (1, 0), (2, 0) }, rep.Transmitters.Select(t => (t.Radio, t.TenMinuteViolations)));
     }
+
+    /// <summary>EUHFC: «al massimo 10 cambi di banda e di modo per ora d'orologio, banda e modo insieme = 1 cambio».</summary>
+    [Fact]
+    public void Euhfc_ContaAncheICambiDiModo()
+    {
+        const string cat = "SINGLE-OP ALL HIGH MIXED";
+        var modes = Enumerable.Range(0, 12).Select(i => Q(i * 4, "20", mode: i % 2 == 0 ? Mode.CW : Mode.SSB)).ToList();   // 11 cambi di modo, sempre sui 20
+        var n = Assert.Single(Notes("EUHFC", cat, modes), x => x.Text.Contains("cambi di banda e di modo"));
+        Assert.True(n.Warn); Assert.StartsWith("Più di 10", n.Text);
+        var both = Enumerable.Range(0, 11).Select(i => Q(i * 5, i % 2 == 0 ? "20" : "40", mode: i % 2 == 0 ? Mode.CW : Mode.SSB)).ToList();   // 10 cambi di tutti e due insieme
+        Assert.Contains(Notes("EUHFC", cat, both), x => x.Text == "Cambi di banda e di modo entro 10 all'ora.");
+        var lim = TimeLimits.For(Def("EUHFC"), cat);
+        Assert.Contains(lim.Summary(), x => x.StartsWith("Cambi di banda e di modo al massimo: 10"));
+        Assert.Equal((11, 1), OperatingTimeCalc.Compute(lim, modes, null, null, T0.AddMinutes(50), T0).Transmitters.Select(t => (t.ChangesThisHour, t.HoursOverChangeLimit)).Single());
+        Assert.Equal(10, OperatingTimeCalc.Compute(lim, both, null, null, T0.AddMinutes(51), T0).Transmitters.Single().ChangesThisHour);
+        // dove la definizione parla solo di banda il modo resta libero
+        Assert.Contains(Notes("WWDIGI", "MULTI-OP ALL HIGH DIGI ONE", modes), x => x.Text == "Cambi di banda entro 8 all'ora.");
+    }
 }

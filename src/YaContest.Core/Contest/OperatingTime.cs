@@ -37,6 +37,7 @@ public sealed class TimeLimits
     /// <summary>Ora d'inizio UTC del contest (dalla definizione o dal testo «when»); null = sconosciuta.</summary>
     public TimeSpan? StartTimeOfDay { get; set; }
     public bool TenMinuteRule { get; set; }
+    /// <summary>Il cambio di modo conta come quello di banda, per i 10 minuti e per i cambi all'ora.</summary>
     public bool TenMinuteIncludesMode { get; set; }
     public int? MaxBandChangesPerHour { get; set; }
     /// <summary>Contatori dei cambi di banda e regola dei 10 minuti per trasmettitore (colonna radio del log) invece che per stazione.</summary>
@@ -70,7 +71,6 @@ public sealed class TimeLimits
             MaxOperatingPeriods = cat?.MaxOperatingPeriods ?? t?.MaxOperatingPeriods,
             CalendarMinutes = t?.CalendarMinutes == true,
             TenMinuteRule = cat?.TenMinuteRule == true,
-            TenMinuteIncludesMode = cat?.TenMinuteIncludesMode == true,
             MaxBandChangesPerHour = cat?.MaxBandChangesPerHour,
             BandSessions = t?.BandSessions ?? new(),
             Provisional = t?.Provisional == true,
@@ -87,6 +87,7 @@ public sealed class TimeLimits
         var tx = cat?.Transmitter?.ToUpperInvariant();
         var mult = MultiOp.InterlockDefinition.MultStation(def.Id, cat?.Id);
         l.TxRules = cat == null ? null : MultiOp.InterlockDefinition.For(def, cabrilloCategory, cat);
+        l.TenMinuteIncludesMode = l.TxRules?.ModeIsChange == true;
         l.MultFreeOfTimes = mult.FreeOfTimes;
         l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || mult.Allowed || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc) ?? StartFromWhen(def.When);
@@ -142,7 +143,7 @@ public sealed class TimeLimits
         if (MaxOperatingPeriods is int mp) l.Add($"Periodi di attività al massimo: {mp}");
         if (CalendarMinutes) l.Add("Ogni minuto del contest è attività o pausa, anche prima del primo QSO e dopo l'ultimo");
         if (TenMinuteRule) l.Add("Regola dei 10 minuti: si resta su una banda" + (TenMinuteIncludesMode ? " e un modo" : "") + " almeno 10 minuti dal primo QSO" + (PerTransmitter ? " (per trasmettitore)" : ""));
-        if (MaxBandChangesPerHour is int bc) l.Add($"Cambi di banda al massimo: {bc} per ora d'orologio" + (PerTransmitter ? " per trasmettitore" : ""));
+        if (MaxBandChangesPerHour is int bc) l.Add($"Cambi di banda{(TenMinuteIncludesMode ? " e di modo" : "")} al massimo: {bc} per ora d'orologio" + (PerTransmitter ? " per trasmettitore" : ""));
         foreach (var b in BandSessions) l.Add($"{b.Band} m: al massimo {b.MaxMinutes} minuti dal primo QSO, poi {b.PauseMinutes} minuti di pausa; un QSO su un'altra banda chiude la sessione");
         if (Provisional) l.Add("Limiti provvisori: da confermare sul regolamento ufficiale");
         return l;
@@ -455,36 +456,35 @@ public static class OperatingTimeCalc
         foreach (var g in qsos.Where(q => !q.IsDupe).GroupBy(q => !lim.PerTransmitter ? 0 : lim.TxRules?.TxGroupOf(q.Radio) ?? q.Radio).OrderBy(g => g.Key))
         {
             var list = g.OrderBy(q => q.TimeUtc).ToList();
-            string Key(Qso q) => lim.TenMinuteIncludesMode ? q.Band + "|" + q.Mode : q.Band;
+            bool Same(Qso a, Qso b) => a.Band == b.Band && (!lim.TenMinuteIncludesMode || MultiOp.InterlockEngine.SameMode(a.Mode, b.Mode));
             var st = new TxBandStatus { Radio = g.Key, MaxChangesPerHour = lim.MaxBandChangesPerHour };
             bool tenMin = lim.TenMinuteRule && !(lim.MultFreeOfTimes && g.Key == 2);
-            string? cur = null; DateTime since = default; string? prevBand = null;
+            Qso? cur = null, prev = null;
             var perHour = new Dictionary<DateTime, int>();
             foreach (var q in list)
             {
-                var k = Key(q);
-                if (cur == null) { cur = k; since = q.TimeUtc; }
-                else if (k != cur)
+                if (cur == null) cur = q;
+                else if (!Same(cur, q))
                 {
-                    if (tenMin && (q.TimeUtc - since).TotalMinutes < 10) st.TenMinuteViolations++;
-                    else { cur = k; since = q.TimeUtc; }
+                    if (tenMin && (q.TimeUtc - cur.TimeUtc).TotalMinutes < 10) st.TenMinuteViolations++;
+                    else cur = q;
                 }
-                if (prevBand != null && q.Band != prevBand)
+                if (prev != null && !Same(prev, q))
                 {
                     var h = new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc);
                     perHour[h] = perHour.GetValueOrDefault(h) + 1;
                 }
-                prevBand = q.Band;
+                prev = q;
             }
             var lastQ = list[^1];
-            st.Band = lastQ.Band; st.Mode = lastQ.Mode; st.SinceUtc = since;
-            if (tenMin) st.FreeChangeAtUtc = since.AddMinutes(10);
+            st.Band = lastQ.Band; st.Mode = lastQ.Mode; st.SinceUtc = cur!.TimeUtc;
+            if (tenMin) st.FreeChangeAtUtc = cur.TimeUtc.AddMinutes(10);
             st.ChangesThisHour = perHour.GetValueOrDefault(hourStart);
             if (lim.MaxBandChangesPerHour is int mx) st.HoursOverChangeLimit = perHour.Count(kv => kv.Value > mx);
             rep.Transmitters.Add(st);
             var who = lim.PerTransmitter ? $"Trasmettitore {g.Key}: " : "";
-            if (st.TenMinuteViolations > 0) rep.Warnings.Add($"{who}{st.TenMinuteViolations} QSO su un'altra banda prima dei 10 minuti.");
-            if (st.HoursOverChangeLimit > 0) rep.Warnings.Add($"{who}più di {lim.MaxBandChangesPerHour} cambi di banda in {st.HoursOverChangeLimit} ore d'orologio.");
+            if (st.TenMinuteViolations > 0) rep.Warnings.Add($"{who}{st.TenMinuteViolations} QSO su un'altra banda{(lim.TenMinuteIncludesMode ? " o in un altro modo" : "")} prima dei 10 minuti.");
+            if (st.HoursOverChangeLimit > 0) rep.Warnings.Add($"{who}più di {lim.MaxBandChangesPerHour} cambi di banda{(lim.TenMinuteIncludesMode ? " e di modo" : "")} in {st.HoursOverChangeLimit} ore d'orologio.");
         }
     }
 }

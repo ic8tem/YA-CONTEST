@@ -60,7 +60,8 @@ public static class RulesChecker
     /// <summary>I QSO di ogni trasmettitore, in ordine di tempo: run e mult, TX1 e TX2 hanno tempi e cambi di banda ciascuno per conto suo.</summary>
     static IEnumerable<IGrouping<int, Qso>> PerTx(IEnumerable<Qso> log, InterlockRules? rules) => log.OrderBy(q => q.TimeUtc).GroupBy(q => rules?.TxGroupOf(q.Radio) ?? 1);
 
-    static bool SameSlot(Qso a, Qso b) => a.Band == b.Band;
+    /// <summary>Stessa banda, e stesso modo dove la definizione conta anche i cambi di modo (EUHFC, IARU HF multi, LZ DX multi).</summary>
+    static bool SameSlot(Qso a, Qso b, InterlockRules? rules) => a.Band == b.Band && (rules?.ModeIsChange != true || InterlockEngine.SameMode(a.Mode, b.Mode));
 
     /// <summary>Violazioni della regola dei 10 minuti: QSO su un'altra banda prima di 10 minuti dal primo QSO sulla banda corrente.</summary>
     /// <param name="rules">Regole della categoria (trasmettitori, minuti, stazione mult libera); null = un solo trasmettitore e 10 minuti.</param>
@@ -74,7 +75,7 @@ public static class RulesChecker
             Qso? first = null;   // primo QSO sulla banda corrente
             foreach (var q in tx)
             {
-                if (first != null && SameSlot(first, q)) continue;
+                if (first != null && SameSlot(first, q, rules)) continue;
                 if (first != null && q.TimeUtc - first.TimeUtc < min) bad.Add(q);
                 else first = q;
             }
@@ -82,7 +83,7 @@ public static class RulesChecker
         return bad.OrderBy(q => q.TimeUtc).ToList();
     }
 
-    /// <summary>Ore d'orologio in cui un trasmettitore ha più cambi di banda di <paramref name="max"/>.</summary>
+    /// <summary>Ore d'orologio in cui un trasmettitore ha più cambi di banda di <paramref name="max"/>; banda e modo cambiati insieme sono un cambio solo.</summary>
     public static List<(DateTime Hour, int Changes, int Tx)> BandChangesOver(IReadOnlyList<Qso> log, int max, InterlockRules? rules = null)
     {
         var perHour = new Dictionary<(DateTime Hour, int Tx), int>();
@@ -91,7 +92,7 @@ public static class RulesChecker
             Qso? prev = null;
             foreach (var q in tx)
             {
-                if (prev != null && !SameSlot(prev, q))
+                if (prev != null && !SameSlot(prev, q, rules))
                 {
                     var k = (new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc), tx.Key);
                     perHour[k] = perHour.GetValueOrDefault(k) + 1;
@@ -242,12 +243,13 @@ public static class RulesChecker
         {
             var ten = TenMinuteViolations(valid, tx);
             var rule = $"Regola dei {tx.MinTimeOnBand.TotalMinutes:0} minuti";
-            Add(ten.Count == 0 ? rule + " rispettata." : $"{rule}: {ten.Count} QSO su un'altra banda prima dei {tx.MinTimeOnBand.TotalMinutes:0} minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).", ten.Count > 0, ten, rule + ": cambio di banda troppo presto");
+            Add(ten.Count == 0 ? rule + " rispettata." : $"{rule}: {ten.Count} QSO su un'altra banda{(tx.ModeIsChange ? " o in un altro modo" : "")} prima dei {tx.MinTimeOnBand.TotalMinutes:0} minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).", ten.Count > 0, ten, rule + $": cambio di banda{(tx.ModeIsChange ? " o di modo" : "")} troppo presto");
         }
         if (tx != null && tx.MaxBandChangesPerClockHour is > 0 and var mx)
         {
             var over = BandChangesOver(valid, mx, tx);
-            Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h{(tx.LogsTransmitter ? $" TX{o.Tx}" : "")}: {o.Changes}"))}).", over.Count > 0);
+            var what = tx.ModeIsChange ? "di banda e di modo" : "di banda";
+            Add(over.Count == 0 ? $"Cambi {what} entro {mx} all'ora." : $"Più di {mx} cambi {what} in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h{(tx.LogsTransmitter ? $" TX{o.Tx}" : "")}: {o.Changes}"))}).", over.Count > 0);
         }
 
         // scambio

@@ -198,7 +198,13 @@ public sealed partial class AppServices
         return best;
     }
 
-    /// <summary>Ctrl+Su/Giù: spot precedente o successivo sulla banda, saltando doppi e modi fuori contest.</summary>
+    /// <summary>Lo spot per <see cref="OneSpot"/>.</summary>
+    internal SpotPlace SpotPlaceOf(SpotItem s) => new(s.FreqKHz, SpotMode(s), s.Time, SourceOf(s), s.IsBeacon, s.IsSkimmer && _skimUnsure.ContainsKey(s.Call));
+
+    /// <summary>«forse PY2ABC»: il nominativo spottato è quasi di sicuro sbagliato.</summary>
+    bool Suspect(SpotItem s) => _s.BandmapOneSpot && BustedHint(s) is { Length: > 0 };
+
+    /// <summary>Ctrl+Su/Giù: spot precedente o successivo sulla banda, saltando doppi, spot «forse…» e modi fuori contest.</summary>
     public void NextSpot(int dir)
     {
         if (QsyBlockedByTx()) return;
@@ -209,7 +215,7 @@ public sealed partial class AppServices
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
         var visible = SpotVisibility();   // i filtri della band map valgono anche qui
-        var next = cand.FirstOrDefault(x => x.IsPresence || SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts));
+        var next = cand.FirstOrDefault(x => x.IsPresence || SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts) && !Suspect(x));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
     }

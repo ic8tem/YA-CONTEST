@@ -1409,6 +1409,7 @@ public sealed class QsoEditDialog : FormDialog
     /// <summary>Ora e frequenza illeggibili non si ignorano: la finestra resta aperta e dice cosa non va. Un campo non toccato resta com'è.</summary>
     protected override string? Check()
     {
+        if (QsoEdit.Conflict(_orig, _s.Log.FirstOrDefault(x => x.Id == _orig.Id)) is { } other) return other;
         if (_time.Text != _time0) { if (QsoEdit.Time(_time.Text, _orig.TimeUtc) is not DateTime t) return "Ora non valida: scrivila come 2026-10-24 18:05 (con la sola ora, 18:05, resta la data di prima)."; _q.TimeUtc = t; }
         else _q.TimeUtc = _orig.TimeUtc;
         if (_freq.Text != _freq0) { if (QsoEdit.Freq(_freq.Text, _orig.Band, _s.Def.Bands) is not { } f) return "Frequenza non valida: scrivila in kHz (14025.0) o in MHz (14.025), dentro una banda."; _q.FreqKHz = f.KHz; _q.Band = f.Band; }

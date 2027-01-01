@@ -1,0 +1,66 @@
+// YA-CONTEST — GPL-3.0-or-later
+// QSO arrivati dalle altre postazioni riportati nel log locale, e log locale riallineato quando si riaccende il collegamento.
+using YaContest.Core.Model;
+
+namespace YaContest.Core.MultiOp;
+
+/// <summary>
+/// Tiene il log locale uguale a quello condiviso (<see cref="QtcShare"/> fa lo stesso coi QTC). Il log locale si tocca solo con le
+/// funzioni date; tutti i metodi vanno chiamati sul thread di quel log (l'interfaccia).
+/// </summary>
+public sealed class QsoShare
+{
+    readonly PeerLog _shared;
+    readonly Func<IReadOnlyList<Qso>> _local;
+    readonly Action<Qso> _add, _update;
+    readonly Action<long> _delete, _forgetUndo;
+    readonly Func<bool>? _current;
+
+    /// <param name="add">Aggiunge il QSO al log locale e gli dà l'Id.</param>
+    /// <param name="forgetUndo">Il QSO con questo Id torna con un numero nuovo: l'annulla non deve più toccarlo.</param>
+    /// <param name="current">Falso da quando si è aperto un altro log: i QSO ancora in coda non si scrivono più (entrano riaprendo questo).</param>
+    public QsoShare(PeerLog shared, Func<IReadOnlyList<Qso>> local, Action<Qso> add, Action<Qso> update, Action<long> delete, Action<long> forgetUndo, Func<bool>? current = null)
+    { _shared = shared; _local = local; _add = add; _update = update; _delete = delete; _forgetUndo = forgetUndo; _current = current; }
+
+    /// <summary>
+    /// Prima di accendere il collegamento. I QSO ricevuti che non erano ancora entrati nel log (programma chiuso di colpo, log
+    /// sostituito) ci entrano adesso: la rete non li rimanda. Poi quelli del log che la rete non conosce si registrano.
+    /// </summary>
+    public void Start()
+    {
+        foreach (var r in _shared.Snapshot())
+        {
+            // legame con un QSO che non c'è, o col numero passato a un altro (log sostituito con una copia)
+            if (_shared.LocalIdOf(r.Gid) is long id && (Find(id) is not { } q || r.Qso != null && q.Call != r.Qso.Call && q.TimeUtc != r.Qso.TimeUtc)) _shared.Unbind(r.Gid);
+            if (!r.Deleted && _shared.LocalIdOf(r.Gid) == null || _shared.IsPending(r.Gid)) Remote(r.Gid);
+        }
+        foreach (var q in _local().ToList())
+            if (_shared.GidOf(q.Id) == null) _shared.RecordLocal(PeerChangeKind.Added, q, q.Id, found: true);
+    }
+
+    Qso? Find(long id) => _local().FirstOrDefault(x => x.Id == id);
+
+    /// <summary>È cambiato il QSO condiviso <paramref name="gid"/>: il log locale prende la sua versione di adesso. Falso se quel log non è più aperto.</summary>
+    public bool Remote(string gid)
+    {
+        if (_current?.Invoke() == false) return false;
+        // si guarda lo stato di adesso e non quello del messaggio: nel frattempo il QSO può essere cambiato ancora
+        if (_shared.Get(gid) is not { } r) return true;
+        var local = _shared.LocalIdOf(gid); var here = local is long l ? Find(l) : null;
+        if (r.Deleted || r.Qso is not { } q) { if (here != null) _delete(here.Id); }
+        else
+        {
+            // già nel log ma senza legame, o col legame a un identificativo unito a questo
+            if (here == null && _local().FirstOrDefault(x => PeerLog.SameQso(x, q) && (_shared.GidOf(x.Id) is not { } g || _shared.Get(g) is { Deleted: true })) is { } twin)
+            { here = twin; _shared.Bind(gid, twin.Id); }
+            if (here != null) { q.Id = here.Id; if (!QsoEdit.Same(here, q)) _update(q); }
+            else
+            {
+                if (local is long was) _forgetUndo(was);   // tornato dopo una cancellazione: prende un numero nuovo
+                _add(q); _shared.Bind(gid, q.Id);
+            }
+        }
+        _shared.Settle(gid, r);
+        return true;
+    }
+}

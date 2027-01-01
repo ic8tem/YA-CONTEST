@@ -644,13 +644,15 @@ public sealed class PeerLink : IDisposable
         switch (e.T)
         {
             case PeerProtocol.QsoMsg:
-                if (e.Body<PeerProtocol.QsoBody>()?.Rec is { } rec && ApplyRemote(rec))
-                    Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = rec }, conn);
+                if (e.Body<PeerProtocol.QsoBody>()?.Rec is not { } rec) break;
+                var send = ApplyRemote(rec);
+                // il record è rimasto com'era: a chi l'ha mandato non serve; se è stato unito a un altro lo deve sapere
+                bool same = send.Count == 1 && send[0].Gid == rec.Gid && send[0].Rev == rec.Rev;
+                foreach (var r in send) Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }, same ? conn : null);
                 break;
             case PeerProtocol.Sync:
                 if (e.Body<PeerProtocol.SyncBody>() is not { } sb) break;
-                foreach (var r in sb.Records)
-                    if (ApplyRemote(r)) Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }, conn);
+                foreach (var r in sb.Records.SelectMany(ApplyRemote)) Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }, conn);   // a chi si collega va tutto il log, qui sotto
                 if (sb.Final)
                 {
                     await SendSnapshotAsync(conn).ConfigureAwait(false);
@@ -696,7 +698,7 @@ public sealed class PeerLink : IDisposable
 
     async Task SendSnapshotAsync(PeerConnection conn)
     {
-        var all = Log.Snapshot();
+        var all = Log.Snapshot().OrderBy(r => r.Deleted).ToList();   // prima i vivi: un QSO che ha cambiato identificativo si lega, non si cancella e rimette
         int chunk = Math.Max(1, Options.SyncChunk);
         for (int i = 0; i < all.Count || i == 0; i += chunk)
         {
@@ -707,15 +709,14 @@ public sealed class PeerLink : IDisposable
         }
     }
 
-    /// <summary>Applica un record remoto e solleva l'evento. Vero se il log locale è cambiato (anche solo la lapide).</summary>
-    bool ApplyRemote(SharedQso rec)
+    /// <summary>Applica un record remoto e solleva l'evento. Restituisce i record cambiati qui (anche solo le lapidi).</summary>
+    List<SharedQso> ApplyRemote(SharedQso rec)
     {
-        var before = Log.Get(rec.Gid);
-        var ch = Log.Apply(rec);
-        if (ch != null) Raise(QsoChanged, ch);
-        var after = Log.Get(rec.Gid);
-        return after != null && (before == null || before.Rev != after.Rev || before.Editor != after.Editor);
+        var changed = new List<SharedQso>();
+        if (Log.Apply(rec, changed) is { } ch) { _changes++; Raise(QsoChanged, ch); }
+        return changed;
     }
+    int _changes;   // QSO cambiati nel log locale dalla rete
 
     // ===================== client =====================
 
@@ -770,7 +771,8 @@ public sealed class PeerLink : IDisposable
     async Task<bool> RunClientConnectionAsync(PeerConnection conn, CancellationToken ct)
     {
         bool synced = false;
-        int syncChanges = 0;
+        int changes0 = _changes;
+        var merged = new Dictionary<string, SharedQso>();   // QSO uniti qui: una principale con la versione vecchia non lo fa da sola
         await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
         StationStatus self;
         lock (_lock) self = _self.Clone();
@@ -820,17 +822,26 @@ public sealed class PeerLink : IDisposable
                         _refused = e.Body<PeerProtocol.ErrorBody>()?.Text ?? "";
                         return synced;
                     case PeerProtocol.QsoMsg:
-                        if (_joined && e.Body<PeerProtocol.QsoBody>()?.Rec is { } rec) ApplyRemote(rec);   // quelli di prima arrivano con la sincronizzazione
+                        if (_joined && e.Body<PeerProtocol.QsoBody>()?.Rec is { } rec)   // quelli di prima arrivano con la sincronizzazione
+                        {
+                            var ch = ApplyRemote(rec);
+                            if (ch.Count > 1) foreach (var r in ch) await conn.SendAsync(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }).ConfigureAwait(false);
+                        }
                         break;
                     case PeerProtocol.Sync:
                         if (e.Body<PeerProtocol.SyncBody>() is not { } sb) break;
-                        foreach (var r in sb.Records) { var ch = Log.Apply(r); if (ch != null) { syncChanges++; Raise(QsoChanged, ch); } }
+                        foreach (var r in sb.Records)
+                        {
+                            if (merged.TryGetValue(r.Gid, out var mine) && !mine.IsNewerThan(r)) merged.Remove(r.Gid);   // lo sa già
+                            if (ApplyRemote(r) is { Count: > 1 } ch) foreach (var x in ch) if (x.Gid != r.Gid || x.Rev != r.Rev) merged[x.Gid] = x;
+                        }
                         if (sb.Final && !synced)
                         {
                             synced = true; conn.Synced = true; IsConnected = true;
+                            foreach (var r in merged.Values.OrderBy(r => r.Deleted)) await conn.SendAsync(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }).ConfigureAwait(false);
                             while (_chatQueue.TryDequeue(out var m)) await conn.SendAsync(PeerProtocol.Chat, m).ConfigureAwait(false);
                             SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog);
-                            Raise(SyncCompleted, syncChanges);
+                            Raise(SyncCompleted, _changes - changes0);
                         }
                         break;
                     case PeerProtocol.QtcMsg:

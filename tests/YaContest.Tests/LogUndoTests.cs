@@ -56,13 +56,7 @@ public class LogUndoTests
         PeerLog pa = new("RUN1"), pb = new("MULT1");
         void Send(PeerChangeKind k, Qso q)
         {
-            if (pb.Apply(pa.RecordLocal(k, k == PeerChangeKind.Deleted ? null : q, q.Id)) is not { } c) return;
-            b.FromNetwork(() =>
-            {
-                if (c.Kind == PeerChangeKind.Deleted) b.Delete(c.LocalId!.Value);
-                else if (c.LocalId is long id && b.Log.Any(x => x.Id == id)) { c.Qso!.Id = id; b.Update(c.Qso); }
-                else { b.Add(c.Qso!); pb.Bind(c.Gid, c.Qso!.Id); }
-            });
+            if (pb.Apply(pa.RecordLocal(k, k == PeerChangeKind.Deleted ? null : q, q.Id)) is { } c) QsoShareTests.Share(pb, b).Remote(c.Gid);
         }
         void Undo() { Assert.True(a.Undo()); var u = a.Undone!.Value; Send(u.Removed ? PeerChangeKind.Deleted : PeerChangeKind.Updated, u.Q); }
         b.Add(Q("G3AAA", 0));

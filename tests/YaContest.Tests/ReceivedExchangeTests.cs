@@ -74,4 +74,19 @@ public class ReceivedExchangeTests
         Assert.Equal("Zona ITU 8", Assert.Single(log[0].NewMults));
         Assert.Equal("08", log[0].RcvdExch[1]);
     }
+
+    // ------------------------------------------------------------------ confronto fra log
+    [Theory]
+    [InlineData("NF", "NL", QsoVerdict.Good)]
+    [InlineData("NL", "NF", QsoVerdict.Good)]
+    [InlineData("ON", "NL", QsoVerdict.BadExchange)]
+    [InlineData("LB", "NL", QsoVerdict.BadExchange)]        // nell'ARRL DX Labrador è un'altra voce
+    public void ConfrontoLog_SigleEquivalenti(string written, string sent, QsoVerdict want)
+    {
+        static StationLog L(string call, string q) => LogFolder.FromCabrillo($"START-OF-LOG: 3.0\nCONTEST: ARRL-DX-CW\nCALLSIGN: {call}\n{q}END-OF-LOG:\n");
+        var a = L("IC8TEM", $"QSO: 14025 CW 2026-02-21 0001 IC8TEM 599 100 VO1AA 599 {written}\n");
+        var b = L("VO1AA", $"QSO: 14025 CW 2026-02-21 0001 VO1AA 599 {sent} IC8TEM 599 100\n");
+        var r = CrossCheck.Run(Def("ARRLDXCW"), SimWorld.Instance.Cty, new[] { a, b });
+        Assert.Equal(want, r.Single(x => x.Log.Call == "IC8TEM").Qsos.Single().Verdict);
+    }
 }

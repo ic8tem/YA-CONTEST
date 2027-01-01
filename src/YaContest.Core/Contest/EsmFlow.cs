@@ -14,8 +14,9 @@ namespace YaContest.Core.Contest;
 /// <param name="AnsweredCall">Nominativo a cui si è già mandato qualcosa; "" se non ancora. Vale solo se è la stessa stazione di <paramref name="Call"/>.</param>
 /// <param name="InExchange">Il cursore è in un campo dello scambio.</param>
 /// <param name="WorkDupes">In RUN un doppio si lavora come gli altri (spesso chi richiama non ha il QSO nel suo log).</param>
+/// <param name="B4Key">Tasto con «QSO B4».</param>
 /// <param name="Force">Ctrl+Invio: con lo scambio completo si saluta e si registra comunque, anche un doppio.</param>
-public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false, bool WorkDupes = false);
+public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false, bool WorkDupes = false, int B4Key = 7);
 
 /// <summary>Messaggi da mandare (tasti F, nell'ordine), se si registra e se il cursore passa allo scambio.</summary>
 public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = false)
@@ -39,7 +40,7 @@ public static class EsmFlow
                 : s.Complete && (s.InExchange || s.Force) ? new(new[] { 2 }, Log: true)
                 : new(new[] { 4 });
         if (call.Length == 0) return new(new[] { 1 });                       // CQ
-        if (s.Dupe && !s.WorkDupes && !(s.Force && s.Complete)) return new(new[] { 6 });   // QSO B4
+        if (s.Dupe && !s.WorkDupes && !(s.Force && s.Complete)) return new(new[] { s.B4Key });   // QSO B4
         if (!received)
             return answered && s.InExchange && Same(call, s.AnsweredCall)
                 ? new(new[] { 8 })                                           // ho già risposto e manca il rapporto: AGN
@@ -58,6 +59,20 @@ public static class MacroActions
     public static bool HasLog(string? text) => text != null && LogRx.IsMatch(text);
     /// <summary>Testo da trasmettere, senza {LOG} e senza gli spazi che lo separavano.</summary>
     public static string WithoutLog(string text) => LogRx.Replace(text, "");
+    /// <summary>Il primo tasto F1–F12 con questa parola, o <paramref name="fallback"/>.</summary>
+    public static int KeyWith(string word, int fallback, Func<int, string?> text)
+    {
+        for (int k = 1; k <= 12; k++) if (text(k)?.Contains(word, StringComparison.OrdinalIgnoreCase) == true) return k;
+        return fallback;
+    }
+
+    /// <summary>Scambia due tasti rimasti com'erano di serie; se uno dei due è stato cambiato non tocca niente.</summary>
+    public static bool SwapIfDefault<T>(IDictionary<string, T> d, string a, string b, Func<T, bool> oldA, Func<T, bool> oldB)
+    {
+        if (!d.TryGetValue(a, out var x) || !d.TryGetValue(b, out var y) || !oldA(x) || !oldB(y)) return false;
+        d[a] = y; d[b] = x; return true;
+    }
+
     /// <summary>Messaggio vocale: accende o spegne {LOG} nel suo testo.</summary>
     public static string SetLog(string? text, bool on) => on ? (HasLog(text) ? text! : ((text ?? "").Trim() + " {LOG}").Trim()) : WithoutLog(text ?? "").Trim();
 }

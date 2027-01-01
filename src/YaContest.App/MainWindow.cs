@@ -393,6 +393,7 @@ public sealed partial class MainWindow : Window
             Item("Non contare / conta di nuovo il QSO selezionato (X-QSO)", ToggleXQso),
             (askDel = Item(AskDelLabel(), () => { _s.AskBeforeDelete = !_s.AskBeforeDelete; _s.Save(); askDel!.Header = AskDelLabel(); })),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
+            Item("Metti in attesa il nominativo scritto", StackEntry, G(Key.A, KeyModifiers.Alt)),
         };
         MenuItem? rowsItem = null, mapItem = null;
         string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
@@ -484,7 +485,7 @@ public sealed partial class MainWindow : Window
         var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
         left.Children.Add(wrap);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
-        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec);
+        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar);
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
         ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
         _infoDec.PointerPressed += (_, _) => { if (_decCall.Length > 0) PutText(_decCall); };
@@ -498,7 +499,6 @@ public sealed partial class MainWindow : Window
             _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
             // tasto destro: impostazioni di quella macro (CW, RTTY o messaggio vocale secondo il modo)
             _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacroPopup(k); };
-            ToolTip.SetTip(_fk[i], "Tasto destro: modifica la macro");
             _fkeys.Children.Add(_fk[i]);
         }
         Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
@@ -1190,12 +1190,8 @@ public sealed partial class MainWindow : Window
         _meInfo.Text = _session == null ? "" : $"{_session.Me.Call} {_session.Me.Locator}".Trim().ToUpperInvariant();
         var sk = CurrentBand + "|" + _mode + "|" + (_session?.Log.Count ?? 0);
         if (sk != _sentInfoKey) { _sentInfoKey = sk; UpdateSentInfo(); }
-        if (Stack.Count > 0)
-        {
-            // chi aspettava sentiva questa frequenza, in RTTY: altrove la coda non vale più
-            if (_mode != Mode.RTTY) { Stack.Clear(); _digital.ShowStack(); }
-            else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
-        }
+        // chi aspettava sentiva questa frequenza, in questo modo: altrove la coda non vale più
+        if (Stack.Check(_freqKHz, _mode, _run) is { } gone) { ShowStack(); Toast(gone + ": tolti i nominativi in attesa"); }
         CheckCqMove(); CheckStationMove();
         Services?.RadioMoved();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
@@ -1225,12 +1221,7 @@ public sealed partial class MainWindow : Window
         var rs = Services?.RadioStatus ?? "";
         int cut = rs.IndexOf(" · ", StringComparison.Ordinal);
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
-        for (int i = 0; i < 12; i++)
-        {
-            var key = $"{MacroGroup()}.F{i + 1}";
-            var label = MacroGroup() == "SSB" ? _s.Voice.GetValueOrDefault($"F{i + 1}")?.Label : _s.Macros.GetValueOrDefault(key);
-            _fk[i].Content = $"F{i + 1} {Short(label)}";
-        }
+        ShowFKeys();
         SetBandStatus(_lastEv);
         ShowEsm();
     }
@@ -1321,15 +1312,21 @@ public sealed partial class MainWindow : Window
         _ = w.ShowDialog(this);
     }
 
-    void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
+    void OpenMacros(int key, bool run = true) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key, run).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
 
-    /// <summary>Tasto destro su una macro: popup di quella sola macro; «Tutte le macro…» apre la finestra completa.</summary>
+    /// <summary>Tasto destro su una macro: popup di quella sola macro, nella serie in uso; «Tutte le macro…» apre la finestra completa.</summary>
     async void OpenMacroPopup(int key)
     {
-        var p = new MacroPopup(_s, MacroGroup(), key);
-        await p.ShowDialog(this);
-        RefreshRadio();
-        if (p.WantAll) OpenMacros(key);
+        bool run = _run || key > 12;   // i messaggi dei QTC sono una serie sola
+        while (true)
+        {
+            var p = new MacroPopup(_s, MacroGroup(), key, run);
+            await p.ShowDialog(this);
+            RefreshRadio();
+            if (p.WantRun) { run = true; continue; }
+            if (p.WantAll) OpenMacros(key, run);
+            return;
+        }
     }
 
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
@@ -1793,14 +1790,14 @@ public sealed partial class MainWindow : Window
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
         if (!keep) Wipe(); else ClearSerialReservation();
-        // RTTY in RUN: tocca al prossimo dei nominativi in attesa
+        // in RUN tocca al prossimo dei nominativi in attesa: va nel campo, non si trasmette niente
         Stack.Remove(q.Call);
-        if (!keep && _run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
-        _digital.ShowStack();
+        if (!keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
+        ShowStack();
     }
 
-    // ------------------------------------------------------------------ nominativi in attesa (call stacking, RTTY)
-    /// <summary>Stazioni che hanno risposto mentre se ne lavorava un'altra: Ctrl+clic nel testo ricevuto le mette in attesa.</summary>
+    // ------------------------------------------------------------------ nominativi in attesa (call stacking)
+    /// <summary>Stazioni che hanno risposto mentre se ne lavorava un'altra: Alt+A, o Ctrl+clic nel testo ricevuto, le mette in attesa.</summary>
     public YaContest.Core.Contest.CallStack Stack { get; } = new();
 
     /// <summary>Valutazione di un nominativo adesso, su questa banda e in questo modo (null se non si può).</summary>
@@ -1822,19 +1819,26 @@ public sealed partial class MainWindow : Window
     {
         call = call.Trim().ToUpperInvariant();
         if (string.Equals((_call.Text ?? "").Trim(), call, StringComparison.OrdinalIgnoreCase)) { Toast($"{call} è già nel campo"); return; }
-        if (SkipQueued(call)) { Toast($"{call}: già collegato, non va in attesa"); return; }
-        if (Stack.Add(call, _freqKHz)) { _digital.ShowStack(); if (IsDupeNow(call)) Toast($"{call} in attesa: già collegato su questa banda"); }
-        else Toast(Stack.Calls.Contains(call) ? $"{call} è già in attesa" : $"«{call}» non è un nominativo");
+        StackAdd(call);
+    }
+
+    bool StackAdd(string call)
+    {
+        if (SkipQueued(call)) { Toast($"{call}: già collegato, non va in attesa"); return false; }
+        if (!Stack.Add(call, _freqKHz)) { Toast(Stack.Calls.Contains(call) ? $"{call} è già in attesa" : $"«{call}» non è un nominativo"); return false; }
+        ShowStack();
+        if (IsDupeNow(call)) Toast($"{call} in attesa: già collegato su questa banda");
+        return true;
     }
 
     /// <summary>
-    /// Fine del QSO in RUN: «TU» e registrazione. In RTTY, se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
+    /// Fine del QSO in RUN: «TU» e registrazione. In RTTY (in CW se scelto nelle impostazioni), se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
     /// prossimo col suo scambio («DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ»), senza rifare il CQ.
     /// </summary>
     void FinishRunQso(bool force, params int[] keys) => WithSerial(() =>
     {
         var done = EntryCall;
-        var next = _run && _mode == Mode.RTTY && _session?.ReadOnly != true ? Stack.Calls.FirstOrDefault(c => c != done && !SkipQueued(c)) : null;
+        var next = _run && TuNow && _session?.ReadOnly != true ? Stack.Calls.FirstOrDefault(c => c != done && !SkipQueued(c)) : null;
         if (next == null) { SendThenLog(() => SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys), force); return; }
         if (_txWait) return;
         int mine = NextNr(CurrentBand);
@@ -2038,7 +2042,7 @@ public sealed partial class MainWindow : Window
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
                 if (PauseHold()) { e.Handled = true; break; }
-                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { 5, 2 }, Expand("!")));
+                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { Vk(5), Vk(2) }, Expand("!")));
                 _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus or Key.Add when _s.EnterMode == "ct": if (!PauseHold()) PlusKey(); e.Handled = true; break;
@@ -2167,8 +2171,6 @@ public sealed partial class MainWindow : Window
         EsmEnter(force);
     }
 
-    string Macro(int k) => _s.Macros.GetValueOrDefault($"{MacroGroup()}.F{k}") ?? "";
-
     // ------------------------------------------------------------------ CQ automatico (RPT / NORPT come QARTest)
     bool _rpt, _cqLoop;
     DispatcherTimer? _rptTimer;
@@ -2213,16 +2215,16 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
-        if (!fromLoop && k == 1) NoteCq();
+        if (!fromLoop && k == 1 && MacroSeries.F1CallsCq(_run, SpText(1))) NoteCq();
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
         if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
         {   // in fonia il numero lo dice l'operatore: glielo si mostra
-            var r = Services?.HasVoice(2, "") == true ? Services.PlayVoice(2, "") : null;
+            var r = Services?.HasVoice(Vk(2), "") == true ? Services.PlayVoice(Vk(2), "") : null;
             _txLine.Text = EntryLine.RepeatLabel(_session!.Engine, last); return r;
         }
-        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return NoteTx(Services?.PlayVoice(k, Expand("!"))); }
+        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.VoiceFor(Vk(k))?.Label}"; return NoteTx(Services?.PlayVoice(Vk(k), Expand("!"))); }
         if (text.Contains("{WIPE}")) { Wipe(); return null; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return null; }
         return SendMacro(text, repeat: k is not (1 or 3));

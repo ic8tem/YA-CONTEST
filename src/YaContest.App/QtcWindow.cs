@@ -35,6 +35,7 @@ public sealed class QtcWindow : Window
     readonly Button _next = new() { Content = "Altra serie", FontSize = 12 };
     int _left;
     readonly QtcReceipt _rx;
+    List<QtcPick> _picks = new();   // i QSO delle righe preparate, com'erano
     bool _filling, _closing;
 
     public bool Receiving => !_send;
@@ -154,7 +155,7 @@ public sealed class QtcWindow : Window
     void CheckSession()
     {
         if (!_rx.CheckSession()) return;
-        ClearRows();
+        ClearRows(); _picks.Clear();
         if (_w.Session?.Def.Qtc is not { Enabled: true }) { _closing = true; Avalonia.Threading.Dispatcher.UIThread.Post(Close); return; }
         Refresh();
     }
@@ -246,6 +247,7 @@ public sealed class QtcWindow : Window
         var s = _w.Session; if (s == null) return;
         var with = With;
         var block = QtcRules.NextSendBlock(s.Engine, s.Log, s.Qtcs, with);
+        _picks = block.Select(QtcPick.Of).Concat(_picks).Take(200).ToList();
         for (int i = 0; i < 10; i++)
         {
             var q = i < block.Count ? block[i] : null;
@@ -258,11 +260,7 @@ public sealed class QtcWindow : Window
 
     /// <summary>Numero ricevuto nel QSO (il campo «serial» dello scambio).</summary>
     internal static string SerialOf(ContestSession s, Qso q)
-    {
-        var f = s.Engine.FieldsFor(q.Call, q.RcvdExch);
-        for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++) if (f[i].Kind == "serial") return q.RcvdExch[i];
-        return q.Exch(1);
-    }
+        => QtcLink.SerialOf(s.Engine, q);
 
     void Transmit()
     {
@@ -286,9 +284,13 @@ public sealed class QtcWindow : Window
         var with = With;
         if (QtcSeries.Check(s.Engine, s.Qtcs, true, with, _group.Text ?? "", Data()).Error is { } err) { Warn(err); return; }
         var now = DateTime.UtcNow; var group = QtcSeries.GroupFor(_group.Text ?? "", 0);
+        var link = new QtcLink(s.Log);
         foreach (var r in Data().Where(r => !r.Empty))
-            s.AddQtc(new Qtc { TimeUtc = now, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
-                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr });
+        {
+            var t = new Qtc { TimeUtc = now, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
+                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr };
+            link.Bind(t, _picks); s.AddQtc(t);
+        }
         _w.Toast($"QTC {group} passati a {with}");
         PrepareSend();
     }

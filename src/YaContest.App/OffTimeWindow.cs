@@ -221,7 +221,7 @@ public sealed class OffTimeWindow : Window
         var opt = new StackPanel { Spacing = 4, Margin = new Thickness(0, 6, 0, 0) };
         var toasts = new CheckBox { Content = "Avviso quando restano 30 e 10 minuti di attività", IsChecked = _w.Settings.OperatingTimeToasts };
         toasts.IsCheckedChanged += (_, _) => { _w.Settings.OperatingTimeToasts = toasts.IsChecked == true; _w.Settings.Save(); };
-        var ntp = new CheckBox { Content = "Controlla l'orologio del PC con un server NTP all'avvio (avviso se sbaglia di più di 2 secondi)", IsChecked = _w.Settings.ClockCheckNtp };
+        var ntp = new CheckBox { Content = "Controlla l'orologio del PC con un server NTP all'avvio e ogni ora (avviso se sbaglia di più di 2 secondi)", IsChecked = _w.Settings.ClockCheckNtp };
         ntp.IsCheckedChanged += (_, _) => { _w.Settings.ClockCheckNtp = ntp.IsChecked == true; _w.Settings.Save(); };
         var clk = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         var now = new Button { Content = "Controlla adesso", FontSize = 11, Padding = new Thickness(8, 2) };
@@ -231,7 +231,9 @@ public sealed class OffTimeWindow : Window
         pn.IsCheckedChanged += (_, _) => { _w.Settings.PauseNotes = pn.IsChecked == true; _w.Settings.Save(); _w.TimesTick(); };
         var bn = new CheckBox { Content = "Tempi sulla banda accanto all'orologio (10 minuti, cambi all'ora), e avviso se cambi troppo presto", IsChecked = _w.Settings.BandTimeNotes };
         bn.IsCheckedChanged += (_, _) => { _w.Settings.BandTimeNotes = bn.IsChecked == true; _w.Settings.Save(); _w.TimesTick(); };
-        opt.Children.Add(toasts); opt.Children.Add(pn); opt.Children.Add(bn); opt.Children.Add(ntp); opt.Children.Add(clk);
+        var aw = new CheckBox { Content = "Durante la gara il PC non va in sospensione e lo schermo resta acceso", IsChecked = _w.Settings.KeepAwake };
+        aw.IsCheckedChanged += (_, _) => { _w.Settings.KeepAwake = aw.IsChecked == true; _w.Settings.Save(); _w.Services?.AwakeTick(); };
+        opt.Children.Add(toasts); opt.Children.Add(pn); opt.Children.Add(bn); opt.Children.Add(aw); opt.Children.Add(ntp); opt.Children.Add(clk);
         opt.Children.Add(Wrap("Come si contano le ore: ogni minuto con almeno un QSO (o QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo (12:00 → 13:01 per una pausa di 60 minuti). Il tempo prima del primo QSO e dopo l'ultimo è pausa. I log checker contano dal log, non dalle pause dichiarate.", 11, false, "YaMuted"));
         _body.Children.Add(opt);
     }

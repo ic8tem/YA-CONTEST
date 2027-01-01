@@ -231,13 +231,15 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
 public sealed class SpotPanel : UserControl
 {
     readonly BandMapView _view = new();
-    readonly List<SpotItem> _spots = new();
+    readonly YaContest.Core.Contest.SpotBook<SpotItem> _spots;
     MainWindow? _owner;
     public MainWindow? Owner { get => _owner; set { _owner = value; _view.Owner = value; } }
     string? _band;
 
     public SpotPanel()
     {
+        _spots = new(x => x.Call, x => Owner?.Services?.SpotPlaceOf(x) ?? new(x.FreqKHz, x.Mode, x.Time, YaContest.Core.Contest.SpotSource.Cluster), (x, khz) => x with { FreqKHz = khz });
+        _view.Look = s => Owner?.Services?.SpotText(s) ?? ("", null, "");
         var zin = new Button { Content = "+", Padding = new Thickness(6, 0), FontSize = 12 };
         var zout = new Button { Content = "−", Padding = new Thickness(6, 0), FontSize = 12 };
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
@@ -321,24 +323,24 @@ public sealed class SpotPanel : UserControl
 
     public void Add(SpotItem s)
     {
-        if (Owner?.Settings.BandmapOneSpot == true && Owner.Services is { } svc)
-        {
-            var same = _spots.Where(x => x.Call == s.Call).ToList();
-            var (add, khz, remove) = YaContest.Core.Contest.OneSpot.Merge(same.Select(svc.SpotPlaceOf).ToList(), svc.SpotPlaceOf(s));
-            foreach (var i in remove) _spots.RemoveAll(x => ReferenceEquals(x, same[i]));
-            if (add) _spots.Add(khz == s.FreqKHz ? s : s with { FreqKHz = khz });
-        }
-        else
-        {
-            _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
-            _spots.Add(s);
-        }
-        if (_spots.Count > 400) _spots.RemoveAt(0);
-        Owner?.Services?.NoteWorkedSpot(s);   // una stazione già collegata che si è spostata
-        Render();
+        _spots.Add(s, Owner?.Settings.BandmapOneSpot == true);
+        Owner?.Services?.NewSpot(s);
+        RenderSoon();
     }
 
-    public IReadOnlyList<SpotItem> Spots => _spots;
+    DateTime _rendered; bool _renderWaits;
+
+    /// <summary>Con l'RBN arrivano anche decine di spot al secondo: la band map si ridisegna al più quattro volte al secondo.</summary>
+    void RenderSoon()
+    {
+        if (_renderWaits) return;
+        var wait = TimeSpan.FromMilliseconds(250) - (DateTime.UtcNow - _rendered);
+        if (wait <= TimeSpan.Zero || wait > TimeSpan.FromMilliseconds(250)) { Render(); return; }
+        _renderWaits = true;
+        DispatcherTimer.RunOnce(() => { _renderWaits = false; Render(); }, wait);
+    }
+
+    public IReadOnlyList<SpotItem> Spots => _spots.Items;
 
     /// <summary>Tasto destro sulla band map: toglie quello spot, quelli della banda o tutti (tornano se vengono rispottati).</summary>
     void ShowClearMenu(SpotItem? hit)
@@ -367,41 +369,33 @@ public sealed class SpotPanel : UserControl
     /// <summary>Spot della banda (quella corrente se non indicata), nei modi del contest, con lo stato rispetto al log di adesso.</summary>
     public void Render(string? band = null)
     {
-        var now = DateTime.UtcNow;
+        var now = _rendered = DateTime.UtcNow;
         band ??= Owner?.CurrentBand;
         if (band != _band) { _band = band; _view.ResetScroll(); }
         var svc = Owner?.Services;
         _view.Band = band;
-        var received = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true));
+        if (svc != null) _spots.Sweep(now, svc.SpotStays);
+        var received = _spots.Items.Where(x => (svc?.SpotFresh(x, now) ?? true) && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true));
         // le stazioni già collegate stanno alla frequenza del log (o dell'ultimo spot), una volta sola
         var all = (svc?.WithWorked(received, f => band == null || Band.FromKHz(f)?.Name == band) ?? received.ToList()).OrderBy(x => x.FreqKHz).ToList();
-        // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti
-        var visible = svc?.SpotVisibility() ?? ((_, _, _) => true);
-        var items = new List<(SpotItem, string, string?, string)>();
-        int hiddenCount = 0;
-        foreach (var s in all)
-        {
-            string wt = ""; int? pts = null;
-            var st = svc?.SpotStatus(s, out wt, out pts) ?? "";
-            if (!visible(s, st, pts)) { hiddenCount++; continue; }
-            if (items.Count >= 200) continue;
-            var ex = svc?.SpotExtra(s) ?? "";
-            if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
-            if (svc?.SplitHintOf(s) is { } up) ex = ex.Length > 0 ? ex + " · " + up.Label : up.Label;   // «UP 2»: dove chiamarla
-            items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
-        }
+        // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti. Solo con un filtro acceso serve
+        // lo stato di tutta la banda; altrimenti lo chiede la vista per gli spot che disegna
+        bool filtered = svc?.BandmapFilter().IsActive == true;
+        bool more = false;
+        var items = filtered ? svc!.FilterSpots(all, out more) : all;
+        int hiddenCount = all.Count - items.Count;
         // voci viste sul panadapter: senza nominativo, i filtri non le riguardano
         var voices = svc?.SsbItems(band).ToList() ?? new();
-        items.AddRange(voices.Select(v => (v, "", (string?)null, v.Comment)));
-        _view.Items = items;
-        // chi è stato visto più di mezz'ora fa non occupa più la frequenza
-        _view.OccupiedKHz = all.Where(x => (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
-        UpdateFilterButton(svc?.BandmapFilter().IsActive == true, hiddenCount);
+        _view.Items = items.Concat(voices).ToList();
+        // una stazione collegata più di mezz'ora fa non occupa più la frequenza
+        _view.OccupiedKHz = all.Where(x => x.Source != SpotItem.Worked || (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
+        UpdateFilterButton(filtered, hiddenCount);
         _view.EmptyMessage = hiddenCount > 0 ? $"Nessuno spot da mostrare: {hiddenCount} nascosti dai filtri."
             : svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
             : "Cluster non collegato: Impostazioni › Rete.";
         _view.InvalidateVisual();
+        if (more) RenderSoon();
     }
 }
 
@@ -600,21 +594,8 @@ public sealed class DigitalPanel : UserControl
     /// <summary>Ridisegna i nominativi in attesa (clic = nel campo adesso, tasto destro = via).</summary>
     public void ShowStack()
     {
-        _stackBar.Children.Clear();
-        _stackBar.IsVisible = _w.Stack.Count > 0;
-        if (_w.Stack.Count == 0) return;
-        var head = Ui.Text("In attesa:", 12, false, "YaMuted"); head.Margin = new Thickness(0, 0, 6, 0); head.VerticalAlignment = VerticalAlignment.Center;
-        _stackBar.Children.Add(head);
-        foreach (var call in _w.Stack.Calls)
-        {
-            var b = new Button { Content = Ui.Text(call, 13, true, _w.CallColor(call), true), Padding = new Thickness(6, 1), Margin = new Thickness(0, 1, 4, 1), Focusable = false };
-            b.Res(Button.BackgroundProperty, "YaBg"); b.Res(Button.BorderBrushProperty, "YaBorder"); b.BorderThickness = new Thickness(1);
-            ToolTip.SetTip(b, "Clic: nel campo adesso · tasto destro: via dall'attesa");
-            b.Click += (_, _) => { _w.Stack.Remove(call); _w.PutText(call); ShowStack(); };
-            b.PointerReleased += (_, e) => { if (e.InitialPressMouseButton == MouseButton.Right) { _w.Stack.Remove(call); ShowStack(); e.Handled = true; } };
-            _stackBar.Children.Add(b);
-        }
-        FollowEnd();
+        _w.FillStack(_stackBar, _rtty);
+        if (_stackBar.IsVisible) FollowEnd();
     }
 
     /// <summary>Porta in vista l'ultima riga, a impaginazione finita.</summary>
@@ -953,8 +934,8 @@ public sealed class DigitalPanel : UserControl
         else return;
         word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
         if (word.Length == 0) return;
-        // RTTY, Ctrl+clic: in attesa, si lavora dopo il QSO in corso
-        if (_rtty && e.KeyModifiers.HasFlag(KeyModifiers.Control)) { _w.StackCall(word); e.Handled = true; return; }
+        // RTTY e CW, Ctrl+clic: in attesa, si lavora dopo il QSO in corso
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) { _w.StackCall(word); e.Handled = true; return; }
         // allo scambio: Maiuscolo, numeri, locatori, e le parole fatte solo delle lettere Q…P (un numero arrivato
         // in lettere: senza cifre non è un nominativo); nel campo numerico vengono convertite (TOO → 599, QPQ → 101)
         bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit)
@@ -994,6 +975,7 @@ public sealed class QtcPanel : UserControl
     readonly Button _tx = new() { Content = "Manda tutto", FontSize = 11 }, _save = new() { Content = "Salva", FontSize = 11, FontWeight = FontWeight.Bold };
     readonly Button _ready = Btn("Pronto"), _hdr = new() { Content = "Intestazione", FontSize = 11 }, _some = Btn("Scelte"), _all = Btn("Tutto AGN");
     readonly TextBlock _hint = Ui.Text("", 11, false, "YaMuted");
+    List<QtcPick> _picks = new();   // i QSO delle righe preparate, com'erano
     string[][]? _txRows; string _txGroup = "";   // serie da mandare, mentre si riceve
     string _prepared = "", _autoCall = "", _seenCall = "";
     bool _send;
@@ -1189,7 +1171,7 @@ public sealed class QtcPanel : UserControl
     {   // un altro contest: le righe ricevute in quello di prima restano accanto al suo log
         if (!_rx.CheckSession()) return;
         bool was = Active; Active = false;
-        _txRows = null; _txGroup = _prepared = _autoCall = "";
+        _txRows = null; _txGroup = _prepared = _autoCall = ""; _picks.Clear();
         SetRows(null); _group.Text = "";
         if (was) _w.QtcLayoutChanged();
         if (_rx.Parked is { } p) _w.Toast($"{p.Rows.Count(r => !r.Empty)} righe QTC di {p.Station} non ancora salvate: Ctrl+Z per riprenderle");
@@ -1248,6 +1230,7 @@ public sealed class QtcPanel : UserControl
         var s = _w.Session; if (s?.Def.Qtc == null) return false;
         var with = With;
         var pick = with.Length < 3 ? new List<Qso>() : QtcRules.NextSendBlock(s.Engine, s.Log, s.Qtcs, with);
+        _picks = pick.Select(QtcPick.Of).Concat(_picks).Take(200).ToList();
         SetRows(Enumerable.Range(0, 10).Select(i => i < pick.Count ? new[] { pick[i].TimeUtc.ToString("HHmm"), pick[i].Call, QtcWindow.SerialOf(s, pick[i]) } : new[] { "", "", "" }).ToArray());
         _group.Text = pick.Count > 0 ? $"{QtcRules.NextSentSerial(s.Qtcs)}/{pick.Count}" : "";
         _prepared = Snapshot(); _seenCall = with;
@@ -1420,9 +1403,13 @@ public sealed class QtcPanel : UserControl
         // prima si svuota e si chiude: ogni QTC aggiunto ridisegna la finestra
         SetRows(null); _group.Text = ""; _prepared = ""; _autoCall = "";
         CloseNow(); _txRows = null; _txGroup = "";
+        var link = new QtcLink(s.Log);
         foreach (var r in done)
-            s.AddQtc(new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
-                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr });
+        {
+            var t = new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
+                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr };
+            link.Bind(t, _picks); s.AddQtc(t);
+        }
         _w.Toast($"QTC {group} mandati a {with}: registrati");
         _w.Wipe();
     }

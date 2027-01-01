@@ -293,4 +293,63 @@ public class EntryFlowTests
         Assert.Null(D("DL1ABX", false, true, "DL1ABC")); Assert.Null(D("DL1ABX"));                          // già a log, o niente di simile
         Assert.Null(D("IK8", false, false, "IK8ABC")); Assert.Null(D("IK8?", false, false, "IK8ABC"));      // si sta ancora scrivendo
     }
+
+    // ------------------------------------------------------------------ F6 «?» e F7 «QSO B4»
+    [Fact]
+    public void QSO_B4_dal_tasto_che_lo_contiene()
+    {
+        string[] old = { "CQ", "{EXCH}", "TU", "*", "!", "qso b4", "?" };
+        Assert.Equal(6, MacroActions.KeyWith("B4", 7, k => k <= old.Length ? old[k - 1] : null));
+        Assert.Equal(7, MacroActions.KeyWith("B4", 7, _ => "?"));                                  // tolto dalle macro: F7
+        var dupe = new EsmState(true, "DL1ABC", true, false, false, "", false);
+        Assert.Equal(new[] { 7 }, EsmFlow.Next(dupe).Keys); Assert.Equal(new[] { 6 }, EsmFlow.Next(dupe with { B4Key = 6 }).Keys);
+    }
+
+    [Fact]
+    public void Tasti_di_serie_vecchi_scambiati_quelli_cambiati_no()
+    {
+        static bool B4(string t) => t == "QSO B4"; static bool Q(string t) => t == "?";
+        var d = new Dictionary<string, string> { ["CW.F6"] = "QSO B4", ["CW.F7"] = "?" };
+        Assert.True(MacroActions.SwapIfDefault(d, "CW.F6", "CW.F7", B4, Q)); Assert.Equal(("?", "QSO B4"), (d["CW.F6"], d["CW.F7"]));
+        Assert.False(MacroActions.SwapIfDefault(d, "CW.F6", "CW.F7", B4, Q)); Assert.Equal("?", d["CW.F6"]);   // una volta sola
+        var mine = new Dictionary<string, string> { ["CW.F6"] = "QSO B4", ["CW.F7"] = "? ?" };
+        Assert.False(MacroActions.SwapIfDefault(mine, "CW.F6", "CW.F7", B4, Q)); Assert.Equal("QSO B4", mine["CW.F6"]);
+        Assert.False(MacroActions.SwapIfDefault(new Dictionary<string, string>(), "CW.F6", "CW.F7", B4, Q));
+    }
+
+    // ------------------------------------------------------------------ serie S&P facoltativa
+    [Fact]
+    public void Serie_SP_facoltativa()
+    {
+        var m = new Dictionary<string, string> { ["CW.F2"] = "{EXCH}", ["RTTY.F2"] = "! {EXCH} {EXCH} !", ["SP.RTTY.F2"] = "{EXCH} {EXCH}" };
+        Assert.Equal("SP.RTTY.F2", MacroSeries.Key("RTTY.F2", false, m.ContainsKey)); Assert.Equal("RTTY.F2", MacroSeries.Key("RTTY.F2", true, m.ContainsKey));
+        Assert.Equal("CW.F2", MacroSeries.Key("CW.F2", false, m.ContainsKey));               // senza versione S&P: quella di RUN
+        Assert.Equal(("F2", "SP.F2", "F19"), (MacroSeries.VoiceName(2), MacroSeries.VoiceName(102), MacroSeries.VoiceName(19)));
+        Assert.Equal("F5+F2", MacroSeries.KeyNames(new[] { 5, 102 }));
+        Assert.True(MacroSeries.F1CallsCq(true, "QRL?")); Assert.True(MacroSeries.F1CallsCq(false, " ")); Assert.True(MacroSeries.F1CallsCq(false, "CQ TEST *"));
+        Assert.False(MacroSeries.F1CallsCq(false, "QRL?"));                                   // in S&P resta in S&P
+    }
+
+    [Fact]
+    public void File_mc_con_le_due_sezioni()
+    {
+        var (run, sp) = MacroFile.Parse(new[] { "# RUN Messages e S&P Messages", "F1 CQ,cq test * test", "F2 Exch,{EXCH}", "F12 Wipe,{WIPE}", "#", "# S&P Messages", "F1 QRL,qrl?", "F2 Exch,tu {EXCH}", "F13 No,x", "testo" });
+        Assert.Equal(3, run.Count); Assert.Equal(("CQ", "cq test * test"), run[1]); Assert.Equal(2, sp.Count); Assert.Equal("qrl?", sp[1].Text); Assert.Equal("tu {EXCH}", sp[2].Text);
+        var (r2, s2) = MacroFile.Parse(new[] { "F1 CQ,cq", "F2 A && B,x,y", "F1 S&&P,qrl?", "F2 B,z" });                                    // senza titoli
+        Assert.Equal(("A & B", "x,y"), r2[2]); Assert.Equal("qrl?", s2[1].Text); Assert.Equal("z", s2[2].Text);
+        Assert.Empty(MacroFile.Parse(new[] { "F1 CQ,cq" }).Sp);
+    }
+
+    // ------------------------------------------------------------------ nominativi in attesa in CW e fonia
+    [Theory]
+    [InlineData(Mode.CW)] [InlineData(Mode.SSB)] [InlineData(Mode.RTTY)]
+    public void Coda_vale_qui_in_questo_modo_e_in_RUN(Mode mode)
+    {
+        CallStack Two() { var s = new CallStack(); Assert.Null(s.Check(14025, mode, true)); s.Add("DL1ABC", 14025); s.Add("OK2XYZ", 14025); return s; }
+        var q = Two(); Assert.Null(q.Check(14025.4, mode, true)); Assert.Equal(2, q.Count); Assert.Equal("DL1ABC", q.Next());
+        Assert.Equal("Frequenza cambiata", q.Check(14027, mode, true)); Assert.Equal(0, q.Count); Assert.Null(q.Check(14030, mode, true));   // vuota: niente da dire
+        q = Two(); Assert.Equal("Frequenza cambiata", q.Check(7025, mode, true));                                                           // altra banda
+        q = Two(); Assert.Equal("Modo cambiato", q.Check(14025, mode == Mode.CW ? Mode.SSB : Mode.CW, true)); Assert.Equal(0, q.Count);
+        q = Two(); Assert.Equal("S&P", q.Check(14025, mode, false)); Assert.Equal(0, q.Count);
+    }
 }

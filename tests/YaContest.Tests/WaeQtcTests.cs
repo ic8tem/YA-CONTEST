@@ -181,7 +181,7 @@ public class WaeQtcTests
             S("DL3AA", "3/1", 3, "OK1XX", "0100"),      // 3 ripetuta e QSO già mandato
         };
         for (int i = 0; i < q.Count; i++) q[i].Id = i + 1;
-        var r = RiskyQtcs.Find(e, new List<Qso> { Q("DL1AA", 5) }, q, null, Start);
+        var r = RiskyQtcs.Find(e, new List<Qso> { Q("DL1AA", 5), Q("OK1XX", 60), Q("OK2XX", 70) }, q, null, Start);
         Assert.Equal(2, r.Count);
         Assert.Contains("numerazione saltata: serie 3 dopo la 1", r[0].ReasonText);
         Assert.Contains("numero di serie 3 già usato", r[1].ReasonText);

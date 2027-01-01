@@ -159,7 +159,7 @@ public sealed partial class AppServices : IDisposable
         PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() { StopAll(); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
+    public void Dispose() { _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -182,7 +182,7 @@ public sealed partial class AppServices : IDisposable
         StopLink();
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
-        Safe(() => _ptt?.Dispose()); _ptt = null;
+        StopPtt();
         Safe(() => _tci?.Dispose()); _tci = null;
         Safe(_rotors.Dispose); _rotors.Selected = null;
         StopRemote();
@@ -759,6 +759,7 @@ public sealed partial class AppServices : IDisposable
             if (_ptt != null) { _ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); _ptt.TailMs = Math.Clamp(_s.PttTailMs, 0, 2000); }
         }
         catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ErrorText.Of(ex)); }
+        StartPtt();
 
         // Keyer CW
         try
@@ -1297,6 +1298,7 @@ public sealed partial class AppServices : IDisposable
             {
                 await PlayAudio(samples, rate, cts, started).ConfigureAwait(false);
                 if (Stopped() || next?.Invoke() is not { } n) break;
+                _txLimit.Touch(DateTime.UtcNow);
                 await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
                 (samples, rate) = n;
             }
@@ -1339,21 +1341,27 @@ public sealed partial class AppServices : IDisposable
 
     async Task PlayTci(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> stopped, Action? started = null)
     {
+        if (TciOff.Started() is { } old) await Task.WhenAny(old, Task.Delay(3000)).ConfigureAwait(false);   // un rilascio in ritardo non deve tagliare questo messaggio
         var t = await Tci().ConfigureAwait(false);
-        await t.PttAsync(true).ConfigureAwait(false);
         try
         {
+            await t.PttAsync(true).ConfigureAwait(false);
             while (!stopped())
             {
                 started?.Invoke();
                 try { await t.PlayAsync(samples, rate, cts.Token).ConfigureAwait(false); }
                 catch (OperationCanceledException) { break; }
                 if (stopped() || next?.Invoke() is not { } n) break;
+                _txLimit.Touch(DateTime.UtcNow);
                 await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
                 (samples, rate) = n;
             }
         }
-        finally { try { await t.PttAsync(false).ConfigureAwait(false); } catch { Safe(() => t.Dispose()); if (_tci == t) _tci = null; } }
+        finally
+        {
+            TciOff.Request();   // se non riesce ritenta da solo, ricollegandosi
+            if (!await TciOff.WaitAsync().ConfigureAwait(false)) { if (_tci == t) _tci = null; Safe(() => t.Dispose()); }
+        }
     }
 
     // ================================================================== accordatura (TUNE)
@@ -1422,9 +1430,10 @@ public sealed partial class AppServices : IDisposable
                     restore ??= mode;
                     await rig!.SetModeAsync(Mode.RTTY).ConfigureAwait(false);
                     await Task.Delay(150).ConfigureAwait(false);
-                    await rig.SetPttAsync(true).ConfigureAwait(false);
+                    if (_catPtt is not { } cp) return;
+                    await cp.OnAsync().ConfigureAwait(false);
                     try { await Task.Delay(dur, cts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { }
-                    finally { try { await rig.SetPttAsync(false).ConfigureAwait(false); } catch { } }
+                    finally { await cp.OffAsync().ConfigureAwait(false); }
                 }
                 else if (!done) Ui(() => _w.Toast("TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT"));
             }
@@ -1464,6 +1473,7 @@ public sealed partial class AppServices : IDisposable
         // il PTT via CAT può aspettare la radio fino a 3 s: fuori dal thread dell'interfaccia
         var ptt = _ptt;
         if (ptt != null) _ = Task.Run(() => Safe(() => ptt.ForceOff()));
+        RetryRelease();
         Safe(() => _rtty?.SetTransmitting(false));
     }
 
@@ -2175,7 +2185,7 @@ public sealed partial class AppServices : IDisposable
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
-                SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
@@ -2298,6 +2308,7 @@ public sealed partial class AppServices : IDisposable
         }
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
         _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
+        _txLimit.Touch(DateTime.UtcNow);
         var l = _link;
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
@@ -2380,6 +2391,7 @@ public sealed partial class AppServices : IDisposable
     public void CwKeyboardSend(string text)
     {
         if (!_cwKbd || _cw == null || text.Length == 0 || TypingBanned()) return;
+        _txLimit.Touch(DateTime.UtcNow);
         var t = _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
         _ = t.ContinueWith(x => { var ex = x.Exception!.GetBaseException(); Diagnostics.Write("Tastiera CW", ex); Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }, TaskContinuationOptions.OnlyOnFaulted);
     }
@@ -2409,6 +2421,7 @@ public sealed partial class AppServices : IDisposable
     public event Action? TxFinished;
     void TxDone()
     {
+        _txLimit.Touch(DateTime.UtcNow);   // il tempo massimo vale per messaggio
         // due macro in coda: la fine della prima non toglie il permesso né lo stato TX dell'ampli alla seconda, ancora in aria
         if (!_txHold.Leave(() => { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); })) return;
         If12AfterTx();
@@ -2668,7 +2681,7 @@ public sealed partial class AppServices : IDisposable
         {
             try { _w.Digital.SetStatus(CwStatus() + SdrStatus() + AudioSkimmerStatus); } catch { }
         }
-        if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
+        if (_ticks % 600 == 0) _w.BackupLog();
     }
 
     ContestCategory Category()

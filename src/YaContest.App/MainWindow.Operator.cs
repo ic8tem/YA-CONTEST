@@ -439,8 +439,9 @@ public sealed partial class MainWindow
                 if (desc != null && !iotas.HasList) desc += " (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)";
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
+            warn.AddRange(CallWarnings(call));
             warn.AddRange(ZoneWarnings(call, fields, vals));
-            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(fields, vals, Lists).Select(w => w + " — accettata come scritta"));
+            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(_session.Engine, call, vals, Lists).Select(w => w + " — accettata come scritta"));
             // clic su una riga RTTY con ripetizioni discordanti: l'avviso resta finché i campi sono quelli letti
             if (_uncertain.Msg.Length > 0 && _uncertain.Sig == string.Join("|", _exch.Select(t => t.Text ?? ""))) warn.Add(_uncertain.Msg);
             List<OtherModeMult> om;
@@ -500,7 +501,7 @@ public sealed partial class MainWindow
     ContestSession? _resSession;
     bool _resPending, _resWarned;
 
-    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.Def.IsSerialPerBand || _resBand == band);
+    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.SerialPerBand || _resBand == band);
 
     /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
     int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);

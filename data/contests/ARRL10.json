@@ -21,7 +21,7 @@
     "VE",
     "XE",
     "KH6",
-    "KL7"
+    "KL"
    ]
   }
  },
@@ -45,10 +45,16 @@
    {
     "id": "st",
     "kind": "state",
+    "label": "Stato/Prov.",
+    "list": "arrl10_mults",
+    "listWarnOnly": true,
     "same": {
-     "NL": "NF"
-    },
-    "label": "Stato/Prov."
+     "NL": "NF",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ],
   "*": [
@@ -89,7 +95,7 @@
    "when": {
     "his": "W/VE/XE"
    },
-   "regex": "^[A-Z]{2,4}$"
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|LB|MB|NB|NF|NS|NT|NU|ON|PE|QC|SK|YT|AGS|BAC|BCS|CAM|CHI|CHH|CMX|COA|COL|DGO|EMX|GTO|GRO|HGO|JAL|MIC|MOR|NAY|NLE|OAX|PUE|QRO|QUI|SLP|SIN|SON|TAB|TAM|TLX|VER|YUC|ZAC)$"
   },
   {
    "id": "dxcc",

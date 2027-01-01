@@ -8,7 +8,8 @@ arch_di "$1"
 src="$(cd "$2" && pwd)"; ver="$3"; out="$(mkdir -p "$4" && cd "$4" && pwd)"
 t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT; chmod 755 "$t"
 albero "$src" "$t"
-echo "Installato con un pacchetto Slackware: la versione nuova si prende dalla pagina della release." > "$t/opt/ya-contest/installato-con-pacchetto"
+# la parola «Slackware» la legge il programma (Updater.LinuxManager)
+echo "Installato con un pacchetto Slackware: si aggiorna alla chiusura del programma." > "$t/opt/ya-contest/installato-con-pacchetto"
 mkdir -p "$t/install"
 # slack-desc: 11 righe che cominciano col nome del pacchetto
 cat > "$t/install/slack-desc" <<'DESC'

@@ -393,6 +393,7 @@
     "band": "ALL",
     "mode": "CW",
     "maxBandChangesPerHour": 8,
+    "serialPerBand": true,
     "notes": "Al massimo due segnali su bande diverse; 8 cambi di banda per ora d'orologio per ciascun trasmettitore; identificativo del trasmettitore in ogni QSO; progressivi per banda o per trasmettitore."
    },
    {

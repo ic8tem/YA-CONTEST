@@ -34,7 +34,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "KP4",
     "VE"
    ]
@@ -70,7 +70,15 @@
     "id": "sec",
     "kind": "section",
     "label": "Sezione ARRL/RAC, MX o DX",
-    "list": "arrl_sections"
+    "list": "wfd_sections",
+    "listWarnOnly": true,
+    "same": {
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE"
+    }
    }
   ]
  },

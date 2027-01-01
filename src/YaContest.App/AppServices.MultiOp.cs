@@ -89,7 +89,7 @@ public sealed partial class AppServices
     void CheckSerialClashes(PeerLink l)
     {
         if (_w.Session is not { } s || _clashFrom is not { } from || !s.Def.Sent.Values.Any(x => x.Contains("serial"))) return;
-        _clashes.AddRange(SerialClashes.Find(l.Log.Snapshot(), s.Def.IsSerialPerBand, from).Where(c => _clashTold.Add(s.FilePath + "|" + c)));
+        _clashes.AddRange(SerialClashes.Find(l.Log.Snapshot(), s.SerialPerBand, from).Where(c => _clashTold.Add(s.FilePath + "|" + c)));
         UpdateNetBar();
     }
 

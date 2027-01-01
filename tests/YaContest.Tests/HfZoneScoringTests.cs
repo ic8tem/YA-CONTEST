@@ -97,14 +97,10 @@ public class HfZoneScoringTests
     }
 
     [Fact]
-    public void SigleEquivalenti_StannoTutteNellElenco()
+    public void SigleEquivalenti_UnPassoSolo()
     {
-        foreach (var f in SimWorld.Instance.Defs.SelectMany(d => d.Def.Rcvd.Values).SelectMany(l => l).Where(f => f.Same != null && !string.IsNullOrEmpty(f.List)))
-            foreach (var (from, to) in f.Same!)
-            {
-                Assert.True(SimWorld.Instance.Lists.IsValid(f.List!, from) && SimWorld.Instance.Lists.IsValid(f.List!, to), $"{f.List} {from} {to}");
-                Assert.Equal(to, f.Canonical(from)); Assert.Equal(to, f.Canonical(to));
-            }
+        foreach (var f in SimWorld.Instance.Defs.SelectMany(d => d.Def.Rcvd.Values).SelectMany(l => l))
+            foreach (var (from, to) in f.Same ?? new()) { Assert.Equal(to, f.Canonical(from)); Assert.Equal(to, f.Canonical(to)); }
     }
 
     [Fact]

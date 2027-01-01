@@ -43,7 +43,7 @@ public partial class MainWindow
         // dopo che la riga è stata pulita: il cursore torna nella finestra principale solo alla fine
         Dispatcher.UIThread.Post(() =>
         {
-            var d = new CatBandDialog(q.Call, bands, q.Band, modes, q.Mode);
+            var d = new CatBandDialog(q.Call, bands, q.Band, modes, q.Mode, StopSending);
             _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { _catAsking = false; CatAnswered(s, q, d.Band, d.Mode); }));
         });
         return true;
@@ -69,7 +69,7 @@ public partial class MainWindow
     }
 }
 
-/// <summary>«CAT perso: su che banda sei?» con la scelta già fatta: frecce per cambiarla, Invio conferma, Esc lascia com'è.</summary>
+/// <summary>«CAT perso: su che banda sei?» con la scelta già fatta: frecce per cambiarla, Invio conferma, Esc lascia com'è e ferma la trasmissione.</summary>
 public sealed class CatBandDialog : Window
 {
     readonly List<string> _bands; readonly List<Mode> _modes;
@@ -79,7 +79,7 @@ public sealed class CatBandDialog : Window
     public string Band { get; private set; }
     public Mode Mode { get; private set; }
 
-    public CatBandDialog(string call, List<string> bands, string band, List<Mode> modes, Mode mode)
+    public CatBandDialog(string call, List<string> bands, string band, List<Mode> modes, Mode mode, Action stop)
     {
         _bands = bands; _modes = modes; Band = band; Mode = mode;
         Title = "CAT perso"; Width = 460; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner; CanResize = false;
@@ -103,7 +103,7 @@ public sealed class CatBandDialog : Window
                 case Key.Up or Key.Down: Mode = _modes[(k + (e.Key == Key.Down ? 1 : _modes.Count - 1)) % _modes.Count]; break;
                 // l'Invio del QSO tenuto giù o ripetuto non deve rispondere prima che si legga la domanda
                 case Key.Enter: if (Environment.TickCount64 - _opened > 400) Close(); break;
-                case Key.Escape: Band = band; Mode = mode; Close(); break;
+                case Key.Escape: stop(); Band = band; Mode = mode; Close(); break;
             }
             e.Handled = true; Show2();
         }, RoutingStrategies.Tunnel);

@@ -57,6 +57,18 @@ public static class EntryLine
     }
 
     /// <summary>
+    /// Progressivo mentre lo si scrive: «ttn» → «009» se i numeri abbreviati sono accesi. Non mentre si aspetta che parta il messaggio
+    /// finale (<paramref name="ahead"/>): quello che si scrive lì è già il prossimo nominativo, e OK1ABC diventerebbe 0K1ABC.
+    /// </summary>
+    public static string SerialTyped(string text, bool cut, bool ahead) => cut && !ahead ? ScoringEngine.CutNumbers(text) : text;
+
+    /// <summary>
+    /// Registrato il QSO, nel campo va il primo in attesa? Non se l'operatore ha già scritto il prossimo (<paramref name="ahead"/>, da
+    /// <see cref="TypedAhead"/>); ma se il messaggio ha già chiamato il primo in attesa («TU NOW»), tocca a lui.
+    /// </summary>
+    public static bool TakesWaiting(string? ahead, bool called) => ahead != null && (ahead.Length == 0 || called);
+
+    /// <summary>
     /// Quello che si è scritto mentre il messaggio finale stava partendo: se è cambiato un campo solo, è l'inizio del prossimo nominativo
     /// (in coda a quello che c'era, o al suo posto se era selezionato). "" se niente è cambiato, null se la riga è di un'altra stazione.
     /// </summary>

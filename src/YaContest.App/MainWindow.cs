@@ -1549,8 +1549,8 @@ public sealed partial class MainWindow : Window
                 {
                     // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
                     var t = tb.Text ?? "";
-                    if (!_s.CutNumbers || t.Length == 0 || t.All(char.IsDigit)) return;
-                    var n = ScoringEngine.CutNumbers(t);
+                    if (t.Length == 0 || t.All(char.IsDigit)) return;
+                    var n = EntryLine.SerialTyped(t, _s.CutNumbers, _txWait);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
             tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
@@ -1793,7 +1793,8 @@ public sealed partial class MainWindow : Window
 
     /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
     /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>
-    void LogNow(Qso? ready = null, bool keep = false)
+    /// <param name="waiting">Falso: il primo in attesa resta in coda, nel campo va quello che si è già scritto.</param>
+    void LogNow(Qso? ready = null, bool keep = false, bool waiting = true)
     {
         if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(ready ?? Candidate());
@@ -1804,7 +1805,7 @@ public sealed partial class MainWindow : Window
         if (!keep) Wipe(); else ClearSerialReservation();
         // in RUN tocca al prossimo dei nominativi in attesa: va nel campo, non si trasmette niente
         Stack.Remove(q.Call);
-        if (!keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
+        if (waiting && !keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
         ShowStack();
     }
 
@@ -1866,7 +1867,7 @@ public sealed partial class MainWindow : Window
             if (nr is int n) Reserve(n, CurrentBand);   // il numero appena mandato è quello che va nel suo QSO
             _esmCall = next;   // il prossimo ha già avuto il suo scambio
             FocusNext(_call);
-        }));
+        }, called: true));
     });
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>

@@ -164,7 +164,7 @@ public sealed class NetWindow : Window
     void OnKey(object? _, KeyEventArgs e)
     {
         if (e.Key == Key.Enter && _text.IsFocused) Send();
-        else if (e.Key == Key.Escape) BackToLog();
+        else if (e.Key == Key.Escape) { _w.StopSending(); BackToLog(); }   // Esc ferma sempre la trasmissione, da qualunque finestra
         else if (e.Key is Key.J or Key.I && e.KeyModifiers == KeyModifiers.Alt) { Close(); BackToLog(); }
         else if (e.Key == Key.G && e.KeyModifiers == KeyModifiers.Alt) _text.Focus();
         else return;

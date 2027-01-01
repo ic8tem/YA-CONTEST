@@ -494,6 +494,7 @@ public sealed partial class MainWindow : Window
         left.Children.Add(wrap);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar);
+        _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
         ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
         _infoDec.PointerPressed += (_, _) => { if (_decCall.Length > 0) PutText(_decCall); };

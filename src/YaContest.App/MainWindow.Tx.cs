@@ -52,15 +52,29 @@ public partial class MainWindow
         }), TaskScheduler.Default);
     }
 
+    // ------------------------------------------------------------------ «NR?» dopo la registrazione
+    (ContestSession? Session, long Id) _lastLogged;
+
+    /// <summary>A campo vuoto, l'ultimo QSO registrato da qui: F2, Ins e i messaggi col progressivo ripetono il suo scambio. Null = si manda il numero nuovo.</summary>
+    Qso? Repeated() => _session is { } s && _lastLogged.Session == s && EntryCall.Length == 0 && !_qtc.Active ? s.Log.LastOrDefault(q => q.Id == _lastLogged.Id) : null;
+
+    TxAttempt? SendRepeat(string text, Qso q)
+    {
+        var rst = q.SentRst is "59" or "599" or "" ? SentRstDefault : q.SentRst;
+        return SendExpanded(Expand(text, "", q.SentNr, rst), EntryLine.RepeatLabel(_session!.Engine, q));
+    }
+
     /// <summary>Un messaggio mandato col nominativo nel campo: se poi non parte, quella stazione non ha sentito niente.</summary>
     TxAttempt? NoteTx(TxAttempt? tx)
     {
         var call = EntryCall;
-        if (tx == null || call.Length < 3 || _txClosing) return tx;
+        if (tx == null || call.Length < 3) return tx;
+        bool first = _place.Sent(call);
+        if (_txClosing) return tx;
         _ = tx.Started.ContinueWith(t =>
         {
             if (t.Result) return;
-            Dispatcher.UIThread.Post(() => { if (_esmCall.Equals(call, StringComparison.OrdinalIgnoreCase)) { _esmCall = ""; ShowEsm(); } });
+            Dispatcher.UIThread.Post(() => { if (first && _place.Call == call) _place.NotSent(); if (_esmCall.Equals(call, StringComparison.OrdinalIgnoreCase)) { _esmCall = ""; ShowEsm(); } });
         }, TaskScheduler.Default);
         return tx;
     }

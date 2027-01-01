@@ -83,6 +83,14 @@ public static class EntryLine
         return i < 0 ? rst : rst + text[i..];
     }
 
+    /// <summary>Ripetizione a chi chiede «NR?»: il progressivo del QSO, o il resto dello scambio nei contest senza («Ripeto 123 a DL1ABC»).</summary>
+    public static string RepeatLabel(ScoringEngine engine, Qso q)
+    {
+        var p = engine.SentExchangeParts(q.SentNr, q.Mode);
+        var nr = p.FirstOrDefault(x => x.Kind == "serial").Text ?? string.Join(" ", p.Where(x => x.Kind != "rst").Select(x => x.Text));
+        return $"Ripeto {(nr.Length > 0 ? nr : q.SentRst)} a {q.Call}";
+    }
+
     /// <summary>
     /// Banda per il log e per la finestra. Con la frequenza fuori da tutte le bande vale la più vicina (entro il 5 %), altrimenti
     /// l'ultima buona: chi registra deve avvisare (<see cref="Band.FromKHz"/> nullo).

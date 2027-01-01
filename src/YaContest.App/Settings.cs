@@ -29,6 +29,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
+    /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>
+    public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";

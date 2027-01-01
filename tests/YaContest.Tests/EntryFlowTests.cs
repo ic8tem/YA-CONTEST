@@ -102,4 +102,62 @@ public class EntryFlowTests
         Assert.Null(EntryLine.TypedAhead(line, new[] { "OK2XYZ", "599", "15" }));             // un altro spot
         Assert.Null(EntryLine.TypedAhead(line, new[] { "DL1ABC", "599" }));
     }
+
+    // ------------------------------------------------------------------ VFO girato in S&P
+    static readonly DateTime T = new(2027, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+    static EntryPlace At(double khz, Mode m = Mode.CW, bool run = false) { var p = new EntryPlace(); p.Typed("DL1ABC", khz, "20", m, run, T); return p; }
+
+    [Theory]
+    [InlineData(Mode.CW, 14025.3, false)] [InlineData(Mode.CW, 14025.4, true)] [InlineData(Mode.RTTY, 14024.6, true)]
+    [InlineData(Mode.SSB, 14026.0, false)] [InlineData(Mode.SSB, 14026.1, true)]
+    public void Stazione_non_chiamata_lasciata(Mode m, double now, bool left) => Assert.Equal(left, At(14025, m).Left(now, "20", m));
+
+    [Fact]
+    public void Chiamata_in_RUN_o_su_un_altra_banda_resta()
+    {
+        var p = At(14025); Assert.True(p.Sent("DL1ABC")); Assert.False(p.Sent("DL1ABC"));
+        Assert.False(p.Left(14030, "20", Mode.CW));
+        p.NotSent(); Assert.True(p.Left(14030, "20", Mode.CW));                // la chiamata non è partita
+        Assert.False(At(14025, run: true).Left(14030, "20", Mode.CW));
+        var q = At(14025); Assert.False(q.Left(7025, "40", Mode.CW)); Assert.False(q.Left(7028, "40", Mode.CW));   // spostata di banda: si cerca la frequenza
+        Assert.Equal("DL1ABC", q.Call);
+        Assert.False(At(14025).Left(14025.7, "20", Mode.CW, wide: true));      // IF a 12 kHz
+        Assert.False(At(14025).Left(14025.7, "20", Mode.SSB));                 // cambio di modo: la frequenza mostrata salta della nota
+    }
+
+    [Fact]
+    public void La_frequenza_e_quella_dell_ultima_lettera_scritta()
+    {
+        var p = new EntryPlace();
+        p.Typed("DL", 14025, "20", Mode.CW, false, T); p.Typed("DL1", 14025.5, "20", Mode.CW, false, T.AddSeconds(3));
+        Assert.False(p.Left(14025.6, "20", Mode.CW)); Assert.Equal(14025.5, p.KHz);
+        p.Typed("DL1", 14030, "20", Mode.CW, false, T.AddSeconds(9)); Assert.Equal(14025.5, p.KHz);   // stesso testo: non si è mossa
+        Assert.True(p.Wait(T.AddSeconds(4)) > TimeSpan.Zero); Assert.True(p.Wait(T.AddSeconds(5)) < TimeSpan.Zero);
+        p.Sent("DL1"); p.Typed("DL1ABC", 14025.5, "20", Mode.CW, false, T); Assert.False(p.Left(14030, "20", Mode.CW));   // corretta: è sempre lei
+        p.Typed("OK2XYZ", 14030, "20", Mode.CW, false, T); Assert.True(p.Left(14035, "20", Mode.CW));
+        p.Typed("", 14030, "20", Mode.CW, false, T); Assert.False(p.Left(14035, "20", Mode.CW));
+    }
+
+    // ------------------------------------------------------------------ «NR?» dopo la registrazione
+    [Fact]
+    public void Si_ripete_lo_scambio_dell_ultimo_QSO()
+    {
+        var wpx = new ScoringEngine(Def("CQWPXCW"), Me(), null);
+        var q = new Qso { Call = "DL1ABC", SentNr = 123, SentRst = "579", Mode = Mode.CW };
+        Assert.Equal("Ripeto 123 a DL1ABC", EntryLine.RepeatLabel(wpx, q));
+        Assert.Equal("579 123", EntryLine.SentExchange(wpx, q.SentNr, Mode.CW, q.SentRst, "", false));
+        var ww = new ScoringEngine(Def("CQWWCW"), Me(), null);
+        Assert.Equal("Ripeto 15 a DL1ABC", EntryLine.RepeatLabel(ww, q));
+    }
+
+    // ------------------------------------------------------------------ coda: il clic che avvisa non fa perdere chi aspetta
+    [Fact]
+    public void In_attesa_torna_al_suo_posto()
+    {
+        var s = new CallStack(); foreach (var c in new[] { "DL1ABC", "OK2XYZ", "K1AR" }) s.Add(c, 14085);
+        s.Remove("OK2XYZ"); Assert.True(s.Taken("OK2XYZ")); s.PutBack("OK2XYZ");
+        Assert.Equal(new[] { "DL1ABC", "OK2XYZ", "K1AR" }, s.Calls);
+        s.PutBack("OK2XYZ"); Assert.Equal(3, s.Count);
+        Assert.Equal("DL1ABC", s.Next()); s.PutBack("DL1ABC"); Assert.Equal("DL1ABC", s.Calls[0]);
+    }
 }

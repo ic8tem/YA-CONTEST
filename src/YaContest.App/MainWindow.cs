@@ -128,7 +128,7 @@ public sealed partial class MainWindow : Window
         Content = _zoom;
         HookKeys();
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; Services?.Tick(); };
+        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; NoteManualTx(); Services?.Tick(); };
         t.Start();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         Opened += (_, _) =>
@@ -1156,7 +1156,7 @@ public sealed partial class MainWindow : Window
             if (_mode != Mode.RTTY) { Stack.Clear(); _digital.ShowStack(); }
             else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
         }
-        CheckCqMove();
+        CheckCqMove(); CheckStationMove();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
@@ -1557,6 +1557,7 @@ public sealed partial class MainWindow : Window
         var raw = _call.Text ?? "";
         if (raw != raw.ToUpperInvariant()) return;
         var call = raw.Trim().ToUpperInvariant();
+        _place.Typed(call, _freqKHz, CurrentBand, _mode, _run, DateTime.UtcNow);
         ShowDecodedHint();
         if (_session == null) return;
         BuildExchangeFields(call);
@@ -1745,6 +1746,7 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(ready ?? Candidate());
+        _lastLogged = (_session, q.Id);
         Services?.OnQsoLogged(q);
         QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
@@ -1888,14 +1890,18 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// Riceve un nominativo (o un altro dato) cliccato nel testo RTTY/CW o in uno spot. Se è di un'altra stazione la riga si pulisce;
     /// se corregge quello nel campo lo scambio già scritto resta. <paramref name="spot"/>: uno spot è sempre una stazione da chiamare.
+    /// Con un QSO completo e non registrato il primo clic avvisa soltanto; <paramref name="asked"/>: l'ha già chiesto chi chiama.
     /// </summary>
-    public void PutText(string text, bool toExchange = false, bool focus = true, bool spot = false)
+    public void PutText(string text, bool toExchange = false, bool focus = true, bool spot = false, bool asked = false)
     {
         text = text.Trim().ToUpperInvariant();
         if (!toExchange || _exch.Count == 0)
         {
             var cur = (_call.Text ?? "").Trim().ToUpperInvariant();
-            if (cur.Length > 0 && cur != text && (spot | Stack.Taken(text) || EntryLine.IsOtherStation(cur, text))) ClearForNewStation(); else ClearStale(text);
+            bool taken = Stack.Taken(text);
+            if (focus && !spot && !asked && cur.Length > 0 && cur != text && (taken || !EntryLine.SameStation(cur, text)) && !MayLeaveQso(text))
+            { if (taken) Stack.PutBack(text); return; }
+            if (cur.Length > 0 && cur != text && (spot || taken || EntryLine.IsOtherStation(cur, text))) ClearForNewStation(); else ClearStale(text);
             if (spot) _esmCall = "";
             _call.Text = text;
             if (focus || _exch.Any(t => t.IsFocused)) _call.Focus();   // mai lasciare il cursore nello scambio di prima: in S&P Invio registrerebbe
@@ -1989,7 +1995,7 @@ public sealed partial class MainWindow : Window
             case Key.Tab:
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
-                if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
+                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { 5, 2 }, Expand("!")));
                 _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus or Key.Add when _s.EnterMode == "ct": PlusKey(); e.Handled = true; break;
@@ -2159,27 +2165,34 @@ public sealed partial class MainWindow : Window
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
+        if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
+        {   // in fonia il numero lo dice l'operatore: glielo si mostra
+            var r = Services?.HasVoice(2, "") == true ? Services.PlayVoice(2, "") : null;
+            _txLine.Text = EntryLine.RepeatLabel(_session!.Engine, last); return r;
+        }
         if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return NoteTx(Services?.PlayVoice(k, Expand("!"))); }
         if (text.Contains("{WIPE}")) { Wipe(); return null; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return null; }
-        return SendMacro(text);
+        return SendMacro(text, repeat: k is not (1 or 3));
     }
 
     static bool UsesSerial(string macro) => macro.Contains("{EXCH}") || macro.Contains("{NR}") || macro.Contains('#');
 
     /// <returns>Il messaggio partito; null se è vuoto, o se aspetta ancora il progressivo dal master.</returns>
-    public TxAttempt? SendMacro(string text)
+    /// <param name="repeat">A campo vuoto si ripete lo scambio dell'ultimo QSO, senza prenotare un numero.</param>
+    public TxAttempt? SendMacro(string text, bool repeat = true)
     {
         TxAttempt? tx = null;
+        if (repeat && UsesSerial(text) && Repeated() is { } last) return SendRepeat(text, last);
         if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => tx = SendExpanded(Expand(text)));
         else tx = SendExpanded(Expand(text));
         return tx;
     }
 
-    TxAttempt? SendExpanded(string expanded)
+    TxAttempt? SendExpanded(string expanded, string? shown = null)
     {
         if (expanded.Trim().Length == 0) return null;
-        _txLine.Text = "TX: " + expanded;
+        _txLine.Text = shown ?? "TX: " + expanded;
         return NoteTx(Services?.Transmit(expanded, _mode));
     }
 

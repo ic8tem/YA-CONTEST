@@ -62,4 +62,16 @@ public class ReceivedExchangeTests
         }
         finally { File.Delete(f); }
     }
+
+    // ------------------------------------------------------------------ Gagarin
+    [Fact]
+    public void Gagarin_ZonaItuUnaSola_ESigleSpeciali()
+    {
+        var e = Engine("GAGARIN");
+        var log = new[] { Q("K1AR", "80", "599", "08"), Q("K1BB", "80", "599", "8"), Q("RT2C", "80", "599", "CU"), Q("DL1ABC", "80", "599", "128") };
+        var r = e.Score(log);
+        Assert.Equal(new[] { 1, 1 }, new[] { r.MultsById["itu"], r.MultsById["special"] });
+        Assert.Equal("Zona ITU 8", Assert.Single(log[0].NewMults));
+        Assert.Equal("08", log[0].RcvdExch[1]);
+    }
 }

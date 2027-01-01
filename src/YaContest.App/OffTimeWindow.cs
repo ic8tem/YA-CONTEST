@@ -209,7 +209,7 @@ public sealed class OffTimeWindow : Window
                 }
                 if (t.MaxChangesPerHour is int mx)
                 {
-                    txt += $" · cambi di banda in quest'ora: {t.ChangesThisHour}/{mx}";
+                    txt += $" · cambi di banda{(lim.TenMinuteIncludesMode ? " o modo" : "")} in quest'ora: {t.ChangesThisHour}/{mx}";
                     if (t.ChangesThisHour >= mx) color = "YaMult1";
                 }
                 if (t.TenMinuteViolations > 0) txt += $" · {t.TenMinuteViolations} QSO prima dei 10 minuti";

@@ -70,7 +70,8 @@ public sealed partial class MainWindow
         foreach (var b in new[] { pick, _bkNever, close }) { b.Padding = new Thickness(10, 2); b.Focusable = false; btns.Children.Add(b); }
         var dp = new DockPanel { Margin = new Thickness(12, 4) };
         DockPanel.SetDock(btns, Dock.Right); dp.Children.Add(btns); dp.Children.Add(_bkText);
-        _bkBar = new Border { Child = dp, Background = new SolidColorBrush(Color.Parse("#FFC107")), IsVisible = false };
+        // tema chiaro qui dentro: sul giallo le scritte chiare dei pulsanti non si leggono
+        _bkBar = new Border { Child = new ThemeVariantScope { RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light, Child = dp }, Background = new SolidColorBrush(Color.Parse("#FFC107")), IsVisible = false };
         DockPanel.SetDock(_bkBar, Dock.Top);
         return _bkBar;
     }

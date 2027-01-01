@@ -22,6 +22,7 @@ sealed class VhfPanadapterHost : IPanadapterHost
     public string WaitText => _e.WaitText;
     public string? ScaleWarning => _e.ScaleWarning;
     public bool CenterFollowsRig => _e.CenterFollowsRig;
+    public double? SourceCenterHz => _e.SourceCenterHz;
     public bool FromScope => false;
     public double RigKHz => _e.Rig.FreqKHz;
     public double? SplitTxKHz => _e.Rig.Split && _e.Rig.TxKHz > 0 ? _e.Rig.TxKHz : null;
@@ -29,11 +30,13 @@ sealed class VhfPanadapterHost : IPanadapterHost
     public double RfToIfHz(double rfKHz) => _e.RfToIfHz(rfKHz);
     public IReadOnlyList<PanLabel> Labels(double loKHz, double hiKHz) => VhfPanadapter.ToLabels(_link.PanSpots, loKHz, hiKHz);
     public void GoToLabel(PanLabel l) => _link.GoSpot(l.Call, l.FreqKHz, l.Source);
+    public void SetZoom(double offsetHz, double spanHz) => _e.SetZoom(offsetHz, spanHz);
     public void SetFrequency(double rfKHz) => _link.Qsy(rfKHz);
     public void SetSplitTx(double rfKHz) => _link.SplitTx(rfKHz);
     public void SplitOff() => _link.SplitOff();
     public string SkimmerStatus => _e.SkimmerStatus;
-    public void SkimmerChanged() { }   // lo skimmer si aggiorna col timer del pannello
+    public Action? ByHand;
+    public void SkimmerChanged(bool cw) { if (cw) ByHand?.Invoke(); }   // lo skimmer si aggiorna col timer del pannello
     public void ApplySettings() { }
     public void OpenSettingsForWarning() => _link.OpenSettings(VhfLinkOpenSettings.Transverter);
 }
@@ -58,6 +61,7 @@ public sealed class VhfPanadapter : UserControl
     DateTime _claimAt;
     string _source = "";
     int _tick;
+    bool _skimOffByHand;   // spento a mano: i segnali CW non lo riaccendono fino al prossimo avvio
 
     public VhfPanadapter(VhfSettings s, MainLink link)
     {
@@ -81,10 +85,13 @@ public sealed class VhfPanadapter : UserControl
         _link.RigChanged += r => Dispatcher.UIThread.Post(() => OnRig(r));
         _link.PanSpotsChanged += () => Dispatcher.UIThread.Post(() => _panel?.View.RefreshSpots());
         _engine.Row += (row, c, rate) => _panel?.PostRow(row, c, rate);
+        _engine.ZoomRow += (row, c, rate) => _panel?.PostZoomRow(row, c, rate);
         _engine.SkimmerSpot += (sp, mode, rf) => _link.SkimSpot(new VhfLinkSkimSpot { Mode = mode, Call = sp.Call, Loc = sp.Locator, FreqKHz = rf, Wpm = sp.Wpm, SnrDb = sp.SnrDb, Beacon = sp.Beacon, Repeated = sp.Repeated, Calling = sp.Calling, Weak = sp.Weak });
         _engine.SsbHeard += (lo, hi, snr) => _link.SsbHeard(new VhfLinkSsb { LoKHz = lo, HiKHz = hi, SnrDb = snr });
         _engine.StatusChanged += st => VhfLog.Write(YaContest.Core.Diag.LogTopic.Pan, _engine.SourceName, st, true);
         _engine.StatusChanged += st => Dispatcher.UIThread.Post(() => { if (_state == State.Open) SetStatus(_engine.SourceName + ": " + st); });
+        _host.ByHand = () => _skimOffByHand = !_s.SkimmerOn;
+        _engine.CwSeen += () => Dispatcher.UIThread.Post(() => { if (_s.SkimmerOn || _skimOffByHand) return; _s.SkimmerOn = true; _s.Save(); SetStatus("Segnali CW sullo spettro: ho acceso lo skimmer"); });
         _timer.Tick += (_, _) => OnTick();
         _timer.Start();
     }
@@ -97,7 +104,7 @@ public sealed class VhfPanadapter : UserControl
     /// <summary>Etichette del principale fra due frequenze vere.</summary>
     internal static IReadOnlyList<PanLabel> ToLabels(VhfLinkPanSpots ps, double loKHz, double hiKHz) =>
         ps.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && x.Call.Length > 0)
-            .Select(x => new PanLabel(x.FreqKHz, x.Call, x.Spotter, x.Comment, x.TimeUtc, x.Status, x.Kst, x.Source, x.Text)).ToList();
+            .Select(x => new PanLabel(x.FreqKHz, x.Call, x.Spotter, x.Comment, x.TimeUtc, x.Status, x.Kst, x.Source, x.Text) { WidthKHz = x.WidthKHz }).ToList();
 
     void Claim()
     {
@@ -158,7 +165,7 @@ public sealed class VhfPanadapter : UserControl
         }
         if (_state != State.Open || _panel == null) return;
         _engine.SetRowsPerSecond(_s.PanWfRowsPerSec);
-        if (_tick % 2 == 0) _engine.UpdateSkimmer(_s.SkimmerOn, _s.RttySkimmerOn);
+        if (_tick % 2 == 0) _engine.UpdateSkimmer(_s.SkimmerOn, _s.RttySkimmerOn, !_skimOffByHand);
         _panel.Refresh();
         if (_float != null) _float.Title = "YA-CONTEST VHF — panadapter " + _engine.SourceName;
     }

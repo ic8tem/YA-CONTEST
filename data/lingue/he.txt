@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	המכשיר נשאר ב-AM: הוחז
 IOTA ({0} gruppi)	IOTA ({0} קבוצות)
 {0} — elenco IOTA assente (groups.json)	{0} — רשימת IOTA חסרה (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	רשימת IOTA חסרה: הורידו את groups.json ואת dxcc_matches_one_iota.json מ-iota-world.org (Downloads) ושימו אותם ב-{0} — הגדרות › מסדי נתונים
+Nessun rotore configurato	לא הוגדר רוטור
+Luna: serve il locatore della stazione	ירח: נדרש הלוקייטור של התחנה
+Inseguo la Luna: STOP per smettere	עוקב אחר הירח: STOP להפסקה
+Inseguo la Luna solo in azimut: STOP per smettere	עוקב אחר הירח באזימוט בלבד: STOP להפסקה
+Luna: inseguimento spento	ירח: המעקב כבוי
+Luna {0}° / {1}°	ירח {0}° / {1}°
+Luna bassa fino alle {0}Z	הירח נמוך עד {0}Z
+Luna bassa	הירח נמוך
+Rotore {0}: la Luna è in un settore vietato	רוטור {0}: הירח בגזרה אסורה
+Rotore {0}: la Luna è fuori dalla corsa	רוטור {0}: הירח מחוץ לטווח הסיבוב
+Vento forte nelle prossime ore: {0} km/h da {1}°	רוח חזקה בשעות הקרובות: {0} km/h מ-{1}°
+Vento forte: {0} km/h da {1}°	רוח חזקה: {0} km/h מ-{1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	רוח {0} km/h: אנטנה לאורך הרוח, {1}°
 fine	סיום
 pausa	הפסקה
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: נותרו 2 דקות, ואז {1} הפסקה
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	רוטור {0}: נעצר, המיקום לא משתנה כבר {1} שניות. בדקו מנוע, בלם ואנטנה
 Rotore {0}: non si muove, ripeto il comando	רוטור {0}: לא זז, שולח את הפקודה שוב
 Rotore {0}: fermato, gira da più di {1} secondi	רוטור {0}: נעצר, מסתובב כבר יותר מ-{1} שניות
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	רוטור {0}: נעצר, הסתובב בכיוון ההפוך מהמבוקש
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	רוטור {0}: {1}° נמצא בגזרה אסורה, או שהדרך חוצה אותה
 Rotore {0}: {1}° è fuori dalla corsa	רוטור {0}: {1}° מחוץ לטווח הסיבוב
-Nessun rotore configurato	לא הוגדר רוטור
+Nessun rotore in elevazione su questa banda	אין רוטור גובה בפס הזה
+Rotore → {0}° / {1}°	רוטור → {0}° / {1}°
 Rotore → {0}°	רוטור → {0}°
+Giro libero orario: STOP per fermare	סיבוב חופשי עם כיוון השעון: STOP לעצירה
+Giro libero antiorario: STOP per fermare	סיבוב חופשי נגד כיוון השעון: STOP לעצירה
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	סיבוב חופשי: הרוטור לא מדווח היכן הוא, או שהטווח בכיוון הזה נגמר
+Rotore {0}: non dice dov'è, i passi non si possono fare	רוטור {0}: אינו מדווח על מיקומו, אי אפשר לבצע צעדים
+Rotore {0}: da quella parte c'è un settore vietato	רוטור {0}: בצד הזה יש גזרה אסורה
+Rotore {0}: da quella parte la corsa è finita	רוטור {0}: בצד הזה טווח הסיבוב נגמר
+{0} è a {1}°: fuori dal fascio	{0} נמצא ב-{1}°: מחוץ לאלומה
+Consiglio: {0}° · {1} da collegare	המלצה: {0}° · {1} ליצירת קשר
+Consiglio: {0}°	המלצה: {0}°
 Rotore → {0}° (automatico)	רוטור → {0}° (אוטומטי)
 Direzione sconosciuta (serve il locatore)	כיוון לא ידוע (דרוש לוקייטור)
 Rotore fermo	הרוטור עצר
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	הקלאסטר לא מחובר (ה
 Nessuno spot da lavorare più in alto	אין spot לעבודה בתדר גבוה יותר
 Nessuno spot da lavorare più in basso	אין spot לעבודה בתדר נמוך יותר
 Beacon {0} su {1} kHz: in ascolto	משואה {0} ב-{1} kHz: מאזין
+Segnali CW sullo spettro: ho acceso lo skimmer	אותות CW בספקטרום: הפעלתי את ה-skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	מודול ה-VHF סגר את ה-panadapter שלו: ה-SDR שוב פנוי כאן
 QSY dal modulo VHF non fatto: in trasmissione	QSY ממודול ה-VHF לא בוצע: בשידור
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST מחזיק ב-SDR: סמנו «Panadapter במודול ה-VHF» ב-הגדרות › מכשיר, keyer ושמע › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	מפענח את ה-CW של כל התחום הנקלט (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	כשה-SDR פועל (panadapter או קליטת CW) אותות הקריאה המפוענחים נכנסים ל-band map בסימון SKM: מי שקורא CQ עם מעוין מלא ו-«CQ», מי שבאמצע קשר עם מעוין ריק ו-«ב-QSO» (קריאה יחידה נחשבת אם אות הקריאה מוכר). אלה שמסתיימים ב-/B ואלה שבמקטעי המשואות מסומנים «משואה»: לחיצה = עוברים להאזין, בלי אות קריאה בשדה.
+Skimmer CW da solo	Skimmer CW אוטומטי
+si accende quando sullo spettro si vedono segnali CW	נדלק כשרואים אותות CW בספקטרום
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	רק בתחרויות שיש בהן CW. אם מכבים אותו ידנית מה-panadapter הוא נשאר כבוי עד ההפעלה הבאה.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	מפענח את תחנות ה-RTTY של כל התחום הנקלט (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd ו-170 Hz, בתחרויות שיש בהן RTTY. ל-spot SKM יש תדר ה-mark; בלחיצה המכשיר עובר למקום הנכון גם ב-FSK וגם ב-AFSK על LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	איפה שומעים אותי (RBN)…
 Ore di attività e pause…	שעות פעילות והפסקות…
 Andamento del rate…	מגמת ה-rate…
 Band map: mostra / nascondi	Band map: הצגה / הסתרה
+Log sopra e spettro sotto	יומן למעלה וספקטרום למטה
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	הפחתת רעש ב-SSB (RNNoise): הפעלה / כיבוי
 Filtro della radio: stretto / largo	מסנן המכשיר: צר / רחב
 Disposizione pannelli…	פריסת הלוחות…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	לחיצה ימנית: עריכת המאקרו
 Mappa	מפה
 Trascina per allargare o stringere i QTC	גררו כדי להרחיב או להצר את ה-QTC
 Trascina per allargare o stringere le colonne	גררו כדי להרחיב או להצר את העמודות
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	ליומן למעלה ולספקטרום למטה דרוש מסך בגובה של 1000 נקודות לפחות
 Band map nascosta (Ctrl+A per mostrarla)	ה-band map מוסתר (Ctrl+A להצגה)
 Band map visibile	ה-band map מוצג
 Testo RTTY/CW	טקסט RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	רשימה
 Tara qui	כיול כאן
 Riapri	פתיחה מחדש
+Sempre visibile	תמיד גלוי
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	ה-panadapter נפתח מחדש מעצמו עם התוכנה, באותו מקום, ונשאר מעל החלון הראשי: הספקטרום תמיד מוכן ל-QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	תחרויות VHF: הודעות ON4KST עם תדר וספוטים בתחום. HF ב-RUN וב-split: מי קורא לך
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF של המכשיר: כוונו היטב לתחנה חזקה (ב-SSB וב-RTTY לגל נושא, באפס פעימה) ולחצו. התוכנה מודדת בכמה היא נראית מוסטת ושומרת את התיקון לאופן הזה
 Riapri con {0}	פתיחה מחדש עם {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	פורמט N1MM (UDP)
 di serie	ברירת מחדל
 verde	ירוק
 viola	סגול
+solo se fuori dal fascio	רק אם מחוץ לאלומה
 Rotori d'antenna	רוטורים לאנטנה
 Opzioni	אפשרויות
 Pannello	לוח
 Mostra il pannello dei rotori	הצגת לוח הרוטורים
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	שורה מתחת לרצועת המכשיר, רק אם יש לפחות רוטור אחד: מיקום, יעד, → DX, נתיב ארוך, STOP ומעלות ידנית. בלי הלוח נשארים Alt+L, Alt+Shift+L ו-Ctrl+Shift+B (STOP לכולם).
-Rotazione automatica	סיבוב אוטומטי
-Gira da solo verso la stazione quando il suo locatore è noto	מסתובב לבד לעבר התחנה כשהלוקייטור שלה ידוע
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	רשות: אחרי הפסקה קצרה בהקלדה הרוטור פונה אל הלוקייטור של אות הקריאה (שדה, call history, צ'אט KST). Alt+L עושה זאת ידנית.
+Gira da solo in HF	סיבוב אוטומטי ב-HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	אחרי הפסקה קצרה בהקלדה הרוטור פונה לתחנה שבשדה. ב-HF ברירת המחדל היא אף פעם: אחרת היה מסתובב בכל אות קריאה.
+Gira da solo a 50 e 70 MHz	סיבוב אוטומטי ב-50 ו-70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	דרוש לוקייטור (שדה, call history, צ'אט KST). Alt+L מסובב ידנית.
+Gira da solo da 144 MHz in su	סיבוב אוטומטי מ-144 MHz ומעלה
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	התראה כשהתחנה שהוקלדה מחוץ לאלומה (מ-50 MHz ומעלה)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	בלוח הרוטורים, עם הכפתור «סובב». רוחב אלומת הרוטור נלקח בחשבון.
 Rotore bloccato (secondi)	רוטור תקוע (שניות)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	אם הרוטור קיבל פקודה והמיקום לא משתנה במשך הזמן הזה, התוכנה עוצרת אותו ומתריעה. 0 = הבדיקה כבויה.
 Giro più lungo (secondi)	הסיבוב הארוך ביותר (שניות)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	אחרי הזמן הזה הרוטור נעצר בכל מקרה. רוטורים איטיים משלימים סיבוב ב-60–100 שניות. 0 = הבדיקה כבויה.
+Luna: elevazione minima (gradi)	ירח: גובה מינימלי (מעלות)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	מתחת לגובה הזה המעקב ממתין שהירח יעלה. הכפתור «ירח» מופיע בלוח הרוטורים כשהתחרות היא דרך הירח (EME).
+Luna: passo (gradi)	ירח: צעד (מעלות)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	האנטנה זזה כשהירח זז בשיעור הזה. עם אנטנות צרות אלומה רדו ל-1.
+Vento forte	רוח חזקה
+Avvisa e proponi di mettere l'antenna lungo il vento	להתריע ולהציע להעמיד את האנטנה לאורך הרוח
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	הרוח כעת ובשלוש השעות הקרובות מ-Open-Meteo, נקראת כל רבע שעה. נשלח רק הריבוע בן ארבעת התווים. האנטנה אינה זזה מעצמה.
+Soglia del vento (km/h)	סף הרוח (km/h)
+Conta la raffica più forte.	המשב החזק ביותר הוא הקובע.
 Tipo	סוג
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT במחשב הזה: ב-YA-ROT צריך להפעיל את ההאזנה «PstRotator». שרת YA-ROT: יציאה 4533 לרוטור הראשון, 4534 לשני… תחנה מרוחקת: עובר באותו חיבור של המכשיר (שרת 0.6.5 ומעלה).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	קצר, למשל «HF» או «144». ריק = שם הסוג; בתחנה המרוחקת השם שנכתב בשרת.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	רוחב האונה (מעלות)
 Solo per il disegno sulla mappa.	רק לציור על המפה.
 bidirezionale (dipolo rotativo): basta mezzo giro	דו-כיווני (דיפול מסתובב): די בחצי סיבוב
+Elevazione	גובה
+Il rotore muove anche l'elevazione	הרוטור מזיז גם את הגובה
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	נדרש למעקב אחר הירח. עבור GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT ו-PstRotator.
+Rampa	האצה הדרגתית
+Parti e fermati piano	התחלה ועצירה רכות
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	מתחיל ב-50% מהמהירות, עובר ל-75% ואז ל-100%; לפני ההגעה עושה את ההפך. פועל עם Yaesu GS-232B ועם rotctld ‏(YA-ROT server): לבקרים האחרים אין פקודת מהירות.
+Partenza al 50% (secondi)	התחלה ב-50% (שניות)
+Partenza al 75% (secondi)	התחלה ב-75% (שניות)
+Arrivo al 75% (secondi)	הגעה ב-75% (שניות)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	שניות ההגעה הן בסיבוב במהירות מלאה, שהתוכנה מודדת בעצמה.
+Arrivo al 50% (secondi)	הגעה ב-50% (שניות)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L מזיז רק את הרוטורים של הפס שבשימוש. בלי שום סימון = כל הפסים.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	רוטור {0}: גזרות אסורות כותבים כך: 300-20; 90-110
 Rotore {0}: scegli la porta COM	רוטור {0}: בחרו את יציאת ה-COM
@@ -1893,6 +1950,8 @@ Mio call	האות שלי
 Suo call	האות שלו
 Sblocca ROS	שחרור SWR
 gradi	מעלות
+Gira	סובב
+Luna	ירח
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	רוחב המסנן של המכשיר המרוחק: מוצג הרוחב שיש למכשיר בפועל, לחיצה כדי לשנות
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	השרת עצר את השידור בגלל SWR גבוה. בדקו את האנטנה ואז שחררו
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	סיבוב לעבר התחנה שבשדה אות הקריאה (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	נתיב ארוך (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	עצירת כל הרוטורים (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	כתבו את המעלות והקישו Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	כתבו את המעלות ולחצו Enter; עם רוטור גם בגובה: אזימוט/גובה, לדוגמה 120/35
 Rotore: scrivi un numero da 0 a 360	רוטור: כתבו מספר מ-0 עד 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	סיבוב חופשי נגד כיוון השעון: האנטנה מסתובבת עד ללחיצה על STOP או עד קצה הטווח
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	סיבוב חופשי עם כיוון השעון: האנטנה מסתובבת עד ללחיצה על STOP או עד קצה הטווח
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	צעדים של 1, 2, 5 ו-10 מעלות: לחיצות רצופות מצטברות
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	האנטנה עוקבת אחר הירח, באזימוט וגם בגובה (אם יש לרוטור). נכבה ב-STOP או בכל פקודה אחרת לרוטור
+Gira l'antenna nella direzione scritta qui accanto	סיבוב האנטנה לכיוון הכתוב לצד
 Gira solo questo rotore verso la stazione nel campo nominativo	סיבוב הרוטור הזה בלבד לעבר התחנה שבשדה אות הקריאה
 Ferma solo questo rotore	עצירת הרוטור הזה בלבד
 BLOCCATO	תקוע
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	נעצר: המיקום לא השתנה
 Fermato: girava da troppo tempo	נעצר: הסתובב זמן רב מדי
+Fermato: girava dalla parte opposta	נעצר: הסתובב בכיוון ההפוך
 Alt+L muove questo rotore	Alt+L מזיז את הרוטור הזה
 Non serve la banda in uso: Alt+L non lo muove	לא משרת את הפס שבשימוש: Alt+L לא מזיז אותו
 Radio remota	מכשיר מרוחק
@@ -2286,6 +2351,7 @@ QSO nei log	QSO ביומנים
 Nominativi diversi	אותות קריאה שונים
 Paesi collegati	מדינות שנעבדו
 QSO verificati	QSO מאומתים
+Classifica	דירוג
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	הניקוד אחרי הצלבת היומנים; לידו המוצהר. אינו התוצאה הרשמית של התחרות.
 Mappa dei collegamenti	מפת הקשרים
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	מלא: נעבד. מתאר בלבד: נעבד בפס אחר. גררו כדי לזוז, גלגלת או שתי אצבעות להגדלה.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 מעל 50 MHz: דרוש טרנסוורטר (הגדרות › מכשיר › טרנסוורטר) לפס {0} — עם מתנד של {1} MHz תדר הביניים יהיה {2} MHz, מחוץ לכיסוי המכשיר
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: הטרנסוורטר (מתנד {0} MHz) לא נחוץ בפס {1} — כבו אותו ב-הגדרות › מכשיר › טרנסוורטר
 Split off	כיבוי split
+tutto	הכול
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	רוחב הספקטרום סביב תדר המכשיר (גם + ו-−, או Ctrl + גלגלת)
 {0} righe/s	{0} שורות/ש'
 Velocità della cascata (righe al secondo)	מהירות המפל (שורות בשנייה)
 media off	ללא ממוצע
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» לא בוצע (RPRT {1
 , errore di I/O	, שגיאת I/O
 rigctld: frequenza non leggibile	rigctld: התדר לא קריא
 nessuna risposta	אין תשובה
+il controllore non accetta la velocità: rampa non usata	הבקר אינו מקבל פקודת מהירות: ההאצה ההדרגתית לא בשימוש
 il controllore GS-232 non risponde	הבקר GS-232 לא עונה
 risposta GS-232 non valida: {0}	תשובת GS-232 לא תקינה: {0}
 il controllore SPID non risponde	הבקר SPID לא עונה
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	התחנה שמנגד:
 Sciami (prossimi massimi)	מטרים (השיאים הבאים)
 Luna ed EME	הירח ו-EME
+Insegui la Luna	עקוב אחר הירח
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	האנטנה עוקבת אחר הירח עד שתלחצו STOP או תסובבו אותה בדרך אחרת. צעד וגובה מינימלי: YA-CONTEST, הגדרות › רוטורים לאנטנה
   attivo	  פעיל
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	נקודת קרינה RA {0}° Dec {1}°, {2} km/s, פעילות {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · מטר של שעות היום (רדיו בלבד)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	אנטנה ב-{0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	חלונות EME ב-48 h הקרובות (הירח מעל {0}° אצל שני הצדדים):
 nessuna	אין
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  מקס' {3}°/{4}°  באמצע: az {5}° el {6}°
+Smetti di inseguire	הפסק לעקוב
+aspetto che la Luna salga	ממתין שהירח יעלה
+antenna sulla Luna	האנטנה על הירח
+nessun rotore	אין רוטור
 Luna da {0}: az {1}° el {2}°	הירח מ-{0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	מ-{0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	דופלר של ההד שלי {0} Hz
+con {0} {1} Hz	עם {0} {1} Hz
 Mostra	הצגה
 ultimi QSO	QSO אחרונים
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	אחרי כל QSO מופיעים כאן הפסים הגבוהים יותר של התחרות עם אותה תחנה.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	הצ'אט ON4KST לא מחוב�
 multibanda: {0}	רב-פסי: {0}
 {0} sked aggiunti	{0} sked נוספו
 sked già presenti	ה-sked כבר קיימים
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	פלחים = ק"מ שנותרו לקשר בכל כיוון. לחיצה = סיבוב האנטנה לשם
+Anche a 50 e 70 MHz	גם ב-50 ו-70 MHz
+Conta la previsione tropo	התחשבות בתחזית הטרופו
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	כשהטרופו פתוח (מדד מעל 2) תחנות מעבר ל-200 km מקבלות משקל גדול יותר בכיוון ההוא
+Azzera gli ascolti	איפוס ההאזנות
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	כיוונים שהואזנו לאחרונה יורדים בדירוג לכעשרים דקות: כך כולם חוזרים מיד לשוויון
+Le migliori direzioni	הכיוונים הטובים ביותר
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	אזימוט/שניות מופרדים בפסיקים, לדוגמה 325/60, 0/60, 30/40
+Dai quadratini più popolati	מתתי-הריבועים העמוסים ביותר
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	הכיוונים עם הכי הרבה תחנות ידועות סביבכם, ממאגר הנתונים של רובוט IARU, ‏45 שניות לכל אחד
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	אין תת-ריבוע: נדרשים מאגר הנתונים vhf.csv ולוקייטור התחנה
+Dalle migliori direzioni	מהכיוונים הטובים ביותר
+Avvia il giro	התחל סבב
+Salta	דלג
+Ferma il giro e tutti i rotori	עצירת הסבב וכל הרוטורים
+Gira finché non premi STOP, o fino al fine corsa	מסתובב עד ללחיצה על STOP או עד קצה הטווח
+Tutti i quadratini	כל תתי-הריבועים
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	רשימת תתי-הריבועים עם הכי הרבה תחנות, ריבוע אחר ריבוע: לחיצה מסובבת את האנטנה לשם
+Quadratini entro km	תתי-ריבועים בטווח km
+⟲ Antiorario	⟲ נגד השעון
+Orario ⟳	עם השעון ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	צעד במעלות מהמקום שבו האנטנה נמצאת; לחיצות רצופות מצטברות
+Gira a mano	סובב ידנית
+Giro d'ascolto	סבב האזנה
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	הזמן נעצר בזמן שידור או כשיש אות קריאה בשדה. אם מסובבים את האנטנה בדרך אחרת, הסבב מושהה.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	תחנות: כתבו אזימוט/שניות מופרדים בפסיקים, לדוגמה 325/60, 0/60
+Puntamento spento	הכיוון כבוי
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	תחרות דרך הירח: המעקב נמצא בלשונית MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	פעיל מ-144 MHz ומעלה; ב-50 ו-70 MHz עם התיבה שלמטה. ב-HF מסובבים את האנטנה ידנית.
+Nessuna stazione da collegare	אין תחנה ליצירת קשר
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	דרושים צ'אט ON4KST, ה-cluster או מאגר לוקייטורים.
+Resta qui: {0}°	להישאר כאן: {0}°
+Prossima direzione: {0}°	הכיוון הבא: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} בצ'אט או ב-cluster, עוד {1} מוכרות{2}
+ · nessun rotore: gira a mano	 · אין רוטור: סובבו ידנית
+Gira a {0}°	סובב ל-{0}°
+ · tropo {0}	 · טרופו {0}
+{0} da collegare · {1} km	{0} ליצירת קשר · {1} km
+nessuno adesso · {0} note	אף אחת כרגע · {0} מוכרות
+Riprendi	המשך
+Tappa {0}/{1}: l'antenna va a {2}°	תחנה {0}/{1}: האנטנה פונה ל-{2}°
+Gira a mano a {0}° · ancora {1} s	סובבו ידנית ל-{0}° · עוד {1} שנ'
+In ascolto a {0}° · ancora {1} s	בהאזנה ב-{0}° · עוד {1} שנ'
+In attesa: stai trasmettendo o c'è un nominativo nel campo	בהמתנה: אתם משדרים או שיש אות קריאה בשדה
+In pausa	מושהה
+In pausa: l'antenna è stata girata in altro modo	מושהה: האנטנה סובבה בדרך אחרת
+Giro fermato: il rotore non raggiunge nessuna tappa	הסבב נעצר: הרוטור לא מגיע לאף תחנה
+media delle due	ממוצע השניים
+propria (GFS)	עצמית (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	מדד tropo: חסר לוקייטור התחנה ב-YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — משתמש במפות Hepburn ו-F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	מפות: William Hepburn (dxinfocentre.com) ו-F5LEN (tropo.f5len.org). מנוע הקריאה: LIVETROPOVHF של IC8TEM (GPL-3.0). מדד Hepburn: 0–1 רגיל, 3 שיפור, 5 חזק, 7 חזק מאוד, 8+ תעלה. «עד» = המרחק שבו הממוצע נשאר 3 ומעלה.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	תחזית עצמית של LIVETROPOVHF של IC8TEM ‏(GPL-3.0) מפרופילי מודל GFS ‏(NOAA/NCEP, שירות NOMADS; ‏Open-Meteo.com כגיבוי ולטמפרטורת הים), עד כ-1000 km. המדד כמו של Hepburn: ‏0–1 רגיל, 3 שיפור, 5 חזק, 7 חזק מאוד, 8+ צינור (duct). «עד» = המרחק שעליו הממוצע נשאר 3 ומעלה.
 Indice tropo: in attesa	מדד tropo: ממתין
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	מהיכן מגיע המדד: מפות Hepburn ו-F5LEN, או התחזית העצמית המחושבת כאן מפרופילי GFS
 Apri LIVETROPOVHF	פתיחת LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	מפעיל את LIVETROPOVHF מהתיקייה שצוינה בהגדרות (מפה, spot בזמן אמת, תחזית משלו)
   Ora:	  שעה:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	מפות: William Hepburn (dxinfocentre.com) ו-F5LEN (tropo.f5len.org). מנוע הקריאה: LIVETROPOVHF של IC8TEM (GPL-3.0). מדד Hepburn: 0–1 רגיל, 3 שיפור, 5 חזק, 7 חזק מאוד, 8+ תעלה. «עד» = המרחק שבו הממוצע נשאר 3 ומעלה.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	ציינו את תיקיית LIVETROPOVHF ב-הגדרות › כלי VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF לא נמצאה ב-{0} (הורידו אותה מ-github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	מדד tropo: מוריד את המפות…
 Indice tropo: scaricamento spento nelle impostazioni{0}	מדד tropo: ההורדה כבויה בהגדרות{0}
  e nessuna mappa recente in LIVETROPOVHF	 ואין מפה עדכנית ב-LIVETROPOVHF
 Indice tropo: {0}	מדד tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	מדד tropo: חסר לוקייטור התחנה ב-YA-CONTEST
 adesso ({0}Z)	עכשיו ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	הטוב ביותר: לעבר {0} ({1}) ב-{2}°, {3}Z, מדד {4} ({5}){6}
  · bande: {0} MHz	 · פסים: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	לעבר
 fino a	עד
 ora	שעה
 Nessuna direzione coperta dalle mappe scelte.	אין כיוון שהמפות שנבחרו מכסות.
+Nessuna previsione: premi «Aggiorna».	אין תחזית: לחצו «רענון».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	אין מפות: לחצו «רענון» (או ציינו את LIVETROPOVHF בהגדרות).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: אנטנה ב-{2}°, {3} km, מדד ממוצע {4} (מקס' {5}, {6}){7}
 , aperto fino a {0} km	, פתוח עד {0} km
  · prova {0} MHz	 · נסו {0} MHz
+Puntamento	כיוון האנטנה
 Nel fascio	באלומה
 Multibanda	רב-פסי
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	גם התחנות ממסדי נתוני הלוקייטורים (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn אירופה
 Hepburn Europa NO	Hepburn צפון-מערב אירופה
 Hepburn Europa E	Hepburn מזרח אירופה
 F5LEN Europa	F5LEN אירופה
-media delle due	ממוצע השניים
 cartella di LIVETROPOVHF (facoltativa)	תיקיית LIVETROPOVHF (רשות)
 Cartella di LIVETROPOVHF	תיקיית LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (ריק = ערכים טיפוסיים)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	מרחק מרבי (km)
 Strumenti VHF: previsione tropo	כלי VHF: תחזית tropo
 Indice	מדד
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	המפות הן של William Hepburn (dxinfocentre.com) ושל F5LEN (tropo.f5len.org); המנוע שקורא אותן הוא זה של LIVETROPOVHF של IC8TEM. אם תציינו תיקייה של LIVETROPOVHF מותקנת ויש בה מפות עדכניות, המודול משתמש בהן בלי להוריד דבר.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«עצמית (GFS)» היא התחזית העצמית של LIVETROPOVHF, המחושבת כאן מפרופילי מודל GFS: כשבוחרים בה, המודול מוריד מ-NOMADS ‏(NOAA) כ-1000 km סביב הריבוע בן 4 התווים שלכם, בכל הרצה חדשה (4 ביום, כדקה וחצי).
 Strumenti VHF: multibanda	כלי VHF: רב-פסי
 Messaggio di QSY	הודעת QSY
 Frequenze di QSY	תדרי QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked בעוד (דקות)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	בהודעה: {freq} = תדר ב-MHz, {call} = אות קריאה, {band} = פס.
 Strumenti VHF: EME	כלי VHF: EME
 Elevazione minima Luna (°)	גובה מינימלי של הירח (°)
+risposta troppo grande	התשובה גדולה מדי
+NOMADS: risposta {0}, attendo 30 s	NOMADS: תשובה {0}, ממתין 30 s
+NOMADS non risponde	NOMADS אינו מגיב
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: אין הרצת GFS עדכנית זמינה
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	תחזית עצמית: מוריד את GFS מ-NOMADS, ‏{0} מתוך {1} (הרצה של {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: הרצת GFS לא שלמה
+limite orario di Open-Meteo raggiunto	הגעתם למגבלה השעתית של Open-Meteo
+limite giornaliero di Open-Meteo raggiunto	הגעתם למגבלה היומית של Open-Meteo
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: מגבלה לדקה, ממתין 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo דחה את הבקשה
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo ממשיך לדחות בגלל המגבלה לדקה
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	תחזית עצמית: מוריד את GFS מ-Open-Meteo, ‏{0} נקודות מתוך {1}
+Previsione propria: nessun dato	תחזית עצמית: אין נתונים
+Previsione propria: zona della stazione non valida	תחזית עצמית: אזור התחנה אינו תקין
+Previsione propria: scarico i profili GFS…	תחזית עצמית: מוריד פרופילי GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS אינו מגיב: ממשיך עם Open-Meteo…
+i dati ricevuti non contengono profili validi	הנתונים שהתקבלו אינם מכילים פרופילים תקינים
+Previsione propria: interrotta	תחזית עצמית: הופסקה
+Previsione propria non riuscita: {0}	התחזית העצמית נכשלה: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	תחזית עצמית: GFS של {0} UTC מ-{1}, ‏{2} נקודות, חושבה ב-{3} UTC
 Indice tropo: nessun dato	מדד tropo: אין נתונים
 taratura assente	אין כיול
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} מפות נקראו

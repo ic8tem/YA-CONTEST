@@ -97,6 +97,11 @@ public class EntryLineTests
         Assert.Equal(new[] { "ED", "123", "" }, EntryLine.HistoryValues(H("Call,Name,Exch1", "K1ED,Ed,123"), two));
         Assert.Equal(new[] { "" }, EntryLine.HistoryValues(H("Call,Sect", "W1AW,ZZZ"), new[] { F("sec", "section", "arrl_sections") }, SimWorld.Instance.Lists.IsValid));
         Assert.Equal(new[] { "" }, EntryLine.HistoryValues(null, new[] { F("sec", "section") }));
+        // QSO party: «TX» della call history non è la contea; NAQP: PQ è una voce dell'elenco scritta in un altro modo
+        var tx = SimWorld.Instance.Defs.First(d => d.File == "QP_TX").Def.Rcvd.Values.First(l => l.Any(f => f.Kind == "qth")).Where(f => f.Kind == "qth").ToList();
+        Assert.Equal(new[] { "" }, EntryLine.HistoryValues(H("Call,State", "K5TR,TX"), tx, SimWorld.Instance.Lists.IsValid));
+        var naqp = SimWorld.Instance.Defs.First(d => d.File == "NAQPCW").Def.Rcvd.Values.First(l => l.Any(f => f.Kind == "qth")).Where(f => f.Kind == "qth").ToList();
+        Assert.Equal(new[] { "PQ" }, EntryLine.HistoryValues(H("Call,State", "VE2XX,PQ"), naqp, SimWorld.Instance.Lists.IsValid));
     }
 
     [Fact]

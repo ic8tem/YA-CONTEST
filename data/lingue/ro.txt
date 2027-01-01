@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radioul rămăsese în AM: readus în
 IOTA ({0} gruppi)	IOTA ({0} grupuri)
 {0} — elenco IOTA assente (groups.json)	{0} — lista IOTA lipsește (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Lista IOTA lipsește: descarcă groups.json și dxcc_matches_one_iota.json de pe iota-world.org (Downloads) și pune-le în {0} — Setări › Baze de date
+Nessun rotore configurato	Niciun rotor configurat
+Luna: serve il locatore della stazione	Luna: este nevoie de locatorul stației
+Inseguo la Luna: STOP per smettere	Urmăresc Luna: STOP pentru a opri
+Inseguo la Luna solo in azimut: STOP per smettere	Urmăresc Luna doar în azimut: STOP pentru a opri
+Luna: inseguimento spento	Luna: urmărire oprită
+Luna {0}° / {1}°	Luna {0}° / {1}°
+Luna bassa fino alle {0}Z	Luna jos până la {0}Z
+Luna bassa	Luna jos
+Rotore {0}: la Luna è in un settore vietato	Rotor {0}: Luna este într-un sector interzis
+Rotore {0}: la Luna è fuori dalla corsa	Rotor {0}: Luna este în afara cursei
+Vento forte nelle prossime ore: {0} km/h da {1}°	Vânt puternic în următoarele ore: {0} km/h din {1}°
+Vento forte: {0} km/h da {1}°	Vânt puternic: {0} km/h din {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vânt {0} km/h: antena pe direcția vântului, {1}°
 fine	sfârșit
 pausa	pauză
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: mai sunt 2 minute, apoi {1} de pauză
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: oprit, poziția nu se schimbă de {1} secunde. Verifică motorul, frâna și antena
 Rotore {0}: non si muove, ripeto il comando	Rotor {0}: nu se mișcă, repet comanda
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: oprit, se rotește de peste {1} secunde
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotor {0}: oprit, se rotea în sens opus celui cerut
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° este într-un sector interzis sau drumul îl traversează
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° este în afara cursei
-Nessun rotore configurato	Niciun rotor configurat
+Nessun rotore in elevazione su questa banda	Niciun rotor de elevație pe această bandă
+Rotore → {0}° / {1}°	Rotor → {0}° / {1}°
 Rotore → {0}°	Rotor → {0}°
+Giro libero orario: STOP per fermare	Rotire liberă în sens orar: STOP pentru oprire
+Giro libero antiorario: STOP per fermare	Rotire liberă în sens antiorar: STOP pentru oprire
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Rotire liberă: rotorul nu spune unde se află sau în partea aceea cursa s-a terminat
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotor {0}: nu spune unde se află, pașii nu se pot face
+Rotore {0}: da quella parte c'è un settore vietato	Rotor {0}: în acea parte este un sector interzis
+Rotore {0}: da quella parte la corsa è finita	Rotor {0}: în acea parte cursa s-a terminat
+{0} è a {1}°: fuori dal fascio	{0} este la {1}°: în afara lobului
+Consiglio: {0}° · {1} da collegare	Sfat: {0}° · {1} de lucrat
+Consiglio: {0}°	Sfat: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automat)
 Direzione sconosciuta (serve il locatore)	Direcție necunoscută (e nevoie de locator)
 Rotore fermo	Rotor oprit
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster neconectat (Setări › Re
 Nessuno spot da lavorare più in alto	Niciun spot de lucrat mai sus
 Nessuno spot da lavorare più in basso	Niciun spot de lucrat mai jos
 Beacon {0} su {1} kHz: in ascolto	Baliza {0} pe {1} kHz: în ascultare
+Segnali CW sullo spettro: ho acceso lo skimmer	Semnale CW pe spectru: am pornit skimmerul
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Modulul VHF și-a închis panadapterul: SDR-ul este din nou liber aici
 QSY dal modulo VHF non fatto: in trasmissione	QSY din modulul VHF neefectuat: în emisie
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST ține SDR-ul: bifează „Panadapter în modulul VHF” în Setări › Stație, keyer și audio › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	decodează CW din toată banda recepționată (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Cu SDR-ul pornit (panadapter sau recepție CW) indicativele decodate merg în band map cu sigla SKM: cine cheamă CQ cu romb plin și „CQ”, cine este într-o legătură cu romb gol și „în QSO” (citit o singură dată contează dacă e un indicativ cunoscut). Cele terminate în /B și cele din segmentele balizelor sunt marcate „baliză”: clic = mergi să asculți, fără indicativ în câmp.
+Skimmer CW da solo	Skimmer CW automat
+si accende quando sullo spettro si vedono segnali CW	pornește când pe spectru se văd semnale CW
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Numai în concursurile care au CW. Dacă îl oprești manual din panadapter, rămâne oprit până la următoarea pornire.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	decodează stațiile RTTY din toată banda recepționată (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd și 170 Hz, în concursurile care au RTTY. Spoturile SKM au frecvența mark; cu un clic stația merge la locul potrivit atât în FSK, cât și în AFSK pe LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Unde sunt auzit (RBN)…
 Ore di attività e pause…	Ore de activitate și pauze…
 Andamento del rate…	Evoluția rate-ului…
 Band map: mostra / nascondi	Band map: arată / ascunde
+Log sopra e spettro sotto	Log sus și spectru jos
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Reducerea zgomotului în SSB (RNNoise): pornește / oprește
 Filtro della radio: stretto / largo	Filtrul stației: îngust / larg
 Disposizione pannelli…	Aranjarea panourilor…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Clic dreapta: modifică macro-ul
 Mappa	Hartă
 Trascina per allargare o stringere i QTC	Trage pentru a lărgi sau îngusta QTC-urile
 Trascina per allargare o stringere le colonne	Trage pentru a lărgi sau îngusta coloanele
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Pentru log sus și spectru jos e nevoie de un ecran înalt de cel puțin 1000 de puncte
 Band map nascosta (Ctrl+A per mostrarla)	Band map ascuns (Ctrl+A pentru a-l arăta)
 Band map visibile	Band map vizibil
 Testo RTTY/CW	Text RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Listă
 Tara qui	Calibrează aici
 Riapri	Redeschide
+Sempre visibile	Mereu vizibil
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapterul se redeschide singur odată cu programul, în același loc, și rămâne deasupra ferestrei principale: spectrul e mereu gata pentru QSY-uri
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Concursuri VHF: mesaje ON4KST cu o frecvență și spoturile benzii. HF în RUN și split: cine te cheamă
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF al stației: acordează-te bine pe un post puternic (în SSB și RTTY o purtătoare, la bătăi nule) și apasă. Programul măsoară cu cât apare deplasat și salvează corecția pentru acest mod
 Riapri con {0}	Redeschide cu {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	implicită
 verde	verde
 viola	violet
+solo se fuori dal fascio	doar dacă e în afara lobului
 Rotori d'antenna	Rotoare de antenă
 Opzioni	Opțiuni
 Pannello	Panou
 Mostra il pannello dei rotori	Arată panoul rotoarelor
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Un rând sub banda stației, doar dacă există cel puțin un rotor: poziție, destinație, → DX, cale lungă, STOP și grade scrise manual. Fără panou rămân Alt+L, Alt+Shift+L și Ctrl+Shift+B (STOP pentru toate).
-Rotazione automatica	Rotire automată
-Gira da solo verso la stazione quando il suo locatore è noto	Se rotește singur spre stație când locatorul ei este cunoscut
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opțională: după o scurtă pauză în scriere rotorul merge spre locatorul indicativului (câmp, call history, chat KST). Alt+L o face manual.
+Gira da solo in HF	Se rotește singur în HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	După o scurtă pauză în scriere rotorul merge spre stația din câmp. În HF, implicit niciodată: ai roti la fiecare indicativ.
+Gira da solo a 50 e 70 MHz	Se rotește singur pe 50 și 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	E nevoie de locator (câmp, call history, chatul KST). Alt+L rotește manual.
+Gira da solo da 144 MHz in su	Se rotește singur de la 144 MHz în sus
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Avertizează dacă stația scrisă e în afara lobului (de la 50 MHz în sus)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	În panoul rotoarelor, cu butonul „Rotește”. Ține cont de lățimea lobului rotorului.
 Rotore bloccato (secondi)	Rotor blocat (secunde)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Dacă rotorul este comandat și poziția nu se schimbă în acest timp, programul îl oprește și avertizează. 0 = control oprit.
 Giro più lungo (secondi)	Rotirea cea mai lungă (secunde)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	După acest timp rotorul se oprește oricum. Rotoarele lente fac o tură în 60–100 de secunde. 0 = control oprit.
+Luna: elevazione minima (gradi)	Luna: elevație minimă (grade)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Sub această elevație urmărirea așteaptă ca Luna să urce. Butonul „Luna” apare în panoul rotoarelor când concursul se face via Lună (EME).
+Luna: passo (gradi)	Luna: pas (grade)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antena se mișcă atunci când Luna s-a deplasat cu atât. La antene înguste coboară la 1.
+Vento forte	Vânt puternic
+Avvisa e proponi di mettere l'antenna lungo il vento	Avertizează și propune așezarea antenei pe direcția vântului
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Vântul de acum și din următoarele trei ore de la Open-Meteo, citit la fiecare sfert de oră. Se trimite doar pătratul de patru caractere. Antena nu se mișcă singură.
+Soglia del vento (km/h)	Pragul vântului (km/h)
+Conta la raffica più forte.	Contează cea mai puternică rafală.
 Tipo	Tip
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT pe acest PC: în YA-ROT trebuie pornită ascultarea „PstRotator”. YA-ROT server: portul 4533 pentru primul rotor, 4534 pentru al doilea… Stație la distanță: trece prin aceeași conexiune ca stația (server 0.6.5 sau mai nou).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Scurt, ex. „HF” sau „144”. Gol = numele tipului; pentru stația la distanță, numele scris pe server.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lățimea lobului (grade)
 Solo per il disegno sulla mappa.	Doar pentru desenul de pe hartă.
 bidirezionale (dipolo rotativo): basta mezzo giro	bidirecțională (dipol rotativ): ajunge o jumătate de tură
+Elevazione	Elevație
+Il rotore muove anche l'elevazione	Rotorul mișcă și elevația
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Necesar pentru urmărirea Lunii. Pentru GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT și PstRotator.
+Rampa	Rampă
+Parti e fermati piano	Pornește și oprește lin
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Pornește la 50% din viteză, trece la 75% și apoi la 100%; înainte de a ajunge face invers. Funcționează cu Yaesu GS-232B și cu rotctld (YA-ROT server): celelalte controlere nu au o comandă de viteză.
+Partenza al 50% (secondi)	Pornire la 50% (secunde)
+Partenza al 75% (secondi)	Pornire la 75% (secunde)
+Arrivo al 75% (secondi)	Sosire la 75% (secunde)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Secundele de sosire sunt secunde de rotire la viteză maximă, pe care programul o măsoară singur.
+Arrivo al 50% (secondi)	Sosire la 50% (secunde)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L mișcă doar rotoarele benzii folosite. Nimic bifat = toate benzile.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: sectoarele interzise se scriu așa: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotor {0}: alege portul COM
@@ -1893,6 +1950,8 @@ Mio call	Indicativul meu
 Suo call	Indicativul lui
 Sblocca ROS	Deblochează SWR
 gradi	grade
+Gira	Rotește
+Luna	Luna
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lățimea filtrului stației la distanță: se arată cea pe care stația o are de fapt; clic pentru a o schimba
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serverul a oprit emisia din cauza SWR-ului mare. Verifică antena, apoi deblochează
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Rotește spre stația din câmpul indicativului (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Cale lungă (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Oprește toate rotoarele (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Scrie gradele și apasă Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Scrie gradele și apasă Enter; cu un rotor și în elevație, azimut/elevație, ex. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotor: scrie un număr de la 0 la 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Rotire liberă antiorară: antena se rotește până apeși STOP sau până la capătul cursei
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Rotire liberă orară: antena se rotește până apeși STOP sau până la capătul cursei
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Pași de 1, 2, 5 și 10 grade: clicurile succesive se adună
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antena urmărește Luna, în azimut și (dacă rotorul o are) în elevație. Se oprește cu STOP sau cu orice altă comandă dată rotorului
+Gira l'antenna nella direzione scritta qui accanto	Rotește antena în direcția scrisă alături
 Gira solo questo rotore verso la stazione nel campo nominativo	Rotește doar acest rotor spre stația din câmpul indicativului
 Ferma solo questo rotore	Oprește doar acest rotor
 BLOCCATO	BLOCAT
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Oprit: poziția nu se schimba
 Fermato: girava da troppo tempo	Oprit: se rotea de prea mult timp
+Fermato: girava dalla parte opposta	Oprit: se rotea în sens opus
 Alt+L muove questo rotore	Alt+L mișcă acest rotor
 Non serve la banda in uso: Alt+L non lo muove	Nu servește banda folosită: Alt+L nu îl mișcă
 Radio remota	Stație la distanță
@@ -2286,6 +2351,7 @@ QSO nei log	QSO în loguri
 Nominativi diversi	Indicative diferite
 Paesi collegati	Țări lucrate
 QSO verificati	QSO verificate
+Classifica	Clasament
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Punctaj după încrucișarea logurilor; alături, cel declarat. Nu este rezultatul oficial al concursului.
 Mappa dei collegamenti	Harta legăturilor
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Plin: lucrat. Doar contur: lucrat pe altă bandă. Trage pentru a te deplasa, rotița sau două degete pentru a mări.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 peste 50 MHz: e nevoie de transverter (Setări › Stație, keyer și audio › Transverter) pentru banda {0} — cu oscilatorul de {1} MHz, IF ar fi {2} MHz, în afara acoperirii stației
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverterul (oscilator {0} MHz) nu este necesar pe banda {1} — oprește-l în Setări › Stație, keyer și audio › Transverter
 Split off	Split oprit
+tutto	tot
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Lățimea spectrului în jurul frecvenței stației (și cu + și −, sau Ctrl + rotiță)
 {0} righe/s	{0} rânduri/s
 Velocità della cascata (righe al secondo)	Viteza cascadei (rânduri pe secundă)
 media off	medie oprită
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: „{0}” neexecutat (RPRT {1}
 , errore di I/O	, eroare de I/O
 rigctld: frequenza non leggibile	rigctld: frecvența nu poate fi citită
 nessuna risposta	niciun răspuns
+il controllore non accetta la velocità: rampa non usata	controlerul nu acceptă viteza: rampa nu este folosită
 il controllore GS-232 non risponde	controlerul GS-232 nu răspunde
 risposta GS-232 non valida: {0}	răspuns GS-232 nevalid: {0}
 il controllore SPID non risponde	controlerul SPID nu răspunde
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Corespondent:
 Sciami (prossimi massimi)	Curenți meteorici (următoarele maxime)
 Luna ed EME	Lună și EME
+Insegui la Luna	Urmărește Luna
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antena urmărește Luna până apeși STOP sau o rotești altfel. Pasul și elevația minimă: YA-CONTEST, Setări › Rotoare de antenă
   attivo	  activ
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant RA {0}° Dec {1}°, {2} km/s, activitate {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · curent diurn (doar radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antena la {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Ferestre EME în următoarele 48 h (Luna peste {0}° la ambii):
 nessuna	niciuna
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  max {3}°/{4}°  la mijloc: az {5}° el {6}°
+Smetti di inseguire	Oprește urmărirea
+aspetto che la Luna salga	aștept ca Luna să urce
+antenna sulla Luna	antena pe Lună
+nessun rotore	niciun rotor
 Luna da {0}: az {1}° el {2}°	Luna din {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	din {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler al propriului ecou {0} Hz
+con {0} {1} Hz	cu {0} {1} Hz
 Mostra	Arată
 ultimi QSO	ultimele QSO-uri
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	După fiecare QSO apar aici benzile superioare ale concursului cu acea stație.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	chatul ON4KST neconectat: mesaj
 multibanda: {0}	multibandă: {0}
 {0} sked aggiunti	{0} sked-uri adăugate
 sked già presenti	sked-uri deja prezente
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Sectoare = km încă de lucrat în fiecare direcție. Clic = rotește antena acolo
+Anche a 50 e 70 MHz	Și pe 50 și 70 MHz
+Conta la previsione tropo	Ține cont de prognoza tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Cu tropo deschis (indice peste 2), stațiile la peste 200 km cântăresc mai mult în acea direcție
+Azzera gli ascolti	Resetează ascultările
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Direcțiile ascultate de curând coboară în clasament vreo douăzeci de minute: așa revin imediat toate la egalitate
+Le migliori direzioni	Cele mai bune direcții
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimut/secunde separate prin virgule, ex. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Din subpătratele cele mai populate
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Direcțiile cu cele mai multe stații cunoscute în jurul tău, din baza de date a robotului IARU, câte 45 de secunde
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Niciun subpătrat: sunt necesare baza de date vhf.csv și locatorul stației
+Dalle migliori direzioni	Din cele mai bune direcții
+Avvia il giro	Pornește turul
+Salta	Sari
+Ferma il giro e tutti i rotori	Oprește turul și toate rotoarele
+Gira finché non premi STOP, o fino al fine corsa	Se rotește până apeși STOP sau până la capătul cursei
+Tutti i quadratini	Toate subpătratele
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Lista subpătratelor cu cele mai multe stații, pătrat cu pătrat: un clic rotește antena acolo
+Quadratini entro km	Subpătrate până la km
+⟲ Antiorario	⟲ Antiorar
+Orario ⟳	Orar ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Pas în grade de unde se află antena; clicurile succesive se adună
+Gira a mano	Rotește manual
+Giro d'ascolto	Tur de ascultare
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Timpul se oprește cât transmiți sau există un indicativ în câmp. Dacă rotești antena altfel, turul intră în pauză.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Etape: scrie azimut/secunde separate prin virgule, ex. 325/60, 0/60
+Puntamento spento	Orientare oprită
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Concurs via Lună: urmărirea este în fila MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Valabil de la 144 MHz în sus; pe 50 și 70 MHz cu bifa de mai jos. În HF antena se rotește manual.
+Nessuna stazione da collegare	Nicio stație de lucrat
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Sunt necesare chatul ON4KST, clusterul sau o bază de date de locatoare.
+Resta qui: {0}°	Rămâi aici: {0}°
+Prossima direzione: {0}°	Următoarea direcție: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} în chat sau pe cluster, alte {1} cunoscute{2}
+ · nessun rotore: gira a mano	 · niciun rotor: rotește manual
+Gira a {0}°	Rotește la {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} de lucrat · {1} km
+nessuno adesso · {0} note	nimeni acum · {0} cunoscute
+Riprendi	Reia
+Tappa {0}/{1}: l'antenna va a {2}°	Etapa {0}/{1}: antena merge la {2}°
+Gira a mano a {0}° · ancora {1} s	Rotește manual la {0}° · încă {1} s
+In ascolto a {0}° · ancora {1} s	Ascultare la {0}° · încă {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	În așteptare: transmiți sau există un indicativ în câmp
+In pausa	În pauză
+In pausa: l'antenna è stata girata in altro modo	În pauză: antena a fost rotită altfel
+Giro fermato: il rotore non raggiunge nessuna tappa	Tur oprit: rotorul nu ajunge la nicio etapă
+media delle due	media celor două
+propria (GFS)	proprie (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Indice tropo: lipsește locatorul stației în YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — folosesc hărțile Hepburn și F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Hărți: William Hepburn (dxinfocentre.com) și F5LEN (tropo.f5len.org). Motorul de citire: LIVETROPOVHF de IC8TEM (GPL-3.0). Indicele Hepburn: 0–1 normal, 3 îmbunătățire, 5 puternic, 7 foarte puternic, 8+ duct. „Până la” = distanța pe care media rămâne cel puțin 3.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Prognoza proprie a LIVETROPOVHF de IC8TEM (GPL-3.0) din profilurile modelului GFS (NOAA/NCEP, serviciul NOMADS; Open-Meteo.com ca rezervă și pentru temperatura mării), pe o rază de circa 1000 km. Indice ca cel al lui Hepburn: 0–1 normal, 3 îmbunătățire, 5 puternic, 7 foarte puternic, 8+ duct. „Până la” = distanța pe care media rămâne de cel puțin 3.
 Indice tropo: in attesa	Indice tropo: în așteptare
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	De unde vine indicele: hărțile Hepburn și F5LEN sau prognoza proprie calculată aici din profilurile GFS
 Apri LIVETROPOVHF	Deschide LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Pornește LIVETROPOVHF din dosarul indicat în setări (hartă, spoturi în timp real, prognoză proprie)
   Ora:	  Ora:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Hărți: William Hepburn (dxinfocentre.com) și F5LEN (tropo.f5len.org). Motorul de citire: LIVETROPOVHF de IC8TEM (GPL-3.0). Indicele Hepburn: 0–1 normal, 3 îmbunătățire, 5 puternic, 7 foarte puternic, 8+ duct. „Până la” = distanța pe care media rămâne cel puțin 3.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Indică dosarul LIVETROPOVHF în Setări › Instrumente VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF nu a fost găsit în {0} (descarcă-l de pe github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Indice tropo: se descarcă hărțile…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Indice tropo: descărcare oprită în setări{0}
  e nessuna mappa recente in LIVETROPOVHF	 și nicio hartă recentă în LIVETROPOVHF
 Indice tropo: {0}	Indice tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Indice tropo: lipsește locatorul stației în YA-CONTEST
 adesso ({0}Z)	acum ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Cel mai bine: spre {0} ({1}) la {2}°, {3}Z, indice {4} ({5}){6}
  · bande: {0} MHz	 · benzi: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Spre
 fino a	până la
 ora	ora
 Nessuna direzione coperta dalle mappe scelte.	Nicio direcție acoperită de hărțile alese.
+Nessuna previsione: premi «Aggiorna».	Nicio prognoză: apasă „Actualizează”.
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Nicio hartă: apasă „Actualizează” (sau indică LIVETROPOVHF în setări).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antena la {2}°, {3} km, indice mediu {4} (max {5}, {6}){7}
 , aperto fino a {0} km	, deschis până la {0} km
  · prova {0} MHz	 · încearcă {0} MHz
+Puntamento	Orientare
 Nel fascio	În lob
 Multibanda	Multibandă
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Și stațiile din bazele de date de locatoare (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NV
 Hepburn Europa E	Hepburn Europa E
 F5LEN Europa	F5LEN Europa
-media delle due	media celor două
 cartella di LIVETROPOVHF (facoltativa)	dosarul LIVETROPOVHF (opțional)
 Cartella di LIVETROPOVHF	Dosarul LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (gol = valori tipice)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Distanță maximă (km)
 Strumenti VHF: previsione tropo	Instrumente VHF: prognoză tropo
 Indice	Indice
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Hărțile sunt de William Hepburn (dxinfocentre.com) și de F5LEN (tropo.f5len.org); motorul care le citește este cel din LIVETROPOVHF de IC8TEM. Dacă indici dosarul unui LIVETROPOVHF instalat și acolo există hărți recente, modulul le folosește pe acelea fără să descarce nimic.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	„proprie (GFS)” este prognoza proprie a LIVETROPOVHF, calculată aici din profilurile modelului GFS: dacă o alegi, modulul descarcă de pe NOMADS (NOAA) circa 1000 km în jurul pătratului tău de 4 caractere, la fiecare rulare nouă a modelului (4 pe zi, cam un minut și jumătate).
 Strumenti VHF: multibanda	Instrumente VHF: multibandă
 Messaggio di QSY	Mesaj de QSY
 Frequenze di QSY	Frecvențe de QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked peste (minute)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	În mesaj: {freq} = frecvența în MHz, {call} = indicativ, {band} = bandă.
 Strumenti VHF: EME	Instrumente VHF: EME
 Elevazione minima Luna (°)	Elevația minimă a Lunii (°)
+risposta troppo grande	răspuns prea mare
+NOMADS: risposta {0}, attendo 30 s	NOMADS: răspuns {0}, aștept 30 s
+NOMADS non risponde	NOMADS nu răspunde
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: nicio rulare GFS recentă disponibilă
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Prognoza proprie: descarc GFS de pe NOMADS, {0} din {1} (rularea de la {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: rulare GFS incompletă
+limite orario di Open-Meteo raggiunto	limita orară Open-Meteo atinsă
+limite giornaliero di Open-Meteo raggiunto	limita zilnică Open-Meteo atinsă
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: limită pe minut, aștept 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo a refuzat cererea
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo refuză în continuare din cauza limitei pe minut
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Prognoza proprie: descarc GFS de pe Open-Meteo, {0} puncte din {1}
+Previsione propria: nessun dato	Prognoza proprie: nicio dată
+Previsione propria: zona della stazione non valida	Prognoza proprie: zona stației nu este validă
+Previsione propria: scarico i profili GFS…	Prognoza proprie: descarc profilurile GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS nu răspunde: continui cu Open-Meteo…
+i dati ricevuti non contengono profili validi	datele primite nu conțin profiluri valide
+Previsione propria: interrotta	Prognoza proprie: întreruptă
+Previsione propria non riuscita: {0}	Prognoza proprie nu a reușit: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Prognoza proprie: GFS de la {0} UTC de pe {1}, {2} puncte, calculată la {3} UTC
 Indice tropo: nessun dato	Indice tropo: nicio dată
 taratura assente	lipsește calibrarea
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} hărți citite

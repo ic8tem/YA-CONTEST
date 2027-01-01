@@ -15,6 +15,8 @@ public interface IPanadapterSettings
     double PanFloorDb { get; set; }
     double PanRangeDb { get; set; }
     bool PanAutoFloor { get; set; }
+    /// <summary>Larghezza mostrata (Hz) intorno alla frequenza della radio; 0 = tutta la banda ricevuta.</summary>
+    double PanSpanHz { get; set; }
     /// <summary>Skimmer CW sull'I/Q.</summary>
     bool SkimmerOn { get; set; }
     /// <summary>Skimmer RTTY sull'I/Q.</summary>
@@ -31,6 +33,8 @@ public interface IPanadapterSettings
 public sealed record PanLabel(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Status, bool Kst, string Source, string Text, object? Tag = null)
 {
     public const string Skimmer = "skim", Beacon = "beacon";
+    /// <summary>Ingombro in SSB (kHz) visto sullo spettro; 0 = non è un segno SSB.</summary>
+    public double WidthKHz { get; init; }
     public bool IsBeacon => Source == Beacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
 }
@@ -46,6 +50,8 @@ public interface IPanadapterHost
     string? ScaleWarning { get; }
     /// <summary>Il centro dello spettro segue la radio a ogni QSY (IC-7610): la cascata scorre di lato.</summary>
     bool CenterFollowsRig { get; }
+    /// <summary>Centro della sorgente adesso: una riga in coda può portare ancora quello di prima del QSY (null = non si sa).</summary>
+    double? SourceCenterHz => null;
     /// <summary>Lo spettro è quello dello scopio della radio, non I/Q: c'è solo lo skimmer CW sperimentale.</summary>
     bool FromScope { get; }
     /// <summary>Frequenza vera della radio (kHz).</summary>
@@ -59,13 +65,15 @@ public interface IPanadapterHost
     /// <summary>Etichette fra due frequenze vere (kHz).</summary>
     IReadOnlyList<PanLabel> Labels(double loKHz, double hiKHz);
     void GoToLabel(PanLabel l);
+    /// <summary>Fetta da ingrandire con lo spettro fine (Hz rispetto al centro della sorgente); larghezza 0 = nessuna. Senza I/Q non fa niente.</summary>
+    void SetZoom(double offsetHz, double spanHz);
     void SetFrequency(double rfKHz);
     void SetSplitTx(double rfKHz);
     void SplitOff();
     /// <summary>Stato dello skimmer per la barra ("" se spento).</summary>
     string SkimmerStatus { get; }
-    /// <summary>Skimmer acceso/spento dalla barra.</summary>
-    void SkimmerChanged();
+    /// <summary>Skimmer acceso/spento dalla barra; <paramref name="cw"/> = è stato toccato proprio lo skimmer CW.</summary>
+    void SkimmerChanged(bool cw);
     /// <summary>Velocità della cascata cambiata dalla barra.</summary>
     void ApplySettings();
     /// <summary>Apre le impostazioni che risolvono <see cref="ScaleWarning"/> (transverter della radio).</summary>

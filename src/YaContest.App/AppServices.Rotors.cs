@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Rotori d'antenna (da uno a quattro): accensione, comandi, stop di sicurezza, mappa e pannello della finestra principale;
 // comandi della radio remota (accordatore, TUNE, filtro, sblocco del ROS) usati dallo stesso pannello.
+using Avalonia.Threading;
 using YaContest.Core.Model;
 using YaContest.Radio;
 using YaContest.Radio.Hamlib;
@@ -39,6 +40,7 @@ public sealed partial class AppServices
             {
                 if (CreateRotor(c) is not { } r) continue;
                 if (r is YaContest.Radio.DeviceWorker rw) rw.Trace = Diagnostics.Tap(LogTopic.Radio, "Rotore " + c.Type);
+                if (r is RotatorBase rb) rb.HasElevation = c.Elevation && c.TakesElevation;
                 var u = _rotors.Add(c, r);
                 r.PositionChanged += _ => Ui(OnRotorMoved);
                 r.StatusChanged += (_, _) => Ui(() => RotorsChanged?.Invoke());
@@ -46,8 +48,16 @@ public sealed partial class AppServices
             }
             catch (Exception ex) { Diagnostics.Write("Rotore", ex); _w.Toast("Rotore: " + ErrorText.Of(ex)); }
         }
+        if (_rotors.Units.Any(u => u.Config.Ramp && u.Config.TakesSpeed))
+        {
+            _rampTimer ??= new DispatcherTimer(TimeSpan.FromMilliseconds(250), DispatcherPriority.Background, (_, _) => { var now = DateTime.UtcNow; foreach (var u in _rotors.Units) u.RampTick(now); });
+            _rampTimer.Start();
+        }
+        else _rampTimer?.Stop();
         OnRotorMoved();
     }
+
+    DispatcherTimer? _rampTimer;
 
     IRotator? CreateRotor(RotorConfig c)
     {
@@ -97,7 +107,13 @@ public sealed partial class AppServices
             if (moving && alarm == RotorAlarm.Stalled) _w.Toast($"Rotore {u.Name}: fermato, la posizione non cambia da {_s.RotorStallSec} secondi. Controlla motore, freno e antenna");
             else if (alarm == RotorAlarm.Repeated) _w.Toast($"Rotore {u.Name}: non si muove, ripeto il comando");
             else if (moving && alarm == RotorAlarm.TooLong) _w.Toast($"Rotore {u.Name}: fermato, gira da più di {_s.RotorMaxSec} secondi");
+            else if (moving && alarm == RotorAlarm.WrongWay) _w.Toast($"Rotore {u.Name}: fermato, girava dalla parte opposta a quella chiesta");
+            if (!moving || alarm is RotorAlarm.None or RotorAlarm.Repeated) continue;
+            // fermato per sicurezza: né la Luna né il giro d'ascolto devono ridargli corrente da soli
+            if (MoonOn && _rotors.For(_w.CurrentBand).Contains(u)) { MoonOn = false; SendMoon(); }
+            RotorHand();
         }
+        MoonTick(); WindTick();
         if (_rotorBand != _w.CurrentBand) { _rotorBand = _w.CurrentBand; OnRotorMoved(); }
         else RotorsChanged?.Invoke();
     }
@@ -105,6 +121,7 @@ public sealed partial class AppServices
     /// <summary>Gira i rotori comandati (o uno solo) e dice perché quando un comando è rifiutato. Vero se qualcosa si muove.</summary>
     bool TurnRotor(double az, RotorUnit? only = null)
     {
+        MoonByHand();
         az = Bearing.Norm360(az);
         IReadOnlyList<(RotorUnit Unit, RotorRefusal Why)> no;
         int n;
@@ -120,11 +137,86 @@ public sealed partial class AppServices
         return no.Count < n;
     }
 
+    /// <summary>Il rotore è stato comandato o fermato da qui: un giro d'ascolto del modulo VHF va in pausa.</summary>
+    void RotorHand() => Safe(() => _vhf?.SendRotorHand());
+
     /// <summary>Gradi scritti a mano nel pannello.</summary>
-    public void RotateTo(double az, RotorUnit? only = null)
+    public void RotateTo(double az, RotorUnit? only = null, double? el = null)
     {
         if (!HasRotor) { _w.Toast("Nessun rotore configurato"); return; }
+        RotorHand();
+        if (el is double e)
+        {
+            MoonByHand();
+            var all = only != null ? new[] { only } : _rotors.For(_w.CurrentBand);
+            var ups = all.Where(u => u.Config.Elevation).ToList();
+            if (ups.Count == 0) { _w.Toast("Nessun rotore in elevazione su questa banda"); return; }
+            foreach (var u in ups) if (u.Goto(Bearing.Norm360(az + (all.Count > 1 ? u.Config.Offset : 0)), null, e) == RotorRefusal.None) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° / {e:0}°"); else _w.Toast($"Rotore {u.Name}: {az:0}° è fuori dalla corsa");
+            RotorsChanged?.Invoke(); return;
+        }
         if (TurnRotor(az, only)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}°");
+    }
+
+    /// <summary>Giro libero: i rotori della banda girano in quel verso finché non si preme STOP, o fino al fine corsa.</summary>
+    public void RotateFree(int dir)
+    {
+        if (!HasRotor) { _w.Toast("Nessun rotore configurato"); return; }
+        MoonByHand(); RotorHand();
+        bool any = false;
+        foreach (var u in _rotors.For(_w.CurrentBand)) any |= u.Free(dir);
+        _w.Toast(any ? dir > 0 ? "Giro libero orario: STOP per fermare" : "Giro libero antiorario: STOP per fermare" : "Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita");
+        RotorsChanged?.Invoke();
+    }
+
+    /// <summary>Passi di ±1, 2, 5, 10 gradi da dov'è l'antenna; i clic in fila si sommano.</summary>
+    public void RotateStep(double deg)
+    {
+        if (!HasRotor) { _w.Toast("Nessun rotore configurato"); return; }
+        MoonByHand(); RotorHand();
+        foreach (var u in _rotors.For(_w.CurrentBand))
+        {
+            var why = u.Nudge(deg);
+            _w.Toast(why == RotorRefusal.None ? $"Rotore → {u.Target ?? u.Azimuth:0}°"
+                : u.Azimuth == null || !u.Rotator.CanReadPosition ? $"Rotore {u.Name}: non dice dov'è, i passi non si possono fare"
+                : why == RotorRefusal.ForbiddenSector ? $"Rotore {u.Name}: da quella parte c'è un settore vietato" : $"Rotore {u.Name}: da quella parte la corsa è finita");
+        }
+        RotorsChanged?.Invoke();
+    }
+
+    /// <summary>La regola della banda in uso (Impostazioni › Rotori d'antenna) vuole che il rotore giri da solo fin lì.</summary>
+    public bool AutoRotateWanted(double az)
+    {
+        if (!HasRotor || MoonOn || IsEme || RotorNow is not { } u) return false;   // via Luna la direzione del corrispondente non conta
+        var mode = RotorAutoRule.Group(BandKHz) switch { RotorBandGroup.Hf => _s.RotorAutoHf, RotorBandGroup.Vhf50 => _s.RotorAuto50, _ => _s.RotorAuto144 } ?? RotorAutoMode.Never;
+        return RotorAutoRule.Turn(mode, az, u.Azimuth, u.Config.BeamWidth, u.Config.Bidirectional);
+    }
+
+    double BandKHz => Band.FromName(_w.CurrentBand)?.LowKHz ?? _w.FreqKHz;
+
+    int _aimAz = -1, _aimCount; DateTime _aimUtc;
+
+    /// <summary>Messaggio "aim" del modulo VHF: la direzione che consiglia.</summary>
+    void SetAim(System.Text.Json.JsonElement e)
+    {
+        _aimAz = e.TryGetProperty("az", out var a) && a.TryGetInt32(out var az) && az is >= 0 and < 360 ? az : -1;
+        _aimCount = e.TryGetProperty("count", out var c) && c.TryGetInt32(out var n) ? n : 0;
+        _aimUtc = DateTime.UtcNow;
+        RotorsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Scritta del pannello dei rotori, solo da 50 MHz in su: la stazione nel campo è fuori dal fascio, oppure la direzione
+    /// consigliata dal modulo VHF (se è aperto). null = niente da dire.
+    /// </summary>
+    public (string Text, double Az)? RotorHint()
+    {
+        if (RotorNow is not { Azimuth: double now } u) return null;
+        if (WindHint(now) is { } wind) return wind;
+        if (RotorAutoRule.Group(BandKHz) == RotorBandGroup.Hf || MoonOn || IsEme) return null;
+        bool Out(double az) => RotorAutoRule.OutOfLobe(az, now, u.Config.BeamWidth, u.Config.Bidirectional);
+        if (_w.DxDirection is { } dx) return _s.RotorBeamWarn && Out(dx.Az) ? ($"{dx.Call} è a {dx.Az}°: fuori dal fascio", dx.Az) : null;
+        if (_aimAz < 0 || (DateTime.UtcNow - _aimUtc).TotalSeconds > 30 || _vhf is not { Clients: > 0 } || !Out(_aimAz)) return null;
+        return (_aimCount > 0 ? $"Consiglio: {_aimAz:000}° · {_aimCount} da collegare" : $"Consiglio: {_aimAz:000}°", _aimAz);
     }
 
     double? _lastAutoAz;
@@ -132,10 +224,10 @@ public sealed partial class AppServices
     /// <summary>Rotazione automatica (facoltativa): gira verso l'azimut dato se è cambiato di più di 3°.</summary>
     public void AutoRotate(double az)
     {
-        if (!HasRotor || !_s.RotorAuto) return;
         az = Bearing.Norm360(az);
+        if (!AutoRotateWanted(az)) return;
         if (_lastAutoAz is double l && Math.Abs(RotorPlanner.AngDiff(az, l)) < 3) return;
-        _lastAutoAz = az;
+        _lastAutoAz = az; RotorHand();
         if (TurnRotor(az)) _w.Toast($"Rotore → {az:0}° (automatico)");
     }
 
@@ -159,6 +251,7 @@ public sealed partial class AppServices
     public void StopRotor(RotorUnit? only = null)
     {
         if (!HasRotor) { _w.Toast("Nessun rotore configurato"); return; }
+        MoonByHand(); RotorHand();
         try
         {
             if (only != null) { only.Stop(); _w.Toast("Rotore fermo"); }

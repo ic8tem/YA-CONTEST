@@ -36,17 +36,21 @@ public sealed partial class VhfTools : IDisposable
     public VhfTools(VhfSettings s, MainLink link, Func<IReadOnlyCollection<KstUser>> users, IKstClient kst, SkedPanel sked, Func<IReadOnlyList<string>> contestBands)
     {
         _s = s; _link = link; _users = users; _kst = kst; _sked = sked; _contestBands = contestBands;
+        _aimTab = new TabItem { Header = "Puntamento", Content = BuildPointing() };
         Tabs = new[]
         {
+            _aimTab,
             new TabItem { Header = "Tropo", Content = BuildTropo() },
             new TabItem { Header = "Nel fascio", Content = BuildBeam() },
             new TabItem { Header = "Multibanda", Content = BuildMultiband() },
             new TabItem { Header = "MS / EME", Content = BuildMsEme() },
         };
         foreach (var t in Tabs) t.FontSize = 13;
-        _data.Changed += () => Dispatcher.UIThread.Post(() => { RenderBeam(); _beamDb.Text = _data.Status; });
+        _data.Changed += () => Dispatcher.UIThread.Post(() => { RenderBeam(); RenderPointing(); RenderTour(); _beamDb.Text = _data.Status; });
         _ = _data.LoadAsync();
-        _link.RotorChanged += _ => Dispatcher.UIThread.Post(RenderBeam);
+        _link.RotorChanged += _ => Dispatcher.UIThread.Post(() => { RenderBeam(); if (_aimTab.IsSelected) PaintRose(); });
+        _link.RotorHand += () => Dispatcher.UIThread.Post(PauseTour);
+        RenderPointing(); RenderTour();
     }
 
     string MyLoc => _link.Hello.MyLoc;
@@ -60,6 +64,7 @@ public sealed partial class VhfTools : IDisposable
     public void OnLinkChanged()
     {
         RenderBeam();
+        RenderPointing(); RenderTour();
         if (_tropoDirs.Count == 0 && _tropo.HasData) RecomputeTropo();
         if (string.IsNullOrEmpty(_msTitle.Text)) RenderMsEme();
     }
@@ -76,6 +81,9 @@ public sealed partial class VhfTools : IDisposable
     {
         _tick++;
         if (_tick == 3 || _tick % 600 == 0) _ = RefreshTropoAsync(false);   // all'avvio e poi ogni 10 minuti si guarda se le mappe sono vecchie
+        // locatore cambiato mentre si scaricava: la previsione propria si riguarda ogni minuto (le attese le decide NeedsUpdate)
+        else if (_tick % 60 == 0 && _s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false);
+        PointingTick();
         if (_tick % 5 == 0) RenderBeam();
         if (_tick % 60 == 0) RenderMoonNow();
     }

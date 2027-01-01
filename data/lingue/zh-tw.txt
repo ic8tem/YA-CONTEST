@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	電台停留在 AM：已恢復為 {0}
 IOTA ({0} gruppi)	IOTA（{0} 個群組）
 {0} — elenco IOTA assente (groups.json)	{0} — 缺少 IOTA 清單 (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	缺少 IOTA 清單：請從 iota-world.org (Downloads) 下載 groups.json 和 dxcc_matches_one_iota.json，放入 {0} — 設定 › 資料庫
+Nessun rotore configurato	未設定旋轉器
+Luna: serve il locatore della stazione	月球：需要電台的網格座標
+Inseguo la Luna: STOP per smettere	正在追蹤月球：按 STOP 停止
+Inseguo la Luna solo in azimut: STOP per smettere	僅在方位上追蹤月球：按 STOP 停止
+Luna: inseguimento spento	月球：追蹤已關閉
+Luna {0}° / {1}°	月球 {0}° / {1}°
+Luna bassa fino alle {0}Z	月球低於限值，直到 {0}Z
+Luna bassa	月球過低
+Rotore {0}: la Luna è in un settore vietato	旋轉器 {0}：月球位於禁區內
+Rotore {0}: la Luna è fuori dalla corsa	旋轉器 {0}：月球超出行程
+Vento forte nelle prossime ore: {0} km/h da {1}°	未來幾小時有強風：{0} km/h，來自 {1}°
+Vento forte: {0} km/h da {1}°	強風：{0} km/h，來自 {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	風速 {0} km/h：天線順風方向擺放，{1}°
 fine	結束
 pausa	休息
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m：還剩 2 分鐘，然後暫停 {1}
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	旋轉器 {0}：已停止，位置已 {1} 秒沒有變化。請檢查馬達、煞車和天線
 Rotore {0}: non si muove, ripeto il comando	旋轉器 {0}：沒有轉動，重新傳送命令
 Rotore {0}: fermato, gira da più di {1} secondi	旋轉器 {0}：已停止，轉動已超過 {1} 秒
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	旋轉器 {0}：已停止，轉動方向與要求相反
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	旋轉器 {0}：{1}° 位於禁區內，或路徑會穿過禁區
 Rotore {0}: {1}° è fuori dalla corsa	旋轉器 {0}：{1}° 超出行程
-Nessun rotore configurato	未設定旋轉器
+Nessun rotore in elevazione su questa banda	此波段沒有俯仰旋轉器
+Rotore → {0}° / {1}°	旋轉器 → {0}° / {1}°
 Rotore → {0}°	旋轉器 → {0}°
+Giro libero orario: STOP per fermare	順時針自由旋轉：按 STOP 停止
+Giro libero antiorario: STOP per fermare	逆時針自由旋轉：按 STOP 停止
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	自由旋轉：旋轉器未回報位置，或該方向已到行程終點
+Rotore {0}: non dice dov'è, i passi non si possono fare	旋轉器 {0}：未回報位置，無法步進
+Rotore {0}: da quella parte c'è un settore vietato	旋轉器 {0}：該方向有禁區
+Rotore {0}: da quella parte la corsa è finita	旋轉器 {0}：該方向已到行程終點
+{0} è a {1}°: fuori dal fascio	{0} 位於 {1}°：在波束外
+Consiglio: {0}° · {1} da collegare	建議：{0}° · {1} 個待通聯
+Consiglio: {0}°	建議：{0}°
 Rotore → {0}° (automatico)	旋轉器 → {0}°（自動）
 Direzione sconosciuta (serve il locatore)	方向未知（需要網格座標）
 Rotore fermo	旋轉器已停止
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	叢集未連線（設定 › 網�
 Nessuno spot da lavorare più in alto	更高頻率沒有可通聯的 spot
 Nessuno spot da lavorare più in basso	更低頻率沒有可通聯的 spot
 Beacon {0} su {1} kHz: in ascolto	信標 {0}，{1} kHz：正在收聽
+Segnali CW sullo spettro: ho acceso lo skimmer	頻譜上有 CW 訊號：已開啟 Skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF 模組已關閉其全景顯示：SDR 可在此重新使用
 QSY dal modulo VHF non fatto: in trasmissione	未執行來自 VHF 模組的 QSY：正在發射
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR 由 YA-CONTEST 佔用：請在 設定 › 電台、電鍵器和音訊 › 全景顯示 中勾選「VHF 模組中的全景顯示」
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW Skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	解碼整個接收頻帶內的 CW（SDRplay、IC-7610、TCI、ExtIO）
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR 開啟時（全景顯示或 CW 接收），解碼出的呼號以 SKM 標記放入頻段圖：呼叫 CQ 的為實心菱形加「CQ」，正在通聯的為空心菱形加「QSO 中」（只讀到一次時，已知呼號才算數）。以 /B 結尾的以及位於信標段的標為「信標」：按一下 = 前往收聽，不把呼號放入輸入欄。
+Skimmer CW da solo	CW Skimmer 自動開啟
+si accende quando sullo spettro si vedono segnali CW	頻譜上出現 CW 訊號時開啟
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	僅限含 CW 的競賽。若在全景顯示中手動關閉，直到下次啟動前保持關閉。
 Skimmer RTTY	RTTY Skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	解碼整個接收頻帶內的 RTTY 電台（SDRplay、IC-7610、TCI、ExtIO）
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd 和 170 Hz，用於包含 RTTY 的競賽。SKM spot 使用 mark 頻率；按一下後，無論 FSK 還是 LSB 上的 AFSK，電台都會調到正確位置。
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	哪裡能聽到我（RBN）…
 Ore di attività e pause…	活動時間和休息…
 Andamento del rate…	速率走勢…
 Band map: mostra / nascondi	頻段圖：顯示 / 隱藏
+Log sopra e spettro sotto	日誌在上，頻譜在下
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB 降噪 (RNNoise)：開啟 / 關閉
 Filtro della radio: stretto / largo	電台濾波器：窄 / 寬
 Disposizione pannelli…	面板佈局…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	滑鼠右鍵：修改巨集
 Mappa	地圖
 Trascina per allargare o stringere i QTC	拖曳以加寬或縮窄 QTC
 Trascina per allargare o stringere le colonne	拖曳以加寬或縮窄各欄
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	日誌在上、頻譜在下需要高度至少 1000 點的螢幕
 Band map nascosta (Ctrl+A per mostrarla)	頻段圖已隱藏（按 Ctrl+A 顯示）
 Band map visibile	頻段圖已顯示
 Testo RTTY/CW	RTTY/CW 文字
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	清單
 Tara qui	在此校準
 Riapri	重新開啟
+Sempre visibile	永遠可見
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	全景顯示會隨程式在原位置自動重新開啟，並保持在主視窗之上：頻譜隨時可用於 QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF 競賽：含頻率的 ON4KST 訊息和本波段 spot。HF 的 RUN 和異頻時：誰在呼叫你
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	電台的 IF：請準確調諧到一個強訊號（SSB 和 RTTY 下用載波，調到零拍）後按下。程式會測量其顯示位置的偏移，並儲存為此模式的修正值
 Riapri con {0}	用 {0} 重新開啟
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM 格式 (UDP)
 di serie	預設
 verde	綠色
 viola	紫色
+solo se fuori dal fascio	僅在波束外時
 Rotori d'antenna	天線旋轉器
 Opzioni	選項
 Pannello	面板
 Mostra il pannello dei rotori	顯示旋轉器面板
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	電台條下方的一行，僅在至少有一個旋轉器時顯示：位置、目標、→ DX、長路徑、STOP 和手動輸入度數。沒有面板時仍可使用 Alt+L、Alt+Shift+L 和 Ctrl+Shift+B（全部 STOP）。
-Rotazione automatica	自動轉動
-Gira da solo verso la stazione quando il suo locatore è noto	已知電台的網格座標時自動轉向該電台
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	選用：輸入稍作停頓後，旋轉器轉向呼號的網格座標（輸入欄、call history、KST 聊天）。Alt+L 可手動執行。
+Gira da solo in HF	HF 上自動轉動
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	輸入稍停後，旋轉器轉向輸入欄位中的電台。HF 上預設從不：否則每輸入一個呼號都會轉動。
+Gira da solo a 50 e 70 MHz	50 和 70 MHz 上自動轉動
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	需要網格座標（輸入欄位、呼號歷史、KST 聊天）。Alt+L 手動觸發轉動。
+Gira da solo da 144 MHz in su	144 MHz 及以上自動轉動
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	輸入的電台在波束外時提示（50 MHz 及以上）
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	在旋轉器面板中顯示，附「轉動」按鈕。依旋轉器的波瓣寬度判斷。
 Rotore bloccato (secondi)	旋轉器卡住（秒）
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	如果旋轉器已收到命令而位置在這段時間內沒有變化，程式會將其停止並提示。0 = 關閉檢查。
 Giro più lungo (secondi)	最長轉動時間（秒）
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	超過這段時間後旋轉器一定會停止。慢速旋轉器轉一圈需要 60–100 秒。0 = 關閉檢查。
+Luna: elevazione minima (gradi)	月球：最小仰角（度）
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	低於此仰角時，追蹤會等待月球升起。當競賽經月面反射（EME）進行時，旋轉器面板上會出現「月球」按鈕。
+Luna: passo (gradi)	月球：步進（度）
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	月球移動達到該角度時天線才轉動。窄波束天線請降到 1。
+Vento forte	強風
+Avvisa e proponi di mettere l'antenna lungo il vento	發出警告並建議將天線順風擺放
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	目前及未來三小時的風況取自 Open-Meteo，每一刻鐘讀取一次。只傳送 4 位網格。天線不會自行轉動。
+Soglia del vento (km/h)	風速門檻 (km/h)
+Conta la raffica più forte.	以最強陣風為準。
 Tipo	類型
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	這台電腦上的 YA-ROT：必須在 YA-ROT 中開啟「PstRotator」監聽。YA-ROT 伺服器：第一個旋轉器用連線埠 4533，第二個用 4534…… 遠端電台站：使用與電台相同的連線（伺服器 0.6.5 或更新版本）。
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	簡短名稱，例如「HF」或「144」。留空 = 類型名稱；遠端電台站則為伺服器上設定的名稱。
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	波瓣寬度（度）
 Solo per il disegno sulla mappa.	僅用於在地圖上繪製。
 bidirezionale (dipolo rotativo): basta mezzo giro	雙向（旋轉偶極）：轉半圈即可
+Elevazione	俯仰
+Il rotore muove anche l'elevazione	旋轉器也驅動俯仰
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	追蹤月球需要此項。適用於 GS-232、SPID、EasyComm、Prosistel、Hamlib、YA-ROT 和 PstRotator。
+Rampa	緩啟緩停
+Parti e fermati piano	平緩啟動和停止
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	以 50% 速度啟動，升到 75%，再到 100%；到位前依相反順序減速。適用於 Yaesu GS-232B 和 rotctld（YA-ROT server）：其他控制器沒有速度指令。
+Partenza al 50% (secondi)	50% 啟動時間（秒）
+Partenza al 75% (secondi)	75% 啟動時間（秒）
+Arrivo al 75% (secondi)	75% 到達時間（秒）
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	到達時間以全速轉動的秒數計算，程式會自行測定全速。
+Arrivo al 50% (secondi)	50% 到達時間（秒）
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L 只轉動目前波段的旋轉器。全部不勾選 = 所有波段。
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	旋轉器 {0}：禁區的寫法為：300-20; 90-110
 Rotore {0}: scegli la porta COM	旋轉器 {0}：請選擇 COM 連線埠
@@ -1893,6 +1950,8 @@ Mio call	我的呼號
 Suo call	對方呼號
 Sblocca ROS	解除駐波比鎖定
 gradi	度
+Gira	轉動
+Luna	月球
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	遠端電台的濾波器頻寬：顯示電台的實際值，按一下可變更
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	伺服器因駐波比過高停止了發射。請先檢查天線，再解除鎖定
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	轉向呼號欄中的電台 (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	長路徑 (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	停止所有旋轉器 (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	輸入度數並按 Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	輸入度數後按 Enter；帶俯仰的旋轉器可輸入 方位/仰角，例如 120/35
 Rotore: scrivi un numero da 0 a 360	旋轉器：請輸入 0 到 360 之間的數字
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	逆時針自由旋轉：天線持續轉動，直到按 STOP 或到達行程終點
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	順時針自由旋轉：天線持續轉動，直到按 STOP 或到達行程終點
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	按 1、2、5、10 度步進：連續點擊會累加
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	天線在方位和俯仰（如果旋轉器支援）上追蹤月球。按 STOP 或對旋轉器下達任何其他指令即關閉
+Gira l'antenna nella direzione scritta qui accanto	將天線轉到旁邊所填的方向
 Gira solo questo rotore verso la stazione nel campo nominativo	僅將此旋轉器轉向呼號欄中的電台
 Ferma solo questo rotore	僅停止此旋轉器
 BLOCCATO	卡住
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	已停止：位置沒有變化
 Fermato: girava da troppo tempo	已停止：轉動時間過長
+Fermato: girava dalla parte opposta	已停止：轉動方向相反
 Alt+L muove questo rotore	Alt+L 會轉動此旋轉器
 Non serve la banda in uso: Alt+L non lo muove	不用於目前波段：Alt+L 不會轉動它
 Radio remota	遠端電台
@@ -2286,6 +2351,7 @@ QSO nei log	日誌中的 QSO
 Nominativi diversi	不同呼號
 Paesi collegati	已通聯國家
 QSO verificati	已查證的 QSO
+Classifica	排名
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	日誌交叉核對後的得分；旁邊是申報得分。這不是競賽的官方成績。
 Mappa dei collegamenti	通聯地圖
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	實心：已通聯。僅外框：在其他波段通聯過。拖曳移動，滾輪或雙指縮放。
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 在 50 MHz 以上：{0} 波段需要變頻器（設定 › 電台 › 變頻器）— 本振為 {1} MHz 時中頻為 {2} MHz，超出電台涵蓋範圍
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610：{1} 波段不需要變頻器（本振 {0} MHz）— 請在 設定 › 電台 › 變頻器 中關閉
 Split off	關閉 split
+tutto	全部
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	電台頻率周圍的頻譜寬度（也可用 + 和 −，或 Ctrl + 滾輪）
 {0} righe/s	{0} 行/秒
 Velocità della cascata (righe al secondo)	瀑布圖速度（每秒行數）
 media off	平均 關
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld：「{0}」未執行 (RPRT {1})
 , errore di I/O	，I/O 錯誤
 rigctld: frequenza non leggibile	rigctld：無法讀取頻率
 nessuna risposta	沒有回應
+il controllore non accetta la velocità: rampa non usata	控制器不接受速度指令：未使用緩啟緩停
 il controllore GS-232 non risponde	GS-232 控制器沒有回應
 risposta GS-232 non valida: {0}	GS-232 回應無效：{0}
 il controllore SPID non risponde	SPID 控制器沒有回應
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	對方電台：
 Sciami (prossimi massimi)	流星雨（下次極大）
 Luna ed EME	月球和 EME
+Insegui la Luna	追蹤月球
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	天線會一直追蹤月球，直到你按 STOP 或以其他方式轉動它。步進和最小仰角：YA-CONTEST，設定 › 天線旋轉器
   attivo	  活動中
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	輻射點 RA {0}° Dec {1}°，{2} km/s，活動期 {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · 白天流星雨（僅無線電）
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	天線方向 {0}°（{1}）
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	未來 48 h 的 EME 時段（雙方月球仰角均高於 {0}°）：
 nessuna	無
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  最大 {3}°/{4}°  中點：az {5}° el {6}°
+Smetti di inseguire	停止追蹤
+aspetto che la Luna salga	等待月球升起
+antenna sulla Luna	天線對準月球
+nessun rotore	無旋轉器
 Luna da {0}: az {1}° el {2}°	從 {0} 看月球：az {1}° el {2}°
 da {0}: az {1}° el {2}°	從 {0}：az {1}° el {2}°
+Doppler della mia eco {0} Hz	自身回波都卜勒 {0} Hz
+con {0} {1} Hz	與 {0}：{1} Hz
 Mostra	顯示
 ultimi QSO	最近的 QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	每個 QSO 之後，此處會顯示競賽中可與該電台通聯的更高波段。
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST 聊天未連線：訊息
 multibanda: {0}	多波段：{0}
 {0} sked aggiunti	已新增 {0} 個約定
 sked già presenti	約定已存在
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	扇區 = 各方向仍待通聯的公里數。按一下 = 將天線轉到該方向
+Anche a 50 e 70 MHz	50 和 70 MHz 也適用
+Conta la previsione tropo	計入對流層預報
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	對流層通道開啟時（指數大於 2），該方向上超過 200 km 的電台權重更高
+Azzera gli ascolti	清除收聽紀錄
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	最近收聽過的方向會在約二十分鐘內排名下降：清除後全部立即恢復平等
+Le migliori direzioni	最佳方向
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	方位角/秒數，以逗號分隔，例如 325/60, 0/60, 30/40
+Dai quadratini più popolati	取自台站最密的子網格
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	你周圍已知電台最多的方向，來自 IARU robot 資料庫，每個方向 45 秒
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	沒有子網格：需要 vhf.csv 資料庫和電台的網格座標
+Dalle migliori direzioni	取自最佳方向
+Avvia il giro	開始輪聽
+Salta	略過
+Ferma il giro e tutti i rotori	停止輪聽和所有旋轉器
+Gira finché non premi STOP, o fino al fine corsa	持續轉動，直到按 STOP 或到達行程終點
+Tutti i quadratini	全部子網格
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	依網格列出電台最多的子網格：按一下即可將天線轉到那裡
+Quadratini entro km	子網格範圍 km
+⟲ Antiorario	⟲ 逆時針
+Orario ⟳	順時針 ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	從天線目前位置按度數步進；連續點擊會累加
+Gira a mano	手動轉動
+Giro d'ascolto	輪聽
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	發射時或輸入欄位中有呼號時計時暫停。若以其他方式轉動天線，輪聽會暫停。
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	各站：填寫方位角/秒數，以逗號分隔，例如 325/60, 0/60
+Puntamento spento	指向功能已關閉
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	經月面反射的競賽：追蹤功能在 MS / EME 標籤中。
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	適用於 144 MHz 及以上；50 和 70 MHz 需勾選下方的方塊。HF 上請手動轉動天線。
+Nessuna stazione da collegare	沒有待通聯的電台
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	需要 ON4KST 聊天、cluster 或網格座標資料庫。
+Resta qui: {0}°	留在此處：{0}°
+Prossima direzione: {0}°	下一個方向：{0}°
+{0} in chat o sul cluster, altre {1} note{2}	聊天或 cluster 上 {0} 個，另有已知 {1} 個{2}
+ · nessun rotore: gira a mano	 · 無旋轉器：請手動轉動
+Gira a {0}°	轉到 {0}°
+ · tropo {0}	 · 對流層 {0}
+{0} da collegare · {1} km	{0} 個待通聯 · {1} km
+nessuno adesso · {0} note	目前無 · 已知 {0} 個
+Riprendi	繼續
+Tappa {0}/{1}: l'antenna va a {2}°	第 {0}/{1} 站：天線轉向 {2}°
+Gira a mano a {0}° · ancora {1} s	手動轉到 {0}° · 還剩 {1} s
+In ascolto a {0}° · ancora {1} s	正在 {0}° 收聽 · 還剩 {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	等待中：正在發射或輸入欄位中有呼號
+In pausa	已暫停
+In pausa: l'antenna è stata girata in altro modo	已暫停：天線已由其他方式轉動
+Giro fermato: il rotore non raggiunge nessuna tappa	輪聽已停止：旋轉器無法到達任何一站
+media delle due	兩者平均
+propria (GFS)	自有 (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	對流層指數：YA-CONTEST 中缺少電台的網格座標
+{0} — uso le mappe Hepburn e F5LEN	{0} — 改用 Hepburn 和 F5LEN 地圖
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	地圖：William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)。讀圖引擎：IC8TEM 的 LIVETROPOVHF (GPL-3.0)。Hepburn 指數：0–1 正常，3 增強，5 強，7 很強，8+ 波導。「可達」= 平均值保持在 3 以上的距離。
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM 的 LIVETROPOVHF（GPL-3.0）自有預報，依據 GFS 模式剖面（NOAA/NCEP，NOMADS 服務；Open-Meteo.com 作備援並提供海水溫度），範圍約 1000 km。指數與 Hepburn 相同：0–1 正常，3 有改善，5 強，7 很強，8+ 波導。「最遠至」= 平均值維持在 3 及以上的距離。
 Indice tropo: in attesa	對流層指數：等待中
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	指數來源：Hepburn 和 F5LEN 地圖，或在本機依 GFS 剖面計算的自有預報
 Apri LIVETROPOVHF	開啟 LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	從設定中指定的資料夾啟動 LIVETROPOVHF（地圖、即時 spot、自有預報）
   Ora:	  時間：
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	地圖：William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)。讀圖引擎：IC8TEM 的 LIVETROPOVHF (GPL-3.0)。Hepburn 指數：0–1 正常，3 增強，5 強，7 很強，8+ 波導。「可達」= 平均值保持在 3 以上的距離。
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	請在 設定 › VHF 工具 中指定 LIVETROPOVHF 資料夾。
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	{0} 中找不到 LIVETROPOVHF（可從 github.com/ic8tem/LIVETROPOVHF 下載）。
 Indice tropo: scarico le mappe…	對流層指數：正在下載地圖…
 Indice tropo: scaricamento spento nelle impostazioni{0}	對流層指數：設定中已關閉下載{0}
  e nessuna mappa recente in LIVETROPOVHF	 且 LIVETROPOVHF 中沒有最近的地圖
 Indice tropo: {0}	對流層指數：{0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	對流層指數：YA-CONTEST 中缺少電台的網格座標
 adesso ({0}Z)	現在 ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	最佳：朝向 {0}（{1}）{2}°，{3}Z，指數 {4}（{5}）{6}
  · bande: {0} MHz	 · 波段：{0} MHz
@@ -3259,10 +3388,12 @@ Verso	朝向
 fino a	可達
 ora	時間
 Nessuna direzione coperta dalle mappe scelte.	所選地圖未涵蓋任何方向。
+Nessuna previsione: premi «Aggiorna».	沒有預報：請按「重新整理」。
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	沒有地圖：請按「重新整理」（或在設定中指定 LIVETROPOVHF）。
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}：天線方向 {2}°，{3} km，平均指數 {4}（最大 {5}，{6}）{7}
 , aperto fino a {0} km	，開通至 {0} km
  · prova {0} MHz	 · 可試 {0} MHz
+Puntamento	指向
 Nel fascio	波束內
 Multibanda	多波段
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	也包括網格座標資料庫中的電台（MasterVHF、CALL3、vhf.csv…）
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn 歐洲
 Hepburn Europa NO	Hepburn 歐洲西北
 Hepburn Europa E	Hepburn 歐洲東部
 F5LEN Europa	F5LEN 歐洲
-media delle due	兩者平均
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF 資料夾（選用）
 Cartella di LIVETROPOVHF	LIVETROPOVHF 資料夾
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200（留空 = 典型值）
@@ -3281,6 +3411,7 @@ Distanza massima (km)	最大距離 (km)
 Strumenti VHF: previsione tropo	VHF 工具：對流層預報
 Indice	指數
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	地圖來自 William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)；讀圖引擎來自 IC8TEM 的 LIVETROPOVHF。如果指定已安裝的 LIVETROPOVHF 資料夾且其中有最近的地圖，模組會直接使用它們，不再下載。
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	「自有 (GFS)」是 LIVETROPOVHF 的自有預報，在本機依 GFS 模式剖面計算：選擇它後，模組會在每次新的模式運算時（每天 4 次，約一分半鐘）從 NOMADS (NOAA) 下載你所在大網格周圍約 1000 km 的資料。
 Strumenti VHF: multibanda	VHF 工具：多波段
 Messaggio di QSY	QSY 訊息
 Frequenze di QSY	QSY 頻率
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	約定間隔（分鐘）
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	訊息中：{freq} = 頻率 (MHz)，{call} = 呼號，{band} = 波段。
 Strumenti VHF: EME	VHF 工具：EME
 Elevazione minima Luna (°)	月球最小仰角 (°)
+risposta troppo grande	回應過大
+NOMADS: risposta {0}, attendo 30 s	NOMADS：回應 {0}，等待 30 s
+NOMADS non risponde	NOMADS 沒有回應
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS：沒有可用的近期 GFS 運算資料
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	自有預報：正在從 NOMADS 下載 GFS，第 {0} 個，共 {1} 個（{2} UTC 起報）
+NOMADS: corsa GFS incompleta	NOMADS：GFS 運算資料不完整
+limite orario di Open-Meteo raggiunto	已達 Open-Meteo 每小時限額
+limite giornaliero di Open-Meteo raggiunto	已達 Open-Meteo 每日限額
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo：達到每分鐘限額，等待 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo 拒絕了請求
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo 因每分鐘限額持續拒絕
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	自有預報：正在從 Open-Meteo 下載 GFS，{0} 個點，共 {1} 個
+Previsione propria: nessun dato	自有預報：無資料
+Previsione propria: zona della stazione non valida	自有預報：電台所在區域無效
+Previsione propria: scarico i profili GFS…	自有預報：正在下載 GFS 剖面…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS 沒有回應：改用 Open-Meteo 繼續…
+i dati ricevuti non contengono profili validi	收到的資料不含有效剖面
+Previsione propria: interrotta	自有預報：已中斷
+Previsione propria non riuscita: {0}	自有預報失敗：{0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	自有預報：{0} UTC 的 GFS，來自 {1}，{2} 個點，計算於 {3} UTC
 Indice tropo: nessun dato	對流層指數：無資料
 taratura assente	缺少校準
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}：已讀取 {3} 張地圖

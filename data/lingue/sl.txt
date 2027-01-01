@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radio je ostal v AM: vrnjen v {0}
 IOTA ({0} gruppi)	IOTA ({0} skupin)
 {0} — elenco IOTA assente (groups.json)	{0} — manjka seznam IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Manjka seznam IOTA: prenesite groups.json in dxcc_matches_one_iota.json z iota-world.org (Downloads) in ju shranite v {0} — Nastavitve › Podatkovne zbirke
+Nessun rotore configurato	Rotator ni nastavljen
+Luna: serve il locatore della stazione	Luna: potreben je lokator postaje
+Inseguo la Luna: STOP per smettere	Sledim Luni: STOP za prekinitev
+Inseguo la Luna solo in azimut: STOP per smettere	Sledim Luni samo po azimutu: STOP za prekinitev
+Luna: inseguimento spento	Luna: sledenje izklopljeno
+Luna {0}° / {1}°	Luna {0}° / {1}°
+Luna bassa fino alle {0}Z	Luna nizko do {0}Z
+Luna bassa	Luna je nizko
+Rotore {0}: la Luna è in un settore vietato	Rotator {0}: Luna je v prepovedanem sektorju
+Rotore {0}: la Luna è fuori dalla corsa	Rotator {0}: Luna je zunaj hoda
+Vento forte nelle prossime ore: {0} km/h da {1}°	Močan veter v naslednjih urah: {0} km/h iz {1}°
+Vento forte: {0} km/h da {1}°	Močan veter: {0} km/h iz {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Veter {0} km/h: antena vzdolž vetra, {1}°
 fine	konec
 pausa	premor
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: še 2 minuti, nato {1} premora
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: ustavljen, položaj se ne spreminja že {1} sekund. Preverite motor, zavoro in anteno
 Rotore {0}: non si muove, ripeto il comando	Rotator {0}: se ne premika, ponavljam ukaz
 Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: ustavljen, vrti se več kot {1} sekund
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotator {0}: ustavljen, vrtel se je v nasprotno smer od zahtevane
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: {1}° je v prepovedanem sektorju ali pa pot vodi skozenj
 Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: {1}° je zunaj hoda
-Nessun rotore configurato	Rotator ni nastavljen
+Nessun rotore in elevazione su questa banda	Na tem pasu ni rotatorja z elevacijo
+Rotore → {0}° / {1}°	Rotator → {0}° / {1}°
 Rotore → {0}°	Rotator → {0}°
+Giro libero orario: STOP per fermare	Prosto vrtenje v smeri urinega kazalca: STOP za ustavitev
+Giro libero antiorario: STOP per fermare	Prosto vrtenje v nasprotni smeri urinega kazalca: STOP za ustavitev
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Prosto vrtenje: rotator ne sporoča položaja ali pa je na tej strani konec hoda
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotator {0}: ne sporoča položaja, korakov ni mogoče izvesti
+Rotore {0}: da quella parte c'è un settore vietato	Rotator {0}: v tisti smeri je prepovedan sektor
+Rotore {0}: da quella parte la corsa è finita	Rotator {0}: v tisti smeri je hod končan
+{0} è a {1}°: fuori dal fascio	{0} je na {1}°: zunaj snopa
+Consiglio: {0}° · {1} da collegare	Nasvet: {0}° · {1} za delati
+Consiglio: {0}°	Nasvet: {0}°
 Rotore → {0}° (automatico)	Rotator → {0}° (samodejno)
 Direzione sconosciuta (serve il locatore)	Neznana smer (potreben je lokator)
 Rotore fermo	Rotator ustavljen
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster ni povezan (Nastavitve ›
 Nessuno spot da lavorare più in alto	Višje ni spotov za delo
 Nessuno spot da lavorare più in basso	Nižje ni spotov za delo
 Beacon {0} su {1} kHz: in ascolto	Svetilnik {0} na {1} kHz: poslušanje
+Segnali CW sullo spettro: ho acceso lo skimmer	CW signali v spektru: vklopil sem skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Modul VHF je zaprl svoj panadapter: SDR je tu spet prost
 QSY dal modulo VHF non fatto: in trasmissione	QSY iz modula VHF ni izveden: oddajanje
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR drži YA-CONTEST: označite »Panadapter v modulu VHF« v Nastavitve › Radio, keyer in zvok › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekodira CW celotnega sprejetega pasu (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Z vklopljenim SDR (panadapter ali sprejem CW) gredo dekodirani klicni znaki v band map z oznako SKM: kdor kliče CQ, ima poln romb in »CQ«, kdor je v zvezi, ima prazen romb in »v zvezi« (prebrano samo enkrat velja, če je klicni znak znan). Tisti, ki se končajo z /B, in tisti v segmentih svetilnikov so označeni »svetilnik«: klik = poslušanje, brez klicnega znaka v polju.
+Skimmer CW da solo	CW skimmer sam
+si accende quando sullo spettro si vedono segnali CW	se vklopi, ko so v spektru vidni CW signali
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Samo v tekmovanjih, ki imajo CW. Če ga ročno izklopite v panadapterju, ostane izklopljen do naslednjega zagona.
 Skimmer RTTY	RTTY skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekodira postaje RTTY celotnega sprejetega pasu (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd in 170 Hz, v tekmovanjih z RTTY. Spoti SKM imajo frekvenco mark; s klikom gre radio na pravo mesto tako v FSK kot v AFSK na LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Kje me slišijo (RBN)…
 Ore di attività e pause…	Ure delovanja in premori…
 Andamento del rate…	Potek rate…
 Band map: mostra / nascondi	Band map: pokaži / skrij
+Log sopra e spettro sotto	Dnevnik zgoraj in spekter spodaj
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Zmanjšanje šuma v SSB (RNNoise): vklop / izklop
 Filtro della radio: stretto / largo	Filter radia: ozek / širok
 Disposizione pannelli…	Razporeditev plošč…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Desni klik: uredi makro
 Mappa	Zemljevid
 Trascina per allargare o stringere i QTC	Povlecite, da razširite ali zožite QTC
 Trascina per allargare o stringere le colonne	Povlecite, da razširite ali zožite stolpce
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Za dnevnik zgoraj in spekter spodaj je potreben zaslon, visok vsaj 1000 točk
 Band map nascosta (Ctrl+A per mostrarla)	Band map skrit (Ctrl+A za prikaz)
 Band map visibile	Band map viden
 Testo RTTY/CW	Besedilo RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Seznam
 Tara qui	Umeri tu
 Riapri	Znova odpri
+Sempre visibile	Vedno viden
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapter se znova odpre sam skupaj s programom, na istem mestu, in ostane nad glavnim oknom: spekter je vedno pripravljen za QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF tekmovanja: sporočila ON4KST s frekvenco in spoti na pasu. HF v RUN in v splitu: kdo te kliče
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF radia: natančno nastavite močno postajo (v SSB in RTTY nosilec, na ničelni utrip) in pritisnite. Program izmeri, za koliko je videti zamaknjena, in shrani popravek za ta način dela
 Riapri con {0}	Znova odpri: {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	privzeta
 verde	zelena
 viola	vijolična
+solo se fuori dal fascio	samo če je zunaj snopa
 Rotori d'antenna	Antenski rotatorji
 Opzioni	Možnosti
 Pannello	Plošča
 Mostra il pannello dei rotori	Pokaži ploščo rotatorjev
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Ena vrstica pod trakom radia, samo če je vsaj en rotator: položaj, cilj, → DX, dolga pot, STOP in ročni vnos stopinj. Brez plošče ostanejo Alt+L, Alt+Shift+L in Ctrl+Shift+B (STOP vseh).
-Rotazione automatica	Samodejno vrtenje
-Gira da solo verso la stazione quando il suo locatore è noto	Sam se zavrti proti postaji, ko je njen lokator znan
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobvezno: po kratkem premoru pri tipkanju gre rotator proti lokatorju klicnega znaka (polje, call history, klepet KST). Alt+L to naredi ročno.
+Gira da solo in HF	Sam obrača na HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Po kratkem premoru pri tipkanju se rotator obrne proti postaji v polju. Na HF privzeto nikoli: obračal bi ob vsakem klicnem znaku.
+Gira da solo a 50 e 70 MHz	Sam obrača na 50 in 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Potreben je lokator (polje, call history, klepet KST). Alt+L obrne ročno.
+Gira da solo da 144 MHz in su	Sam obrača od 144 MHz navzgor
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Opozori, če je vpisana postaja zunaj snopa (od 50 MHz navzgor)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	V plošči rotatorjev, z gumbom »Zavrti«. Upošteva širino snopa rotatorja.
 Rotore bloccato (secondi)	Blokiran rotator (sekunde)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Če je rotator dobil ukaz in se položaj toliko časa ne spremeni, ga program ustavi in opozori. 0 = nadzor izklopljen.
 Giro più lungo (secondi)	Najdaljše vrtenje (sekunde)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Po tem času se rotator v vsakem primeru ustavi. Počasni rotatorji naredijo obrat v 60–100 sekundah. 0 = nadzor izklopljen.
+Luna: elevazione minima (gradi)	Luna: najmanjša elevacija (stopinje)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Pod to elevacijo sledenje počaka, da se Luna dvigne. Gumb «Luna» se prikaže na plošči rotatorjev, ko tekmovanje poteka prek Lune (EME).
+Luna: passo (gradi)	Luna: korak (stopinje)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antena se premakne, ko se Luna premakne za toliko. Pri ozkih antenah znižajte na 1.
+Vento forte	Močan veter
+Avvisa e proponi di mettere l'antenna lungo il vento	Opozori in predlagaj postavitev antene vzdolž vetra
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Trenutni veter in veter v naslednjih treh urah iz Open-Meteo, prebran vsake četrt ure. Pošlje se samo štirimestni kvadrat. Antena se ne premakne sama.
+Soglia del vento (km/h)	Prag vetra (km/h)
+Conta la raffica più forte.	Šteje najmočnejši sunek.
 Tipo	Vrsta
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT na tem PC: v YA-ROT je treba vklopiti poslušanje »PstRotator«. YA-ROT strežnik: vrata 4533 za prvi rotator, 4534 za drugega… Oddaljena postaja: gre po isti povezavi kot radio (strežnik 0.6.5 ali novejši).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kratko, npr. »HF« ali »144«. Prazno = ime vrste; pri oddaljeni postaji ime, vpisano na strežniku.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Širina snopa (stopinje)
 Solo per il disegno sulla mappa.	Samo za risbo na zemljevidu.
 bidirezionale (dipolo rotativo): basta mezzo giro	dvosmerna (vrtljivi dipol): zadošča pol obrata
+Elevazione	Elevacija
+Il rotore muove anche l'elevazione	Rotator premika tudi elevacijo
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Potrebno za sledenje Luni. Za GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT in PstRotator.
+Rampa	Rampa
+Parti e fermati piano	Mehak zagon in ustavljanje
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Začne pri 50 % hitrosti, preide na 75 % in nato na 100 %; pred prihodom stori obratno. Deluje z Yaesu GS-232B in z rotctld (YA-ROT server): drugi krmilniki nimajo ukaza za hitrost.
+Partenza al 50% (secondi)	Zagon pri 50 % (sekunde)
+Partenza al 75% (secondi)	Zagon pri 75 % (sekunde)
+Arrivo al 75% (secondi)	Prihod pri 75 % (sekunde)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Sekunde ob prihodu so sekunde vrtenja pri polni hitrosti, ki jo program izmeri sam.
+Arrivo al 50% (secondi)	Prihod pri 50 % (sekunde)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L obrača samo rotatorje uporabljenega pasu. Nič označeno = vsi pasovi.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: prepovedani sektorji se vpišejo tako: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotator {0}: izberite vrata COM
@@ -1893,6 +1950,8 @@ Mio call	Moj znak
 Suo call	Njegov znak
 Sblocca ROS	Odblokiraj SWR
 gradi	stopinje
+Gira	Zavrti
+Luna	Luna
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Širina filtra oddaljenega radia: prikazana je tista, ki jo radio res ima; kliknite za spremembo
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Strežnik je ustavil oddajanje zaradi visokega SWR. Preverite anteno, nato odblokirajte
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Zavrti proti postaji v polju klicnega znaka (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Dolga pot (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Ustavi vse rotatorje (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Vpišite stopinje in pritisnite Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Vpišite stopinje in pritisnite Enter; z rotatorjem tudi za elevacijo azimut/elevacija, npr. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotator: vpišite število od 0 do 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Prosto vrtenje v nasprotni smeri urinega kazalca: antena se vrti, dokler ne pritisnete STOP, ali do konca hoda
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Prosto vrtenje v smeri urinega kazalca: antena se vrti, dokler ne pritisnete STOP, ali do konca hoda
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Koraki po 1, 2, 5 in 10 stopinj: zaporedni kliki se seštevajo
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antena sledi Luni, po azimutu in (če ga rotator ima) po elevaciji. Izklopi se s STOP ali s katerim koli drugim ukazom rotatorju
+Gira l'antenna nella direzione scritta qui accanto	Zavrti anteno v smer, vpisano tukaj zraven
 Gira solo questo rotore verso la stazione nel campo nominativo	Zavrti samo ta rotator proti postaji v polju klicnega znaka
 Ferma solo questo rotore	Ustavi samo ta rotator
 BLOCCATO	BLOKIRAN
 OVERLAP	PREKRIVANJE
 Fermato: la posizione non cambiava	Ustavljen: položaj se ni spreminjal
 Fermato: girava da troppo tempo	Ustavljen: predolgo se je vrtel
+Fermato: girava dalla parte opposta	Ustavljen: vrtel se je v nasprotno smer
 Alt+L muove questo rotore	Alt+L obrača ta rotator
 Non serve la banda in uso: Alt+L non lo muove	Ne pokriva uporabljenega pasu: Alt+L ga ne obrača
 Radio remota	Oddaljeni radio
@@ -2286,6 +2351,7 @@ QSO nei log	QSO v dnevnikih
 Nominativi diversi	Različni klicni znaki
 Paesi collegati	Narejene države
 QSO verificati	Preverjene zveze
+Classifica	Lestvica
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Rezultat po navzkrižnem preverjanju dnevnikov; poleg prijavljeni. To ni uradni rezultat tekmovanja.
 Mappa dei collegamenti	Zemljevid zvez
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Polno: narejeno. Samo obris: narejeno na drugem pasu. Povlecite za premik, kolesce ali dva prsta za povečavo.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 nad 50 MHz: za pas {0} je potreben transverter (Nastavitve › Radio › Transverter) — z oscilatorjem {1} MHz bi bila medfrekvenca {2} MHz, zunaj območja radia
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverter (oscilator {0} MHz) na pasu {1} ni potreben — izklopite ga v Nastavitve › Radio › Transverter
 Split off	Split izkl.
+tutto	vse
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Širina spektra okoli frekvence radia (tudi + in − ali Ctrl + kolesce)
 {0} righe/s	{0} vrstic/s
 Velocità della cascata (righe al secondo)	Hitrost slapa (vrstice na sekundo)
 media off	povpr. izkl.
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: »{0}« ni izveden (RPRT {1})
 , errore di I/O	, napaka V/I
 rigctld: frequenza non leggibile	rigctld: frekvence ni mogoče prebrati
 nessuna risposta	ni odgovora
+il controllore non accetta la velocità: rampa non usata	krmilnik ne sprejme hitrosti: rampa ni uporabljena
 il controllore GS-232 non risponde	krmilnik GS-232 ne odgovarja
 risposta GS-232 non valida: {0}	odgovor GS-232 ni veljaven: {0}
 il controllore SPID non risponde	krmilnik SPID ne odgovarja
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Korespondent:
 Sciami (prossimi massimi)	Roji (naslednji maksimumi)
 Luna ed EME	Luna in EME
+Insegui la Luna	Sledi Luni
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antena sledi Luni, dokler ne pritisnete STOP ali je ne obrnete drugače. Korak in najmanjša elevacija: YA-CONTEST, Nastavitve › Antenski rotatorji
   attivo	  dejaven
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant RA {0}° Dec {1}°, {2} km/s, dejavnost {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dnevni roj (samo radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antena na {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Okna EME v naslednjih 48 h (Luna nad {0}° pri obeh):
 nessuna	nobeno
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  max {3}°/{4}°  na sredini: az {5}° el {6}°
+Smetti di inseguire	Nehaj slediti
+aspetto che la Luna salga	čakam, da se Luna dvigne
+antenna sulla Luna	antena na Luni
+nessun rotore	ni rotatorja
 Luna da {0}: az {1}° el {2}°	Luna iz {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	iz {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler mojega odmeva {0} Hz
+con {0} {1} Hz	z {0} {1} Hz
 Mostra	Prikaži
 ultimi QSO	zadnje zveze
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Po vsaki zvezi se tu pokažejo višji pasovi tekmovanja s to postajo.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	klepet ON4KST ni povezan: sporo
 multibanda: {0}	več pasov: {0}
 {0} sked aggiunti	dodanih {0} skedov
 sked già presenti	skedi so že prisotni
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Izseki = km, ki jih je še treba delati v vsaki smeri. Klik = zavrti anteno tja
+Anche a 50 e 70 MHz	Tudi na 50 in 70 MHz
+Conta la previsione tropo	Upoštevaj napoved tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Ob odprtem tropu (indeks nad 2) postaje dlje od 200 km v tej smeri štejejo več
+Azzera gli ascolti	Ponastavi poslušanja
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Nedavno poslušane smeri za kakih dvajset minut zdrsnejo po lestvici: tako so takoj spet vse enakovredne
+Le migliori direzioni	Najboljše smeri
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimut/sekunde, ločeni z vejicami, npr. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Iz najbolj obljudenih kvadratkov
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Smeri z največ znanimi postajami okoli vas, iz baze robota IARU, po 45 sekund vsaka
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Ni kvadratkov: potrebna sta baza vhf.csv in lokator postaje
+Dalle migliori direzioni	Iz najboljših smeri
+Avvia il giro	Začni obhod
+Salta	Preskoči
+Ferma il giro e tutti i rotori	Ustavi obhod in vse rotatorje
+Gira finché non premi STOP, o fino al fine corsa	Se vrti, dokler ne pritisnete STOP, ali do konca hoda
+Tutti i quadratini	Vsi kvadratki
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Seznam kvadratkov z največ postajami, kvadrat za kvadratom: klik obrne anteno tja
+Quadratini entro km	Kvadratki znotraj km
+⟲ Antiorario	⟲ V levo
+Orario ⟳	V desno ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Koraki v stopinjah od trenutnega položaja antene; zaporedni kliki se seštevajo
+Gira a mano	Obračaj ročno
+Giro d'ascolto	Obhod poslušanja
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Čas se ustavi, medtem ko oddajate ali je v polju klicni znak. Če anteno obrnete drugače, gre obhod v premor.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Postaje obhoda: vpišite azimut/sekunde, ločene z vejicami, npr. 325/60, 0/60
+Puntamento spento	Usmerjanje izklopljeno
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Tekmovanje prek Lune: sledenje je na zavihku MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Velja od 144 MHz navzgor; na 50 in 70 MHz s spodnjo kljukico. Na HF se antena obrača ročno.
+Nessuna stazione da collegare	Ni postaj za delati
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Potrebni so klepet ON4KST, cluster ali baza lokatorjev.
+Resta qui: {0}°	Ostani tukaj: {0}°
+Prossima direzione: {0}°	Naslednja smer: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} v klepetu ali na clustru, še {1} znanih{2}
+ · nessun rotore: gira a mano	 · ni rotatorja: obrnite ročno
+Gira a {0}°	Zavrti na {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} za delati · {1} km
+nessuno adesso · {0} note	trenutno nihče · {0} znanih
+Riprendi	Nadaljuj
+Tappa {0}/{1}: l'antenna va a {2}°	Postaja {0}/{1}: antena gre na {2}°
+Gira a mano a {0}° · ancora {1} s	Ročno obrnite na {0}° · še {1} s
+In ascolto a {0}° · ancora {1} s	Poslušanje na {0}° · še {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Čakanje: oddajate ali je v polju klicni znak
+In pausa	V premoru
+In pausa: l'antenna è stata girata in altro modo	V premoru: antena je bila obrnjena drugače
+Giro fermato: il rotore non raggiunge nessuna tappa	Obhod ustavljen: rotator ne doseže nobene postaje
+media delle due	povprečje obeh
+propria (GFS)	lastna (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Indeks tropo: v YA-CONTEST manjka lokator postaje
+{0} — uso le mappe Hepburn e F5LEN	{0} — uporabljam karte Hepburn in F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Karte: William Hepburn (dxinfocentre.com) in F5LEN (tropo.f5len.org). Jedro za branje: LIVETROPOVHF avtorja IC8TEM (GPL-3.0). Hepburnov indeks: 0–1 običajno, 3 izboljšanje, 5 močno, 7 zelo močno, 8+ kanal. »Do« = razdalja, na kateri povprečje ostane 3 ali več.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Lastna napoved LIVETROPOVHF avtorja IC8TEM (GPL-3.0) iz profilov modela GFS (NOAA/NCEP, storitev NOMADS; Open-Meteo.com kot rezerva in za temperaturo morja), v krogu približno 1000 km. Indeks kot Hepburnov: 0–1 običajno, 3 izboljšanje, 5 močno, 7 zelo močno, 8+ kanal. »Do« = razdalja, na kateri povprečje ostane 3 ali več.
 Indice tropo: in attesa	Indeks tropo: čakanje
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Od kod prihaja indeks: karte Hepburn in F5LEN ali lastna napoved, izračunana tukaj iz profilov GFS
 Apri LIVETROPOVHF	Odpri LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Zažene LIVETROPOVHF iz mape, navedene v nastavitvah (zemljevid, spoti v realnem času, lastna napoved)
   Ora:	  Ura:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Karte: William Hepburn (dxinfocentre.com) in F5LEN (tropo.f5len.org). Jedro za branje: LIVETROPOVHF avtorja IC8TEM (GPL-3.0). Hepburnov indeks: 0–1 običajno, 3 izboljšanje, 5 močno, 7 zelo močno, 8+ kanal. »Do« = razdalja, na kateri povprečje ostane 3 ali več.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Navedite mapo LIVETROPOVHF v Nastavitve › Orodja VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF ni najden v {0} (prenesite ga z github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Indeks tropo: prenašanje kart…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Indeks tropo: prenašanje je v nastavitvah izklopljeno{0}
  e nessuna mappa recente in LIVETROPOVHF	 in v LIVETROPOVHF ni novejših kart
 Indice tropo: {0}	Indeks tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Indeks tropo: v YA-CONTEST manjka lokator postaje
 adesso ({0}Z)	zdaj ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Najboljše: proti {0} ({1}) na {2}°, {3}Z, indeks {4} ({5}){6}
  · bande: {0} MHz	 · pasovi: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Proti
 fino a	do
 ora	ura
 Nessuna direzione coperta dalle mappe scelte.	Izbrane karte ne pokrivajo nobene smeri.
+Nessuna previsione: premi «Aggiorna».	Ni napovedi: pritisnite »Osveži«.
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Ni kart: pritisnite »Osveži« (ali v nastavitvah navedite LIVETROPOVHF).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antena na {2}°, {3} km, povprečni indeks {4} (največ {5}, {6}){7}
 , aperto fino a {0} km	, odprto do {0} km
  · prova {0} MHz	 · poskusite {0} MHz
+Puntamento	Usmerjanje
 Nel fascio	V snopu
 Multibanda	Več pasov
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Tudi postaje iz zbirk lokatorjev (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Evropa
 Hepburn Europa NO	Hepburn SZ Evropa
 Hepburn Europa E	Hepburn V Evropa
 F5LEN Europa	F5LEN Evropa
-media delle due	povprečje obeh
 cartella di LIVETROPOVHF (facoltativa)	mapa LIVETROPOVHF (neobvezno)
 Cartella di LIVETROPOVHF	Mapa LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (prazno = tipične vrednosti)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Največja razdalja (km)
 Strumenti VHF: previsione tropo	Orodja VHF: napoved tropo
 Indice	Indeks
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Karte so delo Williama Hepburna (dxinfocentre.com) in F5LEN (tropo.f5len.org); jedro, ki jih bere, je iz LIVETROPOVHF avtorja IC8TEM. Če navedete mapo nameščenega LIVETROPOVHF in so v njej novejše karte, modul uporabi te in ničesar ne prenaša.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	»lastna (GFS)« je lastna napoved LIVETROPOVHF, izračunana tukaj iz profilov modela GFS: če jo izberete, modul z NOMADS (NOAA) prenese približno 1000 km okoli vašega velikega kvadrata ob vsakem novem zagonu modela (4 na dan, približno minuto in pol).
 Strumenti VHF: multibanda	Orodja VHF: več pasov
 Messaggio di QSY	Sporočilo QSY
 Frequenze di QSY	Frekvence QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked čez (minut)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	V sporočilu: {freq} = frekvenca v MHz, {call} = klicni znak, {band} = pas.
 Strumenti VHF: EME	Orodja VHF: EME
 Elevazione minima Luna (°)	Najmanjša višina Lune (°)
+risposta troppo grande	odgovor je prevelik
+NOMADS: risposta {0}, attendo 30 s	NOMADS: odgovor {0}, čakam 30 s
+NOMADS non risponde	NOMADS se ne odziva
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: nedavni zagon GFS ni na voljo
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Lastna napoved: prenašam GFS z NOMADS, {0} od {1} (zagon ob {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: nepopoln zagon GFS
+limite orario di Open-Meteo raggiunto	dosežena urna omejitev Open-Meteo
+limite giornaliero di Open-Meteo raggiunto	dosežena dnevna omejitev Open-Meteo
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: minutna omejitev, čakam 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo je zavrnil zahtevo
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo še naprej zavrača zaradi minutne omejitve
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Lastna napoved: prenašam GFS z Open-Meteo, {0} točk od {1}
+Previsione propria: nessun dato	Lastna napoved: ni podatkov
+Previsione propria: zona della stazione non valida	Lastna napoved: območje postaje ni veljavno
+Previsione propria: scarico i profili GFS…	Lastna napoved: prenašam profile GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS se ne odziva: nadaljujem z Open-Meteo…
+i dati ricevuti non contengono profili validi	prejeti podatki ne vsebujejo veljavnih profilov
+Previsione propria: interrotta	Lastna napoved: prekinjena
+Previsione propria non riuscita: {0}	Lastna napoved ni uspela: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Lastna napoved: GFS ob {0} UTC iz {1}, {2} točk, izračunana ob {3} UTC
 Indice tropo: nessun dato	Indeks tropo: ni podatkov
 taratura assente	manjka umeritev
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: prebranih {3} kart

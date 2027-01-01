@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Stöðin hafði orðið eftir í AM: 
 IOTA ({0} gruppi)	IOTA ({0} hópar)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lista vantar (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lista vantar: sæktu groups.json og dxcc_matches_one_iota.json af iota-world.org (Downloads) og settu í {0} — Stillingar › Gagnagrunnar
+Nessun rotore configurato	Enginn snúningsmótor stilltur
+Luna: serve il locatore della stazione	Tunglið: lokator stöðvarinnar vantar
+Inseguo la Luna: STOP per smettere	Elti Tunglið: STOP til að hætta
+Inseguo la Luna solo in azimut: STOP per smettere	Elti Tunglið aðeins í áttarhorni: STOP til að hætta
+Luna: inseguimento spento	Tunglið: slökkt á eltingu
+Luna {0}° / {1}°	Tunglið {0}° / {1}°
+Luna bassa fino alle {0}Z	Tunglið lágt á lofti til {0}Z
+Luna bassa	Tunglið lágt á lofti
+Rotore {0}: la Luna è in un settore vietato	Snúningsmótor {0}: Tunglið er í bönnuðum geira
+Rotore {0}: la Luna è fuori dalla corsa	Snúningsmótor {0}: Tunglið er utan snúningssviðsins
+Vento forte nelle prossime ore: {0} km/h da {1}°	Hvassviðri næstu klukkustundir: {0} km/klst úr {1}°
+Vento forte: {0} km/h da {1}°	Hvassviðri: {0} km/klst úr {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vindur {0} km/klst: loftnetið eftir vindstefnu, {1}°
 fine	lok
 pausa	hlé
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 mínútur eftir, síðan {1} hlé
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Snúningsmótor {0}: stöðvaður, staðan hefur ekki breyst í {1} sekúndur. Athugaðu mótor, bremsu og loftnet
 Rotore {0}: non si muove, ripeto il comando	Snúningsmótor {0}: hreyfist ekki, ég endurtek skipunina
 Rotore {0}: fermato, gira da più di {1} secondi	Snúningsmótor {0}: stöðvaður, hefur snúist lengur en {1} sekúndur
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Snúningsmótor {0}: stöðvaður, snerist í öfuga átt við það sem beðið var um
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Snúningsmótor {0}: {1}° er í bönnuðum geira, eða leiðin þangað liggur um hann
 Rotore {0}: {1}° è fuori dalla corsa	Snúningsmótor {0}: {1}° er utan snúningssviðsins
-Nessun rotore configurato	Enginn snúningsmótor stilltur
+Nessun rotore in elevazione su questa banda	Enginn hæðarhornsmótor á þessu tíðnisviði
+Rotore → {0}° / {1}°	Snúningsmótor → {0}° / {1}°
 Rotore → {0}°	Snúningsmótor → {0}°
+Giro libero orario: STOP per fermare	Frjáls snúningur réttsælis: STOP til að stöðva
+Giro libero antiorario: STOP per fermare	Frjáls snúningur rangsælis: STOP til að stöðva
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Frjáls snúningur: mótorinn gefur ekki upp stöðu sína, eða snúningssviðið er á enda þeim megin
+Rotore {0}: non dice dov'è, i passi non si possono fare	Snúningsmótor {0}: gefur ekki upp stöðu sína, ekki hægt að taka skrefin
+Rotore {0}: da quella parte c'è un settore vietato	Snúningsmótor {0}: bannaður geiri í þá átt
+Rotore {0}: da quella parte la corsa è finita	Snúningsmótor {0}: snúningssviðið endar í þá átt
+{0} è a {1}°: fuori dal fascio	{0} er í {1}°: utan geislans
+Consiglio: {0}° · {1} da collegare	Tillaga: {0}° · {1} eftir að ná
+Consiglio: {0}°	Tillaga: {0}°
 Rotore → {0}° (automatico)	Snúningsmótor → {0}° (sjálfvirkt)
 Direzione sconosciuta (serve il locatore)	Stefna óþekkt (lokator vantar)
 Rotore fermo	Snúningsmótor stopp
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster ekki tengt (Stillingar ›
 Nessuno spot da lavorare più in alto	Engin spot ofar sem eftir er að ná
 Nessuno spot da lavorare più in basso	Engin spot neðar sem eftir er að ná
 Beacon {0} su {1} kHz: in ascolto	Viti {0} á {1} kHz: hlustað
+Segnali CW sullo spettro: ho acceso lo skimmer	CW-merki á rófinu: ég kveikti á skimmernum
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF-einingin hefur lokað panadapter sínum: SDR er aftur laust hér
 QSY dal modulo VHF non fatto: in trasmissione	QSY úr VHF-einingunni ekki framkvæmt: í sendingu
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST heldur SDR: hakaðu við «Panadapter í VHF-einingunni» í Stillingar › Stöð, keyer og hljóð › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW-skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	afkóðar CW á öllu móttekna bandinu (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Þegar kveikt er á SDR (panadapter eða CW-móttaka) fara afkóðuð kallmerki í bandmap merkt SKM: sá sem kallar CQ með fylltan tígul og «CQ», sá sem er í sambandi með tóman tígul og «í QSO» (lesið aðeins einu sinni gildir ef kallmerkið er þekkt). Þau sem enda á /B og þau sem eru á vitasviðunum eru merkt «viti»: smellur = farið að hlusta, án kallmerkis í reitnum.
+Skimmer CW da solo	CW-skimmer sjálfkrafa
+si accende quando sullo spettro si vedono segnali CW	kviknar þegar CW-merki sjást á rófinu
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Aðeins í keppnum með CW. Ef þú slekkur á honum handvirkt frá panadapternum helst slökkt þar til forritið er ræst næst.
 Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	afkóðar RTTY-stöðvar á öllu móttekna bandinu (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd og 170 Hz, í keppnum sem hafa RTTY. SKM-spot eru á tíðni mark; með einum smelli fer stöðin á réttan stað bæði í FSK og í AFSK á LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Hvar heyrist í mér (RBN)…
 Ore di attività e pause…	Virkir tímar og hlé…
 Andamento del rate…	Þróun hraðans…
 Band map: mostra / nascondi	Bandmap: sýna / fela
+Log sopra e spettro sotto	Dagbók uppi og róf niðri
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Suðdeyfing í SSB (RNNoise): kveikja / slökkva
 Filtro della radio: stretto / largo	Sía stöðvarinnar: þröng / breið
 Disposizione pannelli…	Uppröðun spjalda…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Hægrismellur: breyta fjölva
 Mappa	Kort
 Trascina per allargare o stringere i QTC	Dragðu til að breikka eða þrengja QTC
 Trascina per allargare o stringere le colonne	Dragðu til að breikka eða þrengja dálkana
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Fyrir dagbók uppi og róf niðri þarf skjá sem er minnst 1000 punktar á hæð
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap falið (Ctrl+A til að sýna það)
 Band map visibile	Bandmap sýnilegt
 Testo RTTY/CW	RTTY/CW-texti
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Listi
 Tara qui	Kvarða hér
 Riapri	Opna aftur
+Sempre visibile	Alltaf sýnilegt
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapterinn opnast aftur sjálfkrafa með forritinu, á sama stað, og helst ofan á aðalglugganum: rófið er alltaf tilbúið fyrir QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-keppnir: ON4KST-skilaboð með tíðni og spottar á bandinu. HF í RUN og split: hver kallar á þig
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF stöðvarinnar: stilltu vandlega á sterka stöð (í SSB og RTTY burðarbylgju, á núllslætti) og ýttu. Forritið mælir hversu hliðruð hún birtist og vistar leiðréttinguna fyrir þessa mótun
 Riapri con {0}	Opna aftur með {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM-snið (UDP)
 di serie	sjálfgefið
 verde	grænt
 viola	fjólublátt
+solo se fuori dal fascio	aðeins ef utan geislans
 Rotori d'antenna	Snúningsmótorar loftneta
 Opzioni	Valkostir
 Pannello	Spjald
 Mostra il pannello dei rotori	Sýna spjald snúningsmótora
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Ein lína undir rönd stöðvarinnar, aðeins ef til er a.m.k. einn snúningsmótor: staða, áfangastaður, → DX, lengri leiðin, STOP og gráður handvirkt. Án spjaldsins virka áfram Alt+L, Alt+Shift+L og Ctrl+Shift+B (STOP fyrir alla).
-Rotazione automatica	Sjálfvirkur snúningur
-Gira da solo verso la stazione quando il suo locatore è noto	Snýst sjálfkrafa í átt að stöðinni þegar lokator hennar er þekktur
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valfrjálst: eftir stutt hlé á innslætti snýst mótorinn að lokator kallmerkisins (reitur, call history, KST-spjall). Alt+L gerir það handvirkt.
+Gira da solo in HF	Snúa sjálfkrafa á HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Eftir stutt hlé á innslætti snýst mótorinn að stöðinni í reitnum. Á HF er sjálfgefið aldrei: þú myndir snúa við hvert kallmerki.
+Gira da solo a 50 e 70 MHz	Snúa sjálfkrafa á 50 og 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Lokator þarf (reitur, call history, KST-spjall). Alt+L snýr handvirkt.
+Gira da solo da 144 MHz in su	Snúa sjálfkrafa frá 144 MHz og upp
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Vara við ef innslegin stöð er utan geislans (frá 50 MHz og upp)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Í mótoraspjaldinu, með hnappnum «Snúa». Breidd geislablaðs mótorsins gildir.
 Rotore bloccato (secondi)	Snúningsmótor fastur (sekúndur)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Ef mótorinn hefur fengið skipun og staðan breytist ekki í þennan tíma stöðvar forritið hann og varar við. 0 = slökkt á eftirliti.
 Giro più lungo (secondi)	Lengsti snúningur (sekúndur)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Eftir þennan tíma stöðvast mótorinn hvað sem öðru líður. Hægir mótorar eru 60–100 sekúndur með einn hring. 0 = slökkt á eftirliti.
+Luna: elevazione minima (gradi)	Tunglið: lágmarkshæðarhorn (gráður)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Undir þessu hæðarhorni bíður eltingin eftir að Tunglið rísi. Hnappurinn «Tunglið» birtist á mótoraspjaldinu þegar keppnin fer um Tunglið (EME).
+Luna: passo (gradi)	Tunglið: skref (gráður)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Loftnetið hreyfist þegar Tunglið hefur færst um þetta mikið. Með mjóum loftnetum skaltu lækka í 1.
+Vento forte	Hvassviðri
+Avvisa e proponi di mettere l'antenna lungo il vento	Vara við og leggja til að loftnetið sé stillt eftir vindstefnu
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Vindurinn núna og næstu þrjár klukkustundir frá Open-Meteo, lesinn á stundarfjórðungs fresti. Aðeins fjögurra tákna reiturinn er sendur. Loftnetið hreyfist ekki af sjálfu sér.
+Soglia del vento (km/h)	Vindmörk (km/klst)
+Conta la raffica più forte.	Sterkasta vindhviðan gildir.
 Tipo	Tegund
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT á þessari tölvu: í YA-ROT þarf að vera kveikt á hlustuninni «PstRotator». YA-ROT-þjónn: tengi 4533 fyrir fyrsta mótorinn, 4534 fyrir annan… Fjarstöð: fer um sömu tengingu og stöðin (þjónn 0.6.5 eða nýrri).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Stutt, t.d. «HF» eða «144». Tómt = heiti gerðarinnar; fyrir fjarstöðina nafnið sem skráð er á þjóninum.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Breidd geislablaðs (gráður)
 Solo per il disegno sulla mappa.	Aðeins fyrir teikninguna á kortinu.
 bidirezionale (dipolo rotativo): basta mezzo giro	tvíátta (snúanlegur tvípóll): hálfur hringur nægir
+Elevazione	Hæðarhorn
+Il rotore muove anche l'elevazione	Mótorinn stýrir líka hæðarhorninu
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Nauðsynlegt til að elta Tunglið. Fyrir GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT og PstRotator.
+Rampa	Rampi
+Parti e fermati piano	Fara mjúklega af stað og stöðva mjúklega
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Fer af stað á 50% hraða, fer í 75% og svo í 100%; áður en komið er á áfangastað gerist hið gagnstæða. Virkar með Yaesu GS-232B og með rotctld (YA-ROT server): aðrir stýringar hafa enga hraðaskipun.
+Partenza al 50% (secondi)	Ræsing á 50% (sekúndur)
+Partenza al 75% (secondi)	Ræsing á 75% (sekúndur)
+Arrivo al 75% (secondi)	Hæging á 75% (sekúndur)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Sekúndur hægingar miðast við snúning á fullum hraða, sem forritið mælir sjálft.
+Arrivo al 50% (secondi)	Hæging á 50% (sekúndur)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L snýr aðeins mótorum tíðnisviðsins sem er í notkun. Ekkert hakað = öll tíðnisvið.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Snúningsmótor {0}: bannaðir geirar eru skrifaðir svona: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Snúningsmótor {0}: veldu COM-tengið
@@ -1893,6 +1950,8 @@ Mio call	Mitt kall
 Suo call	Kall hins
 Sblocca ROS	Aflétta SWR-læsingu
 gradi	gráður
+Gira	Snúa
+Luna	Tunglið
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Síubreidd fjarstýrðu stöðvarinnar: sýnd er sú breidd sem stöðin er raunverulega með, smelltu til að breyta henni
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Þjónninn stöðvaði sendinguna vegna hás SWR. Athugaðu loftnetið og afléttu síðan læsingunni
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Snúa að stöðinni í kallmerkjareitnum (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Lengri leiðin (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Stöðva alla snúningsmótora (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Sláðu inn gráðurnar og ýttu á Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Skrifaðu gráðurnar og ýttu á Enter; með mótor líka í hæðarhorni áttarhorn/hæðarhorn, t.d. 120/35
 Rotore: scrivi un numero da 0 a 360	Snúningsmótor: sláðu inn tölu frá 0 til 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Frjáls snúningur rangsælis: loftnetið snýst þar til þú ýtir á STOP, eða að endastoppi
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Frjáls snúningur réttsælis: loftnetið snýst þar til þú ýtir á STOP, eða að endastoppi
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Skref upp á 1, 2, 5 og 10 gráður: smellir í röð leggjast saman
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Loftnetið eltir Tunglið, í áttarhorni og (ef mótorinn ræður við það) í hæðarhorni. Slökkt með STOP eða með hvaða annarri skipun til mótorsins sem er
+Gira l'antenna nella direzione scritta qui accanto	Snúa loftnetinu í stefnuna sem er skrifuð hér við hliðina
 Gira solo questo rotore verso la stazione nel campo nominativo	Snúa aðeins þessum mótor að stöðinni í kallmerkjareitnum
 Ferma solo questo rotore	Stöðva aðeins þennan mótor
 BLOCCATO	FASTUR
 OVERLAP	YFIRSKÖRUN
 Fermato: la posizione non cambiava	Stöðvaður: staðan breyttist ekki
 Fermato: girava da troppo tempo	Stöðvaður: snerist of lengi
+Fermato: girava dalla parte opposta	Stöðvaður: snerist í öfuga átt
 Alt+L muove questo rotore	Alt+L snýr þessum mótor
 Non serve la banda in uso: Alt+L non lo muove	Þjónar ekki tíðnisviðinu sem er í notkun: Alt+L snýr honum ekki
 Radio remota	Fjarstýrð stöð
@@ -2286,6 +2351,7 @@ QSO nei log	QSO í dagbókunum
 Nominativi diversi	Ólík kallmerki
 Paesi collegati	Lönd sem náðust
 QSO verificati	Sannreynd QSO
+Classifica	Röðun
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Stig eftir krossathugun dagbókanna; við hliðina þau uppgefnu. Þetta eru ekki opinber úrslit keppninnar.
 Mappa dei collegamenti	Kort af samböndunum
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Fyllt: náð. Aðeins útlína: náð á öðru tíðnisviði. Dragðu til að færa, músarhjól eða tveir fingur til að stækka.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 yfir 50 MHz: þarf transverter (Stillingar › Stöð › Transverter) fyrir tíðnisviðið {0} — með {1} MHz sveifli yrði IF {2} MHz, utan sviðs stöðvarinnar
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: ekki þarf transverter (sveifill {0} MHz) á tíðnisviðinu {1} — slökktu á honum í Stillingar › Stöð › Transverter
 Split off	Slökkva á split
+tutto	allt
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Breidd rófsins kringum tíðni talstöðvarinnar (líka + og −, eða Ctrl + músarhjól)
 {0} righe/s	{0} línur/s
 Velocità della cascata (righe al secondo)	Hraði fossrits (línur á sekúndu)
 media off	meðalt. af
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» ekki framkvæmt (RPRT 
 , errore di I/O	, I/O-villa
 rigctld: frequenza non leggibile	rigctld: ekki hægt að lesa tíðni
 nessuna risposta	ekkert svar
+il controllore non accetta la velocità: rampa non usata	stýringin tekur ekki við hraða: rampi ekki notaður
 il controllore GS-232 non risponde	GS-232-stýringin svarar ekki
 risposta GS-232 non valida: {0}	ógilt GS-232-svar: {0}
 il controllore SPID non risponde	SPID-stýringin svarar ekki
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Mótstöð:
 Sciami (prossimi massimi)	Loftsteinadrífur (næstu hámörk)
 Luna ed EME	Tunglið og EME
+Insegui la Luna	Elta Tunglið
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Loftnetið eltir Tunglið þar til þú ýtir á STOP eða snýrð því á annan hátt. Skref og lágmarkshæðarhorn: YA-CONTEST, Stillingar › Snúningsmótorar loftneta
   attivo	  virk
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Geislapunktur RA {0}° Dec {1}°, {2} km/s, virkni {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dagdrífa (aðeins útvarp)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	loftnet í {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	EME-gluggar næstu 48 klst. (tungl yfir {0}° hjá báðum):
 nessuna	enginn
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} klst.  mest {3}°/{4}°  um miðbik: az {5}° el {6}°
+Smetti di inseguire	Hætta að elta
+aspetto che la Luna salga	bíð eftir að Tunglið rísi
+antenna sulla Luna	loftnetið á Tunglið
+nessun rotore	enginn snúningsmótor
 Luna da {0}: az {1}° el {2}°	Tungl frá {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	frá {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler míns bergmáls {0} Hz
+con {0} {1} Hz	við {0} {1} Hz
 Mostra	Sýna
 ultimi QSO	síðustu QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Eftir hvert QSO birtast hér hærri tíðnisvið keppninnar með þeirri stöð.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST-spjall ekki tengt: skila
 multibanda: {0}	fleiri tíðnisvið: {0}
 {0} sked aggiunti	{0} sked bætt við
 sked già presenti	sked þegar til staðar
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Geirar = km sem eftir er að ná í hverja stefnu. Smellur = snúa loftnetinu þangað
+Anche a 50 e 70 MHz	Líka á 50 og 70 MHz
+Conta la previsione tropo	Taka tropo-spána með
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Þegar tropo er opið (vísitala yfir 2) vega stöðvar lengra en 200 km þyngra í þá stefnu
+Azzera gli ascolti	Núllstilla hlustanir
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Nýlega hlustaðar stefnur færast neðar í röðuninni í um tuttugu mínútur: svona standa þær strax allar jafnt aftur
+Le migliori direzioni	Bestu stefnurnar
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Stefna/sekúndur aðskilin með kommum, t.d. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Úr þéttsetnustu smáreitunum
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Stefnurnar með flestar þekktar stöðvar í kringum þig, úr gagnagrunni IARU-þjarkans, 45 sekúndur hver
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Enginn smáreitur: gagnagrunninn vhf.csv og lokator stöðvarinnar vantar
+Dalle migliori direzioni	Úr bestu stefnunum
+Avvia il giro	Hefja hringinn
+Salta	Sleppa
+Ferma il giro e tutti i rotori	Stöðvar hringinn og alla mótora
+Gira finché non premi STOP, o fino al fine corsa	Snýr þar til þú ýtir á STOP, eða að endastoppi
+Tutti i quadratini	Allir smáreitir
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Listi yfir smáreitina með flestar stöðvar, reit fyrir reit: smellur snýr loftnetinu þangað
+Quadratini entro km	Smáreitir innan km
+⟲ Antiorario	⟲ Rangsælis
+Orario ⟳	Réttsælis ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Skref í gráðum frá þeim stað þar sem loftnetið er; smellir í röð leggjast saman
+Gira a mano	Snúa handvirkt
+Giro d'ascolto	Hlustunarhringur
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Tíminn stöðvast meðan þú sendir eða kallmerki er í reitnum. Ef þú snýrð loftnetinu á annan hátt fer hringurinn í bið.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Áfangar: skrifaðu stefnu/sekúndur aðskilið með kommum, t.d. 325/60, 0/60
+Puntamento spento	Slökkt á stefnuráðgjöf
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Keppni um Tunglið: eltingin er á flipanum MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Gildir frá 144 MHz og upp; á 50 og 70 MHz með hakinu hér fyrir neðan. Á HF er loftnetinu snúið handvirkt.
+Nessuna stazione da collegare	Engin stöð eftir að ná
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Þarf ON4KST-spjallið, cluster eða lokatoragagnagrunn.
+Resta qui: {0}°	Vertu hér: {0}°
+Prossima direzione: {0}°	Næsta stefna: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} á spjalli eða cluster, {1} þekktar að auki{2}
+ · nessun rotore: gira a mano	 · enginn mótor: snúðu handvirkt
+Gira a {0}°	Snúa í {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} eftir að ná · {1} km
+nessuno adesso · {0} note	engin núna · {0} þekktar
+Riprendi	Halda áfram
+Tappa {0}/{1}: l'antenna va a {2}°	Áfangi {0}/{1}: loftnetið fer í {2}°
+Gira a mano a {0}° · ancora {1} s	Snúðu handvirkt í {0}° · {1} s eftir
+In ascolto a {0}° · ancora {1} s	Hlusta í {0}° · {1} s eftir
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Í bið: þú ert að senda eða kallmerki er í reitnum
+In pausa	Í bið
+In pausa: l'antenna è stata girata in altro modo	Í bið: loftnetinu var snúið á annan hátt
+Giro fermato: il rotore non raggiunge nessuna tappa	Hringurinn stöðvaður: mótorinn nær engum áfanga
+media delle due	meðaltal beggja
+propria (GFS)	eigin (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo-vísitala: lokator stöðvarinnar vantar í YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — nota kort Hepburn og F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kort: William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org). Lestrarvél: LIVETROPOVHF eftir IC8TEM (GPL-3.0). Hepburn-vísitala: 0–1 venjulegt, 3 aukning, 5 sterkt, 7 mjög sterkt, 8+ leiðslulag. «Allt að» = fjarlægð þar sem meðaltalið helst 3 eða hærra.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Eigin spá LIVETROPOVHF frá IC8TEM (GPL-3.0) úr sniðum GFS-líkansins (NOAA/NCEP, þjónustan NOMADS; Open-Meteo.com til vara og fyrir sjávarhita), innan um 1000 km. Vísitala eins og hjá Hepburn: 0–1 eðlilegt, 3 bæting, 5 sterkt, 7 mjög sterkt, 8+ rás. «Allt að» = vegalengd þar sem meðaltalið helst 3 eða hærra.
 Indice tropo: in attesa	Tropo-vísitala: beðið
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Hvaðan vísitalan kemur: kort Hepburn og F5LEN, eða eigin spáin sem reiknuð er hér úr GFS-sniðunum
 Apri LIVETROPOVHF	Opna LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Ræsir LIVETROPOVHF úr möppunni sem gefin er upp í stillingunum (kort, spot í rauntíma, eigin spá)
   Ora:	  Tími:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kort: William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org). Lestrarvél: LIVETROPOVHF eftir IC8TEM (GPL-3.0). Hepburn-vísitala: 0–1 venjulegt, 3 aukning, 5 sterkt, 7 mjög sterkt, 8+ leiðslulag. «Allt að» = fjarlægð þar sem meðaltalið helst 3 eða hærra.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Gefðu upp LIVETROPOVHF-möppuna í Stillingar › VHF-tól.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF fannst ekki í {0} (sæktu það á github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropo-vísitala: sæki kortin…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo-vísitala: slökkt á niðurhali í stillingunum{0}
  e nessuna mappa recente in LIVETROPOVHF	 og engin nýleg kort í LIVETROPOVHF
 Indice tropo: {0}	Tropo-vísitala: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo-vísitala: lokator stöðvarinnar vantar í YA-CONTEST
 adesso ({0}Z)	núna ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Best: til {0} ({1}) í {2}°, {3}Z, vísitala {4} ({5}){6}
  · bande: {0} MHz	 · tíðnisvið: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Til
 fino a	allt að
 ora	tími
 Nessuna direzione coperta dalle mappe scelte.	Völdu kortin ná ekki yfir neina stefnu.
+Nessuna previsione: premi «Aggiorna».	Engin spá: ýttu á «Uppfæra».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Engin kort: ýttu á «Uppfæra» (eða gefðu upp LIVETROPOVHF í stillingunum).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: loftnet í {2}°, {3} km, meðalvísitala {4} (hæst {5}, {6}){7}
 , aperto fino a {0} km	, opið allt að {0} km
  · prova {0} MHz	 · prófaðu {0} MHz
+Puntamento	Stefnuráðgjöf
 Nel fascio	Í geislanum
 Multibanda	Fleiri tíðnisvið
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Líka stöðvar úr lokatorgagnagrunnum (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Evrópa
 Hepburn Europa NO	Hepburn NV-Evrópa
 Hepburn Europa E	Hepburn A-Evrópa
 F5LEN Europa	F5LEN Evrópa
-media delle due	meðaltal beggja
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF-mappa (valfrjálst)
 Cartella di LIVETROPOVHF	LIVETROPOVHF-mappa
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (tómt = dæmigerð gildi)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Hámarksfjarlægð (km)
 Strumenti VHF: previsione tropo	VHF-tól: tropo-spá
 Indice	Vísitala
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Kortin eru eftir William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org); vélin sem les þau er úr LIVETROPOVHF eftir IC8TEM. Ef þú gefur upp möppu uppsetts LIVETROPOVHF og þar eru nýleg kort notar einingin þau án þess að sækja neitt.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«eigin (GFS)» er eigin spá LIVETROPOVHF, reiknuð hér úr sniðum GFS-líkansins: sé hún valin sækir einingin frá NOMADS (NOAA) um 1000 km í kringum reitinn þinn við hverja nýja keyrslu (4 á dag, um ein og hálf mínúta).
 Strumenti VHF: multibanda	VHF-tól: fleiri tíðnisvið
 Messaggio di QSY	QSY-skilaboð
 Frequenze di QSY	QSY-tíðnir
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked eftir (mínútur)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Í skilaboðunum: {freq} = tíðni í MHz, {call} = kallmerki, {band} = tíðnisvið.
 Strumenti VHF: EME	VHF-tól: EME
 Elevazione minima Luna (°)	Lágmarkshæð tungls (°)
+risposta troppo grande	svarið er of stórt
+NOMADS: risposta {0}, attendo 30 s	NOMADS: svar {0}, bíð í 30 s
+NOMADS non risponde	NOMADS svarar ekki
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: engin nýleg GFS-keyrsla tiltæk
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Eigin spá: sæki GFS frá NOMADS, {0} af {1} (keyrslan {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: GFS-keyrslan er ófullgerð
+limite orario di Open-Meteo raggiunto	klukkustundarmörkum Open-Meteo er náð
+limite giornaliero di Open-Meteo raggiunto	dagsmörkum Open-Meteo er náð
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: mínútumörk, bíð í 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo hafnaði beiðninni
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo hafnar áfram vegna mínútumarkanna
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Eigin spá: sæki GFS frá Open-Meteo, {0} punktar af {1}
+Previsione propria: nessun dato	Eigin spá: engin gögn
+Previsione propria: zona della stazione non valida	Eigin spá: ógilt svæði stöðvarinnar
+Previsione propria: scarico i profili GFS…	Eigin spá: sæki GFS-sniðin…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS svarar ekki: held áfram með Open-Meteo…
+i dati ricevuti non contengono profili validi	móttekin gögn innihalda engin gild snið
+Previsione propria: interrotta	Eigin spá: hætt við
+Previsione propria non riuscita: {0}	Eigin spá mistókst: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Eigin spá: GFS {0} UTC frá {1}, {2} punktar, reiknuð {3} UTC
 Indice tropo: nessun dato	Tropo-vísitala: engin gögn
 taratura assente	kvörðun vantar
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kort lesin

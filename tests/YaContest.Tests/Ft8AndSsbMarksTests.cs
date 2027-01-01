@@ -48,4 +48,16 @@ public class Ft8AndSsbMarksTests
         Assert.Empty(m.All);
         Assert.True(m.Heard(144300, 12, t.AddSeconds(40)));
     }
+
+    [Fact]
+    public void Oltre_1500_Hz_la_frequenza_e_occupata()
+    {
+        var m = new SsbMarks(); var t = DateTime.UtcNow;
+        m.Heard(144250, 12, t, 1.2); Assert.False(m.All[0].Occupied);
+        m.Heard(144250, 12, t, 2.4); Assert.True(m.All[0].Occupied);
+        for (int i = 0; i < 10; i++) m.Heard(144250, 12, t, 1.1);
+        Assert.True(m.All[0].Occupied);   // qualche parola stretta non la libera
+        var (lo, hi) = SsbMarks.Extent(144250, 2.4); Assert.Equal(144250, SsbMarks.Dial(lo, hi), 1);
+        (lo, hi) = SsbMarks.Extent(7150, 2.4); Assert.Equal(7150, SsbMarks.Dial(lo, hi), 1);
+    }
 }

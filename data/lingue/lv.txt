@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radio bija palicis AM: atgriezts {0}
 IOTA ({0} gruppi)	IOTA (grupas: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nav IOTA saraksta (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nav IOTA saraksta: lejupielādējiet groups.json un dxcc_matches_one_iota.json no iota-world.org (Downloads) un ielieciet mapē {0} — Iestatījumi › Datubāzes
+Nessun rotore configurato	Rotators nav konfigurēts
+Luna: serve il locatore della stazione	Mēness: vajag stacijas lokatoru
+Inseguo la Luna: STOP per smettere	Sekoju Mēnesim: STOP, lai pārtrauktu
+Inseguo la Luna solo in azimut: STOP per smettere	Sekoju Mēnesim tikai azimutā: STOP, lai pārtrauktu
+Luna: inseguimento spento	Mēness: sekošana izslēgta
+Luna {0}° / {1}°	Mēness {0}° / {1}°
+Luna bassa fino alle {0}Z	Mēness zemu līdz {0}Z
+Luna bassa	Mēness zemu
+Rotore {0}: la Luna è in un settore vietato	Rotators {0}: Mēness ir aizliegtā sektorā
+Rotore {0}: la Luna è fuori dalla corsa	Rotators {0}: Mēness ir ārpus gājiena
+Vento forte nelle prossime ore: {0} km/h da {1}°	Tuvākajās stundās stiprs vējš: {0} km/h no {1}°
+Vento forte: {0} km/h da {1}°	Stiprs vējš: {0} km/h no {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vējš {0} km/h: antena pa vējam, {1}°
 fine	beigas
 pausa	pārtraukums
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: atlikušas 2 minūtes, tad {1} pauze
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotators {0}: apturēts, pozīcija nemainās jau {1} s. Pārbaudiet motoru, bremzi un antenu
 Rotore {0}: non si muove, ripeto il comando	Rotators {0}: nekustas, atkārtoju komandu
 Rotore {0}: fermato, gira da più di {1} secondi	Rotators {0}: apturēts, griežas ilgāk par {1} s
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotators {0}: apturēts, griezās pretēji prasītajam virzienam
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotators {0}: {1}° ir aizliegtā sektorā, vai ceļš to šķērso
 Rotore {0}: {1}° è fuori dalla corsa	Rotators {0}: {1}° ir ārpus gājiena
-Nessun rotore configurato	Rotators nav konfigurēts
+Nessun rotore in elevazione su questa banda	Šajā diapazonā nav elevācijas rotatora
+Rotore → {0}° / {1}°	Rotators → {0}° / {1}°
 Rotore → {0}°	Rotators → {0}°
+Giro libero orario: STOP per fermare	Brīva griešana pulksteņrādītāja virzienā: STOP, lai apturētu
+Giro libero antiorario: STOP per fermare	Brīva griešana pretēji pulksteņrādītājam: STOP, lai apturētu
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Brīva griešana: rotators neziņo, kur atrodas, vai arī uz to pusi gājiens ir beidzies
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotators {0}: neziņo, kur atrodas, soļus nevar izpildīt
+Rotore {0}: da quella parte c'è un settore vietato	Rotators {0}: tajā virzienā ir aizliegts sektors
+Rotore {0}: da quella parte la corsa è finita	Rotators {0}: tajā virzienā gājiens beidzas
+{0} è a {1}°: fuori dal fascio	{0} ir {1}° virzienā: ārpus staru kūļa
+Consiglio: {0}° · {1} da collegare	Ieteikums: {0}° · {1} vēl jāsastrādā
+Consiglio: {0}°	Ieteikums: {0}°
 Rotore → {0}° (automatico)	Rotators → {0}° (automātiski)
 Direzione sconosciuta (serve il locatore)	Virziens nav zināms (vajag lokatoru)
 Rotore fermo	Rotators apturēts
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Klasteris nav pieslēgts (Iestatī
 Nessuno spot da lavorare più in alto	Augstāk nav nostrādājamu spotu
 Nessuno spot da lavorare più in basso	Zemāk nav nostrādājamu spotu
 Beacon {0} su {1} kHz: in ascolto	Bāka {0} uz {1} kHz: klausās
+Segnali CW sullo spettro: ho acceso lo skimmer	CW signāli spektrā: ieslēdzu skimeri
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF modulis aizvēra savu panadapteru: SDR šeit atkal ir brīvs
 QSY dal modulo VHF non fatto: in trasmissione	QSY no VHF moduļa nav veikts: notiek raidīšana
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR tur YA-CONTEST: atzīmējiet «Panadapters VHF modulī» sadaļā Iestatījumi › Raiduztvērējs, manipulators un audio › Panadapters
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW skimeris
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekodē CW visā uztvertajā joslā (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Ja SDR ieslēgts (panadapters vai CW uztveršana), dekodētie izsaukuma signāli nonāk bandmap ar apzīmējumu SKM: kas sauc CQ – ar pilnu rombu un «CQ», kas ir savienojumā – ar tukšu rombu un «QSO notiek» (vienreiz nolasīts der, ja izsaukuma signāls ir zināms). Tie, kas beidzas ar /B vai atrodas bāku segmentos, atzīmēti «bāka»: klikšķis = pāriet klausīties, neierakstot izsaukuma signālu laukā.
+Skimmer CW da solo	CW skimeris automātiski
+si accende quando sullo spettro si vedono segnali CW	ieslēdzas, kad spektrā redzami CW signāli
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Tikai sacensībās ar CW. Ja to izslēdzat ar roku no panadaptera, tas paliek izslēgts līdz nākamajai palaišanai.
 Skimmer RTTY	RTTY skimeris
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekodē RTTY stacijas visā uztvertajā joslā (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd un 170 Hz, sacensībās, kurās ir RTTY. SKM spotiem ir mark frekvence; ar klikšķi raiduztvērējs nonāk pareizajā vietā gan ar FSK, gan ar AFSK LSB režīmā.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Kur mani dzird (RBN)…
 Ore di attività e pause…	Darbības stundas un pārtraukumi…
 Andamento del rate…	Tempa gaita…
 Band map: mostra / nascondi	Bandmap: rādīt / slēpt
+Log sopra e spettro sotto	Žurnāls augšā un spektrs apakšā
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Trokšņu slāpēšana SSB (RNNoise): ieslēgt / izslēgt
 Filtro della radio: stretto / largo	Raiduztvērēja filtrs: šaurs / plats
 Disposizione pannelli…	Paneļu izkārtojums…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Labais klikšķis: labot makro
 Mappa	Karte
 Trascina per allargare o stringere i QTC	Velciet, lai QTC paplašinātu vai sašaurinātu
 Trascina per allargare o stringere le colonne	Velciet, lai kolonnas paplašinātu vai sašaurinātu
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Lai žurnāls būtu augšā un spektrs apakšā, vajag vismaz 1000 punktu augstu ekrānu
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap paslēpta (Ctrl+A, lai to parādītu)
 Band map visibile	Bandmap redzama
 Testo RTTY/CW	RTTY/CW teksts
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Saraksts
 Tara qui	Kalibrēt šeit
 Riapri	Atvērt no jauna
+Sempre visibile	Vienmēr redzams
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapters kopā ar programmu pats atveras no jauna tajā pašā vietā un paliek virs galvenā loga: spektrs vienmēr ir gatavs QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF sacensības: ON4KST ziņojumi ar frekvenci un joslas spoti. HF RUN un split režīmā: kas tevi sauc
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Raiduztvērēja IF: precīzi noskaņojiet spēcīgu staciju (SSB un RTTY režīmā nesējsignālu, uz nulles sitieniem) un nospiediet. Programma izmēra, par cik tā redzama nobīdīta, un saglabā korekciju šim režīmam
 Riapri con {0}	Atvērt no jauna: {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM formāts (UDP)
 di serie	noklusējuma
 verde	zaļa
 viola	violeta
+solo se fuori dal fascio	tikai ja ārpus staru kūļa
 Rotori d'antenna	Antenu rotatori
 Opzioni	Opcijas
 Pannello	Panelis
 Mostra il pannello dei rotori	Rādīt rotatoru paneli
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Rinda zem raiduztvērēja joslas, tikai ja ir vismaz viens rotators: pozīcija, mērķis, → DX, garais ceļš, STOP un ar roku ievadāmi grādi. Bez paneļa paliek Alt+L, Alt+Shift+L un Ctrl+Shift+B (STOP visiem).
-Rotazione automatica	Automātiska griešana
-Gira da solo verso la stazione quando il suo locatore è noto	Pats griežas uz staciju, ja zināms tās lokators
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Neobligāta: pēc īsas pauzes rakstīšanā rotators griežas uz izsaukuma signāla lokatoru (lauks, call history, KST tērzētava). Alt+L to dara manuāli.
+Gira da solo in HF	Griezt automātiski ĪV
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Pēc īsas pauzes rakstīšanā rotators pagriežas uz laukā ierakstīto staciju. ĪV pēc noklusējuma nekad: jūs grieztu pie katra izsaukuma signāla.
+Gira da solo a 50 e 70 MHz	Griezt automātiski 50 un 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Vajag lokatoru (lauks, call history, KST tērzētava). Alt+L griež ar roku.
+Gira da solo da 144 MHz in su	Griezt automātiski no 144 MHz un augstāk
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Brīdināt, ja ierakstītā stacija ir ārpus staru kūļa (no 50 MHz un augstāk)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Rotatoru panelī ar pogu «Griezt». Tiek ņemts vērā rotatora daivas platums.
 Rotore bloccato (secondi)	Rotators iestrēdzis (sekundes)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Ja rotatoram dota komanda un pozīcija tik ilgi nemainās, programma to aptur un brīdina. 0 = kontrole izslēgta.
 Giro più lungo (secondi)	Ilgākā griešanās (sekundes)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pēc šī laika rotators apstājas jebkurā gadījumā. Lēni rotatori veic apgriezienu 60–100 sekundēs. 0 = kontrole izslēgta.
+Luna: elevazione minima (gradi)	Mēness: minimālais augstums (grādos)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Zem šī augstuma sekošana gaida, līdz Mēness uzlec augstāk. Poga «Mēness» parādās rotatoru panelī, kad sacensības notiek caur Mēnesi (EME).
+Luna: passo (gradi)	Mēness: solis (grādos)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antena pakustas, kad Mēness ir pārvietojies par tik daudz. Ar šaurām antenām samaziniet līdz 1.
+Vento forte	Stiprs vējš
+Avvisa e proponi di mettere l'antenna lungo il vento	Brīdināt un ieteikt pagriezt antenu pa vējam
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Pašreizējais un nākamo trīs stundu vējš no Open-Meteo, nolasīts ik pēc ceturtdaļstundas. Tiek nosūtīts tikai četru rakstzīmju kvadrāts. Antena pati nekustas.
+Soglia del vento (km/h)	Vēja slieksnis (km/h)
+Conta la raffica più forte.	Vērā ņem stiprāko brāzmu.
 Tipo	Tips
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT šajā datorā: programmā YA-ROT jāieslēdz «PstRotator» klausīšanās. YA-ROT serveris: ports 4533 pirmajam rotatoram, 4534 otrajam… Attālā stacija: caur to pašu savienojumu, ko raiduztvērējs (serveris 0.6.5 vai jaunāks).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Īss, piem., «HF» vai «144». Tukšs = tipa nosaukums; attālajai stacijai – serverī ierakstītais nosaukums.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Daivas platums (grādi)
 Solo per il disegno sulla mappa.	Tikai zīmējumam kartē.
 bidirezionale (dipolo rotativo): basta mezzo giro	divvirzienu (rotējošs dipols): pietiek ar pusapgriezienu
+Elevazione	Elevācija
+Il rotore muove anche l'elevazione	Rotators groza arī elevāciju
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Vajadzīgs, lai sekotu Mēnesim. Ierīcēm GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT un PstRotator.
+Rampa	Rampa
+Parti e fermati piano	Sākt un apstāties lēnām
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Sāk ar 50% ātrumu, pāriet uz 75% un tad uz 100%; pirms pienākšanas dara pretēji. Darbojas ar Yaesu GS-232B un ar rotctld (YA-ROT server): pārējiem kontrolleriem nav ātruma komandas.
+Partenza al 50% (secondi)	Palaišana ar 50% (sekundes)
+Partenza al 75% (secondi)	Palaišana ar 75% (sekundes)
+Arrivo al 75% (secondi)	Bremzēšana ar 75% (sekundes)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Bremzēšanas sekundes ir griešanas laiks ar pilnu ātrumu, ko programma izmēra pati.
+Arrivo al 50% (secondi)	Bremzēšana ar 50% (sekundes)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L griež tikai izmantotā diapazona rotatorus. Nekas nav atzīmēts = visi diapazoni.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotators {0}: aizliegtos sektorus raksta šādi: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotators {0}: izvēlieties COM portu
@@ -1893,6 +1950,8 @@ Mio call	Mans signāls
 Suo call	Viņa signāls
 Sblocca ROS	Atbloķēt SWR
 gradi	grādi
+Gira	Griezt
+Luna	Mēness
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Attālā raiduztvērēja filtra platums: redzams tas, kas tiešām iestatīts, klikšķiniet, lai mainītu
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveris apturēja raidīšanu augsta SWR dēļ. Pārbaudiet antenu, tad atbloķējiet
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Griezt uz staciju izsaukuma signāla laukā (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Garais ceļš (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Apturēt visus rotatorus (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Ierakstiet grādus un nospiediet Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Ierakstiet grādus un nospiediet Enter; ja rotators groza arī augstumu, azimuts/augstums, piem., 120/35
 Rotore: scrivi un numero da 0 a 360	Rotators: ierakstiet skaitli no 0 līdz 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Brīva griešana pretēji pulksteņrādītājam: antena griežas, līdz nospiežat STOP, vai līdz gala atdurei
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Brīva griešana pulksteņrādītāja virzienā: antena griežas, līdz nospiežat STOP, vai līdz gala atdurei
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Soļi pa 1, 2, 5 un 10 grādiem: secīgi klikšķi summējas
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antena seko Mēnesim azimutā un (ja rotatoram tā ir) augstumā. Izslēdzas ar STOP vai jebkuru citu rotatora komandu
+Gira l'antenna nella direzione scritta qui accanto	Pagriezt antenu blakus norādītajā virzienā
 Gira solo questo rotore verso la stazione nel campo nominativo	Griezt tikai šo rotatoru uz staciju izsaukuma signāla laukā
 Ferma solo questo rotore	Apturēt tikai šo rotatoru
 BLOCCATO	IESTRĒDZIS
 OVERLAP	PĀRKLĀŠANĀS
 Fermato: la posizione non cambiava	Apturēts: pozīcija nemainījās
 Fermato: girava da troppo tempo	Apturēts: griezās pārāk ilgi
+Fermato: girava dalla parte opposta	Apturēts: griezās pretējā virzienā
 Alt+L muove questo rotore	Alt+L griež šo rotatoru
 Non serve la banda in uso: Alt+L non lo muove	Neapkalpo izmantoto diapazonu: Alt+L to negriež
 Radio remota	Attālais raiduztvērējs
@@ -2286,6 +2351,7 @@ QSO nei log	QSO žurnālos
 Nominativi diversi	Dažādi izsaukuma signāli
 Paesi collegati	Sasniegtās valstis
 QSO verificati	Pārbaudītie QSO
+Classifica	Reitings
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Rezultāts pēc žurnālu krusteniskās pārbaudes; blakus pieteiktais. Tas nav sacensību oficiālais rezultāts.
 Mappa dei collegamenti	Sakaru karte
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Aizpildīts: sakars ir. Tikai kontūra: sakars citā diapazonā. Velciet, lai pārvietotos; peles ritenītis vai divi pirksti, lai tuvinātu.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 virs 50 MHz: diapazonam {0} vajag transverteru (Iestatījumi › Raiduztvērējs › Transverters) — ar {1} MHz oscilatoru IF būtu {2} MHz, ārpus raiduztvērēja pārklājuma
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverters (oscilators {0} MHz) diapazonā {1} nav vajadzīgs — izslēdziet to sadaļā Iestatījumi › Raiduztvērējs › Transverters
 Split off	Split izsl.
+tutto	viss
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Spektra platums ap raiduztvērēja frekvenci (arī + un − vai Ctrl + ritenītis)
 {0} righe/s	{0} rindas/s
 Velocità della cascata (righe al secondo)	Ūdenskrituma ātrums (rindas sekundē)
 media off	vid. izsl.
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» nav izpildīts (RPRT {
 , errore di I/O	, I/O kļūda
 rigctld: frequenza non leggibile	rigctld: frekvence nav nolasāma
 nessuna risposta	nav atbildes
+il controllore non accetta la velocità: rampa non usata	kontrolleris nepieņem ātrumu: rampa netiek izmantota
 il controllore GS-232 non risponde	GS-232 kontrolleris neatbild
 risposta GS-232 non valida: {0}	GS-232 atbilde nav derīga: {0}
 il controllore SPID non risponde	SPID kontrolleris neatbild
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Korespondents:
 Sciami (prossimi massimi)	Plūsmas (tuvākie maksimumi)
 Luna ed EME	Mēness un EME
+Insegui la Luna	Sekot Mēnesim
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antena seko Mēnesim, līdz nospiežat STOP vai pagriežat to citādi. Solis un minimālais augstums: YA-CONTEST, Iestatījumi › Antenu rotatori
   attivo	  aktīva
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiants RA {0}° Dec {1}°, {2} km/s, aktivitāte {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dienas plūsma (tikai radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antena uz {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	EME logi nākamajās 48 h (Mēness abiem virs {0}°):
 nessuna	nav
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  maks. {3}°/{4}°  vidū: az {5}° el {6}°
+Smetti di inseguire	Pārtraukt sekošanu
+aspetto che la Luna salga	gaidu, līdz Mēness uzlec augstāk
+antenna sulla Luna	antena uz Mēnesi
+nessun rotore	nav rotatora
 Luna da {0}: az {1}° el {2}°	Mēness no {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	no {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Manas atbalss Doplers {0} Hz
+con {0} {1} Hz	ar {0} {1} Hz
 Mostra	Rādīt
 ultimi QSO	pēdējie QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Pēc katra QSO šeit parādās augstākie sacensību diapazoni ar šo staciju.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST tērzētava nav pieslēg
 multibanda: {0}	vairāki diapazoni: {0}
 {0} sked aggiunti	pievienoti {0} sked
 sked già presenti	sked jau ir sarakstā
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Sektori = vēl sastrādājamie km katrā virzienā. Klikšķis = pagriezt antenu turp
+Anche a 50 e 70 MHz	Arī 50 un 70 MHz
+Conta la previsione tropo	Ņemt vērā tropo prognozi
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Kad tropo ir atvērts (indekss virs 2), stacijas tālāk par 200 km tajā virzienā sver vairāk
+Azzera gli ascolti	Atiestatīt klausīšanos
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Nesen noklausītie virzieni apmēram divdesmit minūtes reitingā ir zemāk: šādi tie visi uzreiz atkal ir vienlīdzīgi
+Le migliori direzioni	Labākie virzieni
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimuts/sekundes, atdalīti ar komatiem, piem., 325/60, 0/60, 30/40
+Dai quadratini più popolati	No blīvāk apdzīvotajiem mazajiem kvadrātiem
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Virzieni ar visvairāk zināmām stacijām ap jums, no IARU robota datubāzes, katrs 45 sekundes
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Nav neviena mazā kvadrāta: vajag datubāzi vhf.csv un stacijas lokatoru
+Dalle migliori direzioni	No labākajiem virzieniem
+Avvia il giro	Sākt apli
+Salta	Izlaist
+Ferma il giro e tutti i rotori	Aptur apli un visus rotatorus
+Gira finché non premi STOP, o fino al fine corsa	Griežas, līdz nospiežat STOP, vai līdz gala atdurei
+Tutti i quadratini	Visi mazie kvadrāti
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Mazo kvadrātu saraksts ar visvairāk stacijām, kvadrātu pa kvadrātam: klikšķis pagriež antenu turp
+Quadratini entro km	Mazie kvadrāti līdz km
+⟲ Antiorario	⟲ Pretpulksteņa
+Orario ⟳	Pulksteņa ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Solis grādos no antenas pašreizējā stāvokļa; secīgi klikšķi summējas
+Gira a mano	Griezt ar roku
+Giro d'ascolto	Klausīšanās aplis
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Laiks apstājas, kamēr raidāt vai laukā ir izsaukuma signāls. Ja antenu pagriežat citādi, aplis tiek pauzēts.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Posmi: ierakstiet azimutu/sekundes, atdalot ar komatiem, piem., 325/60, 0/60
+Puntamento spento	Virzienu padomdevējs izslēgts
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Sacensības caur Mēnesi: sekošana ir cilnē MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Darbojas no 144 MHz un augstāk; 50 un 70 MHz ar ķeksīti zemāk. ĪV antenu griež ar roku.
+Nessuna stazione da collegare	Nav nevienas sastrādājamas stacijas
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Vajag ON4KST tērzētavu, clusteri vai lokatoru datubāzi.
+Resta qui: {0}°	Palieciet šeit: {0}°
+Prossima direzione: {0}°	Nākamais virziens: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} tērzētavā vai clusterī, vēl {1} zināmas{2}
+ · nessun rotore: gira a mano	 · nav rotatora: grieziet ar roku
+Gira a {0}°	Griezt uz {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} jāsastrādā · {1} km
+nessuno adesso · {0} note	pašlaik neviena · {0} zināmas
+Riprendi	Turpināt
+Tappa {0}/{1}: l'antenna va a {2}°	Posms {0}/{1}: antena iet uz {2}°
+Gira a mano a {0}° · ancora {1} s	Grieziet ar roku uz {0}° · vēl {1} s
+In ascolto a {0}° · ancora {1} s	Klausās {0}° virzienā · vēl {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Gaida: jūs raidāt vai laukā ir izsaukuma signāls
+In pausa	Pauzēts
+In pausa: l'antenna è stata girata in altro modo	Pauzēts: antena pagriezta citādi
+Giro fermato: il rotore non raggiunge nessuna tappa	Aplis apturēts: rotators nesasniedz nevienu posmu
+media delle due	abu vidējais
+propria (GFS)	sava (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo indekss: programmā YA-CONTEST trūkst stacijas lokatora
+{0} — uso le mappe Hepburn e F5LEN	{0} — izmantoju Hepburn un F5LEN kartes
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kartes: William Hepburn (dxinfocentre.com) un F5LEN (tropo.f5len.org). Nolasīšanas dzinējs: LIVETROPOVHF, autors IC8TEM (GPL-3.0). Hepburn indekss: 0–1 normāli, 3 uzlabojums, 5 spēcīgi, 7 ļoti spēcīgi, 8+ vads. «Līdz» = attālums, kurā vidējais ir 3 vai vairāk.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM LIVETROPOVHF sava prognoze (GPL-3.0) no GFS modeļa profiliem (NOAA/NCEP, serviss NOMADS; Open-Meteo.com rezervei un jūras temperatūrai), aptuveni 1000 km robežās. Indekss kā Hepburn: 0–1 normāls, 3 uzlabojums, 5 spēcīgs, 7 ļoti spēcīgs, 8+ viļņvads. «Līdz» = attālums, kurā vidējā vērtība saglabājas vismaz 3.
 Indice tropo: in attesa	Tropo indekss: gaida
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	No kurienes nāk indekss: Hepburn un F5LEN kartes vai sava prognoze, kas aprēķināta šeit no GFS profiliem
 Apri LIVETROPOVHF	Atvērt LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Palaiž LIVETROPOVHF no iestatījumos norādītās mapes (karte, spoti reāllaikā, sava prognoze)
   Ora:	  Stunda:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kartes: William Hepburn (dxinfocentre.com) un F5LEN (tropo.f5len.org). Nolasīšanas dzinējs: LIVETROPOVHF, autors IC8TEM (GPL-3.0). Hepburn indekss: 0–1 normāli, 3 uzlabojums, 5 spēcīgi, 7 ļoti spēcīgi, 8+ vads. «Līdz» = attālums, kurā vidējais ir 3 vai vairāk.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Norādiet LIVETROPOVHF mapi sadaļā Iestatījumi › VHF rīki.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF nav atrasts: {0} (lejupielādējiet no github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropo indekss: lejupielādē kartes…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo indekss: lejupielāde iestatījumos izslēgta{0}
  e nessuna mappa recente in LIVETROPOVHF	 un LIVETROPOVHF nav jaunu karšu
 Indice tropo: {0}	Tropo indekss: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo indekss: programmā YA-CONTEST trūkst stacijas lokatora
 adesso ({0}Z)	tagad ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Labākais: virziens {0} ({1}), {2}°, {3}Z, indekss {4} ({5}){6}
  · bande: {0} MHz	 · diapazoni: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Virziens
 fino a	līdz
 ora	stunda
 Nessuna direzione coperta dalle mappe scelte.	Izvēlētās kartes neaptver nevienu virzienu.
+Nessuna previsione: premi «Aggiorna».	Nav prognozes: nospiediet «Atsvaidzināt».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Nav karšu: nospiediet «Atsvaidzināt» (vai norādiet LIVETROPOVHF iestatījumos).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antena uz {2}°, {3} km, vidējais indekss {4} (maks. {5}, {6}){7}
 , aperto fino a {0} km	, atvērts līdz {0} km
  · prova {0} MHz	 · mēģiniet {0} MHz
+Puntamento	Virzienu padomdevējs
 Nel fascio	Starā
 Multibanda	Vairāki diapaz.
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Arī stacijas no lokatoru datubāzēm (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Eiropa
 Hepburn Europa NO	Hepburn ZR Eiropa
 Hepburn Europa E	Hepburn A Eiropa
 F5LEN Europa	F5LEN Eiropa
-media delle due	abu vidējais
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF mape (neobligāti)
 Cartella di LIVETROPOVHF	LIVETROPOVHF mape
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (tukšs = tipiskās vērtības)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Maksimālais attālums (km)
 Strumenti VHF: previsione tropo	VHF rīki: tropo prognoze
 Indice	Indekss
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Karšu autori ir William Hepburn (dxinfocentre.com) un F5LEN (tropo.f5len.org); tās nolasa IC8TEM programmas LIVETROPOVHF dzinējs. Ja norādāt instalētas LIVETROPOVHF mapi un tur ir jaunas kartes, modulis izmanto tās, neko nelejupielādējot.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«sava (GFS)» ir LIVETROPOVHF sava prognoze, kas aprēķināta šeit no GFS modeļa profiliem: ja to izvēlas, modulis no NOMADS (NOAA) lejupielādē aptuveni 1000 km ap jūsu kvadrātu katrā jaunā aprēķinā (4 reizes dienā, apmēram pusotru minūti).
 Strumenti VHF: multibanda	VHF rīki: vairāki diapazoni
 Messaggio di QSY	QSY ziņojums
 Frequenze di QSY	QSY frekvences
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked pēc (minūtes)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Ziņojumā: {freq} = frekvence MHz, {call} = izsaukuma signāls, {band} = diapazons.
 Strumenti VHF: EME	VHF rīki: EME
 Elevazione minima Luna (°)	Mēness minimālais augstums (°)
+risposta troppo grande	atbilde ir pārāk liela
+NOMADS: risposta {0}, attendo 30 s	NOMADS: atbilde {0}, gaidu 30 s
+NOMADS non risponde	NOMADS neatbild
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: nav pieejams neviens nesens GFS aprēķins
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Sava prognoze: lejupielādēju GFS no NOMADS, {0} no {1} ({2} UTC aprēķins)
+NOMADS: corsa GFS incompleta	NOMADS: nepilnīgs GFS aprēķins
+limite orario di Open-Meteo raggiunto	sasniegts Open-Meteo stundas limits
+limite giornaliero di Open-Meteo raggiunto	sasniegts Open-Meteo dienas limits
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: minūtes limits, gaidu 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo noraidīja pieprasījumu
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo joprojām noraida minūtes limita dēļ
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Sava prognoze: lejupielādēju GFS no Open-Meteo, {0} punkti no {1}
+Previsione propria: nessun dato	Sava prognoze: nav datu
+Previsione propria: zona della stazione non valida	Sava prognoze: nederīgs stacijas apgabals
+Previsione propria: scarico i profili GFS…	Sava prognoze: lejupielādēju GFS profilus…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS neatbild: turpinu ar Open-Meteo…
+i dati ricevuti non contengono profili validi	saņemtajos datos nav derīgu profilu
+Previsione propria: interrotta	Sava prognoze: pārtraukta
+Previsione propria non riuscita: {0}	Sava prognoze neizdevās: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Sava prognoze: {0} UTC GFS no {1}, {2} punkti, aprēķināta {3} UTC
 Indice tropo: nessun dato	Tropo indekss: nav datu
 taratura assente	nav kalibrēšanas
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: nolasītas kartes: {3}

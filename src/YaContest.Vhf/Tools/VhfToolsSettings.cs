@@ -39,7 +39,7 @@ public static class VhfToolsSettings
             var c = new CheckBox { Content = label, IsChecked = on.Contains(key), Margin = new Thickness(0, 0, 10, 0) };
             regBoxes[key] = c; regs.Children.Add(c);
         }
-        var srcItems = new[] { ("media", "media delle due"), ("hepburn", "Hepburn"), ("f5len", "F5LEN") };
+        var srcItems = VhfTools.TropoSourceItems;
         var src = new ComboBox { ItemsSource = srcItems.Select(x => x.Item2).ToList(), SelectedIndex = Math.Max(0, Array.FindIndex(srcItems, x => x.Item1 == s.TropoSource)) };
         var ltDir = new TextBox { Text = s.LiveTropoDir, MinWidth = 260, Watermark = "cartella di LIVETROPOVHF (facoltativa)" };
         var pick = new Button { Content = "…" };
@@ -64,6 +64,7 @@ public static class VhfToolsSettings
                 H("Strumenti VHF: nel fascio"), new TextBlock { Text = "Larghezza del fascio a −3 dB (gradi)" }, beams, L("Distanza massima (km)", maxKm), useDb,
                 H("Strumenti VHF: previsione tropo"), dl, regs, L("Indice", src), ltRow,
                 N("Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente."),
+                N("«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo)."),
                 H("Strumenti VHF: multibanda"), L("Messaggio di QSY", tpl), L("Frequenze di QSY", qsy), L("Sked fra (minuti)", skMin),
                 N("Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda."),
                 H("Strumenti VHF: EME"), L("Elevazione minima Luna (°)", emeEl),

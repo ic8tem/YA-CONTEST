@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	무전기가 AM에 남아 있었습�
 IOTA ({0} gruppi)	IOTA({0}개 그룹)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA 목록 없음(groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA 목록 없음: iota-world.org(Downloads)에서 groups.json과 dxcc_matches_one_iota.json을 내려받아 {0}에 넣으세요 — 설정 › 데이터베이스
+Nessun rotore configurato	설정된 로테이터 없음
+Luna: serve il locatore della stazione	달: 국 로케이터가 필요합니다
+Inseguo la Luna: STOP per smettere	달 추적 중: 그만하려면 STOP
+Inseguo la Luna solo in azimut: STOP per smettere	방위각만으로 달 추적 중: 그만하려면 STOP
+Luna: inseguimento spento	달: 추적 꺼짐
+Luna {0}° / {1}°	달 {0}° / {1}°
+Luna bassa fino alle {0}Z	{0}Z까지 달이 낮음
+Luna bassa	달이 낮음
+Rotore {0}: la Luna è in un settore vietato	로테이터 {0}: 달이 금지 구역에 있습니다
+Rotore {0}: la Luna è fuori dalla corsa	로테이터 {0}: 달이 회전 범위 밖에 있습니다
+Vento forte nelle prossime ore: {0} km/h da {1}°	몇 시간 안에 강풍: {1}°에서 {0} km/h
+Vento forte: {0} km/h da {1}°	강풍: {1}°에서 {0} km/h
+Vento {0} km/h: antenna lungo il vento, {1}°	바람 {0} km/h: 안테나를 바람 방향으로 나란히, {1}°
 fine	끝
 pausa	휴식
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2분 남음, 이후 {1} 휴식
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	로테이터 {0}: 정지했습니다. {1}초 동안 위치가 바뀌지 않습니다. 모터, 브레이크, 안테나를 확인하세요
 Rotore {0}: non si muove, ripeto il comando	로테이터 {0}: 움직이지 않아 명령을 다시 보냅니다
 Rotore {0}: fermato, gira da più di {1} secondi	로테이터 {0}: 정지했습니다. {1}초 넘게 돌고 있습니다
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	로테이터 {0}: 정지했습니다. 요청한 방향과 반대로 돌고 있었습니다
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	로테이터 {0}: {1}°는 금지 구간 안에 있거나 경로가 금지 구간을 지나갑니다
 Rotore {0}: {1}° è fuori dalla corsa	로테이터 {0}: {1}°는 회전 범위를 벗어납니다
-Nessun rotore configurato	설정된 로테이터 없음
+Nessun rotore in elevazione su questa banda	이 밴드에는 고도 로테이터가 없습니다
+Rotore → {0}° / {1}°	로테이터 → {0}° / {1}°
 Rotore → {0}°	로테이터 → {0}°
+Giro libero orario: STOP per fermare	시계 방향 자유 회전: STOP으로 정지
+Giro libero antiorario: STOP per fermare	반시계 방향 자유 회전: STOP으로 정지
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	자유 회전: 로테이터가 위치를 알려 주지 않거나, 그 방향은 회전 범위 끝입니다
+Rotore {0}: non dice dov'è, i passi non si possono fare	로테이터 {0}: 위치를 알려 주지 않아 단계 이동을 할 수 없습니다
+Rotore {0}: da quella parte c'è un settore vietato	로테이터 {0}: 그쪽에는 금지 구역이 있습니다
+Rotore {0}: da quella parte la corsa è finita	로테이터 {0}: 그쪽은 회전 범위 끝입니다
+{0} è a {1}°: fuori dal fascio	{0}은(는) {1}°: 빔 밖
+Consiglio: {0}° · {1} da collegare	추천: {0}° · 교신할 국 {1}
+Consiglio: {0}°	추천: {0}°
 Rotore → {0}° (automatico)	로테이터 → {0}°(자동)
 Direzione sconosciuta (serve il locatore)	방향을 알 수 없음(로케이터 필요)
 Rotore fermo	로테이터 멈춤
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	클러스터 연결 안 됨(설정
 Nessuno spot da lavorare più in alto	더 위에는 교신할 스폿이 없습니다
 Nessuno spot da lavorare più in basso	더 아래에는 교신할 스폿이 없습니다
 Beacon {0} su {1} kHz: in ascolto	비콘 {0}, {1} kHz: 수신 중
+Segnali CW sullo spettro: ho acceso lo skimmer	스펙트럼에 CW 신호: 스키머를 켰습니다
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF 모듈이 팬어댑터를 닫았습니다: 여기서 SDR을 다시 쓸 수 있습니다
 QSY dal modulo VHF non fatto: in trasmissione	VHF 모듈의 QSY 안 됨: 송신 중
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST가 SDR을 쥐고 있습니다: 설정 › 무선기, 키어, 오디오 › 팬어댑터에서 «VHF 모듈의 팬어댑터»를 선택하세요
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW 스키머
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	수신 대역 전체의 CW를 디코딩(SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR이 켜져 있으면(팬어댑터 또는 CW 수신) 디코딩된 콜사인이 SKM 표시로 밴드맵에 들어갑니다: CQ를 내는 국은 채워진 마름모와 «CQ», 교신 중인 국은 빈 마름모와 «교신 중»(한 번만 읽은 것은 알려진 콜사인일 때만 인정). /B로 끝나는 것과 비콘 구간에 있는 것은 «비콘»으로 표시됩니다: 클릭 = 들으러 가며, 입력란에 콜사인을 넣지 않습니다.
+Skimmer CW da solo	CW 스키머 자동 켜기
+si accende quando sullo spettro si vedono segnali CW	스펙트럼에 CW 신호가 보이면 켜집니다
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	CW가 있는 콘테스트에서만. 팬어댑터에서 직접 끄면 다음 실행까지 꺼진 상태로 유지됩니다.
 Skimmer RTTY	RTTY 스키머
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	수신 대역 전체의 RTTY 국을 디코딩(SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd, 170 Hz, RTTY가 있는 콘테스트에서. SKM 스폿은 마크 주파수를 가지며, 클릭하면 FSK에서도 LSB의 AFSK에서도 무선기가 맞는 자리로 갑니다.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	내 신호가 들리는 곳(RBN)…
 Ore di attività e pause…	운용 시간과 휴식…
 Andamento del rate…	레이트 추이…
 Band map: mostra / nascondi	밴드맵: 표시 / 숨기기
+Log sopra e spettro sotto	로그는 위, 스펙트럼은 아래
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB 잡음 감소(RNNoise): 켜기 / 끄기
 Filtro della radio: stretto / largo	무선기 필터: 좁게 / 넓게
 Disposizione pannelli…	패널 배치…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	오른쪽 클릭: 매크로 편집
 Mappa	지도
 Trascina per allargare o stringere i QTC	끌어서 QTC 폭 조절
 Trascina per allargare o stringere le colonne	끌어서 열 폭 조절
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	로그를 위, 스펙트럼을 아래에 두려면 높이 1000포인트 이상의 화면이 필요합니다
 Band map nascosta (Ctrl+A per mostrarla)	밴드맵 숨김(Ctrl+A로 표시)
 Band map visibile	밴드맵 표시
 Testo RTTY/CW	RTTY/CW 텍스트
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	목록
 Tara qui	여기서 교정
 Riapri	다시 열기
+Sempre visibile	항상 표시
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	팬어댑터가 프로그램과 함께 같은 위치에 자동으로 다시 열리고 메인 창 위에 유지됩니다: QSY를 위해 스펙트럼이 늘 준비됩니다
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF 콘테스트: 주파수가 있는 ON4KST 메시지와 밴드 스팟. HF의 RUN 및 스플릿: 나를 부르는 국
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	무선기 IF: 강한 국에 정확히 맞추고(SSB와 RTTY에서는 반송파에 제로 비트) 누르세요. 프로그램이 어긋나 보이는 정도를 재서 이 모드의 보정값으로 저장합니다
 Riapri con {0}	{0}(으)로 다시 열기
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM 형식(UDP)
 di serie	기본
 verde	초록
 viola	보라
+solo se fuori dal fascio	빔 밖일 때만
 Rotori d'antenna	안테나 로테이터
 Opzioni	옵션
 Pannello	패널
 Mostra il pannello dei rotori	로테이터 패널 표시
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	무선기 표시줄 아래의 한 줄이며 로테이터가 하나 이상 있을 때만 나옵니다: 위치, 목표, → DX, 롱 패스, STOP, 각도 직접 입력. 패널이 없어도 Alt+L, Alt+Shift+L, Ctrl+Shift+B(모두 STOP)는 쓸 수 있습니다.
-Rotazione automatica	자동 회전
-Gira da solo verso la stazione quando il suo locatore è noto	상대국의 로케이터를 알면 그쪽으로 자동 회전
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	선택 사항: 입력을 잠깐 멈추면 로테이터가 콜사인의 로케이터(입력란, 콜 히스토리, KST 채팅) 쪽으로 돕니다. Alt+L로 직접 할 수도 있습니다.
+Gira da solo in HF	HF에서 자동 회전
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	입력을 잠시 멈추면 로테이터가 입력란의 국 쪽으로 돕니다. HF에서는 기본값이 사용 안 함입니다: 콜사인을 칠 때마다 돌게 됩니다.
+Gira da solo a 50 e 70 MHz	50 및 70 MHz에서 자동 회전
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	로케이터가 필요합니다(입력란, 콜 히스토리, KST 채팅). Alt+L로 직접 돌립니다.
+Gira da solo da 144 MHz in su	144 MHz 이상에서 자동 회전
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	입력한 국이 빔 밖이면 알림(50 MHz 이상)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	로테이터 패널에 «회전» 버튼과 함께 표시됩니다. 로테이터의 로브 폭을 기준으로 합니다.
 Rotore bloccato (secondi)	로테이터 걸림(초)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	로테이터에 지시했는데 이 시간 동안 위치가 바뀌지 않으면 프로그램이 정지시키고 알려 줍니다. 0 = 감시 꺼짐.
 Giro più lungo (secondi)	최장 회전 시간(초)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	이 시간이 지나면 로테이터는 무조건 멈춥니다. 느린 로테이터는 한 바퀴에 60~100초가 걸립니다. 0 = 감시 꺼짐.
+Luna: elevazione minima (gradi)	달: 최소 고도(도)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	이 고도보다 낮으면 추적은 달이 뜰 때까지 기다립니다. 콘테스트를 달 반사(EME)로 할 때 로테이터 패널에 «달» 버튼이 나타납니다.
+Luna: passo (gradi)	달: 단계(도)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	달이 이만큼 움직이면 안테나가 움직입니다. 빔이 좁은 안테나는 1로 낮추세요.
+Vento forte	강풍
+Avvisa e proponi di mettere l'antenna lungo il vento	경고하고 안테나를 바람 방향으로 나란히 두자고 제안
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	현재와 앞으로 세 시간의 바람을 Open-Meteo에서 15분마다 읽습니다. 4자 그리드만 보냅니다. 안테나는 저절로 움직이지 않습니다.
+Soglia del vento (km/h)	바람 임계값(km/h)
+Conta la raffica più forte.	가장 강한 돌풍을 기준으로 합니다.
 Tipo	종류
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	이 PC의 YA-ROT: YA-ROT에서 «PstRotator» 수신을 켜야 합니다. YA-ROT 서버: 첫 번째 로테이터는 포트 4533, 두 번째는 4534… 원격 국: 무선기와 같은 연결을 씁니다(서버 0.6.5 이상).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	짧게, 예: «HF» 또는 «144». 비움 = 종류의 이름. 원격 국은 서버에 적힌 이름.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	로브 폭(도)
 Solo per il disegno sulla mappa.	지도에 그릴 때만 씁니다.
 bidirezionale (dipolo rotativo): basta mezzo giro	양방향(회전 다이폴): 반 바퀴면 충분
+Elevazione	고도
+Il rotore muove anche l'elevazione	로테이터가 고도도 움직임
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	달 추적에 필요합니다. GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT, PstRotator에서 사용합니다.
+Rampa	속도 램프
+Parti e fermati piano	부드럽게 출발하고 멈추기
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	50% 속도로 출발해 75%, 100%로 올리고, 도착 전에는 반대 순서로 낮춥니다. Yaesu GS-232B와 rotctld(YA-ROT server)에서 작동합니다. 다른 컨트롤러에는 속도 명령이 없습니다.
+Partenza al 50% (secondi)	50% 출발 시간(초)
+Partenza al 75% (secondi)	75% 출발 시간(초)
+Arrivo al 75% (secondi)	75% 도착 시간(초)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	도착 시간은 최고 속도로 돌 때의 초이며, 최고 속도는 프로그램이 스스로 측정합니다.
+Arrivo al 50% (secondi)	50% 도착 시간(초)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L은 사용 중인 밴드의 로테이터만 돌립니다. 선택 없음 = 모든 밴드.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	로테이터 {0}: 금지 구간은 이렇게 씁니다: 300-20; 90-110
 Rotore {0}: scegli la porta COM	로테이터 {0}: COM 포트를 고르세요
@@ -1893,6 +1950,8 @@ Mio call	내 콜
 Suo call	상대 콜
 Sblocca ROS	SWR 잠금 해제
 gradi	도
+Gira	회전
+Luna	달
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	원격 무선기의 필터 폭: 무선기의 실제 값을 표시합니다. 클릭하면 변경
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	SWR이 높아 서버가 송신을 멈췄습니다. 안테나를 확인한 뒤 잠금을 해제하세요
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	콜사인 입력란의 국 쪽으로 돌리기(Alt+L)
 Percorso lungo (Alt+Maiusc+L)	롱 패스(Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	모든 로테이터 정지(Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	각도를 입력하고 Enter를 누르세요
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	각도를 입력하고 Enter. 고도가 있는 로테이터는 방위각/고도도 가능, 예: 120/35
 Rotore: scrivi un numero da 0 a 360	로테이터: 0에서 360 사이의 숫자를 입력하세요
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	반시계 방향 자유 회전: STOP을 누르거나 회전 범위 끝까지 안테나가 돕니다
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	시계 방향 자유 회전: STOP을 누르거나 회전 범위 끝까지 안테나가 돕니다
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	1, 2, 5, 10도 단계: 연달아 클릭하면 더해집니다
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	안테나가 방위각과 (로테이터에 있으면) 고도로 달을 따라갑니다. STOP이나 다른 로테이터 명령으로 꺼집니다
+Gira l'antenna nella direzione scritta qui accanto	옆에 적은 방향으로 안테나를 돌립니다
 Gira solo questo rotore verso la stazione nel campo nominativo	이 로테이터만 콜사인 입력란의 국 쪽으로 돌리기
 Ferma solo questo rotore	이 로테이터만 정지
 BLOCCATO	걸림
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	정지함: 위치가 바뀌지 않았습니다
 Fermato: girava da troppo tempo	정지함: 너무 오래 돌았습니다
+Fermato: girava dalla parte opposta	정지함: 반대 방향으로 돌고 있었습니다
 Alt+L muove questo rotore	Alt+L이 이 로테이터를 돌립니다
 Non serve la banda in uso: Alt+L non lo muove	사용 중인 밴드용이 아님: Alt+L로 움직이지 않습니다
 Radio remota	원격 무선기
@@ -2286,6 +2351,7 @@ QSO nei log	로그의 QSO
 Nominativi diversi	서로 다른 콜사인
 Paesi collegati	교신한 국가
 QSO verificati	확인된 QSO
+Classifica	순위
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	로그 대조 후의 점수이며 옆은 신고 점수입니다. 콘테스트의 공식 결과가 아닙니다.
 Mappa dei collegamenti	교신 지도
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	채움: 교신함. 윤곽선만: 다른 밴드에서 교신함. 끌어서 이동, 휠이나 두 손가락으로 확대.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	50 MHz 위의 IC-7610: {0} 밴드에는 트랜스버터가 필요합니다(설정 › 무선기 › 트랜스버터) — 발진기 {1} MHz로는 IF가 {2} MHz가 되어 무선기 범위를 벗어납니다
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: {1} 밴드에서는 트랜스버터(발진기 {0} MHz)가 필요 없습니다 — 설정 › 무선기 › 트랜스버터에서 끄세요
 Split off	스플릿 끄기
+tutto	전체
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	무선기 주파수 주변의 스펙트럼 폭(+와 −, 또는 Ctrl + 휠로도 조절)
 {0} righe/s	{0}줄/초
 Velocità della cascata (righe al secondo)	워터폴 속도(초당 줄 수)
 media off	평균 끔
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» 실행되지 않음(RP
 , errore di I/O	, I/O 오류
 rigctld: frequenza non leggibile	rigctld: 주파수를 읽을 수 없음
 nessuna risposta	응답 없음
+il controllore non accetta la velocità: rampa non usata	컨트롤러가 속도 명령을 받지 않음: 속도 램프를 쓰지 않음
 il controllore GS-232 non risponde	GS-232 컨트롤러 응답 없음
 risposta GS-232 non valida: {0}	잘못된 GS-232 응답: {0}
 il controllore SPID non risponde	SPID 컨트롤러 응답 없음
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	상대국:
 Sciami (prossimi massimi)	유성우(다음 극대)
 Luna ed EME	달과 EME
+Insegui la Luna	달 추적
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	STOP을 누르거나 다른 방법으로 돌릴 때까지 안테나가 달을 따라갑니다. 단계와 최소 고도: YA-CONTEST, 설정 › 안테나 로테이터
   attivo	  활동 중
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	복사점 RA {0}° Dec {1}°, {2} km/s, 활동 기간 {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · 주간 유성우(전파로만)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	안테나 {0}°({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	앞으로 48시간의 EME 창(양쪽 모두 달이 {0}° 위):
 nessuna	없음
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  최대 {3}°/{4}°  중간: az {5}° el {6}°
+Smetti di inseguire	추적 중지
+aspetto che la Luna salga	달이 뜨기를 기다리는 중
+antenna sulla Luna	안테나가 달을 향함
+nessun rotore	로테이터 없음
 Luna da {0}: az {1}° el {2}°	{0}에서 본 달: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0}에서: az {1}° el {2}°
+Doppler della mia eco {0} Hz	내 에코의 도플러 {0} Hz
+con {0} {1} Hz	{0}와(과) {1} Hz
 Mostra	보기
 ultimi QSO	최근 QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	QSO가 끝날 때마다 그 국과 할 수 있는 콘테스트의 더 높은 밴드가 여기에 나타납니다.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST 채팅 연결 안 됨: �
 multibanda: {0}	멀티밴드: {0}
 {0} sked aggiunti	스케드 {0}개 추가됨
 sked già presenti	스케드가 이미 있음
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	부채꼴 = 각 방향에서 아직 교신할 km. 클릭 = 그쪽으로 안테나 회전
+Anche a 50 e 70 MHz	50 및 70 MHz에서도
+Conta la previsione tropo	트로포 예보 반영
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	트로포가 열리면(지수 2 초과) 그 방향의 200 km 넘는 국에 더 큰 비중을 둡니다
+Azzera gli ascolti	청취 기록 지우기
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	최근에 들은 방향은 20분 정도 순위가 내려갑니다: 지우면 바로 모두 같은 조건이 됩니다
+Le migliori direzioni	가장 좋은 방향
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	방위각/초를 쉼표로 구분, 예: 325/60, 0/60, 30/40
+Dai quadratini più popolati	국이 많은 서브그리드에서
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	IARU 로봇 데이터베이스에서 주변의 알려진 국이 가장 많은 방향, 방향마다 45초
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	서브그리드 없음: vhf.csv 데이터베이스와 국 로케이터가 필요합니다
+Dalle migliori direzioni	가장 좋은 방향에서
+Avvia il giro	순회 시작
+Salta	건너뛰기
+Ferma il giro e tutti i rotori	순회와 모든 로테이터 정지
+Gira finché non premi STOP, o fino al fine corsa	STOP을 누르거나 회전 범위 끝까지 돕니다
+Tutti i quadratini	모든 서브그리드
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	그리드별로 국이 가장 많은 서브그리드 목록: 클릭하면 안테나가 그쪽으로 돕니다
+Quadratini entro km	서브그리드 범위(km)
+⟲ Antiorario	⟲ 반시계 방향
+Orario ⟳	시계 방향 ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	안테나 현재 위치에서 도 단위 단계 이동. 연달아 클릭하면 더해집니다
+Gira a mano	직접 돌리기
+Giro d'ascolto	청취 순회
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	송신 중이거나 입력란에 콜사인이 있으면 시간이 멈춥니다. 다른 방법으로 안테나를 돌리면 순회가 일시 정지됩니다.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	구간: 방위각/초를 쉼표로 구분해 입력, 예: 325/60, 0/60
+Puntamento spento	안테나 지향 꺼짐
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	달 반사 콘테스트: 추적은 MS / EME 탭에 있습니다.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	144 MHz 이상에서 적용됩니다. 50 및 70 MHz는 아래 확인란을 선택해야 합니다. HF에서는 안테나를 직접 돌립니다.
+Nessuna stazione da collegare	교신할 국이 없습니다
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ON4KST 채팅, 클러스터 또는 로케이터 데이터베이스가 필요합니다.
+Resta qui: {0}°	여기 유지: {0}°
+Prossima direzione: {0}°	다음 방향: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	채팅 또는 클러스터에 {0}, 그 밖에 알려진 국 {1}{2}
+ · nessun rotore: gira a mano	 · 로테이터 없음: 직접 돌리세요
+Gira a {0}°	{0}°로 회전
+ · tropo {0}	 · 트로포 {0}
+{0} da collegare · {1} km	교신할 국 {0} · {1} km
+nessuno adesso · {0} note	지금은 없음 · 알려진 국 {0}
+Riprendi	계속
+Tappa {0}/{1}: l'antenna va a {2}°	구간 {0}/{1}: 안테나가 {2}°로 이동합니다
+Gira a mano a {0}° · ancora {1} s	직접 {0}°로 돌리세요 · {1}초 남음
+In ascolto a {0}° · ancora {1} s	{0}°에서 청취 중 · {1}초 남음
+In attesa: stai trasmettendo o c'è un nominativo nel campo	대기 중: 송신 중이거나 입력란에 콜사인이 있습니다
+In pausa	일시 정지
+In pausa: l'antenna è stata girata in altro modo	일시 정지: 안테나가 다른 방법으로 회전되었습니다
+Giro fermato: il rotore non raggiunge nessuna tappa	순회 중지: 로테이터가 어느 구간에도 도달할 수 없습니다
+media delle due	둘의 평균
+propria (GFS)	자체 (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	트로포 지수: YA-CONTEST에 국 로케이터가 없음
+{0} — uso le mappe Hepburn e F5LEN	{0} — Hepburn과 F5LEN 지도를 사용합니다
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	지도: William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org). 읽기 엔진: IC8TEM의 LIVETROPOVHF(GPL-3.0). Hepburn 지수: 0–1 보통, 3 향상, 5 강함, 7 매우 강함, 8+ 덕트. «까지» = 평균이 3 이상으로 유지되는 거리.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM의 LIVETROPOVHF(GPL-3.0) 자체 예보로, GFS 모델 프로필(NOAA/NCEP, NOMADS 서비스. 예비 및 해수면 온도는 Open-Meteo.com)에서 약 1000 km 범위를 계산합니다. 지수는 Hepburn과 같습니다: 0–1 보통, 3 개선, 5 강함, 7 매우 강함, 8+ 덕트. «까지» = 평균이 3 이상을 유지하는 거리.
 Indice tropo: in attesa	트로포 지수: 대기 중
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	지수의 출처: Hepburn과 F5LEN 지도, 또는 GFS 프로필로 여기서 계산한 자체 예보
 Apri LIVETROPOVHF	LIVETROPOVHF 열기
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	설정에서 지정한 폴더의 LIVETROPOVHF를 시작합니다(지도, 실시간 스폿, 자체 예보)
   Ora:	  시각:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	지도: William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org). 읽기 엔진: IC8TEM의 LIVETROPOVHF(GPL-3.0). Hepburn 지수: 0–1 보통, 3 향상, 5 강함, 7 매우 강함, 8+ 덕트. «까지» = 평균이 3 이상으로 유지되는 거리.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	설정 › VHF 도구에서 LIVETROPOVHF 폴더를 지정하세요.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	{0}에서 LIVETROPOVHF를 찾을 수 없습니다(github.com/ic8tem/LIVETROPOVHF에서 내려받으세요).
 Indice tropo: scarico le mappe…	트로포 지수: 지도 내려받는 중…
 Indice tropo: scaricamento spento nelle impostazioni{0}	트로포 지수: 설정에서 내려받기 꺼짐{0}
  e nessuna mappa recente in LIVETROPOVHF	 (LIVETROPOVHF에도 최근 지도 없음)
 Indice tropo: {0}	트로포 지수: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	트로포 지수: YA-CONTEST에 국 로케이터가 없음
 adesso ({0}Z)	지금({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	최고: {0}({1}) 방향 {2}°, {3}Z, 지수 {4}({5}){6}
  · bande: {0} MHz	 · 밴드: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	방향
 fino a	까지
 ora	시각
 Nessuna direzione coperta dalle mappe scelte.	고른 지도에 포함되는 방향이 없습니다.
+Nessuna previsione: premi «Aggiorna».	예보 없음: «새로 고침»을 누르세요.
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	지도 없음: «새로 고침»을 누르세요(또는 설정에서 LIVETROPOVHF를 지정하세요).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: 안테나 {2}°, {3} km, 평균 지수 {4}(최대 {5}, {6}){7}
 , aperto fino a {0} km	, {0} km까지 열림
  · prova {0} MHz	 · {0} MHz를 시도해 보세요
+Puntamento	안테나 지향
 Nel fascio	빔 안
 Multibanda	멀티밴드
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	로케이터 데이터베이스(MasterVHF, CALL3, vhf.csv…)의 국도 포함
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn 유럽
 Hepburn Europa NO	Hepburn 북서유럽
 Hepburn Europa E	Hepburn 동유럽
 F5LEN Europa	F5LEN 유럽
-media delle due	둘의 평균
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF 폴더(선택 사항)
 Cartella di LIVETROPOVHF	LIVETROPOVHF 폴더
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200(비움 = 일반적인 값)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	최대 거리(km)
 Strumenti VHF: previsione tropo	VHF 도구: 트로포 예보
 Indice	지수
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	지도는 William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org)의 것이며, 이를 읽는 엔진은 IC8TEM의 LIVETROPOVHF 엔진입니다. 설치된 LIVETROPOVHF의 폴더를 지정하고 거기에 최근 지도가 있으면 모듈은 아무것도 내려받지 않고 그것을 씁니다.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«자체 (GFS)»는 GFS 모델 프로필로 여기서 계산하는 LIVETROPOVHF 자체 예보입니다. 이를 선택하면 모듈이 새 모델 실행마다(하루 4번, 약 1분 30초) 내 4자 그리드 주변 약 1000 km를 NOMADS(NOAA)에서 내려받습니다.
 Strumenti VHF: multibanda	VHF 도구: 멀티밴드
 Messaggio di QSY	QSY 메시지
 Frequenze di QSY	QSY 주파수
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	스케드까지(분)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	메시지에서: {freq} = 주파수(MHz), {call} = 콜사인, {band} = 밴드.
 Strumenti VHF: EME	VHF 도구: EME
 Elevazione minima Luna (°)	달 최소 고도(°)
+risposta troppo grande	응답이 너무 큼
+NOMADS: risposta {0}, attendo 30 s	NOMADS: 응답 {0}, 30초 대기
+NOMADS non risponde	NOMADS가 응답하지 않음
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: 사용할 수 있는 최근 GFS 실행이 없음
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	자체 예보: NOMADS에서 GFS 내려받는 중, {1}개 중 {0}번째({2} UTC 실행)
+NOMADS: corsa GFS incompleta	NOMADS: GFS 실행이 불완전함
+limite orario di Open-Meteo raggiunto	Open-Meteo 시간당 한도에 도달함
+limite giornaliero di Open-Meteo raggiunto	Open-Meteo 일일 한도에 도달함
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: 분당 한도, 60초 대기
+Open-Meteo ha rifiutato la richiesta	Open-Meteo가 요청을 거부함
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo가 분당 한도 때문에 계속 거부함
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	자체 예보: Open-Meteo에서 GFS 내려받는 중, {1}개 지점 중 {0}개
+Previsione propria: nessun dato	자체 예보: 데이터 없음
+Previsione propria: zona della stazione non valida	자체 예보: 국 위치 구역이 올바르지 않음
+Previsione propria: scarico i profili GFS…	자체 예보: GFS 프로필 내려받는 중…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS가 응답하지 않음: Open-Meteo로 계속…
+i dati ricevuti non contengono profili validi	받은 데이터에 유효한 프로필이 없음
+Previsione propria: interrotta	자체 예보: 중단됨
+Previsione propria non riuscita: {0}	자체 예보 실패: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	자체 예보: {0} UTC GFS({1}), 지점 {2}개, {3} UTC에 계산
 Indice tropo: nessun dato	트로포 지수: 데이터 없음
 taratura assente	교정 없음
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: 지도 {3}개 읽음

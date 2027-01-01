@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	La radio était restée en AM : remis
 IOTA ({0} gruppi)	IOTA ({0} groupes)
 {0} — elenco IOTA assente (groups.json)	{0} — liste IOTA absente (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Liste IOTA absente : téléchargez groups.json et dxcc_matches_one_iota.json depuis iota-world.org (Downloads) et placez-les dans {0} — Paramètres › Bases de données
+Nessun rotore configurato	Aucun rotor configuré
+Luna: serve il locatore della stazione	Lune : il faut le locator de la station
+Inseguo la Luna: STOP per smettere	Poursuite de la Lune : STOP pour arrêter
+Inseguo la Luna solo in azimut: STOP per smettere	Poursuite de la Lune en azimut seulement : STOP pour arrêter
+Luna: inseguimento spento	Lune : poursuite désactivée
+Luna {0}° / {1}°	Lune {0}° / {1}°
+Luna bassa fino alle {0}Z	Lune basse jusqu'à {0}Z
+Luna bassa	Lune basse
+Rotore {0}: la Luna è in un settore vietato	Rotor {0} : la Lune est dans un secteur interdit
+Rotore {0}: la Luna è fuori dalla corsa	Rotor {0} : la Lune est hors de la course
+Vento forte nelle prossime ore: {0} km/h da {1}°	Vent fort dans les prochaines heures : {0} km/h du {1}°
+Vento forte: {0} km/h da {1}°	Vent fort : {0} km/h du {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vent {0} km/h : antenne dans le lit du vent, {1}°
 fine	fin
 pausa	pause
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m : encore 2 minutes, puis {1} de pause
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0} : arrêté, la position ne change pas depuis {1} secondes. Vérifiez le moteur, le frein et l'antenne
 Rotore {0}: non si muove, ripeto il comando	Rotor {0} : il ne bouge pas, je répète la commande
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0} : arrêté, il tourne depuis plus de {1} secondes
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotor {0} : arrêté, il tournait dans le sens opposé à celui demandé
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0} : {1}° est dans un secteur interdit, ou le chemin le traverse
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0} : {1}° est hors de la course
-Nessun rotore configurato	Aucun rotor configuré
+Nessun rotore in elevazione su questa banda	Aucun rotor en élévation sur cette bande
+Rotore → {0}° / {1}°	Rotor → {0}° / {1}°
 Rotore → {0}°	Rotor → {0}°
+Giro libero orario: STOP per fermare	Rotation libre horaire : STOP pour arrêter
+Giro libero antiorario: STOP per fermare	Rotation libre antihoraire : STOP pour arrêter
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Rotation libre : le rotor n'indique pas sa position, ou la course est finie de ce côté
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotor {0} : il n'indique pas sa position, les pas sont impossibles
+Rotore {0}: da quella parte c'è un settore vietato	Rotor {0} : il y a un secteur interdit de ce côté
+Rotore {0}: da quella parte la corsa è finita	Rotor {0} : la course s'arrête de ce côté
+{0} è a {1}°: fuori dal fascio	{0} est à {1}° : hors du lobe
+Consiglio: {0}° · {1} da collegare	Conseil : {0}° · {1} à contacter
+Consiglio: {0}°	Conseil : {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automatique)
 Direzione sconosciuta (serve il locatore)	Direction inconnue (il faut le locator)
 Rotore fermo	Rotor arrêté
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster non connecté (Paramètres
 Nessuno spot da lavorare più in alto	Aucun spot à contacter plus haut
 Nessuno spot da lavorare più in basso	Aucun spot à contacter plus bas
 Beacon {0} su {1} kHz: in ascolto	Balise {0} sur {1} kHz : à l'écoute
+Segnali CW sullo spettro: ho acceso lo skimmer	Signaux CW sur le spectre : j'ai activé le skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Le module VHF a fermé son panadapter : le SDR est de nouveau libre ici
 QSY dal modulo VHF non fatto: in trasmissione	QSY depuis le module VHF non effectué : en émission
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST garde le SDR : cochez « Panadapter dans le module VHF » dans Paramètres › Radio, manipulateur et audio › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	décode la CW de toute la bande reçue (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Avec le SDR activé (panadapter ou réception CW), les indicatifs décodés vont dans la bandmap avec le sigle SKM : ceux qui appellent CQ avec le losange plein et « CQ », ceux qui sont en liaison avec le losange vide et « en QSO » (lu une seule fois, il compte si l'indicatif est connu). Ceux qui finissent par /B et ceux des segments des balises sont marqués « balise » : clic = on va écouter, sans indicatif dans le champ.
+Skimmer CW da solo	Skimmer CW automatique
+si accende quando sullo spettro si vedono segnali CW	s'active quand des signaux CW sont visibles sur le spectre
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Seulement dans les concours avec CW. Si vous le désactivez à la main depuis le panadapter, il reste désactivé jusqu'au prochain démarrage.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	décode les stations RTTY de toute la bande reçue (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd et 170 Hz, dans les concours qui ont le RTTY. Les spots SKM portent la fréquence du mark ; d'un clic, la radio va au bon endroit aussi bien en FSK qu'en AFSK sur LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Où l'on m'entend (RBN)…
 Ore di attività e pause…	Heures d'activité et pauses…
 Andamento del rate…	Évolution du rate…
 Band map: mostra / nascondi	Bandmap : afficher / masquer
+Log sopra e spettro sotto	Log en haut, spectre en bas
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Réduction du bruit en SSB (RNNoise) : activer / désactiver
 Filtro della radio: stretto / largo	Filtre de la radio : étroit / large
 Disposizione pannelli…	Disposition des panneaux…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Clic droit : modifier la macro
 Mappa	Carte
 Trascina per allargare o stringere i QTC	Faites glisser pour élargir ou rétrécir les QTC
 Trascina per allargare o stringere le colonne	Faites glisser pour élargir ou rétrécir les colonnes
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Pour le log en haut et le spectre en bas, il faut un écran d'au moins 1000 points de haut
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap masquée (Ctrl+A pour l'afficher)
 Band map visibile	Bandmap visible
 Testo RTTY/CW	Texte RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Liste
 Tara qui	Calibrer ici
 Riapri	Rouvrir
+Sempre visibile	Toujours visible
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Le panadapter se rouvre tout seul avec le programme, à la même place, et reste au-dessus de la fenêtre principale : le spectre est toujours prêt pour les QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Contests VHF : messages ON4KST avec une fréquence et spots de la bande. HF en RUN et en split : qui vous appelle
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF de la radio : accordez-vous bien sur une station forte (en SSB et RTTY une porteuse, au battement nul) et appuyez. Le programme mesure de combien elle apparaît décalée et enregistre la correction pour ce mode
 Riapri con {0}	Rouvrir avec {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	par défaut
 verde	vert
 viola	violet
+solo se fuori dal fascio	seulement si hors du lobe
 Rotori d'antenna	Rotors d'antenne
 Opzioni	Options
 Pannello	Panneau
 Mostra il pannello dei rotori	Afficher le panneau des rotors
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Une ligne sous le bandeau de la radio, seulement s'il y a au moins un rotor : position, destination, → DX, long path, STOP et degrés à la main. Sans le panneau, il reste Alt+L, Alt+Shift+L et Ctrl+Shift+B (STOP de tous).
-Rotazione automatica	Rotation automatique
-Gira da solo verso la stazione quando il suo locatore è noto	Tourne tout seul vers la station quand son locator est connu
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Facultative : après une courte pause dans la frappe, le rotor va vers le locator de l'indicatif (champ, call history, chat KST). Alt+L le fait à la main.
+Gira da solo in HF	Tourne tout seul en HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Après une courte pause dans la frappe, le rotor va vers la station du champ. En HF, jamais par défaut : vous tourneriez à chaque indicatif.
+Gira da solo a 50 e 70 MHz	Tourne tout seul sur 50 et 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Il faut le locator (champ, call history, chat KST). Alt+L tourne à la main.
+Gira da solo da 144 MHz in su	Tourne tout seul à partir de 144 MHz
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Avertir si la station saisie est hors du lobe (à partir de 50 MHz)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Dans le panneau des rotors, avec le bouton « Tourner ». La largeur du lobe du rotor est prise en compte.
 Rotore bloccato (secondi)	Rotor bloqué (secondes)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Si le rotor est commandé et que la position ne change pas pendant ce temps, le programme l'arrête et avertit. 0 = contrôle désactivé.
 Giro più lungo (secondi)	Rotation la plus longue (secondes)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Après ce temps, le rotor s'arrête dans tous les cas. Les rotors lents font un tour en 60–100 secondes. 0 = contrôle désactivé.
+Luna: elevazione minima (gradi)	Lune : élévation minimale (degrés)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Sous cette élévation, la poursuite attend que la Lune monte. Le bouton « Lune » apparaît dans le panneau des rotors quand le concours se fait via la Lune (EME).
+Luna: passo (gradi)	Lune : pas (degrés)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	L'antenne bouge quand la Lune s'est déplacée d'autant. Avec des antennes étroites, descendez à 1.
+Vento forte	Vent fort
+Avvisa e proponi di mettere l'antenna lungo il vento	Avertir et proposer de mettre l'antenne dans le lit du vent
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Vent actuel et des trois prochaines heures depuis Open-Meteo, lu tous les quarts d'heure. Seul le carré à quatre caractères est envoyé. L'antenne ne bouge pas toute seule.
+Soglia del vento (km/h)	Seuil de vent (km/h)
+Conta la raffica più forte.	C'est la plus forte rafale qui compte.
 Tipo	Type
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT sur ce PC : dans YA-ROT, il faut activer l'écoute « PstRotator ». YA-ROT serveur : port 4533 pour le premier rotor, 4534 pour le deuxième… Station distante : passe par la même connexion que la radio (serveur 0.6.5 ou suivant).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Court, ex. « HF » ou « 144 ». Vide = nom du type ; pour la station distante, le nom indiqué sur le serveur.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Largeur du lobe (degrés)
 Solo per il disegno sulla mappa.	Seulement pour le dessin sur la carte.
 bidirezionale (dipolo rotativo): basta mezzo giro	bidirectionnelle (dipôle rotatif) : un demi-tour suffit
+Elevazione	Élévation
+Il rotore muove anche l'elevazione	Le rotor commande aussi l'élévation
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Nécessaire pour suivre la Lune. Pour GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT et PstRotator.
+Rampa	Rampe
+Parti e fermati piano	Démarrer et s'arrêter en douceur
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Démarre à 50 % de la vitesse, passe à 75 % puis à 100 % ; avant d'arriver, il fait l'inverse. Fonctionne avec le Yaesu GS-232B et avec rotctld (YA-ROT server) : les autres contrôleurs n'ont pas de commande de vitesse.
+Partenza al 50% (secondi)	Démarrage à 50 % (secondes)
+Partenza al 75% (secondi)	Démarrage à 75 % (secondes)
+Arrivo al 75% (secondi)	Arrivée à 75 % (secondes)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Les secondes d'arrivée sont des secondes de rotation à pleine vitesse, que le programme mesure lui-même.
+Arrivo al 50% (secondi)	Arrivée à 50 % (secondes)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L ne déplace que les rotors de la bande utilisée. Aucune case cochée = toutes les bandes.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0} : les secteurs interdits s'écrivent ainsi : 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotor {0} : choisissez le port COM
@@ -1893,6 +1950,8 @@ Mio call	Mon call
 Suo call	Son call
 Sblocca ROS	Débloquer ROS
 gradi	degrés
+Gira	Tourner
+Luna	Lune
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Largeur du filtre de la radio distante : c'est celle que la radio a réellement, clic pour la changer
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Le serveur a arrêté l'émission à cause d'un ROS élevé. Vérifiez l'antenne, puis débloquez
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Tourner vers la station dans le champ de l'indicatif (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Long path (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Arrêter tous les rotors (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Tapez les degrés et appuyez sur Entrée
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Tapez les degrés et appuyez sur Entrée ; avec un rotor également en élévation, azimut/élévation, p. ex. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotor : tapez un nombre de 0 à 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Rotation libre antihoraire : l'antenne tourne jusqu'à ce que vous appuyiez sur STOP, ou jusqu'à la butée
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Rotation libre horaire : l'antenne tourne jusqu'à ce que vous appuyiez sur STOP, ou jusqu'à la butée
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Pas de 1, 2, 5 et 10 degrés : les clics successifs s'additionnent
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	L'antenne suit la Lune, en azimut et (si le rotor le permet) en élévation. La poursuite s'arrête avec STOP ou avec toute autre commande au rotor
+Gira l'antenna nella direzione scritta qui accanto	Tourne l'antenne dans la direction écrite ci-contre
 Gira solo questo rotore verso la stazione nel campo nominativo	Tourner seulement ce rotor vers la station dans le champ de l'indicatif
 Ferma solo questo rotore	Arrêter seulement ce rotor
 BLOCCATO	BLOQUÉ
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Arrêté : la position ne changeait pas
 Fermato: girava da troppo tempo	Arrêté : il tournait depuis trop longtemps
+Fermato: girava dalla parte opposta	Arrêté : il tournait dans le sens opposé
 Alt+L muove questo rotore	Alt+L déplace ce rotor
 Non serve la banda in uso: Alt+L non lo muove	Ne sert pas la bande utilisée : Alt+L ne le déplace pas
 Radio remota	Radio distante
@@ -2286,6 +2351,7 @@ QSO nei log	QSO dans les logs
 Nominativi diversi	Indicatifs différents
 Paesi collegati	Pays contactés
 QSO verificati	QSO vérifiés
+Classifica	Classement
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Score après recoupement des logs ; à côté, le score déclaré. Ce n'est pas le résultat officiel du concours.
 Mappa dei collegamenti	Carte des contacts
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Plein : contacté. Contour seul : contacté sur une autre bande. Faites glisser pour vous déplacer, molette ou deux doigts pour zoomer.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 au-dessus de 50 MHz : il faut le transverter (Paramètres › Radio › Transverter) pour la bande {0} — avec l'oscillateur de {1} MHz, la FI serait de {2} MHz, hors de la couverture de la radio
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610 : le transverter (oscillateur {0} MHz) est inutile sur la bande {1} — désactivez-le dans Paramètres › Radio › Transverter
 Split off	Split off
+tutto	tout
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Largeur du spectre autour de la fréquence de la radio (aussi + et −, ou Ctrl + molette)
 {0} righe/s	{0} lignes/s
 Velocità della cascata (righe al secondo)	Vitesse de la cascade (lignes par seconde)
 media off	moyenne off
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld : « {0} » non exécuté (RPRT
 , errore di I/O	, erreur d'E/S
 rigctld: frequenza non leggibile	rigctld : fréquence illisible
 nessuna risposta	aucune réponse
+il controllore non accetta la velocità: rampa non usata	le contrôleur n'accepte pas la vitesse : rampe non utilisée
 il controllore GS-232 non risponde	le contrôleur GS-232 ne répond pas
 risposta GS-232 non valida: {0}	réponse GS-232 non valide : {0}
 il controllore SPID non risponde	le contrôleur SPID ne répond pas
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Correspondant :
 Sciami (prossimi massimi)	Essaims (prochains maximums)
 Luna ed EME	Lune et EME
+Insegui la Luna	Suivre la Lune
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	L'antenne suit la Lune tant que vous n'appuyez pas sur STOP ou que vous ne la tournez pas autrement. Pas et élévation minimale : YA-CONTEST, Paramètres › Rotors d'antenne
   attivo	  actif
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant AR {0}° Déc {1}°, {2} km/s, activité {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · essaim diurne (radio seulement)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antenne à {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Fenêtres EME dans les prochaines 48 h (Lune au-dessus de {0}° pour les deux) :
 nessuna	aucune
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  max {3}°/{4}°  au milieu : az {5}° él {6}°
+Smetti di inseguire	Arrêter la poursuite
+aspetto che la Luna salga	en attente que la Lune monte
+antenna sulla Luna	antenne sur la Lune
+nessun rotore	aucun rotor
 Luna da {0}: az {1}° el {2}°	Lune depuis {0} : az {1}° él {2}°
 da {0}: az {1}° el {2}°	depuis {0} : az {1}° él {2}°
+Doppler della mia eco {0} Hz	Doppler de mon écho {0} Hz
+con {0} {1} Hz	avec {0} {1} Hz
 Mostra	Afficher
 ultimi QSO	derniers QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Après chaque QSO, les bandes supérieures du concours avec cette station apparaissent ici.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	chat ON4KST non connecté : mes
 multibanda: {0}	multibande : {0}
 {0} sked aggiunti	{0} skeds ajoutés
 sked già presenti	skeds déjà présents
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Secteurs = km restant à contacter dans chaque direction. Clic = tourner l'antenne là
+Anche a 50 e 70 MHz	Aussi sur 50 et 70 MHz
+Conta la previsione tropo	Tenir compte de la prévision tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Avec la tropo ouverte (indice au-dessus de 2), les stations à plus de 200 km pèsent davantage dans cette direction
+Azzera gli ascolti	Réinitialiser les écoutes
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Les directions écoutées récemment descendent au classement pendant une vingtaine de minutes : ceci les remet aussitôt à égalité
+Le migliori direzioni	Les meilleures directions
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimut/secondes séparés par des virgules, ex. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Des sous-carrés les plus peuplés
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Les directions comptant le plus de stations connues autour de vous, d'après la base du robot IARU, 45 secondes chacune
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Aucun sous-carré : il faut la base de données vhf.csv et le locator de la station
+Dalle migliori direzioni	Des meilleures directions
+Avvia il giro	Lancer le tour
+Salta	Passer
+Ferma il giro e tutti i rotori	Arrête le tour et tous les rotors
+Gira finché non premi STOP, o fino al fine corsa	Tourne jusqu'à ce que vous appuyiez sur STOP, ou jusqu'à la butée
+Tutti i quadratini	Tous les sous-carrés
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	La liste des sous-carrés comptant le plus de stations, carré par carré : un clic y tourne l'antenne
+Quadratini entro km	Sous-carrés jusqu'à km
+⟲ Antiorario	⟲ Antihoraire
+Orario ⟳	Horaire ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Pas en degrés à partir de la position de l'antenne ; les clics successifs s'additionnent
+Gira a mano	Tourner à la main
+Giro d'ascolto	Tour d'écoute
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Le temps s'arrête pendant que vous émettez ou qu'un indicatif est dans le champ. Si vous tournez l'antenne autrement, le tour se met en pause.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Étapes : saisissez azimut/secondes séparés par des virgules, ex. 325/60, 0/60
+Puntamento spento	Pointage désactivé
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Concours via la Lune : la poursuite est dans l'onglet MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Valable à partir de 144 MHz ; sur 50 et 70 MHz avec la case ci-dessous. En HF, l'antenne se tourne à la main.
+Nessuna stazione da collegare	Aucune station à contacter
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Il faut le chat ON4KST, le cluster ou une base de locators.
+Resta qui: {0}°	Restez ici : {0}°
+Prossima direzione: {0}°	Prochaine direction : {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} sur le chat ou le cluster, {1} autres connues{2}
+ · nessun rotore: gira a mano	 · aucun rotor : tournez à la main
+Gira a {0}°	Tourner à {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} à contacter · {1} km
+nessuno adesso · {0} note	personne pour l'instant · {0} connues
+Riprendi	Reprendre
+Tappa {0}/{1}: l'antenna va a {2}°	Étape {0}/{1} : l'antenne va à {2}°
+Gira a mano a {0}° · ancora {1} s	Tournez à la main à {0}° · encore {1} s
+In ascolto a {0}° · ancora {1} s	Écoute à {0}° · encore {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	En attente : vous émettez ou un indicatif est dans le champ
+In pausa	En pause
+In pausa: l'antenna è stata girata in altro modo	En pause : l'antenne a été tournée autrement
+Giro fermato: il rotore non raggiunge nessuna tappa	Tour arrêté : le rotor n'atteint aucune étape
+media delle due	moyenne des deux
+propria (GFS)	propre (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Indice tropo : il manque le locator de la station dans YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — utilisation des cartes Hepburn et F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Cartes : William Hepburn (dxinfocentre.com) et F5LEN (tropo.f5len.org). Moteur de lecture : LIVETROPOVHF d'IC8TEM (GPL-3.0). Indice de Hepburn : 0–1 normal, 3 amélioration, 5 fort, 7 très fort, 8+ conduit. « Jusqu'à » = distance sur laquelle la moyenne reste à 3 ou plus.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Prévision propre de LIVETROPOVHF par IC8TEM (GPL-3.0) à partir des profils du modèle GFS (NOAA/NCEP, service NOMADS ; Open-Meteo.com en secours et pour la température de la mer), dans un rayon d'environ 1000 km. Indice comme celui de Hepburn : 0–1 normal, 3 amélioration, 5 fort, 7 très fort, 8+ conduit. « Jusqu'à » = distance sur laquelle la moyenne reste à 3 ou plus.
 Indice tropo: in attesa	Indice tropo : en attente
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	D'où vient l'indice : cartes de Hepburn et F5LEN, ou la prévision propre calculée ici à partir des profils GFS
 Apri LIVETROPOVHF	Ouvrir LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Lance LIVETROPOVHF depuis le dossier indiqué dans les réglages (carte, spots en temps réel, prévision propre)
   Ora:	  Heure :
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Cartes : William Hepburn (dxinfocentre.com) et F5LEN (tropo.f5len.org). Moteur de lecture : LIVETROPOVHF d'IC8TEM (GPL-3.0). Indice de Hepburn : 0–1 normal, 3 amélioration, 5 fort, 7 très fort, 8+ conduit. « Jusqu'à » = distance sur laquelle la moyenne reste à 3 ou plus.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Indiquez le dossier de LIVETROPOVHF dans Paramètres › Outils VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF introuvable dans {0} (téléchargez-le depuis github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Indice tropo : téléchargement des cartes…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Indice tropo : téléchargement désactivé dans les réglages{0}
  e nessuna mappa recente in LIVETROPOVHF	 et aucune carte récente dans LIVETROPOVHF
 Indice tropo: {0}	Indice tropo : {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Indice tropo : il manque le locator de la station dans YA-CONTEST
 adesso ({0}Z)	maintenant ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Meilleure : vers {0} ({1}) à {2}°, {3}Z, indice {4} ({5}){6}
  · bande: {0} MHz	 · bandes : {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Vers
 fino a	jusqu'à
 ora	heure
 Nessuna direzione coperta dalle mappe scelte.	Aucune direction couverte par les cartes choisies.
+Nessuna previsione: premi «Aggiorna».	Aucune prévision : appuyez sur « Actualiser ».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Aucune carte : appuyez sur « Actualiser » (ou indiquez LIVETROPOVHF dans les réglages).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1} : antenne à {2}°, {3} km, indice moyen {4} (max {5}, {6}){7}
 , aperto fino a {0} km	, ouvert jusqu'à {0} km
  · prova {0} MHz	 · essayez {0} MHz
+Puntamento	Pointage
 Nel fascio	Dans le lobe
 Multibanda	Multibande
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Aussi les stations des bases de données des locators (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europe
 Hepburn Europa NO	Hepburn Europe NO
 Hepburn Europa E	Hepburn Europe E
 F5LEN Europa	F5LEN Europe
-media delle due	moyenne des deux
 cartella di LIVETROPOVHF (facoltativa)	dossier de LIVETROPOVHF (facultatif)
 Cartella di LIVETROPOVHF	Dossier de LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (vide = valeurs typiques)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Distance maximale (km)
 Strumenti VHF: previsione tropo	Outils VHF : prévision tropo
 Indice	Indice
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Les cartes sont de William Hepburn (dxinfocentre.com) et de F5LEN (tropo.f5len.org) ; le moteur qui les lit est celui de LIVETROPOVHF d'IC8TEM. Si vous indiquez le dossier d'un LIVETROPOVHF installé et qu'il contient des cartes récentes, le module les utilise sans rien télécharger.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	« propre (GFS) » est la prévision propre de LIVETROPOVHF, calculée ici à partir des profils du modèle GFS : avec ce choix, le module télécharge depuis NOMADS (NOAA) environ 1000 km autour de votre carré à 4 caractères, à chaque nouveau calcul du modèle (4 par jour, environ une minute et demie).
 Strumenti VHF: multibanda	Outils VHF : multibande
 Messaggio di QSY	Message de QSY
 Frequenze di QSY	Fréquences de QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked dans (minutes)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Dans le message : {freq} = fréquence en MHz, {call} = indicatif, {band} = bande.
 Strumenti VHF: EME	Outils VHF : EME
 Elevazione minima Luna (°)	Élévation minimale de la Lune (°)
+risposta troppo grande	réponse trop volumineuse
+NOMADS: risposta {0}, attendo 30 s	NOMADS : réponse {0}, attente de 30 s
+NOMADS non risponde	NOMADS ne répond pas
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS : aucun calcul GFS récent disponible
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Prévision propre : téléchargement du GFS depuis NOMADS, {0} sur {1} (calcul de {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS : calcul GFS incomplet
+limite orario di Open-Meteo raggiunto	limite horaire d'Open-Meteo atteinte
+limite giornaliero di Open-Meteo raggiunto	limite quotidienne d'Open-Meteo atteinte
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo : limite par minute, attente de 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo a refusé la requête
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo continue de refuser à cause de la limite par minute
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Prévision propre : téléchargement du GFS depuis Open-Meteo, {0} points sur {1}
+Previsione propria: nessun dato	Prévision propre : aucune donnée
+Previsione propria: zona della stazione non valida	Prévision propre : zone de la station non valide
+Previsione propria: scarico i profili GFS…	Prévision propre : téléchargement des profils GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS ne répond pas : poursuite avec Open-Meteo…
+i dati ricevuti non contengono profili validi	les données reçues ne contiennent aucun profil valide
+Previsione propria: interrotta	Prévision propre : interrompue
+Previsione propria non riuscita: {0}	Échec de la prévision propre : {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Prévision propre : GFS de {0} UTC depuis {1}, {2} points, calculée à {3} UTC
 Indice tropo: nessun dato	Indice tropo : aucune donnée
 taratura assente	étalonnage absent
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2} : {3} cartes lues

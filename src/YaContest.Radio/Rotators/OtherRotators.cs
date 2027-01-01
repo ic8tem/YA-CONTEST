@@ -111,6 +111,8 @@ public sealed class RotctldRotator : RotatorBase
 
     protected override void DoSet(double az, double? el) => Expect0("P " + az.ToString("0.0", CultureInfo.InvariantCulture) + " " + (el ?? 0).ToString("0.0", CultureInfo.InvariantCulture));
     protected override void DoStop() => Expect0("S");
+    protected override bool HasSpeed => true;
+    protected override bool DoSpeed(int percent) { Send("V SPEED " + percent.ToString(CultureInfo.InvariantCulture)); return Line().Trim() == "RPRT 0"; }
 }
 
 public enum RotatorUdpFormat { PstRotator, N1mm }

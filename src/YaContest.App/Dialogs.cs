@@ -438,6 +438,7 @@ public sealed partial class RadioDialog : FormDialog
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
         _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
+        _txMax = Row("Tempo massimo di trasmissione (s)", Num(s.TxMaxSeconds, 0, 3600), "Ferma messaggi e PTT comandati dal programma se restano in aria più a lungo; avvisa 10 s prima. Riparte a ogni messaggio e a ogni carattere scritto in diretta. 0 = nessun limite; sotto i 15 vale 15. Non tocca il microfono né il tasto della radio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
         _cwPacing = Row("Tastiera CW via CAT", Combo(CwPacings.Values, CwPacings.GetValueOrDefault(s.CwCatPacing, CwPacings["auto"])), "Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.");
@@ -686,7 +687,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _ampAction;
     readonly WrapPanel _ampBandsPanel;
     HashSet<string> _ampExcluded;
-    readonly ComboBox _dataMeans;
+    readonly ComboBox _dataMeans; readonly NumericUpDown _txMax;
     static readonly (string Key, string Label)[] DataMeans = { ("contest", "secondo il contest"), ("rtty", "RTTY"), ("ssb", "SSB") };
     static readonly (string Key, string Label)[] AmpActions = { ("stby", "STBY automatico"), ("block", "blocca la trasmissione del programma"), ("warn", "solo avviso") };
 
@@ -716,6 +717,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
+        _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
@@ -1812,6 +1814,8 @@ public sealed class CwKeyboardWindow : Window
             _box.IsEnabled = true; _box.Focus();
         };
         Closing += (_, e) => { if (!_closing && _open) { e.Cancel = true; Finish(false); } };
+        void TimeUp() => Finish(true);   // tempo massimo di trasmissione
+        svc.TxTimeUp += TimeUp; Closed += (_, _) => svc.TxTimeUp -= TimeUp;
     }
 
     async void Finish(bool abort)

@@ -99,6 +99,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
     public int RttyLeadMs { get; set; } = 150;       // ritardo tra PTT e primo carattere RTTY (ms): AFSK con la nota del mark
     public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)
+    public int TxMaxSeconds { get; set; } = 120;     // tempo massimo di un messaggio in aria (s); 0 = nessun limite
     public int TuneSeconds { get; set; } = 5;        // durata del TUNE (portante per accordare)
     /// <summary>Numeri tagliati nel progressivo in CW: "" = solo 599 → 5NN, "T" = anche 0 → T, "TN" = 0 → T e 9 → N.</summary>
     public string CwCutNumbers { get; set; } = "";

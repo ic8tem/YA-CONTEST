@@ -231,13 +231,15 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
 public sealed class SpotPanel : UserControl
 {
     readonly BandMapView _view = new();
-    readonly List<SpotItem> _spots = new();
+    readonly YaContest.Core.Contest.SpotBook<SpotItem> _spots;
     MainWindow? _owner;
     public MainWindow? Owner { get => _owner; set { _owner = value; _view.Owner = value; } }
     string? _band;
 
     public SpotPanel()
     {
+        _spots = new(x => x.Call, x => Owner?.Services?.SpotPlaceOf(x) ?? new(x.FreqKHz, x.Mode, x.Time, YaContest.Core.Contest.SpotSource.Cluster), (x, khz) => x with { FreqKHz = khz });
+        _view.Look = s => Owner?.Services?.SpotText(s) ?? ("", null, "");
         var zin = new Button { Content = "+", Padding = new Thickness(6, 0), FontSize = 12 };
         var zout = new Button { Content = "−", Padding = new Thickness(6, 0), FontSize = 12 };
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
@@ -321,24 +323,24 @@ public sealed class SpotPanel : UserControl
 
     public void Add(SpotItem s)
     {
-        if (Owner?.Settings.BandmapOneSpot == true && Owner.Services is { } svc)
-        {
-            var same = _spots.Where(x => x.Call == s.Call).ToList();
-            var (add, khz, remove) = YaContest.Core.Contest.OneSpot.Merge(same.Select(svc.SpotPlaceOf).ToList(), svc.SpotPlaceOf(s));
-            foreach (var i in remove) _spots.RemoveAll(x => ReferenceEquals(x, same[i]));
-            if (add) _spots.Add(khz == s.FreqKHz ? s : s with { FreqKHz = khz });
-        }
-        else
-        {
-            _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
-            _spots.Add(s);
-        }
-        if (_spots.Count > 400) _spots.RemoveAt(0);
-        Owner?.Services?.NoteWorkedSpot(s);   // una stazione già collegata che si è spostata
-        Render();
+        _spots.Add(s, Owner?.Settings.BandmapOneSpot == true);
+        Owner?.Services?.NewSpot(s);
+        RenderSoon();
     }
 
-    public IReadOnlyList<SpotItem> Spots => _spots;
+    DateTime _rendered; bool _renderWaits;
+
+    /// <summary>Con l'RBN arrivano anche decine di spot al secondo: la band map si ridisegna al più quattro volte al secondo.</summary>
+    void RenderSoon()
+    {
+        if (_renderWaits) return;
+        var wait = TimeSpan.FromMilliseconds(250) - (DateTime.UtcNow - _rendered);
+        if (wait <= TimeSpan.Zero || wait > TimeSpan.FromMilliseconds(250)) { Render(); return; }
+        _renderWaits = true;
+        DispatcherTimer.RunOnce(() => { _renderWaits = false; Render(); }, wait);
+    }
+
+    public IReadOnlyList<SpotItem> Spots => _spots.Items;
 
     /// <summary>Tasto destro sulla band map: toglie quello spot, quelli della banda o tutti (tornano se vengono rispottati).</summary>
     void ShowClearMenu(SpotItem? hit)
@@ -366,36 +368,31 @@ public sealed class SpotPanel : UserControl
     /// <summary>Spot della banda (quella corrente se non indicata), nei modi del contest, con lo stato rispetto al log di adesso.</summary>
     public void Render(string? band = null)
     {
-        var now = DateTime.UtcNow;
+        var now = _rendered = DateTime.UtcNow;
         band ??= Owner?.CurrentBand;
         if (band != _band) { _band = band; _view.ResetScroll(); }
         var svc = Owner?.Services;
         _view.Band = band;
-        var received = _spots.Where(x => (now - x.Time).TotalMinutes < 30 && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true));
+        if (svc != null) _spots.Sweep(now, svc.SpotStays);
+        var received = _spots.Items.Where(x => (svc?.SpotFresh(x, now) ?? true) && (band == null || Band.FromKHz(x.FreqKHz)?.Name == band) && (svc?.SpotAllowed(x) ?? true));
         // le stazioni già collegate stanno alla frequenza del log (o dell'ultimo spot), una volta sola
         var all = (svc?.WithWorked(received, f => band == null || Band.FromKHz(f)?.Name == band) ?? received.ToList()).OrderBy(x => x.FreqKHz).ToList();
-        // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti
-        var visible = svc?.SpotVisibility() ?? ((_, _, _) => true);
-        var items = new List<(SpotItem, string, string?, string)>();
-        int hiddenCount = 0;
-        foreach (var s in all)
+        // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti. Solo con un filtro acceso serve
+        // lo stato di tutta la banda; altrimenti lo chiede la vista per gli spot che disegna
+        bool filtered = svc?.BandmapFilter().IsActive == true;
+        var items = all;
+        if (filtered)
         {
-            string wt = ""; int? pts = null;
-            var st = svc?.SpotStatus(s, out wt, out pts) ?? "";
-            if (!visible(s, st, pts)) { hiddenCount++; continue; }
-            if (items.Count >= 200) continue;
-            var ex = svc?.SpotExtra(s) ?? "";
-            if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
-            if (svc?.SplitHintOf(s) is { } up) ex = ex.Length > 0 ? ex + " · " + up.Label : up.Label;   // «UP 2»: dove chiamarla
-            items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
+            var visible = svc!.SpotVisibility();
+            items = all.Where(s => { var st = svc.SpotStatus(s, out _, out var pts); return visible(s, st, pts); }).ToList();
         }
+        int hiddenCount = all.Count - items.Count;
         // voci viste sul panadapter: senza nominativo, i filtri non le riguardano
         var voices = svc?.SsbItems(band).ToList() ?? new();
-        items.AddRange(voices.Select(v => (v, "", (string?)null, v.Comment)));
-        _view.Items = items;
-        // chi è stato visto più di mezz'ora fa non occupa più la frequenza
-        _view.OccupiedKHz = all.Where(x => (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
-        UpdateFilterButton(svc?.BandmapFilter().IsActive == true, hiddenCount);
+        _view.Items = items.Concat(voices).ToList();
+        // una stazione collegata più di mezz'ora fa non occupa più la frequenza
+        _view.OccupiedKHz = all.Where(x => x.Source != SpotItem.Worked || (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
+        UpdateFilterButton(filtered, hiddenCount);
         _view.EmptyMessage = hiddenCount > 0 ? $"Nessuno spot da mostrare: {hiddenCount} nascosti dai filtri."
             : svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."

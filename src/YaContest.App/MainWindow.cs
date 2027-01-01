@@ -1294,7 +1294,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>Modi del contest aperto; «DIGI» vale come RTTY e PSK.</summary>
     /// <summary>Modi del contest, ristretti a quelli scelti in «Dati e categoria di questo contest» (se scelti).</summary>
-    List<Mode> ContestModes()
+    internal List<Mode> ContestModes()
     {
         var all = AllContestModes(_session?.Def);
         var pick = _session == null ? null : _s.ContestHeaders.GetValueOrDefault(_session.Def.Id)?.Modes;

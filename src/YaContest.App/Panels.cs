@@ -275,6 +275,7 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(keep);
         menu.Items.Add(Check("Segnala le voci viste sul panadapter (SSB?)", s.SsbPresenceOn, v => s.SsbPresenceOn = v));
         menu.Items.Add(Check("Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)", s.SelfSpotAlert, v => s.SelfSpotAlert = v));
+        menu.Items.Add(Check("Andando su uno spot metti la radio nel suo modo (CW, SSB, RTTY)", s.SpotSetsMode, v => s.SpotSetsMode = v));
         menu.Items.Add(new Separator());
         menu.Items.Add(Check("Scarta gli spot FT8 e FT4", s.BandmapHideFt8, v => s.BandmapHideFt8 = v));
         menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));

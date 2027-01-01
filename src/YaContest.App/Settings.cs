@@ -338,6 +338,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
     public bool BandmapOnlyMults { get; set; }
     public int BandmapMinPoints { get; set; }                  // 0 = nessun limite
+    public bool SpotSetsMode { get; set; } = true;             // andando su uno spot la radio prende il suo modo, se è chiaro
     public string BandmapHiddenSources { get; set; } = "";     // es. "rbn,kst" (cluster, rbn, skimmer, kst)
     public bool N1mmUdp { get; set; } = true;
     /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>

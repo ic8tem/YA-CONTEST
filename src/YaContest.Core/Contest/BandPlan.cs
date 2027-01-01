@@ -1,0 +1,79 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Limiti di CW e SSB banda per banda, scelti dall'utente: servono a dedurre il modo di uno spot che non lo dice e a mettere
+// la radio in quel modo con un clic. Dove non è chiaro (modi stretti e digitali) non si decide.
+using YaContest.Core.Model;
+using YaContest.Core.Net;
+
+namespace YaContest.Core.Contest;
+
+public static class BandPlan
+{
+    /// <summary>CwTo: fin qui è CW; PhoneFrom: da qui è SSB; MixedTo: fin qui in gara si trovano ancora CW e RTTY (uno spot senza
+    /// modo non si nasconde); RttyFrom–RttyTo: tratto che in un contest con la RTTY resta incerto anche se cade nella SSB o nel CW.</summary>
+    readonly record struct Limits(double CwTo, double PhoneFrom, double MixedTo, double RttyFrom = 0, double RttyTo = 0);
+
+    static readonly Dictionary<string, Limits> Table = new()
+    {
+        ["160"] = new(1840, 1840, 1843, 1838, 1843),
+        ["80"] = new(3570, 3600, 3600),
+        ["40"] = new(7040, 7060, 7060),
+        ["30"] = new(10150, double.MaxValue, 10150),
+        ["20"] = new(14070, 14112, 14150),
+        ["17"] = new(18092.99, 18110, 18110),
+        ["15"] = new(21070, 21151, 21151),
+        ["12"] = new(24914.99, 24930, 24930),
+        ["10"] = new(28070, 28300, 28300),
+        ["6"] = new(50024.99, 50100, 50100),
+    };
+
+    /// <summary>"CW", "PH", "DG" (CW o digitali, non si sa) o "" (fuori banda, dai 4 m in su). <paramref name="rtty"/>: il contest ha la RTTY.</summary>
+    public static string ModeAt(double khz, bool rtty)
+    {
+        var b = Band.FromKHz(khz);
+        if (b == null || b.LowKHz >= 70000) return "";
+        if (!Table.TryGetValue(b.Name, out var l)) return khz < b.LowKHz + 25 ? "CW" : "DG";
+        if (rtty && khz >= l.RttyFrom && khz < l.RttyTo) return "DG";
+        return khz >= l.PhoneFrom ? "PH" : khz <= l.CwTo ? "CW" : "DG";
+    }
+
+    /// <summary>
+    /// Come <see cref="ModeAt"/>, per i modi del contest: dove in gara si trovano anche CW e RTTY uno spot non è mai di un modo che il
+    /// contest non ha (RTTY a 7035, CW a 14120), altrimenti la band map lo nasconderebbe e quella frequenza sembrerebbe libera.
+    /// </summary>
+    public static string ModeAt(double khz, bool cw, bool phone, bool rtty)
+    {
+        var m = ModeAt(khz, rtty);
+        if (m is not ("CW" or "PH") || Band.FromKHz(khz) is not { } b || !Table.TryGetValue(b.Name, out var l)) return m;
+        if (m == "CW" && !cw && rtty && khz >= b.LowKHz + 25) return "DG";
+        if (m == "PH" && !phone && (cw || rtty) && khz < l.MixedTo) return "DG";
+        return m;
+    }
+
+    /// <summary>
+    /// Modo in cui mettere la radio andando su uno spot, null = resta com'è: il modo dichiarato dallo spot ("CW", "PH", "RTTY"…; ""
+    /// se non lo dice) o, in HF, quello del tratto di banda se è chiaro. Mai un modo che il contest non prevede
+    /// (<paramref name="contest"/> null = nessun contest aperto).
+    /// </summary>
+    public static Mode? RadioMode(string declared, double khz, IReadOnlyCollection<Mode>? contest, Mode current)
+    {
+        bool Has(Mode m) => contest == null || contest.Contains(m);
+        if (declared.Length == 0)
+        {
+            if (khz >= 50000 || Ft8Spots.FrequencySaysFt8(khz)) return null;
+            declared = ModeAt(khz, contest == null || Has(Mode.RTTY) || Has(Mode.PSK) || Has(Mode.DIGI));
+        }
+        Mode[] want = declared switch
+        {
+            "CW" => new[] { Mode.CW },
+            "PH" => new[] { Mode.SSB, Mode.FM, Mode.AM },
+            "RTTY" => new[] { Mode.RTTY },
+            "PSK" => new[] { Mode.PSK },
+            "FT8" => new[] { Mode.FT8 },
+            "FT4" => new[] { Mode.FT4 },
+            _ => Array.Empty<Mode>(),
+        };
+        if (want.Contains(current)) return null;
+        foreach (var m in want) if (Has(m)) return m;
+        return null;
+    }
+}

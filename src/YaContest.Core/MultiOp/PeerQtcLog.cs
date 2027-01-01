@@ -142,9 +142,12 @@ public sealed class QtcShare
     /// <summary>
     /// Prima di accendere il collegamento. Un QTC condiviso che manca nel log locale (log sostituito o ripreso da una copia)
     /// si rimette: non si cancella mai agli altri quello che qui non c'è. Se invece è stato cancellato in questo log resta fuori, ma solo da qui.
+    /// Un QTC che non si riesce a scrivere non ferma gli altri né il collegamento.
     /// </summary>
-    public void Start()
+    /// <returns>Il primo errore di scrittura, o null.</returns>
+    public Exception? Start()
     {
+        Exception? failed = null;
         foreach (var r in Shared.Snapshot())
             if (Shared.LocalIdOf(r.Gid) is long id)
             {
@@ -152,8 +155,11 @@ public sealed class QtcShare
                 if (q == null && !r.Deleted && _deletedHere?.Invoke(id) == true && Twin(r.Qtc!) == null) Shared.LeaveOut(r.Gid);
                 else if (q == null || r.Qtc != null && q.QsoCall != r.Qtc.QsoCall && q.TimeUtc != r.Qtc.TimeUtc) Shared.Unbind(r.Gid);   // o il numero è passato a un altro
             }
-        foreach (var r in Shared.Snapshot()) if (!Shared.IsLeftOut(r.Gid)) Remote(r.Gid);
+        foreach (var r in Shared.Snapshot())
+            if (!Shared.IsLeftOut(r.Gid))
+                try { Remote(r.Gid); } catch (Exception ex) { failed ??= ex; }
         LocalChanged();
+        return failed;
     }
 
     /// <summary>Lo stesso QTC già nel log ma senza legame.</summary>
@@ -187,7 +193,7 @@ public sealed class QtcShare
             if (local is long id) { q.Id = id; if (!PeerQtcLog.Equal(_local().First(x => x.Id == id), q)) _update(q); }
             // lo stesso QTC già nel log ma senza legame (file della condivisione perso): si lega, non si raddoppia
             else if (Twin(q) is { } twin) Shared.Bind(gid, twin.Id);
-            else { _add(q); Shared.Bind(gid, q.Id); }
+            else { try { _add(q); } finally { if (_local().Any(x => ReferenceEquals(x, q))) Shared.Bind(gid, q.Id); } }   // anche se è solo in memoria, o partirebbe come nuovo
             return q;
         }
         finally { _applying = false; }

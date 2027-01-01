@@ -216,17 +216,42 @@ public class QsoShareTests
     static Qtc T(string call, int sec) => new() { TimeUtc = T0.AddSeconds(sec), Band = "20", SenderCall = "K1ABC", ReceiverCall = "IK8ZZZ", Group = "1/3", QsoCall = call, QsoTime = "1300", QsoNr = "1" };
     static string Calls(IEnumerable<Qtc> l) => string.Join(" ", l.Select(t => t.QsoCall).OrderBy(x => x));
 
-    /// <summary>Il collegamento dei QTC di AppServices.StartQtcShare, sul file della condivisione.</summary>
-    static void QtcLink(ContestSession s, Action<PeerQtcLog, QtcShare>? test = null)
+    /// <summary>Il collegamento dei QTC di AppServices.StartQtcShare, sul file della condivisione; restituisce l'errore di scrittura.</summary>
+    static Exception? QtcLink(ContestSession s, Action<PeerQtcLog, QtcShare>? test = null)
     {
         var log = new PeerLog("PC2"); var file = s.FilePath + LogBackup.ShareExt; log.Load(file);
         using var link = new PeerLink(new PeerLinkOptions { Station = "PC2", IsMaster = true, Port = 0 }, log);
         var qtcs = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)), s.WasQtcDeleted);
-        qtcs.Start();
+        var failed = qtcs.Start();
         s.Changed += qtcs.LocalChanged;
         try { test?.Invoke(log.Qtcs, qtcs); } finally { s.Changed -= qtcs.LocalChanged; }
         log.Save(file);
+        return failed;
     }
+
+    /// <summary>Il disco rifiuta la scrittura proprio all'avvio: il collegamento parte lo stesso, niente identificativi doppi, e la volta dopo i QSO entrano.</summary>
+    [Fact]
+    public void StartWithTheLogNotWritable_GoesOn_AndTheQsosGetInLater() => With((open, _) =>
+    {
+        var run = new PeerLog("RUN"); var (s, l, sh) = Open(open, "a.yalog"); s.Add(Q("K9LOC", 500)); sh.Start();
+        for (int i = 1; i <= 2; i++) { var q = Q($"K{i}ABC", i); q.Id = i; l.Apply(run.RecordLocal(PeerChangeKind.Added, q, i)); }
+        l.Qtcs.Apply(new SharedQtc { Gid = "RUN#1-1", Editor = "RUN", Rev = 1, Qtc = T("DL1AA", 0) });
+        l.Save(s.FilePath + LogBackup.ShareExt);
+        s = open("a.yalog"); l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt); sh = Share(l, s);
+        using (new FileStream(s.FilePath, FileMode.Open, FileAccess.Read, FileShare.Read))   // un altro programma tiene il file
+        {
+            Assert.IsAssignableFrom<IOException>(sh.Start());
+            Assert.All(new[] { 1, 2 }, i => Assert.True(l.IsPending(run.GidOf(i)!)));
+            Assert.Equal(3, l.Snapshot().Count); l.Save(s.FilePath + LogBackup.ShareExt);
+            Assert.IsAssignableFrom<IOException>(QtcLink(s, (q, _) => Assert.Single(q.Snapshot())));
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            s = open("a.yalog"); l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt);
+            Assert.Null(Share(l, s).Start()); l.Save(s.FilePath + LogBackup.ShareExt); Assert.Null(QtcLink(s));
+            Assert.Equal("K1ABC K2ABC K9LOC", Calls(s.Log)); Assert.Equal("DL1AA", Calls(s.Qtcs)); Assert.Equal(3, l.Snapshot().Count); Assert.False(l.IsPending(run.GidOf(1)!));
+        }
+    });
 
     [Fact]
     public void QtcsDeletedWithTheLinkOff_StayOut_AndTheOthersKeepThem() => With((open, _) =>

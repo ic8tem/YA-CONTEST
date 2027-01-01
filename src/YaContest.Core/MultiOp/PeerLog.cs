@@ -123,6 +123,7 @@ public sealed class PeerLog
     public void Unbind(string gid) { lock (_lock) if (_localOfGid.Remove(gid, out var l)) _gidOfLocal.Remove(l); }
 
     public bool IsPending(string gid) { lock (_lock) return _pending.Contains(gid); }
+    internal void Wait(string gid) { lock (_lock) _pending.Add(gid); }
     /// <summary>Il log locale ha preso <paramref name="seen"/>; se intanto ne è arrivata una versione nuova resta da fare.</summary>
     internal void Settle(string gid, SharedQso seen) { lock (_lock) if (_byGid.TryGetValue(gid, out var r) && r.Rev == seen.Rev && r.Editor == seen.Editor) _pending.Remove(gid); }
 

@@ -2194,7 +2194,7 @@ public sealed partial class AppServices : IDisposable
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
-            share.Start();
+            if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });

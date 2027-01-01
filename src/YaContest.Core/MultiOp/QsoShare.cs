@@ -29,9 +29,12 @@ public sealed class QsoShare
     /// sostituito) ci entrano adesso: la rete non li rimanda. Poi quelli del log che la rete non conosce si registrano.
     /// Quelli cancellati qui a collegamento spento restano fuori da questo log e agli altri non si tolgono: un CLEARLOG fatto su un
     /// PC scollegato svuoterebbe tutti. Tornano solo se un altro li corregge.
+    /// Un QSO che non si riesce a scrivere non ferma gli altri né il collegamento: si riprova la prossima volta.
     /// </summary>
-    public void Start()
+    /// <returns>Il primo errore di scrittura, o null.</returns>
+    public Exception? Start()
     {
+        Exception? failed = null;
         foreach (var r in _shared.Snapshot())
         {
             if (_shared.LocalIdOf(r.Gid) is long id)
@@ -42,10 +45,12 @@ public sealed class QsoShare
                 // legame con un QSO che non c'è, o col numero passato a un altro (log sostituito con una copia)
                 if (q == null || r.Qso != null && q.Call != r.Qso.Call && q.TimeUtc != r.Qso.TimeUtc) _shared.Unbind(r.Gid);
             }
-            if (!r.Deleted && _shared.LocalIdOf(r.Gid) == null || _shared.IsPending(r.Gid)) Remote(r.Gid);
+            if (!r.Deleted && _shared.LocalIdOf(r.Gid) == null || _shared.IsPending(r.Gid))
+                try { Remote(r.Gid); } catch (Exception ex) { _shared.Wait(r.Gid); failed ??= ex; }
         }
         foreach (var q in _local().ToList())
             if (_shared.GidOf(q.Id) == null) _shared.RecordLocal(PeerChangeKind.Added, q, q.Id, found: true);
+        return failed;
     }
 
     Qso? Find(long id) => _local().FirstOrDefault(x => x.Id == id);
@@ -67,7 +72,8 @@ public sealed class QsoShare
             else
             {
                 if (local is long was) _forgetUndo(was);   // tornato dopo una cancellazione: prende un numero nuovo
-                _add(q); _shared.Bind(gid, q.Id);
+                // non scritto su disco può essere comunque nel log in memoria: va legato lo stesso, o partirebbe come un QSO nuovo
+                try { _add(q); } finally { if (ReferenceEquals(Find(q.Id), q)) _shared.Bind(gid, q.Id); }
             }
         }
         _shared.Settle(gid, r);

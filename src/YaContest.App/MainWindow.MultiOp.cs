@@ -93,14 +93,14 @@ public partial class MainWindow
     void ClearLog(ContestSession s)
     {
         string copy = "";
-        try { if (s.Log.Count > 0) copy = s.CopyBeforeClear(); }
+        try { if (s.Log.Count + s.Qtcs.Count > 0) copy = s.CopyBeforeClear(); }
         catch (Exception ex)
         {
             Diagnostics.Write("CLEARLOG", ex);
             _ = new NoticeDialog("Log non cancellato", "La copia del log non è riuscita, quindi non è stato cancellato niente: " + ErrorText.Of(ex)).ShowDialog(this);
             return;
         }
-        foreach (var q in s.Log.ToList()) { s.Delete(q.Id); Services?.OnQsoDeleted(q); }
+        s.Clear(q => Services?.OnQsoDeleted(q));   // i QTC vanno in rete da soli (QtcsChanged)
         Toast(copy.Length > 0 ? $"Log cancellato. La copia è {copy}" : "Log già vuoto");
     }
 

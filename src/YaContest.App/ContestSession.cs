@@ -538,8 +538,18 @@ public sealed class ContestSession
         // senza il file del multi-operatore: riaprendola i QSO devono tornare, non sparire di nuovo perché in rete risultano cancellati
         LogBackup.Copy(FilePath, dir, "svuotato", DateTime.UtcNow, share: false);
         var copy = LogBackup.Copies(FilePath, dir, "svuotato").FirstOrDefault() ?? throw new IOException("il log non è su disco");
-        int n = new ContestSession(Def, Me, null, copy, readOnly: true).Log.Count;
-        return n == Log.Count ? copy : throw new IOException($"nella copia ci sono {n} QSO su {Log.Count}");
+        var c = new ContestSession(Def, Me, null, copy, readOnly: true);
+        if (c.Log.Count != Log.Count) throw new IOException($"nella copia ci sono {c.Log.Count} QSO su {Log.Count}");
+        return c.Qtcs.Count == Qtcs.Count ? copy : throw new IOException($"nella copia ci sono {c.Qtcs.Count} QTC su {Qtcs.Count}");
+    }
+
+    /// <summary>CLEARLOG: toglie tutti i QSO e i QTC. Prima va fatta la copia (<see cref="CopyBeforeClear"/>).</summary>
+    /// <param name="deleted">Chiamata a ogni QSO tolto, per dirlo alle altre postazioni; i QTC li segue già chi ascolta <see cref="Changed"/>.</param>
+    public void Clear(Action<Qso> deleted)
+    {
+        if (Refuse()) return;
+        foreach (var q in Log.ToList()) { Delete(q.Id); deleted(q); }
+        foreach (var t in Qtcs.ToList()) DeleteQtc(t.Id);
     }
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud). Restituisce null se è riuscita, altrimenti l'errore.</summary>

@@ -126,6 +126,30 @@ public class QsoShareTests
         Assert.Contains("non c'è più", QsoEdit.Conflict(opened, Now()));
     });
 
+    /// <summary>CLEARLOG nel WAE: spariscono anche i QTC, e le altre postazioni lo sanno; nella copia ci sono tutti e due.</summary>
+    [Fact]
+    public void ClearLog_RemovesTheQtcsToo_Everywhere() => With((open, _) =>
+    {
+        var s = open("a.yalog"); s.Add(Q("K1ABC", 0)); s.Add(Q("K2ABC", 10));
+        using var link = new PeerLink(new PeerLinkOptions { Station = "RUN", IsMaster = true, Port = 0 });
+        var qtcs = new QtcShare(link, () => s.Qtcs, s.AddQtc, s.UpdateQtc, s.DeleteQtc);
+        s.Changed += qtcs.LocalChanged;                                       // AppServices.StartQtcShare
+        var mult = new PeerQtcLog("MULT");
+        foreach (var c in new[] { "DL1AA", "DL2AA" }) s.AddQtc(new Qtc { TimeUtc = T0, Band = "20", SenderCall = "K1ABC", ReceiverCall = "IK8ZZZ", Group = "1/2", QsoCall = c, QsoTime = "1300", QsoNr = "1" });
+        foreach (var r in link.Log.Qtcs.Snapshot()) mult.Apply(r);
+        Assert.Equal(2, mult.Count);
+        var gone = new List<string>();
+        var copy = s.CopyBeforeClear(); s.Clear(q => gone.Add(q.Call));
+        Assert.Empty(s.Log); Assert.Empty(s.Qtcs); Assert.Equal(new[] { "K1ABC", "K2ABC" }, gone);
+        foreach (var r in link.Log.Qtcs.Snapshot()) mult.Apply(r);
+        Assert.Equal(0, mult.Count);
+        var c2 = open(Path.GetFileName(copy)); Assert.Equal((2, 2), (c2.Log.Count, c2.Qtcs.Count));
+        var back = open("a.yalog"); Assert.Equal((0, 0), (back.Log.Count, back.Qtcs.Count));
+        // la copia non riesce (un QTC rimasto solo in memoria)
+        s.Add(Q("K3ABC", 20)); s.Qtcs.Add(new Qtc { Id = 9, QsoCall = "DL3AA" });
+        Assert.Contains("0 QTC su 1", Assert.Throws<IOException>(() => s.CopyBeforeClear()).Message);
+    });
+
     /// <summary>La copia messa al posto del log: i numeri nuovi non si confondono con quelli che la rete conosce già.</summary>
     [Fact]
     public void AnOlderLogPutBack_KeepsTheNewQsosApart() => With((open, dir) =>

@@ -1129,12 +1129,35 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
+    readonly TxQueue<string> _afskQ = new();
+
+    /// <summary>In FSK la coda la tiene il keyer; in AFSK un tasto premuto durante un messaggio aspetta la fine, non lo taglia.</summary>
     async Task SendRtty(string text)
     {
-        int gen = Volatile.Read(ref _txGen);
-        // a capo prima e dopo (di serie, come MMTTY e i programmi da contest); {CR} nella macro = a capo dove si vuole
+        if (_fsk != null || _s.RttyTx != "afsk") { await SendRttyNow(text).ConfigureAwait(false); return; }
+        if (!_afskQ.Enter(text)) return;
+        for (string? t = text; t != null; t = _afskQ.Leave())
+            try
+            {
+                // testo scritto in diretta ancora aperto: si chiude dopo l'ultimo carattere, poi parte il messaggio
+                int gen = Volatile.Read(ref _txGen);
+                if (_live) { RttyLiveFinish(); while (_live && gen == Volatile.Read(ref _txGen)) await Task.Delay(20).ConfigureAwait(false); }
+                if (gen == Volatile.Read(ref _txGen)) await SendRttyNow(t).ConfigureAwait(false);
+            }
+            catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
+    }
+
+    /// <summary>A capo prima e dopo (di serie, come MMTTY e i programmi da contest); {CR} nella macro = a capo dove si vuole.</summary>
+    string RttyPayload(string text)
+    {
         text = text.Replace("{CR}", "\n", StringComparison.OrdinalIgnoreCase);
-        var payload = _s.RttyAutoCrLf ? "\n" + text + " \n" : text + " ";
+        return _s.RttyAutoCrLf ? "\n" + text + " \n" : text + " ";
+    }
+
+    async Task SendRttyNow(string text)
+    {
+        int gen = Volatile.Read(ref _txGen);
+        var payload = RttyPayload(text);
         if (!await TxGate().ConfigureAwait(false)) return;
         bool liveRtty = HookEcho() && _fsk != null;
         _txEchoLive = false;
@@ -1158,10 +1181,9 @@ public sealed partial class AppServices : IDisposable
                 return;
             }
             const int rate = 48000;
-            float[] samples;
-            try
+            float[] Afsk(string p)
             {
-                samples = RttyEngine.TxAfsk(payload, rate, _s.RttyMark, _s.RttyMark + _s.RttyShift);
+                var samples = RttyEngine.TxAfsk(p, rate, _s.RttyMark, _s.RttyMark + _s.RttyShift);
                 // AFSK: prima dei caratteri la nota del mark per il ritardo RTTY, così chi riceve si aggancia e non perde le prime lettere
                 int lead = Math.Clamp(_s.RttyLeadMs, 0, 2000) * rate / 1000;
                 if (lead > 0)
@@ -1171,12 +1193,23 @@ public sealed partial class AppServices : IDisposable
                     idle.CopyTo(all, 0); samples.CopyTo(all, idle.Length);
                     samples = all;
                 }
+                return samples;
             }
+            float[] head;
+            try { head = Afsk(payload); }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
             // AFSK: l'eco segue i tempi della trasmissione (ritardi del PTT, nota del mark, 7,5 bit per carattere)
             var echo = EchoByTimeAsync(payload, _s.PttLeadMs + Math.Clamp(_s.RttyLeadMs, 0, 2000) + 100, 7.5 / 45.45, gen);
-            await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
+            async Task EchoAfter(Task before, string p) { await before.ConfigureAwait(false); await EchoByTimeAsync(p, Math.Clamp(_s.RttyLeadMs, 0, 2000) + 50, 7.5 / 45.45, gen).ConfigureAwait(false); }
+            await PlayWithPtt(head, rate, gen, () =>
+            {
+                // tasti premuti intanto: uno dopo l'altro col PTT chiuso, come in fonia
+                if (gen != Volatile.Read(ref _txGen) || _afskQ.Next() is not { } t) return null;
+                var p = RttyPayload(t); var a = Afsk(p);
+                echo = EchoAfter(echo, p);
+                return (a, rate);
+            }).ConfigureAwait(false);
             await echo.ConfigureAwait(false);
         }
         catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
@@ -1188,14 +1221,26 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>
     /// Trasmette l'audio col PTT chiuso. <paramref name="next"/> dà il messaggio seguente in coda (fonia, come WavPTT):
-    /// 50 ms di pausa e il PTT resta chiuso.
+    /// 50 ms di pausa e il PTT resta chiuso. Un messaggio alla volta (la scheda audio è una sola): chi arriva mentre un altro è
+    /// in aria aspetta che finisca; ESC, o <paramref name="stop"/>, lo toglie anche dall'attesa.
     /// </summary>
-    async Task PlayWithPtt(float[] samples, int rate, int gen = -1, Func<(float[] s, int rate)?>? next = null)
+    async Task PlayWithPtt(float[] samples, int rate, int gen = -1, Func<(float[] s, int rate)?>? next = null, CancellationToken stop = default)
     {
-        if (gen >= 0 && gen != Volatile.Read(ref _txGen)) return;   // ESC premuto mentre si preparava il messaggio
-        _txCts?.Cancel();
-        var cts = _txCts = new CancellationTokenSource();
+        var cts = CancellationTokenSource.CreateLinkedTokenSource(stop);
         bool Stopped() => cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen));
+        try { await _audioTurn.WaitAsync(stop).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
+        try
+        {
+            _txCts = cts;
+            if (!Stopped()) await PlayTurn(samples, rate, next, cts, Stopped).ConfigureAwait(false);   // ESC premuto mentre si preparava o aspettava
+        }
+        finally { _audioTurn.Release(); }
+    }
+
+    readonly SemaphoreSlim _audioTurn = new(1, 1);
+
+    async Task PlayTurn(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> Stopped)
+    {
         if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped).ConfigureAwait(false); return; }
         try
         {
@@ -1313,8 +1358,7 @@ public sealed partial class AppServices : IDisposable
                     {
                         const int rate = 48000;
                         int gen = Volatile.Read(ref _txGen);
-                        using var reg = cts.Token.Register(() => { try { RttyEngine.StopPlaying(); } catch { } _txCts?.Cancel(); });
-                        await PlayWithPtt(Tone(_s.RttyMark, dur.TotalSeconds, rate), rate, gen).ConfigureAwait(false);
+                        await PlayWithPtt(Tone(_s.RttyMark, dur.TotalSeconds, rate), rate, gen, null, cts.Token).ConfigureAwait(false);
                     }
                     return;
                 }
@@ -1360,7 +1404,7 @@ public sealed partial class AppServices : IDisposable
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
-        _voiceQ.Clear();
+        _voiceQ.Clear(); _afskQ.Clear();
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
         Safe(() => _fsk?.Abort());

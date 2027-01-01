@@ -380,12 +380,8 @@ public sealed class SpotPanel : UserControl
         // filtri (menu «Filtri»): tolgono gli spot dalla vista, ma per gli spazi liberi contano tutti. Solo con un filtro acceso serve
         // lo stato di tutta la banda; altrimenti lo chiede la vista per gli spot che disegna
         bool filtered = svc?.BandmapFilter().IsActive == true;
-        var items = all;
-        if (filtered)
-        {
-            var visible = svc!.SpotVisibility();
-            items = all.Where(s => { var st = svc.SpotStatus(s, out _, out var pts); return visible(s, st, pts); }).ToList();
-        }
+        bool more = false;
+        var items = filtered ? svc!.FilterSpots(all, out more) : all;
         int hiddenCount = all.Count - items.Count;
         // voci viste sul panadapter: senza nominativo, i filtri non le riguardano
         var voices = svc?.SsbItems(band).ToList() ?? new();
@@ -398,6 +394,7 @@ public sealed class SpotPanel : UserControl
             : svc?.ClusterConfigured == true ? "Cluster non collegato (in collegamento…)."
             : "Cluster non collegato: Impostazioni › Rete.";
         _view.InvalidateVisual();
+        if (more) RenderSoon();
     }
 }
 

@@ -18,6 +18,7 @@ public sealed class SpotBook<T> where T : class
     readonly Func<T, SpotPlace> _place;
     readonly Func<T, double, T> _at;
     readonly List<T> _all = new();
+    Dictionary<string, List<T>>? _byCall = new();   // null = da rifare
     DateTime _swept;
 
     /// <param name="at">Copia dello spot con un'altra frequenza.</param>
@@ -25,19 +26,29 @@ public sealed class SpotBook<T> where T : class
 
     public IReadOnlyList<T> Items => _all;
     public int Count => _all.Count;
-    public int RemoveAll(Predicate<T> match) => _all.RemoveAll(match);
+    public int RemoveAll(Predicate<T> match) { int n = _all.RemoveAll(match); if (n > 0) _byCall = null; return n; }
 
     /// <summary>Spot nuovo. Con <paramref name="onePlace"/> un posto solo per stazione, banda e modo (<see cref="OneSpot"/>);
     /// altrimenti sostituisce solo quello alla stessa frequenza.</summary>
     public void Add(T s, bool onePlace)
     {
-        var call = _call(s); var p = _place(s);
-        var same = _all.Where(x => _call(x) == call).ToList();
+        var p = _place(s);
+        _byCall ??= _all.GroupBy(_call).ToDictionary(g => g.Key, g => g.ToList());
+        if (!_byCall.TryGetValue(_call(s), out var mine)) _byCall[_call(s)] = mine = new();
+        var same = mine.ToList();
         List<int> gone; double khz = p.FreqKHz; bool add = true;
         if (onePlace) (add, khz, gone) = OneSpot.Merge(same.Select(_place).ToList(), p);
         else gone = Enumerable.Range(0, same.Count).Where(i => Math.Abs(_place(same[i]).FreqKHz - p.FreqKHz) < OneSpot.SameKHz).ToList();
-        if (gone.Count > 0) { var set = gone.Select(i => same[i]).ToList(); _all.RemoveAll(x => set.Any(g => ReferenceEquals(g, x))); }
-        if (add) _all.Add(khz == p.FreqKHz ? s : _at(s, khz));
+        foreach (var i in gone)
+        {
+            var g = same[i];
+            mine.RemoveAll(x => ReferenceEquals(x, g));
+            int at = _all.FindIndex(x => ReferenceEquals(x, g));
+            if (at >= 0) _all.RemoveAt(at);
+        }
+        if (!add) return;
+        if (khz != p.FreqKHz) s = _at(s, khz);
+        _all.Add(s); mine.Add(s);
     }
 
     /// <summary>Toglie gli spot scaduti, tutti insieme e non più di una volta al minuto: chi mostra gli spot guarda comunque l'età.</summary>
@@ -45,7 +56,7 @@ public sealed class SpotBook<T> where T : class
     {
         if (now - _swept < TimeSpan.FromMinutes(1) && now >= _swept) return 0;
         _swept = now;
-        return _all.RemoveAll(x => now - _place(x).Time >= keep(x));
+        return RemoveAll(x => now - _place(x).Time >= keep(x));
     }
 }
 
@@ -55,22 +66,46 @@ public sealed class SpotBook<T> where T : class
 /// </summary>
 public sealed class SpotMemo<TKey, TState, TValue> where TKey : notnull
 {
-    readonly Dictionary<TKey, (TValue Value, DateTime Until)> _by = new();
+    readonly Dictionary<TKey, (TValue Value, long Turn, DateTime Until)> _by = new();
     TState? _state;
+    long _turn;
+
+    void Check(TState state, DateTime now)
+    {
+        if (EqualityComparer<TState>.Default.Equals(_state!, state)) return;
+        _state = state; _turn++;
+        foreach (var k in _by.Where(x => now - x.Value.Until > TimeSpan.FromMinutes(5)).Select(x => x.Key).ToList()) _by.Remove(k);
+    }
 
     public TValue Get(TKey key, TState state, DateTime now, Func<TKey, TValue> make)
     {
         lock (_by)
         {
-            if (!EqualityComparer<TState>.Default.Equals(_state!, state) || _by.Count > 20000) { _by.Clear(); _state = state; }
-            else if (_by.TryGetValue(key, out var v) && now < v.Until) return v.Value;
+            Check(state, now);
+            if (_by.Count > 20000) _by.Clear();   // solo per la memoria: si ricalcola
+            if (_by.TryGetValue(key, out var v) && v.Turn == _turn && now < v.Until) return v.Value;
         }
         var made = make(key);
         lock (_by)
-            if (EqualityComparer<TState>.Default.Equals(_state!, state)) _by[key] = (made, now.AddSeconds(15 + (key.GetHashCode() & 0xF)));
+            if (EqualityComparer<TState>.Default.Equals(_state!, state)) _by[key] = (made, _turn, now.AddSeconds(15 + (key.GetHashCode() & 0xF)));
         return made;
     }
 
+    /// <summary>L'ultimo risultato noto, anche vecchio (<paramref name="fresh"/> falso); falso se non è mai stato calcolato.</summary>
+    public bool TryLast(TKey key, TState state, DateTime now, out TValue value, out bool fresh)
+    {
+        lock (_by)
+        {
+            Check(state, now);
+            bool known = _by.TryGetValue(key, out var v);
+            value = v.Value; fresh = known && v.Turn == _turn && now < v.Until;
+            return known;
+        }
+    }
+
     /// <summary>È arrivato qualcosa di nuovo su questi spot: si ricalcolano.</summary>
-    public void Forget(Predicate<TKey> match) { lock (_by) foreach (var k in _by.Keys.Where(k => match(k)).ToList()) _by.Remove(k); }
+    public void Forget(Predicate<TKey> match) { lock (_by) foreach (var k in _by.Keys.Where(k => match(k)).ToList()) _by[k] = _by[k] with { Turn = -1 }; }
+
+    /// <summary>Altro contest: niente di quello che si sapeva vale ancora.</summary>
+    public void Clear() { lock (_by) _by.Clear(); }
 }

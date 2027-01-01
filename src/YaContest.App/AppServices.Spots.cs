@@ -171,8 +171,31 @@ public sealed partial class AppServices
 
     LookState Looks()
     {
-        if (!ReferenceEquals(_lookSession, _w.Session) && (_lookSession = _w.Session) is { } session) session.Changed += () => Interlocked.Increment(ref _lookLog);
+        if (!ReferenceEquals(_lookSession, _w.Session))
+        {
+            _spotStatus.Clear(); _spotTexts.Clear();
+            if ((_lookSession = _w.Session) is { } session) session.Changed += () => Interlocked.Increment(ref _lookLog);
+        }
         return new(_lookSession, Volatile.Read(ref _lookLog), _hintGen, _w.CurrentMode);
+    }
+
+    /// <summary>
+    /// Spot che passano i filtri. Rivalutare tutta la banda dopo un QSO può voler dire centinaia di calcoli: ogni volta se ne fanno per
+    /// 40 ms al massimo, per gli altri vale l'ultimo stato noto (<paramref name="more"/>: c'è ancora da fare, si ridisegna fra poco).
+    /// </summary>
+    internal List<SpotItem> FilterSpots(List<SpotItem> spots, out bool more)
+    {
+        var visible = SpotVisibility(); var state = Looks(); var now = DateTime.UtcNow;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var res = new List<SpotItem>(); more = false;
+        foreach (var s in spots)
+        {
+            bool known = _spotStatus.TryLast(s, state, now, out var v, out var fresh);
+            if (!fresh && sw.ElapsedMilliseconds < 40) { v.Status = SpotStatus(s, out _, out v.Points); known = true; }
+            else if (!fresh) more = true;
+            if (known && visible(s, v.Status, v.Points)) res.Add(s);
+        }
+        return res;
     }
 
     /// <summary>È arrivato uno spot: si rivalutano quelli della stessa stazione, e se è già collegata la band map la segue.</summary>

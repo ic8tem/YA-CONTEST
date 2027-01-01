@@ -82,6 +82,23 @@ public class SpotBookTests
         m.Forget(s => s.Call == spots[5].Call); All(1, 11); Assert.Equal(1001, n);
         All(2, 12); Assert.Equal(2001, n);                     // QSO nuovo nel log: tutto
         All(2, 45); Assert.Equal(3001, n);                     // dopo mezzo minuto comunque
+        // l'ultimo risultato resta a disposizione anche quando è da rifare
+        Assert.True(m.TryLast(spots[7], 2, T.AddSeconds(46), out var v, out var fresh)); Assert.True(fresh); Assert.Equal(spots[7].Call, v);
+        Assert.True(m.TryLast(spots[7], 3, T.AddSeconds(46), out v, out fresh)); Assert.False(fresh); Assert.Equal(spots[7].Call, v);
+        m.Clear(); Assert.False(m.TryLast(spots[7], 3, T.AddSeconds(46), out _, out _));
+        Assert.Equal(3001, n);
+    }
+
+    [Fact]   // l'indice per nominativo regge anche dopo le cancellazioni
+    public void RemoveThenAdd_StillOnePlace()
+    {
+        var b = Book();
+        b.Add(new("P29XX", 14012, T), true); b.Add(new("DL1ABC", 14020, T), true); b.Add(new("P29XX", 21012, T), true);
+        Assert.Equal(1, b.RemoveAll(x => x.Call == "DL1ABC"));
+        b.Add(new("P29XX", 14027, T.AddMinutes(1)), true);
+        Assert.Equal(new[] { 21012.0, 14027 }, b.Items.Select(x => x.KHz));
+        b.Add(new("DL1ABC", 14021, T), true); b.Add(new("DL1ABC", 14030, T.AddMinutes(1)), true);
+        Assert.Equal(3, b.Count);
     }
 
     static string Root() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }

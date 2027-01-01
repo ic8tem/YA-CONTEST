@@ -33,16 +33,16 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
-    /// <summary>Avviso «paese sconosciuto: controlla il nominativo» nella riga e nei QSO da rivedere.</summary>
-    public bool UnknownCountryWarn { get; set; } = true;
-    /// <summary>Avviso «già collegato come IK1ABC» scrivendo IK1ABC/P (/QRP, /M, /A) e viceversa.</summary>
-    public bool CallVariantWarn { get; set; } = true;
     /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
     public string IncompleteQso { get; set; } = "warn";
     /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
     public bool CatLostWarn { get; set; } = true;
     /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>
     public string RigDataMeans { get; set; } = "contest";
+    /// <summary>Avviso «paese sconosciuto: controlla il nominativo» nella riga e nei QSO da rivedere.</summary>
+    public bool UnknownCountryWarn { get; set; } = true;
+    /// <summary>Avviso «già collegato come IK1ABC» scrivendo IK1ABC/P (/QRP, /M, /A) e viceversa.</summary>
+    public bool CallVariantWarn { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
@@ -312,9 +312,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
     public bool AutoUpdateDatabases { get; set; } = true;
     public DateTime? LastDbUpdate { get; set; }
-    /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
+    /// <summary>«Aggiornamento automatico»: all'avvio e ogni 6 ore cerca una versione nuova del programma su GitHub. Spento: nessun controllo, nessuno scaricamento.</summary>
     public bool AutoCheckAppUpdates { get; set; } = true;
-    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma (Windows e cartelle portatili; con apt ci pensa il sistema).</summary>
+    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma; spento, avvisa e chiede. Vale con AutoCheckAppUpdates acceso.</summary>
     public bool AppUpdateAuto { get; set; } = true;
     /// <summary>Anche le versioni di prova (prerelease), oltre a quelle stabili.</summary>
     public bool AppUpdatePrereleases { get; set; }

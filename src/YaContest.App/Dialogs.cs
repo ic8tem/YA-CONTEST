@@ -445,11 +445,11 @@ public sealed partial class RadioDialog : FormDialog
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
         _autoRun = Row("Run/S&P automatico", new CheckBox { IsChecked = s.AutoRunSp, Content = "F1 mette in RUN, girando il VFO via dal CQ si passa in S&P" },
             "Solo in HF. Ctrl+Q, o un clic sul segno «CQ» nella band map, riporta alla frequenza di CQ.");
+        _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
+            "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
         _unkCty = Row("Paese sconosciuto", new CheckBox { IsChecked = s.UnknownCountryWarn, Content = "Avvisa se cty.dat non conosce il nominativo" },
             "Il paese giusto si dà col tasto destro sul QSO o sullo spot: «… è di…».");
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
-        _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
-            "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda QSO B4 (F6).");
         _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
@@ -854,6 +854,7 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec;
+    readonly CheckBox _updOn, _updAuto;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
@@ -943,6 +944,13 @@ public sealed class NetworkDialog : FormDialog
             finally { now.IsEnabled = true; }
         };
         Row("Ultimo invio", new StackPanel { Spacing = 4, Children = { stTxt, now } }, "«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.");
+        Section("Aggiornamento automatico");
+        _updOn = Row("Aggiornamento automatico", new CheckBox { IsChecked = s.AutoCheckAppUpdates, Content = "Cerca da solo le versioni nuove di YA-CONTEST" },
+            "All'avvio e ogni 6 ore. Spento: nessun controllo e nessuno scaricamento; resta Aiuto › Aggiornamenti del programma › Controlla adesso.");
+        _updAuto = Row("Versione nuova", new CheckBox { IsChecked = s.AppUpdateAuto, IsEnabled = s.AutoCheckAppUpdates, Content = "Scaricala e installala quando chiudo il programma" },
+            "Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.");
+        _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
+        Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
         Section("Backup");
         _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
         Section("Club Log");
@@ -1023,6 +1031,7 @@ public sealed class NetworkDialog : FormDialog
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
+        _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true;
         _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();

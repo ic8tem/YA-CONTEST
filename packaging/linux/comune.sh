@@ -18,6 +18,8 @@ albero() {
   cp -a "$src"/. "$pkg/opt/ya-contest/"
   rm -f "$pkg/opt/ya-contest/portable.txt" "$pkg/opt/ya-contest/portable.txt.esempio"
   chmod 755 "$pkg/opt/ya-contest/YA-CONTEST" "$pkg/opt/ya-contest/YA-CONTEST-VHF"
+  # installa da solo la versione nuova alla chiusura del programma, con la password chiesta dal sistema (pkexec)
+  cp "$here/aggiorna-pacchetto" "$pkg/opt/ya-contest/"; chmod 755 "$pkg/opt/ya-contest/aggiorna-pacchetto"
   ln -s /opt/ya-contest/YA-CONTEST "$pkg/usr/bin/ya-contest"
   ln -s /opt/ya-contest/YA-CONTEST-VHF "$pkg/usr/bin/ya-contest-vhf"
   cp "$root/src/YaContest.App/Assets/Icon/icon-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/ya-contest.png"

@@ -12,7 +12,7 @@ public partial class MainWindow
 {
     readonly TextBlock _pauseNote = Ui.Text("", 12, true, "YaBarText"), _bandNote = Ui.Text("", 12, true, "YaBarText");
     readonly PauseGuard _pauseGuard = new();
-    (string File, string Band, Mode Mode) _place;
+    (string File, string Band, Mode Mode) _timesPlace;
 
     /// <summary>Ogni secondo, e subito a un cambio di banda da qualunque parte arrivi (tasti, clic, manopola della radio).</summary>
     public void TimesTick()
@@ -30,9 +30,9 @@ public partial class MainWindow
 
         // avviso solo quando ci si sposta, mai all'apertura del log; la radio va dove vuole l'operatore
         var place = (_session?.FilePath ?? "", CurrentBand, _mode);
-        if (place == _place) return;
-        bool opened = place.Item1 != _place.File;
-        _place = place;
+        if (place == _timesPlace) return;
+        bool opened = place.Item1 != _timesPlace.File;
+        _timesPlace = place;
         if (opened || !_s.BandTimeNotes) return;
         var w = band?.Warning(CurrentBand, _mode, now);
         if (w == null && Services?.BandPausedUntil(CurrentBand, now) is { } until) w = $"{BandTimes.Name(CurrentBand)}: sessione finita, si torna alle {until:HH:mm} UTC";

@@ -1,5 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Nominativi in attesa (call stacking) nei contest RTTY: chi ha risposto al CQ mentre si lavorava un altro.
+// Nominativi in attesa (call stacking): chi ha risposto al CQ mentre si lavorava un altro.
+using YaContest.Core.Model;
+
 namespace YaContest.Core.Contest;
 
 /// <summary>
@@ -71,5 +73,20 @@ public sealed class CallStack
         if (_calls.Count == 0 || Math.Abs(freqKHz - _freqKHz) <= MaxMoveKHz) return false;
         _calls.Clear();
         return true;
+    }
+
+    Mode _mode;
+    bool _run;
+
+    /// <summary>
+    /// Da chiamare a ogni cambio della radio: la coda vale su questa frequenza, in questo modo e finché si chiama CQ. Restituisce
+    /// perché è stata vuotata, null se non è successo niente.
+    /// </summary>
+    public string? Check(double freqKHz, Mode mode, bool run)
+    {
+        var why = _calls.Count == 0 ? null : Moved(freqKHz) ? "Frequenza cambiata" : mode != _mode ? "Modo cambiato" : _run && !run ? "S&P" : null;
+        _mode = mode; _run = run;
+        if (why != null) _calls.Clear();
+        return why;
     }
 }

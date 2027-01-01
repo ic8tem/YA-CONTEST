@@ -1,6 +1,8 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Text.Json;
 using YaContest.Core.Model;
+using MacroActions = YaContest.Core.Contest.MacroActions;
+using MacroSeries = YaContest.Core.Contest.MacroSeries;
 
 namespace YaContest.App;
 
@@ -36,6 +38,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
+    /// <summary>CW in RUN con nominativi in attesa: un messaggio solo chiude il QSO e chiama il prossimo («DL1ABC TU NOW OK2XYZ 5NN 124»).</summary>
+    public bool CwTuNow { get; set; }
     /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
     public string IncompleteQso { get; set; } = "warn";
     /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
@@ -449,6 +453,13 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public Dictionary<string, string> Macros { get; set; } = new();
     // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
     public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
+
+    // serie S&P facoltativa: «SP.CW.F2», «SP.RTTY.F2», «SP.F2»; un tasto vuoto è quello di RUN
+    /// <summary>Macro CW o RTTY in uso.</summary>
+    public string MacroFor(string group, int k, bool run) => Macros.GetValueOrDefault(MacroSeries.Key($"{group}.F{k}", run, x => !string.IsNullOrWhiteSpace(Macros.GetValueOrDefault(x)))) ?? "";
+    /// <summary>Numero del tasto vocale in uso (oltre 100 = versione S&amp;P), per <see cref="VoiceFor"/> e PlayVoice.</summary>
+    public int VoiceKey(int k, bool run) => !run && VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } ? k + MacroSeries.SpVoice : k;
+    public VoiceMessage? VoiceFor(int k) => Voice.GetValueOrDefault(MacroSeries.VoiceName(k));
     // Fonia come in WavPTT: volume logaritmico 0..100 (1000^(v/100)), filtro, compressore, ritardo PTT → voce
     public int VoiceVolume { get; set; } = 1;          // ×1: il file così com'è
     public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
@@ -570,15 +581,24 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             OnlineScore = os; StartupNotice = notice;
             ScoreUpload = false; ScoreServers = new();
         }
+        if (SettingsVersion < 3)
+        {
+            // F6 «?» e F7 «QSO B4» (prima al contrario): solo dove i due tasti sono ancora quelli di serie
+            static bool Old(VoiceMessage v, string label) => v.Label == label && v.Text.Length == 0 && v.WavPath.Length == 0 && !v.Composed;
+            MacroActions.SwapIfDefault(Macros, "CW.F6", "CW.F7", t => t == "QSO B4", t => t == "?");
+            if (MacroActions.SwapIfDefault(Macros, "RTTY.F6", "RTTY.F7", t => t == "QSO B4 TU", t => t == "AGN?")) Macros["RTTY.F6"] = "?";
+            MacroActions.SwapIfDefault(Voice, "F6", "F7", v => Old(v, "QSO B4"), v => Old(v, "?"));
+            SettingsVersion = 3;
+        }
         void D(string k, string v) { if (!Macros.ContainsKey(k)) Macros[k] = v; }
         // Run (CW / RTTY) — variabili come N1MM: * mio call, ! suo call, # progressivo, {EXCH} scambio
         D("CW.F1", "CQ TEST * * TEST"); D("CW.F2", "{EXCH}"); D("CW.F3", "TU *"); D("CW.F4", "*"); D("CW.F5", "!");
-        D("CW.F6", "QSO B4"); D("CW.F7", "?"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *"); D("CW.F13", "R");
+        D("CW.F6", "?"); D("CW.F7", "QSO B4"); D("CW.F8", "AGN"); D("CW.F9", "NR?"); D("CW.F10", "{SPOT}"); D("CW.F11", "{WIPE}"); D("CW.F12", "QRZ? *"); D("CW.F13", "R");
         D("CW.F14", "AGN {N}"); D("CW.F15", "QTC NR AGN"); D("CW.F16", "ALL AGN"); D("CW.F17", "QRV"); D("CW.F18", "QRV QTC?");
         D("RTTY.F14", "AGN {N} AGN {N}"); D("RTTY.F15", "HEADER AGN HEADER AGN"); D("RTTY.F16", "ALL AGN ALL AGN"); D("RTTY.F17", "QRV QRV"); D("RTTY.F18", "R U QRV BK"); D("RTTY.F19", "QSL?? BK DE * K");
         D("RTTY.F1", "CQ TEST * * TEST"); D("RTTY.F2", "! {EXCH} {EXCH} !"); D("RTTY.F3", "TU * TEST"); D("RTTY.F4", "* *"); D("RTTY.F5", "!");
-        D("RTTY.F6", "QSO B4 TU"); D("RTTY.F7", "AGN?"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
-        string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "QSO B4", "?", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
+        D("RTTY.F6", "?"); D("RTTY.F7", "QSO B4 TU"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
+        string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "?", "QSO B4", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
         for (int i = 1; i <= 12; i++)
             if (!Voice.ContainsKey($"F{i}")) Voice[$"F{i}"] = new VoiceMessage { Label = labels[i - 1] };
     }
@@ -591,4 +611,7 @@ public sealed class VoiceMessage
     public string WavPath { get; set; } = "";
     /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
     public bool Composed { get; set; }
+    /// <summary>Niente da mandare né da registrare: in S&amp;P vale il messaggio di RUN.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsEmpty => WavPath.Trim().Length == 0 && Text.Trim().Length == 0 && !Composed;
 }

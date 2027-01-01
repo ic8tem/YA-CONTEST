@@ -397,7 +397,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
-    readonly CheckBox _autoRun, _clearQsy, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -443,6 +443,8 @@ public sealed partial class RadioDialog : FormDialog
         Section("Tasto Invio");
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
+        _tuNow = Row("Nominativi in attesa in CW", new CheckBox { IsChecked = s.CwTuNow, Content = "Invio chiude il QSO e chiama il prossimo in un messaggio solo" },
+            "In RUN, Alt+A mette in attesa il nominativo scritto: registrato il QSO, il prossimo va da solo nel campo.\nAcceso: «DL1ABC TU NOW OK2XYZ 5NN 124». Spento: parte il solito TU e al prossimo rispondi tu con Invio. In RTTY il messaggio unico c'è sempre, in fonia mai.");
         _autoRun = Row("Run/S&P automatico", new CheckBox { IsChecked = s.AutoRunSp, Content = "F1 mette in RUN, girando il VFO via dal CQ si passa in S&P" },
             "Solo in HF. Ctrl+Q, o un clic sul segno «CQ» nella band map, riporta alla frequenza di CQ.");
         _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
@@ -451,7 +453,7 @@ public sealed partial class RadioDialog : FormDialog
             "Il paese giusto si dà col tasto destro sul QSO o sullo spot: «… è di…».");
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
-            "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda QSO B4 (F6).");
+            "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
@@ -738,7 +740,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
-        _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
+        _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
@@ -1065,7 +1067,8 @@ public sealed class MacroDialog : FormDialog
     static int CompDb(int index) => index <= 0 ? 0 : 1 + 2 * index;
 
     /// <param name="group">CW, RTTY o SSB: la finestra si apre su quel tasto (tasto destro sul pulsante della macro).</param>
-    public MacroDialog(Settings s, string? group = null, int key = 0) : base("Macro e messaggi vocali", 860, 760)
+    /// <param name="run">Falso: sulla versione S&amp;P di quel tasto.</param>
+    public MacroDialog(Settings s, string? group = null, int key = 0, bool run = true) : base("Macro e messaggi vocali", 860, 760)
     {
         _s = s;
         foreach (var g in new[] { "CW", "RTTY" })
@@ -1078,6 +1081,12 @@ public sealed class MacroDialog : FormDialog
                 _live = Row("Riquadro del testo libero", new CheckBox { IsChecked = s.RttyLiveTyping, Content = "Trasmetti mentre scrivo" },
                     "Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.");
             for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
+            Section($"Macro {g} in S&P  ·  facoltative: vuoto = lo stesso messaggio di RUN");
+            for (int i = 1; i <= 12; i++)
+            {
+                var tb = _t[$"{MacroSeries.Sp}{g}.F{i}"] = Row($"{g} S&P F{i}", Tb(s.Macros.GetValueOrDefault($"{MacroSeries.Sp}{g}.F{i}")));
+                tb.Watermark = s.Macros.GetValueOrDefault($"{g}.F{i}");
+            }
         }
 
         Section("Fonia (SSB) come in WavPTT: un file WAV per tasto; premuto durante la trasmissione va in coda (50 ms, PTT chiuso); Esc interrompe");
@@ -1090,9 +1099,11 @@ public sealed class MacroDialog : FormDialog
         _compDb = Row("Compressore", Combo(CompNames, CompNames[CompIndex(s.VoiceCompDb)]), "2:1: i picchi più forti scendono di quei dB, poi altrettanti dB di recupero (più potenza media).");
         _lead = Row("Ritardo PTT → voce (ms)", Num(s.VoiceLeadMs, 0, 300), "Attesa tra la chiusura del PTT e l'inizio del messaggio, per non tagliare la prima sillaba.");
 
+        foreach (var pre in new[] { "", MacroSeries.Sp })
         for (int i = 1; i <= 12; i++)
         {
-            var v = s.Voice.GetValueOrDefault($"F{i}") ?? new VoiceMessage();
+            if (pre.Length > 0 && i == 1) Section("Fonia (SSB) in S&P  ·  facoltativi: senza file WAV vale il messaggio di RUN");
+            var v = s.Voice.GetValueOrDefault(pre + $"F{i}") ?? new VoiceMessage();
             var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
             var lab = new TextBox { Text = v.Label, Width = 100, Watermark = "Etichetta" };
             var txt = new TextBox { Text = v.Text, Width = 120, Watermark = "Testo" };
@@ -1132,8 +1143,8 @@ public sealed class MacroDialog : FormDialog
             ToolTip.SetTip(stop, "Ferma l'ascolto");
             stop.Click += (_, _) => AppServices.StopPreview();
             p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp); p.Children.Add(log);
-            _v[$"F{i}"] = (lab, txt, wav, comp);
-            Row($"SSB F{i}", p);
+            _v[pre + $"F{i}"] = (lab, txt, wav, comp);
+            Row(pre.Length > 0 ? $"SSB S&P F{i}" : $"SSB F{i}", p);
         }
         var openVoice = new Button { Content = "Apri la cartella" };
         openVoice.Click += (_, _) =>
@@ -1147,14 +1158,16 @@ public sealed class MacroDialog : FormDialog
         Closed += (_, _) => AppServices.StopPreview();
 
         // aperta dal tasto destro su un pulsante: si va al campo di quel tasto
-        Control? target = group == "SSB" ? (_v.TryGetValue($"F{key}", out var vv) ? vv.wav : null) : _t.GetValueOrDefault($"{group}.F{key}");
+        var series = run ? "" : MacroSeries.Sp;
+        Control? target = group == "SSB" ? (_v.TryGetValue(series + $"F{key}", out var vv) ? vv.wav : null) : _t.GetValueOrDefault($"{series}{group}.F{key}");
         if (target != null)
             Opened += (_, _) => Dispatcher.UIThread.Post(() => { target.BringIntoView(); target.Focus(); }, DispatcherPriority.Background);
     }
     protected override void Apply()
     {
-        foreach (var (k, t) in _t) _s.Macros[k] = t.Text ?? "";
+        foreach (var (k, t) in _t) if (k.StartsWith(MacroSeries.Sp) && string.IsNullOrWhiteSpace(t.Text)) _s.Macros.Remove(k); else _s.Macros[k] = t.Text ?? "";
         foreach (var (k, v) in _v) _s.Voice[k] = new VoiceMessage { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+        foreach (var k in _v.Keys.Where(k => k.StartsWith(MacroSeries.Sp) && _s.Voice[k].IsEmpty)) _s.Voice.Remove(k);
         if (_live != null) _s.RttyLiveTyping = _live.IsChecked == true;
         if (_autoCrLf != null) _s.RttyAutoCrLf = _autoCrLf.IsChecked == true;
         _s.VoiceVolume = (int)_vol.Value; _s.VoiceFilter = Math.Max(0, _filter.SelectedIndex); _s.VoiceCompDb = CompDb(_compDb.SelectedIndex); _s.VoiceLeadMs = (int)(_lead.Value ?? 100);
@@ -1451,10 +1464,11 @@ public sealed class HelpDialog : Window
     static readonly (string Key, string What)[] Rows =
     {
         ("", "INSERIMENTO"),
-        ("Invio (ESM, come N1MM)", "Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = come gli altri (F6 a mano)"),
+        ("Invio (ESM, come N1MM)", "Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = come gli altri (F7, QSO B4, a mano)"),
         ("", "S&P: cursore sul nominativo = mio call (F4); nello scambio completo = scambio (F2) e registra"),
         ("Invio (stile CT/QARTest)", "registra il QSO"),
         ("Ins", "suo call + scambio (stile CT)"),
+        ("tasto destro su F1–F12", "modifica il messaggio; in S&P quello di S&P, facoltativo: vuoto = come in RUN"),
         ("F2 o Ins a campo vuoto", "ripete lo scambio dell'ultimo QSO, a chi chiede «NR?»"),
         ("+", "TU e registra (stile CT)"),
         ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco) o se il messaggio non parte; con lo scambio incompleto avvisa o salva (Impostazioni › Radio › Tasto Invio)"),
@@ -1464,6 +1478,7 @@ public sealed class HelpDialog : Window
         ("Alt+U", "Run / S&P"),
         ("Ctrl+Q", "torna alla frequenza di CQ, in Run"),
         ("Alt+N", "nota del QSO in corso"),
+        ("Alt+A", "in RUN mette in attesa il nominativo scritto e libera il campo; registrato il QSO, il primo in attesa va nel campo"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
@@ -1895,20 +1910,27 @@ public sealed class MacroPopup : Window
 {
     /// <summary>True se si è chiesta la finestra completa.</summary>
     public bool WantAll { get; private set; }
+    /// <summary>Dalla versione S&amp;P si è chiesta quella di RUN.</summary>
+    public bool WantRun { get; private set; }
 
-    public MacroPopup(Settings s, string group, int key)
+    /// <param name="run">Falso: la versione S&amp;P del tasto (vuota = come in RUN).</param>
+    public MacroPopup(Settings s, string group, int key, bool run = true)
     {
+        var pre = run ? "" : MacroSeries.Sp;
+        var id = group == "SSB" ? $"F{key}" : $"{group}.F{key}";
         var name = QtcMsg.Name(key);
-        Title = $"Macro {group} {name}"; SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = $"Macro {group} {name}" + (run ? "" : " — S&P"); SizeToContent = SizeToContent.WidthAndHeight; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var sp = new StackPanel { Margin = new Thickness(14), Spacing = 8, MinWidth = 520 };
-        sp.Children.Add(Ui.Text($"{name} · {group}", 14, true));
+        sp.Children.Add(Ui.Text($"{name} · {group}" + (run ? key <= 12 ? " · RUN" : "" : " · S&P"), 14, true));
+        if (!run) sp.Children.Add(Ui.Text("Messaggio solo per S&P. Vuoto = lo stesso di RUN.", 11, false, "YaMuted"));
         Action save;
         if (group == "SSB")
         {
-            var v = s.Voice.GetValueOrDefault($"F{key}") ?? new VoiceMessage();
-            var lab = new TextBox { Text = v.Label, Watermark = "Etichetta del pulsante" };
-            var wav = new TextBox { Text = v.WavPath, Watermark = "File WAV (copiato nella cartella WAV)" };
+            var v = s.Voice.GetValueOrDefault(pre + id) ?? new VoiceMessage();
+            var rv = run ? null : s.Voice.GetValueOrDefault(id);
+            var lab = new TextBox { Text = v.Label, Watermark = rv?.Label is { Length: > 0 } rl ? "In RUN: " + rl : "Etichetta del pulsante" };
+            var wav = new TextBox { Text = v.WavPath, Watermark = rv?.WavPath is { Length: > 0 } rw ? "In RUN: " + rw : "File WAV (copiato nella cartella WAV)" };
             var browse = new Button { Content = "…" };
             browse.Click += async (_, _) =>
             {
@@ -1936,18 +1958,22 @@ public sealed class MacroPopup : Window
             ToolTip.SetTip(log, "{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)");
             sp.Children.Add(lab); sp.Children.Add(row); sp.Children.Add(log);
             Closed += (_, _) => AppServices.StopPreview();
-            save = () => s.Voice[$"F{key}"] = new VoiceMessage { Label = lab.Text ?? "", Text = MacroActions.SetLog(v.Text, log.IsChecked == true), WavPath = wav.Text ?? "", Composed = v.Composed };
+            save = () =>
+            {
+                var m = new VoiceMessage { Label = lab.Text ?? "", Text = MacroActions.SetLog(v.Text, log.IsChecked == true), WavPath = wav.Text ?? "", Composed = v.Composed };
+                if (!run && m.IsEmpty) s.Voice.Remove(pre + id); else s.Voice[pre + id] = m;
+            };
         }
         else
         {
-            var tb = new TextBox { Text = s.Macros.GetValueOrDefault($"{group}.F{key}") ?? "", FontFamily = Ui.Mono, FontSize = 15 };
+            var tb = new TextBox { Text = s.Macros.GetValueOrDefault(pre + id) ?? "", Watermark = run ? null : "In RUN: " + s.Macros.GetValueOrDefault(id), FontFamily = Ui.Mono, FontSize = 15 };
             sp.Children.Add(tb);
             var hint = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}"
                                + (group == "CW" ? " · < più veloce · > più lento" : " · {CR} = a capo"), 11, false, "YaMuted");
             hint.TextWrapping = TextWrapping.Wrap; hint.MaxWidth = 520;
             sp.Children.Add(hint);
             Opened += (_, _) => { tb.Focus(); tb.CaretIndex = tb.Text?.Length ?? 0; };
-            save = () => s.Macros[$"{group}.F{key}"] = tb.Text ?? "";
+            save = () => { if (!run && string.IsNullOrWhiteSpace(tb.Text)) s.Macros.Remove(pre + id); else s.Macros[pre + id] = tb.Text ?? ""; };
         }
         var ok = new Button { Content = "OK", IsDefault = true, Width = 90 };
         var cancel = new Button { Content = "Annulla", IsCancel = true, Width = 90 };
@@ -1958,7 +1984,24 @@ public sealed class MacroPopup : Window
         var bar = new DockPanel { Margin = new Thickness(0, 6, 0, 0) };
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         right.Children.Add(cancel); right.Children.Add(ok);
-        DockPanel.SetDock(right, Dock.Right); bar.Children.Add(right); bar.Children.Add(all);
+        DockPanel.SetDock(right, Dock.Right); bar.Children.Add(right);
+        var left = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        left.Children.Add(all);
+        if (!run)
+        {
+            var toRun = new Button { Content = "Messaggio di RUN…" };
+            ToolTip.SetTip(toRun, "Modifica quello di RUN, che vale anche in S&P se qui è vuoto");
+            toRun.Click += (_, _) => { save(); s.Save(); WantRun = true; Close(); };
+            left.Children.Add(toRun);
+            if (s.Macros.ContainsKey(pre + id) || group == "SSB" && s.Voice.ContainsKey(pre + id))
+            {
+                var drop = new Button { Content = "Togli la versione S&P" };
+                ToolTip.SetTip(drop, "In S&P il tasto torna a mandare il messaggio di RUN");
+                drop.Click += (_, _) => { if (group == "SSB") s.Voice.Remove(pre + id); else s.Macros.Remove(pre + id); s.Save(); Close(); };
+                left.Children.Add(drop);
+            }
+        }
+        bar.Children.Add(left);
         sp.Children.Add(bar);
         Content = sp;
     }

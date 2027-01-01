@@ -436,7 +436,7 @@ public sealed partial class RadioDialog : FormDialog
         _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
             "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
-            "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda QSO B4 (F6).");
+            "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
@@ -1398,7 +1398,7 @@ public sealed class HelpDialog : Window
     static readonly (string Key, string What)[] Rows =
     {
         ("", "INSERIMENTO"),
-        ("Invio (ESM, come N1MM)", "Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = come gli altri (F6 a mano)"),
+        ("Invio (ESM, come N1MM)", "Run: campo vuoto = CQ (F1); nominativo = suo call + scambio; scambio completo = TU (F3) e registra; doppio = come gli altri (F7, QSO B4, a mano)"),
         ("", "S&P: cursore sul nominativo = mio call (F4); nello scambio completo = scambio (F2) e registra"),
         ("Invio (stile CT/QARTest)", "registra il QSO"),
         ("Ins", "suo call + scambio (stile CT)"),

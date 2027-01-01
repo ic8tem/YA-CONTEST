@@ -34,7 +34,7 @@ public partial class MainWindow
     }
 
     EsmState EsmNow(bool dupe, bool force = false) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
-        _exch.Any(t => t.IsFocused) || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes);   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
+        _exch.Any(t => t.IsFocused) || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes, MacroActions.KeyWith("B4", 7, k => MacroGroup() == "SSB" ? _s.Voice.GetValueOrDefault($"F{k}")?.Label + " " + KeyText(k) : Macro(k)));   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>

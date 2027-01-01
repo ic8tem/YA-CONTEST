@@ -293,4 +293,27 @@ public class EntryFlowTests
         Assert.Null(D("DL1ABX", false, true, "DL1ABC")); Assert.Null(D("DL1ABX"));                          // già a log, o niente di simile
         Assert.Null(D("IK8", false, false, "IK8ABC")); Assert.Null(D("IK8?", false, false, "IK8ABC"));      // si sta ancora scrivendo
     }
+
+    // ------------------------------------------------------------------ F6 «?» e F7 «QSO B4»
+    [Fact]
+    public void QSO_B4_dal_tasto_che_lo_contiene()
+    {
+        string[] old = { "CQ", "{EXCH}", "TU", "*", "!", "qso b4", "?" };
+        Assert.Equal(6, MacroActions.KeyWith("B4", 7, k => k <= old.Length ? old[k - 1] : null));
+        Assert.Equal(7, MacroActions.KeyWith("B4", 7, _ => "?"));                                  // tolto dalle macro: F7
+        var dupe = new EsmState(true, "DL1ABC", true, false, false, "", false);
+        Assert.Equal(new[] { 7 }, EsmFlow.Next(dupe).Keys); Assert.Equal(new[] { 6 }, EsmFlow.Next(dupe with { B4Key = 6 }).Keys);
+    }
+
+    [Fact]
+    public void Tasti_di_serie_vecchi_scambiati_quelli_cambiati_no()
+    {
+        static bool B4(string t) => t == "QSO B4"; static bool Q(string t) => t == "?";
+        var d = new Dictionary<string, string> { ["CW.F6"] = "QSO B4", ["CW.F7"] = "?" };
+        Assert.True(MacroActions.SwapIfDefault(d, "CW.F6", "CW.F7", B4, Q)); Assert.Equal(("?", "QSO B4"), (d["CW.F6"], d["CW.F7"]));
+        Assert.False(MacroActions.SwapIfDefault(d, "CW.F6", "CW.F7", B4, Q)); Assert.Equal("?", d["CW.F6"]);   // una volta sola
+        var mine = new Dictionary<string, string> { ["CW.F6"] = "QSO B4", ["CW.F7"] = "? ?" };
+        Assert.False(MacroActions.SwapIfDefault(mine, "CW.F6", "CW.F7", B4, Q)); Assert.Equal("QSO B4", mine["CW.F6"]);
+        Assert.False(MacroActions.SwapIfDefault(new Dictionary<string, string>(), "CW.F6", "CW.F7", B4, Q));
+    }
 }

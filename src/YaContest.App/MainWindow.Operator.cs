@@ -318,8 +318,8 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Dubbi sullo scambio che non bloccano: nominativo assente dai database con simili presenti, locatore diverso
-    /// da quello noto (fuori dai contest VHF, dove si chiede conferma), progressivo fuori scala.
+    /// Dubbi sullo scambio che non bloccano: locatore diverso da quello noto (fuori dai contest VHF, dove si chiede conferma),
+    /// IOTA, progressivo fuori scala, frequenza fuori banda. Il nominativo dubbio non ferma mai Invio (CheckCall).
     /// </summary>
     List<(int index, string message)> SoftWarnings()
     {
@@ -329,11 +329,6 @@ public sealed partial class MainWindow
         if (call.Length < 3) return res;
         try
         {
-            if (Services?.KnowsCall(call) == false && !_session.Log.Any(q => q.Call == call))
-            {
-                var near = Services.NPlusOne(call, _mode, 3);
-                if (near.Count > 0) res.Add((-1, $"{call} non è nel database; forse {string.Join(", ", near)}"));
-            }
             var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
             for (int i = 0; i < fields.Count && i < _exch.Count; i++)
             {
@@ -373,6 +368,31 @@ public sealed partial class MainWindow
         }
         catch { }
         return res;
+    }
+
+    // ------------------------------------------------------------------ nominativo dubbio: si dice subito, non si ferma niente
+    DispatcherTimer? _doubtTimer;
+    string _doubtCall = "", _doubtMsg = "", _info2Shown = "";
+
+    /// <summary>Nominativo cambiato: lo si guarda quando l'operatore smette di scrivere, o esce dal campo.</summary>
+    void CallTyped(string call)
+    {
+        if (call == _doubtCall) return;
+        _doubtCall = _doubtMsg = "";
+        if (_doubtTimer == null) { _doubtTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) }; _doubtTimer.Tick += (_, _) => CheckCall(); }
+        _doubtTimer.Stop();
+        if (call.Length >= 3) _doubtTimer.Start();
+    }
+
+    void CheckCall()
+    {
+        _doubtTimer?.Stop();
+        var call = EntryCall;
+        if (_session is not { } s || Services is not { } svc || call.Length < 3 || call == _doubtCall) return;
+        _doubtCall = call;
+        _doubtMsg = EntryLine.DoubtfulCall(call, svc.KnowsCall, c => s.Log.Any(q => q.Call == c), c => svc.NPlusOne(c, _mode, 3)) ?? "";
+        // se intanto lì c'è scritto altro (un errore, «Invio di nuovo»), resta: il dubbio si vede al prossimo aggiornamento
+        if (_doubtMsg.Length > 0 && (_info2.Text == _info2Shown || _info2.Text == _info2Base)) UpdateIotaInfo(call);
     }
 
     // ------------------------------------------------------------------ IOTA e moltiplicatore nell'altro modo
@@ -429,6 +449,7 @@ public sealed partial class MainWindow
     {
         if (_session == null || Services == null || call.Length < 3) return;
         var warn = new List<string>();
+        if (_doubtMsg.Length > 0 && _doubtCall == call) warn.Add(_doubtMsg);
         string? desc = null;
         try
         {
@@ -462,6 +483,7 @@ public sealed partial class MainWindow
             _info2.Text = _info2Base;
             _info2.Res(TextBlock.ForegroundProperty, _info2Res);
         }
+        _info2Shown = _info2.Text;
     }
 
     // ------------------------------------------------------------------ zone da cty.dat

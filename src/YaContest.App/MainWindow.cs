@@ -1559,7 +1559,7 @@ public sealed partial class MainWindow : Window
         if (raw != raw.ToUpperInvariant()) return;
         var call = raw.Trim().ToUpperInvariant();
         _place.Typed(call, _freqKHz, CurrentBand, _mode, _run, DateTime.UtcNow);
-        ShowDecodedHint();
+        ShowDecodedHint(); CallTyped(call);
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);

@@ -22,6 +22,7 @@ public partial class MainWindow
         _esmBtn.Click += (_, _) => { ToggleEsm(); _call.Focus(); };
         ToolTip.SetTip(_esmBtn, "ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto");
         _call.GotFocus += (_, _) => ShowEsm();
+        _call.LostFocus += (_, _) => CheckCall();
         ShowEsm();
     }
 

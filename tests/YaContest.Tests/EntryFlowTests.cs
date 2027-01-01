@@ -282,4 +282,15 @@ public class EntryFlowTests
         }
         Assert.Equal(new[] { 3 }, EsmFlow.Next(new EsmState(true, "IK8ABC", false, true, true, "IK8ABC", true)).Keys);   // nominativo già giusto: solo TU
     }
+
+    // ------------------------------------------------------------------ nominativo dubbio: si dice, non si ferma
+    [Fact]
+    public void Nominativo_dubbio()
+    {
+        string? D(string c, bool? known = false, bool log = false, params string[] near) => EntryLine.DoubtfulCall(c, _ => known, _ => log, _ => near);
+        Assert.Equal("DL1ABX non è nel database; forse DL1ABC, DL1AX", D("DL1ABX", false, false, "DL1ABC", "DL1AX"));
+        Assert.Null(D("DL1ABX", true, false, "DL1ABC")); Assert.Null(D("DL1ABX", null, false, "DL1ABC"));   // conosciuto, o nessun database
+        Assert.Null(D("DL1ABX", false, true, "DL1ABC")); Assert.Null(D("DL1ABX"));                          // già a log, o niente di simile
+        Assert.Null(D("IK8", false, false, "IK8ABC")); Assert.Null(D("IK8?", false, false, "IK8ABC"));      // si sta ancora scrivendo
+    }
 }

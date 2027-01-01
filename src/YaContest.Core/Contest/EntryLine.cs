@@ -44,6 +44,10 @@ public static class EntryLine
     public static bool IsOtherStation(string? before, string after) =>
         !string.IsNullOrWhiteSpace(before) && LocatorDatabase.LooksLikeCall(after.Trim().ToUpperInvariant()) && !SameStation(before, after);
 
+    /// <summary>Nominativo completo che il database non conosce, con altri che gli somigliano: «forse DL1ABC»; null = niente da dire.</summary>
+    public static string? DoubtfulCall(string call, Func<string, bool?> known, Func<string, bool> inLog, Func<string, IReadOnlyList<string>> near) =>
+        LocatorDatabase.LooksLikeCall(call) && known(call) == false && !inLog(call) && near(call) is { Count: > 0 } n ? $"{call} non è nel database; forse {string.Join(", ", n)}" : null;
+
     /// <summary>Primo campo obbligatorio dello scambio ancora vuoto, o -1.</summary>
     public static int FirstMissing(IList<ExchangeField> fields, IReadOnlyList<string?> values)
     {

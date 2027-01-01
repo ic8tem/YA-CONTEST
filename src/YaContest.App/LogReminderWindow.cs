@@ -97,7 +97,7 @@ public sealed class LogReminderWindow : Window
         foreach (var p in logs)
         {
             var t = Ui.Text(p.Text(DateTime.UtcNow), 13, false, p.DeadlineUtc < DateTime.UtcNow ? "YaMult" : "YaText"); t.TextWrapping = TextWrapping.Wrap; t.VerticalAlignment = VerticalAlignment.Center;
-            var go = new Button { Content = "Apri il log", FontSize = 12 }; go.Click += (_, _) => { w.OpenContest(p.ContestId, p.File); Close(); };
+            var go = new Button { Content = "Apri il log", FontSize = 12 }; go.Click += (_, _) => { if (w.OpenContest(p.ContestId, p.File)) Close(); };
             var sent = new Button { Content = "Log inviato", FontSize = 12 };
             var row = new DockPanel();
             sent.Click += (_, _) => { if (!w.MarkSubmitted(p.ContestId, p.File, DateTime.UtcNow)) return; row.IsVisible = false; if (--left == 0) Close(); };

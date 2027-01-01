@@ -25,7 +25,9 @@ public sealed class ContestSession
     public List<DeclaredPause> Pauses { get; } = new();
     /// <summary>Inizio del contest scelto dall'operatore; null = stimato dal regolamento e dal primo QSO.</summary>
     public DateTime? StartOverrideUtc { get; private set; }
-    public string FilePath { get; }
+    public string FilePath { get; private set; }
+    /// <summary>Il file ha cambiato nome mentre il log è aperto: si continua a scrivere in quello.</summary>
+    public void MovedTo(string file) => FilePath = file;
     public ScoreResult Score { get; private set; } = new();
     /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima. Ids: i QTC di una serie salvata insieme.</summary>
     sealed record Step(string Op, long Id, string Json = "") { public List<long> Ids { get; } = new(); }
@@ -50,6 +52,14 @@ public sealed class ContestSession
         FillMissingSent();
         Rescore();
         Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
+    }
+
+    /// <summary>Apre il log col blocco <paramref name="taken"/> appena preso. Se non si riesce il blocco si rilascia, così riprovando non
+    /// risulta «aperto in un'altra copia»; resta quello del log già aperto (<paramref name="inUse"/>), se è lo stesso.</summary>
+    public static ContestSession Open(ContestDefinition def, StationInfo me, CtyDat? cty, string file, bool readOnly, LogLock? taken, LogLock? inUse)
+    {
+        try { return new(def, me, cty, file, readOnly); }
+        catch { if (!ReferenceEquals(taken, inUse)) taken?.Dispose(); throw; }
     }
 
     /// <summary>Solo lettura veloce, senza punteggio: per sapere cosa c'è in un log che non si apre (promemoria d'invio).</summary>
@@ -139,7 +149,8 @@ public sealed class ContestSession
     /// <summary>Scrive i dati nel log, se sono cambiati. Se il file non c'è ancora si scrivono col primo QSO.</summary>
     public void SaveHeader(ContestHeader h)
     {
-        if (ReadOnly || Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
+        // dati uguali ma non ancora sul disco (la scrittura di prima non è riuscita): si riprova
+        if (ReadOnly || _headToWrite == null && Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
         bool first = Header == null; Header = h.Clone();
         _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
         if (!File.Exists(FilePath)) return;
@@ -256,11 +267,13 @@ public sealed class ContestSession
     /// un'importazione di migliaia di QSO non costa minuti.</summary>
     void Append(IReadOnlyCollection<Rec> recs)
     {
-        if (_headToWrite != null) { recs = recs.Prepend(_headToWrite).ToList(); _headToWrite = null; }
+        var head = _headToWrite;
+        if (head != null) recs = recs.Prepend(head).ToList();
         if (recs.Count == 0) return;
         var t = System.Diagnostics.Stopwatch.StartNew();
         try { AppendToDisk(recs); }
         catch (Exception ex) { Diagnostics.Trace(LogTopic.Contest, "Log", "SCRITTURA NON RIUSCITA: " + ex.Message); throw; }
+        if (ReferenceEquals(head, _headToWrite)) _headToWrite = null;   // solo adesso è davvero nel log
         if (Diagnostics.On(LogTopic.Contest))
         {
             var r = recs.Last();
@@ -274,7 +287,6 @@ public sealed class ContestSession
         if (!_tailChecked)
         {
             // dopo un crash l'ultima riga può essere troncata senza a capo: si chiude, così il prossimo record resta leggibile
-            _tailChecked = true;
             try
             {
                 if (File.Exists(FilePath) && new FileInfo(FilePath).Length > 0)
@@ -283,6 +295,7 @@ public sealed class ContestSession
                     rd.Seek(-1, SeekOrigin.End);
                     if (rd.ReadByte() != '\n') { rd.Dispose(); File.AppendAllText(FilePath, "\n"); }
                 }
+                _tailChecked = true;   // col file occupato da un altro programma si ricontrolla alla prossima scrittura
             }
             catch (Exception ex) { Diagnostics.Write("Journal", ex); }
         }

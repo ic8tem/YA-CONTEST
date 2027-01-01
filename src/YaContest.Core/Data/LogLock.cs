@@ -44,5 +44,8 @@ public sealed class LogLock : IDisposable
     /// <summary>Violazione di condivisione: 32 e 33 su Windows, EAGAIN (11 su Linux, 35 su macOS) altrove.</summary>
     static bool Shared(int hr) => RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? (hr & 0xFFFF) is 32 or 33 : (hr & 0xFFFF) is 11 or 35;
 
+    /// <summary>Il file lo tiene in esclusiva un altro programma (antivirus, copia nel cloud).</summary>
+    public static bool InUse(Exception ex) => ex is IOException && Shared(ex.HResult);
+
     public void Dispose() { try { _f.Dispose(); } catch (IOException) { } }
 }

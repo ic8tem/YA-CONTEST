@@ -12,6 +12,16 @@ public static class CqMove
     internal static bool Beyond(double a, double b, double limit) => a > 0 && b > 0 && Math.Abs(a - b) > limit + 1e-6;
 }
 
+/// <summary>Dove deve andare in aria un messaggio che aspetta il suo turno (<paramref name="TxKHz"/> = frequenza di trasmissione, anche in split).</summary>
+public readonly record struct TxPlace(string Band, double TxKHz, Mode Mode)
+{
+    public const string MovedText = "Frequenza cambiata: messaggio tolto dall'attesa";
+
+    /// <summary>La radio è andata altrove: il messaggio partirebbe sopra un'altra stazione. <paramref name="wide"/>: soglia da fonia (IF a 12 kHz).</summary>
+    public bool Left(TxPlace now, bool wide = false) =>
+        now.Mode != Mode || !string.Equals(now.Band, Band, StringComparison.OrdinalIgnoreCase) || CqMove.Beyond(TxKHz, now.TxKHz, wide ? 1.0 : CqMove.LimitKHz(Mode));
+}
+
 /// <summary>Dove si è chiamato CQ: in split la trasmissione e l'ascolto sono diversi.</summary>
 public sealed record CqPlace(string Band, double TxKHz, double RxKHz, Mode Mode);
 

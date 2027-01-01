@@ -14,6 +14,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using YaContest.Core.Contest;
+using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
 
@@ -858,19 +859,37 @@ public sealed partial class MainWindow : Window
 
 
     // ------------------------------------------------------------------ contest e log
-    public void OpenContest(string id, string? file = null)
+    /// <summary>Apre il log di un contest. Falso se non ci riesce: lo dice all'operatore, e resta aperto il log di prima coi suoi dati.</summary>
+    public bool OpenContest(string id, string? file = null)
     {
         var def = _defs.FirstOrDefault(d => d.Id == id) ?? _defs.FirstOrDefault();
-        if (def == null) return;
+        if (def == null) return false;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
             file = def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
-        // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
-        if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
-        _s.UseContest(def.Id);
-        var logLock = LockLog(file, out bool readOnly);
-        _session = new ContestSession(def, _s.Station, _cty, file, readOnly);
+        var before = _s.ContestHeaders.GetValueOrDefault(def.Id);
+        LogLock? logLock;
+        try
+        {
+            // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
+            if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
+            _s.UseContest(def.Id);
+            logLock = LockLog(file, out bool readOnly);
+            _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock);
+        }
+        catch (Exception ex)
+        {
+            // il log di prima continua coi dati del suo contest
+            if (before != null) _s.ContestHeaders[def.Id] = before; else _s.ContestHeaders.Remove(def.Id);
+            if (_session != null) _s.UseContest(_session.Def.Id);
+            Diagnostics.Write("Apertura del log", ex);
+            var why = $"Non riesco ad aprire il log {Path.GetFileName(file)}: " + (LogLock.InUse(ex) ? "lo sta usando un altro programma (antivirus, copia nel cloud). Riprova fra poco" : ErrorText.Of(ex));
+            Toast(why);
+            // all'avvio non c'è un log di prima: l'avviso resta finché non si legge
+            if (_session == null) Dispatcher.UIThread.Post(() => _ = new NoticeDialog("Log non aperto", why + ".\n\nAdesso non c'è nessun log aperto: riprova da File › Apri log.").ShowDialog(this));
+            return false;
+        }
         LogOpened(logLock);
-        if (!def.IsStationLog && _s.Station.Call.Length > 0) _session.SaveHeader(_s.HeaderForLog(def.Id));
+        if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
@@ -887,6 +906,19 @@ public sealed partial class MainWindow : Window
         RefreshAll();
         Services?.OnContestChanged();
         OfferBackup();
+        return true;
+    }
+
+    /// <summary>Scrive nominativo, categoria e gli altri dati nel log; se il file non si lascia scrivere lo dice, e si riprova col prossimo QSO.</summary>
+    bool WriteHeader(ContestSession s, ContestHeader h)
+    {
+        try { s.SaveHeader(h); return true; }
+        catch (Exception ex)
+        {
+            Diagnostics.Write("Dati del log", ex);
+            Toast("Nominativo e categoria non ancora scritti nel log: " + (LogLock.InUse(ex) ? "il file lo sta usando un altro programma (antivirus, copia nel cloud)" : ErrorText.Of(ex)) + ". Riprovo col prossimo QSO");
+            return false;
+        }
     }
 
     static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
@@ -927,13 +959,18 @@ public sealed partial class MainWindow : Window
     {
         if (_session is not { } s) { OpenContest(_s.LastContest, _s.LastLogFile); return; }
         var file = s.FilePath;
-        if (s.ReadOnly) { OpenContest(s.Def.Id, file); Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
+        if (s.ReadOnly) { if (OpenContest(s.Def.Id, file)) Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
         if (!s.Def.IsStationLog)
         {
             var old = s.Header; _s.UseContest(s.Def.Id);
-            if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); s.SaveHeader(h); file = RenameLog(s, old, h); }
+            if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); if (!WriteHeader(s, h)) { RefreshAll(); return; } file = RenameLog(s, old, h); }   // riaprire adesso riporterebbe i dati di prima
         }
-        OpenContest(s.Def.Id, file);
+        if (!OpenContest(s.Def.Id, file))
+        {
+            // il file ha già il nome nuovo: il log aperto continua in quello, non in un file vuoto col nome di prima
+            if (file != s.FilePath) { s.MovedTo(file); LogOpened(LockLog(file, out _)); _s.LastLogFile = file; _s.Save(); }
+            return;
+        }
         WarnOldSentExchange();
     }
 
@@ -1549,8 +1586,8 @@ public sealed partial class MainWindow : Window
                 {
                     // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
                     var t = tb.Text ?? "";
-                    if (!_s.CutNumbers || t.Length == 0 || t.All(char.IsDigit)) return;
-                    var n = ScoringEngine.CutNumbers(t);
+                    if (t.Length == 0 || t.All(char.IsDigit)) return;
+                    var n = EntryLine.SerialTyped(t, _s.CutNumbers, _txWait);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
             tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
@@ -1784,11 +1821,17 @@ public sealed partial class MainWindow : Window
 
     bool ExchangeComplete() => _session != null && (_call.Text ?? "").Trim().Length >= 3 && MissingField() < 0;
 
-    public void LogIt() => WithSerial(() => LogNow());
+    public void LogIt()
+    {
+        // lo stesso QSO aspetta già che parta il suo messaggio («+» o Ins mentre ne suona un altro): si registra da solo in quel momento
+        if (_txWait && EntryCall.Equals(_txWaitCall, StringComparison.OrdinalIgnoreCase)) { Toast($"{_txWaitCall}: si registra quando parte il messaggio"); return; }
+        WithSerial(() => LogNow());
+    }
 
     /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
     /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>
-    void LogNow(Qso? ready = null, bool keep = false)
+    /// <param name="waiting">Falso: il primo in attesa resta in coda, nel campo va quello che si è già scritto.</param>
+    void LogNow(Qso? ready = null, bool keep = false, bool waiting = true)
     {
         if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(ready ?? Candidate());
@@ -1799,7 +1842,7 @@ public sealed partial class MainWindow : Window
         if (!keep) Wipe(); else ClearSerialReservation();
         // in RUN tocca al prossimo dei nominativi in attesa: va nel campo, non si trasmette niente
         Stack.Remove(q.Call);
-        if (!keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
+        if (waiting && !keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
         ShowStack();
     }
 
@@ -1861,7 +1904,7 @@ public sealed partial class MainWindow : Window
             if (nr is int n) Reserve(n, CurrentBand);   // il numero appena mandato è quello che va nel suo QSO
             _esmCall = next;   // il prossimo ha già avuto il suo scambio
             FocusNext(_call);
-        }));
+        }, called: true));
     });
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>

@@ -69,6 +69,32 @@ public class ContestHeaderTests : IDisposable
     }
 
     [Fact]
+    public void Data_not_written_are_written_at_the_next_try()
+    {
+        var st = General(); var f = Path.Combine(_dir, "PROVA_occupato.yalog");
+        Qso Q(string call) => new() { Call = call, Band = "2", Mode = Mode.CW, FreqKHz = 144050, TimeUtc = T, RcvdExch = new[] { "599" } };
+        ContestHeader H(string call, string cat) => new() { Call = call, Locator = "JN70CN", Category = cat };
+        int Heads() => File.ReadAllLines(f).Count(l => l.StartsWith("{\"Op\":\"head\""));
+        ContestSession.Create(f, "PROVA", H("IC8TST", "LOW"));
+        new ContestSession(Def(), st, null, f).Add(Q("I0ABC"));
+        File.AppendAllText(f, "{\"Op\":\"add\",\"Q\":{\"Ca");   // riga troncata da un crash: i dati nuovi non le vanno in coda
+
+        var s = new ContestSession(Def(), st, null, f);
+        using (new FileStream(f, FileMode.Open, FileAccess.ReadWrite, FileShare.None))   // antivirus, copia nel cloud
+            Assert.ThrowsAny<IOException>(() => s.SaveHeader(H("IC8TST/P", "HIGH")));
+        Assert.Equal("IC8TST", ContestSession.ReadHeader(f)!.Value.Header.Call);
+        s.SaveHeader(H("IC8TST/P", "HIGH"));                                               // gli stessi dati, confermati di nuovo
+        var h = new ContestSession(Def(), st, null, f).Header!; Assert.Equal(("IC8TST/P", "HIGH"), (h.Call, h.Category));
+        s.SaveHeader(H("IC8TST/P", "HIGH")); Assert.Equal(2, Heads());                     // già scritti: nessuna riga in più
+
+        using (new FileStream(f, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.ThrowsAny<IOException>(() => s.SaveHeader(H("IC8TST/M", "LOW")));
+        s.Add(Q("I0DEF"));                                                                 // oppure vanno col primo QSO
+        var again = new ContestSession(Def(), st, null, f);
+        Assert.Equal("IC8TST/M", again.Header!.Call); Assert.Equal(2, again.Log.Count); Assert.Equal(3, Heads());
+    }
+
+    [Fact]
     public void Old_logs_without_data_get_them_and_keep_their_date()
     {
         var f = Path.Combine(_dir, "PROVA_2026.yalog"); var st = General();

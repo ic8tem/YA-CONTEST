@@ -2,7 +2,7 @@
 namespace YaContest.Radio.Keying;
 
 /// <summary>
-/// Messaggi uno alla volta, per le trasmissioni senza un keyer che tenga la coda (AFSK): chi trova libero trasmette, gli altri
+/// Messaggi uno alla volta, per le trasmissioni senza un keyer che tenga la coda (AFSK, voce): chi trova libero trasmette, gli altri
 /// aspettano nell'ordine in cui sono arrivati e li prende chi sta trasmettendo, col PTT ancora chiuso. Thread-safe.
 /// </summary>
 public sealed class TxQueue<T> where T : class
@@ -10,6 +10,9 @@ public sealed class TxQueue<T> where T : class
     readonly object _lock = new();
     readonly Queue<T> _q = new();
     bool _busy;
+
+    /// <summary>Quanti aspettano.</summary>
+    public int Count { get { lock (_lock) return _q.Count; } }
 
     /// <summary>Vero se tocca subito a questo messaggio; altrimenti è in coda.</summary>
     public bool Enter(T item)

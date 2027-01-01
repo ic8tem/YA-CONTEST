@@ -56,7 +56,7 @@ public sealed partial class MainWindow
         var text = new TextBlock { Text = "SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente", Foreground = Brushes.White, FontSize = 14, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         var again = new Button { Content = "Rileggi il log", FontSize = 12, Padding = new Thickness(10, 2), Margin = new Thickness(12, 0, 0, 0) };
         ToolTip.SetTip(again, "Rilegge i QSO dal disco; se l'altra copia è stata chiusa, da qui si torna a scrivere");
-        again.Click += (_, _) => { if (_session is { } s) { OpenContest(s.Def.Id, s.FilePath); Toast(_session!.ReadOnly ? "Log riletto: l'altra copia è ancora aperta" : "Log riletto: ora si può scrivere"); } };
+        again.Click += (_, _) => { if (_session is { } s && OpenContest(s.Def.Id, s.FilePath)) Toast(_session.ReadOnly ? "Log riletto: l'altra copia è ancora aperta" : "Log riletto: ora si può scrivere"); };
         var dp = new DockPanel { Margin = new Thickness(12, 4) };
         DockPanel.SetDock(again, Dock.Right); dp.Children.Add(again); dp.Children.Add(text);
         _roBanner = new Border { Child = dp, Background = new SolidColorBrush(Color.Parse("#C62828")), IsVisible = false };

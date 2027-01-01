@@ -321,7 +321,7 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(entry, Dock.Bottom); root.Children.Add(entry);
 
         // log
-        _grid.ItemsSource = _rows;
+        _grid.ItemsSource = _rows; _grid.Classes.Add("log");
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
         BuildLogColumns(null);
         // le righe QTC hanno un colore loro (le righe del DataGrid si riusano: va rimesso anche quello normale)
@@ -494,6 +494,7 @@ public sealed partial class MainWindow : Window
         left.Children.Add(wrap);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar);
+        _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
         ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
         _infoDec.PointerPressed += (_, _) => { if (_decCall.Length > 0) PutText(_decCall); };
@@ -1074,9 +1075,9 @@ public sealed partial class MainWindow : Window
     {
         _grid.Columns.Clear();
         void Col(string h, string b, double w) =>
-            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 90 });
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 70 });
         // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
-        Col("UTC", "Time", 86); Col("Banda", "Band", 60); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
+        Col("UTC", "Time", 76); Col("Banda", "Band", 46); Col("Modo", "Mode", 44); Col("Nominativo", "Call", 96);
         // inviato diviso come il ricevuto: RST tx, Nr tx e l'eventuale moltiplicatore che invio (IOTA, provincia, zona…);
         // il proprio locatore (uguale in tutti i QSO) non ha colonna
         var sentSpec = def?.SentFor("*") ?? new List<string> { "rst", "serial" };
@@ -1085,7 +1086,7 @@ public sealed partial class MainWindow : Window
             var k = sentSpec[i];
             if (k is "locator" or "locator4") continue;
             var h = k switch { "rst" => "RST tx", "serial" => "Nr tx", "cqzone" => "Zona tx", "ituzone" => "ITU tx", "province" => "Prov. tx", "asc" => "ASC tx", "iota" => "IOTA tx", "member" or "memberOpt" or "memberNm" => "Club tx", _ => k + " tx" };
-            Col(h, $"S[{i}]", k == "rst" ? 54 : k == "serial" ? 60 : 80);
+            Col(h, $"S[{i}]", k == "rst" ? 52 : k == "serial" ? 50 : 56);
         }
         // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
         var specs = def == null || def.Rcvd.Count == 0
@@ -1096,11 +1097,11 @@ public sealed partial class MainWindow : Window
         {
             var labels = specs.Where(l => i < l.Count).Select(l => l[i].Kind == "rst" ? "RST rx" : l[i].Kind == "serial" ? "Nr rx" : l[i].Label.Length > 0 ? l[i].Label : l[i].Id)
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            var h = string.Join("/", labels);
+            var h = string.Join("/", labels); if (labels.Count > 1) h = h.Replace("Provincia", "Prov.");   // ARI DX: «Prov./Nr rx», se no Pt esce a destra
             bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
-            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 6), 70, 130));
+            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 52 : Math.Clamp(12 + 8 * Math.Max(h.Length, 5), 50, 130));
         }
-        Col("Pt", "Points", 48);
+        Col("Pt", "Points", 34);
         // contest senza moltiplicatori ma con bonus (IAC: quadrato nuovo) → la colonna dice il bonus
         bool bon = def?.Bonuses.Count > 0, mul = def == null || def.Mults.Count > 0;
         Col(bon && !mul ? "Bonus" : bon ? "Molt./Bonus" : "Molt.", "Mults", 0);

@@ -77,8 +77,10 @@ public abstract class FormDialog : Window
                 r++;
             }
             if (r == 0) continue;
-            var full = Lang.T(starts[i].Title); var cut = full.IndexOfAny(new[] { '(', ':', ';' });
+            var full = Lang.T(starts[i].Title); var cut = full.IndexOfAny(new[] { '(', ':', ';', '·' });
             var head = (cut > 0 ? full[..cut] : full).Trim(); if (head.Length > 26) head = head[..25] + "…";
+            // due sezioni con lo stesso inizio (Fonia in RUN e in S&P): la seconda prende il titolo fino al «·»
+            if (tabs.Items.OfType<TabItem>().Any(x => x.Header is TextBlock b && b.Text == head)) head = full.Split('·')[0].Trim();
             var ht = new TextBlock { Text = head, FontSize = 13 }; if (head != full) ToolTip.SetTip(ht, full);
             var tab = new TabItem { Header = ht, Content = new ScrollViewer { Content = g } };
             tabs.Items.Add(tab);
@@ -93,7 +95,7 @@ public abstract class FormDialog : Window
     protected T Row<T>(string label, T c, string? hint = null) where T : Control
     {
         Form.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        var l = Ui.Text(label, 12); l.Margin = new Thickness(0, 6, 8, 6);
+        var l = Ui.Text(label, 12); l.Margin = new Thickness(0, 6, 8, 6); l.TextWrapping = TextWrapping.Wrap;
         Grid.SetRow(l, _row); Form.Children.Add(l);
         var right = new StackPanel { Spacing = 2, Margin = new Thickness(0, 3) };
         right.Children.Add(c);
@@ -984,7 +986,7 @@ public sealed class NetworkDialog : FormDialog
             "(cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.");
         _qlPath = Tb(ql.DbPath);
         _qlPath.Watermark = YaContest.Core.Export.QLogPaths.Default();
-        _qlPath.Width = 330;
+        _qlPath.Width = 300;
         var browse = new Button { Content = "Sfoglia…" };
         browse.Click += async (_, _) =>
         {
@@ -1070,7 +1072,7 @@ public sealed class MacroDialog : FormDialog
 
     /// <param name="group">CW, RTTY o SSB: la finestra si apre su quel tasto (tasto destro sul pulsante della macro).</param>
     /// <param name="run">Falso: sulla versione S&amp;P di quel tasto.</param>
-    public MacroDialog(Settings s, string? group = null, int key = 0, bool run = true) : base("Macro e messaggi vocali", 860, 760)
+    public MacroDialog(Settings s, string? group = null, int key = 0, bool run = true) : base("Macro e messaggi vocali", 1000, 760)
     {
         _s = s;
         foreach (var g in new[] { "CW", "RTTY" })
@@ -1154,7 +1156,8 @@ public sealed class MacroDialog : FormDialog
             try { Directory.CreateDirectory(AppServices.VoiceDir); _ = Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(AppServices.VoiceDir)); } catch { }
         };
         var vrow = new StackPanel { Spacing = 6 };
-        vrow.Children.Add(Ui.Text($"Lettere e cifre registrate per il nominativo detto lettera per lettera: {AppServices.VoiceDir} (file a.wav … z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"));
+        var vtext = Ui.Text($"Lettere e cifre registrate per il nominativo detto lettera per lettera: {AppServices.VoiceDir} (file a.wav … z.wav, 0.wav … 9.wav).", 11, false, "YaMuted"); vtext.TextWrapping = TextWrapping.Wrap;
+        vrow.Children.Add(vtext);
         vrow.Children.Add(openVoice);
         Row("Voce composta", vrow);
         Closed += (_, _) => AppServices.StopPreview();

@@ -157,7 +157,7 @@ public sealed partial class MainWindow : Window
             Services.TxFinished += OnTxFinished;
             _station.Attach(Services);
             Services.Start();
-            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
+            if (!GuideAtStart() && string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
             RemindLogs();
         };
@@ -425,6 +425,7 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             LanguageMenu(),
+            GuideToggleItem(),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
@@ -446,6 +447,7 @@ public sealed partial class MainWindow : Window
             Item("Manuale d'uso", () => new ManualWindow().Show(this), G(Key.F1, KeyModifiers.Shift)),
             Item("Manuale in PDF (da stampare)", OpenManualPdf),
             Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
+            Item("Verifica guidata delle impostazioni…", OpenGuide),
             new Separator(),
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
             Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
@@ -2340,6 +2342,7 @@ public sealed partial class MainWindow : Window
         {
             var it = new MenuItem { Header = label() };
             it.Click += (_, _) => { flip(); _s.Save(); it.Header = label(); };
+            it.AttachedToVisualTree += (_, _) => it.Header = label();   // può averla cambiata la verifica guidata
             return it;
         }
         static string YN(bool b) => b ? "sì" : "no";

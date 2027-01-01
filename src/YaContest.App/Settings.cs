@@ -26,6 +26,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string Language { get; set; } = "";
     /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
     public string ManualLanguage { get; set; } = "";
+    /// <summary>Verifica guidata delle impostazioni: si apre da sola al primo avvio di una nuova installazione; a che punto è arrivata.</summary>
+    public bool GuideOn { get; set; } = true;
+    public SetupGuideProgress Guide { get; set; } = new();
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
@@ -444,7 +447,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             }
         }
         catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
-        var d = new Settings(); d.FillDefaults(); return d;
+        var d = new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, File.Exists(FilePath)); return d;
     }
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>

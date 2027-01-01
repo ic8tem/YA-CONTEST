@@ -24,7 +24,7 @@ public sealed partial class AppServices
     void MultiOpTick()
     {
         if (_link == null) return;
-        UpdateTxBan(); UpdateNetBar();
+        UpdateTxBan(); UpdateNetBar(); SendStatus();
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
@@ -180,6 +180,62 @@ public sealed partial class AppServices
         }
         finally { _txHold.Enter(() => SetAmpTx(true)); _txTurn.Release(); }
     }
+
+    // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati
+    (string, YaContest.Core.Model.Mode, double, bool, bool, int) _statusSent;
+    DateTime _statusUtc;
+
+    /// <summary>Banda, frequenza, RUN o S&amp;P e TX di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
+    void SendStatus()
+    {
+        if (_link is not { } l) return;
+        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx);
+        if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
+        _statusSent = now; _statusUtc = DateTime.UtcNow;
+        l.UpdateStatus(new StationStatus
+        {
+            Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
+            Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run,
+        });
+    }
+
+    public List<StationRow> Stations() => _link is { } l ? StationRow.Build(l.Station, l.Peers, l.Holders, l.Log.Snapshot()) : new();
+
+    /// <summary>Messaggi mandati e ricevuti da quando il programma è acceso.</summary>
+    public List<PeerChatMessage> NetMessages { get; } = new();
+    public string NetStation => _link?.Station ?? "";
+
+    void NetMessage(PeerLink l, PeerChatMessage m)
+    {
+        if (string.Equals(m.From, l.Station, StringComparison.OrdinalIgnoreCase)) return;   // la principale rivede anche i suoi
+        NetMessages.Add(m);
+        if (m.Pass is { } p) _w.SpotsPanel.Add(PassedSpot(p, m.From));
+        if (!_w.ShowNetMessage()) _w.Toast(m.Line(l.Station)[6..]);
+    }
+
+    /// <summary>Messaggio a tutti (<paramref name="to"/> vuoto) o a una postazione; senza rete parte appena torna. Falso se il multi-operatore è spento.</summary>
+    public bool SendChat(string text, string to = "", PassedCall? pass = null)
+    {
+        if (_link is not { } l) return false;
+        l.SendChat(text, to, pass);
+        NetMessages.Add(new PeerChatMessage(DateTime.UtcNow, l.Station, to, text, pass));
+        _w.ShowNetMessage(open: false);
+        return true;
+    }
+
+    /// <summary>Passa il nominativo nel campo e la frequenza a un'altra postazione; restituisce perché no, null se è andato.</summary>
+    public string? PassCall(string to)
+    {
+        var call = _w.EntryCall;
+        if (call.Length < 3) return "Scrivi prima il nominativo nel log";
+        var p = new PassedCall(call, _w.FreqKHz, _w.CurrentMode);
+        return SendChat(p.ToString(), to, p) ? null : "Multi-operatore spento";
+    }
+
+    static SpotItem PassedSpot(PassedCall p, string from) => new(p.FreqKHz, p.Call.ToUpperInvariant(), from, "passato da " + from, DateTime.UtcNow, NormalizeSpotMode(p.Mode.ToString()));
+
+    /// <summary>Come un clic sullo spot: un QSO completo nei campi non si perde (MayLeaveQso).</summary>
+    public void GoToPassed(PassedCall p, string from) => GoToSpot(PassedSpot(p, from));
 
     /// <summary>Nome dell'altra postazione che ha registrato il QSO; null se è di questa o non si sa.</summary>
     public string? OtherStationOf(Qso q) => _link is { } l && l.Log.GidOf(q.Id) is { } g && l.Log.Get(g)?.Origin is { Length: > 0 } o && !o.Equals(l.Log.Station, StringComparison.OrdinalIgnoreCase) ? o : null;

@@ -2193,7 +2193,7 @@ public sealed partial class AppServices : IDisposable
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
-            link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
+            link.ChatReceived += m => Ui(() => NetMessage(link, m));
             WatchNetwork(link);
             StartQtcShare(link, session);
             if (_linkFile != null) Safe(() => log.Save(_linkFile));
@@ -2265,7 +2265,6 @@ public sealed partial class AppServices : IDisposable
     }
 
     string ContestNameForUdp() => _w.Session == null || _w.Session.Def.IsStationLog ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
-    public void SendChat(string text) => _link?.SendChat(text);
 
     /// <summary>Più postazioni collegate: il progressivo si prenota dal master.</summary>
     public bool SharedSerials => _link != null;

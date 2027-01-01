@@ -19,6 +19,8 @@ public sealed class StationStatus
     /// <summary>Numero del trasmettitore (Qso.Radio) usato da questa stazione.</summary>
     public int Tx { get; set; } = 1;
     public bool Transmitting { get; set; }
+    /// <summary>In RUN o in S&amp;P; null = versione vecchia, che non lo dice.</summary>
+    public bool? Run { get; set; }
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 
@@ -26,7 +28,19 @@ public sealed class StationStatus
 }
 
 /// <summary>Messaggio di chat fra le istanze; <see cref="To"/> vuoto = a tutti.</summary>
-public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, string Text);
+public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, string Text, PassedCall? Pass = null)
+{
+    /// <summary>Riga dello storico: l'asterisco dice che è scritto solo a questa postazione; i propri dicono a chi sono andati.</summary>
+    public string Line(string me) => TimeUtc.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " "
+        + (string.Equals(From, me, StringComparison.OrdinalIgnoreCase) ? $"a {(To.Length > 0 ? To : "tutti")}" : (To.Length > 0 ? "*" : "") + From) + ": " + Text;
+}
+
+/// <summary>Nominativo passato a un'altra postazione, con la frequenza a cui andare.</summary>
+public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
+{
+    /// <summary>Testo del messaggio: è tutto quello che vede una versione vecchia.</summary>
+    public override string ToString() => $"{Call} a {FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} kHz {Mode}";
+}
 
 /// <summary>
 /// Protocollo fra istanze: una riga JSON per messaggio, terminata da '\n', su TCP.
@@ -85,7 +99,7 @@ public static class PeerProtocol
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
     public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }
     public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
-    public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } }
+    public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } public PassedCall? Pass { get; set; } }
     public sealed class PeersBody { public List<StationStatus> Peers { get; set; } = new(); }
     public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } public bool? Cq { get; set; } }
     public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } public bool Wait { get; set; } public string By { get; set; } = ""; }

@@ -439,6 +439,11 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
+    public bool NetPopup { get; set; } = true;             // «Postazioni in rete» compare da sola quando arriva un messaggio
+    public int NetWinX { get; set; } = int.MinValue;       // posto e dimensioni di quella finestra (MinValue = mai aperta)
+    public int NetWinY { get; set; }
+    public double NetWinW { get; set; } = 680;
+    public double NetWinH { get; set; } = 320;
     public bool NetDownBar { get; set; } = true;           // striscia «Rete caduta dalle…» col pulsante «Diventa principale»
     public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 

@@ -402,6 +402,8 @@ public sealed partial class MainWindow : Window
         view.ItemsSource = new object[]
         {
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Postazioni in rete e messaggi…", ToggleNetWindow, G(Key.J, KeyModifiers.Alt)),
+            Item("Scrivi un messaggio alle postazioni…", WriteNetMessage, G(Key.G, KeyModifiers.Alt)),
             Item("Aperture di banda (dagli spot)…", OpenOpenings),
             Item("Dove mi sentono (RBN)…", OpenHeard),
             Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),

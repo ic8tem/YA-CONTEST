@@ -52,6 +52,32 @@ public partial class MainWindow
         + "• quando la principale di prima torna, si accorge che ce n'è già una e chiede che cosa fare.\n\n"
         + "Fallo su un PC solo.", "Diventa principale", yes).ShowDialog(this);
 
+    // ------------------------------------------------------------------ postazioni e messaggi
+    NetWindow? _netWin;
+
+    /// <summary>Alt+J, Alt+I: apre o chiude la finestra delle postazioni.</summary>
+    void ToggleNetWindow() { if (_netWin != null) _netWin.Close(); else OpenNetWindow(true); }
+
+    /// <summary>Alt+G: la apre se serve, col cursore nel messaggio.</summary>
+    void WriteNetMessage() { OpenNetWindow(true); _netWin!.WriteMessage(); }
+
+    void OpenNetWindow(bool activate)
+    {
+        if (_netWin != null) return;
+        var w = _netWin = new NetWindow(this) { ShowActivated = activate };
+        w.Closed += (_, _) => { if (_netWin == w) _netWin = null; };
+        w.Show(this);
+    }
+
+    /// <summary>Messaggio nuovo: la finestra compare senza prendere i tasti. Falso se è chiusa e l'operatore non vuole che si apra da sola.</summary>
+    public bool ShowNetMessage(bool open = true)
+    {
+        if (_netWin is { WindowState: WindowState.Minimized } && open && _s.NetPopup) _netWin.Close();   // ridotta a icona non si vedrebbe
+        if (_netWin == null && open && _s.NetPopup) OpenNetWindow(false);
+        _netWin?.FillMessages();
+        return _netWin != null;
+    }
+
     // ------------------------------------------------------------------ CLEARLOG
     /// <summary>Da una secondaria CLEARLOG non si può: svuoterebbe il log di tutti. Lo spiega; vero se è così.</summary>
     bool ClearLogDenied()

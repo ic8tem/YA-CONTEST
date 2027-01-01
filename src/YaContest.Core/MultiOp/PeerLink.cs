@@ -325,9 +325,9 @@ public sealed class PeerLink : IDisposable
     }
 
     /// <summary>Messaggio di chat; <paramref name="to"/> vuoto = a tutti. Se scollegato resta in coda.</summary>
-    public void SendChat(string text, string to = "")
+    public void SendChat(string text, string to = "", PassedCall? pass = null)
     {
-        var m = new PeerProtocol.ChatBody { From = Station, To = to ?? "", Text = text ?? "", TimeUtc = DateTime.UtcNow };
+        var m = new PeerProtocol.ChatBody { From = Station, To = to ?? "", Text = text ?? "", TimeUtc = DateTime.UtcNow, Pass = pass };
         if (IsMaster) DeliverChat(m, null);
         else
         {
@@ -389,8 +389,11 @@ public sealed class PeerLink : IDisposable
         return d;
     }
 
+    /// <summary>Le stazioni col permesso di trasmettere in questo momento.</summary>
+    public IReadOnlyList<TxLease> Holders => IsMaster ? Interlock!.Holders : _holders;
+
     /// <summary>Un'altra stazione sta trasmettendo (per chi aspetta il suo turno).</summary>
-    public bool OthersOnAir => (IsMaster ? Interlock!.Holders : _holders).Any(h => !Same(h.Station, Station));
+    public bool OthersOnAir => Holders.Any(h => !Same(h.Station, Station));
 
     /// <summary>Ordine arrivato in ritardo, col CQ già finito o con un messaggio di QSO in coda: non si interrompe niente.</summary>
     void StopCq(string other) { if (_selfCq) Raise(CqPreempted, other); }
@@ -494,7 +497,7 @@ public sealed class PeerLink : IDisposable
 
     void DeliverChat(PeerProtocol.ChatBody m, PeerConnection? from)
     {
-        if (m.To.Length == 0 || Same(m.To, Station)) Raise(ChatReceived, new PeerChatMessage(m.TimeUtc, m.From, m.To, m.Text));
+        if (m.To.Length == 0 || Same(m.To, Station)) Raise(ChatReceived, new PeerChatMessage(m.TimeUtc, m.From, m.To, m.Text, m.Pass));
         PeerConnection[] targets;
         lock (_lock) targets = _clients.Where(kv => kv.Value != from && (m.To.Length == 0 || Same(m.To, kv.Key))).Select(kv => kv.Value).ToArray();
         foreach (var c in targets) _ = c.SendAsync(PeerProtocol.Chat, m);
@@ -830,7 +833,7 @@ public sealed class PeerLink : IDisposable
                         if (e.Body<PeerProtocol.TxStateBody>() is { } ts) { _holders = ts.Holders; Raise(TransmitHoldersChanged, (IReadOnlyList<TxLease>)ts.Holders); }
                         break;
                     case PeerProtocol.Chat:
-                        if (e.Body<PeerProtocol.ChatBody>() is { } c) Raise(ChatReceived, new PeerChatMessage(c.TimeUtc, c.From, c.To, c.Text));
+                        if (e.Body<PeerProtocol.ChatBody>() is { } c) Raise(ChatReceived, new PeerChatMessage(c.TimeUtc, c.From, c.To, c.Text, c.Pass));
                         break;
                     case PeerProtocol.Status:
                         if (e.Body<StationStatus>() is { } ps && !Same(ps.Station, Station))

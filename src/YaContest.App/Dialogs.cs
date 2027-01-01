@@ -1464,6 +1464,8 @@ public sealed class HelpDialog : Window
         ("Alt+U", "Run / S&P"),
         ("Ctrl+Q", "torna alla frequenza di CQ, in Run"),
         ("Alt+N", "nota del QSO in corso"),
+        ("Alt+J o Alt+I", "multi-operatore: postazioni in rete e messaggi, apre e chiude"),
+        ("Alt+G", "multi-operatore: scrive un messaggio a tutte le postazioni o a una sola"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),

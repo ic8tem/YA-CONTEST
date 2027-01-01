@@ -231,6 +231,7 @@ public sealed partial class MainWindow : Window
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
         root.Children.Add(ReadOnlyBanner());
+        root.Children.Add(BackupBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -844,6 +845,7 @@ public sealed partial class MainWindow : Window
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
         Services?.OnContestChanged();
+        OfferBackup();
     }
 
     static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
@@ -1749,7 +1751,7 @@ public sealed partial class MainWindow : Window
         var q = _session.Add(Candidate());
         Services?.OnQsoLogged(q);
         QtcReminder(q);
-        if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
+        if (_session.Log.Count % 10 == 0) BackupLog();
         Wipe();
         // RTTY in RUN: tocca al prossimo dei nominativi in attesa
         Stack.Remove(q.Call);

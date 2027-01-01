@@ -822,7 +822,7 @@ public sealed class NetworkDialog : FormDialog
     }
 
     static readonly (string Key, string Label)[] QLogMethods = { ("sqlite", "Database (qlog.db)"), ("udp", "UDP (WSJT-X Logged ADIF)") };
-    readonly CheckBox _qlOn, _qlBackup, _qlNewer;
+    readonly CheckBox _qlOn, _qlBackup, _qlNewer, _backupAsk;
     readonly ComboBox _qlMethod;
     readonly TextBox _qlPath, _qlUdp;
     YaContest.Core.Export.QLogSettings ReadQLog(YaContest.Core.Export.QLogSettings q)
@@ -927,7 +927,8 @@ public sealed class NetworkDialog : FormDialog
         };
         Row("Ultimo invio", new StackPanel { Spacing = 4, Children = { stTxt, now } }, "«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.");
         Section("Backup");
-        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
+        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.");
+        _backupAsk = Row("Senza cartella", new CheckBox { IsChecked = s.BackupAsk, Content = "Proponila quando apro un contest nuovo" });
         Section("Club Log");
         _clOn = Row("Invia i QSO a Club Log", new CheckBox { IsChecked = s.ClubLogEnabled, Content = "In tempo reale nella modalità DXpedition" }, "Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.");
         _clAll = Row("Anche nei contest", new CheckBox { IsChecked = s.ClubLogAllContests, Content = "Non solo in DXpedition" });
@@ -1004,7 +1005,7 @@ public sealed class NetworkDialog : FormDialog
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
-        _s.BackupFolder = _backup.Text ?? "";
+        _s.BackupFolder = (_backup.Text ?? "").Trim(); _s.BackupAsk = _backupAsk.IsChecked == true;
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";

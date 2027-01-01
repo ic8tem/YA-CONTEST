@@ -2537,7 +2537,7 @@ public sealed partial class AppServices : IDisposable
         {
             try { _w.Digital.SetStatus(CwStatus() + SdrStatus() + AudioSkimmerStatus); } catch { }
         }
-        if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
+        if (_ticks % 600 == 0) _w.BackupLog();
     }
 
     ContestCategory Category()

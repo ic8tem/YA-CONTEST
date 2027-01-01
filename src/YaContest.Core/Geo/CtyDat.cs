@@ -15,10 +15,17 @@ public sealed class CtyEntity
     public string MainPrefix => Prefix.TrimStart('*');
 }
 
-public sealed record CtyMatch(CtyEntity Entity, int CqZone, int ItuZone, string Continent, double Lat, double Lon);
+public sealed record CtyMatch(CtyEntity Entity, int CqZone, int ItuZone, string Continent, double Lat, double Lon)
+{
+    /// <summary>La zona CQ / ITU l'ha scritta l'operatore fra le sue eccezioni: vale più della call history.</summary>
+    public bool MyCq { get; init; }
+    public bool MyItu { get; init; }
+}
 
 public sealed class CtyDat
 {
+    /// <summary>Eccezioni dell'operatore («questo nominativo è di…»): valgono prima di cty.dat.</summary>
+    public CallExceptions? Exceptions { get; set; }
     readonly Dictionary<string, (CtyEntity E, int? Cq, int? Itu, string? Cont, double? Lat, double? Lon)> _prefix = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, (CtyEntity E, int? Cq, int? Itu, string? Cont, double? Lat, double? Lon)> _exact = new(StringComparer.OrdinalIgnoreCase);
     int _maxLen;
@@ -106,6 +113,17 @@ public sealed class CtyDat
     {
         if (string.IsNullOrWhiteSpace(call)) return null;
         call = call.Trim().ToUpperInvariant();
+        if (Exceptions?.For(call) is { } mine && Entities.FirstOrDefault(e => e.MainPrefix.Equals(mine.Prefix, StringComparison.OrdinalIgnoreCase)) is { } ent)
+        {
+            // stesso paese di cty.dat: le zone non scritte restano quelle del nominativo (W6 zona 3), altrimenti quelle del paese nuovo
+            var m = LookupFile(call) is { } f && f.Entity == ent ? f : Make((ent, null, null, null, null, null));
+            return m with { CqZone = mine.CqZone ?? m.CqZone, ItuZone = mine.ItuZone ?? m.ItuZone, MyCq = mine.CqZone != null, MyItu = mine.ItuZone != null };
+        }
+        return LookupFile(call);
+    }
+
+    CtyMatch? LookupFile(string call)
+    {
         if (_exact.TryGetValue(call, out var ex)) return Make(ex);
         string key = EffectiveCall(call);
         if (_exact.TryGetValue(key, out ex)) return Make(ex);

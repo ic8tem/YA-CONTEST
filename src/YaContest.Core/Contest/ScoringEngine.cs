@@ -523,6 +523,9 @@ public sealed class ScoringEngine
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
     string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
 
+    /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
+    public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;
+
     static readonly System.Text.RegularExpressions.Regex Grid4Rx = new(@"^[A-R]{2}[0-9]{2}", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     /// <summary>Rover (/R): da un quadrato nuovo è un QSO nuovo (ARRL VHF, CQ VHF), il quadrato entra nella chiave dei doppi.</summary>

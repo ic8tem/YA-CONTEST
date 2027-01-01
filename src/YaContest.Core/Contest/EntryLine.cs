@@ -123,9 +123,10 @@ public static class EntryLine
         _ => Array.Empty<string>(),
     };
 
-    /// <summary>Zona da proporre: quella della call history (se possibile), altrimenti quella di cty.dat; 0 = non si sa.</summary>
+    /// <summary>Zona da proporre: quella scritta fra le mie eccezioni, quella della call history (se possibile), altrimenti quella di cty.dat; 0 = non si sa.</summary>
     public static int ProposedZone(string call, bool cq, CtyMatch? cty, IReadOnlyDictionary<string, string>? h) =>
-        RiskyQsos.ExpectedZone(call, cq, null, h, out _) is int z && z <= (cq ? 40 : 90) ? z : cty == null ? 0 : cq ? cty.CqZone : cty.ItuZone;
+        cty != null && (cq ? cty.MyCq : cty.MyItu) ? cq ? cty.CqZone : cty.ItuZone
+        : RiskyQsos.ExpectedZone(call, cq, null, h, out _) is int z && z <= (cq ? 40 : 90) ? z : cty == null ? 0 : cq ? cty.CqZone : cty.ItuZone;
 }
 
 /// <summary>Macro CW con «&lt;» (+2 WPM) e «&gt;» (−2 WPM): i pezzi del messaggio, ognuno con la differenza dalla velocità scelta.</summary>

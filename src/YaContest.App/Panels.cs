@@ -337,6 +337,7 @@ public sealed class SpotPanel : UserControl
         var band = _band;
         if (band != null) Add($"Togli tutti gli spot dei {band}", x => Band.FromKHz(x.FreqKHz)?.Name == band);
         Add("Togli tutti gli spot", _ => true);
+        if (hit != null && Owner != null) foreach (var mi in Owner.CallExceptionItems(hit.Call)) menu.Items.Add(mi);
         menu.ShowAt(_view, true);
     }
 

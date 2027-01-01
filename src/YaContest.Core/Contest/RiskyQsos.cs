@@ -33,12 +33,13 @@ public static class RiskyQsos
     /// </summary>
     public static int? ExpectedZone(string call, bool cq, CtyDat? cty, IReadOnlyDictionary<string, string>? history, out string source)
     {
+        var m = cty?.Lookup(call);
+        if (m != null && (cq ? m.MyCq : m.MyItu)) { source = "mie eccezioni"; return cq ? m.CqZone : m.ItuZone; }
         source = "";
         if (history != null)
             foreach (var k in cq ? CqKeys : ItuKeys)
                 foreach (var kv in history)
                     if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out var hz) && hz > 0) { source = "call history"; return hz; }
-        var m = cty?.Lookup(call);
         if (m == null || MultiZone.Contains(m.Entity.MainPrefix) || !cq && MultiZoneItu.Contains(m.Entity.MainPrefix)) return null;
         source = "cty.dat";
         int z = cq ? m.CqZone : m.ItuZone;
@@ -60,10 +61,11 @@ public static class RiskyQsos
     /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
     /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
-    /// es. sezione UBA non in elenco).
+    /// es. sezione UBA non in elenco). <paramref name="unknownCountry"/>: nominativi che cty.dat non conosce.
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
-        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null)
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null,
+        bool unknownCountry = true)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -76,6 +78,7 @@ public static class RiskyQsos
             var call = q.Call.Trim().ToUpperInvariant();
             var reasons = new List<string>();
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
+            if (unknownCountry && engine.IsUnknownCountry(call)) reasons.Add("paese sconosciuto: controlla il nominativo");
             int n = times[call];
             bool? known = null;
             if (inScp != null)

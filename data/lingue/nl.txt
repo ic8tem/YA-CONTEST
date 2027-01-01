@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	De radio was in AM blijven staan: ter
 IOTA ({0} gruppi)	IOTA ({0} groepen)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-lijst ontbreekt (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-lijst ontbreekt: download groups.json en dxcc_matches_one_iota.json van iota-world.org (Downloads) en zet ze in {0} — Instellingen › Databases
+Nessun rotore configurato	Geen rotor ingesteld
+Luna: serve il locatore della stazione	Maan: de locator van het station is nodig
+Inseguo la Luna: STOP per smettere	Maan wordt gevolgd: STOP om te stoppen
+Inseguo la Luna solo in azimut: STOP per smettere	Maan wordt alleen in azimut gevolgd: STOP om te stoppen
+Luna: inseguimento spento	Maan: volgen uit
+Luna {0}° / {1}°	Maan {0}° / {1}°
+Luna bassa fino alle {0}Z	Maan laag tot {0}Z
+Luna bassa	Maan laag
+Rotore {0}: la Luna è in un settore vietato	Rotor {0}: de Maan staat in een verboden sector
+Rotore {0}: la Luna è fuori dalla corsa	Rotor {0}: de Maan ligt buiten het draaibereik
+Vento forte nelle prossime ore: {0} km/h da {1}°	Harde wind in de komende uren: {0} km/h uit {1}°
+Vento forte: {0} km/h da {1}°	Harde wind: {0} km/h uit {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Wind {0} km/h: antenne in de windrichting, {1}°
 fine	einde
 pausa	pauze
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: nog 2 minuten, daarna {1} pauze
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: gestopt, de positie verandert al {1} seconden niet. Controleer motor, rem en antenne
 Rotore {0}: non si muove, ripeto il comando	Rotor {0}: beweegt niet, ik herhaal het commando
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: gestopt, draait al langer dan {1} seconden
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotor {0}: gestopt, draaide de andere kant op dan gevraagd
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° ligt in een verboden sector, of de weg erheen loopt erdoor
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° ligt buiten het draaibereik
-Nessun rotore configurato	Geen rotor ingesteld
+Nessun rotore in elevazione su questa banda	Geen elevatierotor op deze band
+Rotore → {0}° / {1}°	Rotor → {0}° / {1}°
 Rotore → {0}°	Rotor → {0}°
+Giro libero orario: STOP per fermare	Vrij draaien met de klok mee: STOP om te stoppen
+Giro libero antiorario: STOP per fermare	Vrij draaien tegen de klok in: STOP om te stoppen
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Vrij draaien: de rotor meldt niet waar hij staat, of aan die kant is het draaibereik op
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotor {0}: meldt niet waar hij staat, stappen zijn niet mogelijk
+Rotore {0}: da quella parte c'è un settore vietato	Rotor {0}: aan die kant ligt een verboden sector
+Rotore {0}: da quella parte la corsa è finita	Rotor {0}: aan die kant houdt het draaibereik op
+{0} è a {1}°: fuori dal fascio	{0} staat op {1}°: buiten de bundel
+Consiglio: {0}° · {1} da collegare	Advies: {0}° · {1} te werken
+Consiglio: {0}°	Advies: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automatisch)
 Direzione sconosciuta (serve il locatore)	Richting onbekend (locator nodig)
 Rotore fermo	Rotor gestopt
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster niet verbonden (Instelling
 Nessuno spot da lavorare più in alto	Geen te werken spots hogerop
 Nessuno spot da lavorare più in basso	Geen te werken spots lagerop
 Beacon {0} su {1} kHz: in ascolto	Baken {0} op {1} kHz: aan het luisteren
+Segnali CW sullo spettro: ho acceso lo skimmer	CW-signalen op het spectrum: ik heb de skimmer aangezet
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	De VHF-module heeft zijn panadapter gesloten: de SDR is hier weer vrij
 QSY dal modulo VHF non fatto: in trasmissione	QSY vanuit de VHF-module niet uitgevoerd: bezig met zenden
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST houdt de SDR bezet: vink «Panadapter in de VHF-module» aan in Instellingen › Radio, keyer en audio › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW-skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	decodeert de CW van de hele ontvangen band (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Met de SDR aan (panadapter of CW-ontvangst) gaan de gedecodeerde roepnamen naar de bandmap met de aanduiding SKM: wie CQ roept met een gevulde ruit en «CQ», wie in een verbinding zit met een open ruit en «in QSO» (eenmaal gelezen telt als het een bekende roepnaam is). Roepnamen die op /B eindigen en die in de bakensegmenten zijn gemarkeerd als «baken»: klikken = gaan luisteren, zonder roepnaam in het veld.
+Skimmer CW da solo	CW-skimmer vanzelf
+si accende quando sullo spettro si vedono segnali CW	gaat aan wanneer op het spectrum CW-signalen te zien zijn
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Alleen in contests met CW. Zet u hem met de hand uit op de panadapter, dan blijft hij uit tot de volgende start.
 Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	decodeert de RTTY-stations van de hele ontvangen band (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd en 170 Hz, in contests met RTTY. De SKM-spots hebben de frequentie van de mark; met één klik gaat de radio naar de juiste plek, zowel in FSK als in AFSK op LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Waar word ik gehoord (RBN)…
 Ore di attività e pause…	Activiteitsuren en pauzes…
 Andamento del rate…	Verloop van de rate…
 Band map: mostra / nascondi	Bandmap: tonen / verbergen
+Log sopra e spettro sotto	Log boven en spectrum onder
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Ruisonderdrukking in SSB (RNNoise): aan / uit
 Filtro della radio: stretto / largo	Filter van de radio: smal / breed
 Disposizione pannelli…	Indeling van de panelen…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Rechtsklik: macro bewerken
 Mappa	Kaart
 Trascina per allargare o stringere i QTC	Sleep om de QTC's breder of smaller te maken
 Trascina per allargare o stringere le colonne	Sleep om de kolommen breder of smaller te maken
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Voor het log boven en het spectrum onder is een scherm van minstens 1000 punten hoog nodig
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap verborgen (Ctrl+A om hem te tonen)
 Band map visibile	Bandmap zichtbaar
 Testo RTTY/CW	RTTY/CW-tekst
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Lijst
 Tara qui	Hier kalibreren
 Riapri	Heropenen
+Sempre visibile	Altijd zichtbaar
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	De panadapter gaat met het programma vanzelf weer open, op dezelfde plek, en blijft boven het hoofdvenster: het spectrum staat altijd klaar voor QSY's
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-contesten: ON4KST-berichten met een frequentie en spots van de band. HF in RUN en split: wie je roept
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF van de radio: stem goed af op een sterk station (in SSB en RTTY een draaggolf, op zero beat) en druk. Het programma meet hoever het verschoven staat en bewaart de correctie voor deze mode
 Riapri con {0}	Heropenen met {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM-formaat (UDP)
 di serie	standaard
 verde	groen
 viola	paars
+solo se fuori dal fascio	alleen als buiten de bundel
 Rotori d'antenna	Antennerotors
 Opzioni	Opties
 Pannello	Paneel
 Mostra il pannello dei rotori	Rotorpaneel tonen
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Een regel onder de radiostrook, alleen als er minstens één rotor is: positie, doel, → DX, lange weg, STOP en graden met de hand. Zonder paneel blijven Alt+L, Alt+Shift+L en Ctrl+Shift+B (STOP van alle rotors) werken.
-Rotazione automatica	Automatisch draaien
-Gira da solo verso la stazione quando il suo locatore è noto	Draait vanzelf naar het station als zijn locator bekend is
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Optioneel: na een korte pauze in het typen draait de rotor naar de locator van de roepnaam (veld, call history, KST-chat). Alt+L doet het met de hand.
+Gira da solo in HF	Draait vanzelf op HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Na een korte pauze in het typen draait de rotor naar het station in het veld. Op HF standaard nooit: u zou bij elke roepnaam draaien.
+Gira da solo a 50 e 70 MHz	Draait vanzelf op 50 en 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	De locator is nodig (veld, call history, KST-chat). Alt+L draait met de hand.
+Gira da solo da 144 MHz in su	Draait vanzelf vanaf 144 MHz
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Waarschuwen als het ingevoerde station buiten de bundel ligt (vanaf 50 MHz)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	In het rotorpaneel, met de knop «Draaien». Houdt rekening met de lobbreedte van de rotor.
 Rotore bloccato (secondi)	Rotor geblokkeerd (seconden)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Als de rotor wordt aangestuurd en de positie zo lang niet verandert, stopt het programma hem en geeft het een melding. 0 = controle uit.
 Giro più lungo (secondi)	Langste draai (seconden)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Na deze tijd stopt de rotor in elk geval. Langzame rotors doen 60–100 seconden over een volle slag. 0 = controle uit.
+Luna: elevazione minima (gradi)	Maan: minimale elevatie (graden)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Onder deze elevatie wacht het volgen tot de Maan hoger komt. De knop ‘Maan’ verschijnt in het rotorpaneel wanneer de contest via de Maan (EME) gaat.
+Luna: passo (gradi)	Maan: stap (graden)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	De antenne beweegt wanneer de Maan zoveel verschoven is. Ga bij smalle antennes naar 1.
+Vento forte	Harde wind
+Avvisa e proponi di mettere l'antenna lungo il vento	Waarschuwen en voorstellen de antenne in de windrichting te zetten
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Wind van nu en van de komende drie uur van Open-Meteo, elk kwartier uitgelezen. Alleen het vak van vier tekens wordt verzonden. De antenne beweegt niet vanzelf.
+Soglia del vento (km/h)	Winddrempel (km/h)
+Conta la raffica più forte.	De sterkste windstoot telt.
 Tipo	Type
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT op deze pc: in YA-ROT moet het luisteren «PstRotator» aan staan. YA-ROT-server: poort 4533 voor de eerste rotor, 4534 voor de tweede… Extern station: loopt via dezelfde verbinding als de radio (server 0.6.5 of nieuwer).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, bv. «HF» of «144». Leeg = naam van het type; voor het externe station de naam die op de server is ingevuld.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Breedte van de lob (graden)
 Solo per il disegno sulla mappa.	Alleen voor de weergave op de kaart.
 bidirezionale (dipolo rotativo): basta mezzo giro	bidirectioneel (draaibare dipool): een halve slag is genoeg
+Elevazione	Elevatie
+Il rotore muove anche l'elevazione	De rotor beweegt ook de elevatie
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Nodig om de Maan te volgen. Voor GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT en PstRotator.
+Rampa	Aanloop
+Parti e fermati piano	Rustig starten en stoppen
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Start op 50% van de snelheid, gaat naar 75% en dan naar 100%; voor aankomst gebeurt het omgekeerde. Werkt met de Yaesu GS-232B en met rotctld (YA-ROT server): de andere besturingen hebben geen snelheidscommando.
+Partenza al 50% (secondi)	Start op 50% (seconden)
+Partenza al 75% (secondi)	Start op 75% (seconden)
+Arrivo al 75% (secondi)	Aankomst op 75% (seconden)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	De aankomstseconden zijn seconden draaien op volle snelheid, die het programma zelf meet.
+Arrivo al 50% (secondi)	Aankomst op 50% (seconden)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L draait alleen de rotors van de gebruikte band. Niets aangevinkt = alle banden.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: verboden sectoren schrijf je zo: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotor {0}: kies de COM-poort
@@ -1893,6 +1950,8 @@ Mio call	Mijn call
 Suo call	Zijn call
 Sblocca ROS	SWR ontgrendelen
 gradi	graden
+Gira	Draaien
+Luna	Maan
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Filterbreedte van de externe radio: getoond wordt de breedte die de radio echt heeft, klik om die te wijzigen
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	De server heeft het zenden gestopt wegens hoge SWR. Controleer de antenne en ontgrendel daarna
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Draait naar het station in het roepnaamveld (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Lange weg (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Stopt alle rotors (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Typ de graden en druk op Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Typ de graden en druk op Enter; bij een rotor met ook elevatie azimut/elevatie, bv. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotor: typ een getal van 0 tot 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Vrij draaien tegen de klok in: de antenne draait tot u op STOP drukt, of tot de eindaanslag
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Vrij draaien met de klok mee: de antenne draait tot u op STOP drukt, of tot de eindaanslag
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Stappen van 1, 2, 5 en 10 graden: klikken na elkaar tellen op
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	De antenne volgt de Maan, in azimut en (als de rotor die heeft) in elevatie. Uitschakelen met STOP of met elk ander commando aan de rotor
+Gira l'antenna nella direzione scritta qui accanto	Draait de antenne naar de richting die hiernaast staat
 Gira solo questo rotore verso la stazione nel campo nominativo	Draait alleen deze rotor naar het station in het roepnaamveld
 Ferma solo questo rotore	Stopt alleen deze rotor
 BLOCCATO	GEBLOKKEERD
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Gestopt: de positie veranderde niet
 Fermato: girava da troppo tempo	Gestopt: draaide te lang
+Fermato: girava dalla parte opposta	Gestopt: draaide de andere kant op
 Alt+L muove questo rotore	Alt+L draait deze rotor
 Non serve la banda in uso: Alt+L non lo muove	Hoort niet bij de gebruikte band: Alt+L draait hem niet
 Radio remota	Externe radio
@@ -2286,6 +2351,7 @@ QSO nei log	QSO's in de logs
 Nominativi diversi	Verschillende roepnamen
 Paesi collegati	Gewerkte landen
 QSO verificati	Gecontroleerde QSO's
+Classifica	Ranglijst
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Score na de kruiscontrole van de logs; ernaast de geclaimde. Dit is niet de officiële uitslag van de contest.
 Mappa dei collegamenti	Kaart van de verbindingen
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Gevuld: gewerkt. Alleen omtrek: op een andere band gewerkt. Sleep om te verschuiven, muiswiel of twee vingers om te zoomen.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 boven 50 MHz: voor de band {0} is de transverter nodig (Instellingen › Radio › Transverter) — met de oscillator van {1} MHz zou de MF {2} MHz zijn, buiten het bereik van de radio
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: de transverter (oscillator {0} MHz) is niet nodig op de band {1} — zet hem uit in Instellingen › Radio › Transverter
 Split off	Split uit
+tutto	alles
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Breedte van het spectrum rond de frequentie van de radio (ook + en −, of Ctrl + muiswiel)
 {0} righe/s	{0} regels/s
 Velocità della cascata (righe al secondo)	Snelheid van de waterval (regels per seconde)
 media off	middeling uit
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» niet uitgevoerd (RPRT 
 , errore di I/O	, I/O-fout
 rigctld: frequenza non leggibile	rigctld: frequentie niet leesbaar
 nessuna risposta	geen antwoord
+il controllore non accetta la velocità: rampa non usata	de besturing accepteert de snelheid niet: aanloop niet gebruikt
 il controllore GS-232 non risponde	de GS-232-controller antwoordt niet
 risposta GS-232 non valida: {0}	ongeldig GS-232-antwoord: {0}
 il controllore SPID non risponde	de SPID-controller antwoordt niet
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Tegenstation:
 Sciami (prossimi massimi)	Zwermen (komende maxima)
 Luna ed EME	Maan en EME
+Insegui la Luna	Maan volgen
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	De antenne volgt de Maan tot u op STOP drukt of haar op een andere manier draait. Stap en minimale elevatie: YA-CONTEST, Instellingen › Antennerotors
   attivo	  actief
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant RA {0}° Dec {1}°, {2} km/s, activiteit {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dagzwerm (alleen radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antenne op {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	EME-vensters in de komende 48 u (Maan boven {0}° bij beide):
 nessuna	geen
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} u  max {3}°/{4}°  halverwege: az {5}° el {6}°
+Smetti di inseguire	Stoppen met volgen
+aspetto che la Luna salga	wachten tot de Maan opkomt
+antenna sulla Luna	antenne op de Maan
+nessun rotore	geen rotor
 Luna da {0}: az {1}° el {2}°	Maan vanuit {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	vanuit {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler van mijn echo {0} Hz
+con {0} {1} Hz	met {0} {1} Hz
 Mostra	Tonen
 ultimi QSO	laatste QSO's
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Na elke QSO verschijnen hier de hogere banden van de contest met dat station.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST-chat niet verbonden: ber
 multibanda: {0}	multiband: {0}
 {0} sked aggiunti	{0} skeds toegevoegd
 sked già presenti	skeds al aanwezig
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Segmenten = nog te werken km in elke richting. Klik = antenne daarheen draaien
+Anche a 50 e 70 MHz	Ook op 50 en 70 MHz
+Conta la previsione tropo	Rekening houden met de tropo-verwachting
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Bij open tropo (index boven 2) tellen stations verder dan 200 km in die richting zwaarder mee
+Azzera gli ascolti	Luistergeschiedenis wissen
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Pas beluisterde richtingen zakken een twintigtal minuten in de ranglijst: zo staan ze meteen allemaal weer gelijk
+Le migliori direzioni	De beste richtingen
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimut/seconden gescheiden door komma's, bv. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Van de drukste subvakken
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	De richtingen met de meeste bekende stations om u heen, uit de database van de IARU-robot, 45 seconden elk
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Geen subvak: de database vhf.csv en de locator van het station zijn nodig
+Dalle migliori direzioni	Van beste richtingen
+Avvia il giro	Ronde starten
+Salta	Overslaan
+Ferma il giro e tutti i rotori	Stopt de ronde en alle rotoren
+Gira finché non premi STOP, o fino al fine corsa	Draait tot u op STOP drukt, of tot de eindaanslag
+Tutti i quadratini	Alle subvakken
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	De lijst van de subvakken met de meeste stations, vak voor vak: een klik draait de antenne daarheen
+Quadratini entro km	Subvakken binnen km
+⟲ Antiorario	⟲ Linksom
+Orario ⟳	Rechtsom ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Stap in graden vanaf de huidige antennestand; klikken na elkaar tellen op
+Gira a mano	Met de hand draaien
+Giro d'ascolto	Luisterronde
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	De tijd staat stil zolang u zendt of er een roepnaam in het veld staat. Draait u de antenne op een andere manier, dan pauzeert de ronde.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Etappes: typ azimut/seconden gescheiden door komma's, bv. 325/60, 0/60
+Puntamento spento	Richten uit
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Contest via de Maan: het volgen staat op het tabblad MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Geldt vanaf 144 MHz; op 50 en 70 MHz met het vinkje hieronder. Op HF draait u de antenne met de hand.
+Nessuna stazione da collegare	Geen station te werken
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Nodig: de ON4KST-chat, de cluster of een locatordatabase.
+Resta qui: {0}°	Hier blijven: {0}°
+Prossima direzione: {0}°	Volgende richting: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} in de chat of op de cluster, nog {1} bekend{2}
+ · nessun rotore: gira a mano	 · geen rotor: draai met de hand
+Gira a {0}°	Draaien naar {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} te werken · {1} km
+nessuno adesso · {0} note	nu niemand · {0} bekend
+Riprendi	Hervatten
+Tappa {0}/{1}: l'antenna va a {2}°	Etappe {0}/{1}: de antenne gaat naar {2}°
+Gira a mano a {0}° · ancora {1} s	Draai met de hand naar {0}° · nog {1} s
+In ascolto a {0}° · ancora {1} s	Luisteren op {0}° · nog {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Wachten: u zendt of er staat een roepnaam in het veld
+In pausa	Gepauzeerd
+In pausa: l'antenna è stata girata in altro modo	Gepauzeerd: de antenne is op een andere manier gedraaid
+Giro fermato: il rotore non raggiunge nessuna tappa	Ronde gestopt: de rotor bereikt geen enkele etappe
+media delle due	gemiddelde van beide
+propria (GFS)	eigen (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo-index: de locator van het station ontbreekt in YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — de kaarten van Hepburn en F5LEN worden gebruikt
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kaarten: William Hepburn (dxinfocentre.com) en F5LEN (tropo.f5len.org). Leesengine: LIVETROPOVHF van IC8TEM (GPL-3.0). Hepburn-index: 0–1 normaal, 3 verbetering, 5 sterk, 7 zeer sterk, 8+ duct. «Tot» = afstand waarover het gemiddelde op 3 of hoger blijft.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Eigen verwachting van LIVETROPOVHF van IC8TEM (GPL-3.0) uit de profielen van het GFS-model (NOAA/NCEP, dienst NOMADS; Open-Meteo.com als reserve en voor de zeewatertemperatuur), binnen ongeveer 1000 km. Index zoals die van Hepburn: 0–1 normaal, 3 verbetering, 5 sterk, 7 zeer sterk, 8+ duct. ‘Tot’ = afstand waarover het gemiddelde 3 of hoger blijft.
 Indice tropo: in attesa	Tropo-index: wachten
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Waar de index vandaan komt: kaarten van Hepburn en F5LEN, of de eigen verwachting die hier uit de GFS-profielen wordt berekend
 Apri LIVETROPOVHF	LIVETROPOVHF openen
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Start LIVETROPOVHF uit de map die in de instellingen is opgegeven (kaart, spots in real time, eigen verwachting)
   Ora:	  Uur:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kaarten: William Hepburn (dxinfocentre.com) en F5LEN (tropo.f5len.org). Leesengine: LIVETROPOVHF van IC8TEM (GPL-3.0). Hepburn-index: 0–1 normaal, 3 verbetering, 5 sterk, 7 zeer sterk, 8+ duct. «Tot» = afstand waarover het gemiddelde op 3 of hoger blijft.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Geef de map van LIVETROPOVHF op in Instellingen › VHF-hulpmiddelen.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF niet gevonden in {0} (download het van github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropo-index: kaarten downloaden…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo-index: downloaden uitgezet in de instellingen{0}
  e nessuna mappa recente in LIVETROPOVHF	 en geen recente kaart in LIVETROPOVHF
 Indice tropo: {0}	Tropo-index: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo-index: de locator van het station ontbreekt in YA-CONTEST
 adesso ({0}Z)	nu ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Beste: richting {0} ({1}) op {2}°, {3}Z, index {4} ({5}){6}
  · bande: {0} MHz	 · banden: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Richting
 fino a	tot
 ora	uur
 Nessuna direzione coperta dalle mappe scelte.	Geen richting gedekt door de gekozen kaarten.
+Nessuna previsione: premi «Aggiorna».	Geen verwachting: druk op ‘Vernieuwen’.
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Geen kaarten: druk op «Vernieuwen» (of geef LIVETROPOVHF op in de instellingen).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antenne op {2}°, {3} km, gemiddelde index {4} (max. {5}, {6}){7}
 , aperto fino a {0} km	, open tot {0} km
  · prova {0} MHz	 · probeer {0} MHz
+Puntamento	Richten
 Nel fascio	In de bundel
 Multibanda	Multiband
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Ook de stations uit de locatordatabases (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NW
 Hepburn Europa E	Hepburn Europa O
 F5LEN Europa	F5LEN Europa
-media delle due	gemiddelde van beide
 cartella di LIVETROPOVHF (facoltativa)	map van LIVETROPOVHF (optioneel)
 Cartella di LIVETROPOVHF	Map van LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (leeg = gebruikelijke waarden)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Maximale afstand (km)
 Strumenti VHF: previsione tropo	VHF-hulpmiddelen: tropo-verwachting
 Indice	Index
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	De kaarten zijn van William Hepburn (dxinfocentre.com) en van F5LEN (tropo.f5len.org); de engine die ze leest is die van LIVETROPOVHF van IC8TEM. Als je de map van een geïnstalleerde LIVETROPOVHF opgeeft en daar recente kaarten staan, gebruikt de module die zonder iets te downloaden.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	‘eigen (GFS)’ is de eigen verwachting van LIVETROPOVHF, hier berekend uit de profielen van het GFS-model: met deze keuze downloadt de module van NOMADS (NOAA) ongeveer 1000 km rond uw vak van 4 tekens, bij elke nieuwe modelrun (4 per dag, ongeveer anderhalve minuut).
 Strumenti VHF: multibanda	VHF-hulpmiddelen: multiband
 Messaggio di QSY	QSY-bericht
 Frequenze di QSY	QSY-frequenties
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked over (minuten)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	In het bericht: {freq} = frequentie in MHz, {call} = roepnaam, {band} = band.
 Strumenti VHF: EME	VHF-hulpmiddelen: EME
 Elevazione minima Luna (°)	Minimale elevatie Maan (°)
+risposta troppo grande	antwoord te groot
+NOMADS: risposta {0}, attendo 30 s	NOMADS: antwoord {0}, 30 s wachten
+NOMADS non risponde	NOMADS reageert niet
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: geen recente GFS-run beschikbaar
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Eigen verwachting: GFS wordt van NOMADS gedownload, {0} van {1} (run van {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: GFS-run onvolledig
+limite orario di Open-Meteo raggiunto	uurlimiet van Open-Meteo bereikt
+limite giornaliero di Open-Meteo raggiunto	daglimiet van Open-Meteo bereikt
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: limiet per minuut, 60 s wachten
+Open-Meteo ha rifiutato la richiesta	Open-Meteo heeft het verzoek geweigerd
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo blijft weigeren vanwege de limiet per minuut
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Eigen verwachting: GFS wordt van Open-Meteo gedownload, {0} punten van {1}
+Previsione propria: nessun dato	Eigen verwachting: geen gegevens
+Previsione propria: zona della stazione non valida	Eigen verwachting: gebied van het station ongeldig
+Previsione propria: scarico i profili GFS…	Eigen verwachting: GFS-profielen downloaden…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS reageert niet: verder met Open-Meteo…
+i dati ricevuti non contengono profili validi	de ontvangen gegevens bevatten geen geldige profielen
+Previsione propria: interrotta	Eigen verwachting: onderbroken
+Previsione propria non riuscita: {0}	Eigen verwachting mislukt: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Eigen verwachting: GFS van {0} UTC van {1}, {2} punten, berekend om {3} UTC
 Indice tropo: nessun dato	Tropo-index: geen gegevens
 taratura assente	kalibratie ontbreekt
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kaarten gelezen

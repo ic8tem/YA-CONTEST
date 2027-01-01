@@ -5,11 +5,17 @@ using YaContest.Core.Model;
 
 namespace YaContest.Core.Contest;
 
-public sealed record SsbMark(double FreqKHz, DateTime LastHeard, double SnrDb);
+/// <summary>WidthKHz = ingombro visto sullo spettro: da <see cref="SsbMarks.OccupiedKHz"/> in su la frequenza è occupata in SSB.</summary>
+public sealed record SsbMark(double FreqKHz, DateTime LastHeard, double SnrDb, double WidthKHz = 0)
+{
+    public bool Occupied => WidthKHz >= SsbMarks.OccupiedKHz;
+}
 
 public sealed class SsbMarks
 {
     public const double SameKHz = 0.8;
+    /// <summary>Ingombro oltre il quale la frequenza si assegna alla SSB, senza punto di domanda.</summary>
+    public const double OccupiedKHz = 1.5;
     /// <summary>Distanza tipica fra la portante soppressa e il bordo vicino della voce.</summary>
     public const double VoiceEdgeKHz = 0.2;
     readonly List<SsbMark> _marks = new();
@@ -20,6 +26,13 @@ public sealed class SsbMarks
         if (loKHz > hiKHz) (loKHz, hiKHz) = (hiKHz, loKHz);
         bool lsb = hiKHz < 10000 && Band.FromKHz(loKHz)?.Name != "60";
         return Math.Round(lsb ? hiKHz + VoiceEdgeKHz : loKHz - VoiceEdgeKHz, 1);
+    }
+
+    /// <summary>Tratto occupato (kHz veri) dalla frequenza della radio e dall'ingombro: il contrario di <see cref="Dial"/>.</summary>
+    public static (double Lo, double Hi) Extent(double dialKHz, double widthKHz)
+    {
+        bool lsb = dialKHz < 10000 && Band.FromKHz(dialKHz)?.Name != "60";
+        return lsb ? (dialKHz - VoiceEdgeKHz - widthKHz, dialKHz - VoiceEdgeKHz) : (dialKHz + VoiceEdgeKHz, dialKHz + VoiceEdgeKHz + widthKHz);
     }
 
     static readonly Dictionary<string, double> PhoneFrom = new()
@@ -39,13 +52,14 @@ public sealed class SsbMarks
     }
 
     /// <summary>Sentita adesso; vero se il segno è nuovo.</summary>
-    public bool Heard(double khz, double snrDb, DateTime now)
+    public bool Heard(double khz, double snrDb, DateTime now, double widthKHz = 0)
     {
         int i = -1;
         for (int k = 0; k < _marks.Count; k++) if (Math.Abs(_marks[k].FreqKHz - khz) < SameKHz && (i < 0 || Math.Abs(_marks[k].FreqKHz - khz) < Math.Abs(_marks[i].FreqKHz - khz))) i = k;
-        if (i < 0) { _marks.Add(new(khz, now, snrDb)); return true; }
+        if (i < 0) { _marks.Add(new(khz, now, snrDb, widthKHz)); return true; }
         // la stima balla di qualche decina di Hz con le parole: si media, così il segno non trema
-        _marks[i] = new(_marks[i].FreqKHz + 0.2 * (khz - _marks[i].FreqKHz), now, snrDb);
+        _marks[i] = new(_marks[i].FreqKHz + 0.2 * (khz - _marks[i].FreqKHz), now, snrDb,
+            widthKHz > _marks[i].WidthKHz ? widthKHz : _marks[i].WidthKHz + 0.02 * (widthKHz - _marks[i].WidthKHz));   // le parole strette non restringono la stazione
         return false;
     }
 

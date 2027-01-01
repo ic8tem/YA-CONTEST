@@ -180,6 +180,7 @@ public sealed class VhfWindow : Window
     void MainGone()
     {
         _timer.Stop();
+        _pan.Shutdown();   // l'SDR torna libero anche se questa finestra resta aperta
         var w = new Window { Title = "YA-CONTEST VHF", Width = 460, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
         var ok = new Button { Content = "Chiudi", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true };
         ok.Click += (_, _) => w.Close();
@@ -271,6 +272,7 @@ public sealed class VhfWindow : Window
     {
         if (!_link.Connected) return;
         var loc = s.Locator.Length > 0 ? s.Locator : UserLocator(s.Call);
+        if (_s.SkedRotate) _tools.PauseTour();
         _link.SkedGo(new YaContest.Core.Net.VhfLinkSkedGo { Call = s.Call, Loc = loc, FreqKHz = s.FreqKHz, Mode = s.Mode, Rotate = _s.SkedRotate, LongPath = longPath });
         if (_users.ContainsKey(s.Call)) Select(s.Call);
     }
@@ -361,6 +363,7 @@ public sealed class VhfWindow : Window
     void Rotate()
     {
         if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return;
+        _tools.PauseTour();
         _link.Rotor(YaContest.Core.Geo.Locator.Azimuth(_link.Hello.MyLoc, u.Locator));
     }
 
@@ -439,7 +442,7 @@ public sealed class VhfWindow : Window
                 Text = $"{w.StartUtc:HH:mm:ss} {w.Seconds,5}s {w.Plane.Label,-9} {w.Plane.AltM / 0.3048 / 100,4:000} {$"{w.MyAz:0}°/{w.DxAz:0}°",10} {w.DeviationDeg,5:0}° {loss,12}",
                 Foreground = w.Now(now) ? Now : (w.StartUtc - now).TotalMinutes < 3 ? Soon : Text,
             };
-            var az = w.MyAz; tb.PointerPressed += (_, _) => _link.Rotor(az);
+            var az = w.MyAz; tb.PointerPressed += (_, _) => { _tools.PauseTour(); _link.Rotor(az); };
             _windows.Children.Add(tb);
         }
     }
@@ -468,6 +471,7 @@ public sealed class VhfWindow : Window
                 });
             return;
         }
+        if (!YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) { _windows.Children.Add(new TextBlock { Text = "Manca il locatore della stazione in YA-CONTEST.", Foreground = Muted }); return; }
         var ws = CurrentWindows();
         _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13} {Lang.T("zona forte"),10}" });
         var (gMe, gDx) = (Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator));

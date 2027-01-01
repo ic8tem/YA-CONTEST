@@ -1205,3 +1205,38 @@ ESM
 --confronta
 --confronta LOG1 LOG2 [LOG3] [LOG4]
 Cabrillo, EDI, yalog
+60,*,Auto
+{0} kHz · 
+YA-CONTEST (+https://github.com/ic8tem/YA-CONTEST)
+? (ping)
+ping
+{0}.tmp
+NICE
+V SPEED {0}
+propria
+file:YaContest.Vhf/Tools/Cities.cs
+file:YaContest.Vhf/Tropo/Own/Grib2.cs
+&file=gfs.t
+&var_TMP=on&var_RH=on&var_SPFH=on&lev_surface=on&lev_80_m_above_ground=on&lev_30-0_mb_above_ground=on
+&var_TMP=on&var_RH=on&lev_2_m_above_ground=on
+&lev_
+&var_PRES=on&var_HGT=on&var_HPBL=on&var_CAPE=on&var_UGRD=on&var_VGRD=on&var_VVEL=on
+&lev_surface=on&lev_10_m_above_ground=on&lev_850_mb=on&lev_700_mb=on
+NOMADS
+surface_pressure
+relative_humidity_2m
+wind_speed_10m
+boundary_layer_height
+cape
+wind_speed_850hPa
+vertical_velocity_850hPa
+vertical_velocity_700hPa
+surface_temperature
+temperature_{0}hPa
+relative_humidity_{0}hPa
+hour
+day
+Open-Meteo
+YA-GFS-1
+propria_gfs.bin
+nat

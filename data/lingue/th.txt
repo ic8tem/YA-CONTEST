@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	วิทยุค้างอยู�
 IOTA ({0} gruppi)	IOTA ({0} กลุ่ม)
 {0} — elenco IOTA assente (groups.json)	{0} — ไม่มีรายการ IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	ไม่มีรายการ IOTA: ดาวน์โหลด groups.json และ dxcc_matches_one_iota.json จาก iota-world.org (Downloads) แล้ววางไว้ใน {0} — การตั้งค่า › ฐานข้อมูล
+Nessun rotore configurato	ยังไม่ได้ตั้งค่าโรเตเตอร์
+Luna: serve il locatore della stazione	ดวงจันทร์: ต้องมีโลเคเตอร์ของสถานี
+Inseguo la Luna: STOP per smettere	กำลังติดตามดวงจันทร์: กด STOP เพื่อเลิก
+Inseguo la Luna solo in azimut: STOP per smettere	กำลังติดตามดวงจันทร์เฉพาะมุมแอซิมัท: กด STOP เพื่อเลิก
+Luna: inseguimento spento	ดวงจันทร์: ปิดการติดตาม
+Luna {0}° / {1}°	ดวงจันทร์ {0}° / {1}°
+Luna bassa fino alle {0}Z	ดวงจันทร์อยู่ต่ำจนถึง {0}Z
+Luna bassa	ดวงจันทร์อยู่ต่ำ
+Rotore {0}: la Luna è in un settore vietato	โรเตเตอร์ {0}: ดวงจันทร์อยู่ในเขตต้องห้าม
+Rotore {0}: la Luna è fuori dalla corsa	โรเตเตอร์ {0}: ดวงจันทร์อยู่นอกระยะหมุน
+Vento forte nelle prossime ore: {0} km/h da {1}°	ลมแรงในอีกไม่กี่ชั่วโมง: {0} km/h จาก {1}°
+Vento forte: {0} km/h da {1}°	ลมแรง: {0} km/h จาก {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	ลม {0} km/h: วางสายอากาศตามแนวลม {1}°
 fine	จบ
 pausa	พัก
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: เหลือ 2 นาที จากนั้นพัก {1}
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	โรเตเตอร์ {0}: ถูกหยุด ตำแหน่งไม่เปลี่ยนมา {1} วินาที ตรวจมอเตอร์ เบรก และสายอากาศ
 Rotore {0}: non si muove, ripeto il comando	โรเตเตอร์ {0}: ไม่ขยับ กำลังส่งคำสั่งซ้ำ
 Rotore {0}: fermato, gira da più di {1} secondi	โรเตเตอร์ {0}: ถูกหยุด หมุนมานานกว่า {1} วินาที
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	โรเตเตอร์ {0}: ถูกหยุด หมุนไปในทิศตรงข้ามกับที่สั่ง
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	โรเตเตอร์ {0}: {1}° อยู่ในเขตห้าม หรือเส้นทางต้องผ่านเขตห้าม
 Rotore {0}: {1}° è fuori dalla corsa	โรเตเตอร์ {0}: {1}° อยู่นอกระยะหมุน
-Nessun rotore configurato	ยังไม่ได้ตั้งค่าโรเตเตอร์
+Nessun rotore in elevazione su questa banda	แบนด์นี้ไม่มีโรเตเตอร์มุมเงย
+Rotore → {0}° / {1}°	โรเตเตอร์ → {0}° / {1}°
 Rotore → {0}°	โรเตเตอร์ → {0}°
+Giro libero orario: STOP per fermare	หมุนอิสระตามเข็มนาฬิกา: กด STOP เพื่อหยุด
+Giro libero antiorario: STOP per fermare	หมุนอิสระทวนเข็มนาฬิกา: กด STOP เพื่อหยุด
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	หมุนอิสระ: โรเตเตอร์ไม่บอกตำแหน่ง หรือสุดระยะหมุนทางด้านนั้นแล้ว
+Rotore {0}: non dice dov'è, i passi non si possono fare	โรเตเตอร์ {0}: ไม่บอกตำแหน่ง จึงหมุนเป็นขั้นไม่ได้
+Rotore {0}: da quella parte c'è un settore vietato	โรเตเตอร์ {0}: ทางนั้นมีเขตต้องห้าม
+Rotore {0}: da quella parte la corsa è finita	โรเตเตอร์ {0}: ทางนั้นสุดระยะหมุนแล้ว
+{0} è a {1}°: fuori dal fascio	{0} อยู่ที่ {1}°: นอกลำคลื่น
+Consiglio: {0}° · {1} da collegare	แนะนำ: {0}° · ยังไม่ได้ติดต่อ {1}
+Consiglio: {0}°	แนะนำ: {0}°
 Rotore → {0}° (automatico)	โรเตเตอร์ → {0}° (อัตโนมัติ)
 Direzione sconosciuta (serve il locatore)	ไม่ทราบทิศทาง (ต้องมีโลเคเตอร์)
 Rotore fermo	โรเตเตอร์หยุดแล้ว
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	คลัสเตอร์ไม�
 Nessuno spot da lavorare più in alto	ไม่มีสปอตที่ต้องติดต่อเหนือขึ้นไป
 Nessuno spot da lavorare più in basso	ไม่มีสปอตที่ต้องติดต่อต่ำลงไป
 Beacon {0} su {1} kHz: in ascolto	บีคอน {0} ที่ {1} kHz: กำลังฟัง
+Segnali CW sullo spettro: ho acceso lo skimmer	มีสัญญาณ CW บนสเปกตรัม: เปิดสกิมเมอร์แล้ว
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	โมดูล VHF ปิดแพนอะแดปเตอร์แล้ว: SDR ว่างให้ใช้ที่นี่อีกครั้ง
 QSY dal modulo VHF non fatto: in trasmissione	ไม่ได้ทำ QSY จากโมดูล VHF: กำลังส่ง
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST ถือ SDR อยู่: เลือก «แพนอะแดปเตอร์ในโมดูล VHF» ใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง › แพนอะแดปเตอร์
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	สกิมเมอร์ CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	ถอดรหัส CW ทั้งแบนด์ที่รับได้ (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	เมื่อเปิด SDR (แพนอะแดปเตอร์หรือการรับ CW) คอลซายน์ที่ถอดรหัสได้จะขึ้นแบนด์แมปพร้อมเครื่องหมาย SKM: ผู้ที่เรียก CQ เป็นข้าวหลามตัดทึบและ «CQ» ผู้ที่กำลังติดต่ออยู่เป็นข้าวหลามตัดโปร่งและ «ใน QSO» (ถ้าอ่านได้ครั้งเดียว จะนับเมื่อเป็นคอลซายน์ที่รู้จัก) คอลซายน์ที่ลงท้าย /B และที่อยู่ในช่วงบีคอนจะมีเครื่องหมาย «บีคอน»: คลิก = ไปฟังโดยไม่ใส่คอลซายน์ในช่อง
+Skimmer CW da solo	เปิดสกิมเมอร์ CW เอง
+si accende quando sullo spettro si vedono segnali CW	เปิดเมื่อเห็นสัญญาณ CW บนสเปกตรัม
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	เฉพาะคอนเทสต์ที่มี CW ถ้าปิดเองจากแพนอะแดปเตอร์ จะปิดอยู่จนกว่าจะเปิดโปรแกรมครั้งถัดไป
 Skimmer RTTY	สกิมเมอร์ RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	ถอดรหัสสถานี RTTY ทั้งแบนด์ที่รับได้ (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd และ 170 Hz ในคอนเทสต์ที่มี RTTY สปอต SKM ใช้ความถี่ของ mark; คลิกครั้งเดียววิทยุจะไปตำแหน่งที่ถูกต้องทั้งใน FSK และใน AFSK บน LSB
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	ได้ยินฉันที่ไหนบ้า�
 Ore di attività e pause…	ชั่วโมงทำงานและการพัก…
 Andamento del rate…	แนวโน้มเรต…
 Band map: mostra / nascondi	แบนด์แมป: แสดง / ซ่อน
+Log sopra e spettro sotto	ล็อกด้านบน สเปกตรัมด้านล่าง
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	การลดสัญญาณรบกวนใน SSB (RNNoise): เปิด / ปิด
 Filtro della radio: stretto / largo	ฟิลเตอร์ของวิทยุ: แคบ / กว้าง
 Disposizione pannelli…	การจัดวางแผง…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	คลิกขวา: แก้ไขแมโ�
 Mappa	แผนที่
 Trascina per allargare o stringere i QTC	ลากเพื่อขยายหรือย่อ QTC
 Trascina per allargare o stringere le colonne	ลากเพื่อขยายหรือย่อคอลัมน์
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	การวางล็อกด้านบนและสเปกตรัมด้านล่างต้องใช้หน้าจอสูงอย่างน้อย 1000 พอยต์
 Band map nascosta (Ctrl+A per mostrarla)	ซ่อนแบนด์แมปแล้ว (Ctrl+A เพื่อแสดง)
 Band map visibile	แสดงแบนด์แมปแล้ว
 Testo RTTY/CW	ข้อความ RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	รายการ
 Tara qui	ปรับเทียบที่นี่
 Riapri	เปิดใหม่
+Sempre visibile	แสดงตลอด
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	แพนอะแดปเตอร์จะเปิดเองพร้อมโปรแกรมในตำแหน่งเดิม และอยู่เหนือหน้าต่างหลัก: สเปกตรัมพร้อมสำหรับ QSY เสมอ
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	การแข่งขัน VHF: ข้อความ ON4KST ที่มีความถี่และสปอตของแบนด์ HF ใน RUN และ split: ใครกำลังเรียกคุณ
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF ของวิทยุ: จูนสถานีที่แรงให้ตรง (ใน SSB และ RTTY ใช้คลื่นพาห์ที่ซีโรบีต) แล้วกด โปรแกรมจะวัดว่าเห็นเลื่อนไปเท่าใดและบันทึกค่าแก้สำหรับโหมดนี้
 Riapri con {0}	เปิดใหม่ด้วย {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	รูปแบบ N1MM (UDP)
 di serie	ค่าเริ่มต้น
 verde	เขียว
 viola	ม่วง
+solo se fuori dal fascio	เฉพาะเมื่ออยู่นอกลำคลื่น
 Rotori d'antenna	โรเตเตอร์สายอากาศ
 Opzioni	ตัวเลือก
 Pannello	แผง
 Mostra il pannello dei rotori	แสดงแผงโรเตเตอร์
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	หนึ่งแถวใต้แถบวิทยุ เฉพาะเมื่อมีโรเตเตอร์อย่างน้อยหนึ่งตัว: ตำแหน่ง ปลายทาง → DX เส้นทางไกล STOP และช่องพิมพ์องศาเอง ถ้าไม่แสดงแผงยังใช้ Alt+L, Alt+Shift+L และ Ctrl+Shift+B (STOP ทุกตัว) ได้
-Rotazione automatica	หมุนอัตโนมัติ
-Gira da solo verso la stazione quando il suo locatore è noto	หมุนไปหาสถานีเองเมื่อรู้โลเคเตอร์
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	ไม่บังคับ: หลังหยุดพิมพ์ครู่หนึ่ง โรเตเตอร์จะหันไปตามโลเคเตอร์ของคอลซายน์ (ช่อง, call history, แชต KST) Alt+L ใช้สั่งด้วยมือ
+Gira da solo in HF	หมุนเองใน HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	เมื่อหยุดพิมพ์ครู่หนึ่ง โรเตเตอร์จะหมุนไปหาสถานีในช่อง ใน HF ค่าเริ่มต้นคือไม่เลย: มิฉะนั้นจะหมุนทุกคอลซายน์
+Gira da solo a 50 e 70 MHz	หมุนเองที่ 50 และ 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	ต้องมีโลเคเตอร์ (ช่องกรอก, call history, แชต KST) กด Alt+L เพื่อสั่งหมุนเอง
+Gira da solo da 144 MHz in su	หมุนเองตั้งแต่ 144 MHz ขึ้นไป
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	เตือนเมื่อสถานีที่พิมพ์อยู่นอกลำคลื่น (ตั้งแต่ 50 MHz ขึ้นไป)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	แสดงในแผงโรเตเตอร์ พร้อมปุ่ม «หมุน» คิดตามความกว้างโลบของโรเตเตอร์
 Rotore bloccato (secondi)	โรเตเตอร์ติดขัด (วินาที)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	ถ้าสั่งโรเตเตอร์แล้วตำแหน่งไม่เปลี่ยนนานเท่านี้ โปรแกรมจะหยุดและแจ้งเตือน 0 = ปิดการตรวจ
 Giro più lungo (secondi)	หมุนนานที่สุด (วินาที)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	เมื่อครบเวลานี้โรเตเตอร์จะหยุดเสมอ โรเตเตอร์ที่ช้าหมุนหนึ่งรอบใช้ 60–100 วินาที 0 = ปิดการตรวจ
+Luna: elevazione minima (gradi)	ดวงจันทร์: มุมเงยต่ำสุด (องศา)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	เมื่อต่ำกว่ามุมเงยนี้ การติดตามจะรอให้ดวงจันทร์ขึ้น ปุ่ม «ดวงจันทร์» จะปรากฏในแผงโรเตเตอร์เมื่อคอนเทสต์ใช้การสะท้อนดวงจันทร์ (EME)
+Luna: passo (gradi)	ดวงจันทร์: ขั้น (องศา)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	สายอากาศจะขยับเมื่อดวงจันทร์เคลื่อนไปเท่านี้ สำหรับสายอากาศลำคลื่นแคบให้ลดเหลือ 1
+Vento forte	ลมแรง
+Avvisa e proponi di mettere l'antenna lungo il vento	เตือนและเสนอให้วางสายอากาศตามแนวลม
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	อ่านลมขณะนี้และอีกสามชั่วโมงข้างหน้าจาก Open-Meteo ทุกสิบห้านาที ส่งไปเฉพาะกริด 4 อักขระ สายอากาศจะไม่ขยับเอง
+Soglia del vento (km/h)	เกณฑ์ความเร็วลม (km/h)
+Conta la raffica più forte.	นับลมกระโชกที่แรงที่สุด
 Tipo	ชนิด
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT บนพีซีเครื่องนี้: ใน YA-ROT ต้องเปิดการรับฟัง «PstRotator» เซิร์ฟเวอร์ YA-ROT: พอร์ต 4533 สำหรับโรเตเตอร์ตัวแรก 4534 สำหรับตัวที่สอง… สถานีระยะไกล: ผ่านการเชื่อมต่อเดียวกับวิทยุ (เซิร์ฟเวอร์ 0.6.5 ขึ้นไป)
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	สั้นๆ เช่น «HF» หรือ «144» ว่าง = ชื่อของชนิด; สำหรับสถานีระยะไกลใช้ชื่อที่ตั้งไว้บนเซิร์ฟเวอร์
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	ความกว้างของโลบ (องศา)
 Solo per il disegno sulla mappa.	ใช้สำหรับวาดบนแผนที่เท่านั้น
 bidirezionale (dipolo rotativo): basta mezzo giro	สองทิศทาง (ไดโพลหมุนได้): หมุนครึ่งรอบก็พอ
+Elevazione	มุมเงย
+Il rotore muove anche l'elevazione	โรเตเตอร์หมุนมุมเงยด้วย
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	จำเป็นสำหรับติดตามดวงจันทร์ ใช้กับ GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT และ PstRotator
+Rampa	ทางลาดความเร็ว
+Parti e fermati piano	ออกตัวและหยุดอย่างนุ่มนวล
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	ออกตัวที่ความเร็ว 50% เพิ่มเป็น 75% แล้ว 100% ก่อนถึงปลายทางจะทำกลับกัน ใช้ได้กับ Yaesu GS-232B และ rotctld (YA-ROT server): คอนโทรลเลอร์อื่นไม่มีคำสั่งความเร็ว
+Partenza al 50% (secondi)	ออกตัวที่ 50% (วินาที)
+Partenza al 75% (secondi)	ออกตัวที่ 75% (วินาที)
+Arrivo al 75% (secondi)	เข้าปลายทางที่ 75% (วินาที)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	วินาทีของช่วงเข้าปลายทางคือเวลาหมุนที่ความเร็วเต็ม ซึ่งโปรแกรมวัดเอง
+Arrivo al 50% (secondi)	เข้าปลายทางที่ 50% (วินาที)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L หมุนเฉพาะโรเตเตอร์ของแบนด์ที่ใช้อยู่ ไม่ทำเครื่องหมายเลย = ทุกแบนด์
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	โรเตเตอร์ {0}: เขตห้ามให้เขียนแบบนี้: 300-20; 90-110
 Rotore {0}: scegli la porta COM	โรเตเตอร์ {0}: เลือกพอร์ต COM
@@ -1893,6 +1950,8 @@ Mio call	คอลของฉัน
 Suo call	คอลของเขา
 Sblocca ROS	ปลดล็อก SWR
 gradi	องศา
+Gira	หมุน
+Luna	ดวงจันทร์
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	ความกว้างฟิลเตอร์ของวิทยุระยะไกล: แสดงค่าที่วิทยุใช้อยู่จริง คลิกเพื่อเปลี่ยน
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	เซิร์ฟเวอร์หยุดการส่งเพราะ SWR สูง ตรวจสายอากาศก่อน แล้วจึงปลดล็อก
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	หมุนไปหาสถานีในช่องคอลซายน์ (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	เส้นทางไกล (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	หยุดโรเตเตอร์ทั้งหมด (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	พิมพ์องศาแล้วกด Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	พิมพ์องศาแล้วกด Enter สำหรับโรเตเตอร์ที่มีมุมเงยใช้ แอซิมัท/มุมเงย ได้ เช่น 120/35
 Rotore: scrivi un numero da 0 a 360	โรเตเตอร์: พิมพ์ตัวเลขตั้งแต่ 0 ถึง 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	หมุนอิสระทวนเข็มนาฬิกา: สายอากาศหมุนจนกว่าจะกด STOP หรือสุดระยะหมุน
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	หมุนอิสระตามเข็มนาฬิกา: สายอากาศหมุนจนกว่าจะกด STOP หรือสุดระยะหมุน
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	ขั้นละ 1, 2, 5 และ 10 องศา: คลิกต่อกันจะบวกรวมกัน
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	สายอากาศติดตามดวงจันทร์ทั้งมุมแอซิมัทและมุมเงย (ถ้าโรเตเตอร์มี) ปิดด้วย STOP หรือคำสั่งอื่นใดไปยังโรเตเตอร์
+Gira l'antenna nella direzione scritta qui accanto	หมุนสายอากาศไปยังทิศที่พิมพ์ไว้ข้าง ๆ
 Gira solo questo rotore verso la stazione nel campo nominativo	หมุนเฉพาะโรเตเตอร์นี้ไปหาสถานีในช่องคอลซายน์
 Ferma solo questo rotore	หยุดเฉพาะโรเตเตอร์นี้
 BLOCCATO	ติดขัด
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	ถูกหยุด: ตำแหน่งไม่เปลี่ยน
 Fermato: girava da troppo tempo	ถูกหยุด: หมุนนานเกินไป
+Fermato: girava dalla parte opposta	ถูกหยุด: หมุนไปในทิศตรงข้าม
 Alt+L muove questo rotore	Alt+L หมุนโรเตเตอร์นี้
 Non serve la banda in uso: Alt+L non lo muove	ไม่ได้ใช้กับแบนด์ปัจจุบัน: Alt+L จะไม่หมุนตัวนี้
 Radio remota	วิทยุระยะไกล
@@ -2286,6 +2351,7 @@ QSO nei log	QSO ในล็อก
 Nominativi diversi	คอลซายน์ที่ต่างกัน
 Paesi collegati	ประเทศที่ติดต่อได้
 QSO verificati	QSO ที่ตรวจยืนยันแล้ว
+Classifica	อันดับ
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	คะแนนหลังเทียบล็อกไขว้กัน ข้าง ๆ คือคะแนนที่แจ้ง ไม่ใช่ผลอย่างเป็นทางการของคอนเทสต์
 Mappa dei collegamenti	แผนที่การติดต่อ
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	ระบายทึบ: ติดต่อแล้ว เฉพาะเส้นขอบ: ติดต่อแล้วในแบนด์อื่น ลากเพื่อเลื่อน ใช้ลูกกลิ้งหรือสองนิ้วเพื่อขยาย
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 เหนือ 50 MHz: ต้องใช้ทรานสเวอร์เตอร์ (การตั้งค่า › วิทยุ › ทรานสเวอร์เตอร์) สำหรับแบนด์ {0} — ด้วยออสซิลเลเตอร์ {1} MHz IF จะเป็น {2} MHz ซึ่งอยู่นอกช่วงที่วิทยุรองรับ
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: ไม่ต้องใช้ทรานสเวอร์เตอร์ (ออสซิลเลเตอร์ {0} MHz) บนแบนด์ {1} — ปิดใน การตั้งค่า › วิทยุ › ทรานสเวอร์เตอร์
 Split off	ปิด split
+tutto	ทั้งหมด
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	ความกว้างสเปกตรัมรอบความถี่ของวิทยุ (ใช้ + และ − หรือ Ctrl + ล้อเมาส์ ได้ด้วย)
 {0} righe/s	{0} บรรทัด/วินาที
 Velocità della cascata (righe al secondo)	ความเร็ววอเตอร์ฟอลล์ (บรรทัดต่อวินาที)
 media off	ไม่เฉลี่ย
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: ไม่ได้ดำเน
 , errore di I/O	, ข้อผิดพลาด I/O
 rigctld: frequenza non leggibile	rigctld: อ่านความถี่ไม่ได้
 nessuna risposta	ไม่มีคำตอบ
+il controllore non accetta la velocità: rampa non usata	คอนโทรลเลอร์ไม่รับคำสั่งความเร็ว: ไม่ใช้ทางลาดความเร็ว
 il controllore GS-232 non risponde	ตัวควบคุม GS-232 ไม่ตอบ
 risposta GS-232 non valida: {0}	คำตอบ GS-232 ไม่ถูกต้อง: {0}
 il controllore SPID non risponde	ตัวควบคุม SPID ไม่ตอบ
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	คู่สถานี:
 Sciami (prossimi massimi)	ฝนดาวตก (ช่วงสูงสุดถัดไป)
 Luna ed EME	ดวงจันทร์และ EME
+Insegui la Luna	ติดตามดวงจันทร์
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	สายอากาศติดตามดวงจันทร์จนกว่าคุณจะกด STOP หรือหมุนด้วยวิธีอื่น ขั้นและมุมเงยต่ำสุด: YA-CONTEST การตั้งค่า › โรเตเตอร์สายอากาศ
   attivo	  กำลังเกิด
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	เรเดียนต์ RA {0}° Dec {1}°, {2} km/s, ช่วงเกิด {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · ฝนดาวตกกลางวัน (เฉพาะวิทยุ)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	สายอากาศที่ {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	ช่วง EME ใน 48 h ข้างหน้า (ดวงจันทร์สูงกว่า {0}° ทั้งสองฝ่าย):
 nessuna	ไม่มี
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  สูงสุด {3}°/{4}°  กึ่งกลาง: az {5}° el {6}°
+Smetti di inseguire	เลิกติดตาม
+aspetto che la Luna salga	กำลังรอให้ดวงจันทร์ขึ้น
+antenna sulla Luna	สายอากาศชี้ไปที่ดวงจันทร์
+nessun rotore	ไม่มีโรเตเตอร์
 Luna da {0}: az {1}° el {2}°	ดวงจันทร์จาก {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	จาก {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	ดอปเปลอร์ของเสียงสะท้อนของฉัน {0} Hz
+con {0} {1} Hz	กับ {0} {1} Hz
 Mostra	แสดง
 ultimi QSO	QSO ล่าสุด
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	หลังแต่ละ QSO แบนด์ที่สูงกว่าของคอนเทสต์กับสถานีนั้นจะปรากฏที่นี่
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ไม่ได้เชื่�
 multibanda: {0}	หลายแบนด์: {0}
 {0} sked aggiunti	เพิ่ม {0} สเก็ดแล้ว
 sked già presenti	มีสเก็ดอยู่แล้ว
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	ส่วนพัด = ระยะ km ที่ยังไม่ได้ติดต่อในแต่ละทิศ คลิก = หมุนสายอากาศไปทางนั้น
+Anche a 50 e 70 MHz	ใช้ที่ 50 และ 70 MHz ด้วย
+Conta la previsione tropo	นำพยากรณ์โทรโพมาคิด
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	เมื่อโทรโพเปิด (ดัชนีเกิน 2) สถานีที่ไกลกว่า 200 km ในทิศนั้นจะมีน้ำหนักมากขึ้น
+Azzera gli ascolti	ล้างประวัติการฟัง
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	ทิศที่เพิ่งฟังจะมีอันดับลดลงประมาณยี่สิบนาที: ล้างแล้วทุกทิศกลับมาเท่ากันทันที
+Le migliori direzioni	ทิศที่ดีที่สุด
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	มุมทิศ/วินาที คั่นด้วยจุลภาค เช่น 325/60, 0/60, 30/40
+Dai quadratini più popolati	จากกริดย่อยที่มีสถานีมาก
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	ทิศที่มีสถานีรู้จักรอบตัวคุณมากที่สุด จากฐานข้อมูลของ IARU robot ทิศละ 45 วินาที
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	ไม่มีกริดย่อย: ต้องมีฐานข้อมูล vhf.csv และโลเคเตอร์ของสถานี
+Dalle migliori direzioni	จากทิศที่ดีที่สุด
+Avvia il giro	เริ่มวนฟัง
+Salta	ข้าม
+Ferma il giro e tutti i rotori	หยุดการวนฟังและโรเตเตอร์ทั้งหมด
+Gira finché non premi STOP, o fino al fine corsa	หมุนจนกว่าจะกด STOP หรือสุดระยะหมุน
+Tutti i quadratini	กริดย่อยทั้งหมด
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	รายการกริดย่อยที่มีสถานีมากที่สุด แยกตามกริด: คลิกเพื่อหมุนสายอากาศไปที่นั่น
+Quadratini entro km	กริดย่อยภายใน (km)
+⟲ Antiorario	⟲ ทวนเข็ม
+Orario ⟳	ตามเข็ม ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	หมุนเป็นขั้นองศาจากตำแหน่งปัจจุบันของสายอากาศ คลิกต่อกันจะบวกรวมกัน
+Gira a mano	หมุนด้วยมือ
+Giro d'ascolto	วนฟัง
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	เวลาหยุดเดินขณะคุณส่ง หรือมีคอลซายน์ในช่อง ถ้าหมุนสายอากาศด้วยวิธีอื่น การวนฟังจะหยุดชั่วคราว
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	จุดแวะ: พิมพ์มุมทิศ/วินาที คั่นด้วยจุลภาค เช่น 325/60, 0/60
+Puntamento spento	ปิดการชี้สายอากาศอยู่
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	คอนเทสต์สะท้อนดวงจันทร์: การติดตามอยู่ในแท็บ MS / EME
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	ใช้ตั้งแต่ 144 MHz ขึ้นไป ส่วน 50 และ 70 MHz ต้องเลือกช่องด้านล่าง ใน HF ให้หมุนสายอากาศเอง
+Nessuna stazione da collegare	ไม่มีสถานีที่ยังไม่ได้ติดต่อ
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ต้องมีแชต ON4KST, cluster หรือคลังข้อมูลโลเคเตอร์
+Resta qui: {0}°	อยู่ที่นี่ต่อ: {0}°
+Prossima direzione: {0}°	ทิศถัดไป: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} ในแชตหรือบน cluster อีก {1} ที่รู้จัก{2}
+ · nessun rotore: gira a mano	 · ไม่มีโรเตเตอร์: หมุนเอง
+Gira a {0}°	หมุนไป {0}°
+ · tropo {0}	 · โทรโพ {0}
+{0} da collegare · {1} km	ยังไม่ได้ติดต่อ {0} · {1} km
+nessuno adesso · {0} note	ตอนนี้ไม่มี · รู้จัก {0}
+Riprendi	ทำต่อ
+Tappa {0}/{1}: l'antenna va a {2}°	จุดแวะ {0}/{1}: สายอากาศไปที่ {2}°
+Gira a mano a {0}° · ancora {1} s	หมุนเองไปที่ {0}° · เหลือ {1} วินาที
+In ascolto a {0}° · ancora {1} s	กำลังฟังที่ {0}° · เหลือ {1} วินาที
+In attesa: stai trasmettendo o c'è un nominativo nel campo	กำลังรอ: คุณกำลังส่ง หรือมีคอลซายน์ในช่อง
+In pausa	หยุดชั่วคราว
+In pausa: l'antenna è stata girata in altro modo	หยุดชั่วคราว: สายอากาศถูกหมุนด้วยวิธีอื่น
+Giro fermato: il rotore non raggiunge nessuna tappa	หยุดการวนฟังแล้ว: โรเตเตอร์ไปไม่ถึงจุดแวะใดเลย
+media delle due	ค่าเฉลี่ยของทั้งสอง
+propria (GFS)	ของโปรแกรม (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	ดัชนีโทรโพ: ไม่มีโลเคเตอร์ของสถานีใน YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — ใช้แผนที่ Hepburn และ F5LEN แทน
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	แผนที่: William Hepburn (dxinfocentre.com) และ F5LEN (tropo.f5len.org) เอนจินอ่าน: LIVETROPOVHF ของ IC8TEM (GPL-3.0) ดัชนี Hepburn: 0–1 ปกติ, 3 ดีขึ้น, 5 แรง, 7 แรงมาก, 8+ ท่อนำคลื่น «ถึง» = ระยะทางที่ค่าเฉลี่ยยังอยู่ที่ 3 ขึ้นไป
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	พยากรณ์ของ LIVETROPOVHF โดย IC8TEM (GPL-3.0) เอง จากโปรไฟล์ของแบบจำลอง GFS (NOAA/NCEP บริการ NOMADS; Open-Meteo.com เป็นตัวสำรองและใช้อุณหภูมิน้ำทะเล) ในรัศมีประมาณ 1000 km ดัชนีเหมือนของ Hepburn: 0–1 ปกติ, 3 ดีขึ้น, 5 แรง, 7 แรงมาก, 8+ ท่อนำคลื่น «ไกลถึง» = ระยะที่ค่าเฉลี่ยยังอยู่ที่ 3 ขึ้นไป
 Indice tropo: in attesa	ดัชนีโทรโพ: กำลังรอ
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	ที่มาของดัชนี: แผนที่ของ Hepburn และ F5LEN หรือพยากรณ์ของโปรแกรมที่คำนวณที่นี่จากโปรไฟล์ GFS
 Apri LIVETROPOVHF	เปิด LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	เปิด LIVETROPOVHF จากโฟลเดอร์ที่ระบุในการตั้งค่า (แผนที่ สปอตเรียลไทม์ และการพยากรณ์ของตัวเอง)
   Ora:	  เวลา:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	แผนที่: William Hepburn (dxinfocentre.com) และ F5LEN (tropo.f5len.org) เอนจินอ่าน: LIVETROPOVHF ของ IC8TEM (GPL-3.0) ดัชนี Hepburn: 0–1 ปกติ, 3 ดีขึ้น, 5 แรง, 7 แรงมาก, 8+ ท่อนำคลื่น «ถึง» = ระยะทางที่ค่าเฉลี่ยยังอยู่ที่ 3 ขึ้นไป
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	ระบุโฟลเดอร์ LIVETROPOVHF ใน การตั้งค่า › เครื่องมือ VHF
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	ไม่พบ LIVETROPOVHF ใน {0} (ดาวน์โหลดจาก github.com/ic8tem/LIVETROPOVHF)
 Indice tropo: scarico le mappe…	ดัชนีโทรโพ: กำลังดาวน์โหลดแผนที่…
 Indice tropo: scaricamento spento nelle impostazioni{0}	ดัชนีโทรโพ: ปิดการดาวน์โหลดในการตั้งค่า{0}
  e nessuna mappa recente in LIVETROPOVHF	 และไม่มีแผนที่ล่าสุดใน LIVETROPOVHF
 Indice tropo: {0}	ดัชนีโทรโพ: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	ดัชนีโทรโพ: ไม่มีโลเคเตอร์ของสถานีใน YA-CONTEST
 adesso ({0}Z)	ตอนนี้ ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	ดีที่สุด: ไปทาง {0} ({1}) ที่ {2}°, {3}Z, ดัชนี {4} ({5}){6}
  · bande: {0} MHz	 · แบนด์: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	ไปทาง
 fino a	ถึง
 ora	เวลา
 Nessuna direzione coperta dalle mappe scelte.	แผนที่ที่เลือกไม่ครอบคลุมทิศใดเลย
+Nessuna previsione: premi «Aggiorna».	ไม่มีพยากรณ์: กด «รีเฟรช»
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	ไม่มีแผนที่: กด «รีเฟรช» (หรือระบุ LIVETROPOVHF ในการตั้งค่า)
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: สายอากาศที่ {2}°, {3} km, ดัชนีเฉลี่ย {4} (สูงสุด {5}, {6}){7}
 , aperto fino a {0} km	, เปิดถึง {0} km
  · prova {0} MHz	 · ลอง {0} MHz
+Puntamento	การชี้สายอากาศ
 Nel fascio	ในลำคลื่น
 Multibanda	หลายแบนด์
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	รวมสถานีจากฐานข้อมูลโลเคเตอร์ด้วย (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn ยุโรป
 Hepburn Europa NO	Hepburn ยุโรปตะวันตกเฉียงเหนือ
 Hepburn Europa E	Hepburn ยุโรปตะวันออก
 F5LEN Europa	F5LEN ยุโรป
-media delle due	ค่าเฉลี่ยของทั้งสอง
 cartella di LIVETROPOVHF (facoltativa)	โฟลเดอร์ LIVETROPOVHF (ไม่บังคับ)
 Cartella di LIVETROPOVHF	โฟลเดอร์ LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (ว่าง = ค่าทั่วไป)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	ระยะทางสูงสุด (km)
 Strumenti VHF: previsione tropo	เครื่องมือ VHF: พยากรณ์โทรโพ
 Indice	ดัชนี
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	แผนที่เป็นของ William Hepburn (dxinfocentre.com) และ F5LEN (tropo.f5len.org); เอนจินที่อ่านเป็นของ LIVETROPOVHF ของ IC8TEM ถ้าระบุโฟลเดอร์ของ LIVETROPOVHF ที่ติดตั้งไว้และมีแผนที่ล่าสุดอยู่ โมดูลจะใช้แผนที่นั้นโดยไม่ดาวน์โหลดอะไร
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«ของโปรแกรม (GFS)» คือพยากรณ์ของ LIVETROPOVHF เอง คำนวณที่นี่จากโปรไฟล์ของแบบจำลอง GFS: เมื่อเลือกตัวนี้ โมดูลจะดาวน์โหลดข้อมูลรัศมีประมาณ 1000 km รอบกริดใหญ่ของคุณจาก NOMADS (NOAA) ทุกครั้งที่แบบจำลองรันใหม่ (วันละ 4 ครั้ง ใช้เวลาราวหนึ่งนาทีครึ่ง)
 Strumenti VHF: multibanda	เครื่องมือ VHF: หลายแบนด์
 Messaggio di QSY	ข้อความ QSY
 Frequenze di QSY	ความถี่ QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	สเก็ดในอีก (นาที)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	ในข้อความ: {freq} = ความถี่เป็น MHz, {call} = คอลซายน์, {band} = แบนด์
 Strumenti VHF: EME	เครื่องมือ VHF: EME
 Elevazione minima Luna (°)	มุมเงยต่ำสุดของดวงจันทร์ (°)
+risposta troppo grande	การตอบกลับใหญ่เกินไป
+NOMADS: risposta {0}, attendo 30 s	NOMADS: ตอบกลับ {0} รอ 30 วินาที
+NOMADS non risponde	NOMADS ไม่ตอบสนอง
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: ไม่มีการรัน GFS ล่าสุดที่ใช้ได้
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	พยากรณ์ของโปรแกรม: กำลังดาวน์โหลด GFS จาก NOMADS ที่ {0} จาก {1} (รอบ {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: การรัน GFS ไม่สมบูรณ์
+limite orario di Open-Meteo raggiunto	ถึงขีดจำกัดรายชั่วโมงของ Open-Meteo แล้ว
+limite giornaliero di Open-Meteo raggiunto	ถึงขีดจำกัดรายวันของ Open-Meteo แล้ว
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: ถึงขีดจำกัดต่อนาที รอ 60 วินาที
+Open-Meteo ha rifiutato la richiesta	Open-Meteo ปฏิเสธคำขอ
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo ยังคงปฏิเสธเพราะขีดจำกัดต่อนาที
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	พยากรณ์ของโปรแกรม: กำลังดาวน์โหลด GFS จาก Open-Meteo ได้ {0} จาก {1} จุด
+Previsione propria: nessun dato	พยากรณ์ของโปรแกรม: ไม่มีข้อมูล
+Previsione propria: zona della stazione non valida	พยากรณ์ของโปรแกรม: พื้นที่ของสถานีไม่ถูกต้อง
+Previsione propria: scarico i profili GFS…	พยากรณ์ของโปรแกรม: กำลังดาวน์โหลดโปรไฟล์ GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS ไม่ตอบสนอง: ดำเนินต่อด้วย Open-Meteo…
+i dati ricevuti non contengono profili validi	ข้อมูลที่ได้รับไม่มีโปรไฟล์ที่ใช้ได้
+Previsione propria: interrotta	พยากรณ์ของโปรแกรม: ถูกขัดจังหวะ
+Previsione propria non riuscita: {0}	พยากรณ์ของโปรแกรมไม่สำเร็จ: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	พยากรณ์ของโปรแกรม: GFS รอบ {0} UTC จาก {1}, {2} จุด, คำนวณเมื่อ {3} UTC
 Indice tropo: nessun dato	ดัชนีโทรโพ: ไม่มีข้อมูล
 taratura assente	ไม่มีการปรับเทียบ
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: อ่านแล้ว {3} แผนที่

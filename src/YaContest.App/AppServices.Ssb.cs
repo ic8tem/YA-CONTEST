@@ -25,13 +25,16 @@ public sealed partial class AppServices
     {
         if (!_ssbHooked) { _ssbHooked = true; _ssb.Heard += l => { var a = l.ToArray(); Ui(() => OnSsbHeard(a)); }; }
         _ssbOn = SsbWanted && _pan != null && PanScaleWarning == null;
+        _cwWatch = CwWatchWanted && !_s.SkimmerOn && _pan != null && PanScaleWarning == null;
+        if (!_cwHooked) { _cwHooked = true; _cwSpec.Seen += () => Ui(OnCwSeen); }
         if (_pan is not { } p) return;
-        if (!_ssbOn || PanFromRig) { p.Fast = null; return; }
+        if (!(_ssbOn || _cwWatch) || PanFromRig) { p.Fast = null; return; }
         p.Fast ??= (row, rate) =>
         {
             if (_pan != p || PanDevice is not { } d || rate < 12000) return;   // l'audio della radio è largo quanto una voce sola
-            if (Transmitting) { _ssb.Reset(); return; }
-            _ssb.IqImages = true; _ssb.Push(row, d.CenterHz, rate, Environment.TickCount64);
+            if (Transmitting) { _ssb.Reset(); _cwSpec.Reset(); return; }
+            if (_ssbOn) { _ssb.IqImages = true; _ssb.Push(row, d.CenterHz, rate, Environment.TickCount64); }
+            if (_cwWatch) _cwSpec.Push(row, d.CenterHz, rate, Environment.TickCount64);
         };
     }
 
@@ -44,6 +47,28 @@ public sealed partial class AppServices
         for (int i = 0; i < db.Length; i++) _ssbRow[i] = MathF.Pow(10, db[i] / 10);
         _ssb.IqImages = false; _ssb.Push(_ssbRow, centerHz, span, Environment.TickCount64);
     }
+
+    readonly CwPresence _cwSpec = new();
+    bool _cwHooked, _skimOffByHand;
+    volatile bool _cwWatch;
+
+    /// <summary>Segnali CW sullo spettro accendono lo skimmer; chi lo spegne a mano lo ritrova spento fino al prossimo avvio.</summary>
+    internal bool CwWatchWanted => _s.SkimmerAuto && !_skimOffByHand && ContestHasMode("CW");
+
+    /// <summary>Interruttore della barra del panadapter; solo quello dello skimmer CW (<paramref name="cw"/>) conta come «spento a mano».</summary>
+    public void SkimmerByHand(bool cw) { if (cw) _skimOffByHand = !_s.SkimmerOn; UpdateSkimmer(); }
+
+    void OnCwSeen()
+    {
+        if (_s.SkimmerOn || !CwWatchWanted) return;
+        _s.SkimmerOn = true; _s.Save();
+        _w.Toast("Segnali CW sullo spettro: ho acceso lo skimmer");
+        UpdateSkimmer();
+    }
+
+    /// <summary>Ingombri SSB fra due frequenze vere, da disegnare sul panadapter.</summary>
+    IEnumerable<PanSpot> SsbPanSpots(double loKHz, double hiKHz) =>
+        _ssbMarks.All.Where(m => m.FreqKHz >= loKHz && m.FreqKHz <= hiKHz).Select(m => new PanSpot(SsbItem(m), "", false, "") { WidthKHz = m.WidthKHz });
 
     void OnSsbHeard(SsbHit[] hits)
     {
@@ -59,7 +84,7 @@ public sealed partial class AppServices
         var f = SsbMarks.Dial(loKHz, hiKHz);
         if (!SsbMarks.PhoneSegment(f) || InBeaconSegment(f)) return;
         if (_w.Session?.Def is { Bands.Count: > 0 } d && !d.Bands.Contains(Band.FromKHz(f)!.Name)) return;
-        if (_ssbMarks.Heard(f, snrDb, DateTime.UtcNow))
+        if (_ssbMarks.Heard(f, snrDb, DateTime.UtcNow, Math.Abs(hiKHz - loKHz)))
         {
             Diagnostics.Trace(LogTopic.Spots, "SSB?", $"voce a {f:0.0} kHz, {snrDb:0} dB");
             _w.SpotsPanel.Render(_w.CurrentBand);
@@ -75,7 +100,7 @@ public sealed partial class AppServices
         if (gone || _ssbDirty) { _ssbDirty = false; _w.SpotsPanel.Render(_w.CurrentBand); }
     }
 
-    static SpotItem SsbItem(SsbMark m) => new(Math.Round(m.FreqKHz, 1), "SSB?", "panadapter", $"{m.SnrDb:0} dB", m.LastHeard, "PH", SpotItem.Presence);
+    static SpotItem SsbItem(SsbMark m) => new(Math.Round(m.FreqKHz, 1), m.Occupied ? "SSB" : "SSB?", "panadapter", (m.WidthKHz > 0 ? $"{m.WidthKHz:0.0} kHz · " : "") + $"{m.SnrDb:0} dB", m.LastHeard, "PH", SpotItem.Presence);
 
     /// <summary>Segni «SSB?» della banda, da aggiungere alla band map dopo i filtri.</summary>
     internal IEnumerable<SpotItem> SsbItems(string? band) =>

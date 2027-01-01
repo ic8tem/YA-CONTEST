@@ -112,7 +112,7 @@ public sealed partial class MainWindow : Window
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? Lang.Code : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
         Title = "YA-CONTEST";
-        Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 700; WindowState = WindowState.Maximized;
+        Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 640; WindowState = WindowState.Maximized;
         this.Res(BackgroundProperty, "YaBg");
         _check = new CheckPanel(this);
         _digital = new DigitalPanel(this);
@@ -160,6 +160,7 @@ public sealed partial class MainWindow : Window
             if (!GuideAtStart() && string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
             RemindLogs();
+            OpenKeptPanadapter();
         };
         Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
@@ -407,6 +408,7 @@ public sealed partial class MainWindow : Window
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
+            Item("Log sopra e spettro sotto", ArrangeWithPanadapter),
             Item("Riduzione del rumore in SSB (RNNoise): accendi / spegni", ToggleDenoise, G(Key.N, KeyModifiers.Control | KeyModifiers.Shift)),
             Item("Filtro della radio: stretto / largo", () => Services?.ToggleRigFilter(), G(Key.F, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
@@ -665,6 +667,9 @@ public sealed partial class MainWindow : Window
 
     PanadapterWindow? _panWin;
 
+    /// <summary>Nominativo nel campo e sua direzione, se nota (avviso «fuori dal fascio»).</summary>
+    internal (string Call, int Az)? DxDirection => _lastEv?.Azimuth is int a && Candidate().Call is { Length: >= 3 } c ? (c, a) : null;
+
     /// <summary>Impostazioni › Radio, keyer e audio, aperte sulla linguetta <paramref name="tab"/> (es. «Transverter»).</summary>
     public void OpenRadioSettings(string? tab = null)
     {
@@ -680,17 +685,40 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Panadapter (SDRplay o IC-7610) in una finestra a parte (si può mettere su un altro schermo).</summary>
-    async void OpenPanadapter()
+    void OpenPanadapter() => OpenPanadapter(false);
+
+    async void OpenPanadapter(bool quiet)
     {
         if (Services == null) return;
-        if (_panWin != null) { _panWin.Activate(); return; }
+        if (_panWin != null) { if (!quiet) _panWin.Activate(); return; }
         // l'SDR è in prestito al modulo VHF: lo si chiede indietro (un solo programma alla volta apre il dispositivo)
         if (Services.SdrLentToVhf && !await Services.ReclaimSdrFromVhfAsync()) return;
         if (_panWin != null) return;
         if (!Services.OpenPanadapter()) return;
-        _panWin = new PanadapterWindow(Services, this);
-        _panWin.Closed += (_, _) => _panWin = null;
-        _panWin.Show();
+        var win = _panWin = new PanadapterWindow(Services, this) { ShowActivated = !quiet };
+        win.Closed += (_, _) => { if (_panWin == win) _panWin = null; };
+        // «Sempre visibile»: figlia della finestra principale, quindi sempre sopra di lei (ma non sopra i dialoghi)
+        if (_s.PanKeepOpen) win.Show(this); else win.Show();
+    }
+
+    /// <summary>Con «Sempre visibile» il panadapter si apre da solo, senza togliere il cursore dal nominativo.</summary>
+    internal void OpenKeptPanadapter() { if (_s.PanKeepOpen && Services is { SdrLentToVhf: false }) OpenPanadapter(true); }
+
+    /// <summary>L'interruttore «Sempre visibile» è cambiato: la finestra si riapre nel nuovo modo, nello stesso posto.</summary>
+    internal void ReopenPanadapterWindow() => Dispatcher.UIThread.Post(() => { ClosePanadapterWindow(); OpenPanadapter(true); });
+
+    /// <summary>Log in alto e spettro sotto, sullo schermo di questa finestra; lo spettro resta sempre visibile.</summary>
+    void ArrangeWithPanadapter()
+    {
+        if (Services == null || Screens.ScreenFromWindow(this) is not { } scr) return;
+        var wa = scr.WorkingArea; double k = scr.Scaling, h = wa.Height / k, w = wa.Width / k;
+        if (h < 960) { _panWin?.Activate(); Toast("Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti"); return; }
+        WindowState = WindowState.Normal;
+        double bar = Math.Max(0, (FrameSize?.Height ?? Height + 31) - Height); if (bar > 60) bar = 31;
+        double top = Math.Max(MinHeight, Math.Round(h * 0.67) - bar);
+        Position = new PixelPoint(wa.X, wa.Y); Width = w; Height = top;
+        _s.PanX = wa.X; _s.PanY = wa.Y + (int)((top + bar) * k); _s.PanW = w; _s.PanH = h - top - 2 * bar; _s.PanKeepOpen = true; _s.Save();
+        if (_panWin is { } p) { p.Place(); ReopenPanadapterWindow(); } else OpenPanadapter(true);
     }
 
     /// <summary>Chiude la finestra del panadapter (sorgente cambiata che non parte).</summary>
@@ -1592,7 +1620,7 @@ public sealed partial class MainWindow : Window
         ShowEvaluation(ev);
         _lastEv = ev;
         // rotazione automatica (Impostazioni › Rotori d'antenna): dopo 1,2 s senza scrivere, verso il locatore noto
-        if (_s.RotorAuto && Services?.HasRotor == true && ev.Azimuth is int azNow)
+        if (ev.Azimuth is int azNow && Services?.AutoRotateWanted(azNow) == true)
         {
             _autoRotTimer?.Stop();
             _autoRotTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };

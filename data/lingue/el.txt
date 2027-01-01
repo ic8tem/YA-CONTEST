@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Ο πομποδέκτης είχε μ
 IOTA ({0} gruppi)	IOTA ({0} ομάδες)
 {0} — elenco IOTA assente (groups.json)	{0} — λείπει η λίστα IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Λείπει η λίστα IOTA: κατέβασε τα groups.json και dxcc_matches_one_iota.json από το iota-world.org (Downloads) και βάλε τα στο {0} — Ρυθμίσεις › Βάσεις δεδομένων
+Nessun rotore configurato	Δεν έχει ρυθμιστεί ρότορας
+Luna: serve il locatore della stazione	Σελήνη: χρειάζεται το locator του σταθμού
+Inseguo la Luna: STOP per smettere	Ακολουθώ τη Σελήνη: STOP για διακοπή
+Inseguo la Luna solo in azimut: STOP per smettere	Ακολουθώ τη Σελήνη μόνο στο αζιμούθιο: STOP για διακοπή
+Luna: inseguimento spento	Σελήνη: η παρακολούθηση έκλεισε
+Luna {0}° / {1}°	Σελήνη {0}° / {1}°
+Luna bassa fino alle {0}Z	Σελήνη χαμηλά έως τις {0}Z
+Luna bassa	Η Σελήνη είναι χαμηλά
+Rotore {0}: la Luna è in un settore vietato	Ρότορας {0}: η Σελήνη είναι σε απαγορευμένο τομέα
+Rotore {0}: la Luna è fuori dalla corsa	Ρότορας {0}: η Σελήνη είναι εκτός διαδρομής
+Vento forte nelle prossime ore: {0} km/h da {1}°	Ισχυρός άνεμος τις επόμενες ώρες: {0} km/h από {1}°
+Vento forte: {0} km/h da {1}°	Ισχυρός άνεμος: {0} km/h από {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Άνεμος {0} km/h: κεραία κατά μήκος του ανέμου, {1}°
 fine	τέλος
 pausa	διάλειμμα
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: μένουν 2 λεπτά, μετά {1} διάλειμμα
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ρότορας {0}: σταμάτησε, η θέση δεν αλλάζει εδώ και {1} δευτερόλεπτα. Έλεγξε μοτέρ, φρένο και κεραία
 Rotore {0}: non si muove, ripeto il comando	Ρότορας {0}: δεν κινείται, επαναλαμβάνω την εντολή
 Rotore {0}: fermato, gira da più di {1} secondi	Ρότορας {0}: σταμάτησε, γυρίζει πάνω από {1} δευτερόλεπτα
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Ρότορας {0}: σταμάτησε, γύριζε αντίθετα από τη φορά που ζητήθηκε
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ρότορας {0}: οι {1}° είναι σε απαγορευμένο τομέα, ή η διαδρομή τον διασχίζει
 Rotore {0}: {1}° è fuori dalla corsa	Ρότορας {0}: οι {1}° είναι εκτός διαδρομής
-Nessun rotore configurato	Δεν έχει ρυθμιστεί ρότορας
+Nessun rotore in elevazione su questa banda	Κανένας ρότορας με ανύψωση σε αυτή την μπάντα
+Rotore → {0}° / {1}°	Ρότορας → {0}° / {1}°
 Rotore → {0}°	Ρότορας → {0}°
+Giro libero orario: STOP per fermare	Ελεύθερη περιστροφή δεξιόστροφα: STOP για διακοπή
+Giro libero antiorario: STOP per fermare	Ελεύθερη περιστροφή αριστερόστροφα: STOP για διακοπή
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Ελεύθερη περιστροφή: ο ρότορας δεν δηλώνει τη θέση του ή από εκείνη την πλευρά τελείωσε η διαδρομή
+Rotore {0}: non dice dov'è, i passi non si possono fare	Ρότορας {0}: δεν δηλώνει τη θέση του, τα βήματα δεν γίνονται
+Rotore {0}: da quella parte c'è un settore vietato	Ρότορας {0}: προς εκείνη τη μεριά υπάρχει απαγορευμένος τομέας
+Rotore {0}: da quella parte la corsa è finita	Ρότορας {0}: προς εκείνη τη μεριά τελείωσε η διαδρομή
+{0} è a {1}°: fuori dal fascio	Ο {0} είναι στις {1}°: εκτός δέσμης
+Consiglio: {0}° · {1} da collegare	Πρόταση: {0}° · {1} προς επαφή
+Consiglio: {0}°	Πρόταση: {0}°
 Rotore → {0}° (automatico)	Ρότορας → {0}° (αυτόματα)
 Direzione sconosciuta (serve il locatore)	Άγνωστη κατεύθυνση (χρειάζεται το locator)
 Rotore fermo	Ρότορας σταματημένος
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster μη συνδεδεμέν�
 Nessuno spot da lavorare più in alto	Κανένα spot για δούλεμα πιο πάνω
 Nessuno spot da lavorare più in basso	Κανένα spot για δούλεμα πιο κάτω
 Beacon {0} su {1} kHz: in ascolto	Beacon {0} στους {1} kHz: σε ακρόαση
+Segnali CW sullo spettro: ho acceso lo skimmer	Σήματα CW στο φάσμα: άναψα τον skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Η μονάδα VHF έκλεισε το panadapter της: το SDR είναι πάλι ελεύθερο εδώ
 QSY dal modulo VHF non fatto: in trasmissione	Το QSY από τη μονάδα VHF δεν έγινε: σε εκπομπή
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	Το YA-CONTEST κρατά το SDR: τσέκαρε το «Panadapter στη μονάδα VHF» στο Ρυθμίσεις › Πομποδέκτης, keyer και ήχος › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	αποκωδικοποιεί το CW όλης της ζώνης που λαμβάνεται (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Με το SDR ενεργό (panadapter ή λήψη CW) τα αποκωδικοποιημένα διακριτικά πηγαίνουν στο band map με την ένδειξη SKM: όποιος καλεί CQ με γεμάτο ρόμβο και «CQ», όποιος είναι μέσα σε επαφή με κενό ρόμβο και «σε QSO» (μία μόνο ανάγνωση μετρά αν το διακριτικό είναι γνωστό). Όσα τελειώνουν σε /B και όσα βρίσκονται στα τμήματα των beacon σημειώνονται «beacon»: κλικ = πας να ακούσεις, χωρίς διακριτικό στο πεδίο.
+Skimmer CW da solo	Skimmer CW από μόνος του
+si accende quando sullo spettro si vedono segnali CW	ανάβει όταν στο φάσμα φαίνονται σήματα CW
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Μόνο στους διαγωνισμούς που έχουν CW. Αν τον σβήσεις με το χέρι από το panadapter, μένει σβηστός ως την επόμενη εκκίνηση.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	αποκωδικοποιεί τους σταθμούς RTTY όλης της ζώνης που λαμβάνεται (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd και 170 Hz, στους διαγωνισμούς που έχουν RTTY. Τα spot SKM έχουν τη συχνότητα του mark· με ένα κλικ ο πομποδέκτης πηγαίνει στο σωστό σημείο και σε FSK και σε AFSK στο LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Πού με ακούνε (RBN)…
 Ore di attività e pause…	Ώρες δραστηριότητας και διαλείμματα…
 Andamento del rate…	Πορεία του rate…
 Band map: mostra / nascondi	Band map: εμφάνιση / απόκρυψη
+Log sopra e spettro sotto	Log πάνω και φάσμα κάτω
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Μείωση θορύβου σε SSB (RNNoise): ενεργοποίηση / απενεργοποίηση
 Filtro della radio: stretto / largo	Φίλτρο του πομποδέκτη: στενό / φαρδύ
 Disposizione pannelli…	Διάταξη πλαισίων…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Δεξί κλικ: τροποποίηση της
 Mappa	Χάρτης
 Trascina per allargare o stringere i QTC	Σύρε για να φαρδύνουν ή να στενέψουν τα QTC
 Trascina per allargare o stringere le colonne	Σύρε για να φαρδύνουν ή να στενέψουν οι στήλες
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Για το log πάνω και το φάσμα κάτω χρειάζεται οθόνη με ύψος τουλάχιστον 1000 σημείων
 Band map nascosta (Ctrl+A per mostrarla)	Band map κρυμμένο (Ctrl+A για εμφάνιση)
 Band map visibile	Band map ορατό
 Testo RTTY/CW	Κείμενο RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Λίστα
 Tara qui	Βαθμονόμηση εδώ
 Riapri	Άνοιγμα ξανά
+Sempre visibile	Πάντα ορατό
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Το panadapter ανοίγει ξανά μόνο του μαζί με το πρόγραμμα, στην ίδια θέση, και μένει πάνω από το κύριο παράθυρο: το φάσμα είναι πάντα έτοιμο για QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Διαγωνισμοί VHF: μηνύματα ON4KST με συχνότητα και spot της μπάντας. HF σε RUN και split: ποιος σας καλεί
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF του πομποδέκτη: συντονίσου ακριβώς σε έναν ισχυρό σταθμό (σε SSB και RTTY σε ένα φέρον, με μηδενικό διακρότημα) και πάτησε. Το πρόγραμμα μετρά πόσο μετατοπισμένος φαίνεται και αποθηκεύει τη διόρθωση για αυτόν τον τρόπο
 Riapri con {0}	Άνοιγμα ξανά με {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Μορφή N1MM (UDP)
 di serie	προεπιλογή
 verde	πράσινο
 viola	μωβ
+solo se fuori dal fascio	μόνο αν είναι εκτός δέσμης
 Rotori d'antenna	Ρότορες κεραιών
 Opzioni	Επιλογές
 Pannello	Πλαίσιο
 Mostra il pannello dei rotori	Εμφάνιση του πλαισίου των ροτόρων
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Μια γραμμή κάτω από τη λωρίδα του πομποδέκτη, μόνο αν υπάρχει τουλάχιστον ένας ρότορας: θέση, προορισμός, → DX, long path, STOP και μοίρες με το χέρι. Χωρίς το πλαίσιο μένουν τα Alt+L, Alt+Shift+L και Ctrl+Shift+B (STOP για όλους).
-Rotazione automatica	Αυτόματη περιστροφή
-Gira da solo verso la stazione quando il suo locatore è noto	Γυρίζει μόνος του προς τον σταθμό όταν το locator του είναι γνωστό
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Προαιρετική: μετά από μια μικρή παύση στην πληκτρολόγηση ο ρότορας πηγαίνει προς το locator του διακριτικού (πεδίο, call history, chat KST). Το Alt+L το κάνει χειροκίνητα.
+Gira da solo in HF	Γυρίζει μόνος του στα HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Μετά από μια μικρή παύση στην πληκτρολόγηση ο ρότορας γυρίζει προς τον σταθμό του πεδίου. Στα HF από προεπιλογή ποτέ: θα γύριζε σε κάθε διακριτικό.
+Gira da solo a 50 e 70 MHz	Γυρίζει μόνος του στα 50 και 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Χρειάζεται το locator (πεδίο, call history, chat KST). Το Alt+L γυρίζει με το χέρι.
+Gira da solo da 144 MHz in su	Γυρίζει μόνος του από τα 144 MHz και πάνω
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Προειδοποίηση αν ο σταθμός που γράφτηκε είναι εκτός δέσμης (από τα 50 MHz και πάνω)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Στο πλαίσιο των ροτόρων, με το κουμπί «Γύρνα». Λαμβάνεται υπόψη το πλάτος του λοβού του ρότορα.
 Rotore bloccato (secondi)	Μπλοκαρισμένος ρότορας (δευτερόλεπτα)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Αν δοθεί εντολή στον ρότορα και η θέση δεν αλλάζει για αυτόν τον χρόνο, το πρόγραμμα τον σταματά και ειδοποιεί. 0 = έλεγχος ανενεργός.
 Giro più lungo (secondi)	Μέγιστη διάρκεια περιστροφής (δευτερόλεπτα)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Μετά από αυτόν τον χρόνο ο ρότορας σταματά οπωσδήποτε. Οι αργοί ρότορες κάνουν μια στροφή σε 60–100 δευτερόλεπτα. 0 = έλεγχος ανενεργός.
+Luna: elevazione minima (gradi)	Σελήνη: ελάχιστο ύψος (μοίρες)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Κάτω από αυτό το ύψος η παρακολούθηση περιμένει να ανέβει η Σελήνη. Το κουμπί «Σελήνη» εμφανίζεται στο πλαίσιο των ρότορων όταν ο διαγωνισμός γίνεται μέσω Σελήνης (EME).
+Luna: passo (gradi)	Σελήνη: βήμα (μοίρες)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Η κεραία κινείται όταν η Σελήνη έχει μετακινηθεί τόσο. Με στενές κεραίες κατέβασέ το στο 1.
+Vento forte	Ισχυρός άνεμος
+Avvisa e proponi di mettere l'antenna lungo il vento	Προειδοποίησε και πρότεινε να μπει η κεραία κατά μήκος του ανέμου
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Ο τωρινός άνεμος και των επόμενων τριών ωρών από το Open-Meteo, διαβάζεται κάθε τέταρτο. Στέλνεται μόνο το τετράγωνο τεσσάρων χαρακτήρων. Η κεραία δεν κινείται μόνη της.
+Soglia del vento (km/h)	Όριο ανέμου (km/h)
+Conta la raffica più forte.	Μετρά η ισχυρότερη ριπή.
 Tipo	Τύπος
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT σε αυτό το PC: στο YA-ROT πρέπει να είναι ενεργή η ακρόαση «PstRotator». Διακομιστής YA-ROT: θύρα 4533 για τον πρώτο ρότορα, 4534 για τον δεύτερο… Απομακρυσμένος σταθμός: περνά από την ίδια σύνδεση με τον πομποδέκτη (διακομιστής 0.6.5 ή νεότερος).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Σύντομο, π.χ. «HF» ή «144». Κενό = όνομα του τύπου· για τον απομακρυσμένο σταθμό, το όνομα που έχει οριστεί στον διακομιστή.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Πλάτος του λοβού (μοίρες)
 Solo per il disegno sulla mappa.	Μόνο για τη σχεδίαση στον χάρτη.
 bidirezionale (dipolo rotativo): basta mezzo giro	αμφίδρομη (περιστρεφόμενο δίπολο): αρκεί μισή στροφή
+Elevazione	Ανύψωση
+Il rotore muove anche l'elevazione	Ο ρότορας κινεί και την ανύψωση
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Χρειάζεται για την παρακολούθηση της Σελήνης. Για GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT και PstRotator.
+Rampa	Ράμπα
+Parti e fermati piano	Ξεκίνα και σταμάτα ομαλά
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Ξεκινά στο 50% της ταχύτητας, περνά στο 75% και μετά στο 100%· πριν φτάσει κάνει το αντίστροφο. Λειτουργεί με Yaesu GS-232B και με rotctld (YA-ROT server): οι άλλοι ελεγκτές δεν έχουν εντολή ταχύτητας.
+Partenza al 50% (secondi)	Εκκίνηση στο 50% (δευτερόλεπτα)
+Partenza al 75% (secondi)	Εκκίνηση στο 75% (δευτερόλεπτα)
+Arrivo al 75% (secondi)	Άφιξη στο 75% (δευτερόλεπτα)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Τα δευτερόλεπτα άφιξης είναι δευτερόλεπτα περιστροφής σε πλήρη ταχύτητα, την οποία το πρόγραμμα μετρά μόνο του.
+Arrivo al 50% (secondi)	Άφιξη στο 50% (δευτερόλεπτα)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Το Alt+L κινεί μόνο τους ρότορες της τρέχουσας μπάντας. Καμία επιλογή = όλες οι μπάντες.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Ρότορας {0}: οι απαγορευμένοι τομείς γράφονται έτσι: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Ρότορας {0}: διάλεξε τη θύρα COM
@@ -1893,6 +1950,8 @@ Mio call	Διακρ. μου
 Suo call	Διακρ. του
 Sblocca ROS	Ξεκλείδωμα SWR
 gradi	μοίρες
+Gira	Γύρνα
+Luna	Σελήνη
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Εύρος του φίλτρου του απομακρυσμένου πομποδέκτη: φαίνεται αυτό που έχει πραγματικά ο πομποδέκτης, κλικ για αλλαγή
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Ο διακομιστής σταμάτησε την εκπομπή λόγω υψηλού SWR. Έλεγξε την κεραία, μετά ξεκλείδωσε
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Στροφή προς τον σταθμό στο πεδίο διακριτικού (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Long path (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Σταματά όλους τους ρότορες (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Γράψε τις μοίρες και πάτησε Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Γράψε τις μοίρες και πάτησε Enter; με ρότορα και στην ανύψωση αζιμούθιο/ύψος, π.χ. 120/35
 Rotore: scrivi un numero da 0 a 360	Ρότορας: γράψε έναν αριθμό από 0 έως 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Ελεύθερη περιστροφή αριστερόστροφα: η κεραία γυρίζει μέχρι να πατήσεις STOP, ή ως το τέρμα της διαδρομής
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Ελεύθερη περιστροφή δεξιόστροφα: η κεραία γυρίζει μέχρι να πατήσεις STOP, ή ως το τέρμα της διαδρομής
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Βήματα 1, 2, 5 και 10 μοιρών: τα διαδοχικά κλικ αθροίζονται
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Η κεραία ακολουθεί τη Σελήνη, στο αζιμούθιο και (αν τον έχει ο ρότορας) στην ανύψωση. Σβήνει με STOP ή με οποιαδήποτε άλλη εντολή στον ρότορα
+Gira l'antenna nella direzione scritta qui accanto	Γυρίζει την κεραία στην κατεύθυνση που γράφεται εδώ δίπλα
 Gira solo questo rotore verso la stazione nel campo nominativo	Στρέφει μόνο αυτόν τον ρότορα προς τον σταθμό στο πεδίο διακριτικού
 Ferma solo questo rotore	Σταματά μόνο αυτόν τον ρότορα
 BLOCCATO	ΜΠΛΟΚΑΡΙΣΜΕΝΟΣ
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Σταμάτησε: η θέση δεν άλλαζε
 Fermato: girava da troppo tempo	Σταμάτησε: γύριζε για πολλή ώρα
+Fermato: girava dalla parte opposta	Σταμάτησε: γύριζε αντίθετα
 Alt+L muove questo rotore	Το Alt+L κινεί αυτόν τον ρότορα
 Non serve la banda in uso: Alt+L non lo muove	Δεν καλύπτει την τρέχουσα μπάντα: το Alt+L δεν τον κινεί
 Radio remota	Απομακρυσμένος πομποδέκτης
@@ -2286,6 +2351,7 @@ QSO nei log	QSO στα log
 Nominativi diversi	Διαφορετικά διακριτικά
 Paesi collegati	Χώρες που συνδέθηκαν
 QSO verificati	Επαληθευμένα QSO
+Classifica	Κατάταξη
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Βαθμολογία μετά τη διασταύρωση των log· δίπλα η δηλωμένη. Δεν είναι το επίσημο αποτέλεσμα του διαγωνισμού.
 Mappa dei collegamenti	Χάρτης των επαφών
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Γεμάτο: συνδέθηκε. Μόνο περίγραμμα: συνδέθηκε σε άλλη μπάντα. Σύρε για μετακίνηση, ροδέλα ή δύο δάχτυλα για μεγέθυνση.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 πάνω από τους 50 MHz: χρειάζεται το transverter (Ρυθμίσεις › Πομποδέκτης › Transverter) για τη μπάντα {0} — με ταλαντωτή {1} MHz η IF θα ήταν {2} MHz, έξω από την κάλυψη του πομποδέκτη
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: το transverter (ταλαντωτής {0} MHz) δεν χρειάζεται στη μπάντα {1} — απενεργοποίησέ το στο Ρυθμίσεις › Πομποδέκτης › Transverter
 Split off	Χωρίς split
+tutto	όλο
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Εύρος του φάσματος γύρω από τη συχνότητα του πομποδέκτη (και + και − ή Ctrl + ροδέλα)
 {0} righe/s	{0} γραμμές/s
 Velocità della cascata (righe al secondo)	Ταχύτητα του καταρράκτη (γραμμές ανά δευτερόλεπτο)
 media off	Μ.Ο. off
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: το «{0}» δεν εκτελ
 , errore di I/O	, σφάλμα I/O
 rigctld: frequenza non leggibile	rigctld: η συχνότητα δεν διαβάζεται
 nessuna risposta	καμία απάντηση
+il controllore non accetta la velocità: rampa non usata	ο ελεγκτής δεν δέχεται ταχύτητα: η ράμπα δεν χρησιμοποιείται
 il controllore GS-232 non risponde	ο ελεγκτής GS-232 δεν απαντά
 risposta GS-232 non valida: {0}	μη έγκυρη απάντηση GS-232: {0}
 il controllore SPID non risponde	ο ελεγκτής SPID δεν απαντά
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Ανταποκριτής:
 Sciami (prossimi massimi)	Βροχές (επόμενα μέγιστα)
 Luna ed EME	Σελήνη και EME
+Insegui la Luna	Ακολούθησε τη Σελήνη
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Η κεραία ακολουθεί τη Σελήνη μέχρι να πατήσεις STOP ή να τη γυρίσεις αλλιώς. Βήμα και ελάχιστο ύψος: YA-CONTEST, Ρυθμίσεις › Ρότορες κεραιών
   attivo	  ενεργή
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Ακτινοβόλο σημείο RA {0}° Dec {1}°, {2} km/s, δραστηριότητα {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · ημερήσια βροχή (μόνο με ραδιοκύματα)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	κεραία στις {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Παράθυρα EME στις επόμενες 48 h (Σελήνη πάνω από {0}° και για τους δύο):
 nessuna	κανένα
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  μέγ. {3}°/{4}°  στη μέση: az {5}° el {6}°
+Smetti di inseguire	Διακοπή παρακολούθησης
+aspetto che la Luna salga	περιμένω να ανέβει η Σελήνη
+antenna sulla Luna	κεραία στη Σελήνη
+nessun rotore	κανένας ρότορας
 Luna da {0}: az {1}° el {2}°	Σελήνη από {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	από {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler της ηχούς μου {0} Hz
+con {0} {1} Hz	με {0} {1} Hz
 Mostra	Εμφάνιση
 ultimi QSO	τελευταία QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Μετά από κάθε QSO εμφανίζονται εδώ οι υψηλότερες μπάντες του διαγωνισμού με εκείνον τον σταθμό.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	το chat ON4KST δεν είν�
 multibanda: {0}	πολυμπάντα: {0}
 {0} sked aggiunti	προστέθηκαν {0} sked
 sked già presenti	τα sked υπάρχουν ήδη
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Τομείς = km που μένουν προς επαφή σε κάθε κατεύθυνση. Κλικ = γυρίζει εκεί την κεραία
+Anche a 50 e 70 MHz	Και στα 50 και 70 MHz
+Conta la previsione tropo	Να μετρά η πρόγνωση tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Με ανοιχτό tropo (δείκτης πάνω από 2) οι σταθμοί πέρα από τα 200 km μετρούν περισσότερο προς εκείνη την κατεύθυνση
+Azzera gli ascolti	Μηδένισε τις ακροάσεις
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Οι κατευθύνσεις που ακούστηκαν πρόσφατα πέφτουν στην κατάταξη για καμιά εικοσαριά λεπτά: έτσι γίνονται αμέσως πάλι όλες ισότιμες
+Le migliori direzioni	Οι καλύτερες κατευθύνσεις
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Αζιμούθιο/δευτερόλεπτα χωρισμένα με κόμματα, π.χ. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Από τα πιο πυκνοκατοικημένα τετραγωνάκια
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Οι κατευθύνσεις με τους περισσότερους γνωστούς σταθμούς γύρω σου, από τη βάση του robot της IARU, 45 δευτερόλεπτα η καθεμία
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Κανένα τετραγωνάκι: χρειάζονται η βάση vhf.csv και το locator του σταθμού
+Dalle migliori direzioni	Από τις καλύτερες κατευθύνσεις
+Avvia il giro	Ξεκίνα τον γύρο
+Salta	Παράλειψη
+Ferma il giro e tutti i rotori	Σταματά τον γύρο και όλους τους ρότορες
+Gira finché non premi STOP, o fino al fine corsa	Γυρίζει μέχρι να πατήσεις STOP, ή ως το τέρμα της διαδρομής
+Tutti i quadratini	Όλα τα τετραγωνάκια
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Η λίστα με τα τετραγωνάκια με τους περισσότερους σταθμούς, τετράγωνο προς τετράγωνο: ένα κλικ γυρίζει την κεραία εκεί
+Quadratini entro km	Τετραγωνάκια έως km
+⟲ Antiorario	⟲ Αριστερόστροφα
+Orario ⟳	Δεξιόστροφα ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Βήματα σε μοίρες από τη θέση της κεραίας· τα διαδοχικά κλικ αθροίζονται
+Gira a mano	Γύρισμα με το χέρι
+Giro d'ascolto	Γύρος ακρόασης
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Ο χρόνος σταματά όσο εκπέμπεις ή υπάρχει διακριτικό στο πεδίο. Αν γυρίσεις την κεραία με άλλον τρόπο, ο γύρος μπαίνει σε παύση.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Στάσεις: γράψε αζιμούθιο/δευτερόλεπτα χωρισμένα με κόμματα, π.χ. 325/60, 0/60
+Puntamento spento	Σκόπευση σβηστή
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Διαγωνισμός μέσω Σελήνης: η παρακολούθηση είναι στην καρτέλα MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Ισχύει από τα 144 MHz και πάνω· στα 50 και 70 MHz με την επιλογή παρακάτω. Στα HF η κεραία γυρίζει με το χέρι.
+Nessuna stazione da collegare	Κανένας σταθμός προς επαφή
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Χρειάζονται το chat ON4KST, το cluster ή μια βάση δεδομένων locator.
+Resta qui: {0}°	Μείνε εδώ: {0}°
+Prossima direzione: {0}°	Επόμενη κατεύθυνση: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} στο chat ή στο cluster, άλλοι {1} γνωστοί{2}
+ · nessun rotore: gira a mano	 · κανένας ρότορας: γύρνα με το χέρι
+Gira a {0}°	Γύρνα στις {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} προς επαφή · {1} km
+nessuno adesso · {0} note	κανένας τώρα · {0} γνωστοί
+Riprendi	Συνέχισε
+Tappa {0}/{1}: l'antenna va a {2}°	Στάση {0}/{1}: η κεραία πάει στις {2}°
+Gira a mano a {0}° · ancora {1} s	Γύρνα με το χέρι στις {0}° · ακόμη {1} s
+In ascolto a {0}° · ancora {1} s	Ακρόαση στις {0}° · ακόμη {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Σε αναμονή: εκπέμπεις ή υπάρχει διακριτικό στο πεδίο
+In pausa	Σε παύση
+In pausa: l'antenna è stata girata in altro modo	Σε παύση: η κεραία γύρισε με άλλον τρόπο
+Giro fermato: il rotore non raggiunge nessuna tappa	Ο γύρος σταμάτησε: ο ρότορας δεν φτάνει σε καμία στάση
+media delle due	μέσος όρος των δύο
+propria (GFS)	δική (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Δείκτης tropo: λείπει το locator του σταθμού στο YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — χρησιμοποιώ τους χάρτες Hepburn και F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Χάρτες: William Hepburn (dxinfocentre.com) και F5LEN (tropo.f5len.org). Μηχανή ανάγνωσης: LIVETROPOVHF του IC8TEM (GPL-3.0). Δείκτης Hepburn: 0–1 κανονικός, 3 βελτίωση, 5 ισχυρός, 7 πολύ ισχυρός, 8+ κυματοδηγός. «Έως» = απόσταση στην οποία ο μέσος όρος μένει από 3 και πάνω.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Δική πρόγνωση του LIVETROPOVHF του IC8TEM (GPL-3.0) από τα προφίλ του μοντέλου GFS (NOAA/NCEP, υπηρεσία NOMADS; Open-Meteo.com ως εφεδρικό και για τη θερμοκρασία της θάλασσας), σε ακτίνα περίπου 1000 km. Δείκτης όπως του Hepburn: 0–1 κανονικός, 3 βελτίωση, 5 ισχυρός, 7 πολύ ισχυρός, 8+ κυματοδηγός. «Έως» = απόσταση στην οποία ο μέσος όρος μένει από 3 και πάνω.
 Indice tropo: in attesa	Δείκτης tropo: σε αναμονή
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Από πού έρχεται ο δείκτης: χάρτες Hepburn και F5LEN, ή η δική πρόγνωση που υπολογίζεται εδώ από τα προφίλ του GFS
 Apri LIVETROPOVHF	Άνοιγμα LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Ξεκινά το LIVETROPOVHF από τον φάκελο που ορίστηκε στις ρυθμίσεις (χάρτης, spot σε πραγματικό χρόνο, δική του πρόβλεψη)
   Ora:	  Ώρα:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Χάρτες: William Hepburn (dxinfocentre.com) και F5LEN (tropo.f5len.org). Μηχανή ανάγνωσης: LIVETROPOVHF του IC8TEM (GPL-3.0). Δείκτης Hepburn: 0–1 κανονικός, 3 βελτίωση, 5 ισχυρός, 7 πολύ ισχυρός, 8+ κυματοδηγός. «Έως» = απόσταση στην οποία ο μέσος όρος μένει από 3 και πάνω.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Όρισε τον φάκελο του LIVETROPOVHF στο Ρυθμίσεις › Εργαλεία VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	Δεν βρέθηκε το LIVETROPOVHF στο {0} (κατέβασέ το από το github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Δείκτης tropo: λήψη των χαρτών…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Δείκτης tropo: η λήψη είναι ανενεργή στις ρυθμίσεις{0}
  e nessuna mappa recente in LIVETROPOVHF	 και κανένας πρόσφατος χάρτης στο LIVETROPOVHF
 Indice tropo: {0}	Δείκτης tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Δείκτης tropo: λείπει το locator του σταθμού στο YA-CONTEST
 adesso ({0}Z)	τώρα ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Καλύτερη: προς {0} ({1}) στις {2}°, {3}Z, δείκτης {4} ({5}){6}
  · bande: {0} MHz	 · μπάντες: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Προς
 fino a	έως
 ora	ώρα
 Nessuna direzione coperta dalle mappe scelte.	Οι χάρτες που επιλέχθηκαν δεν καλύπτουν καμία κατεύθυνση.
+Nessuna previsione: premi «Aggiorna».	Καμία πρόγνωση: πάτησε «Ανανέωση».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Κανένας χάρτης: πάτησε «Ανανέωση» (ή όρισε το LIVETROPOVHF στις ρυθμίσεις).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: κεραία στις {2}°, {3} km, μέσος δείκτης {4} (μέγ. {5}, {6}){7}
 , aperto fino a {0} km	, ανοιχτό έως {0} km
  · prova {0} MHz	 · δοκίμασε {0} MHz
+Puntamento	Σκόπευση
 Nel fascio	Μέσα στη δέσμη
 Multibanda	Πολυμπάντα
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Και οι σταθμοί των βάσεων δεδομένων των locator (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Ευρώπη
 Hepburn Europa NO	Hepburn ΒΔ Ευρώπη
 Hepburn Europa E	Hepburn Αν. Ευρώπη
 F5LEN Europa	F5LEN Ευρώπη
-media delle due	μέσος όρος των δύο
 cartella di LIVETROPOVHF (facoltativa)	φάκελος του LIVETROPOVHF (προαιρετικός)
 Cartella di LIVETROPOVHF	Φάκελος του LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (κενό = τυπικές τιμές)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Μέγιστη απόσταση (km)
 Strumenti VHF: previsione tropo	Εργαλεία VHF: πρόβλεψη tropo
 Indice	Δείκτης
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Οι χάρτες είναι του William Hepburn (dxinfocentre.com) και του F5LEN (tropo.f5len.org)· η μηχανή που τους διαβάζει είναι εκείνη του LIVETROPOVHF του IC8TEM. Αν ορίσεις τον φάκελο ενός εγκατεστημένου LIVETROPOVHF και υπάρχουν εκεί πρόσφατοι χάρτες, η μονάδα χρησιμοποιεί εκείνους χωρίς να κατεβάσει τίποτα.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	Η «δική (GFS)» είναι η δική πρόγνωση του LIVETROPOVHF, υπολογισμένη εδώ από τα προφίλ του μοντέλου GFS: αν την επιλέξεις, η μονάδα κατεβάζει από το NOMADS (NOAA) περίπου 1000 km γύρω από το μεγάλο σου τετράγωνο σε κάθε νέα εκτέλεση του μοντέλου (4 την ημέρα, περίπου ενάμισι λεπτό).
 Strumenti VHF: multibanda	Εργαλεία VHF: πολυμπάντα
 Messaggio di QSY	Μήνυμα QSY
 Frequenze di QSY	Συχνότητες QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked σε (λεπτά)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Στο μήνυμα: {freq} = συχνότητα σε MHz, {call} = διακριτικό, {band} = μπάντα.
 Strumenti VHF: EME	Εργαλεία VHF: EME
 Elevazione minima Luna (°)	Ελάχιστη ανύψωση της Σελήνης (°)
+risposta troppo grande	πολύ μεγάλη απάντηση
+NOMADS: risposta {0}, attendo 30 s	NOMADS: απάντηση {0}, περιμένω 30 s
+NOMADS non risponde	Το NOMADS δεν απαντά
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: δεν υπάρχει διαθέσιμη πρόσφατη εκτέλεση GFS
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Δική πρόγνωση: λήψη του GFS από το NOMADS, {0} από {1} (εκτέλεση των {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: ελλιπής εκτέλεση GFS
+limite orario di Open-Meteo raggiunto	συμπληρώθηκε το ωριαίο όριο του Open-Meteo
+limite giornaliero di Open-Meteo raggiunto	συμπληρώθηκε το ημερήσιο όριο του Open-Meteo
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: όριο ανά λεπτό, περιμένω 60 s
+Open-Meteo ha rifiutato la richiesta	Το Open-Meteo απέρριψε το αίτημα
+Open-Meteo continua a rifiutare per il limite al minuto	Το Open-Meteo συνεχίζει να απορρίπτει λόγω του ορίου ανά λεπτό
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Δική πρόγνωση: λήψη του GFS από το Open-Meteo, {0} σημεία από {1}
+Previsione propria: nessun dato	Δική πρόγνωση: κανένα δεδομένο
+Previsione propria: zona della stazione non valida	Δική πρόγνωση: μη έγκυρη περιοχή σταθμού
+Previsione propria: scarico i profili GFS…	Δική πρόγνωση: λήψη των προφίλ GFS…
+NOMADS non risponde: continuo con Open-Meteo…	Το NOMADS δεν απαντά: συνεχίζω με το Open-Meteo…
+i dati ricevuti non contengono profili validi	τα δεδομένα που λήφθηκαν δεν περιέχουν έγκυρα προφίλ
+Previsione propria: interrotta	Δική πρόγνωση: διακόπηκε
+Previsione propria non riuscita: {0}	Η δική πρόγνωση απέτυχε: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Δική πρόγνωση: GFS των {0} UTC από {1}, {2} σημεία, υπολογίστηκε στις {3} UTC
 Indice tropo: nessun dato	Δείκτης tropo: κανένα δεδομένο
 taratura assente	λείπει η βαθμονόμηση
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: διαβάστηκαν {3} χάρτες

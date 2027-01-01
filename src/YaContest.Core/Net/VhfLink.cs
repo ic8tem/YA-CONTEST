@@ -7,9 +7,17 @@
 //   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
 //   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
 //   → {"t":"rotaz","az"}                 azimut attuale del rotore (quando cambia di almeno 1°; anche "rotorAz" nell'hello)
+//   → {"t":"rotaznone"}                 la posizione del rotore non è più nota (mai "rotaz" con az null: i moduli vecchi si scollegano)
+//   → {"t":"rotorhand"}                 rotore comandato o fermato dal principale: il giro d'ascolto va in pausa
 //   → {"t":"spot","call","loc","freqKHz","time"}  spot del cluster da 50 MHz in su (loc = locatore nel commento o "")
 //   ← {"t":"call","call","loc"}          il modulo mette nominativo e locatore nel campo
 //   ← {"t":"rotor","az"}                 il modulo chiede di girare il rotore
+//   ← {"t":"rotorstop"}                 il modulo chiede di fermare tutti i rotori
+//   ← {"t":"rotorfree","dir"}           giro libero: 1 orario, -1 antiorario, fino allo STOP
+//   ← {"t":"rotorstep","deg"}           passo di pochi gradi da dov'è l'antenna (+ orario, - antiorario)
+//   ← {"t":"moon","on"}                 accende o spegne l'inseguimento della Luna
+//   → {"t":"moon","on","waiting"}       inseguimento acceso o spento; waiting = la Luna è ancora bassa
+//   ← {"t":"aim","az","count"}           direzione consigliata dal modulo (az -1 = nessuna) e stazioni da collegare lì
 //   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
 //   ← {"t":"sked","call","loc","freqKHz","mode","rotate","longPath"}  clic su uno sked: QSY (frequenza vera), modo,
 //                                        nominativo e locatore nel campo, rotore verso il locatore (se chiesto)
@@ -145,6 +153,10 @@ public sealed class VhfLinkServer : IDisposable
     public void SendBand(string band, double freqKHz) => Broadcast(new { t = "band", band, freqKHz });
     public void SendDx(string call) => Broadcast(new { t = "dx", call });
     /// <summary>Azimut attuale del rotore (per «chi è nel mio fascio»).</summary>
+    /// <summary>Inseguimento della Luna acceso o spento, e se aspetta che la Luna salga.</summary>
+    public void SendMoon(bool on, bool waiting) => Broadcast(new { t = "moon", on, waiting });
+    public void SendRotorNone() => Broadcast(new { t = "rotaznone" });
+    public void SendRotorHand() => Broadcast(new { t = "rotorhand" });
     public void SendRotor(double az) => Broadcast(new { t = "rotaz", az = Math.Round(az, 1) });
     /// <summary>Spot del cluster da 50 MHz in su, con il locatore se il commento lo dice.</summary>
     public void SendSpot(string call, string loc, double freqKHz, DateTime timeUtc) => Broadcast(new { t = "spot", call, loc, freqKHz, time = timeUtc });

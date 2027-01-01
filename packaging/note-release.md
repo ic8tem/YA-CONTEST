@@ -2,19 +2,15 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
-- **Contest nuovi**: FT4 Field Day (dal 2 gennaio 2027), CQ Bande Basse Italia 2027 (9–10 gennaio) con il conto alla rovescia dei 10 minuti in 160 m, TA WW DX in CW, RTTY e SSB.
-- **ESM con pulsante** accanto a RUN: Invio manda il messaggio giusto al momento giusto. Con `{LOG}` in fondo a un messaggio il QSO si registra da solo, in CW, RTTY e SSB.
-- **Statistiche e verifica dei log** (menu File): pagine web con punteggi, grafici e mappa, controllo incrociato dei log di più stazioni, confronto fra 2–4 log, replay del contest.
-- **Registratore dei QSO**: riascolti ogni collegamento dal log (spento di base).
-- **Band map**: i collegati restano sulla loro frequenza, le voci in SSB viste sul panadapter hanno il segno «SSB?», gli spot FT8 e FT4 si scartano. Tutto si può spegnere.
-- **Cluster**: aperture di banda, «Dove mi sentono (RBN)» e avviso quando ti spottano, anche se il nominativo o la frequenza sono sbagliati.
-- **VHF**: più controlli sui log EDI; le frequenze scritte in chat ON4KST compaiono sul panadapter.
-- **Rotori**: se il rotore non parte, il comando si ripete prima dell'avviso.
+- **Puntamento dell'antenna nel modulo VHF** (linguetta nuova): dice dove conviene girare, in base a chi è in chat, sul cluster e negli sked. Il **giro d'ascolto** passa da una direzione all'altra e mostra città e quadratini a 6 caratteri con più stazioni, presi dalla banca dati IARU entro 750 km (distanza a scelta).
+- **Rotori**: passi di ±1, 2, 5 e 10 gradi, giro libero nei due versi, elevazione, partenza e arrivo graduali al 50% e 75% della velocità con i secondi a scelta (GS-232B e rotctld), avviso di vento forte. La rotazione automatica si sceglie separatamente per HF, 50/70 MHz e da 144 MHz in su: in HF di serie è spenta.
+- **Luna**: nei contest EME, come l'ARRL EME, l'antenna insegue la Luna in azimut ed elevazione; il modulo VHF mostra anche il Doppler.
+- **Previsione tropo «Propria»** nel modulo VHF: il motore di LIVETROPOVHF, calcolata nel programma dai dati meteo GFS, accanto a Hepburn e F5LEN.
+- **Panadapter**: lo zoom si stringe fino a 3 kHz intorno alla frequenza e, con un SDR, lo spettro si ricalcola più fine.
+- **VHF**: sui segnali CW si accende lo skimmer; un segnale largo più di 1500 Hz segna la frequenza come occupata in SSB.
 - Manuale e finestre aggiornati in 38 lingue.
 
-Registratore, avvisi del cluster, segno «SSB?» e ripetizione del comando al rotore sono stati provati solo con segnali e apparati simulati: se qualcosa non va, scrivilo nelle segnalazioni del progetto.
-
-Se hai mandato a qualcuno un file di diagnosi fatto con la 0.9.2, rifai l'abbinamento della radio a distanza (IP-TRX-CTRL): poteva contenerne la chiave.
+Rotori, rampa, Luna, zoom e skimmer sono stati provati solo con apparati e segnali simulati: la prima volta tieni d'occhio l'antenna e lo STOP. Se qualcosa non va, scrivilo nelle segnalazioni del progetto.
 
 ## Scarica la versione per il tuo sistema
 

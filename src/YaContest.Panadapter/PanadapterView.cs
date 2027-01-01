@@ -45,24 +45,37 @@ public sealed class PanadapterView : Control
     public string ScaleLabel => $"base {Floor:0} dB · {RangeDb:0} dB";
     /// <summary>Livello di base sul rumore misurato adesso (una volta, poi resta fisso).</summary>
     public void FloorToNoise() { if (!float.IsNaN(_noise)) FloorDb = _noise - 3; }
-    static readonly int[] Zooms = { 1, 2, 4, 8, 16, 32 };
-    int _zi;
+    const double MinSpanHz = 2500;
+    double _z = 1;                 // ingrandimento: 1 = tutta la banda ricevuta
+    int _bins; bool _fine; long _fineAt = -10000;   // righe fini della lente in arrivo
     double _viewLo = double.NaN;   // primo Hz (IF dell'SDR) mostrato: se cambia, la cascata riparte
     public event Action? ZoomChanged;
-    double ViewSpan => _rate / Zooms[_zi];
+    double ViewSpan => _rate / _z;
+    /// <summary>Con la FFT larga si vedrebbero i gradini: serve la lente.</summary>
+    bool WantFine => _z > 1 && _bins > 0 && ViewSpan / (_rate / _bins) < 800;
     /// <summary>È arrivata almeno una riga (altrimenti si mostra lo stato della sorgente).</summary>
     public bool HasData => _rate > 0;
-    public string ZoomLabel => _rate > 0 ? $"×{Zooms[_zi]} · {ViewSpan / 1000:0.#} kHz" : $"×{Zooms[_zi]}";
+    public string ZoomLabel => _rate > 0 ? $"×{_z:0.#} · {ViewSpan / 1000:0.#} kHz" : $"×{_z:0.#}";
     static IBrush KstBrush => PanColors.Kst;
     static IBrush SplitBrush => PanColors.Split;
     static readonly IBrush LabelBg = new SolidColorBrush(Color.FromArgb(0xB0, 0, 0, 0));
 
     public void Zoom(int dir)
     {
-        _zi = Math.Clamp(_zi + dir, 0, Zooms.Length - 1);
+        double z = dir > 0 ? _z * 2 : _z / 2;
+        if (_rate > 0) { z = Math.Min(z, Math.Max(1, _rate / MinSpanHz)); SetSpan(z < 1.5 && dir < 0 ? 0 : _rate / z); }
+    }
+
+    /// <summary>Larghezza mostrata (Hz) intorno alla frequenza della radio; 0 = tutta la banda ricevuta. Resta salvata.</summary>
+    public void SetSpan(double hz)
+    {
+        _set.PanSpanHz = Math.Round(Math.Max(0, hz)); _set.Save();
+        FitSpan(); _fine = false; _fineAt = -10000;
         _count = 0; _paintAll = true; _viewLo = double.NaN;
         ZoomChanged?.Invoke(); InvalidateVisual();
     }
+
+    void FitSpan() => _z = _rate > 0 && _set.PanSpanHz > 0 ? Math.Max(1, _rate / Math.Max(MinSpanHz, _set.PanSpanHz)) : 1;
 
     public void SetPalette(string name) { _palName = name; _pal = WaterfallPalette.Build(name); InvalidateVisual(); }
 
@@ -123,8 +136,37 @@ public sealed class PanadapterView : Control
         bool follow = _svc.CenterFollowsRig && rate == _rate;
         if (rate != _rate || !follow && Math.Abs(centerIfHz - _centerIf) > 1) { _count = 0; _paintAll = true; }   // cambiato centro: la cascata riparte
         bool firstRate = _rate <= 0;
-        _centerIf = centerIfHz; _rate = rate;
+        bool newRate = rate != _rate;
+        _centerIf = centerIfHz; _rate = rate; _bins = bins.Length;
+        if (newRate) FitSpan();
         if (firstRate) { ZoomChanged?.Invoke(); RefreshSpots(); }
+        bool want = WantFine;
+        // riga partita prima del QSY: la fetta si sposterebbe per niente, e ripartirebbe due volte
+        bool stale = _svc.CenterFollowsRig && _svc.SourceCenterHz is double live && Math.Abs(live - centerIfHz) > 1;
+        if (want && stale) { }
+        else if (want) _svc.SetZoom(_slice.OffsetHz(ViewCenter(), _centerIf, ViewSpan, _svc.CenterFollowsRig), ViewSpan);
+        else { _slice.Reset(); _svc.SetZoom(0, 0); }
+        if (want && Environment.TickCount64 - _fineAt < 1000) return;   // arrivano le righe fini: quelle larghe non servono
+        if (_fine) { _fine = false; _count = 0; _paintAll = true; }
+        AddColumns(bins, _centerIf, _rate);
+    }
+
+    readonly ZoomSlice _slice = new();
+
+    /// <summary>Riga fine della fetta ingrandita.</summary>
+    public void AddZoomRow(float[] bins, double centerIfHz, double rate)
+    {
+        if (_rate <= 0 || !WantFine) return;
+        if (!_fine) { _fine = true; _count = 0; _paintAll = true; }
+        _fineAt = Environment.TickCount64;
+        AddColumns(bins, centerIfHz, rate);
+    }
+
+    /// <summary>Riduce la riga alle colonne della vista. <paramref name="center"/> e <paramref name="band"/> sono quelli del vettore.</summary>
+    void AddColumns(float[] bins, double center, double band)
+    {
+        // ingrandito: la vista segue la radio e la cascata scorre di lato, come con l'IC-7610
+        bool follow = _svc.CenterFollowsRig || _z > 1;
         // finestra mostrata (con lo zoom): se si sposta di più di una colonna la cascata riparte (o scorre, vedi sopra)
         double lo = ViewCenter() - ViewSpan / 2, colHz = ViewSpan / Cols;
         if (double.IsNaN(_viewLo) || Math.Abs(lo - _viewLo) > colHz)
@@ -137,7 +179,7 @@ public sealed class PanadapterView : Control
         int n = bins.Length;
         // media dello spettro: esponenziale su circa N righe (N = 1: nessuna)
         float alpha = 2f / (Math.Clamp(_set.PanAvg, 1, 50) + 1);
-        double binOf(double ifHz) => (ifHz - _centerIf) / _rate * n + n / 2.0;
+        double binOf(double ifHz) => (ifHz - center) / band * n + n / 2.0;
         for (int c = 0; c < Cols; c++)
         {
             int a = Math.Clamp((int)Math.Floor(binOf(_viewLo + c * ViewSpan / Cols)), 0, n - 1);
@@ -244,6 +286,9 @@ public sealed class PanadapterView : Control
         }
     }
 
+    static readonly IBrush SsbFill = new SolidColorBrush(Color.FromArgb(0x30, 0xC9, 0xA2, 0xFF));
+    static readonly Pen SsbPen = new(new SolidColorBrush(Color.Parse("#C9A2FF")), 2);
+
     /// <summary>Nominativi alla loro frequenza, in righe che non si sovrappongono, con un trattino fino allo spettro.</summary>
     void DrawSpots(DrawingContext ctx, double w, double specH)
     {
@@ -253,7 +298,18 @@ public sealed class PanadapterView : Control
         foreach (var s in _spots)
         {
             double x = RfToX(s.FreqKHz, w);
+            if (s.WidthKHz > 0)
+            {   // voce in SSB: la frequenza occupata, da un bordo all'altro, anche se la frequenza letta è fuori dalla vista
+                var (lo, hi) = YaContest.Core.Contest.SsbMarks.Extent(s.FreqKHz, s.WidthKHz);
+                double xa = RfToX(lo, w), xb = RfToX(hi, w); if (xa > xb) (xa, xb) = (xb, xa);
+                if (xb > 0 && xa < w)
+                {
+                    ctx.FillRectangle(SsbFill, new Rect(xa, AxisH, Math.Max(2, xb - xa), specH));
+                    ctx.DrawLine(SsbPen, new Point(xa, AxisH + specH - 1), new Point(Math.Max(xa + 2, xb), AxisH + specH - 1));
+                }
+            }
             if (x < 0 || x > w) continue;
+            if (s.WidthKHz > 0 && _spots.Any(o => o.WidthKHz <= 0 && Math.Abs(o.FreqKHz - s.FreqKHz) < 1)) continue;   // c'è già il nominativo
             vis.Add((s, x, DrawCache.Text(s.Call, bold, 11, SpotBrush(this, s.Kst, s.Status))));
         }
         if (vis.Count == 0) return;

@@ -18,7 +18,7 @@ public sealed record EdiFinding(EdiSeverity Severity, string Band, DateTime? Tim
 {
     public string SeverityText => Severity switch { EdiSeverity.Error => "ERRORE", EdiSeverity.Warning => "Avviso", _ => "Nota" };
     public override string ToString() =>
-        $"{SeverityText,-7} {Band,-5} {(Time is DateTime t ? t.ToString("dd/MM HH:mm", CultureInfo.InvariantCulture) : "",-11)} {Call,-12} {Message}".TrimEnd();
+        $"{SeverityText,-7} {Band,-5} {(Time is DateTime t ? t.ToString("dd/MM HH:mm", CultureInfo.InvariantCulture) : ""),-11} {Call,-12} {Message}".TrimEnd();
 }
 
 /// <summary>Riga QSO di un file EDI (15 campi separati da «;»).</summary>

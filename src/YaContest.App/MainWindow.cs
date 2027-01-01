@@ -160,7 +160,7 @@ public sealed partial class MainWindow : Window
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
         };
-        Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); };   // l'aggiornamento scaricato parte dopo la chiusura
+        Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
 
     public AppServices? Services { get; private set; }
@@ -229,6 +229,7 @@ public sealed partial class MainWindow : Window
         top.Children.Add(menu);
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
+        root.Children.Add(ReadOnlyBanner());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -357,6 +358,8 @@ public sealed partial class MainWindow : Window
                 Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
                 Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary"))),
             Item("Prepara i log EDI per l'invio…", ShowEdiPackage),
+            Item("Prepara il Cabrillo per l'invio…", ShowCabrillo),
+            Item("Quale categoria?…", ShowCategoryReport),
             Sub("Importa",
                 Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
@@ -818,7 +821,9 @@ public sealed partial class MainWindow : Window
         // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
         if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
         _s.UseContest(def.Id);
-        _session = new ContestSession(def, _s.Station, _cty, file);
+        var logLock = LockLog(file, out bool readOnly);
+        _session = new ContestSession(def, _s.Station, _cty, file, readOnly);
+        LogOpened(logLock);
         if (!def.IsStationLog && _s.Station.Call.Length > 0) _session.SaveHeader(_s.HeaderForLog(def.Id));
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
@@ -875,12 +880,14 @@ public sealed partial class MainWindow : Window
     {
         if (_session is not { } s) { OpenContest(_s.LastContest, _s.LastLogFile); return; }
         var file = s.FilePath;
+        if (s.ReadOnly) { OpenContest(s.Def.Id, file); Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
         if (!s.Def.IsStationLog)
         {
             var old = s.Header; _s.UseContest(s.Def.Id);
             if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); s.SaveHeader(h); file = RenameLog(s, old, h); }
         }
         OpenContest(s.Def.Id, file);
+        WarnOldSentExchange();
     }
 
     /// <summary>Nominativo o locatore cambiati: il file che li porta nel nome li segue. Non in multi-operatore, dove il file è condiviso.</summary>
@@ -908,6 +915,7 @@ public sealed partial class MainWindow : Window
     void ShowSendLog()
     {
         if (_session == null || _session.Log.Count == 0) { Toast("Il log è vuoto"); return; }
+        if (Refused()) return;   // non si potrebbe segnare che cosa è già stato inviato
         if (_s.Station.Call.Length == 0) { Toast("Scrivi prima il tuo nominativo in Stazione"); return; }
         _ = new SendLogWindow(_session, _s).ShowDialog(this);
     }
@@ -916,6 +924,8 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null || _defs.FirstOrDefault(d => d.IsStationLog) is not { } def) return;
         if (_session.Def.IsStationLog) { Toast("Questo è già il log di stazione: apri prima il contest da copiare"); return; }
+        using var hold = YaContest.Core.Data.LogLock.TryTake(StationLogFile, out bool busy);
+        if (busy) { Toast("Il log di stazione è aperto in un'altra copia di YA-CONTEST: chiudila e riprova"); return; }
         try
         {
             int n = new ContestSession(def, _s.Station, _cty, StationLogFile).CopyFromContest(_session), all = _session.Log.Count(q => q.Counts);
@@ -950,7 +960,7 @@ public sealed partial class MainWindow : Window
         if (Bounds.Width > 0) ApplyLayout(Bounds.Width);   // dopo le impostazioni (es. decodificatore CW acceso/spento)
         var s = _session;
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}" + (s.Def.Distance != null && _s.Station.Locator.Length > 0 ? $" · {_s.Station.Locator}" : "");
-        Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}";
+        Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : "");
         var r = s.Score;
         RefreshRows(s, r);
         _status.Text = $"QSO {r.Qsos}   Punti {r.Points:N0}" + (_session?.Def.Mults.Count > 0 ? $"   Molt. {r.Mults:0.#}" : "") + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + $"  Rate {Rate(10)}/h";
@@ -1249,10 +1259,12 @@ public sealed partial class MainWindow : Window
             if (list.SelectedItem is not ListBoxItem { Tag: long id }) return;
             var q = s.Log.FirstOrDefault(x => x.Id == id);
             if (q == null) return;
-            _ = new QsoEditDialog(q, s).ShowDialog(w).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+            if (Refused()) return;
+            var dlg = new QsoEditDialog(q, s);
+            _ = dlg.ShowDialog(w).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
             {
                 var nq = s.Log.FirstOrDefault(x => x.Id == id);
-                if (nq != null) Services?.OnQsoUpdated(nq);
+                if (nq != null && dlg.Changed) Services?.OnQsoUpdated(nq);
                 s.Rescore();
                 Fill();
             }));
@@ -1729,7 +1741,7 @@ public sealed partial class MainWindow : Window
 
     void LogNow()
     {
-        if (_session == null || (_call.Text ?? "").Trim().Length < 3) return;
+        if (_session == null || (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(Candidate());
         Services?.OnQsoLogged(q);
         QtcReminder(q);
@@ -1779,7 +1791,7 @@ public sealed partial class MainWindow : Window
         { SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys); LogNow(); return; }
         var done = (_call.Text ?? "").Trim().ToUpperInvariant();
         LogNow();
-        if (!HasCall) return;
+        if (!HasCall || _session?.ReadOnly == true) return;
         StopCqLoop();
         var exch = Macro(2);
         if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
@@ -2035,7 +2047,7 @@ public sealed partial class MainWindow : Window
             }
             case "CLEARLOG":
             {
-                if (_session == null) return true;
+                if (_session == null || Refused()) return true;
                 var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log. Per confermare scrivi CANCELLA:");
                 _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
                 {
@@ -2063,7 +2075,7 @@ public sealed partial class MainWindow : Window
             if (_session == null) return true;
             var root = OperatingSystem.IsWindows() ? $"{c[7]}:\\" : null;
             if (root == null) { Toast("SAVELOG: le lettere di unità esistono solo su Windows (usa Impostazioni › Rete › Backup)"); return true; }
-            try { _session.Backup(root); Toast($"Copia del log in {root}"); } catch (Exception ex) { Toast("SAVELOG: " + ex.Message); }
+            Toast(_session.Backup(root) is { } err ? $"SAVELOG: copia in {root} NON riuscita: {ErrorText.Of(err)}" : $"Copia del log in {root}");
             return true;
         }
         return false;
@@ -2182,13 +2194,14 @@ public sealed partial class MainWindow : Window
 
     void EditSelected()
     {
-        if (_grid.SelectedItem is not LogRow row || _session == null) return;
+        if (_grid.SelectedItem is not LogRow row || _session == null || Refused()) return;
         if (row.T is { } qt) { _ = new QtcEditDialog(qt, _session).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => _call.Focus())); return; }
         var s = _session; long id = row.Q.Id;
-        _ = new QsoEditDialog(row.Q, s).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        var dlg = new QsoEditDialog(row.Q, s);
+        _ = dlg.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
             var q = s.Log.FirstOrDefault(x => x.Id == id);
-            if (q != null) Services?.OnQsoUpdated(q);
+            if (q != null && dlg.Changed) Services?.OnQsoUpdated(q);   // con Annulla le altre postazioni non ricevono niente
             s.Rescore();   // punteggio ricalcolato da capo in ogni caso, anche dopo Annulla
             _call.Focus();
         }));
@@ -2197,7 +2210,7 @@ public sealed partial class MainWindow : Window
     /// <summary>«Non contare»: il QSO selezionato diventa X-QSO (0 punti, resta nel log e nel Cabrillo) o torna a contare.</summary>
     void ToggleXQso()
     {
-        if (_session == null) return;
+        if (_session == null || Refused()) return;
         if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
         if (row.T != null) { Toast("È un QTC: si può modificare o cancellare, non segnare come X-QSO"); return; }
         var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(row.Q))!;
@@ -2210,6 +2223,7 @@ public sealed partial class MainWindow : Window
 
     void DeleteSelected()
     {
+        if (_grid.SelectedItem is LogRow && Refused()) return;
         if (_grid.SelectedItem is LogRow { T: { } qt } && _session != null) { _session.DeleteQtc(qt.Id); return; }
         if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q); }
     }

@@ -21,7 +21,7 @@ public sealed partial class AppServices
     /// </summary>
     void NoteAssistance(string source)
     {
-        if (!string.Equals(ParseCategory(_s.Category).Assisted, "NON-ASSISTED", StringComparison.OrdinalIgnoreCase)) return;
+        if (!string.Equals(YaContest.Core.Export.ContestCategory.Parse(_s.Category).Assisted, "NON-ASSISTED", StringComparison.OrdinalIgnoreCase)) return;
         if (_w.Session?.Def.Rules?.AssistanceFree == true) return;
         var key = (_w.Session?.Def.Id ?? "") + "|" + source;
         if (!_assistWarned.Add(key)) return;

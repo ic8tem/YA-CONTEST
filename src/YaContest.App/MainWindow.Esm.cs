@@ -150,6 +150,7 @@ public partial class MainWindow
     /// <summary>Saluto prima di registrare: in fonia, senza un file WAV, lo si dice a voce e non serve l'avviso.</summary>
     void SendBeforeLog(params int[] keys)
     {
+        if (_session?.ReadOnly == true) return;   // il QSO non si registra: non si trasmette il TU (lo dice LogNow)
         if (MacroGroup() == "SSB") keys = keys.Where(k => _s.Voice.GetValueOrDefault($"F{k}") is { } v && (v.WavPath.Length > 0 || v.Composed)).ToArray();
         if (keys.Length > 0) SendKeys(keys); else StopCqLoop();
     }

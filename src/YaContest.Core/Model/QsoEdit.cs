@@ -1,0 +1,38 @@
+// YA-CONTEST — GPL-3.0-or-later
+using System.Globalization;
+
+namespace YaContest.Core.Model;
+
+/// <summary>Lettura dei campi della finestra «Modifica QSO»: null = non si capisce, la finestra deve restare aperta.</summary>
+public static class QsoEdit
+{
+    static readonly string[] Full = { "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd HHmm", "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "d/M/yyyy H:mm:ss", "d/M/yyyy H:mm" };
+    static readonly string[] Hour = { "HH:mm:ss", "HH:mm", "H:mm", "HHmm" };
+
+    /// <summary>Data e ora UTC; con la sola ora resta la data di prima.</summary>
+    public static DateTime? Time(string? text, DateTime old)
+    {
+        var t = (text ?? "").Trim();
+        const DateTimeStyles st = DateTimeStyles.AllowInnerWhite | DateTimeStyles.NoCurrentDateDefault;
+        if (DateTime.TryParseExact(t, Full, CultureInfo.InvariantCulture, st, out var d)) return DateTime.SpecifyKind(d, DateTimeKind.Utc);
+        if (DateTime.TryParseExact(t, Hour, CultureInfo.InvariantCulture, st, out var h)) return DateTime.SpecifyKind(old.Date + h.TimeOfDay, DateTimeKind.Utc);
+        return null;
+    }
+
+    /// <summary>
+    /// Frequenza in kHz e banda. «14.025» è in MHz: si accetta se così cade in una banda (prima quelle del contest). Vuota o 0 =
+    /// frequenza non nota, resta la banda di prima.
+    /// </summary>
+    public static (double KHz, string Band)? Freq(string? text, string oldBand, IReadOnlyCollection<string> contestBands)
+    {
+        var t = (text ?? "").Trim().Replace(',', '.');
+        if (t.Length == 0) return (0, oldBand);
+        if (!double.TryParse(t, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var v)) return null;
+        if (v == 0) return (0, oldBand);
+        var c = new[] { v, Math.Round(v * 1000, 3) }.Select(k => (KHz: k, Band.FromKHz(k)?.Name)).Where(x => x.Name != null).ToList();
+        if (c.Count == 0) return null;
+        var hit = c.FirstOrDefault(x => contestBands.Contains(x.Name!, StringComparer.OrdinalIgnoreCase));
+        if (hit.Name == null) hit = c[0];
+        return (hit.KHz, hit.Name!);
+    }
+}

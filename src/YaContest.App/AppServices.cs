@@ -1927,7 +1927,7 @@ public sealed partial class AppServices : IDisposable
     void LogFromWsjtx(WsjtxQsoLogged m)
     {
         var s = _w.Session;
-        if (s == null || m.DxCall.Length < 3) return;
+        if (s == null || m.DxCall.Length < 3 || _w.Refused()) return;
         var mode = m.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI };
         var khz = m.TxFrequencyHz / 1000.0;
         var q = new Qso
@@ -2029,10 +2029,15 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ================================================================== multi-operatore
+    bool _linkWaits;
+
     void StartLink()
     {
         var session = _w.Session;
         if (!_s.MultiOpEnabled || session == null) return;
+        // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
+        _linkWaits = session.ReadOnly;
+        if (_linkWaits) return;
         try
         {
             var station = (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName).ToUpperInvariant();
@@ -2111,11 +2116,13 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoUpdated(Qso q)
     {
+        if (_w.Session?.ReadOnly == true) return;
         try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, _s.Station, ContestNameForUdp()));
     }
     public void OnQsoDeleted(Qso q)
     {
+        if (_w.Session?.ReadOnly == true) return;
         try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) _link?.ResetSerials(); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, _s.Station, ContestNameForUdp()));
     }
@@ -2389,6 +2396,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoLogged(Qso q)
     {
+        if (_w.Session?.ReadOnly == true) return;
         Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
@@ -2409,7 +2417,7 @@ public sealed partial class AppServices : IDisposable
     {
         Safe(() => _vhf?.SendHello());
         _assistWarned.Clear();   // nuovo contest o categoria cambiata: l'avviso NON-ASSISTED può ripresentarsi
-        if (_s.MultiOpEnabled && _w.Session != null && _link?.Log != null) { StopLink(); StartLink(); }   // il log condiviso è per contest
+        if (_s.MultiOpEnabled && _w.Session != null && (_link?.Log != null || _linkWaits)) { StopLink(); StartLink(); }   // il log condiviso è per contest
         _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
         InvalidateSpotHints();
         CheckIotaForContest();
@@ -2524,34 +2532,10 @@ public sealed partial class AppServices : IDisposable
         if (_ticks % 600 == 0 && _s.BackupFolder.Length > 0) _w.Session?.Backup(_s.BackupFolder);
     }
 
-    /// <summary>Valori Cabrillo 3.0 ammessi per CATEGORY-BAND (anche VHF/UHF/SHF).</summary>
-    public static readonly string[] CategoryBands =
-        { "ALL", "160M", "80M", "40M", "20M", "15M", "10M", "6M", "4M", "2M", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G", "LIGHT", "VHF-3-BAND", "VHF-FM-ONLY" };
-
-    /// <summary>Legge la categoria salvata come parole Cabrillo separate da spazi (es. "SINGLE-OP ASSISTED ALL LOW CW").</summary>
-    public static ContestCategory ParseCategory(string text)
-    {
-        var parts = (text ?? "").ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        var c = new ContestCategory();
-        foreach (var p in parts)
-        {
-            if (p.StartsWith("SINGLE") || p.StartsWith("MULTI") || p == "CHECKLOG") c.Operator = p;
-            else if (p is "HIGH" or "LOW" or "QRP") c.Power = p;
-            else if (p is "ASSISTED" or "NON-ASSISTED") c.Assisted = p;
-            else if (p is "CW" or "SSB" or "RTTY" or "MIXED" or "FM" or "DIGI") c.Mode = p;
-            else if (Array.IndexOf(CategoryBands, p) >= 0) c.Band = p;
-            else if (p is "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL") c.Transmitter = p;
-            else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER" or "ROVER-LIMITED" or "ROVER-UNLIMITED" or "EXPEDITION" or "HQ" or "SCHOOL" or "EXPLORER") c.Station = p;
-            else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H") c.Time = p;   // 6H: Volta RTTY
-            else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
-        }
-        return c;
-    }
-
     ContestCategory Category()
     {
         // "SINGLE-OP ALL HIGH" (operatore, banda, potenza) + modo/assistenza dal resto
-        var c = ParseCategory(_s.Category);
+        var c = ContestCategory.Parse(_s.Category);
         if (_w.Session?.Def.Modes.Count == 1)
         {
             // Cabrillo 3.0 ammette solo CW, DIGI, FM, RTTY, SSB, MIXED
@@ -2573,38 +2557,7 @@ public sealed partial class AppServices : IDisposable
             switch (kind)
             {
                 case "cabrillo" when s.Def.IsStationLog: _w.Toast("Il log di stazione non è un contest: esportalo in ADIF"); break;
-                case "cabrillo":
-                {
-                    var o = new CabrilloOptions
-                    {
-                        Contest = s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, Category = Category(), ClaimedScore = s.Score.Score,
-                        CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
-                        Location = CabrilloLocation(),
-                        ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
-                        TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" },
-                        PointsColumn = s.Def.CabrilloPoints, V2 = s.Def.CabrilloV2,
-                        // RST davanti allo scambio solo se il contest lo prevede (non Sweepstakes, Field Day, NAQP, QSO party...)
-                        SentRst = s.Def.Sent.Count == 0 || s.Def.Sent.Values.Any(l => l.Contains("rst")),
-                        RcvdRst = s.Def.Rcvd.Count == 0 || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "rst")),
-                        // "eu031" → "EU-031" solo se il contest ha un campo IOTA (i VK Shires "NA4" restano così)
-                        IotaForm = s.Def.Sent.Values.Any(l => l.Contains("iota")) || s.Def.Rcvd.Values.Any(l => l.Any(f => f.Kind == "iota")),
-                        Grid4 = s.Def.Sent.Values.Any(l => l.Contains("locator4")) && !s.Def.Sent.Values.Any(l => l.Contains("locator")),
-                        RcvdExchOf = s.Engine.RcvdWithPaddedSerials,   // progressivo ricevuto "7" → "007"
-                    };
-                    if (s.Def.Cabrillo == "CQ-WW-RTTY")
-                    {
-                        // CQ WW RTTY: zona + stato/provincia per W/VE, «DX» per tutti gli altri (cqwwrtty.com/cabrillo.htm)
-                        static IList<string> Dx(IList<string> f) { var l = f.ToList(); if (l.Count == 2) l.Add("DX"); return l; }
-                        o.SentFields = q => Dx(CabrilloWriter.DefaultSent(q, o));
-                        o.RcvdFields = q => Dx(CabrilloWriter.DefaultRcvd(q, o));
-                    }
-                    if (s.Def.Cabrillo == "RSGB-IOTA")
-                        o.ExtraHeaders.Add(new("CATEGORY-DXPEDITION", _s.Category.ToUpperInvariant().Contains("NON-DXPEDITION") || !_s.Category.ToUpperInvariant().Contains("DXPEDITION") ? "NON-DXPEDITION" : "DXPEDITION"));
-                    var text = CabrilloWriter.Write(_s.Station, o, log, s.Qtcs);
-                    if (await SaveText($"{name}.log", "Cabrillo", "*.log;*.cbr", text) && s.Log.Any(q => q.Counts && !s.IsSent("lotw", q)))
-                        _w.Toast("Cabrillo salvato. I QSO per LoTW e QRZ: File › Invia i QSO a LoTW e QRZ");
-                    break;
-                }
+                case "cabrillo": _w.ShowCabrillo(); break;   // controlli, categoria e punteggio prima del «Salva con nome»
                 case "adif":
                     await SaveText($"{name}.adi", "ADIF", "*.adi", AdifWriter.Write(_s.Station, s.AdifOptions(Version), log));
                     break;
@@ -2661,7 +2614,12 @@ public sealed partial class AppServices : IDisposable
         sb.AppendLine($"Punti {r.Points:N0}  Moltiplicatori {r.Mults:0.#}");
         foreach (var (k, v) in r.MultsById) sb.AppendLine($"  {k}: {v}");
         if (r.OdxKm > 0) sb.AppendLine($"ODX {r.OdxCall} {r.OdxKm} km");
-        sb.AppendLine($"Punteggio dichiarato: {r.Score:N0}   ({r.Formula})");
+        if (_s.CategoryCheck && !s.Def.IsStationLog && CategoryReportFor(s) is { Current.Outside: > 0 } cr)
+        {
+            sb.AppendLine($"Punteggio dichiarato ({cr.Current.Label}): {cr.Current.Score:N0}   {cr.Current.Qsos} QSO, punti {cr.Current.Points:N0}, moltiplicatori {cr.Current.Mults:0.#}");
+            sb.AppendLine($"Tutto il log, con i QSO fuori categoria: {r.Score:N0}   ({r.Formula})");
+        }
+        else sb.AppendLine($"Punteggio dichiarato: {r.Score:N0}   ({r.Formula})");
         if (s.OverlayScore(RulesCategory(s)) is { } ov) sb.AppendLine(ov.Text());
         sb.AppendLine();
         sb.AppendLine($"Creato con YA-CONTEST {Version} — {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC");
@@ -2737,9 +2695,9 @@ public sealed partial class AppServices : IDisposable
         else if (n is System.Text.Json.Nodes.JsonArray a) foreach (var x in a) Redact(x);
     }
 
-    async Task<bool> SaveText(string suggested, string typeName, string patterns, string text)
+    async Task<bool> SaveText(string suggested, string typeName, string patterns, string text, IStorageProvider? from = null)
     {
-        var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        var f = await (from ?? _w.StorageProvider).SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Lang.T("Salva " + typeName), SuggestedFileName = suggested, ShowOverwritePrompt = true,
             FileTypeChoices = new[] { new FilePickerFileType(Lang.T(typeName)) { Patterns = patterns.Split(';') } },
@@ -2769,7 +2727,7 @@ public sealed partial class AppServices : IDisposable
     public async Task ImportFileAsync(string path)
     {
         var s = _w.Session;
-        if (s == null) return;
+        if (s == null || _w.Refused()) return;
         try
         {
             var text = await File.ReadAllTextAsync(path);
@@ -2782,9 +2740,10 @@ public sealed partial class AppServices : IDisposable
                 qsos = cab.Qsos; qtcs = cab.Qtcs;
                 if (cab.Callsign.Length == 0) foreach (var t in qtcs) t.Sent = t.SenderCall.Equals(s.Me.Call, StringComparison.OrdinalIgnoreCase);
             }
-            var known = s.Log.Select(q => (q.Call, q.Band, q.Mode, q.TimeUtc)).ToHashSet();
-            var add = qsos.Where(q => !known.Contains((q.Call, q.Band, q.Mode, q.TimeUtc))).ToList();
+            var add = YaContest.Core.Data.ImportMatch.NotYetIn(s.Log, qsos);
             s.AddRange(add);
+            // le altre postazioni li ricevono subito, come quelli registrati a mano
+            foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }
             var msg = $"Importati {add.Count} QSO ({qsos.Count - add.Count} già presenti)";
             if (qtcs.Count > 0 && s.Def.Qtc?.Enabled == true)
             {

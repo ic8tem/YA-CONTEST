@@ -212,7 +212,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
-    readonly CheckBox _score;
+    readonly CheckBox _score, _catCheck;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -306,17 +306,19 @@ public sealed class ContestHeaderDialog : FormDialog
                 "Va nel campo PSect del file EDI e nel controllo del regolamento. Le scelte qui sotto servono solo al punteggio online.");
         }
         Section(_cEdi != null ? "Categoria per il punteggio online" : "Categoria (intestazione Cabrillo, EDI e punteggio online)");
-        var c = AppServices.ParseCategory(h.Category);
+        var c = YaContest.Core.Export.ContestCategory.Parse(h.Category);
         static string Or(string v) => v.Length > 0 ? v : None;
         _cOp = Row("Operatore", Combo(new[] { "SINGLE-OP", "MULTI-OP", "CHECKLOG" }, c.Operator));
         _cAss = Row("Assistenza", Combo(new[] { "NON-ASSISTED", "ASSISTED" }, c.Assisted), "ASSISTED se usi cluster, RBN o skimmer.");
-        _cBand = Row("Banda", Combo(AppServices.CategoryBands, c.Band), "ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).");
+        _cBand = Row("Banda", Combo(YaContest.Core.Export.ContestCategory.Bands, c.Band), "ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).");
         _cPow = Row("Potenza", Combo(new[] { "HIGH", "LOW", "QRP" }, c.Power), "I limiti di LOW e QRP sono nel regolamento del contest.");
         _cMode = Row("Modo", Combo(new[] { "MIXED", "CW", "SSB", "RTTY", "DIGI", "FM" }, c.Mode), "Nei contest di un solo modo si usa comunque quello del contest.");
         _cTx = Row("Trasmettitori", Combo(new[] { "ONE", "TWO", "LIMITED", "UNLIMITED", "SWL" }, c.Transmitter), "Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).");
         _cStation = Row("Stazione", Combo(new[] { "FIXED", "PORTABLE", "MOBILE", "ROVER", "ROVER-LIMITED", "ROVER-UNLIMITED", "EXPEDITION", "HQ", "SCHOOL", "EXPLORER" }, c.Station));
         _cOverlay = Row("Overlay", Combo(new[] { None, "CLASSIC", "ROOKIE", "YOUTH", "TB-WIRES", "NOVICE-TECH", "OVER-50" }, Or(c.Overlay)));
         _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
+        _catCheck = Row("Controllo della categoria", new CheckBox { IsChecked = s.CategoryCheck, Content = "Prima dell'invio controlla i QSO fuori dalla categoria" },
+            "Vale per tutti i contest. Acceso: il punteggio dichiarato nel Cabrillo è quello della categoria scelta (File › Quale categoria?). Spento: è quello di tutto il log.");
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _score = Row("Invia il punteggio", new CheckBox
@@ -360,6 +362,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
+        _s.CategoryCheck = _catCheck.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
@@ -967,7 +970,7 @@ public sealed class NetworkDialog : FormDialog
         string auto = "";
         if (contest != null)
         {
-            var r = AppServices.RulesForContest(contest.Id, contest.Cabrillo, AppServices.ParseCategory(s.Category));
+            var r = AppServices.RulesForContest(contest.Id, contest.Cabrillo, YaContest.Core.Export.ContestCategory.Parse(s.Category));
             auto = $" Per {contest.Name} con la categoria «{s.Category}»: {r.Name}.";
         }
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
@@ -1287,6 +1290,7 @@ public sealed class QtcEditDialog : FormDialog
 public sealed class QsoEditDialog : FormDialog
 {
     readonly Qso _orig; readonly Qso _q; readonly ContestSession _s;
+    readonly string? _time0, _freq0;
     readonly TextBox _call, _freq, _time, _sentExch, _sentNr, _sentRst;
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
     readonly TextBox? _rcvdExtra;
@@ -1298,6 +1302,7 @@ public sealed class QsoEditDialog : FormDialog
         _orig = q; _q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(q))!; _s = s;
         _time = Row("Ora UTC (aaaa-mm-gg hh:mm:ss)", Tb(q.TimeUtc.ToString("yyyy-MM-dd HH:mm:ss")));
         _freq = Row("Frequenza (kHz)", Tb(q.FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
+        _time0 = _time.Text; _freq0 = _freq.Text;
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
         _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.");
@@ -1315,10 +1320,24 @@ public sealed class QsoEditDialog : FormDialog
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
         _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.");
     }
+
+    /// <summary>Il QSO è stato salvato con qualcosa di diverso da prima.</summary>
+    public bool Changed { get; private set; }
+
+    /// <summary>Ora e frequenza illeggibili non si ignorano: la finestra resta aperta e dice cosa non va. Un campo non toccato resta com'è.</summary>
+    protected override string? Check()
+    {
+        if (_time.Text != _time0) { if (QsoEdit.Time(_time.Text, _orig.TimeUtc) is not DateTime t) return "Ora non valida: scrivila come 2026-10-24 18:05 (con la sola ora, 18:05, resta la data di prima)."; _q.TimeUtc = t; }
+        else _q.TimeUtc = _orig.TimeUtc;
+        if (_freq.Text != _freq0) { if (QsoEdit.Freq(_freq.Text, _orig.Band, _s.Def.Bands) is not { } f) return "Frequenza non valida: scrivila in kHz (14025.0) o in MHz (14.025), dentro una banda."; _q.FreqKHz = f.KHz; _q.Band = f.Band; }
+        else { _q.FreqKHz = _orig.FreqKHz; _q.Band = _orig.Band; }
+        if ((_call.Text ?? "").Trim().Length == 0) return "Scrivi il nominativo.";
+        if (!int.TryParse((_sentNr.Text ?? "").Trim(), out var nr) || nr < 0) return "Progressivo inviato non valido: scrivi un numero, 0 se non c'è.";
+        return null;
+    }
+
     protected override void Apply()
     {
-        if (DateTime.TryParse(_time.Text, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var t)) _q.TimeUtc = t;
-        if (double.TryParse((_freq.Text ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f)) { _q.FreqKHz = f; _q.Band = Band.FromKHz(f)?.Name ?? _q.Band; }
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
         _q.XQso = _xqso.IsChecked == true;
@@ -1345,8 +1364,9 @@ public sealed class QsoEditDialog : FormDialog
                 se = string.Join(" ", se.Split(' ').Select(t => t == oldNr ? nr.ToString("000") : t));
             _q.SentNr = nr; _q.SentExch = se;
         }
-        else _q.SentExch = (_sentExch.Text ?? "").Trim().ToUpperInvariant();
-        _s.Update(_q);
+        static string Json(Qso x) => System.Text.Json.JsonSerializer.Serialize(x);
+        Changed = Json(_q) != Json(_orig);
+        if (Changed) _s.Update(_q);
     }
 }
 

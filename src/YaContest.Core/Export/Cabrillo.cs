@@ -18,6 +18,47 @@ public sealed class ContestCategory
     public string Time { get; set; } = "";
     public string Transmitter { get; set; } = "ONE";
     public string Overlay { get; set; } = "";
+
+    /// <summary>Valori Cabrillo 3.0 ammessi per CATEGORY-BAND (anche VHF/UHF/SHF).</summary>
+    public static readonly string[] Bands =
+        { "ALL", "160M", "80M", "40M", "20M", "15M", "10M", "6M", "4M", "2M", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G", "LIGHT", "VHF-3-BAND", "VHF-FM-ONLY" };
+
+    static string[] Words(string? text) => (text ?? "").ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    static bool IsBand(string w) => Array.IndexOf(Bands, w) >= 0;
+    static bool IsMode(string w) => w is "CW" or "SSB" or "RTTY" or "MIXED" or "FM" or "DIGI";
+
+    /// <summary>Legge la categoria salvata come parole Cabrillo separate da spazi (es. "SINGLE-OP ASSISTED ALL LOW CW").</summary>
+    public static ContestCategory Parse(string? text)
+    {
+        var c = new ContestCategory();
+        foreach (var p in Words(text))
+        {
+            if (p.StartsWith("SINGLE") || p.StartsWith("MULTI") || p == "CHECKLOG") c.Operator = p;
+            else if (p is "HIGH" or "LOW" or "QRP") c.Power = p;
+            else if (p is "ASSISTED" or "NON-ASSISTED") c.Assisted = p;
+            else if (IsMode(p)) c.Mode = p;
+            else if (IsBand(p)) c.Band = p;
+            else if (p is "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL") c.Transmitter = p;
+            else if (p is "FIXED" or "MOBILE" or "PORTABLE" or "ROVER" or "ROVER-LIMITED" or "ROVER-UNLIMITED" or "EXPEDITION" or "HQ" or "SCHOOL" or "EXPLORER") c.Station = p;
+            else if (p is "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H") c.Time = p;   // 6H: Volta RTTY
+            else if (p is "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN") c.Overlay = p;
+        }
+        return c;
+    }
+
+    /// <summary>La stessa categoria con un'altra banda e un altro modo; le altre parole restano. Modo "" = non si tocca.</summary>
+    public static string With(string? text, string band, string mode)
+    {
+        var w = Words(text).ToList();
+        void Put(Func<string, bool> mine, string v)
+        {
+            int i = w.FindIndex(x => mine(x)); w.RemoveAll(x => mine(x));
+            if (i < 0) w.Add(v); else w.Insert(i, v);
+        }
+        Put(IsBand, band);
+        if (mode.Length > 0) Put(IsMode, mode);
+        return string.Join(" ", w);
+    }
 }
 
 /// <summary>Opzioni per il file Cabrillo.</summary>

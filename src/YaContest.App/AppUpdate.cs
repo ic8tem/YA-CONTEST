@@ -253,6 +253,12 @@ public sealed partial class AppServices
     {
         var p = _pending;
         if (p == null) return false;
+        if (Updater.OtherCopy() is { } other)
+        {
+            // resta in attesa: il file scaricato non si cancella e si riprova alla prossima chiusura
+            Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"rimandato: dalla stessa cartella è aperto {other}");
+            return false;
+        }
         _pending = null;
         if (!restart && p.Auto && !(_s.AutoCheckAppUpdates && _s.AppUpdateAuto)) return false;   // spento dopo averlo scaricato
         try
@@ -319,9 +325,18 @@ public sealed partial class AppServices
     public void InstallPendingNow()
     {
         if (_pending == null) { _ = CheckAppUpdateAsync(true); return; }
+        if (OtherCopyText() is { } t) { _ = new NoticeDialog("Aggiornamento di YA-CONTEST", t).ShowDialog(_w); return; }
         if (RunPendingUpdate(true)) _w.Close();
         else _w.Toast("L'aggiornamento non è partito: riprova da Aiuto › Aggiornamenti del programma › Controlla adesso");
     }
+
+    /// <summary>Cosa chiudere prima di installare; null se si può procedere.</summary>
+    static string? OtherCopyText() => Updater.OtherCopy() switch
+    {
+        null => null,
+        "YA-CONTEST-VHF" => "Chiudi prima il modulo YA-CONTEST-VHF, poi scegli di nuovo «Installa ora».",
+        _ => "Chiudi prima l'altra copia di YA-CONTEST, poi scegli di nuovo «Installa ora».",
+    };
 
     void ShowUpdateDialog(AppRelease rel)
     {
@@ -357,6 +372,7 @@ public sealed partial class AppServices
         now.Click += async (_, _) =>
         {
             if (!await Ready()) return;
+            if (OtherCopyText() is { } t) { status.Text = t; now.IsEnabled = atClose.IsEnabled = skip.IsEnabled = true; return; }
             status.Text = Updater.IsPackage(kind) ? "Installo: YA-CONTEST si chiude, il sistema chiede la password e poi il programma si riapre." : "Installo: YA-CONTEST si chiude e si riapre.";
             await Task.Delay(600);
             w.Close();

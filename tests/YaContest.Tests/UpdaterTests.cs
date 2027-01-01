@@ -262,6 +262,44 @@ public class UpdaterTests
     }
 
     [Fact]
+    public void Altra_copia_aperta_dalla_stessa_cartella()
+    {
+        string qui = Path.Combine(Path.GetTempPath(), "YA"), altrove = Path.Combine(Path.GetTempPath(), "YA2");
+        string e = OperatingSystem.IsWindows() ? ".exe" : "", main = Path.Combine(qui, "YA-CONTEST" + e), vhf = Path.Combine(qui, "YA-CONTEST-VHF" + e);
+        string? Trova(params (int, string?)[] aperti) => Updater.OtherCopy(qui + Path.DirectorySeparatorChar, 7, aperti);
+        Assert.Null(Trova());
+        Assert.Null(Trova((7, main)));                                            // io stesso
+        Assert.Equal("YA-CONTEST", Trova((7, main), (8, main)));
+        Assert.Equal("YA-CONTEST-VHF", Trova((7, main), (9, vhf)));
+        Assert.Equal("YA-CONTEST", Trova((9, vhf), (8, main)));                   // prima si nomina il programma
+        Assert.Null(Trova((8, Path.Combine(altrove, "YA-CONTEST" + e))));         // un'altra installazione non c'entra
+        Assert.Null(Trova((8, Path.Combine(qui, "sotto", "YA-CONTEST" + e))));
+        Assert.Null(Trova((8, Path.Combine(qui, "YA-CONTEST-strumento" + e))));
+        Assert.Null(Trova((8, null), (9, "")));                                   // percorso non leggibile: ignorato
+        if (OperatingSystem.IsWindows()) Assert.Equal("YA-CONTEST", Trova((8, main.ToUpperInvariant())));
+        Assert.Null(Updater.OtherCopy());                                         // dal vivo: qui gira il motore dei test
+    }
+
+    [Fact]
+    public void Altra_copia_trovata_fra_i_processi_veri()
+    {
+        // un comando del sistema copiato col nome del programma: il programma vero non si avvia
+        if (OperatingSystem.IsMacOS()) return;
+        bool win = OperatingSystem.IsWindows();
+        var d = Directory.CreateTempSubdirectory("ya-copia-").FullName;
+        var exe = Path.Combine(d, win ? "YA-CONTEST-VHF.exe" : "YA-CONTEST-VHF");
+        File.Copy(win ? Path.Combine(Environment.SystemDirectory, "PING.EXE") : "/bin/sleep", exe);
+        using var p = Process.Start(new ProcessStartInfo(exe, win ? "-n 60 127.0.0.1" : "60") { UseShellExecute = false, CreateNoWindow = true })!;
+        try
+        {
+            Assert.Contains(Updater.RunningCopies(), r => r.Pid == p.Id && r.Path != null);
+            Assert.Equal("YA-CONTEST-VHF", Updater.OtherCopy(Path.GetDirectoryName(Updater.RunningCopies().First(r => r.Pid == p.Id).Path)!, Environment.ProcessId, Updater.RunningCopies()));
+            Assert.Null(Updater.OtherCopy(Path.Combine(d, "altra"), Environment.ProcessId, Updater.RunningCopies()));
+        }
+        finally { p.Kill(); p.WaitForExit(); try { Directory.Delete(d, true); } catch { } }
+    }
+
+    [Fact]
     public void App_di_macOS_riconosciuta()
     {
         Assert.Equal("/Applications/YA-CONTEST.app", Updater.MacBundle("/Applications/YA-CONTEST.app/Contents/Resources/app/"));

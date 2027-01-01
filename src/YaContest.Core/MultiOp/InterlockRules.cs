@@ -36,13 +36,19 @@ public sealed record InterlockRules
     /// <summary>Un solo segnale per banda in ogni istante (vale per tutte le categorie multi dei contest maggiori).</summary>
     public bool OneSignalPerBand { get; init; } = true;
 
+    /// <summary>Un segnale per banda e modo invece che per banda (stazioni HQ dello IARU HF, alcuni QSO party).</summary>
+    public bool SignalPerMode { get; init; }
+
+    /// <summary>Anche il cambio di modo segue i tempi del cambio di banda (IARU HF: «band and mode»).</summary>
+    public bool ModeIsChange { get; init; }
+
     /// <summary>Trasmettitori distinti ammessi nel log (M2 = 2; 0 = nessun controllo).</summary>
     public int MaxTransmitters { get; init; }
 
     /// <summary>Tempo minimo su una banda, contato dal primo QSO fatto sulla banda (la "regola dei 10 minuti"). Zero = nessuna regola.</summary>
     public TimeSpan MinTimeOnBand { get; init; }
 
-    /// <summary>Se la regola del tempo minimo vale anche per la stazione mult (CQ WW, WPX, ARRL DX: sì).</summary>
+    /// <summary>Se la regola del tempo minimo vale anche per la stazione mult (CQ WW, All Asian: sì; WAE: no).</summary>
     public bool MinTimeAppliesToMult { get; init; } = true;
 
     /// <summary>Ammessa una seconda stazione ("mult") su un'altra banda.</summary>
@@ -50,6 +56,9 @@ public sealed record InterlockRules
 
     /// <summary>La stazione mult può collegare solo nuovi moltiplicatori.</summary>
     public bool MultStationOnlyNewMults { get; init; }
+
+    /// <summary>Più stazioni mult insieme, su bande diverse (WAE: «altri trasmettitori in parallelo»).</summary>
+    public bool SeveralMultStations { get; init; }
 
     /// <summary>Numero di trasmettitore (Qso.Radio) che identifica la stazione mult.</summary>
     public int MultTx { get; init; } = 2;
@@ -70,12 +79,31 @@ public sealed record InterlockRules
     /// <summary>Ruolo del trasmettitore indicato.</summary>
     public TxRole RoleOf(int radio) => Category == InterlockCategory.MultiSingle && MultStationAllowed && radio == MultTx ? TxRole.Mult : TxRole.Run;
 
+    /// <summary>Le regole in una riga, per l'operatore.</summary>
+    public string Describe()
+    {
+        var what = ModeIsChange ? "banda e modo" : "banda";
+        var s = Category switch
+        {
+            InterlockCategory.MultiTwo => SignalPerMode ? "due segnali su bande o modi diversi" : "due segnali su bande diverse",
+            InterlockCategory.Unlimited => !OneSignalPerBand ? "nessun limite di segnali" : SignalPerMode ? "un segnale per banda e modo" : "un segnale per banda",
+            _ when !MultStationAllowed => "un segnale alla volta",
+            _ => "run più " + (SeveralMultStations ? "stazioni mult su altre bande" : "stazione mult su un'altra banda") + (MultStationOnlyNewMults ? ", solo nuovi moltiplicatori" : "") +
+                 (MaxSignals == 1 ? ", un segnale alla volta" : ""),
+        };
+        if (MinTimeOnBand > TimeSpan.Zero)
+            s += $", {MinTimeOnBand.TotalMinutes:0} minuti per {what}" + (MultStationAllowed && !MinTimeAppliesToMult ? " (solo la run)" : "");
+        if (MaxBandChangesPerClockHour > 0)
+            s += $", al massimo {MaxBandChangesPerClockHour} cambi di {what} per ora" + (Category == InterlockCategory.MultiTwo || MultStationAllowed ? " per trasmettitore" : "");
+        return s;
+    }
+
     public override string ToString() => Name;
 }
 
 /// <summary>
-/// Preset delle regole per le categorie multi-operatore dei contest principali.
-/// Le interpretazioni sono riportate nel campo <see cref="InterlockRules.Source"/> di ognuno; i regolamenti cambiano
+/// Preset delle regole per le categorie multi-operatore dei contest principali, da scegliere a mano; di serie le regole
+/// vengono dalla definizione del contest (<see cref="InterlockDefinition.For"/>). Le interpretazioni sono riportate nel campo <see cref="InterlockRules.Source"/> di ognuno; i regolamenti cambiano
 /// di anno in anno: verificare sempre la versione corrente prima del contest.
 /// </summary>
 public static class InterlockPresets
@@ -95,56 +123,59 @@ public static class InterlockPresets
                  "regola dei 10 minuti per run e mult (dal primo QSO sulla banda). Run = TX0/Radio 1, mult = TX1/Radio 2.",
     };
 
-    /// <summary>
-    /// CQ WPX (CW/SSB/RTTY) Multi-Single (MULTI-ONE): "un trasmettitore e una banda nello stesso periodo (10 minuti);
-    /// eccezione: una e una sola altra banda se la stazione collegata è un nuovo moltiplicatore (prefisso)".
-    /// Fonte: cqwpx.com/rules.htm, categoria MULTI-SINGLE.
-    /// </summary>
-    public static InterlockRules CqWpxMultiSingle { get; } = CqWwMultiSingle with
+    /// <summary>CQ WW RTTY Multi-Single: run e mult come in CW/SSB, ma con 8 cambi di banda per ora ciascuna invece dei 10 minuti.</summary>
+    public static InterlockRules CqWwRttyMultiSingle { get; } = CqWwMultiSingle with
     {
-        Name = "CQ WPX Multi-Single",
-        Source = "cqwpx.com/rules: MULTI-SINGLE — un trasmettitore e una banda per periodo di 10 minuti, eccezione: un'altra banda " +
-                 "solo per nuovi prefissi (stazione mult). Regola dei 10 minuti per entrambe.",
+        Name = "CQ WW RTTY Multi-Single", MinTimeOnBand = TimeSpan.Zero, MaxBandChangesPerClockHour = 8,
+        Source = "Definizione CQWWRTTY, MS: un segnale run e uno mult su un'altra banda solo per nuovi moltiplicatori; ciascuno al massimo 8 cambi per ora d'orologio.",
     };
 
-    /// <summary>
-    /// ARRL International DX Contest, Multioperator Single Transmitter: un segnale alla volta, regola dei 10 minuti;
-    /// una stazione mult ammessa su un'altra banda solo per nuovi moltiplicatori, anch'essa soggetta ai 10 minuti.
-    /// Fonte: regolamento ARRL DX (sezione Multioperator, Single Transmitter). Da verificare ogni anno.
-    /// </summary>
-    public static InterlockRules ArrlDxMultiSingle { get; } = CqWwMultiSingle with
+    /// <summary>CQ WPX (CW/SSB/RTTY) Multi-Single: un solo segnale alla volta, al massimo 10 cambi di banda per ora d'orologio; nessuna stazione mult.</summary>
+    public static InterlockRules CqWpxMultiSingle { get; } = new()
+    {
+        Name = "CQ WPX Multi-Single", Category = InterlockCategory.MultiSingle, MaxSignals = 1, MaxTransmitters = 1, MaxBandChangesPerClockHour = 10,
+        Source = "Definizioni CQWPXCW/SSB/RTTY, MS: un solo segnale alla volta; al massimo 10 cambi di banda per ora d'orologio.",
+    };
+
+    /// <summary>ARRL DX e ARRL RTTY Roundup, Multioperator Single Transmitter: un segnale alla volta, 10 cambi di banda per ora d'orologio.</summary>
+    public static InterlockRules ArrlDxMultiSingle { get; } = CqWpxMultiSingle with
     {
         Name = "ARRL DX Multi-Single",
-        Source = "ARRL DX rules, Multioperator Single Transmitter: regola dei 10 minuti; una stazione 'multiplier' su banda diversa " +
-                 "per soli nuovi moltiplicatori, soggetta anch'essa ai 10 minuti. (Interpretazione da verificare sul regolamento corrente.)",
+        Source = "Definizioni ARRLDXCW/SSB e ARRLRTTY, MS: un solo segnale alla volta, massimo 10 cambi di banda per ora d'orologio (altrimenti si passa a MM).",
     };
 
     /// <summary>
     /// IARU HF Championship, Multi-Operator Single Transmitter: un solo segnale; la stazione deve restare su una banda
-    /// almeno 10 minuti; nessuna stazione mult.
+    /// e un modo almeno 10 minuti; nessuna stazione mult.
     /// </summary>
     public static InterlockRules IaruHfMultiSingle { get; } = new()
     {
         Name = "IARU HF Multi-Single", Category = InterlockCategory.MultiSingle, MaxSignals = 1, MaxTransmitters = 1,
-        MinTimeOnBand = Ten,
-        Source = "IARU HF Championship (ARRL), Multi-Operator Single Transmitter: un segnale alla volta, minimo 10 minuti su una banda; " +
+        MinTimeOnBand = Ten, ModeIsChange = true,
+        Source = "IARU HF Championship (ARRL), Multi-Operator Single Transmitter: un segnale alla volta, minimo 10 minuti su una banda e un modo; " +
                  "nessuna stazione mult.",
     };
 
-    /// <summary>WAE DX Contest (DARC), Multi-Operator Single Transmitter: un solo segnale, regola dei 10 minuti. Non verificato.</summary>
-    public static InterlockRules WaeMultiSingle { get; } = IaruHfMultiSingle with
+    /// <summary>IARU HF Championship, stazioni HQ: un segnale per banda e modo.</summary>
+    public static InterlockRules IaruHfHq { get; } = new()
     {
-        Name = "WAE Multi-Single",
-        Source = "WAE (DARC), Multi-Operator Single Transmitter: un segnale alla volta, 10 minuti per banda; nessuna stazione mult. " +
-                 "NON verificato sul regolamento corrente (anche i QTC contano come trasmissione).",
+        Name = "IARU HF HQ", Category = InterlockCategory.Unlimited, SignalPerMode = true,
+        Source = "Definizione IARUHF, HQ: un segnale per banda e modo.",
     };
 
-    /// <summary>All Asian DX Contest (JARL), Multi-Operator Single Transmitter: un segnale, regola dei 10 minuti. Non verificato.</summary>
-    public static InterlockRules AadxMultiSingle { get; } = IaruHfMultiSingle with
+    /// <summary>WAE DX Contest (DARC), multi-operatore: 10 minuti per la stazione run; altri trasmettitori in parallelo solo per moltiplicatori su altre bande.</summary>
+    public static InterlockRules WaeMultiSingle { get; } = CqWwMultiSingle with
+    {
+        Name = "WAE Multi-Single", MaxSignals = 0, MinTimeAppliesToMult = false, SeveralMultStations = true,
+        Source = "Definizioni WAECW/SSB/RTTY, MULTI-OP: cambio di banda ogni 10 minuti per la stazione principale (QTC e CQ compresi); " +
+                 "altri trasmettitori in parallelo solo per lavorare moltiplicatori su altre bande.",
+    };
+
+    /// <summary>All Asian DX Contest (JARL), Multi-Operator Single Transmitter: come il CQ WW.</summary>
+    public static InterlockRules AadxMultiSingle { get; } = CqWwMultiSingle with
     {
         Name = "AADX Multi-Single",
-        Source = "All Asian DX (JARL), Multi-Operator Single Transmitter: un segnale alla volta, regola dei 10 minuti. " +
-                 "NON verificato sul regolamento corrente.",
+        Source = "Definizioni AADXCW/SSB, MS: un trasmettitore run e uno per i moltiplicatori su un'altra banda, ciascuno con la regola dei 10 minuti come nel CQ WW.",
     };
 
     /// <summary>World Wide Digi DX (FT4/FT8) MULTI-ONE: un segnale alla volta, al massimo 8 cambi di banda per ora d'orologio.</summary>
@@ -153,7 +184,7 @@ public static class InterlockPresets
         Name = "WW Digi MULTI-ONE", Category = InterlockCategory.MultiSingle, MaxSignals = 1, MaxTransmitters = 1,
         MaxBandChangesPerClockHour = 8,
         Source = "ww-digi.com/rules: MULTI-ONE — un segnale alla volta, max 8 cambi di banda per ora d'orologio (00-59). " +
-                 "Numero di cambi indicato dall'utente, da verificare sul regolamento corrente.",
+                 "Come nella definizione WWDIGI.",
     };
 
     /// <summary>CQ WW Multi-Two: max due segnali su due bande diverse, 8 cambi di banda per ora d'orologio per trasmettitore.</summary>
@@ -170,6 +201,13 @@ public static class InterlockPresets
     {
         Name = "CQ WPX Multi-Two",
         Source = "cqwpx.com/rules: MULTI-TWO — max due segnali su bande diverse, 8 cambi di banda per ora d'orologio per trasmettitore.",
+    };
+
+    /// <summary>ARRL DX e ARRL RTTY Roundup Multi-Two: 6 cambi di banda per ora d'orologio per trasmettitore.</summary>
+    public static InterlockRules ArrlMultiTwo { get; } = CqWwMultiTwo with
+    {
+        Name = "ARRL DX Multi-Two", MaxBandChangesPerClockHour = 6,
+        Source = "Definizioni ARRLDXCW/SSB e ARRLRTTY, M2: due segnali su bande diverse, 6 cambi di banda per ora d'orologio per trasmettitore (altrimenti si passa a MM).",
     };
 
     /// <summary>Multi-Two generico: due trasmettitori, 8 cambi di banda per ora d'orologio ciascuno.</summary>
@@ -189,7 +227,14 @@ public static class InterlockPresets
     /// <summary>Multi-singolo generico con la sola regola dei 10 minuti, senza stazione mult.</summary>
     public static InterlockRules GenericMultiSingle { get; } = IaruHfMultiSingle with
     {
-        Name = "Multi-Single (10 minuti)", Source = "Multi-singolo generico: un segnale alla volta, regola dei 10 minuti.",
+        Name = "Multi-Single (10 minuti)", ModeIsChange = false, Source = "Multi-singolo generico: un segnale alla volta, regola dei 10 minuti.",
+    };
+
+    /// <summary>Un segnale alla volta, senza regole di tempo (singolo operatore con più PC, multi-single senza tempi).</summary>
+    public static InterlockRules OneSignal { get; } = new()
+    {
+        Name = "Un segnale alla volta", Category = InterlockCategory.MultiSingle, MaxSignals = 1, MaxTransmitters = 1,
+        Source = "Un segnale alla volta, nessuna regola sui cambi di banda.",
     };
 
     /// <summary>Nessun interlock fra trasmettitori, salvo "un segnale per banda" (multi-multi, distribuito).</summary>
@@ -202,8 +247,8 @@ public static class InterlockPresets
     /// <summary>Tutti i preset, nell'ordine in cui mostrarli.</summary>
     public static IReadOnlyList<InterlockRules> All { get; } = new[]
     {
-        CqWwMultiSingle, CqWpxMultiSingle, ArrlDxMultiSingle, IaruHfMultiSingle, WaeMultiSingle, AadxMultiSingle,
-        WwDigiMultiOne, GenericMultiSingle, CqWwMultiTwo, CqWpxMultiTwo, GenericMultiTwo, Unlimited,
+        CqWwMultiSingle, CqWwRttyMultiSingle, CqWpxMultiSingle, ArrlDxMultiSingle, IaruHfMultiSingle, IaruHfHq, WaeMultiSingle, AadxMultiSingle,
+        WwDigiMultiOne, GenericMultiSingle, OneSignal, CqWwMultiTwo, CqWpxMultiTwo, ArrlMultiTwo, GenericMultiTwo, Unlimited,
     };
 
     /// <summary>Cerca un preset per nome (senza distinzione maiuscole/minuscole).</summary>

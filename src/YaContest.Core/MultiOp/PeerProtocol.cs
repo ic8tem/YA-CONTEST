@@ -33,7 +33,8 @@ public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, s
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, error.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, error, qtc, qtcsync.
+/// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
 public static class PeerProtocol
 {
@@ -44,7 +45,7 @@ public static class PeerProtocol
 
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Error = "error";
+        Ping = "ping", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
 
     public sealed class Envelope
     {
@@ -61,15 +62,20 @@ public static class PeerProtocol
         }
     }
 
-    public sealed class HelloBody { public string Station { get; set; } = ""; public string Operator { get; set; } = ""; public string Version { get; set; } = ""; public string Contest { get; set; } = ""; public int Proto { get; set; } = PeerProtocol.Version; }
-    public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); }
+    public sealed class HelloBody { public string Station { get; set; } = ""; public string Operator { get; set; } = ""; public string Version { get; set; } = ""; public string Contest { get; set; } = ""; public int Proto { get; set; } = PeerProtocol.Version;
+        /// <summary>Cambia a ogni avvio del programma: distingue chi si ricollega da un altro PC con lo stesso nome. Null = versione vecchia.</summary>
+        public string? Instance { get; set; }
+        /// <summary>Sa scambiare i QTC (versioni vecchie: no).</summary>
+        public bool Qtc { get; set; } }
+    public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
+    public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
     public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }
     public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
     public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } }
     public sealed class PeersBody { public List<StationStatus> Peers { get; set; } = new(); }
-    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } }
+    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } }
     public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } }
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
     public sealed class ErrorBody { public string Text { get; set; } = ""; }
@@ -122,7 +128,7 @@ internal sealed class PeerConnection : IDisposable
     readonly TcpClient _tcp;
     readonly NetworkStream _s;
     readonly SemaphoreSlim _wl = new(1, 1);
-    readonly string _self, _secret;
+    readonly string _self, _secret, _address;
     readonly byte[] _buf = new byte[65536];
     int _bufLen, _bufPos;
     long _seqOut, _lastSeqIn;
@@ -131,6 +137,9 @@ internal sealed class PeerConnection : IDisposable
     public string Remote { get; set; } = "";
     public DateTime LastRxUtc { get; private set; } = DateTime.UtcNow;
     public bool Synced { get; set; }
+    /// <summary>Avvio del programma dall'altra parte (hello) e suo indirizzo.</summary>
+    public string? Instance { get; set; }
+    public string Address => _address;
     public bool IsOpen => !_closed;
     public string LastDropReason { get; private set; } = "";
     public int Dropped { get; private set; }
@@ -138,6 +147,7 @@ internal sealed class PeerConnection : IDisposable
     public PeerConnection(TcpClient tcp, string self, string secret)
     {
         _tcp = tcp; _tcp.NoDelay = true; _s = tcp.GetStream(); _self = self; _secret = secret ?? "";
+        try { _address = (tcp.Client.RemoteEndPoint as System.Net.IPEndPoint)?.Address.ToString() ?? ""; } catch (Exception) { _address = ""; }
     }
 
     public async Task<bool> SendAsync(string type, object body)

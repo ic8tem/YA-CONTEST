@@ -52,8 +52,8 @@ public sealed class TransmitInterlock
             if (d.Allowed)
             {
                 _leases.TryGetValue(req.Station, out var old);
-                bool renew = old != null && string.Equals(old.Band, req.Band, StringComparison.OrdinalIgnoreCase) && old.Tx == req.Tx;
-                _leases[req.Station] = new TxLease(req.Station, req.Band, req.Tx, _rules.RoleOf(req.Tx), renew ? old!.GrantedUtc : now, now + LeaseTimeout);
+                bool renew = old != null && string.Equals(old.Band, req.Band, StringComparison.OrdinalIgnoreCase) && old.Tx == req.Tx && old.Mode == req.Mode;
+                _leases[req.Station] = new TxLease(req.Station, req.Band, req.Tx, _rules.RoleOf(req.Tx), renew ? old!.GrantedUtc : now, now + LeaseTimeout, req.Mode);
                 if (!renew || expired) changed = _leases.Values.ToList();
             }
             else if (expired) changed = _leases.Values.ToList();

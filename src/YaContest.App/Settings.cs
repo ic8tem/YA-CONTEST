@@ -244,6 +244,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClockCheckNtp { get; set; } = true;
     /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
     public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    /// <summary>Pausa in corso accanto all'orologio, e avviso a chi riprende poco prima che valga.</summary>
+    public bool PauseNotes { get; set; } = true;
+    /// <summary>Tempi sulla banda (10 minuti, cambi all'ora) accanto all'orologio, e avviso a chi cambia troppo presto.</summary>
+    public bool BandTimeNotes { get; set; } = true;
     public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>

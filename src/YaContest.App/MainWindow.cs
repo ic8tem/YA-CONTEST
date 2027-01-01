@@ -128,7 +128,7 @@ public sealed partial class MainWindow : Window
         Content = _zoom;
         HookKeys();
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; NoteManualTx(); Services?.Tick(); };
+        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; NoteManualTx(); TimesTick(); Services?.Tick(); };
         t.Start();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         Opened += (_, _) =>
@@ -225,9 +225,12 @@ public sealed partial class MainWindow : Window
         var menu = BuildMenu();
         var top = new DockPanel { Height = 30, Margin = new Thickness(8, 0) };
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
-        right.Children.Add(_title); right.Children.Add(_clock);
+        right.Children.Add(_pauseNote); right.Children.Add(_bandNote); right.Children.Add(_clock);
         DockPanel.SetDock(right, Dock.Right); top.Children.Add(right);
-        top.Children.Add(menu);
+        DockPanel.SetDock(menu, Dock.Left); top.Children.Add(menu);
+        // il titolo prende il posto che resta: con le scritte dei tempi, su uno schermo stretto, si accorcia lui
+        _title.HorizontalAlignment = HorizontalAlignment.Right; _title.TextTrimming = TextTrimming.CharacterEllipsis; _title.Margin = new Thickness(10, 0, 14, 0);
+        top.Children.Add(_title);
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
         root.Children.Add(ReadOnlyBanner());
@@ -905,7 +908,7 @@ public sealed partial class MainWindow : Window
         {
             var to = FreeName(Path.Combine(Path.GetDirectoryName(f)!, b + n[a.Length..]));
             File.Move(f, to);
-            if (File.Exists(f + ".multiop.json")) File.Move(f + ".multiop.json", to + ".multiop.json");
+            foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json" }) if (File.Exists(f + x)) File.Move(f + x, to + x);
             return to;
         }
         catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return File.Exists(f) ? f : _s.LastLogFile; }
@@ -1139,7 +1142,7 @@ public sealed partial class MainWindow : Window
         if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); PrefillRst(); }
         RefreshRadio();
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
-        if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); }
+        if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); TimesTick(); }
         else _spots.RigMoved();
         Services?.PanFollowRig();   // IC-7610: il centro dell'I/Q è la frequenza della radio
         _panWin?.RigMoved();
@@ -1986,7 +1989,7 @@ public sealed partial class MainWindow : Window
         if (e.KeyModifiers.HasFlag(KeyModifiers.Alt) && e.Key is not (Key.LeftAlt or Key.RightAlt)) _altCombo = true;
         if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
-        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { _pauseGuard.Stay(); StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
         if (e.Key is Key.Enter or Key.Space or Key.Tab) ConfirmProposed(tb);
@@ -1999,10 +2002,11 @@ public sealed partial class MainWindow : Window
             case Key.Tab:
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
+                if (PauseHold()) { e.Handled = true; break; }
                 if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { 5, 2 }, Expand("!")));
                 _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
-            case Key.OemPlus or Key.Add when _s.EnterMode == "ct": PlusKey(); e.Handled = true; break;
+            case Key.OemPlus or Key.Add when _s.EnterMode == "ct": if (!PauseHold()) PlusKey(); e.Handled = true; break;
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
@@ -2123,6 +2127,7 @@ public sealed partial class MainWindow : Window
         // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
         if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
         if (force && IncompleteHandled()) return;
+        if (!force && (EsmOn ? _run || call.Length > 0 : ExchangeComplete()) && PauseHold()) return;
         if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (CompleteOrWarn() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         EsmEnter(force);
     }
@@ -2160,7 +2165,8 @@ public sealed partial class MainWindow : Window
     /// <summary>Tasto F premuto dall'operatore: con {LOG} nella macro registra anche il QSO.</summary>
     void SendFKey(int k)
     {
-        if (MacroActions.HasLog(KeyText(k))) SendAndLog(k);
+        if (KeyText(k) is var t && !t.Contains("{WIPE}") && !t.Contains("{SPOT}") && PauseHold()) return;
+        if (MacroActions.HasLog(t)) SendAndLog(k);
         else
         {
             SendKey(k);

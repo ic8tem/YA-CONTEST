@@ -59,6 +59,24 @@ public sealed class PauseGuard
 /// <summary>Il contest è in corso adesso?</summary>
 public static class ContestNow
 {
+    /// <summary>In corso per il log; col log ancora vuoto, per il calendario o per l'inizio scelto a mano.</summary>
+    public static bool Running(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
+    {
+        if (log.Count > 0) return Period(def, category, log, nowUtc, startOverrideUtc) != null;
+        var lim = TimeLimits.For(def, category);
+        if (def.IsStationLog || lim.DurationHours <= 0) return false;
+        bool In(DateTime start) => nowUtc >= start && nowUtc < start.AddHours(lim.DurationHours);
+        if (startOverrideUtc is DateTime o) return In(o);
+        if (lim.StartTimeOfDay is not TimeSpan tod) return false;
+        for (int back = (int)Math.Ceiling(lim.DurationHours / 24); back >= 0; back--)
+        {
+            ContestDate d;
+            try { d = ContestDates.Next(def, DateOnly.FromDateTime(nowUtc.AddDays(-back))); } catch (ArgumentException) { return false; }
+            if (d.Kind is DateKind.Published or DateKind.Computed && In(d.Start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + tod)) return true;
+        }
+        return false;
+    }
+
     /// <summary>
     /// Periodo di gara del log se <paramref name="nowUtc"/> ci cade dentro, altrimenti null. I QSO di prova della sera prima non fanno
     /// cominciare il contest: se l'edizione del calendario parte entro 24 ore, non è ancora iniziato.

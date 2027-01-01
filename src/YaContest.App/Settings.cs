@@ -232,7 +232,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int RigFilterData { get; set; } = 3000;       // FT8, FT4, PSK…: tutta la banda, senza stretto e largo
     public int CwWaterfallSeconds { get; set; } = 10;
     public bool RulesMonthlyCheck { get; set; } = true;
-    /// <summary>All'avvio si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>
+    /// <summary>Durante la gara il PC non va in sospensione e lo schermo resta acceso.</summary>
+    public bool KeepAwake { get; set; } = true;
+    /// <summary>All'avvio e ogni ora si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>
     public bool ClockCheckNtp { get; set; } = true;
     /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
     public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali

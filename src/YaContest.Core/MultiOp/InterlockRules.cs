@@ -66,6 +66,9 @@ public sealed record InterlockRules
     /// <summary>Cambi di banda massimi per trasmettitore in un'ora d'orologio (hh:00-hh:59). 0 = nessun limite.</summary>
     public int MaxBandChangesPerClockHour { get; init; }
 
+    /// <summary>Categoria a un operatore: più PC o più radio, ma una persona sola.</summary>
+    public bool SingleOperator { get; init; }
+
     /// <summary>Riferimento al regolamento e ipotesi fatte nell'interpretarlo.</summary>
     public string Source { get; init; } = "";
 

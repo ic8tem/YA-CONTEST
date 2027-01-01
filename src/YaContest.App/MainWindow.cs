@@ -332,7 +332,7 @@ public sealed partial class MainWindow : Window
             e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
-        _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
+        _logBox = new Border { Child = TxBanBanner.Over(_grid, _txBan), BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
         // caratteri per sezione (Impostazioni › Caratteri e dimensione)
         PanelFontScope.SetKey(_logBox, "log"); PanelFontScope.SetKey(_check, "check"); PanelFontScope.SetKey(_score, "score");
         PanelFontScope.SetKey(_spots, "spots"); PanelFontScope.SetKey(_digital, "digital"); PanelFontScope.SetKey(_qtc, "qtc"); PanelFontScope.SetKey(_map, "map");
@@ -1164,6 +1164,7 @@ public sealed partial class MainWindow : Window
             else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
         }
         CheckCqMove(); CheckStationMove();
+        Services?.RadioMoved();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         ShowCat();
         _modeBtn.Content = _mode.ToString();
@@ -1721,7 +1722,7 @@ public sealed partial class MainWindow : Window
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
-            NoCat = Services?.CatDoubtful == true,
+            NoCat = Services?.CatDoubtful == true, TxForbidden = Services?.Ban?.BreaksRule == true,
         };
         q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)

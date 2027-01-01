@@ -2177,6 +2177,7 @@ public sealed partial class AppServices : IDisposable
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
+            link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
             StartQtcShare(link, session);
@@ -2196,6 +2197,7 @@ public sealed partial class AppServices : IDisposable
     void StopLink()
     {
         StopQtcShare();
+        Ui(UpdateTxBan);
         var l = _link; _link = null;
         if (l == null) return;
         if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
@@ -2372,7 +2374,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Caratteri scritti nella finestrella: partono subito (il PTT resta chiuso fra uno e l'altro).</summary>
     public void CwKeyboardSend(string text)
     {
-        if (!_cwKbd || _cw == null || text.Length == 0) return;
+        if (!_cwKbd || _cw == null || text.Length == 0 || TypingBanned()) return;
         var t = _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
         _ = t.ContinueWith(x => { var ex = x.Exception!.GetBaseException(); Diagnostics.Write("Tastiera CW", ex); Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }, TaskContinuationOptions.OnlyOnFaulted);
     }
@@ -2523,6 +2525,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
         QLogOnQsoLogged(q);
@@ -2630,6 +2633,7 @@ public sealed partial class AppServices : IDisposable
     public void Tick()
     {
         _ticks++;
+        MultiOpTick();
         RotorTick();
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();

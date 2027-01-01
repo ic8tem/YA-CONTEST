@@ -850,7 +850,7 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1001,6 +1001,8 @@ public sealed class NetworkDialog : FormDialog
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
             "Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi)." + auto + " Le altre voci forzano un regolamento.");
         _moTx = Row("Trasmettitore", Combo(new[] { "1 (run)", "2 (mult / TX2)" }, s.MultiOpTx == 2 ? "2 (mult / TX2)" : "1 (run)"));
+        _moBan = Row("TX VIETATO", new CheckBox { IsChecked = s.TxBanBanner, Content = "Riquadro rosso sopra il log quando la regola vieta di trasmettere" },
+            "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
     }
     protected override void Apply()
     {
@@ -1026,6 +1028,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
+        _s.TxBanBanner = _moBan.IsChecked == true;
         _s.Save();
     }
 }

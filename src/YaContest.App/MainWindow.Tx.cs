@@ -13,6 +13,9 @@ public partial class MainWindow
     string _txWaitCall = "";
     bool _txClosing;   // il messaggio che parte adesso è quello che chiude il QSO
 
+    /// <summary>Esc premuto in un'altra finestra: ferma la trasmissione e il CQ automatico, come nella principale.</summary>
+    public void StopSending() { StopCqLoop(); Services?.AbortTx(); }
+
     string[] LineNow() => _exch.Prepend(_call).Select(t => t.Text ?? "").ToArray();
 
     /// <summary>

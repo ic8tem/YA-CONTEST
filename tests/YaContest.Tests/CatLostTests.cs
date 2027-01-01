@@ -75,6 +75,67 @@ public class CatLostTests
         Assert.True(q.Enter("F5")); Assert.Null(q.Leave());   // coda libera
     }
 
+    /// <summary>Radio finta che tiene il modo che le si dà.</summary>
+    sealed class ModeRig : RigBase
+    {
+        public volatile string Raw = "PKTUSB"; public double Khz = 14200;
+        public ModeRig() : base("prova") { }
+        public override string Name => "prova";
+        protected override void DoConnect() => DoPoll();
+        protected override void DoDisconnect() { }
+        protected override void DoPoll() => Publish(State with { FreqKHz = Khz, RawMode = Raw, Mode = MapReadMode(Raw) });
+        protected override void DoSetFreq(double khz) => Khz = khz;
+        protected override void DoSetMode(string m) => Raw = m;
+        protected override void DoSetFilter(string m, int hz) { }
+        protected override void DoSetPtt(bool on) { }
+        protected override void DoSetSplit(bool on, double? tx) { }
+        protected override void DoSetRit(int hz) { }
+    }
+
+    /// <summary>Aspetta la lettura seguente della radio finta, senza occupare il processore.</summary>
+    static async Task<bool> Rilegge(Func<bool> ok)
+    {
+        for (int i = 0; i < 1000 && !ok(); i++) await Task.Delay(20);
+        return ok();
+    }
+
+    [Theory]
+    [InlineData("contest", "SSB", true)]
+    [InlineData("contest", "CW,SSB", true)]
+    [InlineData("contest", "CW,SSB,RTTY", false)]
+    [InlineData("contest", "CW,SSB,DIGI", false)]
+    [InlineData("contest", "FT8,FT4", false)]
+    [InlineData("contest", "CW", false)]
+    [InlineData("contest", null, false)]
+    [InlineData("rtty", "SSB", false)]
+    [InlineData("ssb", "CW,SSB,RTTY", true)]
+    public void DATA_della_radio_secondo_il_contest(string setting, string? modes, bool ssb) =>
+        Assert.Equal(ssb, DataMode.IsSsb(setting, modes?.Split(',')));
+
+    [Fact]
+    public async Task DATA_come_fonia_la_radio_resta_in_DATA()
+    {
+        bool phone = true;
+        using var r = new ModeRig { PollIntervalMs = 20, ModeOptions = new RigModeOptions { RttyAsAfsk = true, DataModeMeans = Mode.RTTY, DataIsSsb = () => phone } };
+        await r.ConnectAsync();
+        Assert.Equal(Mode.SSB, r.Mode);                                      // USB-D in un contest SSB: niente 599 né macro RTTY
+        await r.SetModeAsync(Mode.CW); Assert.Equal("CW", r.Raw);            // TUNE
+        await r.SetModeAsync(Mode.SSB); Assert.Equal("PKTUSB", r.Raw);       // e ritorno: DATA, non USB
+        Assert.Equal(Mode.SSB, r.Mode);
+        await r.SetFreqAsync(7150); await r.SetModeAsync(Mode.SSB); Assert.Equal("PKTLSB", r.Raw);
+
+        r.Raw = "LSB";                                                      // DATA tolto dalla radio
+        Assert.True(await Rilegge(() => r.RawMode == "LSB"));
+        await r.SetModeAsync(Mode.CW); await r.SetModeAsync(Mode.SSB); Assert.Equal("LSB", r.Raw);
+
+        phone = false; r.Raw = "PKTLSB";                                     // contest con l'RTTY: come prima
+        Assert.True(await Rilegge(() => r.RawMode == "PKTLSB"));
+        Assert.Equal(Mode.RTTY, r.Mode);
+        await r.SetModeAsync(Mode.SSB); Assert.Equal("LSB", r.Raw);
+        phone = true; r.Raw = "PKTLSB";                                      // aperto un contest SSB: la radio si rilegge
+        Assert.True(await Rilegge(() => r.RawMode == "PKTLSB" && r.Mode == Mode.SSB));
+    }
+
     static readonly DateTime T0 = new(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc);
     static DateTime At(double s) => T0.AddSeconds(s);
 

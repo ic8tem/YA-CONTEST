@@ -58,6 +58,7 @@
  "logFormat": "cabrillo",
  "notes": "Tutti lavorano tutti, solo CW, chiamata CQ MMC. Scambio RST + progressivo. Ogni QSO 1 punto; moltiplicatori: paesi della lista CQ WW, una volta per banda. Punteggio: somma dei punti × somma dei moltiplicatori. Cluster ammesso, vietato l'autospot. Single band solo high power (nel log anche i QSO sulle altre bande); multi-op un solo TX. Log Cabrillo YOURCALL.LOG/.CBR su www.arifano.it/uplog.php entro 14 giorni; la categoria si sceglie al caricamento.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "https://www.arifano.it/contest_marconi.html (regolamento 2026, 30ª edizione, agg. 24 luglio 2026), verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

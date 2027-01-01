@@ -139,6 +139,7 @@
  "logFormat": "cabrillo",
  "notes": "Scambio: RS(T) + contea a 3 lettere (FL), stato/provincia (W/VE, anche KH6/KL7), prefisso DXCC (DX, anche KP4; qui \"I\"). 1 punto in fonia, 2 in CW, per banda; niente digitali, niente 160/80 m. Moltiplicatori una volta per modo: fuori FL le 67 contee; stazioni FL 50 stati (FL compresa) + DC + 13 province + DXCC (+ regioni ITU dei /MM, non modellate). Fattore di potenza sul punteggio: ×3 fino a 5 W, ×2 fino a 100 W. Fuori FL si lavorano solo stazioni FL. Non modellati: mobili/expedition che cambiano contea (si rilavorano), confini di contea (un QSO per contea), stazioni 1×1 dello Spelling Bee.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Florida QSO Party Rules 2026, https://floridaqsoparty.org/rules/, verificato il 2026-12-20",
   "forbidden": [
    {

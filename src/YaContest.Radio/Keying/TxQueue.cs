@@ -35,6 +35,6 @@ public sealed class TxQueue<T> where T : class
         }
     }
 
-    /// <summary>Esc: chi aspetta non parte più.</summary>
-    public void Clear() { lock (_lock) _q.Clear(); }
+    /// <summary>Esc: chi aspetta non parte più. Restituisce quelli tolti.</summary>
+    public T[] Clear() { lock (_lock) { var gone = _q.ToArray(); _q.Clear(); return gone; } }
 }

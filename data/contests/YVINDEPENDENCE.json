@@ -91,6 +91,7 @@
  "logFormat": "cabrillo",
  "notes": "Modi SSB, CW e FT4; stessa stazione una volta per banda e per modo. Scambio: RS(T) + progressivo da 001. Punti: proprio paese 1, stesso continente 3, altro continente 5. Moltiplicatori per banda (indipendenti dal modo): i 9 circuiti venezuelani (cifra del nominativo YV/YW/YY/4M) + paesi DXCC/WAE, compreso il proprio. Punteggio: somma dei punti × somma dei moltiplicatori. Vietato l'autospot. QSO unici non validi. Categorie: mono-op monobanda o multibanda (SSB, CW, FT4 o misto), multi-op un TX solo misto, SWL. Log Cabrillo o ADIF per e-mail (allegato non compresso, oggetto «nome contest, nominativo») a contestyv.hf@gmail.com entro il 31 luglio. Le bandi 2026 non sono ancora pubblicate: verificare data e regole della nuova edizione. Nome CONTEST: del Cabrillo non indicato nel regolamento: YV-INDEPENDENCE da confermare.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Bases del Concurso Internacional Independencia de Venezuela (Radio Club Venezolano), edizione 2025 (ultima pubblicata), https://radioyv.club/recursos/instructivos/bases-concurso-independencia-de-venezuela.pdf, verificato il 2026-12-20",
   "forbidden": [
    {

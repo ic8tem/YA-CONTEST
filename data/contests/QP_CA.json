@@ -127,6 +127,7 @@
  "logFormat": "cabrillo",
  "notes": "Scambio: progressivo + contea a 4 lettere (stazioni CA), stato/provincia o \"DX\" (fuori CA). 3 punti per QSO in CW e in fonia; ogni stazione una volta per banda e modo. Fuori CA si lavorano solo stazioni CA (QSO tra non-CA: 0 punti). Moltiplicatori fuori CA: 58 contee (una volta sola). Stazioni CA: 50 stati (CA con la prima contea) + 13 province, al massimo 58 conteggiati (tetto non modellato); i DX valgono solo punti. Non modellati: mobili che cambiano contea (si rilavorano: qui risultano doppi) e stazioni su confine di contea (registrare un QSO per contea). Nome Cabrillo: nome standard WWROF, il regolamento non lo indica.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Rules: 2026 California QSO Party (CQP), https://cqp.org/Rules.html (aggiornato il 19-07-2026), verificato il 2026-12-20",
   "forbidden": [
    {

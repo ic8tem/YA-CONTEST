@@ -65,6 +65,40 @@ public partial class MainWindow
         if (_esmRun != _run) { _esmRun = _run; ShowEsm(); }
     }
 
+    // ------------------------------------------------------------------ S&P: il nominativo di una stazione che non si sente più
+    readonly EntryPlace _place = new();
+    bool _placeTimer;
+
+    /// <summary>
+    /// In S&amp;P la radio si è spostata da una stazione mai chiamata: il campo si svuota e il nominativo resta come segno nella band map.
+    /// Mai in RUN, in trasmissione, in split, o con lo scambio già scritto.
+    /// </summary>
+    void CheckStationMove()
+    {
+        if (!_s.ClearOnQsy || _run || _txWait || _freqKHz >= 30000 || _qtc.Active || _session is null or { Def.IsStationLog: true }) return;
+        if (Services?.SplitTxKHz != null || Services?.Transmitting == true) return;
+        if (!_place.Left(_freqKHz, CurrentBand, _mode, Services?.If12Active == true) || ExchangeTyped()) return;
+        if (_place.Wait(DateTime.UtcNow) is var wait && wait > TimeSpan.Zero)
+        {
+            if (_placeTimer) return;
+            _placeTimer = true;
+            DispatcherTimer.RunOnce(() => { _placeTimer = false; CheckStationMove(); }, wait + TimeSpan.FromMilliseconds(50));
+            return;
+        }
+        var call = _place.Call; var khz = _place.KHz;
+        if (!call.Any(char.IsLetter)) return;   // una frequenza da confermare con Invio
+        if (_exch.Any(t => t.IsFocused)) _call.Focus();
+        ClearForNewStation(); _call.Text = "";
+        if (YaContest.Core.Data.LocatorDatabase.LooksLikeCall(call) && Services?.MarkLeft(call, khz, _place.Mode) == true)
+            Toast(System.FormattableString.Invariant($"{call} non chiamata: tolta dal campo, resta nella band map su {khz:0.0} kHz"));
+    }
+
+    /// <summary>Ogni secondo: chi trasmette col pedale, col microfono o col tasto sta chiamando la stazione nel campo (se la radio lo dice).</summary>
+    void NoteManualTx()
+    {
+        if (Services is { Transmitting: true, Tuning: false } && HasCall) _place.Sent(EntryCall);
+    }
+
     /// <summary>Ctrl+Q o clic sul segno «CQ»: frequenza e modo del CQ di questa banda (o dell'ultimo), in RUN.</summary>
     public void GoToCq()
     {

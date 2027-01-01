@@ -2109,6 +2109,7 @@ public sealed partial class AppServices : IDisposable
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                Discovery = true, DiscoveryPort = _s.MultiOpPort,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
@@ -2116,6 +2117,7 @@ public sealed partial class AppServices : IDisposable
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
+            WatchNetwork(link);
             StartQtcShare(link, session);
             if (_linkFile != null) Safe(() => log.Save(_linkFile));
             link.Start();
@@ -2133,7 +2135,7 @@ public sealed partial class AppServices : IDisposable
     void StopLink()
     {
         StopQtcShare();
-        Ui(UpdateTxBan);
+        Ui(() => { UpdateTxBan(); UpdateNetBar(); });
         var l = _link; _link = null;
         if (l == null) return;
         if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));

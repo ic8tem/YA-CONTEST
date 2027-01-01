@@ -230,6 +230,7 @@ public sealed partial class MainWindow : Window
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
         root.Children.Add(ReadOnlyBanner());
+        root.Children.Add(NetBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };

@@ -22,7 +22,8 @@ public sealed partial class AppServices
     /// <summary>Una volta al secondo.</summary>
     void MultiOpTick()
     {
-        if (_link != null) UpdateTxBan();
+        if (_link == null) return;
+        UpdateTxBan(); UpdateNetBar();
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
@@ -44,6 +45,74 @@ public sealed partial class AppServices
         if (Ban is not { BreaksRule: true } b) return false;
         _w.Toast("TX vietato: " + b.Text(DateTime.UtcNow));
         return true;
+    }
+
+    // ------------------------------------------------------------------ rete caduta, postazione principale che cambia
+    DateTime? _clashFrom;   // prima caduta di rete da quando il programma è acceso
+    readonly HashSet<string> _clashTold = new();
+    List<SerialClash> _clashes = new();
+
+    void WatchNetwork(PeerLink link)
+    {
+        link.MasterMoved += m => Ui(() =>
+        {
+            if (_link != link) return;
+            _s.MultiOpHost = m.Host; _s.MultiOpPort = m.Port; _s.Save();
+            _w.Toast($"Multi-op: la postazione principale ora è {m.Station} ({m.Host})");
+        });
+        int before = 0;
+        link.PeersChanged += p => { if (p.Count < before) Ui(() => _clashFrom ??= DateTime.UtcNow.AddMinutes(-1)); before = p.Count; };   // principale: una secondaria è caduta
+        link.SyncCompleted += _ => Ui(() => { if (_link == link) CheckSerialClashes(link); });
+    }
+
+    /// <summary>QSO riuniti dopo una caduta di rete: progressivi uguali fra postazioni diverse si dicono, e non si cambiano.</summary>
+    void CheckSerialClashes(PeerLink l)
+    {
+        if (_w.Session is not { } s || _clashFrom is not { } from || !s.Def.Sent.Values.Any(x => x.Contains("serial"))) return;
+        _clashes.AddRange(SerialClashes.Find(l.Log.Snapshot(), s.Def.IsSerialPerBand, from).Where(c => _clashTold.Add(s.FilePath + "|" + c)));
+        UpdateNetBar();
+    }
+
+    /// <summary>La striscia in alto: una cosa alla volta, la più urgente.</summary>
+    void UpdateNetBar()
+    {
+        var l = _link;
+        if (l?.DownSinceUtc is { } d) _clashFrom = _clashFrom is { } c && c < d ? c : d;
+        if (l?.Rival is { } r)
+            _w.ShowNetBar($"Due postazioni principali: {(r.Station.Length > 0 ? r.Station : "un'altra")} lo è diventata" + (r.SinceUtc is { } t ? $" alle {t:HH:mm}" : "") + " mentre questa era scollegata",
+                ("Diventa secondaria", r.Host.Length > 0 ? () => BecomeSecondary(r) : null), ("Resta principale", () => { l.KeepMaster(); SaveLinkLog(); UpdateNetBar(); }));
+        else if (_s.NetDownBar && l?.DownSinceUtc is { } since && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
+            _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui",
+                ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)));
+        else if (_clashes.Count > 0)
+            _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
+                ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));
+        else _w.ShowNetBar("");
+    }
+
+    void SaveLinkLog() { if (_linkFile != null && _link is { } l) Safe(() => l.Log.Save(_linkFile)); }
+
+    /// <summary>Questa postazione prende il posto della principale che non risponde; le altre la trovano dall'annuncio in rete.</summary>
+    void BecomeMaster()
+    {
+        if (_link is not { IsMaster: false, IsConnected: false } l) return;   // nel frattempo la rete è tornata
+        l.Log.Term++;
+        ChangeRole(true);
+    }
+
+    void BecomeSecondary(DiscoveredMaster m)
+    {
+        _s.MultiOpHost = m.Host; _s.MultiOpPort = m.Port;
+        ChangeRole(false);
+    }
+
+    void ChangeRole(bool master)
+    {
+        SaveLinkLog();
+        _s.MultiOpMaster = master; _s.Save();
+        _w.ClearSerialReservation();
+        StopLink(); StartLink();
+        UpdateNetBar();
     }
 
     // ------------------------------------------------------------------ singolo operatore con due PC: il QSO vince sul CQ

@@ -126,7 +126,20 @@ public sealed class RttyEngine : IDisposable
     public static bool DeepAvailable { get { NativeMethods.EnsureLoaded(); return NativeMethods.yartty_deep_available() != 0; } }
     /// <summary>"avx2" / "sse" / "generic" (encoder in use), or why C is unavailable.</summary>
     public static string DeepInfo { get { NativeMethods.EnsureLoaded(); return NativeMethods.Str(NativeMethods.yartty_deep_info()); } }
-    public static string LastError => NativeMethods.Str(NativeMethods.yartty_last_error());
+    public static string LastError => AudioError(NativeMethods.Str(NativeMethods.yartty_last_error()));
+
+    /// <summary>Errori delle schede audio in italiano: arrivano in inglese dalla libreria e si leggono nelle finestre.</summary>
+    public static string AudioError(string e)
+    {
+        int i = e.IndexOf('('); var why = i >= 0 ? " " + e[i..] : "";
+        return e.StartsWith("audio: no capture device", StringComparison.Ordinal) ? "l'ingresso audio scelto non c'è"
+            : e.StartsWith("audio: no playback device", StringComparison.Ordinal) ? "l'uscita audio scelta non c'è"
+            : e.StartsWith("audio: cannot open the capture device", StringComparison.Ordinal) ? "l'ingresso audio non si apre" + why
+            : e.StartsWith("audio: cannot start the capture device", StringComparison.Ordinal) ? "l'ingresso audio non parte"
+            : e.StartsWith("audio: cannot play", StringComparison.Ordinal) ? "l'uscita audio non si apre" + why
+            : e.StartsWith("audio: cannot list devices", StringComparison.Ordinal) ? "non riesco a leggere l'elenco delle schede audio"
+            : e.StartsWith("audio: no backend", StringComparison.Ordinal) ? "il sistema audio del PC non risponde" : e;
+    }
 
     IntPtr H => _h != IntPtr.Zero ? _h : throw new ObjectDisposedException(nameof(RttyEngine));
 

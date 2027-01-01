@@ -423,6 +423,8 @@ public sealed partial class RadioDialog : FormDialog
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
         _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
+        _dataMeans = Row("DATA significa", Combo(DataMeans.Select(a => a.Label), DataMeans.FirstOrDefault(a => a.Key == s.RigDataMeans).Label ?? DataMeans[0].Label),
+            "Il modo DATA della radio (USB-D, LSB-D). Secondo il contest: SSB nei contest con la fonia e senza RTTY né digitali, negli altri RTTY. Con SSB la radio resta in DATA, per i messaggi vocali dal PC.");
         _catWarn = Row("Se il CAT cade", new CheckBox { IsChecked = s.CatLostWarn, Content = "Frequenza in rosso, conferma della banda al primo QSO e QSO segnati da rivedere" },
             "Senza CAT il log continua con l'ultima frequenza letta. Al ritorno lo schermo si riallinea alla radio in ogni caso.");
         BuildRemoteSection(s, w);
@@ -689,6 +691,8 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _ampAction;
     readonly WrapPanel _ampBandsPanel;
     HashSet<string> _ampExcluded;
+    readonly ComboBox _dataMeans;
+    static readonly (string Key, string Label)[] DataMeans = { ("contest", "secondo il contest"), ("rtty", "RTTY"), ("ssb", "SSB") };
     static readonly (string Key, string Label)[] AmpActions = { ("stby", "STBY automatico"), ("block", "blocca la trasmissione del programma"), ("warn", "solo avviso") };
 
     void FillAmpBands()
@@ -718,6 +722,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
+        _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RemoteHost = (_rmHost.Text ?? "").Trim(); _s.RemoteControlPort = (int)(_rmCtl.Value ?? 0); _s.RemoteAudioPort = (int)(_rmAud.Value ?? 0);

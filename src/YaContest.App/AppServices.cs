@@ -829,7 +829,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Guadagno dell'audio TX verso il TS-890S in rete (IP-TRX-CTRL KenwoodKnsLink.TxAttenuation).</summary>
     const float KenwoodTs890TxGain = 0.09f;
 
-    RigModeOptions ModeOptions() => new() { RttyAsAfsk = _s.RttyTx == "afsk", DataModeMeans = _s.RttyTx == "afsk" ? Mode.RTTY : Mode.DIGI };
+    RigModeOptions ModeOptions() => new() { RttyAsAfsk = _s.RttyTx == "afsk", DataModeMeans = _s.RttyTx == "afsk" ? Mode.RTTY : Mode.DIGI, DataIsSsb = DataIsSsb };
 
     SharedPort Acquire(string name, int baud)
     {

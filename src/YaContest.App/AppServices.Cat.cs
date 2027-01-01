@@ -49,6 +49,9 @@ public sealed partial class AppServices
         ApplyRigFilter(); RestoreAmFilter(); PanFollowRig(); If12Return();
     }
 
+    /// <summary>Il DATA della radio è fonia? Con WSJT-X attivo no: il modo lo dice lui.</summary>
+    bool DataIsSsb() => !(WsjtxActive && _wsjtxMode != null) && DataMode.IsSsb(_s.RigDataMeans, _w.Session?.Def.Modes);
+
     /// <summary>Ultima frequenza usata su una banda in quel modo, o quella tipica.</summary>
     public double FreqOn(Band b, Mode m) => _lastFreqOnBand.TryGetValue(b.Name + "/" + ModeKey(m), out var f) ? f : DefaultFreq(b, m);
 }

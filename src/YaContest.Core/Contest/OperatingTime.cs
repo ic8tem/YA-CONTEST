@@ -63,12 +63,14 @@ public sealed class TimeLimits
         var r = def.Rules;
         var t = r?.Timing;
         var cat = RulesChecker.MatchCategory(def, cabrilloCategory);
+        // overlay con un limite di ore (Classic: 24 su 48) aggiunto alla categoria: ore e pause sono le sue, il resto della categoria
+        var ovl = OverlayScore.DeclaredHourOverlay(def, cabrilloCategory);
         var l = new TimeLimits
         {
             DurationHours = t?.DurationHours ?? 0,
-            MaxOperatingHours = cat?.MaxOperatingHours ?? t?.MaxOperatingHours,
-            MaxOffPeriods = cat?.MaxOffPeriods ?? t?.MaxOffPeriods,
-            MaxOperatingPeriods = cat?.MaxOperatingPeriods ?? t?.MaxOperatingPeriods,
+            MaxOperatingHours = (ovl ?? cat)?.MaxOperatingHours ?? t?.MaxOperatingHours,
+            MaxOffPeriods = ovl != null ? ovl.MaxOffPeriods : cat?.MaxOffPeriods ?? t?.MaxOffPeriods,
+            MaxOperatingPeriods = ovl != null ? ovl.MaxOperatingPeriods : cat?.MaxOperatingPeriods ?? t?.MaxOperatingPeriods,
             CalendarMinutes = t?.CalendarMinutes == true,
             TenMinuteRule = cat?.TenMinuteRule == true,
             MaxBandChangesPerHour = cat?.MaxBandChangesPerHour,
@@ -80,7 +82,13 @@ public sealed class TimeLimits
             CategoryLabel = cat?.Label ?? "",
             CategoryNotes = cat?.Notes ?? "",
         };
-        var off = cat?.MinOffTimeMinutes ?? t?.MinOffTimeMinutes;
+        if (ovl != null && ovl != cat)
+        {
+            l.CategoryId = (l.CategoryId + " + " + ovl.Id).Trim(' ', '+');
+            l.CategoryLabel = (l.CategoryLabel + " + " + ovl.Label).Trim(' ', '+');
+            l.CategoryNotes = (l.CategoryNotes + " " + ovl.Notes).Trim();
+        }
+        var off = (ovl ?? cat)?.MinOffTimeMinutes ?? t?.MinOffTimeMinutes;
         l.MinOffFromRules = off != null;
         l.MinOffMinutes = off ?? DefaultMinOffMinutes;
         // M2 e simili: «each transmitter»; multi-single CQ WW: run e mult con regole dei 10 minuti indipendenti

@@ -25,13 +25,15 @@ public static class RulesChecker
                 if (string.IsNullOrEmpty(f)) continue;
                 if (f.ToUpperInvariant().Split('|').Any(words.Contains)) n += 2; else n -= 1;
             }
+            // categorie a tempo senza CATEGORY-TIME nella definizione («12 ore», con il solo limite): «12-HOURS» le indica lo stesso
+            if (string.IsNullOrEmpty(c.Time) && c.MaxOperatingHours is double h && (words.Contains($"{h:0}-HOURS") || words.Contains($"{h:0}H"))) n += 2;
             if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
             // sezioni con spazi nel nome (robot HRS: «Single 144 HP»): conta la stringa intera
             else if (c.Id.Contains(' ') && (" " + cabrilloCategory.ToUpperInvariant() + " ").Contains(" " + c.Id.ToUpperInvariant() + " ")) n += 5;
             return n;
         }
         var best = cats.OrderByDescending(Score).First();
-        return Score(best) > 0 ? best : null;
+        return Score(best) > 0 || words.Contains(best.Id.ToUpperInvariant()) ? best : null;
     }
 
     /// <summary>Ore d'orologio che contano nella categoria scelta (null = tutte).</summary>

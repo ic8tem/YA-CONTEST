@@ -50,4 +50,16 @@ public class HourCategoryTests
         Assert.Contains(notes, n => n.StartsWith("Superate le ore di attività ammesse"));
         Assert.DoesNotContain(RulesChecker.Check(Eng("CQWWCW"), log, "SINGLE-OP NON-ASSISTED ALL HIGH CW ONE"), n => n.StartsWith("Superate"));
     }
+
+    /// <summary>Un QSO «Non contare» resta fuori anche dal punteggio Classic.</summary>
+    [Fact]
+    public void Classic_GliXQsoNonContano()
+    {
+        const string cat = "SINGLE-OP NON-ASSISTED ALL HIGH CW ONE CLASSIC";
+        var log = new List<Qso> { Q(0, "K1ABC"), Q(5, "W2XYZ"), Q(9, "N3DEF") };
+        log[1].XQso = true;
+        var s = OverlayScore.Compute(Eng("CQWWCW"), log, cat)!.Score;
+        Assert.Equal(2, s.Qsos);
+        Assert.Equal(Eng("CQWWCW").Score(log).Score, s.Score);
+    }
 }

@@ -57,7 +57,7 @@ public sealed class CategoryWindow : Window
     public CategoryWindow(MainWindow w, AppServices svc)
     {
         _w = w; _svc = svc; _panel = new CategoryPanel(svc, Rebuild);
-        Title = "Quale categoria?"; Width = 860; Height = 520; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = "Quale categoria?"; Width = 940; Height = 520; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var check = new CheckBox { Content = "Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo il punteggio della categoria", IsChecked = w.Settings.CategoryCheck };
         check.IsCheckedChanged += (_, _) => { w.Settings.CategoryCheck = check.IsChecked == true; w.Settings.Save(); };

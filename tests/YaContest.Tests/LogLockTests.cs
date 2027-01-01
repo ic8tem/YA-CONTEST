@@ -81,6 +81,37 @@ public sealed class LogLockTests : IDisposable
     }
 
     [Fact]
+    public void LogTenutoDaUnAltroProgramma_NonLasciaIlBlocco()
+    {
+        Open().Add(Q("DL1ABC"));
+        var def = SimWorld.Instance.Defs.First(d => d.File == "CQWWCW").Def; var me = new StationInfo { Call = "IC8TEM", CqZone = 15 };
+        ContestSession Try(LogLock? taken, LogLock? inUse) => ContestSession.Open(def, me, SimWorld.Instance.Cty, LogFile, false, taken, inUse);
+        using (new FileStream(LogFile, FileMode.Open, FileAccess.ReadWrite, FileShare.None))   // antivirus, copia nel cloud
+        {
+            var ex = Assert.ThrowsAny<IOException>(() => Try(LogLock.TryTake(LogFile, out _), null));
+            Assert.True(LogLock.InUse(ex));
+            // il log già aperto che si rilegge: il suo blocco resta
+            using var mine = LogLock.TryTake(LogFile, out var taken); Assert.NotNull(mine); Assert.False(taken);
+            Assert.ThrowsAny<IOException>(() => Try(mine, mine));
+            Assert.Null(LogLock.TryTake(LogFile, out taken)); Assert.True(taken);
+        }
+        // l'altro programma ha finito: si riapre in scrittura, non «aperto in un'altra copia»
+        using var again = LogLock.TryTake(LogFile, out var busy); Assert.NotNull(again); Assert.False(busy);
+        var s = Try(again, null); s.Add(Q("F5ABC", 1));
+        Assert.Equal(2, Open(readOnly: true).Log.Count);
+        Assert.False(LogLock.InUse(new FileNotFoundException())); Assert.False(LogLock.InUse(new UnauthorizedAccessException()));
+    }
+
+    [Fact]
+    public void LogRinominatoMentreEAperto_ContinuaNelFileNuovo()
+    {
+        var s = Open(); s.Add(Q("DL1ABC"));
+        var to = Path.Combine(_dir, "nuovo.yalog"); File.Move(LogFile, to); s.MovedTo(to);
+        s.Add(Q("F5ABC", 1));
+        Assert.False(File.Exists(LogFile)); Assert.Equal(2, File.ReadAllLines(to).Length);
+    }
+
+    [Fact]
     public void Backup_DiceSeERiuscito()
     {
         var s = Open();

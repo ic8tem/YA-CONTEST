@@ -25,7 +25,9 @@ public sealed class ContestSession
     public List<DeclaredPause> Pauses { get; } = new();
     /// <summary>Inizio del contest scelto dall'operatore; null = stimato dal regolamento e dal primo QSO.</summary>
     public DateTime? StartOverrideUtc { get; private set; }
-    public string FilePath { get; }
+    public string FilePath { get; private set; }
+    /// <summary>Il file ha cambiato nome mentre il log è aperto: si continua a scrivere in quello.</summary>
+    public void MovedTo(string file) => FilePath = file;
     public ScoreResult Score { get; private set; } = new();
     /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima. Ids: i QTC di una serie salvata insieme.</summary>
     sealed record Step(string Op, long Id, string Json = "") { public List<long> Ids { get; } = new(); }
@@ -50,6 +52,14 @@ public sealed class ContestSession
         FillMissingSent();
         Rescore();
         Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
+    }
+
+    /// <summary>Apre il log col blocco <paramref name="taken"/> appena preso. Se non si riesce il blocco si rilascia, così riprovando non
+    /// risulta «aperto in un'altra copia»; resta quello del log già aperto (<paramref name="inUse"/>), se è lo stesso.</summary>
+    public static ContestSession Open(ContestDefinition def, StationInfo me, CtyDat? cty, string file, bool readOnly, LogLock? taken, LogLock? inUse)
+    {
+        try { return new(def, me, cty, file, readOnly); }
+        catch { if (!ReferenceEquals(taken, inUse)) taken?.Dispose(); throw; }
     }
 
     /// <summary>Solo lettura veloce, senza punteggio: per sapere cosa c'è in un log che non si apre (promemoria d'invio).</summary>

@@ -107,6 +107,8 @@
   </Application.Styles>
   <Application.Resources>
     <ResourceDictionary>
+      <!-- menu larghi quanto le voci: con i 456 di serie le voci lunghe restavano tagliate -->
+      <x:Double x:Key="FlyoutThemeMaxWidth">760</x:Double>
       <FontFamily x:Key="YaMonoFont">avares://YA-CONTEST/Assets/Fonts#Roboto Mono</FontFamily>
       <FontFamily x:Key="YaSansFont">avares://YA-CONTEST/Assets/Fonts#Inter</FontFamily>
       <!-- colori dei temi: Themes.cs (i sei temi di NBMODES-IC8TEM) li imposta all'avvio e a ogni cambio dal menu

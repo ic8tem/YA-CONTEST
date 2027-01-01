@@ -904,7 +904,7 @@ public sealed partial class MainWindow : Window
         {
             var to = FreeName(Path.Combine(Path.GetDirectoryName(f)!, b + n[a.Length..]));
             File.Move(f, to);
-            if (File.Exists(f + ".multiop.json")) File.Move(f + ".multiop.json", to + ".multiop.json");
+            foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json" }) if (File.Exists(f + x)) File.Move(f + x, to + x);
             return to;
         }
         catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return File.Exists(f) ? f : _s.LastLogFile; }

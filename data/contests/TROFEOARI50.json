@@ -63,6 +63,7 @@
   }
  },
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "XXIX edizione Trofeo ARI 50 MHz 2027, regolamento, https://www.ari.it/contest-vhf-up/trofei-ari/8945.html (vale per tutto il 2027); Contest Romagna 50 MHz 2027, https://www.ari.it/contest-vhf-up/trofei-ari/8951.html; verificato il 2026-12-21",
   "forbidden": [
    {

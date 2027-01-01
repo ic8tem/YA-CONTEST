@@ -153,6 +153,7 @@ public sealed class BandMapView : Control
             last = ly;
             var color = s.IsBeacon ? Beacon : s.IsPresence ? Skimmer : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray)
+                      : s.Source == AppServices.LeftMark ? muted               // lasciata senza chiamarla girando il VFO
                       : status == YaContest.Core.Contest.BandGaps.NotWorkable ? muted   // non collegabile dal regolamento: visibile ma spento
                       : Br("YaNew", text);
             ctx.DrawLine(new Pen(muted, 1), new Point(RulerW, it.y), new Point(RulerW + 6, ly + LineH / 2));
@@ -168,8 +169,8 @@ public sealed class BandMapView : Control
                 if (s.HeardInQso) ctx.DrawGeometry(null, new Pen(Skimmer, 1.3 * k), g); else ctx.DrawGeometry(s.IsBeacon ? Beacon : Skimmer, null, g);
                 x += 2 * d + 4;
             }
-            // moltiplicatori in evidenza: fondo pieno del loro colore, nominativo in chiaro o scuro secondo il fondo
-            bool mult = !s.IsBeacon && status is "molt." or "molt.2";
+            // moltiplicatori in evidenza: fondo pieno del loro colore, nominativo in chiaro o scuro secondo il fondo; non gli spot «forse …»
+            bool mult = !s.IsBeacon && status is "molt." or "molt.2" && !(bust is { Length: > 0 } && S?.BandmapOneSpot == true);
             if (mult)
             {
                 ctx.DrawRectangle(color, null, new Rect(x - 3, ly, call.Width + 6, LineH - 1), 3, 3);
@@ -177,7 +178,7 @@ public sealed class BandMapView : Control
             }
             ctx.DrawText(call, new Point(x, ly));
             if (status == "doppio") ctx.DrawLine(new Pen(color, 1), new Point(x, ly + call.Height / 2), new Point(x + call.Width, ly + call.Height / 2));
-            var st = status.Length > 0 ? status : "";
+            var st = status.Length > 0 ? status : s.Source == AppServices.LeftMark ? "non chiamata" : "";
             if (st.StartsWith("molt") && extra.StartsWith("+")) st = "";   // il peso («+4 molt.») dice già che è un moltiplicatore
             if (bust != null) st = bust.Length > 0 ? "forse " + bust : "da verificare";
             if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;

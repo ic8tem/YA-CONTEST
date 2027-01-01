@@ -15,7 +15,7 @@ public static class EntryLine
     /// </summary>
     public static bool SameStation(string? a, string? b)
     {
-        a = (a ?? "").Trim().TrimEnd('?').ToUpperInvariant(); b = (b ?? "").Trim().TrimEnd('?').ToUpperInvariant();
+        a = (a ?? "").Trim().Trim('?').ToUpperInvariant(); b = (b ?? "").Trim().Trim('?').ToUpperInvariant();
         if (a.Length == 0 || b.Length == 0) return false;
         if (a.Length > b.Length) (a, b) = (b, a);
         if (b.StartsWith(a, StringComparison.Ordinal) || a.Length >= 3 && b.Contains(a, StringComparison.Ordinal)) return true;
@@ -44,12 +44,33 @@ public static class EntryLine
     public static bool IsOtherStation(string? before, string after) =>
         !string.IsNullOrWhiteSpace(before) && LocatorDatabase.LooksLikeCall(after.Trim().ToUpperInvariant()) && !SameStation(before, after);
 
+    /// <summary>Nominativo completo che il database non conosce, con altri che gli somigliano: «forse DL1ABC»; null = niente da dire.</summary>
+    public static string? DoubtfulCall(string call, Func<string, bool?> known, Func<string, bool> inLog, Func<string, IReadOnlyList<string>> near) =>
+        LocatorDatabase.LooksLikeCall(call) && known(call) == false && !inLog(call) && near(call) is { Count: > 0 } n ? $"{call} non è nel database; forse {string.Join(", ", n)}" : null;
+
     /// <summary>Primo campo obbligatorio dello scambio ancora vuoto, o -1.</summary>
     public static int FirstMissing(IList<ExchangeField> fields, IReadOnlyList<string?> values)
     {
         for (int i = 0; i < fields.Count && i < values.Count; i++)
             if (!fields[i].Optional && string.IsNullOrWhiteSpace(values[i])) return i;
         return -1;
+    }
+
+    /// <summary>
+    /// Quello che si è scritto mentre il messaggio finale stava partendo: se è cambiato un campo solo, è l'inizio del prossimo nominativo
+    /// (in coda a quello che c'era, o al suo posto se era selezionato). "" se niente è cambiato, null se la riga è di un'altra stazione.
+    /// </summary>
+    public static string? TypedAhead(IReadOnlyList<string> before, IReadOnlyList<string> now)
+    {
+        if (before.Count != now.Count) return null;
+        string res = ""; int changed = 0;
+        for (int i = 0; i < now.Count; i++)
+        {
+            if (before[i] == now[i]) continue;
+            if (++changed > 1) return null;
+            res = now[i].StartsWith(before[i], StringComparison.Ordinal) ? now[i][before[i].Length..] : now[i];
+        }
+        return res;
     }
 
     /// <summary>
@@ -66,6 +87,14 @@ public static class EntryLine
         return i < 0 ? rst : rst + text[i..];
     }
 
+    /// <summary>Ripetizione a chi chiede «NR?»: il progressivo del QSO, o il resto dello scambio nei contest senza («Ripeto 123 a DL1ABC»).</summary>
+    public static string RepeatLabel(ScoringEngine engine, Qso q)
+    {
+        var p = engine.SentExchangeParts(q.SentNr, q.Mode);
+        var nr = p.FirstOrDefault(x => x.Kind == "serial").Text ?? string.Join(" ", p.Where(x => x.Kind != "rst").Select(x => x.Text));
+        return $"Ripeto {(nr.Length > 0 ? nr : q.SentRst)} a {q.Call}";
+    }
+
     /// <summary>
     /// Banda per il log e per la finestra. Con la frequenza fuori da tutte le bande vale la più vicina (entro il 5 %), altrimenti
     /// l'ultima buona: chi registra deve avvisare (<see cref="Band.FromKHz"/> nullo).
@@ -78,6 +107,17 @@ public static class EntryLine
         var near = Band.All.OrderBy(x => Off(x, khz)).First();
         return Off(near, khz) <= khz * 0.05 ? near.Name : last;
     }
+
+    // ------------------------------------------------------------------ zona o sigla dell'associazione (IARU HF)
+    /// <summary>Il valore resta com'è scritto: è la sigla di un'associazione (DARC, AC), non un numero abbreviato.</summary>
+    public static bool IsSociety(ExchangeField f, string v) => f.Hq && v.Length > 0 && !v.Any(char.IsDigit);
+
+    /// <summary>Zona ITU 1–90, o la sigla dell'associazione dove è ammessa (DARC, AC, R1).</summary>
+    public static bool ValidItuZone(ExchangeField f, string v) =>
+        f.Hq && v.Length > 0 && char.IsLetter(v[0]) && v.All(char.IsLetterOrDigit) || int.TryParse(v, out var z) && z is >= 1 and <= 90;
+
+    /// <summary>Stazione di un'associazione (DA0HQ, TM0HQ): manda la sigla, quindi non si propone nessuna zona.</summary>
+    public static bool SendsSociety(ExchangeField f, string call) => f.Hq && call.Trim().EndsWith("HQ", StringComparison.OrdinalIgnoreCase);
 
     // ------------------------------------------------------------------ call history
     /// <summary>
@@ -94,7 +134,9 @@ public static class EntryLine
             if (h.TryGetValue(col, out var v)) return v.Trim().ToUpperInvariant();
             return h.FirstOrDefault(kv => kv.Key.Equals(col, StringComparison.OrdinalIgnoreCase)).Value?.Trim().ToUpperInvariant() ?? "";
         }
-        bool Ok(ExchangeField f, string v) => v.Length > 0 && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false);
+        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List)
+            || f.ListWarnOnly && f.Kind != "qth"   // QSO party: una stazione del posto ha «TX» nella call history ma manda la contea
+            || valid == null || valid(f.List!, v) || valid(f.List!, f.Canonical(v)));
         bool exch1 = false;
         for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < fields.Count; i++)
@@ -103,9 +145,8 @@ public static class EntryLine
                 if (res[i].Length > 0 || f.Kind is "rst" or "serial") continue;
                 if (pass == 0)
                 {
-                    res[i] = Get(f.Kind) is { Length: > 0 } k ? k : Get(f.Id);
-                    foreach (var c in res[i].Length > 0 ? Array.Empty<string>() : Columns(f))
-                        if (Get(c) is var v && Ok(f, v)) { res[i] = v; break; }
+                    foreach (var c in Columns(f).Prepend(f.Id).Prepend(f.Kind))
+                        if (Get(c) is var v && Ok(f, v)) { res[i] = f.Kind == "locator4" ? v[..4] : v; break; }
                 }
                 // orari, temperature e simili cambiano da un QSO all'altro; nome e QTH hanno le loro colonne
                 else if (!exch1 && f.Kind is "text" or "section" or "state" or "qth" or "province" or "asc" or "number" or "power" or "year"
@@ -120,6 +161,7 @@ public static class EntryLine
         { Kind: "state" or "qth" or "province" } => new[] { "State", "Sect" },
         { Kind: "power" } => new[] { "Power" },
         { Id: "chk" } => new[] { "CK" },
+        { Kind: "locator" or "locator4" } => new[] { "Loc1", "Grid", "Locator" },
         _ => Array.Empty<string>(),
     };
 

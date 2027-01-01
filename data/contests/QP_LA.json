@@ -142,6 +142,7 @@
  "logFormat": "cabrillo",
  "notes": "Scambio: RS(T) + parrocchia (LA), stato/provincia/paese (gli altri; qui \"I\" non è previsto: si invia il paese). 2 punti in fonia, 4 in CW e digitale. Fuori LA si lavorano solo stazioni LA; moltiplicatori le 64 parrocchie per banda e modo. Stazioni LA: parrocchie + stati (LA esclusa) + 13 province + DXCC, per banda e modo. Bonus 100 punti una volta sola per N5LCC. Approssimazione: CW e digitale sono lo stesso \"modo\" (un solo QSO e un solo moltiplicatore per banda), qui sono separati. Non modellati: rover che cambiano parrocchia, linee di parrocchia, 50 punti per parrocchia dei rover. Il regolamento in linea riporta ancora le date del 2025 (DA VERIFICARE per l’anno in corso). Nome Cabrillo non indicato: nome standard WWROF.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "LAQP Rules, https://laqp.louisianacontestclub.org/laqso-rules-htm/ (rev. 27-03-2025, date dell'edizione 2025), verificato il 2026-12-20",
   "forbidden": [
    {

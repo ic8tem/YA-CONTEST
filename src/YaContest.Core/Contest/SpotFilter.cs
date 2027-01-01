@@ -46,6 +46,10 @@ public sealed class SpotFilter
         return true;
     }
 
+    /// <summary>Nominativo sentito dallo skimmer: chi chiama CQ e i beacon entrano sempre nella band map; chi risponde a un altro solo se
+    /// richiesto, con una scelta per l'HF e una per il VHF.</summary>
+    public static bool SkimmerShows(bool calling, bool beacon, bool vhf, bool inQsoHf, bool inQsoVhf) => calling || beacon || (vhf ? inQsoVhf : inQsoHf);
+
     // ---------- salvataggio nelle impostazioni ("rbn,kst") ----------
 
     public static string Key(SpotSource s) => s switch { SpotSource.Cluster => "cluster", SpotSource.Rbn => "rbn", SpotSource.Skimmer => "skimmer", SpotSource.Log => "log", _ => "kst" };

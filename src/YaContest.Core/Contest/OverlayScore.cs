@@ -40,7 +40,9 @@ public static class OverlayScore
     {
         if (def.Rules?.Categories is not { Count: > 0 } cats || string.IsNullOrWhiteSpace(cabrilloCategory)) return null;
         var words = cabrilloCategory.ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
-        return cats.FirstOrDefault(c => !string.IsNullOrEmpty(c.Overlay) && c.MaxOperatingHours is > 0 && words.Contains(c.Overlay!.ToUpperInvariant()));
+        bool multi = words.Any(w => w.StartsWith("MULTI", StringComparison.Ordinal));   // gli overlay dei singoli operatori non valgono per i multi
+        return cats.FirstOrDefault(c => !string.IsNullOrEmpty(c.Overlay) && c.MaxOperatingHours is > 0 && words.Contains(c.Overlay!.ToUpperInvariant())
+            && !(multi && c.Operator?.StartsWith("SINGLE", StringComparison.OrdinalIgnoreCase) == true));
     }
 
     /// <summary>
@@ -55,12 +57,7 @@ public static class OverlayScore
         var def = engine.Def;
         var ovl = DeclaredHourOverlay(def, cabrilloCategory);
         if (ovl == null) return null;
-        var lim = TimeLimits.For(def, cabrilloCategory);
-        lim.MaxOperatingHours = ovl.MaxOperatingHours;
-        var off = ovl.MinOffTimeMinutes ?? def.Rules?.Timing?.MinOffTimeMinutes;
-        lim.MinOffFromRules = off != null;
-        lim.MinOffMinutes = off ?? TimeLimits.DefaultMinOffMinutes;
-        lim.MaxOffPeriods = ovl.MaxOffPeriods; lim.MaxOperatingPeriods = ovl.MaxOperatingPeriods;
+        var lim = TimeLimits.For(def, cabrilloCategory);   // ore e pause sono già quelle dell'overlay
         lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;
         var qtcList = qtcs?.ToList() ?? new List<Qtc>();
         // contest finito: l'ora attuale non conta, conta solo dove stanno i QSO
@@ -77,9 +74,9 @@ public static class OverlayScore
     }
 
     /// <summary>Copia dei dati del QSO (non dei campi calcolati): il punteggio dell'overlay non tocca il log.</summary>
-    static Qso Copy(Qso q) => new()
+    internal static Qso Copy(Qso q) => new()
     {
         Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch,
-        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Comment = q.Comment, Station = q.Station,
+        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Comment = q.Comment, Station = q.Station, XQso = q.XQso,
     };
 }

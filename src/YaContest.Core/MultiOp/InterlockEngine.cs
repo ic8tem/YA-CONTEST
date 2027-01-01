@@ -24,8 +24,15 @@ public sealed record TxDecision(bool Allowed, string Reason = "", DateTime? Retr
 {
     /// <summary>Avviso non bloccante (es. stazione mult senza sapere se il corrispondente è un nuovo moltiplicatore).</summary>
     public string Warning { get; init; } = "";
+    /// <summary>Che cosa la ferma; con <see cref="TxBlock.Signal"/> anche chi trasmette e su che banda.</summary>
+    public TxBlock Block { get; init; }
+    public string By { get; init; } = "";
+    public string ByBand { get; init; } = "";
+
+    internal static TxDecision Busy(string reason, TxLease by) => new(false, reason) { Block = TxBlock.Signal, By = by.Station, ByBand = by.Band };
+    internal static TxDecision Rule(TxBlock block, string reason, DateTime? retryAt = null) => new(false, reason, retryAt) { Block = block };
     public static TxDecision Ok(string warning = "") => new(true) { Warning = warning };
-    public static TxDecision Deny(string reason, DateTime? retryAt = null) => new(false, reason, retryAt);
+    public static TxDecision Deny(string reason, DateTime? retryAt = null) => new(false, reason, retryAt) { Block = TxBlock.Other };
 }
 
 /// <summary>Tipo di violazione trovata a posteriori sul log.</summary>
@@ -69,7 +76,7 @@ public static class InterlockEngine
     static bool SameBand(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>CW, fonia o digitale: è così che i regolamenti contano i modi. Modo non noto = uguale.</summary>
-    static bool SameMode(Mode? a, Mode? b) => a == null || b == null || Group(a.Value) == Group(b.Value);
+    internal static bool SameMode(Mode? a, Mode? b) => a == null || b == null || Group(a.Value) == Group(b.Value);
     static string Group(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "fonia", _ => "digitale" };
 
     /// <summary>Stessa banda (e stesso modo, dove il cambio di modo conta come quello di banda): nessun cambio.</summary>
@@ -91,7 +98,7 @@ public static class InterlockEngine
 
         // un segnale per banda (o per banda e modo)
         if (rules.OneSignalPerBand && busy.FirstOrDefault(o => SameBand(o.Band, band) && (!rules.SignalPerMode || SameMode(o.Mode, req.Mode))) is { } sameBand)
-            return TxDecision.Deny($"Interlock: {sameBand.Station} sta trasmettendo sui {band}" + (rules.SignalPerMode && req.Mode is { } rm ? $" in {Group(rm)}" : ""));
+            return TxDecision.Busy($"Interlock: {sameBand.Station} sta trasmettendo sui {band}" + (rules.SignalPerMode && req.Mode is { } rm ? $" in {Group(rm)}" : ""), sameBand);
         if (rules.Category == InterlockCategory.Unlimited) return TxDecision.Ok();
 
         if (rules.Category == InterlockCategory.MultiTwo && rules.MaxTransmitters > 0 && (req.Tx < 1 || req.Tx > rules.MaxTransmitters))
@@ -102,9 +109,9 @@ public static class InterlockEngine
 
         // lo stesso trasmettitore è già in uso da un'altra stazione (MS: tutte le stazioni run sono un solo trasmettitore)
         if (!(role == TxRole.Mult && rules.SeveralMultStations) && busy.FirstOrDefault(o => rules.TxGroupOf(o.Tx) == group) is { } sameTx)
-            return TxDecision.Deny($"Interlock: {sameTx.Station} sta trasmettendo" + (rules.Category == InterlockCategory.MultiTwo ? $" (TX{group})" : ""));
+            return TxDecision.Busy($"Interlock: {sameTx.Station} sta trasmettendo" + (rules.Category == InterlockCategory.MultiTwo ? $" (TX{group})" : ""), sameTx);
         if (rules.MaxSignals > 0 && busy.Count >= rules.MaxSignals)
-            return TxDecision.Deny($"Interlock: già {busy.Count} segnali in aria ({string.Join(", ", busy.Select(b => b.Station))})");
+            return TxDecision.Busy($"Interlock: già {busy.Count} segnali in aria ({string.Join(", ", busy.Select(b => b.Station))})", busy[0]);
 
         string warning = "";
         if (role == TxRole.Mult)
@@ -113,10 +120,10 @@ public static class InterlockEngine
             var run = busy.FirstOrDefault(o => rules.RoleOf(o.Tx) == TxRole.Run);
             var runBand = run?.Band ?? BandState(rules, log, 1, nowUtc)?.Band ?? "";
             if (runBand.Length > 0 && SameBand(runBand, band))
-                return TxDecision.Deny($"Stazione mult: i {band} sono la banda della run, usare un'altra banda");
+                return TxDecision.Rule(TxBlock.RunBand, $"Stazione mult: i {band} sono la banda della run, usare un'altra banda");
             if (rules.MultStationOnlyNewMults)
             {
-                if (req.IsNewMult == false) return TxDecision.Deny("Stazione mult: solo per nuovi moltiplicatori");
+                if (req.IsNewMult == false) return TxDecision.Rule(TxBlock.OnlyNewMults, "Stazione mult: solo per nuovi moltiplicatori");
                 if (req.IsNewMult == null) warning = "Stazione mult: collegare solo nuovi moltiplicatori";
             }
         }
@@ -131,13 +138,13 @@ public static class InterlockEngine
             if (minTime && nowUtc < st.BandSinceUtc + rules.MinTimeOnBand)
             {
                 var next = st.BandSinceUtc + rules.MinTimeOnBand;
-                return TxDecision.Deny($"Regola dei {rules.MinTimeOnBand.TotalMinutes:0} minuti: {who} è sui {Place(rules, st.Band, st.Mode)} dalle {Hm(st.BandSinceUtc)}, " +
+                return TxDecision.Rule(TxBlock.MinTime, $"Regola dei {rules.MinTimeOnBand.TotalMinutes:0} minuti: {who} è sui {Place(rules, st.Band, st.Mode)} dalle {Hm(st.BandSinceUtc)}, " +
                                        $"prossimo {change} alle {Hm(next)}", next);
             }
             if (rules.MaxBandChangesPerClockHour > 0 && st.ChangesThisHour >= rules.MaxBandChangesPerClockHour)
             {
                 var next = ClockHour(nowUtc).AddHours(1);
-                return TxDecision.Deny($"{(rules.Category == InterlockCategory.MultiTwo ? "M2: " : "")}{who} ha già fatto " +
+                return TxDecision.Rule(TxBlock.BandChanges, $"{(rules.Category == InterlockCategory.MultiTwo ? "M2: " : "")}{who} ha già fatto " +
                                        $"{st.ChangesThisHour} cambi di banda su {rules.MaxBandChangesPerClockHour} in quest'ora, prossimo cambio alle {Hm(next)}", next);
             }
         }

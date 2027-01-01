@@ -66,8 +66,14 @@ public sealed record InterlockRules
     /// <summary>Cambi di banda massimi per trasmettitore in un'ora d'orologio (hh:00-hh:59). 0 = nessun limite.</summary>
     public int MaxBandChangesPerClockHour { get; init; }
 
+    /// <summary>Categoria a un operatore: più PC o più radio, ma una persona sola.</summary>
+    public bool SingleOperator { get; init; }
+
     /// <summary>Riferimento al regolamento e ipotesi fatte nell'interpretarlo.</summary>
     public string Source { get; init; } = "";
+
+    /// <summary>Due segnali nello stesso log (run e mult, o TX1 e TX2): per ogni QSO va detto chi l'ha fatto, e il Cabrillo ha la colonna del trasmettitore.</summary>
+    public bool LogsTransmitter => Category == InterlockCategory.MultiTwo || MultStationAllowed;
 
     /// <summary>Gruppo di trasmettitore (la "chiave" su cui si contano i cambi di banda) per un numero di Radio del log.</summary>
     public int TxGroupOf(int radio) => Category switch

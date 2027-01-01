@@ -165,6 +165,7 @@
  "score": "pointsTimesMults",
  "notes": "Tutti lavorano tutti. Scambio: stazioni dell'Unione Europea RST + codice della regione UE (2 lettere + 2 cifre, es. IT06 Campania; scrivilo in Stazione › Sezione; elenco di 275 regioni nel regolamento, punto 7); tutte le altre RST + zona ITU. Punti, stazioni UE: stesso paese 2, altro paese UE 10, paese non UE dello stesso continente 3, altro continente 5. Stazioni non UE: con l'UE 10, stesso paese 2, stesso continente 3, altro continente 5. Moltiplicatori per banda: regioni UE + paesi (elenco DXCC + WAE, più IG9/IH9). La stessa stazione si può lavorare in CW e in SSB sulla stessa banda, ma vale come moltiplicatore una volta sola per banda. Punteggio: punti × (regioni + paesi). Log Cabrillo 3.0 entro 7 giorni; per la Top 3 servono le frequenze esatte (CAT); i multi-single aggiungono in coda alla riga QSO 0 = RUN, 1 = MULT.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "EU DX Contest rules, 6ª edizione (6-7 febbraio 2027), https://www.eudx-contest.com/rules/, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

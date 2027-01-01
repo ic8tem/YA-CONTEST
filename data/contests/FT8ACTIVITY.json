@@ -65,6 +65,7 @@
  "logFormat": "adif",
  "notes": "Gara «aperta» di YO2KQT (QSO Banat Association) per promuovere FT8/FT4 su 2 m, 70 cm e 23 cm. Frequenze: 2 m FT8 144,174, FT4 144,170 MHz; 70 cm FT8 432,174, FT4 432,170 MHz; 23 cm FT8 o qualsiasi altro modo digitale. Ogni turno (una banda, un mercoledì, 17–21 UTC) è una gara a sé. Scambio: nominativo e quadrato a 4 caratteri (es. JN70). Punti: 1 per nominativo diverso collegato, qualunque sia il modo (FT8 o FT4: stessa stazione una volta sola); moltiplicatori: quadrati diversi nel turno; punteggio = punti × quadrati. I doppi non sono penalizzati, solo non contati. Usare l'FT8 standard, NON la modalità VHF Contest; vietati i segnali multipli simultanei (fox mode e simili). DX cluster ammessi in ogni categoria, self-spot vietato; ON4KST solo per gli sked (vietato completare il QSO in chat: «mi servono solo i roger», «sei a -19 dB»…). QSO validati con i log ricevuti; un nominativo che compare in un solo log è «unico» e può richiedere prove (ALL.TXT). Classifiche per turno, generale (migliori risultati) e finale dopo il 20 dicembre, per categoria/banda e per DXCC; diplomi al primo di ogni categoria/banda e paese.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "FT8 Activity Rules, https://ft8activity.eu/rules/ (letto con Chromium), Log Upload https://ft8activity.eu/privacy-policy/, calendario https://ft8activity.eu/events/, verificato il 2026-12-21",
   "forbidden": [
    {

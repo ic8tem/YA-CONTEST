@@ -258,6 +258,7 @@
  "logFormat": "cabrillo",
  "notes": "Tutti lavorano tutti. Scambio: RS(T) + progressivo da 1 (unico su tutte le bande); le stazioni UK/EI (G, GD, GI, GJ, GM, GU, GW, EI) aggiungono il codice di distretto di 2 lettere (155 codici: i 129 distretti RSGB + 26 contee irlandesi, elenco ukei_districts). Nel Cabrillo i DX mettono '--' al posto del distretto (il programma lo invia; nel ricevuto dei DX il '--' non viene scritto). Se l'altro non passa il numero si logga 0. Punti (80/40 m e, tra parentesi, 20/15/10 m): UK/EI con Europa (UK/EI compresi) 4 (2), con DX extraeuropei 8 (4), doppi tra 01:00 e 04:59 UTC; europei con UK/EI 4 (2), con Europa 2 (1), con DX 4 (2); extraeuropei con UK/EI 8 (4), con Europa 4 (2), con DX 2 (1). Moltiplicatori per banda: paesi DXCC esclusi quelli UK/EI + distretti UK/EI (i QSO con UK/EI valgono solo come distretto). Punteggio: punti × moltiplicatori. Vietato l'autospot. Log Cabrillo con frequenze al kHz sul robot UKEICC entro 24 ore. Russia e Bielorussia non possono partecipare (i QSO con loro valgono).",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "UK/EI DX Contests – 2026 Rules (UKEICC), https://www.ukeicc.com/dx-contest-rules.php, verificato il 2026-12-20",
   "forbidden": [
    {

@@ -3,6 +3,7 @@
 // regola dei 10 minuti e cambi di banda, progressivi che crescono, QSO non ammessi, segmenti, scadenza d'invio.
 // Sono avvisi per l'operatore: il log resta com'è e lo giudica il log checker dell'organizzatore.
 using YaContest.Core.Model;
+using YaContest.Core.MultiOp;
 
 namespace YaContest.Core.Contest;
 
@@ -24,13 +25,15 @@ public static class RulesChecker
                 if (string.IsNullOrEmpty(f)) continue;
                 if (f.ToUpperInvariant().Split('|').Any(words.Contains)) n += 2; else n -= 1;
             }
+            // categorie a tempo senza CATEGORY-TIME nella definizione («12 ore», con il solo limite): «12-HOURS» le indica lo stesso
+            if (string.IsNullOrEmpty(c.Time) && c.MaxOperatingHours is double h && (words.Contains($"{h:0}-HOURS") || words.Contains($"{h:0}H"))) n += 2;
             if (words.Contains(c.Id.ToUpperInvariant())) n += 5;
             // sezioni con spazi nel nome (robot HRS: «Single 144 HP»): conta la stringa intera
             else if (c.Id.Contains(' ') && (" " + cabrilloCategory.ToUpperInvariant() + " ").Contains(" " + c.Id.ToUpperInvariant() + " ")) n += 5;
             return n;
         }
         var best = cats.OrderByDescending(Score).First();
-        return Score(best) > 0 ? best : null;
+        return Score(best) > 0 || words.Contains(best.Id.ToUpperInvariant()) ? best : null;
     }
 
     /// <summary>Ore d'orologio che contano nella categoria scelta (null = tutte).</summary>
@@ -56,38 +59,50 @@ public static class RulesChecker
         return (minutes / 60.0, breaks);
     }
 
+    /// <summary>I QSO di ogni trasmettitore, in ordine di tempo: run e mult, TX1 e TX2 hanno tempi e cambi di banda ciascuno per conto suo.</summary>
+    static IEnumerable<IGrouping<int, Qso>> PerTx(IEnumerable<Qso> log, InterlockRules? rules) => log.OrderBy(q => q.TimeUtc).GroupBy(q => rules?.TxGroupOf(q.Radio) ?? 1);
+
+    /// <summary>Stessa banda, e stesso modo dove la definizione conta anche i cambi di modo (EUHFC, IARU HF multi, LZ DX multi).</summary>
+    static bool SameSlot(Qso a, Qso b, InterlockRules? rules) => a.Band == b.Band && (rules?.ModeIsChange != true || InterlockEngine.SameMode(a.Mode, b.Mode));
+
     /// <summary>Violazioni della regola dei 10 minuti: QSO su un'altra banda prima di 10 minuti dal primo QSO sulla banda corrente.</summary>
-    public static List<Qso> TenMinuteViolations(IReadOnlyList<Qso> log)
+    /// <param name="rules">Regole della categoria (trasmettitori, minuti, stazione mult libera); null = un solo trasmettitore e 10 minuti.</param>
+    public static List<Qso> TenMinuteViolations(IReadOnlyList<Qso> log, InterlockRules? rules = null)
     {
         var bad = new List<Qso>();
-        string? band = null; DateTime since = DateTime.MinValue;
-        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        var min = rules?.MinTimeOnBand ?? TimeSpan.FromMinutes(10);
+        foreach (var tx in PerTx(log, rules))
         {
-            if (band == null) { band = q.Band; since = q.TimeUtc; continue; }
-            if (q.Band == band) continue;
-            if ((q.TimeUtc - since).TotalMinutes < 10) bad.Add(q);
-            else { band = q.Band; since = q.TimeUtc; }
+            if (rules is { MinTimeAppliesToMult: false } && rules.RoleOf(tx.Key) == TxRole.Mult) continue;
+            Qso? first = null;   // primo QSO sulla banda corrente
+            foreach (var q in tx)
+            {
+                if (first != null && SameSlot(first, q, rules)) continue;
+                if (first != null && q.TimeUtc - first.TimeUtc < min) bad.Add(q);
+                else first = q;
+            }
         }
-        return bad;
+        return bad.OrderBy(q => q.TimeUtc).ToList();
     }
 
-    /// <summary>Ore d'orologio con più cambi di banda di <paramref name="max"/>.</summary>
-    public static List<(DateTime Hour, int Changes)> BandChangesOver(IReadOnlyList<Qso> log, int max)
+    /// <summary>Ore d'orologio in cui un trasmettitore ha più cambi di banda di <paramref name="max"/>; banda e modo cambiati insieme sono un cambio solo.</summary>
+    public static List<(DateTime Hour, int Changes, int Tx)> BandChangesOver(IReadOnlyList<Qso> log, int max, InterlockRules? rules = null)
     {
-        var res = new List<(DateTime, int)>();
-        string? band = null;
-        var perHour = new Dictionary<DateTime, int>();
-        foreach (var q in log.OrderBy(q => q.TimeUtc))
+        var perHour = new Dictionary<(DateTime Hour, int Tx), int>();
+        foreach (var tx in PerTx(log, rules))
         {
-            if (band != null && q.Band != band)
+            Qso? prev = null;
+            foreach (var q in tx)
             {
-                var h = new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc);
-                perHour[h] = perHour.GetValueOrDefault(h) + 1;
+                if (prev != null && !SameSlot(prev, q, rules))
+                {
+                    var k = (new DateTime(q.TimeUtc.Year, q.TimeUtc.Month, q.TimeUtc.Day, q.TimeUtc.Hour, 0, 0, DateTimeKind.Utc), tx.Key);
+                    perHour[k] = perHour.GetValueOrDefault(k) + 1;
+                }
+                prev = q;
             }
-            band = q.Band;
         }
-        foreach (var (h, n) in perHour.OrderBy(k => k.Key)) if (n > max) res.Add((h, n));
-        return res;
+        return perHour.Where(k => k.Value > max).OrderBy(k => k.Key).Select(k => (k.Key.Hour, k.Value, k.Key.Tx)).ToList();
     }
 
     /// <summary>Progressivi ricevuti che non crescono, per nominativo. <paramref name="serialIndex"/> dà la posizione del
@@ -224,16 +239,19 @@ public static class RulesChecker
             if (par.Count > 0) Add($"Singolo operatore: {par.Count} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {string.Join(", ", par.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.", true, par, "Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta");
         }
 
-        // multi-operatore
-        if (cat?.TenMinuteRule == true)
+        // tempi sulla banda e cambi di banda, per trasmettitore (run e mult, TX1 e TX2)
+        var tx = cat == null ? null : InterlockDefinition.For(def, cabrilloCategory, cat);
+        if (tx != null && tx.MinTimeOnBand > TimeSpan.Zero)
         {
-            var ten = TenMinuteViolations(valid);
-            Add(ten.Count == 0 ? "Regola dei 10 minuti rispettata." : $"Regola dei 10 minuti: {ten.Count} QSO su un'altra banda prima dei 10 minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).", ten.Count > 0, ten, "Regola dei 10 minuti: cambio di banda troppo presto");
+            var ten = TenMinuteViolations(valid, tx);
+            var rule = $"Regola dei {tx.MinTimeOnBand.TotalMinutes:0} minuti";
+            Add(ten.Count == 0 ? rule + " rispettata." : $"{rule}: {ten.Count} QSO su un'altra banda{(tx.ModeIsChange ? " o in un altro modo" : "")} prima dei {tx.MinTimeOnBand.TotalMinutes:0} minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).", ten.Count > 0, ten, rule + $": cambio di banda{(tx.ModeIsChange ? " o di modo" : "")} troppo presto");
         }
-        if (cat?.MaxBandChangesPerHour is int mx)
+        if (tx != null && tx.MaxBandChangesPerClockHour is > 0 and var mx)
         {
-            var over = BandChangesOver(valid, mx);
-            Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h: {o.Changes}"))}).", over.Count > 0);
+            var over = BandChangesOver(valid, mx, tx);
+            var what = tx.ModeIsChange ? "di banda e di modo" : "di banda";
+            Add(over.Count == 0 ? $"Cambi {what} entro {mx} all'ora." : $"Più di {mx} cambi {what} in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h{(tx.LogsTransmitter ? $" TX{o.Tx}" : "")}: {o.Changes}"))}).", over.Count > 0);
         }
 
         // scambio

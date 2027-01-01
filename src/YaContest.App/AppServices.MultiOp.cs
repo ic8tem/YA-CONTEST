@@ -1,7 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Multi-operatore: QTC del WAE condivisi, regole di trasmissione dalla definizione del contest, messaggi in coda.
 using YaContest.Core.Contest;
-using YaContest.Core.Export;
+using YaContest.Core.Model;
 using YaContest.Core.MultiOp;
 
 namespace YaContest.App;
@@ -15,21 +15,46 @@ public sealed partial class AppServices
     /// <summary>Regole di trasmissione secondo la categoria scelta nella definizione del contest.</summary>
     public static InterlockRules RulesForContest(ContestDefinition def, string category) => InterlockDefinition.For(def, category);
 
-    /// <summary>Per la finestra Impostazioni › Rete, che conosce solo la sigla: la definizione si rilegge dal disco (prima quella dell'utente).</summary>
-    public static InterlockRules RulesForContest(string id, string cabrillo, ContestCategory c)
+    // ------------------------------------------------------------------ «TX VIETATO»
+    /// <summary>La regola vieta a questa postazione di trasmettere sulla banda e nel modo in cui è; null = si può.</summary>
+    public TxBan? Ban { get; private set; }
+    (string Band, YaContest.Core.Model.Mode Mode) _banAt;
+
+    /// <summary>Una volta al secondo.</summary>
+    void MultiOpTick()
     {
-        var def = new[] { Path.Combine(Settings.ConfigDir, "contest"), Path.Combine(AppContext.BaseDirectory, "data", "contests") }
-            .Select(d => Path.Combine(d, id + ".json")).Where(File.Exists)
-            .Select(f => { try { return ContestDefinition.FromJson(File.ReadAllText(f)); } catch (Exception) { return null; } })
-            .FirstOrDefault(d => d != null) ?? new ContestDefinition { Id = id, Cabrillo = cabrillo };
-        return InterlockDefinition.For(def, string.Join(" ", c.Operator, c.Assisted, c.Band, c.Power, c.Mode, c.Transmitter, c.Station, c.Overlay, c.Time));
+        if (_link != null) UpdateTxBan();
+    }
+
+    /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
+    public void RadioMoved() { if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
+
+    void UpdateTxBan()
+    {
+        _banAt = (_w.CurrentBand, _w.CurrentMode);
+        Ban = _link is { } l ? TxBan.From(l.Rules, l.Check(_banAt.Band, _s.MultiOpTx, MultNow(), _banAt.Mode), _banAt.Band, _banAt.Mode) : null;
+        _w.ShowTxBan(_s.TxBanBanner ? Ban : null);
+    }
+
+    /// <summary>Stazione mult: il nominativo nel campo è un moltiplicatore nuovo? Null = campo vuoto, o questa è la run.</summary>
+    bool? MultNow() => _s.MultiOpTx == 2 && _w.EntryCall.Length >= 3 && _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
+
+    /// <summary>Tastiera CW o RTTY aperta prima di cambiare banda: il permesso era di quella di prima.</summary>
+    bool TypingBanned()
+    {
+        if (Ban is not { BreaksRule: true } b) return false;
+        _w.Toast("TX vietato: " + b.Text(DateTime.UtcNow));
+        return true;
     }
 
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
+    /// <summary>Nome dell'altra postazione che ha registrato il QSO; null se è di questa o non si sa.</summary>
+    public string? OtherStationOf(Qso q) => _link is { } l && l.Log.GidOf(q.Id) is { } g && l.Log.Get(g)?.Origin is { Length: > 0 } o && !o.Equals(l.Log.Station, StringComparison.OrdinalIgnoreCase) ? o : null;
+
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;
-        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, s.AddQtc, s.UpdateQtc, s.DeleteQtc);
+        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)));
         share.Start();
         _qtcSession = s;
         s.Changed += QtcsChanged;   // salvati, corretti, cancellati, importati o annullati: ogni strada passa di qui

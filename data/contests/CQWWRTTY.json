@@ -130,6 +130,7 @@
  ],
  "dupe": "band",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "2026 CQ World-Wide RTTY DX Contest rules, https://www.cqwwrtty.com/rules.htm, verificato il 2026-12-20",
   "timing": {
    "durationHours": 48,

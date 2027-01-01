@@ -77,6 +77,7 @@
  "logFormat": "cabrillo",
  "notes": "Solo FT8, 160–10 m senza WARC (sottobande consigliate x.090–x.100). Scambio: quadrato a 4 caratteri. Punti: stesso paese 1, stesso continente 2, altro continente 3; 5 punti con i soci YBDXPI di qualsiasi paese (elenco soci nella lista sezioni N1MM, non incluso). Moltiplicatori per banda: prefissi + entità DXCC. Punteggio: punti × moltiplicatori. Errori di nominativo/scambio, differenza d'orario oltre 1 minuto e NIL: niente punti né moltiplicatore. Log Cabrillo da WSJT-X, file nominativo.log, entro 7 giorni. Nome CONTEST: del Cabrillo non indicato nel regolamento (si usa quello di WSJT-X/UDC): YBDXPI da confermare.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "YBDXPI FT8 Contest Rules (edizione 2026, 7–8 novembre), https://contest.ybdxpi.net/ft8/rules/, verificato il 2026-12-20",
   "forbidden": [
    {

@@ -256,6 +256,7 @@ public class RealLogTests
         {
             "rst" => G("RCV"),
             "serial" => G("NR"),
+            "ituzone" when f.Hq => Text(),   // IARU HF: zona o sigla HQ
             "cqzone" or "ituzone" => G("ZN"),
             "locator" or "locator4" => G("GridSquare"),
             "power" => G("Power").Length > 0 ? G("Power") : G("Exchange1"),

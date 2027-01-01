@@ -56,7 +56,9 @@ public class UbaTests
         Assert.All(rules, c => Assert.Contains(c, ue, StringComparer.OrdinalIgnoreCase));
         // Sicilia: 3 punti e moltiplicatore UE «I» (non un paese a parte)
         var e = new ScoringEngine(Def(id), new StationInfo { Call = "K1AR" }, Cty);
-        var r = e.Score(new[] { Q("IT9ABC", "20", "599", "001"), Q("I2XYZ", "20", "599", "002"), Q("SV9ABC", "20", "599", "003"), Q("HB9ABC", "20", "599", "004") });
+        var log = new[] { Q("IT9ABC", "20", "599", "001"), Q("I2XYZ", "20", "599", "002"), Q("SV9ABC", "20", "599", "003"), Q("HB9ABC", "20", "599", "004") };
+        foreach (var q in log) q.Mode = id == "UBADXSSB" ? Mode.SSB : Mode.CW;
+        var r = e.Score(log);
         Assert.Equal(3 + 3 + 3 + 1, r.Points);
         Assert.Equal(2, r.Mults);   // I, SV9 (HB non è UE)
     }

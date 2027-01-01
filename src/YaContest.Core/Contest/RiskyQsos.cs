@@ -20,6 +20,9 @@ public static class RiskyQsos
     public static readonly HashSet<string> MultiZone = new(StringComparer.OrdinalIgnoreCase)
         { "K", "VE", "UA9", "VK", "BY", "PY", "LU", "CE", "JA", "ZL", "UN", "XE", "OA", "YB", "VU" };
 
+    /// <summary>Altri paesi con più zone ITU (Alaska 1–2, Groenlandia 5–75, Mongolia 32–33…).</summary>
+    static readonly HashSet<string> MultiZoneItu = new(StringComparer.OrdinalIgnoreCase) { "UA", "KL", "OX", "JT", "EX", "CP", "CE9" };
+
     static readonly string[] CqKeys = { "CQZone", "CQZ", "Zone", "CQ" };
     static readonly string[] ItuKeys = { "ITUZone", "ITUZ", "ITU" };
 
@@ -36,7 +39,7 @@ public static class RiskyQsos
                 foreach (var kv in history)
                     if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out var hz) && hz > 0) { source = "call history"; return hz; }
         var m = cty?.Lookup(call);
-        if (m == null || MultiZone.Contains(m.Entity.MainPrefix)) return null;
+        if (m == null || MultiZone.Contains(m.Entity.MainPrefix) || !cq && MultiZoneItu.Contains(m.Entity.MainPrefix)) return null;
         source = "cty.dat";
         int z = cq ? m.CqZone : m.ItuZone;
         return z > 0 ? z : null;
@@ -72,6 +75,7 @@ public static class RiskyQsos
         {
             var call = q.Call.Trim().ToUpperInvariant();
             var reasons = new List<string>();
+            if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
             int n = times[call];
             bool? known = null;
             if (inScp != null)
@@ -97,7 +101,7 @@ public static class RiskyQsos
                 for (int i = 0; i < fields.Count && i < q.RcvdExch.Length; i++)
                 {
                     bool cq = fields[i].Kind == "cqzone", itu = fields[i].Kind == "ituzone";
-                    if (!cq && !itu || !int.TryParse(q.RcvdExch[i], out var got)) continue;
+                    if (!cq && !itu || !int.TryParse(fields[i].Canonical(q.RcvdExch[i]), out var got)) continue;
                     if (!hDone) { h = history?.Invoke(call); hDone = true; }
                     if (ExpectedZone(call, cq, engine.Cty, h, out var from) is int exp && exp != got)
                         reasons.Add($"zona {(cq ? "CQ" : "ITU")} {got}, attesa {exp} ({from})");
@@ -107,7 +111,7 @@ public static class RiskyQsos
             {
                 var fs = engine.FieldsFor(call, q.RcvdExch);
                 for (int i = 0; i < fs.Count && i < q.RcvdExch.Length; i++)
-                    if (ex.TryGetValue(fs[i].Id, out var v) && !SameValue(q.RcvdExch[i], v))
+                    if (ex.TryGetValue(fs[i].Id, out var v) && !SameValue(fs[i].Canonical(q.RcvdExch[i]), fs[i].Canonical(v)))
                         reasons.Add($"{(fs[i].Label.Length > 0 ? fs[i].Label : fs[i].Id)} {q.RcvdExch[i]}, negli altri QSO {v}");
             }
             // VHF: distanza oltre il massimo plausibile per banda e modo (quasi sempre un locatore copiato male)
@@ -139,16 +143,16 @@ public static class RiskyQsos
         foreach (var g in valid.GroupBy(q => q.Call.Trim().ToUpperInvariant()).Where(g => g.Count() > 1))
         {
             if (g.Key.EndsWith("/M", StringComparison.Ordinal) || g.Key.EndsWith("/MM", StringComparison.Ordinal)) continue;   // chi si muove cambia scambio
-            var seen = new Dictionary<string, List<string>>();
+            var seen = new Dictionary<string, (ExchangeField F, List<string> L)>();
             foreach (var q in g)
             {
                 var fs = engine.FieldsFor(g.Key, q.RcvdExch);
                 for (int i = 0; i < fs.Count && i < q.RcvdExch.Length; i++)
-                    if (Constant(fs[i].Kind) && q.RcvdExch[i].Trim().Length > 0) { if (!seen.TryGetValue(fs[i].Id, out var l)) seen[fs[i].Id] = l = new(); l.Add(q.RcvdExch[i].Trim().ToUpperInvariant()); }
+                    if (Constant(fs[i].Kind) && q.RcvdExch[i].Trim().Length > 0) { if (!seen.TryGetValue(fs[i].Id, out var s)) seen[fs[i].Id] = s = (fs[i], new()); s.L.Add(q.RcvdExch[i].Trim().ToUpperInvariant()); }
             }
-            foreach (var (id, l) in seen)
+            foreach (var (id, (f, l)) in seen)
             {
-                if (l.All(v => SameValue(v, l[0]))) continue;
+                if (l.All(v => SameValue(f.Canonical(v), f.Canonical(l[0])))) continue;
                 var best = l.Select((v, i) => (v, i)).GroupBy(x => x.v).OrderByDescending(x => x.Count()).ThenByDescending(x => x.Max(y => y.i)).First().Key;
                 if (!res.TryGetValue(g.Key, out var d)) res[g.Key] = d = new(); d[id] = best;
             }

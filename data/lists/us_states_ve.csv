@@ -1,4 +1,4 @@
-# Stati USA + province canadesi (unione di us_states.csv e ve_provinces.csv), per ARRL DX, ARRL RTTY, CQ WW RTTY.
+# Stati USA + province canadesi (unione di us_states.csv e ve_provinces.csv), per ARRL DX, ARRL RTTY, CQ WW RTTY. Le sigle equivalenti (NF = NL) contano una volta sola: campo "same" nelle definizioni.
 code;name
 AL;Alabama
 AK;Alaska

@@ -67,6 +67,9 @@
    {
     "id": "prov",
     "kind": "province",
+    "same": {
+     "NF": "NL"
+    },
     "label": "Prov./Terr.",
     "list": "ve_provinces"
    }

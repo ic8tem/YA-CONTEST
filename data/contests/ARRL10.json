@@ -45,6 +45,9 @@
    {
     "id": "st",
     "kind": "state",
+    "same": {
+     "NL": "NF"
+    },
     "label": "Stato/Prov."
    }
   ],

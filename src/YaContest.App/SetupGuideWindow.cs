@@ -409,7 +409,7 @@ public sealed class SetupGuideWindow : Window
 
     void UpdatesPage()
     {
-        Say("Il programma può cercare da solo le versioni nuove, scaricarle e installarle quando lo chiudi, mai durante un contest. Log e impostazioni restano. Su Linux con il pacchetto .deb ci pensa il sistema, con i suoi aggiornamenti.");
+        Say("Il programma può cercare da solo le versioni nuove, scaricarle e installarle quando lo chiudi, mai durante un contest. Log e impostazioni restano. Su Linux, con un pacchetto installato, alla chiusura il sistema chiede la password.");
         var check = new CheckBox { Content = "Cerca da solo le versioni nuove", IsChecked = _s.AutoCheckAppUpdates };
         var auto = new CheckBox { Content = "Scaricale e installale quando chiudo il programma", IsChecked = _s.AppUpdateAuto, IsEnabled = _s.AutoCheckAppUpdates, Margin = new Thickness(24, 0, 0, 0) };
         check.IsCheckedChanged += (_, _) => { _s.AutoCheckAppUpdates = auto.IsEnabled = check.IsChecked == true; _s.Save(); Refresh(); };

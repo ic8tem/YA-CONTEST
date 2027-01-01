@@ -2169,7 +2169,8 @@ public sealed partial class AppServices : IDisposable
     void StartLink()
     {
         var session = _w.Session;
-        if (!_s.MultiOpEnabled || session == null) return;
+        if (!_s.MultiOpEnabled) return;
+        if (session == null) { _linkWaits = true; return; }   // il log non si è aperto: si parte col prossimo
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
         _linkWaits = session.ReadOnly; _notJoined = "";
         if (_linkWaits) return;

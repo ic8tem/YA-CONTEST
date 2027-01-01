@@ -35,6 +35,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool WorkDupes { get; set; } = true;
     /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
     public string IncompleteQso { get; set; } = "warn";
+    /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
+    public bool CatLostWarn { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;

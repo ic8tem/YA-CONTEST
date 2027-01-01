@@ -30,12 +30,12 @@ public sealed class TxAttempt
         _started.TrySetResult(false);
     }
 
-    /// <summary>Esc: vale come partito, perché il QSO l'operatore l'ha chiuso e il resto lo può dire lui.</summary>
+    /// <summary>Esc. Già in aria: il QSO l'operatore l'ha chiuso e il resto lo può dire lui. Ancora in coda: il corrispondente non ha sentito niente.</summary>
     public void Stop()
     {
-        if (Ended.IsCompleted || Started.IsCompleted && !Started.Result || Reason.Length > 0) return;
-        Stopped = true;
-        _started.TrySetResult(true);
+        if (Ended.IsCompleted || Reason.Length > 0) return;
+        if (_started.TrySetResult(false)) Reason = "fermato con Esc prima di partire";
+        else Stopped = true;
     }
 
     public void End()

@@ -78,9 +78,24 @@ public class EntryFlowTests
     {
         var t = new TxAttempt(); t.OnAir(); t.Stop(); t.Fail("il keyer CW non ha trasmesso"); t.End();
         Assert.True(await t.Started); Assert.Equal("DL1ABC: messaggio fermato, il QSO è nel log", t.AfterLog("DL1ABC"));
-        var early = new TxAttempt(); early.Stop(); early.End(); Assert.True(await early.Started);   // Esc mentre si aspettava il permesso
+        var early = new TxAttempt(); early.Stop(); early.End(); Assert.False(await early.Started);  // Esc prima che partisse: nessuno l'ha sentito
+        Assert.Contains("fermato con Esc prima di partire", early.NotLogged("DL1ABC"));
         var denied = new TxAttempt(); denied.Fail("no"); denied.Stop(); denied.End(); Assert.False(await denied.Started);   // negato prima dell'Esc
         var done = new TxAttempt(); done.OnAir(); done.End(); done.Stop(); Assert.Null(done.AfterLog("DL1ABC"));
+    }
+
+    [Fact]
+    public async Task Messaggio_AFSK_in_coda_il_QSO_segue_il_suo_turno()
+    {
+        var q = new YaContest.Radio.Keying.TxQueue<TxAttempt>();
+        TxAttempt call = new(), tu = new(), cq = new();
+        Assert.True(q.Enter(call)); call.OnAir(); Assert.False(q.Enter(tu)); Assert.False(q.Enter(cq));
+        Assert.False(tu.Started.IsCompleted);                                  // aspetta: il QSO non è ancora nel log
+        call.End(); Assert.Same(tu, q.Next()); tu.OnAir(); Assert.True(await tu.Started); tu.End(); Assert.Null(tu.AfterLog("DL1ABC"));
+        Assert.False(cq.Started.IsCompleted);
+        foreach (var m in q.Clear()) { m.Stop(); m.End(); }                    // Esc svuota la coda
+        Assert.False(await cq.Started); Assert.True(cq.Ended.IsCompleted); Assert.StartsWith("⚠ DL1ABC non registrato", cq.NotLogged("DL1ABC"));
+        Assert.Null(q.Leave()); Assert.True(q.Enter(new TxAttempt()));
     }
 
     [Fact]

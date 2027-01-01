@@ -69,7 +69,7 @@ public static class InterlockEngine
     static bool SameBand(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>CW, fonia o digitale: è così che i regolamenti contano i modi. Modo non noto = uguale.</summary>
-    static bool SameMode(Mode? a, Mode? b) => a == null || b == null || Group(a.Value) == Group(b.Value);
+    internal static bool SameMode(Mode? a, Mode? b) => a == null || b == null || Group(a.Value) == Group(b.Value);
     static string Group(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "fonia", _ => "digitale" };
 
     /// <summary>Stessa banda (e stesso modo, dove il cambio di modo conta come quello di banda): nessun cambio.</summary>

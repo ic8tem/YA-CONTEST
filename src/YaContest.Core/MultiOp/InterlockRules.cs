@@ -69,6 +69,9 @@ public sealed record InterlockRules
     /// <summary>Riferimento al regolamento e ipotesi fatte nell'interpretarlo.</summary>
     public string Source { get; init; } = "";
 
+    /// <summary>Due segnali nello stesso log (run e mult, o TX1 e TX2): per ogni QSO va detto chi l'ha fatto, e il Cabrillo ha la colonna del trasmettitore.</summary>
+    public bool LogsTransmitter => Category == InterlockCategory.MultiTwo || MultStationAllowed;
+
     /// <summary>Gruppo di trasmettitore (la "chiave" su cui si contano i cambi di banda) per un numero di Radio del log.</summary>
     public int TxGroupOf(int radio) => Category switch
     {

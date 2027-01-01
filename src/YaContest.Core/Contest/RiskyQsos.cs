@@ -75,6 +75,7 @@ public static class RiskyQsos
         {
             var call = q.Call.Trim().ToUpperInvariant();
             var reasons = new List<string>();
+            if (q.NoCat) reasons.Add(NoCatReason);
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
             int n = times[call];
             bool? known = null;
@@ -122,8 +123,12 @@ public static class RiskyQsos
             if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
-        return res;
+        // un doppio fatto col CAT perso può essere un QSO buono sulla banda sbagliata
+        var dupes = log.Where(q => q.NoCat && q.IsDupe && !q.XQso).Select(q => new RiskyQso(q, new[] { NoCatReason, "doppio su questa banda" })).ToList();
+        return dupes.Count == 0 ? res : res.Concat(dupes).OrderBy(x => x.Q.TimeUtc).ToList();
     }
+
+    const string NoCatReason = "registrato col CAT perso: controlla banda e frequenza";
 
     static bool Constant(string kind) => kind is "cqzone" or "ituzone" or "province" or "section" or "state" or "asc" or "iota" or "locator" or "locator4";
     static bool SameValue(string a, string b)

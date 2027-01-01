@@ -385,7 +385,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
-    readonly CheckBox _autoRun, _clearQsy, _workDupes, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes;
+    readonly CheckBox _autoRun, _clearQsy, _workDupes, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -423,6 +423,8 @@ public sealed partial class RadioDialog : FormDialog
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
         _rigctld = Row("Indirizzo rigctld", Tb(s.RigctldHost));
         _hamlibPath = Row("Cartella di Hamlib", Tb(s.HamlibPath), "Vuoto = cerca libhamlib nella cartella del programma e nei percorsi standard.");
+        _catWarn = Row("Se il CAT cade", new CheckBox { IsChecked = s.CatLostWarn, Content = "Frequenza in rosso, conferma della banda al primo QSO e QSO segnati da rivedere" },
+            "Senza CAT il log continua con l'ultima frequenza letta. Al ritorno lo schermo si riallinea alla radio in ogni caso.");
         BuildRemoteSection(s, w);
         Section("Tasto Invio");
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
@@ -715,7 +717,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
-        _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true;
+        _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RemoteHost = (_rmHost.Text ?? "").Trim(); _s.RemoteControlPort = (int)(_rmCtl.Value ?? 0); _s.RemoteAudioPort = (int)(_rmAud.Value ?? 0);
@@ -976,7 +978,7 @@ public sealed class NetworkDialog : FormDialog
         string auto = "";
         if (contest != null)
         {
-            var r = AppServices.RulesForContest(contest.Id, contest.Cabrillo, YaContest.Core.Export.ContestCategory.Parse(s.Category));
+            var r = AppServices.RulesForContest(contest, (s.EdiSectionFor(contest.Id) + " " + s.Category).Trim());   // come all'avvio del collegamento
             auto = $" Per {contest.Name} con la categoria «{s.Category}»: {r.Name}.";
         }
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
@@ -1301,7 +1303,8 @@ public sealed class QsoEditDialog : FormDialog
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
     readonly TextBox? _rcvdExtra;
     readonly ComboBox _mode;
-    readonly CheckBox _xqso;
+    readonly ComboBox? _tx;
+    readonly CheckBox _xqso; readonly CheckBox? _noCat;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
         // si modifica una copia: il QSO nel log resta intatto finché non si conferma, e l'annulla ritrova l'originale
@@ -1312,6 +1315,12 @@ public sealed class QsoEditDialog : FormDialog
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
         _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.");
+        if (s.TxRules is { LogsTransmitter: true } tr)
+        {
+            var names = tr.MultStationAllowed ? new[] { "TX1 (run)", "TX2 (mult)" } : new[] { "TX1", "TX2" };
+            _tx = Row("Trasmettitore", Combo(names, names[q.Radio > 1 ? 1 : 0]), "Chi ha fatto il QSO: nel Cabrillo è l'ultima colonna (0 o 1).");
+        }
+        if (q.NoCat) _noCat = Row("Registrato col CAT perso", new CheckBox { IsChecked = true, Content = "Banda e frequenza da rivedere" }, "Togli il segno dopo averle controllate; cambiando la frequenza si toglie da solo.");
         // scambio ricevuto: un campo per voce del regolamento (RST, locatore, numero…), come i campi separati dell'ADIF
         var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
         for (int i = 0; i < fields.Count; i++)
@@ -1347,6 +1356,8 @@ public sealed class QsoEditDialog : FormDialog
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
         _q.XQso = _xqso.IsChecked == true;
+        if (_tx != null && _tx.SelectedIndex >= 0 && _tx.SelectedIndex != (_orig.Radio > 1 ? 1 : 0)) _q.Radio = _tx.SelectedIndex + 1;
+        _q.NoCat = _noCat?.IsChecked == true && _freq.Text == _freq0;
         var rc = _rcvd.Select(r => (r.Box.Text ?? "").Trim().ToUpperInvariant()).ToList();
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);

@@ -1158,6 +1158,7 @@ public sealed partial class MainWindow : Window
         }
         CheckCqMove(); CheckStationMove();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        ShowCat();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _wpmText.Text = $"{_s.CwWpm} WPM";
@@ -1713,8 +1714,9 @@ public sealed partial class MainWindow : Window
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
+            NoCat = Services?.CatDoubtful == true,
         };
-        if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
+        q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
         {
             q.SentNr = NextNr(q.Band);
@@ -1745,7 +1747,7 @@ public sealed partial class MainWindow : Window
         if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id);
-        Services?.OnQsoLogged(q);
+        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
         if (!keep) Wipe(); else ClearSerialReservation();
@@ -2046,8 +2048,14 @@ public sealed partial class MainWindow : Window
             case "LEADINGZERO" or "LZ": _s.CwSerialLeadingZeros = true; _s.Save(); Toast("CW: progressivo con gli zeri iniziali (001)"); return true;
             case "NOLEADINGZERO" or "NOLZ": _s.CwSerialLeadingZeros = false; _s.Save(); Toast("CW: progressivo senza zeri iniziali (1)"); return true;
             case "IMPORTCAB": _ = Services?.ImportAsync(); return true;
-            case "RUN": _s.MultiOpTx = 1; _s.Save(); Toast("Multi-op: questo PC è RUN (TX1)"); return true;
-            case "MULT": _s.MultiOpTx = 2; _s.Save(); Toast("Multi-op: questo PC è MULT (TX2)"); return true;
+            case "RUN" or "MULT":
+            {
+                int tx = c == "RUN" ? 1 : 2;
+                if (_s.MultiOpEnabled) { _s.MultiOpTx = tx; _s.Save(); Toast($"Multi-op: questo PC è {c} (TX{tx})"); return true; }
+                // un PC solo: vale per i QSO di questo log, se la categoria ha due segnali
+                if (_session?.TxRules.LogsTransmitter != true) { Toast($"{c}: la categoria scelta ha un segnale solo, i QSO restano su TX1"); return true; }
+                _session.Tx = tx; Toast($"Da adesso i QSO sono {c} (TX{tx})"); return true;
+            }
             case "OPON":
             {
                 var d = new TextPromptDialog("Operatore", "Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):", _s.CurrentOperator);
@@ -2424,7 +2432,7 @@ public sealed class LogRow
         Q = new Qso { Id = -t.Id, TimeUtc = t.TimeUtc, Band = t.Band, Mode = t.Mode, FreqKHz = t.FreqKHz, Call = YaContest.Core.Contest.QtcRules.OtherOf(t), Points = 1 };
     }
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
-    public string Band => Q.Band;
+    public string Band => Q.NoCat ? Q.Band + " ⚠" : Q.Band;   // registrato col CAT perso: banda da rivedere
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
     public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : _engine != null && IncompleteQso.Missing(_engine, Q).Count > 0 ? " (da completare)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>

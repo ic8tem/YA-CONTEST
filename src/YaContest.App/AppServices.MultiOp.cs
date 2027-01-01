@@ -1,7 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Multi-operatore: QTC del WAE condivisi, regole di trasmissione dalla definizione del contest, messaggi in coda.
 using YaContest.Core.Contest;
-using YaContest.Core.Export;
 using YaContest.Core.MultiOp;
 
 namespace YaContest.App;
@@ -15,21 +14,11 @@ public sealed partial class AppServices
     /// <summary>Regole di trasmissione secondo la categoria scelta nella definizione del contest.</summary>
     public static InterlockRules RulesForContest(ContestDefinition def, string category) => InterlockDefinition.For(def, category);
 
-    /// <summary>Per la finestra Impostazioni › Rete, che conosce solo la sigla: la definizione si rilegge dal disco (prima quella dell'utente).</summary>
-    public static InterlockRules RulesForContest(string id, string cabrillo, ContestCategory c)
-    {
-        var def = new[] { Path.Combine(Settings.ConfigDir, "contest"), Path.Combine(AppContext.BaseDirectory, "data", "contests") }
-            .Select(d => Path.Combine(d, id + ".json")).Where(File.Exists)
-            .Select(f => { try { return ContestDefinition.FromJson(File.ReadAllText(f)); } catch (Exception) { return null; } })
-            .FirstOrDefault(d => d != null) ?? new ContestDefinition { Id = id, Cabrillo = cabrillo };
-        return InterlockDefinition.For(def, string.Join(" ", c.Operator, c.Assisted, c.Band, c.Power, c.Mode, c.Transmitter, c.Station, c.Overlay, c.Time));
-    }
-
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;
-        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, s.AddQtc, s.UpdateQtc, s.DeleteQtc);
+        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)));
         share.Start();
         _qtcSession = s;
         s.Changed += QtcsChanged;   // salvati, corretti, cancellati, importati o annullati: ogni strada passa di qui

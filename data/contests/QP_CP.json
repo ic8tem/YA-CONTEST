@@ -31,7 +31,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "VE"
    ]
   }
@@ -61,7 +61,8 @@
     "id": "qth",
     "kind": "qth",
     "label": "Distretto/Stato/Prov./DX",
-    "list": "qp_cp"
+    "list": "qp_cp",
+    "listWarnOnly": true
    }
   ]
  },

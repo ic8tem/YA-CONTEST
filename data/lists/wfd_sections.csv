@@ -1,0 +1,89 @@
+# Winter Field Day: le 85 sezioni ARRL/RAC (arrl_sections.csv) più MX e DX, dalle note della definizione (il 2027-01-01 la pagina del regolamento non mostrava il testo).
+code;name
+CT;Connecticut
+EMA;Eastern Massachusetts
+ME;Maine
+NH;New Hampshire
+RI;Rhode Island
+VT;Vermont
+WMA;Western Massachusetts
+ENY;Eastern New York
+NLI;New York City - Long Island
+NNJ;Northern New Jersey
+DE;Delaware
+EPA;Eastern Pennsylvania
+MDC;Maryland - DC
+NNY;Northern New York
+SNJ;Southern New Jersey
+WNY;Western New York
+WPA;Western Pennsylvania
+AL;Alabama
+GA;Georgia
+NFL;Northern Florida
+PR;Puerto Rico
+SFL;Southern Florida
+VI;US Virgin Islands
+WCF;West Central Florida
+NC;North Carolina
+SC;South Carolina
+VA;Virginia
+WV;West Virginia
+AR;Arkansas
+LA;Louisiana
+MS;Mississippi
+TN;Tennessee
+KY;Kentucky
+MI;Michigan
+OH;Ohio
+IL;Illinois
+IN;Indiana
+WI;Wisconsin
+MN;Minnesota
+ND;North Dakota
+SD;South Dakota
+IA;Iowa
+KS;Kansas
+MO;Missouri
+NE;Nebraska
+CO;Colorado
+NM;New Mexico
+UT;Utah
+WY;Wyoming
+NTX;North Texas
+OK;Oklahoma
+STX;South Texas
+WTX;West Texas
+EB;East Bay
+NV;Nevada
+PAC;Pacific (Hawaii)
+SCV;Santa Clara Valley
+SF;San Francisco
+SJV;San Joaquin Valley
+SV;Sacramento Valley
+AZ;Arizona
+LAX;Los Angeles
+ORG;Orange
+SB;Santa Barbara
+SDG;San Diego
+AK;Alaska
+EWA;Eastern Washington
+ID;Idaho
+MT;Montana
+OR;Oregon
+WWA;Western Washington
+AB;Alberta
+BC;British Columbia
+GH;Golden Horseshoe
+MB;Manitoba
+NB;New Brunswick
+NL;Newfoundland and Labrador
+NS;Nova Scotia
+ONE;Ontario East
+ONN;Ontario North
+ONS;Ontario South
+PE;Prince Edward Island
+QC;Quebec
+SK;Saskatchewan
+TER;Territories (NT, NU, YT)
+MX;Messico
+DX;Tutti gli altri paesi

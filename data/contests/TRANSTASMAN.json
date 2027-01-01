@@ -148,6 +148,7 @@
     "operator": "MULTI-OP",
     "transmitter": "UNLIMITED",
     "mode": "MIXED",
+    "serialPerBand": true,
     "notes": "Un solo segnale per banda; progressivo da 001 su ogni banda."
    }
   ],

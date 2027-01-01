@@ -39,6 +39,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool CatLostWarn { get; set; } = true;
     /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>
     public string RigDataMeans { get; set; } = "contest";
+    /// <summary>Avviso «paese sconosciuto: controlla il nominativo» nella riga e nei QSO da rivedere.</summary>
+    public bool UnknownCountryWarn { get; set; } = true;
+    /// <summary>Avviso «già collegato come IK1ABC» scrivendo IK1ABC/P (/QRP, /M, /A) e viceversa.</summary>
+    public bool CallVariantWarn { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;

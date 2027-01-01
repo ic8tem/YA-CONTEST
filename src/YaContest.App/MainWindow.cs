@@ -185,6 +185,7 @@ public sealed partial class MainWindow : Window
         {
             var user = Path.Combine(Settings.ConfigDir, "cty.dat");
             _cty = CtyDat.Load(File.Exists(user) ? user : Path.Combine(dataDir, "cty.dat"));
+            AttachCallExceptions();
         }
         catch (Exception ex) { Diagnostics.Write("cty.dat", ex); }
         _defs = ContestDefinition.LoadFolder(Path.Combine(dataDir, "contests"));
@@ -1234,11 +1235,11 @@ public sealed partial class MainWindow : Window
             try
             {
                 risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
-                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists);
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists, _s.UnknownCountryWarn, _s.CallVariantWarn);
             }
             catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
             riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";
-            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola) e sigle fuori elenco accettate come scritte."
+            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola), sigle fuori elenco accettate come scritte, paesi sconosciuti e stazioni collegate con e senza /P, /M, /QRP."
                                  : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse da quella attesa e le sigle fuori elenco accettate come scritte.")
                 + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
             if (IsLocatorContest(s.Def)) riskHint.Text += " VHF: anche le distanze oltre il massimo plausibile per banda e modo (spesso un locatore copiato male).";
@@ -1411,6 +1412,7 @@ public sealed partial class MainWindow : Window
         var del = new MenuItem { Header = isQtc ? "Cancella QTC selezionato" : "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
         var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null && !isQtc };
         xq.Click += (_, _) => ToggleXQso(); menu.Items.Add(xq);
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } cq) foreach (var mi in CallExceptionItems(cq.Call)) menu.Items.Add(mi);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
         {
             var file = sv.RecordingOf(rq);

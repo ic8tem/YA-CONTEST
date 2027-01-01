@@ -11,11 +11,11 @@ public enum InstallKind
 {
     /// <summary>Windows, installato col setup (c'è unins000.exe): si scarica il setup e si avvia in silenzio alla chiusura.</summary>
     WindowsSetup,
-    /// <summary>Linux, pacchetto .deb: si aggiorna con apt (archivio firmato di YA-CONTEST).</summary>
+    /// <summary>Linux, pacchetto .deb: alla chiusura si installa con apt quello scaricato; arriva anche dall'archivio firmato, con gli aggiornamenti del sistema.</summary>
     Apt,
     /// <summary>Cartella scrivibile (zip di Windows, tar.gz di Linux, zip di macOS): si scarica il pacchetto e si ricopia alla chiusura.</summary>
     Folder,
-    /// <summary>Linux, pacchetto rpm, Arch o Slackware: non c'è un archivio, il pacchetto nuovo si prende dalla pagina della release.</summary>
+    /// <summary>Linux, pacchetto rpm, Arch o Slackware: si scarica quello nuovo e si installa alla chiusura col gestore del sistema.</summary>
     Package,
     /// <summary>Linux, file .AppImage: si scarica quello nuovo e si mette al posto del vecchio alla chiusura.</summary>
     AppImage,
@@ -29,7 +29,34 @@ public sealed record ReleaseAsset(string Name, string Url, string? Sha256);
 
 public sealed record AppRelease(Version Version, string Tag, string PageUrl, bool Prerelease, string Notes, IReadOnlyList<ReleaseAsset> Assets)
 {
-    public ReleaseAsset? Asset(string suffix) => Assets.FirstOrDefault(a => a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+    public ReleaseAsset? Asset(string suffix) => suffix.Length == 0 ? null : Assets.FirstOrDefault(a => a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+}
+
+/// <summary>Esito dell'ultima installazione di un pacchetto Linux (codici in packaging/linux/aggiorna-pacchetto). Told: l'utente è già stato avvisato.</summary>
+public sealed record PackageOutcome(Version Version, int Code, bool Told)
+{
+    /// <summary>Il programma era stato riaperto prima dell'installazione: nessuno ha rifiutato, si riprova alla prossima chiusura.</summary>
+    public bool Retry => Code == 13;
+
+    /// <summary>Testo del file «esito»: «1.0.0 126», con «detto» in fondo dopo l'avviso.</summary>
+    public static PackageOutcome? Parse(string? text)
+    {
+        var p = (text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        return p.Length >= 2 && Version.TryParse(p[0], out var v) && int.TryParse(p[1], out var c) ? new(v, c, p.Length > 2) : null;
+    }
+
+    public override string ToString() => $"{Version} {Code}{(Told ? " detto" : "")}";
+
+    public string Reason => Code switch
+    {
+        126 => "richiesta della password annullata",
+        127 => "il sistema non ha dato il permesso o non può chiedere la password",
+        0 => "il gestore dei pacchetti non ha cambiato la versione",
+        10 => "il file non corrisponde (SHA-256)",
+        11 => "il gestore dei pacchetti era occupato",
+        13 => "il programma era stato riaperto",
+        _ => $"errore {Code} del gestore dei pacchetti",
+    };
 }
 
 /// <summary>Parti dell'aggiornamento senza interfaccia (si provano nei test).</summary>
@@ -119,8 +146,139 @@ public static class Updater
         return (os == "osx" ? "osx-" : musl ? "alpine-" : "linux-") + a;
     }
 
-    /// <summary>Fine del nome del file da scaricare per questo sistema.</summary>
-    public static string AssetSuffix(InstallKind kind) => AssetSuffix(kind, PackageName());
+    /// <summary>Fine del nome del file da scaricare per questo sistema; vuota se non c'è.</summary>
+    public static string AssetSuffix(InstallKind kind) =>
+        IsPackage(kind) ? PackageSuffix(LinuxManager(kind), PackageName()) : AssetSuffix(kind, PackageName());
+
+    public static bool IsPackage(InstallKind kind) => kind is InstallKind.Apt or InstallKind.Package;
+
+    /// <summary>Gestore dei pacchetti di questo sistema: apt, dnf, zypper, pacman, slackware; null se non si sa usare.</summary>
+    public static string? LinuxManager(InstallKind kind)
+    {
+        if (!IsPackage(kind)) return null;
+        static string Read(string f) { try { return File.ReadAllText(f); } catch { return ""; } }
+        var os = Read("/etc/os-release");
+        return LinuxManager(kind, Read(Path.Combine(AppContext.BaseDirectory, "installato-con-pacchetto")), os.Length > 0 ? os : Read("/usr/lib/os-release"),
+            HasTool, File.Exists("/run/ostree-booted"));
+    }
+
+    /// <summary>
+    /// Il tipo lo dice il segno lasciato dal pacchetto (se manca, la distribuzione); tra dnf e zypper decide la distribuzione.
+    /// I sistemi immutabili (Silverblue, Kinoite…) non installano così: null.
+    /// </summary>
+    public static string? LinuxManager(InstallKind kind, string marker, string osRelease, Func<string, bool> has, bool immutable = false)
+    {
+        if (immutable) return null;
+        // ID e ID_LIKE di /etc/os-release
+        var ids = osRelease.Split('\n').Select(l => l.Trim()).Where(l => l.StartsWith("ID=") || l.StartsWith("ID_LIKE="))
+            .SelectMany(l => l[(l.IndexOf('=') + 1)..].Trim('"', '\'').ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToArray();
+        bool Is(params string[] names) => ids.Any(names.Contains);
+        bool suse = ids.Any(i => i.Contains("suse")) || Is("sles");
+        string type = kind == InstallKind.Apt ? "deb"
+            : marker.Contains(".rpm") ? "rpm" : marker.Contains("Arch") ? "arch" : marker.Contains("Slackware") ? "slackware"
+            : suse || Is("fedora", "rhel", "centos") ? "rpm" : Is("arch") ? "arch" : Is("slackware") ? "slackware" : "";
+        return type switch
+        {
+            "deb" when has("apt-get") => "apt",
+            "rpm" when suse && has("zypper") => "zypper",
+            "rpm" when !suse && has("dnf") => "dnf",
+            "arch" when has("pacman") => "pacman",
+            "slackware" when has("upgradepkg") => "slackware",
+            _ => null,
+        };
+    }
+
+    static bool HasTool(string name) => new[] { "/usr/bin", "/usr/sbin", "/bin", "/sbin" }.Any(d => File.Exists(Path.Combine(d, name)));
+
+    /// <summary>Il sistema può chiedere la password per il programma (se manca la finestra, pkexec risponde 127 e si dà il comando a mano).</summary>
+    public static bool CanElevate => HasTool("pkexec") || Environment.UserName == "root";
+
+    /// <summary>Fine del nome del pacchetto Linux (packaging/linux/make-*.sh); vuota se non si pubblica.</summary>
+    public static string PackageSuffix(string? manager, string package)
+    {
+        var (deb, gnu) = package switch
+        {
+            "linux-x64" => ("amd64", "x86_64"),
+            "linux-arm64" => ("arm64", "aarch64"),
+            "linux-armv7l" => ("armhf", "armv7hl"),
+            _ => ("", ""),
+        };
+        if (deb.Length == 0) return "";
+        return manager switch
+        {
+            "apt" => $"_{deb}.deb",
+            "dnf" or "zypper" => $".{gnu}.rpm",
+            "pacman" when deb != "armhf" => $"-1-{gnu}.pkg.tar.zst",
+            "slackware" when deb != "armhf" => $"-{gnu}-1_ic8tem.txz",
+            _ => "",
+        };
+    }
+
+    /// <summary>Comando da dare a mano quando il programma non può installare il pacchetto da solo.</summary>
+    public static string ManualCommand(string? manager, string file)
+    {
+        var f = file.All(c => char.IsLetterOrDigit(c) || "/._-+".Contains(c)) ? file : "'" + file.Replace("'", "'\\''") + "'";
+        return manager switch
+        {
+            "apt" => "sudo apt-get install " + f,
+            "dnf" => "sudo dnf install " + f,
+            "zypper" => "sudo zypper install --allow-unsigned-rpm " + f,
+            "pacman" => "sudo pacman -U " + f,
+            "slackware" => "sudo upgradepkg " + f,
+            _ => "",
+        };
+    }
+
+    /// <summary>
+    /// Argomenti di /bin/sh per installare un pacchetto Linux dopo la chiusura del programma. Il copione è nel pacchetto installato,
+    /// di root (packaging/linux/aggiorna-pacchetto); un argomento per voce, nessuna stringa da interpretare.
+    /// </summary>
+    public static string[] PackageInstallArgs(string script, int pid, bool restart, string dir, Version version, string manager, string fileName, string sha256) =>
+        new[] { script, "dopo", pid.ToString(), restart ? "1" : "0", dir, version.ToString(3), manager, fileName, sha256 };
+
+    /// <summary>
+    /// Cartella degli aggiornamenti scaricati. Su Linux è nella cartella dell'utente, perché /tmp è di tutti;
+    /// su Windows e macOS la cartella temporanea è già dell'utente.
+    /// </summary>
+    public static string DownloadRoot()
+    {
+        if (!OperatingSystem.IsLinux()) return Path.Combine(Path.GetTempPath(), "YA-CONTEST-aggiornamento");
+        var cache = Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+        if (cache is not { Length: > 0 } || !Path.IsPathRooted(cache))
+            cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache");
+        return Path.Combine(cache, "ya-contest", "aggiornamento");
+    }
+
+    /// <summary>Crea la cartella e, su Linux e macOS, la chiude agli altri utenti (0700) anche se esisteva già.</summary>
+    public static void CreatePrivate(string dir)
+    {
+        Directory.CreateDirectory(dir);
+#if NET7_0_OR_GREATER
+        if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(dir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+#endif
+    }
+
+    /// <summary>Tipo di installazione e cosa succede alla chiusura (Impostazioni); per i pacchetti Linux e None lo dice già HowItUpdates.</summary>
+    public static string KindText(InstallKind kind) => kind switch
+    {
+        InstallKind.WindowsSetup => "Windows col setup: alla chiusura parte il setup nuovo, in silenzio.",
+        InstallKind.Folder => "Cartella senza installazione: si aggiorna alla chiusura.",
+        InstallKind.AppImage => "File AppImage: alla chiusura il nuovo prende il posto del vecchio.",
+        InstallKind.MacApp => "App per macOS: alla chiusura la nuova prende il posto della vecchia.",
+        _ => "",
+    };
+
+    /// <summary>Come si aggiorna questa installazione (finestra dell'aggiornamento e Impostazioni).</summary>
+    public static string HowItUpdates(InstallKind kind, string? manager, bool canElevate) => kind switch
+    {
+        InstallKind.WindowsSetup or InstallKind.AppImage or InstallKind.MacApp => "Il log e le impostazioni restano: l'installazione sostituisce solo il programma.",
+        InstallKind.Folder => "Il pacchetto si ricopia sopra la cartella del programma: il log, le impostazioni e il profilo portatile restano.",
+        InstallKind.Apt or InstallKind.Package when manager == null => "Su questo sistema il pacchetto non si può installare da qui: scarica quello nuovo dalla pagina della release e installalo a mano.",
+        InstallKind.Apt or InstallKind.Package when !canElevate => "Manca pkexec (polkit), che serve a chiedere la password: il pacchetto si scarica da solo, ma lo installi tu col comando indicato.",
+        InstallKind.Apt => "Installato col pacchetto .deb: quello nuovo si installa alla chiusura, e il sistema ti chiede la password. Arriva anche con gli aggiornamenti del sistema.",
+        InstallKind.Package => "Installato con un pacchetto rpm, Arch o Slackware: quello nuovo si installa alla chiusura, e il sistema ti chiede la password.",
+        _ => "La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.",
+    };
 
     public static string AssetSuffix(InstallKind kind, string package) => kind switch
     {

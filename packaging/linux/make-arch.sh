@@ -9,7 +9,8 @@ arch_di "$1"
 src="$(cd "$2" && pwd)"; ver="$3"; out="$(mkdir -p "$4" && cd "$4" && pwd)"
 w="$(mktemp -d)"
 albero "$src" "$w/albero"
-echo "Installato con un pacchetto Arch: la versione nuova si prende dalla pagina della release." > "$w/albero/opt/ya-contest/installato-con-pacchetto"
+# la parola «Arch» la legge il programma (Updater.LinuxManager)
+echo "Installato con un pacchetto Arch: si aggiorna alla chiusura del programma." > "$w/albero/opt/ya-contest/installato-con-pacchetto"
 cat > "$w/PKGBUILD" <<PKG
 pkgname=ya-contest
 pkgver=$ver
@@ -19,7 +20,7 @@ arch=('$GNU')
 url="https://github.com/ic8tem/YA-CONTEST"
 license=('GPL-3.0-or-later')
 depends=('fontconfig' 'libx11' 'libice' 'libsm' 'icu' 'zlib' 'gcc-libs')
-optdepends=('hamlib: CAT e rotori' 'alsa-lib: audio' 'openssl: collegamenti HTTPS')
+optdepends=('hamlib: CAT e rotori' 'alsa-lib: audio' 'openssl: collegamenti HTTPS' 'polkit: aggiornamento automatico')
 options=('!strip' '!debug')
 package() { cp -a "\$startdir/albero/." "\$pkgdir/"; }
 PKG

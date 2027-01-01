@@ -81,7 +81,7 @@ public class PauseGuardTests
         var g = new PauseGuard();
         Assert.Null(g.Ask(p, T0.AddMinutes(220)));                       // manca più di 20 minuti
         var w = g.Ask(p, T0.AddMinutes(222))!;
-        Assert.StartsWith("Pausa di 0:41: se riprendi adesso non vale (vale dalle 04:01 UTC, fra 19 min).", w);
+        Assert.Equal("Pausa 0:41, valida fra 19 min (04:01): se riprendi adesso la perdi. Ripeti il comando = riprendi, Esc = resti in pausa", w);
         Assert.Null(g.Ask(p, T0.AddMinutes(222).AddSeconds(3)));         // ripetuto: avanti
         Assert.Null(g.Ask(p, T0.AddMinutes(230)));                       // e per questa pausa non si chiede più
         Assert.Null(new PauseGuard().Ask(p, T0.AddMinutes(241)));        // già valida

@@ -52,7 +52,7 @@ public sealed class PauseGuard
         if (nowUtc - _asked < Repeat) { _asked = default; _resumed = p.FromUtc; return null; }
         _asked = nowUtc;
         int left = Math.Max(1, (int)Math.Ceiling((p.ValidAtUtc - nowUtc).TotalMinutes));
-        return $"Pausa di {TimeReport.Hm(p.Minutes)}: se riprendi adesso non vale (vale dalle {p.ValidAtUtc:HH:mm} UTC, fra {left} min). Ripeti il comando per riprendere, Esc per restare in pausa";
+        return $"Pausa {TimeReport.Hm(p.Minutes)}, valida fra {left} min ({p.ValidAtUtc:HH:mm}): se riprendi adesso la perdi. Ripeti il comando = riprendi, Esc = resti in pausa";
     }
 }
 

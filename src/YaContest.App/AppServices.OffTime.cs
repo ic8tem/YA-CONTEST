@@ -81,6 +81,7 @@ public sealed partial class AppServices
     /// <summary>Ogni 30 secondi: un avviso quando le ore di attività scendono sotto 30 e 10 minuti, e quando finiscono.</summary>
     void OffTimeTick()
     {
+        AwakeTick(); ClockTick();
         if (!_s.OperatingTimeToasts) return;
         var s = _w.Session;
         if (s == null || s.Log.Count == 0) return;
@@ -136,6 +137,8 @@ public sealed partial class AppServices
     /// <summary>All'avvio, dopo qualche secondo e senza bloccare nulla: ora del PC confrontata con pool.ntp.org / time.google.com.</summary>
     void ScheduleClockCheck()
     {
+        _clockAt = Environment.TickCount64;
+        _w.Closed += (_, _) => KeepAwake.Set(false);
         if (!_s.ClockCheckNtp) { ClockCheckStatus = "Controllo dell'orologio con NTP spento"; return; }
         _ = Task.Run(async () =>
         {
@@ -143,6 +146,37 @@ public sealed partial class AppServices
             await CheckClockAsync(false).ConfigureAwait(false);
         });
     }
+
+    long _clockAt;
+
+    /// <summary>L'orologio si ricontrolla ogni ora, e subito al risveglio se il PC ha dormito più di un'ora.</summary>
+    void ClockTick()
+    {
+        if (!_s.ClockCheckNtp || Environment.TickCount64 - _clockAt < 3600_000) return;
+        _clockAt = Environment.TickCount64;
+        _ = Task.Run(() => CheckClockAsync(false));
+    }
+
+    /// <summary>Gara in corso con un log aperto e scrivibile: il PC resta sveglio; finita la gara, o chiuso il log, torna come prima.</summary>
+    internal void AwakeTick()
+    {
+        bool on = false;
+        try { on = _s.KeepAwake && _w.Session is { ReadOnly: false } s && ContestNow.Running(s.Def, RulesCategory(s), s.Log, DateTime.UtcNow, s.StartOverrideUtc); }
+        catch (Exception ex) { Diagnostics.Write("PC sveglio", ex); }
+        KeepAwake.Set(on);
+    }
+
+    readonly PeerClock _peerClock = new();
+    DateTime _peerClockAt;
+
+    /// <summary>Domanda e risposta con un'altra postazione (ora di qui, di là, di là, di qui): avviso, al massimo ogni ora, se i due orologi non vanno d'accordo.</summary>
+    internal void PeerClockSample(string station, DateTime t1, DateTime t2, DateTime t3, DateTime t4) => Ui(() =>
+    {
+        _peerClock.Add(station, t1, t2, t3, t4);
+        if (DateTime.UtcNow - _peerClockAt < TimeSpan.FromHours(1) || _peerClock.Warning(DateTime.UtcNow) is not { } w) return;
+        _peerClockAt = DateTime.UtcNow;
+        _w.Toast("Attenzione: " + w);
+    });
 
     /// <summary>Controlla l'orologio; avvisa se lo scarto supera 2 secondi (o sempre, se chiesto a mano).</summary>
     public async Task CheckClockAsync(bool manual)
@@ -160,7 +194,7 @@ public sealed partial class AppServices
         var off = r.Offset.TotalSeconds;
         ClockCheckStatus = $"Orologio controllato con {r.Server} alle {DateTime.UtcNow:HH:mm} UTC: scarto {off:+0.00;-0.00} s";
         if (Math.Abs(off) > 2)
-            Ui(() => _w.Toast($"Attenzione: {r.Describe()} (server {r.Server}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora di Windows prima del contest."));
+            Ui(() => _w.Toast($"Attenzione: {r.Describe()} (server {r.Server}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC."));
         else if (manual) Ui(() => _w.Toast($"Orologio a posto: scarto {off:+0.00;-0.00} s ({r.Server})"));
     }
 }

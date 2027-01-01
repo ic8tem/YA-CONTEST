@@ -95,7 +95,7 @@ public sealed partial class AppServices
         if (rep != null) o.ClaimedScore = rep.Current.Score;
         var period = ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
         List<EdiFinding> f;
-        try { f = CabrilloCheck.Check(s.Engine, _s.Station, log, o, RulesCategory(s), period); }
+        try { f = CabrilloCheck.Check(s.Engine, _s.Station, log, o, RulesCategory(s), period, s.Qtcs); }
         catch (Exception ex)
         {
             Diagnostics.Write("Controllo Cabrillo", ex);   // il controllo non deve impedire di salvare

@@ -994,6 +994,7 @@ public sealed class QtcPanel : UserControl
     readonly Button _tx = new() { Content = "Manda tutto", FontSize = 11 }, _save = new() { Content = "Salva", FontSize = 11, FontWeight = FontWeight.Bold };
     readonly Button _ready = Btn("Pronto"), _hdr = new() { Content = "Intestazione", FontSize = 11 }, _some = Btn("Scelte"), _all = Btn("Tutto AGN");
     readonly TextBlock _hint = Ui.Text("", 11, false, "YaMuted");
+    List<QtcPick> _picks = new();   // i QSO delle righe preparate, com'erano
     string[][]? _txRows; string _txGroup = "";   // serie da mandare, mentre si riceve
     string _prepared = "", _autoCall = "", _seenCall = "";
     bool _send;
@@ -1189,7 +1190,7 @@ public sealed class QtcPanel : UserControl
     {   // un altro contest: le righe ricevute in quello di prima restano accanto al suo log
         if (!_rx.CheckSession()) return;
         bool was = Active; Active = false;
-        _txRows = null; _txGroup = _prepared = _autoCall = "";
+        _txRows = null; _txGroup = _prepared = _autoCall = ""; _picks.Clear();
         SetRows(null); _group.Text = "";
         if (was) _w.QtcLayoutChanged();
         if (_rx.Parked is { } p) _w.Toast($"{p.Rows.Count(r => !r.Empty)} righe QTC di {p.Station} non ancora salvate: Ctrl+Z per riprenderle");
@@ -1248,6 +1249,7 @@ public sealed class QtcPanel : UserControl
         var s = _w.Session; if (s?.Def.Qtc == null) return false;
         var with = With;
         var pick = with.Length < 3 ? new List<Qso>() : QtcRules.NextSendBlock(s.Engine, s.Log, s.Qtcs, with);
+        _picks = pick.Select(QtcPick.Of).Concat(_picks).Take(200).ToList();
         SetRows(Enumerable.Range(0, 10).Select(i => i < pick.Count ? new[] { pick[i].TimeUtc.ToString("HHmm"), pick[i].Call, QtcWindow.SerialOf(s, pick[i]) } : new[] { "", "", "" }).ToArray());
         _group.Text = pick.Count > 0 ? $"{QtcRules.NextSentSerial(s.Qtcs)}/{pick.Count}" : "";
         _prepared = Snapshot(); _seenCall = with;
@@ -1420,9 +1422,13 @@ public sealed class QtcPanel : UserControl
         // prima si svuota e si chiude: ogni QTC aggiunto ridisegna la finestra
         SetRows(null); _group.Text = ""; _prepared = ""; _autoCall = "";
         CloseNow(); _txRows = null; _txGroup = "";
+        var link = new QtcLink(s.Log);
         foreach (var r in done)
-            s.AddQtc(new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
-                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr });
+        {
+            var t = new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
+                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr };
+            link.Bind(t, _picks); s.AddQtc(t);
+        }
         _w.Toast($"QTC {group} mandati a {with}: registrati");
         _w.Wipe();
     }

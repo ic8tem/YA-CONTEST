@@ -357,7 +357,7 @@ public sealed class ContestSession
     public void AddQtc(Qtc t)
     {
         if (Refuse()) return;
-        t.Id = FreeQtcId();
+        t.Id = FreeQtcId(); if (_remote) t.QsoId = 0;   // il numero del QSO è quello dell'altro PC
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
         var series = $"{t.Group}|{t.SenderCall}|{t.ReceiverCall}";
@@ -373,7 +373,7 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         var recs = new List<Rec>(); long id = FreeQtcId();
-        foreach (var t in list) { t.Id = id++; Qtcs.Add(t); recs.Add(new Rec { Op = "qtc", T = t }); }
+        foreach (var t in list) { t.Id = id++; t.QsoId = 0; Qtcs.Add(t); recs.Add(new Rec { Op = "qtc", T = t }); }
         if (recs.Count == 0) return;
         Append(recs);
         Rescore();
@@ -389,7 +389,7 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         int i = Qtcs.FindIndex(x => x.Id == t.Id); if (i < 0) return;
-        if (_remote) _undo.RemoveAll(s => s.Op == "qtcupd" && s.Id == t.Id);
+        if (_remote) { _undo.RemoveAll(s => s.Op == "qtcupd" && s.Id == t.Id); t.QsoId = Qtcs[i].QsoId; }
         Push(new("qtcupd", t.Id, JsonSerializer.Serialize(Qtcs[i], J)));
         ReplaceQtc(i, t);
         Rescore();

@@ -33,6 +33,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
+    /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
+    public string IncompleteQso { get; set; } = "warn";
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;

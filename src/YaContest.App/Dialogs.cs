@@ -381,6 +381,8 @@ public sealed partial class RadioDialog : FormDialog
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
+    static readonly Dictionary<string, string> IncompleteModes = new() { ["warn"] = "Avvisa che il QSO non è valido", ["save"] = "Salva e consuma il numero" };
+    readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
     readonly CheckBox _autoRun, _clearQsy, _workDupes, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes;
@@ -431,6 +433,7 @@ public sealed partial class RadioDialog : FormDialog
             "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda QSO B4 (F6).");
+        _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
@@ -711,6 +714,7 @@ public sealed partial class RadioDialog : FormDialog
     {
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
+        _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
@@ -1384,7 +1388,7 @@ public sealed class HelpDialog : Window
         ("Ins", "suo call + scambio (stile CT)"),
         ("F2 o Ins a campo vuoto", "ripete lo scambio dell'ultimo QSO, a chi chiede «NR?»"),
         ("+", "TU e registra (stile CT)"),
-        ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco) o se il messaggio non parte"),
+        ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco) o se il messaggio non parte; con lo scambio incompleto avvisa o salva (Impostazioni › Radio › Tasto Invio)"),
         ("Spazio / Tab", "campo successivo (salta l'RST già compilato)"),
         ("Maiusc+Tab", "campo precedente"),
         ("Alt+W", "cancella la riga"),

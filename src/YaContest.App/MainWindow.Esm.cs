@@ -82,6 +82,33 @@ public partial class MainWindow
         return false;
     }
 
+    /// <summary>
+    /// Ctrl+Invio con un nominativo e lo scambio incompleto: secondo le impostazioni si salva (il numero è usato) o si spiega e si
+    /// chiede. Non si trasmette niente: il corrispondente non c'è più. Falso se lo scambio è completo o il nominativo manca.
+    /// </summary>
+    bool IncompleteHandled()
+    {
+        if (_session is not { Def.IsStationLog: false } s || EntryCall.Length < 3) return false;
+        var missing = IncompleteQso.Missing(s.Engine, Candidate());
+        if (missing.Count == 0) return false;
+        if (Refused()) return true;
+        var call = EntryCall;
+        void Save() => WithSerial(() => { LogNow(); Toast($"{call} nel log, da completare: manca {string.Join(", ", missing)}"); });
+        if (_s.IncompleteQso == "save") { Save(); return true; }
+        bool serial = s.Engine.SentExchangeParts(1, _mode).Any(p => p.Kind == "serial");
+        var d = new IncompleteQsoDialog(call, missing, serial, Services?.SharedSerials == true && !HasReservation(CurrentBand) ? null : NextNr(CurrentBand));
+        _ = d.ShowDialog(this).ContinueWith(_ => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (_session == s && EntryCall == call)
+            {
+                if (d.Save == true) Save();
+                else if (d.Save == false) { ClearForNewStation(); _call.Text = ""; }   // il progressivo già preso resta per il prossimo
+            }
+            _call.Focus();
+        }));
+        return true;
+    }
+
     /// <summary>Stile CT, tasto +: TU e registra.</summary>
     void PlusKey()
     {

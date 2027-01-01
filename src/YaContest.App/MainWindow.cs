@@ -1047,7 +1047,7 @@ public sealed partial class MainWindow : Window
         if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount && s.Qtcs.Count >= _rowsQtcCount)
         {
             // stesso calcolo completo, solo QSO aggiunti in coda (e non anteriori): in fondo alla tabella, in ordine di orario
-            for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i]));
+            for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i], s.Engine));
             for (int i = _rowsQtcCount; i < s.Qtcs.Count; i++) _rows.Add(new LogRow(s.Qtcs[i]));
             while (_rows.Count > MaxRows) _rows.RemoveAt(0);
         }
@@ -1055,7 +1055,7 @@ public sealed partial class MainWindow : Window
         {
             _rows.Clear();
             // QSO e QTC insieme, in ordine di tempo (a parità di minuto prima il QSO)
-            foreach (var row in s.Log.Select(q => new LogRow(q)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
+            foreach (var row in s.Log.Select(q => new LogRow(q, s.Engine)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
         }
         bool added = s.Log.Count != _rowsLogCount || s.Qtcs.Count != _rowsQtcCount || !ReferenceEquals(s, _rowsSession);
         _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count; _rowsQtcCount = s.Qtcs.Count;
@@ -2110,6 +2110,7 @@ public sealed partial class MainWindow : Window
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
         // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
         if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
+        if (force && IncompleteHandled()) return;
         if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (CompleteOrWarn() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         EsmEnter(force);
     }
@@ -2414,7 +2415,8 @@ public sealed class LogRow
     public Qso Q { get; }
     /// <summary>Il QTC della riga (WAE); null nelle righe dei QSO.</summary>
     public Qtc? T { get; }
-    public LogRow(Qso q) => Q = q;
+    readonly ScoringEngine? _engine;
+    public LogRow(Qso q, ScoringEngine engine) { Q = q; _engine = engine; }
     /// <summary>Riga di un QTC: Q porta solo ora, banda e stazione (Id negativo, non è un QSO del log).</summary>
     public LogRow(Qtc t)
     {
@@ -2424,7 +2426,7 @@ public sealed class LogRow
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.Band;
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
-    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
+    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : _engine != null && IncompleteQso.Missing(_engine, Q).Count > 0 ? " (da completare)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
         : string.Join(" ", new[] { Q.SentRst, Q.SentNr > 0 ? Q.SentNr.ToString(Q.SentNr > 999 ? "0000" : "000") : "" }.Where(x => x.Length > 0));

@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 using Xunit;
 using YaContest.Core.Contest;
+using YaContest.Core.Geo;
 using YaContest.Core.Model;
 using YaContest.Tests.Sim;
 
@@ -223,5 +224,31 @@ public class EntryFlowTests
         Assert.Equal("", KnownExchange.Values("DA0HQ", f, _ => null, null, cty)[i]);
         var k = new KnownExchange(iaru, new[] { Q("DA0HQ", 1, "599", "DARC") });
         Assert.Equal("DARC", KnownExchange.Values("DA0HQ", f, x => k.FromLog("DA0HQ", x), null, cty)[i]);
+    }
+
+    // ------------------------------------------------------------------ QSO incompleto
+    [Fact]
+    public void QSO_incompleto_cosa_manca_e_cosa_vale()
+    {
+        var w = SimWorld.Instance;
+        var wpx = new ScoringEngine(Def("CQWPXCW"), Me(), w.Cty); var q = Q("DL1ABC", 1, "599", "");
+        Assert.Single(IncompleteQso.Missing(wpx, q)); Assert.Empty(IncompleteQso.Missing(wpx, Q("DL1ABC", 1, "599", "127")));
+        Assert.Equal(2, IncompleteQso.Missing(wpx, Q("DL1ABC", 1)).Count);                 // neanche il rapporto
+        Assert.True(wpx.Evaluate(q, Array.Empty<Qso>()).Points > 0);                       // i punti sì
+        var ari = new ScoringEngine(Def("ARIDX"), new StationInfo { Call = "DL1ABC", CqZone = 14, ItuZone = 28 }, w.Cty);
+        var full = ari.Evaluate(Q("IK8ABC", 1, "599", "NA"), Array.Empty<Qso>()); var half = ari.Evaluate(Q("IK8ABC", 1, "599", ""), Array.Empty<Qso>());
+        Assert.Single(IncompleteQso.Missing(ari, Q("IK8ABC", 1, "599", "")));
+        Assert.Equal(full.Points, half.Points); Assert.True(half.NewMults.Count < full.NewMults.Count);   // la provincia che manca non è un moltiplicatore
+    }
+
+    [Fact]
+    public void QSO_incompleto_la_spiegazione()
+    {
+        Assert.Equal("QSO non valido: manca Nr", IncompleteQso.Title(new[] { "Nr" }));
+        Assert.Equal("Se lo salvi: il numero 124 è usato, DL1ABC ha il QSO buono nel suo log e l'errore resta nel tuo.", IncompleteQso.IfSaved("DL1ABC", true, 124));
+        Assert.Equal("Se non lo salvi: DL1ABC non ti trova quando controllano il suo log, e il numero 124 resta per il prossimo.", IncompleteQso.IfNotSaved("DL1ABC", true, 124));
+        Assert.Equal("Se lo salvi: DL1ABC ha il QSO buono nel suo log e l'errore resta nel tuo.", IncompleteQso.IfSaved("DL1ABC", false, 124));
+        Assert.DoesNotContain("numero", IncompleteQso.IfNotSaved("DL1ABC", false, null));
+        Assert.Contains("il numero resta", IncompleteQso.IfNotSaved("DL1ABC", true, null));   // multi-op, numero non ancora chiesto
     }
 }

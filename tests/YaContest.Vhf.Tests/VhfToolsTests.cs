@@ -174,6 +174,65 @@ public class TropoIndexTests
         finally { TropoIndex.Decoder = old; try { Directory.Delete(dir, true); } catch { } }
     }
 
+    /// <summary>Hepburn finto: la pagina e due mappe; prima di dare la seconda chiama BeforeSecond.</summary>
+    sealed class FakeMaps(string html) : HttpMessageHandler
+    {
+        public Action? BeforeSecond;
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            var u = request.RequestUri!.ToString();
+            if (u.EndsWith(".html")) return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(html) });
+            if (u.Contains("eur030")) BeforeSecond?.Invoke();
+            ct.ThrowIfCancellationRequested();
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[] { 2 }) });
+        }
+    }
+
+    [Fact]
+    public async Task Scaricamento_interrotto_lascia_intatte_le_mappe_salvate()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "ya-vhf-tropo-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var old = TropoIndex.Decoder;
+        try
+        {
+            TropoIndex.Decoder = _ => Image();
+            DateTime run = DateTime.UtcNow.Date.AddHours(12), oldRun = run.AddDays(-1);
+            var png = Path.Combine(dir, "tropo_hep_eur_024.png");
+            File.WriteAllBytes(png, new byte[] { 1 });
+            var entries = new[] { new TropoCacheEntry { Region = "hep_eur", Fonte = "hepburn", Hours = 24, File = "tropo_hep_eur_024.png", RunUtc = oldRun, FetchedUtc = DateTime.UtcNow.AddHours(-3) } };
+            File.WriteAllText(Path.Combine(dir, "tropo_indice.json"), System.Text.Json.JsonSerializer.Serialize(entries));
+            var fake = new FakeMaps($"<img src=\"tr_map/fcst/eur024.png?v{run:yyyyMMdd}\"><img src=\"tr_map/fcst/eur030.png?v{run:yyyyMMdd}\">");
+            using var http = new HttpClient(fake);
+            TropoIndex Idx() => new() { RegionEnabled = r => r.Key == "hep_eur" };
+
+            using var cts = new CancellationTokenSource();
+            fake.BeforeSecond = cts.Cancel;
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Idx().UpdateAsync(http, dir, 72, cts.Token));
+            Assert.Equal(new byte[] { 1 }, File.ReadAllBytes(png));
+            var kept = Idx();
+            Assert.True(kept.LoadCache(dir));
+            Assert.Equal(oldRun, Assert.Single(kept.Rasters).RunUtc);
+
+            fake.BeforeSecond = null;
+            await Idx().UpdateAsync(http, dir, 72, CancellationToken.None);
+            Assert.Equal(new byte[] { 2 }, File.ReadAllBytes(png));
+            var done = Idx();
+            Assert.True(done.LoadCache(dir));
+            Assert.Equal(2, done.Rasters.Count);
+            Assert.All(done.Rasters, r => Assert.Equal(run, r.RunUtc));
+        }
+        finally { TropoIndex.Decoder = old; try { Directory.Delete(dir, true); } catch { } }
+    }
+
+    [Theory]
+    [InlineData("media", "hepburn", false)]
+    [InlineData("f5len", "media", false)]
+    [InlineData("propria", "propria", false)]
+    [InlineData("media", "propria", true)]
+    [InlineData("propria", "f5len", true)]
+    public void Lo_scaricamento_si_interrompe_solo_se_cambiano_i_dati(string a, string b, bool other) => Assert.Equal(other, VhfTools.OtherData(a, b));
+
     [Fact]
     public void Colori_della_taratura_di_LIVETROPOVHF()
     {

@@ -63,11 +63,19 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public double BeamMaxKm { get; set; } = 1500;
     /// <summary>Nel fascio anche le stazioni delle banche dati dei locatori (non solo chat e cluster).</summary>
     public bool BeamUseDb { get; set; } = true;
+    /// <summary>Linguetta «Puntamento» anche a 50 e 70 MHz (da 144 MHz in su c'è sempre).</summary>
+    public bool Pointing50 { get; set; }
+    /// <summary>Tappe del giro d'ascolto: azimut/secondi, separate da virgole (come i percorsi di YA-ROT).</summary>
+    public string TourSteps { get; set; } = "0/60, 90/60, 180/60, 270/60";
+    /// <summary>Raggio (km) entro cui si cercano i quadratini più popolati.</summary>
+    public int TourKm { get; set; } = 750;
+    /// <summary>La previsione tropo pesa sulla direzione consigliata.</summary>
+    public bool PointingTropo { get; set; } = true;
     /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>
     public bool TropoDownload { get; set; } = true;
     /// <summary>Regioni delle mappe (chiavi di LIVETROPOVHF, separate da virgola).</summary>
     public string TropoRegions { get; set; } = "hep_eur,f5_eu";
-    /// <summary>"media", "hepburn" o "f5len" (come in LIVETROPOVHF).</summary>
+    /// <summary>"media", "hepburn", "f5len" (come in LIVETROPOVHF) o "propria" (calcolata dal GFS, si scarica solo se scelta).</summary>
     public string TropoSource { get; set; } = "media";
     /// <summary>Cartella di un LIVETROPOVHF installato (portatile): se ha mappe recenti in Dati si usano quelle.</summary>
     public string LiveTropoDir { get; set; } = "";
@@ -88,6 +96,7 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public double PanFloorDb { get; set; } = -100;
     public double PanRangeDb { get; set; } = 50;
     public bool PanAutoFloor { get; set; }
+    public double PanSpanHz { get; set; }                // larghezza mostrata intorno alla radio (Hz); 0 = tutta la banda
     public bool SkimmerOn { get; set; } = true;
     public bool RttySkimmerOn { get; set; } = true;
     public bool ScopeSkimmerOn { get; set; }          // il modulo non riceve lo scopio della radio

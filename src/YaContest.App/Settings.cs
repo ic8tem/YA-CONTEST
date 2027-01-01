@@ -223,10 +223,19 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int PanAvg { get; set; } = 3;                // media dello spettro: 1 = nessuna, N = esponenziale su circa N righe
     public string PanPalette { get; set; } = "blu notte"; // tavolozza della cascata (WaterfallPalette.Names)
     public bool PanSpots { get; set; } = true;           // etichette degli spot (cluster e ON4KST) sopra lo spettro
+    /// <summary>Panadapter sempre visibile: si riapre con il programma e resta sopra la finestra principale.</summary>
+    public bool PanKeepOpen { get; set; }
+    public int PanX { get; set; }
+    public int PanY { get; set; }
+    public double PanW { get; set; }
+    public double PanH { get; set; }
+    /// <summary>Accende lo skimmer CW quando sullo spettro si vedono segnali CW.</summary>
+    public bool SkimmerAuto { get; set; } = true;
     public bool PanSideList { get; set; } = true;        // nei contest VHF: colonna con chat ON4KST e spot della banda
     public double PanFloorDb { get; set; } = -100;       // scala fissa: livello di base (dB) = colore più scuro della cascata
     public double PanRangeDb { get; set; } = 50;         // scala fissa: dinamica (dB) dal livello di base al colore più chiaro
     public bool PanAutoFloor { get; set; }               // livello di base che segue il rumore (di serie spento)
+    public double PanSpanHz { get; set; }                // larghezza mostrata intorno alla radio (Hz); 0 = tutta la banda
     // skimmer CW e RTTY sull'IQ dell'SDR: nominativi decodificati come spot nella band map; un interruttore per ciascuno
     public bool SkimmerOn { get; set; } = true;
     public bool RttySkimmerOn { get; set; } = true;
@@ -295,7 +304,13 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string RotorPort { get; set; } = "";
     public string RotorHost { get; set; } = "127.0.0.1:12000";
     /// <summary>Gira il rotore da solo verso la stazione appena il suo locatore è noto (campo, call history, chat KST).</summary>
-    public bool RotorAuto { get; set; }
+    public bool RotorAuto { get; set; }   // fino alla 0.9.4, per tutte le bande; ora una scelta per gruppo di bande (qui sotto)
+    /// <summary>In HF di serie mai: il rotore non gira a ogni nominativo.</summary>
+    public YaContest.Radio.Rotators.RotorAutoMode RotorAutoHf { get; set; }
+    public YaContest.Radio.Rotators.RotorAutoMode? RotorAuto50 { get; set; }
+    public YaContest.Radio.Rotators.RotorAutoMode? RotorAuto144 { get; set; }
+    /// <summary>Da 50 MHz in su: avviso nel pannello quando la stazione scritta è fuori dal fascio.</summary>
+    public bool RotorBeamWarn { get; set; } = true;
     /// <summary>Corsa massima del rotore (360–450°): oltre 360 il programma prende la strada più breve nell'overlap
     /// (GS-232, SPID, EasyComm, Hamlib). 360 = rotore senza overlap.</summary>
     public int RotorMaxAzimuth { get; set; } = 360;
@@ -307,6 +322,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int RotorStallSec { get; set; } = 10;
     /// <summary>STOP dopo questi secondi di giro (0 = mai).</summary>
     public int RotorMaxSec { get; set; } = 120;
+    /// <summary>Inseguimento della Luna: elevazione minima e di quanti gradi si sposta prima di muovere l'antenna.</summary>
+    public double MoonMinEl { get; set; }
+    public double MoonStep { get; set; } = 2;
+    /// <summary>Avviso di vento forte (Open-Meteo), spento di serie.</summary>
+    public bool WindWarn { get; set; }
+    public int WindKmh { get; set; } = 60;
 
     // Rete
     public string ClusterHost { get; set; } = "dxc.ve7cc.net:23";
@@ -525,6 +546,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         PanelFonts ??= new();
         // 0.9.2: da un rotore solo a una lista
         Rotors ??= YaContest.Radio.Rotators.RotorConfig.FromSingle(RotorType, RotorHamlibModel, RotorPort, RotorHost, RotorMaxAzimuth);
+        // 0.9.5: rotazione automatica per gruppo di bande; chi l'aveva accesa la ritrova da 50 MHz in su, non in HF
+        var was = RotorAuto ? YaContest.Radio.Rotators.RotorAutoMode.Always : YaContest.Radio.Rotators.RotorAutoMode.Never;
+        RotorAuto50 ??= was; RotorAuto144 ??= was;
         // 0.3.1: nominativo e locatore generali separati da quelli di ogni contest
         if (GeneralCall.Length == 0) GeneralCall = Station.Call;
         if (GeneralLocator.Length == 0) GeneralLocator = Station.Locator;

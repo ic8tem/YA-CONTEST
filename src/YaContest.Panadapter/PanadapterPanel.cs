@@ -26,6 +26,7 @@ public sealed class PanadapterPanel : UserControl
     readonly WrapPanel _bar;
 
     static readonly string[] Speeds = { "2", "4", "8", "12", "20", "30", "40" };
+    static readonly int[] Widths = { 0, 100, 50, 20, 10, 5, 3 };
     static readonly string[] Avgs = { "1", "2", "3", "5", "8", "12", "20" };
 
     /// <param name="extra">Comandi in più nella barra, prima dello skimmer (es. «Elenco» in YA-CONTEST).</param>
@@ -37,7 +38,12 @@ public sealed class PanadapterPanel : UserControl
         View = new PanadapterView(host, settings);
         var zin = new Button { Content = "+", Padding = new Thickness(8, 0) }; var zout = new Button { Content = "−", Padding = new Thickness(8, 0) };
         var lbl = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
-        void Upd() => lbl.Text = View.ZoomLabel;
+        // larghezza a scelta, sempre intorno alla frequenza della radio
+        var width = Small(Widths.Select(k => k == 0 ? "tutto" : k + " kHz"), "tutto");
+        ToolTip.SetTip(width, "Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)");
+        bool fill = false;
+        width.SelectionChanged += (_, _) => { if (!fill && width.SelectedIndex >= 0) View.SetSpan(Widths[width.SelectedIndex] * 1000); };
+        void Upd() { lbl.Text = View.ZoomLabel; fill = true; width.SelectedIndex = Array.FindIndex(Widths, k => Math.Abs(k * 1000 - s.PanSpanHz) < 1); fill = false; }
         zin.Click += (_, _) => { View.Zoom(+1); Upd(); }; zout.Click += (_, _) => { View.Zoom(-1); Upd(); };
         View.ZoomChanged += Upd; Upd(); _updZoom = Upd;
         ToolTip.SetTip(zin, "Ingrandisci (anche Ctrl + rotella)"); ToolTip.SetTip(zout, "Riduci (anche Ctrl + rotella)");
@@ -70,21 +76,22 @@ public sealed class PanadapterPanel : UserControl
         auto.IsCheckedChanged += (_, _) => { s.PanAutoFloor = auto.IsChecked == true; s.Save(); UpdScale(); };
         View.ScaleChanged += UpdScale; UpdScale();
         // skimmer: un interruttore per ciascuno, e lo stato
-        CheckBox Skim(string text, string tip, bool on, Action<bool> set)
+        CheckBox Skim(string text, string tip, bool on, Action<bool> set, bool cw = false)
         {
             var c = new CheckBox { Content = text, IsChecked = on, VerticalAlignment = VerticalAlignment.Center };
             ToolTip.SetTip(c, tip);
-            c.IsCheckedChanged += (_, _) => { set(c.IsChecked == true); s.Save(); host.SkimmerChanged(); };
+            c.IsCheckedChanged += (_, _) => { if (_syncing) return; set(c.IsChecked == true); s.Save(); host.SkimmerChanged(cw); };
             return c;
         }
-        var skimCw = Skim("Skimmer CW", "Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)", s.SkimmerOn, v => s.SkimmerOn = v);
+        var skimCw = Skim("Skimmer CW", "Decodifica il CW di tutta la banda ricevuta e mette i nominativi nella band map (SKM, rombo azzurro; beacon in ambra)", s.SkimmerOn, v => s.SkimmerOn = v, cw: true);
         var skimRy = Skim("Skimmer RTTY", "Decodifica le stazioni RTTY di tutta la banda ricevuta (45 Bd, 170 Hz) e mette i nominativi nella band map alla frequenza del mark", s.RttySkimmerOn, v => s.RttySkimmerOn = v);
         var skimSc = Skim("Skimmer CW dallo scopio (beta)", "Sperimentale: legge il CW dalle righe dello scopio della radio. Con DeepCW si legge il CW fino a circa una parola al minuto per ogni riga al secondo; col decodificatore classico circa la metà", s.ScopeSkimmerOn, v => s.ScopeSkimmerOn = v);
+        _skimSync = () => { if (skimCw.IsChecked != s.SkimmerOn) { _syncing = true; skimCw.IsChecked = s.SkimmerOn; _syncing = false; } };   // acceso da solo sui segnali CW
         _skimVisible = () => { skimCw.IsVisible = skimRy.IsVisible = !host.FromScope; skimSc.IsVisible = host.FromScope; };   // la sorgente può cambiare a finestra aperta
         _skimVisible();
         var help = new TextBlock { Text = "clic = QSY · destro = split TX", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0), FontSize = 11, Foreground = Brushes.Gray };
         _bar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 4) };
-        foreach (var c in new Control[] { zout, zin, lbl, speed, avg, pal, fDown, fUp, fNoise, auto, _scaleLbl, spots }) _bar.Children.Add(c);
+        foreach (var c in new Control[] { zout, zin, width, lbl, speed, avg, pal, fDown, fUp, fNoise, auto, _scaleLbl, spots }) _bar.Children.Add(c);
         if (extra != null) foreach (var c in extra) _bar.Children.Add(c);
         foreach (var c in new Control[] { skimCw, skimRy, skimSc, _skimLbl, _splitOff, _splitLbl, help }) _bar.Children.Add(c);
         foreach (var c in _bar.Children) c.Margin = new Thickness(c is TextBlock ? 6 : 2, 1);   // la barra va a capo se la finestra è stretta
@@ -118,7 +125,11 @@ public sealed class PanadapterPanel : UserControl
     /// <summary>Una riga nuova dello spettro (da qualunque thread).</summary>
     public void PostRow(float[] row, double centerIfHz, double rate) => Dispatcher.UIThread.Post(() => View.AddRow(row, centerIfHz, rate));
 
+    /// <summary>Riga fine della fetta ingrandita (da qualunque thread).</summary>
+    public void PostZoomRow(float[] row, double centerIfHz, double rate) => Dispatcher.UIThread.Post(() => View.AddZoomRow(row, centerIfHz, rate));
+
     /// <summary>Aggiornamento periodico (ogni secondo, thread dell'interfaccia): scala, skimmer, split, avviso, spot.</summary>
+    readonly Action _skimSync; bool _syncing;
     readonly Action _updZoom;   // la banda ricevuta cambia con la sorgente: l'etichetta la segue
 
     public void Refresh()
@@ -126,7 +137,7 @@ public sealed class PanadapterPanel : UserControl
         _updZoom();
         if (!View.HasData) View.InvalidateVisual();
         UpdScale();
-        _skimLbl.Text = _h.SkimmerStatus; _skimVisible();
+        _skimLbl.Text = _h.SkimmerStatus; _skimVisible(); _skimSync();
         _h.ApplySettings();
         View.RefreshSpots();
         RigMoved();

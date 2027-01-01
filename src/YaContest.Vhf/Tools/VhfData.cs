@@ -16,6 +16,9 @@ public sealed class VhfData
     List<(string Call, string Loc, LocatorSource Src)> _flat = new();
     readonly Dictionary<string, (DateTime At, HashSet<string> Bands)> _past = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Stazioni per quadratino a sei caratteri, dalla sola banca dati del robot IARU (vhf.csv).</summary>
+    public IReadOnlyDictionary<string, int> Squares { get; private set; } = new Dictionary<string, int>();
+
     public string Status { get; private set; } = "Banche dati dei locatori: non lette";
     public bool Loaded { get; private set; }
     public event Action? Changed;
@@ -39,7 +42,7 @@ public sealed class VhfData
                 {
                     if (name.EndsWith(".DTA") && name.Contains("VHF")) { db.LoadMasterVhf(MasterDta.Load(f)); notes.Add(name); }
                     else if (name.StartsWith("CALL3")) { db.LoadCall3(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
-                    else if (name.EndsWith(".CSV") && name.Contains("VHF")) { db.LoadVhfCsv(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
+                    else if (name.EndsWith(".CSV") && name.Contains("VHF")) { var csv = File.ReadAllText(f, Encoding.Latin1); db.LoadVhfCsv(csv); Squares = PopularSquares.Count(csv); notes.Add(name); }
                     else if (name.Contains("EME") && name.EndsWith(".TXT")) { db.LoadEmeDb(File.ReadAllText(f, Encoding.Latin1)); notes.Add(name); }
                     else if (name.Contains("HISTORY") && name.EndsWith(".TXT")) { db.LoadCallHistory(CallHistory.Load(f)); notes.Add(name); }
                 }

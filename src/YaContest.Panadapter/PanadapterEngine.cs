@@ -24,10 +24,17 @@ public sealed class PanadapterEngine : IDisposable
 
     /// <summary>Una riga dello spettro: dB per bin, centro (Hz IF della sorgente), campionamento.</summary>
     public event Action<float[], double, double>? Row;
+    /// <summary>Riga fine della fetta ingrandita, solo mentre il panadapter è stretto.</summary>
+    public event Action<float[], double, double>? ZoomRow;
+    public void SetZoom(double offsetHz, double spanHz) => _pan?.Zoom.Set(offsetHz, spanHz);
     /// <summary>Nominativo dallo skimmer: modo («CW», «RTTY») e frequenza vera (kHz), sul thread dello skimmer.</summary>
     public event Action<SkimmerSpot, string, double>? SkimmerSpot;
     /// <summary>Stato della sorgente cambiato (IC-7610: in attesa, flusso, errori), sul thread del driver.</summary>
     public event Action<string>? StatusChanged;
+
+    readonly CwPresence _cw = new();
+    /// <summary>Segnali CW sullo spettro con lo skimmer spento (thread del driver).</summary>
+    public event Action? CwSeen;
 
     public PanadapterEngine()
     {
@@ -37,6 +44,7 @@ public sealed class PanadapterEngine : IDisposable
             foreach (var h in l) SsbHeard?.Invoke(IfToRfKHz(h.LoHz), IfToRfKHz(h.HiHz), h.SnrDb);
         };
         _skim.Spot += OnSkim;
+        _cw.Seen += () => CwSeen?.Invoke();
     }
 
     void OnSkim(SkimmerSpot sp, string mode, double center)
@@ -52,6 +60,7 @@ public sealed class PanadapterEngine : IDisposable
     /// <summary>L'SDR è sulla presa IF della radio: resta fermo, si muove la radio.</summary>
     public bool OnTap => _rig.TapIfHz > 0 && _rig.Source is not (IqSources.Tci or IqSources.Ic7610);
     /// <summary>Il centro dello spettro segue la radio a ogni QSY.</summary>
+    public double? SourceCenterHz => _dev?.CenterHz;
     public bool CenterFollowsRig => FromIcom || OnTap;
     double RigListenHz => RigXvtr.ToIf(_rig.FreqKHz * 1000) + _rig.RitHz;
     bool TapInverted => IfTapMath.Inverted((IfTapSide)Math.Clamp(_rig.TapSide, 0, 3), RigListenHz);
@@ -148,6 +157,7 @@ public sealed class PanadapterEngine : IDisposable
     {
         var p = new IqSpectrum(size, 12);
         p.Row += r => { var d = _dev; if (d != null) Row?.Invoke(r, d.CenterHz, d.SampleRate); };
+        p.Zoom.Row += (r, off, rate) => { var d = _dev; if (d != null && _pan == p) ZoomRow?.Invoke(r, d.CenterHz + off, rate); };
         return p;
     }
 
@@ -183,13 +193,22 @@ public sealed class PanadapterEngine : IDisposable
         }
     }
 
+    volatile bool _watchCw;
+
     /// <summary>Accende, spegne o aggiorna gli skimmer (ogni 2 s) secondo gli interruttori della barra e i modi del contest.</summary>
-    public void UpdateSkimmer(bool cw, bool rtty)
+    public void UpdateSkimmer(bool cw, bool rtty, bool watchCw = false)
     {
         if (_pan is { } p)
         {
-            if (!_rig.Ssb) p.Fast = null;
-            else p.Fast ??= (row, rate) => { if (_pan == p && _dev is { } d && rate >= 12000) _ssb.Push(row, d.CenterHz, rate, Environment.TickCount64); };
+            _watchCw = watchCw && !cw && _rig.SkimCw && _rig.SkimAuto;
+            if (!_rig.Ssb && !_watchCw) p.Fast = null;
+            else p.Fast ??= (row, rate) =>
+            {
+                if (_pan != p || _dev is not { } d || rate < 12000) return;
+                if (_rig.Tx) { _ssb.Reset(); _cw.Reset(); return; }
+                if (_rig.Ssb) _ssb.Push(row, d.CenterHz, rate, Environment.TickCount64);
+                if (_watchCw) _cw.Push(row, d.CenterHz, rate, Environment.TickCount64);
+            };
         }
         bool ok = _dev != null && ScaleWarning == null;   // con la scala falsa le frequenze degli spot sarebbero sbagliate
         _skim.Update(_dev?.SampleRate ?? 0, new SkimmerWant(ok && cw && _rig.SkimCw, ok && rtty && _rig.SkimRtty, _rig.SkimMaxChannels, _rig.SkimMinSnrDb, Inverted: PanXvtr.Enabled && PanXvtr.Inverted));

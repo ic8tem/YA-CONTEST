@@ -36,6 +36,17 @@ public sealed class RotorConfig
     public string Sectors { get; set; } = "";
     public int BeamWidth { get; set; } = 30;
     public bool Bidirectional { get; set; }
+    /// <summary>Rotore anche in elevazione (serve per inseguire la Luna).</summary>
+    public bool Elevation { get; set; }
+    /// <summary>Rampa: partenza e arrivo al 50 % e al 75 % della velocità, per i secondi indicati.</summary>
+    public bool Ramp { get; set; }
+    public double RampStart50 { get; set; } = 1;
+    public double RampStart75 { get; set; } = 1;
+    public double RampStop75 { get; set; } = 2;
+    public double RampStop50 { get; set; } = 1;
+    /// <summary>Tipi che sanno cambiare velocità: la rampa vale solo per loro.</summary>
+    public bool TakesSpeed => Type is "gs232" or "ya-rot-net";
+    public bool TakesElevation => Type is "gs232" or "spid" or "easycomm" or "hamlib" or "prosistel" or "ya-rot" or "ya-rot-net" or "pstrotator";
 
     /// <summary>Il programma comanda direttamente il controllore, quindi sa da che parte girerà l'antenna.</summary>
     public bool KnowsPath => Type is "gs232" or "spid" or "easycomm" or "hamlib" or "prosistel" or "dcu1";
@@ -82,15 +93,17 @@ public static class RotorPlanner
     /// sconosciuta): la strada più breve dentro la corsa, che non finisce in un settore vietato e, se la strada è nota, non lo
     /// attraversa. Da dentro un settore vietato si può sempre uscire. null = rifiutato, con il motivo.
     /// </summary>
-    public static double? Plan(RotorConfig c, double antennaAz, double? reading, out RotorRefusal why)
+    public static double? Plan(RotorConfig c, double antennaAz, double? reading, out RotorRefusal why, double? el = null)
     {
+        // antenna alzata: il lobo di dietro guarda sotto terra, le due direzioni non sono più la stessa cosa
+        bool both = c.Bidirectional && !(c.Elevation && el is > 5);
         why = RotorRefusal.None;
         var sectors = RotorConfig.ParseSectors(c.Sectors, out _);
         double wanted = Bearing.Norm360(antennaAz - c.AzOffset);
         if (!c.KnowsPath)
         {
             // il giro lo decide un altro programma: si controlla solo dove si va
-            var ends = c.Bidirectional ? new[] { wanted, Bearing.Norm360(wanted + 180) } : new[] { wanted };
+            var ends = both ? new[] { wanted, Bearing.Norm360(wanted + 180) } : new[] { wanted };
             foreach (var e in ends.OrderBy(e => reading is double r ? Math.Abs(AngDiff(e, r)) : 0))
                 if (!sectors.Any(s => Inside(e + c.AzOffset, s))) return e;
             why = RotorRefusal.ForbiddenSector;
@@ -102,8 +115,8 @@ public static class RotorPlanner
         double full = c.NorthPassing ? 540 : 360;   // il giro completo esatto coincide con l'inizio: 0, non 360
         double? from = reading is double p && !double.IsNaN(p) ? c.NorthPassing ? 180 + Bearing.Norm360(p - 180) : p : null;
         double? best = null; bool any = false;
-        for (double t = wanted; t <= max + 1e-9; t += c.Bidirectional ? 180 : 360) Try(t);
-        if (c.Bidirectional && wanted >= 180) Try(wanted - 180);
+        for (double t = wanted; t <= max + 1e-9; t += both ? 180 : 360) Try(t);
+        if (both && wanted >= 180) Try(wanted - 180);
         if (best is double b) return c.NorthPassing ? Bearing.Norm360(b) : b;
         why = any ? RotorRefusal.ForbiddenSector : RotorRefusal.OutOfTravel;
         return null;
@@ -118,6 +131,31 @@ public static class RotorPlanner
         }
     }
 
+    /// <summary>
+    /// Giro libero: fin dove si può andare in quel verso (+1 orario, −1 antiorario) dalla lettura <paramref name="reading"/>,
+    /// in gradi continui: il fine corsa o il bordo di un settore vietato. Se la strada la decide un altro programma si va a
+    /// passi di 90°. null = da quella parte non c'è più corsa.
+    /// </summary>
+    public static double? FreeEnd(RotorConfig c, double reading, int dir)
+    {
+        double min = c.NorthPassing ? 180 : Math.Clamp(c.MinAz, 0, 359), max = c.NorthPassing ? 540 : Math.Clamp(c.MaxAz, 1, c.TakesOverlap ? 450 : 360);
+        double from = c.NorthPassing ? 180 + Bearing.Norm360(reading - 180) : reading;
+        // il giro completo esatto per il controllore è di nuovo l'inizio: ci si ferma un grado prima
+        double end = dir > 0 ? (Math.Abs(max - min - 360) < 1e-9 || max is 360 or 540 ? max - 1 : max) : min;
+        if (!c.KnowsPath) { from = Bearing.Norm360(reading); end = from + dir * 90; }
+        foreach (var s in RotorConfig.ParseSectors(c.Sectors, out _))
+        {
+            // da dentro si può sempre uscire: la copia del settore che contiene l'antenna resta dietro, le altre fermano
+            for (double f = s.From - c.AzOffset - 720; f <= 1080; f += 360)
+                if (dir > 0 && f >= from - 1e-9 && f < end) end = f;
+                else if (dir < 0 && f + s.Width <= from + 1e-9 && f + s.Width > end) end = f + s.Width;
+        }
+        return (end - from) * dir > 2 ? end : null;
+    }
+
+    /// <summary>La lettura in gradi continui della corsa.</summary>
+    public static double Continuous(RotorConfig c, double reading) => c.KnowsPath && c.NorthPassing ? 180 + Bearing.Norm360(reading - 180) : reading;
+
     static bool Inside(double az, (double From, double Width) s) { double d = Bearing.Norm360(az - s.From); return d > 1e-9 && d < s.Width - 1e-9; }
 
     static bool Crosses(double a, double b, (double From, double Width) s)
@@ -130,15 +168,18 @@ public static class RotorPlanner
     public static double AngDiff(double a, double b) { double d = (a - b) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; }
 }
 
-/// <summary>Repeated: il rotore non è partito e il comando è stato ripetuto (il giro continua).</summary>
-public enum RotorAlarm { None, Stalled, TooLong, Repeated }
+/// <summary>Repeated: il rotore non è partito e il comando è stato ripetuto (il giro continua). WrongWay: gira dalla parte opposta a quella chiesta.</summary>
+public enum RotorAlarm { None, Stalled, TooLong, Repeated, WrongWay }
 
 /// <summary>Un rotore acceso: apparecchio, configurazione, movimento in corso.</summary>
 public sealed class RotorUnit : IDisposable
 {
     readonly object _lock = new();
     double _command, _lastPos;
-    int _repeats;
+    int _repeats, _free;
+    double _freeEnd;
+    double _coast;           // secondi in cui l'antenna, già in movimento, può ancora andare per inerzia nel verso di prima
+    int _way; double _mark;   // verso che l'operatore ha chiesto a un programma esterno, e il punto più avanti raggiunto
     DateTime _started, _moved;
 
     public RotorUnit(RotorConfig config, IRotator rotator) { Config = config; Rotator = rotator; }
@@ -161,29 +202,123 @@ public sealed class RotorUnit : IDisposable
     public bool ServesBand(string band) => Config.Bands.Count == 0 || Config.Bands.Contains(band, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Gira l'antenna verso <paramref name="az"/>; se è vietato non manda niente e dice perché.</summary>
-    public RotorRefusal Goto(double az, DateTime? now = null)
+    public RotorRefusal Goto(double az, DateTime? now = null, double? el = null)
     {
-        var cmd = RotorPlanner.Plan(Config, az, Rotator.AzimuthDeg ?? Rotator.TargetDeg, out var why);
+        var cmd = RotorPlanner.Plan(Config, az, Rotator.AzimuthDeg ?? Rotator.TargetDeg, out var why, Config.Elevation ? el ?? Rotator.ElevationDeg : null);
         if (cmd is not double c) return why;
+        RampStart(now ?? DateTime.UtcNow, Rotator.AzimuthDeg is double here ? RotorPlanner.AngDiff(c, here) : 0);
         lock (_lock)
         {
-            _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN;
+            _free = _way = 0; _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN; _nudge = null;
             Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
-        Send(c);
+        Send(c, Config.Elevation ? el : null);
         return RotorRefusal.None;
     }
 
-    void Send(double c) => _ = Rotator.SetAzimuthAsync(c).ContinueWith(t =>
+    /// <summary>Giro libero in corso: +1 orario, −1 antiorario, 0 = no.</summary>
+    public int FreeTurn => _free;
+
+    /// <summary>Gira in un verso finché non si preme STOP, o fino al fine corsa; falso se non si può.</summary>
+    public bool Free(int dir, DateTime? now = null)
+    {
+        dir = Math.Sign(dir);
+        if (dir == 0 || !Rotator.CanReadPosition || Rotator.AzimuthDeg is not double p || RotorPlanner.FreeEnd(Config, p, dir) is not double end) return false;
+        RampStart(now ?? DateTime.UtcNow, dir);
+        lock (_lock)
+        {
+            _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = Bearing360(end);
+            _started = _moved = now ?? DateTime.UtcNow; _lastPos = p;
+            Target = Bearing.Norm360(end + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
+        }
+        Send(_command);
+        return true;
+    }
+
+    double Bearing360(double end) => Config.KnowsPath && !Config.NorthPassing ? end : Bearing.Norm360(end);
+
+    (double Az, DateTime At)? _nudge;   // ultimo passo: i clic in fila si sommano
+
+    /// <summary>
+    /// Passo di pochi gradi da dov'è l'antenna; se un passo è appena stato dato, o il rotore gira verso una meta, dalla meta.
+    /// A fine corsa si rifiuta: per un grado non si fa il giro dall'altra parte.
+    /// </summary>
+    public RotorRefusal Nudge(double deg, DateTime? now = null)
+    {
+        var t = now ?? DateTime.UtcNow;
+        double? from = _nudge is { } n && (t - n.At).TotalSeconds < 5 ? n.Az : Moving && _free == 0 && Target is double g ? g : Azimuth;
+        if (from is not double f || !Rotator.CanReadPosition || Rotator.AzimuthDeg is not double p) return RotorRefusal.OutOfTravel;
+        double to = Bearing.Norm360(f + deg);
+        if (Config.KnowsPath)
+        {
+            if (RotorPlanner.Plan(Config, to, p, out var why, Rotator.ElevationDeg) is not double c) return why;
+            double turn = RotorPlanner.Continuous(Config, c) - RotorPlanner.Continuous(Config, p), wanted = RotorPlanner.AngDiff(to, Bearing.Norm360(p + Config.AzOffset));
+            if (Math.Abs(turn - wanted) > 90) return RotorRefusal.OutOfTravel;
+        }
+        else if (RotorPlanner.Plan(Config, to, p, out var why2, Rotator.ElevationDeg) is not double e) return why2;
+        else if (Math.Abs(RotorPlanner.AngDiff(e + Config.AzOffset, to)) > 90) return RotorRefusal.ForbiddenSector;   // l'altro capo dell'antenna: per un passo non si fa mezzo giro
+        bool was = Moving;
+        var no = Goto(to, t);
+        if (no == RotorRefusal.None)
+            lock (_lock) { _nudge = (to, t); if (!Config.KnowsPath) { _coast = was ? 4 : 0; _way = Math.Sign(RotorPlanner.AngDiff(_command, p)); _mark = p; } }
+        return no;
+    }
+
+    // ---- rampa di velocità (RotorRamp)
+    bool _ramping; int _rampPct = 100, _rampDir; double _rampPos, _cruise; DateTime _rampAt, _rampMoved, _rampRead;
+    ISpeedRotator? Speedy => Config.Ramp && Config.TakesSpeed && Rotator is ISpeedRotator { CanSpeed: true } s ? s : null;
+    /// <summary>Velocità in uso mentre la rampa lavora; null = a velocità piena o senza rampa.</summary>
+    public int? RampPercent => _ramping && _rampPct < 100 ? _rampPct : null;
+
+    void RampStart(DateTime now, double turn)
+    {
+        if (Speedy is not { } s || Rotator.AzimuthDeg is not double) return;   // senza posizione non si saprebbe quando accelerare
+        int dir = Math.Sign(turn);
+        lock (_lock)
+        {
+            // già in corsa nello stesso verso (passi in fila, Luna): non si riparte piano
+            if (_ramping && dir == _rampDir) { _rampMoved = now; return; }
+            _ramping = true; _rampDir = dir; _rampAt = _rampMoved = _rampRead = now; _rampPos = Rotator.AzimuthDeg ?? 0;
+            _rampPct = RotorRamp.Percent(Config, 0, double.MaxValue, _cruise);
+        }
+        s.SetSpeed(_rampPct);
+    }
+
+    /// <summary>Da chiamare quattro volte al secondo mentre il rotore gira. Alla fine la velocità torna al 100 %.</summary>
+    public void RampTick(DateTime now)
+    {
+        if (!_ramping || Speedy is not { } s || Rotator.AzimuthDeg is not double p) { RampEnd(); return; }
+        int want;
+        lock (_lock)
+        {
+            double d = Math.Abs(RotorPlanner.AngDiff(p, _rampPos)), dt = (now - _rampRead).TotalSeconds;
+            if (d >= 1)
+            {
+                if (_rampPct == 100 && dt > 0.2 && d / dt is > 0.3 and < 30) _cruise = _cruise > 0 ? _cruise * 0.8 + d / dt * 0.2 : d / dt;
+                _rampPos = p; _rampMoved = _rampRead = now;
+            }
+            double togo = Config.KnowsPath ? Math.Abs(RotorPlanner.Continuous(Config, p) - (_free != 0 ? _freeEnd : RotorPlanner.Continuous(Config, _command))) : Math.Abs(RotorPlanner.AngDiff(p, _command));
+            bool still = (now - _rampMoved).TotalSeconds > (Moving ? 4 : 2);
+            if (togo < 1 || still) { _ramping = false; want = 100; }
+            else want = RotorRamp.Percent(Config, (now - _rampAt).TotalSeconds, togo, _cruise);
+            if (want == _rampPct) return;
+            _rampPct = want;
+        }
+        s.SetSpeed(want);
+    }
+
+    void RampEnd() { if (!_ramping) return; _ramping = false; _rampPct = 100; Speedy?.SetSpeed(100); }
+
+    void Send(double c, double? el = null) => _ = Rotator.SetAzimuthAsync(c, el).ContinueWith(t =>
     {
         var ex = t.Exception!.InnerException ?? t.Exception;
-        lock (_lock) { CommandError = ex.Message; Moving = false; }
+        lock (_lock) { CommandError = ex.Message; Moving = false; _free = 0; }
     }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
 
     public void Stop()
     {
-        lock (_lock) { Moving = false; Target = null; Alarm = RotorAlarm.None; }
-        Rotator.Stop();
+        lock (_lock) { Moving = false; Target = null; Alarm = RotorAlarm.None; _free = _way = 0; _nudge = null; }
+        Rotator.Stop(); RampEnd();
     }
 
     /// <summary>
@@ -205,8 +340,17 @@ public sealed class RotorUnit : IDisposable
                 if (running > (maxSec > 0 ? maxSec : 120)) { Moving = false; Target = null; }
                 return RotorAlarm.None;
             }
-            if (Math.Abs(RotorPlanner.AngDiff(p, _command)) <= 5)
+            if (_free != 0 && !Config.KnowsPath && Math.Abs(RotorPlanner.AngDiff(p, _command)) <= 45
+                && RotorPlanner.FreeEnd(Config, p, _free) is double go && Math.Abs(RotorPlanner.AngDiff(go, _command)) > 10)
+            {   // la strada la decide un altro programma: si sposta la meta più avanti, sempre a meno di mezzo giro
+                _freeEnd = go; _command = Bearing360(go); Target = Bearing.Norm360(go + Config.AzOffset); again = _command;
+            }
+            // nel giro libero la meta può essere a quasi un giro da qui: si confrontano i gradi della corsa, non la direzione
+            else if (_free != 0 && Config.KnowsPath ? Math.Abs(RotorPlanner.Continuous(Config, p) - _freeEnd) <= 5 : Math.Abs(RotorPlanner.AngDiff(p, _command)) <= 5)
             {
+                // passo su un programma esterno: la lettura può essere ancora quella di partenza, si guarda prima da che parte va
+                if (_way != 0 && _free == 0 && running < 6) return RotorAlarm.None;
+                _free = _way = 0;
                 // arrivato (molti controllori si fermano qualche grado prima)
                 Moving = false; Target = null; return RotorAlarm.None;
             }
@@ -215,16 +359,22 @@ public sealed class RotorUnit : IDisposable
             // apparecchio scollegato: la posizione è vecchia, non è un blocco del rotore
             if (Rotator.Status != DeviceStatus.Connected) { _moved = now; if (maxSec <= 0 || running <= maxSec) return RotorAlarm.None; }
             Alarm = maxSec > 0 && running > maxSec ? RotorAlarm.TooLong : stallSec > 0 && (now - _moved).TotalSeconds > stallSec ? RotorAlarm.Stalled : RotorAlarm.None;
-            if (Alarm != RotorAlarm.None) { Moving = false; Target = null; }
-            else if (stallSec >= 6 && _repeats < 2 && running >= stallSec * (_repeats + 1) / 3.0) { _repeats++; again = _command; }
+            if (_way != 0 && Alarm == RotorAlarm.None)
+            {   // il giro lo fa un altro programma: se per il suo fine corsa prende l'altra strada, si ferma
+                double d = RotorPlanner.AngDiff(p, _mark) * _way;
+                if (d > 0 || running < _coast) _mark = p; else if (d < -8) Alarm = RotorAlarm.WrongWay;
+            }
+            if (Alarm != RotorAlarm.None) { Moving = false; Target = null; _free = _way = 0; again = null; _nudge = null; }
+            else if (again == null && stallSec >= 6 && _repeats < 2 && running >= stallSec * (_repeats + 1) / 3.0) { _repeats++; again = _command; }
         }
-        if (again is double c) { Send(c); return RotorAlarm.Repeated; }
+        if (again is double c) { Send(c); return _free != 0 && !Config.KnowsPath ? RotorAlarm.None : RotorAlarm.Repeated; }
         if (Alarm == RotorAlarm.None) return Alarm;
-        Rotator.Stop();
+        Rotator.Stop(); RampEnd();
         return Alarm;
     }
 
-    public void Dispose() => Rotator.Dispose();
+    /// <summary>Il giro libero dura finché non si preme STOP: a programma chiuso lo STOP non c'è più, quindi si ferma qui.</summary>
+    public void Dispose() { if (_free != 0) Stop(); else RampEnd(); Rotator.Dispose(); }
 }
 
 /// <summary>Nome e colore dati dal server (rotori della stazione remota).</summary>

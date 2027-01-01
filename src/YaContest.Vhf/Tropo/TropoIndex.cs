@@ -215,7 +215,7 @@ public sealed class TropoIndex
     /// </summary>
     public async Task UpdateAsync(HttpClient http, string cacheDir, int maxHours, CancellationToken ct)
     {
-        var fresh = new List<TropoRaster>(); var index = new List<TropoCacheEntry>(); var problems = new List<string>();
+        var fresh = new List<TropoRaster>(); var index = new List<TropoCacheEntry>(); var problems = new List<string>(); var files = new List<byte[]>();
         Directory.CreateDirectory(cacheDir);
         foreach (var fonte in new[] { "hepburn", "f5len" })
         {
@@ -233,12 +233,12 @@ public sealed class TropoIndex
                         if (im.RunUtc is DateTime known && known.AddHours(im.Hours) < DateTime.UtcNow.AddHours(-3)) continue;
                         var (bytes, produced) = await Download(http, im.Url, ct);
                         var file = $"tropo_{reg.Key}_{im.Hours:000}.png";
-                        try { await File.WriteAllBytesAsync(Path.Combine(cacheDir, file), bytes, ct); } catch (IOException) { }
                         var run = im.RunUtc ?? TropoSources.EstimateRun(fonte, produced);
                         var r = Build(reg, fonte, Decoder(bytes), im.Hours, run, im.Url, out var why);
                         if (r == null) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {why}"); continue; }
                         fresh.Add(r);
                         index.Add(new TropoCacheEntry { Region = reg.Key, Fonte = fonte, Hours = im.Hours, Url = im.Url, File = file, RunUtc = run, FetchedUtc = DateTime.UtcNow });
+                        files.Add(bytes);
                     }
                     catch (OperationCanceledException) { throw; }
                     catch (Exception ex) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {ex.Message}"); }
@@ -249,11 +249,26 @@ public sealed class TropoIndex
         foreach (var p in problems.Take(12)) Log?.Invoke($"{DateTime.UtcNow:HH:mm:ss}  {p}");
         if (fresh.Count > 0)
         {
-            try { File.WriteAllText(IndexPath(cacheDir), JsonSerializer.Serialize(index)); } catch (IOException) { }
+            SaveCache(cacheDir, index, files);
             SetRasters(fresh);
         }
         Status = fresh.Count > 0 ? $"Indice tropo: {fresh.Count} mappe scaricate alle {DateTime.UtcNow:HH:mm} UTC" : "Indice tropo: nessuna mappa letta" + (problems.Count > 0 ? " (" + problems[0] + ")" : "");
         Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Immagini e indice su disco, solo a scaricamento finito: uno interrotto lascia intatto quello che c'era. L'indice vecchio
+    /// si toglie per primo, così non si abbina mai la sua corsa a immagini nuove.
+    /// </summary>
+    static void SaveCache(string dir, List<TropoCacheEntry> index, List<byte[]> files)
+    {
+        try
+        {
+            File.Delete(IndexPath(dir));
+            for (int i = 0; i < index.Count; i++) File.WriteAllBytes(Path.Combine(dir, index[i].File), files[i]);
+            File.WriteAllText(IndexPath(dir), JsonSerializer.Serialize(index));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     /// <summary>Immagini salvate dal modulo VHF: valide se scaricate da meno di <see cref="RefreshHours"/> ore.</summary>

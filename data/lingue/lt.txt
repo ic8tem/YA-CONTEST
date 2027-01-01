@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radijas buvo likęs AM: grąžintas �
 IOTA ({0} gruppi)	IOTA (grupės: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — nėra IOTA sąrašo (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Nėra IOTA sąrašo: atsisiųskite groups.json ir dxcc_matches_one_iota.json iš iota-world.org (Downloads) ir įdėkite į {0} — Nustatymai › Duomenų bazės
+Nessun rotore configurato	Sukimo įrenginys nesukonfigūruotas
+Luna: serve il locatore della stazione	Mėnulis: reikia stoties lokatoriaus
+Inseguo la Luna: STOP per smettere	Seku Mėnulį: STOP, kad baigtumėte
+Inseguo la Luna solo in azimut: STOP per smettere	Seku Mėnulį tik azimutu: STOP, kad baigtumėte
+Luna: inseguimento spento	Mėnulis: sekimas išjungtas
+Luna {0}° / {1}°	Mėnulis {0}° / {1}°
+Luna bassa fino alle {0}Z	Mėnulis žemai iki {0}Z
+Luna bassa	Mėnulis žemai
+Rotore {0}: la Luna è in un settore vietato	Sukimo įrenginys {0}: Mėnulis yra uždraustame sektoriuje
+Rotore {0}: la Luna è fuori dalla corsa	Sukimo įrenginys {0}: Mėnulis yra už eigos ribų
+Vento forte nelle prossime ore: {0} km/h da {1}°	Artimiausiomis valandomis stiprus vėjas: {0} km/h iš {1}°
+Vento forte: {0} km/h da {1}°	Stiprus vėjas: {0} km/h iš {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vėjas {0} km/h: antena pavėjui, {1}°
 fine	pabaiga
 pausa	pertrauka
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: liko 2 minutės, paskui {1} pertrauka
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Sukimo įrenginys {0}: sustabdytas, padėtis nesikeičia jau {1} s. Patikrinkite variklį, stabdį ir anteną
 Rotore {0}: non si muove, ripeto il comando	Rotatorius {0}: nejuda, kartoju komandą
 Rotore {0}: fermato, gira da più di {1} secondi	Sukimo įrenginys {0}: sustabdytas, sukasi ilgiau nei {1} s
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Sukimo įrenginys {0}: sustabdytas, sukosi priešinga kryptimi, nei prašyta
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Sukimo įrenginys {0}: {1}° yra draudžiamame sektoriuje arba kelias eina per jį
 Rotore {0}: {1}° è fuori dalla corsa	Sukimo įrenginys {0}: {1}° yra už eigos ribų
-Nessun rotore configurato	Sukimo įrenginys nesukonfigūruotas
+Nessun rotore in elevazione su questa banda	Šiame diapazone nėra vietos kampo sukimo įrenginio
+Rotore → {0}° / {1}°	Sukimo įrenginys → {0}° / {1}°
 Rotore → {0}°	Sukimo įrenginys → {0}°
+Giro libero orario: STOP per fermare	Laisvas sukimas pagal laikrodį: STOP, kad sustabdytumėte
+Giro libero antiorario: STOP per fermare	Laisvas sukimas prieš laikrodį: STOP, kad sustabdytumėte
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Laisvas sukimas: sukimo įrenginys nepraneša savo padėties arba į tą pusę eiga baigėsi
+Rotore {0}: non dice dov'è, i passi non si possono fare	Sukimo įrenginys {0}: nepraneša, kur yra, žingsnių atlikti negalima
+Rotore {0}: da quella parte c'è un settore vietato	Sukimo įrenginys {0}: ta kryptimi yra uždraustas sektorius
+Rotore {0}: da quella parte la corsa è finita	Sukimo įrenginys {0}: ta kryptimi eiga baigiasi
+{0} è a {1}°: fuori dal fascio	{0} yra {1}° kryptimi: už spindulio ribų
+Consiglio: {0}° · {1} da collegare	Patarimas: {0}° · dar nedirbta: {1}
+Consiglio: {0}°	Patarimas: {0}°
 Rotore → {0}° (automatico)	Sukimo įrenginys → {0}° (automatiškai)
 Direzione sconosciuta (serve il locatore)	Kryptis nežinoma (reikia lokatoriaus)
 Rotore fermo	Sukimo įrenginys sustabdytas
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Klasteris neprijungtas (Nustatymai
 Nessuno spot da lavorare più in alto	Aukščiau nėra spotų, su kuriais dirbti
 Nessuno spot da lavorare più in basso	Žemiau nėra spotų, su kuriais dirbti
 Beacon {0} su {1} kHz: in ascolto	Švyturys {0}, {1} kHz: klausomasi
+Segnali CW sullo spettro: ho acceso lo skimmer	CW signalai spektre: įjungiau skimerį
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF modulis uždarė savo panadapterį: SDR čia vėl laisvas
 QSY dal modulo VHF non fatto: in trasmissione	QSY iš VHF modulio neatliktas: vyksta siuntimas
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR užėmęs YA-CONTEST: pažymėkite «Panadapteris VHF modulyje» skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas › Panadapteris
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW skimeris
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekoduoja CW visoje priimamoje juostoje (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Kai SDR įjungtas (panadapteris arba CW priėmimas), dekoduoti šaukiniai patenka į bandmap su žyma SKM: kviečiantys CQ – su pilnu rombu ir «CQ», esantys ryšyje – su tuščiu rombu ir «vyksta QSO» (nuskaitytas vieną kartą tinka, jei šaukinys žinomas). Besibaigiantys /B ir esantys švyturių segmentuose pažymėti «švyturys»: spustelėjus pereinama klausytis, šaukinio į lauką neįrašant.
+Skimmer CW da solo	CW skimeris automatiškai
+si accende quando sullo spettro si vedono segnali CW	įsijungia, kai spektre matomi CW signalai
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Tik varžybose su CW. Jei jį išjungiate ranka iš panadapterio, jis lieka išjungtas iki kito paleidimo.
 Skimmer RTTY	RTTY skimeris
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekoduoja RTTY stotis visoje priimamoje juostoje (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd ir 170 Hz, varžybose, kuriose yra RTTY. SKM spotai turi mark dažnį; spustelėjus transiveris nueina į reikiamą vietą ir su FSK, ir su AFSK per LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Kur mane girdi (RBN)…
 Ore di attività e pause…	Veiklos valandos ir pertraukos…
 Andamento del rate…	Tempo eiga…
 Band map: mostra / nascondi	Bandmap: rodyti / slėpti
+Log sopra e spettro sotto	Žurnalas viršuje, spektras apačioje
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Triukšmo slopinimas SSB (RNNoise): įjungti / išjungti
 Filtro della radio: stretto / largo	Transiverio filtras: siauras / platus
 Disposizione pannelli…	Skydelių išdėstymas…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Dešinysis spustelėjimas: keisti makrokomandą
 Mappa	Žemėlapis
 Trascina per allargare o stringere i QTC	Vilkite, kad praplėstumėte arba susiaurintumėte QTC
 Trascina per allargare o stringere le colonne	Vilkite, kad praplėstumėte arba susiaurintumėte stulpelius
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Kad žurnalas būtų viršuje, o spektras apačioje, reikia bent 1000 taškų aukščio ekrano
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap paslėptas (Ctrl+A – parodyti)
 Band map visibile	Bandmap matomas
 Testo RTTY/CW	RTTY/CW tekstas
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Sąrašas
 Tara qui	Kalibruoti čia
 Riapri	Vėl atidaryti
+Sempre visibile	Visada matomas
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapteris kartu su programa pats vėl atsidaro toje pačioje vietoje ir lieka virš pagrindinio lango: spektras visada paruoštas QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF varžybos: ON4KST žinutės su dažniu ir juostos spotai. HF RUN ir split režimu: kas tave kviečia
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Transiverio IF: tiksliai nustatykite stiprią stotį (SSB ir RTTY – nešlį, ties nuliniu mušimu) ir paspauskite. Programa išmatuoja, kiek ji matoma pasislinkusi, ir išsaugo šio režimo pataisą
 Riapri con {0}	Vėl atidaryti: {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM formatas (UDP)
 di serie	numatytoji
 verde	žalia
 viola	violetinė
+solo se fuori dal fascio	tik jei už spindulio ribų
 Rotori d'antenna	Antenų sukimo įrenginiai
 Opzioni	Parinktys
 Pannello	Skydelis
 Mostra il pannello dei rotori	Rodyti sukimo įrenginių skydelį
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Eilutė po transiverio juosta, tik jei yra bent vienas sukimo įrenginys: padėtis, tikslas, → DX, ilgasis kelias, STOP ir ranka įvedami laipsniai. Be skydelio lieka Alt+L, Alt+Shift+L ir Ctrl+Shift+B (STOP visiems).
-Rotazione automatica	Automatinis sukimas
-Gira da solo verso la stazione quando il suo locatore è noto	Pats sukasi į stotį, kai žinomas jos lokatorius
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Nebūtina: trumpam nustojus rašyti, sukimo įrenginys sukasi į šaukinio lokatorių (laukas, call history, KST pokalbiai). Alt+L tai daro rankiniu būdu.
+Gira da solo in HF	Sukti automatiškai KB
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Po trumpos rašymo pauzės sukimo įrenginys pasisuka į lauke įrašytą stotį. KB numatyta niekada: suktumėte ties kiekvienu šaukiniu.
+Gira da solo a 50 e 70 MHz	Sukti automatiškai 50 ir 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Reikia lokatoriaus (laukas, call history, KST pokalbiai). Alt+L suka ranka.
+Gira da solo da 144 MHz in su	Sukti automatiškai nuo 144 MHz
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Įspėti, jei įrašyta stotis yra už spindulio ribų (nuo 50 MHz)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Sukimo įrenginių skydelyje mygtuku «Sukti». Atsižvelgiama į įrenginio lapelio plotį.
 Rotore bloccato (secondi)	Sukimo įrenginys užstrigo (sekundės)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jei sukimo įrenginiui duota komanda, o padėtis tiek laiko nesikeičia, programa jį sustabdo ir įspėja. 0 = kontrolė išjungta.
 Giro più lungo (secondi)	Ilgiausias sukimas (sekundės)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Praėjus šiam laikui sukimo įrenginys vis tiek sustoja. Lėti įrenginiai apsisuka per 60–100 sekundžių. 0 = kontrolė išjungta.
+Luna: elevazione minima (gradi)	Mėnulis: mažiausias aukštis (laipsniais)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Žemiau šio aukščio sekimas laukia, kol Mėnulis pakils. Mygtukas «Mėnulis» atsiranda sukimo įrenginių skydelyje, kai varžybos vyksta per Mėnulį (EME).
+Luna: passo (gradi)	Mėnulis: žingsnis (laipsniais)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antena pajuda, kai Mėnulis pasislenka tiek. Su siauro spindulio antenomis sumažinkite iki 1.
+Vento forte	Stiprus vėjas
+Avvisa e proponi di mettere l'antenna lungo il vento	Įspėti ir pasiūlyti pasukti anteną pavėjui
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Dabartinis ir kitų trijų valandų vėjas iš Open-Meteo, nuskaitomas kas ketvirtį valandos. Siunčiamas tik keturių simbolių kvadratas. Antena pati nejuda.
+Soglia del vento (km/h)	Vėjo riba (km/h)
+Conta la raffica più forte.	Skaičiuojamas stipriausias gūsis.
 Tipo	Tipas
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT šiame kompiuteryje: YA-ROT reikia įjungti «PstRotator» klausymą. YA-ROT serveris: prievadas 4533 pirmajam sukimo įrenginiui, 4534 antrajam… Nuotolinė stotis: per tą patį ryšį kaip transiveris (serveris 0.6.5 arba naujesnis).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Trumpas, pvz., «HF» arba «144». Tuščia = tipo pavadinimas; nuotolinei stočiai – serveryje įrašytas pavadinimas.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lapelio plotis (laipsniais)
 Solo per il disegno sulla mappa.	Tik piešiniui žemėlapyje.
 bidirezionale (dipolo rotativo): basta mezzo giro	dvikryptė (sukamas dipolis): pakanka pusės apsisukimo
+Elevazione	Vietos kampas
+Il rotore muove anche l'elevazione	Įrenginys suka ir vietos kampu
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Reikia norint sekti Mėnulį. Skirta GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT ir PstRotator.
+Rampa	Rampa
+Parti e fermati piano	Pradėti ir sustoti švelniai
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Pradeda 50 % greičiu, pereina į 75 %, tada į 100 %; prieš pasiekiant tikslą daro atvirkščiai. Veikia su Yaesu GS-232B ir su rotctld (YA-ROT server): kiti valdikliai neturi greičio komandos.
+Partenza al 50% (secondi)	Paleidimas 50 % greičiu (sekundės)
+Partenza al 75% (secondi)	Paleidimas 75 % greičiu (sekundės)
+Arrivo al 75% (secondi)	Stabdymas 75 % greičiu (sekundės)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Stabdymo sekundės skaičiuojamos kaip sukimas visu greičiu, kurį programa išmatuoja pati.
+Arrivo al 50% (secondi)	Stabdymas 50 % greičiu (sekundės)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L suka tik naudojamo diapazono sukimo įrenginius. Nepažymėta nieko = visi diapazonai.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Sukimo įrenginys {0}: draudžiami sektoriai rašomi taip: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Sukimo įrenginys {0}: pasirinkite COM prievadą
@@ -1893,6 +1950,8 @@ Mio call	Mano šaukinys
 Suo call	Jo šaukinys
 Sblocca ROS	Atblokuoti SWR
 gradi	laipsniai
+Gira	Sukti
+Luna	Mėnulis
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Nuotolinio transiverio filtro plotis: rodomas tas, kuris iš tikrųjų nustatytas, spustelėkite, kad pakeistumėte
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveris sustabdė siuntimą dėl didelio SWR. Patikrinkite anteną, tada atblokuokite
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Sukti į stotį, esančią šaukinio lauke (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Ilgasis kelias (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Sustabdyti visus sukimo įrenginius (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Įrašykite laipsnius ir paspauskite Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Įrašykite laipsnius ir paspauskite Enter; jei įrenginys suka ir vietos kampu – azimutas/aukštis, pvz., 120/35
 Rotore: scrivi un numero da 0 a 360	Sukimo įrenginys: įrašykite skaičių nuo 0 iki 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Laisvas sukimas prieš laikrodį: antena sukasi, kol paspausite STOP, arba iki galinės atramos
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Laisvas sukimas pagal laikrodį: antena sukasi, kol paspausite STOP, arba iki galinės atramos
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Žingsniai po 1, 2, 5 ir 10 laipsnių: paeiliui spaudžiant jie sumuojasi
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antena seka Mėnulį azimutu ir (jei įrenginys tai turi) vietos kampu. Išjungiama paspaudus STOP arba davus bet kurią kitą komandą sukimo įrenginiui
+Gira l'antenna nella direzione scritta qui accanto	Pasukti anteną šalia nurodyta kryptimi
 Gira solo questo rotore verso la stazione nel campo nominativo	Sukti tik šį įrenginį į stotį, esančią šaukinio lauke
 Ferma solo questo rotore	Sustabdyti tik šį sukimo įrenginį
 BLOCCATO	UŽSTRIGO
 OVERLAP	PERSIDENGIMAS
 Fermato: la posizione non cambiava	Sustabdytas: padėtis nesikeitė
 Fermato: girava da troppo tempo	Sustabdytas: sukosi per ilgai
+Fermato: girava dalla parte opposta	Sustabdytas: sukosi priešinga kryptimi
 Alt+L muove questo rotore	Alt+L suka šį įrenginį
 Non serve la banda in uso: Alt+L non lo muove	Neaptarnauja naudojamo diapazono: Alt+L jo nesuka
 Radio remota	Nuotolinis transiveris
@@ -2286,6 +2351,7 @@ QSO nei log	QSO žurnaluose
 Nominativi diversi	Skirtingi šaukiniai
 Paesi collegati	Susisiektos šalys
 QSO verificati	Patikrinti QSO
+Classifica	Reitingas
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Rezultatas po žurnalų kryžminės patikros; šalia deklaruotas. Tai nėra oficialus varžybų rezultatas.
 Mappa dei collegamenti	Ryšių žemėlapis
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Užpildyta: susisiekta. Tik kontūras: susisiekta kitame diapazone. Vilkite, kad perslinktumėte; pelės ratuku arba dviem pirštais didinkite.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 virš 50 MHz: diapazonui {0} reikia transverterio (Nustatymai › Transiveris › Transverteris) — su {1} MHz osciliatoriumi IF būtų {2} MHz, už transiverio aprėpties
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverteris (osciliatorius {0} MHz) diapazone {1} nereikalingas — išjunkite jį skiltyje Nustatymai › Transiveris › Transverteris
 Split off	Split išj.
+tutto	viskas
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Spektro plotis aplink transiverio dažnį (taip pat + ir − arba Ctrl + ratukas)
 {0} righe/s	{0} eil./s
 Velocità della cascata (righe al secondo)	Krioklio greitis (eilučių per sekundę)
 media off	vid. išj.
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» neįvykdyta (RPRT {1})
 , errore di I/O	, I/O klaida
 rigctld: frequenza non leggibile	rigctld: dažnis neįskaitomas
 nessuna risposta	nėra atsakymo
+il controllore non accetta la velocità: rampa non usata	valdiklis nepriima greičio: rampa nenaudojama
 il controllore GS-232 non risponde	GS-232 valdiklis neatsako
 risposta GS-232 non valida: {0}	netinkamas GS-232 atsakymas: {0}
 il controllore SPID non risponde	SPID valdiklis neatsako
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Korespondentas:
 Sciami (prossimi massimi)	Srautai (artimiausi maksimumai)
 Luna ed EME	Mėnulis ir EME
+Insegui la Luna	Sekti Mėnulį
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antena seka Mėnulį, kol paspausite STOP arba pasuksite ją kitaip. Žingsnis ir mažiausias aukštis: YA-CONTEST, Nustatymai › Antenų sukimo įrenginiai
   attivo	  aktyvus
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiantas RA {0}° Dec {1}°, {2} km/s, aktyvumas {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dieninis srautas (tik radijas)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antena {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	EME langai per artimiausias 48 h (Mėnulis abiem virš {0}°):
 nessuna	nėra
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  maks. {3}°/{4}°  viduryje: az {5}° el {6}°
+Smetti di inseguire	Nebesekti
+aspetto che la Luna salga	laukiu, kol Mėnulis pakils
+antenna sulla Luna	antena nukreipta į Mėnulį
+nessun rotore	nėra sukimo įrenginio
 Luna da {0}: az {1}° el {2}°	Mėnulis iš {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	iš {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Mano aido Doplerio poslinkis {0} Hz
+con {0} {1} Hz	su {0} {1} Hz
 Mostra	Rodyti
 ultimi QSO	paskutiniai QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Po kiekvieno QSO čia rodomi aukštesni varžybų diapazonai su ta stotimi.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST pokalbiai neprijungti: p
 multibanda: {0}	keli diapazonai: {0}
 {0} sked aggiunti	pridėta {0} sked
 sked già presenti	sked jau yra
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Sektoriai = dar nedirbti km kiekviena kryptimi. Spustelėjimas = pasukti anteną ten
+Anche a 50 e 70 MHz	Ir 50 bei 70 MHz
+Conta la previsione tropo	Atsižvelgti į tropo prognozę
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Kai tropo atviras (indeksas virš 2), toliau nei 200 km esančios stotys ta kryptimi sveria daugiau
+Azzera gli ascolti	Nulinti klausymus
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Neseniai klausytos kryptys maždaug dvidešimčiai minučių nusileidžia reitinge: taip visos iš karto vėl tampa lygios
+Le migliori direzioni	Geriausios kryptys
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimutas/sekundės, atskirti kableliais, pvz., 325/60, 0/60, 30/40
+Dai quadratini più popolati	Iš tankiausių mažųjų kvadratų
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Kryptys, kuriose aplink jus daugiausia žinomų stočių, iš IARU roboto duomenų bazės, po 45 sekundes
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Nėra mažųjų kvadratų: reikia duomenų bazės vhf.csv ir stoties lokatoriaus
+Dalle migliori direzioni	Iš geriausių krypčių
+Avvia il giro	Pradėti ratą
+Salta	Praleisti
+Ferma il giro e tutti i rotori	Sustabdo ratą ir visus sukimo įrenginius
+Gira finché non premi STOP, o fino al fine corsa	Suka, kol paspausite STOP, arba iki galinės atramos
+Tutti i quadratini	Visi mažieji kvadratai
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Mažųjų kvadratų su daugiausia stočių sąrašas, kvadratas po kvadrato: spustelėjus antena pasukama ten
+Quadratini entro km	Mažieji kvadratai iki km
+⟲ Antiorario	⟲ Prieš laikrodį
+Orario ⟳	Pagal laikrodį ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Žingsnis laipsniais nuo dabartinės antenos padėties; paeiliui spaudžiant jie sumuojasi
+Gira a mano	Sukti ranka
+Giro d'ascolto	Klausymo ratas
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Laikas sustoja, kol siunčiate arba lauke yra šaukinys. Jei anteną pasukate kitaip, ratas pristabdomas.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Etapai: įrašykite azimutą/sekundes, atskirdami kableliais, pvz., 325/60, 0/60
+Puntamento spento	Krypties patarimai išjungti
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Varžybos per Mėnulį: sekimas yra kortelėje MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Galioja nuo 144 MHz; 50 ir 70 MHz su varnele žemiau. KB antena sukama ranka.
+Nessuna stazione da collegare	Nėra nedirbtų stočių
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Reikia ON4KST pokalbių, clusterio arba lokatorių duomenų bazės.
+Resta qui: {0}°	Likite čia: {0}°
+Prossima direzione: {0}°	Kita kryptis: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} pokalbiuose ar clusteryje, dar {1} žinomos{2}
+ · nessun rotore: gira a mano	 · nėra sukimo įrenginio: sukite ranka
+Gira a {0}°	Sukti į {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	nedirbta: {0} · {1} km
+nessuno adesso · {0} note	dabar nėra · žinomos: {0}
+Riprendi	Tęsti
+Tappa {0}/{1}: l'antenna va a {2}°	Etapas {0}/{1}: antena sukasi į {2}°
+Gira a mano a {0}° · ancora {1} s	Sukite ranka į {0}° · dar {1} s
+In ascolto a {0}° · ancora {1} s	Klausoma {0}° kryptimi · dar {1} s
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Laukiama: siunčiate arba lauke yra šaukinys
+In pausa	Pristabdyta
+In pausa: l'antenna è stata girata in altro modo	Pristabdyta: antena pasukta kitaip
+Giro fermato: il rotore non raggiunge nessuna tappa	Ratas sustabdytas: sukimo įrenginys nepasiekia nė vieno etapo
+media delle due	abiejų vidurkis
+propria (GFS)	sava (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo indeksas: programoje YA-CONTEST trūksta stoties lokatoriaus
+{0} — uso le mappe Hepburn e F5LEN	{0} — naudoju Hepburn ir F5LEN žemėlapius
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Žemėlapiai: William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org). Skaitymo variklis: LIVETROPOVHF, autorius IC8TEM (GPL-3.0). Hepburn indeksas: 0–1 normalu, 3 pagerėjimas, 5 stipru, 7 labai stipru, 8+ bangolaidis. «Iki» = atstumas, kuriame vidurkis yra 3 ar daugiau.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Sava IC8TEM LIVETROPOVHF prognozė (GPL-3.0) iš GFS modelio profilių (NOAA/NCEP, NOMADS paslauga; Open-Meteo.com atsargai ir jūros temperatūrai), maždaug 1000 km spinduliu. Indeksas kaip Hepburn: 0–1 normalus, 3 pagerėjimas, 5 stiprus, 7 labai stiprus, 8+ bangolaidis. «Iki» = atstumas, kuriame vidurkis išlieka 3 arba didesnis.
 Indice tropo: in attesa	Tropo indeksas: laukiama
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Iš kur imamas indeksas: Hepburn ir F5LEN žemėlapiai arba sava prognozė, apskaičiuota čia iš GFS profilių
 Apri LIVETROPOVHF	Atidaryti LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Paleidžia LIVETROPOVHF iš nustatymuose nurodyto aplanko (žemėlapis, spotai realiuoju laiku, sava prognozė)
   Ora:	  Valanda:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Žemėlapiai: William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org). Skaitymo variklis: LIVETROPOVHF, autorius IC8TEM (GPL-3.0). Hepburn indeksas: 0–1 normalu, 3 pagerėjimas, 5 stipru, 7 labai stipru, 8+ bangolaidis. «Iki» = atstumas, kuriame vidurkis yra 3 ar daugiau.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Nurodykite LIVETROPOVHF aplanką skiltyje Nustatymai › VHF įrankiai.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF nerasta: {0} (atsisiųskite iš github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropo indeksas: atsisiunčiami žemėlapiai…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo indeksas: atsisiuntimas nustatymuose išjungtas{0}
  e nessuna mappa recente in LIVETROPOVHF	 ir LIVETROPOVHF nėra naujų žemėlapių
 Indice tropo: {0}	Tropo indeksas: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo indeksas: programoje YA-CONTEST trūksta stoties lokatoriaus
 adesso ({0}Z)	dabar ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Geriausia: kryptis {0} ({1}), {2}°, {3}Z, indeksas {4} ({5}){6}
  · bande: {0} MHz	 · diapazonai: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Kryptis
 fino a	iki
 ora	valanda
 Nessuna direzione coperta dalle mappe scelte.	Pasirinkti žemėlapiai neapima jokios krypties.
+Nessuna previsione: premi «Aggiorna».	Prognozės nėra: paspauskite «Atnaujinti».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Nėra žemėlapių: paspauskite «Atnaujinti» (arba nustatymuose nurodykite LIVETROPOVHF).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antena {2}°, {3} km, vidutinis indeksas {4} (maks. {5}, {6}){7}
 , aperto fino a {0} km	, atvira iki {0} km
  · prova {0} MHz	 · bandykite {0} MHz
+Puntamento	Krypties patarimai
 Nel fascio	Spindulyje
 Multibanda	Keli diapaz.
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Taip pat stotys iš lokatorių duomenų bazių (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn ŠV Europa
 Hepburn Europa E	Hepburn R Europa
 F5LEN Europa	F5LEN Europa
-media delle due	abiejų vidurkis
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF aplankas (nebūtina)
 Cartella di LIVETROPOVHF	LIVETROPOVHF aplankas
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (tuščia = tipinės vertės)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Didžiausias atstumas (km)
 Strumenti VHF: previsione tropo	VHF įrankiai: tropo prognozė
 Indice	Indeksas
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Žemėlapių autoriai yra William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org); juos skaito IC8TEM programos LIVETROPOVHF variklis. Jei nurodote įdiegtos LIVETROPOVHF aplanką ir jame yra naujų žemėlapių, modulis naudoja juos nieko neatsisiųsdamas.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«sava (GFS)» yra sava LIVETROPOVHF prognozė, apskaičiuota čia iš GFS modelio profilių: ją pasirinkus, modulis iš NOMADS (NOAA) atsisiunčia maždaug 1000 km aplink jūsų kvadratą per kiekvieną naują skaičiavimą (4 kartus per dieną, apie pusantros minutės).
 Strumenti VHF: multibanda	VHF įrankiai: keli diapazonai
 Messaggio di QSY	QSY pranešimas
 Frequenze di QSY	QSY dažniai
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked po (minučių)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Pranešime: {freq} = dažnis MHz, {call} = šaukinys, {band} = diapazonas.
 Strumenti VHF: EME	VHF įrankiai: EME
 Elevazione minima Luna (°)	Mažiausias Mėnulio aukštis (°)
+risposta troppo grande	atsakymas per didelis
+NOMADS: risposta {0}, attendo 30 s	NOMADS: atsakymas {0}, laukiu 30 s
+NOMADS non risponde	NOMADS neatsako
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: nėra neseno GFS skaičiavimo
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Sava prognozė: atsisiunčiu GFS iš NOMADS, {0} iš {1} ({2} UTC skaičiavimas)
+NOMADS: corsa GFS incompleta	NOMADS: GFS skaičiavimas nepilnas
+limite orario di Open-Meteo raggiunto	pasiekta Open-Meteo valandos riba
+limite giornaliero di Open-Meteo raggiunto	pasiekta Open-Meteo paros riba
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: minutės riba, laukiu 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo atmetė užklausą
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo ir toliau atmeta dėl minutės ribos
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Sava prognozė: atsisiunčiu GFS iš Open-Meteo, {0} taškų iš {1}
+Previsione propria: nessun dato	Sava prognozė: nėra duomenų
+Previsione propria: zona della stazione non valida	Sava prognozė: netinkama stoties zona
+Previsione propria: scarico i profili GFS…	Sava prognozė: atsisiunčiu GFS profilius…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS neatsako: tęsiu su Open-Meteo…
+i dati ricevuti non contengono profili validi	gautuose duomenyse nėra tinkamų profilių
+Previsione propria: interrotta	Sava prognozė: nutraukta
+Previsione propria non riuscita: {0}	Sava prognozė nepavyko: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Sava prognozė: {0} UTC GFS iš {1}, {2} taškų, apskaičiuota {3} UTC
 Indice tropo: nessun dato	Tropo indeksas: nėra duomenų
 taratura assente	nėra kalibravimo
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: perskaityta žemėlapių: {3}

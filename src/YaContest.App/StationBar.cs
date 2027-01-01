@@ -33,6 +33,11 @@ public sealed class StationBar : Border
     readonly ComboBox _which = new() { FontSize = 12, MinHeight = 24, Padding = new Thickness(6, 1), VerticalAlignment = VerticalAlignment.Center };
     readonly TextBox _deg = new() { Width = 52, MinHeight = 24, FontSize = 12, Padding = new Thickness(4, 2), Watermark = "gradi", VerticalAlignment = VerticalAlignment.Center, FontFamily = Ui.Mono };
     readonly List<Chip> _chips = new();
+    readonly TextBlock _hint = Ui.Text("", 12, true, "YaMult2");
+    readonly Button _hintGo = Small("Gira");
+    double? _hintAz;
+    readonly ToggleButtonLite _moonBtn = new("Luna");
+    readonly TextBlock _moonText = Ui.Text("", 12, true, "YaText", true);
     bool _filling;
 
     sealed record Chip(RotorUnit Unit, Border Box, TextBlock Name, CompassRose Rose, TextBlock Az, TextBlock Target, TextBlock Flag, Button Dx, Button Stop);
@@ -62,7 +67,7 @@ public sealed class StationBar : Border
         ToolTip.SetTip(dx, "Gira verso la stazione nel campo nominativo (Alt+L)");
         ToolTip.SetTip(lp, "Percorso lungo (Alt+Maiusc+L)");
         ToolTip.SetTip(stop, "Ferma tutti i rotori (Ctrl+Maiusc+B)");
-        ToolTip.SetTip(_deg, "Scrivi i gradi e premi Invio");
+        ToolTip.SetTip(_deg, "Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35");
         dx.Click += (_, _) => { _svc?.RotateToCurrent(); _w.FocusCall(); };
         lp.Click += (_, _) => { _svc?.RotateToCurrent(true); _w.FocusCall(); };
         stop.Click += (_, _) => { _svc?.StopRotor(); _w.FocusCall(); };
@@ -71,6 +76,10 @@ public sealed class StationBar : Border
             if (e.Key == Key.Escape) { _deg.Text = ""; _w.FocusCall(); return; }
             if (e.Key != Key.Enter) return;
             e.Handled = true;
+            var ae = (_deg.Text ?? "").Split('/');
+            if (ae.Length == 2 && double.TryParse(ae[0].Trim(' ', '°').Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var za) && za is >= 0 and <= 360
+                && double.TryParse(ae[1].Trim(' ', '°').Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var ze) && ze is >= 0 and <= 180)
+            { _svc?.RotateTo(za, null, ze); _deg.Text = ""; _w.FocusCall(); return; }
             if (double.TryParse((_deg.Text ?? "").Trim().TrimEnd('°').Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var d) && d is >= 0 and <= 360)
             { _svc?.RotateTo(d); _deg.Text = ""; _w.FocusCall(); }
             else { _w.Toast("Rotore: scrivi un numero da 0 a 360"); _deg.SelectAll(); }
@@ -82,7 +91,27 @@ public sealed class StationBar : Border
             _svc.Rotors.Selected = i > 0 && i <= _svc.Rotors.Units.Count ? _svc.Rotors.Units[i - 1] : null;
             Refresh(); _w.FocusCall();
         };
-        foreach (var c in new Control[] { _which, _deg, dx, lp, stop }) _cmd.Children.Add(c);
+        var ccw = Small("⟲"); var cw = Small("⟳");
+        ToolTip.SetTip(ccw, "Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa");
+        ToolTip.SetTip(cw, "Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa");
+        ccw.Click += (_, _) => { _svc?.RotateFree(-1); _w.FocusCall(); }; cw.Click += (_, _) => { _svc?.RotateFree(1); _w.FocusCall(); };
+        // passi: un menu con ±1, ±2, ±5, ±10 che resta aperto, così si può cliccare più volte
+        var steps = Small("±°");
+        ToolTip.SetTip(steps, "Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano");
+        var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
+        foreach (int d in new[] { -10, -5, -2, -1, 1, 2, 5, 10 })
+        {
+            var b = Small(d > 0 ? "+" + d : "−" + -d); b.MinWidth = 38; b.HorizontalContentAlignment = HorizontalAlignment.Center;
+            b.Click += (_, _) => _svc?.RotateStep(d); sp.Children.Add(b);
+        }
+        steps.Flyout = new Flyout { Content = sp, Placement = PlacementMode.Bottom };
+        ToolTip.SetTip(_moonBtn, "L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore");
+        _moonBtn.Click += (_, _) => { _svc?.SetMoon(!_svc.MoonOn); _w.FocusCall(); };
+        _moonText.VerticalAlignment = VerticalAlignment.Center;
+        _hint.VerticalAlignment = VerticalAlignment.Center; _hintGo.IsVisible = false;
+        ToolTip.SetTip(_hintGo, "Gira l'antenna nella direzione scritta qui accanto");
+        _hintGo.Click += (_, _) => { if (_hintAz is double a) _svc?.RotateTo(a); _w.FocusCall(); };
+        foreach (var c in new Control[] { _which, _deg, steps, dx, lp, ccw, cw, stop, _moonBtn, _moonText, _hint, _hintGo }) _cmd.Children.Add(c);
     }
 
     static StackPanel Line() => new() { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 2, 14, 2), VerticalAlignment = VerticalAlignment.Center };
@@ -151,6 +180,11 @@ public sealed class StationBar : Border
         if (_client is { } c) RefreshRemote(svc, c);
         if (_chips.Count == 0) return;
         FillWhich();
+        var hint = svc.RotorHint();
+        _hintAz = hint?.Az; _hint.Text = hint?.Text ?? ""; _hintGo.IsVisible = hint != null;
+        bool moon = svc.MoonOn || svc.IsEme;
+        _moonBtn.IsVisible = _moonText.IsVisible = moon;
+        if (moon) { _moonBtn.SetOn(svc.MoonOn); var mt = svc.MoonText; if (_moonText.Text != mt) _moonText.Text = mt; }
         var active = svc.Rotors.For(_w.CurrentBand);
         foreach (var x in _chips)
         {
@@ -159,8 +193,8 @@ public sealed class StationBar : Border
             if (x.Name.Text != u.Name) x.Name.Text = u.Name;
             if (brush != null) x.Name.Foreground = brush; else x.Name.Res(TextBlock.ForegroundProperty, "YaMult");
             x.Rose.Set(u.Azimuth, u.Target, u.Config.Bidirectional, brush);
-            x.Az.Text = u.Azimuth is double a ? $"{a:0}°" : "—";
-            x.Target.Text = u.Target is double t ? $"→ {t:0}°" : "";
+            x.Az.Text = (u.Azimuth is double a ? $"{a:0}°" : "—") + (u.Config.Elevation && u.Rotator.ElevationDeg is double el ? $" / {el:0}°" : "");
+            x.Target.Text = (u.Target is double t ? $"→ {t:0}°" : "") + (u.RampPercent is int pct ? $" {pct}%" : "");
             bool ok = u.Rotator.Status == DeviceStatus.Connected;
             x.Flag.Text = u.Alarm != RotorAlarm.None ? "BLOCCATO" : !ok ? "non collegato" : u.InOverlap ? "OVERLAP" : "";
             // bordo acceso = lo muove Alt+L (banda in uso o rotore scelto)
@@ -168,6 +202,7 @@ public sealed class StationBar : Border
             x.Box.Res(BorderBrushProperty, u.Alarm != RotorAlarm.None ? "YaMult1" : on ? "YaAccent" : "YaBorder");
             x.Box.Opacity = on ? 1 : 0.65;
             var tip = u.Alarm == RotorAlarm.Stalled ? "Fermato: la posizione non cambiava" : u.Alarm == RotorAlarm.TooLong ? "Fermato: girava da troppo tempo"
+                : u.Alarm == RotorAlarm.WrongWay ? "Fermato: girava dalla parte opposta"
                 : u.CommandError.Length > 0 ? u.CommandError : !ok && u.Rotator.LastError.Length > 0 ? u.Rotator.LastError
                 : on ? "Alt+L muove questo rotore" : "Non serve la banda in uso: Alt+L non lo muove";
             if (ToolTip.GetTip(x.Box) as string != tip) ToolTip.SetTip(x.Box, tip);

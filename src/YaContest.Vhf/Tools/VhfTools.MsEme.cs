@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using YaContest.Core.Geo;
 using YaContest.Vhf.Air;
 using YaContest.Vhf.Tropo;
 
@@ -15,7 +16,8 @@ public sealed partial class VhfTools
 {
     TextBox _msLoc = null!;
     StackPanel _showerList = null!, _msHours = null!, _emeList = null!;
-    TextBlock _msTitle = null!, _moonNow = null!;
+    TextBlock _msTitle = null!, _moonNow = null!, _moonState = null!;
+    Button _moonGo = null!;
     MeteorShower? _shower;
 
     Control BuildMsEme()
@@ -44,6 +46,13 @@ public sealed partial class VhfTools
         var col3 = new DockPanel { MinWidth = 300 };
         var h3 = T("Luna ed EME", Muted); DockPanel.SetDock(h3, Dock.Top); col3.Children.Add(h3);
         DockPanel.SetDock(_moonNow, Dock.Top); col3.Children.Add(_moonNow);
+        _moonGo = new Button { Content = "Insegui la Luna", FontWeight = FontWeight.Bold };
+        ToolTip.SetTip(_moonGo, "L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna");
+        _moonGo.Click += (_, _) => { _tour.Pause(); _link.Moon(!_link.MoonOn); };
+        _moonState = T("", Muted); _moonState.VerticalAlignment = VerticalAlignment.Center;
+        var mb = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 4), Children = { _moonGo, _moonState } };
+        DockPanel.SetDock(mb, Dock.Top); col3.Children.Add(mb);
+        _link.MoonChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(RenderMoonNow);
         col3.Children.Add(new ScrollViewer { Content = _emeList });
         Grid.SetColumn(col2, 1); Grid.SetColumn(col3, 2);
         g.Children.Add(col1); g.Children.Add(col2); g.Children.Add(col3);
@@ -128,9 +137,17 @@ public sealed partial class VhfTools
         if (_moonNow == null) return;
         var now = DateTime.UtcNow;
         var parts = new List<string>();
-        if (LocOk(MyLoc)) { var me = Geo.FromLocator(MyLoc); var (a, e) = Moon.Position(me.Lat, me.Lon, now); parts.Add(Lang.T($"Luna da {MyLoc}: az {a:0}° el {e:0}°")); }
+        _moonGo.Content = _link.MoonOn ? "Smetti di inseguire" : "Insegui la Luna"; _moonGo.IsEnabled = _link.Connected && (_link.MoonOn || _link.RotorAz != null);
+        _moonState.Text = _link.MoonOn ? _link.MoonWaiting ? "aspetto che la Luna salga" : "antenna sulla Luna" : _link.RotorAz == null ? "nessun rotore" : "";
+        if (LocOk(MyLoc)) { var me = Geo.FromLocator(MyLoc); var m = MoonEphemeris.At(now, me.Lat, me.Lon); parts.Add(Lang.T($"Luna da {MyLoc}: az {m.Az:0.0}° el {m.El:0.0}°")); }
         var dxLoc = (_msLoc?.Text ?? "").Trim().ToUpperInvariant();
-        if (LocOk(dxLoc)) { var dx = Geo.FromLocator(dxLoc); var (a, e) = Moon.Position(dx.Lat, dx.Lon, now); parts.Add(Lang.T($"da {dxLoc}: az {a:0}° el {e:0}°")); }
+        if (LocOk(dxLoc)) { var dx = Geo.FromLocator(dxLoc); var m = MoonEphemeris.At(now, dx.Lat, dx.Lon); parts.Add(Lang.T($"da {dxLoc}: az {m.Az:0}° el {m.El:0}°")); }
+        if (LocOk(MyLoc) && YaContest.Core.Model.Band.FromName(Band) is { } b && b.LowKHz >= 50000)
+        {
+            var me = Geo.FromLocator(MyLoc); double mhz = b.LowKHz / 1000.0;
+            parts.Add(Lang.T($"Doppler della mia eco {MoonEphemeris.Doppler(now, me.Lat, me.Lon, me.Lat, me.Lon, mhz):+0;-0} Hz"));
+            if (LocOk(dxLoc)) { var dx = Geo.FromLocator(dxLoc); parts.Add(Lang.T($"con {dxLoc} {MoonEphemeris.Doppler(now, me.Lat, me.Lon, dx.Lat, dx.Lon, mhz):+0;-0} Hz")); }
+        }
         _moonNow.Text = parts.Count == 0 ? "" : string.Join(" · ", parts) + $" ({now:HH:mm}Z)";
     }
 }

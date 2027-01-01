@@ -134,7 +134,9 @@ public static class EntryLine
             if (h.TryGetValue(col, out var v)) return v.Trim().ToUpperInvariant();
             return h.FirstOrDefault(kv => kv.Key.Equals(col, StringComparison.OrdinalIgnoreCase)).Value?.Trim().ToUpperInvariant() ?? "";
         }
-        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false || valid(f.List!, f.Canonical(v)));
+        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List)
+            || f.ListWarnOnly && f.Kind != "qth"   // QSO party: una stazione del posto ha «TX» nella call history ma manda la contea
+            || valid == null || valid(f.List!, v) || valid(f.List!, f.Canonical(v)));
         bool exch1 = false;
         for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < fields.Count; i++)

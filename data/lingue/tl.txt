@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Naiwan sa AM ang radyo: ibinalik sa {
 IOTA ({0} gruppi)	IOTA ({0} grupo)
 {0} — elenco IOTA assente (groups.json)	{0} — walang listahan ng IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Walang listahan ng IOTA: i-download ang groups.json at dxcc_matches_one_iota.json mula sa iota-world.org (Downloads) at ilagay sa {0} — Mga setting › Mga database
+Nessun rotore configurato	Walang naka-configure na rotator
+Luna: serve il locatore della stazione	Buwan: kailangan ang locator ng istasyon
+Inseguo la Luna: STOP per smettere	Sinusundan ang Buwan: STOP para tumigil
+Inseguo la Luna solo in azimut: STOP per smettere	Sinusundan ang Buwan sa azimuth lang: STOP para tumigil
+Luna: inseguimento spento	Buwan: patay ang pagsubaybay
+Luna {0}° / {1}°	Buwan {0}° / {1}°
+Luna bassa fino alle {0}Z	Mababa ang Buwan hanggang {0}Z
+Luna bassa	Mababa ang Buwan
+Rotore {0}: la Luna è in un settore vietato	Rotator {0}: nasa ipinagbabawal na sektor ang Buwan
+Rotore {0}: la Luna è fuori dalla corsa	Rotator {0}: lampas sa ikot ang Buwan
+Vento forte nelle prossime ore: {0} km/h da {1}°	Malakas na hangin sa susunod na mga oras: {0} km/h mula {1}°
+Vento forte: {0} km/h da {1}°	Malakas na hangin: {0} km/h mula {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Hangin {0} km/h: antenna nakahanay sa hangin, {1}°
 fine	tapos
 pausa	pahinga
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 minuto na lang, pagkatapos {1} na pahinga
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: pinahinto, {1} segundo nang hindi nagbabago ang posisyon. Suriin ang motor, preno at antenna
 Rotore {0}: non si muove, ripeto il comando	Rotator {0}: hindi gumagalaw, inuulit ang command
 Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: pinahinto, mahigit {1} segundo nang umiikot
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotator {0}: pinahinto, umiikot sa kabaligtaran ng hiniling na direksiyon
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: nasa bawal na sektor ang {1}°, o dumaraan dito ang ruta
 Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: lampas sa saklaw ng ikot ang {1}°
-Nessun rotore configurato	Walang naka-configure na rotator
+Nessun rotore in elevazione su questa banda	Walang elevation rotator sa bandang ito
+Rotore → {0}° / {1}°	Rotator → {0}° / {1}°
 Rotore → {0}°	Rotator → {0}°
+Giro libero orario: STOP per fermare	Malayang pag-ikot pakanan: STOP para huminto
+Giro libero antiorario: STOP per fermare	Malayang pag-ikot pakaliwa: STOP para huminto
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Malayang pag-ikot: hindi sinasabi ng rotator ang posisyon nito, o dulo na ng ikot sa panig na iyon
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotator {0}: hindi sinasabi ang posisyon, hindi magagawa ang mga hakbang
+Rotore {0}: da quella parte c'è un settore vietato	Rotator {0}: may ipinagbabawal na sektor sa panig na iyon
+Rotore {0}: da quella parte la corsa è finita	Rotator {0}: dulo na ng ikot sa panig na iyon
+{0} è a {1}°: fuori dal fascio	Nasa {1}° ang {0}: wala sa beam
+Consiglio: {0}° · {1} da collegare	Payo: {0}° · {1} kokontakin
+Consiglio: {0}°	Payo: {0}°
 Rotore → {0}° (automatico)	Rotator → {0}° (awtomatiko)
 Direzione sconosciuta (serve il locatore)	Hindi alam ang direksyon (kailangan ang locator)
 Rotore fermo	Huminto ang rotator
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Hindi nakakonekta ang cluster (Mga
 Nessuno spot da lavorare più in alto	Wala nang spot na puwedeng kontakin pataas
 Nessuno spot da lavorare più in basso	Wala nang spot na puwedeng kontakin pababa
 Beacon {0} su {1} kHz: in ascolto	Beacon {0} sa {1} kHz: nakikinig
+Segnali CW sullo spettro: ho acceso lo skimmer	May mga signal na CW sa spectrum: binuksan ang skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Isinara ng VHF module ang panadapter nito: libre na ulit dito ang SDR
 QSY dal modulo VHF non fatto: in trasmissione	Hindi nagawa ang QSY mula sa VHF module: nagpapadala
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	Hawak ng YA-CONTEST ang SDR: lagyan ng tsek ang «Panadapter sa VHF module» sa Mga setting › Radyo, keyer at audio › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dine-decode ang CW ng buong tinatanggap na saklaw (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Kapag naka-on ang SDR (panadapter o pagtanggap ng CW), pumupunta sa band map ang mga na-decode na call sign na may tatak na SKM: punong diyamante at «CQ» ang tumatawag ng CQ, hungkag na diyamante at «nasa QSO» ang nasa kontak (ang minsan lang nabasa ay binibilang kung kilalang call sign). Minamarkahang «beacon» ang mga nagtatapos sa /B at ang nasa mga beacon segment: click = pupunta para makinig, walang call sign sa field.
+Skimmer CW da solo	Kusang CW skimmer
+si accende quando sullo spettro si vedono segnali CW	bumubukas kapag may nakikitang signal na CW sa spectrum
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Sa mga contest lang na may CW. Kapag manu-mano mong pinatay sa panadapter, mananatili itong patay hanggang sa susunod na pagbukas.
 Skimmer RTTY	RTTY skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dine-decode ang mga istasyong RTTY ng buong tinatanggap na saklaw (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd at 170 Hz, sa mga contest na may RTTY. Frequency ng mark ang nasa mga SKM spot; sa isang click, napupunta ang radyo sa tamang lugar, FSK man o AFSK sa LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Saan ako naririnig (RBN)…
 Ore di attività e pause…	Mga oras ng aktibidad at mga pahinga…
 Andamento del rate…	Takbo ng rate…
 Band map: mostra / nascondi	Band map: ipakita / itago
+Log sopra e spettro sotto	Log sa itaas, spectrum sa ibaba
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Pagbabawas ng ingay sa SSB (RNNoise): on / off
 Filtro della radio: stretto / largo	Filter ng radyo: makitid / malapad
 Disposizione pannelli…	Ayos ng mga panel…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Right-click: baguhin ang macro
 Mappa	Mapa
 Trascina per allargare o stringere i QTC	I-drag para palaparin o paliitin ang mga QTC
 Trascina per allargare o stringere le colonne	I-drag para palaparin o paliitin ang mga column
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Para sa log sa itaas at spectrum sa ibaba, kailangan ng screen na hindi bababa sa 1000 point ang taas
 Band map nascosta (Ctrl+A per mostrarla)	Nakatago ang band map (Ctrl+A para ipakita)
 Band map visibile	Nakikita ang band map
 Testo RTTY/CW	RTTY/CW text
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Listahan
 Tara qui	I-calibrate dito
 Riapri	Buksan muli
+Sempre visibile	Laging nakikita
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Kusang bumubukas muli ang panadapter kasama ng programa, sa parehong puwesto, at nananatili sa ibabaw ng pangunahing window: laging handa ang spectrum para sa QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Mga contest sa VHF: mga mensahe ng ON4KST na may frequency at mga spot ng band. HF sa RUN at split: sino ang tumatawag sa iyo
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF ng radyo: itono nang tama sa isang malakas na istasyon (sa SSB at RTTY, isang carrier sa zero beat) at pindutin. Susukatin ng programa kung gaano ito nakalipat at ise-save ang koreksyon para sa mode na ito
 Riapri con {0}	Buksan muli gamit ang {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM format (UDP)
 di serie	default
 verde	berde
 viola	lila
+solo se fuori dal fascio	kung wala lang sa beam
 Rotori d'antenna	Mga antenna rotator
 Opzioni	Mga opsyon
 Pannello	Panel
 Mostra il pannello dei rotori	Ipakita ang panel ng mga rotator
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Isang linya sa ilalim ng strip ng radyo, kung may kahit isang rotator lang: posisyon, destinasyon, → DX, long path, STOP at manu-manong degree. Kahit walang panel, gumagana pa rin ang Alt+L, Alt+Shift+L at Ctrl+Shift+B (STOP ng lahat).
-Rotazione automatica	Awtomatikong pag-ikot
-Gira da solo verso la stazione quando il suo locatore è noto	Kusang umiikot patungo sa istasyon kapag alam ang locator nito
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsyonal: pagkatapos ng sandaling paghinto sa pagta-type, umiikot ang rotator sa locator ng call sign (field, call history, KST chat). Manu-mano itong ginagawa ng Alt+L.
+Gira da solo in HF	Kusang umikot sa HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Pagkatapos ng sandaling paghinto sa pagta-type, pupunta ang rotator sa istasyong nasa field. Sa HF, hindi kailanman bilang default: iikot ito sa bawat call sign.
+Gira da solo a 50 e 70 MHz	Kusang umikot sa 50 at 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Kailangan ng locator (field, call history, KST chat). Alt+L para manu-manong paikutin.
+Gira da solo da 144 MHz in su	Kusang umikot mula 144 MHz pataas
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Magbabala kapag wala sa beam ang na-type na istasyon (mula 50 MHz pataas)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Sa panel ng mga rotator, may button na «Ipihit». Ginagamit ang lapad ng lobe ng rotator.
 Rotore bloccato (secondi)	Naka-stuck na rotator (segundo)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Kung inutusan ang rotator at hindi nagbago ang posisyon sa loob ng oras na ito, pinahihinto ito ng programa at nagbababala. 0 = naka-off ang pagsusuri.
 Giro più lungo (secondi)	Pinakamatagal na ikot (segundo)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Pagkalipas ng oras na ito, hihinto ang rotator anuman ang mangyari. 60–100 segundo ang isang ikot ng mababagal na rotator. 0 = naka-off ang pagsusuri.
+Luna: elevazione minima (gradi)	Buwan: pinakamababang elevation (degree)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Kapag mas mababa sa elevation na ito, hinihintay ng pagsubaybay na sumikat ang Buwan. Lumalabas ang button na «Buwan» sa panel ng rotator kapag via Buwan (EME) ang contest.
+Luna: passo (gradi)	Buwan: hakbang (degree)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Gumagalaw ang antenna kapag ganito na ang inilipat ng Buwan. Para sa antennang makitid ang beam, ibaba sa 1.
+Vento forte	Malakas na hangin
+Avvisa e proponi di mettere l'antenna lungo il vento	Magbabala at imungkahing ihanay ang antenna sa hangin
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Ang hangin ngayon at sa susunod na tatlong oras mula sa Open-Meteo, binabasa tuwing 15 minuto. Ang 4 na karakter na grid square lang ang ipinapadala. Hindi gumagalaw nang kusa ang antenna.
+Soglia del vento (km/h)	Hangganan ng hangin (km/h)
+Conta la raffica più forte.	Ang pinakamalakas na bugso ang binibilang.
 Tipo	Uri
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT sa PC na ito: sa YA-ROT, dapat naka-on ang pakikinig na «PstRotator». YA-ROT server: port 4533 para sa unang rotator, 4534 para sa ikalawa… Remote na istasyon: dumaraan sa koneksyon din ng radyo (server 0.6.5 o mas bago).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Maikli, hal. «HF» o «144». Walang laman = pangalan ng uri; para sa remote na istasyon, ang pangalang nasa server.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lapad ng lobe (degree)
 Solo per il disegno sulla mappa.	Para lang sa guhit sa mapa.
 bidirezionale (dipolo rotativo): basta mezzo giro	dalawang direksyon (umiikot na dipole): sapat na ang kalahating ikot
+Elevazione	Elevation
+Il rotore muove anche l'elevazione	Ginagalaw din ng rotator ang elevation
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Kailangan para masundan ang Buwan. Para sa GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT at PstRotator.
+Rampa	Rampa ng bilis
+Parti e fermati piano	Dahan-dahang umandar at huminto
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Umaandar sa 50% ng bilis, umaakyat sa 75% at saka 100%; bago makarating, baligtad naman. Gumagana sa Yaesu GS-232B at rotctld (YA-ROT server): walang utos sa bilis ang ibang controller.
+Partenza al 50% (secondi)	Pag-andar sa 50% (segundo)
+Partenza al 75% (secondi)	Pag-andar sa 75% (segundo)
+Arrivo al 75% (secondi)	Pagdating sa 75% (segundo)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Ang mga segundo ng pagdating ay segundo ng pag-ikot sa buong bilis, na kusang sinusukat ng programa.
+Arrivo al 50% (secondi)	Pagdating sa 50% (segundo)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Mga rotator lang ng ginagamit na banda ang iniikot ng Alt+L. Walang tsek = lahat ng banda.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: ganito isinusulat ang mga bawal na sektor: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotator {0}: pumili ng COM port
@@ -1893,6 +1950,8 @@ Mio call	Call ko
 Suo call	Call niya
 Sblocca ROS	I-unlock ang SWR
 gradi	degree
+Gira	Ipihit
+Luna	Buwan
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lapad ng filter ng remote na radyo: ang totoong lapad sa radyo ang ipinapakita, i-click para palitan
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Pinahinto ng server ang pagpapadala dahil sa mataas na SWR. Suriin ang antenna, saka i-unlock
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Paikutin papunta sa istasyon sa field ng call sign (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Long path (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Ihinto ang lahat ng rotator (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	I-type ang degree at pindutin ang Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	I-type ang degree at pindutin ang Enter; sa rotator na may elevation, puwede ang azimuth/elevation, hal. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotator: mag-type ng numero mula 0 hanggang 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Malayang pag-ikot pakaliwa: iikot ang antenna hanggang pindutin mo ang STOP, o hanggang dulo ng ikot
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Malayang pag-ikot pakanan: iikot ang antenna hanggang pindutin mo ang STOP, o hanggang dulo ng ikot
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Mga hakbang na 1, 2, 5 at 10 degree: nadaragdag ang sunud-sunod na click
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Sinusundan ng antenna ang Buwan, sa azimuth at (kung mayroon ang rotator) sa elevation. Pinapatay ng STOP o ng anumang ibang utos sa rotator
+Gira l'antenna nella direzione scritta qui accanto	Ipihit ang antenna sa direksiyong nakasulat sa tabi
 Gira solo questo rotore verso la stazione nel campo nominativo	Ito lang na rotator ang paikutin papunta sa istasyon sa field ng call sign
 Ferma solo questo rotore	Ito lang na rotator ang ihinto
 BLOCCATO	NAKA-STUCK
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Pinahinto: hindi nagbabago ang posisyon
 Fermato: girava da troppo tempo	Pinahinto: masyadong matagal nang umiikot
+Fermato: girava dalla parte opposta	Pinahinto: umiikot sa kabaligtarang direksiyon
 Alt+L muove questo rotore	Iniikot ng Alt+L ang rotator na ito
 Non serve la banda in uso: Alt+L non lo muove	Hindi para sa ginagamit na banda: hindi ito iniikot ng Alt+L
 Radio remota	Remote na radyo
@@ -2286,6 +2351,7 @@ QSO nei log	Mga QSO sa mga log
 Nominativi diversi	Magkakaibang call sign
 Paesi collegati	Mga bansang nakontak
 QSO verificati	Mga napatunayang QSO
+Classifica	Ranggo
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Iskor pagkatapos pagtapatin ang mga log; katabi ang idineklara. Hindi ito ang opisyal na resulta ng contest.
 Mappa dei collegamenti	Mapa ng mga kontak
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Puno: nakontak. Balangkas lang: nakontak sa ibang banda. I-drag para gumalaw, scroll wheel o dalawang daliri para mag-zoom.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 lampas sa 50 MHz: kailangan ang transverter (Mga setting › Radyo › Transverter) para sa bandang {0} — sa oscillator na {1} MHz, magiging {2} MHz ang IF, labas sa saklaw ng radyo
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: hindi kailangan ang transverter (oscillator {0} MHz) sa bandang {1} — i-off ito sa Mga setting › Radyo › Transverter
 Split off	Split off
+tutto	lahat
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Lapad ng spectrum sa paligid ng frequency ng radyo (+ at − din, o Ctrl + gulong)
 {0} righe/s	{0} linya/s
 Velocità della cascata (righe al secondo)	Bilis ng waterfall (linya bawat segundo)
 media off	avg off
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: hindi naisagawa ang «{0}» (R
 , errore di I/O	, I/O error
 rigctld: frequenza non leggibile	rigctld: hindi mabasa ang frequency
 nessuna risposta	walang sagot
+il controllore non accetta la velocità: rampa non usata	hindi tumatanggap ng utos sa bilis ang controller: hindi ginamit ang rampa
 il controllore GS-232 non risponde	hindi sumasagot ang GS-232 controller
 risposta GS-232 non valida: {0}	hindi valid ang sagot ng GS-232: {0}
 il controllore SPID non risponde	hindi sumasagot ang SPID controller
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Kausap na istasyon:
 Sciami (prossimi massimi)	Mga meteor shower (mga susunod na maximum)
 Luna ed EME	Buwan at EME
+Insegui la Luna	Sundan ang Buwan
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Sinusundan ng antenna ang Buwan hanggang pindutin mo ang STOP o ipihit ito sa ibang paraan. Hakbang at pinakamababang elevation: YA-CONTEST, Mga setting › Mga antenna rotator
   attivo	  aktibo
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant RA {0}° Dec {1}°, {2} km/s, aktibidad {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · shower sa araw (radyo lang)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antenna sa {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Mga EME window sa susunod na 48 h (Buwan na lampas sa {0}° para sa dalawa):
 nessuna	wala
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  max {3}°/{4}°  sa kalagitnaan: az {5}° el {6}°
+Smetti di inseguire	Itigil ang pagsunod
+aspetto che la Luna salga	hinihintay na sumikat ang Buwan
+antenna sulla Luna	nakatutok sa Buwan ang antenna
+nessun rotore	walang rotator
 Luna da {0}: az {1}° el {2}°	Buwan mula sa {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	mula sa {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler ng sarili kong echo {0} Hz
+con {0} {1} Hz	kay {0} {1} Hz
 Mostra	Ipakita
 ultimi QSO	mga huling QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Pagkatapos ng bawat QSO, lumalabas dito ang mas matataas na banda ng contest sa istasyong iyon.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	hindi nakakonekta ang ON4KST ch
 multibanda: {0}	maramihang banda: {0}
 {0} sked aggiunti	{0} sked ang naidagdag
 sked già presenti	naroon na ang mga sked
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Mga hiwa = km na kokontakin pa sa bawat direksiyon. Click = ipihit doon ang antenna
+Anche a 50 e 70 MHz	Pati sa 50 at 70 MHz
+Conta la previsione tropo	Isama ang pagtataya ng tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Kapag bukas ang tropo (index na lampas 2), mas mabigat ang mga istasyong lampas 200 km sa direksiyong iyon
+Azzera gli ascolti	Burahin ang mga napakinggan
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Bumababa sa ranggo nang mga dalawampung minuto ang mga direksiyong kapapakinggan lang: sa ganito, agad silang pantay-pantay muli
+Le migliori direzioni	Pinakamahusay na direksiyon
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimuth/segundo na pinaghihiwalay ng kuwit, hal. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Mula sa pinakamataong subsquare
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Ang mga direksiyong may pinakamaraming kilalang istasyon sa paligid mo, mula sa database ng IARU robot, 45 segundo bawat isa
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Walang subsquare: kailangan ang database na vhf.csv at ang locator ng istasyon
+Dalle migliori direzioni	Mula sa pinakamahusay
+Avvia il giro	Simulan ang paglibot
+Salta	Laktawan
+Ferma il giro e tutti i rotori	Ihinto ang paglibot at lahat ng rotator
+Gira finché non premi STOP, o fino al fine corsa	Iikot hanggang pindutin mo ang STOP, o hanggang dulo ng ikot
+Tutti i quadratini	Lahat ng subsquare
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Listahan ng mga subsquare na may pinakamaraming istasyon, bawat grid square: isang click para ipihit ang antenna roon
+Quadratini entro km	Mga subsquare sa loob ng km
+⟲ Antiorario	⟲ Pakaliwa
+Orario ⟳	Pakanan ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Hakbang sa degree mula sa kinaroroonan ng antenna; nadaragdag ang sunud-sunod na click
+Gira a mano	Ipihit nang mano-mano
+Giro d'ascolto	Paglibot sa pakikinig
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Humihinto ang oras habang nagpapadala ka o may call sign sa field. Kapag ipinihit ang antenna sa ibang paraan, naka-pause ang paglibot.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Mga yugto: isulat ang azimuth/segundo na pinaghihiwalay ng kuwit, hal. 325/60, 0/60
+Puntamento spento	Patay ang pagtutok
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Contest via Buwan: nasa tab na MS / EME ang pagsubaybay.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Mula 144 MHz pataas; sa 50 at 70 MHz kapag may tsek sa ibaba. Sa HF, manu-manong ipinipihit ang antenna.
+Nessuna stazione da collegare	Walang istasyong kokontakin
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Kailangan ng ON4KST chat, cluster, o database ng mga locator.
+Resta qui: {0}°	Manatili rito: {0}°
+Prossima direzione: {0}°	Susunod na direksiyon: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} sa chat o sa cluster, {1} pang kilala{2}
+ · nessun rotore: gira a mano	 · walang rotator: ipihit nang mano-mano
+Gira a {0}°	Ipihit sa {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} kokontakin · {1} km
+nessuno adesso · {0} note	wala ngayon · {0} kilala
+Riprendi	Ituloy
+Tappa {0}/{1}: l'antenna va a {2}°	Yugto {0}/{1}: pupunta ang antenna sa {2}°
+Gira a mano a {0}° · ancora {1} s	Ipihit nang mano-mano sa {0}° · {1} s pa
+In ascolto a {0}° · ancora {1} s	Nakikinig sa {0}° · {1} s pa
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Naghihintay: nagpapadala ka o may call sign sa field
+In pausa	Naka-pause
+In pausa: l'antenna è stata girata in altro modo	Naka-pause: ipinihit ang antenna sa ibang paraan
+Giro fermato: il rotore non raggiunge nessuna tappa	Inihinto ang paglibot: walang yugtong maaabot ng rotator
+media delle due	average ng dalawa
+propria (GFS)	sarili (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo index: kulang ang locator ng istasyon sa YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — gagamitin ang mga mapang Hepburn at F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Mga mapa: William Hepburn (dxinfocentre.com) at F5LEN (tropo.f5len.org). Engine sa pagbasa: LIVETROPOVHF ni IC8TEM (GPL-3.0). Hepburn index: 0–1 normal, 3 pagbuti, 5 malakas, 7 napakalakas, 8+ duct. «hanggang» = distansya kung saan nananatiling 3 pataas ang average.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Sariling pagtataya ng LIVETROPOVHF ni IC8TEM (GPL-3.0) mula sa mga profile ng modelong GFS (NOAA/NCEP, serbisyong NOMADS; Open-Meteo.com bilang reserba at para sa temperatura ng dagat), sa loob ng mga 1000 km. Index na gaya ng kay Hepburn: 0–1 normal, 3 pagbuti, 5 malakas, 7 napakalakas, 8+ duct. «Hanggang» = distansiyang nananatiling 3 pataas ang average.
 Indice tropo: in attesa	Tropo index: naghihintay
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Saan galing ang index: mga mapa ni Hepburn at ng F5LEN, o ang sariling pagtataya na kinakalkula rito mula sa mga profile ng GFS
 Apri LIVETROPOVHF	Buksan ang LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Binubuksan ang LIVETROPOVHF mula sa folder na nakasaad sa mga setting (mapa, real-time na spot, sariling pagtataya)
   Ora:	  Oras:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Mga mapa: William Hepburn (dxinfocentre.com) at F5LEN (tropo.f5len.org). Engine sa pagbasa: LIVETROPOVHF ni IC8TEM (GPL-3.0). Hepburn index: 0–1 normal, 3 pagbuti, 5 malakas, 7 napakalakas, 8+ duct. «hanggang» = distansya kung saan nananatiling 3 pataas ang average.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Ituro ang folder ng LIVETROPOVHF sa Mga setting › Mga VHF tool.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	Hindi nakita ang LIVETROPOVHF sa {0} (i-download mula sa github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropo index: dina-download ang mga mapa…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo index: naka-off sa mga setting ang pag-download{0}
  e nessuna mappa recente in LIVETROPOVHF	 at walang bagong mapa sa LIVETROPOVHF
 Indice tropo: {0}	Tropo index: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo index: kulang ang locator ng istasyon sa YA-CONTEST
 adesso ({0}Z)	ngayon ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Pinakamahusay: patungong {0} ({1}) sa {2}°, {3}Z, index {4} ({5}){6}
  · bande: {0} MHz	 · mga banda: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Patungo
 fino a	hanggang
 ora	oras
 Nessuna direzione coperta dalle mappe scelte.	Walang direksyong sakop ng mga napiling mapa.
+Nessuna previsione: premi «Aggiorna».	Walang pagtataya: pindutin ang «I-refresh».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Walang mapa: pindutin ang «I-refresh» (o ituro ang LIVETROPOVHF sa mga setting).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antenna sa {2}°, {3} km, average na index {4} (max {5}, {6}){7}
 , aperto fino a {0} km	, bukas hanggang {0} km
  · prova {0} MHz	 · subukan ang {0} MHz
+Puntamento	Pagtutok ng antenna
 Nel fascio	Nasa beam
 Multibanda	Maramihang banda
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Pati ang mga istasyon mula sa mga database ng locator (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Hilagang-Kanlurang Europa
 Hepburn Europa E	Hepburn Silangang Europa
 F5LEN Europa	F5LEN Europa
-media delle due	average ng dalawa
 cartella di LIVETROPOVHF (facoltativa)	folder ng LIVETROPOVHF (opsyonal)
 Cartella di LIVETROPOVHF	Folder ng LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (walang laman = karaniwang halaga)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Pinakamalayong distansya (km)
 Strumenti VHF: previsione tropo	Mga VHF tool: pagtataya ng tropo
 Indice	Index
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Gawa nina William Hepburn (dxinfocentre.com) at F5LEN (tropo.f5len.org) ang mga mapa; mula sa LIVETROPOVHF ni IC8TEM ang engine na bumabasa sa mga ito. Kung ituturo mo ang folder ng naka-install na LIVETROPOVHF at may mga bagong mapa roon, iyon ang gagamitin ng module nang walang dina-download.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	Ang «sarili (GFS)» ay ang sariling pagtataya ng LIVETROPOVHF, kinakalkula rito mula sa mga profile ng modelong GFS: kapag ito ang pinili, dina-download ng module mula sa NOMADS (NOAA) ang mga 1000 km sa paligid ng 4 na karakter mong grid square, sa bawat bagong run (4 na beses sa isang araw, mga isa't kalahating minuto).
 Strumenti VHF: multibanda	Mga VHF tool: maramihang banda
 Messaggio di QSY	Mensahe ng QSY
 Frequenze di QSY	Mga frequency ng QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked sa loob ng (minuto)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Sa mensahe: {freq} = frequency sa MHz, {call} = call sign, {band} = banda.
 Strumenti VHF: EME	Mga VHF tool: EME
 Elevazione minima Luna (°)	Pinakamababang elevation ng Buwan (°)
+risposta troppo grande	masyadong malaki ang tugon
+NOMADS: risposta {0}, attendo 30 s	NOMADS: tugon {0}, maghihintay ng 30 s
+NOMADS non risponde	Hindi tumutugon ang NOMADS
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: walang magagamit na bagong GFS run
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Sariling pagtataya: dina-download ang GFS mula sa NOMADS, {0} sa {1} (run ng {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: hindi kumpleto ang GFS run
+limite orario di Open-Meteo raggiunto	naabot na ang limit kada oras ng Open-Meteo
+limite giornaliero di Open-Meteo raggiunto	naabot na ang limit kada araw ng Open-Meteo
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: limit kada minuto, maghihintay ng 60 s
+Open-Meteo ha rifiutato la richiesta	Tinanggihan ng Open-Meteo ang kahilingan
+Open-Meteo continua a rifiutare per il limite al minuto	Patuloy na tumatanggi ang Open-Meteo dahil sa limit kada minuto
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Sariling pagtataya: dina-download ang GFS mula sa Open-Meteo, {0} punto sa {1}
+Previsione propria: nessun dato	Sariling pagtataya: walang data
+Previsione propria: zona della stazione non valida	Sariling pagtataya: hindi wasto ang lugar ng istasyon
+Previsione propria: scarico i profili GFS…	Sariling pagtataya: dina-download ang mga profile ng GFS…
+NOMADS non risponde: continuo con Open-Meteo…	Hindi tumutugon ang NOMADS: itutuloy gamit ang Open-Meteo…
+i dati ricevuti non contengono profili validi	walang wastong profile ang natanggap na data
+Previsione propria: interrotta	Sariling pagtataya: naputol
+Previsione propria non riuscita: {0}	Hindi nagtagumpay ang sariling pagtataya: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Sariling pagtataya: GFS ng {0} UTC mula sa {1}, {2} punto, kinalkula nang {3} UTC
 Indice tropo: nessun dato	Tropo index: walang data
 taratura assente	walang calibration
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} mapa ang nabasa

@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radio tertinggal di AM: dikembalikan 
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — daftar IOTA tidak ada (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Daftar IOTA tidak ada: unduh groups.json dan dxcc_matches_one_iota.json dari iota-world.org (Downloads) lalu taruh di {0} — Pengaturan › Basis data
+Nessun rotore configurato	Rotator belum dikonfigurasi
+Luna: serve il locatore della stazione	Bulan: lokator stasiun diperlukan
+Inseguo la Luna: STOP per smettere	Mengikuti Bulan: STOP untuk berhenti
+Inseguo la Luna solo in azimut: STOP per smettere	Mengikuti Bulan hanya secara azimut: STOP untuk berhenti
+Luna: inseguimento spento	Bulan: pelacakan mati
+Luna {0}° / {1}°	Bulan {0}° / {1}°
+Luna bassa fino alle {0}Z	Bulan rendah sampai {0}Z
+Luna bassa	Bulan rendah
+Rotore {0}: la Luna è in un settore vietato	Rotator {0}: Bulan berada di sektor terlarang
+Rotore {0}: la Luna è fuori dalla corsa	Rotator {0}: Bulan di luar jangkauan putar
+Vento forte nelle prossime ore: {0} km/h da {1}°	Angin kencang dalam beberapa jam ke depan: {0} km/h dari {1}°
+Vento forte: {0} km/h da {1}°	Angin kencang: {0} km/h dari {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Angin {0} km/h: antena searah angin, {1}°
 fine	akhir
 pausa	jeda
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: sisa 2 menit, lalu jeda {1}
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotator {0}: dihentikan, posisinya tidak berubah selama {1} detik. Periksa motor, rem, dan antena
 Rotore {0}: non si muove, ripeto il comando	Rotator {0}: tidak bergerak, perintah dikirim ulang
 Rotore {0}: fermato, gira da più di {1} secondi	Rotator {0}: dihentikan, sudah berputar lebih dari {1} detik
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotator {0}: dihentikan, berputar berlawanan dengan arah yang diminta
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotator {0}: {1}° berada di sektor terlarang, atau jalurnya melintasi sektor itu
 Rotore {0}: {1}° è fuori dalla corsa	Rotator {0}: {1}° di luar rentang putaran
-Nessun rotore configurato	Rotator belum dikonfigurasi
+Nessun rotore in elevazione su questa banda	Tidak ada rotator elevasi di band ini
+Rotore → {0}° / {1}°	Rotator → {0}° / {1}°
 Rotore → {0}°	Rotator → {0}°
+Giro libero orario: STOP per fermare	Putar bebas searah jarum jam: STOP untuk berhenti
+Giro libero antiorario: STOP per fermare	Putar bebas berlawanan jarum jam: STOP untuk berhenti
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Putar bebas: rotator tidak melaporkan posisinya, atau putaran ke arah itu sudah mentok
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotator {0}: tidak melaporkan posisinya, langkah tidak bisa dilakukan
+Rotore {0}: da quella parte c'è un settore vietato	Rotator {0}: di arah itu ada sektor terlarang
+Rotore {0}: da quella parte la corsa è finita	Rotator {0}: di arah itu sudah mentok
+{0} è a {1}°: fuori dal fascio	{0} di {1}°: di luar berkas
+Consiglio: {0}° · {1} da collegare	Saran: {0}° · {1} belum dihubungi
+Consiglio: {0}°	Saran: {0}°
 Rotore → {0}° (automatico)	Rotator → {0}° (otomatis)
 Direzione sconosciuta (serve il locatore)	Arah tidak diketahui (perlu lokator)
 Rotore fermo	Rotator berhenti
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster tidak terhubung (Pengatura
 Nessuno spot da lavorare più in alto	Tidak ada spot untuk dihubungi lebih ke atas
 Nessuno spot da lavorare più in basso	Tidak ada spot untuk dihubungi lebih ke bawah
 Beacon {0} su {1} kHz: in ascolto	Beacon {0} di {1} kHz: mendengarkan
+Segnali CW sullo spettro: ho acceso lo skimmer	Ada sinyal CW di spektrum: skimmer dinyalakan
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Modul VHF telah menutup panadapternya: SDR bebas lagi di sini
 QSY dal modulo VHF non fatto: in trasmissione	QSY dari modul VHF tidak dilakukan: sedang memancar
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST memegang SDR: centang «Panadapter di modul VHF» di Pengaturan › Radio, keyer, dan audio › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	mendekode CW di seluruh pita yang diterima (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Dengan SDR aktif (panadapter atau penerimaan CW), callsign hasil dekode masuk ke bandmap dengan tanda SKM: yang memanggil CQ dengan belah ketupat penuh dan «CQ», yang sedang dalam kontak dengan belah ketupat kosong dan «dalam QSO» (yang baru terbaca sekali dihitung jika callsign-nya dikenal). Yang berakhiran /B dan yang di segmen beacon ditandai «beacon»: klik = pergi mendengarkan, tanpa callsign di kolom.
+Skimmer CW da solo	Skimmer CW otomatis
+si accende quando sullo spettro si vedono segnali CW	menyala bila sinyal CW terlihat di spektrum
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Hanya pada kontes yang memiliki CW. Jika dimatikan manual dari panadapter, tetap mati sampai program dijalankan lagi.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	mendekode stasiun RTTY di seluruh pita yang diterima (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd dan 170 Hz, di kontes yang ada RTTY-nya. Spot SKM memakai frekuensi mark; dengan satu klik radio pergi ke tempat yang tepat baik di FSK maupun AFSK pada LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Di mana saya terdengar (RBN)…
 Ore di attività e pause…	Jam aktivitas dan jeda…
 Andamento del rate…	Perkembangan rate…
 Band map: mostra / nascondi	Bandmap: tampilkan / sembunyikan
+Log sopra e spettro sotto	Log di atas, spektrum di bawah
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Peredam derau di SSB (RNNoise): nyalakan / matikan
 Filtro della radio: stretto / largo	Filter radio: sempit / lebar
 Disposizione pannelli…	Tata letak panel…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Klik kanan: edit makro
 Mappa	Peta
 Trascina per allargare o stringere i QTC	Seret untuk melebarkan atau menyempitkan QTC
 Trascina per allargare o stringere le colonne	Seret untuk melebarkan atau menyempitkan kolom
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Untuk log di atas dan spektrum di bawah diperlukan layar setinggi minimal 1000 poin
 Band map nascosta (Ctrl+A per mostrarla)	Bandmap tersembunyi (Ctrl+A untuk menampilkannya)
 Band map visibile	Bandmap ditampilkan
 Testo RTTY/CW	Teks RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Daftar
 Tara qui	Kalibrasi di sini
 Riapri	Buka lagi
+Sempre visibile	Selalu terlihat
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapter terbuka lagi sendiri bersama program, di tempat yang sama, dan tetap di atas jendela utama: spektrum selalu siap untuk QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	Kontes VHF: pesan ON4KST dengan frekuensi dan spot band. HF saat RUN dan split: siapa yang memanggil Anda
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF radio: tala dengan tepat ke stasiun yang kuat (di SSB dan RTTY sebuah carrier, pada zero beat) lalu tekan. Program mengukur seberapa jauh pergeserannya dan menyimpan koreksi untuk mode ini
 Riapri con {0}	Buka lagi dengan {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	bawaan
 verde	hijau
 viola	ungu
+solo se fuori dal fascio	hanya jika di luar berkas
 Rotori d'antenna	Rotator antena
 Opzioni	Opsi
 Pannello	Panel
 Mostra il pannello dei rotori	Tampilkan panel rotator
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Satu baris di bawah strip radio, hanya jika ada setidaknya satu rotator: posisi, tujuan, → DX, jalur panjang, STOP, dan derajat manual. Tanpa panel, Alt+L, Alt+Shift+L, dan Ctrl+Shift+B (STOP semua) tetap berfungsi.
-Rotazione automatica	Putaran otomatis
-Gira da solo verso la stazione quando il suo locatore è noto	Berputar sendiri ke arah stasiun bila lokatornya diketahui
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Opsional: setelah jeda sejenak saat mengetik, rotator menuju lokator callsign (kolom, call history, chat KST). Alt+L melakukannya secara manual.
+Gira da solo in HF	Putar otomatis di HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Setelah jeda sebentar saat mengetik, rotator menuju stasiun di kolom. Di HF bawaannya tidak pernah: kalau tidak, ia berputar pada setiap callsign.
+Gira da solo a 50 e 70 MHz	Putar otomatis di 50 dan 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Perlu lokator (kolom, call history, chat KST). Alt+L memutar secara manual.
+Gira da solo da 144 MHz in su	Putar otomatis dari 144 MHz ke atas
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Beri tahu jika stasiun yang diketik di luar berkas (dari 50 MHz ke atas)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Di panel rotator, dengan tombol «Putar». Memakai lebar lobus rotator.
 Rotore bloccato (secondi)	Rotator macet (detik)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Jika rotator diperintah dan posisinya tidak berubah selama waktu ini, program menghentikannya dan memberi tahu. 0 = pemeriksaan mati.
 Giro più lungo (secondi)	Putaran terlama (detik)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Setelah waktu ini rotator tetap dihentikan. Rotator lambat butuh 60–100 detik untuk satu putaran. 0 = pemeriksaan mati.
+Luna: elevazione minima (gradi)	Bulan: elevasi minimum (derajat)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Di bawah elevasi ini pelacakan menunggu Bulan naik. Tombol «Bulan» muncul di panel rotator bila kontes dilakukan lewat Bulan (EME).
+Luna: passo (gradi)	Bulan: langkah (derajat)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antena bergerak bila Bulan telah bergeser sebesar ini. Untuk antena berberkas sempit turunkan ke 1.
+Vento forte	Angin kencang
+Avvisa e proponi di mettere l'antenna lungo il vento	Beri peringatan dan usulkan menaruh antena searah angin
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Angin saat ini dan tiga jam ke depan dari Open-Meteo, dibaca tiap seperempat jam. Hanya grid 4 karakter yang dikirim. Antena tidak bergerak sendiri.
+Soglia del vento (km/h)	Ambang angin (km/h)
+Conta la raffica più forte.	Yang dihitung adalah hembusan terkuat.
 Tipo	Tipe
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT di PC ini: di YA-ROT, penerimaan «PstRotator» harus diaktifkan. Server YA-ROT: port 4533 untuk rotator pertama, 4534 untuk yang kedua… Stasiun jarak jauh: lewat koneksi yang sama dengan radio (server 0.6.5 atau lebih baru).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Singkat, mis. «HF» atau «144». Kosong = nama tipenya; untuk stasiun jarak jauh, nama yang ditulis di server.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lebar lobe (derajat)
 Solo per il disegno sulla mappa.	Hanya untuk gambar di peta.
 bidirezionale (dipolo rotativo): basta mezzo giro	dua arah (dipol putar): cukup setengah putaran
+Elevazione	Elevasi
+Il rotore muove anche l'elevazione	Rotator juga menggerakkan elevasi
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Diperlukan untuk mengikuti Bulan. Untuk GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT dan PstRotator.
+Rampa	Ramp kecepatan
+Parti e fermati piano	Mulai dan berhenti pelan-pelan
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Mulai pada 50% kecepatan, naik ke 75% lalu 100%; sebelum sampai dilakukan sebaliknya. Berfungsi dengan Yaesu GS-232B dan rotctld (YA-ROT server): pengendali lain tidak punya perintah kecepatan.
+Partenza al 50% (secondi)	Mulai pada 50% (detik)
+Partenza al 75% (secondi)	Mulai pada 75% (detik)
+Arrivo al 75% (secondi)	Tiba pada 75% (detik)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Detik untuk tiba adalah detik putaran pada kecepatan penuh, yang diukur sendiri oleh program.
+Arrivo al 50% (secondi)	Tiba pada 50% (detik)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L hanya memutar rotator untuk band yang dipakai. Tanpa centang = semua band.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotator {0}: sektor terlarang ditulis seperti ini: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotator {0}: pilih port COM
@@ -1893,6 +1950,8 @@ Mio call	Call saya
 Suo call	Call lawan
 Sblocca ROS	Buka kunci SWR
 gradi	derajat
+Gira	Putar
+Luna	Bulan
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Lebar filter radio jarak jauh: yang tampil adalah lebar sebenarnya di radio, klik untuk mengubahnya
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Server menghentikan pemancaran karena SWR tinggi. Periksa antena, lalu buka kuncinya
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Putar ke arah stasiun di kolom callsign (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Jalur panjang (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Hentikan semua rotator (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Ketik derajatnya lalu tekan Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Ketik derajat lalu tekan Enter; pada rotator berelevasi bisa azimut/elevasi, mis. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotator: ketik angka dari 0 sampai 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Putar bebas berlawanan jarum jam: antena berputar sampai Anda menekan STOP, atau sampai mentok
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Putar bebas searah jarum jam: antena berputar sampai Anda menekan STOP, atau sampai mentok
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Langkah 1, 2, 5 dan 10 derajat: klik berturut-turut dijumlahkan
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antena mengikuti Bulan, secara azimut dan (jika rotator punya) elevasi. Dimatikan dengan STOP atau perintah lain apa pun ke rotator
+Gira l'antenna nella direzione scritta qui accanto	Putar antena ke arah yang ditulis di sebelah
 Gira solo questo rotore verso la stazione nel campo nominativo	Putar hanya rotator ini ke arah stasiun di kolom callsign
 Ferma solo questo rotore	Hentikan hanya rotator ini
 BLOCCATO	MACET
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Dihentikan: posisinya tidak berubah
 Fermato: girava da troppo tempo	Dihentikan: berputar terlalu lama
+Fermato: girava dalla parte opposta	Dihentikan: berputar ke arah berlawanan
 Alt+L muove questo rotore	Alt+L memutar rotator ini
 Non serve la banda in uso: Alt+L non lo muove	Tidak melayani band yang dipakai: Alt+L tidak memutarnya
 Radio remota	Radio jarak jauh
@@ -2286,6 +2351,7 @@ QSO nei log	QSO dalam log
 Nominativi diversi	Callsign berbeda
 Paesi collegati	Negara yang dihubungi
 QSO verificati	QSO terverifikasi
+Classifica	Peringkat
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Skor setelah log dicocokkan; di sebelahnya skor yang diklaim. Bukan hasil resmi kontes.
 Mappa dei collegamenti	Peta kontak
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Penuh: sudah dihubungi. Hanya garis tepi: dihubungi di band lain. Seret untuk menggeser, roda mouse atau dua jari untuk memperbesar.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 di atas 50 MHz: perlu transverter (Pengaturan › Radio › Transverter) untuk band {0} — dengan osilator {1} MHz IF-nya menjadi {2} MHz, di luar cakupan radio
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverter (osilator {0} MHz) tidak diperlukan di band {1} — matikan di Pengaturan › Radio › Transverter
 Split off	Split mati
+tutto	semua
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Lebar spektrum di sekitar frekuensi radio (juga + dan −, atau Ctrl + roda)
 {0} righe/s	{0} baris/s
 Velocità della cascata (righe al secondo)	Kecepatan waterfall (baris per detik)
 media off	rerata mati
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» tidak dijalankan (RPRT
 , errore di I/O	, kesalahan I/O
 rigctld: frequenza non leggibile	rigctld: frekuensi tidak terbaca
 nessuna risposta	tidak ada jawaban
+il controllore non accetta la velocità: rampa non usata	pengendali tidak menerima perintah kecepatan: ramp tidak dipakai
 il controllore GS-232 non risponde	pengendali GS-232 tidak menjawab
 risposta GS-232 non valida: {0}	jawaban GS-232 tidak valid: {0}
 il controllore SPID non risponde	pengendali SPID tidak menjawab
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Stasiun lawan:
 Sciami (prossimi massimi)	Hujan meteor (maksimum berikutnya)
 Luna ed EME	Bulan dan EME
+Insegui la Luna	Ikuti Bulan
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antena mengikuti Bulan sampai Anda menekan STOP atau memutarnya dengan cara lain. Langkah dan elevasi minimum: YA-CONTEST, Pengaturan › Rotator antena
   attivo	  aktif
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radian RA {0}° Dec {1}°, {2} km/s, aktivitas {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · hujan meteor siang hari (hanya radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antena di {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Jendela EME dalam 48 j ke depan (Bulan di atas {0}° bagi keduanya):
 nessuna	tidak ada
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} j  maks. {3}°/{4}°  di tengah: az {5}° el {6}°
+Smetti di inseguire	Berhenti mengikuti
+aspetto che la Luna salga	menunggu Bulan naik
+antenna sulla Luna	antena mengarah ke Bulan
+nessun rotore	tidak ada rotator
 Luna da {0}: az {1}° el {2}°	Bulan dari {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	dari {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler gema sendiri {0} Hz
+con {0} {1} Hz	dengan {0} {1} Hz
 Mostra	Tampilkan
 ultimi QSO	QSO terakhir
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Setelah setiap QSO, band kontes yang lebih tinggi dengan stasiun itu tampil di sini.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	chat ON4KST tidak terhubung: pe
 multibanda: {0}	multiband: {0}
 {0} sked aggiunti	{0} sked ditambahkan
 sked già presenti	sked sudah ada
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Juring = km yang belum dihubungi di tiap arah. Klik = putar antena ke sana
+Anche a 50 e 70 MHz	Juga di 50 dan 70 MHz
+Conta la previsione tropo	Perhitungkan prakiraan tropo
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Saat tropo terbuka (indeks di atas 2), stasiun lebih dari 200 km di arah itu diberi bobot lebih
+Azzera gli ascolti	Hapus riwayat dengar
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Arah yang baru saja didengarkan turun peringkat selama sekitar dua puluh menit: ini membuat semuanya langsung setara lagi
+Le migliori direzioni	Arah terbaik
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Azimut/detik dipisahkan koma, mis. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Dari subgrid terpadat
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Arah dengan stasiun dikenal terbanyak di sekitar Anda, dari basis data robot IARU, masing-masing 45 detik
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Tidak ada subgrid: diperlukan basis data vhf.csv dan lokator stasiun
+Dalle migliori direzioni	Dari arah terbaik
+Avvia il giro	Mulai tur
+Salta	Lewati
+Ferma il giro e tutti i rotori	Hentikan tur dan semua rotator
+Gira finché non premi STOP, o fino al fine corsa	Berputar sampai Anda menekan STOP, atau sampai mentok
+Tutti i quadratini	Semua subgrid
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Daftar subgrid dengan stasiun terbanyak, per grid: satu klik memutar antena ke sana
+Quadratini entro km	Subgrid dalam radius km
+⟲ Antiorario	⟲ Berlawanan
+Orario ⟳	Searah ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Langkah derajat dari posisi antena sekarang; klik berturut-turut dijumlahkan
+Gira a mano	Putar manual
+Giro d'ascolto	Tur dengar
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Waktu berhenti saat Anda memancar atau ada callsign di kolom. Jika antena diputar dengan cara lain, tur dijeda.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Tahapan: tulis azimut/detik dipisahkan koma, mis. 325/60, 0/60
+Puntamento spento	Pengarahan antena mati
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Kontes lewat Bulan: pelacakan ada di tab MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Berlaku dari 144 MHz ke atas; di 50 dan 70 MHz dengan centang di bawah. Di HF antena diputar manual.
+Nessuna stazione da collegare	Tidak ada stasiun yang belum dihubungi
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Diperlukan chat ON4KST, cluster, atau basis data lokator.
+Resta qui: {0}°	Tetap di sini: {0}°
+Prossima direzione: {0}°	Arah berikutnya: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} di chat atau di cluster, {1} lainnya dikenal{2}
+ · nessun rotore: gira a mano	 · tanpa rotator: putar manual
+Gira a {0}°	Putar ke {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} belum dihubungi · {1} km
+nessuno adesso · {0} note	saat ini tidak ada · {0} dikenal
+Riprendi	Lanjutkan
+Tappa {0}/{1}: l'antenna va a {2}°	Tahap {0}/{1}: antena menuju {2}°
+Gira a mano a {0}° · ancora {1} s	Putar manual ke {0}° · {1} s lagi
+In ascolto a {0}° · ancora {1} s	Mendengarkan di {0}° · {1} s lagi
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Menunggu: Anda sedang memancar atau ada callsign di kolom
+In pausa	Dijeda
+In pausa: l'antenna è stata girata in altro modo	Dijeda: antena diputar dengan cara lain
+Giro fermato: il rotore non raggiunge nessuna tappa	Tur dihentikan: rotator tidak dapat mencapai tahapan mana pun
+media delle due	rata-rata keduanya
+propria (GFS)	mandiri (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Indeks tropo: lokator stasiun belum diisi di YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — memakai peta Hepburn dan F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Peta: William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org). Mesin pembaca: LIVETROPOVHF karya IC8TEM (GPL-3.0). Indeks Hepburn: 0–1 normal, 3 membaik, 5 kuat, 7 sangat kuat, 8+ duct. «sampai» = jarak dengan rata-rata tetap 3 ke atas.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Prakiraan sendiri dari LIVETROPOVHF karya IC8TEM (GPL-3.0) dari profil model GFS (NOAA/NCEP, layanan NOMADS; Open-Meteo.com sebagai cadangan dan untuk suhu laut), dalam radius sekitar 1000 km. Indeks seperti milik Hepburn: 0–1 normal, 3 membaik, 5 kuat, 7 sangat kuat, 8+ duct. «Sampai» = jarak sejauh rata-rata tetap 3 ke atas.
 Indice tropo: in attesa	Indeks tropo: menunggu
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Asal indeks: peta Hepburn dan F5LEN, atau prakiraan sendiri yang dihitung di sini dari profil GFS
 Apri LIVETROPOVHF	Buka LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Menjalankan LIVETROPOVHF dari folder yang ditentukan di pengaturan (peta, spot waktu nyata, prakiraan sendiri)
   Ora:	  Jam:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Peta: William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org). Mesin pembaca: LIVETROPOVHF karya IC8TEM (GPL-3.0). Indeks Hepburn: 0–1 normal, 3 membaik, 5 kuat, 7 sangat kuat, 8+ duct. «sampai» = jarak dengan rata-rata tetap 3 ke atas.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Tentukan folder LIVETROPOVHF di Pengaturan › Alat VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF tidak ditemukan di {0} (unduh dari github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Indeks tropo: mengunduh peta…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Indeks tropo: pengunduhan dimatikan di pengaturan{0}
  e nessuna mappa recente in LIVETROPOVHF	 dan tidak ada peta terbaru di LIVETROPOVHF
 Indice tropo: {0}	Indeks tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Indeks tropo: lokator stasiun belum diisi di YA-CONTEST
 adesso ({0}Z)	sekarang ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Terbaik: ke arah {0} ({1}) di {2}°, {3}Z, indeks {4} ({5}){6}
  · bande: {0} MHz	 · band: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Ke arah
 fino a	sampai
 ora	jam
 Nessuna direzione coperta dalle mappe scelte.	Tidak ada arah yang tercakup oleh peta yang dipilih.
+Nessuna previsione: premi «Aggiorna».	Tidak ada prakiraan: tekan «Segarkan».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Tidak ada peta: tekan «Segarkan» (atau tentukan LIVETROPOVHF di pengaturan).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antena di {2}°, {3} km, indeks rata-rata {4} (maks. {5}, {6}){7}
 , aperto fino a {0} km	, terbuka sampai {0} km
  · prova {0} MHz	 · coba {0} MHz
+Puntamento	Pengarahan antena
 Nel fascio	Dalam berkas
 Multibanda	Multiband
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Juga stasiun dari basis data lokator (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Eropa
 Hepburn Europa NO	Hepburn Eropa Barat Laut
 Hepburn Europa E	Hepburn Eropa Timur
 F5LEN Europa	F5LEN Eropa
-media delle due	rata-rata keduanya
 cartella di LIVETROPOVHF (facoltativa)	folder LIVETROPOVHF (opsional)
 Cartella di LIVETROPOVHF	Folder LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (kosong = nilai umum)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Jarak maksimum (km)
 Strumenti VHF: previsione tropo	Alat VHF: prakiraan tropo
 Indice	Indeks
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Peta dibuat oleh William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org); mesin pembacanya milik LIVETROPOVHF karya IC8TEM. Jika Anda menentukan folder LIVETROPOVHF yang terpasang dan di sana ada peta terbaru, modul memakainya tanpa mengunduh apa pun.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«mandiri (GFS)» adalah prakiraan milik LIVETROPOVHF sendiri, dihitung di sini dari profil model GFS: bila dipilih, modul mengunduh dari NOMADS (NOAA) sekitar 1000 km di sekeliling grid 4 karakter Anda, pada setiap run baru (4 kali sehari, sekitar satu setengah menit).
 Strumenti VHF: multibanda	Alat VHF: multiband
 Messaggio di QSY	Pesan QSY
 Frequenze di QSY	Frekuensi QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked dalam (menit)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Dalam pesan: {freq} = frekuensi dalam MHz, {call} = callsign, {band} = band.
 Strumenti VHF: EME	Alat VHF: EME
 Elevazione minima Luna (°)	Elevasi minimum Bulan (°)
+risposta troppo grande	respons terlalu besar
+NOMADS: risposta {0}, attendo 30 s	NOMADS: respons {0}, menunggu 30 detik
+NOMADS non risponde	NOMADS tidak merespons
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: tidak ada run GFS terbaru yang tersedia
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Prakiraan sendiri: mengunduh GFS dari NOMADS, {0} dari {1} (run pukul {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: run GFS tidak lengkap
+limite orario di Open-Meteo raggiunto	batas per jam Open-Meteo tercapai
+limite giornaliero di Open-Meteo raggiunto	batas harian Open-Meteo tercapai
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: batas per menit, menunggu 60 detik
+Open-Meteo ha rifiutato la richiesta	Open-Meteo menolak permintaan
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo terus menolak karena batas per menit
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Prakiraan sendiri: mengunduh GFS dari Open-Meteo, {0} titik dari {1}
+Previsione propria: nessun dato	Prakiraan sendiri: tidak ada data
+Previsione propria: zona della stazione non valida	Prakiraan sendiri: area stasiun tidak valid
+Previsione propria: scarico i profili GFS…	Prakiraan sendiri: mengunduh profil GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS tidak merespons: lanjut dengan Open-Meteo…
+i dati ricevuti non contengono profili validi	data yang diterima tidak berisi profil yang valid
+Previsione propria: interrotta	Prakiraan sendiri: terhenti
+Previsione propria non riuscita: {0}	Prakiraan sendiri gagal: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Prakiraan sendiri: GFS pukul {0} UTC dari {1}, {2} titik, dihitung pukul {3} UTC
 Indice tropo: nessun dato	Indeks tropo: tidak ada data
 taratura assente	kalibrasi tidak ada
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} peta dibaca

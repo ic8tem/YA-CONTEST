@@ -5,6 +5,7 @@
 // skimmer, con lo stato sul log); i suoi clic (QSY, split, spot) e i nominativi del suo skimmer si eseguono qui, con
 // le stesse regole (segmenti dei beacon compresi). Messaggi: YaContest.Core.Net/VhfLinkPan.cs.
 using System.Text.Json;
+using Avalonia.Threading;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
 using YaContest.Panadapter;
@@ -24,7 +25,7 @@ public sealed partial class AppServices
     public string? PanScaleWarning => PanFromIcom ? Ic7610Range.Warning(_w.FreqKHz, RigXvtr) : null;
 
     /// <summary>Spot del panadapter nel formato condiviso (lo SpotItem resta nel Tag per il clic).</summary>
-    public static PanLabel ToLabel(PanSpot p) => new(p.Spot.FreqKHz, p.Spot.Call, p.Spot.Spotter, p.Spot.Comment, p.Spot.Time, p.Status, p.Kst, p.Spot.Source, p.Text, p.Spot);
+    public static PanLabel ToLabel(PanSpot p) => new(p.Spot.FreqKHz, p.Spot.Call, p.Spot.Spotter, p.Spot.Comment, p.Spot.Time, p.Status, p.Kst, p.Spot.Source, p.Text, p.Spot) { WidthKHz = p.WidthKHz };
 
     bool MainOwnsSdr => _sdr != null || _icom != null;
 
@@ -33,12 +34,12 @@ public sealed partial class AppServices
     /// <summary>Stato della radio e impostazioni del panadapter per il modulo VHF.</summary>
     internal VhfLinkRig VhfRig() => new()
     {
-        FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand,
+        FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand, Tx = Transmitting || Tuning,
         RigXvtr = LinkXvtr(RigXvtr), SdrXvtr = LinkXvtr(SdrXvtr),
         Source = _s.PanSource == Settings.PanSourceIc7610 ? VhfLinkRig.SourceIc7610 : SdrKind,
         TciAddress = _s.TciAddress, TciReceiver = _s.TciIqReceiver, TciRate = _s.TciIqRate, ExtIoDll = _s.ExtIoDll, ExtIoGui = _s.ExtIoShowGui, ExtIoSettingsFile = ExtIoSettingsFile(_s.ExtIoDll),
         TapIfHz = SdrOnIfTap && _s.PanSource != Settings.PanSourceIc7610 ? TapIfHz : 0, TapBaseHz = _s.PanIfKHz * 1000, TapSide = _s.PanIfSide, RitHz = _rig?.RitHz ?? 0,
-        SkimCw = ContestHasMode("CW"), SkimRtty = ContestHasMode("RTTY"), Ssb = SsbWanted,
+        SkimCw = ContestHasMode("CW"), SkimAuto = _s.SkimmerAuto, SkimRtty = ContestHasMode("RTTY"), Ssb = SsbWanted,
         SdrRate = _s.SdrplayRate, SdrGainReduction = _s.SdrplayGainReduction, SdrLna = _s.SdrplayLna, SdrAgc = _s.SdrplayAgc, SdrLoLock = _s.SdrplayLoLock,
         IcomOffsetHz = _s.Ic7610CenterOffsetHz, IcomInvert = _s.Ic7610InvertIq, IcomD3xxPath = _s.Ic7610D3xxPath,
         SkimMaxChannels = _s.SkimmerMaxChannels, SkimMinSnrDb = _s.SkimmerMinSnrDb,
@@ -72,7 +73,7 @@ public sealed partial class AppServices
         try
         {
             var msg = VhfPanSpots();
-            var sig = string.Join(";", msg.Spots.Select(x => $"{x.Call}@{x.FreqKHz}@{x.Status}@{x.Kst}@{x.Source}@{x.TimeUtc.Ticks}"));
+            var sig = string.Join(";", msg.Spots.Select(x => $"{x.Call}@{x.FreqKHz}@{x.Status}@{x.Kst}@{x.Source}@{x.WidthKHz}@{x.TimeUtc.Ticks}"));
             if (sig == _vhfSpotsSig && ++_vhfSpotsAge < 10) return;
             _vhfSpotsSig = sig; _vhfSpotsAge = 0;
             v.Send(msg);
@@ -91,7 +92,7 @@ public sealed partial class AppServices
             msg.Spots.Add(new VhfLinkPanSpot
             {
                 FreqKHz = p.Spot.FreqKHz, Call = p.Spot.Call, Spotter = p.Spot.Spotter, Comment = p.Spot.Comment, TimeUtc = p.Spot.Time,
-                Status = p.Status, Kst = p.Kst, Source = p.Spot.Source, Text = p.Text.Length > 200 ? p.Text[..200] : p.Text,
+                Status = p.Status, Kst = p.Kst, Source = p.Spot.Source, Text = p.Text.Length > 200 ? p.Text[..200] : p.Text, WidthKHz = Math.Round(p.WidthKHz, 1),
             });
         return msg;
     }
@@ -104,7 +105,12 @@ public sealed partial class AppServices
         {
             case "sdrclaim": GrantSdrToVhf(); return true;
             case "sdrrelease":
-                if (_sdrLentToVhf) { _sdrLentToVhf = false; _w.Toast("Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui"); }
+                if (_sdrLentToVhf)
+                {
+                    _sdrLentToVhf = false; _w.Toast("Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui");
+                    // «Sempre visibile»: torna qui, ma non subito: il driver chiude con calma e il modulo può richiederlo (sorgente cambiata)
+                    DispatcherTimer.RunOnce(() => { if (_w.IsVisible) _w.OpenKeptPanadapter(); }, TimeSpan.FromSeconds(1));
+                }
                 SendVhfRig(force: true);
                 return true;
             case "qsy":
@@ -123,7 +129,7 @@ public sealed partial class AppServices
                 if (g == null || g.FreqKHz <= 0 || g.Call.Length < 3) return true;
                 var call = g.Call.Trim().ToUpperInvariant();
                 var si = _w.SpotsPanel.Spots.Where(x => string.Equals(x.Call, call, StringComparison.OrdinalIgnoreCase) && Math.Abs(x.FreqKHz - g.FreqKHz) < 1).OrderByDescending(x => x.Time).FirstOrDefault()
-                         ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon ? g.Source : "");
+                         ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon or SpotItem.Presence ? g.Source : "");
                 if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 GoToSpot(si);
                 return true;
@@ -197,7 +203,7 @@ public sealed partial class AppServices
         var v = _vhf;
         if (_sdrLentToVhf && (v == null || v.Clients == 0))
         {
-            _sdrLentToVhf = false;
+            _sdrLentToVhf = false; _w.OpenKeptPanadapter();
             _w.Toast("Modulo VHF scollegato: l'SDR è di nuovo libero qui");
         }
         _vhfRigSent = "";

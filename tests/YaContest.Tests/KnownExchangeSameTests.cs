@@ -1,4 +1,5 @@
 // YA-CONTEST — GPL-3.0-or-later
+using Xunit;
 using YaContest.Core.Contest;
 
 namespace YaContest.Tests;

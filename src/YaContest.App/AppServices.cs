@@ -2497,8 +2497,10 @@ public sealed partial class AppServices : IDisposable
 
     VhfLinkHello VhfHello()
     {
+        var raz = RotorNow?.Azimuth; _vhfRotAz = raz ?? double.NaN;   // rotore appena riacceso: la prima lettura parte comunque
+        _moonSent = "";
         _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
-        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = RotorNow?.Azimuth };
+        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = raz };
         var sess = _w.Session;
         if (sess != null)
         {
@@ -2520,6 +2522,11 @@ public sealed partial class AppServices : IDisposable
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
             else if (t == "skedalert") SkedAlert(e);
+            else if (t == "rotorstop") { if (HasRotor) StopRotor(); }
+            else if (t == "rotorfree") { if (HasRotor && e.TryGetProperty("dir", out var fd) && fd.TryGetInt32(out var d1) && d1 is 1 or -1) RotateFree(d1); }
+            else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
+            else if (t == "moon") { if (e.TryGetProperty("on", out var mo)) SetMoon(mo.ValueKind == System.Text.Json.JsonValueKind.True); }
+            else if (t == "aim") SetAim(e);
             else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
@@ -2662,6 +2669,7 @@ public sealed partial class AppServices : IDisposable
             var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
             if (RotorNow?.Azimuth is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
+            else if (RotorNow?.Azimuth == null && !double.IsNaN(_vhfRotAz)) { _vhfRotAz = double.NaN; Safe(() => _vhf.SendRotorNone()); }   // altra banda senza rotore, o rotore tolto
             VhfPanTick();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();

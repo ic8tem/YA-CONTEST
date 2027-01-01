@@ -2095,17 +2095,18 @@ public sealed partial class AppServices : IDisposable
             switch (c.Kind)
             {
                 case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null && local is long known && s.Log.Any(x => x.Id == known):
-                    c.Qso.Id = known; s.Update(c.Qso);
+                    c.Qso.Id = known; s.FromNetwork(() => s.Update(c.Qso));
                     break;
                 case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null:
-                    var q = s.Add(c.Qso);
-                    l.Log.Bind(c.Gid, q.Id);
+                    if (local is long was) s.ForgetUndo(was);   // tornato dopo una cancellazione: prende un numero nuovo
+                    s.FromNetwork(() => s.Add(c.Qso));
+                    l.Log.Bind(c.Gid, c.Qso.Id);
                     break;
                 case YaContest.Core.MultiOp.PeerChangeKind.Updated when c.Qso != null && local is long id:
-                    c.Qso.Id = id; s.Update(c.Qso);
+                    c.Qso.Id = id; s.FromNetwork(() => s.Update(c.Qso));
                     break;
                 case YaContest.Core.MultiOp.PeerChangeKind.Deleted when local is long del:
-                    s.Delete(del);
+                    s.FromNetwork(() => s.Delete(del));
                     if (s.Log.Count == 0) l.ResetSerials();
                     break;
             }

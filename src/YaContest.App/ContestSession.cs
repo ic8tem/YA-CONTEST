@@ -25,7 +25,10 @@ public sealed class ContestSession
     public DateTime? StartOverrideUtc { get; private set; }
     public string FilePath { get; }
     public ScoreResult Score { get; private set; } = new();
-    readonly Stack<(string op, string json)> _undo = new();
+    /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima.</summary>
+    sealed record Step(string Op, long Id, string Json = "");
+    readonly List<Step> _undo = new();
+    bool _remote;
     long _nextId = 1;
 
     public event Action? Changed;
@@ -248,13 +251,25 @@ public sealed class ContestSession
         w.Flush(); fs.Flush(true);
     }
 
+    void Push(Step s) { if (!_remote) _undo.Add(s); }
+
+    /// <summary>Modifica arrivata da un'altra postazione: entra nel log ma non nell'annulla di questa.</summary>
+    public void FromNetwork(Action change)
+    {
+        _remote = true;
+        try { change(); } finally { _remote = false; }
+    }
+
+    /// <summary>Il QSO qui non c'è più con questo numero (cancellato da un'altra postazione, o tornato con un numero nuovo): non si può più annullare niente su di lui.</summary>
+    public void ForgetUndo(long id) => _undo.RemoveAll(s => s.Id == id && !s.Op.StartsWith("qtc", StringComparison.Ordinal));
+
     public Qso Add(Qso q)
     {
         if (Refuse()) return q;
         q.Id = _nextId++;
         Log.Add(q);
         Append(new Rec { Op = "add", Q = q });
-        _undo.Push(("del", q.Id.ToString()));
+        Push(new("del", q.Id));
         RescoreAppended();
         return q;
     }
@@ -278,7 +293,9 @@ public sealed class ContestSession
     {
         var i = Log.FindIndex(x => x.Id == q.Id);
         if (i < 0 || Refuse()) return;
-        _undo.Push(("upd", JsonSerializer.Serialize(Log[i], J)));
+        // corretto da un'altra postazione: le modifiche fatte qui prima non si annullano più, cancellerebbero la sua
+        if (_remote) _undo.RemoveAll(s => s.Op == "upd" && s.Id == q.Id);
+        Push(new("upd", q.Id, JsonSerializer.Serialize(Log[i], J)));
         Log[i] = q;
         Append(new Rec { Op = "upd", Q = q });
         Rescore();
@@ -288,7 +305,8 @@ public sealed class ContestSession
     {
         var q = Log.FirstOrDefault(x => x.Id == id);
         if (q == null || Refuse()) return;
-        _undo.Push(("add", JsonSerializer.Serialize(q, J)));
+        if (_remote) ForgetUndo(id);
+        Push(new("add", id, JsonSerializer.Serialize(q, J)));
         Log.Remove(q);
         Append(new Rec { Op = "del", Id = id });
         Rescore();
@@ -297,7 +315,7 @@ public sealed class ContestSession
     public void AddQtc(Qtc t)
     {
         if (Refuse()) return;
-        t.Id = Qtcs.Count == 0 ? 1 : Qtcs.Max(x => x.Id) + 1;
+        t.Id = FreeQtcId();
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
         RescoreAppended();
@@ -326,7 +344,8 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         int i = Qtcs.FindIndex(x => x.Id == t.Id); if (i < 0) return;
-        _undo.Push(("qtcupd", JsonSerializer.Serialize(Qtcs[i], J)));
+        if (_remote) _undo.RemoveAll(s => s.Op == "qtcupd" && s.Id == t.Id);
+        Push(new("qtcupd", t.Id, JsonSerializer.Serialize(Qtcs[i], J)));
         ReplaceQtc(i, t);
         Rescore();
     }
@@ -335,7 +354,8 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
-        _undo.Push(("qtcadd", JsonSerializer.Serialize(t, J)));
+        if (_remote) _undo.RemoveAll(s => s.Op is "qtcupd" or "qtcadd" && s.Id == id);
+        Push(new("qtcadd", id, JsonSerializer.Serialize(t, J)));
         Qtcs.Remove(t);
         Append(new Rec { Op = "qtcdel", Id = id });
         Rescore();
@@ -393,16 +413,23 @@ public sealed class ContestSession
     /// <summary>Cosa ha annullato l'ultimo Undo (es. "inserimento di DL1ABC"), per il messaggio all'operatore.</summary>
     public string LastUndo { get; private set; } = "";
 
-    /// <summary>Annulla l'ultima modifica al log.</summary>
+    /// <summary>Il QSO toccato dall'ultimo Undo, da mandare alle altre postazioni: tolto dal log, o rimesso com'era. Null se erano QTC.</summary>
+    public (bool Removed, Qso Q)? Undone { get; private set; }
+
+    /// <summary>Annulla l'ultima modifica fatta al log da questa postazione.</summary>
     public bool Undo()
     {
         if (_undo.Count == 0 || Refuse()) return false;
-        var (op, data) = _undo.Pop();
+        var step = _undo[^1]; _undo.RemoveAt(_undo.Count - 1);
+        var (op, sid, data) = step;
+        Undone = null;
         switch (op)
         {
-            case "del": var id = long.Parse(data); LastUndo = "inserimento di " + (Log.FirstOrDefault(x => x.Id == id)?.Call ?? "QSO"); Log.RemoveAll(x => x.Id == id); Append(new Rec { Op = "del", Id = id }); break;
-            case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); LastUndo = "modifica di " + old.Call; break;
-            case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); LastUndo = "cancellazione di " + q.Call; break;
+            case "del":
+                if (Log.FirstOrDefault(x => x.Id == sid) is { } gone) { Log.Remove(gone); Undone = (true, gone); }
+                Append(new Rec { Op = "del", Id = sid }); LastUndo = "inserimento di " + (Undone?.Q.Call ?? "QSO"); break;
+            case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); Undone = (false, old); LastUndo = "modifica di " + old.Call; break;
+            case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); Undone = (false, q); LastUndo = "cancellazione di " + q.Call; break;
             case "qtcupd": var ot = JsonSerializer.Deserialize<Qtc>(data, J)!; int k = Qtcs.FindIndex(x => x.Id == ot.Id); if (k >= 0) ReplaceQtc(k, ot); LastUndo = "modifica del QTC " + ot.QsoCall; break;
             case "qtcadd":
                 var dt = JsonSerializer.Deserialize<Qtc>(data, J)!; if (Qtcs.Any(x => x.Id == dt.Id)) dt.Id = FreeQtcId();

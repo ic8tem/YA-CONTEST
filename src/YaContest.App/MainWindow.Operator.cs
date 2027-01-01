@@ -184,7 +184,12 @@ public sealed partial class MainWindow
     void UndoLast()
     {
         if (_session == null || Refused()) return;
-        if (_session.Undo()) Toast("Annullato: " + _session.LastUndo);
+        if (_session.Undo())
+        {
+            // alle altre postazioni e ai programmi collegati va come una cancellazione o una modifica qualsiasi (i QTC vanno da soli)
+            if (_session.Undone is { } u) { if (u.Removed) Services?.OnQsoDeleted(u.Q); else Services?.OnQsoUpdated(u.Q); }
+            Toast("Annullato: " + _session.LastUndo);
+        }
         else Toast("Niente da annullare");
         _call.Focus();
     }

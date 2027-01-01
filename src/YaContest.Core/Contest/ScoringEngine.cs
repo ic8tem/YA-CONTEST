@@ -526,6 +526,25 @@ public sealed class ScoringEngine
     /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
     public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;
 
+    /// <summary>
+    /// L'ultimo QSO con la stessa stazione scritta con o senza /P, /QRP, /M, /A (<see cref="CallVariants"/>) che, se il nominativo
+    /// fosse uguale, farebbe di questo un doppio: stessa banda, e stesso modo dove conta. Solo un avviso, i nominativi restano due
+    /// stazioni. Si chiede per il nominativo nella riga, non per gli spot: basta scorrere il log.
+    /// </summary>
+    public Qso? WorkedVariant(Qso candidate, IReadOnlyList<Qso> log)
+    {
+        var b = CallVariants.Base(candidate.Call);
+        if (b.Length < 3 || Def.Dupe == "none") return null;   // log di stazione: niente doppi, niente avviso
+        for (int i = log.Count - 1; i >= 0; i--)
+        {
+            var q = log[i];
+            if (!q.Call.StartsWith(b, StringComparison.OrdinalIgnoreCase) || !CallVariants.AreVariants(q.Call, candidate.Call) || !Scored(q)) continue;
+            var probe = new Qso { Id = candidate.Id, Call = q.Call, Band = candidate.Band, Mode = candidate.Mode, TimeUtc = candidate.TimeUtc, RcvdExch = q.RcvdExch };
+            if (DupeKey(probe).Equals(DupeKey(q), StringComparison.OrdinalIgnoreCase)) return q;
+        }
+        return null;
+    }
+
     static readonly System.Text.RegularExpressions.Regex Grid4Rx = new(@"^[A-R]{2}[0-9]{2}", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     /// <summary>Rover (/R): da un quadrato nuovo è un QSO nuovo (ARRL VHF, CQ VHF), il quadrato entra nella chiave dei doppi.</summary>

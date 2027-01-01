@@ -40,11 +40,12 @@ public sealed partial class MainWindow
         RefreshAll();
     }
 
-    /// <summary>Avvisi sul nominativo scritto: paese che non si trova.</summary>
+    /// <summary>Avvisi sul nominativo scritto: paese che non si trova e stessa stazione già a log con o senza /P, /QRP, /M, /A.</summary>
     IEnumerable<string> CallWarnings(string call)
     {
         if (_session == null) yield break;
         if (_s.UnknownCountryWarn && _session.Engine.IsUnknownCountry(call)) yield return "paese sconosciuto: controlla il nominativo";
+        if (_s.CallVariantWarn && _session.Engine.WorkedVariant(Candidate(), _session.Log) is { } q) yield return $"già collegato come {q.Call} alle {q.TimeUtc:HH:mm}";
     }
 }
 

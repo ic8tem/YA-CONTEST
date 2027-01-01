@@ -1226,11 +1226,11 @@ public sealed partial class MainWindow : Window
             try
             {
                 risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
-                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists, _s.UnknownCountryWarn);
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists, _s.UnknownCountryWarn, _s.CallVariantWarn);
             }
             catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
             riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";
-            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola), sigle fuori elenco accettate come scritte e paesi sconosciuti."
+            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola), sigle fuori elenco accettate come scritte, paesi sconosciuti e stazioni collegate con e senza /P, /M, /QRP."
                                  : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse da quella attesa e le sigle fuori elenco accettate come scritte.")
                 + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
             if (IsLocatorContest(s.Def)) riskHint.Text += " VHF: anche le distanze oltre il massimo plausibile per banda e modo (spesso un locatore copiato male).";

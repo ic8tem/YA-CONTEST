@@ -61,11 +61,12 @@ public static class RiskyQsos
     /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
     /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
-    /// es. sezione UBA non in elenco). <paramref name="unknownCountry"/>: nominativi che cty.dat non conosce.
+    /// es. sezione UBA non in elenco). <paramref name="unknownCountry"/>: nominativi che cty.dat non conosce; <paramref name="variants"/>:
+    /// stessa stazione collegata con e senza /P, /QRP, /M, /A.
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
         Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null,
-        bool unknownCountry = true)
+        bool unknownCountry = true, bool variants = true)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -73,12 +74,15 @@ public static class RiskyQsos
         var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         // scambi che una stazione manda uguali per tutto il contest: zona, provincia, isola, locatore…
         var usual = Usual(engine, valid);
+        var sameBase = !variants ? null : valid.GroupBy(q => CallVariants.Base(q.Call)).Where(g => g.Select(q => q.Call.Trim().ToUpperInvariant()).Distinct().Count() > 1).ToDictionary(g => g.Key, g => g.ToList());
         foreach (var q in valid)
         {
             var call = q.Call.Trim().ToUpperInvariant();
             var reasons = new List<string>();
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
             if (unknownCountry && engine.IsUnknownCountry(call)) reasons.Add("paese sconosciuto: controlla il nominativo");
+            if (sameBase != null && sameBase.TryGetValue(CallVariants.Base(call), out var twins) && engine.WorkedVariant(q, twins) is { } twin)
+                reasons.Add($"collegato anche come {twin.Call} alle {twin.TimeUtc:HH:mm}");
             int n = times[call];
             bool? known = null;
             if (inScp != null)

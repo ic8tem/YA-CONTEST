@@ -921,9 +921,11 @@ public sealed partial class AppServices : IDisposable
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
         if (RemoteActive && QsyBlockedByTx()) return;
         Remember(_w.FreqKHz);
-        if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
+        bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
+        if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
-        Remember(khz);
+        // col CAT la ricorda FrequencyChanged quando la radio ci è arrivata: se la rifiuta, lo schermo torna indietro e non si ricorda
+        if (!cat) Remember(khz);
     }
 
     public void SetMode(Mode m)

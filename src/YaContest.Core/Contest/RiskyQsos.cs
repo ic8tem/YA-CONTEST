@@ -76,6 +76,7 @@ public static class RiskyQsos
             var call = q.Call.Trim().ToUpperInvariant();
             var reasons = new List<string>();
             if (q.NoCat) reasons.Add(NoCatReason);
+            if (q.TxForbidden) reasons.Add("registrato mentre la regola vietava di trasmettere: controlla i cambi di banda");
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
             int n = times[call];
             bool? known = null;

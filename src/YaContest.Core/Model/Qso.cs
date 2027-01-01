@@ -51,6 +51,8 @@ public sealed class Qso
     public bool XQso { get; set; }
     /// <summary>Registrato col CAT perso: banda e frequenza sono quelle sullo schermo, da rivedere.</summary>
     public bool NoCat { get; set; }
+    /// <summary>Registrato mentre la categoria multi-operatore vietava di trasmettere su questa banda (10 minuti, cambi finiti): da rivedere.</summary>
+    public bool TxForbidden { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }

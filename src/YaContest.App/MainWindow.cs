@@ -871,10 +871,11 @@ public sealed partial class MainWindow : Window
         try
         {
             // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
-            if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
-            _s.UseContest(def.Id);
+            void Use(ContestHeader h) { _s.ContestHeaders[def.Id] = h.Clone(); _s.UseContest(def.Id); }
+            var head = def.IsStationLog ? null : ContestSession.ReadHeader(file);
+            if (head is { } hd) Use(hd.Header); else _s.UseContest(def.Id);
             logLock = LockLog(file, out bool readOnly);
-            _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock);
+            _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock, head == null && !def.IsStationLog ? Use : null);
         }
         catch (Exception ex)
         {

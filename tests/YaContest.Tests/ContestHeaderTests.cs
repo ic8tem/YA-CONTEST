@@ -95,6 +95,29 @@ public class ContestHeaderTests : IDisposable
     }
 
     [Fact]
+    public void Data_are_read_even_while_another_program_may_delete_the_file()
+    {
+        var f = Path.Combine(_dir, "PROVA_x.yalog"); ContestSession.Create(f, "PROVA", new ContestHeader { Call = "IC8TST/P" });
+        using var other = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1, FileOptions.DeleteOnClose);
+        Assert.Equal("IC8TST/P", new ContestSession(Def(), General(), null, f).Header!.Call);
+        Assert.Equal("IC8TST/P", ContestSession.ReadHeader(f)!.Value.Header.Call);
+    }
+
+    [Fact]
+    public void Data_missed_at_first_are_taken_from_the_opened_log()
+    {
+        var g = General(); var f = Path.Combine(_dir, "PROVA_y.yalog");
+        ContestSession.Create(f, "PROVA", new ContestHeader { Call = "IC8TST/P", Locator = "JN71AA" }.Resolved(g));
+        var st = new StationInfo(); new ContestHeader { Call = "IQ8AB", Locator = "JN70CN" }.ApplyTo(st, g);   // in uso: un altro log dello stesso contest
+        int used = 0;
+        var s = ContestSession.Open(Def(), st, null, f, false, null, null, h => { used++; h.ApplyTo(st, g); });
+        Assert.Equal((1, "IC8TST/P", "JN71AA", "IC8TST/P"), (used, s.Me.Call, s.Me.Locator, s.Header!.Call));
+        // log di prima senza dati: restano quelli in uso
+        var n = Path.Combine(_dir, "PROVA_z.yalog");
+        Assert.Null(ContestSession.Open(Def(), st, null, n, false, null, null, _ => used++).Header); Assert.Equal(1, used);
+    }
+
+    [Fact]
     public void Old_logs_without_data_get_them_and_keep_their_date()
     {
         var f = Path.Combine(_dir, "PROVA_2026.yalog"); var st = General();

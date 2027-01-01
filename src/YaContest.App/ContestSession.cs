@@ -56,9 +56,17 @@ public sealed class ContestSession
 
     /// <summary>Apre il log col blocco <paramref name="taken"/> appena preso. Se non si riesce il blocco si rilascia, così riprovando non
     /// risulta «aperto in un'altra copia»; resta quello del log già aperto (<paramref name="inUse"/>), se è lo stesso.</summary>
-    public static ContestSession Open(ContestDefinition def, StationInfo me, CtyDat? cty, string file, bool readOnly, LogLock? taken, LogLock? inUse)
+    /// <param name="useHeader">Da dare se <see cref="ReadHeader"/> non ha trovato i dati: se nel log invece ci sono, li mette in uso e il log
+    /// si rilegge con quelli, così nominativo e zona non restano quelli di un altro log.</param>
+    public static ContestSession Open(ContestDefinition def, StationInfo me, CtyDat? cty, string file, bool readOnly, LogLock? taken, LogLock? inUse, Action<ContestHeader>? useHeader = null)
     {
-        try { return new(def, me, cty, file, readOnly); }
+        try
+        {
+            var s = new ContestSession(def, me, cty, file, readOnly);
+            if (useHeader == null || s.Header is not { } h) return s;
+            useHeader(h);
+            return new(def, me, cty, file, readOnly);
+        }
         catch { if (!ReferenceEquals(taken, inUse)) taken?.Dispose(); throw; }
     }
 
@@ -175,7 +183,8 @@ public sealed class ContestSession
         (string, ContestHeader)? res = null;
         try
         {
-            using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            // condiviso come in Replay: se si apre il log si devono leggere anche i suoi dati
+            using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             using var rd = new StreamReader(fs);
             while (rd.ReadLine() is { } line)
             {
@@ -183,7 +192,7 @@ public sealed class ContestSession
                 try { if (JsonSerializer.Deserialize<Rec>(line, J) is { H: not null } r) res = (r.C ?? "", r.H); } catch (JsonException) { }
             }
         }
-        catch (IOException ex) { Diagnostics.Write("Dati del log", ex); }
+        catch (IOException ex) { Diagnostics.Write("Dati del log", ex); return null; }   // letto a metà: i dati possono non essere gli ultimi
         return res;
     }
 

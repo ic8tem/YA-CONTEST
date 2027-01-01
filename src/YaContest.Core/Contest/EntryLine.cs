@@ -134,7 +134,7 @@ public static class EntryLine
             if (h.TryGetValue(col, out var v)) return v.Trim().ToUpperInvariant();
             return h.FirstOrDefault(kv => kv.Key.Equals(col, StringComparison.OrdinalIgnoreCase)).Value?.Trim().ToUpperInvariant() ?? "";
         }
-        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false);
+        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false || valid(f.List!, f.Canonical(v)));
         bool exch1 = false;
         for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < fields.Count; i++)
@@ -163,9 +163,10 @@ public static class EntryLine
         _ => Array.Empty<string>(),
     };
 
-    /// <summary>Zona da proporre: quella della call history (se possibile), altrimenti quella di cty.dat; 0 = non si sa.</summary>
+    /// <summary>Zona da proporre: quella scritta fra le mie eccezioni, quella della call history (se possibile), altrimenti quella di cty.dat; 0 = non si sa.</summary>
     public static int ProposedZone(string call, bool cq, CtyMatch? cty, IReadOnlyDictionary<string, string>? h) =>
-        RiskyQsos.ExpectedZone(call, cq, null, h, out _) is int z && z <= (cq ? 40 : 90) ? z : cty == null ? 0 : cq ? cty.CqZone : cty.ItuZone;
+        cty != null && (cq ? cty.MyCq : cty.MyItu) ? cq ? cty.CqZone : cty.ItuZone
+        : RiskyQsos.ExpectedZone(call, cq, null, h, out _) is int z && z <= (cq ? 40 : 90) ? z : cty == null ? 0 : cq ? cty.CqZone : cty.ItuZone;
 }
 
 /// <summary>Macro CW con «&lt;» (+2 WPM) e «&gt;» (−2 WPM): i pezzi del messaggio, ognuno con la differenza dalla velocità scelta.</summary>

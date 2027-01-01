@@ -1,7 +1,8 @@
-# Stati USA + province canadesi (unione di us_states.csv e ve_provinces.csv), per ARRL DX, ARRL RTTY, CQ WW RTTY. Le sigle equivalenti (NF = NL) contano una volta sola: campo "same" nelle definizioni.
+# 48 stati USA contigui, DC e 14 province e territori canadesi (Terranova NF e Labrador LB separate): ARRL DX, ARRL RTTY Roundup, CQ WW RTTY.
+# Sigle dell'elenco ufficiale ARRL (contests.arrl.org/contestmultipliers.php?a=usa e ?a=ve) e del regolamento CQ WW RTTY, letti il 2027-01-01. Alaska e Hawaii lì sono paesi, non stati.
+# Le altre sigle accettate (NL, PQ, PEI…) stanno nel campo "same" di ogni contest.
 code;name
 AL;Alabama
-AK;Alaska
 AZ;Arizona
 AR;Arkansas
 CA;California
@@ -11,7 +12,6 @@ DE;Delaware
 DC;District of Columbia
 FL;Florida
 GA;Georgia
-HI;Hawaii
 ID;Idaho
 IL;Illinois
 IN;Indiana
@@ -56,8 +56,7 @@ BC;British Columbia (VE7)
 LB;Labrador (VO2)
 MB;Manitoba (VE4)
 NB;New Brunswick (VE9)
-NF;Newfoundland and Labrador (VO1/VO2)
-NL;Newfoundland and Labrador (sigla RAC, come NF)
+NF;Newfoundland (VO1)
 NS;Nova Scotia (VE1)
 NT;Northwest Territories (VE8)
 NU;Nunavut (VY0)

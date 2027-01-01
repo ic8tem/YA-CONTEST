@@ -34,6 +34,8 @@ public sealed class QtcWindow : Window
     readonly Button _tx = new() { Content = "Trasmetti serie", FontSize = 12 };
     readonly Button _next = new() { Content = "Altra serie", FontSize = 12 };
     int _left;
+    readonly QtcReceipt _rx;
+    bool _filling, _closing;
 
     public bool Receiving => !_send;
     public string With => (_with.Text ?? "").Trim().ToUpperInvariant();
@@ -86,8 +88,28 @@ public sealed class QtcWindow : Window
         _tx.Click += (_, _) => Transmit();
         _next.Click += (_, _) => PrepareSend();
         close.Click += (_, _) => Close();
-        _mode.IsCheckedChanged += (_, _) => { _send = _mode.IsChecked == true; Refresh(); if (_send && Filled().Count == 0) PrepareSend(); };
-        _with.LostFocus += (_, _) => Refresh();
+        _rx = new QtcReceipt(w, this, ".qtc2.json", () => _send ? null : (_group.Text ?? "", Data()), () => With,
+            clear: ClearRows, moved: () => { Refresh(); SuggestGroup(); }, put: c => { _with.Text = c; Refresh(); });
+        // da ricezione a invio con righe non salvate: prima si decide di quelle
+        _mode.IsCheckedChanged += (_, _) =>
+        {
+            bool send = _mode.IsChecked == true;
+            if (_filling || send == _send) return;
+            void Go() { _send = send; SetMode(); if (!send) { ClearRows(); SuggestGroup(); } Refresh(); if (_send) PrepareSend(); }
+            if (send) _rx.Leave(Go, SetMode); else Go();
+        };
+        _with.LostFocus += (_, _) => { Refresh(); if (!_send) _rx.Settle(); };
+        _group.TextChanged += (_, _) => { if (!_send) _rx.Touch(); };
+        foreach (var (t, c, n, _) in _lines) foreach (var tb in new[] { t, c, n }) tb.TextChanged += (_, _) => { if (!_send) _rx.Touch(); };
+        // chiudendo con righe non salvate si decide; se si chiude il programma restano accanto al log
+        Closing += (_, e) =>
+        {
+            if (e.CloseReason != WindowCloseReason.WindowClosing) { _rx.Flush(); return; }
+            if (_closing || _send || Filled().Count == 0) return;
+            e.Cancel = true;
+            _rx.Leave(() => { _closing = true; Avalonia.Threading.Dispatcher.UIThread.Post(Close); });
+        };
+        Activated += (_, _) => CheckSession();
         _paste.KeyDown += (_, e) => { if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.None) { AcceptLine(_paste.Text ?? ""); _paste.Text = ""; e.Handled = true; } };
         _paste.TextChanged += (_, _) =>
         {
@@ -117,20 +139,55 @@ public sealed class QtcWindow : Window
         win.Start(call);
     }
 
+    List<QtcRowData> Data() => _lines.Select(l =>
+    {
+        var t = (l.t.Text ?? "").Trim();
+        return new QtcRowData(t.Length == 3 && t.All(char.IsDigit) ? "0" + t : t, (l.c.Text ?? "").Trim().ToUpperInvariant(), (l.n.Text ?? "").Trim());
+    }).ToList();
+
+    void ClearRows() { foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; } _group.Text = ""; }
+    void SetMode() { _filling = true; _mode.IsChecked = _send; _filling = false; }
+    // la serie la numera chi la manda: qui si prepara il numero di righe, il numero della serie arriva con «QTC n/m»
+    void SuggestGroup() => _group.Text = _left > 0 ? $"/{Math.Min(10, _left)}" : "";
+
+    /// <summary>Log cambiato a finestra aperta: le righe di prima restano accanto al loro log.</summary>
+    void CheckSession()
+    {
+        if (!_rx.CheckSession()) return;
+        ClearRows();
+        if (_w.Session?.Def.Qtc is not { Enabled: true }) { _closing = true; Avalonia.Threading.Dispatcher.UIThread.Post(Close); return; }
+        Refresh();
+    }
+
     void Start(string call)
     {
+        CheckSession();
+        if (_rx.Busy) return;
         var s = _w.Session!;
+        bool open = !_send && Filled().Count > 0;
+        if (!open && _rx.Parked != null)
+        {   // righe rimaste dall'ultima volta: con la loro stazione
+            _send = false; SetMode();
+            var left = _rx.Take()!;
+            for (int i = 0; i < Math.Min(10, left.Rows.Count); i++) { var l = _lines[i]; l.t.Text = left.Rows[i].Time; l.c.Text = left.Rows[i].Call; l.n.Text = left.Rows[i].Nr; }
+            _group.Text = left.Group; _with.Text = left.Station; open = true;
+            _w.Toast($"Righe QTC di {left.Station} non ancora salvate");
+        }
+        if (open)
+        {   // mai buttate: se la stazione chiesta è un'altra, prima si decide di queste
+            if (call.Length >= 3) _with.Text = call;
+            Refresh(); _rx.Settle(); return;
+        }
         _with.Text = call;
-        foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
+        ClearRows();
         var (rx, tx) = call.Length >= 3 ? QtcRules.Allowed(s.Engine, call) : (true, false);
         _send = !rx && tx;
-        _mode.IsChecked = _send;
+        SetMode();
         Refresh();
         if (_send) PrepareSend();
         else
         {
-            // la serie la numera chi la manda: qui si prepara il numero di righe, il numero della serie arriva con «QTC n/m»
-            _group.Text = _left > 0 ? $"/{Math.Min(10, _left)}" : "";
+            SuggestGroup();
             _group.Focus(); _group.CaretIndex = 0;
         }
     }
@@ -141,7 +198,7 @@ public sealed class QtcWindow : Window
         var s = _w.Session;
         if (s == null) return;
         var with = With;
-        _left = with.Length >= 3 ? QtcRules.Remaining(s.Engine, s.Qtcs, with) : 10;
+        _left = with.Length >= 3 ? QtcSeries.Left(s.Engine, s.Qtcs, with) : 10;   // direzione non ammessa: si avvisa, le righe restano
         var (rx, tx) = with.Length >= 3 ? QtcRules.Allowed(s.Engine, with) : (true, true);
         string info;
         if (with.Length < 3) info = "Scrivi il nominativo della stazione";
@@ -153,7 +210,7 @@ public sealed class QtcWindow : Window
         }
         _info.Text = info;
         _info.Res(TextBlock.ForegroundProperty, info.StartsWith("⚠") || (_left == 0 && with.Length >= 3) ? "YaDupe" : "YaNew");
-        for (int i = 0; i < _lines.Count; i++) _lines[i].row.IsEnabled = i < Math.Min(10, _left);
+        for (int i = 0; i < _lines.Count; i++) _lines[i].row.IsEnabled = i < Math.Min(10, _left) || Data()[i] is { Empty: false };
         _tx.IsVisible = _next.IsVisible = _send;
         _paste.IsEnabled = !_send;
         _save.Content = _send ? "Segna come passati (Ctrl+Invio)" : "Registra serie (Ctrl+Invio)";
@@ -165,6 +222,7 @@ public sealed class QtcWindow : Window
     public bool AcceptLine(string text)
     {
         if (_send || string.IsNullOrWhiteSpace(text)) return false;
+        CheckSession(); _rx.Settle(); if (_rx.Busy) return true;
         bool used = false;
         if (QtcRules.ParseHeader(text) is { } h) { _group.Text = $"{h.Serial}/{h.Count}"; used = true; }
         // l'intestazione «QTC 3/10 3/10» non deve sembrare una riga: si cerca dopo
@@ -215,44 +273,23 @@ public sealed class QtcWindow : Window
 
     void Save()
     {
+        CheckSession();
         var s = _w.Session; if (s == null) return;
-        var with = With;
-        var err = Validate(s, with);
-        if (err != null) { _info.Text = "⚠ " + err; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); return; }
-        var now = DateTime.UtcNow;
-        var me = s.Me.Call;
-        foreach (var l in Filled())
-            s.AddQtc(new Qtc { TimeUtc = now, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = _send,
-                ReceiverCall = _send ? with : me, SenderCall = _send ? me : with, Group = (_group.Text ?? "").Trim(),
-                QsoTime = (l.t.Text ?? "").Trim(), QsoCall = (l.c.Text ?? "").Trim().ToUpperInvariant(), QsoNr = (l.n.Text ?? "").Trim() });
-        _w.Toast($"QTC {_group.Text} {(_send ? "passati a" : "ricevuti da")} {with}");
-        foreach (var l in _lines) { l.t.Text = ""; l.c.Text = ""; l.n.Text = ""; }
-        if (_send) PrepareSend();
-        else { Refresh(); Close(); }
-    }
-
-    string? Validate(ContestSession s, string with)
-    {
-        var lines = Filled();
-        if (with.Length < 3) return "Scrivi il nominativo della stazione con cui scambi i QTC";
-        if (lines.Count == 0) return "Nessuna riga QTC compilata";
-        var g = QtcRules.ParseGroup(_group.Text ?? "");
-        if (g == null) return "Serie: scrivi «numero/righe», es. 3/10";
-        if (g.Value.Count != lines.Count) return $"Serie {_group.Text}: le righe compilate sono {lines.Count}, il numero dopo la barra deve essere {lines.Count}";
-        foreach (var l in lines)
+        void Warn(string t) { _info.Text = "⚠ " + t; _info.Res(TextBlock.ForegroundProperty, "YaDupe"); }
+        if (s.ReadOnly) { Warn("Log in sola lettura: i QTC non si possono salvare"); return; }
+        if (!_send)
         {
-            int row = _lines.IndexOf(l) + 1;
-            var t = (l.t.Text ?? "").Trim();
-            if (t.Length == 3 && t.All(char.IsDigit)) { t = "0" + t; l.t.Text = t; }
-            if (!(t.Length == 4 && t.All(char.IsDigit) && int.Parse(t[..2]) < 24 && int.Parse(t[2..]) < 60)) return $"Riga {row}: ora «{l.t.Text}» non valida (hhmm)";
-            if ((l.c.Text ?? "").Trim().Length < 3) return $"Riga {row}: manca il nominativo";
-            if ((l.n.Text ?? "").Trim().Length == 0) return $"Riga {row}: manca il numero";
-            if ((l.c.Text ?? "").Trim().ToUpperInvariant() == (_send ? with : s.Me.Call.ToUpperInvariant()))
-                return $"Riga {row}: non si passa a una stazione un suo QSO";
+            if (Filled().Count == 0) { Warn("Nessuna riga QTC compilata"); return; }
+            _rx.Leave(() => { _closing = true; Avalonia.Threading.Dispatcher.UIThread.Post(Close); });
+            return;
         }
-        var left = QtcRules.Remaining(s.Engine, s.Qtcs, with);
-        // la direzione sbagliata (EU-EU, DX-DX in CW/SSB) resta un avviso nella riga in alto: si registra lo stesso
-        if (lines.Count > left) return $"Con {with} restano {left} QTC (massimo {s.Def.Qtc!.MaxPerStation} per stazione): ne hai compilati {lines.Count}";
-        return null;
+        var with = With;
+        if (QtcSeries.Check(s.Engine, s.Qtcs, true, with, _group.Text ?? "", Data()).Error is { } err) { Warn(err); return; }
+        var now = DateTime.UtcNow; var group = QtcSeries.GroupFor(_group.Text ?? "", 0);
+        foreach (var r in Data().Where(r => !r.Empty))
+            s.AddQtc(new Qtc { TimeUtc = now, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, Mode = _w.CurrentMode, Sent = true,
+                ReceiverCall = with, SenderCall = s.Me.Call, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr });
+        _w.Toast($"QTC {group} passati a {with}");
+        PrepareSend();
     }
 }

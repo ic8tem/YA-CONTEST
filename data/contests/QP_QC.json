@@ -32,7 +32,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "VE"
    ]
   }
@@ -62,7 +62,11 @@
     "id": "qth",
     "kind": "qth",
     "label": "Regione/Prov./Stato/DX",
-    "list": "qp_qc"
+    "list": "qp_qc",
+    "listWarnOnly": true,
+    "same": {
+     "NWT": "NT"
+    }
    }
   ]
  },
@@ -110,7 +114,7 @@
     "my": "IN",
     "his": "W/VE&!IN"
    },
-   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NL|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
+   "regex": "^(AB|AK|AL|AR|AZ|BC|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|MA|MB|MD|ME|MI|MN|MO|MS|MT|NB|NC|ND|NE|NH|NJ|NF|LB|NM|NS|NT|NU|NV|NY|OH|OK|ON|OR|PA|PE|RI|SC|SD|SK|TN|TX|UT|VA|VT|WA|WI|WV|WY|YT)$"
   },
   {
    "id": "dx",

@@ -405,17 +405,33 @@ public sealed class ScoringEngine
         };
     }
 
-    IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x)
+    /// <summary>Moltiplicatori del QSO. Per un QSO già fatto (<paramref name="logged"/>) la zona che fa parte dello scambio deve
+    /// essere stata ricevuta: senza, quella di cty.dat dà i punti ma non il moltiplicatore. Per gli spot resta una previsione.</summary>
+    IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x, bool logged = false)
     {
         foreach (var r in Def.Mults)
         {
             if (!Match(r.When, x)) continue;
+            if (logged && r.Source is "cqzone" or "ituzone" && ZoneMissing(x, r.Source)) continue;
             var v = MultValue(r.Source, x);
             if (string.IsNullOrEmpty(v)) continue;
             if (r.Exclude.Contains(v, StringComparer.OrdinalIgnoreCase)) continue;
             if (r.Regex != null && !Rx(r.Regex).IsMatch(v)) continue;
             yield return (r, v);
         }
+    }
+
+    /// <summary>Lo scambio prevede questa zona ma nel QSO manca o non è un numero (se non fa parte dello scambio: false, si usa cty.dat).</summary>
+    static bool ZoneMissing(Ctx x, string kind)
+    {
+        bool asked = false;
+        for (int i = 0; i < x.Fields.Count; i++)
+        {
+            if (x.Fields[i].Kind != kind) continue;
+            if (i < x.Q.RcvdExch.Length && int.TryParse(x.Fields[i].Canonical(x.Q.RcvdExch[i]), out _)) return false;
+            asked = true;
+        }
+        return asked;
     }
 
     string MultValue(string source, Ctx x)
@@ -522,6 +538,28 @@ public sealed class ScoringEngine
 
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
     string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+
+    /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
+    public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;
+
+    /// <summary>
+    /// L'ultimo QSO con la stessa stazione scritta con o senza /P, /QRP, /M, /A (<see cref="CallVariants"/>) che, se il nominativo
+    /// fosse uguale, farebbe di questo un doppio: stessa banda, e stesso modo dove conta. Solo un avviso, i nominativi restano due
+    /// stazioni. Si chiede per il nominativo nella riga, non per gli spot: basta scorrere il log.
+    /// </summary>
+    public Qso? WorkedVariant(Qso candidate, IReadOnlyList<Qso> log)
+    {
+        var b = CallVariants.Base(candidate.Call);
+        if (b.Length < 3 || Def.Dupe == "none") return null;   // log di stazione: niente doppi, niente avviso
+        for (int i = log.Count - 1; i >= 0; i--)
+        {
+            var q = log[i];
+            if (!q.Call.StartsWith(b, StringComparison.OrdinalIgnoreCase) || !CallVariants.AreVariants(q.Call, candidate.Call) || !Scored(q)) continue;
+            var probe = new Qso { Id = candidate.Id, Call = q.Call, Band = candidate.Band, Mode = candidate.Mode, TimeUtc = candidate.TimeUtc, RcvdExch = q.RcvdExch };
+            if (DupeKey(probe).Equals(DupeKey(q), StringComparison.OrdinalIgnoreCase)) return q;
+        }
+        return null;
+    }
 
     static readonly System.Text.RegularExpressions.Regex Grid4Rx = new(@"^[A-R]{2}[0-9]{2}", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -659,7 +697,7 @@ public sealed class ScoringEngine
         var bs = Row(st, q.Band);
         bs.Qsos++; bs.Points += pts;
         var mcat = ModeGroup(q.Mode); var mc = st.ByModeCat.GetValueOrDefault(mcat); st.ByModeCat[mcat] = (mc.Pts + pts, mc.Mults);
-        foreach (var (r, v) in MultValues(x))
+        foreach (var (r, v) in MultValues(x, logged: true))
         {
             var mk = MultKey(r, q, v);
             if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
@@ -922,7 +960,7 @@ public sealed class ScoringEngine
         foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
-            foreach (var (r, v) in MultValues(qx))
+            foreach (var (r, v) in MultValues(qx, logged: true))
             {
                 have.Add(MultKey(r, q, v));
                 if (r.ExtraAtBands != null && Match(r.ExtraWhen, qx))
@@ -1017,7 +1055,7 @@ public sealed class ScoringEngine
         foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
-            foreach (var (r, v) in MultValues(qx)) have.Add(MultKey(r, q, v));
+            foreach (var (r, v) in MultValues(qx, logged: true)) have.Add(MultKey(r, q, v));
         }
         return have;
     }
@@ -1028,7 +1066,7 @@ public sealed class ScoringEngine
     {
         if (!_modeOk[(int)q.Mode]) return new();
         var x = Prepare(q);
-        return MultValues(x).Where(t => t.Value.Length > 0)
+        return MultValues(x, logged: true).Where(t => t.Value.Length > 0)
             .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();
     }
 

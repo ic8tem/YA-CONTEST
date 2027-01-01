@@ -28,6 +28,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string Language { get; set; } = "";
     /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
     public string ManualLanguage { get; set; } = "";
+    /// <summary>Verifica guidata delle impostazioni: si apre da sola al primo avvio di una nuova installazione; a che punto è arrivata.</summary>
+    public bool GuideOn { get; set; } = true;
+    public SetupGuideProgress Guide { get; set; } = new();
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
@@ -43,6 +46,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool CatLostWarn { get; set; } = true;
     /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>
     public string RigDataMeans { get; set; } = "contest";
+    /// <summary>Avviso «paese sconosciuto: controlla il nominativo» nella riga e nei QSO da rivedere.</summary>
+    public bool UnknownCountryWarn { get; set; } = true;
+    /// <summary>Avviso «già collegato come IK1ABC» scrivendo IK1ABC/P (/QRP, /M, /A) e viceversa.</summary>
+    public bool CallVariantWarn { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
@@ -248,6 +255,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClockCheckNtp { get; set; } = true;
     /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
     public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    /// <summary>Pausa in corso accanto all'orologio, e avviso a chi riprende poco prima che valga.</summary>
+    public bool PauseNotes { get; set; } = true;
+    /// <summary>Tempi sulla banda (10 minuti, cambi all'ora) accanto all'orologio, e avviso a chi cambia troppo presto.</summary>
+    public bool BandTimeNotes { get; set; } = true;
     public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>
@@ -308,9 +319,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
     public bool AutoUpdateDatabases { get; set; } = true;
     public DateTime? LastDbUpdate { get; set; }
-    /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
+    /// <summary>«Aggiornamento automatico»: all'avvio e ogni 6 ore cerca una versione nuova del programma su GitHub. Spento: nessun controllo, nessuno scaricamento.</summary>
     public bool AutoCheckAppUpdates { get; set; } = true;
-    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma (Windows e cartelle portatili; con apt ci pensa il sistema).</summary>
+    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma; spento, avvisa e chiede. Vale con AutoCheckAppUpdates acceso.</summary>
     public bool AppUpdateAuto { get; set; } = true;
     /// <summary>Anche le versioni di prova (prerelease), oltre a quelle stabili.</summary>
     public bool AppUpdatePrereleases { get; set; }
@@ -350,7 +361,13 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
     public bool BandmapOnlyMults { get; set; }
     public int BandmapMinPoints { get; set; }                  // 0 = nessun limite
+    public bool BandmapOneSpot { get; set; } = true;           // un posto solo per stazione, banda e modo; spot «forse…» spenti e saltati
+    public bool SplitResetOnQsy { get; set; } = true;          // cambiando stazione split e RIT si spengono; «UP 2» sugli spot
+    public bool SpotSetsMode { get; set; } = true;             // andando su uno spot la radio prende il suo modo, se è chiaro
     public string BandmapHiddenSources { get; set; } = "";     // es. "rbn,kst" (cluster, rbn, skimmer, kst)
+    /// <summary>Skimmer: nella band map anche chi è dentro un collegamento e non chiama CQ (in VHF si può lavorare girando l'antenna).</summary>
+    public bool SkimmerInQsoHf { get; set; }
+    public bool SkimmerInQsoVhf { get; set; } = true;
     public bool N1mmUdp { get; set; } = true;
     /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
     public bool VhfLink { get; set; } = true;
@@ -369,6 +386,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
     [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
     public string BackupFolder { get; set; } = "";
+    /// <summary>All'avvio ricorda i log di gara finiti e non ancora mandati.</summary>
+    public bool LogReminder { get; set; } = true;
+    /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>
+    public bool AskBeforeDelete { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>
     public bool CategoryCheck { get; set; } = true;
     // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
@@ -397,6 +418,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
+    public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();
@@ -436,7 +458,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             }
         }
         catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
-        var d = new Settings(); d.FillDefaults(); return d;
+        var d = new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, File.Exists(FilePath)); return d;
     }
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>

@@ -137,6 +137,7 @@
  "dupe": "band",
  "notes": "Scambio: OK/OM RST + sigla del distretto (okres, 3 lettere); gli altri RST + progressivo. Punti: OK/OM 2 col proprio paese, 3 con un altro paese del continente (OK–OM = 3), 5 con un altro continente; gli altri 10 con OK/OM, 1 col proprio paese, 3 nel continente, 5 fuori. Le /MM valgono 5 punti per tutti e non sono moltiplicatori. Moltiplicatori per tutti, per banda: distretti OK/OM e paesi (elenco DXCC più WAE).",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "http://okomdx.crk.cz/index.php?page=CW-rules-english (OK-OM DX CW Contest 2026, sito ufficiale ČRK raggiunto via http), verificato il 2026-12-20",
   "forbidden": [
    {
@@ -392,6 +393,7 @@
     "band": "ALL",
     "mode": "CW",
     "maxBandChangesPerHour": 8,
+    "serialPerBand": true,
     "notes": "Al massimo due segnali su bande diverse; 8 cambi di banda per ora d'orologio per ciascun trasmettitore; identificativo del trasmettitore in ogni QSO; progressivi per banda o per trasmettitore."
    },
    {

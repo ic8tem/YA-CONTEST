@@ -38,7 +38,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "VE"
    ]
   }
@@ -68,7 +68,8 @@
     "id": "qth",
     "kind": "qth",
     "label": "Contea/Stato/DX",
-    "list": "qp_de"
+    "list": "qp_de",
+    "listWarnOnly": true
    }
   ]
  },

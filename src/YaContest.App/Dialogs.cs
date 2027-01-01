@@ -212,7 +212,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
-    readonly CheckBox _score, _catCheck;
+    readonly CheckBox _score, _catCheck, _remind;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -285,12 +285,12 @@ public sealed class ContestHeaderDialog : FormDialog
         if (def != null && def.Sent.Values.Any(l => l.Contains("serial")))
         {
             // solo informazione: la scelta viene dal regolamento (campo serialPerBand della definizione)
-            bool pb = def.IsSerialPerBand;
+            bool pb = def.IsSerialPerBandIn(h.Category);
             Row("Progressivo", new TextBlock
             {
                 Text = pb ? "Da 001 su ogni banda (dal regolamento)" : "Unico per tutto il contest (dal regolamento)",
                 TextWrapping = Avalonia.Media.TextWrapping.Wrap, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            }, pb ? "Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione."
+            }, pb && !def.IsSerialPerBand ? "Per la categoria scelta: in multi-single e singolo operatore la numerazione è unica." : pb ? "Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione."
                   : (def.Bands.Count > 1 ? "Il numero continua cambiando banda." : null));
         }
         Section("Per l'intestazione dei log");
@@ -312,6 +312,13 @@ public sealed class ContestHeaderDialog : FormDialog
         _cAss = Row("Assistenza", Combo(new[] { "NON-ASSISTED", "ASSISTED" }, c.Assisted), "ASSISTED se usi cluster, RBN o skimmer.");
         _cBand = Row("Banda", Combo(YaContest.Core.Export.ContestCategory.Bands, c.Band), "ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).");
         _cPow = Row("Potenza", Combo(new[] { "HIGH", "LOW", "QRP" }, c.Power), "I limiti di LOW e QRP sono nel regolamento del contest.");
+        var powWarn = Wide(Ui.Text("", 12, true, "YaMult1")); powWarn.TextWrapping = TextWrapping.Wrap; powWarn.Margin = new Thickness(220, 0, 0, 4);
+        void PowerNote()
+        {
+            var edi = _cEdi != null && _cEdi.SelectedIndex > 0 && _cEdi.SelectedIndex <= _ediCats.Count ? _ediCats[_cEdi.SelectedIndex - 1].Id + " " : "";
+            var w = PowerCheck.Warning(def, edi + CategoryText(), (double)(_pwr.Value ?? 0));
+            powWarn.Text = w == null ? "" : "⚠ " + w + ": correggi la categoria o i watt, se è un errore."; powWarn.IsVisible = w != null;
+        }
         _cMode = Row("Modo", Combo(new[] { "MIXED", "CW", "SSB", "RTTY", "DIGI", "FM" }, c.Mode), "Nei contest di un solo modo si usa comunque quello del contest.");
         _cTx = Row("Trasmettitori", Combo(new[] { "ONE", "TWO", "LIMITED", "UNLIMITED", "SWL" }, c.Transmitter), "Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).");
         _cStation = Row("Stazione", Combo(new[] { "FIXED", "PORTABLE", "MOBILE", "ROVER", "ROVER-LIMITED", "ROVER-UNLIMITED", "EXPEDITION", "HQ", "SCHOOL", "EXPLORER" }, c.Station));
@@ -319,6 +326,11 @@ public sealed class ContestHeaderDialog : FormDialog
         _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
         _catCheck = Row("Controllo della categoria", new CheckBox { IsChecked = s.CategoryCheck, Content = "Prima dell'invio controlla i QSO fuori dalla categoria" },
             "Vale per tutti i contest. Acceso: il punteggio dichiarato nel Cabrillo è quello della categoria scelta (File › Quale categoria?). Spento: è quello di tutto il log.");
+        PowerNote();
+        _pwr.ValueChanged += (_, _) => PowerNote();
+        foreach (var cb in new[] { _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime, _cEdi }) if (cb != null) cb.SelectionChanged += (_, _) => PowerNote();
+        _remind = Row("Promemoria d'invio", new CheckBox { IsChecked = s.LogReminder, Content = "All'avvio ricordami i log ancora da mandare" },
+            "Vale per tutti i contest: dopo la gara, finché non segni «Log inviato», all'avvio compaiono la scadenza e il tempo che resta.");
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _score = Row("Invia il punteggio", new CheckBox
@@ -362,7 +374,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
-        _s.CategoryCheck = _catCheck.IsChecked == true;
+        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
@@ -385,7 +397,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -437,6 +449,9 @@ public sealed partial class RadioDialog : FormDialog
             "Solo in HF. Ctrl+Q, o un clic sul segno «CQ» nella band map, riporta alla frequenza di CQ.");
         _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
             "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
+        _unkCty = Row("Paese sconosciuto", new CheckBox { IsChecked = s.UnknownCountryWarn, Content = "Avvisa se cty.dat non conosce il nominativo" },
+            "Il paese giusto si dà col tasto destro sul QSO o sullo spot: «… è di…».");
+        _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
@@ -725,6 +740,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
+        _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
         _s.RemoteHost = (_rmHost.Text ?? "").Trim(); _s.RemoteControlPort = (int)(_rmCtl.Value ?? 0); _s.RemoteAudioPort = (int)(_rmAud.Value ?? 0);
@@ -840,7 +856,8 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
+    readonly CheckBox _updOn, _updAuto;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -929,6 +946,13 @@ public sealed class NetworkDialog : FormDialog
             finally { now.IsEnabled = true; }
         };
         Row("Ultimo invio", new StackPanel { Spacing = 4, Children = { stTxt, now } }, "«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.");
+        Section("Aggiornamento automatico");
+        _updOn = Row("Aggiornamento automatico", new CheckBox { IsChecked = s.AutoCheckAppUpdates, Content = "Cerca da solo le versioni nuove di YA-CONTEST" },
+            "All'avvio e ogni 6 ore. Spento: nessun controllo e nessuno scaricamento; resta Aiuto › Aggiornamenti del programma › Controlla adesso.");
+        _updAuto = Row("Versione nuova", new CheckBox { IsChecked = s.AppUpdateAuto, IsEnabled = s.AutoCheckAppUpdates, Content = "Scaricala e installala quando chiudo il programma" },
+            "Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.");
+        _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
+        Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
         Section("Backup");
         _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
         Section("Club Log");
@@ -991,6 +1015,8 @@ public sealed class NetworkDialog : FormDialog
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
             "Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi)." + auto + " Le altre voci forzano un regolamento.");
         _moTx = Row("Trasmettitore", Combo(new[] { "1 (run)", "2 (mult / TX2)" }, s.MultiOpTx == 2 ? "2 (mult / TX2)" : "1 (run)"));
+        _moBan = Row("TX VIETATO", new CheckBox { IsChecked = s.TxBanBanner, Content = "Riquadro rosso sopra il log quando la regola vieta di trasmettere" },
+            "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
     }
     protected override void Apply()
     {
@@ -1007,6 +1033,7 @@ public sealed class NetworkDialog : FormDialog
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
+        _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true;
         _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
@@ -1016,6 +1043,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
+        _s.TxBanBanner = _moBan.IsChecked == true;
         _s.Save();
     }
 }
@@ -1352,7 +1380,20 @@ public sealed class QsoEditDialog : FormDialog
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
         _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.");
+        var mode = q.Mode;
+        _mode.SelectionChanged += (_, _) =>
+        {
+            if (!Enum.TryParse<Mode>(_mode.SelectedItem as string, out var now) || now == mode) return;
+            // il rapporto di serie segue il modo (599 ↔ 59), anche dentro lo scambio inviato se il contest lo manda
+            foreach (var (box, kind) in _rcvd) if (kind == "rst") box.Text = QsoEdit.RstForMode(box.Text, mode, now);
+            if ((_sentRst.Text ?? "").Trim() is { Length: > 0 } r && (_sentExch.Text ?? "").Trim().Split(' ')[0] == r) _sentExch.Text = QsoEdit.SentForMode(_sentExch.Text, mode, now);
+            _sentRst.Text = QsoEdit.RstForMode(_sentRst.Text, mode, now);
+            mode = now;
+        };
+        foreach (var b in _rcvd.Select(x => x.Box).Append(_call).Append(_freq)) b.TextChanged += (_, _) => { if (_warned.Length > 0) { _warned = ""; OkButton.Content = "OK"; OkButton.Width = 100; } };
     }
+
+    string _warned = "";   // dato impossibile già segnalato: con «Salva lo stesso» passa
 
     /// <summary>Il QSO è stato salvato con qualcosa di diverso da prima.</summary>
     public bool Changed { get; private set; }
@@ -1366,6 +1407,12 @@ public sealed class QsoEditDialog : FormDialog
         else { _q.FreqKHz = _orig.FreqKHz; _q.Band = _orig.Band; }
         if ((_call.Text ?? "").Trim().Length == 0) return "Scrivi il nominativo.";
         if (!int.TryParse((_sentNr.Text ?? "").Trim(), out var nr) || nr < 0) return "Progressivo inviato non valido: scrivi un numero, 0 se non c'è.";
+        if (_warned.Length == 0 && ExchangeCheck.Invalid(_s.Engine, (_call.Text ?? "").Trim().ToUpperInvariant(), _rcvd.Select(r => r.Box.Text ?? "").ToArray(), _q.Band, false, (Owner as MainWindow ?? (Owner as Window)?.Owner as MainWindow)?.Lists) is { } bad)
+        {
+            _warned = bad.Message; OkButton.Content = "Salva lo stesso"; OkButton.Width = 140;
+            _rcvd[bad.Index].Box.Focus();
+            return bad.Message + " — correggi, o «Salva lo stesso».";
+        }
         return null;
     }
 

@@ -201,6 +201,7 @@
   }
  ],
  "rules": {
+  "selfSpotForbidden": ["CW"],
   "source": "9A DX Contest Rules, ottobre 2026, https://9adx-contest.com/rules.php, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

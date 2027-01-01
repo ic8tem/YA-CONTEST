@@ -121,6 +121,7 @@
  ],
  "dupe": "band",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "2026 CQ World-Wide WPX Contest rules, https://www.cqwpx.com/rules.htm, verificato il 2026-12-20",
   "timing": {
    "durationHours": 48,
@@ -431,6 +432,7 @@
     "powerMaxW": 1500,
     "maxOperatingHours": 48,
     "maxBandChangesPerHour": 8,
+    "serialPerBand": true,
     "notes": "Due segnali al massimo, su bande diverse; ogni trasmettitore al massimo 8 cambi di banda per ora d'orologio; trasmettitore nella colonna 81 del Cabrillo; progressivi separati per ogni banda; massimo 1500 W per segnale."
    },
    {
@@ -442,6 +444,7 @@
     "mode": "CW",
     "powerMaxW": 1500,
     "maxOperatingHours": 48,
+    "serialPerBand": true,
     "notes": "Fino a 6 segnali, uno per banda; progressivi separati per ogni banda; massimo 1500 W per segnale."
    },
    {
@@ -452,6 +455,8 @@
     "mode": "CW",
     "powerMaxW": 1500,
     "maxOperatingHours": 48,
+    "station": "DISTRIBUTED",
+    "serialPerBand": true,
     "notes": "Fino a 6 segnali, uno per banda, da luoghi diversi nello stesso paese DXCC e zona CQ; CATEGORY-STATION: DISTRIBUTED; progressivi separati per ogni banda; massimo 1500 W per segnale."
    },
    {

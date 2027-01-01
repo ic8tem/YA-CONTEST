@@ -47,7 +47,9 @@
    {
     "id": "obl",
     "kind": "text",
-    "label": "Oblast"
+    "label": "Oblast",
+    "list": "rdxc_oblasts",
+    "listWarnOnly": true
    }
   ],
   "*": [
@@ -132,7 +134,8 @@
    "label": "Oblast",
    "when": {
     "his": "RU"
-   }
+   },
+   "regex": "^(AD|AL|AM|AN|AO|AR|BA|BO|BR|BU|CB|CK|CN|CU|DA|DO|EA|FJ|GA|HA|HE|HK|HM|IN|IR|IV|KA|KB|KC|KE|KG|KI|KK|KL|KM|KN|KO|KR|KS|KT|KU|LO|LP|LU|MA|MD|MG|MO|MR|MU|NN|NO|NS|NV|OB|OM|OR|PE|PK|PM|PS|RA|RK|RO|SA|SE|SL|SM|SO|SP|SR|ST|SV|TA|TB|TL|TN|TO|TU|TV|UD|UL|VG|VL|VO|VR|YA|YN|YR|ZK|ZP)$"
   }
  ],
  "bands": [
@@ -443,6 +446,7 @@
     "label": "Multi-operatore multi-trasmettitore",
     "operator": "MULTI-OP",
     "transmitter": "UNLIMITED",
+    "serialPerBand": true,
     "notes": "Al massimo sei segnali, uno per banda; progressivo separato per banda."
    },
    {

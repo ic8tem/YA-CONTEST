@@ -89,6 +89,7 @@
  "score": "pointsTimesMults",
  "notes": "Contest RTTY (45,45 baud) di 90 minuti, quattro volte l'anno (2° martedì di gennaio, aprile, luglio, ottobre, 18:00–19:29 UTC). Bande 80 e 40 m; ogni stazione una volta per banda. Scambio: tedeschi RST + DOK (in Stazione › Sezione; NM se non soci, non vale come moltiplicatore); fuori DL RST + progressivo da 001 (se il corrispondente non dà il numero si registra 000). 1 punto per QSO; moltiplicatori: ogni prefisso e ogni DOK una volta per banda. Punteggio = punti × moltiplicatori. Classi Single Operator Low Power (≤100 W) e QRP (≤5 W); Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Log Cabrillo sul DARC-Contest-Hub entro 7 giorni. Classifica annuale = somma delle 4 gare. Valgono le «Allgemeine Contestregeln» DARC.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "DARC RTTY-Kurzcontest, Ausschreibung (termini 2027) https://www.darc.de/der-club/referate/conteste/rtty-kurz/rtty-rules/, più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
   "forbidden": [
    {

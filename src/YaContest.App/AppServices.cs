@@ -916,11 +916,12 @@ public sealed partial class AppServices : IDisposable
         SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
     }
 
-    public void SetFrequency(double khz)
+    public void SetFrequency(double khz, bool splitDone = false)
     {
         // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
         if (RemoteActive && QsyBlockedByTx()) return;
+        if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, SplitTxKHz)) SplitRitOff();
         Remember(_w.FreqKHz);
         bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
         if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
@@ -956,7 +957,8 @@ public sealed partial class AppServices : IDisposable
         var mode = _w.CurrentMode;
         if (!_lastFreqOnBand.TryGetValue(b.Name + "/" + ModeKey(mode), out var f))
             f = DefaultFreq(b, mode);
-        SetFrequency(f);
+        SplitRitOff();
+        SetFrequency(f, splitDone: true);
     }
 
     public static double DefaultFreq(Band b, Mode m)
@@ -2093,6 +2095,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
         var cmd = DxCommands.Self(_w.FreqKHz, SplitTxKHz, _s.Station.Call);
+        if (YaContest.Core.Contest.SpotRules.SelfSpotForbidden(_w.Session?.Def.Rules, _w.CurrentMode)) { AskSelfSpot(cmd); return; }
         _ = SendCluster(cmd, "Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
     }
 
@@ -2112,12 +2115,13 @@ public sealed partial class AppServices : IDisposable
         _ = SendCluster(cmd.Trim(), "Al cluster: " + cmd.Trim());
     }
 
-    public void SpotCurrent(string call)
+    /// <summary>Spot di <paramref name="call"/> a <paramref name="khz"/>, o alla frequenza della radio.</summary>
+    public void SpotCurrent(string call, double? khz = null)
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) { _w.Toast("Scrivi il nominativo da segnalare"); return; }
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        var cmd = DxCommands.Spot(_w.FreqKHz, call);
+        var cmd = DxCommands.Spot(khz ?? _w.FreqKHz, call);
         _ = SendCluster(cmd, "Spot inviato: " + cmd);
     }
 
@@ -2169,10 +2173,11 @@ public sealed partial class AppServices : IDisposable
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
-                SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
+            link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
             StartQtcShare(link, session);
@@ -2192,6 +2197,7 @@ public sealed partial class AppServices : IDisposable
     void StopLink()
     {
         StopQtcShare();
+        Ui(UpdateTxBan);
         var l = _link; _link = null;
         if (l == null) return;
         if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
@@ -2368,7 +2374,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Caratteri scritti nella finestrella: partono subito (il PTT resta chiuso fra uno e l'altro).</summary>
     public void CwKeyboardSend(string text)
     {
-        if (!_cwKbd || _cw == null || text.Length == 0) return;
+        if (!_cwKbd || _cw == null || text.Length == 0 || TypingBanned()) return;
         var t = _cwKbdLast = _cw.SendAsync(text.ToUpperInvariant());
         _ = t.ContinueWith(x => { var ex = x.Exception!.GetBaseException(); Diagnostics.Write("Tastiera CW", ex); Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }, TaskContinuationOptions.OnlyOnFaulted);
     }
@@ -2519,6 +2525,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
         if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
         QLogOnQsoLogged(q);
@@ -2566,13 +2573,19 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    void UpdateScoreXml()
+    bool _scoreOutside;
+    /// <param name="byHand">«Invia ora»: anche fuori gara.</param>
+    void UpdateScoreXml(bool byHand = false)
     {
         var s = _w.Session;
+        _scoreOutside = false;
         // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
         if (s == null || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
         try
         {
+            // log riaperto dopo la gara (per correggerlo): da solo non parte più niente
+            _scoreOutside = !ContestPeriod.AutoScore(s.Def, RulesCategory(s), s.Log, DateTime.UtcNow, s.StartOverrideUtc);
+            if (_scoreOutside && !byHand) { _scoreXml = null; return; }
             var cat = Category();
             _scoreCategoryBand = cat.Band;
             _scoreXml = ScoreXml.Build(ScoreXmlInfo.From(_s.Station, s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, cat, s.Def, Version), s.Score);
@@ -2583,9 +2596,9 @@ public sealed partial class AppServices : IDisposable
     volatile string _scoreCategoryBand = "";
 
     /// <summary>XML per un server: lo stesso per tutti, con il nome del contest usato da quel server.</summary>
-    string? ScoreXmlFor(ScoreServer server)
+    string? ScoreXmlFor(ScoreServer server) => ScoreXmlFor(server, _scoreXml);
+    string? ScoreXmlFor(ScoreServer server, string? xml)
     {
-        var xml = _scoreXml;
         if (xml == null) return null;
         var cab = _w.Session?.Def is { } d ? (d.Cabrillo.Length > 0 ? d.Cabrillo : d.Id) : "";
         var id = server.ContestIdFor(cab, _scoreCategoryBand);
@@ -2594,7 +2607,7 @@ public sealed partial class AppServices : IDisposable
 
     string _lastScoreError = "";
     /// <summary>Stato del punteggio online, leggibile da Impostazioni › Rete.</summary>
-    public string ScoreUploadStatus => _upload?.LastStatus ?? (_s.OnlineScore?.AnyEnabled == true ? "In avvio" : "Spento");
+    public string ScoreUploadStatus => _upload != null && _scoreOutside ? "Fuori gara: si manda solo con «Invia ora»" + (_upload.LastStatus.Length > 0 ? " — " + _upload.LastStatus : "") : _upload?.LastStatus ?? (_s.OnlineScore?.AnyEnabled == true ? "In avvio" : "Spento");
 
     void OnScoreStatus(string text, bool error)
     {
@@ -2609,16 +2622,18 @@ public sealed partial class AppServices : IDisposable
     /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
     public async Task<string> SendScoreNowAsync()
     {
-        UpdateScoreXml();
+        UpdateScoreXml(true);
         if (_upload == null) return "Punteggio online spento";
-        if (_scoreXml == null) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
-        await _upload.UploadAsync(ScoreXmlFor).ConfigureAwait(false);
+        if (_scoreXml is not { } xml) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
+        UpdateScoreXml();   // fuori gara resta un invio solo
+        await _upload.UploadAsync(sv => ScoreXmlFor(sv, xml)).ConfigureAwait(false);
         return _upload.LastStatus;
     }
 
     public void Tick()
     {
         _ticks++;
+        MultiOpTick();
         RotorTick();
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();

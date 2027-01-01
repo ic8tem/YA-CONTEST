@@ -1337,7 +1337,20 @@ public sealed class QsoEditDialog : FormDialog
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
         _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.");
+        var mode = q.Mode;
+        _mode.SelectionChanged += (_, _) =>
+        {
+            if (!Enum.TryParse<Mode>(_mode.SelectedItem as string, out var now) || now == mode) return;
+            // il rapporto di serie segue il modo (599 ↔ 59), anche dentro lo scambio inviato se il contest lo manda
+            foreach (var (box, kind) in _rcvd) if (kind == "rst") box.Text = QsoEdit.RstForMode(box.Text, mode, now);
+            if ((_sentRst.Text ?? "").Trim() is { Length: > 0 } r && (_sentExch.Text ?? "").Trim().Split(' ')[0] == r) _sentExch.Text = QsoEdit.SentForMode(_sentExch.Text, mode, now);
+            _sentRst.Text = QsoEdit.RstForMode(_sentRst.Text, mode, now);
+            mode = now;
+        };
+        foreach (var b in _rcvd.Select(x => x.Box).Append(_call).Append(_freq)) b.TextChanged += (_, _) => { if (_warned.Length > 0) { _warned = ""; OkButton.Content = "OK"; OkButton.Width = 100; } };
     }
+
+    string _warned = "";   // dato impossibile già segnalato: con «Salva lo stesso» passa
 
     /// <summary>Il QSO è stato salvato con qualcosa di diverso da prima.</summary>
     public bool Changed { get; private set; }
@@ -1351,6 +1364,12 @@ public sealed class QsoEditDialog : FormDialog
         else { _q.FreqKHz = _orig.FreqKHz; _q.Band = _orig.Band; }
         if ((_call.Text ?? "").Trim().Length == 0) return "Scrivi il nominativo.";
         if (!int.TryParse((_sentNr.Text ?? "").Trim(), out var nr) || nr < 0) return "Progressivo inviato non valido: scrivi un numero, 0 se non c'è.";
+        if (_warned.Length == 0 && ExchangeCheck.Invalid(_s.Engine, (_call.Text ?? "").Trim().ToUpperInvariant(), _rcvd.Select(r => r.Box.Text ?? "").ToArray(), _q.Band, false, (Owner as MainWindow ?? (Owner as Window)?.Owner as MainWindow)?.Lists) is { } bad)
+        {
+            _warned = bad.Message; OkButton.Content = "Salva lo stesso"; OkButton.Width = 140;
+            _rcvd[bad.Index].Box.Focus();
+            return bad.Message + " — correggi, o «Salva lo stesso».";
+        }
         return null;
     }
 

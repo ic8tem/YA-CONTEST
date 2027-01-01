@@ -1340,9 +1340,10 @@ public sealed partial class AppServices : IDisposable
         _ = Task.Run(async () =>
         {
             Mode? restore = null;
+            bool gate = false;
             try
             {
-                if (!await TxGate().ConfigureAwait(false)) return;
+                if (!(gate = await TxGate().ConfigureAwait(false))) return;
                 if (await RemoteTuneAsync(cts.Token).ConfigureAwait(false)) return;   // accordatore della radio remota
                 var rig = _rig;
                 bool rigOk = rig != null && rig.Status == DeviceStatus.Connected;
@@ -1381,7 +1382,7 @@ public sealed partial class AppServices : IDisposable
             finally
             {
                 if (restore != null && _rig is { } r) { try { await r.SetModeAsync(restore.Value).ConfigureAwait(false); } catch { } }
-                TxDone();
+                if (gate) TxDone();   // permesso negato: non si toglie quello di una macro in aria
                 _tuneCts = null;
                 Ui(() => _w.RefreshAll());
             }

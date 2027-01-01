@@ -1174,8 +1174,8 @@ public sealed partial class AppServices : IDisposable
     {
         if (_fsk != null || _s.RttyTx != "afsk") { await FollowTx(() => SendRttyNow(text, tx), tx).ConfigureAwait(false); return; }
         var first = new AfskMsg(text, tx);
-        if (!_afskQ.Enter(first)) return;
-        for (AfskMsg? m = first; m != null; m = _afskQ.Leave())
+        if (!_afskQ.Enter(first)) { QueuedTx(); return; }
+        for (AfskMsg? m = first; m != null; _txKind.Value = TxKind.Message, m = _afskQ.Leave())
         {
             var now = m;
             await FollowTx(async () =>
@@ -1396,6 +1396,7 @@ public sealed partial class AppServices : IDisposable
         _w.RefreshAll();
         _ = Task.Run(async () =>
         {
+            _txKind.Value = TxKind.Tune;
             Mode? restore = null;
             bool gate = false;
             try
@@ -1510,6 +1511,7 @@ public sealed partial class AppServices : IDisposable
         if (Interlocked.CompareExchange(ref _voiceBusy, 1, 0) != 0)
         {
             _voiceQ.Enqueue((keys, call, tx));
+            QueuedTx();
             int n = _voiceQ.Count;
             Ui(() => _w.Toast($"{MacroSeries.KeyNames(keys)} in coda ({n})"));
             return;
@@ -1547,7 +1549,7 @@ public sealed partial class AppServices : IDisposable
                 tx.End();
                 Volatile.Write(ref _voiceBusy, 0);
                 if (gen != Volatile.Read(ref _txGen)) StopVoiceQueue();
-                else if (_voiceQ.TryDequeue(out var late)) PlayVoice(late.keys, late.call, late.tx);   // premuto proprio alla fine
+                else if (_voiceQ.TryDequeue(out var late)) { _txKind.Value = TxKind.Message; PlayVoice(late.keys, late.call, late.tx); }   // premuto proprio alla fine
             }
         });
     }
@@ -2165,7 +2167,7 @@ public sealed partial class AppServices : IDisposable
         var session = _w.Session;
         if (!_s.MultiOpEnabled || session == null) return;
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
-        _linkWaits = session.ReadOnly;
+        _linkWaits = session.ReadOnly; _notJoined = "";
         if (_linkWaits) return;
         try
         {
@@ -2184,12 +2186,16 @@ public sealed partial class AppServices : IDisposable
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
+            link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
-            link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
+            link.ChatReceived += m => Ui(() => NetMessage(link, m));
+            link.ClockSample += PeerClockSample;
+            WatchNetwork(link);
             StartQtcShare(link, session);
             if (_linkFile != null) Safe(() => log.Save(_linkFile));
             link.Start();
@@ -2207,7 +2213,7 @@ public sealed partial class AppServices : IDisposable
     void StopLink()
     {
         StopQtcShare();
-        Ui(UpdateTxBan);
+        Ui(() => { UpdateTxBan(); UpdateNetBar(); });
         var l = _link; _link = null;
         if (l == null) return;
         if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
@@ -2260,7 +2266,6 @@ public sealed partial class AppServices : IDisposable
     }
 
     string ContestNameForUdp() => _w.Session == null || _w.Session.Def.IsStationLog ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
-    public void SendChat(string text) => _link?.SendChat(text);
 
     /// <summary>Più postazioni collegate: il progressivo si prenota dal master.</summary>
     public bool SharedSerials => _link != null;
@@ -2308,7 +2313,7 @@ public sealed partial class AppServices : IDisposable
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
         YaContest.Core.MultiOp.TxDecision d;
-        try { d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null, _w.CurrentMode).ConfigureAwait(false); }
+        try { d = await AskTxAsync(l, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false); }
         catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
         if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); tx?.Fail(d.Reason); return false; }

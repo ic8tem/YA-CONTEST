@@ -860,7 +860,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1021,6 +1021,8 @@ public sealed class NetworkDialog : FormDialog
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),
             "Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi)." + auto + " Le altre voci forzano un regolamento.");
         _moTx = Row("Trasmettitore", Combo(new[] { "1 (run)", "2 (mult / TX2)" }, s.MultiOpTx == 2 ? "2 (mult / TX2)" : "1 (run)"));
+        _moDown = Row("Rete caduta", new CheckBox { IsChecked = s.NetDownBar, Content = "Striscia in alto con l'ora e il pulsante «Diventa principale»" },
+            "Solo sulle secondarie, quando la postazione principale non risponde. Le altre trovano da sole quella nuova, se sono nella stessa rete locale.");
         _moBan = Row("TX VIETATO", new CheckBox { IsChecked = s.TxBanBanner, Content = "Riquadro rosso sopra il log quando la regola vieta di trasmettere" },
             "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
     }
@@ -1049,7 +1051,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
-        _s.TxBanBanner = _moBan.IsChecked == true;
+        _s.TxBanBanner = _moBan.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();
     }
 }
@@ -1478,6 +1480,8 @@ public sealed class HelpDialog : Window
         ("Alt+U", "Run / S&P"),
         ("Ctrl+Q", "torna alla frequenza di CQ, in Run"),
         ("Alt+N", "nota del QSO in corso"),
+        ("Alt+J o Alt+I", "multi-operatore: postazioni in rete e messaggi, apre e chiude"),
+        ("Alt+G", "multi-operatore: scrive un messaggio a tutte le postazioni o a una sola"),
         ("Alt+A", "in RUN mette in attesa il nominativo scritto e libera il campo; registrato il QSO, il primo in attesa va nel campo"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),

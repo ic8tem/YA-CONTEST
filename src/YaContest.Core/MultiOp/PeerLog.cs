@@ -53,6 +53,18 @@ public sealed class PeerLog
     readonly Dictionary<string, long> _localOfGid = new(StringComparer.Ordinal);
     long _lastRev;
 
+    /// <summary>Quante volte è cambiata la postazione principale di questo log: serve a capire quale di due è quella buona.</summary>
+    public long Term { get; set; }
+
+    /// <summary>Uguale nelle postazioni che si sono già scambiate i QSO: chi si ricollega non viene più controllato (<see cref="LogCheck"/>).</summary>
+    public string LogId { get; set; } = Guid.NewGuid().ToString("N");
+
+    public LogSummary Summary(string call)
+    {
+        var t = Qsos().Select(q => q.TimeUtc).ToList();
+        return new LogSummary(LogId, call, t.Count, t.Count == 0 ? null : t.Min(), t.Count == 0 ? null : t.Max());
+    }
+
     /// <summary>Nome della stazione locale (prefisso dei Gid dei QSO registrati qui).</summary>
     public string Station { get; }
 
@@ -168,13 +180,15 @@ public sealed class PeerLog
         public Dictionary<string, long> Local { get; set; } = new();
         public List<SharedQtc>? Qtcs { get; set; }
         public Dictionary<string, long>? QtcLocal { get; set; }
+        public long Term { get; set; }
+        public string? LogId { get; set; }
     }
 
     /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica).</summary>
     public void Save(string path)
     {
         FileImage img;
-        lock (_lock) img = new FileImage { Station = Station, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
+        lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
         if (Qtcs.Image() is { Records.Count: > 0 } t) { img.Qtcs = t.Records; img.QtcLocal = t.Local; }
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -195,6 +209,7 @@ public sealed class PeerLog
                 if (!_byGid.TryGetValue(r.Gid, out var old) || r.IsNewerThan(old)) { _byGid[r.Gid] = r.Clone(); _lastRev = Math.Max(_lastRev, r.Rev); }
             foreach (var kv in img.Local) { _localOfGid[kv.Key] = kv.Value; _gidOfLocal[kv.Value] = kv.Key; }
         }
+        Term = Math.Max(Term, img.Term); LogId = img.LogId ?? LogId;
         Qtcs.Load(img.Qtcs, img.QtcLocal);
     }
 }

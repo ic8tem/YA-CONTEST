@@ -19,6 +19,8 @@ public sealed class StationStatus
     /// <summary>Numero del trasmettitore (Qso.Radio) usato da questa stazione.</summary>
     public int Tx { get; set; } = 1;
     public bool Transmitting { get; set; }
+    /// <summary>In RUN o in S&amp;P; null = versione vecchia, che non lo dice.</summary>
+    public bool? Run { get; set; }
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 
@@ -26,14 +28,26 @@ public sealed class StationStatus
 }
 
 /// <summary>Messaggio di chat fra le istanze; <see cref="To"/> vuoto = a tutti.</summary>
-public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, string Text);
+public sealed record PeerChatMessage(DateTime TimeUtc, string From, string To, string Text, PassedCall? Pass = null)
+{
+    /// <summary>Riga dello storico: l'asterisco dice che è scritto solo a questa postazione; i propri dicono a chi sono andati.</summary>
+    public string Line(string me) => TimeUtc.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " "
+        + (string.Equals(From, me, StringComparison.OrdinalIgnoreCase) ? $"a {(To.Length > 0 ? To : "tutti")}" : (To.Length > 0 ? "*" : "") + From) + ": " + Text;
+}
+
+/// <summary>Nominativo passato a un'altra postazione, con la frequenza a cui andare.</summary>
+public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
+{
+    /// <summary>Testo del messaggio: è tutto quello che vede una versione vecchia.</summary>
+    public override string ToString() => $"{Call} a {FreqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} kHz {Mode}";
+}
 
 /// <summary>
 /// Protocollo fra istanze: una riga JSON per messaggio, terminata da '\n', su TCP.
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, error, qtc, qtcsync.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
 public static class PeerProtocol
@@ -43,9 +57,10 @@ public static class PeerProtocol
     public const int MaxLineBytes = 64 * 1024 * 1024;
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(10);
 
+    public const string StopCq = "stopcq";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
+        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
 
     public sealed class Envelope
     {
@@ -66,22 +81,35 @@ public static class PeerProtocol
         /// <summary>Cambia a ogni avvio del programma: distingue chi si ricollega da un altro PC con lo stesso nome. Null = versione vecchia.</summary>
         public string? Instance { get; set; }
         /// <summary>Sa scambiare i QTC (versioni vecchie: no).</summary>
-        public bool Qtc { get; set; } }
+        public bool Qtc { get; set; }
+        /// <summary>L'ultima postazione principale conosciuta (<see cref="PeerLog.Term"/>) e il suo nome.</summary>
+        public long Term { get; set; }
+        public string Master { get; set; } = "";
+        /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
+        public LogSummary? Log { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
         /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
-        public InterlockRules? RuleSet { get; set; } }
+        public InterlockRules? RuleSet { get; set; }
+        /// <summary>Vedi <see cref="PeerLog.Term"/>; null = versione vecchia.</summary>
+        public long? Term { get; set; }
+        /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
+        public LogSummary? Log { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
     public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }
     public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
-    public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } }
+    public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } public PassedCall? Pass { get; set; } }
     public sealed class PeersBody { public List<StationStatus> Peers { get; set; } = new(); }
-    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } }
-    public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } }
+    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } public bool? Cq { get; set; } }
+    public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } public bool Wait { get; set; } public string By { get; set; } = ""; }
+    /// <summary>Master → stazione che chiama CQ: smetti, <see cref="For"/> deve mandare un messaggio di QSO.</summary>
+    public sealed class StopCqBody { public string For { get; set; } = ""; }
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
     public sealed class ErrorBody { public string Text { get; set; } = ""; }
     public sealed class Empty { }
+    /// <summary>Ping e pong con le ore per confrontare gli orologi: T1 partenza del ping, T2 suo arrivo, T3 partenza del pong. Un ping senza T1 viene da una versione vecchia.</summary>
+    public sealed class ClockBody { public DateTime? T1 { get; set; } public DateTime? T2 { get; set; } public DateTime? T3 { get; set; } }
 
     static string MacOf(string secret, Envelope e)
     {

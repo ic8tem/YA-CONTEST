@@ -236,6 +236,7 @@ public sealed partial class MainWindow : Window
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
         root.Children.Add(ReadOnlyBanner());
+        root.Children.Add(NetBar());
         root.Children.Add(BackupBar());
 
         // striscia radio
@@ -402,6 +403,8 @@ public sealed partial class MainWindow : Window
         view.ItemsSource = new object[]
         {
             Item("Moltiplicatori per banda e per modo…", OpenMultWindow, G(Key.M, KeyModifiers.Control)),
+            Item("Postazioni in rete e messaggi…", ToggleNetWindow, G(Key.J, KeyModifiers.Alt)),
+            Item("Scrivi un messaggio alle postazioni…", WriteNetMessage, G(Key.G, KeyModifiers.Alt)),
             Item("Aperture di banda (dagli spot)…", OpenOpenings),
             Item("Dove mi sentono (RBN)…", OpenHeard),
             Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),
@@ -2115,14 +2118,13 @@ public sealed partial class MainWindow : Window
             }
             case "CLEARLOG":
             {
-                if (_session == null || Refused()) return true;
-                var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log. Per confermare scrivi CANCELLA:");
+                if (_session == null || Refused() || ClearLogDenied()) return true;
+                var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log{(Services?.SharedSerials == true ? ", su tutte le postazioni collegate" : "")}. Prima se ne fa una copia. Per confermare scrivi CANCELLA:");
                 _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
                 {
                     if (d.Result?.ToUpperInvariant() == "CANCELLA" && _session is { } s)
                     {
-                        foreach (var q in s.Log.ToList()) { s.Delete(q.Id); Services?.OnQsoDeleted(q); }
-                        Toast("Log cancellato (resta il file di backup, se attivo)");
+                        ClearLog(s);
                     }
                     else Toast("Log non cancellato");
                     _call.Focus();
@@ -2219,6 +2221,7 @@ public sealed partial class MainWindow : Window
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
+        using var cq = k == 1 ? Services?.AsCq() : null;
         if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
         {   // in fonia il numero lo dice l'operatore: glielo si mostra
             var r = Services?.HasVoice(Vk(2), "") == true ? Services.PlayVoice(Vk(2), "") : null;

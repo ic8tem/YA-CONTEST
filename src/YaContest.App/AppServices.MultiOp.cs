@@ -23,7 +23,8 @@ public sealed partial class AppServices
     /// <summary>Una volta al secondo.</summary>
     void MultiOpTick()
     {
-        if (_link != null) UpdateTxBan();
+        if (_link == null) return;
+        UpdateTxBan(); UpdateNetBar(); SendStatus();
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
@@ -47,10 +48,199 @@ public sealed partial class AppServices
         return true;
     }
 
-    /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
+    // ------------------------------------------------------------------ rete caduta, postazione principale che cambia
+    DateTime? _clashFrom;   // prima caduta di rete da quando il programma è acceso
+    readonly HashSet<string> _clashTold = new();
+    List<SerialClash> _clashes = new();
+
+    void WatchNetwork(PeerLink link)
+    {
+        link.MasterMoved += m => Ui(() =>
+        {
+            if (_link != link) return;
+            _s.MultiOpHost = m.Host; _s.MultiOpPort = m.Port; _s.Save();
+            _w.Toast($"Multi-op: la postazione principale ora è {m.Station} ({m.Host})");
+        });
+        link.JoinAsked += d => Ui(() => { if (_link == link && link.JoinPending == d) _w.AskJoin(d, link.MasterStation, () => link.JoinPending == d, c => OnJoinChoice(link, d, c)); });
+        int before = 0;
+        link.PeersChanged += p => { if (p.Count < before) Ui(() => _clashFrom ??= DateTime.UtcNow.AddMinutes(-1)); before = p.Count; };   // principale: una secondaria è caduta
+        link.SyncCompleted += _ => Ui(() => { if (_link == link) CheckSerialClashes(link); });
+    }
+
+    string _notJoined = "";   // collegamento lasciato perdere perché il log era diverso
+
+    void OnJoinChoice(PeerLink link, LogDifference d, JoinChoice c)
+    {
+        if (_link != link) return;
+        switch (c)
+        {
+            case JoinChoice.Merge: link.Join(); break;
+            case JoinChoice.NewLog: _w.NewEmptyLog(d.Theirs.Call); break;   // aprendolo il collegamento riparte
+            default:
+                StopLink();
+                _linkWaits = true;   // aprendo un altro log si riprova
+                _notJoined = link.MasterStation;
+                UpdateNetBar();
+                break;
+        }
+    }
+
+    /// <summary>QSO riuniti dopo una caduta di rete: progressivi uguali fra postazioni diverse si dicono, e non si cambiano.</summary>
+    void CheckSerialClashes(PeerLink l)
+    {
+        if (_w.Session is not { } s || _clashFrom is not { } from || !s.Def.Sent.Values.Any(x => x.Contains("serial"))) return;
+        _clashes.AddRange(SerialClashes.Find(l.Log.Snapshot(), s.SerialPerBand, from).Where(c => _clashTold.Add(s.FilePath + "|" + c)));
+        UpdateNetBar();
+    }
+
+    /// <summary>La striscia in alto: una cosa alla volta, la più urgente.</summary>
+    void UpdateNetBar()
+    {
+        var l = _link;
+        if (l?.DownSinceUtc is { } d) _clashFrom = _clashFrom is { } c && c < d ? c : d;
+        if (l?.Rival is { } r)
+            _w.ShowNetBar($"Due postazioni principali: {(r.Station.Length > 0 ? r.Station : "un'altra")} lo è diventata" + (r.SinceUtc is { } t ? $" alle {t:HH:mm}" : "") + " mentre questa era scollegata",
+                ("Diventa secondaria", r.Host.Length > 0 ? () => BecomeSecondary(r) : null), ("Resta principale", () => { l.KeepMaster(); SaveLinkLog(); UpdateNetBar(); }));
+        else if (_s.NetDownBar && l?.DownSinceUtc is { } since && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
+            _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui",
+                ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)));
+        else if (l == null && _notJoined.Length > 0)
+            _w.ShowNetBar($"Non collegato a {_notJoined}: il log di qui non è quello della rete", ("Collega", StartLink));
+        else if (_clashes.Count > 0)
+            _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
+                ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));
+        else _w.ShowNetBar("");
+    }
+
+    void SaveLinkLog() { if (_linkFile != null && _link is { } l) Safe(() => l.Log.Save(_linkFile)); }
+
+    /// <summary>Questa postazione prende il posto della principale che non risponde; le altre la trovano dall'annuncio in rete.</summary>
+    void BecomeMaster()
+    {
+        if (_link is not { IsMaster: false, IsConnected: false } l) return;   // nel frattempo la rete è tornata
+        l.Log.Term++;
+        ChangeRole(true);
+    }
+
+    void BecomeSecondary(DiscoveredMaster m)
+    {
+        _s.MultiOpHost = m.Host; _s.MultiOpPort = m.Port;
+        ChangeRole(false);
+    }
+
+    void ChangeRole(bool master)
+    {
+        SaveLinkLog();
+        _s.MultiOpMaster = master; _s.Save();
+        _w.ClearSerialReservation();
+        StopLink(); StartLink();
+        UpdateNetBar();
+    }
+
+    // ------------------------------------------------------------------ singolo operatore con due PC: il QSO vince sul CQ
+    enum TxKind { Message, Cq, Tune }
+    /// <summary>Che cosa si sta mandando: segue il messaggio nelle sue attese, anche su altri thread.</summary>
+    readonly AsyncLocal<TxKind> _txKind = new();
+    bool? TxIsCq => _txKind.Value switch { TxKind.Cq => true, TxKind.Message => false, _ => null };
+    const double WaitTurnSec = 30;
+    readonly SemaphoreSlim _txTurn = new(1, 1);
+
+    /// <summary>Quello che si manda fino a Dispose è un CQ: un messaggio di QSO dell'altra radio può interromperlo.</summary>
+    public IDisposable AsCq() { _txKind.Value = TxKind.Cq; return new EndCq(this); }
+    sealed record EndCq(AppServices S) : IDisposable { public void Dispose() => S._txKind.Value = TxKind.Message; }
+
+    /// <summary>Messaggio messo in coda dietro quello in aria: se è di un QSO, da adesso il CQ davanti non si interrompe più.</summary>
+    void QueuedTx()
+    {
+        if (_link is { } l && TxIsCq == false) _ = l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, null, _w.CurrentMode, false);
+    }
+
+    /// <summary>Permesso di trasmettere. Con un operatore solo un messaggio di QSO aspetta la fine di quello dell'altra radio; Esc lo toglie dall'attesa.</summary>
+    async Task<TxDecision> AskTxAsync(PeerLink l, bool? newMult)
+    {
+        int gen = Volatile.Read(ref _txGen);
+        Task<TxDecision> Ask() => l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, newMult, _w.CurrentMode, TxIsCq);
+        var d = await Ask().ConfigureAwait(false);
+        if (!d.Wait) return d;
+        _txHold.Leave(() => SetAmpTx(false));   // in attesa non si trasmette: amplificatore e band map restano liberi
+        await _txTurn.WaitAsync().ConfigureAwait(false);   // due messaggi in attesa partono nell'ordine in cui sono stati premuti
+        try
+        {
+            Ui(() => _w.Toast($"In attesa: l'altra radio ({d.By}) sta trasmettendo. Parte da solo quando finisce, Esc lo toglie"));
+            var end = DateTime.UtcNow.AddSeconds(WaitTurnSec);
+            while (d.Wait)
+            {
+                do await Task.Delay(30).ConfigureAwait(false);
+                while (l.OthersOnAir && gen == Volatile.Read(ref _txGen) && DateTime.UtcNow < end);
+                if (gen != Volatile.Read(ref _txGen)) return TxDecision.Deny("Messaggio tolto dall'attesa");
+                if (DateTime.UtcNow >= end) return TxDecision.Deny($"L'altra radio ({d.By}) trasmette ancora: messaggio non mandato");
+                d = await Ask().ConfigureAwait(false);
+            }
+            return d;
+        }
+        finally { _txHold.Enter(() => SetAmpTx(true)); _txTurn.Release(); }
+    }
+
+    // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati
+    (string, YaContest.Core.Model.Mode, double, bool, bool, int) _statusSent;
+    DateTime _statusUtc;
+
+    /// <summary>Banda, frequenza, RUN o S&amp;P e TX di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
+    void SendStatus()
+    {
+        if (_link is not { } l) return;
+        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx);
+        if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
+        _statusSent = now; _statusUtc = DateTime.UtcNow;
+        l.UpdateStatus(new StationStatus
+        {
+            Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
+            Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run,
+        });
+    }
+
+    public List<StationRow> Stations() => _link is { } l ? StationRow.Build(l.Station, l.Peers, l.Holders, l.Log.Snapshot()) : new();
+
+    /// <summary>Messaggi mandati e ricevuti da quando il programma è acceso.</summary>
+    public List<PeerChatMessage> NetMessages { get; } = new();
+    public string NetStation => _link?.Station ?? "";
+
+    void NetMessage(PeerLink l, PeerChatMessage m)
+    {
+        if (string.Equals(m.From, l.Station, StringComparison.OrdinalIgnoreCase)) return;   // la principale rivede anche i suoi
+        NetMessages.Add(m);
+        if (m.Pass is { } p) _w.SpotsPanel.Add(PassedSpot(p, m.From));
+        if (!_w.ShowNetMessage()) _w.Toast(m.Line(l.Station)[6..]);
+    }
+
+    /// <summary>Messaggio a tutti (<paramref name="to"/> vuoto) o a una postazione; senza rete parte appena torna. Falso se il multi-operatore è spento.</summary>
+    public bool SendChat(string text, string to = "", PassedCall? pass = null)
+    {
+        if (_link is not { } l) return false;
+        l.SendChat(text, to, pass);
+        NetMessages.Add(new PeerChatMessage(DateTime.UtcNow, l.Station, to, text, pass));
+        _w.ShowNetMessage(open: false);
+        return true;
+    }
+
+    /// <summary>Passa il nominativo nel campo e la frequenza a un'altra postazione; restituisce perché no, null se è andato.</summary>
+    public string? PassCall(string to)
+    {
+        var call = _w.EntryCall;
+        if (call.Length < 3) return "Scrivi prima il nominativo nel log";
+        var p = new PassedCall(call, _w.FreqKHz, _w.CurrentMode);
+        return SendChat(p.ToString(), to, p) ? null : "Multi-operatore spento";
+    }
+
+    static SpotItem PassedSpot(PassedCall p, string from) => new(p.FreqKHz, p.Call.ToUpperInvariant(), from, "passato da " + from, DateTime.UtcNow, NormalizeSpotMode(p.Mode.ToString()));
+
+    /// <summary>Come un clic sullo spot: un QSO completo nei campi non si perde (MayLeaveQso).</summary>
+    public void GoToPassed(PassedCall p, string from) => GoToSpot(PassedSpot(p, from));
+
     /// <summary>Nome dell'altra postazione che ha registrato il QSO; null se è di questa o non si sa.</summary>
     public string? OtherStationOf(Qso q) => _link is { } l && l.Log.GidOf(q.Id) is { } g && l.Log.Get(g)?.Origin is { Length: > 0 } o && !o.Equals(l.Log.Station, StringComparison.OrdinalIgnoreCase) ? o : null;
 
+    /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;

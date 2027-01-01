@@ -832,6 +832,7 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec;
+    readonly CheckBox _updOn, _updAuto;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
@@ -921,6 +922,13 @@ public sealed class NetworkDialog : FormDialog
             finally { now.IsEnabled = true; }
         };
         Row("Ultimo invio", new StackPanel { Spacing = 4, Children = { stTxt, now } }, "«Invia ora» usa le impostazioni già salvate: dopo una modifica premi prima OK.");
+        Section("Aggiornamento automatico");
+        _updOn = Row("Aggiornamento automatico", new CheckBox { IsChecked = s.AutoCheckAppUpdates, Content = "Cerca da solo le versioni nuove di YA-CONTEST" },
+            "All'avvio e ogni 6 ore. Spento: nessun controllo e nessuno scaricamento; resta Aiuto › Aggiornamenti del programma › Controlla adesso.");
+        _updAuto = Row("Versione nuova", new CheckBox { IsChecked = s.AppUpdateAuto, IsEnabled = s.AutoCheckAppUpdates, Content = "Scaricala e installala quando chiudo il programma" },
+            "Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.");
+        _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
+        Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
         Section("Backup");
         _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
         Section("Club Log");
@@ -999,6 +1007,7 @@ public sealed class NetworkDialog : FormDialog
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
+        _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true;
         _s.BackupFolder = _backup.Text ?? "";
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();

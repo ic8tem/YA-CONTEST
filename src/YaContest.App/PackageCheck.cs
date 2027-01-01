@@ -36,6 +36,14 @@ static class PackageCheck
         Need("Dati", () => Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "data", "contests"), "*.json").Length + " contest");
         Try(o, "DeepCW", () => CwAudioDecoder.DeepAvailable ? "sì" : throw new NotSupportedException(CwAudioDecoder.DeepUnavailableReason));
         Try(o, "Hamlib", () => HamlibNative.Load() ? HamlibNative.Version : throw new DllNotFoundException(HamlibNative.Error));
+        // nome cercato nella release: qui si vede che ogni sistema cerca proprio il suo
+        Try(o, "Aggiornamento", () =>
+        {
+            var kind = Updater.Detect(AppContext.BaseDirectory);
+            var suffix = Updater.AssetSuffix(kind);
+            return $"{kind}, {(suffix.Length > 0 ? "file «…" + suffix + "»" : "nessun file per questo sistema")}" +
+                   (Updater.IsPackage(kind) ? $", gestore {Updater.LinuxManager(kind) ?? "sconosciuto"}, pkexec {(Updater.CanElevate ? "sì" : "no")}" : "");
+        });
         o.WriteLine(bad == 0 ? "ESITO: pacchetto a posto" : $"ESITO: mancano {bad} librerie");
         o.Flush();
         return bad == 0 ? 0 : 1;

@@ -300,9 +300,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>All'avvio scarica cty.dat e MASTER.SCP aggiornati se l'ultimo controllo ha più di 7 giorni.</summary>
     public bool AutoUpdateDatabases { get; set; } = true;
     public DateTime? LastDbUpdate { get; set; }
-    /// <summary>All'avvio controlla (al massimo una volta al giorno) se c'è una versione nuova del programma su GitHub.</summary>
+    /// <summary>«Aggiornamento automatico»: all'avvio e ogni 6 ore cerca una versione nuova del programma su GitHub. Spento: nessun controllo, nessuno scaricamento.</summary>
     public bool AutoCheckAppUpdates { get; set; } = true;
-    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma (Windows e cartelle portatili; con apt ci pensa il sistema).</summary>
+    /// <summary>Scarica da solo la versione nuova e la installa quando chiudi il programma; spento, avvisa e chiede. Vale con AutoCheckAppUpdates acceso.</summary>
     public bool AppUpdateAuto { get; set; } = true;
     /// <summary>Anche le versioni di prova (prerelease), oltre a quelle stabili.</summary>
     public bool AppUpdatePrereleases { get; set; }

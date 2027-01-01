@@ -73,6 +73,7 @@
   }
  },
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "64° Trofeo A.R.I. 2027 VHF-UHF & Microwave, regolamento, https://www.ari.it/contest-vhf-up/trofei-ari/8947.html (sostituisce ogni precedente), verificato il 2026-12-21",
   "forbidden": [
    {

@@ -916,11 +916,12 @@ public sealed partial class AppServices : IDisposable
         SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
     }
 
-    public void SetFrequency(double khz)
+    public void SetFrequency(double khz, bool splitDone = false)
     {
         // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
         if (RemoteActive && QsyBlockedByTx()) return;
+        if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, SplitTxKHz)) SplitRitOff();
         Remember(_w.FreqKHz);
         bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
         if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
@@ -956,7 +957,8 @@ public sealed partial class AppServices : IDisposable
         var mode = _w.CurrentMode;
         if (!_lastFreqOnBand.TryGetValue(b.Name + "/" + ModeKey(mode), out var f))
             f = DefaultFreq(b, mode);
-        SetFrequency(f);
+        SplitRitOff();
+        SetFrequency(f, splitDone: true);
     }
 
     public static double DefaultFreq(Band b, Mode m)
@@ -2093,6 +2095,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
         var cmd = DxCommands.Self(_w.FreqKHz, SplitTxKHz, _s.Station.Call);
+        if (YaContest.Core.Contest.SpotRules.SelfSpotForbidden(_w.Session?.Def.Rules, _w.CurrentMode)) { AskSelfSpot(cmd); return; }
         _ = SendCluster(cmd, "Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
     }
 
@@ -2112,12 +2115,13 @@ public sealed partial class AppServices : IDisposable
         _ = SendCluster(cmd.Trim(), "Al cluster: " + cmd.Trim());
     }
 
-    public void SpotCurrent(string call)
+    /// <summary>Spot di <paramref name="call"/> a <paramref name="khz"/>, o alla frequenza della radio.</summary>
+    public void SpotCurrent(string call, double? khz = null)
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) { _w.Toast("Scrivi il nominativo da segnalare"); return; }
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        var cmd = DxCommands.Spot(_w.FreqKHz, call);
+        var cmd = DxCommands.Spot(khz ?? _w.FreqKHz, call);
         _ = SendCluster(cmd, "Spot inviato: " + cmd);
     }
 

@@ -97,6 +97,7 @@
  "logFormat": "cabrillo",
  "notes": "Solo CW, 24 ore. Scambio: RST + zona CQ. Punti: altro continente 3, stesso continente altro paese 1, stesso paese 0 (vale solo per i moltiplicatori); per chi è fuori dal Sud America i QSO con il Sud America valgono 5. Stessa stazione una volta per banda. Moltiplicatori per banda: zone CQ + paesi (DXCC-GACW-WAE); /MM conta solo come zona. Punteggio: punti × (zone + paesi). Vietati decodificatori CW, autospot, ricevitori remoti oltre 500 m. Categorie: mono-op monobanda o multibanda, multi-op mono o multi TX; potenza HIGH, LOW (100 W), QRP (5 W). Solo Cabrillo (CATEGORY-BAND ALL/80M…10M, CATEGORY-TRANSMITTER ONE/MULTI) da inviare come indicato su https://gacw.ar (robot di controllo) entro il 30 giugno. Nome CONTEST: del Cabrillo non indicato nel regolamento: WWSA da confermare.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "World Wide South America CW Contest Rules, revisione 6 febbraio 2024 (GACW), https://gacw.ar/wp-content/uploads/2024/02/WWSA_Reglas_Ingles.pdf, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

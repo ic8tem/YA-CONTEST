@@ -98,6 +98,7 @@
  "logFormat": "cabrillo",
  "notes": "Tre modi in sequenza nello stesso giorno: CW 00:00–07:59, SSB 08:00–15:59, RTTY 16:00–23:59 UTC (il programma non controlla le fasce orarie). 80–10 m senza WARC; tutti lavorano tutti. Scambio: RST + progressivo (anche i greci). Punti: stesso paese 1, stesso continente 2, altro continente 3, più 3 punti per ogni QSO con una stazione greca (SV, SV5, SV9, SV/A: da IK8 un greco vale 5). Doppi contati una volta (il programma: stessa stazione una volta per banda e modo). Moltiplicatori: paesi DXCC per banda e per modo + ogni stazione greca diversa una volta nel contest (il primo QSO con un paese greco vale quindi doppio). Punteggio = punti × moltiplicatori. Categorie SOABAM (tutti i modi), SOAB RTTY/SSB/CW, Team di tre operatori (uno per modo, da comunicare prima del contest). Un trasmettitore, max 8 cambi di banda per ora (più un trasmettitore moltiplicatori); cluster ammesso, self-spot vietato. Log Cabrillo (CONTEST: TRIATHLON-DX-CONTEST) a dxtriathlon@gmail.com entro fine febbraio, nominativo nell'oggetto. Regolamento senza data: ricontrollare prima del contest.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "TRIATHLON-DX-CONTEST Rules (regolamento senza data, cita le edizioni 2013/2014), https://triathlon-dx-contest.blogspot.com/p/rules.html, verificato il 2026-12-20",
   "forbidden": [
    {

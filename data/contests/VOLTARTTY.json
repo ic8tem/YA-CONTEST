@@ -1787,6 +1787,7 @@
   }
  },
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Alessandro Volta RTTY DX Contest, regolamento aggiornato a novembre 2025, https://www.contestvolta.it/rules.pdf (copia del PDF ufficiale scaricata il 2026-12-20; oggi il sito rifiuta le connessioni dal container), verificato il 2026-12-20",
   "forbidden": [
    {

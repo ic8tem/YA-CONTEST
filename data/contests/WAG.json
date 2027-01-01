@@ -127,6 +127,7 @@
  "score": "pointsTimesMults",
  "notes": "Valgono solo i QSO con stazioni tedesche (e tra tedeschi). Scambio: non tedeschi RS(T) + progressivo; tedeschi RS(T) + DOK (scrivilo in Stazione › Sezione), NM se non soci DARC/VFDB. Una stazione una volta per banda e per modo. Non tedeschi: 3 punti a QSO; moltiplicatori = distretti DARC (prima lettera del DOK, cifre iniziali dei DOK speciali saltate; NM non vale) per banda, una volta in CW e una in SSB (elenco dl_dok_districts). Tedeschi: 1 punto con DL, 3 con l'Europa, 5 DX; moltiplicatori = paesi DXCC/WAE (IG9/IH9 compresi) per banda e modo. Punteggio = punti × somma dei moltiplicatori. Segmenti senza contest per il JOTA (80 m CW 3560–3800, SSB 3650–3700; 40 m CW 7040–7200, SSB 7080–7130; 20 m CW 14060–14350, SSB 14100–14125 e 14280–14350; 15 m SSB 21350–21450; 10 m SSB 28225–28400 kHz). Vietato l'autospot; multi-op: cambio banda ogni 10 minuti salvo nuovi moltiplicatori. Log Cabrillo (CONTEST: WAG, come negli esempi DARC) sul DARC Contest Hub entro una settimana.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Worked All Germany (WAG) Contest rules 2026 (DARC, con le regole generali DARC), https://www.darc.de/der-club/referate/conteste/wag-contest/en/rules/, verificato il 2026-12-20",
   "forbidden": [
    {

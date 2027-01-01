@@ -105,6 +105,7 @@
  "score": "pointsTimesMults",
  "notes": "Regolamento USKA 2021 (non c'è una versione più recente pubblica): controllare prima del contest. Scambio: stazioni svizzere RS(T) + cantone (es. 599 ZH: scrivilo in Stazione › Provincia); le altre RS(T) + progressivo di almeno 3 cifre. Ogni stazione una volta per banda e per modo (ogni modo digitale a sé). Punti: con la Svizzera 10, stesso continente 1, altro continente 3. Moltiplicatori: cantoni (26, elenco hb_cantons) e paesi DXCC (Svizzera compresa) per banda. Punteggio = punti × moltiplicatori. Single-op: almeno 6 ore di pausa in al massimo due periodi, da indicare nel log. Bande 160–10 m. Log Cabrillo a contest@uska.ch entro 8 giorni (file NOMINATIVO.CBR).",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "USKA, Reglemente für die Wettbewerbe auf den Kurzwellenbändern, edizione gennaio 2021, cap. 1 e 2 (Helvetia-Contest), https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/KW_Contest_Reglement_2021_01_30_DE.pdf (ultimo regolamento pubblico trovato; nessuna versione più recente su uska.ch), verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

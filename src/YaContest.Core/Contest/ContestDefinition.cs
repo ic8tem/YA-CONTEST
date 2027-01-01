@@ -339,6 +339,8 @@ public sealed class ContestRules
     public List<ForbiddenRule> Forbidden { get; set; } = new();
     /// <summary>Cluster, chat e skimmer ammessi a tutte le categorie (CQBBI): nessun avviso sulla categoria NON-ASSISTED.</summary>
     public bool AssistanceFree { get; set; }
+    /// <summary>Modi in cui il regolamento vieta l'autospot ("*" = tutti, "CW", "SSB", "DIGI"): prima di mandarlo il programma chiede conferma.</summary>
+    public List<string> SelfSpotForbidden { get; set; } = new();
     /// <summary>Avvisi all'operatore su QSO che restano validi (es. nominativo con /P dove serve la call area).</summary>
     public List<ForbiddenRule> Cautions { get; set; } = new();
     /// <summary>Durata del contest e limiti comuni a tutte le categorie (le categorie possono ridefinirli).</summary>

@@ -38,10 +38,10 @@ public sealed partial class MainWindow
         if (e.Key == Key.B && e.KeyModifiers == KeyModifiers.Control) { Services?.RotateToCurrent(); return true; }             // puntamento rotore
         if (e.Key == Key.B && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.StopRotor(); return true; }   // stop rotore
         if (e.Key == Key.F3 && e.KeyModifiers == KeyModifiers.Alt)
-        {   // spot al cluster: il nominativo nel campo, altrimenti l'ultimo QSO
+        {   // spot al cluster: il nominativo nel campo, altrimenti l'ultimo QSO con la sua frequenza
             var c = (_call.Text ?? "").Trim();
-            if (c.Length == 0 && _rows.Count > 0) c = _rows[^1].Q.Call;
-            Services?.SpotCurrent(c); return true;
+            if (c.Length == 0) Services?.SpotLastQso(); else Services?.SpotCurrent(c);
+            return true;
         }
         if (e.Key == Key.F3 && e.KeyModifiers == ca) { Services?.SelfSpot(); return true; }                                     // self-spot (AltGr+F3)
         if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Alt) { AskClusterCommand(); return true; }                         // comando al cluster

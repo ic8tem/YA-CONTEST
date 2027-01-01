@@ -137,6 +137,7 @@
  "logFormat": "cabrillo",
  "notes": "Scambio: RS(T) + distretto elettorale federale a 3 lettere (BC), stato/provincia (W/VE, KH6 e KL7 come stati) o \"DX\". 2 punti in fonia, 4 in CW; ogni stazione una volta per banda e modo. Fuori BC si lavorano solo stazioni BC; moltiplicatori i 43 distretti, una volta per banda e modo. Stazioni BC: distretti + 13 province (BC con il primo distretto) + 50 stati (DC con MD), per banda e modo. Bonus 20 punti per ogni QSO con VA7ODX, aggiunti dopo i moltiplicatori. Log Cabrillo BC-QSO-PARTY entro 14 giorni su bcqp.contesting.com.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "British Columbia QSO Party Rules 2027, https://orcadxcc.org/bcqp_rules.html (aggiornato il 05-02-2026), verificato il 2026-12-20",
   "forbidden": [
    {

@@ -116,6 +116,7 @@
  ],
  "notes": "Moltiplicatori: 48 stati USA contigui + DC, 14 province VE (VO1, VO2, NB, NS, PEI, VE2–VE8, VY1, VY0), paesi DXCC e WAE (KL7 e KH6 contano come paesi). Le zone CQ non sono moltiplicatori. Le stazioni /MM valgono 5 punti e nessun moltiplicatore. Cabrillo: LOCATION = DX fuori da USA/Canada.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "The 2026 CQ World Wide 160-Meter Contest, https://cq160.com/rules.htm, verificato il 2026-12-20",
   "timing": {
    "durationHours": 48,

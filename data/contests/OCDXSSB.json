@@ -127,6 +127,7 @@
  "logFormat": "cabrillo",
  "notes": "Scambio RS(T) + progressivo da 001 (se il corrispondente non passa un numero si registra 001). Fuori dall'Oceania valgono solo i QSO con stazioni dell'Oceania (elenco DXCC ARRL: anche 9M6, DU, KH6, YB...); tra non oceaniche 0 punti e nessun moltiplicatore. Punti per banda: 160 m 20, 80 m 10, 40 m 5, 20 m 1, 15 m 2, 10 m 3. Moltiplicatori: prefissi WPX diversi per banda. Punteggio: punti × prefissi. Niente WARC. Log Cabrillo nome-call.log tramite ocdx.contesting.com entro circa due settimane (2026: 25 ottobre).",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "https://www.oceaniadxcontest.com/wp-content/uploads/2026/07/ocdx26-rules-0.pdf (Rules for the 83rd 2026 Oceania DX Contest), verificato il 2026-12-20",
   "forbidden": [
    {

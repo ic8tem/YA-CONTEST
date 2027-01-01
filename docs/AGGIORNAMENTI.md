@@ -29,9 +29,32 @@ Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft no
   - indirizzo: `deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./`;
   - la chiave pubblica è `packaging/linux/ya-contest-archive-keyring.gpg` (Ed25519, impronta `8D4E 0251 7292 0111 4A37  5A61 BED7 499D 57DD CCB4`);
   - **la chiave privata sta solo nel segreto `APT_GPG_PRIVATE_KEY` del repository** (Settings › Secrets and variables › Actions). Senza il segreto la compilazione pubblica comunque il .deb nella release, ma non aggiorna l'archivio. Se la chiave privata si perde, se ne crea una nuova e chi ha già installato deve rifare il passo della chiave.
-- **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST avvisa e apre la pagina della release.
+- **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST scarica il pacchetto e alla chiusura lo installa con `aggiorna-pacchetto` (qui sotto). Vale dalla versione successiva a quella che contiene il copione: chi ha una versione più vecchia fa il primo passaggio a mano.
+- **Il .deb** si aggiorna con apt e anche dal programma, con lo stesso copione. Se apt l'ha già aggiornato il programma non chiede niente.
 - **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`).
 - **tar.gz portatile**: come lo zip di Windows, con un copione `sh` che usa `cp -Rf`.
+
+### Installare un pacchetto dal programma
+
+Il copione è `packaging/linux/aggiorna-pacchetto`; nel pacchetto sta in `/opt/ya-contest`, di proprietà di root.
+
+1. Il programma scarica il pacchetto in `~/.cache/ya-contest/aggiornamento/<versione>` (o sotto `XDG_CACHE_HOME`), una cartella chiusa agli altri utenti, e controlla lo SHA-256 dichiarato da GitHub.
+2. Alla chiusura, o con «Installa ora e riapri», avvia il copione come utente. Il copione aspetta che il programma sia chiuso e chiama `pkexec`: la password la chiede il sistema.
+3. Come root il copione copia il pacchetto in una cartella sua, ricontrolla lì lo SHA-256 e poi lo installa: dopo il controllo nessun altro programma può cambiarlo.
+
+| Sistema | Comando usato |
+|---|---|
+| Debian, Ubuntu, Mint, Raspberry Pi OS | `apt-get install` |
+| Fedora | `dnf install` |
+| openSUSE | `zypper install --allow-unsigned-rpm` (il pacchetto non è firmato: vale lo SHA-256) |
+| Arch, Manjaro | `pacman -U` |
+| Slackware | `upgradepkg` |
+
+- L'esito va nel file `esito` e i messaggi del comando in `registro.txt`, nella stessa cartella `aggiornamento`.
+- Se l'utente annulla, o l'installazione non riesce, resta la versione di prima. Il programma lo dice una volta e non ripropone da solo quella versione; il motivo e il comando a mano sono in Impostazioni › Rete › Aggiornamento automatico.
+- Senza `pkexec` il pacchetto si scarica e si installa col comando indicato. Dove il gestore dei pacchetti non c'è o il sistema è di sola lettura (Silverblue) si apre la pagina della release.
+
+Provato solo con comandi finti al posto di `pkexec` e dei gestori dei pacchetti: su sistemi veri è ancora da provare.
 
 Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggiornamento da 0.4.0 a 0.4.1 con `apt upgrade`, `apt purge` che toglie sorgente e regola. La sostituzione della cartella portatile è stata provata col programma vero sotto Xvfb: una release finta 0.4.9 è stata scaricata, verificata, installata con «Installa ora e riapri», e il programma si è riaperto aggiornato.
 

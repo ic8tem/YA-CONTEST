@@ -1487,10 +1487,11 @@ public sealed partial class AppServices : IDisposable
     public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => File.Exists(LetterFile(c)));
     public void SpeakText(string text) => PlayVoice(new[] { 0 }, text);
 
-    readonly System.Collections.Concurrent.ConcurrentQueue<(int[] keys, string call, TxAttempt tx)> _voiceQ = new();
-    int _voiceBusy;
+    /// <summary>Messaggio vocale col suo esito; <paramref name="Gen"/> = _txGen alla pressione: Esc ferma solo quelli premuti prima.</summary>
+    sealed record VoiceMsg(int[] Keys, string Call, TxAttempt Tx, int Gen);
+    readonly TxQueue<VoiceMsg> _voiceQ = new();
 
-    void StopVoiceQueue() { while (_voiceQ.TryDequeue(out var q)) { q.tx.Stop(); q.tx.End(); } }
+    void StopVoiceQueue() { foreach (var m in _voiceQ.Clear()) { m.Tx.Stop(); m.Tx.End(); } }
 
     /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre) o il nominativo composto dalle lettere registrate.</summary>
     public bool HasVoice(int k, string call) => _s.VoiceFor(k) is { } v && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
@@ -1508,50 +1509,53 @@ public sealed partial class AppServices : IDisposable
 
     void PlayVoice(int[] keys, string call, TxAttempt tx)
     {
-        if (Interlocked.CompareExchange(ref _voiceBusy, 1, 0) != 0)
+        var first = new VoiceMsg(keys, call, tx, Volatile.Read(ref _txGen));
+        if (!_voiceQ.Enter(first))
         {
-            _voiceQ.Enqueue((keys, call, tx));
             QueuedTx();
             int n = _voiceQ.Count;
             Ui(() => _w.Toast($"{MacroSeries.KeyNames(keys)} in coda ({n})"));
             return;
         }
-        int gen = Volatile.Read(ref _txGen);
         _ = Task.Run(async () =>
         {
-            static string NoFile(int[] k) => $"nessun file WAV per {MacroSeries.KeyNames(k)}";
+            // chi è arrivato proprio alla fine, o dopo Esc mentre il messaggio di prima si chiudeva, parte da qui
+            for (VoiceMsg? m = first; m != null; _txKind.Value = TxKind.Message, m = _voiceQ.Leave()) await PlayVoiceNow(m).ConfigureAwait(false);
+        });
+    }
+
+    async Task PlayVoiceNow(VoiceMsg m)
+    {
+        static string NoFile(int[] k) => $"nessun file WAV per {MacroSeries.KeyNames(k)}";
+        int gen = m.Gen; var tx = m.Tx;
+        try
+        {
+            if (gen != Volatile.Read(ref _txGen) || !_s.TxAudioTci && NoCat(tx)) return;
+            if (LoadVoice(m.Keys, m.Call) is not { } first) { tx.Fail(NoFile(m.Keys)); return; }
+            if (!await TxGate(tx).ConfigureAwait(false)) return;
             try
             {
-                if (!_s.TxAudioTci && NoCat(tx)) return;
-                if (LoadVoice(keys, call) is not { } first) { tx.Fail(NoFile(keys)); return; }
-                if (!await TxGate(tx).ConfigureAwait(false)) return;
-                try
+                // ritardo PTT → voce: la parte che il PTT non ha già atteso
+                int lead = Math.Clamp(_s.VoiceLeadMs, 0, 300) - (_s.TxAudioTci || _ptt == null ? 0 : _s.PttLeadMs);
+                await PlayWithPtt(VoiceChain.PrependSilence(first.s, first.rate, lead), first.rate, gen, () =>
                 {
-                    // ritardo PTT → voce: la parte che il PTT non ha già atteso
-                    int lead = Math.Clamp(_s.VoiceLeadMs, 0, 300) - (_s.TxAudioTci || _ptt == null ? 0 : _s.PttLeadMs);
-                    await PlayWithPtt(VoiceChain.PrependSilence(first.s, first.rate, lead), first.rate, gen, () =>
+                    while (gen == Volatile.Read(ref _txGen) && _voiceQ.Next() is { } q)
                     {
-                        while (gen == Volatile.Read(ref _txGen) && _voiceQ.TryDequeue(out var q))
-                        {
-                            tx.End(); tx = q.tx;   // finito quello di prima: da qui si parla di questo
-                            if (LoadVoice(q.keys, q.call) is { } v) return v;
-                            tx.Fail(NoFile(q.keys));
-                        }
-                        return null;
-                    }, started: () => tx.OnAir()).ConfigureAwait(false);
-                }
-                finally { TxDone(); }
+                        tx.End(); tx = q.Tx;   // finito quello di prima: da qui si parla di questo
+                        if (LoadVoice(q.Keys, q.Call) is { } v) return v;
+                        tx.Fail(NoFile(q.Keys));
+                    }
+                    return null;
+                }, started: () => tx.OnAir()).ConfigureAwait(false);
             }
-            catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
-            finally
-            {
-                if (gen != Volatile.Read(ref _txGen)) tx.Stop();
-                tx.End();
-                Volatile.Write(ref _voiceBusy, 0);
-                if (gen != Volatile.Read(ref _txGen)) StopVoiceQueue();
-                else if (_voiceQ.TryDequeue(out var late)) { _txKind.Value = TxKind.Message; PlayVoice(late.keys, late.call, late.tx); }   // premuto proprio alla fine
-            }
-        });
+            finally { TxDone(); }
+        }
+        catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
+        finally
+        {
+            if (gen != Volatile.Read(ref _txGen)) tx.Stop();
+            tx.End();
+        }
     }
 
     /// <summary>Messaggio pronto da trasmettere: file WAV (e voce composta), lavorato come in WavPTT.</summary>

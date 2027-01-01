@@ -94,6 +94,8 @@ public sealed class WinkeyerKeyer : ICwKeyer
         public long EchoTarget;
         public TaskCompletionSource<bool> Done = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool Written;
+        /// <summary>Ritento di rilascio ancora in viaggio alla partenza: svuoterebbe anche questo testo, si lascia finire.</summary>
+        public Task? After;
     }
 
     /// <summary>WinKeyer su una porta già aperta (1200 8N2). Chiamare <see cref="OpenAsync"/> prima di trasmettere.</summary>
@@ -101,7 +103,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
     {
         _port = port; _ownsPort = ownsPort;
         _port.DataReceived += OnData;
-        Retry = new ReleaseRetry(again => again ? Task.Run(ReleaseAgain) : _port.WriteAsync(_tuning ? KeyUp : WinkeyerProtocol.ClearBuffer()));
+        Retry = new ReleaseRetry(again => again || _needInit ? Task.Run(ReleaseAgain) : _port.WriteAsync(_tuning ? KeyUp : WinkeyerProtocol.ClearBuffer()));
         _sender = new Thread(SendLoop) { IsBackground = true, Name = "YaContest WinKeyer", Priority = ThreadPriority.AboveNormal };
         _sender.Start();
     }
@@ -138,11 +140,16 @@ public sealed class WinkeyerKeyer : ICwKeyer
     public event Action<char>? Echo;
     public event Action<bool>? SendingChanged;
 
-    readonly TaskCompletionSource<int> _versionTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
-    volatile bool _waitingVersion;
+    TaskCompletionSource<int>? _versionTcs;
     TaskCompletionSource<byte>? _echoTestTcs;
+    /// <summary>La porta è caduta e il WinKeyer non è ancora tornato in modo host: il testo lo ignorerebbe senza dirlo.</summary>
+    volatile bool _needInit;
+    volatile bool _lost, _released;
 
-    public async Task OpenAsync()
+    public Task OpenAsync() => InitAsync();
+
+    /// <summary>Apertura del WinKeyer, anche dopo che l'USB è caduta (alimentato da lì riparte da zero).</summary>
+    async Task InitAsync()
     {
         if (DtrHigh) _port.Dtr = true;
         // prova d'eco: c'è un WinKeyer su questa porta?
@@ -152,12 +159,12 @@ public sealed class WinkeyerKeyer : ICwKeyer
         _echoTestTcs = null;
         if (echo is not Task<byte> { Status: TaskStatus.RanToCompletion } et || et.Result != 0x55)
             throw new IOException($"Il WinKeyer non risponde su {_port.Name} (controlla porta, cavo e alimentazione; 1200 baud)");
-        _waitingVersion = true;
+        var ver = _versionTcs = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
         _port.Write(WinkeyerProtocol.HostOpen());
-        var v = await Task.WhenAny(_versionTcs.Task, Task.Delay(1500)).ConfigureAwait(false);
-        _waitingVersion = false;
-        if (v != _versionTcs.Task) throw new IOException($"Il WinKeyer su {_port.Name} non ha risposto all'apertura (host open)");
-        Version = _versionTcs.Task.Result;
+        var v = await Task.WhenAny(ver.Task, Task.Delay(1500)).ConfigureAwait(false);
+        _versionTcs = null;
+        if (v != ver.Task) throw new IOException($"Il WinKeyer su {_port.Name} non ha risposto all'apertura (host open)");
+        Version = ver.Task.Result;
         var init = new List<byte>();
         init.AddRange(WinkeyerProtocol.SetMode(ModeRegister));
         init.AddRange(WinkeyerProtocol.SetSpeed(_wpm));
@@ -172,8 +179,9 @@ public sealed class WinkeyerKeyer : ICwKeyer
     {
         foreach (var b in data)
         {
-            if (_echoTestTcs != null) { _echoTestTcs.TrySetResult(b); continue; }
-            if (_waitingVersion) { _waitingVersion = false; _versionTcs.TrySetResult(b); continue; }
+            // lo stato (da 0x80 in su) può arrivare in mezzo: non è né l'eco di prova né la versione
+            if (_echoTestTcs is { } et) { if (b < 0x80) et.TrySetResult(b); continue; }
+            if (_versionTcs is { } vt && b < 0x80) { _versionTcs = null; vt.TrySetResult(b); continue; }
             switch (WinkeyerProtocol.Classify(b))
             {
                 case WinkeyerProtocol.ByteKind.Status:
@@ -228,7 +236,8 @@ public sealed class WinkeyerKeyer : ICwKeyer
         var bytes = WinkeyerProtocol.EncodeText(text);
         var job = new Job { Bytes = bytes };
         if (bytes.Length == 0 || _disposed) { job.Done.SetResult(!_disposed); return job.Done.Task; }
-        _abort = false; Retry.Started();
+        if (_needInit) { job.Done.SetResult(false); return job.Done.Task; }   // non pronto: il ritento continua
+        _abort = false; job.After = Retry.Started();
         lock (_lock)
         {
             // caratteri che torneranno come eco (i comandi 0x1B non tornano, le lettere fuse sì)
@@ -246,18 +255,38 @@ public sealed class WinkeyerKeyer : ICwKeyer
         foreach (var job in _q.GetConsumingEnumerable())
         {
             if (_abort) continue;
+            int sent = 0;
             try
             {
+                if (job.After is { } before) try { before.Wait(Retry.WaitMs); } catch { }
+                if (_needInit) throw new IOException("WinKeyer non pronto");
                 foreach (var b in job.Bytes)
                 {
                     // controllo di flusso: con XOFF il buffer del WinKeyer è quasi pieno, si aspetta lo stato successivo
                     while (_xoff && !_abort && !_disposed) _statusEvent.WaitOne(100);
                     if (_abort || _disposed) break;
                     _port.WriteAsync(new[] { b }).Wait(2000);
+                    sent++;
                 }
                 lock (_lock) job.Written = true;
             }
-            catch (Exception) { job.Done.TrySetResult(false); }
+            catch (Exception)
+            {
+                _lost = true;
+                if (_needInit) Retry.Request();   // questo messaggio aveva tolto il ritento: si continua a riaprire
+                lock (_lock)
+                {
+                    // via dalla fila, e i caratteri mai partiti non torneranno come eco: i messaggi seguenti non li aspettano
+                    int at = _inFlight.IndexOf(job);
+                    if (at >= 0)
+                    {
+                        long never = job.Bytes.Skip(sent).Count(x => x >= 0x21 && x < 0x80);
+                        _inFlight.RemoveAt(at); _echoPlanned -= never;
+                        foreach (var j in _inFlight.Skip(at)) j.EchoTarget -= never;
+                    }
+                }
+                job.Done.TrySetResult(false);
+            }
         }
     }
 
@@ -278,7 +307,9 @@ public sealed class WinkeyerKeyer : ICwKeyer
     /// <summary>Accordatura: comando «Key Immediate» del WinKeyer (0x0B 01 … 0x0B 00); il PTT lo gestisce il WinKeyer.</summary>
     public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
     {
+        if (_needInit) return false;
         if (Retry.Started() is { } f) try { await f.ConfigureAwait(false); } catch { }
+        if (_needInit) { Retry.Request(); return false; }
         try { _port.Write(new byte[] { 0x0B, 0x01 }); } catch { return false; }
         _tuning = true;
         try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
@@ -294,10 +325,19 @@ public sealed class WinkeyerKeyer : ICwKeyer
     async Task ReleaseAgain()
     {
         var b = KeyUp.Concat(WinkeyerProtocol.ClearBuffer()).ToArray();
-        try { await _port.WriteAsync(b).ConfigureAwait(false); return; } catch { }
-        _port.Close(); _port.Open();   // USB staccata e riattaccata
+        if (!_needInit) try { await _port.WriteAsync(b).ConfigureAwait(false); return; } catch { }
+        // USB staccata e riattaccata: finché il WinKeyer non risponde si ricomincia da qui, una scrittura riuscita non basta
+        _needInit = true;
+        _port.Close();
+        if (_released) return;
+        _port.Open();
+        bool was = _busy; _busy = _xoff = false; _statusEvent.Set();
+        if (was) try { SendingChanged?.Invoke(false); } catch { }
         if (DtrHigh) _port.Dtr = true;
+        await _port.WriteAsync(WinkeyerProtocol.ClearBuffer()).ConfigureAwait(false);   // alimentato a parte sta ancora trasmettendo: si ferma subito
+        await InitAsync().ConfigureAwait(false);
         await _port.WriteAsync(b).ConfigureAwait(false);
+        _needInit = false;
     }
 
     public void SetSpeed(int wpm)
@@ -310,7 +350,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
     {
         _abort = true;
         while (_q.TryTake(out _)) { }
-        bool air = _tuning || _busy; lock (_lock) air |= _inFlight.Count > 0;
+        bool air = _tuning || _busy || _lost; _lost = false; lock (_lock) air |= _inFlight.Count > 0;
         if (air) Retry.Request(); else if (Retry.Pending) Retry.Now(); else try { _port.Write(WinkeyerProtocol.ClearBuffer()); } catch { }
         lock (_lock)
         {
@@ -330,6 +370,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
         try { _port.WriteAsync(WinkeyerProtocol.HostClose()).Wait(500); } catch { }
         _port.DataReceived -= OnData;
         _sender.Join(1000);
+        _released = true;   // un ritento ancora in viaggio non riapre la porta
         if (_ownsPort) _port.Release();
     }
 }

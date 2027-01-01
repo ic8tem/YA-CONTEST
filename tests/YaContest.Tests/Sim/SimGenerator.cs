@@ -203,6 +203,7 @@ public static class SimGenerator
             case "STEWPERRY": it.PowerW = 100; break;
         }
         bool commonwealth = def.Cabrillo == "RSGB-COMMONWEALTH";
+        bool euOnly = id.Equals("EUHFC", StringComparison.OrdinalIgnoreCase);   // contano solo i QSO fra europei: fuori Europa il punteggio è 0
         list.Add(Make(w, def, "IT " + it.Call, it, r, zero: commonwealth));
         bool vhf = IsVhfContest(def) || (def.Distance != null && def.Distance.Method != "stew");
         if (ItalianOnly.Contains(id) || (vhf && id is "LAZIOVHF"))
@@ -236,7 +237,7 @@ public static class SimGenerator
             if (call.Length == 0) return;
             var f = Foreign(w, mp, call, def, r);
             if (mp is "K") { f.Section = "CT"; f.Locator = "FN31PR"; }
-            list.Add(Make(w, def, $"{label} {call}", f, r, zero: commonwealth && !IsCommonwealth(def, mp)));
+            list.Add(Make(w, def, $"{label} {call}", f, r, zero: commonwealth && !IsCommonwealth(def, mp) || euOnly && mp == "K"));
         }
         if (def.Cabrillo == "RSGB-IOTA")
         {
@@ -262,7 +263,8 @@ public static class SimGenerator
                 if (hub != null) AddCountry(hub[1], name);
             }
         }
-        if (list.Count == 1) AddCountry("K", "W");   // stazione DX fuori Europa
+        if (euOnly) AddCountry("DL", "DL");
+        if (list.Count == 1 || euOnly) AddCountry("K", "W");   // stazione DX fuori Europa
         return list;
     }
 

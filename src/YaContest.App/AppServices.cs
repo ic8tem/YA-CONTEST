@@ -2176,8 +2176,9 @@ public sealed partial class AppServices : IDisposable
             _linkFile = session.FilePath + YaContest.Core.Data.LogBackup.ShareExt;
             Safe(() => log.Load(_linkFile));
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
-            foreach (var q in session.Log)
-                if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id, found: true);
+            var share = new YaContest.Core.MultiOp.QsoShare(log, () => session.Log, q => session.FromNetwork(() => session.Add(q)), q => session.FromNetwork(() => session.Update(q)),
+                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo);
+            share.Start();
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
@@ -2189,7 +2190,7 @@ public sealed partial class AppServices : IDisposable
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
-            link.QsoChanged += c => Ui(() => ApplyRemote(c));
+            link.QsoChanged += c => Ui(() => ApplyRemote(share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
@@ -2221,32 +2222,14 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>QSO arrivato da un'altra postazione: nel log locale, senza rimandarlo in rete.</summary>
-    void ApplyRemote(YaContest.Core.MultiOp.PeerQsoChange c)
+    void ApplyRemote(YaContest.Core.MultiOp.QsoShare share, YaContest.Core.MultiOp.PeerQsoChange c)
     {
         var s = _w.Session; var l = _link;
         if (s == null || l == null) return;
         try
         {
-            // il legame si guarda adesso: fra l'arrivo e questo momento il QSO può essere già entrato nel log
-            var local = l.Log.LocalIdOf(c.Gid) ?? c.LocalId;
-            switch (c.Kind)
-            {
-                case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null && local is long known && s.Log.Any(x => x.Id == known):
-                    c.Qso.Id = known; s.FromNetwork(() => s.Update(c.Qso));
-                    break;
-                case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null:
-                    if (local is long was) s.ForgetUndo(was);   // tornato dopo una cancellazione: prende un numero nuovo
-                    s.FromNetwork(() => s.Add(c.Qso));
-                    l.Log.Bind(c.Gid, c.Qso.Id);
-                    break;
-                case YaContest.Core.MultiOp.PeerChangeKind.Updated when c.Qso != null && local is long id:
-                    c.Qso.Id = id; s.FromNetwork(() => s.Update(c.Qso));
-                    break;
-                case YaContest.Core.MultiOp.PeerChangeKind.Deleted when local is long del:
-                    s.FromNetwork(() => s.Delete(del));
-                    if (s.Log.Count == 0) l.ResetSerials();
-                    break;
-            }
+            share.Remote(c.Gid);
+            if (c.Kind == YaContest.Core.MultiOp.PeerChangeKind.Deleted && s.Log.Count == 0) l.ResetSerials();
             if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
         }
         catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }

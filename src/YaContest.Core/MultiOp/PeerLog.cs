@@ -48,8 +48,8 @@ public enum PeerChangeKind { Added, Updated, Deleted }
 
 /// <summary>
 /// Cambiamento del log arrivato da un'altra istanza. <see cref="Qso"/> è una copia: l'interfaccia può passarla a
-/// ContestSession.Add/Update. Per i QSO nuovi <see cref="LocalId"/> è null: dopo session.Add(q) chiamare
-/// <c>link.Log.Bind(change.Gid, q.Id)</c>.
+/// ContestSession.Add/Update. Per i QSO nuovi <see cref="LocalId"/> è null: nel log locale li mette <see cref="QsoShare"/>, che
+/// li lega anche al loro identificativo.
 /// </summary>
 public sealed record PeerQsoChange(PeerChangeKind Kind, string Gid, string Origin, string Editor, Qso? Qso, long? LocalId);
 
@@ -63,6 +63,8 @@ public sealed class PeerLog
     readonly Dictionary<string, SharedQso> _byGid = new(StringComparer.Ordinal);
     readonly Dictionary<long, string> _gidOfLocal = new();
     readonly Dictionary<string, long> _localOfGid = new(StringComparer.Ordinal);
+    /// <summary>Cambiati dalla rete e non ancora riportati nel log locale: si salvano anche loro, così una chiusura di colpo non li perde.</summary>
+    readonly HashSet<string> _pending = new(StringComparer.Ordinal);
     long _lastRev;
 
     /// <summary>Quante volte è cambiata la postazione principale di questo log: serve a capire quale di due è quella buona.</summary>
@@ -117,6 +119,12 @@ public sealed class PeerLog
             if (_byGid.TryGetValue(gid, out var r) && r.Qso != null) r.Qso.Id = localId;
         }
     }
+
+    public void Unbind(string gid) { lock (_lock) if (_localOfGid.Remove(gid, out var l)) _gidOfLocal.Remove(l); }
+
+    public bool IsPending(string gid) { lock (_lock) return _pending.Contains(gid); }
+    /// <summary>Il log locale ha preso <paramref name="seen"/>; se intanto ne è arrivata una versione nuova resta da fare.</summary>
+    internal void Settle(string gid, SharedQso seen) { lock (_lock) if (_byGid.TryGetValue(gid, out var r) && r.Rev == seen.Rev && r.Editor == seen.Editor) _pending.Remove(gid); }
 
     public string? GidOf(long localId) { lock (_lock) return _gidOfLocal.TryGetValue(localId, out var g) ? g : null; }
     public long? LocalIdOf(string gid) { lock (_lock) return _localOfGid.TryGetValue(gid, out var l) ? l : null; }
@@ -186,7 +194,9 @@ public sealed class PeerLog
         _byGid[kept.Gid] = kept; _byGid[tomb.Gid] = tomb;
         _lastRev = Math.Max(_lastRev, Math.Max(kept.Rev, tomb.Rev));
         changed?.Add(kept.Clone()); changed?.Add(tomb.Clone());   // in quest'ordine: chi ha l'altro lo lega, non lo cancella
-        if (local != null && QsoEdit.Same(kept.Qso, t.Qso!)) return null;
+        bool waiting = _pending.Remove(drop.Gid) | _pending.Contains(kept.Gid);
+        if (local != null && !waiting && QsoEdit.Same(kept.Qso, t.Qso!)) return null;
+        _pending.Add(kept.Gid);
         return new PeerQsoChange(local != null ? PeerChangeKind.Updated : PeerChangeKind.Added, kept.Gid, kept.Origin, kept.Editor, PeerJson.CloneQso(kept.Qso), local);
     }
 
@@ -227,8 +237,9 @@ public sealed class PeerLog
                 kind = PeerChangeKind.Deleted;
             }
             else if (rec.Qso == null) return null;
-            else if (wasAlive && local != null && QsoEdit.Same(old!.Qso!, rec.Qso)) return null;   // solo la versione: nel log non cambia niente
+            else if (wasAlive && local != null && QsoEdit.Same(old!.Qso!, rec.Qso)) return null;   // solo la versione: nel log non cambia niente (o aspetta già di entrarci)
             else kind = wasAlive && local != null ? PeerChangeKind.Updated : PeerChangeKind.Added;
+            _pending.Add(rec.Gid);
             return new PeerQsoChange(kind, rec.Gid, rec.Origin, rec.Editor, rec.Qso != null ? PeerJson.CloneQso(rec.Qso) : null, local);
         }
     }
@@ -242,13 +253,14 @@ public sealed class PeerLog
         public Dictionary<string, long>? QtcLocal { get; set; }
         public long Term { get; set; }
         public string? LogId { get; set; }
+        public List<string>? Pending { get; set; }
     }
 
     /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica).</summary>
     public void Save(string path)
     {
         FileImage img;
-        lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
+        lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid), Pending = _pending.Count > 0 ? _pending.ToList() : null };
         if (Qtcs.Image() is { Records.Count: > 0 } t) { img.Qtcs = t.Records; img.QtcLocal = t.Local; }
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -267,6 +279,7 @@ public sealed class PeerLog
         {
             foreach (var r in img.Records)
                 if (!_byGid.TryGetValue(r.Gid, out var old) || r.IsNewerThan(old)) { _byGid[r.Gid] = r.Clone(); _lastRev = Math.Max(_lastRev, r.Rev); }
+            _pending.UnionWith((img.Pending ?? new()).Where(_byGid.ContainsKey));
             foreach (var kv in img.Local) { _localOfGid[kv.Key] = kv.Value; _gidOfLocal[kv.Value] = kv.Key; }
         }
         Term = Math.Max(Term, img.Term); LogId = img.LogId ?? LogId;

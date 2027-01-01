@@ -101,7 +101,9 @@ public class PeerLogFoundTests
         mult.RecordLocal(PeerChangeKind.Added, Q(1, "K3ABC", 20), 1);
         using var m = New(run, 0); m.Start();
         using var b = New(mult, m.Port); long id = 1;
-        b.QsoChanged += x => { if (x.Kind == PeerChangeKind.Added) mult.Bind(x.Gid, ++id); };   // l'interfaccia lo mette nel log
+        var log = new List<Qso> { Q(1, "K3ABC", 20) };
+        var share = new QsoShare(mult, () => log, q => { q.Id = ++id; log.Add(q); }, q => log[log.FindIndex(x => x.Id == q.Id)] = q, d => log.RemoveAll(x => x.Id == d), _ => { });
+        b.QsoChanged += x => share.Remote(x.Gid);
         b.Start();
         await Until(() => b.IsConnected && run.Count == 3 && mult.Count == 3);
         // PC2 riapre una copia in cui ci sono già tutti, più uno suo

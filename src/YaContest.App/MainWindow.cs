@@ -1101,7 +1101,7 @@ public sealed partial class MainWindow : Window
         {
             var labels = specs.Where(l => i < l.Count).Select(l => l[i].Kind == "rst" ? "RST rx" : l[i].Kind == "serial" ? "Nr rx" : l[i].Label.Length > 0 ? l[i].Label : l[i].Id)
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            var h = string.Join("/", labels);
+            var h = string.Join("/", labels); if (labels.Count > 1) h = h.Replace("Provincia", "Prov.");   // ARI DX: «Prov./Nr rx», se no Pt esce a destra
             bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
             Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 52 : Math.Clamp(12 + 8 * Math.Max(h.Length, 5), 50, 130));
         }

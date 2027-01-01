@@ -1,0 +1,73 @@
+# ARRL Rookie Roundup: 50 stati USA, DC, 13 province e territori canadesi, 5 aree messicane e DX generico (70 moltiplicatori).
+# Elenco in fondo al regolamento, https://www.arrl.org/rookie-roundup (letto il 2027-01-01).
+code;name
+AL;Alabama
+AK;Alaska
+AZ;Arizona
+AR;Arkansas
+CA;California
+CO;Colorado
+CT;Connecticut
+DE;Delaware
+DC;District of Columbia
+FL;Florida
+GA;Georgia
+HI;Hawaii
+ID;Idaho
+IL;Illinois
+IN;Indiana
+IA;Iowa
+KS;Kansas
+KY;Kentucky
+LA;Louisiana
+ME;Maine
+MD;Maryland
+MA;Massachusetts
+MI;Michigan
+MN;Minnesota
+MS;Mississippi
+MO;Missouri
+MT;Montana
+NE;Nebraska
+NV;Nevada
+NH;New Hampshire
+NJ;New Jersey
+NM;New Mexico
+NY;New York
+NC;North Carolina
+ND;North Dakota
+OH;Ohio
+OK;Oklahoma
+OR;Oregon
+PA;Pennsylvania
+RI;Rhode Island
+SC;South Carolina
+SD;South Dakota
+TN;Tennessee
+TX;Texas
+UT;Utah
+VT;Vermont
+VA;Virginia
+WA;Washington
+WV;West Virginia
+WI;Wisconsin
+WY;Wyoming
+AB;Alberta (VE6)
+BC;British Columbia (VE7)
+MB;Manitoba (VE4)
+NB;New Brunswick (VE9)
+NL;Newfoundland and Labrador (VO1/VO2)
+NS;Nova Scotia (VE1)
+NT;Northwest Territories (VE8)
+NU;Nunavut (VY0)
+ON;Ontario (VE3)
+PE;Prince Edward Island (VY2)
+QC;Quebec (VE2)
+SK;Saskatchewan (VE5)
+YT;Yukon (VY1)
+XE1;Messico XE1
+XE2;Messico XE2
+XE3;Messico XE3
+XF1;Messico XF1
+XF4;Messico XF4
+DX;Tutti gli altri paesi

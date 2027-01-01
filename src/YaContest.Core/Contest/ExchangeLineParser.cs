@@ -159,7 +159,7 @@ public static class ExchangeLineParser
         IEnumerable<string> pool = distinct;
         if (f.List != null && inList != null)
         {
-            var listed = distinct.Where(v => inList(f.List, v)).ToList();
+            var listed = distinct.Where(v => inList(f.List, v) || inList(f.List, f.Canonical(v))).ToList();
             if (listed.Count > 0)
             {
                 pool = listed;

@@ -1,0 +1,92 @@
+#!/bin/sh
+# YA-CONTEST: installa il pacchetto nuovo (.deb, .rpm, Arch, Slackware) già scaricato e controllato dal programma.
+# Sta in /opt/ya-contest, di proprietà di root. Lo avvia il programma quando si chiude (AppUpdate.cs); non va usato a mano.
+#
+#   aggiorna-pacchetto dopo <pid> <riapri 0|1> <cartella> <versione> <tipo> <file> <sha256>     come utente
+#       aspetta che il programma <pid> sia chiuso, poi fa chiedere la password al sistema (pkexec) e rilancia questo file
+#       come root. In <cartella>/esito scrive «<versione> <codice>».
+#   aggiorna-pacchetto installa <tipo> <file> <sha256>  < pacchetto                             come root
+#       copia il pacchetto in una cartella di root, ne ricontrolla lì lo SHA-256 e lo installa: dopo il controllo
+#       nessun altro programma può cambiarlo.
+#   tipo: apt dnf zypper pacman slackware
+#
+# Codici: 0 fatto, 10 SHA-256 sbagliato, 11 gestore dei pacchetti occupato, 12 richiesta non valida, 13 programma aperto,
+#         14 disco; 126 annullato e 127 permesso non concesso (di pkexec); gli altri sono del gestore dei pacchetti.
+# GPL-3.0-or-later.
+set -u
+qui="$(cd "$(dirname "$0")" && pwd -P)"
+io="$qui/$(basename "$0")"
+
+aperto() { [ -n "$(find /proc -maxdepth 2 -name exe -lname "$qui/YA-CONTEST*" 2>/dev/null)" ]; }
+
+# aspetta <secondi> <comando>: vero appena il comando diventa falso
+aspetta() {
+  n="$1"; shift
+  while "$@"; do
+    [ "$n" -gt 0 ] || return 1
+    n=$((n - 1)); sleep 1
+  done
+}
+
+pacman_occupato() { [ -e /var/lib/pacman/db.lck ]; }
+
+installa() {
+  [ $# = 3 ] || exit 12
+  tipo="$1"; nome="$2"; sha="$3"
+  LC_ALL=C; export LC_ALL
+  [ "$(id -u)" != 0 ] || { PATH=/usr/sbin:/usr/bin:/sbin:/bin; export PATH; }
+  case "$nome" in *[!A-Za-z0-9._-]*) exit 12 ;; ya-contest[_-]*) ;; *) exit 12 ;; esac
+  case "$sha" in *[!0-9a-f]*) exit 12 ;; esac
+  [ ${#sha} = 64 ] || exit 12
+  case "$tipo" in apt|dnf|zypper|pacman|slackware) ;; *) exit 12 ;; esac
+
+  umask 077
+  t="$(mktemp -d /var/tmp/ya-contest.XXXXXXXX)" || exit 14
+  trap 'rm -rf "$t"' EXIT
+  trap 'exit 15' INT TERM
+  f="$t/$nome"
+  cat > "$f" || exit 14
+  exec < /dev/null
+  [ "$(sha256sum < "$f" | cut -d' ' -f1)" = "$sha" ] || exit 10
+  chmod 755 "$t" && chmod 644 "$f"   # apt e pacman leggono anche con un utente senza privilegi; scrivere può solo root
+
+  # se intanto il programma è stato riaperto non si tocca niente (il modulo VHF può chiudersi qualche secondo dopo)
+  aspetta 20 aperto || exit 13
+
+  case "$tipo" in
+    apt) DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 \
+           apt-get -y --no-remove -o DPkg::Lock::Timeout=120 install "$f" ;;
+    dnf) dnf -y install "$f" ;;
+    zypper)   # il pacchetto non è firmato: vale lo SHA-256 appena controllato. 102, 103 e 106: installato, con un'avvertenza
+         ZYPP_LOCK_TIMEOUT=120 zypper --non-interactive install --allow-unsigned-rpm "$f"
+         e=$?; case $e in 102|103|106) e=0 ;; 7) e=11 ;; esac; return $e ;;
+    pacman) aspetta 120 pacman_occupato || exit 11
+         pacman -U --noconfirm "$f" ;;
+    slackware) upgradepkg "$f" ;;
+  esac
+}
+
+dopo() {
+  [ $# = 7 ] || exit 12
+  pid="$1"; riapri="$2"; cart="$3"; ver="$4"; tipo="$5"; nome="$6"; sha="$7"
+  trap '' HUP   # se si chiude il terminale da cui era partito il programma, l'installazione non si interrompe a metà
+  while kill -0 "$pid" 2>/dev/null; do sleep 1; done
+  if [ "$(id -u)" = 0 ]; then set -- "$io"; else set -- pkexec --disable-internal-agent "$io"; fi
+  e=0
+  "$@" installa "$tipo" "$nome" "$sha" < "$cart/$ver/$nome" > "$cart/registro.txt" 2>&1 || e=$?
+  echo "$ver $e" > "$cart/esito.nuovo" && mv -f "$cart/esito.nuovo" "$cart/esito"
+  # riaperto in ogni caso: se non è riuscito c'è ancora la versione di prima, che dice perché
+  [ "$riapri" != 1 ] || nohup "$qui/YA-CONTEST" > /dev/null 2>&1 < /dev/null &
+}
+
+# tutto in funzioni: la shell ha già letto l'intero file quando il pacchetto nuovo lo sostituisce
+main() {
+  modo="${1:-}"; [ $# = 0 ] || shift
+  case "$modo" in
+    dopo) dopo "$@" ;;
+    installa) installa "$@" ;;
+    *) exit 12 ;;
+  esac
+  exit
+}
+main "$@"

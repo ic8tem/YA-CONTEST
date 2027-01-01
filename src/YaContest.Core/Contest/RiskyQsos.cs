@@ -33,12 +33,13 @@ public static class RiskyQsos
     /// </summary>
     public static int? ExpectedZone(string call, bool cq, CtyDat? cty, IReadOnlyDictionary<string, string>? history, out string source)
     {
+        var m = cty?.Lookup(call);
+        if (m != null && (cq ? m.MyCq : m.MyItu)) { source = "mie eccezioni"; return cq ? m.CqZone : m.ItuZone; }
         source = "";
         if (history != null)
             foreach (var k in cq ? CqKeys : ItuKeys)
                 foreach (var kv in history)
                     if (kv.Key.Equals(k, StringComparison.OrdinalIgnoreCase) && int.TryParse(kv.Value, out var hz) && hz > 0) { source = "call history"; return hz; }
-        var m = cty?.Lookup(call);
         if (m == null || MultiZone.Contains(m.Entity.MainPrefix) || !cq && MultiZoneItu.Contains(m.Entity.MainPrefix)) return null;
         source = "cty.dat";
         int z = cq ? m.CqZone : m.ItuZone;
@@ -60,10 +61,12 @@ public static class RiskyQsos
     /// <paramref name="inScp"/>: il nominativo è in MASTER.SCP/Master.dta; null = nessuna banca dati caricata (allora gli
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
     /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
-    /// es. sezione UBA non in elenco).
+    /// es. sezione UBA non in elenco). <paramref name="unknownCountry"/>: nominativi che cty.dat non conosce; <paramref name="variants"/>:
+    /// stessa stazione collegata con e senza /P, /QRP, /M, /A.
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
-        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null)
+        Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null,
+        bool unknownCountry = true, bool variants = true)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -71,6 +74,7 @@ public static class RiskyQsos
         var scpCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         // scambi che una stazione manda uguali per tutto il contest: zona, provincia, isola, locatore…
         var usual = Usual(engine, valid);
+        var sameBase = !variants ? null : valid.GroupBy(q => CallVariants.Base(q.Call)).Where(g => g.Select(q => q.Call.Trim().ToUpperInvariant()).Distinct().Count() > 1).ToDictionary(g => g.Key, g => g.ToList());
         foreach (var q in valid)
         {
             var call = q.Call.Trim().ToUpperInvariant();
@@ -78,6 +82,9 @@ public static class RiskyQsos
             if (q.NoCat) reasons.Add(NoCatReason);
             if (q.TxForbidden) reasons.Add("registrato mentre la regola vietava di trasmettere: controlla i cambi di banda");
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
+            if (unknownCountry && engine.IsUnknownCountry(call)) reasons.Add("paese sconosciuto: controlla il nominativo");
+            if (sameBase != null && sameBase.TryGetValue(CallVariants.Base(call), out var twins) && engine.WorkedVariant(q, twins) is { } twin)
+                reasons.Add($"collegato anche come {twin.Call} alle {twin.TimeUtc:HH:mm}");
             int n = times[call];
             bool? known = null;
             if (inScp != null)
@@ -121,7 +128,7 @@ public static class RiskyQsos
             // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
             if (engine.SectionMismatch(q) is { } sm)
                 reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
-            if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
+            if (lists != null) reasons.AddRange(OffListWarnings(engine, call, q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         // un doppio fatto col CAT perso può essere un QSO buono sulla banda sbagliata
@@ -177,10 +184,31 @@ public static class RiskyQsos
         {
             var f = fields[i];
             var v = (vals[i] ?? "").Trim().ToUpperInvariant();
-            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v)) continue;
+            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v) || lists.IsValid(f.List, f.Canonical(v))) continue;
             res.Add($"{OffListNoun(f)} {v} non in elenco");
         }
         return res;
+    }
+
+    /// <summary>
+    /// Come sopra, per una stazione del contest. Non si avvisa per i valori che il contest conta pur non essendo nell'elenco
+    /// (QSO party: l'elenco ha le contee, stati, province e sezioni stanno nella regola del moltiplicatore), per «DX» o il prefisso del
+    /// paese mandati da fuori USA e Canada, né per il numero al posto dello stato (ARRL 10 m: ha già il suo avviso).
+    /// </summary>
+    public static List<string> OffListWarnings(ScoringEngine engine, string call, string[] vals, YaContest.Core.Data.ValueLists lists)
+    {
+        var fields = engine.FieldsFor(call, vals);
+        if (!fields.Any(f => f.ListWarnOnly)) return new();
+        var country = engine.Cty?.Lookup(call)?.Entity.MainPrefix ?? "";
+        var check = vals.ToArray();
+        for (int i = 0; i < fields.Count && i < check.Length; i++)
+        {
+            var f = fields[i];
+            var v = f.Canonical(check[i]);
+            if (country is not ("K" or "VE" or "") && (v == "DX" || v == country) || engine.IsMixedExchangeValue(f.Kind, v)
+                || new[] { "us_states", "ve_provinces", "arrl_sections" }.Any(l => lists.IsValid(l, v)) && engine.Def.Mults.Any(m => m.Regex != null && m.Source == "rcvd:" + f.Id && System.Text.RegularExpressions.Regex.IsMatch(v, m.Regex))) check[i] = "";
+        }
+        return OffListWarnings(fields, check, lists);
     }
 
     /// <summary>Nome del campo negli avvisi: «sezione» per le sezioni (UBA, ARRL…), altrimenti l'etichetta del campo.</summary>

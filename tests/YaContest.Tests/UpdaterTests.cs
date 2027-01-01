@@ -62,6 +62,205 @@ public class UpdaterTests
     public void Nome_del_pacchetto_per_ogni_sistema(string os, Architecture arch, int net, bool musl, InstallKind kind, string atteso) =>
         Assert.Equal(atteso, Updater.AssetSuffix(kind, Updater.PackageName(os, arch, net, musl)));
 
+    static string Root { get { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; } }
+
+    /// <summary>Tutti i file pubblicati: i nomi veri vengono dalla tabella della release, che il flusso confronta con i pacchetti compilati.</summary>
+    static AppRelease Pubblicati()
+    {
+        var t = File.ReadAllText(Path.Combine(Root, "packaging", "note-release.md")).Replace("VER", "1.0.0");
+        var nomi = System.Text.RegularExpressions.Regex.Matches(t, "@([^@\\s]+)@").Select(m => m.Groups[1].Value)
+            .Concat(new[] { "YA-CONTEST-1.0.0-osx-arm64.zip", "YA-CONTEST-1.0.0-osx-x64.zip" }).Distinct();   // come tools/note-release.py
+        return new AppRelease(new Version(1, 0, 0), "v1.0.0", "", false, "", nomi.Select(n => new ReleaseAsset(n, "u", "s")).ToList());
+    }
+
+    [Theory]
+    [InlineData("win", Architecture.X64, 8, false, InstallKind.WindowsSetup, null, "YA-CONTEST-1.0.0-win-x64-setup.exe")]
+    [InlineData("win", Architecture.X64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-win-x64.zip")]
+    [InlineData("win", Architecture.X86, 8, false, InstallKind.WindowsSetup, null, "YA-CONTEST-1.0.0-win-x86-setup.exe")]
+    [InlineData("win", Architecture.X86, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-win-x86.zip")]
+    [InlineData("win", Architecture.Arm64, 8, false, InstallKind.WindowsSetup, null, "YA-CONTEST-1.0.0-win-arm64-setup.exe")]
+    [InlineData("win", Architecture.Arm64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-win-arm64.zip")]
+    [InlineData("win", Architecture.X64, 6, false, InstallKind.WindowsSetup, null, "YA-CONTEST-1.0.0-win7-x64-setup.exe")]
+    [InlineData("win", Architecture.X64, 6, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-win7-x64.zip")]
+    [InlineData("win", Architecture.X86, 6, false, InstallKind.WindowsSetup, null, "YA-CONTEST-1.0.0-win7-x86-setup.exe")]
+    [InlineData("win", Architecture.X86, 6, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-win7-x86.zip")]
+    [InlineData("osx", Architecture.Arm64, 8, false, InstallKind.MacApp, null, "YA-CONTEST-1.0.0-mac-apple-silicon-app.zip")]
+    [InlineData("osx", Architecture.Arm64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-osx-arm64.zip")]
+    [InlineData("osx", Architecture.X64, 8, false, InstallKind.MacApp, null, "YA-CONTEST-1.0.0-mac-intel-app.zip")]
+    [InlineData("osx", Architecture.X64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-osx-x64.zip")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-linux-x64.tar.gz")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-linux-arm64.tar.gz")]
+    [InlineData("linux", Architecture.Arm, 8, false, InstallKind.Folder, null, "YA-CONTEST-1.0.0-linux-armv7l.tar.gz")]
+    [InlineData("linux", Architecture.X64, 8, true, InstallKind.Folder, null, "YA-CONTEST-1.0.0-alpine-x64.tar.gz")]
+    [InlineData("linux", Architecture.Arm64, 8, true, InstallKind.Folder, null, "YA-CONTEST-1.0.0-alpine-arm64.tar.gz")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.AppImage, null, "YA-CONTEST-1.0.0-x86_64.AppImage")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.AppImage, null, "YA-CONTEST-1.0.0-aarch64.AppImage")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Apt, "apt", "ya-contest_1.0.0_amd64.deb")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Apt, "apt", "ya-contest_1.0.0_arm64.deb")]
+    [InlineData("linux", Architecture.Arm, 8, false, InstallKind.Apt, "apt", "ya-contest_1.0.0_armhf.deb")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Package, "dnf", "ya-contest-1.0.0.x86_64.rpm")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Package, "zypper", "ya-contest-1.0.0.x86_64.rpm")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Package, "dnf", "ya-contest-1.0.0.aarch64.rpm")]
+    [InlineData("linux", Architecture.Arm, 8, false, InstallKind.Package, "zypper", "ya-contest-1.0.0.armv7hl.rpm")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Package, "pacman", "ya-contest-1.0.0-1-x86_64.pkg.tar.zst")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Package, "pacman", "ya-contest-1.0.0-1-aarch64.pkg.tar.zst")]
+    [InlineData("linux", Architecture.X64, 8, false, InstallKind.Package, "slackware", "ya-contest-1.0.0-x86_64-1_ic8tem.txz")]
+    [InlineData("linux", Architecture.Arm64, 8, false, InstallKind.Package, "slackware", "ya-contest-1.0.0-aarch64-1_ic8tem.txz")]
+    public void Ogni_sistema_trova_il_suo_file_fra_quelli_pubblicati(string os, Architecture arch, int net, bool musl, InstallKind kind, string? manager, string atteso)
+    {
+        var nome = Updater.PackageName(os, arch, net, musl);
+        var suffix = Updater.IsPackage(kind) ? Updater.PackageSuffix(manager, nome) : Updater.AssetSuffix(kind, nome);
+        Assert.Equal(atteso, Assert.Single(Pubblicati().Assets, a => a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)).Name);
+        Assert.Equal(atteso, Pubblicati().Asset(suffix)!.Name);
+    }
+
+    [Fact]
+    public void Ogni_file_pubblicato_serve_a_qualcuno()
+    {
+        // restano fuori solo i .dmg (prima installazione) e le impronte
+        var cercati = GetType().GetMethod(nameof(Ogni_sistema_trova_il_suo_file_fra_quelli_pubblicati))!
+            .GetCustomAttributes(typeof(InlineDataAttribute), false).Cast<InlineDataAttribute>().Select(a => (string)a.GetData(null!).Single()[6]).ToHashSet();
+        Assert.Equal(new[] { "SHA256SUMS.txt", "YA-CONTEST-1.0.0-mac-apple-silicon.dmg", "YA-CONTEST-1.0.0-mac-intel.dmg" },
+            Pubblicati().Assets.Select(a => a.Name).Where(n => !cercati.Contains(n)).OrderBy(n => n, StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void Senza_pacchetto_per_il_sistema_non_si_prende_un_file_a_caso()
+    {
+        Assert.Equal("", Updater.PackageSuffix("pacman", "linux-armv7l"));
+        Assert.Equal("", Updater.PackageSuffix("dnf", "alpine-x64"));
+        Assert.Equal("", Updater.PackageSuffix(null, "linux-x64"));
+        Assert.Null(Pubblicati().Asset(""));
+    }
+
+    [Theory]
+    // distribuzione (ID e ID_LIKE veri di /etc/os-release), segno del pacchetto, comandi presenti
+    [InlineData("ID=debian", InstallKind.Apt, "", "apt-get", "apt")]
+    [InlineData("ID=ubuntu\nID_LIKE=debian", InstallKind.Apt, "", "apt-get", "apt")]
+    [InlineData("ID=linuxmint\nID_LIKE=\"ubuntu debian\"", InstallKind.Apt, "", "apt-get", "apt")]
+    [InlineData("ID=raspbian\nID_LIKE=debian", InstallKind.Apt, "", "apt-get", "apt")]
+    [InlineData("NAME=\"Fedora Linux\"\nID=fedora\nVERSION_ID=43", InstallKind.Package, ".rpm", "dnf", "dnf")]
+    [InlineData("ID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"", InstallKind.Package, ".rpm", "dnf", "dnf")]
+    [InlineData("ID=\"opensuse-tumbleweed\"\nID_LIKE=\"opensuse suse\"", InstallKind.Package, ".rpm", "zypper dnf", "zypper")]
+    [InlineData("ID=\"opensuse-leap\"\nID_LIKE=\"suse opensuse\"", InstallKind.Package, ".rpm", "zypper", "zypper")]
+    [InlineData("ID=arch", InstallKind.Package, "Arch", "pacman", "pacman")]
+    [InlineData("ID=manjaro\nID_LIKE=arch", InstallKind.Package, "Arch", "pacman", "pacman")]
+    [InlineData("ID=endeavouros\nID_LIKE=arch", InstallKind.Package, "Arch", "pacman", "pacman")]
+    [InlineData("ID=slackware", InstallKind.Package, "Slackware", "upgradepkg", "slackware")]
+    // segno mancante: decide la distribuzione
+    [InlineData("ID=fedora", InstallKind.Package, "", "dnf", "dnf")]
+    [InlineData("ID=cachyos\nID_LIKE=arch", InstallKind.Package, "", "pacman", "pacman")]
+    // distribuzione sconosciuta: decide il segno
+    [InlineData("", InstallKind.Package, "Slackware", "upgradepkg", "slackware")]
+    // non si sa usare: resta la pagina della release
+    [InlineData("ID=fedora", InstallKind.Package, ".rpm", "rpm", null)]
+    [InlineData("ID=nixos", InstallKind.Package, "", "nix", null)]
+    public void Gestore_dei_pacchetti_per_distribuzione(string osRelease, InstallKind kind, string segno, string comandi, string? atteso)
+    {
+        bool Has(string c) => comandi.Split(' ').Contains(c);
+        var marker = segno.Length > 0 ? $"Installato con un pacchetto {segno}: si aggiorna alla chiusura del programma." : "";
+        Assert.Equal(atteso, Updater.LinuxManager(kind, marker, osRelease, Has));
+        Assert.Null(Updater.LinuxManager(kind, marker, osRelease, Has, immutable: true));
+    }
+
+    [Theory]
+    [InlineData("make-rpm.sh", ".rpm")]
+    [InlineData("make-arch.sh", "Arch")]
+    [InlineData("make-txz.sh", "Slackware")]
+    public void Il_segno_scritto_dai_pacchetti_e_quello_che_il_programma_legge(string file, string parola) =>
+        Assert.Contains($"echo \"Installato con un pacchetto {parola}: ", File.ReadAllText(Path.Combine(Root, "packaging", "linux", file)));
+
+    [Theory]
+    [InlineData("apt", "sudo apt-get install /h/a.deb")]
+    [InlineData("dnf", "sudo dnf install /h/a.deb")]
+    [InlineData("zypper", "sudo zypper install --allow-unsigned-rpm /h/a.deb")]
+    [InlineData("pacman", "sudo pacman -U /h/a.deb")]
+    [InlineData("slackware", "sudo upgradepkg /h/a.deb")]
+    public void Comando_a_mano(string manager, string atteso)
+    {
+        Assert.Equal(atteso, Updater.ManualCommand(manager, "/h/a.deb"));
+        Assert.EndsWith("'/h/l'\\''altra casa/a.deb'", Updater.ManualCommand(manager, "/h/l'altra casa/a.deb"));
+    }
+
+    [Fact]
+    public void Argomenti_dell_installazione_uno_per_voce() =>
+        Assert.Equal(new[] { "/opt/ya-contest/aggiorna-pacchetto", "dopo", "42", "1", "/home/a b/c", "1.0.0", "apt", "ya-contest_1.0.0_amd64.deb", "ab" },
+            Updater.PackageInstallArgs("/opt/ya-contest/aggiorna-pacchetto", 42, true, "/home/a b/c", new Version(1, 0, 0), "apt", "ya-contest_1.0.0_amd64.deb", "ab"));
+
+    [Fact]
+    public void Esito_annullato_detto_una_volta_e_non_riproposto()
+    {
+        var o = PackageOutcome.Parse("1.0.0 126\n")!;
+        Assert.Equal((new Version(1, 0, 0), 126, false, false), (o.Version, o.Code, o.Told, o.Retry));
+        Assert.Contains("annullata", o.Reason);
+        Assert.Equal("1.0.0 126 detto", (o with { Told = true }).ToString());
+        Assert.True(PackageOutcome.Parse("1.0.0 126 detto")!.Told);
+        Assert.True(PackageOutcome.Parse("1.0.0 13")!.Retry);   // programma riaperto: nessuno ha detto di no
+        Assert.Null(PackageOutcome.Parse(""));
+        Assert.Null(PackageOutcome.Parse("x y"));
+    }
+
+    [Fact]
+    public void Copione_dei_pacchetti_con_comandi_finti()
+    {
+        // comandi finti in testa a PATH; come root il copione usa quelli veri, quindi non si prova
+        if (!OperatingSystem.IsLinux() || Environment.UserName == "root") return;
+        var d = Directory.CreateTempSubdirectory("ya-pac-").FullName;
+        try
+        {
+            string bin = Path.Combine(d, "bin"), app = Path.Combine(d, "app"), cart = Path.Combine(d, "scaricati con spazio"), nome = "ya-contest_1.0.0_amd64.deb";
+            var pacchetto = Path.Combine(cart, "1.0.0", nome);
+            foreach (var x in new[] { bin, app, Path.GetDirectoryName(pacchetto)! }) Updater.CreatePrivate(x);
+            Assert.Equal((UnixFileMode)448, File.GetUnixFileMode(bin));   // 0700
+            File.WriteAllText(pacchetto, "pacchetto");
+            void Exe(string f, string testo) { File.WriteAllText(f, "#!/bin/sh\n" + testo + "\n"); File.SetUnixFileMode(f, (UnixFileMode)448); }
+            var copione = Path.Combine(app, "aggiorna-pacchetto");
+            File.WriteAllText(copione, File.ReadAllText(Path.Combine(Root, "packaging", "linux", "aggiorna-pacchetto")).Replace("\r", ""));
+            File.SetUnixFileMode(copione, (UnixFileMode)448);
+            string riga = Path.Combine(d, "riga");
+            foreach (var g in new[] { "apt-get", "dnf", "zypper", "upgradepkg" }) Exe(Path.Combine(bin, g), $"echo \"{g} $*\" >'{riga}'; eval f=\\${{$#}}; cat \"$f\" >>'{riga}'");
+            string pkexec = Path.Combine(bin, "pkexec");
+            string sha = Updater.Sha256Of(pacchetto);
+            using var finito = Process.Start(new ProcessStartInfo("/bin/true") { UseShellExecute = false })!;
+            finito.WaitForExit();
+
+            PackageOutcome Prova(string manager, string impronta)
+            {
+                File.Delete(riga);
+                var psi = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
+                psi.Environment["PATH"] = bin + ":" + Environment.GetEnvironmentVariable("PATH");
+                foreach (var a in Updater.PackageInstallArgs(copione, finito.Id, false, cart, new Version(1, 0, 0), manager, nome, impronta)) psi.ArgumentList.Add(a);
+                using var p = Process.Start(psi)!;
+                Assert.True(p.WaitForExit(30000));
+                return PackageOutcome.Parse(File.ReadAllText(Path.Combine(cart, "esito")))!;
+            }
+
+            Exe(pkexec, "[ \"$1\" = --disable-internal-agent ] || exit 99; shift; exec \"$@\"");
+            foreach (var (m, inizio) in new[]
+            {
+                ("apt", "apt-get -y --no-remove -o DPkg::Lock::Timeout=120 install /var/tmp/ya-contest."), ("dnf", "dnf -y install /var/tmp/ya-contest."),
+                ("zypper", "zypper --non-interactive install --allow-unsigned-rpm /var/tmp/ya-contest."), ("slackware", "upgradepkg /var/tmp/ya-contest."),
+            })
+            {
+                Assert.Equal(0, Prova(m, sha).Code);
+                Assert.StartsWith(inizio, File.ReadAllText(riga));
+                Assert.EndsWith("/" + nome + "\npacchetto", File.ReadAllText(riga));
+            }
+            Assert.Equal(10, Prova("apt", new string('0', 64)).Code);   // file cambiato dopo il controllo del programma
+            Assert.False(File.Exists(riga));
+            Assert.Equal(12, Prova("rm", sha).Code);
+            Exe(Path.Combine(bin, "apt-get"), "exit 100");   // gestore occupato o errore: il codice passa com'è
+            Assert.Equal(100, Prova("apt", sha).Code);
+            Exe(pkexec, "exit 126");   // annullato dall'utente
+            Assert.Equal(126, Prova("dnf", sha).Code);
+            Assert.False(File.Exists(riga));
+            Exe(pkexec, "exit 127");   // niente finestra della password
+            Assert.Equal(127, Prova("dnf", sha).Code);
+            Assert.True(File.Exists(pacchetto));   // resta per il comando a mano
+        }
+        finally { Directory.Delete(d, true); }
+    }
+
     [Fact]
     public void App_di_macOS_riconosciuta()
     {

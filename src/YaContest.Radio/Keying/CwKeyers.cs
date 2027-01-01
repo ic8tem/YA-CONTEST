@@ -26,6 +26,8 @@ public interface ICwKeyer : IDisposable
     /// Si ferma prima con <paramref name="ct"/> o <see cref="Abort"/>.
     /// </summary>
     Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct) => Task.FromResult(false);
+    /// <summary>Rilascio del tasto che si ripete finché non riesce; null = questo keyer non ha un tasto suo che possa restare giù.</summary>
+    ReleaseRetry? Retry => null;
 }
 
 /// <summary>
@@ -48,6 +50,12 @@ public sealed class SerialLineCwKeyer : ICwKeyer
         if (keyLine == PortLine.None) throw new ArgumentException("scegli DTR o RTS per il CW");
         _port = port; _line = keyLine; _ptt = ptt;
         _claim = port.ClaimLine(keyLine, "CW");
+        Retry = new ReleaseRetry(again =>
+        {
+            if (again) return PttController.SetLineAgain(_port, _line, Invert);
+            PttController.SetLine(_port, _line, Invert);
+            return Task.CompletedTask;
+        });
         _thread = new Thread(Run) { IsBackground = true, Priority = ThreadPriority.Highest, Name = "YaContest CW " + port.Name };
         _thread.Start();
     }
@@ -77,9 +85,13 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     {
         _abort = true;
         while (_q.TryTake(out var j)) j.Done.TrySetResult(false);
-        Key(false);
+        if (IsSending) Retry.Request(); else if (Retry.Pending) Retry.Now(); else Key(false);
         _ptt?.ForceOff();
     }
+
+    /// <summary>Tasto su alla fine della trasmissione: se la porta è persa si ritenta.</summary>
+    public ReleaseRetry Retry { get; }
+    void Starting() { if (Retry.Started() is { } f) try { f.Wait(Retry.WaitMs); } catch { } }
 
     void Key(bool down) { try { _port.SetLine(_line, down ^ Invert); } catch { } }
 
@@ -90,6 +102,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
         bool pttUp = false;
         try
         {
+            Starting();
             if (_ptt != null) { _ptt.On(); pttUp = true; await Task.Delay(30, CancellationToken.None).ConfigureAwait(false); }
             Key(true);
             try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
@@ -97,7 +110,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
         }
         finally
         {
-            Key(false);
+            Retry.Request();
             if (pttUp) { try { _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
             IsSending = false; SendingChanged?.Invoke(false);
         }
@@ -114,6 +127,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
             bool pttUp = false;
             try
             {
+                Starting();
                 if (_ptt != null && !_abort) { _ptt.On(); pttUp = true; }
                 var current = job;
                 while (true)
@@ -128,7 +142,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
             catch (Exception) { job.Done.TrySetResult(false); }
             finally
             {
-                Key(false);
+                Retry.Request();
                 if (pttUp) { try { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
                 SetSending(false);
             }
@@ -174,6 +188,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
         _disposed = true;
         _q.CompleteAdding();
         _thread.Join(2000);
+        Retry.Dispose();
         _claim.Dispose();
     }
 }

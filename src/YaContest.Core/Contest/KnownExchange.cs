@@ -62,7 +62,7 @@ public sealed class KnownExchange
             var f = fields[i];
             bool cq = f.Kind == "cqzone", zone = cq || f.Kind == "ituzone";
             if (f.Kind is "rst" or "serial" or "iota" || zone && zoneOnly) { res[i] = ""; continue; }
-            if (fromLog(f) is { Length: > 0 } v && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false)) res[i] = v;
+            if (fromLog(f) is { Length: > 0 } v && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false || valid(f.List!, f.Canonical(v)))) res[i] = v;
             else if (zone) res[i] = EntryLine.ProposedZone(call, cq, cty, history) is > 0 and var z ? z.ToString() : "";
             if (EntryLine.SendsSociety(f, call) && res[i].All(char.IsDigit)) res[i] = "";   // DA0HQ manda la sigla, non la zona
         }

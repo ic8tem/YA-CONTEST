@@ -192,7 +192,9 @@ public sealed class CrossCheck
             var f = fields[i];
             if (f.Kind == "rst" || got[i].Length == 0 && f.Optional) continue;
             // stesso posto, oppure ovunque nello scambio (campi facoltativi saltati)
-            if (i < sent.Length && Same(f.Kind, got[i], sent[i]) || sent.Any(x => Same(f.Kind, got[i], x))) continue;
+            // (sigle equivalenti nel contest, es. NF e NL: la stessa cosa)
+            var mine = f.Canonical(got[i]);
+            if (i < sent.Length && Same(f.Kind, mine, f.Canonical(sent[i])) || sent.Any(x => Same(f.Kind, mine, f.Canonical(x)))) continue;
             var tx = fields.Count == sent.Length ? sent[i] : string.Join(" ", sent.Skip(1));
             // gli zeri davanti ai numeri non sono caratteri copiati male
             if (fields.Count == sent.Length) wrong.Add((Bare(sent[i]), Bare(got[i])));

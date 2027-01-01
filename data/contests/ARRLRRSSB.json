@@ -50,10 +50,17 @@
    {
     "id": "qth",
     "kind": "state",
+    "label": "Stato/Prov.",
+    "list": "arrl_rookie",
+    "listWarnOnly": true,
     "same": {
-     "NL": "NF"
-    },
-    "label": "Stato/Prov."
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ]
  },
@@ -76,7 +83,8 @@
    "id": "qth",
    "source": "rcvd:qth",
    "per": "contest",
-   "label": "Stato/Prov./DX"
+   "label": "Stato/Prov./DX",
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|XE1|XE2|XE3|XF1|XF4|DX)$"
   }
  ],
  "score": "pointsTimesMults",

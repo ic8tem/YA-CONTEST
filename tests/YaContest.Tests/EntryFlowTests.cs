@@ -365,4 +365,13 @@ public class EntryFlowTests
         After(new[] { "DL1ABC", "599", "14K1AR" }, true); Assert.Empty(s.Calls);                         // «TU NOW OK2XYZ» è già in aria
         s.Add("OK2XYZ", 14025); After(line, false); Assert.Empty(s.Calls);                               // niente di scritto: il primo in attesa
     }
+
+    [Fact]
+    public void Prossimo_nominativo_scritto_nel_progressivo_resta_intero()
+    {
+        string Type(string field, string keys, bool ahead) { foreach (var c in keys) field = EntryLine.SerialTyped(field + c, true, ahead); return field; }
+        var line = new[] { "DL1ABC", "599", "14" };
+        Assert.Equal("OK1ABC", EntryLine.TypedAhead(line, new[] { "DL1ABC", "599", Type("14", "OK1ABC", true) }));
+        Assert.Equal("009", Type("", "TTN", false)); Assert.Equal("TTN", EntryLine.SerialTyped("TTN", false, false));
+    }
 }

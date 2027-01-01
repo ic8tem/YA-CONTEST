@@ -1549,8 +1549,8 @@ public sealed partial class MainWindow : Window
                 {
                     // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
                     var t = tb.Text ?? "";
-                    if (!_s.CutNumbers || t.Length == 0 || t.All(char.IsDigit)) return;
-                    var n = ScoringEngine.CutNumbers(t);
+                    if (t.Length == 0 || t.All(char.IsDigit)) return;
+                    var n = EntryLine.SerialTyped(t, _s.CutNumbers, _txWait);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
             tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };

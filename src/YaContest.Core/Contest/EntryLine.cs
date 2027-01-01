@@ -57,6 +57,12 @@ public static class EntryLine
     }
 
     /// <summary>
+    /// Registrato il QSO, nel campo va il primo in attesa? Non se l'operatore ha già scritto il prossimo (<paramref name="ahead"/>, da
+    /// <see cref="TypedAhead"/>); ma se il messaggio ha già chiamato il primo in attesa («TU NOW»), tocca a lui.
+    /// </summary>
+    public static bool TakesWaiting(string? ahead, bool called) => ahead != null && (ahead.Length == 0 || called);
+
+    /// <summary>
     /// Quello che si è scritto mentre il messaggio finale stava partendo: se è cambiato un campo solo, è l'inizio del prossimo nominativo
     /// (in coda a quello che c'era, o al suo posto se era selezionato). "" se niente è cambiato, null se la riga è di un'altra stazione.
     /// </summary>

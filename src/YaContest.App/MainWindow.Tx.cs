@@ -21,7 +21,8 @@ public partial class MainWindow
     /// WAV, tasto a mano): si registra subito. <paramref name="force"/>, Ctrl+Invio: si registra comunque.
     /// </summary>
     /// <param name="logged">Dopo la registrazione, se nel frattempo la riga non è di un'altra stazione.</param>
-    void SendThenLog(Func<TxAttempt?> send, bool force = false, Action? logged = null)
+    /// <param name="called">Il messaggio chiama già il primo in attesa («TU NOW»): nel campo va lui, e in attesa quello scritto intanto.</param>
+    void SendThenLog(Func<TxAttempt?> send, bool force = false, Action? logged = null, bool called = false)
     {
         if (_txWait || _session is not { } s) return;
         var call = EntryCall; var q = Candidate(); var line = LineNow();   // com'è adesso: mentre si aspetta si può già scrivere il prossimo
@@ -31,9 +32,13 @@ public partial class MainWindow
         void Log()
         {
             var ahead = EntryLine.TypedAhead(line, LineNow());
-            LogNow(q, keep: ahead == null);
+            LogNow(q, keep: ahead == null, waiting: EntryLine.TakesWaiting(ahead, called));
             if (ahead != null) logged?.Invoke();
-            if (ahead is { Length: > 0 } && EntryCall.Length == 0) { _call.Text = ahead; _call.CaretIndex = ahead.Length; }
+            if (ahead is { Length: > 0 })
+            {
+                if (EntryCall.Length == 0) { _call.Text = ahead; _call.CaretIndex = ahead.Length; }
+                else if (!EntryLine.SameStation(ahead, EntryCall)) StackAdd(ahead.Trim().ToUpperInvariant());
+            }
             ShowEsm();
             if (tx != null) _ = tx.Ended.ContinueWith(_ => { if (tx.AfterLog(call) is { } m) Toast(m); }, TaskScheduler.Default);
         }

@@ -352,4 +352,17 @@ public class EntryFlowTests
         q = Two(); Assert.Equal("Modo cambiato", q.Check(14025, mode == Mode.CW ? Mode.SSB : Mode.CW, true)); Assert.Equal(0, q.Count);
         q = Two(); Assert.Equal("S&P", q.Check(14025, mode, false)); Assert.Equal(0, q.Count);
     }
+
+    // ------------------------------------------------------------------ prossimo già scritto e nominativi in attesa
+    [Fact]
+    public void Il_prossimo_gia_scritto_va_nel_campo_e_chi_aspetta_resta_in_coda()
+    {
+        var line = new[] { "DL1ABC", "599", "14" };
+        var s = new CallStack(); s.Add("OK2XYZ", 14025);
+        void After(string[] now, bool called) { if (EntryLine.TakesWaiting(EntryLine.TypedAhead(line, now), called)) s.Next(); }
+        After(new[] { "DL1ABC", "599", "14K1AR" }, false); Assert.Equal(new[] { "OK2XYZ" }, s.Calls);   // si era già scritto K1AR
+        After(new[] { "K1AR", "599", "15" }, false); Assert.Equal(new[] { "OK2XYZ" }, s.Calls);          // riga di un'altra stazione
+        After(new[] { "DL1ABC", "599", "14K1AR" }, true); Assert.Empty(s.Calls);                         // «TU NOW OK2XYZ» è già in aria
+        s.Add("OK2XYZ", 14025); After(line, false); Assert.Empty(s.Calls);                               // niente di scritto: il primo in attesa
+    }
 }

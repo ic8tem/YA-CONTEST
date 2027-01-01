@@ -154,7 +154,7 @@ public sealed class ScorePanel : UserControl
         sp.Children.Add(_table);
         sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
         sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_overlay); sp.Children.Add(_rate);
-        _overlay.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _overlay.IsVisible = false;
+        _overlay.TextWrapping = _rate.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _overlay.IsVisible = false;
         Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, manualChapter: 3);
     }
 
@@ -181,6 +181,7 @@ public sealed class ScorePanel : UserControl
             var tb = Ui.Text(t, 12, head, head ? "YaMuted" : "YaText", !head);
             tb.Margin = new Thickness(0, 2, 8, 2);
             Grid.SetRow(tb, row); Grid.SetColumn(tb, col); _table.Children.Add(tb);
+            if (row == 0) { tb.Measure(Size.Infinity); _table.ColumnDefinitions[col].MinWidth = tb.DesiredSize.Width - (col == cols - 1 ? 8 : 0); }   // riquadro stretto: l'intestazione si legge intera
         }
         Cell(0, 0, "Banda", true); Cell(0, 1, "QSO", true); Cell(0, 2, "Punti", true);
         for (int i = 0; i < multIds.Count; i++) Cell(0, 3 + i, s.Def.Mults.First(m => m.Id == multIds[i]).Label is { Length: > 0 } l ? l : multIds[i], true);
@@ -203,7 +204,7 @@ public sealed class ScorePanel : UserControl
             Cell(row, avgCol + 1, AvgKm(valid.Where(q => ContestPicker.VhfBands.Contains(q.Band))), true);
         }
         _total.Text = r.Score.ToString("N0");
-        _formula.Text = r.Formula + (r.Dupes > 0 ? $" · {r.Dupes} doppi" : "");
+        _formula.Text = r.Formula + (r.Dupes > 0 ? (r.Dupes == 1 ? " · 1 doppio" : $" · {r.Dupes} doppi") : "");
         var first = s.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow;
         var op = s.Log.Count > 0 ? (s.Log.Max(q => q.TimeUtc) - first) : TimeSpan.Zero;
         _rate.Text = $"Rate ultimi 10 QSO {rate10}/h · ultimi 100 {rate100}/h · durata {(int)op.TotalHours} h {op.Minutes} min";

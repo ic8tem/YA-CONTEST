@@ -14,11 +14,13 @@ public sealed class QsoShare
     readonly Func<IReadOnlyList<Qso>> _local;
     readonly Action<Qso> _add, _update;
     readonly Action<long> _delete, _forgetUndo;
+    readonly Func<bool>? _current;
 
     /// <param name="add">Aggiunge il QSO al log locale e gli dà l'Id.</param>
     /// <param name="forgetUndo">Il QSO con questo Id torna con un numero nuovo: l'annulla non deve più toccarlo.</param>
-    public QsoShare(PeerLog shared, Func<IReadOnlyList<Qso>> local, Action<Qso> add, Action<Qso> update, Action<long> delete, Action<long> forgetUndo)
-    { _shared = shared; _local = local; _add = add; _update = update; _delete = delete; _forgetUndo = forgetUndo; }
+    /// <param name="current">Falso da quando si è aperto un altro log: i QSO ancora in coda non si scrivono più (entrano riaprendo questo).</param>
+    public QsoShare(PeerLog shared, Func<IReadOnlyList<Qso>> local, Action<Qso> add, Action<Qso> update, Action<long> delete, Action<long> forgetUndo, Func<bool>? current = null)
+    { _shared = shared; _local = local; _add = add; _update = update; _delete = delete; _forgetUndo = forgetUndo; _current = current; }
 
     /// <summary>
     /// Prima di accendere il collegamento. I QSO ricevuti che non erano ancora entrati nel log (programma chiuso di colpo, log
@@ -38,11 +40,12 @@ public sealed class QsoShare
 
     Qso? Find(long id) => _local().FirstOrDefault(x => x.Id == id);
 
-    /// <summary>È cambiato il QSO condiviso <paramref name="gid"/>: il log locale prende la sua versione di adesso.</summary>
-    public void Remote(string gid)
+    /// <summary>È cambiato il QSO condiviso <paramref name="gid"/>: il log locale prende la sua versione di adesso. Falso se quel log non è più aperto.</summary>
+    public bool Remote(string gid)
     {
+        if (_current?.Invoke() == false) return false;
         // si guarda lo stato di adesso e non quello del messaggio: nel frattempo il QSO può essere cambiato ancora
-        if (_shared.Get(gid) is not { } r) return;
+        if (_shared.Get(gid) is not { } r) return true;
         var local = _shared.LocalIdOf(gid); var here = local is long l ? Find(l) : null;
         if (r.Deleted || r.Qso is not { } q) { if (here != null) _delete(here.Id); }
         else
@@ -58,5 +61,6 @@ public sealed class QsoShare
             }
         }
         _shared.Settle(gid, r);
+        return true;
     }
 }

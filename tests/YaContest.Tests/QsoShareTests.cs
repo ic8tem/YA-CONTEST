@@ -16,8 +16,8 @@ public class QsoShareTests
     static string Calls(IEnumerable<Qso> log) => string.Join(" ", log.Select(q => q.Call).OrderBy(x => x));
 
     /// <summary>Lo stesso collegamento di AppServices.StartLink.</summary>
-    internal static QsoShare Share(PeerLog log, ContestSession s) => new(log, () => s.Log, q => s.FromNetwork(() => s.Add(q)), q => s.FromNetwork(() => s.Update(q)),
-        id => s.FromNetwork(() => s.Delete(id)), s.ForgetUndo);
+    internal static QsoShare Share(PeerLog log, ContestSession s, Func<bool>? current = null) => new(log, () => s.Log, q => s.FromNetwork(() => s.Add(q)), q => s.FromNetwork(() => s.Update(q)),
+        id => s.FromNetwork(() => s.Delete(id)), s.ForgetUndo, current);
 
     internal static void With(Action<Func<string, ContestSession>, string> test)
     {
@@ -94,6 +94,20 @@ public class QsoShareTests
         foreach (var r in run.Snapshot().OrderBy(r => r.Deleted)) if (l2.Apply(r) is { } c) sh2.Remote(c.Gid);
         Assert.Equal("K1ABC K2ABC", Calls(run.Qsos())); Assert.Equal("K1ABC K2ABC", Calls(s2.Log));
         Assert.Equal("4", s2.Log.Single(x => x.Call == "K1ABC").Exch(1));
+    });
+
+    /// <summary>Si apre un altro log mentre i QSO di una sincronizzazione sono ancora in coda: non finiscono in nessuno dei due, e si ritrovano riaprendo il primo.</summary>
+    [Fact]
+    public void ChangingLogDuringASync_PutsNothingInTheWrongLog() => With((open, _) =>
+    {
+        var run = new PeerLog("RUN"); var queue = new Queue<Action>();
+        var a = open("a.yalog"); var now = a; var l = new PeerLog("PC2"); var sh = Share(l, a, () => ReferenceEquals(now, a)); sh.Start();
+        for (int i = 1; i <= 3; i++) { var q = Q($"K{i}ABC", i); q.Id = i; var c = l.Apply(run.RecordLocal(PeerChangeKind.Added, q, i))!; queue.Enqueue(() => sh.Remote(c.Gid)); }
+        queue.Dequeue()();
+        var b = now = open("b.yalog"); l.Save(a.FilePath + LogBackup.ShareExt);   // StopLink
+        while (queue.Count > 0) queue.Dequeue()();
+        Assert.Empty(b.Log); Assert.Equal("K1ABC", Calls(a.Log)); Assert.False(File.Exists(b.FilePath));
+        Assert.Equal("K1ABC K2ABC K3ABC", Calls(Open(open, "a.yalog").S.Log));
     });
 
     /// <summary>La copia messa al posto del log: i numeri nuovi non si confondono con quelli che la rete conosce già.</summary>

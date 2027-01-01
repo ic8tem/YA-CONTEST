@@ -2177,8 +2177,7 @@ public sealed partial class AppServices : IDisposable
             Safe(() => log.Load(_linkFile));
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
             var share = new YaContest.Core.MultiOp.QsoShare(log, () => session.Log, q => session.FromNetwork(() => session.Add(q)), q => session.FromNetwork(() => session.Update(q)),
-                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo);
-            share.Start();
+                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo, () => ReferenceEquals(_w.Session, session) && ReferenceEquals(_link?.Log, log));
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
@@ -2190,7 +2189,8 @@ public sealed partial class AppServices : IDisposable
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
-            link.QsoChanged += c => Ui(() => ApplyRemote(share, c));
+            share.Start();
+            link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
@@ -2222,13 +2222,11 @@ public sealed partial class AppServices : IDisposable
     }
 
     /// <summary>QSO arrivato da un'altra postazione: nel log locale, senza rimandarlo in rete.</summary>
-    void ApplyRemote(YaContest.Core.MultiOp.QsoShare share, YaContest.Core.MultiOp.PeerQsoChange c)
+    void ApplyRemote(YaContest.Core.MultiOp.PeerLink l, ContestSession s, YaContest.Core.MultiOp.QsoShare share, YaContest.Core.MultiOp.PeerQsoChange c)
     {
-        var s = _w.Session; var l = _link;
-        if (s == null || l == null) return;
         try
         {
-            share.Remote(c.Gid);
+            if (!share.Remote(c.Gid)) return;   // nel frattempo si è aperto un altro log
             if (c.Kind == YaContest.Core.MultiOp.PeerChangeKind.Deleted && s.Log.Count == 0) l.ResetSerials();
             if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
         }

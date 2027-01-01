@@ -72,7 +72,7 @@ public sealed partial class AppServices
     {
         if (Band.FromKHz(khz) is not { } band) return false;
         var now = DateTime.UtcNow;
-        if (_w.SpotsPanel.Spots.Any(x => x.Source != LeftMark && x.Call == call && Math.Abs(x.FreqKHz - khz) < 1 && (now - x.Time).TotalMinutes < 30)) return false;
+        if (_w.SpotsPanel.Spots.Any(x => x.Source != LeftMark && x.Call == call && Math.Abs(x.FreqKHz - khz) < 1 && SpotFresh(x, now))) return false;
         _w.SpotsPanel.Remove(x => x.Source == LeftMark && x.Call == call && Band.FromKHz(x.FreqKHz)?.Name == band.Name);
         _w.SpotsPanel.Add(new SpotItem(Math.Round(khz, 2), call, "", "", now, NormalizeSpotMode(mode.ToString()), LeftMark));
         return true;
@@ -162,8 +162,77 @@ public sealed partial class AppServices
     /// WAE sugli 80 m; "" nei contest senza pesi per banda).</summary>
     public string SpotStatus(SpotItem s, out string weight) => SpotStatus(s, out weight, out _);
 
+    // stato e scritte già calcolati: con l'RBN in banda ci sono centinaia di spot, e ogni calcolo guarda tutto il log
+    readonly record struct LookState(ContestSession? Session, int Log, long Hints, Mode Mode);
+    readonly SpotMemo<SpotItem, LookState, (string Status, string Weight, int? Points)> _spotStatus = new();
+    readonly SpotMemo<SpotItem, LookState, (string? Bust, string Extra)> _spotTexts = new();
+    ContestSession? _lookSession;
+    int _lookLog;
+
+    LookState Looks()
+    {
+        if (!ReferenceEquals(_lookSession, _w.Session))
+        {
+            _spotStatus.Clear(); _spotTexts.Clear();
+            if ((_lookSession = _w.Session) is { } session) session.Changed += () => Interlocked.Increment(ref _lookLog);
+        }
+        return new(_lookSession, Volatile.Read(ref _lookLog), _hintGen, _w.CurrentMode);
+    }
+
+    /// <summary>
+    /// Spot che passano i filtri. Rivalutare tutta la banda dopo un QSO può voler dire centinaia di calcoli: ogni volta se ne fanno per
+    /// 40 ms al massimo, per gli altri vale l'ultimo stato noto (<paramref name="more"/>: c'è ancora da fare, si ridisegna fra poco).
+    /// </summary>
+    internal List<SpotItem> FilterSpots(List<SpotItem> spots, out bool more)
+    {
+        var visible = SpotVisibility(); var state = Looks(); var now = DateTime.UtcNow;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var res = new List<SpotItem>(); more = false;
+        foreach (var s in spots)
+        {
+            bool known = _spotStatus.TryLast(s, state, now, out var v, out var fresh);
+            if (!fresh && sw.ElapsedMilliseconds < 40) { v.Status = SpotStatus(s, out _, out v.Points); known = true; }
+            else if (!fresh) more = true;
+            if (known && visible(s, v.Status, v.Points)) res.Add(s);
+        }
+        return res;
+    }
+
+    /// <summary>È arrivato uno spot: si rivalutano quelli della stessa stazione, e se è già collegata la band map la segue.</summary>
+    internal void NewSpot(SpotItem s)
+    {
+        _spotStatus.Forget(x => x.Call == s.Call); _spotTexts.Forget(x => x.Call == s.Call);
+        NoteWorkedSpot(s);
+    }
+
+    /// <summary>Scritte dello spot per la band map: stato, nominativo probabile («forse …»), riferimento, peso e «UP 2».</summary>
+    internal (string Status, string? Bust, string Extra) SpotText(SpotItem s)
+    {
+        if (s.IsPresence) return ("", null, s.Comment);
+        var st = SpotStatus(s, out var ex, out _);   // WAE: «+4 molt.» al posto di «molt.»
+        var (bust, extra) = _spotTexts.Get(s, Looks(), DateTime.UtcNow, x => (BustedHint(x), SpotExtra(x)));
+        if (extra.Length > 0) ex = ex.Length > 0 ? ex + " · " + extra : extra;
+        if (SplitHintOf(s) is { } up) ex = ex.Length > 0 ? ex + " · " + up.Label : up.Label;   // «UP 2»: dove chiamarla
+        return (st, st == "doppio" ? null : bust, ex);
+    }
+
+    // il segno di una stazione lasciata senza chiamarla resta mezz'ora, qualunque sia la scelta per gli spot
+    TimeSpan SpotKeep(SpotItem s) => s.Source == LeftMark ? TimeSpan.FromMinutes(30) : SpotAge.Keep(SourceOf(s), _s.SpotMinutesPeople, _s.SpotMinutesAuto);
+
+    /// <summary>Lo spot non è ancora scaduto (Impostazioni › Rete › Band map).</summary>
+    public bool SpotFresh(SpotItem s, DateTime now) => now - s.Time < SpotKeep(s);
+
+    /// <summary>Quanto tenerlo in memoria: in VHF almeno un'ora, per l'elenco laterale del panadapter.</summary>
+    internal TimeSpan SpotStays(SpotItem s) => SpotKeep(s) is var k && s.FreqKHz >= 50000 && k < TimeSpan.FromHours(1) ? TimeSpan.FromHours(1) : k;
+
     /// <summary>Come sopra, più i punti che varrebbe il QSO (null se non si sa: beacon, non collegabile, niente contest).</summary>
     public string SpotStatus(SpotItem s, out string weight, out int? points)
+    {
+        (var status, weight, points) = _spotStatus.Get(s, Looks(), DateTime.UtcNow, x => (EvaluateSpot(x, out var w, out var p), w, p));
+        return status;
+    }
+
+    string EvaluateSpot(SpotItem s, out string weight, out int? points)
     {
         weight = ""; points = null;
         if (s.IsPresence) return "";
@@ -216,8 +285,8 @@ public sealed partial class AppServices
         return best;
     }
 
-    /// <summary>Lo spot per <see cref="OneSpot"/>.</summary>
-    internal SpotPlace SpotPlaceOf(SpotItem s) => new(s.FreqKHz, SpotMode(s), s.Time, SourceOf(s), s.IsBeacon, s.IsSkimmer && _skimUnsure.ContainsKey(s.Call));
+    /// <summary>Lo spot per <see cref="OneSpot"/>; il segno di una stazione lasciata non sposta gli spot né viene spostato.</summary>
+    internal SpotPlace SpotPlaceOf(SpotItem s) => new(s.FreqKHz, SpotMode(s), s.Time, SourceOf(s), s.IsBeacon || s.Source == LeftMark, s.IsSkimmer && _skimUnsure.ContainsKey(s.Call));
 
     /// <summary>«forse PY2ABC»: il nominativo spottato è quasi di sicuro sbagliato.</summary>
     bool Suspect(SpotItem s) => _s.BandmapOneSpot && BustedHint(s) is { Length: > 0 };
@@ -227,7 +296,7 @@ public sealed partial class AppServices
     {
         if (QsyBlockedByTx()) return;
         var band = _w.CurrentBand;
-        var list = WithWorked(_w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x) && x.Source != LeftMark), f => Band.FromKHz(f)?.Name == band)
+        var list = WithWorked(_w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && SpotFresh(x, DateTime.UtcNow) && SpotAllowed(x) && x.Source != LeftMark), f => Band.FromKHz(f)?.Name == band)
             .Concat(SsbItems(band)).OrderBy(x => x.FreqKHz).ToList();
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;

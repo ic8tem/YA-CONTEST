@@ -379,6 +379,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool BandmapHideWorked { get; set; }                // già nel log su questa banda e in questo modo
     public bool BandmapOnlyMults { get; set; }
     public int BandmapMinPoints { get; set; }                  // 0 = nessun limite
+    public int SpotMinutesPeople { get; set; } = 30;          // gli spot spariscono solo per età: scritti da persone…
+    public int SpotMinutesAuto { get; set; } = 30;            // …e automatici (RBN, skimmer); da 5 a 240
     public bool BandmapOneSpot { get; set; } = true;           // un posto solo per stazione, banda e modo; spot «forse…» spenti e saltati
     public bool SplitResetOnQsy { get; set; } = true;          // cambiando stazione split e RIT si spengono; «UP 2» sugli spot
     public bool SpotSetsMode { get; set; } = true;             // andando su uno spot la radio prende il suo modo, se è chiaro

@@ -5,8 +5,8 @@ using YaContest.Core.Model;
 namespace YaContest.Core.Contest;
 
 /// <summary>Uno spot da confrontare: Mode come nella band map ("CW", "PH", "DG", "RTTY"…, "" = non si sa); Source da dove viene;
-/// Unsure = nominativo letto con incertezza da uno skimmer.</summary>
-public readonly record struct SpotPlace(double FreqKHz, string Mode, DateTime Time, SpotSource Source, bool Beacon = false, bool Unsure = false);
+/// Fixed = non si sposta (beacon, segni messi dal programma); Unsure = nominativo letto con incertezza da uno skimmer.</summary>
+public readonly record struct SpotPlace(double FreqKHz, string Mode, DateTime Time, SpotSource Source, bool Fixed = false, bool Unsure = false);
 
 public static class OneSpot
 {
@@ -17,7 +17,7 @@ public static class OneSpot
 
     /// <summary>
     /// Spot nuovo della stessa stazione di quelli in <paramref name="old"/>: quali togliere (indici), se metterlo e a che frequenza.
-    /// I beacon non si toccano: sostituiscono solo lo spot sulla loro frequenza.
+    /// I beacon e i segni fissi non si toccano: sostituiscono solo lo spot sulla loro frequenza.
     /// </summary>
     public static (bool Add, double FreqKHz, List<int> Remove) Merge(IReadOnlyList<SpotPlace> old, SpotPlace s)
     {
@@ -31,10 +31,10 @@ public static class OneSpot
                 remove.Add(i);
                 // lo skimmer RTTY dà il mark, gli altri spesso la frequenza letta sulla radio: non si scambiano
                 bool mark = o.Mode == "RTTY" && (o.Source == SpotSource.Skimmer) != (s.Source == SpotSource.Skimmer);
-                if (!o.Beacon && !s.Beacon && !mark && SameMode(o.Mode, s.Mode) && Precision(o) is var p && p > best) { best = p; f = o.FreqKHz; }
+                if (!o.Fixed && !s.Fixed && !mark && SameMode(o.Mode, s.Mode) && Precision(o) is var p && p > best) { best = p; f = o.FreqKHz; }
                 continue;
             }
-            if (o.Beacon || s.Beacon || Band.FromKHz(o.FreqKHz)?.Name != Band.FromKHz(s.FreqKHz)?.Name || !SameMode(o.Mode, s.Mode)) continue;
+            if (o.Fixed || s.Fixed || Band.FromKHz(o.FreqKHz)?.Name != Band.FromKHz(s.FreqKHz)?.Name || !SameMode(o.Mode, s.Mode)) continue;
             if (o.Time - s.Time > Late || s.Unsure && !o.Unsure) return (false, s.FreqKHz, new());
             remove.Add(i);
         }

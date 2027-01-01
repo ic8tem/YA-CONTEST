@@ -321,7 +321,7 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(entry, Dock.Bottom); root.Children.Add(entry);
 
         // log
-        _grid.ItemsSource = _rows;
+        _grid.ItemsSource = _rows; _grid.Classes.Add("log");
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
         BuildLogColumns(null);
         // le righe QTC hanno un colore loro (le righe del DataGrid si riusano: va rimesso anche quello normale)
@@ -1079,9 +1079,9 @@ public sealed partial class MainWindow : Window
     {
         _grid.Columns.Clear();
         void Col(string h, string b, double w) =>
-            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 90 });
+            _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 70 });
         // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
-        Col("UTC", "Time", 86); Col("Banda", "Band", 60); Col("Modo", "Mode", 54); Col("Nominativo", "Call", 104);
+        Col("UTC", "Time", 76); Col("Banda", "Band", 46); Col("Modo", "Mode", 44); Col("Nominativo", "Call", 96);
         // inviato diviso come il ricevuto: RST tx, Nr tx e l'eventuale moltiplicatore che invio (IOTA, provincia, zona…);
         // il proprio locatore (uguale in tutti i QSO) non ha colonna
         var sentSpec = def?.SentFor("*") ?? new List<string> { "rst", "serial" };
@@ -1090,7 +1090,7 @@ public sealed partial class MainWindow : Window
             var k = sentSpec[i];
             if (k is "locator" or "locator4") continue;
             var h = k switch { "rst" => "RST tx", "serial" => "Nr tx", "cqzone" => "Zona tx", "ituzone" => "ITU tx", "province" => "Prov. tx", "asc" => "ASC tx", "iota" => "IOTA tx", "member" or "memberOpt" or "memberNm" => "Club tx", _ => k + " tx" };
-            Col(h, $"S[{i}]", k == "rst" ? 54 : k == "serial" ? 60 : 80);
+            Col(h, $"S[{i}]", k == "rst" ? 52 : k == "serial" ? 50 : 56);
         }
         // campi ricevuti: per posizione, con le etichette di tutti i tipi di stazione (es. «Stato/Potenza»)
         var specs = def == null || def.Rcvd.Count == 0
@@ -1103,9 +1103,9 @@ public sealed partial class MainWindow : Window
                               .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             var h = string.Join("/", labels);
             bool rst = specs.All(l => i >= l.Count || l[i].Kind == "rst");
-            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 54 : Math.Clamp(12 + 9 * Math.Max(h.Length, 6), 70, 130));
+            Col(h.Length > 18 ? h[..18] : h, $"R[{i}]", rst ? 52 : Math.Clamp(12 + 8 * Math.Max(h.Length, 5), 50, 130));
         }
-        Col("Pt", "Points", 48);
+        Col("Pt", "Points", 34);
         // contest senza moltiplicatori ma con bonus (IAC: quadrato nuovo) → la colonna dice il bonus
         bool bon = def?.Bonuses.Count > 0, mul = def == null || def.Mults.Count > 0;
         Col(bon && !mul ? "Bonus" : bon ? "Molt./Bonus" : "Molt.", "Mults", 0);

@@ -316,4 +316,27 @@ public class EntryFlowTests
         Assert.False(MacroActions.SwapIfDefault(mine, "CW.F6", "CW.F7", B4, Q)); Assert.Equal("QSO B4", mine["CW.F6"]);
         Assert.False(MacroActions.SwapIfDefault(new Dictionary<string, string>(), "CW.F6", "CW.F7", B4, Q));
     }
+
+    // ------------------------------------------------------------------ serie S&P facoltativa
+    [Fact]
+    public void Serie_SP_facoltativa()
+    {
+        var m = new Dictionary<string, string> { ["CW.F2"] = "{EXCH}", ["RTTY.F2"] = "! {EXCH} {EXCH} !", ["SP.RTTY.F2"] = "{EXCH} {EXCH}" };
+        Assert.Equal("SP.RTTY.F2", MacroSeries.Key("RTTY.F2", false, m.ContainsKey)); Assert.Equal("RTTY.F2", MacroSeries.Key("RTTY.F2", true, m.ContainsKey));
+        Assert.Equal("CW.F2", MacroSeries.Key("CW.F2", false, m.ContainsKey));               // senza versione S&P: quella di RUN
+        Assert.Equal(("F2", "SP.F2", "F19"), (MacroSeries.VoiceName(2), MacroSeries.VoiceName(102), MacroSeries.VoiceName(19)));
+        Assert.Equal("F5+F2", MacroSeries.KeyNames(new[] { 5, 102 }));
+        Assert.True(MacroSeries.F1CallsCq(true, "QRL?")); Assert.True(MacroSeries.F1CallsCq(false, " ")); Assert.True(MacroSeries.F1CallsCq(false, "CQ TEST *"));
+        Assert.False(MacroSeries.F1CallsCq(false, "QRL?"));                                   // in S&P resta in S&P
+    }
+
+    [Fact]
+    public void File_mc_con_le_due_sezioni()
+    {
+        var (run, sp) = MacroFile.Parse(new[] { "# RUN Messages e S&P Messages", "F1 CQ,cq test * test", "F2 Exch,{EXCH}", "F12 Wipe,{WIPE}", "#", "# S&P Messages", "F1 QRL,qrl?", "F2 Exch,tu {EXCH}", "F13 No,x", "testo" });
+        Assert.Equal(3, run.Count); Assert.Equal(("CQ", "cq test * test"), run[1]); Assert.Equal(2, sp.Count); Assert.Equal("qrl?", sp[1].Text); Assert.Equal("tu {EXCH}", sp[2].Text);
+        var (r2, s2) = MacroFile.Parse(new[] { "F1 CQ,cq", "F2 A && B,x,y", "F1 S&&P,qrl?", "F2 B,z" });                                    // senza titoli
+        Assert.Equal(("A & B", "x,y"), r2[2]); Assert.Equal("qrl?", s2[1].Text); Assert.Equal("z", s2[2].Text);
+        Assert.Empty(MacroFile.Parse(new[] { "F1 CQ,cq" }).Sp);
+    }
 }

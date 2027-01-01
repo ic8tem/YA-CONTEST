@@ -2,6 +2,7 @@
 using System.Text.Json;
 using YaContest.Core.Model;
 using MacroActions = YaContest.Core.Contest.MacroActions;
+using MacroSeries = YaContest.Core.Contest.MacroSeries;
 
 namespace YaContest.App;
 
@@ -399,6 +400,13 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public Dictionary<string, string> Macros { get; set; } = new();
     // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
     public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
+
+    // serie S&P facoltativa: «SP.CW.F2», «SP.RTTY.F2», «SP.F2»; un tasto vuoto è quello di RUN
+    /// <summary>Macro CW o RTTY in uso.</summary>
+    public string MacroFor(string group, int k, bool run) => Macros.GetValueOrDefault(MacroSeries.Key($"{group}.F{k}", run, x => !string.IsNullOrWhiteSpace(Macros.GetValueOrDefault(x)))) ?? "";
+    /// <summary>Numero del tasto vocale in uso (oltre 100 = versione S&amp;P), per <see cref="VoiceFor"/> e PlayVoice.</summary>
+    public int VoiceKey(int k, bool run) => !run && VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } ? k + MacroSeries.SpVoice : k;
+    public VoiceMessage? VoiceFor(int k) => Voice.GetValueOrDefault(MacroSeries.VoiceName(k));
     // Fonia come in WavPTT: volume logaritmico 0..100 (1000^(v/100)), filtro, compressore, ritardo PTT → voce
     public int VoiceVolume { get; set; } = 1;          // ×1: il file così com'è
     public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
@@ -547,4 +555,7 @@ public sealed class VoiceMessage
     public string WavPath { get; set; } = "";
     /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
     public bool Composed { get; set; }
+    /// <summary>Niente da mandare né da registrare: in S&amp;P vale il messaggio di RUN.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsEmpty => WavPath.Trim().Length == 0 && Text.Trim().Length == 0 && !Composed;
 }

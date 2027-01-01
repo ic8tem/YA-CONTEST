@@ -485,7 +485,6 @@ public sealed partial class MainWindow : Window
             _fk[i].Click += (_, _) => { SendFKey(k); _call.Focus(); };
             // tasto destro: impostazioni di quella macro (CW, RTTY o messaggio vocale secondo il modo)
             _fk[i].ContextRequested += (_, e) => { e.Handled = true; OpenMacroPopup(k); };
-            ToolTip.SetTip(_fk[i], "Tasto destro: modifica la macro");
             _fkeys.Children.Add(_fk[i]);
         }
         Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
@@ -1184,12 +1183,7 @@ public sealed partial class MainWindow : Window
         var rs = Services?.RadioStatus ?? "";
         int cut = rs.IndexOf(" · ", StringComparison.Ordinal);
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
-        for (int i = 0; i < 12; i++)
-        {
-            var key = $"{MacroGroup()}.F{i + 1}";
-            var label = MacroGroup() == "SSB" ? _s.Voice.GetValueOrDefault($"F{i + 1}")?.Label : _s.Macros.GetValueOrDefault(key);
-            _fk[i].Content = $"F{i + 1} {Short(label)}";
-        }
+        ShowFKeys();
         SetBandStatus(_lastEv);
         ShowEsm();
     }
@@ -1280,15 +1274,21 @@ public sealed partial class MainWindow : Window
         _ = w.ShowDialog(this);
     }
 
-    void OpenMacros(int key) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
+    void OpenMacros(int key, bool run = true) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key, run).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
 
-    /// <summary>Tasto destro su una macro: popup di quella sola macro; «Tutte le macro…» apre la finestra completa.</summary>
+    /// <summary>Tasto destro su una macro: popup di quella sola macro, nella serie in uso; «Tutte le macro…» apre la finestra completa.</summary>
     async void OpenMacroPopup(int key)
     {
-        var p = new MacroPopup(_s, MacroGroup(), key);
-        await p.ShowDialog(this);
-        RefreshRadio();
-        if (p.WantAll) OpenMacros(key);
+        bool run = _run || key > 12;   // i messaggi dei QTC sono una serie sola
+        while (true)
+        {
+            var p = new MacroPopup(_s, MacroGroup(), key, run);
+            await p.ShowDialog(this);
+            RefreshRadio();
+            if (p.WantRun) { run = true; continue; }
+            if (p.WantAll) OpenMacros(key, run);
+            return;
+        }
     }
 
     string MacroGroup() => _mode is Mode.CW ? "CW" : _mode is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : "RTTY";
@@ -1995,7 +1995,7 @@ public sealed partial class MainWindow : Window
             case Key.Tab:
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
-                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { 5, 2 }, Expand("!")));
+                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { Vk(5), Vk(2) }, Expand("!")));
                 _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus or Key.Add when _s.EnterMode == "ct": PlusKey(); e.Handled = true; break;
@@ -2123,8 +2123,6 @@ public sealed partial class MainWindow : Window
         EsmEnter(force);
     }
 
-    string Macro(int k) => _s.Macros.GetValueOrDefault($"{MacroGroup()}.F{k}") ?? "";
-
     // ------------------------------------------------------------------ CQ automatico (RPT / NORPT come QARTest)
     bool _rpt, _cqLoop;
     DispatcherTimer? _rptTimer;
@@ -2168,16 +2166,16 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
-        if (!fromLoop && k == 1) NoteCq();
+        if (!fromLoop && k == 1 && MacroSeries.F1CallsCq(_run, SpText(1))) NoteCq();
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
         if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
         {   // in fonia il numero lo dice l'operatore: glielo si mostra
-            var r = Services?.HasVoice(2, "") == true ? Services.PlayVoice(2, "") : null;
+            var r = Services?.HasVoice(Vk(2), "") == true ? Services.PlayVoice(Vk(2), "") : null;
             _txLine.Text = EntryLine.RepeatLabel(_session!.Engine, last); return r;
         }
-        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return NoteTx(Services?.PlayVoice(k, Expand("!"))); }
+        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.VoiceFor(Vk(k))?.Label}"; return NoteTx(Services?.PlayVoice(Vk(k), Expand("!"))); }
         if (text.Contains("{WIPE}")) { Wipe(); return null; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return null; }
         return SendMacro(text, repeat: k is not (1 or 3));

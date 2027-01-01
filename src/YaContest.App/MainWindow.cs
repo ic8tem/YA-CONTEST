@@ -159,6 +159,7 @@ public sealed partial class MainWindow : Window
             Services.Start();
             if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
+            RemindLogs();
         };
         Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
@@ -374,6 +375,8 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Esci", Close, G(Key.E, KeyModifiers.Alt)),
         };
+        MenuItem? askDel = null;
+        string AskDelLabel() => $"Chiedi prima di cancellare: {(_s.AskBeforeDelete ? "sì" : "no")} — cambia";
         var edit = new MenuItem { Header = "Modifica" };
         edit.ItemsSource = new object[]
         {
@@ -382,6 +385,7 @@ public sealed partial class MainWindow : Window
             Item("Modifica QSO selezionato (o l'ultimo)", EditSelectedOrLast, G(Key.S, KeyModifiers.Control | KeyModifiers.Shift)),
             Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
             Item("Non contare / conta di nuovo il QSO selezionato (X-QSO)", ToggleXQso),
+            (askDel = Item(AskDelLabel(), () => { _s.AskBeforeDelete = !_s.AskBeforeDelete; _s.Save(); askDel!.Header = AskDelLabel(); })),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
         };
         MenuItem? rowsItem = null, mapItem = null;
@@ -2244,7 +2248,13 @@ public sealed partial class MainWindow : Window
         if (_session == null || Refused()) return;
         if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
         if (row.T != null) { Toast("È un QTC: si può modificare o cancellare, non segnare come X-QSO"); return; }
-        var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(row.Q))!;
+        ToggleXQso(row.Q);
+    }
+
+    void ToggleXQso(Qso from)
+    {
+        if (_session == null) return;
+        var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(from))!;
         q.XQso = !q.XQso;
         _session.Update(q);
         Services?.OnQsoUpdated(q);
@@ -2252,11 +2262,27 @@ public sealed partial class MainWindow : Window
         _call.Focus();
     }
 
-    void DeleteSelected()
+    async void DeleteSelected()
     {
-        if (_grid.SelectedItem is LogRow && Refused()) return;
-        if (_grid.SelectedItem is LogRow { T: { } qt } && _session != null) { _session.DeleteQtc(qt.Id); return; }
-        if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q); }
+        if (_grid.SelectedItem is not LogRow row || _session is not { } s || Refused()) return;
+        try
+        {
+            var choice = DeleteChoice.Delete;
+            if (_s.AskBeforeDelete)
+            {
+                var dlg = row.T is { } t ? new DeleteDialog("Cancello il QTC?", DeleteImpact.Question(t), false)
+                    : new DeleteDialog("Cancello il QSO?", DeleteImpact.Question(row.Q, DeleteImpact.Of(s.Engine, s.Log, s.Qtcs, s.Score.Score, row.Q.Id), Services?.OtherStationOf(row.Q)), !row.Q.XQso);
+                await dlg.ShowDialog(this);
+                choice = dlg.Choice;
+            }
+            if (choice == DeleteChoice.Cancel || !ReferenceEquals(s, _session)) return;
+            if (row.T is { } qt) { s.DeleteQtc(qt.Id); return; }
+            // mentre la domanda era aperta il QSO può essere cambiato o sparito (multi-operatore)
+            if (s.Log.FirstOrDefault(x => x.Id == row.Q.Id) is not { } q) { Toast("Il QSO non c'è più nel log"); return; }
+            if (choice == DeleteChoice.XQso) { if (!q.XQso) ToggleXQso(q); return; }
+            s.Delete(q.Id); Services?.OnQsoDeleted(q);
+        }
+        catch (Exception ex) { Diagnostics.Write("Cancella QSO", ex); Toast("Cancellazione non riuscita: " + ErrorText.Of(ex)); }
     }
 
 

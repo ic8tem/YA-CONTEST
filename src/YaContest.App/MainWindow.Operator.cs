@@ -212,34 +212,10 @@ public sealed partial class MainWindow
     {
         if (_session == null) return null;
         var call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
-        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
-        {
-            var f = fields[i];
-            var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
-            if (v.Length == 0) continue;
-            var label = f.Label.Length > 0 ? f.Label : f.Id;
-            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone" && !EntryLine.IsSociety(f, v))   // numeri abbreviati: N = 9, T/O = 0, A = 1
-            {
-                var n = ScoringEngine.CutNumbers(v);
-                if (n != v) { _exch[i].Text = n; v = n; }
-            }
-            string? err = f.Kind switch
-            {
-                "locator" when !((v.Length is 6 or 8 || v.Length == 4 && _session.Engine.AllowsLocator4(CurrentBand)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
-                "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
-                // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)
-                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) && !_session.Engine.IsMixedExchangeValue("serial", v) => $"{label}: «{v}» non è un numero progressivo",
-                "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
-                "ituzone" when !EntryLine.ValidItuZone(f, v) => $"{label}: «{v}» non è una zona ITU (1–90)" + (f.Hq ? " né la sigla di un'associazione (es. DARC)" : ""),
-                _ => null,
-            };
-            // ListWarnOnly (UBA DX: sezione non in elenco): si accetta com'è scritto, l'avviso è nella riga (OffListWarnings)
-            if (err == null && !f.ListWarnOnly && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
-                err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
-            if (err != null) return (i, err);
-        }
-        return null;
+        var v = _exch.Select(t => t.Text ?? "").ToArray(); var was = v.ToArray();
+        var bad = ExchangeCheck.Invalid(_session.Engine, call, v, CurrentBand, _s.CutNumbers, Lists);
+        for (int i = 0; i < v.Length && i < _exch.Count; i++) if (v[i] != was[i]) _exch[i].Text = v[i];
+        return bad;
     }
 
     /// <summary>Vero se si può registrare; altrimenti avvisa, mette il fuoco sul campo sbagliato e non registra (Ctrl+Invio forza).</summary>

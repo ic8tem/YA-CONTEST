@@ -1,0 +1,69 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Verifica guidata delle impostazioni: apertura all'avvio in una nuova installazione, voci di menu, un avviso alla volta.
+using Avalonia.Controls;
+using Avalonia.Threading;
+using YaContest.Core.Contest;
+using YaContest.Core.Model;
+
+namespace YaContest.App;
+
+public sealed partial class MainWindow
+{
+    SetupGuideWindow? _guide;
+    bool _guideWaiting;
+    readonly List<Action> _afterGuide = new();
+
+    /// <summary>La verifica guidata è aperta, o sta per aprirsi.</summary>
+    public bool GuideOpen => _guideWaiting || _guide != null;
+
+    /// <summary>Per gli altri avvisi d'avvio (novità, aggiornamenti): subito se la guida non c'è, altrimenti quando si chiude.</summary>
+    public void AfterGuide(Action show) { if (GuideOpen) _afterGuide.Add(show); else show(); }
+
+    /// <summary>L'avviso che si vede adesso nella barra in basso («» = nessuno).</summary>
+    public string ToastNow => _toastTimer?.IsEnabled == true ? _toastShown : "";
+
+    /// <summary>All'avvio: vero se la guida si apre (e prende il posto della finestra «Stazione»). Aspetta gli avvisi già aperti.</summary>
+    bool GuideAtStart()
+    {
+        if (!SetupGuide.ShowAtStart(_s.Guide, _s.GuideOn, SetupGuide.OpenedWithFile(Environment.GetCommandLineArgs().Skip(1)), ContestRunningNow())) return false;
+        _guideWaiting = true;
+        var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        t.Tick += (_, _) => { if (OwnedWindows.Any(w => w.IsVisible)) return; t.Stop(); OpenGuide(); };
+        t.Start();
+        return true;
+    }
+
+    bool ContestRunningNow()
+    {
+        if (_session is not { } s || s.Def.IsStationLog || s.Log.Count == 0) return false;
+        try { return SetupGuide.ContestRunning(ContestPeriod.Find(s.Def, _s.Category, s.Log.ToList(), s.StartOverrideUtc), s.Log.Max(q => q.TimeUtc), DateTime.UtcNow); }
+        catch (Exception ex) { Diagnostics.Write("Verifica guidata", ex); return true; }   // nel dubbio non si disturba
+    }
+
+    /// <summary>Aiuto › Verifica guidata delle impostazioni.</summary>
+    void OpenGuide()
+    {
+        if (_guide != null) { _guide.Activate(); return; }
+        _guide = new SetupGuideWindow(this, _s);
+        _ = _guide.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        {
+            _guide = null; _guideWaiting = false;
+            var next = _afterGuide.ToList(); _afterGuide.Clear();
+            foreach (var a in next) try { a(); } catch (Exception ex) { Diagnostics.Write("Avviso d'avvio", ex); }
+            _call.Focus();
+        }));
+    }
+
+    /// <summary>Dopo «Stazione» e «Macro» aperte dalla guida: come dal menu Impostazioni.</summary>
+    internal void GuideStationSaved() => HeaderChanged();
+    internal void GuideMacrosSaved() => RefreshRadio();
+
+    MenuItem GuideToggleItem()
+    {
+        string Label() => $"Verifica guidata al primo avvio: {(_s.GuideOn ? "sì" : "no")} — cambia";
+        var it = new MenuItem { Header = Label() };
+        it.Click += (_, _) => { _s.GuideOn = !_s.GuideOn; _s.Save(); it.Header = Label(); };
+        it.AttachedToVisualTree += (_, _) => it.Header = Label();   // può averla spenta la guida
+        return it;
+    }
+}

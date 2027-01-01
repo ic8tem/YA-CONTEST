@@ -20,7 +20,7 @@ public sealed partial class AppServices
     {
         get
         {
-            try { return _txOn || _cwKbd || _cw?.IsSending == true || _ptt?.IsOn == true || _rig?.Ptt == true; }
+            try { return _txOn || _cwKbd || _cw?.IsSending == true || _ptt?.IsOn == true || _rig is { Status: DeviceStatus.Connected } r && (r.Ptt || PttStuck); }   // a CAT perso si lavora a mano
             catch { return false; }
         }
     }

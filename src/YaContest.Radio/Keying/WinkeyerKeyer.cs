@@ -101,6 +101,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
     {
         _port = port; _ownsPort = ownsPort;
         _port.DataReceived += OnData;
+        Retry = new ReleaseRetry(again => again ? Task.Run(ReleaseAgain) : _port.WriteAsync(_tuning ? KeyUp : WinkeyerProtocol.ClearBuffer()));
         _sender = new Thread(SendLoop) { IsBackground = true, Name = "YaContest WinKeyer", Priority = ThreadPriority.AboveNormal };
         _sender.Start();
     }
@@ -227,7 +228,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
         var bytes = WinkeyerProtocol.EncodeText(text);
         var job = new Job { Bytes = bytes };
         if (bytes.Length == 0 || _disposed) { job.Done.SetResult(!_disposed); return job.Done.Task; }
-        _abort = false;
+        _abort = false; Retry.Started();
         lock (_lock)
         {
             // caratteri che torneranno come eco (i comandi 0x1B non tornano, le lettere fuse sì)
@@ -277,10 +278,26 @@ public sealed class WinkeyerKeyer : ICwKeyer
     /// <summary>Accordatura: comando «Key Immediate» del WinKeyer (0x0B 01 … 0x0B 00); il PTT lo gestisce il WinKeyer.</summary>
     public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
     {
+        if (Retry.Started() is { } f) try { await f.ConfigureAwait(false); } catch { }
         try { _port.Write(new byte[] { 0x0B, 0x01 }); } catch { return false; }
+        _tuning = true;
         try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
-        finally { try { _port.Write(new byte[] { 0x0B, 0x00 }); } catch { } }
+        finally { Retry.Request(); _tuning = false; }
         return true;
+    }
+
+    static readonly byte[] KeyUp = { 0x0B, 0x00 };
+    volatile bool _tuning;
+    /// <summary>Tasto su e buffer vuoto, finché il WinKeyer non li ha presi: un comando perso lascia la portante accesa.</summary>
+    public ReleaseRetry Retry { get; }
+
+    async Task ReleaseAgain()
+    {
+        var b = KeyUp.Concat(WinkeyerProtocol.ClearBuffer()).ToArray();
+        try { await _port.WriteAsync(b).ConfigureAwait(false); return; } catch { }
+        _port.Close(); _port.Open();   // USB staccata e riattaccata
+        if (DtrHigh) _port.Dtr = true;
+        await _port.WriteAsync(b).ConfigureAwait(false);
     }
 
     public void SetSpeed(int wpm)
@@ -293,7 +310,8 @@ public sealed class WinkeyerKeyer : ICwKeyer
     {
         _abort = true;
         while (_q.TryTake(out _)) { }
-        try { _port.Write(WinkeyerProtocol.ClearBuffer()); } catch { }
+        bool air = _tuning || _busy; lock (_lock) air |= _inFlight.Count > 0;
+        if (air) Retry.Request(); else if (Retry.Pending) Retry.Now(); else try { _port.Write(WinkeyerProtocol.ClearBuffer()); } catch { }
         lock (_lock)
         {
             foreach (var j in _inFlight) j.Done.TrySetResult(false);
@@ -308,6 +326,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
         Abort();
         _disposed = true;
         _q.CompleteAdding();
+        Retry.Dispose();
         try { _port.WriteAsync(WinkeyerProtocol.HostClose()).Wait(500); } catch { }
         _port.DataReceived -= OnData;
         _sender.Join(1000);

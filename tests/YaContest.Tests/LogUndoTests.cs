@@ -1,5 +1,5 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Annulla (Ctrl+Maiusc+Z): in multi-operatore solo le modifiche fatte qui.
+// Annulla (Ctrl+Maiusc+Z): in multi-operatore solo le modifiche fatte qui, e una serie di QTC tutta insieme.
 using YaContest.App;
 using YaContest.Core.Contest;
 using YaContest.Core.Model;
@@ -75,4 +75,31 @@ public class LogUndoTests
         Undo(); Assert.Equal("G3AAA", b.Log.Single().Call);
         Assert.Empty(a.Log);
     }));
+
+    static Qtc T(string group, string call, int sec) => new() { TimeUtc = T0.AddSeconds(sec), Band = "20", Mode = Mode.CW, SenderCall = "W1AAA", ReceiverCall = "IC8TEM", Group = group, QsoTime = "0001", QsoCall = call, QsoNr = "1" };
+
+    [Fact]
+    public void SerieDiQtc_UnSoloAnnulla() => With("WAECW", (s, open) =>
+    {
+        s.Add(Q("W1AAA", 1));
+        foreach (var (c, i) in new[] { "DL1A", "DL2B", "DL3C" }.Select((c, i) => (c, i))) s.AddQtc(T("1/3", c, i * 5));   // ogni riga ha la sua ora
+        s.AddQtc(T("2/1", "DL4D", 60));
+        s.FromNetwork(() => s.AddQtc(T("7/1", "DL9Z", 61)));
+        Assert.True(s.Undo()); Assert.Equal("inserimento del QTC DL4D", s.LastUndo); Assert.Null(s.Undone);
+        Assert.True(s.Undo()); Assert.Equal("serie QTC 1/3 (3 QTC)", s.LastUndo);
+        Assert.Equal("DL9Z", s.Qtcs.Single().QsoCall);   // quello del collega resta
+        Assert.Equal("DL9Z", open().Qtcs.Single().QsoCall);
+        Assert.Single(s.Log);
+        Assert.True(s.Undo()); Assert.Empty(s.Log);
+    });
+
+    [Fact]
+    public void QtcTolti_Rimessi_EPoiLaSerie() => With("WAECW", (s, _) =>
+    {
+        s.AddQtc(T("1/2", "DL1A", 0)); s.AddQtc(T("1/2", "DL2B", 1));
+        s.DeleteQtc(2);
+        s.FromNetwork(() => s.AddQtc(T("7/1", "DL9Z", 61)));   // prende il numero 2
+        Assert.True(s.Undo()); Assert.Equal(3, s.Qtcs.Count);
+        Assert.True(s.Undo()); Assert.Equal("DL9Z", s.Qtcs.Single().QsoCall);
+    });
 }

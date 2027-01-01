@@ -25,8 +25,8 @@ public sealed class ContestSession
     public DateTime? StartOverrideUtc { get; private set; }
     public string FilePath { get; }
     public ScoreResult Score { get; private set; } = new();
-    /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima.</summary>
-    sealed record Step(string Op, long Id, string Json = "");
+    /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima. Ids: i QTC di una serie salvata insieme.</summary>
+    sealed record Step(string Op, long Id, string Json = "") { public List<long> Ids { get; } = new(); }
     readonly List<Step> _undo = new();
     bool _remote;
     long _nextId = 1;
@@ -312,12 +312,16 @@ public sealed class ContestSession
         Rescore();
     }
 
+    /// <summary>Aggiunge un QTC; quelli della stessa serie salvati di seguito si annullano insieme.</summary>
     public void AddQtc(Qtc t)
     {
         if (Refuse()) return;
         t.Id = FreeQtcId();
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
+        var series = $"{t.Group}|{t.SenderCall}|{t.ReceiverCall}";
+        if (!_remote && !(_undo.Count > 0 && _undo[^1] is { Op: "qtcdel" } top && top.Json == series)) Push(new("qtcdel", 0, series));
+        if (!_remote) _undo[^1].Ids.Add(t.Id);
         RescoreAppended();
     }
 
@@ -354,7 +358,11 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
-        if (_remote) _undo.RemoveAll(s => s.Op is "qtcupd" or "qtcadd" && s.Id == id);
+        if (_remote)
+        {
+            foreach (var s in _undo) s.Ids.Remove(id);
+            _undo.RemoveAll(s => s.Op == "qtcdel" && s.Ids.Count == 0 || s.Op is "qtcupd" or "qtcadd" && s.Id == id);
+        }
         Push(new("qtcadd", id, JsonSerializer.Serialize(t, J)));
         Qtcs.Remove(t);
         Append(new Rec { Op = "qtcdel", Id = id });
@@ -430,9 +438,15 @@ public sealed class ContestSession
                 Append(new Rec { Op = "del", Id = sid }); LastUndo = "inserimento di " + (Undone?.Q.Call ?? "QSO"); break;
             case "upd": var old = JsonSerializer.Deserialize<Qso>(data, J)!; var i = Log.FindIndex(x => x.Id == old.Id); if (i >= 0) Log[i] = old; Append(new Rec { Op = "upd", Q = old }); Undone = (false, old); LastUndo = "modifica di " + old.Call; break;
             case "add": var q = JsonSerializer.Deserialize<Qso>(data, J)!; Log.Add(q); Append(new Rec { Op = "add", Q = q }); Undone = (false, q); LastUndo = "cancellazione di " + q.Call; break;
+            case "qtcdel":
+                var set = Qtcs.Where(x => step.Ids.Contains(x.Id)).ToList();
+                Qtcs.RemoveAll(set.Contains);
+                Append(set.Select(x => new Rec { Op = "qtcdel", Id = x.Id }).ToList());
+                LastUndo = set.Count == 1 ? "inserimento del QTC " + set[0].QsoCall : $"serie QTC {data.Split('|')[0]} ({set.Count} QTC)"; break;
             case "qtcupd": var ot = JsonSerializer.Deserialize<Qtc>(data, J)!; int k = Qtcs.FindIndex(x => x.Id == ot.Id); if (k >= 0) ReplaceQtc(k, ot); LastUndo = "modifica del QTC " + ot.QsoCall; break;
             case "qtcadd":
                 var dt = JsonSerializer.Deserialize<Qtc>(data, J)!; if (Qtcs.Any(x => x.Id == dt.Id)) dt.Id = FreeQtcId();
+                foreach (var s in _undo) { int p = s.Ids.IndexOf(sid); if (p >= 0) s.Ids[p] = dt.Id; }
                 Qtcs.Add(dt); Append(new Rec { Op = "qtc", T = dt }); LastUndo = "cancellazione del QTC " + dt.QsoCall; break;
         }
         Rescore();

@@ -70,12 +70,16 @@ public static class PeerProtocol
         public bool Qtc { get; set; }
         /// <summary>L'ultima postazione principale conosciuta (<see cref="PeerLog.Term"/>) e il suo nome.</summary>
         public long Term { get; set; }
-        public string Master { get; set; } = ""; }
+        public string Master { get; set; } = "";
+        /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
+        public LogSummary? Log { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
         /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
         public InterlockRules? RuleSet { get; set; }
         /// <summary>Vedi <see cref="PeerLog.Term"/>; null = versione vecchia.</summary>
-        public long? Term { get; set; } }
+        public long? Term { get; set; }
+        /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
+        public LogSummary? Log { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }

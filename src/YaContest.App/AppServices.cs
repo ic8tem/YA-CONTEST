@@ -2157,7 +2157,7 @@ public sealed partial class AppServices : IDisposable
         var session = _w.Session;
         if (!_s.MultiOpEnabled || session == null) return;
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
-        _linkWaits = session.ReadOnly;
+        _linkWaits = session.ReadOnly; _notJoined = "";
         if (_linkWaits) return;
         try
         {
@@ -2176,7 +2176,7 @@ public sealed partial class AppServices : IDisposable
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
-                Discovery = true, DiscoveryPort = _s.MultiOpPort,
+                Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));

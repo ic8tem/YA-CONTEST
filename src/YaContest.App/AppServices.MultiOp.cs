@@ -61,9 +61,28 @@ public sealed partial class AppServices
             _s.MultiOpHost = m.Host; _s.MultiOpPort = m.Port; _s.Save();
             _w.Toast($"Multi-op: la postazione principale ora è {m.Station} ({m.Host})");
         });
+        link.JoinAsked += d => Ui(() => { if (_link == link && link.JoinPending == d) _w.AskJoin(d, link.MasterStation, () => link.JoinPending == d, c => OnJoinChoice(link, d, c)); });
         int before = 0;
         link.PeersChanged += p => { if (p.Count < before) Ui(() => _clashFrom ??= DateTime.UtcNow.AddMinutes(-1)); before = p.Count; };   // principale: una secondaria è caduta
         link.SyncCompleted += _ => Ui(() => { if (_link == link) CheckSerialClashes(link); });
+    }
+
+    string _notJoined = "";   // collegamento lasciato perdere perché il log era diverso
+
+    void OnJoinChoice(PeerLink link, LogDifference d, JoinChoice c)
+    {
+        if (_link != link) return;
+        switch (c)
+        {
+            case JoinChoice.Merge: link.Join(); break;
+            case JoinChoice.NewLog: _w.NewEmptyLog(d.Theirs.Call); break;   // aprendolo il collegamento riparte
+            default:
+                StopLink();
+                _linkWaits = true;   // aprendo un altro log si riprova
+                _notJoined = link.MasterStation;
+                UpdateNetBar();
+                break;
+        }
     }
 
     /// <summary>QSO riuniti dopo una caduta di rete: progressivi uguali fra postazioni diverse si dicono, e non si cambiano.</summary>
@@ -85,6 +104,8 @@ public sealed partial class AppServices
         else if (_s.NetDownBar && l?.DownSinceUtc is { } since && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
             _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui",
                 ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)));
+        else if (l == null && _notJoined.Length > 0)
+            _w.ShowNetBar($"Non collegato a {_notJoined}: il log di qui non è quello della rete", ("Collega", StartLink));
         else if (_clashes.Count > 0)
             _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
                 ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));

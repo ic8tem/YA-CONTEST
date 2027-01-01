@@ -52,6 +52,33 @@ public partial class MainWindow
         + "• quando la principale di prima torna, si accorge che ce n'è già una e chiede che cosa fare.\n\n"
         + "Fallo su un PC solo.", "Diventa principale", yes).ShowDialog(this);
 
+    JoinDialog? _joinDlg;
+
+    /// <summary>I due log non sembrano della stessa gara: l'operatore di questa postazione sceglie. <paramref name="still"/>: la domanda vale ancora.</summary>
+    public void AskJoin(LogDifference d, string master, Func<bool> still, Action<JoinChoice> done)
+    {
+        _joinDlg?.Drop();   // domanda di una connessione caduta
+        var dlg = _joinDlg = new JoinDialog(d, master, Path.GetFileName(_session?.FilePath ?? ""));
+        dlg.Closed += (_, _) => { if (_joinDlg == dlg) _joinDlg = null; if (!dlg.Dropped && still()) done(dlg.Choice); };
+        _ = dlg.ShowDialog(this);
+    }
+
+    /// <summary>Un log vuoto per lo stesso contest, coi dati di quello aperto; quello di adesso resta dov'è, intatto.</summary>
+    public void NewEmptyLog(string call)
+    {
+        if (_session is not { } s) return;
+        try
+        {
+            var h = s.Header?.Clone() ?? _s.HeaderForLog(s.Def.Id).Clone();
+            if (call.Length > 0) h.Call = call;
+            var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(s.Def.Id, h.Call, h.Locator, DateTime.UtcNow)));
+            ContestSession.Create(file, s.Def.Id, h);
+            OpenContest(s.Def.Id, file);
+            Toast("Log nuovo: " + Path.GetFileName(file));
+        }
+        catch (Exception ex) { Toast("Log nuovo non creato: " + ErrorText.Of(ex)); }
+    }
+
     public void ShowSerialClashes(IReadOnlyList<SerialClash> list) => _ = new NoticeDialog("Progressivi ripetuti",
         "Mentre la rete era caduta questi progressivi sono stati mandati da più postazioni. Nel log restano così: i corrispondenti hanno copiato quelli.\n\n"
         + string.Join("\n", list.Take(30)) + (list.Count > 30 ? $"\n… e altri {list.Count - 30}" : "")).ShowDialog(this);

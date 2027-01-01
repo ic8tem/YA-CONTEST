@@ -341,6 +341,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool SplitResetOnQsy { get; set; } = true;          // cambiando stazione split e RIT si spengono; «UP 2» sugli spot
     public bool SpotSetsMode { get; set; } = true;             // andando su uno spot la radio prende il suo modo, se è chiaro
     public string BandmapHiddenSources { get; set; } = "";     // es. "rbn,kst" (cluster, rbn, skimmer, kst)
+    /// <summary>Skimmer: nella band map anche chi è dentro un collegamento e non chiama CQ (in VHF si può lavorare girando l'antenna).</summary>
+    public bool SkimmerInQsoHf { get; set; }
+    public bool SkimmerInQsoVhf { get; set; } = true;
     public bool N1mmUdp { get; set; } = true;
     /// <summary>Collegamento locale (127.0.0.1:12071) con il modulo VHF YA-CONTEST-VHF.</summary>
     public bool VhfLink { get; set; } = true;

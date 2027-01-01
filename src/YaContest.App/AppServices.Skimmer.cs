@@ -2,6 +2,7 @@
 // Skimmer CW e RTTY sull'I/Q del panadapter (SDRplay, IC-7610, TCI, ExtIO), in HF e in VHF: i nominativi vanno nella band
 // map come spot «SKM». Quelli che finiscono in /B e quelli nei segmenti dei beacon sono beacon: si possono andare ad
 // ascoltare, non si lavorano. Sperimentale: skimmer CW dalle righe dello scopio della radio, senza I/Q.
+using YaContest.Core.Contest;
 using YaContest.Core.Model;
 using YaContest.Panadapter;
 using YaContest.Rtty.Cw;
@@ -116,6 +117,10 @@ public sealed partial class AppServices
 
     void StopSkimmer() { _skimmers.Dispose(); _scopeSkim?.Dispose(); _scopeSkim = null; }
 
+    /// <summary>Menu Filtri › «Skimmer: anche chi è in QSO», separato per HF e VHF.</summary>
+    bool SkimmerShown(double rf, bool calling, bool beacon) =>
+        SpotFilter.SkimmerShows(calling, beacon, rf >= 50000, _s.SkimmerInQsoHf, _s.SkimmerInQsoVhf);
+
     /// <summary>Un nominativo dallo skimmer (thread dell'interfaccia): spot nella band map alla frequenza vera della portante.</summary>
     void AddSkimmerSpot(SkimmerSpot sp, string mode, double centerHz)
     {
@@ -126,8 +131,8 @@ public sealed partial class AppServices
     /// <summary>
     /// Nominativo dello skimmer (di questo programma o del modulo VHF) alla frequenza vera <paramref name="rf"/>: filtri
     /// (banda del contest, nominativi sconosciuti decodificati una volta sola, prefissi inesistenti) e spot «SKM».
-    /// Non serve che chiami CQ: anche chi è dentro un collegamento si può lavorare girando l'antenna. Se è stato letto una
-    /// volta sola (<paramref name="weak"/>) deve però essere un nominativo conosciuto.
+    /// In VHF non serve che chiami CQ: anche chi è dentro un collegamento si può lavorare girando l'antenna; in HF chi risponde a
+    /// un altro non entra (menu Filtri), ma resta fra chi ci chiama in split. Se è stato letto una volta sola (<paramref name="weak"/>) deve però essere un nominativo conosciuto.
     /// </summary>
     void AddSkimmerSpotRf(string call, string locator, bool beaconCall, bool repeated, double wpm, double snrDb, double rf, bool calling = false, bool weak = false, string mode = "CW")
     {
@@ -160,11 +165,12 @@ public sealed partial class AppServices
         // chi chiamava CQ e ora risponde a qualcuno resta «CQ» per qualche minuto: è ancora lui il padrone della frequenza
         if (!beacon && !calling && old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalMinutes < 5 && x.Comment.Contains(" dB CQ", StringComparison.Ordinal)))
         { calling = true; comment = comment.Replace(" " + SpotItem.InQso, " CQ"); }
+        if (!beacon) NoteAssistance("lo skimmer");
+        if (!SkimmerShown(rf, calling, beacon)) return;
         // già in band map da meno di un minuto, alla stessa frequenza e con lo stesso locatore: niente da ridisegnare
         if (old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalSeconds < 60 && (locator.Length == 0 || x.Spotter == spotter) && (!calling || !x.HeardInQso))) return;
         _w.SpotsPanel.Remove(x => old.Contains(x));
         if (rtty) _skimRtty++; else _skimDecodes++;
-        if (!beacon) NoteAssistance("lo skimmer");
         _w.SpotsPanel.Add(new SpotItem(rf, call, spotter, comment, now, mode, beacon ? SpotItem.Beacon : SpotItem.Skimmer));
     }
 }

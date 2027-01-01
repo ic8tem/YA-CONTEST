@@ -300,6 +300,10 @@ public sealed class SpotPanel : UserControl
                 if (v) h.Remove(src); else h.Add(src);
                 s.BandmapHiddenSources = YaContest.Core.Contest.SpotFilter.FormatSources(h);
             }));
+        var skq = new MenuItem { Header = "Skimmer: anche chi è in QSO" };
+        skq.Items.Add(Check("in HF", s.SkimmerInQsoHf, v => { s.SkimmerInQsoHf = v; if (!v) _spots.RemoveAll(x => x.HeardInQso && x.FreqKHz < 50000); }));
+        skq.Items.Add(Check("dai 50 MHz in su", s.SkimmerInQsoVhf, v => { s.SkimmerInQsoVhf = v; if (!v) _spots.RemoveAll(x => x.HeardInQso && x.FreqKHz >= 50000); }));
+        menu.Items.Add(skq);
         menu.Items.Add(new Separator());
         var reset = new MenuItem { Header = "Mostra tutto (togli i filtri)" };
         reset.Click += (_, _) => { s.BandmapHideDupes = s.BandmapHideWorked = s.BandmapOnlyMults = false; s.BandmapMinPoints = 0; s.BandmapHiddenSources = ""; Changed(); };

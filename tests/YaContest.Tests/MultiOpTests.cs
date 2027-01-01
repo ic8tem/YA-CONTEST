@@ -221,7 +221,7 @@ public class MultiOpTests
             // aggiunta, modifica, cancellazione
             var q = c.AddLocal("JA1EEE");
             var rec = client.PublishAdd(q);
-            Assert.Equal("RUN2#" + q.Id, rec.Gid);
+            Assert.StartsWith($"RUN2#{q.Id}-", rec.Gid);   // col solo numero un PC sostituito sovrascriveva i QSO di quello di prima
             await Until(() => m.HasCall("JA1EEE"), "add");
             var onMaster = m.Qsos.Values.Single(x => x.Call == "JA1EEE");
             onMaster.Call = "JA1EEF";

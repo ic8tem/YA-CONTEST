@@ -5,19 +5,19 @@ using YaContest.Core.Model;
 namespace YaContest.Core.MultiOp;
 
 /// <summary>Una riga del log condiviso vista dall'interlock: ora, banda, trasmettitore (Qso.Radio), se è un nuovo moltiplicatore.</summary>
-public readonly record struct TxLogEntry(DateTime TimeUtc, string Band, int Tx, bool IsNewMult, string Call = "")
+public readonly record struct TxLogEntry(DateTime TimeUtc, string Band, int Tx, bool IsNewMult, string Call = "", Mode? Mode = null)
 {
     /// <summary>Dal QSO: Tx = Qso.Radio, nuovo molt = il motore punteggi ha segnato almeno un moltiplicatore nuovo.</summary>
-    public static TxLogEntry FromQso(Qso q) => new(q.TimeUtc, q.Band, q.Radio, q.NewMults.Count > 0, q.Call);
+    public static TxLogEntry FromQso(Qso q) => new(q.TimeUtc, q.Band, q.Radio, q.NewMults.Count > 0, q.Call, q.Mode);
 
     public static IReadOnlyList<TxLogEntry> FromLog(IEnumerable<Qso> log) => log.Select(FromQso).ToList();
 }
 
-/// <summary>Richiesta di trasmettere: chi (nome stazione), su che banda, con quale trasmettitore, se il corrispondente è un nuovo molt (null = non noto).</summary>
-public sealed record TxRequest(string Station, string Band, int Tx = 1, bool? IsNewMult = null);
+/// <summary>Richiesta di trasmettere: chi (nome stazione), su che banda, con quale trasmettitore, se il corrispondente è un nuovo molt (null = non noto), in che modo (null = non noto, versioni vecchie).</summary>
+public sealed record TxRequest(string Station, string Band, int Tx = 1, bool? IsNewMult = null, Mode? Mode = null);
 
 /// <summary>Una stazione che in questo momento ha il permesso di trasmettere.</summary>
-public sealed record TxLease(string Station, string Band, int Tx, TxRole Role, DateTime GrantedUtc, DateTime ExpiresUtc);
+public sealed record TxLease(string Station, string Band, int Tx, TxRole Role, DateTime GrantedUtc, DateTime ExpiresUtc, Mode? Mode = null);
 
 /// <summary>Esito di una richiesta: permesso o no, con il motivo; <see cref="RetryAtUtc"/> = quando la richiesta potrà essere accolta, se si sa.</summary>
 public sealed record TxDecision(bool Allowed, string Reason = "", DateTime? RetryAtUtc = null)
@@ -35,7 +35,7 @@ public enum ViolationKind { TenMinuteRule, BandChangesPerHour, MultNotNewMultipl
 public sealed record InterlockViolation(DateTime TimeUtc, int Tx, string Band, string Call, ViolationKind Kind, string Message);
 
 /// <summary>Stato di banda di un trasmettitore ricavato dal log.</summary>
-public sealed record TxBandState(int Tx, string Band, DateTime BandSinceUtc, int ChangesThisHour, DateTime LastQsoUtc);
+public sealed record TxBandState(int Tx, string Band, DateTime BandSinceUtc, int ChangesThisHour, DateTime LastQsoUtc, Mode? Mode = null);
 
 /// <summary>
 /// Motore delle regole di interlock: funzioni pure (nessun socket, nessun orologio interno) che dicono se una stazione
@@ -51,21 +51,32 @@ public static class InterlockEngine
         string band = ""; DateTime since = default, last = default;
         var hour = ClockHour(nowUtc);
         int changes = 0;
+        Mode? mode = null;
         foreach (var e in log.Where(e => rules.TxGroupOf(e.Tx) == txGroup && e.TimeUtc <= nowUtc && e.Band.Length > 0).OrderBy(e => e.TimeUtc))
         {
-            if (band.Length == 0) { band = e.Band; since = e.TimeUtc; }
-            else if (!SameBand(e.Band, band))
+            if (band.Length == 0) { band = e.Band; mode = e.Mode; since = e.TimeUtc; }
+            else if (!SamePlace(rules, e.Band, e.Mode, band, mode))
             {
                 if (ClockHour(e.TimeUtc) == hour) changes++;
-                band = e.Band; since = e.TimeUtc;
+                band = e.Band; mode = e.Mode; since = e.TimeUtc;
             }
             last = e.TimeUtc;
         }
-        return band.Length == 0 ? null : new TxBandState(txGroup, band, since, changes, last);
+        return band.Length == 0 ? null : new TxBandState(txGroup, band, since, changes, last, mode);
     }
 
     static DateTime ClockHour(DateTime t) => new(t.Year, t.Month, t.Day, t.Hour, 0, 0, t.Kind);
     static bool SameBand(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>CW, fonia o digitale: è così che i regolamenti contano i modi. Modo non noto = uguale.</summary>
+    static bool SameMode(Mode? a, Mode? b) => a == null || b == null || Group(a.Value) == Group(b.Value);
+    static string Group(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "fonia", _ => "digitale" };
+
+    /// <summary>Stessa banda (e stesso modo, dove il cambio di modo conta come quello di banda): nessun cambio.</summary>
+    static bool SamePlace(InterlockRules r, string band, Mode? mode, string band2, Mode? mode2) =>
+        SameBand(band, band2) && (!r.ModeIsChange || SameMode(mode, mode2));
+
+    static string Place(InterlockRules r, string band, Mode? mode) => r.ModeIsChange && mode is { } m ? $"{band} {Group(m)}" : band;
 
     /// <summary>
     /// Può la stazione trasmettere ora sulla banda richiesta?
@@ -78,9 +89,9 @@ public static class InterlockEngine
         if (band.Length == 0) return TxDecision.Deny("Banda non indicata");
         var busy = others.Where(o => !string.Equals(o.Station, req.Station, StringComparison.OrdinalIgnoreCase)).ToList();
 
-        // un segnale per banda
-        if (rules.OneSignalPerBand && busy.FirstOrDefault(o => SameBand(o.Band, band)) is { } sameBand)
-            return TxDecision.Deny($"Interlock: {sameBand.Station} sta trasmettendo sui {band}");
+        // un segnale per banda (o per banda e modo)
+        if (rules.OneSignalPerBand && busy.FirstOrDefault(o => SameBand(o.Band, band) && (!rules.SignalPerMode || SameMode(o.Mode, req.Mode))) is { } sameBand)
+            return TxDecision.Deny($"Interlock: {sameBand.Station} sta trasmettendo sui {band}" + (rules.SignalPerMode && req.Mode is { } rm ? $" in {Group(rm)}" : ""));
         if (rules.Category == InterlockCategory.Unlimited) return TxDecision.Ok();
 
         if (rules.Category == InterlockCategory.MultiTwo && rules.MaxTransmitters > 0 && (req.Tx < 1 || req.Tx > rules.MaxTransmitters))
@@ -90,7 +101,7 @@ public static class InterlockEngine
         var role = rules.RoleOf(req.Tx);
 
         // lo stesso trasmettitore è già in uso da un'altra stazione (MS: tutte le stazioni run sono un solo trasmettitore)
-        if (busy.FirstOrDefault(o => rules.TxGroupOf(o.Tx) == group) is { } sameTx)
+        if (!(role == TxRole.Mult && rules.SeveralMultStations) && busy.FirstOrDefault(o => rules.TxGroupOf(o.Tx) == group) is { } sameTx)
             return TxDecision.Deny($"Interlock: {sameTx.Station} sta trasmettendo" + (rules.Category == InterlockCategory.MultiTwo ? $" (TX{group})" : ""));
         if (rules.MaxSignals > 0 && busy.Count >= rules.MaxSignals)
             return TxDecision.Deny($"Interlock: già {busy.Count} segnali in aria ({string.Join(", ", busy.Select(b => b.Station))})");
@@ -112,20 +123,21 @@ public static class InterlockEngine
 
         // regole di cambio banda
         var st = BandState(rules, log, group, nowUtc);
-        if (st != null && !SameBand(st.Band, band))
+        if (st != null && !SamePlace(rules, st.Band, st.Mode, band, req.Mode))
         {
             string who = role == TxRole.Mult ? "la stazione mult" : rules.Category == InterlockCategory.MultiTwo ? $"TX{group}" : "la stazione run";
+            string change = rules.ModeIsChange ? "cambio di banda o modo" : "cambio banda";
             bool minTime = rules.MinTimeOnBand > TimeSpan.Zero && (role == TxRole.Run || rules.MinTimeAppliesToMult);
             if (minTime && nowUtc < st.BandSinceUtc + rules.MinTimeOnBand)
             {
                 var next = st.BandSinceUtc + rules.MinTimeOnBand;
-                return TxDecision.Deny($"Regola dei {rules.MinTimeOnBand.TotalMinutes:0} minuti: {who} è sui {st.Band} dalle {Hm(st.BandSinceUtc)}, " +
-                                       $"prossimo cambio banda alle {Hm(next)}", next);
+                return TxDecision.Deny($"Regola dei {rules.MinTimeOnBand.TotalMinutes:0} minuti: {who} è sui {Place(rules, st.Band, st.Mode)} dalle {Hm(st.BandSinceUtc)}, " +
+                                       $"prossimo {change} alle {Hm(next)}", next);
             }
             if (rules.MaxBandChangesPerClockHour > 0 && st.ChangesThisHour >= rules.MaxBandChangesPerClockHour)
             {
                 var next = ClockHour(nowUtc).AddHours(1);
-                return TxDecision.Deny($"{(rules.Category == InterlockCategory.MultiTwo ? "M2" : "Multi-one")}: {who} ha già fatto " +
+                return TxDecision.Deny($"{(rules.Category == InterlockCategory.MultiTwo ? "M2: " : "")}{who} ha già fatto " +
                                        $"{st.ChangesThisHour} cambi di banda su {rules.MaxBandChangesPerClockHour} in quest'ora, prossimo cambio alle {Hm(next)}", next);
             }
         }
@@ -139,7 +151,7 @@ public static class InterlockEngine
         var sorted = log.Where(e => e.Band.Length > 0).OrderBy(e => e.TimeUtc).ToList();
         if (rules.Category == InterlockCategory.Unlimited) return res;
 
-        var band = new Dictionary<int, (string Band, DateTime Since)>();
+        var band = new Dictionary<int, (string Band, Mode? Mode, DateTime Since)>();
         var changes = new Dictionary<(int, DateTime), int>();
         foreach (var e in sorted)
         {
@@ -156,14 +168,14 @@ public static class InterlockEngine
                     res.Add(new(e.TimeUtc, e.Tx, e.Band, e.Call, ViolationKind.MultOnRunBand, $"{Hm(e.TimeUtc)} {e.Call}: la stazione mult è sulla banda della run ({e.Band})"));
             }
 
-            if (!band.TryGetValue(g, out var cur)) { band[g] = (e.Band, e.TimeUtc); continue; }
-            if (SameBand(cur.Band, e.Band)) continue;
+            if (!band.TryGetValue(g, out var cur)) { band[g] = (e.Band, e.Mode, e.TimeUtc); continue; }
+            if (SamePlace(rules, cur.Band, cur.Mode, e.Band, e.Mode)) continue;
 
             // cambio di banda
             bool minTime = rules.MinTimeOnBand > TimeSpan.Zero && (role == TxRole.Run || rules.MinTimeAppliesToMult);
             if (minTime && e.TimeUtc < cur.Since + rules.MinTimeOnBand)
                 res.Add(new(e.TimeUtc, e.Tx, e.Band, e.Call, ViolationKind.TenMinuteRule,
-                    $"{Hm(e.TimeUtc)} {e.Call}: TX{g} passa dai {cur.Band} ai {e.Band} dopo {(e.TimeUtc - cur.Since).TotalMinutes:0.#} minuti " +
+                    $"{Hm(e.TimeUtc)} {e.Call}: TX{g} passa dai {Place(rules, cur.Band, cur.Mode)} ai {Place(rules, e.Band, e.Mode)} dopo {(e.TimeUtc - cur.Since).TotalMinutes:0.#} minuti " +
                     $"(minimo {rules.MinTimeOnBand.TotalMinutes:0}, dal primo QSO delle {Hm(cur.Since)})"));
             if (rules.MaxBandChangesPerClockHour > 0)
             {
@@ -174,7 +186,7 @@ public static class InterlockEngine
                     res.Add(new(e.TimeUtc, e.Tx, e.Band, e.Call, ViolationKind.BandChangesPerHour,
                         $"{Hm(e.TimeUtc)} {e.Call}: TX{g} al {n}° cambio di banda nell'ora delle {e.TimeUtc:HH}:00 (max {rules.MaxBandChangesPerClockHour})"));
             }
-            band[g] = (e.Band, e.TimeUtc);
+            band[g] = (e.Band, e.Mode, e.TimeUtc);
         }
         return res;
     }

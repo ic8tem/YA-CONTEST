@@ -6,8 +6,8 @@ using YaContest.Core.Model;
 namespace YaContest.Core.MultiOp;
 
 /// <summary>
-/// Un QSO del log condiviso. <see cref="Gid"/> è unico in tutta la rete: "STAZIONE#idlocale" della stazione che lo ha
-/// registrato per prima, così due istanze non si scontrano mai. Le modifiche si risolvono con "vince l'ultima"
+/// Un QSO del log condiviso. <see cref="Gid"/> è unico in tutta la rete: "STAZIONE#idlocale-ora" della stazione che lo ha
+/// registrato per prima (nei log vecchi senza l'ora), così due istanze non si scontrano mai. Le modifiche si risolvono con "vince l'ultima"
 /// (<see cref="Rev"/>, a parità il nome di chi ha modificato); una cancellazione resta come "lapide" (<see cref="Deleted"/>)
 /// perché si propaghi anche a chi era scollegato.
 /// </summary>
@@ -56,13 +56,23 @@ public sealed class PeerLog
     /// <summary>Nome della stazione locale (prefisso dei Gid dei QSO registrati qui).</summary>
     public string Station { get; }
 
+    /// <summary>QTC del WAE condivisi con le altre postazioni.</summary>
+    public PeerQtcLog Qtcs { get; }
+
     public PeerLog(string station)
     {
         Station = (station ?? "").Trim().ToUpperInvariant();
         if (Station.Length == 0) throw new ArgumentException("Nome stazione obbligatorio", nameof(station));
+        Qtcs = new PeerQtcLog(Station);
     }
 
-    public static string MakeGid(string station, long localId) => $"{station.Trim().ToUpperInvariant()}#{localId}";
+    /// <summary>
+    /// Identificativo in rete. Oltre al numero locale c'è l'ora del QSO: un PC sostituito, con lo stesso nome e il log vuoto,
+    /// riparte dal numero 1 e senza l'ora sovrascriverebbe i QSO fatti col PC di prima. Dall'ora, e non da un numero a caso,
+    /// perché lo stesso log riaperto senza il suo file .multiop.json ridia gli stessi identificativi.
+    /// </summary>
+    public static string MakeGid(string station, long localId, DateTime timeUtc) =>
+        $"{station.Trim().ToUpperInvariant()}#{localId}-{timeUtc.Ticks / TimeSpan.TicksPerSecond:X}";
 
     public int Count { get { lock (_lock) return _byGid.Values.Count(r => !r.Deleted); } }
 
@@ -110,7 +120,7 @@ public sealed class PeerLog
     {
         lock (_lock)
         {
-            string gid = _gidOfLocal.TryGetValue(localId, out var g) ? g : MakeGid(Station, localId);
+            string gid = _gidOfLocal.TryGetValue(localId, out var g) ? g : MakeGid(Station, localId, q?.TimeUtc ?? default);
             _byGid.TryGetValue(gid, out var old);
             var rec = new SharedQso
             {
@@ -156,6 +166,8 @@ public sealed class PeerLog
         public string Station { get; set; } = "";
         public List<SharedQso> Records { get; set; } = new();
         public Dictionary<string, long> Local { get; set; } = new();
+        public List<SharedQtc>? Qtcs { get; set; }
+        public Dictionary<string, long>? QtcLocal { get; set; }
     }
 
     /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica).</summary>
@@ -163,6 +175,7 @@ public sealed class PeerLog
     {
         FileImage img;
         lock (_lock) img = new FileImage { Station = Station, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid) };
+        if (Qtcs.Image() is { Records.Count: > 0 } t) { img.Qtcs = t.Records; img.QtcLocal = t.Local; }
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
         var tmp = path + ".tmp";
@@ -182,6 +195,7 @@ public sealed class PeerLog
                 if (!_byGid.TryGetValue(r.Gid, out var old) || r.IsNewerThan(old)) { _byGid[r.Gid] = r.Clone(); _lastRev = Math.Max(_lastRev, r.Rev); }
             foreach (var kv in img.Local) { _localOfGid[kv.Key] = kv.Value; _gidOfLocal[kv.Value] = kv.Key; }
         }
+        Qtcs.Load(img.Qtcs, img.QtcLocal);
     }
 }
 

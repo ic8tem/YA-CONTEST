@@ -2044,18 +2044,20 @@ public sealed partial class AppServices : IDisposable
             foreach (var q in session.Log)
                 if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id);
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
-                        ?? RulesForContest(session.Def.Id, session.Def.Cabrillo, Category());
+                        ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
             var link = _link = new YaContest.Core.MultiOp.PeerLink(new YaContest.Core.MultiOp.PeerLinkOptions
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
-                SerialPerBand = session.Def.IsSerialPerBand,
+                SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
+            StartQtcShare(link, session);
+            if (_linkFile != null) Safe(() => log.Save(_linkFile));
             link.Start();
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
@@ -2068,31 +2070,9 @@ public sealed partial class AppServices : IDisposable
 
     public const string AutoRules = "Automatica (dal contest e dalla categoria)";
 
-    /// <summary>
-    /// Regole di trasmissione secondo il regolamento del contest aperto e la categoria (multi-single, multi-two,
-    /// multi-multi): CQ WW, CQ WPX, ARRL DX, IARU HF, WAE, All Asian, WW Digi; per gli altri le regole generiche.
-    /// </summary>
-    public static YaContest.Core.MultiOp.InterlockRules RulesForContest(string id, string cabrillo, ContestCategory cat)
-    {
-        string k = (id + " " + cabrillo).ToUpperInvariant();
-        bool multi = cat.Operator == "MULTI-OP";
-        string tx = cat.Transmitter.ToUpperInvariant();
-        if (!multi) return YaContest.Core.MultiOp.InterlockPresets.GenericMultiSingle;   // single-op con più postazioni: un segnale alla volta
-        if (tx is "UNLIMITED" or "LIMITED") return YaContest.Core.MultiOp.InterlockPresets.Unlimited;
-        bool two = tx == "TWO";
-        if (k.Contains("CQWW") || k.Contains("CQ-WW")) return two ? YaContest.Core.MultiOp.InterlockPresets.CqWwMultiTwo : YaContest.Core.MultiOp.InterlockPresets.CqWwMultiSingle;
-        if (k.Contains("CQWPX") || k.Contains("CQ-WPX")) return two ? YaContest.Core.MultiOp.InterlockPresets.CqWpxMultiTwo : YaContest.Core.MultiOp.InterlockPresets.CqWpxMultiSingle;
-        if (two) return YaContest.Core.MultiOp.InterlockPresets.GenericMultiTwo;
-        if (k.Contains("ARRLDX") || k.Contains("ARRL-DX")) return YaContest.Core.MultiOp.InterlockPresets.ArrlDxMultiSingle;
-        if (k.Contains("IARUHF") || k.Contains("IARU-HF")) return YaContest.Core.MultiOp.InterlockPresets.IaruHfMultiSingle;
-        if (k.Contains("WAE") || k.Contains("DARC-WAEDC")) return YaContest.Core.MultiOp.InterlockPresets.WaeMultiSingle;
-        if (k.Contains("AADX") || k.Contains("AA-")) return YaContest.Core.MultiOp.InterlockPresets.AadxMultiSingle;
-        if (k.Contains("WWDIGI") || k.Contains("WW-DIGI")) return YaContest.Core.MultiOp.InterlockPresets.WwDigiMultiOne;
-        return YaContest.Core.MultiOp.InterlockPresets.GenericMultiSingle;
-    }
-
     void StopLink()
     {
+        StopQtcShare();
         var l = _link; _link = null;
         if (l == null) return;
         if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
@@ -2106,16 +2086,21 @@ public sealed partial class AppServices : IDisposable
         if (s == null || l == null) return;
         try
         {
+            // il legame si guarda adesso: fra l'arrivo e questo momento il QSO può essere già entrato nel log
+            var local = l.Log.LocalIdOf(c.Gid) ?? c.LocalId;
             switch (c.Kind)
             {
+                case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null && local is long known && s.Log.Any(x => x.Id == known):
+                    c.Qso.Id = known; s.Update(c.Qso);
+                    break;
                 case YaContest.Core.MultiOp.PeerChangeKind.Added when c.Qso != null:
                     var q = s.Add(c.Qso);
                     l.Log.Bind(c.Gid, q.Id);
                     break;
-                case YaContest.Core.MultiOp.PeerChangeKind.Updated when c.Qso != null && c.LocalId is long id:
+                case YaContest.Core.MultiOp.PeerChangeKind.Updated when c.Qso != null && local is long id:
                     c.Qso.Id = id; s.Update(c.Qso);
                     break;
-                case YaContest.Core.MultiOp.PeerChangeKind.Deleted when c.LocalId is long del:
+                case YaContest.Core.MultiOp.PeerChangeKind.Deleted when local is long del:
                     s.Delete(del);
                     if (s.Log.Count == 0) l.ResetSerials();
                     break;
@@ -2154,7 +2139,8 @@ public sealed partial class AppServices : IDisposable
     {
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore().ConfigureAwait(false)) return false;
-        if (await If12BeforeTxAsync().ConfigureAwait(false)) return true;
+        try { if (await If12BeforeTxAsync().ConfigureAwait(false)) return true; }
+        catch (Exception) { TxDone(); throw; }
         TxDone();   // la radio è rimasta in AM: non si trasmette
         return false;
     }
@@ -2175,13 +2161,15 @@ public sealed partial class AppServices : IDisposable
             if (!ok) return false;
         }
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
-        SetAmpTx(true);   // l'ampli non cambia banda mentre si trasmette
+        _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
         var l = _link;
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
-        var d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false);
+        YaContest.Core.MultiOp.TxDecision d;
+        try { d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null, _w.CurrentMode).ConfigureAwait(false); }
+        catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
-        if (!d.Allowed) { SetAmpTx(false); Ui(() => _w.Toast(d.Reason)); return false; }
+        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); return false; }
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
     }
@@ -2283,7 +2271,13 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>Fine di una trasmissione (macro CW/RTTY o messaggio vocale), sul thread dell'interfaccia: serve alla ripetizione del CQ.</summary>
     public event Action? TxFinished;
-    void TxDone() { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); If12AfterTx(); Ui(() => TxFinished?.Invoke()); }
+    void TxDone()
+    {
+        // due macro in coda: la fine della prima non toglie il permesso né lo stato TX dell'ampli alla seconda, ancora in aria
+        if (!_txHold.Leave(() => { try { _link?.ReleaseTransmit(); } catch { } SetAmpTx(false); })) return;
+        If12AfterTx();
+        Ui(() => TxFinished?.Invoke());
+    }
 
     bool QrzLogActive => _qrzLog != null && _w.Session != null && (_w.Session.Def.Id == "DXPEDITION" || _w.Session.Def.IsStationLog || _s.QrzAllContests);
 

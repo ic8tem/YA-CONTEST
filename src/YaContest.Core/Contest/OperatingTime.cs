@@ -41,6 +41,8 @@ public sealed class TimeLimits
     public int? MaxBandChangesPerHour { get; set; }
     /// <summary>Contatori dei cambi di banda e regola dei 10 minuti per trasmettitore (colonna radio del log) invece che per stazione.</summary>
     public bool PerTransmitter { get; set; }
+    /// <summary>La stazione mult (radio 2) è libera dalla regola dei 10 minuti (WAE, UBA, HA-DX: vale solo per la run).</summary>
+    public bool MultFreeOfTimes { get; set; }
     public List<BandSession> BandSessions { get; set; } = new();
     public bool Provisional { get; set; }
     public string Notes { get; set; } = "";
@@ -81,7 +83,9 @@ public sealed class TimeLimits
         l.MinOffMinutes = off ?? DefaultMinOffMinutes;
         // M2 e simili: «each transmitter»; multi-single CQ WW: run e mult con regole dei 10 minuti indipendenti
         var tx = cat?.Transmitter?.ToUpperInvariant();
-        l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
+        var mult = MultiOp.InterlockDefinition.MultStation(def.Id, cat?.Id);
+        l.MultFreeOfTimes = mult.FreeOfTimes;
+        l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || mult.Allowed || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc) ?? StartFromWhen(def.When);
         return l;
     }
@@ -450,6 +454,7 @@ public static class OperatingTimeCalc
             var list = g.OrderBy(q => q.TimeUtc).ToList();
             string Key(Qso q) => lim.TenMinuteIncludesMode ? q.Band + "|" + q.Mode : q.Band;
             var st = new TxBandStatus { Radio = g.Key, MaxChangesPerHour = lim.MaxBandChangesPerHour };
+            bool tenMin = lim.TenMinuteRule && !(lim.MultFreeOfTimes && g.Key == 2);
             string? cur = null; DateTime since = default; string? prevBand = null;
             var perHour = new Dictionary<DateTime, int>();
             foreach (var q in list)
@@ -458,7 +463,7 @@ public static class OperatingTimeCalc
                 if (cur == null) { cur = k; since = q.TimeUtc; }
                 else if (k != cur)
                 {
-                    if (lim.TenMinuteRule && (q.TimeUtc - since).TotalMinutes < 10) st.TenMinuteViolations++;
+                    if (tenMin && (q.TimeUtc - since).TotalMinutes < 10) st.TenMinuteViolations++;
                     else { cur = k; since = q.TimeUtc; }
                 }
                 if (prevBand != null && q.Band != prevBand)
@@ -470,7 +475,7 @@ public static class OperatingTimeCalc
             }
             var lastQ = list[^1];
             st.Band = lastQ.Band; st.Mode = lastQ.Mode; st.SinceUtc = since;
-            if (lim.TenMinuteRule) st.FreeChangeAtUtc = since.AddMinutes(10);
+            if (tenMin) st.FreeChangeAtUtc = since.AddMinutes(10);
             st.ChangesThisHour = perHour.GetValueOrDefault(hourStart);
             if (lim.MaxBandChangesPerHour is int mx) st.HoursOverChangeLimit = perHour.Count(kv => kv.Value > mx);
             rep.Transmitters.Add(st);

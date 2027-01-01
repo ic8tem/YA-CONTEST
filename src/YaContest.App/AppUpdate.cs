@@ -325,6 +325,7 @@ public sealed partial class AppServices
 
     void ShowUpdateDialog(AppRelease rel)
     {
+        if (_w.GuideOpen) { _w.AfterGuide(() => ShowUpdateDialog(rel)); return; }   // un avviso alla volta: prima finisce la verifica guidata
         var kind = Kind;
         bool canInstall = CanDownload(rel, kind);
         bool byHand = canInstall && Updater.IsPackage(kind) && !CanInstallPackage;   // si scarica, poi il comando lo dà l'utente

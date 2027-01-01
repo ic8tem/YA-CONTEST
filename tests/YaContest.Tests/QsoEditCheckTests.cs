@@ -36,7 +36,7 @@ public class QsoEditCheckTests
     [InlineData("CQWWCW", "K1ABC", "20", new[] { "599", "05" }, null)]
     [InlineData("CQWWCW", "K1ABC", "20", new[] { "599", "82" }, "«82» non è una zona CQ (1–40)")]
     [InlineData("CQWWCW", "K1ABC", "20", new[] { "599", "" }, null)]   // vuoto: lo dicono gli altri controlli
-    [InlineData("IAC", "IK1ABC", "2", new[] { "59", "001", "JN61F" }, "«JN61F» non è un locatore")]
+    [InlineData("IAC", "IK1ABC", "2", new[] { "59", "JN61F" }, "«JN61F» non è un locatore")]
     [InlineData("ARIDX", "IK1ABC", "20", new[] { "599", "TO" }, null)]
     [InlineData("ARIDX", "IK1ABC", "20", new[] { "599", "QQ" }, "«QQ» non è nell'elenco ammesso")]
     public void DatoImpossibile(string id, string call, string band, string[] v, string? text)

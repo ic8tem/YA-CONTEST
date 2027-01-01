@@ -33,6 +33,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool WorkDupes { get; set; } = true;
     /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
     public bool CatLostWarn { get; set; } = true;
+    /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>
+    public string RigDataMeans { get; set; } = "contest";
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;

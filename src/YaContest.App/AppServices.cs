@@ -998,11 +998,14 @@ public sealed partial class AppServices : IDisposable
     public void ChangeCwSpeed(int delta)
     {
         _s.CwWpm = Math.Clamp(_s.CwWpm + delta, 10, 60);
-        try { _cw?.SetSpeed(_s.CwWpm); } catch (Exception ex) { Diagnostics.Write("Velocità CW", ex); }
+        try { _cw?.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, _cwDelta)); } catch (Exception ex) { Diagnostics.Write("Velocità CW", ex); }
         _w.Toast($"CW {_s.CwWpm} WPM");
         _w.RefreshAll();
         _s.Save();
     }
+
+    /// <summary>Differenza del tratto fra «&lt;» e «&gt;» in trasmissione: cambiando velocità a metà del tratto resta.</summary>
+    volatile int _cwDelta;
 
     public void Rit(int dir)
     {
@@ -1097,12 +1100,13 @@ public sealed partial class AppServices : IDisposable
                 {
                     foreach (var (seg, delta) in CwSpeedSteps.Split(text + " "))
                     {
+                        _cwDelta = delta;
                         _cw!.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, delta));
                         if (!await _cw.SendAsync(seg).ConfigureAwait(false)) return;
                     }
                     sentOk = true;
                 }
-                finally { _cw?.SetSpeed(_s.CwWpm); }
+                finally { _cwDelta = 0; _cw?.SetSpeed(_s.CwWpm); }
                 return;
             }
             sentOk = await _cw!.SendAsync(text + " ").ConfigureAwait(false);

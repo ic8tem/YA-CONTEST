@@ -74,6 +74,7 @@ public sealed class PeerLink : IDisposable
     readonly List<Task> _tasks = new();
     long _reqId;
     bool _selfTransmitting;
+    volatile bool _selfCq, _selfQso;   // che cosa sta mandando questa stazione
     string _masterStation = "", _refused = "", _noQtc = "";
 
     public PeerLinkOptions Options { get; }
@@ -107,6 +108,8 @@ public sealed class PeerLink : IDisposable
     public event Action<int>? SyncCompleted;
     /// <summary>Cambiano le stazioni che hanno il permesso di trasmettere.</summary>
     public event Action<IReadOnlyList<TxLease>>? TransmitHoldersChanged;
+    /// <summary>Singolo operatore: il CQ in aria va interrotto, la stazione indicata deve mandare un messaggio di QSO.</summary>
+    public event Action<string>? CqPreempted;
 
     public PeerLink(PeerLinkOptions options, PeerLog? log = null)
     {
@@ -117,6 +120,13 @@ public sealed class PeerLink : IDisposable
         {
             Interlock = new TransmitInterlock(options.Rules, Log.TxEntries) { LeaseTimeout = options.TxLeaseTimeout };
             Interlock.HoldersChanged += OnHoldersChanged;
+            Interlock.CqMustStop += (station, other) =>
+            {
+                if (Same(station, Station)) { StopCq(other); return; }
+                PeerConnection? c;
+                lock (_lock) _clients.TryGetValue(station, out c);
+                _ = c?.SendAsync(PeerProtocol.StopCq, new PeerProtocol.StopCqBody { For = other });
+            };
         }
     }
 
@@ -268,14 +278,29 @@ public sealed class PeerLink : IDisposable
     /// <param name="tx">Numero del trasmettitore (Qso.Radio): MS 1 = run, 2 = mult; M2 1/2.</param>
     /// <param name="isNewMult">Il corrispondente è un nuovo moltiplicatore? (null = non si sa, es. CQ)</param>
     /// <param name="mode">Modo in cui si trasmette (regole «banda e modo»)</param>
-    public async Task<TxDecision> RequestTransmitAsync(string band, int tx = 1, bool? isNewMult = null, Mode? mode = null, CancellationToken ct = default)
+    /// <param name="cq">È un CQ? (falso = messaggio di QSO, null = altro). Con un operatore solo il QSO interrompe il CQ dell'altra radio,
+    /// e dietro un altro messaggio di QSO aspetta: <see cref="TxDecision.Wait"/>.</param>
+    public async Task<TxDecision> RequestTransmitAsync(string band, int tx = 1, bool? isNewMult = null, Mode? mode = null, bool? cq = null, CancellationToken ct = default)
     {
-        if (IsMaster)
+        var d = await AskTransmitAsync(band, tx, isNewMult, mode, cq, ct).ConfigureAwait(false);
+        if (d.Allowed)
         {
-            var d = Interlock!.Request(new TxRequest(Station, band, tx, isNewMult, mode));
-            if (d.Allowed) _selfTransmitting = true;
-            return d;
+            if (cq != true) _selfQso = true;
+            _selfCq = !_selfQso;
+            if (IsMaster) _selfTransmitting = true;
         }
+        return d;
+    }
+
+    /// <summary>Un'altra stazione sta trasmettendo (per chi aspetta il suo turno).</summary>
+    public bool OthersOnAir => (IsMaster ? Interlock!.Holders : _holders).Any(h => !Same(h.Station, Station));
+
+    /// <summary>Ordine arrivato in ritardo, col CQ già finito o con un messaggio di QSO in coda: non si interrompe niente.</summary>
+    void StopCq(string other) { if (_selfCq) Raise(CqPreempted, other); }
+
+    async Task<TxDecision> AskTransmitAsync(string band, int tx, bool? isNewMult, Mode? mode, bool? cq, CancellationToken ct)
+    {
+        if (IsMaster) return Interlock!.Request(new TxRequest(Station, band, tx, isNewMult, mode, cq));
         // principale muta: chi trasmette non si sa, ma i tempi e i cambi di banda si contano anche dal log di qui
         TxDecision Alone()
         {
@@ -290,7 +315,7 @@ public sealed class PeerLink : IDisposable
         _txWait[id] = tcs;
         try
         {
-            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult, Mode = mode }).ConfigureAwait(false)) return Alone();
+            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult, Mode = mode, Cq = cq }).ConfigureAwait(false)) return Alone();
             return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, null).ConfigureAwait(false) ?? Alone();
         }
         finally { _txWait.TryRemove(id, out _); }
@@ -309,6 +334,7 @@ public sealed class PeerLink : IDisposable
     /// <summary>Fine trasmissione: libera il gettone.</summary>
     public void ReleaseTransmit()
     {
+        _selfCq = _selfQso = false;
         if (IsMaster) { _selfTransmitting = false; Interlock!.Release(Station); }
         else _ = _conn?.SendAsync(PeerProtocol.TxRel, new PeerProtocol.Empty());
     }
@@ -536,8 +562,8 @@ public sealed class PeerLink : IDisposable
             case PeerProtocol.TxReq:
                 if (e.Body<PeerProtocol.TxReqBody>() is { } tr)
                 {
-                    var d = Interlock!.Request(new TxRequest(station, tr.Band, tr.Tx, tr.IsNewMult, tr.Mode));
-                    await conn.SendAsync(PeerProtocol.TxRes, new PeerProtocol.TxResBody { Id = tr.Id, Allowed = d.Allowed, Reason = d.Reason, Warning = d.Warning, RetryAtUtc = d.RetryAtUtc }).ConfigureAwait(false);
+                    var d = Interlock!.Request(new TxRequest(station, tr.Band, tr.Tx, tr.IsNewMult, tr.Mode, tr.Cq));
+                    await conn.SendAsync(PeerProtocol.TxRes, new PeerProtocol.TxResBody { Id = tr.Id, Allowed = d.Allowed, Reason = d.Reason, Warning = d.Warning, RetryAtUtc = d.RetryAtUtc, Wait = d.Wait, By = d.By }).ConfigureAwait(false);
                 }
                 break;
             case PeerProtocol.TxRel:
@@ -685,7 +711,10 @@ public sealed class PeerLink : IDisposable
                         break;
                     case PeerProtocol.TxRes:
                         if (e.Body<PeerProtocol.TxResBody>() is { } t && _txWait.TryGetValue(t.Id, out var tt))
-                            tt.TrySetResult(new TxDecision(t.Allowed, t.Reason, t.RetryAtUtc) { Warning = t.Warning });
+                            tt.TrySetResult(new TxDecision(t.Allowed, t.Reason, t.RetryAtUtc) { Warning = t.Warning, Wait = t.Wait, By = t.By });
+                        break;
+                    case PeerProtocol.StopCq:
+                        StopCq(e.Body<PeerProtocol.StopCqBody>()?.For ?? "");
                         break;
                     case PeerProtocol.TxState:
                         if (e.Body<PeerProtocol.TxStateBody>() is { } ts) { _holders = ts.Holders; Raise(TransmitHoldersChanged, (IReadOnlyList<TxLease>)ts.Holders); }

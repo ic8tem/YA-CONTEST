@@ -1140,8 +1140,8 @@ public sealed partial class AppServices : IDisposable
     async Task SendRtty(string text)
     {
         if (_fsk != null || _s.RttyTx != "afsk") { await SendRttyNow(text).ConfigureAwait(false); return; }
-        if (!_afskQ.Enter(text)) return;
-        for (string? t = text; t != null; t = _afskQ.Leave())
+        if (!_afskQ.Enter(text)) { QueuedTx(); return; }
+        for (string? t = text; t != null; _txKind.Value = TxKind.Message, t = _afskQ.Leave())
             try
             {
                 // testo scritto in diretta ancora aperto: si chiude dopo l'ultimo carattere, poi parte il messaggio
@@ -1344,6 +1344,7 @@ public sealed partial class AppServices : IDisposable
         _w.RefreshAll();
         _ = Task.Run(async () =>
         {
+            _txKind.Value = TxKind.Tune;
             Mode? restore = null;
             bool gate = false;
             try
@@ -1443,6 +1444,7 @@ public sealed partial class AppServices : IDisposable
         if (Interlocked.CompareExchange(ref _voiceBusy, 1, 0) != 0)
         {
             _voiceQ.Enqueue((keys, call));
+            QueuedTx();
             int n = _voiceQ.Count;
             Ui(() => _w.Toast($"F{string.Join("+F", keys)} in coda ({n})"));
             return;
@@ -1472,7 +1474,7 @@ public sealed partial class AppServices : IDisposable
             {
                 Volatile.Write(ref _voiceBusy, 0);
                 if (gen != Volatile.Read(ref _txGen)) _voiceQ.Clear();
-                else if (_voiceQ.TryDequeue(out var late)) PlayVoice(late.keys, late.call);   // premuto proprio alla fine
+                else if (_voiceQ.TryDequeue(out var late)) { _txKind.Value = TxKind.Message; PlayVoice(late.keys, late.call); }   // premuto proprio alla fine
             }
         });
     }
@@ -2111,6 +2113,7 @@ public sealed partial class AppServices : IDisposable
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
+            link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => _w.Toast($"Chat da {m.From}: {m.Text}"));
             StartQtcShare(link, session);
@@ -2227,7 +2230,7 @@ public sealed partial class AppServices : IDisposable
         if (l == null) return true;
         bool? newMult = _w.LastEvaluation is { } ev ? ev.NewMults.Count > 0 : null;
         YaContest.Core.MultiOp.TxDecision d;
-        try { d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null, _w.CurrentMode).ConfigureAwait(false); }
+        try { d = await AskTxAsync(l, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false); }
         catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
         if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); return false; }

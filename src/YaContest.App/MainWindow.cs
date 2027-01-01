@@ -2159,6 +2159,7 @@ public sealed partial class MainWindow : Window
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
+        using var cq = k == 1 ? Services?.AsCq() : null;
         if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
         if (text.Contains("{WIPE}")) { Wipe(); return; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return; }

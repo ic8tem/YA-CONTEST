@@ -13,11 +13,11 @@ public readonly record struct TxLogEntry(DateTime TimeUtc, string Band, int Tx, 
     public static IReadOnlyList<TxLogEntry> FromLog(IEnumerable<Qso> log) => log.Select(FromQso).ToList();
 }
 
-/// <summary>Richiesta di trasmettere: chi (nome stazione), su che banda, con quale trasmettitore, se il corrispondente è un nuovo molt (null = non noto), in che modo (null = non noto, versioni vecchie).</summary>
-public sealed record TxRequest(string Station, string Band, int Tx = 1, bool? IsNewMult = null, Mode? Mode = null);
+/// <summary>Richiesta di trasmettere: chi (nome stazione), su che banda, con quale trasmettitore, se il corrispondente è un nuovo molt (null = non noto), in che modo, e se è un CQ o un messaggio di QSO (null = non noto: TUNE, versioni vecchie).</summary>
+public sealed record TxRequest(string Station, string Band, int Tx = 1, bool? IsNewMult = null, Mode? Mode = null, bool? Cq = null);
 
 /// <summary>Una stazione che in questo momento ha il permesso di trasmettere.</summary>
-public sealed record TxLease(string Station, string Band, int Tx, TxRole Role, DateTime GrantedUtc, DateTime ExpiresUtc, Mode? Mode = null);
+public sealed record TxLease(string Station, string Band, int Tx, TxRole Role, DateTime GrantedUtc, DateTime ExpiresUtc, Mode? Mode = null, bool? Cq = null);
 
 /// <summary>Esito di una richiesta: permesso o no, con il motivo; <see cref="RetryAtUtc"/> = quando la richiesta potrà essere accolta, se si sa.</summary>
 public sealed record TxDecision(bool Allowed, string Reason = "", DateTime? RetryAtUtc = null)
@@ -27,6 +27,8 @@ public sealed record TxDecision(bool Allowed, string Reason = "", DateTime? Retr
     /// <summary>Che cosa la ferma; con <see cref="TxBlock.Signal"/> anche chi trasmette e su che banda.</summary>
     public TxBlock Block { get; init; }
     public string By { get; init; } = "";
+    /// <summary>Singolo operatore con più PC: il messaggio di QSO non è perso, aspetta che l'altra radio finisca.</summary>
+    public bool Wait { get; init; }
     public string ByBand { get; init; } = "";
 
     internal static TxDecision Busy(string reason, TxLease by) => new(false, reason) { Block = TxBlock.Signal, By = by.Station, ByBand = by.Band };

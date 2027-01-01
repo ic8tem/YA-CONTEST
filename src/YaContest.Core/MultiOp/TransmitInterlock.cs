@@ -36,6 +36,9 @@ public sealed class TransmitInterlock
     /// <summary>Cambiano le stazioni che hanno il permesso di trasmettere (sollevato fuori dal lock, da qualunque thread).</summary>
     public event Action<IReadOnlyList<TxLease>>? HoldersChanged;
 
+    /// <summary>Singolo operatore: la stazione indicata sta chiamando CQ e un'altra (la seconda) deve mandare un messaggio di QSO.</summary>
+    public event Action<string, string>? CqMustStop;
+
     public IReadOnlyList<TxLease> Holders { get { lock (_lock) return _leases.Values.ToList(); } }
 
     /// <summary>Chiede il permesso di trasmettere. Se la stazione lo ha già sulla stessa banda, lo rinnova.</summary>
@@ -44,6 +47,7 @@ public sealed class TransmitInterlock
         var now = nowUtc ?? _clock();
         TxDecision d;
         IReadOnlyList<TxLease>? changed = null;
+        string stopCq = "";
         lock (_lock)
         {
             bool expired = ExpireLocked(now);
@@ -53,12 +57,22 @@ public sealed class TransmitInterlock
             {
                 _leases.TryGetValue(req.Station, out var old);
                 bool renew = old != null && string.Equals(old.Band, req.Band, StringComparison.OrdinalIgnoreCase) && old.Tx == req.Tx && old.Mode == req.Mode;
-                _leases[req.Station] = new TxLease(req.Station, req.Band, req.Tx, _rules.RoleOf(req.Tx), renew ? old!.GrantedUtc : now, now + LeaseTimeout, req.Mode);
+                _leases[req.Station] = new TxLease(req.Station, req.Band, req.Tx, _rules.RoleOf(req.Tx), renew ? old!.GrantedUtc : now, now + LeaseTimeout, req.Mode,
+                    old?.Cq == false ? false : req.Cq);   // un CQ messo in coda dietro un messaggio di QSO non lo fa diventare interrompibile
                 if (!renew || expired) changed = _leases.Values.ToList();
             }
-            else if (expired) changed = _leases.Values.ToList();
+            else
+            {
+                if (expired) changed = _leases.Values.ToList();
+                if (_rules.SingleOperator && d.Block == TxBlock.Signal && req.Cq == false)
+                {
+                    d = d with { Wait = true };
+                    if (_leases.TryGetValue(d.By, out var by) && by.Cq == true) stopCq = by.Station;
+                }
+            }
         }
         if (changed != null) HoldersChanged?.Invoke(changed);
+        if (stopCq.Length > 0) CqMustStop?.Invoke(stopCq, req.Station);
         return d;
     }
 

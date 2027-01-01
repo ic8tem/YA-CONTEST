@@ -43,6 +43,7 @@ public static class PeerProtocol
     public const int MaxLineBytes = 64 * 1024 * 1024;
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(10);
 
+    public const string StopCq = "stopcq";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
         Ping = "ping", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
@@ -77,8 +78,10 @@ public static class PeerProtocol
     public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
     public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } }
     public sealed class PeersBody { public List<StationStatus> Peers { get; set; } = new(); }
-    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } }
-    public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } }
+    public sealed class TxReqBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Tx { get; set; } = 1; public bool? IsNewMult { get; set; } public Mode? Mode { get; set; } public bool? Cq { get; set; } }
+    public sealed class TxResBody { public long Id { get; set; } public bool Allowed { get; set; } public string Reason { get; set; } = ""; public string Warning { get; set; } = ""; public DateTime? RetryAtUtc { get; set; } public bool Wait { get; set; } public string By { get; set; } = ""; }
+    /// <summary>Master → stazione che chiama CQ: smetti, <see cref="For"/> deve mandare un messaggio di QSO.</summary>
+    public sealed class StopCqBody { public string For { get; set; } = ""; }
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
     public sealed class ErrorBody { public string Text { get; set; } = ""; }
     public sealed class Empty { }

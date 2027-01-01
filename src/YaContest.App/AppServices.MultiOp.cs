@@ -46,6 +46,50 @@ public sealed partial class AppServices
         return true;
     }
 
+    // ------------------------------------------------------------------ singolo operatore con due PC: il QSO vince sul CQ
+    enum TxKind { Message, Cq, Tune }
+    /// <summary>Che cosa si sta mandando: segue il messaggio nelle sue attese, anche su altri thread.</summary>
+    readonly AsyncLocal<TxKind> _txKind = new();
+    bool? TxIsCq => _txKind.Value switch { TxKind.Cq => true, TxKind.Message => false, _ => null };
+    const double WaitTurnSec = 30;
+    readonly SemaphoreSlim _txTurn = new(1, 1);
+
+    /// <summary>Quello che si manda fino a Dispose è un CQ: un messaggio di QSO dell'altra radio può interromperlo.</summary>
+    public IDisposable AsCq() { _txKind.Value = TxKind.Cq; return new EndCq(this); }
+    sealed record EndCq(AppServices S) : IDisposable { public void Dispose() => S._txKind.Value = TxKind.Message; }
+
+    /// <summary>Messaggio messo in coda dietro quello in aria: se è di un QSO, da adesso il CQ davanti non si interrompe più.</summary>
+    void QueuedTx()
+    {
+        if (_link is { } l && TxIsCq == false) _ = l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, null, _w.CurrentMode, false);
+    }
+
+    /// <summary>Permesso di trasmettere. Con un operatore solo un messaggio di QSO aspetta la fine di quello dell'altra radio; Esc lo toglie dall'attesa.</summary>
+    async Task<TxDecision> AskTxAsync(PeerLink l, bool? newMult)
+    {
+        int gen = Volatile.Read(ref _txGen);
+        Task<TxDecision> Ask() => l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, newMult, _w.CurrentMode, TxIsCq);
+        var d = await Ask().ConfigureAwait(false);
+        if (!d.Wait) return d;
+        _txHold.Leave(() => SetAmpTx(false));   // in attesa non si trasmette: amplificatore e band map restano liberi
+        await _txTurn.WaitAsync().ConfigureAwait(false);   // due messaggi in attesa partono nell'ordine in cui sono stati premuti
+        try
+        {
+            Ui(() => _w.Toast($"In attesa: l'altra radio ({d.By}) sta trasmettendo. Parte da solo quando finisce, Esc lo toglie"));
+            var end = DateTime.UtcNow.AddSeconds(WaitTurnSec);
+            while (d.Wait)
+            {
+                do await Task.Delay(30).ConfigureAwait(false);
+                while (l.OthersOnAir && gen == Volatile.Read(ref _txGen) && DateTime.UtcNow < end);
+                if (gen != Volatile.Read(ref _txGen)) return TxDecision.Deny("Messaggio tolto dall'attesa");
+                if (DateTime.UtcNow >= end) return TxDecision.Deny($"L'altra radio ({d.By}) trasmette ancora: messaggio non mandato");
+                d = await Ask().ConfigureAwait(false);
+            }
+            return d;
+        }
+        finally { _txHold.Enter(() => SetAmpTx(true)); _txTurn.Release(); }
+    }
+
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
     void StartQtcShare(PeerLink link, ContestSession s)
     {

@@ -46,6 +46,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.F3 && e.KeyModifiers == ca) { Services?.SelfSpot(); return true; }                                     // self-spot (AltGr+F3)
         if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Alt) { AskClusterCommand(); return true; }                         // comando al cluster
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
+        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Alt) { StackEntry(); return true; }   // in attesa
         if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.ToggleRigFilter(); return true; }   // filtro della radio stretto / largo
         if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato

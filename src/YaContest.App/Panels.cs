@@ -581,21 +581,8 @@ public sealed class DigitalPanel : UserControl
     /// <summary>Ridisegna i nominativi in attesa (clic = nel campo adesso, tasto destro = via).</summary>
     public void ShowStack()
     {
-        _stackBar.Children.Clear();
-        _stackBar.IsVisible = _w.Stack.Count > 0;
-        if (_w.Stack.Count == 0) return;
-        var head = Ui.Text("In attesa:", 12, false, "YaMuted"); head.Margin = new Thickness(0, 0, 6, 0); head.VerticalAlignment = VerticalAlignment.Center;
-        _stackBar.Children.Add(head);
-        foreach (var call in _w.Stack.Calls)
-        {
-            var b = new Button { Content = Ui.Text(call, 13, true, _w.CallColor(call), true), Padding = new Thickness(6, 1), Margin = new Thickness(0, 1, 4, 1), Focusable = false };
-            b.Res(Button.BackgroundProperty, "YaBg"); b.Res(Button.BorderBrushProperty, "YaBorder"); b.BorderThickness = new Thickness(1);
-            ToolTip.SetTip(b, "Clic: nel campo adesso · tasto destro: via dall'attesa");
-            b.Click += (_, _) => { _w.Stack.Remove(call); _w.PutText(call); ShowStack(); };
-            b.PointerReleased += (_, e) => { if (e.InitialPressMouseButton == MouseButton.Right) { _w.Stack.Remove(call); ShowStack(); e.Handled = true; } };
-            _stackBar.Children.Add(b);
-        }
-        FollowEnd();
+        _w.FillStack(_stackBar, _rtty);
+        if (_stackBar.IsVisible) FollowEnd();
     }
 
     /// <summary>Porta in vista l'ultima riga, a impaginazione finita.</summary>
@@ -934,8 +921,8 @@ public sealed class DigitalPanel : UserControl
         else return;
         word = new string(word.Where(c => char.IsLetterOrDigit(c) || c == '/').ToArray());
         if (word.Length == 0) return;
-        // RTTY, Ctrl+clic: in attesa, si lavora dopo il QSO in corso
-        if (_rtty && e.KeyModifiers.HasFlag(KeyModifiers.Control)) { _w.StackCall(word); e.Handled = true; return; }
+        // RTTY e CW, Ctrl+clic: in attesa, si lavora dopo il QSO in corso
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) { _w.StackCall(word); e.Handled = true; return; }
         // allo scambio: Maiuscolo, numeri, locatori, e le parole fatte solo delle lettere Q…P (un numero arrivato
         // in lettere: senza cifre non è un nominativo); nel campo numerico vengono convertite (TOO → 599, QPQ → 101)
         bool exch = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || word.All(char.IsDigit)

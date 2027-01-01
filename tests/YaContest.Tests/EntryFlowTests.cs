@@ -339,4 +339,17 @@ public class EntryFlowTests
         Assert.Equal(("A & B", "x,y"), r2[2]); Assert.Equal("qrl?", s2[1].Text); Assert.Equal("z", s2[2].Text);
         Assert.Empty(MacroFile.Parse(new[] { "F1 CQ,cq" }).Sp);
     }
+
+    // ------------------------------------------------------------------ nominativi in attesa in CW e fonia
+    [Theory]
+    [InlineData(Mode.CW)] [InlineData(Mode.SSB)] [InlineData(Mode.RTTY)]
+    public void Coda_vale_qui_in_questo_modo_e_in_RUN(Mode mode)
+    {
+        CallStack Two() { var s = new CallStack(); Assert.Null(s.Check(14025, mode, true)); s.Add("DL1ABC", 14025); s.Add("OK2XYZ", 14025); return s; }
+        var q = Two(); Assert.Null(q.Check(14025.4, mode, true)); Assert.Equal(2, q.Count); Assert.Equal("DL1ABC", q.Next());
+        Assert.Equal("Frequenza cambiata", q.Check(14027, mode, true)); Assert.Equal(0, q.Count); Assert.Null(q.Check(14030, mode, true));   // vuota: niente da dire
+        q = Two(); Assert.Equal("Frequenza cambiata", q.Check(7025, mode, true));                                                           // altra banda
+        q = Two(); Assert.Equal("Modo cambiato", q.Check(14025, mode == Mode.CW ? Mode.SSB : Mode.CW, true)); Assert.Equal(0, q.Count);
+        q = Two(); Assert.Equal("S&P", q.Check(14025, mode, false)); Assert.Equal(0, q.Count);
+    }
 }

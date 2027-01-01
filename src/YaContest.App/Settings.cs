@@ -35,6 +35,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
+    /// <summary>CW in RUN con nominativi in attesa: un messaggio solo chiude il QSO e chiama il prossimo («DL1ABC TU NOW OK2XYZ 5NN 124»).</summary>
+    public bool CwTuNow { get; set; }
     /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
     public string IncompleteQso { get; set; } = "warn";
     /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>

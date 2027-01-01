@@ -110,6 +110,22 @@ public class QsoShareTests
         Assert.Equal("K1ABC K2ABC K3ABC", Calls(Open(open, "a.yalog").S.Log));
     });
 
+    /// <summary>Finestra «Modifica QSO» aperta mentre un'altra postazione corregge o cancella lo stesso QSO: si dice e non si salva.</summary>
+    [Fact]
+    public void EditingAQso_ChangedMeanwhileByAnother_IsNotSaved() => With((open, _) =>
+    {
+        var s = open("a.yalog"); var opened = s.Add(Q("K1ABC", 0));
+        Qso? Now() => s.Log.FirstOrDefault(x => x.Id == opened.Id);
+        Assert.Null(QsoEdit.Conflict(opened, Now()));
+        s.Add(Q("K2ABC", 10)); s.Rescore();                                   // punti e doppi ricalcolati non contano
+        var same = Q("K1ABC", 0); same.Id = opened.Id; same.Points = 9; s.FromNetwork(() => s.Update(same));
+        Assert.Null(QsoEdit.Conflict(opened, Now()));
+        var fix = Q("K1ABC", 0); fix.Id = opened.Id; fix.RcvdExch[1] = "4"; s.FromNetwork(() => s.Update(fix));
+        Assert.Contains("ha corretto", QsoEdit.Conflict(opened, Now()));
+        s.FromNetwork(() => s.Delete(opened.Id));
+        Assert.Contains("non c'è più", QsoEdit.Conflict(opened, Now()));
+    });
+
     /// <summary>La copia messa al posto del log: i numeri nuovi non si confondono con quelli che la rete conosce già.</summary>
     [Fact]
     public void AnOlderLogPutBack_KeepsTheNewQsosApart() => With((open, dir) =>

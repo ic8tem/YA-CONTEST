@@ -15,6 +15,15 @@ public static class QsoEdit
         && a.RcvdRst == b.RcvdRst && a.RcvdExch.SequenceEqual(b.RcvdExch) && a.SentNr == b.SentNr && a.Operator == b.Operator && a.Radio == b.Radio && a.IsRun == b.IsRun
         && a.Comment == b.Comment && a.Station == b.Station && a.XQso == b.XQso && a.NoCat == b.NoCat && a.TxForbidden == b.TxForbidden;
 
+    /// <summary>
+    /// Prima di salvare una correzione: il QSO nel log è ancora quello che si è aperto? Con più postazioni può averlo corretto o
+    /// cancellato un'altra. Null = si può salvare, altrimenti perché no.
+    /// </summary>
+    public static string? Conflict(Qso opened, Qso? now) =>
+        now == null ? "Questo QSO nel log non c'è più: intanto è stato cancellato, da qui o da un'altra postazione. La correzione non è stata salvata. Premi Annulla."
+        : Same(opened, now) ? null
+        : "Intanto un'altra postazione ha corretto questo QSO: la tua correzione non è stata salvata, per non cancellare la sua. Premi Annulla e riapri il QSO per vedere com'è adesso.";
+
     /// <summary>Rapporto di serie del modo: 59 in fonia, 599 negli altri.</summary>
     public static string DefaultRst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
 

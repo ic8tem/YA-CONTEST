@@ -31,6 +31,7 @@ public sealed class PanadapterWindow : Window
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     readonly Button _calib = new() { Content = "Tara qui", Padding = new Thickness(6, 0), FontSize = 11 };
     readonly Button _reopen = new() { Content = "Riapri", Padding = new Thickness(6, 0), FontSize = 11, FontWeight = FontWeight.Bold };
+    readonly CheckBox _keep = new() { Content = "Sempre visibile", VerticalAlignment = VerticalAlignment.Center };
     string _listSig = "";
     bool _listFilling;
 
@@ -41,6 +42,12 @@ public sealed class PanadapterWindow : Window
         PanadapterFonts.Mono = () => Ui.Mono; PanadapterFonts.Sans = () => Ui.Sans;
         Title = "YA-CONTEST — panadapter " + svc.PanSourceName; Width = 1200; Height = 460;
         this.Res(BackgroundProperty, "YaPanel");
+        _keep.IsChecked = s.PanKeepOpen;
+        ToolTip.SetTip(_keep, "Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY");
+        _keep.IsCheckedChanged += (_, _) => { s.PanKeepOpen = _keep.IsChecked == true; s.Save(); w.ReopenPanadapterWindow(); };
+        if (s.PanW >= 400 && s.PanH >= 150) { WindowStartupLocation = WindowStartupLocation.Manual; Width = s.PanW; Height = s.PanH; }
+        Opened += (_, _) => Place();
+        Closing += (_, _) => { if (WindowState == WindowState.Normal) { s.PanX = Position.X; s.PanY = Position.Y; s.PanW = Width; s.PanH = Height; } };
         _sideChk.IsChecked = s.PanSideList;
         ToolTip.SetTip(_sideChk, "Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama");
         _sideChk.IsCheckedChanged += (_, _) => { s.PanSideList = _sideChk.IsChecked == true; s.Save(); UpdateSide(); };
@@ -63,16 +70,24 @@ public sealed class PanadapterWindow : Window
         _reopen.Click += (_, _) => { svc.ReopenPanadapter(); UpdateButtons(); };
         UpdateButtons();
         // barra, spettro e cascata: gli stessi del modulo VHF (YaContest.Panadapter)
-        _panel = new PanadapterPanel(new MainPanadapterHost(svc, w), s, new Control[] { _calib, _reopen, _sideChk }, _side);
+        _panel = new PanadapterPanel(new MainPanadapterHost(svc, w), s, new Control[] { _keep, _calib, _reopen, _sideChk }, _side);
         Content = _panel;
         _onRow = (row, center, rate) => _panel.PostRow(row, center, rate);
-        svc.PanadapterRow += _onRow;
+        svc.PanadapterRow += _onRow; svc.PanadapterZoomRow += _panel.PostZoomRow;
         _onKst = () => { _panel.View.RefreshSpots(); UpdateSide(); };
         svc.KstSpotsChanged += _onKst;
         _timer.Tick += (_, _) => { Title = "YA-CONTEST — panadapter " + svc.PanSourceName; _panel.Refresh(); UpdateSide(); UpdateButtons(); };   // anche le impostazioni cambiate dal dialogo
         _timer.Start();
         UpdateSide();
-        Closed += (_, _) => { _timer.Stop(); svc.PanadapterRow -= _onRow; svc.KstSpotsChanged -= _onKst; svc.ClosePanadapter(); };
+        Closed += (_, _) => { _timer.Stop(); svc.PanadapterRow -= _onRow; svc.PanadapterZoomRow -= _panel.PostZoomRow; svc.KstSpotsChanged -= _onKst; svc.ClosePanadapter(); };
+    }
+
+    /// <summary>Al posto dell'ultima volta, se quello schermo c'è ancora.</summary>
+    public void Place()
+    {
+        var s = _w.Settings;
+        if (s.PanW < 400 || !Screens.All.Any(x => x.WorkingArea.Contains(new PixelPoint(s.PanX + 100, s.PanY + 20)))) return;
+        WindowState = WindowState.Normal; Position = new PixelPoint(s.PanX, s.PanY); Width = s.PanW; Height = s.PanH;
     }
 
     public void RigMoved() => _panel.RigMoved();
@@ -162,6 +177,7 @@ sealed class MainPanadapterHost : IPanadapterHost
     public string WaitText => _svc.PanadapterWaitText;
     public string? ScaleWarning => _svc.PanScaleWarning;
     public bool CenterFollowsRig => _svc.PanCenterFollowsRig;
+    public double? SourceCenterHz => _svc.PanSourceCenterHz;
     public bool FromScope => _svc.PanIsScope;
     public double RigKHz => _w.FreqKHz;
     public double? SplitTxKHz => _svc.SplitTxKHz;
@@ -169,11 +185,12 @@ sealed class MainPanadapterHost : IPanadapterHost
     public double RfToIfHz(double rfKHz) => _svc.SdrRfToIfHz(rfKHz);
     public IReadOnlyList<PanLabel> Labels(double loKHz, double hiKHz) => _svc.PanadapterSpots(loKHz, hiKHz).Select(AppServices.ToLabel).ToList();
     public void GoToLabel(PanLabel l) { if (l.Tag is SpotItem si) _svc.GoToSpot(si); }
+    public void SetZoom(double offsetHz, double spanHz) => _svc.SetPanZoom(offsetHz, spanHz);
     public void SetFrequency(double rfKHz) { if (!_svc.QsyBlockedByTx()) _svc.SetFrequency(rfKHz); }   // clic sullo spettro: niente QSY in TX
     public void SetSplitTx(double rfKHz) => _svc.SetSplitTx(rfKHz);
     public void SplitOff() => _svc.SplitOff();
     public string SkimmerStatus => _svc.SkimmerStatus;
-    public void SkimmerChanged() => _svc.UpdateSkimmer();
+    public void SkimmerChanged(bool cw) => _svc.SkimmerByHand(cw);
     public void ApplySettings() => _svc.ApplyPanadapterSettings();
     public void OpenSettingsForWarning() => _w.OpenRadioSettings("Transverter");
 }

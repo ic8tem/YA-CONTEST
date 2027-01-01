@@ -20,6 +20,7 @@ public sealed partial class AppServices
     Transverter PanXvtr => PanFromSdr ? SdrXvtr : RigXvtr;
 
     /// <summary>Il centro dello spettro segue la radio a ogni QSY (IC-7610): la cascata scorre di lato invece di ripartire.</summary>
+    public double? PanSourceCenterHz => PanDevice?.CenterHz;
     public bool PanCenterFollowsRig => !PanFromSdr || SdrOnIfTap;
 
     /// <summary>Nome della sorgente del panadapter per titoli e messaggi.</summary>
@@ -71,6 +72,7 @@ public sealed partial class AppServices
     {
         var p = new IqSpectrum(size, Math.Clamp(_s.PanWfRowsPerSec, 2, 40));
         p.Row += r => { var d = PanDevice; if (d != null) { _panGotRow = true; PanadapterRow?.Invoke(r, d.CenterHz, d.SampleRate); } };
+        p.Zoom.Row += (r, off, rate) => { var d = PanDevice; if (d != null && _pan == p) PanadapterZoomRow?.Invoke(r, d.CenterHz + off, rate); };
         return p;
     }
 

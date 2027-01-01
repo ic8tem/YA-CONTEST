@@ -43,6 +43,10 @@ public sealed partial class AppServices
     IqSpectrum? _pan;
     /// <summary>Una riga dello spettro del panadapter: dB per bin, centro dell'SDR (Hz, frequenza IF dell'SDR), campionamento.</summary>
     public event Action<float[], double, double>? PanadapterRow;
+    /// <summary>Riga fine della fetta ingrandita (stessi argomenti), solo mentre il panadapter è stretto.</summary>
+    public event Action<float[], double, double>? PanadapterZoomRow;
+    /// <summary>Fetta da ingrandire: centro rispetto a quello della sorgente e larghezza (0 = nessuna).</summary>
+    public void SetPanZoom(double offsetHz, double spanHz) => _pan?.Zoom.Set(offsetHz, spanHz);
     /// <summary>La sorgente del panadapter è accesa (SDRplay, IC-7610, TCI, ExtIO).</summary>
     public bool SdrRunning => PanDevice != null;
 

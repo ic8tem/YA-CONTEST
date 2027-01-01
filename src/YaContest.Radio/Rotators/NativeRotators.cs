@@ -10,7 +10,7 @@ using YaContest.Radio.Ports;
 namespace YaContest.Radio.Rotators;
 
 /// <summary>Base dei rotori: lettura periodica su un thread in sottofondo, comandi in coda, ricollegamento.</summary>
-public abstract class RotatorBase : DeviceWorker, IRotator
+public abstract class RotatorBase : DeviceWorker, IRotator, ISpeedRotator
 {
     protected RotatorBase(string name) : base(name) { PollIntervalMs = 500; }
 
@@ -47,14 +47,44 @@ public abstract class RotatorBase : DeviceWorker, IRotator
     public Task SetAzimuthAsync(double azimuthDeg, double? elevationDeg = null)
     {
         TargetDeg = azimuthDeg;
+        int age = Volatile.Read(ref _stops);
         return Enqueue(() =>
         {
-            DoSet(azimuthDeg, HasElevation ? elevationDeg : null);
+            if (age != Volatile.Read(ref _stops)) return;   // dopo c'è già stato uno STOP: il comando in coda non vale più
+            // solo azimut: con un rotore anche in elevazione si ripete quella di adesso, altrimenti molti protocolli lo porterebbero a 0
+            DoSet(azimuthDeg, HasElevation ? elevationDeg ?? _elCmd ?? ElevationDeg : null);
+            if (HasElevation && elevationDeg != null) _elCmd = elevationDeg;
             if (!CanReadPosition) { AzimuthDeg = azimuthDeg; try { PositionChanged?.Invoke(this); } catch { } }
         });
     }
 
-    public void Stop() { _ = Enqueue(DoStop); }
+    double? _elCmd;
+    int _stops; Task _last = Task.CompletedTask;   // _last: STOP o velocità ancora da mandare
+    public void Stop() { Interlocked.Increment(ref _stops); _last = Enqueue(() => { _elCmd = null; DoStop(); }); }
+
+    /// <summary>Lo STOP e il ritorno a velocità piena dati alla chiusura devono arrivare al controllore.</summary>
+    public override void Dispose()
+    {
+        if (Status == DeviceStatus.Connected && !IsWorkerThread) try { _last.Wait(2000); } catch { }
+        base.Dispose();
+    }
+
+    bool _noSpeed; int _speed = -1;
+    protected virtual bool HasSpeed => false;
+    /// <summary>Manda la velocità; falso se il controllore la rifiuta (allora non si prova più).</summary>
+    protected virtual bool DoSpeed(int percent) => false;
+    public bool CanSpeed => HasSpeed && !_noSpeed;
+    public void SetSpeed(int percent)
+    {
+        if (!CanSpeed) return;
+        int age = Volatile.Read(ref _stops);
+        _last = Enqueue(() =>
+        {
+            if (age != Volatile.Read(ref _stops)) return;
+            if (_noSpeed || percent == _speed) return;
+            if (DoSpeed(percent)) _speed = percent; else { _noSpeed = true; Trace?.Invoke("il controllore non accetta la velocità: rampa non usata"); }
+        });
+    }
 }
 
 /// <summary>Base dei rotori su porta (seriale o TCP) con domanda/risposta.</summary>
@@ -134,6 +164,8 @@ public sealed class Gs232Rotator : PortRotator
     }
 
     protected override void DoStop() { L.Discard(); L.Write(Gs232.Stop); L.ReadUntil(0x0D, 300); }
+    protected override bool HasSpeed => _b;
+    protected override bool DoSpeed(int percent) { L.Discard(); L.Write(Gs232.Speed((int)Math.Round(percent / 25.0))); L.ReadUntil(0x0D, 300); return true; }
 }
 
 // ---------------------------------------------------------------------- SPID Rot2Prog / Rot1Prog

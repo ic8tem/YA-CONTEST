@@ -392,7 +392,7 @@ public sealed partial class RadioDialog : FormDialog
     static readonly string[] IfSides = { "diritto", "rovesciato", "rovesciato in HF, diritto dai 50 MHz (Elecraft K3)", "diritto in HF, rovesciato dai 50 MHz" };
     readonly ComboBox _yaePort; readonly TextBox _ftPath;
     readonly NumericUpDown _tciRx; readonly ComboBox _tciRate; readonly TextBox _extDll; readonly CheckBox _extGui, _skimRy, _skimSc;
-    readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn; readonly NumericUpDown _skimCh, _skimSnr;
+    readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn, _skimAuto; readonly NumericUpDown _skimCh, _skimSnr;
     readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
@@ -522,6 +522,7 @@ public sealed partial class RadioDialog : FormDialog
         _panSide = Row("Elenco laterale (VHF)", new CheckBox { IsChecked = s.PanSideList, Content = "nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della banda" });
         _skimOn = Row("Skimmer CW", new CheckBox { IsChecked = s.SkimmerOn, Content = "decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)" },
             "Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.");
+        _skimAuto = Row("Skimmer CW da solo", new CheckBox { IsChecked = s.SkimmerAuto, Content = "si accende quando sullo spettro si vedono segnali CW" }, "Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.");
         _skimRy = Row("Skimmer RTTY", new CheckBox { IsChecked = s.RttySkimmerOn, Content = "decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)" },
             "45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.");
         _skimSc = Row("Skimmer CW dallo scopio (beta)", new CheckBox { IsChecked = s.ScopeSkimmerOn, Content = "legge il CW dallo scopio della radio (Icom, Kenwood, Yaesu), senza SDR" },
@@ -744,7 +745,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.RttySkimmerOn = _skimRy.IsChecked == true; _s.ScopeSkimmerOn = _skimSc.IsChecked == true;
         _s.YaesuScopePort = _yaePort.SelectedItem as string ?? ""; _s.Ft4222Path = (_ftPath.Text ?? "").Trim().Trim('"');
         _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
-        _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
+        _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerAuto = _skimAuto.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
         _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;

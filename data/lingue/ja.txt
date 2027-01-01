@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	無線機が AM のままでした: {
 IOTA ({0} gruppi)	IOTA（{0} グループ）
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA リストがありません（groups.json）
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA リストがありません：iota-world.org（Downloads）から groups.json と dxcc_matches_one_iota.json をダウンロードし、{0} に置いてください — 設定 › データベース
+Nessun rotore configurato	ローテーターが設定されていません
+Luna: serve il locatore della stazione	月：局のロケーターが必要です
+Inseguo la Luna: STOP per smettere	月を追尾中：STOP で終了
+Inseguo la Luna solo in azimut: STOP per smettere	月を方位角だけで追尾中：STOP で終了
+Luna: inseguimento spento	月：追尾オフ
+Luna {0}° / {1}°	月 {0}° / {1}°
+Luna bassa fino alle {0}Z	月が低いのは {0}Z まで
+Luna bassa	月が低い
+Rotore {0}: la Luna è in un settore vietato	ローテーター {0}：月は禁止区域にあります
+Rotore {0}: la Luna è fuori dalla corsa	ローテーター {0}：月は回転範囲外です
+Vento forte nelle prossime ore: {0} km/h da {1}°	数時間以内に強風：{1}° から {0} km/h
+Vento forte: {0} km/h da {1}°	強風：{1}° から {0} km/h
+Vento {0} km/h: antenna lungo il vento, {1}°	風速 {0} km/h：アンテナを風に沿わせる向き {1}°
 fine	終了
 pausa	休憩
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m：残り 2 分、その後 {1} の休止
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	ローテーター {0}：停止しました。{1} 秒間位置が変わりません。モーター、ブレーキ、アンテナを確認してください
 Rotore {0}: non si muove, ripeto il comando	ローテーター {0}：動きません。コマンドを再送します
 Rotore {0}: fermato, gira da più di {1} secondi	ローテーター {0}：停止しました。{1} 秒を超えて回転しています
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	ローテーター {0}：停止しました。指示と逆の方向に回転していました
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	ローテーター {0}：{1}° は禁止範囲内か、経路が禁止範囲を横切ります
 Rotore {0}: {1}° è fuori dalla corsa	ローテーター {0}：{1}° は回転範囲外です
-Nessun rotore configurato	ローテーターが設定されていません
+Nessun rotore in elevazione su questa banda	このバンドに仰角ローテーターはありません
+Rotore → {0}° / {1}°	ローテーター → {0}° / {1}°
 Rotore → {0}°	ローテーター → {0}°
+Giro libero orario: STOP per fermare	時計回りの自由回転：STOP で停止
+Giro libero antiorario: STOP per fermare	反時計回りの自由回転：STOP で停止
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	自由回転：ローテーターが位置を返さないか、その方向は回転範囲の端です
+Rotore {0}: non dice dov'è, i passi non si possono fare	ローテーター {0}：位置を返さないため、ステップ操作はできません
+Rotore {0}: da quella parte c'è un settore vietato	ローテーター {0}：その方向には禁止区域があります
+Rotore {0}: da quella parte la corsa è finita	ローテーター {0}：その方向は回転範囲の端です
+{0} è a {1}°: fuori dal fascio	{0} は {1}°：ビーム外です
+Consiglio: {0}° · {1} da collegare	おすすめ：{0}° · 未交信 {1}
+Consiglio: {0}°	おすすめ：{0}°
 Rotore → {0}° (automatico)	ローテーター → {0}°（自動）
 Direzione sconosciuta (serve il locatore)	方向不明（ロケーターが必要）
 Rotore fermo	ローテーター停止
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	クラスター未接続（設定 
 Nessuno spot da lavorare più in alto	これより上に交信できるスポットはありません
 Nessuno spot da lavorare più in basso	これより下に交信できるスポットはありません
 Beacon {0} su {1} kHz: in ascolto	ビーコン {0}、{1} kHz：受信中
+Segnali CW sullo spettro: ho acceso lo skimmer	スペクトラムに CW 信号：スキマーをオンにしました
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF モジュールがパンアダプターを閉じました：SDR はここで再び使えます
 QSY dal modulo VHF non fatto: in trasmissione	VHF モジュールからの QSY はできません：送信中
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST が SDR を保持しています：設定 › リグ、キーヤー、オーディオ › パンアダプター で「VHF モジュールのパンアダプター」にチェックを入れてください
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW スキマー
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	受信帯域全体の CW をデコードする（SDRplay、IC-7610、TCI、ExtIO）
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR がオンのとき（パンアダプターまたは CW 受信）、デコードしたコールサインは SKM の印でバンドマップに入ります：CQ を出している局は塗りつぶしの菱形と「CQ」、交信中の局は中抜きの菱形と「交信中」（1 回だけの読み取りは既知のコールサインなら有効）。/B で終わるものとビーコン区間のものは「ビーコン」と表示されます：クリック＝受信しに行くだけで、欄にコールサインは入りません。
+Skimmer CW da solo	CW スキマーを自動でオン
+si accende quando sullo spettro si vedono segnali CW	スペクトラムに CW 信号が見えるとオンになります
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	CW のあるコンテストのみ。パンアダプターで手動でオフにすると、次の起動までオフのままです。
 Skimmer RTTY	RTTY スキマー
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	受信帯域全体の RTTY 局をデコードする（SDRplay、IC-7610、TCI、ExtIO）
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd、170 Hz。RTTY のあるコンテストで動作します。SKM スポットはマークの周波数を示し、クリックすると FSK でも LSB の AFSK でもリグが正しい位置に移ります。
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	どこで聞こえているか（RBN）…
 Ore di attività e pause…	運用時間と休憩…
 Andamento del rate…	レートの推移…
 Band map: mostra / nascondi	バンドマップ：表示 / 非表示
+Log sopra e spettro sotto	上にログ、下にスペクトラム
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB のノイズ低減（RNNoise）：オン / オフ
 Filtro della radio: stretto / largo	リグのフィルター：狭 / 広
 Disposizione pannelli…	パネルの配置…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	右クリック：メッセージを編集
 Mappa	地図
 Trascina per allargare o stringere i QTC	ドラッグして QTC の幅を変更
 Trascina per allargare o stringere le colonne	ドラッグして列の幅を変更
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	上にログ、下にスペクトラムを並べるには、高さ 1000 ポイント以上の画面が必要です
 Band map nascosta (Ctrl+A per mostrarla)	バンドマップ非表示（Ctrl+A で表示）
 Band map visibile	バンドマップ表示
 Testo RTTY/CW	RTTY/CW テキスト
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	リスト
 Tara qui	ここで校正
 Riapri	開き直す
+Sempre visibile	常に表示
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	パンアダプターはプログラムと一緒に同じ位置で自動的に開き、メインウィンドウの手前に表示されます：QSY のためにスペクトラムがいつでも使えます
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF コンテスト: 周波数を含む ON4KST メッセージとバンドのスポット。HF の RUN とスプリット時: あなたを呼んでいる局
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	リグの IF：強い局に正確に同調し（SSB と RTTY ではキャリアにゼロビート）、押してください。見えている位置のずれを測定し、このモードの補正として保存します
 Riapri con {0}	{0} で開き直す
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM 形式（UDP）
 di serie	既定
 verde	緑
 viola	紫
+solo se fuori dal fascio	ビーム外の場合のみ
 Rotori d'antenna	アンテナローテーター
 Opzioni	オプション
 Pannello	パネル
 Mostra il pannello dei rotori	ローテーターのパネルを表示する
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	リグ表示帯の下の 1 行。ローテーターが 1 台以上あるときだけ表示します：位置、目標、→ DX、ロングパス、STOP、角度の手入力。パネルがなくても Alt+L、Alt+Shift+L、Ctrl+Shift+B（全台 STOP）は使えます。
-Rotazione automatica	自動回転
-Gira da solo verso la stazione quando il suo locatore è noto	相手局のロケーターが分かると自動でその方向に回る
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	任意：入力が少し止まると、コールサインのロケーター（入力欄、コールヒストリー、KST チャット）の方向にローテーターを回します。Alt+L で手動でも回せます。
+Gira da solo in HF	HF で自動回転
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	入力が少し止まると、ローテーターが入力欄の局の方向へ回ります。HF の既定は「しない」です：コールサインのたびに回ってしまいます。
+Gira da solo a 50 e 70 MHz	50 と 70 MHz で自動回転
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	ロケーターが必要です（入力欄、コールヒストリー、KST チャット）。Alt+L で手動で回せます。
+Gira da solo da 144 MHz in su	144 MHz 以上で自動回転
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	入力した局がビーム外なら知らせる（50 MHz 以上）
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	ローテーターのパネルに「回す」ボタン付きで表示します。ローテーターのローブ幅で判定します。
 Rotore bloccato (secondi)	ローテーターのロック検出（秒）
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	ローテーターに指示を出してもこの時間位置が変わらなければ、プログラムが停止して警告します。0 ＝ 監視オフ。
 Giro più lungo (secondi)	最長回転時間（秒）
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	この時間が過ぎるとローテーターは必ず停止します。遅いローテーターは 1 回転に 60～100 秒かかります。0 ＝ 監視オフ。
+Luna: elevazione minima (gradi)	月：最低仰角（度）
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	この仰角より低い間、追尾は月が昇るのを待ちます。コンテストを月面反射（EME）で行う場合、ローテーターパネルに「月」ボタンが表示されます。
+Luna: passo (gradi)	月：ステップ（度）
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	月がこの角度だけ動くとアンテナが動きます。ビーム幅の狭いアンテナでは 1 にしてください。
+Vento forte	強風
+Avvisa e proponi di mettere l'antenna lungo il vento	警告し、アンテナを風に沿わせることを提案する
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	現在と今後 3 時間の風を Open-Meteo から 15 分ごとに取得します。送るのは 4 文字のグリッドだけです。アンテナが勝手に動くことはありません。
+Soglia del vento (km/h)	風速のしきい値（km/h）
+Conta la raffica più forte.	最も強い突風で判定します。
 Tipo	種類
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	この PC の YA-ROT：YA-ROT で「PstRotator」の受信をオンにしてください。YA-ROT サーバー：1 台目はポート 4533、2 台目は 4534…。リモート局：リグと同じ接続を使います（サーバー 0.6.5 以降）。
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	短い名前。例：「HF」や「144」。空欄 ＝ 種類の名前。リモート局ではサーバーで付けた名前。
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	ローブの幅（度）
 Solo per il disegno sulla mappa.	地図の表示にだけ使います。
 bidirezionale (dipolo rotativo): basta mezzo giro	双方向（ロータリーダイポール）：半回転で足ります
+Elevazione	仰角
+Il rotore muove anche l'elevazione	ローテーターは仰角も動かす
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	月の追尾に必要です。GS-232、SPID、EasyComm、Prosistel、Hamlib、YA-ROT、PstRotator に対応します。
+Rampa	加減速
+Parti e fermati piano	ゆっくり始動・停止する
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	50% の速度で始動し、75%、100% と上げます。到着前は逆の順に下げます。Yaesu GS-232B と rotctld（YA-ROT server）で使えます。ほかのコントローラーには速度コマンドがありません。
+Partenza al 50% (secondi)	始動 50% の時間（秒）
+Partenza al 75% (secondi)	始動 75% の時間（秒）
+Arrivo al 75% (secondi)	到着 75% の時間（秒）
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	到着の秒数は全速で回した場合の時間で、全速はプログラムが自分で測ります。
+Arrivo al 50% (secondi)	到着 50% の時間（秒）
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L は使用中のバンドのローテーターだけを回します。チェックなし ＝ すべてのバンド。
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	ローテーター {0}：禁止範囲は次のように書きます：300-20; 90-110
 Rotore {0}: scegli la porta COM	ローテーター {0}：COM ポートを選んでください
@@ -1893,6 +1950,8 @@ Mio call	自局コール
 Suo call	相手コール
 Sblocca ROS	SWR ロック解除
 gradi	度
+Gira	回す
+Luna	月
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	リモートリグのフィルター幅：リグの実際の値を表示します。クリックで変更
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	SWR が高いためサーバーが送信を止めました。アンテナを確認してからロックを解除してください
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	コールサイン欄の局の方向へ回す（Alt+L）
 Percorso lungo (Alt+Maiusc+L)	ロングパス（Alt+Shift+L）
 Ferma tutti i rotori (Ctrl+Maiusc+B)	すべてのローテーターを止める（Ctrl+Shift+B）
-Scrivi i gradi e premi Invio	角度を入力して Enter を押してください
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	角度を入力して Enter。仰角付きのローテーターでは 方位角/仰角 も可、例：120/35
 Rotore: scrivi un numero da 0 a 360	ローテーター：0～360 の数値を入力してください
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	反時計回りの自由回転：STOP を押すか回転範囲の端まで、アンテナが回り続けます
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	時計回りの自由回転：STOP を押すか回転範囲の端まで、アンテナが回り続けます
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	1、2、5、10 度のステップ：続けてクリックすると加算されます
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	アンテナが方位角と（ローテーターにあれば）仰角で月を追います。STOP やほかのローテーター操作でオフになります
+Gira l'antenna nella direzione scritta qui accanto	アンテナを横に入力した方向へ回します
 Gira solo questo rotore verso la stazione nel campo nominativo	このローテーターだけをコールサイン欄の局の方向へ回す
 Ferma solo questo rotore	このローテーターだけを止める
 BLOCCATO	ロック
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	停止しました：位置が変わりませんでした
 Fermato: girava da troppo tempo	停止しました：回転時間が長すぎました
+Fermato: girava dalla parte opposta	停止しました：逆方向に回転していました
 Alt+L muove questo rotore	Alt+L はこのローテーターを回します
 Non serve la banda in uso: Alt+L non lo muove	使用中のバンドの対象外：Alt+L では回りません
 Radio remota	リモートリグ
@@ -2286,6 +2351,7 @@ QSO nei log	ログの QSO
 Nominativi diversi	異なるコールサイン
 Paesi collegati	交信したエンティティ
 QSO verificati	確認済みの QSO
+Classifica	ランキング
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	ログ照合後のスコア。横は申告スコアです。コンテストの公式結果ではありません。
 Mappa dei collegamenti	交信マップ
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	塗りつぶし：交信済み。輪郭のみ：他のバンドで交信済み。ドラッグで移動、ホイールまたは 2 本指で拡大。
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	50 MHz より上の IC-7610：{0} バンドにはトランスバーターが必要です（設定 › リグ › トランスバーター） — 局発 {1} MHz では IF が {2} MHz になり、リグの対応範囲外です
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610：トランスバーター（局発 {0} MHz）は {1} バンドでは不要です — 設定 › リグ › トランスバーター でオフにしてください
 Split off	スプリットオフ
+tutto	全体
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	リグの周波数を中心としたスペクトラムの幅（+ と −、または Ctrl + ホイールでも変更可）
 {0} righe/s	{0} 行/秒
 Velocità della cascata (righe al secondo)	ウォーターフォールの速度（1 秒あたりの行数）
 media off	平均オフ
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld：「{0}」を実行できま�
 , errore di I/O	、I/O エラー
 rigctld: frequenza non leggibile	rigctld：周波数を読み取れません
 nessuna risposta	応答なし
+il controllore non accetta la velocità: rampa non usata	コントローラーが速度を受け付けません：加減速は使いません
 il controllore GS-232 non risponde	GS-232 コントローラーが応答しません
 risposta GS-232 non valida: {0}	GS-232 の応答が無効です：{0}
 il controllore SPID non risponde	SPID コントローラーが応答しません
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	相手局：
 Sciami (prossimi massimi)	流星群（次の極大）
 Luna ed EME	月と EME
+Insegui la Luna	月を追尾
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	STOP を押すかほかの方法で回すまで、アンテナは月を追います。ステップと最低仰角：YA-CONTEST の 設定 › アンテナローテーター
   attivo	  活動中
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	放射点 RA {0}° Dec {1}°、{2} km/s、活動期間 {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · 昼間の流星群（電波のみ）
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	アンテナ {0}°（{1}）
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	今後 48 時間の EME ウィンドウ（両局で月が {0}° より上）：
 nessuna	なし
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  最大 {3}°/{4}°  中間：az {5}° el {6}°
+Smetti di inseguire	追尾をやめる
+aspetto che la Luna salga	月が昇るのを待っています
+antenna sulla Luna	アンテナは月を向いています
+nessun rotore	ローテーターなし
 Luna da {0}: az {1}° el {2}°	{0} から見た月：az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0} から：az {1}° el {2}°
+Doppler della mia eco {0} Hz	自局エコーのドップラー {0} Hz
+con {0} {1} Hz	{0} との間 {1} Hz
 Mostra	表示
 ultimi QSO	最近の QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	QSO のたびに、その局と交信できるコンテストのより高いバンドがここに表示されます。
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST チャット未接続：
 multibanda: {0}	マルチバンド：{0}
 {0} sked aggiunti	{0} 件のスケジュールを追加しました
 sked già presenti	スケジュールはすでにあります
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	扇形 ＝ 各方向でまだ未交信の km。クリック ＝ その方向へアンテナを回す
+Anche a 50 e 70 MHz	50 と 70 MHz でも
+Conta la previsione tropo	トロポ予報を考慮する
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	トロポが開いている（指数 2 超）ときは、その方向の 200 km より遠い局の重みが増します
+Azzera gli ascolti	聴取履歴を消去
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	最近聴いた方向は 20 分ほど順位が下がります：消去するとすぐに全部が同じ扱いに戻ります
+Le migliori direzioni	おすすめの方向
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	方位角/秒数をコンマで区切って入力、例：325/60, 0/60, 30/40
+Dai quadratini più popolati	局の多いサブグリッドから
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	IARU ロボットのデータベースで、周囲の既知の局が多い方向。各 45 秒
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	サブグリッドがありません：vhf.csv データベースと局のロケーターが必要です
+Dalle migliori direzioni	おすすめの方向から
+Avvia il giro	巡回を開始
+Salta	スキップ
+Ferma il giro e tutti i rotori	巡回とすべてのローテーターを停止
+Gira finché non premi STOP, o fino al fine corsa	STOP を押すか回転範囲の端まで回り続けます
+Tutti i quadratini	全サブグリッド
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	局の多いサブグリッドの一覧（グリッドごと）：クリックするとアンテナがそこを向きます
+Quadratini entro km	サブグリッドの範囲（km）
+⟲ Antiorario	⟲ 反時計回り
+Orario ⟳	時計回り ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	アンテナの現在位置からの角度ステップ。続けてクリックすると加算されます
+Gira a mano	手で回す
+Giro d'ascolto	聴取巡回
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	送信中や入力欄にコールサインがある間は時間が止まります。別の方法でアンテナを回すと、巡回は一時停止します。
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	区間：方位角/秒数をコンマで区切って入力、例：325/60, 0/60
+Puntamento spento	アンテナ指向はオフです
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	月面反射コンテスト：追尾は MS / EME タブにあります。
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	144 MHz 以上で有効です。50 と 70 MHz は下のチェックで有効になります。HF ではアンテナを手動で回します。
+Nessuna stazione da collegare	未交信の局はありません
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ON4KST チャット、クラスター、またはロケーターのデータベースが必要です。
+Resta qui: {0}°	ここに留まる：{0}°
+Prossima direzione: {0}°	次の方向：{0}°
+{0} in chat o sul cluster, altre {1} note{2}	チャットまたはクラスターに {0}、ほかに既知 {1}{2}
+ · nessun rotore: gira a mano	 · ローテーターなし：手で回してください
+Gira a {0}°	{0}° へ回す
+ · tropo {0}	 · トロポ {0}
+{0} da collegare · {1} km	未交信 {0} · {1} km
+nessuno adesso · {0} note	今はなし · 既知 {0}
+Riprendi	再開
+Tappa {0}/{1}: l'antenna va a {2}°	区間 {0}/{1}：アンテナを {2}° へ回します
+Gira a mano a {0}° · ancora {1} s	手で {0}° へ回してください · あと {1} 秒
+In ascolto a {0}° · ancora {1} s	{0}° で聴取中 · あと {1} 秒
+In attesa: stai trasmettendo o c'è un nominativo nel campo	待機中：送信中か、入力欄にコールサインがあります
+In pausa	一時停止中
+In pausa: l'antenna è stata girata in altro modo	一時停止中：アンテナが別の方法で回されました
+Giro fermato: il rotore non raggiunge nessuna tappa	巡回を停止しました：ローテーターはどの区間にも届きません
+media delle due	2 つの平均
+propria (GFS)	独自 (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	トロポ指数：YA-CONTEST に局のロケーターがありません
+{0} — uso le mappe Hepburn e F5LEN	{0} — Hepburn と F5LEN の地図を使います
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	地図：William Hepburn（dxinfocentre.com）と F5LEN（tropo.f5len.org）。読み取りエンジン：IC8TEM の LIVETROPOVHF（GPL-3.0）。Hepburn 指数：0–1 通常、3 良好、5 強い、7 非常に強い、8+ ダクト。「まで」＝平均が 3 以上を保つ距離。
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM の LIVETROPOVHF（GPL-3.0）独自の予報。GFS モデルの鉛直プロファイル（NOAA/NCEP、NOMADS サービス。予備と海面水温には Open-Meteo.com）から約 1000 km の範囲を計算します。指数は Hepburn と同様：0～1 通常、3 改善、5 強い、7 非常に強い、8+ ダクト。「～まで」＝平均が 3 以上を保つ距離。
 Indice tropo: in attesa	トロポ指数：待機中
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	指数の出どころ：Hepburn と F5LEN の地図、または GFS プロファイルからここで計算する独自予報
 Apri LIVETROPOVHF	LIVETROPOVHF を開く
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	設定で指定したフォルダーから LIVETROPOVHF を起動します（地図、リアルタイムのスポット、独自の予報）
   Ora:	  時刻：
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	地図：William Hepburn（dxinfocentre.com）と F5LEN（tropo.f5len.org）。読み取りエンジン：IC8TEM の LIVETROPOVHF（GPL-3.0）。Hepburn 指数：0–1 通常、3 良好、5 強い、7 非常に強い、8+ ダクト。「まで」＝平均が 3 以上を保つ距離。
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	設定 › VHF ツール で LIVETROPOVHF のフォルダーを指定してください。
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	{0} に LIVETROPOVHF が見つかりません（github.com/ic8tem/LIVETROPOVHF からダウンロードしてください）。
 Indice tropo: scarico le mappe…	トロポ指数：地図をダウンロード中…
 Indice tropo: scaricamento spento nelle impostazioni{0}	トロポ指数：ダウンロードは設定でオフです{0}
  e nessuna mappa recente in LIVETROPOVHF	 （LIVETROPOVHF にも最近の地図なし）
 Indice tropo: {0}	トロポ指数：{0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	トロポ指数：YA-CONTEST に局のロケーターがありません
 adesso ({0}Z)	現在（{0}Z）
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	最良：{0}（{1}）方向 {2}°、{3}Z、指数 {4}（{5}）{6}
  · bande: {0} MHz	 · バンド：{0} MHz
@@ -3259,10 +3388,12 @@ Verso	方向
 fino a	まで
 ora	時刻
 Nessuna direzione coperta dalle mappe scelte.	選んだ地図の範囲に入る方向がありません。
+Nessuna previsione: premi «Aggiorna».	予報がありません：「更新」を押してください。
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	地図がありません：「更新」を押してください（または設定で LIVETROPOVHF を指定）。
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}：アンテナ {2}°、{3} km、平均指数 {4}（最大 {5}、{6}）{7}
 , aperto fino a {0} km	、{0} km までオープン
  · prova {0} MHz	 · {0} MHz を試してください
+Puntamento	アンテナ指向
 Nel fascio	ビーム内
 Multibanda	マルチバンド
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	ロケーターデータベース（MasterVHF、CALL3、vhf.csv…）の局も含める
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn ヨーロッパ
 Hepburn Europa NO	Hepburn ヨーロッパ北西部
 Hepburn Europa E	Hepburn ヨーロッパ東部
 F5LEN Europa	F5LEN ヨーロッパ
-media delle due	2 つの平均
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF のフォルダー（任意）
 Cartella di LIVETROPOVHF	LIVETROPOVHF のフォルダー
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200（空欄＝標準的な値）
@@ -3281,6 +3411,7 @@ Distanza massima (km)	最大距離（km）
 Strumenti VHF: previsione tropo	VHF ツール：トロポ予報
 Indice	指数
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	地図は William Hepburn（dxinfocentre.com）と F5LEN（tropo.f5len.org）によるもので、読み取りエンジンは IC8TEM の LIVETROPOVHF のものです。インストール済みの LIVETROPOVHF のフォルダーを指定し、そこに最近の地図があれば、何もダウンロードせずにそれを使います。
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	「独自 (GFS)」は LIVETROPOVHF 独自の予報で、GFS モデルのプロファイルからここで計算します。これを選ぶと、モジュールは新しいモデル実行のたびに（1 日 4 回、約 1 分半）自局の 4 文字グリッド周辺約 1000 km を NOMADS（NOAA）からダウンロードします。
 Strumenti VHF: multibanda	VHF ツール：マルチバンド
 Messaggio di QSY	QSY メッセージ
 Frequenze di QSY	QSY 周波数
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	スケジュールまで（分）
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	メッセージ内：{freq} ＝ 周波数（MHz）、{call} ＝ コールサイン、{band} ＝ バンド。
 Strumenti VHF: EME	VHF ツール：EME
 Elevazione minima Luna (°)	月の最低仰角（°）
+risposta troppo grande	応答が大きすぎます
+NOMADS: risposta {0}, attendo 30 s	NOMADS：応答 {0}、30 秒待ちます
+NOMADS non risponde	NOMADS が応答しません
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS：利用できる最近の GFS 実行がありません
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	独自予報：NOMADS から GFS をダウンロード中、{1} 件中 {0} 件目（{2} UTC の実行）
+NOMADS: corsa GFS incompleta	NOMADS：GFS の実行が不完全です
+limite orario di Open-Meteo raggiunto	Open-Meteo の 1 時間あたりの上限に達しました
+limite giornaliero di Open-Meteo raggiunto	Open-Meteo の 1 日あたりの上限に達しました
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo：1 分あたりの上限、60 秒待ちます
+Open-Meteo ha rifiutato la richiesta	Open-Meteo がリクエストを拒否しました
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo は 1 分あたりの上限のため拒否を続けています
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	独自予報：Open-Meteo から GFS をダウンロード中、{1} 地点中 {0} 地点
+Previsione propria: nessun dato	独自予報：データなし
+Previsione propria: zona della stazione non valida	独自予報：局の区域が無効です
+Previsione propria: scarico i profili GFS…	独自予報：GFS プロファイルをダウンロード中…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS が応答しません：Open-Meteo で続けます…
+i dati ricevuti non contengono profili validi	受信したデータに有効なプロファイルがありません
+Previsione propria: interrotta	独自予報：中断しました
+Previsione propria non riuscita: {0}	独自予報に失敗しました：{0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	独自予報：{0} UTC の GFS（取得元 {1}）、{2} 地点、{3} UTC に計算
 Indice tropo: nessun dato	トロポ指数：データなし
 taratura assente	校正がありません
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}：{3} 枚の地図を読み取り

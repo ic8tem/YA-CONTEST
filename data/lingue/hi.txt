@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	रेडियो AM में र�
 IOTA ({0} gruppi)	IOTA ({0} समूह)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA सूची नहीं है (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA सूची नहीं है: iota-world.org (Downloads) से groups.json और dxcc_matches_one_iota.json डाउनलोड करें और उन्हें {0} में रखें — सेटिंग्स › डेटाबेस
+Nessun rotore configurato	कोई रोटेटर कॉन्फ़िगर नहीं है
+Luna: serve il locatore della stazione	चंद्रमा: स्टेशन का लोकेटर चाहिए
+Inseguo la Luna: STOP per smettere	चंद्रमा का पीछा जारी: रोकने के लिए STOP
+Inseguo la Luna solo in azimut: STOP per smettere	केवल अज़िमथ में चंद्रमा का पीछा जारी: रोकने के लिए STOP
+Luna: inseguimento spento	चंद्रमा: ट्रैकिंग बंद
+Luna {0}° / {1}°	चंद्रमा {0}° / {1}°
+Luna bassa fino alle {0}Z	चंद्रमा {0}Z तक नीचे है
+Luna bassa	चंद्रमा नीचे है
+Rotore {0}: la Luna è in un settore vietato	रोटेटर {0}: चंद्रमा वर्जित सेक्टर में है
+Rotore {0}: la Luna è fuori dalla corsa	रोटेटर {0}: चंद्रमा घुमाव-सीमा से बाहर है
+Vento forte nelle prossime ore: {0} km/h da {1}°	अगले कुछ घंटों में तेज़ हवा: {1}° से {0} km/h
+Vento forte: {0} km/h da {1}°	तेज़ हवा: {1}° से {0} km/h
+Vento {0} km/h: antenna lungo il vento, {1}°	हवा {0} km/h: एंटेना हवा की दिशा में, {1}°
 fine	अंत
 pausa	विराम
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 मिनट बाकी, फिर {1} का विराम
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	रोटेटर {0}: रोका गया, {1} सेकंड से स्थिति नहीं बदल रही। मोटर, ब्रेक और एंटेना जाँचें
 Rotore {0}: non si muove, ripeto il comando	रोटेटर {0}: घूम नहीं रहा, कमांड दोबारा भेज रहा हूँ
 Rotore {0}: fermato, gira da più di {1} secondi	रोटेटर {0}: रोका गया, {1} सेकंड से अधिक समय से घूम रहा है
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	रोटेटर {0}: रोका गया, माँगी गई दिशा से उलटी दिशा में घूम रहा था
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	रोटेटर {0}: {1}° वर्जित सेक्टर में है, या रास्ता उससे होकर जाता है
 Rotore {0}: {1}° è fuori dalla corsa	रोटेटर {0}: {1}° घुमाव की सीमा से बाहर है
-Nessun rotore configurato	कोई रोटेटर कॉन्फ़िगर नहीं है
+Nessun rotore in elevazione su questa banda	इस बैंड पर कोई एलिवेशन रोटेटर नहीं
+Rotore → {0}° / {1}°	रोटेटर → {0}° / {1}°
 Rotore → {0}°	रोटेटर → {0}°
+Giro libero orario: STOP per fermare	घड़ी की दिशा में मुक्त घुमाव: रोकने के लिए STOP
+Giro libero antiorario: STOP per fermare	घड़ी की उलटी दिशा में मुक्त घुमाव: रोकने के लिए STOP
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	मुक्त घुमाव: रोटेटर अपनी स्थिति नहीं बताता, या उस ओर घुमाव की सीमा ख़त्म है
+Rotore {0}: non dice dov'è, i passi non si possono fare	रोटेटर {0}: अपनी स्थिति नहीं बताता, कदम नहीं लिए जा सकते
+Rotore {0}: da quella parte c'è un settore vietato	रोटेटर {0}: उस ओर वर्जित सेक्टर है
+Rotore {0}: da quella parte la corsa è finita	रोटेटर {0}: उस ओर घुमाव-सीमा समाप्त है
+{0} è a {1}°: fuori dal fascio	{0} {1}° पर है: बीम से बाहर
+Consiglio: {0}° · {1} da collegare	सुझाव: {0}° · {1} से संपर्क बाकी
+Consiglio: {0}°	सुझाव: {0}°
 Rotore → {0}° (automatico)	रोटेटर → {0}° (स्वचालित)
 Direzione sconosciuta (serve il locatore)	दिशा अज्ञात (लोकेटर चाहिए)
 Rotore fermo	रोटेटर रुका
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	क्लस्टर कनेक
 Nessuno spot da lavorare più in alto	ऊपर की ओर संपर्क करने लायक कोई स्पॉट नहीं
 Nessuno spot da lavorare più in basso	नीचे की ओर संपर्क करने लायक कोई स्पॉट नहीं
 Beacon {0} su {1} kHz: in ascolto	बीकन {0}, {1} kHz पर: सुना जा रहा है
+Segnali CW sullo spettro: ho acceso lo skimmer	स्पेक्ट्रम पर CW सिग्नल: मैंने skimmer चालू कर दिया
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF मॉड्यूल ने अपना पैनअडैप्टर बंद कर दिया: SDR यहाँ फिर से उपलब्ध है
 QSY dal modulo VHF non fatto: in trasmissione	VHF मॉड्यूल से QSY नहीं हुआ: ट्रांसमिशन चल रहा है
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR YA-CONTEST के पास है: सेटिंग्स › रेडियो, keyer और ऑडियो › पैनअडैप्टर में «VHF मॉड्यूल में पैनअडैप्टर» पर सही का निशान लगाएँ
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW स्किमर
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	पूरे प्राप्त बैंड का CW डिकोड करता है (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR चालू हो (पैनअडैप्टर या CW रिसेप्शन) तो डिकोड किए गए कॉल साइन SKM चिह्न के साथ बैंड मैप में जाते हैं: CQ बुलाने वाले भरे हुए हीरे और «CQ» के साथ, किसी संपर्क में लगे स्टेशन खाली हीरे और «QSO में» के साथ (एक ही बार पढ़ा गया तभी मान्य है जब कॉल साइन ज्ञात हो)। /B पर समाप्त होने वाले और बीकन खंडों वाले «बीकन» चिह्नित होते हैं: क्लिक = सुनने जाएँ, कॉल साइन फ़ील्ड में नहीं जाता।
+Skimmer CW da solo	स्वचालित CW स्किमर
+si accende quando sullo spettro si vedono segnali CW	स्पेक्ट्रम पर CW सिग्नल दिखने पर चालू होता है
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	केवल CW वाले कॉन्टेस्ट में। panadapter से हाथ से बंद करें तो अगली बार चालू करने तक बंद रहता है।
 Skimmer RTTY	RTTY स्किमर
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	पूरे प्राप्त बैंड के RTTY स्टेशन डिकोड करता है (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd और 170 Hz, उन कॉन्टेस्ट में जिनमें RTTY है। SKM स्पॉट में mark की फ़्रीक्वेंसी होती है; एक क्लिक से रेडियो FSK और LSB पर AFSK दोनों में सही जगह जाता है।
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	मुझे कहाँ सुना जा रहा
 Ore di attività e pause…	गतिविधि के घंटे और विराम…
 Andamento del rate…	रेट की प्रगति…
 Band map: mostra / nascondi	बैंड मैप: दिखाएँ / छिपाएँ
+Log sopra e spettro sotto	ऊपर लॉग, नीचे स्पेक्ट्रम
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB में शोर में कमी (RNNoise): चालू / बंद
 Filtro della radio: stretto / largo	रेडियो का फ़िल्टर: संकरा / चौड़ा
 Disposizione pannelli…	पैनलों की व्यवस्था…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	राइट क्लिक: मैक्रो
 Mappa	नक्शा
 Trascina per allargare o stringere i QTC	QTC को चौड़ा या संकरा करने के लिए खींचें
 Trascina per allargare o stringere le colonne	स्तंभों को चौड़ा या संकरा करने के लिए खींचें
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	ऊपर लॉग और नीचे स्पेक्ट्रम के लिए कम से कम 1000 पॉइंट ऊँची स्क्रीन चाहिए
 Band map nascosta (Ctrl+A per mostrarla)	बैंड मैप छिपा है (दिखाने के लिए Ctrl+A)
 Band map visibile	बैंड मैप दिख रहा है
 Testo RTTY/CW	RTTY/CW टेक्स्ट
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	सूची
 Tara qui	यहाँ कैलिब्रेट करें
 Riapri	फिर खोलें
+Sempre visibile	हमेशा दिखे
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	panadapter प्रोग्राम के साथ अपने आप उसी जगह फिर खुलता है और मुख्य विंडो के ऊपर रहता है: QSY के लिए स्पेक्ट्रम हमेशा तैयार
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF कॉन्टेस्ट: फ़्रीक्वेंसी वाले ON4KST संदेश और बैंड के स्पॉट। HF में RUN और split: आपको कौन बुला रहा है
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	रेडियो का IF: किसी मज़बूत स्टेशन को ठीक से ट्यून करें (SSB और RTTY में कोई कैरियर, ज़ीरो बीट पर) और दबाएँ। प्रोग्राम मापता है कि वह कितना खिसका हुआ दिखता है और इस मोड के लिए सुधार सहेज लेता है
 Riapri con {0}	{0} के साथ फिर खोलें
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM फ़ॉर्मैट (UDP)
 di serie	डिफ़ॉल्ट
 verde	हरा
 viola	बैंगनी
+solo se fuori dal fascio	केवल बीम से बाहर होने पर
 Rotori d'antenna	एंटेना रोटेटर
 Opzioni	विकल्प
 Pannello	पैनल
 Mostra il pannello dei rotori	रोटेटर पैनल दिखाएँ
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	रेडियो पट्टी के नीचे एक पंक्ति, केवल जब कम से कम एक रोटेटर हो: स्थिति, लक्ष्य, → DX, लंबा पथ, STOP और हाथ से डिग्री। पैनल के बिना Alt+L, Alt+Shift+L और Ctrl+Shift+B (सभी का STOP) बने रहते हैं।
-Rotazione automatica	स्वचालित घुमाव
-Gira da solo verso la stazione quando il suo locatore è noto	स्टेशन का लोकेटर ज्ञात होने पर अपने आप उसकी ओर घूमता है
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	वैकल्पिक: लिखने में थोड़ा रुकने पर रोटेटर कॉल साइन के लोकेटर (फ़ील्ड, call history, KST चैट) की ओर जाता है। Alt+L इसे हाथ से करता है।
+Gira da solo in HF	HF में अपने आप घूमे
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	लिखने में ज़रा रुकने के बाद रोटेटर फ़ील्ड वाले स्टेशन की ओर घूमता है। HF में डिफ़ॉल्ट «कभी नहीं»: वरना हर कॉल साइन पर घूमता।
+Gira da solo a 50 e 70 MHz	50 और 70 MHz पर अपने आप घूमे
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	लोकेटर चाहिए (फ़ील्ड, call history, KST चैट)। Alt+L हाथ से घुमाता है।
+Gira da solo da 144 MHz in su	144 MHz और ऊपर अपने आप घूमे
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	लिखा स्टेशन बीम से बाहर हो तो चेताए (50 MHz और ऊपर)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	रोटेटर पैनल में, «घुमाएँ» बटन के साथ। रोटेटर की बीम-चौड़ाई गिनी जाती है।
 Rotore bloccato (secondi)	रोटेटर अटका (सेकंड)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	यदि रोटेटर को कमांड दी गई हो और इतने समय तक स्थिति न बदले, तो प्रोग्राम उसे रोककर चेतावनी देता है। 0 = जाँच बंद।
 Giro più lungo (secondi)	सबसे लंबा घुमाव (सेकंड)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	इस समय के बाद रोटेटर हर हाल में रुक जाता है। धीमे रोटेटर 60–100 सेकंड में एक चक्कर लगाते हैं। 0 = जाँच बंद।
+Luna: elevazione minima (gradi)	चंद्रमा: न्यूनतम ऊँचाई (डिग्री)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	इस ऊँचाई से नीचे ट्रैकिंग चंद्रमा के ऊपर आने की प्रतीक्षा करती है। «चंद्रमा» बटन रोटेटर पैनल में तब दिखता है जब कॉन्टेस्ट चंद्रमा के ज़रिए (EME) हो।
+Luna: passo (gradi)	चंद्रमा: कदम (डिग्री)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	चंद्रमा के इतना खिसकने पर एंटेना हिलता है। संकरी बीम वाले एंटेना के लिए इसे 1 तक घटाएँ।
+Vento forte	तेज़ हवा
+Avvisa e proponi di mettere l'antenna lungo il vento	चेतावनी दें और एंटेना को हवा की दिशा में रखने का सुझाव दें
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	अभी की और अगले तीन घंटों की हवा Open-Meteo से, हर पंद्रह मिनट पर पढ़ी जाती है। केवल चार अक्षरों वाला वर्ग भेजा जाता है। एंटेना अपने आप नहीं हिलता।
+Soglia del vento (km/h)	हवा की सीमा (km/h)
+Conta la raffica più forte.	सबसे तेज़ झोंका गिना जाता है।
 Tipo	प्रकार
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	इस PC पर YA-ROT: YA-ROT में «PstRotator» सुनना चालू होना चाहिए। YA-ROT सर्वर: पहले रोटेटर के लिए पोर्ट 4533, दूसरे के लिए 4534… रिमोट स्टेशन: रेडियो वाले कनेक्शन से ही जाता है (सर्वर 0.6.5 या बाद का)।
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	छोटा, जैसे «HF» या «144»। खाली = प्रकार का नाम; रिमोट स्टेशन के लिए सर्वर पर लिखा नाम।
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	लोब की चौड़ाई (डिग्री)
 Solo per il disegno sulla mappa.	केवल नक्शे पर चित्र के लिए।
 bidirezionale (dipolo rotativo): basta mezzo giro	द्विदिश (घूमने वाला डाइपोल): आधा चक्कर काफ़ी है
+Elevazione	ऊँचाई
+Il rotore muove anche l'elevazione	रोटेटर ऊँचाई भी घुमाता है
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	चंद्रमा का पीछा करने के लिए चाहिए। GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT और PstRotator के लिए।
+Rampa	क्रमिक गति
+Parti e fermati piano	धीरे से चलें और रुकें
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	50% गति से शुरू होता है, 75% पर जाता है और फिर 100% पर; पहुँचने से पहले इसका उलटा करता है। Yaesu GS-232B और rotctld (YA-ROT server) के साथ काम करता है: अन्य कंट्रोलरों में गति का कमांड नहीं होता।
+Partenza al 50% (secondi)	50% पर शुरुआत (सेकंड)
+Partenza al 75% (secondi)	75% पर शुरुआत (सेकंड)
+Arrivo al 75% (secondi)	75% पर अंत (सेकंड)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	अंत के सेकंड पूरी गति वाले घुमाव के हिसाब से हैं, जिसे प्रोग्राम खुद मापता है।
+Arrivo al 50% (secondi)	50% पर अंत (सेकंड)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L केवल उपयोग हो रहे बैंड के रोटेटर घुमाता है। कोई निशान नहीं = सभी बैंड।
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	रोटेटर {0}: वर्जित सेक्टर ऐसे लिखें: 300-20; 90-110
 Rotore {0}: scegli la porta COM	रोटेटर {0}: COM पोर्ट चुनें
@@ -1893,6 +1950,8 @@ Mio call	मेरा कॉल
 Suo call	उनका कॉल
 Sblocca ROS	SWR अनलॉक करें
 gradi	डिग्री
+Gira	घुमाएँ
+Luna	चंद्रमा
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	रिमोट रेडियो के फ़िल्टर की चौड़ाई: वही दिखती है जो रेडियो में वास्तव में है, बदलने के लिए क्लिक करें
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	सर्वर ने ऊँचे SWR के कारण ट्रांसमिशन रोक दिया। एंटेना जाँचें, फिर अनलॉक करें
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	कॉल साइन फ़ील्ड वाले स्टेशन की ओर घुमाएँ (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	लंबा पथ (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	सभी रोटेटर रोकें (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	डिग्री लिखें और Enter दबाएँ
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	डिग्री लिखें और Enter दबाएँ; ऊँचाई वाले रोटेटर के साथ अज़िमथ/ऊँचाई, जैसे 120/35
 Rotore: scrivi un numero da 0 a 360	रोटेटर: 0 से 360 तक की संख्या लिखें
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	घड़ी की उलटी दिशा में मुक्त घुमाव: STOP दबाने तक या अंतिम सीमा तक एंटेना घूमता है
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	घड़ी की दिशा में मुक्त घुमाव: STOP दबाने तक या अंतिम सीमा तक एंटेना घूमता है
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	1, 2, 5 और 10 डिग्री के कदम: लगातार क्लिक जुड़ते जाते हैं
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	एंटेना अज़िमथ में और (अगर रोटेटर में हो) ऊँचाई में चंद्रमा का पीछा करता है। STOP या रोटेटर के किसी भी अन्य कमांड से बंद हो जाता है
+Gira l'antenna nella direzione scritta qui accanto	बगल में लिखी दिशा की ओर एंटेना घुमाता है
 Gira solo questo rotore verso la stazione nel campo nominativo	केवल इस रोटेटर को कॉल साइन फ़ील्ड वाले स्टेशन की ओर घुमाएँ
 Ferma solo questo rotore	केवल इस रोटेटर को रोकें
 BLOCCATO	अटका
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	रोका गया: स्थिति नहीं बदल रही थी
 Fermato: girava da troppo tempo	रोका गया: बहुत देर से घूम रहा था
+Fermato: girava dalla parte opposta	रोका गया: उलटी दिशा में घूम रहा था
 Alt+L muove questo rotore	Alt+L इस रोटेटर को घुमाता है
 Non serve la banda in uso: Alt+L non lo muove	उपयोग हो रहे बैंड के लिए नहीं: Alt+L इसे नहीं घुमाता
 Radio remota	रिमोट रेडियो
@@ -2286,6 +2351,7 @@ QSO nei log	लॉग में QSO
 Nominativi diversi	अलग-अलग कॉल साइन
 Paesi collegati	संपर्क किए गए देश
 QSO verificati	सत्यापित QSO
+Classifica	क्रम-सूची
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	लॉग के आपसी मिलान के बाद स्कोर; साथ में घोषित स्कोर। यह कॉन्टेस्ट का आधिकारिक परिणाम नहीं है।
 Mappa dei collegamenti	संपर्कों का नक्शा
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	भरा हुआ: संपर्क हुआ। केवल रूपरेखा: दूसरे बैंड पर संपर्क हुआ। खिसकाने के लिए खींचें, बड़ा करने के लिए व्हील या दो उँगलियाँ।
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	50 MHz से ऊपर IC-7610: बैंड {0} के लिए ट्रांसवर्टर चाहिए (सेटिंग्स › रेडियो › ट्रांसवर्टर) — {1} MHz ऑसिलेटर के साथ IF {2} MHz होगी, जो रेडियो की कवरेज से बाहर है
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: बैंड {1} पर ट्रांसवर्टर (ऑसिलेटर {0} MHz) की ज़रूरत नहीं — उसे सेटिंग्स › रेडियो › ट्रांसवर्टर में बंद करें
 Split off	Split बंद
+tutto	सभी
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	रेडियो की फ़्रीक्वेंसी के आसपास स्पेक्ट्रम की चौड़ाई (+ और − से भी, या Ctrl + व्हील)
 {0} righe/s	{0} पंक्तियाँ/s
 Velocità della cascata (righe al secondo)	वॉटरफॉल की गति (पंक्तियाँ प्रति सेकंड)
 media off	औसत बंद
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» नहीं चला
 , errore di I/O	, I/O त्रुटि
 rigctld: frequenza non leggibile	rigctld: फ़्रीक्वेंसी पढ़ी नहीं जा सकी
 nessuna risposta	कोई जवाब नहीं
+il controllore non accetta la velocità: rampa non usata	कंट्रोलर गति का कमांड स्वीकार नहीं करता: क्रमिक गति उपयोग नहीं हुई
 il controllore GS-232 non risponde	GS-232 कंट्रोलर जवाब नहीं दे रहा
 risposta GS-232 non valida: {0}	GS-232 का अमान्य जवाब: {0}
 il controllore SPID non risponde	SPID कंट्रोलर जवाब नहीं दे रहा
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	सामने वाला स्टेशन:
 Sciami (prossimi massimi)	उल्का वर्षाएँ (अगले चरम)
 Luna ed EME	चंद्रमा और EME
+Insegui la Luna	चंद्रमा का पीछा करें
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	एंटेना चंद्रमा का पीछा करता रहता है जब तक आप STOP न दबाएँ या उसे किसी और तरीके से न घुमाएँ। कदम और न्यूनतम ऊँचाई: YA-CONTEST, सेटिंग्स › एंटेना रोटेटर
   attivo	  सक्रिय
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	रेडिएंट RA {0}° Dec {1}°, {2} km/s, गतिविधि {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · दिन की उल्का वर्षा (केवल रेडियो)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	एंटेना {0}° पर ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	अगले 48 h में EME के अवसर (दोनों के लिए चंद्रमा {0}° से ऊपर):
 nessuna	कोई नहीं
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  अधिकतम {3}°/{4}°  बीच में: az {5}° el {6}°
+Smetti di inseguire	पीछा बंद करें
+aspetto che la Luna salga	चंद्रमा के ऊपर आने की प्रतीक्षा
+antenna sulla Luna	एंटेना चंद्रमा पर
+nessun rotore	कोई रोटेटर नहीं
 Luna da {0}: az {1}° el {2}°	{0} से चंद्रमा: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0} से: az {1}° el {2}°
+Doppler della mia eco {0} Hz	मेरी प्रतिध्वनि का डॉप्लर {0} Hz
+con {0} {1} Hz	{0} के साथ {1} Hz
 Mostra	दिखाएँ
 ultimi QSO	अंतिम QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	हर QSO के बाद यहाँ उस स्टेशन के साथ कॉन्टेस्ट के ऊँचे बैंड दिखते हैं।
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST चैट कनेक�
 multibanda: {0}	मल्टीबैंड: {0}
 {0} sked aggiunti	{0} sked जोड़े गए
 sked già presenti	sked पहले से मौजूद
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	फाँक = हर दिशा में संपर्क के लिए बचे km। क्लिक = एंटेना वहाँ घुमाएँ
+Anche a 50 e 70 MHz	50 और 70 MHz पर भी
+Conta la previsione tropo	ट्रोपो पूर्वानुमान को गिनें
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	ट्रोपो खुला हो (सूचकांक 2 से ऊपर) तो 200 km से दूर के स्टेशनों का उस दिशा में भार अधिक होता है
+Azzera gli ascolti	सुनी दिशाएँ रीसेट करें
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	हाल में सुनी दिशाएँ लगभग बीस मिनट तक क्रम में नीचे रहती हैं: इससे सब तुरंत बराबर हो जाती हैं
+Le migliori direzioni	सबसे अच्छी दिशाएँ
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	अज़ीमथ/सेकंड कॉमा से अलग, जैसे 325/60, 0/60, 30/40
+Dai quadratini più popolati	सबसे भरे उप-वर्गों से
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	आपके आसपास सबसे अधिक ज्ञात स्टेशनों वाली दिशाएँ, IARU रोबोट के डेटाबेस से, हर एक 45 सेकंड
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	कोई उप-वर्ग नहीं: vhf.csv डेटाबेस और स्टेशन का लोकेटर चाहिए
+Dalle migliori direzioni	सबसे अच्छी दिशाओं से
+Avvia il giro	दौर शुरू करें
+Salta	छोड़ें
+Ferma il giro e tutti i rotori	दौर और सभी रोटेटर रोकें
+Gira finché non premi STOP, o fino al fine corsa	STOP दबाने तक या अंतिम सीमा तक घूमता है
+Tutti i quadratini	सभी उप-वर्ग
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	सबसे अधिक स्टेशनों वाले उप-वर्गों की सूची, वर्ग-दर-वर्ग: एक क्लिक एंटेना को वहाँ घुमाता है
+Quadratini entro km	km के भीतर के उप-वर्ग
+⟲ Antiorario	⟲ वामावर्त
+Orario ⟳	दक्षिणावर्त ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	एंटेना की वर्तमान जगह से डिग्री में कदम; लगातार क्लिक जुड़ते जाते हैं
+Gira a mano	हाथ से घुमाएँ
+Giro d'ascolto	सुनने का दौर
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	आपके प्रसारण के दौरान या फ़ील्ड में कॉल साइन होने पर समय रुकता है। एंटेना किसी और तरीके से घुमाएँ तो दौर विराम में जाता है।
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	पड़ाव: अज़ीमथ/सेकंड कॉमा से अलग लिखें, जैसे 325/60, 0/60
+Puntamento spento	दिशा-निर्धारण बंद
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	चंद्रमा के ज़रिए कॉन्टेस्ट: ट्रैकिंग MS / EME टैब में है।
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	144 MHz और ऊपर लागू; 50 और 70 MHz पर नीचे के बॉक्स से। HF में एंटेना हाथ से घुमाया जाता है।
+Nessuna stazione da collegare	संपर्क के लिए कोई स्टेशन नहीं
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ON4KST चैट, cluster या लोकेटर डेटाबेस चाहिए।
+Resta qui: {0}°	यहीं रहें: {0}°
+Prossima direzione: {0}°	अगली दिशा: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} चैट या cluster पर, और {1} ज्ञात{2}
+ · nessun rotore: gira a mano	 · कोई रोटेटर नहीं: हाथ से घुमाएँ
+Gira a {0}°	{0}° पर घुमाएँ
+ · tropo {0}	 · ट्रोपो {0}
+{0} da collegare · {1} km	{0} से संपर्क बाकी · {1} km
+nessuno adesso · {0} note	अभी कोई नहीं · {0} ज्ञात
+Riprendi	फिर शुरू करें
+Tappa {0}/{1}: l'antenna va a {2}°	पड़ाव {0}/{1}: एंटेना {2}° पर जा रहा है
+Gira a mano a {0}° · ancora {1} s	हाथ से {0}° पर घुमाएँ · और {1} से॰
+In ascolto a {0}° · ancora {1} s	{0}° पर सुन रहे हैं · और {1} से॰
+In attesa: stai trasmettendo o c'è un nominativo nel campo	प्रतीक्षा: आप प्रसारण कर रहे हैं या फ़ील्ड में कॉल साइन है
+In pausa	विराम में
+In pausa: l'antenna è stata girata in altro modo	विराम में: एंटेना किसी और तरीके से घुमाया गया
+Giro fermato: il rotore non raggiunge nessuna tappa	दौर रोका गया: रोटेटर किसी पड़ाव तक नहीं पहुँचता
+media delle due	दोनों का औसत
+propria (GFS)	अपना (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	ट्रोपो सूचकांक: YA-CONTEST में स्टेशन का लोकेटर नहीं है
+{0} — uso le mappe Hepburn e F5LEN	{0} — Hepburn और F5LEN के नक्शे इस्तेमाल कर रहा हूँ
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	नक्शे: William Hepburn (dxinfocentre.com) और F5LEN (tropo.f5len.org)। पढ़ने का इंजन: IC8TEM का LIVETROPOVHF (GPL-3.0)। Hepburn सूचकांक: 0–1 सामान्य, 3 सुधार, 5 मज़बूत, 7 बहुत मज़बूत, 8+ डक्ट। «यहाँ तक» = वह दूरी जहाँ तक औसत 3 या अधिक रहता है।
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM के LIVETROPOVHF (GPL-3.0) का अपना पूर्वानुमान, GFS मॉडल के प्रोफ़ाइलों से (NOAA/NCEP, NOMADS सेवा; विकल्प के रूप में और समुद्र के तापमान के लिए Open-Meteo.com), लगभग 1000 km के भीतर। सूचकांक Hepburn जैसा है: 0–1 सामान्य, 3 सुधार, 5 प्रबल, 7 बहुत प्रबल, 8+ डक्ट। «यहाँ तक» = वह दूरी जिस तक औसत 3 या अधिक रहता है।
 Indice tropo: in attesa	ट्रोपो सूचकांक: प्रतीक्षा में
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	सूचकांक का स्रोत: Hepburn और F5LEN के नक्शे, या यहाँ GFS प्रोफ़ाइलों से गणना किया गया अपना पूर्वानुमान
 Apri LIVETROPOVHF	LIVETROPOVHF खोलें
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	सेटिंग्स में दिए फ़ोल्डर से LIVETROPOVHF चलाता है (नक्शा, रीयल टाइम स्पॉट, उसका अपना पूर्वानुमान)
   Ora:	  समय:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	नक्शे: William Hepburn (dxinfocentre.com) और F5LEN (tropo.f5len.org)। पढ़ने का इंजन: IC8TEM का LIVETROPOVHF (GPL-3.0)। Hepburn सूचकांक: 0–1 सामान्य, 3 सुधार, 5 मज़बूत, 7 बहुत मज़बूत, 8+ डक्ट। «यहाँ तक» = वह दूरी जहाँ तक औसत 3 या अधिक रहता है।
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	सेटिंग्स › VHF उपकरण में LIVETROPOVHF का फ़ोल्डर बताएँ।
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	{0} में LIVETROPOVHF नहीं मिला (github.com/ic8tem/LIVETROPOVHF से डाउनलोड करें)।
 Indice tropo: scarico le mappe…	ट्रोपो सूचकांक: नक्शे डाउनलोड हो रहे हैं…
 Indice tropo: scaricamento spento nelle impostazioni{0}	ट्रोपो सूचकांक: सेटिंग्स में डाउनलोड बंद है{0}
  e nessuna mappa recente in LIVETROPOVHF	 और LIVETROPOVHF में कोई हालिया नक्शा नहीं
 Indice tropo: {0}	ट्रोपो सूचकांक: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	ट्रोपो सूचकांक: YA-CONTEST में स्टेशन का लोकेटर नहीं है
 adesso ({0}Z)	अभी ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	सर्वश्रेष्ठ: {0} ({1}) की ओर {2}° पर, {3}Z, सूचकांक {4} ({5}){6}
  · bande: {0} MHz	 · बैंड: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	दिशा
 fino a	यहाँ तक
 ora	समय
 Nessuna direzione coperta dalle mappe scelte.	चुने गए नक्शों में कोई दिशा नहीं आती।
+Nessuna previsione: premi «Aggiorna».	कोई पूर्वानुमान नहीं: «रीफ़्रेश» दबाएँ।
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	कोई नक्शा नहीं: «रीफ़्रेश» दबाएँ (या सेटिंग्स में LIVETROPOVHF बताएँ)।
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: एंटेना {2}° पर, {3} km, औसत सूचकांक {4} (अधिकतम {5}, {6}){7}
 , aperto fino a {0} km	, {0} km तक खुला
  · prova {0} MHz	 · {0} MHz आज़माएँ
+Puntamento	दिशा-निर्धारण
 Nel fascio	बीम में
 Multibanda	मल्टीबैंड
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	लोकेटर डेटाबेस के स्टेशन भी (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn यूरोप
 Hepburn Europa NO	Hepburn उत्तर-पश्चिम यूरोप
 Hepburn Europa E	Hepburn पूर्वी यूरोप
 F5LEN Europa	F5LEN यूरोप
-media delle due	दोनों का औसत
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF का फ़ोल्डर (वैकल्पिक)
 Cartella di LIVETROPOVHF	LIVETROPOVHF का फ़ोल्डर
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (खाली = सामान्य मान)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	अधिकतम दूरी (km)
 Strumenti VHF: previsione tropo	VHF उपकरण: ट्रोपो पूर्वानुमान
 Indice	सूचकांक
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	नक्शे William Hepburn (dxinfocentre.com) और F5LEN (tropo.f5len.org) के हैं; उन्हें पढ़ने वाला इंजन IC8TEM के LIVETROPOVHF का है। यदि आप इंस्टॉल किए गए LIVETROPOVHF का फ़ोल्डर बताएँ और उसमें हालिया नक्शे हों, तो मॉड्यूल कुछ डाउनलोड किए बिना उन्हें उपयोग करता है।
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«अपना (GFS)» LIVETROPOVHF का अपना पूर्वानुमान है, जो यहाँ GFS मॉडल के प्रोफ़ाइलों से गणना किया जाता है: इसे चुनने पर मॉड्यूल आपके 4 अक्षरों वाले वर्ग के आसपास लगभग 1000 km का डेटा NOMADS (NOAA) से हर नए रन पर डाउनलोड करता है (दिन में 4 बार, लगभग डेढ़ मिनट)।
 Strumenti VHF: multibanda	VHF उपकरण: मल्टीबैंड
 Messaggio di QSY	QSY संदेश
 Frequenze di QSY	QSY फ़्रीक्वेंसी
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	sked कितनी देर में (मिनट)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	संदेश में: {freq} = MHz में फ़्रीक्वेंसी, {call} = कॉल साइन, {band} = बैंड।
 Strumenti VHF: EME	VHF उपकरण: EME
 Elevazione minima Luna (°)	चंद्रमा की न्यूनतम ऊँचाई (°)
+risposta troppo grande	जवाब बहुत बड़ा है
+NOMADS: risposta {0}, attendo 30 s	NOMADS: जवाब {0}, 30 s प्रतीक्षा
+NOMADS non risponde	NOMADS जवाब नहीं दे रहा
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: कोई हालिया GFS रन उपलब्ध नहीं
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	अपना पूर्वानुमान: NOMADS से GFS डाउनलोड, {1} में से {0} ({2} UTC का रन)
+NOMADS: corsa GFS incompleta	NOMADS: GFS रन अधूरा
+limite orario di Open-Meteo raggiunto	Open-Meteo की प्रति घंटा सीमा पूरी हो गई
+limite giornaliero di Open-Meteo raggiunto	Open-Meteo की दैनिक सीमा पूरी हो गई
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: प्रति मिनट सीमा, 60 s प्रतीक्षा
+Open-Meteo ha rifiutato la richiesta	Open-Meteo ने अनुरोध अस्वीकार कर दिया
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo प्रति मिनट सीमा के कारण लगातार मना कर रहा है
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	अपना पूर्वानुमान: Open-Meteo से GFS डाउनलोड, {1} में से {0} बिंदु
+Previsione propria: nessun dato	अपना पूर्वानुमान: कोई डेटा नहीं
+Previsione propria: zona della stazione non valida	अपना पूर्वानुमान: स्टेशन का क्षेत्र अमान्य
+Previsione propria: scarico i profili GFS…	अपना पूर्वानुमान: GFS प्रोफ़ाइल डाउनलोड हो रहे हैं…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS जवाब नहीं दे रहा: Open-Meteo से जारी…
+i dati ricevuti non contengono profili validi	मिले डेटा में कोई मान्य प्रोफ़ाइल नहीं
+Previsione propria: interrotta	अपना पूर्वानुमान: रोका गया
+Previsione propria non riuscita: {0}	अपना पूर्वानुमान विफल: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	अपना पूर्वानुमान: {1} से {0} UTC का GFS, {2} बिंदु, {3} UTC पर गणना
 Indice tropo: nessun dato	ट्रोपो सूचकांक: कोई डेटा नहीं
 taratura assente	कैलिब्रेशन नहीं है
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} नक्शे पढ़े गए

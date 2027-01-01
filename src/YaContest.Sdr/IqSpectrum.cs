@@ -19,6 +19,8 @@ public sealed class IqSpectrum
     /// </summary>
     public Action<float[], double>? Fast { get; set; }
     public const double FastPerSecond = 16;
+    /// <summary>Lente: lo spettro fine di una fetta stretta (spenta finché nessuno la chiede).</summary>
+    public IqZoom Zoom { get; } = new();
     float[]? _fastAcc, _fastRow; int _fastFrames;
 
     readonly float[] _win, _re, _im, _bufI, _bufQ;
@@ -40,6 +42,7 @@ public sealed class IqSpectrum
     public void Push(float[] i, float[] q, int n, double sampleRate)
     {
         if (sampleRate != _rate) { _rate = sampleRate; _framesPerRow = Math.Max(1, (int)Math.Round(sampleRate / Size / RowsPerSecond)); _frames = 0; Array.Clear(_acc); }
+        Zoom.Push(i, q, n, sampleRate, RowsPerSecond, sampleRate / Size);
         for (int k = 0; k < n;)
         {
             int m = Math.Min(Size - _fill, n - k);

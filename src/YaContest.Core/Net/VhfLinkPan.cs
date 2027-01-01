@@ -50,6 +50,8 @@ public sealed class VhfLinkRig
     /// <summary>IF senza correzioni: lì l'SDR si sintonizza e resta.</summary>
     [JsonPropertyName("tapBase")] public double TapBaseHz { get; set; }
     [JsonPropertyName("tapSide")] public int TapSide { get; set; }
+    /// <summary>La stazione sta trasmettendo (il giro d'ascolto del modulo aspetta).</summary>
+    [JsonPropertyName("tx")] public bool Tx { get; set; }
     [JsonPropertyName("rit")] public int RitHz { get; set; }
     [JsonPropertyName("sdrRate")] public double SdrRate { get; set; } = 192000;
     [JsonPropertyName("sdrGr")] public int SdrGainReduction { get; set; } = 40;
@@ -69,6 +71,8 @@ public sealed class VhfLinkRig
     /// <summary>Il contest ha il CW / la RTTY: se no lo skimmer di quel modo non serve.</summary>
     [JsonPropertyName("skimCw")] public bool SkimCw { get; set; } = true;
     [JsonPropertyName("skimRtty")] public bool SkimRtty { get; set; }
+    /// <summary>Accendere lo skimmer CW quando sullo spettro si vedono segnali CW.</summary>
+    [JsonPropertyName("skimauto")] public bool SkimAuto { get; set; }
     /// <summary>Segnalare le voci in SSB viste sullo spettro (messaggio "ssb").</summary>
     [JsonPropertyName("ssb")] public bool Ssb { get; set; }
     [JsonPropertyName("skimSnr")] public double SkimMinSnrDb { get; set; } = 10;
@@ -113,6 +117,8 @@ public sealed class VhfLinkPanSpot
     /// <summary>"" = cluster, "skim" = skimmer CW, "beacon" = beacon trovato dallo skimmer.</summary>
     [JsonPropertyName("src")] public string Source { get; set; } = "";
     [JsonPropertyName("text")] public string Text { get; set; } = "";
+    /// <summary>Ingombro SSB in kHz (0 = non è un segno SSB).</summary>
+    [JsonPropertyName("width")] public double WidthKHz { get; set; }
 }
 
 public sealed class VhfLinkPanSpots

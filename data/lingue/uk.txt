@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Радіо залишилося в AM
 IOTA ({0} gruppi)	IOTA (груп: {0})
 {0} — elenco IOTA assente (groups.json)	{0} — немає списку IOTA (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	Немає списку IOTA: завантажте groups.json і dxcc_matches_one_iota.json з iota-world.org (Downloads) і покладіть їх у {0} — Налаштування › Бази даних
+Nessun rotore configurato	Ротатор не налаштовано
+Luna: serve il locatore della stazione	Місяць: потрібен локатор станції
+Inseguo la Luna: STOP per smettere	Стежу за Місяцем: STOP, щоб припинити
+Inseguo la Luna solo in azimut: STOP per smettere	Стежу за Місяцем лише за азимутом: STOP, щоб припинити
+Luna: inseguimento spento	Місяць: стеження вимкнено
+Luna {0}° / {1}°	Місяць {0}° / {1}°
+Luna bassa fino alle {0}Z	Місяць низько до {0}Z
+Luna bassa	Місяць низько
+Rotore {0}: la Luna è in un settore vietato	Ротатор {0}: Місяць у забороненому секторі
+Rotore {0}: la Luna è fuori dalla corsa	Ротатор {0}: Місяць поза ходом ротатора
+Vento forte nelle prossime ore: {0} km/h da {1}°	Сильний вітер у найближчі години: {0} км/год з {1}°
+Vento forte: {0} km/h da {1}°	Сильний вітер: {0} км/год з {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Вітер {0} км/год: антену вздовж вітру, {1}°
 fine	кінець
 pausa	перерва
 {0} m: restano 2 minuti, poi {1} di pausa	{0} м: залишилося 2 хвилини, потім пауза {1}
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Ротатор {0}: зупинено, положення не змінюється вже {1} с. Перевірте двигун, гальмо й антену
 Rotore {0}: non si muove, ripeto il comando	Ротатор {0}: не рухається, повторюю команду
 Rotore {0}: fermato, gira da più di {1} secondi	Ротатор {0}: зупинено, обертається довше {1} с
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Ротатор {0}: зупинено, обертався у бік, протилежний заданому
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Ротатор {0}: {1}° у забороненому секторі, або шлях проходить через нього
 Rotore {0}: {1}° è fuori dalla corsa	Ротатор {0}: {1}° за межами ходу
-Nessun rotore configurato	Ротатор не налаштовано
+Nessun rotore in elevazione su questa banda	На цьому діапазоні немає ротатора з кутом місця
+Rotore → {0}° / {1}°	Ротатор → {0}° / {1}°
 Rotore → {0}°	Ротатор → {0}°
+Giro libero orario: STOP per fermare	Вільне обертання за годинниковою стрілкою: STOP, щоб зупинити
+Giro libero antiorario: STOP per fermare	Вільне обертання проти годинникової стрілки: STOP, щоб зупинити
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Вільне обертання: ротатор не повідомляє положення або з цього боку хід закінчився
+Rotore {0}: non dice dov'è, i passi non si possono fare	Ротатор {0}: не повідомляє положення, кроки виконати неможливо
+Rotore {0}: da quella parte c'è un settore vietato	Ротатор {0}: у тому боці заборонений сектор
+Rotore {0}: da quella parte la corsa è finita	Ротатор {0}: у тому боці хід закінчився
+{0} è a {1}°: fuori dal fascio	{0} на {1}°: поза променем
+Consiglio: {0}° · {1} da collegare	Порада: {0}° · {1} ще не проведено
+Consiglio: {0}°	Порада: {0}°
 Rotore → {0}° (automatico)	Ротатор → {0}° (автоматично)
 Direzione sconosciuta (serve il locatore)	Напрямок невідомий (потрібен локатор)
 Rotore fermo	Ротатор зупинено
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Кластер не під'єдн�
 Nessuno spot da lavorare più in alto	Вище немає спотів для роботи
 Nessuno spot da lavorare più in basso	Нижче немає спотів для роботи
 Beacon {0} su {1} kHz: in ascolto	Маяк {0} на {1} кГц: прослуховування
+Segnali CW sullo spettro: ho acceso lo skimmer	CW-сигнали в спектрі: я ввімкнув скімер
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	Модуль УКХ закрив свою панораму: SDR тут знову вільний
 QSY dal modulo VHF non fatto: in trasmissione	QSY з модуля УКХ не виконано: триває передавання
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST утримує SDR: позначте «Панорама в модулі УКХ» в Налаштування › Трансивер, маніпулятор і звук › Панорама
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW-скімер
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	декодує CW у всій прийманій смузі (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	З увімкненим SDR (панорама або приймання CW) декодовані позивні потрапляють на band map із позначкою SKM: ті, що дають CQ, — із зафарбованим ромбом і «CQ», ті, що проводять зв'язок, — з порожнім ромбом і «у QSO» (одного прочитання досить, якщо позивний відомий). Ті, що закінчуються на /B, і ті, що в ділянках маяків, позначаються «маяк»: клацання = перехід на прослуховування, без позивного в полі.
+Skimmer CW da solo	CW-скімер сам
+si accende quando sullo spettro si vedono segnali CW	вмикається, коли в спектрі видно CW-сигнали
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Лише в змаганнях із CW. Якщо вимкнути його вручну на панорамі, він лишиться вимкненим до наступного запуску.
 Skimmer RTTY	RTTY-скімер
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	декодує станції RTTY у всій прийманій смузі (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 бод і 170 Гц, у змаганнях, де є RTTY. Споти SKM мають частоту mark; після клацання трансивер стає на потрібне місце як у FSK, так і в AFSK на LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Де мене чують (RBN)…
 Ore di attività e pause…	Години роботи й перерви…
 Andamento del rate…	Динаміка темпу…
 Band map: mostra / nascondi	Band map: показати / приховати
+Log sopra e spettro sotto	Журнал угорі, спектр унизу
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Шумозаглушення в SSB (RNNoise): увімкнути / вимкнути
 Filtro della radio: stretto / largo	Фільтр трансивера: вузький / широкий
 Disposizione pannelli…	Розташування панелей…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Права кнопка миші: змінити
 Mappa	Карта
 Trascina per allargare o stringere i QTC	Перетягніть, щоб розширити або звузити QTC
 Trascina per allargare o stringere le colonne	Перетягніть, щоб розширити або звузити стовпці
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Щоб журнал був угорі, а спектр унизу, потрібен екран заввишки щонайменше 1000 точок
 Band map nascosta (Ctrl+A per mostrarla)	Band map приховано (Ctrl+A — показати)
 Band map visibile	Band map показано
 Testo RTTY/CW	Текст RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Список
 Tara qui	Калібрувати тут
 Riapri	Відкрити знову
+Sempre visibile	Завжди видима
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Панорама сама знову відкривається разом із програмою, на тому самому місці, і лишається поверх головного вікна: спектр завжди готовий для QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	УКХ-контести: повідомлення ON4KST із частотою і споти діапазону. КХ у RUN і в спліті: хто вас кличе
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF трансивера: точно налаштуйтеся на сильну станцію (у SSB і RTTY — на несучу, за нульовим биттям) і натисніть. Програма виміряє, наскільки її видно зі зміщенням, і збереже поправку для цього виду випромінювання
 Riapri con {0}	Відкрити знову: {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	Формат N1MM (UDP)
 di serie	за замовчуванням
 verde	зелений
 viola	фіолетовий
+solo se fuori dal fascio	лише якщо поза променем
 Rotori d'antenna	Антенні ротатори
 Opzioni	Параметри
 Pannello	Панель
 Mostra il pannello dei rotori	Показувати панель ротаторів
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Рядок під смугою трансивера, лише якщо є хоча б один ротатор: положення, ціль, → DX, довгий шлях, STOP і введення градусів вручну. Без панелі лишаються Alt+L, Alt+Shift+L і Ctrl+Shift+B (STOP для всіх).
-Rotazione automatica	Автоматичний поворот
-Gira da solo verso la stazione quando il suo locatore è noto	Повертається до станції сам, якщо її локатор відомий
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Необов'язково: після короткої паузи у введенні ротатор повертається на локатор позивного (поле, call history, чат KST). Alt+L робить це вручну.
+Gira da solo in HF	Повертати самостійно на КХ
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Після короткої паузи у введенні ротатор повертається до станції з поля. На КХ за замовчуванням ніколи: він повертався б на кожен позивний.
+Gira da solo a 50 e 70 MHz	Повертати самостійно на 50 і 70 МГц
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Потрібен локатор (поле, call history, чат KST). Alt+L повертає вручну.
+Gira da solo da 144 MHz in su	Повертати самостійно від 144 МГц і вище
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Попереджати, якщо введена станція поза променем (від 50 МГц і вище)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	На панелі ротаторів, з кнопкою «Повернути». Враховується ширина пелюстки ротатора.
 Rotore bloccato (secondi)	Ротатор заблоковано (секунди)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Якщо ротатору дано команду, а положення не змінюється протягом цього часу, програма зупиняє його й попереджає. 0 = контроль вимкнено.
 Giro più lungo (secondi)	Найдовший поворот (секунди)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Після цього часу ротатор зупиняється в будь-якому разі. Повільні ротатори роблять оберт за 60–100 секунд. 0 = контроль вимкнено.
+Luna: elevazione minima (gradi)	Місяць: мінімальний кут місця (градуси)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Нижче цього кута стеження чекає, поки Місяць підніметься. Кнопка «Місяць» з'являється на панелі ротаторів, коли змагання проводиться через Місяць (EME).
+Luna: passo (gradi)	Місяць: крок (градуси)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Антена рухається, коли Місяць змістився на стільки. Для вузьких антен зменште до 1.
+Vento forte	Сильний вітер
+Avvisa e proponi di mettere l'antenna lungo il vento	Попереджати й пропонувати поставити антену вздовж вітру
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Вітер зараз і на найближчі три години з Open-Meteo, зчитується щочверть години. Надсилається лише чотиризначний квадрат. Антена сама не рухається.
+Soglia del vento (km/h)	Поріг вітру (км/год)
+Conta la raffica più forte.	Враховується найсильніший порив.
 Tipo	Тип
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT на цьому ПК: у YA-ROT треба ввімкнути приймання «PstRotator». Сервер YA-ROT: порт 4533 для першого ротатора, 4534 для другого… Віддалена станція: через те саме підключення, що й трансивер (сервер 0.6.5 або новіший).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Коротка, напр. «HF» або «144». Порожньо = назва типу; для віддаленої станції — назва, задана на сервері.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Ширина пелюстки (градуси)
 Solo per il disegno sulla mappa.	Лише для малюнка на карті.
 bidirezionale (dipolo rotativo): basta mezzo giro	двонапрямлена (обертовий диполь): досить пів оберту
+Elevazione	Кут місця
+Il rotore muove anche l'elevazione	Ротатор керує також кутом місця
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Потрібно для стеження за Місяцем. Для GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT і PstRotator.
+Rampa	Розгін і гальмування
+Parti e fermati piano	Плавний пуск і зупинка
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Рушає на 50% швидкості, переходить на 75%, а потім на 100%; перед прибуттям — навпаки. Працює з Yaesu GS-232B і з rotctld (YA-ROT server): інші контролери не мають команди швидкості.
+Partenza al 50% (secondi)	Розгін на 50% (секунди)
+Partenza al 75% (secondi)	Розгін на 75% (секунди)
+Arrivo al 75% (secondi)	Гальмування на 75% (секунди)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Секунди гальмування — це секунди обертання на повній швидкості, яку програма вимірює сама.
+Arrivo al 50% (secondi)	Гальмування на 50% (секунди)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L повертає лише ротатори поточного діапазону. Нічого не позначено = усі діапазони.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Ротатор {0}: заборонені сектори записуються так: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Ротатор {0}: виберіть COM-порт
@@ -1893,6 +1950,8 @@ Mio call	Мій позивний
 Suo call	Його позивний
 Sblocca ROS	Скинути КСХ
 gradi	градуси
+Gira	Повернути
+Luna	Місяць
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Ширина фільтра віддаленого трансивера: показано ту, що справді встановлена; клацніть, щоб змінити
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Сервер зупинив передавання через високий КСХ. Перевірте антену, потім скиньте блокування
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Повернути до станції з поля позивного (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Довгий шлях (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Зупинити всі ротатори (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Введіть градуси й натисніть Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Введіть градуси й натисніть Enter; з ротатором кута місця — азимут/кут місця, напр. 120/35
 Rotore: scrivi un numero da 0 a 360	Ротатор: введіть число від 0 до 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Вільне обертання проти годинникової стрілки: антена обертається, доки не натиснете STOP, або до кінця ходу
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Вільне обертання за годинниковою стрілкою: антена обертається, доки не натиснете STOP, або до кінця ходу
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Кроки по 1, 2, 5 і 10 градусів: послідовні клацання додаються
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Антена стежить за Місяцем за азимутом і (якщо ротатор це вміє) за кутом місця. Вимикається кнопкою STOP або будь-якою іншою командою ротатору
+Gira l'antenna nella direzione scritta qui accanto	Повертає антену в напрямку, введеному поруч
 Gira solo questo rotore verso la stazione nel campo nominativo	Повернути лише цей ротатор до станції з поля позивного
 Ferma solo questo rotore	Зупинити лише цей ротатор
 BLOCCATO	ЗАБЛОКОВАНО
 OVERLAP	ПЕРЕКРИТТЯ
 Fermato: la posizione non cambiava	Зупинено: положення не змінювалося
 Fermato: girava da troppo tempo	Зупинено: обертався надто довго
+Fermato: girava dalla parte opposta	Зупинено: обертався у протилежний бік
 Alt+L muove questo rotore	Alt+L повертає цей ротатор
 Non serve la banda in uso: Alt+L non lo muove	Не обслуговує поточний діапазон: Alt+L його не повертає
 Radio remota	Віддалений трансивер
@@ -2286,6 +2351,7 @@ QSO nei log	QSO в журналах
 Nominativi diversi	Різні позивні
 Paesi collegati	Зароблені країни
 QSO verificati	Перевірені QSO
+Classifica	Рейтинг
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Рахунок після перехресної перевірки журналів; поруч заявлений. Це не офіційний результат змагання.
 Mappa dei collegamenti	Карта зв'язків
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Зафарбована мітка: проведено зв'язок. Лише контур: зв'язок на іншому діапазоні. Перетягуйте, щоб переміщатися; коліщатко миші або два пальці — масштаб.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 вище 50 МГц: потрібен трансвертер (Налаштування › Трансивер › Трансвертер) для діапазону {0} — з гетеродином {1} МГц ПЧ була б {2} МГц, поза перекриттям трансивера
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: трансвертер (гетеродин {0} МГц) на діапазоні {1} не потрібен — вимкніть його в Налаштування › Трансивер › Трансвертер
 Split off	Split вимк.
+tutto	усе
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Ширина спектра навколо частоти трансивера (також + і − або Ctrl + коліщатко)
 {0} righe/s	{0} рядків/с
 Velocità della cascata (righe al secondo)	Швидкість водоспаду (рядків за секунду)
 media off	усередн. вимк.
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» не виконано 
 , errore di I/O	, помилка введення-виведення
 rigctld: frequenza non leggibile	rigctld: частота не читається
 nessuna risposta	немає відповіді
+il controllore non accetta la velocità: rampa non usata	контролер не приймає швидкість: плавний пуск не використовується
 il controllore GS-232 non risponde	контролер GS-232 не відповідає
 risposta GS-232 non valida: {0}	неприпустима відповідь GS-232: {0}
 il controllore SPID non risponde	контролер SPID не відповідає
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Кореспондент:
 Sciami (prossimi massimi)	Потоки (найближчі максимуми)
 Luna ed EME	Місяць і EME
+Insegui la Luna	Стежити за Місяцем
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Антена стежить за Місяцем, доки не натиснете STOP або не повернете її інакше. Крок і мінімальний кут місця: YA-CONTEST, Налаштування › Антенні ротатори
   attivo	  активний
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Радіант RA {0}° Dec {1}°, {2} км/с, активність {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · денний потік (лише радіо)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	антена на {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Вікна EME у найближчі 48 год (Місяць вище {0}° в обох):
 nessuna	немає
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} год  макс. {3}°/{4}°  посередині: az {5}° el {6}°
+Smetti di inseguire	Припинити стеження
+aspetto che la Luna salga	чекаю, поки Місяць підніметься
+antenna sulla Luna	антена на Місяць
+nessun rotore	немає ротатора
 Luna da {0}: az {1}° el {2}°	Місяць із {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	із {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Доплер мого відлуння {0} Гц
+con {0} {1} Hz	з {0} {1} Гц
 Mostra	Показати
 ultimi QSO	останні QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Після кожного QSO тут з'являються вищі діапазони змагання з цією станцією.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	чат ON4KST не під'єд�
 multibanda: {0}	мультидіапазон: {0}
 {0} sked aggiunti	додано скедів: {0}
 sked già presenti	скеди вже є
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Сектори = км, які ще лишилося провести в кожному напрямку. Клацання = повернути антену туди
+Anche a 50 e 70 MHz	Також на 50 і 70 МГц
+Conta la previsione tropo	Враховувати прогноз тропо
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Коли тропо відкрите (індекс понад 2), станції далі ніж 200 км у тому напрямку мають більшу вагу
+Azzera gli ascolti	Скинути прослуховування
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Нещодавно прослухані напрямки опускаються в рейтингу хвилин на двадцять: так вони одразу знову всі рівні
+Le migliori direzioni	Найкращі напрямки
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Азимут/секунди через кому, напр. 325/60, 0/60, 30/40
+Dai quadratini più popolati	З найлюдніших квадратиків
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Напрямки з найбільшою кількістю відомих станцій навколо вас, з бази робота IARU, по 45 секунд
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Немає квадратиків: потрібні база vhf.csv і локатор станції
+Dalle migliori direzioni	З найкращих напрямків
+Avvia il giro	Почати обхід
+Salta	Пропустити
+Ferma il giro e tutti i rotori	Зупиняє обхід і всі ротатори
+Gira finché non premi STOP, o fino al fine corsa	Обертається, доки не натиснете STOP, або до кінця ходу
+Tutti i quadratini	Усі квадратики
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Список квадратиків із найбільшою кількістю станцій, квадрат за квадратом: клацання повертає антену туди
+Quadratini entro km	Квадратики в межах км
+⟲ Antiorario	⟲ Проти стрілки
+Orario ⟳	За стрілкою ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Кроки в градусах від поточного положення антени; послідовні клацання додаються
+Gira a mano	Повертати вручну
+Giro d'ascolto	Обхід прослуховування
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Час зупиняється, поки ви передаєте або в полі є позивний. Якщо повернути антену інакше, обхід стає на паузу.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Етапи: введіть азимут/секунди через кому, напр. 325/60, 0/60
+Puntamento spento	Наведення вимкнено
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Змагання через Місяць: стеження — на вкладці MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Діє від 144 МГц і вище; на 50 і 70 МГц із позначкою нижче. На КХ антену повертають вручну.
+Nessuna stazione da collegare	Немає станцій, з якими ще не проведено зв'язок
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	Потрібні чат ON4KST, кластер або база локаторів.
+Resta qui: {0}°	Лишитися тут: {0}°
+Prossima direzione: {0}°	Наступний напрямок: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} у чаті чи кластері, ще {1} відомих{2}
+ · nessun rotore: gira a mano	 · немає ротатора: поверніть вручну
+Gira a {0}°	Повернути на {0}°
+ · tropo {0}	 · тропо {0}
+{0} da collegare · {1} km	{0} не проведено · {1} км
+nessuno adesso · {0} note	зараз нікого · відомих: {0}
+Riprendi	Продовжити
+Tappa {0}/{1}: l'antenna va a {2}°	Етап {0}/{1}: антена йде на {2}°
+Gira a mano a {0}° · ancora {1} s	Поверніть вручну на {0}° · ще {1} с
+In ascolto a {0}° · ancora {1} s	Прослуховування на {0}° · ще {1} с
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Очікування: ви передаєте або в полі є позивний
+In pausa	На паузі
+In pausa: l'antenna è stata girata in altro modo	На паузі: антену повернули інакше
+Giro fermato: il rotore non raggiunge nessuna tappa	Обхід зупинено: ротатор не досягає жодного етапу
+media delle due	середнє з двох
+propria (GFS)	власний (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Індекс тропо: у YA-CONTEST не вказано локатор станції
+{0} — uso le mappe Hepburn e F5LEN	{0} — використовую карти Hepburn і F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Карти: William Hepburn (dxinfocentre.com) і F5LEN (tropo.f5len.org). Модуль читання: LIVETROPOVHF від IC8TEM (GPL-3.0). Індекс Гепберна: 0–1 звичайно, 3 поліпшення, 5 сильно, 7 дуже сильно, 8+ хвилевід. «До» = відстань, на якій середнє залишається не нижче 3.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Власний прогноз LIVETROPOVHF від IC8TEM (GPL-3.0) за профілями моделі GFS (NOAA/NCEP, служба NOMADS; Open-Meteo.com як резерв і для температури моря), у межах приблизно 1000 км. Індекс як у Гепберна: 0–1 звичайно, 3 поліпшення, 5 сильно, 7 дуже сильно, 8+ хвилевід. «До» = відстань, на якій середнє залишається не нижче 3.
 Indice tropo: in attesa	Індекс тропо: очікування
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Звідки береться індекс: карти Hepburn і F5LEN або власний прогноз, розрахований тут за профілями GFS
 Apri LIVETROPOVHF	Відкрити LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Запускає LIVETROPOVHF із теки, вказаної в налаштуваннях (карта, споти в реальному часі, власний прогноз)
   Ora:	  Час:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Карти: William Hepburn (dxinfocentre.com) і F5LEN (tropo.f5len.org). Модуль читання: LIVETROPOVHF від IC8TEM (GPL-3.0). Індекс Гепберна: 0–1 звичайно, 3 поліпшення, 5 сильно, 7 дуже сильно, 8+ хвилевід. «До» = відстань, на якій середнє залишається не нижче 3.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Вкажіть теку LIVETROPOVHF у Налаштування › Інструменти УКХ.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF не знайдено в {0} (завантажте його з github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Індекс тропо: завантажую карти…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Індекс тропо: завантаження вимкнено в налаштуваннях{0}
  e nessuna mappa recente in LIVETROPOVHF	 і немає свіжих карт у LIVETROPOVHF
 Indice tropo: {0}	Індекс тропо: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Індекс тропо: у YA-CONTEST не вказано локатор станції
 adesso ({0}Z)	зараз ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Найкращий напрямок: {0} ({1}), {2}°, {3}Z, індекс {4} ({5}){6}
  · bande: {0} MHz	 · діапазони: {0} МГц
@@ -3259,10 +3388,12 @@ Verso	Напрямок
 fino a	до
 ora	час
 Nessuna direzione coperta dalle mappe scelte.	Вибрані карти не охоплюють жодного напрямку.
+Nessuna previsione: premi «Aggiorna».	Немає прогнозу: натисніть «Оновити».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Немає карт: натисніть «Оновити» (або вкажіть LIVETROPOVHF у налаштуваннях).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: антена на {2}°, {3} км, середній індекс {4} (макс. {5}, {6}){7}
 , aperto fino a {0} km	, відкрито до {0} км
  · prova {0} MHz	 · спробуйте {0} МГц
+Puntamento	Наведення
 Nel fascio	У промені
 Multibanda	Мультидіапазон
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Також станції з баз даних локаторів (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn, Європа
 Hepburn Europa NO	Hepburn, Європа ПнЗх
 Hepburn Europa E	Hepburn, Європа Сх
 F5LEN Europa	F5LEN, Європа
-media delle due	середнє з двох
 cartella di LIVETROPOVHF (facoltativa)	тека LIVETROPOVHF (необов'язково)
 Cartella di LIVETROPOVHF	Тека LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (порожньо = типові значення)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Максимальна відстань (км)
 Strumenti VHF: previsione tropo	Інструменти УКХ: прогноз тропо
 Indice	Індекс
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Карти створили William Hepburn (dxinfocentre.com) і F5LEN (tropo.f5len.org); їх читає модуль із LIVETROPOVHF від IC8TEM. Якщо вказати теку встановленого LIVETROPOVHF і в ній є свіжі карти, модуль використає їх, нічого не завантажуючи.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«власний (GFS)» — це власний прогноз LIVETROPOVHF, розрахований тут за профілями моделі GFS: якщо вибрати його, модуль завантажує з NOMADS (NOAA) приблизно 1000 км навколо вашого великого квадрата при кожному новому запуску моделі (4 на добу, близько півтори хвилини).
 Strumenti VHF: multibanda	Інструменти УКХ: мультидіапазон
 Messaggio di QSY	Повідомлення QSY
 Frequenze di QSY	Частоти QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Скед через (хвилин)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	У повідомленні: {freq} = частота в МГц, {call} = позивний, {band} = діапазон.
 Strumenti VHF: EME	Інструменти УКХ: EME
 Elevazione minima Luna (°)	Мінімальна висота Місяця (°)
+risposta troppo grande	відповідь завелика
+NOMADS: risposta {0}, attendo 30 s	NOMADS: відповідь {0}, чекаю 30 с
+NOMADS non risponde	NOMADS не відповідає
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: немає доступного недавнього запуску GFS
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Власний прогноз: завантажую GFS з NOMADS, {0} з {1} (запуск {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: неповний запуск GFS
+limite orario di Open-Meteo raggiunto	досягнуто годинного ліміту Open-Meteo
+limite giornaliero di Open-Meteo raggiunto	досягнуто добового ліміту Open-Meteo
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: хвилинний ліміт, чекаю 60 с
+Open-Meteo ha rifiutato la richiesta	Open-Meteo відхилив запит
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo і далі відхиляє через хвилинний ліміт
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Власний прогноз: завантажую GFS з Open-Meteo, точок: {0} з {1}
+Previsione propria: nessun dato	Власний прогноз: немає даних
+Previsione propria: zona della stazione non valida	Власний прогноз: недійсна зона станції
+Previsione propria: scarico i profili GFS…	Власний прогноз: завантажую профілі GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS не відповідає: продовжую з Open-Meteo…
+i dati ricevuti non contengono profili validi	отримані дані не містять коректних профілів
+Previsione propria: interrotta	Власний прогноз: перервано
+Previsione propria non riuscita: {0}	Власний прогноз не вдався: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Власний прогноз: GFS за {0} UTC з {1}, точок: {2}, розраховано о {3} UTC
 Indice tropo: nessun dato	Індекс тропо: немає даних
 taratura assente	немає калібрування
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: прочитано карт {3}

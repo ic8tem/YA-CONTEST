@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Telsiz AM'de kalmıştı: {0} moduna 
 IOTA ({0} gruppi)	IOTA ({0} grup)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA listesi yok (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA listesi yok: iota-world.org (Downloads) sitesinden groups.json ve dxcc_matches_one_iota.json dosyalarını indirip şuraya koyun: {0} — Ayarlar › Veritabanları
+Nessun rotore configurato	Rotor yapılandırılmamış
+Luna: serve il locatore della stazione	Ay: istasyonun lokatörü gerekli
+Inseguo la Luna: STOP per smettere	Ay izleniyor: durdurmak için STOP
+Inseguo la Luna solo in azimut: STOP per smettere	Ay yalnızca azimutta izleniyor: durdurmak için STOP
+Luna: inseguimento spento	Ay: izleme kapalı
+Luna {0}° / {1}°	Ay {0}° / {1}°
+Luna bassa fino alle {0}Z	Ay {0}Z'ye kadar alçakta
+Luna bassa	Ay alçakta
+Rotore {0}: la Luna è in un settore vietato	Rotor {0}: Ay yasak bir sektörde
+Rotore {0}: la Luna è fuori dalla corsa	Rotor {0}: Ay dönüş sınırının dışında
+Vento forte nelle prossime ore: {0} km/h da {1}°	Önümüzdeki saatlerde kuvvetli rüzgâr: {1}° yönünden {0} km/h
+Vento forte: {0} km/h da {1}°	Kuvvetli rüzgâr: {1}° yönünden {0} km/h
+Vento {0} km/h: antenna lungo il vento, {1}°	Rüzgâr {0} km/h: anten rüzgâr doğrultusunda, {1}°
 fine	bitiş
 pausa	mola
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 dakika kaldı, sonra {1} mola
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: durduruldu, konum {1} saniyedir değişmiyor. Motoru, freni ve anteni kontrol edin
 Rotore {0}: non si muove, ripeto il comando	Rotor {0}: dönmüyor, komutu yineliyorum
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: durduruldu, {1} saniyeden uzun süredir dönüyor
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotor {0}: durduruldu, istenen yönün tersine dönüyordu
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° yasak bir sektörde veya yol bu sektörden geçiyor
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° dönüş aralığının dışında
-Nessun rotore configurato	Rotor yapılandırılmamış
+Nessun rotore in elevazione su questa banda	Bu bantta elevasyon rotoru yok
+Rotore → {0}° / {1}°	Rotor → {0}° / {1}°
 Rotore → {0}°	Rotor → {0}°
+Giro libero orario: STOP per fermare	Saat yönünde serbest dönüş: durdurmak için STOP
+Giro libero antiorario: STOP per fermare	Saat yönünün tersine serbest dönüş: durdurmak için STOP
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Serbest dönüş: rotor konumunu bildirmiyor veya o yönde dönüş aralığı bitti
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotor {0}: konumunu bildirmiyor, adımlar atılamaz
+Rotore {0}: da quella parte c'è un settore vietato	Rotor {0}: o tarafta yasak bir sektör var
+Rotore {0}: da quella parte la corsa è finita	Rotor {0}: o tarafta dönüş sınırına gelindi
+{0} è a {1}°: fuori dal fascio	{0} {1}° yönünde: huzme dışında
+Consiglio: {0}° · {1} da collegare	Öneri: {0}° · çalışılacak {1}
+Consiglio: {0}°	Öneri: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (otomatik)
 Direzione sconosciuta (serve il locatore)	Yön bilinmiyor (lokatör gerekli)
 Rotore fermo	Rotor durdu
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster bağlı değil (Ayarlar �
 Nessuno spot da lavorare più in alto	Yukarıda çalışılacak spot yok
 Nessuno spot da lavorare più in basso	Aşağıda çalışılacak spot yok
 Beacon {0} su {1} kHz: in ascolto	Beacon {0}, {1} kHz: dinleniyor
+Segnali CW sullo spettro: ho acceso lo skimmer	Spektrumda CW sinyalleri: skimmer'ı açtım
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF modülü panadapter'ini kapattı: SDR burada yeniden serbest
 QSY dal modulo VHF non fatto: in trasmissione	VHF modülünden QSY yapılmadı: gönderimde
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	SDR YA-CONTEST'te: Ayarlar › Telsiz, keyer ve ses › Panadapter içinde «VHF modülünde panadapter» seçeneğini işaretleyin
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	alınan tüm bandın CW'sini çözer (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	SDR açıkken (panadapter veya CW alımı) çözülen çağrı işaretleri SKM işaretiyle band map'e gider: CQ çağıranlar dolu eşkenar dörtgen ve «CQ» ile, bir görüşmede olanlar boş eşkenar dörtgen ve «QSO'da» ile (çağrı işareti biliniyorsa bir kez okunması yeterlidir). /B ile bitenler ve beacon bölümlerindekiler «beacon» olarak işaretlenir: tıklama = dinlemeye gidilir, alana çağrı işareti yazılmaz.
+Skimmer CW da solo	Otomatik CW skimmer
+si accende quando sullo spettro si vedono segnali CW	spektrumda CW sinyalleri görülünce açılır
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Yalnızca CW içeren yarışmalarda. Panadapter'den elle kapatırsanız bir sonraki açılışa kadar kapalı kalır.
 Skimmer RTTY	RTTY skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	alınan tüm banttaki RTTY istasyonlarını çözer (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd ve 170 Hz, RTTY olan yarışmalarda. SKM spotları mark frekansını taşır; bir tıklamayla telsiz hem FSK'de hem LSB'de AFSK'de doğru yere gider.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Nerede duyuluyorum (RBN)…
 Ore di attività e pause…	Etkinlik saatleri ve molalar…
 Andamento del rate…	Rate gidişatı…
 Band map: mostra / nascondi	Band map: göster / gizle
+Log sopra e spettro sotto	Üstte log, altta spektrum
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	SSB'de gürültü azaltma (RNNoise): aç / kapat
 Filtro della radio: stretto / largo	Telsizin filtresi: dar / geniş
 Disposizione pannelli…	Panel yerleşimi…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Sağ tıklama: makroyu düzenler
 Mappa	Harita
 Trascina per allargare o stringere i QTC	QTC'leri genişletmek veya daraltmak için sürükleyin
 Trascina per allargare o stringere le colonne	Sütunları genişletmek veya daraltmak için sürükleyin
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Üstte log ve altta spektrum için en az 1000 nokta yüksekliğinde bir ekran gerekir
 Band map nascosta (Ctrl+A per mostrarla)	Band map gizli (göstermek için Ctrl+A)
 Band map visibile	Band map görünür
 Testo RTTY/CW	RTTY/CW metni
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Liste
 Tara qui	Burada kalibre et
 Riapri	Yeniden aç
+Sempre visibile	Her zaman görünür
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapter programla birlikte aynı yerde kendiliğinden yeniden açılır ve ana pencerenin üstünde kalır: spektrum QSY için her zaman hazır
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF yarışmaları: frekanslı ON4KST mesajları ve bant spotları. HF'de RUN ve split: sizi kim çağırıyor
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Telsizin IF'i: güçlü bir istasyonu tam ayarlayın (SSB ve RTTY'de sıfır vuruda bir taşıyıcı) ve basın. Program ne kadar kaymış göründüğünü ölçer ve düzeltmeyi bu mod için kaydeder
 Riapri con {0}	{0} ile Yeniden aç
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM biçimi (UDP)
 di serie	varsayılan
 verde	yeşil
 viola	mor
+solo se fuori dal fascio	yalnızca huzme dışındaysa
 Rotori d'antenna	Anten rotorları
 Opzioni	Seçenekler
 Pannello	Panel
 Mostra il pannello dei rotori	Rotor panelini göster
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	Telsiz şeridinin altında bir satır, yalnızca en az bir rotor varsa: konum, hedef, → DX, uzun yol, STOP ve elle derece girişi. Panel olmadan Alt+L, Alt+Shift+L ve Ctrl+Shift+B (hepsi için STOP) kalır.
-Rotazione automatica	Otomatik dönüş
-Gira da solo verso la stazione quando il suo locatore è noto	Lokatörü bilindiğinde kendiliğinden istasyona döner
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	İsteğe bağlı: yazarken kısa bir duraklamadan sonra rotor çağrı işaretinin lokatörüne döner (alan, call history, KST sohbeti). Alt+L bunu elle yapar.
+Gira da solo in HF	HF'de otomatik dönsün
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Yazmaya kısa bir ara verince rotor alandaki istasyona döner. HF'de varsayılan asla: yoksa her çağrı işaretinde dönerdi.
+Gira da solo a 50 e 70 MHz	50 ve 70 MHz'de otomatik dönsün
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Lokatör gerekli (alan, call history, KST sohbeti). Alt+L elle döndürür.
+Gira da solo da 144 MHz in su	144 MHz ve üstünde otomatik dönsün
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Yazılan istasyon huzme dışındaysa uyar (50 MHz ve üstü)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	Rotor panelinde, «Döndür» düğmesiyle. Rotorun huzme genişliği hesaba katılır.
 Rotore bloccato (secondi)	Rotor sıkıştı (saniye)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Rotora komut verilir ve konum bu süre boyunca değişmezse program onu durdurur ve uyarır. 0 = denetim kapalı.
 Giro più lungo (secondi)	En uzun dönüş (saniye)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Bu süreden sonra rotor her durumda durur. Yavaş rotorlar bir turu 60–100 saniyede tamamlar. 0 = denetim kapalı.
+Luna: elevazione minima (gradi)	Ay: en düşük elevasyon (derece)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Bu elevasyonun altında izleme, Ay'ın yükselmesini bekler. «Ay» düğmesi, yarışma Ay üzerinden (EME) yapıldığında rotor panelinde görünür.
+Luna: passo (gradi)	Ay: adım (derece)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Ay bu kadar kaydığında anten hareket eder. Dar huzmeli antenlerde 1'e düşürün.
+Vento forte	Kuvvetli rüzgâr
+Avvisa e proponi di mettere l'antenna lungo il vento	Uyar ve anteni rüzgâr doğrultusuna almayı öner
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Şu anki ve önümüzdeki üç saatin rüzgârı Open-Meteo'dan, on beş dakikada bir okunur. Yalnızca dört karakterli kare gönderilir. Anten kendiliğinden hareket etmez.
+Soglia del vento (km/h)	Rüzgâr eşiği (km/h)
+Conta la raffica più forte.	En kuvvetli hamle esas alınır.
 Tipo	Tür
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	Bu PC'de YA-ROT: YA-ROT'ta «PstRotator» dinlemesi açılmalıdır. YA-ROT sunucusu: ilk rotor için port 4533, ikincisi için 4534… Uzak istasyon: telsizle aynı bağlantıdan geçer (sunucu 0.6.5 veya sonrası).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kısa, örn. «HF» veya «144». Boş = türün adı; uzak istasyon için sunucuda yazılı ad.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lob genişliği (derece)
 Solo per il disegno sulla mappa.	Yalnızca haritadaki çizim için.
 bidirezionale (dipolo rotativo): basta mezzo giro	çift yönlü (döner dipol): yarım tur yeterli
+Elevazione	Elevasyon
+Il rotore muove anche l'elevazione	Rotor elevasyonu da hareket ettiriyor
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Ay'ı izlemek için gereklidir. GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT ve PstRotator için.
+Rampa	Hız rampası
+Parti e fermati piano	Yumuşak kalkış ve duruş
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Hızın %50'siyle başlar, %75'e, sonra %100'e geçer; varmadan önce tersini yapar. Yaesu GS-232B ve rotctld (YA-ROT server) ile çalışır: diğer kontrolcülerde hız komutu yoktur.
+Partenza al 50% (secondi)	%50 ile kalkış (saniye)
+Partenza al 75% (secondi)	%75 ile kalkış (saniye)
+Arrivo al 75% (secondi)	%75 ile varış (saniye)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Varış saniyeleri tam hızdaki dönüşe göredir; bu hızı program kendisi ölçer.
+Arrivo al 50% (secondi)	%50 ile varış (saniye)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L yalnızca kullanılan bandın rotorlarını döndürür. Hiçbiri işaretli değil = tüm bantlar.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: yasak sektörler şöyle yazılır: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotor {0}: COM portunu seçin
@@ -1893,6 +1950,8 @@ Mio call	Benim çağrım
 Suo call	Onun çağrısı
 Sblocca ROS	SWR kilidini aç
 gradi	derece
+Gira	Döndür
+Luna	Ay
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Uzak telsizin filtre genişliği: telsizde gerçekten ayarlı olan okunur, değiştirmek için tıklayın
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Sunucu yüksek SWR nedeniyle gönderimi durdurdu. Anteni kontrol edin, sonra kilidi açın
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Çağrı işareti alanındaki istasyona döndür (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Uzun yol (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Tüm rotorları durdur (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Dereceyi yazın ve Enter'a basın
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Dereceyi yazıp Enter'a basın; elevasyonu da olan rotorda azimut/elevasyon, örn. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotor: 0 ile 360 arasında bir sayı yazın
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Saat yönünün tersine serbest dönüş: STOP'a basana veya sınıra kadar anten döner
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Saat yönünde serbest dönüş: STOP'a basana veya sınıra kadar anten döner
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	1, 2, 5 ve 10 derecelik adımlar: art arda tıklamalar toplanır
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Anten Ay'ı azimutta ve (rotorda varsa) elevasyonda izler. STOP ile veya rotora verilen başka herhangi bir komutla kapanır
+Gira l'antenna nella direzione scritta qui accanto	Anteni yanda yazılan yöne döndürür
 Gira solo questo rotore verso la stazione nel campo nominativo	Yalnızca bu rotoru çağrı işareti alanındaki istasyona döndür
 Ferma solo questo rotore	Yalnızca bu rotoru durdur
 BLOCCATO	SIKIŞTI
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	Durduruldu: konum değişmiyordu
 Fermato: girava da troppo tempo	Durduruldu: çok uzun süre döndü
+Fermato: girava dalla parte opposta	Durduruldu: ters yöne dönüyordu
 Alt+L muove questo rotore	Alt+L bu rotoru döndürür
 Non serve la banda in uso: Alt+L non lo muove	Kullanılan bant için değil: Alt+L onu döndürmez
 Radio remota	Uzak telsiz
@@ -2286,6 +2351,7 @@ QSO nei log	Loglardaki QSO'lar
 Nominativi diversi	Farklı çağrı işaretleri
 Paesi collegati	Bağlantı kurulan ülkeler
 QSO verificati	Doğrulanan QSO'lar
+Classifica	Sıralama
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Logların çapraz denetiminden sonraki skor; yanında beyan edilen. Yarışmanın resmî sonucu değildir.
 Mappa dei collegamenti	Bağlantı haritası
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Dolu: bağlantı kuruldu. Yalnızca çerçeve: başka bir bantta bağlantı kuruldu. Kaydırmak için sürükleyin, yakınlaştırmak için tekerlek veya iki parmak.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 50 MHz'in üstünde: {0} bandı için transverter gerekli (Ayarlar › Telsiz › Transverter) — {1} MHz osilatörle IF {2} MHz olurdu, telsizin kapsama alanı dışında
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverter (osilatör {0} MHz) {1} bandında gerekmez — Ayarlar › Telsiz › Transverter içinden kapatın
 Split off	Split kapat
+tutto	tümü
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Telsiz frekansı çevresindeki spektrum genişliği (+ ve − ile de, veya Ctrl + tekerlek)
 {0} righe/s	{0} satır/s
 Velocità della cascata (righe al secondo)	Şelale hızı (saniyede satır)
 media off	ortalama yok
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» yürütülmedi (RPRT {
 , errore di I/O	, G/Ç hatası
 rigctld: frequenza non leggibile	rigctld: frekans okunamıyor
 nessuna risposta	yanıt yok
+il controllore non accetta la velocità: rampa non usata	kontrolcü hız komutunu kabul etmiyor: hız rampası kullanılmadı
 il controllore GS-232 non risponde	GS-232 denetleyicisi yanıt vermiyor
 risposta GS-232 non valida: {0}	geçersiz GS-232 yanıtı: {0}
 il controllore SPID non risponde	SPID denetleyicisi yanıt vermiyor
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Karşı istasyon:
 Sciami (prossimi massimi)	Yağmurlar (sonraki maksimumlar)
 Luna ed EME	Ay ve EME
+Insegui la Luna	Ay'ı izle
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Anten, STOP'a basana veya başka bir yolla döndürene kadar Ay'ı izler. Adım ve en düşük elevasyon: YA-CONTEST, Ayarlar › Anten rotorları
   attivo	  etkin
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radyant RA {0}° Dec {1}°, {2} km/s, etkinlik {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · gündüz yağmuru (yalnızca radyo)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	anten {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	Önümüzdeki 48 saatteki EME pencereleri (Ay ikisinde de {0}° üstünde):
 nessuna	yok
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} sa  maks {3}°/{4}°  ortada: az {5}° el {6}°
+Smetti di inseguire	İzlemeyi bırak
+aspetto che la Luna salga	Ay'ın yükselmesi bekleniyor
+antenna sulla Luna	anten Ay'da
+nessun rotore	rotor yok
 Luna da {0}: az {1}° el {2}°	{0} konumundan Ay: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0} konumundan: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Kendi yankımın Doppler'i {0} Hz
+con {0} {1} Hz	{0} ile {1} Hz
 Mostra	Göster
 ultimi QSO	son QSO'lar
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Her QSO'dan sonra o istasyonla yarışmanın daha yüksek bantları burada görünür.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST sohbeti bağlı değil: 
 multibanda: {0}	çok bantlı: {0}
 {0} sked aggiunti	{0} sked eklendi
 sked già presenti	sked'ler zaten var
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Dilimler = her yönde henüz çalışılacak km. Tıklama = anteni oraya döndür
+Anche a 50 e 70 MHz	50 ve 70 MHz'de de
+Conta la previsione tropo	Tropo tahminini hesaba kat
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Tropo açıkken (indeks 2'nin üstünde) 200 km'den uzaktaki istasyonlar o yönde daha ağır basar
+Azzera gli ascolti	Dinlenenleri sıfırla
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Yakın zamanda dinlenen yönler yaklaşık yirmi dakika sıralamada geriye düşer: böylece hepsi hemen eşitlenir
+Le migliori direzioni	En iyi yönler
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Virgülle ayrılmış azimut/saniye, örn. 325/60, 0/60, 30/40
+Dai quadratini più popolati	En kalabalık alt karelerden
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Çevrenizde bilinen istasyonun en çok olduğu yönler, IARU robotunun veritabanından, her biri 45 saniye
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Alt kare yok: vhf.csv veritabanı ve istasyon lokatörü gerekli
+Dalle migliori direzioni	En iyi yönlerden
+Avvia il giro	Turu başlat
+Salta	Atla
+Ferma il giro e tutti i rotori	Turu ve tüm rotorları durdur
+Gira finché non premi STOP, o fino al fine corsa	STOP'a basana veya sınıra kadar döner
+Tutti i quadratini	Tüm alt kareler
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	En çok istasyon bulunan alt karelerin listesi, kare kare: bir tıklama anteni oraya döndürür
+Quadratini entro km	Şu km içindeki alt kareler
+⟲ Antiorario	⟲ Saat tersi
+Orario ⟳	Saat yönü ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Antenin bulunduğu yerden derece olarak adım; art arda tıklamalar toplanır
+Gira a mano	Elle döndür
+Giro d'ascolto	Dinleme turu
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Yayın yaparken veya alanda çağrı işareti varken süre durur. Anteni başka yolla döndürürseniz tur duraklar.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Duraklar: virgülle ayrılmış azimut/saniye yazın, örn. 325/60, 0/60
+Puntamento spento	Yönlendirme kapalı
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Ay üzerinden yarışma: izleme MS / EME sekmesindedir.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	144 MHz ve üstünde geçerli; 50 ve 70 MHz'de aşağıdaki kutuyla. HF'de anten elle döndürülür.
+Nessuna stazione da collegare	Çalışılacak istasyon yok
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ON4KST sohbeti, cluster veya bir lokatör veritabanı gerekir.
+Resta qui: {0}°	Burada kal: {0}°
+Prossima direzione: {0}°	Sonraki yön: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	sohbette veya cluster'da {0}, bilinen {1} tane daha{2}
+ · nessun rotore: gira a mano	 · rotor yok: elle döndür
+Gira a {0}°	{0}° yönüne döndür
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	çalışılacak {0} · {1} km
+nessuno adesso · {0} note	şu an kimse yok · bilinen {0}
+Riprendi	Sürdür
+Tappa {0}/{1}: l'antenna va a {2}°	Durak {0}/{1}: anten {2}° yönüne gidiyor
+Gira a mano a {0}° · ancora {1} s	Elle {0}° yönüne döndür · {1} sn kaldı
+In ascolto a {0}° · ancora {1} s	{0}° dinleniyor · {1} sn kaldı
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Beklemede: yayındasınız veya alanda çağrı işareti var
+In pausa	Duraklatıldı
+In pausa: l'antenna è stata girata in altro modo	Duraklatıldı: anten başka yolla döndürüldü
+Giro fermato: il rotore non raggiunge nessuna tappa	Tur durduruldu: rotor hiçbir durağa ulaşamıyor
+media delle due	ikisinin ortalaması
+propria (GFS)	kendi (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo endeksi: YA-CONTEST'te istasyon lokatörü eksik
+{0} — uso le mappe Hepburn e F5LEN	{0} — Hepburn ve F5LEN haritaları kullanılıyor
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Haritalar: William Hepburn (dxinfocentre.com) ve F5LEN (tropo.f5len.org). Okuma motoru: IC8TEM'in LIVETROPOVHF programı (GPL-3.0). Hepburn endeksi: 0–1 normal, 3 iyileşme, 5 güçlü, 7 çok güçlü, 8+ dalga kılavuzu. «Şuraya kadar» = ortalamanın 3 ve üzerinde kaldığı mesafe.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	IC8TEM'in LIVETROPOVHF'inin (GPL-3.0) GFS modeli profillerinden kendi tahmini (NOAA/NCEP, NOMADS hizmeti; yedek olarak ve deniz sıcaklığı için Open-Meteo.com), yaklaşık 1000 km içinde. İndeks Hepburn'ünkü gibidir: 0–1 normal, 3 iyileşme, 5 kuvvetli, 7 çok kuvvetli, 8+ kanal (duct). «şuraya kadar» = ortalamanın 3 ve üstünde kaldığı mesafe.
 Indice tropo: in attesa	Tropo endeksi: bekleniyor
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	İndeksin kaynağı: Hepburn ve F5LEN haritaları veya burada GFS profillerinden hesaplanan kendi tahmini
 Apri LIVETROPOVHF	LIVETROPOVHF'yi aç
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	LIVETROPOVHF'yi ayarlarda belirtilen klasörden başlatır (harita, gerçek zamanlı spotlar, kendi tahmini)
   Ora:	  Saat:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Haritalar: William Hepburn (dxinfocentre.com) ve F5LEN (tropo.f5len.org). Okuma motoru: IC8TEM'in LIVETROPOVHF programı (GPL-3.0). Hepburn endeksi: 0–1 normal, 3 iyileşme, 5 güçlü, 7 çok güçlü, 8+ dalga kılavuzu. «Şuraya kadar» = ortalamanın 3 ve üzerinde kaldığı mesafe.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	LIVETROPOVHF klasörünü Ayarlar › VHF araçları içinde belirtin.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF bulunamadı: {0} (github.com/ic8tem/LIVETROPOVHF adresinden indirin).
 Indice tropo: scarico le mappe…	Tropo endeksi: haritalar indiriliyor…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropo endeksi: indirme ayarlarda kapalı{0}
  e nessuna mappa recente in LIVETROPOVHF	 ve LIVETROPOVHF'de yeni harita yok
 Indice tropo: {0}	Tropo endeksi: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropo endeksi: YA-CONTEST'te istasyon lokatörü eksik
 adesso ({0}Z)	şimdi ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	En iyi: {0} yönü ({1}), {2}°, {3}Z, endeks {4} ({5}){6}
  · bande: {0} MHz	 · bantlar: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Yön
 fino a	şuraya kadar
 ora	saat
 Nessuna direzione coperta dalle mappe scelte.	Seçilen haritalar hiçbir yönü kapsamıyor.
+Nessuna previsione: premi «Aggiorna».	Tahmin yok: «Yenile»ye basın.
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Harita yok: «Yenile»ye basın (veya ayarlarda LIVETROPOVHF'yi belirtin).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: anten {2}°, {3} km, ortalama endeks {4} (en çok {5}, {6}){7}
 , aperto fino a {0} km	, {0} km'ye kadar açık
  · prova {0} MHz	 · {0} MHz deneyin
+Puntamento	Yönlendirme
 Nel fascio	Huzmede
 Multibanda	Çok bantlı
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Lokatör veritabanlarındaki istasyonlar da (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Avrupa
 Hepburn Europa NO	Hepburn KB Avrupa
 Hepburn Europa E	Hepburn D Avrupa
 F5LEN Europa	F5LEN Avrupa
-media delle due	ikisinin ortalaması
 cartella di LIVETROPOVHF (facoltativa)	LIVETROPOVHF klasörü (isteğe bağlı)
 Cartella di LIVETROPOVHF	LIVETROPOVHF klasörü
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (boş = tipik değerler)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	En çok mesafe (km)
 Strumenti VHF: previsione tropo	VHF araçları: tropo tahmini
 Indice	Endeks
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Haritalar William Hepburn (dxinfocentre.com) ve F5LEN'e (tropo.f5len.org) aittir; onları okuyan motor IC8TEM'in LIVETROPOVHF programınınkidir. Kurulu bir LIVETROPOVHF'nin klasörünü belirtirseniz ve orada yeni haritalar varsa, modül hiçbir şey indirmeden onları kullanır.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«kendi (GFS)», LIVETROPOVHF'in burada GFS modeli profillerinden hesaplanan kendi tahminidir: bunu seçtiğinizde modül, dört karakterli karenizin çevresinde yaklaşık 1000 km'lik veriyi her yeni çalıştırmada NOMADS'tan (NOAA) indirir (günde 4 kez, yaklaşık bir buçuk dakika).
 Strumenti VHF: multibanda	VHF araçları: çok bantlı
 Messaggio di QSY	QSY mesajı
 Frequenze di QSY	QSY frekansları
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked'e kalan (dakika)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Mesajda: {freq} = MHz cinsinden frekans, {call} = çağrı işareti, {band} = bant.
 Strumenti VHF: EME	VHF araçları: EME
 Elevazione minima Luna (°)	En az Ay yükselişi (°)
+risposta troppo grande	yanıt çok büyük
+NOMADS: risposta {0}, attendo 30 s	NOMADS: yanıt {0}, 30 s bekleniyor
+NOMADS non risponde	NOMADS yanıt vermiyor
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: yakın tarihli GFS çalıştırması yok
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Kendi tahmini: GFS NOMADS'tan indiriliyor, {0}/{1} ({2} UTC çalıştırması)
+NOMADS: corsa GFS incompleta	NOMADS: GFS çalıştırması eksik
+limite orario di Open-Meteo raggiunto	Open-Meteo saatlik sınırına ulaşıldı
+limite giornaliero di Open-Meteo raggiunto	Open-Meteo günlük sınırına ulaşıldı
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: dakika sınırı, 60 s bekleniyor
+Open-Meteo ha rifiutato la richiesta	Open-Meteo isteği reddetti
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo dakika sınırı nedeniyle reddetmeyi sürdürüyor
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Kendi tahmini: GFS Open-Meteo'dan indiriliyor, {1} noktadan {0}
+Previsione propria: nessun dato	Kendi tahmini: veri yok
+Previsione propria: zona della stazione non valida	Kendi tahmini: istasyon bölgesi geçersiz
+Previsione propria: scarico i profili GFS…	Kendi tahmini: GFS profilleri indiriliyor…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS yanıt vermiyor: Open-Meteo ile devam ediliyor…
+i dati ricevuti non contengono profili validi	alınan verilerde geçerli profil yok
+Previsione propria: interrotta	Kendi tahmini: durduruldu
+Previsione propria non riuscita: {0}	Kendi tahmini başarısız: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Kendi tahmini: {1} kaynağından {0} UTC GFS'i, {2} nokta, {3} UTC'de hesaplandı
 Indice tropo: nessun dato	Tropo endeksi: veri yok
 taratura assente	kalibrasyon yok
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} harita okundu

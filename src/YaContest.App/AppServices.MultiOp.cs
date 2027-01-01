@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Multi-operatore: QTC del WAE condivisi, regole di trasmissione dalla definizione del contest, messaggi in coda.
 using YaContest.Core.Contest;
+using YaContest.Core.Model;
 using YaContest.Core.MultiOp;
 
 namespace YaContest.App;
@@ -15,6 +16,9 @@ public sealed partial class AppServices
     public static InterlockRules RulesForContest(ContestDefinition def, string category) => InterlockDefinition.For(def, category);
 
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
+    /// <summary>Nome dell'altra postazione che ha registrato il QSO; null se è di questa o non si sa.</summary>
+    public string? OtherStationOf(Qso q) => _link is { } l && l.Log.GidOf(q.Id) is { } g && l.Log.Get(g)?.Origin is { Length: > 0 } o && !o.Equals(l.Log.Station, StringComparison.OrdinalIgnoreCase) ? o : null;
+
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;

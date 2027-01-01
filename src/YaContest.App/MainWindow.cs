@@ -1715,7 +1715,7 @@ public sealed partial class MainWindow : Window
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
         };
-        if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
+        q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
         {
             q.SentNr = NextNr(q.Band);
@@ -2033,8 +2033,14 @@ public sealed partial class MainWindow : Window
             case "LEADINGZERO" or "LZ": _s.CwSerialLeadingZeros = true; _s.Save(); Toast("CW: progressivo con gli zeri iniziali (001)"); return true;
             case "NOLEADINGZERO" or "NOLZ": _s.CwSerialLeadingZeros = false; _s.Save(); Toast("CW: progressivo senza zeri iniziali (1)"); return true;
             case "IMPORTCAB": _ = Services?.ImportAsync(); return true;
-            case "RUN": _s.MultiOpTx = 1; _s.Save(); Toast("Multi-op: questo PC è RUN (TX1)"); return true;
-            case "MULT": _s.MultiOpTx = 2; _s.Save(); Toast("Multi-op: questo PC è MULT (TX2)"); return true;
+            case "RUN" or "MULT":
+            {
+                int tx = c == "RUN" ? 1 : 2;
+                if (_s.MultiOpEnabled) { _s.MultiOpTx = tx; _s.Save(); Toast($"Multi-op: questo PC è {c} (TX{tx})"); return true; }
+                // un PC solo: vale per i QSO di questo log, se la categoria ha due segnali
+                if (_session?.TxRules.LogsTransmitter != true) { Toast($"{c}: la categoria scelta ha un segnale solo, i QSO restano su TX1"); return true; }
+                _session.Tx = tx; Toast($"Da adesso i QSO sono {c} (TX{tx})"); return true;
+            }
             case "OPON":
             {
                 var d = new TextPromptDialog("Operatore", "Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):", _s.CurrentOperator);

@@ -99,7 +99,8 @@ public static class InterlockDefinition
     /// Regole per il contest e la categoria scelta (parole Cabrillo, es. «MULTI-OP ASSISTED ALL HIGH CW ONE», con in testa
     /// l'eventuale sezione EDI). Un singolo operatore ha un segnale alla volta e solo i tempi della sua categoria.
     /// </summary>
-    public static InterlockRules For(ContestDefinition def, string category)
+    /// <param name="matched">La categoria della definizione, se è già stata trovata; senza, si cerca quella che somiglia di più.</param>
+    public static InterlockRules For(ContestDefinition def, string category, CategoryRule? matched = null)
     {
         if (def.IsStationLog || def.Id == "DXPEDITION")   // non sono contest: nessuna regola sui trasmettitori
             return InterlockPresets.Unlimited with { Name = $"{def.Name}: un segnale per banda", Source = "Fuori dai contest: un segnale per banda." };
@@ -107,7 +108,7 @@ public static class InterlockDefinition
         bool multi = words.Any(w => w.StartsWith("MULTI", StringComparison.Ordinal));
         string tx = words.Overlaps(new[] { "TWO", "MULTI-TWO" }) ? "TWO"
             : words.Overlaps(new[] { "UNLIMITED", "LIMITED", "DISTRIBUTED", "MULTI-MULTI", "MULTI-UNLIMITED", "MULTI-DISTRIBUTED" }) ? "UNLIMITED" : "ONE";
-        var cat = Match(def, category ?? "", words, multi, tx);
+        var cat = matched ?? Match(def, category ?? "", words, multi, tx);
         var n = NoteOf(def.Id, cat?.Id);
         int changes = cat?.MaxBandChangesPerHour ?? 0;
         var min = TimeSpan.FromMinutes(cat?.TenMinuteRule == true || n.HasFlag(Note.Min10) ? 10 : n.HasFlag(Note.Min5) ? 5 : 0);

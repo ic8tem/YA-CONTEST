@@ -61,7 +61,9 @@ public sealed partial class AppServices
             CreatedBy = "YA-CONTEST " + Version, ExactVhfFrequency = s.Def.Distance != null,
             Location = CabrilloLocation(),
             ModeCodes = new Dictionary<string, string>(s.Def.CabrilloModes, StringComparer.OrdinalIgnoreCase),
-            TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" },
+            // chi ha fatto ogni QSO: due trasmettitori, o run e mult dove la definizione ammette la stazione mult (CQ WW, Russian DX…)
+            TransmitterId = s.Def.Id.StartsWith("WRTC") || _s.Category.ToUpperInvariant().Contains("MULTI-TWO") || Category() is { Operator: "MULTI-OP", Transmitter: "TWO" }
+                || RulesForContest(s.Def, RulesCategory(s)).LogsTransmitter,
             PointsColumn = s.Def.CabrilloPoints, V2 = s.Def.CabrilloV2,
             // RST davanti allo scambio solo se il contest lo prevede (non Sweepstakes, Field Day, NAQP, QSO party...)
             SentRst = s.Def.Sent.Count == 0 || s.Def.Sent.Values.Any(l => l.Contains("rst")),

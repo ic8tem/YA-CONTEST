@@ -266,4 +266,20 @@ public class EntryFlowTests
         Assert.DoesNotContain("numero", IncompleteQso.IfNotSaved("DL1ABC", false, null));
         Assert.Contains("il numero resta", IncompleteQso.IfNotSaved("DL1ABC", true, null));   // multi-op, numero non ancora chiesto
     }
+
+    // ------------------------------------------------------------------ pile-up: un pezzo del nominativo, poi tutto
+    [Theory]
+    [InlineData("IK8")] [InlineData("IK8?")] [InlineData("8ABC")] [InlineData("?8ABC")] [InlineData("?ABC")]
+    public void RUN_pezzo_di_nominativo_poi_suo_call_e_TU(string piece)
+    {
+        var first = EsmFlow.Next(new EsmState(true, piece, false, true, false, "", false));       // zona già proposta: non è ancora ricevuta
+        Assert.Equal(new[] { 5, 2 }, first.Keys); Assert.False(first.Log); Assert.True(first.ToExchange);
+        Assert.True(EntryLine.SameStation(piece, "IK8ABC"));
+        foreach (bool typed in new[] { true, false })
+        {
+            var end = EsmFlow.Next(new EsmState(true, "IK8ABC", false, true, typed, piece, true));
+            Assert.Equal(new[] { 5, 3 }, end.Keys); Assert.True(end.Log);
+        }
+        Assert.Equal(new[] { 3 }, EsmFlow.Next(new EsmState(true, "IK8ABC", false, true, true, "IK8ABC", true)).Keys);   // nominativo già giusto: solo TU
+    }
 }

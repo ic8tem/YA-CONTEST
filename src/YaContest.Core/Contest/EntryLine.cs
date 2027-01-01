@@ -15,7 +15,7 @@ public static class EntryLine
     /// </summary>
     public static bool SameStation(string? a, string? b)
     {
-        a = (a ?? "").Trim().TrimEnd('?').ToUpperInvariant(); b = (b ?? "").Trim().TrimEnd('?').ToUpperInvariant();
+        a = (a ?? "").Trim().Trim('?').ToUpperInvariant(); b = (b ?? "").Trim().Trim('?').ToUpperInvariant();
         if (a.Length == 0 || b.Length == 0) return false;
         if (a.Length > b.Length) (a, b) = (b, a);
         if (b.StartsWith(a, StringComparison.Ordinal) || a.Length >= 3 && b.Contains(a, StringComparison.Ordinal)) return true;

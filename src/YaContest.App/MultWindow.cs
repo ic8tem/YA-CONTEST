@@ -109,6 +109,21 @@ public sealed class MultWindow : Window
         return wp;
     }
 
+    /// <summary>Casella con le lettere dei modi (C, S, R, D): piene quelle fatte, tenui al loro posto quelle che mancano.</summary>
+    static Control LetterCell(YaContest.Core.Contest.ContestDefinition def, YaContest.Core.Contest.MultRule rule, string band, IEnumerable<(string Band, Mode Mode)> worked)
+    {
+        var cell = YaContest.Core.Contest.MultLetters.Cell(def, worked.Where(x => x.Band == band).Select(x => x.Mode));
+        var sp = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(2, 1), Background = Brushes.Transparent };
+        foreach (var l in cell)
+        {
+            var tb = Ui.Text(l.Letter.ToString(), 12, l.Done, l.Done ? "YaMult2" : "YaMuted", true);
+            if (!l.Done) tb.Opacity = 0.45;
+            sp.Children.Add(tb);
+        }
+        ToolTip.SetTip(sp, YaContest.Core.Contest.MultLetters.Tip(band, rule, cell));
+        return sp;
+    }
+
     static string ModeCol(Mode m) => m switch { Mode.CW => "CW", Mode.SSB or Mode.FM or Mode.AM => "SSB", _ => "DIG" };
 
     public void Fill()
@@ -122,13 +137,13 @@ public sealed class MultWindow : Window
         var modes = (s.Def.Modes.Count > 0 ? s.Def.Modes.Select(DefMode) : s.Log.Select(q => ModeCol(q.Mode))).Distinct()
             .OrderBy(m => m == "CW" ? 0 : m == "SSB" ? 1 : 2).ToList();
         // tipo → valore → bande e modi in cui è stato collegato
-        var table = new Dictionary<string, (string Label, Dictionary<string, (HashSet<string> B, HashSet<string> M)> Vals)>();
+        var table = new Dictionary<string, (string Label, Dictionary<string, (HashSet<string> B, HashSet<string> M, HashSet<(string, Mode)> BM)> Vals)>();
         foreach (var q in s.Log.Where(q => q.Counts && q.Points >= 0))
             foreach (var (id, label, v) in s.Engine.MultValuesOf(q))
             {
-                if (!table.TryGetValue(id, out var t)) table[id] = t = (label, new Dictionary<string, (HashSet<string>, HashSet<string>)>(StringComparer.OrdinalIgnoreCase));
-                if (!t.Vals.TryGetValue(v, out var bm)) t.Vals[v] = bm = (new HashSet<string>(), new HashSet<string>());
-                bm.B.Add(q.Band); bm.M.Add(ModeCol(q.Mode));
+                if (!table.TryGetValue(id, out var t)) table[id] = t = (label, new Dictionary<string, (HashSet<string>, HashSet<string>, HashSet<(string, Mode)>)>(StringComparer.OrdinalIgnoreCase));
+                if (!t.Vals.TryGetValue(v, out var bm)) t.Vals[v] = bm = (new HashSet<string>(), new HashSet<string>(), new HashSet<(string, Mode)>());
+                bm.B.Add(q.Band); bm.M.Add(ModeCol(q.Mode)); bm.BM.Add((q.Band, q.Mode));
             }
         var f = (_filter.Text ?? "").Trim();
         var ok = Themes.Brush("YaMult2");
@@ -157,11 +172,13 @@ public sealed class MultWindow : Window
             Cell(0, 0, label, true);
             for (int i = 0; i < bands.Count; i++) Cell(0, 1 + i, bands[i], true);
             for (int i = 0; i < modes.Count; i++) Cell(0, 2 + bands.Count + i, modes[i], true);
+            bool letters = YaContest.Core.Contest.MultLetters.Applies(s.Def, rule);
             int row = 1;
             foreach (var (v, bm) in vals)
             {
                 Cell(row, 0, v);
-                for (int i = 0; i < bands.Count; i++) Cell(row, 1 + i, bm.B.Contains(bands[i]) ? "✓" : "·", false, bm.B.Contains(bands[i]) ? ok : null);
+                if (letters) for (int i = 0; i < bands.Count; i++) { var lc = LetterCell(s.Def, rule, bands[i], bm.BM); Grid.SetRow(lc, row); Grid.SetColumn(lc, 1 + i); g.Children.Add(lc); }
+                else for (int i = 0; i < bands.Count; i++) Cell(row, 1 + i, bm.B.Contains(bands[i]) ? "✓" : "·", false, bm.B.Contains(bands[i]) ? ok : null);
                 for (int i = 0; i < modes.Count; i++) Cell(row, 2 + bands.Count + i, bm.M.Contains(modes[i]) ? "✓" : "·", false, bm.M.Contains(modes[i]) ? ok : null);
                 row++;
             }

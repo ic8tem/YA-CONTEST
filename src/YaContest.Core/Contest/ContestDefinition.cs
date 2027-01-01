@@ -299,6 +299,8 @@ public sealed class MultRule
     public string Source { get; set; } = "dxcc";
     /// <summary>band | bandmode | mode | contest</summary>
     public string Per { get; set; } = "band";
+    /// <summary>La finestra dei moltiplicatori mostra i modi fatti anche se il moltiplicatore vale una volta per banda (ARI DX).</summary>
+    public bool ShowModes { get; set; }
     public Condition? When { get; set; }
     /// <summary>Peso del moltiplicatore per banda (WAE: 80→4, 40→3, altre→2). Chiave "*" = default.</summary>
     public Dictionary<string, double> BandWeight { get; set; } = new();

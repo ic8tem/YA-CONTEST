@@ -95,6 +95,15 @@ public static class LogNames
     /// <summary>Log nuovo: CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog.</summary>
     public static string NewLog(string contestId, string call, string locator, DateTime utc) => $"{Stem(contestId, call, locator)}_{utc:yyyyMMdd_HHmm}.yalog";
 
+    /// <summary>Dà al log il nome nuovo, e con lui ai file che lo accompagnano. Se uno di questi non si sposta vale lo stesso: il log c'è.</summary>
+    public static void Move(string log, string to, Action<Exception>? failed = null)
+    {
+        File.Move(log, to);
+        foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json" })
+            try { if (File.Exists(log + x)) File.Move(log + x, to + x); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { failed?.Invoke(ex); }
+    }
+
     /// <summary>File esportati: NOMINATIVO_LOCATORE_CONTEST_data del primo QSO (contest vuoto = senza).</summary>
     public static string Export(string call, string locator, string contestId, DateTime utc) =>
         Join(Safe(call.Trim().Length > 0 ? call : "LOG"), Safe(locator), contestId, utc.ToString("yyyyMMdd"));

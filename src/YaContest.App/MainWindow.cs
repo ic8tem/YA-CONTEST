@@ -871,10 +871,11 @@ public sealed partial class MainWindow : Window
         try
         {
             // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
-            if (!def.IsStationLog && ContestSession.ReadHeader(file) is { } head) _s.ContestHeaders[def.Id] = head.Header.Clone();
-            _s.UseContest(def.Id);
+            void Use(ContestHeader h) { _s.ContestHeaders[def.Id] = h.Clone(); _s.UseContest(def.Id); }
+            var head = def.IsStationLog ? null : ContestSession.ReadHeader(file);
+            if (head is { } hd) Use(hd.Header); else _s.UseContest(def.Id);
             logLock = LockLog(file, out bool readOnly);
-            _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock);
+            _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock, head == null && !def.IsStationLog ? Use : null);
         }
         catch (Exception ex)
         {
@@ -981,14 +982,9 @@ public sealed partial class MainWindow : Window
         if (old == null || _s.MultiOpEnabled || !File.Exists(f)) return f;
         string a = LogNames.Stem(s.Def.Id, old.Call, old.Locator) + "_", b = LogNames.Stem(s.Def.Id, now.Call, now.Locator) + "_", n = Path.GetFileName(f);
         if (a == b || !n.StartsWith(a, StringComparison.OrdinalIgnoreCase)) return f;
-        try
-        {
-            var to = FreeName(Path.Combine(Path.GetDirectoryName(f)!, b + n[a.Length..]));
-            File.Move(f, to);
-            foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json" }) if (File.Exists(f + x)) File.Move(f + x, to + x);
-            return to;
-        }
-        catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return File.Exists(f) ? f : _s.LastLogFile; }
+        var to = FreeName(Path.Combine(Path.GetDirectoryName(f)!, b + n[a.Length..]));
+        try { LogNames.Move(f, to, ex => Diagnostics.Write("Nome del log", ex)); return to; }
+        catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return !File.Exists(f) && File.Exists(to) ? to : f; }   // mai un nome che non c'è: ripartirebbe da un log vuoto
     }
 
     /// <summary>Il log di stazione è sempre lo stesso file.</summary>

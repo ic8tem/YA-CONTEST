@@ -250,7 +250,7 @@ public sealed partial class AppServices
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;
-        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)));
+        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)), s.WasQtcDeleted);
         share.Start();
         _qtcSession = s;
         s.Changed += QtcsChanged;   // salvati, corretti, cancellati, importati o annullati: ogni strada passa di qui

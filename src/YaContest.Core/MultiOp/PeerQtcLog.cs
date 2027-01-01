@@ -27,6 +27,8 @@ public sealed class PeerQtcLog
     readonly Dictionary<string, long> _localOfGid = new(StringComparer.Ordinal);
     /// <summary>Cambiati dalla rete e non ancora riportati nel log locale: il confronto non deve rimandare in giro la versione vecchia.</summary>
     readonly HashSet<string> _pending = new(StringComparer.Ordinal);
+    /// <summary>Cancellati da questo log a collegamento spento: agli altri non si tolgono.</summary>
+    readonly HashSet<string> _leftOut = new(StringComparer.Ordinal);
     readonly string _station;
     long _lastRev;
 
@@ -48,7 +50,10 @@ public sealed class PeerQtcLog
         }
     }
 
-    public void Unbind(string gid) { lock (_lock) if (_localOfGid.Remove(gid, out var l)) _gidOfLocal.Remove(l); }
+    public void Unbind(string gid) { lock (_lock) { _leftOut.Remove(gid); if (_localOfGid.Remove(gid, out var l)) _gidOfLocal.Remove(l); } }
+
+    internal void LeaveOut(string gid) { lock (_lock) { _leftOut.Add(gid); _pending.Remove(gid); } }
+    internal bool IsLeftOut(string gid) { lock (_lock) return _leftOut.Contains(gid); }
 
     /// <summary>Applica un record arrivato dalla rete («vince l'ultima»); vero se era più recente di quello che c'era.</summary>
     public bool Apply(SharedQtc incoming)
@@ -92,10 +97,11 @@ public sealed class PeerQtcLog
                     gid = PeerLog.MakeGid(_station, q.Id, q.TimeUtc);
                     _gidOfLocal[q.Id] = gid; _localOfGid[gid] = q.Id;
                 }
+                _leftOut.Remove(gid);   // rimesso con l'annulla
                 if (_pending.Contains(gid)) continue;
                 if (!_byGid.TryGetValue(gid, out var r) || r.Deleted || r.Qtc == null || !Equal(r.Qtc, q)) Put(gid, q);
             }
-            foreach (var (id, gid) in _gidOfLocal.Where(k => !ids.Contains(k.Key) && !_pending.Contains(k.Value)).Select(k => (k.Key, k.Value)).ToList())
+            foreach (var (id, gid) in _gidOfLocal.Where(k => !ids.Contains(k.Key) && !_pending.Contains(k.Value) && !_leftOut.Contains(k.Value)).Select(k => (k.Key, k.Value)).ToList())
             {
                 _gidOfLocal.Remove(id); _localOfGid.Remove(gid);
                 if (_byGid.TryGetValue(gid, out var r) && !r.Deleted) Put(gid, null);
@@ -123,25 +129,35 @@ public sealed class QtcShare
     readonly Func<IReadOnlyList<Qtc>> _local;
     readonly Action<Qtc> _add, _update;
     readonly Action<long> _delete;
+    readonly Func<long, bool>? _deletedHere;
     bool _applying;
 
     /// <param name="add">Aggiunge il QTC al log locale e gli dà l'Id.</param>
-    public QtcShare(PeerLink link, Func<IReadOnlyList<Qtc>> local, Action<Qtc> add, Action<Qtc> update, Action<long> delete)
-    { _link = link; _local = local; _add = add; _update = update; _delete = delete; }
+    /// <param name="deletedHere">Vero se il QTC con questo Id è stato cancellato in questo log.</param>
+    public QtcShare(PeerLink link, Func<IReadOnlyList<Qtc>> local, Action<Qtc> add, Action<Qtc> update, Action<long> delete, Func<long, bool>? deletedHere = null)
+    { _link = link; _local = local; _add = add; _update = update; _delete = delete; _deletedHere = deletedHere; }
 
     PeerQtcLog Shared => _link.Log.Qtcs;
 
     /// <summary>
     /// Prima di accendere il collegamento. Un QTC condiviso che manca nel log locale (log sostituito o ripreso da una copia)
-    /// si rimette: non si cancella mai agli altri quello che qui non c'è.
+    /// si rimette: non si cancella mai agli altri quello che qui non c'è. Se invece è stato cancellato in questo log resta fuori, ma solo da qui.
     /// </summary>
     public void Start()
     {
         foreach (var r in Shared.Snapshot())
-            if (Shared.LocalIdOf(r.Gid) is long id && _local().All(q => q.Id != id)) Shared.Unbind(r.Gid);
-        foreach (var r in Shared.Snapshot()) Remote(r.Gid);
+            if (Shared.LocalIdOf(r.Gid) is long id)
+            {
+                var q = _local().FirstOrDefault(x => x.Id == id);
+                if (q == null && !r.Deleted && _deletedHere?.Invoke(id) == true && Twin(r.Qtc!) == null) Shared.LeaveOut(r.Gid);
+                else if (q == null || r.Qtc != null && q.QsoCall != r.Qtc.QsoCall && q.TimeUtc != r.Qtc.TimeUtc) Shared.Unbind(r.Gid);   // o il numero è passato a un altro
+            }
+        foreach (var r in Shared.Snapshot()) if (!Shared.IsLeftOut(r.Gid)) Remote(r.Gid);
         LocalChanged();
     }
+
+    /// <summary>Lo stesso QTC già nel log ma senza legame.</summary>
+    Qtc? Twin(Qtc q) => _local().FirstOrDefault(x => Shared.GidOf(x.Id) == null && QtcRules.NotYetIn(new[] { x }, new[] { q }).Count == 0);
 
     /// <summary>Il log locale è cambiato (QTC salvati, corretti, cancellati, importati, annullati): le differenze vanno in rete.</summary>
     public void LocalChanged()
@@ -154,6 +170,7 @@ public sealed class QtcShare
     public Qtc? Remote(string gid)
     {
         Shared.Settle(gid);
+        if (Shared.IsLeftOut(gid)) Shared.Unbind(gid);   // cancellato qui a collegamento spento, ma un altro lo ha corretto
         if (Shared.Get(gid) is not { } r) return null;
         long? local = Shared.LocalIdOf(gid);
         if (!r.Deleted && local != null && _local().All(x => x.Id != local)) { LocalChanged(); return null; }   // cancellato qui nel frattempo
@@ -169,7 +186,7 @@ public sealed class QtcShare
             var q = r.Qtc!;
             if (local is long id) { q.Id = id; if (!PeerQtcLog.Equal(_local().First(x => x.Id == id), q)) _update(q); }
             // lo stesso QTC già nel log ma senza legame (file della condivisione perso): si lega, non si raddoppia
-            else if (_local().FirstOrDefault(x => Shared.GidOf(x.Id) == null && QtcRules.NotYetIn(new[] { x }, new[] { q }).Count == 0) is { } twin) Shared.Bind(gid, twin.Id);
+            else if (Twin(q) is { } twin) Shared.Bind(gid, twin.Id);
             else { _add(q); Shared.Bind(gid, q.Id); }
             return q;
         }

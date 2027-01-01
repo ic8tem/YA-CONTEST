@@ -15,23 +15,33 @@ public sealed class QsoShare
     readonly Action<Qso> _add, _update;
     readonly Action<long> _delete, _forgetUndo;
     readonly Func<bool>? _current;
+    readonly Func<long, bool>? _deletedHere;
 
     /// <param name="add">Aggiunge il QSO al log locale e gli dà l'Id.</param>
     /// <param name="forgetUndo">Il QSO con questo Id torna con un numero nuovo: l'annulla non deve più toccarlo.</param>
     /// <param name="current">Falso da quando si è aperto un altro log: i QSO ancora in coda non si scrivono più (entrano riaprendo questo).</param>
-    public QsoShare(PeerLog shared, Func<IReadOnlyList<Qso>> local, Action<Qso> add, Action<Qso> update, Action<long> delete, Action<long> forgetUndo, Func<bool>? current = null)
-    { _shared = shared; _local = local; _add = add; _update = update; _delete = delete; _forgetUndo = forgetUndo; _current = current; }
+    /// <param name="deletedHere">Vero se il QSO con questo Id è stato cancellato in questo log.</param>
+    public QsoShare(PeerLog shared, Func<IReadOnlyList<Qso>> local, Action<Qso> add, Action<Qso> update, Action<long> delete, Action<long> forgetUndo, Func<bool>? current = null, Func<long, bool>? deletedHere = null)
+    { _shared = shared; _local = local; _add = add; _update = update; _delete = delete; _forgetUndo = forgetUndo; _current = current; _deletedHere = deletedHere; }
 
     /// <summary>
     /// Prima di accendere il collegamento. I QSO ricevuti che non erano ancora entrati nel log (programma chiuso di colpo, log
     /// sostituito) ci entrano adesso: la rete non li rimanda. Poi quelli del log che la rete non conosce si registrano.
+    /// Quelli cancellati qui a collegamento spento restano fuori da questo log e agli altri non si tolgono: un CLEARLOG fatto su un
+    /// PC scollegato svuoterebbe tutti. Tornano solo se un altro li corregge.
     /// </summary>
     public void Start()
     {
         foreach (var r in _shared.Snapshot())
         {
-            // legame con un QSO che non c'è, o col numero passato a un altro (log sostituito con una copia)
-            if (_shared.LocalIdOf(r.Gid) is long id && (Find(id) is not { } q || r.Qso != null && q.Call != r.Qso.Call && q.TimeUtc != r.Qso.TimeUtc)) _shared.Unbind(r.Gid);
+            if (_shared.LocalIdOf(r.Gid) is long id)
+            {
+                var q = Find(id);
+                if (q == null && !r.Deleted && r.Qso != null && _deletedHere?.Invoke(id) == true && !_shared.IsPending(r.Gid)
+                    && !_local().Any(x => PeerLog.SameQso(x, r.Qso) && _shared.GidOf(x.Id) == null)) continue;   // non c'è nemmeno con un altro numero (importato di nuovo)
+                // legame con un QSO che non c'è, o col numero passato a un altro (log sostituito con una copia)
+                if (q == null || r.Qso != null && q.Call != r.Qso.Call && q.TimeUtc != r.Qso.TimeUtc) _shared.Unbind(r.Gid);
+            }
             if (!r.Deleted && _shared.LocalIdOf(r.Gid) == null || _shared.IsPending(r.Gid)) Remote(r.Gid);
         }
         foreach (var q in _local().ToList())

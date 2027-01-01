@@ -147,8 +147,13 @@ public static class QtcRules
     /// <summary>QSO del log non ancora passati come QTC (doppi esclusi), in ordine di tempo: la coda da mandare.</summary>
     public static List<Qso> Pending(ScoringEngine e, IEnumerable<Qso> log, IEnumerable<Qtc> qtcs)
     {
-        var done = qtcs.Where(q => q.Sent).Select(q => Norm(q.QsoCall) + "|" + (q.QsoTime ?? "").Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return log.Where(q => q.Counts && Norm(q.Call).Length > 0 && !done.Contains(Norm(q.Call) + "|" + q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture)))
+        log = log as IReadOnlyCollection<Qso> ?? log.ToList();
+        var sent = qtcs.Where(q => q.Sent).ToList();
+        // un QSO corretto dopo averlo mandato resta mandato: un secondo QTC dello stesso QSO non vale
+        var link = sent.Count > 0 ? new QtcLink(log) : null;
+        var linked = sent.Select(t => link!.QsoOf(t)).Where(q => q != null).ToHashSet();
+        var done = sent.Select(q => Norm(q.QsoCall) + "|" + (q.QsoTime ?? "").Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return log.Where(q => q.Counts && Norm(q.Call).Length > 0 && !linked.Contains(q) && !done.Contains(Norm(q.Call) + "|" + q.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture)))
                   .OrderBy(q => q.TimeUtc).ToList();
     }
 
@@ -286,6 +291,7 @@ public static class RiskyQtcs
         var sentQsos = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var allowedCache = new Dictionary<string, (bool Receive, bool Send)>(StringComparer.OrdinalIgnoreCase);
 
+        var link = new QtcLink(log);
         foreach (var b in QtcRules.Blocks(qtcs))
         {
             var reasons = new List<string>();
@@ -354,6 +360,7 @@ public static class RiskyQtcs
                 if (c == QtcRules.Norm(l.ReceiverCall)) reasons.Add($"riga {i + 1}: {c} è la stazione che riceve il QTC (non si riporta un QSO alla stazione stessa)");
                 if (!sent && inScp != null && !Known(c)) reasons.Add($"riga {i + 1}: {c} non in MASTER.SCP");
                 if (sent && okTime && !sentQsos.Add(c + "|" + tm)) reasons.Add($"riga {i + 1}: il QSO {tm} {c} è già stato mandato come QTC");
+                if (link.Difference(engine, l) is { } diff) reasons.Add($"riga {i + 1}: {diff}");
             }
             if (reasons.Count > 0) res.Add(new RiskyQtc(b, reasons));
         }

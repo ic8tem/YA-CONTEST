@@ -5,8 +5,8 @@ namespace YaContest.Tests;
 
 public class EsmTests
 {
-    static EsmStep Go(bool run, string call, bool dupe = false, bool complete = false, bool typed = false, string answered = "", bool inEx = false)
-        => EsmFlow.Next(new EsmState(run, call, dupe, complete, typed, answered, inEx));
+    static EsmStep Go(bool run, string call, bool dupe = false, bool complete = false, bool typed = false, string answered = "", bool inEx = false, bool force = false)
+        => EsmFlow.Next(new EsmState(run, call, dupe, complete, typed, answered, inEx, force));
 
     [Fact]
     public void Run_WholeQso()
@@ -34,6 +34,20 @@ public class EsmTests
         Assert.Equal(new[] { 5, 2 }, Go(true, "DL1ABD", answered: "DL1ABC", inEx: true).Keys);
         Assert.Equal(new[] { 5, 3 }, Go(true, "DL1ABD", complete: true, typed: true, answered: "DL1ABC").Keys);
         Assert.Equal(new[] { 6 }, Go(true, "DL1ABC", dupe: true).Keys);
+    }
+
+    [Fact]
+    public void AltraStazione_SiRicomincia()   // chiamato DL1ABC, nessuna risposta, poi lo spot di OK2XYZ (zona già proposta)
+    {
+        var s = Go(false, "OK2XYZ", complete: true, answered: "DL1ABC", inEx: true); Assert.Equal(new[] { 4 }, s.Keys); Assert.False(s.Log);
+        var r = Go(true, "OK2XYZ", complete: true, answered: "DL1ABC", inEx: true); Assert.Equal(new[] { 5, 2 }, r.Keys); Assert.False(r.Log);
+    }
+
+    [Fact]
+    public void CtrlInvio_RegistraAncheIlDoppio()
+    {
+        var s = Go(true, "DL1ABC", dupe: true, complete: true, force: true); Assert.Equal(new[] { 3 }, s.Keys); Assert.True(s.Log);
+        Assert.Equal(new[] { 6 }, Go(true, "DL1ABC", dupe: true, force: true).Keys);   // manca lo scambio
     }
 
     [Fact]

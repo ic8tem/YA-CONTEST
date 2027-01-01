@@ -11,9 +11,10 @@ namespace YaContest.Core.Contest;
 /// <param name="Dupe">Già collegato.</param>
 /// <param name="Complete">I campi dello scambio ricevuto sono tutti pieni (anche solo coi valori proposti dal programma).</param>
 /// <param name="Typed">Almeno un campo dello scambio l'ha scritto o confermato l'operatore.</param>
-/// <param name="AnsweredCall">Nominativo a cui si è già mandato qualcosa in questo QSO; "" se non ancora.</param>
+/// <param name="AnsweredCall">Nominativo a cui si è già mandato qualcosa; "" se non ancora. Vale solo se è la stessa stazione di <paramref name="Call"/>.</param>
 /// <param name="InExchange">Il cursore è in un campo dello scambio.</param>
-public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange);
+/// <param name="Force">Ctrl+Invio: con lo scambio completo si saluta e si registra comunque, anche un doppio.</param>
+public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false);
 
 /// <summary>Messaggi da mandare (tasti F, nell'ordine), se si registra e se il cursore passa allo scambio.</summary>
 public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = false)
@@ -26,15 +27,16 @@ public static class EsmFlow
     public static EsmStep Next(in EsmState s)
     {
         var call = s.Call.Trim();
-        bool answered = s.AnsweredCall.Length > 0;
+        // un nominativo corretto resta la stessa stazione; un altro (spot, clic, scritto sopra) non è ancora stato chiamato
+        bool answered = EntryLine.SameStation(s.AnsweredCall, call);
         // uno scambio pieno solo di valori proposti (zona, rapporto 599) non è ancora ricevuto: prima si manda il proprio
-        bool received = s.Complete && (answered || s.Typed);
+        bool received = s.Complete && (answered || s.Typed || s.Force);
         if (!s.Run)
             return call.Length == 0 ? EsmStep.Nothing
                 : received ? new(new[] { 2 }, Log: true)
                 : new(new[] { 4 }, ToExchange: true);
         if (call.Length == 0) return new(new[] { 1 });                       // CQ
-        if (s.Dupe) return new(new[] { 6 });                                 // QSO B4
+        if (s.Dupe && !(s.Force && s.Complete)) return new(new[] { 6 });     // QSO B4
         if (!received)
             return answered && s.InExchange && Same(call, s.AnsweredCall)
                 ? new(new[] { 8 })                                           // ho già risposto e manca il rapporto: AGN

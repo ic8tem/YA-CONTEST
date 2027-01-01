@@ -13,6 +13,7 @@ public sealed class CallStack
 
     readonly List<string> _calls = new();
     double _freqKHz;
+    string _taken = "";
 
     public IReadOnlyList<string> Calls => _calls;
     public int Count => _calls.Count;
@@ -27,7 +28,19 @@ public sealed class CallStack
         return true;
     }
 
-    public bool Remove(string? call) => _calls.Remove((call ?? "").Trim().ToUpperInvariant());
+    public bool Remove(string? call)
+    {
+        var c = (call ?? "").Trim().ToUpperInvariant();
+        if (!_calls.Remove(c)) return false;
+        _taken = c; return true;
+    }
+
+    /// <summary>Il nominativo è appena uscito dalla coda (lo dice una volta sola): è un'altra stazione anche se somiglia a quella nel campo.</summary>
+    public bool Taken(string call)
+    {
+        bool t = _taken.Length > 0 && _taken == call;
+        _taken = ""; return t;
+    }
 
     public void Clear() => _calls.Clear();
 
@@ -37,7 +50,7 @@ public sealed class CallStack
         while (_calls.Count > 0)
         {
             var c = _calls[0]; _calls.RemoveAt(0);
-            if (skip?.Invoke(c) != true) return c;
+            if (skip?.Invoke(c) != true) { _taken = c; return c; }
         }
         return null;
     }

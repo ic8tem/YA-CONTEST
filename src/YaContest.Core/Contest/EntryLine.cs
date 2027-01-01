@@ -1,0 +1,150 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Riga di inserimento: nominativo corretto o stazione nuova, campo che manca, rapporto trasmesso uguale a quello del log,
+// banda quando la frequenza è fuori da tutte, valori della call history nelle colonne di N1MM.
+using YaContest.Core.Data;
+using YaContest.Core.Geo;
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+public static class EntryLine
+{
+    /// <summary>
+    /// I due nominativi sono la stessa stazione scritta meglio: uguali, uno è un pezzo dell'altro (ancora a metà, o con /P),
+    /// oppure una lettera diversa o due scambiate (due lettere se il nominativo ne ha almeno sei).
+    /// </summary>
+    public static bool SameStation(string? a, string? b)
+    {
+        a = (a ?? "").Trim().TrimEnd('?').ToUpperInvariant(); b = (b ?? "").Trim().TrimEnd('?').ToUpperInvariant();
+        if (a.Length == 0 || b.Length == 0) return false;
+        if (a.Length > b.Length) (a, b) = (b, a);
+        if (b.StartsWith(a, StringComparison.Ordinal) || a.Length >= 3 && b.Contains(a, StringComparison.Ordinal)) return true;
+        return Distance(a, b) <= (b.Length >= 6 ? 2 : 1);
+    }
+
+    /// <summary>Lettere da cambiare, aggiungere, togliere o scambiare con la vicina per passare da un nominativo all'altro.</summary>
+    static int Distance(string a, string b)
+    {
+        var d = new int[a.Length + 1, b.Length + 1];
+        for (int i = 0; i <= a.Length; i++) d[i, 0] = i;
+        for (int j = 0; j <= b.Length; j++) d[0, j] = j;
+        for (int i = 1; i <= a.Length; i++)
+            for (int j = 1; j <= b.Length; j++)
+            {
+                d[i, j] = Math.Min(Math.Min(d[i - 1, j], d[i, j - 1]) + 1, d[i - 1, j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i, j] = Math.Min(d[i, j], d[i - 2, j - 2] + 1);
+            }
+        return d[a.Length, b.Length];
+    }
+
+    /// <summary>
+    /// Il nominativo messo nel campo da un clic è di un'altra stazione: scambio, rapporto e nota di quella di prima non valgono.
+    /// Una parola che non ha la forma di un nominativo (clic sbagliato nel testo ricevuto) non fa perdere niente.
+    /// </summary>
+    public static bool IsOtherStation(string? before, string after) =>
+        !string.IsNullOrWhiteSpace(before) && LocatorDatabase.LooksLikeCall(after.Trim().ToUpperInvariant()) && !SameStation(before, after);
+
+    /// <summary>Primo campo obbligatorio dello scambio ancora vuoto, o -1.</summary>
+    public static int FirstMissing(IList<ExchangeField> fields, IReadOnlyList<string?> values)
+    {
+        for (int i = 0; i < fields.Count && i < values.Count; i++)
+            if (!fields[i].Optional && string.IsNullOrWhiteSpace(values[i])) return i;
+        return -1;
+    }
+
+    /// <summary>
+    /// Scambio da trasmettere con lo stesso rapporto che va nel log: se l'RST tx è stato cambiato a mano si manda quello. In CW 599
+    /// resta 5NN e gli altri prendono l'abbreviazione scelta per i numeri («TN»: 579 → 57N).
+    /// </summary>
+    public static string SentExchange(ScoringEngine engine, int serial, Mode mode, string rst, string cut, bool leadingZeros)
+    {
+        var text = mode == Mode.CW ? engine.SentExchangeCw(serial, cut, leadingZeros) : engine.SentExchange(serial, mode);
+        rst = rst.Trim();
+        if (rst.Length == 0 || engine.SentExchangeParts(serial, mode) is not { Count: > 0 } p || p[0].Kind != "rst") return text;
+        if (mode == Mode.CW) rst = rst == "599" ? "5NN" : ScoringEngine.CutSerial(rst, cut);
+        int i = text.IndexOf(' ');
+        return i < 0 ? rst : rst + text[i..];
+    }
+
+    /// <summary>
+    /// Banda per il log e per la finestra. Con la frequenza fuori da tutte le bande vale la più vicina (entro il 5 %), altrimenti
+    /// l'ultima buona: chi registra deve avvisare (<see cref="Band.FromKHz"/> nullo).
+    /// </summary>
+    public static string BandFor(double khz, string last)
+    {
+        if (Band.FromKHz(khz) is { } b) return b.Name;
+        if (khz <= 0) return last;
+        static double Off(Band x, double f) => f < x.LowKHz ? x.LowKHz - f : f - x.HighKHz;
+        var near = Band.All.OrderBy(x => Off(x, khz)).First();
+        return Off(near, khz) <= khz * 0.05 ? near.Name : last;
+    }
+
+    // ------------------------------------------------------------------ call history
+    /// <summary>
+    /// Valori della call history per i campi dello scambio ("" = non si sa): prima la colonna col nome del campo, poi quelle di
+    /// N1MM (Sect, State, CK, Power) e infine Exch1, che vale per un campo solo. <paramref name="valid"/>: il valore è nell'elenco.
+    /// </summary>
+    public static string[] HistoryValues(IReadOnlyDictionary<string, string>? h, IList<ExchangeField> fields, Func<string, string, bool>? valid = null)
+    {
+        var res = new string[fields.Count];
+        Array.Fill(res, "");
+        if (h == null) return res;
+        string Get(string col)
+        {
+            if (h.TryGetValue(col, out var v)) return v.Trim().ToUpperInvariant();
+            return h.FirstOrDefault(kv => kv.Key.Equals(col, StringComparison.OrdinalIgnoreCase)).Value?.Trim().ToUpperInvariant() ?? "";
+        }
+        bool Ok(ExchangeField f, string v) => v.Length > 0 && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false);
+        bool exch1 = false;
+        for (int pass = 0; pass < 2; pass++)
+            for (int i = 0; i < fields.Count; i++)
+            {
+                var f = fields[i];
+                if (res[i].Length > 0 || f.Kind is "rst" or "serial") continue;
+                if (pass == 0)
+                {
+                    res[i] = Get(f.Kind) is { Length: > 0 } k ? k : Get(f.Id);
+                    foreach (var c in res[i].Length > 0 ? Array.Empty<string>() : Columns(f))
+                        if (Get(c) is var v && Ok(f, v)) { res[i] = v; break; }
+                }
+                // orari, temperature e simili cambiano da un QSO all'altro; nome e QTH hanno le loro colonne
+                else if (!exch1 && f.Kind is "text" or "section" or "state" or "qth" or "province" or "asc" or "number" or "power" or "year"
+                         && f.Id is not ("name" or "loc" or "time" or "temp" or "sfx" or "prec") && (f.Kind, f.Id) is not ("text", "qth") && Get("Exch1") is var e && Ok(f, e)) { res[i] = e; exch1 = true; }
+            }
+        return res;
+    }
+
+    static string[] Columns(ExchangeField f) => f switch
+    {
+        { Kind: "section" } or { Id: "sec" } => new[] { "Sect", "Section" },
+        { Kind: "state" or "qth" or "province" } => new[] { "State", "Sect" },
+        { Kind: "power" } => new[] { "Power" },
+        { Id: "chk" } => new[] { "CK" },
+        _ => Array.Empty<string>(),
+    };
+
+    /// <summary>Zona da proporre: quella della call history (se possibile), altrimenti quella di cty.dat; 0 = non si sa.</summary>
+    public static int ProposedZone(string call, bool cq, CtyMatch? cty, IReadOnlyDictionary<string, string>? h) =>
+        RiskyQsos.ExpectedZone(call, cq, null, h, out _) is int z && z <= (cq ? 40 : 90) ? z : cty == null ? 0 : cq ? cty.CqZone : cty.ItuZone;
+}
+
+/// <summary>Macro CW con «&lt;» (+2 WPM) e «&gt;» (−2 WPM): i pezzi del messaggio, ognuno con la differenza dalla velocità scelta.</summary>
+public static class CwSpeedSteps
+{
+    public static List<(string Text, int Delta)> Split(string text)
+    {
+        var res = new List<(string, int)>();
+        int delta = 0, from = 0;
+        for (int i = 0; i <= text.Length; i++)
+        {
+            if (i < text.Length && text[i] is not ('<' or '>')) continue;
+            if (i > from) res.Add((text[from..i], delta));
+            if (i < text.Length) delta += text[i] == '<' ? 2 : -2;
+            from = i + 1;
+        }
+        return res;
+    }
+
+    /// <summary>Velocità del pezzo: si parte sempre da quella scelta in quel momento, anche se è cambiata a metà messaggio.</summary>
+    public static int Wpm(int chosen, int delta) => Math.Clamp(chosen + delta, 10, 60);
+}

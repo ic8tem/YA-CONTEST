@@ -343,6 +343,6 @@ public sealed partial class AppServices
         }
         SetFrequency(Math.Round(s.FreqKHz + (s.IsSkimmer && s.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
         _w.SetRunMode(false);
-        _w.PutText(s.Call);
+        _w.PutText(s.Call, spot: true);
     }
 }

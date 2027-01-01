@@ -248,7 +248,7 @@ public sealed partial class MainWindow
             if (retry != null && AskLocatorConfirm(retry)) return false;
             // avvisi morbidi (gli errori più frequenti nei controlli dei log): al primo Invio si avvisa, al secondo si registra
             var w = SoftWarnings();
-            var sig = (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
+            var sig = (Band.FromKHz(_freqKHz) == null ? "?" : "") + (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
             if (w.Count == 0 || sig == _warnedSig) { _warnedSig = ""; return true; }
             _warnedSig = sig;
             _info2.Text = "⚠ " + string.Join(" · ", w.Select(x => x.message)) + " — Invio di nuovo per registrare";
@@ -361,6 +361,7 @@ public sealed partial class MainWindow
                         break;
                 }
             }
+            if (Band.FromKHz(_freqKHz) == null) res.Add((-1, $"{_freqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} kHz è fuori da ogni banda: nel log andrebbe nei {CurrentBand}"));
             // distanza VHF insolita: solo in File › Verifica del regolamento (RiskyQsos.ImplausibleDistance), non durante il traffico
         }
         catch { }
@@ -474,6 +475,8 @@ public sealed partial class MainWindow
         // riscritto dall'operatore: da qui in poi è suo, anche se alla fine è uguale al valore proposto
         if (_autoZone.TryGetValue(tb, out var v) && v != (tb.Text ?? "")) _autoZone.Remove(tb);
         bool p = IsProposed(tb);
+        if (p || string.IsNullOrWhiteSpace(tb.Text) || tb is { Tag: "rst", Text: "59" or "599" }) _exchFor.Remove(tb);
+        else _exchFor[tb] = (_call.Text ?? "").Trim();
         tb.Res(TextBox.ForegroundProperty, p ? "YaMuted" : "YaText");
         tb.FontStyle = p ? Avalonia.Media.FontStyle.Italic : Avalonia.Media.FontStyle.Normal;
         ToolTip.SetTip(tb, p ? "Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo" : null);
@@ -526,25 +529,26 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Campi zona CQ/ITU vuoti: si compilano con la zona di cty.dat (come N1MM). Se il valore è ancora quello messo
+    /// Campi zona CQ/ITU vuoti: si compilano con la zona della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo
     /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
     /// </summary>
     void PrefillZones(string call)
     {
-        if (_session == null || _cty == null || call.Length < 3) return;
+        if (_session == null || call.Length < 3) return;
         if (_session.Engine.IsZoneOnly(call))
         {
             // /MM nel CQ WW: la zona è quella dove si trova la nave, la dice lui; si toglie quella messa da qui per il nominativo di casa
             foreach (var (tb, v) in _autoZone.ToList()) if ((tb.Text ?? "") == v) { tb.Text = ""; _autoZone.Remove(tb); }
             return;
         }
-        CtyMatch? m;
-        try { m = _cty.Lookup(call); } catch { return; }
-        if (m == null) return;
+        CtyMatch? m = null;
+        try { m = _cty?.Lookup(call); } catch { }
+        var h = Services?.HistoryFor(call);   // la zona della call history vale più di quella di cty.dat, come negli avvisi
+        if (m == null && h == null) return;
         var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
-            int z = fields[i].Kind switch { "cqzone" => m.CqZone, "ituzone" => m.ItuZone, _ => 0 };
+            int z = fields[i].Kind switch { "cqzone" => EntryLine.ProposedZone(call, true, m, h), "ituzone" => EntryLine.ProposedZone(call, false, m, h), _ => 0 };
             if (z <= 0) continue;
             var tb = _exch[i];
             var cur = tb.Text ?? "";

@@ -1784,7 +1784,12 @@ public sealed partial class MainWindow : Window
 
     bool ExchangeComplete() => _session != null && (_call.Text ?? "").Trim().Length >= 3 && MissingField() < 0;
 
-    public void LogIt() => WithSerial(() => LogNow());
+    public void LogIt()
+    {
+        // lo stesso QSO aspetta già che parta il suo messaggio («+» o Ins mentre ne suona un altro): si registra da solo in quel momento
+        if (_txWait && EntryCall.Equals(_txWaitCall, StringComparison.OrdinalIgnoreCase)) { Toast($"{_txWaitCall}: si registra quando parte il messaggio"); return; }
+        WithSerial(() => LogNow());
+    }
 
     /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
     /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>

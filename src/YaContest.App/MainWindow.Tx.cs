@@ -10,6 +10,7 @@ namespace YaContest.App;
 public partial class MainWindow
 {
     bool _txWait;      // si aspetta di sapere se il messaggio è partito: un secondo Invio non fa niente
+    string _txWaitCall = "";
     bool _txClosing;   // il messaggio che parte adesso è quello che chiude il QSO
 
     string[] LineNow() => _exch.Prepend(_call).Select(t => t.Text ?? "").ToArray();
@@ -37,7 +38,7 @@ public partial class MainWindow
             if (tx != null) _ = tx.Ended.ContinueWith(_ => { if (tx.AfterLog(call) is { } m) Toast(m); }, TaskScheduler.Default);
         }
         if (tx == null || force || tx.Started.IsCompleted && tx.Started.Result) { Log(); return; }
-        _txWait = true;
+        _txWait = true; _txWaitCall = call;
         _ = tx.Started.ContinueWith(t => Dispatcher.UIThread.Post(() =>
         {
             _txWait = false;

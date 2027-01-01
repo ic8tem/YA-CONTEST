@@ -312,6 +312,13 @@ public sealed class ContestHeaderDialog : FormDialog
         _cAss = Row("Assistenza", Combo(new[] { "NON-ASSISTED", "ASSISTED" }, c.Assisted), "ASSISTED se usi cluster, RBN o skimmer.");
         _cBand = Row("Banda", Combo(YaContest.Core.Export.ContestCategory.Bands, c.Band), "ALL = tutte le bande; per una banda sola (es. 20M, 2M, 432).");
         _cPow = Row("Potenza", Combo(new[] { "HIGH", "LOW", "QRP" }, c.Power), "I limiti di LOW e QRP sono nel regolamento del contest.");
+        var powWarn = Wide(Ui.Text("", 12, true, "YaMult1")); powWarn.TextWrapping = TextWrapping.Wrap; powWarn.Margin = new Thickness(220, 0, 0, 4);
+        void PowerNote()
+        {
+            var edi = _cEdi != null && _cEdi.SelectedIndex > 0 && _cEdi.SelectedIndex <= _ediCats.Count ? _ediCats[_cEdi.SelectedIndex - 1].Id + " " : "";
+            var w = PowerCheck.Warning(def, edi + CategoryText(), (double)(_pwr.Value ?? 0));
+            powWarn.Text = w == null ? "" : "⚠ " + w + ": correggi la categoria o i watt, se è un errore."; powWarn.IsVisible = w != null;
+        }
         _cMode = Row("Modo", Combo(new[] { "MIXED", "CW", "SSB", "RTTY", "DIGI", "FM" }, c.Mode), "Nei contest di un solo modo si usa comunque quello del contest.");
         _cTx = Row("Trasmettitori", Combo(new[] { "ONE", "TWO", "LIMITED", "UNLIMITED", "SWL" }, c.Transmitter), "Per i multi-op: ONE (multi-single), TWO (multi-two), UNLIMITED (multi-multi).");
         _cStation = Row("Stazione", Combo(new[] { "FIXED", "PORTABLE", "MOBILE", "ROVER", "ROVER-LIMITED", "ROVER-UNLIMITED", "EXPEDITION", "HQ", "SCHOOL", "EXPLORER" }, c.Station));
@@ -319,6 +326,9 @@ public sealed class ContestHeaderDialog : FormDialog
         _cTime = Row("Tempo", Combo(new[] { None, "6-HOURS", "8-HOURS", "12-HOURS", "24-HOURS" }, Or(c.Time)), "Solo se il regolamento prevede categorie a tempo.");
         _catCheck = Row("Controllo della categoria", new CheckBox { IsChecked = s.CategoryCheck, Content = "Prima dell'invio controlla i QSO fuori dalla categoria" },
             "Vale per tutti i contest. Acceso: il punteggio dichiarato nel Cabrillo è quello della categoria scelta (File › Quale categoria?). Spento: è quello di tutto il log.");
+        PowerNote();
+        _pwr.ValueChanged += (_, _) => PowerNote();
+        foreach (var cb in new[] { _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime, _cEdi }) if (cb != null) cb.SelectionChanged += (_, _) => PowerNote();
         _remind = Row("Promemoria d'invio", new CheckBox { IsChecked = s.LogReminder, Content = "All'avvio ricordami i log ancora da mandare" },
             "Vale per tutti i contest: dopo la gara, finché non segni «Log inviato», all'avvio compaiono la scadenza e il tempo che resta.");
         Section("Punteggio online");

@@ -214,7 +214,7 @@ public sealed partial class MainWindow
             var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
             if (v.Length == 0) continue;
             var label = f.Label.Length > 0 ? f.Label : f.Id;
-            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone")   // numeri abbreviati: N = 9, T/O = 0, A = 1
+            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone" && !EntryLine.IsSociety(f, v))   // numeri abbreviati: N = 9, T/O = 0, A = 1
             {
                 var n = ScoringEngine.CutNumbers(v);
                 if (n != v) { _exch[i].Text = n; v = n; }
@@ -226,7 +226,7 @@ public sealed partial class MainWindow
                 // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)
                 "serial" when !(v.All(char.IsDigit) && v.Length <= 5) && !_session.Engine.IsMixedExchangeValue("serial", v) => $"{label}: «{v}» non è un numero progressivo",
                 "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
-                "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
+                "ituzone" when !EntryLine.ValidItuZone(f, v) => $"{label}: «{v}» non è una zona ITU (1–90)" + (f.Hq ? " né la sigla di un'associazione (es. DARC)" : ""),
                 _ => null,
             };
             // ListWarnOnly (UBA DX: sezione non in elenco): si accetta com'è scritto, l'avviso è nella riga (OffListWarnings)
@@ -550,6 +550,11 @@ public sealed partial class MainWindow
         var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
+            if (EntryLine.SendsSociety(fields[i], call))
+            {   // manda la sigla dell'associazione: si toglie la zona proposta mentre si scriveva il nominativo
+                if (IsProposed(_exch[i])) Propose(_exch[i], "");
+                continue;
+            }
             int z = fields[i].Kind switch { "cqzone" => EntryLine.ProposedZone(call, true, m, h), "ituzone" => EntryLine.ProposedZone(call, false, m, h), _ => 0 };
             if (z <= 0) continue;
             var tb = _exch[i];

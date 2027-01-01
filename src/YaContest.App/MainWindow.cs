@@ -1348,7 +1348,7 @@ public sealed partial class MainWindow : Window
         var i = modes.IndexOf(_mode);
         var next = modes[((i + dir) % modes.Count + modes.Count) % modes.Count];
         ChangeMode(next);
-        if (extra && next == Mode.RTTY && _session != null) Toast("RTTY: non previsto da questo contest, i QSO valgono 0 punti");
+        if (_session?.Engine.ModeWarning(next) is { } bad) Toast(bad);
     }
 
     /// <summary>Alt+F1/Alt+F2 come QARTest: banda successiva/precedente fra quelle del contest.</summary>
@@ -1420,12 +1420,11 @@ public sealed partial class MainWindow : Window
     /// <summary>Tasto destro sul pulsante del modo: tutti i modi, anche quelli che il contest non prevede.</summary>
     void ModeMenu()
     {
-        var allowed = ContestModes();
         var menu = new ContextMenu();
         foreach (var m in new[] { Mode.CW, Mode.SSB, Mode.RTTY, Mode.PSK, Mode.FT8, Mode.FT4, Mode.FM, Mode.MSK144, Mode.JT6M, Mode.FSK441 })
         {
             var mm = m;
-            var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (allowed.Contains(m) ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
+            var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (_session?.Engine.ModeWarning(m) == null ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
             it.Click += (_, _) => ChangeMode(mm);
             menu.Items.Add(it);
         }
@@ -1496,7 +1495,7 @@ public sealed partial class MainWindow : Window
         UpdateSentInfo();
         foreach (var f in fields)
         {
-            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
+            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
                 tb.TextChanged += (_, _) =>
@@ -1635,6 +1634,7 @@ public sealed partial class MainWindow : Window
             var tb = _exch[i];
             var cur = tb.Text ?? "";
             // zone e IOTA proposte hanno la loro regola (cty.dat, riferimento atteso): qui solo se il campo è vuoto
+            if (EntryLine.SendsSociety(fields[i], _call.Text ?? "") && vals[i].All(char.IsDigit)) continue;   // DA0HQ manda la sigla, non la zona
             bool own = fields[i].Kind is not ("cqzone" or "ituzone" or "iota") && IsProposed(tb);
             if (cur.Length > 0 && !own) continue;
             if (cur.Length > 0 || vals[i].Length > 0) Propose(tb, vals[i]);

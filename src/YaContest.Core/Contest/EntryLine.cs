@@ -79,6 +79,17 @@ public static class EntryLine
         return Off(near, khz) <= khz * 0.05 ? near.Name : last;
     }
 
+    // ------------------------------------------------------------------ zona o sigla dell'associazione (IARU HF)
+    /// <summary>Il valore resta com'è scritto: è la sigla di un'associazione (DARC, AC), non un numero abbreviato.</summary>
+    public static bool IsSociety(ExchangeField f, string v) => f.Hq && v.Length > 0 && !v.Any(char.IsDigit);
+
+    /// <summary>Zona ITU 1–90, o la sigla dell'associazione dove è ammessa (DARC, AC, R1).</summary>
+    public static bool ValidItuZone(ExchangeField f, string v) =>
+        f.Hq && v.Length > 0 && char.IsLetter(v[0]) && v.All(char.IsLetterOrDigit) || int.TryParse(v, out var z) && z is >= 1 and <= 90;
+
+    /// <summary>Stazione di un'associazione (DA0HQ, TM0HQ): manda la sigla, quindi non si propone nessuna zona.</summary>
+    public static bool SendsSociety(ExchangeField f, string call) => f.Hq && call.Trim().EndsWith("HQ", StringComparison.OrdinalIgnoreCase);
+
     // ------------------------------------------------------------------ call history
     /// <summary>
     /// Valori della call history per i campi dello scambio ("" = non si sa): prima la colonna col nome del campo, poi quelle di

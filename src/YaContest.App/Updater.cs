@@ -1,4 +1,5 @@
 // YA-CONTEST — GPL-3.0-or-later
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -248,6 +249,61 @@ public static class Updater
             cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache");
         return Path.Combine(cache, "ya-contest", "aggiornamento");
     }
+
+    /// <summary>
+    /// Un altro YA-CONTEST (o YA-CONTEST-VHF) aperto dalla stessa cartella di questo: il nome, o null se non c'è.
+    /// Finché è aperto non si aggiorna: il setup lo chiuderebbe, magari in gara, e la copia dei file resterebbe a metà.
+    /// Le AppImage hanno ognuna la sua cartella e non risultano: lì il file si cambia intero, senza danni per chi è aperto.
+    /// </summary>
+    public static string? OtherCopy()
+    {
+        try
+        {
+            int pid = Environment.ProcessId;
+            // anche la propria cartella si legge dal sistema, perché i due percorsi siano scritti allo stesso modo
+            var mine = Path.GetDirectoryName(ProgramPath(pid) ?? "");
+            return OtherCopy(string.IsNullOrEmpty(mine) ? AppContext.BaseDirectory : mine, pid, RunningCopies());
+        }
+        catch { return null; }   // mai un errore alla chiusura
+    }
+
+    public static string? OtherCopy(string folder, int pid, IEnumerable<(int Pid, string? Path)> running)
+    {
+        var cmp = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        static string Dir(string d) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(d));
+        var names = running.Where(r => r.Pid != pid && !string.IsNullOrEmpty(r.Path) && string.Equals(Dir(Path.GetDirectoryName(r.Path)!), Dir(folder), cmp))
+            .Select(r => Path.GetFileName(r.Path)!).Select(n => n.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? n[..^4] : n).ToList();
+        return new[] { "YA-CONTEST", "YA-CONTEST-VHF" }.FirstOrDefault(n => names.Any(x => string.Equals(x, n, cmp)));
+    }
+
+    /// <summary>Processi che si chiamano YA-CONTEST…, col percorso; null se il sistema non lo fa leggere (chi chiama li ignora).</summary>
+    public static List<(int Pid, string? Path)> RunningCopies()
+    {
+        var found = new List<(int, string?)>();
+        foreach (var p in Process.GetProcesses())
+            using (p)
+                try { if (p.ProcessName.StartsWith("YA-CONTEST", StringComparison.OrdinalIgnoreCase)) found.Add((p.Id, ProgramPath(p.Id))); }
+                catch { }   // finito intanto
+        return found;
+    }
+
+    static string? ProgramPath(int pid)
+    {
+        try
+        {
+            if (!OperatingSystem.IsWindows()) { using var p = Process.GetProcessById(pid); return p.MainModule?.FileName; }
+            // MainModule non legge i programmi avviati come amministratore; questa richiesta ridotta sì
+            var h = OpenProcess(0x1000, false, pid);   // PROCESS_QUERY_LIMITED_INFORMATION
+            if (h == IntPtr.Zero) return null;
+            try { var b = new char[2048]; int n = b.Length; return QueryFullProcessImageName(h, 0, b, ref n) ? new string(b, 0, n) : null; }
+            finally { CloseHandle(h); }
+        }
+        catch { return null; }
+    }
+
+    [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "QueryFullProcessImageNameW")] static extern bool QueryFullProcessImageName(IntPtr h, int flags, [Out] char[] name, ref int size);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
 
     /// <summary>Crea la cartella e, su Linux e macOS, la chiude agli altri utenti (0700) anche se esisteva già.</summary>
     public static void CreatePrivate(string dir)

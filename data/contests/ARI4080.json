@@ -52,6 +52,7 @@
  "points": [
   {
    "when": {
+    "his": "IT",
     "mode": [
      "CW"
     ]
@@ -60,16 +61,17 @@
   },
   {
    "when": {
+    "his": "IT",
     "mode": [
      "RTTY",
-     "DIG"
+     "DIGI"
     ]
    },
    "points": 2
   },
   {
    "when": {
-    "rel": "any"
+    "his": "IT"
    },
    "points": 1
   }
@@ -79,7 +81,10 @@
    "id": "prov",
    "source": "rcvd:prov",
    "per": "bandmode",
-   "label": "Provincia"
+   "label": "Provincia",
+   "when": {
+    "his": "IT"
+   }
   }
  ],
  "notes": "Solo stazioni italiane; LOCATION: codice ASC della sezione.",

@@ -37,6 +37,9 @@
    {
     "id": "st",
     "kind": "state",
+    "same": {
+     "NL": "NF"
+    },
     "label": "Stato/Prov.",
     "list": "us_states_ve"
    }

@@ -34,7 +34,7 @@
    },
    {
     "id": "yr",
-    "kind": "number",
+    "kind": "year",
     "label": "Anno licenza"
    }
   ]
@@ -42,7 +42,8 @@
  "points": [
   {
    "when": {
-    "rel": "any"
+    "my": "EU",
+    "his": "EU"
    },
    "points": 1
   }
@@ -52,7 +53,11 @@
    "id": "yr",
    "source": "rcvd:yr",
    "per": "band",
-   "label": "Anno"
+   "label": "Anno",
+   "when": {
+    "my": "EU",
+    "his": "EU"
+   }
   }
  ],
  "notes": " Scambio: RS(T) + ultime due cifre dell'anno della prima licenza dell'operatore (Impostazioni › Stazione › Anno della prima licenza). Regolamento ufficiale aggiornato al 30.6.2026.",

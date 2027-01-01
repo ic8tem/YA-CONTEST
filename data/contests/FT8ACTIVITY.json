@@ -38,6 +38,17 @@
  },
  "points": [
   {
+   "when": {
+    "mode": [
+     "DIG"
+    ],
+    "band": [
+     "23cm"
+    ]
+   },
+   "points": 1
+  },
+  {
    "when": {},
    "points": 1
   }

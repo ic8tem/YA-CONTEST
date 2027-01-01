@@ -47,7 +47,8 @@ public class CqwwGreyAreasTests
     {
         var e = E("CQWWRTTY");
         Assert.Equal(new[] { "rst", "cqzone" }, e.FieldsFor("K1ABC/MM", new[] { "599", "8" }).Select(f => f.Kind));
-        var r = e.Score(new[] { Q("K1ABC/MM", "20", "599", "8") });
+        var q = Q("K1ABC/MM", "20", "599", "8"); q.Mode = Mode.RTTY;
+        var r = e.Score(new[] { q });
         Assert.Equal(1, r.Mults);   // solo la zona 8, né paese K né stato
     }
 

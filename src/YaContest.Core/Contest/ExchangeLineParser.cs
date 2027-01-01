@@ -40,6 +40,7 @@ public static class ExchangeLineParser
     static Cls ClassOf(ExchangeField f) => f.Kind switch
     {
         "rst" => Cls.Rst,
+        "ituzone" when f.Hq => Cls.Word,   // zona o sigla dell'associazione (IARU HF)
         "serial" or "cqzone" or "ituzone" or "number" or "year" => Cls.Number,
         "locator" or "locator4" => Cls.Locator,
         "iota" => Cls.Iota,
@@ -56,6 +57,7 @@ public static class ExchangeLineParser
             case "rst": return IsRst(t);
             case "serial": return t.Length <= 5 && t.All(char.IsDigit);
             case "cqzone": return t.Length <= 2 && int.TryParse(t, out var z) && z is >= 1 and <= 40;
+            case "ituzone" when f.Hq && t.Any(char.IsLetter): return t.Length <= 6 && !CallLike.IsMatch(t);
             case "ituzone": return t.Length <= 2 && int.TryParse(t, out var u) && u is >= 1 and <= 90;
             case "number": case "year": return t.Length <= 6 && t.All(char.IsDigit);
             case "locator": return t.Length is 6 or 8 && Geo.Locator.IsValid(t);

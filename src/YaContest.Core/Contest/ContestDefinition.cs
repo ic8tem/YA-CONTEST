@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using YaContest.Core.Model;
 
 namespace YaContest.Core.Contest;
 
@@ -26,6 +27,30 @@ public sealed class ContestDefinition
     public string When { get; set; } = "";
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
+
+    /// <summary>
+    /// Il contest prevede questo modo? SSB vale per tutta la fonia (FM e AM comprese); DIGI per tutti i digitali, e così un
+    /// elenco con RTTY se i punti parlano del gruppo «DIG» (QSO party: «digitale» è un modo solo); un QSO segnato solo DIGI va
+    /// bene dove c'è un modo digitale qualsiasi. Senza elenco di modi, nel log di stazione e nei QSO generici vanno bene tutti.
+    /// </summary>
+    public bool AllowsMode(Mode m)
+    {
+        if (Modes.Count == 0 || IsStationLog || Id is "DX" or "DXPEDITION") return true;
+        bool phone = m is Mode.SSB or Mode.FM or Mode.AM, digital = !phone && m != Mode.CW;
+        foreach (var x in Modes)
+            switch (x.ToUpperInvariant())
+            {
+                case "CW": if (m == Mode.CW) return true; break;
+                case "SSB" or "PH" or "USB" or "LSB": if (phone) return true; break;
+                case "FM" or "AM": if (x.Equals(m.ToString(), StringComparison.OrdinalIgnoreCase)) return true; break;
+                case "RTTY" or "PSK" or "FT8" or "FT4" or "MSK144" or "JT6M" or "FSK441":
+                    if (digital && (m == Mode.DIGI || x.Equals(m.ToString(), StringComparison.OrdinalIgnoreCase) || Points.Any(p => p.When.Mode?.Contains("DIG") == true))) return true;
+                    break;
+                default: if (digital) return true; break;
+            }
+        return false;
+    }
+
     /// <summary>band | bandmode | bandExactMode (PSK e RTTY distinti) | mode | contest | none (mai doppi: log di stazione)</summary>
     public string Dupe { get; set; } = "band";
     /// <summary>Se impostato, la stessa stazione si può rilavorare in ogni periodo di tanti minuti dall'inizio dell'ora (AGB: 15).</summary>
@@ -82,6 +107,8 @@ public sealed class ContestDefinition
     /// "sameCallArea"/"otherCallArea"; vuoto = elenco predefinito del motore (K, VE, VK, ZL, ZS, JA, BY, PY, UA9, UA0, UA).
     /// Volta RTTY: solo K, VE, VK, ZL, JA.</summary>
     public List<string> CallAreaCountries { get; set; } = new();
+    /// <summary>L'area è la prima cifra dopo le lettere del prefisso e non l'ultima, 0 se non c'è (SAC: SM100A = SM1, 7S3A = SM3).</summary>
+    public bool CallAreaFirstDigit { get; set; }
     /// <summary>Il resto del regolamento, oltre al punteggio: QSO non ammessi, tempi, categorie, segmenti, invio del log
     /// (docs/REGOLE-SCHEMA.md). Facoltativo: senza, il programma non fa questi controlli.</summary>
     public ContestRules? Rules { get; set; }
@@ -185,6 +212,30 @@ public sealed class ExchangeField
     /// e nei QSO da rivedere di File › Verifica del regolamento (UBA DX: sezione UBA non in elenco; SP DX RTTY: powiat).</summary>
     public bool ListWarnOnly { get; set; }
     public bool Optional { get; set; }
+    /// <summary>Sigle che in questo contest sono lo stesso moltiplicatore: sigla scritta → sigla che conta (ARRL DX: NL → NF).
+    /// Nel log resta quella scritta. Sta qui e non nell'elenco perché in altri contest le stesse sigle sono separate.</summary>
+    public Dictionary<string, string>? Same { get; set; }
+    /// <summary>Campo "ituzone" in cui le stazioni delle associazioni mandano la loro sigla invece della zona (IARU HF: DARC, AC, R1).</summary>
+    public bool Hq { get; set; }
+
+    /// <summary>Il valore ricevuto come conta per punti e moltiplicatori: sigle equivalenti riunite (<see cref="Same"/>), IOTA
+    /// nella forma ufficiale, numeri tagliati sciolti in zone, anni e numeri («T5» = 05), zone senza lo zero davanti («08» = 8).</summary>
+    public string Canonical(string? raw)
+    {
+        var v = (raw ?? "").Trim().ToUpperInvariant();
+        if (v.Length == 0) return v;
+        if (Same != null && Same.TryGetValue(v, out var same)) return same;
+        switch (Kind)
+        {
+            case "iota": return ScoringEngine.NormIota(v);
+            case "year": v = ScoringEngine.CutNumbers(v); return v.Length == 1 && char.IsDigit(v[0]) ? "0" + v : v;
+            case "number": return v.Any(char.IsDigit) ? ScoringEngine.CutNumbers(v) : v;
+            case "cqzone" or "ituzone":
+                // una sigla HQ di sole lettere resta tale, anche se fatta solo di N, T, O e A
+                return (!Hq || v.Any(char.IsDigit)) && int.TryParse(ScoringEngine.CutNumbers(v), out var z) ? z.ToString() : v;
+            default: return v;
+        }
+    }
 }
 
 public sealed class Condition

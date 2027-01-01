@@ -51,8 +51,8 @@ public sealed class MultWindow : Window
             var fid = rule.Source[5..];
             var f = s.Def.Rcvd.Values.SelectMany(l => l).FirstOrDefault(x => x.Id == fid);
             if (f?.Kind == "iota") iotaField = fid;
-            else if (f?.List is { } ln && _w.Lists.Has(ln))
-                all = _w.Lists.Codes(ln).Select(c => (c, _w.Lists.Name(ln, c))).ToList();
+            else if (f?.List is { } ln && _w.Lists.Has(ln))   // senza le sigle doppie (ARRL DX: NL conta come NF)
+                all = _w.Lists.Codes(ln).Where(c => f.Same?.ContainsKey(c) != true).Select(c => (c, _w.Lists.Name(ln, c))).ToList();
             else if (f?.Kind is "state" && UsStateMap.Map != null)
                 all = UsStateMap.Map.States.Select(x => (x.Code, x.Name)).ToList();
         }

@@ -32,7 +32,8 @@
    },
    {
     "id": "zone",
-    "kind": "text",
+    "kind": "ituzone",
+    "hq": true,
     "label": "Zona ITU / HQ"
    }
   ]
@@ -72,10 +73,12 @@
  "mults": [
   {
    "id": "zone",
-   "source": "rcvd:zone",
+   "source": "ituzone",
    "per": "band",
    "label": "Zona ITU",
-   "regex": "^[0-9]+$"
+   "when": {
+    "his": "!HQ"
+   }
   },
   {
    "id": "hq",

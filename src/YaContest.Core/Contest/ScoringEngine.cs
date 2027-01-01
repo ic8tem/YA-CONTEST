@@ -66,10 +66,12 @@ public sealed class ScoringEngine
     public StationInfo Me { get; }
     readonly CtyDat? _cty;
     readonly List<string> _myTypes;
+    readonly bool[] _modeOk;   // per ogni Mode: il contest lo prevede
 
     public ScoringEngine(ContestDefinition def, StationInfo me, CtyDat? cty)
     {
         Def = def; Me = me; _cty = cty;
+        _modeOk = Enum.GetValues<Mode>().Select(def.AllowsMode).ToArray();
         if (cty != null && !string.IsNullOrEmpty(me.Call))
         {
             var m = cty.Lookup(me.Call);
@@ -131,8 +133,7 @@ public sealed class ScoringEngine
             if (t.Field != null && fields != null)
             {
                 int i = fields.ToList().FindIndex(f => f.Id == t.Field);
-                var v = i >= 0 && i < rcvd.Length ? rcvd[i] ?? "" : "";
-                if (i >= 0 && fields[i].Kind == "iota" && v.Length > 0) v = NormIota(v);   // "EU5" scritto a mano = EU-005: è un'isola
+                var v = i >= 0 && i < rcvd.Length ? fields[i].Canonical(rcvd[i]) : "";   // "EU5" scritto a mano = EU-005: è un'isola
                 ok = ok || (t.Regex != null ? Rx(t.Regex).IsMatch(v) : v.Length > 0);
             }
             if (ok) res.Add(name);
@@ -176,8 +177,10 @@ public sealed class ScoringEngine
         // zone dallo scambio, se presenti
         for (int i = 0; i < fields.Count && i < q.RcvdExch.Length; i++)
         {
-            if (fields[i].Kind == "cqzone" && int.TryParse(q.RcvdExch[i], out var z)) q.CqZone = z;
-            if (fields[i].Kind == "ituzone" && int.TryParse(q.RcvdExch[i], out var z2)) q.ItuZone = z2;
+            // una zona che non esiste (128) non vale come moltiplicatore e non diventa quella di cty.dat
+            if (fields[i].Kind is not ("cqzone" or "ituzone") || !int.TryParse(fields[i].Canonical(q.RcvdExch[i]), out var z)) continue;
+            if (fields[i].Kind == "cqzone") q.CqZone = z is >= 1 and <= 40 ? z : 0;
+            else q.ItuZone = z is >= 1 and <= 90 ? z : 0;
         }
         if (zoneOnly) q.Continent = CqZoneContinent(q.CqZone);   // punti dal luogo: il continente della zona ricevuta
         return new Ctx(q, his, m, fields);
@@ -255,10 +258,7 @@ public sealed class ScoringEngine
     {
         for (int i = 0; i < x.Fields.Count; i++)
             if (x.Fields[i].Id == id || x.Fields[i].Kind == id)
-            {
-                var v = i < x.Q.RcvdExch.Length ? x.Q.RcvdExch[i].Trim().ToUpperInvariant() : "";
-                return x.Fields[i].Kind == "iota" ? NormIota(v) : v;
-            }
+                return i < x.Q.RcvdExch.Length ? x.Fields[i].Canonical(x.Q.RcvdExch[i]) : "";
         return "";
     }
 
@@ -484,6 +484,14 @@ public sealed class ScoringEngine
         var parts = fullCall.Split('/');
         foreach (var p in parts.Skip(1)) if (p.Length == 1 && char.IsDigit(p[0])) return c + p;
         var wpx = Geo.Wpx.Prefix(fullCall);
+        if (Def.CallAreaFirstDigit)
+        {
+            // la cifra iniziale di 7S, 8S, 5P fa parte della sigla del paese, non è l'area
+            int i = 0;
+            while (i < wpx.Length && char.IsDigit(wpx[i])) i++;
+            while (i < wpx.Length && !char.IsDigit(wpx[i])) i++;
+            return c + (i < wpx.Length ? wpx[i] : '0');
+        }
         var d = wpx.LastOrDefault(char.IsDigit);
         if (d == default) d = CtyDat.EffectiveCall(fullCall).FirstOrDefault(char.IsDigit);
         return d == default ? c : c + d;
@@ -629,6 +637,8 @@ public sealed class ScoringEngine
         var x = Prepare(q);
         // X-QSO: non conta e non occupa il posto del QSO buono (la stazione si può rilavorare)
         if (q.XQso) { q.IsDupe = false; q.Points = 0; return; }
+        // modo che il contest non prevede: resta fra i QSO ma vale 0 e non occupa il posto del QSO buono
+        if (!_modeOk[(int)q.Mode]) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
         if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
         st.Qsos++;
@@ -646,7 +656,7 @@ public sealed class ScoringEngine
         long hour = q.TimeUtc.Ticks / TimeSpan.TicksPerHour; st.ByHour[hour] = st.ByHour.GetValueOrDefault(hour) + pts;
         // un QSO a 0 punti (es. UA/EW nello SP DX RTTY) non vale nemmeno come continente
         if (pts > 0 && !string.IsNullOrEmpty(q.Continent)) st.Continents.Add(q.Continent);
-        if (!st.ByBand.TryGetValue(q.Band, out var bs)) st.ByBand[q.Band] = bs = new BandScore { Band = q.Band };
+        var bs = Row(st, q.Band);
         bs.Qsos++; bs.Points += pts;
         var mcat = ModeGroup(q.Mode); var mc = st.ByModeCat.GetValueOrDefault(mcat); st.ByModeCat[mcat] = (mc.Pts + pts, mc.Mults);
         foreach (var (r, v) in MultValues(x))
@@ -679,6 +689,14 @@ public sealed class ScoringEngine
         }
         if (q.DistanceKm > st.OdxKm) { st.OdxKm = q.DistanceKm; st.OdxCall = q.Call; }
     }
+
+    static BandScore Row(ScoreState st, string band) => st.ByBand.TryGetValue(band, out var b) ? b : st.ByBand[band] = new BandScore { Band = band };
+
+    /// <summary>Il QSO conta per doppi e moltiplicatori: non è un X-QSO ed è in un modo del contest.</summary>
+    bool Scored(Qso q) => q.Counts && _modeOk[(int)q.Mode];
+
+    /// <summary>Avviso per un modo che il contest non prevede («SSB non previsto da questo contest: 0 punti»), o null.</summary>
+    public string? ModeWarning(Mode m) => _modeOk[(int)m] ? null : $"{m} non previsto da questo contest: 0 punti";
 
     /// <summary>Risultato dallo stato (copiato: lo stato continua a cambiare con i QSO successivi).</summary>
     ScoreResult Finish(ScoreState st, IEnumerable<Qtc>? qtcs)
@@ -846,7 +864,8 @@ public sealed class ScoringEngine
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
-        if (ForbiddenReason(candidate) is { } why) ev.RuleWarnings.Add(why);
+        bool ok = _modeOk[(int)candidate.Mode];
+        if ((ForbiddenReason(candidate) ?? ModeWarning(candidate.Mode)) is { } why) ev.RuleWarnings.Add(why);
         if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
         if (CautionFor(candidate) is { } caution) ev.RuleWarnings.Add(caution);
         if (BandPauseWarning(candidate, log) is { } pause) ev.RuleWarnings.Add(pause);
@@ -859,8 +878,8 @@ public sealed class ScoringEngine
         // doppi e moltiplicatori già fatti: dallo stato dell'ultimo Score se vale per questo log (niente rilettura
         // del log a ogni tasto, a ogni spot del cluster), altrimenti dal log
         var st = StateFor(log);
-        var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(q => q.Counts).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
-        ev.IsDupe = dupeKeys.Contains(DupeKey(candidate));
+        var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(Scored).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
+        ev.IsDupe = ok && dupeKeys.Contains(DupeKey(candidate));
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
         foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
@@ -872,7 +891,7 @@ public sealed class ScoringEngine
             if (taken == null)
             {
                 taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var q in log.Where(q => q.Counts))
+                foreach (var q in log.Where(Scored))
                 {
                     var y = Prepare(q);
                     foreach (var b in Def.Bonuses)
@@ -886,7 +905,7 @@ public sealed class ScoringEngine
                 if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && !taken.Contains($"{b.Label}|{v}")) evPts += bonus;
             }
         }
-        ev.Points = ev.IsDupe ? 0 : evPts;
+        ev.Points = ev.IsDupe || !ok ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         loc = IaruLocator(loc, candidate.Band);
@@ -900,7 +919,7 @@ public sealed class ScoringEngine
         var have = st?.Mults ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var extraBands = st?.ExtraBands ?? new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
         if (st == null)
-        foreach (var q in log.Where(q => q.Counts))
+        foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
             foreach (var (r, v) in MultValues(qx))
@@ -914,7 +933,7 @@ public sealed class ScoringEngine
             }
         }
         Prepare(candidate);
-        if (!ev.IsDupe)
+        if (ok && !ev.IsDupe)
             foreach (var (r, v) in MultValues(x))
             {
                 if (!have.Contains(MultKey(r, candidate, v)))
@@ -932,6 +951,7 @@ public sealed class ScoringEngine
         // stato per ciascuna banda del contest
         foreach (var b in Def.Bands)
         {
+            if (!ok) { ev.BandStatus[b] = ""; continue; }
             var probe = new Qso { Call = candidate.Call, Band = b, Mode = candidate.Mode, RcvdExch = candidate.RcvdExch, TimeUtc = candidate.TimeUtc };
             var px = Prepare(probe);
             if (dupeKeys.Contains(DupeKey(probe))) { ev.BandStatus[b] = "dupe"; continue; }
@@ -994,7 +1014,7 @@ public sealed class ScoringEngine
         var st = StateFor(log);
         if (st != null) return st.Mults;
         var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in log.Where(q => q.Counts))
+        foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
             foreach (var (r, v) in MultValues(qx)) have.Add(MultKey(r, q, v));
@@ -1006,6 +1026,7 @@ public sealed class ScoringEngine
     /// <summary>Moltiplicatori che un QSO porta (tipo, valore), anche se non nuovi: per la tabella per banda e per modo.</summary>
     public List<(string Id, string Label, string Value)> MultValuesOf(Qso q)
     {
+        if (!_modeOk[(int)q.Mode]) return new();
         var x = Prepare(q);
         return MultValues(x).Where(t => t.Value.Length > 0)
             .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();

@@ -47,7 +47,7 @@ public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, error, qtc, qtcsync.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
 public static class PeerProtocol
@@ -60,7 +60,7 @@ public static class PeerProtocol
     public const string StopCq = "stopcq";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
+        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
 
     public sealed class Envelope
     {
@@ -108,6 +108,8 @@ public static class PeerProtocol
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
     public sealed class ErrorBody { public string Text { get; set; } = ""; }
     public sealed class Empty { }
+    /// <summary>Ping e pong con le ore per confrontare gli orologi: T1 partenza del ping, T2 suo arrivo, T3 partenza del pong. Un ping senza T1 viene da una versione vecchia.</summary>
+    public sealed class ClockBody { public DateTime? T1 { get; set; } public DateTime? T2 { get; set; } public DateTime? T3 { get; set; } }
 
     static string MacOf(string secret, Envelope e)
     {

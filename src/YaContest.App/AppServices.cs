@@ -2194,6 +2194,7 @@ public sealed partial class AppServices : IDisposable
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => NetMessage(link, m));
+            link.ClockSample += PeerClockSample;
             WatchNetwork(link);
             StartQtcShare(link, session);
             if (_linkFile != null) Safe(() => log.Save(_linkFile));

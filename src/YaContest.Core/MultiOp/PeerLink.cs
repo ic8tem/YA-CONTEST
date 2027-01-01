@@ -44,6 +44,8 @@ public sealed class PeerLinkOptions
     /// <summary>Se il master non risponde, la trasmissione è permessa (con avviso) invece di essere bloccata.</summary>
     public bool FailOpenWhenDisconnected { get; set; } = true;
     public TimeSpan PingInterval { get; set; } = TimeSpan.FromSeconds(3);
+    /// <summary>Ora del PC mandata agli altri per il confronto degli orologi.</summary>
+    public Func<DateTime> Clock { get; set; } = () => DateTime.UtcNow;
     public TimeSpan PeerTimeout { get; set; } = TimeSpan.FromSeconds(12);
     public TimeSpan ReconnectMinDelay { get; set; } = TimeSpan.FromSeconds(1);
     public TimeSpan ReconnectMaxDelay { get; set; } = TimeSpan.FromSeconds(30);
@@ -114,6 +116,8 @@ public sealed class PeerLink : IDisposable
     /// <summary>QTC aggiunto, corretto o cancellato da un'altra istanza (il suo Gid): vedi <see cref="QtcShare"/>.</summary>
     public event Action<string>? QtcChanged;
     public event Action<PeerChatMessage>? ChatReceived;
+    /// <summary>Ora di un'altra postazione a confronto: nome, T1 (di qui), T2 e T3 (di là), T4 (di qui).</summary>
+    public event Action<string, DateTime, DateTime, DateTime, DateTime>? ClockSample;
     /// <summary>Nuovo stato di una stazione (banda, modo, trasmissione...).</summary>
     public event Action<StationStatus>? StatusReceived;
     /// <summary>Cambia l'elenco delle stazioni collegate.</summary>
@@ -528,7 +532,7 @@ public sealed class PeerLink : IDisposable
             foreach (var c in all)
             {
                 if (DateTime.UtcNow - c.LastRxUtc > Options.PeerTimeout) { c.Dispose(); continue; }   // il ciclo del client se ne accorge
-                _ = c.SendAsync(PeerProtocol.Ping, new PeerProtocol.Empty());
+                _ = c.SendAsync(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() });
             }
         }
     }
@@ -586,6 +590,7 @@ public sealed class PeerLink : IDisposable
                 var e = await conn.ReadAsync(ct).ConfigureAwait(false);
                 if (e == null) break;
                 Interlock.Renew(station);
+                if (await ClockAsync(conn, station, e).ConfigureAwait(false)) continue;
                 await HandleFromClientAsync(conn, station, e).ConfigureAwait(false);
             }
         }
@@ -620,6 +625,18 @@ public sealed class PeerLink : IDisposable
     {
         if (!old.IsOpen || DateTime.UtcNow - old.LastRxUtc > Options.PeerTimeout) return false;   // quella di prima è morta: si prende il suo posto
         return old.Instance != null && now.Instance != null ? old.Instance != now.Instance : old.Address != now.Address;   // versioni vecchie: dall'indirizzo
+    }
+
+    /// <summary>Ping: si risponde subito con le ore. Pong: si segna il confronto. Falso = altro messaggio.</summary>
+    async Task<bool> ClockAsync(PeerConnection conn, string station, PeerProtocol.Envelope e)
+    {
+        if (e.T is not (PeerProtocol.Ping or PeerProtocol.Pong)) return false;
+        var now = Options.Clock();
+        if (e.Body<PeerProtocol.ClockBody>() is not { T1: { } t1 } b) return true;   // versione vecchia: solo «sono vivo»
+        if (e.T == PeerProtocol.Ping) await conn.SendAsync(PeerProtocol.Pong, new PeerProtocol.ClockBody { T1 = t1, T2 = now, T3 = Options.Clock() }).ConfigureAwait(false);
+        else if (b is { T2: { } t2, T3: { } t3 } && station.Length > 0)
+            try { ClockSample?.Invoke(station, t1, t2, t3, now); } catch (Exception) { /* chi ascolta non deve far cadere il collegamento */ }
+        return true;
     }
 
     async Task HandleFromClientAsync(PeerConnection conn, string station, PeerProtocol.Envelope e)
@@ -766,7 +783,7 @@ public sealed class PeerLink : IDisposable
             {
                 try { await Task.Delay(Options.PingInterval, pingCts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
                 if (DateTime.UtcNow - conn.LastRxUtc > Options.PeerTimeout) { SetState("Master muto: riconnessione"); conn.Dispose(); return; }
-                await conn.SendAsync(PeerProtocol.Ping, new PeerProtocol.Empty()).ConfigureAwait(false);
+                await conn.SendAsync(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() }).ConfigureAwait(false);
             }
         });
         try
@@ -775,6 +792,7 @@ public sealed class PeerLink : IDisposable
             {
                 var e = await conn.ReadAsync(ct).ConfigureAwait(false);
                 if (e == null) break;
+                if (await ClockAsync(conn, _masterStation, e).ConfigureAwait(false)) continue;
                 switch (e.T)
                 {
                     case PeerProtocol.Welcome:

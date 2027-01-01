@@ -21,6 +21,7 @@ public sealed partial class AppServices
     public void RttyLiveType(string text)
     {
         if (text.Length == 0 || TypingBanned()) return;
+        _txLimit.Touch(DateTime.UtcNow);
         lock (_liveText) { _liveText.Append(text); _liveLast = Environment.TickCount64; }
         if (_live) return;
         _live = true;

@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Linguetta «Tropo»: indice tropo delle prossime 72 ore verso i paesi principali (mappe Hepburn e F5LEN lette con il
-// motore di LIVETROPOVHF di IC8TEM), rosa delle direzioni, antenna e bande consigliate.
+// motore di LIVETROPOVHF di IC8TEM, oppure previsione propria dal GFS, dallo stesso programma), rosa delle direzioni, antenna e bande consigliate.
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -15,6 +15,7 @@ namespace YaContest.Vhf.Tools;
 public sealed partial class VhfTools
 {
     readonly TropoIndex _tropo = new();
+    readonly OwnForecast _own = new();
     readonly HttpClient _http = NewHttp();
     CancellationTokenSource? _tropoCts;
     bool _tropoBusy;
@@ -27,6 +28,13 @@ public sealed partial class VhfTools
     ComboBox _tropoHour = null!;
     TropoDirection? _tropoSel;
     Button _tropoRotate = null!, _ltOpen = null!;
+    ComboBox _tropoSrc = null!;
+    TextBlock _tropoCredit = null!;
+    bool _tropoSrcSync, _tropoAgain;
+    string _tropoBusySrc = "";
+    // indice per direzione già calcolato (TropoIndexAt): vale per la stessa sorgente, gli stessi dati, lo stesso posto e la stessa ora
+    readonly Dictionary<(int Az, int Km), double> _tropoAt = new();
+    (string Src, int Ver, string Loc, DateTime Hour) _tropoAtKey;
 
     static HttpClient NewHttp()
     {
@@ -41,6 +49,46 @@ public sealed partial class VhfTools
 
     bool RegionOn(TropoRegion r) => _s.TropoRegions.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Contains(r.Key);
 
+    /// <summary>Sorgenti dell'indice, con il nome mostrato (anche nelle impostazioni).</summary>
+    internal static readonly (string Key, string Label)[] TropoSourceItems = { ("media", "media delle due"), ("hepburn", "Hepburn"), ("f5len", "F5LEN"), (OwnSource, "propria (GFS)") };
+    internal const string OwnSource = "propria";
+    /// <summary>Le due sorgenti usano dati diversi: la previsione propria da una parte, le stesse mappe per tutte le altre.</summary>
+    internal static bool OtherData(string a, string b) => (a == OwnSource) != (b == OwnSource);
+
+    bool OwnReady => _s.TropoSource == OwnSource && _own.Covers(MyLoc, DateTime.UtcNow);
+    /// <summary>Sorgente usata davvero: con la propria non disponibile si ripiega sulle mappe, se ci sono.</summary>
+    string TropoSourceNow => _s.TropoSource != OwnSource ? _s.TropoSource : OwnReady ? OwnSource : "media";
+    bool TropoReady => OwnReady || _tropo.HasData;
+
+    const string NoLocator = "Indice tropo: manca il locatore della stazione in YA-CONTEST";
+    string TropoStatusText() => _s.TropoSource != OwnSource ? _tropo.Status : !LocOk(MyLoc) ? NoLocator
+        : OwnReady || !_tropo.HasData || _tropoBusy ? _own.Status : _own.Status + " — uso le mappe Hepburn e F5LEN";
+
+    void PickTropoSource()
+    {
+        if (_tropoSrcSync || _tropoSrc.SelectedIndex < 0 || TropoSourceItems[_tropoSrc.SelectedIndex].Key is var k && k == _s.TropoSource) return;
+        _s.TropoSource = TropoSourceItems[_tropoSrc.SelectedIndex].Key;
+        _s.Save();
+        if (TropoReady) { _tropoStatus.Text = TropoStatusText(); RecomputeTropo(); }
+        bool fresh = _s.TropoSource != OwnSource && _tropo.HasData && DateTime.UtcNow - _tropo.LastUpdateUtc <= TimeSpan.FromHours(TropoIndex.RefreshHours);
+        SyncTropoSource();
+        if (!fresh || _tropoBusy) _ = RefreshTropoAsync(false, reload: true);
+    }
+
+    /// <summary>Casella della sorgente e crediti in pari con le impostazioni.</summary>
+    void SyncTropoSource()
+    {
+        _tropoSrcSync = true;
+        _tropoSrc.SelectedIndex = Math.Max(0, Array.FindIndex(TropoSourceItems, x => x.Key == _s.TropoSource));
+        _tropoSrcSync = false;
+        _tropoCredit.Text = _s.TropoSource == OwnSource ? OwnCredit : MapCredit;
+    }
+
+    const string MapCredit = "Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). " +
+                             "Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.";
+    const string OwnCredit = "Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. " +
+                             "Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.";
+
     Control BuildTropo()
     {
         _tropo.RegionEnabled = RegionOn;
@@ -49,22 +97,25 @@ public sealed partial class VhfTools
         _tropoBest = T("", Gold); _tropoBest.FontWeight = FontWeight.SemiBold;
         var refresh = new Button { Content = "Aggiorna" };
         refresh.Click += (_, _) => _ = RefreshTropoAsync(true);
+        _tropoSrc = new ComboBox { ItemsSource = TropoSourceItems.Select(x => x.Label).ToList(), MinWidth = 150 };
+        ToolTip.SetTip(_tropoSrc, "Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS");
+        _tropoSrc.SelectionChanged += (_, _) => PickTropoSource();
         _tropoHour = new ComboBox { MinWidth = 170 };
         _tropoHour.SelectionChanged += (_, _) => { if (_tropoHour.SelectedIndex >= 0) { _tropoStep = _tropoHour.SelectedIndex; RenderTropo(); } };
         _tropoRotate = new Button { Content = "Gira il rotore", IsEnabled = false };
-        _tropoRotate.Click += (_, _) => { if (_tropoSel != null) _link.Rotor(_tropoSel.AzDeg); };
+        _tropoRotate.Click += (_, _) => { if (_tropoSel == null) return; PauseTour(); _link.Rotor(_tropoSel.AzDeg); };
         _ltOpen = new Button { Content = "Apri LIVETROPOVHF" };
         ToolTip.SetTip(_ltOpen, "Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)");
         _ltOpen.Click += (_, _) => LaunchLiveTropo();
-        var bar = new WrapPanel { Children = { refresh, new TextBlock { Text = "  Ora:", VerticalAlignment = VerticalAlignment.Center, Foreground = Muted }, _tropoHour, _tropoRotate, _ltOpen } };
+        var bar = new WrapPanel { Children = { refresh, _tropoSrc, new TextBlock { Text = "  Ora:", VerticalAlignment = VerticalAlignment.Center, Foreground = Muted }, _tropoHour, _tropoRotate, _ltOpen } };
         foreach (var c in bar.Children) c.Margin = new Thickness(0, 0, 6, 4);
 
-        _rose = new TropoRose { Width = 300, Height = 300, VerticalAlignment = VerticalAlignment.Top };
+        _rose = new TropoRose { Width = 300, MaxHeight = 300 };   // con poco spazio si rimpicciolisce, senza coprire le scritte sotto
         _rose.Picked += d => SelectTropoDir(d);
         _tropoGrid = new Grid();
-        var credit = T("Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). " +
-                       "Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.", Muted);
+        var credit = _tropoCredit = T(MapCredit, Muted);
         credit.FontSize = 11;
+        SyncTropoSource();
         var top = new StackPanel { Spacing = 2, Children = { bar, _tropoStatus, _tropoBest } };
         var body = new DockPanel();
         DockPanel.SetDock(_rose, Dock.Left); body.Children.Add(_rose);
@@ -73,7 +124,11 @@ public sealed partial class VhfTools
         DockPanel.SetDock(top, Dock.Top); dp.Children.Add(top);
         DockPanel.SetDock(credit, Dock.Bottom); dp.Children.Add(credit);
         dp.Children.Add(body);
-        _tropo.Changed += () => Dispatcher.UIThread.Post(() => _tropoStatus.Text = _tropo.Status);
+        void ShowStatus() => Dispatcher.UIThread.Post(() => _tropoStatus.Text = TropoStatusText());
+        _tropo.Changed += ShowStatus;
+        _own.Changed += ShowStatus;
+        // la previsione propria ha bisogno del locatore: parte appena YA-CONTEST lo manda (o se cambia zona)
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false); });
         return dp;
     }
 
@@ -98,18 +153,35 @@ public sealed partial class VhfTools
     }
 
     /// <summary>
+    /// Previsione propria (se è la sorgente scelta): griglia salvata, poi scaricamento se è uscita una corsa GFS nuova.
     /// Mappe: prima quelle recenti di un LIVETROPOVHF installato, poi quelle salvate dal modulo (meno di 6 ore), poi
     /// (se permesso) si scaricano. <paramref name="force"/> = pulsante «Aggiorna».
     /// </summary>
     async Task RefreshTropoAsync(bool force, bool reload = false)
     {
-        if (_tropoBusy) return;
-        bool stale = !_tropo.HasData || DateTime.UtcNow - _tropo.LastUpdateUtc > TimeSpan.FromHours(TropoIndex.RefreshHours);
+        if (_tropoBusy)
+        {
+            // da mappe a propria (o viceversa) a metà di uno scaricamento: si interrompe e si riparte. Fra media, Hepburn e
+            // F5LEN le mappe sono le stesse: si va avanti e alla fine si ricalcola
+            if (OtherData(_tropoBusySrc, _s.TropoSource)) { _tropoAgain = true; _tropoCts?.Cancel(); }
+            return;
+        }
+        SyncTropoSource();
+        bool own = _s.TropoSource == OwnSource;
+        bool stale = own ? _own.NeedsUpdate(MyLoc, DateTime.UtcNow)
+            : !_tropo.HasData || DateTime.UtcNow - _tropo.LastUpdateUtc > TimeSpan.FromHours(TropoIndex.RefreshHours);
         if (!force && !reload && !stale) return;
-        _tropoBusy = true;
+        _tropoBusy = true; _tropoBusySrc = _s.TropoSource; _tropoAgain = false;
         try
         {
             var lt = LiveTropoData();
+            if (own)
+            {
+                // senza la propria restano le mappe già sul disco, mai scaricate apposta
+                if (!await RefreshOwnAsync(lt) && !_tropo.HasData && !await Task.Run(() => lt != null && _tropo.LoadLiveTropo(lt, 72)))
+                    await Task.Run(() => _tropo.LoadCache(TropoCacheDir));
+                return;
+            }
             bool ok = false;
             if (!force)
             {
@@ -127,21 +199,68 @@ public sealed partial class VhfTools
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { _tropoStatus.Text = "Indice tropo: " + ex.Message; }
-        finally { _tropoBusy = false; }
-        if (_tropo.HasData) RecomputeTropo();
+        finally
+        {
+            _tropoBusy = false;
+            if (own && !_tropoAgain) _tropoStatus.Text = TropoStatusText();
+            if (_tropoAgain) { _tropoAgain = false; _ = RefreshTropoAsync(force && !OtherData(_tropoBusySrc, _s.TropoSource), reload: true); }   // «Aggiorna» vale solo per gli stessi dati
+            else if (TropoReady) RecomputeTropo();
+            else { _tropoDirs = new(); _tropoSel = null; _tropoRotate.IsEnabled = false; RenderTropo(); }   // niente valori di un'altra sorgente
+        }
+    }
+
+    /// <summary>Previsione propria: mostra subito la griglia salvata, poi scarica se serve (circa un minuto e mezzo, fuori dal thread della finestra).</summary>
+    async Task<bool> RefreshOwnAsync(string? liveTropo)
+    {
+        var loc = MyLoc;
+        if (!LocOk(loc)) { _tropoStatus.Text = NoLocator; return false; }
+        _tropoCts?.Cancel(); _tropoCts = new CancellationTokenSource();
+        var ct = _tropoCts.Token;
+        // climatologia ITU-R P.453 dei condotti: solo se l'utente l'ha scaricata con LIVETROPOVHF (o messa in tropo/P453)
+        var p453 = new[] { liveTropo ?? "", TropoCacheDir }.Where(d => d.Length > 0).Select(d => Path.Combine(d, "P453")).FirstOrDefault(Directory.Exists);
+        await Task.Run(() => { P453.Use(p453); if (!_own.Covers(loc, DateTime.UtcNow)) _own.LoadCache(TropoCacheDir, loc); });
+        if (OwnReady) RecomputeTropo();
+        using var http = NewHttp();
+        http.Timeout = TimeSpan.FromSeconds(90);   // il singolo ritaglio ha il suo limite di 60 s
+        return await Task.Run(() => _own.UpdateAsync(http, TropoCacheDir, loc, ct));
+    }
+
+    double TropoValue(string src, double lat, double lon, DateTime utc) => src == OwnSource ? _own.Value(lat, lon, utc) : _tropo.Value(src, lat, lon, utc);
+
+    /// <summary>
+    /// Indice tropo medio adesso lungo una direzione, fino a <paramref name="km"/> (NaN senza dati). Il valore si calcola una
+    /// volta per sorgente, dati, posto e ora: chiamarlo per tutto il giro ogni pochi secondi non costa niente.
+    /// </summary>
+    internal double TropoIndexAt(double azDeg, double km)
+    {
+        var loc = MyLoc;
+        if (!LocOk(loc) || !TropoReady || double.IsNaN(azDeg) || !(km > 0)) return double.NaN;
+        var now = DateTime.UtcNow;
+        var hour = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0, DateTimeKind.Utc);
+        var src = TropoSourceNow;
+        lock (_tropoAt)
+        {
+            var key = (src, src == OwnSource ? _own.Version : _tropo.Version, loc, hour);
+            if (key != _tropoAtKey || _tropoAt.Count > 4096) { _tropoAt.Clear(); _tropoAtKey = key; }
+            var k = ((int)Math.Round((azDeg % 360 + 360) % 360), (int)Math.Round(Math.Min(km, TropoOutlook.MaxKm)));
+            if (!_tropoAt.TryGetValue(k, out var v))
+                _tropoAt[k] = v = TropoOutlook.Along((la, lo) => TropoValue(src, la, lo, hour), Geo.FromLocator(loc), k.Item1, Math.Max(25, k.Item2), hour).Mean;
+            return v;
+        }
     }
 
     void RecomputeTropo()
     {
-        if (!LocOk(MyLoc)) { _tropoStatus.Text = "Indice tropo: manca il locatore della stazione in YA-CONTEST"; return; }
+        if (!LocOk(MyLoc)) { _tropoStatus.Text = NoLocator; return; }
         var me = Geo.FromLocator(MyLoc);
         var steps = TropoOutlook.Steps(DateTime.UtcNow);
-        var src = _s.TropoSource;
-        _ = Task.Run(() => TropoOutlook.Directions((la, lo, t) => _tropo.Value(src, la, lo, t), me, steps)).ContinueWith(t =>
+        var src = TropoSourceNow;
+        _ = Task.Run(() => TropoOutlook.Directions((la, lo, t) => TropoValue(src, la, lo, t), me, steps)).ContinueWith(t =>
         {
             if (t.IsFaulted) return;
             Dispatcher.UIThread.Post(() =>
             {
+                if (src != TropoSourceNow) return;   // sorgente cambiata nel frattempo
                 _tropoDirs = t.Result; _tropoSteps = steps;
                 _tropoHour.ItemsSource = steps.Select((s, i) => i == 0 ? $"adesso ({s:dd/MM HH}Z)" : $"+{(s - steps[0]).TotalHours:0} h ({s:ddd dd HH}Z)").ToList();
                 _tropoHour.SelectedIndex = Math.Min(_tropoStep, steps.Count - 1);
@@ -212,7 +331,7 @@ public sealed partial class VhfTools
         if (_tropoDirs.Count == 0)
         {
             g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            Cell(1, 0, _tropo.HasData ? "Nessuna direzione coperta dalle mappe scelte." : "Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).", fg: Muted);
+            Cell(1, 0, TropoReady ? "Nessuna direzione coperta dalle mappe scelte." : _s.TropoSource == OwnSource ? "Nessuna previsione: premi «Aggiorna»." : "Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).", fg: Muted);
             Grid.SetColumnSpan(g.Children[^1], nc);
         }
     }

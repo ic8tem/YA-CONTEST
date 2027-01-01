@@ -60,7 +60,7 @@ public class PanadapterLinkTests
     public void Etichette_dal_principale_e_skimmer_verso_il_principale()
     {
         var ps = new VhfLinkPanSpots { Band = "2" };
-        ps.Spots.Add(new VhfLinkPanSpot { FreqKHz = 144300, Call = "S51DX", Spotter = "IK3QAR", Status = "molt.", TimeUtc = DateTime.UtcNow });
+        ps.Spots.Add(new VhfLinkPanSpot { FreqKHz = 144300, Call = "S51DX", Spotter = "IK3QAR", Status = "molt.", WidthKHz = 2.4, TimeUtc = DateTime.UtcNow });
         ps.Spots.Add(new VhfLinkPanSpot { FreqKHz = 144370, Call = "9A2AA", Spotter = "ON4KST JN95", Kst = true, Text = "QRV 144.370", Status = "nuovo" });
         ps.Spots.Add(new VhfLinkPanSpot { FreqKHz = 144412.5, Call = "IQ8BB/B", Spotter = "SKM JN70MF", Source = "beacon", Status = "beacon" });
         ps.Spots.Add(new VhfLinkPanSpot { FreqKHz = 145500, Call = "IK1ABC", Source = "skim" });
@@ -74,7 +74,7 @@ public class PanadapterLinkTests
 
         var l = VhfPanadapter.ToLabels(link.PanSpots, 144000, 144500);
         Assert.Equal(3, l.Count);   // 145,500 fuori dalla banda ricevuta
-        Assert.Equal("molt.", l.Single(x => x.Call == "S51DX").Status);
+        Assert.Equal("molt.", l.Single(x => x.Call == "S51DX").Status); Assert.Equal(2.4, l.Single(x => x.Call == "S51DX").WidthKHz);
         Assert.True(l.Single(x => x.Call == "9A2AA").Kst);
         Assert.Equal("QRV 144.370", l.Single(x => x.Call == "9A2AA").Text);
         var b = l.Single(x => x.Call == "IQ8BB/B");

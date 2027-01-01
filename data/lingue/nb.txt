@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	Radioen var blitt stående i AM: satt
 IOTA ({0} gruppi)	IOTA ({0} grupper)
 {0} — elenco IOTA assente (groups.json)	{0} — IOTA-liste mangler (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	IOTA-liste mangler: last ned groups.json og dxcc_matches_one_iota.json fra iota-world.org (Downloads) og legg dem i {0} — Innstillinger › Databaser
+Nessun rotore configurato	Ingen rotor konfigurert
+Luna: serve il locatore della stazione	Månen: stasjonens lokator trengs
+Inseguo la Luna: STOP per smettere	Følger Månen: STOP for å slutte
+Inseguo la Luna solo in azimut: STOP per smettere	Følger Månen bare i asimut: STOP for å slutte
+Luna: inseguimento spento	Månen: følging avslått
+Luna {0}° / {1}°	Månen {0}° / {1}°
+Luna bassa fino alle {0}Z	Månen står lavt til {0}Z
+Luna bassa	Månen står lavt
+Rotore {0}: la Luna è in un settore vietato	Rotor {0}: Månen er i en forbudt sektor
+Rotore {0}: la Luna è fuori dalla corsa	Rotor {0}: Månen er utenfor dreieområdet
+Vento forte nelle prossime ore: {0} km/h da {1}°	Sterk vind de neste timene: {0} km/t fra {1}°
+Vento forte: {0} km/h da {1}°	Sterk vind: {0} km/t fra {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	Vind {0} km/t: antennen i vindretningen, {1}°
 fine	slutt
 pausa	pause
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: 2 minutter igjen, deretter {1} pause
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	Rotor {0}: stoppet, posisjonen har ikke endret seg på {1} sekunder. Sjekk motor, brems og antenne
 Rotore {0}: non si muove, ripeto il comando	Rotor {0}: beveger seg ikke, jeg gjentar kommandoen
 Rotore {0}: fermato, gira da più di {1} secondi	Rotor {0}: stoppet, har dreid i mer enn {1} sekunder
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	Rotor {0}: stoppet, dreide motsatt vei av det som ble bedt om
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	Rotor {0}: {1}° ligger i en forbudt sektor, eller veien dit går gjennom den
 Rotore {0}: {1}° è fuori dalla corsa	Rotor {0}: {1}° ligger utenfor dreieområdet
-Nessun rotore configurato	Ingen rotor konfigurert
+Nessun rotore in elevazione su questa banda	Ingen elevasjonsrotor på dette båndet
+Rotore → {0}° / {1}°	Rotor → {0}° / {1}°
 Rotore → {0}°	Rotor → {0}°
+Giro libero orario: STOP per fermare	Fri dreiing med klokken: STOP for å stoppe
+Giro libero antiorario: STOP per fermare	Fri dreiing mot klokken: STOP for å stoppe
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	Fri dreiing: rotoren sier ikke hvor den står, eller dreieområdet tar slutt den veien
+Rotore {0}: non dice dov'è, i passi non si possono fare	Rotor {0}: oppgir ikke hvor den står, trinnene kan ikke utføres
+Rotore {0}: da quella parte c'è un settore vietato	Rotor {0}: det er en forbudt sektor den veien
+Rotore {0}: da quella parte la corsa è finita	Rotor {0}: dreieområdet slutter den veien
+{0} è a {1}°: fuori dal fascio	{0} er på {1}°: utenfor strålen
+Consiglio: {0}° · {1} da collegare	Forslag: {0}° · {1} å kjøre
+Consiglio: {0}°	Forslag: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automatisk)
 Direzione sconosciuta (serve il locatore)	Ukjent retning (lokator trengs)
 Rotore fermo	Rotoren stoppet
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	Cluster ikke tilkoblet (Innstillin
 Nessuno spot da lavorare più in alto	Ingen spotter å kjøre høyere opp
 Nessuno spot da lavorare più in basso	Ingen spotter å kjøre lenger ned
 Beacon {0} su {1} kHz: in ascolto	Fyr {0} på {1} kHz: lytter
+Segnali CW sullo spettro: ho acceso lo skimmer	CW-signaler i spekteret: jeg har slått på skimmeren
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	VHF-modulen har lukket panadapteren sin: SDR-en er ledig her igjen
 QSY dal modulo VHF non fatto: in trasmissione	QSY fra VHF-modulen ikke utført: sender
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST holder på SDR-en: kryss av «Panadapter i VHF-modulen» i Innstillinger › Radio, keyer og lyd › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	CW-skimmer
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekoder CW på hele det mottatte båndet (SDRplay, IC-7610, TCI, ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	Når SDR-en er på (panadapter eller CW-mottak), går de dekodede kallesignalene til band map med merket SKM: de som kaller CQ med fylt rombe og «CQ», de som er midt i en forbindelse med hul rombe og «i QSO» (lest bare én gang gjelder hvis kallesignalet er kjent). De som slutter på /B, og de i fyrsegmentene, merkes «fyr»: klikk = gå dit og lytt, uten kallesignal i feltet.
+Skimmer CW da solo	CW-skimmer automatisk
+si accende quando sullo spettro si vedono segnali CW	slås på når CW-signaler vises i spekteret
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	Bare i tester med CW. Slår du den av for hånd fra panadapteren, forblir den av til neste oppstart.
 Skimmer RTTY	RTTY-skimmer
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	dekoder RTTY-stasjonene på hele det mottatte båndet (SDRplay, IC-7610, TCI, ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45,45 Bd og 170 Hz, i tester som har RTTY. SKM-spottene har mark-frekvensen; med ett klikk går radioen til riktig sted både i FSK og i AFSK på LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	Hvor jeg høres (RBN)…
 Ore di attività e pause…	Aktivitetstimer og pauser…
 Andamento del rate…	Rateforløp…
 Band map: mostra / nascondi	Band map: vis / skjul
+Log sopra e spettro sotto	Logg øverst og spekter nederst
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	Støyreduksjon i SSB (RNNoise): på / av
 Filtro della radio: stretto / largo	Radioens filter: smalt / bredt
 Disposizione pannelli…	Paneloppsett…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	Høyreklikk: rediger makroen
 Mappa	Kart
 Trascina per allargare o stringere i QTC	Dra for å gjøre QTC-ruten bredere eller smalere
 Trascina per allargare o stringere le colonne	Dra for å gjøre kolonnene bredere eller smalere
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	Logg øverst og spekter nederst krever en skjerm som er minst 1000 punkter høy
 Band map nascosta (Ctrl+A per mostrarla)	Band map skjult (Ctrl+A viser den)
 Band map visibile	Band map synlig
 Testo RTTY/CW	RTTY/CW-tekst
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	Liste
 Tara qui	Kalibrer her
 Riapri	Åpne igjen
+Sempre visibile	Alltid synlig
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	Panadapteren åpnes igjen av seg selv sammen med programmet, på samme sted, og ligger over hovedvinduet: spekteret er alltid klart for QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	VHF-contester: ON4KST-meldinger med en frekvens og spotter på båndet. HF i RUN og split: hvem som kaller deg
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	Radioens IF: still nøyaktig inn på en sterk stasjon (i SSB og RTTY en bærebølge, på nullsvev) og trykk. Programmet måler hvor mye den vises forskjøvet, og lagrer korreksjonen for denne modusen
 Riapri con {0}	Åpne igjen med {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	N1MM-format (UDP)
 di serie	standard
 verde	grønn
 viola	fiolett
+solo se fuori dal fascio	bare hvis utenfor strålen
 Rotori d'antenna	Antennerotorer
 Opzioni	Alternativer
 Pannello	Panel
 Mostra il pannello dei rotori	Vis rotorpanelet
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	En linje under radiostripen, bare hvis det finnes minst én rotor: posisjon, mål, → DX, lang vei, STOP og manuelle grader. Uten panelet har du fortsatt Alt+L, Alt+Shift+L og Ctrl+Shift+B (STOP for alle).
-Rotazione automatica	Automatisk dreining
-Gira da solo verso la stazione quando il suo locatore è noto	Dreier av seg selv mot stasjonen når lokatoren er kjent
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	Valgfritt: etter en liten pause i skrivingen går rotoren mot kallesignalets lokator (felt, call history, KST-chat). Alt+L gjør det for hånd.
+Gira da solo in HF	Drei automatisk på HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	Etter en kort pause i skrivingen dreier rotoren mot stasjonen i feltet. På HF er standard aldri: du ville dreid for hvert kallesignal.
+Gira da solo a 50 e 70 MHz	Drei automatisk på 50 og 70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	Lokator trengs (felt, call history, KST-chat). Alt+L dreier manuelt.
+Gira da solo da 144 MHz in su	Drei automatisk fra 144 MHz og opp
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	Varsle hvis den skrevne stasjonen er utenfor strålen (fra 50 MHz og opp)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	I rotorpanelet, med knappen «Drei». Rotorens lobebredde teller.
 Rotore bloccato (secondi)	Rotor blokkert (sekunder)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	Hvis rotoren er kommandert og posisjonen ikke endrer seg i løpet av denne tiden, stopper programmet den og varsler. 0 = kontroll av.
 Giro più lungo (secondi)	Lengste dreining (sekunder)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	Etter denne tiden stopper rotoren uansett. Langsomme rotorer bruker 60–100 sekunder på en runde. 0 = kontroll av.
+Luna: elevazione minima (gradi)	Månen: minste elevasjon (grader)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	Under denne elevasjonen venter følgingen til Månen kommer høyere. Knappen «Månen» vises i rotorpanelet når testen går via Månen (EME).
+Luna: passo (gradi)	Månen: trinn (grader)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	Antennen flytter seg når Månen har flyttet seg så mye. Med smale antenner går du ned til 1.
+Vento forte	Sterk vind
+Avvisa e proponi di mettere l'antenna lungo il vento	Varsle og foreslå å stille antennen i vindretningen
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	Vinden nå og de neste tre timene fra Open-Meteo, lest hvert kvarter. Bare ruten med fire tegn sendes. Antennen flytter seg ikke av seg selv.
+Soglia del vento (km/h)	Vindgrense (km/t)
+Conta la raffica più forte.	Det sterkeste vindkastet teller.
 Tipo	Type
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT på denne PC-en: i YA-ROT må lytting «PstRotator» være slått på. YA-ROT-server: port 4533 for den første rotoren, 4534 for den andre… Fjernstasjon: går over samme tilkobling som radioen (server 0.6.5 eller nyere).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	Kort, f.eks. «HF» eller «144». Tomt = typens navn; for fjernstasjonen navnet som er skrevet på serveren.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	Lobens bredde (grader)
 Solo per il disegno sulla mappa.	Bare for tegningen på kartet.
 bidirezionale (dipolo rotativo): basta mezzo giro	toveis (dreibar dipol): en halv runde er nok
+Elevazione	Elevasjon
+Il rotore muove anche l'elevazione	Rotoren styrer også elevasjonen
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	Trengs for å følge Månen. For GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT og PstRotator.
+Rampa	Rampe
+Parti e fermati piano	Start og stopp mykt
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	Starter med 50 % av hastigheten, går til 75 % og deretter til 100 %; før målet gjøres det motsatte. Virker med Yaesu GS-232B og med rotctld (YA-ROT server): andre styreenheter har ingen hastighetskommando.
+Partenza al 50% (secondi)	Start på 50 % (sekunder)
+Partenza al 75% (secondi)	Start på 75 % (sekunder)
+Arrivo al 75% (secondi)	Nedbremsing på 75 % (sekunder)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	Sekundene for nedbremsingen regnes som dreiing i full hastighet, som programmet måler selv.
+Arrivo al 50% (secondi)	Nedbremsing på 50 % (sekunder)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L dreier bare rotorene for båndet i bruk. Ingen avkrysning = alle bånd.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	Rotor {0}: forbudte sektorer skrives slik: 300-20; 90-110
 Rotore {0}: scegli la porta COM	Rotor {0}: velg COM-port
@@ -1893,6 +1950,8 @@ Mio call	Mitt call
 Suo call	Motst. call
 Sblocca ROS	Opphev SWR-sperre
 gradi	grader
+Gira	Drei
+Luna	Månen
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	Fjernradioens filterbredde: her vises den radioen faktisk har; klikk for å endre den
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	Serveren har stoppet sendingen på grunn av høyt SWR. Sjekk antennen, og opphev deretter sperren
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	Drei mot stasjonen i kallesignalfeltet (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	Lang vei (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	Stopp alle rotorer (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	Skriv gradene og trykk Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	Skriv gradene og trykk Enter; med en rotor også i elevasjon asimut/elevasjon, f.eks. 120/35
 Rotore: scrivi un numero da 0 a 360	Rotor: skriv et tall fra 0 til 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	Fri dreiing mot klokken: antennen dreier til du trykker STOP, eller til endestoppet
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	Fri dreiing med klokken: antennen dreier til du trykker STOP, eller til endestoppet
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	Trinn på 1, 2, 5 og 10 grader: klikk etter hverandre legges sammen
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	Antennen følger Månen, i asimut og (hvis rotoren har det) i elevasjon. Slås av med STOP eller med en hvilken som helst annen rotorkommando
+Gira l'antenna nella direzione scritta qui accanto	Drei antennen i retningen som står her ved siden av
 Gira solo questo rotore verso la stazione nel campo nominativo	Drei bare denne rotoren mot stasjonen i kallesignalfeltet
 Ferma solo questo rotore	Stopp bare denne rotoren
 BLOCCATO	BLOKKERT
 OVERLAP	OVERLAPP
 Fermato: la posizione non cambiava	Stoppet: posisjonen endret seg ikke
 Fermato: girava da troppo tempo	Stoppet: dreide for lenge
+Fermato: girava dalla parte opposta	Stoppet: dreide motsatt vei
 Alt+L muove questo rotore	Alt+L dreier denne rotoren
 Non serve la banda in uso: Alt+L non lo muove	Dekker ikke båndet i bruk: Alt+L dreier den ikke
 Radio remota	Fjernradio
@@ -2286,6 +2351,7 @@ QSO nei log	QSO-er i loggene
 Nominativi diversi	Ulike kallesignaler
 Paesi collegati	Kjørte land
 QSO verificati	Verifiserte QSO-er
+Classifica	Rangering
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	Poengsum etter krysskontrollen av loggene; ved siden av den oppgitte. Det er ikke testens offisielle resultat.
 Mappa dei collegamenti	Kart over forbindelsene
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	Fylt: kjørt. Bare omriss: kjørt på et annet bånd. Dra for å flytte, musehjul eller to fingre for å zoome.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 over 50 MHz: transverteren trengs (Innstillinger › Radio › Transverter) for båndet {0} — med oscillatoren på {1} MHz ville MF bli {2} MHz, utenfor radioens dekning
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: transverteren (oscillator {0} MHz) trengs ikke på båndet {1} — slå den av i Innstillinger › Radio › Transverter
 Split off	Split av
+tutto	alt
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	Bredden på spekteret rundt radioens frekvens (også + og −, eller Ctrl + musehjul)
 {0} righe/s	{0} linjer/s
 Velocità della cascata (righe al secondo)	Fossefallets hastighet (linjer per sekund)
 media off	snitt av
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» ikke utført (RPRT {1}
 , errore di I/O	, I/O-feil
 rigctld: frequenza non leggibile	rigctld: frekvensen kan ikke leses
 nessuna risposta	ikke noe svar
+il controllore non accetta la velocità: rampa non usata	styreenheten godtar ikke hastighet: rampen brukes ikke
 il controllore GS-232 non risponde	GS-232-kontrolleren svarer ikke
 risposta GS-232 non valida: {0}	ugyldig GS-232-svar: {0}
 il controllore SPID non risponde	SPID-kontrolleren svarer ikke
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	Motstasjon:
 Sciami (prossimi massimi)	Svermer (neste maksimum)
 Luna ed EME	Måne og EME
+Insegui la Luna	Følg Månen
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	Antennen følger Månen til du trykker STOP eller dreier den på annen måte. Trinn og minste elevasjon: YA-CONTEST, Innstillinger › Antennerotorer
   attivo	  aktiv
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	Radiant RA {0}° Dec {1}°, {2} km/s, aktivitet {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · dagtidssverm (bare radio)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	antenne på {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	EME-vinduer de neste 48 t (månen over {0}° for begge):
 nessuna	ingen
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} t  maks. {3}°/{4}°  halvveis: az {5}° el {6}°
+Smetti di inseguire	Slutt å følge
+aspetto che la Luna salga	venter til Månen kommer høyere
+antenna sulla Luna	antennen mot Månen
+nessun rotore	ingen rotor
 Luna da {0}: az {1}° el {2}°	Månen fra {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	fra {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	Doppler på mitt ekko {0} Hz
+con {0} {1} Hz	med {0} {1} Hz
 Mostra	Vis
 ultimi QSO	siste QSO-er
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Etter hver QSO vises her testens høyere bånd med den stasjonen.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	ON4KST-chatten ikke tilkoblet: 
 multibanda: {0}	flerbånd: {0}
 {0} sked aggiunti	{0} skeder lagt til
 sked già presenti	skedene finnes allerede
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	Sektorer = km igjen å kjøre i hver retning. Klikk = drei antennen dit
+Anche a 50 e 70 MHz	Også på 50 og 70 MHz
+Conta la previsione tropo	Ta med tropoprognosen
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	Når tropoen er åpen (indeks over 2), teller stasjoner lenger enn 200 km mer i den retningen
+Azzera gli ascolti	Nullstill lyttingene
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	Nylig avlyttede retninger synker i rangeringen i rundt tjue minutter: slik stiller alle likt igjen med en gang
+Le migliori direzioni	Beste retninger
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	Asimut/sekunder atskilt med komma, f.eks. 325/60, 0/60, 30/40
+Dai quadratini più popolati	Fra de tettest befolkede smårutene
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	Retningene med flest kjente stasjoner rundt deg, fra databasen til IARU-roboten, 45 sekunder hver
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	Ingen smårute: databasen vhf.csv og stasjonens lokator trengs
+Dalle migliori direzioni	Fra beste retninger
+Avvia il giro	Start runden
+Salta	Hopp over
+Ferma il giro e tutti i rotori	Stopper runden og alle rotorer
+Gira finché non premi STOP, o fino al fine corsa	Dreier til du trykker STOP, eller til endestoppet
+Tutti i quadratini	Alle smårutene
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	Listen over smårutene med flest stasjoner, rute for rute: et klikk dreier antennen dit
+Quadratini entro km	Småruter innen km
+⟲ Antiorario	⟲ Mot klokken
+Orario ⟳	Med klokken ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	Trinn i grader fra der antennen står; klikk etter hverandre legges sammen
+Gira a mano	Drei for hånd
+Giro d'ascolto	Lytterunde
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	Tiden står stille mens du sender eller det står et kallesignal i feltet. Dreier du antennen på annen måte, settes runden på pause.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	Etapper: skriv asimut/sekunder atskilt med komma, f.eks. 325/60, 0/60
+Puntamento spento	Retningshjelp av
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	Test via Månen: følgingen ligger i fanen MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	Gjelder fra 144 MHz og opp; på 50 og 70 MHz med avkryssingen under. På HF dreies antennen for hånd.
+Nessuna stazione da collegare	Ingen stasjon å kjøre
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	ON4KST-chat, cluster eller en lokatordatabase trengs.
+Resta qui: {0}°	Bli her: {0}°
+Prossima direzione: {0}°	Neste retning: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} i chatten eller på clusteret, ytterligere {1} kjente{2}
+ · nessun rotore: gira a mano	 · ingen rotor: drei for hånd
+Gira a {0}°	Drei til {0}°
+ · tropo {0}	 · tropo {0}
+{0} da collegare · {1} km	{0} å kjøre · {1} km
+nessuno adesso · {0} note	ingen akkurat nå · {0} kjente
+Riprendi	Fortsett
+Tappa {0}/{1}: l'antenna va a {2}°	Etappe {0}/{1}: antennen går til {2}°
+Gira a mano a {0}° · ancora {1} s	Drei for hånd til {0}° · {1} s igjen
+In ascolto a {0}° · ancora {1} s	Lytter på {0}° · {1} s igjen
+In attesa: stai trasmettendo o c'è un nominativo nel campo	Venter: du sender eller det står et kallesignal i feltet
+In pausa	Pause
+In pausa: l'antenna è stata girata in altro modo	Pause: antennen er dreid på annen måte
+Giro fermato: il rotore non raggiunge nessuna tappa	Runden stoppet: rotoren når ingen av etappene
+media delle due	gjennomsnitt av de to
+propria (GFS)	egen (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropoindeks: stasjonens lokator mangler i YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — bruker kartene fra Hepburn og F5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kart: William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org). Lesemotor: LIVETROPOVHF av IC8TEM (GPL-3.0). Hepburns indeks: 0–1 normalt, 3 forbedring, 5 sterkt, 7 svært sterkt, 8+ duct. «Opptil» = avstanden der gjennomsnittet holder seg på 3 eller mer.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Egen prognose fra LIVETROPOVHF av IC8TEM (GPL-3.0) fra profilene i GFS-modellen (NOAA/NCEP, tjenesten NOMADS; Open-Meteo.com som reserve og for sjøtemperaturen), innenfor ca. 1000 km. Indeks som Hepburns: 0–1 normalt, 3 forbedring, 5 sterk, 7 svært sterk, 8+ kanal. «Opp til» = avstand der gjennomsnittet holder seg på 3 eller mer.
 Indice tropo: in attesa	Tropoindeks: venter
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	Hvor indeksen kommer fra: kartene fra Hepburn og F5LEN, eller den egne prognosen som beregnes her fra GFS-profilene
 Apri LIVETROPOVHF	Åpne LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	Starter LIVETROPOVHF fra mappen angitt i innstillingene (kart, spotter i sanntid, egen prognose)
   Ora:	  Tid:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	Kart: William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org). Lesemotor: LIVETROPOVHF av IC8TEM (GPL-3.0). Hepburns indeks: 0–1 normalt, 3 forbedring, 5 sterkt, 7 svært sterkt, 8+ duct. «Opptil» = avstanden der gjennomsnittet holder seg på 3 eller mer.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	Angi mappen til LIVETROPOVHF i Innstillinger › VHF-verktøy.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	LIVETROPOVHF ikke funnet i {0} (last det ned fra github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	Tropoindeks: laster ned kartene…
 Indice tropo: scaricamento spento nelle impostazioni{0}	Tropoindeks: nedlasting slått av i innstillingene{0}
  e nessuna mappa recente in LIVETROPOVHF	 og ingen nye kart i LIVETROPOVHF
 Indice tropo: {0}	Tropoindeks: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	Tropoindeks: stasjonens lokator mangler i YA-CONTEST
 adesso ({0}Z)	nå ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	Best: mot {0} ({1}) på {2}°, {3}Z, indeks {4} ({5}){6}
  · bande: {0} MHz	 · bånd: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	Mot
 fino a	opptil
 ora	tid
 Nessuna direzione coperta dalle mappe scelte.	Ingen retning dekkes av de valgte kartene.
+Nessuna previsione: premi «Aggiorna».	Ingen prognose: trykk «Oppdater».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	Ingen kart: trykk på «Oppdater» (eller angi LIVETROPOVHF i innstillingene).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: antenne på {2}°, {3} km, gjennomsnittlig indeks {4} (maks. {5}, {6}){7}
 , aperto fino a {0} km	, åpent opptil {0} km
  · prova {0} MHz	 · prøv {0} MHz
+Puntamento	Retning
 Nel fascio	I strålen
 Multibanda	Flerbånd
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Også stasjonene i lokatordatabasene (MasterVHF, CALL3, vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NV
 Hepburn Europa E	Hepburn Europa Ø
 F5LEN Europa	F5LEN Europa
-media delle due	gjennomsnitt av de to
 cartella di LIVETROPOVHF (facoltativa)	mappen til LIVETROPOVHF (valgfritt)
 Cartella di LIVETROPOVHF	Mappen til LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (tomt = typiske verdier)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	Største avstand (km)
 Strumenti VHF: previsione tropo	VHF-verktøy: tropoprognose
 Indice	Indeks
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Kartene er laget av William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org); motoren som leser dem, er den i LIVETROPOVHF av IC8TEM. Hvis du angir mappen til et installert LIVETROPOVHF og det er nye kart der, bruker modulen dem uten å laste ned noe.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«egen (GFS)» er LIVETROPOVHFs egen prognose, beregnet her fra profilene i GFS-modellen: velger du den, laster modulen ned fra NOMADS (NOAA) ca. 1000 km rundt ruten din, ved hver nye kjøring (4 om dagen, omtrent halvannet minutt).
 Strumenti VHF: multibanda	VHF-verktøy: flerbånd
 Messaggio di QSY	QSY-melding
 Frequenze di QSY	QSY-frekvenser
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked om (minutter)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	I meldingen: {freq} = frekvens i MHz, {call} = kallesignal, {band} = bånd.
 Strumenti VHF: EME	VHF-verktøy: EME
 Elevazione minima Luna (°)	Minste månehøyde (°)
+risposta troppo grande	svaret er for stort
+NOMADS: risposta {0}, attendo 30 s	NOMADS: svar {0}, venter 30 s
+NOMADS non risponde	NOMADS svarer ikke
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: ingen fersk GFS-kjøring tilgjengelig
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	Egen prognose: laster ned GFS fra NOMADS, {0} av {1} (kjøringen {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: ufullstendig GFS-kjøring
+limite orario di Open-Meteo raggiunto	timegrensen hos Open-Meteo er nådd
+limite giornaliero di Open-Meteo raggiunto	døgngrensen hos Open-Meteo er nådd
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: minuttgrense, venter 60 s
+Open-Meteo ha rifiutato la richiesta	Open-Meteo avviste forespørselen
+Open-Meteo continua a rifiutare per il limite al minuto	Open-Meteo fortsetter å avvise på grunn av minuttgrensen
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	Egen prognose: laster ned GFS fra Open-Meteo, {0} punkter av {1}
+Previsione propria: nessun dato	Egen prognose: ingen data
+Previsione propria: zona della stazione non valida	Egen prognose: ugyldig område for stasjonen
+Previsione propria: scarico i profili GFS…	Egen prognose: laster ned GFS-profilene…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS svarer ikke: fortsetter med Open-Meteo…
+i dati ricevuti non contengono profili validi	de mottatte dataene inneholder ingen gyldige profiler
+Previsione propria: interrotta	Egen prognose: avbrutt
+Previsione propria non riuscita: {0}	Egen prognose mislyktes: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Egen prognose: GFS {0} UTC fra {1}, {2} punkter, beregnet {3} UTC
 Indice tropo: nessun dato	Tropoindeks: ingen data
 taratura assente	kalibrering mangler
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kart lest

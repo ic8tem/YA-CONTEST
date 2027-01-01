@@ -11,7 +11,11 @@ namespace YaContest.App;
 public sealed record KstSpot(string Call, string Locator, double FreqKHz, string Text, DateTime TimeUtc);
 
 /// <summary>Uno spot da disegnare sul panadapter: Kst = annunciato nella chat ON4KST (colore a parte).</summary>
-public sealed record PanSpot(SpotItem Spot, string Status, bool Kst, string Text);
+public sealed record PanSpot(SpotItem Spot, string Status, bool Kst, string Text)
+{
+    /// <summary>Ingombro in SSB visto sullo spettro (0 = non è un segno SSB).</summary>
+    public double WidthKHz { get; init; }
+}
 
 public sealed partial class AppServices
 {
@@ -72,6 +76,7 @@ public sealed partial class AppServices
             var st = SpotStatus(si, out _, out var pts);
             if (visible(si, st, pts)) res.Add(new PanSpot(si, st, true, k.Text));
         }
+        res.AddRange(SsbPanSpots(loKHz, hiKHz));
         return res;
     }
 

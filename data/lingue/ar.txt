@@ -85,6 +85,19 @@ La radio era rimasta in AM: rimessa in {0}	بقي الجهاز على AM: أُع
 IOTA ({0} gruppi)	IOTA ({0} مجموعة)
 {0} — elenco IOTA assente (groups.json)	{0} — قائمة IOTA غير موجودة (groups.json)
 Elenco IOTA assente: scarica groups.json e dxcc_matches_one_iota.json da iota-world.org (Downloads) e mettili in {0} — Impostazioni › Banche dati	قائمة IOTA غير موجودة: نزّل groups.json وdxcc_matches_one_iota.json من iota-world.org (Downloads) وضعهما في {0} — الإعدادات › قواعد البيانات
+Nessun rotore configurato	لا يوجد دوّار مُهيأ
+Luna: serve il locatore della stazione	القمر: يلزم محدد موقع المحطة
+Inseguo la Luna: STOP per smettere	أتتبّع القمر: STOP للإيقاف
+Inseguo la Luna solo in azimut: STOP per smettere	أتتبّع القمر بالسمت فقط: STOP للإيقاف
+Luna: inseguimento spento	القمر: التتبّع متوقف
+Luna {0}° / {1}°	القمر {0}° / {1}°
+Luna bassa fino alle {0}Z	القمر منخفض حتى {0}Z
+Luna bassa	القمر منخفض
+Rotore {0}: la Luna è in un settore vietato	الدوّار {0}: القمر في قطاع محظور
+Rotore {0}: la Luna è fuori dalla corsa	الدوّار {0}: القمر خارج مدى الدوران
+Vento forte nelle prossime ore: {0} km/h da {1}°	رياح قوية في الساعات القادمة: {0} km/h من {1}°
+Vento forte: {0} km/h da {1}°	رياح قوية: {0} km/h من {1}°
+Vento {0} km/h: antenna lungo il vento, {1}°	الرياح {0} km/h: الهوائي باتجاه الرياح، {1}°
 fine	النهاية
 pausa	استراحة
 {0} m: restano 2 minuti, poi {1} di pausa	{0} m: بقيت دقيقتان، ثم توقف {1}
@@ -163,10 +176,21 @@ Rotore della stazione remota: serve il collegamento «IP-TRX-CTRL (server remoto
 Rotore {0}: fermato, la posizione non cambia da {1} secondi. Controlla motore, freno e antenna	الدوّار {0}: أُوقف، الموضع لا يتغير منذ {1} ثانية. تحقق من المحرك والمكبح والهوائي
 Rotore {0}: non si muove, ripeto il comando	الدوّار {0}: لا يتحرك، أعيد إرسال الأمر
 Rotore {0}: fermato, gira da più di {1} secondi	الدوّار {0}: أُوقف، يدور منذ أكثر من {1} ثانية
+Rotore {0}: fermato, girava dalla parte opposta a quella chiesta	الدوّار {0}: أُوقف، كان يدور في الاتجاه المعاكس للمطلوب
 Rotore {0}: {1}° è in un settore vietato, o la strada lo attraversa	الدوّار {0}: {1}° في قطاع محظور، أو أن الطريق يعبره
 Rotore {0}: {1}° è fuori dalla corsa	الدوّار {0}: {1}° خارج مدى الدوران
-Nessun rotore configurato	لا يوجد دوّار مُهيأ
+Nessun rotore in elevazione su questa banda	لا يوجد دوّار ارتفاع على هذه الحزمة
+Rotore → {0}° / {1}°	الدوّار → {0}° / {1}°
 Rotore → {0}°	الدوّار → {0}°
+Giro libero orario: STOP per fermare	دوران حر مع عقارب الساعة: STOP للإيقاف
+Giro libero antiorario: STOP per fermare	دوران حر عكس عقارب الساعة: STOP للإيقاف
+Giro libero: il rotore non dice dov'è, o da quella parte la corsa è finita	الدوران الحر: الدوّار لا يبلّغ عن موضعه، أو انتهى مداه في ذلك الاتجاه
+Rotore {0}: non dice dov'è, i passi non si possono fare	الدوّار {0}: لا يبلّغ عن موضعه، لا يمكن تنفيذ الخطوات
+Rotore {0}: da quella parte c'è un settore vietato	الدوّار {0}: في تلك الجهة قطاع محظور
+Rotore {0}: da quella parte la corsa è finita	الدوّار {0}: انتهى مدى الدوران في تلك الجهة
+{0} è a {1}°: fuori dal fascio	{0} عند {1}°: خارج فص الهوائي
+Consiglio: {0}° · {1} da collegare	اقتراح: {0}° · {1} للاتصال
+Consiglio: {0}°	اقتراح: {0}°
 Rotore → {0}° (automatico)	الدوّار → {0}° (تلقائي)
 Direzione sconosciuta (serve il locatore)	الاتجاه غير معروف (يلزم محدد الموقع)
 Rotore fermo	الدوّار متوقف
@@ -215,6 +239,7 @@ Cluster non collegato (Impostazioni › Rete)	الكلاستر غير متصل (
 Nessuno spot da lavorare più in alto	لا يوجد spot للعمل أعلى التردد
 Nessuno spot da lavorare più in basso	لا يوجد spot للعمل أسفل التردد
 Beacon {0} su {1} kHz: in ascolto	المنارة {0} على {1} kHz: جارٍ الاستماع
+Segnali CW sullo spettro: ho acceso lo skimmer	إشارات CW في الطيف: شغّلتُ الـ skimmer
 Il modulo VHF ha chiuso il suo panadapter: l'SDR è di nuovo libero qui	أغلقت وحدة VHF الـ panadapter لديها: الـ SDR متاح هنا من جديد
 QSY dal modulo VHF non fatto: in trasmissione	لم يتم QSY من وحدة VHF: الإرسال جارٍ
 YA-CONTEST tiene l'SDR: spunta «Panadapter nel modulo VHF» in Impostazioni › Radio, keyer e audio › Panadapter	YA-CONTEST يحتفظ بالـ SDR: ضع علامة على «Panadapter في وحدة VHF» في الإعدادات › الجهاز والـ keyer والصوت › Panadapter
@@ -671,6 +696,9 @@ nei contest VHF: colonna con i messaggi ON4KST con frequenza e gli spot della ba
 Skimmer CW	Skimmer CW
 decodifica il CW di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	يفك شفرة CW في كل الحزمة المستقبَلة (SDRplay، IC-7610، TCI، ExtIO)
 Con l'SDR acceso (panadapter o ricezione CW) i nominativi decodificati vanno nella band map con la sigla SKM: chi chiama CQ col rombo pieno e «CQ», chi è dentro un collegamento col rombo vuoto e «in QSO» (letto una volta sola vale se è un nominativo conosciuto). Quelli che finiscono in /B e quelli nei segmenti dei beacon sono segnati «beacon»: clic = si va ad ascoltare, senza nominativo nel campo.	مع تشغيل الـ SDR (panadapter أو استقبال CW) تذهب النداءات المفكوكة إلى الـ band map بالرمز SKM: من ينادي CQ بمعيَّن ممتلئ و«CQ»، ومن هو داخل اتصال بمعيَّن فارغ و«في QSO» (المقروء مرة واحدة يُعتمد إذا كان نداءً معروفًا). المنتهية بـ /B والموجودة في مقاطع المنارات تُعلَّم «منارة»: نقرة = الذهاب للاستماع، بلا نداء في الحقل.
+Skimmer CW da solo	Skimmer CW تلقائيًا
+si accende quando sullo spettro si vedono segnali CW	يعمل عند ظهور إشارات CW في الطيف
+Solo nei contest che hanno il CW. Se lo spegni a mano dal panadapter resta spento fino al prossimo avvio.	فقط في المسابقات التي تشمل CW. إذا أوقفته يدويًا من الـ panadapter يبقى متوقفًا حتى التشغيل التالي.
 Skimmer RTTY	Skimmer RTTY
 decodifica le stazioni RTTY di tutta la banda ricevuta (SDRplay, IC-7610, TCI, ExtIO)	يفك شفرة محطات RTTY في كل الحزمة المستقبَلة (SDRplay، IC-7610، TCI، ExtIO)
 45,45 Bd e 170 Hz, nei contest che hanno la RTTY. Gli spot SKM hanno la frequenza del mark; con un clic la radio va al posto giusto sia in FSK sia in AFSK su LSB.	45.45 Bd و170 Hz، في المسابقات التي فيها RTTY. يحمل spot SKM تردد mark؛ وبنقرة ينتقل الجهاز إلى المكان الصحيح سواء في FSK أو في AFSK على LSB.
@@ -1241,6 +1269,7 @@ Dove mi sentono (RBN)…	أين يسمعونني (RBN)…
 Ore di attività e pause…	ساعات النشاط والاستراحات…
 Andamento del rate…	تطوّر الـ rate…
 Band map: mostra / nascondi	Band map: إظهار / إخفاء
+Log sopra e spettro sotto	السجل في الأعلى والطيف في الأسفل
 Riduzione del rumore in SSB (RNNoise): accendi / spegni	تقليل الضوضاء في SSB (RNNoise): تشغيل / إيقاف
 Filtro della radio: stretto / largo	مرشح الجهاز: ضيق / عريض
 Disposizione pannelli…	ترتيب الألواح…
@@ -1269,6 +1298,7 @@ Tasto destro: modifica la macro	الزر الأيمن: تعديل الماكرو
 Mappa	الخريطة
 Trascina per allargare o stringere i QTC	اسحب لتوسيع إطار QTC أو تضييقه
 Trascina per allargare o stringere le colonne	اسحب لتوسيع الأعمدة أو تضييقها
+Per il log sopra e lo spettro sotto serve uno schermo alto almeno 1000 punti	لوضع السجل في الأعلى والطيف في الأسفل يلزم أن يكون ارتفاع الشاشة 1000 نقطة على الأقل
 Band map nascosta (Ctrl+A per mostrarla)	الـ band map مخفي (Ctrl+A لإظهاره)
 Band map visibile	الـ band map ظاهر
 Testo RTTY/CW	نص RTTY/CW
@@ -1514,6 +1544,8 @@ Stazioni diverse sentite da {0} negli ultimi 10 minuti; le barre sono le ultime 
 Elenco	القائمة
 Tara qui	عاير هنا
 Riapri	أعد الفتح
+Sempre visibile	ظاهر دائمًا
+Il panadapter si riapre da solo con il programma, nello stesso posto, e resta sopra la finestra principale: lo spettro è sempre pronto per le QSY	يُعاد فتح الـ panadapter تلقائيًا مع البرنامج في المكان نفسه، ويبقى فوق النافذة الرئيسية: الطيف جاهز دائمًا لـ QSY
 Contest VHF: messaggi ON4KST con una frequenza e spot della banda. HF in RUN e in split: chi ti chiama	مسابقات VHF: رسائل ON4KST التي فيها تردد وسبوتات النطاق. في HF مع RUN وsplit: من يناديك
 IF della radio: sintonizza bene una stazione forte (in SSB e RTTY una portante, a battimento zero) e premi. Il programma misura di quanto la si vede spostata e salva la correzione per questo modo	IF الجهاز: اضبط بدقة على محطة قوية (في SSB وRTTY على موجة حاملة، عند الضربة الصفرية) ثم اضغط. يقيس البرنامج مقدار إزاحتها الظاهرة ويحفظ التصحيح لهذا النمط
 Riapri con {0}	أعد الفتح باستخدام {0}
@@ -1818,18 +1850,32 @@ Formato N1MM (UDP)	صيغة N1MM (UDP)
 di serie	افتراضي
 verde	أخضر
 viola	بنفسجي
+solo se fuori dal fascio	فقط إذا كانت خارج الفص
 Rotori d'antenna	دوّارات الهوائي
 Opzioni	خيارات
 Pannello	اللوحة
 Mostra il pannello dei rotori	إظهار لوحة الدوّارات
 Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).	سطر تحت شريط الجهاز، فقط إذا وُجد دوّار واحد على الأقل: الموضع، الوجهة، → DX، المسار الطويل، STOP والدرجات يدويًا. بدون اللوحة تبقى Alt+L وAlt+Shift+L وCtrl+Shift+B (STOP للجميع).
-Rotazione automatica	دوران تلقائي
-Gira da solo verso la stazione quando il suo locatore è noto	يدور تلقائيًا نحو المحطة عندما يكون محدد موقعها معروفًا
-Facoltativa: dopo un attimo di pausa nella scrittura il rotore va verso il locatore del nominativo (campo, call history, chat KST). Alt+L lo fa a mano.	اختياري: بعد توقف قصير عن الكتابة يتجه الدوّار نحو محدد موقع النداء (الحقل، call history، دردشة KST). Alt+L يفعل ذلك يدويًا.
+Gira da solo in HF	دوران تلقائي في HF
+Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.	بعد توقف قصير عن الكتابة يدور الدوّار نحو المحطة الموجودة في الحقل. في HF الافتراضي «أبدًا»: وإلا لدار مع كل نداء.
+Gira da solo a 50 e 70 MHz	دوران تلقائي في 50 و70 MHz
+Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.	يلزم محدد الموقع (الحقل، call history، دردشة KST). Alt+L للتدوير يدويًا.
+Gira da solo da 144 MHz in su	دوران تلقائي من 144 MHz فما فوق
+Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)	التنبيه إذا كانت المحطة المكتوبة خارج فص الهوائي (من 50 MHz فما فوق)
+Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.	في لوحة الدوّارات، مع زر «وجّه». يُحسب عرض فص هوائي الدوّار.
 Rotore bloccato (secondi)	دوّار عالق (ثوانٍ)
 Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.	إذا أُمر الدوّار بالدوران ولم يتغير الموضع طوال هذه المدة، يوقفه البرنامج وينبّه. 0 = الفحص مطفأ.
 Giro più lungo (secondi)	أطول دوران (ثوانٍ)
 Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.	بعد هذه المدة يتوقف الدوّار على أي حال. الدوّارات البطيئة تكمل دورة في 60–100 ثانية. 0 = الفحص مطفأ.
+Luna: elevazione minima (gradi)	القمر: أدنى ارتفاع (بالدرجات)
+Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).	تحت هذا الارتفاع ينتظر التتبّع حتى يرتفع القمر. يظهر زر «القمر» في لوحة الدوّارات عندما تكون المسابقة عبر القمر (EME).
+Luna: passo (gradi)	القمر: الخطوة (بالدرجات)
+L'antenna si muove quando la Luna si è spostata di tanto. Con antenne strette scendi a 1.	يتحرك الهوائي عندما ينزاح القمر بهذا المقدار. مع الهوائيات الضيقة الفص انزل إلى 1.
+Vento forte	رياح قوية
+Avvisa e proponi di mettere l'antenna lungo il vento	التنبيه واقتراح وضع الهوائي باتجاه الرياح
+Vento di adesso e delle prossime tre ore da Open-Meteo, letto ogni quarto d'ora. Si manda solo il quadrato di quattro caratteri. L'antenna non si muove da sola.	رياح الآن والساعات الثلاث القادمة من Open-Meteo، تُقرأ كل ربع ساعة. لا يُرسَل سوى المربع المؤلف من أربعة أحرف. لا يتحرك الهوائي من تلقاء نفسه.
+Soglia del vento (km/h)	عتبة الرياح (km/h)
+Conta la raffica più forte.	المعتبَر هو أقوى هبّة.
 Tipo	النوع
 YA-ROT su questo PC: in YA-ROT va acceso l'ascolto «PstRotator». YA-ROT server: porta 4533 per il primo rotore, 4534 per il secondo… Stazione remota: passa dallo stesso collegamento della radio (server 0.6.5 o successivo).	YA-ROT على هذا الحاسوب: يجب تفعيل الاستماع «PstRotator» في YA-ROT. خادم YA-ROT: المنفذ 4533 للدوّار الأول، 4534 للثاني… المحطة البعيدة: يمر عبر اتصال الجهاز نفسه (الخادم 0.6.5 أو أحدث).
 Breve, es. «HF» o «144». Vuoto = nome del tipo; per la stazione remota il nome scritto sul server.	قصير، مثل «HF» أو «144». فارغ = اسم النوع؛ وللمحطة البعيدة الاسم المكتوب على الخادم.
@@ -1855,6 +1901,17 @@ Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato 
 Larghezza del lobo (gradi)	عرض الفص (درجات)
 Solo per il disegno sulla mappa.	للرسم على الخريطة فقط.
 bidirezionale (dipolo rotativo): basta mezzo giro	ثنائي الاتجاه (ثنائي قطب دوّار): تكفي نصف دورة
+Elevazione	الارتفاع
+Il rotore muove anche l'elevazione	الدوّار يحرك الارتفاع أيضًا
+Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.	يلزم لتتبّع القمر. لـ GS-232 وSPID وEasyComm وProsistel وHamlib وYA-ROT وPstRotator.
+Rampa	التدرّج
+Parti e fermati piano	ابدأ وتوقف برفق
+Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.	يبدأ بـ 50% من السرعة، ثم ينتقل إلى 75% ثم إلى 100%؛ وقبل الوصول يفعل العكس. يعمل مع Yaesu GS-232B ومع rotctld (YA-ROT server): أما وحدات التحكم الأخرى فليس لديها أمر للسرعة.
+Partenza al 50% (secondi)	الانطلاق بـ 50% (بالثواني)
+Partenza al 75% (secondi)	الانطلاق بـ 75% (بالثواني)
+Arrivo al 75% (secondi)	الوصول بـ 75% (بالثواني)
+I secondi d'arrivo sono di giro alla velocità piena, che il programma misura da solo.	ثواني الوصول محسوبة بالدوران بالسرعة الكاملة، التي يقيسها البرنامج بنفسه.
+Arrivo al 50% (secondi)	الوصول بـ 50% (بالثواني)
 Alt+L muove solo i rotori della banda in uso. Nessuna spunta = tutte le bande.	Alt+L يحرّك فقط دوّارات الحزمة المستخدمة. بلا أي علامة = كل الحزم.
 Rotore {0}: i settori vietati si scrivono così: 300-20; 90-110	الدوّار {0}: تُكتب القطاعات المحظورة هكذا: 300-20; 90-110
 Rotore {0}: scegli la porta COM	الدوّار {0}: اختر منفذ COM
@@ -1893,6 +1950,8 @@ Mio call	ندائي
 Suo call	نداؤه
 Sblocca ROS	تحرير حماية SWR
 gradi	درجات
+Gira	وجّه
+Luna	القمر
 Larghezza del filtro della radio remota: si legge quella che la radio ha davvero, clic per cambiarla	عرض مرشح الجهاز البعيد: تُقرأ القيمة الفعلية في الجهاز، انقر لتغييرها
 Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca	أوقف الخادم الإرسال بسبب SWR مرتفع. تحقق من الهوائي، ثم حرّر الحماية
 STOP	STOP
@@ -1900,14 +1959,20 @@ Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostame
 Gira verso la stazione nel campo nominativo (Alt+L)	التدوير نحو المحطة الموجودة في حقل النداء (Alt+L)
 Percorso lungo (Alt+Maiusc+L)	المسار الطويل (Alt+Shift+L)
 Ferma tutti i rotori (Ctrl+Maiusc+B)	إيقاف كل الدوّارات (Ctrl+Shift+B)
-Scrivi i gradi e premi Invio	اكتب الدرجات واضغط Enter
+Scrivi i gradi e premi Invio; con un rotore anche in elevazione azimut/elevazione, es. 120/35	اكتب الدرجات واضغط Enter؛ ومع دوّار يحرك الارتفاع أيضًا: السمت/الارتفاع، مثل 120/35
 Rotore: scrivi un numero da 0 a 360	الدوّار: اكتب رقمًا من 0 إلى 360
+Giro libero antiorario: l'antenna gira finché non premi STOP, o fino al fine corsa	دوران حر عكس عقارب الساعة: يدور الهوائي حتى تضغط STOP أو حتى نهاية المدى
+Giro libero orario: l'antenna gira finché non premi STOP, o fino al fine corsa	دوران حر مع عقارب الساعة: يدور الهوائي حتى تضغط STOP أو حتى نهاية المدى
+Passi di 1, 2, 5 e 10 gradi: i clic in fila si sommano	خطوات 1 و2 و5 و10 درجات: النقرات المتتالية تُجمع
+L'antenna segue la Luna, in azimut e (se il rotore ce l'ha) in elevazione. Si spegne con STOP o con qualunque altro comando al rotore	يتبع الهوائي القمر، بالسمت و(إذا كان الدوّار يدعم ذلك) بالارتفاع. يُطفأ بـ STOP أو بأي أمر آخر للدوّار
+Gira l'antenna nella direzione scritta qui accanto	توجيه الهوائي إلى الاتجاه المكتوب بجانبه
 Gira solo questo rotore verso la stazione nel campo nominativo	تدوير هذا الدوّار وحده نحو المحطة الموجودة في حقل النداء
 Ferma solo questo rotore	إيقاف هذا الدوّار وحده
 BLOCCATO	عالق
 OVERLAP	OVERLAP
 Fermato: la posizione non cambiava	أُوقف: الموضع لم يكن يتغير
 Fermato: girava da troppo tempo	أُوقف: كان يدور منذ وقت طويل
+Fermato: girava dalla parte opposta	أُوقف: كان يدور في الاتجاه المعاكس
 Alt+L muove questo rotore	Alt+L يحرّك هذا الدوّار
 Non serve la banda in uso: Alt+L non lo muove	لا يخدم الحزمة المستخدمة: Alt+L لا يحرّكه
 Radio remota	الجهاز البعيد
@@ -2286,6 +2351,7 @@ QSO nei log	اتصالات QSO في السجلات
 Nominativi diversi	النداءات المختلفة
 Paesi collegati	البلدان المتصل بها
 QSO verificati	اتصالات QSO المتحقق منها
+Classifica	الترتيب
 Punteggio dopo l'incrocio dei log; accanto quello dichiarato. Non è il risultato ufficiale del contest.	النتيجة بعد مقاطعة السجلات؛ وبجانبها المعلنة. ليست النتيجة الرسمية للمسابقة.
 Mappa dei collegamenti	خريطة الاتصالات
 Pieno: collegato. Solo contorno: collegato su un'altra banda. Trascina per spostarti, rotella o due dita per ingrandire.	ممتلئ: متصل به. إطار فقط: متصل به على حزمة أخرى. اسحب للتحرك، وبالعجلة أو بإصبعين للتكبير.
@@ -2478,6 +2544,8 @@ IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transve
 IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda {0} — con l'oscillatore di {1} MHz la IF sarebbe {2} MHz, fuori dalla copertura della radio	IC-7610 فوق 50 MHz: يلزم transverter (الإعدادات › الجهاز › Transverter) للحزمة {0} — مع المذبذب {1} MHz يكون التردد الوسيط {2} MHz، خارج تغطية الجهاز
 IC-7610: il transverter (oscillatore {0} MHz) non serve sulla banda {1} — spegnilo in Impostazioni › Radio › Transverter	IC-7610: الـ transverter (المذبذب {0} MHz) غير لازم على الحزمة {1} — أوقفه في الإعدادات › الجهاز › Transverter
 Split off	إيقاف split
+tutto	الكل
+Larghezza dello spettro intorno alla frequenza della radio (anche + e −, o Ctrl + rotella)	عرض الطيف حول تردد الجهاز (أيضًا + و−، أو Ctrl + العجلة)
 {0} righe/s	{0} سطر/ث
 Velocità della cascata (righe al secondo)	سرعة الشلال (أسطر في الثانية)
 media off	بلا متوسط
@@ -3004,6 +3072,7 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: لم يُنفَّذ «{0}» (R
 , errore di I/O	، خطأ I/O
 rigctld: frequenza non leggibile	rigctld: التردد غير مقروء
 nessuna risposta	لا رد
+il controllore non accetta la velocità: rampa non usata	وحدة التحكم لا تقبل أمر السرعة: لم يُستخدم التدرّج
 il controllore GS-232 non risponde	وحدة تحكم GS-232 لا تستجيب
 risposta GS-232 non valida: {0}	رد GS-232 غير صالح: {0}
 il controllore SPID non risponde	وحدة تحكم SPID لا تستجيب
@@ -3192,6 +3261,8 @@ Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante
 Corrispondente:	المحطة المقابلة:
 Sciami (prossimi massimi)	الزخات (الذُّرى القادمة)
 Luna ed EME	القمر وEME
+Insegui la Luna	تتبّع القمر
+L'antenna segue la Luna finché non premi STOP o la giri in altro modo. Passo ed elevazione minima: YA-CONTEST, Impostazioni › Rotori d'antenna	يتبع الهوائي القمر إلى أن تضغط STOP أو توجّهه بطريقة أخرى. الخطوة وأدنى ارتفاع: YA-CONTEST، الإعدادات › دوّارات الهوائي
   attivo	  نشطة
 Radiante RA {0}° Dec {1}°, {2} km/s, attività {3}/{4}–{5}/{6}	نقطة الإشعاع RA {0}° Dec {1}°، {2} km/s، النشاط {3}/{4}–{5}/{6}
  · sciame diurno (solo radio)	 · زخة نهارية (راديو فقط)
@@ -3207,8 +3278,14 @@ antenna a {0}° ({1})	الهوائي على {0}° ({1})
 Finestre EME nelle prossime 48 h (Luna oltre {0}° a entrambi):	نوافذ EME في الـ 48 h القادمة (القمر فوق {0}° لدى الطرفين):
 nessuna	لا شيء
 {0}–{1}Z {2} h  max {3}°/{4}°  a metà: az {5}° el {6}°	{0}–{1}Z {2} h  الأقصى {3}°/{4}°  في المنتصف: az {5}° el {6}°
+Smetti di inseguire	أوقف التتبّع
+aspetto che la Luna salga	أنتظر حتى يرتفع القمر
+antenna sulla Luna	الهوائي على القمر
+nessun rotore	لا يوجد دوّار
 Luna da {0}: az {1}° el {2}°	القمر من {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	من {0}: az {1}° el {2}°
+Doppler della mia eco {0} Hz	دوبلر صداي {0} Hz
+con {0} {1} Hz	مع {0} {1} Hz
 Mostra	إظهار
 ultimi QSO	آخر QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	بعد كل QSO تظهر هنا حزم المسابقة الأعلى مع تلك المحطة.
@@ -3239,18 +3316,70 @@ chat ON4KST non collegata: messaggio non inviato	دردشة ON4KST غير متص
 multibanda: {0}	متعدد الحزم: {0}
 {0} sked aggiunti	أُضيف {0} sked
 sked già presenti	الـ sked موجودة من قبل
+Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì	القطاعات = الكيلومترات المتبقية للاتصال في كل اتجاه. النقر = توجيه الهوائي إليها
+Anche a 50 e 70 MHz	أيضًا في 50 و70 MHz
+Conta la previsione tropo	احتساب توقّع التروبو
+Con la tropo aperta (indice oltre 2) le stazioni oltre i 200 km pesano di più in quella direzione	عندما يكون التروبو مفتوحًا (المؤشر أكثر من 2) يزداد وزن المحطات الأبعد من 200 km في ذلك الاتجاه
+Azzera gli ascolti	تصفير الإصغاءات
+Le direzioni ascoltate da poco scendono in classifica per una ventina di minuti: così tornano subito tutte alla pari	الاتجاهات التي أُصغي إليها مؤخرًا تنزل في الترتيب نحو عشرين دقيقة: بهذا تعود كلها متساوية فورًا
+Le migliori direzioni	أفضل الاتجاهات
+Azimut/secondi separati da virgole, es. 325/60, 0/60, 30/40	السمت/الثواني مفصولة بفواصل، مثل 325/60, 0/60, 30/40
+Dai quadratini più popolati	من المربعات الفرعية الأكثر ازدحامًا
+Le direzioni con più stazioni note intorno a te, dalla banca dati del robot IARU, 45 secondi l'una	الاتجاهات التي فيها أكبر عدد من المحطات المعروفة حولك، من قاعدة بيانات روبوت IARU، 45 ثانية لكل منها
+Nessun quadratino: serve la banca dati vhf.csv e il locatore della stazione	لا يوجد مربع فرعي: تلزم قاعدة البيانات vhf.csv ومحدد موقع المحطة
+Dalle migliori direzioni	من أفضل الاتجاهات
+Avvia il giro	بدء الجولة
+Salta	تخطَّ
+Ferma il giro e tutti i rotori	إيقاف الجولة وكل الدوّارات
+Gira finché non premi STOP, o fino al fine corsa	يدور حتى تضغط STOP أو حتى نهاية المدى
+Tutti i quadratini	كل المربعات الفرعية
+L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì	قائمة المربعات الفرعية التي فيها أكبر عدد من المحطات، مربعًا مربعًا: نقرة واحدة توجّه الهوائي إليها
+Quadratini entro km	المربعات الفرعية ضمن km
+⟲ Antiorario	⟲ عكس الساعة
+Orario ⟳	مع الساعة ⟳
+Passo in gradi da dov'è l'antenna; i clic in fila si sommano	خطوة بالدرجات من موضع الهوائي الحالي؛ النقرات المتتالية تُجمع
+Gira a mano	وجّه يدويًا
+Giro d'ascolto	جولة الإصغاء
+Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.	يتوقف العدّ أثناء إرسالك أو وجود نداء في الحقل. إذا أدرت الهوائي بطريقة أخرى تتوقف الجولة مؤقتًا.
+Tappe: scrivi azimut/secondi separati da virgole, es. 325/60, 0/60	المحطات: اكتب السمت/الثواني مفصولة بفواصل، مثل 325/60, 0/60
+Puntamento spento	التوجيه متوقف
+Contest via Luna: l'inseguimento è nella linguetta MS / EME.	مسابقة عبر القمر: التتبّع في تبويب MS / EME.
+Vale da 144 MHz in su; a 50 e 70 MHz con la spunta qui sotto. In HF l'antenna si gira a mano.	يسري من 144 MHz فما فوق؛ وفي 50 و70 MHz بالخانة أدناه. في HF يُدار الهوائي يدويًا.
+Nessuna stazione da collegare	لا توجد محطة للاتصال
+Servono la chat ON4KST, il cluster o una banca dati dei locatori.	يلزم دردشة ON4KST أو الكلستر أو قاعدة بيانات لمحددات المواقع.
+Resta qui: {0}°	ابقَ هنا: {0}°
+Prossima direzione: {0}°	الاتجاه التالي: {0}°
+{0} in chat o sul cluster, altre {1} note{2}	{0} في الدردشة أو على الكلستر، و{1} أخرى معروفة{2}
+ · nessun rotore: gira a mano	 · لا يوجد دوّار: أدِر يدويًا
+Gira a {0}°	وجّه إلى {0}°
+ · tropo {0}	 · تروبو {0}
+{0} da collegare · {1} km	{0} للاتصال · {1} km
+nessuno adesso · {0} note	لا أحد الآن · {0} معروفة
+Riprendi	استئناف
+Tappa {0}/{1}: l'antenna va a {2}°	المحطة {0}/{1}: الهوائي يتجه إلى {2}°
+Gira a mano a {0}° · ancora {1} s	أدِر يدويًا إلى {0}° · بقي {1} ث
+In ascolto a {0}° · ancora {1} s	إصغاء عند {0}° · بقي {1} ث
+In attesa: stai trasmettendo o c'è un nominativo nel campo	في الانتظار: أنت ترسل أو يوجد نداء في الحقل
+In pausa	متوقف مؤقتًا
+In pausa: l'antenna è stata girata in altro modo	متوقف مؤقتًا: أُدير الهوائي بطريقة أخرى
+Giro fermato: il rotore non raggiunge nessuna tappa	أُوقفت الجولة: الدوّار لا يصل إلى أي محطة
+media delle due	متوسط الاثنين
+propria (GFS)	الخاص بالبرنامج (GFS)
+Indice tropo: manca il locatore della stazione in YA-CONTEST	مؤشر tropo: محدد موقع المحطة ناقص في YA-CONTEST
+{0} — uso le mappe Hepburn e F5LEN	{0} — أستخدم خرائط Hepburn وF5LEN
+Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	الخرائط: William Hepburn (dxinfocentre.com) وF5LEN (tropo.f5len.org). محرك القراءة: LIVETROPOVHF من IC8TEM (GPL-3.0). مؤشر Hepburn: 0–1 عادي، 3 تحسّن، 5 قوي، 7 قوي جدًا، 8+ قناة موجّهة. «حتى» = المسافة التي يبقى المتوسط عليها 3 فأكثر.
+Previsione propria di LIVETROPOVHF di IC8TEM (GPL-3.0) dai profili del modello GFS (NOAA/NCEP, servizio NOMADS; Open-Meteo.com di riserva e per la temperatura del mare), entro circa 1000 km. Indice come quello di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	توقّع خاص من LIVETROPOVHF من IC8TEM ‏(GPL-3.0) من مقاطع نموذج GFS ‏(NOAA/NCEP، خدمة NOMADS؛ وOpen-Meteo.com احتياطيًا ولدرجة حرارة البحر)، ضمن نحو 1000 km. المؤشر مثل مؤشر Hepburn: ‏0–1 عادي، 3 تحسّن، 5 قوي، 7 قوي جدًا، 8+ مجرى (duct). «حتى» = المسافة التي يبقى المتوسط عليها 3 فأكثر.
 Indice tropo: in attesa	مؤشر tropo: في الانتظار
+Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS	مصدر المؤشر: خرائط Hepburn وF5LEN، أو التوقّع الخاص المحسوب هنا من مقاطع GFS
 Apri LIVETROPOVHF	فتح LIVETROPOVHF
 Avvia LIVETROPOVHF dalla cartella indicata nelle impostazioni (mappa, spot in tempo reale, previsione propria)	يشغّل LIVETROPOVHF من المجلد المحدد في الإعدادات (خريطة، spot في الوقت الحقيقي، توقع خاص به)
   Ora:	  الوقت:
-Mappe: William Hepburn (dxinfocentre.com) e F5LEN (tropo.f5len.org). Motore di lettura: LIVETROPOVHF di IC8TEM (GPL-3.0). Indice di Hepburn: 0–1 normale, 3 miglioramento, 5 forte, 7 molto forte, 8+ condotto. «Fino a» = distanza su cui la media resta da 3 in su.	الخرائط: William Hepburn (dxinfocentre.com) وF5LEN (tropo.f5len.org). محرك القراءة: LIVETROPOVHF من IC8TEM (GPL-3.0). مؤشر Hepburn: 0–1 عادي، 3 تحسّن، 5 قوي، 7 قوي جدًا، 8+ قناة موجّهة. «حتى» = المسافة التي يبقى المتوسط عليها 3 فأكثر.
 Indica la cartella di LIVETROPOVHF in Impostazioni › Strumenti VHF.	حدّد مجلد LIVETROPOVHF في الإعدادات › أدوات VHF.
 LIVETROPOVHF non trovato in {0} (scaricalo da github.com/ic8tem/LIVETROPOVHF).	لم يُعثر على LIVETROPOVHF في {0} (نزّله من github.com/ic8tem/LIVETROPOVHF).
 Indice tropo: scarico le mappe…	مؤشر tropo: جارٍ تنزيل الخرائط…
 Indice tropo: scaricamento spento nelle impostazioni{0}	مؤشر tropo: التنزيل متوقف في الإعدادات{0}
  e nessuna mappa recente in LIVETROPOVHF	 ولا خريطة حديثة في LIVETROPOVHF
 Indice tropo: {0}	مؤشر tropo: {0}
-Indice tropo: manca il locatore della stazione in YA-CONTEST	مؤشر tropo: محدد موقع المحطة ناقص في YA-CONTEST
 adesso ({0}Z)	الآن ({0}Z)
 Migliore: verso {0} ({1}) a {2}°, {3}Z, indice {4} ({5}){6}	الأفضل: نحو {0} ({1}) على {2}°، {3}Z، المؤشر {4} ({5}){6}
  · bande: {0} MHz	 · الحزم: {0} MHz
@@ -3259,10 +3388,12 @@ Verso	نحو
 fino a	حتى
 ora	الوقت
 Nessuna direzione coperta dalle mappe scelte.	لا يوجد اتجاه تغطيه الخرائط المختارة.
+Nessuna previsione: premi «Aggiorna».	لا يوجد توقّع: اضغط «تحديث».
 Nessuna mappa: premi «Aggiorna» (o indica LIVETROPOVHF nelle impostazioni).	لا توجد خرائط: اضغط «تحديث» (أو حدّد LIVETROPOVHF في الإعدادات).
 {0} {1}: antenna a {2}°, {3} km, indice medio {4} (max {5}, {6}){7}	{0} {1}: الهوائي على {2}°، {3} km، المؤشر المتوسط {4} (الأقصى {5}، {6}){7}
 , aperto fino a {0} km	، مفتوح حتى {0} km
  · prova {0} MHz	 · جرّب {0} MHz
+Puntamento	التوجيه
 Nel fascio	داخل الحزمة الإشعاعية
 Multibanda	متعدد الحزم
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	وأيضًا محطات قواعد بيانات محددات المواقع (MasterVHF، CALL3، vhf.csv…)
@@ -3271,7 +3402,6 @@ Hepburn Europa	Hepburn أوروبا
 Hepburn Europa NO	Hepburn شمال غرب أوروبا
 Hepburn Europa E	Hepburn شرق أوروبا
 F5LEN Europa	F5LEN أوروبا
-media delle due	متوسط الاثنين
 cartella di LIVETROPOVHF (facoltativa)	مجلد LIVETROPOVHF (اختياري)
 Cartella di LIVETROPOVHF	مجلد LIVETROPOVHF
 70cm=432.200; 23cm=1296.200 (vuoto = valori tipici)	70cm=432.200; 23cm=1296.200 (فارغ = القيم المعتادة)
@@ -3281,6 +3411,7 @@ Distanza massima (km)	أقصى مسافة (km)
 Strumenti VHF: previsione tropo	أدوات VHF: توقع tropo
 Indice	المؤشر
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	الخرائط من William Hepburn (dxinfocentre.com) وF5LEN (tropo.f5len.org)؛ والمحرك الذي يقرؤها هو محرك LIVETROPOVHF من IC8TEM. إذا حدّدت مجلد LIVETROPOVHF المثبَّت وفيه خرائط حديثة، تستخدمها الوحدة دون تنزيل أي شيء.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«الخاص بالبرنامج (GFS)» هو التوقّع الخاص بـ LIVETROPOVHF، المحسوب هنا من مقاطع نموذج GFS: عند اختياره تنزّل الوحدة من NOMADS ‏(NOAA) نحو 1000 km حول مربعك ذي الأحرف الأربعة، مع كل تشغيل جديد للنموذج (4 في اليوم، نحو دقيقة ونصف).
 Strumenti VHF: multibanda	أدوات VHF: متعدد الحزم
 Messaggio di QSY	رسالة QSY
 Frequenze di QSY	ترددات QSY
@@ -3288,6 +3419,26 @@ Sked fra (minuti)	Sked بعد (دقائق)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	في الرسالة: {freq} = التردد بـ MHz، {call} = النداء، {band} = الحزمة.
 Strumenti VHF: EME	أدوات VHF: EME
 Elevazione minima Luna (°)	أدنى ارتفاع للقمر (°)
+risposta troppo grande	الرد كبير جدًا
+NOMADS: risposta {0}, attendo 30 s	NOMADS: الرد {0}، أنتظر 30 s
+NOMADS non risponde	NOMADS لا يستجيب
+NOMADS: nessuna corsa GFS recente disponibile	NOMADS: لا يتوفر تشغيل حديث لـ GFS
+Previsione propria: scarico il GFS da NOMADS, {0} di {1} (corsa delle {2} UTC)	التوقّع الخاص: أنزّل GFS من NOMADS، {0} من {1} (تشغيل الساعة {2} UTC)
+NOMADS: corsa GFS incompleta	NOMADS: تشغيل GFS غير مكتمل
+limite orario di Open-Meteo raggiunto	بلغت حد Open-Meteo في الساعة
+limite giornaliero di Open-Meteo raggiunto	بلغت حد Open-Meteo اليومي
+Open-Meteo: limite al minuto, attendo 60 s	Open-Meteo: حد الدقيقة، أنتظر 60 s
+Open-Meteo ha rifiutato la richiesta	رفض Open-Meteo الطلب
+Open-Meteo continua a rifiutare per il limite al minuto	ما زال Open-Meteo يرفض بسبب حد الدقيقة
+Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}	التوقّع الخاص: أنزّل GFS من Open-Meteo، {0} نقطة من {1}
+Previsione propria: nessun dato	التوقّع الخاص: لا توجد بيانات
+Previsione propria: zona della stazione non valida	التوقّع الخاص: منطقة المحطة غير صالحة
+Previsione propria: scarico i profili GFS…	التوقّع الخاص: أنزّل مقاطع GFS…
+NOMADS non risponde: continuo con Open-Meteo…	NOMADS لا يستجيب: أتابع مع Open-Meteo…
+i dati ricevuti non contengono profili validi	البيانات المستلمة لا تحتوي على مقاطع صالحة
+Previsione propria: interrotta	التوقّع الخاص: أُوقف
+Previsione propria non riuscita: {0}	فشل التوقّع الخاص: {0}
+Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	التوقّع الخاص: GFS الساعة {0} UTC من {1}، {2} نقطة، حُسب في {3} UTC
 Indice tropo: nessun dato	مؤشر tropo: لا بيانات
 taratura assente	المعايرة غائبة
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: قُرئت {3} خرائط

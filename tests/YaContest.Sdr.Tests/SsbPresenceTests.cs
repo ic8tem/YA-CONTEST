@@ -18,7 +18,7 @@ public class SsbPresenceTests
         return hits;
     }
 
-    static void Voice(float[] I, float[] Q, double f, double amp, int seed)
+    internal static void Voice(float[] I, float[] Q, double f, double amp, int seed)
     {
         var r = new Random(seed); double t0 = 0, len = 0, pitch = 120, f1 = 500, f2 = 1500, loud = 0;
         var ph = new double[26];

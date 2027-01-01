@@ -28,6 +28,8 @@ public sealed class MainLink : IDisposable
     public double? RotorAz { get; private set; }
     /// <summary>Cambio dell'azimut del rotore.</summary>
     public event Action<double>? RotorChanged;
+    /// <summary>L'operatore ha comandato o fermato il rotore dal principale, o il rotore si è fermato per sicurezza.</summary>
+    public event Action? RotorHand;
     public bool Connected => _tcp?.Connected == true;
     public event Action? Changed;
     public event Action? Lost;
@@ -95,12 +97,15 @@ public sealed class MainLink : IDisposable
                 lock (_lock)
                 {
                     Hello = h; Band = h.Band; _worked.Clear(); _squares.Clear();
-                    if (h.RotorAz is double ra) RotorAz = ra;
+                    RotorAz = h.RotorAz;
                     foreach (var q in h.Qsos) Add(q.Call, q.Band, q.Loc);
                 }
                 break;
             case "qso": lock (_lock) Add(S("call"), S("band"), S("loc")); QsoLogged?.Invoke(S("call"), S("band")); break;
             case "rotaz" when e.TryGetProperty("az", out var az) && az.TryGetDouble(out var a): RotorAz = a; RotorChanged?.Invoke(a); return;
+            case "rotaznone": RotorAz = null; RotorChanged?.Invoke(double.NaN); return;
+            case "rotorhand": RotorHand?.Invoke(); return;
+            case "moon": MoonOn = e.TryGetProperty("on", out var mo) && mo.ValueKind == JsonValueKind.True; MoonWaiting = e.TryGetProperty("waiting", out var mw) && mw.ValueKind == JsonValueKind.True; MoonChanged?.Invoke(); return;
             case "spot":
                 var sp = new LinkSpot(S("call").ToUpperInvariant(), S("loc").ToUpperInvariant(), e.TryGetProperty("freqKHz", out var fk) && fk.TryGetDouble(out var f) ? f : 0,
                     e.TryGetProperty("time", out var tm) && tm.TryGetDateTime(out var dt) ? dt.ToUniversalTime() : DateTime.UtcNow);
@@ -167,6 +172,17 @@ public sealed class MainLink : IDisposable
     void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o, o.GetType())); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
     public void Rotor(double az) => Send(new { t = "rotor", az });
+    /// <summary>Passo di pochi gradi: + orario, − antiorario.</summary>
+    public void RotorStep(int deg) => Send(new { t = "rotorstep", deg });
+    public void Moon(bool on) => Send(new { t = "moon", on });
+    public bool MoonOn { get; private set; }
+    public bool MoonWaiting { get; private set; }
+    public event Action? MoonChanged;
+    public void RotorStop() => Send(new { t = "rotorstop" });
+    /// <summary>Giro libero: +1 orario, −1 antiorario, fino allo STOP.</summary>
+    public void RotorFree(int dir) => Send(new { t = "rotorfree", dir });
+    /// <summary>Direzione consigliata, per il pannello dei rotori del principale (null = nessun consiglio).</summary>
+    public void Advice(int? az, int count) => Send(new { t = "aim", az = az ?? -1, count });
     /// <summary>Frequenza annunciata nella chat (per il panadapter del principale).</summary>
     public void KstFreq(VhfLinkKstSpot s) => Send(s);
     /// <summary>Vai allo sked: QSY, modo, nominativo e locatore nel campo, rotore.</summary>

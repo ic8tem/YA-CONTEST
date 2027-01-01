@@ -86,6 +86,9 @@ public sealed class Qtc
     public string QsoCall { get; set; } = "";
     public string QsoNr { get; set; } = "";
     public bool Sent { get; set; }
+    /// <summary>QTC mandato: numero del QSO in questo log (0 = non legato) e sua ora al secondo quando è partito, uguale su tutte le postazioni.</summary>
+    public long QsoId { get; set; }
+    public DateTime? QsoUtc { get; set; }
     /// <summary>Frequenza in kHz (0 = non nota: nel Cabrillo va l'inizio della banda).</summary>
     public double FreqKHz { get; set; }
 }

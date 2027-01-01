@@ -14,7 +14,8 @@ public static class CabrilloCheck
     /// <summary>I problemi del log per come uscirebbe nel file: prima quelli dell'intestazione, poi i QSO in ordine di gravità e di tempo.</summary>
     /// <param name="o">Le opzioni con cui si scrive il file: gli scambi si guardano come verrebbero scritti.</param>
     /// <param name="category">Categoria scelta, in parole Cabrillo.</param>
-    public static List<EdiFinding> Check(ScoringEngine engine, StationInfo me, IReadOnlyList<Qso> log, CabrilloOptions o, string category, (DateTime Start, DateTime End)? period)
+    /// <param name="qtcs">QTC del WAE: quelli mandati si confrontano coi loro QSO.</param>
+    public static List<EdiFinding> Check(ScoringEngine engine, StationInfo me, IReadOnlyList<Qso> log, CabrilloOptions o, string category, (DateTime Start, DateTime End)? period, IReadOnlyCollection<Qtc>? qtcs = null)
     {
         var def = engine.Def;
         var res = new List<EdiFinding>();
@@ -54,6 +55,14 @@ public static class CabrilloCheck
             else if (q.FreqKHz > 0 && (q.FreqKHz < 30000 || o.ExactVhfFrequency) && Band.FromKHz(q.FreqKHz)?.Name != q.Band)
                 Row(EdiSeverity.Error, q, FormattableString.Invariant($"La frequenza {q.FreqKHz:0.#} kHz non è nella banda {q.Band}: nel file esce la frequenza"), "freq");
             if (!ModeAllowed(def, q.Mode)) Row(EdiSeverity.Warning, q, $"Modo non previsto dal contest: {q.Mode}", "mode");
+        }
+
+        // ---------------------------------------------------------------- QTC mandati e poi corretti nel log
+        if (qtcs is { Count: > 0 })
+        {
+            var link = new QtcLink(log);
+            foreach (var t in qtcs.OrderBy(t => t.TimeUtc))
+                if (link.Difference(engine, t) is { } d) res.Add(new EdiFinding(EdiSeverity.Warning, t.Band, t.TimeUtc, t.ReceiverCall, $"QTC {t.Group}: {d}. Nel file resta com'è stato mandato", link.QsoOf(t)?.Id, "qtc"));
         }
 
         // ---------------------------------------------------------------- periodo di gara

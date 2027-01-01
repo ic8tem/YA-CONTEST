@@ -48,6 +48,17 @@ public class LogReminderTests
         Assert.True(ContestPeriod.Running(d, Cat, Log, End.AddDays(20), six, End.AddDays(19)));
     }
 
+    [Fact]
+    public void PunteggioOnline_SoloInGara()
+    {
+        var d = Def("CQWWCW");
+        Assert.True(ContestPeriod.AutoScore(d, Cat, Log, Start.AddHours(3)));
+        Assert.True(ContestPeriod.AutoScore(d, Cat, Log, End.AddHours(5.9)));
+        Assert.False(ContestPeriod.AutoScore(d, Cat, Log, End.AddHours(6)));
+        Assert.False(ContestPeriod.AutoScore(d, Cat, Log, End.AddDays(300)));
+        Assert.True(ContestPeriod.AutoScore(Def("DXPEDITION"), "", Log, End.AddDays(300)));   // date non note: come prima
+    }
+
     /// <summary>Una serata di un contest a più sessioni nello stesso log: conta quella di adesso, non quella con più QSO.</summary>
     [Fact]
     public void InCorso_PiuSerateNelloStessoLog()

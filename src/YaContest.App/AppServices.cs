@@ -2448,13 +2448,19 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    void UpdateScoreXml()
+    bool _scoreOutside;
+    /// <param name="byHand">«Invia ora»: anche fuori gara.</param>
+    void UpdateScoreXml(bool byHand = false)
     {
         var s = _w.Session;
+        _scoreOutside = false;
         // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
         if (s == null || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
         try
         {
+            // log riaperto dopo la gara (per correggerlo): da solo non parte più niente
+            _scoreOutside = !ContestPeriod.AutoScore(s.Def, RulesCategory(s), s.Log, DateTime.UtcNow, s.StartOverrideUtc);
+            if (_scoreOutside && !byHand) { _scoreXml = null; return; }
             var cat = Category();
             _scoreCategoryBand = cat.Band;
             _scoreXml = ScoreXml.Build(ScoreXmlInfo.From(_s.Station, s.Def.Cabrillo.Length > 0 ? s.Def.Cabrillo : s.Def.Id, cat, s.Def, Version), s.Score);
@@ -2465,9 +2471,9 @@ public sealed partial class AppServices : IDisposable
     volatile string _scoreCategoryBand = "";
 
     /// <summary>XML per un server: lo stesso per tutti, con il nome del contest usato da quel server.</summary>
-    string? ScoreXmlFor(ScoreServer server)
+    string? ScoreXmlFor(ScoreServer server) => ScoreXmlFor(server, _scoreXml);
+    string? ScoreXmlFor(ScoreServer server, string? xml)
     {
-        var xml = _scoreXml;
         if (xml == null) return null;
         var cab = _w.Session?.Def is { } d ? (d.Cabrillo.Length > 0 ? d.Cabrillo : d.Id) : "";
         var id = server.ContestIdFor(cab, _scoreCategoryBand);
@@ -2476,7 +2482,7 @@ public sealed partial class AppServices : IDisposable
 
     string _lastScoreError = "";
     /// <summary>Stato del punteggio online, leggibile da Impostazioni › Rete.</summary>
-    public string ScoreUploadStatus => _upload?.LastStatus ?? (_s.OnlineScore?.AnyEnabled == true ? "In avvio" : "Spento");
+    public string ScoreUploadStatus => _upload != null && _scoreOutside ? "Fuori gara: si manda solo con «Invia ora»" + (_upload.LastStatus.Length > 0 ? " — " + _upload.LastStatus : "") : _upload?.LastStatus ?? (_s.OnlineScore?.AnyEnabled == true ? "In avvio" : "Spento");
 
     void OnScoreStatus(string text, bool error)
     {
@@ -2491,10 +2497,11 @@ public sealed partial class AppServices : IDisposable
     /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
     public async Task<string> SendScoreNowAsync()
     {
-        UpdateScoreXml();
+        UpdateScoreXml(true);
         if (_upload == null) return "Punteggio online spento";
-        if (_scoreXml == null) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
-        await _upload.UploadAsync(ScoreXmlFor).ConfigureAwait(false);
+        if (_scoreXml is not { } xml) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
+        UpdateScoreXml();   // fuori gara resta un invio solo
+        await _upload.UploadAsync(sv => ScoreXmlFor(sv, xml)).ConfigureAwait(false);
         return _upload.LastStatus;
     }
 

@@ -53,6 +53,13 @@ public static class ContestPeriod
         return dated || log.Count > 0 ? false : null;
     }
 
+    /// <summary>Il punteggio online parte da solo fino a tante ore dopo la fine della gara.</summary>
+    public const int ScoreHoursAfterEnd = 6;
+
+    /// <summary>Il punteggio online si manda da solo adesso? Solo in gara e per qualche ora dopo; se le date non si sanno, sempre.</summary>
+    public static bool AutoScore(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null) =>
+        Running(def, category, log, nowUtc, TimeSpan.FromHours(ScoreHoursAfterEnd), startOverrideUtc) != false;
+
     /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); null se il regolamento non lo dice.</summary>
     public static DateTime? Deadline(ContestDefinition def, DateTime endUtc) =>
         def.Rules?.Submission?.DeadlineDays is int d ? endUtc.AddDays(d).AddMinutes(-1) : null;

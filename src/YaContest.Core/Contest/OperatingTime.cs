@@ -41,6 +41,8 @@ public sealed class TimeLimits
     public int? MaxBandChangesPerHour { get; set; }
     /// <summary>Contatori dei cambi di banda e regola dei 10 minuti per trasmettitore (colonna radio del log) invece che per stazione.</summary>
     public bool PerTransmitter { get; set; }
+    /// <summary>Regole di trasmissione della categoria: quali numeri di radio sono lo stesso trasmettitore. Null = ognuno per conto suo.</summary>
+    public MultiOp.InterlockRules? TxRules { get; set; }
     /// <summary>La stazione mult (radio 2) è libera dalla regola dei 10 minuti (WAE, UBA, HA-DX: vale solo per la run).</summary>
     public bool MultFreeOfTimes { get; set; }
     public List<BandSession> BandSessions { get; set; } = new();
@@ -84,6 +86,7 @@ public sealed class TimeLimits
         // M2 e simili: «each transmitter»; multi-single CQ WW: run e mult con regole dei 10 minuti indipendenti
         var tx = cat?.Transmitter?.ToUpperInvariant();
         var mult = MultiOp.InterlockDefinition.MultStation(def.Id, cat?.Id);
+        l.TxRules = cat == null ? null : MultiOp.InterlockDefinition.For(def, cabrilloCategory, cat);
         l.MultFreeOfTimes = mult.FreeOfTimes;
         l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || mult.Allowed || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc) ?? StartFromWhen(def.When);
@@ -449,7 +452,7 @@ public static class OperatingTimeCalc
     static void BandStatus(TimeReport rep, TimeLimits lim, IReadOnlyList<Qso> qsos, DateTime nowUtc)
     {
         var hourStart = new DateTime(nowUtc.Year, nowUtc.Month, nowUtc.Day, nowUtc.Hour, 0, 0, DateTimeKind.Utc);
-        foreach (var g in qsos.Where(q => !q.IsDupe).GroupBy(q => lim.PerTransmitter ? q.Radio : 0).OrderBy(g => g.Key))
+        foreach (var g in qsos.Where(q => !q.IsDupe).GroupBy(q => !lim.PerTransmitter ? 0 : lim.TxRules?.TxGroupOf(q.Radio) ?? q.Radio).OrderBy(g => g.Key))
         {
             var list = g.OrderBy(q => q.TimeUtc).ToList();
             string Key(Qso q) => lim.TenMinuteIncludesMode ? q.Band + "|" + q.Mode : q.Band;

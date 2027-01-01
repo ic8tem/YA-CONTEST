@@ -30,7 +30,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7"
+    "KL"
    ]
   }
  },
@@ -56,7 +56,8 @@
     "id": "st",
     "kind": "state",
     "label": "Stato/DX",
-    "list": "us_states"
+    "list": "us_states",
+    "listWarnOnly": true
    },
    {
     "id": "usi_iota",

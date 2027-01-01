@@ -1,0 +1,100 @@
+# ARRL 10 m: 50 stati USA, DC, 14 province e territori canadesi (NF e LB separate) e 32 stati messicani.
+# Sigle degli elenchi ufficiali contests.arrl.org/contestmultipliers.php?a=usa, ?a=ve e ?a=xe (letti il 2027-01-01).
+code;name
+AL;Alabama
+AK;Alaska
+AZ;Arizona
+AR;Arkansas
+CA;California
+CO;Colorado
+CT;Connecticut
+DE;Delaware
+DC;District of Columbia
+FL;Florida
+GA;Georgia
+HI;Hawaii
+ID;Idaho
+IL;Illinois
+IN;Indiana
+IA;Iowa
+KS;Kansas
+KY;Kentucky
+LA;Louisiana
+ME;Maine
+MD;Maryland
+MA;Massachusetts
+MI;Michigan
+MN;Minnesota
+MS;Mississippi
+MO;Missouri
+MT;Montana
+NE;Nebraska
+NV;Nevada
+NH;New Hampshire
+NJ;New Jersey
+NM;New Mexico
+NY;New York
+NC;North Carolina
+ND;North Dakota
+OH;Ohio
+OK;Oklahoma
+OR;Oregon
+PA;Pennsylvania
+RI;Rhode Island
+SC;South Carolina
+SD;South Dakota
+TN;Tennessee
+TX;Texas
+UT;Utah
+VT;Vermont
+VA;Virginia
+WA;Washington
+WV;West Virginia
+WI;Wisconsin
+WY;Wyoming
+AB;Alberta (VE6)
+BC;British Columbia (VE7)
+LB;Labrador (VO2)
+MB;Manitoba (VE4)
+NB;New Brunswick (VE9)
+NF;Newfoundland (VO1)
+NS;Nova Scotia (VE1)
+NT;Northwest Territories (VE8)
+NU;Nunavut (VY0)
+ON;Ontario (VE3)
+PE;Prince Edward Island (VY2)
+QC;Quebec (VE2)
+SK;Saskatchewan (VE5)
+YT;Yukon (VY1)
+AGS;Aguascalientes
+BAC;Baja California
+BCS;Baja California Sur
+CAM;Campeche
+CHI;Chiapas
+CHH;Chihuahua
+CMX;Ciudad de México
+COA;Coahuila
+COL;Colima
+DGO;Durango
+EMX;Estado de México
+GTO;Guanajuato
+GRO;Guerrero
+HGO;Hidalgo
+JAL;Jalisco
+MIC;Michoacán
+MOR;Morelos
+NAY;Nayarit
+NLE;Nuevo León
+OAX;Oaxaca
+PUE;Puebla
+QRO;Querétaro
+QUI;Quintana Roo
+SLP;San Luis Potosí
+SIN;Sinaloa
+SON;Sonora
+TAB;Tabasco
+TAM;Tamaulipas
+TLX;Tlaxcala
+VER;Veracruz
+YUC;Yucatán
+ZAC;Zacatecas

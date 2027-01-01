@@ -1,0 +1,65 @@
+# CQ 160 m: 48 stati USA contigui, DC e 14 voci canadesi (VO1 e VO2 separate), https://cq160.com/rules.htm punto V (letto il 2027-01-01).
+code;name
+AL;Alabama
+AZ;Arizona
+AR;Arkansas
+CA;California
+CO;Colorado
+CT;Connecticut
+DE;Delaware
+DC;District of Columbia
+FL;Florida
+GA;Georgia
+ID;Idaho
+IL;Illinois
+IN;Indiana
+IA;Iowa
+KS;Kansas
+KY;Kentucky
+LA;Louisiana
+ME;Maine
+MD;Maryland
+MA;Massachusetts
+MI;Michigan
+MN;Minnesota
+MS;Mississippi
+MO;Missouri
+MT;Montana
+NE;Nebraska
+NV;Nevada
+NH;New Hampshire
+NJ;New Jersey
+NM;New Mexico
+NY;New York
+NC;North Carolina
+ND;North Dakota
+OH;Ohio
+OK;Oklahoma
+OR;Oregon
+PA;Pennsylvania
+RI;Rhode Island
+SC;South Carolina
+SD;South Dakota
+TN;Tennessee
+TX;Texas
+UT;Utah
+VT;Vermont
+VA;Virginia
+WA;Washington
+WV;West Virginia
+WI;Wisconsin
+WY;Wyoming
+NB;New Brunswick (VE9)
+NS;Nova Scotia (VE1)
+PE;Prince Edward Island (VY2)
+QC;Quebec (VE2)
+ON;Ontario (VE3)
+MB;Manitoba (VE4)
+SK;Saskatchewan (VE5)
+AB;Alberta (VE6)
+BC;British Columbia (VE7)
+NT;Northwest Territories (VE8)
+YT;Yukon (VY1)
+NU;Nunavut (VY0)
+VO1;Terranova
+VO2;Labrador

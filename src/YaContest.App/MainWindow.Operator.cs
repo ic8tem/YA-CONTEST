@@ -438,7 +438,7 @@ public sealed partial class MainWindow
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
             warn.AddRange(ZoneWarnings(call, fields, vals));
-            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(fields, vals, Lists).Select(w => w + " — accettata come scritta"));
+            warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(_session.Engine, call, vals, Lists).Select(w => w + " — accettata come scritta"));
             // clic su una riga RTTY con ripetizioni discordanti: l'avviso resta finché i campi sono quelli letti
             if (_uncertain.Msg.Length > 0 && _uncertain.Sig == string.Join("|", _exch.Select(t => t.Text ?? ""))) warn.Add(_uncertain.Msg);
             List<OtherModeMult> om;

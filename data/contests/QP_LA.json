@@ -34,7 +34,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "VE"
    ]
   }
@@ -64,7 +64,8 @@
     "id": "qth",
     "kind": "qth",
     "label": "Parrocchia/Stato/DX",
-    "list": "qp_la"
+    "list": "qp_la",
+    "listWarnOnly": true
    }
   ]
  },

@@ -412,7 +412,7 @@ public static class SimGenerator
                 if (codes.Count == 0) return Letters(r, 2);
                 switch (f.List)
                 {
-                    case "us_states_ve": case "us_states": return StateFor(w, s, r) is var st && st != "DX" ? st : Pick(r, codes);
+                    case "us_states_ve": case "us_states": case "arrl10_mults": case "us_ve13": case "arrl_rookie": case "naqp_mults": case "cq160_mults": return StateFor(w, s, r) is var st && st != "DX" ? st : Pick(r, codes);
                     case "f_dept":
                         if (hisTypes.Contains("DOMTOM") && codes.Contains(mp)) return mp;
                         return Pick(r, codes.Where(c => char.IsDigit(c[0])).ToList());

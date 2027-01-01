@@ -119,7 +119,7 @@ public static class RiskyQsos
             // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
             if (engine.SectionMismatch(q) is { } sm)
                 reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
-            if (lists != null) reasons.AddRange(OffListWarnings(engine.FieldsFor(call, q.RcvdExch), q.RcvdExch, lists));
+            if (lists != null) reasons.AddRange(OffListWarnings(engine, call, q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }
         return res;
@@ -171,10 +171,31 @@ public static class RiskyQsos
         {
             var f = fields[i];
             var v = (vals[i] ?? "").Trim().ToUpperInvariant();
-            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v)) continue;
+            if (!f.ListWarnOnly || string.IsNullOrEmpty(f.List) || v.Length == 0 || !lists.Has(f.List) || lists.IsValid(f.List, v) || lists.IsValid(f.List, f.Canonical(v))) continue;
             res.Add($"{OffListNoun(f)} {v} non in elenco");
         }
         return res;
+    }
+
+    /// <summary>
+    /// Come sopra, per una stazione del contest. Non si avvisa per i valori che il contest conta pur non essendo nell'elenco
+    /// (QSO party: l'elenco ha le contee, stati, province e sezioni stanno nella regola del moltiplicatore), per «DX» o il prefisso del
+    /// paese mandati da fuori USA e Canada, né per il numero al posto dello stato (ARRL 10 m: ha già il suo avviso).
+    /// </summary>
+    public static List<string> OffListWarnings(ScoringEngine engine, string call, string[] vals, YaContest.Core.Data.ValueLists lists)
+    {
+        var fields = engine.FieldsFor(call, vals);
+        if (!fields.Any(f => f.ListWarnOnly)) return new();
+        var country = engine.Cty?.Lookup(call)?.Entity.MainPrefix ?? "";
+        var check = vals.ToArray();
+        for (int i = 0; i < fields.Count && i < check.Length; i++)
+        {
+            var f = fields[i];
+            var v = f.Canonical(check[i]);
+            if (country is not ("K" or "VE" or "") && (v == "DX" || v == country) || engine.IsMixedExchangeValue(f.Kind, v)
+                || new[] { "us_states", "ve_provinces", "arrl_sections" }.Any(l => lists.IsValid(l, v)) && engine.Def.Mults.Any(m => m.Regex != null && m.Source == "rcvd:" + f.Id && System.Text.RegularExpressions.Regex.IsMatch(v, m.Regex))) check[i] = "";
+        }
+        return OffListWarnings(fields, check, lists);
     }
 
     /// <summary>Nome del campo negli avvisi: «sezione» per le sezioni (UBA, ARRL…), altrimenti l'etichetta del campo.</summary>

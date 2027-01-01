@@ -56,7 +56,16 @@
    {
     "id": "sec",
     "kind": "section",
-    "label": "Sezione"
+    "label": "Sezione",
+    "list": "arrl_sections",
+    "listWarnOnly": true,
+    "same": {
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE"
+    }
    }
   ]
  },

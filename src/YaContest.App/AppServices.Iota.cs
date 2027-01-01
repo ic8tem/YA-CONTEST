@@ -240,7 +240,7 @@ public sealed partial class AppServices
             return loc == null || loc.Length < 4 ? null : f.Kind == "locator4" ? loc[..4] : loc.Length >= 6 ? loc[..6] : null;
         }
         if (!NoDb && HistoryFor(call) is { } h && (h.TryGetValue(f.Kind, out var hv) || h.TryGetValue(f.Id, out hv)) && hv.Length > 0)
-            return f.List == null || _w.Lists.IsValid(f.List, hv) ? hv.ToUpperInvariant() : null;
+            return f.List == null || _w.Lists.IsValid(f.List, hv) || _w.Lists.IsValid(f.List, f.Canonical(hv)) ? hv.ToUpperInvariant() : null;
         return null;
     }
 

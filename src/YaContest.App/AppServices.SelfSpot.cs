@@ -1,5 +1,10 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Dagli spot: «ti hanno spottato» (anche con frequenza o nominativo sbagliati) e aperture di banda in HF.
+// Dagli spot: «ti hanno spottato» (anche con frequenza o nominativo sbagliati) e aperture di banda in HF. Spot mandati: l'ultimo
+// QSO, e la conferma dell'autospot dove il regolamento lo vieta.
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using YaContest.Core.Contest;
 using YaContest.Core.Diag;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
@@ -50,6 +55,51 @@ public sealed partial class AppServices
                 if (TellOnce("g" + by + Band.FromKHz(s.FreqKHz)?.Name, 2)) _w.Toast($"{by} ti ha spottato su {f} {s.Comment}".TrimEnd());
                 break;
         }
+    }
+
+    /// <summary>Alt+F3 a campo vuoto: l'ultimo QSO fatto qui, con la sua frequenza (non quella di adesso), se ha meno di 10 minuti.</summary>
+    public void SpotLastQso()
+    {
+        var session = _w.Session;
+        List<Qso> log = new();
+        if (session != null) lock (session.Log) log = session.Log.ToList();
+        // in multi-operatore i QSO delle altre postazioni non contano (l'identificativo comincia col nome della postazione)
+        var link = _link;
+        bool Mine(Qso q) => link?.Log.GidOf(q.Id) is not { } gid || gid.StartsWith(link.Log.Station + "#", StringComparison.OrdinalIgnoreCase);
+        if (SpotRules.LastQso(log, DateTime.UtcNow, out var why, Mine) is { } q) SpotCurrent(q.Call, q.FreqKHz);
+        else _w.Toast(why);
+    }
+
+    bool _selfAsking;
+
+    /// <summary>Il regolamento vieta l'autospot: si manda solo dopo una conferma. Invio ed Esc annullano.</summary>
+    async void AskSelfSpot(string cmd)
+    {
+        if (_selfAsking) return;
+        _selfAsking = true;
+        try
+        {
+            bool send = false;
+            var d = new Window { Title = "Self-spot", Width = 460, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
+            d.Res(Window.BackgroundProperty, "YaPanel");
+            var no = new Button { Content = "Annulla (Esc)", IsDefault = true, IsCancel = true, MinWidth = 110 };
+            var yes = new Button { Content = "Manda lo stesso", MinWidth = 110 };
+            no.Click += (_, _) => d.Close(); yes.Click += (_, _) => { send = true; d.Close(); };
+            d.Content = new StackPanel
+            {
+                Margin = new Avalonia.Thickness(14), Spacing = 12,
+                Children =
+                {
+                    new TextBlock { Text = $"Il regolamento di questo contest ({_w.Session?.Def.Name}) vieta di segnalarsi da soli sul cluster: si rischia la squalifica. Mandare «{cmd}»?", TextWrapping = TextWrapping.Wrap },
+                    new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right, Children = { yes, no } },
+                },
+            };
+            d.Opened += (_, _) => no.Focus();
+            await d.ShowDialog(_w);
+            if (send) await SendCluster(cmd, "Self-spot inviato: " + cmd); else _w.Toast("Self-spot non inviato");
+        }
+        catch (Exception ex) { Diagnostics.Write("Self-spot", ex); }
+        finally { _selfAsking = false; }
     }
 
     /// <summary>Skimmer che sentono questa stazione (finestra Visualizza › Dove mi sentono).</summary>

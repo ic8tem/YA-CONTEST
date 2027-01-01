@@ -97,6 +97,7 @@
   }
  },
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "Regolamento Contest delle Sezioni A.R.I. 2026 (PDF fornito dall'utente; caricamento log https://contest.ari.it/hf_web/index_hf.php), verificato il 2026-12-20",
   "forbidden": [
    {

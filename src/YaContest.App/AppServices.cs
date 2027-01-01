@@ -1980,6 +1980,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
         var cmd = DxCommands.Self(_w.FreqKHz, SplitTxKHz, _s.Station.Call);
+        if (YaContest.Core.Contest.SpotRules.SelfSpotForbidden(_w.Session?.Def.Rules, _w.CurrentMode)) { AskSelfSpot(cmd); return; }
         _ = SendCluster(cmd, "Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
     }
 
@@ -1999,12 +2000,13 @@ public sealed partial class AppServices : IDisposable
         _ = SendCluster(cmd.Trim(), "Al cluster: " + cmd.Trim());
     }
 
-    public void SpotCurrent(string call)
+    /// <summary>Spot di <paramref name="call"/> a <paramref name="khz"/>, o alla frequenza della radio.</summary>
+    public void SpotCurrent(string call, double? khz = null)
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) { _w.Toast("Scrivi il nominativo da segnalare"); return; }
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        var cmd = DxCommands.Spot(_w.FreqKHz, call);
+        var cmd = DxCommands.Spot(khz ?? _w.FreqKHz, call);
         _ = SendCluster(cmd, "Spot inviato: " + cmd);
     }
 

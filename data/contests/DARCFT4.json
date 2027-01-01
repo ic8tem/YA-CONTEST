@@ -60,6 +60,7 @@
  "score": "pointsTimesMults",
  "notes": "Contest FT4 di 90 minuti, quattro volte l'anno (2° martedì di febbraio, maggio, agosto, novembre, 19:00–20:29 UTC). Bande 80 m (3576, 3579 e 3582 kHz USB) e 40 m (7047,5 kHz USB). Ogni stazione una volta per banda. Scambio: rapporto in dB (quello vero, non 599) + quadrato del locatore a 4 caratteri (es. JN49). 1 punto per QSO; moltiplicatori: ogni prefisso una volta per banda. Punteggio = punti × moltiplicatori. Classi SOP LP (max 100 W) e SOP QRP (max 5 W), un solo apparato; Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Vietato il modo Fox (DXpedition). Usare il nominativo semplice, senza /P, /QRP o nominativi speciali lunghi (altrimenti il CQ non porta il locatore). Log solo elettronico Cabrillo (modo DG) sul DARC-Contest-Hub entro 7 giorni; il DARC offre un convertitore web ADIF→Cabrillo. Conta per la classifica annuale FT4 (somma delle 4 gare). Valgono le «Allgemeine Contestregeln» DARC.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "DARC FT4-Contest, Ausschreibung https://www.darc.de/der-club/referate/conteste/ft4-contest/ft4-rules/ (termini 2026; date 2027 dal calendario DARC Conteste 2027), più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
   "forbidden": [
    {

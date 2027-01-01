@@ -53,6 +53,7 @@
  "score": "pointsTimesMults",
  "notes": "Contest in HELL (Feld-Hell) di un'ora, quattro volte l'anno (3° martedì di febbraio, maggio, agosto, novembre, 18:00–18:59 UTC). Bande 80 m (3580–3600 kHz) e 40 m (7040–7050 kHz); ogni stazione una volta per banda. Scambio per tutti: RST + progressivo da 001 (000 se il corrispondente non lo dà). 1 punto per QSO; moltiplicatori: ogni prefisso una volta per banda. Punteggio = punti × moltiplicatori. Classi Single Operator Low Power (≤100 W) e QRP (≤5 W); Trainee (solo DL: DN1–DN8 e /T); classifiche separate DL e fuori DL. Il programma non ha un modo HELL: registra i QSO come DIGI, che nel Cabrillo esce come DG (il regolamento chiede proprio DG). Log Cabrillo sul DARC-Contest-Hub entro 7 giorni. Classifica annuale = somma delle 4 gare. Valgono le «Allgemeine Contestregeln» DARC.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "DARC HELL-Kurzcontest, Ausschreibung https://www.darc.de/der-club/referate/conteste/hell-kurz/hell-kurz-regeln/ (termini 2026; date 2027 dal calendario DARC Conteste 2027), più Allgemeine Contestregeln DARC, verificato il 2026-12-21",
   "forbidden": [
    {

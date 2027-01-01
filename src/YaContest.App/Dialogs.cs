@@ -970,7 +970,7 @@ public sealed class NetworkDialog : FormDialog
         string auto = "";
         if (contest != null)
         {
-            var r = AppServices.RulesForContest(contest.Id, contest.Cabrillo, YaContest.Core.Export.ContestCategory.Parse(s.Category));
+            var r = AppServices.RulesForContest(contest, (s.EdiSectionFor(contest.Id) + " " + s.Category).Trim());   // come all'avvio del collegamento
             auto = $" Per {contest.Name} con la categoria «{s.Category}»: {r.Name}.";
         }
         _moRules = Row("Regole di trasmissione", Combo(ruleNames, ruleNames.Contains(s.MultiOpRules) ? s.MultiOpRules : AppServices.AutoRules),

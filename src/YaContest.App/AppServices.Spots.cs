@@ -60,6 +60,23 @@ public sealed partial class AppServices
         _w.SpotsPanel.Add(item);
     }
 
+    /// <summary>Fonte di un segno messo da questo programma: stazione trovata girando il VFO e non ancora chiamata.</summary>
+    internal const string LeftMark = "left";
+
+    /// <summary>
+    /// Segno tenue nella band map per una stazione lasciata senza chiamarla: resta qui, non va al cluster né alle altre postazioni.
+    /// Falso se lì c'è già il suo spot (che resta com'è).
+    /// </summary>
+    public bool MarkLeft(string call, double khz, Mode mode)
+    {
+        if (Band.FromKHz(khz) is not { } band) return false;
+        var now = DateTime.UtcNow;
+        if (_w.SpotsPanel.Spots.Any(x => x.Source != LeftMark && x.Call == call && Math.Abs(x.FreqKHz - khz) < 1 && (now - x.Time).TotalMinutes < 30)) return false;
+        _w.SpotsPanel.Remove(x => x.Source == LeftMark && x.Call == call && Band.FromKHz(x.FreqKHz)?.Name == band.Name);
+        _w.SpotsPanel.Add(new SpotItem(Math.Round(khz, 2), call, "", "", now, NormalizeSpotMode(mode.ToString()), LeftMark));
+        return true;
+    }
+
     /// <summary>Modo dichiarato dallo spot (campo modo, commento, RBN = CW se non dice altro), "" se non si sa.</summary>
     static string ExplicitSpotMode(Spot s)
     {
@@ -156,6 +173,7 @@ public sealed partial class AppServices
             // band map e occupa la frequenza nel calcolo degli spazi liberi per il CQ
             if (session.Engine.ForbiddenReason(q) != null) return YaContest.Core.Contest.BandGaps.NotWorkable;
             var ev = session.Engine.Evaluate(q, session.Log);
+            if (s.Source == LeftMark) return ev.IsDupe ? "doppio" : "";   // segno tenue: non si accende come moltiplicatore
             weight = session.Engine.MultWeightLabel(ev);
             points = ev.Points;
             return ev.IsDupe ? "doppio" : MainWindow.MultCount(ev) >= 2 ? "molt.2" : MainWindow.MultCount(ev) == 1 ? "molt." : "nuovo";
@@ -173,7 +191,7 @@ public sealed partial class AppServices
     /// </summary>
     public string? BustedHint(SpotItem s)
     {
-        if (s.IsBeacon) return null;
+        if (s.IsBeacon || s.Source == LeftMark) return null;
         // spot di uno skimmer segnato incerto dalla decodifica guidata: «?» con l'alternativa più probabile
         if (s.IsSkimmer && _skimUnsure.TryGetValue(s.Call, out var alt)) return alt;
         if (KnowsCall(s.Call) != false) return null;
@@ -197,7 +215,7 @@ public sealed partial class AppServices
     {
         if (QsyBlockedByTx()) return;
         var band = _w.CurrentBand;
-        var list = WithWorked(_w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x)), f => Band.FromKHz(f)?.Name == band)
+        var list = WithWorked(_w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == band && (DateTime.UtcNow - x.Time).TotalMinutes < 30 && SpotAllowed(x) && x.Source != LeftMark), f => Band.FromKHz(f)?.Name == band)
             .Concat(SsbItems(band)).OrderBy(x => x.FreqKHz).ToList();
         if (list.Count == 0) { _w.Toast(ClusterConnected || list.Count < _w.SpotsPanel.Spots.Count ? "Nessuno spot su questa banda" : "Cluster non collegato (Impostazioni › Rete)"); return; }
         var f = _w.FreqKHz;
@@ -247,7 +265,7 @@ public sealed partial class AppServices
     /// </summary>
     internal void NoteWorkedSpot(SpotItem s)
     {
-        if (s.IsBeacon || s.HeardInQso || s.IsSkimmer && _skimUnsure.ContainsKey(s.Call) || !SpotAllowed(s)) return;
+        if (s.IsBeacon || s.Source == LeftMark || s.HeardInQso || s.IsSkimmer && _skimUnsure.ContainsKey(s.Call) || !SpotAllowed(s)) return;
         MoveWorked(s);
     }
 
@@ -311,6 +329,7 @@ public sealed partial class AppServices
         var cur = _w.CurrentMode;
         return (s, status, points) =>
         {
+            if (s.Source == LeftMark) return true;   // l'ha lasciato l'operatore: i filtri sono per gli spot ricevuti
             bool w = worked != null && Band.FromKHz(s.FreqKHz) is { } b
                      && worked.Contains(s.Call.ToUpperInvariant() + "|" + b.Name + "|" + ModeGroup(ModeForEvaluation(SpotMode(s), cur)));
             return f.Passes(new SpotFacts(SourceOf(s), status == "doppio", w, status.StartsWith("molt"), points, s.IsBeacon));

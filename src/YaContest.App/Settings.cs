@@ -29,8 +29,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
+    /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>
+    public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
+    /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
+    public string IncompleteQso { get; set; } = "warn";
     /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
     public bool CatLostWarn { get; set; } = true;
     /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>

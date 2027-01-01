@@ -21,9 +21,11 @@ public sealed class BandMapView : Control
     double LineH => Math.Round(17 * K);
     FontFamily Fam => PanelFontScope.Family(this) ?? Ui.Mono;
     public MainWindow? Owner { get; set; }
-    /// <summary>Spot da disegnare: stato (doppio / molt. / nuovo), nominativo probabile se lo spot sembra sbagliato, ed Extra =
-    /// riferimento letto nel commento e modo in cui il moltiplicatore manca (es. "EU-005 →SSB").</summary>
-    public IReadOnlyList<(SpotItem Spot, string Status, string? Bust, string Extra)> Items { get; set; } = Array.Empty<(SpotItem, string, string?, string)>();
+    /// <summary>Spot della banda; si disegnano solo quelli nel tratto visibile.</summary>
+    public IReadOnlyList<SpotItem> Items { get; set; } = Array.Empty<SpotItem>();
+    /// <summary>Scritte di uno spot, chieste solo per quelli che si disegnano: stato (doppio / molt. / nuovo), nominativo probabile se lo
+    /// spot sembra sbagliato, ed Extra = riferimento letto nel commento e modo in cui il moltiplicatore manca (es. "EU-005 →SSB").</summary>
+    public Func<SpotItem, (string Status, string? Bust, string Extra)> Look { get; set; } = _ => ("", null, "");
     public string? Band { get; set; }
     /// <summary>Frequenze di TUTTI gli spot della banda, anche quelli nascosti dai filtri: occupano la frequenza nel calcolo
     /// degli spazi liberi per il CQ. Null = quelle degli spot disegnati.</summary>
@@ -62,7 +64,7 @@ public sealed class BandMapView : Control
     {
         double rig = Owner?.FreqKHz ?? 0;
         var b = Band != null ? YaContest.Core.Model.Band.FromName(Band) : null;
-        if (b != null && (rig < b.LowKHz || rig > b.HighKHz)) rig = Items.Count > 0 ? Items[0].Spot.FreqKHz : b.LowKHz;
+        if (b != null && (rig < b.LowKHz || rig > b.HighKHz)) rig = Items.Count > 0 ? Items[0].FreqKHz : b.LowKHz;
         return rig + _offsetKHz;
     }
 
@@ -99,7 +101,7 @@ public sealed class BandMapView : Control
             double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
             var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
             // tutti gli spot occupano la frequenza, anche i doppi, quelli grigi delle stazioni non collegabili e quelli nascosti dai filtri
-            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(OccupiedKHz ?? Items.Select(i => i.Spot.FreqKHz).ToList(), b.LowKHz, b.HighKHz, need))
+            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(OccupiedKHz ?? Items.Select(i => i.FreqKHz).ToList(), b.LowKHz, b.HighKHz, need))
                 if (to > fLo && from < fHi) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
         }
 
@@ -146,9 +148,10 @@ public sealed class BandMapView : Control
         // spot: etichette in ordine verticale, spinte giù se si sovrappongono, con un trattino verso la frequenza vera
         _hits.Clear();
         double last = double.NegativeInfinity;
-        foreach (var it in Items.Select(i => (i, y: Y(i.Spot.FreqKHz, top))).Where(t => t.y >= -LineH && t.y <= h + LineH).OrderBy(t => t.y))
+        foreach (var it in Items.Select(i => (i, y: Y(i.FreqKHz, top))).Where(t => t.y >= -LineH && t.y <= h + LineH).OrderBy(t => t.y))
         {
-            var (s, status, bust, extra) = it.i;
+            var s = it.i;
+            var (status, bust, extra) = Look(s);
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
             var color = s.IsBeacon ? Beacon : s.IsPresence ? Skimmer : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)

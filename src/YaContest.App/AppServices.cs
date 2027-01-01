@@ -1493,7 +1493,7 @@ public sealed partial class AppServices : IDisposable
     void StopVoiceQueue() { while (_voiceQ.TryDequeue(out var q)) { q.tx.Stop(); q.tx.End(); } }
 
     /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre) o il nominativo composto dalle lettere registrate.</summary>
-    public bool HasVoice(int k, string call) => _s.Voice.TryGetValue($"F{k}", out var v) && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
+    public bool HasVoice(int k, string call) => _s.VoiceFor(k) is { } v && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
 
     /// <summary>
     /// Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2). Come in WavPTT,
@@ -1513,13 +1513,13 @@ public sealed partial class AppServices : IDisposable
             _voiceQ.Enqueue((keys, call, tx));
             QueuedTx();
             int n = _voiceQ.Count;
-            Ui(() => _w.Toast($"F{string.Join("+F", keys)} in coda ({n})"));
+            Ui(() => _w.Toast($"{MacroSeries.KeyNames(keys)} in coda ({n})"));
             return;
         }
         int gen = Volatile.Read(ref _txGen);
         _ = Task.Run(async () =>
         {
-            static string NoFile(int[] k) => $"nessun file WAV per F{string.Join("+F", k)}";
+            static string NoFile(int[] k) => $"nessun file WAV per {MacroSeries.KeyNames(k)}";
             try
             {
                 if (!_s.TxAudioTci && NoCat(tx)) return;
@@ -1567,7 +1567,7 @@ public sealed partial class AppServices : IDisposable
                     else if (File.Exists(LetterFile(c))) parts.Add(Wav.Read(LetterFile(c)));
                 continue;
             }
-            if (!_s.Voice.TryGetValue($"F{k}", out var v)) continue;
+            if (_s.VoiceFor(k) is not { } v) continue;
             var f0 = Settings.WavFile(v.WavPath);
             if (f0.Length > 0 && File.Exists(f0)) parts.Add(Wav.Read(f0));
             if (v.Composed && call.Length > 0)
@@ -1577,7 +1577,7 @@ public sealed partial class AppServices : IDisposable
                     if (File.Exists(f)) parts.Add(Wav.Read(f));
                 }
         }
-        if (parts.Count == 0) { Ui(() => _w.Toast($"F{string.Join("+F", keys)}" + ": nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
+        if (parts.Count == 0) { Ui(() => _w.Toast(MacroSeries.KeyNames(keys) + ": nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
         var (all, rate) = Wav.Concat(parts);
         return (VoiceChain.Process(all, rate, _s.VoiceVolume, _s.VoiceFilter, _s.VoiceCompDb), rate);
     }
@@ -2917,7 +2917,7 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ErrorText.Of(ex)); }
     }
 
-    /// <summary>Importa un file di macro N1MM (.mc): tasti F1–F12 della sezione RUN, convertiti nelle nostre variabili.</summary>
+    /// <summary>Importa un file di macro N1MM (.mc): tasti F1–F12 delle sezioni RUN e S&amp;P, convertiti nelle nostre variabili.</summary>
     public async Task ImportMacrosAsync()
     {
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions

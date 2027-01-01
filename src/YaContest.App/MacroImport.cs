@@ -10,55 +10,39 @@ public static class MacroImport
     /// <summary>Legge il file e scrive le macro del gruppo giusto (CW, RTTY o SSB). Restituisce una descrizione.</summary>
     public static string Apply(Settings s, string path)
     {
-        var lines = File.ReadAllLines(path, System.Text.Encoding.Latin1);
-        var keys = Parse(lines);
+        var (keys, sp) = MacroFile.Parse(File.ReadAllLines(path, System.Text.Encoding.Latin1));
         var name = Path.GetFileName(path);
-        bool wav = keys.Values.Any(v => v.text.Contains(".wav", StringComparison.OrdinalIgnoreCase));
+        bool wav = keys.Values.Any(v => v.Text.Contains(".wav", StringComparison.OrdinalIgnoreCase));
         string group = wav || name.Contains("SSB", StringComparison.OrdinalIgnoreCase) ? "SSB"
-            : name.Contains("Digi", StringComparison.OrdinalIgnoreCase) || name.Contains("RTTY", StringComparison.OrdinalIgnoreCase) || keys.Values.Any(v => v.text.Contains("{TX}")) ? "RTTY" : "CW";
+            : name.Contains("Digi", StringComparison.OrdinalIgnoreCase) || name.Contains("RTTY", StringComparison.OrdinalIgnoreCase) || keys.Values.Any(v => v.Text.Contains("{TX}")) ? "RTTY" : "CW";
         var dir = Path.GetDirectoryName(path) ?? "";
-        foreach (var (k, (label, text)) in keys)
+        foreach (var (k, m) in keys) Put("", k, m);
+        int own = 0;
+        foreach (var (k, m) in sp)
         {
-            if (group == "SSB")
-            {
-                var v = s.Voice.TryGetValue($"F{k}", out var old) ? old : new VoiceMessage();
-                v.Label = label;
-                var m = Regex.Match(text, @"([^\\/{}]+\.wav)", RegexOptions.IgnoreCase);
-                if (m.Success)
-                {
-                    // {OPERATOR}\file.wav: si cerca il file vicino al .mc, nella cartella dell'operatore o in quella dei messaggi vocali
-                    var file = m.Groups[1].Value;
-                    var cands = new[] { Path.Combine(dir, s.Station.Call, file), Path.Combine(dir, file), Path.Combine(AppServices.VoiceDir, file) };
-                    v.WavPath = cands.FirstOrDefault(File.Exists) ?? Path.Combine(AppServices.VoiceDir, file);
-                }
-                v.Composed = text.Contains('!');
-                v.Text = MacroActions.SetLog(v.Text, MacroActions.HasLog(text));
-                s.Voice[$"F{k}"] = v;
-            }
-            else s.Macros[$"{group}.F{k}"] = Convert(text);
+            // un tasto S&P uguale a quello di RUN non serve: così resta uguale anche se poi si cambia quello di RUN
+            if (keys.TryGetValue(k, out var r) && r.Text == m.Text || m.Text.Length == 0) { s.Macros.Remove($"{MacroSeries.Sp}{group}.F{k}"); if (group == "SSB") s.Voice.Remove($"{MacroSeries.Sp}F{k}"); }
+            else { Put(MacroSeries.Sp, k, m); own++; }
         }
-        return $"{name} → {group} ({keys.Count} tasti)";
-    }
+        return $"{name} → {group} ({keys.Count} tasti{(own > 0 ? $", {own} diversi in S&P" : "")})";
 
-    /// <summary>Righe "F1 Etichetta,Testo" della prima sezione (RUN); le macro S&amp;P vengono dopo e non si usano.</summary>
-    static Dictionary<int, (string label, string text)> Parse(string[] lines)
-    {
-        var d = new Dictionary<int, (string, string)>();
-        foreach (var raw in lines)
+        void Put(string pre, int k, (string Label, string Text) x)
         {
-            var l = raw.TrimEnd();
-            if (l.StartsWith("#"))
+            if (group != "SSB") { s.Macros[$"{pre}{group}.F{k}"] = Convert(x.Text); return; }
+            var v = s.Voice.TryGetValue(pre + $"F{k}", out var old) ? old : new VoiceMessage();
+            v.Label = x.Label;
+            var m = Regex.Match(x.Text, @"([^\\/{}]+\.wav)", RegexOptions.IgnoreCase);
+            if (m.Success)
             {
-                if (d.Count > 0 && Regex.IsMatch(l, @"S&&?P", RegexOptions.IgnoreCase)) break;
-                continue;
+                // {OPERATOR}\file.wav: si cerca il file vicino al .mc, nella cartella dell'operatore o in quella dei messaggi vocali
+                var file = m.Groups[1].Value;
+                var cands = new[] { Path.Combine(dir, s.Station.Call, file), Path.Combine(dir, file), Path.Combine(AppServices.VoiceDir, file) };
+                v.WavPath = cands.FirstOrDefault(File.Exists) ?? Path.Combine(AppServices.VoiceDir, file);
             }
-            var m = Regex.Match(l, @"^F(\d{1,2})\s+([^,]*),(.*)$");
-            if (!m.Success) continue;
-            int k = int.Parse(m.Groups[1].Value);
-            if (k < 1 || k > 12 || d.ContainsKey(k)) continue;
-            d[k] = (m.Groups[2].Value.Replace("&&", "&").Trim(), m.Groups[3].Value.Trim());
+            v.Composed = x.Text.Contains('!');
+            v.Text = MacroActions.SetLog(v.Text, MacroActions.HasLog(x.Text));
+            s.Voice[pre + $"F{k}"] = v;
         }
-        return d;
     }
 
     /// <summary>Variabili N1MM → YA-CONTEST.</summary>

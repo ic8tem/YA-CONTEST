@@ -32,7 +32,7 @@ public class EsmTests
         Assert.Equal(new[] { 8 }, Go(true, "DL1ABC", answered: "DL1ABC", inEx: true).Keys);
         Assert.Equal(new[] { 5, 2 }, Go(true, "DL1ABD", answered: "DL1ABC", inEx: true).Keys);
         Assert.Equal(new[] { 5, 3 }, Go(true, "DL1ABD", complete: true, typed: true, answered: "DL1ABC").Keys);
-        Assert.Equal(new[] { 6 }, Go(true, "DL1ABC", dupe: true).Keys);
+        Assert.Equal(new[] { 7 }, Go(true, "DL1ABC", dupe: true).Keys);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class EsmTests
     public void CtrlInvio_RegistraAncheIlDoppio()
     {
         var s = Go(true, "DL1ABC", dupe: true, complete: true, force: true); Assert.Equal(new[] { 3 }, s.Keys); Assert.True(s.Log);
-        Assert.Equal(new[] { 6 }, Go(true, "DL1ABC", dupe: true, force: true).Keys);   // manca lo scambio
+        Assert.Equal(new[] { 7 }, Go(true, "DL1ABC", dupe: true, force: true).Keys);   // manca lo scambio
     }
 
     [Fact]

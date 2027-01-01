@@ -48,6 +48,7 @@ public sealed partial class MainWindow
         if (e.Key is Key.J or Key.I && e.KeyModifiers == KeyModifiers.Alt) { ToggleNetWindow(); return true; }                 // postazioni in rete e messaggi
         if (e.Key == Key.G && e.KeyModifiers == KeyModifiers.Alt) { WriteNetMessage(); return true; }                          // messaggio alle postazioni
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
+        if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Alt) { StackEntry(); return true; }   // in attesa
         if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.ToggleRigFilter(); return true; }   // filtro della radio stretto / largo
         if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato

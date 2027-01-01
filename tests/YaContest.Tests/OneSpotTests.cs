@@ -5,7 +5,7 @@ using Xunit;
 public class OneSpotTests
 {
     static readonly DateTime T = new(2027, 1, 1, 12, 0, 0, DateTimeKind.Utc);
-    static SpotPlace S(double khz, string mode = "CW", double min = 0, SpotSource src = SpotSource.Cluster, bool beacon = false, bool unsure = false) => new(khz, mode, T.AddMinutes(min), src, beacon, unsure);
+    static SpotPlace S(double khz, string mode = "CW", double min = 0, SpotSource src = SpotSource.Cluster, bool beacon = false, bool unsure = false) => new(khz, mode, T.AddMinutes(min), src, Fixed: beacon, Unsure: unsure);
 
     [Fact]
     public void Moved_OnlyTheLastPlaceStays()
@@ -65,5 +65,14 @@ public class OneSpotTests
         Assert.Empty(OneSpot.Merge(new[] { S(28200, beacon: true, src: SpotSource.Skimmer) }, S(28012, min: 2)).Remove);
         Assert.Empty(OneSpot.Merge(new[] { S(28012) }, S(28200, min: 2, beacon: true, src: SpotSource.Skimmer)).Remove);
         Assert.Equal(new[] { 0 }, OneSpot.Merge(new[] { S(28200, beacon: true) }, S(28200.1, min: 2, beacon: true)).Remove);
+    }
+
+    [Fact]   // segno di una stazione lasciata senza chiamarla: lo spot vero resta, e sulla stessa frequenza lo sostituisce
+    public void LocalMark_DoesNotMoveTheSpot()
+    {
+        var (add, _, rem) = OneSpot.Merge(new[] { S(14012) }, S(14027, min: 2, beacon: true));
+        Assert.True(add); Assert.Empty(rem);
+        Assert.Empty(OneSpot.Merge(new[] { S(14027, beacon: true) }, S(14012, min: 2)).Remove);
+        Assert.Equal(new[] { 0 }, OneSpot.Merge(new[] { S(14027, beacon: true) }, S(14027.2, min: 2)).Remove);
     }
 }

@@ -30,9 +30,15 @@ public sealed class ContestSession
 
     public event Action? Changed;
 
-    public ContestSession(ContestDefinition def, StationInfo me, CtyDat? cty, string filePath)
+    /// <summary>Il log è aperto in scrittura da un'altra copia del programma: qui si legge e basta, ogni modifica è rifiutata.</summary>
+    public bool ReadOnly { get; }
+    /// <summary>Qualcuno ha provato a modificare un log in sola lettura.</summary>
+    public event Action? WriteRefused;
+    bool Refuse() { if (ReadOnly) WriteRefused?.Invoke(); return ReadOnly; }
+
+    public ContestSession(ContestDefinition def, StationInfo me, CtyDat? cty, string filePath, bool readOnly = false)
     {
-        Def = def; Me = me; FilePath = filePath;
+        Def = def; Me = me; FilePath = filePath; ReadOnly = readOnly;
         Engine = new ScoringEngine(def, me, cty);
         var t = System.Diagnostics.Stopwatch.StartNew();
         if (File.Exists(filePath)) Replay();
@@ -86,7 +92,10 @@ public sealed class ContestSession
 
     void Replay()
     {
-        foreach (var line in File.ReadLines(FilePath))
+        // leggere non deve mai fermare chi sta scrivendo (la prima copia del programma, il multi-operatore)
+        using var fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var rd = new StreamReader(fs);
+        while (rd.ReadLine() is { } line)
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
             Rec? r;
@@ -116,7 +125,7 @@ public sealed class ContestSession
     /// <summary>Scrive i dati nel log, se sono cambiati. Se il file non c'è ancora si scrivono col primo QSO.</summary>
     public void SaveHeader(ContestHeader h)
     {
-        if (Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
+        if (ReadOnly || Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
         bool first = Header == null; Header = h.Clone();
         _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
         if (!File.Exists(FilePath)) return;
@@ -161,6 +170,7 @@ public sealed class ContestSession
     public bool IsSent(string service, Qso q) => _sent.TryGetValue(service, out var h) && h.Contains(SentKey(q));
     public void MarkSent(string service, IEnumerable<Qso> qsos)
     {
+        if (Refuse()) return;
         var h = Sent(service);
         var k = qsos.Select(SentKey).Where(h.Add).ToList();
         if (k.Count > 0) Append(new Rec { Op = "sent", V = service, K = k });
@@ -173,6 +183,7 @@ public sealed class ContestSession
     /// Restituisce quanti ne ha aggiunti.</summary>
     public int CopyFromContest(ContestSession from)
     {
+        if (Refuse()) return 0;
         var known = Log.Select(SentKey).ToHashSet();
         var add = new List<Qso>(); var src = new List<Qso>();
         foreach (var q in from.Log.Where(q => q.Counts).OrderBy(q => q.TimeUtc))
@@ -239,6 +250,7 @@ public sealed class ContestSession
 
     public Qso Add(Qso q)
     {
+        if (Refuse()) return q;
         q.Id = _nextId++;
         Log.Add(q);
         Append(new Rec { Op = "add", Q = q });
@@ -250,6 +262,7 @@ public sealed class ContestSession
     /// <summary>Aggiunge molti QSO (importazione) scrivendo il diario e ricalcolando il punteggio una volta sola.</summary>
     public void AddRange(IEnumerable<Qso> qsos)
     {
+        if (Refuse()) return;
         var recs = new List<Rec>();
         foreach (var q in qsos)
         {
@@ -264,7 +277,7 @@ public sealed class ContestSession
     public void Update(Qso q)
     {
         var i = Log.FindIndex(x => x.Id == q.Id);
-        if (i < 0) return;
+        if (i < 0 || Refuse()) return;
         _undo.Push(("upd", JsonSerializer.Serialize(Log[i], J)));
         Log[i] = q;
         Append(new Rec { Op = "upd", Q = q });
@@ -274,7 +287,7 @@ public sealed class ContestSession
     public void Delete(long id)
     {
         var q = Log.FirstOrDefault(x => x.Id == id);
-        if (q == null) return;
+        if (q == null || Refuse()) return;
         _undo.Push(("add", JsonSerializer.Serialize(q, J)));
         Log.Remove(q);
         Append(new Rec { Op = "del", Id = id });
@@ -283,6 +296,7 @@ public sealed class ContestSession
 
     public void AddQtc(Qtc t)
     {
+        if (Refuse()) return;
         t.Id = Qtcs.Count == 0 ? 1 : Qtcs.Max(x => x.Id) + 1;
         Qtcs.Add(t);
         Append(new Rec { Op = "qtc", T = t });
@@ -294,6 +308,7 @@ public sealed class ContestSession
     /// <summary>Aggiunge molti QTC (importazione) scrivendo il diario e ricalcolando una volta sola.</summary>
     public void AddQtcs(IEnumerable<Qtc> list)
     {
+        if (Refuse()) return;
         var recs = new List<Rec>(); long id = FreeQtcId();
         foreach (var t in list) { t.Id = id++; Qtcs.Add(t); recs.Add(new Rec { Op = "qtc", T = t }); }
         if (recs.Count == 0) return;
@@ -309,6 +324,7 @@ public sealed class ContestSession
 
     public void UpdateQtc(Qtc t)
     {
+        if (Refuse()) return;
         int i = Qtcs.FindIndex(x => x.Id == t.Id); if (i < 0) return;
         _undo.Push(("qtcupd", JsonSerializer.Serialize(Qtcs[i], J)));
         ReplaceQtc(i, t);
@@ -317,6 +333,7 @@ public sealed class ContestSession
 
     public void DeleteQtc(long id)
     {
+        if (Refuse()) return;
         var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
         _undo.Push(("qtcadd", JsonSerializer.Serialize(t, J)));
         Qtcs.Remove(t);
@@ -329,6 +346,7 @@ public sealed class ContestSession
     /// <summary>Aggiunge o modifica una pausa dichiarata (Id 0 = nuova).</summary>
     public DeclaredPause SavePause(DeclaredPause p)
     {
+        if (Refuse()) return p;
         if (p.Id == 0) p.Id = Pauses.Count == 0 ? 1 : Pauses.Max(x => x.Id) + 1;
         Pauses.RemoveAll(x => x.Id == p.Id);
         Pauses.Add(p);
@@ -338,6 +356,7 @@ public sealed class ContestSession
 
     public void DeletePause(long id)
     {
+        if (Refuse()) return;
         if (Pauses.RemoveAll(x => x.Id == id) > 0) Append(new Rec { Op = "pausedel", Id = id });
     }
 
@@ -346,6 +365,7 @@ public sealed class ContestSession
 
     public void SetStartOverride(DateTime? startUtc)
     {
+        if (Refuse()) return;
         StartOverrideUtc = startUtc;
         Append(new Rec { Op = "start", S = startUtc });
     }
@@ -356,6 +376,7 @@ public sealed class ContestSession
     /// </summary>
     public (List<Qso> Removed, string Copy) ArchiveBefore(DateTime startUtc)
     {
+        if (Refuse()) return (new List<Qso>(), "");
         var old = Log.Where(q => q.TimeUtc < startUtc).ToList();
         var oldQtc = Qtcs.Where(t => t.TimeUtc < startUtc).ToList();
         if (old.Count == 0 && oldQtc.Count == 0) return (old, "");
@@ -375,7 +396,7 @@ public sealed class ContestSession
     /// <summary>Annulla l'ultima modifica al log.</summary>
     public bool Undo()
     {
-        if (_undo.Count == 0) return false;
+        if (_undo.Count == 0 || Refuse()) return false;
         var (op, data) = _undo.Pop();
         switch (op)
         {
@@ -426,15 +447,17 @@ public sealed class ContestSession
     /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
     public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Def, Log, band);
 
-    /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud).</summary>
-    public void Backup(string folder)
+    /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud). Restituisce null se è riuscita, altrimenti l'errore.</summary>
+    public Exception? Backup(string folder)
     {
-        if (string.IsNullOrWhiteSpace(folder) || !File.Exists(FilePath)) return;
+        if (string.IsNullOrWhiteSpace(folder)) return new DirectoryNotFoundException("nessuna cartella scelta");
+        if (!File.Exists(FilePath)) return new FileNotFoundException("il log non è ancora su disco: non ha QSO");
         try
         {
             Directory.CreateDirectory(folder);
             File.Copy(FilePath, Path.Combine(folder, Path.GetFileName(FilePath)), true);
+            return null;
         }
-        catch (Exception ex) { Diagnostics.Write("Backup", ex); }
+        catch (Exception ex) { Diagnostics.Write("Backup", ex); return ex; }
     }
 }

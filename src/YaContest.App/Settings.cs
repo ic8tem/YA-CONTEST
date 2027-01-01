@@ -30,7 +30,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
-    /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da AppServices.ParseCategory.</summary>
+    /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da ContestCategory.Parse.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
 
     // Radio
@@ -353,6 +353,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
     [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
     public string BackupFolder { get; set; } = "";
+    /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>
+    public bool CategoryCheck { get; set; } = true;
     // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
     public bool ClubLogEnabled { get; set; }
     public bool ClubLogAllContests { get; set; }

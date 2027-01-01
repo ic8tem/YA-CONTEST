@@ -1,0 +1,32 @@
+// YA-CONTEST — GPL-3.0-or-later
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+/// <summary>Inizio e fine dell'edizione del contest a cui appartiene un log, e scadenza d'invio.</summary>
+public static class ContestPeriod
+{
+    /// <summary>
+    /// L'edizione nella data del calendario (<see cref="ContestDates"/>) se comprende almeno metà dei QSO, altrimenti quella che ne
+    /// comprende di più: così qualche QSO di prova della sera prima, o fatto dopo la fine, non sposta l'inizio. Null se la
+    /// definizione non dà la durata o l'ora d'inizio.
+    /// </summary>
+    public static (DateTime Start, DateTime End)? Find(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime? startOverrideUtc = null)
+    {
+        var lim = TimeLimits.For(def, category);
+        if (lim.DurationHours <= 0 || log.Count == 0) return null;
+        if (startOverrideUtc is DateTime o) return (o, o.AddHours(lim.DurationHours));
+        if (lim.StartTimeOfDay is not TimeSpan tod) return null;
+        DateOnly cal = default;
+        try { cal = ContestDates.Next(def, DateOnly.FromDateTime(log.Min(q => q.TimeUtc))) is { Kind: DateKind.Published or DateKind.Computed } d ? d.Start : default; } catch (ArgumentException) { }
+        int back = (int)Math.Ceiling(lim.DurationHours / 24);
+        int In(DateTime s) => log.Count(q => q.TimeUtc >= s && q.TimeUtc < s.AddHours(lim.DurationHours));
+        var start = log.Select(q => q.TimeUtc.Date).Distinct().SelectMany(d => Enumerable.Range(0, back + 1).Select(k => DateTime.SpecifyKind(d.AddDays(-k) + tod, DateTimeKind.Utc))).Distinct()
+            .OrderByDescending(s => DateOnly.FromDateTime(s) == cal && In(s) * 2 >= log.Count).ThenByDescending(In).ThenByDescending(s => s).First();
+        return (start, start.AddHours(lim.DurationHours));
+    }
+
+    /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); null se il regolamento non lo dice.</summary>
+    public static DateTime? Deadline(ContestDefinition def, DateTime endUtc) =>
+        def.Rules?.Submission?.DeadlineDays is int d ? endUtc.AddDays(d).AddMinutes(-1) : null;
+}

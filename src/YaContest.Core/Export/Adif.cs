@@ -54,7 +54,8 @@ public static class AdifWriter
     static void F(StringBuilder sb, string name, string? value)
     {
         if (string.IsNullOrEmpty(value)) return;
-        sb.Append('<').Append(name).Append(':').Append(value!.Length.ToString(CultureInfo.InvariantCulture)).Append('>').Append(value).Append(' ');
+        // lunghezza in byte: il file è UTF-8 e gli altri programmi contano i byte («Nicolò» = 7)
+        sb.Append('<').Append(name).Append(':').Append(Encoding.UTF8.GetByteCount(value!).ToString(CultureInfo.InvariantCulture)).Append('>').Append(value).Append(' ');
     }
 
     public static string Write(StationInfo me, AdifOptions o, IEnumerable<Qso> log)
@@ -135,11 +136,31 @@ public static class AdifReader
             if (name == "EOR") { if (cur.Count > 0) res.Add(cur); cur = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); continue; }
             if (name == "EOH") { cur.Clear(); continue; }
             if (parts.Length < 2 || !int.TryParse(parts[1], out var len)) continue;
-            len = Math.Min(len, text.Length - i);
-            cur[name] = text.Substring(i, len);
-            i += len;
+            int end = ValueEnd(text, i, Math.Max(0, len));
+            cur[name] = text[i..end];
+            i = end;
         }
         return res;
+    }
+
+    /// <summary>
+    /// Fine di un valore lungo <paramref name="len"/>: in byte UTF-8 (i file di oggi e quelli dei programmi che contano i byte) o in
+    /// caratteri (i nostri file di prima, e chi conta così). Con lettere accentate i due conti danno punti diversi: vale quello dopo
+    /// il quale comincia un altro campo.
+    /// </summary>
+    static int ValueEnd(string text, int start, int len)
+    {
+        int chars = Math.Min(text.Length, len > text.Length - start ? text.Length : start + len);
+        int b = 0, i = start;
+        while (i < text.Length && b < len)
+        {
+            int n = char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
+            b += Encoding.UTF8.GetByteCount(text.AsSpan(i, n)); i += n;
+        }
+        if (i == chars) return chars;
+        bool FieldAfter(int p) { while (p < text.Length && char.IsWhiteSpace(text[p])) p++; return p == text.Length || text[p] == '<'; }
+        bool whole = b == len;   // il conto in byte non cade a metà di una lettera
+        return whole && FieldAfter(i) || whole && !FieldAfter(chars) ? i : chars;
     }
 
     /// <param name="stationLog">Verso il log di stazione: RST, nome, QTH e locatore; contest e scambio finiscono nella nota.</param>

@@ -182,7 +182,7 @@ public sealed partial class MainWindow
 
     void UndoLast()
     {
-        if (_session == null) return;
+        if (_session == null || Refused()) return;
         if (_session.Undo()) Toast("Annullato: " + _session.LastUndo);
         else Toast("Niente da annullare");
         _call.Focus();

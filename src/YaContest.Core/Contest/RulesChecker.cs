@@ -6,6 +6,9 @@ using YaContest.Core.Model;
 
 namespace YaContest.Core.Contest;
 
+/// <summary>Una riga del controllo: testo, se è un avviso (o solo un'informazione), i QSO che riguarda e cosa dire accanto a ciascuno.</summary>
+public sealed record RuleNote(string Text, bool Warn = false, IReadOnlyList<Qso>? Qsos = null, string Each = "", bool IsSubmission = false);
+
 public static class RulesChecker
 {
     /// <summary>Categoria del regolamento che corrisponde alla categoria Cabrillo scelta (es. "SINGLE-OP ALL HIGH").</summary>
@@ -160,30 +163,36 @@ public static class RulesChecker
     }
 
     /// <summary>Tutti gli avvisi del regolamento sul log, in testo per l'operatore.</summary>
-    public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null)
+    public static List<string> Check(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null) =>
+        Notes(engine, log, cabrilloCategory, contestEndUtc).Select(n => n.Text).ToList();
+
+    /// <summary>Gli stessi avvisi di <see cref="Check"/>, ciascuno coi QSO che riguarda.</summary>
+    /// <param name="contestStartUtc">Inizio del contest, se noto; altrimenti stimato dal primo QSO.</param>
+    public static List<RuleNote> Notes(ScoringEngine engine, IReadOnlyList<Qso> log, string cabrilloCategory, DateTime? contestEndUtc = null, DateTime? contestStartUtc = null)
     {
         var def = engine.Def;
         var r = def.Rules;
-        var msgs = new List<string>();
-        if (r == null) { msgs.Add("Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi."); return msgs; }
+        var msgs = new List<RuleNote>();
+        void Add(string text, bool warn = false, IEnumerable<Qso>? qsos = null, string each = "") => msgs.Add(new RuleNote(text, warn, qsos?.ToList(), each));
+        if (r == null) { Add("Questo contest non ha ancora il regolamento completo nella definizione: si controllano solo punti e doppi."); return msgs; }
         var valid = log.Where(q => q.Counts).ToList();
         int xq = log.Count(q => q.XQso);
-        if (xq > 0) msgs.Add($"{xq} QSO segnati «Non contare»: 0 punti, nel Cabrillo escono come X-QSO.");
+        if (xq > 0) Add($"{xq} QSO segnati «Non contare»: 0 punti, nel Cabrillo escono come X-QSO.");
         var cat = MatchCategory(def, cabrilloCategory);
         if (r.Categories.Count > 0)
-            msgs.Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".");
+            Add(cat != null ? $"Categoria: {cat.Label} ({cat.Id})." : $"La categoria «{cabrilloCategory}» non corrisponde a nessuna di questo contest: " + string.Join(", ", r.Categories.Select(c => c.Label)) + ".", cat == null);
 
         // potenza inviata nello scambio (ARRL DX da fuori W/VE) oltre il massimo della categoria dichiarata
         if (cat?.PowerMaxW is double maxW && SentPowerOver(engine, valid, maxW) is { } pw)
-            msgs.Add($"Potenza inviata {pw.Text} W, categoria {cat.Power ?? cat.Id} (max {maxW:0.#} W): controlla la potenza nei dati della stazione o la categoria ({pw.Count} QSO).");
+            Add($"Potenza inviata {pw.Text} W, categoria {cat.Power ?? cat.Id} (max {maxW:0.#} W): controlla la potenza nei dati della stazione o la categoria ({pw.Count} QSO).", true);
 
         // QSO non ammessi e fuori segmento
         var forb = valid.Select(q => (q, why: engine.ForbiddenReason(q))).Where(t => t.why != null).ToList();
-        foreach (var g in forb.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
+        foreach (var g in forb.GroupBy(t => t.why)) Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), $"QSO non ammesso: {g.Key}");
         foreach (var g in valid.Select(q => (q, why: engine.CautionFor(q))).Where(t => t.why != null).GroupBy(t => t.why))
-            msgs.Add($"{g.Count()} QSO da controllare: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).");
+            Add($"{g.Count()} QSO da controllare: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), $"Da controllare: {g.Key}");
         var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
-        foreach (var g in segs.GroupBy(t => t.why)) msgs.Add($"{g.Count()} QSO fuori segmento: {g.Key}.");
+        foreach (var g in segs.GroupBy(t => t.why)) Add($"{g.Count()} QSO fuori segmento: {g.Key}.", true, g.Select(t => t.q), $"Fuori segmento: {g.Key}");
 
         // tempi: ore di attività e pause col metodo a minuti dei log checker (OperatingTimeCalc)
         var lim = TimeLimits.For(def, cabrilloCategory);
@@ -191,60 +200,60 @@ public static class RulesChecker
         {
             var now = contestEndUtc ?? log.Max(q => q.TimeUtc).AddDays(30);
             lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;   // regola dei 10 minuti e cambi di banda: più sotto
-            var rep = OperatingTimeCalc.Compute(lim, log, null, null, now);
-            msgs.Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
+            var rep = OperatingTimeCalc.Compute(lim, log, null, null, now, contestStartUtc);
+            Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
                 + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
-            foreach (var w in rep.Warnings) msgs.Add(w);
+            foreach (var w in rep.Warnings) Add(w, true);
         }
 
         // bande con sessioni a tempo e pausa obbligatoria (CQ Bande Basse: 160 m)
         foreach (var bs in r.Timing?.BandSessions ?? new())
         {
             var bad = BandSessionStatus.Compute(bs, log, DateTime.MaxValue).Violations;
-            msgs.Add(bad.Count == 0 ? $"{bs.Band} m: sessioni di {bs.MaxMinutes} minuti e pause di {bs.PauseMinutes} rispettate."
-                : $"{bs.Band} m: {bad.Count} QSO durante la pausa obbligatoria di {bs.PauseMinutes} minuti (es. {string.Join(", ", bad.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Call}"))}).");
+            Add(bad.Count == 0 ? $"{bs.Band} m: sessioni di {bs.MaxMinutes} minuti e pause di {bs.PauseMinutes} rispettate."
+                : $"{bs.Band} m: {bad.Count} QSO durante la pausa obbligatoria di {bs.PauseMinutes} minuti (es. {string.Join(", ", bad.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Call}"))}).", bad.Count > 0, bad, $"QSO durante la pausa obbligatoria di {bs.PauseMinutes} minuti in {bs.Band} m");
         }
 
         // overlay con limite di ore dichiarato (Classic del CQ WW e del CQ WPX): punteggio delle sole ore che contano
-        if (OverlayScore.Compute(engine, log, cabrilloCategory) is { } ov) msgs.Add(ov.Text() + ".");
+        if (OverlayScore.Compute(engine, log, cabrilloCategory) is { } ov) Add(ov.Text() + ".");
 
         // singolo operatore nei contest VHF e oltre: una banda alla volta, fa fede l'orario del log
         if ((cat?.Operator ?? (cabrilloCategory.Contains("SINGLE-OP", StringComparison.OrdinalIgnoreCase) ? "SINGLE-OP" : null)) == "SINGLE-OP" && def.Distance != null && def.Bands.Count > 1)
         {
             var par = SingleOpOverlaps(valid);
-            if (par.Count > 0) msgs.Add($"Singolo operatore: {par.Count} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {string.Join(", ", par.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.");
+            if (par.Count > 0) Add($"Singolo operatore: {par.Count} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {string.Join(", ", par.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.", true, par, "Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta");
         }
 
         // multi-operatore
         if (cat?.TenMinuteRule == true)
         {
             var ten = TenMinuteViolations(valid);
-            msgs.Add(ten.Count == 0 ? "Regola dei 10 minuti rispettata." : $"Regola dei 10 minuti: {ten.Count} QSO su un'altra banda prima dei 10 minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).");
+            Add(ten.Count == 0 ? "Regola dei 10 minuti rispettata." : $"Regola dei 10 minuti: {ten.Count} QSO su un'altra banda prima dei 10 minuti (es. {string.Join(", ", ten.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Band} {q.Call}"))}).", ten.Count > 0, ten, "Regola dei 10 minuti: cambio di banda troppo presto");
         }
         if (cat?.MaxBandChangesPerHour is int mx)
         {
             var over = BandChangesOver(valid, mx);
-            msgs.Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h: {o.Changes}"))}).");
+            Add(over.Count == 0 ? $"Cambi di banda entro {mx} all'ora." : $"Più di {mx} cambi di banda in {over.Count} ore (es. {string.Join(", ", over.Take(4).Select(o => $"{o.Hour:dd HH}h: {o.Changes}"))}).", over.Count > 0);
         }
 
         // scambio
         if (r.Checks?.SerialIncreasing == true)
         {
             var ser = SerialNotIncreasing(valid, q => engine.FieldsFor(q.Call, q.RcvdExch).ToList().FindIndex(f => f.Kind == "serial"), perBand: def.IsSerialPerBand);
-            if (ser.Count > 0) msgs.Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).");
+            if (ser.Count > 0) Add($"{ser.Count} progressivi ricevuti che non crescono rispetto al QSO prima con la stessa stazione (es. {string.Join(", ", ser.Take(5).Select(q => q.Call))}).", true, ser, "Il progressivo ricevuto non cresce rispetto al QSO prima con la stessa stazione");
         }
 
         if (r.Checks?.MixedExchange == true)
         {
             var mix = valid.Where(q => engine.MixedExchangeWarning(q) != null).ToList();
-            if (mix.Count > 0) msgs.Add($"{mix.Count} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {string.Join(", ", mix.Take(5).Select(q => q.Call + " " + string.Join(" ", q.RcvdExch)))}).");
+            if (mix.Count > 0) Add($"{mix.Count} QSO con lo scambio dell'altro tipo (DX con una sigla al posto del progressivo, W/VE/XE con un numero al posto dello stato), accettati come scritti (es. {string.Join(", ", mix.Take(5).Select(q => q.Call + " " + string.Join(" ", q.RcvdExch)))}).", false, mix, "Scambio dell'altro tipo, accettato come scritto");
         }
 
         // invio del log
         if (r.Submission is { } sub)
         {
             var when = sub.DeadlineDays is int d && contestEndUtc is DateTime end ? $" entro il {end.AddDays(d):dd/MM/yyyy}" : sub.DeadlineDays is int d2 ? $" entro {d2} giorni dalla fine" : "";
-            msgs.Add($"Invio del log ({sub.Format.ToUpperInvariant()}): {sub.Method} {sub.Address}{when}." + (sub.Notes.Length > 0 ? " " + sub.Notes : ""));
+            msgs.Add(new RuleNote($"Invio del log ({sub.Format.ToUpperInvariant()}): {sub.Method} {sub.Address}{when}." + (sub.Notes.Length > 0 ? " " + sub.Notes : ""), IsSubmission: true));
         }
         return msgs;
     }

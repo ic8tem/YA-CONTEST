@@ -1884,7 +1884,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | IMPORTCAB | importa un log Cabrillo o ADIF |
 | RUN / MULT | questo PC è RUN (TX1) o MULT (TX2); con un PC solo vale per i QSO che seguono, se la categoria ha due segnali |
 | OPON | cambia l'operatore attuale (va nei QSO) |
-| CLEARLOG | cancella tutti i QSO del log, dopo aver scritto CANCELLA per conferma. Prima ne fa una copia accanto al log (restano le ultime 5): se la copia non riesce non cancella niente. In multi-operatore solo dalla postazione principale |
+| CLEARLOG | cancella tutti i QSO e i QTC del log, dopo aver scritto CANCELLA per conferma. Prima ne fa una copia accanto al log (restano le ultime 5): se la copia non riesce non cancella niente. In multi-operatore solo dalla postazione principale |
 | SAVELOGX | copia del log nella radice dell'unità X (solo Windows), es. SAVELOGE; se non riesce lo dice |
 | un numero | QSY: frequenza in kHz (o solo i kHz dentro la banda attuale) |
 

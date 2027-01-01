@@ -125,7 +125,7 @@ public partial class MainWindow
             if (call.Length > 0) h.Call = call;
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(s.Def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, s.Def.Id, h);
-            OpenContest(s.Def.Id, file);
+            if (!OpenContest(s.Def.Id, file)) return;   // l'avviso l'ha già dato lui
             Toast("Log nuovo: " + Path.GetFileName(file));
         }
         catch (Exception ex) { Toast("Log nuovo non creato: " + ErrorText.Of(ex)); }

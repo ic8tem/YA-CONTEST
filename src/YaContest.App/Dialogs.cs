@@ -460,6 +460,7 @@ public sealed partial class RadioDialog : FormDialog
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
         _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
+        _txMax = Row("Tempo massimo di trasmissione (s)", Num(s.TxMaxSeconds, 0, 3600), "Ferma messaggi e PTT comandati dal programma se restano in aria più a lungo; avvisa 10 s prima. Riparte a ogni messaggio e a ogni carattere scritto in diretta. 0 = nessun limite; sotto i 15 vale 15. Non tocca il microfono né il tasto della radio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
         _cwPacing = Row("Tastiera CW via CAT", Combo(CwPacings.Values, CwPacings.GetValueOrDefault(s.CwCatPacing, CwPacings["auto"])), "Vale con CW = cat. Le Yaesu trasmettono solo parole intere: ogni parola parte allo spazio o dopo una breve pausa. Le Icom, Kenwood ed Elecraft prendono anche una lettera alla volta.");
@@ -708,7 +709,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _ampAction;
     readonly WrapPanel _ampBandsPanel;
     HashSet<string> _ampExcluded;
-    readonly ComboBox _dataMeans;
+    readonly ComboBox _dataMeans; readonly NumericUpDown _txMax;
     static readonly (string Key, string Label)[] DataMeans = { ("contest", "secondo il contest"), ("rtty", "RTTY"), ("ssb", "SSB") };
     static readonly (string Key, string Label)[] AmpActions = { ("stby", "STBY automatico"), ("block", "blocca la trasmissione del programma"), ("warn", "solo avviso") };
 
@@ -739,6 +740,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
+        _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
@@ -841,7 +843,7 @@ public sealed class NetworkDialog : FormDialog
     }
 
     static readonly (string Key, string Label)[] QLogMethods = { ("sqlite", "Database (qlog.db)"), ("udp", "UDP (WSJT-X Logged ADIF)") };
-    readonly CheckBox _qlOn, _qlBackup, _qlNewer;
+    readonly CheckBox _qlOn, _qlBackup, _qlNewer, _backupAsk;
     readonly ComboBox _qlMethod;
     readonly TextBox _qlPath, _qlUdp;
     YaContest.Core.Export.QLogSettings ReadQLog(YaContest.Core.Export.QLogSettings q)
@@ -954,7 +956,8 @@ public sealed class NetworkDialog : FormDialog
         _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
         Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
         Section("Backup");
-        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox. Copia ogni 10 QSO.");
+        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.");
+        _backupAsk = Row("Senza cartella", new CheckBox { IsChecked = s.BackupAsk, Content = "Proponila quando apro un contest nuovo" });
         Section("Club Log");
         _clOn = Row("Invia i QSO a Club Log", new CheckBox { IsChecked = s.ClubLogEnabled, Content = "In tempo reale nella modalità DXpedition" }, "Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.");
         _clAll = Row("Anche nei contest", new CheckBox { IsChecked = s.ClubLogAllContests, Content = "Non solo in DXpedition" });
@@ -1034,7 +1037,7 @@ public sealed class NetworkDialog : FormDialog
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
         _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true;
-        _s.BackupFolder = _backup.Text ?? "";
+        _s.BackupFolder = (_backup.Text ?? "").Trim(); _s.BackupAsk = _backupAsk.IsChecked == true;
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";
@@ -1881,6 +1884,8 @@ public sealed class CwKeyboardWindow : Window
             _box.IsEnabled = true; _box.Focus();
         };
         Closing += (_, e) => { if (!_closing && _open) { e.Cancel = true; Finish(false); } };
+        void TimeUp() => Finish(true);   // tempo massimo di trasmissione
+        svc.TxTimeUp += TimeUp; Closed += (_, _) => svc.TxTimeUp -= TimeUp;
     }
 
     async void Finish(bool abort)

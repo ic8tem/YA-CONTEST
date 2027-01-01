@@ -13,8 +13,9 @@ namespace YaContest.Core.Contest;
 /// <param name="Typed">Almeno un campo dello scambio l'ha scritto o confermato l'operatore.</param>
 /// <param name="AnsweredCall">Nominativo a cui si è già mandato qualcosa; "" se non ancora. Vale solo se è la stessa stazione di <paramref name="Call"/>.</param>
 /// <param name="InExchange">Il cursore è in un campo dello scambio.</param>
+/// <param name="WorkDupes">In RUN un doppio si lavora come gli altri (spesso chi richiama non ha il QSO nel suo log).</param>
 /// <param name="Force">Ctrl+Invio: con lo scambio completo si saluta e si registra comunque, anche un doppio.</param>
-public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false);
+public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false, bool WorkDupes = false);
 
 /// <summary>Messaggi da mandare (tasti F, nell'ordine), se si registra e se il cursore passa allo scambio.</summary>
 public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = false)
@@ -31,12 +32,14 @@ public static class EsmFlow
         bool answered = EntryLine.SameStation(s.AnsweredCall, call);
         // uno scambio pieno solo di valori proposti (zona, rapporto 599) non è ancora ricevuto: prima si manda il proprio
         bool received = s.Complete && (answered || s.Typed || s.Force);
+        // S&P: decide il cursore. Dal nominativo si chiama (e si resta lì, per richiamare); dallo scambio completo, anche solo
+        // proposto, si manda il proprio e si registra
         if (!s.Run)
             return call.Length == 0 ? EsmStep.Nothing
-                : received ? new(new[] { 2 }, Log: true)
-                : new(new[] { 4 }, ToExchange: true);
+                : s.Complete && (s.InExchange || s.Force) ? new(new[] { 2 }, Log: true)
+                : new(new[] { 4 });
         if (call.Length == 0) return new(new[] { 1 });                       // CQ
-        if (s.Dupe && !(s.Force && s.Complete)) return new(new[] { 6 });     // QSO B4
+        if (s.Dupe && !s.WorkDupes && !(s.Force && s.Complete)) return new(new[] { 6 });   // QSO B4
         if (!received)
             return answered && s.InExchange && Same(call, s.AnsweredCall)
                 ? new(new[] { 8 })                                           // ho già risposto e manca il rapporto: AGN

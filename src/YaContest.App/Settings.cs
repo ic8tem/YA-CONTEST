@@ -27,6 +27,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Lingua del manuale d'uso (codice come in YA-NEC: it, en, pt-br, zh-tw…).</summary>
     public string ManualLanguage { get; set; } = "";
     public string EnterMode { get; set; } = "esm";   // esm | ct
+    /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
+    public bool AutoRunSp { get; set; } = true;
+    /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
+    public bool WorkDupes { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;

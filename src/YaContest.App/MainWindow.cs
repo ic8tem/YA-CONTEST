@@ -273,7 +273,7 @@ public sealed partial class MainWindow : Window
         _modeBtn.Click += (_, _) => CycleMode(1, true);
         _modeBtn.ContextRequested += (_, e) => { e.Handled = true; ModeMenu(); };
         ToolTip.SetTip(_modeBtn, "Clic: modo successivo del contest, e in HF anche RTTY · tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM) · oppure scrivi RTTY, CW, SSB… nel campo nominativo e Invio");
-        _runBtn.Click += (_, _) => { _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); _call.Focus(); };
+        _runBtn.Click += (_, _) => { ToggleRun(); _call.Focus(); };
         InitEsm();
         _tuneBtn.Click += (_, _) => { Services?.ToggleTune(); _call.Focus(); };
         ToolTip.SetTip(_tuneBtn, "Portante per accordare (secondi in Impostazioni › Radio). Ripremi o ESC per fermare.");
@@ -1146,7 +1146,7 @@ public sealed partial class MainWindow : Window
             if (_mode != Mode.RTTY) { Stack.Clear(); _digital.ShowStack(); }
             else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
         }
-        if (CqMoved()) { StopCqLoop(); Toast("Frequenza cambiata: CQ automatico fermato"); }
+        CheckCqMove();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
@@ -1737,7 +1737,7 @@ public sealed partial class MainWindow : Window
         Wipe();
         // RTTY in RUN: tocca al prossimo dei nominativi in attesa
         Stack.Remove(q.Call);
-        if (_run && _mode == Mode.RTTY && Stack.Next(IsDupeNow) is { } next) PutText(next);
+        if (_run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
         _digital.ShowStack();
     }
 
@@ -1753,6 +1753,8 @@ public sealed partial class MainWindow : Window
     }
 
     bool IsDupeNow(string call) => EvaluateNow(call)?.IsDupe == true;
+    /// <summary>In coda un doppio si salta solo se i doppi in RUN non si lavorano.</summary>
+    bool SkipQueued(string call) => !_s.WorkDupes && IsDupeNow(call);
 
     /// <summary>Colore del nominativo come nella band map: verde due moltiplicatori, rosso uno, blu da collegare, grigio già collegato.</summary>
     public string CallColor(string call) => EvaluateNow(call) is not { } ev ? "YaText"
@@ -1762,8 +1764,8 @@ public sealed partial class MainWindow : Window
     {
         call = call.Trim().ToUpperInvariant();
         if (string.Equals((_call.Text ?? "").Trim(), call, StringComparison.OrdinalIgnoreCase)) { Toast($"{call} è già nel campo"); return; }
-        if (IsDupeNow(call)) { Toast($"{call}: già collegato, non va in attesa"); return; }
-        if (Stack.Add(call, _freqKHz)) _digital.ShowStack();
+        if (SkipQueued(call)) { Toast($"{call}: già collegato, non va in attesa"); return; }
+        if (Stack.Add(call, _freqKHz)) { _digital.ShowStack(); if (IsDupeNow(call)) Toast($"{call} in attesa: già collegato su questa banda"); }
         else Toast(Stack.Calls.Contains(call) ? $"{call} è già in attesa" : $"«{call}» non è un nominativo");
     }
 
@@ -1773,7 +1775,7 @@ public sealed partial class MainWindow : Window
     /// </summary>
     void FinishRunQso(params int[] keys) => WithSerial(() =>
     {
-        if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !IsDupeNow(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
+        if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !SkipQueued(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
         { SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys); LogNow(); return; }
         var done = (_call.Text ?? "").Trim().ToUpperInvariant();
         LogNow();
@@ -1874,7 +1876,9 @@ public sealed partial class MainWindow : Window
             var cur = (_call.Text ?? "").Trim().ToUpperInvariant();
             if (cur.Length > 0 && cur != text && (spot | Stack.Taken(text) || EntryLine.IsOtherStation(cur, text))) ClearForNewStation(); else ClearStale(text);
             if (spot) _esmCall = "";
-            _call.Text = text; if (focus) _call.Focus(); _call.CaretIndex = text.Length; return;
+            _call.Text = text;
+            if (focus || _exch.Any(t => t.IsFocused)) _call.Focus();   // mai lasciare il cursore nello scambio di prima: in S&P Invio registrerebbe
+            _call.CaretIndex = text.Length; return;
         }
         var target = _exch.FirstOrDefault(t => string.IsNullOrEmpty(t.Text) || t.Text is "599" or "59") ?? _exch[^1];
         var idx = _exch.IndexOf(target);
@@ -1971,7 +1975,7 @@ public sealed partial class MainWindow : Window
             case Key.W when e.KeyModifiers == KeyModifiers.Alt: Wipe(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == KeyModifiers.Alt: Services?.RotateToCurrent(); e.Handled = true; break;
             case Key.L when e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift): Services?.RotateToCurrent(true); e.Handled = true; break;
-            case Key.U when e.KeyModifiers == KeyModifiers.Alt: _run = !_run; if (!_run) StopCqLoop(); RefreshRadio(); e.Handled = true; break;
+            case Key.U when e.KeyModifiers == KeyModifiers.Alt: ToggleRun(); e.Handled = true; break;
             case Key.Up when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(-1); e.Handled = true; break;
             case Key.Down when e.KeyModifiers == KeyModifiers.Control: Services?.NextSpot(1); e.Handled = true; break;
             case Key.PageUp when e.KeyModifiers == KeyModifiers.Control: Services?.Rit(+1); e.Handled = true; break;
@@ -2100,6 +2104,7 @@ public sealed partial class MainWindow : Window
 
     void OnTxFinished()
     {
+        if (Cq.Active != null) DispatcherTimer.RunOnce(RefreshRadio, TimeSpan.FromSeconds(1));   // VFO girato durante il messaggio
         if (!_rpt || !_cqLoop) return;
         _rptTimer?.Stop();
         _rptTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Math.Clamp(_s.CqRepeatSeconds, 0.5, 60)) };
@@ -2129,6 +2134,7 @@ public sealed partial class MainWindow : Window
 
     void SendFKey(int k, bool fromLoop)
     {
+        if (!fromLoop && k == 1) NoteCq();
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;

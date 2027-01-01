@@ -33,6 +33,7 @@ public sealed class BandMapView : Control
     public event Action<SpotItem?>? ClearRequested;
     double _offsetKHz;                       // spostamento con la rotella rispetto alla frequenza della radio
     readonly List<(Rect Box, SpotItem Spot)> _hits = new();
+    Rect _cqBox;                             // segno «CQ»: un clic riporta alla frequenza di CQ
 
     Settings? S => Owner?.Settings;
     /// <summary>Beacon (ambra) e segno degli spot dello skimmer CW (azzurro) sul fondo scuro del panadapter.</summary>
@@ -129,6 +130,19 @@ public sealed class BandMapView : Control
             ctx.DrawLine(new Pen(accent, 2), new Point(0, y), new Point(w, y));
         }
 
+        // frequenza su cui si chiamava CQ: linea tratteggiata e segno sul righello
+        _cqBox = default;
+        if (Owner?.CqMark(Band) is { } cq && cq.TxKHz >= fLo && cq.TxKHz <= fHi)
+        {
+            double y = Y(cq.TxKHz, top);
+            var cb = Br("YaMult2", Brushes.LimeGreen);
+            ctx.DrawLine(new Pen(cb, 1, DashStyle.Dash), new Point(0, y), new Point(w, y));
+            var ft = new FormattedText("CQ", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Fam, FontStyle.Normal, FontWeight.Bold), 12 * k, OnFill(cb));
+            _cqBox = new Rect(1, y - LineH / 2, ft.Width + 8, LineH);
+            ctx.DrawRectangle(cb, null, _cqBox, 3, 3);
+            ctx.DrawText(ft, new Point(5, y - ft.Height / 2));
+        }
+
         // spot: etichette in ordine verticale, spinte giù se si sovrappongono, con un trattino verso la frequenza vera
         _hits.Clear();
         double last = double.NegativeInfinity;
@@ -205,7 +219,8 @@ public sealed class BandMapView : Control
         if (!p.Properties.IsLeftButtonPressed) return;
         // in trasmissione niente QSY né selezione di spot: solo un avviso
         if (Owner?.Services?.QsyBlockedByTx() == true) { e.Handled = true; return; }
-        if (pos.X <= RulerW)
+        if (_cqBox.Contains(pos)) { _offsetKHz = 0; Owner?.GoToCq(); }
+        else if (pos.X <= RulerW)
         {
             // clic sul righello: la radio va su quella frequenza
             double f = Math.Round(F(pos.Y, TopKHz(Bounds.Height)), 2);
@@ -226,7 +241,7 @@ public sealed class BandMapView : Control
         base.OnPointerMoved(e);
         var pos = e.GetPosition(this);
         Cursor = new Cursor(pos.X <= RulerW || _hits.Any(t => t.Box.Contains(pos)) ? StandardCursorType.Hand : StandardCursorType.Arrow);
-        ToolTip.SetTip(this, pos.X <= RulerW ? $"QSY a {F(pos.Y, TopKHz(Bounds.Height)).ToString("0.00", CultureInfo.InvariantCulture)} kHz" : null);
+        ToolTip.SetTip(this, _cqBox.Contains(pos) ? "Torna alla frequenza di CQ, in RUN (Ctrl+Q)" : pos.X <= RulerW ? $"QSY a {F(pos.Y, TopKHz(Bounds.Height)).ToString("0.00", CultureInfo.InvariantCulture)} kHz" : null);
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)

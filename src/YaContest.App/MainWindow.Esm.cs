@@ -32,7 +32,8 @@ public partial class MainWindow
         ShowEsm();
     }
 
-    EsmState EsmNow(bool dupe, bool force = false) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall, _exch.Any(t => t.IsFocused), force);
+    EsmState EsmNow(bool dupe, bool force = false) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
+        _exch.Any(t => t.IsFocused) || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes);   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
@@ -113,22 +114,25 @@ public partial class MainWindow
     }
 
     /// <summary>Invio con ESM acceso.</summary>
-    void EsmEnter(bool force)
+    /// <param name="confirmed">Ripetuto dopo la conferma del locatore: il cursore può non essere ancora tornato nello scambio.</param>
+    void EsmEnter(bool force, bool confirmed = false)
     {
         var call = (_call.Text ?? "").Trim();
         // un'altra stazione scritta sopra quella di prima: lo scambio di prima non è il suo (Ctrl+Invio registra quello che c'è)
         if (!force && call.Length > 0 && ClearStale(call)) OnCallChanged();
         bool dupe = call.Length >= 3 && _session != null && _session.Engine.Evaluate(Candidate(), _session.Log).IsDupe;
-        var step = EsmFlow.Next(EsmNow(dupe, force));
+        var st = EsmNow(dupe, force);
+        var step = EsmFlow.Next(confirmed ? st with { InExchange = true } : st);
         if (step.Keys.Length == 0) return;
         if (!step.Log)
         {
             if (step.Keys.Length == 1) SendKey(step.Keys[0]); else SendKeys(step.Keys);
-            if (call.Length > 0 && step.ToExchange) { _esmCall = call; FocusNext(_call); }
+            if (step.Keys[0] is 4 or 5) _esmCall = call;
+            if (step.ToExchange) FocusNext(_call);
             ShowEsm();
             return;
         }
-        if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
+        if (!ExchangeValidOrWarn(force, () => EsmEnter(force, true))) return;
         if (_run) FinishRunQso(step.Keys);
         else WithSerial(() => { SendBeforeLog(step.Keys); LogNow(); });
         ShowEsm();

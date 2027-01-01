@@ -55,6 +55,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.R && e.KeyModifiers == KeyModifiers.Control) { OpenRateWindow(); return true; }   // andamento del rate
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.Shift) { new ManualWindow().Show(this); return true; }
         if (e.Key == Key.K && e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Alt) { OpenCwKeyboard(); return true; }
+        if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Control) { GoToCq(); return true; }   // torna a chiamare CQ
         if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Alt && _session?.Def.Qtc?.Enabled == true)
         {   // finestra dei QTC per il nominativo nel campo, altrimenti per l'ultimo QSO
             var c = (_call.Text ?? "").Trim();
@@ -248,7 +249,7 @@ public sealed partial class MainWindow
             if (retry != null && AskLocatorConfirm(retry)) return false;
             // avvisi morbidi (gli errori più frequenti nei controlli dei log): al primo Invio si avvisa, al secondo si registra
             var w = SoftWarnings();
-            var sig = (Band.FromKHz(_freqKHz) == null ? "?" : "") + (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
+            var sig = WarnSig();
             if (w.Count == 0 || sig == _warnedSig) { _warnedSig = ""; return true; }
             _warnedSig = sig;
             _info2.Text = "⚠ " + string.Join(" · ", w.Select(x => x.message)) + " — Invio di nuovo per registrare";
@@ -266,6 +267,7 @@ public sealed partial class MainWindow
     }
 
     string _warnedSig = "";
+    string WarnSig() => (Band.FromKHz(_freqKHz) == null ? "?" : "") + (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
     string _locConfirmedSig = "";
     bool _locAsking;
 
@@ -567,7 +569,8 @@ public sealed partial class MainWindow
     public void SetRunMode(bool run)
     {
         if (_run == run) return;
-        _run = run;
+        _run = run; Cq.Leave();
+        if (!run) StopCqLoop();
         RefreshRadio();
     }
 

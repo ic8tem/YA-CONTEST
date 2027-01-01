@@ -32,7 +32,61 @@ public partial class MainWindow
         ShowEsm();
     }
 
-    EsmState EsmNow(bool dupe) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall, _exch.Any(t => t.IsFocused));
+    EsmState EsmNow(bool dupe, bool force = false) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
+        _exch.Any(t => t.IsFocused) || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes);   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
+
+    // ------------------------------------------------------------------ di chi è lo scambio nei campi
+    /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
+    readonly Dictionary<TextBox, string> _exchFor = new();
+
+    bool IsStale(TextBox t, string call) => !string.IsNullOrWhiteSpace(t.Text) && _exchFor.TryGetValue(t, out var c) && c.Length > 0 && !EntryLine.SameStation(c, call);
+
+    /// <summary>Un'altra stazione al posto di quella nei campi: scambio, rapporto e nota di prima non valgono. Il progressivo prenotato resta.</summary>
+    void ClearForNewStation()
+    {
+        foreach (var t in _exch) t.Text = "";
+        _autoZone.Clear(); _exchFor.Clear();
+        _esmCall = ""; _pendingNote = ""; _warnedSig = "";
+        _sentRstBox.Text = SentRstDefault;
+        PrefillRst();
+    }
+
+    /// <summary>Toglie quello che era stato scritto per un'altra stazione; vero se c'era qualcosa.</summary>
+    bool ClearStale(string call)
+    {
+        var old = _exch.Where(t => IsStale(t, call)).ToList();
+        if (old.Count == 0) return false;
+        foreach (var t in old) { t.Text = ""; _exchFor.Remove(t); }
+        _pendingNote = ""; _sentRstBox.Text = SentRstDefault;
+        PrefillRst();
+        return true;
+    }
+
+    // ------------------------------------------------------------------ scambio incompleto
+    /// <summary>Primo campo obbligatorio vuoto, o -1.</summary>
+    int MissingField() => _session == null ? -1 : EntryLine.FirstMissing(_session.Engine.FieldsFor(_call.Text ?? "", _exch.Select(t => t.Text ?? "").ToArray()), _exch.Select(t => t.Text).ToArray());
+
+    /// <summary>Vero se lo scambio è completo; altrimenti dice quale campo manca e ci porta il cursore (campo nominativo vuoto: niente).</summary>
+    bool CompleteOrWarn()
+    {
+        if (ExchangeComplete()) return true;
+        var call = (_call.Text ?? "").Trim();
+        if (_session == null || call.Length == 0) return false;
+        int i = call.Length < 3 ? -1 : MissingField();
+        if (i >= 0 && _call.IsFocused) FocusNext(_call);   // come con Spazio: in fonia si prenota il numero
+        var f = i < 0 ? null : _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray())[i];
+        _info2.Text = f == null ? "⚠ nominativo incompleto: QSO non registrato" : $"⚠ manca {(f.Label.Length > 0 ? f.Label : f.Id)}: QSO non registrato";
+        _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
+        var box = i < 0 ? _call : _exch[i];
+        box.Focus(); box.SelectAll();
+        return false;
+    }
+
+    /// <summary>Stile CT, tasto +: TU e registra.</summary>
+    void PlusKey()
+    {
+        if (CompleteOrWarn() && ExchangeValidOrWarn(false, PlusKey)) FinishRunQso();
+    }
 
     /// <summary>Almeno un campo ricevuto, RST a parte, scritto o confermato dall'operatore.</summary>
     bool ExchangeTyped()
@@ -44,7 +98,7 @@ public partial class MainWindow
         {
             if (f[i].Kind == "rst") continue;
             any = true;
-            if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i])) return true;
+            if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i]) && !IsStale(_exch[i], _call.Text ?? "")) return true;
         }
         return !any && _exch.Any(t => t.IsFocused);   // contest col solo rapporto: basta essere passati allo scambio
     }
@@ -60,20 +114,25 @@ public partial class MainWindow
     }
 
     /// <summary>Invio con ESM acceso.</summary>
-    void EsmEnter(bool force)
+    /// <param name="confirmed">Ripetuto dopo la conferma del locatore: il cursore può non essere ancora tornato nello scambio.</param>
+    void EsmEnter(bool force, bool confirmed = false)
     {
         var call = (_call.Text ?? "").Trim();
+        // un'altra stazione scritta sopra quella di prima: lo scambio di prima non è il suo (Ctrl+Invio registra quello che c'è)
+        if (!force && call.Length > 0 && ClearStale(call)) OnCallChanged();
         bool dupe = call.Length >= 3 && _session != null && _session.Engine.Evaluate(Candidate(), _session.Log).IsDupe;
-        var step = EsmFlow.Next(EsmNow(dupe));
+        var st = EsmNow(dupe, force);
+        var step = EsmFlow.Next(confirmed ? st with { InExchange = true } : st);
         if (step.Keys.Length == 0) return;
         if (!step.Log)
         {
             if (step.Keys.Length == 1) SendKey(step.Keys[0]); else SendKeys(step.Keys);
-            if (call.Length > 0 && step.ToExchange) { _esmCall = call; FocusNext(_call); }
+            if (step.Keys[0] is 4 or 5) _esmCall = call;
+            if (step.ToExchange) FocusNext(_call);
             ShowEsm();
             return;
         }
-        if (!ExchangeValidOrWarn(force, () => OnEnter(force))) return;
+        if (!ExchangeValidOrWarn(force, () => EsmEnter(force, true))) return;
         if (_run) FinishRunQso(step.Keys);
         else WithSerial(() => { SendBeforeLog(step.Keys); LogNow(); });
         ShowEsm();

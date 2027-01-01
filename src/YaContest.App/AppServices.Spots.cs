@@ -341,8 +341,9 @@ public sealed partial class AppServices
             _w.SetRunMode(false);
             return;
         }
+        if (!s.Call.Equals(_w.EntryCall, StringComparison.OrdinalIgnoreCase) && !_w.MayLeaveQso(s.Call + "@" + Math.Round(s.FreqKHz))) return;
         SetFrequency(Math.Round(s.FreqKHz + (s.IsSkimmer && s.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
         _w.SetRunMode(false);
-        _w.PutText(s.Call);
+        _w.PutText(s.Call, spot: true);
     }
 }

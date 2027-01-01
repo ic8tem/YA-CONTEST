@@ -1088,25 +1088,19 @@ public sealed partial class AppServices : IDisposable
         try
         {
             // nelle macro «<» alza e «>» abbassa la velocità di 2 WPM; a fine messaggio torna quella di prima
+            // (o quella scelta nel frattempo con PagSu/PagGiù)
             if (text.IndexOfAny(new[] { '<', '>' }) >= 0)
             {
-                int base0 = _s.CwWpm, wpm = base0;
-                var seg = new System.Text.StringBuilder();
                 try
                 {
-                    foreach (var c in text + " ")
+                    foreach (var (seg, delta) in CwSpeedSteps.Split(text + " "))
                     {
-                        if (c is '<' or '>')
-                        {
-                            if (seg.Length > 0) { if (!await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false)) return; seg.Clear(); }
-                            wpm = Math.Clamp(wpm + (c == '<' ? 2 : -2), 10, 60);
-                            _cw!.SetSpeed(wpm);
-                        }
-                        else seg.Append(c);
+                        _cw!.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, delta));
+                        if (!await _cw.SendAsync(seg).ConfigureAwait(false)) return;
                     }
-                    sentOk = seg.Length == 0 || await _cw!.SendAsync(seg.ToString()).ConfigureAwait(false);
+                    sentOk = true;
                 }
-                finally { _cw?.SetSpeed(base0); }
+                finally { _cw?.SetSpeed(_s.CwWpm); }
                 return;
             }
             sentOk = await _cw!.SendAsync(text + " ").ConfigureAwait(false);
@@ -1983,9 +1977,16 @@ public sealed partial class AppServices : IDisposable
     public void SelfSpot()
     {
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        var cmd = string.Create(CultureInfo.InvariantCulture, $"DX {_w.FreqKHz:0.0} {_s.Station.Call} CQ");
-        _ = _cluster.SendAsync(cmd);
-        _w.Toast("Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
+        var cmd = DxCommands.Self(_w.FreqKHz, SplitTxKHz, _s.Station.Call);
+        _ = SendCluster(cmd, "Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
+    }
+
+    /// <summary>Manda il comando e dice «inviato» solo se è partito davvero (il cluster può essere caduto).</summary>
+    async Task SendCluster(string cmd, string done)
+    {
+        bool ok = false;
+        try { if (_cluster is { } c) ok = await c.SendAsync(cmd).ConfigureAwait(false); } catch (ObjectDisposedException) { }
+        _w.Toast(ok ? done : "Cluster non collegato, non inviato: " + cmd);
     }
 
     /// <summary>Comando qualsiasi al cluster (Alt+T, come QARTest).</summary>
@@ -1993,8 +1994,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (string.IsNullOrWhiteSpace(cmd)) return;
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        _ = _cluster.SendAsync(cmd.Trim());
-        _w.Toast("Al cluster: " + cmd.Trim());
+        _ = SendCluster(cmd.Trim(), "Al cluster: " + cmd.Trim());
     }
 
     public void SpotCurrent(string call)
@@ -2002,9 +2002,8 @@ public sealed partial class AppServices : IDisposable
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) { _w.Toast("Scrivi il nominativo da segnalare"); return; }
         if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
-        var cmd = string.Create(CultureInfo.InvariantCulture, $"DX {_w.FreqKHz:0.0} {call}");
-        _ = _cluster.SendAsync(cmd);
-        _w.Toast("Spot inviato: " + cmd);
+        var cmd = DxCommands.Spot(_w.FreqKHz, call);
+        _ = SendCluster(cmd, "Spot inviato: " + cmd);
     }
 
     // ================================================================== eventi dal log

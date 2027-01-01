@@ -56,7 +56,7 @@ public sealed class ContestSession
     {
         int n = 0;
         bool serial = Def.Sent.Values.Any(l => l.Contains("serial"));
-        bool perBand = Def.IsSerialPerBand;
+        bool perBand = SerialPerBand;
         var counters = new Dictionary<string, int>();
         foreach (var q in Log.OrderBy(q => q.TimeUtc))
         {
@@ -445,7 +445,9 @@ public sealed class ContestSession
     }
 
     /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
-    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Def, Log, band);
+    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Log, band, SerialPerBand);
+    /// <summary>Progressivi separati per banda nella categoria di questo log (CQ WPX: sì per M/2 e M/M).</summary>
+    public bool SerialPerBand => Def.IsSerialPerBandIn(Header?.Category);
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud). Restituisce null se è riuscita, altrimenti l'errore.</summary>
     public Exception? Backup(string folder)

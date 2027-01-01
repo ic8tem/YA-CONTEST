@@ -227,6 +227,7 @@
     "transmitter": "UNLIMITED",
     "mode": "MIXED",
     "power": "HIGH",
+    "serialPerBand": true,
     "notes": "Un solo segnale per banda; progressivi separati per banda."
    },
    {

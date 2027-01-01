@@ -497,7 +497,7 @@ public sealed partial class MainWindow
     ContestSession? _resSession;
     bool _resPending, _resWarned;
 
-    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.Def.IsSerialPerBand || _resBand == band);
+    bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.SerialPerBand || _resBand == band);
 
     /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
     int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);

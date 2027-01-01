@@ -2054,7 +2054,7 @@ public sealed partial class AppServices : IDisposable
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
-                SerialPerBand = session.Def.IsSerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             link.QsoChanged += c => Ui(() => ApplyRemote(c));

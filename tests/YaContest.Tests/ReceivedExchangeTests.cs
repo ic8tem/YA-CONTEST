@@ -1,0 +1,65 @@
+// YA-CONTEST — GPL-3.0-or-later
+using Xunit;
+using YaContest.App;
+using YaContest.Core.Contest;
+using YaContest.Core.LogCheck;
+using YaContest.Core.Model;
+using YaContest.Tests.Sim;
+
+namespace YaContest.Tests;
+
+/// <summary>Progressivi per banda secondo la categoria (CQ WPX), zone mai ricevute, zona ITU del Gagarin, sigle equivalenti nel confronto fra log.</summary>
+public class ReceivedExchangeTests
+{
+    static ContestDefinition Def(string id) => SimWorld.Instance.Defs.First(d => d.File == id).Def;
+    static ScoringEngine Engine(string id, string call = "IK8ABC") => new(Def(id), new StationInfo { Call = call, CqZone = 15, ItuZone = 28 }, SimWorld.Instance.Cty);
+    static int _n;
+    static Qso Q(string call, string band, params string[] rx) => new() { Call = call, Band = band, Mode = Mode.CW, TimeUtc = new DateTime(2026, 11, 28, 12, 0, 0, DateTimeKind.Utc).AddSeconds(++_n), RcvdExch = rx };
+
+    // ------------------------------------------------------------------ progressivo per categoria
+    [Theory]
+    [InlineData("SINGLE-OP ALL HIGH NON-ASSISTED", false)]
+    [InlineData("MULTI-OP ONE ALL HIGH", false)]
+    [InlineData("MULTI-OP ALL HIGH", false)]            // trasmettitori non scelti: numerazione unica
+    [InlineData("MULTI-OP TWO ALL HIGH", true)]
+    [InlineData("MULTI-OP UNLIMITED ALL HIGH", true)]
+    [InlineData("MULTI-OP DISTRIBUTED ALL HIGH", true)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void CqWpx_ProgressivoPerBandaSoloM2EMM(string? category, bool perBand)
+    {
+        foreach (var id in new[] { "CQWPXCW", "CQWPXSSB", "CQWPXRTTY" }) Assert.Equal(perBand, Def(id).IsSerialPerBandIn(category));
+        Assert.False(Def("CQWPXCW").IsSerialPerBand);
+        Assert.True(Def("IARUR1VHF").IsSerialPerBandIn(category));      // dove lo dice il contest la categoria non cambia niente
+        Assert.False(Def("CQWWCW").IsSerialPerBandIn(category));
+        var log = new[] { new Qso { Band = "20", SentNr = 7 }, new Qso { Band = "40", SentNr = 2 } };
+        Assert.Equal(perBand ? 3 : 8, SerialNumbers.Next(Def("CQWPXCW"), log, "40", category));
+        Assert.Equal(8, SerialNumbers.Next(Def("CQWPXCW"), log, "40"));
+    }
+
+    [Fact]
+    public void ProgressivoPerBanda_OgniCategoriaDelRegolamento()
+    {
+        static string Cabrillo(CategoryRule c) => string.Join(" ", new[] { c.Operator, c.Transmitter, c.Band, c.Power, c.Mode, c.Station, c.Assisted }.Where(x => !string.IsNullOrEmpty(x)).Select(x => x!.Split('|')[0]));
+        var with = SimWorld.Instance.Defs.Where(d => d.Def.Rules?.Categories.Any(c => c.SerialPerBand != null) == true).ToList();
+        Assert.Equal(new[] { "ARIDX", "CQWPXCW", "CQWPXRTTY", "CQWPXSSB", "OKOMDXCW", "OKOMDXSSB", "RDXC", "TRANSTASMAN" }, with.Select(d => d.File).OrderBy(x => x, StringComparer.Ordinal));
+        foreach (var (file, d) in with.Select(x => (x.File, x.Def)))
+            foreach (var c in d.Rules!.Categories.Where(c => c.Operator is "SINGLE-OP" or "MULTI-OP" && string.IsNullOrEmpty(c.Overlay)))
+                Assert.True((c.SerialPerBand == true) == d.IsSerialPerBandIn(Cabrillo(c)), $"{file} {c.Id}: {Cabrillo(c)}");
+    }
+
+    [Fact]
+    public void CqWpx_LaSessioneSegueLaCategoriaDelLog()
+    {
+        var f = Path.Combine(Path.GetTempPath(), "yac_wpx_" + Guid.NewGuid().ToString("N") + ".yalog");
+        try
+        {
+            ContestSession.Create(f, "CQWPXCW", new ContestHeader { Category = "MULTI-OP TWO ALL HIGH" });
+            var s = new ContestSession(Def("CQWPXCW"), new StationInfo { Call = "IK8ABC" }, SimWorld.Instance.Cty, f);
+            Assert.True(s.SerialPerBand);
+            var q = Q("K1ABC", "20", "599", "12"); q.SentNr = s.NextSerial("20"); s.Add(q);
+            Assert.Equal((2, 1), (s.NextSerial("20"), s.NextSerial("40")));
+        }
+        finally { File.Delete(f); }
+    }
+}

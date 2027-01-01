@@ -446,6 +446,7 @@
     "label": "Multi-operatore multi-trasmettitore",
     "operator": "MULTI-OP",
     "transmitter": "UNLIMITED",
+    "serialPerBand": true,
     "notes": "Al massimo sei segnali, uno per banda; progressivo separato per banda."
    },
    {

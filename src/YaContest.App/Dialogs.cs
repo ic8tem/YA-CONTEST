@@ -285,12 +285,12 @@ public sealed class ContestHeaderDialog : FormDialog
         if (def != null && def.Sent.Values.Any(l => l.Contains("serial")))
         {
             // solo informazione: la scelta viene dal regolamento (campo serialPerBand della definizione)
-            bool pb = def.IsSerialPerBand;
+            bool pb = def.IsSerialPerBandIn(h.Category);
             Row("Progressivo", new TextBlock
             {
                 Text = pb ? "Da 001 su ogni banda (dal regolamento)" : "Unico per tutto il contest (dal regolamento)",
                 TextWrapping = Avalonia.Media.TextWrapping.Wrap, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            }, pb ? "Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione."
+            }, pb && !def.IsSerialPerBand ? "Per la categoria scelta: in multi-single e singolo operatore la numerazione è unica." : pb ? "Come nei contest IARU R1 VHF/UHF/µW: ogni banda ha il suo log e la sua numerazione."
                   : (def.Bands.Count > 1 ? "Il numero continua cambiando banda." : null));
         }
         Section("Per l'intestazione dei log");

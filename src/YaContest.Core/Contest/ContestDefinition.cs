@@ -66,6 +66,10 @@ public sealed class ContestDefinition
     public bool? SerialPerBand { get; set; }
     /// <summary>Il progressivo riparte da 001 su ogni banda: <see cref="SerialPerBand"/> se scritto nella definizione, altrimenti sì nei contest a distanza.</summary>
     [JsonIgnore] public bool IsSerialPerBand => SerialPerBand ?? Distance != null;
+    /// <summary>Come <see cref="IsSerialPerBand"/>, ma nella categoria scelta: CQ WPX, unico per il multi-single e da 001 su ogni banda
+    /// per multi-two e multi-multi (<see cref="CategoryRule.SerialPerBand"/>).</summary>
+    public bool IsSerialPerBandIn(string? cabrilloCategory) =>
+        Rules?.Categories.Any(c => c.SerialPerBand != null) == true && RulesChecker.MatchCategory(this, cabrilloCategory ?? "")?.SerialPerBand is bool b ? b : IsSerialPerBand;
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
     /// <summary>Regole dei punti: vale la prima che corrisponde.</summary>
@@ -405,6 +409,8 @@ public sealed class CategoryRule
     public string? Time { get; set; }
     /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante, anche non di seguito (FT4 Field Day: 12 o 24).</summary>
     public int? BestClockHours { get; set; }
+    /// <summary>Progressivi da 001 su ogni banda in questa categoria (CQ WPX M/2 e M/M); null = come dice il contest.</summary>
+    public bool? SerialPerBand { get; set; }
     /// <summary>Potenza massima in watt (es. LOW 100, QRP 5).</summary>
     public double? PowerMaxW { get; set; }
     /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>

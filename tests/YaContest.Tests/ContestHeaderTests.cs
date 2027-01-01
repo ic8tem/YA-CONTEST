@@ -118,6 +118,18 @@ public class ContestHeaderTests : IDisposable
     }
 
     [Fact]
+    public void Renaming_a_log_does_not_depend_on_its_side_files()
+    {
+        string f = Path.Combine(_dir, "a.yalog"), to = Path.Combine(_dir, "b.yalog");
+        foreach (var x in new[] { "", ".multiop.json", ".qtc.json" }) File.WriteAllText(f + x, "x");
+        Directory.CreateDirectory(to + ".multiop.json");   // il primo file accessorio non si può spostare
+        int failed = 0; LogNames.Move(f, to, _ => failed++);
+        Assert.Equal(1, failed); Assert.True(File.Exists(to)); Assert.False(File.Exists(f));
+        Assert.True(File.Exists(to + ".qtc.json"));        // gli altri sì
+        Assert.Throws<FileNotFoundException>(() => LogNames.Move(f, Path.Combine(_dir, "c.yalog")));
+    }
+
+    [Fact]
     public void Old_logs_without_data_get_them_and_keep_their_date()
     {
         var f = Path.Combine(_dir, "PROVA_2026.yalog"); var st = General();

@@ -1295,6 +1295,7 @@ public sealed class QsoEditDialog : FormDialog
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
     readonly TextBox? _rcvdExtra;
     readonly ComboBox _mode;
+    readonly ComboBox? _tx;
     readonly CheckBox _xqso;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
@@ -1306,6 +1307,11 @@ public sealed class QsoEditDialog : FormDialog
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
         _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.");
+        if (s.TxRules is { LogsTransmitter: true } tr)
+        {
+            var names = tr.MultStationAllowed ? new[] { "TX1 (run)", "TX2 (mult)" } : new[] { "TX1", "TX2" };
+            _tx = Row("Trasmettitore", Combo(names, names[q.Radio > 1 ? 1 : 0]), "Chi ha fatto il QSO: nel Cabrillo è l'ultima colonna (0 o 1).");
+        }
         // scambio ricevuto: un campo per voce del regolamento (RST, locatore, numero…), come i campi separati dell'ADIF
         var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
         for (int i = 0; i < fields.Count; i++)
@@ -1341,6 +1347,7 @@ public sealed class QsoEditDialog : FormDialog
         _q.Mode = Enum.Parse<Mode>(_mode.SelectedItem as string ?? "CW");
         _q.Call = (_call.Text ?? "").Trim().ToUpperInvariant();
         _q.XQso = _xqso.IsChecked == true;
+        if (_tx != null && _tx.SelectedIndex >= 0 && _tx.SelectedIndex != (_orig.Radio > 1 ? 1 : 0)) _q.Radio = _tx.SelectedIndex + 1;
         var rc = _rcvd.Select(r => (r.Box.Text ?? "").Trim().ToUpperInvariant()).ToList();
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);

@@ -4,6 +4,7 @@ using YaContest.Core.Contest;
 using YaContest.Core.Geo;
 using YaContest.Core.Diag;
 using YaContest.Core.Model;
+using YaContest.Core.MultiOp;
 
 namespace YaContest.App;
 
@@ -163,6 +164,27 @@ public sealed class ContestSession
         }
         catch (IOException ex) { Diagnostics.Write("Dati del log", ex); }
         return res;
+    }
+
+    // ------------------------------------------------------------------ trasmettitore dei QSO fatti qui (senza rete fra più PC)
+    (string Category, InterlockRules Rules)? _txRules;
+    /// <summary>Regole di trasmissione della categoria scritta nel log.</summary>
+    public InterlockRules TxRules
+    {
+        get
+        {
+            var c = Header?.Category ?? "";
+            if (_txRules?.Category != c) _txRules = (c, InterlockDefinition.For(Def, c));
+            return _txRules!.Value.Rules;
+        }
+    }
+
+    int _tx;
+    /// <summary>1 = run (TX1), 2 = mult (TX2); sempre 1 dove la categoria ha un segnale solo. Riaprendo il log si riprende dall'ultimo QSO.</summary>
+    public int Tx
+    {
+        get => !TxRules.LogsTransmitter ? 1 : _tx > 0 ? _tx : Log.Count > 0 && Log[^1].Radio == 2 ? 2 : 1;
+        set => _tx = value;
     }
 
     // ------------------------------------------------------------------ QSO già inviati a LoTW e QRZ

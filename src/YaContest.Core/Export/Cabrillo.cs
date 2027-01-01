@@ -71,7 +71,7 @@ public sealed class CabrilloOptions
     public string CreatedBy { get; set; } = "YA-CONTEST 0.1";
     public string Certificate { get; set; } = "";
     public List<string> Soapbox { get; set; } = new();
-    /// <summary>Scrive la colonna "transmitter id" (0/1) per le categorie MULTI-TWO.</summary>
+    /// <summary>Scrive la colonna "transmitter id" (0/1): MULTI-TWO, e multi-single con la stazione mult (run 0, mult 1).</summary>
     public bool TransmitterId { get; set; }
     /// <summary>Codici modo diversi da quelli standard, chiesti da un contest (es. BARTG PSK63: "PSK" → "PS").</summary>
     public Dictionary<string, string> ModeCodes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
@@ -299,11 +299,14 @@ public static class CabrilloReader
                 .Where(x => x.Idx > 0).GroupBy(x => x.N)
                 .ToDictionary(g => g.Key, g => g.GroupBy(x => x.Idx).OrderByDescending(h => h.Count()).First().Key);
         }
-        // colonna trasmettitore (0/1) solo per le categorie a due trasmettitori o se c'è su tutte le righe
+        // colonna trasmettitore (0/1) solo per le categorie a due trasmettitori o se c'è su tutte le righe (in un multi-single anche con
+        // un QSO solo, se così i campi ricevuti restano tanti quanti gli inviati)
         var cat = (log.Header("CATEGORY-TRANSMITTER") + " " + log.Header("CATEGORY")).ToUpperInvariant();
         bool txCol = cat.Contains("TWO") || log.Contest.StartsWith("WRTC", StringComparison.OrdinalIgnoreCase)
             || (qsoLines.Count >= 2 && qsoLines.All(x => Tokens(x.Val) is var tt && tt.Length > 6 && (tt[^1] == "0" || tt[^1] == "1"))
-                && qsoLines.Select(x => Tokens(x.Val).Length).Distinct().Count() == 1);
+                && qsoLines.Select(x => Tokens(x.Val).Length).Distinct().Count() == 1)
+            || (qsoLines.Count == 1 && log.Header("CATEGORY-OPERATOR").StartsWith("MULTI", StringComparison.OrdinalIgnoreCase) && Tokens(qsoLines[0].Val) is var one
+                && one.Length > 8 && one.Length % 2 == 1 && one[^1] is "0" or "1");
         foreach (var (no, key, val) in qsoLines)
         {
             int? sc = sentFieldCount;

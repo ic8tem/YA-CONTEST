@@ -75,4 +75,47 @@ public class TransmitterRulesTests
         // dove la definizione parla solo di banda il modo resta libero
         Assert.Contains(Notes("WWDIGI", "MULTI-OP ALL HIGH DIGI ONE", modes), x => x.Text == "Cambi di banda entro 8 all'ora.");
     }
+
+    /// <summary>La colonna del trasmettitore viene dalla definizione: stazione mult ammessa, o due trasmettitori.</summary>
+    [Theory]
+    [InlineData("CQWWCW", MS, true)]
+    [InlineData("CQWWCW", M2, true)]
+    [InlineData("CQWWCW", "MULTI-OP ALL HIGH CW UNLIMITED", false)]
+    [InlineData("CQWWCW", "SINGLE-OP ALL HIGH CW ONE", false)]
+    [InlineData("RDXC", "MULTI-OP ALL HIGH MIXED ONE", true)]
+    [InlineData("SACCW", MS, true)]
+    [InlineData("CQWPXCW", MS, false)]
+    [InlineData("IARUHF", "MULTI-OP ALL HIGH MIXED ONE", false)]
+    public void ColonnaDelTrasmettitore_DallaDefinizione(string id, string cat, bool column) => Assert.Equal(column, InterlockDefinition.For(Def(id), cat).LogsTransmitter);
+
+    [Fact]
+    public void RunEMult_ConUnPcSolo()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"ya-tx-{Guid.NewGuid():N}.yalog");
+        try
+        {
+            ContestSession Open(string cat) { var x = new ContestSession(Def("CQWWCW"), Me(), null, file); x.SaveHeader(new ContestHeader { Category = cat }); return x; }
+            var s = Open(MS);
+            Assert.Equal(1, s.Tx);
+            s.Tx = 2; s.Add(Q(0, "15", s.Tx));
+            Assert.Equal(2, Open(MS).Tx);   // riaperto: si riprende da dov'era
+            s = Open("SINGLE-OP ALL HIGH CW ONE"); s.Tx = 2;
+            Assert.Equal(1, s.Tx);          // un segnale solo
+        }
+        finally { File.Delete(file); }
+    }
+
+    /// <summary>La colonna si rilegge importando il file, anche in un multi-single e con un QSO solo; senza colonna niente cambia.</summary>
+    [Fact]
+    public void Cabrillo_RileggeIlTrasmettitore()
+    {
+        CabrilloLog Back(bool column, params Qso[] log) => CabrilloReader.Parse(CabrilloWriter.Write(Me(), new CabrilloOptions { Contest = "CQ-WW-CW", Category = ContestCategory.Parse(MS), TransmitterId = column }, log));
+        var back = Back(true, Q(0, "20"), Q(1, "15", 2), Q(2, "20"));
+        Assert.Equal(new[] { 1, 2, 1 }, back.Qsos.Select(q => q.Radio));
+        Assert.All(back.Qsos, q => Assert.Equal(new[] { "599", "05" }, q.RcvdExch));
+        var one = Assert.Single(Back(true, Q(1, "15", 2)).Qsos);
+        Assert.Equal((2, "599 05", "599 15", "K1ABC"), (one.Radio, string.Join(" ", one.RcvdExch), one.SentExch, one.Call));
+        one = Assert.Single(Back(false, Q(1, "15", 2)).Qsos);
+        Assert.Equal((1, "599 05"), (one.Radio, string.Join(" ", one.RcvdExch)));
+    }
 }

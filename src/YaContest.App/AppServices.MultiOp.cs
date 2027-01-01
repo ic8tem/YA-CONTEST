@@ -159,6 +159,9 @@ public sealed partial class AppServices
     async Task<TxDecision> AskTxAsync(PeerLink l, bool? newMult)
     {
         int gen = Volatile.Read(ref _txGen);
+        YaContest.Core.Contest.TxPlace Here() => new(_w.CurrentBand, SplitTxKHz ?? _w.FreqKHz, _w.CurrentMode);
+        var from = Here();   // in attesa la radio è libera di spostarsi: il messaggio vale solo per dove è stato premuto
+        bool Left() => from.Left(Here(), If12Active);
         Task<TxDecision> Ask() => l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, newMult, _w.CurrentMode, TxIsCq);
         var d = await Ask().ConfigureAwait(false);
         if (!d.Wait) return d;
@@ -174,9 +177,12 @@ public sealed partial class AppServices
                 while (l.OthersOnAir && gen == Volatile.Read(ref _txGen) && DateTime.UtcNow < end);
                 if (gen != Volatile.Read(ref _txGen)) return TxDecision.Deny("Messaggio tolto dall'attesa");
                 if (DateTime.UtcNow >= end) return TxDecision.Deny($"L'altra radio ({d.By}) trasmette ancora: messaggio non mandato");
+                if (Left()) return TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText);
                 d = await Ask().ConfigureAwait(false);
             }
-            return d;
+            if (!d.Allowed || !Left()) return d;
+            if (_txHold.Count == 0) l.ReleaseTransmit();   // permesso appena avuto e non usato
+            return TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText);
         }
         finally { _txHold.Enter(() => SetAmpTx(true)); _txTurn.Release(); }
     }

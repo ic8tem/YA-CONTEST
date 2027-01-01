@@ -53,6 +53,23 @@ public static class EntryLine
     }
 
     /// <summary>
+    /// Quello che si è scritto mentre il messaggio finale stava partendo: se è cambiato un campo solo, è l'inizio del prossimo nominativo
+    /// (in coda a quello che c'era, o al suo posto se era selezionato). "" se niente è cambiato, null se la riga è di un'altra stazione.
+    /// </summary>
+    public static string? TypedAhead(IReadOnlyList<string> before, IReadOnlyList<string> now)
+    {
+        if (before.Count != now.Count) return null;
+        string res = ""; int changed = 0;
+        for (int i = 0; i < now.Count; i++)
+        {
+            if (before[i] == now[i]) continue;
+            if (++changed > 1) return null;
+            res = now[i].StartsWith(before[i], StringComparison.Ordinal) ? now[i][before[i].Length..] : now[i];
+        }
+        return res;
+    }
+
+    /// <summary>
     /// Scambio da trasmettere con lo stesso rapporto che va nel log: se l'RST tx è stato cambiato a mano si manda quello. In CW 599
     /// resta 5NN e gli altri prendono l'abbreviazione scelta per i numeri («TN»: 579 → 57N).
     /// </summary>

@@ -1737,19 +1737,21 @@ public sealed partial class MainWindow : Window
 
     bool ExchangeComplete() => _session != null && (_call.Text ?? "").Trim().Length >= 3 && MissingField() < 0;
 
-    public void LogIt() => WithSerial(LogNow);
+    public void LogIt() => WithSerial(() => LogNow());
 
-    void LogNow()
+    /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
+    /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>
+    void LogNow(Qso? ready = null, bool keep = false)
     {
-        if (_session == null || (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
-        var q = _session.Add(Candidate());
+        if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
+        var q = _session.Add(ready ?? Candidate());
         Services?.OnQsoLogged(q);
         QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
-        Wipe();
+        if (!keep) Wipe(); else ClearSerialReservation();
         // RTTY in RUN: tocca al prossimo dei nominativi in attesa
         Stack.Remove(q.Call);
-        if (_run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
+        if (!keep && _run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
         _digital.ShowStack();
     }
 
@@ -1785,19 +1787,26 @@ public sealed partial class MainWindow : Window
     /// Fine del QSO in RUN: «TU» e registrazione. In RTTY, se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
     /// prossimo col suo scambio («DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ»), senza rifare il CQ.
     /// </summary>
-    void FinishRunQso(params int[] keys) => WithSerial(() =>
+    void FinishRunQso(bool force, params int[] keys) => WithSerial(() =>
     {
-        if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !SkipQueued(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
-        { SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys); LogNow(); return; }
-        var done = (_call.Text ?? "").Trim().ToUpperInvariant();
-        LogNow();
-        if (!HasCall || _session?.ReadOnly == true) return;
-        StopCqLoop();
-        var exch = Macro(2);
-        if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
-        SendMacro($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}");
-        _esmCall = (_call.Text ?? "").Trim();   // il prossimo ha già avuto il suo scambio
-        FocusNext(_call);
+        var done = EntryCall;
+        var next = _run && _mode == Mode.RTTY && _session?.ReadOnly != true ? Stack.Calls.FirstOrDefault(c => c != done && !SkipQueued(c)) : null;
+        if (next == null) { SendThenLog(() => SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys), force); return; }
+        if (_txWait) return;
+        int mine = NextNr(CurrentBand);
+        NetSerial(nr => SendThenLog(() =>
+        {
+            StopCqLoop();
+            var exch = Macro(2);
+            if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
+            return SendExpanded(Expand($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}", next, nr ?? mine + 1, SentRstDefault));
+        }, force, () =>
+        {
+            if (EntryCall != next) return;
+            if (nr is int n) Reserve(n, CurrentBand);   // il numero appena mandato è quello che va nel suo QSO
+            _esmCall = next;   // il prossimo ha già avuto il suo scambio
+            FocusNext(_call);
+        }));
     });
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>
@@ -2142,48 +2151,50 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    void SendKey(int k) => SendFKey(k, fromLoop: false);
+    TxAttempt? SendKey(int k) => SendFKey(k, fromLoop: false);
 
-    void SendFKey(int k, bool fromLoop)
+    TxAttempt? SendFKey(int k, bool fromLoop)
     {
         if (!fromLoop && k == 1) NoteCq();
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
-        if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
-        if (text.Contains("{WIPE}")) { Wipe(); return; }
-        if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return; }
-        if (k == 10 && _session?.Def.Qtc?.Enabled == true && MacroGroup() == "RTTY") { }
-        SendMacro(text);
+        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return NoteTx(Services?.PlayVoice(k, Expand("!"))); }
+        if (text.Contains("{WIPE}")) { Wipe(); return null; }
+        if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return null; }
+        return SendMacro(text);
     }
 
     static bool UsesSerial(string macro) => macro.Contains("{EXCH}") || macro.Contains("{NR}") || macro.Contains('#');
 
-    public void SendMacro(string text)
+    /// <returns>Il messaggio partito; null se è vuoto, o se aspetta ancora il progressivo dal master.</returns>
+    public TxAttempt? SendMacro(string text)
     {
-        if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => SendMacroNow(text));
-        else SendMacroNow(text);
+        TxAttempt? tx = null;
+        if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => tx = SendExpanded(Expand(text)));
+        else tx = SendExpanded(Expand(text));
+        return tx;
     }
 
-    void SendMacroNow(string text)
+    TxAttempt? SendExpanded(string expanded)
     {
-        var expanded = Expand(text);
-        if (expanded.Trim().Length == 0) return;
+        if (expanded.Trim().Length == 0) return null;
         _txLine.Text = "TX: " + expanded;
-        Services?.Transmit(expanded, _mode);
+        return NoteTx(Services?.Transmit(expanded, _mode));
     }
 
-    public string Expand(string text)
+    public string Expand(string text) { var q = Candidate(); return Expand(text, q.Call, q.SentNr, q.SentRst); }
+
+    /// <summary>Messaggio per un'altra stazione o un altro numero che quelli nei campi: chi aspetta in coda, l'ultimo QSO.</summary>
+    string Expand(string text, string call, int serial, string rst)
     {
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        var q = Candidate();
-        var nr = q.SentNr.ToString("000");
+        var nr = serial.ToString("000");
         // 599 → 5NN; numeri tagliati e NOLZ (001 → 1) solo nel progressivo: zone e altri campi in cifre (CQ WW «5NN 15»).
         // Il rapporto è quello che va nel log, anche cambiato a mano
-        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, q.SentNr, _mode, q.SentRst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
+        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, serial, _mode, rst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
         if (_mode == Mode.CW)
         {
-            if (!_s.CwSerialLeadingZeros) nr = q.SentNr.ToString();
+            if (!_s.CwSerialLeadingZeros) nr = serial.ToString();
             nr = CutSerial(nr);
         }
         return MacroActions.WithoutLog(text).Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)

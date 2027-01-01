@@ -511,7 +511,18 @@ public sealed partial class MainWindow
     /// </summary>
     void WithSerial(Action then)
     {
-        if (_session == null || Services?.SharedSerials != true || HasReservation(CurrentBand) || !_session.Def.Sent.Values.Any(l => l.Contains("serial"))) { then(); return; }
+        if (_session is not { } s || HasReservation(CurrentBand)) { then(); return; }
+        NetSerial(nr => { if (Services?.SharedSerials == true && SendsSerial) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); then(); });
+    }
+
+    bool SendsSerial => _session?.Def.Sent.Values.Any(l => l.Contains("serial")) == true;
+
+    void Reserve(int nr, string band) { _resNr = nr; _resBand = band; _resSession = _session; UpdateSentInfo(); }
+
+    /// <summary>Un numero nuovo dal master, per il QSO in corso o per chi aspetta in coda; null senza rete o se il master non risponde.</summary>
+    void NetSerial(Action<int?> then)
+    {
+        if (_session == null || Services?.SharedSerials != true || !SendsSerial) { then(null); return; }
         if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
         var s = _session; var band = CurrentBand; var call = _call.Text ?? "";
         void Done(int? nr)
@@ -520,9 +531,7 @@ public sealed partial class MainWindow
             _resWarned = nr == null;
             // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
             if (_session != s || CurrentBand != band || (_call.Text ?? "") != call) return;
-            _resNr = nr ?? s.NextSerial(band); _resBand = band; _resSession = s;
-            UpdateSentInfo();
-            then();
+            then(nr);
         }
         var t = Services.ReserveSerialAsync(band);
         if (t.IsCompletedSuccessfully) { Done(t.Result); return; }

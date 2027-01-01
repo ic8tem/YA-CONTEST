@@ -43,4 +43,63 @@ public class EntryFlowTests
     [InlineData("CQWWSSB", Mode.FM, false)] [InlineData("CQWWSSB", Mode.SSB, false)] [InlineData("CQWWSSB", Mode.RTTY, true)] [InlineData("CQWWCW", Mode.SSB, true)]
     public void Avviso_0_punti_secondo_il_contest(string contest, Mode m, bool warn) =>
         Assert.Equal(warn, new ScoringEngine(Def(contest), Me(), null).ModeWarning(m) != null);
+
+    // ------------------------------------------------------------------ messaggio che chiude il QSO
+    [Fact]
+    public async Task Messaggio_in_aria_e_finito()
+    {
+        var t = new TxAttempt(); var send = new TaskCompletionSource<bool>();
+        var f = t.Follow(send.Task, 10);
+        Assert.True(await t.Started); Assert.False(t.Ended.IsCompleted);      // trasmette ancora: il QSO va già nel log
+        send.SetResult(true); Assert.True(await f); t.End();
+        Assert.Null(t.AfterLog("DL1ABC")); Assert.Equal("", t.Reason);
+    }
+
+    [Fact]
+    public async Task Messaggio_non_partito_dice_perche()
+    {
+        var no = new TxAttempt(); no.Fail("20 m: trasmette RUN"); no.End();   // permesso negato
+        Assert.False(await no.Started);
+        Assert.Equal("⚠ DL1ABC non registrato, il messaggio non è partito: 20 m: trasmette RUN — Ctrl+Invio registra comunque", no.NotLogged("DL1ABC"));
+        Assert.Equal("DL1ABC: messaggio non partito (20 m: trasmette RUN), il QSO è nel log", no.AfterLog("DL1ABC"));   // con Ctrl+Invio
+
+        var key = new TxAttempt();                                            // la porta del keyer dà errore subito
+        Assert.False(await key.Follow(Task.FromResult(false), 1000)); Assert.False(key.Started.IsCompleted);
+        key.Fail("il keyer CW non ha trasmesso"); key.End(); Assert.False(await key.Started);
+
+        var ex = new TxAttempt();
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ex.Follow(Task.FromException<bool>(new InvalidOperationException("porta")), 1000));
+        ex.End(); Assert.False(await ex.Started); Assert.NotEqual("", ex.Reason);   // comunque vada, chi aspetta ha una risposta
+    }
+
+    [Fact]
+    public async Task Messaggio_fermato_con_Esc_il_QSO_resta()
+    {
+        var t = new TxAttempt(); t.OnAir(); t.Stop(); t.Fail("il keyer CW non ha trasmesso"); t.End();
+        Assert.True(await t.Started); Assert.Equal("DL1ABC: messaggio fermato, il QSO è nel log", t.AfterLog("DL1ABC"));
+        var early = new TxAttempt(); early.Stop(); early.End(); Assert.True(await early.Started);   // Esc mentre si aspettava il permesso
+        var denied = new TxAttempt(); denied.Fail("no"); denied.Stop(); denied.End(); Assert.False(await denied.Started);   // negato prima dell'Esc
+        var done = new TxAttempt(); done.OnAir(); done.End(); done.Stop(); Assert.Null(done.AfterLog("DL1ABC"));
+    }
+
+    [Fact]
+    public async Task Errore_a_meta_messaggio_e_tasto_a_mano()
+    {
+        var t = new TxAttempt(); t.OnAir(); t.Fail("porta COM3 chiusa"); t.End();
+        Assert.True(await t.Started); Assert.Equal("DL1ABC: messaggio non trasmesso per intero (porta COM3 chiusa), il QSO è nel log", t.AfterLog("DL1ABC"));
+        var hand = TxAttempt.ByHand(); Assert.True(hand.Started.Result); Assert.Null(hand.AfterLog("DL1ABC"));
+        Assert.False(TxAttempt.Failed("x").Started.Result);
+    }
+
+    [Fact]
+    public void Nominativo_scritto_mentre_parte_il_saluto()
+    {
+        var line = new[] { "DL1ABC", "599", "14" };
+        Assert.Equal("", EntryLine.TypedAhead(line, line));
+        Assert.Equal("OK", EntryLine.TypedAhead(line, new[] { "DL1ABC", "599", "14OK" }));
+        Assert.Equal("OK", EntryLine.TypedAhead(line, new[] { "DL1ABC", "599", "OK" }));      // il campo era selezionato
+        Assert.Equal("OK", EntryLine.TypedAhead(line, new[] { "DL1ABCOK", "599", "14" }));
+        Assert.Null(EntryLine.TypedAhead(line, new[] { "OK2XYZ", "599", "15" }));             // un altro spot
+        Assert.Null(EntryLine.TypedAhead(line, new[] { "DL1ABC", "599" }));
+    }
 }

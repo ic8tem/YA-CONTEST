@@ -85,7 +85,7 @@ public partial class MainWindow
     /// <summary>Stile CT, tasto +: TU e registra.</summary>
     void PlusKey()
     {
-        if (CompleteOrWarn() && ExchangeValidOrWarn(false, PlusKey)) FinishRunQso();
+        if (CompleteOrWarn() && ExchangeValidOrWarn(false, PlusKey)) FinishRunQso(false);
     }
 
     /// <summary>Almeno un campo ricevuto, RST a parte, scritto o confermato dall'operatore.</summary>
@@ -133,26 +133,27 @@ public partial class MainWindow
             return;
         }
         if (!ExchangeValidOrWarn(force, () => EsmEnter(force, true))) return;
-        if (_run) FinishRunQso(step.Keys);
-        else WithSerial(() => { SendBeforeLog(step.Keys); LogNow(); });
+        if (_run) FinishRunQso(force, step.Keys);
+        else WithSerial(() => SendThenLog(() => SendBeforeLog(step.Keys), force));
         ShowEsm();
     }
 
     /// <summary>Più tasti in un messaggio solo (in fonia uno dopo l'altro col PTT chiuso).</summary>
-    void SendKeys(params int[] keys)
+    TxAttempt? SendKeys(params int[] keys)
     {
-        if (keys.Length == 1) { SendKey(keys[0]); return; }
+        if (keys.Length == 1) return SendKey(keys[0]);
         StopCqLoop();
-        if (MacroGroup() == "SSB") Services?.PlayVoice(keys, Expand("!"));
-        else SendMacro(string.Join(" ", keys.Select(Macro)));
+        return MacroGroup() == "SSB" ? NoteTx(Services?.PlayVoice(keys, Expand("!"))) : SendMacro(string.Join(" ", keys.Select(Macro)));
     }
 
     /// <summary>Saluto prima di registrare: in fonia, senza un file WAV, lo si dice a voce e non serve l'avviso.</summary>
-    void SendBeforeLog(params int[] keys)
+    /// <returns>Il messaggio partito; null se non c'è niente da trasmettere.</returns>
+    TxAttempt? SendBeforeLog(params int[] keys)
     {
-        if (_session?.ReadOnly == true) return;   // il QSO non si registra: non si trasmette il TU (lo dice LogNow)
-        if (MacroGroup() == "SSB") keys = keys.Where(k => _s.Voice.GetValueOrDefault($"F{k}") is { } v && (v.WavPath.Length > 0 || v.Composed)).ToArray();
-        if (keys.Length > 0) SendKeys(keys); else StopCqLoop();
+        if (_session?.ReadOnly == true) return null;   // il QSO non si registra: non si trasmette il TU (lo dice LogNow)
+        if (MacroGroup() == "SSB") keys = keys.Where(k => Services?.HasVoice(k, EntryCall) == true).ToArray();
+        if (keys.Length > 0) return SendKeys(keys);
+        StopCqLoop(); return null;
     }
 
     /// <summary>
@@ -169,7 +170,7 @@ public partial class MainWindow
             FocusNext(_call); return;
         }
         if (!ExchangeValidOrWarn(false, () => SendAndLog(key))) return;
-        if (_run && key == 3) FinishRunQso(key); else WithSerial(() => { SendBeforeLog(key); LogNow(); });
+        if (_run && key == 3) FinishRunQso(false, key); else WithSerial(() => SendThenLog(() => SendBeforeLog(key)));
         ShowEsm();
     }
 

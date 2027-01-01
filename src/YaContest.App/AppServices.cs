@@ -1054,39 +1054,66 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ================================================================== trasmissione
-    public void Transmit(string text, Mode mode)
+    /// <summary>Manda il testo; il risultato dice se è partito (serve prima di registrare il QSO).</summary>
+    public TxAttempt Transmit(string text, Mode mode)
     {
         text = text.Trim();
-        if (text.Length == 0) return;
+        if (text.Length == 0) return TxAttempt.ByHand();
+        var tx = new TxAttempt();
         Diagnostics.Trace(LogTopic.Audio, "Trasmissione", $"{mode}: «{text}»");
         switch (mode)
         {
             case Mode.CW:
-                if (_cw == null) { _w.Toast("Keyer CW non configurato (Impostazioni › Radio): " + text); return; }
-                _ = SendCw(text);
+                if (_cw == null)
+                {   // nessun keyer scelto: il CW lo fa l'operatore a mano; scelto ma non aperto: il messaggio non parte
+                    _w.Toast("Keyer CW non configurato (Impostazioni › Radio): " + text);
+                    return _s.CwKeyer == "none" && !RemoteActive ? TxAttempt.ByHand() : TxAttempt.Failed("il keyer CW non è pronto (Impostazioni › Radio)");
+                }
+                _ = FollowTx(() => SendCw(text, tx), tx);
                 break;
             case Mode.RTTY:
             case Mode.PSK:
             case Mode.DIGI:
-                _ = SendRtty(text);
+                _ = FollowTx(() => SendRtty(text, tx), tx);
                 break;
             default:
                 _w.Toast("In fonia i tasti F suonano i messaggi registrati");
-                break;
+                return TxAttempt.ByHand();
         }
+        return tx;
     }
 
-    async Task SendCw(string text)
+    /// <summary>Segue un messaggio fino in fondo: qualunque strada prenda, dice se è partito e se l'ha fermato Esc.</summary>
+    async Task FollowTx(Func<Task> send, TxAttempt tx)
     {
+        int gen = Volatile.Read(ref _txGen);
+        try { await send().ConfigureAwait(false); }
+        catch (Exception ex) { Diagnostics.Write("Trasmissione", ex); Ui(() => _w.Toast("Trasmissione: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
+        finally { if (gen != Volatile.Read(ref _txGen)) tx.Stop(); tx.End(); }
+    }
+
+    /// <summary>PTT o CW via CAT con la radio scollegata: il messaggio non può partire. Lo dice; vero se è così.</summary>
+    bool NoCat(TxAttempt tx, bool catCw = false)
+    {
+        if (!catCw && _ptt?.Method != PttMethod.Cat || _rig is { Status: DeviceStatus.Connected }) return false;
+        Ui(() => _w.Toast("Messaggio non partito: la radio non è collegata"));
+        tx.Fail("la radio non è collegata"); return true;
+    }
+
+    async Task SendCw(string text, TxAttempt tx)
+    {
+        if (_cw is RigCwKeyer && NoCat(tx, true) || _cw is SerialLineCwKeyer or AudioCwKeyer && NoCat(tx)) return;
+        int gen = Volatile.Read(ref _txGen);
         // eco del testo trasmesso: carattere per carattere mentre esce (keyer che lo dicono), altrimenti tutto alla partenza
         var shown = text.Replace("<", "").Replace(">", "");
         bool live = HookEcho();
         _txEchoLive = false;
         int echoStart = 0; bool sentOk = false;
         Ui(() => { _w.Digital.BeginTx(); echoStart = _cwEchoCount; if (!live) _w.Digital.TxChars(shown); });
-        if (!await TxGate().ConfigureAwait(false)) return;
+        if (!await TxGate(tx).ConfigureAwait(false)) { Ui(() => _w.Digital.EndTx()); return; }
         try
         {
+            if (gen != Volatile.Read(ref _txGen)) return;   // ESC mentre si aspettava il permesso
             // nelle macro «<» alza e «>» abbassa la velocità di 2 WPM; a fine messaggio torna quella di prima
             // (o quella scelta nel frattempo con PagSu/PagGiù)
             if (text.IndexOfAny(new[] { '<', '>' }) >= 0)
@@ -1096,18 +1123,19 @@ public sealed partial class AppServices : IDisposable
                     foreach (var (seg, delta) in CwSpeedSteps.Split(text + " "))
                     {
                         _cw!.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, delta));
-                        if (!await _cw.SendAsync(seg).ConfigureAwait(false)) return;
+                        if (!await tx.Follow(_cw.SendAsync(seg)).ConfigureAwait(false)) return;
                     }
                     sentOk = true;
                 }
                 finally { _cw?.SetSpeed(_s.CwWpm); }
                 return;
             }
-            sentOk = await _cw!.SendAsync(text + " ").ConfigureAwait(false);
+            sentOk = await tx.Follow(_cw!.SendAsync(text + " ")).ConfigureAwait(false);
         }
-        catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); }
+        catch (Exception ex) { Ui(() => _w.Toast("CW: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
         finally
         {
+            if (!sentOk && gen == Volatile.Read(ref _txGen)) tx.Fail("il keyer CW non ha trasmesso");
             Diagnostics.Trace(LogTopic.Audio, "Trasmissione", sentOk ? "CW finito" : "CW interrotto o non riuscito");
             TxDone();
             Ui(() =>
@@ -1127,13 +1155,14 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    async Task SendRtty(string text)
+    async Task SendRtty(string text, TxAttempt tx)
     {
         int gen = Volatile.Read(ref _txGen);
+        if ((_fsk != null || !_s.TxAudioTci) && NoCat(tx)) return;
         // a capo prima e dopo (di serie, come MMTTY e i programmi da contest); {CR} nella macro = a capo dove si vuole
         text = text.Replace("{CR}", "\n", StringComparison.OrdinalIgnoreCase);
         var payload = _s.RttyAutoCrLf ? "\n" + text + " \n" : text + " ";
-        if (!await TxGate().ConfigureAwait(false)) return;
+        if (!await TxGate(tx).ConfigureAwait(false)) return;
         bool liveRtty = HookEcho() && _fsk != null;
         _txEchoLive = false;
         Ui(() => _w.Digital.BeginTx());   // il testo trasmesso si vede nel riquadro, in rosso, mentre esce
@@ -1145,7 +1174,8 @@ public sealed partial class AppServices : IDisposable
                 // FSK: ritardo RTTY tra PTT e primo carattere (la radio trasmette il mark a riposo), poi si torna a quello del CW
                 var ptt = _ptt;
                 if (ptt != null) ptt.LeadMs = Math.Clamp(_s.RttyLeadMs, 0, 2000);
-                try { await _fsk.SendAsync(payload).ConfigureAwait(false); }
+                if (gen != Volatile.Read(ref _txGen)) return;   // ESC mentre si aspettava il permesso
+                try { if (!await tx.Follow(_fsk.SendAsync(payload)).ConfigureAwait(false) && gen == Volatile.Read(ref _txGen)) tx.Fail("il keyer FSK non ha trasmesso"); }
                 finally { if (ptt != null) ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); }
                 return;
             }
@@ -1153,7 +1183,7 @@ public sealed partial class AppServices : IDisposable
             {
                 // FSK scelto ma non attivo: l'audio AFSK con la radio in RTTY darebbe solo il mark, quindi non si trasmette
                 Ui(() => _w.Toast("RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK"));
-                return;
+                tx.Fail("RTTY in FSK non attivo"); return;
             }
             const int rate = 48000;
             float[] samples;
@@ -1171,13 +1201,13 @@ public sealed partial class AppServices : IDisposable
                 }
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
-            { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); return; }
+            { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); tx.Fail("libreria RTTY non trovata"); return; }
             // AFSK: l'eco segue i tempi della trasmissione (ritardi del PTT, nota del mark, 7,5 bit per carattere)
             var echo = EchoByTimeAsync(payload, _s.PttLeadMs + Math.Clamp(_s.RttyLeadMs, 0, 2000) + 100, 7.5 / 45.45, gen);
-            await PlayWithPtt(samples, rate, gen).ConfigureAwait(false);
+            await PlayWithPtt(samples, rate, gen, started: tx.OnAir).ConfigureAwait(false);
             await echo.ConfigureAwait(false);
         }
-        catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); }
+        catch (Exception ex) { Ui(() => _w.Toast("RTTY: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
         finally { Diagnostics.Trace(LogTopic.Audio, "Trasmissione", "RTTY finito"); _rtty?.SetTransmitting(false); TxDone(); Ui(() => _w.Digital.EndTx()); }
     }
 
@@ -1186,21 +1216,21 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>
     /// Trasmette l'audio col PTT chiuso. <paramref name="next"/> dà il messaggio seguente in coda (fonia, come WavPTT):
-    /// 50 ms di pausa e il PTT resta chiuso.
+    /// 50 ms di pausa e il PTT resta chiuso. <paramref name="started"/>: l'audio sta uscendo davvero.
     /// </summary>
-    async Task PlayWithPtt(float[] samples, int rate, int gen = -1, Func<(float[] s, int rate)?>? next = null)
+    async Task PlayWithPtt(float[] samples, int rate, int gen = -1, Func<(float[] s, int rate)?>? next = null, Action? started = null)
     {
         if (gen >= 0 && gen != Volatile.Read(ref _txGen)) return;   // ESC premuto mentre si preparava il messaggio
         _txCts?.Cancel();
         var cts = _txCts = new CancellationTokenSource();
         bool Stopped() => cts.IsCancellationRequested || (gen >= 0 && gen != Volatile.Read(ref _txGen));
-        if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped).ConfigureAwait(false); return; }
+        if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped, started).ConfigureAwait(false); return; }
         try
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
             while (!Stopped())
             {
-                await PlayAudio(samples, rate, cts).ConfigureAwait(false);
+                await PlayAudio(samples, rate, cts, started).ConfigureAwait(false);
                 if (Stopped() || next?.Invoke() is not { } n) break;
                 await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
                 (samples, rate) = n;
@@ -1212,19 +1242,19 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    async Task PlayAudio(float[] samples, int rate, CancellationTokenSource cts)
+    async Task PlayAudio(float[] samples, int rate, CancellationTokenSource cts, Action? started = null)
     {
         if (_lanAudio is { CanTransmit: true } la)
         {
             // radio in rete: l'audio (AFSK, messaggi vocali, TUNE) va alla radio via LAN
-            la.Send(samples, samples.Length, rate);
+            la.Send(samples, samples.Length, rate); started?.Invoke();
             var stop = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 0.3);
             while (!cts.IsCancellationRequested && DateTime.UtcNow < stop) await Task.Delay(30, CancellationToken.None).ConfigureAwait(false);
             while (!cts.IsCancellationRequested && LanTxQueued(la) > 0) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
             if (cts.IsCancellationRequested) LanClearTx(la);
             return;
         }
-        RttyEngine.Play(samples, rate, _s.AudioOutDevice);
+        RttyEngine.Play(samples, rate, _s.AudioOutDevice); started?.Invoke();
         var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
         await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
         while (RttyEngine.IsPlaying && !cts.IsCancellationRequested && DateTime.UtcNow < end)
@@ -1242,10 +1272,10 @@ public sealed partial class AppServices : IDisposable
         return _tci = await YaContest.Radio.Audio.TciAudio.ConnectAsync(_s.TciAddress).ConfigureAwait(false);
     }
 
-    async Task PlayTci(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> stopped)
+    async Task PlayTci(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> stopped, Action? started = null)
     {
         var t = await Tci().ConfigureAwait(false);
-        await t.PttAsync(true).ConfigureAwait(false);
+        await t.PttAsync(true).ConfigureAwait(false); started?.Invoke();
         try
         {
             while (!stopped())
@@ -1358,7 +1388,7 @@ public sealed partial class AppServices : IDisposable
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
-        _voiceQ.Clear();
+        StopVoiceQueue();
         _txCts?.Cancel();
         Safe(() => _cw?.Abort());
         Safe(() => _fsk?.Abort());
@@ -1372,25 +1402,43 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== messaggi vocali (SSB)
     public static string VoiceDir => Path.Combine(Settings.ConfigDir, "voce");
 
-    public void PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
+    public TxAttempt PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
 
     static string LetterFile(char c) => Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
     /// <summary>Ci sono i file registrati di tutte le lettere e le cifre del testo (intestazioni e righe QTC in fonia).</summary>
     public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => File.Exists(LetterFile(c)));
     public void SpeakText(string text) => PlayVoice(new[] { 0 }, text);
 
-    readonly System.Collections.Concurrent.ConcurrentQueue<(int[] keys, string call)> _voiceQ = new();
+    readonly System.Collections.Concurrent.ConcurrentQueue<(int[] keys, string call, TxAttempt tx)> _voiceQ = new();
     int _voiceBusy;
+    volatile bool _voiceOnAir;
+
+    void StopVoiceQueue() { while (_voiceQ.TryDequeue(out var q)) { q.tx.Stop(); q.tx.End(); } }
+
+    /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre) o il nominativo composto dalle lettere registrate.</summary>
+    public bool HasVoice(int k, string call) => _s.Voice.TryGetValue($"F{k}", out var v) && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
+
+    /// <summary>Almeno un file da suonare c'è.</summary>
+    bool VoiceReady(int[] keys, string call) => keys.Any(k => k == 0 ? call.Any(c => File.Exists(LetterFile(c)))
+        : _s.Voice.TryGetValue($"F{k}", out var v) && (v.WavPath.Length > 0 && File.Exists(Settings.WavFile(v.WavPath)) || v.Composed && call.Any(c => File.Exists(LetterFile(c)))));
 
     /// <summary>
     /// Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2). Come in WavPTT,
     /// un tasto premuto durante la trasmissione va in coda: 50 ms di pausa e il PTT resta chiuso.
     /// </summary>
-    public void PlayVoice(int[] keys, string call)
+    public TxAttempt PlayVoice(int[] keys, string call)
+    {
+        var tx = new TxAttempt();
+        PlayVoice(keys, call, tx);
+        return tx;
+    }
+
+    void PlayVoice(int[] keys, string call, TxAttempt tx)
     {
         if (Interlocked.CompareExchange(ref _voiceBusy, 1, 0) != 0)
         {
-            _voiceQ.Enqueue((keys, call));
+            if (_voiceOnAir && VoiceReady(keys, call)) tx.OnAir();   // il PTT è già chiuso: parte di seguito
+            _voiceQ.Enqueue((keys, call, tx));
             int n = _voiceQ.Count;
             Ui(() => _w.Toast($"F{string.Join("+F", keys)} in coda ({n})"));
             return;
@@ -1398,10 +1446,12 @@ public sealed partial class AppServices : IDisposable
         int gen = Volatile.Read(ref _txGen);
         _ = Task.Run(async () =>
         {
+            static string NoFile(int[] k) => $"nessun file WAV per F{string.Join("+F", k)}";
             try
             {
-                if (LoadVoice(keys, call) is not { } first) return;
-                if (!await TxGate().ConfigureAwait(false)) return;
+                if (!_s.TxAudioTci && NoCat(tx)) return;
+                if (LoadVoice(keys, call) is not { } first) { tx.Fail(NoFile(keys)); return; }
+                if (!await TxGate(tx).ConfigureAwait(false)) return;
                 try
                 {
                     // ritardo PTT → voce: la parte che il PTT non ha già atteso
@@ -1409,18 +1459,25 @@ public sealed partial class AppServices : IDisposable
                     await PlayWithPtt(VoiceChain.PrependSilence(first.s, first.rate, lead), first.rate, gen, () =>
                     {
                         while (gen == Volatile.Read(ref _txGen) && _voiceQ.TryDequeue(out var q))
+                        {
+                            tx.End(); tx = q.tx;   // finito quello di prima: da qui si parla di questo
                             if (LoadVoice(q.keys, q.call) is { } v) return v;
+                            tx.Fail(NoFile(q.keys));
+                        }
                         return null;
-                    }).ConfigureAwait(false);
+                    }, () => { _voiceOnAir = true; tx.OnAir(); }).ConfigureAwait(false);
                 }
                 finally { TxDone(); }
             }
-            catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); }
+            catch (Exception ex) { Ui(() => _w.Toast("Messaggio vocale: " + ErrorText.Of(ex))); if (gen == Volatile.Read(ref _txGen)) tx.Fail(ErrorText.Of(ex)); }
             finally
             {
+                if (gen != Volatile.Read(ref _txGen)) tx.Stop();
+                tx.End();
+                _voiceOnAir = false;
                 Volatile.Write(ref _voiceBusy, 0);
-                if (gen != Volatile.Read(ref _txGen)) _voiceQ.Clear();
-                else if (_voiceQ.TryDequeue(out var late)) PlayVoice(late.keys, late.call);   // premuto proprio alla fine
+                if (gen != Volatile.Read(ref _txGen)) StopVoiceQueue();
+                else if (_voiceQ.TryDequeue(out var late)) PlayVoice(late.keys, late.call, late.tx);   // premuto proprio alla fine
             }
         });
     }
@@ -2141,22 +2198,25 @@ public sealed partial class AppServices : IDisposable
 
     public static bool InBeaconSegment(double rfKHz) => BeaconSegments.Any(b => rfKHz >= b.Lo && rfKHz <= b.Hi);
 
-    async Task<bool> TxGate()
+    /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
+    async Task<bool> TxGate(TxAttempt? tx = null)
     {
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
-        if (!await TxGateCore().ConfigureAwait(false)) return false;
+        if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
         try { if (await If12BeforeTxAsync().ConfigureAwait(false)) return true; }
         catch (Exception) { TxDone(); throw; }
         TxDone();   // la radio è rimasta in AM: non si trasmette
+        tx?.Fail("la radio non ha cambiato modo");
         return false;
     }
 
-    async Task<bool> TxGateCore()
+    async Task<bool> TxGateCore(TxAttempt? tx)
     {
         var txKHz = SplitTxKHz ?? _w.FreqKHz;   // in split si trasmette sulla frequenza di TX
         if (_s.TxBlockBeacons && InBeaconSegment(txKHz))
         {
             Ui(() => _w.Toast($"Trasmissione bloccata: {txKHz / 1000:0.000} MHz è nel segmento dei beacon (si ascolta, non si trasmette)"));
+            tx?.Fail("la frequenza è nel segmento dei beacon");
             return false;
         }
         // amplificatore: banda ammessa? (STBY confermato, blocco o avviso secondo le impostazioni)
@@ -2164,7 +2224,7 @@ public sealed partial class AppServices : IDisposable
         {
             var (ok, msg) = await g.BeforeTransmitAsync(RigToIf(_w.FreqKHz)).ConfigureAwait(false);
             if (msg.Length > 0) Ui(() => _w.Toast(msg));
-            if (!ok) return false;
+            if (!ok) { tx?.Fail(msg.Length > 0 ? msg : "fermata dall'amplificatore"); return false; }
         }
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
         _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
@@ -2175,7 +2235,7 @@ public sealed partial class AppServices : IDisposable
         try { d = await l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, _s.MultiOpTx == 2 ? newMult : null, _w.CurrentMode).ConfigureAwait(false); }
         catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
-        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); return false; }
+        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); tx?.Fail(d.Reason); return false; }
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
     }

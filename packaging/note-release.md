@@ -2,15 +2,22 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
-- **Puntamento dell'antenna nel modulo VHF** (linguetta nuova): dice dove conviene girare, in base a chi è in chat, sul cluster e negli sked. Il **giro d'ascolto** passa da una direzione all'altra e mostra città e quadratini a 6 caratteri con più stazioni, presi dalla banca dati IARU entro 750 km (distanza a scelta).
-- **Rotori**: passi di ±1, 2, 5 e 10 gradi, giro libero nei due versi, elevazione, partenza e arrivo graduali al 50% e 75% della velocità con i secondi a scelta (GS-232B e rotctld), avviso di vento forte. La rotazione automatica si sceglie separatamente per HF, 50/70 MHz e da 144 MHz in su: in HF di serie è spenta.
-- **Luna**: nei contest EME, come l'ARRL EME, l'antenna insegue la Luna in azimut ed elevazione; il modulo VHF mostra anche il Doppler.
-- **Previsione tropo «Propria»** nel modulo VHF: il motore di LIVETROPOVHF, calcolata nel programma dai dati meteo GFS, accanto a Hepburn e F5LEN.
-- **Panadapter**: lo zoom si stringe fino a 3 kHz intorno alla frequenza e, con un SDR, lo spettro si ricalcola più fine.
-- **VHF**: sui segnali CW si accende lo skimmer; un segnale largo più di 1500 Hz segna la frequenza come occupata in SSB.
-- Manuale e finestre aggiornati in 38 lingue.
+- **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
+- **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete.
+- **Run e S&P in HF**: F1 mette in RUN, girando il VFO si passa in S&P e Ctrl+Q torna al CQ. In S&P Invio manda il tuo nominativo finché non vai nello scambio. In RUN si lavorano anche i doppi.
+- **Il QSO va nel log solo se il messaggio che lo chiude è partito**; un QSO completo non si perde più con un clic.
+- **Radio**: se il CAT cade la frequenza diventa rossa e al primo QSO il programma chiede la banda; se il PTT non si rilascia lo dice e ritenta; c'è un tempo massimo di trasmissione. Nuova scelta «DATA significa».
+- **Spot**: andandoci la radio prende il modo dello spot; split e RIT si spengono; «UP 2» si vede e un secondo clic accende lo split. Di ogni stazione resta un posto solo.
+- **Log**: Canc chiede conferma e dice che cosa perdi; copie di sicurezza con data e ora, le ultime 5, con un avviso se si fermano; lo stesso log aperto due volte si apre in sola lettura.
+- **Invio**: «Prepara il Cabrillo per l'invio» controlla il log, confronta le categorie e dichiara il punteggio della tua; all'avvio il programma ricorda i log ancora da mandare.
+- **Orologio**: pausa in corso con l'ora da cui vale, regola dei 10 minuti e cambi di banda all'ora.
+- **Moltiplicatori**: in Ctrl+M le lettere dei modi fatti su ogni banda; stati, province e sezioni controllati contest per contest; puoi dare tu il paese giusto a un nominativo.
+- **WAE**: una serie di QTC completa si salva da sola, una incompleta chiede cosa farne; le righe non salvate si ritrovano alla riapertura.
+- **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest; anche i QTC sono condivisi.
 
-Rotori, rampa, Luna, zoom e skimmer sono stati provati solo con apparati e segnali simulati: la prima volta tieni d'occhio l'antenna e lo STOP. Se qualcosa non va, scrivilo nelle segnalazioni del progetto.
+Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. I testi nuovi del manuale e delle finestre per ora sono solo in italiano.
+
+**Chi usa .rpm, Arch o Slackware** installa questa versione a mano, come le altre volte: da quella dopo ci pensa il programma. Con .deb arriva da apt.
 
 ## Scarica la versione per il tuo sistema
 
@@ -43,12 +50,12 @@ Rotori, rampa, Luna, zoom e skimmer sono stati provati solo con apparati e segna
 - Non serve installare .NET: è dentro ogni pacchetto.
 - **Senza DeepCW** (il CW si decodifica col metodo classico): Windows 7/8, ARM a 32 bit, Alpine.
 - **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`.
-- **Debian, Ubuntu, Mint, Raspberry Pi OS**: `sudo apt install ./ya-contest_VER_amd64.deb` (o `arm64`, `armhf`); gli aggiornamenti arrivano poi con apt.
+- **Debian, Ubuntu, Mint, Raspberry Pi OS**: `sudo apt install ./ya-contest_VER_amd64.deb` (o `arm64`, `armhf`); gli aggiornamenti arrivano poi da soli, dal programma o con apt.
 - **Fedora**: `sudo dnf install ./ya-contest-VER.x86_64.rpm`. **openSUSE**: `sudo zypper install ./ya-contest-VER.x86_64.rpm`.
 - **Arch**: `sudo pacman -U ya-contest-VER-1-x86_64.pkg.tar.zst`. **Slackware**: da root `installpkg` (la prima volta) o `upgradepkg`.
 - **AppImage**: rendila eseguibile (`chmod +x`) e avviala; con `--vhf` apre il modulo VHF.
 - **Alpine**: `apk add icu-libs libstdc++ libgcc fontconfig libx11 libice libsm`, poi `./YA-CONTEST`.
 - **macOS**: apri il .dmg e trascina YA-CONTEST in Applicazioni. L'app non ha la firma di Apple: al primo avvio macOS la blocca, si sblocca da Impostazioni di Sistema › Privacy e sicurezza › Apri comunque.
-- Si aggiornano da soli Windows, AppImage, macOS e gli archivi senza installazione; rpm, Arch e Slackware avvisano e aprono questa pagina.
+- Si aggiornano da soli tutti i sistemi, alla chiusura del programma; con .deb, .rpm, Arch e Slackware il sistema chiede la password.
 - Impronte SHA-256 di tutti i file: @SHA256SUMS.txt@
 - I file `osx-arm64.zip` e `osx-x64.zip` servono agli aggiornamenti di chi usa la cartella per Mac delle versioni fino alla 0.9.2.

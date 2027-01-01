@@ -963,7 +963,7 @@ public sealed partial class MainWindow : Window
         if (!s.Def.IsStationLog)
         {
             var old = s.Header; _s.UseContest(s.Def.Id);
-            if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); s.SaveHeader(h); file = RenameLog(s, old, h); }
+            if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); if (!WriteHeader(s, h)) { RefreshAll(); return; } file = RenameLog(s, old, h); }   // riaprire adesso riporterebbe i dati di prima
         }
         if (!OpenContest(s.Def.Id, file))
         {

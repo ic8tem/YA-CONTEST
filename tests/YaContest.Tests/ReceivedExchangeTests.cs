@@ -89,4 +89,29 @@ public class ReceivedExchangeTests
         var r = CrossCheck.Run(Def("ARRLDXCW"), SimWorld.Instance.Cty, new[] { a, b });
         Assert.Equal(want, r.Single(x => x.Log.Call == "IC8TEM").Qsos.Single().Verdict);
     }
+
+    // ------------------------------------------------------------------ zona mai ricevuta
+    [Theory]
+    [InlineData("")]
+    [InlineData("1?")]
+    public void ZonaNonRicevuta_NienteMoltiplicatore_PuntiUguali(string zone)
+    {
+        var e = Engine("CQWWCW");
+        var q = Q("K1ABC", "20", "599", zone);
+        var r = e.Score(new[] { q });
+        Assert.Equal(3, q.Points); Assert.Equal(1, r.Mults);                 // resta il paese
+        Assert.DoesNotContain(e.MultValuesOf(q), m => m.Id == "zone");
+        var next = e.Evaluate(Q("K2ABC", "20", "599", "5"), new[] { q });     // la zona 5 manca ancora
+        Assert.Contains(next.NewMults, m => m.EndsWith(" 5"));
+        Assert.Contains(e.Evaluate(Q("K2ABC", "20", "599", ""), new[] { q }).NewMults, m => m.EndsWith(" 5"));   // spot e riga: previsione da cty.dat
+        Assert.Equal(1, Engine("CQWWCW").Score(new[] { new Qso { Call = "K1ABC", Band = "20", Mode = Mode.CW } }).Mults);   // importato senza scambio
+    }
+
+    [Fact]
+    public void ZonaFuoriDalloScambio_RestaQuellaDelNominativo()
+    {
+        var d = ContestDefinition.FromJson("{\"id\":\"X\",\"rcvd\":{\"*\":[{\"id\":\"rst\",\"kind\":\"rst\"}]},\"points\":[{\"when\":{\"rel\":\"any\"},\"points\":1}],\"mults\":[{\"id\":\"z\",\"source\":\"cqzone\",\"per\":\"band\"}]}");
+        var e = new ScoringEngine(d, new StationInfo { Call = "IK8ABC" }, SimWorld.Instance.Cty);
+        Assert.Equal(1, e.Score(new[] { Q("K1ABC", "20", "599") }).Mults);
+    }
 }

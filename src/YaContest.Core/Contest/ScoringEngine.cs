@@ -405,17 +405,33 @@ public sealed class ScoringEngine
         };
     }
 
-    IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x)
+    /// <summary>Moltiplicatori del QSO. Per un QSO già fatto (<paramref name="logged"/>) la zona che fa parte dello scambio deve
+    /// essere stata ricevuta: senza, quella di cty.dat dà i punti ma non il moltiplicatore. Per gli spot resta una previsione.</summary>
+    IEnumerable<(MultRule Rule, string Value)> MultValues(Ctx x, bool logged = false)
     {
         foreach (var r in Def.Mults)
         {
             if (!Match(r.When, x)) continue;
+            if (logged && r.Source is "cqzone" or "ituzone" && ZoneMissing(x, r.Source)) continue;
             var v = MultValue(r.Source, x);
             if (string.IsNullOrEmpty(v)) continue;
             if (r.Exclude.Contains(v, StringComparer.OrdinalIgnoreCase)) continue;
             if (r.Regex != null && !Rx(r.Regex).IsMatch(v)) continue;
             yield return (r, v);
         }
+    }
+
+    /// <summary>Lo scambio prevede questa zona ma nel QSO manca o non è un numero (se non fa parte dello scambio: false, si usa cty.dat).</summary>
+    static bool ZoneMissing(Ctx x, string kind)
+    {
+        bool asked = false;
+        for (int i = 0; i < x.Fields.Count; i++)
+        {
+            if (x.Fields[i].Kind != kind) continue;
+            if (i < x.Q.RcvdExch.Length && int.TryParse(x.Fields[i].Canonical(x.Q.RcvdExch[i]), out _)) return false;
+            asked = true;
+        }
+        return asked;
     }
 
     string MultValue(string source, Ctx x)
@@ -681,7 +697,7 @@ public sealed class ScoringEngine
         var bs = Row(st, q.Band);
         bs.Qsos++; bs.Points += pts;
         var mcat = ModeGroup(q.Mode); var mc = st.ByModeCat.GetValueOrDefault(mcat); st.ByModeCat[mcat] = (mc.Pts + pts, mc.Mults);
-        foreach (var (r, v) in MultValues(x))
+        foreach (var (r, v) in MultValues(x, logged: true))
         {
             var mk = MultKey(r, q, v);
             if (r.ExtraAtBands is int need && Match(r.ExtraWhen, x))
@@ -944,7 +960,7 @@ public sealed class ScoringEngine
         foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
-            foreach (var (r, v) in MultValues(qx))
+            foreach (var (r, v) in MultValues(qx, logged: true))
             {
                 have.Add(MultKey(r, q, v));
                 if (r.ExtraAtBands != null && Match(r.ExtraWhen, qx))
@@ -1039,7 +1055,7 @@ public sealed class ScoringEngine
         foreach (var q in log.Where(Scored))
         {
             var qx = Prepare(q);
-            foreach (var (r, v) in MultValues(qx)) have.Add(MultKey(r, q, v));
+            foreach (var (r, v) in MultValues(qx, logged: true)) have.Add(MultKey(r, q, v));
         }
         return have;
     }
@@ -1050,7 +1066,7 @@ public sealed class ScoringEngine
     {
         if (!_modeOk[(int)q.Mode]) return new();
         var x = Prepare(q);
-        return MultValues(x).Where(t => t.Value.Length > 0)
+        return MultValues(x, logged: true).Where(t => t.Value.Length > 0)
             .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();
     }
 

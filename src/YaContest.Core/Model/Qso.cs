@@ -49,6 +49,8 @@ public sealed class Qso
     public string Station { get; set; } = "";
     /// <summary>X-QSO («Non contare»): resta nel log e nel Cabrillo (riga X-QSO:), ma vale 0 e non è un doppio né un moltiplicatore.</summary>
     public bool XQso { get; set; }
+    /// <summary>Registrato col CAT perso: banda e frequenza sono quelle sullo schermo, da rivedere.</summary>
+    public bool NoCat { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }

@@ -1158,6 +1158,7 @@ public sealed partial class MainWindow : Window
         }
         CheckCqMove();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        ShowCat();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _wpmText.Text = $"{_s.CwWpm} WPM";
@@ -1714,6 +1715,7 @@ public sealed partial class MainWindow : Window
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
+            NoCat = Services?.CatDoubtful == true,
         };
         if (_s.MultiOpEnabled) q.Radio = _s.MultiOpTx;   // multi-op: TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
@@ -1743,7 +1745,7 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null || (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
         var q = _session.Add(Candidate());
-        Services?.OnQsoLogged(q);
+        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
         Wipe();
@@ -2400,7 +2402,7 @@ public sealed class LogRow
         Q = new Qso { Id = -t.Id, TimeUtc = t.TimeUtc, Band = t.Band, Mode = t.Mode, FreqKHz = t.FreqKHz, Call = YaContest.Core.Contest.QtcRules.OtherOf(t), Points = 1 };
     }
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
-    public string Band => Q.Band;
+    public string Band => Q.NoCat ? Q.Band + " ⚠" : Q.Band;   // registrato col CAT perso: banda da rivedere
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
     public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>

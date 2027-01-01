@@ -731,9 +731,10 @@ public sealed partial class AppServices : IDisposable
             void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
             _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
-            _rig.ModeChanged += r => Ui(() => { If12RigMode(r.Mode); _w.SetRadio(r.FreqKHz > 0 ? RigToRf(r.FreqKHz) : _w.FreqKHz, RigModeForContest(r.Mode)); UpdateRx(_w.CurrentMode); if (r.Mode == Mode.CW) _ = ReadRigPitchAsync(); ApplyRigFilter(); RestoreAmFilter(); PanFollowRig(); If12Return(); });
+            _rig.ModeChanged += r => Ui(() => RigMode(r));
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
-            _rig.StatusChanged += (st, msg) => Ui(() => { _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
+            var (cat, catRig) = (StartCatWatch(), _rig);
+            _rig.StatusChanged += (st, msg) => Ui(() => { CatStatus(cat, catRig, st == DeviceStatus.Connected); _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
             var rig = _rig;
             _ = Task.Run(async () =>
             {
@@ -925,7 +926,7 @@ public sealed partial class AppServices : IDisposable
         if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
         // col CAT la ricorda FrequencyChanged quando la radio ci è arrivata: se la rifiuta, lo schermo torna indietro e non si ricorda
-        if (!cat) Remember(khz);
+        if (!cat) { Remember(khz); CatConfirm(); }
     }
 
     public void SetMode(Mode m)
@@ -937,7 +938,7 @@ public sealed partial class AppServices : IDisposable
             if (If12ModeOk(m)) If12Switch(m); else If12ModeLeft(target: m);   // spegnendosi mette lei la radio nel modo nuovo
             UpdateRx(m); return;
         }
-        if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m));
+        if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetModeAsync(m)); else CatConfirm();
         UpdateRx(m);
         if (_if12Back) Ui(() => If12Return());   // tornati in CW: la IF 12 kHz si riaccende
     }

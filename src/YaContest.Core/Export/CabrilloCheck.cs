@@ -28,6 +28,7 @@ public static class CabrilloCheck
         if (o.Location.Trim().Length == 0) Head(EdiSeverity.Warning, "Manca la sezione o lo stato (LOCATION) nei dati della stazione.");
         if (o.Category.Operator.StartsWith("MULTI", StringComparison.OrdinalIgnoreCase) && me.Operators.Trim().Length == 0)
             Head(EdiSeverity.Warning, "Categoria multi-operatore senza l'elenco degli operatori (OPERATORS).");
+        if (PowerCheck.Warning(def, category, me.PowerW) is { } pw) Head(EdiSeverity.Warning, pw + ": controlla la potenza nei dati della stazione o la categoria.");
         var format = def.Rules?.Submission?.Format is { Length: > 0 } sf ? sf : def.LogFormat;
         if (format.Equals("edi", StringComparison.OrdinalIgnoreCase) || format.Equals("adif", StringComparison.OrdinalIgnoreCase))
             Head(EdiSeverity.Warning, $"Questo contest vuole il log in formato {format.ToUpperInvariant()}, non Cabrillo.");

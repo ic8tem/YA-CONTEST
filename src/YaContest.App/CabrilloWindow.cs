@@ -44,7 +44,7 @@ public sealed class CabrilloWindow : Window
         var save = new Button { Content = "Salva il Cabrillo…" }; save.Click += async (_, _) => await SaveAsync();
         var close = new Button { Content = "Chiudi", IsCancel = true }; close.Click += (_, _) => Close();
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
-        foreach (var b in new[] { hdr, again, save, close }) btns.Children.Add(b);
+        foreach (var b in new[] { hdr, again, save, _w.SubmittedButton(), close }) btns.Children.Add(b);
         var dp = new DockPanel { Margin = new Thickness(16) };
         DockPanel.SetDock(head, Dock.Top); dp.Children.Add(head);
         DockPanel.SetDock(btns, Dock.Bottom); dp.Children.Add(btns);

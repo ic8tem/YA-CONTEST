@@ -212,34 +212,10 @@ public sealed partial class MainWindow
     {
         if (_session == null) return null;
         var call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
-        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
-        {
-            var f = fields[i];
-            var v = (_exch[i].Text ?? "").Trim().ToUpperInvariant();
-            if (v.Length == 0) continue;
-            var label = f.Label.Length > 0 ? f.Label : f.Id;
-            if (_s.CutNumbers && f.Kind is "serial" or "cqzone" or "ituzone")   // numeri abbreviati: N = 9, T/O = 0, A = 1
-            {
-                var n = ScoringEngine.CutNumbers(v);
-                if (n != v) { _exch[i].Text = n; v = n; }
-            }
-            string? err = f.Kind switch
-            {
-                "locator" when !((v.Length is 6 or 8 || v.Length == 4 && _session.Engine.AllowsLocator4(CurrentBand)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
-                "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
-                // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)
-                "serial" when !(v.All(char.IsDigit) && v.Length <= 5) && !_session.Engine.IsMixedExchangeValue("serial", v) => $"{label}: «{v}» non è un numero progressivo",
-                "cqzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 40) => $"{label}: «{v}» non è una zona CQ (1–40)",
-                "ituzone" when !(int.TryParse(v, out var z) && z is >= 1 and <= 90) => $"{label}: «{v}» non è una zona ITU (1–90)",
-                _ => null,
-            };
-            // ListWarnOnly (UBA DX: sezione non in elenco): si accetta com'è scritto, l'avviso è nella riga (OffListWarnings)
-            if (err == null && !f.ListWarnOnly && !string.IsNullOrEmpty(f.List) && !Lists.IsValid(f.List, v))
-                err = $"{label}: «{v}» non è nell'elenco ammesso ({f.List})";
-            if (err != null) return (i, err);
-        }
-        return null;
+        var v = _exch.Select(t => t.Text ?? "").ToArray(); var was = v.ToArray();
+        var bad = ExchangeCheck.Invalid(_session.Engine, call, v, CurrentBand, _s.CutNumbers, Lists);
+        for (int i = 0; i < v.Length && i < _exch.Count; i++) if (v[i] != was[i]) _exch[i].Text = v[i];
+        return bad;
     }
 
     /// <summary>Vero se si può registrare; altrimenti avvisa, mette il fuoco sul campo sbagliato e non registra (Ctrl+Invio forza).</summary>
@@ -318,8 +294,8 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Dubbi sullo scambio che non bloccano: nominativo assente dai database con simili presenti, locatore diverso
-    /// da quello noto (fuori dai contest VHF, dove si chiede conferma), progressivo fuori scala.
+    /// Dubbi sullo scambio che non bloccano: locatore diverso da quello noto (fuori dai contest VHF, dove si chiede conferma),
+    /// IOTA, progressivo fuori scala, frequenza fuori banda. Il nominativo dubbio non ferma mai Invio (CheckCall).
     /// </summary>
     List<(int index, string message)> SoftWarnings()
     {
@@ -329,11 +305,6 @@ public sealed partial class MainWindow
         if (call.Length < 3) return res;
         try
         {
-            if (Services?.KnowsCall(call) == false && !_session.Log.Any(q => q.Call == call))
-            {
-                var near = Services.NPlusOne(call, _mode, 3);
-                if (near.Count > 0) res.Add((-1, $"{call} non è nel database; forse {string.Join(", ", near)}"));
-            }
             var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
             for (int i = 0; i < fields.Count && i < _exch.Count; i++)
             {
@@ -373,6 +344,31 @@ public sealed partial class MainWindow
         }
         catch { }
         return res;
+    }
+
+    // ------------------------------------------------------------------ nominativo dubbio: si dice subito, non si ferma niente
+    DispatcherTimer? _doubtTimer;
+    string _doubtCall = "", _doubtMsg = "", _info2Shown = "";
+
+    /// <summary>Nominativo cambiato: lo si guarda quando l'operatore smette di scrivere, o esce dal campo.</summary>
+    void CallTyped(string call)
+    {
+        if (call == _doubtCall) return;
+        _doubtCall = _doubtMsg = "";
+        if (_doubtTimer == null) { _doubtTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) }; _doubtTimer.Tick += (_, _) => CheckCall(); }
+        _doubtTimer.Stop();
+        if (call.Length >= 3) _doubtTimer.Start();
+    }
+
+    void CheckCall()
+    {
+        _doubtTimer?.Stop();
+        var call = EntryCall;
+        if (_session is not { } s || Services is not { } svc || call.Length < 3 || call == _doubtCall) return;
+        _doubtCall = call;
+        _doubtMsg = EntryLine.DoubtfulCall(call, svc.KnowsCall, c => s.Log.Any(q => q.Call == c), c => svc.NPlusOne(c, _mode, 3)) ?? "";
+        // se intanto lì c'è scritto altro (un errore, «Invio di nuovo»), resta: il dubbio si vede al prossimo aggiornamento
+        if (_doubtMsg.Length > 0 && (_info2.Text == _info2Shown || _info2.Text == _info2Base)) UpdateIotaInfo(call);
     }
 
     // ------------------------------------------------------------------ IOTA e moltiplicatore nell'altro modo
@@ -429,6 +425,7 @@ public sealed partial class MainWindow
     {
         if (_session == null || Services == null || call.Length < 3) return;
         var warn = new List<string>();
+        if (_doubtMsg.Length > 0 && _doubtCall == call) warn.Add(_doubtMsg);
         string? desc = null;
         try
         {
@@ -462,6 +459,7 @@ public sealed partial class MainWindow
             _info2.Text = _info2Base;
             _info2.Res(TextBlock.ForegroundProperty, _info2Res);
         }
+        _info2Shown = _info2.Text;
     }
 
     // ------------------------------------------------------------------ zone da cty.dat
@@ -516,7 +514,18 @@ public sealed partial class MainWindow
     /// </summary>
     void WithSerial(Action then)
     {
-        if (_session == null || Services?.SharedSerials != true || HasReservation(CurrentBand) || !_session.Def.Sent.Values.Any(l => l.Contains("serial"))) { then(); return; }
+        if (_session is not { } s || HasReservation(CurrentBand)) { then(); return; }
+        NetSerial(nr => { if (Services?.SharedSerials == true && SendsSerial) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); then(); });
+    }
+
+    bool SendsSerial => _session?.Def.Sent.Values.Any(l => l.Contains("serial")) == true;
+
+    void Reserve(int nr, string band) { _resNr = nr; _resBand = band; _resSession = _session; UpdateSentInfo(); }
+
+    /// <summary>Un numero nuovo dal master, per il QSO in corso o per chi aspetta in coda; null senza rete o se il master non risponde.</summary>
+    void NetSerial(Action<int?> then)
+    {
+        if (_session == null || Services?.SharedSerials != true || !SendsSerial) { then(null); return; }
         if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
         var s = _session; var band = CurrentBand; var call = _call.Text ?? "";
         void Done(int? nr)
@@ -525,9 +534,7 @@ public sealed partial class MainWindow
             _resWarned = nr == null;
             // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
             if (_session != s || CurrentBand != band || (_call.Text ?? "") != call) return;
-            _resNr = nr ?? s.NextSerial(band); _resBand = band; _resSession = s;
-            UpdateSentInfo();
-            then();
+            then(nr);
         }
         var t = Services.ReserveSerialAsync(band);
         if (t.IsCompletedSuccessfully) { Done(t.Result); return; }
@@ -536,32 +543,30 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Campi zona CQ/ITU vuoti: si compilano con la zona della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo
+    /// Campi zona CQ/ITU vuoti: si compilano con la zona data in questo contest, della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo
     /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
     /// </summary>
     void PrefillZones(string call)
     {
-        if (_session == null || call.Length < 3) return;
+        if (_session == null || Services == null || call.Length < 3) return;
         if (_session.Engine.IsZoneOnly(call))
         {
             // /MM nel CQ WW: la zona è quella dove si trova la nave, la dice lui; si toglie quella messa da qui per il nominativo di casa
             foreach (var (tb, v) in _autoZone.ToList()) if ((tb.Text ?? "") == v) { tb.Text = ""; _autoZone.Remove(tb); }
             return;
         }
-        CtyMatch? m = null;
-        try { m = _cty?.Lookup(call); } catch { }
-        var h = Services?.HistoryFor(call);   // la zona della call history vale più di quella di cty.dat, come negli avvisi
-        if (m == null && h == null) return;
         var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        if (!fields.Any(f => f.Kind is "cqzone" or "ituzone")) return;
+        var vals = Services.KnownFor(call, fields);
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
-            int z = fields[i].Kind switch { "cqzone" => EntryLine.ProposedZone(call, true, m, h), "ituzone" => EntryLine.ProposedZone(call, false, m, h), _ => 0 };
-            if (z <= 0) continue;
+            if (fields[i].Kind is not ("cqzone" or "ituzone")) continue;
+            // manda la sigla dell'associazione: se non si sa, si toglie almeno la zona proposta mentre si scriveva il nominativo
+            if (vals[i].Length == 0 && !EntryLine.SendsSociety(fields[i], call)) continue;
             var tb = _exch[i];
             var cur = tb.Text ?? "";
             if (cur.Length > 0 && !(_autoZone.TryGetValue(tb, out var prev) && prev == cur)) continue;
-            var v = z.ToString();
-            Propose(tb, v);
+            if (cur.Length > 0 || vals[i].Length > 0) Propose(tb, vals[i]);
         }
     }
 

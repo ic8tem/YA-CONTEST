@@ -19,6 +19,37 @@ public sealed partial class AppServices
         return OperatingTimeCalc.Compute(lim, s.Log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, s.StartOverrideUtc);
     }
 
+    ((ContestSession?, long, int, int, long, string, int, string) Key, PauseNow? Pause, BandTimes? Band) _times;
+
+    /// <summary>Pausa in corso e tempi sulla banda, per l'orologio e gli avvisi. Il log si rilegge solo quando cambia o a ogni minuto nuovo.</summary>
+    internal (PauseNow? Pause, BandTimes? Band) TimesNow(DateTime now)
+    {
+        if (_w.Session is not { } s || s.Log.Count == 0) return default;
+        var cat = RulesCategory(s);
+        int tx = _s.MultiOpEnabled ? _s.MultiOpTx : s.Tx;
+        var key = (s, s.Score.Generation, s.Log.Count, s.Qtcs.Count, now.Ticks / TimeSpan.TicksPerMinute, cat, tx, _s.MultiOpEnabled ? _s.MultiOpRules : "");
+        if (_times.Key.Equals(key)) return (_times.Pause, _times.Band);
+        PauseNow? pause = null; BandTimes? band = null;
+        try
+        {
+            if (ContestNow.Period(s.Def, cat, s.Log, now, s.StartOverrideUtc) is { } p)
+            {
+                // l'inizio è quello dell'edizione: un QSO di prova della sera prima non accorcia il contest
+                var r = OperatingTimeCalc.Compute(TimeLimits.For(s.Def, cat), s.Log, s.Qtcs.Select(q => q.TimeUtc), null, now, p.Start);
+                pause = PauseNow.Of(r);
+                var rules = (_s.MultiOpEnabled && _s.MultiOpRules != AutoRules ? YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules) : null) ?? s.TxRules;
+                band = BandTimes.Of(rules, s.Log, tx, now);
+            }
+        }
+        catch (Exception ex) { Diagnostics.Write("Tempi accanto all'orologio", ex); }
+        _times = (key, pause, band);
+        return (pause, band);
+    }
+
+    /// <summary>Banda con sessioni a tempo (CQ Bande Basse) ancora in pausa: fino a quando.</summary>
+    internal DateTime? BandPausedUntil(string band, DateTime now) =>
+        _w.Session is { } s && s.Def.Rules?.Timing?.BandSessions.FirstOrDefault(b => b.Band == band) is { } r ? BandSessionStatus.Compute(r, s.Log, now).FreeAtUtc : null;
+
     string _sessionToast = "";
 
     /// <summary>Bande con sessioni a tempo (CQ Bande Basse, 160 m): conto alla rovescia accanto all'orologio, con avvisi.</summary>

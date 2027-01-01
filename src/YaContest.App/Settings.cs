@@ -29,8 +29,16 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
+    /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>
+    public bool ClearOnQsy { get; set; } = true;
     /// <summary>ESM in RUN: un doppio si lavora normalmente; spento = Invio manda QSO B4.</summary>
     public bool WorkDupes { get; set; } = true;
+    /// <summary>Ctrl+Invio con lo scambio incompleto: "warn" = avvisa che il QSO non è valido e chiede, "save" = lo salva e consuma il numero.</summary>
+    public string IncompleteQso { get; set; } = "warn";
+    /// <summary>CAT caduto: frequenza in rosso, conferma della banda al primo QSO, QSO segnati da rivedere. Non vale senza radio.</summary>
+    public bool CatLostWarn { get; set; } = true;
+    /// <summary>Il modo DATA della radio (USB-D / LSB-D) significa: contest (secondo il contest aperto) | rtty | ssb.</summary>
+    public string RigDataMeans { get; set; } = "contest";
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
@@ -236,6 +244,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClockCheckNtp { get; set; } = true;
     /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
     public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    /// <summary>Pausa in corso accanto all'orologio, e avviso a chi riprende poco prima che valga.</summary>
+    public bool PauseNotes { get; set; } = true;
+    /// <summary>Tempi sulla banda (10 minuti, cambi all'ora) accanto all'orologio, e avviso a chi cambia troppo presto.</summary>
+    public bool BandTimeNotes { get; set; } = true;
     public int LogVisibleRows { get; set; }             // righe del log a vista (0 = tutte, 5, 10, 15, 20): il resto a testo e cascata // secondi visibili nella cascata orizzontale
     public int CwWeight { get; set; } = 50;          // peso del CW trasmesso (50 = 1:3, più alto = linee e punti più lunghi)        // pitch del CW in ricezione (Hz audio)
     /// <summary>In CW il progressivo si manda con gli zeri iniziali (001); spento = 1 (comandi LZ / NOLZ come QARTest).</summary>
@@ -365,6 +377,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Avviso da mostrare una volta all'avvio dopo una conversione delle impostazioni (non salvato).</summary>
     [System.Text.Json.Serialization.JsonIgnore] public string? StartupNotice { get; set; }
     public string BackupFolder { get; set; } = "";
+    /// <summary>All'avvio ricorda i log di gara finiti e non ancora mandati.</summary>
+    public bool LogReminder { get; set; } = true;
+    /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>
+    public bool AskBeforeDelete { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>
     public bool CategoryCheck { get; set; } = true;
     // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)
@@ -393,6 +409,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
+    public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 
     // Macro: chiave "CW.F1" → testo
     public Dictionary<string, string> Macros { get; set; } = new();

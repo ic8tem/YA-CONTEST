@@ -68,6 +68,10 @@ public sealed class RigModeOptions
     public bool DigitalUsesDataMode { get; set; } = true;
     /// <summary>Come interpretare i modi dati della radio (PKTUSB/PKTLSB) letti: di serie DIGI; per l'RTTY AFSK scegliere RTTY.</summary>
     public Mode DataModeMeans { get; set; } = Mode.DIGI;
+    /// <summary>Il DATA della radio adesso è fonia? Si chiede a ogni lettura: dipende dal contest aperto. null = mai.</summary>
+    public Func<bool>? DataIsSsb { get; set; }
+    /// <summary>L'operatore fa la fonia in DATA: tornando in SSB (dopo un TUNE o dal programma) si rimette DATA, non USB.</summary>
+    internal bool SsbInData { get; set; }
     /// <summary>CW reverse (CWR) invece di CW.</summary>
     public bool CwReverse { get; set; }
 }
@@ -75,7 +79,16 @@ public sealed class RigModeOptions
 /// <summary>Traduzioni tra Mode del log e i modi di Hamlib (bit rmode_t e nomi di rigctld).</summary>
 public static class RigModes
 {
-    public static Mode FromHamlibName(string name, RigModeOptions o) => name.Trim().ToUpperInvariant() switch
+    public static Mode FromHamlibName(string name, RigModeOptions o)
+    {
+        string n = name.Trim().ToUpperInvariant();
+        bool data = n is "PKTUSB" or "PKTLSB";
+        if (data && o.DataIsSsb?.Invoke() == true) { o.SsbInData = true; return Mode.SSB; }
+        if (data || n is "USB" or "LSB") o.SsbInData = false;
+        return FromName(n, o);
+    }
+
+    static Mode FromName(string name, RigModeOptions o) => name switch
     {
         "CW" or "CWR" => Mode.CW,
         "USB" or "LSB" => Mode.SSB,
@@ -111,6 +124,7 @@ public static class RigModes
         return m switch
         {
             Mode.CW => o.CwReverse ? "CWR" : "CW",
+            Mode.SSB when o.SsbInData && o.DataIsSsb?.Invoke() == true => lower ? "PKTLSB" : "PKTUSB",
             Mode.SSB => lower ? "LSB" : "USB",
             Mode.AM => "AM",
             Mode.FM => "FM",

@@ -111,8 +111,9 @@ public sealed partial class AppServices
     public void ListenToCaller(YaContest.Core.Contest.PileupCaller c)
     {
         if (QsyBlockedByTx()) return;
+        if (!YaContest.Core.Contest.EntryLine.SameStation(c.Call, _w.EntryCall) && !_w.MayLeaveQso(c.Call)) return;   // QSO completo da registrare: prima l'avviso, l'ascolto resta dov'è
         SetFrequency(Math.Round(c.FreqKHz + (c.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
-        _w.PutText(c.Call);
+        _w.PutText(c.Call, asked: true);
     }
 
     void StopSkimmer() { _skimmers.Dispose(); _scopeSkim?.Dispose(); _scopeSkim = null; }

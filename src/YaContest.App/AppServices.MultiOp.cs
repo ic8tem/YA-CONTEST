@@ -246,12 +246,18 @@ public sealed partial class AppServices
     /// <summary>Nome dell'altra postazione che ha registrato il QSO; null se è di questa o non si sa.</summary>
     public string? OtherStationOf(Qso q) => _link is { } l && l.Log.GidOf(q.Id) is { } g && l.Log.Get(g)?.Origin is { Length: > 0 } o && !o.Equals(l.Log.Station, StringComparison.OrdinalIgnoreCase) ? o : null;
 
+    void LinkNotWritten(Exception ex)
+    {
+        Diagnostics.Write("Multi-op", ex);
+        _w.Toast("Multi-op: QSO delle altre postazioni non scritti su disco (" + ex.Message + "). Si riprova riaprendo il log");
+    }
+
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>
     void StartQtcShare(PeerLink link, ContestSession s)
     {
         if (s.Def.Qtc?.Enabled != true) return;
-        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)));
-        share.Start();
+        var share = _qtcShare = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)), s.WasQtcDeleted);
+        if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
         _qtcSession = s;
         s.Changed += QtcsChanged;   // salvati, corretti, cancellati, importati o annullati: ogni strada passa di qui
         var queue = new System.Collections.Concurrent.ConcurrentQueue<string>();   // una sincronizzazione intera in un colpo solo

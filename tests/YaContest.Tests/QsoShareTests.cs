@@ -17,7 +17,7 @@ public class QsoShareTests
 
     /// <summary>Lo stesso collegamento di AppServices.StartLink.</summary>
     internal static QsoShare Share(PeerLog log, ContestSession s, Func<bool>? current = null) => new(log, () => s.Log, q => s.FromNetwork(() => s.Add(q)), q => s.FromNetwork(() => s.Update(q)),
-        id => s.FromNetwork(() => s.Delete(id)), s.ForgetUndo, current);
+        id => s.FromNetwork(() => s.Delete(id)), s.ForgetUndo, current, s.WasDeleted);
 
     internal static void With(Action<Func<string, ContestSession>, string> test)
     {
@@ -161,5 +161,125 @@ public class QsoShareTests
         s = open("a.yalog"); s.Add(Q("K1ABC", 0)); s.Add(Q("K9NEW", 500));      // copia con un QSO solo, poi uno nuovo col numero 2
         (s, l, _) = Open(open, "a.yalog");
         Assert.Equal("K1ABC K2ABC K9NEW", Calls(s.Log)); Assert.Equal("K1ABC K2ABC K9NEW", Calls(l.Qsos()));
+    });
+
+    /// <summary>Tre QSO di RUN nel log a.yalog, poi il collegamento si spegne.</summary>
+    static PeerLog ThreeReceived(Func<string, ContestSession> open)
+    {
+        var run = new PeerLog("RUN"); var (s, l, sh) = Open(open, "a.yalog");
+        for (int i = 1; i <= 3; i++) { var q = Q($"K{i}ABC", i * 10); q.Id = i; sh.Remote(l.Apply(run.RecordLocal(PeerChangeKind.Added, q, i))!.Gid); }
+        l.Save(s.FilePath + LogBackup.ShareExt);
+        return run;
+    }
+
+    /// <summary>Cancellati col multi-operatore spento (Canc, CLEARLOG, archivio dei QSO di prova): riaccendendolo non tornano, e agli altri restano.</summary>
+    [Theory]
+    [InlineData("canc", "K2ABC K3ABC"), InlineData("clear", ""), InlineData("archivio", "K3ABC")]
+    public void DeletedWithTheLinkOff_StaysOut_AndTheOthersKeepIt(string how, string left) => With((open, _) =>
+    {
+        var run = ThreeReceived(open);
+        var s = open("a.yalog");
+        if (how == "canc") s.Delete(s.Log[0].Id); else if (how == "clear") s.Clear(_ => { }); else s.ArchiveBefore(T0.AddSeconds(25));
+        // riacceso senza chiudere il log, poi riaprendolo
+        var l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt); var sh = Share(l, s); sh.Start();
+        for (int i = 0; i < 2; i++)
+        {
+            Assert.Equal(left, Calls(s.Log)); Assert.Equal(3, l.Count);
+            Assert.All(l.Snapshot(), r => { Assert.False(r.Deleted); Assert.Null(run.Apply(r)); });   // agli altri non parte niente
+            foreach (var r in run.Snapshot()) Assert.Null(l.Apply(r));                                 // e la sincronizzazione non li riporta
+            l.Save(s.FilePath + LogBackup.ShareExt);
+            (s, l, sh) = Open(open, "a.yalog");
+        }
+        // un altro lo corregge: torna, una volta sola
+        var fix = Q("K1ABX", 10); fix.Id = 1;
+        sh.Remote(l.Apply(run.RecordLocal(PeerChangeKind.Updated, fix, 1))!.Gid); l.Save(s.FilePath + LogBackup.ShareExt);
+        Assert.Equal(("K1ABX " + left).Trim(), Calls(s.Log)); Assert.Equal(("K1ABX " + left).Trim(), Calls(Open(open, "a.yalog").S.Log));
+    });
+
+    [Fact]
+    public void DeletedWithTheLinkOff_UndoneWaitingOrImportedAgain_IsInTheLogOnce() => With((open, dir) =>
+    {
+        var run = ThreeReceived(open); var s = open("a.yalog");
+        s.Delete(s.Log[0].Id); Assert.True(s.Undo());                                     // tornato con lo stesso numero
+        var l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt);
+        var fix = Q("K2ABX", 20); fix.Id = 2; l.Apply(run.RecordLocal(PeerChangeKind.Updated, fix, 2)); l.Save(s.FilePath + LogBackup.ShareExt);   // non ancora nel log
+        s.Delete(s.Log.Single(q => q.Call == "K2ABC").Id); s.Delete(s.Log.Single(q => q.Call == "K3ABC").Id);
+        s.AddRange(new[] { Q("K3ABC", 30) });                                            // importato di nuovo: numero nuovo
+        for (int i = 0; i < 2; i++)
+        {
+            (s, l, _) = Open(open, "a.yalog");
+            Assert.Equal("K1ABC K2ABX K3ABC", Calls(s.Log)); Assert.Equal(3, l.Count); Assert.Equal(3, l.Snapshot().Count);
+            l.Save(s.FilePath + LogBackup.ShareExt);
+        }
+    });
+
+    static Qtc T(string call, int sec) => new() { TimeUtc = T0.AddSeconds(sec), Band = "20", SenderCall = "K1ABC", ReceiverCall = "IK8ZZZ", Group = "1/3", QsoCall = call, QsoTime = "1300", QsoNr = "1" };
+    static string Calls(IEnumerable<Qtc> l) => string.Join(" ", l.Select(t => t.QsoCall).OrderBy(x => x));
+
+    /// <summary>Il collegamento dei QTC di AppServices.StartQtcShare, sul file della condivisione; restituisce l'errore di scrittura.</summary>
+    static Exception? QtcLink(ContestSession s, Action<PeerQtcLog, QtcShare>? test = null)
+    {
+        var log = new PeerLog("PC2"); var file = s.FilePath + LogBackup.ShareExt; log.Load(file);
+        using var link = new PeerLink(new PeerLinkOptions { Station = "PC2", IsMaster = true, Port = 0 }, log);
+        var qtcs = new QtcShare(link, () => s.Qtcs, t => s.FromNetwork(() => s.AddQtc(t)), t => s.FromNetwork(() => s.UpdateQtc(t)), id => s.FromNetwork(() => s.DeleteQtc(id)), s.WasQtcDeleted);
+        var failed = qtcs.Start();
+        s.Changed += qtcs.LocalChanged;
+        try { test?.Invoke(log.Qtcs, qtcs); } finally { s.Changed -= qtcs.LocalChanged; }
+        log.Save(file);
+        return failed;
+    }
+
+    /// <summary>Il disco rifiuta la scrittura proprio all'avvio: il collegamento parte lo stesso, niente identificativi doppi, e la volta dopo i QSO entrano.</summary>
+    [Fact]
+    public void StartWithTheLogNotWritable_GoesOn_AndTheQsosGetInLater() => With((open, _) =>
+    {
+        var run = new PeerLog("RUN"); var (s, l, sh) = Open(open, "a.yalog"); s.Add(Q("K9LOC", 500)); sh.Start();
+        for (int i = 1; i <= 2; i++) { var q = Q($"K{i}ABC", i); q.Id = i; l.Apply(run.RecordLocal(PeerChangeKind.Added, q, i)); }
+        l.Qtcs.Apply(new SharedQtc { Gid = "RUN#1-1", Editor = "RUN", Rev = 1, Qtc = T("DL1AA", 0) });
+        l.Save(s.FilePath + LogBackup.ShareExt);
+        s = open("a.yalog"); l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt); sh = Share(l, s);
+        using (new FileStream(s.FilePath, FileMode.Open, FileAccess.Read, FileShare.Read))   // un altro programma tiene il file
+        {
+            Assert.IsAssignableFrom<IOException>(sh.Start());
+            Assert.All(new[] { 1, 2 }, i => Assert.True(l.IsPending(run.GidOf(i)!)));
+            Assert.Equal(3, l.Snapshot().Count); l.Save(s.FilePath + LogBackup.ShareExt);
+            Assert.IsAssignableFrom<IOException>(QtcLink(s, (q, _) => Assert.Single(q.Snapshot())));
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            s = open("a.yalog"); l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt);
+            Assert.Null(Share(l, s).Start()); l.Save(s.FilePath + LogBackup.ShareExt); Assert.Null(QtcLink(s));
+            Assert.Equal("K1ABC K2ABC K9LOC", Calls(s.Log)); Assert.Equal("DL1AA", Calls(s.Qtcs)); Assert.Equal(3, l.Snapshot().Count); Assert.False(l.IsPending(run.GidOf(1)!));
+        }
+    });
+
+    [Fact]
+    public void QtcsDeletedWithTheLinkOff_StayOut_AndTheOthersKeepThem() => With((open, _) =>
+    {
+        var s = open("a.yalog"); s.AddQtcs(new[] { T("DL1AA", 0), T("DL2AA", 0), T("DL3AA", 0) });
+        QtcLink(s);
+        s = open("a.yalog"); s.DeleteQtc(s.Qtcs.Single(t => t.QsoCall == "DL3AA").Id);
+        var n = T("DL4AA", 60); s.AddQtc(n); Assert.Equal(4, n.Id);                       // il numero del cancellato non si riusa
+        for (int i = 0; i < 2; i++)
+        {
+            QtcLink(s, (l, _) => { Assert.Equal("DL1AA DL2AA DL4AA", Calls(s.Qtcs)); Assert.Equal(4, l.Count); Assert.DoesNotContain(l.Snapshot(), r => r.Deleted); });
+            s = open("a.yalog");
+        }
+        QtcLink(s, (l, share) =>
+        {
+            // un altro lo corregge: torna; cancellato adesso, a collegamento acceso, si cancella a tutti
+            var r = l.Snapshot().Single(x => x.Qtc!.QsoCall == "DL3AA"); r.Qtc!.QsoCall = "DL3AB"; r.Editor = "RUN"; r.Rev++;
+            Assert.True(l.Apply(r)); s.AddQtc(T("DL5AA", 90)); share.Remote(r.Gid);
+            Assert.Equal("DL1AA DL2AA DL3AB DL4AA DL5AA", Calls(s.Qtcs)); Assert.Equal(5, l.Count);
+            s.DeleteQtc(s.Qtcs.Single(t => t.QsoCall == "DL3AB").Id); Assert.True(l.Get(r.Gid)!.Deleted);
+        });
+        // CLEARLOG a collegamento spento, e poi l'annulla a collegamento acceso
+        s = open("a.yalog"); s.Clear(_ => { });
+        QtcLink(s, (l, _) =>
+        {
+            Assert.Empty(s.Qtcs); Assert.Equal(4, l.Count);
+            Assert.True(s.Undo()); var back = s.Qtcs.Single(); Assert.Equal(4, l.Count);
+            s.DeleteQtc(back.Id); Assert.Equal(3, l.Count);                                // stavolta lo sanno anche gli altri
+        });
     });
 }

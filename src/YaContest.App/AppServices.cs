@@ -2169,7 +2169,8 @@ public sealed partial class AppServices : IDisposable
     void StartLink()
     {
         var session = _w.Session;
-        if (!_s.MultiOpEnabled || session == null) return;
+        if (!_s.MultiOpEnabled) return;
+        if (session == null) { _linkWaits = true; return; }   // il log non si è aperto: si parte col prossimo
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
         _linkWaits = session.ReadOnly; _notJoined = "";
         if (_linkWaits) return;
@@ -2181,7 +2182,7 @@ public sealed partial class AppServices : IDisposable
             Safe(() => log.Load(_linkFile));
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
             var share = new YaContest.Core.MultiOp.QsoShare(log, () => session.Log, q => session.FromNetwork(() => session.Add(q)), q => session.FromNetwork(() => session.Update(q)),
-                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo, () => ReferenceEquals(_w.Session, session) && ReferenceEquals(_link?.Log, log));
+                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo, () => ReferenceEquals(_w.Session, session) && ReferenceEquals(_link?.Log, log), session.WasDeleted);
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
@@ -2193,7 +2194,7 @@ public sealed partial class AppServices : IDisposable
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
-            share.Start();
+            if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });

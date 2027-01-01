@@ -23,7 +23,8 @@ public partial class MainWindow
     {
         var dp = new DockPanel { Margin = new Thickness(12, 4) };
         DockPanel.SetDock(_netButtons, Dock.Right); dp.Children.Add(_netButtons); dp.Children.Add(_netText);
-        _netBar = new Border { Child = dp, Background = new SolidColorBrush(Color.Parse("#B34700")), IsVisible = false };
+        // tema scuro qui dentro: sull'arancio scuro le scritte scure dei pulsanti non si leggono
+        _netBar = new Border { Child = new ThemeVariantScope { RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark, Child = dp }, Background = new SolidColorBrush(Color.Parse("#B34700")), IsVisible = false };
         DockPanel.SetDock(_netBar, Dock.Top);
         return _netBar;
     }

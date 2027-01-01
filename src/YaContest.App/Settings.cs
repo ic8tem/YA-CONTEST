@@ -18,6 +18,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
         }
     }
+    /// <summary>Versione portatile: niente va scritto fuori dalla cartella del programma.</summary>
+    public static bool Portable => File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"));
     public static string LogDir => Path.Combine(ConfigDir, "log");
     static string FilePath => Path.Combine(ConfigDir, "impostazioni.json");
 

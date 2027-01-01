@@ -90,7 +90,7 @@ public sealed partial class AppServices
         };
     }
 
-    /// <summary>Cartella proposta: Documenti/YA-CONTEST/EDI/&lt;contest&gt;_&lt;nominativo&gt;_&lt;locatore&gt;_&lt;data del primo QSO&gt;.</summary>
+    /// <summary>Cartella proposta (nella versione portatile, dentro il profilo): Documenti/YA-CONTEST/EDI/&lt;contest&gt;_&lt;nominativo&gt;_&lt;locatore&gt;_&lt;data del primo QSO&gt;.</summary>
     public string DefaultEdiFolder()
     {
         var s = _w.Session;
@@ -98,7 +98,8 @@ public sealed partial class AppServices
         if (string.IsNullOrEmpty(docs)) docs = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var date = (s?.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow).ToString("yyyyMMdd");
         var id = string.Concat((s?.Def.Id ?? "contest").Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == ' ' ? '_' : c));
-        return Path.Combine(docs, "YA-CONTEST", "EDI", $"{LogNames.Stem(id, _s.Station.Call, _s.Station.Locator)}_{date}");
+        var root = Settings.Portable ? Settings.ConfigDir : Path.Combine(docs, "YA-CONTEST");   // portatile: nel profilo, accanto ai log
+        return Path.Combine(root, "EDI", $"{LogNames.Stem(id, _s.Station.Call, _s.Station.Locator)}_{date}");
     }
 
     /// <summary>Prepara (in memoria) i file EDI di tutte le bande lavorate e li controlla; null se non c'è un contest aperto.</summary>

@@ -457,8 +457,8 @@ public sealed partial class AppServices
             _w.SetRunMode(false);
             return;
         }
-        if (SplitClick(s)) return;
         if (!s.Call.Equals(_w.EntryCall, StringComparison.OrdinalIgnoreCase) && !_w.MayLeaveQso(s.Call + "@" + Math.Round(s.FreqKHz))) return;
+        if (SplitClick(s)) return;   // dopo: anche questo clic può mettere un altro nominativo nel campo
         var mode = SpotRadioMode(s);
         // passando in RTTY da un altro modo la radio non è ancora in LSB: conta come ci andrà
         double off = !(s.IsSkimmer && s.Mode == "RTTY") ? 0 : mode == Mode.RTTY ? (ModeOptions().RttyAsAfsk ? _s.RttyMark / 1000.0 : 0) : RttyDialOffsetKHz;

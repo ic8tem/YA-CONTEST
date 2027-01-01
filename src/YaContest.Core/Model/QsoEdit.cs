@@ -9,6 +9,12 @@ public static class QsoEdit
     static readonly string[] Full = { "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd HHmm", "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "d/M/yyyy H:mm:ss", "d/M/yyyy H:mm" };
     static readonly string[] Hour = { "HH:mm:ss", "HH:mm", "H:mm", "HHmm" };
 
+    /// <summary>Gli stessi dati scritti dall'operatore: il numero nel log e quello che calcola il programma (punti, doppi, paese) non contano.</summary>
+    public static bool Same(Qso a, Qso b) =>
+        a.TimeUtc == b.TimeUtc && a.FreqKHz == b.FreqKHz && a.Band == b.Band && a.Mode == b.Mode && a.Call == b.Call && a.SentRst == b.SentRst && a.SentExch == b.SentExch
+        && a.RcvdRst == b.RcvdRst && a.RcvdExch.SequenceEqual(b.RcvdExch) && a.SentNr == b.SentNr && a.Operator == b.Operator && a.Radio == b.Radio && a.IsRun == b.IsRun
+        && a.Comment == b.Comment && a.Station == b.Station && a.XQso == b.XQso && a.NoCat == b.NoCat && a.TxForbidden == b.TxForbidden;
+
     /// <summary>Rapporto di serie del modo: 59 in fonia, 599 negli altri.</summary>
     public static string DefaultRst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
 

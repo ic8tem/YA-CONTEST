@@ -535,7 +535,8 @@ public sealed class ContestSession
     public string CopyBeforeClear()
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(FilePath))!;
-        LogBackup.Copy(FilePath, dir, "svuotato", DateTime.UtcNow);
+        // senza il file del multi-operatore: riaprendola i QSO devono tornare, non sparire di nuovo perché in rete risultano cancellati
+        LogBackup.Copy(FilePath, dir, "svuotato", DateTime.UtcNow, share: false);
         var copy = LogBackup.Copies(FilePath, dir, "svuotato").FirstOrDefault() ?? throw new IOException("il log non è su disco");
         int n = new ContestSession(Def, Me, null, copy, readOnly: true).Log.Count;
         return n == Log.Count ? copy : throw new IOException($"nella copia ci sono {n} QSO su {Log.Count}");

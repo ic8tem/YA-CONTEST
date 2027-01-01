@@ -21,15 +21,29 @@ public static class LogBackup
         return Directory.GetFiles(folder, "*.yalog").Where(f => rx.IsMatch(Path.GetFileName(f))).OrderByDescending(Path.GetFileName, StringComparer.Ordinal).ToList();
     }
 
+    /// <summary>File del multi-operatore accanto al log: dice quali QSO sono gli stessi delle altre postazioni.</summary>
+    public const string ShareExt = ".multiop.json";
+
+    static byte[] ReadAll(string file)
+    {
+        using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var ms = new MemoryStream(); fs.CopyTo(ms);
+        return ms.ToArray();
+    }
+
+    public static bool Copy(string log, string folder, string tag, DateTime nowUtc) => Copy(log, folder, tag, nowUtc, true);
+
+    /// <param name="share">Copia anche il file del multi-operatore, se c'è: una copia riaperta ritrova i suoi QSO in rete.</param>
     /// <summary>Fa la copia e toglie le più vecchie oltre le ultime 5. Falso = il log non è cambiato dall'ultima copia, o non è ancora su disco.</summary>
-    public static bool Copy(string log, string folder, string tag, DateTime nowUtc)
+    public static bool Copy(string log, string folder, string tag, DateTime nowUtc, bool share)
     {
         if (string.IsNullOrWhiteSpace(folder)) throw new DirectoryNotFoundException("nessuna cartella scelta");
         if (!File.Exists(log)) return false;
+        // prima quello del multi-operatore: se intanto arriva un QSO è meglio che ne abbia uno in meno del log, non uno in più
+        byte[]? net = null;
+        try { if (share && File.Exists(log + ShareExt)) net = ReadAll(log + ShareExt); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         // si legge tutto subito, senza mai fermare chi scrive il log; una riga scritta a metà resta fuori
-        byte[] data;
-        using (var fs = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-        using (var ms = new MemoryStream()) { fs.CopyTo(ms); data = ms.ToArray(); }
+        var data = ReadAll(log);
         int n = Array.LastIndexOf(data, (byte)'\n') + 1;
         if (n == 0) return false;
         Directory.CreateDirectory(folder);
@@ -41,9 +55,10 @@ public static class LogBackup
             using (var w = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None)) { w.Write(data, 0, n); w.Flush(true); }
             if (File.Exists(to)) File.Delete(to);   // due copie nello stesso secondo
             File.Move(tmp, to);
+            if (net != null) try { File.WriteAllBytes(to + ShareExt, net); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // il log c'è: vale lo stesso
         }
         catch { try { File.Delete(tmp); } catch (Exception) { } throw; }
-        foreach (var f in Copies(log, folder, tag).Skip(Keep)) try { File.Delete(f); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // si riprova alla prossima
+        foreach (var f in Copies(log, folder, tag).Skip(Keep)) try { File.Delete(f); File.Delete(f + ShareExt); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // si riprova alla prossima
         return true;
     }
 }

@@ -25,6 +25,18 @@ public sealed class SharedQso
     /// <summary>Moltiplicatori nuovi secondo chi ha registrato il QSO (Qso.NewMults non si serializza: è di sola lettura).</summary>
     public List<string>? Mults { get; set; }
 
+    /// <summary>
+    /// QSO ritrovato in un log senza il suo file della condivisione (ripreso da una copia, file illeggibile): vale la <see cref="Rev"/>
+    /// di quel momento. Può essere lo stesso QSO che la rete conosce con un altro <see cref="Gid"/>. Null = QSO registrato normalmente.
+    /// </summary>
+    public long? Found { get; set; }
+
+    /// <summary>L'altro identificativo che aveva questo stesso QSO prima di essere unito: chi ha ancora quello lo lega a questo.</summary>
+    public string? Was { get; set; }
+
+    /// <summary>Ritrovato e non più toccato: non si sa quanto è vecchio, vince la versione della rete.</summary>
+    internal bool Stale => Found == Rev;
+
     internal bool IsNewerThan(SharedQso other) =>
         Rev != other.Rev ? Rev > other.Rev : string.CompareOrdinal(Editor, other.Editor) > 0;
 
@@ -128,7 +140,8 @@ public sealed class PeerLog
     /// PeerLink.Publish* la usa e poi invia; chiamarla direttamente serve per caricare nel log condiviso i QSO già presenti
     /// nel log locale prima di attivare il collegamento (verranno inviati alla prima sincronizzazione).
     /// </summary>
-    public SharedQso RecordLocal(PeerChangeKind kind, Qso? q, long localId)
+    /// <param name="found">QSO già nel log di cui manca il legame con la rete (<see cref="SharedQso.Found"/>).</param>
+    public SharedQso RecordLocal(PeerChangeKind kind, Qso? q, long localId, bool found = false)
     {
         lock (_lock)
         {
@@ -141,25 +154,71 @@ public sealed class PeerLog
                 Qso = kind == PeerChangeKind.Deleted ? (old?.Qso != null ? PeerJson.CloneQso(old.Qso) : null) : PeerJson.CloneQso(q!),
             };
             if (rec.Qso != null) { rec.Qso.Id = localId; rec.Mults = rec.Qso.NewMults.ToList(); }
+            rec.Found = found ? rec.Rev : old?.Found; rec.Was = old?.Was;
             _byGid[gid] = rec;
             _gidOfLocal[localId] = gid; _localOfGid[gid] = localId;
             return rec.Clone();
         }
     }
 
+    /// <summary>Stesso QSO: nominativo, secondo, banda e modo. Due numeri mandati diversi dicono che sono due QSO.</summary>
+    public static bool SameQso(Qso a, Qso b) =>
+        a.TimeUtc.Ticks / TimeSpan.TicksPerSecond == b.TimeUtc.Ticks / TimeSpan.TicksPerSecond && a.Mode == b.Mode
+        && string.Equals(a.Call, b.Call, StringComparison.OrdinalIgnoreCase) && string.Equals(a.Band, b.Band, StringComparison.OrdinalIgnoreCase)
+        && (a.SentNr == 0 || b.SentNr == 0 || a.SentNr == b.SentNr);
+
+    /// <summary>
+    /// Lo stesso QSO con due identificativi, uno dei quali ritrovato: ne resta uno solo, uguale su tutte le postazioni (il primo in
+    /// ordine alfabetico), legato al QSO che c'è già nel log; l'altro diventa una lapide.
+    /// </summary>
+    PeerQsoChange? MergeLocked(SharedQso rec, SharedQso t, List<SharedQso>? changed)
+    {
+        var (keep, drop) = string.CompareOrdinal(rec.Gid, t.Gid) < 0 ? (rec, t) : (t, rec);
+        var content = t.Stale != rec.Stale ? (t.Stale ? rec : t) : rec.IsNewerThan(t) ? rec : t;
+        var kept = content.Clone(); kept.Gid = keep.Gid; kept.Was = drop.Gid;
+        if (content != keep) kept.Rev = Math.Max(rec.Rev, t.Rev) + 1;
+        kept.Found = rec.Found == null || t.Found == null ? null : content.Stale ? kept.Rev : content.Found;
+        var tomb = content.Clone(); tomb.Gid = drop.Gid; tomb.Rev = drop.Rev + 1; tomb.Deleted = true; tomb.Found = null; tomb.Was = null;
+        long? local = _localOfGid.TryGetValue(t.Gid, out var l) ? l : null;
+        foreach (var g in new[] { t.Gid, rec.Gid }) if (_localOfGid.Remove(g, out var id)) _gidOfLocal.Remove(id);
+        if (local is long n) { _localOfGid[kept.Gid] = n; _gidOfLocal[n] = kept.Gid; }
+        kept.Qso!.Id = local ?? 0;
+        _byGid[kept.Gid] = kept; _byGid[tomb.Gid] = tomb;
+        _lastRev = Math.Max(_lastRev, Math.Max(kept.Rev, tomb.Rev));
+        changed?.Add(kept.Clone()); changed?.Add(tomb.Clone());   // in quest'ordine: chi ha l'altro lo lega, non lo cancella
+        if (local != null && QsoEdit.Same(kept.Qso, t.Qso!)) return null;
+        return new PeerQsoChange(local != null ? PeerChangeKind.Updated : PeerChangeKind.Added, kept.Gid, kept.Origin, kept.Editor, PeerJson.CloneQso(kept.Qso), local);
+    }
+
     /// <summary>Applica un record remoto ("vince l'ultima"). Null se non cambia niente nel log locale.</summary>
-    public PeerQsoChange? Apply(SharedQso incoming)
+    /// <param name="changed">Riceve i record cambiati qui, da far sapere alle altre postazioni.</param>
+    public PeerQsoChange? Apply(SharedQso incoming, List<SharedQso>? changed = null)
     {
         if (incoming == null || string.IsNullOrEmpty(incoming.Gid)) return null;
         lock (_lock)
         {
             _byGid.TryGetValue(incoming.Gid, out var old);
-            if (old != null && !incoming.IsNewerThan(old)) return null;
             var rec = incoming.Clone();
+            if (old is { Deleted: false } && !rec.Deleted && old.Stale != rec.Stale)
+            {
+                // stesso QSO, uno dei due ripreso da una copia: resta l'altro, con una versione che vince anche altrove
+                if (rec.Stale)
+                {
+                    if (rec.Rev < old.Rev) return null;
+                    _lastRev = Math.Max(_lastRev, old.Rev = rec.Rev + 1);
+                    changed?.Add(old.Clone());
+                    return null;
+                }
+                rec.Rev = Math.Max(rec.Rev, old.Rev + 1);
+            }
+            else if (old != null && !rec.IsNewerThan(old)) return null;
+            if (!rec.Deleted && rec.Qso != null && (old == null || old.Deleted)
+                && _byGid.Values.FirstOrDefault(x => x.Gid == rec.Was && !x.Deleted && x.Qso != null || (rec.Found ?? x.Found) != null && !x.Deleted && x.Qso != null && x.Gid != rec.Gid && SameQso(x.Qso, rec.Qso!)) is { } twin)
+                return MergeLocked(rec, twin, changed);
             _lastRev = Math.Max(_lastRev, rec.Rev);
             long? local = _localOfGid.TryGetValue(rec.Gid, out var l) ? l : null;
             if (rec.Qso != null) rec.Qso.Id = local ?? 0;
-            _byGid[rec.Gid] = rec;
+            _byGid[rec.Gid] = rec; changed?.Add(rec.Clone());
             bool wasAlive = old != null && !old.Deleted;
             PeerChangeKind kind;
             if (rec.Deleted)
@@ -168,6 +227,7 @@ public sealed class PeerLog
                 kind = PeerChangeKind.Deleted;
             }
             else if (rec.Qso == null) return null;
+            else if (wasAlive && local != null && QsoEdit.Same(old!.Qso!, rec.Qso)) return null;   // solo la versione: nel log non cambia niente
             else kind = wasAlive && local != null ? PeerChangeKind.Updated : PeerChangeKind.Added;
             return new PeerQsoChange(kind, rec.Gid, rec.Origin, rec.Editor, rec.Qso != null ? PeerJson.CloneQso(rec.Qso) : null, local);
         }

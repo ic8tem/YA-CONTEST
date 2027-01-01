@@ -2173,11 +2173,11 @@ public sealed partial class AppServices : IDisposable
         {
             var station = (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName).ToUpperInvariant();
             var log = new YaContest.Core.MultiOp.PeerLog(station);
-            _linkFile = session.FilePath + ".multiop.json";
+            _linkFile = session.FilePath + YaContest.Core.Data.LogBackup.ShareExt;
             Safe(() => log.Load(_linkFile));
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
             foreach (var q in session.Log)
-                if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id);
+                if (log.GidOf(q.Id) == null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Added, q, q.Id, found: true);
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");

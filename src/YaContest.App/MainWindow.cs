@@ -2095,7 +2095,7 @@ public sealed partial class MainWindow : Window
         {
             // frequenza scritta nel campo del nominativo: QSY
             if (double.TryParse(call.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f))
-            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.SetFrequency(f); _call.Text = ""; }
+            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.QsyTyped(f); _call.Text = ""; }
             return;
         }
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando

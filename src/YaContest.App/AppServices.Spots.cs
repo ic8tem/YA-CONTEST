@@ -51,6 +51,7 @@ public sealed partial class AppServices
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);
         var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode);
+        _splitHints.Note(s.Call, s.FreqKHz, s.Comment, SpotMode(item) == "PH", DateTime.UtcNow);
         if (session != null)
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
@@ -333,13 +334,14 @@ public sealed partial class AppServices
         : BandPlan.RadioMode(s.Mode, s.FreqKHz, _w.Session == null ? null : _w.ContestModes(), _w.CurrentMode);
 
     /// <summary>
-    /// Frequenza e, se serve, modo insieme: doppio, moltiplicatore e rapporto (599/59) si calcolano già nel modo nuovo. Alla radio va
+    /// Split e RIT spenti, poi frequenza e, se serve, modo insieme: doppio, moltiplicatore e rapporto (599/59) si calcolano già nel modo nuovo. Alla radio va
     /// prima la frequenza: da lì dipende la banda laterale.
     /// </summary>
     void TuneSpot(double khz, Mode? mode)
     {
+        SplitRitOff();
         if (mode is { } m) { Remember(_w.FreqKHz); _w.SetRadio(khz, m); }
-        SetFrequency(khz);
+        SetFrequency(khz, splitDone: true);
         if (mode is { } m2) SetMode(m2);
     }
 
@@ -361,12 +363,15 @@ public sealed partial class AppServices
             _w.SetRunMode(false);
             return;
         }
+        if (SplitClick(s)) return;
         if (!s.Call.Equals(_w.EntryCall, StringComparison.OrdinalIgnoreCase) && !_w.MayLeaveQso(s.Call + "@" + Math.Round(s.FreqKHz))) return;
         var mode = SpotRadioMode(s);
         // passando in RTTY da un altro modo la radio non è ancora in LSB: conta come ci andrà
         double off = !(s.IsSkimmer && s.Mode == "RTTY") ? 0 : mode == Mode.RTTY ? (ModeOptions().RttyAsAfsk ? _s.RttyMark / 1000.0 : 0) : RttyDialOffsetKHz;
-        TuneSpot(Math.Round(s.FreqKHz + off, 2), mode);
+        double dial = Math.Round(s.FreqKHz + off, 2);
+        TuneSpot(dial, mode);
         _w.SetRunMode(false);
         _w.PutText(s.Call, spot: true);
+        OfferSplit(s, dial);
     }
 }

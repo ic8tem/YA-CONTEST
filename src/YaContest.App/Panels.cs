@@ -276,6 +276,7 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(Check("Segnala le voci viste sul panadapter (SSB?)", s.SsbPresenceOn, v => s.SsbPresenceOn = v));
         menu.Items.Add(Check("Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)", s.SelfSpotAlert, v => s.SelfSpotAlert = v));
         menu.Items.Add(Check("Andando su uno spot metti la radio nel suo modo (CW, SSB, RTTY)", s.SpotSetsMode, v => s.SpotSetsMode = v));
+        menu.Items.Add(Check("Cambiando stazione spegni split e RIT, e proponi lo split degli spot «UP»", s.SplitResetOnQsy, v => s.SplitResetOnQsy = v));
         menu.Items.Add(new Separator());
         menu.Items.Add(Check("Scarta gli spot FT8 e FT4", s.BandmapHideFt8, v => s.BandmapHideFt8 = v));
         menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));
@@ -370,6 +371,7 @@ public sealed class SpotPanel : UserControl
             if (items.Count >= 200) continue;
             var ex = svc?.SpotExtra(s) ?? "";
             if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
+            if (svc?.SplitHintOf(s) is { } up) ex = ex.Length > 0 ? ex + " · " + up.Label : up.Label;   // «UP 2»: dove chiamarla
             items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
         }
         // voci viste sul panadapter: senza nominativo, i filtri non le riguardano

@@ -915,11 +915,12 @@ public sealed partial class AppServices : IDisposable
         SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
     }
 
-    public void SetFrequency(double khz)
+    public void SetFrequency(double khz, bool splitDone = false)
     {
         // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
         if (RemoteActive && QsyBlockedByTx()) return;
+        if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, SplitTxKHz)) SplitRitOff();
         Remember(_w.FreqKHz);
         if (_rig != null && _rig.Status == DeviceStatus.Connected) _ = Run(() => _rig.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
@@ -953,7 +954,8 @@ public sealed partial class AppServices : IDisposable
         var mode = _w.CurrentMode;
         if (!_lastFreqOnBand.TryGetValue(b.Name + "/" + ModeKey(mode), out var f))
             f = DefaultFreq(b, mode);
-        SetFrequency(f);
+        SplitRitOff();
+        SetFrequency(f, splitDone: true);
     }
 
     public static double DefaultFreq(Band b, Mode m)

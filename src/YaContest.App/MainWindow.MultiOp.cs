@@ -52,6 +52,32 @@ public partial class MainWindow
         + "• quando la principale di prima torna, si accorge che ce n'è già una e chiede che cosa fare.\n\n"
         + "Fallo su un PC solo.", "Diventa principale", yes).ShowDialog(this);
 
+    // ------------------------------------------------------------------ CLEARLOG
+    /// <summary>Da una secondaria CLEARLOG non si può: svuoterebbe il log di tutti. Lo spiega; vero se è così.</summary>
+    bool ClearLogDenied()
+    {
+        if (!_s.MultiOpEnabled || _s.MultiOpMaster) return false;
+        _ = new NoticeDialog("CLEARLOG solo dalla postazione principale",
+            "Con più postazioni in rete il log è uno solo: svuotarlo da qui lo svuoterebbe a tutti. CLEARLOG si può dare solo dalla postazione principale.\n\n"
+            + "Per ricominciare solo su questo PC apri un log nuovo (File › Nuovo contest), oppure togli la spunta a «Collega più postazioni» in Impostazioni › Rete.").ShowDialog(this);
+        return true;
+    }
+
+    /// <summary>Svuota il log dopo averne fatto una copia; senza copia non tocca niente.</summary>
+    void ClearLog(ContestSession s)
+    {
+        string copy = "";
+        try { if (s.Log.Count > 0) copy = s.CopyBeforeClear(); }
+        catch (Exception ex)
+        {
+            Diagnostics.Write("CLEARLOG", ex);
+            _ = new NoticeDialog("Log non cancellato", "La copia del log non è riuscita, quindi non è stato cancellato niente: " + ErrorText.Of(ex)).ShowDialog(this);
+            return;
+        }
+        foreach (var q in s.Log.ToList()) { s.Delete(q.Id); Services?.OnQsoDeleted(q); }
+        Toast(copy.Length > 0 ? $"Log cancellato. La copia è {copy}" : "Log già vuoto");
+    }
+
     JoinDialog? _joinDlg;
 
     /// <summary>I due log non sembrano della stessa gara: l'operatore di questa postazione sceglie. <paramref name="still"/>: la domanda vale ancora.</summary>

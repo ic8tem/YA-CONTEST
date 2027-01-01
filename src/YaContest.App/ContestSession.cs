@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Text.Json;
 using YaContest.Core.Contest;
+using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Diag;
 using YaContest.Core.Model;
@@ -529,6 +530,16 @@ public sealed class ContestSession
     public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Log, band, SerialPerBand);
     /// <summary>Progressivi separati per banda nella categoria di questo log (CQ WPX: sì per M/2 e M/M).</summary>
     public bool SerialPerBand => Def.IsSerialPerBandIn(Header?.Category);
+
+    /// <summary>Prima di svuotare il log: una copia accanto all'originale, riletta per contare che i QSO ci siano tutti. Eccezione se non riesce.</summary>
+    public string CopyBeforeClear()
+    {
+        var dir = Path.GetDirectoryName(Path.GetFullPath(FilePath))!;
+        LogBackup.Copy(FilePath, dir, "svuotato", DateTime.UtcNow);
+        var copy = LogBackup.Copies(FilePath, dir, "svuotato").FirstOrDefault() ?? throw new IOException("il log non è su disco");
+        int n = new ContestSession(Def, Me, null, copy, readOnly: true).Log.Count;
+        return n == Log.Count ? copy : throw new IOException($"nella copia ci sono {n} QSO su {Log.Count}");
+    }
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud). Restituisce null se è riuscita, altrimenti l'errore.</summary>
     public Exception? Backup(string folder)

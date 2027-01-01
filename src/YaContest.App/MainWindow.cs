@@ -2084,14 +2084,13 @@ public sealed partial class MainWindow : Window
             }
             case "CLEARLOG":
             {
-                if (_session == null || Refused()) return true;
-                var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log. Per confermare scrivi CANCELLA:");
+                if (_session == null || Refused() || ClearLogDenied()) return true;
+                var d = new TextPromptDialog("Cancella tutto il log", $"Si cancellano tutti i {_session.Log.Count} QSO di questo log{(Services?.SharedSerials == true ? ", su tutte le postazioni collegate" : "")}. Prima se ne fa una copia. Per confermare scrivi CANCELLA:");
                 _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
                 {
                     if (d.Result?.ToUpperInvariant() == "CANCELLA" && _session is { } s)
                     {
-                        foreach (var q in s.Log.ToList()) { s.Delete(q.Id); Services?.OnQsoDeleted(q); }
-                        Toast("Log cancellato (resta il file di backup, se attivo)");
+                        ClearLog(s);
                     }
                     else Toast("Log non cancellato");
                     _call.Focus();

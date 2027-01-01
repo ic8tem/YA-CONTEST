@@ -189,7 +189,7 @@ Il riquadro **Testo ricevuto** compare solo nei modi digitali (RTTY, PSK, FT8, F
 
 **Fascia del punteggio.** Sotto la striscia della radio, in grande: QSO, punti, moltiplicatori (se il contest li ha), QTC e rate. Nella striscia della radio, accanto allo stato della radio: nei contest VHF l'**ODX** (nominativo e km) con il punteggio a destra nella fascia; in HF il **punteggio**. Nel log l'ultima colonna mostra i moltiplicatori nuovi e, nei contest con bonus (IAC: quadrato nuovo), il bonus preso con quel QSO (es. «bonus +500 JN61»).
 
-**Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20), con le voci per il QSO selezionato. Lo stesso da **Visualizza › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
+**Righe del log.** Clic destro su una riga del log apre la finestra di modifica di quel QSO (OK salva, Annulla lascia com'era; il punteggio si ricalcola da capo in ogni caso). Clic destro sullo spazio vuoto del log apre il menu per scegliere quante righe vedere (tutte, ultime 5, 10, 15, 20), con le voci per il QSO selezionato; **Ctrl+tasto destro** su una riga lo apre per quel QSO. Lo stesso da **Visualizza › Righe del log: … — cambia**, che passa a turno fra le scelte. Con un numero il log prende l'altezza di quelle righe e il resto dello spazio va al testo ricevuto e alla cascata.
 
 ### Disposizione a zone personalizzata
 
@@ -237,7 +237,7 @@ Il carattere dell'interfaccia vale del tutto dal prossimo avvio; dimensione e sp
 
 ### I pannelli
 
-**Log.** Colonne: UTC, Banda, Modo, Nominativo (con «(dupe)» per i doppi), Inviato, poi un campo ricevuto per colonna con le etichette del contest, Pt (punti) e Molt. (moltiplicatori nuovi; «×2», «×3» se il QSO ne porta più d'uno). Nella colonna Banda «⚠» segna un QSO fatto col CAT perso; «(da completare)» un QSO salvato con lo scambio incompleto. Doppio clic su una riga: modifica del QSO. Tasto destro su una riga: lo stesso. Canc: cancella il QSO selezionato, dopo una domanda. Per le altre scelte, tra cui **… è di…** (il paese giusto, capitolo 5), seleziona il QSO con un clic e poi premi il tasto destro sullo spazio vuoto del log. Dopo un clic sul log basta scrivere: lettere, cifre e Invio tornano nel campo del nominativo.
+**Log.** Colonne: UTC, Banda, Modo, Nominativo (con «(dupe)» per i doppi), Inviato, poi un campo ricevuto per colonna con le etichette del contest, Pt (punti) e Molt. (moltiplicatori nuovi; «×2», «×3» se il QSO ne porta più d'uno). Nella colonna Banda «⚠» segna un QSO fatto col CAT perso; «(da completare)» un QSO salvato con lo scambio incompleto. Doppio clic su una riga: modifica del QSO. Tasto destro su una riga: lo stesso. Canc: cancella il QSO selezionato, dopo una domanda. Per le altre scelte, tra cui **… è di…** (il paese giusto, capitolo 5), Ctrl+tasto destro sulla riga. Dopo un clic sul log basta scrivere: lettere, cifre e Invio tornano nel campo del nominativo.
 
 **Check partial.** Quattro gruppi: nominativi di MASTER.SCP/Master.dta che contengono quello che scrivi (quello identico in colore), **N+1** (nominativi che differiscono di un segno, ordinati per l'errore tipico del modo), **Nel log** (ultimi QSO con nominativi simili; in grigio quelli sulla banda attuale), **Call history / locatore**. Clic su un nominativo: va nel campo del nominativo.
 
@@ -459,7 +459,7 @@ Il punteggio si ricalcola da solo a ogni QSO, modifica o cancellazione. I doppi 
 | Cancellare un QSO | Canc sulla riga, o **Modifica › Cancella QSO selezionato**; il programma chiede conferma |
 | Annullare l'ultima modifica | **Ctrl+Maiusc+Z**, o **Modifica › Annulla ultima modifica al log** |
 | Cancellare la riga di inserimento | **Alt+W** |
-| Dare a un nominativo il paese giusto | seleziona il QSO, tasto destro sullo spazio vuoto del log, **… è di…** |
+| Dare a un nominativo il paese giusto | Ctrl+tasto destro sul QSO nel log, **… è di…** |
 
 **Prima di cancellare** una finestra dice quale QSO è e che cosa perdi (moltiplicatori e punti): **Cancella (C)**, **Non contare, X-QSO (N)**, **Annulla (A)**. Invio ed Esc annullano. La domanda si spegne in **Modifica › Chiedi prima di cancellare**.
 
@@ -480,7 +480,7 @@ La finestra **Modifica QSO**:
 
 Si modifica una copia: il QSO nel log cambia solo con OK. Se l'ora, la frequenza o il progressivo non sono validi la finestra resta aperta e dice cosa non va; un dato impossibile (zona 82, provincia che non esiste) si può tenere con **Salva lo stesso**. L'annulla vale per inserimenti, modifiche e cancellazioni fatti da quando il log è aperto; una serie di QTC salvata insieme si toglie in un colpo solo. In multi-operatore annulla solo quello che hai fatto su questo PC, e arriva anche alle altre postazioni. **Non contare (X-QSO):** la casella nella finestra di modifica (tasto destro sulla riga), o la voce del menu Modifica, tiene il QSO nel log con 0 punti e senza moltiplicatori; la riga mostra «(non conta)» e nel Cabrillo esce come `X-QSO:`, così il corrispondente non risulta «non nel log». La stazione si può rilavorare. Anche le righe `X-QSO:` di un Cabrillo importato non contano. Nei file EDI, che non hanno gli X-QSO, il QSO esce con 0 punti.
 
-**Questo nominativo è di…** Se cty.dat dà a una stazione il paese sbagliato (una spedizione, un nominativo speciale), tasto destro sullo spot e **… è di…**, oppure seleziona il QSO nel log e premi il tasto destro sullo spazio vuoto: cerca il paese e, se servono, scrivi zona CQ e ITU. Vale anche con /P, /M e /QRP, per tutti i contest; punti e moltiplicatori si ricalcolano subito. Con **Togli l'eccezione** torna come in cty.dat.
+**Questo nominativo è di…** Se cty.dat dà a una stazione il paese sbagliato (una spedizione, un nominativo speciale), tasto destro sullo spot e **… è di…**, oppure Ctrl+tasto destro sul QSO nel log: cerca il paese e, se servono, scrivi zona CQ e ITU. Vale anche con /P, /M e /QRP, per tutti i contest; punti e moltiplicatori si ricalcolano subito. Con **Togli l'eccezione** torna come in cty.dat.
 
 ### Ore di attività e pause (Ctrl+O)
 
@@ -816,7 +816,7 @@ Il pulsante F mostra in basso a destra `▶ Fn etichetta` durante la trasmission
 
 In **Impostazioni › Radio, keyer e audio… › Audio**, **Registratore dei QSO** salva un pezzo di audio per ogni QSO: di serie da 10 secondi prima a 15 secondi dopo la registrazione nel log. È spento finché non lo accendi. Prende l'audio dall'ingresso scelto nella stessa sezione, o dalla rete per le radio in rete.
 
-I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Oltre lo spazio massimo (di serie 2 GB per log) si cancellano i più vecchi. Per riascoltare: seleziona il QSO nel log, tasto destro sullo spazio vuoto, **▶ Riascolta questo QSO**. Il riascolto va alle cuffie del PC, mai alla radio, e si ferma se trasmetti.
+I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Oltre lo spazio massimo (di serie 2 GB per log) si cancellano i più vecchi. Per riascoltare: Ctrl+tasto destro sul QSO nel log, **▶ Riascolta questo QSO**. Il riascolto va alle cuffie del PC, mai alla radio, e si ferma se trasmetti.
 
 ### Riduzione del rumore in ricezione (RNNoise)
 
@@ -1903,6 +1903,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | tasto destro | Testo ricevuto in CW, o lontano dalle parole in RTTY | menu «Cancella il testo» |
 | tasto destro | band map | toglie lo spot sotto il mouse, quelli della banda o tutti; «… è di…» |
 | tasto destro | riga del log | modifica il QSO |
+| Ctrl+tasto destro | riga del log | menu di quel QSO: modifica, non contare, cancella, «… è di…», riascolta; e righe a vista |
 | tasto destro | spazio vuoto del log | righe a vista; per il QSO selezionato: modifica, non contare, cancella, «… è di…», riascolta |
 | clic su − e +, rotella | velocità CW accanto a TUNE | ±1 WPM |
 | clic, rotella | cascate | capitoli 7 e 8 |

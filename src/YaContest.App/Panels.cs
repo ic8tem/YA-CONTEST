@@ -511,7 +511,7 @@ public sealed class DigitalPanel : UserControl
             Grid.SetRow(Scope, 1); Grid.SetColumn(Scope, 0); Grid.SetRowSpan(Scope, under ? 2 : 1);
             Grid.SetRow(sideSet, tall ? 2 : 1); Grid.SetColumn(sideSet, tall ? 0 : 1);
         }
-        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Ctrl+clic = in attesa (RTTY), Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
+        var foot = Ui.Text("RTTY: motore IonoTTY di OK2ZAW · DeepRTTY di e04 · CW: CWKey di IZ0JNY (GPL-3) — clic = nominativo, Ctrl+clic = in attesa, Maiusc+clic = scambio di tutta la riga", 10, false, "YaMuted");
         foot.Margin = new Thickness(10, 3); foot.TextWrapping = TextWrapping.Wrap; foot.TextTrimming = TextTrimming.CharacterEllipsis; ToolTip.SetTip(foot, foot.Text);
         DockPanel.SetDock(foot, Dock.Bottom); dp.Children.Add(foot);
         // cascata orizzontale del CW (da CWKey): sopra il testo, solo in CW

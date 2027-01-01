@@ -450,7 +450,7 @@ public sealed partial class RadioDialog : FormDialog
         _clearQsy = Row("Cambio di stazione in S&P", new CheckBox { IsChecked = s.ClearOnQsy, Content = "Girando il VFO il nominativo non ancora chiamato si toglie dal campo" },
             "Solo in HF, oltre 300 Hz in CW e RTTY e 1 kHz in fonia. Resta come segno tenue nella band map, dov'era; con lo scambio già scritto non si tocca niente.");
         _unkCty = Row("Paese sconosciuto", new CheckBox { IsChecked = s.UnknownCountryWarn, Content = "Avvisa se cty.dat non conosce il nominativo" },
-            "Il paese giusto si dà col tasto destro sul QSO o sullo spot: «… è di…».");
+            "Il paese giusto si dà col tasto destro sullo spot, o con Ctrl+tasto destro sul QSO nel log: «… è di…».");
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
@@ -593,7 +593,7 @@ public sealed partial class RadioDialog : FormDialog
             "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
         _recOn = Row("Registratore dei QSO", new CheckBox { IsChecked = s.RecOn, Content = "salva l'audio di ogni QSO, da riascoltare dal log" },
-            "Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Tasto destro sul log: Riascolta questo QSO.");
+            "Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Ctrl+tasto destro sul QSO nel log: Riascolta questo QSO.");
         _recBef = Row("Da quanti secondi prima", Num(s.RecBeforeS, 1, 120), "Secondi di audio prima della registrazione del QSO nel log.");
         _recAft = Row("Fino a quanti secondi dopo", Num(s.RecAfterS, 0, 120));
         _recGb = Row("Spazio massimo per ogni log (GB)", new NumericUpDown { Value = (decimal)s.RecMaxGB, Minimum = 0.1m, Maximum = 500, Increment = 0.5m, FormatString = "0.0", MinWidth = 140 }, "Oltre questo spazio si cancellano le registrazioni più vecchie di quel log.");

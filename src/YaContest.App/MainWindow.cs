@@ -331,7 +331,11 @@ public sealed partial class MainWindow : Window
         {
             if (e.InitialPressMouseButton != MouseButton.Right) return;
             // tasto destro su una riga = modifica del QSO (OK / Annulla); sul resto del log = menu delle righe a vista
-            if ((e.Source as Control)?.DataContext is LogRow r) { _grid.SelectedItem = r; EditSelected(); }
+            if ((e.Source as Control)?.DataContext is LogRow r)
+            {
+                _grid.SelectedItem = r;
+                if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) LogMenu(); else EditSelected();   // con Ctrl il menu: a log pieno non c'è spazio vuoto
+            }
             else LogMenu();
             e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);

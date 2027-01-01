@@ -128,7 +128,7 @@ public sealed partial class MainWindow : Window
         Content = _zoom;
         HookKeys();
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; TimesTick(); Services?.Tick(); };
+        t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; NoteManualTx(); TimesTick(); Services?.Tick(); };
         t.Start();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
         Opened += (_, _) =>
@@ -157,8 +157,9 @@ public sealed partial class MainWindow : Window
             Services.TxFinished += OnTxFinished;
             _station.Attach(Services);
             Services.Start();
-            if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
+            if (!GuideAtStart() && string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
             _call.Focus();
+            RemindLogs();
         };
         Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
@@ -184,6 +185,7 @@ public sealed partial class MainWindow : Window
         {
             var user = Path.Combine(Settings.ConfigDir, "cty.dat");
             _cty = CtyDat.Load(File.Exists(user) ? user : Path.Combine(dataDir, "cty.dat"));
+            AttachCallExceptions();
         }
         catch (Exception ex) { Diagnostics.Write("cty.dat", ex); }
         _defs = ContestDefinition.LoadFolder(Path.Combine(dataDir, "contests"));
@@ -233,6 +235,7 @@ public sealed partial class MainWindow : Window
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
         root.Children.Add(ReadOnlyBanner());
+        root.Children.Add(BackupBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -331,7 +334,7 @@ public sealed partial class MainWindow : Window
             e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
-        _logBox = new Border { Child = _grid, BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
+        _logBox = new Border { Child = TxBanBanner.Over(_grid, _txBan), BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
         // caratteri per sezione (Impostazioni › Caratteri e dimensione)
         PanelFontScope.SetKey(_logBox, "log"); PanelFontScope.SetKey(_check, "check"); PanelFontScope.SetKey(_score, "score");
         PanelFontScope.SetKey(_spots, "spots"); PanelFontScope.SetKey(_digital, "digital"); PanelFontScope.SetKey(_qtc, "qtc"); PanelFontScope.SetKey(_map, "map");
@@ -377,6 +380,8 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Esci", Close, G(Key.E, KeyModifiers.Alt)),
         };
+        MenuItem? askDel = null;
+        string AskDelLabel() => $"Chiedi prima di cancellare: {(_s.AskBeforeDelete ? "sì" : "no")} — cambia";
         var edit = new MenuItem { Header = "Modifica" };
         edit.ItemsSource = new object[]
         {
@@ -385,6 +390,7 @@ public sealed partial class MainWindow : Window
             Item("Modifica QSO selezionato (o l'ultimo)", EditSelectedOrLast, G(Key.S, KeyModifiers.Control | KeyModifiers.Shift)),
             Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
             Item("Non contare / conta di nuovo il QSO selezionato (X-QSO)", ToggleXQso),
+            (askDel = Item(AskDelLabel(), () => { _s.AskBeforeDelete = !_s.AskBeforeDelete; _s.Save(); askDel!.Header = AskDelLabel(); })),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
         };
         MenuItem? rowsItem = null, mapItem = null;
@@ -420,6 +426,7 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             LanguageMenu(),
+            GuideToggleItem(),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
@@ -441,6 +448,7 @@ public sealed partial class MainWindow : Window
             Item("Manuale d'uso", () => new ManualWindow().Show(this), G(Key.F1, KeyModifiers.Shift)),
             Item("Manuale in PDF (da stampare)", OpenManualPdf),
             Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
+            Item("Verifica guidata delle impostazioni…", OpenGuide),
             new Separator(),
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
             Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
@@ -843,6 +851,7 @@ public sealed partial class MainWindow : Window
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
         Services?.OnContestChanged();
+        OfferBackup();
     }
 
     static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
@@ -1050,7 +1059,7 @@ public sealed partial class MainWindow : Window
         if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount && s.Qtcs.Count >= _rowsQtcCount)
         {
             // stesso calcolo completo, solo QSO aggiunti in coda (e non anteriori): in fondo alla tabella, in ordine di orario
-            for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i]));
+            for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i], s.Engine));
             for (int i = _rowsQtcCount; i < s.Qtcs.Count; i++) _rows.Add(new LogRow(s.Qtcs[i]));
             while (_rows.Count > MaxRows) _rows.RemoveAt(0);
         }
@@ -1058,7 +1067,7 @@ public sealed partial class MainWindow : Window
         {
             _rows.Clear();
             // QSO e QTC insieme, in ordine di tempo (a parità di minuto prima il QSO)
-            foreach (var row in s.Log.Select(q => new LogRow(q)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
+            foreach (var row in s.Log.Select(q => new LogRow(q, s.Engine)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
         }
         bool added = s.Log.Count != _rowsLogCount || s.Qtcs.Count != _rowsQtcCount || !ReferenceEquals(s, _rowsSession);
         _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count; _rowsQtcCount = s.Qtcs.Count;
@@ -1159,8 +1168,10 @@ public sealed partial class MainWindow : Window
             if (_mode != Mode.RTTY) { Stack.Clear(); _digital.ShowStack(); }
             else if (Stack.Moved(_freqKHz)) { _digital.ShowStack(); Toast("Frequenza cambiata: tolti i nominativi in attesa"); }
         }
-        CheckCqMove();
+        CheckCqMove(); CheckStationMove();
+        Services?.RadioMoved();
         _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        ShowCat();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _wpmText.Text = $"{_s.CwWpm} WPM";
@@ -1228,11 +1239,11 @@ public sealed partial class MainWindow : Window
             try
             {
                 risky = YaContest.Core.Contest.RiskyQsos.Find(s.Engine, s.Log.ToList(),
-                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists);
+                    scp ? c => Services!.KnowsCall(c) == true : null, c => Services?.HistoryFor(c), Lists, _s.UnknownCountryWarn, _s.CallVariantWarn);
             }
             catch (Exception ex) { risky = new(); Diagnostics.Write("RiskyQsos", ex); }
             riskTitle.Text = risky.Count == 0 ? "QSO da rivedere: nessuno" : $"QSO da rivedere: {risky.Count}";
-            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola) e sigle fuori elenco accettate come scritte."
+            riskHint.Text = (scp ? "Nominativi non in MASTER.SCP, unici, zone diverse da quella attesa (call history, o cty.dat nei paesi con una zona sola), sigle fuori elenco accettate come scritte, paesi sconosciuti e stazioni collegate con e senza /P, /M, /QRP."
                                  : "MASTER.SCP non caricato: si segnalano tutti i nominativi unici, le zone diverse da quella attesa e le sigle fuori elenco accettate come scritte.")
                 + " Doppio clic su una riga per correggere il QSO; i nominativi giusti restano come sono.";
             if (IsLocatorContest(s.Def)) riskHint.Text += " VHF: anche le distanze oltre il massimo plausibile per banda e modo (spesso un locatore copiato male).";
@@ -1297,7 +1308,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>Modi del contest aperto; «DIGI» vale come RTTY e PSK.</summary>
     /// <summary>Modi del contest, ristretti a quelli scelti in «Dati e categoria di questo contest» (se scelti).</summary>
-    List<Mode> ContestModes()
+    internal List<Mode> ContestModes()
     {
         var all = AllContestModes(_session?.Def);
         var pick = _session == null ? null : _s.ContestHeaders.GetValueOrDefault(_session.Def.Id)?.Modes;
@@ -1351,7 +1362,7 @@ public sealed partial class MainWindow : Window
         var i = modes.IndexOf(_mode);
         var next = modes[((i + dir) % modes.Count + modes.Count) % modes.Count];
         ChangeMode(next);
-        if (extra && next == Mode.RTTY && _session != null) Toast("RTTY: non previsto da questo contest, i QSO valgono 0 punti");
+        if (_session?.Engine.ModeWarning(next) is { } bad) Toast(bad);
     }
 
     /// <summary>Alt+F1/Alt+F2 come QARTest: banda successiva/precedente fra quelle del contest.</summary>
@@ -1405,6 +1416,7 @@ public sealed partial class MainWindow : Window
         var del = new MenuItem { Header = isQtc ? "Cancella QTC selezionato" : "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
         var xq = new MenuItem { Header = (_grid.SelectedItem as LogRow)?.Q.XQso == true ? "Conta di nuovo il QSO selezionato" : "Non contare il QSO selezionato (X-QSO)", IsEnabled = _grid.SelectedItem != null && !isQtc };
         xq.Click += (_, _) => ToggleXQso(); menu.Items.Add(xq);
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } cq) foreach (var mi in CallExceptionItems(cq.Call)) menu.Items.Add(mi);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
         {
             var file = sv.RecordingOf(rq);
@@ -1423,12 +1435,11 @@ public sealed partial class MainWindow : Window
     /// <summary>Tasto destro sul pulsante del modo: tutti i modi, anche quelli che il contest non prevede.</summary>
     void ModeMenu()
     {
-        var allowed = ContestModes();
         var menu = new ContextMenu();
         foreach (var m in new[] { Mode.CW, Mode.SSB, Mode.RTTY, Mode.PSK, Mode.FT8, Mode.FT4, Mode.FM, Mode.MSK144, Mode.JT6M, Mode.FSK441 })
         {
             var mm = m;
-            var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (allowed.Contains(m) ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
+            var it = new MenuItem { Header = (m == _mode ? "● " : "   ") + m + (_session?.Engine.ModeWarning(m) == null ? "" : "   (non previsto dal regolamento: QSO a 0 punti)") };
             it.Click += (_, _) => ChangeMode(mm);
             menu.Items.Add(it);
         }
@@ -1499,7 +1510,7 @@ public sealed partial class MainWindow : Window
         UpdateSentInfo();
         foreach (var f in fields)
         {
-            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
+            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
                 tb.TextChanged += (_, _) =>
@@ -1561,7 +1572,8 @@ public sealed partial class MainWindow : Window
         var raw = _call.Text ?? "";
         if (raw != raw.ToUpperInvariant()) return;
         var call = raw.Trim().ToUpperInvariant();
-        ShowDecodedHint();
+        _place.Typed(call, _freqKHz, CurrentBand, _mode, _run, DateTime.UtcNow);
+        ShowDecodedHint(); CallTyped(call);
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
@@ -1589,8 +1601,7 @@ public sealed partial class MainWindow : Window
         }
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
-        var hist = Services?.HistoryFor(call);
-        PrefillFromHistory(hist);
+        PrefillKnown(call);
         PrefillLocator(call);
         PrefillIota(call);
         UpdateIotaInfo(call);
@@ -1626,12 +1637,12 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    /// <summary>Campi vuoti compilati dalla call history. Un valore proposto e non confermato segue il nominativo: se cambia, si aggiorna o si toglie.</summary>
-    void PrefillFromHistory(IReadOnlyDictionary<string, string>? h)
+    /// <summary>Campi vuoti compilati con lo scambio già dato in questo contest, poi con la call history. Un valore proposto e non confermato segue il nominativo: se cambia, si aggiorna o si toglie.</summary>
+    void PrefillKnown(string call)
     {
-        if (_session == null) return;
-        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
-        var vals = EntryLine.HistoryValues(h, fields, (l, v) => Lists.IsValid(l, v));
+        if (_session == null || Services == null) return;
+        var fields = _session.Engine.FieldsFor(call);
+        var vals = Services.KnownFor(call, fields);
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (fields[i].Kind == "rst") continue;
@@ -1717,6 +1728,7 @@ public sealed partial class MainWindow : Window
             Call = (_call.Text ?? "").Trim().ToUpperInvariant(),
             RcvdExch = _exch.Select(t => (t.Text ?? "").Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
+            NoCat = Services?.CatDoubtful == true, TxForbidden = Services?.Ban?.BreaksRule == true,
         };
         q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
@@ -1740,19 +1752,22 @@ public sealed partial class MainWindow : Window
 
     bool ExchangeComplete() => _session != null && (_call.Text ?? "").Trim().Length >= 3 && MissingField() < 0;
 
-    public void LogIt() => WithSerial(LogNow);
+    public void LogIt() => WithSerial(() => LogNow());
 
-    void LogNow()
+    /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
+    /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>
+    void LogNow(Qso? ready = null, bool keep = false)
     {
-        if (_session == null || (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
-        var q = _session.Add(Candidate());
-        Services?.OnQsoLogged(q);
+        if (_session == null || ready == null && (_call.Text ?? "").Trim().Length < 3 || Refused()) return;
+        var q = _session.Add(ready ?? Candidate());
+        _lastLogged = (_session, q.Id);
+        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
-        if (_s.BackupFolder.Length > 0 && _session.Log.Count % 10 == 0) _session.Backup(_s.BackupFolder);
-        Wipe();
+        if (_session.Log.Count % 10 == 0) BackupLog();
+        if (!keep) Wipe(); else ClearSerialReservation();
         // RTTY in RUN: tocca al prossimo dei nominativi in attesa
         Stack.Remove(q.Call);
-        if (_run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
+        if (!keep && _run && _mode == Mode.RTTY && Stack.Next(SkipQueued) is { } next) PutText(next);
         _digital.ShowStack();
     }
 
@@ -1788,19 +1803,26 @@ public sealed partial class MainWindow : Window
     /// Fine del QSO in RUN: «TU» e registrazione. In RTTY, se qualcuno aspetta, un messaggio solo chiude il QSO e chiama il
     /// prossimo col suo scambio («DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ»), senza rifare il CQ.
     /// </summary>
-    void FinishRunQso(params int[] keys) => WithSerial(() =>
+    void FinishRunQso(bool force, params int[] keys) => WithSerial(() =>
     {
-        if (!_run || _mode != Mode.RTTY || !Stack.Calls.Any(c => !SkipQueued(c) && !string.Equals(c, (_call.Text ?? "").Trim(), StringComparison.OrdinalIgnoreCase)))
-        { SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys); LogNow(); return; }
-        var done = (_call.Text ?? "").Trim().ToUpperInvariant();
-        LogNow();
-        if (!HasCall || _session?.ReadOnly == true) return;
-        StopCqLoop();
-        var exch = Macro(2);
-        if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
-        SendMacro($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}");
-        _esmCall = (_call.Text ?? "").Trim();   // il prossimo ha già avuto il suo scambio
-        FocusNext(_call);
+        var done = EntryCall;
+        var next = _run && _mode == Mode.RTTY && _session?.ReadOnly != true ? Stack.Calls.FirstOrDefault(c => c != done && !SkipQueued(c)) : null;
+        if (next == null) { SendThenLog(() => SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys), force); return; }
+        if (_txWait) return;
+        int mine = NextNr(CurrentBand);
+        NetSerial(nr => SendThenLog(() =>
+        {
+            StopCqLoop();
+            var exch = Macro(2);
+            if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
+            return SendExpanded(Expand($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}", next, nr ?? mine + 1, SentRstDefault));
+        }, force, () =>
+        {
+            if (EntryCall != next) return;
+            if (nr is int n) Reserve(n, CurrentBand);   // il numero appena mandato è quello che va nel suo QSO
+            _esmCall = next;   // il prossimo ha già avuto il suo scambio
+            FocusNext(_call);
+        }));
     });
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>
@@ -1882,14 +1904,18 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// Riceve un nominativo (o un altro dato) cliccato nel testo RTTY/CW o in uno spot. Se è di un'altra stazione la riga si pulisce;
     /// se corregge quello nel campo lo scambio già scritto resta. <paramref name="spot"/>: uno spot è sempre una stazione da chiamare.
+    /// Con un QSO completo e non registrato il primo clic avvisa soltanto; <paramref name="asked"/>: l'ha già chiesto chi chiama.
     /// </summary>
-    public void PutText(string text, bool toExchange = false, bool focus = true, bool spot = false)
+    public void PutText(string text, bool toExchange = false, bool focus = true, bool spot = false, bool asked = false)
     {
         text = text.Trim().ToUpperInvariant();
         if (!toExchange || _exch.Count == 0)
         {
             var cur = (_call.Text ?? "").Trim().ToUpperInvariant();
-            if (cur.Length > 0 && cur != text && (spot | Stack.Taken(text) || EntryLine.IsOtherStation(cur, text))) ClearForNewStation(); else ClearStale(text);
+            bool taken = Stack.Taken(text);
+            if (focus && !spot && !asked && cur.Length > 0 && cur != text && (taken || !EntryLine.SameStation(cur, text)) && !MayLeaveQso(text))
+            { if (taken) Stack.PutBack(text); return; }
+            if (cur.Length > 0 && cur != text && (spot || taken || EntryLine.IsOtherStation(cur, text))) ClearForNewStation(); else ClearStale(text);
             if (spot) _esmCall = "";
             _call.Text = text;
             if (focus || _exch.Any(t => t.IsFocused)) _call.Focus();   // mai lasciare il cursore nello scambio di prima: in S&P Invio registrerebbe
@@ -1984,7 +2010,7 @@ public sealed partial class MainWindow : Window
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
             case Key.Insert:
                 if (PauseHold()) { e.Handled = true; break; }
-                if (MacroGroup() == "SSB") Services?.PlayVoice(new[] { 5, 2 }, Expand("!")); else SendMacro("! {EXCH}");
+                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { 5, 2 }, Expand("!")));
                 _esmCall = (_call.Text ?? "").Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus or Key.Add when _s.EnterMode == "ct": if (!PauseHold()) PlusKey(); e.Handled = true; break;
@@ -2099,7 +2125,7 @@ public sealed partial class MainWindow : Window
         {
             // frequenza scritta nel campo del nominativo: QSY
             if (double.TryParse(call.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f))
-            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.SetFrequency(f); _call.Text = ""; }
+            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.QsyTyped(f); _call.Text = ""; }
             return;
         }
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
@@ -2107,6 +2133,7 @@ public sealed partial class MainWindow : Window
         { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
         // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
         if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
+        if (force && IncompleteHandled()) return;
         if (!force && (EsmOn ? _run || call.Length > 0 : ExchangeComplete()) && PauseHold()) return;
         if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (CompleteOrWarn() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         EsmEnter(force);
@@ -2154,48 +2181,57 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    void SendKey(int k) => SendFKey(k, fromLoop: false);
+    TxAttempt? SendKey(int k) => SendFKey(k, fromLoop: false);
 
-    void SendFKey(int k, bool fromLoop)
+    TxAttempt? SendFKey(int k, bool fromLoop)
     {
         if (!fromLoop && k == 1) NoteCq();
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
-        if (MacroGroup() == "SSB") { Services?.PlayVoice(k, Expand("!")); _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return; }
-        if (text.Contains("{WIPE}")) { Wipe(); return; }
-        if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return; }
-        if (k == 10 && _session?.Def.Qtc?.Enabled == true && MacroGroup() == "RTTY") { }
-        SendMacro(text);
+        if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
+        {   // in fonia il numero lo dice l'operatore: glielo si mostra
+            var r = Services?.HasVoice(2, "") == true ? Services.PlayVoice(2, "") : null;
+            _txLine.Text = EntryLine.RepeatLabel(_session!.Engine, last); return r;
+        }
+        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.Voice.GetValueOrDefault($"F{k}")?.Label}"; return NoteTx(Services?.PlayVoice(k, Expand("!"))); }
+        if (text.Contains("{WIPE}")) { Wipe(); return null; }
+        if (text.Contains("{SPOT}")) { Services?.SpotCurrent(_call.Text ?? ""); return null; }
+        return SendMacro(text, repeat: k is not (1 or 3));
     }
 
     static bool UsesSerial(string macro) => macro.Contains("{EXCH}") || macro.Contains("{NR}") || macro.Contains('#');
 
-    public void SendMacro(string text)
+    /// <returns>Il messaggio partito; null se è vuoto, o se aspetta ancora il progressivo dal master.</returns>
+    /// <param name="repeat">A campo vuoto si ripete lo scambio dell'ultimo QSO, senza prenotare un numero.</param>
+    public TxAttempt? SendMacro(string text, bool repeat = true)
     {
-        if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => SendMacroNow(text));
-        else SendMacroNow(text);
+        TxAttempt? tx = null;
+        if (repeat && UsesSerial(text) && Repeated() is { } last) return SendRepeat(text, last);
+        if (UsesSerial(text) && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => tx = SendExpanded(Expand(text)));
+        else tx = SendExpanded(Expand(text));
+        return tx;
     }
 
-    void SendMacroNow(string text)
+    TxAttempt? SendExpanded(string expanded, string? shown = null)
     {
-        var expanded = Expand(text);
-        if (expanded.Trim().Length == 0) return;
-        _txLine.Text = "TX: " + expanded;
-        Services?.Transmit(expanded, _mode);
+        if (expanded.Trim().Length == 0) return null;
+        _txLine.Text = shown ?? "TX: " + expanded;
+        return NoteTx(Services?.Transmit(expanded, _mode));
     }
 
-    public string Expand(string text)
+    public string Expand(string text) { var q = Candidate(); return Expand(text, q.Call, q.SentNr, q.SentRst); }
+
+    /// <summary>Messaggio per un'altra stazione o un altro numero che quelli nei campi: chi aspetta in coda, l'ultimo QSO.</summary>
+    string Expand(string text, string call, int serial, string rst)
     {
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
-        var q = Candidate();
-        var nr = q.SentNr.ToString("000");
+        var nr = serial.ToString("000");
         // 599 → 5NN; numeri tagliati e NOLZ (001 → 1) solo nel progressivo: zone e altri campi in cifre (CQ WW «5NN 15»).
         // Il rapporto è quello che va nel log, anche cambiato a mano
-        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, q.SentNr, _mode, q.SentRst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
+        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, serial, _mode, rst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
         if (_mode == Mode.CW)
         {
-            if (!_s.CwSerialLeadingZeros) nr = q.SentNr.ToString();
+            if (!_s.CwSerialLeadingZeros) nr = serial.ToString();
             nr = CutSerial(nr);
         }
         return MacroActions.WithoutLog(text).Replace("{EXCH}", exch).Replace("{MYCALL}", _s.Station.Call).Replace("{CALL}", call)
@@ -2225,7 +2261,13 @@ public sealed partial class MainWindow : Window
         if (_session == null || Refused()) return;
         if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
         if (row.T != null) { Toast("È un QTC: si può modificare o cancellare, non segnare come X-QSO"); return; }
-        var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(row.Q))!;
+        ToggleXQso(row.Q);
+    }
+
+    void ToggleXQso(Qso from)
+    {
+        if (_session == null) return;
+        var q = System.Text.Json.JsonSerializer.Deserialize<Qso>(System.Text.Json.JsonSerializer.Serialize(from))!;
         q.XQso = !q.XQso;
         _session.Update(q);
         Services?.OnQsoUpdated(q);
@@ -2233,11 +2275,27 @@ public sealed partial class MainWindow : Window
         _call.Focus();
     }
 
-    void DeleteSelected()
+    async void DeleteSelected()
     {
-        if (_grid.SelectedItem is LogRow && Refused()) return;
-        if (_grid.SelectedItem is LogRow { T: { } qt } && _session != null) { _session.DeleteQtc(qt.Id); return; }
-        if (_grid.SelectedItem is LogRow row && _session != null) { _session.Delete(row.Q.Id); Services?.OnQsoDeleted(row.Q); }
+        if (_grid.SelectedItem is not LogRow row || _session is not { } s || Refused()) return;
+        try
+        {
+            var choice = DeleteChoice.Delete;
+            if (_s.AskBeforeDelete)
+            {
+                var dlg = row.T is { } t ? new DeleteDialog("Cancello il QTC?", DeleteImpact.Question(t), false)
+                    : new DeleteDialog("Cancello il QSO?", DeleteImpact.Question(row.Q, DeleteImpact.Of(s.Engine, s.Log, s.Qtcs, s.Score.Score, row.Q.Id), Services?.OtherStationOf(row.Q)), !row.Q.XQso);
+                await dlg.ShowDialog(this);
+                choice = dlg.Choice;
+            }
+            if (choice == DeleteChoice.Cancel || !ReferenceEquals(s, _session)) return;
+            if (row.T is { } qt) { s.DeleteQtc(qt.Id); return; }
+            // mentre la domanda era aperta il QSO può essere cambiato o sparito (multi-operatore)
+            if (s.Log.FirstOrDefault(x => x.Id == row.Q.Id) is not { } q) { Toast("Il QSO non c'è più nel log"); return; }
+            if (choice == DeleteChoice.XQso) { if (!q.XQso) ToggleXQso(q); return; }
+            s.Delete(q.Id); Services?.OnQsoDeleted(q);
+        }
+        catch (Exception ex) { Diagnostics.Write("Cancella QSO", ex); Toast("Cancellazione non riuscita: " + ErrorText.Of(ex)); }
     }
 
 
@@ -2286,6 +2344,7 @@ public sealed partial class MainWindow : Window
         {
             var it = new MenuItem { Header = label() };
             it.Click += (_, _) => { flip(); _s.Save(); it.Header = label(); };
+            it.AttachedToVisualTree += (_, _) => it.Header = label();   // può averla cambiata la verifica guidata
             return it;
         }
         static string YN(bool b) => b ? "sì" : "no";
@@ -2404,7 +2463,8 @@ public sealed class LogRow
     public Qso Q { get; }
     /// <summary>Il QTC della riga (WAE); null nelle righe dei QSO.</summary>
     public Qtc? T { get; }
-    public LogRow(Qso q) => Q = q;
+    readonly ScoringEngine? _engine;
+    public LogRow(Qso q, ScoringEngine engine) { Q = q; _engine = engine; }
     /// <summary>Riga di un QTC: Q porta solo ora, banda e stazione (Id negativo, non è un QSO del log).</summary>
     public LogRow(Qtc t)
     {
@@ -2412,9 +2472,9 @@ public sealed class LogRow
         Q = new Qso { Id = -t.Id, TimeUtc = t.TimeUtc, Band = t.Band, Mode = t.Mode, FreqKHz = t.FreqKHz, Call = YaContest.Core.Contest.QtcRules.OtherOf(t), Points = 1 };
     }
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
-    public string Band => Q.Band;
+    public string Band => Q.NoCat ? Q.Band + " ⚠" : Q.Band;   // registrato col CAT perso: banda da rivedere
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
-    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : "");
+    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : _engine != null && IncompleteQso.Missing(_engine, Q).Count > 0 ? " (da completare)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
         : string.Join(" ", new[] { Q.SentRst, Q.SentNr > 0 ? Q.SentNr.ToString(Q.SentNr > 999 ? "0000" : "000") : "" }.Where(x => x.Length > 0));

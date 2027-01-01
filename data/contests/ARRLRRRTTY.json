@@ -50,10 +50,17 @@
    {
     "id": "qth",
     "kind": "state",
+    "label": "Stato/Prov.",
+    "list": "arrl_rookie",
+    "listWarnOnly": true,
     "same": {
-     "NL": "NF"
-    },
-    "label": "Stato/Prov."
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ]
  },
@@ -76,13 +83,15 @@
    "id": "qth",
    "source": "rcvd:qth",
    "per": "contest",
-   "label": "Stato/Prov./DX"
+   "label": "Stato/Prov./DX",
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|XE1|XE2|XE3|XF1|XF4|DX)$"
   }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
  "notes": "Per radioamatori con licenza (o primo QSO) nell'anno in corso o nei tre precedenti (\"Rookie\"), o alla prima esperienza nel modo del contest; i non-Rookie lavorano solo Rookie e non hanno classifica. Max 100 W. Scambio: nominativo, nome, check (ultime due cifre dell'anno della licenza) e stato USA, provincia canadese, area messicana (XE1, XE2, XE3, XF1, XF4) o \"DX\". Scrivi il check in \"Club e numero socio\" e lo stato (o DX) in \"Sezione\". Punti (calcolati per una stazione Rookie): 2 con un Rookie (check 23–26 nel 2026: aggiornare ogni anno), 1 con un non-Rookie. Moltiplicatori una volta sola: 51 stati con DC, 13 province, 5 aree messicane, 1 DX generico (anche possedimenti USA come KP4, KH2); punteggio = punti × moltiplicatori. Stessa stazione una volta per banda. Nessun log: solo il modulo riassuntivo online entro 72 ore. Nome Cabrillo convenzionale, non indicato dall'ARRL.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "ARRL Rookie Roundup, regolamento completo sulla pagina https://www.arrl.org/rookie-roundup (edizioni 2026), verificato il 2026-12-20",
   "forbidden": [
    {

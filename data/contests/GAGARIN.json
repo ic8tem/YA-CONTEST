@@ -19,6 +19,12 @@
   "10"
  ],
  "dupe": "bandmode",
+ "stationTypes": {
+  "SPECIAL": {
+   "field": "zone",
+   "regex": "^[A-Z]"
+  }
+ },
  "sent": {
   "*": [
    "rst",
@@ -34,7 +40,8 @@
    },
    {
     "id": "zone",
-    "kind": "text",
+    "kind": "ituzone",
+    "hq": true,
     "label": "Zona ITU / sigla"
    }
   ]
@@ -90,9 +97,11 @@
   {
    "id": "itu",
    "label": "Zona ITU",
-   "source": "rcvd:zone",
+   "source": "ituzone",
    "per": "band",
-   "regex": "^[0-9]{1,2}$"
+   "when": {
+    "his": "!SPECIAL"
+   }
   },
   {
    "id": "special",

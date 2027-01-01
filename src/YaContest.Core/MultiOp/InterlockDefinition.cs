@@ -128,7 +128,7 @@ public static class InterlockDefinition
             ModeIsChange = cat?.TenMinuteIncludesMode == true || n.HasFlag(Note.ModeChange),
             MinTimeOnBand = min, MaxBandChangesPerClockHour = changes,
             MultStationAllowed = mult, MultStationOnlyNewMults = mult && !n.HasFlag(Note.MultAny), SeveralMultStations = mult && n.HasFlag(Note.MultMany),
-            MinTimeAppliesToMult = !n.HasFlag(Note.MultFree),
+            MinTimeAppliesToMult = !n.HasFlag(Note.MultFree), SingleOperator = !multi && !hq,
             Source = cat == null ? "La definizione del contest non ha questa categoria: valgono solo i trasmettitori scelti." : $"{def.Id}, categoria {cat.Id}: {cat.Notes}",
         };
         var label = cat?.Label is { Length: > 0 } l ? l : multi ? "Multi-operatore" : "Singolo operatore";

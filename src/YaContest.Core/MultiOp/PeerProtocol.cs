@@ -67,7 +67,9 @@ public static class PeerProtocol
         public string? Instance { get; set; }
         /// <summary>Sa scambiare i QTC (versioni vecchie: no).</summary>
         public bool Qtc { get; set; } }
-    public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; } }
+    public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
+        /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
+        public InterlockRules? RuleSet { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }

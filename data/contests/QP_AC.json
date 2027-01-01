@@ -33,7 +33,7 @@
    "countries": [
     "K",
     "KH6",
-    "KL7",
+    "KL",
     "VE"
    ]
   }
@@ -63,7 +63,11 @@
     "id": "qth",
     "kind": "qth",
     "label": "Contea/Prov./Stato/DX",
-    "list": "qp_ac"
+    "list": "qp_ac",
+    "listWarnOnly": true,
+    "same": {
+     "DC": "MD"
+    }
    }
   ]
  },

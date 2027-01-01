@@ -56,11 +56,16 @@
    {
     "id": "qth",
     "kind": "state",
-    "same": {
-     "NL": "NF"
-    },
     "label": "Stato/Prov.",
-    "list": "us_states_ve"
+    "list": "us_states_ve",
+    "listWarnOnly": true,
+    "same": {
+     "NL": "NF",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ],
   "*": [
@@ -119,11 +124,13 @@
    "label": "QTH",
    "when": {
     "his": "W/VE"
-   }
+   },
+   "regex": "^(AL|AZ|AR|CA|CO|CT|DE|DC|FL|GA|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|LB|MB|NB|NF|NS|NT|NU|ON|PE|QC|SK|YT)$"
   }
  ],
  "dupe": "band",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "2026 CQ World-Wide RTTY DX Contest rules, https://www.cqwwrtty.com/rules.htm, verificato il 2026-12-20",
   "timing": {
    "durationHours": 48,

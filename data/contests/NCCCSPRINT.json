@@ -25,6 +25,14 @@
    "countries": [
     "KH6"
    ]
+  },
+  "W/VE": {
+   "countries": [
+    "K",
+    "KL",
+    "KH6",
+    "VE"
+   ]
   }
  },
  "sent": {
@@ -54,7 +62,17 @@
    {
     "id": "qth",
     "kind": "qth",
-    "label": "Stato/Prov./Paese"
+    "label": "Stato/Prov./Paese",
+    "list": "naqp_mults",
+    "listWarnOnly": true,
+    "same": {
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ]
  },
@@ -81,15 +99,23 @@
  "mults": [
   {
    "id": "qth",
-   "label": "Stato/Prov./Paese NA",
+   "label": "Stato/Prov.",
    "source": "rcvd:qth",
    "per": "band",
    "when": {
-    "his": "NA"
+    "his": "NA&W/VE"
    },
-   "exclude": [
-    "DX"
-   ]
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)$"
+  },
+  {
+   "id": "paese",
+   "label": "Paese NA",
+   "source": "rcvd:qth",
+   "per": "band",
+   "when": {
+    "his": "NA&!W/VE"
+   },
+   "regex": "^(4U1U|6Y|8P|C6|CM|CY9|CY0|FG|FJ|FM|FO|FP|FS|HH|HI|HK0|HP|HR|J3|J6|J7|J8|KG4|KP1|KP2|KP4|KP5|OX|PJ5|PJ7|TG|TI|TI9|V2|V3|V4|VP2E|VP2M|VP2V|VP5|VP9|XE|XF4|YN|YS|YV0|ZF|HI3)$"
   }
  ],
  "score": "pointsTimesMults",

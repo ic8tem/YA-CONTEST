@@ -275,6 +275,9 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(keep);
         menu.Items.Add(Check("Segnala le voci viste sul panadapter (SSB?)", s.SsbPresenceOn, v => s.SsbPresenceOn = v));
         menu.Items.Add(Check("Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)", s.SelfSpotAlert, v => s.SelfSpotAlert = v));
+        menu.Items.Add(Check("Un posto solo per stazione, banda e modo; salta gli spot «forse…»", s.BandmapOneSpot, v => s.BandmapOneSpot = v));
+        menu.Items.Add(Check("Andando su uno spot metti la radio nel suo modo (CW, SSB, RTTY)", s.SpotSetsMode, v => s.SpotSetsMode = v));
+        menu.Items.Add(Check("Cambiando stazione spegni split e RIT, e proponi lo split degli spot «UP»", s.SplitResetOnQsy, v => s.SplitResetOnQsy = v));
         menu.Items.Add(new Separator());
         menu.Items.Add(Check("Scarta gli spot FT8 e FT4", s.BandmapHideFt8, v => s.BandmapHideFt8 = v));
         menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));
@@ -298,6 +301,10 @@ public sealed class SpotPanel : UserControl
                 if (v) h.Remove(src); else h.Add(src);
                 s.BandmapHiddenSources = YaContest.Core.Contest.SpotFilter.FormatSources(h);
             }));
+        var skq = new MenuItem { Header = "Skimmer: anche chi è in QSO" };
+        skq.Items.Add(Check("in HF", s.SkimmerInQsoHf, v => { s.SkimmerInQsoHf = v; if (!v) _spots.RemoveAll(x => x.HeardInQso && x.FreqKHz < 50000); }));
+        skq.Items.Add(Check("dai 50 MHz in su", s.SkimmerInQsoVhf, v => { s.SkimmerInQsoVhf = v; if (!v) _spots.RemoveAll(x => x.HeardInQso && x.FreqKHz >= 50000); }));
+        menu.Items.Add(skq);
         menu.Items.Add(new Separator());
         var reset = new MenuItem { Header = "Mostra tutto (togli i filtri)" };
         reset.Click += (_, _) => { s.BandmapHideDupes = s.BandmapHideWorked = s.BandmapOnlyMults = false; s.BandmapMinPoints = 0; s.BandmapHiddenSources = ""; Changed(); };
@@ -314,8 +321,18 @@ public sealed class SpotPanel : UserControl
 
     public void Add(SpotItem s)
     {
-        _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
-        _spots.Add(s);
+        if (Owner?.Settings.BandmapOneSpot == true && Owner.Services is { } svc)
+        {
+            var same = _spots.Where(x => x.Call == s.Call).ToList();
+            var (add, khz, remove) = YaContest.Core.Contest.OneSpot.Merge(same.Select(svc.SpotPlaceOf).ToList(), svc.SpotPlaceOf(s));
+            foreach (var i in remove) _spots.RemoveAll(x => ReferenceEquals(x, same[i]));
+            if (add) _spots.Add(khz == s.FreqKHz ? s : s with { FreqKHz = khz });
+        }
+        else
+        {
+            _spots.RemoveAll(x => x.Call == s.Call && Math.Abs(x.FreqKHz - s.FreqKHz) < 1);
+            _spots.Add(s);
+        }
         if (_spots.Count > 400) _spots.RemoveAt(0);
         Owner?.Services?.NoteWorkedSpot(s);   // una stazione già collegata che si è spostata
         Render();
@@ -337,6 +354,7 @@ public sealed class SpotPanel : UserControl
         var band = _band;
         if (band != null) Add($"Togli tutti gli spot dei {band}", x => Band.FromKHz(x.FreqKHz)?.Name == band);
         Add("Togli tutti gli spot", _ => true);
+        if (hit != null && Owner != null) foreach (var mi in Owner.CallExceptionItems(hit.Call)) menu.Items.Add(mi);
         menu.ShowAt(_view, true);
     }
 
@@ -369,6 +387,7 @@ public sealed class SpotPanel : UserControl
             if (items.Count >= 200) continue;
             var ex = svc?.SpotExtra(s) ?? "";
             if (wt.Length > 0) ex = ex.Length > 0 ? wt + " · " + ex : wt;   // WAE: «+4 molt.» al posto di «molt.»
+            if (svc?.SplitHintOf(s) is { } up) ex = ex.Length > 0 ? ex + " · " + up.Label : up.Label;   // «UP 2»: dove chiamarla
             items.Add((s, st, st == "doppio" ? null : svc?.BustedHint(s), ex));
         }
         // voci viste sul panadapter: senza nominativo, i filtri non le riguardano

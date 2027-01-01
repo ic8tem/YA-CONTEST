@@ -63,7 +63,9 @@ public sealed class PeerLink : IDisposable
     readonly Dictionary<string, StationStatus> _peers = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, int> _serials = new(StringComparer.OrdinalIgnoreCase);
     readonly ConcurrentDictionary<long, TaskCompletionSource<int?>> _serialWait = new();
-    readonly ConcurrentDictionary<long, TaskCompletionSource<TxDecision>> _txWait = new();
+    readonly ConcurrentDictionary<long, TaskCompletionSource<TxDecision?>> _txWait = new();
+    volatile IReadOnlyList<TxLease> _holders = Array.Empty<TxLease>();   // client: chi trasmette, secondo il master
+    volatile InterlockRules? _masterRules;
     readonly ConcurrentQueue<PeerProtocol.ChatBody> _chatQueue = new();
     StationStatus _self;
     volatile PeerConnection? _conn;              // client
@@ -274,20 +276,34 @@ public sealed class PeerLink : IDisposable
             if (d.Allowed) _selfTransmitting = true;
             return d;
         }
-        var fail = Options.FailOpenWhenDisconnected
-            ? TxDecision.Ok("Interlock non attivo: master non raggiungibile")
-            : TxDecision.Deny("Interlock: master non raggiungibile");
+        // principale muta: chi trasmette non si sa, ma i tempi e i cambi di banda si contano anche dal log di qui
+        TxDecision Alone()
+        {
+            if (!Options.FailOpenWhenDisconnected) return TxDecision.Deny("Interlock: master non raggiungibile");
+            var d = Check(band, tx, isNewMult, mode);
+            return d.Allowed ? TxDecision.Ok("Interlock non attivo: master non raggiungibile") : d;
+        }
         var c = _conn;
-        if (c == null || !c.IsOpen) return fail;
+        if (c == null || !c.IsOpen) return Alone();
         long id = Interlocked.Increment(ref _reqId);
-        var tcs = new TaskCompletionSource<TxDecision>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var tcs = new TaskCompletionSource<TxDecision?>(TaskCreationOptions.RunContinuationsAsynchronously);
         _txWait[id] = tcs;
         try
         {
-            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult, Mode = mode }).ConfigureAwait(false)) return fail;
-            return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, fail).ConfigureAwait(false);
+            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult, Mode = mode }).ConfigureAwait(false)) return Alone();
+            return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, null).ConfigureAwait(false) ?? Alone();
         }
         finally { _txWait.TryRemove(id, out _); }
+    }
+
+    /// <summary>Regole in vigore: quelle della postazione principale, se le ha dette.</summary>
+    public InterlockRules Rules => _masterRules ?? Options.Rules;
+
+    /// <summary>Si potrebbe trasmettere adesso? Senza chiedere il permesso e senza aspettare la rete.</summary>
+    public TxDecision Check(string band, int tx = 1, bool? isNewMult = null, Mode? mode = null)
+    {
+        var req = new TxRequest(Station, band ?? "", tx, isNewMult, mode);
+        return IsMaster ? Interlock!.Check(req) : InterlockEngine.CanTransmit(Rules, req, Log.TxEntries(), _holders, DateTime.UtcNow);
     }
 
     /// <summary>Fine trasmissione: libera il gettone.</summary>
@@ -309,8 +325,7 @@ public sealed class PeerLink : IDisposable
     void FailPending()
     {
         foreach (var kv in _serialWait) kv.Value.TrySetResult(null);
-        var fail = Options.FailOpenWhenDisconnected ? TxDecision.Ok("Interlock non attivo: master non raggiungibile") : TxDecision.Deny("Interlock: master non raggiungibile");
-        foreach (var kv in _txWait) kv.Value.TrySetResult(fail);
+        foreach (var kv in _txWait) kv.Value.TrySetResult(null);
     }
 
     // ===================== master =====================
@@ -432,7 +447,7 @@ public sealed class PeerLink : IDisposable
                 _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
             }
             old?.Dispose();   // la stessa stazione si è ricollegata
-            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
             SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : ""));
             BroadcastPeers();
@@ -583,6 +598,7 @@ public sealed class PeerLink : IDisposable
             {
                 _conn?.Dispose(); _conn = null;
                 if (IsConnected) { IsConnected = false; }
+                _holders = Array.Empty<TxLease>();
                 FailPending();
                 lock (_lock) _peers.Clear();
                 if (!ct.IsCancellationRequested) Raise(PeersChanged, Peers);
@@ -638,7 +654,7 @@ public sealed class PeerLink : IDisposable
                     case PeerProtocol.Welcome:
                         if (e.Body<PeerProtocol.WelcomeBody>() is { } w)
                         {
-                            _masterStation = w.Station; _noQtc = Options.UsesQtc && !w.Qtc ? OldQtc : "";
+                            _masterStation = w.Station; _masterRules = w.RuleSet; _noQtc = Options.UsesQtc && !w.Qtc ? OldQtc : "";
                             SetPeers(w.Peers);
                             SetState($"Collegato al master {w.Station}" + (w.Rules.Length > 0 ? $" ({w.Rules})" : ""));
                         }
@@ -672,7 +688,7 @@ public sealed class PeerLink : IDisposable
                             tt.TrySetResult(new TxDecision(t.Allowed, t.Reason, t.RetryAtUtc) { Warning = t.Warning });
                         break;
                     case PeerProtocol.TxState:
-                        if (e.Body<PeerProtocol.TxStateBody>() is { } ts) Raise(TransmitHoldersChanged, (IReadOnlyList<TxLease>)ts.Holders);
+                        if (e.Body<PeerProtocol.TxStateBody>() is { } ts) { _holders = ts.Holders; Raise(TransmitHoldersChanged, (IReadOnlyList<TxLease>)ts.Holders); }
                         break;
                     case PeerProtocol.Chat:
                         if (e.Body<PeerProtocol.ChatBody>() is { } c) Raise(ChatReceived, new PeerChatMessage(c.TimeUtc, c.From, c.To, c.Text));

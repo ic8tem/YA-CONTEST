@@ -4,7 +4,7 @@ using YaContest.Core.Model;
 namespace YaContest.Core.Contest;
 
 /// <summary>Progressivo da inviare: unico per tutto il contest o da 001 su ogni banda secondo il regolamento
-/// (<see cref="ContestDefinition.IsSerialPerBand"/>).</summary>
+/// (<see cref="ContestDefinition.IsSerialPerBandIn"/>: conta anche la categoria).</summary>
 public static class SerialNumbers
 {
     /// <summary>Il prossimo progressivo: il massimo già inviato + 1 (dopo una cancellazione o un annullamento il numero non si ripete),
@@ -21,5 +21,5 @@ public static class SerialNumbers
         return Math.Max(max, count) + 1;
     }
 
-    public static int Next(ContestDefinition def, IEnumerable<Qso> log, string band) => Next(log, band, def.IsSerialPerBand);
+    public static int Next(ContestDefinition def, IEnumerable<Qso> log, string band, string? category = null) => Next(log, band, def.IsSerialPerBandIn(category));
 }

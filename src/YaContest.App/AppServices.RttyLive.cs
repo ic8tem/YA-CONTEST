@@ -20,7 +20,8 @@ public sealed partial class AppServices
     /// <summary>Caratteri appena scritti nel riquadro RTTY: il primo chiude il PTT e comincia la trasmissione.</summary>
     public void RttyLiveType(string text)
     {
-        if (text.Length == 0) return;
+        if (text.Length == 0 || TypingBanned()) return;
+        _txLimit.Touch(DateTime.UtcNow);
         lock (_liveText) { _liveText.Append(text); _liveLast = Environment.TickCount64; }
         if (_live) return;
         _live = true;

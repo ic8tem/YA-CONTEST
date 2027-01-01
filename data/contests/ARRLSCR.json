@@ -35,7 +35,7 @@
   "W/VE": {
    "countries": [
     "K",
-    "KL7",
+    "KL",
     "KH6",
     "VE"
    ]
@@ -77,10 +77,17 @@
    {
     "id": "qth",
     "kind": "state",
+    "label": "Stato/Prov./DX",
+    "list": "us_ve13",
+    "listWarnOnly": true,
     "same": {
-     "NL": "NF"
-    },
-    "label": "Stato/Prov./DX"
+     "NF": "NL",
+     "LB": "NL",
+     "PQ": "QC",
+     "QUE": "QC",
+     "PEI": "PE",
+     "NWT": "NT"
+    }
    }
   ]
  },
@@ -109,7 +116,8 @@
    "label": "Stato/Prov.",
    "when": {
     "his": "W/VE"
-   }
+   },
+   "regex": "^(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)$"
   },
   {
    "id": "dxcc",

@@ -59,7 +59,7 @@ public sealed class EdiPackageWindow : Window
         var close = new Button { Content = "Chiudi", IsCancel = true };
         close.Click += (_, _) => Close();
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
-        btns.Children.Add(hdr2); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(close);
+        btns.Children.Add(hdr2); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
         var head = new StackPanel { Spacing = 8 };
         head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary);

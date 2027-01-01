@@ -8,7 +8,8 @@ arch_di "$1"
 src="$(cd "$2" && pwd)"; ver="$3"; out="$(mkdir -p "$4" && cd "$4" && pwd)"
 top="$(mktemp -d)"; trap 'rm -rf "$top"' EXIT
 albero "$src" "$top/albero"
-echo "Installato con un pacchetto .rpm: la versione nuova si prende dalla pagina della release." > "$top/albero/opt/ya-contest/installato-con-pacchetto"
+# la parola «.rpm» la legge il programma (Updater.LinuxManager)
+echo "Installato con un pacchetto .rpm: si aggiorna alla chiusura del programma." > "$top/albero/opt/ya-contest/installato-con-pacchetto"
 # le librerie si chiedono col nome del file, uguale in Fedora e openSUSE (i pacchetti hanno nomi diversi)
 b="()(64bit)"; [ "$GNU" = armv7hl ] && b=""
 mkdir -p "$top/SPECS"
@@ -22,7 +23,7 @@ URL:            https://github.com/ic8tem/YA-CONTEST
 Packager:       YA-CONTEST (IC8TEM) <https://github.com/ic8tem/YA-CONTEST/issues>
 AutoReqProv:    no
 Requires:       libfontconfig.so.1$b, libX11.so.6$b, libICE.so.6$b, libSM.so.6$b, libstdc++.so.6$b, libz.so.1$b
-Recommends:     hamlib, libicu, libasound.so.2$b
+Recommends:     polkit, hamlib, libicu, libasound.so.2$b
 %global debug_package %{nil}
 %global __strip /bin/true
 %global __os_install_post %{nil}

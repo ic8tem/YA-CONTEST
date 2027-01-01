@@ -9,6 +9,20 @@ public static class QsoEdit
     static readonly string[] Full = { "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd HHmm", "dd/MM/yyyy HH:mm:ss", "dd/MM/yyyy HH:mm", "d/M/yyyy H:mm:ss", "d/M/yyyy H:mm" };
     static readonly string[] Hour = { "HH:mm:ss", "HH:mm", "H:mm", "HHmm" };
 
+    /// <summary>Rapporto di serie del modo: 59 in fonia, 599 negli altri.</summary>
+    public static string DefaultRst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+
+    /// <summary>Rapporto dopo un cambio di modo: quello di serie segue il modo nuovo (599 → 59), uno scritto apposta (57, -12) resta.</summary>
+    public static string RstForMode(string? rst, Mode from, Mode to) => (rst ?? "").Trim() is var r && r == DefaultRst(from) ? DefaultRst(to) : rst ?? "";
+
+    /// <summary>Lo stesso nello scambio inviato, dove il rapporto è la prima parola («599 15» → «59 15»).</summary>
+    public static string SentForMode(string? sent, Mode from, Mode to)
+    {
+        var p = (sent ?? "").Split(' ');
+        p[0] = RstForMode(p[0], from, to);
+        return string.Join(" ", p);
+    }
+
     /// <summary>Data e ora UTC; con la sola ora resta la data di prima.</summary>
     public static DateTime? Time(string? text, DateTime old)
     {

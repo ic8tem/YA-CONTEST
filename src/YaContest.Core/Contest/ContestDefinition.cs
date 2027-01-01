@@ -66,6 +66,10 @@ public sealed class ContestDefinition
     public bool? SerialPerBand { get; set; }
     /// <summary>Il progressivo riparte da 001 su ogni banda: <see cref="SerialPerBand"/> se scritto nella definizione, altrimenti sì nei contest a distanza.</summary>
     [JsonIgnore] public bool IsSerialPerBand => SerialPerBand ?? Distance != null;
+    /// <summary>Come <see cref="IsSerialPerBand"/>, ma nella categoria scelta: CQ WPX, unico per il multi-single e da 001 su ogni banda
+    /// per multi-two e multi-multi (<see cref="CategoryRule.SerialPerBand"/>).</summary>
+    public bool IsSerialPerBandIn(string? cabrilloCategory) =>
+        Rules?.Categories.Any(c => c.SerialPerBand != null) == true && RulesChecker.MatchCategory(this, cabrilloCategory ?? "")?.SerialPerBand is bool b ? b : IsSerialPerBand;
     /// <summary>Campi ricevuti, per tipo della stazione CORRISPONDENTE ("*" = tutti).</summary>
     public Dictionary<string, List<ExchangeField>> Rcvd { get; set; } = new();
     /// <summary>Regole dei punti: vale la prima che corrisponde.</summary>
@@ -295,6 +299,8 @@ public sealed class MultRule
     public string Source { get; set; } = "dxcc";
     /// <summary>band | bandmode | mode | contest</summary>
     public string Per { get; set; } = "band";
+    /// <summary>La finestra dei moltiplicatori mostra i modi fatti anche se il moltiplicatore vale una volta per banda (ARI DX).</summary>
+    public bool ShowModes { get; set; }
     public Condition? When { get; set; }
     /// <summary>Peso del moltiplicatore per banda (WAE: 80→4, 40→3, altre→2). Chiave "*" = default.</summary>
     public Dictionary<string, double> BandWeight { get; set; } = new();
@@ -339,6 +345,8 @@ public sealed class ContestRules
     public List<ForbiddenRule> Forbidden { get; set; } = new();
     /// <summary>Cluster, chat e skimmer ammessi a tutte le categorie (CQBBI): nessun avviso sulla categoria NON-ASSISTED.</summary>
     public bool AssistanceFree { get; set; }
+    /// <summary>Modi in cui il regolamento vieta l'autospot ("*" = tutti, "CW", "SSB", "DIGI"): prima di mandarlo il programma chiede conferma.</summary>
+    public List<string> SelfSpotForbidden { get; set; } = new();
     /// <summary>Avvisi all'operatore su QSO che restano validi (es. nominativo con /P dove serve la call area).</summary>
     public List<ForbiddenRule> Cautions { get; set; } = new();
     /// <summary>Durata del contest e limiti comuni a tutte le categorie (le categorie possono ridefinirli).</summary>
@@ -405,6 +413,8 @@ public sealed class CategoryRule
     public string? Time { get; set; }
     /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante, anche non di seguito (FT4 Field Day: 12 o 24).</summary>
     public int? BestClockHours { get; set; }
+    /// <summary>Progressivi da 001 su ogni banda in questa categoria (CQ WPX M/2 e M/M); null = come dice il contest.</summary>
+    public bool? SerialPerBand { get; set; }
     /// <summary>Potenza massima in watt (es. LOW 100, QRP 5).</summary>
     public double? PowerMaxW { get; set; }
     /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>

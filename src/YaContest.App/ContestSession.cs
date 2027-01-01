@@ -51,6 +51,14 @@ public sealed class ContestSession
         Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
     }
 
+    /// <summary>Solo lettura veloce, senza punteggio: per sapere cosa c'è in un log che non si apre (promemoria d'invio).</summary>
+    public static ContestSession Peek(ContestDefinition def, string file, bool readOnly = true) => new(def, file, readOnly);
+    ContestSession(ContestDefinition def, string file, bool readOnly)
+    {
+        Def = def; Me = new StationInfo(); FilePath = file; ReadOnly = readOnly; Engine = new ScoringEngine(def, Me, null);
+        if (File.Exists(file)) Replay();
+    }
+
     /// <summary>
     /// QSO senza lo scambio inviato (log importati da altri programmi, es. ADIF di QARTest senza STX): si ricompone
     /// col regolamento del contest — RST del modo, progressivo (per banda se il regolamento lo vuole, in ordine di tempo) e
@@ -60,7 +68,7 @@ public sealed class ContestSession
     {
         int n = 0;
         bool serial = Def.Sent.Values.Any(l => l.Contains("serial"));
-        bool perBand = Def.IsSerialPerBand;
+        bool perBand = SerialPerBand;
         var counters = new Dictionary<string, int>();
         foreach (var q in Log.OrderBy(q => q.TimeUtc))
         {
@@ -117,6 +125,7 @@ public sealed class ContestSession
                 case "start": StartOverrideUtc = r.S; break;
                 case "head" when r.H != null: Header = r.H; break;
                 case "sent" when r.V != null && r.K != null: Sent(r.V).UnionWith(r.K); break;
+                case "submitted": SubmittedUtc = r.S; break;
             }
         }
     }
@@ -199,6 +208,15 @@ public sealed class ContestSession
         var h = Sent(service);
         var k = qsos.Select(SentKey).Where(h.Add).ToList();
         if (k.Count > 0) Append(new Rec { Op = "sent", V = service, K = k });
+    }
+
+    /// <summary>Quando l'operatore ha detto di aver mandato il log all'organizzatore; null = non ancora. Le versioni di prima saltano questa riga.</summary>
+    public DateTime? SubmittedUtc { get; private set; }
+    public void MarkSubmitted(DateTime? whenUtc)
+    {
+        if (Refuse()) return;
+        Append(new Rec { Op = "submitted", S = whenUtc });
+        SubmittedUtc = whenUtc;
     }
 
     /// <summary>Opzioni ADIF di questo log: nel log di stazione niente nome di contest né scambio.</summary>
@@ -508,7 +526,9 @@ public sealed class ContestSession
     }
 
     /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
-    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Def, Log, band);
+    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Log, band, SerialPerBand);
+    /// <summary>Progressivi separati per banda nella categoria di questo log (CQ WPX: sì per M/2 e M/M).</summary>
+    public bool SerialPerBand => Def.IsSerialPerBandIn(Header?.Category);
 
     /// <summary>Copia di sicurezza del log in una cartella (anche sincronizzata nel cloud). Restituisce null se è riuscita, altrimenti l'errore.</summary>
     public Exception? Backup(string folder)

@@ -111,6 +111,7 @@
  "logFormat": "cabrillo",
  "notes": "Solo 10 m (CW tra 28000 e 28300 kHz), CW e SSB; la stessa stazione si lavora una volta per modo. Scambio RS(T) + zona CQ. Punti per i non sudamericani: Sud America 4, altri paesi 2, /MM e /AM 2, stesso paese 0; per i sudamericani: Sud America fuori dal proprio paese 2, fuori dal Sud America 4, /MM /AM 2, stesso paese 0. Moltiplicatori: prefissi diversi + zone CQ (una volta nel contest; i QSO con il proprio paese, a 0 punti, non li contano: interpretazione). Punteggio: punti × (prefissi + zone). Niente autospot. Log Cabrillo sul sito o a logs@sa10m.com.ar entro 7 giorni. Nome CONTEST: del Cabrillo nella pagina di specifiche (iframe non leggibile): SA10M da confermare.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "SA 10 Meter Contest, regolamento 2026 (14–15 marzo 2026), https://sa10m.com.ar/wp/rules/, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

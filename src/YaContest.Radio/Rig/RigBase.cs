@@ -72,7 +72,17 @@ public abstract class RigBase : DeviceWorker, IRig
     public Task SetFreqAsync(double khz)
     {
         if (khz <= 0) return Task.FromException(new ArgumentOutOfRangeException(nameof(khz), "frequenza non valida"));
-        return Enqueue(() => { DoSetFreq(khz); Publish(_s with { FreqKHz = khz }); });
+        return Enqueue(() =>
+        {
+            try { DoSetFreq(khz); }
+            catch
+            {
+                // rifiutata: la radio è ancora dove dice l'ultima lettura; si ripete, così chi aspettava la frequenza nuova si riallinea
+                try { FrequencyChanged?.Invoke(this); } catch { }
+                throw;
+            }
+            Publish(_s with { FreqKHz = khz });
+        });
     }
 
     public Task SetModeAsync(Mode mode) => Enqueue(() =>

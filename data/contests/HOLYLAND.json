@@ -142,6 +142,7 @@
  "logFormat": "cabrillo",
  "notes": "Regolamento WWHC 2027. Punti per chi non è 4X: 8 con 4X/4Z, 4 con un altro continente, 2 con lo stesso continente, 1 con il proprio paese; per le stazioni 4X: 8 con i DX, 2 con l'Asia, 1 fra 4X. Le /MM valgono 4 punti e non sono moltiplicatori. Moltiplicatori: le Area Holyland (5 caratteri, es. F15RH) una volta per banda a prescindere dal modo, più i paesi DXCC per banda. Le stazioni 4X passano la propria Area, le altre RST + progressivo. Bande 80–10 m.",
  "rules": {
+  "selfSpotForbidden": ["*"],
   "source": "WWHC - World Wide Holyland Contest rules (edizione 16-17 aprile 2027), https://tools.iarc.org/wwhc/#/rules, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24

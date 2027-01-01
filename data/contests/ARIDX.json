@@ -97,6 +97,7 @@
    "id": "prov",
    "source": "rcvd:prov",
    "per": "band",
+   "showModes": true,
    "label": "Provincia",
    "when": {
     "his": "IT",
@@ -107,6 +108,7 @@
    "id": "dxcc",
    "source": "waeDxcc",
    "per": "band",
+   "showModes": true,
    "label": "DXCC/WAE",
    "exclude": [
     "I",
@@ -227,6 +229,7 @@
     "transmitter": "UNLIMITED",
     "mode": "MIXED",
     "power": "HIGH",
+    "serialPerBand": true,
     "notes": "Un solo segnale per banda; progressivi separati per banda."
    },
    {

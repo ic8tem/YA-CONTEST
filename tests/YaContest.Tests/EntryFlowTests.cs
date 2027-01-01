@@ -160,4 +160,68 @@ public class EntryFlowTests
         s.PutBack("OK2XYZ"); Assert.Equal(3, s.Count);
         Assert.Equal("DL1ABC", s.Next()); s.PutBack("DL1ABC"); Assert.Equal("DL1ABC", s.Calls[0]);
     }
+
+    // ------------------------------------------------------------------ scambio proposto: log, call history, cty.dat
+    static ExchangeField Fld(string id, string kind, string label = "", string? list = null) => new() { Id = id, Kind = kind, Label = label, List = list };
+    static Qso Q(string call, int min, params string[] exch) => new() { Id = min, TimeUtc = T.AddMinutes(min), Band = "20", Mode = Mode.CW, Call = call, RcvdExch = exch };
+    static IReadOnlyDictionary<string, string> Hist(params string[] kv)
+    { var d = new Dictionary<string, string>(); for (int i = 0; i < kv.Length; i += 2) d[kv[i]] = kv[i + 1]; return d; }
+
+    [Fact]
+    public void Scambio_dal_log_poi_dalla_call_history_poi_da_cty()
+    {
+        var w = SimWorld.Instance; var e = new ScoringEngine(Def("CQWWCW"), Me(), w.Cty);
+        var fields = e.FieldsFor("K5ZD"); int z = fields.ToList().FindIndex(f => f.Kind == "cqzone");
+        var h = Hist("CqZone", "4"); var cty = w.Cty.Lookup("K5ZD");
+        string[] Ask(KnownExchange k, IReadOnlyDictionary<string, string>? hist, CtyMatch? c) => KnownExchange.Values("K5ZD", fields, f => k.FromLog("K5ZD", f), hist, c, w.Lists.IsValid);
+        var log = new KnownExchange(e, new[] { Q("k5zd", 9, "599", "3"), Q("K5ZD", 5, "599", "5"), Q("K1AR", 20, "599", "5") });
+        Assert.Equal("3", Ask(log, h, cty)[z]);                                                  // il QSO più recente, non l'ultimo in elenco
+        var none = new KnownExchange(e, Array.Empty<Qso>());
+        Assert.Equal("4", Ask(none, h, cty)[z]);
+        Assert.Equal(cty!.CqZone.ToString(), Ask(none, null, cty)[z]);
+        Assert.Equal("", Ask(none, null, null)[z]);
+        Assert.Equal("", Ask(log, h, cty)[fields.ToList().FindIndex(f => f.Kind == "rst")]);      // il rapporto non si propone
+        var x = Q("K5ZD", 30, "599", "8"); x.XQso = true; var empty = Q("K5ZD", 40, "599", "");
+        Assert.Equal("3", Ask(new KnownExchange(e, new[] { x, empty, Q("K5ZD", 9, "599", "3") }), h, cty)[z]);   // X-QSO e QSO da completare non dicono niente
+        Assert.Equal("", KnownExchange.Values("K5ZD/MM", fields, f => log.FromLog("K5ZD", f), h, cty, zoneOnly: true)[z]);
+    }
+
+    [Fact]
+    public void Numeri_che_cambiano_non_si_propongono()
+    {
+        var wpx = new ScoringEngine(Def("CQWPXCW"), Me(), null); var f = wpx.FieldsFor("DL1ABC");
+        var k = new KnownExchange(wpx, new[] { Q("DL1ABC", 1, "599", "123") });
+        Assert.All(KnownExchange.Values("DL1ABC", f, x => k.FromLog("DL1ABC", x), null, null), v => Assert.Equal("", v));
+        var mc = new ScoringEngine(Def("INORC"), Me(), null);                                    // «Club+nr / Nr»
+        var nr = mc.FieldsFor("DL1ABC").First(x => x.Id == "nr");
+        Assert.Null(new KnownExchange(mc, new[] { Q("DL1ABC", 1, "599", "045") }).FromLog("DL1ABC", nr));
+        Assert.Equal("CA123", new KnownExchange(mc, new[] { Q("DL1ABC", 1, "599", "CA123") }).FromLog("DL1ABC", nr));
+        var trc = new ScoringEngine(Def("TRCDX"), Me(), null);
+        Assert.Null(new KnownExchange(trc, new[] { Q("DL1ABC", 1, "599", "TRC45") }).FromLog("DL1ABC", trc.FieldsFor("DL1ABC").First(x => x.Id == "nr")));
+        var cwt = new ScoringEngine(Def("CWT"), Me(), null); var cf = cwt.FieldsFor("K5ZD");     // nome e numero di socio restano quelli
+        var ck = new KnownExchange(cwt, new[] { Q("K5ZD", 1, "RANDY", "123"), Q("K5ZD/M", 1, "RANDY", "123") });
+        Assert.Equal(new[] { "RANDY", "123" }, KnownExchange.Values("K5ZD", cf, x => ck.FromLog("K5ZD", x), Hist("Name", "Bob", "Exch1", "99"), null));
+    }
+
+    [Fact]
+    public void Valore_fuori_elenco_o_stazione_mobile()
+    {
+        var lists = SimWorld.Instance.Lists; var f = new[] { Fld("sec", "section", "", "arrl_sections") };
+        Assert.Equal("CT", KnownExchange.Values("W1AW", f, _ => "ZZZ", Hist("Sect", "ct"), null, lists.IsValid)[0]);   // registrato a forza: non si ripropone
+        Assert.Equal("EMA", KnownExchange.Values("W1AW", f, _ => "EMA", Hist("Sect", "ct"), null, lists.IsValid)[0]);
+        Assert.Equal("CT", KnownExchange.Values("W1AW", f, _ => null, Hist("section", "qq", "Sect", "ct"), null, lists.IsValid)[0]);
+        var ww = new ScoringEngine(Def("CQWWCW"), Me(), SimWorld.Instance.Cty); var z = ww.FieldsFor("K5ZD").First(x => x.Kind == "cqzone");
+        Assert.Null(new KnownExchange(ww, new[] { Q("K5ZD/M", 1, "599", "3") }).FromLog("K5ZD/M", z));
+        Assert.Equal("JN61", KnownExchange.Values("IK0ABC", new[] { Fld("loc", "locator4") }, _ => null, Hist("Grid", "jn61fw"), null)[0]);
+    }
+
+    [Fact]
+    public void Stazione_HQ_ripropone_la_sigla_data_non_la_zona()
+    {
+        var iaru = new ScoringEngine(Def("IARUHF"), Me(), SimWorld.Instance.Cty); var f = iaru.FieldsFor("DA0HQ"); int i = f.ToList().FindIndex(x => x.Kind == "ituzone");
+        var cty = SimWorld.Instance.Cty.Lookup("DA0HQ");
+        Assert.Equal("", KnownExchange.Values("DA0HQ", f, _ => null, null, cty)[i]);
+        var k = new KnownExchange(iaru, new[] { Q("DA0HQ", 1, "599", "DARC") });
+        Assert.Equal("DARC", KnownExchange.Values("DA0HQ", f, x => k.FromLog("DA0HQ", x), null, cty)[i]);
+    }
 }

@@ -1586,8 +1586,7 @@ public sealed partial class MainWindow : Window
         }
         SetBandStatus(ev);
         _map.SetCurrent(ev.CqZone, ev.ItuZone);
-        var hist = Services?.HistoryFor(call);
-        PrefillFromHistory(hist);
+        PrefillKnown(call);
         PrefillLocator(call);
         PrefillIota(call);
         UpdateIotaInfo(call);
@@ -1623,19 +1622,18 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    /// <summary>Campi vuoti compilati dalla call history. Un valore proposto e non confermato segue il nominativo: se cambia, si aggiorna o si toglie.</summary>
-    void PrefillFromHistory(IReadOnlyDictionary<string, string>? h)
+    /// <summary>Campi vuoti compilati con lo scambio già dato in questo contest, poi con la call history. Un valore proposto e non confermato segue il nominativo: se cambia, si aggiorna o si toglie.</summary>
+    void PrefillKnown(string call)
     {
-        if (_session == null) return;
-        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
-        var vals = EntryLine.HistoryValues(h, fields, (l, v) => Lists.IsValid(l, v));
+        if (_session == null || Services == null) return;
+        var fields = _session.Engine.FieldsFor(call);
+        var vals = Services.KnownFor(call, fields);
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (fields[i].Kind == "rst") continue;
             var tb = _exch[i];
             var cur = tb.Text ?? "";
             // zone e IOTA proposte hanno la loro regola (cty.dat, riferimento atteso): qui solo se il campo è vuoto
-            if (EntryLine.SendsSociety(fields[i], _call.Text ?? "") && vals[i].All(char.IsDigit)) continue;   // DA0HQ manda la sigla, non la zona
             bool own = fields[i].Kind is not ("cqzone" or "ituzone" or "iota") && IsProposed(tb);
             if (cur.Length > 0 && !own) continue;
             if (cur.Length > 0 || vals[i].Length > 0) Propose(tb, vals[i]);

@@ -130,7 +130,7 @@ public static class EntryLine
             if (h.TryGetValue(col, out var v)) return v.Trim().ToUpperInvariant();
             return h.FirstOrDefault(kv => kv.Key.Equals(col, StringComparison.OrdinalIgnoreCase)).Value?.Trim().ToUpperInvariant() ?? "";
         }
-        bool Ok(ExchangeField f, string v) => v.Length > 0 && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false);
+        bool Ok(ExchangeField f, string v) => v.Length > 0 && (f.Kind is not ("locator" or "locator4") || LocatorDatabase.IsUsableLocator(v)) && (string.IsNullOrEmpty(f.List) || f.ListWarnOnly || valid?.Invoke(f.List!, v) != false);
         bool exch1 = false;
         for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < fields.Count; i++)
@@ -139,9 +139,8 @@ public static class EntryLine
                 if (res[i].Length > 0 || f.Kind is "rst" or "serial") continue;
                 if (pass == 0)
                 {
-                    res[i] = Get(f.Kind) is { Length: > 0 } k ? k : Get(f.Id);
-                    foreach (var c in res[i].Length > 0 ? Array.Empty<string>() : Columns(f))
-                        if (Get(c) is var v && Ok(f, v)) { res[i] = v; break; }
+                    foreach (var c in Columns(f).Prepend(f.Id).Prepend(f.Kind))
+                        if (Get(c) is var v && Ok(f, v)) { res[i] = f.Kind == "locator4" ? v[..4] : v; break; }
                 }
                 // orari, temperature e simili cambiano da un QSO all'altro; nome e QTH hanno le loro colonne
                 else if (!exch1 && f.Kind is "text" or "section" or "state" or "qth" or "province" or "asc" or "number" or "power" or "year"
@@ -156,6 +155,7 @@ public static class EntryLine
         { Kind: "state" or "qth" or "province" } => new[] { "State", "Sect" },
         { Kind: "power" } => new[] { "Power" },
         { Id: "chk" } => new[] { "CK" },
+        { Kind: "locator" or "locator4" } => new[] { "Loc1", "Grid", "Locator" },
         _ => Array.Empty<string>(),
     };
 

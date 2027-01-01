@@ -103,33 +103,35 @@ public sealed partial class AppServices
     {
         var s = _w.Session;
         if (s == null) return null;
-        RefreshLogIndex(s);
-        return _logIndex.TryGetValue(call.Trim().ToUpperInvariant() + "|" + kind, out var v) ? v : null;
+        var v = LogIndex(s).FromLog(call, kind);
+        return v == null || kind != "iota" ? v : Iota.Normalize(v);
     }
 
-    readonly Dictionary<string, string> _logIndex = new(StringComparer.OrdinalIgnoreCase);
-    object? _logIndexOf; int _logIndexCount = -1; long _logIndexGen = -1, _logGen;
+    KnownExchange? _logIndex;
+    ContestSession? _logIndexOf; int _logIndexCount = -1; long _logIndexGen = -1, _logGen;
 
-    void RefreshLogIndex(ContestSession s)
+    KnownExchange LogIndex(ContestSession s)
     {
-        int n; lock (s.Log) n = s.Log.Count;
-        if (ReferenceEquals(_logIndexOf, s) && n == _logIndexCount && _logIndexGen == _logGen) return;
-        _logIndex.Clear(); _logIndexOf = s; _logIndexCount = n; _logIndexGen = _logGen;
-        List<Qso> log; lock (s.Log) log = s.Log.ToList();
-        foreach (var q in log)
+        if (!ReferenceEquals(_logIndexOf, s)) { s.Changed += () => { _logGen++; _hintGen++; }; _logIndexOf = s; _logIndex = null; }   // QSO corretti o segnati X-QSO
+        List<Qso> log;
+        lock (s.Log)
         {
-            if (!q.Counts) continue;
-            IList<ExchangeField> f;
-            try { f = s.Engine.FieldsFor(q.Call, q.RcvdExch); } catch { continue; }
-            for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++)
-            {
-                var v = (q.RcvdExch[i] ?? "").Trim().ToUpperInvariant();
-                if (v.Length == 0 || f[i].Kind is "rst" or "serial") continue;
-                if (f[i].Kind == "iota") { v = Iota.Normalize(v) ?? ""; if (v.Length == 0) continue; }
-                _logIndex[q.Call.ToUpperInvariant() + "|" + f[i].Kind] = v;
-                _logIndex[q.Call.ToUpperInvariant() + "|id:" + f[i].Id] = v;
-            }
+            if (_logIndex != null && s.Log.Count == _logIndexCount && _logIndexGen == _logGen) return _logIndex;
+            log = s.Log.ToList();
         }
+        _logIndexCount = log.Count; _logIndexGen = _logGen;
+        return _logIndex = new KnownExchange(s.Engine, log);
+    }
+
+    /// <summary>Scambio da proporre per questa stazione: log di questo contest, call history, zone di cty.dat (se <paramref name="cty"/>).</summary>
+    public string[] KnownFor(string call, IList<ExchangeField> fields, bool cty = true)
+    {
+        var s = _w.Session;
+        if (s == null) return fields.Select(_ => "").ToArray();
+        var log = LogIndex(s);
+        YaContest.Core.Geo.CtyMatch? m = null;
+        try { if (cty) m = _w.Cty?.Lookup(call); } catch { }
+        return KnownExchange.Values(call, fields, f => log.FromLog(call, f), HistoryFor(call), m, (l, v) => _w.Lists.IsValid(l, v), s.Engine.IsZoneOnly(call));
     }
 
     /// <summary>Riferimento IOTA dalla call history (colonne IOTA, Exch1 o Misc se contengono un riferimento valido), o null.</summary>
@@ -162,8 +164,8 @@ public sealed partial class AppServices
     void InvalidateSpotHints() { _hintGen++; _logGen++; _iotaAdvisor = null; }
 
     /// <summary>
-    /// Scambio presunto di uno spot, allineato ai campi del contest: dal commento dello spot, dagli spot precedenti della
-    /// stessa stazione, dal log, dalla call history, dal paese (IOTA con un solo gruppo) e dal locatore noto.
+    /// Scambio presunto di uno spot, allineato ai campi del contest: dal log, dalla call history, dal commento dello spot, dagli spot
+    /// precedenti della stessa stazione e dal locatore noto. IOTA, dove la stazione può cambiare gruppo: prima il commento.
     /// </summary>
     public string[] SpotExchange(SpotItem s)
     {
@@ -194,18 +196,11 @@ public sealed partial class AppServices
         var f2 = eng.FieldsFor(call, fromComment);
         if (!ReferenceEquals(f2, fields)) { fields = f2; fromComment = SpotHints.Extract(s.Comment, call, fields, _w.Lists, _iota, spotterLoc); }
         Learn(session.Def.Id, call, fields, fromComment);
-        var known = new string[fields.Count];
-        for (int i = 0; i < fields.Count; i++) known[i] = KnownValue(session.Def.Id, call, fields[i]) ?? "";
-        var res = SpotHints.Merge(fromComment, known);
+        string[] All(IList<ExchangeField> f, string[] comment) => SpotHints.Merge(KnownFor(call, f, cty: false),
+            SpotHints.Merge(comment, f.Select(x => KnownValue(session.Def.Id, call, x) ?? "").ToArray()));
+        var res = All(fields, fromComment);
         var f3 = eng.FieldsFor(call, res);
-        return ReferenceEquals(f3, fields) ? res : SpotHints.Merge(SpotHints.Extract(s.Comment, call, f3, _w.Lists, _iota, spotterLoc), KnownAll(session.Def.Id, call, f3));
-    }
-
-    string[] KnownAll(string defId, string call, IList<ExchangeField> fields)
-    {
-        var r = new string[fields.Count];
-        for (int i = 0; i < fields.Count; i++) r[i] = KnownValue(defId, call, fields[i]) ?? "";
-        return r;
+        return ReferenceEquals(f3, fields) ? res : All(f3, SpotHints.Extract(s.Comment, call, f3, _w.Lists, _iota, spotterLoc));
     }
 
     /// <summary>Valore letto nei commenti degli spot di questa stazione (nel contest aperto), o null.</summary>
@@ -226,21 +221,17 @@ public sealed partial class AppServices
         if (_learned.Count > 5000) _learned.Clear();
     }
 
-    /// <summary>Valore già noto di un campo per il nominativo (spot precedenti, log, call history, IOTA dal paese, locatore), o null.</summary>
+    /// <summary>Quello che log, call history e commento non dicono: spot precedenti, IOTA attesa, locatore delle banche dati; o null.</summary>
     string? KnownValue(string defId, string call, ExchangeField f)
     {
         if (f.Kind is "rst" or "serial" or "number" or "power") return null;
         if (_learnedDef == defId && _learned.TryGetValue(call, out var d) && d.TryGetValue(f.Kind, out var lv)) return lv;
-        if (LogValue(call, f.Kind) is { } fromLog) return fromLog;
         if (f.Kind == "iota") return ExpectedIota(call)?.Ref;
-        if (f.Kind is "cqzone" or "ituzone") return null;   // dal paese ci pensa già il motore
         if (f.Kind is "locator" or "locator4")
         {
             var loc = NoDb ? null : KnownLocator(call);
             return loc == null || loc.Length < 4 ? null : f.Kind == "locator4" ? loc[..4] : loc.Length >= 6 ? loc[..6] : null;
         }
-        if (!NoDb && HistoryFor(call) is { } h && (h.TryGetValue(f.Kind, out var hv) || h.TryGetValue(f.Id, out hv)) && hv.Length > 0)
-            return f.List == null || _w.Lists.IsValid(f.List, hv) ? hv.ToUpperInvariant() : null;
         return null;
     }
 

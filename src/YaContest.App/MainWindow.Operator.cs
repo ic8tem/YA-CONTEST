@@ -540,37 +540,30 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
-    /// Campi zona CQ/ITU vuoti: si compilano con la zona della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo
+    /// Campi zona CQ/ITU vuoti: si compilano con la zona data in questo contest, della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo
     /// da qui e il nominativo cambia, si aggiorna; se l'operatore l'ha corretto, resta il suo.
     /// </summary>
     void PrefillZones(string call)
     {
-        if (_session == null || call.Length < 3) return;
+        if (_session == null || Services == null || call.Length < 3) return;
         if (_session.Engine.IsZoneOnly(call))
         {
             // /MM nel CQ WW: la zona è quella dove si trova la nave, la dice lui; si toglie quella messa da qui per il nominativo di casa
             foreach (var (tb, v) in _autoZone.ToList()) if ((tb.Text ?? "") == v) { tb.Text = ""; _autoZone.Remove(tb); }
             return;
         }
-        CtyMatch? m = null;
-        try { m = _cty?.Lookup(call); } catch { }
-        var h = Services?.HistoryFor(call);   // la zona della call history vale più di quella di cty.dat, come negli avvisi
-        if (m == null && h == null) return;
         var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
+        if (!fields.Any(f => f.Kind is "cqzone" or "ituzone")) return;
+        var vals = Services.KnownFor(call, fields);
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
-            if (EntryLine.SendsSociety(fields[i], call))
-            {   // manda la sigla dell'associazione: si toglie la zona proposta mentre si scriveva il nominativo
-                if (IsProposed(_exch[i])) Propose(_exch[i], "");
-                continue;
-            }
-            int z = fields[i].Kind switch { "cqzone" => EntryLine.ProposedZone(call, true, m, h), "ituzone" => EntryLine.ProposedZone(call, false, m, h), _ => 0 };
-            if (z <= 0) continue;
+            if (fields[i].Kind is not ("cqzone" or "ituzone")) continue;
+            // manda la sigla dell'associazione: se non si sa, si toglie almeno la zona proposta mentre si scriveva il nominativo
+            if (vals[i].Length == 0 && !EntryLine.SendsSociety(fields[i], call)) continue;
             var tb = _exch[i];
             var cur = tb.Text ?? "";
             if (cur.Length > 0 && !(_autoZone.TryGetValue(tb, out var prev) && prev == cur)) continue;
-            var v = z.ToString();
-            Propose(tb, v);
+            if (cur.Length > 0 || vals[i].Length > 0) Propose(tb, vals[i]);
         }
     }
 

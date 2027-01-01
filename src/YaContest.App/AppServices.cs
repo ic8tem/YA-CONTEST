@@ -488,7 +488,7 @@ public sealed partial class AppServices : IDisposable
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) return null;
-        var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && !q.IsDupe)
+        var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && q.Counts)
             .SelectMany(q => q.RcvdExch).LastOrDefault(x => x.Length >= 6 && YaContest.Core.Geo.Locator.IsValid(x));
         if (fromLog != null) return fromLog.ToUpperInvariant()[..6];
         if (HistoryFor(call) is { } h)

@@ -946,9 +946,24 @@ public sealed partial class MainWindow : Window
             var h = _s.HeaderForLog(def.Id);
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, def.Id, h);
-            OpenContest(def.Id, file);
+            if (!OpenContest(def.Id, file)) return;
         }
-        catch (Exception ex) { Diagnostics.Write("Nuovo log", ex); Toast("Non riesco a creare il file del log: " + ErrorText.Of(ex)); }
+        catch (Exception ex) { Diagnostics.Write("Nuovo log", ex); Toast("Non riesco a creare il file del log: " + ErrorText.Of(ex)); return; }
+        await CheckMacros();
+    }
+
+    /// <summary>A ogni contest nuovo si controllano i messaggi dei suoi modi, prima di andare in onda.</summary>
+    async Task CheckMacros()
+    {
+        if (_session is not { } s) return;
+        var groups = ContestModes().Select(m => m is Mode.CW ? "CW" : m is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : m is Mode.RTTY or Mode.PSK ? "RTTY" : "").Where(g => g.Length > 0).Distinct().ToList();
+        if (groups.Count == 0) return;   // solo FT8 e simili: i messaggi li manda l'altro programma
+        string Rst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
+        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
+        await w.ShowDialog(this);
+        GuideMacrosSaved();
+        if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1).ShowDialog<bool>(this); GuideMacrosSaved(); }
+        _call.Focus();
     }
 
     static string FreeName(string file)
@@ -2317,13 +2332,15 @@ public sealed partial class MainWindow : Window
     public string Expand(string text) { var q = Candidate(); return Expand(text, q.Call, q.SentNr, q.SentRst); }
 
     /// <summary>Messaggio per un'altra stazione o un altro numero che quelli nei campi: chi aspetta in coda, l'ultimo QSO.</summary>
-    string Expand(string text, string call, int serial, string rst)
+    string Expand(string text, string call, int serial, string rst) => Expand(text, call, serial, rst, _mode);
+
+    string Expand(string text, string call, int serial, string rst, Mode mode)
     {
         var nr = serial.ToString("000");
         // 599 → 5NN; numeri tagliati e NOLZ (001 → 1) solo nel progressivo: zone e altri campi in cifre (CQ WW «5NN 15»).
         // Il rapporto è quello che va nel log, anche cambiato a mano
-        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, serial, _mode, rst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
-        if (_mode == Mode.CW)
+        var exch = _session == null ? "" : EntryLine.SentExchange(_session.Engine, serial, mode, rst, _s.CwCutNumbers, _s.CwSerialLeadingZeros);
+        if (mode == Mode.CW)
         {
             if (!_s.CwSerialLeadingZeros) nr = serial.ToString();
             nr = CutSerial(nr);

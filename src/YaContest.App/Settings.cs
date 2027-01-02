@@ -433,6 +433,12 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
     public bool MapLocatorLabels { get; set; } = true;
     public bool MapBorders { get; set; } = true;
+    /// <summary>Planisferi: giorno, crepuscolo e notte.</summary>
+    public bool MapGrayLine { get; set; } = true;
+    /// <summary>Mappa dei locatori: stazioni degli spot dai 50 MHz in su.</summary>
+    public bool MapSpots { get; set; } = true;
+    /// <summary>Pulsante «Apri il tabellone» nel riquadro del punteggio.</summary>
+    public bool ScoreboardButton { get; set; } = true;
     /// <summary>Larghezze delle colonne scelte trascinando le divisioni, per disposizione automatica.</summary>
     public Dictionary<string, string> AutoLayoutWidths { get; set; } = new();
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare

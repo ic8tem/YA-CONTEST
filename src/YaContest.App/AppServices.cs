@@ -2673,6 +2673,7 @@ public sealed partial class AppServices : IDisposable
         _ticks++;
         MultiOpTick();
         RotorTick();
+        Safe(MapTick);
         if (_ticks % 15 == 0) _w.SpotsPanel.Render(_w.CurrentBand);
         PanFollowRig();
         SsbTick(); RecorderTick(); SelfSpotTick();

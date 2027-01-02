@@ -111,7 +111,7 @@ public sealed partial class MainWindow : Window
     public MainWindow(Settings s)
     {
         _s = s;
-        _map.Bind(s);
+        _map.Bind(s); HookMap();
         MapCanvas.IotaProvider = () => Services?.IotaDb;
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? Lang.Code : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
@@ -440,6 +440,7 @@ public sealed partial class MainWindow : Window
             Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),
             Item("Andamento del rate…", OpenRateWindow, G(Key.R, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
+            Item("Apri il tabellone dei punteggi nel browser", () => OpenScoreboard(null)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
             Item("Log sopra e spettro sotto", ArrangeWithPanadapter),
@@ -1140,7 +1141,7 @@ public sealed partial class MainWindow : Window
         _score.Update(s, Rate(10), Rate(100), (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim(), _s.AllowedHoursScore);
         _multWin?.Fill();
         _rateWin?.Fill();
-        _map.Update(s, _s.Station.Locator);
+        _map.Update(s, _s.Station.Locator); ShowBoardButton();
         _qtc.Refresh(); RefreshQtcButtons();
         RefreshRadio();
         OnCallChanged();

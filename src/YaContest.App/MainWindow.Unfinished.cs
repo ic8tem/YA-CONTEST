@@ -23,19 +23,22 @@ public partial class MainWindow
     bool TodoInstead => _s.UnfinishedList && _session is { Def.IsStationLog: false } && EntryCall.Length >= 3
         && UnfinishedQsos.Instead(_freqKHz, _run, ExchangeTyped(), _sentRstBox.IsFocused || _exch.Any(t => t.IsFocused) || EntryCall.Equals(_esmCall, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>Di chi sono le voci da mostrare: vuoto = il titolare (o il log è di uno solo).</summary>
+    static string TodoOf(ContestSession s) => s.Engine.Group is { } g && !s.Me.Call.Equals(g.Owner, StringComparison.OrdinalIgnoreCase) ? s.Me.Call : "";
+
     void PutAside()
     {
         if (_session is not { } s || Refused() || _txWait) return;
         var q = Candidate();
         var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
-        var u = new UnfinishedQso { TimeUtc = q.TimeUtc, Call = q.Call, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, SentRst = q.SentRst, Note = _pendingNote, Rest = string.Join(" ", Line()?.Unknown.Select(p => p.Text) ?? Array.Empty<string>()), Azimuth = Services?.AntennaAz };
+        var u = new UnfinishedQso { Operator = TodoOf(s), TimeUtc = q.TimeUtc, Call = q.Call, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, SentRst = q.SentRst, Note = _pendingNote, Rest = string.Join(" ", Line()?.Unknown.Select(p => p.Text) ?? Array.Empty<string>()), Azimuth = Services?.AntennaAz };
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (q.Exch(i).Length == 0) continue;
             u.Got[fields[i].Id] = q.Exch(i);
             if (IsProposed(_exch[i])) u.Proposed.Add(fields[i].Id);
         }
-        if (!SaveTodo(UnfinishedQsos.Add(s.Unfinished.Except(UnfinishedQsos.Done(s.Unfinished, u.Call, u.Band, _taken)), u))) return;
+        if (!SaveTodo(UnfinishedQsos.Add(s.Unfinished.Except(UnfinishedQsos.Done(s.Unfinished, u.Call, u.Band, _taken, u.Operator)), u))) return;
         ClearForNewStation();   // il progressivo resta per il prossimo
         _call.Text = ""; _call.Focus();
         Toast($"{u.Call} fra i QSO da finire: il numero resta libero, se richiama ne avrà uno nuovo");
@@ -52,7 +55,7 @@ public partial class MainWindow
     /// <summary>Registrato il QSO con quella stazione su quella banda, non è più da finire.</summary>
     void TodoDone(Qso q, UnfinishedQso? taken)
     {
-        if (_session is not { } s || UnfinishedQsos.Done(s.Unfinished, q.Call, q.Band, taken) is not { Count: > 0 } gone || !SaveTodo(s.Unfinished.Except(gone).ToList())) return;
+        if (_session is not { } s || UnfinishedQsos.Done(s.Unfinished, q.Call, q.Band, taken, TodoOf(s)) is not { Count: > 0 } gone || !SaveTodo(s.Unfinished.Except(gone).ToList())) return;
         if (_todoGoneOf != s) { _todoGone.Clear(); _todoGoneOf = s; }
         _todoGone[q.Id] = gone;
     }
@@ -98,6 +101,7 @@ public partial class MainWindow
     {
         var list = _s.UnfinishedList ? _session?.Unfinished : null;
         _todoDrawn = list;
+        if (_session is { Engine.Group: not null } s) { var op = TodoOf(s); list = list?.Where(u => u.Operator.Equals(op, StringComparison.OrdinalIgnoreCase)).ToList(); }
         _todoBar.Children.Clear();
         _todoBar.IsVisible = list is { Count: > 0 };
         if (list is not { Count: > 0 }) return;
@@ -133,7 +137,7 @@ public partial class MainWindow
             var turn = new MenuItem { Header = $"Gira l'antenna a {az}°" }; turn.Click += (_, _) => Services?.RotateTo(az); menu.Items.Add(turn);
         }
         var del = new MenuItem { Header = "Togli dall'elenco" };
-        del.Click += (_, _) => { if (_session is { } s) SaveTodo(UnfinishedQsos.Remove(s.Unfinished, u.Call, u.Band)); };
+        del.Click += (_, _) => { if (_session is { } s) SaveTodo(UnfinishedQsos.Remove(s.Unfinished, u.Call, u.Band, u.Operator)); };
         menu.Items.Add(del);
         menu.Open(at);
     }

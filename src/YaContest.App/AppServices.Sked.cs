@@ -103,7 +103,7 @@ public sealed partial class AppServices
     List<VhfLinkQso> VhfQsos()
     {
         if (_w.Session is not { } s) return new();
-        lock (s.Log) return s.Log.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
+        lock (s.Log) return s.Mine.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
     }
 
     /// <summary>Correzioni, cancellazioni e QSO delle altre postazioni: il modulo riceve l'elenco intero solo se è cambiato davvero.</summary>

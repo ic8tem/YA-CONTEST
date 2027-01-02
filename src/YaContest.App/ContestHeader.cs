@@ -22,6 +22,8 @@ public sealed class GroupOperator
     public Dictionary<string, string> EdiSections { get; set; } = new();
     /// <summary>Nominativi scritti prima di una correzione: i QSO fatti con quelli sono suoi.</summary>
     public List<string> Was { get; set; } = new();
+    /// <summary>Arrivato con un QSO (dalla rete o da un file) e non ancora dichiarato qui: i suoi dati sono da completare.</summary>
+    public bool Unknown { get; set; }
 }
 
 public sealed class ContestHeader
@@ -72,6 +74,24 @@ public sealed class ContestHeader
         if (!newLog) return;
         OnAir = "";   // un log nuovo lo comincia il titolare
         foreach (var g in Group) g.EdiSections.Clear();
+    }
+
+    /// <summary>I dati per un log vuoto dello stesso contest; <paramref name="call"/> vuoto = lo stesso nominativo.</summary>
+    public ContestHeader ForNewLog(string call)
+    {
+        var h = Clone();
+        if (call.Length > 0) h.Call = call;
+        h.EdiOperators.Clear();   // erano di chi ha fatto i QSO dell'altro log
+        h.OnAir = "";             // un log nuovo lo comincia il titolare
+        return h;
+    }
+
+    /// <summary>Un log nuovo di un altro titolare: se era nel gruppo ne esce, e ci entra quello di prima coi suoi dati.</summary>
+    public void TakeOver(string newOwner, ContestHeader old)
+    {
+        if (Group.RemoveAll(g => g.Call.Equals(newOwner, StringComparison.OrdinalIgnoreCase)) == 0 || old.Call.Length == 0) return;
+        Group.Insert(0, new GroupOperator { Call = old.Call, Locator = old.Locator, Name = old.Name, Email = old.Email, Club = old.Club, PowerW = old.PowerW, Remark = old.EdiRemark });
+        OnAir = "";
     }
 
     public ContestHeader Clone() => JsonSerializer.Deserialize<ContestHeader>(JsonSerializer.Serialize(this))!;

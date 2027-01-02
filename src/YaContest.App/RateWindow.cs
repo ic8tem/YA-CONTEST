@@ -168,8 +168,8 @@ public sealed class RateWindow : Window
     {
         if (t > lastQso) return s.Score.Score;
         if (_scoreCache.TryGetValue(t, out var v)) return v;
-        _shadow ??= new ScoringEngine(s.Def, s.Me, _w.Cty) { BestClockHours = s.Engine.BestClockHours, Hours = s.Engine.Hours, End = s.Engine.End };
-        _shadowLog ??= s.Log.Select(Clone).OrderBy(q => q.TimeUtc).ToList();
+        _shadow ??= s.Engine.Twin();   // con le stesse regole: ore contate, fine della gara, operatori
+        _shadowLog ??= s.Mine.Select(Clone).OrderBy(q => q.TimeUtc).ToList();
         v = _shadow.Score(_shadowLog.Where(q => q.TimeUtc < t).ToList(), s.Qtcs.Where(x => x.TimeUtc < t)).Score;
         _scoreCache[t] = v;
         return v;
@@ -232,9 +232,10 @@ public sealed class RateWindow : Window
         else if (s.Log.Count != _scoreCount) _shadowLog = null;   // QSO aggiunti in coda: le ore già chiuse restano valide
         _scoreGen = s.Score.Generation; _scoreCount = s.Log.Count;
         bool wantScore = _cum.SelectedIndex == 2;
-        var lastQso = s.Log.Count > 0 ? s.Log.Max(q => q.TimeUtc) : now;
+        var mine = s.Mine;   // in un gruppo, solo chi opera adesso
+        var lastQso = mine.Count > 0 ? mine.Max(q => q.TimeUtc) : now;
         var bandOrder = s.Def.Bands.Count > 0 ? s.Def.Bands.Concat(Band.All.Select(b => b.Name)).ToList() : null;
-        var st = RateStats.Compute(s.Log, now, null, dur, s.Score.Score, wantScore ? t => ScoreAt(s, t, lastQso) : null, bandOrder);
+        var st = RateStats.Compute(mine, now, null, dur, s.Score.Score, wantScore ? t => ScoreAt(s, t, lastQso) : null, bandOrder);
 
         _tiles.Children.Clear();
         string When(RateValue r) => r.ToUtc is { } t && r.Qsos > 0 ? $"{r.Qsos} QSO, fino alle {t:HH:mm} del {t:dd/MM}" : "";

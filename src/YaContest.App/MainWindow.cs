@@ -917,6 +917,7 @@ public sealed partial class MainWindow : Window
             return false;
         }
         LogOpened(logLock);
+        var opened = _session; opened.OperatorsChanged += () => OperatorsFound(opened);
         CheckLogVersion(_session);   // prima di scriverci
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         if (!string.Equals(_s.LastLogFile, file, StringComparison.OrdinalIgnoreCase)) { _copyOn = false; _copyFrom = null; }   // lo stesso log riaperto (cty.dat nuovo, dati cambiati) tiene l'elenco
@@ -1010,7 +1011,7 @@ public sealed partial class MainWindow : Window
         if (s.ReadOnly) { if (OpenContest(s.Def.Id, file)) Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
         if (!s.Def.IsStationLog)
         {
-            var old = s.Header; _s.UseContest(s.Def.Id);
+            var old = s.Header; OwnerCorrected(s, old); _s.UseContest(s.Def.Id);
             if (_s.Station.Call.Length > 0) { var h = _s.HeaderForLog(s.Def.Id); if (!WriteHeader(s, h)) { RefreshAll(); return; } file = RenameLog(s, old, h); }   // riaprire adesso riporterebbe i dati di prima
         }
         if (!OpenContest(s.Def.Id, file))
@@ -1055,8 +1056,11 @@ public sealed partial class MainWindow : Window
         if (busy) { Toast("Il log di stazione è aperto in un'altra copia di YA-CONTEST: chiudila e riprova"); return; }
         try
         {
-            int n = new ContestSession(def, _s.Station, _cty, StationLogFile).CopyFromContest(_session), all = _session.Log.Count(q => q.Counts);
-            Toast($"Nel log di stazione: {n} QSO aggiunti" + (all > n ? $", {all - n} c'erano già" : ""));
+            var st = _s.Station;
+            if (_session.Engine.Group != null) { st = new StationInfo(); _s.HeaderFor(def.Id).ApplyTo(st, _s.GeneralStation()); }   // il nominativo del log di stazione, non quello di turno
+            var share = OwnCalls.Share(_session.Engine, _session.Log.Where(q => q.Counts), st.Call);
+            int n = new ContestSession(def, st, _cty, StationLogFile).CopyFromContest(_session), all = share.Qsos.Count;
+            Toast($"Nel log di stazione: {n} QSO aggiunti" + (all > n ? $", {all - n} c'erano già" : "") + (share.Left.Length > 0 ? ". " + share.Left : ""));
         }
         catch (Exception ex) { Diagnostics.Write("Log di stazione", ex); Toast("Copia non riuscita: " + ErrorText.Of(ex)); }
     }
@@ -1196,7 +1200,7 @@ public sealed partial class MainWindow : Window
     int Rate(int n)
     {
         if (_session == null) return 0;
-        var last = _session.Log.Where(q => q.Counts).OrderBy(q => q.TimeUtc).TakeLast(n).ToList();
+        var last = _session.Mine.Where(q => q.Counts).OrderBy(q => q.TimeUtc).TakeLast(n).ToList();
         if (last.Count < 2) return 0;
         var span = (DateTime.UtcNow - last[0].TimeUtc).TotalHours;
         return span <= 0 ? 0 : (int)Math.Round(last.Count / Math.Max(span, 1.0 / 60));
@@ -1875,7 +1879,7 @@ public sealed partial class MainWindow : Window
                 for (int i = 0; i < f.Count && i < q.RcvdExch.Length; i++)
                     if (f[i].Kind == "serial") q.RcvdExch[i] = ScoringEngine.CutNumbers(q.RcvdExch[i]);
             if (_s.MarkUnconfirmedLoc && VhfLocatorField(q.Call) is >= 0 and var li && li < q.RcvdExch.Length)
-                lock (_session.Log) q.LocUnconfirmed = LocatorConfirm.Unconfirmed(IsProposed(_exch[li]) && Line()?.ValueOf(li) == null, q.Call, q.RcvdExch[li], _session.Log);
+                lock (_session.Log) q.LocUnconfirmed = LocatorConfirm.Unconfirmed(IsProposed(_exch[li]) && Line()?.ValueOf(li) == null, q.Call, q.RcvdExch[li], _session.Mine);
             int ri = f.ToList().FindIndex(x => x.Kind == "rst");
             q.RcvdRst = ri >= 0 && ri < q.RcvdExch.Length ? q.RcvdExch[ri] : "";
             var txRst = Line()?.SentRst ?? (_sentRstBox.Text ?? "").Trim();

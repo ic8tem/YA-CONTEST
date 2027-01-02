@@ -273,7 +273,8 @@ public sealed class QLogDatabase
     /// Scrive le righe in una transazione breve. Salta quelle già presenti (stesso nominativo, banda, modo e minuto
     /// d'inizio). Solo INSERT: le righe esistenti di QLog non si toccano mai.
     /// </summary>
-    public QLogResult Insert(IEnumerable<QLogRow> rows, bool backupFirst)
+    /// <param name="byStation">Log di un gruppo: la stessa stazione fatta nello stesso minuto da due operatori sono due QSO.</param>
+    public QLogResult Insert(IEnumerable<QLogRow> rows, bool backupFirst, bool byStation = false)
     {
         var list = rows.Where(r => r.Call.Length > 0).ToList();
         using var c = Open(true);
@@ -285,7 +286,7 @@ public sealed class QLogDatabase
         using var dup = c.CreateCommand();
         dup.Transaction = tx;
         dup.CommandText = "SELECT 1 FROM contacts WHERE callsign = $c AND lower(band) = lower($b) AND upper(mode) = upper($m) " +
-                          "AND strftime('%Y-%m-%d %H:%M', start_time) = strftime('%Y-%m-%d %H:%M', $t) LIMIT 1";
+                          "AND strftime('%Y-%m-%d %H:%M', start_time) = strftime('%Y-%m-%d %H:%M', $t)" + (byStation && Columns.Contains("station_callsign") ? " AND upper(station_callsign) = upper($s)" : "") + " LIMIT 1";
         foreach (var r in list)
         {
             dup.Parameters.Clear();
@@ -293,6 +294,7 @@ public sealed class QLogDatabase
             dup.Parameters.AddWithValue("$b", r.Columns.GetValueOrDefault("band") ?? "");
             dup.Parameters.AddWithValue("$m", r.Columns.GetValueOrDefault("mode") ?? "");
             dup.Parameters.AddWithValue("$t", r.Columns.GetValueOrDefault("start_time") ?? "");
+            if (byStation) dup.Parameters.AddWithValue("$s", r.Columns.GetValueOrDefault("station_callsign") ?? "");
             if (dup.ExecuteScalar() != null) { skipped++; continue; }
             var cols = r.Columns.Where(kv => kv.Value != null && Columns.Contains(kv.Key) && !kv.Key.Equals("id", StringComparison.OrdinalIgnoreCase)).ToList();
             var extra = new SortedDictionary<string, string>(r.Extra, StringComparer.Ordinal);
@@ -344,17 +346,20 @@ public sealed class QLogSender : IDisposable
     QLogDatabase Db() => new(DbPath) { AllowNewerSchema = _s.AllowNewerSchema };
 
     /// <summary>Invia i QSO (UDP: tutti, QLog scarta da sé i doppioni; SQLite: salta quelli già presenti).</summary>
-    public QLogResult Send(IReadOnlyList<Qso> qsos, StationInfo me, AdifOptions o, Func<string, QLogDxcc?>? dxcc, int myDxcc)
+    public QLogResult Send(IReadOnlyList<Qso> qsos, StationInfo me, AdifOptions o, Func<string, QLogDxcc?>? dxcc, int myDxcc) => Send(qsos, _ => (me, myDxcc), o, dxcc, false);
+
+    /// <param name="meOf">La stazione di chi ha fatto il QSO e il suo paese (in un gruppo cambia da un QSO all'altro).</param>
+    public QLogResult Send(IReadOnlyList<Qso> qsos, Func<Qso, (StationInfo Me, int Dxcc)> meOf, AdifOptions o, Func<string, QLogDxcc?>? dxcc, bool group)
     {
         var list = qsos.Where(q => !q.IsDupe && q.Call.Trim().Length > 0).ToList();
         if (_udp != null)
         {
-            foreach (var q in list) _udp.Logged(q, me, o.ContestId, o);
+            foreach (var q in list) _udp.Logged(q, meOf(q).Me, o.ContestId, o, group);
             return new QLogResult(list.Count, 0, null);
         }
         lock (_lock)
         {
-            var r = Db().Insert(list.Select(q => QLogRow.FromQso(q, me, o, dxcc, myDxcc)), _s.Backup && !_backupDone);
+            var r = Db().Insert(list.Select(q => { var (me, mine) = meOf(q); return QLogRow.FromQso(q, me, o, dxcc, mine); }), _s.Backup && !_backupDone, group);
             if (r.BackupPath != null) _backupDone = true;
             return r;
         }

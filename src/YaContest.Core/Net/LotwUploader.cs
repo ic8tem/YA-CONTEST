@@ -57,7 +57,8 @@ public static class LotwUploader
         .Where(l => l.Name.Length > 0).ToList();
 
     /// <summary>ADIF per TQSL: solo quello che LoTW confronta (niente scambi, note o dati dell'operatore).</summary>
-    public static string BuildAdif(string myCall, IEnumerable<Qso> qsos)
+    /// <param name="group">Log di un gruppo: <paramref name="myCall"/> è chi ha fatto i QSO e vale sempre.</param>
+    public static string BuildAdif(string myCall, IEnumerable<Qso> qsos, bool group = false)
     {
         var sb = new StringBuilder("YA-CONTEST LoTW\r\n<ADIF_VER:5>3.1.4 <PROGRAMID:10>YA-CONTEST <EOH>\r\n");
         void F(string n, string v) { if (v.Length > 0) sb.Append('<').Append(n).Append(':').Append(v.Length.ToString(CultureInfo.InvariantCulture)).Append('>').Append(v).Append(' '); }
@@ -70,7 +71,7 @@ public static class LotwUploader
             if (q.FreqKHz > 0) F("FREQ", (q.FreqKHz / 1000).ToString("0.000###", CultureInfo.InvariantCulture));
             F("MODE", mode); F("SUBMODE", sub);
             if (q.PropMode is { } prop and not "SAT") F("PROP_MODE", prop);   // col satellite LoTW vuole anche quale
-            F("STATION_CALLSIGN", (q.Station.Length > 0 ? q.Station : myCall).ToUpperInvariant());
+            F("STATION_CALLSIGN", (q.Station.Length > 0 && !group ? q.Station : myCall).ToUpperInvariant());
             sb.Append("<EOR>\r\n");
         }
         return sb.ToString();
@@ -80,12 +81,12 @@ public static class LotwUploader
     public static string[] Arguments(string location, string adifPath) => new[] { "-d", "-u", "-a", "compliant", "-x", "-l", location, adifPath };
 
     /// <summary>Firma e invia con TQSL. TQSL può chiedere in una sua finestra la password del certificato.</summary>
-    public static async Task<LotwResult> UploadAsync(string tqsl, string location, string myCall, IReadOnlyCollection<Qso> qsos, CancellationToken ct = default)
+    public static async Task<LotwResult> UploadAsync(string tqsl, string location, string myCall, IReadOnlyCollection<Qso> qsos, CancellationToken ct = default, bool group = false)
     {
         var file = Path.Combine(Path.GetTempPath(), $"ya-contest-lotw-{Guid.NewGuid():N}.adi");
         try
         {
-            File.WriteAllText(file, BuildAdif(myCall, qsos), new UTF8Encoding(false));
+            File.WriteAllText(file, BuildAdif(myCall, qsos, group), new UTF8Encoding(false));
             var psi = new ProcessStartInfo(tqsl) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true, RedirectStandardOutput = true };
             foreach (var a in Arguments(location, file)) psi.ArgumentList.Add(a);
             using var p = Process.Start(psi) ?? throw new InvalidOperationException("tqsl non parte");

@@ -17,6 +17,8 @@ public sealed class QslLabelOptions
     public IReadOnlyDictionary<string, string>? Managers { get; set; }
     /// <summary>Riga libera sotto il nominativo della cartolina (es. nome, QTH, locatore).</summary>
     public string CardSubtitle { get; set; } = "";
+    /// <summary>Log di un gruppo: chi ha fatto il QSO. Ogni operatore ha le sue etichette, e il CSV ha la colonna STATION in fondo. Null = un nominativo solo.</summary>
+    public Func<Qso, string>? StationOf { get; set; }
 }
 
 /// <summary>Un'etichetta: un nominativo con fino a N QSO.</summary>
@@ -24,6 +26,8 @@ public sealed class QslLabel
 {
     public string Call { get; set; } = "";
     public string Via { get; set; } = "";
+    /// <summary>Il nominativo della propria stazione; vuoto se il log ne ha uno solo.</summary>
+    public string Station { get; set; } = "";
     public List<Qso> Qsos { get; } = new();
 }
 
@@ -36,15 +40,15 @@ public static class QslLabelWriter
         int per = Math.Max(1, o.QsosPerLabel);
         var res = new List<QslLabel>();
         foreach (var g in qsos.Where(q => !q.IsDupe && q.Call.Length > 0)
-                     .GroupBy(q => q.Call.ToUpperInvariant()).OrderBy(g => g.Key, StringComparer.Ordinal))
+                     .GroupBy(q => (Call: q.Call.ToUpperInvariant(), Station: o.StationOf?.Invoke(q) ?? "")).OrderBy(g => g.Key.Station, StringComparer.Ordinal).ThenBy(g => g.Key.Call, StringComparer.Ordinal))
         {
             string via = "";
-            if (o.Managers != null && o.Managers.TryGetValue(g.Key, out var m) && !string.IsNullOrWhiteSpace(m)
+            if (o.Managers != null && o.Managers.TryGetValue(g.Key.Call, out var m) && !string.IsNullOrWhiteSpace(m)
                 && !m.Trim().Equals("NONE", StringComparison.OrdinalIgnoreCase)) via = m.Trim().ToUpperInvariant();
             var list = g.OrderBy(q => q.TimeUtc).ToList();
             for (int i = 0; i < list.Count; i += per)
             {
-                var l = new QslLabel { Call = g.Key, Via = via };
+                var l = new QslLabel { Call = g.Key.Call, Via = via, Station = g.Key.Station };
                 l.Qsos.AddRange(list.Skip(i).Take(per));
                 res.Add(l);
             }
@@ -68,6 +72,7 @@ public static class QslLabelWriter
         var sb = new StringBuilder();
         var head = new List<string> { "CALL", "VIA", "QSL" };
         for (int i = 1; i <= per; i++) head.AddRange(new[] { $"DATE_{i}", $"UTC_{i}", $"BAND_{i}", $"MODE_{i}", $"RST_{i}" });
+        if (o.StationOf != null) head.Add("STATION");
         sb.Append(string.Join(",", head)).Append("\r\n");
         foreach (var l in Build(qsos, o))
         {
@@ -85,6 +90,7 @@ public static class QslLabelWriter
                 }
                 else row.AddRange(new[] { "", "", "", "", "" });
             }
+            if (o.StationOf != null) row.Add(l.Station);
             sb.Append(string.Join(",", row.Select(Csv))).Append("\r\n");
         }
         return sb.ToString();

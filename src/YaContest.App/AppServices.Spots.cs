@@ -339,7 +339,7 @@ public sealed partial class AppServices
         if (session == null) return null;
         var id = session.FilePath;
         if (id != _workedLog) { _workedLog = id; _worked.Clear(); }
-        lock (session.Log) return session.Log.ToList();
+        lock (session.Log) return session.Mine.ToList();
     }
 
     /// <summary>
@@ -408,7 +408,7 @@ public sealed partial class AppServices
         var session = _w.Session;
         if (f.HideWorked && session != null)
             lock (session.Log)
-                worked = session.Log.Select(q => q.Call.ToUpperInvariant() + "|" + q.Band + "|" + ModeGroup(q.Mode)).ToHashSet();
+                worked = session.Mine.Select(q => q.Call.ToUpperInvariant() + "|" + q.Band + "|" + ModeGroup(q.Mode)).ToHashSet();
         var cur = _w.CurrentMode;
         return (s, status, points) =>
         {

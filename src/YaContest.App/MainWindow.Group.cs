@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using YaContest.Core.Contest;
 
 namespace YaContest.App;
@@ -40,6 +41,8 @@ public partial class MainWindow
         Text("Operatore:");
         Btn(s.Me.Call + " ▾", "Chi opera adesso: ognuno ha i suoi doppi, i suoi punti e il suo file EDI", "YaText", OperatorMenu);
         _toDo = new();
+        if (s.Engine.Group?.Calls.Where(s.Engine.Group.IsUnknown).ToList() is { Count: > 0 } unknown)
+            Btn($"⚠ {string.Join(", ", unknown)}: da completare", "QSO arrivati da un'altra postazione o da un file, di un operatore che qui non è dichiarato.\nSono suoi e non contano per gli altri. Clic: nominativo, locatore e dati per il suo file EDI", "YaMult", _ => OpenGroup());
         if (!group) return;
         if (!_copyOn)
         {
@@ -102,7 +105,9 @@ public partial class MainWindow
         {
             var call = c; var r = s.Engine.Group == null ? s.Score : s.Engine.ScoreOf(call);
             var it = new MenuItem { Header = $"{(call.Equals(s.Me.Call, StringComparison.OrdinalIgnoreCase) ? "● " : "")}{call}   {r.Qsos} QSO   {r.Score:N0} punti" };
-            it.Click += (_, _) => SwitchOperator(call); m.Items.Add(it);
+            if (s.Engine.Group?.IsUnknown(call) == true) { it.Header += "   ⚠ da completare"; it.Click += (_, _) => OpenGroup(); }
+            else it.Click += (_, _) => SwitchOperator(call);
+            m.Items.Add(it);
         }
         m.Items.Add(new Separator());
         var edit = new MenuItem { Header = "Operatori del gruppo…" }; edit.Click += (_, _) => OpenGroup(); m.Items.Add(edit);
@@ -120,7 +125,7 @@ public partial class MainWindow
         _copyOn = false; _copyFrom = null;
         // quello che era nei campi l'aveva sentito l'altro operatore
         var typed = CallText; ClearSerialReservation(); ClearForNewStation(); _call.Text = typed;
-        s.Rescore(); RefreshAll(); UpdateSentInfo(); _call.Focus();
+        s.Rescore(); RefreshAll(); ShowTodo(); UpdateSentInfo(); _call.Focus();
         Toast($"Opera {s.Me.Call}: {s.Score.Qsos} QSO, {s.Score.Score:N0} punti" + (s.Me.Locator.Length > 0 ? $", da {s.Me.Locator}" : ""));
     }
 
@@ -129,7 +134,40 @@ public partial class MainWindow
     {
         if (_session is not { } s || Refused()) return;
         if (s.OwnCalls is not { } rule) { Toast("In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest"); return; }
-        _ = new GroupDialog(_s, s, rule).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Avalonia.Threading.Dispatcher.UIThread.Post(() => { HeaderChanged(); after?.Invoke(); }); });
+        var dlg = new GroupDialog(_s, s, rule);
+        _ = dlg.ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Avalonia.Threading.Dispatcher.UIThread.Post(() => { Corrected(s, dlg.Renamed); HeaderChanged(); after?.Invoke(); }); });
+    }
+
+    /// <summary>Nominativi corretti: i QSO già fatti prendono quello nuovo, qui e sulle altre postazioni.</summary>
+    void Corrected(ContestSession s, Dictionary<string, string> to)
+    {
+        if (!ReferenceEquals(s, _session)) return;
+        try { foreach (var q in s.Reassign(to)) Services?.OnQsoUpdated(q); }
+        catch (Exception ex) { Diagnostics.Write("Nominativo corretto", ex); Toast("Nominativo non corretto nei QSO già fatti: " + ErrorText.Of(ex)); }
+    }
+
+    /// <summary>È cambiato il nominativo del titolare: è una correzione, e i suoi QSO lo seguono. Se quello nuovo è di un altro operatore del
+    /// gruppo il titolare resta com'è, o i QSO dei due si mescolerebbero.</summary>
+    void OwnerCorrected(ContestSession s, ContestHeader? old)
+    {
+        if (s.OwnCalls == null || old is not { Call.Length: > 0 }) return;
+        var now = _s.HeaderForLog(s.Def.Id).Call;
+        if (now.Length == 0 || now.Equals(old.Call, StringComparison.OrdinalIgnoreCase) || OwnCalls.For(s.Def, now) == null) return;
+        var h = _s.HeaderFor(s.Def.Id);
+        if (h.Operator(now) == null) { Corrected(s, new(StringComparer.OrdinalIgnoreCase) { [old.Call] = now }); return; }
+        h.Call = old.Call; h.Locator = old.Locator; _s.UseContest(s.Def.Id); _s.Save();
+        Toast($"{now} è già un operatore del gruppo: il titolare di questo log resta {old.Call}. Per farlo operare usa Operatore");
+    }
+
+    /// <summary>Nel log sono entrati QSO di operatori non dichiarati, o ne sono usciti: lo stesso elenco nei dati del contest, e l'avviso.</summary>
+    void OperatorsFound(ContestSession s)
+    {
+        if (!ReferenceEquals(s, _session) || s.Header is not { } now) return;
+        var h = _s.HeaderFor(s.Def.Id);
+        var fresh = now.Group.Where(g => g.Unknown && h.Operator(g.Call) == null).Select(g => g.Call).ToList();
+        h.Group = now.Clone().Group; _s.Save();
+        // un momento dopo: «log sincronizzato» e «importati» arrivano insieme e lo coprirebbero
+        if (fresh.Count > 0) DispatcherTimer.RunOnce(() => Toast($"QSO di {string.Join(", ", fresh)}, che in questo log non {(fresh.Count == 1 ? "è dichiarato" : "sono dichiarati")}: restano suoi. Completa locatore e dati in Operatori del gruppo"), TimeSpan.FromSeconds(4));
     }
 
     /// <summary>/P nel proprio nominativo, CW o digitale in gruppo, dove il regolamento li vieta. Solo un avviso.</summary>

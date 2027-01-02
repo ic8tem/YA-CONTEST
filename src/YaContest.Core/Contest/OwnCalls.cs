@@ -23,30 +23,49 @@ public sealed class OwnCallRule
     public List<string> GroupNotes { get; set; } = new();
 }
 
-/// <summary>Gli operatori di un log: il titolare (nominativo del log) e gli altri. Un QSO senza operatore, o con uno che non è nel gruppo, è del titolare.</summary>
+/// <summary>Gli operatori di un log: il titolare (nominativo del log) e gli altri. Di chi è un QSO lo dice il QSO: se il suo operatore non è fra
+/// questi resta suo, mai del titolare. Solo un QSO senza operatore è del titolare.</summary>
 public sealed class OperatorGroup
 {
     public string Owner { get; }
     readonly string _ownerLocator;
     readonly Dictionary<string, string> _names = new(StringComparer.OrdinalIgnoreCase), _locators = new(StringComparer.OrdinalIgnoreCase);
 
+    readonly HashSet<string> _unknown;
+
+    /// <param name="unknown">Fra gli altri, quelli arrivati con un QSO (rete, file) e che nessuno ha ancora dichiarato.</param>
     /// <param name="others">Nominativo, locatore (vuoto = quello del log) e nominativi scritti prima di una correzione.</param>
-    public OperatorGroup(string owner, string ownerLocator, IEnumerable<(string Call, string Locator, IEnumerable<string> Was)> others)
+    public OperatorGroup(string owner, string ownerLocator, IEnumerable<(string Call, string Locator, IEnumerable<string> Was)> others, IEnumerable<string>? unknown = null)
     {
-        Owner = owner.Trim().ToUpperInvariant(); _ownerLocator = ownerLocator;
+        _unknown = new(unknown ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+        Owner = owner.Trim().ToUpperInvariant(); _ownerLocator = ownerLocator; _names[Owner] = Owner;
         foreach (var (c, loc, was) in others)
         {
             var call = c.Trim().ToUpperInvariant();
             if (call.Length == 0 || call == Owner || !_locators.TryAdd(call, loc.Trim())) continue;
             _names[call] = call;
-            foreach (var w in was) if (!w.Trim().Equals(Owner, StringComparison.OrdinalIgnoreCase)) _names.TryAdd(w.Trim(), call);
+            foreach (var w in was) _names.TryAdd(w.Trim(), call);
         }
     }
 
     /// <summary>Tutti gli operatori, il titolare per primo.</summary>
     public IReadOnlyList<string> Calls => _locators.Keys.Prepend(Owner).ToList();
-    public string Of(Qso q) => q.Operator.Length > 0 && _names.TryGetValue(q.Operator.Trim(), out var c) ? c : Owner;
+    public string Of(Qso q) => Of(q.Operator);
+    string Of(string op) => op.Trim() is not { Length: > 0 } o ? Owner : _names.TryGetValue(o, out var c) ? c : o.ToUpperInvariant();
+    /// <summary>L'operatore è nell'elenco (o il QSO non ne ha).</summary>
+    public bool Lists(Qso q) => _names.ContainsKey(Of(q));
+    public bool IsUnknown(string op) => _unknown.Contains(op);
     public string LocatorOf(string op) => _locators.TryGetValue(op, out var l) && l.Length > 0 ? l : _ownerLocator;
+}
+
+/// <summary>I QSO che possono uscire con un nominativo solo (un log in rete, una chiave, un file), e quanti restano fuori perché li ha fatti un altro.</summary>
+public sealed record CallShare(string Call, List<Qso> Qsos, List<(string Call, int Qsos)> Out)
+{
+    public const string Why = "un QSO esce solo col nominativo di chi l'ha fatto";
+    /// <summary>Quanti restano fuori, di chi e perché; vuoto se non ne resta nessuno.</summary>
+    public string Left => Out.Count == 0 ? "" : $"{(Out.Sum(o => o.Qsos) is var n && n == 1 ? "Resta fuori 1 QSO" : $"Restano fuori {n} QSO")} ({string.Join(", ", Out.Select(o => $"{o.Qsos} di {o.Call}"))}): {Why}.";
+    /// <summary>Avviso per i QSO di <paramref name="op"/> che non partono, uno per uno, mentre si opera.</summary>
+    public static string Live(string service, string op, string of) => $"{service}: i QSO di {op} non partono, qui vanno solo quelli di {of} ({Why}).";
 }
 
 /// <summary>Una stazione collegata da un altro operatore e ancora da fare. Non è un QSO: entra nel log solo quando lo si fa.</summary>
@@ -54,6 +73,30 @@ public sealed record StationToDo(string Call, string Locator, DateTime TimeUtc);
 
 public static class OwnCalls
 {
+    /// <summary>
+    /// QSO di un file da importare: scrive in ognuno chi l'ha fatto, cioè il nominativo usato in aria (STATION_CALLSIGN, intestazione del
+    /// Cabrillo). L'operatore del file vale se è uno di <paramref name="calls"/> o se non c'è altro. «IC8AAA/P» è IC8AAA.
+    /// </summary>
+    /// <param name="calls">Gli operatori di questo log, il titolare per primo.</param>
+    public static void Sign(IEnumerable<Qso> qsos, string fileCall, IReadOnlyList<string> calls)
+    {
+        static string Base(string c) => c.Trim().ToUpperInvariant() is var u && u.LastIndexOf('/') is var i && i >= 3 && u.Length - i <= 3 ? u[..i] : u;
+        string? Known(string c) => calls.FirstOrDefault(k => Base(k) == Base(c));
+        foreach (var q in qsos)
+        {
+            var op = q.Station.Trim().Length > 0 ? q.Station : Known(q.Operator) ?? (fileCall.Trim().Length > 0 ? fileCall : q.Operator);
+            q.Operator = op.Trim().Length == 0 ? calls[0] : Known(op) ?? op.Trim().ToUpperInvariant();
+        }
+    }
+
+    /// <summary>I QSO del log fatti col nominativo <paramref name="call"/>; se il log non è di un gruppo, tutti.</summary>
+    public static CallShare Share(ScoringEngine e, IEnumerable<Qso> log, string call)
+    {
+        if (e.Group == null) return new(call, log.ToList(), new());
+        var all = log.ToLookup(e.OperatorOf, StringComparer.OrdinalIgnoreCase);
+        return new(call, all[call].ToList(), e.Group.Calls.Where(c => !c.Equals(call, StringComparison.OrdinalIgnoreCase) && all.Contains(c)).Select(c => (c, all[c].Count())).ToList());
+    }
+
     /// <summary>La regola, se vale per il nominativo di questo log; null dove la definizione non la dice o il nominativo è di sezione.</summary>
     public static OwnCallRule? For(ContestDefinition def, string logCall) => def.Rules?.OwnCalls is { } r
         && !(r.ClubCall.Length > 0 && System.Text.RegularExpressions.Regex.IsMatch(logCall.Trim(), r.ClubCall, System.Text.RegularExpressions.RegexOptions.IgnoreCase)) ? r : null;

@@ -36,10 +36,13 @@ public sealed partial class AppServices
             var c = Category();
             // contest con log EDI: la categoria è la sezione scelta
             if (IsEdi(s.Def) && s.Def.Rules?.Categories.FirstOrDefault(r => r.Id == _s.EdiSectionFor(s.Def.Id)) is { } sec) c = CategoryAdvisor.FromRule(sec, c);
-            return CategoryAdvisor.Build(s.Engine, s.Log.ToList(), s.Qtcs.ToList(), c);
+            return CategoryAdvisor.Build(OwnEngine(s), s.LogOf(_s.Station.Call), s.Qtcs.ToList(), c);
         }
         catch (Exception ex) { Diagnostics.Write("Quale categoria", ex); return null; }
     }
+
+    /// <summary>Il motore per il log di chi opera adesso: in un gruppo solo i suoi QSO.</summary>
+    ScoringEngine OwnEngine(ContestSession s) => s.Engine.Group == null ? s.Engine : s.Engine.Alone(_s.Station);
 
     /// <summary>L'operatore passa a un'altra categoria: cambia banda e modo (e la sezione EDI) nei dati di questo contest.</summary>
     public void SwitchCategory(CategoryOption o, Action after)
@@ -89,18 +92,20 @@ public sealed partial class AppServices
     public CabrilloPackage? BuildCabrillo()
     {
         if (_w.Session is not { } s) return null;
-        var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
+        var share = OwnCalls.Share(s.Engine, s.Log, _s.Station.Call);   // un Cabrillo ha un nominativo solo
+        var log = share.Qsos.OrderBy(q => q.TimeUtc).ToList();
         var o = CabrilloOptionsFor(s);
         var rep = _s.CategoryCheck ? CategoryReportFor(s) : null;
         if (rep != null) o.ClaimedScore = rep.Current.Score;
         var period = ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
         List<EdiFinding> f;
-        try { f = CabrilloCheck.Check(s.Engine, _s.Station, log, o, RulesCategory(s), period, s.Qtcs); }
+        try { f = CabrilloCheck.Check(OwnEngine(s), _s.Station, log, o, RulesCategory(s), period, s.Qtcs); }
         catch (Exception ex)
         {
             Diagnostics.Write("Controllo Cabrillo", ex);   // il controllo non deve impedire di salvare
             f = new() { new EdiFinding(EdiSeverity.Warning, "", null, "", "Controllo non riuscito: " + ErrorText.Of(ex)) };
         }
+        if (share.Left.Length > 0) f.Insert(0, new EdiFinding(EdiSeverity.Warning, "", null, "", share.Left + " Passa all'altro operatore per fare il suo file"));
         return new CabrilloPackage
         {
             Title = $"{s.Def.Name} — {_s.Station.Call}", Category = _s.Category,
@@ -114,7 +119,7 @@ public sealed partial class AppServices
     public async Task<bool> SaveCabrilloAsync(CabrilloPackage p, Avalonia.Platform.Storage.IStorageProvider from)
     {
         if (!await SaveText(p.FileName, "Cabrillo", "*.log;*.cbr", p.Text, from)) return false;
-        if (_w.Session is { } s && s.Log.Any(q => q.Counts && !s.IsSent("lotw", q)))
+        if (_w.Session is { } s && s.Log.Any(q => q.Counts && s.Engine.IsMine(q) && !s.IsSent("lotw", q)))
             _w.Toast("Cabrillo salvato. I QSO per LoTW e QRZ: File › Invia i QSO a LoTW e QRZ");
         return true;
     }

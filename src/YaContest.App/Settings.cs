@@ -500,6 +500,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool QrzLogbookUpload { get; set; }
     public bool QrzAllContests { get; set; }
     public string QrzLogbookKey { get; set; } = "";
+    /// <summary>In un gruppo (IAC) ogni operatore ha il suo logbook QRZ: le chiavi degli altri; quella sopra è del titolare. Mai nel log.</summary>
+    public List<OperatorQrz> QrzOperators { get; set; } = new();
     /// <summary>LoTW: Station Location di TQSL usata per l'invio e percorso di tqsl (vuoto = quello di serie).</summary>
     public string LotwStation { get; set; } = "";
     public string LotwTqslPath { get; set; } = "";
@@ -693,6 +695,13 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         for (int i = 1; i <= 12; i++)
             if (!Voice.ContainsKey($"F{i}")) Voice[$"F{i}"] = new VoiceMessage { Label = labels[i - 1] };
     }
+}
+
+/// <summary>La chiave del logbook QRZ di un operatore di un gruppo.</summary>
+public sealed class OperatorQrz
+{
+    public string Call { get; set; } = "";
+    public string LogbookKey { get; set; } = "";
 }
 
 public sealed class VoiceMessage

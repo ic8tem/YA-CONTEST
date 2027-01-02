@@ -168,7 +168,7 @@ public sealed class ScorePanel : UserControl
         var multIds = s.Def.Mults.Select(m => m.Id).Distinct().ToList();
         // dai 50 MHz in su: media dei punti per QSO e media reale dei km (solo distanza, senza moltiplicatori né bonus)
         bool avg = r.ByBand.Any(b => ContestPicker.VhfBands.Contains(b.Band));
-        var valid = s.Log.Where(q => q.Counts && q.DistanceKm > 0).ToList();
+        var valid = s.Mine.Where(q => q.Counts && q.DistanceKm > 0).ToList();
         string AvgKm(IEnumerable<Qso> qs) { var l = qs.ToList(); return l.Count == 0 ? "" : (l.Sum(q => q.DistanceKm) / l.Count).ToString("N0"); }
         string AvgPt(long pts, int n) => n == 0 ? "" : ((double)pts / n).ToString("N1");
         int avgCol = 3 + multIds.Count;

@@ -122,9 +122,7 @@ public partial class MainWindow
         if (_session is not { } s) return false;
         try
         {
-            var h = s.Header?.Clone() ?? _s.HeaderForLog(s.Def.Id).Clone();
-            if (call.Length > 0) h.Call = call;
-            h.EdiOperators.Clear();   // erano di chi ha fatto i QSO dell'altro log
+            var h = (s.Header ?? _s.HeaderForLog(s.Def.Id)).ForNewLog(s.OwnCalls == null ? call : "");   // dove ognuno usa il suo nominativo resta il proprio
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(s.Def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, s.Def.Id, h);
             if (!OpenContest(s.Def.Id, file)) return false;   // l'avviso l'ha già dato lui

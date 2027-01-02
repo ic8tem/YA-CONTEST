@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using YaContest.Core.Contest;
 using YaContest.Core.Export;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
@@ -24,6 +25,12 @@ public sealed class SendLogWindow : Window
     readonly Button _go = new() { Content = "Invia", Width = 110 }, _close = new() { Content = "Chiudi", Width = 110 };
     List<LotwLocation> _locs = new();
     CancellationTokenSource? _cts;
+    /// <summary>In un gruppo, chi opera adesso se non è il titolare: la chiave QRZ è la sua.</summary>
+    string? Guest => _ses.Engine.Group is { } g && !g.Owner.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase) ? _ses.Me.Call : null;
+
+    /// <summary>In un gruppo, di chi altro è questa chiave; null se va bene per chi opera adesso.</summary>
+    string? KeyOwner(string key) => _ses.Engine.Group is not { } g || key.Length == 0 ? null : Guest != null && key == _s.QrzLogbookKey ? g.Owner
+        : _s.QrzOperators.FirstOrDefault(o => o.LogbookKey == key && !o.Call.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase))?.Call;
 
     public SendLogWindow(ContestSession ses, Settings s)
     {
@@ -31,7 +38,8 @@ public sealed class SendLogWindow : Window
         Title = $"Invia i QSO a LoTW e QRZ — {ses.Def.Name}"; Width = 640; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         _tqsl.Text = s.LotwTqslPath; _tqsl.Watermark = LotwUploader.FindTqsl() ?? "TQSL non trovato: indica tqsl";
-        _key.Text = s.QrzLogbookKey;
+        _key.Text = Guest is { } op ? s.QrzOperators.FirstOrDefault(o => o.Call.Equals(op, StringComparison.OrdinalIgnoreCase))?.LogbookKey ?? "" : s.QrzLogbookKey;
+        if (_ses.Engine.Group != null) { Title += " — " + ses.Me.Call; _key.Watermark = $"la chiave del logbook di {ses.Me.Call}"; }
         _locs = LotwUploader.Locations();
         _loc.ItemsSource = _locs.Select(l => $"{l.Name} ({l.Call})").ToList();
         int i = _locs.FindIndex(l => l.Name == s.LotwStation && SameCall(l)); if (i < 0) i = _locs.FindIndex(SameCall);
@@ -40,6 +48,10 @@ public sealed class SendLogWindow : Window
         var g = new StackPanel { Margin = new Thickness(18), Spacing = 8 };
         Control Line(string label, Control c) { var t = Ui.Text(label, 12); t.Width = 170; t.VerticalAlignment = VerticalAlignment.Center; return new StackPanel { Orientation = Orientation.Horizontal, Children = { t, c } }; }
         TextBlock Note(string t) { var x = Ui.Text(t, 11, false, "YaMuted"); x.TextWrapping = TextWrapping.Wrap; return x; }
+        if (OwnCalls.Share(ses.Engine, ses.Log.Where(q => q.Counts), ses.Me.Call).Left is { Length: > 0 } left)
+        {
+            var t = Ui.Text($"Qui partono i QSO di {ses.Me.Call}. {left} Per mandarli passa a quell'operatore e riapri questa finestra.", 12); t.TextWrapping = TextWrapping.Wrap; g.Children.Add(t);
+        }
         g.Children.Add(_lotw); g.Children.Add(Line("Station Location di TQSL", _loc)); g.Children.Add(Line("Programma tqsl", _tqsl));
         g.Children.Add(Note("LoTW passa da TQSL dell'ARRL, che deve essere installato e avere il tuo certificato: se il certificato ha una password la chiede TQSL, qui non si scrive."));
         g.Children.Add(_lotwRes);
@@ -56,7 +68,7 @@ public sealed class SendLogWindow : Window
         Closing += (_, _) => _cts?.Cancel();
         Counts();
         _lotw.IsChecked = Todo("lotw").Count > 0 && _loc.SelectedIndex >= 0 && LotwUploader.FindTqsl(_tqsl.Text) != null;
-        _qrz.IsChecked = Todo("qrz").Count > 0 && s.QrzLogbookKey.Length > 0;
+        _qrz.IsChecked = Todo("qrz").Count > 0 && _key.Text!.Length > 0;
         if (_locs.Count > 0 && _loc.SelectedIndex < 0) _lotwRes.Text = $"Nessuna Station Location di TQSL è per {ses.Me.Call}: creala in TQSL, o scegline una sopra.";
         Ready();
     }
@@ -75,7 +87,10 @@ public sealed class SendLogWindow : Window
 
     async Task SendAsync()
     {
-        _s.LotwTqslPath = (_tqsl.Text ?? "").Trim(); _s.QrzLogbookKey = (_key.Text ?? "").Trim();
+        _s.LotwTqslPath = (_tqsl.Text ?? "").Trim(); var key = (_key.Text ?? "").Trim();
+        if (KeyOwner(key) != null) { }   // la chiave di un altro: non si tiene, e QRZ non parte
+        else if (Guest is not { } op) _s.QrzLogbookKey = key;
+        else { _s.QrzOperators.RemoveAll(o => o.Call.Equals(op, StringComparison.OrdinalIgnoreCase)); if (key.Length > 0) _s.QrzOperators.Add(new OperatorQrz { Call = op, LogbookKey = key }); }
         if (_loc.SelectedIndex >= 0) _s.LotwStation = _locs[_loc.SelectedIndex].Name;
         _s.Save();
         var cts = _cts = new CancellationTokenSource(); _close.Content = "Ferma"; Ready();
@@ -97,7 +112,7 @@ public sealed class SendLogWindow : Window
         _lotwRes.Text = $"LoTW: TQSL firma e invia {list.Count} QSO…";
         try
         {
-            var r = await LotwUploader.UploadAsync(tqsl, _locs[_loc.SelectedIndex].Name, _ses.Me.Call, list, ct);
+            var r = await LotwUploader.UploadAsync(tqsl, _locs[_loc.SelectedIndex].Name, _ses.Me.Call, list, ct, _ses.Engine.Group != null);
             if (r.Uploaded) _ses.MarkSent("lotw", list);
             else Diagnostics.Write("LoTW", new Exception(r.Output));
             _lotwRes.Text = (r.Uploaded ? $"✓ LoTW, {list.Count} QSO: " : "⚠ LoTW: ") + r.Message;
@@ -110,11 +125,14 @@ public sealed class SendLogWindow : Window
     {
         var list = Todo("qrz");
         if (list.Count == 0) { _qrzRes.Text = "QRZ: nessun QSO da inviare"; return; }
+        var key = (_key.Text ?? "").Trim();
+        if (Guest is { } op && key.Length == 0) { _qrzRes.Text = $"⚠ QRZ: scrivi la chiave del logbook di {op}"; return; }
+        if (KeyOwner(key) is { } other) { _qrzRes.Text = $"⚠ QRZ: questa chiave è del logbook di {other}, i QSO sono di {_ses.Me.Call}: non invio"; return; }
         var ok = new List<Qso>();
         void Mark() { if (ok.Count == 0) return; _ses.MarkSent("qrz", ok); ok.Clear(); }
         try
         {
-            using var c = new QrzLogbookClient { ApiKey = _s.QrzLogbookKey, AdifOptions = _ses.AdifOptions(AppServices.Version) };
+            using var c = new QrzLogbookClient { ApiKey = key, AdifOptions = _ses.AdifOptions(AppServices.Version) };
             if (TestQrzUrl != null) { c.Url = TestQrzUrl; c.UploadDelay = TimeSpan.Zero; }
             // Progress riporta sul thread della finestra, nell'ordine
             var sum = await c.UploadAsync(_ses.Me, list, new Progress<QrzUploadProgress>(p =>

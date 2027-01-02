@@ -91,25 +91,33 @@ public sealed class QsoRouter : IDisposable
         return AdifWriter.Write(st, o, new[] { q });
     }
 
+    /// <summary>In un gruppo una via col nominativo di un altro non manda il QSO: uscirebbe sotto chi non l'ha fatto.</summary>
+    static bool Foreign(QsoRoute r, StationInfo me) => r.StationCall.Trim().Length > 0 && !r.StationCall.Trim().Equals(me.Call, StringComparison.OrdinalIgnoreCase);
+    /// <summary>Le vie che in un gruppo non mandano i QSO di <paramref name="me"/>.</summary>
+    public IEnumerable<QsoRoute> NotFor(StationInfo me) => _routes.Select(x => x.Route).Where(r => Foreign(r, me));
+
     void SendTo(List<IPEndPoint> eps, byte[] b)
     {
         foreach (var ep in eps) { try { _udp.Send(b, b.Length, ep); } catch { } }
     }
 
-    public void Logged(Qso q, StationInfo me, string contestName, AdifOptions adif)
+    /// <param name="me">La stazione di chi ha fatto il QSO.</param>
+    /// <param name="group">Log di un gruppo: il nominativo della via non prende il posto di quello di chi ha fatto il QSO.</param>
+    public void Logged(Qso q, StationInfo me, string contestName, AdifOptions adif, bool group = false)
     {
         if (q.IsDupe) return;
-        foreach (var (r, eps) in _routes) SendTo(eps, Build(r, q, me, contestName, adif));
+        foreach (var (r, eps) in _routes.Where(x => !group || !Foreign(x.Route, me))) SendTo(eps, Build(r, q, me, contestName, adif));
     }
 
     /// <summary>QSO corretto: solo le vie N1MM (contactreplace, preceduto dal delete come fa N1MM).</summary>
-    public void Updated(Qso q, StationInfo me, string contestName)
+    public void Updated(Qso q, StationInfo me, string contestName, bool group = false)
     {
-        foreach (var (r, eps) in _routes.Where(x => x.Route.Format == "n1mm"))
+        foreach (var (r, eps) in _routes.Where(x => x.Route.Format == "n1mm" ))
         {
             var c = N1mmContact.FromQso(q, r.StationCall.Trim().Length > 0 ? r.StationCall.Trim().ToUpperInvariant() : me.Call, contestName);
             var n = new N1mmBroadcaster();
             SendTo(eps, Encoding.UTF8.GetBytes(n.BuildContactDelete(c)));
+            if (group && Foreign(r, me)) continue;   // passato a un altro operatore: lì non ci deve più essere
             SendTo(eps, Encoding.UTF8.GetBytes(n.BuildContactReplace(c)));
         }
     }

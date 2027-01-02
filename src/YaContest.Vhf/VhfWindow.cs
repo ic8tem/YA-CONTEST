@@ -69,6 +69,7 @@ public sealed class VhfWindow : Window
         _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
         _dem.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Terreno", m, true);
         _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
+        _dem.Loaded += () => Dispatcher.UIThread.Post(RenderWindows);
 
         _chatList.ItemsSource = _chat;
         var connect = new Button { Content = "Collega ON4KST" };
@@ -452,7 +453,7 @@ public sealed class VhfWindow : Window
     {
         if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return new();
         var o = new ScatterOptions { CorridorKm = _s.CorridorKm, K = _s.KFactor, MyAntM = _s.AntennaM };
-        o.LineOfSight = (st, pl, alt) => _dem.LineOfSight(st, st.Equals(Geo.FromLocator(_link.Hello.MyLoc)) ? _s.AntennaM : 10, pl, alt, _s.KFactor);
+        o.LineOfSight = (st, pl, alt) => _dem.LineOfSight(st, st.Equals(Geo.FromLocator(_link.Hello.MyLoc)) ? _s.AntennaM : 10, pl, alt, _s.KFactor, wait: false);
         return Scatter.Windows(Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator), _planes, DateTime.UtcNow, o);
     }
 

@@ -22,7 +22,7 @@ public class EntrySlotTests
         _codeAsks _codeText _codeBtns _codeBar _codeId _codeAt
         _find _findInfo _findClose _findBar _search _found _findTimer _toPublish _publishing _addWin _addItem
         _paper _rigNow _paperKHz _paperFile _paperTold _paperBar _paperBox _paperDate _paperNrLabel _paperTime _paperNr _paperItem
-        _followWait _wpmSet _netLine _firstLog _practiceBanner _rules _logRules _refLists
+        _followWait _wpmSet _netLine _firstLog _practiceBanner _rules _logRules _refLists _saidStation _voicesSaid
         """;
 
     static string AppDir => Path.Combine(ContestRoundsTests.Root(), "src", "YaContest.App");

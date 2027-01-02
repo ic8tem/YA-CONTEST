@@ -46,6 +46,8 @@ public sealed partial class MacroDialog
         Row("Registrazione guidata", p);
     }
 
+    internal static string StationVoiceNote(Settings s) => $"Il file è copiato per la stazione {s.VoiceCall} e vale solo con lei, subito. Il nome scritto nel messaggio resta quello delle altre stazioni.";
+
     void ApplyVoiceRows()
     {
         if (_sayNumber != null) _s.VoiceNumber = _sayNumber.IsChecked == true;

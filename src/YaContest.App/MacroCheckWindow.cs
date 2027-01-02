@@ -148,8 +148,8 @@ public sealed class MacroCheckWindow : Window
     bool HasLetter(char c)
     {
         static bool In(string dir, char x) => File.Exists(Path.Combine(dir, YaContest.Core.Audio.VoiceLetters.FileName(x)));
-        var own = _s.VoiceFolderNow;
-        return In(AppServices.VoiceDir, c) || own.Length > 0 && YaContest.Core.Audio.VoiceLetters.All.Where(x => !char.IsDigit(c) || char.IsDigit(x)).All(x => In(own, x));
+        return In(AppServices.VoiceDir, c) || (_s.StationVoiceNow?.LetterFolders ?? new List<string> { _s.VoiceFolderNow })
+            .Any(own => own.Length > 0 && YaContest.Core.Audio.VoiceLetters.All.Where(x => !char.IsDigit(c) || char.IsDigit(x)).All(x => In(own, x)));
     }
 
     Control VoicePage()
@@ -160,7 +160,7 @@ public sealed class MacroCheckWindow : Window
         foreach (var (i, row) in Keys())
         {
             var v = _s.VoiceFor(i) ?? new VoiceMessage();
-            var file = _s.VoicePath(i);   // con la voce di chi opera, se c'è
+            var (file, other) = _s.VoiceFileOf(i);   // con la voce di chi opera, se c'è
             Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(v.Label, 12));
             var name = Ui.Text(file.Length > 0 ? Path.GetFileName(file) : v.Composed ? "voce composta" : i == EsmFlow.LocKey ? "— (lo chiedi tu a voce)" : "—", 13, false, file.Length > 0 || v.Composed ? "YaText" : "YaMuted");
             name.TextTrimming = TextTrimming.CharacterEllipsis; Put(g, row, 2, name);
@@ -176,6 +176,10 @@ public sealed class MacroCheckWindow : Window
                 Put(g, row, 3, play);
             }
             if (i <= 12 && file.Length == 0 && !v.Composed) none++;
+            if (other.Length > 0)
+            {   // la voce di un'altra stazione: il tasto non parte
+                var o = Ui.Text($"è la voce di {other}: non parte", 12, true, "YaMult1"); o.TextWrapping = TextWrapping.Wrap; Put(g, row, 4, o); _checks.Add(("SSB", () => MacroProblem.FileMissing)); continue;
+            }
             if (p != MacroProblem.None) { var w = Ui.Text(Say(p), 12, true, "YaMult1"); w.TextWrapping = TextWrapping.Wrap; Put(g, row, 4, w); _checks.Add(("SSB", () => p)); }
         }
         var sp = new StackPanel(); sp.Children.Add(g);

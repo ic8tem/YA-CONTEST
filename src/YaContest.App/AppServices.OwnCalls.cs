@@ -15,6 +15,9 @@ public sealed partial class AppServices
     /// <summary>La stazione di chi ha fatto il QSO.</summary>
     StationInfo StationFor(ContestSession s, Qso q) => s.Engine.Group == null ? _s.Station : StationOf(s, s.Engine.OperatorOf(q));
 
+    /// <summary>Una via col nominativo di un altro non manda il QSO: in un gruppo, e se quel nominativo è di un'altra stazione di questo PC.</summary>
+    bool OnlyMine(ContestSession s, StationInfo me) => s.Engine.Group != null || _s.ManyStations && _router?.NotFor(me).Any(v => _s.Stations.Match(v.StationCall) != null && !StationBook.Same(v.StationCall, me.Call)) == true;
+
     /// <summary>Nominativi corretti qui (vecchio → nuovo), da mandare alle altre postazioni prima dei QSO cambiati. Dopo il collegamento riparte: si aspetta che sia partito.</summary>
     public void SendCorrection(ContestSession s, IReadOnlyDictionary<string, string> to)
     {
@@ -47,7 +50,12 @@ public sealed partial class AppServices
     /// può già operare un altro, o essere aperto un altro log. Log = il nominativo del log sul servizio, null = quello del collegamento.</summary>
     void EnqueueFor(SendQueue<(Qso Q, StationInfo Me, string? Log)> queue, ContestSession s, Qso q, string service, string of)
     {
-        if (s.Engine.Group == null) { queue.Enqueue((q, _s.Station.Copy(), null)); return; }
+        if (s.Engine.Group == null)
+        {
+            // un conto di un altro nominativo non riceve niente, neanche con una stazione sola
+            if (StationBook.Mine(of, _s.Station.Call)) queue.Enqueue((q, _s.Station.Copy(), null)); else LeftOut(service, _s.Station.Call, of);
+            return;
+        }
         var op = s.Engine.OperatorOf(q);
         if (op.Equals(of, StringComparison.OrdinalIgnoreCase)) queue.Enqueue((q, StationOf(s, op), of));
         else LeftOut(service, op, of);

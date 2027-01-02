@@ -68,7 +68,7 @@ public sealed partial class AppServices
             _w.Toast("IP-TRX-CTRL: non abbinato. Impostazioni › Radio › IP-TRX-CTRL: scrivi il numero mostrato dal server e premi «Abbina»");
             return null;
         }
-        var call = _s.GeneralCall.Length > 0 ? _s.GeneralCall : _s.Station.Call;
+        var call = _s.ManyStations ? _s.Stations.First : _s.GeneralCall.Length > 0 ? _s.GeneralCall : _s.Station.Call;
         var c = new IpTrxClient(new IpTrxClientSettings
         {
             Host = _s.RemoteHost.Trim(), ControlPort = _s.RemoteControlPort, AudioPort = _s.RemoteAudioPort, MasterKey = key,

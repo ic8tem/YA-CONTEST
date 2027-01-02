@@ -30,6 +30,11 @@ public sealed partial class MainWindow
             Diagnostics.Write("Messaggi: " + lost, null);
             await new NoticeDialog("Messaggi non letti", lost).ShowDialog(this);
         }
+        if (Settings.StationsProblem() is { } list)
+        {
+            Diagnostics.Write("Stazioni: " + list, null);
+            await new NoticeDialog("Elenco delle stazioni non letto", list).ShowDialog(this);
+        }
         if (_s.SecretsProblem() is { } keys) { _s.Save(); await new NoticeDialog("Password da riscrivere", keys).ShowDialog(this); }
         await TellProfileMove();
         if (await TrialAtStart()) return;

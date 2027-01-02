@@ -2,6 +2,7 @@
 // Messaggi in uso: quelli generali stanno in impostazioni.json come sempre; le serie dei contest e i profili degli operatori in
 // messaggi.json. Così una versione 0.9.x, che non li conosce, non li cancella e ritrova i messaggi generali come li ha lasciati.
 using System.Text.Json.Serialization;
+using YaContest.Core.Audio;
 using YaContest.Core.Contest;
 using YaContest.Core.Data;
 
@@ -49,17 +50,25 @@ public sealed partial class Settings
     public MessagePick Pick(string group, int k, bool run) => MessageChoice.Text($"{group}.F{k}", run, Macros, Messages.Contest(InUse.Contest), ProfileNow);
     public string MacroFor(string group, int k, bool run) => Pick(group, k, run).Text;
     /// <summary>Numero del tasto vocale in uso (oltre 100 = versione S&amp;P), per <see cref="VoiceFor"/> e PlayVoice.</summary>
-    public int VoiceKey(int k, bool run) => MessageChoice.VoiceKey(MacroSeries.VoiceName(k), run, Voice, Messages.Contest(InUse.Contest)) == MacroSeries.VoiceName(k) ? k : k + MacroSeries.SpVoice;
+    public int VoiceKey(int k, bool run)
+    {
+        var name = MacroSeries.VoiceName(k); var c = Messages.Contest(InUse.Contest);
+        return (StationVoiceNow is { Own: true } st ? st.Key(name, run, Voice, c) : MessageChoice.VoiceKey(name, run, Voice, c)) == name ? k : k + MacroSeries.SpVoice;
+    }
     public VoiceMessage? VoiceFor(int k) => VoicePick(k).Message;
-    public (MessageSource From, VoiceMessage? Message) VoicePick(int k) => MessageChoice.Voice(MacroSeries.VoiceName(k), Voice, Messages.Contest(InUse.Contest));
+    public (MessageSource From, VoiceMessage? Message) VoicePick(int k) => StationVoiceNow is { Own: true } st
+        ? st.Pick(MacroSeries.VoiceName(k), Voice, Messages.Contest(InUse.Contest)) : MessageChoice.Voice(MacroSeries.VoiceName(k), Voice, Messages.Contest(InUse.Contest));
 
     /// <summary>Cartella con la voce dell'operatore; "" = nessuna.</summary>
     [JsonIgnore] public string VoiceFolderNow => OperatorVoice.Folder(ProfileNow?.VoiceFolder, WavDir);
     /// <summary>File WAV del tasto vocale, per esteso, con la voce di chi opera se c'è; "" se non ne ha.</summary>
-    public string VoicePath(int k)
+    public string VoicePath(int k) => VoiceFileOf(k).Path;
+    /// <summary>Lo stesso, e di chi è se è di un'altra stazione: allora non si trasmette.</summary>
+    public VoiceFile VoiceFileOf(int k)
     {
+        if (StationVoiceNow is { } st) return st.File(MacroSeries.VoiceName(k), Voice, Messages.Contest(InUse.Contest), WavFile);
         var v = VoiceFor(k);
-        return OperatorVoice.File(WavFile((v?.WavPath ?? "").Trim()), MacroSeries.VoiceName(k), v?.Composed == true, VoiceFolderNow, File.Exists);
+        return new(OperatorVoice.File(WavFile((v?.WavPath ?? "").Trim()), MacroSeries.VoiceName(k), v?.Composed == true, VoiceFolderNow, File.Exists));
     }
 
     // ------------------------------------------------------------------ che cosa c'è scritto in una serie (anche se adesso non si usa)

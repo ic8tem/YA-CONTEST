@@ -13,13 +13,17 @@ public sealed partial class AppServices
     /// <summary>Cartella con la voce di chi opera, per esteso; "" = la voce di tutti.</summary>
     string VoiceFolderNow => _s.VoiceFolderNow;
     /// <summary>Cartella delle lettere e delle cifre con cui dire questo testo.</summary>
-    string LettersDir(string text) => OperatorVoice.LettersDir(text, VoiceFolderNow, VoiceDir, File.Exists);
+    string LettersDir(string text) => _s.StationVoiceNow is { } st ? st.LettersDir(text, VoiceDir) : OperatorVoice.LettersDir(text, VoiceFolderNow, VoiceDir, File.Exists);
     /// <summary>File WAV del tasto vocale, per esteso; "" se non ne ha.</summary>
     string VoicePath(int k) => _s.VoicePath(k);
 
     // ------------------------------------------------------------------ dove va una registrazione (i messaggi: VoiceTarget)
     /// <summary>La scelta della procedura, col contest e la voce di adesso: restano quelli fino alla fine, anche se intanto cambia chi opera.</summary>
-    public VoiceTarget VoiceTargetFor(bool contest) => new(contest ? MessageSource.Contest : MessageSource.General, _s.InUse.Contest, _s.InUse.ContestName, VoiceFolderNow);
+    public VoiceTarget VoiceTargetFor(bool contest)
+    {
+        var st = _s.StationVoiceNow;
+        return new(contest ? MessageSource.Contest : MessageSource.General, _s.InUse.Contest, _s.InUse.ContestName, st?.Write ?? VoiceFolderNow) { Station = st is { Own: true } ? st.Call : "" };
+    }
 
     ContestMessages? SeriesOf(VoiceTarget to) => _s.Messages.Contests.GetValueOrDefault(to.Contest);
     static string LetterPath(VoiceItem i, VoiceTarget to) => Path.Combine(to.Folder.Length > 0 ? to.Folder : VoiceDir, VoiceLetters.FileName(i.Id[0]));
@@ -37,10 +41,12 @@ public sealed partial class AppServices
         if (i.Letter) { VoiceStore.Save(LetterPath(i, to), t, DateTime.Now); return false; }
         var p = to.Place(i.Id, _s.Voice, SeriesOf(to), Settings.WavFile);
         VoiceStore.Save(p.Path, t, DateTime.Now);
+        _s.VoiceRecorded(p.Path);
         if (p.Common.Length > 0 && !File.Exists(p.Common))
         {   // chi non ha una voce sua continua a sentire il file di prima
             Directory.CreateDirectory(Path.GetDirectoryName(p.Common)!);
-            File.Copy(File.Exists(p.CommonFrom) ? p.CommonFrom : p.Path, p.Common);
+            var from = File.Exists(p.CommonFrom) ? p.CommonFrom : p.Path;
+            File.Copy(from, p.Common); _s.VoiceCopied(from, p.Common);
         }
         if (p.Message is not { } m) return false;
         // copie intere, messe in uso alla fine: la voce legge i messaggi da un altro thread
@@ -64,7 +70,12 @@ public sealed partial class AppServices
         var p = new VoicePlan(LettersDir, File.Exists);
         foreach (var k in keys)
             if (k == 0) p.Spell(say.Call);
-            else if (_s.VoiceFor(k) is { } v) p.Message(VoicePath(k), v.Text, v.Composed, say, _s.VoiceNumber);
+            else if (_s.VoiceFor(k) is { } v)
+            {
+                var f = _s.VoiceFileOf(k);
+                if (f.Of.Length > 0) p.Deny($"è la voce di {f.Of} e qui la stazione è {_s.VoiceCall}. Registralo in Impostazioni › Registra la voce… oppure, se non dice il nominativo, segnalo in Impostazioni › Stazione › Messaggi vocali…");
+                else p.Message(f.Path, v.Text, v.Composed, say, _s.VoiceNumber);
+            }
         return p;
     }
 

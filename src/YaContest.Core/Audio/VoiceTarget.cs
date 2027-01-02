@@ -17,6 +17,10 @@ public sealed record VoicePlace(string Path, VoiceMessage? Message, string Commo
 /// <param name="Folder">Cartella con la voce di chi opera, per esteso; "" = la voce di tutti.</param>
 public sealed record VoiceTarget(MessageSource To, string Contest, string ContestName, string Folder)
 {
+    /// <summary>Nominativo della stazione, se le sue registrazioni stanno in una cartella sua (<see cref="StationVoice"/>): i messaggi non cambiano mai. "" = come sempre.</summary>
+    public string Station { get; init; } = "";
+    string StationFile(string key) => Path.Combine(Folder, StationVoice.Name(To == MessageSource.Contest ? Contest : "", key));
+
     /// <summary>Si chiede solo se il contest aperto ha messaggi suoi, e se sono in uso; altrimenti si registra per tutti.</summary>
     public static bool Ask(MessageStore store, string contest) => contest.Length > 0 && store.Contest(contest) is { IsEmpty: false };
 
@@ -40,6 +44,7 @@ public sealed record VoiceTarget(MessageSource To, string Contest, string Contes
     /// <param name="wav">Percorso per esteso di un file della voce di tutti.</param>
     public VoicePlace Place(string key, IReadOnlyDictionary<string, VoiceMessage> general, ContestMessages? contest, Func<string, string> wav)
     {
+        if (Station.Length > 0) return new(StationFile(key), null);
         var series = Series(general, contest); var own = Full(series, key);
         if (Folder.Length > 0)
         {
@@ -66,7 +71,7 @@ public sealed record VoiceTarget(MessageSource To, string Contest, string Contes
     public string Recorded(string key, IReadOnlyDictionary<string, VoiceMessage> general, ContestMessages? contest, Func<string, string> wav, Func<string, bool> exists)
     {
         var own = Full(Series(general, contest), key); var name = Name(own?.WavPath);
-        string f = Folder.Length == 0 ? (name.Length > 0 ? wav(own!.WavPath.Trim()) : "")
+        string f = Station.Length > 0 ? StationFile(key) : Folder.Length == 0 ? (name.Length > 0 ? wav(own!.WavPath.Trim()) : "")
             : name.Length > 0 ? (To == MessageSource.Contest && general.Values.Any(v => Same(Name(v.WavPath), name)) ? "" : Path.Combine(Folder, name))
             : To == MessageSource.General && !IsSp(key) && own?.Composed != true ? Path.Combine(Folder, key + ".wav") : "";
         return f.Length > 0 && exists(f) ? f : "";
@@ -82,5 +87,5 @@ public sealed record VoiceTarget(MessageSource To, string Contest, string Contes
     /// <summary>La scelta, scritta in vista nella finestra.</summary>
     /// <param name="who">Nominativo di chi opera, se registra la sua voce.</param>
     public string Text(string who) => (To == MessageSource.Contest ? $"I messaggi che registri valgono solo in {ContestName}" : "I messaggi che registri valgono per tutti i contest")
-        + (Folder.Length > 0 && who.Length > 0 ? $", con la voce di {who}" : "") + ".";
+        + (Station.Length > 0 ? $", solo con la stazione {Station}" : Folder.Length > 0 && who.Length > 0 ? $", con la voce di {who}" : "") + ".";
 }

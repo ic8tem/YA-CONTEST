@@ -25,12 +25,13 @@ public sealed class SendLogWindow : Window
     readonly Button _go = new() { Content = "Invia", Width = 110 }, _close = new() { Content = "Chiudi", Width = 110 };
     List<LotwLocation> _locs = new();
     CancellationTokenSource? _cts;
-    /// <summary>In un gruppo, chi opera adesso se non è il titolare: la chiave QRZ è la sua.</summary>
-    string? Guest => _ses.Engine.Group is { } g && !g.Owner.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase) ? _ses.Me.Call : null;
+    /// <summary>In un gruppo, chi opera adesso se non è il titolare; con più stazioni, quella del log se la chiave delle impostazioni è di un'altra. La chiave QRZ è la sua.</summary>
+    string? Guest => _ses.Engine.Group is { } g ? !g.Owner.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase) ? _ses.Me.Call : null
+        : _s.QrzPerStation && !StationBook.Mine(_s.QrzOwner, _ses.Me.Call) ? _ses.Me.Call : null;
 
-    /// <summary>In un gruppo, di chi altro è questa chiave; null se va bene per chi opera adesso.</summary>
-    string? KeyOwner(string key) => _ses.Engine.Group is not { } g || key.Length == 0 ? null : Guest != null && key == _s.QrzLogbookKey ? g.Owner
-        : _s.QrzOperators.FirstOrDefault(o => o.LogbookKey == key && !o.Call.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase))?.Call;
+    /// <summary>In un gruppo, o con più stazioni, di chi altro è questa chiave; null se va bene per chi opera adesso.</summary>
+    string? KeyOwner(string key) => _ses.Engine.Group == null && !_s.QrzPerStation || key.Length == 0 ? null : Guest != null && key == _s.QrzLogbookKey ? _ses.Engine.Group?.Owner ?? _s.QrzOwner
+        : _s.QrzOperators.FirstOrDefault(o => o.LogbookKey == key && !(_ses.Engine.Group == null ? StationBook.Same(o.Call, _ses.Me.Call) : o.Call.Equals(_ses.Me.Call, StringComparison.OrdinalIgnoreCase)))?.Call;
 
     public SendLogWindow(ContestSession ses, Settings s)
     {
@@ -38,8 +39,8 @@ public sealed class SendLogWindow : Window
         Title = $"Invia i QSO a LoTW e QRZ — {ses.Def.Name}"; Width = 640; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         _tqsl.Text = s.LotwTqslPath; _tqsl.Watermark = LotwUploader.FindTqsl() ?? "TQSL non trovato: indica tqsl";
-        _key.Text = Guest is { } op ? s.QrzOperators.FirstOrDefault(o => o.Call.Equals(op, StringComparison.OrdinalIgnoreCase))?.LogbookKey ?? "" : s.QrzLogbookKey;
-        if (_ses.Engine.Group != null) { Title += " — " + ses.Me.Call; _key.Watermark = $"la chiave del logbook di {ses.Me.Call}"; }
+        _key.Text = Guest == null ? s.QrzLogbookKey : ses.Engine.Group == null ? s.QrzKeyOf(ses.Me.Call) : s.QrzOperators.FirstOrDefault(o => o.Call.Equals(Guest, StringComparison.OrdinalIgnoreCase))?.LogbookKey ?? "";
+        if (_ses.Engine.Group != null || s.QrzPerStation) { Title += " — " + ses.Me.Call; _key.Watermark = $"la chiave del logbook di {ses.Me.Call}"; }
         _locs = LotwUploader.Locations();
         _loc.ItemsSource = _locs.Select(l => $"{l.Name} ({l.Call})").ToList();
         int i = _locs.FindIndex(l => l.Name == s.LotwStation && SameCall(l)); if (i < 0) i = _locs.FindIndex(SameCall);

@@ -35,6 +35,8 @@ public sealed class PeerLinkOptions
     public string Defs { get; set; } = "";
     /// <summary>Nominativo scritto nel log, per il controllo di <see cref="LogCheck"/>.</summary>
     public string LogCall { get; set; } = "";
+    /// <summary>Ogni postazione col suo nominativo (IAC in gruppo): un nominativo diverso non è un errore.</summary>
+    public bool OwnCalls { get; set; }
     /// <summary>La chiave di questo PC e i PC di fiducia (<see cref="PeerTrust"/>); null = come le versioni vecchie, conta solo la parola.</summary>
     public PeerIdentity? Identity { get; set; }
     public PeerTrust? Trust { get; set; }
@@ -632,7 +634,7 @@ public sealed partial class PeerLink : IDisposable
             await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig, LeaseMs = conn.Far ? (long)Options.TxLeaseTimeout.TotalMilliseconds : 0, Share = true, QtcTurn = TurnBody(), Defs = MyDefs }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
             var notes = (Options.UsesQtc && !hello.Qtc ? OldQtc : QtcTurnRule == QtcTurnRule.One && !hello.QtcTurn ? OldQtcTurn : "") + (hello.Log == null ? OldLog : "");
-            SetState($"{station} collegato" + notes + (hello.Share ? "" : OldShare(notes)) + DefsText(station, hello.Defs));
+            SetState($"{station} collegato" + notes + (hello.Share ? "" : OldShare(notes)) + DefsText(station, hello.Defs) + CallText(hello.Log));
             BroadcastPeers();
             if (status != null) await HandleFromClientAsync(conn, station, status).ConfigureAwait(false);
 
@@ -673,6 +675,7 @@ public sealed partial class PeerLink : IDisposable
     const string OldLog = ", ma con una versione vecchia che non controlla se il log è della stessa gara: guardalo tu";
     const string OtherDefs = ". ATTENZIONE: ha regole del contest diverse da quelle di qui, punti e moltiplicatori possono non tornare. Su tutti i PC: Aiuto › Regole dei contest";
     string? MyDefs => Options.Defs.Length > 0 ? Options.Defs : null;
+    string CallText(LogSummary? theirs) => Options.OwnCalls ? "" : LogCheck.OtherCall(Log.Summary(Options.LogCall), theirs);
     /// <summary>L'avviso se le regole dell'altra postazione sono diverse; niente se una delle due non lo dice.</summary>
     string DefsText(string station, string? theirs)
     {
@@ -918,7 +921,7 @@ public sealed partial class PeerLink : IDisposable
                             TxAfterWelcome(conn, w.LeaseMs);
                             lock (_lock) { _downSince = null; _why = ""; }
                             _oldLog = w.Log == null ? OldLog : "";
-                            _masterShares = w.Share; _noShare = w.Share ? "" : OldShare(_noQtc + _oldLog); _otherDefs = DefsText(w.Station, w.Defs);
+                            _masterShares = w.Share; _noShare = w.Share ? "" : OldShare(_noQtc + _oldLog); _otherDefs = DefsText(w.Station, w.Defs) + CallText(w.Log);
                             _joinAsk = w.Log is { } theirs ? LogCheck.Compare(Log.Summary(Options.LogCall), theirs) : null;
                             if (_joinAsk is { } ask)
                             {

@@ -39,7 +39,11 @@ public static class Diagnostics
     /// <summary>Accende, spegne e sceglie gli argomenti secondo le impostazioni; aggiorna ciò che non si deve scrivere.</summary>
     public static void Apply(Settings s)
     {
-        try { var (sec, loc) = DetailLog.FindPrivate(JsonSerializer.Serialize(s)); Detail.SetPrivate(sec, loc); }
+        try
+        {
+            var (sec, loc) = DetailLog.FindPrivate(JsonSerializer.Serialize(s)); var (sec2, loc2) = DetailLog.FindPrivate(s.StationsText);   // anche delle altre stazioni
+            sec.AddRange(sec2); loc.AddRange(loc2); Detail.SetPrivate(sec, loc);
+        }
         catch (Exception ex) { Write("Registro dettagliato", ex); }
         var want = Forced ? LogTopic.All : s.VerboseLog ? (LogTopic)s.VerboseTopics & LogTopic.All : LogTopic.None;
         var old = Detail.Topics;

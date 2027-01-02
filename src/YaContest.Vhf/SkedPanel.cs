@@ -152,15 +152,17 @@ public sealed class SkedPanel : DockPanel
     /// <summary>Risposta all'avviso di uno sked: l'elenco è cambiato, si salva.</summary>
     public void Answered() { Save(); Render(); }
 
+    internal Action Sound = Beep;
+
     /// <summary>Ogni secondo: avvisi, scadenze, conto alla rovescia.</summary>
     public void Tick()
     {
         var now = DateTime.UtcNow;
         var alerts = Book.Tick(now, out var changed, _s.SkedLeadMinutes, _s.SkedRescue);
-        if (alerts.Count > 0)
+        if (_s.SkedAlert && alerts.Count > 0)
         {
             _list.SelectedItem = null;   // «Vai» prende quello che avvisa, non la riga scelta chissà quando
-            if (_s.SkedSound) Beep();
+            if (_s.SkedSound) Sound();
         }
         if (!_s.SkedAlert) foreach (var s in Book.Items) s.Alerting = false;
         if (changed) Save();

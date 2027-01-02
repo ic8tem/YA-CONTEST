@@ -180,13 +180,16 @@ public sealed class ContestSession
     {
         // dati uguali ma non ancora sul disco (la scrittura di prima non è riuscita): si riprova
         if (ReadOnly || _headToWrite == null && Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
-        bool first = Header == null; Header = h.Clone(); SetGroup();
+        bool first = Header == null, rules = first || RulesOf(Header!) != RulesOf(h); Header = h.Clone(); SetGroup();
+        if (rules) Rescore();   // categoria o sezione cambiano le ore che contano: anche nei log vecchi, aperti senza dati
         _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
         if (!File.Exists(FilePath)) return;
         var when = File.GetLastWriteTimeUtc(FilePath);
         Append(Array.Empty<Rec>());
         if (first) try { File.SetLastWriteTimeUtc(FilePath, when); } catch (Exception) { }   // vecchio log solo aperto: resta la data dell'ultimo QSO
     }
+
+    static string RulesOf(ContestHeader h) => JsonSerializer.Serialize(new { h.Category, h.EdiSection, h.EdiSections, h.Group });
 
     /// <summary>Crea subito il file di un log nuovo, coi suoi dati.</summary>
     public static void Create(string file, string contestId, ContestHeader h)
@@ -272,7 +275,7 @@ public sealed class ContestSession
     }
 
     /// <summary>I QSO fatti dopo la fine della gara valgono 0 (dove la fine è certa). Spento: punti come prima.</summary>
-    public static bool LateCountsZero { get; set; } = true;
+    public static bool LateCountsZero { get => ContestEnd.LateCountsZero; set => ContestEnd.LateCountsZero = value; }
     /// <summary>Fine della gara di questo log; null se non è certa.</summary>
     public ContestEnd? End { get; private set; }
     (string Cat, DateTime? Start)? _endKey;

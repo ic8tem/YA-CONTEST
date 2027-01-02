@@ -43,6 +43,8 @@ public sealed class TimeLimits
     public bool Consecutive { get; set; }
     /// <summary>Contano solo le prime ore dal primo QSO (<see cref="CountedHours"/>): vale la prima pausa abbastanza lunga, non la più lunga.</summary>
     public bool CountFirst { get; set; }
+    /// <summary>Le ore si contano per ogni banda, non su tutto il log.</summary>
+    public bool PerBand { get; set; }
     /// <summary>Bande a cui vale il limite, se non tutte.</summary>
     public IReadOnlyList<string> Bands { get; set; } = Array.Empty<string>();
     public bool TenMinuteRule { get; set; }
@@ -109,7 +111,7 @@ public sealed class TimeLimits
         l.MultFreeOfTimes = mult.FreeOfTimes;
         l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || mult.Allowed || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
         l.Consecutive = (ovl ?? cat)?.ConsecutiveHours == true;
-        if (ovl == null && cat?.CountFirstHours != null) { l.CountFirst = true; l.MaxOffPeriods ??= l.MaxOperatingPeriods - 1; l.Bands = ContestRounds.BandsOf(cat); }
+        if (ovl == null && cat?.CountFirstHours != null) { l.CountFirst = true; l.PerBand = cat.CountFirstHours != "log"; l.MaxOffPeriods ??= l.MaxOperatingPeriods - 1; l.Bands = ContestRounds.BandsOf(cat); }
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc);
         l.StartIsSure = l.StartTimeOfDay != null || SureFromWhen(def.When, l.DurationHours);
         if (l.StartTimeOfDay == null) l._when = def.When;
@@ -203,7 +205,7 @@ public sealed class TimeLimits
         if (CategoryLabel.Length > 0) l.Add($"Categoria: {CategoryLabel} ({CategoryId})");
         if (DurationHours > 0) l.Add($"Durata del contest: {DurationHours:0.#} ore" + (StartTimeOfDay is TimeSpan s ? $", inizio alle {s:hh\\:mm} UTC" : ""));
         if (HasHourLimit && Consecutive) l.Add($"Ore di attività: {MaxOperatingHours:0.#} di seguito dal primo QSO, le pause non si tolgono");
-        else if (HasHourLimit) l.Add($"Ore di attività al massimo: {MaxOperatingHours:0.#}" + (DurationHours > 0 ? $" su {DurationHours:0.#}" : ""));
+        else if (HasHourLimit) l.Add($"Ore di attività al massimo: {MaxOperatingHours:0.#}" + (DurationHours > 0 ? $" su {DurationHours:0.#}" : "") + (PerBand && Bands.Count != 1 ? ", contate per ogni banda" : ""));
         else l.Add("Nessun limite di ore di attività per questa categoria");
         if (HasHourLimit && !Consecutive || MinOffFromRules)
             l.Add(MinOffFromRules

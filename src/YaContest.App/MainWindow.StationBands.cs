@@ -50,11 +50,12 @@ public sealed partial class MainWindow
     {
         if (_bandsOpen) return;
         _bandsOpen = true;
+        var old = then == null ? Questions().ToList() : new();   // chiesta dall'operatore: gli avvisi già aperti («Log da mandare») non la fermano
         using var hold = then == null ? HoldNotices() : null;   // all'avvio trattiene già la guida
         try
         {
             var tick = await BandsToTick();
-            while (DialogOpen || _holds > (then == null ? 1 : 0)) await Task.Delay(300);   // aperta intanto un'altra finestra (un contest nuovo): prima finisce quella
+            while (Questions().Except(old).Any() || _holds > (then == null ? 1 : 0)) await Task.Delay(300);   // aperta intanto un'altra finestra (un contest nuovo): prima finisce quella
             await AskBands(this, tick, firstTime);
         }
         catch (Exception ex) { Diagnostics.Write("Bande della postazione", ex); }

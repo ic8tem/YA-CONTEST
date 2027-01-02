@@ -18,13 +18,27 @@ public sealed class UnfinishedQso
     /// <summary>Campi riempiti dal programma e non confermati.</summary>
     public List<string> Proposed { get; set; } = new();
     public string Note { get; set; } = "";
+    /// <summary>Pezzi scritti nella riga libera e non riconosciuti («JN5», un locatore a metà).</summary>
+    public string Rest { get; set; } = "";
     /// <summary>Dov'era girata l'antenna; null = non si sa.</summary>
     public int? Azimuth { get; set; }
 
     public bool Is(string call, string band) => Call.Equals(call.Trim(), StringComparison.OrdinalIgnoreCase) && Band.Equals(band, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>«DL1ABC 2 m 017 JN5»: nominativo e quello che si è copiato davvero, senza rapporto né valori proposti.</summary>
-    public string Text => string.Join(" ", new[] { Call, BandTimes.Name(Band) }.Concat(Got.Where(g => g.Key != "rst" && g.Value.Length > 0 && !Proposed.Contains(g.Key)).Select(g => g.Value)));
+    public string Text => string.Join(" ", new[] { Call, BandTimes.Name(Band) }.Concat(Got.Where(g => g.Key != "rst" && g.Value.Length > 0 && !Proposed.Contains(g.Key)).Select(g => g.Value)).Append(Rest).Where(t => t.Length > 0));
+
+    /// <summary>Dove rimettere <see cref="Rest"/> senza la riga libera: nel locatore se è vuoto e il pezzo è un suo inizio, altrimenti nella nota.</summary>
+    public (string Loc, string Note) RestInFields(bool locEmpty)
+    {
+        var t = Rest.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+        int i = locEmpty ? t.FindIndex(LocStart.IsMatch) : -1;
+        var loc = i < 0 ? "" : t[i];
+        if (i >= 0) t.RemoveAt(i);
+        return (loc, string.Join(" ", t.Prepend(Note).Where(x => x.Length > 0)));
+    }
+
+    static readonly System.Text.RegularExpressions.Regex LocStart = new(@"^[A-R]{2}(\d{1,2}|\d\d[A-X]{1,2})?$");
 }
 
 public static class UnfinishedQsos
@@ -36,6 +50,17 @@ public static class UnfinishedQsos
         list.Where(x => !x.Is(q.Call, q.Band)).Prepend(q).Take(Max).ToList();
 
     public static List<UnfinishedQso> Remove(IEnumerable<UnfinishedQso> list, string call, string band) => list.Where(x => !x.Is(call, band)).ToList();
+
+    /// <summary>
+    /// Registrato (o messo di nuovo da parte) <paramref name="call"/>: le voci che non servono più. <paramref name="taken"/>, la voce ripresa
+    /// dall'elenco, va via anche se intanto il nominativo è stato corretto («DL1AB» → DL1ABC).
+    /// </summary>
+    public static List<UnfinishedQso> Done(IEnumerable<UnfinishedQso> list, string call, string band, UnfinishedQso? taken) =>
+        list.Where(x => x.Is(call, band) || x == taken && x.Band.Equals(band, StringComparison.OrdinalIgnoreCase) && EntryLine.SameStation(x.Call, call)).ToList();
+
+    /// <summary>Annullata la registrazione: le voci tolte tornano, salvo quelle rifatte nel frattempo.</summary>
+    public static List<UnfinishedQso> Back(IReadOnlyList<UnfinishedQso> list, IEnumerable<UnfinishedQso> gone) =>
+        gone.Where(g => !list.Any(x => x.Is(g.Call, g.Band))).Concat(list).Take(Max).ToList();
 
     /// <summary>
     /// Il tasto delle attese (Alt+A) mette fra i QSO da finire invece che fra chi aspetta: da 50 MHz in su, se alla stazione si è già

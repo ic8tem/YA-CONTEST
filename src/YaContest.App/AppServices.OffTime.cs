@@ -15,8 +15,10 @@ public sealed partial class AppServices
     {
         var s = _w.Session;
         if (s == null) return null;
-        // contest a tornate: conta quella di adesso (o l'ultima fatta), non tutto il log
-        var (lim, start, log) = ContestRounds.Split(s.Def, RulesCategory(s), s.Log.ToList(), s.StartOverrideUtc)[^1];
+        // contest a tornate: conta quella di adesso (o l'ultima fatta), non tutto il log; ore contate per banda: quelle della banda in uso
+        var all = ContestRounds.Split(s.Def, RulesCategory(s), s.Log.ToList(), s.StartOverrideUtc);
+        var (lim, start, log) = all.LastOrDefault(x => x.Limits.PerBand && x.Qsos.Count > 0 && x.Qsos[0].Band == _w.CurrentBand) is { Limits: not null } mine ? mine : all[^1];
+        if (lim.PerBand && log.Count > 0) lim.Bands = new[] { log[0].Band };
         return OperatingTimeCalc.Compute(lim, log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, start);
     }
 
@@ -89,15 +91,16 @@ public sealed partial class AppServices
         TimeReport? r;
         try { r = OffTimeReport(); } catch (Exception ex) { Diagnostics.Write("Ore di attività", ex); return; }
         if (r?.RemainingMinutes is not int rem || r.Ended || !r.Started) return;
-        var key = s.FilePath + "|" + r.Limits.CategoryId;
+        string band = r.Limits.PerBand && r.Limits.Bands.Count == 1 ? " in " + YaContest.Core.Model.AmpBandPolicy.Label(r.Limits.Bands[0]) : "";
+        var key = s.FilePath + "|" + r.Limits.CategoryId + band;
         if (key != _offToastKey) { _offToastKey = key; _offToastLevel = rem <= 0 ? 0 : rem <= 10 ? 10 : rem <= 30 ? 30 : int.MaxValue; return; }   // niente avvisi vecchi all'apertura
         int level = rem <= 0 ? 0 : rem <= 10 ? 10 : rem <= 30 ? 30 : int.MaxValue;
         bool lower = level < _offToastLevel;
         _offToastLevel = level;   // se una pausa diventa valida le ore risalgono: l'avviso si riarma
         if (!lower) return;
         _w.Toast(level == 0
-            ? $"Ore di attività finite ({r.Limits.MaxOperatingHours:0.#} h): i QSO da adesso rischiano di non contare — Ctrl+O"
-            : $"Restano {rem} minuti di attività su {r.Limits.MaxOperatingHours:0.#} ore — Ctrl+O per le pause");
+            ? $"Ore di attività finite{band} ({r.Limits.MaxOperatingHours:0.#} h): i QSO da adesso rischiano di non contare — Ctrl+O"
+            : $"Restano {rem} minuti di attività{band} su {r.Limits.MaxOperatingHours:0.#} ore — Ctrl+O per le pause");
     }
 
     string _testQsosKey = "";

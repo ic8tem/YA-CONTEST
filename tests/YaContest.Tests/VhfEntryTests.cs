@@ -278,6 +278,51 @@ public class VhfEntryTests
         Assert.Equal(new[] { 5, 2 }, Go("loc", answered: "", inEx: false).Keys);   // prima gli si risponde
     }
 
+    /// <summary>F9 cambiato («73 TU») o vuoto: al posto del numero si manda AGN, mai quello che c'è su F9. In fonia si chiede a voce.</summary>
+    [Fact]
+    public void Esm_SenzaTastoNr_MandaAgn()
+    {
+        string? Keys(int k) => k switch { 8 => "AGN", 9 => "73 TU", _ => "" };
+        int[] Go(int nrKey) => EsmFlow.Next(new EsmState(true, "DL1ABC", false, false, true, "DL1ABC", true, Missing: "nr", NrKey: nrKey)).Keys;
+        Assert.Equal(new[] { 8 }, Go(EsmFlow.NrKeyOf(Keys, phone: false)));
+        Assert.Equal(new[] { EsmFlow.ByVoice }, Go(EsmFlow.NrKeyOf(Keys, phone: true)));
+        Assert.Equal(new[] { 11 }, Go(EsmFlow.NrKeyOf(k => k == 11 ? "nr?" : Keys(k), phone: false)));
+    }
+
+    // ------------------------------------------------------------------ da finire: pezzi a metà, nominativo corretto, annulla
+    [Fact]
+    public void DaFinire_ConservaIPezziNonRiconosciuti()
+    {
+        var u = new UnfinishedQso { Call = "DL1ABC", Band = "2", Rest = "JN5", Note = "debole", Got = { ["rst"] = "59", ["nr"] = "017" } };
+        Assert.Equal("DL1ABC 2 m 017 JN5", u.Text);
+        Assert.Equal(("JN5", "debole"), u.RestInFields(locEmpty: true));
+        Assert.Equal(("", "debole JN5"), u.RestInFields(locEmpty: false));
+        u.Rest = "XYZ JN54A"; u.Note = "";
+        Assert.Equal(("JN54A", "XYZ"), u.RestInFields(locEmpty: true));
+        u.Rest = "";
+        Assert.Equal(("", ""), u.RestInFields(locEmpty: true)); Assert.Equal("DL1ABC 2 m 017", u.Text);
+        u.Rest = "JN5";
+        Assert.Equal("JN5", System.Text.Json.JsonSerializer.Deserialize<UnfinishedQso>(System.Text.Json.JsonSerializer.Serialize(u))!.Rest);
+    }
+
+    [Fact]
+    public void DaFinire_RegistratoColNominativoCorretto_EAnnullato()
+    {
+        UnfinishedQso U(string call, string band) => new() { Call = call, Band = band };
+        var a = U("DL1AB", "2"); var near = U("DL1AC", "2"); var other = U("DL1AB", "70cm");
+        var l = new List<UnfinishedQso> { a, near, other };
+        Assert.Empty(UnfinishedQsos.Done(l, "DL1ABC", "2", null));              // non ripreso dall'elenco: non si indovina
+        Assert.Same(a, Assert.Single(UnfinishedQsos.Done(l, "DL1ABC", "2", a)));
+        Assert.Empty(UnfinishedQsos.Done(l, "DL1ABC", "70cm", a));              // un'altra banda
+        Assert.Empty(UnfinishedQsos.Done(l, "OK2XYZ", "2", a));                 // un'altra stazione
+        Assert.Same(near, Assert.Single(UnfinishedQsos.Done(l, "dl1ac", "2", null)));
+
+        var left = l.Except(new[] { a }).ToList();
+        Assert.Equal(new[] { a, near, other }, UnfinishedQsos.Back(left, new[] { a }));
+        var again = U("DL1AB", "2");
+        Assert.Equal(new[] { again }, UnfinishedQsos.Back(new[] { again }, new[] { a }));   // rifatto intanto: vale il nuovo
+    }
+
     [Theory]
     [InlineData("017", "", "loc")] [InlineData("", "JN48AA", "nr")] [InlineData("", "", "")] [InlineData("017", "JN48AA", "")] [InlineData("017", "JN48", "loc")] [InlineData("017", "JN4", "loc")]
     public void PezzoCheManca(string nr, string loc, string piece) => Assert.Equal(piece, IncompleteQso.Piece(Engine("IARUR1VHF"), "DL1ABC", new[] { "59", nr, loc }, "2"));

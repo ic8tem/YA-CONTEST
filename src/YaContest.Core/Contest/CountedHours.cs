@@ -27,8 +27,9 @@ public sealed class CountedHours
         // l'inizio della gara divide le edizioni (e le prove fatte prima) dentro lo stesso log
         DateTime Start(Qso q)
         {
+            if (ContestRounds.Any(def) && ContestPeriod.InRounds(def, q.Band, q.TimeUtc, startOverrideUtc, false) is { } r && r.Start <= q.TimeUtc) return r.Start;
             if (startOverrideUtc is DateTime o) return q.TimeUtc < o ? DateTime.MinValue : o;
-            if (ContestRounds.Any(def)) return ContestRounds.LastStarted(def, q.Band, q.TimeUtc)?.Start ?? DateTime.MinValue;
+            if (ContestRounds.Any(def)) return DateTime.MinValue;
             return lim.StartIsSure && lim.DurationHours is > 0 and <= 24 ? lim.LastStart(q.TimeUtc) ?? DateTime.MinValue : DateTime.MinValue;
         }
         var h = new CountedHours(Start);

@@ -77,7 +77,7 @@ public static class ContestRounds
     public static RoundPeriod? LastStarted(ContestDefinition def, string band, DateTime t)
     {
         if (!Any(def)) return null;
-        for (int k = 0; k <= Back(def); k++)
+        for (int k = 0; k <= Math.Max(1, Back(def)); k++)   // almeno il giorno prima: alle 00:05 la serata finita alle 22 è sempre quella
             if (Starting(def, DateOnly.FromDateTime(t).AddDays(-k), band).Where(p => p.Start <= t).OrderByDescending(p => p.Start).FirstOrDefault() is { } p) return p;
         return null;
     }
@@ -108,12 +108,15 @@ public static class ContestRounds
 
     /// <summary>
     /// Il log diviso per tornate, per contare ore e pause: limiti, inizio e QSO di ciascuna. I QSO fuori da ogni tornata vanno con quella
-    /// che ne ha di più, così risultano fuori orario. Senza tornate, o con l'inizio scelto a mano, resta un pezzo solo.
+    /// che ne ha di più, così risultano fuori orario. Senza tornate, o con l'inizio scelto a mano, resta un pezzo solo. Se le ore si contano
+    /// banda per banda (6H) c'è un pezzo per banda, e l'ultimo è quello dell'ultimo QSO.
     /// </summary>
     public static List<(TimeLimits Limits, DateTime? Start, IReadOnlyList<Qso> Qsos)> Split(ContestDefinition def, string category, IReadOnlyList<Qso> log, DateTime? startOverrideUtc = null)
     {
         // ore che valgono su una banda sola (Trofeo ARI 59): i QSO delle altre non c'entrano
         if (TimeLimits.For(def, category) is { CountFirst: true, Bands: { Count: > 0 } on } && log.Where(q => on.Contains(q.Band, StringComparer.OrdinalIgnoreCase)).ToList() is { Count: > 0 } mine) log = mine;
+        if (TimeLimits.For(def, category).PerBand && log.Select(q => q.Band).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1)
+            return log.GroupBy(q => q.Band, StringComparer.OrdinalIgnoreCase).SelectMany(g => Split(def, category, g.ToList(), startOverrideUtc)).OrderBy(p => p.Qsos.Max(q => q.TimeUtc)).ToList();
         var played = startOverrideUtc == null ? Played(def, log) : new();
         if (played.Count == 0) return new() { (TimeLimits.For(def, category), startOverrideUtc, log) };
         var stray = log.Except(played.SelectMany(p => p.Qsos)).ToList();

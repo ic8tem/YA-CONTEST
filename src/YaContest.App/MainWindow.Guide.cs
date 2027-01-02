@@ -19,8 +19,9 @@ public sealed partial class MainWindow
 
     /// <summary>C'è una domanda o un avviso aperto. Le finestre che restano aperte mentre si lavora (lo spettro «sempre visibile», le postazioni
     /// in rete, le tabelle) non contano: con quelle la guida e le bande non arriverebbero mai.</summary>
-    bool DialogOpen => OwnedWindows.Any(w => w.IsVisible && w is not (PanadapterWindow or NetWindow or RateWindow or OffTimeWindow or OpeningsWindow or HeardWindow
-        or MultWindow or StatsWindow or ManualWindow or EdiPackageWindow or CabrilloWindow or CategoryWindow));
+    bool DialogOpen => Questions().Any();
+    IEnumerable<Window> Questions() => OwnedWindows.Where(w => w.IsVisible && w is not (PanadapterWindow or NetWindow or RateWindow or OffTimeWindow or OpeningsWindow or HeardWindow
+        or MultWindow or StatsWindow or ManualWindow or EdiPackageWindow or CabrilloWindow or CategoryWindow or QtcWindow));
 
     int _holds;
     sealed class Hold : IDisposable { public Action? End; public void Dispose() { var e = End; End = null; e?.Invoke(); } }
@@ -52,7 +53,7 @@ public sealed partial class MainWindow
     bool ContestRunningNow()
     {
         if (_session is not { } s || s.Def.IsStationLog || s.Log.Count == 0) return false;
-        try { return SetupGuide.ContestRunning(ContestPeriod.Find(s.Def, _s.Category, s.Log.ToList(), s.StartOverrideUtc), s.Log.Max(q => q.TimeUtc), DateTime.UtcNow); }
+        try { return SetupGuide.ContestRunning(s.Def, _s.Category, s.Log.ToList(), DateTime.UtcNow, s.StartOverrideUtc); }
         catch (Exception ex) { Diagnostics.Write("Verifica guidata", ex); return true; }   // nel dubbio non si disturba
     }
 

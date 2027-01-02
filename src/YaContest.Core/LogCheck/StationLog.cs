@@ -24,6 +24,12 @@ public sealed class StationLog
     public List<Qso> Qsos { get; init; } = new();
     public List<Qtc> Qtcs { get; init; } = new();
     public List<string> Errors { get; } = new();
+
+    /// <summary>Il motore che dà a questo log gli stessi punti della finestra principale: ore che contano e 0 dopo la fine della gara.</summary>
+    public ScoringEngine Engine(ContestDefinition def, CtyDat? cty, bool? lateZero = null) => new(def, Me, cty)
+    {
+        BestClockHours = RulesChecker.BestClockHours(def, Category), Hours = CountedHours.For(def, Category), End = lateZero ?? ContestEnd.LateCountsZero ? ContestEnd.For(def, Category) : null,
+    };
 }
 
 public static class LogFolder

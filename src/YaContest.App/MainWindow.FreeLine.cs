@@ -12,7 +12,7 @@ namespace YaContest.App;
 public partial class MainWindow
 {
     const double CallWidth = 210, LineWidth = 340;
-    const string LineHint = "Scrivi in qualsiasi ordine, per esempio: IC8FAX JN70CN 52R 014";
+    const string LineHint = "Scrivi in qualsiasi ordine, per esempio: IK1ABC JN45OM 52R 014";
     readonly TextBlock _lineInfo = new() { IsVisible = false, FontFamily = Ui.Mono, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis };
     LineReading? _reading;
     string _readingKey = "";
@@ -20,8 +20,8 @@ public partial class MainWindow
     string _lineCall = "";                          // stazione di cui si è scritto lo scambio nella riga: per ESM è come avere il cursore nei campi
     (string Sig, string Msg) _lineDoubt = ("", "");
 
-    /// <summary>Il nominativo nel campo; con la scrittura libera quello riconosciuto nella riga.</summary>
-    string CallText => Line() is { } l ? l.CallOrPartial : _call.Text is { } t ? t : "";
+    /// <summary>Il nominativo nel campo; con la scrittura libera quello riconosciuto nella riga, senza lo spazio che ci sta in fondo.</summary>
+    string CallText => _s.FreeEntry ? FreeLine.CallOf(_call.Text, Line()) : _call.Text is { } t ? t : "";
 
     /// <summary>La riga letta; null se l'opzione è spenta o nel campo c'è solo il nominativo.</summary>
     LineReading? Line()
@@ -77,6 +77,9 @@ public partial class MainWindow
         OnExchangeChanged(); ShowLine();
     }
 
+    /// <summary>Il cursore passa a un campo (clic, Alt+V): i pezzi vanno prima al loro posto, o più tardi coprirebbero quello che si corregge lì.</summary>
+    void LeaveLine() { if (Line()?.HasExchange == true) SpreadLine(); }
+
     /// <summary>È cambiato solo lo spazio in fondo, o la riga è già stata letta: non si riscrivono le righe sotto i campi.</summary>
     bool LineSeen() => _s.FreeEntry && _call.Text is { Length: > 0 } t && t.TrimEnd() == _lineSeen.TrimEnd();
 
@@ -116,7 +119,8 @@ public partial class MainWindow
     bool LineSpace()
     {
         if (string.IsNullOrWhiteSpace(_call.Text)) return true;
-        if (_mode is Mode.SSB or Mode.FM or Mode.AM && CallText.Trim().Length >= 3) WithSerial(() => { });   // in fonia il numero si prenota qui, come passando allo scambio
+        // solo con un nominativo: per «014» scritto per primo il numero andrebbe perso quando arriva il nominativo
+        if (_mode is Mode.SSB or Mode.FM or Mode.AM && Core.Data.LocatorDatabase.LooksLikeCall(EntryCall)) WithSerial(() => { });   // in fonia il numero si prenota qui, come passando allo scambio
         return false;
     }
 

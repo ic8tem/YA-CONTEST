@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Verifica guidata delle impostazioni: quando si mostra, da che passo riprende e lo stato di ogni passo. Solo logica, senza
 // finestre: qui non si apre niente, non si trasmette e non si manda niente in rete.
+using YaContest.Core.Contest;
 using YaContest.Core.Data;
 using YaContest.Core.Geo;
 
@@ -176,6 +177,11 @@ public static class SetupGuide
     /// <summary>C'è un contest in corso: siamo dentro l'edizione del log aperto, o l'ultimo QSO è di meno di un'ora fa.</summary>
     public static bool ContestRunning((DateTime Start, DateTime End)? period, DateTime? lastQsoUtc, DateTime nowUtc) =>
         period is { } p && nowUtc >= p.Start && nowUtc < p.End || lastQsoUtc is { } q && Math.Abs((nowUtc - q).TotalMinutes) < 60;
+
+    /// <summary>Lo stesso per un log, che può tenere più serate: conta quella di adesso, non quella con più QSO.</summary>
+    public static bool ContestRunning(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null) =>
+        log.Count > 0 && (ContestRunning(ContestPeriod.Find(def, category, log, startOverrideUtc), log.Max(q => q.TimeUtc), nowUtc)
+            || ContestPeriod.Running(def, category, log, nowUtc, TimeSpan.Zero, startOverrideUtc) == true);
 
     // ------------------------------------------------------------------ stato dei passi
     public static GuideResult Evaluate(GuideStep step, SetupFacts f, SetupGuideProgress p)

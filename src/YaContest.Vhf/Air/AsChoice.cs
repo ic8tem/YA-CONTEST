@@ -69,7 +69,8 @@ public sealed class AsAlarm
     static DateTime End(AsChoice c) => c.AtUtc.AddSeconds(c.Seconds > 0 ? c.Seconds : UnknownSeconds);
 
     /// <summary>L'avviso da mostrare adesso: da un minuto prima alla fine del riflesso, se non è stato chiuso.</summary>
-    public AsChoice? Due(DateTime now) => Next is { } n && n.Plane != _closed && now >= n.AtUtc - Lead && now <= End(n) ? n : null;
+    /// <param name="key">Stazione e banda di adesso: se non sono quelle dell'ultimo <see cref="Update"/> il riflesso era di un'altra.</param>
+    public AsChoice? Due(string key, DateTime now) => key == _key && Next is { } n && n.Plane != _closed && now >= n.AtUtc - Lead && now <= End(n) ? n : null;
 
     /// <summary>Chiuso dall'operatore: di questo aereo non si avvisa più.</summary>
     public void Close() => _closed = Next?.Plane ?? "";

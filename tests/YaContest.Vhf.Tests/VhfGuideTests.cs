@@ -85,6 +85,22 @@ public class VhfGuideTests
         Assert.Contains("Riflessi laterali", VhfGuide.State(Extras, s, F("2")).Text);
     }
 
+    /// <summary>Un avviso nuovo nelle impostazioni deve stare anche nella pagina Â«AvvisiÂ».</summary>
+    [Fact]
+    public void La_pagina_Avvisi_conosce_tutti_gli_avvisi()
+    {
+        var all = typeof(VhfSettings).GetProperties().Where(p => p.PropertyType == typeof(bool) && p.Name.Contains("Alert")).ToList();
+        Assert.True(all.Count >= 4);
+        var s = new VhfSettings(); var g = new VhfGuide(s);
+        foreach (var p in all) p.SetValue(g.Draft, false);
+        Assert.Null(g.Confirm(Alerts, F("2"))); Assert.All(all, p => Assert.False((bool)p.GetValue(s)!, p.Name));
+        string Text() => VhfGuide.State(Alerts, s, F("2")).Text;
+        Assert.Equal("Nessun avviso a video.", Text());
+        s.PlaneAlert = true; Assert.Contains("aerei", Text()); s.KstAlert = true; Assert.Contains("chat e riflessi", Text()); s.PlaneAlert = false; Assert.DoesNotContain("aerei", Text());
+        var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d!, "YaContest.sln"))) d = Path.GetDirectoryName(d);
+        var page = File.ReadAllText(Path.Combine(d!, "src", "YaContest.Vhf", "VhfGuideWindow.cs")); Assert.All(all, p => Assert.Contains("s => s." + p.Name + ",", page));
+    }
+
     [Fact]
     public void Nessun_testo_contiene_le_password()
     {
@@ -125,7 +141,7 @@ public class VhfGuideTests
         public Action<FakeKst> OnStart = _ => { };
         public bool Disposed; public int Said;
         public event Action<KstFrame>? Frame; public event Action<string>? Status;
-        public bool Connected => false;
+        public bool Connected => false; public bool Active => false;
         public void Start(string call, string password, int room, string clientName) => OnStart(this);
         public void Say(string m, bool _) => Status?.Invoke(m);
         public void Put(KstFrame f) => Frame?.Invoke(f);

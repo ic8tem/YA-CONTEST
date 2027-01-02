@@ -13,6 +13,8 @@ public interface IKstClient : IDisposable
     event Action<KstFrame>? Frame;
     event Action<string>? Status;
     bool Connected { get; }
+    /// <summary>Collegato, o sta provando da solo a collegarsi.</summary>
+    bool Active { get; }
     void Start(string call, string password, int room, string clientName);
     void Stop();
     void Say(string text);
@@ -77,6 +79,7 @@ public sealed class KstTelnetClient : IKstClient
     public event Action<KstFrame>? Frame;
     public event Action<string>? Status;
     public bool Connected { get; private set; }
+    public bool Active => _cts != null;
 
     public KstTelnetClient(string host = KstProtocol.Host, int port = 23000) { _host = host; _port = port; }
 

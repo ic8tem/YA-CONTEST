@@ -19,6 +19,7 @@ public sealed class KstClient : IKstClient
     public event Action<KstFrame>? Frame;
     public event Action<string>? Status;
     public bool Connected { get; private set; }
+    public bool Active => _cts != null;
     public int Room => _room;
 
     public KstClient(string host = KstProtocol.Host, int port = KstProtocol.Port) { _host = host; _port = port; }

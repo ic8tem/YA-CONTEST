@@ -82,6 +82,10 @@ public static class FreeLine
 
     static bool IsLoc(string t, IReadOnlyList<ExchangeField> f) => f.Any(x => x.Kind is "locator" or "locator4") && t.Length is 4 or 6 or 8 && Locator.IsValid(t);
 
+    /// <summary>Il nominativo della riga: quello riconosciuto, o l'unico pezzo scritto. Mai con gli spazi intorno: «IC8FAX» e «IC8FAX » sono lo stesso
+    /// QSO (numero chiesto al master, avviso già dato).</summary>
+    public static string CallOf(string? text, LineReading? read) => read?.CallOrPartial ?? (text ?? "").Trim();
+
     public static LineReading Parse(string? text, LineContext c)
     {
         var pieces = Split(text).Select(t => new LinePiece { Text = t, Value = t.StartsWith("5NN", StringComparison.Ordinal) ? "599" + t[3..] : t }).ToList();

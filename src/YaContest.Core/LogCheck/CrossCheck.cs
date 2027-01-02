@@ -93,7 +93,7 @@ public sealed class CrossCheck
         foreach (var l in _logs)
         {
             LogFolder.FillFromSent(l, _def, _cty);
-            _byCall[l.Call] = l; _eng[l] = new ScoringEngine(_def, l.Me, _cty) { BestClockHours = RulesChecker.BestClockHours(_def, l.Category), Hours = CountedHours.For(_def, l.Category) };
+            _byCall[l.Call] = l; _eng[l] = l.Engine(_def, _cty);
             foreach (var q in l.Qsos) { q.Call = Up(q.Call); _owner[q] = l; }
             _worked[l] = l.Qsos.ToLookup(q => q.Call, StringComparer.OrdinalIgnoreCase);
         }

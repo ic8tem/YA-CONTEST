@@ -1,0 +1,45 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Da 50 MHz in su: QSO lasciati a metà perché la stazione è sparita. Si tengono da parte coi pezzi già copiati; il progressivo no,
+// torna libero per il prossimo e chi richiama ne riceve uno nuovo. L'elenco sta nel file del log.
+using YaContest.Core.Model;
+
+namespace YaContest.Core.Contest;
+
+public sealed class UnfinishedQso
+{
+    public DateTime TimeUtc { get; set; }
+    public string Call { get; set; } = "";
+    public double FreqKHz { get; set; }
+    public string Band { get; set; } = "";
+    public Mode Mode { get; set; }
+    public string SentRst { get; set; } = "";
+    /// <summary>Pezzi ricevuti, per nome del campo.</summary>
+    public Dictionary<string, string> Got { get; set; } = new();
+    /// <summary>Campi riempiti dal programma e non confermati.</summary>
+    public List<string> Proposed { get; set; } = new();
+    public string Note { get; set; } = "";
+    /// <summary>Dov'era girata l'antenna; null = non si sa.</summary>
+    public int? Azimuth { get; set; }
+
+    public bool Is(string call, string band) => Call.Equals(call.Trim(), StringComparison.OrdinalIgnoreCase) && Band.Equals(band, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>«DL1ABC 2 m 017 JN5»: nominativo e quello che si è copiato davvero, senza rapporto né valori proposti.</summary>
+    public string Text => string.Join(" ", new[] { Call, BandTimes.Name(Band) }.Concat(Got.Where(g => g.Key != "rst" && g.Value.Length > 0 && !Proposed.Contains(g.Key)).Select(g => g.Value)));
+}
+
+public static class UnfinishedQsos
+{
+    public const int Max = 50;
+
+    /// <summary>In testa all'elenco; la stessa stazione sulla stessa banda prende il posto di com'era prima.</summary>
+    public static List<UnfinishedQso> Add(IEnumerable<UnfinishedQso> list, UnfinishedQso q) =>
+        list.Where(x => !x.Is(q.Call, q.Band)).Prepend(q).Take(Max).ToList();
+
+    public static List<UnfinishedQso> Remove(IEnumerable<UnfinishedQso> list, string call, string band) => list.Where(x => !x.Is(call, band)).ToList();
+
+    /// <summary>
+    /// Il tasto delle attese (Alt+A) mette fra i QSO da finire invece che fra chi aspetta: da 50 MHz in su, se alla stazione si è già
+    /// risposto o se si è copiato qualcosa dello scambio, e sempre in S&amp;P.
+    /// </summary>
+    public static bool Instead(double khz, bool run, bool typed, bool answered) => khz >= 50000 && (!run || typed || answered);
+}

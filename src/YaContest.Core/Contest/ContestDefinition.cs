@@ -283,6 +283,9 @@ public sealed class DistanceRule
     public Dictionary<string, double> BandFactor { get; set; } = new();
     /// <summary>Punti per un QSO nello stesso quadrato grande (MGM 50/70: 50).</summary>
     public int? SameSquarePoints { get; set; }
+    /// <summary>Bande in cui il regolamento accetta da tutti un locatore di 4 caratteri (NAC: 50 e 70 MHz); vuoto = mai (ZRS). Null = la regola
+    /// del VHF Handbook: a 50 MHz, da chi è fuori dalla Regione 1.</summary>
+    public List<string>? Locator4Bands { get; set; }
     /// <summary>Metodo "stew": km per ogni punto oltre il primo (default 500; WW Digi 3000).</summary>
     public int? StepKm { get; set; }
     /// <summary>Contest Lazio (ARI Roma): km × il coefficiente più alto tra le due stazioni

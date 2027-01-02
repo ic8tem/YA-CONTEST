@@ -402,7 +402,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -448,6 +448,8 @@ public sealed partial class RadioDialog : FormDialog
         Section("Tasto Invio");
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
+        _spaceSkips = Row("Con Spazio", new CheckBox { IsChecked = s.SpaceSkipsRst, Content = "Salta i rapporti già scritti (59, 599)" },
+            "Spento: Spazio passa per tutti i campi, come Tab. Acceso: va subito al numero o al locatore.");
         _tuNow = Row("Nominativi in attesa in CW", new CheckBox { IsChecked = s.CwTuNow, Content = "Invio chiude il QSO e chiama il prossimo in un messaggio solo" },
             "In RUN, Alt+A mette in attesa il nominativo scritto: registrato il QSO, il prossimo va da solo nel campo.\nAcceso: «DL1ABC TU NOW OK2XYZ 5NN 124». Spento: parte il solito TU e al prossimo rispondi tu con Invio. In RTTY il messaggio unico c'è sempre, in fonia mai.");
         _autoRun = Row("Run/S&P automatico", new CheckBox { IsChecked = s.AutoRunSp, Content = "F1 mette in RUN, girando il VFO via dal CQ si passa in S&P" },
@@ -457,8 +459,18 @@ public sealed partial class RadioDialog : FormDialog
         _unkCty = Row("Paese sconosciuto", new CheckBox { IsChecked = s.UnknownCountryWarn, Content = "Avvisa se cty.dat non conosce il nominativo" },
             "Il paese giusto si dà col tasto destro sullo spot, o con Ctrl+tasto destro sul QSO nel log: «… è di…».");
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
+        _askMissing = Row("Manca un pezzo", new CheckBox { IsChecked = s.EsmAskMissing, Content = "Con ESM Invio chiede solo quello: LOC? o NR?" },
+            "In RUN, nei contest col locatore. Spento, o se mancano tutt'e due: AGN. I testi si cambiano in Messaggi.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
+        _ruleBanner = Row("Modo o banda non ammessi", new CheckBox { IsChecked = s.RuleBanner, Content = "Avviso sotto i campi, guardando la banda in uso" }, "Solo un avviso: il QSO si registra lo stesso.");
+        _lateZero = Row("Fine della gara", new CheckBox { IsChecked = s.LateZero, Content = "Conto negli ultimi 15 minuti; i QSO fatti dopo valgono 0" },
+            "Solo dove date e durata del contest sono certe. I QSO dopo la fine restano nel log e fra quelli da rivedere.");
+        _todo = Row("QSO a metà in VHF", new CheckBox { IsChecked = s.UnfinishedList, Content = "Alt+A li mette nell'elenco «Da finire»" },
+            "Da 50 MHz in su, se hai già risposto alla stazione o copiato qualcosa. Il numero torna libero; un clic rimette frequenza e campi.");
+        _markLoc = Row("Locatore mai sentito", new CheckBox { IsChecked = s.MarkUnconfirmedLoc, Content = "Segna i QSO col locatore proposto e non confermato" },
+            "In VHF. Si conferma passando dal campo con Spazio, Tab o Invio, oppure dopo, col tasto destro sul QSO. Il segno resta nel log e non esce nei file da inviare.");
+        _locCty = Row("Locatore e paese", new CheckBox { IsChecked = s.LocatorCountryWarn, Content = "Avvisa se in quel quadrato non si conoscono stazioni di quel paese" }, "In VHF, mai nei contest via Luna. Non ferma Invio.");
         _incomplete = Row("QSO incompleto", Combo(IncompleteModes.Values, IncompleteModes.GetValueOrDefault(s.IncompleteQso, IncompleteModes["warn"])), IncompleteQso.Help);
         Section("Trasmissione");
         _ptt = Row("PTT", Combo(new[] { "cat", "dtr", "rts", "vox" }, s.PttMethod));
@@ -747,11 +759,14 @@ public sealed partial class RadioDialog : FormDialog
     protected override void Apply()
     {
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
+        _s.SpaceSkipsRst = _spaceSkips.IsChecked == true;
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
+        _s.EsmAskMissing = _askMissing.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
+        _s.UnfinishedList = _todo.IsChecked == true; _s.MarkUnconfirmedLoc = _markLoc.IsChecked == true; _s.LocatorCountryWarn = _locCty.IsChecked == true;
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
@@ -865,9 +880,9 @@ public sealed class NetworkDialog : FormDialog
         return q;
     }
     static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
-    readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
+    readonly CheckBox _bmDesc, _bmGaps, _ssbOn, _cqCall;
     readonly TextBox _bmColor;
-    readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec, _bmPeople, _bmAuto;
+    readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
@@ -895,6 +910,10 @@ public sealed class NetworkDialog : FormDialog
         _bmColor = Row("Colore degli spazi", Tb(s.BandmapGapColor), "#AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).");
         _bmNarrow = Row("Spazio minimo CW/RTTY/digitali (Hz)", Num(s.BandmapGapNarrowHz, 100, 10000));
         _bmWide = Row("Spazio minimo SSB/AM/FM (Hz)", Num(s.BandmapGapWideHz, 500, 20000));
+        _bmVhfMin = Row("Dai 50 MHz in su, da una voce debole (Hz)", Num(s.CqGapVhfMinHz, 500, 20000), "In fonia la distanza cresce con la forza vista sullo spettro; senza spettro vale questa.");
+        _bmVhfMax = Row("Dai 50 MHz in su, da una voce fortissima (Hz)", Num(s.CqGapVhfMaxHz, 500, 30000), "Uguale a quella sopra = distanza sempre la stessa.");
+        _cqCall = Row("Frequenza di chiamata", new CheckBox { IsChecked = s.CqCallingWarn, Content = "avvisa se il CQ automatico parte lì vicino" }, "Entro 3 kHz da 144,300 (in CW 1 kHz da 144,050) e dalle altre frequenze di chiamata: è solo un avviso.");
+        _bmFar = Row("Distanza per «Nascondi oltre… km»", Num(s.BandmapFarKm, 50, 20000), "Si accende nel menu «Filtri» della band map e vale dai 50 MHz in su; chi non ha un locatore noto resta.");
         _bmPeople = Row("Tieni gli spot scritti da persone (minuti)", Num(s.SpotMinutesPeople, YaContest.Core.Contest.SpotAge.Min, YaContest.Core.Contest.SpotAge.Max), "Cluster e chat. Non c'è un limite di numero: uno spot sparisce solo quando scade.");
         _bmAuto = Row("Tieni gli spot automatici (minuti)", Num(s.SpotMinutesAuto, YaContest.Core.Contest.SpotAge.Min, YaContest.Core.Contest.SpotAge.Max), "RBN e skimmer. Con l'RBN sono centinaia l'ora: se la band map è troppo piena abbassa questo numero.");
         _ssbOn = Row("Voci in SSB", new CheckBox { IsChecked = s.SsbPresenceOn, Content = "segnala «SSB?» dove il panadapter vede una voce" }, "Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.");
@@ -1042,7 +1061,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.CqGapVhfMinHz = (int)(_bmVhfMin.Value ?? 3000); _s.CqGapVhfMaxHz = (int)(_bmVhfMax.Value ?? 10000); _s.CqCallingWarn = _cqCall.IsChecked == true; _s.BandmapFarKm = (int)(_bmFar.Value ?? 800); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
@@ -1094,6 +1113,7 @@ public sealed class MacroDialog : FormDialog
                 _live = Row("Riquadro del testo libero", new CheckBox { IsChecked = s.RttyLiveTyping, Content = "Trasmetti mentre scrivo" },
                     "Il PTT si chiude al primo carattere e le lettere partono subito; Invio chiude dopo l'ultima, Esc ferma. Spento: si scrive e poi si manda con Invio.");
             for (int i = 1; i <= 12; i++) _t[$"{g}.F{i}"] = Row($"{g} F{i}", Tb(s.Macros.GetValueOrDefault($"{g}.F{i}")));
+            _t[$"{g}.F{EsmFlow.LocKey}"] = Row($"{g} ESM: manca il locatore", Tb(s.Macros.GetValueOrDefault($"{g}.F{EsmFlow.LocKey}")), "Con ESM, in RUN, Invio lo manda quando manca solo il locatore; se manca solo il numero manda il tasto con «NR?». Vuoto = AGN.");
             Section($"Macro {g} in S&P  ·  facoltative: vuoto = lo stesso messaggio di RUN");
             for (int i = 1; i <= 12; i++)
             {
@@ -1113,7 +1133,7 @@ public sealed class MacroDialog : FormDialog
         _lead = Row("Ritardo PTT → voce (ms)", Num(s.VoiceLeadMs, 0, 300), "Attesa tra la chiusura del PTT e l'inizio del messaggio, per non tagliare la prima sillaba.");
 
         foreach (var pre in new[] { "", MacroSeries.Sp })
-        for (int i = 1; i <= 12; i++)
+        foreach (int i in Enumerable.Range(1, 12).Concat(pre.Length == 0 ? new[] { EsmFlow.LocKey } : Array.Empty<int>()))
         {
             if (pre.Length > 0 && i == 1) Section("Fonia (SSB) in S&P  ·  facoltativi: senza file WAV vale il messaggio di RUN");
             var v = s.Voice.GetValueOrDefault(pre + $"F{i}") ?? new VoiceMessage();
@@ -1157,7 +1177,7 @@ public sealed class MacroDialog : FormDialog
             stop.Click += (_, _) => AppServices.StopPreview();
             p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp); p.Children.Add(log);
             _v[pre + $"F{i}"] = (lab, txt, wav, comp);
-            Row(pre.Length > 0 ? $"SSB S&P F{i}" : $"SSB F{i}", p);
+            Row(pre.Length > 0 ? $"SSB S&P F{i}" : i == EsmFlow.LocKey ? "SSB ESM: manca il locatore" : $"SSB F{i}", p);
         }
         var openVoice = new Button { Content = "Apri la cartella" };
         openVoice.Click += (_, _) =>
@@ -1370,7 +1390,7 @@ public sealed class QsoEditDialog : FormDialog
     readonly TextBox? _rcvdExtra;
     readonly ComboBox _mode;
     readonly ComboBox? _tx;
-    readonly CheckBox _xqso; readonly CheckBox? _noCat;
+    readonly CheckBox _xqso; readonly CheckBox? _noCat, _locUnc;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
         // si modifica una copia: il QSO nel log resta intatto finché non si conferma, e l'annulla ritrova l'originale
@@ -1397,6 +1417,7 @@ public sealed class QsoEditDialog : FormDialog
         }
         if (q.RcvdExch.Length > fields.Count || fields.Count == 0)
             _rcvdExtra = Row("Ricevuto: altro (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Skip(fields.Count)), true));
+        if (q.LocUnconfirmed) _locUnc = Row("Locatore non confermato", new CheckBox { IsChecked = true, Content = "Viene da una banca dati, non sentito" }, "Togli il segno se l'hai sentito davvero; cambiando il locatore si toglie da solo.");
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
         _sentExch = Row("Scambio inviato", Tb(q.SentExch, true), "Come compare nel Cabrillo (es. 599 015); cambiando l'RST inviato si aggiorna anche qui.");
@@ -1448,6 +1469,8 @@ public sealed class QsoEditDialog : FormDialog
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);
         _q.RcvdExch = rc.ToArray();
+        int li = _rcvd.FindIndex(r => r.Kind is "locator" or "locator4");
+        _q.LocUnconfirmed = _locUnc?.IsChecked == true && li >= 0 && _q.Exch(li) == _orig.Exch(li).ToUpperInvariant();
         int ri = _rcvd.FindIndex(r => r.Kind == "rst");
         if (ri >= 0) _q.RcvdRst = ri < _q.RcvdExch.Length ? _q.RcvdExch[ri] : "";
         var newRst = (_sentRst.Text ?? "").Trim();
@@ -1487,7 +1510,7 @@ public sealed class HelpDialog : Window
         ("F2 o Ins a campo vuoto", "ripete lo scambio dell'ultimo QSO, a chi chiede «NR?»"),
         ("+", "TU e registra (stile CT)"),
         ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco) o se il messaggio non parte; con lo scambio incompleto avvisa o salva (Impostazioni › Radio › Tasto Invio)"),
-        ("Spazio / Tab", "campo successivo (salta l'RST già compilato)"),
+        ("Spazio / Tab", "campo successivo, rapporti compresi: nel rapporto è scelta la seconda cifra (2 → 52)"),
         ("Maiusc+Tab", "campo precedente"),
         ("Alt+W", "cancella la riga"),
         ("Alt+U", "Run / S&P"),
@@ -1496,6 +1519,8 @@ public sealed class HelpDialog : Window
         ("Alt+J o Alt+I", "multi-operatore: postazioni in rete e messaggi, apre e chiude"),
         ("Alt+G", "multi-operatore: scrive un messaggio a tutte le postazioni o a una sola"),
         ("Alt+A", "in RUN mette in attesa il nominativo scritto e libera il campo; registrato il QSO, il primo in attesa va nel campo"),
+        ("", "da 50 MHz in su, se gli hai già risposto: fra i QSO «Da finire», col numero di nuovo libero; un clic rimette tutto"),
+        ("Alt+V / Alt+Maiusc+V", "rapporto ricevuto / inviato: scrivi la seconda cifra (2 → 52); Invio o Spazio torna dov'eri"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
@@ -1523,6 +1548,10 @@ public sealed class HelpDialog : Window
         ("Alt+F3", "spot al cluster"),
         ("Ctrl+Alt+F3", "self-spot (controlla che il regolamento lo ammetta)"),
         ("Alt+T", "comando al cluster"),
+        ("", "AVVISI DEL MODULO VHF (con la striscia gialla aperta, sulla prima riga)"),
+        ("Alt+O", "sked: Vai (QSY, modo, nominativo, rotore); messaggio della chat: prepara la risposta"),
+        ("Alt+P", "sked: aspetta 5 minuti, poi riavvisa"),
+        ("Alt+X", "chiude l'avviso"),
         ("", "LOG E RIQUADRI"),
         ("Ctrl+Home / Ctrl+Fine", "primo / ultimo QSO"),
         ("Clic destro su una riga", "modifica del QSO (OK / Annulla), il punteggio si ricalcola"),

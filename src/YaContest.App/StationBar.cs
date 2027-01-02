@@ -37,9 +37,13 @@ public sealed class StationBar : Border
     readonly TextBlock _hint = Ui.Text("", 12, true, "YaMult2");
     readonly Button _hintGo = Small("Gira");
     double? _hintAz;
+    // giro d'ascolto del modulo VHF messo in pausa da un altro comando: si vede anche col pannello dei rotori spento
+    readonly StackPanel _tour = Line();
+    readonly TextBlock _tourText = Ui.Text("Giro in pausa", 12, true, "YaMult2");
+    readonly Button _tourGo = Small("Riprendi"), _tourBack = Small("Torna a");
     readonly ToggleButtonLite _moonBtn = new("Luna");
     readonly TextBlock _moonText = Ui.Text("", 12, true, "YaText", true);
-    bool _filling;
+    bool _filling; RotorUnit? _whichShown;   // cambiando banda la scelta torna da sola su «Tutti»
 
     sealed record Chip(RotorUnit Unit, Border Box, TextBlock Name, CompassRose Rose, TextBlock Az, TextBlock Target, TextBlock Flag, Button Dx, Button Stop);
 
@@ -65,9 +69,17 @@ public sealed class StationBar : Border
         ToolTip.SetTip(_swr, "Il server ha fermato la trasmissione per ROS alto. Controlla l'antenna, poi sblocca");
         _swr.Click += (_, _) => { _svc?.UnlockRemoteSwr(); _w.FocusCall(); };
 
+        ToolTip.SetTip(_tourText, "Il giro d'ascolto del modulo VHF si è fermato perché l'antenna è stata girata o fermata in altro modo");
+        ToolTip.SetTip(_tourGo, "Il giro d'ascolto riparte dalla tappa dov'era");
+        ToolTip.SetTip(_tourBack, "Riporta l'antenna nella direzione di prima; il giro resta in pausa");
+        _tourGo.Click += (_, _) => { _svc?.TourResume(); _w.FocusCall(); };
+        _tourBack.Click += (_, _) => { _svc?.TourBack(); _w.FocusCall(); };
+        _tourText.VerticalAlignment = VerticalAlignment.Center; _tour.IsVisible = false;
+        foreach (var c in new Control[] { _tourText, _tourGo, _tourBack }) _tour.Children.Add(c);
+
         var dx = Small("→ DX"); var lp = Small("LP"); var stop = Small("STOP");
         stop.FontWeight = FontWeight.Bold;
-        ToolTip.SetTip(_which, "Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento");
+        ToolTip.SetTip(_which, "Rotore comandato. «Tutti» = quelli della banda in uso, ognuno col suo scostamento. Cambiando banda si torna qui su «Tutti»");
         ToolTip.SetTip(dx, "Gira verso la stazione nel campo nominativo (Alt+L)");
         ToolTip.SetTip(lp, "Percorso lungo (Alt+Maiusc+L)");
         ToolTip.SetTip(stop, "Ferma tutti i rotori (Ctrl+Maiusc+B)");
@@ -92,6 +104,7 @@ public sealed class StationBar : Border
         {
             if (_filling || _svc == null) return;
             int i = _which.SelectedIndex;
+            _svc.Rotors.SetBand(_w.CurrentBand);
             _svc.Rotors.Selected = i > 0 && i <= _svc.Rotors.Units.Count ? _svc.Rotors.Units[i - 1] : null;
             Refresh(); _w.FocusCall();
         };
@@ -144,7 +157,16 @@ public sealed class StationBar : Border
             foreach (var u in units) { var c = MakeChip(u, units.Count > 1); _chips.Add(c); _wrap.Children.Add(c.Box); }
             FillWhich();
         }
-        IsVisible = _wrap.Children.Count > 0;
+        _wrap.Children.Add(_tour);
+        ShowTour();
+    }
+
+    void ShowTour()
+    {
+        int? at = _svc?.TourPausedAt;
+        _tour.IsVisible = at != null;
+        if (at is int b) { _tourBack.Content = $"Torna a {b}°"; _tourBack.IsVisible = _svc?.TourIsBack == false; }
+        IsVisible = _wrap.Children.Count > 1 || at != null;
     }
 
     /// <summary>Il SUB è comparso, sparito o ha cambiato frequenza.</summary>
@@ -159,9 +181,10 @@ public sealed class StationBar : Border
     {
         if (_svc == null) return;
         var items = new List<string> { "Tutti" }; items.AddRange(_svc.Rotors.Units.Select(u => u.Name));
-        if (_which.ItemsSource is List<string> old && old.SequenceEqual(items)) return;
+        if (_which.ItemsSource is List<string> old && old.SequenceEqual(items) && ReferenceEquals(_whichShown, _svc.Rotors.Selected)) return;
         _filling = true;
         _which.ItemsSource = items;
+        _whichShown = _svc.Rotors.Selected;
         _which.SelectedIndex = _svc.Rotors.Selected is { } s ? _svc.Rotors.Units.ToList().IndexOf(s) + 1 : 0;
         _filling = false;
     }
@@ -191,21 +214,22 @@ public sealed class StationBar : Border
         if (svc == null) return;
         if (svc.RemoteClient != _client || !_chips.Select(x => x.Unit).SequenceEqual(_s.RotorPanelOn ? svc.Rotors.Units : Array.Empty<RotorUnit>())) Rebuild();
         if (_client is { } c) RefreshRemote(svc, c);
+        ShowTour();
         if (_chips.Count == 0) return;
         FillWhich();
         var hint = svc.RotorHint();
-        _hintAz = hint?.Az; _hint.Text = hint?.Text ?? ""; _hintGo.IsVisible = hint != null;
+        _hintAz = hint?.Az; _hint.Text = hint?.Text ?? (svc.RotorsNow.Count == 0 ? svc.NoRotorHere : ""); _hintGo.IsVisible = hint != null;
         bool moon = svc.MoonOn || svc.IsEme;
         _moonBtn.IsVisible = _moonText.IsVisible = moon;
         if (moon) { _moonBtn.SetOn(svc.MoonOn); var mt = svc.MoonText; if (_moonText.Text != mt) _moonText.Text = mt; }
-        var active = svc.Rotors.For(_w.CurrentBand);
+        var active = svc.RotorsNow;
         foreach (var x in _chips)
         {
             var u = x.Unit;
             var brush = ColorOf(u.Color);
             if (x.Name.Text != u.Name) x.Name.Text = u.Name;
             if (brush != null) x.Name.Foreground = brush; else x.Name.Res(TextBlock.ForegroundProperty, "YaMult");
-            x.Rose.Set(u.Azimuth, u.Target, u.Config.Bidirectional, brush);
+            x.Rose.Set(u.Azimuth, u.Target, u.Config.Bidirectional, brush, _s.RotorShowSectors ? u.Config.SectorList : null);
             x.Az.Text = (u.Azimuth is double a ? $"{a:0}°" : "—") + (u.Config.Elevation && u.Rotator.ElevationDeg is double el ? $" / {el:0}°" : "");
             x.Target.Text = (u.Target is double t ? $"→ {t:0}°" : "") + (u.RampPercent is int pct ? $" {pct}%" : "");
             bool ok = u.Rotator.Status == DeviceStatus.Connected;
@@ -274,12 +298,12 @@ public sealed class ToggleButtonLite : Button
 /// <summary>Piccola rosa dei venti: lancetta della posizione, tacca della destinazione.</summary>
 public sealed class CompassRose : Control
 {
-    double? _az, _target; bool _bidir; IBrush? _brush;
+    double? _az, _target; bool _bidir; IBrush? _brush; IReadOnlyList<RotorSector>? _no;
 
-    public void Set(double? az, double? target, bool bidir, IBrush? brush)
+    public void Set(double? az, double? target, bool bidir, IBrush? brush, IReadOnlyList<RotorSector>? forbidden = null)
     {
-        bool same = _az == az && _target == target && _bidir == bidir && (_brush as SolidColorBrush)?.Color == (brush as SolidColorBrush)?.Color;
-        _az = az; _target = target; _bidir = bidir; _brush = brush;
+        bool same = _az == az && _target == target && _bidir == bidir && (_brush as SolidColorBrush)?.Color == (brush as SolidColorBrush)?.Color && ReferenceEquals(_no, forbidden);
+        _no = forbidden; _az = az; _target = target; _bidir = bidir; _brush = brush;
         if (!same) InvalidateVisual();
     }
 
@@ -289,6 +313,7 @@ public sealed class CompassRose : Control
         var c = new Point(Bounds.Width / 2, Bounds.Height / 2);
         Point P(double a, double k) => c + new Point(k * r * Math.Sin(a * Math.PI / 180), -k * r * Math.Cos(a * Math.PI / 180));
         ctx.DrawEllipse(null, new Pen(Themes.Brush("YaMuted"), 1), c, r, r);
+        foreach (var n in _no ?? Array.Empty<RotorSector>()) ctx.DrawGeometry(MapCanvas.Forbidden, null, MapCanvas.Wedge(c, n, r));
         for (int a = 0; a < 360; a += 90) ctx.DrawLine(new Pen(Themes.Brush("YaMuted"), 1), P(a, a == 0 ? 0.6 : 0.8), P(a, 1));
         var b = _brush ?? Themes.Brush("YaMult");
         if (_target is double t) ctx.DrawEllipse(Themes.Brush("YaText"), null, P(t, 0.9), 2, 2);

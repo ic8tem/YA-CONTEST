@@ -32,10 +32,10 @@ public interface IPanadapterSettings
 /// </summary>
 public sealed record PanLabel(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Status, bool Kst, string Source, string Text, object? Tag = null)
 {
-    public const string Skimmer = "skim", Beacon = "beacon";
+    public const string Skimmer = "skim", Beacon = "beacon", ClusterBeacon = "bcn";
     /// <summary>Ingombro in SSB (kHz) visto sullo spettro; 0 = non è un segno SSB.</summary>
     public double WidthKHz { get; init; }
-    public bool IsBeacon => Source == Beacon;
+    public bool IsBeacon => Source is Beacon or ClusterBeacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
 }
 

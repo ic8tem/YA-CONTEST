@@ -25,8 +25,8 @@ public sealed class BandTableDialog : FormDialog
         Wide(intro);
         _min = Row("Ritardo minimo col preamplificatore (ms)", new NumericUpDown { Value = s.PreampMinMs, Minimum = 50, Maximum = 1000, Increment = 10, FormatString = "0" },
             "Sulle bande con «preampl. sul palo» il PTT resta chiuso almeno questo tempo prima del segnale, qualunque sia il ritardo scritto: CW, voce, RTTY e digitali. Con la radio in FSK il segnale esce appena si chiude il PTT: lì serve un sequencer.");
-        string[] heads = { "Banda", "Radio", "Oscillatore (MHz)", "sopra", "ampli", "W max", "ritardo PTT", "coda PTT", "preampl. sul palo" };
-        var g = new Grid { ColumnDefinitions = new ColumnDefinitions("70,130,150,60,60,110,120,120,Auto"), RowDefinitions = new RowDefinitions("Auto") };
+        string[] heads = { "Banda", "Radio", "Oscillatore (MHz)", "sopra", "ampli", "W max", "ritardo PTT (ms)", "coda PTT (ms)", "preampl. sul palo" };
+        var g = new Grid { ColumnDefinitions = new ColumnDefinitions("70,130,150,60,60,90,120,120,Auto"), RowDefinitions = new RowDefinitions("Auto") };
         void Put(Control c, int row, int col) { c.Margin = new Thickness(0, 1, 6, 1); c.VerticalAlignment = VerticalAlignment.Center; Grid.SetRow(c, row); Grid.SetColumn(c, col); g.Children.Add(c); }
         for (int i = 0; i < heads.Length; i++) Put(Ui.Text(heads[i], 11, true), 0, i);
         int n = 1;
@@ -34,10 +34,10 @@ public sealed class BandTableDialog : FormDialog
         {
             var r = BandSetup.Row(s.BandRows, b.Name) ?? new BandRow { Band = b.Name };
             g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            NumericUpDown Opt(int? v, int max) => new() { Value = v, Minimum = 0, Maximum = max, Increment = 10, FormatString = "0", Watermark = "generale" };
+            NumericUpDown Opt(int? v, int max) => new() { Value = v, Minimum = 0, Maximum = max, FormatString = "0", Watermark = "generale", ShowButtonSpinner = false };
             var l = new Line(b.Name, new ComboBox { ItemsSource = new[] { Direct, Xvtr }, SelectedIndex = r.Xvtr ? 1 : 0, MinWidth = 120 },
                 new NumericUpDown { Value = r.LoMHz > 0 ? (decimal)r.LoMHz : null, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###" },
-                new CheckBox { IsChecked = r.Inverted }, new CheckBox { IsChecked = !r.NoAmp }, new NumericUpDown { Value = r.MaxW > 0 ? (decimal)r.MaxW : null, Minimum = 0, Maximum = 2000, FormatString = "0.##" },
+                new CheckBox { IsChecked = r.Inverted }, new CheckBox { IsChecked = !r.NoAmp }, new NumericUpDown { Value = r.MaxW > 0 ? (decimal)r.MaxW : null, Minimum = 0, Maximum = 2000, FormatString = "0.##", ShowButtonSpinner = false },
                 Opt(r.LeadMs, 1000), Opt(r.TailMs, 2000), new CheckBox { IsChecked = r.Preamp });
             ToolTip.SetTip(l.Inv, "Oscillatore sopra: RF = oscillatore − IF");
             void Show() => l.Lo.IsEnabled = l.Inv.IsEnabled = l.Link.SelectedIndex == 1;

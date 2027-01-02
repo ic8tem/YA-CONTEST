@@ -19,7 +19,7 @@ public enum SpotSource
 }
 
 /// <summary>Quello che serve sapere di uno spot per filtrarlo.</summary>
-public readonly record struct SpotFacts(SpotSource Source, bool IsDupe, bool IsWorkedBandMode, bool IsMult, int? Points, bool IsBeacon = false);
+public readonly record struct SpotFacts(SpotSource Source, bool IsDupe, bool IsWorkedBandMode, bool IsMult, int? Points, bool IsBeacon = false, double? Km = null);
 
 public sealed class SpotFilter
 {
@@ -29,22 +29,28 @@ public sealed class SpotFilter
     public bool OnlyMults { get; set; }
     /// <summary>Punti minimi del QSO (0 = nessun limite).</summary>
     public int MinPoints { get; set; }
+    /// <summary>Distanza massima da 50 MHz in su (0 = nessun limite); chi non ha un locatore noto resta.</summary>
+    public int MaxKm { get; set; }
     public HashSet<SpotSource> HiddenSources { get; } = new();
 
     public SpotFilter WithSources(IEnumerable<SpotSource> hidden) { HiddenSources.Clear(); HiddenSources.UnionWith(hidden); return this; }
 
-    public bool IsActive => HideDupes || HideWorked || OnlyMults || MinPoints > 0 || HiddenSources.Count > 0;
+    public bool IsActive => HideDupes || HideWorked || OnlyMults || MinPoints > 0 || MaxKm > 0 || HiddenSources.Count > 0;
 
     /// <summary>Lo spot si vede? Le stazioni grigie non collegabili restano, salvo che un filtro le tolga.</summary>
     public bool Passes(in SpotFacts f)
     {
         if (HiddenSources.Contains(f.Source)) return false;
+        if (TooFar(f.Source, f.Km)) return false;
         if (HideDupes && f.IsDupe) return false;
         if (HideWorked && (f.IsWorkedBandMode || f.IsDupe)) return false;
         if (OnlyMults && !f.IsMult) return false;
         if (MinPoints > 0 && !f.IsBeacon && (f.Points ?? 0) < MinPoints) return false;
         return true;
     }
+
+    /// <summary>Solo gli spot ricevuti da altri: chi è sentito qui o è già nel log non è «troppo lontano».</summary>
+    public bool TooFar(SpotSource source, double? km) => MaxKm > 0 && km > MaxKm && source is not (SpotSource.Skimmer or SpotSource.Log);
 
     /// <summary>Nominativo sentito dallo skimmer: chi chiama CQ e i beacon entrano sempre nella band map; chi risponde a un altro solo se
     /// richiesto, con una scelta per l'HF e una per il VHF.</summary>

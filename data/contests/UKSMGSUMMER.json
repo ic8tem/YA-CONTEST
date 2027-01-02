@@ -51,7 +51,10 @@
   ]
  },
  "distance": {
-  "method": "iaru"
+  "method": "iaru",
+  "locator4Bands": [
+   "6"
+  ]
  },
  "mults": [
   {

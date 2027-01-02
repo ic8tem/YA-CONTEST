@@ -36,17 +36,17 @@ public static class BandSetup
     /// <summary>La riga della banda, se ci si arriva con un transverter.</summary>
     public static BandRow? Xvtr(IEnumerable<BandRow>? rows, string band) => Row(rows, band) is { Xvtr: true } r ? r : null;
 
-    /// <summary>Frequenza che una radio può dare a un transverter: dentro una banda dei radioamatori o poco fuori (144–148 MHz su 28–32).</summary>
-    public static bool Possible(double ifKHz) => ifKHz > 0 && Band.All.Any(b => ifKHz >= b.LowKHz * 0.93 && ifKHz <= b.HighKHz * 1.08);
+    /// <summary>Frequenza che una radio può dare a un transverter: dentro una banda dei radioamatori o poco fuori, mai più di 10 MHz (144–148 MHz su 28–32).</summary>
+    public static bool Possible(double ifKHz) => ifKHz > 0 && Band.All.Any(b => ifKHz >= Math.Max(b.LowKHz * 0.93, b.LowKHz - 10_000) && ifKHz <= Math.Min(b.HighKHz * 1.08, b.HighKHz + 10_000));
 
     /// <summary>Perché con questa riga non si può lavorare su <paramref name="rfKHz"/> (oscillatore sbagliato), o null.</summary>
     public static string? Problem(BandRow? row, double rfKHz)
     {
         if (row is not { Xvtr: true }) return null;
         string F(double khz) => (khz / 1000).ToString("0.###", Lang.Culture);
-        if (row.LoMHz <= 0) return $"transverter dei {AmpBandPolicy.Label(row.Band)} senza oscillatore";
+        if (row.LoMHz <= 0) return $"{AmpBandPolicy.Label(row.Band)}: manca l'oscillatore del transverter";
         double i = row.ToIf(rfKHz);
-        return Possible(i) ? null : $"transverter dei {AmpBandPolicy.Label(row.Band)}: con l'oscillatore a {F(row.LoMHz * 1000)} MHz la radio dovrebbe andare a {F(i)} MHz, impossibile";
+        return Possible(i) ? null : $"{AmpBandPolicy.Label(row.Band)}: con l'oscillatore a {F(row.LoMHz * 1000)} MHz la radio andrebbe a {F(i)} MHz";
     }
 
     /// <summary>

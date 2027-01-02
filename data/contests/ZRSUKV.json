@@ -10,7 +10,8 @@
  "when": "primo sabato e domenica di marzo, maggio, giugno e luglio, sabato 14:00 – domenica 13:59 UTC (ZRS marčevsko, majsko, junijsko e julijsko UKV tekmovanje; coincidono con il I e II subregionale IARU, la gara microonde e il III subregionale). 2027 (dalla regola «primo sabato e domenica del mese»): 6–7/3, 1–2/5, 5–6/6, 3–4/7",
  "modes": [
   "CW",
-  "SSB"
+  "SSB",
+  "FM"
  ],
  "bands": [
   "2",

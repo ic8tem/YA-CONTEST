@@ -209,12 +209,7 @@ public sealed class SetupGuideWindow : Window
                 Say("Punteggio online, Club Log e QRZ.com sono nella stessa finestra. Di serie sono spenti: se non li usi lascia tutto com'è.");
                 Actions(Btn("Apri «Rete»…", () => OpenNetwork("Cluster")));
                 break;
-            case GuideStep.RotorAmp:
-                Say("Solo se li comandi dal PC. Se non li hai, vai avanti.");
-                Actions(
-                    Btn("Rotori d'antenna…", async () => { if (await new RotorsDialog(_s).ShowDialog<bool>(this)) _w.Services?.Restart(); }),
-                    Btn("Amplificatore…", () => OpenRadio("Amplificatore")));
-                break;
+            case GuideStep.RotorAmp: RotorPage(); break;
             case GuideStep.Databases: DatabasesPage(); break;
             case GuideStep.Backup:
                 Say("Ogni QSO si scrive subito sul disco. La copia di sicurezza ne mette un'altra dove vuoi tu: una chiavetta, un altro disco, la cartella di OneDrive o Dropbox.");
@@ -231,6 +226,22 @@ public sealed class SetupGuideWindow : Window
         _scroll.Offset = default;
         Refresh();
         _next.Focus();
+    }
+
+    void RotorPage()
+    {
+        Say("Solo se li comandi dal PC. Se non li hai, vai avanti.");
+        Actions(
+            Btn("Rotori d'antenna…", async () => { if (!await new RotorsDialog(_s).ShowDialog<bool>(this)) return; _w.Services?.Restart(); if (_step == GuideStep.RotorAmp) Go(_step); }),
+            Btn("Amplificatore…", () => OpenRadio("Amplificatore")));
+        var l = (_s.Rotors ?? new()).Where(r => r.Enabled && r.Type is not ("none" or "")).ToList();
+        for (int i = 0; i < l.Count; i++)
+        {
+            var c = l[i];
+            _body.Children.Add(RotorQuestions.Build(c, c.Name.Length > 0 ? "Rotore " + c.Name : l.Count > 1 ? $"Rotore {i + 1}" : "Rotore", () => { _s.Save(); _w.Services?.RotorSetupChanged(); },
+                () => _w.Services?.Rotors.Units.FirstOrDefault(u => ReferenceEquals(u.Config, c)) is { } unit ? _w.Services.RotorTest(unit) : "Il rotore non è acceso: controlla tipo e porta",
+                () => { if (_w.Services?.HasRotor == true) _w.Services.StopRotor(); }));
+        }
     }
 
     void LanguagePage()

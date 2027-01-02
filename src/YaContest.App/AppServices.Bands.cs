@@ -36,7 +36,7 @@ public sealed partial class AppServices
         return true;
     }
 
-    const string BandTableHint = ". Correggi la riga in Impostazioni › Radio, keyer e audio › Tabella per banda";
+    const string BandTableHint = ". Correggi: Impostazioni › Radio › Tabella per banda";
 
     /// <summary>Oscillatore sbagliato per la banda di adesso: non si trasmette.</summary>
     string? BandTxProblem => BandSetup.Problem(BandSetup.Row(_s.BandRows, _w.CurrentBand), SplitTxKHz ?? _w.FreqKHz);

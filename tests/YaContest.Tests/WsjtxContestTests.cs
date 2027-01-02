@@ -76,15 +76,6 @@ public class WsjtxContestTests
             WsjtxContest.RefusedText(q, "FT8", "WSJT-X", WsjtxContest.Refused(e, q, "FT8")!));
     }
 
-    [Theory]
-    [InlineData(null, true)]            // senza radio comanda WSJT-X, come prima
-    [InlineData(Mode.RTTY, true)]       // radio in DATA
-    [InlineData(Mode.FT8, true)]
-    [InlineData(Mode.CW, false)]
-    [InlineData(Mode.SSB, false)]
-    [InlineData(Mode.FM, false)]
-    public void Lo_stato_di_WSJTX_non_cambia_il_modo_con_la_radio_in_CW_o_in_fonia(Mode? radio, bool ok) => Assert.Equal(ok, WsjtxContest.MayFollow(radio));
-
     [Fact]
     public void Rapporto_e_progressivo_attaccati()
     {

@@ -36,6 +36,8 @@ public sealed partial class VhfTools : IDisposable
     public VhfTools(VhfSettings s, MainLink link, Func<IReadOnlyCollection<KstUser>> users, IKstClient kst, SkedPanel sked, Func<IReadOnlyList<string>> contestBands)
     {
         _s = s; _link = link; _users = users; _kst = kst; _sked = sked; _contestBands = contestBands;
+        _rotor = new RotorLink(_link.Send);
+        _tour.Blocked = az => _rotor.Sectors.At(az) != null;
         _aimTab = new TabItem { Header = "Puntamento", Content = BuildPointing() };
         Tabs = new[]
         {
@@ -50,6 +52,11 @@ public sealed partial class VhfTools : IDisposable
         _ = _data.LoadAsync();
         _link.RotorChanged += _ => Dispatcher.UIThread.Post(() => { RenderBeam(); if (_aimTab.IsSelected) PaintRose(); });
         _link.RotorHand += () => Dispatcher.UIThread.Post(PauseTour);
+        _link.Other += _rotor.Handle;
+        _link.Lost += () => Dispatcher.UIThread.Post(() => { _rotor.Reset(); RenderTour(); });
+        _rotor.Changed += () => Dispatcher.UIThread.Post(() => { CqToTour(); RenderTour(); if (_aimTab.IsSelected) PaintRose(); });
+        _rotor.Refused += az => Dispatcher.UIThread.Post(() => { if (_tour.Refused(az) is int a) _link.Rotor(a); RenderTour(); });
+        _rotor.ResumeAsked += () => Dispatcher.UIThread.Post(() => { if (PointingOn) Command(_tour.Resume()); });
         RenderPointing(); RenderTour();
     }
 

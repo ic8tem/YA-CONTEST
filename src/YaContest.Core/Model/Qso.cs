@@ -59,6 +59,8 @@ public sealed class Qso
     /// <summary>Propagazione con la sigla ADIF (EME, MS, ES…), se il programma che ha fatto il QSO la dice.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? PropMode { get; set; }
+    /// <summary>Il locatore viene da una banca dati e non è stato copiato né confermato: da rivedere. Resta nel log, non va nelle esportazioni.</summary>
+    public bool LocUnconfirmed { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }

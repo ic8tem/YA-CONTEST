@@ -32,17 +32,17 @@ public sealed class RotorsDialog : FormDialog
 
     sealed class Tab
     {
-        public CheckBox On = null!, NorthPass = null!, Bidir = null!, Elev = null!, Ramp = null!;
+        public CheckBox On = null!, Bidir = null!, Elev = null!, Ramp = null!;
         public TextBox Name = null!, Host = null!, Sectors = null!;
-        public ComboBox Color = null!, Type = null!, Port = null!, Remote = null!;
-        public NumericUpDown Model = null!, Offset = null!, AzOff = null!, Min = null!, Max = null!, Beam = null!, Up50 = null!, Up75 = null!, Down75 = null!, Down50 = null!;
+        public ComboBox NorthPass = null!, Color = null!, Type = null!, Port = null!, Remote = null!;
+        public NumericUpDown Model = null!, Offset = null!, AzOff = null!, Min = null!, Max = null!, Over = null!, Beam = null!, Up50 = null!, Up75 = null!, Down75 = null!, Down50 = null!;
         public readonly List<(string Band, CheckBox Box)> Bands = new();
         public string TypeKey => Types.FirstOrDefault(kv => kv.Value == Type.SelectedItem as string).Key ?? "none";
     }
 
     readonly Settings _s;
     static readonly string[] AutoNames = { "mai", "solo se fuori dal fascio", "sempre" };
-    readonly CheckBox _panel, _warn;
+    readonly CheckBox _panel, _warn, _sectors;
     readonly ComboBox _autoHf, _auto50, _auto144;
     readonly NumericUpDown _stall, _max, _moonMin, _moonStep, _windKmh;
     readonly CheckBox _wind;
@@ -55,12 +55,13 @@ public sealed class RotorsDialog : FormDialog
         Section("Opzioni");
         _panel = Row("Pannello", new CheckBox { IsChecked = s.RotorPanelOn, Content = "Mostra il pannello dei rotori" },
             "Una riga sotto la striscia della radio, solo se c'è almeno un rotore: posizione, destinazione, → DX, percorso lungo, STOP e gradi a mano. Senza pannello restano Alt+L, Alt+Maiusc+L e Ctrl+Maiusc+B (STOP di tutti).");
+        _sectors = Row("Settori vietati", new CheckBox { IsChecked = s.RotorShowSectors, Content = "Mostrali in rosso sulle rose e sulla mappa" }, "Anche senza il rosso i settori valgono lo stesso.");
         ComboBox Auto(string label, RotorAutoMode m, string tip) => Row(label, Combo(AutoNames, AutoNames[(int)m]), tip);
-        _autoHf = Auto("Gira da solo in HF", s.RotorAutoHf, "Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo.");
-        _auto50 = Auto("Gira da solo a 50 e 70 MHz", s.RotorAuto50 ?? RotorAutoMode.Never, "Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.");
-        _auto144 = Auto("Gira da solo da 144 MHz in su", s.RotorAuto144 ?? RotorAutoMode.Never, "Serve il locatore (campo, call history, chat KST). Alt+L gira a mano.");
+        _autoHf = Auto("Gira da solo in HF", s.RotorAutoHf, "Dopo un attimo di pausa nella scrittura il rotore va verso la stazione nel campo. In HF di serie mai: gireresti a ogni nominativo. In RUN, mentre chiami CQ, non gira mai da solo su nessuna banda: compare «fuori dal fascio» con «Gira».");
+        _auto50 = Auto("Gira da solo a 50 e 70 MHz", s.RotorAuto50 ?? RotorAutoMode.Never, "Serve il locatore (campo, call history, chat KST). In RUN mai, solo l'avviso. Alt+L gira a mano.");
+        _auto144 = Auto("Gira da solo da 144 MHz in su", s.RotorAuto144 ?? RotorAutoMode.Never, "Serve il locatore (campo, call history, chat KST). In RUN mai, solo l'avviso. Alt+L gira a mano.");
         _warn = Row("Avviso", new CheckBox { IsChecked = s.RotorBeamWarn, Content = "Avvisa se la stazione scritta è fuori dal fascio (da 50 MHz in su)" },
-            "Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore.");
+            "Nel pannello dei rotori, con il pulsante «Gira». Conta la larghezza del lobo del rotore o, col modulo VHF aperto, quella scritta nel modulo per la banda.");
         _stall = Row("Rotore bloccato (secondi)", Num(s.RotorStallSec, 0, 120), "Se il rotore è comandato e la posizione non cambia per questo tempo, il programma lo ferma e avvisa. 0 = controllo spento.");
         _max = Row("Giro più lungo (secondi)", Num(s.RotorMaxSec, 0, 600), "Dopo questo tempo il rotore si ferma comunque. I rotori lenti fanno un giro in 60–100 secondi. 0 = controllo spento.");
         _moonMin = Row("Luna: elevazione minima (gradi)", Num(s.MoonMinEl, 0, 45), "Sotto questa elevazione l'inseguimento aspetta che la Luna salga. Il pulsante «Luna» compare nel pannello dei rotori quando il contest si fa via Luna (EME).");
@@ -88,11 +89,12 @@ public sealed class RotorsDialog : FormDialog
         t.Offset = Row("Scostamento con «Tutti» (gradi)", Num(c.Offset, 0, 359), "Gradi aggiunti quando si girano più rotori insieme: 180 per un'antenna montata all'indietro. Comandato da solo il rotore va dove dici.");
         t.AzOff = Row("Correzione della lettura (gradi)", Num(c.AzOffset, -180, 180), "Azimut vero = letto + correzione, per un rotore montato storto o tarato male.");
         t.Min = Row("Inizio della corsa (gradi)", Num(c.MinAz, 0, 359));
-        t.Max = Row("Fine della corsa (gradi)", Num(c.MaxAz, 1, 450), "360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.");
-        t.NorthPass = Row("Fine corsa", new CheckBox { IsChecked = c.NorthPassing, Content = "a Sud (il rotore attraversa il nord)" });
-        t.Sectors = Row("Settori vietati", new TextBox { Text = c.Sectors, Watermark = "300-20; 90-110" },
-            "Da-a in senso orario, separati da «;»: il rotore non ci va e, se è comandato direttamente, non li attraversa (tralicci, alberi, cavi). Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la destinazione.");
-        t.Beam = Row("Larghezza del lobo (gradi)", Num(c.BeamWidth, 5, 180), "Solo per il disegno sulla mappa.");
+        t.Max = Row("Fine della corsa (gradi)", Num(c.MaxAz, 1, 450), "Per un sud passante. 360 = rotore senza overlap. Fino a 450 per i rotori con overlap (GS-232, SPID, EasyComm, Hamlib): il programma prende la strada più breve. Corsa e fine corsa valgono per i rotori comandati direttamente; YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.");
+        t.NorthPass = Row("Fine corsa", Combo(RotorQuestions.Stops, RotorQuestions.Stops[c.NorthPassing ? 1 : 0]), RotorQuestions.StopHint);
+        t.Over = Row("Overlap a Sud (gradi)", Num(c.NorthOverlap, 0, 90), "Solo per un nord passante: quanto gira oltre il giro completo, 0 = niente. Scrivilo solo se il controllore dice e accetta gradi oltre 540 (SPID, EasyComm, Hamlib); il GS-232 si ferma a 450.");
+        t.Sectors = Row("Settori vietati", new TextBox { Text = RotorSectors.Lines(c.SectorList), AcceptsReturn = true, MinHeight = 64, Watermark = "120-150 tetto del vicino" },
+            RotorQuestions.SectorHint + " Con YA-ROT, PstRotator, N1MM e il server remoto si controlla solo la direzione da puntare, non la strada; con il Prosistel il giro lo sceglie il controllore.");
+        t.Beam = Row("Larghezza del lobo (gradi)", Num(c.BeamWidth, 5, 180), "Serve per il disegno sulla mappa, per l'avviso «fuori dal fascio» e per la rotazione automatica. Da 50 MHz in su, col modulo VHF aperto, vale invece la larghezza per banda scritta nelle impostazioni del modulo.");
         t.Bidir = Row("Antenna", new CheckBox { IsChecked = c.Bidirectional, Content = "bidirezionale (dipolo rotativo): basta mezzo giro" });
         t.Elev = Row("Elevazione", new CheckBox { IsChecked = c.Elevation, Content = "Il rotore muove anche l'elevazione" }, "Serve per inseguire la Luna. Per GS-232, SPID, EasyComm, Prosistel, Hamlib, YA-ROT e PstRotator.");
         t.Ramp = Row("Rampa", new CheckBox { IsChecked = c.Ramp, Content = "Parti e fermati piano" }, "Parte al 50% della velocità, passa al 75% e poi va al 100%; prima di arrivare fa il contrario. Funziona con Yaesu GS-232B e con rotctld (YA-ROT server): gli altri controllori non hanno un comando di velocità.");
@@ -115,9 +117,10 @@ public sealed class RotorsDialog : FormDialog
             t.Host.IsEnabled = k is "ya-rot" or "ya-rot-net" or "pstrotator" or "n1mm"; t.Host.Watermark = AppServices.DefaultRotorHost(k);
             t.Remote.IsEnabled = k == "ip-trx-ctrl"; t.Elev.IsEnabled = probe.TakesElevation; t.Ramp.IsEnabled = probe.TakesSpeed;
             t.Up50.IsEnabled = t.Up75.IsEnabled = t.Down75.IsEnabled = t.Down50.IsEnabled = probe.TakesSpeed && t.Ramp.IsChecked == true;
-            t.Min.IsEnabled = t.Max.IsEnabled = probe.KnowsPath && t.NorthPass.IsChecked != true; t.NorthPass.IsEnabled = probe.KnowsPath;
+            t.Min.IsEnabled = t.Max.IsEnabled = probe.KnowsPath && t.NorthPass.SelectedIndex != 1; t.NorthPass.IsEnabled = probe.KnowsPath;
+            t.Over.IsEnabled = probe.TakesNorthOverlap && t.NorthPass.SelectedIndex == 1;
         }
-        t.Type.SelectionChanged += (_, _) => Enable(); t.NorthPass.IsCheckedChanged += (_, _) => Enable(); t.Ramp.IsCheckedChanged += (_, _) => Enable();
+        t.Type.SelectionChanged += (_, _) => Enable(); t.NorthPass.SelectionChanged += (_, _) => Enable(); t.Ramp.IsCheckedChanged += (_, _) => Enable();
         Enable();
     }
 
@@ -127,7 +130,7 @@ public sealed class RotorsDialog : FormDialog
         {
             var t = _tabs[i];
             RotorConfig.ParseSectors(t.Sectors.Text, out bool ok);
-            if (!ok) return $"Rotore {i + 1}: i settori vietati si scrivono così: 300-20; 90-110";
+            if (!ok) return $"Rotore {i + 1}: " + RotorQuestions.SectorError;
             if (t.TypeKey == "none" || t.On.IsChecked != true) continue;
             if (t.Port.IsEnabled && t.TypeKey != "hamlib" && (t.Port.SelectedItem as string ?? "").Length == 0) return $"Rotore {i + 1}: scegli la porta COM";
             if (t.Min.IsEnabled && (t.Min.Value ?? 0) >= (t.Max.Value ?? 360)) return $"Rotore {i + 1}: la fine della corsa dev'essere dopo l'inizio";
@@ -137,7 +140,7 @@ public sealed class RotorsDialog : FormDialog
 
     protected override void Apply()
     {
-        _s.RotorPanelOn = _panel.IsChecked == true;
+        _s.RotorPanelOn = _panel.IsChecked == true; _s.RotorShowSectors = _sectors.IsChecked == true;
         RotorAutoMode M(ComboBox c) => (RotorAutoMode)Math.Max(0, c.SelectedIndex);
         _s.RotorAutoHf = M(_autoHf); _s.RotorAuto50 = M(_auto50); _s.RotorAuto144 = M(_auto144); _s.RotorBeamWarn = _warn.IsChecked == true;
         _s.RotorStallSec = (int)(_stall.Value ?? 10); _s.RotorMaxSec = (int)(_max.Value ?? 120);
@@ -148,12 +151,13 @@ public sealed class RotorsDialog : FormDialog
             Color = t.Color.SelectedItem is string col ? ColorNames.FirstOrDefault(kv => kv.Value == col, new(col, col)).Key : "",
             HamlibModel = (int)(t.Model.Value ?? 1), Port = t.Port.SelectedItem as string ?? "", Host = (t.Host.Text ?? "").Trim(),
             RemoteNumber = Math.Max(0, t.Remote.SelectedIndex), Offset = (double)(t.Offset.Value ?? 0), AzOffset = (double)(t.AzOff.Value ?? 0),
-            MinAz = (int)(t.Min.Value ?? 0), MaxAz = (int)(t.Max.Value ?? 360), NorthPassing = t.NorthPass.IsChecked == true,
-            Sectors = (t.Sectors.Text ?? "").Trim(), BeamWidth = (int)(t.Beam.Value ?? 30), Bidirectional = t.Bidir.IsChecked == true,
+            MinAz = (int)(t.Min.Value ?? 0), MaxAz = (int)(t.Max.Value ?? 360), NorthPassing = t.NorthPass.SelectedIndex == 1, NorthOverlap = (int)(t.Over.Value ?? 0),
+            BeamWidth = (int)(t.Beam.Value ?? 30), Bidirectional = t.Bidir.IsChecked == true,
             Elevation = t.Elev.IsChecked == true, Ramp = t.Ramp.IsChecked == true, RampStart50 = (double)(t.Up50.Value ?? 1), RampStart75 = (double)(t.Up75.Value ?? 1),
             RampStop75 = (double)(t.Down75.Value ?? 2), RampStop50 = (double)(t.Down50.Value ?? 1),
             Bands = t.Bands.Where(b => b.Box.IsChecked == true).Select(b => b.Band).ToList(),
         }).ToList();
+        for (int i = 0; i < l.Count; i++) l[i].SetSectors(_tabs[i].Sectors.Text);
         while (l.Count > 0 && l[^1].Type == "none") l.RemoveAt(l.Count - 1);
         _s.Rotors = l;
         _s.Save();

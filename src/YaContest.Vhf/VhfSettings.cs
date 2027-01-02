@@ -54,8 +54,22 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     // sked
     /// <summary>Al clic su «Vai» il principale gira anche il rotore verso la stazione (se un rotore è configurato).</summary>
     public bool SkedRotate { get; set; } = true;
-    /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
+    /// <summary>Suono di sistema agli avvisi degli sked.</summary>
     public bool SkedSound { get; set; } = true;
+    /// <summary>Avviso a video degli sked, che resta finché non si risponde.</summary>
+    public bool SkedAlert { get; set; } = true;
+    /// <summary>Primo avviso tanti minuti prima (il secondo è sempre all'ora).</summary>
+    public int SkedLeadMinutes { get; set; } = 3;
+    /// <summary>Avviso a video, senza suono, dei messaggi scritti a me e della chat caduta.</summary>
+    public bool KstAlert { get; set; } = true;
+    /// <summary>Avviso se due sked sono a meno di 5 minuti, e 5 minuti dopo l'ora se il QSO non c'è.</summary>
+    public bool SkedRescue { get; set; } = true;
+    /// <summary>Pulsanti coi messaggi pronti, uno per riga: «scritta | testo».</summary>
+    public string KstButtons { get; set; } = YaContest.Core.Net.KstQuick.Default;
+    /// <summary>Gli stessi avvisi anche nella finestra principale di YA-CONTEST.</summary>
+    public bool MainAlerts { get; set; } = true;
+    /// <summary>In contest, un messaggio con rapporto e numero (o locatore) chiede un secondo Invio.</summary>
+    public bool KstExchangeCheck { get; set; } = true;
 
     // strumenti VHF (linguette Tropo, Nel fascio, Multibanda, MS/EME)
     /// <summary>Larghezza del fascio a −3 dB per banda (gradi).</summary>
@@ -69,6 +83,10 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public string TourSteps { get; set; } = "0/60, 90/60, 180/60, 270/60";
     /// <summary>Raggio (km) entro cui si cercano i quadratini più popolati.</summary>
     public int TourKm { get; set; } = 750;
+    /// <summary>Il giro d'ascolto gira anche mentre si chiama CQ. Spento di serie: durante il CQ l'antenna non si muove da sola.</summary>
+    public bool TourCq { get; set; }
+    /// <summary>CQ per ogni direzione, con la voce qui sopra accesa.</summary>
+    public int TourCqCount { get; set; } = 3;
     /// <summary>La previsione tropo pesa sulla direzione consigliata.</summary>
     public bool PointingTropo { get; set; } = true;
     /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>

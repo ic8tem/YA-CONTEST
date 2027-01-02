@@ -45,6 +45,8 @@ public class BandSetupTests
     [InlineData("2", 116, 144300, true)]
     [InlineData("2", 116, 147900, true)]      // 31,9 MHz: fuori dai 10 metri ma le radio ci vanno
     [InlineData("70cm", 116, 432200, false)]  // oscillatore dei 144: la radio andrebbe a 316 MHz
+    [InlineData("23cm", 116, 1296200, false)] // la radio andrebbe a 1180 MHz: troppo fuori dai 23 cm
+    [InlineData("23cm", 1152, 1296200, true)]
     [InlineData("6", 116, 50150, false)]      // IF negativa
     [InlineData("2", 0, 144300, false)]       // oscillatore mancante
     public void IF_impossibile_si_dice_e_non_si_trasmette(string band, double lo, double rf, bool ok) => Assert.Equal(ok, BandSetup.Problem(X(band, lo), rf) == null);

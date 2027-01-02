@@ -18,12 +18,6 @@ public static class WsjtxContest
     }
 
     /// <summary>
-    /// Lo stato di WSJT-X può cambiare il modo del programma? Senza radio sì; con la radio solo se anche lei è in un modo digitale
-    /// (<paramref name="radio"/>: il modo della radio come lo intende il contest): in SSB o in CW comanda la radio.
-    /// </summary>
-    public static bool MayFollow(Mode? radio) => radio is not (Mode.CW or Mode.SSB or Mode.FM or Mode.AM);
-
-    /// <summary>
     /// Perché il contest non ammette questo QSO digitale, o null se lo ammette. Si guardano i modi del contest (il nome vero: Q65 non
     /// passa per RTTY) e i divieti legati al modo, anche per banda e per ora (IAC: digitali solo a 50 MHz).
     /// </summary>

@@ -13,7 +13,7 @@ public static class QsoEdit
     public static bool Same(Qso a, Qso b) =>
         a.TimeUtc == b.TimeUtc && a.FreqKHz == b.FreqKHz && a.Band == b.Band && a.Mode == b.Mode && a.Call == b.Call && a.SentRst == b.SentRst && a.SentExch == b.SentExch
         && a.RcvdRst == b.RcvdRst && a.RcvdExch.SequenceEqual(b.RcvdExch) && a.SentNr == b.SentNr && a.Operator == b.Operator && a.Radio == b.Radio && a.IsRun == b.IsRun
-        && a.Comment == b.Comment && a.Station == b.Station && a.XQso == b.XQso && a.NoCat == b.NoCat && a.TxForbidden == b.TxForbidden;
+        && a.Comment == b.Comment && a.Station == b.Station && a.XQso == b.XQso && a.NoCat == b.NoCat && a.TxForbidden == b.TxForbidden && a.LocUnconfirmed == b.LocUnconfirmed;
 
     /// <summary>
     /// Prima di salvare una correzione: il QSO nel log è ancora quello che si è aperto? Con più postazioni può averlo corretto o

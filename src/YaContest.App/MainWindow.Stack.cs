@@ -41,10 +41,12 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Alt+A: il nominativo scritto va in attesa e il campo si libera, per lavorare prima un altro.</summary>
+    /// <summary>Alt+A: il nominativo scritto va in attesa e il campo si libera, per lavorare prima un altro. Da 50 MHz in su, se gli si è già
+    /// risposto, va fra i QSO da finire.</summary>
     void StackEntry()
     {
         var call = EntryCall;
+        if (TodoInstead) { PutAside(); return; }
         _call.Focus();
         if (call.Length == 0) { Toast("Scrivi il nominativo da mettere in attesa, poi Alt+A"); return; }
         if (!_run) { Toast("I nominativi in attesa servono in RUN"); return; }

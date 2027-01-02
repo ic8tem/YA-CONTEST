@@ -238,6 +238,7 @@ public sealed partial class AppServices : IDisposable
             TrimMemoryOnce();
             LoadHistoryForContest();
             InvalidateSpotHints();
+            ResetLocCountries();
         }
         catch (Exception ex) { Diagnostics.Write("Banche dati", ex); }
         DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + " oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)" : "Banche dati: " + string.Join(", ", notes);
@@ -474,7 +475,7 @@ public sealed partial class AppServices : IDisposable
             LocatorResult r;
             lock (_locLock) r = _locators.Lookup(call);
             if (r.Best == null) return null;
-            return r.Best + (r.Conflict ? " (in conflitto: " + string.Join(", ", r.Candidates.Take(3).Select(c => c.ToString())) + ")" : "");
+            return r.Best + (r.Conflict ? " (in conflitto: " + LocatorDatabase.ConflictText(r) + ")" : "");
         }
         catch { return null; }
     }
@@ -491,17 +492,13 @@ public sealed partial class AppServices : IDisposable
         var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && q.Counts)
             .SelectMany(q => q.RcvdExch).LastOrDefault(x => x.Length >= 6 && YaContest.Core.Geo.Locator.IsValid(x));
         if (fromLog != null) return fromLog.ToUpperInvariant()[..6];
+        string? db = null;
+        if (!(call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")))
+            try { lock (_locLock) db = _locators.Lookup(call).Best; } catch { }
         if (HistoryFor(call) is { } h)
             foreach (var k in new[] { "locator", "Loc1", "LOC1", "Grid", "GRID", "Locator", "loc1" })
-                if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) return v.ToUpperInvariant();
-        if (call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")) return null;
-        try
-        {
-            LocatorResult r;
-            lock (_locLock) r = _locators.Lookup(call);
-            return r.Best;
-        }
-        catch { return null; }
+                if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) return LocatorConfirm.Fuller(v.ToUpperInvariant(), db);
+        return db;
     }
 
     /// <summary>
@@ -1997,11 +1994,10 @@ public sealed partial class AppServices : IDisposable
                     _wsjtxSeen = DateTime.UtcNow;
                     var mode = st.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => (Mode?)null };
                     if (mode != null) _wsjtxMode = mode;
-                    // la frequenza la dà la radio se c'è il CAT; il modo segue WSJT-X (la radio vede solo DATA)
+                    if (mode != null) mode = WsjtxModes.Follow(mode.Value, _rig is { Status: DeviceStatus.Connected } rg ? rg.Mode : null, _w.Session?.Def.Modes);
+                    // la frequenza la dà la radio se c'è il CAT; il modo segue WSJT-X (la radio vede solo USB/DATA)
                     var khz = _rig == null && st.DialFrequencyHz > 0 ? st.DialFrequencyHz / 1000.0 : _w.FreqKHz;
-                    // radio in CW o in fonia: comanda lei, WSJT-X aperto di fianco non cambia il modo del programma
-                    var radio = _rig is { Status: DeviceStatus.Connected } rg ? RigModeForContest(rg.Mode) : null;
-                    if (mode != null && mode != _w.CurrentMode && WsjtxContest.MayFollow(radio)) { _w.SetRadio(khz, mode); UpdateRx(_w.CurrentMode); }
+                    if (mode != null && mode != _w.CurrentMode) { _w.SetRadio(khz, mode); UpdateRx(_w.CurrentMode); }
                     else if (_rig == null && st.DialFrequencyHz > 0) _w.SetRadio(khz, null);
                 });
                 _wsjtx.Error += ex => Diagnostics.Write("WSJT-X UDP", ex);
@@ -2079,7 +2075,8 @@ public sealed partial class AppServices : IDisposable
         {
             var text = WsjtxContest.RefusedText(q, m.Mode, m.Id, why);
             Diagnostics.Trace(LogTopic.Net | LogTopic.Contest, "WSJT-X", text);
-            _w.Toast(text); return;
+            if (!_w.RefusedInRuleBar(q, m.Id)) _w.Toast(text);
+            return;
         }
         var added = s.Add(q);
         OnQsoLogged(added);
@@ -2240,9 +2237,7 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
-    static readonly (double Lo, double Hi)[] BeaconSegments = { (144400, 144500), (432400, 432490), (1296800, 1296994) };
-
-    public static bool InBeaconSegment(double rfKHz) => BeaconSegments.Any(b => rfKHz >= b.Lo && rfKHz <= b.Hi);
+    public static bool InBeaconSegment(double rfKHz) => YaContest.Core.Contest.BeaconSpots.InSegment(rfKHz);
 
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
@@ -2472,15 +2467,16 @@ public sealed partial class AppServices : IDisposable
     {
         var raz = RotorNow?.Azimuth; _vhfRotAz = raz ?? double.NaN;   // rotore appena riacceso: la prima lettura parte comunque
         _moonSent = "";
+        RotorVhfHello();
         _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
         var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = raz };
         var sess = _w.Session;
         if (sess != null)
         {
-            h.Contest = sess.Def.Name; h.Bands = sess.Def.Bands.ToList();
+            h.Contest = sess.Def.Name; h.StationLog = sess.Def.IsStationLog; h.Bands = sess.Def.Bands.ToList();
             h.Session = Path.GetFileNameWithoutExtension(sess.FilePath ?? "");
-            lock (sess.Log) h.Qsos = sess.Log.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
         }
+        h.Qsos = VhfQsos(); _vhfWorked.Reset(h.Qsos);
         return h;
     }
 
@@ -2490,17 +2486,18 @@ public sealed partial class AppServices : IDisposable
     {
         try
         {
-            if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
+            if (t == "call") CallFromVhf(e);
+            else if (OnVhfRotorCommand(t, e)) { }      // giro d'ascolto, fascio per banda
             else if (OnVhfPanCommand(t, e)) { }        // panadapter nel modulo VHF: SDR, QSY, split, spot, skimmer
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
-            else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
-            else if (t == "skedalert") SkedAlert(e);
+            else if (t == "sked") { if (VhfLinkMsg.Parse<VhfLinkSkedGo>(e) is { } g) GoToSked(g); }   // clic su uno sked: QSY, nominativo e rotore
+            else if (t == "alerts") { if (VhfLinkMsg.Parse<VhfLinkAlerts>(e) is { } al) _w.ShowVhfAlerts(al.Items); }
             else if (t == "rotorstop") { if (HasRotor) StopRotor(); }
             else if (t == "rotorfree") { if (HasRotor && e.TryGetProperty("dir", out var fd) && fd.TryGetInt32(out var d1) && d1 is 1 or -1) RotateFree(d1); }
             else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
             else if (t == "moon") { if (e.TryGetProperty("on", out var mo)) SetMoon(mo.ValueKind == System.Text.Json.JsonValueKind.True); }
             else if (t == "aim") SetAim(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az })); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
@@ -2521,7 +2518,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_w.Session?.ReadOnly == true) return;
         Safe(() => RecordQso(q));
-        if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
+        if (_vhf != null && !q.IsDupe) Safe(() => { _vhfWorked.Sent(new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }); _vhf.SendQso(q.Call, VhfLoc(q), q.Band); });
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
@@ -2644,6 +2641,8 @@ public sealed partial class AppServices : IDisposable
             if (RotorNow?.Azimuth is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
             else if (RotorNow?.Azimuth == null && !double.IsNaN(_vhfRotAz)) { _vhfRotAz = double.NaN; Safe(() => _vhf.SendRotorNone()); }   // altra banda senza rotore, o rotore tolto
             VhfPanTick();
+            if (_ticks % 2 == 0) VhfLogTick();
+            _w.RefreshVhfAlerts();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 30 == 0) { OffTimeTick(); TestQsosTick(); }

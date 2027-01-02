@@ -84,6 +84,17 @@
    {
     "when": {
      "mode": [
+      "FM"
+     ],
+     "band": [
+      "6"
+     ]
+    },
+    "reason": "A 50 MHz solo CW e SSB"
+   },
+   {
+    "when": {
+     "mode": [
       "DIG"
      ]
     },

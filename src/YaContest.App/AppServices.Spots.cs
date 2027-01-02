@@ -41,8 +41,9 @@ public sealed partial class AppServices
             return;
         }
         NoteOpening(s);
-        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»)
-        if (_vhf != null && s.FreqKHz >= 50000 && _vhf.Clients > 0) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
+        bool beacon = BeaconSpots.Is(s.FreqKHz, s.Call, s.Comment, s.RbnType);
+        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»); i beacon non si lavorano
+        if (_vhf != null && !beacon && s.FreqKHz >= 50000 && _vhf.Clients > 0 && !SpotTooFar(new SpotItem(s.FreqKHz, s.Call, s.Spotter, s.Comment, s.TimeUtc, ""))) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name))
         {   // bande fuori dal contest
             if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: scartato, banda fuori dal contest");
@@ -50,12 +51,12 @@ public sealed partial class AppServices
         }
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);
-        var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode);
+        var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode, beacon ? SpotItem.ClusterBeacon : "");
         _splitHints.Note(s.Call, s.FreqKHz, s.Comment, SpotMode(item) == "PH", DateTime.UtcNow);
         if (session != null)
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
-            if (SpotAllowed(item)) ToastOtherMode(item);
+            if (SpotAllowed(item)) { if (!beacon) ToastOtherMode(item); }
             else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: nascosto, modo {SpotMode(item)} fuori dal contest");
         }
         _w.SpotsPanel.Add(item);
@@ -208,7 +209,7 @@ public sealed partial class AppServices
     /// <summary>Scritte dello spot per la band map: stato, nominativo probabile («forse …»), riferimento, peso e «UP 2».</summary>
     internal (string Status, string? Bust, string Extra) SpotText(SpotItem s)
     {
-        if (s.IsPresence) return ("", null, s.Comment);
+        if (s.IsPresence) return ("", null, s.Maybe.Length > 0 ? MaybeMark + s.Maybe + " · " + s.Comment : s.Comment);
         var st = SpotStatus(s, out var ex, out _);   // WAE: «+4 molt.» al posto di «molt.»
         var (bust, extra) = _spotTexts.Get(s, Looks(), DateTime.UtcNow, x => (BustedHint(x), SpotExtra(x)));
         if (extra.Length > 0) ex = ex.Length > 0 ? ex + " · " + extra : extra;
@@ -302,7 +303,7 @@ public sealed partial class AppServices
         var f = _w.FreqKHz;
         var cand = dir > 0 ? list.Where(x => x.FreqKHz > f + 0.2) : list.Where(x => x.FreqKHz < f - 0.2).Reverse();
         var visible = SpotVisibility();   // i filtri della band map valgono anche qui
-        var next = cand.FirstOrDefault(x => x.IsPresence || SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts) && !Suspect(x));
+        var next = cand.FirstOrDefault(x => x.IsPresence ? x.Maybe.Length == 0 : SpotStatus(x, out _, out var pts) is var st && st is not ("doppio" or "beacon" or YaContest.Core.Contest.BandGaps.NotWorkable) && visible(x, st, pts) && !Suspect(x));
         if (next != null) GoToSpot(next);
         else _w.Toast(dir > 0 ? "Nessuno spot da lavorare più in alto" : "Nessuno spot da lavorare più in basso");
     }
@@ -313,6 +314,7 @@ public sealed partial class AppServices
     public SpotFilter BandmapFilter() => new SpotFilter
     {
         HideDupes = _s.BandmapHideDupes, HideWorked = _s.BandmapHideWorked, OnlyMults = _s.BandmapOnlyMults, MinPoints = Math.Max(0, _s.BandmapMinPoints),
+        MaxKm = _s.BandmapHideFar ? Math.Max(1, _s.BandmapFarKm) : 0,
     }.WithSources(SpotFilter.ParseSources(_s.BandmapHiddenSources));
 
     /// <summary>Fonte dello spot: skimmer di questo PC, RBN/skimmer del cluster, chat ON4KST o cluster.</summary>
@@ -413,9 +415,29 @@ public sealed partial class AppServices
             if (s.Source == LeftMark) return true;   // l'ha lasciato l'operatore: i filtri sono per gli spot ricevuti
             bool w = worked != null && Band.FromKHz(s.FreqKHz) is { } b
                      && worked.Contains(s.Call.ToUpperInvariant() + "|" + b.Name + "|" + ModeGroup(ModeForEvaluation(SpotMode(s), cur)));
-            return f.Passes(new SpotFacts(SourceOf(s), status == "doppio", w, status.StartsWith("molt"), points, s.IsBeacon));
+            return f.Passes(new SpotFacts(SourceOf(s), status == "doppio", w, status.StartsWith("molt"), points, s.IsBeacon, f.MaxKm > 0 ? SpotKm(s) : null));
         };
     }
+
+    readonly Dictionary<string, (string Loc, DateTime At)> _farLoc = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Chilometri della stazione spottata da 50 MHz in su; null se non si sa, o se mi ha scritto in chat o ha uno sked (non si nasconde).</summary>
+    double? SpotKm(SpotItem s)
+    {
+        if (s.FreqKHz < 50000 || s.Keep) return null;
+        lock (_kstSpots) if (_kstSpots.Any(k => k.Keep && EntryLine.SameStation(k.Call, s.Call))) return null;
+        var now = DateTime.UtcNow;
+        if (!_farLoc.TryGetValue(s.Call, out var c) || now - c.At > TimeSpan.FromMinutes(5))
+        {
+            if (_farLoc.Count > 2000) _farLoc.Clear();
+            _farLoc[s.Call] = c = (KnownLocator(s.Call) ?? "", now);
+        }
+        var kst = s.Spotter.StartsWith("ON4KST ", StringComparison.Ordinal) ? s.Spotter[7..] : "";   // locatore dell'elenco utenti della chat
+        return SpotDistance.Km(s.FreqKHz, _s.Station.Locator, kst.Length > 0 ? kst : c.Loc, s.Comment);
+    }
+
+    /// <summary>Nascosto da «Nascondi oltre N km» (anche dagli elenchi che gli altri filtri non toccano).</summary>
+    bool SpotTooFar(SpotItem s) => _s.BandmapHideFar && BandmapFilter().TooFar(SourceOf(s), SpotKm(s));
 
     /// <summary>
     /// Lo skimmer RTTY dà la frequenza del mark. In FSK la radio mostra quella; in AFSK mostra la portante soppressa, che

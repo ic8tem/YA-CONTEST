@@ -449,7 +449,7 @@ public sealed partial class RadioDialog : FormDialog
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
         _freeEntry = Row("Scrittura libera", new CheckBox { IsChecked = s.FreeEntry, Content = "Scrittura libera come TACLog: tutto nel campo del nominativo, in qualsiasi ordine" },
-            "Es. IC8FAX JN70CN 59R 014. Lì Spazio separa i pezzi, Tab passa ai campi, Invio mette ogni pezzo nel suo campo. Sotto si vede dove va ciascuno; quello che non si capisce resta nella riga e il QSO non si registra.");
+            "Es. IK1ABC JN45OM 59R 014. Lì Spazio separa i pezzi, Tab passa ai campi, Invio mette ogni pezzo nel suo campo. Sotto si vede dove va ciascuno; quello che non si capisce resta nella riga e il QSO non si registra.");
         _spaceSkips = Row("Con Spazio", new CheckBox { IsChecked = s.SpaceSkipsRst, Content = "Salta i rapporti già scritti (59, 599)" },
             "Spento: Spazio passa per tutti i campi, come Tab. Acceso: va subito al numero o al locatore.");
         _tuNow = Row("Nominativi in attesa in CW", new CheckBox { IsChecked = s.CwTuNow, Content = "Invio chiude il QSO e chiama il prossimo in un messaggio solo" },

@@ -10,7 +10,7 @@ Cosa fa, in breve:
 
 | Parte | Cosa c'è |
 |---|---|
-| Contest | 303 definizioni di contest in `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE con QTC, contest RTTY, VHF IARU e ARI, QSO party…); si importano anche le definizioni UDC di N1MM |
+| Contest | 435 definizioni di contest in `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE con QTC, contest RTTY, VHF IARU e ARI, QSO party…); si importano anche le definizioni UDC di N1MM |
 | Punteggio | in tempo reale: doppi, moltiplicatori, stato del nominativo su ogni banda, distanze e azimut, rate, ODX |
 | Inserimento | Invio ESM come N1MM oppure stile CT/QARTest, check partial (Master.dta, MASTER.SCP), N+1, call history, locatori, controllo dello scambio prima di registrare |
 | Radio | CAT con Hamlib (porta COM/USB con ponte interno, oppure rigctld), radio in rete Icom e Kenwood TS-890/TS-990 con audio LAN, PTT, TUNE |
@@ -2050,7 +2050,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 
 ### Contest inclusi
 
-Le definizioni sono 303 file JSON in `data/contests/`; l'elenco completo, con codice Cabrillo, modi e stato delle regole, è in `docs/CONTEST.md`. Ogni definizione viene dal regolamento ufficiale; quelle segnate «da verificare» (una cinquantina) vanno confrontate con il regolamento prima della gara. Gli elenchi dei valori ammessi (province, stati, sezioni, contee…) sono in `data/lists/`; nella stessa cartella si possono aggiungere i file `.sec` di N1MM e `.mlt` di QARTest.
+Le definizioni sono 435 file JSON in `data/contests/`; l'elenco completo, con codice Cabrillo, modi e stato delle regole, è in `docs/CONTEST.md`. Ogni definizione viene dal regolamento ufficiale; quelle segnate «da verificare» (una cinquantina) vanno confrontate con il regolamento prima della gara. Gli elenchi dei valori ammessi (province, stati, sezioni, contee…) sono in `data/lists/`; nella stessa cartella si possono aggiungere i file `.sec` di N1MM e `.mlt` di QARTest.
 
 ### Controllo mensile
 

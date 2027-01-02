@@ -948,7 +948,8 @@ public sealed class ScoringEngine
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         loc = IaruLocator(loc, candidate.Band);
         if (Locator.IsValid(loc) && Locator.IsValid(Me.Locator)) { ev.DistanceKm ??= Locator.IaruKm(Me.Locator, loc); ev.Azimuth = Locator.Azimuth(Me.Locator, loc); }
-        else if (x.Cty != null && Locator.IsValid(Me.Locator))
+        // da 50 MHz in su il centro del paese non è una direzione: senza locatore resta sconosciuta
+        else if (x.Cty != null && Locator.IsValid(Me.Locator) && !(Band.FromName(candidate.Band) is { LowKHz: >= 50000 }))
         {
             var (lo, la) = Locator.Center(Me.Locator);
             ev.DistanceKm = (int)Locator.GreatCircleKm(la, lo, x.Cty.Lat, x.Cty.Lon);

@@ -1656,6 +1656,7 @@ public sealed partial class MainWindow : Window
         if (ev.CqZone > 0) parts.Add($"zona CQ {ev.CqZone}");
         if (ev.DistanceKm is int km) parts.Add($"{km:N0} km");
         if (ev.Azimuth is int az) parts.Add($"{az}°");
+        else if (NoDirection(ev)) parts.Add(NoDirectionText);
         _info1.Text = _info1Base = string.Join(" · ", parts);
         ShowEvaluation(ev);
         _lastEv = ev;
@@ -1760,9 +1761,14 @@ public sealed partial class MainWindow : Window
         ShowEvaluation(ev);
         _lastEv = ev;
         SetBandStatus(ev);
-        if (ev.DistanceKm is int km) _info1.Text = _info1Base = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
+        if (ev is { DistanceKm: int km, Azimuth: int az }) _info1.Text = _info1Base = $"{ev.Country} · {km:N0} km · {az}° · {ev.Points} punti";
+        else if (NoDirection(ev)) _info1.Text = _info1Base = $"{ev.Country} · {NoDirectionText} · {ev.Points} punti";
         UpdateIotaInfo((_call.Text ?? "").Trim().ToUpperInvariant());
     }
+
+    /// <summary>Da 50 MHz in su senza locatore la direzione non si sa: si dice, invece di puntare al centro del paese.</summary>
+    bool NoDirection(Evaluation ev) => ev.Azimuth == null && ev.Country.Length > 0 && Band.FromName(CurrentBand) is { LowKHz: >= 50000 } && _s.Station.Locator.Length >= 4;
+    const string NoDirectionText = "direzione sconosciuta: serve il locatore";
 
     Evaluation? _lastEv;
     public Evaluation? LastEvaluation => _lastEv;
@@ -2229,8 +2235,12 @@ public sealed partial class MainWindow : Window
 
     void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); }
 
+    /// <summary>CQ automatico acceso e in corso (anche nella pausa).</summary>
+    public bool CqLoopOn => _rpt && _cqLoop;
+
     void OnTxFinished()
     {
+        Services?.NoteMacroEnd();
         if (Cq.Active != null) DispatcherTimer.RunOnce(RefreshRadio, TimeSpan.FromSeconds(1));   // VFO girato durante il messaggio
         if (!_rpt || !_cqLoop) return;
         _rptTimer?.Stop();
@@ -2240,7 +2250,11 @@ public sealed partial class MainWindow : Window
             _rptTimer?.Stop();
             if (CqMoved()) RefreshRadio();   // spostata durante il CQ: lo ferma e lo dice
             // si ripete solo se si è ancora in RUN, col campo nominativo vuoto e senza un'altra macro nel frattempo
-            if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text)) SendFKey(1, fromLoop: true);
+            if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text))
+            {
+                if (Services?.CqWaitsRotor != true) { SendFKey(1, fromLoop: true); return; }
+                _txLine.Text = "CQ: aspetto che l'antenna arrivi"; _rptTimer!.Interval = TimeSpan.FromMilliseconds(250); _rptTimer.Start();
+            }
             else StopCqLoop();
         };
         _rptTimer.Start();
@@ -2262,7 +2276,9 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
-        if (!fromLoop && k == 1 && MacroSeries.F1CallsCq(_run, SpText(1))) NoteCq();
+        bool isCq = k == 1 && (fromLoop || MacroSeries.F1CallsCq(_run, SpText(1)));
+        if (!fromLoop && isCq) NoteCq();
+        Services?.NoteMacro(isCq);
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;

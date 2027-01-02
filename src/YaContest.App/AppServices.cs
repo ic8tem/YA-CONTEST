@@ -2260,9 +2260,7 @@ public sealed partial class AppServices : IDisposable
 
     /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
-    static readonly (double Lo, double Hi)[] BeaconSegments = { (144400, 144500), (432400, 432490), (1296800, 1296994) };
-
-    public static bool InBeaconSegment(double rfKHz) => BeaconSegments.Any(b => rfKHz >= b.Lo && rfKHz <= b.Hi);
+    public static bool InBeaconSegment(double rfKHz) => YaContest.Core.Contest.BeaconSpots.InSegment(rfKHz);
 
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
@@ -2485,6 +2483,7 @@ public sealed partial class AppServices : IDisposable
     {
         var raz = RotorNow?.Azimuth; _vhfRotAz = raz ?? double.NaN;   // rotore appena riacceso: la prima lettura parte comunque
         _moonSent = "";
+        RotorVhfHello();
         _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
         var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = raz };
         var sess = _w.Session;
@@ -2504,6 +2503,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
+            else if (OnVhfRotorCommand(t, e)) { }      // giro d'ascolto, fascio per banda
             else if (OnVhfPanCommand(t, e)) { }        // panadapter nel modulo VHF: SDR, QSY, split, spot, skimmer
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
             else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
@@ -2513,7 +2513,7 @@ public sealed partial class AppServices : IDisposable
             else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
             else if (t == "moon") { if (e.TryGetProperty("on", out var mo)) SetMoon(mo.ValueKind == System.Text.Json.JsonValueKind.True); }
             else if (t == "aim") SetAim(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az })); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }

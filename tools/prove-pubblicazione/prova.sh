@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prove degli script della pubblicazione (rilascio.sh, note-release.py, verifica-firma.sh, mac-nativi.sh, prova-passaggio.sh, tools/firma)
+# Prove degli script della pubblicazione (rilascio.sh, tools/regole, note-release.py, verifica-firma.sh, mac-nativi.sh, prova-passaggio.sh, tools/firma)
 # con pacchetti finti, un GitHub finto su questo computer e chiavi usa e getta: niente di vero viene creato, firmato o pubblicato.
 # Lavora in una copia, in una cartella temporanea. Servono Linux, gh, jq, git, python3, openssl, gpg, dpkg-deb; dotnet se c'è.
 # Uso: tools/prove-pubblicazione/prova.sh        GPL-3.0-or-later.
@@ -33,7 +33,7 @@ echo "== verifica-firma.sh"
 pacchetti $V "$T/p"; S="$T/p/SHA256SUMS.txt"; cp "$S" "$T/S"
 bene "senza chiave pubblica non si controlla" bash tools/verifica-firma.sh "$T/S"
 printf '\n  \n' > "$T/vuota"; bene "chiave vuota: come se non ci fosse" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/vuota"
-sbaglia "firma che manca" "manca SHA256SUMS.txt.sig" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/k.pub"
+sbaglia "firma che manca" "manca S.sig" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/k.pub"
 firma "$T/k.pem" "$T/S"; bene "firma buona" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/k.pub"
 sed 's/$/\r/' "$T/k.pub" > "$T/crlf"; bene "chiave pubblica con fine riga di Windows" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/crlf"
 sbaglia "chiave di un altro" "non è della chiave pubblica" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/altra.pub"
@@ -139,6 +139,42 @@ echo vecchio > "$T/ya-contest_0.9.10_amd64.deb"; scrive gh release upload apt "$
 bene "firma buona: archivio aggiornato" a v$V; files apt > "$T/u"; dice "c'è il .deb nuovo" "ya-contest_${V}_armhf.deb"; dice "c'è l'indice" InRelease; tace "via il .deb vecchio" 0.9.10
 cp "$T/p/ya-contest_${V}_arm64.deb" "$T/b"; echo manomesso > "$T/ya-contest_${V}_arm64.deb"; scrive gh release upload v$V "$T/ya-contest_${V}_arm64.deb" --clobber > /dev/null 2>&1; scrittura
 sbaglia "un .deb cambiato dopo la firma" "non corrisponde a SHA256SUMS.txt" a v$V; bene "archivio non toccato" [ ! -s "$T/gh/registro" ]
+rm packaging/chiave-aggiornamenti.pub
+
+echo "== regole dei contest"
+regole() { rm -rf "$T/rg"; mkdir -p "$T/rg"; echo "regole $1 ${2:-}" > "$T/rg/YA-CONTEST-regole-$1.zip"; (cd "$T/rg" && sha256sum -- *.zip > "SHA256SUMS-regole-$1.txt"); echo "Nota del pacchetto $1" > "$T/rnota"; }
+rb() { : > "$T/riepilogo"; scrive env GITHUB_STEP_SUMMARY="$T/riepilogo" bash tools/rilascio.sh regole-bozza "$T/rg" "$T/rnota"; }
+campo() { scrive gh api "repos/{owner}/{repo}/releases" --jq ".[] | select(.tag_name == \"$1\") | .$2"; }
+ultima="$(legge gh release view --json tagName --jq .tagName)"
+bene "nessun pacchetto ancora" legge bash tools/rilascio.sh regole-prima "$T/prima.zip"; bene "niente da confrontare" [ ! -e "$T/prima.zip" ]
+regole 1; bene "bozza delle regole" rb; dice "senza la chiave dice di non pubblicarla" "Non pubblicarla" "$T/riepilogo"
+bene "in bozza, due file, pre-release" [ "$(stato regole-1) $(campo regole-1 prerelease)" = "true 2 true" ]; dice "la nota" "Nota del pacchetto 1" <(campo regole-1 body)
+cp "$T/k.pub" packaging/chiave-aggiornamenti.pub
+firma "$T/k.pem" "$T/rg/SHA256SUMS-regole-1.txt"; scrive gh release upload regole-1 "$T/rg/SHA256SUMS-regole-1.txt.sig" > /dev/null 2>&1
+regole 1 corrette; bene "rilancio sulla stessa bozza" rb; bene "ancora una, senza la firma vecchia" [ "$(stato regole-1)" = "true 2" ]; dice "adesso dice di firmare" "SHA256SUMS-regole-1.txt.sig" "$T/riepilogo"
+u() { scrive bash tools/rilascio.sh regole-uscite "$1"; }
+sbaglia "una bozza non è uscita" "non è pubblicata" u regole-1
+pubblica regole-1; sbaglia "uscita senza firma" "manca SHA256SUMS-regole-1.txt.sig" u regole-1
+firma "$T/altra.pem" "$T/rg/SHA256SUMS-regole-1.txt"; scrive gh release upload regole-1 "$T/rg/SHA256SUMS-regole-1.txt.sig" > /dev/null 2>&1; sbaglia "firmata con un'altra chiave" "non è della chiave pubblica" u regole-1
+firma "$T/k.pem" "$T/rg/SHA256SUMS-regole-1.txt"; scrive gh release upload regole-1 "$T/rg/SHA256SUMS-regole-1.txt.sig" --clobber > /dev/null 2>&1; bene "firmata: a posto" u regole-1
+scrive gh api -X PATCH "repos/{owner}/{repo}/releases/$(campo regole-1 id)" -F prerelease=false > /dev/null 2>&1
+bene "se non è «pre-release» la rimette" u regole-1; dice "lo dice" "non era segnata"; bene "è tornata pre-release" [ "$(campo regole-1 prerelease)" = true ]
+bene "l'ultima versione del programma è sempre la stessa" [ "$(legge gh release view --json tagName --jq .tagName)" = "$ultima" ]; bene "e non entra fra le versioni" p 9.0.0 "$ultima"
+sbaglia "un pacchetto già uscito non si tocca" "alza «number»" rb
+bene "il pacchetto di prima" legge bash tools/rilascio.sh regole-prima "$T/prima.zip"; bene "è quello" cmp "$T/prima.zip" "$T/rg/YA-CONTEST-regole-1.zip"
+regole 2; echo x >> "$T/rg/YA-CONTEST-regole-2.zip"; sbaglia "impronta sbagliata: niente bozza" "non corrisponde" rb
+regole 2; cp "$T/rg/YA-CONTEST-regole-2.zip" "$T/rg/YA-CONTEST-regole-3.zip"; sbaglia "due pacchetti insieme" "pacchetto di regole solo" rb
+sbaglia "l'archivio apt non parte con le regole" "non è una versione" a regole-1
+for x in apt v$V "regole-1 x" regolamenti; do sbaglia "regole-uscite non tocca «$x»" "non è un pacchetto di regole" u "$x"; done
+if command -v dotnet > /dev/null; then bash "$qui/tools/prove-pubblicazione/prova-regole.sh" || male=$((male + 1)); else echo "  --  manca dotnet: tools/prove-pubblicazione/prova-regole.sh non eseguita"; fi
+
+echo "== controllo dei regolamenti"
+S="$T/st/regolamenti.json"; mkdir -p "$T/st"; echo '# rapporto è' > "$T/rap"
+bene "prima volta: nessuno stato" scrive bash tools/rilascio.sh regolamenti-leggi "$S"; bene "niente file" [ ! -e "$S" ]
+echo '{"uno":1}' > "$S"; bene "scrive lo stato" scrive bash tools/rilascio.sh regolamenti-scrivi "$S" "$T/rap"; bene "in bozza, un file" [ "$(stato regolamenti)" = "true 1" ]; dice "il rapporto si legge nella bozza" "rapporto è" <(campo regolamenti body)
+echo '{"due":2}' > "$S"; bene "la seconda volta aggiorna la stessa" scrive bash tools/rilascio.sh regolamenti-scrivi "$S" "$T/rap"; bene "sempre una" [ "$(stato regolamenti)" = "true 1" ]
+rm "$S"; bene "rilegge" scrive bash tools/rilascio.sh regolamenti-leggi "$S"; dice "è l'ultimo" '"due"' "$S"
+bene "chi può solo leggere non la vede" [ -z "$(legge gh api "repos/{owner}/{repo}/releases" --jq '.[] | select(.tag_name == "regolamenti")')" ]
 rm packaging/chiave-aggiornamenti.pub
 
 echo "== mac-nativi.sh"

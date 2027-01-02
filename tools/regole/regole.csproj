@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pacchetto delle regole dei contest e controllo dei regolamenti: li usa GitHub (docs/PUBBLICARE.md). Non fa parte della soluzione. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <RootNamespace>YaContest.Regole</RootNamespace>
+    <AssemblyName>regole</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/YaContest.Core/YaContest.Core.csproj" />
+  </ItemGroup>
+</Project>

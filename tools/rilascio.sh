@@ -5,6 +5,12 @@
 #   tools/rilascio.sh prima <versione>  l'ultima versione pubblicata prima di questa (mai una bozza, mai una prerelease)
 #   tools/rilascio.sh bozza <versione> <cartella> <note.md>    crea o aggiorna la release in bozza, con tutti i file
 #   tools/rilascio.sh apt <tag>         dopo la pubblicazione: controlla la firma e aggiorna l'archivio apt (release «apt»)
+# Le regole dei contest (release «regole-N», mai una versione del programma):
+#   tools/rilascio.sh regole-prima <file.zip>     scarica l'ultimo pacchetto pubblicato, per il confronto; se non ce n'è non scrive niente
+#   tools/rilascio.sh regole-bozza <cartella> <nota.md>   crea o aggiorna la bozza del pacchetto
+#   tools/rilascio.sh regole-uscite <tag>         dopo la pubblicazione: controlla la firma, e che non sembri una versione del programma
+#   tools/rilascio.sh regolamenti-leggi <…/regolamenti.json>     stato del controllo mensile, dalla bozza «regolamenti»
+#   tools/rilascio.sh regolamenti-scrivi <…/regolamenti.json> <rapporto.md>
 # Servono gh (GH_TOKEN, GH_REPO) e jq. GPL-3.0-or-later.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -65,49 +71,7 @@ prima() {
 }
 
 bozza() {
-  local v="$1" cart="$2" note="$3" tag="v$1" gia elenco id n f h corpo url su
-  [ -s "$cart/SHA256SUMS.txt" ] || err "manca $cart/SHA256SUMS.txt"
-  (cd "$cart" && sha256sum --quiet -c SHA256SUMS.txt) || err "SHA256SUMS.txt non corrisponde ai file"
-  gia="$(pubblicata "$tag")" || err "GitHub non risponde: non so se $tag è già pubblicata"
-  [ -z "$gia" ] || err "$tag è già pubblicata: non la tocco. Per cambiarla serve una versione nuova"
-  elenco="$(gh api --paginate "repos/{owner}/{repo}/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | \"\(.draft) \(.id)\"")"
-  ! grep -q '^false' <<< "$elenco" || err "$tag è già pubblicata: non la tocco"
-  n="$(grep -c . <<< "$elenco" || true)"
-  [ "$n" -le 1 ] || err "ci sono $n bozze di $tag: cancella quelle di troppo dal sito (Releases) e rilancia questo lavoro"
-  id="${elenco#* }"
-  corpo="$(mktemp)"
-  # senza «draft» quando la bozza c'è già: se intanto l'utente l'ha pubblicata non deve tornare bozza
-  jq -n --rawfile b "$note" --arg t "$tag" --arg c "${GITHUB_SHA:?}" --argjson nuova "$([ "$n" = 0 ] && echo true || echo false)" \
-    '{tag_name: $t, target_commitish: $c, name: ("YA-CONTEST " + $t), body: $b} + (if $nuova then {draft: true, prerelease: false} else {} end)' > "$corpo"
-  if [ "$n" = 0 ]; then
-    id="$(gh api -X POST "repos/{owner}/{repo}/releases" --input "$corpo" --jq .id)"
-    echo "bozza $tag creata"
-  else
-    echo "la bozza $tag c'è già: la aggiorno"
-    # prima la firma e le impronte: se ci si ferma a metà, la bozza resta senza e si vede che non è completa.
-    # Una firma vecchia non vale più, i file sono altri
-    gh api --paginate "repos/{owner}/{repo}/releases/$id/assets?per_page=100" --jq '.[] | "\(.name) \(.id)"' | LC_ALL=C sort |
-      awk '{ print ($1 ~ /^SHA256SUMS/ ? 0 : 1), $0 }' | LC_ALL=C sort -s -n -k1,1 | while read -r _ f n; do
-        if [[ "$f" == SHA256SUMS* ]] || [ ! -e "$cart/$f" ]; then gh api -X DELETE "repos/{owner}/{repo}/releases/assets/$n" < /dev/null; echo "tolto $f"; fi
-      done
-    gh api -X PATCH "repos/{owner}/{repo}/releases/$id" --input "$corpo" --jq .id >/dev/null
-  fi
-  rm -f "$corpo"
-  # SHA256SUMS.txt per ultimo: è il file che l'utente firma
-  for f in "$cart"/*; do [ "${f##*/}" = SHA256SUMS.txt ] || carica "$tag" "$f"; done
-  carica "$tag" "$cart/SHA256SUMS.txt"
-
-  # quello che c'è su GitHub è quello che si è compilato: stessi nomi, stesse misure e, dove GitHub lo dichiara, stesso SHA-256
-  su="$(gh api --paginate "repos/{owner}/{repo}/releases/$id/assets?per_page=100" --jq '.[] | "\(.name) \(.size) \(.digest // "-")"')"
-  for f in "$cart"/*; do
-    read -r _ n h <<< "$(grep -F "${f##*/} " <<< "$su" | head -1)" || true
-    [ "${n:-}" = "$(stat -c %s "$f")" ] || err "nella bozza ${f##*/} manca o è di un'altra misura: rilancia questo lavoro"
-    [ "$h" = - ] || [ "${h#sha256:}" = "$(sha256sum < "$f" | cut -d' ' -f1)" ] || err "nella bozza ${f##*/} è diverso da quello compilato: rilancia questo lavoro"
-  done
-  [ "$(grep -c . <<< "$su")" = "$(find "$cart" -maxdepth 1 -type f | wc -l)" ] || err "nella bozza ci sono file di troppo: $su"
-  # se intanto l'utente l'avesse pubblicata, meglio saperlo
-  url="$(gh api "repos/{owner}/{repo}/releases/$id" --jq 'if .draft then .html_url else "" end')"
-  [ -n "$url" ] || err "$tag è stata pubblicata mentre si aggiornava: controlla i file nella pagina della release"
+  prepara "v$1" "YA-CONTEST v$1" SHA256SUMS.txt false "$2" "$3"
   {
     echo "## Bozza $tag pronta: manca il tuo via"
     echo
@@ -124,6 +88,140 @@ bozza() {
       echo "- premi **Publish release** (la chiave per firmare non c'è ancora: vedi \`docs/PUBBLICARE.md\`)."
     fi
   } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+}
+
+# prepara <tag> <titolo> <file delle impronte> <pre-release: true|false> <cartella> <note.md>: la bozza con tutti i file, ricontrollati.
+# Lascia in «tag» e «url» il tag e l'indirizzo della bozza
+prepara() {
+  local titolo="$2" somme="$3" pre="$4" cart="$5" note="$6" gia elenco id n f h corpo su
+  tag="$1"
+  [ -s "$cart/$somme" ] || err "manca $cart/$somme"
+  (cd "$cart" && sha256sum --quiet -c "$somme") || err "$somme non corrisponde ai file"
+  gia="$(pubblicata "$tag")" || err "GitHub non risponde: non so se $tag è già pubblicata"
+  [ -z "$gia" ] || err "$tag è già pubblicata: non la tocco. Per cambiarla serve una versione nuova"
+  elenco="$(gh api --paginate "repos/{owner}/{repo}/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | \"\(.draft) \(.id)\"")"
+  ! grep -q '^false' <<< "$elenco" || err "$tag è già pubblicata: non la tocco"
+  n="$(grep -c . <<< "$elenco" || true)"
+  [ "$n" -le 1 ] || err "ci sono $n bozze di $tag: cancella quelle di troppo dal sito (Releases) e rilancia questo lavoro"
+  id="${elenco#* }"
+  corpo="$(mktemp)"
+  # senza «draft» quando la bozza c'è già: se intanto l'utente l'ha pubblicata non deve tornare bozza
+  jq -n --rawfile b "$note" --arg t "$tag" --arg titolo "$titolo" --argjson pre "$pre" --arg c "${GITHUB_SHA:?}" --argjson nuova "$([ "$n" = 0 ] && echo true || echo false)" \
+    '{tag_name: $t, target_commitish: $c, name: $titolo, body: $b} + (if $nuova then {draft: true, prerelease: $pre} else {} end)' > "$corpo"
+  if [ "$n" = 0 ]; then
+    id="$(gh api -X POST "repos/{owner}/{repo}/releases" --input "$corpo" --jq .id)"
+    echo "bozza $tag creata"
+  else
+    echo "la bozza $tag c'è già: la aggiorno"
+    # prima la firma e le impronte: se ci si ferma a metà, la bozza resta senza e si vede che non è completa.
+    # Una firma vecchia non vale più, i file sono altri
+    gh api --paginate "repos/{owner}/{repo}/releases/$id/assets?per_page=100" --jq '.[] | "\(.name) \(.id)"' | LC_ALL=C sort |
+      awk '{ print ($1 ~ /^SHA256SUMS/ ? 0 : 1), $0 }' | LC_ALL=C sort -s -n -k1,1 | while read -r _ f n; do
+        if [[ "$f" == SHA256SUMS* ]] || [ ! -e "$cart/$f" ]; then gh api -X DELETE "repos/{owner}/{repo}/releases/assets/$n" < /dev/null; echo "tolto $f"; fi
+      done
+    gh api -X PATCH "repos/{owner}/{repo}/releases/$id" --input "$corpo" --jq .id >/dev/null
+  fi
+  rm -f "$corpo"
+  # le impronte per ultime: è il file che l'utente firma
+  for f in "$cart"/*; do [ "${f##*/}" = "$somme" ] || carica "$tag" "$f"; done
+  carica "$tag" "$cart/$somme"
+
+  # quello che c'è su GitHub è quello che si è compilato: stessi nomi, stesse misure e, dove GitHub lo dichiara, stesso SHA-256
+  su="$(gh api --paginate "repos/{owner}/{repo}/releases/$id/assets?per_page=100" --jq '.[] | "\(.name) \(.size) \(.digest // "-")"')"
+  for f in "$cart"/*; do
+    read -r _ n h <<< "$(grep -F "${f##*/} " <<< "$su" | head -1)" || true
+    [ "${n:-}" = "$(stat -c %s "$f")" ] || err "nella bozza ${f##*/} manca o è di un'altra misura: rilancia questo lavoro"
+    [ "$h" = - ] || [ "${h#sha256:}" = "$(sha256sum < "$f" | cut -d' ' -f1)" ] || err "nella bozza ${f##*/} è diverso da quello compilato: rilancia questo lavoro"
+  done
+  [ "$(grep -c . <<< "$su")" = "$(find "$cart" -maxdepth 1 -type f | wc -l)" ] || err "nella bozza ci sono file di troppo: $su"
+  # se intanto l'utente l'avesse pubblicata, meglio saperlo
+  url="$(gh api "repos/{owner}/{repo}/releases/$id" --jq 'if .draft then .html_url else "" end')"
+  [ -n "$url" ] || err "$tag è stata pubblicata mentre si aggiornava: controlla i file nella pagina della release"
+}
+
+# numero dell'ultimo pacchetto di regole pubblicato; 0 se non ce n'è
+regole_ultimo() {
+  local t
+  t="$(gh api --paginate "repos/{owner}/{repo}/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name')" || err "GitHub non risponde"
+  { echo 0; sed -nE 's/^regole-([1-9][0-9]{0,5})$/\1/p' <<< "$t"; } | sort -n | tail -1
+}
+
+regole_prima() {
+  local n; n="$(regole_ultimo)"
+  if [ "$n" = 0 ]; then echo "nessun pacchetto di regole pubblicato finora"; return 0; fi
+  gh release download "regole-$n" --pattern "YA-CONTEST-regole-$n.zip" --output "$1" --clobber
+  echo "ultimo pacchetto pubblicato: $n"
+}
+
+regole_bozza() {
+  local cart="$1" z n ultimo
+  z="$(cd "$cart" && echo YA-CONTEST-regole-*.zip)"; n="${z#YA-CONTEST-regole-}"; n="${n%.zip}"
+  [[ "$n" =~ ^[1-9][0-9]{0,5}$ ]] || err "in $cart non c'è un pacchetto di regole solo: $z"
+  ultimo="$(regole_ultimo)"
+  [ "$n" -gt "$ultimo" ] || err "il pacchetto $ultimo è già pubblicato e non si tocca: alza «number» in data/regole.json (adesso è $n)"
+  # «pre-release»: GitHub non la segna mai come «Latest», e chi apre la pagina del progetto vede sempre il programma
+  prepara "regole-$n" "Regole dei contest, pacchetto $n" "SHA256SUMS-regole-$n.txt" true "$cart" "$2"
+  {
+    echo "## Regole dei contest, pacchetto $n: manca il tuo via"
+    echo
+    cat "$2"
+    echo
+    echo "Non è ancora pubblico. [Apri la bozza]($url), poi:"
+    echo
+    if grep -q '[^[:space:]]' packaging/chiave-aggiornamenti.pub 2>/dev/null; then
+      echo "1. scarica \`SHA256SUMS-regole-$n.txt\` e firmalo con \`tools/firma\`;"
+      echo "2. carica \`SHA256SUMS-regole-$n.txt.sig\` nella bozza;"
+      echo "3. lascia spuntato **Set as a pre-release** e premi **Publish release**."
+    else
+      echo "**Non pubblicarla**: la chiave per firmare non c'è ancora (\`docs/PUBBLICARE.md\`, passo 1), e senza firma nessun programma la usa."
+    fi
+  } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+}
+
+regole_uscite() {
+  local tag="$1" n="${1#regole-}" r t
+  [[ "$tag" =~ ^regole-[1-9][0-9]{0,5}$ ]] || err "«$tag» non è un pacchetto di regole"
+  r="$(pubblicata "$tag")" || err "GitHub non risponde"
+  [ -n "$r" ] || err "$tag non è pubblicata"
+  if [ "$(jq .prerelease <<< "$r")" != true ]; then
+    gh api -X PATCH "repos/{owner}/{repo}/releases/$(jq .id <<< "$r")" -F prerelease=true -f make_latest=false --jq .id > /dev/null
+    avviso "$tag non era segnata come «pre-release»: l'ho rimessa a posto, altrimenti prendeva il posto dell'ultima versione del programma"
+  fi
+  grep -q '[^[:space:]]' packaging/chiave-aggiornamenti.pub 2>/dev/null || err "manca packaging/chiave-aggiornamenti.pub: senza chiave nessun programma usa queste regole"
+  t="$(mktemp -d)"
+  gh release download "$tag" --dir "$t"
+  bash tools/verifica-firma.sh "$t/SHA256SUMS-regole-$n.txt"
+  [ "$(awk '{ print $2 }' "$t/SHA256SUMS-regole-$n.txt")" = "YA-CONTEST-regole-$n.zip" ] || err "l'elenco firmato non è quello del pacchetto $n"
+  (cd "$t" && sha256sum --quiet -c "SHA256SUMS-regole-$n.txt") || err "il pacchetto non corrisponde alla sua impronta"
+  rm -rf "$t"
+  echo "regole, pacchetto $n: firma e impronta a posto, i programmi lo prendono entro 6 ore"
+}
+
+# lo stato del controllo dei regolamenti sta in una release in bozza, che vede solo chi può scrivere nel progetto
+regolamenti_id() {
+  gh api --paginate "repos/{owner}/{repo}/releases?per_page=100" --jq '.[] | select(.tag_name == "regolamenti" and .draft) | .id' | head -1
+}
+
+regolamenti_leggi() {
+  local id a
+  id="$(regolamenti_id)" || err "GitHub non risponde"
+  [ -n "$id" ] || { echo "primo controllo: nessuno stato di prima"; return 0; }
+  a="$(gh api "repos/{owner}/{repo}/releases/$id/assets" --jq '.[] | select(.name == "regolamenti.json") | .id')" || err "GitHub non risponde"
+  [ -n "$a" ] || { echo "stato di prima non trovato: si riparte da capo"; return 0; }
+  gh api -H "Accept: application/octet-stream" "repos/{owner}/{repo}/releases/assets/$a" > "$1"
+}
+
+regolamenti_scrivi() {
+  local id corpo
+  id="$(regolamenti_id)" || err "GitHub non risponde"
+  corpo="$(mktemp)"
+  # una nota di GitHub arriva a 125.000 caratteri
+  head -c 120000 "$2" | iconv -c -t UTF-8 | jq -Rs --arg c "${GITHUB_SHA:?}" '{tag_name: "regolamenti", target_commitish: $c, name: "Regolamenti da riguardare (da non pubblicare)", body: ., draft: true, prerelease: true}' > "$corpo"
+  if [ -z "$id" ]; then gh api -X POST "repos/{owner}/{repo}/releases" --input "$corpo" --jq .id > /dev/null
+  else gh api -X PATCH "repos/{owner}/{repo}/releases/$id" --input "$corpo" --jq .id > /dev/null; fi
+  rm -f "$corpo"
+  carica regolamenti "$1"
+  cat "$2" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 }
 
 # errori passeggeri di GitHub: si riprova
@@ -179,5 +277,10 @@ case "$c" in
   prima) prima "$1" ;;
   bozza) bozza "$1" "$2" "$3" ;;
   apt) apt "$1" ;;
-  *) echo "uso: tools/rilascio.sh decidi | prima <versione> | bozza <versione> <cartella> <note> | apt <tag>" >&2; exit 2 ;;
+  regole-prima) regole_prima "$1" ;;
+  regole-bozza) regole_bozza "$1" "$2" ;;
+  regole-uscite) regole_uscite "$1" ;;
+  regolamenti-leggi) regolamenti_leggi "$1" ;;
+  regolamenti-scrivi) regolamenti_scrivi "$1" "$2" ;;
+  *) echo "uso: tools/rilascio.sh decidi | prima <versione> | bozza <versione> <cartella> <note> | apt <tag> | regole-prima <zip> | regole-bozza <cartella> <nota> | regole-uscite <tag> | regolamenti-leggi <stato> | regolamenti-scrivi <stato> <rapporto>" >&2; exit 2 ;;
 esac

@@ -524,7 +524,7 @@ public sealed partial class SetupGuideWindow : Window
     async Task OpenNetwork(string tab)
     {
         var sv = _w.Services;
-        if (await new NetworkDialog(_s, _w.Session?.Def, sv?.ScoreUploadStatus, sv == null ? null : sv.SendScoreNowAsync) { InitialTab = tab }.ShowDialog<bool>(this)) sv?.Restart();
+        if (await new NetworkDialog(_s, _w.Session?.Def, sv?.ScoreUploadStatus, sv == null ? null : sv.SendScoreNowAsync, sv?.RulesPanel()) { InitialTab = tab }.ShowDialog<bool>(this)) sv?.Restart();
     }
 
     /// <summary>Ferma il TUNE partito da qui; vero se stava trasmettendo.</summary>

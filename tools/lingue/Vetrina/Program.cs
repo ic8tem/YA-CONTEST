@@ -105,7 +105,6 @@ Finestra("nuovo-contest", () => new ContestPicker(main.Definitions));
 if (ses.Log.Count > 0) Finestra("modifica-qso", () => new QsoEditDialog(ses.Log[^1], ses));
 Finestra("tasti", () => new HelpDialog());
 Finestra("crediti", () => new AboutDialog());
-Finestra("regolamenti", () => new RulesChangedDialog());
 Finestra("caratteri", () => new FontDialog(s));
 Finestra("disposizione", () => new LayoutDialog(s));
 // la tastiera CW si chiude da sola senza un keyer: non si può fotografare qui

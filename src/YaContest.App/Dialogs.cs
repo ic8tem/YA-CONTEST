@@ -896,14 +896,14 @@ public sealed class NetworkDialog : FormDialog
     readonly CheckBox _bmDesc, _bmGaps, _ssbOn, _cqCall;
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
-    readonly CheckBox _updOn, _updAuto;
+    readonly CheckBox _updOn, _updAuto, _rulesAuto;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
     readonly string? _contestId;
 
-    public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null, string? scoreStatus = null, Func<Task<string>>? sendScoreNow = null) : base("Rete", 680, 760)
+    public NetworkDialog(Settings s, YaContest.Core.Contest.ContestDefinition? contest = null, string? scoreStatus = null, Func<Task<string>>? sendScoreNow = null, Control? rules = null) : base("Rete", 680, 760)
     {
         _s = s;
         Section("Cluster / RBN / skimmer");
@@ -1002,6 +1002,10 @@ public sealed class NetworkDialog : FormDialog
             "Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.");
         _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
         Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
+        Section("Regole dei contest");
+        _rulesAuto = Row("Regole dei contest", new CheckBox { IsChecked = s.RulesAutoUpdate, Content = "Scarica da solo le regole nuove" },
+            "All'avvio e ogni 6 ore, mai durante un contest. Un log già cominciato tiene le regole con cui è nato. Spento: le regole cambiano solo con una versione nuova del programma.");
+        if (rules != null) Row("Regole in uso", rules);
         Section("Backup");
         _backup = Tb(s.BackupFolder);
         var bkPick = new Button { Content = "Sfoglia…", Margin = new Thickness(6, 0, 0, 0) };
@@ -1119,7 +1123,7 @@ public sealed class NetworkDialog : FormDialog
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
         os.CustomUser = (_custUser.Text ?? "").Trim(); os.CustomPassword = _custPass.Text ?? "";
-        _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true;
+        _s.AutoCheckAppUpdates = _updOn.IsChecked == true; _s.AppUpdateAuto = _updAuto.IsChecked == true; _s.RulesAutoUpdate = _rulesAuto.IsChecked == true;
         _s.BackupFolder = (_backup.Text ?? "").Trim(); _s.BackupAsk = _backupAsk.IsChecked == true; _s.NewerLogWarn = _newerLog.IsChecked == true;
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
@@ -1774,32 +1778,6 @@ public static class ClusterCatalog
         return list;
     }
 }
-
-/// <summary>Regolamenti cambiati all'ultimo controllo mensile: contest e link alla pagina ufficiale.</summary>
-public sealed class RulesChangedDialog : Window
-{
-    public RulesChangedDialog()
-    {
-        Title = "Regolamenti cambiati"; Width = 720; Height = 520; WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        this.Res(BackgroundProperty, "YaPanel");
-        var store = YaContest.Core.Net.RulesWatcher.Store.Load(AppServices.RulesStorePath);
-        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 6 };
-        panel.Children.Add(new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap,
-            Text = store.LastCheckUtc == default ? "Nessun controllo fatto finora: Aiuto › Controlla adesso i regolamenti (la prima volta registra solo la situazione di partenza)."
-                : $"Ultimo controllo: {store.LastCheckUtc:dd/MM/yyyy HH:mm} UTC. Pagine con contenuto diverso dalla volta prima: ricontrolla il regolamento e, se servono, i punti e i moltiplicatori del contest." });
-        if (store.LastChanged.Count == 0 && store.LastCheckUtc != default) panel.Children.Add(new TextBlock { Text = "Nessun regolamento cambiato.", FontSize = 13 });
-        foreach (var r in store.LastChanged)
-        {
-            var b = new Button { Content = $"{r.Name}  ({r.ContestId}) — {r.Url}", FontSize = 12, HorizontalAlignment = HorizontalAlignment.Stretch };
-            var url = r.Url;
-            b.Click += (_, _) => { try { _ = Launcher.LaunchUriAsync(new Uri(url)); } catch { } };
-            panel.Children.Add(b);
-        }
-        Content = new ScrollViewer { Content = panel };
-    }
-}
-
-
 
 /// <summary>
 /// Impostazioni › Caratteri e dimensione: carattere dell'interfaccia, carattere a spaziatura fissa, dimensione di tutta la

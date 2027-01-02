@@ -106,6 +106,8 @@ public static class PeerProtocol
         public string Master { get; set; } = "";
         /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
         public LogSummary? Log { get; set; }
+        /// <summary>Impronta delle regole del contest in uso (<see cref="YaContest.Core.Data.LogRules.Fingerprint"/>; null = versione vecchia, non si sa).</summary>
+        public string? Defs { get; set; }
         /// <summary>Chiave pubblica di questo PC e numero a caso da firmare (null = versione vecchia).</summary>
         public byte[]? Key { get; set; } public byte[]? Nonce { get; set; }
         /// <summary>Sa fare il collegamento cifrato: se arriva in chiaro glielo si dice, e riprova.</summary>
@@ -123,6 +125,8 @@ public static class PeerProtocol
         public long? Term { get; set; }
         /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
         public LogSummary? Log { get; set; }
+        /// <summary>Come in <see cref="HelloBody"/>: le regole del contest di chi risponde.</summary>
+        public string? Defs { get; set; }
         /// <summary>La firma della principale (<see cref="PeerPairing.Proof"/>); null = versione vecchia.</summary>
         public byte[]? Sig { get; set; }
         /// <summary>Per quanti ms dall'ultimo segno di vita la principale tiene alla secondaria il permesso di trasmettere; 0 = rete locale, a linea caduta lo libera subito.</summary>

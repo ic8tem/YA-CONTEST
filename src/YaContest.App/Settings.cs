@@ -306,7 +306,6 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public int RigFilterSsbWide { get; set; } = 3000;
     public int RigFilterData { get; set; } = 3000;       // FT8, FT4, PSK…: tutta la banda, senza stretto e largo
     public int CwWaterfallSeconds { get; set; } = 10;
-    public bool RulesMonthlyCheck { get; set; } = true;
     /// <summary>Durante la gara il PC non va in sospensione e lo schermo resta acceso.</summary>
     public bool KeepAwake { get; set; } = true;
     /// <summary>All'avvio e ogni ora si confronta l'orologio del PC con un server NTP (avviso se lo scarto supera 2 secondi).</summary>
@@ -410,6 +409,13 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool RateTargetIsScore { get; set; }
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
+    /// <summary>Scarica da solo i pacchetti di regole dei contest firmati dall'autore (AppServices.Rules).</summary>
+    public bool RulesAutoUpdate { get; set; } = true;
+    /// <summary>Pacchetto lasciato da parte con «Torna alle regole del programma»: si usa solo uno con un numero più alto.</summary>
+    public int SkipRules { get; set; }
+    public DateTime? LastRulesCheck { get; set; }
+    /// <summary>Contest cambiati nell'ultimo aggiornamento, da rileggere in Aiuto › Regole dei contest.</summary>
+    public string RulesNews { get; set; } = "";
     /// <summary>Versione avviata l'ultima volta e quella che c'era prima: per «Torna alla versione precedente».</summary>
     public string LastAppVersion { get; set; } = "";
     public string PreviousAppVersion { get; set; } = "";

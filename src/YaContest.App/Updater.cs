@@ -75,7 +75,10 @@ public static partial class Updater
 {
     /// <summary>Elenco delle release di GitHub (YA_UPDATE_API lo sostituisce, solo per le prove).</summary>
     public static string ReleasesApi => Environment.GetEnvironmentVariable("YA_UPDATE_API") is { Length: > 0 } u ? u
-        : "https://api.github.com/repos/ic8tem/YA-CONTEST/releases?per_page=15";
+        : "https://api.github.com/repos/ic8tem/YA-CONTEST/releases?per_page=30";   // ci sono anche i pacchetti delle regole
+
+    /// <summary>Il progetto su GitHub, per i pacchetti delle regole dei contest (RulesFeed). YA_RULES_API serve per le prove.</summary>
+    public static string RulesApi => Environment.GetEnvironmentVariable("YA_RULES_API") is { Length: > 0 } u ? u.TrimEnd('/') : "https://api.github.com/repos/ic8tem/YA-CONTEST";
 
     /// <summary>Versione più alta tra le release pubblicate (bozze escluse; il tag «apt» e gli altri non numerici si saltano).</summary>
     public static AppRelease? PickLatest(string json, bool includePrereleases = true) =>

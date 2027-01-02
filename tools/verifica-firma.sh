@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Controlla la firma degli aggiornamenti: SHA256SUMS.txt firmato con la chiave dell'utente (tools/firma, docs/PUBBLICARE.md).
+# Controlla la firma degli aggiornamenti: SHA256SUMS.txt (o SHA256SUMS-regole-N.txt, le regole dei contest) firmato con la chiave dell'utente (tools/firma, docs/PUBBLICARE.md).
 # ECDSA P-256 con SHA-256; il .sig è il base64 della firma DER. Senza chiave pubblica (file assente o vuoto) non si controlla niente.
 # Vale anche la firma della chiave di riserva, che sta accanto (chiave-aggiornamenti-riserva.pub), se c'è: come nel programma.
 # Uso: tools/verifica-firma.sh <SHA256SUMS.txt> [SHA256SUMS.txt.sig] [chiave pubblica]
@@ -13,10 +13,10 @@ if grep -q '[^[:space:]]' "$riserva" 2>/dev/null; then chiavi+=("$riserva"); fi
 # un file pieno ma rovinato non vale come «chiave assente»
 for k in "${chiavi[@]}"; do openssl pkey -pubin -in "$k" -noout 2>/dev/null || no "$k non è una chiave pubblica"; done
 [ -s "$somme" ] || no "manca $somme"
-[ -s "$firma" ] || no "manca SHA256SUMS.txt.sig: si crea con tools/firma (docs/PUBBLICARE.md)"
+[ -s "$firma" ] || no "manca ${somme##*/}.sig: si crea con tools/firma (docs/PUBBLICARE.md)"
 t="$(mktemp)"; trap 'rm -f "$t"' EXIT
 base64 -d "$firma" > "$t" 2>/dev/null || no "il file .sig è rovinato"
 for k in "${chiavi[@]}"; do
   if openssl dgst -sha256 -verify "$k" -signature "$t" "$somme" >/dev/null 2>&1; then echo "firma: buona (${k##*/})"; exit 0; fi
 done
-no "la firma non è della chiave pubblica, o SHA256SUMS.txt è cambiato dopo la firma"
+no "la firma non è della chiave pubblica, o ${somme##*/} è cambiato dopo la firma"

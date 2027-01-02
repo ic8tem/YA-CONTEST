@@ -128,6 +128,42 @@ Una versione normale non si prepara se mancano traduzioni. Per una correzione ch
 
 Le frasi nuove restano in italiano in tutte le lingue, e una nota nella pagina della versione lo dice. Tutte le altre prove bloccano anche un'urgenza.
 
+## Le regole dei contest
+
+Le regole (i file di `data/contests` e `data/lists`) si possono aggiornare **senza fare una versione del programma**. GitHub ne fa un pacchetto con un numero suo, tu lo firmi e lo pubblichi, e i programmi già installati lo scaricano da soli. Serve la chiave del passo 1: senza, nessun programma usa regole scaricate.
+
+### Pubblicare un pacchetto
+
+1. Correggi i file in `data/contests` o `data/lists`.
+2. In `data/regole.json` alza `number` di uno e metti la data di oggi. È il numero del pacchetto, non c'entra con la versione del programma.
+3. Solo se le regole usano un campo che le versioni più vecchie non conoscono, scrivi in `minProgram` la prima versione che lo conosce. Le altre non scaricano il pacchetto e tengono le loro regole.
+4. Fai il commit e il push.
+5. Sul sito: **Actions › regole › Run workflow**, e scegli il ramo. In pochi minuti controlla tutte le definizioni e prepara la bozza «Regole dei contest, pacchetto N». Il riepilogo dice quali contest sono cambiati dal pacchetto di prima: guarda che siano quelli che volevi.
+6. Dalla bozza scarica `SHA256SUMS-regole-N.txt` e firmalo: `dotnet run --project tools/firma -- firma $HOME\Downloads\SHA256SUMS-regole-N.txt`. Deve dire «Firmo le REGOLE DEI CONTEST, pacchetto N».
+7. Nella bozza premi la matita, carica `SHA256SUMS-regole-N.txt.sig`, lascia spuntato **Set as a pre-release** e premi **Publish release**.
+8. Guarda **Actions › regole**: ricontrolla la firma. Se è rosso perché manca, caricala e premi **Re-run jobs**.
+
+Il pacchetto arriva entro circa 6 ore a chi ha il programma aperto, mai durante un contest. Un log già cominciato tiene le regole con cui è nato.
+
+**Un pacchetto pubblicato non si cambia più.** Se è sbagliato, correggi e pubblica quello col numero dopo. Se è un guaio, intanto cancella la release: chi non l'ha ancora presa non la prende più. Chi l'ha già presa può tornare indietro da Impostazioni › Rete, «Torna alle regole del programma».
+
+Quando prepari una versione del programma lascia in `data/regole.json` il numero dell'ultimo pacchetto, se le regole sono le stesse. Se le hai cambiate ancora, alzalo: il programma usa le regole col numero più alto fra le sue e quelle scaricate.
+
+Il tag è `regole-N`, senza la «v»: i programmi installati non lo scambiano per una versione, e l'archivio apt non si muove. Ogni tanto cancella dal sito i pacchetti vecchi e tieni gli ultimi tre: le versioni fino alla 0.9.12 cercano gli aggiornamenti solo fra le ultime 15 release.
+
+### I regolamenti cambiati
+
+Il giorno 3 di ogni mese GitHub legge la pagina del regolamento di ogni contest e la confronta con quella del mese prima. Lo fa un posto solo: i PC degli utenti non lo fanno più. Rispetta i siti che non vogliono essere letti dai programmi, e non legge `www.ari.it`.
+
+Il risultato è nel riepilogo di **Actions › regolamenti** e in **Releases**, nella bozza «Regolamenti da riguardare». Quella bozza la vedi solo tu e **non va pubblicata**: tiene anche la memoria per il mese dopo. La prima volta registra soltanto la situazione di partenza.
+
+GitHub non interpreta i regolamenti: dice quali pagine sono diverse. Per ognuna:
+
+- se è cambiata una regola, correggi il contest in `data/contests`: al controllo dopo esce dall'elenco da solo;
+- se non c'è niente da correggere (una data, un logo), **Actions › regolamenti › Run workflow** e scrivi il suo identificativo in «Già riguardati», oppure `tutti`.
+
+Se per 60 giorni non c'è nessun commit, GitHub può spegnere i lavori a calendario: si riaccendono dalla pagina del lavoro, con **Enable workflow**.
+
 ## Se qualcosa va storto
 
 **Ho dimenticato la firma e ho già pubblicato.** Carica `SHA256SUMS.txt.sig` nella release. Chi ha già la chiave nel programma intanto rifiuta l'aggiornamento e resta alla versione che ha. Poi rilancia **Actions › apt**.

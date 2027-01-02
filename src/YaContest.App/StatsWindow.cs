@@ -145,9 +145,8 @@ public sealed class StatsWindow : Window
             var input = Arg("--statistiche"); if (input.Length == 0 && !compare) throw new ArgumentException("--statistiche CARTELLA");
             var data = Path.Combine(AppContext.BaseDirectory, "data"); var user = Path.Combine(Settings.ConfigDir, "cty.dat");
             var cty = CtyDat.Load(File.Exists(user) ? user : Path.Combine(data, "cty.dat"));
-            var defs = ContestDefinition.LoadFolder(Path.Combine(data, "contests")).ToList();
-            var own = ContestDefinition.LoadFolder(Path.Combine(Settings.ConfigDir, "contest")).ToList(); defs.RemoveAll(d => own.Any(x => x.Id == d.Id)); defs.AddRange(own);
-            try { Lang.Load(Settings.Load().Language); } catch { }
+            var set = new Settings(); try { set = Settings.Load(); Lang.Load(set.Language); } catch { }
+            var defs = AppServices.LoadRules(set).Definitions;
             var id = Arg("--contest"); var def = id.Length == 0 ? null : defs.FirstOrDefault(d => d.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) ?? throw new ArgumentException("--contest " + id);
             if (compare)
             {

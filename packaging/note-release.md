@@ -5,13 +5,13 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 La 0.9.9 è una versione di prova, non pubblicata: gli aggiornamenti automatici e apt non la propongono, si installa a mano.
 
 - **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
-- **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete.
+- **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete. Mai durante un contest. Se l'installazione di una cartella si interrompe torna da sola la versione di prima, e da Aiuto › Aggiornamenti puoi tornare tu alla versione precedente.
 - **Run e S&P in HF**: F1 mette in RUN, girando il VFO si passa in S&P e Ctrl+Q torna al CQ. In S&P Invio manda il tuo nominativo finché non vai nello scambio. In RUN si lavorano anche i doppi, e Alt+A mette in attesa chi ti chiama mentre lavori un altro, anche in CW e SSB.
 - **Il QSO va nel log solo se il messaggio che lo chiude è partito**; un QSO completo non si perde più con un clic.
 - **Macro**: F6 è «?» e F7 è «QSO B4», al contrario di prima: chi usava quelli di serie li trova scambiati, chi li aveva cambiati li ritrova come li aveva lasciati; ogni tasto può avere un messaggio diverso in S&P.
 - **Radio**: se il CAT cade la frequenza diventa rossa e al primo QSO il programma chiede la banda; se il PTT non si rilascia lo dice e ritenta; c'è un tempo massimo di trasmissione. Nuova scelta «DATA significa».
 - **Spot**: andandoci la radio prende il modo dello spot; split e RIT si spengono; «UP 2» si vede e un secondo clic accende lo split. Di ogni stazione resta un posto solo. La band map non ha più un limite di numero: scegli tu quanti minuti restano gli spot.
-- **Log**: Canc chiede conferma e dice che cosa perdi; copie di sicurezza con data e ora, le ultime 5, con un avviso se si fermano; lo stesso log aperto due volte si apre in sola lettura.
+- **Log**: Canc chiede conferma e dice che cosa perdi; copie di sicurezza con data e ora, le ultime 5, con un avviso se si fermano; lo stesso log aperto due volte si apre in sola lettura. Ogni log porta scritto con quale versione è stato fatto: se è più nuova del programma, avviso e copia di scorta.
 - **Invio**: «Prepara il Cabrillo per l'invio» controlla il log, confronta le categorie e dichiara il punteggio della tua; all'avvio il programma ricorda i log ancora da mandare.
 - **Orologio**: pausa in corso con l'ora da cui vale, regola dei 10 minuti e cambi di banda all'ora. L'ora del PC si controlla ogni ora, e durante la gara il PC non va in sospensione.
 - **Moltiplicatori**: in Ctrl+M le lettere dei modi fatti su ogni banda; stati, province e sezioni controllati contest per contest; puoi dare tu il paese giusto a un nominativo.
@@ -22,6 +22,8 @@ La 0.9.9 è una versione di prova, non pubblicata: gli aggiornamenti automatici 
 Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. I testi nuovi del manuale e delle finestre per ora sono solo in italiano.
 
 **Chi usa .rpm, Arch o Slackware**: l'aggiornamento automatico vale dalla versione successiva a questa.
+
+**Windows, cartella con un accento nel percorso** (per esempio l'utente «Nicolò»): fino alla 0.9.9 l'aggiornamento automatico non si installava. Scarica questa versione a mano; le successive arrivano da sole.
 
 ## Scarica la versione per il tuo sistema
 

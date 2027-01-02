@@ -4,9 +4,9 @@ Come si aggiorna il programma su ogni sistema, cosa serve per pubblicare, e lo s
 
 ## Pacchetti e nomi
 
-L'elenco dei pacchetti e la tabella della release stanno in `packaging/note-release.md`; `tools/note-release.py` controlla che tabella e file compilati coincidano, e senza un pacchetto la release non esce. Il programma cerca il file nuovo per nome (`Updater.PackageName` e `AssetSuffix`), quindi **i nomi non si cambiano**: chi ha una versione vecchia cerca quelli. Per questo restano nella release anche `osx-arm64.zip` e `osx-x64.zip`, usati fino alla 0.9.2.
+L'elenco dei pacchetti e la tabella della release stanno in `packaging/note-release.md`; `tools/note-release.py` controlla che tabella e file compilati coincidano, e senza un pacchetto obbligatorio la bozza non si prepara (Alpine e Arch possono mancare). Il programma cerca il file nuovo per nome (`Updater.PackageName` e `AssetSuffix`), quindi **i nomi non si cambiano**: chi ha una versione vecchia cerca quelli. Per questo restano nella release anche `osx-arm64.zip` e `osx-x64.zip`, usati fino alla 0.9.2.
 
-La release si pubblica tutta insieme, alla fine, dopo le prove: ogni pacchetto carica le sue librerie (`--prova-pacchetto`) e, dove si può, apre le finestre su uno schermo finto (`tools/prova-pacchetto.sh`).
+La release si prepara in bozza, tutta insieme, dopo le prove, ed esce quando l'autore la firma e la pubblica (`PUBBLICARE.md`): ogni pacchetto carica le sue librerie (`--prova-pacchetto`) e, dove si può, apre le finestre su uno schermo finto (`tools/prova-pacchetto.sh`).
 
 Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft non pubblica .NET per questi sistemi.
 
@@ -44,7 +44,7 @@ Se manca la corrente a metà, nel file `stato` resta `in-corso`. Al primo avvio 
   - è un archivio «piatto» pubblicato come release GitHub col tag `apt`, con Packages, Release, InRelease e Release.gpg firmati e l'ultimo .deb;
   - indirizzo: `deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./`;
   - la chiave pubblica è `packaging/linux/ya-contest-archive-keyring.gpg` (Ed25519, impronta `8D4E 0251 7292 0111 4A37  5A61 BED7 499D 57DD CCB4`);
-  - **la chiave privata sta solo nel segreto `APT_GPG_PRIVATE_KEY` del repository** (Settings › Secrets and variables › Actions). Senza il segreto la compilazione pubblica comunque il .deb nella release, ma non aggiorna l'archivio. Se la chiave privata si perde, se ne crea una nuova e chi ha già installato deve rifare il passo della chiave.
+  - **la chiave privata sta solo nel segreto `APT_GPG_PRIVATE_KEY` del repository** (Settings › Secrets and variables › Actions). L'archivio si aggiorna quando la versione viene pubblicata (`apt.yml`). Senza il segreto il .deb resta nella release, ma l'archivio non cambia. Se la chiave privata si perde, se ne crea una nuova e chi ha già installato deve rifare il passo della chiave.
 - **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST scarica il pacchetto e alla chiusura lo installa con `aggiorna-pacchetto` (qui sotto). Vale dalla versione successiva a quella che contiene il copione: chi ha una versione più vecchia fa il primo passaggio a mano.
 - **Il .deb** si aggiorna con apt e anche dal programma, con lo stesso copione. Se apt l'ha già aggiornato il programma non chiede niente.
 - **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`).

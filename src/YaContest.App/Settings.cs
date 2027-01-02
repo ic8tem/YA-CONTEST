@@ -491,6 +491,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool LogReminder { get; set; } = true;
     /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>
     public bool AskBeforeDelete { get; set; } = true;
+    /// <summary>Nel log si scelgono più righe insieme (Ctrl o Maiusc col clic), per correggerle tutte in una volta.</summary>
+    public bool LogMultiSelect { get; set; } = true;
+    /// <summary>Casella «Cerca nel log» sopra il log.</summary>
+    public bool LogSearchBox { get; set; } = true;
+    /// <summary>Voci «Aggiungi un QSO…» e «Modo carta» nel menu Modifica. Il modo carta acceso non si salva: riaprendo il programma è spento.</summary>
+    public bool ManualQsoMenu { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>
     public bool CategoryCheck { get; set; } = true;
     // Club Log: invio dei QSO in tempo reale (modalità DXpedition; a scelta in tutti i contest)

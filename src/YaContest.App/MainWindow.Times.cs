@@ -58,7 +58,7 @@ public partial class MainWindow
     /// <summary>Vero se si è in pausa e manca poco perché valga: avvisa e il comando non parte. Ripetuto, parte.</summary>
     bool PauseHold()
     {
-        if (!_s.PauseNotes || _session is not { ReadOnly: false }) return false;
+        if (PaperOn || !_s.PauseNotes || _session is not { ReadOnly: false }) return false;
         var now = DateTime.UtcNow;
         if (_pauseGuard.Ask(Services?.TimesNow(now).Pause, now) is not { } text) return false;
         Toast("⚠ " + text);

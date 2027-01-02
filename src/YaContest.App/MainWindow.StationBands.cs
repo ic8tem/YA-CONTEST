@@ -138,6 +138,7 @@ public sealed partial class MainWindow
     /// <summary>La radio (o l'utente) è su una banda non scelta: si dice una volta per banda, e si va avanti come sempre.</summary>
     void CheckStationBand()
     {
+        if (PaperOn) return;   // la banda è quella della carta, non della radio
         var b = CurrentBand;
         if (b != _bandSeen) { _bandSeen = b; if (StationBands.IsVhf(b)) Services?.CheckVhfModule(); }   // contest con HF e VHF: il modulo serve da adesso
         if (!StationBands.IsHidden(b, ChosenBands)) { if (_bandBarFor.Length > 0) HideBandBar(); return; }

@@ -473,7 +473,10 @@ public sealed class ContestSession
     }
 
     /// <summary>Il QSO qui non c'è più con questo numero (cancellato da un'altra postazione, o tornato con un numero nuovo): non si può più annullare niente su di lui.</summary>
-    public void ForgetUndo(long id) => _undo.RemoveAll(s => s.Id == id && !s.Op.StartsWith("qtc", StringComparison.Ordinal));
+    public void ForgetUndo(long id) { _undo.RemoveAll(s => s.Id == id && !s.Op.StartsWith("qtc", StringComparison.Ordinal)); LeaveMany(id); }
+
+    /// <summary>Nella correzione di molti QSO questo non si annulla più: l'ha toccato un'altra postazione.</summary>
+    void LeaveMany(long id) => _undo.RemoveAll(s => s.Op == "updmany" && s.Ids.Remove(id) && s.Ids.Count == 0);
 
     public Qso Add(Qso q)
     {
@@ -513,12 +516,86 @@ public sealed class ContestSession
         var i = Log.FindIndex(x => x.Id == q.Id);
         if (i < 0 || Refuse()) return;
         // corretto da un'altra postazione: le modifiche fatte qui prima non si annullano più, cancellerebbero la sua
-        if (_remote) _undo.RemoveAll(s => s.Op == "upd" && s.Id == q.Id);
+        if (_remote) { _undo.RemoveAll(s => s.Op == "upd" && s.Id == q.Id); LeaveMany(q.Id); }
         Push(new("upd", q.Id, JsonSerializer.Serialize(Log[i], J)));
         bool other = q.Operator != Log[i].Operator;
+        var recs = new List<Rec> { new() { Op = "upd", Q = q } };
+        if (_remote) recs.AddRange(KeepQtcs(Log[i], q));
         Log[i] = q; if (other) { Meet(new[] { q }); Settle(); }
-        Append(new Rec { Op = "upd", Q = q });
+        Append(recs);
         Rescore();
+    }
+
+    /// <summary>Un collega ha corretto ora o nominativo di un QSO: i QTC già mandati, che qui lo ritrovano solo da quelli, si legano al suo numero di questo log.</summary>
+    List<Rec> KeepQtcs(Qso was, Qso now)
+    {
+        var res = new List<Rec>();
+        if (was.TimeUtc == now.TimeUtc && was.Call == now.Call) return res;
+        var l = Qtcs.Where(x => x.Sent && x.QsoId == 0 && x.QsoCall.Trim().Equals(was.Call, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (l.Count == 0) return res;
+        var link = new QtcLink(Log);
+        foreach (var t in l.Where(x => link.QsoOf(x)?.Id == was.Id))
+        {
+            var c = JsonSerializer.Deserialize<Qtc>(JsonSerializer.Serialize(t, J), J)!; c.QsoId = was.Id;
+            Qtcs[Qtcs.IndexOf(t)] = c;
+            res.Add(new Rec { Op = "qtcdel", Id = c.Id }); res.Add(new Rec { Op = "qtc", T = c });
+        }
+        return res;
+    }
+
+    sealed record Many(List<Qso> Q, List<Qtc> T);
+
+    /// <summary>
+    /// Molti QSO corretti insieme: una scrittura sola nel log, un punteggio solo e un solo Annulla per tutti. I QTC già mandati con
+    /// questi QSO restano legati anche se cambia l'ora. Se la scrittura non riesce non cambia niente (eccezione).
+    /// </summary>
+    /// <returns>I QSO corretti davvero, da mandare alle altre postazioni.</returns>
+    public IReadOnlyList<Qso> UpdateMany(IReadOnlyCollection<Qso> qsos)
+    {
+        if (Refuse()) return Array.Empty<Qso>();
+        var at = Places();
+        var now = new Many(qsos.Where(q => at.ContainsKey(q.Id)).ToList(), new());
+        if (now.Q.Count == 0) return now.Q;
+        var was = new Many(now.Q.Select(q => Log[at[q.Id]]).ToList(), new());
+        var moved = now.Q.Where(q => q.TimeUtc != Log[at[q.Id]].TimeUtc).ToDictionary(q => q.Id);
+        if (moved.Count > 0 && Qtcs.Any(x => x.Sent))
+        {
+            var link = new QtcLink(Log);
+            foreach (var t in Qtcs.Where(x => x.Sent))
+            {
+                if (link.QsoOf(t) is not { } o || !moved.TryGetValue(o.Id, out var n)) continue;
+                var c = JsonSerializer.Deserialize<Qtc>(JsonSerializer.Serialize(t, J), J)!;
+                c.QsoId = o.Id; c.QsoUtc = n.TimeUtc;   // ora e numero mandati (QsoTime, QsoNr) restano quelli
+                was.T.Add(t); now.T.Add(c);
+            }
+        }
+        var step = new Step("updmany", 0, JsonSerializer.Serialize(was, J));
+        step.Ids.AddRange(now.Q.Select(q => q.Id)); step.Qtcs.AddRange(now.T.Select(t => t.Id));
+        Swap(was, now);
+        Push(step);
+        Rescore();
+        return now.Q;
+    }
+
+    Dictionary<long, int> Places() { var d = new Dictionary<long, int>(Log.Count); for (int i = 0; i < Log.Count; i++) d[Log[i].Id] = i; return d; }
+
+    /// <summary>Mette <paramref name="to"/> al posto di <paramref name="from"/> nel log e sul disco, in una volta; se il disco rifiuta resta tutto com'era.</summary>
+    void Swap(Many from, Many to)
+    {
+        void Put(Many m)
+        {
+            var at = Places();
+            foreach (var q in m.Q) Log[at[q.Id]] = q;
+            foreach (var t in m.T) Qtcs[Qtcs.FindIndex(x => x.Id == t.Id)] = t;
+        }
+        bool other = from.Q.Zip(to.Q).Any(x => x.First.Operator != x.Second.Operator);
+        Put(to);
+        try
+        {
+            if (other) { Meet(to.Q); Settle(); }
+            Append(to.Q.Select(q => new Rec { Op = "upd", Q = q }).Concat(to.T.SelectMany(t => new[] { new Rec { Op = "qtcdel", Id = t.Id }, new Rec { Op = "qtc", T = t } })).ToList());
+        }
+        catch { Put(from); if (other) Settle(); throw; }
     }
 
     public void Delete(long id)
@@ -555,7 +632,7 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         int i = Qtcs.FindIndex(x => x.Id == t.Id); if (i < 0) return;
-        if (_remote) { _undo.RemoveAll(s => s.Op == "qtcupd" && s.Id == t.Id); t.QsoId = Qtcs[i].QsoId; }
+        if (_remote) { _undo.RemoveAll(s => s.Op == "qtcupd" && s.Id == t.Id); foreach (var s in _undo) if (s.Op == "updmany") s.Qtcs.Remove(t.Id); t.QsoId = Qtcs[i].QsoId; }
         Push(new("qtcupd", t.Id, JsonSerializer.Serialize(Qtcs[i], J)));
         ReplaceQtc(i, t);
         Rescore();
@@ -567,7 +644,7 @@ public sealed class ContestSession
         var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
         if (_remote)
         {
-            foreach (var s in _undo) (s.Op == "delmany" ? s.Qtcs : s.Ids).Remove(id);
+            foreach (var s in _undo) (s.Op is "delmany" or "updmany" ? s.Qtcs : s.Ids).Remove(id);
             _undo.RemoveAll(s => s.Op == "qtcdel" && s.Ids.Count == 0 || s.Op is "qtcupd" or "qtcadd" && s.Id == id);
         }
         Push(new("qtcadd", id, JsonSerializer.Serialize(t, J)));
@@ -634,6 +711,8 @@ public sealed class ContestSession
 
     /// <summary>I QSO tolti annullando un'importazione.</summary>
     public IReadOnlyList<Qso> UndoneMany { get; private set; } = Array.Empty<Qso>();
+    /// <summary>I QSO tornati com'erano annullando una correzione di molti insieme.</summary>
+    public IReadOnlyList<Qso> UndoneUpdated { get; private set; } = Array.Empty<Qso>();
 
     /// <summary>Annulla l'ultima modifica fatta al log da questa postazione.</summary>
     public bool Undo()
@@ -641,9 +720,18 @@ public sealed class ContestSession
         if (_undo.Count == 0 || Refuse()) return false;
         var step = _undo[^1]; _undo.RemoveAt(_undo.Count - 1);
         var (op, sid, data) = step;
-        Undone = null; UndoneMany = Array.Empty<Qso>();
+        Undone = null; UndoneMany = UndoneUpdated = Array.Empty<Qso>();
         switch (op)
         {
+            case "updmany":
+                var back = JsonSerializer.Deserialize<Many>(data, J)!; var at = Places();
+                back.Q.RemoveAll(x => !step.Ids.Contains(x.Id) || !at.ContainsKey(x.Id));
+                var backIds = back.Q.Select(x => x.Id).ToHashSet();
+                // il legame del QTC torna indietro col suo QSO; se quello l'ha corretto un collega, resta dov'è
+                back.T.RemoveAll(x => !step.Qtcs.Contains(x.Id) || Qtcs.FirstOrDefault(n => n.Id == x.Id) is not { } n1 || !backIds.Contains(n1.QsoId));
+                var here = new Many(back.Q.Select(x => Log[at[x.Id]]).ToList(), back.T.Select(x => Qtcs.First(n => n.Id == x.Id)).ToList());
+                try { Swap(here, back); } catch { _undo.Add(step); throw; }
+                UndoneUpdated = back.Q; LastUndo = $"correzione di {back.Q.Count} QSO"; break;
             case "delmany":
                 var ids = step.Ids.ToHashSet(); UndoneMany = Log.Where(x => ids.Contains(x.Id)).ToList();
                 var goneT = Qtcs.Where(x => step.Qtcs.Contains(x.Id)).ToList(); Qtcs.RemoveAll(goneT.Contains);

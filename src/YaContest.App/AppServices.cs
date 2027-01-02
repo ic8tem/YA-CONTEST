@@ -1091,6 +1091,7 @@ public sealed partial class AppServices : IDisposable
         text = text.Trim();
         if (text.Length == 0) return TxAttempt.ByHand();
         var tx = new TxAttempt();
+        if (PaperNoTx(tx)) { tx.End(); return tx; }
         Diagnostics.Trace(LogTopic.Audio, "Trasmissione", $"{mode}: «{text}»");
         switch (mode)
         {
@@ -2132,6 +2133,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Manda il comando e dice «inviato» solo se è partito davvero (il cluster può essere caduto).</summary>
     async Task SendCluster(string cmd, string done)
     {
+        if (_w.PaperOn) { _w.Toast(PaperMode.NoNet); return; }
         bool ok = false;
         try { if (_cluster is { } c) ok = await c.SendAsync(cmd).ConfigureAwait(false); } catch (ObjectDisposedException) { }
         _w.Toast(ok ? done : "Cluster non collegato, non inviato: " + cmd);
@@ -2233,7 +2235,7 @@ public sealed partial class AppServices : IDisposable
             link.Start();
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
-                Station = station, Operator = _s.Station.Call, Bands = _w.ChosenBands, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
+                Station = station, Operator = _s.Station.Call, Bands = _w.ChosenBands, Band = _w.RadioBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
                 Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? YaContest.Core.MultiOp.TxRole.Mult : YaContest.Core.MultiOp.TxRole.Run,
             });
         }
@@ -2278,6 +2280,7 @@ public sealed partial class AppServices : IDisposable
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
     {
+        if (PaperNoTx(tx)) return false;
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
         StopReplay();   // avviato mentre il messaggio aspettava il permesso
@@ -2522,7 +2525,7 @@ public sealed partial class AppServices : IDisposable
         _moonSent = "";
         RotorVhfHello();
         _vhfRigSent = "";   // modulo appena collegato: lo stato della radio parte al prossimo secondo
-        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.CurrentBand, FreqKHz = _w.FreqKHz, RotorAz = raz };
+        var h = new VhfLinkHello { MyCall = _s.Station.Call, MyLoc = _s.Station.Locator, Band = _w.RadioBand, FreqKHz = _w.FreqKHz, RotorAz = raz };
         var sess = _w.Session;
         if (sess != null)
         {
@@ -2560,10 +2563,11 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
 
-    public void OnQsoLogged(Qso q)
+    /// <param name="late">Scritto dopo, con la sua ora: l'audio di adesso non è il suo.</param>
+    public void OnQsoLogged(Qso q, bool late = false)
     {
         if (_w.Session?.ReadOnly == true) return;
-        Safe(() => RecordQso(q));
+        if (!late) Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => { _vhfWorked.Sent(new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }); _vhf.SendQso(q.Call, VhfLoc(q), q.Band); });
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
@@ -2626,8 +2630,8 @@ public sealed partial class AppServices : IDisposable
     {
         var s = _w.Session;
         _scoreOutside = false;
-        // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
-        if (s == null || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
+        // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest, o col modo carta: il log è a metà
+        if (s == null || _w.PaperOn || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
         try
         {
             // log riaperto dopo la gara (per correggerlo): da solo non parte più niente
@@ -2669,6 +2673,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
     public async Task<string> SendScoreNowAsync()
     {
+        if (_w.PaperOn) return "Modo carta acceso: il punteggio non parte finché non lo spegni";
         UpdateScoreXml(true);
         if (_upload == null) return "Punteggio online spento";
         if (_scoreXml is not { } xml) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
@@ -2688,7 +2693,7 @@ public sealed partial class AppServices : IDisposable
         if (_ticks % 2 == 0) { SdrFollow(); PanWatch(); UpdateSkimmer(); RefreshResolver(); }
         if (_vhf != null && _vhf.Clients > 0)
         {
-            var b = _w.CurrentBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
+            var b = _w.RadioBand; if (b != _vhfBand) { _vhfBand = b; Safe(() => _vhf.SendBand(b, _w.FreqKHz)); }
             var dx = _w.Candidate().Call; if (dx != _vhfDx) { _vhfDx = dx; Safe(() => _vhf.SendDx(dx)); }
             if (RotorNow?.Azimuth is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
             else if (RotorNow?.Azimuth == null && !double.IsNaN(_vhfRotAz)) { _vhfRotAz = double.NaN; Safe(() => _vhf.SendRotorNone()); }   // altra banda senza rotore, o rotore tolto

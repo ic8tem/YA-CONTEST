@@ -28,11 +28,11 @@ public sealed partial class AppServices
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
-    public void RadioMoved() { ApplyPttTimes(); if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
+    public void RadioMoved() { ApplyPttTimes(); if (_link != null && _banAt != (_w.RadioBand, _w.CurrentMode)) UpdateTxBan(); }
 
     void UpdateTxBan()
     {
-        _banAt = (_w.CurrentBand, _w.CurrentMode);
+        _banAt = (_w.RadioBand, _w.CurrentMode);
         Ban = _link is { } l ? TxBan.From(l.Rules, l.Check(_banAt.Band, _s.MultiOpTx, MultNow(), _banAt.Mode), _banAt.Band, _banAt.Mode) : null;
         _w.ShowTxBan(_s.TxBanBanner ? Ban : null);
     }
@@ -300,7 +300,7 @@ public sealed partial class AppServices
         if (_link is not { } l) return;
         var bands = _w.ChosenBands;
         var qso = _qsoTrack.Update(DateTime.UtcNow, _w.EntryCall, _w.FreqKHz, Transmitting && !l.CallingCq && !Tuning);
-        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, (string.Join(",", bands ?? new()), qso));
+        var now = (CurrentBand: _w.RadioBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, (string.Join(",", bands ?? new()), qso));
         if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
         _statusSent = now; _statusUtc = DateTime.UtcNow;
         l.UpdateStatus(new StationStatus

@@ -26,6 +26,25 @@ public sealed class CtyDat
 {
     /// <summary>Eccezioni dell'operatore («questo nominativo è di…»): valgono prima di cty.dat.</summary>
     public CallExceptions? Exceptions { get; set; }
+    /// <summary>Le correzioni del log aperto, uguali su tutte le postazioni: valgono prima di quelle dell'operatore. Null = nessun log.</summary>
+    public LogCountries? InLog { get; set; }
+
+    /// <summary>La correzione che vale per il nominativo; null = quello che dice cty.dat. Per lui, poi (con /P, /QRP, /M…) per il nominativo senza aggiunte.</summary>
+    public CallException? Correction(string call)
+    {
+        if (InLog is not { Count: > 0 } log) return Exceptions?.For(call);
+        call = call.Trim().ToUpperInvariant();
+        CallException? One(string c, out bool found)
+        {
+            found = log.TryGet(c, out var e);   // tolta nel log = trovata, e vale cty.dat
+            if (found) return e;
+            e = Exceptions?.Find(c); found = e != null;
+            return e;
+        }
+        var mine = One(call, out bool ok);
+        return ok ? mine : One(EffectiveCall(call), out _);
+    }
+
     /// <summary>Il contenuto del file: dopo la lettura non cambia, si sostituisce tutto insieme. Lo leggono anche altri thread.</summary>
     sealed class Table
     {
@@ -118,11 +137,14 @@ public sealed class CtyDat
     }
 
     /// <summary>Paese del nominativo (gestisce prefissi portatili e suffissi /P /M /MM /QRP).</summary>
-    public CtyMatch? Lookup(string call)
+    public CtyMatch? Lookup(string call) => string.IsNullOrWhiteSpace(call) ? null : LookupAs(call, Correction(call));
+
+    /// <summary>Il paese del nominativo con questa correzione; null = come in cty.dat.</summary>
+    public CtyMatch? LookupAs(string call, CallException? mine)
     {
         if (string.IsNullOrWhiteSpace(call)) return null;
         call = call.Trim().ToUpperInvariant(); var t = _t;
-        if (Exceptions?.For(call) is { } mine && t.Entities.FirstOrDefault(e => e.MainPrefix.Equals(mine.Prefix, StringComparison.OrdinalIgnoreCase)) is { } ent)
+        if (mine != null && t.Entities.FirstOrDefault(e => e.MainPrefix.Equals(mine.Prefix, StringComparison.OrdinalIgnoreCase)) is { } ent)
         {
             // stesso paese di cty.dat: le zone non scritte restano quelle del nominativo (W6 zona 3), altrimenti quelle del paese nuovo
             var m = LookupFile(t, call) is { } f && f.Entity == ent ? f : Make((ent, null, null, null, null, null));

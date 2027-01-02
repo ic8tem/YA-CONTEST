@@ -842,6 +842,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
     readonly MultiOpTrustRows _moTrust;
     readonly MultiOpLineRows _moLine;
+    readonly MultiOpShareRows _moShare;
     readonly List<QsoRoute> _routes = new();
     readonly StackPanel _routePanel;
     void FillRoutes()
@@ -1080,6 +1081,9 @@ public sealed class NetworkDialog : FormDialog
         Row("Porta per internet", _moLine.Port, MultiOpLineRows.PortHelp);
         Row("Linea caduta", _moLine.Alone, MultiOpLineRows.AloneHelp);
         Row("Linea in vista", _moLine.Show, MultiOpLineRows.ShowHelp);
+        _moShare = new MultiOpShareRows(s);
+        Row("Stazioni viste in casa", _moShare.Spots, MultiOpShareRows.SpotsHelp);
+        Row("Paesi corretti a mano", _moShare.Notice, MultiOpShareRows.NoticeHelp);
         var ruleNames = new List<string> { AppServices.AutoRules };
         ruleNames.AddRange(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name));
         string auto = "";
@@ -1121,7 +1125,7 @@ public sealed class NetworkDialog : FormDialog
         _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
         _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
-        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save(); _moLine.Save();
+        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save(); _moLine.Save(); _moShare.Save();
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
         _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();

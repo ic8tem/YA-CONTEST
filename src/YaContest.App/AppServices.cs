@@ -2225,6 +2225,7 @@ public sealed partial class AppServices : IDisposable
             link.ClockSample += PeerClockSample;
             WatchNetwork(link);
             StartQtcShare(link, session);
+            StartHome(link, session);
             _linkSaver = new(log, linkFile, ex => Diagnostics.Write("Multi-op, file condiviso", ex));
             _linkSaver.Flush();
             link.Start();

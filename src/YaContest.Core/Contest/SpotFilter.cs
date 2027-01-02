@@ -16,6 +16,8 @@ public enum SpotSource
     Kst,
     /// <summary>Stazione già collegata, tenuta sulla sua frequenza (si accende e si spegne a parte, non è una fonte da nascondere).</summary>
     Log,
+    /// <summary>Segnata o sentita da un'altra postazione del multi-operatore.</summary>
+    Net,
 }
 
 /// <summary>Quello che serve sapere di uno spot per filtrarlo.</summary>
@@ -49,8 +51,8 @@ public sealed class SpotFilter
         return true;
     }
 
-    /// <summary>Solo gli spot ricevuti da altri: chi è sentito qui o è già nel log non è «troppo lontano».</summary>
-    public bool TooFar(SpotSource source, double? km) => MaxKm > 0 && km > MaxKm && source is not (SpotSource.Skimmer or SpotSource.Log);
+    /// <summary>Solo gli spot ricevuti da altri: chi è sentito qui, o da un'altra postazione della stessa stazione, o è già nel log non è «troppo lontano».</summary>
+    public bool TooFar(SpotSource source, double? km) => MaxKm > 0 && km > MaxKm && source is not (SpotSource.Skimmer or SpotSource.Log or SpotSource.Net);
 
     /// <summary>Nominativo sentito dallo skimmer: chi chiama CQ e i beacon entrano sempre nella band map; chi risponde a un altro solo se
     /// richiesto, con una scelta per l'HF e una per il VHF.</summary>
@@ -58,7 +60,7 @@ public sealed class SpotFilter
 
     // ---------- salvataggio nelle impostazioni ("rbn,kst") ----------
 
-    public static string Key(SpotSource s) => s switch { SpotSource.Cluster => "cluster", SpotSource.Rbn => "rbn", SpotSource.Skimmer => "skimmer", SpotSource.Log => "log", _ => "kst" };
+    public static string Key(SpotSource s) => s switch { SpotSource.Cluster => "cluster", SpotSource.Rbn => "rbn", SpotSource.Skimmer => "skimmer", SpotSource.Log => "log", SpotSource.Net => "net", _ => "kst" };
 
     public static HashSet<SpotSource> ParseSources(string? text)
     {

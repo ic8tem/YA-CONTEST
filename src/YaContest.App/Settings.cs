@@ -526,6 +526,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public int MultiOpInternetPort { get; set; } = 12073;
     public bool MultiOpFarAlone { get; set; }              // principale in un'altra casa e linea caduta: si trasmette lo stesso
     public bool NetLineShow { get; set; } = true;          // «Rete cifrata, 45 ms» in alto, e la colonna Linea
+    public bool NetSpots { get; set; } = true;             // stazioni segnate e sentite: si scambiano con le altre postazioni
+    public bool NetCountryNotice { get; set; } = true;     // avviso quando un'altra postazione corregge un paese
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
     public bool NetPopup { get; set; } = true;             // «Postazioni in rete» compare da sola quando arriva un messaggio

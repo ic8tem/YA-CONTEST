@@ -29,6 +29,11 @@ public interface IRig : IDisposable
     bool Ptt { get; }
     /// <summary>La radio dice di trasmettere (PTT a mano, pedale, VOX, un altro programma): letto dal CAT, non comandato da qui.</summary>
     bool RadioTx => false;
+    /// <summary>
+    /// Si sa se la radio trasmette? Falso = non lo dice, o non glielo si chiede. Null = la banda è appena cambiata, o la radio non ha risposto, e manca una lettura
+    /// fresca di <see cref="RadioTx"/>: poco dopo diventa vero o falso.
+    /// </summary>
+    bool? TxKnown => false;
     /// <summary>Due ricevitori (IC-9700): frequenza in kHz del SUB quando sulla radio è scelto lui; 0 = si ascolta il MAIN. Il resto dello stato è sempre quello del MAIN.</summary>
     double ListenKHz => 0;
     /// <summary>Scambia MAIN e SUB. Falso = non c'era niente da scambiare (il MAIN era già su quella banda).</summary>

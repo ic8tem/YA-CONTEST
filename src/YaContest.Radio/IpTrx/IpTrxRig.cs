@@ -43,6 +43,7 @@ public sealed class IpTrxRig : IRig
     public int RitHz => 0;
     /// <summary>In trasmissione: PTT chiesto da qui oppure la radio che trasmette (telemetria).</summary>
     public bool Ptt => _c.Ptt || _st.Ptt;
+    public bool? TxKnown => true;   // lo dice la telemetria, dentro Ptt
     public bool CanSendMorse => _c.Connected;
 
     public event Action<IRig>? FrequencyChanged;

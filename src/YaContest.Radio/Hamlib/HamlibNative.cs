@@ -113,6 +113,7 @@ public static class HamlibNative
     /// <summary>Versione della libreria caricata (es. "Hamlib 4.5.5 ..."), vuota se non disponibile.</summary>
     public static string Version { get; private set; } = "";
     public static bool CanSendMorse => _sendMorse != null;
+    public static bool CanSkipCache => _cache != null;
 
     /// <summary>La libreria caricata sa scegliere MAIN e SUB sull'IC-9700. Fino alla 4.5 (Ubuntu 24.04, Debian 12) «MAIN» diventa «VFO A».</summary>
     public static bool SelectsMainSub => MainSubSince46(Version);
@@ -342,6 +343,8 @@ public static class HamlibNative
         /// rig_set_cache_timeout_ms(RIG*, hamlib_cache_t, int), HAMLIB_CACHE_ALL = 0 (rig.h).
         /// </summary>
         public void NoCache() { if (_cache != null) lock (_lock) _cache(H, 0, 0); }
+        /// <summary>Il mezzo secondo di Hamlib, dopo una lettura che doveva essere fresca.</summary>
+        public void UsualCache() { if (_cache != null) lock (_lock) _cache(H, 0, 500); }
 
         public double GetFreqHz(uint vfo = RIG_VFO_CURR) { lock (_lock) { Check(_getFreq!(H, vfo, out double f, FuncName), "lettura frequenza"); return f; } }
         public void SetFreqHz(double hz, uint vfo = RIG_VFO_CURR) { lock (_lock) Check(_setFreq!(H, vfo, hz, FuncName), "impostazione frequenza"); }

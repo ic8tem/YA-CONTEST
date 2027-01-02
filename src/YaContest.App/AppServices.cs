@@ -862,6 +862,7 @@ public sealed partial class AppServices : IDisposable
             if (_cw != null) parts.Add($"{_cw.Name} {_s.WpmNow} wpm");
             if (RotorNow?.Azimuth is double az) parts.Add($"rotore {az:0}°");
             if (_rttyError.Length > 0) parts.Add(_rttyError);
+            if (TxBlind(_rig)) parts.Add("TX a pedale non vista");
             return string.Join(" · ", parts);
         }
     }
@@ -2260,7 +2261,7 @@ public sealed partial class AppServices : IDisposable
         if (PaperNoTx(tx)) return false;
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
-        await AntennaReadyAsync().ConfigureAwait(false);
+        await OutputsReadyAsync().ConfigureAwait(false);
         StopReplay();   // avviato mentre il messaggio aspettava il permesso
         try { if (await If12BeforeTxAsync().ConfigureAwait(false)) return true; }
         catch (Exception) { TxDone(); throw; }
@@ -2308,7 +2309,7 @@ public sealed partial class AppServices : IDisposable
         }
         if (BandTell.Flush()) await Task.Delay(30).ConfigureAwait(false);   // relè di antenne e transverter
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
-        if (await AntennaBeforeTxAsync().ConfigureAwait(false) is { } ant) { Ui(() => _w.Toast("Non trasmesso: " + ant)); tx?.Fail(ant); return false; }
+        if (await OutputsBeforeTxAsync().ConfigureAwait(false) is { } ant) { Ui(() => _w.Toast("Non trasmesso: " + ant)); tx?.Fail(ant); return false; }
         _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
         _txLimit.Touch(DateTime.UtcNow);
         var l = _link;

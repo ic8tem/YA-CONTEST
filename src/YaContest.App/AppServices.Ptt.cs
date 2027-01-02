@@ -63,7 +63,7 @@ public sealed partial class AppServices
             // mai ritentare sopra una trasmissione voluta, nemmeno fatta coi paddle del WinKeyer
             foreach (var r in Releases()) r.Busy ??= ReferenceEquals(r, _cw?.Retry) ? () => _txOn || _cwKbd : () => _txOn || _cwKbd || _cw?.IsSending == true;
             try { _ampGuard?.Tick(); } catch { }
-            try { _ant?.Tick(); } catch { }   // antenna in sospeso: parte quando non trasmette più nessuno
+            try { _ant?.Tick(); _bandOut?.Tick(); TellTxBlind(); } catch { }   // antenna e banda in sospeso: partono quando non trasmette più nessuno
             _ = Transmitting;   // segna quando trasmetteva il programma: RadioOnAir non scambia la sua coda per un CQ a mano
             bool stuck = PttStuck;
             if (stuck != _stuckShown)

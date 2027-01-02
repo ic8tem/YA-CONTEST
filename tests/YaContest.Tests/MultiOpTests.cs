@@ -251,8 +251,8 @@ public class MultiOpTests
             Assert.Equal("ok", (await chatC.Task).Text);
 
             // stato e interlock via rete
-            client.UpdateStatus(new StationStatus { Band = "20", Mode = Mode.CW, FreqKHz = 14025, Transmitting = true });
-            await Until(() => master.Peers.Any(p => p.Station == "RUN2" && p.Band == "20"), "status");
+            client.UpdateStatus(new StationStatus { Band = "20", Mode = Mode.CW, FreqKHz = 14025, Transmitting = true, Bands = new() { "20", "2" } });
+            await Until(() => master.Peers.Any(p => p.Station == "RUN2" && p.Band == "20" && p.Bands is { Count: 2 }), "status con le bande della postazione");
             var holders = new ConcurrentQueue<IReadOnlyList<TxLease>>();
             client.TransmitHoldersChanged += h => holders.Enqueue(h);
             var g = await client.RequestTransmitAsync("20");

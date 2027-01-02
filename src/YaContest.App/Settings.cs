@@ -33,6 +33,14 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Verifica guidata delle impostazioni: si apre da sola al primo avvio di una nuova installazione; a che punto è arrivata.</summary>
     public bool GuideOn { get; set; } = true;
     public SetupGuideProgress Guide { get; set; } = new();
+    /// <summary>Bande che si possono usare, per PC (nome del computer): un profilo portato su un altro PC lì chiede di nuovo. Chi manca: tutte.</summary>
+    public Dictionary<string, List<string>> StationBands { get; set; } = new();
+    /// <summary>Chiede le bande la prima volta e nasconde quelle non scelte; spento = tutte, come senza scelta.</summary>
+    public bool StationBandsOn { get; set; } = true;
+    /// <summary>Apre da solo il modulo VHF nei contest che usano una delle bande scelte da 50 MHz in su.</summary>
+    public bool VhfModuleAuto { get; set; } = true;
+    /// <summary>Bande in comune con le altre postazioni già viste e accettate («Va bene così»).</summary>
+    public string SharedBandsOk { get; set; } = "";
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Spazio salta i rapporti già scritti (Tab passa sempre per tutti i campi).</summary>
     public bool SpaceSkipsRst { get; set; }

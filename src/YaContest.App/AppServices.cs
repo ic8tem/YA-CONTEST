@@ -2205,7 +2205,7 @@ public sealed partial class AppServices : IDisposable
             link.Start();
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
-                Station = station, Operator = _s.Station.Call, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
+                Station = station, Operator = _s.Station.Call, Bands = _w.ChosenBands, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
                 Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? YaContest.Core.MultiOp.TxRole.Mult : YaContest.Core.MultiOp.TxRole.Run,
             });
         }
@@ -2557,6 +2557,7 @@ public sealed partial class AppServices : IDisposable
         InvalidateSpotHints();
         CheckIotaForContest();
         StartScoreUpload();   // acceso ora per questo contest (Dati e categoria)
+        CheckVhfModule();
         UpdateScoreXml();
         UpdateRx(_w.CurrentMode);
         _w.SpotsPanel.Owner = _w;

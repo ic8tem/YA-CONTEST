@@ -36,7 +36,7 @@ public partial class MainWindow
     bool AskCatBand(Qso q)
     {
         if (_catAsking || _session is not { ReadOnly: false } s || Services?.CatAskBand != true) return false;
-        var bands = ContestBands(); if (!bands.Contains(q.Band)) bands.Insert(0, q.Band);
+        var bands = PickedBands(); if (!bands.Contains(q.Band)) bands.Insert(0, q.Band);
         var modes = ContestModes(); if (!modes.Contains(q.Mode)) modes.Insert(0, q.Mode);
         if (bands.Count == 1 && modes.Count == 1) { Services.CatConfirm(); return false; }
         _catAsking = true;

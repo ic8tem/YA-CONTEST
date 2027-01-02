@@ -162,6 +162,7 @@ public sealed partial class VhfWindow : Window
         _link.AlertDone += d => Dispatcher.UIThread.Post(() => OnAlertDone(d));
         _link.Notice += m => Dispatcher.UIThread.Post(() => ShowNote("⚠ YA-CONTEST: " + m, 20));
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
+        _link.Quit += () => Dispatcher.UIThread.Post(() => { if (Program.Auto) Close(); });
         RestartAirScout();
         RenderWindows();
         _timer.Tick += (_, _) => OnTick();
@@ -200,6 +201,7 @@ public sealed partial class VhfWindow : Window
 
     void MainGone()
     {
+        if (Program.Auto) { Close(); return; }   // l'ha aperto lui: si chiude con lui
         _timer.Stop();
         _pan.Shutdown();   // l'SDR torna libero anche se questa finestra resta aperta
         var w = new Window { Title = "YA-CONTEST VHF", Width = 460, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };

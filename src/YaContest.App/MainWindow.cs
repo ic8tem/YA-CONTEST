@@ -158,7 +158,8 @@ public sealed partial class MainWindow : Window
             Services.TxFinished += OnTxFinished;
             _station.Attach(Services);
             Services.Start();
-            if (!GuideAtStart() && string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
+            void NoCall() { if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged)); }
+            if (!GuideAtStart(NoCall)) NoCall();
             _call.Focus();
             RemindLogs();
             OpenKeptPanadapter();
@@ -241,6 +242,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(BackupBar());
         root.Children.Add(VhfAlertBar());
         root.Children.Add(LogVersionBar());
+        root.Children.Add(StationBandBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -422,6 +424,7 @@ public sealed partial class MainWindow : Window
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
             Item("Log sopra e spettro sotto", ArrangeWithPanadapter),
+            Item("Apri il modulo VHF", () => Services?.OpenVhfModuleFromMenu()),
             Item("Riduzione del rumore in SSB (RNNoise): accendi / spegni", ToggleDenoise, G(Key.N, KeyModifiers.Control | KeyModifiers.Shift)),
             Item("Filtro della radio: stretto / largo", () => Services?.ToggleRigFilter(), G(Key.F, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
@@ -442,6 +445,9 @@ public sealed partial class MainWindow : Window
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             LanguageMenu(),
             GuideToggleItem(),
+            Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
+            StationBandsToggleItem(),
+            VhfModuleToggleItem(),
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
@@ -464,6 +470,7 @@ public sealed partial class MainWindow : Window
             Item("Manuale in PDF (da stampare)", OpenManualPdf),
             Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
             Item("Verifica guidata delle impostazioni…", OpenGuide),
+            Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             new Separator(),
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
             Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
@@ -900,7 +907,7 @@ public sealed partial class MainWindow : Window
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
-        if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(def.Bands.Contains("2") ? "2" : def.Bands[0]) is { } nb)
+        if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(StationBands.First(def.Bands, ChosenBands)!) is { } nb)
         {
             _freqKHz = AppServices.DefaultFreq(nb, _mode);
             Services?.SetFrequency(_freqKHz);
@@ -943,6 +950,7 @@ public sealed partial class MainWindow : Window
     public async Task NewContest(string id)
     {
         if (_defs.FirstOrDefault(d => d.Id == id) is not { } def) return;
+        using var hold = HoldNotices();   // dati, poi messaggi: bande, promemoria e modulo VHF vengono dopo
         if (!await new ContestHeaderDialog(_s, def.Id, def.Name, def, start: true, _cty).ShowDialog<bool>(this)) return;
         try
         {
@@ -1421,8 +1429,11 @@ public sealed partial class MainWindow : Window
         return modes;
     }
 
-    /// <summary>Bande del contest, ristrette a quelle scelte per questo contest (se scelte).</summary>
-    List<string> ContestBands()
+    /// <summary>Bande del contest, ristrette a quelle scelte per questo contest (se scelte) e a quelle di questa postazione.</summary>
+    List<string> ContestBands() => StationBands.Visible(PickedBands(), ChosenBands, CurrentBand);
+
+    /// <summary>Come <see cref="ContestBands"/>, anche quelle che questa postazione non usa.</summary>
+    internal List<string> PickedBands()
     {
         if (_session == null) return new();
         var pick = _s.ContestHeaders.GetValueOrDefault(_session.Def.Id)?.Bands;
@@ -1803,6 +1814,7 @@ public sealed partial class MainWindow : Window
 
     void SetBandStatus(Evaluation? ev)
     {
+        CheckStationBand();
         _bandPanel.Children.Clear();
         if (_session == null) return;
         foreach (var b in ContestBands().Take(12))

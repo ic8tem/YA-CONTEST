@@ -56,7 +56,7 @@ public sealed partial class AppServices
         if (session != null)
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
-            if (SpotAllowed(item)) { if (!beacon) ToastOtherMode(item); }
+            if (SpotAllowed(item)) { if (!beacon && !_w.BandHidden(band?.Name ?? "")) ToastOtherMode(item); }
             else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: nascosto, modo {SpotMode(item)} fuori dal contest");
         }
         _w.SpotsPanel.Add(item);

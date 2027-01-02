@@ -64,7 +64,7 @@ public sealed class VhfGuide
     {
         VhfGuidePage.Link => "Collegamento",
         VhfGuidePage.Chat => "Chat ON4KST",
-        VhfGuidePage.Alerts => "Avvisi degli sked",
+        VhfGuidePage.Alerts => "Avvisi",
         VhfGuidePage.Planes => "Aerei",
         VhfGuidePage.Antenna => "Antenna",
         VhfGuidePage.Tour => "Giro d'ascolto",
@@ -116,7 +116,9 @@ public sealed class VhfGuide
         {
             case VhfGuidePage.Chat:
                 b.KstCall = a.KstCall; b.KstPassword = a.KstPassword; b.KstRoom = a.KstRoom; b.KstAutoConnect = a.KstAutoConnect; b.KstReadFreqs = a.KstReadFreqs; break;
-            case VhfGuidePage.Alerts: b.SkedSound = a.SkedSound; b.SkedRotate = a.SkedRotate; break;
+            case VhfGuidePage.Alerts:
+                b.SkedAlert = a.SkedAlert; b.SkedLeadMinutes = a.SkedLeadMinutes; b.SkedRescue = a.SkedRescue; b.SkedSound = a.SkedSound; b.SkedRotate = a.SkedRotate;
+                b.KstAlert = a.KstAlert; b.MainAlerts = a.MainAlerts; break;
             case VhfGuidePage.Planes:
                 b.AdsbFi = a.AdsbFi; b.VrsUrl = a.VrsUrl; b.VrsUser = a.VrsUser; b.VrsPassword = a.VrsPassword;
                 b.AirScout = a.AirScout; b.AirScoutHost = a.AirScoutHost; b.AirScoutPort = a.AirScoutPort; break;
@@ -199,7 +201,8 @@ public sealed class VhfGuide
                 if (s.KstPassword.Length == 0) return Check("Manca la password.");
                 return Ok($"{s.KstCall}, stanza {(s.KstRoom > 0 ? KstRooms.Name(s.KstRoom) : "automatica")}, " + (s.KstAutoConnect ? "si collega da sola all'avvio." : "si collega quando premi «Collega ON4KST»."));
             case VhfGuidePage.Alerts:
-                return Ok("Avviso a video un minuto prima e all'ora, " + (s.SkedSound ? "col suono." : "senza suono."));
+                if (!s.SkedAlert) return Off(s.KstAlert ? "Solo i messaggi della chat: gli sked non avvisano." : "Nessun avviso a video.");
+                return Ok($"Sked: avviso {(s.SkedLeadMinutes == 1 ? "un minuto" : s.SkedLeadMinutes + " minuti")} prima e all'ora, " + (s.SkedSound ? "col suono." : "senza suono."));
             case VhfGuidePage.Planes:
                 var src = new List<string>();
                 if (s.AirScout) src.Add("AirScout");

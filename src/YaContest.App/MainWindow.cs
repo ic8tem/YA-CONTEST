@@ -239,6 +239,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(ReadOnlyBanner());
         root.Children.Add(NetBar());
         root.Children.Add(BackupBar());
+        root.Children.Add(VhfAlertBar());
         root.Children.Add(LogVersionBar());
 
         // striscia radio
@@ -555,7 +556,7 @@ public sealed partial class MainWindow : Window
         foreach (var c in new Control[] { _logBox, _check, _score, _spots, _digital, _qtc, _map, _tabs }) Ui.Detach(c);
         _tabs.Items.Clear();
         _main.Children.Clear(); _main.ColumnDefinitions.Clear(); _main.RowDefinitions.Clear(); _bandmapColWidth = null;
-        foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? (qtcContest ? 84 : 112) : lay == "medium" ? 140 : 170;
+        foreach (var b in _fk) if (b != null) b.Width = lay == "compact" ? (qtcContest || vhf ? 84 : 112) : lay == "medium" ? 140 : 170;
         // si arriva qui dentro il ridimensionamento della finestra: la griglia dei tasti va rimisurata a giro finito, se no si sovrappongono
         Dispatcher.UIThread.Post(() => { foreach (var b in _fk) b?.InvalidateMeasure(); _fkeys.InvalidateMeasure(); (_fkeys.Parent as Layoutable)?.InvalidateMeasure(); }, DispatcherPriority.Background);
         // sessione QTC aperta: la sua scheda resta in primo piano anche quando la finestra cambia misura
@@ -1742,7 +1743,8 @@ public sealed partial class MainWindow : Window
             // zone e IOTA proposte hanno la loro regola (cty.dat, riferimento atteso): qui solo se il campo è vuoto
             bool own = fields[i].Kind is not ("cqzone" or "ituzone" or "iota") && IsProposed(tb);
             if (cur.Length > 0 && !own) continue;
-            if (cur.Length > 0 || vals[i].Length > 0) Propose(tb, vals[i]);
+            var val = AskedLocator(call, fields[i].Kind) ?? vals[i];   // il locatore dato in chat vale più di quello delle banche dati
+            if (cur.Length > 0 || val.Length > 0) Propose(tb, val);
         }
     }
 
@@ -2306,7 +2308,7 @@ public sealed partial class MainWindow : Window
         bool isCq = k == 1 && (fromLoop || MacroSeries.F1CallsCq(_run, SpText(1)));
         if (!fromLoop && isCq) NoteCq();
         Services?.NoteMacro(isCq);
-        if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
+        if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; WarnCalling(); } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
         using var cq = k == 1 ? Services?.AsCq() : null;

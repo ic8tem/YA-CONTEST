@@ -156,10 +156,14 @@ public sealed class VhfGuideWindow : Window
             case VhfGuidePage.Link: LinkPage(); break;
             case VhfGuidePage.Chat: ChatPage(); break;
             case VhfGuidePage.Alerts:
-                Say("Gli sked presi dalla chat stanno nell'elenco «Sked». Un minuto prima e all'ora esatta compare un avviso qui e in YA-CONTEST.");
-                Say("Niente si muove da solo: la radio e l'antenna cambiano solo quando premi «Vai».");
-                Box("Suono agli avvisi", s => s.SkedSound, (s, v) => s.SkedSound = v);
+                Say("Gli avvisi compaiono a video e restano finché non rispondi. Niente si muove da solo: la radio e l'antenna cambiano solo quando premi «Vai».");
+                Box("Avviso degli sked, che resta a video finché non rispondi", s => s.SkedAlert, (s, v) => s.SkedAlert = v);
+                Row("Minuti prima", Num(_g.Draft.SkedLeadMinutes, 1, 30, 1, (s, v) => s.SkedLeadMinutes = (int)v));
+                Box("Suono agli avvisi degli sked", s => s.SkedSound, (s, v) => s.SkedSound = v);
+                Box("Avviso se due sked sono a meno di 5 minuti, o se dopo 5 minuti il QSO non c'è", s => s.SkedRescue, (s, v) => s.SkedRescue = v);
                 Box("«Vai» gira anche l'antenna verso la stazione", s => s.SkedRotate, (s, v) => s.SkedRotate = v);
+                Box("Avviso (senza suono) dei messaggi scritti a te e della chat caduta", s => s.KstAlert, (s, v) => s.KstAlert = v);
+                Box("Mostra gli avvisi anche nella finestra di YA-CONTEST", s => s.MainAlerts, (s, v) => s.MainAlerts = v);
                 break;
             case VhfGuidePage.Planes: PlanesPage(); break;
             case VhfGuidePage.Antenna: AntennaPage(); break;

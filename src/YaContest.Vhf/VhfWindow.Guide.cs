@@ -56,7 +56,7 @@ public sealed partial class VhfWindow
     async void SwitchRoom(int room)
     {
         if (!_kst.Connected || _roomMoving || room == _kstRoom) return;
-        _roomMoving = true; _kst.Stop(); _kstState = "ON4KST: cambio stanza…"; UpdateStatus();
+        _roomMoving = true; _kst.Stop(); _kstUp = false; _alerts.Back(); _kstState = "ON4KST: cambio stanza…"; UpdateStatus();
         await Task.Delay(1500);   // il server deve chiudere la sessione di prima, se no il nominativo risulta già collegato
         _roomMoving = false;
         if (_timer.IsEnabled && !_kst.Connected) StartKst(room);
@@ -84,7 +84,7 @@ public sealed partial class VhfWindow
     }
 
     /// <summary>Dopo «Impostazioni…» o la guida: chi tiene una copia dei valori la rinfresca.</summary>
-    void SettingsApplied() { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools.SettingsChanged(); _sked.SyncSettings(); }
+    void SettingsApplied() { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools.SettingsChanged(); _sked.SyncSettings(); if (!_s.KstAlert) _alerts.ClearChat(); PushAlerts(); BuildQuick(); }
 
     /// <summary>La riga sotto cui sta la barra in alto: propone la guida, non apre niente da sola e si toglie con un clic.</summary>
     Control WithGuideRow(Control top)

@@ -1,7 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Riquadro "Sked" del modulo VHF: gli sked riconosciuti nella chat ON4KST (e quelli scritti a mano) con ora UTC,
-// frequenza, banda, modo e stato; avviso un minuto prima e all'ora (riga evidenziata, suono facoltativo, messaggio
-// qui e nel principale); doppio clic o «Vai» = QSY, nominativo nel campo e rotore (Maiusc = percorso lungo).
+// frequenza, banda, modo e stato; avviso qualche minuto prima e all'ora (striscia che resta finché non si risponde, qui e
+// nel principale; suono facoltativo); doppio clic o «Vai» = QSY, nominativo nel campo e rotore (Maiusc = percorso lungo).
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -24,18 +24,14 @@ public sealed class SkedPanel : DockPanel
     static readonly IBrush Text = new SolidColorBrush(Color.Parse("#E6EDF3")), Muted = new SolidColorBrush(Color.Parse("#7D8896"));
     static readonly IBrush Confirmed = new SolidColorBrush(Color.Parse("#4BD97A")), Proposed = new SolidColorBrush(Color.Parse("#FFD54F"));
     static readonly IBrush SoonBg = new SolidColorBrush(Color.Parse("#7A4A12")), NowBg = new SolidColorBrush(Color.Parse("#5B2A86"));
-    static readonly IBrush Alert = new SolidColorBrush(Color.Parse("#FF9F43"));
     static readonly FontFamily Mono = new("Cascadia Mono, Consolas, DejaVu Sans Mono, monospace");
 
     readonly VhfSettings _s;
     readonly Func<string, string> _locOf;
     readonly Action<Sked, bool> _go;
-    readonly Action<Sked, SkedAlertStage> _alert;
     readonly ObservableCollection<Control> _rows = new();
     readonly Dictionary<string, (Border B, TextBlock T)> _byId = new();
     readonly ListBox _list = new() { Background = Brushes.Transparent, SelectionMode = SelectionMode.Single };
-    readonly TextBlock _banner = new() { Foreground = Alert, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8, 0, 8, 4) };
-    DateTime _bannerUntil;
     string _path = "";
     KeyModifiers _mods;
 
@@ -45,9 +41,9 @@ public sealed class SkedPanel : DockPanel
     /// <summary>Uno sked è stato aggiunto o è cambiato (per il titolo/stato della finestra).</summary>
     public event Action? Changed;
 
-    public SkedPanel(VhfSettings s, Func<string, string> locatorOf, Action<Sked, bool> go, Action<Sked, SkedAlertStage> alert)
+    public SkedPanel(VhfSettings s, Func<string, string> locatorOf, Action<Sked, bool> go)
     {
-        _s = s; _locOf = locatorOf; _go = go; _alert = alert;
+        _s = s; _locOf = locatorOf; _go = go;
         _list.ItemsSource = _rows;
         // righe fitte: l'elenco sta sotto gli utenti
         _list.Styles.Add(new Style(x => x.OfType<ListBoxItem>())
@@ -62,8 +58,8 @@ public sealed class SkedPanel : DockPanel
         var rot = new CheckBox { Content = "Gira il rotore", IsChecked = s.SkedRotate };
         var snd = new CheckBox { Content = "Suono", IsChecked = s.SkedSound };
         ToolTip.SetTip(rot, "Al clic su «Vai» YA-CONTEST gira anche il rotore verso il locatore (se un rotore è configurato)");
-        ToolTip.SetTip(snd, "Suono di sistema un minuto prima e all'ora dello sked");
         SyncSettings = () => { rot.IsChecked = _s.SkedRotate; snd.IsChecked = _s.SkedSound; };
+        ToolTip.SetTip(snd, "Suono di sistema quando arriva l'avviso di uno sked");
         rot.IsCheckedChanged += (_, _) => { _s.SkedRotate = rot.IsChecked == true; _s.Save(); };
         snd.IsCheckedChanged += (_, _) => { _s.SkedSound = snd.IsChecked == true; _s.Save(); };
         goBtn.AddHandler(PointerPressedEvent, (_, e) => _mods = e.KeyModifiers, RoutingStrategies.Tunnel, true);
@@ -95,7 +91,6 @@ public sealed class SkedPanel : DockPanel
         foreach (var c in new Control[] { title, goBtn, add, edit, del, rot, snd }) { c.Margin = new Thickness(0, 0, 6, 2); bar.Children.Add(c); }
         var head = new TextBlock { FontFamily = Mono, Foreground = Muted, Margin = new Thickness(8, 0, 8, 2), Text = Row("UTC", "Stazione", "Loc", "MHz", "Banda", "Modo", "Stato", "") };
         SetDock(bar, Dock.Top); Children.Add(bar);
-        SetDock(_banner, Dock.Top); Children.Add(_banner);
         SetDock(head, Dock.Top); Children.Add(head);
         Children.Add(_list);
         Render();
@@ -110,6 +105,7 @@ public sealed class SkedPanel : DockPanel
         if (path == _path) return;
         _path = path;
         Book = SkedBook.Load(path);
+        foreach (var s in Book.Items.Where(x => x.Alerting && DateTime.UtcNow - x.TimeUtc > TimeSpan.FromHours(1))) s.Alerting = false;   // avvisi di ieri
         _rows.Clear(); _byId.Clear();
         Render();
     }
@@ -144,23 +140,32 @@ public sealed class SkedPanel : DockPanel
         if (Book.MarkWorked(call, band, DateTime.UtcNow).Count > 0) { Save(); Render(); }
     }
 
+    /// <summary>Log corretto in YA-CONTEST: gli sked chiusi da un QSO che non c'è più si riaprono, quelli di un QSO nuovo sono fatti.</summary>
+    public void OnLogChanged(IEnumerable<(string Call, string Band)> added, IEnumerable<(string Call, string Band)> removed)
+    {
+        var now = DateTime.UtcNow; int n = 0;
+        foreach (var (c, b) in removed) n += Book.Reopen(c, b, now);
+        foreach (var (c, b) in added) n += Book.MarkWorked(c, b, now).Count;
+        if (n > 0) { Save(); Render(); }
+    }
+
+    /// <summary>Risposta all'avviso di uno sked: l'elenco è cambiato, si salva.</summary>
+    public void Answered() { Save(); Render(); }
+
     /// <summary>Ogni secondo: avvisi, scadenze, conto alla rovescia.</summary>
     public void Tick()
     {
         var now = DateTime.UtcNow;
-        var alerts = Book.Tick(now, out var changed);
-        foreach (var (s, st) in alerts)
+        var alerts = Book.Tick(now, out var changed, _s.SkedLeadMinutes, _s.SkedRescue);
+        if (alerts.Count > 0)
         {
-            ShowBanner((st == SkedAlertStage.At ? "⏰ ADESSO sked con " : "⏰ Fra 1 minuto sked con ") + $"{s.Call} su {Mhz(s.FreqKHz)} MHz {s.Mode}".TrimEnd() + " — doppio clic o «Vai»");
+            _list.SelectedItem = null;   // «Vai» prende quello che avvisa, non la riga scelta chissà quando
             if (_s.SkedSound) Beep();
-            _alert(s, st);
         }
+        if (!_s.SkedAlert) foreach (var s in Book.Items) s.Alerting = false;
         if (changed) Save();
-        if (now > _bannerUntil && _banner.Text?.Length > 0) _banner.Text = "";
         Render();
     }
-
-    void ShowBanner(string t) { _banner.Text = t; _bannerUntil = DateTime.UtcNow.AddSeconds(90); }
 
     static string Mhz(double khz) => (khz / 1000).ToString("0.000", CultureInfo.InvariantCulture);
 
@@ -198,12 +203,12 @@ public sealed class SkedPanel : DockPanel
         foreach (var s in sorted)
         {
             var (b, t) = _byId[s.Id];
-            t.Text = Row(s.TimeUtc.ToString("HH:mm"), s.Call, s.Locator, Mhz(s.FreqKHz), s.Band, s.Mode, Sked.StatusText(s.Status), Countdown(s, now));
+            t.Text = Row(s.TimeUtc.ToString("HH:mm"), s.Call, s.Locator, Mhz(s.FreqKHz), s.Band, s.Mode, s.StateText, Countdown(s, now));
             t.Foreground = s.Status switch { SkedStatus.Confermato => Confirmed, SkedStatus.Proposto => Proposed, SkedStatus.Fatto => Muted, _ => Muted };
             t.TextDecorations = s.Status == SkedStatus.Scaduto ? TextDecorations.Strikethrough : null;
             var d = (s.TimeUtc - now).TotalSeconds;
-            b.Background = !s.Open ? Brushes.Transparent : d <= 0 && d > -120 ? NowBg : d > 0 && d <= 60 ? SoonBg : Brushes.Transparent;
-            var tip = (s.Text.Length > 0 ? "Dalla chat: " + s.Text : "Inserito a mano") + $"\n{s.TimeUtc:dd/MM HH:mm} UTC · {s.FreqKHz:0.0} kHz";
+            b.Background = !s.Open ? Brushes.Transparent : d <= 0 && d > -120 ? NowBg : s.Alerting || d > 0 && d <= 60 ? SoonBg : Brushes.Transparent;
+            var tip = (s.Text.Length > 0 ? "Dalla chat: " + s.Text : "Inserito a mano") + (s.Invite ? "\nInvito tuo senza risposta: nessun avviso finché non risponde" : "") + $"\n{s.TimeUtc:dd/MM HH:mm} UTC · {s.FreqKHz:0.0} kHz";
             ToolTip.SetTip(b, tip);
         }
     }
@@ -212,9 +217,7 @@ public sealed class SkedPanel : DockPanel
 
     void GoSelected(bool longPath)
     {
-        var s = Selected();
-        if (s == null && _rows.Count > 0) s = Book.Next(DateTime.UtcNow);
-        if (s != null) _go(s, longPath);
+        if (Book.Target(Selected(), DateTime.UtcNow) is { } s) _go(s, longPath);
     }
 
     void DeleteSelected()
@@ -226,7 +229,7 @@ public sealed class SkedPanel : DockPanel
     void SetStatus(SkedStatus st)
     {
         if (Selected() is not { } s) return;
-        s.Status = st; s.UpdatedUtc = DateTime.UtcNow;
+        s.Status = st; s.UpdatedUtc = DateTime.UtcNow; s.Cancelled = false; s.WasStatus = null; s.Alerting = false;
         if (st is SkedStatus.Proposto or SkedStatus.Confermato && DateTime.UtcNow > s.TimeUtc.AddMinutes(SkedBook.ExpireMinutes))
             s.TimeUtc = DateTime.UtcNow;   // riaperto dopo la scadenza: vale da adesso
         Save(); Render();
@@ -289,7 +292,8 @@ public sealed class SkedDialog : Window
             if (ParseTime(time.Text ?? "", DateTime.UtcNow) is not DateTime t) { err.Text = "Ora UTC non valida (hh:mm)."; return; }
             if (ParseKHz(freq.Text ?? "") is not double khz || Band.FromKHz(khz) is not { } band) { err.Text = "Frequenza non valida (MHz, es. 144.360)."; return; }
             var r = s ?? new Sked { Manual = true };
-            if (r.TimeUtc != t) { r.AlertedBefore = r.AlertedAt = false; }
+            if (r.TimeUtc != t) r.ResetAlerts();
+            r.Manual = true;   // toccato a mano: avvisa anche se era solo un mio invito
             r.Call = c; r.Locator = l; r.TimeUtc = t; r.FreqKHz = khz; r.Band = band.Name;
             r.Mode = Modes[Math.Max(0, mode.SelectedIndex)]; r.Status = (SkedStatus)Math.Max(0, status.SelectedIndex); r.UpdatedUtc = DateTime.UtcNow;
             Close(r);

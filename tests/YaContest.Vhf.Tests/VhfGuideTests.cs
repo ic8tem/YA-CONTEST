@@ -51,9 +51,13 @@ public class VhfGuideTests
         Assert.Equal(22, s.AntennaM); Assert.Equal(41, s.BeamWidths["2"]); Assert.True(s.SkedSound);
         Assert.True(g.Changed); Assert.True(g.Pending(Alerts)); Assert.False(g.Pending(Antenna));
         Assert.Contains(g.Summary(F("2"), false), x => x.Page == Alerts && x.Pending && x.Result.Text.Contains("col suono"));   // il riepilogo dice quello che vale
+        g.Draft.SkedAlert = false; g.Draft.SkedLeadMinutes = 7; g.Draft.SkedRescue = false; g.Draft.KstAlert = false; g.Draft.MainAlerts = false; Assert.Null(g.Confirm(Alerts, F("2")));
+        Assert.True(s is { SkedSound: false, SkedAlert: false, SkedLeadMinutes: 7, SkedRescue: false, KstAlert: false, MainAlerts: false }); Assert.Equal(GuideState.Unused, VhfGuide.State(Alerts, s, F("2")).State);
+        g.Draft.SkedSound = true; Assert.True(g.Pending(Alerts));
         g.Draft.BeamWidths["2"] = 99; Assert.Equal(41, s.BeamWidths["2"]);   // la copia è davvero una copia
-        g.Skip(Alerts); Assert.True(g.Draft.SkedSound); Assert.False(g.Pending(Alerts));
+        g.Skip(Alerts); Assert.False(g.Draft.SkedSound); Assert.False(g.Pending(Alerts));
         g.Cancel();
+        Assert.True(s is { SkedSound: true, SkedAlert: true, SkedLeadMinutes: 3, MainAlerts: true });
         Assert.Equal(10, s.AntennaM); Assert.Equal(30, s.BeamWidths["2"]); Assert.False(g.Changed);
     }
 

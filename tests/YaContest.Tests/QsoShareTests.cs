@@ -238,6 +238,7 @@ public class QsoShareTests
         l.Qtcs.Apply(new SharedQtc { Gid = "RUN#1-1", Editor = "RUN", Rev = 1, Qtc = T("DL1AA", 0) });
         l.Save(s.FilePath + LogBackup.ShareExt);
         s = open("a.yalog"); l = new PeerLog("PC2"); l.Load(s.FilePath + LogBackup.ShareExt); sh = Share(l, s);
+        if (!OperatingSystem.IsWindows()) return;   // altrove un altro programma non può impedire la scrittura
         using (new FileStream(s.FilePath, FileMode.Open, FileAccess.Read, FileShare.Read))   // un altro programma tiene il file
         {
             Assert.IsAssignableFrom<IOException>(sh.Start());

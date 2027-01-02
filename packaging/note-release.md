@@ -88,7 +88,7 @@ Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux
 
 - Non serve installare .NET: è dentro ogni pacchetto.
 - **Senza DeepCW** (il CW si decodifica col metodo classico): Windows 7/8, ARM a 32 bit, Alpine.
-- **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`.
+- **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`. Con l'IC-9700 la voce «MAIN e SUB» chiede la 4.6 o più nuova: con la 4.5 di Ubuntu 24.04 il programma segue il ricevitore scelto sulla radio.
 - **Debian, Ubuntu, Mint, Raspberry Pi OS**: `sudo apt install ./ya-contest_VER_amd64.deb` (o `arm64`, `armhf`); gli aggiornamenti arrivano poi da soli, dal programma o con apt.
 - **Fedora**: `sudo dnf install ./ya-contest-VER.x86_64.rpm`. **openSUSE**: `sudo zypper install ./ya-contest-VER.x86_64.rpm`.
 - **Arch**: `sudo pacman -U ya-contest-VER-1-x86_64.pkg.tar.zst`. **Slackware**: da root `installpkg` (la prima volta) o `upgradepkg`.

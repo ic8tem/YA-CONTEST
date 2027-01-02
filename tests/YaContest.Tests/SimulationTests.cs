@@ -33,8 +33,15 @@ public class SimulationTests
         var only = (Environment.GetEnvironmentVariable("SIM_ONLY") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var jobs = W.Defs.Where(d => only.Length == 0 || only.Contains(d.File, StringComparer.OrdinalIgnoreCase)).SelectMany(d => SimGenerator.StationsFor(W, d.File, d.Def).Select(s => (d.File, d.Def, s))).ToList();
         var bag = new ConcurrentBag<SimResult>();
-        Parallel.ForEach(jobs, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount) },
-            j => bag.Add(SimChecker.Run(W, j.File, j.Def, j.s, tmp)));
+        // thread suoi e un processore libero: con Parallel.ForEach le prove di rete, che girano intanto, restavano senza thread
+        var queue = new ConcurrentQueue<(string File, ContestDefinition Def, SimStation s)>(jobs); var errors = new ConcurrentQueue<Exception>();
+        var threads = Enumerable.Range(0, Math.Max(1, Environment.ProcessorCount - 1)).Select(_ => new Thread(() =>
+        {
+            try { while (queue.TryDequeue(out var j)) bag.Add(SimChecker.Run(W, j.File, j.Def, j.s, tmp)); }
+            catch (Exception ex) { errors.Enqueue(ex); }
+        }) { IsBackground = true, Priority = ThreadPriority.BelowNormal }).ToList();
+        threads.ForEach(t => t.Start()); threads.ForEach(t => t.Join());
+        if (!errors.IsEmpty) throw new AggregateException(errors);
         try { Directory.Delete(tmp, true); } catch { }
         return bag.GroupBy(r => r.ContestFile).ToDictionary(g => g.Key, g => g.OrderBy(r => r.Station, StringComparer.Ordinal).ToList());
     });

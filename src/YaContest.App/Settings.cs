@@ -356,6 +356,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool RateTargetIsScore { get; set; }
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
+    /// <summary>Versione avviata l'ultima volta e quella che c'era prima: per «Torna alla versione precedente».</summary>
+    public string LastAppVersion { get; set; } = "";
+    public string PreviousAppVersion { get; set; } = "";
     /// <summary>Elenco dei contest: colonna dell'ordinamento (0 = data) e verso.</summary>
     public int ContestSortColumn { get; set; }
     public bool ContestSortDown { get; set; }

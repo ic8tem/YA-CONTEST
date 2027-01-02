@@ -7,9 +7,14 @@ namespace YaContest.App;
 internal static class Program
 {
     [STAThread]
-    public static int Main(string[] args)
+    public static int Main(string[] args) => Updater.AtStart(AppContext.BaseDirectory, args) ? 0 : Run(args);
+
+    /// <summary>A parte: dopo un aggiornamento interrotto possono mancare delle librerie, e AtStart deve poter girare lo stesso.</summary>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static int Run(string[] args)
     {
         if (args.Contains("--prova-pacchetto")) return PackageCheck.Run(Console.Out);
+        if (args.Contains("--prova-aggiornamento")) return UpdateTrial.Run(args, Console.Out);
         if (args.Contains("--statistiche") || args.Contains("--confronta")) return StatsWindow.Cli(args, Console.Out);   // statistiche di una cartella di log, senza finestre
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };

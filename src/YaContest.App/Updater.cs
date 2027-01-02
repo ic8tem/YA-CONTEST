@@ -2,7 +2,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 
 namespace YaContest.App;
@@ -33,11 +32,16 @@ public sealed record AppRelease(Version Version, string Tag, string PageUrl, boo
     public ReleaseAsset? Asset(string suffix) => suffix.Length == 0 ? null : Assets.FirstOrDefault(a => a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
 }
 
-/// <summary>Esito dell'ultima installazione di un pacchetto Linux (codici in packaging/linux/aggiorna-pacchetto). Told: l'utente è già stato avvisato.</summary>
+/// <summary>
+/// Esito dell'ultima installazione non riuscita. Codici: quelli di packaging/linux/aggiorna-pacchetto; da 20 a 23 la sostituzione della
+/// cartella, dell'AppImage o dell'app (UpdateInstall.cs); da 1000 il codice del setup di Windows. Told: l'utente è già stato avvisato.
+/// </summary>
 public sealed record PackageOutcome(Version Version, int Code, bool Told)
 {
-    /// <summary>Il programma era stato riaperto prima dell'installazione: nessuno ha rifiutato, si riprova alla prossima chiusura.</summary>
-    public bool Retry => Code == 13;
+    public const int SwapFailed = 20, SwapInterrupted = 21, SwapBroken = 22, RestoredByHand = 23, Setup = 1000;
+
+    /// <summary>Il programma era stato riaperto, o il PC si è spento a metà: nessuno ha rifiutato, si riprova alla prossima chiusura.</summary>
+    public bool Retry => Code is 13 or SwapInterrupted;
 
     /// <summary>Testo del file «esito»: «1.0.0 126», con «detto» in fondo dopo l'avviso.</summary>
     public static PackageOutcome? Parse(string? text)
@@ -56,29 +60,50 @@ public sealed record PackageOutcome(Version Version, int Code, bool Told)
         10 => "il file non corrisponde (SHA-256)",
         11 => "il gestore dei pacchetti era occupato",
         13 => "il programma era stato riaperto",
+        SwapFailed => "i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di prima",
+        SwapInterrupted => "l'installazione si è interrotta a metà, è tornata la versione di prima",
+        SwapBroken => "alcuni file sono della versione nuova e altri della vecchia",
+        RestoredByHand => "hai rimesso la versione di prima",
+        >= Setup => $"il setup non è arrivato in fondo (codice {Code - Setup})",
         _ => $"errore {Code} del gestore dei pacchetti",
     };
 }
 
 /// <summary>Parti dell'aggiornamento senza interfaccia (si provano nei test).</summary>
-public static class Updater
+public static partial class Updater
 {
     /// <summary>Elenco delle release di GitHub (YA_UPDATE_API lo sostituisce, solo per le prove).</summary>
     public static string ReleasesApi => Environment.GetEnvironmentVariable("YA_UPDATE_API") is { Length: > 0 } u ? u
         : "https://api.github.com/repos/ic8tem/YA-CONTEST/releases?per_page=15";
 
     /// <summary>Versione più alta tra le release pubblicate (bozze escluse; il tag «apt» e gli altri non numerici si saltano).</summary>
-    public static AppRelease? PickLatest(string json, bool includePrereleases = true)
+    public static AppRelease? PickLatest(string json, bool includePrereleases = true) =>
+        Releases(json).Where(r => includePrereleases || !r.Prerelease).OrderByDescending(r => r.Version).FirstOrDefault();
+
+    /// <summary>Sotto questa versione non si torna: le impostazioni e i log di oggi lì non sono provati.</summary>
+    public static readonly Version OldestToGoBack = new(0, 9, 5);
+
+    /// <summary>
+    /// Versione a cui tornare: quella che c'era prima su questo PC (<paramref name="had"/>), se si conosce ed è pubblicata; altrimenti la più
+    /// alta sotto quella installata. Null se non ce n'è una dalla 0.9.5 in su.
+    /// </summary>
+    public static AppRelease? PickPrevious(string json, Version mine, Version? had, bool includePrereleases)
+    {
+        var older = Releases(json).Where(r => r.Version < mine && r.Version >= OldestToGoBack).OrderByDescending(r => r.Version).ToList();
+        return older.FirstOrDefault(r => r.Version == had) ?? older.FirstOrDefault(r => includePrereleases || !r.Prerelease);
+    }
+
+    /// <summary>Release pubblicate con un numero di versione.</summary>
+    public static List<AppRelease> Releases(string json)
     {
         using var doc = JsonDocument.Parse(json);
-        AppRelease? best = null;
+        var list = new List<AppRelease>();
         foreach (var r in doc.RootElement.EnumerateArray())
         {
             if (r.TryGetProperty("draft", out var d) && d.GetBoolean()) continue;
             bool pre = r.TryGetProperty("prerelease", out var p) && p.GetBoolean();
-            if (pre && !includePrereleases) continue;
             var tag = r.GetProperty("tag_name").GetString() ?? "";
-            if (!Version.TryParse(tag.TrimStart('v', 'V'), out var v)) continue;
+            if (!Version.TryParse(tag.TrimStart('v', 'V'), out var v) || v.Build < 0) continue;
             var assets = new List<ReleaseAsset>();
             if (r.TryGetProperty("assets", out var arr))
                 foreach (var a in arr.EnumerateArray())
@@ -88,11 +113,9 @@ public static class Updater
                         sha = ds[7..].ToLowerInvariant();
                     assets.Add(new ReleaseAsset(a.GetProperty("name").GetString() ?? "", a.GetProperty("browser_download_url").GetString() ?? "", sha));
                 }
-            var rel = new AppRelease(v, tag, r.GetProperty("html_url").GetString() ?? "", pre,
-                r.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "", assets);
-            if (best == null || v > best.Version) best = rel;
+            list.Add(new AppRelease(v, tag, r.GetProperty("html_url").GetString() ?? "", pre, r.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "", assets));
         }
-        return best;
+        return list;
     }
 
     /// <summary>Come è installato questo programma.</summary>
@@ -148,18 +171,18 @@ public static class Updater
     }
 
     /// <summary>Fine del nome del file da scaricare per questo sistema; vuota se non c'è.</summary>
-    public static string AssetSuffix(InstallKind kind) =>
-        IsPackage(kind) ? PackageSuffix(LinuxManager(kind), PackageName()) : AssetSuffix(kind, PackageName());
+    public static string AssetSuffix(InstallKind kind, string? baseDir = null) =>
+        IsPackage(kind) ? PackageSuffix(LinuxManager(kind, baseDir), PackageName()) : FileSuffix(kind, PackageName());
 
     public static bool IsPackage(InstallKind kind) => kind is InstallKind.Apt or InstallKind.Package;
 
     /// <summary>Gestore dei pacchetti di questo sistema: apt, dnf, zypper, pacman, slackware; null se non si sa usare.</summary>
-    public static string? LinuxManager(InstallKind kind)
+    public static string? LinuxManager(InstallKind kind, string? baseDir = null)
     {
         if (!IsPackage(kind)) return null;
         static string Read(string f) { try { return File.ReadAllText(f); } catch { return ""; } }
         var os = Read("/etc/os-release");
-        return LinuxManager(kind, Read(Path.Combine(AppContext.BaseDirectory, "installato-con-pacchetto")), os.Length > 0 ? os : Read("/usr/lib/os-release"),
+        return LinuxManager(kind, Read(Path.Combine(baseDir ?? AppContext.BaseDirectory, "installato-con-pacchetto")), os.Length > 0 ? os : Read("/usr/lib/os-release"),
             HasTool, File.Exists("/run/ostree-booted"));
     }
 
@@ -227,6 +250,20 @@ public static class Updater
             "pacman" => "sudo pacman -U " + f,
             "slackware" => "sudo upgradepkg " + f,
             _ => "",
+        };
+    }
+
+    /// <summary>Comandi da dare a mano per tornare a una versione precedente col pacchetto scaricato.</summary>
+    public static string GoBackCommand(string? manager, string file)
+    {
+        var c = ManualCommand(manager, file);
+        return manager switch
+        {
+            // senza «hold» l'archivio apt riporterebbe subito la versione nuova
+            "apt" => c.Replace(" install ", " install --allow-downgrades ") + "\nsudo apt-mark hold ya-contest",
+            "dnf" => c.Replace(" install ", " downgrade "),
+            "zypper" => c.Replace(" install ", " install --oldpackage "),
+            _ => c,
         };
     }
 
@@ -336,7 +373,7 @@ public static class Updater
         _ => "La cartella del programma non è scrivibile: scarica il pacchetto del tuo sistema dalla pagina della release.",
     };
 
-    public static string AssetSuffix(InstallKind kind, string package) => kind switch
+    public static string FileSuffix(InstallKind kind, string package) => kind switch
     {
         InstallKind.WindowsSetup => "-" + package + "-setup.exe",
         InstallKind.AppImage => package.EndsWith("arm64") ? "-aarch64.AppImage" : "-x86_64.AppImage",
@@ -349,76 +386,6 @@ public static class Updater
         using var fs = File.OpenRead(path);
         using var sha = SHA256.Create();
         return Convert.ToHexString(sha.ComputeHash(fs)).ToLowerInvariant();
-    }
-
-    /// <summary>
-    /// Copione che aspetta la chiusura del programma (pid) e poi avvia il setup in silenzio (Windows):
-    /// il setup chiede da solo i permessi di amministratore se l'installazione era per tutti.
-    /// </summary>
-    public static string WindowsSetupScript(int pid, string setup, bool restart)
-    {
-        var sb = new StringBuilder();
-        sb.AppendLine("@echo off");
-        sb.AppendLine(":attendi");
-        sb.AppendLine($"tasklist /FI \"PID eq {pid}\" 2>nul | find \"{pid}\" >nul && (timeout /t 1 /nobreak >nul & goto attendi)");
-        sb.AppendLine($"start \"\" \"{setup}\" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RIAVVIA={(restart ? 1 : 0)}");
-        sb.AppendLine("del \"%~f0\"");
-        return sb.ToString().Replace("\r\n", "\n").Replace("\n", "\r\n");
-    }
-
-    /// <summary>
-    /// Copione che aspetta la chiusura del programma e ricopia la cartella nuova sopra quella vecchia.
-    /// Copia senza cancellare: il profilo portatile, portable.txt e i file aggiunti dall'utente restano.
-    /// </summary>
-    public static string SwapScript(bool windows, int pid, string staging, string app, string exeName, bool restart)
-    {
-        var sb = new StringBuilder();
-        if (windows)
-        {
-            sb.AppendLine("@echo off");
-            sb.AppendLine(":attendi");
-            sb.AppendLine($"tasklist /FI \"PID eq {pid}\" 2>nul | find \"{pid}\" >nul && (timeout /t 1 /nobreak >nul & goto attendi)");
-            // /R e /W: il modulo VHF può chiudersi qualche secondo dopo
-            sb.AppendLine($"robocopy \"{staging}\" \"{app.TrimEnd('\\')}\" /E /R:15 /W:2 /NFL /NDL /NJH /NJS /NP >nul");
-            if (restart) sb.AppendLine($"start \"\" \"{Path.Combine(app, exeName)}\"");
-            sb.AppendLine($"rmdir /s /q \"{staging}\"");
-            sb.AppendLine("del \"%~f0\"");
-            return sb.ToString().Replace("\r\n", "\n").Replace("\n", "\r\n");
-        }
-        static string Q(string s) => "'" + s.Replace("'", "'\\''") + "'";
-        sb.Append("#!/bin/sh\n");
-        sb.Append($"while kill -0 {pid} 2>/dev/null; do sleep 1; done\n");
-        // via prima i file che cambiano: su macOS un programma firmato riscritto sul posto non parte più
-        sb.Append($"(cd {Q(staging)} && find . -type f) | while IFS= read -r f; do rm -f {Q(app)}/\"$f\"; done\n");
-        sb.Append($"cp -Rf {Q(staging)}/. {Q(app)}/ || exit 1\n");
-        sb.Append($"chmod +x {Q(Path.Combine(app, exeName))} {Q(Path.Combine(app, exeName + "-VHF"))} 2>/dev/null\n");
-        sb.Append($"rm -rf {Q(staging)}\n");
-        if (restart) sb.Append($"nohup {Q(Path.Combine(app, exeName))} >/dev/null 2>&1 &\n");
-        sb.Append("rm -f \"$0\"\n");
-        return sb.ToString();
-    }
-
-    /// <summary>
-    /// Copione per macOS (YA-CONTEST.app) e per le AppImage: aspetta la chiusura e mette il nuovo al posto del vecchio, tutto intero.
-    /// Il vecchio si cancella solo quando il nuovo è al suo posto; se qualcosa va storto torna quello di prima.
-    /// </summary>
-    public static string ReplaceScript(int pid, string fresh, string target, bool restart, bool macApp)
-    {
-        static string Q(string s) => "'" + s.Replace("'", "'\\''") + "'";
-        string neu = Q(target + ".nuovo"), old = Q(target + ".vecchio"), t = Q(target);
-        var sb = new StringBuilder();
-        sb.Append("#!/bin/sh\n");
-        sb.Append($"while kill -0 {pid} 2>/dev/null; do sleep 1; done\n");
-        sb.Append($"rm -rf {neu} {old}\n");
-        // prima la copia accanto al programma (stesso disco), poi due cambi di nome immediati
-        sb.Append($"cp -R {Q(fresh)} {neu} || {{ rm -rf {neu}; exit 1; }}\n");
-        if (!macApp) sb.Append($"chmod +x {neu}\n");
-        sb.Append($"mv {t} {old} || {{ rm -rf {neu}; exit 1; }}\n");
-        sb.Append($"mv {neu} {t} || {{ mv {old} {t}; exit 1; }}\n");
-        sb.Append($"rm -rf {old} {Q(fresh)}\n");
-        if (restart) sb.Append(macApp ? $"open {t}\n" : $"nohup {t} >/dev/null 2>&1 &\n");
-        sb.Append("rm -f \"$0\"\n");
-        return sb.ToString();
     }
 
     /// <summary>Nel pacchetto c'è una sola cartella YA-CONTEST-&lt;ver&gt;-&lt;rid&gt;: quella è la radice nuova.</summary>

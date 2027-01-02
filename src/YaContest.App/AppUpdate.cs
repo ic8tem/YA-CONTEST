@@ -1,10 +1,10 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Diagnostics;
-using System.IO.Compression;
 using System.Net.Http;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using YaContest.Core.Update;
 
 namespace YaContest.App;
 
@@ -13,8 +13,9 @@ namespace YaContest.App;
 /// Windows col setup: scarica il setup giusto (win-x64 o win7-x86), controlla lo SHA-256 e lo avvia in silenzio quando chiudi.
 /// Linux con un pacchetto (.deb, .rpm, Arch, Slackware): scarica quello nuovo in una cartella privata e, chiuso il programma, lo fa installare
 /// al gestore del sistema. La password la chiede il sistema (pkexec): il programma non la vede mai. Vedi packaging/linux/aggiorna-pacchetto.
-/// Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS): scarica il pacchetto e lo ricopia sopra la cartella quando chiudi.
-/// Mai durante il contest: si installa alla chiusura, o subito se lo chiedi.
+/// Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS): scarica il pacchetto e alla chiusura mette da parte la versione vecchia e
+/// al suo posto la nuova; se non ci riesce torna la vecchia (UpdateInstall.cs).
+/// Mai durante il contest: si installa alla chiusura, se il contest è finito, o subito se lo chiedi.
 /// </summary>
 public sealed partial class AppServices
 {
@@ -57,17 +58,30 @@ public sealed partial class AppServices
 
     /// <summary>
     /// Dopo un'installazione non riuscita (password annullata, pkexec assente, gestore occupato…): lo dice una volta sola, col comando
-    /// da dare a mano. Quella versione non si ripropone più da sola, solo da Aiuto › Aggiornamenti.
+    /// da dare a mano. Quella versione non si ripropone più da sola, solo da Aiuto › Aggiornamenti. Vale per tutti i tipi di installazione.
     /// </summary>
-    void ReportPackageOutcome()
+    void ReportOutcome()
     {
+        // la sostituzione della cartella lascia l'esito lì: il programma è partito, quindi la copia vecchia si può togliere
+        if (_pending == null && !_downloading && Updater.FinishSwap(AppContext.BaseDirectory) is { } swap)
+        {
+            Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"sostituzione della cartella: {swap}");
+            if (swap.Code == PackageOutcome.SwapBroken)
+            {
+                _w.Toast($"YA-CONTEST {swap.Version.ToString(3)} non si è installato: {swap.Reason}. Chiudi il programma e avvia {Updater.RestoreName(OperatingSystem.IsWindows())} nella sua cartella");
+                return;
+            }
+            WriteOutcome(swap);
+        }
         if (ReadOutcome() is not { } o) return;
         if (!System.Version.TryParse(Version, out var mine) || o.Version <= mine)
         {
+            // «Torna alla versione precedente» non riuscito (questa versione era già segnata da saltare)
+            if (o.Version < mine && !o.Told && _s.SkipAppVersion.TrimStart('v', 'V') == Version) _w.Toast($"Non sono tornato alla {o.Version.ToString(3)}: {o.Reason}");
             try { File.Delete(OutcomeFile); } catch { }
             return;
         }
-        if (o.Told || o.Retry) return;
+        if (o.Told || o.Code == 13) return;
         WriteOutcome(o with { Told = true });
         Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{o}; dettagli in {Path.Combine(Updater.DownloadRoot(), "registro.txt")}");
         _w.Toast($"YA-CONTEST {o.Version.ToString(3)} non si è installato: {o.Reason}. Come fare è in Impostazioni › Rete › Aggiornamento automatico");
@@ -79,7 +93,7 @@ public sealed partial class AppServices
         var kind = Kind;
         var t = (Updater.KindText(kind) + "\n" + Updater.HowItUpdates(kind, Updater.LinuxManager(kind), CanInstallPackage)).Trim()
             + "\nUltimo controllo riuscito: " + (s.LastAppUpdateCheck is { } d ? d.ToString("dd/MM/yyyy HH:mm") + " UTC" : "mai") + ".";
-        if (Updater.IsPackage(kind) && ReadOutcome() is { } o && System.Version.TryParse(Version, out var mine) && o.Version > mine)
+        if (ReadOutcome() is { } o && System.Version.TryParse(Version, out var mine) && o.Version > mine)
         {
             t += $"\nYA-CONTEST {o.Version.ToString(3)} non si è installato: {o.Reason}. Riprova da Aiuto › Aggiornamenti del programma › Controlla adesso";
             var cmd = ManualCommandFor(o.Version);
@@ -90,11 +104,17 @@ public sealed partial class AppServices
 
     void ScheduleAppUpdateCheck()
     {
+        // da quale versione si arriva: serve a «Torna alla versione precedente»
+        if (_s.LastAppVersion != Version)
+        {
+            _s.PreviousAppVersion = _s.LastAppVersion; _s.LastAppVersion = Version;
+            try { _s.Save(); } catch { }
+        }
         _ = Task.Run(async () =>
         {
             await Task.Delay(TimeSpan.FromSeconds(15)).ConfigureAwait(false);
             CleanOldDownloads();
-            if (OperatingSystem.IsLinux()) ReportPackageOutcome();
+            try { ReportOutcome(); } catch (Exception ex) { Diagnostics.Write("Esito dell'aggiornamento", ex); }
             while (true)
             {
                 if (_s.AutoCheckAppUpdates) { try { await CheckAppUpdateAsync(false).ConfigureAwait(false); } catch { } }
@@ -111,11 +131,17 @@ public sealed partial class AppServices
             var root = Updater.DownloadRoot();
             if (!Directory.Exists(root) || !System.Version.TryParse(Version, out var mine)) return;
             foreach (var d in Directory.GetDirectories(root))
-                if (System.Version.TryParse(Path.GetFileName(d), out var v) && v <= mine)
+            {
+                // quelli di un ritorno indietro restano qualche giorno: con i pacchetti Linux il comando lo dà l'utente, anche dopo
+                var n = Path.GetFileName(d); bool back = n.StartsWith(BackPrefix);
+                if (System.Version.TryParse(back ? n[BackPrefix.Length..] : n, out var v) && (back ? v == mine || Directory.GetLastWriteTimeUtc(d) < DateTime.UtcNow.AddDays(-7) : v <= mine))
                     try { Directory.Delete(d, true); } catch { }
+            }
         }
         catch { }
     }
+
+    const string BackPrefix = "prec-";
 
     static HttpClient Http(TimeSpan timeout)
     {
@@ -151,8 +177,8 @@ public sealed partial class AppServices
         _offered = rel.Tag;
         var kind = Kind;
         bool package = Updater.IsPackage(kind);
-        // pacchetto già rifiutato o non riuscito: non si ripropone a ogni chiusura né a ogni avvio
-        if (!manual && package && ReadOutcome() is { Retry: false } o && o.Version == rel.Version) return;
+        // installazione già rifiutata o non riuscita: non si ripropone a ogni chiusura né a ogni avvio
+        if (!manual && ReadOutcome() is { Retry: false } o && o.Version == rel.Version) return;
         if (!manual && _s.AppUpdateAuto && CanDownload(rel, kind))
         {
             // in sottofondo: niente finestre durante il contest, solo un avviso quando è pronto
@@ -168,6 +194,11 @@ public sealed partial class AppServices
                 _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} è pronto: si installa quando chiudi il programma (Aiuto › Aggiornamenti › Installa ora)");
                 return;
             }
+            if (_refused.Length > 0)
+            {
+                _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} non si installa: {_refused}");
+                return;
+            }
             // senza rete non si apre niente: in gara una finestra toglierebbe la tastiera al log
             _offered = "";
             _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} non si è scaricato: riprovo fra 6 ore");
@@ -179,53 +210,27 @@ public sealed partial class AppServices
     /// <summary>Nella release c'è il file per questo sistema (None: cartella non scrivibile, si apre solo la pagina).</summary>
     static bool CanDownload(AppRelease rel, InstallKind kind) => kind != InstallKind.None && rel.Asset(Updater.AssetSuffix(kind)) != null;
 
-    /// <summary>Scarica il file giusto, controlla lo SHA-256 dichiarato da GitHub e (cartella) lo estrae. Null se non riesce.</summary>
-    async Task<PendingUpdate?> DownloadAsync(AppRelease rel, InstallKind kind, Action<string>? progress, bool auto)
+    /// <summary>Motivo per cui l'ultimo file scaricato non si installa (firma, impronta); vuoto se i controlli tornano.</summary>
+    string _refused = "";
+
+    /// <summary>Scarica il file giusto, ne controlla firma e impronta e (cartella) lo estrae. Null se non riesce.</summary>
+    async Task<PendingUpdate?> DownloadAsync(AppRelease rel, InstallKind kind, Action<string>? progress, bool auto, bool back = false)
     {
         if (_downloading) return null;
-        _downloading = true;
+        _downloading = true; _refused = "";
         try
         {
-            var asset = rel.Asset(Updater.AssetSuffix(kind)) ?? throw new InvalidOperationException("nella release non c'è il pacchetto per questo sistema");
-            if (asset.Sha256 == null) throw new InvalidOperationException("la release non dichiara lo SHA-256 del pacchetto");
-            var dir = Path.Combine(Updater.DownloadRoot(), rel.Version.ToString(3));
             Updater.CreatePrivate(Updater.DownloadRoot());
-            Updater.CreatePrivate(dir);
-            var file = Path.Combine(dir, asset.Name);
-            if (!File.Exists(file) || Updater.Sha256Of(file) != asset.Sha256)
-            {
-                progress?.Invoke("Scarico " + asset.Name + "…");
-                using var http = Http(TimeSpan.FromMinutes(20));
-                using (var resp = await http.GetAsync(asset.Url, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
-                {
-                    resp.EnsureSuccessStatusCode();
-                    using var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false);
-                    using var dst = File.Create(file + ".part");
-                    await src.CopyToAsync(dst).ConfigureAwait(false);
-                }
-                File.Move(file + ".part", file, true);
-                if (Updater.Sha256Of(file) != asset.Sha256) { File.Delete(file); throw new InvalidDataException("il file scaricato non corrisponde (SHA-256)"); }
-            }
-            PendingUpdate Done(string path) => new(rel, kind, path, asset.Sha256, auto);
-            if (kind is InstallKind.WindowsSetup or InstallKind.AppImage || Updater.IsPackage(kind)) return Done(file);
-            progress?.Invoke("Estraggo il pacchetto…");
-            var ex = Path.Combine(dir, "estratto");
-            if (Directory.Exists(ex)) Directory.Delete(ex, true);
-            Directory.CreateDirectory(ex);
-            await Task.Run(() => Extract(file, ex)).ConfigureAwait(false);
-            if (kind == InstallKind.MacApp)
-            {
-                var app = Path.Combine(ex, "YA-CONTEST.app");
-                if (!File.Exists(Path.Combine(app, "Contents", "MacOS", "YA-CONTEST"))) throw new InvalidDataException("nel pacchetto manca " + Path.GetFileName(app));
-                return Done(app);
-            }
-            var root = Updater.PackageRoot(ex);
-            var exe = OperatingSystem.IsWindows() ? "YA-CONTEST.exe" : "YA-CONTEST";
-            if (!File.Exists(Path.Combine(root, exe))) throw new InvalidDataException("nel pacchetto manca " + exe);
-            return Done(root);
+            var job = new Updater.FetchJob(rel, kind, Updater.AssetSuffix(kind), Path.Combine(Updater.DownloadRoot(), (back ? BackPrefix : "") + rel.Version.ToString(3)),
+                AppContext.BaseDirectory, Updater.BuiltInKey(), back);
+            using var http = Http(TimeSpan.FromMinutes(20));
+            var f = await Task.Run(() => Updater.FetchAsync(job, http, progress)).ConfigureAwait(false);
+            Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{rel.Tag} scaricato: impronta giusta, {(f.Signed ? "firma valida" : "senza firma")}");
+            return new(rel, kind, f.Path, f.Sha256, auto);
         }
         catch (Exception e)
         {
+            if (e is UpdateRefusedException) _refused = e.Message;
             Diagnostics.Write("Scaricamento aggiornamento", e);
             progress?.Invoke("Non riuscito: " + ErrorText.Of(e));
             return null;
@@ -233,26 +238,20 @@ public sealed partial class AppServices
         finally { _downloading = false; }
     }
 
-    static void Extract(string archive, string dest)
-    {
-        if (archive.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) { ZipFile.ExtractToDirectory(archive, dest, true); return; }
-#if NET7_0_OR_GREATER
-        using var fs = File.OpenRead(archive);
-        using var gz = new GZipStream(fs, CompressionMode.Decompress);
-        System.Formats.Tar.TarFile.ExtractToDirectory(gz, dest, true);
-#else
-        throw new PlatformNotSupportedException("tar.gz");
-#endif
-    }
-
     /// <summary>
     /// Avvia l'installazione, che aspetta la chiusura di questo processo. Alla chiusura del programma (restart = false)
-    /// o da «Installa ora» (restart = true: poi il programma si chiude e si riapre aggiornato).
+    /// o da «Installa ora» (restart = true: poi il programma si chiude e si riapre aggiornato). hold: perché adesso non si può (contest in
+    /// corso…): l'aggiornamento resta scaricato e si riprova alla chiusura dopo, anche se intanto il programma si riapre.
     /// </summary>
-    public bool RunPendingUpdate(bool restart)
+    public bool RunPendingUpdate(bool restart, string? hold = null)
     {
         var p = _pending;
         if (p == null) return false;
+        if (!restart && hold != null)
+        {
+            Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{p.Release.Tag} rimandato alla prossima chiusura: {hold}");
+            return false;
+        }
         if (Updater.OtherCopy() is { } other)
         {
             // resta in attesa: il file scaricato non si cancella e si riprova alla prossima chiusura
@@ -265,31 +264,18 @@ public sealed partial class AppServices
         {
             int pid = Environment.ProcessId;
             if (Updater.IsPackage(p.Kind)) return StartPackageInstall(p, pid, restart);
-            if (OperatingSystem.IsWindows())
+            if (p.Kind is InstallKind.WindowsSetup or InstallKind.AppImage && Updater.Sha256Of(p.Path) != p.Sha256)
             {
-                var script = p.Kind == InstallKind.WindowsSetup
-                    ? Updater.WindowsSetupScript(pid, p.Path, restart)
-                    : Updater.SwapScript(true, pid, p.Path, AppContext.BaseDirectory, "YA-CONTEST.exe", restart);
-                var cmd = Path.Combine(Path.GetTempPath(), "ya-contest-aggiorna.cmd");
-                File.WriteAllText(cmd, script);
-                Process.Start(new ProcessStartInfo("cmd.exe", $"/c \"{cmd}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
+                File.Delete(p.Path);
+                throw new InvalidDataException("il file scaricato non corrisponde più (SHA-256)");
             }
-            else
+            using var script = p.Kind switch
             {
-                var sh = Path.Combine(Updater.DownloadRoot(), "ya-contest-aggiorna.sh");
-                var target = p.Kind switch
-                {
-                    InstallKind.AppImage => Updater.AppImageFile(AppContext.BaseDirectory),
-                    InstallKind.MacApp => Updater.MacBundle(AppContext.BaseDirectory),
-                    _ => null,
-                };
-                File.WriteAllText(sh, target != null
-                    ? Updater.ReplaceScript(pid, p.Path, target, restart, p.Kind == InstallKind.MacApp)
-                    : Updater.SwapScript(false, pid, p.Path, AppContext.BaseDirectory.TrimEnd('/'), "YA-CONTEST", restart));
-                var psi = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
-                psi.ArgumentList.Add(sh);
-                Process.Start(psi);
-            }
+                InstallKind.WindowsSetup => Updater.StartSetup(p.Path, AppContext.BaseDirectory, pid, restart, OutcomeFile, p.Release.Version),
+                InstallKind.AppImage => Updater.StartReplace(p.Path, Updater.AppImageFile(AppContext.BaseDirectory)!, pid, restart, false, OutcomeFile, p.Release.Version),
+                InstallKind.MacApp => Updater.StartReplace(p.Path, Updater.MacBundle(AppContext.BaseDirectory)!, pid, restart, true, OutcomeFile, p.Release.Version),
+                _ => Updater.StartSwap(AppContext.BaseDirectory, pid, restart),
+            };
             return true;
         }
         catch (Exception ex)
@@ -331,12 +317,81 @@ public sealed partial class AppServices
     }
 
     /// <summary>Cosa chiudere prima di installare; null se si può procedere.</summary>
-    static string? OtherCopyText() => Updater.OtherCopy() switch
+    static string? OtherCopyText(string command = "Installa ora") => Updater.OtherCopy() switch
     {
         null => null,
-        "YA-CONTEST-VHF" => "Chiudi prima il modulo YA-CONTEST-VHF, poi scegli di nuovo «Installa ora».",
-        _ => "Chiudi prima l'altra copia di YA-CONTEST, poi scegli di nuovo «Installa ora».",
+        "YA-CONTEST-VHF" => $"Chiudi prima il modulo YA-CONTEST-VHF, poi scegli di nuovo «{command}».",
+        _ => $"Chiudi prima l'altra copia di YA-CONTEST, poi scegli di nuovo «{command}».",
     };
+
+    /// <summary>
+    /// Aiuto › Aggiornamenti › Torna alla versione precedente: la scarica con gli stessi controlli, la mette al posto di questa e riapre. Questa
+    /// versione poi si salta (SkipAppVersion, che conoscono anche le versioni vecchie) finché non ne esce un'altra.
+    /// </summary>
+    public async Task GoBackAsync(bool contest)
+    {
+        const string title = "Torna alla versione precedente";
+        void Say(string t) => _ = new NoticeDialog(title, t).ShowDialog(_w);
+        if (_downloading) { Say("Sto già scaricando un aggiornamento: riprova fra poco."); return; }
+        if (OtherCopyText(title) is { } open) { Say(open); return; }
+        var kind = Kind;
+        AppRelease? rel; string tag = "v" + Version;
+        try
+        {
+            using var http = Http(TimeSpan.FromSeconds(30));
+            http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+            var json = await http.GetStringAsync(Updater.ReleasesApi);
+            var mine = System.Version.Parse(Version);
+            rel = Updater.PickPrevious(json, mine, System.Version.TryParse(_s.PreviousAppVersion, out var had) ? had : null, _s.AppUpdatePrereleases);
+            tag = Updater.Releases(json).FirstOrDefault(r => r.Version == mine)?.Tag ?? tag;
+        }
+        catch (Exception ex) { Diagnostics.Write(title, ex); Say("Non riesco a leggere l'elenco delle versioni: " + ErrorText.Of(ex)); return; }
+        if (rel == null) { Say($"Non c'è una versione precedente a cui tornare (non si scende sotto la {Updater.OldestToGoBack})."); return; }
+        if (!CanDownload(rel, kind)) { Say("Da qui non si può: scarica la versione che vuoi dalla pagina " + rel.PageUrl); return; }
+
+        bool package = Updater.IsPackage(kind);
+        var ver = rel.Version.ToString(3);
+        var text = $"Hai la {Version}: vuoi tornare alla {ver}? Log e impostazioni restano. La {Version} poi non si installa più da sola: aspetto la versione dopo.\n\n" +
+                   $"Se con la {Version} hai aperto dei log, fanne prima una copia: la {ver} può non conoscere tutti i loro dati.";
+        if (Updater.BuiltInKey() != null && rel.Version < UpdateSignature.FirstSigned) text += $"\n\nLa {ver} è uscita prima della firma dell'autore: controllo solo l'impronta (SHA-256) dichiarata da GitHub.";
+        if (contest) text = "ATTENZIONE: c'è un contest in corso. Il programma si chiude e per qualche minuto non puoi registrare QSO.\n\n" + text;
+        var w = new Window { Title = title, Width = 560, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
+        var status = new SelectableTextBlock { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
+        var go = new Button { Content = package ? "Scarica la " + ver : "Torna alla " + ver };
+        var no = new Button { Content = "Annulla", IsCancel = true, IsDefault = true };
+        no.Click += (_, _) => w.Close();
+        go.Click += async (_, _) =>
+        {
+            go.IsEnabled = false;
+            var p = await DownloadAsync(rel, kind, s => Dispatcher.UIThread.Post(() => status.Text = s), false, back: true);
+            if (!w.IsVisible || p == null) { go.IsEnabled = true; return; }   // chiusa intanto: ci ha ripensato
+            if (!package && OtherCopyText(title) is { } t) { status.Text = t; go.IsEnabled = true; return; }
+            var skipped = _s.SkipAppVersion;
+            _s.SkipAppVersion = tag; try { _s.Save(); } catch { }
+            if (package)
+            {
+                go.IsVisible = false; no.Content = "Chiudi";
+                status.Text = "Scaricata e controllata. Chiudi il programma e dai questo comando:\n" + Updater.GoBackCommand(Updater.LinuxManager(kind), p.Path)
+                    + (Updater.LinuxManager(kind) == "apt" ? "\n\nLa seconda riga ferma gli aggiornamenti di apt; per riprenderli: sudo apt-mark unhold ya-contest" : "");
+                return;
+            }
+            _pending = p;
+            if (RunPendingUpdate(true)) { w.Close(); _w.Close(); return; }
+            _pending = null; _s.SkipAppVersion = skipped; try { _s.Save(); } catch { }
+            status.Text = "Non è partito: resta la " + Version + "."; go.IsEnabled = true;
+        };
+        w.Content = new StackPanel
+        {
+            Margin = new Avalonia.Thickness(20), Spacing = 12,
+            Children =
+            {
+                new TextBlock { Text = text, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
+                status,
+                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { no, go } },
+            },
+        };
+        _ = w.ShowDialog(_w);
+    }
 
     void ShowUpdateDialog(AppRelease rel)
     {
@@ -359,7 +414,8 @@ public sealed partial class AppServices
             if (_pending?.Release.Version == rel.Version) return true;
             now.IsEnabled = atClose.IsEnabled = skip.IsEnabled = false;
             var p = await DownloadAsync(rel, kind, s => Dispatcher.UIThread.Post(() => status.Text = s), false);
-            if (p == null) { page.IsVisible = true; now.IsVisible = atClose.IsVisible = false; skip.IsEnabled = true; return false; }
+            if (p == null) { page.IsVisible = _refused.Length == 0;   // controlli falliti: non si manda a scaricarlo a mano
+                now.IsVisible = atClose.IsVisible = false; skip.IsEnabled = true; return false; }
             if (byHand)
             {
                 now.IsVisible = false; skip.IsEnabled = true;

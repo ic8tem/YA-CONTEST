@@ -163,7 +163,7 @@ public sealed partial class MainWindow : Window
             RemindLogs();
             OpenKeptPanadapter();
         };
-        Closing += (_, _) => { Services?.RunPendingUpdate(false); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
+        Closing += (_, e) => { Services?.RunPendingUpdate(false, UpdateHold(e)); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
 
     public AppServices? Services { get; private set; }
@@ -2429,12 +2429,15 @@ public sealed partial class MainWindow : Window
         check.Click += (_, _) => _ = Services?.CheckAppUpdateAsync(true);
         var install = new MenuItem { Header = "Installa ora l'aggiornamento scaricato (e riapri)" };
         install.Click += (_, _) => Services?.InstallPendingNow();
+        var back = new MenuItem { Header = "Torna alla versione precedente…" };
+        back.Click += (_, _) => _ = Services?.GoBackAsync(ContestForUpdate());
         var sub = new MenuItem { Header = "Aggiornamenti del programma" };
         sub.SubmenuOpened += (_, _) => install.IsEnabled = Services?.HasPendingUpdate == true;
         sub.ItemsSource = new object[]
         {
             check,
             install,
+            back,
             new Separator(),
             Toggle(() => $"Controllo automatico all'avvio e ogni 6 ore: {YN(_s.AutoCheckAppUpdates)} — cambia", () => _s.AutoCheckAppUpdates = !_s.AutoCheckAppUpdates),
             Toggle(() => $"Scarica da solo e installa alla chiusura: {YN(_s.AppUpdateAuto)} — cambia", () => _s.AppUpdateAuto = !_s.AppUpdateAuto),

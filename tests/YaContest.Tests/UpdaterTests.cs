@@ -60,7 +60,7 @@ public class UpdaterTests
     [InlineData("osx", Architecture.Arm64, 8, false, InstallKind.MacApp, "-mac-apple-silicon-app.zip")]
     [InlineData("osx", Architecture.X64, 8, false, InstallKind.MacApp, "-mac-intel-app.zip")]
     public void Nome_del_pacchetto_per_ogni_sistema(string os, Architecture arch, int net, bool musl, InstallKind kind, string atteso) =>
-        Assert.Equal(atteso, Updater.AssetSuffix(kind, Updater.PackageName(os, arch, net, musl)));
+        Assert.Equal(atteso, Updater.FileSuffix(kind, Updater.PackageName(os, arch, net, musl)));
 
     static string Root { get { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; } }
 
@@ -109,7 +109,7 @@ public class UpdaterTests
     public void Ogni_sistema_trova_il_suo_file_fra_quelli_pubblicati(string os, Architecture arch, int net, bool musl, InstallKind kind, string? manager, string atteso)
     {
         var nome = Updater.PackageName(os, arch, net, musl);
-        var suffix = Updater.IsPackage(kind) ? Updater.PackageSuffix(manager, nome) : Updater.AssetSuffix(kind, nome);
+        var suffix = Updater.IsPackage(kind) ? Updater.PackageSuffix(manager, nome) : Updater.FileSuffix(kind, nome);
         Assert.Equal(atteso, Assert.Single(Pubblicati().Assets, a => a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)).Name);
         Assert.Equal(atteso, Pubblicati().Asset(suffix)!.Name);
     }
@@ -307,42 +307,12 @@ public class UpdaterTests
     }
 
     [Fact]
-    public void Copione_che_sostituisce_AppImage_e_app()
-    {
-        var s = Updater.ReplaceScript(7, "/tmp/n", "/home/a/YA'C.AppImage", true, false);
-        Assert.Contains("mv '/home/a/YA'\\''C.AppImage.nuovo' '/home/a/YA'\\''C.AppImage'", s);
-        Assert.Contains("nohup '/home/a/YA'\\''C.AppImage'", s);
-        Assert.Contains("open '/Applications/YA-CONTEST.app'", Updater.ReplaceScript(7, "/tmp/n", "/Applications/YA-CONTEST.app", true, true));
-    }
-
-    [Fact]
     public void Pacchetto_di_questo_sistema()
     {
         var s = Updater.AssetSuffix(InstallKind.Folder);
         if (OperatingSystem.IsLinux()) Assert.Equal("-linux-x64.tar.gz", s);
         if (OperatingSystem.IsWindows()) Assert.EndsWith(".zip", s);
         if (OperatingSystem.IsMacOS()) Assert.StartsWith("-osx-", s);
-    }
-
-    [Fact]
-    public void Copione_del_setup_di_Windows()
-    {
-        var s = Updater.WindowsSetupScript(4242, @"C:\Temp\YA-CONTEST-0.4.1-win-x64-setup.exe", true);
-        Assert.Contains("PID eq 4242", s);
-        Assert.Contains("/VERYSILENT", s);
-        Assert.Contains("/RIAVVIA=1", s);
-        Assert.DoesNotContain("\r\r", s);
-        Assert.All(s.Split("\r\n").SkipLast(1), l => Assert.DoesNotContain("\n", l));
-    }
-
-    [Fact]
-    public void Copione_della_cartella_di_Windows_non_cancella_niente()
-    {
-        var s = Updater.SwapScript(true, 7, @"C:\t\nuovo", @"C:\YA\", "YA-CONTEST.exe", false);
-        Assert.Contains(@"robocopy ""C:\t\nuovo"" ""C:\YA""", s);
-        Assert.DoesNotContain("/MIR", s);
-        Assert.DoesNotContain("/PURGE", s);
-        Assert.DoesNotContain("start \"\"", s);
     }
 
     [Fact]
@@ -355,39 +325,6 @@ public class UpdaterTests
             Assert.Equal(Path.Combine(d, "YA-CONTEST-0.4.1-linux-x64"), Updater.PackageRoot(d));
             File.WriteAllText(Path.Combine(d, "x.txt"), "");
             Assert.Equal(d, Updater.PackageRoot(d));
-        }
-        finally { Directory.Delete(d, true); }
-    }
-
-    [Fact]
-    public void Copione_Unix_ricopia_e_lascia_i_file_dell_utente()
-    {
-        if (OperatingSystem.IsWindows()) return;
-        var d = Directory.CreateTempSubdirectory("ya-swap-").FullName;
-        try
-        {
-            string app = Path.Combine(d, "app con spazio"), nuovo = Path.Combine(d, "nuovo");
-            Directory.CreateDirectory(Path.Combine(app, "profilo"));
-            Directory.CreateDirectory(Path.Combine(nuovo, "data"));
-            File.WriteAllText(Path.Combine(app, "YA-CONTEST"), "vecchio");
-            File.WriteAllText(Path.Combine(app, "portable.txt"), "");
-            File.WriteAllText(Path.Combine(app, "profilo", "impostazioni.json"), "{}");
-            File.WriteAllText(Path.Combine(nuovo, "YA-CONTEST"), "nuovo");
-            File.WriteAllText(Path.Combine(nuovo, "data", "cty.dat"), "x");
-            // un processo già finito: il copione non aspetta
-            using var p = Process.Start(new ProcessStartInfo("/bin/true") { UseShellExecute = false })!;
-            p.WaitForExit();
-            var sh = Path.Combine(d, "aggiorna.sh");
-            File.WriteAllText(sh, Updater.SwapScript(false, p.Id, nuovo, app, "YA-CONTEST", false));
-            var run = Process.Start(new ProcessStartInfo("/bin/sh", sh) { UseShellExecute = false })!;
-            Assert.True(run.WaitForExit(20000));
-            Assert.Equal(0, run.ExitCode);
-            Assert.Equal("nuovo", File.ReadAllText(Path.Combine(app, "YA-CONTEST")));
-            Assert.True(File.Exists(Path.Combine(app, "data", "cty.dat")));
-            Assert.True(File.Exists(Path.Combine(app, "portable.txt")));
-            Assert.True(File.Exists(Path.Combine(app, "profilo", "impostazioni.json")));
-            Assert.False(Directory.Exists(nuovo));
-            Assert.False(File.Exists(sh));
         }
         finally { Directory.Delete(d, true); }
     }

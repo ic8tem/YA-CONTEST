@@ -62,9 +62,59 @@ public sealed partial class AppServices
             _w.Toast($"Multi-op: la postazione principale ora è {m.Station} ({m.Host})");
         });
         link.JoinAsked += d => Ui(() => { if (_link == link && link.JoinPending == d) _w.AskJoin(d, link.MasterStation, () => link.JoinPending == d, c => OnJoinChoice(link, d, c)); });
+        WatchEntry(link);
         int before = 0;
         link.PeersChanged += p => { if (p.Count < before) Ui(() => _clashFrom ??= DateTime.UtcNow.AddMinutes(-1)); before = p.Count; };   // principale: una secondaria è caduta
         link.SyncCompleted += _ => Ui(() => { if (_link == link) CheckSerialClashes(link); });
+    }
+
+    // ------------------------------------------------------------------ parola segreta e PC di fiducia
+    bool _wordStaysEmpty;   // diventata principale di una rete senza parola: crearla adesso taglierebbe fuori le altre in gara
+
+    /// <summary>La chiave di questo PC (creata la prima volta), i PC di fiducia e, sulla principale, la parola segreta se non c'è.</summary>
+    (PeerIdentity?, PeerTrust?) NetKeys()
+    {
+        try
+        {
+            bool word = _s.MultiOpMaster && _s.MultiOpSecret.Length == 0 && !_wordStaysEmpty, key = PeerIdentity.Load(_s.MultiOpKey) == null;
+            if (key) _s.MultiOpKey = PeerIdentity.NewKey();
+            if (word) _s.MultiOpSecret = PeerWord.New();
+            if (key || word) { _s.Save(); Diagnostics.Apply(_s); }   // prima di usarle: da qui in poi il registro le toglie
+            if (word) _w.Toast("Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui");
+            var trust = new PeerTrust(_s.MultiOpTrusted);
+            trust.Changed += () => Ui(() => { _s.MultiOpTrusted = trust.All; _s.Save(); });
+            return (PeerIdentity.Load(_s.MultiOpKey), trust);
+        }
+        catch (System.Security.Cryptography.CryptographicException ex) { Diagnostics.Write("Multi-op, chiavi", ex); return (null, null); }   // resta la parola, come nelle versioni vecchie
+    }
+
+    void WatchEntry(PeerLink link)
+    {
+        link.QuestionChanged += _ => Ui(() => { if (_link == link) UpdateNetBar(); });
+        link.SecretReceived += w => Ui(() =>
+        {
+            if (_link != link) return;
+            _s.MultiOpSecret = w; _s.Save(); Diagnostics.Apply(_s);
+            _w.Toast("Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata");
+        });
+    }
+
+    /// <summary>Le domande sull'ingresso in rete; falso = nessuna.</summary>
+    bool EntryBar(PeerLink l)
+    {
+        if (l.JoinRequest is { } q)
+        {
+            void Reply(bool ok) { if (l.JoinRequest is { } n && n.Station == q.Station && n.Code == q.Code) n.Reply(ok); }
+            var who = q.Station + (q.Call.Length == 0 ? "" : string.Equals(q.Call, l.Options.LogCall, StringComparison.OrdinalIgnoreCase) ? $" ({q.Call})" : $" (ATTENZIONE, altro nominativo: {q.Call})");
+            if (q.KeyChanged) _w.ShowNetBar($"{who} si presenta con una chiave diversa da quella di prima" + (q.Code.Length > 0 ? $", codice {q.Code}" : "") + ": è lo stesso PC, reinstallato?", ("È lo stesso PC", () => Reply(true)), ("Rifiuta", () => Reply(false)));
+            else _w.ShowNetBar($"{who} chiede di entrare in rete: su quel PC si legge il codice {q.Code}?", ("Accetta", () => Reply(true)), ("Rifiuta", () => Reply(false)));
+        }
+        else if (l.JoinCode is { Length: > 0 } code) _w.ShowNetBar($"Chiesto di entrare in rete: sulla postazione principale controlla il codice {code} e premi Accetta");
+        else if (l.Refused is { Length: > 0 } why && (_s.NetDownBar || l.WaitsForOperator))
+            _w.ShowNetBar($"Non collegato: {why}. Si continua a registrare qui",
+                l.MasterKeyAlarm.Length > 0 ? ("È lo stesso PC", l.AcceptMasterKey) : ("Chiedi di nuovo", l.WaitsForOperator ? l.Retry : null));
+        else return false;
+        return true;
     }
 
     string _notJoined = "";   // collegamento lasciato perdere perché il log era diverso
@@ -101,6 +151,7 @@ public sealed partial class AppServices
         if (l?.Rival is { } r)
             _w.ShowNetBar($"Due postazioni principali: {(r.Station.Length > 0 ? r.Station : "un'altra")} lo è diventata" + (r.SinceUtc is { } t ? $" alle {t:HH:mm}" : "") + " mentre questa era scollegata",
                 ("Diventa secondaria", r.Host.Length > 0 ? () => BecomeSecondary(r) : null), ("Resta principale", () => { l.KeepMaster(); SaveLinkLog(); UpdateNetBar(); }));
+        else if (l != null && EntryBar(l)) { }
         else if (_s.NetDownBar && l?.DownSinceUtc is { } since && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
             _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui",
                 ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)));
@@ -148,8 +199,8 @@ public sealed partial class AppServices
     /// <summary>Questa postazione prende il posto della principale che non risponde; le altre la trovano dall'annuncio in rete.</summary>
     void BecomeMaster()
     {
-        if (_link is not { IsMaster: false, IsConnected: false } l) return;   // nel frattempo la rete è tornata
-        l.Log.Term++;
+        if (_link is not { IsMaster: false, IsConnected: false, DownSinceUtc: not null } l) return;   // nel frattempo la rete è tornata, o la principale c'è e dice di no
+        l.Log.Term++; _wordStaysEmpty = _s.MultiOpSecret.Length == 0;
         ChangeRole(true);
     }
 

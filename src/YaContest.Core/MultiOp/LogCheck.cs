@@ -23,12 +23,13 @@ public static class LogCheck
     /// <summary>Fra la fine di un log e l'inizio dell'altro: in gara due postazioni non stanno tanto senza QSO una dopo l'altra.</summary>
     public static readonly TimeSpan MaxGap = TimeSpan.FromHours(3);
 
-    /// <summary>Null se si possono unire senza chiedere: già uniti, uno dei due vuoto, o stesso nominativo e stesse ore.</summary>
+    /// <summary>Null se si possono unire senza chiedere: già uniti, o stesso nominativo e stesse ore (o uno dei due vuoto). Il nominativo diverso si chiede sempre.</summary>
     public static LogDifference? Compare(LogSummary mine, LogSummary theirs)
     {
-        if (mine.Id == theirs.Id || mine.Qsos == 0 || theirs.Qsos == 0) return null;
+        if (mine.Id == theirs.Id) return null;
         if (mine.Call.Length > 0 && theirs.Call.Length > 0 && !string.Equals(mine.Call, theirs.Call, StringComparison.OrdinalIgnoreCase))
             return new($"il nominativo è diverso ({mine.Call} qui, {theirs.Call} là)", mine, theirs);
+        if (mine.Qsos == 0 || theirs.Qsos == 0) return null;
         if (mine.FirstUtc - theirs.LastUtc > MaxGap || theirs.FirstUtc - mine.LastUtc > MaxGap)
             return new("i QSO non sono delle stesse ore", mine, theirs);
         return null;

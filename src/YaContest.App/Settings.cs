@@ -511,7 +511,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string MultiOpStation { get; set; } = "";       // nome di questa postazione (es. RUN1); vuoto = nome del PC
     public string MultiOpHost { get; set; } = "";          // indirizzo del PC principale (per le altre postazioni)
     public int MultiOpPort { get; set; } = 12070;
-    public string MultiOpSecret { get; set; } = "";        // parola segreta comune (facoltativa)
+    public string MultiOpSecret { get; set; } = "";        // parola segreta comune: la crea la principale, le altre la ricevono entrando
+    public string MultiOpKey { get; set; } = "";           // chiave privata di questo PC in rete (il nome in «Key» la tiene fuori dal registro)
+    public List<YaContest.Core.MultiOp.TrustedPeer> MultiOpTrusted { get; set; } = new();   // PC di fiducia
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
     public bool NetPopup { get; set; } = true;             // «Postazioni in rete» compare da sola quando arriva un messaggio

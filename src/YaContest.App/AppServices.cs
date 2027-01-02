@@ -2174,12 +2174,14 @@ public sealed partial class AppServices : IDisposable
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
+            var (identity, trust) = NetKeys();
             var link = _link = new YaContest.Core.MultiOp.PeerLink(new YaContest.Core.MultiOp.PeerLinkOptions
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
+                Identity = identity, Trust = trust,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             // dove ognuno usa il suo nominativo: ogni QSO va in rete con scritto chi l'ha fatto, e quelli degli altri restano loro

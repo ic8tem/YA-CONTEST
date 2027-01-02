@@ -166,7 +166,7 @@ Dall'alto in basso:
 
 ### Striscia della radio
 
-- **Frequenza** in kHz, letta dalla radio. Diventa rossa, con la scritta «CAT perso», quando la radio non risponde più (capitolo 10). Accanto può comparire in rosso «PTT non rilasciato: controlla la radio» (capitolo 10). Con la IC-9700, se sulla radio è scelto il SUB, nella riga sotto compare **ascolto 432,200 ⇄**: log, numeri e rotore restano sul MAIN, e un clic li scambia.
+- **Frequenza** in kHz, letta dalla radio. Diventa rossa, con la scritta «CAT perso», quando la radio non risponde più (capitolo 10). Accanto può comparire in rosso «PTT non rilasciato: controlla la radio» (capitolo 10). Con la IC-9700, se sulla radio è scelto il SUB, nella riga sotto compare **ascolto 432,200 ⇄**: log, numeri e rotore restano sul MAIN, e un clic li scambia. Col «?» in fondo il programma non sa ancora quale dei due ricevitori ha cambiato banda (capitolo 10).
 - **Pulsante del modo**. Clic: modo successivo tra quelli del contest; in HF si passa anche da RTTY quando il contest non lo prevede (un avviso ricorda che i QSO valgono 0 punti). Tasto destro: tutti i modi (CW, SSB, RTTY, PSK, FT8, FT4, FM, MSK144, JT6M, FSK441). Un modo che il regolamento non prevede è segnato «non previsto dal regolamento: QSO a 0 punti»: quei QSO non danno moltiplicatori e la stazione si può ricollegare nel modo giusto. Un modo non ammesso solo sulla banda in uso ha scritto accanto «solo un avviso»: il QSO si registra lo stesso. FM e AM valgono come SSB.
 - **RUN / S&P**. Clic: passa da uno all'altro (anche Alt+U). In RUN il pulsante è giallo. In HF cambia anche da solo: F1 mette in RUN, e girando il VFO via dalla frequenza del CQ si passa in S&P. **Ctrl+Q** torna alla frequenza e al modo del CQ, in RUN (capitolo 5).
 - **TUNE**: portante per accordare (capitolo 10). Durante l'accordatura il pulsante cambia colore e conta i secondi.
@@ -385,7 +385,7 @@ Per accenderlo e spegnerlo mentre operi c'è il pulsante **ESM** accanto a RUN: 
 | nominativo doppio | come gli altri: spesso chi richiama non ti ha nel suo log. Con **Lavora i doppi in RUN** spento (capitolo 15): il tasto con «QSO B4» (di serie F7) |
 | scambio incompleto | F5 + F2 (suo nominativo e scambio) e fuoco sul campo successivo |
 | hai già risposto a quel nominativo e il cursore è sullo scambio, ancora vuoto | F8 (AGN): chiede di ripetere |
-| come sopra, ma in un contest col locatore manca solo il locatore, o solo il numero | «LOC?», oppure il tasto con «NR?» (di serie F9): chiede solo quello che manca |
+| come sopra, ma in un contest col locatore manca solo il locatore, o solo il numero | «LOC?», oppure il tasto che ha «NR?» nel testo o nell'etichetta (di serie F9): chiede solo quello che manca |
 | scambio completo | F3 (TU) e registra il QSO |
 | scambio completo, ma hai corretto il nominativo dopo la risposta | F5 + F3 (nominativo giusto e TU) e registra il QSO |
 | hai scritto un'altra stazione sopra quella di prima | F5 + F2 alla stazione nuova; lo scambio della prima si cancella |
@@ -408,7 +408,7 @@ Quando la stazione ti risponde vai nello scambio con Spazio o Tab. Dopo una risp
 
 In fonia F5 + F2 sono due messaggi vocali uno dopo l'altro, col PTT chiuso.
 
-**LOC? e NR?** In fonia, se il messaggio non ha un file WAV, non si trasmette niente e un avviso ti dice di chiederlo a voce. Se il messaggio «LOC?» è vuoto parte AGN. Per avere sempre AGN spegni **Manca un pezzo** (capitolo 15).
+**LOC? e NR?** In fonia, se il messaggio non ha un file WAV o nessun tasto si chiama «NR?», non si trasmette niente e un avviso ti dice di chiederlo a voce: «Manca il numero: chiedilo a voce». Perché lo chieda il programma, scegli un file WAV e scrivi `NR?` nella sua etichetta. In CW e RTTY parte AGN se il messaggio «LOC?» è vuoto o se nessun tasto ha «NR?». Per avere sempre AGN spegni **Manca un pezzo** (capitolo 15).
 
 **Stile CT/QARTest**: Invio registra il QSO quando lo scambio è completo; Ins = suo nominativo e scambio; + (anche quello del tastierino) = F3 (TU) e registra. Se manca un campo: «⚠ manca …: QSO non registrato».
 
@@ -429,10 +429,10 @@ Sei in RUN e ti chiamano in due: scrivi il primo nominativo e premi **Alt+A** (o
 
 **QSO a metà in VHF.** Da 50 MHz in su, se hai già risposto a una stazione o copiato qualcosa e il segnale sparisce, **Alt+A** la mette fra i QSO **Da finire**, sotto i campi. In S&P ci va sempre. Il numero torna libero: se la stazione richiama ne avrà uno nuovo.
 
-- **Clic** su un nominativo: frequenza, modo e quello che avevi copiato tornano al loro posto.
+- **Clic** su un nominativo: frequenza, modo e quello che avevi copiato tornano al loro posto, anche i pezzi che il programma non aveva capito.
 - **Tasto destro**: **Gira l'antenna a …°**, nella direzione di allora, oppure **Togli dall'elenco**. L'antenna gira solo da qui.
 - Se ne vedono sei; gli altri sono in **altri … ▾**.
-- L'elenco resta anche se chiudi il programma. La stazione ne esce quando registri il QSO su quella banda.
+- L'elenco resta anche se chiudi il programma. La stazione ne esce quando registri il QSO su quella banda, anche col nominativo corretto; se annulli quella registrazione torna nell'elenco, finché il log resta aperto. In gruppo nell'IAC ognuno vede le sue.
 
 ### Controlli prima di registrare
 
@@ -885,7 +885,7 @@ Il pulsante F mostra in basso a destra `▶ Fn etichetta` durante la trasmission
 
 In **Impostazioni › Radio, keyer e audio… › Audio**, **Registratore dei QSO** salva un pezzo di audio per ogni QSO: di serie da 10 secondi prima a 15 secondi dopo la registrazione nel log. È spento finché non lo accendi. Prende l'audio dall'ingresso scelto nella stessa sezione, o dalla rete per le radio in rete.
 
-I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Oltre lo spazio massimo (di serie 2 GB per log) si cancellano i più vecchi. Per riascoltare: Ctrl+tasto destro sul QSO nel log, **▶ Riascolta questo QSO**. Il riascolto va alle cuffie del PC, mai alla radio, e si ferma se trasmetti.
+I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Oltre lo spazio massimo (di serie 2 GB per log) si cancellano i più vecchi. Per riascoltare: Ctrl+tasto destro sul QSO nel log, **▶ Riascolta questo QSO**. Il riascolto va alle cuffie del PC, mai alla radio, e si ferma se trasmetti; se non parte, scegli l'**Uscita per l'ascolto** (qui sotto).
 
 ### Riascolto degli ultimi 30 secondi
 
@@ -893,7 +893,7 @@ Non hai capito il nominativo o il numero? Con **Riascolto degli ultimi 30 second
 
 - L'audio resta solo in memoria finché non lo salvi. I file, `ascolto_…wav` con data, ora, nominativo, banda e modo, vanno nella cartella audio accanto al log e non si cancellano da soli.
 - Le tue trasmissioni non ci sono. Se trasmetti il riascolto si ferma.
-- Si sente dall'**Uscita per l'ascolto**, cioè dalle cuffie del PC. Se quella è la scheda verso la radio il riascolto non parte, e il programma lo dice.
+- Si sente dall'**Uscita per l'ascolto**, cioè dalle cuffie del PC: sceglila nella stessa sezione **Audio**. Il riascolto non parte se questa uscita e l'**Uscita (verso la radio)** sono tutte e due su «predefinito», se sono la stessa scheda o hanno lo stesso nome, o se la scheda scelta non c'è più. Il messaggio «Riascolto fermo: …» dice il motivo. Vale anche per i QSO registrati.
 - Con la IF a 12 kHz dalla scheda non arriva audio da riascoltare.
 
 ### Riduzione del rumore in ricezione (RNNoise)
@@ -907,7 +907,7 @@ Il percorso è: audio della radio (lo stesso **Ingresso (dalla radio)** dei deco
 | Casella (Impostazioni › Radio, keyer e audio › Audio) | Di serie | Cosa fa |
 |---|---|---|
 | Riduzione del rumore in SSB (rete neurale RNNoise) | spenta | accende l'ascolto ripulito sulle cuffie del PC |
-| Uscita per l'ascolto (cuffie del PC) | predefinita | la scheda o le cuffie del PC; **non** la scheda audio collegata alla radio (quella serve per trasmettere) |
+| Uscita per l'ascolto (cuffie del PC) | predefinita | la scheda o le cuffie del PC; **non** la scheda audio collegata alla radio (quella serve per trasmettere). Per il riascolto va scelta, non lasciata predefinita |
 | Miscela (% di audio ripulito) | 70 | 100 = solo audio ripulito; 70 = 70 % ripulito e 30 % originale; 0 = solo originale |
 | Riserva audio (ms) | 30 | margine tra ingresso e uscita: più alto = meno buchi ma più ritardo (con l'audio di rete della radio almeno 60) |
 
@@ -1023,6 +1023,15 @@ Se la radio non risponde il programma ritenta da solo. La frequenza letta va nel
 **DATA significa.** Molte radio usano il modo DATA (USB-D, LSB-D) sia per la RTTY sia per i messaggi vocali dal PC. In **Impostazioni › Radio, keyer e audio…** scegli che cosa vuol dire per il log: **secondo il contest** (di serie), **RTTY** o **SSB**. «Secondo il contest» vale SSB nei contest con la fonia e senza RTTY né digitali, RTTY negli altri. Con SSB la radio resta in DATA.
 
 **CAT perso.** Se la radio non risponde più, la frequenza diventa rossa con la scritta «CAT perso» e il log continua con l'ultima letta. Al primo QSO una finestra chiede «Su che banda era il QSO con …?»: ← → cambia la banda, ↑ ↓ il modo, Invio conferma, Esc lascia com'è; poi non chiede più finché il CAT non torna. I QSO fatti così hanno «⚠» nella colonna Banda e finiscono fra quelli da rivedere (capitolo 5). Quando il CAT torna, lo schermo si riallinea alla radio. Si spegne con **Se il CAT cade** (capitolo 15).
+
+**IC-9700: MAIN e SUB.** Il programma lavora col MAIN, da dove si trasmette. Quando cambi banda dal pannello della radio, e al collegamento, può comparire **ascolto 432,200 ?**: non si sa ancora se hai scelto il SUB o se è il MAIN che ha cambiato banda.
+
+- **Lo controlla da solo** prima di trasmettere, di dare un numero o di registrare: passa un attimo al MAIN e torna al SUB.
+- Se il MAIN è su un'altra banda il messaggio non parte e il QSO non si registra. Log, numero e rotore passano su quella banda: guarda il numero e ripeti.
+- Se la radio sta già trasmettendo, o non risponde, non si trasmette e non si registra: lascia il PTT e ripeti.
+- **Un clic su «ascolto»** lo decide subito: da lì in poi il MAIN è sulla frequenza che ascolti.
+
+> ATTENZIONE: Col PTT a mano il programma non può controllare prima. Dopo un cambio di banda dal pannello fai clic su **ascolto** e poi trasmetti: fino ad allora amplificatore e rotore restano sulla banda di prima.
 
 **RIT.** Ctrl+PagSu / Ctrl+PagGiù: RIT ±100 Hz (fino a ±9900 Hz), mostrato nello stato della radio.
 
@@ -1226,11 +1235,13 @@ In **Impostazioni › Radio, keyer e audio… › Transverter**:
 | Oscillatore (MHz) | l'oscillatore del transverter di quella banda (es. 116 per i 144 MHz da 28 MHz) |
 | sopra | l'oscillatore sta sopra: la frequenza vera è oscillatore meno IF |
 | ampli | tolta = su quella banda l'amplificatore non lavora |
-| W max | potenza massima: un promemoria quando arrivi sulla banda, il programma non la regola |
+| W max | potenza massima dalla radio: un promemoria quando arrivi sulla banda, dal programma o dal pannello della radio, e al collegamento. Il programma non la regola |
 | ritardo PTT (ms), coda PTT (ms) | vuoti = quelli generali |
 | preampl. sul palo | il PTT resta chiuso almeno per il **Ritardo minimo col preamplificatore** prima del segnale |
 
-Il **Ritardo minimo col preamplificatore** è in alto nella stessa finestra: 200 ms di serie, da 50 a 1000. Vale per CW, voce, RTTY e digitali. Se con quell'oscillatore la radio dovrebbe andare su una frequenza impossibile, il programma lo dice e non trasmette.
+Il **Ritardo minimo col preamplificatore** è in alto nella stessa finestra: 200 ms di serie, da 50 a 1000. Vale per CW, voce, RTTY e digitali. Se con quell'oscillatore la radio dovrebbe andare su una frequenza impossibile, il programma lo dice, non trasmette e non cambia niente: frequenza, modo e nominativo restano quelli di prima. Vale anche per spot, sked e QSO «Da finire».
+
+**Due bande con la stessa frequenza intermedia** (per esempio 432 con oscillatore 404 e 1296 con 1268, tutte e due da 28 MHz): passando dall'una all'altra la radio resta ferma, ma amplificatore e dispositivo SO2R seguono la banda vera. Se l'amplificatore deve andare in STBY, antenne e transverter comandati dal dispositivo SO2R cambiano solo dopo la conferma. Se la conferma non arriva leggi «L'amplificatore non conferma lo STBY: antenne e transverter (SO2R) restano sulla banda di prima. Non trasmettere».
 
 ### Beacon
 
@@ -1309,7 +1320,7 @@ Con **Rimetti OPER** l'ampli torna in OPER da solo al ritorno su una banda ammes
 
 Le bande del contest **non bloccano mai** l'amplificatore: fuori contest si lavora anche per i diplomi, WARC e 60 m compresi. Con **Avvisa quando la banda non è del contest aperto** compare solo un avviso.
 
-> ATTENZIONE: Il programma controlla solo le trasmissioni che passano da lui. PTT a pedale, VOX o tasto collegato alla radio, e gli amplificatori che seguono la radio da soli (CAT, BCD, Flex), sfuggono al controllo: il programma può solo mettere l'ampli in STBY. Per un blocco sicuro serve l'hardware (per esempio la linea INHIBIT del KPA500 e del KPA1500).
+> ATTENZIONE: Il programma controlla solo le trasmissioni che passano da lui. PTT a pedale, VOX o tasto collegato alla radio, e gli amplificatori che seguono la radio da soli (CAT, BCD, Flex), sfuggono al controllo: il programma può solo mettere l'ampli in STBY. Dopo un cambio di banda aspetta di leggere STBY prima di premere il PTT. Per un blocco sicuro serve l'hardware (per esempio la linea INHIBIT del KPA500 e del KPA1500).
 
 #### ACOM 2000A: riscaldamento, alta tensione e «non risponde»
 
@@ -1390,15 +1401,17 @@ Da uno a quattro rotori, in **Impostazioni › Rotori d'antenna…**. Il rotore 
 | Alt+L / Alt+Maiusc+L | gira i rotori della banda verso la stazione nel campo nominativo / percorso lungo |
 | Ctrl+Maiusc+B | **ferma tutti i rotori** |
 
-**Settori vietati.** Si scrivono uno per riga, in gradi e in senso orario, con un nome se vuoi: `120-150 tetto del vicino`. Il modo di prima, `300-20; 90-110`, va ancora bene. Si vedono in rosso sulle rose e sulla mappa (si tolgono dalla linguetta **Opzioni**), e il giro d'ascolto salta le tappe che ci cadono dentro. Il rotore non ci va e, se è comandato direttamente, sceglie una strada che non li attraversa; se non c'è, non si muove e il programma dice quale settore lo impedisce. Con YA-ROT, PstRotator, il formato N1MM e il server remoto si controlla solo la destinazione, perché la strada la decidono loro.
+**Settori vietati.** Si scrivono uno per riga, in gradi e in senso orario, con un nome se vuoi: `120-150 tetto del vicino`. Un secondo intervallo sulla stessa riga, o un nome con dentro due numeri uniti dal trattino (`casa 12-14`), viene rifiutato. Il modo di prima, senza nomi e col punto e virgola (`300-20; 90-110`), va ancora bene. Si vedono in rosso sulle rose e sulla mappa (si tolgono dalla linguetta **Opzioni**), e il giro d'ascolto salta le tappe che ci cadono dentro. Il rotore non ci va e, se è comandato direttamente, sceglie una strada che non li attraversa; se non c'è, non si muove e il programma dice quale settore lo impedisce. Con YA-ROT, PstRotator, il formato N1MM e il server remoto si controlla solo la destinazione, perché la strada la decidono loro.
 
 **Sicurezza.** Se il rotore è comandato ma la posizione non cambia per 10 secondi, oppure gira da più di 120 secondi, il programma lo ferma e avvisa (**Rotore bloccato** e **Giro più lungo**, 0 = controllo spento). Serve un rotore che dica la sua posizione.
+
+Dopo un fermo di sicurezza rotazione automatica, Luna e giro d'ascolto non muovono più quel rotore finché non lo giri tu a mano la prima volta; lo STOP non basta. Il programma lo ricorda: «Rotore …: fermato per sicurezza. Prova prima a girarlo a mano».
 
 Se il rotore non parte affatto, il comando può essersi perso: il programma lo ripete due volte, con un avviso, prima di fermarlo. Il tempo totale prima dello stop resta lo stesso.
 
 > IMPORTANTE: Lo STOP e i controlli del programma non sostituiscono i fine corsa del rotore.
 
-**Rotazione automatica** (linguetta **Opzioni**): si sceglie separatamente per HF, per 50 e 70 MHz e da 144 MHz in su, fra **mai**, **solo se fuori dal fascio** e **sempre**. In HF di serie è **mai**, e chi l'aveva accesa prima la ritrova da 50 MHz in su. Quando il locatore della stazione nel campo nominativo è noto (scritto, dalla call history o dalla chat KST), dopo 1,2 secondi senza scrivere il rotore gira verso di lei; non si muove per differenze sotto i 3°. Mentre chiami CQ (RUN) non gira mai da sola, su nessuna banda: compare «fuori dal fascio» con **Gira** (in HF solo se per quella banda la rotazione automatica è accesa). Mentre trasmetti, anche col PTT premuto a mano, non parte. Da 50 MHz in su, senza locatore, la direzione resta sconosciuta. Nei contest via Luna non gira mai da sola: lì c'è **Luna**, nel pannello dei rotori. Con un clic l'antenna insegue la Luna, in azimut e, se il rotore ce l'ha, in elevazione, spostandosi ogni 2° (il passo e l'elevazione minima sono nelle opzioni); se la Luna è bassa aspetta che salga. STOP, o qualunque altro comando al rotore, spegne l'inseguimento. Il pulsante compare nei contest con EME o MOON nel nome, come l'ARRL EME.
+**Rotazione automatica** (linguetta **Opzioni**): si sceglie separatamente per HF, per 50 e 70 MHz e da 144 MHz in su, fra **mai**, **solo se fuori dal fascio** e **sempre**. In HF di serie è **mai**, e chi l'aveva accesa prima la ritrova da 50 MHz in su. Quando il locatore della stazione nel campo nominativo è noto (scritto, dalla call history o dalla chat KST), dopo 1,2 secondi senza scrivere il rotore gira verso di lei; non si muove per differenze sotto i 3°. Mentre chiami CQ (RUN) non gira mai da sola, su nessuna banda: compare «fuori dal fascio» con **Gira** (in HF solo se per quella banda la rotazione automatica è accesa). Mentre trasmetti, anche col PTT premuto a mano, non parte. Dopo uno STOP o un comando a mano (gradi, **→ DX**, giro libero) l'antenna non riparte da sola per quella stazione, nemmeno se ne correggi il nominativo: il pannello scrive «… è a 45°: fuori dal fascio» con **Gira**, e la rotazione automatica riprende con la stazione dopo. Non parte neanche per una stazione ripresa dai QSO «Da finire». Da 50 MHz in su, senza locatore, la direzione resta sconosciuta. Nei contest via Luna non gira mai da sola: lì c'è **Luna**, nel pannello dei rotori. Con un clic l'antenna insegue la Luna, in azimut e, se il rotore ce l'ha, in elevazione, spostandosi ogni 2° (il passo e l'elevazione minima sono nelle opzioni); se la Luna è bassa aspetta che salga. STOP, o qualunque altro comando al rotore, spegne l'inseguimento. Il pulsante compare nei contest con EME o MOON nel nome, come l'ARRL EME.
 
 **Corsa e overlap.** Inizio e fine della corsa vanno di serie da 0 a 360°. Alcuni rotori girano oltre il giro completo, fino a 450° (es. Yaesu G-450/G-800/G-1000 con il GS-232, molti SPID): con la **Fine della corsa** oltre 360 il programma prende la **strada più breve** dalla posizione attuale. Se l'antenna è a 400° (cioè 40° nell'overlap) e chiedi 30°, il rotore va a 390° invece di tornare indietro di 370°; da 350° verso 10° passa per il nord e si ferma a 370°. Vale per GS-232, SPID, EasyComm e Hamlib (controlla che il modello accetti più di 359°). **Nord passante (fine corsa a Sud)** è per i rotori che attraversano il nord; il loro overlap sta a Sud e si scrive in **Overlap a Sud** (SPID, EasyComm e Hamlib; il GS-232 no). La verifica guidata chiede fine corsa, overlap e settori per ogni rotore, e ha **Prova: gira di 10°**, che parte solo col clic. YA-ROT, PstRotator e il server remoto gestiscono la corsa da sé.
 
@@ -1570,11 +1583,13 @@ Prima di ogni trasmissione (macro, voce, TUNE, tastiera CW) la postazione chiede
 
 ### IAC in gruppo: più operatori, ognuno col suo nominativo
 
-Nell'IAC ogni nominativo lo usa solo il suo titolare. Un gruppo può operare dallo stesso PC e con un log solo: ogni operatore ha i suoi doppi, i suoi bonus, i suoi punti e i suoi file EDI. Con un nominativo di sezione (IQ) il log resta unico, con gli operatori nel campo operatori.
+Nell'IAC ogni nominativo lo usa solo il suo titolare. Un gruppo può operare con un log solo, dallo stesso PC o da più PC in rete: ogni operatore ha i suoi doppi, i suoi bonus, i suoi punti e i suoi file EDI. Con un nominativo di sezione (IQ) il log resta unico, con gli operatori nel campo operatori.
 
-**Gli operatori.** In **Impostazioni › Operatori, ognuno col suo nominativo…** premi **Aggiungi un operatore** e scrivi nominativo, locatore, watt, nome, e-mail, PClub (il codice della sezione ARI, 3 caratteri) e, se serve, la sottocategoria. Locatore e watt vuoti sono quelli del titolare del log. In cima ci sono le regole da sapere prima di cominciare.
+**Gli operatori.** In **Impostazioni › Operatori, ognuno col suo nominativo…** premi **Aggiungi un operatore** e scrivi nominativo, locatore, watt, nome, e-mail, PClub (il codice della sezione ARI, 3 caratteri) e, se serve, la sottocategoria. Locatore e watt vuoti sono quelli del titolare del log. In cima ci sono le regole da sapere prima di cominciare. Se correggi un nominativo cambia anche nei QSO che ha già fatto, qui e sulle altre postazioni. Un log nuovo lo comincia il titolare.
 
 **Cambiare operatore.** Clic sul nominativo accanto a **Operatore:**, sotto i campi, e scegli chi opera adesso; oppure scrivi **OPON** e Invio. Da lì nominativo, locatore e potenza sono i suoi nei messaggi, nei QSO e nel punteggio. Nel log la colonna **Operatore** dice di chi è ogni QSO. Riaprendo il log si riparte da chi operava.
+
+**Più PC in rete.** Ogni QSO resta di chi l'ha fatto. Ma **i dati degli operatori non passano in rete**: nominativo, locatore e il resto vanno scritti su ogni PC. Se arriva un QSO di un operatore che lì non c'è, nella riga **Operatore** compare **⚠ NOMINATIVO: da completare**: clic, controlla nominativo e locatore, poi **OK**. I suoi QSO non contano per gli altri; finché il locatore è vuoto i km si contano da quello del titolare. Se al posto del nominativo c'è «?», scrivi chi ha fatto quei QSO.
 
 **Copia dal log precedente.** Prepara un elenco, **non registra QSO**: il regolamento vuole che ogni operatore faccia davvero il suo.
 
@@ -1582,9 +1597,21 @@ Nell'IAC ogni nominativo lo usa solo il suo titolare. Un gruppo può operare dal
 - Un clic su una stazione, o **Alt+D** per la prima, mette nei campi il nominativo e il locatore, da confermare. La frequenza non cambia e non si trasmette niente.
 - Chiama la stazione e fai il QSO: entra nel log con Invio, con il suo rapporto e la sua ora. Poi la stazione sparisce dall'elenco.
 
-**Un EDI per operatore e per banda.** **File › Prepara i log EDI per l'invio…** li scrive tutti insieme; con **File di:** scegli di chi guardare il controllo. Ognuno manda i suoi. La sottocategoria (NEWBIE, PORTATILE) va nelle note del file. Se importi il file EDI di un operatore che nel log non c'è, entra nel gruppo coi suoi QSO.
+**Un EDI per operatore e per banda.** **File › Prepara i log EDI per l'invio…** li scrive tutti insieme; con **File di:** scegli di chi guardare il controllo. Ognuno manda i suoi. La sottocategoria (NEWBIE, PORTATILE) va nelle note del file. Se importi il file EDI, Cabrillo o ADIF di un operatore che nel log non c'è, entra nel gruppo coi suoi QSO; per Cabrillo e ADIF il programma chiede prima (**Aggiungi e importa**). Poi controlla i suoi dati fra gli operatori.
 
-**LoTW e QRZ** mandano solo i QSO dell'operatore di turno: per gli altri cambia operatore e ripeti l'invio.
+**Che cosa esce, e con quale nominativo.** Un QSO esce solo col nominativo di chi l'ha fatto. Dove il servizio tiene un nominativo solo, gli altri QSO restano fuori e un avviso dice quanti sono.
+
+| Uscita | QSO che partono | Nominativo |
+|---|---|---|
+| LoTW, e QRZ dalla finestra d'invio | quelli di chi opera adesso; per gli altri cambia operatore e ripeti | chi opera, con la sua Station Location e la sua chiave QRZ |
+| QRZ, mentre operi | quelli del titolare | titolare |
+| Club Log | quelli di un operatore solo | quello scritto in **Nominativo del log**; se è vuoto, il titolare |
+| QLog, ADIF, CSV, etichette QSL | tutti | ognuno il suo |
+| Vie d'invio UDP | tutti; se la via ha un **nominativo di stazione**, solo i suoi | ognuno il suo |
+| Cabrillo e riepilogo | quelli di chi opera adesso | chi opera |
+| EDI | tutti, un file per operatore e per banda | ognuno il suo |
+| Punteggio online | il punteggio di chi opera adesso | chi opera |
+| Copia nel log di stazione | quelli del nominativo di quel log | quello del log di stazione |
 
 > NOTA: Un avviso compare se il tuo nominativo ha /QRP, /P o /M, o se in gruppo sei in CW o in digitale: il regolamento li vieta, il programma non blocca. Mai due operatori in trasmissione insieme. La riga **Operatore** si spegne con **Operatori in gruppo** (capitolo 15).
 
@@ -1608,11 +1635,11 @@ Tutto in **Impostazioni › Rete…**; con OK i collegamenti ripartono.
 | WSJT-X ADIF | log di stazione che ricevono i QSO da WSJT-X (es. Log4OM sulla 2237), altre istanze di log | come il messaggio «Logged ADIF» di WSJT-X |
 | ADIF | log che accettano un QSO in ADIF via UDP | testo ADIF puro |
 
-Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve per un Award su HamAward, che vuole il nominativo della stazione speciale. Di serie ci sono due vie: HamConnect/N1MM e il log di stazione sulla 2237 (spenta).
+Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve per un Award su HamAward, che vuole il nominativo della stazione speciale. In gruppo nell'IAC invece la via manda solo i QSO di quel nominativo (capitolo 12). Di serie ci sono due vie: HamConnect/N1MM e il log di stazione sulla 2237 (spenta).
 
 > ATTENZIONE: Non mandare una via alla stessa porta su cui YA-CONTEST riceve da WSJT-X: due programmi sulla stessa macchina non possono ascoltare la stessa porta (salvo multicast). I QSO di YA-CONTEST che tornano indietro vengono comunque ignorati.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (di serie spento, porta 2237): le decodifiche compaiono nel Testo ricevuto, i QSO registrati da WSJT-X entrano da soli nel log («Registrato da …»), con il locatore decodificato se lo scambio non lo contiene; lo stesso QSO arrivato due volte si scarta. Il modo segue WSJT-X solo se la radio è in DATA o se non c'è il CAT; in CW, SSB e FM resta quello della radio. Nei contest senza fonia lo segue anche in SSB. Se il contest non ammette quel modo il QSO non entra nel log: resta in quello di WSJT-X, e un messaggio lo dice. Se la porta è già usata da un altro programma (JTAlert, GridTracker, un altro logger) usa l'**Indirizzo multicast** 224.0.0.1, lo stesso in WSJT-X (Impostazioni › Reporting › UDP Server): così ricevono tutti.
+**WSJT-X / JTDX / MSHV / NBMODES** (di serie spento, porta 2237): le decodifiche compaiono nel Testo ricevuto, i QSO registrati da WSJT-X entrano da soli nel log («Registrato da …»), con il locatore decodificato se lo scambio non lo contiene; lo stesso QSO arrivato due volte si scarta. Il modo segue WSJT-X solo se la radio è in DATA o se non c'è il CAT; in CW, SSB e FM resta quello della radio. Nei contest senza fonia lo segue anche in SSB. Senza CAT la banda la dice WSJT-X: 28,074 MHz sono i 10 metri, oppure i 144 MHz se nella **Tabella per banda…** c'è quel transverter e il contest è solo VHF. Se il contest non ammette quel modo il QSO non entra nel log: resta in quello di WSJT-X, e un messaggio lo dice. Se la porta è già usata da un altro programma (JTAlert, GridTracker, un altro logger) usa l'**Indirizzo multicast** 224.0.0.1, lo stesso in WSJT-X (Impostazioni › Reporting › UDP Server): così ricevono tutti.
 
 ### Punteggio online
 
@@ -1659,13 +1686,13 @@ Se la cartella manca, quando apri un contest nuovo una striscia gialla in alto l
 
 ### Club Log
 
-Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel contest **DXpedition**; con **Anche nei contest** in tutti i contest. Senza rete i QSO restano in coda e partono quando torna. Servono **E-mail**, **Password** (meglio la «Application Password» di Club Log), **Nominativo del log** (vuoto = quello della stazione) e la **Chiave API**, che Club Log dà su richiesta al suo helpdesk.
+Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel contest **DXpedition**; con **Anche nei contest** in tutti i contest. Senza rete i QSO restano in coda e partono quando torna. Servono **E-mail**, **Password** (meglio la «Application Password» di Club Log), **Nominativo del log** (vuoto = quello del contest aperto) e la **Chiave API**, che Club Log dà su richiesta al suo helpdesk.
 
-**File › Invia tutto il log a Club Log** manda tutto il log in un file: per il primo invio o dopo una lunga assenza di rete.
+**File › Invia tutto il log a Club Log** manda tutto il log in un file: per il primo invio o dopo una lunga assenza di rete. In gruppo nell'IAC partono solo i QSO di un nominativo (capitolo 12).
 
 ### QRZ.com
 
-**Cerca i nominativi su QRZ**: dopo una breve pausa di scrittura, sotto il campo compaiono nome, città, locatore, QSL manager e LoTW. Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. **Invia i QSO al logbook QRZ** (DXpedition, o anche nei contest) con la **Chiave API del logbook**, che si copia dalle impostazioni del logbook su qrz.com.
+**Cerca i nominativi su QRZ**: dopo una breve pausa di scrittura, sotto il campo compaiono nome, città, locatore, QSL manager e LoTW. Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. **Invia i QSO al logbook QRZ** (DXpedition, o anche nei contest) con la **Chiave API del logbook**, che si copia dalle impostazioni del logbook su qrz.com. In gruppo nell'IAC partono da soli solo i QSO del titolare (capitolo 12).
 
 > NOTA: Nei contest che vietano le banche dati di nominativi (WRTC) il check partial usa solo i nominativi già lavorati, l'N+1 e QRZ sono spenti.
 
@@ -1890,7 +1917,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Ritardo PTT → RTTY (ms) | 150 | 0–2000 |
 | Coda del PTT (ms) | 30 | 0–2000; si cambia per banda nella Tabella per banda |
 | Trasmissione letta dalla radio | accesa | chiede alla radio se sta trasmettendo, anche col PTT del microfono o il pedale; spegnila se la radio risulta sempre in trasmissione |
-| IC-9700: MAIN e SUB | acceso | log, numeri e rotore restano sul MAIN; spento, seguono il ricevitore scelto sulla radio |
+| IC-9700: MAIN e SUB | acceso | log, numeri e rotore restano sul MAIN (capitolo 10); spento, seguono il ricevitore scelto sulla radio |
 | Tempo massimo di trasmissione (s) | 120 | 0–3600; ferma messaggi e PTT del programma rimasti in aria. 0 = nessun limite, sotto i 15 vale 15 (capitolo 10) |
 | Porta PTT (DTR/RTS) | vuota | capitolo 10 |
 | Manipolazione CW | none | none, winkeyer, dtr, rts, audio, cat |
@@ -1933,7 +1960,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Canali dello skimmer audio | 8 | segnali decodificati insieme (1–16) |
 | SNR minimo dello skimmer audio (dB) | 10 | 4–30; più basso = più segnali deboli ma più errori |
 
-**Audio**: **Ingresso (dalla radio)** e **Uscita (verso la radio)**, di serie le schede predefinite. Poi la **riduzione del rumore in SSB** (RNNoise, spenta di serie), l'**Uscita per l'ascolto** (le cuffie o gli altoparlanti **del PC**: l'audio ripulito si sente solo lì, non dalla radio), la **Miscela** (70 %) e la **Riserva audio** (30 ms), il **Riascolto degli ultimi 30 secondi** (spento di serie) e il **Registratore dei QSO**: capitolo 9.
+**Audio**: **Ingresso (dalla radio)** e **Uscita (verso la radio)**, di serie le schede predefinite. Poi la **riduzione del rumore in SSB** (RNNoise, spenta di serie), l'**Uscita per l'ascolto** (le cuffie o gli altoparlanti **del PC**: l'audio ripulito si sente solo lì, non dalla radio; per il riascolto va scelta), la **Miscela** (70 %) e la **Riserva audio** (30 ms), il **Riascolto degli ultimi 30 secondi** (spento di serie) e il **Registratore dei QSO**: capitolo 9.
 
 **Schermo**: **Disegno software** per finestra nera, sfarfallio o blocchi con driver video vecchi; vale dal prossimo avvio.
 
@@ -2034,7 +2061,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | CW, SSB, RTTY, FT8, FT4, PSK | cambia modo |
 | BM | fa apparire o scomparire la band map (= Ctrl+A) |
-| RPT / NORPT | CQ automatico acceso / spento: con RPT acceso, in RUN, F1 (o Invio col campo vuoto) fa partire il CQ, che si ripete da solo dopo una pausa di 3 s dalla fine del messaggio; si ferma appena si scrive un nominativo, se cambi frequenza, con Esc, con un'altra macro, passando in S&P o con NORPT |
+| RPT / NORPT | CQ automatico acceso / spento: con RPT acceso, in RUN, F1 (o Invio col campo vuoto) fa partire il CQ, che si ripete da solo dopo una pausa di 3 s dalla fine del messaggio; si ferma appena si scrive un nominativo, se cambi frequenza, con Esc, con un'altra macro, passando in S&P, se il messaggio non parte o con NORPT |
 | RPTn | come RPT con una pausa di n secondi (es. RPT5), che resta come impostazione |
 | CWABBREV o CWA | numeri abbreviati nel progressivo CW, a ogni comando il passo successivo: nessuno → 0 = T → 0 = T e 9 = N |
 | NOCWABBREV o NOCWA | progressivo CW con le cifre (599 resta 5NN) |
@@ -2195,7 +2222,7 @@ Serve un account su on4kst.org (nominativo e password). Scrivili nella **Procedu
 - I **pulsanti dei messaggi pronti** (Sked ora, Ti chiamo, Aspetta, Grazie…) scrivono il testo nella riga: lo rileggi e lo mandi tu. Si cambiano in **Impostazioni…**, uno per riga, «scritta | testo», al massimo 12; nel testo valgono `{CALL}`, `{FREQ}`, `{MODE}`, `{TIME}` e `{TIME+10}`. Elenco vuoto = nessun pulsante.
 - In contest, se nel messaggio ci sono i dati del QSO (rapporto con numero o locatore) un avviso lo dice, perché molti regolamenti vietano di passarli in chat; per mandarlo serve un secondo Invio.
 - Se stai leggendo i messaggi vecchi l'elenco non si sposta: **↓ N nuovi** porta in fondo.
-- Quando qualcuno ti scrive, o la chat cade, compare una striscia gialla anche in YA-CONTEST: **Rispondi** (Alt+O) prepara la risposta.
+- Quando qualcuno ti scrive, o la chat cade, compare una striscia gialla anche in YA-CONTEST: **Rispondi** (Alt+O) prepara la risposta. Se nella casella c'è già un messaggio per un'altra stazione resta lì, e il modulo lo dice: mandalo o cancellalo, poi rispondi.
 
 > ATTENZIONE: Il modulo non scrive mai in chat da solo: ogni messaggio parte da te.
 

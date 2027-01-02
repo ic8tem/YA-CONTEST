@@ -71,14 +71,14 @@ public sealed partial class AppServices : IDisposable
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
     ClubLogClient? _clublog;
-    readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _clQueue = new();
+    readonly System.Collections.Concurrent.ConcurrentQueue<(Qso Q, StationInfo Me, string? Log)> _clQueue = new();
     CancellationTokenSource? _clCts;
     YaContest.Core.MultiOp.PeerLink? _link;
     string? _linkFile;
     public string MultiOpStatus => _link?.StatusText ?? "";
     QrzClient? _qrz;
     QrzLogbookClient? _qrzLog;
-    readonly System.Collections.Concurrent.ConcurrentQueue<Qso> _qrzQueue = new();
+    readonly System.Collections.Concurrent.ConcurrentQueue<(Qso Q, StationInfo Me, string? Log)> _qrzQueue = new();
     volatile string? _scoreXml;
     volatile N1mmRadioInfo _radioSnapshot = new();
     int _ticks;
@@ -2017,7 +2017,7 @@ public sealed partial class AppServices : IDisposable
             _clublog = new ClubLogClient
             {
                 Email = _s.ClubLogEmail, Password = _s.ClubLogPassword, ApiKey = _s.ClubLogApiKey, ProgramVersion = Version,
-                Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : _s.Station.Call).ToUpperInvariant(),
+                Callsign = ClubLogCall(_w.Session),
             };
             if (!_clublog.Configured) _w.Toast("Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)");
             _clCts = new CancellationTokenSource();
@@ -2129,8 +2129,8 @@ public sealed partial class AppServices : IDisposable
         {
             try
             {
-                if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var q)) { await Task.Delay(2000, ct); continue; }
-                var r = await cl.UploadQsoAsync(q, _s.Station, ct);
+                if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
+                var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, x.Log);
                 if (r.Status == ClubLogStatus.Ok) { _clQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
                 if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
                 Diagnostics.Write("Club Log", new Exception(r.Message));
@@ -2221,13 +2221,13 @@ public sealed partial class AppServices : IDisposable
     {
         if (_w.Session?.ReadOnly == true) return;
         try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
-        if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, _s.Station, ContestNameForUdp()));
+        if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, StationFor(_w.Session, q), ContestNameForUdp(), _w.Session.Engine.Group != null));
     }
     public void OnQsoDeleted(Qso q)
     {
         if (_w.Session?.ReadOnly == true) return;
         try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) _link?.ResetSerials(); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
-        if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, _s.Station, ContestNameForUdp()));
+        if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, StationFor(_w.Session, q), ContestNameForUdp()));
     }
 
     string ContestNameForUdp() => _w.Session == null || _w.Session.Def.IsStationLog ? "" : _w.Session.Def.Cabrillo.Length > 0 ? _w.Session.Def.Cabrillo : _w.Session.Def.Id;
@@ -2407,8 +2407,9 @@ public sealed partial class AppServices : IDisposable
         {
             try
             {
-                if (!_qrzQueue.TryPeek(out var q)) { await Task.Delay(2000, ct); continue; }
-                var r = await ql.InsertAsync(_s.Station, q, false, ct);
+                if (!_qrzQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
+                var q = x.Q;
+                var r = await ql.InsertAsync(x.Me, q, false, ct);
                 if (r.IsSuccess) { _qrzQueue.TryDequeue(out _); Ui(() => { if (_w.Session is { } ss && ss.Log.Contains(q)) ss.MarkSent("qrz", new[] { q }); }); await Task.Delay(500, ct); continue; }
                 if (r.Status == QrzLogbookStatus.Auth)
                 {
@@ -2455,15 +2456,19 @@ public sealed partial class AppServices : IDisposable
         var cl = _clublog ?? new ClubLogClient
         {
             Email = _s.ClubLogEmail, Password = _s.ClubLogPassword, ApiKey = _s.ClubLogApiKey, ProgramVersion = Version,
-            Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : _s.Station.Call).ToUpperInvariant(),
+            Callsign = ClubLogCall(s),
         };
         if (!cl.Configured) { _w.Toast("Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)"); return; }
         cl.Reset();
-        _w.Toast($"Club Log: invio di {s.Log.Count} QSO…");
-        var log = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
-        var r = await Task.Run(() => cl.UploadLogAsync(log, _s.Station));
+        var valid = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
+        bool group = s.Engine.Group != null; var call = ClubLogCall(s);
+        var share = YaContest.Core.Contest.OwnCalls.Share(s.Engine, valid, call); var log = share.Qsos;
+        if (group && log.Count == 0) { _w.Toast($"Club Log: nessun QSO da inviare per {call}, il nominativo del log su Club Log. {share.Left}"); return; }
+        _w.Toast($"Club Log: invio di {(group ? log.Count : s.Log.Count)} QSO…");
+        var me = group ? StationOf(s, call) : _s.Station;
+        var r = await Task.Run(() => cl.UploadLogAsync(log, me, default, group ? call : null));
         if (r.Status == ClubLogStatus.Ok) while (_clQueue.TryDequeue(out _)) { }
-        _w.Toast(r.Status == ClubLogStatus.Ok ? $"Club Log: {log.Count} QSO inviati" : r.Message);
+        _w.Toast(r.Status == ClubLogStatus.Ok ? $"Club Log: {log.Count} QSO inviati" + (group ? $" per {call}. {share.Left}".TrimEnd() : "") : r.Message);
     }
 
     VhfLinkHello VhfHello()
@@ -2512,16 +2517,21 @@ public sealed partial class AppServices : IDisposable
         if (_vhf != null && !q.IsDupe) Safe(() => { _vhfWorked.Sent(new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }); _vhf.SendQso(q.Call, VhfLoc(q), q.Band); });
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
-        if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
-        if (QrzLogActive && !q.IsDupe) _qrzQueue.Enqueue(q);
+        if (ClubLogActive && !q.IsDupe) EnqueueFor(_clQueue, _w.Session!, q, "Club Log", ClubLogCall(_w.Session));
+        if (QrzLogActive && !q.IsDupe) EnqueueFor(_qrzQueue, _w.Session!, q, "QRZ", _w.Session!.Engine.Group?.Owner ?? "");
         QLogOnQsoLogged(q);
         // i QSO via UDP passano dalle vie d'invio (il messaggio N1MM del QSO compreso: niente doppioni)
         try
         {
             if (_router != null && _w.Session != null)
-                _router.Logged(q, _s.Station, ContestNameForUdp(), new YaContest.Core.Export.AdifOptions { ContestId = ContestNameForUdp(), ProgramVersion = Version, StationLog = _w.Session.Def.IsStationLog });
+            {
+                bool group = _w.Session.Engine.Group != null; var me = StationFor(_w.Session, q);
+                _router.Logged(q, me, ContestNameForUdp(), QLogAdifOptions(), group);
+                if (group && !q.IsDupe) foreach (var v in _router.NotFor(me)) LeftOut($"Via «{v.Name}»", me.Call, v.StationCall.Trim().ToUpperInvariant());
+            }
         }
         catch (Exception ex) { Diagnostics.Write("Vie d'invio QSO", ex); }
+        SayLeftOut();
         UpdateScoreXml();
     }
 
@@ -2687,10 +2697,10 @@ public sealed partial class AppServices : IDisposable
                     await SaveText($"{name}.adi", "ADIF", "*.adi", AdifWriter.Write(_s.Station, s.AdifOptions(Version), log));
                     break;
                 case "csv":
-                    await SaveText($"{name}.csv", "CSV", "*.csv", CsvWriter.Write(log));
+                    await SaveText($"{name}.csv", "CSV", "*.csv", CsvWriter.Write(log, stationOf: s.Engine.Group == null ? null : s.Engine.OperatorOf));
                     break;
                 case "qsl":
-                    await SaveText($"{name}_QSL.csv", "Etichette QSL (CSV)", "*.csv", QslLabelWriter.WriteCsv(log, new QslLabelOptions()));
+                    await SaveText($"{name}_QSL.csv", "Etichette QSL (CSV)", "*.csv", QslLabelWriter.WriteCsv(log, new QslLabelOptions { StationOf = s.Engine.Group == null ? null : s.Engine.OperatorOf }));
                     break;
                 case "edi":
                 {
@@ -2737,6 +2747,7 @@ public sealed partial class AppServices : IDisposable
         sb.AppendLine($"QSO validi {r.Qsos}  doppi {r.Dupes}  QTC {r.Qtcs}");
         sb.AppendLine($"Punti {r.Points:N0}  Moltiplicatori {r.Mults:0.#}");
         foreach (var (k, v) in r.MultsById) sb.AppendLine($"  {k}: {v}");
+        if (YaContest.Core.Contest.OwnCalls.Share(s.Engine, s.Log, _s.Station.Call).Left is { Length: > 0 } left) sb.AppendLine(left);
         if (r.OdxKm > 0) sb.AppendLine($"ODX {r.OdxCall} {r.OdxKm} km");
         if (_s.CategoryCheck && !s.Def.IsStationLog && CategoryReportFor(s) is { Current.Outside: > 0 } cr)
         {

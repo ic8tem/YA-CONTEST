@@ -241,8 +241,9 @@ public sealed class ContestSession
     // ------------------------------------------------------------------ QSO già inviati a LoTW e QRZ
     readonly Dictionary<string, HashSet<string>> _sent = new();
     HashSet<string> Sent(string service) { if (!_sent.TryGetValue(service, out var h)) _sent[service] = h = new(); return h; }
-    /// <summary>La chiave cambia se si corregge nominativo, ora, banda o modo: il QSO torna da inviare.</summary>
-    static string SentKey(Qso q) => $"{q.Call}|{q.TimeUtc:yyyyMMddHHmm}|{q.Band}|{q.Mode}";
+    /// <summary>La chiave cambia se si corregge nominativo, ora, banda o modo: il QSO torna da inviare.
+    /// In un gruppo conta anche chi l'ha fatto: due operatori possono fare la stessa stazione nello stesso minuto.</summary>
+    string SentKey(Qso q) => $"{q.Call}|{q.TimeUtc:yyyyMMddHHmm}|{q.Band}|{q.Mode}" + (Engine.Group is { } g && Engine.OperatorOf(q) is var op && op != g.Owner ? "|" + op : "");
     public bool IsSent(string service, Qso q) => _sent.TryGetValue(service, out var h) && h.Contains(SentKey(q));
     public void MarkSent(string service, IEnumerable<Qso> qsos)
     {
@@ -300,13 +301,14 @@ public sealed class ContestSession
     };
 
     /// <summary>Copia i QSO di un contest in questo log di stazione; quelli già presenti (stesso nominativo, minuto, banda e modo) si saltano.
+    /// Da un log di gruppo si copiano solo quelli fatti col nominativo di questo log: da qui escono tutti sotto quello.
     /// Restituisce quanti ne ha aggiunti.</summary>
     public int CopyFromContest(ContestSession from)
     {
         if (Refuse()) return 0;
         var known = Log.Select(SentKey).ToHashSet();
         var add = new List<Qso>(); var src = new List<Qso>();
-        foreach (var q in from.Log.Where(q => q.Counts).OrderBy(q => q.TimeUtc))
+        foreach (var q in YaContest.Core.Contest.OwnCalls.Share(from.Engine, from.Log.Where(q => q.Counts), Me.Call).Qsos.OrderBy(q => q.TimeUtc))
         {
             if (!known.Add(SentKey(q))) continue;
             var loc = q.RcvdExch.FirstOrDefault(x => x.Length >= 4 && Locator.IsValid(x)) ?? "";

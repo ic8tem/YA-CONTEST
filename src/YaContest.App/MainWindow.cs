@@ -1055,8 +1055,11 @@ public sealed partial class MainWindow : Window
         if (busy) { Toast("Il log di stazione è aperto in un'altra copia di YA-CONTEST: chiudila e riprova"); return; }
         try
         {
-            int n = new ContestSession(def, _s.Station, _cty, StationLogFile).CopyFromContest(_session), all = _session.Log.Count(q => q.Counts);
-            Toast($"Nel log di stazione: {n} QSO aggiunti" + (all > n ? $", {all - n} c'erano già" : ""));
+            var st = _s.Station;
+            if (_session.Engine.Group != null) { st = new StationInfo(); _s.HeaderFor(def.Id).ApplyTo(st, _s.GeneralStation()); }   // il nominativo del log di stazione, non quello di turno
+            var share = OwnCalls.Share(_session.Engine, _session.Log.Where(q => q.Counts), st.Call);
+            int n = new ContestSession(def, st, _cty, StationLogFile).CopyFromContest(_session), all = share.Qsos.Count;
+            Toast($"Nel log di stazione: {n} QSO aggiunti" + (all > n ? $", {all - n} c'erano già" : "") + (share.Left.Length > 0 ? ". " + share.Left : ""));
         }
         catch (Exception ex) { Diagnostics.Write("Log di stazione", ex); Toast("Copia non riuscita: " + ErrorText.Of(ex)); }
     }

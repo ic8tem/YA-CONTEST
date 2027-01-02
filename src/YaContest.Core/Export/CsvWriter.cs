@@ -24,7 +24,8 @@ public static class CsvWriter
         return v;
     }
 
-    public static string Write(IEnumerable<Qso> log, bool decimalComma = true)
+    /// <param name="stationOf">Log di un gruppo: chi ha fatto il QSO, per le colonne Operatore e Stazione.</param>
+    public static string Write(IEnumerable<Qso> log, bool decimalComma = true, Func<Qso, string>? stationOf = null)
     {
         var nf = (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
         if (decimalComma) nf.NumberDecimalSeparator = ",";
@@ -34,6 +35,7 @@ public static class CsvWriter
         foreach (var q in log.OrderBy(q => q.TimeUtc).ThenBy(q => q.Id))
         {
             i++;
+            var own = stationOf?.Invoke(q);
             var cells = new[]
             {
                 i.ToString(CultureInfo.InvariantCulture), q.TimeUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
@@ -42,7 +44,7 @@ public static class CsvWriter
                 q.RcvdRst, string.Join(" ", q.RcvdExch), q.Points.ToString(CultureInfo.InvariantCulture), q.XQso ? "X" : q.IsDupe ? "D" : "",
                 string.Join(" ", q.NewMults), q.Country, q.Continent, q.CqZone > 0 ? q.CqZone.ToString(CultureInfo.InvariantCulture) : "",
                 q.ItuZone > 0 ? q.ItuZone.ToString(CultureInfo.InvariantCulture) : "", q.DistanceKm > 0 ? q.DistanceKm.ToString(CultureInfo.InvariantCulture) : "",
-                q.Operator, q.Radio.ToString(CultureInfo.InvariantCulture), q.IsRun ? "R" : "S", q.Station, q.Comment,
+                own ?? q.Operator, q.Radio.ToString(CultureInfo.InvariantCulture), q.IsRun ? "R" : "S", own ?? q.Station, q.Comment,
             };
             sb.Append(string.Join(";", cells.Select(Escape))).Append("\r\n");
         }

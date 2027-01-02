@@ -38,20 +38,24 @@ public sealed partial class AppServices
         catch { return null; }
     }
 
-    AdifOptions QLogAdifOptions() => new() { ContestId = ContestNameForUdp(), ProgramVersion = Version, StationLog = _w.Session?.Def.IsStationLog == true };
+    AdifOptions QLogAdifOptions() => new() { ContestId = ContestNameForUdp(), ProgramVersion = Version, StationLog = _w.Session?.Def.IsStationLog == true, StationOf = _w.Session?.AdifOptions(Version).StationOf };
 
     /// <summary>Invio in sottofondo; gli errori si mostrano una volta (finché non cambia il messaggio o non si torna a scrivere).</summary>
     async Task<QLogResult?> SendToQLogAsync(IReadOnlyList<Qso> qsos, bool quiet)
     {
         if (qsos.Count == 0) return null;
         var sender = QLogSenderNow();
-        var me = _s.Station.Copy();
         var o = QLogAdifOptions();
-        var myDxcc = DxccNumber(me.Call);
+        // QLog tiene QSO di più nominativi: in un gruppo ognuno va col suo. I dati si fissano adesso: fra poco può operare un altro
+        var s = _w.Session; bool group = s?.Engine.Group != null;
+        var own = _s.Station.Copy(); var me = qsos.ToDictionary(q => q, q => group ? s!.Engine.OperatorOf(q) : "");
+        var st = me.Values.Distinct().ToDictionary(c => c, c => group ? StationOf(s!, c) : own);
+        if (group) o.StationOf = q => (st[me[q]].Call, st[me[q]].Locator);
+        var dxcc = st.ToDictionary(x => x.Key, x => DxccNumber(x.Value.Call));
         await _qlogGate.WaitAsync();
         try
         {
-            var r = await Task.Run(() => sender.Send(qsos, me, o, QLogDxccOf, myDxcc));
+            var r = await Task.Run(() => sender.Send(qsos, q => (st[me[q]], dxcc[me[q]]), o, QLogDxccOf, group));
             _qlogLastError = "";
             return r;
         }

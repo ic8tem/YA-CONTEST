@@ -202,6 +202,6 @@ public class AllowedHoursTests
         Assert.DoesNotContain(terza.Hints, h => h.Contains("già valida"));
         Assert.False(R(log, 200).Current!.Extra);                          // più lunga delle altre: prende il posto della più corta
         Assert.False(R(log.Take(2).ToList(), 100).Current!.Extra);         // la seconda è ammessa
-        Assert.False(R(log, 130).Current!.Extra);                          // ancora troppo corta
+        Assert.True(R(log, 130).Current!.Extra);                           // «oltre le pause ammesse» anche se è ancora corta, come nella 0.9.12 (PauseGuardTests)
     }
 }

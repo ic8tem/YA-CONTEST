@@ -137,6 +137,12 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool So2rSendBand { get; set; }
     /// <summary>SO2R: seconda radio, di serie spenta.</summary>
     public YaContest.Core.So2r.SecondRadio Radio2 { get; set; } = new();
+    /// <summary>Antenne banda per banda, di serie spente. Il numero d'uscita va in RadioInfo e, con AntennaAux, su AUX1/AUX2 al posto del codice di banda.</summary>
+    public bool AntennasOn { get; set; }
+    public List<AntennaRow>? Antennas { get; set; }
+    public bool AntennaAux { get; set; }
+    /// <summary>Ultima antenna scelta su ogni banda («1|20» = radio 1, 20 m).</summary>
+    public Dictionary<string, string>? AntennaLast { get; set; }
     public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;

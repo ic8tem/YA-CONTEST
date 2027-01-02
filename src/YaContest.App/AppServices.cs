@@ -129,6 +129,7 @@ public sealed partial class AppServices : IDisposable
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
         StartGuard();
+        StartAntennas();
         StartRadio();
         StartDenoise();
         StartAmp();
@@ -2259,6 +2260,7 @@ public sealed partial class AppServices : IDisposable
         if (PaperNoTx(tx)) return false;
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
+        await AntennaReadyAsync().ConfigureAwait(false);
         StopReplay();   // avviato mentre il messaggio aspettava il permesso
         try { if (await If12BeforeTxAsync().ConfigureAwait(false)) return true; }
         catch (Exception) { TxDone(); throw; }
@@ -2306,6 +2308,7 @@ public sealed partial class AppServices : IDisposable
         }
         if (BandTell.Flush()) await Task.Delay(30).ConfigureAwait(false);   // relè di antenne e transverter
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
+        if (await AntennaBeforeTxAsync().ConfigureAwait(false) is { } ant) { Ui(() => _w.Toast("Non trasmesso: " + ant)); tx?.Fail(ant); return false; }
         _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
         _txLimit.Touch(DateTime.UtcNow);
         var l = _link;
@@ -2324,8 +2327,10 @@ public sealed partial class AppServices : IDisposable
     void SetAmpTx(bool tx)
     {
         _txOn = tx;   // stato di trasmissione (RadioInfo UDP, band map ferma)
+        if (tx) _ant?.Lock();
         try { if (_ampGuard != null) _ampGuard.SetTransmitting(tx); else _amp?.SetTransmitting(tx); } catch { }
         So2rSetTransmitting(tx);
+        if (!tx) _ant?.Release();
     }
 
     // ------------------------------------------------------------------ eco del testo trasmesso

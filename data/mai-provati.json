@@ -53,6 +53,7 @@
     { "id": "rotore-giro-ascolto", "gruppo": "Rotori", "nome": "Rotore: giro d'ascolto fra un CQ e l'altro", "stato": "mai provato", "controlla": "Guarda che l'antenna non si muova mai mentre trasmetti e che STOP chiuda il giro.", "fonte": "stato del progetto, versione 0.9.5" },
 
     { "id": "so2r-otrsp", "gruppo": "SO2R e rete", "nome": "Commutatore SO2R (OTRSP)", "stato": "mai provato", "controlla": "Con «Prova manuale…» guarda che TX1/TX2 e RX1/RX2 muovano i relè giusti, prima di collegare le radio.", "fonte": "manuale, SO2R" },
+    { "id": "so2r-antenne", "gruppo": "SO2R e rete", "nome": "Numero dell'antenna al commutatore SO2R (AUX)", "stato": "mai provato", "controlla": "Senza trasmettere, cambia banda e antenna e guarda che il commutatore d'antenna vada sull'uscita scritta nella tabella.", "fonte": "AppServices.Antennas.cs" },
     { "id": "multi-op", "gruppo": "SO2R e rete", "nome": "Multi-operatore con più PC in rete", "stato": "mai provato", "controlla": "Prima del contest collega tutti i PC, fai qualche QSO su ognuno e guarda che compaiano ovunque; poi stacca un cavo e riattaccalo.", "fonte": "manuale, Multi-operatore" },
 
     { "id": "qlog", "gruppo": "Altri programmi e sistemi", "nome": "Invio dei QSO a QLog", "stato": "mai provato", "controlla": "Fai una copia di qlog.db, manda un QSO solo e guarda come compare in QLog.", "fonte": "stato del progetto, QLog" },

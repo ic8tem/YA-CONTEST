@@ -10,7 +10,7 @@ public class EntrySlotTests
 {
     /// <summary>Campi comuni alle due righe: finestra, barre, pannelli, log, avvisi.</summary>
     const string Common = """
-        _afterGuide _altCombo _ampStatus _askedLoc _autoRotTimer _backup _bandBar _bandBarFor _bandNote _bandPanel _bandSeen _bandText _bandTold
+        _afterGuide _altCombo _ampStatus _antBtn _antShown _antText _askedLoc _autoRotTimer _backup _bandBar _bandBarFor _bandNote _bandPanel _bandSeen _bandText _bandTold
         _bandmapColWidth _bandmapHidden _bandsOpen _bkBar _bkNever _bkText _cabWin _catAsking _catShown _catText _catWin _check _clock _closeAsking _closeOk
         _copyFrom _copyOn _cqNo _cqWhy _cty _defs _digital _doubtTimer _ediWin _endNote _esmBtn _esmRun _filterStatus _fitQueued _fitStrip _fk _fkeys _freq
         _grid _groupBar _groupDrawn _guide _guideWaiting _heardStatus _heardWin _holds _joinDlg _layout _line _lists _locAsking _logBox _logLock _main _map

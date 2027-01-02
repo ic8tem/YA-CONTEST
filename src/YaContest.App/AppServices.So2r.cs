@@ -45,6 +45,7 @@ public sealed partial class AppServices
                 d.SetTx(So2rTxRadio);
                 d.SetRx(So2rFocusRadio, So2rHeadphones(_s.So2rHeadphones));
                 So2rBand2Again();
+                _ant?.Resend();
                 Ui(() => _w.Toast(known ? $"SO2R: {d.Name}{(d.Firmware.Length > 0 ? " (firmware " + d.Firmware + ")" : "")} pronto"
                                         : "SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque"));
             }
@@ -92,11 +93,12 @@ public sealed partial class AppServices
     /// <param name="silent">La radio non la ridirà (transverter con la stessa IF). Una banda cambiata in trasmissione va comunque al dispositivo alla fine.</param>
     void So2rFrequency(double khz, bool silent = false)
     {
+        AntennaBand(1, khz);
         var d = _otrsp;
         _so2rLate = d is { Transmitting: true } ? khz : 0;
         if (d == null || !_s.So2rSendBand || d.Transmitting || khz <= 0) return;
         if (_so2rBandKhz > 0 && Otrsp.BandStartMHz(_so2rBandKhz) == Otrsp.BandStartMHz(khz)) return;
         _so2rBandKhz = khz;
-        try { d.SetBand(1, khz); d.SetAux(1, Otrsp.YaesuBcd(khz)); } catch (Exception ex) { Diagnostics.Write("SO2R", ex); }
+        try { d.SetBand(1, khz); if (!AntennaOnAux) d.SetAux(1, Otrsp.YaesuBcd(khz)); } catch (Exception ex) { Diagnostics.Write("SO2R", ex); }
     }
 }

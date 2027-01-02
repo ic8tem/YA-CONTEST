@@ -82,6 +82,7 @@ public sealed partial class AppServices
             FunctionKeyCaption = _w.LastFKeyCaption,
             RadioName = rig?.Name ?? "",
             Rotors = RotorNow?.Name ?? "",
+            Antenna = _ant?.Output(ActiveRadioNr) ?? 0,
             IsConnected = connected,
         };
     }

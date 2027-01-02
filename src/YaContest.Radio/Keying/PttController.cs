@@ -102,7 +102,7 @@ public sealed class PttController : IDisposable
                     // non resta un "utente" fantasma; e se il comando può essere arrivato lo stesso, si rilascia
                     _users--; err = ex.GetBaseException(); no = err.Message;
                     // (su una linea solo se la porta c'è: se manca, la linea non si è alzata)
-                    if (stuck || (live || Method != PttMethod.Cat && _port!.IsOpen) && !SaidNo(err)) Retry.Request();
+                    if (stuck || (live || Method is (PttMethod.Dtr or PttMethod.Rts) && _port!.IsOpen) && !SaidNo(err)) Retry.Request();
                 }
             }
         }

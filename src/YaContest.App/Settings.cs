@@ -543,6 +543,12 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
     public int VoiceCompDb { get; set; } = 3;          // 0 = spento, 3..13 dB
     public int VoiceLeadMs { get; set; } = 100;        // attesa tra PTT e voce (0–300 ms)
+    /// <summary>Con {NR} nel testo di un messaggio vocale il programma dice il progressivo; spento = {NR} non fa niente, come prima.</summary>
+    public bool VoiceNumber { get; set; } = true;
+    public bool VoiceGuideOn { get; set; } = true;     // «Registra la voce…» nel menu e nella finestra delle macro
+    public string VoiceMicIn { get; set; } = "";       // microfono per registrare la voce ("" = predefinito)
+    public bool VoiceDenoise { get; set; } = true;     // registrando si toglie anche il rumore di fondo
+    public string VoiceGuideAt { get; set; } = "";     // a quale voce si era arrivati
     // Audio di trasmissione e PTT tramite TCI (SunSDR / ExpertSDR) invece di scheda audio e porta
     public bool TxAudioTci { get; set; }
     public string TciAddress { get; set; } = "127.0.0.1:40001";

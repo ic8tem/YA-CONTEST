@@ -1134,7 +1134,7 @@ public sealed partial class MacroDialog : FormDialog
     /// <param name="group">CW, RTTY o SSB: la finestra si apre su quel tasto (tasto destro sul pulsante della macro).</param>
     /// <param name="run">Falso: sulla versione S&amp;P di quel tasto.</param>
     /// <param name="from">Serie da cui si comincia; quella del contest e quella dell'operatore sono quelle in uso.</param>
-    public MacroDialog(Settings s, string? group = null, int key = 0, bool run = true, MessageSource from = MessageSource.General) : base("Macro e messaggi vocali", 1000, 800)
+    public MacroDialog(Settings s, string? group = null, int key = 0, bool run = true, MessageSource from = MessageSource.General) : base("Macro e messaggi vocali", 1100, 800)
     {
         _s = s;
         _gen = new(s.Macros); _genVoice = new(s.Voice); _store = s.Messages.Clone();
@@ -1182,6 +1182,7 @@ public sealed partial class MacroDialog : FormDialog
             ToolTip.SetTip(log, "{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)");
             log.IsCheckedChanged += (_, _) => txt.Text = MacroActions.SetLog(txt.Text, log.IsChecked == true);
             txt.TextChanged += (_, _) => log.IsChecked = MacroActions.HasLog(txt.Text);
+            var num = NumberBox(txt);
             var browse = new Button { Content = "…" };
             ToolTip.SetTip(browse, "Scegli il file WAV");
             browse.Click += async (_, _) =>
@@ -1209,7 +1210,7 @@ public sealed partial class MacroDialog : FormDialog
             var stop = new Button { Content = "■" };
             ToolTip.SetTip(stop, "Ferma l'ascolto");
             stop.Click += (_, _) => AppServices.StopPreview();
-            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp); p.Children.Add(log);
+            p.Children.Add(lab); p.Children.Add(txt); p.Children.Add(wav); p.Children.Add(browse); p.Children.Add(play); p.Children.Add(stop); p.Children.Add(comp); p.Children.Add(num); p.Children.Add(log);
             _v[id] = (lab, txt, wav, comp);
             Row(pre.Length > 0 ? $"SSB S&P F{i}" : i == EsmFlow.LocKey ? "SSB ESM: manca il locatore" : $"SSB F{i}", p);
         }
@@ -1223,6 +1224,7 @@ public sealed partial class MacroDialog : FormDialog
         vrow.Children.Add(vtext);
         vrow.Children.Add(openVoice);
         Row("Voce composta", vrow);
+        VoiceRows();
         Closed += (_, _) => AppServices.StopPreview();
         SeriesBar(from);
 
@@ -1239,6 +1241,7 @@ public sealed partial class MacroDialog : FormDialog
         if (_live != null) _s.RttyLiveTyping = _live.IsChecked == true;
         if (_autoCrLf != null) _s.RttyAutoCrLf = _autoCrLf.IsChecked == true;
         _s.VoiceVolume = (int)_vol.Value; _s.VoiceFilter = Math.Max(0, _filter.SelectedIndex); _s.VoiceCompDb = CompDb(_compDb.SelectedIndex); _s.VoiceLeadMs = (int)(_lead.Value ?? 100);
+        ApplyVoiceRows();
         _s.Save();
     }
 }
@@ -2069,12 +2072,16 @@ public sealed class MacroPopup : Window
             DockPanel.SetDock(btns, Dock.Right); row.Children.Add(btns); row.Children.Add(wav);
             var log = new CheckBox { IsChecked = MacroActions.HasLog(v.Text), Content = "Registra anche il QSO ({LOG})" };
             ToolTip.SetTip(log, "{LOG}: il tasto manda il messaggio e registra il QSO (anche senza file WAV, se il saluto lo dici a voce)");
-            sp.Children.Add(lab); sp.Children.Add(row); sp.Children.Add(log);
+            var num = new CheckBox { IsChecked = YaContest.Core.Audio.SpokenNumber.Has(v.Text), Content = "Dopo il file dice il progressivo ({NR})", IsVisible = s.VoiceNumber };
+            ToolTip.SetTip(num, MacroDialog.NumberTip);
+            sp.Children.Add(lab); sp.Children.Add(row); sp.Children.Add(num); sp.Children.Add(log);
             Closed += (_, _) => AppServices.StopPreview();
             save = () =>
             {
-                var m = new VoiceMessage { Label = lab.Text ?? "", Text = MacroActions.SetLog(v.Text, log.IsChecked == true), WavPath = wav.Text ?? "", Composed = v.Composed };
-                if (fresh && m.WavPath.Trim().Length == 0 && MacroActions.HasLog(m.Text) == MacroActions.HasLog(v.Text)) m = new VoiceMessage();   // non è cambiato niente
+                var text = s.VoiceNumber ? YaContest.Core.Audio.SpokenNumber.Set(v.Text, num.IsChecked == true) : v.Text;
+                bool sameNumber = YaContest.Core.Audio.SpokenNumber.Has(text) == YaContest.Core.Audio.SpokenNumber.Has(v.Text);
+                var m = new VoiceMessage { Label = lab.Text ?? "", Text = MacroActions.SetLog(text, log.IsChecked == true), WavPath = wav.Text ?? "", Composed = v.Composed };
+                if (fresh && m.WavPath.Trim().Length == 0 && sameNumber && MacroActions.HasLog(m.Text) == MacroActions.HasLog(v.Text)) m = new VoiceMessage();   // non è cambiato niente
                 s.SetVoice(from, pre + id, m);
             };
         }

@@ -87,6 +87,17 @@ public sealed class Denoiser : IDisposable
         fixed (float* i = input) fixed (float* o = output) Native.yadn_process(H, i, o, n);
     }
 
+    /// <summary>Un pezzo intero a 48 kHz ripulito, della stessa lunghezza e senza il ritardo della libreria.</summary>
+    public static float[] Clean(float[] x, int mixPercent)
+    {
+        const int delay = 959, frame = 480;
+        var i = new float[(x.Length + delay + frame - 1) / frame * frame]; x.CopyTo(i, 0);
+        var o = new float[i.Length];
+        using var d = new Denoiser { Active = true, MixPercent = mixPercent };
+        d.Process(i, o, i.Length);
+        return o[delay..(delay + x.Length)];
+    }
+
     public DenoiserStats Stats { get { Native.yadn_stats(H, out var s); return s; } }
 
     public static IReadOnlyList<string> CaptureDevices() => Names(false);

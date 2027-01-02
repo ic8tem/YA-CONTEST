@@ -13,7 +13,7 @@ namespace YaContest.App;
 public sealed class MacroCheckWindow : Window
 {
     readonly Settings _s;
-    readonly bool _askLoc;
+    readonly bool _askLoc, _number;
     readonly Func<Mode, string, string> _expand;
     readonly Func<Mode, string> _exchange;
     readonly Dictionary<string, TextBox> _t = new();
@@ -31,10 +31,11 @@ public sealed class MacroCheckWindow : Window
 
     /// <param name="modes">Gruppi del contest: CW, SSB, RTTY.</param>
     /// <param name="askLoc">Contest col locatore, con «Manca un pezzo» acceso: anche il messaggio «LOC?» dell'ESM.</param>
+    /// <param name="number">In fonia il contest manda un progressivo.</param>
     /// <param name="expand">Il messaggio come va in onda, con un nominativo di esempio e il numero 1.</param>
-    public MacroCheckWindow(Settings s, string contest, IReadOnlyList<string> modes, string current, bool askLoc, Func<Mode, string, string> expand, Func<Mode, string> exchange)
+    public MacroCheckWindow(Settings s, string contest, IReadOnlyList<string> modes, string current, bool askLoc, Func<Mode, string, string> expand, Func<Mode, string> exchange, bool number = true)
     {
-        _s = s; _askLoc = askLoc; _expand = expand; _exchange = exchange;
+        _s = s; _askLoc = askLoc; _number = number; _expand = expand; _exchange = exchange;
         Title = "Controlla i messaggi"; Width = 900; Height = 700; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var head = new StackPanel { Spacing = 4, Margin = new Thickness(16, 14, 16, 4) };
@@ -90,6 +91,8 @@ public sealed class MacroCheckWindow : Window
         MacroProblem.ExchangeMissing => "Manca lo scambio: scrivi {EXCH}",
         MacroProblem.UnknownCommand => "Comando tra graffe non riconosciuto",
         MacroProblem.FileMissing => "Il file WAV non c'è più",
+        MacroProblem.LettersMissing => "Mancano registrazioni di lettere o cifre: il messaggio non parte",
+        MacroProblem.NumberNotSent => "Dice il progressivo, ma questo contest non lo manda: il messaggio non parte",
         _ => "",
     };
 
@@ -141,6 +144,14 @@ public sealed class MacroCheckWindow : Window
         return sp;
     }
 
+    /// <summary>La lettera si sente: c'è nella voce di tutti, o l'operatore ha registrato tutte quelle che servono (le cifre per il numero, tutte per un nominativo).</summary>
+    bool HasLetter(char c)
+    {
+        static bool In(string dir, char x) => File.Exists(Path.Combine(dir, YaContest.Core.Audio.VoiceLetters.FileName(x)));
+        var own = _s.VoiceFolderNow;
+        return In(AppServices.VoiceDir, c) || own.Length > 0 && YaContest.Core.Audio.VoiceLetters.All.Where(x => !char.IsDigit(c) || char.IsDigit(x)).All(x => In(own, x));
+    }
+
     Control VoicePage()
     {
         var g = Table("40,110,1.4*,Auto,1.2*");
@@ -154,7 +165,10 @@ public sealed class MacroCheckWindow : Window
             var name = Ui.Text(file.Length > 0 ? Path.GetFileName(file) : v.Composed ? "voce composta" : i == EsmFlow.LocKey ? "— (lo chiedi tu a voce)" : "—", 13, false, file.Length > 0 || v.Composed ? "YaText" : "YaMuted");
             name.TextTrimming = TextTrimming.CharacterEllipsis; Put(g, row, 2, name);
             var p = MacroCheck.Voice(file, f => File.Exists(Settings.WavFile(f)));
-            if (file.Length > 0 && p == MacroProblem.None)
+            bool whole = p == MacroProblem.None;
+            if (whole) p = MacroCheck.Spoken(_s.VoiceNumber ? v.Text : "", v.Composed, _number, HasLetter);
+            if (_s.VoiceNumber && YaContest.Core.Audio.SpokenNumber.Has(v.Text)) name.Text = (name.Text is "—" or null ? "" : name.Text + " + ") + "progressivo";
+            if (file.Length > 0 && whole)
             {
                 var play = new Button { Content = "▶" };
                 ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT");

@@ -10,6 +10,7 @@ using Xunit;
 using YaContest.App;
 using YaContest.Core.Contest;
 using YaContest.Core.Data;
+using YaContest.Core.Model;
 using YaContest.Core.MultiOp;
 using YaContest.Core.Update;
 

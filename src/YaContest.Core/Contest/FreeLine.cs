@@ -228,7 +228,7 @@ public static class FreeLine
                 int free = Enumerable.Range(0, f.Count).Count(i => (Numeric(f[i]) || f[i].List != null && nums.Any(p => Fit(i, p.Value, f, c) >= 2)) && !c.ByHand(i));
                 if (free == 0 && !f.Any(Numeric)) free = Enumerable.Range(0, f.Count).Count(i => nums.Any(p => Fit(i, p.Value, f, c) > 0) && !c.ByHand(i));
                 bool full = nums.Count > free;
-                if (c.ByHand(rst)) { if (free == 0) foreach (var p in like) p.Note = $"rapporto o {NumberName(f)}? I campi sono già scritti"; }
+                if (c.ByHand(rst)) { if (free == 0) foreach (var p in like) p.Note = $"è il rapporto o {NumberName(f)}? I campi sono già scritti"; }
                 else if (likely.Count > 0 && likely[0].Value is "59" or "599") Put(pieces, likely[0], rst, likely[0].Value);
                 else if (likely.FirstOrDefault(p => p.Value is "59" or "599") is { } def)
                     foreach (var p in new[] { likely[0], def }) p.Note = $"il rapporto è questo? Scrivi {p.Value}R";
@@ -236,7 +236,7 @@ public static class FreeLine
                 {
                     var p = likely.FirstOrDefault() ?? like[0];
                     Put(pieces, p, rst, p.Value);
-                    if (like.Count > 1 || likely.Count == 0) { p.Doubt = true; p.Note = $"o è il {NumberName(f)}?"; }
+                    if (like.Count > 1 || likely.Count == 0) { p.Doubt = true; p.Note = $"o è {NumberName(f)}?"; }
                 }
                 else foreach (var p in likely) { p.Doubt = true; }   // è il numero, se non c'è altro: si dice sotto
             }
@@ -265,7 +265,7 @@ public static class FreeLine
         }
     }
 
-    static string NumberName(IReadOnlyList<ExchangeField> f) => f.FirstOrDefault(Numeric) is { } n ? n.Kind is "cqzone" or "ituzone" ? "zona" : "numero" : "numero";
+    static string NumberName(IReadOnlyList<ExchangeField> f) => f.FirstOrDefault(Numeric) is { } n ? n.Kind is "cqzone" or "ituzone" ? "la zona" : "il numero" : "il numero";
 
     // ------------------------------------------------------------------ sigle, nomi, IOTA, potenza
     static void Words(List<LinePiece> pieces, IReadOnlyList<ExchangeField> f, LineContext c)

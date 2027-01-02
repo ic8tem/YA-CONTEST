@@ -25,6 +25,11 @@ public sealed class ContestDefinition
     public string RulesVersion { get; set; } = "";
     /// <summary>Regola della data, testo libero per il calendario (es. "ultimo weekend completo di novembre").</summary>
     public string When { get; set; } = "";
+    /// <summary>Perché il contest non si propone più (nessuna classifica da più di 3 anni); vuoto = si propone. La definizione resta:
+    /// i log già fatti si aprono, si contano e si importano come prima.</summary>
+    public string Retired { get; set; } = "";
+    /// <summary>I contest da proporre per un log nuovo.</summary>
+    public static List<ContestDefinition> Offered(IEnumerable<ContestDefinition> all) => all.Where(d => d.Retired.Length == 0).ToList();
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
 

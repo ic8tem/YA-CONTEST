@@ -6,6 +6,7 @@
  "rulesUrl": "http://www.ev5agb.com/contest/agb_nysb.htm",
  "rulesVersion": "Regolamento senza anno (con le categorie FT8 e FT4 aggiunte nel 2020), ultimo pubblicato dal club su ev5agb.com · verificato sul regolamento ufficiale il 2027-01-02 · resta incerto: se la gara si fa ancora (nessuna classifica dopo il 1° gennaio 2022), il nome Cabrillo (il regolamento non lo scrive), la scadenza (3 settimane nella pagina in inglese, un mese in quella in russo)",
  "when": "1° gennaio, 00:00–01:00 UTC",
+ "retired": "nessuna classifica da più di 3 anni: l'ultima è del 1° gennaio 2022 (http://www.ev5agb.com/contest/contests_res.htm, letto il 2027-01-02)",
  "modes": [
   "CW",
   "SSB",

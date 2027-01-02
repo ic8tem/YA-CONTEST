@@ -86,7 +86,8 @@ public sealed class UpdateInstallTests : IDisposable
     {
         var app = App(nome);
         Updater.Stage(Package("1.0.0", _d), app, new Version(1, 0, 0));
-        Wait(Updater.StartSwap(app, 0, false));
+        Assert.Throws<InvalidDataException>(() => Updater.StartSwap(app, 0, false, expected: new Version(1, 0, 1)));   // preparata un'altra versione
+        Wait(Updater.StartSwap(app, 0, false, expected: new Version(1, 0, 0)));
         Assert.Equal("fatto", Updater.SwapState(app));
         NewThere(app);
         // la vecchia resta da parte finché il programma non è partito

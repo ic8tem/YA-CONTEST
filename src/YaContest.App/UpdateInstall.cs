@@ -178,15 +178,16 @@ public static partial class Updater
 
     /// <summary>
     /// Avvia il copione della cartella, che aspetta la chiusura del processo <paramref name="pid"/> (0 = nessuno). back = true rimette la
-    /// versione di prima dopo un'interruzione.
+    /// versione di prima dopo un'interruzione. expected: la versione che si vuole installare; se in «nuova» ce n'è un'altra non parte.
     /// </summary>
-    public static Process StartSwap(string app, int pid, bool restart, bool back = false)
+    public static Process StartSwap(string app, int pid, bool restart, bool back = false, Version? expected = null)
     {
         app = Path.TrimEndingDirectorySeparator(app);
         bool win = OperatingSystem.IsWindows();
         string work = Path.Combine(app, WorkName), script = Path.Combine(work, win ? "aggiorna.cmd" : "aggiorna.sh");
         if (!back)
         {
+            if (expected != null && File.ReadAllText(Path.Combine(work, "versione")).Trim() != expected.ToString(3)) throw new InvalidDataException("nella cartella è preparata un'altra versione");
             File.Delete(Path.Combine(work, "stato"));
             var files = File.ReadAllLines(Path.Combine(work, "elenco.txt"));
             File.WriteAllText(Path.Combine(work, "aggiunti.txt"), string.Concat(files.Where(f => !File.Exists(Path.Combine(app, f))).Select(f => f + "\n")));

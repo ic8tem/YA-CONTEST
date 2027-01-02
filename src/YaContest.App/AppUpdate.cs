@@ -218,6 +218,7 @@ public sealed partial class AppServices
     {
         if (_downloading) return null;
         _downloading = true; _refused = "";
+        if (kind == InstallKind.Folder) _pending = null;   // la cartella preparata è una sola: quella di prima non c'è più
         try
         {
             Updater.CreatePrivate(Updater.DownloadRoot());
@@ -274,7 +275,7 @@ public sealed partial class AppServices
                 InstallKind.WindowsSetup => Updater.StartSetup(p.Path, AppContext.BaseDirectory, pid, restart, OutcomeFile, p.Release.Version),
                 InstallKind.AppImage => Updater.StartReplace(p.Path, Updater.AppImageFile(AppContext.BaseDirectory)!, pid, restart, false, OutcomeFile, p.Release.Version),
                 InstallKind.MacApp => Updater.StartReplace(p.Path, Updater.MacBundle(AppContext.BaseDirectory)!, pid, restart, true, OutcomeFile, p.Release.Version),
-                _ => Updater.StartSwap(AppContext.BaseDirectory, pid, restart),
+                _ => Updater.StartSwap(AppContext.BaseDirectory, pid, restart, expected: p.Release.Version),
             };
             return true;
         }

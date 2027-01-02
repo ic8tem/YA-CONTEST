@@ -73,8 +73,8 @@ public sealed partial class AppServices
             {
                 case "hamlib" when _s.HamlibModel > 10 && _s.RigPort.Length > 0: l.Add(new("hamlib", _s.RigPort, _s.RigBaud, _s.HamlibModel, lib, _s.RigShareThroughBridge)); break;
                 case "rigctld": var (h, p) = HostPort(_s.RigctldHost, 4532); l.Add(new("rigctld", h, p)); break;
-                case "icom-lan" when _s.RigLanHost.Length > 0: l.Add(new("icom-lan", _s.RigLanHost, _s.RigLanPort > 0 ? _s.RigLanPort : 50001, _s.HamlibModel, lib, User: _s.RigLanUser, Password: _s.RigLanPassword)); break;
-                case "kenwood-lan" when _s.RigLanHost.Length > 0:
+                case "icom-lan" when _s.RigLanHost.Length > 0 && !RigPasswordLost: l.Add(new("icom-lan", _s.RigLanHost, _s.RigLanPort > 0 ? _s.RigLanPort : 50001, _s.HamlibModel, lib, User: _s.RigLanUser, Password: _s.RigLanPassword)); break;
+                case "kenwood-lan" when _s.RigLanHost.Length > 0 && !RigPasswordLost:
                     int model = _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs990S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
                     l.Add(new("kenwood-lan", _s.RigLanHost, _s.RigLanPort > 0 ? _s.RigLanPort : 60000, model, lib, User: _s.RigLanUser, Password: _s.RigLanPassword, Admin: _s.RigLanAdmin)); break;
             }

@@ -29,6 +29,7 @@ public sealed partial class MainWindow
             Diagnostics.Write("Messaggi: " + lost, null);
             await new NoticeDialog("Messaggi non letti", lost).ShowDialog(this);
         }
+        if (_s.SecretsProblem() is { } keys) { _s.Save(); await new NoticeDialog("Password da riscrivere", keys).ShowDialog(this); }
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
     }

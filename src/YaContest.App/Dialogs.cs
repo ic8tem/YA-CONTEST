@@ -435,7 +435,7 @@ public sealed partial class RadioDialog : FormDialog
         _lanHost = Row("Indirizzo IP della radio", Tb(s.RigLanHost), "Solo per la rete LAN (es. 192.168.1.50).");
         _lanPort = Row("Porta di rete", Num(s.RigLanPort, 0, 65535), "0 = standard (Icom 50001, Kenwood 60000).");
         _lanUser = Row("Utente della radio", Tb(s.RigLanUser), "Icom: utente impostato nel menu Rete della radio. Kenwood: ID dell'amministratore o di un utente KNS.");
-        _lanPass = Row("Password della radio", new TextBox { Text = s.RigLanPassword, PasswordChar = '•' });
+        _lanPass = Row("Password della radio", SecretUi.Box(s.RigLanPassword, nameof(s.RigLanPassword)), Settings.SecretsNote);
         _lanAudio = Row("Audio dalla rete", new CheckBox { IsChecked = s.RigLanAudio, Content = "Ricezione (CW, RTTY, cascata) e AFSK in trasmissione via LAN, senza scheda audio" },
             "Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN). Da provare: formati presi da wfview e open890.");
         _lanAdmin = Row("Account Kenwood", new CheckBox { IsChecked = s.RigLanAdmin, Content = "Amministratore (TS-890S; il TS-990S ha un solo account)" }, "Tolto = utente registrato KNS. Se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.");
@@ -691,7 +691,7 @@ public sealed partial class RadioDialog : FormDialog
         Row("Numero di abbinamento", pairRow,
             "Una volta sola: sul server apri «Abbina un nuovo client» e scrivi qui il numero di 10 cifre (vale 10 minuti), oppure il codice fisso di 12 cifre se sul server è attivo " +
             "(i client abbinati col codice fisso di solito partono in solo ascolto: si cambia sul server). La chiave resta nelle impostazioni di YA-CONTEST come una password.");
-        _rmPairInfo = Row("Abbinamento", Ui.Text(s.RemoteKey.Length > 0 ? "abbinato · impronta " + s.RemoteFingerprint : "non abbinato", 12));
+        _rmPairInfo = Row("Abbinamento", Ui.Text(s.RemoteKey.Length > 0 ? "abbinato · impronta " + s.RemoteFingerprint : Settings.SecretLost(nameof(s.RemoteKey)) ? "da rifare: la chiave era cifrata per un altro PC" : "non abbinato", 12));
         pairBtn.Click += async (_, _) =>
         {
             string host = (_rmHost.Text ?? "").Trim(); int port = (int)(_rmCtl.Value ?? 0);
@@ -949,6 +949,8 @@ public sealed class NetworkDialog : FormDialog
             "WSJT-X ADIF: log di stazione che ricevono da WSJT-X (es. 127.0.0.1:2237). ADIF: testo ADIF di un QSO. Nominativo di stazione: per un Award (stazione speciale); vuoto = il tuo. " +
             "Non mandare alla stessa porta su cui YA-CONTEST riceve da WSJT-X.");
         FillRoutes();
+        Section("Password e chiavi");
+        Row("Su questo PC", SecretUi.Note());
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _contestId = contest?.Id;
@@ -970,18 +972,18 @@ public sealed class NetworkDialog : FormDialog
         _upCosb = Row("contestonlinescore.com", new CheckBox { IsChecked = os.Cosb, Content = "Contest Online ScoreBoard (COSB)" },
             "Profilo gratuito su contestonlinescore.com/profile: nominativo e password qui sotto (autenticazione HTTP Basic). COSB inoltra i punteggi agli altri tabelloni.");
         _cosbUser = Row("Nominativo COSB", Tb(os.CosbUser, true), "Il nominativo principale del profilo: autentica anche gli altri nominativi del profilo.");
-        _cosbPass = Row("Password COSB", new TextBox { Text = os.CosbPassword, PasswordChar = '•' });
+        _cosbPass = Row("Password COSB", SecretUi.Box(os.CosbPassword, nameof(os.CosbPassword)));
         _upScope = Row("contestscope.com", new CheckBox { IsChecked = os.ContestScope, Content = "ContestScope (riceve da contestonlinescore.com)" },
             "ContestScope non ha un indirizzo d'invio: mostra i punteggi arrivati a contestonlinescore.com. Spuntarlo accende l'invio a COSB.");
         _upRun = Row("contest.run", new CheckBox { IsChecked = os.ContestRun, Content = "Live Score di contest.run (R4WW)" },
             "Senza utente e password l'invio è anonimo e il nominativo appare in parte nascosto; con un utente registrato (gratuito) il punteggio è protetto. " +
             "Indirizzo documentato: http://contest.run (non cifrato: la password viaggia in chiaro).");
         _runUser = Row("Utente contest.run", Tb(os.ContestRunUser, true), "Di solito il nominativo; deve coincidere con quello del contest.");
-        _runPass = Row("Password contest.run", new TextBox { Text = os.ContestRunPassword, PasswordChar = '•' });
+        _runPass = Row("Password contest.run", SecretUi.Box(os.ContestRunPassword, nameof(os.ContestRunPassword)));
         _servers = Row("Altri server (uno per riga)", new TextBox { Text = string.Join("\n", os.CustomUrls), AcceptsReturn = true, Height = 60, Watermark = "es. https://hamscore.com/postxml/" },
             "Server che accettano lo stesso XML <dynamicresults> (POST text/xml).");
         _custUser = Row("Utente altri server", Tb(os.CustomUser));
-        _custPass = Row("Password altri server", new TextBox { Text = os.CustomPassword, PasswordChar = '•' });
+        _custPass = Row("Password altri server", SecretUi.Box(os.CustomPassword, nameof(os.CustomPassword)));
         var stTxt = new TextBlock { Text = scoreStatus ?? "", TextWrapping = TextWrapping.Wrap };
         var now = new Button { Content = "Invia ora", IsEnabled = sendScoreNow != null };
         now.Click += async (_, _) =>
@@ -1025,16 +1027,16 @@ public sealed class NetworkDialog : FormDialog
         _clOn = Row("Invia i QSO a Club Log", new CheckBox { IsChecked = s.ClubLogEnabled, Content = "In tempo reale nella modalità DXpedition" }, "Ogni QSO appena registrato va a clublog.org; senza rete restano in coda e partono quando torna.");
         _clAll = Row("Anche nei contest", new CheckBox { IsChecked = s.ClubLogAllContests, Content = "Non solo in DXpedition" });
         _clEmail = Row("E-mail Club Log", Tb(s.ClubLogEmail));
-        _clPass = Row("Password Club Log", new TextBox { Text = s.ClubLogPassword, PasswordChar = '•' }, "Meglio la «Application Password» creata nelle impostazioni di Club Log.");
+        _clPass = Row("Password Club Log", SecretUi.Box(s.ClubLogPassword, nameof(s.ClubLogPassword)), "Meglio la «Application Password» creata nelle impostazioni di Club Log.");
         _clCall = Row("Nominativo del log", Tb(s.ClubLogCallsign), "Vuoto = il nominativo della stazione (es. quello della DXpedition).");
-        _clKey = Row("Chiave API", Tb(s.ClubLogApiKey), "Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.");
+        _clKey = Row("Chiave API", SecretUi.Mark(Tb(s.ClubLogApiKey), nameof(s.ClubLogApiKey)), "Club Log dà una chiave per ogni programma, su richiesta al suo helpdesk.");
         Section("QRZ.com");
         _qOn = Row("Cerca i nominativi su QRZ", new CheckBox { IsChecked = s.QrzLookup, Content = "Nome, città, locatore e QSL sotto il campo del nominativo" }, "Dati completi con l'abbonamento XML di QRZ; senza, solo una parte. Spento nei contest che vietano le banche dati (WRTC).");
         _qUser = Row("Utente QRZ", Tb(s.QrzUser));
-        _qPass = Row("Password QRZ", new TextBox { Text = s.QrzPassword, PasswordChar = '•' });
+        _qPass = Row("Password QRZ", SecretUi.Box(s.QrzPassword, nameof(s.QrzPassword)));
         _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale, nel log di stazione e in DXpedition" });
         _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "In tempo reale anche durante i contest" }, "Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.");
-        _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
+        _qKey = Row("Chiave API del logbook", SecretUi.Mark(Tb(s.QrzLogbookKey), nameof(s.QrzLogbookKey)), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
         Section("QLog");
         var ql = s.QLog ?? new YaContest.Core.Export.QLogSettings();
         _qlOn = Row("Invia i QSO a QLog", new CheckBox { IsChecked = ql.Enabled, Content = "Ogni QSO registrato va anche nel log di QLog" },

@@ -678,6 +678,7 @@ public sealed partial class AppServices : IDisposable
                     if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
                     { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
                     if (_s.RigLanHost.Length == 0) { _w.Toast("Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)"); break; }
+                    if (RigPasswordLost) { _w.Toast("Kenwood in rete: " + RigPasswordLostText); break; }
                     bool is990 = _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs990S;
                     var lan = new YaContest.Radio.Kenwood.KenwoodLanTransport(new YaContest.Radio.Kenwood.KenwoodLanSettings
                     {
@@ -700,6 +701,7 @@ public sealed partial class AppServices : IDisposable
                     if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
                     { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
                     if (_s.RigLanHost.Length == 0) { _w.Toast("Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)"); break; }
+                    if (RigPasswordLost) { _w.Toast("Icom in rete: " + RigPasswordLostText); break; }
                     var icom = new YaContest.Radio.Icom.IcomLanTransport(new YaContest.Radio.Icom.IcomLanSettings
                     {
                         Host = _s.RigLanHost, ControlPort = _s.RigLanPort > 0 ? _s.RigLanPort : 50001, User = _s.RigLanUser, Password = _s.RigLanPassword,
@@ -2605,7 +2607,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 _upload = new ScoreUploader { ProgramVersion = Version, Interval = TimeSpan.FromMinutes(os.Minutes) };
-                _upload.Servers.AddRange(os.BuildServers());
+                _upload.Servers.AddRange(WithPassword(os.BuildServers()));
                 if (_upload.Servers.Count == 0) _w.Toast("Punteggio online acceso ma nessun server scelto (Impostazioni › Rete › Punteggio online)");
                 else if (os.Cosb && os.CosbUser.Trim().Length == 0)
                     _w.Toast("Punteggio online: per contestonlinescore.com servono nominativo e password del profilo (Impostazioni › Rete)");
@@ -2853,6 +2855,7 @@ public sealed partial class AppServices : IDisposable
             var node = System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(_s)) as System.Text.Json.Nodes.JsonObject;
             if (node != null)
             {
+                YaContest.Core.Diag.UrlSecrets.Hide(node);   // password e chiavi dentro gli indirizzi
                 Redact(node);
                 Add("impostazioni-senza-password.json", Diagnostics.Detail.Scrub(node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })));
             }

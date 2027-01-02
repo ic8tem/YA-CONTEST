@@ -47,6 +47,7 @@ public sealed partial class AppServices
         if (i.Letter || VoiceFolderNow.Length > 0) return;
         if (!_s.Voice.TryGetValue(i.Id, out var v)) _s.Voice[i.Id] = v = new VoiceMessage();
         v.WavPath = Path.GetFileName(path);
+        _s.Stations.Recorded(path, _s.Station.Call);
     }
 
     // ------------------------------------------------------------------ che cosa dice un messaggio

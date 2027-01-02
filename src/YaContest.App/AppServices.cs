@@ -1939,13 +1939,19 @@ public sealed partial class AppServices : IDisposable
     void StartNetwork()
     {
         _netOff = PracticeLog.Active; if (_netOff) return;   // riparte aprendo un altro log (PracticeNetwork)
-        // Cluster
+        StartCluster();
+        StartOthers();
+    }
+
+    string _clusterCall = "";   // nominativo con cui si è entrati nel cluster
+    void StartCluster()
+    {
         if (_s.ClusterAutoConnect && _s.ClusterHost.Length > 0 && _s.Station.Call.Length > 0)
         {
             try
             {
                 var (h, p) = HostPort(_s.ClusterHost, 23);
-                _cluster = new ClusterClient(h, p, _s.Station.Call);
+                _cluster = new ClusterClient(h, p, _clusterCall = _s.Station.Call);
                 _cluster.LineReceived += l => { Interlocked.Increment(ref _clusterLines); if (!l.StartsWith("DX de", StringComparison.OrdinalIgnoreCase)) Diagnostics.Trace(LogTopic.Net, "Cluster", l, true); else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Cluster", l); };
                 _cluster.StatusChanged += st => Diagnostics.Trace(LogTopic.Net, "Cluster", $"{_s.ClusterHost}: {st}");
                 _cluster.SpotReceived += s => Interlocked.Increment(ref _clusterSpots);
@@ -1955,6 +1961,18 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) { Diagnostics.Write("Cluster", ex); }
         }
+    }
+
+    /// <summary>Gli spot partono col nominativo dell'accesso: cambiata stazione, si rientra nel cluster col suo.</summary>
+    void ClusterForStation()
+    {
+        if (_cluster == null || !_s.ManyStations || _w.Session?.Engine.Group != null || StationBook.Same(_clusterCall, _s.Station.Call)) return;
+        Safe(() => _cluster?.Dispose()); _cluster = null;
+        StartCluster();
+    }
+
+    void StartOthers()
+    {
         // UDP N1MM (per programmi esterni: rotori, statistiche, mappe)
         if (_s.N1mmUdp && _s.N1mmUdpTarget.Length > 0)
         {
@@ -2038,7 +2056,7 @@ public sealed partial class AppServices : IDisposable
             _qrz = new QrzClient { Agent = "YA-CONTEST " + Version };
             _qrz.SetCredentials(_s.QrzUser, _s.QrzPassword);
         }
-        if (_s.QrzLogbookUpload && _s.QrzLogbookKey.Length > 0)
+        if (_s.QrzLogbookUpload && (_s.QrzLogbookKey.Length > 0 || _s.QrzPerStation && _s.QrzOperators.Count > 0))
         {
             _qrzLog = new QrzLogbookClient { ApiKey = _s.QrzLogbookKey };
             _clCts ??= new CancellationTokenSource();
@@ -2134,7 +2152,7 @@ public sealed partial class AppServices : IDisposable
     {
         var sender = new ClubLogSender<(Qso Q, StationInfo Me, string? Log)>(cl, _clQueue, (x, c) =>
         {
-            var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
+            var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 && StationBook.Mine(_s.ClubLogCallsign, x.Me.Call) ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
             return cl.UploadQsoAsync(x.Q, x.Me, c, to, sign: x.Log != null);
         }, x => $"{x.Q.Call} delle {x.Q.TimeUtc:HH:mm}");
         sender.Say += t => { Diagnostics.Write("Club Log", new Exception(t)); Ui(() => _w.Toast(t)); };
@@ -2182,7 +2200,7 @@ public sealed partial class AppServices : IDisposable
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 Defs = _w.LogRulesPrint, SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 QtcOneStation = _s.QtcOneStation && YaContest.Core.Contest.QtcRules.Possible(session.Engine).Send,   // un europeo nel WAE CW e SSB riceve soltanto
-                Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
+                Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call, OwnCalls = session.OwnCalls != null,
                 Identity = identity, Trust = trust,
                 CipherOnly = _s.MultiOpCipherOnly, InternetListen = _s.MultiOpInternet, InternetPort = _s.MultiOpInternetPort, AloneWhenFar = _s.MultiOpFarAlone,
             }, log);
@@ -2232,7 +2250,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_w.Session?.ReadOnly == true || PracticeLog.Active) return;
         try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
-        if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, StationFor(_w.Session, q), ContestNameForUdp(), _w.Session.Engine.Group != null));
+        if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, StationFor(_w.Session, q), ContestNameForUdp(), OnlyMine(_w.Session, StationFor(_w.Session, q))));
     }
     public void OnQsoDeleted(Qso q)
     {
@@ -2439,6 +2457,13 @@ public sealed partial class AppServices : IDisposable
             {
                 if (!_qrzQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
                 var q = x.Q;
+                if (x.Log == null && _s.QrzPerStation)   // ogni stazione ha il suo logbook
+                {
+                    var key = _s.QrzKeyOf(x.Me.Call);
+                    if (key.Length == 0) { _qrzQueue.Remove(x); Diagnostics.Write("QRZ Logbook", new Exception($"{q.Call}: manca la chiave del logbook di {x.Me.Call}")); continue; }
+                    ql.ApiKey = key;
+                }
+                else ql.ApiKey = _s.QrzLogbookKey;
                 var r = await ql.InsertAsync(x.Me, q, false, ct);
                 if (r.IsSuccess) { _qrzQueue.Remove(x); Ui(() => { if (_w.Session is { } ss && ss.Log.Contains(q)) ss.MarkSent("qrz", new[] { q }); }); await Task.Delay(500, ct); continue; }
                 if (r.Status == QrzLogbookStatus.Auth)
@@ -2493,6 +2518,7 @@ public sealed partial class AppServices : IDisposable
         cl.Reset(); cl.Callsign = ClubLogCall(s);
         var valid = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
         bool group = s.Engine.Group != null; var call = ClubLogCall(s);
+        if (!group && !StationBook.Mine(call, _s.Station.Call)) { _w.Toast(YaContest.Core.Contest.CallShare.Live("Club Log", _s.Station.Call, call)); return; }
         var share = YaContest.Core.Contest.OwnCalls.Share(s.Engine, valid, call); var log = share.Qsos;
         if (group && log.Count == 0) { _w.Toast($"Club Log: nessun QSO da inviare per {call}, il nominativo del log su Club Log. {share.Left}"); return; }
         _w.Toast($"Club Log: invio di {(group ? log.Count : s.Log.Count)} QSO…");
@@ -2556,14 +2582,14 @@ public sealed partial class AppServices : IDisposable
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
         if (ClubLogActive && !q.IsDupe) EnqueueFor(_clQueue, _w.Session!, q, "Club Log", ClubLogCall(_w.Session));
-        if (QrzLogActive && !q.IsDupe) EnqueueFor(_qrzQueue, _w.Session!, q, "QRZ", _w.Session!.Engine.Group?.Owner ?? "");
+        if (QrzLogActive && !q.IsDupe) EnqueueFor(_qrzQueue, _w.Session!, q, "QRZ", _w.Session!.Engine.Group?.Owner ?? (_s.QrzKeyOf(_s.Station.Call).Length > 0 ? "" : _s.QrzOwner));
         QLogOnQsoLogged(q);
         // i QSO via UDP passano dalle vie d'invio (il messaggio N1MM del QSO compreso: niente doppioni)
         try
         {
             if (_router != null && _w.Session != null)
             {
-                bool group = _w.Session.Engine.Group != null; var me = StationFor(_w.Session, q);
+                var me = StationFor(_w.Session, q); bool group = OnlyMine(_w.Session, me);
                 _router.Logged(q, me, ContestNameForUdp(), QLogAdifOptions(), group);
                 if (group && !q.IsDupe) foreach (var v in _router.NotFor(me)) LeftOut($"Via «{v.Name}»", me.Call, v.StationCall.Trim().ToUpperInvariant());
             }
@@ -2578,7 +2604,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _vhf?.SendHello());
         _assistWarned.Clear();   // nuovo contest o categoria cambiata: l'avviso NON-ASSISTED può ripresentarsi
         if (_s.MultiOpEnabled && _w.Session != null && (_link?.Log != null || _linkWaits)) { StopLink(); StartLink(); }   // il log condiviso è per contest
-        PracticeNetwork();
+        PracticeNetwork(); ClusterForStation();
         _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
         InvalidateSpotHints();
         CheckIotaForContest();

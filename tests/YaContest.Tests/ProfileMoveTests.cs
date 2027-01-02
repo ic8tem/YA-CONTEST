@@ -133,6 +133,18 @@ public sealed class ProfileMoveTests : IDisposable
         Assert.Contains(r.Notes, n => n.StartsWith("Cartella con la voce di un operatore"));
     }
 
+    /// <summary>L'elenco delle stazioni passa intero: nominativi, locatori, log di stazione, dati dei contest e di chi sono le voci.</summary>
+    [Fact]
+    public void ElencoDelleStazioni()
+    {
+        Fill(); var b = new StationBook(); var id = b.Add(new StationInfo { Call = "IQ8ZZ", Locator = "JN71AA", Address = "Via Prova 1", Email = "sezione@example.org" }, new StationInfo { Call = "IC8TST", Locator = "JN70CN" });
+        b.Stations[id].Contests["CQWWCW"] = new JsonObject { ["Category"] = "MULTI-OP ALL HIGH" }; b.LearnVoices(new[] { "cq.wav" });
+        Put(Old, "stazioni.json", b.ToText()); Put(Old, "stazioni.buona.json", "{}"); Put(Old, "log/STATION_IQ8ZZ_log.yalog", Qso(1));
+        Save(); Assert.DoesNotContain("stazioni.buona.json", Names());
+        Assert.Equal(ArrivalState.Done, Take()!.State);
+        Assert.True(JsonNode.DeepEquals(Json(b.ToText()), Json(Get(New, "stazioni.json")))); Assert.True(Has(New, "log/STATION_IQ8ZZ_log.yalog"));
+    }
+
     [Theory]
     [InlineData("QrzPassword", true)] [InlineData("LogbookKey", true)] [InlineData("RemoteKey", true)] [InlineData("KstPassword", true)] [InlineData("OpenSkyClientSecret", true)]
     [InlineData("RigPwd", true)] [InlineData("WebPass", true)] [InlineData("ApiToken", true)]

@@ -34,4 +34,9 @@ public static class LogCheck
             return new("i QSO non sono delle stesse ore", mine, theirs);
         return null;
     }
+
+    /// <summary>Log già uniti, ma con un altro nominativo (stazione cambiata su un PC solo): un avviso, i QSO continuano a passare. Vuoto se va bene.</summary>
+    public static string OtherCall(LogSummary mine, LogSummary? theirs) =>
+        theirs == null || mine.Id != theirs.Id || mine.Call.Length == 0 || theirs.Call.Length == 0 || string.Equals(mine.Call, theirs.Call, StringComparison.OrdinalIgnoreCase) ? ""
+            : $". ATTENZIONE: qui il log è di {mine.Call}, là di {theirs.Call}. Tutte le postazioni devono avere la stessa stazione: correggila in Impostazioni › Dati e categoria di questo contest";
 }

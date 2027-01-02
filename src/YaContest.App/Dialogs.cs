@@ -141,12 +141,22 @@ public sealed class StationDialog : FormDialog
     readonly NumericUpDown _licYear;
     readonly NumericUpDown _cq, _itu, _pwr;
     const string None = "—";
-    public StationDialog(Settings s, YaContest.Core.Geo.CtyDat? cty = null) : base("Stazione", 640, 640)
+    // più stazioni sullo stesso PC: una nuova, o una dell'elenco che non è quella in uso
+    readonly bool _add;
+    readonly string? _other;
+    readonly TextBox? _name, _email, _club, _ops, _addr;
+    /// <summary>La stazione appena aggiunta (con OK in una finestra aperta per aggiungerla).</summary>
+    public string? Added { get; private set; }
+
+    /// <param name="station">Una stazione dell'elenco; null = quella in uso.</param>
+    public StationDialog(Settings s, YaContest.Core.Geo.CtyDat? cty = null, string? station = null, bool add = false) : base(add ? "Aggiungi una stazione" : "Stazione", 640, 640)
     {
-        _s = s; var st = s.GeneralStation();   // i dati generali: quelli del log aperto possono essere diversi
-        Section("La tua stazione");
-        _call = Row("Nominativo", Tb(s.GeneralCall.Length > 0 ? s.GeneralCall : st.Call, true), "Generale: vale in ogni contest; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest).");
-        _loc = Row("Locatore (6 caratteri)", Tb(s.GeneralLocator.Length > 0 ? s.GeneralLocator : st.Locator, true), "Serve per distanze, azimut e contest VHF. Anche questo si può cambiare per un solo contest.");
+        _add = add; _other = add || station == s.Stations.Now ? null : station; bool many = add || s.ManyStations;
+        _s = s; var st = add ? new StationInfo { PowerW = s.GeneralStation().PowerW } : _other != null ? s.Stations.Stations[_other].Info : s.GeneralStation();   // i dati generali: quelli del log aperto possono essere diversi
+        Section(add ? "La stazione nuova" : "La tua stazione");
+        _call = Row("Nominativo", Tb(st.Call, true), many ? "Vale nei contest che fai con questa stazione; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest)."
+            : "Generale: vale in ogni contest; un contest può averne uno suo (Impostazioni › Dati e categoria di questo contest).");
+        _loc = Row("Locatore (6 caratteri)", Tb(st.Locator, true), "Serve per distanze, azimut e contest VHF. Anche questo si può cambiare per un solo contest.");
         _cq = Row("Zona CQ", Num(st.CqZone, 0, 40), "Ricavata dal nominativo (cty.dat); cambiala solo se operi da un'altra zona.");
         _itu = Row("Zona ITU", Num(st.ItuZone, 0, 90));
         // zone dal nominativo, subito e a ogni cambio del nominativo
@@ -179,22 +189,62 @@ public sealed class StationDialog : FormDialog
         _iota = Row("Riferimento IOTA", Tb(st.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
         _pwr = Row("Potenza (W)", Num(st.PowerW, 0, 2000));
         _ant = Row("Antenna", Tb(st.Antenna));
+        if (many)
+        {
+            Section("Per l'intestazione dei log");
+            _name = Row("Nome", Tb(st.Name)); _email = Row("Email", Tb(st.Email)); _club = Row("Club", Tb(st.Club)); _ops = Row("Operatori (multi-op)", Tb(st.Operators, true));
+            _addr = Row("Indirizzo", Tb(st.Address), "Va nell'intestazione del Cabrillo e dell'EDI; puoi lasciarlo vuoto.");
+            if (!add) Note("I log già fatti restano com'erano, anche quello aperto: quello si corregge in Impostazioni › Dati e categoria di questo contest.");
+        }
+        if (!add && !many)
+        {
+            var more = Row("Altre stazioni", new Button { Content = "Aggiungi una stazione…" }, AddHint);
+            void Ready() => more.IsEnabled = (_call.Text ?? "").Trim().Length > 0;   // prima la tua, poi le altre
+            Ready(); _call.TextChanged += (_, _) => Ready();
+            more.Click += async (_, _) => { Apply(); await new StationDialog(s, cty, add: true).ShowDialog<bool>(this); Close(true); };
+        }
+    }
+
+    internal const string AddHint = "Se su questo PC trasmetti anche con un altro nominativo (quello di sezione, uno speciale). Radio, messaggi, finestre e password restano le stesse.";
+    void Note(string text) { var t = Wide(Ui.Text(text, 12, false, "YaMuted")); t.TextWrapping = TextWrapping.Wrap; t.Margin = new Thickness(0, 10, 0, 0); }
+
+    protected override string? Check()
+    {
+        if (!_add && !_s.ManyStations) return null;
+        var c = (_call.Text ?? "").Trim(); var l = (_loc.Text ?? "").Trim().ToUpperInvariant();
+        if (c.Length == 0) return "Scrivi il nominativo della stazione.";
+        if (_add && _s.Stations.IsDefault && _s.GeneralCall.Trim().Length == 0) return "Scrivi prima la tua stazione in Impostazioni › Stazione, poi aggiungi le altre.";
+        if (l.Length > 0 && !YaContest.Core.Geo.Locator.IsValid(l)) return $"«{l}» non è un locatore: scrivilo di 4 o 6 caratteri, es. JN70CN.";
+        if (_add && _s.Stations.IsDefault && c.Equals(_s.GeneralCall.Trim(), StringComparison.OrdinalIgnoreCase)) return $"{c.ToUpperInvariant()} è già la tua stazione.";
+        return _s.Stations.CannotUse(c, _add ? null : _other ?? _s.Stations.Now);
     }
 
     protected override void Apply()
     {
+        if (_add) { var n = new StationInfo(); Read(n); Added = _s.AddStation(n); _s.Save(); return; }
+        if (_other != null) { var o = _s.Stations.Stations[_other].Info.Copy(); Read(o); _s.Stations.Edit(_other, o); _s.Save(); return; }
         var st = _s.GeneralStation();
+        // con più stazioni un log tiene i dati con cui è nato, anche quello aperto; il log di stazione non ne ha di suoi
+        bool open = _s.LastContest.Length > 0 && _s.LastLogFile.Length > 0;
+        var keep = _s.ManyStations && open && _s.LastContest != ContestDefinition.StationLogId ? _s.HeaderForLog(_s.LastContest) : null;
         foreach (var h in _s.ContestHeaders.Values) h.Unpin(st);   // dove il contest usava i dati generali, segue quelli nuovi
+        if (keep != null) _s.ContestHeaders[_s.LastContest] = keep;
+        Read(st);
+        _s.Station.LicenseYear = st.LicenseYear; _s.Station.Country = ""; _s.Station.Continent = "";
+        _s.GeneralCall = st.Call; _s.GeneralLocator = st.Locator; _s.Stations.Edit(_s.Stations.Now, st);
+        if (open) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
+        else new ContestHeader { Name = _s.Station.Name, Email = _s.Station.Email, Club = _s.Station.Club, Operators = _s.Station.Operators }.ApplyTo(_s.Station, st);
+        _s.Save();
+    }
+
+    void Read(StationInfo st)
+    {
         st.Call = (_call.Text ?? "").Trim().ToUpperInvariant(); st.Locator = (_loc.Text ?? "").Trim().ToUpperInvariant();
         st.CqZone = (int)(_cq.Value ?? 0); st.ItuZone = (int)(_itu.Value ?? 0);
         st.Section = (_sec.Text ?? "").Trim(); st.Province = (_prov.Text ?? "").Trim().ToUpperInvariant(); st.AriAsc = (_asc.Text ?? "").Trim().ToUpperInvariant();
         st.IotaRef = (_iota.Text ?? "").Trim(); st.MemberNr = (_member.Text ?? "").Trim().ToUpperInvariant(); st.LicenseYear = (int)(_licYear.Value ?? 0); st.IsIsland = st.IotaRef.Length > 0; st.PowerW = (double)(_pwr.Value ?? 100);
         st.Antenna = _ant.Text ?? "";
-        _s.Station.LicenseYear = st.LicenseYear; _s.Station.Country = ""; _s.Station.Continent = "";
-        _s.GeneralCall = st.Call; _s.GeneralLocator = st.Locator;
-        if (_s.LastContest.Length > 0 && _s.LastLogFile.Length > 0) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
-        else new ContestHeader { Name = _s.Station.Name, Email = _s.Station.Email, Club = _s.Station.Club, Operators = _s.Station.Operators }.ApplyTo(_s.Station, st);
-        _s.Save();
+        if (_name != null) { st.Name = (_name.Text ?? "").Trim(); st.Email = (_email!.Text ?? "").Trim(); st.Club = (_club!.Text ?? "").Trim(); st.Operators = (_ops!.Text ?? "").Trim().ToUpperInvariant(); st.Address = (_addr!.Text ?? "").Trim(); }
     }
 }
 
@@ -217,17 +267,23 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly CheckBox _score, _catCheck, _remind, _perStage;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
+    readonly string? _stationId;
+    /// <summary>Si è scelta un'altra stazione, o se ne è aggiunta una: la finestra si riapre coi suoi dati.</summary>
+    public string? OtherStation { get; private set; }
 
-    public ContestHeaderDialog(Settings s, string contestId, string contestName, ContestDefinition? def = null, bool start = false, YaContest.Core.Geo.CtyDat? cty = null)
+    /// <param name="station">Solo per un contest nuovo: la stazione con cui lo si fa. Va in uso con «Apri il contest»; null = quella in uso.</param>
+    public ContestHeaderDialog(Settings s, string contestId, string contestName, ContestDefinition? def = null, bool start = false, YaContest.Core.Geo.CtyDat? cty = null, string? station = null)
         : base((start ? "Nuovo contest — " : "Dati e categoria — ") + contestName, 680, start ? 680 : 640)
     {
         _s = s; _id = contestId; _def = def; _start = start;
-        var h = s.HeaderFor(contestId); var g = s.GeneralStation(); var now = h.Resolved(g);
+        _stationId = start && station != null && s.Stations.Stations.ContainsKey(station) ? station : null;
+        var h = start ? s.StartHeader(contestId, _stationId) : s.HeaderFor(contestId); var g = _stationId != null ? s.Stations.Stations[_stationId].Info : s.GeneralStation(); var now = h.Resolved(g);
         if (start) { SinglePage = true; OkButton.Content = "Apri il contest"; OkButton.Width = 140; }
         var st = new { Name = h.Name, Email = h.Email, Club = h.Club, Operators = h.Operators };
         Section("Stazione in questo contest");
-        _hCall = Row("Nominativo", Tb(h.Call.Length > 0 ? h.Call : s.GeneralCall, true), $"Di serie quello generale ({s.GeneralCall}); cambiato qui vale solo in questo contest.");
-        _hLoc = Row("Locatore", Tb(h.Locator.Length > 0 ? h.Locator : s.GeneralLocator, true), $"Di serie quello generale ({s.GeneralLocator}); es. in portatile da un altro quadrato.");
+        if (start) StationRows(cty);
+        _hCall = Row("Nominativo", Tb(now.Call, true), s.ManyStations ? $"Di serie quello della stazione ({g.Call}); cambiato qui vale solo in questo contest." : $"Di serie quello generale ({g.Call}); cambiato qui vale solo in questo contest.");
+        _hLoc = Row("Locatore", Tb(now.Locator, true), s.ManyStations ? $"Di serie quello della stazione ({g.Locator}); es. in portatile da un altro quadrato." : $"Di serie quello generale ({g.Locator}); es. in portatile da un altro quadrato.");
         if (start)
         {
             var file = Row("File del log", new TextBlock { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center },
@@ -253,7 +309,7 @@ public sealed class ContestHeaderDialog : FormDialog
         {
             var c = (_hCall.Text ?? "").Trim().ToUpperInvariant();
             if (c.Length < 3) return;
-            if (c == s.GeneralCall.ToUpperInvariant() && g.CqZone > 0) { _cq.Value = g.CqZone; _itu.Value = g.ItuZone; if (_sec != null) _sec.Text = g.Section; return; }
+            if (c == g.Call.ToUpperInvariant() && g.CqZone > 0) { _cq.Value = g.CqZone; _itu.Value = g.ItuZone; if (_sec != null) _sec.Text = g.Section; return; }
             if (cty?.Lookup(c) is not { } m) return;
             _cq.Value = m.CqZone; _itu.Value = m.ItuZone;
             if (_sec == null) return;
@@ -263,7 +319,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var reset = Row("", new Button { Content = "Rimetti i dati di Impostazioni › Stazione" });
         reset.Click += (_, _) =>
         {
-            _hCall.Text = s.GeneralCall; _hLoc.Text = s.GeneralLocator; _cq.Value = g.CqZone; _itu.Value = g.ItuZone; _pwr.Value = (decimal)g.PowerW; _ant.Text = g.Antenna; _addr.Text = g.Address;
+            _hCall.Text = g.Call; _hLoc.Text = g.Locator; _cq.Value = g.CqZone; _itu.Value = g.ItuZone; _pwr.Value = (decimal)g.PowerW; _ant.Text = g.Antenna; _addr.Text = g.Address;
             if (_sec != null) _sec.Text = g.Section; if (_prov != null) _prov.Text = g.Province; if (_asc != null) _asc.Text = g.AriAsc; if (_iota != null) _iota.Text = g.IotaRef; if (_member != null) _member.Text = g.MemberNr;
         };
         if (def != null && (def.Bands.Count > 1 || MainWindow.AllContestModes(def).Count > 1))
@@ -345,6 +401,24 @@ public sealed class ContestHeaderDialog : FormDialog
         }, "Spento di serie. Manda ogni pochi minuti nominativo, categoria e punteggio (QSO, punti e moltiplicatori per banda) ai server scelti in Impostazioni › Rete › Punteggio online. Il log non viene inviato.");
     }
 
+    /// <summary>Contest nuovo: la stazione con cui lo si fa, se ce n'è più d'una, e il pulsante per aggiungerne.</summary>
+    void StationRows(YaContest.Core.Geo.CtyDat? cty)
+    {
+        if (_s.ManyStations)
+        {
+            var all = _s.Stations.InOrder.ToList(); int at = Math.Max(0, all.FindIndex(x => x.Id == (_stationId ?? _s.Stations.Now)));
+            var pick = Row("Stazione", new ComboBox { ItemsSource = all.Select(x => StationsWindow.Describe(x.Station.Info)).ToList(), SelectedIndex = at, MinWidth = 260 },
+                "Con quale nominativo fai questo contest. Cambiandola, i campi qui sotto si riempiono coi suoi dati.");
+            pick.SelectionChanged += (_, _) => { if (pick.SelectedIndex >= 0 && pick.SelectedIndex != at) { OtherStation = all[pick.SelectedIndex].Id; Dispatcher.UIThread.Post(() => Close(false)); } };
+        }
+        var add = Row("", new Button { Content = "Aggiungi una stazione…" }, _s.ManyStations ? null : StationDialog.AddHint);
+        add.Click += async (_, _) =>
+        {
+            var d = new StationDialog(_s, cty, add: true);
+            if (await d.ShowDialog<bool>(this) && d.Added is { } id) { OtherStation = id; Close(false); }
+        };
+    }
+
     string CategoryText()
     {
         string V(ComboBox cb) => cb.SelectedItem as string is { } v && v != None ? v : "";
@@ -365,6 +439,7 @@ public sealed class ContestHeaderDialog : FormDialog
 
     protected override void Apply()
     {
+        if (_start && _s.ManyStations) { _s.PutInUse(_stationId); _s.ContestHeaders[_id] = _s.StartHeader(_id); }
         var before = _s.HeaderForLog(_id);
         var h = _s.HeaderFor(_id); string oldSection = h.EdiSection, oldOperators = h.Operators;
         static string Up(TextBox t) => (t.Text ?? "").Trim().ToUpperInvariant();
@@ -841,6 +916,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _cluster2;
     readonly TextBox _cluster, _udp, _servers, _backup, _cosbUser, _cosbPass, _runUser, _runPass, _custUser, _custPass, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
+    readonly TextBox? _qCall;   // con più stazioni
     readonly MultiOpTrustRows _moTrust;
     readonly MultiOpLineRows _moLine;
     readonly MultiOpShareRows _moShare;
@@ -1044,6 +1120,7 @@ public sealed class NetworkDialog : FormDialog
         Untested.Attach(_qLog, s, () => "qrz-logbook");
         _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "In tempo reale anche durante i contest" }, "Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.");
         _qKey = Row("Chiave API del logbook", SecretUi.Mark(Tb(s.QrzLogbookKey), nameof(s.QrzLogbookKey)), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
+        if (s.QrzPerStation) _qCall = Row("Nominativo del logbook", Tb(s.QrzOwner, true), "Di quale stazione è questa chiave: qui vanno solo i suoi QSO. Le chiavi delle altre stazioni si scrivono in File › Invia i QSO a LoTW e QRZ, col loro log aperto.");
         Section("QLog");
         var ql = s.QLog ?? new YaContest.Core.Export.QLogSettings();
         _qlOn = Row("Invia i QSO a QLog", new CheckBox { IsChecked = ql.Enabled, Content = "Ogni QSO registrato va anche nel log di QLog" },
@@ -1132,7 +1209,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClubLogEnabled = _clOn.IsChecked == true; _s.ClubLogAllContests = _clAll.IsChecked == true; _s.ClubLogEmail = (_clEmail.Text ?? "").Trim();
         _s.ClubLogPassword = _clPass.Text ?? ""; _s.ClubLogCallsign = (_clCall.Text ?? "").Trim().ToUpperInvariant(); _s.ClubLogApiKey = (_clKey.Text ?? "").Trim();
         _s.QrzLookup = _qOn.IsChecked == true; _s.QrzUser = (_qUser.Text ?? "").Trim(); _s.QrzPassword = _qPass.Text ?? "";
-        _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
+        _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); if (_qCall != null) _s.QrzLogbookCall = (_qCall.Text ?? "").Trim().ToUpperInvariant(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
         _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save(); _moLine.Save(); _moShare.Save();

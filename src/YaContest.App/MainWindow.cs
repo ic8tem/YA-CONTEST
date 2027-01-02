@@ -374,7 +374,7 @@ public sealed partial class MainWindow : Window
         {
             Item("Nuovo contest…", () => _ = PickContest()),
             Item("Apri log…", () => _ = OpenLogFile()),
-            Item("Log di stazione", OpenStationLog),
+            Item("Log di stazione", () => _ = OpenStationLog()),
             Item("Log di prova", OpenPracticeLog),
             Item("Cancella il log di prova…", () => _ = DeletePracticeLog()),
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
@@ -460,7 +460,7 @@ public sealed partial class MainWindow : Window
         var conf = new MenuItem { Header = "Impostazioni" };
         conf.ItemsSource = new object[]
         {
-            Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
+            Item("Stazione…", OpenStations),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             Item("Operatori, ognuno col suo nominativo…", () => OpenGroup()),
             LanguageMenu(),
@@ -904,14 +904,15 @@ public sealed partial class MainWindow : Window
         var def = practice ? PracticeLog.Definition : _defs.FirstOrDefault(d => d.Id == id) ?? (string.IsNullOrEmpty(file) ? null : RulesOfLog(id, file)?.Def) ?? _defs.FirstOrDefault();   // un log tiene anche un contest tolto dalle regole nuove
         if (def == null) return false;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
-            file = practice ? PracticeFile : def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+            file = practice ? PracticeFile : def.IsStationLog ? StationLogFor(file) : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        if (def.IsStationLog && OrphanLog(file)) return false;
         var rules = practice ? null : RulesOfLog(def.Id, file);   // quelle con cui il log è nato; il log di prova non ne ha
         if (rules != null) def = rules.Def;
         FlushUpdates();   // correzioni del log di adesso ancora da mandare alle altre postazioni
         bool other = _session is { } open && !string.Equals(open.FilePath, file, StringComparison.OrdinalIgnoreCase);
         if (other) _addWin?.Close();
         if (PaperOn && !string.Equals(_paperFile, file, StringComparison.OrdinalIgnoreCase)) PaperOff(newLog: true);
-        var before = _s.ContestHeaders.GetValueOrDefault(def.Id);
+        var before = _s.ContestHeaders.GetValueOrDefault(def.Id); var wasStation = _s.Stations.Now;
         LogLock? logLock;
         if (practice) { if (!PracticeLog.Active) RememberLog(); PracticeLog.Active = true; }   // il blocco viene prima del log
         try
@@ -926,6 +927,7 @@ public sealed partial class MainWindow : Window
                 if (!_s.OwnCalls && now.OnAir.Length > 0) { now.OnAir = ""; _s.UseContest(def.Id); }
             }
             var head = def.IsStationLog ? null : ContestSession.ReadHeader(file);
+            _s.PutInUse(StationOfLog(def, file, head?.Header));   // con più stazioni: quella con cui il log è nato
             Use(head?.Header);
             logLock = LockLog(file, out bool readOnly);
             _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock, head == null && !def.IsStationLog ? Use : null);
@@ -933,7 +935,8 @@ public sealed partial class MainWindow : Window
         catch (Exception ex)
         {
             PracticeLog.Active = PracticeLog.Is(_session?.Def.Id);
-            // il log di prima continua coi dati del suo contest
+            // il log di prima continua con la sua stazione e coi dati del suo contest
+            _s.PutInUse(wasStation);
             if (before != null) _s.ContestHeaders[def.Id] = before; else _s.ContestHeaders.Remove(def.Id);
             if (_session != null) { _s.UseContest(_session.Def.Id); _s.OwnCalls = _session.OwnCalls != null; }
             Diagnostics.Write("Apertura del log", ex);
@@ -969,6 +972,7 @@ public sealed partial class MainWindow : Window
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
         Services?.OnContestChanged();
+        SayStation();
         OfferBackup();
         return true;
     }
@@ -992,7 +996,7 @@ public sealed partial class MainWindow : Window
     {
         var dlg = new ContestPicker(_defs, _s, _cty, next30);
         var id = await dlg.ShowDialog<string?>(this);
-        if (id == ContestDefinition.StationLogId) OpenStationLog();
+        if (id == ContestDefinition.StationLogId) await OpenStationLog();
         else if (id != null) await NewContest(id);
     }
 
@@ -1001,15 +1005,23 @@ public sealed partial class MainWindow : Window
     {
         if (_defs.FirstOrDefault(d => d.Id == id) is not { } def) return;
         using var hold = HoldNotices();   // dati, poi messaggi: bande, promemoria e modulo VHF vengono dopo
-        if (!await new ContestHeaderDialog(_s, def.Id, def.Name, def, start: true, _cty).ShowDialog<bool>(this)) return;
+        var wasStation = _s.Stations.Now;
+        for (string? pick = null; ;)   // si riapre coi dati della stazione scelta, o appena aggiunta
+        {
+            var d = new ContestHeaderDialog(_s, def.Id, def.Name, def, start: true, _cty, pick);
+            bool ok = await d.ShowDialog<bool>(this);
+            if (d.OtherStation is { } other) { pick = other; continue; }
+            if (!ok) return;
+            break;
+        }
         try
         {
             var h = _s.HeaderForLog(def.Id);
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, def.Id, h);
-            if (!OpenContest(def.Id, file)) return;
+            if (!OpenContest(def.Id, file)) { BackToStation(wasStation); return; }
         }
-        catch (Exception ex) { Diagnostics.Write("Nuovo log", ex); Toast("Non riesco a creare il file del log: " + ErrorText.Of(ex)); return; }
+        catch (Exception ex) { BackToStation(wasStation); Diagnostics.Write("Nuovo log", ex); Toast("Non riesco a creare il file del log: " + ErrorText.Of(ex)); return; }
         await CheckMacros();
     }
 
@@ -1066,10 +1078,8 @@ public sealed partial class MainWindow : Window
         catch (Exception ex) { Diagnostics.Write("Nome del log", ex); return !File.Exists(f) && File.Exists(to) ? to : f; }   // mai un nome che non c'è: ripartirebbe da un log vuoto
     }
 
-    /// <summary>Il log di stazione è sempre lo stesso file.</summary>
-    static string StationLogFile => Path.Combine(Settings.LogDir, $"{ContestDefinition.StationLogId}_log.yalog");
-
-    void OpenStationLog() => OpenContest(ContestDefinition.StationLogId, StationLogFile);
+    /// <summary>Il log di stazione è sempre lo stesso file; con più stazioni ognuna ha il suo.</summary>
+    string StationLogFile => Path.Combine(Settings.LogDir, _s.Stations.StationLogNow);
 
     void ShowSendLog()
     {
@@ -1084,6 +1094,8 @@ public sealed partial class MainWindow : Window
     {
         if (_session == null || PracticeRefused() || _defs.FirstOrDefault(d => d.IsStationLog) is not { } def) return;
         if (_session.Def.IsStationLog) { Toast("Questo è già il log di stazione: apri prima il contest da copiare"); return; }
+        if (_s.ManyStations && _session.Engine.Group == null && _s.Stations.Match(_s.Station.Call) != _s.Stations.Now)
+        { Toast($"Il log è di {_s.Station.Call}, che non è nell'elenco delle stazioni: nel log di stazione di {_s.GeneralCall} i suoi QSO non vanno. Aggiungi la stazione e riapri il log"); return; }
         using var hold = YaContest.Core.Data.LogLock.TryTake(StationLogFile, out bool busy);
         if (busy) { Toast("Il log di stazione è aperto in un'altra copia di YA-CONTEST: chiudila e riprova"); return; }
         try
@@ -1127,7 +1139,7 @@ public sealed partial class MainWindow : Window
         if (Bounds.Width > 0) ApplyLayout(Bounds.Width);   // dopo le impostazioni (es. decodificatore CW acceso/spento)
         var s = _session;
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}" + (s.Def.Distance != null && _s.Station.Locator.Length > 0 ? $" · {_s.Station.Locator}" : "");
-        Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : "");
+        Title = $"YA-CONTEST — {(_s.ManyStations ? _s.Station.Call + " — " : "")}{s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : "");
         var r = s.Score;
         RefreshRows(s, r); ShowGroup();
         _status.Text = $"QSO {r.Qsos}   Punti {r.Points:N0}" + (_session?.Def.Mults.Count > 0 ? $"   Molt. {r.Mults:0.#}" : "") + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + $"  Rate {Rate(10)}/h";

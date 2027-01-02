@@ -37,7 +37,7 @@ public sealed partial class MainWindow
                 switch (c)
                 {
                     case StartChoice.Contest: await PickContest(next30: true); break;
-                    case StartChoice.Station: OpenStationLog(); break;
+                    case StartChoice.Station: await OpenStationLog(); break;
                     case StartChoice.Practice: OpenPracticeLog(); break;
                     case StartChoice.Arrival: await ShowArrival(); break;
                 }

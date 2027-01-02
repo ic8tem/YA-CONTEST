@@ -11,9 +11,9 @@ namespace YaContest.Core.Data;
 
 public static class ProfileSettings
 {
-    public const string Main = "impostazioni.json", Vhf = "modulo-vhf.json", Messages = "messaggi.json";
+    public const string Main = "impostazioni.json", Vhf = "modulo-vhf.json", Messages = "messaggi.json", Stations = "stazioni.json";
     /// <summary>File di impostazioni: non si copia com'è, si adatta alla partenza e all'arrivo.</summary>
-    public static bool IsSettings(string name) => name is Main or Vhf or Messages;
+    public static bool IsSettings(string name) => name is Main or Vhf or Messages or Stations;
     /// <summary>Al posto della cartella del profilo, che su ogni PC è diversa.</summary>
     public const string Here = "{profilo}/";
 

@@ -15,7 +15,7 @@ namespace YaContest.Core.Data;
 public static class ProfileNames
 {
     // solo ciò che si conosce: le copie delle impostazioni («buona», «illeggibile») hanno dentro le password, mappe e registri si rifanno
-    static readonly string[] Files = { ProfileSettings.Main, ProfileSettings.Vhf, ProfileSettings.Messages, "cty.dat", "regolamenti.json", CallExceptions.FileName };
+    static readonly string[] Files = { ProfileSettings.Main, ProfileSettings.Vhf, ProfileSettings.Messages, ProfileSettings.Stations, "cty.dat", "regolamenti.json", CallExceptions.FileName };
     static readonly string[] Folders = { "log", "dati", "voce", "WAV", "contest", "lingue", "sked" };
     static readonly HashSet<string> Programs = new(StringComparer.OrdinalIgnoreCase)
     {

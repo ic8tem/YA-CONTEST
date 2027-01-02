@@ -531,6 +531,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public string QrzLogbookKey { get; set; } = "";
     /// <summary>In un gruppo (IAC) ogni operatore ha il suo logbook QRZ: le chiavi degli altri; quella sopra è del titolare. Mai nel log.</summary>
     public List<OperatorQrz> QrzOperators { get; set; } = new();
+    /// <summary>Con più stazioni: di quale è la chiave qui sopra (vuoto = la prima); le chiavi delle altre stanno in <see cref="QrzOperators"/>.</summary>
+    public string QrzLogbookCall { get; set; } = "";
     /// <summary>LoTW: Station Location di TQSL usata per l'invio e percorso di tqsl (vuoto = quello di serie).</summary>
     public string LotwStation { get; set; } = "";
     public string LotwTqslPath { get; set; } = "";
@@ -634,7 +636,7 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public List<string> LostTold { get; set; } = new();
 
     /// <summary>Il salvataggio non riesce; arriva da un altro thread, una volta sola finché non riprende.</summary>
-    public static event Action<Exception>? SaveFailed { add { Disk.Failed += value; MsgDisk.Failed += value; } remove { Disk.Failed -= value; MsgDisk.Failed -= value; } }
+    public static event Action<Exception>? SaveFailed { add { Disk.Failed += value; MsgDisk.Failed += value; StDisk.Failed += value; } remove { Disk.Failed -= value; MsgDisk.Failed -= value; StDisk.Failed -= value; } }
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
@@ -670,7 +672,7 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     {
         if (!ContestHeaders.TryGetValue(id, out var h))
         {
-            var st = _owner ?? Station;
+            var st = ManyStations ? GeneralStation() : _owner ?? Station;   // il log aperto può essere di un'altra stazione
             ContestHeaders[id] = h = new ContestHeader { Name = st.Name, Email = st.Email, Club = st.Club, Operators = st.Operators, Category = Category };
         }
         return h;
@@ -701,7 +703,7 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
         try
         {
             if (ReadOnly) return;
-            SaveMessages(wait);
+            SaveMessages(wait); SaveStations(wait);
             var text = Secrets.Seal(JsonSerializer.Serialize(this, Opts));
             if (!wait) Disk.Save(text);
             else if (Disk.SaveNow(text) is { } ex) Diagnostics.Write("Salvataggio impostazioni", ex);

@@ -192,12 +192,14 @@ public class TropoIndexTests
     sealed class FakeMaps(string html) : HttpMessageHandler
     {
         public Action? BeforeSecond;
+        public Func<string, HttpStatusCode?> Fail = _ => null;
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var u = request.RequestUri!.ToString();
             if (u.EndsWith(".html")) return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(html) });
             if (u.Contains("eur030")) BeforeSecond?.Invoke();
             ct.ThrowIfCancellationRequested();
+            if (Fail(u) is { } bad) return Task.FromResult(new HttpResponseMessage(bad));
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[] { 2 }) });
         }
     }
@@ -230,11 +232,57 @@ public class TropoIndexTests
 
             fake.BeforeSecond = null;
             await Idx().UpdateAsync(http, dir, 72, CancellationToken.None);
-            Assert.Equal(new byte[] { 2 }, File.ReadAllBytes(png));
+            Assert.False(File.Exists(png));   // non serve più
+            Assert.Equal(new byte[] { 2 }, File.ReadAllBytes(Path.Combine(dir, $"tropo_hep_eur_{run:yyyyMMddHH}_024.png")));
             var done = Idx();
             Assert.True(done.LoadCache(dir));
             Assert.Equal(2, done.Rasters.Count);
             Assert.All(done.Rasters, r => Assert.Equal(run, r.RunUtc));
+        }
+        finally { TropoIndex.Decoder = old; try { Directory.Delete(dir, true); } catch { } }
+    }
+
+    [Fact]
+    public async Task Scaricamento_a_meta_tiene_le_mappe_buone()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "ya-vhf-tropo-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var old = TropoIndex.Decoder;
+        try
+        {
+            TropoIndex.Decoder = _ => Image();
+            DateTime now = DateTime.UtcNow, run = now.Date.AddHours(12), oldRun = run.AddDays(-1);
+            string Page(DateTime r, params int[] h) => string.Concat(h.Select(x => $"<img src=\"tr_map/fcst/eur{x:000}.png?v{r:yyyyMMdd}\">"));
+            TropoIndex Idx() => new() { RegionEnabled = r => r.Key == "hep_eur" };
+            List<string> Have(TropoIndex x) => x.Rasters.Select(r => $"{(r.RunUtc == run ? "nuova" : "prima")} +{(r.ValidUtc - run).TotalHours:0}").OrderBy(x => x).ToList();
+            var idx = Idx();
+            using (var h0 = new HttpClient(new FakeMaps(Page(oldRun, 48, 54, 60)))) await idx.UpdateAsync(h0, dir, 72, CancellationToken.None);
+            Assert.Equal(new[] { "prima +24", "prima +30", "prima +36" }, Have(idx));
+
+            // arriva solo la prima delle tre: le altre due restano quelle di prima, in memoria e sul disco
+            var fake = new FakeMaps(Page(run, 24, 30, 36)) { Fail = u => u.Contains("eur024") ? null : HttpStatusCode.ServiceUnavailable };
+            using var http = new HttpClient(fake);
+            await idx.UpdateAsync(http, dir, 72, CancellationToken.None);
+            Assert.Equal(new[] { "nuova +24", "prima +30", "prima +36" }, Have(idx));
+            Assert.InRange((now - idx.LastUpdateUtc).TotalHours, 4.9, 5.1);   // si riprova fra un'ora, non fra sei
+            var disk = Idx(); Assert.True(disk.LoadCache(dir)); Assert.Equal(Have(idx), Have(disk));
+            // programma appena aperto, niente in memoria: le mappe di prima si riprendono dal disco
+            var fresh = Idx(); await fresh.UpdateAsync(http, dir, 72, CancellationToken.None); Assert.Equal(Have(idx), Have(fresh));
+            // non arriva niente: resta tutto com'era
+            fake.Fail = _ => HttpStatusCode.ServiceUnavailable;
+            await idx.UpdateAsync(http, dir, 72, CancellationToken.None);
+            Assert.Equal(new[] { "nuova +24", "prima +30", "prima +36" }, Have(idx));
+            var empty = Idx(); await empty.UpdateAsync(http, dir, 72, CancellationToken.None); Assert.Equal(Have(idx), Have(empty));
+            // una mappa che il sito non ha (404): si tiene quella di prima, ma non si torna a chiederla ogni ora
+            fake.Fail = u => u.Contains("eur036") ? HttpStatusCode.NotFound : null;
+            await idx.UpdateAsync(http, dir, 72, CancellationToken.None);
+            Assert.Equal(new[] { "nuova +24", "nuova +30", "prima +36" }, Have(idx));
+            Assert.InRange((DateTime.UtcNow - idx.LastUpdateUtc).TotalHours, 0, 0.1);
+            // completo: solo quelle nuove, e sul disco non avanza niente
+            fake.Fail = _ => null;
+            await idx.UpdateAsync(http, dir, 72, CancellationToken.None);
+            Assert.Equal(new[] { "nuova +24", "nuova +30", "nuova +36" }, Have(idx));
+            Assert.Equal(3, Directory.GetFiles(dir, "*.png").Length); Assert.Empty(Directory.GetFiles(dir, "*.tmp"));
         }
         finally { TropoIndex.Decoder = old; try { Directory.Delete(dir, true); } catch { } }
     }

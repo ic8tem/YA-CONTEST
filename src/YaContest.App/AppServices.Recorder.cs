@@ -127,10 +127,8 @@ public sealed partial class AppServices
         {
             if (Transmitting || RttyEngine.IsPlaying && !_replaying) { _w.Toast("Sta trasmettendo: riascolta dopo"); return false; }
             if (RttyEngine.IsPlaying) RttyEngine.StopPlaying();
-            var outs = RttyEngine.PlaybackDevices().ToList();
-            int dev = _s.DenoiseOutDevice.Length > 0 ? outs.FindIndex(d => d.Name == _s.DenoiseOutDevice) : -1;
-            int real = dev >= 0 ? dev : outs.FindIndex(d => d.IsDefault);   // «predefinito» può essere proprio la scheda della radio
-            if (real == _s.AudioOutDevice && real >= 0) { _w.Toast("L'uscita scelta è quella verso la radio: scegli le cuffie del PC in Impostazioni › Radio, keyer e audio › Audio"); return false; }
+            var (dev, why) = ListenOutput.Pick(RttyEngine.PlaybackDevices(), _s.DenoiseOutDevice, _s.AudioOutDevice);
+            if (dev < 0) { _w.Toast(why); return false; }
             float peak = x.Length == 0 ? 0 : x.Max(Math.Abs); if (peak > 0.001f) { float g = 0.6f / peak; for (int i = 0; i < x.Length; i++) x[i] *= g; }
             _hearing = null; _replaying = true;
             RttyEngine.Play(x, rate, dev);

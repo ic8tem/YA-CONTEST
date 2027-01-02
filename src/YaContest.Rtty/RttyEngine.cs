@@ -64,6 +64,26 @@ public readonly record struct RttyStatus(
 /// <summary>A sound-card device.</summary>
 public readonly record struct AudioDevice(int Index, string Name, bool IsDefault);
 
+/// <summary>Su che scheda riascoltare: mai su quella verso la radio. «Predefinito» è la scheda che Windows dà adesso a tutti e due.</summary>
+public static class ListenOutput
+{
+    const string Where = "Impostazioni › Radio, keyer e audio › Audio";
+
+    /// <param name="listen">Nome dell'uscita per l'ascolto; vuoto = predefinito.</param>
+    /// <param name="tx">Uscita verso la radio; −1 = predefinito.</param>
+    /// <returns>La scheda, sempre col suo numero; −1, col motivo, se è quella della radio o non si può sapere.</returns>
+    public static (int Index, string Why) Pick(IReadOnlyList<AudioDevice> outs, string listen, int tx)
+    {
+        AudioDevice? At(Func<AudioDevice, bool> f) => outs.Where(f).Select(d => (AudioDevice?)d).FirstOrDefault();
+        if (listen.Length == 0 && tx < 0) return (-1, $"Riascolto fermo: le due uscite sono su «predefinito», potrebbe essere la scheda della radio. Scegli l'uscita per l'ascolto in {Where}");
+        if ((listen.Length > 0 ? At(d => d.Name == listen) : At(d => d.IsDefault)) is not { } l)
+            return (-1, listen.Length > 0 ? $"Riascolto fermo: l'uscita «{listen}» non c'è" : $"Riascolto fermo: non si sa qual è la scheda predefinita. Scegli l'uscita per l'ascolto in {Where}");
+        if ((tx < 0 ? At(d => d.IsDefault) : At(d => d.Index == tx)) is not { } r) return (-1, $"Riascolto fermo: non si sa qual è la scheda verso la radio. Sceglila in {Where}");
+        // due schede con lo stesso nome (due radio USB) non si distinguono
+        return l.Index == r.Index || l.Name == r.Name ? (-1, $"Riascolto fermo: «{l.Name}» è anche l'uscita verso la radio. Scegli due schede diverse in {Where}") : (l.Index, "");
+    }
+}
+
 /// <summary>
 /// RTTY receiver (three decoders) on a native handle. Thread-safe: feed audio
 /// (<see cref="Process(float[], int)"/>) or let the engine capture from a

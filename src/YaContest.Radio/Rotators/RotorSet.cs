@@ -222,6 +222,8 @@ public sealed class RotorUnit : IDisposable
     public double? Target { get; private set; }
     public bool Moving { get; private set; }
     public RotorAlarm Alarm { get; private set; }
+    /// <summary>Fermato per sicurezza: si muove solo con un comando a mano. Lo toglie il primo comando accettato, non lo STOP.</summary>
+    public bool NeedsHand { get; internal set; }
     /// <summary>Errore dell'ultimo comando; vuoto se è andato.</summary>
     public string CommandError { get; private set; } = "";
     /// <summary>La lettura è oltre il giro completo.</summary>
@@ -238,7 +240,7 @@ public sealed class RotorUnit : IDisposable
         lock (_lock)
         {
             _free = _way = 0; _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN; _nudge = null;
-            Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
+            Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; NeedsHand = false; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
         Send(c, Config.Elevation ? el : null);
         return RotorRefusal.None;
@@ -257,7 +259,7 @@ public sealed class RotorUnit : IDisposable
         {
             _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = RotorPlanner.Command(Config, end);
             _started = _moved = now ?? DateTime.UtcNow; _lastPos = p;
-            Target = Bearing.Norm360(end + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
+            Target = Bearing.Norm360(end + Config.AzOffset); Moving = true; NeedsHand = false; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
         Send(_command);
         return true;
@@ -398,7 +400,7 @@ public sealed class RotorUnit : IDisposable
                 double d = RotorPlanner.AngDiff(p, _mark) * _way;
                 if (d > 0 || running < _coast) _mark = p; else if (d < -8) Alarm = RotorAlarm.WrongWay;
             }
-            if (Alarm != RotorAlarm.None) { Moving = false; Target = null; _free = _way = 0; again = null; _nudge = null; }
+            if (Alarm != RotorAlarm.None) { NeedsHand = true; Moving = false; Target = null; _free = _way = 0; again = null; _nudge = null; }
             else if (again == null && stallSec >= 6 && _repeats < 2 && running >= stallSec * (_repeats + 1) / 3.0) { _repeats++; again = _command; }
         }
         if (again is double c) { Send(c); return _free != 0 && !Config.KnowsPath ? RotorAlarm.None : RotorAlarm.Repeated; }
@@ -427,7 +429,10 @@ public sealed class RotorSet : IDisposable
     /// <summary>Rotore comandato: null = quelli della banda in uso.</summary>
     public RotorUnit? Selected { get; set; }
 
-    public RotorUnit Add(RotorConfig c, IRotator r) { var u = new RotorUnit(c, r); _units.Add(u); return u; }
+    public RotorUnit Add(RotorConfig c, IRotator r) { var u = new RotorUnit(c, r) { NeedsHand = _needHand.Contains(Key(c)) }; _units.Add(u); return u; }
+    // il fermo di sicurezza resta anche quando i rotori si riaprono (un OK in qualunque finestra delle impostazioni)
+    readonly HashSet<(string, string, string, int)> _needHand = new();
+    static (string, string, string, int) Key(RotorConfig c) => (c.Type, c.Port, c.Host, c.RemoteNumber);
 
     /// <summary>
     /// Rotori da muovere: quello scelto, altrimenti quelli della banda. Vuoto se nessuno la serve: allora non si muove niente.
@@ -469,5 +474,13 @@ public sealed class RotorSet : IDisposable
     /// <summary>Ferma tutti i rotori, qualunque sia quello scelto.</summary>
     public void StopAll() { foreach (var u in _units) try { u.Stop(); } catch { } }
 
-    public void Dispose() { foreach (var u in _units) try { u.Dispose(); } catch { } _units.Clear(); }
+    public void Dispose()
+    {
+        foreach (var u in _units)
+        {
+            if (u.NeedsHand) _needHand.Add(Key(u.Config)); else _needHand.Remove(Key(u.Config));
+            try { u.Dispose(); } catch { }
+        }
+        _units.Clear();
+    }
 }

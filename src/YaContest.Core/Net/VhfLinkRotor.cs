@@ -50,6 +50,8 @@ public sealed class CqTracker
     /// <summary>CQ finiti dall'avvio.</summary>
     public int Count { get; private set; }
     bool _sending, _mic, _run; DateTime _until;
+    DateTime? _tail;   // fine dell'ultimo messaggio del programma: la radio può dirsi in aria ancora per un po' (CAT in ritardo, semi break-in)
+    const double TailSeconds = 3;
 
     /// <summary>Parte un CQ del programma.</summary>
     public void Started(DateTime now) { On = _sending = true; _mic = false; _until = now.AddSeconds(ByHandSeconds); }
@@ -58,6 +60,7 @@ public sealed class CqTracker
     /// <summary>Finita una trasmissione del programma.</summary>
     public void Finished(DateTime now)
     {
+        _tail = now; _mic = false;
         if (!_sending) return;
         _sending = false; Count++; _until = now.AddSeconds(ByHandSeconds);
     }
@@ -67,6 +70,8 @@ public sealed class CqTracker
     {
         if (_run && !run) { On = _sending = _mic = false; }
         _run = run;
+        if (!byRadio || _tail is { } t && (now - t).TotalSeconds >= TailSeconds) _tail = null;
+        if (_tail != null) byRadio = false;
         if (byRadio && run && fieldEmpty) _mic = On = true;
         else if (_mic && !byRadio) { _mic = false; if (fieldEmpty) Count++; }
         if (!On) return;

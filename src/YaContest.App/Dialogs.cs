@@ -614,7 +614,7 @@ public sealed partial class RadioDialog : FormDialog
         var pcOuts = new List<string> { "predefinito" };
         try { pcOuts.AddRange(YaContest.Radio.Audio.Denoiser.PlaybackDevices()); } catch { }
         _nrOut = Row("Uscita per l'ascolto (cuffie del PC)", Combo(pcOuts, string.IsNullOrEmpty(s.DenoiseOutDevice) ? "predefinito" : s.DenoiseOutDevice),
-            "Scheda o cuffie del PC su cui ascoltare. Non la scheda audio collegata alla radio (quella è l'uscita verso la radio, per la trasmissione).");
+            "Scheda o cuffie del PC su cui ascoltare. Non la scheda audio collegata alla radio (quella è l'uscita verso la radio, per la trasmissione). Per riascoltare non può restare su «predefinito» insieme all'uscita verso la radio.");
         _nrMix = Row("Miscela (% di audio ripulito)", Num(s.DenoiseMix, 0, 100),
             "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");

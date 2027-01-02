@@ -396,7 +396,9 @@ public sealed class PeerLink : IDisposable
     /// <summary>Le stazioni col permesso di trasmettere in questo momento.</summary>
     public IReadOnlyList<TxLease> Holders => IsMaster ? Interlock!.Holders : _holders;
 
-    /// <summary>Un'altra stazione sta trasmettendo (per chi aspetta il suo turno).</summary>
+    /// <summary>Questa stazione sta trasmettendo (per chi aspetta che smetta).</summary>
+    public bool OnAir(string station) => Holders.Any(h => Same(h.Station, station));
+    /// <summary>Un'altra stazione, qualunque, sta trasmettendo.</summary>
     public bool OthersOnAir => Holders.Any(h => !Same(h.Station, Station));
 
     /// <summary>Quello che questa postazione sta mandando è un CQ.</summary>

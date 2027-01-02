@@ -199,21 +199,15 @@ public sealed partial class AppServices
         try
         {
             Ui(() => _w.Toast($"In attesa: l'altra radio ({d.By}) sta trasmettendo. Parte da solo quando finisce, Esc lo toglie"));
+            Ui(() => { _qsoTrack.Waiting = true; SendStatus(); });   // in QSO già adesso: il CQ automatico dell'altro non riparte
             var end = DateTime.UtcNow.AddSeconds(WaitTurnSec);
-            while (d.Wait)
-            {
-                do await Task.Delay(30).ConfigureAwait(false);
-                while (l.OthersOnAir && gen == Volatile.Read(ref _txGen) && DateTime.UtcNow < end);
-                if (gen != Volatile.Read(ref _txGen)) return TxDecision.Deny("Messaggio tolto dall'attesa");
-                if (DateTime.UtcNow >= end) return TxDecision.Deny($"L'altra radio ({d.By}) trasmette ancora: messaggio non mandato");
-                if (Left()) return TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText);
-                d = await Ask().ConfigureAwait(false);
-            }
+            d = await YaContest.Core.MultiOp.CqTurn.WaitAsync(d, () => Left() ? Task.FromResult(TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText)) : Ask(), l.OnAir,
+                by => gen != Volatile.Read(ref _txGen) ? "Messaggio tolto dall'attesa" : DateTime.UtcNow >= end ? $"L'altra radio ({by}) trasmette ancora: messaggio non mandato" : null).ConfigureAwait(false);
             if (!d.Allowed || !Left()) return d;
             if (_txHold.Count == 0) l.ReleaseTransmit();   // permesso appena avuto e non usato
             return TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText);
         }
-        finally { _txHold.Enter(() => SetAmpTx(true)); _txTurn.Release(); }
+        finally { _txHold.Enter(() => SetAmpTx(true)); Ui(() => _qsoTrack.Waiting = false); _txTurn.Release(); }
     }
 
     // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati

@@ -1324,6 +1324,7 @@ public sealed partial class AppServices : IDisposable
             if (cts.IsCancellationRequested) LanClearTx(la);
             return;
         }
+        StopReplay();   // l'uscita del programma è una sola: fermato dopo, taglierebbe il messaggio
         RttyEngine.Play(samples, rate, _s.AudioOutDevice); started?.Invoke();
         var end = DateTime.UtcNow.AddSeconds(samples.Length / (double)rate + 2);
         await Task.Delay(100, CancellationToken.None).ConfigureAwait(false);
@@ -2246,6 +2247,7 @@ public sealed partial class AppServices : IDisposable
     {
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
+        StopReplay();   // avviato mentre il messaggio aspettava il permesso
         try { if (await If12BeforeTxAsync().ConfigureAwait(false)) return true; }
         catch (Exception) { TxDone(); throw; }
         TxDone();   // la radio è rimasta in AM: non si trasmette
@@ -2500,7 +2502,7 @@ public sealed partial class AppServices : IDisposable
             else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
             else if (t == "moon") { if (e.TryGetProperty("on", out var mo)) SetMoon(mo.ValueKind == System.Text.Json.JsonValueKind.True); }
             else if (t == "aim") SetAim(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az })); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (!(e.TryGetProperty("tour", out var ts) && ts.ValueKind == System.Text.Json.JsonValueKind.True && TourStepTooLate) && TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az })); }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }

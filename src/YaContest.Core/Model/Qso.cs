@@ -70,6 +70,11 @@ public sealed class Qso
     [System.Text.Json.Serialization.JsonIgnore]
     public bool Counts => !IsDupe && !XQso;
 
+    /// <summary>Dati scritti da una versione più nuova, che qui non si conoscono: correggendo il QSO restano nel log. Null se non ce ne sono.
+    /// In rete e nel file del multi-operatore non vanno (PeerJson).</summary>
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
+
     public string Exch(int i) => i < RcvdExch.Length ? RcvdExch[i] : "";
 }
 
@@ -95,6 +100,10 @@ public sealed class Qtc
     public DateTime? QsoUtc { get; set; }
     /// <summary>Frequenza in kHz (0 = non nota: nel Cabrillo va l'inizio della banda).</summary>
     public double FreqKHz { get; set; }
+    /// <summary>Dati scritti da una versione più nuova, che qui non si conoscono: correggendo il QTC restano nel log. Null se non ce ne sono.
+    /// In rete e nel file del multi-operatore non vanno (PeerJson).</summary>
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
 }
 
 /// <summary>Dati della propria stazione.</summary>

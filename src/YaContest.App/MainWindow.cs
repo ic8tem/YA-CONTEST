@@ -239,6 +239,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(ReadOnlyBanner());
         root.Children.Add(NetBar());
         root.Children.Add(BackupBar());
+        root.Children.Add(LogVersionBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -891,6 +892,7 @@ public sealed partial class MainWindow : Window
             return false;
         }
         LogOpened(logLock);
+        CheckLogVersion(_session);   // prima di scriverci
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();

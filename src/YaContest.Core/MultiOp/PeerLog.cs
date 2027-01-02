@@ -298,7 +298,14 @@ internal static class PeerJson
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public static T Clone<T>(T o) => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(o, Options), Options)!;
+    /// <summary>Copia senza i dati sconosciuti di una versione più nuova (Extra): in rete i nomi si scrivono in un altro modo, tornerebbero doppi.</summary>
+    public static T Clone<T>(T o)
+    {
+        var c = JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(o, Options), Options)!;
+        if ((c as Qso ?? (c as SharedQso)?.Qso) is { } q) q.Extra = null;
+        if ((c as Qtc ?? (c as SharedQtc)?.Qtc) is { } t) t.Extra = null;
+        return c;
+    }
 
     /// <summary>Copia di un QSO, compresi i moltiplicatori nuovi.</summary>
     public static Qso CloneQso(Qso q) { var c = Clone(q); c.NewMults.Clear(); c.NewMults.AddRange(q.NewMults); return c; }

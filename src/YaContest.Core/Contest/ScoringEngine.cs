@@ -700,10 +700,10 @@ public sealed class ScoringEngine
     /// <summary>Punteggio di un operatore dopo l'ultimo calcolo; di tutto il log dove non si opera ognuno col suo nominativo.</summary>
     public ScoreResult ScoreOf(string op) => _state is { } st ? Finish(Part(st, op), null) : new ScoreResult();
 
-    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, string? As, DateTime Time, bool XQso)
+    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, string? As, string? MyRefs, DateTime Time, bool XQso)
     {
-        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.RcvdAs, q.TimeUtc, q.XQso);
-        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.RcvdAs == As && q.TimeUtc == Time && q.XQso == XQso;
+        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.RcvdAs, q.MyRefs, q.TimeUtc, q.XQso);
+        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.RcvdAs == As && q.MyRefs == MyRefs && q.TimeUtc == Time && q.XQso == XQso;
     }
 
     readonly record struct StationPrint(string Call, string Country, string Continent, int Cq, int Itu, string Locator, string Iota, string Province, double Power, string Member, string State, string Section)

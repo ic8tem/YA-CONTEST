@@ -203,6 +203,19 @@ public class AllowedHoursTests
         Assert.Equal(id.StartsWith("SO") ? 24d : (double?)null, TimeLimits.For(Def("ARRLRTTY"), cat)?.MaxOperatingHours);
     }
 
+    /// <summary>«NL» dal Labrador già deciso: conta anche nel punteggio delle sole ore ammesse, che lavora su una copia dei QSO.</summary>
+    [Fact]
+    public void ArrlRtty_LabradorDecisoContaAncheNelleOreAmmesse()
+    {
+        double Mults(string? code)
+        {
+            var log = Log(Rtty, Mode.RTTY, (0, 590), (720, 1260), (1310, 1500), (1560, 1790));
+            log[3].Call = "VO2AC"; log[3].RcvdExch = new[] { "599", "NL" }; log[3].RcvdAs = code;
+            return Of(Eng("ARRLRTTY"), log, "SINGLE-OP NON-ASSISTED ALL LOW RTTY ONE FIXED")!.Score.Mults;
+        }
+        Assert.Equal(Mults(null) + 1, Mults("LB"));
+    }
+
     /// <summary>ARRL RTTY, terza pausa: il programma non la dice «già valida», perché riprendendo diventa attività.</summary>
     [Fact]
     public void TerzaPausaInCorso()

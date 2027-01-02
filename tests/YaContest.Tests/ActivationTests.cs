@@ -28,6 +28,18 @@ public sealed class ActivationTests : IDisposable
     static ActivationProgress P(IReadOnlyCollection<Qso> log, string own, DateTime? now = null) => Assert.Single(Activation.Progress(log, own, now ?? Day));
     static List<ActivationFile> Files(IEnumerable<Qso> log, string own) => ActivationFiles.Build(log, Me, own, "1.0").Files;
 
+    /// <summary>Cambiata solo la mia referenza: è una correzione (va in rete e ferma chi salva sopra), e il conto dei doppi si rifà.</summary>
+    [Fact]
+    public void Cambiare_la_mia_referenza_e_una_correzione()
+    {
+        var a = Q("DL1ABC", my: "IT-1234"); var b = Q("DL1ABC", min: 30, my: "IT-1234");
+        Assert.True(QsoEdit.Same(a, Q("DL1ABC", my: "IT-1234"))); Assert.False(QsoEdit.Same(a, Q("DL1ABC", my: "IT-5678")));
+        var e = new ScoringEngine(Def, Me, null); var log = new List<Qso> { a, b };
+        Assert.Equal(1, e.Score(log).Dupes);
+        b.MyRefs = "IT-5678";
+        Assert.Equal(0, e.Score(log).Dupes);
+    }
+
     // ------------------------------------------------------------------ forma
     [Theory]
     [InlineData("it-1234", RefProgram.Pota, "IT-1234")]

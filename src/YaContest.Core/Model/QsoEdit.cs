@@ -12,7 +12,7 @@ public static class QsoEdit
     /// <summary>Gli stessi dati scritti dall'operatore: il numero nel log e quello che calcola il programma (punti, doppi, paese) non contano.</summary>
     public static bool Same(Qso a, Qso b) =>
         a.TimeUtc == b.TimeUtc && a.FreqKHz == b.FreqKHz && a.Band == b.Band && a.Mode == b.Mode && a.Call == b.Call && a.SentRst == b.SentRst && a.SentExch == b.SentExch
-        && a.RcvdRst == b.RcvdRst && a.RcvdExch.SequenceEqual(b.RcvdExch) && a.RcvdAs == b.RcvdAs && a.SentNr == b.SentNr && a.Operator == b.Operator && a.Radio == b.Radio && a.IsRun == b.IsRun
+        && a.RcvdRst == b.RcvdRst && a.RcvdExch.SequenceEqual(b.RcvdExch) && a.RcvdAs == b.RcvdAs && a.MyRefs == b.MyRefs && a.SentNr == b.SentNr && a.Operator == b.Operator && a.Radio == b.Radio && a.IsRun == b.IsRun
         && a.Comment == b.Comment && a.Station == b.Station && a.XQso == b.XQso && a.NoCat == b.NoCat && a.TxForbidden == b.TxForbidden && a.LocUnconfirmed == b.LocUnconfirmed;
 
     /// <summary>

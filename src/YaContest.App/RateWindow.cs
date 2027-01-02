@@ -187,7 +187,7 @@ public sealed class RateWindow : Window
     static Qso Clone(Qso q) => new()
     {
         Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch,
-        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch.ToArray(), SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun,
+        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch.ToArray(), RcvdAs = q.RcvdAs, MyRefs = q.MyRefs, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun,
         Comment = q.Comment, Station = q.Station,
     };
 

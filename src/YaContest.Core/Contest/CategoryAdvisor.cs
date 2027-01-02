@@ -100,7 +100,7 @@ public static class CategoryAdvisor
     internal static Qso Copy(Qso q) => new()
     {
         Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch,
-        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Station = q.Station, XQso = q.XQso,
+        RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch, RcvdAs = q.RcvdAs, MyRefs = q.MyRefs, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Station = q.Station, XQso = q.XQso,
     };
 
     /// <summary>La categoria di una regola (sezione EDI scelta); le voci che la regola non dice, o lascia libere, restano quelle di <paramref name="c"/>.</summary>

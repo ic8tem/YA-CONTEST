@@ -41,8 +41,7 @@
    {
     "id": "terr",
     "kind": "text",
-    "label": "Territorio",
-    "regex": "^[A-Z]{3}$"
+    "label": "Territorio"
    }
   ]
  },

@@ -44,8 +44,7 @@
    {
     "id": "loc",
     "kind": "text",
-    "label": "Location code",
-    "regex": "^[A-Z0-9]{2}$"
+    "label": "Location code"
    },
    {
     "id": "yrs",

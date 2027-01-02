@@ -25,6 +25,10 @@ public sealed class EdiContest
     public IReadOnlyDictionary<string, string> BandOperators { get; init; } = new Dictionary<string, string>();
     public DateTime? StartOverrideUtc { get; init; }
 
+    HashSet<Qso>? _late;
+    /// <summary>QSO che nel file ci sono, con 0 punti, e nei totali no: dopo la fine, senza il locatore intero, oltre le ore della categoria.</summary>
+    bool OutOfTotals(Qso q) => _engine.IsVoid(q) || (_late ??= _engine.Late(_log)).Contains(q);
+
     public EdiContest(ScoringEngine engine, StationInfo me, IReadOnlyList<Qso> log) { _engine = engine; Def = engine.Def; _me = me; _log = log; }
 
     public IReadOnlyList<string> Bands => _log.Select(EdiWriter.BandOf).Where(b => b.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).ToList();
@@ -57,8 +61,8 @@ public sealed class EdiContest
                 ?? ContestRounds.LastStarted(Def, band, l[0].TimeUtc);   // tutti fuori orario: la tornata appena chiusa
             return r == null ? null : (r.Start, r.End, r.Round.Name);
         }
-        if (StartOverrideUtc == null && !TimeLimits.For(Def, Category).StartIsSure) return null;
-        return ContestPeriod.Find(Def, Category, _log, StartOverrideUtc) is { } p ? (p.Start, p.End, "") : null;
+        return l.DistinctBy(q => q.TimeUtc.Ticks / TimeSpan.TicksPerHour).Select(q => ContestPeriod.ForQso(Def, Category, l, q, StartOverrideUtc)).Where(p => p != null).Distinct()
+            .OrderByDescending(p => l.Count(q => q.TimeUtc >= p!.Value.Start && q.TimeUtc < p.Value.End)).FirstOrDefault() is { } f ? (f.Start, f.End, "") : null;
     }
 
     // ---------------------------------------------------------------- punteggio
@@ -112,7 +116,7 @@ public sealed class EdiContest
             PClub = _me.Club, RName = _me.Name, RCall = _me.Call, RAdr1 = _me.Address, Operators = ListedOn(band),
             // quello che mando oltre a rapporto, numero e locatore (sezione ARI, provincia, QRP)
             PExch = string.Join(" ", _engine.SentExchangeParts(1, Mode.SSB).Where(p => p.Kind is not ("rst" or "serial" or "locator" or "locator4")).Select(p => p.Text)),
-            ClaimedScore = claim.Score, WwlBonus = claim.Wwl, ExcBonus = claim.Exc, DxccBonus = claim.Dxcc, NewMults = claim.News,
+            NotCounted = OutOfTotals, ClaimedScore = claim.Score, WwlBonus = claim.Wwl, ExcBonus = claim.Exc, DxccBonus = claim.Dxcc, NewMults = claim.News,
         };
         if (PeriodOf(band) is { } p)
         {
@@ -154,6 +158,7 @@ public sealed class EdiContest
             ExpectedPoints = Points(Def),
             BonusPoints = Def.Bonuses.SelectMany(b => b.Values.Values).ToHashSet(),
             SkipPoints = q => q.Points == 0 || !Def.AllowsMode(q.Mode),
+            NotCounted = OutOfTotals, NoPlace = _engine.IsVoid,
             ForBand = BandCheck,
         };
     }

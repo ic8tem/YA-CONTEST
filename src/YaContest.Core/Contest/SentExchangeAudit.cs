@@ -16,7 +16,7 @@ public static class SentExchangeAudit
     public static string? FieldName(string kind) => kind switch
     {
         "cqzone" => "zona CQ", "ituzone" => "zona ITU", "locator" or "locator4" => "locatore", "province" => "provincia", "asc" => "codice ASC",
-        "section" => "sezione", "state" => "stato", "power" or "powerW" => "potenza", "agcwclass" => "classe di potenza", "iota" => "riferimento IOTA",
+        "section" => "sezione", "state" => "stato", "power" or "powerW" => "potenza", "agcwclass" or "qrpqro" => "classe di potenza", "iota" => "riferimento IOTA",
         "dxcc" => "paese", "member" or "memberOpt" or "memberNm" => "numero di socio", "licyear" => "anno della licenza", "name" => "nome",
         "coords" => "coordinate", "continent" => "continente", _ => null,
     };

@@ -48,6 +48,17 @@
  "dupe": "band",
  "rules": {
   "source": "IARU Region 1 VHF Handbook 11.01, cap. 9 «Regolamento IARU R1 per le gare 50/70 MHz, 145 MHz e UHF/µW (GC 2023)», pp. 65-70 (traduzione italiana in PDF fornita dall'utente), verificato il 2026-12-20",
+  "forbidden": [
+   {
+    "when": {
+     "mode": [
+      "FM",
+      "AM"
+     ]
+    },
+    "reason": "IARU R1 70 MHz: solo CW e SSB"
+   }
+  ],
   "timing": {
    "durationHours": 24
   },

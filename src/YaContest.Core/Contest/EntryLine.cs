@@ -48,6 +48,13 @@ public static class EntryLine
     public static string? DoubtfulCall(string call, Func<string, bool?> known, Func<string, bool> inLog, Func<string, IReadOnlyList<string>> near) =>
         LocatorDatabase.LooksLikeCall(call) && known(call) == false && !inLog(call) && near(call) is { Count: > 0 } n ? $"{call} non è nel database; forse {string.Join(", ", n)}" : null;
 
+    /// <summary>Nominativo che non può essere giusto: un «?» rimasto dentro, o una forma che nessun nominativo ha («IK8»). Null = va bene.</summary>
+    public static string? BrokenCall(string call)
+    {
+        var c = call.Trim().ToUpperInvariant();
+        return c.Length == 0 || !c.Contains('?') && LocatorDatabase.LooksLikeCall(c) ? null : $"«{c}» non è un nominativo completo";
+    }
+
     /// <summary>Primo campo obbligatorio dello scambio ancora vuoto, o -1.</summary>
     public static int FirstMissing(IList<ExchangeField> fields, IReadOnlyList<string?> values)
     {

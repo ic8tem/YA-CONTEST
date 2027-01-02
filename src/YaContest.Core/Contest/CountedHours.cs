@@ -45,11 +45,11 @@ public sealed class CountedHours
 
     public Clock NewClock() => new(this);
 
-    /// <summary>QSO oltre le ore ammesse. Gli X-QSO non aprono il conto e non risultano.</summary>
+    /// <summary>QSO validi oltre le ore ammesse. Gli X-QSO non aprono il conto; i doppi fanno correre le ore ma non risultano.</summary>
     public HashSet<Qso> Late(IEnumerable<Qso> log)
     {
         var c = NewClock();
-        return log.Where(q => q.Counts).OrderBy(q => q.TimeUtc).Where(c.Add).ToHashSet();
+        return log.Where(q => !q.XQso).OrderBy(q => q.TimeUtc).Where(c.Add).Where(q => q.Counts).ToHashSet();
     }
 
     /// <summary>Il conto delle ore, un QSO alla volta in ordine di tempo: quello che è già deciso non cambia coi QSO dopo.</summary>

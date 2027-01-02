@@ -52,7 +52,8 @@
   ]
  },
  "distance": {
-  "method": "iaru"
+  "method": "iaru",
+  "locator4Bands": []
  },
  "score": "sumPoints",
  "logFormat": "edi",

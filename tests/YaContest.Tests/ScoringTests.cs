@@ -454,21 +454,19 @@ public class ScoringTests
         Assert.Equal(1L * 3 * 1, kr.Score);
     }
 
-    [Fact] public void IaruR1_50e70MHz_Locatore4ConMM()
+    [Fact] public void IaruR1_50MHz_Locatore4ConMM()
     {
-        // VHF Handbook: a 50 e 70 MHz, QSO fuori dalla Regione 1 con locatore di 4 caratteri, si completa con MM
-        foreach (var (id, band) in new[] { ("IARUR170", "4"), ("IARUR1VHF", "6"), ("IARUR1VHF", "4") })
-        {
-            var e = new ScoringEngine(Def(id), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
-            var r4 = e.Score(new[] { Q("W1AW", band, Mode.CW, "599", "001", "FN31") });
-            var e6 = new ScoringEngine(Def(id), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
-            var r6 = e6.Score(new[] { Q("W1AW", band, Mode.CW, "599", "001", "FN31MM") });
-            Assert.True(r4.Points > 6000, $"{id} {band}: {r4.Points}");
-            Assert.Equal(r6.Points, r4.Points);
-            Assert.Equal(band == "6", e.AllowsLocator4(band, "W1AW"));   // Handbook 11.01: di 4 caratteri solo a 50 MHz
-        }
-        var v = new ScoringEngine(Def("IARUR1VHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
-        Assert.False(v.AllowsLocator4("2"));   // a 145 MHz il locatore resta di 6 caratteri
+        // VHF Handbook 11.01: solo a 50 MHz, e solo per chi sta fuori dalla Regione 1, 4 caratteri bastano e si completano con MM
+        ScoringEngine E(string id) => new(Def(id), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
+        var v = E("IARUR1VHF");
+        var r4 = v.Score(new[] { Q("W1AW", "6", Mode.CW, "599", "001", "FN31") });
+        var r6 = E("IARUR1VHF").Score(new[] { Q("W1AW", "6", Mode.CW, "599", "001", "FN31MM") });
+        Assert.True(r4.Points > 6000, $"{r4.Points}");
+        Assert.Equal(r6.Points, r4.Points);
+        Assert.True(v.AllowsLocator4("6", "W1AW"));
+        Assert.False(v.AllowsLocator4("6", "DL1ABC"));
+        foreach (var band in new[] { "4", "2" }) Assert.False(v.AllowsLocator4(band, "W1AW"));
+        Assert.Equal(0, E("IARUR170").Score(new[] { Q("W1AW", "4", Mode.CW, "599", "001", "FN31") }).Points);
     }
 
     [Fact] public void Jarl_AreaDallUltimaCifraDelPrefisso()

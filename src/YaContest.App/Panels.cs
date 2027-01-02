@@ -12,6 +12,7 @@ using YaContest.Core.Contest;
 using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
+using YaContest.Radio.Rotators;
 
 namespace YaContest.App;
 
@@ -215,14 +216,14 @@ public sealed class ScorePanel : UserControl
 /// <summary>
 /// Uno spot nella bandmap. Mode = modo dichiarato dallo spot ("" se non detto); lo stato doppio/molt./nuovo si calcola a
 /// ogni disegno. Source: "" = cluster/RBN, <see cref="Skimmer"/> = skimmer CW dell'SDR, <see cref="Beacon"/> = beacon
-/// trovato dallo skimmer (si ascolta, non si lavora).
+/// trovato dallo skimmer, <see cref="ClusterBeacon"/> = spottato sul cluster (si ascolta, non si lavora).
 /// </summary>
 public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode, string Source = "")
 {
-    public const string Skimmer = "skim", Beacon = "beacon", Worked = "log", Presence = "ssb";
+    public const string Skimmer = "skim", Beacon = "beacon", Worked = "log", Presence = "ssb", ClusterBeacon = YaContest.Panadapter.PanLabel.ClusterBeacon;
     /// <summary>Voce vista sul panadapter, senza nominativo.</summary>
     public bool IsPresence => Source == Presence;
-    public bool IsBeacon => Source == Beacon;
+    public bool IsBeacon => Source is Beacon or ClusterBeacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
     /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
     public const string InQso = "QSO";   // non «in QSO»: nei commenti «IN» si legge come Indiana
@@ -1477,7 +1478,7 @@ public static class QtcMsg
     public static string Name(int k) => k switch
     {
         Roger => "Roger QTC", AgnRows => "QTC: righe daccapo ({N} = numeri)", AgnHeader => "QTC: intestazione daccapo", AgnAll => "QTC: tutto daccapo",
-        Ready => "QTC: pronto a ricevere", AskReady => "QTC: sei pronto?", AskQsl => "QTC: conferma a fine serie", _ => $"F{k}",
+        Ready => "QTC: pronto a ricevere", AskReady => "QTC: sei pronto?", AskQsl => "QTC: conferma a fine serie", EsmFlow.LocKey => "LOC?", _ => $"F{k}",
     };
 }
 
@@ -1507,6 +1508,7 @@ public sealed class MapPanel : UserControl
     }
     public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
     public void Update(ContestSession s, string myLoc) { _canvas.Log = s.Log; _canvas.MyLoc = myLoc; _canvas.InvalidateVisual(); }
+    public void SetSectors(IReadOnlyList<RotorSector> l) { if (_canvas.Sectors.SequenceEqual(l)) return; _canvas.Sectors = l; _canvas.InvalidateVisual(); }
     public void SetRotors(IReadOnlyList<RotorLobe> l) { if (_canvas.Rotors.SequenceEqual(l)) return; _canvas.Rotors = l; _canvas.InvalidateVisual(); }
     public void SetSpots(IEnumerable<(string call, string loc)> spots) { _canvas.Spots = spots.ToList(); _canvas.InvalidateVisual(); }
     /// <summary>Zone del nominativo in inserimento (evidenziate sulla mappa delle zone).</summary>
@@ -1613,6 +1615,20 @@ public sealed class MapCanvas : Control
     public IReadOnlyList<Qso> Log { get; set; } = Array.Empty<Qso>();
     public string MyLoc { get; set; } = "";
     public IReadOnlyList<RotorLobe> Rotors { get; set; } = Array.Empty<RotorLobe>();
+    /// <summary>Settori vietati, in rosso.</summary>
+    public IReadOnlyList<RotorSector> Sectors { get; set; } = Array.Empty<RotorSector>();
+    internal static readonly IBrush Forbidden = new SolidColorBrush(Color.Parse("#E5484D"), 0.25);
+    /// <summary>Spicchio da <paramref name="c"/>, fatto di tratti di 5°: va bene anche molto più grande della finestra.</summary>
+    internal static StreamGeometry Wedge(Point c, RotorSector s, double r)
+    {
+        var geo = new StreamGeometry();
+        using var g = geo.Open();
+        g.BeginFigure(c, true);
+        int n = Math.Max(1, (int)Math.Ceiling(s.Width / 5));
+        for (int i = 0; i <= n; i++) { double a = (s.From + s.Width * i / n) * Math.PI / 180; g.LineTo(c + new Point(r * Math.Sin(a), -r * Math.Cos(a))); }
+        g.EndFigure(true);
+        return geo;
+    }
     public List<(string call, string loc)> Spots { get; set; } = new();
 
     public MapKind Kind { get; set; }
@@ -1733,6 +1749,7 @@ public sealed class MapCanvas : Control
             ctx.DrawEllipse(null, ring, me, rx, ry);
             DrawText(ctx, $"{km} km", me + new Point(rx * 0.71 + 3, -ry * 0.71 - 12), 10, Themes.Brush("YaMapText"));
         }
+        foreach (var s in Sectors) ctx.DrawGeometry(Forbidden, null, Wedge(me, s, Math.Max(b.Width, b.Height) * 1.5));
         foreach (var lobe in Rotors)
         {
             double L = Math.Max(b.Width, b.Height) * 1.5;

@@ -28,6 +28,7 @@ public static class ExchangeCheck
             }
             string? err = f.Kind switch
             {
+                "locator" when IncompleteQso.IsShort(engine, f, v, band, call) => $"{label}: «{v}» è solo il quadrato, servono 6 caratteri (Ctrl+Invio: nel log a 0 punti, da completare)",
                 "locator" when !((v.Length is 6 or 8 || v.Length == 4 && engine.AllowsLocator4(band, call)) && Locator.IsValid(v)) => $"{label}: «{v}» non è un locatore di 6 caratteri (es. JN61FW)",
                 "locator4" when !(v.Length == 4 && Locator.IsValid(v)) => $"{label}: «{v}» non è un quadrato di 4 caratteri (es. JN61)",
                 // ARRL 10 m: un DX che manda una sigla al posto del progressivo si accetta come scritto (avviso sotto i campi)

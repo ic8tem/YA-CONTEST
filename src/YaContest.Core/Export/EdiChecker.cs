@@ -149,6 +149,10 @@ public sealed class EdiCheckOptions
     public IReadOnlyCollection<int> BonusPoints { get; set; } = Array.Empty<int>();
     /// <summary>QSO a cui il motore dà 0 punti per un motivo che il controllo non rifà (modo non previsto).</summary>
     public Func<Qso, bool>? SkipPoints { get; set; }
+    /// <summary>QSO fuori dai totali dichiarati: dopo la fine, senza il locatore intero, oltre le ore della categoria.</summary>
+    public Func<Qso, bool>? NotCounted { get; set; }
+    /// <summary>QSO che non occupa il posto di quello buono: la stessa stazione rifatta non è un doppio.</summary>
+    public Func<Qso, bool>? NoPlace { get; set; }
     /// <summary>Quello che cambia da una banda all'altra: orario della tornata, sezione, punteggio.</summary>
     public Func<string, EdiBandCheck>? ForBand { get; set; }
     /// <summary>Distanza usata per l'ODX (di serie la formula dei robot IARU).</summary>
@@ -177,7 +181,7 @@ public sealed class EdiBandCheck
 public static class EdiChecker
 {
     static readonly Regex CallRx = new(@"^([A-Z0-9]{1,4}/)?([A-Z]{1,2}|[0-9][A-Z]{1,2}|[A-Z][0-9])[0-9]{1,4}[A-Z]{1,4}(/[A-Z0-9]{1,4})?$", RegexOptions.Compiled);
-    static readonly Regex RstRx = new(@"^[1-5][1-9]([1-9])?[A-Z]?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    static readonly Regex RstRx = new(@"^[1-5][1-9]([1-9])?[SAM]?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);   // s scatter, a aurora, m multipath (Handbook 11.01, 19.1.2)
     /// <summary>Rapporto dei modi digitali: -12, +03, R-07 (o un RST normale).</summary>
     static readonly Regex DbRx = new(@"^R?[+-][0-9]{1,2}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     static bool RstOk(string r, string mode) => RstRx.IsMatch(r) || mode == "7" && DbRx.IsMatch(r);
@@ -414,9 +418,12 @@ public static class EdiChecker
                 continue;
             }
 
+            bool counts = !r.IsDupe && !(q != null && o.NotCounted?.Invoke(q) == true);
+            string zero = counts ? "" : " Nel file c'è con 0 punti e non conta nei totali.";
+
             // orario (fine esclusa: chi chiude alle 14:00 non ha un QSO delle 14:00)
             if (bc.StartUtc is DateTime ps && t < ps.AddMinutes(-0.5) || bc.EndUtc is DateTime pe && t >= pe)
-                R(EdiSeverity.Error, r, $"QSO fuori dall'orario del contest ({bc.StartUtc:dd/MM HH:mm}–{bc.EndUtc:dd/MM HH:mm} UTC).", "period");
+                R(EdiSeverity.Error, r, $"QSO fuori dall'orario del contest ({bc.StartUtc:dd/MM HH:mm}–{bc.EndUtc:dd/MM HH:mm} UTC).{zero}", "period");
             else if (tFrom is DateTime tf && tTo is DateTime tt && (t < tf || t >= tt))
                 R(EdiSeverity.Error, r, $"QSO fuori dalle date del contest dichiarate in TDate ({tdate}).", "period");
 
@@ -437,7 +444,8 @@ public static class EdiChecker
             // doppi
             // (il modo è quello del log; senza log, quello del file: misto 3 e 4 = CW se trasmesso in CW)
             var key = !o.DupeByMode ? r.Call : r.Call + "|" + (q != null ? Contest.RateStats.ModeKey(q.Mode) : r.ModeCode switch { "1" or "3" or "5" or "6" => "SSB", "2" or "4" => "CW", _ => "DIG" });
-            if (seen.TryGetValue(key, out var prev))
+            if (q != null && !r.IsDupe && o.NoPlace?.Invoke(q) == true) { }
+            else if (seen.TryGetValue(key, out var prev))
             {
                 if (!r.IsDupe) R(EdiSeverity.Error, r, $"Doppio non segnato: {r.Call} già collegato alle {prev.When:HH:mm} in questa banda{(o.DupeByMode ? " e modo" : "")}. Il robot lo toglie e può penalizzare.", "dupe");
                 else R(EdiSeverity.Info, r, $"Doppio (già alle {prev.When:HH:mm}), segnato D con 0 punti: va bene.", "dupe");
@@ -474,12 +482,12 @@ public static class EdiChecker
             else if (!Locator.IsValid(w) || w.Length is not (4 or 6)) R(EdiSeverity.Error, r, $"Locatore «{w}» non valido (lettere A–R, cifre, lettere A–X).", "wwl");
             else if (w.Length == 4)
             {
-                if (o.Locator4Allowed is { } four) { if (!four(band, r.Call)) R(EdiSeverity.Error, r, $"Locatore a 4 caratteri «{w}»: servono 6 caratteri{(band == "6" ? " (a 50 MHz 4 bastano solo da fuori Regione 1)" : "")}.", "wwl"); }
+                if (o.Locator4Allowed is { } four) { if (!four(band, r.Call)) R(EdiSeverity.Error, r, $"Locatore a 4 caratteri «{w}»: servono 6 caratteri{(band == "6" ? " (a 50 MHz 4 bastano solo da fuori Regione 1)" : "")}.{zero}", "wwl"); }
                 else if (band is "6" or "4") R(EdiSeverity.Warning, r, $"Locatore a 4 caratteri «{w}»: ammesso su 50/70 MHz solo se il regolamento lo prevede.", "wwl");
                 else R(EdiSeverity.Error, r, $"Locatore a 4 caratteri «{w}»: servono 6 caratteri.", "wwl");
             }
             else wOk = true;
-            if (w.Length >= 4 && Locator.IsValid(w) && !r.IsDupe) wwl4.Add(w[..4]);
+            if (w.Length >= 4 && Locator.IsValid(w) && counts) wwl4.Add(w[..4]);
 
             if (wOk && myOk)
             {
@@ -490,7 +498,7 @@ public static class EdiChecker
                     R(EdiSeverity.Warning, r, $"Distanza {km} km insolita su {EdiWriter.PBandName(band)}: controlla il locatore {w}.", "km");
                 if (!r.IsDupe && o.ExpectedPoints?.Invoke(band, my, w) is int ep && r.PointsValue is int pv && pv != ep && !o.BonusPoints.Contains(pv - ep) && !(q != null && o.SkipPoints?.Invoke(q) == true))
                     R(EdiSeverity.Warning, r, $"Punti scritti {pv}, ricalcolati {ep}.", "points");
-                if (!r.IsDupe && km > odxKm) { odxKm = km; odx = r; }
+                if (counts && km > odxKm) { odxKm = km; odx = r; }
             }
 
             // locatore abituale: quasi sempre lo stesso, e questo non si è mai visto
@@ -534,7 +542,7 @@ public static class EdiChecker
                     R(EdiSeverity.Error, r, $"Locatore inviato {sl} diverso da quello della stazione {my}: in Europa il locatore non si cambia durante il contest.", "mywwl");
             }
 
-            if (!r.IsDupe) { valid++; sumPts += r.PointsValue ?? 0; }
+            if (counts) { valid++; sumPts += r.PointsValue ?? 0; }
         }
 
         // progressivi inviati: in ordine, senza doppioni né buchi

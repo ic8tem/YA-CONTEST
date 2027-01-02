@@ -68,6 +68,21 @@ public class ContestRoundsTests
         Assert.Equal("Marconi Memorial 144 MHz CW", ContestRounds.LastStarted(def, "2", U(2027, 11, 7, 13, 59))!.Round.Name);
     }
 
+    /// <summary>Una chiave scritta due volte nello stesso oggetto (succede unendo due rami) fa sparire la prima senza errori.</summary>
+    [Fact] public void Definizioni_SenzaChiaviRipetute()
+    {
+        static void Look(System.Text.Json.JsonElement e, string at)
+        {
+            if (e.ValueKind == System.Text.Json.JsonValueKind.Array) foreach (var x in e.EnumerateArray()) Look(x, at);
+            if (e.ValueKind != System.Text.Json.JsonValueKind.Object) return;
+            var p = e.EnumerateObject().ToList();
+            Assert.True(p.Select(x => x.Name).Distinct().Count() == p.Count, at + ": " + string.Join(", ", p.GroupBy(x => x.Name).Where(g => g.Count() > 1).Select(g => g.Key)));
+            foreach (var x in p) Look(x.Value, at);
+        }
+        foreach (var f in Directory.GetFiles(Path.Combine(Root(), "data", "contests"), "*.json"))
+            using (var d = System.Text.Json.JsonDocument.Parse(File.ReadAllText(f))) Look(d.RootElement, Path.GetFileName(f));
+    }
+
     /// <summary>Le tornate di tutte le definizioni si leggono e hanno bande del contest, ore e durate sensate.</summary>
     [Fact] public void Tornate_Coerenti()
     {

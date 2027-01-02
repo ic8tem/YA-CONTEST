@@ -48,6 +48,8 @@ public sealed class EdiOptions
     public string Operators { get; set; } = "";
     /// <summary>Moltiplicatori nuovi del QSO secondo il regolamento (quadrato, scambio, paese); null = contati qui, tutti quelli diversi.</summary>
     public Func<Qso, (bool? Wwl, bool? Exc, bool? Dxcc)>? NewMults { get; set; }
+    /// <summary>QSO che resta nel file con 0 punti e non entra nei totali (dopo la fine, da completare); null = contano tutti.</summary>
+    public Func<Qso, bool>? NotCounted { get; set; }
     public List<string> Remarks { get; set; } = new();
     /// <summary>Estrae dal QSO (RST ricevuto, numero ricevuto, scambio, locatore). Default: <see cref="EdiWriter.DefaultFields"/>.</summary>
     public Func<Qso, (string Rst, string Nr, string Exch, string Wwl)>? Fields { get; set; }
@@ -176,9 +178,10 @@ public static class EdiWriter
             var (rst, nr, exch, wwl) = fields(q);
             // «Non contare»: l'EDI non ha un segno come X-QSO del Cabrillo, la riga esce come ERROR (ora e numero restano)
             bool err = q.XQso || q.Call.Length == 0 || q.Call.Equals("ERROR", StringComparison.OrdinalIgnoreCase);
-            int p = !q.Counts || err ? 0 : q.Points;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
+            bool counts = q.Counts && !err && o.NotCounted?.Invoke(q) != true;
+            int p = counts ? q.Points : 0;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
             string nW = "", nE = "", nD = "";
-            if (q.Counts && !err)
+            if (counts)
             {
                 valid++; pts += p;
                 var own = o.NewMults?.Invoke(q) ?? default;

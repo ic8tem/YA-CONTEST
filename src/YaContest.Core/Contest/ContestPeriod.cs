@@ -40,14 +40,29 @@ public static class ContestPeriod
 
     /// <summary>
     /// Periodo di gara in cui cade (o dopo il quale è stato fatto) un QSO, solo se il regolamento dà l'orario con certezza; null = non si sa,
-    /// e allora non si può dire che un QSO è fuori orario. Nei contest a tornate è la tornata della sua banda, non quella con più QSO.
+    /// e allora non si può dire che un QSO è fuori orario. Nei contest a tornate è la tornata della sua banda, non quella con più QSO; negli
+    /// altri l'edizione del calendario cominciata prima, e se il calendario non dice niente quella del log. È la regola di tutti: conto alla
+    /// rovescia, punti a 0 dopo la fine (<see cref="ContestEnd"/>), controllo EDI, importazione.
     /// </summary>
     public static (DateTime Start, DateTime End)? ForQso(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, Qso q, DateTime? startOverrideUtc = null)
     {
         if (def.IsStationLog) return null;
-        if (startOverrideUtc == null && ContestRounds.Any(def)) return ContestRounds.LastStarted(def, q.Band, q.TimeUtc) is { } p ? (p.Start, p.End) : null;
-        var l = log.Count > 0 ? log : new[] { q };
-        return startOverrideUtc != null || TimeLimits.For(def, category).StartIsSure ? Find(def, category, l, startOverrideUtc) : null;
+        if (startOverrideUtc != null) return Find(def, category, new[] { q }, startOverrideUtc);
+        if (ContestRounds.Any(def))   // «17–21 da aprile a ottobre» vale nelle serate del contest, non tutti i giorni
+            return ContestRounds.LastStarted(def, q.Band, q.TimeUtc) is { } p && (p.Round.Dates.Count > 0 || Edition(def, DateOnly.FromDateTime(p.Start)) != null) ? (p.Start, p.End) : null;
+        var lim = TimeLimits.For(def, category);
+        if (!lim.StartIsSure || lim.StartTimeOfDay is not TimeSpan tod || lim.DurationHours <= 0) return null;
+        for (int k = 0; k <= (int)Math.Ceiling(lim.DurationHours / 24); k++)
+            if (DateTime.SpecifyKind(q.TimeUtc.Date.AddDays(-k) + tod, DateTimeKind.Utc) is var s && s <= q.TimeUtc && Edition(def, DateOnly.FromDateTime(s))?.Start == DateOnly.FromDateTime(s))
+                return (s, s.AddHours(lim.DurationHours));
+        return log.Count > 0 ? Find(def, category, log) : null;
+    }
+
+    /// <summary>L'edizione del calendario che comprende quel giorno, null se non ce n'è.</summary>
+    static ContestDate? Edition(ContestDefinition def, DateOnly d)
+    {
+        try { return ContestDates.Next(def, d) is { Kind: DateKind.Published or DateKind.Computed } c && c.Start <= d && d <= c.End ? c : null; }
+        catch (ArgumentException) { return null; }
     }
 
     /// <summary>

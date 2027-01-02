@@ -19,22 +19,16 @@
    "field": "cls",
    "regex": "^QRP$"
   },
-  "MYQRP": {
+  "MIAQRP": {
    "powerMaxW": 5
   }
  },
  "sent": {
-  "MYQRP": [
-   "rst",
-   "serial",
-   "locator",
-   "text:QRP"
-  ],
   "*": [
    "rst",
    "serial",
    "locator",
-   "text:QRO"
+   "qrpqro"
   ]
  },
  "rcvd": {
@@ -73,7 +67,7 @@
   },
   {
    "when": {
-    "my": "MYQRP",
+    "my": "MIAQRP",
     "his": "!QRP"
    },
    "factor": 2
@@ -81,7 +75,7 @@
  ],
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Con la potenza della stazione fino a 5 W si manda QRP e tutti i QSO valgono doppio; oltre 5 W si manda QRO e valgono doppio solo quelli con stazioni QRP. Due stazioni QRP fra loro: qui il raddoppio è uno solo. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
+ "notes": "Km doppi se una delle due stazioni è QRP. QRP o QRO nello scambio inviato lo decide la potenza nei dati della stazione: fino a 5 W si manda QRP e tutti i QSO valgono doppio. Distanza come QARTest (metodo 'ari'), da confermare su un log reale di questo contest.",
  "rules": {
   "source": "https://contest.ari.it/rules/regolamentomqc2026.pdf (Regolamento 2° Contest MQC 144 MHz 2026, Mountain QRP Club), verificato il 2026-12-20",
   "timing": {

@@ -18,7 +18,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **VOLTARTTY**: il divieto «stessa area di chiamata» per VK, VE, JA, ZL, K non è esprimibile; esclusi dal divieto dello stesso paese.
 
 ## VHF (Handbook 11.01)
-- **IARUR1VHF**: manca la banda 6mm (47 GHz) con fattore ×2; 76/122/134/245 GHz (×3/×4/×8/×10) non esistono nel programma.
+- **IARUR1VHF**: aggiunte le bande da 47 a 245 GHz coi fattori ×2/×3/×4/×8/×10 e il divieto della FM a 50 e 70 MHz.
 - **Vecchiacchi**: punteggio giusto solo con una sezione per log.
 - **9A Activity**: bande oltre 47 GHz non gestite; formula della distanza del robot HRS non dichiarata (usata iaru).
 
@@ -53,7 +53,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **OKOMDXCW/SSB**: tutte le stazioni contano distretti OK/OM e paesi (DXCC più WAE) per banda; oggi i paesi solo per OK/OM. /MM 5 punti, non moltiplicatori.
 - **NSARA**: logFormat "adif" ma il regolamento chiede carta, testo o ASCII.
 - **LABREDX**: doppi per modo da confermare.
-- **MQC144**: con potenza fino a 5 W si manda QRP e ogni QSO vale doppio; fra due QRP il raddoppio è uno solo (il regolamento non dice se sono due).
+- **MQC144**: QRP o QRO nello scambio inviato dalla potenza della stazione (fino a 5 W QRP, e ogni QSO vale doppio); fra due QRP il raddoppio si applica una volta sola (×2): il regolamento non dice se sono due.
 - **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: solo fonte 2001.
 
 ## Gruppo 5

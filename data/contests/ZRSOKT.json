@@ -12,7 +12,8 @@
  "when": "primo sabato e domenica di ottobre, 14:00–13:59 UTC, in contemporanea con l'IARU R1 UHF/SHF Contest. 2027: 2–3/10",
  "modes": [
   "CW",
-  "SSB"
+  "SSB",
+  "FM"
  ],
  "bands": [
   "70cm",

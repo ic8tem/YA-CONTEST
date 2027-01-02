@@ -126,7 +126,7 @@ public class PeerLoadTests
                     TcpClient a; try { a = await _l.AcceptTcpClientAsync(_cts.Token); } catch { return; }
                     Interlocked.Increment(ref Connections);
                     var b = new TcpClient(); await b.ConnectAsync(IPAddress.Loopback, to);
-                    foreach (var c in new[] { a, b }) { c.NoDelay = true; c.ReceiveBufferSize = c.SendBufferSize = 4096; }   // se no il log parte tutto subito nella memoria del sistema
+                    foreach (var c in new[] { a, b }) { c.NoDelay = true; c.ReceiveBufferSize = c.SendBufferSize = 65536; }   // se no il log parte tutto subito nella memoria del sistema; con 4096 Linux passava un quarto del dovuto
                     _ = Pipe(a, b, bytesPerSec); _ = Pipe(b, a, bytesPerSec);
                 }
             });

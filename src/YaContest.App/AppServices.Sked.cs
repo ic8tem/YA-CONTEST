@@ -56,7 +56,7 @@ public sealed partial class AppServices
         // la frequenza è quella vera: SetFrequency porta la radio sulla IF se c'è un transverter
         if (g.FreqKHz > 0 && Band.FromKHz(g.FreqKHz) != null)
         {
-            TuneSpot(g.FreqKHz, mode);
+            if (!TuneSpot(g.FreqKHz, mode)) return false;
             msg.Add(g.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture) + " kHz");
         }
         else if (mode is { } only) _w.ApplyMode(only);

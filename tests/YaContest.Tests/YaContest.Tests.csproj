@@ -15,6 +15,7 @@
     <Compile Include="../../src/YaContest.App/ContestHeader.cs" Link="Sim/ContestHeader.cs" />
     <!-- confinamento delle bande dell'amplificatore: provato con un amplificatore finto -->
     <Compile Include="../../src/YaContest.App/AmpBandGuard.cs" Link="App/AmpBandGuard.cs" />
+    <Compile Include="../../src/YaContest.App/BandNotifier.cs" Link="App/BandNotifier.cs" />
     <!-- aggiornamento del programma: scelta della release, file per sistema, copioni di installazione -->
     <Compile Include="../../src/YaContest.App/Updater.cs" Link="App/Updater.cs" />
     <Compile Include="../../src/YaContest.App/UpdateInstall.cs" Link="App/UpdateInstall.cs" />

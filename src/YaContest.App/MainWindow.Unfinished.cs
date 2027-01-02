@@ -69,7 +69,7 @@ public partial class MainWindow
     /// <summary>Clic: frequenza e modo di allora, nominativo e pezzi nei campi. Resta nell'elenco finché non si registra.</summary>
     void TakeUp(UnfinishedQso u)
     {
-        if (_session == null || _txWait || Services?.QsyBlockedByTx() == true) return;
+        if (_session == null || _txWait || Services?.QsyBlockedByTx() == true || Services?.FreqPossible(u.FreqKHz) == false) return;
         if (!u.Call.Equals(EntryCall, StringComparison.OrdinalIgnoreCase) && !MayLeaveQso(u.Call)) return;
         ClearForNewStation(); _call.Text = "";
         Services?.QsyTyped(u.FreqKHz);

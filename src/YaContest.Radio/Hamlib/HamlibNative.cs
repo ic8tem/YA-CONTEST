@@ -83,6 +83,7 @@ public static class HamlibNative
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SendMorseFn(IntPtr rig, uint vfo, [MarshalAs(UnmanagedType.LPStr)] string msg);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int VfoFn(IntPtr rig, uint vfo);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int CacheFn(IntPtr rig, int selection, int ms);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int VfoOpFn(IntPtr rig, uint vfo, uint op);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int RotGetPosFn(IntPtr rot, out float az, out float el);
@@ -106,7 +107,7 @@ public static class HamlibNative
     public const ulong RIG_LEVEL_CWPITCH = 1UL << 11;
     static SetSplitFreqFn? _setSplitFreq; static GetSplitFreqFn? _getSplitFreq; static SetSplitVfoFn? _setSplitVfo; static GetSplitVfoFn? _getSplitVfo;
     static SetRitFn? _setRit; static GetRitFn? _getRit; static SetFuncFn? _setFunc; static GetFuncFn? _getFunc; static ParseFuncFn? _parseFunc; static SendMorseFn? _sendMorse; static VfoFn? _stopMorse;
-    static VfoOpFn? _vfoOp;
+    static VfoOpFn? _vfoOp; static CacheFn? _cache;
     static RotGetPosFn? _rotGet; static RotSetPosFn? _rotSet;
 
     /// <summary>Versione della libreria caricata (es. "Hamlib 4.5.5 ..."), vuota se non disponibile.</summary>
@@ -188,7 +189,7 @@ public static class HamlibNative
         _setSplitVfo = F<SetSplitVfoFn>("rig_set_split_vfo"); _getSplitVfo = Opt<GetSplitVfoFn>("rig_get_split_vfo");
         _setRit = F<SetRitFn>("rig_set_rit"); _getRit = Opt<GetRitFn>("rig_get_rit"); _setFunc = Opt<SetFuncFn>("rig_set_func"); _getFunc = Opt<GetFuncFn>("rig_get_func"); _parseFunc = Opt<ParseFuncFn>("rig_parse_func");
         _getLevel = Opt<GetLevelFn>("rig_get_level"); _setLevel = Opt<SetLevelFn>("rig_set_level");
-        _sendMorse = Opt<SendMorseFn>("rig_send_morse"); _stopMorse = Opt<VfoFn>("rig_stop_morse"); _vfoOp = Opt<VfoOpFn>("rig_vfo_op");
+        _sendMorse = Opt<SendMorseFn>("rig_send_morse"); _stopMorse = Opt<VfoFn>("rig_stop_morse"); _vfoOp = Opt<VfoOpFn>("rig_vfo_op"); _cache = Opt<CacheFn>("rig_set_cache_timeout_ms");
 
         _rotInit = F<InitFn>("rot_init"); _rotTok = F<TokenLookupFn>("rot_token_lookup"); _rotConf = F<SetConfFn>("rot_set_conf");
         _rotOpen = F<HandleFn>("rot_open"); _rotClose = F<HandleFn>("rot_close"); _rotCleanup = F<HandleFn>("rot_cleanup"); _rotStop = F<HandleFn>("rot_stop");
@@ -326,6 +327,13 @@ public static class HamlibNative
         }
 
         IntPtr H => _rig != IntPtr.Zero ? _rig : throw new ObjectDisposedException("radio Hamlib chiusa");
+
+        /// <summary>
+        /// Letture sempre dalla radio: Hamlib per mezzo secondo ridà il valore di prima. Il parametro «cache_timeout» non basta, e subito dopo l'apertura
+        /// la 4.6.5 rimette il suo mezzo secondo: si chiama prima di ogni giro di letture (non manda niente alla radio).
+        /// rig_set_cache_timeout_ms(RIG*, hamlib_cache_t, int), HAMLIB_CACHE_ALL = 0 (rig.h).
+        /// </summary>
+        public void NoCache() { if (_cache != null) lock (_lock) _cache(H, 0, 0); }
 
         public double GetFreqHz(uint vfo = RIG_VFO_CURR) { lock (_lock) { Check(_getFreq!(H, vfo, out double f, FuncName), "lettura frequenza"); return f; } }
         public void SetFreqHz(double hz, uint vfo = RIG_VFO_CURR) { lock (_lock) Check(_setFreq!(H, vfo, hz, FuncName), "impostazione frequenza"); }

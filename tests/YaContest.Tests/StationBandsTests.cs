@@ -53,6 +53,10 @@ public class StationBandsTests
         Assert.Equal(HfOnly.Append("6"), StationBands.Propose(Array.Empty<string>(), "Icom IC-7610"));
         Assert.Equal(HfOnly.Concat(L("6", "2")), StationBands.Propose(Array.Empty<string>(), "Yaesu FTDX10", transverterLoMHz: 116));
         Assert.Equal(L("2", "3cm"), StationBands.Propose(new[] { "3cm" }, "", rigKHz: 144300));
+        // tabella per banda: valgono i suoi transverter, non le bande dove si va diretti
+        var table = new[] { new BandRow { Band = "70cm", Xvtr = true, LoMHz = 404 }, new BandRow { Band = "23cm", Xvtr = true, LoMHz = 1268 }, new BandRow { Band = "6", MaxW = 50 } };
+        Assert.Equal(L("70cm", "23cm"), StationBands.FromTable(table)); Assert.Empty(StationBands.FromTable(null));
+        Assert.Equal(L("2", "70cm", "23cm"), StationBands.Propose(new[] { "2" }.Concat(StationBands.FromTable(table)), ""));
     }
 
     [Fact]

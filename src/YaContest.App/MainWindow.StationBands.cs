@@ -42,7 +42,9 @@ public sealed partial class MainWindow
         var folder = Settings.LogDir; var rig = Services?.RigNameNow ?? "";
         var logs = await Task.Run(() => StationBands.FromLogs(folder, DateTime.UtcNow));
         var now = Services?.RigNow;
-        return StationBands.Propose(logs, rig, now is { Connected: true } r ? r.KHz : 0, _s.RigXvtrOn ? _s.RigXvtrLoMHz : null, _s.RigXvtrInverted);
+        // la tabella per banda prende il posto del transverter unico di prima, che resta nelle impostazioni ma non vale più
+        return StationBands.Propose(logs.Concat(StationBands.FromTable(_s.BandRows)), rig, now is { Connected: true } r ? Services!.RigToRf(r.KHz) : 0,
+            _s.BandRows == null && _s.RigXvtrOn ? _s.RigXvtrLoMHz : null, _s.RigXvtrInverted);
     }
 
     /// <summary>Apre la finestra; <paramref name="then"/> parte quando si chiude, comunque si sia risposto.</summary>

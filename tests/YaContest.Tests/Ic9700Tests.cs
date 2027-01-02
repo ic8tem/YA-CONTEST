@@ -21,7 +21,7 @@ public class Ic9700Tests
 
     static bool Wait(Func<bool> ok, int ms = 6000) { var t = Environment.TickCount64; while (Environment.TickCount64 - t < ms) { if (ok()) return true; Thread.Sleep(20); } return ok(); }
 
-    void WithRadio(Action<HamlibRig, Ic9700Simulator> test, bool followMain = true, HamlibPttType ptt = HamlibPttType.Rig, Action<Ic9700Simulator>? before = null)
+    void WithRadio(Action<HamlibRig, Ic9700Simulator> test, bool followMain = true, HamlibPttType ptt = HamlibPttType.Rig, Action<Ic9700Simulator>? before = null, double start = 144300)
     {
         if (!HamlibNative.Load()) { _out.WriteLine("SALTATO: " + HamlibNative.Error); return; }
         var (near, far) = MemoryPortTransport.CreatePair("IC9700"); far.Open();
@@ -31,7 +31,7 @@ public class Ic9700Tests
         {
             using var rig = new HamlibRig(new HamlibRigOptions { Model = 3081, SharedPort = p, PttType = ptt, FollowMain = followMain, ReadTx = true }) { PollIntervalMs = 100 };
             Assert.True(rig.ConnectAsync().Wait(15000));
-            Assert.Equal(144300, rig.FreqKHz, 3);
+            Assert.Equal(start, rig.FreqKHz, 3);
             Thread.Sleep(600);   // passa la memoria di Hamlib
             test(rig, sim);
         }
@@ -84,6 +84,96 @@ public class Ic9700Tests
         Assert.Equal((432200, 0), (Math.Round(rig.FreqKHz), rig.ListenKHz));
     });
 
+    // ------------------------------------------------------------------ il MAIN dev'essere certo prima di trasmettere e di registrare
+
+    [Fact]
+    public void Banda_del_MAIN_cambiata_sul_pannello_prima_di_trasmettere_si_scopre() => WithRadio((rig, sim) =>
+    {
+        Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);   // al collegamento: si accerta una volta
+        Assert.False(rig.MainDoubt); Assert.Equal("07 D0", sim.Selections());
+        sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000; sim.Main.Mode = 3;
+        Assert.True(Wait(() => rig.ListenKHz > 0));
+        Assert.True(rig.MainDoubt); Assert.Equal(144300, rig.FreqKHz, 3);   // sembra il SUB: non ci si fida
+        Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result);
+        Assert.Equal((432200, 0, false), (Math.Round(rig.FreqKHz), rig.ListenKHz, rig.MainDoubt));
+        Assert.Equal(Mode.CW, rig.Mode);
+        Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);   // adesso è certo: nessun altro comando
+        Assert.Equal("07 D0,07 D0", sim.Selections());
+        Thread.Sleep(1200); Assert.Equal((432200, 0, false), (Math.Round(rig.FreqKHz), rig.ListenKHz, rig.MainDoubt));
+    });
+
+    [Fact]
+    public void Anche_un_cambio_dopo_lultima_lettura_si_scopre() => WithRadio((rig, sim) =>
+    {
+        Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);
+        rig.PollIntervalMs = 60_000; Thread.Sleep(400);   // nessun altro giro di letture
+        sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000;
+        Assert.False(rig.MainDoubt);
+        Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result); Assert.Equal(432200, rig.FreqKHz, 3);
+    });
+
+    [Fact]
+    public void Se_era_davvero_il_SUB_si_torna_ad_ascoltarlo() => WithRadio((rig, sim) =>
+    {
+        sim.SubSelected = true;
+        Assert.True(Wait(() => rig.ListenKHz > 0 && rig.MainDoubt));
+        Assert.Equal("", sim.Selections());
+        Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);
+        Assert.Equal("07 D0,07 D1", sim.Selections()); Assert.True(sim.SubSelected);
+        Thread.Sleep(1200);
+        Assert.Equal((144300, 432200, false), (Math.Round(rig.FreqKHz), Math.Round(rig.ListenKHz), rig.MainDoubt));
+        Assert.Equal(Mode.SSB, rig.Mode);
+        rig.SetPttAsync(true).Wait(3000); Assert.True(sim.Ptt); rig.SetPttAsync(false).Wait(3000);
+        Assert.Equal("07 D0,07 D1", sim.Selections());   // finché la banda letta non cambia non si tocca più niente
+    });
+
+    [Fact]
+    public void Il_PTT_dal_CAT_non_parte_su_una_banda_che_il_log_non_sa() => WithRadio((rig, sim) =>
+    {
+        sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000;
+        Assert.True(Wait(() => rig.ListenKHz > 0));
+        Assert.ThrowsAny<AggregateException>(() => rig.SetPttAsync(true).Wait(3000));
+        Assert.False(sim.Ptt); Assert.Equal(432200, rig.FreqKHz, 3);
+        Assert.True(rig.SetPttAsync(true).Wait(3000)); Assert.True(sim.Ptt);   // il log lo segue: si può
+        rig.SetPttAsync(false).Wait(3000);
+    });
+
+    [Fact]
+    public void Con_la_radio_in_trasmissione_i_ricevitori_non_si_toccano() => WithRadio((rig, sim) =>
+    {
+        sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000; sim.Ptt = true;
+        Assert.True(Wait(() => rig.ListenKHz > 0));
+        Assert.Equal(MainCheck.OnAir, rig.CheckMainAsync().Result);
+        Assert.Equal("", sim.Selections()); Assert.True(rig.MainDoubt);
+        sim.Ptt = false; Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result);
+    });
+
+    [Fact]
+    public void Collegata_col_SUB_gia_scelto_il_primo_controllo_trova_il_MAIN() => WithRadio((rig, sim) =>
+    {
+        Assert.True(rig.MainDoubt); Assert.Equal(Mode.CW, rig.Mode);   // quelli del SUB
+        Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result);
+        Assert.Equal((144300, 432200), (Math.Round(rig.FreqKHz), Math.Round(rig.ListenKHz)));
+        Assert.Equal(Mode.SSB, rig.Mode); Assert.True(sim.SubSelected);
+    }, before: s => s.SubSelected = true, start: 432200);
+
+    [Fact]
+    public void Collegata_col_SUB_gia_scelto_il_QSY_non_sposta_il_SUB() => WithRadio((rig, sim) =>
+    {
+        Assert.True(rig.SetFreqAsync(144350).Wait(5000));
+        Assert.Equal((144_350_000, 432_200_000), (sim.Main.Hz, sim.Sub.Hz));
+        Assert.Equal((144350, false), (Math.Round(rig.FreqKHz), rig.MainDoubt));
+    }, before: s => s.SubSelected = true, start: 432200);
+
+    [Fact]
+    public void Un_comando_al_MAIN_rilegge_dove_sta_invece_di_rimettere_la_frequenza_di_prima() => WithRadio((rig, sim) =>
+    {
+        sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000;
+        Assert.True(Wait(() => rig.ListenKHz > 0));
+        Assert.True(rig.SetModeAsync(Mode.CW).Wait(5000));
+        Assert.Equal((432200, 0), (Math.Round(rig.FreqKHz), rig.ListenKHz)); Assert.Equal(3, sim.Main.Mode);
+    });
+
     [Fact]
     public void QSY_dal_programma_col_SUB_scelto_muove_il_MAIN() => WithRadio((rig, sim) =>
     {
@@ -128,7 +218,8 @@ public class Ic9700Tests
     {
         sim.SubSelected = true;
         Assert.True(Wait(() => Math.Abs(rig.FreqKHz - 432200) < 0.01));
-        Assert.Equal(0, rig.ListenKHz);
+        Assert.Equal(0, rig.ListenKHz); Assert.False(rig.MainDoubt);
+        Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result); Assert.Equal("", sim.Selections());
     }, followMain: false);
 
     [Fact]
@@ -145,6 +236,21 @@ public class Ic9700Tests
         t.Swapped(); Assert.Equal((1296200, 145500, false), (t.MainKHz, t.SubKHz, t.OnSub));
         t.SetMain(144200); Assert.Equal((144200, 0), (t.MainKHz, t.SubKHz));   // il SUB non può essere lì
         t.Reset(); Assert.True(t.Read(432200));
+    }
+
+    [Fact]
+    public void Dopo_un_cambio_di_banda_sul_pannello_non_e_certo_chi_e_il_MAIN()
+    {
+        var t = new MainSubTracker();
+        t.Read(144300); Assert.False(t.Sure);   // al collegamento può essere scelto il SUB
+        t.Verified(144300, 144300); Assert.Equal((144300, false, true), (t.MainKHz, t.OnSub, t.Sure));
+        t.Read(144350); Assert.True(t.Sure);
+        t.Read(432200); Assert.False(t.Sure);
+        t.Verified(144350, 432200); Assert.Equal((144350, 432200, true, true), (t.MainKHz, t.SubKHz, t.OnSub, t.Sure));
+        t.Read(432250); Assert.True(t.Sure);
+        t.Read(144350); Assert.False(t.Sure);   // scambiati sul pannello col SUB scelto: il MAIN può essere a 432
+        t.Verified(432250, 144350); Assert.Equal((432250, 144350, true), (t.MainKHz, t.SubKHz, t.OnSub));
+        t.Swapped(); Assert.True(t.Sure); t.Read(432250); t.SetMain(432250); Assert.True(t.Sure);
     }
 
     // ------------------------------------------------------------------ trasmissione letta dalla radio (F52)

@@ -114,20 +114,21 @@ public sealed class HamlibRig : RigBase
     protected override void DoPoll()
     {
         var h = H;
+        if (_ms != null) h.NoCache();
         double hz = h.GetFreqHz();
         bool txNow = PollTx(() => { try { return h.GetPtt(); } catch (HamlibException ex) when (ex.IsNotSupported) { return null; } });
         // in split e in modo satellite MAIN e SUB lavorano in coppia: tutto come le altre radio
         if (_ms != null && (State.Split || _sat)) _ms.Reset();
-        else if (_ms != null && Environment.TickCount64 < _msHold && !MainSubTracker.SameBand(hz / 1000.0, _ms.MainKHz)) { Publish(State with { RadioTx = txNow }); return; }
+        else if (_ms != null && Environment.TickCount64 < _msHold && !MainSubTracker.SameBand(hz / 1000.0, _ms.SelectedKHz)) { Publish(State with { RadioTx = txNow }); return; }
         else if (_ms != null && !_ms.Read(hz / 1000.0))
         {
             // scelto il SUB: modo, filtro e RIT letti adesso sarebbero i suoi
             if (_o.PollSplitAndRit && _pollCount++ % 4 == 0)
             {
                 if (h.GetFunc("SATMODE") == true) { _sat = true; return; }   // dal prossimo giro si legge come le altre radio
-                if (_splitReadable && h.GetSplit() == true) { _ms.Reset(); Publish(State with { Split = true, TxFreqKHz = h.GetSplitFreqHz() / 1000.0, ListenKHz = 0 }); return; }
+                if (_splitReadable && h.GetSplit() == true) { _ms.Reset(); Publish(State with { Split = true, TxFreqKHz = h.GetSplitFreqHz() / 1000.0, ListenKHz = 0, MainDoubt = false }); return; }
             }
-            Publish(State with { ListenKHz = hz / 1000.0, RadioTx = txNow });
+            Publish(State with { ListenKHz = hz / 1000.0, MainDoubt = !_ms.Sure, RadioTx = txNow });
             return;
         }
         string raw = State.RawMode; Core.Model.Mode mode = State.Mode; int width = State.FilterHz;
@@ -156,16 +157,45 @@ public sealed class HamlibRig : RigBase
             if (_ms != null) _sat = h.GetFunc("SATMODE") == true;
             if (_ritReadable) { var r = h.GetRitHz(); if (r == null) _ritReadable = false; else rit = r.Value; }
         }
-        Publish(State with { FreqKHz = hz / 1000.0, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width, RadioTx = txNow, ListenKHz = 0 });
+        Publish(State with { FreqKHz = hz / 1000.0, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width, RadioTx = txNow, ListenKHz = 0, MainDoubt = _ms is { Sure: false } && !split && !_sat });
     }
 
     /// <summary>I comandi del programma valgono per il MAIN: se sulla radio è scelto il SUB, prima si torna lì.</summary>
     void ToMain()
     {
-        if (_ms is not { OnSub: true } m) return;
+        if (_ms is not { } m || State.Split || _sat || m is { OnSub: false, Sure: true }) return;
         H.SetVfo(HamlibNative.RIG_VFO_MAIN);
-        m.SetMain(m.MainKHz); _msHold = Environment.TickCount64 + 700;
-        Publish(State with { ListenKHz = 0 });
+        m.SetMain(H.GetFreqHz() / 1000.0); _msHold = Environment.TickCount64 + 700;
+        Publish(State with { FreqKHz = m.MainKHz, ListenKHz = 0, MainDoubt = false });
+    }
+
+    public override Task<MainCheck> CheckMainAsync() => _ms == null ? Task.FromResult(MainCheck.Same) : Enqueue(() => CheckMain(fresh: true));
+
+    /// <summary>
+    /// Dov'è davvero il MAIN. Hamlib non sa dire quale ricevitore è scelto sull'IC-9700 («Can get VFO: N»), solo sceglierlo: si passa un attimo al MAIN, si
+    /// legge, e se era scelto il SUB si torna lì. Mai in trasmissione, e mai da solo: solo prima di trasmettere, di registrare o di un comando dell'operatore.
+    /// </summary>
+    /// <param name="fresh">Se è già certa basta una lettura: la banda può essere cambiata dopo l'ultimo giro.</param>
+    MainCheck CheckMain(bool fresh = false)
+    {
+        if (_ms is not { } m || State.Split || _sat || m.Sure && (!fresh || State.Ptt)) return MainCheck.Same;
+        var h = H; h.NoCache();
+        if (m.Sure && MainSubTracker.SameBand(h.GetFreqHz() / 1000.0, m.SelectedKHz)) return MainCheck.Same;
+        if (State.Ptt) return MainCheck.OnAir;
+        try { if (h.GetPtt()) return MainCheck.OnAir; } catch (HamlibException ex) when (ex.IsNotSupported) { }
+        double was = m.MainKHz, selected = h.GetFreqHz() / 1000.0;
+        h.SetVfo(HamlibNative.RIG_VFO_MAIN);
+        double main = h.GetFreqHz() / 1000.0;
+        m.Verified(main, selected);
+        bool moved = !MainSubTracker.SameBand(main, was);
+        var n = State with { FreqKHz = main, ListenKHz = m.OnSub ? selected : 0, MainDoubt = false };
+        if (moved)   // del ricevitore di prima si era letto anche il modo
+            try { var (mode, w) = h.GetMode(); var raw = RigModes.HamlibName(mode); n = n with { RawMode = raw, Mode = MapReadMode(raw), FilterHz = w is > 0 and < 100_000 ? (int)w : 0 }; }
+            catch (HamlibException ex) when (ex.IsNotSupported) { }
+        if (m.OnSub) h.SetVfo(HamlibNative.RIG_VFO_SUB);
+        _msHold = Environment.TickCount64 + 700;
+        Publish(n);
+        return moved ? MainCheck.Moved : MainCheck.Same;
     }
 
     public override Task<bool> SwapMainSubAsync() => _ms == null ? Task.FromResult(false) : Enqueue(() => { bool done = Swap(); DoPoll(); return done; });
@@ -176,11 +206,11 @@ public sealed class HamlibRig : RigBase
         double sub = m.SubKHz;
         H.SetVfo(HamlibNative.RIG_VFO_MAIN);
         double main = H.GetFreqHz() / 1000.0;
-        if (MainSubTracker.SameBand(main, sub)) { m.SetMain(main); return false; }   // era il MAIN ad aver cambiato banda sul pannello
+        if (MainSubTracker.SameBand(main, sub)) { m.SetMain(main); Publish(State with { MainDoubt = false }); return false; }   // era il MAIN ad aver cambiato banda sul pannello
         m.SetMain(main);
         H.ExchangeVfos();
         m.Swapped(); _msHold = Environment.TickCount64 + 700;
-        Publish(State with { FreqKHz = m.MainKHz, ListenKHz = 0 });
+        Publish(State with { FreqKHz = m.MainKHz, ListenKHz = 0, MainDoubt = false });
         return true;
     }
 
@@ -191,6 +221,7 @@ public sealed class HamlibRig : RigBase
 
     protected override void DoSetFreq(double khz)
     {
+        CheckMain();   // se in dubbio: prima si sa qual è il SUB
         // la banda chiesta è quella dove sta il SUB: la radio non la accetta sul MAIN, si scambiano
         if (_ms is { OnSub: true } s && MainSubTracker.SameBand(khz, s.SubKHz)) Swap(); else ToMain();
         H.SetFreqHz(Math.Round(khz * 1000.0));
@@ -207,6 +238,8 @@ public sealed class HamlibRig : RigBase
     protected override void DoSetPtt(bool on)
     {
         if (_o.PttType == HamlibPttType.None) throw new InvalidOperationException("il PTT della radio non è comandato dal CAT");
+        // si va in aria dal MAIN: se non è certo dov'è, o non è dove credono log e amplificatore, non da qui
+        if (on && CheckMain() != MainCheck.Same) throw new InvalidOperationException("il MAIN della radio non è sulla banda del log");
         H.SetPtt(on);
     }
     protected override void DoSetSplit(bool on, double? txKHz)

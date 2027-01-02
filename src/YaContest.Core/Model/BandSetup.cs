@@ -39,6 +39,10 @@ public static class BandSetup
     /// <summary>Frequenza che una radio può dare a un transverter: dentro una banda dei radioamatori o poco fuori, mai più di 10 MHz (144–148 MHz su 28–32).</summary>
     public static bool Possible(double ifKHz) => ifKHz > 0 && Band.All.Any(b => ifKHz >= Math.Max(b.LowKHz * 0.93, b.LowKHz - 10_000) && ifKHz <= Math.Min(b.HighKHz * 1.08, b.HighKHz + 10_000));
 
+    /// <summary>Si va su questa frequenza vera con la radio già sulla sua IF (due transverter con la stessa, o 28 MHz diretti e 144 dal transverter): la radio non annuncerà niente. Mai, senza transverter.</summary>
+    public static bool Silent(IEnumerable<BandRow>? rows, double rigKHz, double rfKHz) =>
+        rows != null && rows.Any(r => r.Xvtr) && Math.Abs(rigKHz - (Xvtr(rows, Band.FromKHz(rfKHz)?.Name ?? "")?.ToIf(rfKHz) ?? rfKHz)) < 0.001;
+
     /// <summary>Perché con questa riga non si può lavorare su <paramref name="rfKHz"/> (oscillatore sbagliato), o null.</summary>
     public static string? Problem(BandRow? row, double rfKHz)
     {
@@ -68,6 +72,18 @@ public static class BandSetup
     /// <summary>Frequenza data da un altro programma (WSJT-X) che può non sapere del transverter: se è la IF della banda di adesso si torna alla frequenza vera.</summary>
     public static double Real(IEnumerable<BandRow>? rows, string now, double khz) =>
         Xvtr(rows, now) is { } r && Band.FromKHz(khz)?.Name != r.Band && r.Fits(khz) ? r.ToRf(khz) : khz;
+
+    /// <summary>
+    /// Come <see cref="Real"/>, ma senza CAT: la banda di adesso non la aggiorna nessuno e può essere di ieri. Una banda dove si arriva col transverter è già la frequenza
+    /// vera (la radio lì non ci va); per il resto decidono la frequenza e il contest: 28,074 sono i 10 metri, o i 144 in un contest solo VHF.
+    /// </summary>
+    public static double RealNoCat(IReadOnlyCollection<BandRow> rows, double khz, IReadOnlyCollection<string>? contestBands) =>
+        Band.FromKHz(khz)?.Name is { } d && Xvtr(rows, d) != null ? khz
+        : Resolve(rows, khz, "", contestBands) is { } b && Xvtr(rows, b) is { } r && r.Fits(khz) ? r.ToRf(khz) : khz;
+
+    /// <summary>La banda salvata l'altra volta, alla prima lettura della radio: vale solo se il contest la prevede (28,025 nel CQ WW sono i 10 metri anche se ieri si lavoravano i 144).</summary>
+    public static string Remembered(string saved, IReadOnlyCollection<string>? contestBands) =>
+        contestBands is { Count: > 0 } && !contestBands.Contains(saved, StringComparer.OrdinalIgnoreCase) ? "" : saved;
 
     /// <summary>Ritardo e coda del PTT su una banda: quelli della riga o quelli generali; col preamplificatore sul palo il ritardo non scende sotto <paramref name="preampMin"/>.</summary>
     public static (int Lead, int Tail) Ptt(IEnumerable<BandRow>? rows, string band, int lead, int tail, int preampMin)

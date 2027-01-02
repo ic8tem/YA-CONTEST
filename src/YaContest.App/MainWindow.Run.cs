@@ -104,7 +104,7 @@ public partial class MainWindow
     {
         if (Services?.QsyBlockedByTx() == true) return;
         if (Cq.Return(CurrentBand) is not { } p) { Toast("Nessuna frequenza di CQ: la memorizza F1"); return; }
-        if (!MayLeaveQso("CQ")) return;
+        if (Services?.FreqPossible(p.TxKHz) == false || !MayLeaveQso("CQ")) return;
         ClearForNewStation(); _call.Text = "";
         // split ancora quello del CQ: si torna ad ascoltare dov'era l'ascolto; un altro split (pile-up in S&P) si spegne
         bool split = Services?.SplitTxKHz is { } tx && !CqMove.Moved(p.TxKHz, tx, p.Mode);

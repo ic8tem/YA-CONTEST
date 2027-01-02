@@ -399,7 +399,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -445,6 +445,8 @@ public sealed partial class RadioDialog : FormDialog
         Section("Tasto Invio");
         _enter = Row("Con Invio", Combo(EnterModes.Values, EnterModes.GetValueOrDefault(s.EnterMode, EnterModes["esm"])),
             "ESM (come N1MM): Invio manda il messaggio giusto per il punto del QSO e registra alla fine. Stile CT/QARTest: Invio registra quando lo scambio è completo; + manda TU e registra.");
+        _spaceSkips = Row("Con Spazio", new CheckBox { IsChecked = s.SpaceSkipsRst, Content = "Salta i rapporti già scritti (59, 599)" },
+            "Spento: Spazio passa per tutti i campi, come Tab. Acceso: va subito al numero o al locatore.");
         _tuNow = Row("Nominativi in attesa in CW", new CheckBox { IsChecked = s.CwTuNow, Content = "Invio chiude il QSO e chiama il prossimo in un messaggio solo" },
             "In RUN, Alt+A mette in attesa il nominativo scritto: registrato il QSO, il prossimo va da solo nel campo.\nAcceso: «DL1ABC TU NOW OK2XYZ 5NN 124». Spento: parte il solito TU e al prossimo rispondi tu con Invio. In RTTY il messaggio unico c'è sempre, in fonia mai.");
         _autoRun = Row("Run/S&P automatico", new CheckBox { IsChecked = s.AutoRunSp, Content = "F1 mette in RUN, girando il VFO via dal CQ si passa in S&P" },
@@ -740,6 +742,7 @@ public sealed partial class RadioDialog : FormDialog
     protected override void Apply()
     {
         _s.RigType = RigTypes.FirstOrDefault(kv => kv.Value == _rigType.SelectedItem as string).Key ?? "none";
+        _s.SpaceSkipsRst = _spaceSkips.IsChecked == true;
         _s.EnterMode = EnterModes.FirstOrDefault(kv => kv.Value == _enter.SelectedItem as string).Key ?? "esm";
         _s.IncompleteQso = IncompleteModes.FirstOrDefault(kv => kv.Value == _incomplete.SelectedItem as string).Key ?? "warn";
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
@@ -1480,7 +1483,7 @@ public sealed class HelpDialog : Window
         ("F2 o Ins a campo vuoto", "ripete lo scambio dell'ultimo QSO, a chi chiede «NR?»"),
         ("+", "TU e registra (stile CT)"),
         ("Ctrl+Invio", "registra anche se un campo dello scambio non passa il controllo (locatore, numero, zona, elenco) o se il messaggio non parte; con lo scambio incompleto avvisa o salva (Impostazioni › Radio › Tasto Invio)"),
-        ("Spazio / Tab", "campo successivo (salta l'RST già compilato)"),
+        ("Spazio / Tab", "campo successivo, rapporti compresi: nel rapporto è scelta la seconda cifra (2 → 52)"),
         ("Maiusc+Tab", "campo precedente"),
         ("Alt+W", "cancella la riga"),
         ("Alt+U", "Run / S&P"),

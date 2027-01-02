@@ -398,7 +398,7 @@ public sealed partial class RadioDialog : FormDialog
     static readonly Dictionary<string, string> IncompleteModes = new() { ["warn"] = "Avvisa che il QSO non è valido", ["save"] = "Salva e consuma il numero" };
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
-    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
+    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn, _heardOn;
     readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
@@ -606,6 +606,8 @@ public sealed partial class RadioDialog : FormDialog
         _nrMix = Row("Miscela (% di audio ripulito)", Num(s.DenoiseMix, 0, 100),
             "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
+        _heardOn = Row("Riascolto degli ultimi 30 secondi", new CheckBox { IsChecked = s.HeardOn, Content = "tiene in memoria gli ultimi 30 secondi ricevuti, da riascoltare" },
+            "Alt+Y li riascolta sulle cuffie del PC (ripremuto, smette), Alt+Maiusc+Y li salva in un file. In memoria, circa 0,5 MB: sul disco non va niente finché non salvi. Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). Con una trasmissione si ferma da solo.");
         _recOn = Row("Registratore dei QSO", new CheckBox { IsChecked = s.RecOn, Content = "salva l'audio di ogni QSO, da riascoltare dal log" },
             "Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Ctrl+tasto destro sul QSO nel log: Riascolta questo QSO.");
         _recBef = Row("Da quanti secondi prima", Num(s.RecBeforeS, 1, 120), "Secondi di audio prima della registrazione del QSO nel log.");
@@ -808,7 +810,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
-        _s.RecOn = _recOn.IsChecked == true; _s.RecBeforeS = (int)(_recBef.Value ?? 10); _s.RecAfterS = (int)(_recAft.Value ?? 15); _s.RecMaxGB = (double)(_recGb.Value ?? 2);
+        _s.HeardOn = _heardOn.IsChecked == true; _s.RecOn = _recOn.IsChecked == true; _s.RecBeforeS = (int)(_recBef.Value ?? 10); _s.RecAfterS = (int)(_recAft.Value ?? 15); _s.RecMaxGB = (double)(_recGb.Value ?? 2);
         _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
         _s.Save();
     }
@@ -877,7 +879,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1048,6 +1050,8 @@ public sealed class NetworkDialog : FormDialog
             "Solo sulle secondarie, quando la postazione principale non risponde. Le altre trovano da sole quella nuova, se sono nella stessa rete locale.");
         _moBan = Row("TX VIETATO", new CheckBox { IsChecked = s.TxBanBanner, Content = "Riquadro rosso sopra il log quando la regola vieta di trasmettere" },
             "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
+        _moYield = Row("CQ automatico e QSO degli altri", new CheckBox { IsChecked = s.CqYields, Content = "Il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda" },
+            "Il QSO vince sul CQ: quello in aria si ferma, la riga della trasmissione dice chi si aspetta, e riprende da solo. Il QSO dell'altra postazione vale finché ha il nominativo nel campo, e per 45 secondi dall'ultima trasmissione. Con un operatore solo su due PC il CQ si ferma comunque e lo riprendi tu.");
     }
     protected override void Apply()
     {
@@ -1074,7 +1078,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
-        _s.TxBanBanner = _moBan.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
+        _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();
     }
 }
@@ -1518,6 +1522,7 @@ public sealed class HelpDialog : Window
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
         ("Esc", "ferma la trasmissione (anche TUNE e CQ automatico)"),
+        ("Alt+Y / Alt+Maiusc+Y", "riascolta gli ultimi 30 secondi ricevuti (ripremuto, smette) / li salva in un file; si accende in Impostazioni › Radio, keyer e audio"),
         ("Ctrl+T", "tune (solo CW)"),
         ("PagSu / PagGiù", "velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)"),
         ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),

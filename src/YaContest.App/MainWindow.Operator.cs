@@ -51,6 +51,8 @@ public sealed partial class MainWindow
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
         if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Alt) { StackEntry(); return true; }   // in attesa
         if (e.Key == Key.V && e.KeyModifiers is KeyModifiers.Alt or (KeyModifiers.Alt | KeyModifiers.Shift)) { EditRst(e.KeyModifiers != KeyModifiers.Alt); return true; }   // rapporto vero
+        if (e.Key == Key.Y && e.KeyModifiers == KeyModifiers.Alt) { Services?.ReplayHeard(); return true; }   // ultimi 30 secondi ricevuti
+        if (e.Key == Key.Y && e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift)) { Services?.SaveHeard(); return true; }
         if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.ToggleRigFilter(); return true; }   // filtro della radio stretto / largo
         if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato

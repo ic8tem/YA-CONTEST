@@ -128,7 +128,7 @@ public sealed class PeerLink : IDisposable
     public event Action<int>? SyncCompleted;
     /// <summary>Cambiano le stazioni che hanno il permesso di trasmettere.</summary>
     public event Action<IReadOnlyList<TxLease>>? TransmitHoldersChanged;
-    /// <summary>Singolo operatore: il CQ in aria va interrotto, la stazione indicata deve mandare un messaggio di QSO.</summary>
+    /// <summary>Il CQ in aria va interrotto, la stazione indicata deve mandare un messaggio di QSO.</summary>
     public event Action<string>? CqPreempted;
     /// <summary>Secondaria: la postazione principale è un'altra, con questo indirizzo; il collegamento ci va da solo.</summary>
     public event Action<DiscoveredMaster>? MasterMoved;
@@ -379,8 +379,8 @@ public sealed class PeerLink : IDisposable
     /// <param name="tx">Numero del trasmettitore (Qso.Radio): MS 1 = run, 2 = mult; M2 1/2.</param>
     /// <param name="isNewMult">Il corrispondente è un nuovo moltiplicatore? (null = non si sa, es. CQ)</param>
     /// <param name="mode">Modo in cui si trasmette (regole «banda e modo»)</param>
-    /// <param name="cq">È un CQ? (falso = messaggio di QSO, null = altro). Con un operatore solo il QSO interrompe il CQ dell'altra radio,
-    /// e dietro un altro messaggio di QSO aspetta: <see cref="TxDecision.Wait"/>.</param>
+    /// <param name="cq">È un CQ? (falso = messaggio di QSO, null = altro). Il QSO interrompe il CQ dell'altra radio e, con un operatore solo,
+    /// dietro un altro messaggio di QSO aspetta: <see cref="TxDecision.Wait"/>.</param>
     public async Task<TxDecision> RequestTransmitAsync(string band, int tx = 1, bool? isNewMult = null, Mode? mode = null, bool? cq = null, CancellationToken ct = default)
     {
         var d = await AskTransmitAsync(band, tx, isNewMult, mode, cq, ct).ConfigureAwait(false);
@@ -398,6 +398,12 @@ public sealed class PeerLink : IDisposable
 
     /// <summary>Un'altra stazione sta trasmettendo (per chi aspetta il suo turno).</summary>
     public bool OthersOnAir => Holders.Any(h => !Same(h.Station, Station));
+
+    /// <summary>Quello che questa postazione sta mandando è un CQ.</summary>
+    public bool CallingCq => _selfCq;
+
+    /// <summary>Chi deve finire prima che parta il CQ automatico di qui: vedi <see cref="CqTurn.WaitsFor"/>.</summary>
+    public (string Station, string Call)? CqWaitsFor(string band, int tx, Mode mode) => CqTurn.WaitsFor(Rules, Station, band, tx, mode, Peers, Holders, DateTime.UtcNow);
 
     /// <summary>Ordine arrivato in ritardo, col CQ già finito o con un messaggio di QSO in coda: non si interrompe niente.</summary>
     void StopCq(string other) { if (_selfCq) Raise(CqPreempted, other); }

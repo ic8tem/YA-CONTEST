@@ -309,6 +309,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int DenoiseBufferMs { get; set; } = 30;
     /// <summary>Registratore: un file audio per ogni QSO, nella cartella del log. Spento di serie (occupa spazio).</summary>
     public bool RecOn { get; set; }
+    /// <summary>Ultimi 30 secondi ricevuti, tenuti solo in memoria: Alt+Y li riascolta, Alt+Maiusc+Y li salva. Spenti di serie.</summary>
+    public bool HeardOn { get; set; }
     public int RecBeforeS { get; set; } = 10;
     public int RecAfterS { get; set; } = 15;
     /// <summary>Spazio massimo per ogni log: oltre, si tolgono le registrazioni più vecchie.</summary>
@@ -486,6 +488,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double NetWinW { get; set; } = 680;
     public double NetWinH { get; set; } = 320;
     public bool NetDownBar { get; set; } = true;           // striscia «Rete caduta dalle…» col pulsante «Diventa principale»
+    public bool CqYields { get; set; } = true;             // il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda e poi riprende
     public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 
     // Macro: chiave "CW.F1" → testo

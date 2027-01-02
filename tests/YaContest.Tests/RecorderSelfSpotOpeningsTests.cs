@@ -27,6 +27,36 @@ public class RecorderSelfSpotOpeningsTests
     }
 
     [Fact]
+    public void Heard_LastSecondsReceived_WithoutMyTransmissions()
+    {
+        Assert.Empty(new QsoRecorder(1, 0, (_, _) => { }).Heard());
+        var got = new List<short[]>();
+        var r = new QsoRecorder(4, 0, (_, d) => got.Add(d), 30);
+        Assert.Empty(r.Heard());
+        void Feed(double s, float v, bool rx) { var x = new float[1600]; Array.Fill(x, v); for (int i = 0; i < s * 5; i++) r.Push(x, 8000, rx); }   // a pezzi di 0,2 s, come dalla scheda
+        Feed(10, 0.25f, true);
+        Assert.InRange(r.Heard().Length, 10 * 8000 - 50, 10 * 8000);
+        Feed(25, 0.5f, true); Feed(4, 0.9f, false); Feed(2, 0.75f, true);
+        var d = r.Heard();
+        Assert.Equal(30 * 8000, d.Length);
+        Assert.InRange(d.Count(v => v > 27000), 0, 40);                            // la trasmissione non c'è (resta la coda del filtro, pochi ms)
+        Assert.InRange(d.Count(v => v is > 24000 and < 25200), 15500, 16100);       // gli ultimi 2 s, in fondo
+        Assert.InRange((int)d[^1], 24000, 25200); Assert.InRange((int)d[0], 8000, 8400);
+        r.Mark("q.wav"); r.Flush();
+        Assert.Contains(Assert.Single(got), v => v > 28000);                       // nel file del QSO invece resta tutto
+        var name = QsoAudioFiles.HeardName(T, "EA8/DL1ABC", "2", Mode.SSB);
+        Assert.Equal("ascolto_20270109_120000_EA8-DL1ABC_2_SSB.wav", name);
+        Assert.Equal("ascolto_20270109_120000_2_SSB.wav", QsoAudioFiles.HeardName(T, "", "2", Mode.SSB));
+        var dir = Path.Combine(Path.GetTempPath(), "yahe" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            QsoAudioFiles.WriteWav(Path.Combine(dir, name), d, QsoRecorder.Rate);
+            Assert.Equal(0, QsoAudioFiles.Trim(dir, 1));                            // salvato a mano: il tetto di spazio non lo tocca
+        }
+        finally { if (Directory.Exists(dir)) Directory.Delete(dir, true); }
+    }
+
+    [Fact]
     public void Flush_WritesWhatThereIs_AndFilesAreFoundAndTrimmed()
     {
         var dir = Path.Combine(Path.GetTempPath(), "yarec" + Guid.NewGuid().ToString("N")); var log = Path.Combine(dir, "x.yalog");

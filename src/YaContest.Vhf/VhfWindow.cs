@@ -287,6 +287,7 @@ public sealed class VhfWindow : Window
     /// <summary>Avvisi aperti: qui subito, e al principale a ogni cambio.</summary>
     void PushAlerts()
     {
+        _alerts.Plane = PlaneAlert();
         var l = _alerts.List(_sked.Book, _s.SkedRotate, UserLocator, _s.SkedAlert && _s.SkedRescue ? DateTime.UtcNow : null);
         var json = YaContest.Core.Net.VhfLinkMsg.Serialize(new YaContest.Core.Net.VhfLinkAlerts { Items = l });
         if (json != _alertsShown) { _alertsShown = json; _strip.Show(l); } else _strip.Refresh();
@@ -304,7 +305,7 @@ public sealed class VhfWindow : Window
         {
             case YaContest.Core.Net.VhfLinkAlertDone.Go: _sked.Book.Went(d.Id, now); break;
             case YaContest.Core.Net.VhfLinkAlertDone.Wait: _sked.Book.Wait(d.Id, d.Minutes, now); break;
-            case YaContest.Core.Net.VhfLinkAlertDone.Close: _alerts.Close(d.Id, _sked.Book); break;
+            case YaContest.Core.Net.VhfLinkAlertDone.Close: if (_alerts.Plane?.Id == d.Id) _asAlarm.Close(); else _alerts.Close(d.Id, _sked.Book); break;
             case YaContest.Core.Net.VhfLinkAlertDone.Reply: Reply(d.Id); return;
             default: return;
         }
@@ -315,7 +316,8 @@ public sealed class VhfWindow : Window
     /// <summary>Apre la risposta a un messaggio: stazione scelta, messaggio diretto, cursore nella casella. Non manda niente.</summary>
     void Reply(string id)
     {
-        var ready = YaContest.Core.Net.VhfAlerts.Prepare(id, _sked.Book, DateTime.UtcNow);   // sked da spostare o riprovare
+        var ready = _alerts.Plane is { } pl && pl.Id == id && _asAlarm.Next is { } c ? (pl.Call, c.Text)   // riflesso in arrivo
+            : YaContest.Core.Net.VhfAlerts.Prepare(id, _sked.Book, DateTime.UtcNow);                       // sked da spostare o riprovare
         var call = ready?.Call ?? _alerts.List(_sked.Book, false, _ => "").FirstOrDefault(x => x.Id == id)?.Call;
         if (call == null) return;
         Select(_users.ContainsKey(call) ? call : _users.Keys.FirstOrDefault(u => MainLink.Base(u) == MainLink.Base(call)) ?? call);
@@ -497,10 +499,47 @@ public sealed class VhfWindow : Window
     void FillAsText()
     {
         var now = DateTime.UtcNow;
-        var text = AsAlive ? (Scatter.Best(_asLast) is { } p ? Scatter.KstText(p, Band, now) : null)
-            : CurrentWindows().FirstOrDefault(x => x.EndUtc >= now) is { } w ? Scatter.KstText(w, Band) : null;
-        if (text == null) { ShowNote(_sel.Length == 0 ? "Scegli prima una stazione nell'elenco utenti" : "Nessun aereo utile adesso verso " + _sel, 15); return; }
-        _input.Text = text; _input.Focus();
+        if (AsChoice.Best(Choices(null), now) is not { } c)
+        {
+            ShowNote(_sel.Length == 0 ? "Scegli prima una stazione nell'elenco utenti" : $"Nessun riflesso fra {AsChoice.MinMinutes} e {AsChoice.MaxMinutes} minuti verso " + _sel, 15);
+            return;
+        }
+        _input.Text = c.Text; _input.Focus();
+    }
+
+    readonly AsAlarm _asAlarm = new();
+
+    /// <summary>Riflessi in arrivo verso la stazione scelta, dal più forte.</summary>
+    /// <param name="ws">Finestre già calcolate; null = si calcolano adesso.</param>
+    List<AsChoice> Choices(List<ScatterWindow>? ws)
+    {
+        if (!TryDx(out var u)) return new();
+        if (AsAlive && _asLast is { } n) return AsChoice.From(n, _as!.LastAnswerUtc, Band);
+        return YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc) ? AsChoice.From(Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator), ws ?? CurrentWindows(), Band, BandMHz) : new();
+    }
+
+    /// <summary>In testa agli aerei la proposta di adesso: quella che il pulsante scrive in chat.</summary>
+    void ShowChoice(List<AsChoice> l)
+    {
+        var now = DateTime.UtcNow;
+        _asAlarm.Update(_sel + "|" + Band, l, now);
+        _windows.Children.Insert(0, new TextBlock
+        {
+            FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap,
+            Text = AsChoice.Best(l, now) is { } c ? $"Da proporre: {c.Plane} alle {c.AtUtc:HH:mm:ss} UTC, fra {(c.AtUtc - now).TotalMinutes:0} min" + (c.Seconds > 0 ? $", {c.Seconds} s" : "")
+                : $"Da proporre: nessun riflesso fra {AsChoice.MinMinutes} e {AsChoice.MaxMinutes} minuti",
+        });
+    }
+
+    /// <summary>Riflesso che comincia entro un minuto verso la stazione scelta, se non è già a log su questa banda.</summary>
+    YaContest.Core.Net.VhfLinkAlert? PlaneAlert()
+    {
+        if (!_s.PlaneAlert || !TryDx(out var u) || _asAlarm.Due(DateTime.UtcNow) is not { } c || _link.Worked(u.Call, Band)) return null;
+        return new()
+        {
+            Id = "p:" + u.Call + ":" + c.Plane, Kind = YaContest.Core.Net.VhfLinkAlert.Plane, Call = u.Call, Loc = u.Locator, TimeUtc = c.AtUtc,
+            Text = c.Plane + (c.Seconds > 0 ? $" · {c.Seconds} s" : ""),
+        };
     }
 
     /// <summary>AirScout ha risposto da meno di 30 secondi: gli aerei sono i suoi, il calcolo interno è fermo.</summary>
@@ -604,12 +643,14 @@ public sealed class VhfWindow : Window
                     FontFamily = Mono, Text = $"{p.Flight,-9} {p.Category,-4} {p.DistKm,6:0} km  pot. {p.Potential,3}  fra {p.Minutes,4:0.0} min",
                     Foreground = p.Potential >= 100 ? Now : p.Potential >= 50 ? Soon : Muted,
                 });
+            ShowChoice(Choices(null));
             return;
         }
         if (!YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) { _windows.Children.Add(new TextBlock { Text = "Manca il locatore della stazione in YA-CONTEST.", Foreground = Muted }); return; }
         var ws = CurrentWindows();
         _windows.Children.Add(new TextBlock { FontFamily = Mono, Foreground = Muted, Text = $"{Lang.T("inizio"),-7} {Lang.T("durata"),6} {Lang.T("volo"),-9} {"FL",4} {Lang.T("dal percorso"),12} {Lang.T("elev. mia/DX"),13} {Lang.T("zona forte"),10}" });
         var (gMe, gDx) = (Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator));
+        if (_planes.Count > 0) ShowChoice(Choices(ws));
         if (ws.Count == 0) { _windows.Children.Add(new TextBlock { Text = _planes.Count == 0 ? "Nessun dato sugli aerei (vedi la barra in alto)." : "Nessuna finestra nei prossimi 15 minuti.", Foreground = Muted }); if (_planes.Count > 0) RenderSides(gDx, now); return; }
         foreach (var w in ws.Take(30))
         {

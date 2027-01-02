@@ -21,6 +21,8 @@ public sealed class StationStatus
     public bool Transmitting { get; set; }
     /// <summary>In RUN o in S&amp;P; null = versione vecchia, che non lo dice.</summary>
     public bool? Run { get; set; }
+    /// <summary>Stazione con cui è in QSO adesso (<see cref="QsoTrack"/>): il CQ automatico degli altri sulla stessa banda aspetta. Vuoto = nessuna.</summary>
+    public string QsoCall { get; set; } = "";
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 

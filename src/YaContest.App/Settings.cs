@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Text.Json;
+using YaContest.Core.Data;
 using YaContest.Core.Model;
 using MacroActions = YaContest.Core.Contest.MacroActions;
 using MacroSeries = YaContest.Core.Contest.MacroSeries;
@@ -78,6 +79,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool EsmAskMissing { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
+    /// <summary>Quel file c'era sul disco: se all'avvio non si trova ci si ferma e si chiede. Null = non si sa (impostazioni di prima).</summary>
+    public bool? LastLogSeen { get; set; }
+    /// <summary>Log che a un avvio non si trovava, lasciato per un altro: quando ricompare lo si propone.</summary>
+    public string MissingLog { get; set; } = "";
     /// <summary>Contest a tappe o a serate: all'avvio un log nuovo se la tappa di quello aperto è finita e ne comincia un'altra.</summary>
     public bool NewLogPerStage { get; set; } = true;
     /// <summary>Ultima volta che un log è stato aperto a mano (File › Apri log).</summary>
@@ -548,21 +553,42 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Percorso del file di un messaggio: i nomi semplici stanno nella cartella WAV.</summary>
     public static string WavFile(string p) => string.IsNullOrEmpty(p) || Path.IsPathRooted(p) ? p : Path.Combine(WavDir, p);
 
+    /// <summary>Il file su disco, letto una volta sola: all'avvio le impostazioni servono prima al disegno, poi ai caratteri e alla finestra.</summary>
+    static readonly SettingsFile Disk = new(FilePath, t => JsonSerializer.Deserialize<Settings>(t, Opts) != null);
+    static readonly Lazy<string?> Read = new(() => Disk.Load(TimeSpan.FromSeconds(3), DateTime.UtcNow));
+
     public static Settings Load()
     {
         try
         {
-            if (File.Exists(FilePath))
+            if (Read.Value is { } text)
             {
-                var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath), Opts) ?? new Settings();
+                var s = JsonSerializer.Deserialize<Settings>(text, Opts)!;
                 if (!s.VerboseSpotsAdded && s.VerboseTopics == 31) s.VerboseTopics = (int)LogTopic.All;
                 s.VerboseSpotsAdded = true;
                 s.FillDefaults(); return s;
             }
         }
         catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
-        var d = new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, File.Exists(FilePath)); return d;
+        var d = new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, Disk.State != SettingsRead.Missing); return d;
     }
+
+    /// <summary>Il file delle impostazioni era rotto o occupato: che cosa è successo, da dire all'avvio. Null se si è letto bene.</summary>
+    public static string? LoadProblem()
+    {
+        var aside = Disk.BrokenCopy.Length > 0 ? "\n\nIl file rovinato è stato messo da parte: " + Disk.BrokenCopy : "";
+        return (Disk.State, Disk.FromGoodCopy) switch
+        {
+            (SettingsRead.Broken, true) => "Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati." + aside,
+            (SettingsRead.Broken, false) => "Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log." + aside,
+            (SettingsRead.Busy, true) => "Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.",
+            (SettingsRead.Busy, false) => "Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.",
+            _ => null,
+        };
+    }
+
+    /// <summary>Il salvataggio non riesce; arriva da un altro thread, una volta sola finché non riprende.</summary>
+    public static event Action<Exception>? SaveFailed { add => Disk.Failed += value; remove => Disk.Failed -= value; }
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
@@ -616,14 +642,22 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Dati del contest scritti per esteso, da tenere nel log.</summary>
     public ContestHeader HeaderForLog(string id) => HeaderFor(id).Resolved(GeneralStation());
 
-    public void Save()
+    /// <summary>Il log aperto qui è in sola lettura (lo usa un'altra copia del programma): le impostazioni sono di quella, da qui non si salvano.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public bool ReadOnly { get; set; }
+
+    /// <summary>Salva in sottofondo. Se un'altra copia del programma ha scritto nel frattempo, entrano solo le modifiche fatte in questa.</summary>
+    public void Save() => Save(false);
+    /// <summary>Alla chiusura: torna quando è tutto sul disco.</summary>
+    public void SaveNow() => Save(true);
+
+    void Save(bool wait)
     {
         try
         {
-            Directory.CreateDirectory(ConfigDir);
-            var tmp = FilePath + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Opts));
-            File.Move(tmp, FilePath, true);
+            if (ReadOnly) return;
+            var text = JsonSerializer.Serialize(this, Opts);
+            if (!wait) Disk.Save(text);
+            else if (Disk.SaveNow(text) is { } ex) Diagnostics.Write("Salvataggio impostazioni", ex);
         }
         catch (Exception ex) { Diagnostics.Write("Salvataggio impostazioni", ex); }
     }

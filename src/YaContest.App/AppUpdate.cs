@@ -314,7 +314,7 @@ public sealed partial class AppServices
     {
         if (_pending == null) { _ = CheckAppUpdateAsync(true); return; }
         if (OtherCopyText() is { } t) { _ = new NoticeDialog("Aggiornamento di YA-CONTEST", t).ShowDialog(_w); return; }
-        if (RunPendingUpdate(true)) _w.Close();
+        if (RunPendingUpdate(true)) _w.CloseNow();
         else _w.Toast("L'aggiornamento non è partito: riprova da Aiuto › Aggiornamenti del programma › Controlla adesso");
     }
 
@@ -378,7 +378,7 @@ public sealed partial class AppServices
                 return;
             }
             _pending = p;
-            if (RunPendingUpdate(true)) { w.Close(); _w.Close(); return; }
+            if (RunPendingUpdate(true)) { w.Close(); _w.CloseNow(); return; }
             _pending = null; _s.SkipAppVersion = skipped; try { _s.Save(); } catch { }
             status.Text = "Non è partito: resta la " + Version + "."; go.IsEnabled = true;
         };

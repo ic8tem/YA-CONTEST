@@ -196,14 +196,7 @@ public sealed partial class MainWindow : Window
             AttachCallExceptions();
         }
         catch (Exception ex) { Diagnostics.Write("cty.dat", ex); }
-        _defs = ContestDefinition.LoadFolder(Path.Combine(dataDir, "contests"));
-        var userDefs = Path.Combine(Settings.ConfigDir, "contest");
-        foreach (var d in ContestDefinition.LoadFolder(userDefs))
-        {
-            _defs.RemoveAll(x => x.Id == d.Id);
-            _defs.Add(d);
-        }
-        _defs = _defs.OrderBy(d => d.Name).ToList();
+        LoadRules();
     }
 
     public IReadOnlyList<ContestDefinition> Definitions => _defs;
@@ -226,9 +219,8 @@ public sealed partial class MainWindow : Window
 
     public void AddDefinition(ContestDefinition d)
     {
-        _defs.RemoveAll(x => x.Id == d.Id);
-        _defs.Add(d);
-        _defs = _defs.OrderBy(x => x.Name).ToList();
+        _rules.AddOwn(d);
+        _defs = _rules.Definitions.OrderBy(x => x.Name).ToList();
     }
 
     // ------------------------------------------------------------------ costruzione
@@ -466,7 +458,7 @@ public sealed partial class MainWindow : Window
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
             SpePanelItem(),
-            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync, Services?.RulesPanel()).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             new Separator(),
             Sub("Banche dati",
@@ -488,8 +480,8 @@ public sealed partial class MainWindow : Window
             Item("Opzioni nuove di questa versione…", () => OpenGuide(true, null)),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             new Separator(),
-            Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
-            Item("Controlla adesso i regolamenti", () => _ = Services?.CheckRulesAsync(true)),
+            Item("Regole dei contest…", ShowRules),
+            Item("Controlla adesso le regole dei contest", () => _ = Services?.UpdateRulesAsync(true)),
             new Separator(),
             AppUpdMenu(),
             new Separator(),
@@ -890,10 +882,12 @@ public sealed partial class MainWindow : Window
     /// <summary>Apre il log di un contest. Falso se non ci riesce: lo dice all'operatore, e resta aperto il log di prima coi suoi dati.</summary>
     public bool OpenContest(string id, string? file = null)
     {
-        var def = _defs.FirstOrDefault(d => d.Id == id) ?? _defs.FirstOrDefault();
+        var def = _defs.FirstOrDefault(d => d.Id == id) ?? (string.IsNullOrEmpty(file) ? null : RulesOfLog(id, file)?.Def) ?? _defs.FirstOrDefault();   // un log tiene anche un contest tolto dalle regole nuove
         if (def == null) return false;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
             file = def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        var rules = RulesOfLog(def.Id, file);   // quelle con cui il log è nato
+        if (rules != null) def = rules.Def;
         var before = _s.ContestHeaders.GetValueOrDefault(def.Id);
         LogLock? logLock;
         try
@@ -927,6 +921,7 @@ public sealed partial class MainWindow : Window
         LogOpened(logLock);
         var opened = _session; opened.OperatorsChanged += () => OperatorsFound(opened);
         CheckLogVersion(_session);   // prima di scriverci
+        RulesOpened(_session, rules);
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         if (!string.Equals(_s.LastLogFile, file, StringComparison.OrdinalIgnoreCase)) { _copyOn = false; _copyFrom = null; }   // lo stesso log riaperto (cty.dat nuovo, dati cambiati) tiene l'elenco
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
@@ -1092,7 +1087,7 @@ public sealed partial class MainWindow : Window
     void OpenLog(string f)
     {
         var ids = _defs.Select(d => d.Id).ToList();
-        var id = ContestSession.ReadHeader(f) is { } h && ids.Contains(h.Contest) ? h.Contest : LogNames.ContestOf(f, ids);
+        var id = ContestSession.ReadHeader(f) is { } h && (ids.Contains(h.Contest) || RulesOfLog(h.Contest, f) != null) ? h.Contest : LogNames.ContestOf(f, ids);
         if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }
         OpenByHand(id, f);
     }

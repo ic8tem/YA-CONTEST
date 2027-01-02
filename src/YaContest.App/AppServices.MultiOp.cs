@@ -143,6 +143,8 @@ public sealed partial class AppServices
         UpdateNetBar();
     }
 
+    string _otherDefsOk = "";   // postazione con regole diverse già detta
+
     /// <summary>La striscia in alto: una cosa alla volta, la più urgente.</summary>
     void UpdateNetBar()
     {
@@ -160,6 +162,9 @@ public sealed partial class AppServices
         else if (_clashes.Count > 0)
             _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
                 ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));
+        else if (l is { OtherDefsAt: { Length: > 0 } at } && at != _otherDefsOk)
+            _w.ShowNetBar($"{at} ha regole del contest diverse da quelle di qui: punti e moltiplicatori possono non tornare. Su tutti i PC: Aiuto › Regole dei contest",
+                ("Va bene così", () => { _otherDefsOk = at; UpdateNetBar(); }));
         else if (BandsShared() is { Key.Length: > 0 } sh && sh.Key != _s.SharedBandsOk)
             _w.ShowNetBar(sh.Text, ("Va bene così", () => { _s.SharedBandsOk = sh.Key; _s.Save(); UpdateNetBar(); }));
         else _w.ShowNetBar("");

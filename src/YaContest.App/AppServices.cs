@@ -125,7 +125,7 @@ public sealed partial class AppServices : IDisposable
         // banche dati incluse nel pacchetto: al primo avvio (e poi ogni 7 giorni) si aggiornano da internet dove è permesso
         if (_s.AutoUpdateDatabases && (_s.LastDbUpdate is not { } last || DateTime.UtcNow - last > TimeSpan.FromDays(7)))
             _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
-        ScheduleRulesCheck();
+        ScheduleRulesUpdate();
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
         StartGuard();
@@ -561,41 +561,6 @@ public sealed partial class AppServices : IDisposable
         _s.CwPort.Length > 0 ? _s.CwPort
         : _s.PttMethod is "dtr" or "rts" && _s.PttPort.Length > 0 ? _s.PttPort
         : _s.RigPort;
-
-    // ================================================================== regolamenti: controllo mensile
-    public static string RulesStorePath => Path.Combine(Settings.ConfigDir, "regolamenti.json");
-    bool _rulesRunning;
-
-    /// <summary>Una volta al mese, due minuti dopo l'avvio e senza disturbare, si ricontrollano i regolamenti.</summary>
-    void ScheduleRulesCheck()
-    {
-        if (!_s.RulesMonthlyCheck) return;
-        var store = YaContest.Core.Net.RulesWatcher.Store.Load(RulesStorePath);
-        if (DateTime.UtcNow - store.LastCheckUtc < TimeSpan.FromDays(30)) return;
-        DispatcherTimer.RunOnce(() => _ = CheckRulesAsync(false), TimeSpan.FromMinutes(2));
-    }
-
-    /// <summary>Scarica i regolamenti ufficiali (rulesUrl) e segnala quelli cambiati dall'ultimo controllo.</summary>
-    public async Task CheckRulesAsync(bool manual)
-    {
-        if (_rulesRunning) { if (manual) _w.Toast("Controllo dei regolamenti già in corso"); return; }
-        _rulesRunning = true;
-        try
-        {
-            var list = _w.Definitions.Where(d => d.RulesUrl.Length > 0).Select(d => (d.Id, d.Name, d.RulesUrl)).ToList();
-            if (manual) _w.Toast($"Controllo di {list.Count} regolamenti in corso (qualche minuto)…");
-            var store = YaContest.Core.Net.RulesWatcher.Store.Load(RulesStorePath);
-            bool first = store.Hashes.Count == 0;
-            var res = await Task.Run(() => new YaContest.Core.Net.RulesWatcher().CheckAsync(list, store)).ConfigureAwait(true);
-            store.Save(RulesStorePath);
-            int changed = res.Count(r => r.Status == "cambiato"), errors = res.Count(r => r.Status == "errore");
-            if (first) _w.Toast($"Regolamenti: situazione di partenza registrata ({res.Count - errors} pagine; {errors} non raggiungibili). Al prossimo controllo vedrai i cambiati.");
-            else if (changed > 0) _w.Toast($"{changed} regolamenti cambiati: Aiuto › Regolamenti cambiati");
-            else if (manual) _w.Toast($"Nessun regolamento cambiato ({errors} pagine non raggiungibili)");
-        }
-        catch (Exception ex) { Diagnostics.Write("Regolamenti", ex); if (manual) _w.Toast("Controllo dei regolamenti: " + ErrorText.Of(ex)); }
-        finally { _rulesRunning = false; }
-    }
 
     // ================================================================== amplificatore
     void StartAmp()
@@ -2208,7 +2173,7 @@ public sealed partial class AppServices : IDisposable
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
-                SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                Defs = _w.LogRulesPrint, SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
                 Identity = identity, Trust = trust,
             }, log);

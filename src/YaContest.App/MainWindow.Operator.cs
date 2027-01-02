@@ -208,12 +208,6 @@ public sealed partial class MainWindow
     ValueLists? _lists;
     public ValueLists Lists => _lists ??= LoadLists();
 
-    static ValueLists LoadLists()
-    {
-        try { return ValueLists.LoadFolder(Path.Combine(AppContext.BaseDirectory, "data", "lists")); }
-        catch (Exception ex) { Diagnostics.Write("Elenchi", ex); return new ValueLists(); }
-    }
-
     /// <summary>
     /// Primo campo dello scambio scritto in modo non valido per il suo tipo (locatore, progressivo, zona, elenco),
     /// con il motivo; null se va tutto bene. Nei campi numerici T/N/O dei numeri tagliati diventano 0/9/0.

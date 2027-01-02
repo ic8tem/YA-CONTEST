@@ -87,6 +87,8 @@ Nel riepilogo del lavoro trovi:
 
 Se qualcosa non va non pubblicare: correggi e prepara di nuovo la bozza. I file si sostituiscono tutti, e anche le note: se le hai cambiate a mano sul sito, riportale in `packaging/note-release.md`.
 
+**Le prove su Windows.** Un difetto del programma ferma la bozza: il lavoro è rosso e il riepilogo dice quale prova. Quello che non dipende dal programma lascia solo un avviso, sotto «da guardare prima di pubblicare»: librerie che non sono arrivate, tempo scaduto, una prova fallita una volta e passata la seconda.
+
 ## 4. Firma
 
 Se non hai ancora creato la chiave, salta al passo 5.

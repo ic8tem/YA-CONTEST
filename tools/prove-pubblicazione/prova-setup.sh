@@ -4,6 +4,7 @@
 #   ISCC="C:\...\ISCC.exe" bash tools/prove-pubblicazione/prova-setup.sh
 # Il setup è quello vero (installer/YA-CONTEST.iss), con nome e AppId di prova, solo per l'utente e in una cartella temporanea: un YA-CONTEST
 # installato non si tocca. Il programma è finto. Dura circa un minuto.
+# Esce con 0 se va bene, 1 se il setup sbaglia, 3 se qui la prova non si può preparare.
 set -u
 cd "$(dirname "$0")/../.."
 R="$PWD"
@@ -22,7 +23,7 @@ pulito() { [ ! -e "$L" ] && [ ! -e "$APP/RIPRISTINA-YA-CONTEST.cmd" ] && ! reg q
 # tiene occupato data/zzz.txt, come un antivirus: il setup in silenzio rinuncia
 bloccato() {
   powershell.exe -NoProfile -Command "\$f=[IO.File]::Open('$A/data/zzz.txt','Open','Read','None'); [IO.File]::WriteAllText('$W/pronto',''); while(-not (Test-Path '$W/basta')){Start-Sleep -m 200}; \$f.Close()" &
-  while [ ! -f "$T/pronto" ]; do sleep 0.2; done
+  local i; for i in {1..150}; do [ -f "$T/pronto" ] && break; sleep 0.2; done
   setup 2.0.0; local r=$?
   touch "$T/basta"; wait $!; rm -f "$T/basta" "$T/pronto"; return $r
 }
@@ -32,7 +33,7 @@ setup() { "$T/out/YA-CONTEST-$1-win-x64-setup.exe" /VERYSILENT /SUPPRESSMSGBOXES
 cat > "$T/p.cs" <<'C'
 class P { static void Main() { var d = System.AppDomain.CurrentDomain.BaseDirectory; System.IO.File.AppendAllText(d + "visto.txt", System.IO.Directory.Exists(d + "_aggiornamento") ? "sporco\n" : "pulito\n"); } }
 C
-"$(cygpath -u "$SYSTEMROOT")/Microsoft.NET/Framework/v4.0.30319/csc.exe" /nologo "/out:$(cygpath -w "$T/p.exe")" "$(cygpath -w "$T/p.cs")" || exit 1
+"$(cygpath -u "$SYSTEMROOT")/Microsoft.NET/Framework/v4.0.30319/csc.exe" /nologo "/out:$(cygpath -w "$T/p.exe")" "$(cygpath -w "$T/p.cs")" || { echo "manca il compilatore C# di Windows"; exit 3; }
 
 for v in 1.0.0 2.0.0; do
   s="$T/s$v"; mkdir -p "$s/data/mappe"
@@ -60,9 +61,9 @@ sed -i "/^procedure MettiDaParte;/{
 r $T/guasto
 N
 }" "$T/i/p.iss"
-grep -q "^procedure Guasto" "$T/i/p.iss" || { echo "NO  preparazione"; exit 1; }
+grep -q "^procedure Guasto" "$T/i/p.iss" || { echo "il copione del setup è cambiato: prova da aggiornare"; exit 3; }
 for v in 1.0.0 2.0.0; do
-  "$ISCC" /Q "/DAppVersion=$v" /DArch=x64 /DRid=win-x64 "/DSrc=$(cygpath -w "$T/s$v")" "$(cygpath -w "$T/i/p.iss")" || { echo "NO  ISCC $v"; exit 1; }
+  "$ISCC" /Q "/DAppVersion=$v" /DArch=x64 /DRid=win-x64 "/DSrc=$(cygpath -w "$T/s$v")" "$(cygpath -w "$T/i/p.iss")" || { echo "ISCC non compila la prova"; exit 3; }
 done
 
 prova "prima installazione" setup 1.0.0

@@ -124,6 +124,7 @@ public partial class MainWindow
         {
             var h = s.Header?.Clone() ?? _s.HeaderForLog(s.Def.Id).Clone();
             if (call.Length > 0) h.Call = call;
+            h.EdiOperators.Clear();   // erano di chi ha fatto i QSO dell'altro log
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(s.Def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, s.Def.Id, h);
             if (!OpenContest(s.Def.Id, file)) return false;   // l'avviso l'ha già dato lui

@@ -40,7 +40,7 @@ public static class LogReminder
         if (submittedUtc != null || def.IsStationLog || log.Count == 0 || def.Rules?.Submission is not { } sub) return null;
         var format = sub.Format.Length > 0 ? sub.Format : def.LogFormat;
         if (!format.Equals("cabrillo", StringComparison.OrdinalIgnoreCase) && !format.Equals("edi", StringComparison.OrdinalIgnoreCase)) return null;
-        if (ContestPeriod.LastEnded(def, category, log, nowUtc, startUtc) is not { } p || ContestPeriod.Deadline(def, p.End) is not DateTime d) return null;
+        if (ContestPeriod.SendBy(def, category, log, nowUtc, startUtc).Deadline is not DateTime d) return null;
         return d.AddDays(DaysAfterDeadline) < nowUtc ? null : new PendingLog(file, def.Id, def.Name, call, log.Count, d);
     }
 }

@@ -114,7 +114,22 @@ public sealed class ScoringEngine
 
     /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
     /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
-    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, Hours = Hours, End = End };
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, Hours = Hours, End = End, Group = Group };
+
+    /// <summary>Il motore di un operatore solo, coi suoi dati: gli si dà il log con i suoi QSO (file EDI).</summary>
+    public ScoringEngine Alone(StationInfo op) => new(Def, op, _cty) { BestClockHours = BestClockHours, Hours = Hours, End = End };
+
+    OperatorGroup? _group;
+    /// <summary>Operatori che usano ognuno il suo nominativo in questo log (<see cref="OwnCalls"/>): doppi, bonus, ore e punti sono di
+    /// ciascuno, e il punteggio è quello di <see cref="Me"/>. Null = un log solo.</summary>
+    public OperatorGroup? Group { get => _group; set { if (ReferenceEquals(value, _group)) return; _group = value; _state = null; } }
+
+    /// <summary>Di chi è un QSO. Un nominativo solo valutato (spot, campo d'inserimento), senza operatore, è di chi opera adesso.</summary>
+    public string OperatorOf(Qso q) => _group == null || q.Id == 0 && q.Operator.Length == 0 ? Me.Call : _group.Of(q);
+    /// <summary>Il QSO è dell'operatore di adesso (sempre, dove il log è uno solo).</summary>
+    public bool IsMine(Qso q) => _group == null || OperatorOf(q).Equals(Me.Call, StringComparison.OrdinalIgnoreCase);
+    /// <summary>Il mio locatore in quel QSO.</summary>
+    string MyLocator(Qso q) => _group == null || IsMine(q) ? Me.Locator : _group.LocatorOf(OperatorOf(q));
 
     ContestEnd? _end;
     /// <summary>Fine della gara, se è certa (<see cref="ContestEnd.For"/>): i QSO dopo valgono 0 e non occupano niente. Null = nessun limite.</summary>
@@ -259,7 +274,7 @@ public sealed class ScoringEngine
         _ => false,
     };
 
-    static string ModeGroup(Mode m) => m switch
+    internal static string ModeGroup(Mode m) => m switch
     {
         Mode.SSB or Mode.FM or Mode.AM => "PH",
         Mode.CW => "CW",
@@ -305,44 +320,45 @@ public sealed class ScoringEngine
             var loc = Field(x, "locator");
             if (loc.Length == 0) loc = Field(x, "locator4");
             loc = IaruLocator(loc, x.Q.Band);
-            if (!Locator.IsValid(loc) || !Locator.IsValid(Me.Locator)) return 0;
-            x.Q.DistanceKm = Locator.IaruKm(Me.Locator, loc);
+            var here = MyLocator(x.Q);
+            if (!Locator.IsValid(loc) || !Locator.IsValid(here)) return 0;
+            x.Q.DistanceKm = Locator.IaruKm(here, loc);
             double pts;
             switch (Def.Distance.Method)
             {
                 case "stew":
-                    var km4 = Locator.Km(Me.Locator[..4], loc[..4]);
+                    var km4 = Locator.Km(here[..4], loc[..4]);
                     pts = 1 + Math.Floor(km4 / (Def.Distance.StepKm ?? 500)); break;   // WW Digi: StepKm 3000
                 case "km4":
-                    if (loc[..4].Equals(Me.Locator[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 0; }
-                    x.Q.DistanceKm = (int)Math.Round(Locator.Km(Me.Locator[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180), MidpointRounding.AwayFromZero);
+                    if (loc[..4].Equals(here[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 0; }
+                    x.Q.DistanceKm = (int)Math.Round(Locator.Km(here[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180), MidpointRounding.AwayFromZero);
                     return x.Q.DistanceKm;
                 case "makrothen":
                     // Makrothen RTTY: km tra i centri dei quadrati a 4 caratteri (sfera di raggio 6378,16 km) troncati,
                     // × fattore di banda e di nuovo troncati; stesso quadrato 100 punti senza fattore
-                    if (loc[..4].Equals(Me.Locator[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 100; }
-                    x.Q.DistanceKm = (int)Math.Floor(Locator.Km(Me.Locator[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180));
+                    if (loc[..4].Equals(here[..4], StringComparison.OrdinalIgnoreCase)) { x.Q.DistanceKm = 0; return Def.Distance.SameSquarePoints ?? 100; }
+                    x.Q.DistanceKm = (int)Math.Floor(Locator.Km(here[..4], loc[..4]) / 111.2 * (6378.16 * Math.PI / 180));
                     return (int)Math.Floor(x.Q.DistanceKm * Def.Distance.BandFactor.GetValueOrDefault(x.Q.Band, 1.0) + 1e-9);
                 case "locator4":
-                    pts = Def.Distance.SameSquarePoints is int sp && loc[..4] == Me.Locator[..4] ? sp : Locator.IaruKm(Me.Locator[..4] + "MM", loc[..4] + "MM");
+                    pts = Def.Distance.SameSquarePoints is int sp && loc[..4] == here[..4] ? sp : Locator.IaruKm(here[..4] + "MM", loc[..4] + "MM");
                     break;
                 case "ari":
                     // come QARTest nei contest ARI (IAC, Lazio...): raggio 6378,137 km, arrotondato, minimo 1.
                     // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
-                    x.Q.DistanceKm = AriKm(Me.Locator, loc);
+                    x.Q.DistanceKm = AriKm(here, loc);
                     pts = x.Q.DistanceKm; break;
                 case "squareRing":
                     // Contest Lombardia: anelli di quadrati (locatore a 4 caratteri) attorno al proprio: 1 punto nello stesso
                     // quadrato, 2 negli 8 vicini, 3 nell'anello dopo e così via
-                    pts = SquareRing(Me.Locator, loc); break;
+                    pts = SquareRing(here, loc); break;
                 case "arrl":
                     // ARRL 222 MHz e Up / 10 GHz e Up: km tra i centri dei locatori arrotondati, stesso locatore = 1 km
                     // (verificato sull'esempio del regolamento 222 MHz: 147, 5, 346, 347, 1 km)
-                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Six(Me.Locator), Six(loc)), MidpointRounding.AwayFromZero));
+                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Six(here), Six(loc)), MidpointRounding.AwayFromZero));
                     pts = x.Q.DistanceKm; break;
                 case "arrlDigi":
                     // ARRL International Digital: 1 punto + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati a 4 car.
-                    pts = 1 + Math.Max(1, Math.Ceiling(Locator.Km(Me.Locator[..4], loc[..4]) / 500)); break;
+                    pts = 1 + Math.Max(1, Math.Ceiling(Locator.Km(here[..4], loc[..4]) / 500)); break;
                 default: pts = x.Q.DistanceKm; break;
             }
             if (Def.Distance.BandFactor.TryGetValue(x.Q.Band, out var bf)) pts *= bf;
@@ -572,7 +588,7 @@ public sealed class ScoringEngine
         for (int i = log.Count - 1; i >= 0; i--)
         {
             var q = log[i];
-            if (!q.Call.StartsWith(b, StringComparison.OrdinalIgnoreCase) || !CallVariants.AreVariants(q.Call, candidate.Call) || !Scored(q)) continue;
+            if (!q.Call.StartsWith(b, StringComparison.OrdinalIgnoreCase) || !CallVariants.AreVariants(q.Call, candidate.Call) || !Scored(q) || !IsMine(q)) continue;
             var probe = new Qso { Id = candidate.Id, Call = q.Call, Band = candidate.Band, Mode = candidate.Mode, TimeUtc = candidate.TimeUtc, RcvdExch = q.RcvdExch };
             if (DupeKey(probe).Equals(DupeKey(q), StringComparison.OrdinalIgnoreCase)) return q;
         }
@@ -639,7 +655,20 @@ public sealed class ScoringEngine
         public StationPrint Me;
         public long Generation;
         public CountedHours.Clock? Clock;
+        /// <summary>Con più operatori, il conto di ciascuno: qui resta solo quello che serve a sapere se il log è ancora lo stesso.</summary>
+        public readonly Dictionary<string, ScoreState> Parts = new(StringComparer.OrdinalIgnoreCase);
     }
+
+    ScoreState Part(ScoreState st, string op, bool add = false)
+    {
+        if (_group == null) return st;
+        if (st.Parts.TryGetValue(op, out var p)) return p;
+        p = new ScoreState { Generation = st.Generation, Clock = Hours?.NewClock() };
+        return add ? st.Parts[op] = p : p;   // chi non ha ancora QSO ha un conto vuoto
+    }
+
+    /// <summary>Punteggio di un operatore dopo l'ultimo calcolo; di tutto il log dove non si opera ognuno col suo nominativo.</summary>
+    public ScoreResult ScoreOf(string op) => _state is { } st ? Finish(Part(st, op), null) : new ScoreResult();
 
     readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
     {
@@ -661,9 +690,9 @@ public sealed class ScoringEngine
         var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation, Clock = Hours?.NewClock() };
         var list = log as IReadOnlyList<Qso> ?? log.ToList();
         foreach (var q in list) st.Prints.Add(QsoPrint.Of(q));
-        foreach (var q in list.OrderBy(q => q.TimeUtc)) Accumulate(st, q);
+        foreach (var q in list.OrderBy(q => q.TimeUtc)) Add(st, q);
         _state = st;
-        return Finish(st, qtcs);
+        return Finish(Part(st, Me.Call), qtcs);
     }
 
     /// <summary>
@@ -681,15 +710,20 @@ public sealed class ScoringEngine
         for (int i = 0; i < n; i++) if (!st.Prints[i].Same(log[i])) return null;
         var t = st.MaxTime;
         for (int i = n; i < log.Count; i++) { if (log[i].TimeUtc < t) return null; t = log[i].TimeUtc; }
-        for (int i = n; i < log.Count; i++) { st.Prints.Add(QsoPrint.Of(log[i])); Accumulate(st, log[i]); }
-        var r = Finish(st, qtcs);
+        for (int i = n; i < log.Count; i++) { st.Prints.Add(QsoPrint.Of(log[i])); Add(st, log[i]); }
+        var r = Finish(Part(st, Me.Call), qtcs);
         r.Incremental = true;
         return r;
     }
 
-    void Accumulate(ScoreState st, Qso q)
+    void Add(ScoreState st, Qso q)
     {
         if (q.TimeUtc > st.MaxTime) st.MaxTime = q.TimeUtc;
+        Accumulate(Part(st, OperatorOf(q), add: true), q);
+    }
+
+    void Accumulate(ScoreState st, Qso q)
+    {
         q.NewMults.Clear(); q.Bonuses.Clear();
         var x = Prepare(q);
         // X-QSO: non conta e non occupa il posto del QSO buono (la stazione si può rilavorare)
@@ -854,18 +888,19 @@ public sealed class ScoringEngine
         return res;
     }
 
-    /// <summary>Lo stato dell'ultimo calcolo vale per questo log (stessi QSO, nello stesso ordine, non modificati)?</summary>
+    /// <summary>Lo stato dell'ultimo calcolo vale per questo log (stessi QSO, nello stesso ordine, non modificati)? Con più operatori, quello di chi opera.</summary>
     ScoreState? StateFor(IReadOnlyCollection<Qso> log)
     {
         var st = _state;
         if (st == null || log.Count != st.Prints.Count || st.Me != StationPrint.Of(Me)) return null;
         int i = 0;
         foreach (var q in log) if (!st.Prints[i++].Same(q)) return null;
-        return st;
+        return Part(st, Me.Call);
     }
 
     /// <summary>QSO oltre le ore della categoria.</summary>
-    public HashSet<Qso> Late(IEnumerable<Qso> log) => Hours?.Late(log.Where(Timed)) ?? new HashSet<Qso>();
+    public HashSet<Qso> Late(IEnumerable<Qso> log) => Hours is not { } h ? new() : _group == null ? h.Late(log.Where(Timed))
+        : log.Where(Timed).GroupBy(OperatorOf, StringComparer.OrdinalIgnoreCase).SelectMany(g => h.Late(g)).ToHashSet();
 
     /// <summary>QSO che fa correre le ore della categoria: anche i doppi e quelli da completare, non gli X-QSO né quelli fuori gara.</summary>
     bool Timed(Qso q) => !q.XQso && _modeOk[(int)q.Mode] && !Ended(q);
@@ -1000,6 +1035,7 @@ public sealed class ScoringEngine
         // doppi e moltiplicatori già fatti: dallo stato dell'ultimo Score se vale per questo log (niente rilettura
         // del log a ogni tasto, a ogni spot del cluster), altrimenti dal log
         var st = StateFor(log);
+        if (st == null && _group != null) log = log.Where(IsMine).ToList();   // gli altri operatori hanno un log loro
         var dupeKeys = st?.Dupes ?? new HashSet<string>(log.Where(Scored).Select(DupeKey), StringComparer.OrdinalIgnoreCase);
         ev.IsDupe = ok && dupeKeys.Contains(DupeKey(candidate));
         double p = BasePoints(x);
@@ -1139,7 +1175,7 @@ public sealed class ScoringEngine
         var st = StateFor(log);
         if (st != null) return st.Mults;
         var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var q in log.Where(Scored))
+        foreach (var q in log.Where(q => Scored(q) && IsMine(q)))
         {
             var qx = Prepare(q);
             foreach (var (r, v) in MultValues(qx, logged: true)) have.Add(MultKey(r, q, v));

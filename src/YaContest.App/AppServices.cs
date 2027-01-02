@@ -2067,7 +2067,8 @@ public sealed partial class AppServices : IDisposable
         if (s == null || m.DxCall.Length < 3 || _w.Refused()) return;
         // WSJT-X può non sapere del transverter: se dà la IF della banda di adesso si registra la frequenza vera
         var khz = BandSetup.Real(_s.BandRows, _s.BandNow, m.TxFrequencyHz / 1000.0);
-        var q = WsjtxContest.Build(m, s.Engine, khz, _w.CurrentBand, _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, s.NextSerial);
+        var q = WsjtxContest.Build(m, s.Engine, khz, _w.CurrentBand, _s.OperatorNow, s.NextSerial);
+        if (_s.OwnCalls) q.Operator = _s.Station.Call;   // ognuno col suo nominativo: è di chi opera adesso qui
         // lo stesso QSO può arrivare due volte (QSOLogged e LoggedADIF, o dopo un riavvio)
         if (s.Log.Any(x => x.Call == q.Call && x.Band == q.Band && x.Mode == q.Mode && Math.Abs((x.TimeUtc - q.TimeUtc).TotalSeconds) < 90)) return;
         // il contest non prevede questo modo: nel log non entra, senza numero né doppio
@@ -2676,7 +2677,8 @@ public sealed partial class AppServices : IDisposable
         try
         {
             var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
-            var name = LogNames.Export(_s.Station.Call, _s.Station.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
+            var own = LogOwner(s);
+            var name = LogNames.Export(own.Call, own.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
             switch (kind)
             {
                 case "cabrillo" when s.Def.IsStationLog: _w.Toast("Il log di stazione non è un contest: esportalo in ADIF"); break;
@@ -2692,14 +2694,13 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "edi":
                 {
-                    var ec = EdiFor(s, log); var files = ec.Write();
-                    if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
+                    var packs = BuildEdiPackages();
+                    if (packs.Sum(p => p.Files.Count) == 0) { _w.Toast("Nessun QSO da esportare"); return; }
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
-                    var names = EdiNames(ec, LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log[0].TimeUtc));
-                    foreach (var (band, text) in files) await WriteEdiAsync(dir, names[band], text);
-                    _w.Toast($"Scritti {files.Count} file EDI in {dir}");
+                    foreach (var p in packs) foreach (var (band, text) in p.Files) await WriteEdiAsync(dir, p.FileNames[band], text);
+                    _w.Toast($"Scritti {packs.Sum(p => p.Files.Count)} file EDI{(packs.Count > 1 ? $" di {packs.Count} operatori" : "")} in {dir}");
                     break;
                 }
                 case "summary":

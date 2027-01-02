@@ -114,6 +114,9 @@
    "durationHours": 2.5,
    "rounds": [
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       4,
       5,
@@ -123,17 +126,15 @@
       9,
       10
      ],
-     "bands": [
-      "6",
-      "4",
-      "2",
-      "70cm",
-      "23cm"
-     ],
+     "weekday": "Tuesday",
+     "nth": 1,
      "startTimeUtc": "19:00",
      "durationHours": 2.5
     },
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       11,
       12,
@@ -141,17 +142,15 @@
       2,
       3
      ],
-     "bands": [
-      "6",
-      "4",
-      "2",
-      "70cm",
-      "23cm"
-     ],
+     "weekday": "Tuesday",
+     "nth": 1,
      "startTimeUtc": "20:00",
      "durationHours": 2.5
     },
     {
+     "bands": [
+      "70cm"
+     ],
      "months": [
       4,
       5,
@@ -161,16 +160,15 @@
       9,
       10
      ],
-     "bands": [
-      "13cm",
-      "9cm",
-      "6cm",
-      "3cm"
-     ],
-     "startTimeUtc": "18:30",
-     "durationHours": 3
+     "weekday": "Tuesday",
+     "nth": 2,
+     "startTimeUtc": "19:00",
+     "durationHours": 2.5
     },
     {
+     "bands": [
+      "70cm"
+     ],
      "months": [
       11,
       12,
@@ -178,12 +176,150 @@
       2,
       3
      ],
+     "weekday": "Tuesday",
+     "nth": 2,
+     "startTimeUtc": "20:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "23cm"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 3,
+     "startTimeUtc": "19:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "23cm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 3,
+     "startTimeUtc": "20:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "6"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Thursday",
+     "nth": 2,
+     "startTimeUtc": "19:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "6"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Thursday",
+     "nth": 2,
+     "startTimeUtc": "20:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "4"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Thursday",
+     "nth": 3,
+     "startTimeUtc": "19:00",
+     "durationHours": 2.5
+    },
+    {
+     "bands": [
+      "4"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Thursday",
+     "nth": 3,
+     "startTimeUtc": "20:00",
+     "durationHours": 2.5
+    },
+    {
      "bands": [
       "13cm",
       "9cm",
       "6cm",
       "3cm"
      ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 4,
+     "startTimeUtc": "18:30",
+     "durationHours": 3
+    },
+    {
+     "bands": [
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 4,
      "startTimeUtc": "19:30",
      "durationHours": 3
     }

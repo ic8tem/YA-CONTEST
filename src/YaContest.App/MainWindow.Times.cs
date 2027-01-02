@@ -22,6 +22,7 @@ public partial class MainWindow
         ShowEnd(now);
         if (_lineInfo.IsVisible != _s.FreeEntry) ShowLine();   // opzione cambiata
         if (!ReferenceEquals(_todoDrawn, _s.UnfinishedList ? _session?.Unfinished : null)) ShowTodo();   // aperto un altro log
+        ShowGroup();   // banda, tornata o log cambiati
         var (pause, band) = Services?.TimesNow(now) ?? default;
         if (!_s.PauseNotes) pause = null;
         if (!_s.BandTimeNotes) band = null;

@@ -53,10 +53,10 @@ public partial class MainWindow
 
     void ShowRule()
     {
-        var t = RuleNow();
+        var t = RuleNow() is { } r ? $"⚠ {BandTimes.Name(CurrentBand)} {_mode}: {r}" : _s.RuleBanner && _session is { } s && OwnCallRuleNow(s) is { } own ? "⚠ " + own : null;
         _ruleBar.IsVisible = t != null;
         var n = _ruleNote;
-        if (t != null) _ruleText.Text = $"⚠ {BandTimes.Name(CurrentBand)} {_mode}: {t}" + (n.Band == CurrentBand && n.Mode == _mode && DateTime.UtcNow < n.Until ? " · " + n.Text : "");
+        if (t != null) _ruleText.Text = t + (RuleNow() != null && n.Band == CurrentBand && n.Mode == _mode && DateTime.UtcNow < n.Until ? " · " + n.Text : "");
     }
 
     (string Text, string Band, Mode Mode, DateTime Until) _ruleNote;

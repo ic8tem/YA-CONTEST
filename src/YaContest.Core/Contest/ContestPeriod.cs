@@ -146,6 +146,25 @@ public static class ContestPeriod
         def.Rules?.Submission?.RobotDeadlines.TryGetValue(startUtc.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), out var s) == true
             && DateOnly.TryParseExact(s, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
 
+    /// <summary>
+    /// Entro quando va mandato quello che è finito: la scadenza più vicina non ancora passata fra le tornate dell'ultima edizione con QSO
+    /// (giorni di fila), perché la banda del sabato scade prima di quella della domenica. Passate tutte, l'ultima. Con <paramref name="band"/>
+    /// solo quella banda.
+    /// </summary>
+    public static (DateTime? Deadline, DateOnly? Robot) SendBy(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null, string? band = null)
+    {
+        if (band != null) log = log.Where(q => q.Band.Equals(band, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (LastEnded(def, category, log, nowUtc, startOverrideUtc) is not { } last) return (null, null);
+        var ends = new List<(DateTime Start, DateTime End)> { last };
+        if (startOverrideUtc == null)
+            foreach (var p in ContestRounds.Played(def, log).Select(x => x.Period).Where(p => p.End <= nowUtc).OrderByDescending(p => p.Start))
+                if (ends[^1].Start.Date - p.Start.Date <= TimeSpan.FromDays(1)) ends.Add((p.Start, p.End));
+        var d = ends.Select(e => Deadline(def, e.End)).OfType<DateTime>().OrderBy(x => x).ToList();
+        var r = ends.Select(e => RobotDeadline(def, e.Start)).OfType<DateOnly>().OrderBy(x => x).ToList();
+        int i = d.FindIndex(x => x >= nowUtc), k = r.FindIndex(x => x >= DateOnly.FromDateTime(nowUtc));
+        return (d.Count == 0 ? null : d[i < 0 ? ^1 : i], r.Count == 0 ? null : r[k < 0 ? ^1 : k]);
+    }
+
     /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); con l'ora scritta nel
     /// regolamento, quell'ora dell'ultimo giorno («entro le 23:59 del mercoledì»); null se il regolamento non lo dice.</summary>
     public static DateTime? Deadline(ContestDefinition def, DateTime endUtc)

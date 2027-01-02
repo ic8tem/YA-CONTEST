@@ -50,6 +50,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.G && e.KeyModifiers == KeyModifiers.Alt) { WriteNetMessage(); return true; }                          // messaggio alle postazioni
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
         if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Alt) { StackEntry(); return true; }   // in attesa
+        if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Alt && TakeFirstToDo()) return true;   // in gruppo: la prima stazione da rifare
         if (e.Key == Key.V && e.KeyModifiers is KeyModifiers.Alt or (KeyModifiers.Alt | KeyModifiers.Shift)) { EditRst(e.KeyModifiers != KeyModifiers.Alt); return true; }   // rapporto vero
         if (e.Key == Key.Y && e.KeyModifiers == KeyModifiers.Alt) { Services?.ReplayHeard(); return true; }   // ultimi 30 secondi ricevuti
         if (e.Key == Key.Y && e.KeyModifiers == (KeyModifiers.Alt | KeyModifiers.Shift)) { Services?.SaveHeard(); return true; }

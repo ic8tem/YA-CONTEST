@@ -65,6 +65,7 @@ public sealed class ContestSession
         Engine = new ScoringEngine(def, me, cty);
         var t = System.Diagnostics.Stopwatch.StartNew();
         if (File.Exists(filePath)) Replay();
+        SetGroup();
         FillMissingSent();
         Rescore();
         Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
@@ -107,7 +108,7 @@ public sealed class ContestSession
         var counters = new Dictionary<string, int>();
         foreach (var q in Log.OrderBy(q => q.TimeUtc))
         {
-            var key = perBand ? q.Band : "";
+            var key = (Engine.Group == null ? "" : Engine.OperatorOf(q) + "|") + (perBand ? q.Band : "");
             int last = counters.GetValueOrDefault(key);
             if (q.SentNr > 0) { counters[key] = Math.Max(last, q.SentNr); }
             if (q.SentExch.Length > 0) continue;
@@ -179,7 +180,7 @@ public sealed class ContestSession
     {
         // dati uguali ma non ancora sul disco (la scrittura di prima non è riuscita): si riprova
         if (ReadOnly || _headToWrite == null && Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
-        bool first = Header == null, rules = first || RulesOf(Header!) != RulesOf(h); Header = h.Clone();
+        bool first = Header == null, rules = first || RulesOf(Header!) != RulesOf(h); Header = h.Clone(); SetGroup();
         if (rules) Rescore();   // categoria o sezione cambiano le ore che contano: anche nei log vecchi, aperti senza dati
         _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
         if (!File.Exists(FilePath)) return;
@@ -188,7 +189,7 @@ public sealed class ContestSession
         if (first) try { File.SetLastWriteTimeUtc(FilePath, when); } catch (Exception) { }   // vecchio log solo aperto: resta la data dell'ultimo QSO
     }
 
-    static string RulesOf(ContestHeader h) => JsonSerializer.Serialize(new { h.Category, h.EdiSection, h.EdiSections });
+    static string RulesOf(ContestHeader h) => JsonSerializer.Serialize(new { h.Category, h.EdiSection, h.EdiSections, h.Group });
 
     /// <summary>Crea subito il file di un log nuovo, coi suoi dati.</summary>
     public static void Create(string file, string contestId, ContestHeader h)
@@ -285,8 +286,21 @@ public sealed class ContestSession
         Engine.End = LateCountsZero ? End : null;
     }
 
+    /// <summary>La regola «ognuno col suo nominativo», se vale per questo log (IAC, non per le stazioni di sezione).</summary>
+    public OwnCallRule? OwnCalls => YaContest.Core.Contest.OwnCalls.For(Def, Header?.Call is { Length: > 0 } c ? c : Me.Call);
+
+    void SetGroup() => Engine.Group = Header is { Group.Count: > 0 } h && OwnCalls != null
+        ? new OperatorGroup(h.Call, h.Locator, h.Group.Select(g => (g.Call, g.Locator, (IEnumerable<string>)g.Was))) : null;
+
+    /// <summary>I QSO di un operatore (tutti, se il log è uno solo).</summary>
+    public List<Qso> LogOf(string op) => Engine.Group == null ? Log.ToList() : Log.Where(q => Engine.OperatorOf(q).Equals(op, StringComparison.OrdinalIgnoreCase)).ToList();
+
     /// <summary>Opzioni ADIF di questo log: nel log di stazione niente nome di contest né scambio.</summary>
-    public YaContest.Core.Export.AdifOptions AdifOptions(string version) => new() { ContestId = Def.Cabrillo, ProgramVersion = version, StationLog = Def.IsStationLog };
+    public YaContest.Core.Export.AdifOptions AdifOptions(string version) => new()
+    {
+        ContestId = Def.Cabrillo, ProgramVersion = version, StationLog = Def.IsStationLog,
+        StationOf = Engine.Group is { } g ? q => (Engine.OperatorOf(q), g.LocatorOf(Engine.OperatorOf(q))) : null,
+    };
 
     /// <summary>Copia i QSO di un contest in questo log di stazione; quelli già presenti (stesso nominativo, minuto, banda e modo) si saltano.
     /// Restituisce quanti ne ha aggiunti.</summary>
@@ -605,7 +619,8 @@ public sealed class ContestSession
     }
 
     /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
-    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Log, band, SerialPerBand);
+    /// <remarks>Dove ognuno usa il suo nominativo, ogni operatore ha i suoi numeri.</remarks>
+    public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Engine.Group == null ? Log : Log.Where(Engine.IsMine), band, SerialPerBand);
     /// <summary>Progressivi separati per banda nella categoria di questo log (CQ WPX: sì per M/2 e M/M).</summary>
     public bool SerialPerBand => Def.IsSerialPerBandIn(Header?.Category);
 

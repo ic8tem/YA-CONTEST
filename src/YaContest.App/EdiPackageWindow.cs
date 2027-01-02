@@ -23,6 +23,8 @@ public sealed class EdiPackageWindow : Window
     readonly StackPanel _sectionBar = new() { Orientation = Orientation.Horizontal, Spacing = 10, IsVisible = false };
     readonly TextBlock _sectionText = Ui.Text("", 12, true);
     readonly StackPanel _ops = new() { Spacing = 4 };
+    readonly WrapPanel _who = new() { IsVisible = false };
+    string _call = "";
     readonly Grid _summary = new() { Margin = new Thickness(0, 4) };
     readonly ListBox _list = new() { MinHeight = 120 };
 
@@ -70,7 +72,7 @@ public sealed class EdiPackageWindow : Window
         btns.Children.Add(hdr2); btns.Children.Add(bands); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
         var head = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 12, 0) };   // posto per la barra di scorrimento
-        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(new ScrollViewer { Content = _summary, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
+        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_who); head.Children.Add(_sectionBar); head.Children.Add(new ScrollViewer { Content = _summary, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
         var dp = new DockPanel { Margin = new Thickness(16) };
         DockPanel.SetDock(btns, Dock.Bottom); btns.Margin = new Thickness(0, 8, 0, 0); dp.Children.Add(btns);
         // finestra bassa: scorre la parte sopra, e alle segnalazioni resta sempre il loro posto
@@ -87,21 +89,54 @@ public sealed class EdiPackageWindow : Window
     public async void Rebuild()
     {
         _dirBox.Text = _dir;
-        EdiPackage? p;
-        try { p = _svc.BuildEdiPackage(); }
+        List<EdiPackage> all;
+        try { all = _svc.BuildEdiPackages(); }
         catch (Exception ex) { Diagnostics.Write("Log EDI", ex); _status.Text = "Preparazione non riuscita: " + ErrorText.Of(ex); return; }
+        var p = all.FirstOrDefault(x => x.Call.Equals(_call, StringComparison.OrdinalIgnoreCase)) ?? all.FirstOrDefault();
         if (p == null) { _status.Text = "Nessun contest aperto."; return; }
         Title = "Log EDI per l'invio — " + p.Title;
+        FillWho(all, p);
         if (p.Files.Count == 0) { _status.Text = "Nessun QSO nel log: non c'è niente da inviare."; Fill(p); return; }
         try
         {
-            int n = await AppServices.WriteEdiPackageAsync(p, _dir);
-            int e = p.Findings.Count(x => x.Severity == EdiSeverity.Error), w = p.Findings.Count(x => x.Severity == EdiSeverity.Warning);
-            _status.Text = $"Scritti {n} file EDI ({string.Join(", ", p.FileNames.Values.OrderBy(x => x))}) e il rapporto {p.ReportName}. "
+            int n = 0; foreach (var x in all) n += await AppServices.WriteEdiPackageAsync(x, _dir);
+            int Count(EdiSeverity s) => all.Sum(x => x.Findings.Count(f => f.Severity == s));
+            int e = Count(EdiSeverity.Error), w = Count(EdiSeverity.Warning);
+            _status.Text = (all.Count > 1 ? $"Scritti {n} file EDI di {all.Count} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. "
+                    : $"Scritti {n} file EDI ({string.Join(", ", p.FileNames.Values.OrderBy(x => x))}) e il rapporto {p.ReportName}. ")
                 + (e == 0 && w == 0 ? "Nessun problema trovato: pronti per l'invio." : $"{e} errori e {w} avvisi da guardare prima dell'invio.");
         }
         catch (Exception ex) { Diagnostics.Write("Log EDI", ex); _status.Text = $"Scrittura in {_dir} non riuscita: {ErrorText.Of(ex)}"; }
         Fill(p);
+    }
+
+    /// <summary>Un pulsante per ogni operatore coi suoi errori, e la sottocategoria da scrivere nelle note del suo file.</summary>
+    void FillWho(List<EdiPackage> all, EdiPackage now)
+    {
+        _who.Children.Clear();
+        void Put(Control c) { c.Margin = new Thickness(0, 0, 8, 4); c.VerticalAlignment = VerticalAlignment.Center; _who.Children.Add(c); }
+        if (all.Count > 1)
+        {
+            Put(Ui.Text("File di:", 12, true));
+            foreach (var x in all)
+            {
+                var p = x; int e = p.Findings.Count(f => f.Severity == EdiSeverity.Error);
+                var b = new RadioButton { GroupName = "edi-op", IsChecked = p == now, Content = $"{p.Call} ({p.Summaries.Sum(s => s.Qsos)} QSO{(e == 0 ? "" : e == 1 ? ", 1 errore" : $", {e} errori")})" };
+                if (e > 0) b.Foreground = ErrBrush;
+                b.IsCheckedChanged += (_, _) => { if (b.IsChecked == true && !p.Call.Equals(_call, StringComparison.OrdinalIgnoreCase)) { _call = p.Call; Rebuild(); } };
+                Put(b);
+            }
+        }
+        if (_w.Session?.OwnCalls != null) { var b = new Button { Content = "Operatori…" }; ToolTip.SetTip(b, "Nominativo, locatore, potenza e dati di ogni operatore"); b.Click += (_, _) => _w.OpenGroup(Rebuild); Put(b); }
+        if (now.Submission?.Remarks is { Count: > 0 } notes)
+        {
+            var box = new ComboBox { ItemsSource = notes.Prepend("—").ToList(), FontSize = 12, MinHeight = 0, Padding = new Thickness(6, 1) };
+            box.SelectedIndex = 1 + notes.FindIndex(x => x.Equals(now.Remark, StringComparison.OrdinalIgnoreCase));
+            ToolTip.SetTip(box, "Sottocategoria, scritta nelle note [Remarks] del file");
+            box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0) _svc.SetEdiRemark(now.Call, box.SelectedIndex == 0 ? "" : notes[box.SelectedIndex - 1], Rebuild); };
+            Put(Ui.Text("Sottocategoria nelle note:", 12)); Put(box);
+        }
+        _who.IsVisible = _who.Children.Count > 0;
     }
 
     /// <summary>Scelta della sezione di una banda: nei Trofei ARI chi è in 01 a 144 è in 03 a 432. Null se il regolamento non ne ha.</summary>
@@ -113,7 +148,7 @@ public sealed class EdiPackageWindow : Window
         box.SelectedIndex = now.Chosen ? 1 + cats.FindIndex(c => c.Id == now.Id) : 0;
         if (p.SectionMissing) box.Foreground = ErrBrush;
         ToolTip.SetTip(box, "Sezione scritta nel file di questa banda. La prima voce segue la sezione scelta per il contest.");
-        box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0) _svc.SetEdiSection(s.Band, box.SelectedIndex == 0 ? "" : cats[box.SelectedIndex - 1].Id, Rebuild); };
+        box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0) _svc.SetEdiSection(p.Call, s.Band, box.SelectedIndex == 0 ? "" : cats[box.SelectedIndex - 1].Id, Rebuild); };
         return box;
     }
 
@@ -146,20 +181,23 @@ public sealed class EdiPackageWindow : Window
 
         _errors.IsVisible = p.NotCounted > 0;
         _errors.Text = p.NotCounted == 1 ? "1 QSO segnato «Non contare» esce come ERROR: 0 punti, restano ora e numero inviato." : $"{p.NotCounted} QSO segnati «Non contare» escono come ERROR: 0 punti, restano ora e numero inviato.";
-        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline);
-
+        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline, p.SendBy.Count > 0);
         // riepilogo per banda
         _summary.Children.Clear(); _summary.RowDefinitions.Clear(); _summary.ColumnDefinitions.Clear();
         string[] heads = { "Banda", "File", "QSO", "Doppi", "Punti", "Punteggio", "ODX", "Sezione", "Categoria", "Errori", "Avvisi" };
+        // la scadenza di ogni banda sta accanto al nome della banda, dove si vede anche nella finestra stretta
+        int by0 = p.SendBy.Count > 0 ? 1 : 0;
+        if (by0 > 0) heads = heads.Take(1).Append("Entro il").Concat(heads.Skip(1)).ToArray();
         foreach (var _ in heads) _summary.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        void Cell(int r, int c, string t, bool bold = false, IBrush? fg = null)
+        void Cell(int r, int c, string t, bool bold = false, IBrush? fg = null) => Put(r, c == 0 ? 0 : c + by0, t, bold, fg);
+        void Put(int r, int c, string t, bool bold = false, IBrush? fg = null)
         {
             var tb = Ui.Text(t, 12, bold); tb.Margin = new Thickness(0, 1, 16, 1);
             if (fg != null) tb.Foreground = fg;
             Grid.SetRow(tb, r); Grid.SetColumn(tb, c); _summary.Children.Add(tb);
         }
         _summary.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        for (int c = 0; c < heads.Length; c++) Cell(0, c, heads[c], true);
+        for (int c = 0; c < heads.Length; c++) Put(0, c, heads[c], true);
         int row = 1;
         foreach (var s in p.Summaries)
         {
@@ -167,10 +205,12 @@ public sealed class EdiPackageWindow : Window
             Cell(row, 0, s.PBand); Cell(row, 1, p.FileNames.GetValueOrDefault(s.Band, "")); Cell(row, 2, s.Qsos.ToString()); Cell(row, 3, s.Dupes.ToString());
             Cell(row, 4, s.Points.ToString("N0")); Cell(row, 5, s.ClaimedScore.ToString("N0"));
             Cell(row, 6, s.OdxKm > 0 ? $"{s.OdxCall} {s.OdxWwl} {s.OdxKm} km" : "");
-            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7); _summary.Children.Add(box); }
+            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7 + by0); _summary.Children.Add(box); }
             else Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null);
             Cell(row, 8, p.Category);
             Cell(row, 9, s.Errors.ToString(), s.Errors > 0, s.Errors > 0 ? ErrBrush : null); Cell(row, 10, s.Warnings.ToString());
+            if (p.SendBy.TryGetValue(s.Band, out var by) && by != default)
+                Put(row, 1, by.Deadline is DateTime d ? d.ToString("dd/MM/yyyy") + (by.Robot is DateOnly r && r != DateOnly.FromDateTime(d) ? $" (sito {r:dd/MM})" : "") : $"{by.Robot:dd/MM/yyyy}", true, by.Deadline < DateTime.UtcNow ? ErrBrush : null);
             row++;
         }
 

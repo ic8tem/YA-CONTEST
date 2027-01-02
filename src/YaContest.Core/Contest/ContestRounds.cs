@@ -19,6 +19,8 @@ public sealed class ContestRound
     public List<int> Months { get; set; } = new();
     /// <summary>Giorno della settimana, in inglese (Saturday…).</summary>
     public string? Weekday { get; set; }
+    /// <summary>Quale di quei giorni del mese: 1 = il primo martedì, 2 = il secondo… Null = tutti.</summary>
+    public int? Nth { get; set; }
     /// <summary>Ora d'inizio UTC «HH:mm».</summary>
     public string StartTimeUtc { get; set; } = "";
     public double DurationHours { get; set; }
@@ -26,7 +28,8 @@ public sealed class ContestRound
     internal TimeSpan Start => TimeSpan.ParseExact(StartTimeUtc, @"hh\:mm", CultureInfo.InvariantCulture);
     internal bool HasBand(string band) => Bands.Count == 0 || Bands.Contains(band, StringComparer.OrdinalIgnoreCase);
     internal bool Fits(DateOnly d) => (Dates.Count == 0 || Dates.Contains(d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)))
-        && (Months.Count == 0 || Months.Contains(d.Month)) && (string.IsNullOrEmpty(Weekday) || Weekday.Equals(d.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase));
+        && (Months.Count == 0 || Months.Contains(d.Month)) && (string.IsNullOrEmpty(Weekday) || Weekday.Equals(d.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase))
+        && (Nth == null || Nth == (d.Day - 1) / 7 + 1);
     internal RoundPeriod On(DateOnly d) { var s = d.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + Start; return new(this, s, s.AddHours(DurationHours)); }
 }
 

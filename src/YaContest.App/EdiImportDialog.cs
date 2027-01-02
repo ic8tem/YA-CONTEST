@@ -40,7 +40,16 @@ public sealed partial class AppServices
         if (!await new EdiImportDialog(r, file).ShowDialog<bool>(_w)) return;
         if (_w.Session != s || _w.Refused()) return;   // nel frattempo può essere stato aperto un altro log
         // l'anteprima può essere rimasta aperta mentre arrivavano altri QSO
-        var add = EdiImport.NotNear(s.Log, r.New);
+        if (r.NewOperator.Length > 0)
+        {
+            var h = _s.HeaderFor(s.Def.Id);
+            if (h.Operator(r.NewOperator) == null) h.Group.Add(new GroupOperator { Call = r.NewOperator, Locator = r.Locator });
+            _s.Save(); _w.ApplyHeader(() => { });
+            if (_w.Session is not { } again || again.Def != s.Def) return;
+            s = again;   // il log si è riaperto col nuovo operatore
+        }
+        var g = s.Engine.Group;
+        var add = EdiImport.NotNear(s.Def, s.Log, r.New, g == null ? null : g.Of);
         s.AddRange(add);
         foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }
         _w.Toast($"Importati {add.Count} QSO da {file}. «Annulla l'ultima modifica» li toglie tutti insieme");

@@ -364,7 +364,7 @@ public sealed class ContestHeaderDialog : FormDialog
 
     protected override void Apply()
     {
-        var h = _s.HeaderFor(_id);
+        var h = _s.HeaderFor(_id); string oldSection = h.EdiSection, oldOperators = h.Operators;
         static string Up(TextBox t) => (t.Text ?? "").Trim().ToUpperInvariant();
         h.Call = Up(_hCall); h.Locator = Up(_hLoc); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
         h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
@@ -380,6 +380,7 @@ public sealed class ContestHeaderDialog : FormDialog
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
         _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true; _s.NewLogPerStage = _perStage.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
+        h.DropBandChoices(_start, oldSection, oldOperators);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
     }
@@ -402,7 +403,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn, _heardOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -470,6 +471,8 @@ public sealed partial class RadioDialog : FormDialog
             "Solo dove date e durata del contest sono certe. I QSO dopo la fine restano nel log e fra quelli da rivedere.");
         _todo = Row("QSO a metà in VHF", new CheckBox { IsChecked = s.UnfinishedList, Content = "Alt+A li mette nell'elenco «Da finire»" },
             "Da 50 MHz in su, se hai già risposto alla stazione o copiato qualcosa. Il numero torna libero; un clic rimette frequenza e campi.");
+        _opBar = Row("Operatori in gruppo", new CheckBox { IsChecked = s.OperatorBar, Content = "Riga «Operatore» sotto i campi, dove ognuno usa il suo nominativo" },
+            "Nell'IAC: chi opera adesso e le stazioni dell'operatore di prima da rifare. Gli operatori sono in Impostazioni › Operatori.");
         _markLoc = Row("Locatore mai sentito", new CheckBox { IsChecked = s.MarkUnconfirmedLoc, Content = "Segna i QSO col locatore proposto e non confermato" },
             "In VHF. Si conferma passando dal campo con Spazio, Tab o Invio, oppure dopo, col tasto destro sul QSO. Il segno resta nel log e non esce nei file da inviare.");
         _locCty = Row("Locatore e paese", new CheckBox { IsChecked = s.LocatorCountryWarn, Content = "Avvisa se in quel quadrato non si conoscono stazioni di quel paese" }, "In VHF, mai nei contest via Luna. Non ferma Invio.");
@@ -770,7 +773,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
         _s.EsmAskMissing = _askMissing.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
-        _s.UnfinishedList = _todo.IsChecked == true; _s.MarkUnconfirmedLoc = _markLoc.IsChecked == true; _s.LocatorCountryWarn = _locCty.IsChecked == true;
+        _s.UnfinishedList = _todo.IsChecked == true; _s.OperatorBar = _opBar.IsChecked == true; _s.MarkUnconfirmedLoc = _markLoc.IsChecked == true; _s.LocatorCountryWarn = _locCty.IsChecked == true;
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
         _s.RigPort = _port.SelectedItem as string ?? "";
@@ -1526,6 +1529,7 @@ public sealed class HelpDialog : Window
         ("Alt+G", "multi-operatore: scrive un messaggio a tutte le postazioni o a una sola"),
         ("Alt+A", "in RUN mette in attesa il nominativo scritto e libera il campo; registrato il QSO, il primo in attesa va nel campo"),
         ("", "da 50 MHz in su, se gli hai già risposto: fra i QSO «Da finire», col numero di nuovo libero; un clic rimette tutto"),
+        ("Alt+D", "in gruppo (IAC), con «Copia dal log precedente» aperto: la prima stazione da rifare va nei campi"),
         ("Alt+V / Alt+Maiusc+V", "rapporto ricevuto / inviato: scrivi la seconda cifra (2 → 52); Invio o Spazio torna dov'eri"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),

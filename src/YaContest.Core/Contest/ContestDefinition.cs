@@ -354,6 +354,8 @@ public sealed class ContestRules
     public List<ForbiddenRule> Cautions { get; set; } = new();
     /// <summary>Durata del contest e limiti comuni a tutte le categorie (le categorie possono ridefinirli).</summary>
     public ContestTiming? Timing { get; set; }
+    /// <summary>Ogni nominativo personale lo opera solo il titolare (IAC): in gruppo ogni operatore ha il suo log. Null = non lo dice.</summary>
+    public OwnCallRule? OwnCalls { get; set; }
     /// <summary>Categorie ammesse con i loro limiti.</summary>
     public List<CategoryRule> Categories { get; set; } = new();
     /// <summary>Segmenti di banda: vietati, o ammessi per un modo (fuori = avviso).</summary>
@@ -476,6 +478,11 @@ public sealed class LogSubmission
     public string? FileName { get; set; }
     /// <summary>Valori di {code}: «sezione banda» o solo «banda» (Repubblica Ceca: «SO 2» → 01; Romagna: «1296F 13cm» → 2300F).</summary>
     public Dictionary<string, string> FileCodes { get; set; } = new();
+    /// <summary>Sottocategorie da scrivere nelle note del file EDI, non in PSect (IAC: NEWBIE, PORTATILE): sono anche fra le categorie.</summary>
+    public List<string> Remarks { get; set; } = new();
+    /// <summary>Forma del codice di sezione in PClub (espressione regolare) e che cosa è, per chi lo deve scrivere.</summary>
+    public string ClubPattern { get; set; } = "";
+    public string ClubNote { get; set; } = "";
     /// <summary>cabrillo | edi | adif | other</summary>
     public string Format { get; set; } = "cabrillo";
     public string Notes { get; set; } = "";

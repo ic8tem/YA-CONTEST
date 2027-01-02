@@ -319,6 +319,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double CqRepeatSeconds { get; set; } = 3;
     /// <summary>Operatore attuale (comando OPON): va nel campo Operatore dei QSO; vuoto = il nominativo della stazione.</summary>
     public string CurrentOperator { get; set; } = "";
+    /// <summary>Nel log aperto ognuno usa il suo nominativo (IAC): chi opera è <see cref="Station"/>, non <see cref="CurrentOperator"/>.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public bool OwnCalls { get; set; }
+    /// <summary>Chi opera adesso.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string OperatorNow => !OwnCalls && CurrentOperator.Length > 0 ? CurrentOperator : Station.Call;
+    /// <summary>Riga «Operatore» sotto i campi, nei contest dove ognuno usa il suo nominativo.</summary>
+    public bool OperatorBar { get; set; } = true;
     public bool CutNumbers { get; set; } = true;     // progressivi con le abbreviazioni del CW: N=9, T=0, A=1
     public bool CwDeep { get; set; } = true;         // DeepCW (rete neurale di e04) per il testo CW, dove c'è (.NET 8)
     public int AudioInDevice { get; set; } = -1;
@@ -573,10 +579,15 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Sezione EDI scelta per il contest (vuota se non scelta).</summary>
     public string EdiSectionFor(string id) => ContestHeaders.TryGetValue(id, out var h) ? h.EdiSection : "";
 
+    /// <summary>I dati del titolare, mentre in <see cref="Station"/> ci sono quelli di un altro operatore del gruppo.</summary>
+    StationInfo? _owner;
+
     public ContestHeader UseContest(string id)
     {
         var h = HeaderFor(id);
         h.ApplyTo(Station, GeneralStation()); Category = h.Category;
+        _owner = h.Operator(h.OnAir) == null ? null : Station.Copy();
+        h.ApplyOperator(Station, h.OnAir);
         return h;
     }
 
@@ -584,7 +595,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public ContestHeader HeaderFor(string id)
     {
         if (!ContestHeaders.TryGetValue(id, out var h))
-            ContestHeaders[id] = h = new ContestHeader { Name = Station.Name, Email = Station.Email, Club = Station.Club, Operators = Station.Operators, Category = Category };
+        {
+            var st = _owner ?? Station;
+            ContestHeaders[id] = h = new ContestHeader { Name = st.Name, Email = st.Email, Club = st.Club, Operators = st.Operators, Category = Category };
+        }
         return h;
     }
 

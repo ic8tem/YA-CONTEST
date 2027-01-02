@@ -136,6 +136,7 @@ public static class RiskyQsos
             // sezione ARRL che non torna con l'area del nominativo (ARRL 160 m): accettata come scritta, da ricontrollare
             if (engine.SectionMismatch(q) is { } sm)
                 reasons.Add($"sezione {sm.Got}, attesa {string.Join("/", sm.Expected)} ({sm.Area})");
+            if (engine.QuestionFor(q) is { Open: true } ask) reasons.Add(ask.Review);
             if (lists != null) reasons.AddRange(OffListWarnings(engine, call, q.RcvdExch, lists));
             if (reasons.Count > 0) res.Add(new RiskyQso(q, reasons));
         }

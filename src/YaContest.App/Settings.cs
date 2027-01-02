@@ -79,6 +79,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool LateZero { get; set; } = true;
     /// <summary>ESM in RUN: se manca solo il locatore o solo il numero, Invio chiede quello (LOC?, NR?) invece di AGN.</summary>
     public bool EsmAskMissing { get; set; } = true;
+    /// <summary>«NL» da una stazione del Labrador: chiede se vale Labrador o Terranova. Spento: solo l'avviso e il QSO fra quelli da rivedere.</summary>
+    public bool CodeAsk { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     /// <summary>Quel file c'era sul disco: se all'avvio non si trova ci si ferma e si chiede. Null = non si sa (impostazioni di prima).</summary>

@@ -55,6 +55,22 @@
     "label": "Stato/Prov.",
     "list": "cq160_mults",
     "listWarnOnly": true,
+    "ask": [
+     {
+      "value": "NL",
+      "call": "^(CH|CY|VD|VO|XJ|XN)2",
+      "choices": [
+       {
+        "code": "VO2",
+        "name": "Labrador"
+       },
+       {
+        "code": "VO1",
+        "name": "Terranova"
+       }
+      ]
+     }
+    ],
     "same": {
      "NF": "VO1",
      "NL": "VO1",

@@ -204,6 +204,7 @@ public sealed partial class MainWindow
         PaperPropose(q.SentNr, q.Band);
         Wipe();
         _paperTime.Focus(); _paperTime.SelectAll();
+        AskCode(q);
     }
 
     /// <summary>QSO della finestra «Aggiungi un QSO…», già controllato.</summary>
@@ -216,6 +217,7 @@ public sealed partial class MainWindow
         s.Add(q);
         Services?.OnQsoLogged(q, late: true);
         TodoDone(q, null);
+        AskCode(q);
     }
 
     internal bool AsksSerial => SendsSerial;

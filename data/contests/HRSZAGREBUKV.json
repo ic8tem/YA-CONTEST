@@ -4,7 +4,7 @@
  "cabrillo": "9A-ZAGREBUKV",
  "sponsor": "Radio klub «Zagreb» 9A1ADE",
  "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/zagreb-fm-contest",
- "rulesVersion": "Pravila Zagrebačkog UKV natjecanja «Memorijal Matije Klausera, 9A2DB» 2026 (RK Zagreb, 20-01-2026) su hrvhf.net · verificato il 2026-12-21",
+ "rulesVersion": "Pravila Zagrebačkog UKV natjecanja «Memorijal Matije Klausera, 9A2DB» 2026 (RK Zagreb, 20-01-2026) su hrvhf.net · verificato il 2026-12-21 · scadenza dalle decisioni HRS per il 2027, lette il 2027-01-02",
  "when": "domenica del 3° periodo del 9A Activity (terza domenica di marzo), 07:00–12:00 UTC. 2026: 15/3; 2027 (presunta, non annunciata): 21/3",
  "modes": [
   "CW",
@@ -53,9 +53,9 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Organizza il Radio klub «Zagreb» 9A1ADE in memoria di Matija Klauser 9A2DB, con il 3° periodo del 9A Activity (marzo), 07:00–12:00 UTC. Da non confondere con lo «Zagreb FM Contest» dello stesso club (HRSZAGREBFM): su hrvhf.net questa pagina ha l'indirizzo «zagreb-fm-contest» ma è la gara tutti i modi. Possono partecipare le stazioni con licenza valida croate e dei paesi membri IARU. Solo 144 MHz, da 144,025 a 145,550 MHz secondo il band plan HRS. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella indicata nella domanda di licenza. Scambio: RS o RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (unica per le stazioni di club), C singolo operatore solo FM, D YL qualunque modo, E stazioni fuori 9A qualunque modo. Log EDI (testata con nominativo, categoria, locatore, potenza, numero QSO e punti) sul robot UKV www.hrvhf.net entro 8 giorni (2026: entro il 23-03 alle 23:59). Risultati non ufficiali su www.rkz.hr entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; casi dubbi secondo le regole generali UKV HRS. Premi: coppa o targa ai primi tre di A, B, C, D, diploma fino al decimo posto; nella E coppa o targa al primo e diploma fino al quinto; attestato PDF a tutti. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "notes": "Organizza il Radio klub «Zagreb» 9A1ADE in memoria di Matija Klauser 9A2DB, con il 3° periodo del 9A Activity (marzo), 07:00–12:00 UTC. Da non confondere con lo «Zagreb FM Contest» dello stesso club (HRSZAGREBFM): su hrvhf.net questa pagina ha l'indirizzo «zagreb-fm-contest» ma è la gara tutti i modi. Possono partecipare le stazioni con licenza valida croate e dei paesi membri IARU. Solo 144 MHz, da 144,025 a 145,550 MHz secondo il band plan HRS. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella indicata nella domanda di licenza. Scambio: RS o RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (unica per le stazioni di club), C singolo operatore solo FM, D YL qualunque modo, E stazioni fuori 9A qualunque modo. Log EDI (testata con nominativo, categoria, locatore, potenza, numero QSO e punti) sul robot UKV www.hrvhf.net (nel 2026 entro 8 giorni, il 23-03 alle 23:59). Risultati non ufficiali su www.rkz.hr entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; casi dubbi secondo le regole generali UKV HRS. Premi: coppa o targa ai primi tre di A, B, C, D, diploma fino al decimo posto; nella E coppa o targa al primo e diploma fino al quinto; attestato PDF a tutti. Lo stesso EDI a 144 MHz vale anche per il 9A Activity (il robot UKV HRS le elenca insieme). Dal 2027 HRS ha accorciato i termini di tutte le gare 9A: 48 ore per il 9A Activity e il primo mercoledì alle 23:59 UTC per le altre; qui valgono le 48 ore, perché il log è lo stesso. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
  "rules": {
-  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/zagreb-fm-contest (letto con Chromium, regolamento 2026), verificato il 2026-12-21",
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/zagreb-fm-contest (letto con Chromium, regolamento 2026), verificato il 2026-12-21; decisioni HRS 2027 https://www.hrvhf.net/forum/index.php?topic=4298.0, lette il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -126,9 +126,9 @@
   "submission": {
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
-   "deadlineDays": 8,
+   "deadlineDays": 2,
    "format": "edi",
-   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → nome della gara → Upload EDI) entro 8 giorni dalla gara alle 23:59 (per il 9A Activity 2027 entro 48 ore). Testata EDI con nominativo, categoria, locatore, potenza, numero QSO e punti. I doppi restano nel log a 0 punti."
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → nome della gara → Upload EDI) entro 48 ore dalla fine, come il 9A Activity che usa lo stesso log (nel 2026 erano 8 giorni). Testata EDI con nominativo, categoria, locatore, potenza, numero QSO e punti. I doppi restano nel log a 0 punti."
   },
   "checks": {
    "serialIncreasing": true

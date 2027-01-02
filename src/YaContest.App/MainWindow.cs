@@ -1597,6 +1597,7 @@ public sealed partial class MainWindow : Window
         {
             var lc = new MenuItem { Header = "Locatore confermato" }; lc.Click += (_, _) => ConfirmLocator(lq); menu.Items.Add(lc);
         }
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } nq && CodeItem(nq) is { } ci) menu.Items.Add(ci);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } cq) foreach (var mi in CallExceptionItems(cq.Call)) menu.Items.Add(mi);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
         {
@@ -1969,7 +1970,7 @@ public sealed partial class MainWindow : Window
         if (PaperOn) { PaperLog(taken); return; }
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id); if (_other != null) TwoSerials.Logged(_line, q.SentNr);
-        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
+        if (!AskCatBand(q)) { Services?.OnQsoLogged(q); AskCode(q); }   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
         if (!keep) Wipe(); else { _resNr = 0; UpdateSentInfo(); }

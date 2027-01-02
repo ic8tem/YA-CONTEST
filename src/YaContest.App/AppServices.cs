@@ -2087,7 +2087,8 @@ public sealed partial class AppServices : IDisposable
         }
         var added = s.Add(q);
         OnQsoLogged(added);
-        _w.Toast($"Registrato da {m.Id}: {q.Call}");
+        var ask = CodeQuestion.Pending(s.Engine, new[] { added });   // qui non si chiede: davanti c'è WSJT-X
+        _w.Toast($"Registrato da {m.Id}: {q.Call}" + (ask.Length > 0 ? " · " + ask : ""));
     }
 
     /// <summary>Self-spot: il proprio nominativo sulla frequenza attuale (AltGr+F3 / Ctrl+Alt+F3). Molti regolamenti lo vietano.</summary>

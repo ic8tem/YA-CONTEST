@@ -4,8 +4,8 @@
  "cabrillo": "OK-OM-DX",
  "sponsor": "CRK",
  "rulesUrl": "http://okomdx.crk.cz/index.php?page=CW-rules-english",
- "rulesVersion": "OK/OM DX Contest, regolamento 2026 (okomdx.crk.cz), verificato il 2026-12-20",
- "when": "secondo weekend completo di novembre, 12:00–12:00Z",
+ "rulesVersion": "OK-OM DX CW Contest, regolamento 2026 (okomdx.crk.cz, testo inglese e ceco), ultima edizione pubblicata, verificato sul regolamento ufficiale il 2027-01-02. Resta incerto: il regolamento 2027 non è ancora uscito, la data 2027 è calcolata dalla regola",
+ "when": "secondo weekend completo di novembre, sab 12:00 – dom 11:59 UTC. 2026: 14–15 novembre; 2027 (calcolata dalla regola): 13–14 novembre",
  "stationTypes": {
   "OKOM": {
    "countries": [
@@ -18,6 +18,7 @@
     "UA",
     "UA2",
     "UA9",
+    "R1FJ",
     "EU"
    ]
   },
@@ -138,7 +139,7 @@
  "notes": "Scambio: OK/OM RST + sigla del distretto (okres, 3 lettere); gli altri RST + progressivo. Punti: OK/OM 2 col proprio paese, 3 con un altro paese del continente (OK–OM = 3), 5 con un altro continente; gli altri 10 con OK/OM, 1 col proprio paese, 3 nel continente, 5 fuori. Le /MM valgono 5 punti per tutti e non sono moltiplicatori. Moltiplicatori per tutti, per banda: distretti OK/OM e paesi (elenco DXCC più WAE).",
  "rules": {
   "selfSpotForbidden": ["*"],
-  "source": "http://okomdx.crk.cz/index.php?page=CW-rules-english (OK-OM DX CW Contest 2026, sito ufficiale ČRK raggiunto via http), verificato il 2026-12-20",
+  "source": "http://okomdx.crk.cz/index.php?page=CW-rules-english (OK-OM DX CW Contest 2026, sito ufficiale ČRK, testo inglese e ceco), verificato il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -159,6 +160,7 @@
     "power": "HIGH",
     "band": "ALL",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Cluster ammessi, autospot vietato; un solo segnale alla volta; cambi di banda liberi."
    },
    {
@@ -169,6 +171,7 @@
     "power": "HIGH",
     "band": "160M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -179,6 +182,7 @@
     "power": "HIGH",
     "band": "80M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -189,6 +193,7 @@
     "power": "HIGH",
     "band": "40M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -199,6 +204,7 @@
     "power": "HIGH",
     "band": "20M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -209,6 +215,7 @@
     "power": "HIGH",
     "band": "15M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -219,6 +226,7 @@
     "power": "HIGH",
     "band": "10M",
     "mode": "CW",
+    "powerMaxW": 1500,
     "notes": "Si può partecipare a più categorie monobanda e a quella tutte le bande con lo stesso log."
    },
    {
@@ -383,7 +391,7 @@
     "band": "ALL",
     "mode": "CW",
     "tenMinuteRule": true,
-    "notes": "Regola dei 10 minuti dal primo QSO sulla banda; una seconda banda (\"multiplier\") solo per nuovi moltiplicatori, anch'essa con la regola dei 10 minuti. I QSO in violazione restano nel log e non contano. Progressivo unico o per banda."
+    "notes": "Regola dei 10 minuti dal primo QSO sulla banda; una seconda banda (\"multiplier\") solo per nuovi moltiplicatori e senza CQ, anch'essa con la regola dei 10 minuti. I QSO in violazione restano nel log e non contano. Progressivo unico o per banda."
    },
    {
     "id": "MO2T",
@@ -407,10 +415,11 @@
   ],
   "submission": {
    "method": "web",
-   "address": "http://okomdx.crk.cz",
+   "address": "https://okomdx.crk.cz/index.php?page=send-log",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "cabrillo",
-   "notes": "Solo Cabrillo, solo dalla pagina web (se impossibile: okomdx@crk.cz), con categoria e indirizzo completo nell'intestazione. 2026: entro il 22 novembre 23:59 UTC. Non cancellare i doppi."
+   "notes": "Solo Cabrillo, solo dalla pagina web (se impossibile: okomdx@crk.cz), con categoria e indirizzo completo nell'intestazione. Entro 7 giorni dalla fine, alle 23:59 UTC (nel 2026 il 22 novembre). Non cancellare i doppi."
   },
   "checks": {
    "serialIncreasing": true

@@ -26,6 +26,12 @@ bene "la pubblica è P-256" bash -c "openssl pkey -pubin -in '$T/p.pub' -noout -
 bene "la privata la apre anche openssl, con la password" openssl pkey -in "$T/chiave/k.pem" -passin "pass:$PW" -noout
 sbaglia "non sostituisce la privata" "non la sostituisco" crea "$PW" "$PW" "$T/chiave/k.pem"
 sbaglia "non sostituisce la pubblica" "una chiave nuova" crea "$PW" "$PW" "$T/chiave/k2.pem"
+riserva() { printf '%s\n%s\n' "$PW" "$PW" | f crea-riserva "${@:2}" --pubblica "$1"; }
+sbaglia "riserva senza dire dove" "di' dove mettere" riserva "$T/p.pub"
+sbaglia "riserva prima di quella d'uso" "prima si crea la chiave d'uso" riserva "$T/niente.pub" --chiave "$T/chiave/r0.pem"
+bene "riserva" riserva "$T/p.pub" --chiave "$T/chiave/r.pem"
+bene "le due chiavi pubbliche sono diverse" bash -c "[ -s '$T/p-riserva.pub' ] && ! cmp -s '$T/p.pub' '$T/p-riserva.pub'"
+sbaglia "non sostituisce la riserva" "una chiave nuova" riserva "$T/p.pub" --chiave "$T/chiave/r2.pem"
 
 S="$T/SHA256SUMS.txt"
 for n in YA-CONTEST-1.0.0-win-x64-setup.exe ya-contest_1.0.0_amd64.deb ya-contest-1.0.0.x86_64.rpm ya-contest-1.0.0-1-x86_64.pkg.tar.zst YA-CONTEST-1.0.0-x86_64.AppImage; do printf '%064d  %s\n' 7 "$n"; done > "$S"
@@ -33,8 +39,14 @@ firma() { printf '%s\n' "${2:-$PW}" | f firma "$1" --chiave "${3:-$T/chiave/k.pe
 bene "firma" firma "$S"
 bene "la firma la riconosce openssl" bash "$qui/tools/verifica-firma.sh" "$S" "$S.sig" "$T/p.pub"
 bene "il .sig è base64 di una firma DER" bash -c "base64 -d '$S.sig' | openssl asn1parse -inform DER | grep -c INTEGER | grep -qx 2"
+rm -f "$S.sig"; bene "firma con la riserva" firma "$S" "$PW" "$T/chiave/r.pem"; cp "$T/u" "$T/u1"; bene "lo dice" grep -q 'chiave di riserva' "$T/u1"
+bene "anche quella la riconosce openssl" bash "$qui/tools/verifica-firma.sh" "$S" "$S.sig" "$T/p.pub"
+controlla() { printf '%s\n' "$2" | f controlla --chiave "$1" --pubblica "$T/p.pub"; }
+bene "controlla la chiave di riserva" controlla "$T/chiave/r.pem" "$PW"; cp "$T/u" "$T/u1"; bene "dice quale" grep -q 'è la chiave di riserva' "$T/u1"
+sbaglia "controlla con la password sbagliata" "password sbagliata" controlla "$T/chiave/r.pem" "un'altra password"
 rm -f "$S.sig"; sbaglia "password sbagliata" "password sbagliata" firma "$S" "un'altra password"; bene "nessun .sig" [ ! -e "$S.sig" ]
 openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -passout "pass:$PW" -out "$T/altra.pem" 2>/dev/null
+sbaglia "controlla una chiave che non è la nostra" "nessuna delle due" controlla "$T/altra.pem" "$PW"
 sbaglia "una chiave che non è la nostra" "chiave privata non" firma "$S" "$PW" "$T/altra.pem"; bene "nessun .sig" [ ! -e "$S.sig" ]
 echo '<html>' > "$T/pagina"; sbaglia "un file che non è un elenco di impronte" "un elenco di impronte" firma "$T/pagina"
 sed '2s/1.0.0/1.0.1/' "$S" > "$T/due"; sbaglia "due versioni insieme" "di una sola versione" firma "$T/due"

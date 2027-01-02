@@ -15,14 +15,20 @@ public static partial class Updater
 {
     // ------------------------------------------------------------------ scaricamento e controlli
 
-    /// <summary>Chiave pubblica dell'autore dentro il programma; null finché packaging/chiave-aggiornamenti.pub non c'è o è vuoto.</summary>
+    /// <summary>
+    /// Chiavi pubbliche dell'autore dentro il programma, quella d'uso e quella di riserva (se c'è); null finché
+    /// packaging/chiave-aggiornamenti.pub non c'è o è vuoto.
+    /// </summary>
     public static string? BuiltInKey()
     {
-        using var s = typeof(Updater).Assembly.GetManifestResourceStream("chiave-aggiornamenti.pub");
-        if (s == null) return null;
-        using var r = new StreamReader(s);
-        var t = r.ReadToEnd();
-        return string.IsNullOrWhiteSpace(t) ? null : t;
+        static string? Read(string name)
+        {
+            using var s = typeof(Updater).Assembly.GetManifestResourceStream(name);
+            if (s == null) return null;
+            using var r = new StreamReader(s);
+            return r.ReadToEnd();
+        }
+        return UpdateSignature.Join(Read("chiave-aggiornamenti.pub"), Read("chiave-aggiornamenti-riserva.pub"));
     }
 
     /// <summary>Cosa scaricare e con quali regole. Dir: cartella privata per i file; App: cartella del programma da aggiornare.</summary>

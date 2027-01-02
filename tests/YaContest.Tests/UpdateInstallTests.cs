@@ -297,6 +297,25 @@ public sealed class UpdateInstallTests : IDisposable
     }
 
     [Fact]
+    public void Due_chiavi_vale_la_firma_di_una_delle_due()
+    {
+        using var riserva = ECDsa.Create(ECCurve.NamedCurves.nistP256); using var altra = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var sums = Encoding.UTF8.GetBytes("abc");
+        bool V(ECDsa k, string? pem) => UpdateSignature.Verify(sums, UpdateSignature.Sign(sums, k), pem!);
+        foreach (var due in new[] { UpdateSignature.Join(Pem(Key), Pem(riserva)), UpdateSignature.Join(Pem(Key) + "\r\n", Pem(riserva).Replace("\n", "\r\n") + "\r\n") })
+        {
+            Assert.True(V(Key, due)); Assert.True(V(riserva, due)); Assert.False(V(altra, due));
+        }
+        // senza la riserva tutto come con una chiave sola; senza quella d'uso la firma non si controlla
+        Assert.Equal(Pem(Key), UpdateSignature.Join(Pem(Key), null)); Assert.Equal(Pem(Key), UpdateSignature.Join(Pem(Key), " \r\n"));
+        Assert.False(V(riserva, UpdateSignature.Join(Pem(Key), null)));
+        Assert.Null(UpdateSignature.Join(null, null)); Assert.Null(UpdateSignature.Join("\n", Pem(riserva)));
+        // una delle due rovinata: l'altra vale ancora
+        Assert.True(V(riserva, UpdateSignature.Join("-----BEGIN PUBLIC KEY-----\nrotta\n-----END PUBLIC KEY-----", Pem(riserva))));
+        Assert.True(V(Key, UpdateSignature.Join(Pem(Key), "rotta")));
+    }
+
+    [Fact]
     public void Controllo_dell_elenco_firmato()
     {
         string h = new('a', 64), nome = "YA-CONTEST-1.0.0-win-x64.zip";
@@ -330,9 +349,11 @@ public sealed class UpdateInstallTests : IDisposable
     public void La_chiave_pubblicata_se_c_e_e_buona()
     {
         var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!;
-        var f = Path.Combine(d, "packaging", "chiave-aggiornamenti.pub");
+        string uso = Path.Combine(d, "packaging", "chiave-aggiornamenti.pub"), riserva = Path.Combine(d, "packaging", "chiave-aggiornamenti-riserva.pub");
+        static bool Piena(string f) => File.Exists(f) && File.ReadAllText(f).Trim().Length > 0;
         // una chiave rovinata bloccherebbe per sempre gli aggiornamenti di chi la riceve
-        if (File.Exists(f) && File.ReadAllText(f).Trim().Length > 0) { using var k = UpdateSignature.ImportPublic(File.ReadAllText(f)); Assert.DoesNotContain("PRIVATE", File.ReadAllText(f)); }
+        foreach (var f in new[] { uso, riserva }.Where(Piena)) { using var k = UpdateSignature.ImportPublic(File.ReadAllText(f)); Assert.DoesNotContain("PRIVATE", File.ReadAllText(f)); }
+        if (Piena(riserva)) { Assert.True(Piena(uso), "c'è la chiave di riserva ma manca quella d'uso"); Assert.NotEqual(File.ReadAllText(uso).Trim(), File.ReadAllText(riserva).Trim()); }
     }
 
     // ------------------------------------------------------------------ versione precedente

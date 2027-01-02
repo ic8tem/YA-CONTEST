@@ -26,6 +26,7 @@ if [ -z "$zip" ]; then
   gh release download "$tag" --pattern 'SHA256SUMS.txt' --pattern 'SHA256SUMS.txt.sig' --dir "$tmp" || no "$tag non ha SHA256SUMS.txt"
   grep -qxF "$(sha256sum < "$zip" | cut -d' ' -f1)  ${zip##*/}" "$tmp/SHA256SUMS.txt" || no "${zip##*/} non corrisponde a SHA256SUMS.txt di $tag"
   git show "refs/tags/$tag:packaging/chiave-aggiornamenti.pub" > "$tmp/chiave.pub" 2>/dev/null || true
+  git show "refs/tags/$tag:packaging/chiave-aggiornamenti-riserva.pub" > "$tmp/chiave-riserva.pub" 2>/dev/null || true
   bash tools/verifica-firma.sh "$tmp/SHA256SUMS.txt" "$tmp/SHA256SUMS.txt.sig" "$tmp/chiave.pub" || no "la firma di $tag non è buona"
 fi
 # prima si controllano tutte e due, poi si mettono al loro posto

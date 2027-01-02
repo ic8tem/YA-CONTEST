@@ -82,7 +82,8 @@ Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggi
 ## Firma degli aggiornamenti
 
 - `SHA256SUMS.txt.sig` è la firma ECDSA P-256 con SHA-256 di `SHA256SUMS.txt`, in base64 (formato DER). Codice: `src/YaContest.Core/Update/UpdateSignature.cs`.
-- La chiave pubblica è `packaging/chiave-aggiornamenti.pub` (PEM), dentro il programma. Finché il file non c'è la firma non si controlla; da quando c'è è obbligatoria per tutti i tipi di installazione.
+- La chiave pubblica d'uso è `packaging/chiave-aggiornamenti.pub` (PEM), dentro il programma. Finché il file non c'è la firma non si controlla; da quando c'è è obbligatoria per tutti i tipi di installazione.
+- La chiave pubblica di riserva è `packaging/chiave-aggiornamenti-riserva.pub`, anche lei dentro il programma: vale la firma di una delle due. Se manca tutto funziona con la sola chiave d'uso; da sola, senza quella d'uso, non conta. Serve se l'autore perde la chiave d'uso (`PUBBLICARE.md`). Le due chiavi le leggono allo stesso modo `tools/verifica-firma.sh` (archivio apt, librerie per Mac) e `tools/firma`.
 - Si controllano nell'ordine: la firma, la versione nel nome del file (uguale a quella della release), la riga col nome esatto, l'impronta. Se la firma non torna il pacchetto non si scarica nemmeno.
 - `UpdateSignature.FirstSigned` è la prima versione firmata (1.0.0). **Se la chiave arriva dopo la 1.0.0 va cambiata**, altrimenti non si può tornare alle versioni uscite senza firma.
 - L'archivio apt ha la sua firma GPG, qui sopra.

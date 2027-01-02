@@ -117,6 +117,8 @@ bozza() {
       echo "1. scarica \`SHA256SUMS.txt\` e firmalo con \`tools/firma\`;"
       echo "2. carica \`SHA256SUMS.txt.sig\` nella bozza;"
       echo "3. premi **Publish release**."
+      grep -q '[^[:space:]]' packaging/chiave-aggiornamenti-riserva.pub 2>/dev/null ||
+        { echo; echo "**Manca la chiave di riserva**: creala prima della 1.0.0 (\`docs/PUBBLICARE.md\`, passo 1). Se perdi quella d'uso, chi ha una versione senza la riserva non riceve più aggiornamenti."; }
     else
       echo "- premi **Publish release** (la chiave per firmare non c'è ancora: vedi \`docs/PUBBLICARE.md\`)."
     fi

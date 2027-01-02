@@ -14,6 +14,7 @@
     <None Include="..\..\data\**\*" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
     <!-- chiave pubblica che firma gli aggiornamenti: finché il file non c'è la firma non si controlla -->
     <EmbeddedResource Include="..\..\packaging\chiave-aggiornamenti.pub" LogicalName="chiave-aggiornamenti.pub" Condition="Exists('..\..\packaging\chiave-aggiornamenti.pub')" />
+    <EmbeddedResource Include="..\..\packaging\chiave-aggiornamenti-riserva.pub" LogicalName="chiave-aggiornamenti-riserva.pub" Condition="Exists('..\..\packaging\chiave-aggiornamenti-riserva.pub')" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.2.3" />

@@ -45,6 +45,8 @@ public sealed class MainLink : IDisposable
     public event Action<VhfLinkSdrGrant>? SdrGrant;
     public event Action<string>? SdrRevoke;
     public event Action? PanSpotsChanged;
+    /// <summary>Messaggi letti altrove (tipo, riga), sul thread di rete.</summary>
+    public event Action<string, string>? Other;
 
     public MainLink(int port = 0) { Lost += () => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Programma principale", "collegamento perso"); _port = port > 0 ? port : VhfLinkServer.Port; }
 
@@ -124,7 +126,7 @@ public sealed class MainLink : IDisposable
             case "sdrgrant": if (VhfLinkMsg.Parse<VhfLinkSdrGrant>(line) is { } g) SdrGrant?.Invoke(g); return;
             case "sdrrevoke": SdrRevoke?.Invoke(S("reason")); return;
             case "panspots": if (VhfLinkMsg.Parse<VhfLinkPanSpots>(line) is { } ps) { PanSpots = ps; PanSpotsChanged?.Invoke(); } return;
-            default: return;
+            default: if (t != null) Other?.Invoke(t, line); return;   // rotore e CQ: Tools/RotorLink.cs
         }
         Changed?.Invoke();
     }
@@ -169,7 +171,7 @@ public sealed class MainLink : IDisposable
     /// <summary>Spot del cluster dell'ultima ora (da 50 MHz in su).</summary>
     public List<LinkSpot> Spots { get { lock (_lock) return _spots.Values.ToList(); } }
 
-    void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o, o.GetType())); } catch { } }
+    internal void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o, o.GetType())); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
     public void Rotor(double az) => Send(new { t = "rotor", az });
     /// <summary>Passo di pochi gradi: + orario, − antiorario.</summary>

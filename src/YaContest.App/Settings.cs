@@ -326,6 +326,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public List<YaContest.Radio.Rotators.RotorConfig>? Rotors { get; set; }
     /// <summary>Riga dei rotori nella finestra principale (solo se ce n'è almeno uno).</summary>
     public bool RotorPanelOn { get; set; } = true;
+    /// <summary>Settori vietati in rosso sulle rose e sulla mappa.</summary>
+    public bool RotorShowSectors { get; set; } = true;
     /// <summary>STOP se il rotore è comandato e la posizione non cambia per questi secondi (0 = mai).</summary>
     public int RotorStallSec { get; set; } = 10;
     /// <summary>STOP dopo questi secondi di giro (0 = mai).</summary>

@@ -41,8 +41,9 @@ public sealed partial class AppServices
             return;
         }
         NoteOpening(s);
-        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»)
-        if (_vhf != null && s.FreqKHz >= 50000 && _vhf.Clients > 0) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
+        bool beacon = YaContest.Core.Contest.BeaconSpots.Is(s.FreqKHz, s.Call, s.Comment, s.RbnType);
+        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»); i beacon non si lavorano
+        if (_vhf != null && !beacon && s.FreqKHz >= 50000 && _vhf.Clients > 0) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name))
         {   // bande fuori dal contest
             if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: scartato, banda fuori dal contest");
@@ -50,12 +51,12 @@ public sealed partial class AppServices
         }
         var who = s.IsRbn ? $"RBN {s.Snr} dB {s.Wpm} wpm" : s.Spotter;
         var mode = ExplicitSpotMode(s);
-        var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode);
+        var item = new SpotItem(s.FreqKHz, s.Call, who, s.Comment, s.TimeUtc, mode, beacon ? SpotItem.ClusterBeacon : "");
         _splitHints.Note(s.Call, s.FreqKHz, s.Comment, SpotMode(item) == "PH", DateTime.UtcNow);
         if (session != null)
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
-            if (SpotAllowed(item)) ToastOtherMode(item);
+            if (SpotAllowed(item)) { if (!beacon) ToastOtherMode(item); }
             else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: nascosto, modo {SpotMode(item)} fuori dal contest");
         }
         _w.SpotsPanel.Add(item);

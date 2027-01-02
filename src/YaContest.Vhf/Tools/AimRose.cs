@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using YaContest.Core.Net;
 
 namespace YaContest.Vhf.Tools;
 
@@ -13,8 +14,9 @@ public sealed class AimRose : Control
 {
     static readonly IBrush Wedge = new SolidColorBrush(Color.Parse("#2F8F5B")), Lobe = new SolidColorBrush(Color.Parse("#FFB340"), 0.28), Txt = new SolidColorBrush(Color.Parse("#9FB0D0"));
     static readonly Pen Ring = new(new SolidColorBrush(Color.Parse("#2B3B5F")), 1), Hand = new(new SolidColorBrush(Color.Parse("#FFB340")), 3);
+    static readonly IBrush Forbidden = new SolidColorBrush(Color.Parse("#E5484D"), 0.3);
     static readonly Pen Hint = new(new SolidColorBrush(Color.Parse("#4BD97A")), 3, new DashStyle(new double[] { 2.5, 2 }, 0));
-    double[] _s = Array.Empty<double>(); double? _az; double _beam = 30; int? _hint;
+    double[] _s = Array.Empty<double>(); double? _az; double _beam = 30; int? _hint; VhfLinkSectors? _no;
 
     public event Action<int>? Picked;
 
@@ -29,10 +31,10 @@ public sealed class AimRose : Control
         };
     }
 
-    public void Set(double[] scores, double? az, double beam, int? hint)
+    public void Set(double[] scores, double? az, double beam, int? hint, VhfLinkSectors? forbidden = null)
     {
-        if (ReferenceEquals(scores, _s) && az == _az && beam == _beam && hint == _hint) return;
-        _s = scores; _az = az; _beam = beam; _hint = hint; InvalidateVisual();
+        if (ReferenceEquals(scores, _s) && az == _az && beam == _beam && hint == _hint && ReferenceEquals(forbidden, _no)) return;
+        _no = forbidden; _s = scores; _az = az; _beam = beam; _hint = hint; InvalidateVisual();
     }
 
     public override void Render(DrawingContext ctx)
@@ -52,6 +54,7 @@ public sealed class AimRose : Control
         double max = _s.Length == 360 ? _s.Max() : 0;
         if (max > 0)
             for (int a = 0; a < 360; a += 5) { double d = _s[a] / max * r; if (d >= 2) Slice(Wedge, a - 2.2, a + 2.2, d); }
+        if (_no is { Show: true }) foreach (var n in _no.List) Slice(Forbidden, n.From, n.From + n.Width, r);
         if (_az is double az) { Slice(Lobe, az - _beam / 2, az + _beam / 2, r); ctx.DrawLine(Hand, c, P(az, r)); }
         if (_hint is int h) ctx.DrawLine(Hint, c, P(h, r));
         for (int a = 0; a < 360; a += 45)

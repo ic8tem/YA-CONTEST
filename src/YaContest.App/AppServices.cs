@@ -182,6 +182,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _clCts?.Cancel()); _clCts = null; _clublog = null;
         Safe(() => _qrz?.Dispose()); _qrz = null; _qrzLog = null;
         StopLink();
+        StopRadio2();   // prima della prima radio: PTT e keyer possono essere in comune
         Safe(() => _cw?.Dispose()); _cw = null;
         Safe(() => _fsk?.Dispose()); _fsk = null;
         StopPtt();
@@ -831,6 +832,7 @@ public sealed partial class AppServices : IDisposable
         }
         catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ErrorText.Of(ex)); }
 
+        StartRadio2();   // SO2R spento: non fa niente
         TellGuard();
         StartRotors();
     }

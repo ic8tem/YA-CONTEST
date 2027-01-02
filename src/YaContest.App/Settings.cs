@@ -131,6 +131,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int So2rBaud { get; set; } = 9600;
     public string So2rHeadphones { get; set; } = "mono";
     public bool So2rSendBand { get; set; }
+    /// <summary>SO2R: seconda radio, di serie spenta.</summary>
+    public YaContest.Core.So2r.SecondRadio Radio2 { get; set; } = new();
     public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;

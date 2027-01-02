@@ -44,6 +44,7 @@ public sealed partial class AppServices
                 bool known = await d.IdentifyAsync().ConfigureAwait(false);
                 d.SetTx(So2rFocusRadio);
                 d.SetRx(So2rFocusRadio, So2rHeadphones(_s.So2rHeadphones));
+                So2rBand2Again();
                 Ui(() => _w.Toast(known ? $"SO2R: {d.Name}{(d.Firmware.Length > 0 ? " (firmware " + d.Firmware + ")" : "")} pronto"
                                         : "SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque"));
             }
@@ -76,6 +77,7 @@ public sealed partial class AppServices
         if (_otrsp is not { } d) return;
         d.Transmitting = tx;
         if (!tx && _so2rLate > 0) So2rFrequency(_so2rLate);
+        if (!tx) So2rBand2Again();
     }
 
     /// <summary>Cambia la radio col fuoco: le cuffie la seguono subito, la trasmissione al prossimo PTT.</summary>

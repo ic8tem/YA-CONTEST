@@ -142,7 +142,9 @@ public class PttReleaseTests
     {
         public volatile bool Plugged = true, Dead; bool _open, _dtr, _rts;
         public string Name => "COM9";
-        public bool IsOpen => _open;
+        /// <summary>Chiamata una volta, mentre si guarda se la porta è aperta: in quel momento la chiude un altro.</summary>
+        public Action? Meanwhile;
+        public bool IsOpen { get { bool was = _open; Interlocked.Exchange(ref Meanwhile, null)?.Invoke(); return was; } }
         public bool HasControlLines => true;
         public void Open() { if (!Plugged) throw new IOException("COM9 non esiste"); _open = true; Dead = false; _dtr = _rts = false; }
         public void Close() => _open = false;
@@ -170,6 +172,21 @@ public class PttReleaseTests
         usb.Plugged = true;
         Assert.True(await Aspetta(() => !k.Retry.Stuck && !p.Retry.Stuck));
         Assert.True(port.IsOpen); Assert.False(usb.Dtr || usb.Rts);
+        port.Close();
+    }
+
+    /// <summary>PTT e CW sulla stessa porta caduta: il ritento di uno la chiude mentre l'altro sta per abbassare la sua linea. Non è un rilascio riuscito.</summary>
+    [Fact]
+    public async Task Porta_chiusa_da_un_altro_mentre_si_rilascia_resta_in_dubbio()
+    {
+        var usb = new UsbPort(); var port = new SharedPort(usb); port.Open();
+        using var p = new PttController(PttMethod.Rts, port) { LeadMs = 0, TailMs = 0 };
+        p.Retry.RetryMs = 30;
+        p.On(); usb.Unplug(); usb.Meanwhile = port.Close;
+        p.Off(); Assert.Null(usb.Meanwhile); Assert.True(p.Retry.Stuck);
+        await Task.Delay(200); Assert.True(p.Retry.Stuck);
+        usb.Plugged = true;
+        Assert.True(await Aspetta(() => !p.Retry.Stuck)); Assert.True(port.IsOpen); Assert.False(usb.Rts);
         port.Close();
     }
 

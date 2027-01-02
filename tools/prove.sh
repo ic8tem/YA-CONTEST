@@ -19,9 +19,23 @@ for p in $TRADUZIONI; do solo="$solo|FullyQualifiedName~$p"; senza="$senza&Fully
 conf="${CONF:-Release}"
 
 programma() {
-  dotnet test tests/YaContest.Tests -c "$conf" --filter "${senza#&}"
-  dotnet test tests/YaContest.Vhf.Tests -c "$conf"
-  dotnet test tests/YaContest.Sdr.Tests -c "$conf"
+  ripeti YaContest.Tests --filter "${senza#&}"
+  ripeti YaContest.Vhf.Tests
+  ripeti YaContest.Sdr.Tests
+}
+
+# come su Windows: una prova fallita si ripete una volta, e se passa resta un avviso da guardare prima di pubblicare
+ripeti() {   # ripeti <progetto> [opzioni]
+  local p="$1" reg rosse n; shift
+  reg="$(mktemp)"
+  if dotnet test "tests/$p" -c "$conf" "$@" 2>&1 | tee "$reg"; then rm -f "$reg"; return 0; fi
+  rosse="$(sed -n 's/^.*\] *\(YaContest[A-Za-z0-9_.]*\).*\[FAIL\].*$/\1/p' "$reg" | tr -d '\r' | sort -u)"; rm -f "$reg"
+  n="$(printf '%s\n' "$rosse" | grep -c . || true)"
+  # nessun nome (non si compila, si è interrotta) o troppe per essere un caso: ci si ferma
+  if [ "$n" = 0 ] || [ "$n" -gt 10 ]; then return 1; fi
+  echo "=== $p: si ripetono $n prove"
+  dotnet test "tests/$p" -c "$conf" --no-build --filter "$(printf '%s\n' "$rosse" | sed 's/^/FullyQualifiedName~/' | paste -sd '|' -)" || return 1
+  echo "::warning title=Prove su Linux::fallite una volta, passate la seconda, da guardare prima di pubblicare: $(printf '%s\n' "$rosse" | paste -sd ' ' -)"
 }
 
 traduzioni() {

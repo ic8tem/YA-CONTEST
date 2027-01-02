@@ -45,12 +45,12 @@ public sealed partial class MainWindow
     {
         loc = (loc ?? "").Trim().ToUpperInvariant();
         if (_session == null || loc.Length < 4 || !YaContest.Core.Geo.Locator.IsValid(loc)) return false;
-        var fields = _session.Engine.FieldsFor(_call.Text ?? "");
+        var fields = _session.Engine.FieldsFor(CallText);
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (fields[i].Kind is not ("locator" or "locator4")) continue;
-            if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i])) return false;
-            _askedLoc = ((_call.Text ?? "").Trim().ToUpperInvariant(), loc);
+            if (Line()?.ValueOf(i) != null || !string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i])) return false;
+            _askedLoc = (CallText.Trim().ToUpperInvariant(), loc);
             Propose(_exch[i], fields[i].Kind == "locator4" ? loc[..4] : loc);
             return true;
         }

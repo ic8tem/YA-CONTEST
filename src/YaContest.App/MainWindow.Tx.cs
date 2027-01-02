@@ -40,7 +40,7 @@ public partial class MainWindow
             if (ahead is { Length: > 0 })
             {
                 if (EntryCall.Length == 0) { _call.Text = ahead; _call.CaretIndex = ahead.Length; }
-                else if (!EntryLine.SameStation(ahead, EntryCall)) StackAdd(ahead.Trim().ToUpperInvariant());
+                else if (!EntryLine.SameStation(ahead, EntryCall)) StackAdd(FirstCall(ahead));
             }
             ShowEsm();
             if (tx != null) _ = tx.Ended.ContinueWith(_ => { if (tx.AfterLog(call) is { } m) Toast(m); }, TaskScheduler.Default);

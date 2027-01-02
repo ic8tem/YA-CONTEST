@@ -36,6 +36,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Spazio salta i rapporti già scritti (Tab passa sempre per tutti i campi).</summary>
     public bool SpaceSkipsRst { get; set; }
+    /// <summary>Scrittura libera come TACLog: nel campo del nominativo si scrive tutto il QSO, in qualsiasi ordine.</summary>
+    public bool FreeEntry { get; set; }
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
     /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>

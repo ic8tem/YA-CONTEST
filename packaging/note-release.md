@@ -2,7 +2,7 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
-La 0.9.10 è una versione di prova, non pubblicata: gli aggiornamenti automatici e apt non la propongono, si installa a mano.
+La 0.9.11 è una versione di prova, non pubblicata: gli aggiornamenti automatici e apt non la propongono, si installa a mano.
 
 - **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
 - **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete. Mai durante un contest. Se l'installazione di una cartella si interrompe torna da sola la versione di prima, e da Aiuto › Aggiornamenti puoi tornare tu alla versione precedente.

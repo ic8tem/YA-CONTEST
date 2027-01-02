@@ -314,13 +314,16 @@ public static partial class Updater
         return new[] { "YA-CONTEST", "YA-CONTEST-VHF" }.FirstOrDefault(n => names.Any(x => string.Equals(x, n, cmp)));
     }
 
+    /// <summary>Il guardiano della trasmissione di questa copia (TxGuard): è lo stesso eseguibile, si chiude con lei e non conta.</summary>
+    public static int GuardPid;
+
     /// <summary>Processi che si chiamano YA-CONTEST…, col percorso; null se il sistema non lo fa leggere (chi chiama li ignora).</summary>
     public static List<(int Pid, string? Path)> RunningCopies()
     {
         var found = new List<(int, string?)>();
         foreach (var p in Process.GetProcesses())
             using (p)
-                try { if (p.ProcessName.StartsWith("YA-CONTEST", StringComparison.OrdinalIgnoreCase)) found.Add((p.Id, ProgramPath(p.Id))); }
+                try { if (p.Id != GuardPid && p.ProcessName.StartsWith("YA-CONTEST", StringComparison.OrdinalIgnoreCase)) found.Add((p.Id, ProgramPath(p.Id))); }
                 catch { }   // finito intanto
         return found;
     }

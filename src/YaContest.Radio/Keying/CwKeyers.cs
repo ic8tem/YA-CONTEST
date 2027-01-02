@@ -86,7 +86,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
         _abort = true;
         while (_q.TryTake(out var j)) j.Done.TrySetResult(false);
         if (IsSending) Retry.Request(); else if (Retry.Pending) Retry.Now(); else Key(false);
-        _ptt?.ForceOff();
+        _ = _ptt?.ForceOffAsync();   // Esc arriva dal thread dell'interfaccia: non si aspetta la radio
     }
 
     /// <summary>Tasto su alla fine della trasmissione: se la porta è persa si ritenta.</summary>
@@ -94,27 +94,35 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     void Starting() { if (Retry.Started() is { } f) try { f.Wait(Retry.WaitMs); } catch { } }
 
     void Key(bool down) { try { _port.SetLine(_line, down ^ Invert); } catch { } }
+    /// <summary>Tasto giù: su una porta caduta non esce niente, e il messaggio non deve sembrare trasmesso.</summary>
+    void Down()
+    {
+        if (!_port.IsOpen) throw new IOException($"{_port.Name} non è aperta");
+        _port.SetLine(_line, !Invert);
+    }
 
     public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
     {
         if (IsSending) return false;
-        IsSending = true; SendingChanged?.Invoke(true);
-        bool pttUp = false;
+        _tuning = true; IsSending = true; SendingChanged?.Invoke(true);
+        bool pttUp = false, keyed = Retry.Pending;
         try
         {
             Starting();
+            _port.Ready(); keyed = true;
             if (_ptt != null) { _ptt.On(); pttUp = true; await Task.Delay(30, CancellationToken.None).ConfigureAwait(false); }
-            Key(true);
+            Down();
             try { await Task.Delay(duration, ct).ConfigureAwait(false); } catch (OperationCanceledException) { }
             return true;
         }
         finally
         {
-            Retry.Request();
+            if (keyed) Retry.Request();   // porta assente: il tasto non si è mai abbassato, niente allarme
             if (pttUp) { try { _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
-            IsSending = false; SendingChanged?.Invoke(false);
+            IsSending = false; _tuning = false; SendingChanged?.Invoke(false);
         }
     }
+    volatile bool _tuning;
 
     void SetSending(bool s) { if (IsSending == s) return; IsSending = s; try { SendingChanged?.Invoke(s); } catch { } }
 
@@ -122,29 +130,36 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     {
         foreach (var job in _q.GetConsumingEnumerable())
         {
+            while (_tuning && !_abort && !_disposed) Thread.Sleep(10);   // macro premuta durante il TUNE: dopo, non sopra
             using var hi = PrecisionClock.HighResolution();
             SetSending(true);
-            bool pttUp = false;
+            bool pttUp = false, ok = false, keyed = Retry.Pending;
+            var current = job; Exception? lost = null;
             try
             {
                 Starting();
-                if (_ptt != null && !_abort) { _ptt.On(); pttUp = true; }
-                var current = job;
+                _port.Ready(); keyed = true;
+                if (_ptt != null && !_abort)
+                {
+                    try { _ptt.On(); pttUp = true; } catch (IOException) { continue; }   // il motivo l'ha già detto il PTT
+                }
                 while (true)
                 {
-                    bool ok = SendOne(current.Text);
-                    current.Done.TrySetResult(ok);
-                    if (!ok || _abort) break;
+                    ok = SendOne(current.Text);
                     // messaggi accodati uno dopo l'altro: niente PTT su e giù in mezzo
-                    if (!_q.TryTake(out current, 0)) break;
+                    if (!ok || _abort || !_q.TryTake(out var next, 0)) break;
+                    current.Done.TrySetResult(true);
+                    current = next; ok = false;
                 }
             }
-            catch (Exception) { job.Done.TrySetResult(false); }
+            catch (Exception ex) { ok = false; lost = ex; }
             finally
             {
-                Retry.Request();
+                if (keyed) Retry.Request();   // porta assente: il tasto non si è mai abbassato, niente allarme
                 if (pttUp) { try { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
                 SetSending(false);
+                // finito solo adesso, col PTT aperto: da qui si lasciano il permesso del multi-operatore e l'amplificatore
+                if (lost != null) current.Done.TrySetException(lost); else current.Done.TrySetResult(ok);
             }
         }
     }
@@ -169,7 +184,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
             if (code == null) continue;
             for (int i = 0; i < code.Length; i++)
             {
-                Key(true);
+                Down();
                 t += code[i] == '.' ? timing.DitMs : timing.DahMs;
                 if (!PrecisionClock.WaitUntil(sw, t, Aborted)) { Key(false); return false; }
                 Key(false);

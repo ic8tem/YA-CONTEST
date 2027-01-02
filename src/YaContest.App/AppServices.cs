@@ -128,6 +128,7 @@ public sealed partial class AppServices : IDisposable
         ScheduleRulesCheck();
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
+        StartGuard();
         StartRadio();
         StartDenoise();
         StartAmp();
@@ -135,6 +136,7 @@ public sealed partial class AppServices : IDisposable
         StartNetwork();
         OnContestChanged();
         if (_s.StartupNotice is { Length: > 0 } notice) { _s.StartupNotice = null; _s.Save(); _w.Toast(notice); }
+        Faults.Watch(_w);
     }
 
     int _clusterLines, _clusterSpots, _wsjtxPackets;
@@ -159,7 +161,7 @@ public sealed partial class AppServices : IDisposable
         PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() { _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
+    public void Dispose() { Faults.Watch(null); _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; StopGuard(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -773,16 +775,20 @@ public sealed partial class AppServices : IDisposable
                     int startGen = _startGen;
                     _ = Task.Run(async () =>
                     {
+                        // non collegato all'avvio: si riprova finché risponde, o finché cambiano le impostazioni
+                        for (int n = 0; startGen == Volatile.Read(ref _startGen); n++)
                         try
                         {
+                            if (n > 0) { await Task.Delay(5000).ConfigureAwait(false); if (startGen != Volatile.Read(ref _startGen)) return; }
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
                             wk.SetSpeed(_s.CwWpm);
                             var times = PttTimes; wk.SetPttTiming(times.Lead, times.Tail);
                             wk.SetWeight(_s.CwWeight);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
                             Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _wkTimes = (-1, -1); ApplyPttTimes(); _w.Toast("WinKeyer pronto"); });
+                            return;
                         }
-                        catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex))); }
+                        catch (Exception ex) { if (n == 0) Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex) + " (ritento)")); }
                     });
                     break;
                 case "dtr":
@@ -801,7 +807,7 @@ public sealed partial class AppServices : IDisposable
                     Diagnostics.Trace(LogTopic.Audio, "CW via CAT", $"{_cw.Name}: testo {(((RigCwKeyer)_cw).ByWords ? "a parole" : "lettera per lettera")}");
                     _cw.SetSpeed(_s.CwWpm); break;
                 case "audio":
-                    _cw = new AudioCwKeyer(_s.AudioOutDevice, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
+                    _cw = new AudioCwKeyer((a, rate) => RttyEngine.Play(a, rate, _s.AudioOutDevice), () => RttyEngine.IsPlaying, RttyEngine.StopPlaying, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
             }
         }
         catch (Exception ex) { Diagnostics.Write("Keyer CW", ex); _w.Toast("Keyer CW: " + ErrorText.Of(ex)); }
@@ -819,11 +825,13 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "fsk-uart" when _s.RttyFskPort.Length > 0:
                     _fsk = new FskKeyer(_s.RttyFskPort, _ptt);
+                    if (_fsk.UartError.Length > 0) _w.Toast("FSK: " + _fsk.UartError + " (riprovo alla prossima trasmissione)");
                     break;
             }
         }
         catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ErrorText.Of(ex)); }
 
+        TellGuard();
         StartRotors();
     }
 
@@ -835,9 +843,11 @@ public sealed partial class AppServices : IDisposable
     SharedPort Acquire(string name, int baud)
     {
         var p = SerialPortManager.Default.Find(name);
-        if (p != null) { p.Acquire(); _ports.Add(p); return p; }
+        if (p != null) { p.Acquire(later: true); _ports.Add(p); return p; }
         Diagnostics.Trace(LogTopic.Radio, "Porta " + name, $"apertura a {baud} baud");
-        p = SerialPortManager.Default.Acquire(name, new SerialSettings(baud));
+        // la porta può mancare (cavo staccato, radio spenta): resta registrata, e CAT, rotori, PTT e keyer la riaprono da soli
+        p = SerialPortManager.Default.Acquire(name, new SerialSettings(baud), later: true);
+        if (!p.IsOpen) Diagnostics.Trace(LogTopic.Radio, "Porta " + name, "non aperta: " + p.LastError);
         p.Trace = Diagnostics.Tap(LogTopic.Radio, "Porta " + name);
         p.Faulted += m => Diagnostics.Trace(LogTopic.Radio, "Porta " + name, "GUASTO: " + m);
         _ports.Add(p);
@@ -851,7 +861,9 @@ public sealed partial class AppServices : IDisposable
         if (_rigPort != null && SerialPortManager.Key(name) == SerialPortManager.Key(_s.RigPort)) return _rigPort;
         if (_s.RigType == "hamlib" && !_s.RigShareThroughBridge && SerialPortManager.Key(name) == SerialPortManager.Key(_s.RigPort))
         { _w.Toast("La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno."); return null; }
-        return Acquire(name, name == _s.RigPort ? _s.RigBaud : 9600);
+        var p = Acquire(name, name == _s.RigPort ? _s.RigBaud : 9600);
+        if (!p.IsOpen) _w.Toast(p.LastError + " (riprovo alla prossima trasmissione)");
+        return p;
     }
 
     static (string host, int port) HostPort(string s, int def)
@@ -1114,10 +1126,17 @@ public sealed partial class AppServices : IDisposable
     /// <summary>PTT o CW via CAT con la radio scollegata: il messaggio non può partire. Lo dice; vero se è così.</summary>
     bool NoCat(TxAttempt tx, bool catCw = false)
     {
+        if (!catCw && NoPtt)
+        {   // suonato senza PTT il messaggio non va in aria, e il QSO entrerebbe nel log
+            Ui(() => _w.Toast("Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)"));
+            tx.Fail("il PTT non è pronto"); return true;
+        }
         if (!catCw && _ptt?.Method != PttMethod.Cat || _rig is { Status: DeviceStatus.Connected }) return false;
         Ui(() => _w.Toast("Messaggio non partito: la radio non è collegata"));
         tx.Fail("la radio non è collegata"); return true;
     }
+
+    bool NoPtt => !RemoteActive && PttController.Missing(_s.PttMethod, _s.RigType != "none", _ptt);
 
     async Task SendCw(string text, TxAttempt tx)
     {
@@ -1303,6 +1322,7 @@ public sealed partial class AppServices : IDisposable
         // col TCI il PTT lo chiude la radio: il tempo per il preamplificatore sul palo è silenzio davanti al messaggio
         if (_s.TxAudioTci && PttFloor > 0) samples = VoiceChain.PrependSilence(samples, rate, PttFloor);
         if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped, started).ConfigureAwait(false); return; }
+        if (NoPtt) throw new IOException("il PTT non è pronto (Impostazioni › Radio)");   // testo in diretta, TUNE
         try
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
@@ -1380,6 +1400,7 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== accordatura (TUNE)
     CancellationTokenSource? _tuneCts;
     public bool Tuning => _tuneCts != null;
+    const string TuneBusy = "TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc";
     /// <summary>Fine prevista dell'accordatura (per il conto alla rovescia sul pulsante).</summary>
     public DateTime TuneEndUtc { get; private set; }
 
@@ -1401,6 +1422,7 @@ public sealed partial class AppServices : IDisposable
     public void ToggleTune()
     {
         if (_tuneCts != null) { _tuneCts.Cancel(); return; }
+        if (_txOn || _cwKbd || _cw?.IsSending == true || _fsk?.IsSending == true) { _w.Toast(TuneBusy); return; }
         if (!CanTune) { _w.Toast(_itc!.Telemetry.TxDenied.Length > 0 ? "TUNE: " + _itc.Telemetry.TxDenied : "TUNE: la radio remota ora non può trasmettere"); return; }
         var cts = _tuneCts = new CancellationTokenSource();
         var dur = TimeSpan.FromSeconds(RemoteTuner != null ? RemoteTuneMaxSec : Math.Clamp(_s.TuneSeconds, 1, 60));
@@ -1437,7 +1459,8 @@ public sealed partial class AppServices : IDisposable
                 if (_cw is AudioCwKeyer ak) { await ak.TuneAsync(dur, cts.Token).ConfigureAwait(false); return; }
                 if (rigOk && mode is not Mode.CW) { restore = mode; await rig!.SetModeAsync(Mode.CW).ConfigureAwait(false); await Task.Delay(150).ConfigureAwait(false); }
                 bool done = _cw != null && await _cw.TuneAsync(dur, cts.Token).ConfigureAwait(false);
-                if (!done && rigOk)
+                if (!done && _cw is { IsSending: true }) Ui(() => _w.Toast(TuneBusy));   // una macro partita nel frattempo: niente cambio di modo
+                else if (!done && rigOk)
                 {
                     // nessun tasto da tenere giù (CW via CAT): portante fissa in RTTY, sul mark
                     restore ??= mode;
@@ -1477,6 +1500,7 @@ public sealed partial class AppServices : IDisposable
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
+        _kbd.Cancel();   // tastiera CW che si sta aprendo
         StopVoiceQueue();
         foreach (var m in _afskQ.Clear()) { m.Tx.Stop(); m.Tx.End(); }
         _txCts?.Cancel();
@@ -1485,7 +1509,7 @@ public sealed partial class AppServices : IDisposable
         try { if (RttyEngine.IsPlaying) RttyEngine.StopPlaying(); } catch { }
         // il PTT via CAT può aspettare la radio fino a 3 s: fuori dal thread dell'interfaccia
         var ptt = _ptt;
-        if (ptt != null) _ = Task.Run(() => Safe(() => ptt.ForceOff()));
+        if (ptt != null) _ = ptt.ForceOffAsync();
         RetryRelease();
         Safe(() => _rtty?.SetTransmitting(false));
     }
@@ -2365,7 +2389,8 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ------------------------------------------------------------------ tastiera CW (Ctrl+K / Alt+K)
-    bool _cwKbd;
+    readonly HeldTx _kbd = new();
+    bool _cwKbd => _kbd.On;
     Task<bool>? _cwKbdLast;
 
     /// <summary>Apre la trasmissione da tastiera: controllo multi-op e ampli, PTT chiuso finché la finestrella è aperta.</summary>
@@ -2373,10 +2398,11 @@ public sealed partial class AppServices : IDisposable
     {
         if (_cw == null) { Ui(() => _w.Toast("Tastiera CW: nessun keyer CW (Impostazioni › Radio)")); return false; }
         if (_cwKbd) return true;
-        if (!await TxGate().ConfigureAwait(false)) return false;
-        try { if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false); }
-        catch (Exception ex) { TxDone(); Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
-        _cwKbd = true;
+        if (_cw is SerialLineCwKeyer or AudioCwKeyer && NoPtt) { Ui(() => _w.Toast("Tastiera CW: il PTT non è pronto (Impostazioni › Radio)")); return false; }
+        var ptt = _ptt;
+        // chiusa mentre si apre (permesso del multi-op, radio lenta): PTT e permesso si lasciano appena arrivano
+        try { if (!await _kbd.StartAsync(() => TxGate(), () => ptt?.OnAsync() ?? Task.CompletedTask, () => ptt?.OffAsync() ?? Task.CompletedTask, TxDone).ConfigureAwait(false)) return false; }
+        catch (Exception ex) { Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
         HookEcho(); _txEchoLive = false;
         Ui(() => _w.Digital.BeginTx());
         return true;
@@ -2394,8 +2420,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Chiude: aspetta i caratteri ancora in coda (abort = Esc: subito), poi PTT giù.</summary>
     public async Task CwKeyboardStopAsync(bool abort, string sent)
     {
-        if (!_cwKbd) return;
-        _cwKbd = false;
+        if (!_kbd.Stop()) return;
         try
         {
             if (abort) Safe(() => _cw?.Abort());
@@ -2404,7 +2429,7 @@ public sealed partial class AppServices : IDisposable
         }
         finally
         {
-            try { if (_ptt != null) { if (abort) _ptt.ForceOff(); else await _ptt.OffAsync().ConfigureAwait(false); } } catch { try { _ptt?.ForceOff(); } catch { } }
+            try { if (_ptt != null) { if (abort) await _ptt.ForceOffAsync().ConfigureAwait(false); else await _ptt.OffAsync().ConfigureAwait(false); } } catch { try { _ptt?.ForceOff(); } catch { } }
             TxDone();
             _cwKbdLast = null;
             bool live = _txEchoLive;
@@ -2917,83 +2942,6 @@ public sealed partial class AppServices : IDisposable
         }
         catch (Exception ex) { Diagnostics.Write("Importazione UDC", ex); _w.Toast("UDC non letto: " + ErrorText.Of(ex)); }
     }
-}
-
-/// <summary>CW come tono audio verso l'ingresso microfono/dati della radio (per radio senza tasto via porta).</summary>
-public sealed class AudioCwKeyer : ICwKeyer
-{
-    readonly int _device;
-    readonly PttController? _ptt;
-    int _wpm = 28;
-    CancellationTokenSource? _cts;
-    public AudioCwKeyer(int device, PttController? ptt) { _device = device; _ptt = ptt; }
-    public int Weight { get; set; } = 50;
-    public string Name => "CW audio";
-    public int Wpm => _wpm;
-    public bool IsSending { get; private set; }
-    public double ToneHz { get; set; } = 700;
-    public event Action<char>? Echo;
-    public event Action<bool>? SendingChanged;
-
-    public void SetSpeed(int wpm) => _wpm = Math.Clamp(wpm, 5, 60);
-
-    /// <summary>Accordatura: nota continua al pitch del CW (la radio resta in SSB, dove passa l'audio).</summary>
-    public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
-    {
-        const int rate = 48000;
-        var samples = AppServices.Tone(ToneHz, duration.TotalSeconds, rate);
-        IsSending = true; SendingChanged?.Invoke(true);
-        try
-        {
-            _ptt?.On();
-            RttyEngine.Play(samples, rate, _device);
-            await Task.Delay(80, CancellationToken.None).ConfigureAwait(false);
-            while (RttyEngine.IsPlaying && !ct.IsCancellationRequested) await Task.Delay(20, CancellationToken.None).ConfigureAwait(false);
-            if (ct.IsCancellationRequested) { try { RttyEngine.StopPlaying(); } catch { } }
-            return true;
-        }
-        finally { try { _ptt?.Off(); } catch { try { _ptt?.ForceOff(); } catch { } } IsSending = false; SendingChanged?.Invoke(false); }
-    }
-
-    public async Task<bool> SendAsync(string text)
-    {
-        const int rate = 48000;
-        var els = new CwTiming(_wpm, Weight).Build(text);
-        var samples = new List<float>();
-        double phase = 0, w = 2 * Math.PI * ToneHz / rate;
-        int ramp = rate * 5 / 1000;
-        foreach (var e in els)
-        {
-            int n = (int)(e.Ms * rate / 1000);
-            for (int i = 0; i < n; i++)
-            {
-                float a = 0;
-                if (e.KeyDown)
-                {
-                    var env = Math.Min(1.0, Math.Min(i, n - i) / (double)ramp);
-                    a = (float)(0.7 * env * Math.Sin(phase));
-                }
-                phase += w;
-                samples.Add(a);
-            }
-        }
-        _cts?.Cancel();
-        var cts = _cts = new CancellationTokenSource();
-        IsSending = true; SendingChanged?.Invoke(true);
-        try
-        {
-            _ptt?.On();
-            RttyEngine.Play(samples.ToArray(), rate, _device);
-            foreach (var c in text) Echo?.Invoke(c);
-            await Task.Delay(80).ConfigureAwait(false);
-            while (RttyEngine.IsPlaying && !cts.IsCancellationRequested) await Task.Delay(20).ConfigureAwait(false);
-            return !cts.IsCancellationRequested;
-        }
-        finally { try { _ptt?.Off(); } catch { try { _ptt?.ForceOff(); } catch { } } IsSending = false; SendingChanged?.Invoke(false); }
-    }
-
-    public void Abort() { _cts?.Cancel(); try { RttyEngine.StopPlaying(); } catch { } }
-    public void Dispose() => Abort();
 }
 
 /// <summary>Lettura di file WAV (PCM 8/16/24/32 bit o float) in campioni mono.</summary>

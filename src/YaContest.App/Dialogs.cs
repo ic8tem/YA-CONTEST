@@ -1960,10 +1960,16 @@ public sealed class CwKeyboardWindow : Window
         {
             _box.IsEnabled = false;
             _open = await _svc.CwKeyboardStartAsync();
+            if (_closing) return;   // chiusa mentre si apriva
             if (!_open) { Close(); return; }
             _box.IsEnabled = true; _box.Focus();
         };
-        Closing += (_, e) => { if (!_closing && _open) { e.Cancel = true; Finish(false); } };
+        Closing += (_, e) =>
+        {
+            if (_closing) return;
+            if (_open) { e.Cancel = true; Finish(false); return; }
+            _closing = true; _ = _svc.CwKeyboardStopAsync(true, "");   // il PTT non deve restare chiuso
+        };
         void TimeUp() => Finish(true);   // tempo massimo di trasmissione
         svc.TxTimeUp += TimeUp; Closed += (_, _) => svc.TxTimeUp -= TimeUp;
     }
@@ -1973,7 +1979,7 @@ public sealed class CwKeyboardWindow : Window
         if (_closing) return;
         _closing = true;
         _box.IsReadOnly = true;   // non spento: Esc deve poter fermare anche adesso
-        if (_open) await _svc.CwKeyboardStopAsync(abort, _sent.ToString());
+        await _svc.CwKeyboardStopAsync(abort, _sent.ToString());   // anche se si sta ancora aprendo
         Close();
     }
 }

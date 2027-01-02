@@ -21,7 +21,8 @@ public sealed class FskKeyer : IDisposable
 {
     readonly SharedPort? _linePort;
     readonly PortLine _line;
-    readonly SerialPort? _uart;
+    SerialPort? _uart;
+    readonly string _uartName = ""; readonly int _uartBaud;
     readonly PttController? _ptt;
     readonly IDisposable? _claim;
     readonly BlockingCollection<(string Text, TaskCompletionSource<bool> Done)> _q = new();
@@ -44,11 +45,19 @@ public sealed class FskKeyer : IDisposable
     {
         Output = FskOutput.Uart;
         _ptt = ptt;
-        _uart = OpenUart(uartPortName, baud, out var note);
-        UartNote = note;
+        _uartName = uartPortName; _uartBaud = baud;
+        try { OpenUart(); } catch (IOException ex) { UartError = ex.Message; }   // cavo staccato: si riprova a ogni messaggio
         _thread = new Thread(Run) { IsBackground = true, Priority = ThreadPriority.AboveNormal, Name = "YaContest FSK UART " + uartPortName };
         _thread.Start();
     }
+
+    void OpenUart()
+    {
+        if (_uart is { IsOpen: true }) return;
+        CloseUart();
+        _uart = OpenUart(_uartName, _uartBaud, out var note); UartNote = note; UartError = "";
+    }
+    void CloseUart() { var u = _uart; _uart = null; try { u?.Dispose(); } catch { } }
 
     static SerialPort OpenUart(string name, int baud, out string note)
     {
@@ -62,6 +71,7 @@ public sealed class FskKeyer : IDisposable
                 if (stop == StopBits.Two) note = "1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop";
                 return p;
             }
+            catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { p.Dispose(); throw new IOException($"{name} non esiste: numero di porta sbagliato o cavo scollegato"); }
             catch (Exception ex) when (ex is ArgumentOutOfRangeException or IOException or ArgumentException)
             {
                 p.Dispose();
@@ -74,7 +84,9 @@ public sealed class FskKeyer : IDisposable
 
     public FskOutput Output { get; }
     /// <summary>Avviso sull'apertura UART (es. ripiego su 2 bit di stop), vuoto se tutto regolare.</summary>
-    public string UartNote { get; } = "";
+    public string UartNote { get; private set; } = "";
+    /// <summary>UART non aperta (motivo); vuoto se è aperta.</summary>
+    public string UartError { get; private set; } = "";
     /// <summary>Velocità in baud (45,45 di serie; anche 50 e 75).</summary>
     public double Baud { get; set; } = 45.45;
     /// <summary>Bit di stop: 1,5 di serie (anche 2).</summary>
@@ -114,16 +126,16 @@ public sealed class FskKeyer : IDisposable
         while (_q.TryTake(out var j)) j.Done.TrySetResult(false);
         try { _uart?.DiscardOutBuffer(); } catch { }
         Mark();
-        _ptt?.ForceOff();
+        _ = _ptt?.ForceOffAsync();   // Esc arriva dal thread dell'interfaccia: non si aspetta la radio
     }
 
+    /// <summary>Un bit sulla linea: su una porta caduta non esce niente, e il messaggio non deve sembrare trasmesso.</summary>
     void Level(bool mark)
     {
-        if (_linePort == null) return;
-        bool space = !mark;
-        try { _linePort.SetLine(_line, space ^ Invert); } catch { }
+        if (!_linePort!.IsOpen) throw new IOException($"{_linePort.Name} non è aperta");
+        _linePort.SetLine(_line, !mark ^ Invert);
     }
-    void Mark() => Level(true);
+    void Mark() { try { _linePort?.SetLine(_line, Invert); } catch { } }
 
     void SetSending(bool s) { if (IsSending == s) return; IsSending = s; try { SendingChanged?.Invoke(s); } catch { } }
 
@@ -133,34 +145,43 @@ public sealed class FskKeyer : IDisposable
         {
             using var hi = PrecisionClock.HighResolution();
             SetSending(true);
-            bool pttUp = false;
+            bool pttUp = false, ok = false;
+            var cur = job; Exception? lost = null;
             try
             {
+                if (_linePort != null) _linePort.Ready(); else OpenUart();
                 Mark();
-                if (_ptt != null && !_abort) { _ptt.On(); pttUp = true; }
-                var cur = job;
+                if (_ptt != null && !_abort)
+                {
+                    try { _ptt.On(); pttUp = true; } catch (IOException) { continue; }   // il motivo l'ha già detto il PTT
+                }
                 bool first = true;
                 while (true)
                 {
-                    bool ok = SendText(cur.Text, first);
+                    ok = SendText(cur.Text, first);
                     first = false;
-                    cur.Done.TrySetResult(ok);
                     if (!ok || _abort) break;
-                    while (!_q.TryTake(out cur, 0))
+                    (string Text, TaskCompletionSource<bool> Done) next;
+                    while (!_q.TryTake(out next, 0))
                     {
                         if (!_hold || _abort || _disposed) goto done;
+                        cur.Done.TrySetResult(true);   // testo in diretta: questo pezzo è uscito, la trasmissione resta aperta
                         _figs = false;
                         if (!SendPlan(new List<(byte Code, char? Echo)> { (Baudot.LTRS, null) })) goto done;
                     }
+                    cur.Done.TrySetResult(true);
+                    cur = next; ok = false;
                 }
                 done:;
             }
-            catch (Exception) { job.Done.TrySetResult(false); }
+            catch (Exception ex) { ok = false; lost = ex; if (_linePort == null) CloseUart(); }
             finally
             {
                 Mark();
                 if (pttUp) { try { if (_abort) _ptt!.ForceOff(); else _ptt!.Off(); } catch { try { _ptt!.ForceOff(); } catch { } } }
                 SetSending(false);
+                // finito solo adesso, col PTT aperto: da qui si lasciano il permesso del multi-operatore e l'amplificatore
+                if (lost != null) cur.Done.TrySetException(lost); else cur.Done.TrySetResult(ok);
             }
         }
     }
@@ -195,7 +216,7 @@ public sealed class FskKeyer : IDisposable
 
     bool SendPlan(List<(byte Code, char? Echo)> plan)
     {
-        if (_uart != null) return SendUart(plan);
+        if (_linePort == null) return SendUart(plan);
         var sw = Stopwatch.StartNew();
         double t = 0, bit = BitMs;
         bool Aborted() => _abort || _disposed;
@@ -238,7 +259,6 @@ public sealed class FskKeyer : IDisposable
         _q.CompleteAdding();
         _thread.Join(2000);
         _claim?.Dispose();
-        try { _uart?.Close(); } catch { }
-        _uart?.Dispose();
+        CloseUart();
     }
 }

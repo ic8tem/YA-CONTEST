@@ -32,6 +32,8 @@ public sealed class PttController : IDisposable
     }
 
     public PttMethod Method { get; }
+    /// <summary>Un PTT è stato scelto nelle impostazioni ma non c'è (Hamlib non trovata, linea già usata…): un messaggio suonato lo stesso non andrebbe in aria. VOX, o nessuna radio scelta: si trasmette senza.</summary>
+    public static bool Missing(string method, bool radioChosen, PttController? ptt) => ptt == null && (method is "dtr" or "rts" || method == "cat" && radioChosen);
     /// <summary>Descrizione breve per la barra di stato (es. «PTT su RTS di COM5»).</summary>
     public string Name => Method is PttMethod.Dtr or PttMethod.Rts && _port != null ? $"PTT su {Method.ToString().ToUpperInvariant()} di {_port.Name}" : $"PTT {Method.ToString().ToUpperInvariant()}";
     /// <summary>Attesa dopo aver alzato il PTT (ms).</summary>
@@ -39,6 +41,8 @@ public sealed class PttController : IDisposable
     /// <summary>Tempo per cui il PTT resta alzato dopo l'ultimo rilascio (ms).</summary>
     public int TailMs { get; set; } = 30;
     public bool IsOn { get { lock (_lock) return _on; } }
+    /// <summary>Come <see cref="IsOn"/> ma senza aspettare un comando in corso.</summary>
+    public bool OnAir => Volatile.Read(ref _on);
     public event Action<bool>? Changed;
     /// <summary>Il PTT non si è chiuso (motivo): la trasmissione non parte.</summary>
     public event Action<string>? Refused;
@@ -56,9 +60,10 @@ public sealed class PttController : IDisposable
         return t.IsCompletedSuccessfully && _rig.Status != DeviceStatus.Connected ? Task.FromException(new IOException("radio non collegata")) : t;
     }
 
-    /// <summary>Una porta chiusa o persa non prende la linea e non lo dice: qui è un errore.</summary>
+    /// <summary>Una porta chiusa o persa non prende la linea: qui è un errore. Per trasmettere si prova prima a riaprirla (cavo riattaccato).</summary>
     internal static void SetLine(SharedPort p, PortLine line, bool level)
     {
+        if (level) p.Ready();
         if (!p.IsOpen) throw new IOException($"{p.Name} non è aperta");
         p.SetLine(line, level);
     }
@@ -72,7 +77,7 @@ public sealed class PttController : IDisposable
     });
 
     /// <summary>La radio ha risposto di no (funzione assente, trasmissione non permessa): non è andata in trasmissione.</summary>
-    static bool SaidNo(Exception ex) => ex is InvalidOperationException or NotSupportedException
+    internal static bool SaidNo(Exception ex) => ex is InvalidOperationException or NotSupportedException
         || ex is Hamlib.HamlibException { IsCommunication: false }
         || ex.Message.Contains("(RPRT") && !ex.Message.Contains("RPRT -5") && !ex.Message.Contains("RPRT -6");
 
@@ -86,7 +91,7 @@ public sealed class PttController : IDisposable
             wait = !_on;
             if (!_on)
             {
-                bool stuck = Retry.Pending, live = Method != PttMethod.Cat || _rig!.Status == DeviceStatus.Connected;
+                bool stuck = Retry.Pending, live = Method == PttMethod.Cat && _rig!.Status == DeviceStatus.Connected;
                 // un rilascio ancora in viaggio non deve arrivare dopo questo comando (via CAT ci pensa la fila)
                 if (Retry.Started() is { } f && Method != PttMethod.Cat) try { f.Wait(Retry.WaitMs); } catch { }
                 try { if (!Send(true).Wait(Retry.WaitMs)) throw new IOException("la radio non ha risposto al comando"); _on = true; }
@@ -94,7 +99,8 @@ public sealed class PttController : IDisposable
                 {
                     // non resta un "utente" fantasma; e se il comando può essere arrivato lo stesso, si rilascia
                     _users--; err = ex.GetBaseException(); no = err.Message;
-                    if (stuck || live && !SaidNo(err)) Retry.Request();
+                    // (su una linea solo se la porta c'è: se manca, la linea non si è alzata)
+                    if (stuck || (live || Method != PttMethod.Cat && _port!.IsOpen) && !SaidNo(err)) Retry.Request();
                 }
             }
         }
@@ -129,16 +135,34 @@ public sealed class PttController : IDisposable
     public void ForceOff()
     {
         bool was;
-        lock (_lock)
-        {
-            _users = 0; _generation++; was = _on; _on = false;
-            if (was) Retry.Request();
-            else if (Retry.Pending) Retry.Now();
-            else try { _ = Send(false); } catch { }   // non trasmetteva: per sicurezza, senza allarmi
-        }
-        if (was) Retry.Wait();
-        if (was) try { Changed?.Invoke(false); } catch { }
+        lock (_lock) was = Drop();
+        if (was) Confirm();
     }
+
+    /// <summary>Come <see cref="ForceOff"/> ma senza far aspettare chi chiama (Esc dal thread dell'interfaccia): con la radio che tace la conferma può richiedere secondi.</summary>
+    public Task ForceOffAsync()
+    {
+        long gen = Interlocked.Read(ref _generation);
+        if (Monitor.TryEnter(_lock))
+        {
+            bool was;
+            try { was = Drop(); } finally { Monitor.Exit(_lock); }
+            return was ? Task.Run(Confirm) : Task.CompletedTask;
+        }
+        // occupato: il PTT si sta chiudendo proprio adesso. Una trasmissione chiesta dopo Esc non si tocca
+        return Task.Run(() => { bool was; lock (_lock) { if (gen != _generation) return; was = Drop(); } if (was) Confirm(); });
+    }
+
+    bool Drop()
+    {
+        bool was = _on;
+        _users = 0; _generation++; _on = false;
+        if (was) Retry.Request();
+        else if (Retry.Pending) Retry.Now();
+        else try { _ = Send(false); } catch { }   // non trasmetteva: per sicurezza, senza allarmi
+        return was;
+    }
+    void Confirm() { Retry.Wait(); try { Changed?.Invoke(false); } catch { } }
 
     public void Dispose() { ForceOff(); Retry.Dispose(); _claim?.Dispose(); }
 }

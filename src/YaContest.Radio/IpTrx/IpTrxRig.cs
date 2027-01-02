@@ -185,35 +185,48 @@ public sealed class IpTrxRig : IRig
 public sealed class IpTrxCwKeyer : ICwKeyer
 {
     readonly IpTrxRig _rig;
-    int _wpm = 28;
-    CancellationTokenSource? _cts;
+    readonly object _lock = new();
+    int _wpm = 28, _sending;
+    long _until;      // TickCount64: fine stimata di quello che il server ha già in coda
+    int _gap;         // spazio fra l'ultimo testo e quello che lo segue (ms)
+    CancellationTokenSource _cts = new();
 
     public IpTrxCwKeyer(IpTrxRig rig) { _rig = rig; }
     public string Name => "CW attraverso IP-TRX-CTRL" + (_rig.ServerKeying.Length > 0 ? " (" + _rig.ServerKeying + ")" : "");
     public int Wpm => _wpm;
-    public bool IsSending { get; private set; }
+    public bool IsSending => Volatile.Read(ref _sending) > 0;
     public event Action<char>? Echo { add { } remove { } }
     public event Action<bool>? SendingChanged;
 
     public async Task<bool> SendAsync(string text)
     {
         if (!_rig.CanSendMorse) throw new InvalidOperationException("server IP-TRX-CTRL non collegato");
-        var cts = _cts = new CancellationTokenSource();
-        IsSending = true; SendingChanged?.Invoke(true);
+        if (Interlocked.Increment(ref _sending) == 1) SendingChanged?.Invoke(true);
         try
         {
-            _rig.CwWpm = _wpm;
-            await _rig.SendMorseAsync(text.ToUpperInvariant()).ConfigureAwait(false);
-            // il server accetta il testo subito e lo trasmette dopo: si aspetta la durata stimata (CQ automatico)
-            try { await Task.Delay(MorseTiming.DurationMs(text, _wpm), cts.Token).ConfigureAwait(false); return true; }
+            Task sent; long end; CancellationToken stop;
+            lock (_lock)
+            {
+                stop = _cts.Token;
+                _rig.CwWpm = _wpm;
+                sent = _rig.SendMorseAsync(text.ToUpperInvariant());
+                // il server accetta il testo subito e lo trasmette dopo, in coda a quello che ha già: si aspetta la durata stimata di tutto
+                long now = Environment.TickCount64;
+                end = _until = (now < _until ? _until + _gap : now) + MorseTiming.DurationMs(text, _wpm);
+                _gap = (string.IsNullOrWhiteSpace(text) ? 4 : char.IsWhiteSpace(text[^1]) ? 7 : 3) * 1200 / _wpm;
+            }
+            await sent.ConfigureAwait(false);
+            try { await Task.Delay((int)Math.Clamp(end - Environment.TickCount64, 0, 600_000), stop).ConfigureAwait(false); return true; }
             catch (OperationCanceledException) { return false; }
         }
-        finally { IsSending = false; SendingChanged?.Invoke(false); }
+        finally { if (Interlocked.Decrement(ref _sending) == 0) SendingChanged?.Invoke(false); }
     }
 
-    public void Abort() { _cts?.Cancel(); _ = _rig.StopMorseAsync(); }
+    /// <summary>Ferma tutti i testi, anche quelli ancora in coda sul server.</summary>
+    public void Abort() { Stop(); _ = _rig.StopMorseAsync(); }
+    void Stop() { lock (_lock) { _cts.Cancel(); _cts = new CancellationTokenSource(); _until = 0; } }
     public void SetSpeed(int wpm) { _wpm = Math.Clamp(wpm, 5, 60); _rig.CwWpm = _wpm; }
-    public void Dispose() => _cts?.Cancel();
+    public void Dispose() => Stop();
 }
 
 /// <summary>

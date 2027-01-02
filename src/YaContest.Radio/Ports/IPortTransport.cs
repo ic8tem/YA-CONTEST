@@ -51,6 +51,8 @@ public sealed class SerialPortTransport : IPortTransport
     {
         try
         {
+            // staccata mentre trasmetteva, SerialPort ricorda le linee alte e le rialzerebbe all'apertura
+            if (!_p.IsOpen) { _p.DtrEnable = false; _p.RtsEnable = false; }
             _p.Open();
             // DTR e RTS bassi all'apertura: niente PTT o tasto abbassati per sbaglio
             _p.DtrEnable = false; _p.RtsEnable = false;

@@ -84,6 +84,7 @@ public sealed partial class AppServices
                     await Task.Run(() => { while (Next() is { } t) sent = fsk.SendAsync(t); }).ConfigureAwait(false);
                     fsk.Hold = false;
                     if (sent != null) await sent.ConfigureAwait(false);
+                    while (fsk.IsSending && !Stopped()) await Task.Delay(20).ConfigureAwait(false);   // finché il PTT non si apre
                 }
                 finally { fsk.Hold = false; if (ptt != null) ptt.LeadMs = PttTimes.Lead; }
                 return;

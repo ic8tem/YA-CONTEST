@@ -117,7 +117,7 @@ public class Ic9700Tests
     public void Anche_un_cambio_dopo_lultima_lettura_si_scopre() => WithRadio((rig, sim) =>
     {
         Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);
-        rig.PollIntervalMs = 60_000; Thread.Sleep(800);   // nessun altro giro di letture, e l'ultimo è vecchio
+        rig.PollIntervalMs = 60_000; Thread.Sleep(2000);   // nessun altro giro di letture, e l'ultimo è vecchio (oltre 400 ms: a PC carico 800 non bastavano)
         sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000;
         Assert.False(rig.MainDoubt);
         Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result); Assert.Equal(432200, rig.FreqKHz, 3);

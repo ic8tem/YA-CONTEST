@@ -49,7 +49,7 @@ echo '%%%' > "$T/S.sig"; sbaglia ".sig rovinato" "rovinato" bash tools/verifica-
 
 echo "== note-release.py"
 n() { python3 tools/note-release.py $V "$T/p" "$@" > "$T/note" 2> "$T/u"; }
-bene "tutti i pacchetti" n; tace "nessuna nota" "mancano" "$T/note"; tace "nessun segnaposto rimasto" "@" "$T/note"; cp "$T/note" "$T/note-piena"
+bene "tutti i pacchetti" n; tace "nessuna nota" "mancano i pacchetti" "$T/note"; tace "nessun segnaposto rimasto" "@" "$T/note"; cp "$T/note" "$T/note-piena"
 rm "$T/p/YA-CONTEST-$V-alpine-arm64.tar.gz" "$T/p/ya-contest-$V-1-x86_64.pkg.tar.zst"; somme "$T/p"
 bene "senza Alpine ARM64 e Arch x64" n; dice "avviso" "::warning title=Pacchetti mancanti"
 dice "la nota dice quali" "mancano i pacchetti per Arch, Manjaro, EndeavourOS (x86_64); Alpine / musl ARM64." "$T/note"
@@ -118,7 +118,8 @@ bene "decidi: il tag creato dalla pubblicazione non ricompila" d GITHUB_EVENT_NA
 metti v1.0.9 --draft; metti v1.0.9 --draft; pacchetti 1.0.9 "$T/p9"; sbaglia "due bozze della stessa versione" "ci sono 2 bozze" env GH_ENTERPRISE_TOKEN=scrive bash tools/rilascio.sh bozza 1.0.9 "$T/p9" "$T/note"
 
 echo "== rilascio.sh apt"
-command -v dpkg-scanpackages > /dev/null || printf '#!/bin/sh\nfor f in *.deb; do echo "Package: ya-contest"; echo "Filename: ./$f"; echo; done\n' > "$T/bin/dpkg-scanpackages"
+# sempre finto: quello vero apre i .deb, e qui sono finti anche loro
+printf '#!/bin/sh\nfor f in *.deb; do echo "Package: ya-contest"; echo "Filename: ./$f"; echo; done\n' > "$T/bin/dpkg-scanpackages"
 chmod +x "$T/bin/"* 2>/dev/null
 mkdir -m 700 "$T/gpg"; GNUPGHOME="$T/gpg" gpg --batch --quiet --passphrase '' --quick-gen-key prova-apt ed25519 sign 2>/dev/null
 GNUPGHOME="$T/gpg" gpg --batch --export prova-apt > packaging/linux/ya-contest-archive-keyring.gpg

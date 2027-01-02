@@ -11,7 +11,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 cp "$debs"/*.deb "$out/"
 cp "$here/ya-contest-archive-keyring.gpg" "$out/"
 cd "$out"
-dpkg-scanpackages --multiversion . /dev/null 2>/dev/null > Packages
+dpkg-scanpackages --multiversion . /dev/null > Packages
 gzip -9nk Packages
 {
   echo "Origin: YA-CONTEST"

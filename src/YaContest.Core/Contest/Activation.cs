@@ -47,6 +47,12 @@ public static class Activation
 
     public static bool Is(ContestDefinition d) => d.Id == ContestId;
 
+    /// <summary>
+    /// Perché il log non esce in Cabrillo; null = si può. I siti dei programmi vogliono ADIF o CSV, e nel Cabrillo si perderebbero le mie
+    /// referenze e il modo digitale preciso (FT8 e FT4 diventano «DG»): QSO buoni sembrerebbero doppi.
+    /// </summary>
+    public static string? NoCabrillo(ContestDefinition d) => Is(d) ? "Un'attivazione non si manda in Cabrillo: usa File › Esporta › File per POTA, SOTA, WWFF e castelli" : null;
+
     // col trattino il prefisso può avere cifre; senza (in CW capita) solo lettere, se no «IT12345» si leggerebbe in due modi
     static readonly Regex Wwff = new(@"^([A-Z0-9]{1,3}FF)-?(\d{4})$"), Dci = new(@"^DCI-?([A-Z]{2})-?(\d{3})$"), Wca = new(@"^([A-Z])-(\d{5})$"),
         Sota = new(@"^([A-Z0-9]{1,5}/[A-Z0-9]{2})-?(\d{3})$"), Pota = new(@"^(?=.*[A-Z].*-)([A-Z0-9]{1,4})-(\d{4,5})(@[A-Z0-9-]{4,6})?$"), PotaShort = new(@"^([A-Z]{1,4})(\d{4,5})()$");

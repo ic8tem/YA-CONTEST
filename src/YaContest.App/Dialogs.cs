@@ -1304,7 +1304,7 @@ public sealed class ContestPicker : Window
     }
 
     /// <summary>Il nome del contest com'è scritto nel file del log: TName nell'EDI, CONTEST nel Cabrillo.</summary>
-    static string FileTitle(ContestDefinition d) => d.IsStationLog ? "ADIF"
+    static string FileTitle(ContestDefinition d) => d.IsStationLog ? "ADIF" : Activation.Is(d) ? "ADIF, CSV"
         : string.Equals(d.LogFormat, "edi", StringComparison.OrdinalIgnoreCase) ? "EDI: " + d.Name : d.Cabrillo.Length > 0 ? d.Cabrillo : d.Id;
 
     static string DateHint(DateKind k) => k switch

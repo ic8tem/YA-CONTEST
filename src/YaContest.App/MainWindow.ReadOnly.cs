@@ -90,6 +90,7 @@ public sealed partial class MainWindow
     public void ShowCabrillo()
     {
         if (!ContestOpen()) return;
+        if (Activation.NoCabrillo(_session!.Def) is { } no) { Toast(no); return; }
         if (_cabWin is { IsVisible: true }) { _cabWin.Activate(); _cabWin.Rebuild(); return; }
         _cabWin = new CabrilloWindow(this, Services!);
         _cabWin.Show(this);

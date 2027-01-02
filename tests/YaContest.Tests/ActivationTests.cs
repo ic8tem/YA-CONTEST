@@ -179,6 +179,20 @@ public sealed class ActivationTests : IDisposable
         Assert.Equal(new[] { ("IT-1234", 2), ("IT-0002", 1) }, ActivationFiles.Build(s.Log, Me, s.Header!.MyRefs, "1.0").Files.Select(x => (x.Ref.Code, x.Qsos)));
     }
 
+    /// <summary>Stessa stazione, banda e giorno in FT8, FT4, altro digitale e poi da un altro parco: quattro QSO buoni. L'ADIF li tiene, il Cabrillo no.</summary>
+    [Fact]
+    public void In_ADIF_restano_modo_preciso_e_referenze_e_il_Cabrillo_non_si_fa()
+    {
+        var log = new List<Qso> { Q("OK4AG", "6", Mode.FT8, 0, my: "IT-1234"), Q("OK4AG", "6", Mode.FT4, 1, my: "IT-1234"), Q("OK4AG", "6", Mode.DIGI, 2, my: "IT-1234"), Q("OK4AG", "6", Mode.DIGI, 3, my: "IT-5678") };
+        int Dupes(List<Qso> l) => new ScoringEngine(Def, Me, null).Score(l).Dupes;
+        Assert.Equal(0, Dupes(log));
+        var back = AdifReader.Parse(AdifWriter.Write(Me, new AdifOptions(), log));
+        Assert.Equal(log.Select(q => (q.Mode, q.MyRefs)), back.Select(q => (q.Mode, q.MyRefs))); Assert.Equal(0, Dupes(back));
+        Assert.Equal(3, Dupes(CabrilloReader.Parse(CabrilloWriter.Write(Me, new CabrilloOptions(), log)).Qsos));   // perciò non si offre
+        Assert.Contains("non si manda in Cabrillo", Activation.NoCabrillo(Def));
+        Assert.All(SimWorld.Instance.Defs.Where(d => d.File != Activation.ContestId), d => Assert.Null(Activation.NoCabrillo(d.Def)));
+    }
+
     // ------------------------------------------------------------------ file
     [Fact]
     public void Pota_un_file_per_parco_e_un_record_per_ogni_parco_del_corrispondente()

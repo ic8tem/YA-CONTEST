@@ -19,12 +19,12 @@ public static class ContestPeriod
             return ContestRounds.Played(def, log).OrderByDescending(p => p.Qsos.Count).ThenByDescending(p => p.Period.Start).Select(p => ((DateTime, DateTime)?)(p.Period.Start, p.Period.End)).FirstOrDefault();
         if (lim.DurationHours <= 0) return null;
         if (startOverrideUtc is DateTime o) return (o, o.AddHours(lim.DurationHours));
-        if (lim.StartTimeOfDay is not TimeSpan tod) return null;
+        if (lim.StartTimeOfDay == null) return null;
         DateOnly cal = default;
         try { cal = ContestDates.Next(def, DateOnly.FromDateTime(log.Min(q => q.TimeUtc))) is { Kind: DateKind.Published or DateKind.Computed } d ? d.Start : default; } catch (ArgumentException) { }
         int back = (int)Math.Ceiling(lim.DurationHours / 24);
         int In(DateTime s) => log.Count(q => q.TimeUtc >= s && q.TimeUtc < s.AddHours(lim.DurationHours));
-        var start = log.Select(q => q.TimeUtc.Date).Distinct().SelectMany(d => Enumerable.Range(0, back + 1).Select(k => DateTime.SpecifyKind(d.AddDays(-k) + tod, DateTimeKind.Utc))).Distinct()
+        var start = log.Select(q => q.TimeUtc.Date).Distinct().SelectMany(d => Enumerable.Range(0, back + 1).SelectMany(k => lim.StartsOn(DateOnly.FromDateTime(d.AddDays(-k))))).Distinct()
             .OrderByDescending(s => DateOnly.FromDateTime(s) == cal && In(s) * 2 >= log.Count).ThenByDescending(In).ThenByDescending(s => s).First();
         return (start, start.AddHours(lim.DurationHours));
     }
@@ -51,9 +51,9 @@ public static class ContestPeriod
         if (ContestRounds.Any(def))   // «17–21 da aprile a ottobre» vale nelle serate del contest, non tutti i giorni
             return ContestRounds.LastStarted(def, q.Band, q.TimeUtc) is { } p && (p.Round.Dates.Count > 0 || Edition(def, DateOnly.FromDateTime(p.Start)) != null) ? (p.Start, p.End) : null;
         var lim = TimeLimits.For(def, category);
-        if (!lim.StartIsSure || lim.StartTimeOfDay is not TimeSpan tod || lim.DurationHours <= 0) return null;
+        if (!lim.StartIsSure || lim.DurationHours <= 0) return null;
         for (int k = 0; k <= (int)Math.Ceiling(lim.DurationHours / 24); k++)
-            if (DateTime.SpecifyKind(q.TimeUtc.Date.AddDays(-k) + tod, DateTimeKind.Utc) is var s && s <= q.TimeUtc && Edition(def, DateOnly.FromDateTime(s))?.Start == DateOnly.FromDateTime(s))
+            if (DateOnly.FromDateTime(q.TimeUtc).AddDays(-k) is var d && lim.StartsOn(d).Where(s => s <= q.TimeUtc).Cast<DateTime?>().Max() is DateTime s && Edition(def, d)?.Start == d)
                 return (s, s.AddHours(lim.DurationHours));
         return log.Count > 0 ? Find(def, category, log) : null;
     }
@@ -87,7 +87,7 @@ public static class ContestPeriod
         if (lim.DurationHours <= 0) return null;
         bool In(DateTime s) => nowUtc >= s && nowUtc < s.AddHours(lim.DurationHours) + after;
         if (startOverrideUtc is DateTime o) return In(o);
-        if (lim.StartTimeOfDay is not TimeSpan tod) return null;
+        if (lim.StartTimeOfDay == null) return null;
         bool dated = false;
         try
         {
@@ -95,7 +95,7 @@ public static class ContestPeriod
             if (ContestDates.Next(def, first) is { Kind: DateKind.Published or DateKind.Computed } d)
             {
                 dated = true;
-                if (In(DateTime.SpecifyKind(d.Start.ToDateTime(TimeOnly.MinValue) + tod, DateTimeKind.Utc))) return true;
+                if (lim.StartsOn(d.Start).Any(In)) return true;
             }
         }
         catch (ArgumentException) { }
@@ -116,6 +116,25 @@ public static class ContestPeriod
     public static DateOnly? RobotDeadline(ContestDefinition def, DateTime startUtc) =>
         def.Rules?.Submission?.RobotDeadlines.TryGetValue(startUtc.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), out var s) == true
             && DateOnly.TryParseExact(s, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
+
+    /// <summary>
+    /// Entro quando va mandato quello che è finito: la scadenza più vicina non ancora passata fra le tornate dell'ultima edizione con QSO
+    /// (giorni di fila), perché la banda del sabato scade prima di quella della domenica. Passate tutte, l'ultima. Con <paramref name="band"/>
+    /// solo quella banda.
+    /// </summary>
+    public static (DateTime? Deadline, DateOnly? Robot) SendBy(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null, string? band = null)
+    {
+        if (band != null) log = log.Where(q => q.Band.Equals(band, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (LastEnded(def, category, log, nowUtc, startOverrideUtc) is not { } last) return (null, null);
+        var ends = new List<(DateTime Start, DateTime End)> { last };
+        if (startOverrideUtc == null)
+            foreach (var p in ContestRounds.Played(def, log).Select(x => x.Period).Where(p => p.End <= nowUtc).OrderByDescending(p => p.Start))
+                if (ends[^1].Start.Date - p.Start.Date <= TimeSpan.FromDays(1)) ends.Add((p.Start, p.End));
+        var d = ends.Select(e => Deadline(def, e.End)).OfType<DateTime>().OrderBy(x => x).ToList();
+        var r = ends.Select(e => RobotDeadline(def, e.Start)).OfType<DateOnly>().OrderBy(x => x).ToList();
+        int i = d.FindIndex(x => x >= nowUtc), k = r.FindIndex(x => x >= DateOnly.FromDateTime(nowUtc));
+        return (d.Count == 0 ? null : d[i < 0 ? ^1 : i], r.Count == 0 ? null : r[k < 0 ? ^1 : k]);
+    }
 
     /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); con l'ora scritta nel
     /// regolamento, quell'ora dell'ultimo giorno («entro le 23:59 del mercoledì»); null se il regolamento non lo dice.</summary>

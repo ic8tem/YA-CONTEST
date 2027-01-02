@@ -66,6 +66,8 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public bool KstAlert { get; set; } = true;
     /// <summary>Avviso se due sked sono a meno di 5 minuti, e 5 minuti dopo l'ora se il QSO non c'è.</summary>
     public bool SkedRescue { get; set; } = true;
+    /// <summary>Avviso a video, senza suono, un minuto prima del riflesso proposto per la stazione scelta.</summary>
+    public bool PlaneAlert { get; set; } = true;
     /// <summary>Pulsanti coi messaggi pronti, uno per riga: «scritta | testo».</summary>
     public string KstButtons { get; set; } = YaContest.Core.Net.KstQuick.Default;
     /// <summary>Gli stessi avvisi anche nella finestra principale di YA-CONTEST.</summary>

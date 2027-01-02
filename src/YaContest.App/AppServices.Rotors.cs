@@ -250,7 +250,7 @@ public sealed partial class AppServices
     public void AutoRotate(double az)
     {
         az = Bearing.Norm360(az);
-        if (!AutoRotateWanted(az)) return;
+        if (RadioOnAir || !AutoRotateWanted(az)) return;   // col PTT a mano premuto l'antenna non parte da sola
         // stessa direzione di prima: si ripete solo se nel frattempo l'antenna è andata altrove (un rifiuto non si ripete)
         if (_lastAutoAz is double l && Math.Abs(RotorPlanner.AngDiff(az, l)) < 3 && RotorNow is { } u
             && (!_lastAutoWent || RotorAutoRule.Settled(az + (RotorsNow.Count > 1 ? u.Config.Offset : 0), u.Azimuth, u.Moving ? u.Target : null, u.Config.Bidirectional))) return;

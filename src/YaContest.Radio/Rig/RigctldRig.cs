@@ -34,7 +34,7 @@ public sealed class RigctldRig : RigBase
             throw new IOException($"rigctld non risponde su {_host}:{_port} (avvialo con: rigctld -m <modello> -r <porta> -t {_port})");
         }
         _c = c; _ns = c.GetStream(); _bufLen = _bufPos = 0;
-        _splitReadable = _ritReadable = true;
+        _splitReadable = _ritReadable = true; TxReadReset();
         DoPoll();
     }
 
@@ -141,7 +141,7 @@ public sealed class RigctldRig : RigBase
                 if (j == null) _ritReadable = false; else rit = (int)D(j[0]);
             }
         }
-        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width });
+        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width, RadioTx = PollTx(() => Get("t", 1) is { } t ? t[0].Trim() == "1" : null) });
     }
 
     protected override void OnCommandError(Exception ex)

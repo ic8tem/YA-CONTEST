@@ -55,18 +55,25 @@ public sealed partial class MainWindow
         {
             var tick = await BandsToTick();
             while (DialogOpen || _holds > (then == null ? 1 : 0)) await Task.Delay(300);   // aperta intanto un'altra finestra (un contest nuovo): prima finisce quella
-            var w = new StationBandsWindow(tick, _s.VhfModuleAuto, firstTime);
-            await w.ShowDialog(this);
-            if (w.Result is { } bands)
-            {
-                _s.VhfModuleAuto = w.OpenModule; _s.StationBandsOn = true;
-                SaveBands(bands);
-            }
+            await AskBands(this, tick, firstTime);
         }
         catch (Exception ex) { Diagnostics.Write("Bande della postazione", ex); }
         finally { _bandsOpen = false; then?.Invoke(); }
         if (!_guideWaiting && _guide == null) _call.Focus();
     }
+
+    async Task AskBands(Window owner, List<string> tick, bool firstTime)
+    {
+        var w = new StationBandsWindow(tick, _s.VhfModuleAuto, firstTime);
+        await w.ShowDialog(owner);
+        if (w.Result is not { } bands) return;
+        _s.VhfModuleAuto = w.OpenModule; _s.StationBandsOn = true;
+        SaveBands(bands);
+    }
+
+    /// <summary>Dalla verifica guidata: la stessa finestra, davanti alla guida.</summary>
+    internal async Task AskBands(Window guide) => await AskBands(guide, await BandsToTick(), false);
+    internal void GuideBandsChanged() => BandsChanged();
 
     void SaveBands(List<string> bands)
     {

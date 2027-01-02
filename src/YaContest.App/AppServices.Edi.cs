@@ -35,6 +35,8 @@ public sealed class EdiPackage
     public int NotCounted { get; init; }
     public DateTime? DeadlineUtc { get; init; }
     public DateOnly? RobotDeadline { get; init; }
+    /// <summary>Scadenza del file di ogni banda, quando le bande scadono in giorni diversi; altrimenti vuoto.</summary>
+    public Dictionary<string, (DateTime? Deadline, DateOnly? Robot)> SendBy { get; init; } = new();
     public LogSubmission? Submission { get; init; }
     public string RulesUrl { get; init; } = "";
 }
@@ -186,7 +188,11 @@ public sealed partial class AppServices
         var secs = files.Keys.ToDictionary(b => b, b => ec.SectionOf(b), StringComparer.OrdinalIgnoreCase);
         var sect = string.Join(", ", secs.Values.Select(x => x.Code).Distinct());
         var h = _s.HeaderFor(s.Def.Id); var g = s.Engine.Group == null ? null : h.Operator(me.Call); var own = g?.EdiSections ?? h.EdiSections;
-        var end = ContestPeriod.LastEnded(s.Def, RulesCategory(s), log, DateTime.UtcNow, s.StartOverrideUtc) ?? ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
+        var now = DateTime.UtcNow; var rc = RulesCategory(s);
+        var sendBy = ContestPeriod.SendBy(s.Def, rc, log, now, s.StartOverrideUtc);
+        if (sendBy == default && ContestPeriod.Find(s.Def, rc, log, s.StartOverrideUtc) is { } f) sendBy = (ContestPeriod.Deadline(s.Def, f.End), ContestPeriod.RobotDeadline(s.Def, f.Start));   // gara ancora in corso
+        var byBand = files.Keys.ToDictionary(b => b, b => ContestPeriod.SendBy(s.Def, rc, log, now, s.StartOverrideUtc, b), StringComparer.OrdinalIgnoreCase);
+        if (byBand.Values.Where(x => x != default).Distinct().Count() < 2) byBand.Clear();
         var findings = EdiChecker.CheckAll(files, log, co);
         var title = $"{s.Def.Name} — {me.Call} — {me.Locator}";
         var cat = _s.Category;
@@ -197,7 +203,7 @@ public sealed partial class AppServices
             Files = files, FileNames = names, Findings = findings, Operators = files.Keys.ToDictionary(b => b, b => (ec.OperatorsOf(b), g == null && h.EdiOperators.ContainsKey(b)), StringComparer.OrdinalIgnoreCase),
             Summaries = files.Keys.OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).Select(b => EdiChecker.Summarize(b, files[b], findings)).ToList(),
             ReportName = reportName, NotCounted = log.Count(q => q.XQso && EdiWriter.BandOf(q).Length > 0),
-            DeadlineUtc = end is { } p ? ContestPeriod.Deadline(s.Def, p.End) : null, RobotDeadline = end is { } e ? ContestPeriod.RobotDeadline(s.Def, e.Start) : null, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,
+            DeadlineUtc = sendBy.Deadline, RobotDeadline = sendBy.Robot, SendBy = byBand, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,
             Report = EdiChecker.Report(title, $"{cat}   sezione EDI (PSect): {sect}", files, names, findings) + $"\r\nCreato con YA-CONTEST {Version}\r\n",
         };
     }

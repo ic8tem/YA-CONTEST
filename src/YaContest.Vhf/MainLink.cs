@@ -35,6 +35,8 @@ public sealed class MainLink : IDisposable
     public event Action? Lost;
     /// <summary>YA-CONTEST si aggiorna e chiede di chiudersi al modulo che ha aperto lui.</summary>
     public event Action? Quit;
+    /// <summary>YA-CONTEST chiede la procedura guidata: nome della pagina, vuoto = da dov'era rimasta.</summary>
+    public event Action<string>? GuideAsked;
     /// <summary>QSO registrato nel principale (nominativo, banda): chiude gli sked con quella stazione.</summary>
     public event Action<string, string>? QsoLogged;
     /// <summary>Log cambiato in altro modo (correzioni, cancellazioni, altre postazioni): coppie nominativo e banda aggiunte e tolte.</summary>
@@ -123,6 +125,7 @@ public sealed class MainLink : IDisposable
             case "rotaznone": RotorAz = null; RotorChanged?.Invoke(double.NaN); return;
             case "rotorhand": RotorHand?.Invoke(); return;
             case "quit": Quit?.Invoke(); return;
+            case "guide": GuideAsked?.Invoke(S("page")); return;
             case "moon": MoonOn = e.TryGetProperty("on", out var mo) && mo.ValueKind == JsonValueKind.True; MoonWaiting = e.TryGetProperty("waiting", out var mw) && mw.ValueKind == JsonValueKind.True; MoonChanged?.Invoke(); return;
             case "spot":
                 var sp = new LinkSpot(S("call").ToUpperInvariant(), S("loc").ToUpperInvariant(), e.TryGetProperty("freqKHz", out var fk) && fk.TryGetDouble(out var f) ? f : 0,

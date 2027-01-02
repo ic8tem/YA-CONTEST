@@ -53,7 +53,7 @@ public static class QslLabelWriter
     }
 
     static string BandText(Qso q) => AdifWriter.AdifBand(q.Band.Length > 0 ? q.Band : Band.FromKHz(q.FreqKHz)?.Name ?? "");
-    static string ModeText(Qso q) { var (m, s) = AdifWriter.AdifMode(q.Mode, q.FreqKHz); return s.Length > 0 && m != "SSB" ? s : m; }
+    static string ModeText(Qso q) { var (m, s) = AdifWriter.AdifMode(q); return s.Length > 0 && m != "SSB" ? s : m; }
     static string Rst(Qso q) => q.SentRst.Length > 0 ? q.SentRst : (q.Mode is Mode.CW or Mode.RTTY or Mode.PSK ? "599" : q.Mode == Mode.SSB || q.Mode == Mode.FM || q.Mode == Mode.AM ? "59" : "");
 
     static string Csv(string s) => s.IndexOfAny(new[] { ',', '"', '\n', '\r', ';' }) >= 0 ? "\"" + s.Replace("\"", "\"\"") + "\"" : s;

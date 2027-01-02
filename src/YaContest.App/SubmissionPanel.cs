@@ -24,7 +24,7 @@ public sealed class SubmissionPanel : StackPanel
         Children.Add(line); Children.Add(_note);
     }
 
-    public void Show(LogSubmission? sub, DateTime? deadlineUtc, string rulesUrl, DateOnly? robot = null)
+    public void Show(LogSubmission? sub, DateTime? deadlineUtc, string rulesUrl, DateOnly? robot = null, bool perBand = false)
     {
         _url = sub == null || sub.Address.Length == 0 ? rulesUrl : sub.Address;
         if (_url.Contains('@') && !_url.Contains("://")) _url = "mailto:" + _url; else if (_url.Length > 0 && !_url.Contains("://")) _url = "https://" + _url;
@@ -33,6 +33,7 @@ public sealed class SubmissionPanel : StackPanel
         _send.Text = (sub is { Address.Length: > 0 } ? $"Dove si manda: {sub.Address}" : "Dove si manda: la definizione del contest non lo dice, guarda il regolamento.")
             + (deadlineUtc is DateTime d ? $"   Scadenza: {d:dd/MM/yyyy HH:mm} UTC" + (late ? " — PASSATA" : "") : sub?.DeadlineDays is int n ? $"   Scadenza: {n} giorni dalla fine del contest" : "   Scadenza: non indicata");
         if (robot is DateOnly r && r != (deadlineUtc is DateTime x ? DateOnly.FromDateTime(x) : default)) _send.Text += $"   (contest.ari.it accetta i log fino al {r:dd/MM/yyyy})";
+        if (perBand) _send.Text += "   Le bande scadono in giorni diversi: guarda «Entro il» di ogni file";
         if (late) _send.Foreground = ErrBrush; else _send.Res(TextBlock.ForegroundProperty, "YaText");
         _note.Text = (deadlineUtc != null ? "Scadenza calcolata dal regolamento: controllala sul sito del contest. " : "") + (sub?.Notes ?? "");
         _note.IsVisible = _note.Text.Trim().Length > 0;

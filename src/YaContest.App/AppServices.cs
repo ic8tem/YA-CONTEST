@@ -605,7 +605,7 @@ public sealed partial class AppServices : IDisposable
             _amp = a;
             var g = _ampGuard = new AmpBandGuard(a, () => new AmpBandOptions
             {
-                AmpType = _s.AmpType, Excluded = _s.AmpExcludedBands ?? new(), Action = _s.AmpOutOfBand, AutoOperate = _s.AmpAutoOperate, ContestWarn = _s.AmpContestBandWarn,
+                AmpType = _s.AmpType, Excluded = AmpExcluded, Action = _s.AmpOutOfBand, AutoOperate = _s.AmpAutoOperate, ContestWarn = _s.AmpContestBandWarn,
             }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m)));
             a.Changed += v => { Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0)); try { g.OnStateChanged(); } catch { } };
             a.Alert += m => Ui(() => _w.Toast(m));
@@ -661,7 +661,7 @@ public sealed partial class AppServices : IDisposable
                 case "hamlib":
                     if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
                     { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
-                    var o = new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None };
+                    var o = new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None, ReadTx = _s.ReadRadioTx, FollowMain = FollowMainOf(_s.HamlibModel) };
                     if (_s.HamlibModel > 10 && _s.RigPort.Length > 0)
                     {
                         if (_s.RigShareThroughBridge) { _rigPort = Acquire(_s.RigPort, _s.RigBaud); o.SharedPort = _rigPort; }
@@ -688,7 +688,7 @@ public sealed partial class AppServices : IDisposable
                     // molto prima del PCM pieno); da verificare alla radio con l'ALC
                     if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan, new YaContest.Radio.Kenwood.KenwoodLanAudioSettings { TxGain = KenwoodTs890TxGain }));
                     int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort, ReadTx = _s.ReadRadioTx }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "icom-lan":
@@ -707,7 +707,7 @@ public sealed partial class AppServices : IDisposable
                     icom.Trace = Diagnostics.Tap(LogTopic.Radio, "Icom LAN");
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(icom) { Trace = Diagnostics.Tap(LogTopic.Radio, "CI-V in rete") };
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort, ReadTx = _s.ReadRadioTx, FollowMain = FollowMainOf(_s.HamlibModel) }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "ip-trx-ctrl":
@@ -716,7 +716,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "rigctld":
                     var (h, p) = HostPort(_s.RigctldHost, 4532);
-                    _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions() };
+                    _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions(), ReadTx = _s.ReadRadioTx };
                     break;
             }
         }
@@ -727,7 +727,8 @@ public sealed partial class AppServices : IDisposable
             if (_rig is YaContest.Radio.DeviceWorker dw) dw.Trace = Diagnostics.Tap(LogTopic.Radio, "CAT");
             void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
             _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { BandFollow(r.FreqKHz); var real = RigToRf(r.FreqKHz); if (_ampGuard != null) _ampGuard.OnFrequency(real); else _amp?.FollowKHz(real); So2rFrequency(real); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => Ui(() => ListenChanged(r));
             _rig.ModeChanged += r => Ui(() => RigMode(r));
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
             var (cat, catRig) = (StartCatWatch(), _rig);
@@ -753,7 +754,7 @@ public sealed partial class AppServices : IDisposable
             };
             // ritardo tra PTT e inizio dell'emissione (relè di radio e ampli) e coda prima di chiudere
             if (_ptt != null) _ptt.Changed += on => Diagnostics.Trace(LogTopic.Radio, "PTT", on ? "chiuso (trasmette)" : "aperto (riceve)");
-            if (_ptt != null) { _ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); _ptt.TailMs = Math.Clamp(_s.PttTailMs, 0, 2000); }
+            ApplyPttTimes();
         }
         catch (Exception ex) { Diagnostics.Write("PTT", ex); _w.Toast("PTT: " + ErrorText.Of(ex)); }
         StartPtt();
@@ -774,10 +775,10 @@ public sealed partial class AppServices : IDisposable
                         {
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
                             wk.SetSpeed(_s.CwWpm);
-                            wk.SetPttTiming(_s.PttLeadMs, _s.PttTailMs);
+                            var times = PttTimes; wk.SetPttTiming(times.Lead, times.Tail);
                             wk.SetWeight(_s.CwWeight);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
-                            Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _w.Toast("WinKeyer pronto"); });
+                            Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _wkTimes = (-1, -1); ApplyPttTimes(); _w.Toast("WinKeyer pronto"); });
                         }
                         catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex))); }
                     });
@@ -867,6 +868,8 @@ public sealed partial class AppServices : IDisposable
             {
                 parts.Add(_rig.Status switch { DeviceStatus.Connected => _rig.Name, DeviceStatus.Connecting => _rig.Name + " · collegamento…", DeviceStatus.Error => _rig.Name + " · errore: " + _rig.LastError, _ => _rig.Name + " · scollegata" });
                 if (_rig.Split && _rig.TxFreqKHz is double tx) parts.Add($"split TX {tx:0.00}");
+                if (ListenText.Length > 0) parts.Add(ListenText);
+                if (IfText.Length > 0) parts.Add(IfText);
             }
             if (_ritHz != 0) parts.Add($"RIT {_ritHz:+0;-0} Hz");
             if (_ptt != null && _ptt.Method is PttMethod.Dtr or PttMethod.Rts) parts.Add(_ptt.Name);
@@ -896,7 +899,7 @@ public sealed partial class AppServices : IDisposable
 
     void CwTuneToAudio(double audioHz)
     {
-        if (!RigReady || _rig!.Ptt) { if (_cwRx != null) _cwRx.PitchHz = audioHz; return; }   // senza radio: solo il decoder segue il segnale
+        if (!RigReady || _rig!.Ptt || RadioOnAir) { if (_cwRx != null) _cwRx.PitchHz = audioHz; return; }   // senza radio: solo il decoder segue il segnale
         double khz = Math.Round(CwAudioToKHz(audioHz), 2);
         SetFrequency(khz);
         if (_cwRx != null) _cwRx.PitchHz = _s.CwPitchHz;   // dopo lo spostamento il segnale cade sul pitch
@@ -905,7 +908,7 @@ public sealed partial class AppServices : IDisposable
     void CwSplitToAudio(double audioHz)
     {
         if (!RigReady) { _w.Toast("Split: radio non collegata"); return; }
-        if (_rig!.Ptt) return;   // mai comandi alla radio durante la trasmissione
+        if (_rig!.Ptt || RadioOnAir) return;   // mai comandi alla radio durante la trasmissione
         if (SplitTxKHz != null && Math.Abs(audioHz - _s.CwPitchHz) <= 15)
         {   // clic destro sul proprio pitch = split spento
             SplitOff();
@@ -919,9 +922,10 @@ public sealed partial class AppServices : IDisposable
         // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
         if (RemoteActive && QsyBlockedByTx()) return;
+        bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
+        if (!BandGo(khz, cat)) return;
         if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, SplitTxKHz)) SplitRitOff();
         Remember(_w.FreqKHz);
-        bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
         if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
         // col CAT la ricorda FrequencyChanged quando la radio ci è arrivata: se la rifiuta, lo schermo torna indietro e non si ricorda
@@ -1208,10 +1212,10 @@ public sealed partial class AppServices : IDisposable
             {
                 // FSK: ritardo RTTY tra PTT e primo carattere (la radio trasmette il mark a riposo), poi si torna a quello del CW
                 var ptt = _ptt;
-                if (ptt != null) ptt.LeadMs = Math.Clamp(_s.RttyLeadMs, 0, 2000);
+                if (ptt != null) ptt.LeadMs = RttyLead;
                 if (gen != Volatile.Read(ref _txGen)) return;   // ESC mentre si aspettava il permesso
                 try { if (!await tx.Follow(_fsk.SendAsync(payload)).ConfigureAwait(false) && gen == Volatile.Read(ref _txGen)) tx.Fail("il keyer FSK non ha trasmesso"); }
-                finally { if (ptt != null) ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); }
+                finally { if (ptt != null) ptt.LeadMs = PttTimes.Lead; }
                 return;
             }
             if (_s.RttyTx != "afsk")
@@ -1240,7 +1244,7 @@ public sealed partial class AppServices : IDisposable
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             { Ui(() => _w.Toast("Libreria RTTY (yartty) non trovata")); tx.Fail("libreria RTTY non trovata"); return; }
             // AFSK: l'eco segue i tempi della trasmissione (ritardi del PTT, nota del mark, 7,5 bit per carattere)
-            var echo = EchoByTimeAsync(payload, _s.PttLeadMs + Math.Clamp(_s.RttyLeadMs, 0, 2000) + 100, 7.5 / 45.45, gen);
+            var echo = EchoByTimeAsync(payload, PttTimes.Lead + Math.Clamp(_s.RttyLeadMs, 0, 2000) + 100, 7.5 / 45.45, gen);
             async Task EchoAfter(Task before, string p) { await before.ConfigureAwait(false); await EchoByTimeAsync(p, Math.Clamp(_s.RttyLeadMs, 0, 2000) + 50, 7.5 / 45.45, gen).ConfigureAwait(false); }
             await PlayWithPtt(head, rate, gen, () =>
             {
@@ -1287,6 +1291,8 @@ public sealed partial class AppServices : IDisposable
 
     async Task PlayTurn(float[] samples, int rate, Func<(float[] s, int rate)?>? next, CancellationTokenSource cts, Func<bool> Stopped, Action? started)
     {
+        // col TCI il PTT lo chiude la radio: il tempo per il preamplificatore sul palo è silenzio davanti al messaggio
+        if (_s.TxAudioTci && PttFloor > 0) samples = VoiceChain.PrependSilence(samples, rate, PttFloor);
         if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped, started).ConfigureAwait(false); return; }
         try
         {
@@ -1533,7 +1539,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 // ritardo PTT → voce: la parte che il PTT non ha già atteso
-                int lead = Math.Clamp(_s.VoiceLeadMs, 0, 300) - (_s.TxAudioTci || _ptt == null ? 0 : _s.PttLeadMs);
+                int lead = Math.Clamp(_s.VoiceLeadMs, 0, 300) - (_s.TxAudioTci || _ptt == null ? 0 : PttTimes.Lead);
                 await PlayWithPtt(VoiceChain.PrependSilence(first.s, first.rate, lead), first.rate, gen, () =>
                 {
                     while (gen == Volatile.Read(ref _txGen) && _voiceQ.Next() is { } q)
@@ -2059,46 +2065,20 @@ public sealed partial class AppServices : IDisposable
     {
         var s = _w.Session;
         if (s == null || m.DxCall.Length < 3 || _w.Refused()) return;
-        var mode = m.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI };
-        var khz = m.TxFrequencyHz / 1000.0;
-        var q = new Qso
-        {
-            TimeUtc = m.TimeOff == default ? DateTime.UtcNow : m.TimeOff, FreqKHz = khz, Band = Band.FromKHz(khz)?.Name ?? _w.CurrentBand,
-            Mode = mode, Call = m.DxCall.ToUpperInvariant(), Operator = m.OperatorCall.Length > 0 && !_s.OwnCalls ? m.OperatorCall : _s.Station.Call,
-            SentRst = m.ReportSent, RcvdRst = m.ReportReceived, Comment = "da " + m.Id,
-        };
-        q.SentNr = s.NextSerial(q.Band);
-        if (m.ExchangeSent.Length > 0) q.SentExch = m.ExchangeSent.ToUpperInvariant();
-        else
-        {
-            // il rapporto inviato è quello di WSJT-X (es. -10), non 599: così le righe del Cabrillo tornano
-            var spec = s.Engine.SentExchange(q.SentNr, mode).Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
-            if (spec.Count > 0 && spec[0] is "599" or "59" && m.ReportSent.Length > 0) spec[0] = m.ReportSent;
-            q.SentExch = string.Join(" ", spec);
-        }
-        var tokens = new Queue<string>(m.ExchangeReceived.Split(' ', StringSplitOptions.RemoveEmptyEntries));
-        var fields = s.Engine.FieldsFor(q.Call);
-        var grid = m.DxGrid.Trim().ToUpperInvariant();
-        var rcvd = new List<string>();
-        foreach (var f in fields)
-        {
-            if (f.Kind == "rst") { rcvd.Add(m.ReportReceived); if (tokens.Count > 0 && tokens.Peek() == m.ReportReceived) tokens.Dequeue(); }
-            else if (f.Kind is "locator" or "locator4")
-            {
-                // dallo scambio se c'è un locatore, altrimenti dal locatore che WSJT-X ha decodificato (DxGrid)
-                var loc = tokens.Count > 0 && YaContest.Core.Geo.Locator.IsValid(tokens.Peek()) ? tokens.Dequeue().ToUpperInvariant() : grid;
-                if (f.Kind == "locator4" && loc.Length > 4) loc = loc[..4];
-                rcvd.Add(YaContest.Core.Geo.Locator.IsValid(loc) ? loc : "");
-            }
-            else
-            {
-                var tok = tokens.Count > 0 ? tokens.Dequeue().ToUpperInvariant() : "";
-                rcvd.Add(tok);
-            }
-        }
-        q.RcvdExch = rcvd.ToArray();
+        // WSJT-X può non sapere del transverter: se dà la IF della banda di adesso si registra la frequenza vera
+        var khz = BandSetup.Real(_s.BandRows, _s.BandNow, m.TxFrequencyHz / 1000.0);
+        var q = WsjtxContest.Build(m, s.Engine, khz, _w.CurrentBand, _s.OperatorNow, s.NextSerial);
+        if (_s.OwnCalls) q.Operator = _s.Station.Call;   // ognuno col suo nominativo: è di chi opera adesso qui
         // lo stesso QSO può arrivare due volte (QSOLogged e LoggedADIF, o dopo un riavvio)
         if (s.Log.Any(x => x.Call == q.Call && x.Band == q.Band && x.Mode == q.Mode && Math.Abs((x.TimeUtc - q.TimeUtc).TotalSeconds) < 90)) return;
+        // il contest non prevede questo modo: nel log non entra, senza numero né doppio
+        if (WsjtxContest.Refused(s.Engine, q, m.Mode) is { } why)
+        {
+            var text = WsjtxContest.RefusedText(q, m.Mode, m.Id, why);
+            Diagnostics.Trace(LogTopic.Net | LogTopic.Contest, "WSJT-X", text);
+            if (!_w.RefusedInRuleBar(q, m.Id)) _w.Toast(text);
+            return;
+        }
         var added = s.Add(q);
         OnQsoLogged(added);
         _w.Toast($"Registrato da {m.Id}: {q.Call}");
@@ -2195,7 +2175,8 @@ public sealed partial class AppServices : IDisposable
             if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
-            link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
+            link.CqPreempted += who => Ui(() => PreemptCq(link, who));
+            link.StatusReceived += st => Ui(() => OnPeerStatus(link, st));
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => NetMessage(link, m));
             link.ClockSample += PeerClockSample;
@@ -2256,10 +2237,10 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Prenota dal master il prossimo progressivo; null se il master non risponde.</summary>
     public Task<int?> ReserveSerialAsync(string band) => _link?.RequestSerialAsync(band) ?? Task.FromResult<int?>(null);
 
-    /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
     public static bool InBeaconSegment(double rfKHz) => YaContest.Core.Contest.BeaconSpots.InSegment(rfKHz);
 
+    /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
     {
@@ -2281,10 +2262,17 @@ public sealed partial class AppServices : IDisposable
             tx?.Fail("la frequenza è nel segmento dei beacon");
             return false;
         }
+        if (_rig != null && BandTxProblem is { } xv)
+        {
+            Ui(() => _w.Toast("Trasmissione bloccata: " + xv + BandTableHint));
+            tx?.Fail("la frequenza della radio col transverter è impossibile");
+            return false;
+        }
+        ApplyPttTimes();
         // amplificatore: banda ammessa? (STBY confermato, blocco o avviso secondo le impostazioni)
         if (_ampGuard is { } g)
         {
-            var (ok, msg) = await g.BeforeTransmitAsync(RigToIf(_w.FreqKHz)).ConfigureAwait(false);
+            var (ok, msg) = await g.BeforeTransmitAsync(_w.FreqKHz).ConfigureAwait(false);
             if (msg.Length > 0) Ui(() => _w.Toast(msg));
             if (!ok) { tx?.Fail(msg.Length > 0 ? msg : "fermata dall'amplificatore"); return false; }
         }
@@ -2298,7 +2286,8 @@ public sealed partial class AppServices : IDisposable
         try { d = await AskTxAsync(l, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false); }
         catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
-        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); tx?.Fail(d.Reason); return false; }
+        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); bool cq = TxIsCq == true; Ui(() => { if (!cq || !_w.CqDenied(d.By)) _w.Toast(d.Reason); }); tx?.Fail(d.Reason); return false; }
+        if (TxIsCq == false) Ui(SendStatus);   // «in QSO» agli altri subito, non al prossimo secondo
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
     }

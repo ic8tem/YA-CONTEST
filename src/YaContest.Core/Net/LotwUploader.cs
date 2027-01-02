@@ -63,12 +63,13 @@ public static class LotwUploader
         void F(string n, string v) { if (v.Length > 0) sb.Append('<').Append(n).Append(':').Append(v.Length.ToString(CultureInfo.InvariantCulture)).Append('>').Append(v).Append(' '); }
         foreach (var q in qsos.OrderBy(q => q.TimeUtc))
         {
-            var (mode, sub) = AdifWriter.AdifMode(q.Mode);
+            var (mode, sub) = q.Mode == Mode.DIGI ? AdifWriter.AdifMode(q) : AdifWriter.AdifMode(q.Mode);
             F("CALL", q.Call.ToUpperInvariant());
             F("QSO_DATE", q.TimeUtc.ToString("yyyyMMdd", CultureInfo.InvariantCulture)); F("TIME_ON", q.TimeUtc.ToString("HHmmss", CultureInfo.InvariantCulture));
             F("BAND", AdifWriter.AdifBand(q.Band.Length > 0 ? q.Band : Band.FromKHz(q.FreqKHz)?.Name ?? ""));
             if (q.FreqKHz > 0) F("FREQ", (q.FreqKHz / 1000).ToString("0.000###", CultureInfo.InvariantCulture));
             F("MODE", mode); F("SUBMODE", sub);
+            if (q.PropMode is { } prop and not "SAT") F("PROP_MODE", prop);   // col satellite LoTW vuole anche quale
             F("STATION_CALLSIGN", (q.Station.Length > 0 ? q.Station : myCall).ToUpperInvariant());
             sb.Append("<EOR>\r\n");
         }

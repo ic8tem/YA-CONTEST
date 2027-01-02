@@ -33,6 +33,7 @@ public sealed class StationBar : Border
     readonly ComboBox _which = new() { FontSize = 12, MinHeight = 24, Padding = new Thickness(6, 1), VerticalAlignment = VerticalAlignment.Center };
     readonly TextBox _deg = new() { Width = 52, MinHeight = 24, FontSize = 12, Padding = new Thickness(4, 2), Watermark = "gradi", VerticalAlignment = VerticalAlignment.Center, FontFamily = Ui.Mono };
     readonly List<Chip> _chips = new();
+    readonly Button _listen = Small("");   // IC-9700: il SUB
     readonly TextBlock _hint = Ui.Text("", 12, true, "YaMult2");
     readonly Button _hintGo = Small("Gira");
     double? _hintAz;
@@ -52,6 +53,9 @@ public sealed class StationBar : Border
         Child = _wrap; IsVisible = false; BorderThickness = new Thickness(0, 0, 0, 1);
         this.Res(BackgroundProperty, "YaStrip"); this.Res(BorderBrushProperty, "YaBorder");
 
+        _listen.Margin = new Thickness(0, 2, 14, 2);
+        ToolTip.SetTip(_listen, "Sulla radio è scelto il SUB: log, numeri e rotore restano sul MAIN, da dove si trasmette. Clic: scambia MAIN e SUB");
+        _listen.Click += (_, _) => { _svc?.SwapMainSub(); _w.FocusCall(); };
         _remote.Children.Add(_remoteName); _remote.Children.Add(_atu); _remote.Children.Add(_fil); _remote.Children.Add(_swr);
         _atu.Click += (_, _) =>
         {
@@ -144,6 +148,7 @@ public sealed class StationBar : Border
         _wrap.Children.Clear(); _chips.Clear();
         _client = _svc?.RemoteClient;
         if (_client != null) _wrap.Children.Add(_remote);
+        if (_svc?.ListenText is { Length: > 0 } lt) { _listen.Content = lt + "  ⇄"; _wrap.Children.Add(_listen); }
         var units = _s.RotorPanelOn && _svc != null ? _svc.Rotors.Units : Array.Empty<RotorUnit>();
         if (units.Count > 0)
         {
@@ -162,6 +167,14 @@ public sealed class StationBar : Border
         _tour.IsVisible = at != null;
         if (at is int b) { _tourBack.Content = $"Torna a {b}°"; _tourBack.IsVisible = _svc?.TourIsBack == false; }
         IsVisible = _wrap.Children.Count > 1 || at != null;
+    }
+
+    /// <summary>Il SUB è comparso, sparito o ha cambiato frequenza.</summary>
+    public void ListenChanged()
+    {
+        var t = _svc?.ListenText ?? "";
+        if (_wrap.Children.Contains(_listen) != t.Length > 0) { Rebuild(); Refresh(); }
+        else if (t.Length > 0) _listen.Content = t + "  ⇄";
     }
 
     void FillWhich()

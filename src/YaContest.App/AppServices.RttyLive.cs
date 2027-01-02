@@ -76,7 +76,7 @@ public sealed partial class AppServices
             if (_fsk is { } fsk)
             {
                 var ptt = _ptt;
-                if (ptt != null) ptt.LeadMs = Math.Clamp(_s.RttyLeadMs, 0, 2000);
+                if (ptt != null) ptt.LeadMs = RttyLead;
                 fsk.Hold = true;
                 try
                 {
@@ -85,7 +85,7 @@ public sealed partial class AppServices
                     fsk.Hold = false;
                     if (sent != null) await sent.ConfigureAwait(false);
                 }
-                finally { fsk.Hold = false; if (ptt != null) ptt.LeadMs = Math.Clamp(_s.PttLeadMs, 0, 1000); }
+                finally { fsk.Hold = false; if (ptt != null) ptt.LeadMs = PttTimes.Lead; }
                 return;
             }
             const int rate = 48000;

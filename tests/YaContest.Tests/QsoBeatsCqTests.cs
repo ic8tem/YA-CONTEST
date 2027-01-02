@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Un operatore con due PC: il messaggio di un QSO interrompe il CQ dell'altra radio, e dietro un altro QSO aspetta.
+// Il messaggio di un QSO interrompe il CQ dell'altra radio; con un operatore solo dietro un altro QSO aspetta, con più operatori
+// il CQ automatico aspetta che il QSO dell'altra postazione sia finito.
 using System.Collections.Concurrent;
 using System.Net;
 using Xunit;
@@ -56,16 +57,94 @@ public class QsoBeatsCqTests
     }
 
     [Fact]
-    public void OldVersionsAndMultiOperator_AsBefore()
+    public void OldVersions_AsBefore()
     {
         var (i, stops) = New(One);
         i.Request(Req("A", "20", null));
         Assert.True(i.Request(Req("B", "40", false)).Wait);        // la versione vecchia non si può fermare, ma la sua fine sì che si aspetta
         Assert.False(i.Request(Req("B", "40", null)).Wait);        // TUNE, o richiesta di una versione vecchia
-        var (m, s2) = New(One with { SingleOperator = false });
-        m.Request(Req("A", "20", true));
-        Assert.False(m.Request(Req("B", "40", false)).Wait);
-        Assert.Empty(stops); Assert.Empty(s2);
+        Assert.Empty(stops);
+    }
+
+    [Fact]
+    public void MultiOperator_TheQsoStopsTheCq_ButDoesNotQueueBehindAQso()
+    {
+        foreach (var rules in new[] { One with { SingleOperator = false }, InterlockPresets.Unlimited })
+        {
+            var (m, stops) = New(rules);
+            m.Request(Req("A", "2", true));
+            var d = m.Request(Req("B", "2", false));
+            Assert.True(d.Wait); Assert.Equal(new[] { "A<B" }, stops);
+            Assert.Null(TxBan.From(rules, d, "2", Mode.SSB));          // niente «TX VIETATO» per un CQ che lascia il posto
+            Assert.False(m.Request(Req("B", "2", true)).Wait);         // CQ contro CQ: come prima
+            m.Release("A"); m.Request(Req("A", "2", false));
+            d = m.Request(Req("B", "2", false));
+            Assert.False(d.Allowed); Assert.False(d.Wait);
+            Assert.NotNull(TxBan.From(rules, d, "2", Mode.SSB));
+            Assert.Single(stops);
+        }
+    }
+
+    [Fact]
+    public void QsoTrack_FromTheFirstMessageToTheEmptyField()
+    {
+        var q = new QsoTrack();
+        Assert.Equal("", q.Update(T0, "IK8ABC", 144250, false));               // scritto ma non ancora chiamato
+        Assert.Equal("", q.Update(T0, "IK", 144250, true));
+        Assert.Equal("IK8ABC", q.Update(T0, "IK8ABC", 144250, true));
+        Assert.Equal("IK8ABD", q.Update(T0.AddSeconds(20), "IK8ABD", 144250.2, false));   // ascolta; nominativo corretto
+        Assert.Equal("", q.Update(T0.AddSeconds(21), "", 144250, true));        // registrato: il TU finale non è più «in QSO»
+        Assert.Equal("", q.Update(T0.AddSeconds(22), "IK8ABD", 144250, false));
+        q.Update(T0.AddSeconds(30), "DL1ABC", 144250, true);
+        Assert.Equal("", q.Update(T0.AddSeconds(31), "OK1ABC", 144280, false)); // passato a un altro spot
+        q.Update(T0.AddSeconds(40), "DL1ABC", 144250, true);
+        Assert.Equal("DL1ABC", q.Update(T0.AddSeconds(85), "DL1ABC", 144250, false));
+        Assert.Equal("", q.Update(T0.AddSeconds(86), "DL1ABC", 144250, false)); // nominativo dimenticato nel campo
+    }
+
+    [Fact]
+    public void AutoCq_WaitsForTheOthersQso_OnTheSameSignalOnly()
+    {
+        StationStatus St(string st, string band, string qso, Mode m = Mode.SSB) => new() { Station = st, Band = band, QsoCall = qso, Mode = m };
+        (string, string)? W(InterlockRules r, StationStatus[] peers, params TxLease[] air) => CqTurn.WaitsFor(r, "A", "2", 1, Mode.SSB, peers, air, T0);
+        TxLease Air(string st, string band, bool? cq) => new(st, band, 1, TxRole.Run, T0, T0.AddSeconds(15), Mode.SSB, cq);
+        var u = InterlockPresets.Unlimited;
+        Assert.Equal(("B", "DL1ABC"), W(u, new[] { St("A", "2", "IK8XYZ"), St("B", "2", "DL1ABC") }));
+        Assert.Null(W(u, new[] { St("A", "2", "IK8XYZ"), St("B", "2", ""), St("C", "70cm", "DL1ABC") }));
+        Assert.Null(W(u with { SignalPerMode = true }, new[] { St("B", "2", "DL1ABC", Mode.CW) }));       // un segnale per modo: non si disturbano
+        Assert.Null(W(One, new[] { St("B", "2", "DL1ABC") }));                                             // un operatore solo: decide lui
+        Assert.Equal(("B", ""), W(u, Array.Empty<StationStatus>(), Air("B", "2", false)));                 // il TU finale, a campo già vuoto
+        Assert.Null(W(u, Array.Empty<StationStatus>(), Air("B", "2", true), Air("A", "2", false)));        // un altro CQ, o la propria trasmissione
+        Assert.Null(W(u, Array.Empty<StationStatus>(), Air("B", "70cm", false)));
+        Assert.Equal(("B", ""), W(One with { SingleOperator = false }, Array.Empty<StationStatus>(), Air("B", "70cm", false)));   // un segnale in tutto
+    }
+
+    /// <summary>Lo stato «in QSO» arrivato dalla rete ferma il CQ automatico, e a campo vuoto lo lascia ripartire.</summary>
+    [Fact]
+    public async Task MultiOperator_OverTheNetwork()
+    {
+        PeerLink NewLink(string st, int port) => new(new PeerLinkOptions
+        { Station = st, IsMaster = port == 0, Port = port, MasterHost = "127.0.0.1", BindAddress = IPAddress.Loopback, Rules = InterlockPresets.Unlimited });
+        async Task<bool> Until(Func<bool> f) { for (int n = 0; n < 500 && !f(); n++) await Task.Delay(10); return f(); }
+        using var m = NewLink("A", 0); m.Start();
+        using var c = NewLink("B", m.Port); var stops = new ConcurrentQueue<string>(); c.CqPreempted += stops.Enqueue; c.Start();
+        Assert.True(await Until(() => c.IsConnected));
+        foreach (var (qso, cq) in new[] { (m, c), (c, m) })
+        {
+            Assert.Null(cq.CqWaitsFor("2", 1, Mode.SSB));
+            qso.UpdateStatus(new StationStatus { Band = "2", Mode = Mode.SSB, QsoCall = "DL1ABC" });
+            Assert.True(await Until(() => cq.CqWaitsFor("2", 1, Mode.SSB)?.Call == "DL1ABC"));
+            Assert.Null(cq.CqWaitsFor("70cm", 1, Mode.SSB));
+            qso.UpdateStatus(new StationStatus { Band = "2", Mode = Mode.SSB });
+            Assert.True(await Until(() => cq.CqWaitsFor("2", 1, Mode.SSB) == null));
+        }
+        Assert.True((await c.RequestTransmitAsync("2", mode: Mode.SSB, cq: true)).Allowed);
+        Assert.True(c.CallingCq);
+        Assert.True((await m.RequestTransmitAsync("2", mode: Mode.SSB, cq: false)).Wait);
+        Assert.True(await Until(() => stops.Count == 1));
+        c.ReleaseTransmit();
+        Assert.True(await Until(() => !m.OthersOnAir));
+        Assert.True((await m.RequestTransmitAsync("2", mode: Mode.SSB, cq: false)).Allowed);
     }
 
     /// <summary>Via rete, nei due versi: il CQ riceve l'ordine una volta, e non lo riceve se intanto è diventato un messaggio di QSO.</summary>

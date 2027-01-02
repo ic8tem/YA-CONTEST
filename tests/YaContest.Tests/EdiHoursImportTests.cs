@@ -258,7 +258,7 @@ public class EdiHoursImportTests
         var e = Eng(d, "01"); e.Score(theirs); Eng(d, "01").Score(r.New);
         Assert.Equal(theirs[1].Points, n.Points);
         // rifatto sul log unito: niente di nuovo
-        Assert.Empty(EdiImport.NotNear(log.Concat(r.New).ToList(), r.New));
+        Assert.Empty(EdiImport.NotNear(Def("ROMAGNAVHF"), log.Concat(r.New).ToList(), r.New));
     }
 
     [Fact] public void Importa_AvvisaSeEUnAltroLog()

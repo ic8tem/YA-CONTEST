@@ -13,6 +13,7 @@ namespace YaContest.App;
 public sealed class MacroCheckWindow : Window
 {
     readonly Settings _s;
+    readonly bool _askLoc;
     readonly Func<Mode, string, string> _expand;
     readonly Func<Mode, string> _exchange;
     readonly Dictionary<string, TextBox> _t = new();
@@ -24,10 +25,11 @@ public sealed class MacroCheckWindow : Window
     public string? WantAll { get; private set; }
 
     /// <param name="modes">Gruppi del contest: CW, SSB, RTTY.</param>
+    /// <param name="askLoc">Contest col locatore, con «Manca un pezzo» acceso: anche il messaggio «LOC?» dell'ESM.</param>
     /// <param name="expand">Il messaggio come va in onda, con un nominativo di esempio e il numero 1.</param>
-    public MacroCheckWindow(Settings s, string contest, IReadOnlyList<string> modes, string current, Func<Mode, string, string> expand, Func<Mode, string> exchange)
+    public MacroCheckWindow(Settings s, string contest, IReadOnlyList<string> modes, string current, bool askLoc, Func<Mode, string, string> expand, Func<Mode, string> exchange)
     {
-        _s = s; _expand = expand; _exchange = exchange;
+        _s = s; _askLoc = askLoc; _expand = expand; _exchange = exchange;
         Title = "Controlla i messaggi"; Width = 900; Height = 700; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var head = new StackPanel { Spacing = 4, Margin = new Thickness(16, 14, 16, 4) };
@@ -60,6 +62,17 @@ public sealed class MacroCheckWindow : Window
         Recheck();
     }
 
+    /// <summary>F1–F12, e in fondo «LOC?» (messaggio interno, senza tasto) dove serve.</summary>
+    IEnumerable<(int Key, int Row)> Keys() => Enumerable.Range(1, 12).Select(i => (i, i)).Concat(_askLoc ? new[] { (EsmFlow.LocKey, 13) } : Array.Empty<(int, int)>());
+    const string LocHint = "Con ESM, mentre chiami CQ, Invio lo manda quando manca solo il locatore";
+
+    static Control KeyName(int key)
+    {
+        var t = Ui.Text(key == EsmFlow.LocKey ? "ESM" : $"F{key}", 13, true);
+        if (key == EsmFlow.LocKey) ToolTip.SetTip(t, LocHint);
+        return t;
+    }
+
     static string Say(MacroProblem p) => p switch
     {
         MacroProblem.CqEmpty => "F1 è vuoto: il CQ non parte",
@@ -89,20 +102,21 @@ public sealed class MacroCheckWindow : Window
         var mode = group == "CW" ? Mode.CW : Mode.RTTY;
         var g = Table("40,90,1.1*,1.3*");
         Put(g, 0, 2, Ui.Text("Come è scritto", 12, true)); Put(g, 0, 3, Ui.Text("Come va in onda", 12, true));
-        for (int i = 1; i <= 12; i++)
+        foreach (var (i, row) in Keys())
         {
             int key = i; var id = $"{group}.F{i}";
             var tb = _t[id] = new TextBox { Text = _s.Macros.GetValueOrDefault(id) ?? "", FontFamily = Ui.Mono };
             var air = Ui.Text("", 14); air.FontFamily = Ui.Mono; air.TextWrapping = TextWrapping.Wrap;
             var why = Ui.Text("", 12, true, "YaMult1"); why.TextWrapping = TextWrapping.Wrap;
             var cell = new StackPanel(); cell.Children.Add(air); cell.Children.Add(why);
-            Put(g, i, 0, Ui.Text($"F{i}", 13, true)); Put(g, i, 1, Ui.Text(group == "RTTY" && i == 10 ? "QTC" : _s.Voice.GetValueOrDefault($"F{i}")?.Label ?? "", 12, false, "YaMuted"));
-            Put(g, i, 2, tb); Put(g, i, 3, cell);
+            Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(group == "RTTY" && i == 10 ? "QTC" : _s.Voice.GetValueOrDefault($"F{i}")?.Label ?? "", 12, false, "YaMuted"));
+            Put(g, row, 2, tb); Put(g, row, 3, cell);
             MacroProblem Look()
             {
                 air.Text = _expand(mode, tb.Text ?? "").Replace("{CR}", " ").Trim();
                 // {SPOT}, {WIPE} e {LOG} da soli fanno qualcosa nel programma, ma non si sente niente
                 if (air.Text.Length == 0 && !string.IsNullOrWhiteSpace(tb.Text)) air.Text = "—";
+                if (key == EsmFlow.LocKey && air.Text.Length == 0) air.Text = "vuoto: al suo posto parte AGN";
                 var p = MacroCheck.Text(key, tb.Text, _s.Station.Call, _exchange(mode));
                 why.Text = Say(p); why.IsVisible = p != MacroProblem.None; return p;
             }
@@ -121,23 +135,23 @@ public sealed class MacroCheckWindow : Window
         var g = Table("40,110,1.4*,Auto,1.2*");
         Put(g, 0, 2, Ui.Text("File WAV", 12, true));
         int none = 0;
-        for (int i = 1; i <= 12; i++)
+        foreach (var (i, row) in Keys())
         {
             var v = _s.Voice.GetValueOrDefault($"F{i}") ?? new VoiceMessage();
             var file = v.WavPath.Trim();
-            Put(g, i, 0, Ui.Text($"F{i}", 13, true)); Put(g, i, 1, Ui.Text(v.Label, 12));
-            var name = Ui.Text(file.Length > 0 ? Path.GetFileName(file) : v.Composed ? "voce composta" : "—", 13, false, file.Length > 0 || v.Composed ? "YaText" : "YaMuted");
-            name.TextTrimming = TextTrimming.CharacterEllipsis; Put(g, i, 2, name);
+            Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(v.Label, 12));
+            var name = Ui.Text(file.Length > 0 ? Path.GetFileName(file) : v.Composed ? "voce composta" : i == EsmFlow.LocKey ? "— (lo chiedi tu a voce)" : "—", 13, false, file.Length > 0 || v.Composed ? "YaText" : "YaMuted");
+            name.TextTrimming = TextTrimming.CharacterEllipsis; Put(g, row, 2, name);
             var p = MacroCheck.Voice(file, f => File.Exists(Settings.WavFile(f)));
             if (file.Length > 0 && p == MacroProblem.None)
             {
                 var play = new Button { Content = "▶" };
                 ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT");
                 play.Click += (_, _) => { try { AppServices.PreviewVoice(file, _s.VoiceVolume, _s.VoiceFilter, _s.VoiceCompDb); } catch (Exception ex) { ToolTip.SetTip(play, "Ascolto non riuscito: " + ex.Message); } };
-                Put(g, i, 3, play);
+                Put(g, row, 3, play);
             }
-            if (file.Length == 0 && !v.Composed) none++;
-            if (p != MacroProblem.None) { var w = Ui.Text(Say(p), 12, true, "YaMult1"); w.TextWrapping = TextWrapping.Wrap; Put(g, i, 4, w); _checks.Add(("SSB", () => p)); }
+            if (i <= 12 && file.Length == 0 && !v.Composed) none++;
+            if (p != MacroProblem.None) { var w = Ui.Text(Say(p), 12, true, "YaMult1"); w.TextWrapping = TextWrapping.Wrap; Put(g, row, 4, w); _checks.Add(("SSB", () => p)); }
         }
         var sp = new StackPanel(); sp.Children.Add(g);
         if (none == 12) { var n = Ui.Text("Nessun messaggio registrato: in fonia parli tu al microfono. I file si scelgono in «Tutte le macro…».", 12); n.Margin = new Thickness(16, 2); n.TextWrapping = TextWrapping.Wrap; sp.Children.Add(n); }

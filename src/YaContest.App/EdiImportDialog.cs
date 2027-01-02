@@ -49,7 +49,7 @@ public sealed partial class AppServices
             s = again;   // il log si è riaperto col nuovo operatore
         }
         var g = s.Engine.Group;
-        var add = EdiImport.NotNear(s.Log, r.New, g == null ? null : g.Of);
+        var add = EdiImport.NotNear(s.Def, s.Log, r.New, g == null ? null : g.Of);
         s.AddRange(add);
         foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }
         _w.Toast($"Importati {add.Count} QSO da {file}. «Annulla l'ultima modifica» li toglie tutti insieme");

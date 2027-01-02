@@ -64,7 +64,7 @@ public static class ContestRounds
     static int Back(ContestDefinition def) => (int)Math.Ceiling(Of(def).Max(r => r.Start.TotalHours + r.DurationHours) / 24) - 1;
 
     /// <summary>Tornate che cominciano in un giorno su una banda: quelle con la data scritta vincono su quelle generiche.</summary>
-    static IEnumerable<RoundPeriod> Starting(ContestDefinition def, DateOnly d, string? band)
+    internal static IEnumerable<RoundPeriod> Starting(ContestDefinition def, DateOnly d, string? band)
     {
         var l = Of(def).Where(r => (band == null || r.HasBand(band)) && r.Fits(d)).ToList();
         return (l.Any(r => r.Dates.Count > 0) ? l.Where(r => r.Dates.Count > 0) : l).Select(r => r.On(d));

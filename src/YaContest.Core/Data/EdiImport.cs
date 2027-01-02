@@ -40,7 +40,7 @@ public sealed class EdiImport
         var his = own ? engine.Alone(new StationInfo { Call = f.Call, Locator = f.Me.Locator }) : engine;   // lo scambio inviato è il suo
         foreach (var q in all) { Fit(his, q); if (own) q.Operator = f.Call.ToUpperInvariant(); else if (ops.Count == 1) q.Operator = ops[0]; }
         bool isNew = own && !(engine.Group?.Calls ?? new[] { owner }).Contains(f.Call, StringComparer.OrdinalIgnoreCase);
-        var add = NotNear(log, all, own ? q => q.Operator.Length > 0 ? q.Operator : owner : null);
+        var add = NotNear(def, log, all, own ? q => q.Operator.Length > 0 ? q.Operator : owner : null);
         var r = new EdiImport { Call = f.Call, Contest = f.ContestName, Band = all.FirstOrDefault()?.Band ?? "", New = add, Present = all.Count - add.Count, Errors = f.Qsos.Count - all.Count, NewOperator = isNew ? f.Call.ToUpperInvariant() : "", Locator = Six(f.Me.Locator).ToUpperInvariant() };
         r.Warnings.AddRange(f.Errors);
         if (all.Count == 0) { r.Warnings.Add("Nel file non c'è nessun QSO."); return r; }
@@ -62,9 +62,11 @@ public sealed class EdiImport
 
     /// <summary>I QSO del file che nel log non ci sono; ognuno di quelli del log ne copre uno solo, il più vicino in orario.</summary>
     /// <param name="op">Di chi è il QSO, dove ogni operatore ha i suoi; null = il log è uno solo.</param>
-    public static List<Qso> NotNear(IReadOnlyList<Qso> log, IReadOnlyList<Qso> incoming, Func<Qso, string>? op = null)
+    public static List<Qso> NotNear(ContestDefinition def, IReadOnlyList<Qso> log, IReadOnlyList<Qso> incoming, Func<Qso, string>? op = null)
     {
-        (string, string, string) Key(Qso q) => (q.Call.Trim().ToUpperInvariant(), q.Band.ToUpperInvariant(), op?.Invoke(q).ToUpperInvariant() ?? "");
+        // dove la stessa stazione si rifà in un altro modo, in CW e in fonia sono due QSO (i digitali insieme: il file EDI non dice quale)
+        bool byMode = def.Dupe is "mode" or "bandmode" or "bandExactMode";
+        (string, string, string, string) Key(Qso q) => (q.Call.Trim().ToUpperInvariant(), q.Band.ToUpperInvariant(), op?.Invoke(q).ToUpperInvariant() ?? "", byMode ? ScoringEngine.ModeGroup(q.Mode) : "");
         var have = log.ToLookup(Key);
         var pairs = incoming.SelectMany(q => have[Key(q)].Select(h => (New: q, Old: h, D: (q.TimeUtc - h.TimeUtc).Duration()))).Where(x => x.D <= TimeSpan.FromMinutes(NearMinutes)).OrderBy(x => x.D).ToList();
         var cmp = ReferenceEqualityComparer.Instance; var used = new HashSet<object>(cmp); var skip = new HashSet<object>(cmp);

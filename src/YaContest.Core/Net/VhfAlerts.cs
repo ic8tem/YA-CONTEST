@@ -10,15 +10,15 @@ namespace YaContest.Core.Net;
 /// <summary>Una voce dell'elenco degli avvisi.</summary>
 public sealed class VhfLinkAlert
 {
-    public const string Sked = "sked", Message = "msg", ChatLost = "chat", Clash = "clash";
+    public const string Sked = "sked", Message = "msg", ChatLost = "chat", Clash = "clash", Plane = "plane";
     [JsonPropertyName("id")] public string Id { get; set; } = "";
-    /// <summary>"sked", "msg" (messaggio diretto a me), "chat" (collegamento caduto) o "clash" (due sked troppo vicini: Call è quello da spostare).</summary>
+    /// <summary>"sked", "msg" (messaggio diretto a me), "chat" (collegamento caduto), "clash" (due sked troppo vicini: Call è quello da spostare) o "plane" (riflesso di un aereo verso Call).</summary>
     [JsonPropertyName("kind")] public string Kind { get; set; } = "";
     [JsonPropertyName("call")] public string Call { get; set; } = "";
     [JsonPropertyName("loc")] public string Loc { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
     [JsonPropertyName("mode")] public string Mode { get; set; } = "";
-    /// <summary>Ora dello sked, del messaggio o della caduta.</summary>
+    /// <summary>Ora dello sked, del messaggio, della caduta o del riflesso.</summary>
     [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
     [JsonPropertyName("text")] public string Text { get; set; } = "";
     /// <summary>«Vai» gira anche il rotore (scelta nel riquadro degli sked).</summary>
@@ -33,6 +33,11 @@ public sealed class VhfLinkAlert
         if (Kind == Message) return $"✉ {Call} ti ha scritto ({TimeUtc:HH:mm}): {Text}";
         if (Kind == ChatLost) return $"⚠ La chat ON4KST è caduta alle {TimeUtc:HH:mm} UTC";
         if (Kind == Clash) return $"⚠ Sked a meno di 5 minuti: {Text}";
+        if (Kind == Plane)
+        {
+            int s = (int)Math.Ceiling((TimeUtc - now).TotalSeconds);
+            return $"✈ {(s > 0 ? $"Fra {s} s" : "ADESSO")}: riflesso verso {Call} · {TimeUtc:HH:mm:ss} UTC · {Text}";
+        }
         var who = Call + (FreqKHz > 0 ? " · " + (FreqKHz / 1000).ToString("0.000", CultureInfo.InvariantCulture) + " MHz" : "") + (Mode.Length > 0 ? " " + Mode : "")
             + (Loc.Length > 0 ? " · " + Loc : "") + $" · {TimeUtc:HH:mm} UTC";
         var left = (TimeUtc - now).TotalSeconds;
@@ -102,6 +107,9 @@ public sealed class VhfAlerts
     readonly Dictionary<string, DateTime> _answered = new(StringComparer.OrdinalIgnoreCase);
     VhfLinkAlert? _chat;
 
+    /// <summary>Riflesso in arrivo verso la stazione scelta; lo mette e lo toglie il modulo.</summary>
+    public VhfLinkAlert? Plane { get; set; }
+
     static string Base(string call) => call.Trim().ToUpperInvariant().Split('/').OrderByDescending(p => p.Length).First();
 
     /// <summary>
@@ -162,7 +170,7 @@ public sealed class VhfAlerts
         return book.Items.FirstOrDefault(x => x.Id == id) is { Open: true } s ? (s.Call, book.RetryText(s, now)) : null;
     }
 
-    /// <summary>Avvisi aperti: prima gli sked per ora, poi la chat caduta, poi chi mi ha scritto.</summary>
+    /// <summary>Avvisi aperti: prima gli sked per ora, poi il riflesso di un aereo (dura un minuto), la chat caduta, chi mi ha scritto.</summary>
     /// <param name="clashAt">Ora a cui cercare gli sked troppo vicini; null = non si cercano.</param>
     public List<VhfLinkAlert> List(SkedBook book, bool rotate, Func<string, string> locOf, DateTime? clashAt = null)
     {
@@ -170,6 +178,7 @@ public sealed class VhfAlerts
         {
             Id = s.Id, Kind = VhfLinkAlert.Sked, Call = s.Call, Loc = s.Locator.Length > 0 ? s.Locator : locOf(s.Call), FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Rotate = rotate, Retry = s.Missed,
         }).ToList();
+        if (Plane != null) l.Insert(l.FindIndex(x => x.Retry) is >= 0 and var i ? i : l.Count, Plane);   // prima degli sked andati a vuoto, che aspettano
         if (_chat != null) l.Add(_chat);
         l.AddRange(_msgs.OrderBy(x => x.TimeUtc));   // chi ha scritto aspetta: prima degli sked da spostare
         if (clashAt is { } now)

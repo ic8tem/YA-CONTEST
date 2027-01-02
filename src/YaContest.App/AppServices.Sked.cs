@@ -25,7 +25,7 @@ public sealed partial class AppServices
     /// <summary>Si può mettere nei campi la stazione chiesta dal modulo VHF: non in trasmissione, e non sopra un QSO completo (il secondo comando va).</summary>
     bool MayTakeFromVhf(string call, double khz)
     {
-        if (Transmitting) return RefuseVhf("In trasmissione: comando non eseguito, ripetilo quando hai finito");
+        if (Transmitting || RadioOnAir) return RefuseVhf("In trasmissione: comando non eseguito, ripetilo quando hai finito");
         if (call.Length < 3 || EntryLine.SameStation(_w.EntryCall, call) || _w.MayLeaveQso(call + "@" + Math.Round(khz).ToString(CultureInfo.InvariantCulture))) return true;
         return RefuseVhf($"QSO con {_w.EntryCall} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo");
     }

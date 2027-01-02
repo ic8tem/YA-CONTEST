@@ -181,20 +181,23 @@ public sealed class EdiPackageWindow : Window
 
         _errors.IsVisible = p.NotCounted > 0;
         _errors.Text = p.NotCounted == 1 ? "1 QSO segnato «Non contare» esce come ERROR: 0 punti, restano ora e numero inviato." : $"{p.NotCounted} QSO segnati «Non contare» escono come ERROR: 0 punti, restano ora e numero inviato.";
-        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline);
-
+        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline, p.SendBy.Count > 0);
         // riepilogo per banda
         _summary.Children.Clear(); _summary.RowDefinitions.Clear(); _summary.ColumnDefinitions.Clear();
         string[] heads = { "Banda", "File", "QSO", "Doppi", "Punti", "Punteggio", "ODX", "Sezione", "Categoria", "Errori", "Avvisi" };
+        // la scadenza di ogni banda sta accanto al nome della banda, dove si vede anche nella finestra stretta
+        int by0 = p.SendBy.Count > 0 ? 1 : 0;
+        if (by0 > 0) heads = heads.Take(1).Append("Entro il").Concat(heads.Skip(1)).ToArray();
         foreach (var _ in heads) _summary.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        void Cell(int r, int c, string t, bool bold = false, IBrush? fg = null)
+        void Cell(int r, int c, string t, bool bold = false, IBrush? fg = null) => Put(r, c == 0 ? 0 : c + by0, t, bold, fg);
+        void Put(int r, int c, string t, bool bold = false, IBrush? fg = null)
         {
             var tb = Ui.Text(t, 12, bold); tb.Margin = new Thickness(0, 1, 16, 1);
             if (fg != null) tb.Foreground = fg;
             Grid.SetRow(tb, r); Grid.SetColumn(tb, c); _summary.Children.Add(tb);
         }
         _summary.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        for (int c = 0; c < heads.Length; c++) Cell(0, c, heads[c], true);
+        for (int c = 0; c < heads.Length; c++) Put(0, c, heads[c], true);
         int row = 1;
         foreach (var s in p.Summaries)
         {
@@ -202,10 +205,12 @@ public sealed class EdiPackageWindow : Window
             Cell(row, 0, s.PBand); Cell(row, 1, p.FileNames.GetValueOrDefault(s.Band, "")); Cell(row, 2, s.Qsos.ToString()); Cell(row, 3, s.Dupes.ToString());
             Cell(row, 4, s.Points.ToString("N0")); Cell(row, 5, s.ClaimedScore.ToString("N0"));
             Cell(row, 6, s.OdxKm > 0 ? $"{s.OdxCall} {s.OdxWwl} {s.OdxKm} km" : "");
-            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7); _summary.Children.Add(box); }
+            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7 + by0); _summary.Children.Add(box); }
             else Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null);
             Cell(row, 8, p.Category);
             Cell(row, 9, s.Errors.ToString(), s.Errors > 0, s.Errors > 0 ? ErrBrush : null); Cell(row, 10, s.Warnings.ToString());
+            if (p.SendBy.TryGetValue(s.Band, out var by) && by != default)
+                Put(row, 1, by.Deadline is DateTime d ? d.ToString("dd/MM/yyyy") + (by.Robot is DateOnly r && r != DateOnly.FromDateTime(d) ? $" (sito {r:dd/MM})" : "") : $"{by.Robot:dd/MM/yyyy}", true, by.Deadline < DateTime.UtcNow ? ErrBrush : null);
             row++;
         }
 

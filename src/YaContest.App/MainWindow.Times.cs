@@ -18,7 +18,7 @@ public partial class MainWindow
     public void TimesTick()
     {
         var now = DateTime.UtcNow;
-        if (Services?.Transmitting == true) _pauseGuard.OnAir(now);
+        if (Services is { } sv && (sv.Transmitting || sv.RadioOnAir)) _pauseGuard.OnAir(now);
         ShowEnd(now);
         if (_lineInfo.IsVisible != _s.FreeEntry) ShowLine();   // opzione cambiata
         if (!ReferenceEquals(_todoDrawn, _s.UnfinishedList ? _session?.Unfinished : null)) ShowTodo();   // aperto un altro log

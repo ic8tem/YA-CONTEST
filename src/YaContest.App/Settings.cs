@@ -78,6 +78,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool EsmAskMissing { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
+    /// <summary>Contest a tappe o a serate: all'avvio un log nuovo se la tappa di quello aperto è finita e ne comincia un'altra.</summary>
+    public bool NewLogPerStage { get; set; } = true;
+    /// <summary>Ultima volta che un log è stato aperto a mano (File › Apri log).</summary>
+    public DateTime? LogByHandUtc { get; set; }
     public int RunSerial { get; set; } = 1;
     /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da ContestCategory.Parse.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
@@ -137,6 +141,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool VerboseSpotsAdded { get; set; }
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
+    /// <summary>Chiedere alla radio, col CAT, se sta trasmettendo (PTT a mano, pedale, VOX).</summary>
+    public bool ReadRadioTx { get; set; } = true;
+    /// <summary>IC-9700: log, numeri e rotore sul MAIN anche quando sulla radio è scelto il SUB.</summary>
+    public bool FollowMain { get; set; } = true;
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
     public int RttyLeadMs { get; set; } = 150;       // ritardo tra PTT e primo carattere RTTY (ms): AFSK con la nota del mark
     public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)
@@ -198,6 +206,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool TxBlockBeacons { get; set; } = true;
     public bool RigXvtrOn { get; set; }
     public double RigXvtrLoMHz { get; set; } = 116;
+    /// <summary>Tabella per banda: transverter, amplificatore, potenza, tempi del PTT. Null = il transverter unico di prima non si è potuto legare a una banda.</summary>
+    public List<BandRow>? BandRows { get; set; }
+    /// <summary>Banda vera su cui si lavora: dice quale riga della tabella vale (28 MHz possono essere i 10 metri o i 144 col transverter).</summary>
+    public string BandNow { get; set; } = "";
+    /// <summary>Ritardo minimo del PTT col preamplificatore sul palo (ms).</summary>
+    public int PreampMinMs { get; set; } = 200;
     public bool RigXvtrInverted { get; set; }
     public bool SdrXvtrOn { get; set; }
     /// <summary>L'SDR è collegato sulla IF del transverter della radio: si sintonizza su RF − oscillatore come la radio (vale se l'SDR non ha un suo transverter).</summary>
@@ -325,6 +339,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public int DenoiseBufferMs { get; set; } = 30;
     /// <summary>Registratore: un file audio per ogni QSO, nella cartella del log. Spento di serie (occupa spazio).</summary>
     public bool RecOn { get; set; }
+    /// <summary>Ultimi 30 secondi ricevuti, tenuti solo in memoria: Alt+Y li riascolta, Alt+Maiusc+Y li salva. Spenti di serie.</summary>
+    public bool HeardOn { get; set; }
     public int RecBeforeS { get; set; } = 10;
     public int RecAfterS { get; set; } = 15;
     /// <summary>Spazio massimo per ogni log: oltre, si tolgono le registrazioni più vecchie.</summary>
@@ -502,6 +518,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public double NetWinW { get; set; } = 680;
     public double NetWinH { get; set; } = 320;
     public bool NetDownBar { get; set; } = true;           // striscia «Rete caduta dalle…» col pulsante «Diventa principale»
+    public bool CqYields { get; set; } = true;             // il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda e poi riprende
     public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 
     // Macro: chiave "CW.F1" → testo
@@ -625,6 +642,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
         PanelFonts ??= new();
         // 0.9.2: da un rotore solo a una lista
+        // dal transverter unico alla tabella per banda: diventa la riga della sua banda
+        if (BandRows == null && (!RigXvtrOn || BandSetup.Convert(RigXvtrLoMHz, RigXvtrInverted) != null))
+        {
+            BandRows = new();
+            if (RigXvtrOn && BandSetup.Convert(RigXvtrLoMHz, RigXvtrInverted) is { } row) { BandRows.Add(row); BandNow = row.Band; }
+        }
         Rotors ??= YaContest.Radio.Rotators.RotorConfig.FromSingle(RotorType, RotorHamlibModel, RotorPort, RotorHost, RotorMaxAzimuth);
         // 0.9.5: rotazione automatica per gruppo di bande; chi l'aveva accesa la ritrova da 50 MHz in su, non in HF
         var was = RotorAuto ? YaContest.Radio.Rotators.RotorAutoMode.Always : YaContest.Radio.Rotators.RotorAutoMode.Never;

@@ -16,7 +16,6 @@ public sealed partial class AppServices
     DiversityCombiner? _div;
     readonly Queue<float> _sdrOnly = new();
 
-    Transverter RigXvtr => new(_s.RigXvtrOn, _s.RigXvtrLoMHz * 1e6, _s.RigXvtrInverted);
     // l'SDR dietro il transverter della radio (sulla sua IF) fa la stessa sottrazione: niente 144350 sull'SDR, ma RF − oscillatore
     Transverter SdrXvtr => SdrOnIfTap ? RigXvtr : _s.SdrXvtrOn ? new(true, _s.SdrXvtrLoMHz * 1e6, _s.SdrXvtrInverted)
                          : _s.SdrXvtrSameAsRig ? RigXvtr : Transverter.None;

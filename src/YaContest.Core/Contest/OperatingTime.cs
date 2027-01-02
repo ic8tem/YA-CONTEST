@@ -112,9 +112,34 @@ public sealed class TimeLimits
         if (ovl == null && cat?.CountFirstHours != null) { l.CountFirst = true; l.MaxOffPeriods ??= l.MaxOperatingPeriods - 1; l.Bands = ContestRounds.BandsOf(cat); }
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc);
         l.StartIsSure = l.StartTimeOfDay != null || SureFromWhen(def.When, l.DurationHours);
+        if (l.StartTimeOfDay == null) l._when = def.When;
         l.StartTimeOfDay ??= StartFromWhen(def.When);
-        if (ContestRounds.Any(def)) SetRound(l, round != null ? new() { round } : ContestRounds.Of(def, cat), round != null);
+        if (ContestRounds.Any(def)) SetRound(l, l._rounds = round != null ? new() { round } : ContestRounds.Of(def, cat), round != null);
+        l._def = def;
         return l;
+    }
+
+    ContestDefinition? _def;
+    List<ContestRound>? _rounds;
+    string? _when;
+
+    /// <summary>
+    /// Inizi possibili in quel giorno (l'ora può cambiare con la tappa, la stagione o l'ora legale): è la strada di tutti quelli che
+    /// ragionano sul giorno e non su una banda. Prima le tornate della definizione; senza tornate l'ora scritta nella definizione, poi
+    /// quella del testo «when» per quel giorno, poi la prima del testo.
+    /// </summary>
+    public IReadOnlyList<DateTime> StartsOn(DateOnly day)
+    {
+        if (_rounds != null) return ContestStages.OfDay(_def!, _rounds, day).Select(s => s.Start).ToList();
+        if (_when != null && ContestStages.StartsOn(_when, DurationHours, day) is { Count: > 0 } l) return l;
+        return StartTimeOfDay is TimeSpan tod ? new[] { DateTime.SpecifyKind(day.ToDateTime(TimeOnly.MinValue), DateTimeKind.Utc) + tod } : Array.Empty<DateTime>();
+    }
+
+    /// <summary>L'ultimo inizio possibile fino a <paramref name="utc"/> compreso.</summary>
+    public DateTime? LastStart(DateTime utc)
+    {
+        var d = DateOnly.FromDateTime(utc);
+        return Enumerable.Range(-2, 3).SelectMany(k => StartsOn(d.AddDays(k))).Where(s => s <= utc).Cast<DateTime?>().Max();
     }
 
     /// <summary>Orario delle tornate: senza sapere quale, vale solo ciò che hanno in comune e che non dipende da date di un anno solo.</summary>
@@ -163,14 +188,12 @@ public sealed class TimeLimits
     public DateTime GuessStart(DateTime? firstActivityUtc, DateTime nowUtc)
     {
         var refT = firstActivityUtc ?? nowUtc;
-        if (StartTimeOfDay is not TimeSpan tod)
+        if (LastStart(refT) is not DateTime cand)
             return new DateTime(refT.Year, refT.Month, refT.Day, refT.Hour, 0, 0, DateTimeKind.Utc);
-        var cand = new DateTime(refT.Year, refT.Month, refT.Day, 0, 0, 0, DateTimeKind.Utc) + tod;
-        if (cand > refT) cand = cand.AddDays(-1);
-        if (firstActivityUtc == null && (cand.AddDays(1) - nowUtc).TotalHours < 3) cand = cand.AddDays(1);
+        var day = DateOnly.FromDateTime(refT);
+        if (StartsOn(day).Concat(StartsOn(day.AddDays(1))).Where(s => s > refT).Cast<DateTime?>().Min() is not DateTime next) return cand;
         // un QSO di pochi minuti prima dell'ora d'inizio (orologio avanti) non deve spostare il contest al giorno prima
-        if (firstActivityUtc != null && (cand.AddDays(1) - firstActivityUtc.Value).TotalMinutes <= 10) cand = cand.AddDays(1);
-        return cand;
+        return (next - refT).TotalMinutes < (firstActivityUtc == null ? 180 : 10.0001) ? next : cand;
     }
 
     /// <summary>Riassunto in italiano, una riga per regola.</summary>

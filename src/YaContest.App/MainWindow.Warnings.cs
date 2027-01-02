@@ -45,7 +45,7 @@ public partial class MainWindow
     {
         _ruleText.TextWrapping = TextWrapping.Wrap;
         _ruleBar.Child = _ruleText; _ruleBar.Res(Border.BorderBrushProperty, "YaMult");
-        ToolTip.SetTip(_ruleBar, "Dal regolamento di questo contest, per la banda e il modo della radio. È solo un avviso: il QSO si registra lo stesso");
+        ToolTip.SetTip(_ruleBar, "Dal regolamento di questo contest, per la banda e il modo della radio. È solo un avviso: il QSO si registra lo stesso. Quelli di WSJT-X in un modo non ammesso invece non entrano nel log");
         return _ruleBar;
     }
 
@@ -55,7 +55,19 @@ public partial class MainWindow
     {
         var t = RuleNow() is { } r ? $"⚠ {BandTimes.Name(CurrentBand)} {_mode}: {r}" : _s.RuleBanner && _session is { } s && OwnCallRuleNow(s) is { } own ? "⚠ " + own : null;
         _ruleBar.IsVisible = t != null;
-        if (t != null) _ruleText.Text = t;
+        var n = _ruleNote;
+        if (t != null) _ruleText.Text = t + (RuleNow() != null && n.Band == CurrentBand && n.Mode == _mode && DateTime.UtcNow < n.Until ? " · " + n.Text : "");
+    }
+
+    (string Text, string Band, Mode Mode, DateTime Until) _ruleNote;
+
+    /// <summary>QSO di WSJT-X non entrato nel log. Se la riga sotto i campi dice già che il modo non è ammesso lo si aggiunge lì: mai due avvisi.</summary>
+    public bool RefusedInRuleBar(Qso q, string from)
+    {
+        if (q.Band != CurrentBand || q.Mode != _mode || RuleNow() == null) return false;
+        _ruleNote = ($"{q.Call} non registrato, resta nel log di {from}", q.Band, q.Mode, DateTime.UtcNow.AddSeconds(20));
+        ShowRule(); Avalonia.Threading.DispatcherTimer.RunOnce(ShowRule, TimeSpan.FromSeconds(20.5));
+        return true;
     }
 
     // ------------------------------------------------------------------ fine della gara

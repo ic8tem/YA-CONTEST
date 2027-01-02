@@ -214,7 +214,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
-    readonly CheckBox _score, _catCheck, _remind;
+    readonly CheckBox _score, _catCheck, _remind, _perStage;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -333,6 +333,8 @@ public sealed class ContestHeaderDialog : FormDialog
         foreach (var cb in new[] { _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime, _cEdi }) if (cb != null) cb.SelectionChanged += (_, _) => PowerNote();
         _remind = Row("Promemoria d'invio", new CheckBox { IsChecked = s.LogReminder, Content = "All'avvio ricordami i log ancora da mandare" },
             "Vale per tutti i contest: dopo la gara, finché non segni «Log inviato», all'avvio compaiono la scadenza e il tempo che resta.");
+        _perStage = Row("Contest a tappe", new CheckBox { IsChecked = s.NewLogPerStage, Content = "All'avvio apri un log nuovo se ne comincia un'altra" },
+            "Vale per tutti i contest a tappe o a serate: solo all'avvio, e solo se la tappa del log aperto è finita e un'altra è in corso o comincia entro 6 ore. Il log di prima resta intatto.");
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _score = Row("Invia il punteggio", new CheckBox
@@ -362,7 +364,7 @@ public sealed class ContestHeaderDialog : FormDialog
 
     protected override void Apply()
     {
-        var h = _s.HeaderFor(_id);
+        var h = _s.HeaderFor(_id); string oldSection = h.EdiSection, oldOperators = h.Operators;
         static string Up(TextBox t) => (t.Text ?? "").Trim().ToUpperInvariant();
         h.Call = Up(_hCall); h.Locator = Up(_hLoc); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
         h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
@@ -376,9 +378,9 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
-        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true;
+        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true; _s.NewLogPerStage = _perStage.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
-        if (_start) h.OnAir = "";   // un log nuovo lo comincia il titolare
+        h.DropBandChoices(_start, oldSection, oldOperators);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
     }
@@ -393,17 +395,18 @@ public sealed partial class RadioDialog : FormDialog
     static readonly Dictionary<string, string> CwPacings = new() { ["auto"] = "automatico (secondo la radio)", ["letters"] = "lettera per lettera", ["words"] = "a parole intere" };
     readonly ComboBox _cwPacing;
     readonly CheckBox _verbose;
+    readonly CheckBox _readTx, _followMain;
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
     static readonly Dictionary<string, string> IncompleteModes = new() { ["warn"] = "Avvisa che il QSO non è valido", ["save"] = "Salva e consuma il numero" };
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
-    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn;
+    readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn, _heardOn;
     readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
-    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
+    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
     static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceTci] = "TCI (SunSDR e compatibili)", [Settings.PanSourceExtIo] = "ExtIO (DLL di Winrad/HDSDR, solo Windows)", [Settings.PanSourceRig] = "Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)",
@@ -413,7 +416,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _yaePort; readonly TextBox _ftPath;
     readonly NumericUpDown _tciRx; readonly ComboBox _tciRate; readonly TextBox _extDll; readonly CheckBox _extGui, _skimRy, _skimSc;
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn, _skimAuto; readonly NumericUpDown _skimCh, _skimSnr;
-    readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
+    readonly NumericUpDown _sdrGr, _sdrLna, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
     {
@@ -479,6 +482,10 @@ public sealed partial class RadioDialog : FormDialog
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
         _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
+        _readTx = Row("Trasmissione letta dalla radio", new CheckBox { IsChecked = s.ReadRadioTx, Content = "chiedi alla radio se sta trasmettendo" },
+            "Vale con la radio via CAT: se premi il PTT del microfono o il pedale si fermano il giro d'ascolto e la rotazione automatica, e un clic su uno spot non sposta la radio. Se la radio non lo dice il programma smette di chiederlo. Spegnilo se la radio risulta sempre in trasmissione.");
+        _followMain = Row("IC-9700: MAIN e SUB", new CheckBox { IsChecked = s.FollowMain, Content = "log, numeri e rotore sempre sul MAIN" },
+            "Il SUB si vede accanto come «ascolto»: un clic li scambia. Spento: il programma segue il ricevitore scelto sulla radio.");
         _txMax = Row("Tempo massimo di trasmissione (s)", Num(s.TxMaxSeconds, 0, 3600), "Ferma messaggi e PTT comandati dal programma se restano in aria più a lungo; avvisa 10 s prima. Riparte a ogni messaggio e a ogni carattere scritto in diretta. 0 = nessun limite; sotto i 15 vale 15. Non tocca il microfono né il tasto della radio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
@@ -584,9 +591,9 @@ public sealed partial class RadioDialog : FormDialog
         _skimSnr = Row("SNR minimo dello skimmer (dB)", Num(s.SkimmerMinSnrDb, 4, 30), "Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
         Section("Transverter");
         _txBeacons = Row("Beacon", new CheckBox { IsChecked = s.TxBlockBeacons, Content = "niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)" }, "Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.");
-        _rigXvtr = Row("Sulla radio", new CheckBox { IsChecked = s.RigXvtrOn, Content = "la radio lavora sulla frequenza intermedia" }, "Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
-        _rigXvtrLo = Row("Oscillatore della radio (MHz)", new NumericUpDown { Value = (decimal)s.RigXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
-        _rigXvtrInv = Row("", new CheckBox { IsChecked = s.RigXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
+        var bandBtn = new Button { Content = "Tabella per banda…", HorizontalAlignment = HorizontalAlignment.Left };
+        bandBtn.Click += async (_, _) => { if (await new BandTableDialog(s).ShowDialog<bool>(this)) w.Services?.Restart(); };
+        Row("Transverter, ampli e PTT", bandBtn, "Per ogni banda: radio diretta o col transverter e il suo oscillatore, amplificatore sì o no, potenza massima, ritardo e coda del PTT, preamplificatore sul palo. Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
         _sdrSameXvtr = Row("SDR sulla IF della radio", new CheckBox { IsChecked = s.SdrXvtrSameAsRig, Content = "l'SDR usa il transverter della radio (RF − oscillatore)" }, "Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 116 MHz → l'SDR va a 28,350 MHz. Vale se sotto non è attivo un transverter dell'SDR.");
         _sdrXvtr = Row("Sull'SDR", new CheckBox { IsChecked = s.SdrXvtrOn, Content = "l'SDR riceve dietro un suo transverter" });
         _sdrXvtrLo = Row("Oscillatore dell'SDR (MHz)", new NumericUpDown { Value = (decimal)s.SdrXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
@@ -611,6 +618,8 @@ public sealed partial class RadioDialog : FormDialog
         _nrMix = Row("Miscela (% di audio ripulito)", Num(s.DenoiseMix, 0, 100),
             "100 = solo audio ripulito (rumore tra le parole −20…−25 dB, ma con segnali deboli si perde voce); 70 (consigliato) = rumore −10 dB senza perdere comprensibilità; 50 = −6 dB.");
         _nrBuf = Row("Riserva audio (ms)", Num(s.DenoiseBufferMs, 20, 300), "Più alta = meno buchi nell'audio ma più ritardo. 30 ms va bene quasi sempre.");
+        _heardOn = Row("Riascolto degli ultimi 30 secondi", new CheckBox { IsChecked = s.HeardOn, Content = "tiene in memoria gli ultimi 30 secondi ricevuti, da riascoltare" },
+            "Alt+Y li riascolta sulle cuffie del PC (ripremuto, smette), Alt+Maiusc+Y li salva in un file. In memoria, circa 0,5 MB: sul disco non va niente finché non salvi. Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). Con una trasmissione si ferma da solo.");
         _recOn = Row("Registratore dei QSO", new CheckBox { IsChecked = s.RecOn, Content = "salva l'audio di ogni QSO, da riascoltare dal log" },
             "Prende l'audio dall'ingresso qui sopra (o dall'audio di rete della radio). I file WAV stanno in una cartella accanto al log, circa 0,4 MB per QSO. Ctrl+tasto destro sul QSO nel log: Riascolta questo QSO.");
         _recBef = Row("Da quanti secondi prima", Num(s.RecBeforeS, 1, 120), "Secondi di audio prima della registrazione del QSO nel log.");
@@ -781,6 +790,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.AmpOutOfBand = AmpActions.FirstOrDefault(a => a.Label == _ampAction.SelectedItem as string).Key ?? "stby";
         ApplySo2r();
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
+        _s.ReadRadioTx = _readTx.IsChecked == true; _s.FollowMain = _followMain.IsChecked == true;
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwCatPacing = CwPacings.FirstOrDefault(kv => kv.Value == _cwPacing.SelectedItem as string).Key ?? "auto"; _s.VerboseLog = _verbose.IsChecked == true;
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";
@@ -809,11 +819,10 @@ public sealed partial class RadioDialog : FormDialog
         _s.YaesuScopePort = _yaePort.SelectedItem as string ?? ""; _s.Ft4222Path = (_ftPath.Text ?? "").Trim().Trim('"');
         _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
         _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerAuto = _skimAuto.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
-        _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);
-        _s.RecOn = _recOn.IsChecked == true; _s.RecBeforeS = (int)(_recBef.Value ?? 10); _s.RecAfterS = (int)(_recAft.Value ?? 15); _s.RecMaxGB = (double)(_recGb.Value ?? 2);
+        _s.HeardOn = _heardOn.IsChecked == true; _s.RecOn = _recOn.IsChecked == true; _s.RecBeforeS = (int)(_recBef.Value ?? 10); _s.RecAfterS = (int)(_recAft.Value ?? 15); _s.RecMaxGB = (double)(_recGb.Value ?? 2);
         _s.DenoiseOutDevice = _nrOut.SelectedItem as string is { } nro && nro != "predefinito" ? nro : "";
         _s.Save();
     }
@@ -882,7 +891,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1053,6 +1062,8 @@ public sealed class NetworkDialog : FormDialog
             "Solo sulle secondarie, quando la postazione principale non risponde. Le altre trovano da sole quella nuova, se sono nella stessa rete locale.");
         _moBan = Row("TX VIETATO", new CheckBox { IsChecked = s.TxBanBanner, Content = "Riquadro rosso sopra il log quando la regola vieta di trasmettere" },
             "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
+        _moYield = Row("CQ automatico e QSO degli altri", new CheckBox { IsChecked = s.CqYields, Content = "Il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda" },
+            "Il QSO vince sul CQ: quello in aria si ferma, la riga della trasmissione dice chi si aspetta, e riprende da solo. Il QSO dell'altra postazione vale finché ha il nominativo nel campo, e per 45 secondi dall'ultima trasmissione. Con un operatore solo su due PC il CQ si ferma comunque e lo riprendi tu.");
     }
     protected override void Apply()
     {
@@ -1079,7 +1090,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
-        _s.TxBanBanner = _moBan.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
+        _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();
     }
 }
@@ -1524,6 +1535,7 @@ public sealed class HelpDialog : Window
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
         ("Esc", "ferma la trasmissione (anche TUNE e CQ automatico)"),
+        ("Alt+Y / Alt+Maiusc+Y", "riascolta gli ultimi 30 secondi ricevuti (ripremuto, smette) / li salva in un file; si accende in Impostazioni › Radio, keyer e audio"),
         ("Ctrl+T", "tune (solo CW)"),
         ("PagSu / PagGiù", "velocità CW +2 / −2 WPM (col mouse: − e + accanto a TUNE, o la rotella)"),
         ("Alt+F9 / Alt+F10", "velocità CW −2 / +2 WPM"),

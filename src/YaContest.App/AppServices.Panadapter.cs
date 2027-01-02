@@ -115,7 +115,7 @@ public sealed partial class AppServices
     public bool SetSplitTx(double rfKHz)
     {
         if (!RigReady) { _w.Toast("Split: radio non collegata"); return false; }
-        if (_rig!.Ptt) { _w.Toast("Split: non durante la trasmissione"); return false; }
+        if (_rig!.Ptt || RadioOnAir) { _w.Toast("Split: non durante la trasmissione"); return false; }
         if (_s.TxBlockBeacons && InBeaconSegment(rfKHz))
         {
             _w.Toast($"Split rifiutato: {rfKHz / 1000:0.000} MHz è nel segmento dei beacon (si ascolta, non si trasmette)");
@@ -131,7 +131,7 @@ public sealed partial class AppServices
     public void SplitOff()
     {
         if (!RigReady) return;
-        if (_rig!.Ptt) { _w.Toast("Split: non durante la trasmissione"); return; }
+        if (_rig!.Ptt || RadioOnAir) { _w.Toast("Split: non durante la trasmissione"); return; }
         _ = Run(() => _rig!.SetSplitAsync(false));
         _w.Toast("Split spento");
     }

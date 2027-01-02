@@ -68,14 +68,22 @@ public static class ContestNow
         if (def.IsStationLog || lim.DurationHours <= 0) return false;
         bool In(DateTime start) => nowUtc >= start && nowUtc < start.AddHours(lim.DurationHours);
         if (startOverrideUtc is DateTime o) return In(o);
-        if (lim.StartTimeOfDay is not TimeSpan tod) return false;
         for (int back = (int)Math.Ceiling(lim.DurationHours / 24); back >= 0; back--)
         {
             ContestDate d;
             try { d = ContestDates.Next(def, DateOnly.FromDateTime(nowUtc.AddDays(-back))); } catch (ArgumentException) { return false; }
-            if (d.Kind is DateKind.Published or DateKind.Computed && In(d.Start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + tod)) return true;
+            if (d.Kind is DateKind.Published or DateKind.Computed && lim.StartsOn(d.Start).Any(In)) return true;
         }
         return false;
+    }
+
+    /// <summary>Limiti, inizio e QSO della gara di adesso, per contare ore e pause; null se non è in corso. Nei contest a tornate la durata e
+    /// i QSO sono quelli della tornata, non di tutto il log.</summary>
+    public static (TimeLimits Limits, DateTime Start, IReadOnlyList<Qso> Qsos)? Piece(ContestDefinition def, string category, IReadOnlyList<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
+    {
+        if (Period(def, category, log, nowUtc, startOverrideUtc) is not { } p) return null;
+        if (startOverrideUtc == null && ContestRounds.Any(def) && ContestRounds.Split(def, category, log).FirstOrDefault(x => x.Start == p.Start) is { Limits: not null } r) return (r.Limits, p.Start, r.Qsos);
+        return (TimeLimits.For(def, category), p.Start, log);
     }
 
     /// <summary>
@@ -89,14 +97,14 @@ public static class ContestNow
         if (startOverrideUtc == null && ContestRounds.Any(def))
             return (ContestRounds.Played(def, log).Select(x => x.Period).LastOrDefault(x => x.Has(nowUtc)) ?? ContestRounds.Now(def, nowUtc)) is { } r ? (r.Start, r.End) : null;
         var lim = TimeLimits.For(def, category);
-        if (startOverrideUtc == null && lim.StartTimeOfDay is TimeSpan tod)
+        if (startOverrideUtc == null && lim.StartTimeOfDay != null)
         {
             ContestDate d = default;
             try { d = ContestDates.Next(def, DateOnly.FromDateTime(nowUtc)); } catch (ArgumentException) { }
             if (d.Kind is DateKind.Published or DateKind.Computed)
             {
-                var start = d.Start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + tod;
-                if (start > nowUtc && start - nowUtc <= TimeSpan.FromHours(24)) return null;
+                var starts = lim.StartsOn(d.Start);
+                if (starts.Count > 0 && starts[0] is var start && start > nowUtc && start - nowUtc <= TimeSpan.FromHours(24)) return null;
             }
         }
         // senza durata o ora d'inizio nella definizione: dal primo QSO, come in Ore di attività (Ctrl+O)

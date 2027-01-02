@@ -81,6 +81,9 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _recStatus = Ui.Text("", 12, true, "YaDupe", true);
     /// <summary>Segno del registratore nella barra in basso ("" = spento).</summary>
     public void SetRecStatus(string text, string? tip) { _recStatus.Text = text; ToolTip.SetTip(_recStatus, tip); }
+    readonly TextBlock _heardStatus = Ui.Text("", 12, true, "YaBarAccent", true);
+    /// <summary>Riascolto degli ultimi 30 secondi nella barra in basso ("" = spento): clic = riascolta o ferma, tasto destro = salva.</summary>
+    public void SetHeardStatus(string text) { if (_heardStatus.Text != text) _heardStatus.Text = text; }
     readonly TextBlock _nrStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     readonly TextBlock _filterStatus = Ui.Text("", 12, false, "YaBarMuted", true);
     /// <summary>Radio remota (IP-TRX-CTRL): «Remoto: banda larga» / «Remoto: solo comandi e audio» (vuota senza).</summary>
@@ -152,7 +155,7 @@ public sealed partial class MainWindow : Window
             }
             if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1" && Screens.ScreenFromWindow(this) is { } ts)
             { var wa = ts.WorkingArea.Size.ToSize(ts.Scaling); Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
-            OpenContest(_s.LastContest, _s.LastLogFile);
+            if (OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
@@ -306,7 +309,10 @@ public sealed partial class MainWindow : Window
         var stL = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
         stL.Children.Add(_ampStatus);
         stL.Children.Add(_filterStatus);
-        stL.Children.Add(_nrStatus); stL.Children.Add(_recStatus);
+        stL.Children.Add(_nrStatus); stL.Children.Add(_recStatus); stL.Children.Add(_heardStatus);
+        _heardStatus.Background = Brushes.Transparent; _heardStatus.Cursor = new Cursor(StandardCursorType.Hand);
+        ToolTip.SetTip(_heardStatus, "Ultimi 30 secondi ricevuti: clic o Alt+Y per riascoltarli (ancora per fermare), tasto destro o Alt+Maiusc+Y per salvarli in un file");
+        _heardStatus.PointerPressed += (_, e) => { if (e.GetCurrentPoint(_heardStatus).Properties.IsRightButtonPressed) Services?.SaveHeard(); else Services?.ReplayHeard(); };
         stL.Children.Add(_remoteStatus);
         _filterStatus.PointerPressed += (_, _) => Services?.ToggleRigFilter();
         _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
@@ -445,7 +451,7 @@ public sealed partial class MainWindow : Window
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             Item("Operatori, ognuno col suo nominativo…", () => OpenGroup()),
             LanguageMenu(),
-            GuideToggleItem(),
+            GuideToggleItem(), NewsToggleItem(),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             StationBandsToggleItem(),
             VhfModuleToggleItem(),
@@ -471,6 +477,7 @@ public sealed partial class MainWindow : Window
             Item("Manuale in PDF (da stampare)", OpenManualPdf),
             Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
             Item("Verifica guidata delle impostazioni…", OpenGuide),
+            Item("Opzioni nuove di questa versione…", () => OpenGuide(true, null)),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             new Separator(),
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
@@ -914,6 +921,8 @@ public sealed partial class MainWindow : Window
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         if (!string.Equals(_s.LastLogFile, file, StringComparison.OrdinalIgnoreCase)) { _copyOn = false; _copyFrom = null; }   // lo stesso log riaperto (cty.dat nuovo, dati cambiati) tiene l'elenco
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
+        // OPON vale per il log in cui è stato scritto: in un altro si ricomincia dal nominativo della stazione
+        if (_s.CurrentOperator.Length > 0 && ContestStages.OtherLog(_s.LastLogFile, file)) { Toast($"Log cambiato: l'operatore non è più {_s.CurrentOperator} (OPON per indicarne uno)"); _s.CurrentOperator = ""; }
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
         if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(StationBands.First(def.Bands, ChosenBands)!) is { } nb)
@@ -979,7 +988,7 @@ public sealed partial class MainWindow : Window
         var groups = ContestModes().Select(m => m is Mode.CW ? "CW" : m is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : m is Mode.RTTY or Mode.PSK ? "RTTY" : "").Where(g => g.Length > 0).Distinct().ToList();
         if (groups.Count == 0) return;   // solo FT8 e simili: i messaggi li manda l'altro programma
         string Rst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
-        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
+        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), _s.EsmAskMissing && IsLocatorContest(s.Def), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
         await w.ShowDialog(this);
         GuideMacrosSaved();
         if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1).ShowDialog<bool>(this); GuideMacrosSaved(); }
@@ -1069,7 +1078,7 @@ public sealed partial class MainWindow : Window
         var ids = _defs.Select(d => d.Id).ToList();
         var id = ContestSession.ReadHeader(f) is { } h && ids.Contains(h.Contest) ? h.Contest : LogNames.ContestOf(f, ids);
         if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }
-        OpenContest(id, f);
+        OpenByHand(id, f);
     }
 
     public void RefreshAll()
@@ -2296,7 +2305,23 @@ public sealed partial class MainWindow : Window
     /// <summary>La radio si è spostata dalla frequenza del CQ automatico (in split conta quella di trasmissione); in trasmissione si guarda alla fine.</summary>
     bool CqMoved() => _cqLoop && Services?.Transmitting != true && CqMove.Moved(_cqKHz, TxKHz, _mode);
 
-    void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); }
+    void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); ShowCqWait(""); }
+
+    string _cqWhy = "";
+    /// <summary>La riga della trasmissione dice perché il CQ automatico non parte; un avviso passeggero le resta davanti, poi torna. Vuoto = non aspetta più.</summary>
+    void ShowCqWait(string why)
+    {
+        bool mine = string.IsNullOrEmpty(_txLine.Text) || _cqWhy.Length > 0 && _txLine.Text == Lang.T(_cqWhy);
+        if (why != _cqWhy || why.Length > 0 && string.IsNullOrEmpty(_txLine.Text)) { if (mine || why.Length > 0) _txLine.Text = why; }
+        _cqWhy = why;
+    }
+
+    /// <summary>CQ automatico a cui la rete ha negato il permesso: se c'è un QSO di un'altra postazione riprova da solo. Falso se non è il caso.</summary>
+    public bool CqDenied(string by)
+    {
+        if (!CqLoopOn || by.Length == 0 || Services?.CqWaitsQso() is not { } why) return false;
+        ShowCqWait(why); CqAgainIn(0.25); return true;
+    }
 
     /// <summary>CQ automatico acceso e in corso (anche nella pausa).</summary>
     public bool CqLoopOn => _rpt && _cqLoop;
@@ -2305,9 +2330,13 @@ public sealed partial class MainWindow : Window
     {
         Services?.NoteMacroEnd();
         if (Cq.Active != null) DispatcherTimer.RunOnce(RefreshRadio, TimeSpan.FromSeconds(1));   // VFO girato durante il messaggio
-        if (!_rpt || !_cqLoop) return;
+        if (_rpt && _cqLoop) CqAgainIn(Math.Clamp(_s.CqRepeatSeconds, 0.5, 60));
+    }
+
+    void CqAgainIn(double seconds)
+    {
         _rptTimer?.Stop();
-        _rptTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Math.Clamp(_s.CqRepeatSeconds, 0.5, 60)) };
+        _rptTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(seconds) };
         _rptTimer.Tick += (_, _) =>
         {
             _rptTimer?.Stop();
@@ -2315,8 +2344,9 @@ public sealed partial class MainWindow : Window
             // si ripete solo se si è ancora in RUN, col campo nominativo vuoto e senza un'altra macro nel frattempo
             if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text))
             {
-                if (Services?.CqWaitsRotor != true) { SendFKey(1, fromLoop: true); return; }
-                _txLine.Text = "CQ: aspetto che l'antenna arrivi"; _rptTimer!.Interval = TimeSpan.FromMilliseconds(250); _rptTimer.Start();
+                var why = Services?.CqWaitsRotor == true ? "CQ: aspetto che l'antenna arrivi" : Services?.CqWaitsQso();
+                if (why == null) { ShowCqWait(""); SendFKey(1, fromLoop: true); return; }
+                ShowCqWait(why); _rptTimer!.Interval = TimeSpan.FromMilliseconds(250); _rptTimer.Start();
             }
             else StopCqLoop();
         };
@@ -2339,6 +2369,10 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
+        if (!fromLoop && k == 1 && _rpt && _run && Services?.CqWaitsQso() is { } why)
+        {   // F1 accende il CQ automatico, che parte quando l'altra postazione ha finito
+            _cqLoop = true; _cqKHz = TxKHz; ShowCqWait(why); CqAgainIn(0.25); return null;
+        }
         bool isCq = k == 1 && (fromLoop || MacroSeries.F1CallsCq(_run, SpText(1)));
         if (!fromLoop && isCq) NoteCq();
         Services?.NoteMacro(isCq);

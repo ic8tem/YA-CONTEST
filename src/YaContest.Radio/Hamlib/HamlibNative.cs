@@ -29,6 +29,8 @@ public static class HamlibNative
     public const ulong RIG_FUNC_RIT = 1ul << 24, RIG_FUNC_XIT = 1ul << 31;
     public const int RIG_PTT_OFF = 0, RIG_PTT_ON = 1, RIG_SPLIT_OFF = 0, RIG_SPLIT_ON = 1;
     public const int RIG_PASSBAND_NORMAL = 0, RIG_PASSBAND_NOCHANGE = -1;
+    /// <summary>vfo_op_t: scambio dei due VFO (o ricevitori).</summary>
+    public const uint RIG_OP_XCHG = 1u << 1;
     public const int RIG_OK = 0;
 
     static readonly object Sync = new();
@@ -71,6 +73,8 @@ public static class HamlibNative
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SetRitFn(IntPtr rig, uint vfo, CLong rit);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetRitFn(IntPtr rig, uint vfo, out CLong rit);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SetFuncFn(IntPtr rig, uint vfo, ulong func, int status);
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetFuncFn(IntPtr rig, uint vfo, ulong func, out int status);
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate ulong ParseFuncFn([MarshalAs(UnmanagedType.LPStr)] string name);
     // rig_get_level(RIG*, vfo_t, setting_t (uint64), value_t*): value_t è un'unione (int/float/puntatori), 16 byte bastano
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int GetLevelFn(IntPtr rig, uint vfo, ulong level, IntPtr val);
     /// <summary>value_t di Hamlib per valore: unione di int, float, puntatore e {int, puntatore} = due parole.</summary>
@@ -78,6 +82,8 @@ public static class HamlibNative
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SetLevelFn(IntPtr rig, uint vfo, ulong level, ValueT val);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int SendMorseFn(IntPtr rig, uint vfo, [MarshalAs(UnmanagedType.LPStr)] string msg);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int VfoFn(IntPtr rig, uint vfo);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int VfoOpFn(IntPtr rig, uint vfo, uint op);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int RotGetPosFn(IntPtr rot, out float az, out float el);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int RotSetPosFn(IntPtr rot, float az, float el);
@@ -99,7 +105,8 @@ public static class HamlibNative
     /// <summary>RIG_LEVEL_CWPITCH (bit 11 di setting_t): nota del CW in Hz, valore intero.</summary>
     public const ulong RIG_LEVEL_CWPITCH = 1UL << 11;
     static SetSplitFreqFn? _setSplitFreq; static GetSplitFreqFn? _getSplitFreq; static SetSplitVfoFn? _setSplitVfo; static GetSplitVfoFn? _getSplitVfo;
-    static SetRitFn? _setRit; static GetRitFn? _getRit; static SetFuncFn? _setFunc; static SendMorseFn? _sendMorse; static VfoFn? _stopMorse;
+    static SetRitFn? _setRit; static GetRitFn? _getRit; static SetFuncFn? _setFunc; static GetFuncFn? _getFunc; static ParseFuncFn? _parseFunc; static SendMorseFn? _sendMorse; static VfoFn? _stopMorse;
+    static VfoOpFn? _vfoOp;
     static RotGetPosFn? _rotGet; static RotSetPosFn? _rotSet;
 
     /// <summary>Versione della libreria caricata (es. "Hamlib 4.5.5 ..."), vuota se non disponibile.</summary>
@@ -179,9 +186,9 @@ public static class HamlibNative
         _setPtt = F<SetPttFn>("rig_set_ptt"); _getPtt = F<GetPttFn>("rig_get_ptt");
         _setSplitFreq = F<SetSplitFreqFn>("rig_set_split_freq"); _getSplitFreq = Opt<GetSplitFreqFn>("rig_get_split_freq");
         _setSplitVfo = F<SetSplitVfoFn>("rig_set_split_vfo"); _getSplitVfo = Opt<GetSplitVfoFn>("rig_get_split_vfo");
-        _setRit = F<SetRitFn>("rig_set_rit"); _getRit = Opt<GetRitFn>("rig_get_rit"); _setFunc = Opt<SetFuncFn>("rig_set_func");
+        _setRit = F<SetRitFn>("rig_set_rit"); _getRit = Opt<GetRitFn>("rig_get_rit"); _setFunc = Opt<SetFuncFn>("rig_set_func"); _getFunc = Opt<GetFuncFn>("rig_get_func"); _parseFunc = Opt<ParseFuncFn>("rig_parse_func");
         _getLevel = Opt<GetLevelFn>("rig_get_level"); _setLevel = Opt<SetLevelFn>("rig_set_level");
-        _sendMorse = Opt<SendMorseFn>("rig_send_morse"); _stopMorse = Opt<VfoFn>("rig_stop_morse");
+        _sendMorse = Opt<SendMorseFn>("rig_send_morse"); _stopMorse = Opt<VfoFn>("rig_stop_morse"); _vfoOp = Opt<VfoOpFn>("rig_vfo_op");
 
         _rotInit = F<InitFn>("rot_init"); _rotTok = F<TokenLookupFn>("rot_token_lookup"); _rotConf = F<SetConfFn>("rot_set_conf");
         _rotOpen = F<HandleFn>("rot_open"); _rotClose = F<HandleFn>("rot_close"); _rotCleanup = F<HandleFn>("rot_cleanup"); _rotStop = F<HandleFn>("rot_stop");
@@ -326,6 +333,12 @@ public static class HamlibNative
         public void SetMode(ulong mode, long widthHz = RIG_PASSBAND_NOCHANGE, uint vfo = RIG_VFO_CURR) { lock (_lock) Check(_setMode!(H, vfo, mode, new CLong((nint)widthHz)), "impostazione modo"); }
         public uint GetVfo() { lock (_lock) { Check(_getVfo!(H, out uint v), "lettura VFO"); return v; } }
         public void SetVfo(uint vfo) { lock (_lock) Check(_setVfo!(H, vfo, FuncName), "scelta VFO"); }
+        /// <summary>Scambia i due ricevitori (MAIN e SUB) con l'operazione RIG_OP_XCHG di Hamlib: il comando alla radio lo sceglie la libreria.</summary>
+        public void ExchangeVfos()
+        {
+            if (_vfoOp == null) throw new NotSupportedException("questa versione di Hamlib non ha rig_vfo_op");
+            lock (_lock) Check(_vfoOp(H, RIG_VFO_CURR, RIG_OP_XCHG), "scambio MAIN/SUB");
+        }
         public void SetPtt(bool on, uint vfo = RIG_VFO_CURR) { lock (_lock) Check(_setPtt!(H, vfo, on ? RIG_PTT_ON : RIG_PTT_OFF), "PTT"); }
         public bool GetPtt(uint vfo = RIG_VFO_CURR) { lock (_lock) { Check(_getPtt!(H, vfo, out int p), "lettura PTT"); return p != 0; } }
         public void SetSplitFreqHz(double hz, uint vfo = RIG_VFO_CURR) { lock (_lock) Check(_setSplitFreq!(H, vfo, hz), "frequenza di trasmissione (split)"); }
@@ -357,6 +370,12 @@ public static class HamlibNative
         {
             if (_getSplitVfo == null) return null;
             lock (_lock) return _getSplitVfo(H, rxVfo, out int s, out _) == RIG_OK ? s != 0 : null;
+        }
+        /// <summary>Una funzione della radio, col nome che le dà Hamlib (es. «SATMODE»): accesa, spenta, o null se non si può leggere.</summary>
+        public bool? GetFunc(string name, uint vfo = RIG_VFO_CURR)
+        {
+            if (_getFunc == null || _parseFunc == null || _parseFunc(name) is not (> 0 and var f)) return null;
+            lock (_lock) return _getFunc(H, vfo, f, out int s) == RIG_OK ? s != 0 : null;
         }
         public void SetRitHz(int hz, uint vfo = RIG_VFO_CURR)
         {

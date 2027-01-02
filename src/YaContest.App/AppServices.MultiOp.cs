@@ -28,7 +28,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
-    public void RadioMoved() { if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
+    public void RadioMoved() { ApplyPttTimes(); if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
 
     void UpdateTxBan()
     {
@@ -139,6 +139,33 @@ public sealed partial class AppServices
         UpdateNetBar();
     }
 
+    // ------------------------------------------------------------------ più operatori: il CQ automatico aspetta il QSO di un altro
+    readonly QsoTrack _qsoTrack = new();
+    string _cqYieldedTo = "";
+
+    /// <summary>Perché il CQ automatico deve aspettare un'altra postazione; null = può partire.</summary>
+    public string? CqWaitsQso()
+    {
+        if (!_s.CqYields || _link?.CqWaitsFor(_w.CurrentBand, _s.MultiOpTx, _w.CurrentMode) is not { } o) return null;
+        return o.Call.Length > 0 ? $"CQ: aspetto, {o.Station} è in QSO con {o.Call}" : $"CQ: aspetto, {o.Station} sta trasmettendo";
+    }
+
+    /// <summary>Un'altra postazione ha cominciato un QSO a voce o col tasto, senza chiedere il permesso: il CQ in aria qui si ferma, una volta per QSO.</summary>
+    void OnPeerStatus(PeerLink l, StationStatus st)
+    {
+        if (st.QsoCall.Length == 0) { if (_cqYieldedTo == st.Station) _cqYieldedTo = ""; return; }
+        if (_link != l || !l.CallingCq || _cqYieldedTo == st.Station || CqWaitsQso() == null) return;
+        _cqYieldedTo = st.Station;
+        PreemptCq(l, st.Station);
+    }
+
+    void PreemptCq(PeerLink l, string who)
+    {
+        bool one = l.Rules.SingleOperator;
+        if (!one && !_s.CqYields) return;
+        _w.CqPreempted(who, one); AbortTx();
+    }
+
     // ------------------------------------------------------------------ singolo operatore con due PC: il QSO vince sul CQ
     enum TxKind { Message, Cq, Tune }
     /// <summary>Che cosa si sta mandando: segue il messaggio nelle sue attese, anche su altri thread.</summary>
@@ -157,7 +184,7 @@ public sealed partial class AppServices
         if (_link is { } l && TxIsCq == false) _ = l.RequestTransmitAsync(_w.CurrentBand, _s.MultiOpTx, null, _w.CurrentMode, false);
     }
 
-    /// <summary>Permesso di trasmettere. Con un operatore solo un messaggio di QSO aspetta la fine di quello dell'altra radio; Esc lo toglie dall'attesa.</summary>
+    /// <summary>Permesso di trasmettere. Un messaggio di QSO aspetta la fine del CQ dell'altra radio (con un operatore solo, di qualunque messaggio); Esc lo toglie dall'attesa.</summary>
     async Task<TxDecision> AskTxAsync(PeerLink l, bool? newMult)
     {
         int gen = Volatile.Read(ref _txGen);
@@ -190,20 +217,21 @@ public sealed partial class AppServices
     }
 
     // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati
-    (string, YaContest.Core.Model.Mode, double, bool, bool, int, string) _statusSent;
+    (string, YaContest.Core.Model.Mode, double, bool, bool, int, (string, string)) _statusSent;
     DateTime _statusUtc;
 
-    /// <summary>Banda, frequenza, RUN o S&amp;P e TX di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
+    /// <summary>Banda, frequenza, RUN o S&amp;P, TX e QSO in corso di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
     void SendStatus()
     {
         if (_link is not { } l) return;
         var bands = _w.ChosenBands;
-        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, string.Join(",", bands ?? new()));
+        var qso = _qsoTrack.Update(DateTime.UtcNow, _w.EntryCall, _w.FreqKHz, Transmitting && !l.CallingCq && !Tuning);
+        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, (string.Join(",", bands ?? new()), qso));
         if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
         _statusSent = now; _statusUtc = DateTime.UtcNow;
         l.UpdateStatus(new StationStatus
         {
-            Operator = _s.OperatorNow, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
+            Operator = _s.OperatorNow, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting, QsoCall = qso,
             Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run, Bands = bands,
         });
     }

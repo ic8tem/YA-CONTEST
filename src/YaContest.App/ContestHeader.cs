@@ -61,6 +61,19 @@ public sealed class ContestHeader
     public string? Antenna { get; set; }
     public string? Address { get; set; }
 
+    /// <summary>
+    /// Le scelte fatte banda per banda nella finestra EDI valgono per il log in cui sono state fatte e per i dati di allora: un log nuovo
+    /// riparte da zero, e chi cambia la sezione o gli operatori vuole quelli nuovi su tutte le bande.
+    /// </summary>
+    public void DropBandChoices(bool newLog, string oldSection, string oldOperators)
+    {
+        if (newLog || EdiSection != oldSection) EdiSections.Clear();
+        if (newLog || Operators != oldOperators) EdiOperators.Clear();
+        if (!newLog) return;
+        OnAir = "";   // un log nuovo lo comincia il titolare
+        foreach (var g in Group) g.EdiSections.Clear();
+    }
+
     public ContestHeader Clone() => JsonSerializer.Deserialize<ContestHeader>(JsonSerializer.Serialize(this))!;
 
     /// <summary>Mette questi dati in <paramref name="st"/>; quelli non scelti vengono da <paramref name="general"/>.</summary>

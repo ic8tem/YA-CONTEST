@@ -197,21 +197,42 @@ public static class ContestDates
         return Regex.Replace(t, @"20\d\d\b[^.;]*", " ");
     }
 
+    /// <summary>Tutte le date del contest che toccano il periodo dato, in ordine: serate e tappe comprese.</summary>
+    public static List<ContestDate> Between(string when, IReadOnlyList<string> modes, DateOnly from, DateOnly to)
+    {
+        var res = new List<ContestDate>();
+        if (string.IsNullOrWhiteSpace(when)) return res;
+        var (pub, rule, friday) = Read(when, modes);
+        for (int y = from.Year; y <= to.Year; y++)
+            res.AddRange(Year(pub, rule, friday, y).Where(x => x.E >= from && x.S <= to).Select(x => new ContestDate(x.Sure ? DateKind.Published : DateKind.Computed, x.S, x.E)));
+        return res.Distinct().OrderBy(x => x.Start).ToList();
+    }
+
+    static (List<(DateOnly S, DateOnly E, bool Sure)> Pub, string Rule, bool Friday) Read(string when, IReadOnlyList<string> modes)
+    {
+        var t = OnlyMode(when.Replace("’", "'"), modes);
+        return (Published(t), RuleText(t), Regex.IsMatch(when, @"\d{4}Z?\s+venerdì\s+[–-]|venerdì\s+\d{4}Z?\s+[–-]", O));
+    }
+
+    /// <summary>Le date di un anno: quelle pubblicate, se ci sono, altrimenti quelle della regola.</summary>
+    static List<(DateOnly S, DateOnly E, bool Sure)> Year(List<(DateOnly S, DateOnly E, bool Sure)> pub, string rule, bool friday, int y)
+    {
+        var known = pub.Where(x => x.S.Year == y).ToList();
+        return known.Count > 0 ? known : FromRule(rule, y, friday).Select(x => (x.S, x.E, Sure: false)).ToList();
+    }
+
     /// <summary>Prossima data del contest da <paramref name="today"/> (UTC) in poi; un contest in corso conta ancora.</summary>
     public static ContestDate Next(ContestDefinition d, DateOnly today) => Next(d.When, d.Modes, today);
 
     public static ContestDate Next(string when, IReadOnlyList<string> modes, DateOnly today)
     {
         if (string.IsNullOrWhiteSpace(when)) return default;
-        var t = OnlyMode(when.Replace("’", "'"), modes);
-        var pub = Published(t); var rule = RuleText(t);
-        bool friday = Regex.IsMatch(when, @"\d{4}Z?\s+venerdì\s+[–-]|venerdì\s+\d{4}Z?\s+[–-]", O);
+        var (pub, rule, friday) = Read(when, modes);
         bool any = false;
         for (int y = today.Year; y <= today.Year + 2; y++)
         {
-            var known = pub.Where(x => x.S.Year == y).ToList();
-            var from = known.Count > 0 ? known : FromRule(rule, y, friday).Select(x => (x.S, x.E, Sure: false)).ToList();
-            any |= known.Count == 0 && from.Count > 0;
+            var from = Year(pub, rule, friday, y);
+            any |= from.Count > 0 && !pub.Any(x => x.S.Year == y);
             var next = from.Where(x => x.E >= today).OrderBy(x => x.S).ToList();
             if (next.Count > 0) return new(next[0].Sure ? DateKind.Published : DateKind.Computed, next[0].S, next[0].E);
         }

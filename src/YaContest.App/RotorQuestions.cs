@@ -21,7 +21,7 @@ public static class RotorQuestions
         : !c.KnowsPath ? "Da che parte girare lo decide l'altro programma: fine corsa e overlap si impostano lì. Qui contano i settori vietati, e si controlla solo la direzione da puntare, non la strada." : "";
 
     /// <summary>Le domande per <paramref name="c"/>: ogni risposta vale subito e chiama <paramref name="changed"/>. <paramref name="test"/> = prova di 10°, null = senza pulsante; <paramref name="stop"/> = STOP.</summary>
-    public static Control Build(RotorConfig c, string title, Action changed, Func<string>? test, Action? stop = null)
+    public static Control Build(RotorConfig c, string title, Action changed, Func<(string Text, bool Turns)>? test, Action? stop = null)
     {
         static TextBlock T(string s, double size = 13, string res = "YaText") => new TextBlock { Text = s, FontSize = size, TextWrapping = TextWrapping.Wrap }.Res(TextBlock.ForegroundProperty, res);
         var p = new StackPanel { Spacing = 6 };
@@ -70,10 +70,17 @@ public static class RotorQuestions
             ToolTip.SetTip(go, "L'antenna si muove davvero, solo con questo clic, e rispetta fine corsa e settori vietati");
             // Invio porta avanti la guida: non deve mai muovere l'antenna
             go.AddHandler(Avalonia.Input.InputElement.KeyDownEvent, (_, e) => { if (e.Key == Avalonia.Input.Key.Enter) e.Handled = true; }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-            go.Click += (_, _) => said.Text = test();
+            // dopo il giro si chiede se è andato dalla parte giusta
+            var yes = new Button { Content = "Sì" }; var no = new Button { Content = "No, al contrario" };
+            var asked = T("L'antenna si è mossa da quella parte?"); asked.VerticalAlignment = VerticalAlignment.Center;
+            var ask = new WrapPanel { IsVisible = false, Children = { asked, yes, no } };
+            foreach (var x in ask.Children) x.Margin = new Thickness(0, 0, 8, 4);
+            yes.Click += (_, _) => { ask.IsVisible = false; said.Text = "Bene: il rotore è a posto."; };
+            no.Click += (_, _) => { ask.IsVisible = false; said.Text = "Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati."; };
+            go.Click += (_, _) => { var (text, turns) = test(); said.Text = text; ask.IsVisible = turns; };
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { go } };
-            if (stop != null) { var b = new Button { Content = "STOP", FontWeight = FontWeight.Bold }; b.Click += (_, _) => { stop(); said.Text = "Rotore fermo"; }; row.Children.Add(b); }
-            p.Children.Add(row); p.Children.Add(said);
+            if (stop != null) { var b = new Button { Content = "STOP", FontWeight = FontWeight.Bold, FontSize = 18, Padding = new Thickness(28, 8) }.Res(Button.ForegroundProperty, "YaMult1"); b.Click += (_, _) => { stop(); said.Text = "Rotore fermo"; }; row.Children.Add(b); }
+            p.Children.Add(row); p.Children.Add(said); p.Children.Add(ask);
         }
         return new Border { Child = p, Padding = new Thickness(10), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1) }.Res(Border.BorderBrushProperty, "YaBorder");
     }

@@ -29,9 +29,7 @@ public sealed class CountedHours
         {
             if (startOverrideUtc is DateTime o) return q.TimeUtc < o ? DateTime.MinValue : o;
             if (ContestRounds.Any(def)) return ContestRounds.LastStarted(def, q.Band, q.TimeUtc)?.Start ?? DateTime.MinValue;
-            if (!lim.StartIsSure || lim.StartTimeOfDay is not TimeSpan tod || lim.DurationHours is <= 0 or > 24) return DateTime.MinValue;
-            var s = q.TimeUtc.Date + tod;
-            return s > q.TimeUtc ? s.AddDays(-1) : s;
+            return lim.StartIsSure && lim.DurationHours is > 0 and <= 24 ? lim.LastStart(q.TimeUtc) ?? DateTime.MinValue : DateTime.MinValue;
         }
         var h = new CountedHours(Start);
         foreach (var b in def.Bands)

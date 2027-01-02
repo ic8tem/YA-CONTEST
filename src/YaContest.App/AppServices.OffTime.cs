@@ -33,10 +33,10 @@ public sealed partial class AppServices
         PauseNow? pause = null; BandTimes? band = null;
         try
         {
-            if (ContestNow.Period(s.Def, cat, s.Log, now, s.StartOverrideUtc) is { } p)
+            if (ContestNow.Piece(s.Def, cat, s.Log.ToList(), now, s.StartOverrideUtc) is { } p)
             {
                 // l'inizio è quello dell'edizione: un QSO di prova della sera prima non accorcia il contest
-                var r = OperatingTimeCalc.Compute(TimeLimits.For(s.Def, cat), s.Log, s.Qtcs.Select(q => q.TimeUtc), null, now, p.Start);
+                var r = OperatingTimeCalc.Compute(p.Limits, p.Qsos, s.Qtcs.Select(q => q.TimeUtc), null, now, p.Start);
                 pause = PauseNow.Of(r);
                 var rules = (_s.MultiOpEnabled && _s.MultiOpRules != AutoRules ? YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules) : null) ?? s.TxRules;
                 band = BandTimes.Of(rules, s.Log, tx, now);
@@ -109,7 +109,7 @@ public sealed partial class AppServices
         if (s == null || s.Log.Count == 0) return;
         try
         {
-            if (PreContestQsos.Find(ContestRounds.Any(s.Def) ? ContestRounds.Now(s.Def, DateTime.UtcNow)?.Start.TimeOfDay : TimeLimits.For(s.Def, RulesCategory(s)).StartTimeOfDay, s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
+            if (PreContestQsos.FindAt(s.Def, RulesCategory(s), s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
             var key = $"{s.FilePath}|{f.StartUtc:s}";
             if (key == _testQsosKey) return;
             _testQsosKey = key;
@@ -149,6 +149,7 @@ public sealed partial class AppServices
     }
 
     long _clockAt;
+    bool _clockSilent;   // «ora non controllata» già detto
 
     /// <summary>L'orologio si ricontrolla ogni ora, e subito al risveglio se il PC ha dormito più di un'ora.</summary>
     void ClockTick()
@@ -189,9 +190,12 @@ public sealed partial class AppServices
         if (r == null)
         {
             ClockCheckStatus = $"Orologio non controllato: nessun server NTP ha risposto ({DateTime.UtcNow:HH:mm} UTC; rete assente o porta UDP 123 chiusa)";
+            // in portatile senza rete: lo si dice una volta sola, poi di nuovo solo dopo un controllo riuscito
             if (manual) Ui(() => _w.Toast(ClockCheckStatus));
+            else if (!_clockSilent) { _clockSilent = true; Ui(() => _w.Toast("Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendono l'ora del PC: confrontala a mano con un orologio sicuro")); }
             return;
         }
+        _clockSilent = false;
         var off = r.Offset.TotalSeconds;
         ClockCheckStatus = $"Orologio controllato con {r.Server} alle {DateTime.UtcNow:HH:mm} UTC: scarto {off:+0.00;-0.00} s";
         if (Math.Abs(off) > 2)

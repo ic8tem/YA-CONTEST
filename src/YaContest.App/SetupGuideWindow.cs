@@ -15,7 +15,7 @@ using YaContest.Rtty;
 
 namespace YaContest.App;
 
-public sealed class SetupGuideWindow : Window
+public sealed partial class SetupGuideWindow : Window
 {
     readonly MainWindow _w;
     readonly Settings _s;
@@ -24,7 +24,7 @@ public sealed class SetupGuideWindow : Window
     readonly TextBlock _title = Ui.Text("", 20, true), _count = Ui.Text("", 12, false, "YaMuted"), _state = Ui.Text("", 14, true);
     readonly StackPanel _body = new() { Spacing = 12 };
     readonly ScrollViewer _scroll = new();
-    readonly Button _back = new() { Content = "Indietro" }, _skip = new() { Content = "Salta questo passo" }, _next = new() { Content = "Avanti", IsDefault = true, MinWidth = 90 };
+    readonly Button _back = new() { Content = "Indietro" }, _skip = new() { Content = "Salta questo passo" }, _next = new() { Content = "Avanti", IsDefault = true, MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     Action? _live;              // parti del passo che si aggiornano da sole
     GuideStep _step;
@@ -32,15 +32,20 @@ public sealed class SetupGuideWindow : Window
     List<string>? _inputs;      // schede audio in ingresso: null = elenco non ancora letto
     (string Folder, bool Exists)? _backup;
 
-    public SetupGuideWindow(MainWindow w, Settings s)
+    readonly bool _news;        // solo le opzioni nuove, per chi aggiorna
+    readonly StackPanel _left = new() { Margin = new Thickness(8), Spacing = 1 };
+    readonly CheckBox _all = new() { Content = "Mostra tutto", Margin = new Thickness(16, 4, 8, 8) };
+    List<GuideStep> _pages = new();
+
+    /// <param name="news">Guida breve: solo le opzioni nuove di questa versione.</param>
+    public SetupGuideWindow(MainWindow w, Settings s, bool news = false)
     {
-        _w = w; _s = s; _p = s.Guide;
-        Title = "Verifica guidata delle impostazioni"; Width = 860; Height = 620; MinWidth = 680; MinHeight = 440;
+        _w = w; _s = s; _p = s.Guide; _news = news;
+        Title = news ? "Opzioni nuove di questa versione" : "Verifica guidata delle impostazioni"; Width = 860; Height = 620; MinWidth = 680; MinHeight = 440;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         FontFamily = Ui.Sans;
 
-        var left = new StackPanel { Margin = new Thickness(8), Spacing = 1 };
         foreach (var st in SetupGuide.Steps)
         {
             var mark = Ui.Text("", 13, true); mark.Width = 18;
@@ -50,18 +55,21 @@ public sealed class SetupGuideWindow : Window
                 HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(8, 6), Background = Brushes.Transparent,
             };
             b.Click += (_, _) => Go(st);
-            _list[st] = (b, mark); left.Children.Add(b);
+            _list[st] = (b, mark); _left.Children.Add(b);
         }
 
+        ToolTip.SetTip(_all, news ? "Tutta la verifica guidata, non solo le opzioni nuove" : "Anche le pagine che non servono alle tue bande e ai tuoi apparati");
+        _all.IsCheckedChanged += (_, _) => { ListPages(); Go(GuideOptions.Resume(_step, _pages)); };
+
         var later = new Button { Content = "Finisci dopo", IsCancel = true };
-        ToolTip.SetTip(later, _p.Pending ? "Si riapre da sola al prossimo avvio, da questo passo (Esc)" : "La ritrovi in Aiuto › Verifica guidata delle impostazioni (Esc)");
+        ToolTip.SetTip(later, news ? "La ritrovi in Aiuto › Opzioni nuove di questa versione, da questo passo (Esc)" : _p.Pending ? "Si riapre da sola al prossimo avvio, da questo passo (Esc)" : "La ritrovi in Aiuto › Verifica guidata delle impostazioni (Esc)");
         later.Click += (_, _) => { if (StopTune()) return; Close(); };   // Esc mentre trasmette: prima ferma
-        var never = new Button { Content = "Non mostrarla più", IsVisible = _p.Pending };
-        ToolTip.SetTip(never, "Resta in Aiuto › Verifica guidata delle impostazioni");
-        never.Click += (_, _) => { _s.GuideOn = false; Finish(); };
-        _back.Click += (_, _) => Go(SetupGuide.Back(_step));
-        _skip.Click += (_, _) => { _p.SetSkipped(_step, true); Go(SetupGuide.Next(_step)); };
-        _next.Click += (_, _) => { if (_step == GuideStep.Summary) { Finish(); return; } _p.SetSkipped(_step, false); Go(SetupGuide.Next(_step)); };
+        var never = new Button { Content = "Non mostrarla più", IsVisible = _p.Pending || news };
+        ToolTip.SetTip(never, news ? "Nemmeno con gli aggiornamenti futuri. Resta in Aiuto › Opzioni nuove di questa versione" : "Resta in Aiuto › Verifica guidata delle impostazioni");
+        never.Click += (_, _) => { if (news) _p.NewsOn = false; else _s.GuideOn = false; Finish(); };
+        _back.Click += (_, _) => Go(GuideOptions.Move(_step, -1, _pages));
+        _skip.Click += (_, _) => { _p.SetSkipped(_step, true); Go(GuideOptions.Move(_step, 1, _pages)); };
+        _next.Click += (_, _) => { if (_step == GuideStep.Summary) { Finish(); return; } _p.SetSkipped(_step, false); Go(GuideOptions.Move(_step, 1, _pages)); };
         var btns = new DockPanel { Margin = new Thickness(12), LastChildFill = false };
         DockPanel.SetDock(never, Dock.Left); btns.Children.Add(never);
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { later, _back, _skip, _next } };
@@ -77,7 +85,8 @@ public sealed class SetupGuideWindow : Window
         var dp = new DockPanel();
         var bar = new Border { Child = btns, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(bar, Dock.Bottom); dp.Children.Add(bar);
-        var side = new Border { Child = new ScrollViewer { Content = left }, Width = 215, BorderThickness = new Thickness(0, 0, 1, 0) }.Res(Border.BorderBrushProperty, "YaBorder");
+        var list = new DockPanel(); DockPanel.SetDock(_all, Dock.Bottom); list.Children.Add(_all); list.Children.Add(new ScrollViewer { Content = _left });
+        var side = new Border { Child = list, Width = 225, BorderThickness = new Thickness(0, 0, 1, 0) }.Res(Border.BorderBrushProperty, "YaBorder");
         DockPanel.SetDock(side, Dock.Left); dp.Children.Add(side);
         dp.Children.Add(page);
         Content = dp;
@@ -91,14 +100,23 @@ public sealed class SetupGuideWindow : Window
                 Width = Math.Min(Width, wa.Width - 20); Height = Math.Min(Height, wa.Height - 50);
             }
             _ = ReadInputsAsync(); _ = LookBackupAsync();
-            Go(_p.Current);
+            ListPages(); Go(GuideOptions.Resume(_news ? _p.CurrentNews : _p.Current, _pages));
             _timer.Start();
         };
         _timer.Tick += (_, _) => Tick();
-        Closing += (_, _) => { StopTune(); _timer.Stop(); if (!_done) _p.Later(_step); _s.Save(); };
+        Closing += (_, _) => { StopTune(); _timer.Stop(); if (_done) { } else if (_news) _p.NewsStep = _step.ToString(); else _p.Later(_step); _s.Save(); };
     }
 
-    void Finish() { StopTune(); _done = true; _p.Done(); Close(); }
+    void Finish() { StopTune(); _done = true; if (_news) { _p.NewsSeen(); _p.NewsStep = ""; } else _p.Done(); Close(); }
+
+    /// <summary>L'elenco a sinistra: le pagine che servono qui. «Mostra tutto» si vede solo se qualcosa manca.</summary>
+    void ListPages(bool keep = false)
+    {
+        var f = Facts(); _pages = GuideOptions.Pages(f, _news, _all.IsChecked == true);
+        if (keep && !_pages.Contains(_step)) { _pages.Add(_step); _pages.Sort(); }   // la pagina che si sta guardando non sparisce
+        foreach (var (st, (b, _)) in _list) b.IsVisible = _pages.Contains(st);
+        _all.IsVisible = GuideOptions.Pages(f, _news, false).Count < SetupGuide.Steps.Count;
+    }
 
     // ------------------------------------------------------------------ dati e stato
     SetupFacts Facts()
@@ -130,6 +148,8 @@ public sealed class SetupGuideWindow : Window
             ClusterOn = _s.ClusterAutoConnect, ClusterHost = _s.ClusterHost, ClusterStatus = sv?.ClusterStatusNow ?? "", Outgoing = fuori, Devices = dev,
             HasMasterDb = sv?.HasMasterDb == true, LastDbUpdateUtc = _s.LastDbUpdate, ClockOffsetS = sv?.ClockCheck?.Offset.TotalSeconds,
             BackupFolder = folder, BackupFolderExists = _backup is { } b && b.Folder == folder ? b.Exists : null, LogFolder = Path.GetDirectoryName(_w.Session?.FilePath ?? "") ?? Settings.LogDir,
+            Bands = _w.SavedBands, BandsHidden = _s.StationBandsOn, VhfContest = _w.VhfContest, Rotors = (_s.Rotors ?? new()).Count(r => r.Enabled && r.Type is not ("none" or "")),
+            VoiceMarks = _s.SsbPresenceOn, On = IsOn,
             UpdateCheck = _s.AutoCheckAppUpdates, UpdateAuto = _s.AppUpdateAuto,
         };
     }
@@ -148,6 +168,8 @@ public sealed class SetupGuideWindow : Window
     /// <summary>Stato di tutti i passi: al cambio di passo e dopo ogni modifica.</summary>
     void Refresh()
     {
+        ListPages(true);
+        _count.Text = $"Passo {_pages.IndexOf(_step) + 1} di {_pages.Count}"; _back.IsEnabled = _step != _pages[0];
         var f = Facts();
         foreach (var (st, (b, mark)) in _list)
         {
@@ -187,9 +209,8 @@ public sealed class SetupGuideWindow : Window
     void Go(GuideStep step)
     {
         StopTune();
-        _step = step; _p.Step = step.ToString(); _s.Save();
+        _step = step; if (_news) _p.NewsStep = step.ToString(); else _p.Step = step.ToString(); _s.Save();
         _live = null; _body.Children.Clear();
-        _count.Text = $"Passo {(int)step + 1} di {SetupGuide.Steps.Count}";
         _title.Text = SetupGuide.Title(step);
         switch (step)
         {
@@ -199,6 +220,13 @@ public sealed class SetupGuideWindow : Window
                 Say("Nella stessa finestra ci sono provincia, zone e potenza: i contest le chiedono nello scambio.");
                 Actions(Btn("Apri «Stazione»…", async () => { if (await new StationDialog(_s, _w.Cty).ShowDialog<bool>(this)) _w.GuideStationSaved(); }));
                 break;
+            case GuideStep.Bands: BandsPage(); break;
+            case GuideStep.Alerts:
+                Say("Valgono in tutti i contest. Nessuno ferma Invio.");
+                Choices();
+                break;
+            case GuideStep.Vhf: VhfPage(); break;
+            case GuideStep.Options: OptionsPage(); break;
             case GuideStep.Radio: RadioPage(); break;
             case GuideStep.Transmit: TransmitPage(); break;
             case GuideStep.Audio: AudioPage(); break;
@@ -220,7 +248,6 @@ public sealed class SetupGuideWindow : Window
             case GuideStep.Updates: UpdatesPage(); break;
             case GuideStep.Summary: SummaryPage(); break;
         }
-        _back.IsEnabled = step != GuideStep.Language;
         _skip.IsVisible = step != GuideStep.Summary;
         _next.Content = step == GuideStep.Summary ? "Fine" : "Avanti";
         _scroll.Offset = default;
@@ -235,11 +262,13 @@ public sealed class SetupGuideWindow : Window
             Btn("Rotori d'antenna…", async () => { if (!await new RotorsDialog(_s).ShowDialog<bool>(this)) return; _w.Services?.Restart(); if (_step == GuideStep.RotorAmp) Go(_step); }),
             Btn("Amplificatore…", () => OpenRadio("Amplificatore")));
         var l = (_s.Rotors ?? new()).Where(r => r.Enabled && r.Type is not ("none" or "")).ToList();
+        Choices();
         for (int i = 0; i < l.Count; i++)
         {
-            var c = l[i];
-            _body.Children.Add(RotorQuestions.Build(c, c.Name.Length > 0 ? "Rotore " + c.Name : l.Count > 1 ? $"Rotore {i + 1}" : "Rotore", () => { _s.Save(); _w.Services?.RotorSetupChanged(); },
-                () => _w.Services?.Rotors.Units.FirstOrDefault(u => ReferenceEquals(u.Config, c)) is { } unit ? _w.Services.RotorTest(unit) : "Il rotore non è acceso: controlla tipo e porta",
+            var c = l[i]; var title = c.Name.Length > 0 ? "Rotore " + c.Name : l.Count > 1 ? $"Rotore {i + 1}" : "Rotore";
+            RotorBands(c, title);
+            _body.Children.Add(RotorQuestions.Build(c, title, () => { _s.Save(); _w.Services?.RotorSetupChanged(); },
+                () => _w.Services?.Rotors.Units.FirstOrDefault(u => ReferenceEquals(u.Config, c)) is { } unit ? _w.Services.RotorTest(unit) : ("Il rotore non è acceso: controlla tipo e porta", false),
                 () => { if (_w.Services?.HasRotor == true) _w.Services.StopRotor(); }));
         }
     }
@@ -431,7 +460,7 @@ public sealed class SetupGuideWindow : Window
 
     void SummaryPage()
     {
-        var left = SetupGuide.Remaining(Facts(), _p);
+        var left = SetupGuide.Remaining(Facts(), _p, _pages);
         ShowState(GuideStep.Summary, left.Count == 0 ? new(GuideState.Ok, "Tutto a posto: puoi cominciare.") : new(GuideState.Check, left.Count == 1 ? "Resta una cosa da controllare." : $"Restano {left.Count} cose da controllare."));
         foreach (var (st, r) in left)
         {
@@ -440,6 +469,11 @@ public sealed class SetupGuideWindow : Window
             var t = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, Text = $"{Lang.T(SetupGuide.Title(st))}{(_p.IsSkipped(st) ? Lang.T(" (saltato)") : "")}: {Lang.T(r.Text)}" }.Res(TextBlock.ForegroundProperty, "YaText");
             var row = new DockPanel(); DockPanel.SetDock(go, Dock.Right); go.Margin = new Thickness(12, 0, 0, 0); row.Children.Add(go); row.Children.Add(t);
             _body.Children.Add(row);
+        }
+        if (_news && _all.IsChecked != true)
+        {
+            Say("Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.");
+            return;
         }
         Say("Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.");
         Say("Per cominciare: File › Nuovo contest.");

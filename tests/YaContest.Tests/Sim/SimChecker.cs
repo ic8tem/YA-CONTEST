@@ -488,7 +488,8 @@ public static class SimChecker
             var s1 = new ContestSession(def, st.Clone(), w.Cty, path);
             var input = log.Qsos.OrderBy(q => q.TimeUtc).Select(SimGenerator.CloneInput).ToList();
             s1.AddRange(input);
-            var noQtc = new ScoringEngine(def, st.Clone(), w.Cty).Score(input.Select(SimGenerator.CloneInput).ToList());
+            // la simulazione parte sempre il 19/12/2026: chi ha la gara quel giorno ha QSO dopo la fine, che nella sessione valgono 0
+            var noQtc = new ScoringEngine(def, st.Clone(), w.Cty) { End = s1.Engine.End }.Score(input.Select(SimGenerator.CloneInput).ToList());
             if (s1.Score.Score != noQtc.Score) res.P("JOURNAL", $"punteggio della sessione {s1.Score.Score} ≠ {noQtc.Score}");
             // modifiche, cancellazioni, annullamenti e QTC, come al tavolo
             var r = new Random(SimGenerator.StableHash("j" + file + st.Label));

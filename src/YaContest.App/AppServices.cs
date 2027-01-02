@@ -1519,36 +1519,40 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== messaggi vocali (SSB)
     public static string VoiceDir => Path.Combine(Settings.ConfigDir, "voce");
 
-    public TxAttempt PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
+    public TxAttempt PlayVoice(int k, string call, int nr = 0) => PlayVoice(new[] { k }, call, nr);
 
-    static string LetterFile(char c) => Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
+    /// <summary>C'è la registrazione di questa lettera, nella cartella da cui si dice tutto il testo.</summary>
+    bool HasLetter(string text, char c) => File.Exists(Path.Combine(LettersDir(text), YaContest.Core.Audio.VoiceLetters.FileName(c)));
     /// <summary>Ci sono i file registrati di tutte le lettere e le cifre del testo (intestazioni e righe QTC in fonia).</summary>
-    public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => File.Exists(LetterFile(c)));
+    public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => HasLetter(text, c));
     public void SpeakText(string text) => PlayVoice(new[] { 0 }, text);
 
     /// <summary>Messaggio vocale col suo esito; <paramref name="Gen"/> = _txGen alla pressione: Esc ferma solo quelli premuti prima.</summary>
-    sealed record VoiceMsg(int[] Keys, string Call, TxAttempt Tx, int Gen);
+    sealed record VoiceMsg(int[] Keys, YaContest.Core.Audio.VoiceSay Say, TxAttempt Tx, int Gen);
     readonly TxQueue<VoiceMsg> _voiceQ = new();
 
     void StopVoiceQueue() { foreach (var m in _voiceQ.Clear()) { m.Tx.Stop(); m.Tx.End(); } }
 
-    /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre) o il nominativo composto dalle lettere registrate.</summary>
-    public bool HasVoice(int k, string call) => _s.VoiceFor(k) is { } v && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
+    /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre), il progressivo, o il nominativo composto dalle lettere registrate.</summary>
+    public bool HasVoice(int k, string call) => VoicePath(k).Length > 0 || SaysNumber(k) || _s.VoiceFor(k)?.Composed == true && call.Any(c => HasLetter(call, c));
 
     /// <summary>
     /// Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2). Come in WavPTT,
     /// un tasto premuto durante la trasmissione va in coda: 50 ms di pausa e il PTT resta chiuso.
     /// </summary>
-    public TxAttempt PlayVoice(int[] keys, string call)
+    /// <param name="nr">Progressivo di quel QSO, già prenotato, per i messaggi che lo dicono; 0 = non c'è.</param>
+    public TxAttempt PlayVoice(int[] keys, string call, int nr = 0)
     {
+        var say = SayFor(call, nr);
+        if (VoiceLack(keys, Plan(keys, say)) is { Length: > 0 } why) return TxAttempt.Failed(why);   // si dice subito, non quando tocca a lui nella coda
         var tx = new TxAttempt();
-        PlayVoice(keys, call, tx);
+        PlayVoice(keys, say, tx);
         return tx;
     }
 
-    void PlayVoice(int[] keys, string call, TxAttempt tx)
+    void PlayVoice(int[] keys, YaContest.Core.Audio.VoiceSay say, TxAttempt tx)
     {
-        var first = new VoiceMsg(keys, call, tx, Volatile.Read(ref _txGen));
+        var first = new VoiceMsg(keys, say, tx, Volatile.Read(ref _txGen));
         if (!_voiceQ.Enter(first))
         {
             QueuedTx();
@@ -1565,12 +1569,11 @@ public sealed partial class AppServices : IDisposable
 
     async Task PlayVoiceNow(VoiceMsg m)
     {
-        static string NoFile(int[] k) => $"nessun file WAV per {MacroSeries.KeyNames(k)}";
         int gen = m.Gen; var tx = m.Tx;
         try
         {
             if (gen != Volatile.Read(ref _txGen) || !_s.TxAudioTci && NoCat(tx)) return;
-            if (LoadVoice(m.Keys, m.Call) is not { } first) { tx.Fail(NoFile(m.Keys)); return; }
+            if (LoadVoice(m.Keys, m.Say, out var lack) is not { } first) { tx.Fail(lack); return; }
             if (!await TxGate(tx).ConfigureAwait(false)) return;
             try
             {
@@ -1581,8 +1584,8 @@ public sealed partial class AppServices : IDisposable
                     while (gen == Volatile.Read(ref _txGen) && _voiceQ.Next() is { } q)
                     {
                         tx.End(); tx = q.Tx;   // finito quello di prima: da qui si parla di questo
-                        if (LoadVoice(q.Keys, q.Call) is { } v) return v;
-                        tx.Fail(NoFile(q.Keys));
+                        if (LoadVoice(q.Keys, q.Say, out var no) is { } v) return v;
+                        tx.Fail(no);
                     }
                     return null;
                 }, started: () => tx.OnAir()).ConfigureAwait(false);
@@ -1597,30 +1600,18 @@ public sealed partial class AppServices : IDisposable
         }
     }
 
-    /// <summary>Messaggio pronto da trasmettere: file WAV (e voce composta), lavorato come in WavPTT.</summary>
-    (float[] s, int rate)? LoadVoice(int[] keys, string call)
+    /// <summary>Messaggio pronto da trasmettere: file WAV (e voce composta), lavorato come in WavPTT. Se ne manca un pezzo non si trasmette.</summary>
+    (float[] s, int rate)? LoadVoice(int[] keys, YaContest.Core.Audio.VoiceSay say, out string why)
     {
+        var plan = Plan(keys, say);
+        if ((why = VoiceLack(keys, plan)).Length > 0) return null;
         var parts = new List<(float[] s, int rate)>();
-        foreach (var k in keys)
+        foreach (var f in plan.Files)
         {
-            if (k == 0)
-            {   // testo detto lettera per lettera; allo spazio una pausa
-                foreach (var c in call)
-                    if (c == ' ') { if (parts.Count > 0) parts.Add((new float[parts[^1].rate / 4], parts[^1].rate)); }
-                    else if (File.Exists(LetterFile(c))) parts.Add(Wav.Read(LetterFile(c)));
-                continue;
-            }
-            if (_s.VoiceFor(k) is not { } v) continue;
-            var f0 = Settings.WavFile(v.WavPath);
-            if (f0.Length > 0 && File.Exists(f0)) parts.Add(Wav.Read(f0));
-            if (v.Composed && call.Length > 0)
-                foreach (var c in call)
-                {
-                    var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
-                    if (File.Exists(f)) parts.Add(Wav.Read(f));
-                }
+            if (f.Length == 0) { if (parts.Count > 0) parts.Add((new float[parts[^1].rate / 4], parts[^1].rate)); continue; }   // allo spazio una pausa
+            var w = Wav.Read(f);
+            parts.Add(plan.Soft ? (YaContest.Core.Audio.VoiceCleaner.Soften(w.samples, w.rate), w.rate) : w);
         }
-        if (parts.Count == 0) { Ui(() => _w.Toast(MacroSeries.KeyNames(keys) + ": nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
         var (all, rate) = Wav.Concat(parts);
         return (VoiceChain.Process(all, rate, _s.VoiceVolume, _s.VoiceFilter, _s.VoiceCompDb), rate);
     }

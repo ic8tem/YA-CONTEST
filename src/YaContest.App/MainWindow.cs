@@ -468,6 +468,7 @@ public sealed partial class MainWindow : Window
             SpePanelItem(),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
+            VoiceGuideItem(),
             new Separator(),
             Sub("Banche dati",
                 Item("Scarica cty.dat e MASTER.SCP aggiornati", () => _ = Services?.UpdateDatabasesAsync()),
@@ -997,7 +998,7 @@ public sealed partial class MainWindow : Window
         var groups = ContestModes().Select(m => m is Mode.CW ? "CW" : m is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : m is Mode.RTTY or Mode.PSK ? "RTTY" : "").Where(g => g.Length > 0).Distinct().ToList();
         if (groups.Count == 0) return;   // solo FT8 e simili: i messaggi li manda l'altro programma
         string Rst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
-        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), _s.EsmAskMissing && IsLocatorContest(s.Def), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
+        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), _s.EsmAskMissing && IsLocatorContest(s.Def), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m), YaContest.Core.Audio.SpokenNumber.InExchange(s.Engine, Mode.SSB));
         await w.ShowDialog(this);
         GuideMacrosSaved();
         if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1).ShowDialog<bool>(this); GuideMacrosSaved(); }
@@ -2184,7 +2185,7 @@ public sealed partial class MainWindow : Window
                 FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift), every: true); e.Handled = true; break;
             case Key.Insert:
                 if (PauseHold()) { e.Handled = true; break; }
-                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { Vk(5), Vk(2) }, Expand("!")));
+                if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else SendVoice(new[] { Vk(5), Vk(2) });
                 _esmCall = CallText.Trim(); ShowEsm();
                 e.Handled = true; break;
             case Key.OemPlus or Key.Add when _s.EnterMode == "ct": if (!PauseHold()) PlusKey(); e.Handled = true; break;
@@ -2416,12 +2417,13 @@ public sealed partial class MainWindow : Window
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
         using var cq = k == 1 ? Services?.AsCq() : null;
-        if (MacroGroup() == "SSB" && k == 2 && Repeated() is { } last)
-        {   // in fonia il numero lo dice l'operatore: glielo si mostra
-            var r = Services?.HasVoice(Vk(2), "") == true ? Services.PlayVoice(Vk(2), "") : null;
+        if (MacroGroup() == "SSB" && (k == 2 || k is not (1 or 3) && Services?.SaysNumber(Vk(k)) == true) && Repeated() is { } last)
+        {   // in fonia il numero lo dice l'operatore, o il messaggio: glielo si mostra comunque
+            var r = Services?.HasVoice(Vk(k), "") == true ? Services.PlayVoice(Vk(k), "", NumberToSay(last.SentNr)) : null;
+            if (r is { Started: { IsCompleted: true, Result: false } }) return r;   // manca un pezzo: resta l'avviso
             _txLine.Text = EntryLine.RepeatLabel(_session!.Engine, last); return r;
         }
-        if (MacroGroup() == "SSB") { _txLine.Text = $"▶ F{k} {_s.VoiceFor(Vk(k))?.Label}"; return NoteTx(Services?.PlayVoice(Vk(k), Expand("!"))); }
+        if (MacroGroup() == "SSB") return SendVoice(new[] { Vk(k) }, $"▶ F{k} {_s.VoiceFor(Vk(k))?.Label}");
         if (text.Contains("{WIPE}")) { Wipe(); return null; }
         if (text.Contains("{SPOT}")) { Services?.SpotCurrent(CallText); return null; }
         return SendMacro(text, repeat: k is not (1 or 3));

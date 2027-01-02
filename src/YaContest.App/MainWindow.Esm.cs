@@ -194,7 +194,7 @@ public partial class MainWindow
     {
         if (keys.Length == 1) return SendKey(keys[0]);
         StopCqLoop();
-        return MacroGroup() == "SSB" ? NoteTx(Services?.PlayVoice(keys.Select(Vk).ToArray(), Expand("!"))) : SendMacro(string.Join(" ", keys.Select(Macro)));
+        return MacroGroup() == "SSB" ? SendVoice(keys.Select(Vk).ToArray()) : SendMacro(string.Join(" ", keys.Select(Macro)));
     }
 
     /// <summary>Saluto prima di registrare: in fonia, senza un file WAV, lo si dice a voce e non serve l'avviso.</summary>

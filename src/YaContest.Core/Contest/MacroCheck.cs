@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace YaContest.Core.Contest;
 
-public enum MacroProblem { None, CqEmpty, CqNoCall, ExchangeEmpty, ExchangeMissing, UnknownCommand, FileMissing }
+public enum MacroProblem { None, CqEmpty, CqNoCall, ExchangeEmpty, ExchangeMissing, UnknownCommand, FileMissing, LettersMissing, NumberNotSent }
 
 public static class MacroCheck
 {
@@ -32,4 +32,15 @@ public static class MacroCheck
     /// <summary>Un messaggio vocale: l'unica cosa che può mancare è il file scelto.</summary>
     public static MacroProblem Voice(string wavPath, Func<string, bool> exists) =>
         wavPath.Trim().Length > 0 && !exists(wavPath) ? MacroProblem.FileMissing : MacroProblem.None;
+
+    /// <summary>Un messaggio vocale che dice nominativo, progressivo o locatore: servono le registrazioni di lettere e cifre.</summary>
+    /// <param name="number">Il contest manda un progressivo.</param>
+    /// <param name="has">La lettera, la cifra o la barra è registrata.</param>
+    public static MacroProblem Spoken(string? text, bool composed, bool number, Func<char, bool> has)
+    {
+        bool nr = Audio.SpokenNumber.Has(text), loc = text?.Contains("{LOC}", StringComparison.OrdinalIgnoreCase) == true;
+        if (nr && !number) return MacroProblem.NumberNotSent;
+        var need = loc || composed && (nr || Audio.VoiceLetters.All.Any(has)) ? Audio.VoiceLetters.All : nr ? "0123456789" : "";
+        return need.All(has) ? MacroProblem.None : MacroProblem.LettersMissing;
+    }
 }

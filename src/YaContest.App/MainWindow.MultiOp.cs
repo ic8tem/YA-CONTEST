@@ -14,6 +14,21 @@ public partial class MainWindow
 
     public void ShowTxBan(TxBan? ban) => _txBan.Ban = ban;
 
+    // ------------------------------------------------------------------ linea con le altre postazioni
+    readonly TextBlock _netLine = Ui.Text("", 12, false, "YaBarText");
+
+    /// <summary>«Rete cifrata, 45 ms» vicino all'orologio; in grassetto se non è cifrata. Vuoto = niente.</summary>
+    public void ShowNetLine(string text)
+    {
+        if ((_netLine.Text ?? "") == text) return;
+        _netLine.Text = text; _netLine.IsVisible = text.Length > 0;
+        _netLine.FontWeight = text.Contains("NON") ? FontWeight.Bold : FontWeight.Normal;
+        ToolTip.SetTip(_netLine, "Collegamento con le altre postazioni e tempo di andata e ritorno. Il dettaglio è nella finestra Postazioni in rete (Alt+J)");
+    }
+
+    /// <summary>La trasmissione è stata fermata perché il permesso della principale è scaduto.</summary>
+    public void TxLost(string why) { StopCqLoop(); Toast("TX fermata: " + why); }
+
     // ------------------------------------------------------------------ striscia della rete
     readonly TextBlock _netText = new() { Foreground = Brushes.White, FontSize = 14, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly StackPanel _netButtons = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(12, 0, 0, 0) };

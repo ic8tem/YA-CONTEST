@@ -61,7 +61,7 @@ public sealed partial class PeerLink
     /// <summary>Il collegamento si è chiuso prima del benvenuto: se ha chiuso l'altro non è «rete caduta».</summary>
     static string WhyNot(PeerConnection c) => c.LastInvalid is { } raw
         ? c.LastDrop == PeerProtocol.Drop.Clock ? ClockText(raw) : c.LastDrop == PeerProtocol.Drop.Word ? string.IsNullOrEmpty(raw.Mac) ? NoWordThere : NoWordHere : ""
-        : c.IsOpen && !c.Heard ? MuteText : "";
+        : c.IsOpen && !c.Heard && !c.Encrypted ? MuteText : "";
 
     // ------------------------------------------------------------------ principale
     string? RefuseText(string station, PeerProtocol.HelloBody hello, PeerConnection conn)
@@ -117,7 +117,7 @@ public sealed partial class PeerLink
     {
         if (Options is not { Identity: { } me, Trust: { } trust }) return (true, null);
         byte[]? sig = null;
-        if (hello is { Key: { } key, Nonce: { } theirs })
+        if (conn.Key == null && hello is { Key: { } key, Nonce: { } theirs })   // cifrato: le chiavi si sono già dimostrate aprendo la linea
         {
             var mine = RandomNumberGenerator.GetBytes(16);
             await conn.SendAsync(PeerProtocol.Chal, new PeerProtocol.KeyBody { Nonce = mine, Key = me.PublicKey }).ConfigureAwait(false);
@@ -126,12 +126,13 @@ public sealed partial class PeerLink
             { await RefuseAsync(conn, station, "", "la chiave di questo PC non è stata dimostrata").ConfigureAwait(false); return (false, null); }
             sig = me.Sign(PeerPairing.Proof(true, mine, me.PublicKey, theirs, key));
         }
-        if (trust.Check(station, hello.Key) == TrustCheck.Different)
+        bool other = trust.Check(station, hello.Key) == TrustCheck.Different, plain = !other && !conn.Encrypted && CanCipher && trust.WasEncrypted(station);
+        if (other || plain)
         {
-            if (!await AskOperatorAsync(conn, new PeerJoinRequest { Station = station, Call = hello.Log?.Call ?? "", Address = conn.Address, KeyChanged = true }, ct).ConfigureAwait(false)) return (false, null);
+            if (!await AskOperatorAsync(conn, new PeerJoinRequest { Station = station, Call = hello.Log?.Call ?? "", Address = conn.Address, KeyChanged = other, PlainAgain = plain, Internet = conn.Far }, ct).ConfigureAwait(false)) return (false, null);
             trust.Forget(station);
         }
-        if (hello.Key != null) trust.Add(station, hello.Key, hello.Log?.Call ?? "");
+        if (hello.Key != null) trust.Add(station, hello.Key, hello.Log?.Call ?? "", conn.Encrypted);
         return (true, sig);
     }
 
@@ -153,35 +154,38 @@ public sealed partial class PeerLink
         if (!CryptographicOperations.FixedTimeEquals(j1.Commit, PeerPairing.CommitOf(eph, nonce, key)) || !PeerPairing.Verify(false, key, t, sig))
         { await RefuseAsync(conn, station, "", "la chiave di questo PC non è stata dimostrata").ConfigureAwait(false); return; }
         var known = Options.Trust!.Check(station, key);
-        if (known != TrustCheck.Known && !await AskOperatorAsync(conn, new PeerJoinRequest { Station = station, Call = call, Address = conn.Address, Code = PeerPairing.Code(t), KeyChanged = known == TrustCheck.Different }, ct).ConfigureAwait(false)) return;
+        if ((known != TrustCheck.Known || hello.NewHere) && !await AskOperatorAsync(conn, new PeerJoinRequest { Station = station, Call = call, Address = conn.Address, Code = PeerPairing.Code(t), KeyChanged = known == TrustCheck.Different, Internet = conn.Far }, ct).ConfigureAwait(false)) return;
         byte[] box;
         try { box = me.Seal(word, eph, t); } catch (CryptographicException) { return; }   // chiave usa e getta non valida
         if (known == TrustCheck.Different) Options.Trust.Forget(station);
-        Options.Trust.Add(station, key, call);
+        Options.Trust.Add(station, key, call, conn.Encrypted);
+        if (conn.Far) LetNewIn(TimeSpan.Zero);   // era lui quello che si aspettava
         await conn.SendAsync(PeerProtocol.JoinOk, new PeerProtocol.KeyBody { Sig = me.Sign(true, t), Word = box }).ConfigureAwait(false);
         SetState($"{station} ha ricevuto la parola della rete");
     }
 
     // ------------------------------------------------------------------ secondaria
     /// <summary>La principale è quella di sempre? Falso = ci si ferma, col motivo in _refused.</summary>
-    bool MasterKeyOk(PeerProtocol.WelcomeBody w, PeerProtocol.KeyBody? chal, byte[] nonce)
+    bool MasterKeyOk(PeerConnection conn, PeerProtocol.WelcomeBody w, PeerProtocol.KeyBody? chal, byte[] nonce)
     {
         if (Options is not { Identity: { } me, Trust: { } trust }) return true;
-        var key = chal?.Key;
-        if (key != null && (w.Sig == null || !PeerIdentity.Verify(key, PeerPairing.Proof(true, chal!.Nonce!, key, nonce, me.PublicKey), w.Sig))) { _refused = "la postazione principale non ha dimostrato la sua chiave"; return false; }
+        var key = conn.Key ?? chal?.Key;
+        if (conn.Key == null && key != null && (w.Sig == null || !PeerIdentity.Verify(key, PeerPairing.Proof(true, chal!.Nonce!, key, nonce, me.PublicKey), w.Sig))) { _refused = "la postazione principale non ha dimostrato la sua chiave"; return false; }
         if (MasterIsOther(trust, w.Station, key)) return false;
-        if (key != null) trust.Add(w.Station, key, w.Log?.Call ?? "");
+        if (!conn.Encrypted && CanCipher && trust.WasEncrypted(w.Station)) { StopForKey(w.Station, $"prima {w.Station} si collegava cifrata e adesso no: se ha una versione più vecchia, confermalo"); return false; }
+        if (key != null) trust.Add(w.Station, key, w.Log?.Call ?? "", conn.Encrypted, conn.Far ? Options.MasterHost : "");
         return true;
     }
 
     bool MasterIsOther(PeerTrust trust, string station, byte[]? key)
     {
         if (trust.Check(station, key) != TrustCheck.Different) { _keyAlarm = ""; return false; }
-        _keyAlarm = station; _waitForMe = true;
-        _refused = $"{station} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo";
-        Raise(QuestionChanged, this);
+        StopForKey(station, $"{station} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo");
         return true;
     }
+
+    /// <summary>Ci si ferma finché l'operatore non dice che va bene (<see cref="AcceptMasterKey"/>).</summary>
+    void StopForKey(string station, string why) { _keyAlarm = station; _waitForMe = true; _refused = why; Raise(QuestionChanged, this); }
 
     /// <summary>Chiede alla principale la parola della rete. Se arriva, ci si ricollega subito con quella.</summary>
     async Task AskToJoinAsync(PeerConnection conn, string master, CancellationToken ct)
@@ -191,7 +195,10 @@ public sealed partial class PeerLink
         await conn.SendAsync(PeerProtocol.Join1, new PeerProtocol.KeyBody { Commit = me.Commit }).ConfigureAwait(false);
         var j2 = (await conn.WaitForAsync(PeerProtocol.Join2, StepTimeout, ct).ConfigureAwait(false))?.Body<PeerProtocol.KeyBody>();
         if (j2 is not { Eph: { } eph, Nonce: { } nonce, Key: { } key }) return;
+        if (conn.Key is { } proven && !key.AsSpan().SequenceEqual(proven)) { _refused = "la postazione principale non ha dimostrato la sua chiave"; return; }
         if (Options.Trust is { } trust && MasterIsOther(trust, master, key)) return;
+        // in un'altra casa chi risponde può essere chiunque: il codice lo deve confermare anche chi entra, prima di prendere la sua parola
+        var mine = _codeAnswer = conn.Far && Options.Trust?.Knows(key) != true ? new(TaskCreationOptions.RunContinuationsAsynchronously) : null;
         var t = PeerPairing.Transcript(Station, Options.LogCall, Options.ContestId, eph, nonce, key, me.Eph, me.Nonce, me.PublicKey);
         await conn.SendAsync(PeerProtocol.Join3, new PeerProtocol.KeyBody { Eph = me.Eph, Nonce = me.Nonce, Key = me.PublicKey, Sig = me.Sign(false, t) }).ConfigureAwait(false);
         var e = await conn.WaitForAsync(PeerProtocol.JoinOk, Options.JoinTimeout + StepTimeout, ct, x =>
@@ -202,14 +209,29 @@ public sealed partial class PeerLink
             SetState($"Chiesto di entrare nella rete di {master}: codice {JoinCode}");
             Raise(QuestionChanged, this);
         }).ConfigureAwait(false);
-        JoinCode = "";
+        if (mine is { Task: { IsCompleted: true, Result: false } }) { NoCode(); return; }
+        if (mine == null || e?.T != PeerProtocol.JoinOk) JoinCode = "";
         if (e == null) { _refused = ""; return; }   // la rete è caduta mentre si aspettava
         if (e.T == PeerProtocol.Error) { var no = e.Body<PeerProtocol.ErrorBody>(); _refused = no?.Text ?? ""; _waitForMe = no?.Code == "no"; Raise(QuestionChanged, this); return; }
         string? word = null;
         try { if (e.Body<PeerProtocol.KeyBody>() is { Sig: { } sig, Word: { } box } && PeerPairing.Verify(true, key, t, sig)) word = me.Open(box, eph, t); } catch (CryptographicException) { }
-        if (word == null) { _refused = "la postazione principale non ha dimostrato la sua chiave"; return; }
-        Options.Secret = word; Options.Trust?.Add(master, key, "");
+        if (word == null) { JoinCode = ""; _refused = "la postazione principale non ha dimostrato la sua chiave"; return; }
+        if (mine != null)
+        {
+            if (JoinCode.Length == 0) JoinCode = PeerPairing.Code(t);
+            Raise(QuestionChanged, this);
+            if (!await WaitAsync(mine.Task, Options.JoinTimeout, ct, false).ConfigureAwait(false)) { NoCode(); return; }
+            JoinCode = "";
+        }
+        Options.Secret = word; Options.Trust?.Add(master, key, "", conn.Encrypted, conn.Far ? Options.MasterHost : "");
         _refused = ""; _wordJustCame = true;
         Raise(SecretReceived, word);
+    }
+
+    void NoCode()
+    {
+        JoinCode = ""; _waitForMe = true;
+        _refused = "il codice non è stato confermato qui: se era diverso da quello della principale, non riprovare e controlla l'indirizzo";
+        Raise(QuestionChanged, this);
     }
 }

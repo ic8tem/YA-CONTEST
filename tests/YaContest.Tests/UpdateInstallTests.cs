@@ -203,6 +203,28 @@ public sealed class UpdateInstallTests : IDisposable
     }
 
     [Fact]
+    public void Aperto_piu_volte_durante_lo_scambio_aspetta_uno_solo()
+    {
+        var app = App("YA");
+        Updater.Stage(Package("1.0.0", _d), app, new Version(1, 0, 0));
+        var work = Path.Combine(app, Updater.WorkName);
+        File.WriteAllText(Path.Combine(work, "stato"), "in-corso");
+        using (var primo = Updater.FirstWaiter(work))
+        {
+            Assert.NotNull(primo);
+            Assert.Null(Updater.FirstWaiter(work));
+            Assert.True(Updater.AtStart(app, Array.Empty<string>()));       // il secondo si chiude senza toccare niente
+            Assert.Equal("in-corso", Updater.SwapState(app));
+        }
+        File.WriteAllText(Path.Combine(work, "stato"), "fatto");
+        Environment.SetEnvironmentVariable("YA_RIAPERTO", "1");             // aperto dal copione: non aspetta
+        Assert.False(Updater.AtStart(app, Array.Empty<string>()));
+        Assert.Null(Environment.GetEnvironmentVariable("YA_RIAPERTO"));
+        Assert.Null(Updater.FinishSwap(app));
+        Assert.False(Directory.Exists(work));
+    }
+
+    [Fact]
     public void Copioni_senza_percorsi_e_senza_accenti()
     {
         foreach (var s in new[] { Updater.SwapScript(true, false), Updater.SwapScript(true, true), Updater.SetupScript })

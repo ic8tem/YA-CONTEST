@@ -111,6 +111,8 @@ Dentro la cartella del profilo:
 | Linux: `.rpm`, Arch, Slackware | Il programma scarica il pacchetto nuovo e alla chiusura lo installa; il sistema ti chiede la password. |
 | Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS), `.AppImage`, `YA-CONTEST.app` | Alla chiusura la versione nuova prende il posto della vecchia: i file tuoi (profilo, portable.txt, log) non si toccano. Se qualcosa va storto torna da sola la versione di prima. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
 
+**Quanto dura.** Lo scambio dei file di solito è questione di secondi; su un PC lento o carico può durare un paio di minuti. Se intanto fai doppio clic su YA-CONTEST non si apre subito: aspetta la fine e si apre da solo, una volta sola.
+
 **Se l'aggiornamento della cartella si interrompe** (corrente, antivirus), al primo avvio YA-CONTEST rimette la versione di prima, si riapre e te lo dice. Se invece non si apre, nella sua cartella trovi `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` su Linux e Mac): fai doppio clic e torna la versione di prima. Il file c'è solo finché la versione nuova non si è aperta bene.
 
 > NOTA: se il percorso di Windows ha un accento (per esempio l'utente «Nicolò»), fino alla 0.9.9 l'aggiornamento automatico non si installava: questa versione scaricala a mano, le successive arrivano da sole.

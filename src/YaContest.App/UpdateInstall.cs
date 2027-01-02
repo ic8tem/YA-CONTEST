@@ -217,20 +217,38 @@ public static partial class Updater
             var work = Path.Combine(app, WorkName);
             if (!Directory.Exists(work)) return false;
             foreach (var a in args) if (a.StartsWith("--prova", StringComparison.Ordinal)) return false;
+            // aperto dal copione, che ha già finito: nei programmi avviati da qui la variabile non deve restare
+            bool reopened = Environment.GetEnvironmentVariable("YA_RIAPERTO") == "1";
+            Environment.SetEnvironmentVariable("YA_RIAPERTO", null);
+            if (reopened && SwapState(app) != "in-corso") return false;
+            if (!ScriptAlive(work) && SwapState(app) != "in-corso") return false;
+            // aspetta uno solo: con più clic d'impazienza si aprirebbero altrettante copie
+            using var only = FirstWaiter(work);
+            if (only == null) return true;
+            // su un PC carico la sostituzione può durare più di un minuto; aprirsi prima vorrebbe dire file di due versioni
             bool waited = false;
-            for (int i = 0; i < 240 && ScriptAlive(work); i++) { waited = true; Thread.Sleep(500); }
+            for (int i = 0; i < 1200 && ScriptAlive(work); i++) { waited = true; Thread.Sleep(500); }
             if (SwapState(app) == "in-corso" && !ScriptAlive(work) && Environment.GetEnvironmentVariable("YA_RIPRISTINO") != "1")
             {
                 StartSwap(app, Environment.ProcessId, true, back: true).Dispose();
                 return true;
             }
             if (!waited || ScriptAlive(work)) return false;
+            Thread.Sleep(500);
+            if (OtherCopy() == "YA-CONTEST") return true;   // l'ha già riaperto il copione
             var psi = new ProcessStartInfo(Path.Combine(app, OperatingSystem.IsWindows() ? "YA-CONTEST.exe" : "YA-CONTEST")) { UseShellExecute = false };
             foreach (var a in args) psi.ArgumentList.Add(a);
             Process.Start(psi)?.Dispose();
             return true;
         }
         catch { return false; }   // nel dubbio il programma si apre
+    }
+
+    /// <summary>Il primo che aspetta tiene aperto il file «attesa»; null se c'è già qualcuno.</summary>
+    public static FileStream? FirstWaiter(string work)
+    {
+        try { return new FileStream(Path.Combine(work, "attesa"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+        catch (IOException) { return null; }
     }
 
     /// <summary>A che punto è la sostituzione (file «stato»); vuoto se non è cominciata.</summary>
@@ -388,6 +406,7 @@ public static partial class Updater
         >"%L%\stato" echo %YA_MODO%
         :apri
         popd
+        set "YA_RIAPERTO=1"
         if "%YA_RIAPRI%"=="1" start "" /D "%YA_APP%" "%YA_APP%\YA-CONTEST.exe"
         exit /b 0
 
@@ -409,6 +428,7 @@ public static partial class Updater
             if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi
           fi
         fi
+        YA_RIAPERTO=1; export YA_RIAPERTO
         [ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &
         exit 0
         }

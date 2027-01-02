@@ -97,6 +97,7 @@ public sealed class KstTelnetClient : IKstClient
         while (!ct.IsCancellationRequested)
         {
             var since = DateTime.UtcNow;
+            bool open = true;   // questo collegamento: TcpClient.Connected non va bene, in .NET 8 dopo un secondo di silenzio è falso
             try
             {
                 Status?.Invoke($"collegamento a {_host}:{_port}…");
@@ -124,7 +125,7 @@ public sealed class KstTelnetClient : IKstClient
                         Status?.Invoke("ON4KST: accesso come " + _call);
                         _ = Task.Delay(2500, ct).ContinueWith(_ =>
                         {
-                            if (!Connected && _tcp?.Connected != true) return;
+                            if (ct.IsCancellationRequested || !open) return;
                             Write(_room.ToString());   // stanza (numero del menu)
                             joined = true; Connected = true; failures = 0;
                             Status?.Invoke("ON4KST: collegato");
@@ -160,7 +161,7 @@ public sealed class KstTelnetClient : IKstClient
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
             catch (Exception ex) { Status?.Invoke("ON4KST: " + ex.Message); }
-            Connected = false;
+            open = false; Connected = false;
             try { _tcp?.Dispose(); } catch { }
             if (ct.IsCancellationRequested) return;
             if ((DateTime.UtcNow - since).TotalMinutes > 2) failures = 0;

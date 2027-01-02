@@ -4,6 +4,11 @@ Ampli: {0}	Усилитель: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: диапазон не входит в открытое соревнование (только предупреждение)
 Ampli di nuovo in OPER ({0})	Усилитель снова в OPER ({0})
 Trasmissione bloccata: {0}	Передача заблокирована: {0}
+non conferma i {0}	не подтверждает диапазон {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Передача заблокирована: усилитель уже передаёт и {0}
+l'amplificatore {0}	усилитель {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Усилитель в STBY: {0}, передача идёт только с трансивером
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Усилитель: был в OPER и не отвечает, проверьте диапазон и STBY на усилителе
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Передача заблокирована: {0}, и усилитель не подтверждает STBY
 Amplificatore non risponde: è acceso?	Усилитель не отвечает: он включён?
 Ampli: non risponde, è acceso?{0}	Усилитель: не отвечает, он включён?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	нет усилителя
 ACOM serie S (500S…2020S)	ACOM серии S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (сеть)
 Ampli Italab: allarme {0}	Усилитель Italab: авария {0}
+Ampli Italab: {0}	Усилитель Italab: {0}
 ROS	КСВ
 potenza	мощность
 corrente	ток
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Усилитель SPE: {0}
 Ampli KPA500: {0}	Усилитель KPA500: {0}
 Ampli KPA1500: {0}	Усилитель KPA1500: {0}
 Ampli PowerGenius: {0}	Усилитель PowerGenius: {0}
-Ampli: cambio banda non riuscito	Усилитель: не удалось сменить диапазон
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: не более {1} Вт с трансивера (программа мощность не регулирует)
 Frequenza non cambiata: {0}	Частота не изменена: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Исправьте: Настройки › Трансивер › Таблица по диапазонам
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Фильтр {0}: {1} Гц
 largo	широкий
 stretto	узкий
 Filtro {0} Hz	Фильтр {0} Гц
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Передача остановлена: программа не отвечала 5 секунд
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Удалённый трансивер (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	удалённый трансивер (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Сильный ветер: {0} км/ч с {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Ветер {0} км/ч: антенну вдоль ветра, {1}°
 TX vietato: {0}	TX запрещена: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: главное рабочее место теперь {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: создано секретное слово сети. Остальные ПК просят войти, принимаете их вы здесь
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: этот ПК вошёл в сеть, секретное слово получено и сохранено
+ (ATTENZIONE, altro nominativo: {0})	 (ВНИМАНИЕ, другой позывной: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} предъявляет не тот ключ, что раньше{1}: это тот же ПК после переустановки?
+, codice {0}	, код {0}
+È lo stesso PC	Это тот же ПК
+Rifiuta	Отклонить
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} просит войти в сеть: на том ПК виден код {1}?
+Accetta	Принять
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Запрошен вход в сеть: на главном рабочем месте проверьте код {0} и нажмите «Принять»
+Non collegato: {0}. Si continua a registrare qui	Не подключено: {0}. Запись здесь продолжается
+Chiedi di nuovo	Запросить снова
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Два главных рабочих места: {0} стало главным{1}, пока это было отключено
 un'altra	другое
  alle {0}	 в {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Часы проверены по {0} в {1} UTC: отклонение {2} с
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Внимание: {0} (сервер {1}). Время QSO будет неверным: синхронизируйте часы ПК.
 Orologio a posto: scarto {0} s ({1})	Часы в порядке: отклонение {0} с ({1})
-Importa {0}	Импорт {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	В файле: {0}; в этом журнале {1}.\n\nЭти QSO войдут как QSO другого оператора, со своими повторами, своими очками и своим файлом EDI. Затем заполните локатор и данные в окне «Операторы группы».
-{0} QSO di {1}	{0} QSO от {1}
-c'è	такого оператора нет
-ci sono	таких операторов нет
-Aggiungi e importa	Добавить и импортировать
 loc	лок
 Split: radio non collegata	Split: трансивер не подключён
 Split: non durante la trasmissione	Split: не во время передачи
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Совет: {0}° · {1} ещё не сра
 Consiglio: {0}°	Совет: {0}°
 Rotore → {0}° (automatico)	Ротатор → {0}° (автоматически)
 Direzione sconosciuta: serve il locatore	Направление неизвестно: нужен локатор
-Rotore fermo	Ротатор остановлен
-Rotori fermi	Ротаторы остановлены
+STOP ai rotori…	STOP ротаторам…
+STOP al rotore…	STOP ротатору…
+fermo	остановлен
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP отправлен, но ротатор не сообщает положение: проверьте, что он остановился
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP НЕ ДОШЁЛ ({0}). Повторяю; если антенна всё ещё вращается, отключите питание контроллера
+gira ancora dopo lo STOP, lo ripeto	всё ещё вращается после STOP, повторяю его
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	ВСЁ ЕЩЁ ВРАЩАЕТСЯ после трёх STOP: отключите питание контроллера
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP ТАК И НЕ ДОШЁЛ ({0}): проверьте антенну и, если она вращается, отключите питание контроллера
 In trasmissione: l'accordatore non si tocca	Идёт передача: тюнер трогать нельзя
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Сервер IP-TRX-CTRL 0.6.3: настройка тюнера может заблокировать передачу на несколько минут (приоритет у того, кто находится у трансивера); обновите сервер до 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY в FSK не активен (линия или порт недоступны): проверьте Настройки › Трансивер или выберите AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom в сети: не указан IP-адрес трансивера (Настройки › Трансивер)
 Radio non collegata: {0} (ritento)	Трансивер не подключён: {0} (повторяю попытку)
 WinKeyer pronto	WinKeyer готов
+WinKeyer: {0} (ritento)	WinKeyer: {0} (повторяю попытку)
 lettera per lettera	по буквам
 Keyer CW: {0}	Манипулятор CW: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (повторю при следующей передаче)
+non aperta: {0}	не открыт: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Порт CAT открыт Hamlib: чтобы использовать DTR/RTS на том же порту, включите внутренний мост.
+{0} (riprovo alla prossima trasmissione)	{0} (повторю при следующей передаче)
 Nessuna radio (Impostazioni › Radio)	Нет трансивера (Настройки › Трансивер)
 {0} · collegamento…	{0} · подключение…
 {0} · errore: {1}	{0} · ошибка: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	Манипулятор CW
 il keyer CW non è pronto (Impostazioni › Radio)	манипулятор CW не готов (Настройки › Трансивер)
 In fonia i tasti F suonano i messaggi registrati	В телефоне клавиши F воспроизводят записанные сообщения
 Trasmissione: {0}	Передача: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Сообщение не отправлено: PTT не готов (Настройки › Трансивер)
+il PTT non è pronto	PTT не готов
 Messaggio non partito: la radio non è collegata	Сообщение не ушло: трансивер не подключён
 il keyer CW non ha trasmesso	манипулятор CW ничего не передал
 il keyer FSK non ha trasmesso	манипулятор FSK ничего не передал
 RTTY in FSK non attivo	RTTY в FSK не активен
 libreria RTTY non trovata	библиотека RTTY не найдена
+il PTT non è pronto (Impostazioni › Radio)	PTT не готов (Настройки › Трансивер)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: идёт передача, дождитесь её конца или остановите клавишей Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: удалённый трансивер сейчас не может передавать
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: нужен манипулятор CW (DTR/RTS, WinKeyer, звук) или трансивер, подключённый по CAT
 {0} in coda ({1})	{0} в очереди ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	Декодер CW: {0} — �
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Декодер CW недоступен: {0} (проверьте вход звука в Настройки › Трансивер)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY настроен: mark {0} Гц, space {1} Гц
 RTTY non disponibile: {0}	RTTY недоступен: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO пришло с другого ПК ({0}) и не записано. Если ваш WSJT-X работает там, включите «С другого ПК» в Настройки › Сеть
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X не подключён: порт UDP {0} уже монопольно занят другой программой (JTAlert, GridTracker, другой журнал или ещё открытая копия YA-CONTEST). Закройте её либо укажите в WSJT-X и здесь (Настройки › Сеть) адрес multicast 224.0.0.1, тогда принимать смогут все.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: не указаны e-mail, пароль, позывной или ключ API (Настройки › Сеть)
 Registrato da {0}: {1}	Записано с {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Кластер не подключён, 
 Al cluster: {0}	В кластер: {0}
 Scrivi il nominativo da segnalare	Введите позывной для спота
 Spot inviato: {0}	Спот отправлен: {0}
+{0} delle {1}	{0} в {1}
 Multi-op: regole «{0}»	Multi-op: правила «{0}»
 Multi-op non avviato: {0}	Multi-op не запущен: {0}
 Automatica (dal contest e dalla categoria)	Автоматически (по соревнованию и категории)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	частота в участке мая�
 la frequenza della radio col transverter è impossibile	частота трансивера с трансвертером невозможна
 fermata dall'amplificatore	остановлена усилителем
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW-клавиатура: нет манипулятора CW (Настройки › Трансивер)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW-клавиатура: PTT не готов (Настройки › Трансивер)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: ключ API отклонён, отправка остановлена ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(данные неполные: нужна подписка QRZ XML)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: нет QSO для отправки от {0}, позывного журнала в Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Нет QSO для экспорта
 Cartella per i file EDI (uno per banda)	Папка для файлов EDI (по одному на диапазон)
 Scritti {0} file EDI{1} in {2}	Записано файлов EDI: {0}{1} в {2}
  di {0} operatori	 (операторов: {0})
+; tenuti i tuoi: {0}	; ваши оставлены: {0}
 Testo	Текст
 Esportazione non riuscita: {0}	Экспорт не удался: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Заявленный счёт ({0}): {1}   QSO: {2}, очки: {3}, множители: {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Файл диагностики сохранён: 
 File di diagnosi non creato: {0}	Файл диагностики не создан: {0}
 Salva {0}	Сохранить {0}
 Salvato {0}	Сохранено: {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Импорт журнала Cabrillo, ADIF или EDI в открытое соревнование
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	Импортировано QSO: {0} (уже были: {1})
- e {0} QTC ({1} già presenti)	 и QTC: {0} (уже были: {1})
- · {0} QTC lasciati fuori: questo contest non ne ha	 · пропущено QTC: {0}, в этом соревновании их нет
-Importazione non riuscita: {0}	Импорт не удался: {0}
 Importa macro N1MM (.mc)	Импорт макросов N1MM (.mc)
 Macro N1MM	Макросы N1MM
 Macro non lette: {0}	Макросы не прочитаны: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Пересчитать
 Non riesco a calcolare le categorie di questo log.	Не удаётся рассчитать категории этого журнала.
 Log	Журнал
-importazione di {0} QSO	импорт {0} QSO
+importazione di {0} QSO{1}	импорт {0} QSO{1}
+ e {0} QTC	 и {0} QTC
 inserimento di {0}	ввод {0}
 modifica di {0}	изменение {0}
 cancellazione di {0}	удаление {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Вне разрешённых диапазонов
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: усилитель переходит в standby, и передача идёт без него (перед PTT программа ждёт подтверждения). Во время передачи команды не отправляются никогда.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Вернуть OPER при возврате на разрешённый диапазон (только если STBY включила программа и нет аварий)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Предупреждать, если диапазон не входит в открытое соревнование (только предупреждение)
+Pannello SPE Expert	Панель SPE Expert
+Pannello con comandi e strumenti dell'Expert	Панель с органами управления и приборами Expert
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Из меню Настройки › Панель SPE Expert или правой кнопкой мыши по состоянию усилителя внизу. Только для SPE Expert.
 Rotore	Поворотное устройство
 Rotori d'antenna…	Антенные ротаторы…
 Rotori	Ротаторы
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Связь с модулем УКВ
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (чат ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Только на этом компьютере (127.0.0.1:12071). Модуль УКВ запускается, только если этот флажок включён.
 Ricevi decodifiche e QSO	Принимать декодирования и QSO
+Da un altro PC	С другого ПК
+Accetta anche WSJT-X che gira su un altro computer	Принимать и WSJT-X, работающий на другом компьютере
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Выключено: учитываются только программы этого ПК, и QSO другого рабочего места не попадают в журнал дважды. Включите, если ваш WSJT-X работает не на этом ПК.
 Porta UDP	Порт UDP
 Indirizzo multicast	Адрес multicast
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Необязательно, напр. 224.0.0.1: тот же адрес нужно указать в WSJT-X (Настройки › Reporting › UDP Server). Нужен, если от WSJT-X принимают также JTAlert или GridTracker.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Загружать и уста
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Никогда во время соревнования. Без этой отметки программа предупредит и спросит, что делать.
 Questa installazione	Эта установка
 Backup	Резервная копия
+Sfoglia…	Обзор…
+Cartella per le copie di sicurezza del log	Папка для резервных копий журнала
 Cartella di copia (anche cloud)	Папка копии (также облачная)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Напр. папка OneDrive или Dropbox либо флешка. Копия каждые 10 QSO и каждые 10 минут, с датой и временем в имени: хранятся 5 последних для каждого журнала.
 Senza cartella	Если папки нет
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Каждое записанное Q
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Только новые QSO: исправления и удаления, сделанные в YA-CONTEST, в QLog не попадают. Для всего журнала: Файл › Отправить весь журнал в QLog (уже имеющиеся QSO пропускаются).
 Metodo	Способ
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	База данных: пишет прямо в qlog.db (только добавляет, никогда не меняет строки QLog). При открытом QLog новые QSO появляются в его таблице, только когда QLog перечитает её (смена фильтра или перезапуск): сам QLog не замечает записей других программ. UDP: надёжнее при открытом QLog, он записывает их так же, как от WSJT-X.
-Sfoglia…	Обзор…
 qlog.db di QLog	qlog.db программы QLog
 File qlog.db	Файл qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Пусто = файл QLog по умолчанию (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Адрес главного
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Только для подчинённых: IP или имя главного ПК (напр. 192.168.1.10).
 Porta TCP	Порт TCP
 Parola segreta	Секретное слово
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Одинаковое на всех рабочих местах: кто его не знает, не может отправлять QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Главное рабочее место создаёт его само и передаёт тем ПК, которые вы принимаете: вводить его не нужно. Вручную оно вводится только на ПК с более старой версией. Кто его не знает, не может отправлять QSO.
+PC di fiducia	Доверенные ПК
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	ПК, уже вошедшие в сеть: они узнаются по своему ключу. «Убрать» на главном меняет и слово: остальные доверенные ПК получат новое сами.
  Per {0} con la categoria «{1}»: {2}.	 Для {0} с категорией «{1}»: {2}.
 Regole di trasmissione	Правила передачи
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Автоматически = по положению открытого соревнования и категории (multi-single, multi-two, multi-multi).{0} Остальные пункты задают правила принудительно.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Убрать версию S&P
 In S&P il tasto torna a mandare il messaggio di RUN	В S&P клавиша снова передаёт сообщение RUN
 Sì (Invio)	Да (Enter)
 No (Esc)	Нет (Esc)
-Importa un file EDI	Импорт файла EDI
-contest senza nome	соревнование без названия
-QSO nuovi: {0}   Già nel log: {1}	Новых QSO: {0}   Уже в журнале: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Уже в журнале = та же станция, тот же диапазон, в пределах {0} минут. QSO журнала не меняются.{1}
- Righe ERROR lasciate fuori: {0}.	 Пропущено строк ERROR: {0}.
-Unisci {0} QSO	Объединить: {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	Импортировано QSO: {0} из {1}. «Отменить последнее изменение» уберёт их все сразу
+File EDI cambiato a mano	Файл EDI изменён вручную
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Этот файл изменили после того, как его записал YA-CONTEST:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Оставить мой»: файл останется как есть, даже если вы потом исправите журнал. «Перезаписать»: он создаётся заново из журнала, и исправления, внесённые в файл вручную, теряются.
+Tieni il mio	Оставить мой
+Riscrivi	Перезаписать
 Log EDI per l'invio	Журналы EDI к отправке
 Cambia cartella…	Сменить папку…
 Cartella per i log EDI (uno per banda)	Папка для журналов EDI (по одному на диапазон)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Замечания (щелчок 
 Log EDI per l'invio — {0}	Журналы EDI к отправке — {0}
 Nessun QSO nel log: non c'è niente da inviare.	В журнале нет QSO: отправлять нечего.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	Записано файлов EDI: {0}, операторов: {1}, у каждого свой позывной и свой отчёт: каждый отправляет свои. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	Записано файлов EDI: {0} ({1}) и отчёт {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	Записано файлов EDI: {0}{1} и отчёт {2}. 
 Nessun problema trovato: pronti per l'invio.	Проблем не найдено: готово к отправке.
 {0} errori e {1} avvisi da guardare prima dell'invio.	Просмотрите перед отправкой: ошибок {0}, предупреждений {1}.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nОставлены ваши, изменённые вручную: {0}. Проверяется журнал, а не эти файлы. «Проверить снова и перезаписать» спросит ещё раз.
 Scrittura in {0} non riuscita: {1}	Запись в {0} не удалась: {1}
 File di:	Файлы:
 , 1 errore	, 1 ошибка
@@ -1569,6 +1602,9 @@ Entro il	Срок до
 {0} — {1} errori, {2} avvisi	{0} — ошибок {1}, предупреждений {2}
 Tutte le bande	Все диапазоны
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Щелчок: выбрать QSO в журнале (двойной щелчок в журнале — изменить его)
+Errore imprevisto	Непредвиденная ошибка
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Непредвиденная ошибка: передача остановлена, программа продолжает работу.\n\n{0}\n\nПодробности — в журнале ошибок: Справка › Открыть папку диагностики.
+Errore imprevisto: {0}	Непредвиденная ошибка: {0}
 Operatori, ognuno col suo nominativo — {0}	Операторы, у каждого свой позывной — {0}
 Prima di cominciare in gruppo:\n{0}	Прежде чем начинать в группе:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	У каждого оператора свои повторы, свои очки и свой файл EDI. То, что оставлено пустым в «Локатор» и «Ватты», берётся как у владельца журнала.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Где меня слышат (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Кластер не подключён: выберите в Настройки › Сеть узел со спотами RBN.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	За последние 15 минут ни один скиммер вас не услышал. Дайте CQ в CW или RTTY и проверьте, что узел передаёт споты RBN.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Скиммеры, слышащие вас за последние 15 минут, и медианный уровень; столбики — последние 3 часа. Один и тот же спот скиммер повторяет лишь примерно раз в 10 минут.
+Importa nel log aperto	Импорт в открытый журнал
+Nominativo: {0}	Позывной: {0}
+non scritto nel file	не указан в файле
+Date: {0}	Даты: {0}
+QSO nuovi: {0}   Già nel log: {1}	Новых QSO: {0}   Уже в журнале: {1}
+QTC nuovi: {0}   Già nel log: {1}	Новых QTC: {0}   Уже в журнале: {1}
+Righe ERROR lasciate fuori: {0}.	Пропущено строк ERROR: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Добавляются в {0}. Сначала рядом с оригиналом создаётся копия журнала; потом «Отменить последнее изменение» уберёт их все сразу.
+Importa {0} QSO e {1} QTC	Импортировать {0} QSO и {1} QTC
+Importa {0} QSO	Импортировать {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Импорт журнала Cabrillo, ADIF или EDI в открытое соревнование
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Импортировано: {0} QSO{1}. «Отменить последнее изменение» уберёт их все сразу{2}
+; copia del log di prima: {0}	; копия прежнего журнала: {0}
+Importazione non riuscita: {0}	Импорт не удался: {0}
 QSO incompleto — {0}	Неполное QSO — {0}
 Salvalo lo stesso (S)	Всё равно сохранить (S)
 Non salvarlo (N)	Не сохранять (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Нужно проверить сообще�
 Non chiedermelo più	Больше не спрашивать
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	У этого журнала нет резервной копии: выберите папку на флешке, в сети или в облаке
 Scegli la cartella…	Выбрать папку…
-Cartella per le copie di sicurezza del log	Папка для резервных копий журнала
 Copie di sicurezza del log in {0}	Резервные копии журнала в {0}
 paese sconosciuto	неизвестная страна
 {0} è di… (ora: {1})	{0} из… (сейчас: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Работает {0}: {1} QSO, очков: {2}{
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	В этом журнале позывной один: операторы указываются в «Данные и категория этого соревнования»
 Nominativo non corretto nei QSO già fatti: {0}	Позывной не исправлен в уже проведённых QSO: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} уже есть среди операторов группы: владельцем этого журнала остаётся {1}. Чтобы он работал, выберите его в «Оператор»
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Позывной исправлен на другом рабочем месте: {0}. Действует и здесь
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO от {0}: в этом журнале {1}. QSO остаются за своими операторами. Заполните локатор и данные в окне «Операторы группы»
 è dichiarato	этот оператор не объявлен
 sono dichiarati	эти операторы не объявлены
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT не отпущен: проверьт
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Программа запросила возврат на приём, но не получила подтверждения и повторяет попытку каждую секунду. Esc повторяет сразу
 lettura|{0}	чтение|{0}
 Log già aperto	Журнал уже открыт
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Журнал {0} уже открыт в другой копии YA-CONTEST, на этом или на другом ПК в сети.\n\nЗдесь он открывается только для чтения: его можно просматривать и экспортировать, но нельзя записывать, изменять и удалять QSO. Так порядковые номера не повторяются и ничего не теряется.\n\nЧтобы писать отсюда, закройте другую копию и нажмите «Перечитать журнал» на красной полосе вверху.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Журнал {0} уже открыт в другой копии YA-CONTEST, на этом или на другом ПК в сети.\n\nЗдесь он открывается только для чтения: его можно просматривать и экспортировать, но нельзя записывать, изменять и удалять QSO. Так порядковые номера не повторяются и ничего не теряется.\n\nЧтобы писать отсюда, закройте другую копию и нажмите «Перечитать журнал» на красной полосе вверху.\n\nНастройки, изменённые отсюда, тоже не сохраняются.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	ТОЛЬКО ЧТЕНИЕ: этот журнал открыт в другой копии YA-CONTEST, отсюда нельзя записывать и изменять
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	ТОЛЬКО ЧТЕНИЕ — этот журнал открыт в другой копии YA-CONTEST: здесь ничего нельзя записать и изменить
 Rileggi il log	Перечитать журнал
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Частота изменена: ав�
 Nessuna frequenza di CQ: la memorizza F1	Нет частоты CQ: её запоминает F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO с {0} полное, но не записано: запишите его или повторите команду, чтобы отказаться от него
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Автоматический CQ рядом с вызывной частотой {0}: отойдите при первой возможности
+Pannello SPE Expert…	Панель SPE Expert…
 In attesa:	В ожидании:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Щелчок: сейчас в поле · правая кнопка: убрать из ожидания
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Введите позывной, который нужно поставить в ожидание, затем Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Журнал за другую дату
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Открыт журнал {0}: {1} QSO, последнее {2}.{3}\n\nЕсли сейчас другое соревнование, откройте новый журнал через Файл › Новое соревнование: иначе тогдашние станции окажутся повторами, а нумерация продолжится.
  Una tappa nuova di {0} {1}.	 Новый этап {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nЭто можно выключить в окне «Данные и категория этого соревнования», пункт «Соревнования в несколько этапов».
+⚠ Impostazioni non salvate: {0}	⚠ Настройки не сохранены: {0}
+Impostazioni non lette	Настройки не прочитаны
+Nessun log aperto: riaprilo da File › Apri log	Ни один журнал не открыт: откройте его через Файл › Открыть журнал
+Il log di prima è tornato	Прежний журнал снова на месте
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Журнал, который не находился, теперь есть:\n{0}\n\nЕсли не открыть его сейчас, он останется там: Файл › Открыть журнал.
+Apri quel log	Открыть тот журнал
+Log non trovato	Журнал не найден
+Il log dell'ultima volta non si trova:	Последний открытый журнал не найден:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Возможно, флешка, сетевой диск или облако ещё не готовы. Пока вы не выберете, ни один журнал не откроется, и этот не будет забыт.
+Ancora non si trova.	Всё ещё не найден.
+Riprova	Повторить
+Scegli il log	Выбрать журнал
+Comincia un log nuovo	Начать новый журнал
+Chiudere YA-CONTEST?	Закрыть YA-CONTEST?
+Chiudi (C)	Закрыть (C)
+Resta (R)	Остаться (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Скрывать диапазоны, которые это рабочее место не использует: {0} — изменить
 Modulo VHF da solo nei contest VHF: {0} — cambia	Автоматически открывать модуль УКВ в соревнованиях УКВ: {0} — изменить
+Aggiungila	Добавить
 Nascondi	Скрыть
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Минуты без QSO: перерыв между двумя QSO действителен, только если достигает минимальной длительности по положению. Ctrl+O: часы работы
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Правило вашей категории: с какого времени можно сменить диапазон и сколько смен уже сделано за этот календарный час. Ctrl+O: подробности
@@ -1926,7 +1995,8 @@ Molt./Bonus	Множ./Бонус
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Приёмный фильтр трансивера. Щелчок или Ctrl+Shift+F: узкий / широкий (ширина задаётся в Настройки › Трансивер, манипулятор и звук)
 Riduzione del rumore in SSB	Шумоподавление в SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Чтобы слышать очищенный звук, слушайте через НАУШНИКИ или КОЛОНКИ, ПОДКЛЮЧЁННЫЕ К ПК (выход, выбранный в Настройки › Трансивер, манипулятор и звук › Звук), а не через звуковой выход трансивера: динамик и гнездо наушников трансивера по-прежнему дают исходный звук со всем шумом.\n\nУбавьте громкость трансивера (или отключите от него наушники), чтобы не слышать оба звука сразу со сдвигом в несколько десятков миллисекунд.\n\nНейросеть работает только в SSB, AM и FM; в CW, RTTY и цифровых видах звук проходит без изменений. При очень слабых сигналах (ниже примерно 5 дБ отношения сигнал/шум) она убирает и часть голоса: уменьшите смесь или выключите её (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Щелчок: OPER/STBY · Ctrl+щелчок: сброс аварий
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Щелчок: OPER/STBY · Ctrl+щелчок: сброс аварий{0}
+ · tasto destro: pannello	 · правая кнопка мыши: панель
 {0}: tolti i nominativi in attesa	{0}: позывные в ожидании убраны
 Verifica del regolamento	Проверка по положению
 Verifica non riuscita: {0}	Проверка не удалась: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	В этом соревновании не�
 {0}: nessuno ancora	{0}: пока нет
 {0}: {1} collegati	{0}: сработано {1}
 Totale	Всего
+Mostra	Показать
+Copia	Копировать
+Togli	Убрать
+Nessuno	Нет
 tutti	все
 Postazione	Рабочее место
 Frequenza	Частота
@@ -2087,6 +2161,7 @@ Passa nominativo	Передать позывной
 Postazioni in rete	Рабочие места в сети
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Отправляет выбранному рабочему месту позывной из поля и частоту: там они появятся здесь же и на band map
 Invia	Отправить
+A:	Кому:
 Compare da sola quando arriva un messaggio	Появляется сама, когда приходит сообщение
 Multi-operatore spento (Impostazioni › Rete)	Режим нескольких операторов выключен (Настройки › Сеть)
 Nessun'altra postazione collegata	Других рабочих мест не подключено
@@ -2106,6 +2181,7 @@ superate di {0}	превышено на {0}
 senza pause finiscono alle {0} UTC	без перерывов закончатся в {0} UTC
 bastano fino alla fine	хватит до конца
 Pausa in corso	Текущий перерыв
+oltre le {0} pause ammesse	сверх допустимого числа перерывов ({0})
 già valida	уже действителен
 valida alle {0} UTC	действителен с {0} UTC
 Pause valide	Действительные перерывы
@@ -2425,7 +2501,6 @@ Barre	Столбцы
 Cumulato	Нарастающий
 Confronta con	Сравнить с
 Altro file…	Другой файл…
-Togli	Убрать
 Obiettivo	Цель
 Per banda	По диапазонам
 Per modo	По видам работы
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Антенна повернулась в 
 Bene: il rotore è a posto.	Хорошо: ротатор в порядке.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Направление перепутано: проверьте провода мотора или настройку контроллера, затем повторите проверку. До тех пор не управляйте им с ПК: антенна может войти в запретные секторы.
 STOP	STOP
+Rotore fermo	Ротатор остановлен
 YA-ROT su questo PC (UDP)	YA-ROT на этом ПК (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT, сервер в сети (rotctld)
 Stazione remota (IP-TRX-CTRL)	Удалённая станция (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	Формат N1MM (UDP)
 di serie	по умолчанию
 rosso	красный
+arancio	оранжевый
 giallo	жёлтый
 verde	зелёный
+celeste	голубой
+blu	синий
 viola	фиолетовый
+rosa	розовый
 solo se fuori dal fascio	только если вне луча
 Rotori d'antenna	Антенные ротаторы
 Opzioni	Параметры
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} из {1}…
 {0} rifiutati ({1})	отклонено: {0} ({1})
 fermato: {0}, {1} non inviati	остановлено: {0}, не отправлено: {1}
 blu notte	ночной синий
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nПовреждённый файл отложен в сторону: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Файл настроек повреждён и не читается. Восстановлены настройки последнего удачного запуска: если после него вы что-то меняли, проверьте это. Журналы не затронуты.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Файл настроек повреждён и не читается: программа начинает с настроек по умолчанию. Журналы не затронуты: откройте их через Файл › Открыть журнал.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Другая программа (антивирус, копирование в облако) держит файл настроек занятым: он не прочитан и не затронут. Пока действуют настройки последнего удачного запуска, и ваши изменения не сохраняются. Закройте YA-CONTEST и откройте его чуть позже.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Другая программа (антивирус, копирование в облако) держит файл настроек занятым: он не прочитан и не затронут. Пока действуют настройки по умолчанию, и ваши изменения не сохраняются. Закройте YA-CONTEST и откройте его чуть позже.
 Scambio	Контр. номер
 Mio call	Мой позывной
 Suo call	Его позывной
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Всё в порядке: можно начин�
 Resta una cosa da controllare.	Осталось проверить одно.
 Restano {0} cose da controllare.	Осталось проверить пунктов: {0}.
 Vai al passo	Перейти к шагу
+ (saltato)	 (пропущено)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Те же пункты можно изменить в любой момент в меню «Настройки». Этот мастер открывается снова из Справка › Новые параметры этой версии.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Работать можно, даже если что-то осталось: эти настройки меняются в любой момент в меню «Настройки», а этот мастер открывается снова из Справка › Пошаговая проверка настроек.
 Per cominciare: File › Nuovo contest.	Чтобы начать: Файл › Новое соревнование.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Настройка ATU: после нажатия Expert ждёт несущую от трансивера
+Cambia	Сменить
+Passa all'antenna successiva della banda	Переходит на следующую антенну диапазона
+Ingresso	Вход
+Passa all'altro ingresso (1 o 2)	Переходит на другой вход (1 или 2)
+Bassa	Низкая
+Media	Средняя
+Alta	Высокая
+Luce del display	Подсветка дисплея
+Accesa	Включена
+Spenta	Выключена
+Potenza d'uscita	Выходная мощность
+ROS d'antenna	КСВ антенны
+ROS prima dell'ATU	КСВ до ATU
+Tensione	Напряжение
+Corrente	Ток
+Dissipatore sopra	Верхний радиатор
+Dissipatore sotto	Нижний радиатор
+Combinatore	Сумматор
+Accendi…	Включить…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Включение с ПК по кабелю USB: на настоящем усилителе ни разу не проверялось
+Spegni…	Выключить…
+Spegne l'amplificatore (chiede conferma)	Выключает усилитель (с подтверждением)
+Spegnere l'Expert?	Выключить Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Усилитель выключится. Чтобы снова его включить, нужен его собственный выключатель или «Включить…» по кабелю USB (на настоящем усилителе ни разу не проверялось).
+Spegni	Выключить
+{0}: annullato	{0}: отменено
+{0}: fatto	{0}: выполнено
+Accendere l'Expert dal PC?	Включить Expert с ПК?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Включение с ПК мы ни разу не проверяли на настоящем усилителе: последовательность взята из заметок радиолюбителя (M9XDT), который видел, как она сработала на 2K-FA.\n\n• Только по кабелю USB между ПК и усилителем: не по сети и не через RS-232.\n• Не со старым Expert 1K-FA (его кнопка OFF может перестать отвечать) и не с Taurus 1.0K.\n• Проверьте, что {0} — порт усилителя: на порту трансивера тот же импульс может включить его на передачу.\n• Импульс подаётся только один раз. Если усилитель не отвечает, посмотрите, не включился ли он, прежде чем повторять.
+Accensione	Включение
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · без ATU
+amplificatore non collegato	усилитель не подключён
+amplificatore non avviato	усилитель не запущен
+è già acceso	уже включён
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Открывать модуль УКВ (чат ON4KST, самолёты) автоматически в соревнованиях, где есть один из этих диапазонов от 50 МГц и выше
 Va bene	Хорошо
 Bande di questa postazione	Диапазоны этого рабочего места
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	загруженный файл не
 Estraggo il pacchetto…	Распаковка пакета…
 nel pacchetto manca YA-CONTEST.app	в пакете нет YA-CONTEST.app
 un'altra installazione è in corso	уже идёт другая установка
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	сначала нужно вернуть прежнюю версию: закройте программу и запустите {0} в её папке
 nel pacchetto manca {0}	в пакете нет {0}
 nome non ammesso nel pacchetto: {0}	недопустимое имя в пакете: {0}
 il percorso della cartella del programma è troppo lungo	путь к папке программы слишком длинный
 nella cartella è preparata un'altra versione	в папке подготовлена другая версия
 interrotto	прервано
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  НЕТ  сеть: {0}
 ESITO: aggiornamento riuscito	ИТОГ: обновление прошло успешно
 ESITO: aggiornamento non riuscito (codice {0})	ИТОГ: обновление не удалось (код {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	установка прервалась на полпути, возвращена прежняя версия
 alcuni file sono della versione nuova e altri della vecchia	часть файлов от новой версии, часть от старой
 hai rimesso la versione di prima	вы вернули прежнюю версию
+la versione nuova non si è aperta, è tornata quella di prima	новая версия не открылась, возвращена прежняя
 il setup non è arrivato in fondo (codice {0})	установщик не дошёл до конца (код {0})
 errore {0} del gestore dei pacchetti	ошибка {0} менеджера пакетов
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Максимум сме�
  per trasmettitore	 на передатчик
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} м: не более {1} минут с первого QSO, затем пауза {2} минут; QSO на другом диапазоне завершает сессию
 Limiti provvisori: da confermare sul regolamento ufficiale	Предварительные ограничения: требуют подтверждения по официальному положению
-oltre le {0} pause ammesse	сверх допустимого числа перерывов ({0})
 troppo corta (meno di {0} minuti)	слишком короткий (менее {0} минут)
 inizio	начало
 prima del primo QSO	до первого QSO
@@ -3131,10 +3253,13 @@ la riga	строку
 le righe	строки
 con {0} restano {1} QTC su {2}	с {0} остаётся {1} QTC из {2}
 una stazione non scritta	неуказанной станции
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Принята 1 строка{0}: сохранить её или удалить?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Принято строк: {0}{1}. Сохранить их или удалить?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Принята 1 строка из {0} от {1}: сохранить её или удалить?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Принято строк: {0} из {1} от {2}. Сохранить их или удалить?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Принята 1 строка от {0}: сохранить её или удалить?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Принято строк: {0} от {1}. Сохранить их или удалить?
 \nNessuna riga è completa: non c'è niente da salvare.	\nПолных строк нет: сохранять нечего.
-\nSalvando, rest{0} fuori: {1}.	\nПри сохранении не войдут ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nПри сохранении не войдёт строка: {0}.
+\nSalvando, restano fuori: {0}.	\nПри сохранении не войдут строки: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nЧтобы сохранить их, сначала введите станцию в поле «Позывной».
 mie eccezioni	мои исключения
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	записано, когда правило запрещало передачу: проверьте смены диапазона
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO во время о�
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Один оператор: {0} QSO чередуются между двумя диапазонами в одну и ту же минуту, как будто передача шла на двух диапазонах сразу (напр. {1}). Один оператор может менять диапазон когда угодно, но работать на одном диапазоне за раз.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Два диапазона попеременно в одну и ту же минуту: один оператор передаёт только на одном диапазоне одновременно
 Regola dei {0} minuti	Правило {0} минут
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: QSO на другом диапазоне{2} до истечения {3} минут — {1} (напр. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: слишком ранняя смена диапазона{1}
  o di modo	 или вида работы
@@ -3223,6 +3349,9 @@ continente	континент
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	В уже проведённых QSO остался прежний переданный контрольный номер:\n\n{0}\n\nПрограмма их не меняла. Если вы действительно передавали прежние данные, всё верно: в журнале должно быть то, что вы передали. Если же ошибка была только в программе, исправьте их двойным щелчком по QSO в журнале, поле «Переданный контрольный номер».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Спот не отправлен: последнее QSO ({0}) проведено раньше последних {1} минут. Введите позывной в поле
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Спот не отправлен: частоты QSO с {0} нет в журнале
+Stai trasmettendo: il messaggio si interrompe.	Идёт передача: сообщение прервётся.
+Il QSO con {0} non è ancora nel log: si perde.	QSO с {0} ещё не в журнале: оно будет потеряно.
+La gara è in corso.	Соревнование идёт.
 fermato con Esc prima di partire	остановлено клавишей Esc до начала
 la trasmissione non è partita	передача не началась
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} не записано, сообщение не ушло: {1} — Ctrl+Enter всё равно записывает
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	папка не отвечает
 La copia di sicurezza del log funziona di nuovo ({0})	Резервная копия журнала снова работает ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Резервная копия журнала в {0} НЕ удаётся: {1}. Открытый журнал не затронут.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	В файле: {0}; в этом журнале {1}. Эти QSO войдут как QSO другого оператора, со своими повторами, своими очками и своим файлом EDI. Затем заполните локатор и данные в окне «Операторы группы».
+{0} QSO di {1}	{0} QSO от {1}
+c'è	такого оператора нет
+ci sono	таких операторов нет
+{0} QTC restano fuori: questo contest non ne ha.	Не войдут QTC: {0}. В этом соревновании их нет.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} уже открыт в другой копии
 blocco non creato: {0}	блокировка не создана: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	Нет ODX (CODXC): это {0} {1} {2} 
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Заявлен ODX {0} {1} {2} км, пересчитано {3} {4} {5} км.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Строк ERROR (0 очков, остаются время и переданный номер): {0}, из них отмечено вами «Не считать»: {1}.
 {0} errori, {1} avvisi.	Ошибок: {0}, предупреждений: {1}.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} после {1} ч соревнования: {2} в файле с 0 очков, заявленный счёт — за {3} ч. {4}
 1 QSO fatto	Проведено 1 QSO
 {0} QSO fatti	Проведено {0} QSO
 resta	остаётся
 restano	остаются
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} после {1} ч соревнования: {2} в файле с 0 очков, заявленный счёт — за {3} ч.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} после {1} ч соревнования: {2} в файле с 0 очков, заявленный счёт — за {3} ч. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	В положении не сказано, как заявлять счёт, когда секция объединяет несколько диапазонов: в файле сумма очков этого диапазона, а множители добавляет организатор.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Очки этого диапазона зависят и от QSO на других: заявленный счёт — это сумма очков.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} QSO на этом диапазоне, но не {2} среди операторов файла
-hanno	провели
-è	указан
-sono	указаны
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} в списке, но без QSO на этом диапазоне
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: проводил QSO на этом диапазоне, но его нет среди операторов файла
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: проводили QSO на этом диапазоне, но их нет среди операторов файла
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: есть в списке, но без QSO на этом диапазоне
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: есть в списке, но без QSO на этом диапазоне
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: база данных {0} не существует. Запустите QLog хотя бы раз или выберите файл qlog.db в Настройки › Сеть › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: не удаётся открыть {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} — не читаемая база данных SQLite ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Нет на
 Paesi DXCC	Страны DXCC
 Quadrati	Квадраты
 Percorsi	Трассы
+Mercatore	Меркатор
 Azimutale dalla stazione	Азимутальная от станции
 Proiezione	Проекция
 Vista iniziale	Начальный вид
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Несколько операторов
 Singolo operatore	Один оператор
 fonia	телефон
+digitale	цифровой
 Banda non indicata	Диапазон не указан
 Interlock: {0} sta trasmettendo sui {1}	Блокировка: {0} передаёт на {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: передатчик TX{0} не допускается (только TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: оди
 {0} QSO dal {1} al {2}	{0} QSO с {1} по {2}
 il nominativo è diverso ({0} qui, {1} là)	разные позывные ({0} здесь, {1} там)
 i QSO non sono delle stesse ore	QSO проведены в разное время
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	часы двух ПК не согласованы ({0} UTC здесь, {1} UTC там): исправьте те, что ошибаются
+la parola segreta della rete qui non è quella giusta	секретное слово сети здесь неверное
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	на главном рабочем месте нет секретного слова: введите его и там (Настройки › Сеть) или уберите здесь
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	главное рабочее место закрывает соединение без объяснения (там старая версия): обычно секретное слово другое или часы одного из двух ПК неверны
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	нужно секретное слово сети: обновите YA-CONTEST на этом ПК и запросите вход или введите слово в Настройки › Сеть
+il nome {0} è già usato dalla postazione principale: {1}	имя {0} уже использует главное рабочее место: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Соревнования различаются: главный ПК на {0}, {1} на {2}
+Versione del protocollo diversa ({0} invece di {1})	Версия протокола отличается ({0} вместо {1})
+il nome {0} è già usato da un altro PC collegato: {1}	имя {0} уже использует другой подключённый ПК: {1}
+Rifiutata la connessione di {0}: {1}	Подключение {0} отклонено: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	на главном рабочем месте только что отказали: повторите через пару минут
+ci sono già altri PC che aspettano di entrare: riprova fra poco	входа уже ждут другие ПК: повторите чуть позже
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	на главном рабочем месте никто не ответил на запрос входа
+sulla postazione principale hanno detto di no	на главном рабочем месте отказали
+la chiave di questo PC non è stata dimostrata	ключ этого ПК не подтверждён
+{0} ha ricevuto la parola della rete	{0}: секретное слово сети получено
+la postazione principale non ha dimostrato la sua chiave	главное рабочее место не подтвердило свой ключ
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0}: ключ не тот, что раньше. Если ПК переустановлен или на нём более старая версия, подтвердите его
+{0} deve accettare questo PC	{0} должен принять этот ПК
+Chiesto di entrare nella rete di {0}: codice {1}	Запрошен вход в сеть {0}: код {1}
 Non attivo	Не активно
 Master in ascolto sulla porta {0}	Главный ПК принимает на порту {0}
 Indirizzo del master non impostato	Адрес главного ПК не указан
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Блокировка: главный ПК н
 Interlock non attivo: master non raggiungibile	Блокировка не активна: главный ПК недоступен
 Connessione rifiutata: {0}	Подключение отклонено: {0}
 hello mancante	нет сообщения hello
-il nome {0} è già usato dalla postazione principale: {1}	имя {0} уже использует главное рабочее место: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Соревнования различаются: главный ПК на {0}, {1} на {2}
-Versione del protocollo diversa ({0} invece di {1})	Версия протокола отличается ({0} вместо {1})
-il nome {0} è già usato da un altro PC collegato: {1}	имя {0} уже использует другой подключённый ПК: {1}
-Rifiutata la connessione di {0}: {1}	Подключение {0} отклонено: {1}
 {0} collegato{1}	{0}: подключено{1}
 {0} scollegato	{0}: отключено
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	измените его в Настройки › Сеть › Имя рабочего места (своё на каждом ПК)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, но со старой версией, которая не обменивается QTC: обновите её
 Connessione al master {0}:{1}...	Подключение к главному ПК {0}:{1}...
 Master non raggiungibile: {0}	Главный ПК недоступен: {0}
+Collegamento rifiutato: {0}	Подключение отклонено: {0}
 {0} fra {1} s	{0} через {1} с
 Collegamento rifiutato: {0}. Nuovo tentativo	Подключение отклонено: {0}. Новая попытка
 Riconnessione	Повторное подключение
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	смены исчерпаны: свободно с
 {0} libera alle {1}	{0} свободно с {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log не настроен (e-mail, пароль, позывной, ключ API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log отказал в доступе: {0} — отправка остановлена, проверьте e-mail, пароль, позывной и ключ API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log не принимает QSO с {0}: {1}. Остальные продолжают отправляться
 Non connesso	Не подключено
 Connessione a {0}:{1}...	Подключение к {0}:{1}...
+{0} non risponde	{0} не отвечает
 Connesso a {0}:{1}	Подключено к {0}:{1}
 Connessione chiusa dal server	Соединение закрыто сервером
+{0} non manda più niente da {1} minuti: mi ricollego	{0} ничего не передаёт уже {1} мин: переподключаюсь
 Errore: {0}	Ошибка: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Скед сейчас | pse sked {FREQ} {MODE} now?\nСкед через 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nЗову вас | calling you now {FREQ} {MODE}\nЗовите вы | ok, you call first\nПодождите | QRX 5 min pse\nНе слышу | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nСпасибо | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Сначала выберите станцию в списке пользователей
@@ -4055,7 +4211,9 @@ avvio	запуск
 servizio	обслуживание
 accordo ATU	настройка ATU
 menu impostazioni	меню настроек
+spegnimento	выключение
 trama ACOM troppo lunga	слишком длинный кадр ACOM
+cambio banda non riuscito{0}	не удалось сменить диапазон{0}
 riavvio del watchdog	перезапуск сторожевым таймером
 corrente dei finali troppo alta	слишком большой ток выходных транзисторов
 temperatura troppo alta (si azzera raffreddandosi)	слишком высокая температура (сбрасывается при охлаждении)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	чрезмерное возбуждение н�
 temperatura eccessiva	чрезмерная температура
 avviso sconosciuto '{0}'	неизвестное предупреждение '{0}'
 allarme sconosciuto '{0}'	неизвестная авария '{0}'
-livello di potenza: L, M o H	уровень мощности: L, M или H
-l'Expert non è passato al livello {0}	Expert не перешёл на уровень {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	у SPE Expert нет команды сброса аварий
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert не отвечает (выключен, неверный порт или кабель, открыт KTerm?)
 RX somma di controllo errata, scartato	RX: неверная контрольная сумма, отброшено
 nessun ACK per il tasto 0x{0}	нет ACK на клавишу 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert больше не отвечает (запросов без ответа: {1})
 banda non gestita dall'Expert: {0}	Expert не работает на диапазоне: {0}
+cambio banda superato da un altro comando	смену диапазона вытеснила другая команда
+cambio banda fermato dalla trasmissione	смена диапазона остановлена передачей
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert не перешёл на {0} м (диапазон, возможно, не разрешён или управляется по CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert не перешёл на {0} м (возможно, диапазон не разрешён или управляется по CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	на Taurus 1.0K эта команда не подтверждена: используйте панель самого усилителя
+solo in ricezione	только на приёме
+TUNE solo in STBY	TUNE только в STBY
+l'Expert non risponde: comando non mandato	Expert не отвечает: команда не отправлена
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Не повторяю: посмотрите на его дисплей
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert принял нажатие, но состояние не изменилось
+l'Expert non ha confermato il tasto	Expert не подтвердил нажатие
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert не подтвердил нажатие. Не повторяю: посмотрите на его дисплей
+livello di potenza: L, M o H	уровень мощности: L, M или H
+l'Expert non è passato al livello {0}	Expert не перешёл на уровень {0}
+Luce del display: l'Expert non ha confermato il tasto	Подсветка дисплея: Expert не подтвердил нажатие
+serve il cavo USB: per rete non si può accendere	нужен кабель USB: по сети включить нельзя
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K нельзя включить из программы
+la porta è usata anche da un'altra funzione del programma	порт использует и другая функция программы
+accensione già in corso	включение уже выполняется
+l'Expert risponde già: è acceso	Expert уже отвечает: он включён
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	включение: DTR вкл., выкл., RTS вкл. на {0} мс, DTR вкл. при выключенном RTS
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	импульс отправлен, но Expert не отвечает: посмотрите, включился ли он. Сам я импульс не повторяю
 {0}: apertura	{0}: открытие
 {0}: lettura parametri	{0}: чтение параметров
 {0}: attivazione ricezione	{0}: включение приёма
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	подключено к {0} на {1}
 {0}: scopio in rete non ancora disponibile	{0}: спектроскоп по сети пока недоступен
 scopio di {0} (CI-V {1}h) sul flusso di rete	спектроскоп {0} (CI-V {1}h) в сетевом потоке
 collegamento perso (nessuna risposta da {0} da {1} s)	связь потеряна (нет ответа от {0} уже {1} с)
-{0} non risponde	{0} не отвечает
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; скоро новая попытка
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: не подключено, отброшено байт: {0}
 solo ricezione	только приём
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	на трансиве�
 sulla radio lo spettro dev'essere acceso	на трансивере спектр должен быть включён
 ; servono 115200 baud)	; нужна скорость 115200 бод)
 scegli DTR o RTS per il CW	выберите DTR или RTS для CW
+{0} non è aperta	{0} не открыт
 questa radio o questa versione di Hamlib non inviano CW via CAT	этот трансивер или эта версия Hamlib не передаёт CW по CAT
 scegli DTR o RTS per l'FSK	выберите DTR или RTS для FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	1,5 стоповых бита этот порт не поддерживает: используются 2 стоповых бита
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} не существует: неверный номер порта или отсоединён кабель
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: адаптер не принимает {1} бод при 5 битах ({2}). Используйте FSK на DTR/RTS или адаптер FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} уже использует другая программа или нет прав доступа (группа dialout в Linux)
 {0}: apertura non riuscita	{0}: не удалось открыть
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	для PTT на DTR/RTS нужен порт
 per il PTT via CAT serve la radio	для PTT по CAT нужен трансивер
 PTT su {0} di {1}	PTT на {0} порта {1}
 radio non collegata	трансивер не подключён
-{0} non è aperta	{0} не открыт
 la radio non ha risposto al comando	трансивер не ответил на команду
+il programma non risponde e stava trasmettendo	программа не отвечает, а шла передача
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	программа аварийно завершилась или была закрыта принудительно во время передачи
+il programma risponde di nuovo	программа снова отвечает
+{0}: ricezione	{0}: приём
+{0}: rinuncio	{0}: прекращаю попытки
+la radio non risponde	трансивер не отвечает
 WinKeyer {0} su {1}	WinKeyer {0} на {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer не отвечает на {0} (проверьте порт, кабель и питание; 1200 бод)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer на {0} не ответил при открытии (host open)
 WinKeyer non pronto	WinKeyer не готов
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: доступ запрещён. В Linux добавьте пользователя в группу dialout (sudo usermod -aG dialout $USER) и войдите в сеанс заново; либо порт занят другой программой
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} уже использует другая программа (другой журнал, Omni-Rig, WSJT-X, fldigi…): закройте её или оставьте порт для YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} не существует: неверный номер порта или отсоединён кабель
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: адаптер не поддерживает эти настройки ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} не отвечает (неверный адрес или порт, устройство выключено или порт TCP не активен)
 {0}: collegamento chiuso dall'altra parte	{0}: соединение закрыто другой стороной
@@ -4408,6 +4590,7 @@ porta non indicata	порт не указан
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} уже открыт с {1} другой функцией YA-CONTEST: чтобы использовать его и здесь, нужны те же настройки (сейчас {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: у этого порта нет линий DTR/RTS (сетевое подключение)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: линия {1} уже занята: {2}; одновременно использовать её нельзя: {3}
+porta caduta	порт пропал
 {0}: scrittura non riuscita ({1})	{0}: запись не удалась ({1})
 {0}: lettura non riuscita ({1})	{0}: чтение не удалось ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	при общем порте PTT в Hamlib должен быть RIG или NONE: линиями DTR и RTS управляет YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» не выполнен�
 rigctld: frequenza non leggibile	rigctld: частота не читается
 nessuna risposta	нет ответа
 il controllore non accetta la velocità: rampa non usata	контроллер не принимает скорость: плавный пуск не используется
+{0}: porta persa	{0}: порт потерян
 il controllore GS-232 non risponde	контроллер GS-232 не отвечает
 risposta GS-232 non valida: {0}	недопустимый ответ GS-232: {0}
 il controllore SPID non risponde	контроллер SPID не отвечает
 il controllore EasyComm non risponde	контроллер EasyComm не отвечает
 risposta EasyComm non valida: {0}	недопустимый ответ EasyComm: {0}
+EasyComm I non ha il comando di STOP	у EasyComm I нет команды STOP
 il controllore Prosistel segnala un errore{0}	контроллер Prosistel сообщает об ошибке{0}
  (codice {0})	 (код {0})
 Prosistel su {0}	Prosistel на {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld не отвечает на {0}:{1}
 rotctld ha chiuso il collegamento	rotctld закрыл соединение
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	порт UDP {0} занят: положение ротатора читаться не будет ({1})
 invio UDP al programma dei rotori non riuscito: {0}	отправка по UDP программе ротатора не удалась: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: команда не ушла за 2 секунды
 RX nessuna risposta in {0} ms	RX: нет ответа за {0} мс
 RX (senza terminatore) {0}	RX (без завершающего символа) {0}
 RX incompleta	RX неполный
 {0}° è fuori dalla corsa	{0}° вне хода ротатора
 {0}° è dentro un settore vietato{1}	{0}° внутри запретного сектора{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	чтобы дойти до {0}°, антенне пришлось бы пройти через запретный сектор{1}
+STOP non arrivato: {0}	STOP не дошёл: {0}
+il controllore non risponde	контроллер не отвечает
+gira ancora dopo lo STOP	всё ещё вращается после STOP
 porta AUX 0…9	порт AUX 0…9
 valore AUX 0…255	значение AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP управляет трансивером 1 или трансивером 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	только классический TIFF (не BigTIFF)
 atteso float32	ожидался float32
 georeferenziazione assente	нет географической привязки
+immagine del terreno incompleta	изображение рельефа неполное
 compressione non gestita: {0}	сжатие не поддерживается: {0}
 DEM: scarico {0}	DEM: загрузка {0}
 DEM pronto	DEM готов
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: не загружено зон: {0}, повторю через несколько минут
+scaricamento interrotto	загрузка прервана
+la linea non risponde	линия не отвечает
+Sicuro? Cancella {0}	Точно? Удалить {0}
+Svuota ({0})	Очистить ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Удаляет с диска загруженный рельеф Copernicus. Если загрузка включена, нужные зоны загрузятся снова.
 ON4KST: collegato	ON4KST: подключено
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: отключено, новая попытка через {0} с
 Bande WARC	Диапазоны WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	доступ отклонён
 password errata	неверный пароль
 ON4KST: accesso come {0}	ON4KST: вход как {0}
 ON4KST: password errata	ON4KST: неверный пароль
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Модуль УКВ с этими настройками уже открыт: пользуйтесь им. Если вы его не видите, найдите его среди открытых окон или закройте, затем повторите.
 YA-CONTEST non è avviato	YA-CONTEST не запущен
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Модуль УКВ работает вместе с основной программой: он берёт из неё журнал, диапазон и искомую станцию. Сначала запустите YA-CONTEST (с включённой «Связь с модулем УКВ» в настройках сети), затем снова откройте этот модуль.
 Sked (dalla chat ON4KST e a mano)	Скеды (из чата ON4KST и вручную)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	уже сработана на этом диап�
 da collegare	не сработана
  · quadrato nuovo	 · новый квадрат
 Quadrati nuovi in questa direzione ({0}): {1}	Новые квадраты в этом направлении ({0}): {1}
+Mappa tropo	Карта тропо
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Цветной прогноз тропо по модели GFS и поиск волноводов к соседним странам, в отдельном окне
+Manca il locatore della stazione in YA-CONTEST	В YA-CONTEST не указан локатор станции
+{0} — dati insufficienti per cercare i condotti	{0} — недостаточно данных для поиска волноводов
+Scaricamento dei dati tropo spento nelle impostazioni	Загрузка данных тропо выключена в настройках
+Verifica annullata	Проверка отменена
+Verifica dei condotti non riuscita: {0}	Проверка волноводов не удалась: {0}
+Verifica di nuovo	Проверить снова
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF —карта тропо (прогноз GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Пересчитывает волноводы; ещё действительные данные заново не загружаются
+debole	слабо
+discreto	умеренно
+buono	хорошо
+forte	сильно
+molto forte	очень сильно
+condotto probabile	вероятный волновод
+condotto possibile	возможный волновод
+Cerco i condotti…	Ищу волноводы…
+Nessuna verifica dei condotti	Волноводы не проверялись
+Gira a {0}°	Повернуть на {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Волноводы проверены в {0} UTC, ближайшие {1} ч · GFS за {2} UTC ({3}) · антенна на {4} м над уровнем моря{5}
+ (suolo del modello)	 (земля по модели)
+ · senza climatologia ITU-R P.453	 · без климатологии ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Прогноз по ячейкам около 100 км: он подсказывает, где пробовать, но не гарантирует связь.
 Calcola	Рассчитать
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Потоки: {0}. Максимум рассчитан по долготе Солнца; часы и сторона радианта — по упрощённой модели (радиант над горизонтом, лучше на средней высоте и сбоку от трассы).
 Corrispondente:	Корреспондент:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Луна из {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	из {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Доплер моего эха {0} Гц
 con {0} {1} Hz	с {0} {1} Гц
-Mostra	Показать
 ultimi QSO	последние QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	После каждого QSO здесь появляются более высокие диапазоны соревнования с этой станцией.
 Invia in chat e crea gli sked	Отправить в чат и создать скеды
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Следующее направление: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} в чате или кластере, ещё {1} известных{2}
  · {0}° di rotazione	 · поворот на {0}°
  · nessun rotore: gira a mano	 · нет ротатора: поверните вручную
-Gira a {0}°	Повернуть на {0}°
  · tropo {0}	 · тропо {0}
 {0} da collegare · {1} km	{0} не сработано · {1} км
 nessuno adesso · {0} note	сейчас никого · известных: {0}
@@ -4776,7 +4995,10 @@ Puntamento	Наведение
 Nel fascio	В луче
 Multibanda	Мультидиапазон
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Также станции из баз данных локаторов (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Загружать карты тропо Hepburn и F5LEN (каждые 6 часов, как LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Загружать данные тропо: профили GFS и карты Hepburn и F5LEN (не чаще чем раз в 6 часов)
+Pulsante «Mappa tropo» in alto nella finestra	Кнопка «Карта тропо» вверху окна
+Aprendo la mappa tropo cerca da solo i condotti	При открытии карты тропо искать волноводы автоматически
+vuoto = dal terreno scaricato o dal modello	пусто = по загруженному рельефу или по модели
 Hepburn Europa	Hepburn, Европа
 Hepburn Europa NO	Hepburn, Европа СЗ
 Hepburn Europa E	Hepburn, Европа В
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Максимальное расстояние (км)
 Strumenti VHF: previsione tropo	Инструменты УКВ: прогноз тропо
 Indice	Индекс
+Quota del terreno (m sul mare)	Высота местности (м над уровнем моря)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Карты созданы William Hepburn (dxinfocentre.com) и F5LEN (tropo.f5len.org); их читает модуль из LIVETROPOVHF от IC8TEM. Если указать папку установленного LIVETROPOVHF и в ней есть свежие карты, модуль использует их, ничего не загружая.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«собственный (GFS)» — это собственный прогноз LIVETROPOVHF, рассчитанный здесь по профилям модели GFS: если выбрать его, модуль загружает с NOMADS (NOAA) примерно 1000 км вокруг вашего большого квадрата при каждом новом запуске модели (4 в сутки, около полутора минут).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«собственный (GFS)» — это собственный прогноз LIVETROPOVHF, рассчитанный здесь по профилям модели GFS. Он нужен также для карты тропо и для поиска волноводов. Модуль загружает с NOMADS (NOAA) профили примерно на 1000 км вокруг вашего большого квадрата при каждом новом запуске модели (4 в сутки, около полутора минут).
 Strumenti VHF: multibanda	Инструменты УКВ: мультидиапазон
 Messaggio di QSY	Сообщение QSY
 Frequenze di QSY	Частоты QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Скед через (минут)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	В сообщении: {freq} = частота в МГц, {call} = позывной, {band} = диапазон.
 Strumenti VHF: EME	Инструменты УКВ: EME
 Elevazione minima Luna (°)	Минимальная высота Луны (°)
+probabile	вероятен
+possibile	возможен
+dati insufficienti	недостаточно данных
+mancano i profili del modello in quella zona	в этой зоне нет профилей модели
+nessuno strato che faccia da condotto	нет слоя, который работал бы волноводом
+il condotto si ferma troppo presto	волновод обрывается слишком рано
+il condotto è troppo lontano dalla quota dell'antenna	волновод слишком далеко от высоты антенны
+il condotto copre solo una parte della tratta	волновод покрывает только часть трассы
+antenna fuori dal condotto: il segnale entra a fatica	антенна вне волновода: сигнал входит с трудом
+il corrispondente resta fuori dal condotto	корреспондент остаётся вне волновода
+vento, mare caldo o temporali possono romperlo	ветер, тёплое море или грозы могут его разрушить
+strato sottile per questa banda	слой тонкий для этого диапазона
+strato stimato senza la climatologia ITU-R P.453	слой оценён без климатологии ITU-R P.453
+dati insufficienti: {0}	недостаточно данных: {0}
+nessun condotto a {0} MHz: {1}	нет волновода на {0} МГц: {1}
+l'antenna è dentro	антенна внутри
+l'antenna è sotto di {0} m	антенна ниже на {0} м
+l'antenna è sopra di {0} m	антенна выше на {0} м
+condotto {0} fra {1} sul mare · {2} · {3}	волновод {0} между {1} над уровнем моря · {2} · {3}
+Zona della stazione: {0}	Зона станции: {0}
 risposta troppo grande	ответ слишком большой
 NOMADS: risposta {0}, attendo 30 s	NOMADS: ответ {0}, жду 30 с
 NOMADS non risponde	NOMADS не отвечает
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	полученные данные 
 Previsione propria: interrotta	Собственный прогноз: прерван
 Previsione propria non riuscita: {0}	Собственный прогноз не удался: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Собственный прогноз: GFS за {0} UTC из {1}, точек: {2}, рассчитан в {3} UTC
+griglia salvata rovinata	сохранённая сетка повреждена
 Indice tropo: nessun dato	Индекс тропо: нет данных
 taratura assente	нет калибровки
+{0} {1}: nessuna mappa in elenco	{0} {1}: в списке нет ни одной карты
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: прочитано карт {3}
-Indice tropo: {0} mappe scaricate alle {1} UTC	Индекс тропо: загружено карт {0} в {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Индекс тропо: загружено карт {0} в {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, оставлено прежних: {0} (загрузка неполная)
 Indice tropo: nessuna mappa letta{0}	Индекс тропо: ни одна карта не прочитана{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Индекс тропо: карт {0} (загружены в {1} UTC)
 Indice tropo salvato non leggibile: {0}	Сохранённый индекс тропо не читается: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Индекс тропо: карт {0} (загружены в {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Индекс тропо: карт из LIVETROPOVHF {0} (загружены в {1} UTC)
 Italia	Италия
 Sardegna	Сардиния
@@ -4861,8 +5107,6 @@ Libia	Ливия
 nessun dato	нет данных
 normale	обычно
 miglioramento	улучшение
-forte	сильно
-molto forte	очень сильно
 condotto	волновод
 cornice non trovata	рамка не найдена
 estremi lat/lon della regione da inserire	нужно ввести границы региона lat/lon
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Закрыть панораму
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Источник изменён в YA-CONTEST: снова открываю панораму…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST не отвечает на запрос SDR (старая версия основной программы?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Панорама в отдельном окне (закройте его, чтобы вернуть её сюда).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Связь с YA-CONTEST прервана: нажмите «Открыть панораму», чтобы открыть её здесь снова
 Impostazioni del modulo VHF	Настройки модуля УКВ
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Станции, которые пишут частоту, появляются на панораме; уже сработанные перемещаются на band map. Выключено: текст чата ничего не перемещает.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, порт 23000 (как в NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Самолёты: другие источники
 Chiave airplanes.live	Ключ airplanes.live
 Richiesta ogni (s)	Запрос каждые (с)
 Calcolo interno	Внутренний расчёт
+Terreno sul disco	Рельеф на диске
 Fattore k	Коэффициент k
 Corridoio (km)	Коридор (км)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Рельеф: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Вставить в поле (YA-CONTEST)
 Testo AS in chat	Текст AS в чат
 Mostra in AirScout	Показать в AirScout
 Scollega ON4KST	Отключить ON4KST
+Collegamento con YA-CONTEST ripreso	Связь с YA-CONTEST восстановлена
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST закрылся (или не отвечает): модуль УКВ закрывается.
 ON4KST: scollegato	ON4KST: отключено
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: введите позывной и пароль в Настройки
@@ -5150,3 +5397,4 @@ Anno	Год
 Classe	Класс
 Stazione bonus	Бонусная станция
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	код секции ARI, 3 символа (напр. T01)

@@ -93,7 +93,7 @@ public sealed class OffTimeWindow : Window
             big.Children.Add(Big("Restano", Hm(Math.Max(rem, 0)), rem <= 0 ? "YaMult1" : rem <= 30 ? "YaMult" : "YaMult2",
                 rem < 0 ? $"superate di {Hm(-rem)}" : r.StopAtIfContinuousUtc is DateTime st ? $"senza pause finiscono alle {st:HH:mm} UTC" : "bastano fino alla fine"));
         if (r.Current is { } cur)
-            big.Children.Add(Big("Pausa in corso", Hm(cur.Minutes), cur.Counted ? "YaMult2" : "YaMult", cur.Counted ? "già valida" : $"valida alle {cur.FromUtc.AddMinutes(lim.MinOffMinutes):HH:mm} UTC"));
+            big.Children.Add(Big("Pausa in corso", Hm(cur.Minutes), cur.Counted && !cur.Extra ? "YaMult2" : "YaMult", cur.Extra ? $"oltre le {lim.MaxOffPeriods} pause ammesse" : cur.Counted ? "già valida" : $"valida alle {cur.FromUtc.AddMinutes(lim.MinOffMinutes):HH:mm} UTC"));
         big.Children.Add(Big("Pause valide", r.CountedOffPeriods + (lim.MaxOffPeriods is int mo ? $"/{mo}" : ""), "YaText", $"almeno {lim.MinOffMinutes} min"));
         if (r.MandatoryOffMinutes is int mand && mand > 0 && !r.Ended)
             big.Children.Add(Big("Pausa ancora da fare", Hm(mand), "YaMult", "per arrivare alla fine"));

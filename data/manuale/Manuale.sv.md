@@ -38,9 +38,9 @@ Vad den gör, i korthet:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bitar | installationsprogram för samma paket |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bitar | Hamlib ingår, med DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib ingår, med DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 och senare, 32 bitar | .NET 6, Hamlib ingår, **utan DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 och senare | installationsprogram för samma paket |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 och senare, 64 bitar | .NET 6, Hamlib ingår, **utan DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 och senare, 32 bitar | .NET 6, Hamlib ingår, **utan DeepCW**. Internetanslutningarna använder TLS 1.2: inte provat på Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 och senare | installationsprogram för samma paket. Internetanslutningarna använder TLS 1.2: inte provat på Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 och senare, 64 bitar | .NET 6, Hamlib ingår, **utan DeepCW**. Internetanslutningarna använder TLS 1.2: inte provat på Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bitar | Hamlib från paketet `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib från paketet `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib från paketet `libhamlib4`, **utan DeepCW** |
@@ -77,6 +77,9 @@ I profilmappen:
 | Fil eller mapp | Innehåll |
 |---|---|
 | `impostazioni.json` | alla inställningar |
+| `impostazioni.buona.json` | kopia av inställningarna som gjorts vid den senaste lyckade starten: den används av sig själv om filen skadas |
+| `impostazioni.illeggibile-DATA.json` | den skadade filen, lagd undan |
+| `edi-scritti.json` | används för att känna igen EDI-filer som ändrats för hand |
 | `log` | loggarna (`.yalog`) och dagens avkodade text (`decodifica_AAAAMMGG.txt`) |
 | `dati` | databaser: Master.dta, MASTER.SCP, call history, CALL3, VHF-filer |
 | `voce` | inspelade bokstäver och siffror för den sammansatta rösten |
@@ -100,18 +103,20 @@ I profilmappen:
 
 ### Uppdatera databaserna
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** hämtar `cty.dat` från country-files.com (AD1C) och `MASTER.SCP` från supercheckpartial.com. Filerna hamnar i profilen; programmet läser in dem direkt och öppnar contesten igen, så att länder och poäng räknas om. Ett meddelande i fältet längst ned talar om vad som har uppdaterats. De länder du själv har rättat («… är från…») behålls.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** hämtar `cty.dat` från country-files.com (AD1C) och `MASTER.SCP` från supercheckpartial.com. Filerna hamnar i profilen; programmet läser in dem direkt, även under tävlingen: länder och poäng räknas om och den öppna loggen förblir som den är, med sin Ångra-funktion. Ett meddelande i fältet längst ned talar om vad som har uppdaterats. De länder du själv har rättat («… är från…») behålls.
 
-**Programuppdateringar.** Vid varje start (efter 15 sekunder) och sedan var 6:e timme kontrollerar YA-CONTEST på GitHub om det finns en nyare version. Som standard sköter det allt självt och **aldrig under contesten**: den nya versionen hämtas i bakgrunden, det kontrolleras att filen är identisk med den publicerade (SHA-256 som GitHub anger), en text längst ner meddelar det och den installeras **när du stänger programmet**; nästa gång öppnas det redan uppdaterat. Om den öppna loggens contest pågår, eller om det senaste QSO:t är mindre än en timme gammalt, installeras ingenting utan programmet väntar till nästa stängning. Detsamma gäller om du håller på att stänga av datorn. Om en annan kopia av YA-CONTEST är öppen från samma mapp, eller VHF-modulen om du själv har öppnat den, väntar uppdateringen till nästa stängning: stäng i så fall modulen före programmet. Den som programmet har öppnat stängs av sig själv. Loggen, inställningarna och den portabla profilen behålls. Samma val finns i **Impostazioni › Rete… › Aggiornamento automatico** (Inställningar › Nätverk… › Automatisk uppdatering), med installationens typ och datum för den senaste kontrollen. Hur uppdateringen sker beror på hur du installerade det:
+**Programuppdateringar.** Vid varje start (efter 15 sekunder) och sedan var 6:e timme kontrollerar YA-CONTEST på GitHub om det finns en nyare version. Som standard sköter det allt självt och **aldrig under contesten**: under tävlingen söker och hämtar det ingenting utan väntar till slutet (**Controlla adesso** (Kontrollera nu) fungerar alltid). Sedan hämtas den nya versionen i bakgrunden, det kontrolleras att filen är identisk med den publicerade (SHA-256 som GitHub anger), en text längst ner meddelar det och den installeras **när du stänger programmet**; nästa gång öppnas det redan uppdaterat. Om den öppna loggens contest pågår, eller om det senaste QSO:t är mindre än en timme gammalt, installeras ingenting utan programmet väntar till nästa stängning. Detsamma gäller om du håller på att stänga av datorn. Om en annan kopia av YA-CONTEST är öppen från samma mapp, eller VHF-modulen om du själv har öppnat den, väntar uppdateringen till nästa stängning: stäng i så fall modulen före programmet. Den som programmet har öppnat stängs av sig själv. Loggen, inställningarna och den portabla profilen behålls. Samma val finns i **Impostazioni › Rete… › Aggiornamento automatico** (Inställningar › Nätverk… › Automatisk uppdatering), med installationens typ och datum för den senaste kontrollen. Hur uppdateringen sker beror på hur du installerade det:
 
 | Installation | Hur det uppdateras |
 |---|---|
 | Windows med installationsprogrammet | Vid stängning startar det nya installationsprogrammet tyst (om du installerade för alla användare ber Windows om administratörsbehörighet). |
-| Linux med .deb-paketet | Med apt, som resten av systemet: paketet lägger självt till YA-CONTEST:s signerade arkiv, så uppdateringen kommer via **Programuppdateringar** eller med `sudo apt update && sudo apt upgrade`; om systemet har automatiska uppdateringar (unattended-upgrades) installeras den också av sig själv. Dessutom gör programmet det: det hämtar det nya paketet och installerar det vid stängning; systemet frågar efter lösenordet. Om apt redan har uppdaterat det frågas ingenting. |
+| Linux med .deb-paketet | Med apt, som resten av systemet: paketet lägger självt till YA-CONTEST:s signerade arkiv, så uppdateringen kommer via **Programuppdateringar** eller med `sudo apt update && sudo apt upgrade`. Systemets automatiska uppdateringar (unattended-upgrades) rör den inte, så att programmet inte byts mitt under en tävling. Dessutom gör programmet det: det hämtar det nya paketet och installerar det vid stängning; systemet frågar efter lösenordet. Om apt redan har uppdaterat det frågas ingenting. |
 | Linux: `.rpm`, Arch, Slackware | Programmet hämtar det nya paketet och installerar det vid stängning; systemet frågar efter lösenordet. |
-| Portabel mapp (zip för Windows, tar.gz för Linux, zip för macOS), `.AppImage`, `YA-CONTEST.app` | Vid stängning tar den nya versionen den gamlas plats: dina filer (profilen, portable.txt, loggar) rörs inte. Om något går fel kommer den tidigare versionen tillbaka av sig själv. Mappen måste vara skrivbar; om den inte är det öppnas releasesidan. |
+| Portabel mapp (zip för Windows, tar.gz för Linux, zip för macOS), `.AppImage`, `YA-CONTEST.app` | Vid stängning tar den nya versionen den gamlas plats: dina filer (profilen, portable.txt, loggar) rörs inte. Om något går fel kommer den tidigare versionen tillbaka av sig själv. Med `.AppImage` och `YA-CONTEST.app` ligger den gamla kvar bredvid, med ett namn som slutar på `.vecchio`, tills den nya har öppnats: om den nya inte startar, ta bort den och stryk `.vecchio` ur namnet. Mappen måste vara skrivbar; om den inte är det öppnas releasesidan. |
 
-**Om uppdateringen av mappen avbryts** (strömmen, antivirus) lägger YA-CONTEST vid nästa start tillbaka den tidigare versionen, öppnas igen och talar om det för dig. Om det i stället inte går att öppna hittar du `RIPRISTINA-YA-CONTEST.cmd` i dess mapp (`ripristina-ya-contest.sh` i Linux och Mac): dubbelklicka på den så är den tidigare versionen tillbaka. Filen finns bara tills den nya versionen har öppnats utan problem.
+**Hur lång tid det tar.** Att byta ut filerna är oftast en fråga om sekunder; på en långsam eller hårt belastad dator kan det ta ett par minuter. Om du under tiden dubbelklickar på YA-CONTEST öppnas det inte genast: det väntar tills bytet är klart och öppnas av sig självt, bara en gång.
+
+**Om uppdateringen avbryts** (strömmen, antivirus), med mappen eller med installationsprogrammet för Windows, lägger YA-CONTEST vid nästa start tillbaka den tidigare versionen, öppnas igen och talar om det för dig. Om det i stället inte går att öppna hittar du `RIPRISTINA-YA-CONTEST.cmd` i dess mapp (`ripristina-ya-contest.sh` i Linux och Mac): dubbelklicka på den så är den tidigare versionen tillbaka. Filen finns bara tills den nya versionen har öppnats utan problem. Med installationsprogrammet lägger Windows också självt tillbaka den tidigare versionen, första gången du loggar in igen; om du hade installerat för alla användare kan Windows be dig om administratörsbehörighet.
 
 > ℹ Obs: om Windows-sökvägen innehåller en accent (till exempel användaren «Nicolò») installerades den automatiska uppdateringen inte till och med 0.9.9: hämta den här versionen för hand, de följande kommer av sig själva.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Eller hämta `ya-contest_<versione>_amd64.deb` från releasesidan och installera den med `sudo apt install ./ya-contest_<versione>_amd64.deb`: arkivet läggs till av sig självt. Kommandona är `ya-contest` och `ya-contest-vhf`, och de två posterna finns i programmenyn (Amatörradio). För att ta bort allt: `sudo apt purge ya-contest`.
+Eller hämta `ya-contest_<versione>_amd64.deb` från releasesidan och installera den med `sudo apt install ./ya-contest_<versione>_amd64.deb`: arkivet läggs till av sig självt, första gången; om du sedan tar bort det kommer det inte tillbaka. Kommandona är `ya-contest` och `ya-contest-vhf`, och de två posterna finns i programmenyn (Amatörradio). För att ta bort allt: `sudo apt purge ya-contest`.
 
-**Medföljande databaser.** Paketet innehåller redan `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorer) och `vhfdb_eme_ghz.txt` (EME och GHz) i programmets mapp `data/db`: check partial, N+1 och lokatorerna fungerar direkt. En fil med samma namn i profilens mapp `dati` ersätter den medföljande. Vid första starten, och sedan var 7:e dag, hämtar programmet själv uppdaterade `cty.dat` och `MASTER.SCP` (tyst; bara om det finns något nytt visas ett meddelande). VHF-lokatorerna från IARU-roboten hämtas inte automatiskt, eftersom webbplatsen inte tillåter det för program: den medföljande kopian ligger kvar tills du lägger en ny i mappen `dati`. Om check partial inte hittar någon databas visas en varning med åtgärden i panelen.
+**Medföljande databaser.** Paketet innehåller redan `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF-lokatorer) och `vhfdb_eme_ghz.txt` (EME och GHz) i programmets mapp `data/db`: check partial, N+1 och lokatorerna fungerar direkt. `vhf.csv` och `MasterVHF.dta` kommer från databasen för de europeiska VHF-contesterna i IARU Region 1. En fil med samma namn i profilens mapp `dati` ersätter den medföljande. Vid första starten, och sedan var 7:e dag, hämtar programmet själv uppdaterade `cty.dat` och `MASTER.SCP` (tyst; bara om det finns något nytt visas ett meddelande). VHF-lokatorerna från IARU-roboten hämtas inte automatiskt, eftersom webbplatsen inte tillåter det för program: den medföljande kopian ligger kvar tills du lägger en ny i mappen `dati`. Om check partial inte hittar någon databas visas en varning med åtgärden i panelen.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Inställningar › Databaser › Öppna databasmappen…) öppnar mappen `dati`. Du kan kopiera dit manuellt:
 
@@ -280,7 +285,7 @@ Gränssnittets typsnitt gäller fullt ut från nästa start; storlek och fast te
 
 **File › Nuovo contest…** (Arkiv › Ny contest…) öppnar listan över contester. Skriv en del av namnet eller Cabrillo-koden i fältet **Cerca** (Sök). Det är en tabell med en rad per contest: **Data** (Datum: nästa gång den körs), **Contest**, **Cabrillo / titolo EDI** (Cabrillo / EDI-titel: namnet som står i loggfilen), **Modi** (Trafiksätt), **Bande** (Band), **Ore** (Timmar). Ett klick på en kolumnrubrik sorterar, ett till klick vänder ordningen; som standard är ordningen efter datum, från i dag och framåt, och ditt val behålls. Ett datum med vanlig stil är det publicerade; **≈** betyder beräknat från contestens regel (t.ex. «andra hela helgen i mars») och ska bekräftas; kursivt står de contester där bara månaden är känd («giorno da fissare» – dag ej fastställd) och, längst ner, de där man bara känner till en tidigare upplaga. Håller du musen stilla över en rad visas regelverkets text. Till höger väljer man omfång (**Tutti** (Alla), **HF**, **VHF / UHF / SHF**) och datum (**Tutte le date** (Alla datum), **Solo date accertate** (Bara bekräftade datum), **Prossimi 30 giorni** (Närmaste 30 dagarna)). Contester som är reserverade för stationer i ett annat land, eller där man inte får poäng från ditt land, visas **i grått** med orsaken bredvid namnet (t.ex. «in classifica solo stazioni in Germania» – i resultatlistan bara stationer i Tyskland, «da fuori W/VE non si fanno punti» – utanför W/VE får man inga poäng); landet tas från anropssignalen i **Stazione** (Station). De går fortfarande att välja.
 
-Vid start öppnar programmet den senaste contesten och den senaste loggen igen. Om en contest öppnas utan angiven logg blir filen `CODICE_AAAA.yalog`.
+Vid start öppnar programmet den senaste contesten och den senaste loggen igen. Om en contest öppnas utan angiven logg blir filen `CODICE_AAAA.yalog`. Om den loggen inte hittas (USB-minne, nätverksdisk eller moln som inte är klara än) stannar programmet och frågar: **Riprova** (Försök igen), **Scegli il log** (Välj logg) eller **Comincia un log nuovo** (Börja en ny logg). Om du börjar en ny logg glöms den tidigare inte bort: när den dyker upp igen föreslår programmet den.
 
 **Contester i etapper eller på flera kvällar.** Om den öppna loggens etapp är slut vid start och en annan etapp av samma contest pågår, eller börjar inom 6 timmar, öppnar programmet självt en ny logg med samma uppgifter och talar om det. Den tidigare loggen är orörd: du hittar den i **File › Apri log…** (Arkiv › Öppna logg…). Det händer inte med en logg som du själv har öppnat under de senaste 24 timmarna; i multioperatör, eller om datumen inte är säkra, kommer bara ett meddelande. Det stängs av i **Dati e categoria** (Uppgifter och klass), punkten **Contest a tappe** (Contest i etapper).
 
@@ -299,7 +304,7 @@ När du öppnar en contest:
 
 `.yalog`-loggen är en textfil som bara läggs till: varje inmatning, ändring, borttagning och QTC är en rad som skrivs direkt till disk. Den heter `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` (contest, anropssignal, lokator, datum, tid), till exempel `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» blir «-»): två loggar från samma contest, en hemifrån och en portabelt, går att skilja på namnet. Rättar du anropssignal eller lokator medan loggen är öppen ändras även filnamnet (inte vid multioperatör). På första raden står loggens grunduppgifter. Loggar gjorda med tidigare versioner behåller sitt namn och får uppgifterna första gången du öppnar dem. Om datorn stängs av förlorar du högst det pågående QSO:t; en rad som blivit halvfärdig efter en krasch hoppas över vid omläsning. **File › Apri cartella dei log** (Arkiv › Öppna loggmappen) öppnar mappen.
 
-**Samma logg öppen två gånger.** Om loggen redan är öppen i en annan kopia av YA-CONTEST, på den här datorn eller på en annan i nätverket, öppnas den här **skrivskyddad**, med en röd remsa högst upp: du kan titta på den och exportera den, men inte logga, rätta eller ta bort. Så upprepas inga löpnummer. För att skriva härifrån stänger du den andra kopian och trycker på **Rileggi il log** (Läs om loggen) i remsan.
+**Samma logg öppen två gånger.** Om loggen redan är öppen i en annan kopia av YA-CONTEST, på den här datorn eller på en annan i nätverket, öppnas den här **skrivskyddad**, med en röd remsa högst upp: du kan titta på den och exportera den, men inte logga, rätta eller ta bort. Så upprepas inga löpnummer. För att skriva härifrån stänger du den andra kopian och trycker på **Rileggi il log** (Läs om loggen) i remsan. Inställningar som ändras från en skrivskyddad kopia sparas inte heller. Med två kopior öppna på olika loggar sparar var och en bara det du har ändrat där.
 
 **Logg gjord med en nyare version.** Från 1.0 står det i varje logg vilken version av YA-CONTEST den är gjord med. Om du öppnar en logg från en nyare version, till exempel på en andra dator som inte är uppdaterad, gör programmet först en kopia bredvid loggen, `…_versione-1-2-0.copia-data-ora.yalog`, och säger det sedan i en gul remsa högst upp med kopians sökväg. Du kan köra direkt: uppgifter som den här versionen inte känner till syns inte, men de stannar i loggen även när du rättar ett QSO eller ett QTC. Det blir bara en kopia för varje logg och version. Om kopian misslyckas säger remsan varför, och loggen öppnas ändå. Meddelandet visas bara när loggens format verkligen har ändrats, inte vid varje version; det tas bort i **Impostazioni › Rete › Backup** (Inställningar › Nätverk › Säkerhetskopia), rutan **Log di una versione più nuova** (Loggar från en nyare version), men kopian görs i alla fall.
 
@@ -404,7 +409,7 @@ När stationen svarar dig går du till utväxlingen med mellanslag eller Tab. Ef
 
 **VFO:n vriden i S&P** (bara HF). Om du flyttar dig från en station som är skriven men ännu inte anropad tas anropssignalen bort ur fältet, så att du inte loggar en station på en annans frekvens. Den blir kvar i band map, där den var, med den svaga markeringen «inte anropad». Om du redan har skrivit utväxlingen rörs ingenting. Det stängs av med **Cambio di stazione in S&P** (Byte av station i S&P, kapitel 15).
 
-**När QSO:t hamnar i loggen.** QSO:t loggas när meddelandet som avslutar det verkligen går iväg. Om det inte går iväg (radion frånkopplad, sändning inte tillåten, Esc innan den börjar) förblir fälten ifyllda och du läser «⚠ … inte loggat, meddelandet gick inte iväg»: tryck på Enter igen, eller på **Ctrl+Enter** för att logga ändå. Med Esc när meddelandet redan är i luften finns QSO:t i loggen, och programmet säger det. Om det inte finns något att sända loggas det direkt.
+**När QSO:t hamnar i loggen.** QSO:t loggas när meddelandet som avslutar det verkligen går iväg. Om det inte går iväg (radion eller porten frånkopplad, PTT inte klar, sändning inte tillåten, Esc innan den börjar) förblir fälten ifyllda och du läser «⚠ … inte loggat, meddelandet gick inte iväg»: tryck på Enter igen, eller på **Ctrl+Enter** för att logga ändå. Med Esc när meddelandet redan är i luften finns QSO:t i loggen, och programmet säger det. Om det inte finns något att sända loggas det direkt.
 
 I telefoni är F5 + F2 två röstmeddelanden efter varandra, med PTT nedtryckt.
 
@@ -671,7 +676,7 @@ Keyern väljs i **Impostazioni › Radio, keyer e audio › Manipolazione CW** (
 | none | ingen keyer |
 | winkeyer | WinKeyer på vald port; hastighet, vikt och PTT-tider (för det aktuella bandet) kommer från YA-CONTEST |
 | dtr / rts | DTR- eller RTS-ledningen på en serieport (även samma som CAT, med den interna bryggan) |
-| audio | CW-ton till radions ljudingång, som stannar i USB/AM/FM |
+| audio | CW-ton till radions ljudingång, som stannar i USB/AM/FM; meddelanden som trycks efter varandra ställs i kö |
 | cat | CW:n genereras av radion via CAT, om Hamlib tillåter det |
 
 Med DTR/RTS används ingen separat PTT om PTT använder samma ledning som keyern.
@@ -1018,7 +1023,7 @@ Allt ställs in i **Impostazioni › Radio, keyer e audio…** (Inställningar �
 
 Listan över radioapparater kommer från det inlästa Hamlib-biblioteket (annars från `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache överst, sedan övriga märken. Skriv de första bokstäverna för att söka. Talet inom parentes är Hamlib-modellen.
 
-Om radion inte svarar försöker programmet igen av sig självt. Den avlästa frekvensen visas i remsan; radions trafiksätt ändrar programmets trafiksätt (i en contest med bara FT8/FT4, eller med WSJT-X aktivt, räknas DATA/USB som FT8/FT4). Programmet minns den senaste frekvensen på varje band och trafiksätt. Om radion avvisar en frekvens (ett band den inte har, en gräns som överskrids) återgår skärmen och loggen till den verkliga.
+Om radion inte svarar, eller om USB-kabeln lossnar, försöker programmet igen av sig självt: när radion är tillbaka behöver du inte öppna inställningarna igen. Den avlästa frekvensen visas i remsan; radions trafiksätt ändrar programmets trafiksätt (i en contest med bara FT8/FT4, eller med WSJT-X aktivt, räknas DATA/USB som FT8/FT4). Programmet minns den senaste frekvensen på varje band och trafiksätt. Om radion avvisar en frekvens (ett band den inte har, en gräns som överskrids) återgår skärmen och loggen till den verkliga.
 
 **DATA betyder.** Många radior använder läget DATA (USB-D, LSB-D) både för RTTY och för röstmeddelanden från datorn. I **Impostazioni › Radio, keyer e audio…** (Inställningar › Radio, keyer och ljud…) väljer du vad det ska betyda för loggen: **secondo il contest** (enligt contesten; standard), **RTTY** eller **SSB**. «Enligt contesten» betyder SSB i contester med telefoni och utan vare sig RTTY eller digitala trafiksätt, RTTY i de övriga. Med SSB stannar radion i DATA.
 
@@ -1098,7 +1103,7 @@ I **statusraden** visas «Remoto: banda larga» (bredband) eller «Remoto: solo 
 
 **Säkerhet.**
 - All trafik (kommandon, ljud, spektrum) krypteras med **AES-256-GCM**; varje session får nya nycklar (ECDH P-256-utbyte autentiserat med parkopplingsnyckeln: den som stal nyckeln kunde inte dekryptera tidigare inspelade sessioner).
-- **Parkopplingsnyckeln** ligger i YA-CONTEST:s inställningar (impostazioni.json) liksom lösenorden till radior och tjänster: ge inte den filen till andra. För att ta bort åtkomsten: på servern «togli l'accesso» (ta bort åtkomsten) för den klienten, i YA-CONTEST «Dimentica» (Glöm).
+- **Parkopplingsnyckeln** ligger i YA-CONTEST:s inställningar (impostazioni.json och dess kopior `.buona` och `.illeggibile`) liksom lösenorden till radior och tjänster: ge inte de filerna till andra. För att ta bort åtkomsten: på servern «togli l'accesso» (ta bort åtkomsten) för den klienten, i YA-CONTEST «Dimentica» (Glöm).
 - Nummer och nycklar hamnar aldrig i loggfilerna: i `diagnosi/remoto.log` finns bara tillstånd och mätvärden för förbindelsen.
 - Serverns **fasta kod** är bekväm men mindre säker än det tillfälliga numret: ge den bara till personer du litar på. Servern stänger av parkoppling efter för många felaktiga koder.
 - Serverns portar som är öppna mot internet tar bara emot parkopplade klienter; med en VPN behöver de inte öppnas.
@@ -1268,11 +1273,13 @@ Fördröjning och efterhäng kan ändras band för band i **Tabella per banda…
 
 **Längsta sändningstid** (som standard 120 sekunder, kapitel 15): om ett meddelande eller PTT som styrs av programmet ligger kvar i luften längre stoppas sändningen, även automatiskt CQ; en varning kommer 10 sekunder innan. Räkningen börjar om vid varje meddelande och vid varje tecken som skrivs direkt. Mikrofonen och radions nyckel rörs inte.
 
+**Övervakare.** Tillsammans med programmet startar en andra YA-CONTEST-process, utan fönster. Om programmet kraschar eller tvingas att stängas medan det sänder ställer övervakaren genast tillbaka radion till mottagning; om programmet hänger sig gör den det efter 5 sekunder. Vid mottagning gör den ingenting, och den stängs tillsammans med programmet. Med en serieport och programmet helt låst kan den ingripa först när du har stängt programmet från Aktivitetshanteraren. Med IP-TRX-CTRL sköter servern det.
+
 > ⚠ Varning: De här skydden har inte provats med riktiga radior, och de kan inte göra något om radion inte längre lyssnar på datorn: ha radions eller slutstegets strömbrytare inom räckhåll.
 
 ### TUNE
 
-Knappen **TUNE** sänder en bärvåg under det antal sekunder som anges i **TUNE (secondi)** (TUNE (sekunder), standard 5, från 1 till 60). Tryck på TUNE igen, eller Esc, för att stoppa.
+Knappen **TUNE** sänder en bärvåg under det antal sekunder som anges i **TUNE (secondi)** (TUNE (sekunder), standard 5, från 1 till 60). Tryck på TUNE igen, eller Esc, för att stoppa. Under ett meddelande startar inte TUNE; ett CW-makro på DTR/RTS som trycks under TUNE startar när TUNE är slut.
 
 | Trafiksätt | Vad som sänds |
 |---|---|
@@ -1296,7 +1303,13 @@ Avsnittet **Amplificatore** (Slutsteg) i radiofönstret:
 | Elecraft KPA1500 | COM 38400, eller nätverk |
 | FlexRadio PowerGenius XL | nätverk |
 
-Statusen visas i fältet längst ned: OPER/STBY/TX, band, effekt, SVF, temperatur och ett eventuellt fel (med ⚠, i larmfärg). **Klick** på statusen: OPER/STBY. **Ctrl+klick**: återställning av larmen. Med **Banda automatica** (Automatiskt band) följer slutsteget radions band, aldrig under sändning.
+Statusen visas i fältet längst ned: OPER/STBY/TX, band, effekt, SVF, temperatur och ett eventuellt fel (med ⚠, i larmfärg). **Klick** på statusen: OPER/STBY. **Ctrl+klick**: återställning av larmen. Med **Banda automatica** (Automatiskt band) följer slutsteget radions band, aldrig under sändning. Med en SPE Expert öppnar **högerklick** dess panel.
+
+**Pannello SPE Expert** (SPE Expert-panel; Impostazioni › Pannello SPE Expert… (Inställningar › SPE Expert-panel…)): OPER, STBY, TUNE, antenn, ingång, effekt L/M/H, displaybelysning, avstängning, och mätarna: effekt, SWR vid antennen och före ATU, spänning, ström, temperaturer. Under sändning fungerar bara STBY och belysningen; TUNE bara i STBY. Om slutsteget inte visar effekten av en knapptryckning säger programmet det och upprepar den inte: titta på displayen. Med Taurus 1.0K finns bara OPER/STBY, belysning och mätare. Panelen tas bort med **Pannello SPE Expert** (SPE Expert-panel) i avsnittet Amplificatore (Slutsteg).
+
+**Accendi…** (Slå på…) slår på Expert från datorn enbart med USB-kabeln, efter en bekräftelse. Inte via nätverk, inte med RS-232, inte med Expert 1K-FA och inte med Taurus 1.0K.
+
+> ⚠ Varning: Påslagning från datorn har aldrig provats på ett riktigt slutsteg.
 
 > ⚠ Varning: Slutstegens protokoll har provats med simulatorer byggda utifrån de officiella dokumenten, inte på ett riktigt slutsteg. Detaljer i `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Förstärkaren arbetar bara på de **tillåtna** banden: de som modellen täcker
 
 När radion går till ett band som inte är tillåtet gäller **Fuori dalle bande ammesse** (Utanför de tillåtna banden):
 
-- **STBY automatico** (Automatisk STBY) (standard): slutsteget går till STBY och man sänder utan det; inget bandkommando mot det bandet. Före varje sändning från programmet (CW, RTTY, tal, CW-tangentbord) väntar programmet på att slutsteget bekräftar STBY: bekräftar det inte inom en sekund, sänder programmet inte.
+- **STBY automatico** (Automatisk STBY) (standard): slutsteget går till STBY och man sänder utan det; inget bandkommando mot det bandet. Före varje sändning från programmet (CW, RTTY, tal, CW-tangentbord) väntar programmet på att slutsteget bekräftar STBY: bekräftar det inte inom en sekund, sänder programmet inte. Även på ett tillåtet band väntar det upp till en sekund på att slutsteget bekräftar bandet: bekräftar det inte, ställer programmet det i STBY och sänder med enbart radion.
 - **Blocca la trasmissione del programma** (Spärra programmets sändning): ingen PTT förrän du är tillbaka på ett tillåtet band.
 - **Solo avviso** (Bara varning).
 
-Med **Rimetti OPER** (Återställ OPER) går slutsteget själv tillbaka till OPER när du återvänder till ett tillåtet band, men bara om STBY sattes av programmet, utan larm och efter att slutsteget bekräftat rätt band. Aldrig band-, STBY- eller OPER-kommandon under sändning.
+Med **Rimetti OPER** (Återställ OPER) går slutsteget själv tillbaka till OPER när du återvänder till ett tillåtet band, men bara om STBY sattes av programmet, utan larm och efter att slutsteget bekräftat rätt band. Aldrig band-, STBY- eller OPER-kommandon under sändning. Ett bandbyte eller ett STBY som begärs under sändning utförs så snart radion är tillbaka i mottagning.
 
 Contestens band **spärrar aldrig** förstärkaren: utanför contesten kör man även för diplom, inklusive WARC och 60 m. Med **Avvisa quando la banda non è del contest aperto** (Varna när bandet inte hör till den öppna contesten) visas bara en varning.
 
@@ -1401,6 +1414,8 @@ En till fyra rotorer, i **Inställningar › Antennrotorer…**. Rotorn som var 
 | Alt+L / Alt+Shift+L | vrider bandets rotorer mot stationen i anropssignalfältet / långa vägen |
 | Ctrl+Shift+B | **stoppar alla rotorer** |
 
+Efter ett **STOP** säger programmet «fermo» (stoppad) först när det ser att antennen står stilla. Om STOP inte kommer fram upprepar programmet det i två minuter och talar om det för dig; om antennen fortfarande vrider sig efter tre STOP, bryt strömmen till styrenheten. EasyComm I har inget STOP-kommando.
+
 **Förbjudna sektorer.** De skrivs en per rad, i grader och medurs, med ett namn om du vill: `120-150 tetto del vicino` (grannens tak). Ett andra intervall på samma rad, eller ett namn som innehåller två tal förenade med bindestreck (`casa 12-14`), avvisas. Det tidigare sättet, utan namn och med semikolon (`300-20; 90-110`), fungerar fortfarande. De visas i rött på kompassrosorna och på kartan (det tas bort på fliken **Alternativ**), och lyssningsrundan hoppar över de etapper som hamnar i dem. Rotorn går inte dit och väljer, om den styrs direkt, en väg som inte går genom dem; finns det ingen rör den sig inte och programmet säger vilken sektor som hindrar den. Med YA-ROT, PstRotator, N1MM-formatet och fjärrservern kontrolleras bara målet, eftersom de själva bestämmer vägen.
 
 **Säkerhet.** Om rotorn har fått ett kommando men läget inte ändras på 10 sekunder, eller om den vrider sig i mer än 120 sekunder, stoppar programmet den och varnar (**Rotorn blockerad** och **Längsta vridning**, 0 = kontroll av). Det kräver en rotor som rapporterar sitt läge.
@@ -1441,7 +1456,7 @@ Vad programmet gör:
 
 ## 11. Kluster och spottar
 
-I **Impostazioni › Rete…** (Inställningar › Nätverk…), avsnittet **Cluster / RBN / skimmer** (Kluster / RBN / skimmer), väljer du en nod ur listan: 58 öppna noder med CW/RTTY-skimmer (filen `data/clusters.csv`), först RBN-servrarna, sedan de italienska noderna, de europeiska och resten av världen. Bredvid namnet står skimmertypen. Eller välj en av dina två **indirizzi tuoi** (egna adresser, host:port). Med **Connetti all'avvio** (Anslut vid start) ansluter programmet med din anropssignal; som standard är det avslaget.
+I **Impostazioni › Rete…** (Inställningar › Nätverk…), avsnittet **Cluster / RBN / skimmer** (Kluster / RBN / skimmer), väljer du en nod ur listan: 58 öppna noder med CW/RTTY-skimmer (filen `data/clusters.csv`), först RBN-servrarna, sedan de italienska noderna, de europeiska och resten av världen. Bredvid namnet står skimmertypen. Eller välj en av dina två **indirizzi tuoi** (egna adresser, host:port). Med **Connetti all'avvio** (Anslut vid start) ansluter programmet med din anropssignal; som standard är det avslaget. Om klustret inte skickar något på 15 minuter ansluter programmet igen av sig självt och säger det i fältet längst ned.
 
 | Aktivitet | Rekommenderad nod |
 |---|---|
@@ -1517,12 +1532,18 @@ Flera exemplar av YA-CONTEST i ett nätverk delar loggen, med sändningsinterloc
 2. På en plats: **Collega più postazioni** (Koppla ihop flera platser) påslaget, **Questa postazione** (Denna plats) = principale (huvudplats).
 3. På de andra: secondaria (sekundär), med **Indirizzo della principale** (Huvudplatsens adress, t.ex. 192.168.1.10).
 4. **Nome della postazione** (Platsens namn) olika på varje (t.ex. RUN1, MULT; tomt = datorns namn). Om två datorer har samma namn nekas den andra, med ett meddelande som säger åt dig att ändra det.
-5. Samma **Porta TCP** (TCP-port, standard 12070) och samma **Parola segreta** (Hemligt ord) på alla.
+5. Samma **Porta TCP** (TCP-port, standard 12070). **Parola segreta** (Hemligt ord) skapas av huvudplatsen själv: på de andra ska det inte skrivas in.
 6. **Trasmettitore** (Sändare): 1 (run) eller 2 (mult / TX2).
+
+**Släppa in en dator.** Första gången ber en sekundär plats om att få gå med: högst upp, på båda datorerna, visas samma 6-siffriga kod. Om den stämmer trycker du på **Accetta** (Godkänn) på huvudplatsen. Datorn får ordet och finns kvar bland **PC di fiducia** (Betrodda datorer; **Impostazioni › Rete…** (Inställningar › Nätverk…)): därefter går den med av sig själv. Efter ett **Rifiuta** (Neka) insisterar den datorn inte: **Chiedi di nuovo** (Fråga igen) gör ett nytt försök.
+
+Om en betrodd dator visar en annan nyckel stannar nätverket och frågar: välj **È lo stesso PC** (Det är samma dator) bara om du har installerat om den eller lagt in en äldre version på den. **Togli** (Ta bort), på huvudplatsen, tar ut en dator och byter ordet; de andra får det nya av sig själva.
+
+En dator med en äldre version kan inte fråga: uppdatera den, eller kopiera ordet till den för hand (**Mostra** (Visa) eller **Copia** (Kopiera) på huvudplatsen). Uppdatera alla datorer samtidigt, aldrig medan en tävling pågår.
 
 Varje plats QSO och QTC hamnar i de andras logg; ändringar och borttagningar också. En logg som redan är fylld börjar med den första synkroniseringen. Anslutningens status visas i fältet längst ned. Bredvid loggen ligger filen `.multiop.json` med delningens status. I tester med löpnummer **reserveras numret hos huvudplatsen** när du sänder utväxlingen (i telefoni när du går från anropssignalen till utväxlingen): det är det numret som hamnar i loggen och, så länge nätverket fungerar, skickar två operatörer aldrig samma. Om QSO:t inte blir av lämnar numret en lucka i serien. Om huvudplatsen inte svarar säger en varning att den datorns egen räknare används.
 
-**Annan logg.** Om loggen på en sekundär plats har en annan anropssignal, eller QSO som ligger mer än 3 timmar från nätverkets, utväxlas inga QSO förrän du väljer: **Log nuovo vuoto** (Ny tom logg; fylls med nätverkets QSO, den nuvarande blir kvar i arkivet), **Unisci** (Slå ihop; de två loggarna blir en, för alla) eller **Annulla** (Avbryt; platsen förblir frånkopplad; **Collega** (Anslut), i remsan högst upp, försöker igen). En provlogg som gjorts strax före tävlingen kan se likadan ut: kontrollera själv.
+**Annan logg.** Om loggen på en sekundär plats har en annan anropssignal (även om den är tom), eller QSO som ligger mer än 3 timmar från nätverkets, utväxlas inga QSO förrän du väljer: **Log nuovo vuoto** (Ny tom logg; fylls med nätverkets QSO, den nuvarande blir kvar i arkivet), **Unisci** (Slå ihop; de två loggarna blir en, för alla) eller **Annulla** (Avbryt; platsen förblir frånkopplad; **Collega** (Anslut), i remsan högst upp, försöker igen). En provlogg som gjorts strax före tävlingen kan se likadan ut: kontrollera själv.
 
 **Datorernas tid.** Om klockan på en plats och klockan på huvudplatsen skiljer sig med mer än 2 sekunder visas en varning. Klockorna ändras inte: synkronisera dem i operativsystemet.
 
@@ -1539,6 +1560,8 @@ Varje plats QSO och QTC hamnar i de andras logg; ändringar och borttagningar oc
 Meddelandena finns kvar så länge programmet är öppet.
 
 ### Om huvudplatsen stannar
+
+Om huvudplatsen svarar men inte släpper in datorn säger remsan «Non collegato» (Inte ansluten) och orsaken: hemligt ord, klocka, namnet används redan, annan contest. I så fall visas inte **Diventa principale** (Bli huvudplats): det skulle bli två.
 
 Efter 5 sekunder utan svar visas remsan «Nätverket nere sedan …» högst upp på de sekundära platserna. Var och en fortsätter att logga på sin dator.
 
@@ -1585,11 +1608,11 @@ Före varje sändning (makro, röst, TUNE, CW-tangentbord) begär platsen tillst
 
 I IAC används varje anropssignal bara av sin innehavare. En grupp kan köra med en enda logg, från samma dator eller från flera datorer i nätverk: varje operatör har sina egna dubbletter, sina bonusar, sina poäng och sina EDI-filer. Med en sektionssignal (IQ) förblir loggen en enda, med operatörerna i operatörsfältet.
 
-**Operatörerna.** I **Impostazioni › Operatori, ognuno col suo nominativo…** (Inställningar › Operatörer, var och en med sin anropssignal…) trycker du på **Aggiungi un operatore** (Lägg till en operatör) och skriver anropssignal, lokator, watt, namn, e-post, PClub (ARI-sektionens kod, 3 tecken) och, om det behövs, underklassen. Tom lokator och tomma watt är samma som för loggens innehavare. Högst upp står reglerna som man bör känna till innan man börjar. Om du rättar en anropssignal ändras den även i de QSO som operatören redan har gjort, här och på de andra platserna. En ny logg påbörjas av innehavaren.
+**Operatörerna.** I **Impostazioni › Operatori, ognuno col suo nominativo…** (Inställningar › Operatörer, var och en med sin anropssignal…) trycker du på **Aggiungi un operatore** (Lägg till en operatör) och skriver anropssignal, lokator, watt, namn, e-post, PClub (ARI-sektionens kod, 3 tecken) och, om det behövs, underklassen. Tom lokator och tomma watt är samma som för loggens innehavare. Högst upp står reglerna som man bör känna till innan man börjar. Om du rättar en anropssignal, även innehavarens, ändras den i de QSO som redan är gjorda och i posterna att slutföra, här och på de andra anslutna platserna; den som kör där med den anropssignalen får den rätta. En ny logg påbörjas av innehavaren.
 
 **Byta operatör.** Klicka på anropssignalen bredvid **Operatore:** (Operatör:), under fälten, och välj vem som kör nu; eller skriv **OPON** och Enter. Från och med då är anropssignal, lokator och effekt operatörens egna i meddelandena, i QSO:na och i poängen. I loggen visar kolumnen **Operatore** (Operatör) vems varje QSO är. När loggen öppnas igen fortsätter den med den som körde.
 
-**Flera datorer i nätverk.** Varje QSO förblir den operatörs som gjorde det. Men **operatörernas uppgifter skickas inte över nätverket**: anropssignal, lokator och resten måste skrivas in på varje dator. Om det kommer ett QSO från en operatör som inte finns där visas **⚠ ANROPSSIGNAL: att komplettera** på raden **Operatore** (Operatör): klicka, kontrollera anropssignal och lokator, sedan **OK**. Den operatörens QSO räknas inte för de andra; så länge lokatorn är tom räknas kilometrarna från innehavarens. Om det står «?» i stället för anropssignalen skriver du vem som gjorde de QSO:na.
+**Flera datorer i nätverk.** Varje QSO förblir den operatörs som gjorde det. Men **operatörernas uppgifter skickas inte över nätverket**: anropssignal, lokator och resten måste skrivas in på varje dator. Bara rättelsen av en anropssignal skickas, till de datorer som är anslutna just då: på en dator som var frånkopplad rättar du den där också. Om det kommer ett QSO från en operatör som inte finns där visas **⚠ ANROPSSIGNAL: att komplettera** på raden **Operatore** (Operatör): klicka, kontrollera anropssignal och lokator, sedan **OK**. Den operatörens QSO räknas inte för de andra; så länge lokatorn är tom räknas kilometrarna från innehavarens. Om det står «?» i stället för anropssignalen skriver du vem som gjorde de QSO:na.
 
 **Kopiera från föregående logg.** Förbereder en lista, **loggar inga QSO**: regelverket kräver att varje operatör verkligen gör sitt eget.
 
@@ -1597,7 +1620,7 @@ I IAC används varje anropssignal bara av sin innehavare. En grupp kan köra med
 - Ett klick på en station, eller **Alt+D** för den första, sätter anropssignalen och lokatorn i fälten, att bekräfta. Frekvensen ändras inte och ingenting sänds.
 - Anropa stationen och gör QSO:t: det hamnar i loggen med Enter, med sin egen rapport och sin egen tid. Sedan försvinner stationen ur listan.
 
-**En EDI per operatör och per band.** **File › Prepara i log EDI per l'invio…** (Arkiv › Förbered EDI-loggar för insändning…) skriver alla på en gång; med **File di:** (Filer för:) väljer du vems kontroll du vill se. Var och en skickar in sina egna. Underklassen (NEWBIE, PORTATILE) hamnar i filens anmärkningar. Om du importerar en EDI-, Cabrillo- eller ADIF-fil från en operatör som inte finns i loggen kommer operatören med i gruppen med sina QSO; för Cabrillo och ADIF frågar programmet först (**Aggiungi e importa** (Lägg till och importera)). Kontrollera sedan operatörens uppgifter bland operatörerna.
+**En EDI per operatör och per band.** **File › Prepara i log EDI per l'invio…** (Arkiv › Förbered EDI-loggar för insändning…) skriver alla på en gång; med **File di:** (Filer för:) väljer du vems kontroll du vill se. Var och en skickar in sina egna. Underklassen (NEWBIE, PORTATILE) hamnar i filens anmärkningar. Om du importerar en EDI-, Cabrillo- eller ADIF-fil från en operatör som inte finns i loggen kommer operatören med i gruppen med sina QSO; sammanfattningen före importen säger det. Kontrollera sedan operatörens uppgifter bland operatörerna.
 
 **Vad som skickas ut, och med vilken anropssignal.** Ett QSO skickas bara ut med anropssignalen för den som gjorde det. Där tjänsten bara har en anropssignal lämnas de andra QSO:na utanför och ett meddelande säger hur många de är.
 
@@ -1639,7 +1662,7 @@ En vägs **nominativo di stazione** (stationsanropssignal) ersätter din egen p�
 
 > ⚠ Varning: Skicka inte en väg till samma port som YA-CONTEST tar emot från WSJT-X på: två program på samma maskin kan inte lyssna på samma port (utom med multicast). YA-CONTEST:s egna QSO:er som kommer tillbaka ignoreras i alla fall.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (standard avslaget, port 2237): avkodningarna visas i Testo ricevuto (Mottagen text), QSO som loggats av WSJT-X hamnar automatiskt i loggen («Registrato da …», Loggat av …), med den avkodade lokatorn om utväxlingen inte innehåller den; samma QSO som kommer två gånger kasseras. Trafiksättet följer WSJT-X bara om radion är i DATA eller om CAT saknas; i CW, SSB och FM förblir det radions. I contester utan telefoni följer det WSJT-X även i SSB. Utan CAT är det WSJT-X som anger bandet: 28,074 MHz är 10 meter, eller 144 MHz om den transvertern finns i **Tabella per banda…** (Tabell per band…) och contesten bara är VHF. Om contesten inte tillåter det trafiksättet hamnar QSO:t inte i loggen: det stannar i WSJT-X:s, och ett meddelande säger det. Om porten redan används av ett annat program (JTAlert, GridTracker, en annan loggare), använd **Indirizzo multicast** (Multicastadress) 224.0.0.1, samma i WSJT-X (Settings › Reporting › UDP Server): så tar alla emot.
+**WSJT-X / JTDX / MSHV / NBMODES** (standard avslaget, port 2237): avkodningarna visas i Testo ricevuto (Mottagen text), QSO som loggats av WSJT-X hamnar automatiskt i loggen («Registrato da …», Loggat av …), med den avkodade lokatorn om utväxlingen inte innehåller den; samma QSO som kommer två gånger kasseras. Trafiksättet följer WSJT-X bara om radion är i DATA eller om CAT saknas; i CW, SSB och FM förblir det radions. I contester utan telefoni följer det WSJT-X även i SSB. Utan CAT är det WSJT-X som anger bandet: 28,074 MHz är 10 meter, eller 144 MHz om den transvertern finns i **Tabella per banda…** (Tabell per band…) och contesten bara är VHF. Om contesten inte tillåter det trafiksättet hamnar QSO:t inte i loggen: det stannar i WSJT-X:s, och ett meddelande säger det. Om porten redan används av ett annat program (JTAlert, GridTracker, en annan loggare), använd **Indirizzo multicast** (Multicastadress) 224.0.0.1, samma i WSJT-X (Settings › Reporting › UDP Server): så tar alla emot. Bara programmen som körs på den här datorn räknas; om din WSJT-X finns på en annan dator slår du på **Da un altro PC** (Från en annan dator).
 
 ### Onlinepoäng
 
@@ -1680,13 +1703,13 @@ Vissa contester har olika namn på olika servrar, och YA-CONTEST anpassar dem sj
 
 ### Säkerhetskopia
 
-**Cartella di copia (anche cloud)** (Kopieringsmapp (även moln)): till exempel mappen för OneDrive eller Dropbox, eller ett USB-minne. Loggen kopieras var 10:e QSO och var 10:e minut till en ny fil, `… .copia-data-ora.yalog`; de senaste 5 kopiorna av varje logg finns kvar.
+**Cartella di copia (anche cloud)** (Kopieringsmapp (även moln)): till exempel mappen för OneDrive eller Dropbox, eller ett USB-minne. Skriv in den eller välj den med **Sfoglia…** (Bläddra…). Loggen kopieras var 10:e QSO och var 10:e minut till en ny fil, `… .copia-data-ora.yalog`; de senaste 5 kopiorna av varje logg finns kvar.
 
 Om mappen saknas föreslår en gul remsa högst upp den när du öppnar en ny contest: **Scegli la cartella…** (Välj mappen…), **Non chiedermelo più** (Fråga mig inte igen) eller **Chiudi** (Stäng) (rutan **Senza cartella** (Utan mapp)). Om kopian slutar fungera, till exempel för att USB-minnet har lossnat, säger remsan det med orsaken tills den fungerar igen; den öppna loggen är orörd.
 
 ### Club Log
 
-Med **Invia i QSO a Club Log** (Skicka QSO till Club Log) går varje nyss loggat QSO till clublog.org i contesten **DXpedition**; med **Anche nei contest** (Även i contester) i alla contester. Utan nätverk stannar QSO:na i kön och skickas när nätverket kommer tillbaka. Det krävs **E-mail** (E-post), **Password** (Lösenord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens anropssignal; tomt = den öppna contestens) och **Chiave API** (API-nyckel), som Club Log lämnar ut på begäran via sin helpdesk.
+Med **Invia i QSO a Club Log** (Skicka QSO till Club Log) går varje nyss loggat QSO till clublog.org i contesten **DXpedition**; med **Anche nei contest** (Även i contester) i alla contester. Utan nätverk stannar QSO:na i kön och skickas när nätverket kommer tillbaka. Om Club Log nekar ett QSO säger fältet längst ned vilket och varför, och de andra fortsätter att skickas. Det krävs **E-mail** (E-post), **Password** (Lösenord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens anropssignal; tomt = den öppna contestens) och **Chiave API** (API-nyckel), som Club Log lämnar ut på begäran via sin helpdesk.
 
 **File › Invia tutto il log a Club Log** (Arkiv › Skicka hela loggen till Club Log) skickar hela loggen i en fil: för den första uppladdningen eller efter ett långt avbrott i nätverket. I grupp i IAC skickas bara QSO med en anropssignal (kapitel 12).
 
@@ -1736,9 +1759,9 @@ Särdrag i Cabrillo, enligt regelverken:
 - sändarkolumn för WRTC, för multi-two och för de multi-single som tillåter mult-station;
 - CQ WW RTTY: «DX» för stationer utanför USA och Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Arkiv › Importera › Cabrillo-, ADIF- eller EDI-logg…) lägger till QSO:na i den öppna contesten och hoppar över dem som redan finns (samma anropssignal, band, trafiksätt och minut; om filen har två i samma minut och loggen bara ett kommer det andra med). I WAE-contester följer även **QTC:na** med från Cabrillo-loggen (även från N1MM:s), både mottagna och sända, utan att de som redan finns upprepas. **File › Importa › Definizione di contest N1MM (.udc)…** (Arkiv › Importera › N1MM-contestdefinition (.udc)…) lägger till en contest (sparad i `contest` i profilen): kontrollera poäng och multiplikatorer, UDC beskriver inte alla.
+**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Arkiv › Importera › Cabrillo-, ADIF- eller EDI-logg…) visar först en sammanfattning av alla valda filer: anropssignal, datum, nya QSO och de som redan finns i loggen, samt varningarna (annan contest, annan anropssignal, utanför tiden). Med **Importa** (Importera) gör programmet en kopia av loggen bredvid originalet, lägger till QSO:na och hoppar över dem som redan finns (samma anropssignal, band, trafiksätt och minut; om filen har två i samma minut och loggen bara ett kommer det andra med). I WAE-contester följer även **QTC:na** med från Cabrillo-loggen (även från N1MM:s), både mottagna och sända, utan att de som redan finns upprepas. **File › Importa › Definizione di contest N1MM (.udc)…** (Arkiv › Importera › N1MM-contestdefinition (.udc)…) lägger till en contest (sparad i `contest` i profilen): kontrollera poäng och multiplikatorer, UDC beskriver inte alla. **Modifica › Annulla ultima modifica al log** (Redigera › Ångra senaste ändringen i loggen) tar bort allt på en gång, även QTC, också på de andra platserna.
 
-**Importera en EDI-fil.** Först visas en förhandsgranskning: hur många QSO som är nya, hur många som redan finns i loggen (samma station och band inom 10 minuter; där trafiksättet räknas för dubbletter är CW och telefoni två QSO), och en varning om filen hör till en annan contest eller en annan anropssignal. `ERROR`-rader lämnas utanför. QSO:na kommer in först med knappen **Unisci** (Slå ihop), och **Modifica › Annulla ultima modifica al log** (Redigera › Ångra senaste ändringen i loggen) tar bort dem alla på en gång.
+**Importera en EDI-fil.** I sammanfattningen finns ett QSO redan i loggen om det har samma station och band inom 10 minuter (där trafiksättet räknas för dubbletter är CW och telefoni två QSO). `ERROR`-rader lämnas utanför.
 
 Loggen skickas till arrangören via arrangörens webbplats eller per e-post, med den exporterade Cabrillo- (eller EDI-)filen.
 
@@ -1759,7 +1782,7 @@ Loggen skickas till arrangören via arrangörens webbplats eller per e-post, med
 
 ### Förbereda EDI-loggarna för insändning
 
-**File › Prepara i log EDI per l'invio…** (Arkiv › Förbered EDI-loggar för insändning…) skriver direkt en EDI-fil för varje kört band i `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (i den portabla versionen i `profilo/EDI`; med **Cambia cartella…** (Byt mapp…) väljer du en annan), plus rapporten `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, och kontrollerar dem som rättningsrobotarna gör (IARU/ARI-robot, VHFcc, UBN-rapporter). Överst sammanfattningen per band: QSO, dubbletter, poäng, poängsumma, ODX, sektion och klass. Därunder anmärkningarna, band för band och felen först: saknade, ogiltiga eller 4-teckens lokatorer; lokator som skiljer sig från den i databaserna (call history, MasterVHF, CALL3, vhf.csv: båda visas) eller från den som samma station gett på ett annat band; lokator lika med din; frekvens utanför filens band; omarkerade dubbletter; QSO utanför datumen eller längre än contestens längd; RST och löpnummer som saknas, inte är numeriska, upprepas eller har luckor; modekod som inte stämmer med RST; ogiltiga anropssignaler; ofullständigt huvud (PCall, PWWLo, PSect, PBand, RName, e-post i RHBBS, operatörer vid multioperatör, TName); poäng, summor och ODX omräknade; ovanliga avstånd på mikrovågorna. I Europa byts inte lokatorn under contesten: ett QSO skickat med en annan lokator, eller filer för olika band med olika PWWLo, är fel. Ett klick på en anmärkning markerar QSO:t i loggen (dubbelklicka i loggen för att rätta det); sedan **Ricontrolla e riscrivi** (Kontrollera igen och skriv om). Om regelverkets sektion inte valts säger fönstret det och **Dati e categoria…** (Uppgifter och klass…) låter dig välja den. **Apri cartella** (Öppna mapp) visar filerna som är klara att ladda upp på contestens webbplats.
+**File › Prepara i log EDI per l'invio…** (Arkiv › Förbered EDI-loggar för insändning…) skriver direkt en EDI-fil för varje kört band i `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (i den portabla versionen i `profilo/EDI`; med **Cambia cartella…** (Byt mapp…) väljer du en annan), plus rapporten `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, och kontrollerar dem som rättningsrobotarna gör (IARU/ARI-robot, VHFcc, UBN-rapporter). Överst sammanfattningen per band: QSO, dubbletter, poäng, poängsumma, ODX, sektion och klass. Därunder anmärkningarna, band för band och felen först: saknade, ogiltiga eller 4-teckens lokatorer; lokator som skiljer sig från den i databaserna (call history, MasterVHF, CALL3, vhf.csv: båda visas) eller från den som samma station gett på ett annat band; lokator lika med din; frekvens utanför filens band; omarkerade dubbletter; QSO utanför datumen eller längre än contestens längd; RST och löpnummer som saknas, inte är numeriska, upprepas eller har luckor; modekod som inte stämmer med RST; ogiltiga anropssignaler; ofullständigt huvud (PCall, PWWLo, PSect, PBand, RName, e-post i RHBBS, operatörer vid multioperatör, TName); poäng, summor och ODX omräknade; ovanliga avstånd på mikrovågorna. I Europa byts inte lokatorn under contesten: ett QSO skickat med en annan lokator, eller filer för olika band med olika PWWLo, är fel. Ett klick på en anmärkning markerar QSO:t i loggen (dubbelklicka i loggen för att rätta det); sedan **Ricontrolla e riscrivi** (Kontrollera igen och skriv om). Om regelverkets sektion inte valts säger fönstret det och **Dati e categoria…** (Uppgifter och klass…) låter dig välja den. **Apri cartella** (Öppna mapp) visar filerna som är klara att ladda upp på contestens webbplats. Om du har ändrat en EDI-fil för hand skriver programmet inte om den på egen hand: det frågar **Tieni il mio** (Behåll min) eller **Riscrivi** (Skriv om). En fil som behålls förblir som den är även om du rättar loggen senare; **Ricontrolla e riscrivi** (Kontrollera igen och skriv om) frågar på nytt.
 
 **Vart loggen skickas.** Högst upp finns adressen som loggarna ska skickas till, sista dagen och anmärkningarna ur regelverket, med **Apri** (Öppna) för att gå till webbplatsen eller e-posten. Programmet skickar ingenting av sig självt. Om banden har olika sista dag visar kolumnen **Entro il** (Senast den), bredvid varje band, dess datum; högst upp och i påminnelsen vid start står det närmaste. I grupp i IAC finns en fil för varje operatör och för varje band (kapitel 12).
 
@@ -1964,7 +1987,7 @@ Med OK öppnas contesten igen och poängen räknas om.
 
 **Schermo** (Skärm): **Disegno software** (Mjukvarurendering) vid svart fönster, flimmer eller frysningar med gamla grafikdrivrutiner; gäller från nästa start.
 
-**Amplificatore** (Slutsteg): Modello (Modell), Porta COM dell'ampli (Slutstegets COM-port), Velocità (Hastighet; 0 = modellens standard), Indirizzo IP (IP-adress; slutsteg i nätverk; tomt = COM-port), Porta di rete (Nätverksport; 0 = standard), Banda automatica (Automatiskt band, standard på).
+**Amplificatore** (Slutsteg): Modello (Modell), Porta COM dell'ampli (Slutstegets COM-port), Velocità (Hastighet; 0 = modellens standard), Indirizzo IP (IP-adress; slutsteg i nätverk; tomt = COM-port), Porta di rete (Nätverksport; 0 = standard), Banda automatica (Automatiskt band, standard på), Pannello SPE Expert (SPE Expert-panel, standard på).
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP-enhet): Dispositivo (Enhet; standard ingen), Porta COM del dispositivo (Enhetens COM-port), Velocità (Hastighet; 9600), Cuffie (Hörlurar; standard bara radion med fokus), Banda al dispositivo (Band till enheten; av) och knappen **Prova manuale…** (Manuellt test…). Detaljer i kapitel 10, «SO2R: OTRSP-enhet».
 
@@ -1976,14 +1999,14 @@ Med OK öppnas contesten igen och poängen räknas om.
 |---|---|
 | Cluster / RBN / skimmer (Kluster / RBN / skimmer) | Cluster (Kluster; lista eller egen adress), Indirizzo tuo n. 1 e n. 2 (Egen adress nr 1 och nr 2), Connetti all'avvio (Anslut vid start) |
 | Band map | ordning, lediga luckor med färg och avstånd; Tieni gli spot scritti da persone (Behåll spottar skrivna av människor, 30 minuter) och Tieni gli spot automatici (Behåll automatiska spottar, 30 minuter), från 5 till 240; CQ:ts avstånd från 50 MHz och uppåt, från en svag röst (3000 Hz) och från en mycket stark (10000 Hz); Frequenza di chiamata (Anropsfrekvens; varning, på); Distanza per «Nascondi oltre… km» (Avstånd för «Dölj bortom… km», 800) (kapitel 11) |
-| Altri programmi (Andra program) | Messaggi UDP come N1MM (UDP-meddelanden som N1MM), Destinazione (Destination) e RadioInfo subito oltre (Hz) (RadioInfo direkt över, Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicastadress) |
+| Altri programmi (Andra program) | Messaggi UDP come N1MM (UDP-meddelanden som N1MM), Destinazione (Destination) och RadioInfo subito oltre (Hz) (RadioInfo direkt över, Hz); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (Från en annan dator; av), Porta UDP (UDP-port), Indirizzo multicast (Multicastadress) |
 | Punteggio online (Onlinepoäng) | Questo contest (Denna contest), Tutti i contest (Alla contester), Ogni (minuti) (Var (minuter)), contestonlinescore.com med Nominativo och Password COSB (Anropssignal och Lösenord COSB), contestscope.com, contest.run med Utente och Password (Användare och Lösenord), Altri server (Andra servrar) med Utente och Password, Ultimo invio (Senaste sändning) och Invia ora (Skicka nu) |
 | Aggiornamento automatico (Automatisk uppdatering) | Cerca da solo le versioni nuove (Sök automatiskt efter nya versioner); Versione nuova (Ny version: hämta den och installera den när jag stänger programmet); Questa installazione (Denna installation): typ, senaste kontroll och eventuellt kommando för hand (kapitel 2) |
 | Backup (Säkerhetskopia) | Cartella di copia (Kopieringsmapp); Senza cartella (Utan mapp: föreslå den när jag öppnar en ny contest); Log di una versione più nuova (Loggar från en nyare version; varning, på) |
 | Club Log | Invia i QSO (Skicka QSO), Anche nei contest (Även i contester), E-mail (E-post), Password (Lösenord), Nominativo del log (Loggens anropssignal), Chiave API (API-nyckel) |
 | QRZ.com | Cerca i nominativi (Slå upp anropssignaler), Utente (Användare), Password (Lösenord), Invia i QSO al logbook (Skicka QSO till loggboken), Anche nei contest, Chiave API del logbook (Loggbokens API-nyckel) |
 | QLog | Invia i QSO a QLog (Skicka QSO till QLog), Metodo (Metod: Database eller UDP), File qlog.db (Fil qlog.db) och Sfoglia (Bläddra), Copia di sicurezza (Säkerhetskopia), Schemi più recenti (Nyare scheman), Indirizzo UDP di QLog (QLog:s UDP-adress), Prova (Testa) |
-| Multi-operatore (Multioperatör) | Collega più postazioni (Koppla ihop flera platser), Questa postazione (Denna plats), Nome (Namn), Indirizzo della principale (Huvudplatsens adress), Porta TCP (TCP-port), Parola segreta (Hemligt ord), Regole di trasmissione (Sändningsregler), Trasmettitore (Sändare); Rete caduta (Nätverket nere: remsa högst upp, på); TX VIETATO (TX FÖRBJUDET: röd ruta ovanför loggen, på); CQ automatico e QSO degli altri (Automatisk CQ och de andras QSO; på) |
+| Multi-operatore (Multioperatör) | Collega più postazioni (Koppla ihop flera platser), Questa postazione (Denna plats), Nome (Namn), Indirizzo della principale (Huvudplatsens adress), Porta TCP (TCP-port), Parola segreta (Hemligt ord), PC di fiducia (Betrodda datorer), Regole di trasmissione (Sändningsregler), Trasmettitore (Sändare); Rete caduta (Nätverket nere: remsa högst upp, på); TX VIETATO (TX FÖRBJUDET: röd ruta ovanför loggen, på); CQ automatico e QSO degli altri (Automatisk CQ och de andras QSO; på) |
 
 Betydelsen finns i kapitel 11, 12 och 13.
 
@@ -2019,7 +2042,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | Alt+F9 / Alt+F10 | CW-hastighet −2 / +2 WPM |
 | Ctrl+T | tune (bara i CW) |
 | Ctrl+Home / Ctrl+End | första / sista QSO i loggen |
-| Alt+E | avslutar programmet |
+| Alt+E | avslutar programmet; under tävling, under sändning eller med ett halvskrivet QSO frågar det först (**Chiudi** (Stäng) C, **Resta** (Stanna kvar) R) |
 | Ctrl+A | visar eller döljer bandmap / kluster |
 | Ctrl+O | aktiva timmar och pauser (kapitel 5) |
 | Ctrl+B / Ctrl+Shift+B | vrider bandets rotorer mot stationen / stoppar alla rotorer |
@@ -2079,6 +2102,7 @@ Avsnitten **Macro CW** (CW-makron) och **Macro RTTY** (RTTY-makron) (12 rader va
 | högerklick | F-knapp | öppnar makrot för den tangenten, i den uppsättning som används (RUN eller S&P) |
 | klick | band i remsan | QSY till det bandet |
 | klick / Ctrl+klick | slutstegets status | OPER/STBY / återställning av larmen |
+| högerklick | slutstegets status (SPE Expert) | Experts panel |
 | dubbelklick | loggrad | redigerar QSO:t |
 | klick / högerklick | station bland QSO «Att slutföra» | återställer frekvens, trafiksätt och fält / vrider antennen eller tar bort den |
 | klick / högerklick | «↺ 30 s» i fältet längst ned | lyssnar igen på de senaste 30 sekunderna / sparar dem i en fil |
@@ -2114,6 +2138,8 @@ Om det finns ändrade regelverk säger ett meddelande i fältet längst ned det.
 
 ### Fel
 
+Ett oväntat fel stänger inte programmet: sändningen stoppas, varningen **Errore imprevisto** (Oväntat fel) visas med orsaken och man fortsätter.
+
 Felen skrivs i `errori.log` i profilens mapp `diagnosi` (**Aiuto › Apri cartella della diagnosi**, Hjälp › Öppna diagnosmappen). Över 2 MB blir filen `errori.log.1` och en ny öppnas.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Hjälp › Skapa diagnosfil (att skicka till utvecklaren)…) sparar en zip-fil där du väljer, med:
@@ -2138,6 +2164,7 @@ Om programmet inte öppnas, starta det med `--verboso`: det registrerar allt fr�
 
 | Problem | Vad du gör |
 |---|---|
+| «il PTT non è pronto» (PTT är inte klar) | PTT-porten finns inte eller radion svarar inte: kontrollera kabeln och **PTT** i Impostazioni › Radio (Inställningar › Radio). Vid nästa meddelande försöker programmet igen |
 | «Hamlib non trovata» (Hamlib hittades inte) | Windows: Hamlib ingår i paketet; Linux: installera `libhamlib4`; macOS: Hamlib från Homebrew; eller ange **Cartella di Hamlib** (Hamlib-mapp) |
 | «La porta del CAT è aperta da Hamlib» (CAT-porten är öppnad av Hamlib) | slå på **Porta condivisa (ponte interno)** (Delad port (intern brygga)) för att använda DTR/RTS på samma port |
 | «CAT borta», frekvensen i rött | radion svarar inte: kontrollera kabel, strömförsörjning och port. Loggen fortsätter; bekräfta bandet vid första QSO:t (kapitel 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST är fri programvara: GNU General Public License v3.0 eller senare (fi
 
 ## 20. VHF-modul: ON4KST-chatt och aircraft scatter
 
-VHF-modulen är ett andra program, **YA-CONTEST-VHF**, tänkt för en andra skärm under VHF/UHF-contester. Den installeras tillsammans med YA-CONTEST (i Start-menyn: «YA-CONTEST VHF») men startar bara om YA-CONTEST redan körs: annars visas en varning och den stängs. Så förblir huvudprogrammet lätt. I VHF-contester som använder något av den här platsens band öppnas den av sig själv, utan att ta över tangentbordet, och stängs tillsammans med programmet. I contester som också har HF-band öppnas den bara när radion går till ett av de banden från 50 MHz och uppåt. Om du själv stänger den kommer den inte tillbaka förrän du byter contest. Den öppnas också från **Visualizza › Apri il modulo VHF** (Visa › Öppna VHF-modulen); den stängs av från **Impostazioni › Modulo VHF da solo nei contest VHF** (Inställningar › VHF-modulen automatiskt i VHF-contester).
+VHF-modulen är ett andra program, **YA-CONTEST-VHF**, tänkt för en andra skärm under VHF/UHF-contester. Den installeras tillsammans med YA-CONTEST (i Start-menyn: «YA-CONTEST VHF») men startar bara om YA-CONTEST redan körs: annars visas en varning och den stängs. Bara en kan vara öppen åt gången: om du öppnar den igen talar ett meddelande om att den redan finns. Så förblir huvudprogrammet lätt. I VHF-contester som använder något av den här platsens band öppnas den av sig själv, utan att ta över tangentbordet, och stängs tillsammans med programmet. I contester som också har HF-band öppnas den bara när radion går till ett av de banden från 50 MHz och uppåt. Om du själv stänger den kommer den inte tillbaka förrän du byter contest. Den öppnas också från **Visualizza › Apri il modulo VHF** (Visa › Öppna VHF-modulen); den stängs av från **Impostazioni › Modulo VHF da solo nei contest VHF** (Inställningar › VHF-modulen automatiskt i VHF-contester).
 
 > ℹ Obs: Förbindelsen mellan de två programmen är lokal (127.0.0.1, port 12071). Den slås på i **Impostazioni › Rete… › Collegamento modulo VHF** (Inställningar › Nätverk… › Anslutning till VHF-modul) (på som standard).
 
@@ -2274,7 +2301,7 @@ Om du använder AirScout av DL2ALF, slå på dess server i AirScouts inställnin
 
 ### Terräng (Copernicus)
 
-Utan AirScout kan modulen också kontrollera fri sikt över terrängen, din och DX:ens mot flygplanet, med den digitala modellen Copernicus (GLO-90, cirka 90 m; GLO-30 på begäran). Rutorna laddas bara ned om du slår på **Scarica il terreno Copernicus** (Ladda ned Copernicus-terräng), och bara längs vägen; de stannar i mappen `dem` i profilen. Höjden på din antenn skrivs i **Procedura guidata** (Guide) eller i **Impostazioni…** (Inställningar…), där även k-faktorn finns (4/3 som standard).
+Utan AirScout kan modulen också kontrollera fri sikt över terrängen, din och DX:ens mot flygplanet, med den digitala modellen Copernicus (GLO-90, cirka 90 m; GLO-30 på begäran). Rutorna laddas bara ned om du slår på **Scarica il terreno Copernicus** (Ladda ned Copernicus-terräng), och bara längs vägen; de stannar i mappen `dem` i profilen. I minnet tar terrängen högst 300 MB. I **Impostazioni…** (Inställningar…), under **Terreno sul disco** (Terräng på disken), ser du hur mycket plats den tar och med **Svuota** (Töm) tar du bort den (det första klicket ber om bekräftelse); de områden som behövs laddas ned igen. Höjden på din antenn skrivs i **Procedura guidata** (Guide) eller i **Impostazioni…** (Inställningar…), där även k-faktorn finns (4/3 som standard).
 
 > ℹ Obs: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Utan AirScout kan modulen också kontrollera fri sikt över terrängen, din och 
 
 Nederst, bredvid fliken **Aircraft scatter**, finns fem hjälpflikar för contesten. Inställningarna finns längst ned i modulens **Impostazioni…** (Inställningar…), i delen «Strumenti VHF» (VHF-verktyg). Den första, **Riktning**, visar vart det lönar sig att vrida antennen: den summerar kilometrarna till stationerna som ännu inte körts i varje riktning (ON4KST-chatten, clustret, skeden de närmaste 10 minuterna och, med liten vikt, lokatordatabaserna) och flyttar ned nyligen avlyssnade riktningar. **Vrid**, eller ett klick på rosen, för antennen dit. **Lyssningsrunda** går från en riktning till nästa med de tider du skriver (azimut/sekunder, t.ex. `325/60, 0/60`), med dem som tas **Från bästa riktningarna** eller **Från de tätast befolkade smårutorna**: den väntar medan du sänder eller det finns en anropssignal i fältet, och pausas om du vrider antennen på annat sätt. Etapper i förbjudna sektorer hoppas över. Medan du ropar CQ rör sig antennen inte av sig själv, inte ens i pauserna, och rundan fortsätter en minut efter det senaste CQ:t. Med **Vrid även medan jag ropar CQ, efter N CQ** (av som standard, N = 3) gör den N CQ per riktning, lyssnar hela pausen efter det sista och vrider sedan; det automatiska CQ:t väntar tills antennen har kommit fram, högst en och en halv minut. Om du själv trycker på F1 går CQ:t iväg direkt. Bredvid varje etapp står staden och de smårutor med 6 tecken som har flest stationer i den riktningen (t.ex. «Roma JN61FU 23, JN61GV 23»), räknade i IARU-robotens databas (iaru.oevsv.at) inom 750 km från dig; avståndet ändras i **Smårutor inom km**. **Alla smårutor** öppnar hela listan, ruta för ruta och för alla länder: ett klick vrider antennen dit. Under finns stegen på **±1, ±2, ±5 och ±10** grader, **fri vridning** åt båda hållen och **STOP**. Med **Räkna med tropoprognosen** väger stationer bortom 200 km tyngre där tropon är öppen. Gäller från 144 MHz och uppåt; på 50 och 70 MHz med sin kryssruta; på HF är den avstängd. Utan rotor blir den en påminnelse att vrida för hand.
 
-**Tropo** — prognos för troposfärisk utbredning för de kommande 72 timmarna, beräknad med motorn i **LIVETROPOVHF** av IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): tropoindexkartorna från William Hepburn (dxinfocentre.com) och F5LEN (tropo.f5len.org) läses färg för färg och samplas längs storcirkeln från din lokator mot de viktigaste länderna (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Nordafrika…). I rutan bredvid **Uppdatera** väljer du källan: de två kartorna eller bara en av dem, eller **egen (GFS)**, LIVETROPOVHF:s «egna» prognos som modulen beräknar ur profilerna i GFS-modellen (NOAA). Den täcker cirka 1000 km runt din ruta med 4 tecken, var tredje timme i 3 dagar, med samma index från 0 till 10, för 144 MHz. Den hämtar cirka 1,5 MB på en och en halv minut, bara om du väljer den, vid varje ny modellkörning (fyra om dagen); om NOAA inte svarar provar den med Open-Meteo. Tunna dukter nära marken kan undgå den.
+**Tropo** — prognos för troposfärisk utbredning för de kommande 72 timmarna, beräknad med motorn i **LIVETROPOVHF** av IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): tropoindexkartorna från William Hepburn (dxinfocentre.com) och F5LEN (tropo.f5len.org) läses färg för färg och samplas längs storcirkeln från din lokator mot de viktigaste länderna (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Nordafrika…). I rutan bredvid **Uppdatera** väljer du källan: de två kartorna eller bara en av dem, eller **egen (GFS)**, som är standard: LIVETROPOVHF:s «egna» prognos som modulen beräknar ur profilerna i GFS-modellen (NOAA). Den täcker cirka 1000 km runt din ruta med 4 tecken, var tredje timme i 3 dagar, med samma index från 0 till 10, för 144 MHz. Den hämtar cirka 1,5 MB på en och en halv minut, om hämtningen är på, vid varje ny modellkörning (fyra om dagen); om NOAA inte svarar provar den med Open-Meteo. Tunna dukter nära marken kan undgå den.
 
 - Tabellen har en rad per riktning (azimut och avstånd) och en kolumn var 6:e timme; talet är medelindex längs vägen, i färgerna från Hepburns teckenförklaring. «Fino a» (Upp till) är avståndet dit medelvärdet håller sig från 3 och uppåt.
 - Rosen till vänster visar samma riktningar vid den tid som valts i **Ora** (Tid): den färgade strålen når så långt som ducten förblir öppen.
 - Överst den bästa förutsedda öppningen, med azimuten att vrida antennen mot och banden att prova (index 2–4: 144; 4–6: även 432; 6–8: även 1296; från 8: duct, även mikrovågsbanden), begränsat till contestens band.
 - Klick på en rad (eller på strålen): detaljer och **Gira il rotore** (Vrid rotorn) mot den riktningen.
-- Kartorna laddas ned som LIVETROPOVHF gör (samma sidor, samma filer, var 6:e timme) och sparas i profilens mapp `tropo`: öppnar du modulen igen inom 6 timmar laddas de inte ned på nytt. Om du anger mappen för ett installerat **LIVETROPOVHF** och det finns färska kartor där (mappen `Dati`), använder modulen dem utan att ladda ned något; **Apri LIVETROPOVHF** (Öppna LIVETROPOVHF) startar programmet för den fullständiga kartan och spottar i realtid.
+- Kartorna laddas ned som LIVETROPOVHF gör (samma sidor, samma filer, var 6:e timme) och sparas i profilens mapp `tropo`: öppnar du modulen igen inom 6 timmar laddas de inte ned på nytt. Om linjen bryts halvvägs ligger de tidigare kartorna kvar för de timmar som saknas, och ett nytt försök görs efter en timme. Om du anger mappen för ett installerat **LIVETROPOVHF** och det finns färska kartor där (mappen `Dati`), använder modulen dem utan att ladda ned något; **Apri LIVETROPOVHF** (Öppna LIVETROPOVHF) startar programmet för den fullständiga kartan och spottar i realtid.
+
+**Mappa tropo** (Tropokarta), knappen högst upp i modulen, öppnar ett fönster med prognosen som YA-CONTEST beräknar ur data från vädermodellen GFS. Färgerna går från svagt till mycket starkt: med pilarna ser du de närmaste 24 timmarna, med knapparna högst upp byter du band. Fönstret tar inte tangentbordet från QSO-fältet, och du kan placera det var du vill.
+
+Så snart det öppnas söker modulen själv efter dukter, det vill säga de luftskikt som bär signalen långt. Grön linje mot ett land: trolig dukt; orange: möjlig; streckad violett: otillräckliga data; tunn grå: ingen dukt. En streckad grön eller orange linje betyder att dukten kommer senare, vid de timmar som står under landet. Med ett klick på ett land läser du längst ned mellan vilka höjder dukten ligger, om din antenn är inne i den, vilka timmar (UTC) och på vilka band. **Gira a…** (Vrid till…) vrider antennen; av sig själv rör den sig aldrig.
+
+Första gången tar det cirka två minuter att hämta data, och det kan du avbryta; därefter högst en gång var 6:e timme. I **Impostazioni…** (Inställningar…), i delen «Strumenti VHF» (VHF-verktyg), stänger du av knappen, den automatiska sökningen eller hämtningen, och skriver in markens höjd: är den tom gäller höjden från den redan hämtade terrängen eller, om den saknas, modellens, som nära kuster och berg kan ligga långt från den verkliga. Modellrutorna är cirka 100 km: prognosen säger var det är värt att försöka, den garanterar inte förbindelsen.
 
 > ℹ Obs: Indexet är en modellprognos: bekräfta alltid med fyrar och med klusterspottar.
 

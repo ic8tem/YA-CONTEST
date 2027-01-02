@@ -38,9 +38,9 @@ Nu trebuie instalat .NET: fiecare pachet conține deja tot ce trebuie.
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 pe 64 de biți | programul de instalare al aceluiași pachet |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 pe 32 de biți | Hamlib inclus, cu DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib inclus, cu DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 și ulterioare, 32 de biți | .NET 6, Hamlib inclus, **fără DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 și ulterioare | programul de instalare al aceluiași pachet |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 și ulterioare, 64 de biți | .NET 6, Hamlib inclus, **fără DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 și ulterioare, 32 de biți | .NET 6, Hamlib inclus, **fără DeepCW**. Conexiunile la internet folosesc TLS 1.2: neîncercat pe Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 și ulterioare | programul de instalare al aceluiași pachet. Conexiunile la internet folosesc TLS 1.2: neîncercat pe Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 și ulterioare, 64 de biți | .NET 6, Hamlib inclus, **fără DeepCW**. Conexiunile la internet folosesc TLS 1.2: neîncercat pe Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux pe 64 de biți | Hamlib din pachetul `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib din pachetul `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib din pachetul `libhamlib4`, **fără DeepCW** |
@@ -77,6 +77,9 @@ Setările, logurile și bazele de date nu stau în dosarul programului, ci în d
 | Fișier sau dosar | Conținut |
 |---|---|
 | `impostazioni.json` | toate setările |
+| `impostazioni.buona.json` | copia setărilor făcută la ultima pornire reușită: se folosește singură dacă fișierul se deteriorează |
+| `impostazioni.illeggibile-DATA.json` | fișierul deteriorat, pus deoparte |
+| `edi-scritti.json` | servește la recunoașterea fișierelor EDI modificate manual |
 | `log` | logurile (`.yalog`) și textul decodat al zilei (`decodifica_AAAAMMGG.txt`) |
 | `dati` | baze de date: Master.dta, MASTER.SCP, call history, CALL3, fișiere VHF |
 | `voce` | literele și cifrele înregistrate pentru vocea compusă |
@@ -100,18 +103,20 @@ Setările, logurile și bazele de date nu stau în dosarul programului, ci în d
 
 ### Actualizarea bazelor de date
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** descarcă `cty.dat` de pe country-files.com (AD1C) și `MASTER.SCP` de pe supercheckpartial.com. Fișierele ajung în profil; programul le recitește imediat și redeschide concursul, astfel încât țările și punctele se recalculează. Un mesaj în bara de jos spune ce a fost actualizat. Țările pe care le-ai corectat tu («… è di…») rămân.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** descarcă `cty.dat` de pe country-files.com (AD1C) și `MASTER.SCP` de pe supercheckpartial.com. Fișierele ajung în profil; programul le recitește imediat, și în timpul concursului: țările și punctele se recalculează, iar logul deschis rămâne cum este, inclusiv comanda Anulează. Un mesaj în bara de jos spune ce a fost actualizat. Țările pe care le-ai corectat tu («… è di…») rămân.
 
-**Actualizările programului.** La fiecare pornire (după 15 secunde) și apoi la fiecare 6 ore, YA-CONTEST verifică pe GitHub dacă există o versiune mai nouă. Implicit face totul singur și **niciodată în timpul concursului**: descarcă noua versiune în fundal, verifică dacă fișierul este identic cu cel publicat (SHA-256 declarat de GitHub), anunță printr-un mesaj jos și o instalează **când închizi programul**; data următoare se deschide deja actualizat. Dacă este în desfășurare concursul logului deschis sau ultimul QSO este de acum mai puțin de o oră, nu instalează nimic și așteaptă închiderea următoare. La fel dacă tocmai oprești PC-ul. Dacă din același dosar este deschisă altă copie a YA-CONTEST sau modulul VHF pornit de tine, actualizarea așteaptă închiderea următoare: în acest caz închide modulul înaintea programului. Cel deschis de program se închide singur. Logul, setările și profilul portabil rămân. Aceleași opțiuni sunt în **Impostazioni › Rete… › Aggiornamento automatico** (Setări › Rețea… › Actualizare automată), cu tipul instalării și data ultimei verificări. Modul de actualizare depinde de cum l-ai instalat:
+**Actualizările programului.** La fiecare pornire (după 15 secunde) și apoi la fiecare 6 ore, YA-CONTEST verifică pe GitHub dacă există o versiune mai nouă. Implicit face totul singur și **niciodată în timpul concursului**: în concurs nu caută și nu descarcă nimic, așteaptă sfârșitul (**Controlla adesso** (Verifică acum) funcționează mereu). Apoi descarcă noua versiune în fundal, verifică dacă fișierul este identic cu cel publicat (SHA-256 declarat de GitHub), anunță printr-un mesaj jos și o instalează **când închizi programul**; data următoare se deschide deja actualizat. Dacă este în desfășurare concursul logului deschis sau ultimul QSO este de acum mai puțin de o oră, nu instalează nimic și așteaptă închiderea următoare. La fel dacă tocmai oprești PC-ul. Dacă din același dosar este deschisă altă copie a YA-CONTEST sau modulul VHF pornit de tine, actualizarea așteaptă închiderea următoare: în acest caz închide modulul înaintea programului. Cel deschis de program se închide singur. Logul, setările și profilul portabil rămân. Aceleași opțiuni sunt în **Impostazioni › Rete… › Aggiornamento automatico** (Setări › Rețea… › Actualizare automată), cu tipul instalării și data ultimei verificări. Modul de actualizare depinde de cum l-ai instalat:
 
 | Instalare | Cum se actualizează |
 |---|---|
 | Windows cu setup-ul | La închidere pornește noul setup în mod silențios (dacă ai instalat pentru toți utilizatorii, Windows cere permisiunea de administrator). |
-| Linux cu pachetul .deb | Cu apt, ca restul sistemului: pachetul adaugă singur arhiva semnată a YA-CONTEST, deci actualizarea vine prin **Actualizări software** sau cu `sudo apt update && sudo apt upgrade`; dacă sistemul are actualizările automate (unattended-upgrades) se instalează și singur. În plus o face și programul: descarcă pachetul nou și îl instalează la închidere; sistemul îți cere parola. Dacă apt l-a actualizat deja, nu cere nimic. |
+| Linux cu pachetul .deb | Cu apt, ca restul sistemului: pachetul adaugă singur arhiva semnată a YA-CONTEST, deci actualizarea vine prin **Actualizări software** sau cu `sudo apt update && sudo apt upgrade`. Actualizările automate ale sistemului (unattended-upgrades) nu îl ating, așa că nu se schimbă în plin concurs. În plus o face și programul: descarcă pachetul nou și îl instalează la închidere; sistemul îți cere parola. Dacă apt l-a actualizat deja, nu cere nimic. |
 | Linux: `.rpm`, Arch, Slackware | Programul descarcă pachetul nou și îl instalează la închidere; sistemul îți cere parola. |
-| Dosar portabil (zip pentru Windows, tar.gz pentru Linux, zip pentru macOS), `.AppImage`, `YA-CONTEST.app` | La închidere versiunea nouă ia locul celei vechi: fișierele tale (profilul, portable.txt, logurile) nu sunt atinse. Dacă ceva nu merge bine, revine singură versiunea dinainte. Dosarul trebuie să poată fi scris; dacă nu, se deschide pagina release-ului. |
+| Dosar portabil (zip pentru Windows, tar.gz pentru Linux, zip pentru macOS), `.AppImage`, `YA-CONTEST.app` | La închidere versiunea nouă ia locul celei vechi: fișierele tale (profilul, portable.txt, logurile) nu sunt atinse. Dacă ceva nu merge bine, revine singură versiunea dinainte. Cu `.AppImage` și `YA-CONTEST.app` cea veche rămâne alături, cu numele terminat în `.vecchio`, până când cea nouă s-a deschis: dacă cea nouă nu pornește, șterge-o și scoate `.vecchio` din nume. Dosarul trebuie să poată fi scris; dacă nu, se deschide pagina release-ului. |
 
-**Dacă actualizarea dosarului se întrerupe** (curent, antivirus), la prima pornire YA-CONTEST pune la loc versiunea dinainte, se redeschide și îți spune. Dacă în schimb nu se deschide, în dosarul lui găsești `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` pe Linux și Mac): fă dublu clic și revine versiunea dinainte. Fișierul există doar până când versiunea nouă s-a deschis cu bine.
+**Cât durează.** Schimbul fișierelor este de obicei o chestiune de secunde; pe un PC lent sau încărcat poate dura vreo două minute. Dacă între timp faci dublu clic pe YA-CONTEST, nu se deschide imediat: așteaptă sfârșitul și se deschide singur, o singură dată.
+
+**Dacă actualizarea se întrerupe** (curent, antivirus), cu dosarul sau cu setup-ul de Windows, la prima pornire YA-CONTEST pune la loc versiunea dinainte, se redeschide și îți spune. Dacă în schimb nu se deschide, în dosarul lui găsești `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` pe Linux și Mac): fă dublu clic și revine versiunea dinainte. Fișierul există doar până când versiunea nouă s-a deschis cu bine. Cu setup-ul, Windows pune la loc versiunea dinainte și singur, prima dată când intri din nou în sesiune; dacă l-ai instalat pentru toți utilizatorii, îți poate cere permisiunea de administrator.
 
 > ℹ Notă: dacă în calea Windows apare un accent (de exemplu utilizatorul «Nicolò»), până la 0.9.9 actualizarea automată nu se instala: descarcă manual această versiune, următoarele vin singure.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Sau descarcă `ya-contest_<versione>_amd64.deb` de pe pagina release-ului și instalează-l cu `sudo apt install ./ya-contest_<versione>_amd64.deb`: arhiva se adaugă singură. Comenzile sunt `ya-contest` și `ya-contest-vhf`, iar cele două intrări sunt în meniul de aplicații (Radioamatori). Pentru a elimina totul: `sudo apt purge ya-contest`.
+Sau descarcă `ya-contest_<versione>_amd64.deb` de pe pagina release-ului și instalează-l cu `sudo apt install ./ya-contest_<versione>_amd64.deb`: arhiva se adaugă singură, prima dată; dacă apoi o elimini, nu mai revine. Comenzile sunt `ya-contest` și `ya-contest-vhf`, iar cele două intrări sunt în meniul de aplicații (Radioamatori). Pentru a elimina totul: `sudo apt purge ya-contest`.
 
-**Baze de date incluse.** Pachetul conține deja `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatoare VHF) și `vhfdb_eme_ghz.txt` (EME și GHz), în dosarul `data/db` al programului: check partial, N+1 și locatoarele funcționează imediat. Un fișier cu același nume în dosarul `dati` al profilului îl înlocuiește pe cel inclus. La prima pornire, apoi la fiecare 7 zile, programul descarcă singur `cty.dat` și `MASTER.SCP` actualizate (în liniște; apare un mesaj doar dacă e ceva nou). Locatoarele VHF ale robotului IARU nu se descarcă singure, pentru că site-ul nu permite asta programelor: rămâne copia inclusă până când pui una nouă în dosarul `dati`. Dacă check partial nu găsește nicio bază de date, în panou apare un avertisment cu remediul.
+**Baze de date incluse.** Pachetul conține deja `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatoare VHF) și `vhfdb_eme_ghz.txt` (EME și GHz), în dosarul `data/db` al programului: check partial, N+1 și locatoarele funcționează imediat. `vhf.csv` și `MasterVHF.dta` provin din baza de date a concursurilor europene VHF ale IARU Regiunea 1. Un fișier cu același nume în dosarul `dati` al profilului îl înlocuiește pe cel inclus. La prima pornire, apoi la fiecare 7 zile, programul descarcă singur `cty.dat` și `MASTER.SCP` actualizate (în liniște; apare un mesaj doar dacă e ceva nou). Locatoarele VHF ale robotului IARU nu se descarcă singure, pentru că site-ul nu permite asta programelor: rămâne copia inclusă până când pui una nouă în dosarul `dati`. Dacă check partial nu găsește nicio bază de date, în panou apare un avertisment cu remediul.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Setări › Baze de date › Deschide dosarul bazelor de date…) deschide dosarul `dati`. Poți copia acolo manual:
 
@@ -280,7 +285,7 @@ Fontul interfeței se aplică complet de la următoarea pornire; mărimea și sp
 
 **File › Nuovo contest…** (Fișier › Concurs nou…) deschide lista concursurilor. În caseta **Cerca** (Caută) scrie o parte din nume sau din codul Cabrillo. Este un tabel, cu un rând pe concurs: **Data** (data următoarei ediții), **Contest** (Concurs), **Cabrillo / titolo EDI** (Cabrillo / titlu EDI: numele scris în fișierul logului), **Modi** (Moduri), **Bande** (Benzi), **Ore** (Ore). Un clic pe titlul unei coloane sortează, încă un clic inversează; implicit ordinea este după dată, de azi înainte, iar alegerea rămâne. O dată scrisă normal este cea publicată; **≈** înseamnă calculată după regula concursului (de ex. «al doilea weekend complet din martie»), de confirmat; cu cursive apar concursurile la care se știe doar luna («giorno da fissare» (zi de stabilit)) și, la sfârșit, cele la care se cunoaște doar o ediție deja trecută. Dacă oprești mouse-ul pe un rând, apare textul regulamentului. În dreapta se aleg domeniul (**Tutti** (Toate), **HF**, **VHF / UHF / SHF**) și datele (**Tutte le date** (Toate datele), **Solo date accertate** (Doar date confirmate), **Prossimi 30 giorni** (Următoarele 30 de zile)). Concursurile rezervate stațiilor din altă țară, sau în care din țara ta nu se fac puncte, apar **cu gri** cu motivul lângă nume (de ex. «in classifica solo stazioni in Germania» (în clasament doar stații din Germania), «da fuori W/VE non si fanno punti» (din afara W/VE nu se fac puncte)); țara vine din indicativul din **Stazione** (Stație). Rămân selectabile.
 
-La pornire programul redeschide ultimul concurs și ultimul log. Dacă se deschide un concurs fără un log indicat, fișierul este `CODICE_AAAA.yalog`.
+La pornire programul redeschide ultimul concurs și ultimul log. Dacă se deschide un concurs fără un log indicat, fișierul este `CODICE_AAAA.yalog`. Dacă acel log nu se găsește (stick USB, disc de rețea sau cloud încă nepregătite), se oprește și întreabă: **Riprova** (Încearcă din nou), **Scegli il log** (Alege logul) sau **Comincia un log nuovo** (Începe un log nou). Dacă începi un log nou, cel dinainte nu se uită: când reapare, programul ți-l propune.
 
 **Concursuri pe etape sau pe seri.** Dacă la pornire etapa logului deschis s-a încheiat și alta a aceluiași concurs este în curs sau începe în cel mult 6 ore, programul deschide singur un log nou cu aceleași date și o spune. Logul dinainte rămâne intact: îl regăsești în **File › Apri log…** (Fișier › Deschide log…). Nu se întâmplă cu un log pe care l-ai deschis tu în ultimele 24 de ore; în multi-operator sau dacă datele nu sunt sigure, există doar un avertisment. Se oprește din **Dati e categoria** (Date și categorie), opțiunea **Contest a tappe** (Concursuri pe etape).
 
@@ -299,7 +304,7 @@ Când deschizi un concurs:
 
 Logul `.yalog` este un fișier text în care doar se adaugă: fiecare introducere, modificare, ștergere și QTC este un rând scris imediat pe disc. Se numește `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, de exemplu `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» devine «-»): două loguri ale aceluiași concurs, unul de acasă și unul în portabil, se deosebesc după nume. Dacă corectezi indicativul sau locatorul cu logul deschis, se schimbă și numele fișierului (nu și în multi-operator). Pe primul rând se află datele de bază ale logului. Logurile făcute cu versiunile anterioare își păstrează numele și primesc datele prima dată când le deschizi. Dacă PC-ul se oprește, se pierde cel mult QSO-ul în curs; un rând rămas la jumătate după un crash este sărit la recitire. **File › Apri cartella dei log** (Fișier › Deschide dosarul logurilor) deschide dosarul.
 
-**Același log deschis de două ori.** Dacă logul este deja deschis în altă copie a YA-CONTEST, pe acest PC sau pe altul din rețea, aici se deschide **doar pentru citire**, cu o bandă roșie sus: îl poți privi și exporta, dar nu poți înregistra, corecta sau șterge. Astfel numerele de ordine nu se repetă. Ca să scrii de aici, închide cealaltă copie și apasă **Rileggi il log** (Recitește logul) din bandă.
+**Același log deschis de două ori.** Dacă logul este deja deschis în altă copie a YA-CONTEST, pe acest PC sau pe altul din rețea, aici se deschide **doar pentru citire**, cu o bandă roșie sus: îl poți privi și exporta, dar nu poți înregistra, corecta sau șterge. Astfel numerele de ordine nu se repetă. Ca să scrii de aici, închide cealaltă copie și apasă **Rileggi il log** (Recitește logul) din bandă. Nici setările schimbate dintr-o copie doar pentru citire nu se salvează. Cu două copii deschise pe loguri diferite, fiecare salvează doar ce ai schimbat acolo.
 
 **Log făcut cu o versiune mai nouă.** De la 1.0, în fiecare log este scris cu ce versiune de YA-CONTEST a fost făcut. Dacă deschizi un log al unei versiuni mai noi, de exemplu pe un al doilea PC neactualizat, programul face mai întâi o copie lângă log, `…_versione-1-2-0.copia-data-ora.yalog`, apoi o spune într-o bandă galbenă sus, cu calea copiei. Poți lucra imediat: datele pe care această versiune nu le cunoaște nu se văd, dar când corectezi un QSO sau un QTC rămân în log. Copia este una singură pentru fiecare log și versiune. Dacă copia nu reușește, banda spune de ce, iar logul se deschide oricum. Avertismentul apare doar când formatul logului s-a schimbat cu adevărat, nu la fiecare versiune; se scoate din **Impostazioni › Rete › Backup** (Setări › Rețea › Copie de rezervă), caseta **Log di una versione più nuova** (Log al unei versiuni mai noi), dar copia se face oricum.
 
@@ -404,7 +409,7 @@ Când stația îți răspunde, treci în schimb cu Spațiu sau Tab. Deci după u
 
 **VFO rotit în S&P** (doar HF). Dacă te muți de la o stație scrisă, dar încă nechemată, indicativul se scoate din câmp, ca să nu înregistrezi o stație pe frecvența alteia. Rămâne în band map, unde era, cu un semn șters «non chiamata» (nechemată). Dacă ai scris deja schimbul, nu se atinge nimic. Se oprește cu **Cambio di stazione in S&P** (Schimbarea stației în S&P; capitolul 15).
 
-**Când intră QSO-ul în log.** QSO-ul se înregistrează când mesajul care îl încheie pleacă cu adevărat. Dacă nu pleacă (stație neconectată, emisie nepermisă, Esc înainte să înceapă), câmpurile rămân pline și se citește «⚠ … non registrato, il messaggio non è partito» (… neînregistrat, mesajul nu a plecat): apasă din nou Enter, sau **Ctrl+Enter** pentru a înregistra oricum. Cu Esc când mesajul este deja în aer, QSO-ul este în log și programul o spune. Dacă nu este nimic de transmis, se înregistrează imediat.
+**Când intră QSO-ul în log.** QSO-ul se înregistrează când mesajul care îl încheie pleacă cu adevărat. Dacă nu pleacă (stație sau port neconectat, PTT nepregătit, emisie nepermisă, Esc înainte să înceapă), câmpurile rămân pline și se citește «⚠ … non registrato, il messaggio non è partito» (… neînregistrat, mesajul nu a plecat): apasă din nou Enter, sau **Ctrl+Enter** pentru a înregistra oricum. Cu Esc când mesajul este deja în aer, QSO-ul este în log și programul o spune. Dacă nu este nimic de transmis, se înregistrează imediat.
 
 În fonie F5 + F2 sunt două mesaje vocale unul după altul, cu PTT-ul închis.
 
@@ -671,7 +676,7 @@ Keyerul se alege în **Impostazioni › Radio, keyer e audio › Manipolazione C
 | none | niciun keyer |
 | winkeyer | WinKeyer pe portul ales; viteza, ponderea și timpii PTT (ai benzii folosite) vin din YA-CONTEST |
 | dtr / rts | linia DTR sau RTS a unui port serial (și același cu cel al CAT, cu puntea internă) |
-| audio | ton CW spre intrarea audio a stației, care rămâne în USB/AM/FM |
+| audio | ton CW spre intrarea audio a stației, care rămâne în USB/AM/FM; mesajele apăsate unul după altul intră în coadă |
 | cat | CW-ul este generat de stație prin CAT, dacă Hamlib permite |
 
 Cu DTR/RTS, dacă PTT-ul folosește aceeași linie ca keyerul, nu se folosește un PTT separat.
@@ -1018,7 +1023,7 @@ Totul se setează în **Impostazioni › Radio, keyer e audio…** (Setări › 
 
 Lista stațiilor provine din biblioteca Hamlib încărcată (altfel din `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache la început, apoi celelalte mărci. Scrie primele litere pentru a căuta. Numărul din paranteză este modelul Hamlib.
 
-Dacă stația nu răspunde, programul reîncearcă singur. Frecvența citită ajunge în banda stației; modul stației schimbă modul programului (într-un concurs doar FT8/FT4, sau cu WSJT-X activ, DATA/USB este tratat ca FT8/FT4). Programul memorează ultima frecvență pe fiecare bandă și mod. Dacă stația refuză o frecvență (bandă pe care nu o are, limită depășită), ecranul și logul revin la cea reală.
+Dacă stația nu răspunde sau cablul USB se desprinde, programul reîncearcă singur: când revine, nu trebuie redeschise setările. Frecvența citită ajunge în banda stației; modul stației schimbă modul programului (într-un concurs doar FT8/FT4, sau cu WSJT-X activ, DATA/USB este tratat ca FT8/FT4). Programul memorează ultima frecvență pe fiecare bandă și mod. Dacă stația refuză o frecvență (bandă pe care nu o are, limită depășită), ecranul și logul revin la cea reală.
 
 **DATA înseamnă.** Multe stații folosesc modul DATA (USB-D, LSB-D) atât pentru RTTY, cât și pentru mesajele vocale de la PC. În **Impostazioni › Radio, keyer e audio…** (Setări › Stație, keyer și audio…) alegi ce înseamnă pentru log: **secondo il contest** (după concurs; implicit), **RTTY** sau **SSB**. «Secondo il contest» înseamnă SSB în concursurile cu fonie și fără RTTY sau moduri digitale, RTTY în celelalte. Cu SSB stația rămâne în DATA.
 
@@ -1098,7 +1103,7 @@ Găsirea automată a serverului pe brokerii MQTT, ciclul porturilor și UPnP-ul 
 
 **Securitate.**
 - Tot traficul (comenzi, audio, spectru) este criptat cu **AES-256-GCM**; fiecare sesiune are chei noi (schimb ECDH P-256 autentificat cu cheia asocierii: cine ar fura cheia n-ar putea decripta sesiunile înregistrate înainte).
-- **Cheia asocierii** stă în setările YA-CONTEST (impostazioni.json), ca parolele stațiilor și ale serviciilor: nu da acel fișier altora. Pentru a retrage accesul: pe server «togli l'accesso» (retrage accesul) acelui client, în YA-CONTEST «Dimentica» (Uită).
+- **Cheia asocierii** stă în setările YA-CONTEST (impostazioni.json și copiile lui `.buona` și `.illeggibile`), ca parolele stațiilor și ale serviciilor: nu da acele fișiere altora. Pentru a retrage accesul: pe server «togli l'accesso» (retrage accesul) acelui client, în YA-CONTEST «Dimentica» (Uită).
 - Numerele și cheile nu ajung niciodată în jurnale: în `diagnosi/remoto.log` sunt doar stări și măsurători ale liniei.
 - **Codul fix** al serverului e comod, dar mai puțin sigur decât numărul temporar: dă-l doar persoanelor de încredere. Serverul suspendă asocierile după prea multe coduri greșite.
 - Porturile serverului deschise spre internet acceptă doar clienți asociați; cu un VPN nu trebuie deschise.
@@ -1268,11 +1273,13 @@ Apoi `sudo udevadm control --reload-rules && sudo udevadm trigger`, verifică c�
 
 **Timp maxim de emisie** (implicit 120 de secunde, capitolul 15): dacă un mesaj sau PTT-ul comandat de program rămâne în aer mai mult, emisia se oprește, inclusiv CQ-ul automat; un avertisment vine cu 10 secunde înainte. Numărătoarea reîncepe la fiecare mesaj și la fiecare caracter scris în direct. Microfonul și manipulatorul stației nu sunt atinse.
 
+**Supraveghetorul.** Împreună cu programul pornește un al doilea proces YA-CONTEST, fără fereastră. Dacă programul se închide pe neașteptate sau este închis forțat în timp ce emite, supraveghetorul readuce imediat stația la recepție; dacă programul rămâne blocat, o face după 5 secunde. La recepție nu face nimic și se închide odată cu programul. Cu un port serial și programul blocat complet poate acționa doar după ce îl închizi din Managerul de activități. Cu IP-TRX-CTRL se ocupă serverul.
+
 > ⚠ Atenție: Aceste protecții nu au fost încercate cu stații reale și nu pot face nimic dacă stația nu mai ascultă PC-ul: ține la îndemână întrerupătorul stației sau al amplificatorului.
 
 ### TUNE
 
-Butonul **TUNE** emite o purtătoare timp de secundele din **TUNE (secondi)** (TUNE, secunde; implicit 5, de la 1 la 60). Apasă din nou TUNE, sau Esc, pentru a opri.
+Butonul **TUNE** emite o purtătoare timp de secundele din **TUNE (secondi)** (TUNE, secunde; implicit 5, de la 1 la 60). Apasă din nou TUNE, sau Esc, pentru a opri. În timpul unui mesaj TUNE nu pornește; un macro CW pe DTR/RTS apăsat în timpul TUNE pleacă la sfârșit.
 
 | Mod | Ce emite |
 |---|---|
@@ -1296,7 +1303,13 @@ Secțiunea **Amplificatore** (Amplificator) din fereastra stației:
 | Elecraft KPA1500 | COM 38400, sau rețea |
 | FlexRadio PowerGenius XL | rețea |
 
-Starea apare în bara de jos: OPER/STBY/TX, banda, puterea, SWR, temperatura și o eventuală defecțiune (cu ⚠, în culoarea de alarmă). **Clic** pe stare: OPER/STBY. **Ctrl+clic**: resetarea alarmelor. Cu **Banda automatica** (Bandă automată) amplificatorul urmează banda stației, niciodată în timpul emisiei.
+Starea apare în bara de jos: OPER/STBY/TX, banda, puterea, SWR, temperatura și o eventuală defecțiune (cu ⚠, în culoarea de alarmă). **Clic** pe stare: OPER/STBY. **Ctrl+clic**: resetarea alarmelor. Cu **Banda automatica** (Bandă automată) amplificatorul urmează banda stației, niciodată în timpul emisiei. Cu un SPE Expert, **clic dreapta** îi deschide panoul.
+
+**Pannello SPE Expert** (Panou SPE Expert; Impostazioni › Pannello SPE Expert…, Setări › Panou SPE Expert…): OPER, STBY, TUNE, antena, intrarea, puterea L/M/H, lumina afișajului, oprirea și instrumentele: puterea, SWR la antenă și înainte de ATU, tensiunea, curentul, temperaturile. În emisie sunt valabile doar STBY și lumina; TUNE doar în STBY. Dacă amplificatorul nu arată efectul unei taste, programul o spune și nu o repetă: uită-te la afișaj. Cu Taurus 1.0K există doar OPER/STBY, lumina și instrumentele. Se elimină cu **Pannello SPE Expert** (Panou SPE Expert) din secțiunea Amplificatore (Amplificator).
+
+**Accendi…** (Pornește…) pornește Expert-ul de la PC doar cu cablul USB, după o confirmare. Nu prin rețea, nu cu RS-232, nu cu Expert 1K-FA și nici cu Taurus 1.0K.
+
+> ⚠ Atenție: Pornirea de la PC nu a fost încercată niciodată pe un amplificator real.
 
 > ⚠ Atenție: Protocoalele amplificatoarelor au fost testate cu simulatoare construite pe baza documentației oficiale, nu pe un amplificator real. Detalii în `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Amplificatorul lucrează doar pe benzile **admise**: cele pe care le acoperă mo
 
 Când stația trece pe o bandă neadmisă, conform **Fuori dalle bande ammesse** (În afara benzilor admise):
 
-- **STBY automatico** (STBY automat) (implicit): amplificatorul trece în STBY și se emite fără el; nicio comandă de bandă spre acea bandă. Înainte de fiecare emisie a programului (CW, RTTY, voce, tastatură CW) programul așteaptă ca amplificatorul să confirme STBY: dacă nu-l confirmă într-o secundă, nu emite.
+- **STBY automatico** (STBY automat) (implicit): amplificatorul trece în STBY și se emite fără el; nicio comandă de bandă spre acea bandă. Înainte de fiecare emisie a programului (CW, RTTY, voce, tastatură CW) programul așteaptă ca amplificatorul să confirme STBY: dacă nu-l confirmă într-o secundă, nu emite. Și pe o bandă admisă așteaptă până la o secundă ca amplificatorul să confirme banda: dacă nu o confirmă, îl pune în STBY și emite doar cu stația.
 - **Blocca la trasmissione del programma** (Blochează emisia programului): niciun PTT până nu revii pe o bandă admisă.
 - **Solo avviso** (Doar avertisment).
 
-Cu **Rimetti OPER** (Repune OPER) amplificatorul revine singur în OPER la întoarcerea pe o bandă admisă, dar doar dacă STBY a fost pus de program, fără alarme și după ce amplificatorul a confirmat banda corectă. Niciodată comenzi de bandă, STBY sau OPER în timpul emisiei.
+Cu **Rimetti OPER** (Repune OPER) amplificatorul revine singur în OPER la întoarcerea pe o bandă admisă, dar doar dacă STBY a fost pus de program, fără alarme și după ce amplificatorul a confirmat banda corectă. Niciodată comenzi de bandă, STBY sau OPER în timpul emisiei. O schimbare de bandă sau un STBY cerut în timpul emisiei pleacă imediat ce se revine la recepție.
 
 Benzile concursului **nu blochează niciodată** amplificatorul: în afara concursului se lucrează și pentru diplome, inclusiv WARC și 60 m. Cu **Avvisa quando la banda non è del contest aperto** (Avertizează când banda nu este a concursului deschis) apare doar un avertisment.
 
@@ -1401,6 +1414,8 @@ De la unu la patru rotoare, în **Setări › Rotoare de antenă…**. Rotorul c
 | Alt+L / Alt+Shift+L | rotește rotoarele benzii spre stația din câmpul indicativului / cale lungă |
 | Ctrl+Shift+B | **oprește toate rotoarele** |
 
+După un **STOP** programul spune «fermo» (oprit) doar când vede că antena s-a oprit. Dacă STOP nu ajunge, îl repetă timp de două minute și îți spune; dacă antena încă se rotește după trei STOP-uri, întrerupe alimentarea controlerului. EasyComm I nu are comanda STOP.
+
 **Sectoare interzise.** Se scriu câte unul pe rând, în grade și în sensul acelor de ceasornic, cu un nume dacă vrei: `120-150 tetto del vicino`. Un al doilea interval pe același rând, sau un nume care conține două numere unite prin cratimă (`casa 12-14`), este refuzat. Modul dinainte, fără nume și cu punct și virgulă (`300-20; 90-110`), este în continuare bun. Se văd cu roșu pe roze și pe hartă (se scot din fila **Opțiuni**), iar turul de ascultare sare etapele care cad în ele. Rotorul nu merge acolo și, dacă este comandat direct, alege un drum care nu le traversează; dacă nu există, nu se mișcă și programul spune ce sector îl împiedică. Cu YA-ROT, PstRotator, formatul N1MM și serverul la distanță se verifică doar destinația, pentru că drumul îl hotărăsc ele.
 
 **Siguranță.** Dacă rotorul este comandat, dar poziția nu se schimbă timp de 10 secunde, sau se rotește de peste 120 de secunde, programul îl oprește și avertizează (**Rotor blocat** și **Rotirea cea mai lungă**, 0 = control oprit). E nevoie de un rotor care își spune poziția.
@@ -1441,7 +1456,7 @@ Ce face programul:
 
 ## 11. Cluster și spoturi
 
-În **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Cluster / RBN / skimmer**, alege un nod din listă: 58 de noduri publice cu skimmer CW/RTTY (fișierul `data/clusters.csv`), întâi serverele RBN, apoi nodurile italiene, cele europene și restul lumii. Lângă nume este tipul de skimmer. Sau alege una dintre cele două **indirizzi tuoi** (adrese proprii; host:port). Cu **Connetti all'avvio** (Conectare la pornire) programul se conectează cu indicativul tău; implicit este oprit.
+În **Impostazioni › Rete…** (Setări › Rețea…), secțiunea **Cluster / RBN / skimmer**, alege un nod din listă: 58 de noduri publice cu skimmer CW/RTTY (fișierul `data/clusters.csv`), întâi serverele RBN, apoi nodurile italiene, cele europene și restul lumii. Lângă nume este tipul de skimmer. Sau alege una dintre cele două **indirizzi tuoi** (adrese proprii; host:port). Cu **Connetti all'avvio** (Conectare la pornire) programul se conectează cu indicativul tău; implicit este oprit. Dacă clusterul nu mai trimite nimic timp de 15 minute, programul se reconectează singur și o spune în bara de jos.
 
 | Activitate | Nod recomandat |
 |---|---|
@@ -1517,12 +1532,18 @@ Mai multe copii ale YA-CONTEST în rețea partajează logul, cu interlock de emi
 2. Pe un post: **Collega più postazioni** (Conectează mai multe posturi) pornit, **Questa postazione** (Acest post) = principale (principal).
 3. Pe celelalte: secondaria (secundar), cu **Indirizzo della principale** (Adresa postului principal; ex. 192.168.1.10).
 4. **Nome della postazione** (Numele postului) diferit pe fiecare (ex. RUN1, MULT; gol = numele PC-ului). Dacă două PC-uri au același nume, al doilea este refuzat cu un mesaj care spune să-l schimbi.
-5. Același **Porta TCP** (Port TCP; implicit 12070) și aceeași **Parola segreta** (Parolă secretă) pe toate.
+5. Același **Porta TCP** (Port TCP; implicit 12070). **Parola segreta** (Parolă secretă) o creează singur postul principal: pe celelalte nu trebuie scrisă.
 6. **Trasmettitore** (Emițător): 1 (run) sau 2 (mult / TX2).
+
+**Cum intră un PC.** Prima dată un post secundar cere să intre: sus, pe cele două PC-uri, apare același cod de 6 cifre. Dacă se potrivește, pe postul principal apasă **Accetta** (Acceptă). PC-ul primește parola și rămâne printre **PC di fiducia** (PC-uri de încredere; **Impostazioni › Rete…**, Setări › Rețea…): data următoare intră singur. După un **Rifiuta** (Refuză) acel PC nu insistă: **Chiedi di nuovo** (Cere din nou) încearcă iar.
+
+Dacă un PC de încredere se prezintă cu o cheie diferită, rețeaua se oprește și întreabă: **È lo stesso PC** (Este același PC) doar dacă l-ai reinstalat sau ai pus pe el o versiune mai veche. **Togli** (Elimină), pe postul principal, scoate un PC și schimbă parola; celelalte o primesc singure pe cea nouă.
+
+Un PC cu o versiune mai veche nu știe să ceară: actualizează-l sau copiază parola pe el manual (**Mostra** (Arată) sau **Copia** (Copiază) pe postul principal). Actualizează toate PC-urile împreună, niciodată în timpul concursului.
 
 QSO-urile și QTC-urile fiecărui post ajung în logul celorlalte; la fel modificările și ștergerile. Un log deja plin pornește cu prima sincronizare. Starea conexiunii apare în bara de jos. Lângă log se află fișierul `.multiop.json` cu starea partajării. În concursurile cu număr de ordine, numărul se **rezervă de la postul principal** când transmiți schimbul (în fonie, când treci de la indicativ la schimb): acesta intră în log și, cât timp rețeaua funcționează, doi operatori nu trimit niciodată același număr. Dacă QSO-ul nu se încheie, numărul rămâne un gol în serie. Dacă postul principal nu răspunde, un avertisment spune că se folosește contorul acelui PC.
 
-**Log diferit.** Dacă logul unui post secundar are alt indicativ, sau QSO-uri la distanță de mai mult de 3 ore de cele din rețea, nu se schimbă niciun QSO până nu alegi: **Log nuovo vuoto** (Log nou gol; se umple cu QSO-urile din rețea; cel de acum rămâne în arhivă), **Unisci** (Unește; cele două loguri devin unul, pentru toți) sau **Annulla** (Anulează; postul rămâne deconectat; **Collega** (Conectează), în banda de sus, încearcă din nou). Un log de probă făcut cu puțin înainte de concurs poate părea identic: verifică tu.
+**Log diferit.** Dacă logul unui post secundar are alt indicativ (chiar dacă este gol), sau QSO-uri la distanță de mai mult de 3 ore de cele din rețea, nu se schimbă niciun QSO până nu alegi: **Log nuovo vuoto** (Log nou gol; se umple cu QSO-urile din rețea; cel de acum rămâne în arhivă), **Unisci** (Unește; cele două loguri devin unul, pentru toți) sau **Annulla** (Anulează; postul rămâne deconectat; **Collega** (Conectează), în banda de sus, încearcă din nou). Un log de probă făcut cu puțin înainte de concurs poate părea identic: verifică tu.
 
 **Ora PC-urilor.** Dacă ceasul unui post și cel al postului principal diferă cu mai mult de 2 secunde, apare un avertisment. Ceasurile nu sunt schimbate: sincronizează-le în sistemul de operare.
 
@@ -1539,6 +1560,8 @@ QSO-urile și QTC-urile fiecărui post ajung în logul celorlalte; la fel modifi
 Mesajele rămân cât timp programul este deschis.
 
 ### Dacă postul principal se oprește
+
+Dacă postul principal răspunde, dar nu lasă PC-ul să intre, banda spune «Non collegato» (Neconectat) și motivul: parola secretă, ceasul, un nume deja folosit, un concurs diferit. În acest caz **Diventa principale** (Devino principal) nu apare: ar fi două.
 
 După 5 secunde fără răspuns, pe posturile secundare apare sus banda «Rete caduta dalle …» (Rețea căzută de la …). Fiecare continuă să înregistreze pe PC-ul lui.
 
@@ -1585,11 +1608,11 @@ Celelalte concursuri își urmează definiția. Fereastra spune ce regulă este 
 
 În IAC fiecare indicativ îl folosește doar titularul lui. Un grup poate opera cu un singur log, de pe același PC sau de pe mai multe PC-uri în rețea: fiecare operator are dublurile lui, bonusurile lui, punctele lui și fișierele lui EDI. Cu un indicativ de secție (IQ) logul rămâne unic, cu operatorii în câmpul operatorilor.
 
-**Operatorii.** În **Impostazioni › Operatori, ognuno col suo nominativo…** (Setări › Operatori, fiecare cu indicativul lui…) apasă **Aggiungi un operatore** (Adaugă un operator) și scrie indicativul, locatorul, wații, numele, e-mailul, PClub (codul secției ARI, 3 caractere) și, dacă e nevoie, subcategoria. Locatorul și wații goi sunt cei ai titularului logului. Sus se află regulile de știut înainte de a începe. Dacă corectezi un indicativ, se schimbă și în QSO-urile pe care le-a făcut deja, aici și pe celelalte posturi. Un log nou îl începe titularul.
+**Operatorii.** În **Impostazioni › Operatori, ognuno col suo nominativo…** (Setări › Operatori, fiecare cu indicativul lui…) apasă **Aggiungi un operatore** (Adaugă un operator) și scrie indicativul, locatorul, wații, numele, e-mailul, PClub (codul secției ARI, 3 caractere) și, dacă e nevoie, subcategoria. Locatorul și wații goi sunt cei ai titularului logului. Sus se află regulile de știut înainte de a începe. Dacă corectezi un indicativ, chiar și pe cel al titularului, se schimbă în QSO-urile deja făcute și în cele de terminat, aici și pe celelalte posturi conectate; cine operează acolo cu acel indicativ îl ia pe cel corect. Un log nou îl începe titularul.
 
 **Schimbarea operatorului.** Clic pe indicativul de lângă **Operatore:** (Operator), sub câmpuri, și alegi cine operează acum; sau scrie **OPON** și Enter. De acolo indicativul, locatorul și puterea sunt ale lui în mesaje, în QSO-uri și în punctaj. În log coloana **Operatore** (Operator) spune al cui este fiecare QSO. La redeschiderea logului se pornește de la cel care opera.
 
-**Mai multe PC-uri în rețea.** Fiecare QSO rămâne al celui care l-a făcut. Dar **datele operatorilor nu trec prin rețea**: indicativul, locatorul și restul trebuie scrise pe fiecare PC. Dacă sosește un QSO al unui operator care acolo nu există, pe rândul **Operatore** (Operator) apare **⚠ NOMINATIVO: da completare** (INDICATIV: de completat): clic, verifică indicativul și locatorul, apoi **OK**. QSO-urile lui nu contează pentru ceilalți; cât timp locatorul este gol, km se calculează de la cel al titularului. Dacă în locul indicativului este «?», scrie cine a făcut acele QSO-uri.
+**Mai multe PC-uri în rețea.** Fiecare QSO rămâne al celui care l-a făcut. Dar **datele operatorilor nu trec prin rețea**: indicativul, locatorul și restul trebuie scrise pe fiecare PC. Trece doar corectarea unui indicativ, la PC-urile conectate în acel moment: pe un PC care era deconectat, corectează-l și acolo. Dacă sosește un QSO al unui operator care acolo nu există, pe rândul **Operatore** (Operator) apare **⚠ NOMINATIVO: da completare** (INDICATIV: de completat): clic, verifică indicativul și locatorul, apoi **OK**. QSO-urile lui nu contează pentru ceilalți; cât timp locatorul este gol, km se calculează de la cel al titularului. Dacă în locul indicativului este «?», scrie cine a făcut acele QSO-uri.
 
 **Copierea din logul anterior.** Pregătește o listă, **nu înregistrează QSO-uri**: regulamentul cere ca fiecare operator să-și facă într-adevăr QSO-ul lui.
 
@@ -1597,7 +1620,7 @@ Celelalte concursuri își urmează definiția. Fereastra spune ce regulă este 
 - Un clic pe o stație, sau **Alt+D** pentru prima, pune în câmpuri indicativul și locatorul, de confirmat. Frecvența nu se schimbă și nu se transmite nimic.
 - Cheamă stația și fă QSO-ul: intră în log cu Enter, cu propriul raport și propria oră. Apoi stația dispare din listă.
 
-**Un EDI pentru fiecare operator și bandă.** **File › Prepara i log EDI per l'invio…** (Fișier › Pregătește logurile EDI pentru trimitere…) le scrie pe toate împreună; cu **File di:** (Fișierele lui) alegi a cui verificare o privești. Fiecare le trimite pe ale lui. Subcategoria (NEWBIE, PORTATILE) ajunge în notele fișierului. Dacă imporți fișierul EDI, Cabrillo sau ADIF al unui operator care nu există în log, acesta intră în grup cu QSO-urile lui; pentru Cabrillo și ADIF programul întreabă înainte (**Aggiungi e importa** (Adaugă și importă)). Apoi verifică-i datele printre operatori.
+**Un EDI pentru fiecare operator și bandă.** **File › Prepara i log EDI per l'invio…** (Fișier › Pregătește logurile EDI pentru trimitere…) le scrie pe toate împreună; cu **File di:** (Fișierele lui) alegi a cui verificare o privești. Fiecare le trimite pe ale lui. Subcategoria (NEWBIE, PORTATILE) ajunge în notele fișierului. Dacă imporți fișierul EDI, Cabrillo sau ADIF al unui operator care nu există în log, acesta intră în grup cu QSO-urile lui; rezumatul dinaintea importului o spune. Apoi verifică-i datele printre operatori.
 
 **Ce iese și cu ce indicativ.** Un QSO iese doar cu indicativul celui care l-a făcut. Unde serviciul ține un singur indicativ, celelalte QSO-uri rămân în afară și un avertisment spune câte sunt.
 
@@ -1639,7 +1662,7 @@ Totul în **Impostazioni › Rete…** (Setări › Rețea…); cu OK conexiunil
 
 > ⚠ Atenție: Nu trimite o cale pe același port pe care YA-CONTEST primește de la WSJT-X: două programe pe aceeași mașină nu pot asculta același port (în afară de multicast). QSO-urile proprii ale YA-CONTEST care se întorc sunt oricum ignorate.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (implicit oprit, port 2237): decodările apar în Testo ricevuto (Text recepționat), QSO-urile înregistrate de WSJT-X intră singure în log («Registrato da …», Înregistrat de …), cu locatorul decodat dacă schimbul nu îl conține; același QSO sosit de două ori este eliminat. Modul urmează WSJT-X doar dacă stația este în DATA sau dacă nu există CAT; în CW, SSB și FM rămâne cel al stației. În concursurile fără fonie îl urmează și în SSB. Fără CAT banda o spune WSJT-X: 28,074 MHz înseamnă 10 metri, sau 144 MHz dacă în **Tabella per banda…** (Tabel pe benzi…) există acel transverter și concursul este doar VHF. Dacă concursul nu admite acel mod, QSO-ul nu intră în log: rămâne în cel al WSJT-X și un mesaj o spune. Dacă portul este deja folosit de alt program (JTAlert, GridTracker, alt logger), folosește **Indirizzo multicast** (Adresă multicast) 224.0.0.1, aceeași în WSJT-X (Settings › Reporting › UDP Server): astfel primesc toate.
+**WSJT-X / JTDX / MSHV / NBMODES** (implicit oprit, port 2237): decodările apar în Testo ricevuto (Text recepționat), QSO-urile înregistrate de WSJT-X intră singure în log («Registrato da …», Înregistrat de …), cu locatorul decodat dacă schimbul nu îl conține; același QSO sosit de două ori este eliminat. Modul urmează WSJT-X doar dacă stația este în DATA sau dacă nu există CAT; în CW, SSB și FM rămâne cel al stației. În concursurile fără fonie îl urmează și în SSB. Fără CAT banda o spune WSJT-X: 28,074 MHz înseamnă 10 metri, sau 144 MHz dacă în **Tabella per banda…** (Tabel pe benzi…) există acel transverter și concursul este doar VHF. Dacă concursul nu admite acel mod, QSO-ul nu intră în log: rămâne în cel al WSJT-X și un mesaj o spune. Dacă portul este deja folosit de alt program (JTAlert, GridTracker, alt logger), folosește **Indirizzo multicast** (Adresă multicast) 224.0.0.1, aceeași în WSJT-X (Settings › Reporting › UDP Server): astfel primesc toate. Contează doar programele care rulează pe acest PC; dacă WSJT-X-ul tău este pe alt calculator, activează **Da un altro PC** (De pe alt PC).
 
 ### Punctaj online
 
@@ -1680,13 +1703,13 @@ Unele concursuri au nume diferite de la un server la altul, iar YA-CONTEST le ad
 
 ### Backup
 
-**Cartella di copia (anche cloud)** (Dosar de copiere, și cloud): de exemplu dosarul OneDrive sau Dropbox, ori un stick USB. Logul se copiază la fiecare 10 QSO-uri și la fiecare 10 minute într-un fișier nou, `… .copia-data-ora.yalog`; rămân ultimele 5 copii ale fiecărui log.
+**Cartella di copia (anche cloud)** (Dosar de copiere, și cloud): de exemplu dosarul OneDrive sau Dropbox, ori un stick USB. Scrie-l sau alege-l cu **Sfoglia…** (Răsfoiește…). Logul se copiază la fiecare 10 QSO-uri și la fiecare 10 minute într-un fișier nou, `… .copia-data-ora.yalog`; rămân ultimele 5 copii ale fiecărui log.
 
 Dacă dosarul lipsește, când deschizi un concurs nou o bandă galbenă sus îl propune: **Scegli la cartella…** (Alege dosarul…), **Non chiedermelo più** (Nu mă mai întreba) sau **Chiudi** (Închide) (caseta **Senza cartella** (Fără dosar)). Dacă logul nu se mai poate copia, de exemplu pentru că stick-ul s-a desprins, banda o spune cu motivul până când copierea se reia; logul deschis nu este atins.
 
 ### Club Log
 
-Cu **Invia i QSO a Club Log** (Trimite QSO-urile la Club Log) fiecare QSO abia înregistrat ajunge la clublog.org în concursul **DXpedition**; cu **Anche nei contest** (Și în concursuri) în toate concursurile. Fără rețea QSO-urile rămân în coadă și pleacă atunci când rețeaua revine. Sunt necesare **E-mail**, **Password** (Parolă; mai bine «Application Password» din Club Log), **Nominativo del log** (Indicativul logului; gol = cel al concursului deschis) și **Chiave API** (Cheie API), pe care Club Log o dă la cerere prin helpdesk-ul său.
+Cu **Invia i QSO a Club Log** (Trimite QSO-urile la Club Log) fiecare QSO abia înregistrat ajunge la clublog.org în concursul **DXpedition**; cu **Anche nei contest** (Și în concursuri) în toate concursurile. Fără rețea QSO-urile rămân în coadă și pleacă atunci când rețeaua revine. Dacă Club Log refuză un QSO, bara de jos spune care și de ce, iar celelalte pleacă în continuare. Sunt necesare **E-mail**, **Password** (Parolă; mai bine «Application Password» din Club Log), **Nominativo del log** (Indicativul logului; gol = cel al concursului deschis) și **Chiave API** (Cheie API), pe care Club Log o dă la cerere prin helpdesk-ul său.
 
 **File › Invia tutto il log a Club Log** (Fișier › Trimite tot logul la Club Log) trimite tot logul într-un fișier: pentru prima trimitere sau după o lungă absență a rețelei. În grup, în IAC, pleacă doar QSO-urile unui singur indicativ (capitolul 12).
 
@@ -1736,9 +1759,9 @@ Particularități ale Cabrillo, conform regulamentelor:
 - coloana emițătorului pentru WRTC, pentru multi-two și pentru multi-single care admit stația mult;
 - CQ WW RTTY: «DX» pentru stațiile din afara SUA și Canadei; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fișier › Importă › Log Cabrillo, ADIF sau EDI…) adaugă QSO-urile la concursul deschis, sărind peste cele deja prezente (același indicativ, bandă, mod și minut; dacă în fișier sunt două în același minut și în log unul singur, celălalt intră). În concursurile WAE, din Cabrillo (și din cel al N1MM) intră și **QTC-urile**, primite și trimise, fără a le repeta pe cele care există deja. **File › Importa › Definizione di contest N1MM (.udc)…** (Fișier › Importă › Definiție de concurs N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate.
+**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fișier › Importă › Log Cabrillo, ADIF sau EDI…) arată mai întâi un rezumat al tuturor fișierelor alese: indicativul, datele, QSO-urile noi și cele deja în log, și avertismentele (alt concurs, alt indicativ, în afara orarului). Cu **Importa** (Importă) programul face o copie a logului lângă original și adaugă QSO-urile, sărind peste cele deja prezente (același indicativ, bandă, mod și minut; dacă în fișier sunt două în același minut și în log unul singur, celălalt intră). În concursurile WAE, din Cabrillo (și din cel al N1MM) intră și **QTC-urile**, primite și trimise, fără a le repeta pe cele care există deja. **File › Importa › Definizione di contest N1MM (.udc)…** (Fișier › Importă › Definiție de concurs N1MM) adaugă un concurs (salvat în `contest` în profil): verifică punctele și multiplicatorii, UDC nu le descrie pe toate. **Modifica › Annulla ultima modifica al log** (Editare › Anulează ultima modificare a logului) elimină totul odată, inclusiv QTC-urile, și pe celelalte posturi.
 
-**Importul unui fișier EDI.** Mai întâi apare o previzualizare: câte QSO-uri sunt noi, câte sunt deja în log (aceeași stație și bandă la cel mult 10 minute; unde modul contează pentru dubluri, CW și fonie sunt două QSO-uri) și un avertisment dacă fișierul este al altui concurs sau al altui indicativ. Rândurile `ERROR` rămân în afară. QSO-urile intră doar cu butonul **Unisci** (Unește), iar **Modifica › Annulla ultima modifica al log** (Editare › Anulează ultima modificare a logului) le scoate pe toate împreună.
+**Importul unui fișier EDI.** În rezumat, un QSO este deja în log dacă are aceeași stație și bandă la cel mult 10 minute (unde modul contează pentru dubluri, CW și fonie sunt două QSO-uri). Rândurile `ERROR` rămân în afară.
 
 Trimiterea logului către organizator se face de pe site-ul acestuia sau prin e-mail, cu fișierul Cabrillo (sau EDI) exportat.
 
@@ -1759,7 +1782,7 @@ Trimiterea logului către organizator se face de pe site-ul acestuia sau prin e-
 
 ### Pregătirea logurilor EDI pentru trimitere
 
-**File › Prepara i log EDI per l'invio…** (Fișier › Pregătește logurile EDI pentru trimitere…) scrie imediat câte un fișier EDI pentru fiecare bandă lucrată în `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (în versiunea portabilă în `profilo/EDI`; cu **Cambia cartella…** (Schimbă dosarul…) alegi altul), plus raportul `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, și le verifică așa cum fac roboții de corectare (robotul IARU/ARI, VHFcc, rapoartele UBN). Sus, rezumatul pe bandă: QSO-uri, dubluri, puncte, punctaj, ODX, secțiune și categorie. Dedesubt, semnalările, bandă cu bandă și întâi erorile: locatoare lipsă, invalide sau de 4 caractere; locator diferit de cel din bazele de date (call history, MasterVHF, CALL3, vhf.csv: se văd amândouă) sau de cel dat de aceeași stație pe altă bandă; locator egal cu al tău; frecvență în afara benzii fișierului; dubluri nemarcate; QSO-uri în afara datelor sau mai lungi decât durata concursului; RST și numere de ordine lipsă, nenumerice, repetate sau cu goluri; cod de mod care nu se potrivește cu RST-urile; indicative invalide; antet incomplet (PCall, PWWLo, PSect, PBand, RName, e-mail în RHBBS, operatori pentru multi-operator, TName); puncte, totaluri și ODX recalculate; distanțe neobișnuite pe microunde. În Europa locatorul nu se schimbă în timpul concursului: un QSO trimis cu alt locator, sau fișiere ale unor benzi diferite cu PWWLo diferite, sunt erori. Un clic pe o semnalare selectează QSO-ul în log (dublu clic pe log pentru a-l corecta); apoi **Ricontrolla e riscrivi** (Verifică din nou și rescrie). Dacă secțiunea din regulament nu a fost aleasă, fereastra o spune și **Dati e categoria…** (Date și categorie…) te lasă s-o alegi. **Apri cartella** (Deschide dosarul) arată fișierele gata de încărcat pe site-ul concursului.
+**File › Prepara i log EDI per l'invio…** (Fișier › Pregătește logurile EDI pentru trimitere…) scrie imediat câte un fișier EDI pentru fiecare bandă lucrată în `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (în versiunea portabilă în `profilo/EDI`; cu **Cambia cartella…** (Schimbă dosarul…) alegi altul), plus raportul `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, și le verifică așa cum fac roboții de corectare (robotul IARU/ARI, VHFcc, rapoartele UBN). Sus, rezumatul pe bandă: QSO-uri, dubluri, puncte, punctaj, ODX, secțiune și categorie. Dedesubt, semnalările, bandă cu bandă și întâi erorile: locatoare lipsă, invalide sau de 4 caractere; locator diferit de cel din bazele de date (call history, MasterVHF, CALL3, vhf.csv: se văd amândouă) sau de cel dat de aceeași stație pe altă bandă; locator egal cu al tău; frecvență în afara benzii fișierului; dubluri nemarcate; QSO-uri în afara datelor sau mai lungi decât durata concursului; RST și numere de ordine lipsă, nenumerice, repetate sau cu goluri; cod de mod care nu se potrivește cu RST-urile; indicative invalide; antet incomplet (PCall, PWWLo, PSect, PBand, RName, e-mail în RHBBS, operatori pentru multi-operator, TName); puncte, totaluri și ODX recalculate; distanțe neobișnuite pe microunde. În Europa locatorul nu se schimbă în timpul concursului: un QSO trimis cu alt locator, sau fișiere ale unor benzi diferite cu PWWLo diferite, sunt erori. Un clic pe o semnalare selectează QSO-ul în log (dublu clic pe log pentru a-l corecta); apoi **Ricontrolla e riscrivi** (Verifică din nou și rescrie). Dacă secțiunea din regulament nu a fost aleasă, fereastra o spune și **Dati e categoria…** (Date și categorie…) te lasă s-o alegi. **Apri cartella** (Deschide dosarul) arată fișierele gata de încărcat pe site-ul concursului. Dacă ai modificat manual un fișier EDI, programul nu îl rescrie singur: întreabă **Tieni il mio** (Păstrează-l pe al meu) sau **Riscrivi** (Rescrie). Un fișier păstrat rămâne cum este chiar dacă apoi corectezi logul; **Ricontrolla e riscrivi** întreabă din nou.
 
 **Unde se trimite.** Sus se află adresa la care se trimit logurile, termenul și notele regulamentului, cu **Apri** (Deschide) ca să mergi la site sau la e-mail. Programul nu trimite nimic singur. Dacă benzile au termene în zile diferite, coloana **Entro il** (Până la), lângă fiecare bandă, spune data ei; sus și în mementoul de la pornire este cea mai apropiată. În grup, în IAC, există câte un fișier pentru fiecare operator și pentru fiecare bandă (capitolul 12).
 
@@ -1964,7 +1987,7 @@ Cu OK concursul se redeschide și punctele se recalculează.
 
 **Schermo** (Ecran): **Disegno software** (Desenare software) pentru fereastră neagră, pâlpâire sau blocări cu drivere video vechi; se aplică de la următoarea pornire.
 
-**Amplificatore** (Amplificator): Modello (Model), Porta COM dell'ampli (Port COM al amplificatorului), Velocità (Viteză; 0 = standardul modelului), Indirizzo IP (Adresă IP; amplificator în rețea; gol = port COM), Porta di rete (Port de rețea; 0 = standard), Banda automatica (Bandă automată; implicit pornit).
+**Amplificatore** (Amplificator): Modello (Model), Porta COM dell'ampli (Port COM al amplificatorului), Velocità (Viteză; 0 = standardul modelului), Indirizzo IP (Adresă IP; amplificator în rețea; gol = port COM), Porta di rete (Port de rețea; 0 = standard), Banda automatica (Bandă automată; implicit pornit), Pannello SPE Expert (Panou SPE Expert; implicit pornit).
 
 **SO2R (dispositivo OTRSP)** (SO2R, dispozitiv OTRSP): Dispositivo (Dispozitiv; implicit niciunul), Porta COM del dispositivo (Portul COM al dispozitivului), Velocità (Viteză; 9600), Cuffie (Căști; implicit doar stația cu focus), Banda al dispositivo (Banda la dispozitiv; oprit) și butonul **Prova manuale…** (Test manual…). Detalii în capitolul 10, «SO2R: dispozitiv OTRSP».
 
@@ -1976,14 +1999,14 @@ Cu OK concursul se redeschide și punctele se recalculează.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (listă sau adresă proprie), Indirizzo tuo n. 1 e n. 2 (Adresa ta nr. 1 și nr. 2), Connetti all'avvio (Conectare la pornire) |
 | Band map | ordine, spații libere cu culoare și distanțe; Tieni gli spot scritti da persone (Păstrează spoturile scrise de oameni, 30 de minute) și Tieni gli spot automatici (Păstrează spoturile automate, 30 de minute), de la 5 la 240; distanța CQ-ului de la 50 MHz în sus, față de o voce slabă (3000 Hz) și față de una foarte puternică (10000 Hz); Frequenza di chiamata (Frecvență de apel: avertisment, pornit); Distanza per «Nascondi oltre… km» (Distanță pentru «Ascunde peste… km», 800) (capitolul 11) |
-| Altri programmi (Alte programe) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (Mesaje UDP ca N1MM, Destinație și RadioInfo imediat peste, Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
+| Altri programmi (Alte programe) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (Mesaje UDP ca N1MM, Destinație și RadioInfo imediat peste, Hz); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (De pe alt PC, oprit), Porta UDP (Port UDP), Indirizzo multicast (Adresă multicast) |
 | Punteggio online (Punctaj online) | Questo contest (Acest concurs), Tutti i contest (Toate concursurile), Ogni (minuti) (La fiecare, minute), contestonlinescore.com cu Nominativo și Password COSB (Indicativ și Parolă COSB), contestscope.com, contest.run cu Utente și Password (Utilizator și Parolă), Altri server (Alte servere) cu Utente și Password, Ultimo invio (Ultima trimitere) și Invia ora (Trimite acum) |
 | Aggiornamento automatico (Actualizare automată) | Cerca da solo le versioni nuove (Caută singur versiunile noi); Versione nuova (Versiune nouă: descarc-o și instaleaz-o când închid programul); Questa installazione (Această instalare): tipul, ultima verificare și eventuala comandă manuală (capitolul 2) |
 | Backup (Copie de rezervă) | Cartella di copia (Dosar de copiere); Senza cartella (Fără dosar: propune-l când deschid un concurs nou); Log di una versione più nuova (Log al unei versiuni mai noi: avertisment, pornit) |
 | Club Log | Invia i QSO (Trimite QSO-urile), Anche nei contest (Și în concursuri), E-mail, Password (Parolă), Nominativo del log (Indicativul logului), Chiave API (Cheie API) |
 | QRZ.com | Cerca i nominativi (Caută indicativele), Utente (Utilizator), Password (Parolă), Invia i QSO al logbook (Trimite QSO-urile în logbook), Anche nei contest (Și în concursuri), Chiave API del logbook (Cheia API a logbook-ului) |
 | QLog | Invia i QSO a QLog (Trimite QSO-urile la QLog), Metodo (Metodă: Database sau UDP), File qlog.db (Fișier qlog.db) și Sfoglia (Răsfoiește), Copia di sicurezza (Copie de siguranță), Schemi più recenti (Scheme mai noi), Indirizzo UDP di QLog (Adresa UDP a QLog), Prova (Test) |
-| Multi-operatore (Multi-operator) | Collega più postazioni (Conectează mai multe posturi), Questa postazione (Acest post), Nome (Nume), Indirizzo della principale (Adresa postului principal), Porta TCP (Port TCP), Parola segreta (Parolă secretă), Regole di trasmissione (Reguli de emisie), Trasmettitore (Emițător); Rete caduta (Rețea căzută: banda de sus, pornită); TX VIETATO (TX INTERZIS: panoul roșu de deasupra logului, pornit); CQ automatico e QSO degli altri (CQ automat și QSO-urile celorlalți, pornit) |
+| Multi-operatore (Multi-operator) | Collega più postazioni (Conectează mai multe posturi), Questa postazione (Acest post), Nome (Nume), Indirizzo della principale (Adresa postului principal), Porta TCP (Port TCP), Parola segreta (Parolă secretă), PC di fiducia (PC-uri de încredere), Regole di trasmissione (Reguli de emisie), Trasmettitore (Emițător); Rete caduta (Rețea căzută: banda de sus, pornită); TX VIETATO (TX INTERZIS: panoul roșu de deasupra logului, pornit); CQ automatico e QSO degli altri (CQ automat și QSO-urile celorlalți, pornit) |
 
 Semnificația este în capitolele 11, 12 și 13.
 
@@ -2019,7 +2042,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | Alt+F9 / Alt+F10 | viteza CW −2 / +2 WPM |
 | Ctrl+T | tune (doar în CW) |
 | Ctrl+Home / Ctrl+End | primul / ultimul QSO din log |
-| Alt+E | închide programul |
+| Alt+E | închide programul; în concurs, în emisie sau cu un QSO scris pe jumătate întreabă înainte (**Chiudi** (Închide) C, **Resta** (Rămâi) R) |
 | Ctrl+A | afișează sau ascunde bandmap-ul / clusterul |
 | Ctrl+O | ore de activitate și pauze (capitolul 5) |
 | Ctrl+B / Ctrl+Shift+B | rotește rotoarele benzii spre stație / oprește toate rotoarele |
@@ -2079,6 +2102,7 @@ Secțiunile **Macro CW** și **Macro RTTY** (câte 12 rânduri; în secțiunea R
 | clic dreapta | butonul F | deschide macro-ul acelei taste, în seria folosită (RUN sau S&P) |
 | clic | bandă în banda stației | QSY pe acea bandă |
 | clic / Ctrl+clic | starea amplificatorului | OPER/STBY / resetarea alarmelor |
+| clic dreapta | starea amplificatorului (SPE Expert) | panoul Expert-ului |
 | dublu clic | rând din log | modifică QSO-ul |
 | clic / clic dreapta | stație printre QSO-urile «Da finire» (De terminat) | pune la loc frecvența, modul și câmpurile / rotește antena sau o elimină |
 | clic / clic dreapta | «↺ 30 s» în bara de jos | redă din nou ultimele 30 de secunde / le salvează într-un fișier |
@@ -2114,6 +2138,8 @@ Dacă există regulamente modificate, un mesaj în bara de jos o spune.
 
 ### Erori
 
+O eroare neprevăzută nu închide programul: emisia se oprește, apare avertismentul **Errore imprevisto** (Eroare neprevăzută) cu motivul și se continuă.
+
 Erorile se scriu în `errori.log` în dosarul `diagnosi` al profilului (**Aiuto › Apri cartella della diagnosi**, Ajutor › Deschide dosarul de diagnostic). Peste 2 MB fișierul devine `errori.log.1` și se deschide unul nou.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Ajutor › Creează fișier de diagnostic, de trimis dezvoltatorului…) salvează o arhivă zip unde alegi, cu:
@@ -2138,6 +2164,7 @@ Dacă programul nu se deschide, pornește-l cu `--verboso`: înregistrează totu
 
 | Problemă | Ce trebuie făcut |
 |---|---|
+| «il PTT non è pronto» (PTT-ul nu este pregătit) | portul PTT nu există sau stația nu răspunde: verifică cablul și **PTT** în Impostazioni › Radio (Setări › Stație, keyer și audio). La mesajul următor programul încearcă din nou |
 | «Hamlib non trovata» (Hamlib negăsit) | Windows: Hamlib este în pachet; Linux: instalează `libhamlib4`; macOS: Hamlib din Homebrew; sau scrie **Cartella di Hamlib** (Dosarul Hamlib) |
 | «La porta del CAT è aperta da Hamlib» (Portul CAT este deschis de Hamlib) | pornește **Porta condivisa (ponte interno)** (Port partajat, punte internă) pentru a folosi DTR/RTS pe același port |
 | «CAT perso» (CAT pierdut), frecvența cu roșu | stația nu răspunde: verifică cablul, alimentarea și portul. Logul continuă; confirmă banda la primul QSO (capitolul 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST este software liber: GNU General Public License v3.0 sau ulterioară 
 
 ## 20. Modul VHF: chat ON4KST și aircraft scatter
 
-Modulul VHF este un al doilea program, **YA-CONTEST-VHF**, gândit pentru un al doilea ecran în timpul concursurilor VHF/UHF. Se instalează împreună cu YA-CONTEST (în meniul Start: «YA-CONTEST VHF») dar pornește doar dacă YA-CONTEST rulează deja: altfel afișează un avertisment și se închide. Astfel programul principal rămâne ușor. În concursurile VHF care folosesc una dintre benzile acestui post se deschide singur, fără să preia tastatura, și se închide odată cu programul. În concursurile care au și benzi HF se deschide doar când stația trece pe una dintre acele benzi de la 50 MHz în sus. Dacă îl închizi tu, nu revine până nu schimbi concursul. Se deschide și din **Visualizza › Apri il modulo VHF** (Vizualizare › Deschide modulul VHF); se oprește din **Impostazioni › Modulo VHF da solo nei contest VHF** (Setări › Modulul VHF se deschide singur în concursurile VHF).
+Modulul VHF este un al doilea program, **YA-CONTEST-VHF**, gândit pentru un al doilea ecran în timpul concursurilor VHF/UHF. Se instalează împreună cu YA-CONTEST (în meniul Start: «YA-CONTEST VHF») dar pornește doar dacă YA-CONTEST rulează deja: altfel afișează un avertisment și se închide. Se deschide doar unul o dată: dacă îl deschizi din nou, un avertisment îți spune că există deja. Astfel programul principal rămâne ușor. În concursurile VHF care folosesc una dintre benzile acestui post se deschide singur, fără să preia tastatura, și se închide odată cu programul. În concursurile care au și benzi HF se deschide doar când stația trece pe una dintre acele benzi de la 50 MHz în sus. Dacă îl închizi tu, nu revine până nu schimbi concursul. Se deschide și din **Visualizza › Apri il modulo VHF** (Vizualizare › Deschide modulul VHF); se oprește din **Impostazioni › Modulo VHF da solo nei contest VHF** (Setări › Modulul VHF se deschide singur în concursurile VHF).
 
 > ℹ Notă: Legătura dintre cele două programe este locală (127.0.0.1, portul 12071). Se activează din **Impostazioni › Rete… › Collegamento modulo VHF** (Setări › Rețea… › Legătura cu modulul VHF) (activă implicit).
 
@@ -2274,7 +2301,7 @@ Dacă folosești AirScout de DL2ALF, activează serverul lui în opțiunile AirS
 
 ### Teren (Copernicus)
 
-Fără AirScout modulul poate verifica și vizibilitatea directă peste teren, a ta și a DX-ului spre avion, cu modelul digital Copernicus (GLO-90, circa 90 m; GLO-30 la cerere). Plăcile se descarcă doar dacă activezi **Scarica il terreno Copernicus** (Descarcă terenul Copernicus) și doar de-a lungul traseului; rămân în dosarul `dem` al profilului. Înălțimea antenei tale se scrie în **Procedura guidata** (Configurare ghidată) sau în **Impostazioni…** (Setări…), unde se află și factorul k (implicit 4/3).
+Fără AirScout modulul poate verifica și vizibilitatea directă peste teren, a ta și a DX-ului spre avion, cu modelul digital Copernicus (GLO-90, circa 90 m; GLO-30 la cerere). Plăcile se descarcă doar dacă activezi **Scarica il terreno Copernicus** (Descarcă terenul Copernicus) și doar de-a lungul traseului; rămân în dosarul `dem` al profilului. În memorie terenul ocupă cel mult 300 MB. În **Impostazioni…** (Setări…), la **Terreno sul disco** (Teren pe disc), citești cât spațiu ocupă și cu **Svuota** (Golește) îl ștergi (primul clic cere confirmare); zonele necesare se descarcă din nou. Înălțimea antenei tale se scrie în **Procedura guidata** (Configurare ghidată) sau în **Impostazioni…** (Setări…), unde se află și factorul k (implicit 4/3).
 
 > ℹ Notă: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Fără AirScout modulul poate verifica și vizibilitatea directă peste teren, a
 
 Jos, lângă fila **Aircraft scatter**, sunt cinci file de ajutor pentru concurs. Setările sunt la capătul **Impostazioni…** (Setări…) ale modulului, în partea «Strumenti VHF» (Instrumente VHF). Prima, **Orientare**, spune încotro merită rotită antena: adună kilometrii stațiilor încă de lucrat în fiecare direcție (chatul ON4KST, clusterul, skedurile din următoarele 10 minute și, cu pondere mică, bazele de date de locatoare) și coboară direcțiile ascultate de curând. **Rotește** sau un clic pe roză duce antena acolo. **Turul de ascultare** trece de la o direcție la alta cu timpii pe care îi scrii (azimut/secunde, ex. `325/60, 0/60`), cu cei preluați **Din cele mai bune direcții** sau **Din subpătratele cele mai populate**: așteaptă cât transmiți sau există un indicativ în câmp și intră în pauză dacă rotești antena altfel. Etapele din sectoarele interzise se sar. Cât chemi CQ antena nu se mișcă singură, nici măcar în pauze, iar turul se reia la un minut după ultimul CQ. Cu **Rotește și cât chem CQ, la fiecare N CQ** (implicit oprită, N = 3) face N CQ-uri pe direcție, ascultă toată pauza după ultimul, apoi rotește; CQ-ul automat așteaptă ca antena să ajungă, cel mult un minut și jumătate. Dacă apeși tu F1, CQ-ul pleacă imediat. Lângă fiecare etapă apar orașul și subpătratele de 6 caractere cu cele mai multe stații în acea direcție (ex. «Roma JN61FU 23, JN61GV 23»), numărate în baza de date a robotului IARU (iaru.oevsv.at) la cel mult 750 km de tine; distanța se schimbă în **Subpătrate până la km**. **Toate subpătratele** deschide lista completă, pătrat cu pătrat și pentru toate țările: un clic rotește antena acolo. Dedesubt sunt pașii de **±1, ±2, ±5 și ±10** grade, **rotirea liberă** în ambele sensuri și **STOP**. Cu **Ține cont de prognoza tropo**, stațiile la peste 200 km cântăresc mai mult acolo unde tropo este deschis. Valabil de la 144 MHz în sus; pe 50 și 70 MHz cu caseta proprie; în HF este oprit. Fără rotor rămâne un memento de rotit manual.
 
-**Tropo** — prognoza propagării troposferice pentru următoarele 72 de ore, calculată cu motorul **LIVETROPOVHF** al lui IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): hărțile indicelui tropo ale lui William Hepburn (dxinfocentre.com) și F5LEN (tropo.f5len.org) se citesc culoare cu culoare și se eșantionează de-a lungul cercului mare de la locatorul tău spre țările principale (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Africa de Nord…). În caseta de lângă **Actualizează** se alege sursa: cele două hărți sau una singură ori **proprie (GFS)**, prognoza «Proprie» a LIVETROPOVHF, calculată de modul din profilurile modelului GFS (NOAA). Acoperă circa 1000 km în jurul pătratului tău de 4 caractere, din 3 în 3 ore timp de 3 zile, cu același indice de la 0 la 10, pentru 144 MHz. Descarcă circa 1,5 MB într-un minut și jumătate, doar dacă o alegi, la fiecare rulare nouă a modelului (patru pe zi); dacă NOAA nu răspunde, încearcă Open-Meteo. Ducturile subțiri de lângă sol îi pot scăpa.
+**Tropo** — prognoza propagării troposferice pentru următoarele 72 de ore, calculată cu motorul **LIVETROPOVHF** al lui IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): hărțile indicelui tropo ale lui William Hepburn (dxinfocentre.com) și F5LEN (tropo.f5len.org) se citesc culoare cu culoare și se eșantionează de-a lungul cercului mare de la locatorul tău spre țările principale (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Africa de Nord…). În caseta de lângă **Actualizează** se alege sursa: cele două hărți sau una singură ori **proprie (GFS)**, cea implicită: prognoza «Proprie» a LIVETROPOVHF, calculată de modul din profilurile modelului GFS (NOAA). Acoperă circa 1000 km în jurul pătratului tău de 4 caractere, din 3 în 3 ore timp de 3 zile, cu același indice de la 0 la 10, pentru 144 MHz. Descarcă circa 1,5 MB într-un minut și jumătate, dacă descărcarea este activată, la fiecare rulare nouă a modelului (patru pe zi); dacă NOAA nu răspunde, încearcă Open-Meteo. Ducturile subțiri de lângă sol îi pot scăpa.
 
 - Tabelul are un rând pe direcție (azimut și distanță) și o coloană la fiecare 6 ore; numărul este indicele mediu pe traseu, cu culorile legendei lui Hepburn. «Fino a» (Până la) este distanța până la care media rămâne de la 3 în sus.
 - Roza din stânga arată aceleași direcții la ora aleasă în **Ora** (Ora): raza colorată ajunge până unde ductul rămâne deschis.
 - Sus, cea mai bună deschidere prevăzută, cu azimutul spre care să rotești antena și benzile de încercat (indice 2–4: 144; 4–6: și 432; 6–8: și 1296; de la 8: duct, și microundele), limitate la benzile concursului.
 - Clic pe un rând (sau pe rază): detalii și **Gira il rotore** (Rotește rotorul) spre acea direcție.
-- Hărțile se descarcă așa cum face LIVETROPOVHF (aceleași pagini, aceleași fișiere, la fiecare 6 ore) și se păstrează în dosarul `tropo` al profilului: redeschizând modulul în 6 ore nu se descarcă din nou. Dacă indici dosarul unui **LIVETROPOVHF** instalat și acolo sunt hărți recente (dosarul `Dati`), modulul le folosește pe acelea fără să descarce nimic; **Apri LIVETROPOVHF** (Deschide LIVETROPOVHF) pornește programul pentru harta completă și spoturile în timp real.
+- Hărțile se descarcă așa cum face LIVETROPOVHF (aceleași pagini, aceleași fișiere, la fiecare 6 ore) și se păstrează în dosarul `tropo` al profilului: redeschizând modulul în 6 ore nu se descarcă din nou. Dacă linia cade la jumătate, pentru orele lipsă rămân hărțile dinainte și se încearcă din nou după o oră. Dacă indici dosarul unui **LIVETROPOVHF** instalat și acolo sunt hărți recente (dosarul `Dati`), modulul le folosește pe acelea fără să descarce nimic; **Apri LIVETROPOVHF** (Deschide LIVETROPOVHF) pornește programul pentru harta completă și spoturile în timp real.
+
+**Mappa tropo** (Hartă tropo), butonul din partea de sus a modulului, deschide o fereastră cu prognoza calculată de YA-CONTEST din datele modelului meteo GFS. Culorile merg de la slab la foarte puternic: cu săgețile privești următoarele 24 de ore, cu butoanele de sus schimbi banda. Fereastra nu ia tastatura din câmpul QSO-ului și o pui unde vrei.
+
+Imediat ce se deschide, modulul caută singur ducturile, adică straturile de aer care duc semnalul departe. Linie verde spre o țară: duct probabil; portocalie: posibil; violet întreruptă: date insuficiente; gri subțire: niciun duct. O linie verde sau portocalie întreruptă înseamnă că ductul apare mai târziu, la orele scrise sub țară. Cu un clic pe o țară citești jos între ce altitudini se află ductul, dacă antena ta este înăuntru, la ce ore (UTC) și pe ce benzi. **Gira a…** (Rotește la…) rotește antena; singură nu se mișcă niciodată.
+
+Prima dată e nevoie de circa două minute pentru descărcarea datelor, pe care o poți anula; apoi cel mult o dată la 6 ore. În **Impostazioni…** (Setări…), în partea «Strumenti VHF» (Instrumente VHF), oprești butonul, căutarea automată sau descărcarea și scrii altitudinea terenului: dacă este goală, contează cea a terenului deja descărcat sau, dacă lipsește, cea a modelului, care lângă coaste și munți poate fi departe de cea reală. Celulele au circa 100 km: prognoza spune unde să încerci, nu garantează legătura.
 
 > ℹ Notă: Indicele este o prognoză de model: confirmă mereu cu baliza și cu spoturile din cluster.
 

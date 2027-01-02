@@ -4,6 +4,11 @@ Ampli: {0}	অ্যাম্প: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: ব্যান্ডটি খোলা কনটেস্টে নেই (শুধু সতর্কবার্তা)
 Ampli di nuovo in OPER ({0})	অ্যাম্প আবার OPER-এ ({0})
 Trasmissione bloccata: {0}	ট্রান্সমিশন আটকানো হয়েছে: {0}
+non conferma i {0}	{0} নিশ্চিত করছে না
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	ট্রান্সমিশন আটকানো হয়েছে: অ্যামপ্লিফায়ার আগে থেকেই ট্রান্সমিট করছে এবং {0}
+l'amplificatore {0}	অ্যামপ্লিফায়ার {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	অ্যাম্প STBY-তে: {0}, শুধু রেডিও দিয়ে ট্রান্সমিট হচ্ছে
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	অ্যাম্প: OPER-এ ছিল, এখন সাড়া দিচ্ছে না, অ্যামপ্লিফায়ারে ব্যান্ড ও STBY দেখে নিন
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	ট্রান্সমিশন আটকানো হয়েছে: {0} এবং অ্যামপ্লিফায়ার STBY নিশ্চিত করছে না
 Amplificatore non risponde: è acceso?	অ্যামপ্লিফায়ার সাড়া দিচ্ছে না: চালু আছে কি?
 Ampli: non risponde, è acceso?{0}	অ্যাম্প: সাড়া দিচ্ছে না, চালু আছে কি?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	কোনো অ্যামপ্লিফায়ার 
 ACOM serie S (500S…2020S)	ACOM S সিরিজ (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (নেটওয়ার্ক)
 Ampli Italab: allarme {0}	Italab অ্যাম্প: অ্যালার্ম {0}
+Ampli Italab: {0}	Italab অ্যাম্প: {0}
 ROS	SWR
 potenza	পাওয়ার
 corrente	কারেন্ট
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE অ্যাম্প: {0}
 Ampli KPA500: {0}	KPA500 অ্যাম্প: {0}
 Ampli KPA1500: {0}	KPA1500 অ্যাম্প: {0}
 Ampli PowerGenius: {0}	PowerGenius অ্যাম্প: {0}
-Ampli: cambio banda non riuscito	অ্যাম্প: ব্যান্ড বদল ব্যর্থ
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: রেডিও থেকে সর্বোচ্চ {1} W (প্রোগ্রাম পাওয়ার নিয়ন্ত্রণ করে না)
 Frequenza non cambiata: {0}	ফ্রিকোয়েন্সি বদলায়নি: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	। ঠিক করুন: সেটিংস › রেডিও › ব্যান্ডভিত্তিক সারণি
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	{0} ফিল্টার: {1} Hz
 largo	চওড়া
 stretto	সরু
 Filtro {0} Hz	ফিল্টার {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	ট্রান্সমিশন থামানো হয়েছে: প্রোগ্রাম 5 সেকেন্ড ধরে সাড়া দিচ্ছিল না
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	রিমোট রেডিও (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	রিমোট রেডিও (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	প্রবল বাতাস: {1}° থেক�
 Vento {0} km/h: antenna lungo il vento, {1}°	বাতাস {0} km/h: অ্যান্টেনা বাতাসের দিক বরাবর, {1}°
 TX vietato: {0}	TX নিষিদ্ধ: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: এখন প্রধান পজিশন {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: নেটওয়ার্কের গোপন শব্দ তৈরি হয়েছে। অন্য PC-গুলো ঢোকার অনুমতি চায়, গ্রহণ করা হয় এখানে
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: এই PC নেটওয়ার্কে ঢুকেছে, গোপন শব্দ পাওয়া ও সংরক্ষণ করা হয়েছে
+ (ATTENZIONE, altro nominativo: {0})	 (সাবধান, অন্য কল সাইন: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} আগের চেয়ে আলাদা কী দেখাচ্ছে{1}: এটি কি একই PC, আবার ইনস্টল করা?
+, codice {0}	, কোড {0}
+È lo stesso PC	এটি একই PC
+Rifiuta	প্রত্যাখ্যান করুন
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} নেটওয়ার্কে ঢুকতে চাইছে: ওই PC-তে কি কোড {1} দেখা যাচ্ছে?
+Accetta	গ্রহণ করুন
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	নেটওয়ার্কে ঢোকার অনুরোধ পাঠানো হয়েছে: প্রধান পজিশনে কোড {0} মিলিয়ে «গ্রহণ করুন» চাপুন
+Non collegato: {0}. Si continua a registrare qui	যুক্ত নয়: {0}। এখানে লগ করা চলতে থাকবে
+Chiedi di nuovo	আবার অনুরোধ করুন
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	দুটি প্রধান পজিশন: এটি বিচ্ছিন্ন থাকা অবস্থায় {0}{1} প্রধান হয়েছে
 un'altra	অন্য একটি
  alle {0}	 {0}-এ
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	{1} UTC-তে {0} দিয়ে ঘড়ি যাচাই হয়েছে: পার্থক্য {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	সাবধান: {0} (সার্ভার {1})। QSO-র সময় ভুল হবে: PC-র সময় সিঙ্ক করুন।
 Orologio a posto: scarto {0} s ({1})	ঘড়ি ঠিক আছে: পার্থক্য {0} s ({1})
-Importa {0}	{0} আমদানি করুন
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	ফাইলে আছে: {0}, যা এই লগে {1}।\n\nএগুলো অন্য অপারেটরের QSO হিসেবে ঢুকবে, তাঁর নিজের ডুপ্লিকেট, পয়েন্ট ও EDI ফাইলসহ। তারপর «গ্রুপের অপারেটর»-এ লোকেটর ও তথ্য পূরণ করুন।
-{0} QSO di {1}	{1}-এর {0}টি QSO
-c'è	নেই
-ci sono	নেই
-Aggiungi e importa	যোগ করে আমদানি করুন
 loc	loc
 Split: radio non collegata	Split: রেডিও যুক্ত নেই
 Split: non durante la trasmissione	Split: ট্রান্সমিশনের সময় নয়
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	পরামর্শ: {0}° · {1}টি �
 Consiglio: {0}°	পরামর্শ: {0}°
 Rotore → {0}° (automatico)	রোটেটর → {0}° (স্বয়ংক্রিয়)
 Direzione sconosciuta: serve il locatore	দিক অজানা: লোকেটর দরকার
-Rotore fermo	রোটেটর থেমেছে
-Rotori fermi	রোটেটরগুলো থেমেছে
+STOP ai rotori…	রোটেটরগুলোতে STOP…
+STOP al rotore…	রোটেটরে STOP…
+fermo	থেমেছে
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP পাঠানো হয়েছে, কিন্তু কোথায় আছে তা জানাচ্ছে না: থেমেছে কি না দেখে নিন
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP পৌঁছায়নি ({0})। আবার চেষ্টা চলছে; এখনও ঘুরলে কন্ট্রোলারের বিদ্যুৎ বন্ধ করুন
+gira ancora dopo lo STOP, lo ripeto	STOP-এর পরেও ঘুরছে, আবার STOP পাঠানো হচ্ছে
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	তিনটি STOP-এর পরেও ঘুরছে: কন্ট্রোলারের বিদ্যুৎ বন্ধ করুন
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP একবারও পৌঁছায়নি ({0}): অ্যান্টেনা দেখুন, ঘুরতে থাকলে কন্ট্রোলারের বিদ্যুৎ বন্ধ করুন
 In trasmissione: l'accordatore non si tocca	ট্রান্সমিশনের সময়: টিউনারে হাত দেওয়া হয় না
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL সার্ভার 0.6.3: টিউনিং কয়েক মিনিটের জন্য ট্রান্সমিশন আটকে দিতে পারে (রেডিওর কাছে যিনি আছেন তাঁর অগ্রাধিকার); সার্ভার 0.6.4-এ আপডেট করুন
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK-তে RTTY সক্রিয় নয় (লাইন বা পোর্ট পাওয়া যাচ্ছে না): সেটিংস › রেডিও দেখুন, অথবা AFSK বাছুন
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	ন�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	নেটওয়ার্ক Icom: রেডিওর IP ঠিকানা দেওয়া নেই (সেটিংস › রেডিও)
 Radio non collegata: {0} (ritento)	রেডিও যুক্ত হয়নি: {0} (আবার চেষ্টা চলছে)
 WinKeyer pronto	WinKeyer প্রস্তুত
+WinKeyer: {0} (ritento)	WinKeyer: {0} (আবার চেষ্টা চলছে)
 lettera per lettera	অক্ষরে অক্ষরে
 Keyer CW: {0}	CW keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (পরের ট্রান্সমিশনে আবার চেষ্টা হবে)
+non aperta: {0}	খোলেনি: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT পোর্ট Hamlib খুলেছে: একই পোর্টে DTR/RTS ব্যবহার করতে অভ্যন্তরীণ ব্রিজ চালু করুন।
+{0} (riprovo alla prossima trasmissione)	{0} (পরের ট্রান্সমিশনে আবার চেষ্টা হবে)
 Nessuna radio (Impostazioni › Radio)	কোনো রেডিও নেই (সেটিংস › রেডিও)
 {0} · collegamento…	{0} · সংযোগ হচ্ছে…
 {0} · errore: {1}	{0} · ত্রুটি: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer কনফিগ�
 il keyer CW non è pronto (Impostazioni › Radio)	CW keyer প্রস্তুত নয় (সেটিংস › রেডিও)
 In fonia i tasti F suonano i messaggi registrati	ফোনিতে F কীগুলো রেকর্ড করা বার্তা বাজায়
 Trasmissione: {0}	ট্রান্সমিশন: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	বার্তা যায়নি: PTT প্রস্তুত নয় (সেটিংস › রেডিও)
+il PTT non è pronto	PTT প্রস্তুত নয়
 Messaggio non partito: la radio non è collegata	বার্তা যায়নি: রেডিও যুক্ত নেই
 il keyer CW non ha trasmesso	CW keyer কিছু পাঠায়নি
 il keyer FSK non ha trasmesso	FSK keyer কিছু পাঠায়নি
 RTTY in FSK non attivo	FSK-তে RTTY সক্রিয় নয়
 libreria RTTY non trovata	RTTY লাইব্রেরি পাওয়া যায়নি
+il PTT non è pronto (Impostazioni › Radio)	PTT প্রস্তুত নয় (সেটিংস › রেডিও)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: একটি ট্রান্সমিশন চলছে, শেষ হওয়া পর্যন্ত অপেক্ষা করুন বা Esc দিয়ে থামান
 TUNE: la radio remota ora non può trasmettere	TUNE: রিমোট রেডিও এখন ট্রান্সমিট করতে পারছে না
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: একটি CW keyer (DTR/RTS, WinKeyer, অডিও) বা CAT দিয়ে যুক্ত রেডিও দরকার
 {0} in coda ({1})	{0} সারিতে ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW ডিকোডার: {0
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW ডিকোডার পাওয়া যাচ্ছে না: {0} (সেটিংস › রেডিও-তে অডিও ইনপুট দেখুন)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY টিউন হয়েছে: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY পাওয়া যাচ্ছে না: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: অন্য একটি PC ({0}) থেকে QSO এসেছে, লগ করা হয়নি। আপনার WSJT-X সেখানে চললে সেটিংস › নেটওয়ার্ক-এ «অন্য PC থেকে» চালু করুন
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X যুক্ত নয়: UDP পোর্ট {0} অন্য কোনো প্রোগ্রাম একচেটিয়াভাবে ব্যবহার করছে (JTAlert, GridTracker, অন্য কোনো লগার বা YA-CONTEST-এর এখনও খোলা একটি কপি)। সেটি বন্ধ করুন, অথবা WSJT-X-এ ও এখানে (সেটিংস › নেটওয়ার্ক) মাল্টিকাস্ট ঠিকানা 224.0.0.1 ব্যবহার করুন, তাহলে সবাই ডেটা পাবে।
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ই-মেইল, পাসওয়ার্ড, কল সাইন বা API কী দেওয়া নেই (সেটিংস › নেটওয়ার্ক)
 Registrato da {0}: {1}	{0} লগ করেছে: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	ক্লাস্টার যুক্
 Al cluster: {0}	ক্লাস্টারে: {0}
 Scrivi il nominativo da segnalare	যে কল সাইনের স্পট দেবেন তা লিখুন
 Spot inviato: {0}	স্পট পাঠানো হয়েছে: {0}
+{0} delle {1}	{0} ({1})
 Multi-op: regole «{0}»	Multi-op: নিয়ম «{0}»
 Multi-op non avviato: {0}	Multi-op চালু হয়নি: {0}
 Automatica (dal contest e dalla categoria)	স্বয়ংক্রিয় (কনটেস্ট ও বিভাগ থেকে)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	ফ্রিকোয়েন্সি 
 la frequenza della radio col transverter è impossibile	ট্রান্সভার্টারসহ রেডিওর ফ্রিকোয়েন্সি অসম্ভব
 fermata dall'amplificatore	অ্যামপ্লিফায়ার থামিয়েছে
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW কীবোর্ড: কোনো CW keyer নেই (সেটিংস › রেডিও)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW কীবোর্ড: PTT প্রস্তুত নয় (সেটিংস › রেডিও)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API কী প্রত্যাখ্যাত, পাঠানো থামানো হয়েছে ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(সীমিত তথ্য: QRZ-এর XML সাবস্ক্রিপশন দরকার)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: Club Log-এ এই লগের কল সাইন {0}-এর জন্য পাঠানোর মতো কোনো QSO নেই। {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	রপ্তানি করার মতো কোন�
 Cartella per i file EDI (uno per banda)	EDI ফাইলের ফোল্ডার (প্রতি ব্যান্ডে একটি)
 Scritti {0} file EDI{1} in {2}	{0}টি EDI ফাইল{1} {2}-এ লেখা হয়েছে
  di {0} operatori	 ({0} জন অপারেটরের)
+; tenuti i tuoi: {0}	; আপনারগুলো রাখা হয়েছে: {0}
 Testo	টেক্সট
 Esportazione non riuscita: {0}	রপ্তানি ব্যর্থ: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	ঘোষিত স্কোর ({0}): {1}   {2} QSO, পয়েন্ট {3}, মাল্টিপ্লায়ার {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	ডায়াগনস্টিক ফাইল 
 File di diagnosi non creato: {0}	ডায়াগনস্টিক ফাইল তৈরি হয়নি: {0}
 Salva {0}	{0} সংরক্ষণ করুন
 Salvato {0}	{0} সংরক্ষিত
-Importa log Cabrillo, ADIF o EDI nel contest aperto	খোলা কনটেস্টে Cabrillo, ADIF বা EDI লগ আমদানি করুন
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0}টি QSO আমদানি হয়েছে ({1}টি আগে থেকেই ছিল)
- e {0} QTC ({1} già presenti)	 ও {0}টি QTC ({1}টি আগে থেকেই ছিল)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0}টি QTC বাদ: এই কনটেস্টে QTC নেই
-Importazione non riuscita: {0}	আমদানি ব্যর্থ: {0}
 Importa macro N1MM (.mc)	N1MM ম্যাক্রো (.mc) আমদানি করুন
 Macro N1MM	N1MM ম্যাক্রো
 Macro non lette: {0}	ম্যাক্রো পড়া যায়নি: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	আবার হিসাব
 Non riesco a calcolare le categorie di questo log.	এই লগের বিভাগগুলো হিসাব করা যাচ্ছে না।
 Log	লগ
-importazione di {0} QSO	{0}টি QSO আমদানি
+importazione di {0} QSO{1}	{0}টি QSO{1} আমদানি
+ e {0} QTC	 ও {0}টি QTC
 inserimento di {0}	{0} এন্ট্রি
 modifica di {0}	{0} সম্পাদনা
 cancellazione di {0}	{0} মোছা
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	অনুমোদিত ব্যান্ডের �
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: অ্যাম্প স্ট্যান্ডবাইয়ে যায় এবং তা ছাড়াই ট্রান্সমিট হয় (PTT-র আগে প্রোগ্রাম নিশ্চিতকরণের অপেক্ষা করে)। ট্রান্সমিট করার সময় কখনো কোনো কমান্ড নয়।
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	অনুমোদিত ব্যান্ডে ফিরলে আবার OPER করুন (শুধু STBY প্রোগ্রাম করে থাকলে এবং কোনো অ্যালার্ম না থাকলে)
 Avvisa quando la banda non è del contest aperto (solo avviso)	ব্যান্ডটি খোলা কনটেস্টের না হলে সতর্ক করুন (শুধু সতর্কবার্তা)
+Pannello SPE Expert	SPE Expert প্যানেল
+Pannello con comandi e strumenti dell'Expert	Expert-এর কমান্ড ও মিটারসহ প্যানেল
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	সেটিংস › SPE Expert প্যানেল মেনু থেকে, বা নিচে অ্যাম্পের অবস্থায় ডান ক্লিক করে। শুধু SPE Expert-এর জন্য।
 Rotore	রোটেটর
 Rotori d'antenna…	অ্যান্টেনা রোটেটর…
 Rotori	রোটেটর
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF মডিউলের সংযোগ
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST চ্যাট, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	শুধু এই কম্পিউটারে (127.0.0.1:12071)। এই বাক্সে টিক থাকলেই VHF মডিউল চালু হয়।
 Ricevi decodifiche e QSO	ডিকোড ও QSO গ্রহণ করুন
+Da un altro PC	অন্য PC থেকে
+Accetta anche WSJT-X che gira su un altro computer	অন্য কম্পিউটারে চলা WSJT-X-ও গ্রহণ করুন
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	বন্ধ: শুধু এই PC-র প্রোগ্রাম গণ্য হয়, এবং অন্য পজিশনের QSO দুবার ঢোকে না। আপনার WSJT-X এটি ছাড়া অন্য PC-তে থাকলে চালু করুন।
 Porta UDP	UDP পোর্ট
 Indirizzo multicast	মাল্টিকাস্ট ঠিকানা
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	ঐচ্ছিক, যেমন 224.0.0.1: একই ঠিকানা WSJT-X-এও দিতে হবে (Settings › Reporting › UDP Server)। JTAlert বা GridTracker-ও WSJT-X থেকে গ্রহণ করলে দরকার।
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	ডাউনলোড কর�
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	কনটেস্ট চলাকালে কখনো নয়। এই টিক না থাকলে প্রোগ্রাম আপনাকে জানায় ও কী করবে তা জিজ্ঞাসা করে।
 Questa installazione	এই ইনস্টলেশন
 Backup	ব্যাকআপ
+Sfoglia…	ব্রাউজ করুন…
+Cartella per le copie di sicurezza del log	লগের ব্যাকআপ কপির ফোল্ডার
 Cartella di copia (anche cloud)	কপির ফোল্ডার (ক্লাউডও)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	যেমন OneDrive বা Dropbox-এর ফোল্ডার, বা একটি পেনড্রাইভ। প্রতি 10টি QSO-তে ও প্রতি 10 মিনিটে একটি কপি, নামে তারিখ ও সময়সহ: প্রতি লগের শেষ 5টি থাকে।
 Senza cartella	ফোল্ডার না থাকলে
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	লগ করা প্রতিট
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	শুধু নতুন QSO: YA-CONTEST-এ করা সংশোধন ও মোছা QLog-এ পৌঁছায় না। পুরো লগের জন্য: ফাইল › পুরো লগ QLog-এ পাঠান (আগে থেকে থাকা QSO বাদ দেয়)।
 Metodo	পদ্ধতি
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	ডেটাবেস: সরাসরি qlog.db-তে লেখে (শুধু যোগ করে, QLog-এর সারি কখনো বদলায় না)। QLog খোলা থাকলে নতুন QSO তার সারণিতে দেখা যায় কেবল QLog তা আবার পড়লে (ফিল্টার বদল বা রিস্টার্ট): অন্য প্রোগ্রামের লেখা QLog নিজে টের পায় না। UDP: QLog খোলা থাকলে বেশি নিরাপদ, QLog সেগুলো WSJT-X-এর QSO-র মতো লগ করে।
-Sfoglia…	ব্রাউজ করুন…
 qlog.db di QLog	QLog-এর qlog.db
 File qlog.db	qlog.db ফাইল
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	খালি = QLog-এর ডিফল্ট ফাইল (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db)।
@@ -1250,7 +1282,9 @@ Indirizzo della principale	প্রধান পজিশনের ঠিকা
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	শুধু সহায়কগুলোর জন্য: প্রধান PC-র IP বা নাম (যেমন 192.168.1.10)।
 Porta TCP	TCP পোর্ট
 Parola segreta	গোপন শব্দ
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	সব পজিশনে একই: যে জানে না সে QSO পাঠাতে পারে না।
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	প্রধান পজিশন নিজেই এটি তৈরি করে এবং আপনি যেসব PC গ্রহণ করেন সেগুলোকে দেয়: লিখতে হয় না। শুধু পুরোনো সংস্করণের PC-তে হাতে লিখতে হয়। যার এটি জানা নেই সে QSO পাঠাতে পারে না।
+PC di fiducia	বিশ্বস্ত PC
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	যেসব PC আগেই নেটওয়ার্কে ঢুকেছে: নিজ নিজ কী দিয়ে এগুলো চেনা যায়। প্রধান পজিশনে «সরান» চাপলে শব্দটিও বদলায়: অন্য বিশ্বস্ত PC-গুলো নতুনটি নিজে থেকেই পায়।
  Per {0} con la categoria «{1}»: {2}.	 {0}-এর জন্য «{1}» বিভাগে: {2}।
 Regole di trasmissione	ট্রান্সমিশনের নিয়ম
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	স্বয়ংক্রিয় = খোলা কনটেস্টের নিয়মাবলি ও বিভাগ অনুযায়ী (multi-single, multi-two, multi-multi)।{0} অন্য বিকল্পগুলো নির্দিষ্ট একটি নিয়ম চাপিয়ে দেয়।
@@ -1518,13 +1552,11 @@ Togli la versione S&P	S&P সংস্করণ সরান
 In S&P il tasto torna a mandare il messaggio di RUN	S&P-তে কীটি আবার RUN-এর বার্তা পাঠায়
 Sì (Invio)	হ্যাঁ (Enter)
 No (Esc)	না (Esc)
-Importa un file EDI	EDI ফাইল আমদানি
-contest senza nome	নামহীন কনটেস্ট
-QSO nuovi: {0}   Già nel log: {1}	নতুন QSO: {0}   আগে থেকেই লগে: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	আগে থেকেই লগে = একই স্টেশন, একই ব্যান্ড, {0} মিনিটের মধ্যে। লগেরগুলো বদলায় না।{1}
- Righe ERROR lasciate fuori: {0}.	 বাদ রাখা ERROR সারি: {0}।
-Unisci {0} QSO	{0}টি QSO মেলান
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{1} থেকে {0}টি QSO আমদানি হয়েছে। «শেষ পরিবর্তন বাতিল» সবগুলো একসঙ্গে সরায়
+File EDI cambiato a mano	EDI ফাইল হাতে বদলানো হয়েছে
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	YA-CONTEST লেখার পরে এই ফাইলটি বদলানো হয়েছে:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«আমারটি রাখুন»: পরে লগ ঠিক করলেও ফাইলটি যেমন আছে তেমনই থাকে। «আবার লিখুন»: লগ থেকে নতুন করে তৈরি হয়, আর ফাইলে হাতে করা সংশোধন হারিয়ে যায়।
+Tieni il mio	আমারটি রাখুন
+Riscrivi	আবার লিখুন
 Log EDI per l'invio	পাঠানোর জন্য EDI লগ
 Cambia cartella…	ফোল্ডার বদলান…
 Cartella per i log EDI (uno per banda)	EDI লগের ফোল্ডার (প্রতি ব্যান্ডে একটি)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	সতর্ক-তালিক�
 Log EDI per l'invio — {0}	পাঠানোর জন্য EDI লগ — {0}
 Nessun QSO nel log: non c'è niente da inviare.	লগে কোনো QSO নেই: পাঠানোর কিছু নেই।
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{1} জন অপারেটরের {0}টি EDI ফাইল লেখা হয়েছে, প্রত্যেকের নিজের কল সাইনসহ, এবং প্রত্যেকের একটি করে রিপোর্ট: প্রত্যেকে নিজেরগুলো পাঠান। 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0}টি EDI ফাইল ({1}) ও রিপোর্ট {2} লেখা হয়েছে। 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0}টি EDI ফাইল{1} ও রিপোর্ট {2} লেখা হয়েছে। 
 Nessun problema trovato: pronti per l'invio.	কোনো সমস্যা পাওয়া যায়নি: পাঠানোর জন্য প্রস্তুত।
 {0} errori e {1} avvisi da guardare prima dell'invio.	পাঠানোর আগে দেখার মতো {0}টি ত্রুটি ও {1}টি সতর্কবার্তা।
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nহাতে বদলানো আপনার ফাইলগুলো রাখা হয়েছে: {0}। যাচাই লগের ওপর হয়, ওই ফাইলগুলোর ওপর নয়। «আবার যাচাই করে লিখুন» আবার জিজ্ঞাসা করে।
 Scrittura in {0} non riuscita: {1}	{0}-এ লেখা ব্যর্থ: {1}
 File di:	যাঁর ফাইল:
 , 1 errore	, 1টি ত্রুটি
@@ -1569,6 +1602,9 @@ Entro il	শেষ তারিখ
 {0} — {1} errori, {2} avvisi	{0} — {1}টি ত্রুটি, {2}টি সতর্কবার্তা
 Tutte le bande	সব ব্যান্ড
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	ক্লিক: লগে QSO নির্বাচন করে (সম্পাদনার জন্য লগে ডাবল ক্লিক)
+Errore imprevisto	অপ্রত্যাশিত ত্রুটি
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	অপ্রত্যাশিত ত্রুটি: ট্রান্সমিশন থামানো হয়েছে, প্রোগ্রাম চলছে।\n\n{0}\n\nবিস্তারিত ত্রুটির রেকর্ডে আছে: সাহায্য › ডায়াগনস্টিক ফোল্ডার খুলুন।
+Errore imprevisto: {0}	অপ্রত্যাশিত ত্রুটি: {0}
 Operatori, ognuno col suo nominativo — {0}	অপারেটর, প্রত্যেকে নিজের কল সাইনে — {0}
 Prima di cominciare in gruppo:\n{0}	গ্রুপে শুরু করার আগে:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	প্রতিটি অপারেটরের নিজের ডুপ্লিকেট, পয়েন্ট ও EDI ফাইল থাকে। লোকেটর ও ওয়াট খালি রাখলে লগের মালিকেরটিই ধরা হয়।{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	আমাকে কোথায় শোনা যাচ�
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	ক্লাস্টার যুক্ত নয়: সেটিংস › নেটওয়ার্ক-এ এমন একটি নোড বেছে নিন যা RBN-এর spot পাঠায়।
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	গত 15 মিনিটে কোনো skimmer আপনাকে শোনেনি। CW বা RTTY-তে CQ কল করুন এবং দেখুন নোডটি RBN-এর spot পাঠাচ্ছে কিনা।
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	গত 15 মিনিটে যেসব skimmer আপনাকে শুনেছে এবং সিগনালের মধ্যমা (median) তীব্রতা; বারগুলো শেষ 3 ঘণ্টা। একটি skimmer একই spot প্রায় প্রতি 10 মিনিটে একবারই পুনরায় পাঠায়।
+Importa nel log aperto	খোলা লগে আমদানি
+Nominativo: {0}	কল সাইন: {0}
+non scritto nel file	ফাইলে লেখা নেই
+Date: {0}	তারিখ: {0}
+QSO nuovi: {0}   Già nel log: {1}	নতুন QSO: {0}   আগে থেকেই লগে: {1}
+QTC nuovi: {0}   Già nel log: {1}	নতুন QTC: {0}   আগে থেকেই লগে: {1}
+Righe ERROR lasciate fuori: {0}.	বাদ রাখা ERROR সারি: {0}।
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	এগুলো {0}-এ ঢুকবে। আগে মূল লগের পাশে তার একটি কপি রাখা হয়; পরে «শেষ পরিবর্তন বাতিল» সবগুলো একসঙ্গে সরায়।
+Importa {0} QSO e {1} QTC	{0}টি QSO ও {1}টি QTC আমদানি করুন
+Importa {0} QSO	{0}টি QSO আমদানি করুন
+Importa log Cabrillo, ADIF o EDI nel contest aperto	খোলা কনটেস্টে Cabrillo, ADIF বা EDI লগ আমদানি করুন
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0}টি QSO{1} আমদানি হয়েছে। «শেষ পরিবর্তন বাতিল» সবগুলো একসঙ্গে সরায়{2}
+; copia del log di prima: {0}	; আগের লগের কপি: {0}
+Importazione non riuscita: {0}	আমদানি ব্যর্থ: {0}
 QSO incompleto — {0}	অসম্পূর্ণ QSO — {0}
 Salvalo lo stesso (S)	তবু সংরক্ষণ করুন (S)
 Non salvarlo (N)	সংরক্ষণ করবেন না (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	{0}টি বার্তা যাচা�
 Non chiedermelo più	আর জিজ্ঞাসা করবেন না
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	এই লগের কোনো ব্যাকআপ কপি নেই: পেনড্রাইভে, নেটওয়ার্কে বা ক্লাউডে একটি ফোল্ডার বাছুন
 Scegli la cartella…	ফোল্ডার বাছুন…
-Cartella per le copie di sicurezza del log	লগের ব্যাকআপ কপির ফোল্ডার
 Copie di sicurezza del log in {0}	লগের ব্যাকআপ কপি {0}-এ
 paese sconosciuto	অজানা দেশ
 {0} è di… (ora: {1})	{0} এই দেশের… (এখন: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	অপারেট করছেন {0}: {1} QSO
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	এই লগে কল সাইন একটাই: অপারেটরদের নাম «এই কনটেস্টের তথ্য ও বিভাগ»-এ লেখা হয়
 Nominativo non corretto nei QSO già fatti: {0}	আগে করা QSO-গুলোয় কল সাইন ঠিক করা হয়নি: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} আগে থেকেই গ্রুপের অপারেটর: এই লগের মালিক {1}-ই থাকছেন। তাঁকে অপারেট করাতে «অপারেটর» ব্যবহার করুন
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	অন্য একটি পজিশনে কল সাইন সংশোধন করা হয়েছে: {0}। এখানেও তা প্রযোজ্য
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	{0}-এর QSO, যা এই লগে {1} নয়: সেগুলো তাঁরই থাকে। «গ্রুপের অপারেটর»-এ লোকেটর ও তথ্য পূরণ করুন
 è dichiarato	ঘোষিত
 sono dichiarati	ঘোষিত
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT ছাড়া হয়নি: র�
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	প্রোগ্রাম রিসেপশনে ফেরার কমান্ড দিয়েছে কিন্তু নিশ্চিতকরণ পায়নি, এবং প্রতি সেকেন্ডে আবার চেষ্টা করছে। Esc সঙ্গে সঙ্গে আবার চেষ্টা করে
 lettura|{0}	পড়া|{0}
 Log già aperto	লগ আগে থেকেই খোলা
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	লগ {0} আগে থেকেই YA-CONTEST-এর অন্য একটি কপিতে খোলা, এই PC-তে বা নেটওয়ার্কের অন্য কোনো PC-তে।\n\nএখানে এটি শুধু পড়ার জন্য খোলে: দেখা ও রপ্তানি করা যায়, কিন্তু QSO লগ করা, সম্পাদনা বা মোছা যায় না। এতে ক্রমিক নম্বর পুনরাবৃত্ত হয় না এবং কিছু হারায় না।\n\nএখান থেকে লিখতে অন্য কপিটি বন্ধ করুন ও উপরের লাল ফালিতে «লগ আবার পড়ুন» চাপুন।
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	লগ {0} আগে থেকেই YA-CONTEST-এর অন্য একটি কপিতে খোলা, এই PC-তে বা নেটওয়ার্কের অন্য কোনো PC-তে।\n\nএখানে এটি শুধু পড়ার জন্য খোলে: দেখা ও রপ্তানি করা যায়, কিন্তু QSO লগ করা, সম্পাদনা বা মোছা যায় না। এতে ক্রমিক নম্বর পুনরাবৃত্ত হয় না এবং কিছু হারায় না।\n\nএখান থেকে লিখতে অন্য কপিটি বন্ধ করুন ও উপরের লাল ফালিতে «লগ আবার পড়ুন» চাপুন।\n\nএখান থেকে বদলানো সেটিংসও সংরক্ষিত হয় না।
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	শুধু পড়ার জন্য: এই লগ YA-CONTEST-এর অন্য একটি কপিতে খোলা, এখান থেকে লগ বা সম্পাদনা করা যায় না
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	শুধু পড়ার জন্য — এই লগ YA-CONTEST-এর অন্য একটি কপিতে খোলা: এখানে কিছুই লগ বা সম্পাদনা করা যায় না
 Rileggi il log	লগ আবার পড়ুন
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	ফ্রিকোয়েন্স�
 Nessuna frequenza di CQ: la memorizza F1	কোনো CQ ফ্রিকোয়েন্সি নেই: F1 সেটি মনে রাখে
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ {0}-এর সঙ্গে QSO সম্পূর্ণ কিন্তু লগ হয়নি: লগ করুন, অথবা বাদ দিতে কমান্ডটি আবার দিন
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ স্বয়ংক্রিয় CQ কলিং ফ্রিকোয়েন্সি {0}-এর কাছে: যত তাড়াতাড়ি পারেন সরে যান
+Pannello SPE Expert…	SPE Expert প্যানেল…
 In attesa:	অপেক্ষায়:
 Clic: nel campo adesso · tasto destro: via dall'attesa	ক্লিক: এখনই ঘরে · ডান ক্লিক: অপেক্ষা থেকে সরান
 Scrivi il nominativo da mettere in attesa, poi Alt+A	অপেক্ষায় রাখার কল সাইন লিখুন, তারপর Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	অন্য তারিখের লগ
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	খোলা লগটি {0}: {1} QSO, শেষটি {2}-এর।{3}\n\nএখন যদি অন্য প্রতিযোগিতা হয়, ফাইল › নতুন কনটেস্ট থেকে নতুন লগ খুলুন: নইলে তখনকার স্টেশনগুলো ডুপ্লিকেট দেখাবে ও নম্বর আগেরটি থেকে চলতে থাকবে।
  Una tappa nuova di {0} {1}.	 {0}-এর নতুন একটি পর্ব {1}।
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\n«এই কনটেস্টের তথ্য ও বিভাগ» উইন্ডোর «পর্বভিত্তিক কনটেস্ট» থেকে এটি বন্ধ করা যায়।
+⚠ Impostazioni non salvate: {0}	⚠ সেটিংস সংরক্ষণ হয়নি: {0}
+Impostazioni non lette	সেটিংস পড়া যায়নি
+Nessun log aperto: riaprilo da File › Apri log	কোনো লগ খোলা নেই: ফাইল › লগ খুলুন থেকে আবার খুলুন
+Il log di prima è tornato	আগের লগ ফিরে এসেছে
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	যে লগটি পাওয়া যাচ্ছিল না সেটি এখন আছে:\n{0}\n\nএখন না খুললেও সেটি সেখানেই থাকবে: ফাইল › লগ খুলুন।
+Apri quel log	ওই লগ খুলুন
+Log non trovato	লগ পাওয়া যায়নি
+Il log dell'ultima volta non si trova:	গতবারের লগটি পাওয়া যাচ্ছে না:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	হয়তো পেনড্রাইভ, নেটওয়ার্ক ডিস্ক বা ক্লাউড এখনও প্রস্তুত নয়। আপনি না বাছা পর্যন্ত কোনো লগ খোলে না, আর এটি ভোলা হয় না।
+Ancora non si trova.	এখনও পাওয়া যাচ্ছে না।
+Riprova	আবার চেষ্টা করুন
+Scegli il log	লগ বেছে নিন
+Comincia un log nuovo	নতুন লগ শুরু করুন
+Chiudere YA-CONTEST?	YA-CONTEST বন্ধ করবেন?
+Chiudi (C)	বন্ধ করুন (C)
+Resta (R)	থাকুন (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	এই পজিশন যেসব ব্যান্ড ব্যবহার করে না সেগুলো লুকান: {0} — বদলান
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF কনটেস্টে VHF মডিউল নিজে থেকে: {0} — বদলান
+Aggiungila	যোগ করুন
 Nascondi	লুকান
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	QSO ছাড়া মিনিট: দুটি QSO-র মাঝের বিরতি নিয়মাবলির ন্যূনতম স্থায়িত্বে পৌঁছালেই গণ্য হয়। Ctrl+O: কার্যকলাপের ঘণ্টা
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	আপনার বিভাগের নিয়ম: কখন থেকে ব্যান্ড বদলাতে পারবেন, এবং ঘড়ির এই ঘণ্টায় কতবার বদলেছেন। Ctrl+O: বিস্তারিত
@@ -1926,7 +1995,8 @@ Molt./Bonus	মাল্টি/বোনাস
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	রেডিওর রিসেপশন ফিল্টার। ক্লিক বা Ctrl+Shift+F: সরু / চওড়া (প্রস্থ সেটিংস › রেডিও, keyer ও অডিও-তে)
 Riduzione del rumore in SSB	SSB-তে নয়েজ কমানো
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	পরিষ্কার করা অডিও শুনতে PC-তে যুক্ত হেডফোন বা স্পিকার ব্যবহার করুন (সেটিংস › রেডিও, keyer ও অডিও › অডিও-তে বাছা আউটপুট), রেডিওর অডিও আউটপুট নয়: রেডিওর স্পিকার ও হেডফোন সকেট সব নয়েজসহ মূল অডিওই দিতে থাকে।\n\nরেডিওর ভলিউম কমান (বা রেডিও থেকে হেডফোন খুলে নিন), যাতে কয়েক দশ মিলিসেকেন্ড ব্যবধানের দুটি অডিও একসঙ্গে না শোনেন।\n\nনেটওয়ার্কটি শুধু SSB, AM ও FM-এ কাজ করে; CW, RTTY ও ডিজিটালে অডিও যেমন আছে তেমনই যায়। খুব দুর্বল সিগন্যালে (প্রায় 5 dB সিগন্যাল/নয়েজ অনুপাতের নিচে) এটি কণ্ঠের কিছু অংশও সরিয়ে দেয়: মিশ্রণ কমান বা বন্ধ করুন (Ctrl+Shift+N)।
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	ক্লিক: OPER/STBY · Ctrl+ক্লিক: অ্যালার্ম রিসেট
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	ক্লিক: OPER/STBY · Ctrl+ক্লিক: অ্যালার্ম রিসেট{0}
+ · tasto destro: pannello	 · ডান ক্লিক: প্যানেল
 {0}: tolti i nominativi in attesa	{0}: অপেক্ষমাণ কল সাইনগুলো সরানো হয়েছে
 Verifica del regolamento	নিয়মাবলি যাচাই
 Verifica non riuscita: {0}	যাচাই ব্যর্থ: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	এই কনটেস্টে মাল�
 {0}: nessuno ancora	{0}: এখনও নেই
 {0}: {1} collegati	{0}: {1}টি যোগাযোগ হয়েছে
 Totale	মোট
+Mostra	দেখান
+Copia	কপি করুন
+Togli	সরান
+Nessuno	একটিও নেই
 tutti	সব
 Postazione	পজিশন
 Frequenza	ফ্রিকোয়েন্সি
@@ -2087,6 +2161,7 @@ Passa nominativo	কল সাইন হস্তান্তর
 Postazioni in rete	নেটওয়ার্কের পজিশন
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	বাছা পজিশনে ঘরের কল সাইন ও ফ্রিকোয়েন্সি পাঠায়: সে তা এখানে ও নিজের ব্যান্ড ম্যাপে পায়
 Invia	পাঠান
+A:	প্রাপক:
 Compare da sola quando arriva un messaggio	বার্তা এলে নিজে থেকেই দেখা যায়
 Multi-operatore spento (Impostazioni › Rete)	মাল্টি-অপারেটর বন্ধ (সেটিংস › নেটওয়ার্ক)
 Nessun'altra postazione collegata	অন্য কোনো পজিশন যুক্ত নেই
@@ -2106,6 +2181,7 @@ superate di {0}	{0} বেশি হয়েছে
 senza pause finiscono alle {0} UTC	বিরতি ছাড়া {0} UTC-তে শেষ হবে
 bastano fino alla fine	শেষ পর্যন্ত যথেষ্ট
 Pausa in corso	চলমান বিরতি
+oltre le {0} pause ammesse	অনুমোদিত {0}টি বিরতির বেশি
 già valida	ইতিমধ্যে বৈধ
 valida alle {0} UTC	{0} UTC-তে বৈধ
 Pause valide	বৈধ বিরতি
@@ -2425,7 +2501,6 @@ Barre	বার
 Cumulato	ক্রমযোজিত
 Confronta con	তুলনা করুন
 Altro file…	অন্য ফাইল…
-Togli	সরান
 Obiettivo	লক্ষ্য
 Per banda	ব্যান্ড অনুযায়ী
 Per modo	মোড অনুযায়ী
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	অ্যান্টেনা কি ও
 Bene: il rotore è a posto.	ভালো: রোটেটর ঠিক আছে।
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	দিক উল্টে আছে: মোটরের তার বা কন্ট্রোলারের সেটিং দেখুন, তারপর আবার পরীক্ষা করুন। ততক্ষণ PC থেকে চালাবেন না: নিষিদ্ধ সেক্টরে ঢুকে পড়তে পারে।
 STOP	STOP
+Rotore fermo	রোটেটর থেমেছে
 YA-ROT su questo PC (UDP)	এই PC-তে YA-ROT (UDP)
 YA-ROT server in rete (rotctld)	নেটওয়ার্কে YA-ROT সার্ভার (rotctld)
 Stazione remota (IP-TRX-CTRL)	রিমোট স্টেশন (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM ফরম্যাট (UDP)
 di serie	ডিফল্ট
 rosso	লাল
+arancio	কমলা
 giallo	হলুদ
 verde	সবুজ
+celeste	আকাশি
+blu	নীল
 viola	বেগুনি
+rosa	গোলাপি
 solo se fuori dal fascio	শুধু বিমের বাইরে হলে
 Rotori d'antenna	অ্যান্টেনা রোটেটর
 Opzioni	বিকল্প
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {1}টির মধ্যে {0}টি…
 {0} rifiutati ({1})	{0}টি প্রত্যাখ্যাত ({1})
 fermato: {0}, {1} non inviati	থামানো হয়েছে: {0}, {1}টি পাঠানো হয়নি
 blu notte	মিডনাইট নীল
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nনষ্ট ফাইলটি আলাদা করে রাখা হয়েছে: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	সেটিংস ফাইল নষ্ট হয়ে গেছে, পড়া যাচ্ছে না। শেষবার সফলভাবে চালু হওয়ার সময়ের সেটিংস ফিরিয়ে আনা হয়েছে: তার পরে কিছু বদলে থাকলে আবার দেখে নিন। লগে হাত দেওয়া হয়নি।{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	সেটিংস ফাইল নষ্ট হয়ে গেছে, পড়া যাচ্ছে না: ডিফল্ট সেটিংস দিয়ে আবার শুরু হচ্ছে। লগে হাত দেওয়া হয়নি: ফাইল › লগ খুলুন থেকে আবার খুলুন।{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	অন্য একটি প্রোগ্রাম (অ্যান্টিভাইরাস, ক্লাউড কপি) সেটিংস ফাইলটি দখলে রেখেছে: সেটি পড়া হয়নি, তাতে হাতও দেওয়া হয়নি। আপাতত শেষবার সফলভাবে চালু হওয়ার সময়ের সেটিংস ব্যবহার হচ্ছে, আর আপনি যা বদলাবেন তা সংরক্ষিত হবে না। YA-CONTEST বন্ধ করে একটু পরে আবার খুলুন।
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	অন্য একটি প্রোগ্রাম (অ্যান্টিভাইরাস, ক্লাউড কপি) সেটিংস ফাইলটি দখলে রেখেছে: সেটি পড়া হয়নি, তাতে হাতও দেওয়া হয়নি। আপাতত ডিফল্ট সেটিংস ব্যবহার হচ্ছে, আর আপনি যা বদলাবেন তা সংরক্ষিত হবে না। YA-CONTEST বন্ধ করে একটু পরে আবার খুলুন।
 Scambio	এক্সচেঞ্জ
 Mio call	আমার কল
 Suo call	তার কল
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	সব ঠিক আছে: শুরু কর�
 Resta una cosa da controllare.	একটি জিনিস যাচাই করা বাকি।
 Restano {0} cose da controllare.	{0}টি জিনিস যাচাই করা বাকি।
 Vai al passo	ধাপে যান
+ (saltato)	 (বাদ দেওয়া হয়েছে)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	একই বিষয়গুলো যখন খুশি সেটিংস মেনু থেকে বদলানো যায়। এই গাইড সাহায্য › এই সংস্করণের নতুন বিকল্প থেকে আবার খোলে।
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	কিছু বাকি থাকলেও কাজ করা যায়: এই সেটিংস যখন খুশি সেটিংস মেনু থেকে বদলানো যায়, আর এই গাইড সাহায্য › সেটিংসের নির্দেশিত যাচাই থেকে আবার খোলে।
 Per cominciare: File › Nuovo contest.	শুরু করতে: ফাইল › নতুন কনটেস্ট।
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU টিউনিং: বোতামের পরে Expert রেডিওর ক্যারিয়ারের অপেক্ষা করে
+Cambia	বদলান
+Passa all'antenna successiva della banda	ব্যান্ডের পরের অ্যান্টেনায় যায়
+Ingresso	ইনপুট
+Passa all'altro ingresso (1 o 2)	অন্য ইনপুটে যায় (1 বা 2)
+Bassa	কম
+Media	মাঝারি
+Alta	বেশি
+Luce del display	ডিসপ্লের আলো
+Accesa	চালু
+Spenta	বন্ধ
+Potenza d'uscita	আউটপুট পাওয়ার
+ROS d'antenna	অ্যান্টেনার SWR
+ROS prima dell'ATU	ATU-র আগের SWR
+Tensione	ভোল্টেজ
+Corrente	কারেন্ট
+Dissipatore sopra	উপরের হিটসিঙ্ক
+Dissipatore sotto	নিচের হিটসিঙ্ক
+Combinatore	কম্বাইনার
+Accendi…	চালু করুন…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	USB কেবল দিয়ে PC থেকে চালু করা: আসল অ্যামপ্লিফায়ারে কখনো পরীক্ষা করা হয়নি
+Spegni…	বন্ধ করুন…
+Spegne l'amplificatore (chiede conferma)	অ্যামপ্লিফায়ার বন্ধ করে (নিশ্চিত করতে বলে)
+Spegnere l'Expert?	Expert বন্ধ করবেন?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	অ্যামপ্লিফায়ার বন্ধ হয়ে যাবে। আবার চালু করতে তার নিজের সুইচ লাগবে, বা USB কেবলসহ «চালু করুন…» (আসল অ্যামপ্লিফায়ারে কখনো পরীক্ষা করা হয়নি)।
+Spegni	বন্ধ করুন
+{0}: annullato	{0}: বাতিল
+{0}: fatto	{0}: সম্পন্ন
+Accendere l'Expert dal PC?	PC থেকে Expert চালু করবেন?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	PC থেকে চালু করা আমরা আসল অ্যামপ্লিফায়ারে কখনো পরীক্ষা করিনি: ধাপগুলো এসেছে একজন হ্যামের (M9XDT) নোট থেকে, যিনি 2K-FA-তে এটি কাজ করতে দেখেছেন।\n\n• শুধু PC ও অ্যামপ্লিফায়ারের মধ্যে USB কেবল দিয়ে: নেটওয়ার্কে নয়, RS-232 দিয়েও নয়।\n• পুরোনো Expert 1K-FA-তে নয় (তার OFF বোতাম সাড়া দেওয়া বন্ধ করতে পারে), Taurus 1.0K-তেও নয়।\n• {0} অ্যামপ্লিফায়ারের পোর্ট কি না দেখে নিন: রেডিওর পোর্টে একই পালস রেডিওকে ট্রান্সমিশনে পাঠাতে পারে।\n• পালস একবারই যায়। অ্যামপ্লিফায়ার সাড়া না দিলে আবার চেষ্টা করার আগে দেখুন সেটি চালু হয়েছে কি না।
+Accensione	চালু করা
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · ATU ছাড়া
+amplificatore non collegato	অ্যামপ্লিফায়ার যুক্ত নয়
+amplificatore non avviato	অ্যামপ্লিফায়ার শুরু করা হয়নি
+è già acceso	আগে থেকেই চালু
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	50 MHz ও তার ওপরের এই ব্যান্ডগুলোর কোনোটি থাকা কনটেস্টে VHF মডিউল (ON4KST চ্যাট, বিমান) নিজে থেকে খুলুক
 Va bene	ঠিক আছে
 Bande di questa postazione	এই পজিশনের ব্যান্ড
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	ডাউনলোড করা ফ�
 Estraggo il pacchetto…	প্যাকেজ খোলা হচ্ছে…
 nel pacchetto manca YA-CONTEST.app	প্যাকেজে YA-CONTEST.app নেই
 un'altra installazione è in corso	অন্য একটি ইনস্টলেশন চলছে
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	প্রথমে আগের সংস্করণ ফেরাতে হবে: প্রোগ্রাম বন্ধ করে তার ফোল্ডারে {0} চালান
 nel pacchetto manca {0}	প্যাকেজে {0} নেই
 nome non ammesso nel pacchetto: {0}	প্যাকেজে অননুমোদিত নাম: {0}
 il percorso della cartella del programma è troppo lungo	প্রোগ্রামের ফোল্ডারের পথ খুব লম্বা
 nella cartella è preparata un'altra versione	ফোল্ডারে অন্য একটি সংস্করণ তৈরি রাখা আছে
 interrotto	মাঝপথে থেমেছে
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  না  নেটওয়ার্ক: {0}
 ESITO: aggiornamento riuscito	ফলাফল: আপডেট সফল
 ESITO: aggiornamento non riuscito (codice {0})	ফলাফল: আপডেট ব্যর্থ (কোড {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	ইনস্টলেশন মাঝপথে থেমেছে, আগের সংস্করণ ফিরে এসেছে
 alcuni file sono della versione nuova e altri della vecchia	কিছু ফাইল নতুন সংস্করণের, বাকিগুলো পুরনোটির
 hai rimesso la versione di prima	আপনি আগের সংস্করণ ফিরিয়েছেন
+la versione nuova non si è aperta, è tornata quella di prima	নতুন সংস্করণ খোলেনি, আগেরটি ফিরে এসেছে
 il setup non è arrivato in fondo (codice {0})	সেটআপ শেষ পর্যন্ত যায়নি (কোড {0})
 errore {0} del gestore dei pacchetti	প্যাকেজ ম্যানেজারের ত্রুটি {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	সর্বোচ্চ
  per trasmettitore	 প্রতি ট্রান্সমিটারে
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: প্রথম QSO থেকে সর্বোচ্চ {1} মিনিট, তারপর {2} মিনিট বিরতি; অন্য ব্যান্ডে একটি QSO সেশন শেষ করে
 Limiti provvisori: da confermare sul regolamento ufficiale	অস্থায়ী সীমা: অফিসিয়াল নিয়মাবলি থেকে নিশ্চিত করা বাকি
-oltre le {0} pause ammesse	অনুমোদিত {0}টি বিরতির বেশি
 troppo corta (meno di {0} minuti)	খুব ছোট ({0} মিনিটের কম)
 inizio	শুরু
 prima del primo QSO	প্রথম QSO-র আগে
@@ -3131,10 +3253,13 @@ la riga	সারি
 le righe	সারি
 con {0} restano {1} QTC su {2}	{0}-এর সঙ্গে {2}টির মধ্যে {1}টি QTC বাকি
 una stazione non scritta	না-লেখা একটি স্টেশন
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1টি সারি প্রাপ্ত{0}: সংরক্ষণ করবেন না মুছবেন?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0}টি সারি প্রাপ্ত{1}: সংরক্ষণ করবেন না মুছবেন?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	{1} থেকে {0}টির মধ্যে 1টি সারি প্রাপ্ত: সংরক্ষণ করবেন না মুছবেন?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{2} থেকে {1}টির মধ্যে {0}টি সারি প্রাপ্ত: সংরক্ষণ করবেন না মুছবেন?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	{0} থেকে 1টি সারি প্রাপ্ত: সংরক্ষণ করবেন না মুছবেন?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{1} থেকে {0}টি সারি প্রাপ্ত: সংরক্ষণ করবেন না মুছবেন?
 \nNessuna riga è completa: non c'è niente da salvare.	\nকোনো সারিই সম্পূর্ণ নয়: সংরক্ষণ করার কিছু নেই।
-\nSalvando, rest{0} fuori: {1}.	\nসংরক্ষণ করলে বাদ পড়বে ({0}): {1}।
+\nSalvando, resta fuori: {0}.	\nসংরক্ষণ করলে বাদ পড়বে সারি {0}।
+\nSalvando, restano fuori: {0}.	\nসংরক্ষণ করলে বাদ পড়বে এই সারিগুলো: {0}।
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nএগুলো সংরক্ষণ করতে আগে «কল সাইন» ঘরে স্টেশনটি লিখুন।
 mie eccezioni	আমার ব্যতিক্রম
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	নিয়মে ট্রান্সমিট নিষিদ্ধ থাকার সময় লগ হয়েছে: ব্যান্ড বদলগুলো দেখুন
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	{1} m-এ {0} মিন
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	একক অপারেটর: {0}টি QSO একই মিনিটে দুই ব্যান্ডের মধ্যে অদলবদল করছে, যেন একসঙ্গে দুই ব্যান্ডে ট্রান্সমিট হচ্ছে (যেমন {1})। একক অপারেটর যখন খুশি ব্যান্ড বদলাতে পারেন, তবে একবারে একটি ব্যান্ড।
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	একই মিনিটে দুটি ব্যান্ড পালা করে: একক অপারেটর এক সময়ে একটি ব্যান্ডেই ট্রান্সমিট করেন
 Regola dei {0} minuti	{0} মিনিটের নিয়ম
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {3} মিনিটের আগে অন্য ব্যান্ডে{2} {1}টি QSO (যেমন {4})।
 {0}: cambio di banda{1} troppo presto	{0}: ব্যান্ড{1} বদল খুব তাড়াতাড়ি
  o di modo	 বা মোড
@@ -3223,6 +3349,9 @@ continente	মহাদেশ
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	আগে করা QSO-গুলোয় এখনও আগের প্রেরিত এক্সচেঞ্জ আছে:\n\n{0}\n\nপ্রোগ্রাম সেগুলো বদলায়নি। আগের তথ্যটিই সত্যি ট্রান্সমিট করে থাকলে এভাবেই ঠিক আছে: আপনি যা পাঠিয়েছেন লগে তা-ই থাকতে হবে। ভুলটি শুধু প্রোগ্রামে থাকলে লগের QSO-তে ডাবল ক্লিক করে «প্রেরিত এক্সচেঞ্জ» ঘরে ঠিক করুন।
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot পাঠানো হয়নি: শেষ QSO ({0}) গত {1} মিনিটের নয়। ঘরে কল সাইন লিখুন
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot পাঠানো হয়নি: {0}-এর সঙ্গে QSO-র ফ্রিকোয়েন্সি লগে নেই
+Stai trasmettendo: il messaggio si interrompe.	আপনি ট্রান্সমিট করছেন: বার্তাটি মাঝপথে থেমে যাবে।
+Il QSO con {0} non è ancora nel log: si perde.	{0}-এর সঙ্গে QSO এখনও লগে নেই: সেটি হারিয়ে যাবে।
+La gara è in corso.	প্রতিযোগিতা চলছে।
 fermato con Esc prima di partire	শুরু হওয়ার আগে Esc দিয়ে থামানো হয়েছে
 la trasmissione non è partita	ট্রান্সমিশন শুরু হয়নি
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} লগ হয়নি, বার্তা যায়নি: {1} — তবু লগ করতে Ctrl+Enter
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	ফোল্ডার সাড়া দিচ্ছে না
 La copia di sicurezza del log funziona di nuovo ({0})	লগের ব্যাকআপ কপি আবার কাজ করছে ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	{0}-এ লগের ব্যাকআপ কপি হচ্ছে না: {1}। খোলা লগে কোনো প্রভাব পড়েনি।
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	ফাইলে আছে: {0}, যা এই লগে {1}। এগুলো অন্য অপারেটরের QSO হিসেবে ঢুকবে, তাঁর নিজের ডুপ্লিকেট, পয়েন্ট ও EDI ফাইলসহ। তারপর «গ্রুপের অপারেটর»-এ লোকেটর ও তথ্য পূরণ করুন।
+{0} QSO di {1}	{1}-এর {0}টি QSO
+c'è	নেই
+ci sono	নেই
+{0} QTC restano fuori: questo contest non ne ha.	{0}টি QTC বাদ থাকছে: এই কনটেস্টে QTC নেই।
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} আগে থেকেই অন্য একটি কপিতে খোলা
 blocco non creato: {0}	লক তৈরি হয়নি: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) নেই: এটি {0} {1
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	ঘোষিত ODX {0} {1} {2} km, আবার হিসাবে {3} {4} {5} km।
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR সারি (0 পয়েন্ট, সময় ও প্রেরিত নম্বর থাকে): {0}টি, যার {1}টি আপনি «গণনা করবেন না» চিহ্নিত করেছেন।
 {0} errori, {1} avvisi.	{0}টি ত্রুটি, {1}টি সতর্কবার্তা।
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	প্রতিযোগিতার {1} ঘণ্টার পরে {0}: ফাইলে 0 পয়েন্টসহ {2}, ঘোষিত স্কোর {3} ঘণ্টার। {4}
 1 QSO fatto	1টি QSO হয়েছে
 {0} QSO fatti	{0}টি QSO হয়েছে
 resta	থাকে
 restano	থাকে
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	প্রতিযোগিতার {1} ঘণ্টার পরে {0}: ফাইলে 0 পয়েন্টসহ {2}, ঘোষিত স্কোর {3} ঘণ্টার।
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	প্রতিযোগিতার {1} ঘণ্টার পরে {0}: ফাইলে 0 পয়েন্টসহ {2}, ঘোষিত স্কোর {3} ঘণ্টার। {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	সেকশনে একাধিক ব্যান্ড একসঙ্গে থাকলে স্কোর কীভাবে ঘোষণা করতে হবে তা নিয়মাবলিতে নেই: ফাইলে এই ব্যান্ডের পয়েন্টের যোগফল থাকে, মাল্টিপ্লায়ার আয়োজক যোগ করেন।
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	এই ব্যান্ডের পয়েন্ট অন্য ব্যান্ডের QSO-র ওপরও নির্ভর করে: ঘোষিত স্কোর হলো পয়েন্টের যোগফল।
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: এই ব্যান্ডে QSO {1}, কিন্তু ফাইলের অপারেটরদের মধ্যে {2} নয়
-hanno	করেছেন
-è	অন্তর্ভুক্ত
-sono	অন্তর্ভুক্ত
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: তালিকায় {1}, কিন্তু এই ব্যান্ডে QSO নেই
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: এই ব্যান্ডে QSO করেছেন কিন্তু ফাইলের অপারেটরদের মধ্যে নেই
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: এঁরা এই ব্যান্ডে QSO করেছেন কিন্তু ফাইলের অপারেটরদের মধ্যে নেই
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: তালিকায় আছেন কিন্তু এই ব্যান্ডে QSO নেই
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: এঁরা তালিকায় আছেন কিন্তু এই ব্যান্ডে QSO নেই
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: ডেটাবেস {0} নেই। অন্তত একবার QLog চালান অথবা সেটিংস › নেটওয়ার্ক › QLog-এ qlog.db ফাইল বাছুন।
 QLog: non riesco ad aprire {0}: {1}	QLog: {0} খোলা যাচ্ছে না: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} পড়ার যোগ্য SQLite ডেটাবেস নয় ({1})।
@@ -3516,6 +3651,7 @@ Manca su	বাকি আছে
 Paesi DXCC	DXCC দেশ
 Quadrati	বর্গ
 Percorsi	পথ
+Mercatore	মার্কেটর
 Azimutale dalla stazione	স্টেশন থেকে অ্যাজিমুথাল
 Proiezione	প্রজেকশন
 Vista iniziale	প্রারম্ভিক দৃশ্য
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	মাল্টি-অপারেটর
 Singolo operatore	একক অপারেটর
 fonia	ফোনি
+digitale	ডিজিটাল
 Banda non indicata	ব্যান্ড দেওয়া নেই
 Interlock: {0} sta trasmettendo sui {1}	ইন্টারলক: {0} {1}-এ ট্রান্সমিট করছে
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: ট্রান্সমিটার TX{0} অনুমোদিত নয় (শুধু TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: প্
 {0} QSO dal {1} al {2}	{1} থেকে {2} পর্যন্ত {0}টি QSO
 il nominativo è diverso ({0} qui, {1} là)	কল সাইন আলাদা (এখানে {0}, ওখানে {1})
 i QSO non sono delle stesse ore	QSO-গুলো একই সময়ের নয়
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	দুই PC-র ঘড়ি মিলছে না (এখানে {0} UTC, সেখানে {1} UTC): ভুলটি ঠিক করুন
+la parola segreta della rete qui non è quella giusta	এখানে নেটওয়ার্কের গোপন শব্দটি সঠিক নয়
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	প্রধান পজিশনে গোপন শব্দ নেই: সেখানেও লিখুন (সেটিংস › নেটওয়ার্ক), নয়তো এখান থেকে সরান
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	প্রধান পজিশন কারণ না জানিয়ে সংযোগ বন্ধ করছে (তার সংস্করণ পুরোনো): সাধারণত গোপন শব্দ আলাদা, বা দুই PC-র একটির ঘড়ি ভুল
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	নেটওয়ার্কের গোপন শব্দ দরকার: এই PC-তে YA-CONTEST আপডেট করে ঢোকার অনুরোধ করুন, বা সেটিংস › নেটওয়ার্ক-এ শব্দটি লিখুন
+il nome {0} è già usato dalla postazione principale: {1}	{0} নামটি প্রধান পজিশন আগে থেকেই ব্যবহার করছে: {1}
+Contest diverso: il master è su {0}, {1} su {2}	আলাদা কনটেস্ট: প্রধান PC {0}-এ, {1} {2}-এ
+Versione del protocollo diversa ({0} invece di {1})	প্রোটোকলের সংস্করণ আলাদা ({1}-এর বদলে {0})
+il nome {0} è già usato da un altro PC collegato: {1}	{0} নামটি যুক্ত অন্য একটি PC আগে থেকেই ব্যবহার করছে: {1}
+Rifiutata la connessione di {0}: {1}	{0}-এর সংযোগ প্রত্যাখ্যাত: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	প্রধান পজিশনে এইমাত্র না বলা হয়েছে: দু-এক মিনিট পরে আবার চেষ্টা করুন
+ci sono già altri PC che aspettano di entrare: riprova fra poco	অন্য PC আগে থেকেই ঢোকার অপেক্ষায় আছে: একটু পরে আবার চেষ্টা করুন
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	প্রধান পজিশনে কেউ ঢোকার অনুরোধের জবাব দেয়নি
+sulla postazione principale hanno detto di no	প্রধান পজিশনে না বলা হয়েছে
+la chiave di questo PC non è stata dimostrata	এই PC-র কী প্রমাণিত হয়নি
+{0} ha ricevuto la parola della rete	{0} নেটওয়ার্কের শব্দটি পেয়েছে
+la postazione principale non ha dimostrato la sua chiave	প্রধান পজিশন তার কী প্রমাণ করেনি
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0}-এর কী আগের চেয়ে আলাদা: আবার ইনস্টল করা হয়ে থাকলে, বা সংস্করণ পুরোনো হলে, নিশ্চিত করুন
+{0} deve accettare questo PC	{0}-কে এই PC গ্রহণ করতে হবে
+Chiesto di entrare nella rete di {0}: codice {1}	{0}-এর নেটওয়ার্কে ঢোকার অনুরোধ পাঠানো হয়েছে: কোড {1}
 Non attivo	সক্রিয় নয়
 Master in ascolto sulla porta {0}	প্রধান PC {0} পোর্টে শুনছে
 Indirizzo del master non impostato	প্রধান PC-র ঠিকানা দেওয়া নেই
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	ইন্টারলক: প্রধান
 Interlock non attivo: master non raggiungibile	ইন্টারলক সক্রিয় নয়: প্রধান PC-তে পৌঁছানো যাচ্ছে না
 Connessione rifiutata: {0}	সংযোগ প্রত্যাখ্যাত: {0}
 hello mancante	hello আসেনি
-il nome {0} è già usato dalla postazione principale: {1}	{0} নামটি প্রধান পজিশন আগে থেকেই ব্যবহার করছে: {1}
-Contest diverso: il master è su {0}, {1} su {2}	আলাদা কনটেস্ট: প্রধান PC {0}-এ, {1} {2}-এ
-Versione del protocollo diversa ({0} invece di {1})	প্রোটোকলের সংস্করণ আলাদা ({1}-এর বদলে {0})
-il nome {0} è già usato da un altro PC collegato: {1}	{0} নামটি যুক্ত অন্য একটি PC আগে থেকেই ব্যবহার করছে: {1}
-Rifiutata la connessione di {0}: {1}	{0}-এর সংযোগ প্রত্যাখ্যাত: {1}
 {0} collegato{1}	{0} যুক্ত{1}
 {0} scollegato	{0} বিচ্ছিন্ন হয়েছে
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	সেটিংস › নেটওয়ার্ক › পজিশনের নাম-এ এটি বদলান (প্রতিটি PC-তে আলাদা)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, কিন্তু পুরনো সংস্করণে, যা QTC আদান-প্রদান করে না: সেটি আপডেট করুন
 Connessione al master {0}:{1}...	প্রধান PC {0}:{1}-এ সংযোগ হচ্ছে...
 Master non raggiungibile: {0}	প্রধান PC-তে পৌঁছানো যাচ্ছে না: {0}
+Collegamento rifiutato: {0}	সংযোগ প্রত্যাখ্যাত: {0}
 {0} fra {1} s	{0} {1} s-এ
 Collegamento rifiutato: {0}. Nuovo tentativo	সংযোগ প্রত্যাখ্যাত: {0}। নতুন চেষ্টা
 Riconnessione	আবার সংযোগ
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	বদল শেষ: {0}-এ মুক্ত
 {0} libera alle {1}	{0} {1}-এ মুক্ত
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log কনফিগার করা নেই (ই-মেইল, পাসওয়ার্ড, কল সাইন, API কী)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log প্রবেশ প্রত্যাখ্যান করেছে: {0} — পাঠানো থামানো হয়েছে, ই-মেইল, পাসওয়ার্ড, কল সাইন ও API কী দেখুন
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log এই QSO নিচ্ছে না: {0}: {1}। অন্যগুলো পাঠানো চলছে
 Non connesso	যুক্ত নয়
 Connessione a {0}:{1}...	{0}:{1}-এ সংযোগ হচ্ছে...
+{0} non risponde	{0} সাড়া দিচ্ছে না
 Connesso a {0}:{1}	{0}:{1}-এ যুক্ত
 Connessione chiusa dal server	সার্ভার সংযোগ বন্ধ করেছে
+{0} non manda più niente da {1} minuti: mi ricollego	{0} {1} মিনিট ধরে কিছুই পাঠাচ্ছে না: আবার যুক্ত হচ্ছে
 Errore: {0}	ত্রুটি: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	এখনই sked | pse sked {FREQ} {MODE} now?\n10 মিনিটে sked | pse sked {FREQ} {MODE} at {TIME+10}?\nআপনাকে ডাকছি | calling you now {FREQ} {MODE}\nআপনি ডাকুন | ok, you call first\nঅপেক্ষা করুন | QRX 5 min pse\nশুনতে পাচ্ছি না | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nধন্যবাদ | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	আগে ব্যবহারকারীর তালিকা থেকে একটি স্টেশন বাছুন
@@ -4055,7 +4211,9 @@ avvio	চালু হচ্ছে
 servizio	সার্ভিস
 accordo ATU	ATU টিউনিং
 menu impostazioni	সেটিংস মেনু
+spegnimento	বন্ধ হচ্ছে
 trama ACOM troppo lunga	ACOM ফ্রেম খুব দীর্ঘ
+cambio banda non riuscito{0}	ব্যান্ড বদল ব্যর্থ{0}
 riavvio del watchdog	watchdog-এর কারণে পুনরায় চালু
 corrente dei finali troppo alta	ফাইনালের কারেন্ট খুব বেশি
 temperatura troppo alta (si azzera raffreddandosi)	তাপমাত্রা খুব বেশি (ঠান্ডা হলে নিজেই সরে যায়)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	ইনপুটে অতিরিক্ত ড
 temperatura eccessiva	অতিরিক্ত তাপমাত্রা
 avviso sconosciuto '{0}'	অজানা সতর্কবার্তা '{0}'
 allarme sconosciuto '{0}'	অজানা অ্যালার্ম '{0}'
-livello di potenza: L, M o H	পাওয়ার স্তর: L, M বা H
-l'Expert non è passato al livello {0}	Expert {0} স্তরে যায়নি
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert-এ অ্যালার্ম মোছার কোনো কমান্ড নেই
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert সাড়া দিচ্ছে না (বন্ধ, পোর্ট বা কেবল ভুল, KTerm খোলা?)
 RX somma di controllo errata, scartato	RX চেকসাম ভুল, বাদ দেওয়া হয়েছে
 nessun ACK per il tasto 0x{0}	কী 0x{0}-এর কোনো ACK নেই
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert আর সাড়া দিচ্ছে না ({1}টি অনুরোধের জবাব নেই)
 banda non gestita dall'Expert: {0}	Expert এই ব্যান্ড সামলায় না: {0}
+cambio banda superato da un altro comando	অন্য একটি কমান্ড আসায় ব্যান্ড বদল বাদ গেছে
+cambio banda fermato dalla trasmissione	ট্রান্সমিশনের কারণে ব্যান্ড বদল থেমেছে
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert {0} m-এ যায়নি (ব্যান্ড হয়তো সক্রিয় নয় বা CAT নিয়ন্ত্রণ করছে)। {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert {0} m-এ যায়নি (ব্যান্ড হয়তো সক্রিয় নয় বা CAT নিয়ন্ত্রণ করছে)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	Taurus 1.0K-তে এই কমান্ড নিশ্চিত নয়: অ্যামপ্লিফায়ারের নিজের প্যানেল ব্যবহার করুন
+solo in ricezione	শুধু রিসেপশনের সময়
+TUNE solo in STBY	TUNE শুধু STBY-তে
+l'Expert non risponde: comando non mandato	Expert সাড়া দিচ্ছে না: কমান্ড পাঠানো হয়নি
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}। আবার পাঠানো হবে না: তার ডিসপ্লে দেখুন
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert বোতাম-চাপ পেয়েছে কিন্তু অবস্থা বদলায়নি
+l'Expert non ha confermato il tasto	Expert বোতাম-চাপ নিশ্চিত করেনি
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert বোতাম-চাপ নিশ্চিত করেনি। আবার পাঠানো হবে না: তার ডিসপ্লে দেখুন
+livello di potenza: L, M o H	পাওয়ার স্তর: L, M বা H
+l'Expert non è passato al livello {0}	Expert {0} স্তরে যায়নি
+Luce del display: l'Expert non ha confermato il tasto	ডিসপ্লের আলো: Expert বোতাম-চাপ নিশ্চিত করেনি
+serve il cavo USB: per rete non si può accendere	USB কেবল দরকার: নেটওয়ার্ক দিয়ে চালু করা যায় না
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K প্রোগ্রাম থেকে চালু করা যায় না
+la porta è usata anche da un'altra funzione del programma	পোর্টটি প্রোগ্রামের অন্য একটি কাজেও ব্যবহৃত হচ্ছে
+accensione già in corso	চালু করা আগে থেকেই চলছে
+l'Expert risponde già: è acceso	Expert আগে থেকেই সাড়া দিচ্ছে: সেটি চালু আছে
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	চালু করা: DTR উঁচু, নিচু, {0} ms ধরে RTS উঁচু, RTS নিচু রেখে DTR উঁচু
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	পালস পাঠানো হয়েছে, কিন্তু Expert সাড়া দিচ্ছে না: চালু হয়েছে কি না দেখুন। নিজে থেকে আবার পাঠানো হবে না
 {0}: apertura	{0}: খোলা হচ্ছে
 {0}: lettura parametri	{0}: প্যারামিটার পড়া হচ্ছে
 {0}: attivazione ricezione	{0}: রিসেপশন সক্রিয় হচ্ছে
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	{1}-এ {0}-এর সঙ্গে যুক্ত
 {0}: scopio in rete non ancora disponibile	{0}: নেটওয়ার্কে স্কোপ এখনও পাওয়া যাচ্ছে না
 scopio di {0} (CI-V {1}h) sul flusso di rete	নেটওয়ার্ক স্ট্রিমে {0}-এর স্কোপ (CI-V {1}h)
 collegamento perso (nessuna risposta da {0} da {1} s)	সংযোগ হারিয়েছে ({1} s ধরে {0}-এর কোনো জবাব নেই)
-{0} non risponde	{0} সাড়া দিচ্ছে না
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; একটু পরে নতুন চেষ্টা
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: যুক্ত নয়, {0} বাইট বাদ দেওয়া হয়েছে
 solo ricezione	শুধু রিসেপশন
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	রেডিওতে 
 sulla radio lo spettro dev'essere acceso	রেডিওতে স্পেকট্রাম চালু থাকতে হবে
 ; servono 115200 baud)	; 115200 baud দরকার)
 scegli DTR o RTS per il CW	CW-র জন্য DTR বা RTS বাছুন
+{0} non è aperta	{0} খোলা নেই
 questa radio o questa versione di Hamlib non inviano CW via CAT	এই রেডিও বা Hamlib-এর এই সংস্করণ CAT দিয়ে CW পাঠায় না
 scegli DTR o RTS per l'FSK	FSK-র জন্য DTR বা RTS বাছুন
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	এই পোর্ট 1,5 স্টপ বিট সমর্থন করে না: 2 স্টপ বিট ব্যবহৃত হয়
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} নেই: পোর্ট নম্বর ভুল বা কেবল খোলা
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: অ্যাডাপ্টার 5 বিটে {1} baud নেয় না ({2})। DTR/RTS-এ FSK বা একটি FTDI অ্যাডাপ্টার ব্যবহার করুন
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} আগে থেকেই অন্য প্রোগ্রাম ব্যবহার করছে বা অনুমতি নেই (Linux-এ dialout গ্রুপ)
 {0}: apertura non riuscita	{0}: খোলা ব্যর্থ
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	DTR/RTS-এ PTT-র জন্য পোর�
 per il PTT via CAT serve la radio	CAT দিয়ে PTT-র জন্য রেডিও দরকার
 PTT su {0} di {1}	{1}-এর {0}-এ PTT
 radio non collegata	রেডিও যুক্ত নেই
-{0} non è aperta	{0} খোলা নেই
 la radio non ha risposto al comando	রেডিও কমান্ডের জবাব দেয়নি
+il programma non risponde e stava trasmettendo	প্রোগ্রাম সাড়া দিচ্ছে না, আর তখন ট্রান্সমিট করছিল
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	ট্রান্সমিট করার সময় প্রোগ্রাম ক্র্যাশ করেছে বা জোর করে বন্ধ করা হয়েছে
+il programma risponde di nuovo	প্রোগ্রাম আবার সাড়া দিচ্ছে
+{0}: ricezione	{0}: রিসেপশন
+{0}: rinuncio	{0}: চেষ্টা ছাড়া হলো
+la radio non risponde	রেডিও সাড়া দিচ্ছে না
 WinKeyer {0} su {1}	{1}-এ WinKeyer {0}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer {0}-এ সাড়া দিচ্ছে না (পোর্ট, কেবল ও বিদ্যুৎ দেখুন; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	{0}-এর WinKeyer খোলার জবাব দেয়নি (host open)
 WinKeyer non pronto	WinKeyer প্রস্তুত নয়
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: অনুমতি নেই। Linux-এ ব্যবহারকারীকে dialout গ্রুপে যোগ করুন (sudo usermod -aG dialout $USER) ও আবার লগইন করুন; অথবা পোর্টটি অন্য প্রোগ্রাম ব্যবহার করছে
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} আগে থেকেই অন্য প্রোগ্রাম ব্যবহার করছে (অন্য লগার, Omni-Rig, WSJT-X, fldigi…): সেটি বন্ধ করুন বা পোর্টটি YA-CONTEST-কে ছেড়ে দিন
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} নেই: পোর্ট নম্বর ভুল বা কেবল খোলা
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: অ্যাডাপ্টার এই সেটিংস সমর্থন করে না ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} সাড়া দিচ্ছে না (ঠিকানা বা পোর্ট ভুল, যন্ত্র বন্ধ বা TCP পোর্ট সক্রিয় নয়)
 {0}: collegamento chiuso dall'altra parte	{0}: অপর পক্ষ সংযোগ বন্ধ করেছে
@@ -4408,6 +4590,7 @@ porta non indicata	পোর্ট দেওয়া নেই
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} আগে থেকেই {1}-এ YA-CONTEST-এর অন্য একটি ফাংশন খুলেছে: এখানেও ব্যবহার করতে একই সেটিংস দরকার (এখন {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: এই পোর্টে DTR/RTS লাইন নেই (নেটওয়ার্ক সংযোগ)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: লাইন {1} আগে থেকেই {2}-এর জন্য ব্যবহৃত, {3}-এর জন্যও ব্যবহার করা যাবে না
+porta caduta	পোর্ট বিচ্ছিন্ন হয়েছে
 {0}: scrittura non riuscita ({1})	{0}: লেখা ব্যর্থ ({1})
 {0}: lettura non riuscita ({1})	{0}: পড়া ব্যর্থ ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	ভাগ করা পোর্টে Hamlib-এর PTT RIG বা NONE হতে হবে: DTR ও RTS নিয়ন্ত্রণ করে YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» সম্পন্ন 
 rigctld: frequenza non leggibile	rigctld: ফ্রিকোয়েন্সি পড়া যাচ্ছে না
 nessuna risposta	কোনো জবাব নেই
 il controllore non accetta la velocità: rampa non usata	কন্ট্রোলার গতির কমান্ড গ্রহণ করে না: ধাপে ধাপে গতি ব্যবহার হয়নি
+{0}: porta persa	{0}: পোর্ট হারিয়ে গেছে
 il controllore GS-232 non risponde	GS-232 কন্ট্রোলার সাড়া দিচ্ছে না
 risposta GS-232 non valida: {0}	GS-232-এর অবৈধ জবাব: {0}
 il controllore SPID non risponde	SPID কন্ট্রোলার সাড়া দিচ্ছে না
 il controllore EasyComm non risponde	EasyComm কন্ট্রোলার সাড়া দিচ্ছে না
 risposta EasyComm non valida: {0}	EasyComm-এর অবৈধ জবাব: {0}
+EasyComm I non ha il comando di STOP	EasyComm I-এ STOP কমান্ড নেই
 il controllore Prosistel segnala un errore{0}	Prosistel কন্ট্রোলার ত্রুটি জানাচ্ছে{0}
  (codice {0})	 (কোড {0})
 Prosistel su {0}	{0}-এ Prosistel
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld {0}:{1}-এ সাড়া দিচ্
 rotctld ha chiuso il collegamento	rotctld সংযোগ বন্ধ করেছে
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP পোর্ট {0} ব্যস্ত: রোটেটরের অবস্থান পড়া হবে না ({1})
 invio UDP al programma dei rotori non riuscito: {0}	রোটেটর প্রোগ্রামে UDP পাঠানো ব্যর্থ: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: 2 সেকেন্ডের মধ্যে কমান্ড বেরোয়নি
 RX nessuna risposta in {0} ms	RX {0} ms-এ কোনো জবাব নেই
 RX (senza terminatore) {0}	RX (সমাপ্তি চিহ্ন ছাড়া) {0}
 RX incompleta	RX অসম্পূর্ণ
 {0}° è fuori dalla corsa	{0}° ঘূর্ণনসীমার বাইরে
 {0}° è dentro un settore vietato{1}	{0}° একটি নিষিদ্ধ সেক্টরের ভেতরে{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	{0}°-তে পৌঁছাতে অ্যান্টেনাকে একটি নিষিদ্ধ সেক্টর পেরোতে হবে{1}
+STOP non arrivato: {0}	STOP পৌঁছায়নি: {0}
+il controllore non risponde	কন্ট্রোলার সাড়া দিচ্ছে না
+gira ancora dopo lo STOP	STOP-এর পরেও ঘুরছে
 porta AUX 0…9	AUX পোর্ট 0…9
 valore AUX 0…255	AUX মান 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP রেডিও 1 বা রেডিও 2 নিয়ন্ত্রণ করে
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	শুধু ক্লাসিক TIFF (BigTIFF নয়)
 atteso float32	float32 প্রত্যাশিত
 georeferenziazione assente	ভূ-নির্দেশ নেই
+immagine del terreno incompleta	ভূখণ্ডের ছবি অসম্পূর্ণ
 compressione non gestita: {0}	কম্প্রেশন সমর্থিত নয়: {0}
 DEM: scarico {0}	DEM: {0} ডাউনলোড হচ্ছে
 DEM pronto	DEM প্রস্তুত
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0}টি এলাকা ডাউনলোড হয়নি, কয়েক মিনিট পরে আবার চেষ্টা হবে
+scaricamento interrotto	ডাউনলোড মাঝপথে থেমেছে
+la linea non risponde	ইন্টারনেট সংযোগ সাড়া দিচ্ছে না
+Sicuro? Cancella {0}	নিশ্চিত? {0} মুছুন
+Svuota ({0})	খালি করুন ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	ডাউনলোড করা Copernicus ভূখণ্ড ডিস্ক থেকে সরায়। ডাউনলোড চালু থাকলে দরকারি এলাকাগুলো আবার নামানো হয়।
 ON4KST: collegato	ON4KST: যুক্ত
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: বিচ্ছিন্ন, {0} s-এ নতুন চেষ্টা
 Bande WARC	WARC ব্যান্ড
@@ -4563,6 +4759,7 @@ accesso rifiutato	প্রবেশ প্রত্যাখ্যাত
 password errata	পাসওয়ার্ড ভুল
 ON4KST: accesso come {0}	ON4KST: {0} হিসেবে লগইন
 ON4KST: password errata	ON4KST: পাসওয়ার্ড ভুল
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	এই সেটিংস দিয়ে একটি VHF মডিউল আগে থেকেই খোলা: সেটিই ব্যবহার করুন। দেখতে না পেলে খোলা উইন্ডোগুলোর মধ্যে খুঁজুন বা সেটি বন্ধ করুন, তারপর আবার চেষ্টা করুন।
 YA-CONTEST non è avviato	YA-CONTEST চালু নেই
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF মডিউল মূল প্রোগ্রামের সঙ্গে কাজ করে: লগ, ব্যান্ড ও যে স্টেশন খুঁজছেন তা সেখান থেকেই নেয়। আগে YA-CONTEST চালু করুন (নেটওয়ার্ক সেটিংসে «VHF মডিউলের সংযোগ» সক্রিয় রেখে), তারপর এই মডিউল আবার খুলুন।
 Sked (dalla chat ON4KST e a mano)	Sked (ON4KST চ্যাট থেকে ও হাতে)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	এই ব্যান্ডে আগেই য�
 da collegare	যোগাযোগ বাকি
  · quadrato nuovo	 · নতুন বর্গ
 Quadrati nuovi in questa direzione ({0}): {1}	এই দিকে নতুন বর্গ ({0}): {1}
+Mappa tropo	ট্রোপো মানচিত্র
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	GFS মডেল থেকে রঙিন ট্রোপো পূর্বাভাস ও আশপাশের দেশের দিকে ডাক্ট খোঁজা, আলাদা উইন্ডোতে
+Manca il locatore della stazione in YA-CONTEST	YA-CONTEST-এ স্টেশনের লোকেটর নেই
+{0} — dati insufficienti per cercare i condotti	{0} — ডাক্ট খোঁজার জন্য যথেষ্ট ডেটা নেই
+Scaricamento dei dati tropo spento nelle impostazioni	সেটিংসে ট্রোপো ডেটা ডাউনলোড বন্ধ আছে
+Verifica annullata	যাচাই বাতিল হয়েছে
+Verifica dei condotti non riuscita: {0}	ডাক্ট যাচাই ব্যর্থ: {0}
+Verifica di nuovo	আবার যাচাই করুন
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — ট্রোপো মানচিত্র (GFS পূর্বাভাস)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	ডাক্টের হিসাব আবার করে; এখনও বৈধ ডেটা আবার ডাউনলোড হয় না
+debole	দুর্বল
+discreto	মাঝারি
+buono	ভালো
+forte	শক্তিশালী
+molto forte	খুব শক্তিশালী
+condotto probabile	খুব সম্ভাব্য ডাক্ট
+condotto possibile	সম্ভাব্য ডাক্ট
+Cerco i condotti…	ডাক্ট খোঁজা হচ্ছে…
+Nessuna verifica dei condotti	ডাক্ট যাচাই করা হয়নি
+Gira a {0}°	{0}°-এ ঘোরান
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	{0} UTC-তে ডাক্ট যাচাই হয়েছে, পরের {1} ঘণ্টা · {2} UTC-র GFS ({3}) · অ্যান্টেনা সমুদ্রপৃষ্ঠ থেকে {4} m উপরে{5}
+ (suolo del modello)	 (মডেলের ভূমি-উচ্চতা)
+ · senza climatologia ITU-R P.453	 · ITU-R P.453 জলবায়ু-তথ্য ছাড়া
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	প্রায় 100 km গ্রিড-ঘরের পূর্বাভাস: কোথায় চেষ্টা করবেন তা বলে, যোগাযোগের নিশ্চয়তা দেয় না।
 Calcola	হিসাব করুন
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	উল্কাবৃষ্টি: {0}। সর্বোচ্চ সময় সৌর দ্রাঘিমা থেকে হিসাব করা; ঘণ্টা ও রেডিয়েন্টের দিক সরলীকৃত মডেলে (রেডিয়েন্ট দিগন্তের উপরে, মাঝারি উচ্চতায় ও পথের পাশে থাকলে ভালো)।
 Corrispondente:	অপর স্টেশন:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	{0} থেকে চাঁদ: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0} থেকে: az {1}° el {2}°
 Doppler della mia eco {0} Hz	আমার প্রতিধ্বনির ডপলার {0} Hz
 con {0} {1} Hz	{0}-এর সঙ্গে {1} Hz
-Mostra	দেখান
 ultimi QSO	শেষ QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	প্রতিটি QSO-র পরে সেই স্টেশনের সঙ্গে কনটেস্টের উঁচু ব্যান্ডগুলো এখানে দেখা যায়।
 Invia in chat e crea gli sked	চ্যাটে পাঠান ও sked তৈরি করুন
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	পরের দিক: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} চ্যাটে বা cluster-এ, আরও {1} পরিচিত{2}
  · {0}° di rotazione	 · {0}° ঘূর্ণন
  · nessun rotore: gira a mano	 · কোনো রোটেটর নেই: হাতে ঘোরান
-Gira a {0}°	{0}°-এ ঘোরান
  · tropo {0}	 · ট্রপো {0}
 {0} da collegare · {1} km	{0}টি যোগাযোগ বাকি · {1} km
 nessuno adesso · {0} note	এখন কেউ নেই · {0} পরিচিত
@@ -4776,7 +4995,10 @@ Puntamento	দিক নির্দেশনা
 Nel fascio	বিমের মধ্যে
 Multibanda	মাল্টিব্যান্ড
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	লোকেটর ডেটাবেসের স্টেশনগুলোও (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Hepburn ও F5LEN-এর ট্রোপো মানচিত্র ডাউনলোড করুন (প্রতি 6 ঘণ্টায়, LIVETROPOVHF-এর মতো)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	ট্রোপো ডেটা ডাউনলোড করুন: GFS প্রোফাইল এবং Hepburn ও F5LEN-এর মানচিত্র (বেশি হলে প্রতি 6 ঘণ্টায় একবার)
+Pulsante «Mappa tropo» in alto nella finestra	উইন্ডোর ওপরে «ট্রোপো মানচিত্র» বোতাম
+Aprendo la mappa tropo cerca da solo i condotti	ট্রোপো মানচিত্র খুললে নিজে থেকেই ডাক্ট খোঁজে
+vuoto = dal terreno scaricato o dal modello	খালি = ডাউনলোড করা ভূখণ্ড বা মডেল থেকে
 Hepburn Europa	Hepburn ইউরোপ
 Hepburn Europa NO	Hepburn উত্তর-পশ্চিম ইউরোপ
 Hepburn Europa E	Hepburn পূর্ব ইউরোপ
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	সর্বোচ্চ দূরত্ব (km)
 Strumenti VHF: previsione tropo	VHF টুল: ট্রোপো পূর্বাভাস
 Indice	সূচক
+Quota del terreno (m sul mare)	ভূমির উচ্চতা (সমুদ্রপৃষ্ঠ থেকে m)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	মানচিত্রগুলো William Hepburn (dxinfocentre.com) ও F5LEN (tropo.f5len.org)-এর; সেগুলো পড়ার ইঞ্জিন IC8TEM-এর LIVETROPOVHF-এর। ইনস্টল করা LIVETROPOVHF-এর ফোল্ডার দিলে এবং সেখানে সাম্প্রতিক মানচিত্র থাকলে মডিউল কিছু ডাউনলোড না করে সেগুলোই ব্যবহার করে।
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«নিজস্ব (GFS)» হলো LIVETROPOVHF-এর নিজস্ব পূর্বাভাস, যা এখানে GFS মডেলের প্রোফাইল থেকে হিসাব করা হয়: এটি বেছে নিলে মডিউল আপনার 4 অক্ষরের বর্গের চারপাশে প্রায় 1000 km-এর ডেটা প্রতিটি নতুন রানে NOMADS (NOAA) থেকে ডাউনলোড করে (দিনে 4 বার, প্রায় দেড় মিনিট)।
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«নিজস্ব (GFS)» হলো LIVETROPOVHF-এর নিজস্ব পূর্বাভাস, যা এখানে GFS মডেলের প্রোফাইল থেকে হিসাব করা হয়। ট্রোপো মানচিত্র ও ডাক্ট খোঁজাতেও এটি লাগে। মডিউল আপনার 4 অক্ষরের বর্গের চারপাশে প্রায় 1000 km-এর প্রোফাইল প্রতিটি নতুন রানে NOMADS (NOAA) থেকে ডাউনলোড করে (দিনে 4 বার, প্রায় দেড় মিনিট)।
 Strumenti VHF: multibanda	VHF টুল: মাল্টিব্যান্ড
 Messaggio di QSY	QSY বার্তা
 Frequenze di QSY	QSY ফ্রিকোয়েন্সি
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	কতক্ষণ পরে sked (মিনিট)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	বার্তায়: {freq} = MHz-এ ফ্রিকোয়েন্সি, {call} = কল সাইন, {band} = ব্যান্ড।
 Strumenti VHF: EME	VHF টুল: EME
 Elevazione minima Luna (°)	চাঁদের ন্যূনতম উচ্চতা (°)
+probabile	খুব সম্ভাব্য
+possibile	সম্ভাব্য
+dati insufficienti	যথেষ্ট ডেটা নেই
+mancano i profili del modello in quella zona	ওই এলাকায় মডেলের প্রোফাইল নেই
+nessuno strato che faccia da condotto	ডাক্টের কাজ করে এমন কোনো স্তর নেই
+il condotto si ferma troppo presto	ডাক্ট খুব তাড়াতাড়ি শেষ হয়ে যায়
+il condotto è troppo lontano dalla quota dell'antenna	ডাক্ট অ্যান্টেনার উচ্চতা থেকে খুব দূরে
+il condotto copre solo una parte della tratta	ডাক্ট পথের শুধু একটি অংশ ঢাকে
+antenna fuori dal condotto: il segnale entra a fatica	অ্যান্টেনা ডাক্টের বাইরে: সিগন্যাল কষ্টে ঢোকে
+il corrispondente resta fuori dal condotto	অপর স্টেশন ডাক্টের বাইরে পড়ে
+vento, mare caldo o temporali possono romperlo	বাতাস, উষ্ণ সমুদ্র বা বজ্রঝড় এটি ভেঙে দিতে পারে
+strato sottile per questa banda	এই ব্যান্ডের জন্য স্তর পাতলা
+strato stimato senza la climatologia ITU-R P.453	ITU-R P.453 জলবায়ু-তথ্য ছাড়া অনুমান করা স্তর
+dati insufficienti: {0}	যথেষ্ট ডেটা নেই: {0}
+nessun condotto a {0} MHz: {1}	{0} MHz-এ কোনো ডাক্ট নেই: {1}
+l'antenna è dentro	অ্যান্টেনা এর ভেতরে
+l'antenna è sotto di {0} m	অ্যান্টেনা এর {0} m নিচে
+l'antenna è sopra di {0} m	অ্যান্টেনা এর {0} m উপরে
+condotto {0} fra {1} sul mare · {2} · {3}	{0} ডাক্ট, সমুদ্রপৃষ্ঠ থেকে {1} উচ্চতার মধ্যে · {2} · {3}
+Zona della stazione: {0}	স্টেশনের এলাকা: {0}
 risposta troppo grande	উত্তরটি খুব বড়
 NOMADS: risposta {0}, attendo 30 s	NOMADS: উত্তর {0}, 30 s অপেক্ষা
 NOMADS non risponde	NOMADS সাড়া দিচ্ছে না
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	পাওয়া ডেটায
 Previsione propria: interrotta	নিজস্ব পূর্বাভাস: থামানো হয়েছে
 Previsione propria non riuscita: {0}	নিজস্ব পূর্বাভাস ব্যর্থ: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	নিজস্ব পূর্বাভাস: {1} থেকে {0} UTC-এর GFS, {2}টি বিন্দু, {3} UTC-তে হিসাব করা
+griglia salvata rovinata	সংরক্ষিত গ্রিড নষ্ট হয়ে গেছে
 Indice tropo: nessun dato	ট্রোপো সূচক: কোনো ডেটা নেই
 taratura assente	ক্যালিব্রেশন নেই
+{0} {1}: nessuna mappa in elenco	{0} {1}: তালিকায় কোনো মানচিত্র নেই
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3}টি মানচিত্র পড়া হয়েছে
-Indice tropo: {0} mappe scaricate alle {1} UTC	ট্রোপো সূচক: {1} UTC-তে {0}টি মানচিত্র ডাউনলোড হয়েছে
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	ট্রোপো সূচক: {1} UTC-তে {0}টি মানচিত্র ডাউনলোড হয়েছে{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0}টি আগের থেকে রাখা (ডাউনলোড অসম্পূর্ণ)
 Indice tropo: nessuna mappa letta{0}	ট্রোপো সূচক: কোনো মানচিত্র পড়া হয়নি{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	ট্রোপো সূচক: {0}টি মানচিত্র ({1} UTC-তে ডাউনলোড)
 Indice tropo salvato non leggibile: {0}	সংরক্ষিত ট্রোপো সূচক পড়া যাচ্ছে না: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	ট্রোপো সূচক: {0}টি মানচিত্র ({1} UTC-তে ডাউনলোড)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	ট্রোপো সূচক: LIVETROPOVHF থেকে {0}টি মানচিত্র ({1} UTC-তে ডাউনলোড)
 Italia	ইতালি
 Sardegna	সার্ডিনিয়া
@@ -4861,8 +5107,6 @@ Libia	লিবিয়া
 nessun dato	কোনো ডেটা নেই
 normale	স্বাভাবিক
 miglioramento	উন্নত
-forte	শক্তিশালী
-molto forte	খুব শক্তিশালী
 condotto	ডাক্ট
 cornice non trovata	ফ্রেম পাওয়া যায়নি
 estremi lat/lon della regione da inserire	অঞ্চলের lat/lon সীমা দিতে হবে
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	প্যানঅ্যাডাপ্টার বন্�
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST-এ উৎস বদলেছে: প্যানঅ্যাডাপ্টার আবার খোলা হচ্ছে…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST SDR-এর অনুরোধে সাড়া দিচ্ছে না (মূল প্রোগ্রামের পুরনো সংস্করণ?)।
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	প্যানঅ্যাডাপ্টার আলাদা উইন্ডোতে আছে (এখানে ফেরাতে সেটি বন্ধ করুন)।
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	YA-CONTEST-এর সঙ্গে সংযোগ বিচ্ছিন্ন: এখানে আবার খুলতে «প্যানঅ্যাডাপ্টার খুলুন» চাপুন
 Impostazioni del modulo VHF	VHF মডিউলের সেটিংস
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	যেসব স্টেশন কোনো ফ্রিকোয়েন্সি লেখে সেগুলো প্যানঅ্যাডাপ্টারে দেখা যায়; আগে যোগাযোগ করা স্টেশনগুলো band map-এ সরে যায়। বন্ধ: চ্যাটের লেখা কিছুই সরায় না।
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, পোর্ট 23000 (NBMODES-IC8TEM-এর মতো)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	বিমান: অন্যান্য উৎস
 Chiave airplanes.live	airplanes.live কী
 Richiesta ogni (s)	অনুরোধ প্রতি (s)
 Calcolo interno	অভ্যন্তরীণ হিসাব
+Terreno sul disco	ডিস্কে ভূখণ্ড
 Fattore k	k গুণক
 Corridoio (km)	করিডর (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	ভূপ্রকৃতি: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	ঘরে বসান (YA-CONTEST)
 Testo AS in chat	চ্যাটে AS টেক্সট
 Mostra in AirScout	AirScout-এ দেখান
 Scollega ON4KST	ON4KST বিচ্ছিন্ন করুন
+Collegamento con YA-CONTEST ripreso	YA-CONTEST-এর সঙ্গে সংযোগ ফিরে এসেছে
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST বন্ধ হয়েছে (বা সাড়া দিচ্ছে না): VHF মডিউল বন্ধ হচ্ছে।
 ON4KST: scollegato	ON4KST: বিচ্ছিন্ন
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: সেটিংসে কল সাইন ও পাসওয়ার্ড দিন
@@ -5150,3 +5397,4 @@ Anno	বছর
 Classe	শ্রেণি
 Stazione bonus	বোনাস স্টেশন
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI সেকশনের কোড, 3 অক্ষর (যেমন T01)

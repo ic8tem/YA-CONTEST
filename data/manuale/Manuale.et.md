@@ -38,9 +38,9 @@ Mida see lühidalt teeb:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64-bitine | sama paketi paigaldusprogramm |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32-bitine | Hamlib kaasas, koos DeepCW-ga |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib kaasas, koos DeepCW-ga |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ja uuemad, 32-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ja uuemad | sama paketi paigaldusprogramm |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ja uuemad, 64-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ja uuemad, 32-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta**. Internetiühendused kasutavad TLS 1.2: Windows 7-s proovimata |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ja uuemad | sama paketi paigaldusprogramm. Internetiühendused kasutavad TLS 1.2: Windows 7-s proovimata |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ja uuemad, 64-bitine | .NET 6, Hamlib kaasas, **ilma DeepCW-ta**. Internetiühendused kasutavad TLS 1.2: Windows 7-s proovimata |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64-bitine | Hamlib paketist `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib paketist `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib paketist `libhamlib4`, **ilma DeepCW-ta** |
@@ -77,6 +77,9 @@ Profiili kaustas:
 | Fail või kaust | Sisu |
 |---|---|
 | `impostazioni.json` | kõik seaded |
+| `impostazioni.buona.json` | viimasel õnnestunud käivitusel tehtud seadete koopia: seda kasutatakse ise, kui fail rikneb |
+| `impostazioni.illeggibile-DATA.json` | rikutud fail, kõrvale pandud |
+| `edi-scritti.json` | selle abil tuntakse ära käsitsi muudetud EDI-failid |
 | `log` | logid (`.yalog`) ja päeva dekodeeritud tekst (`decodifica_AAAAMMGG.txt`) |
 | `dati` | andmebaasid: Master.dta, MASTER.SCP, call history, CALL3, VHF-failid |
 | `voce` | salvestatud tähed ja numbrid kokkupandud hääle jaoks |
@@ -100,18 +103,20 @@ Profiili kaustas:
 
 ### Andmebaaside uuendamine
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laadib `cty.dat` alla saidilt country-files.com (AD1C) ja `MASTER.SCP` saidilt supercheckpartial.com. Failid lähevad profiili; programm loeb need kohe uuesti sisse ja avab võistluse uuesti, nii et riigid ja punktid arvutatakse ümber. Alumise riba teade ütleb, mida uuendati. Riigid, mille olete ise parandanud («… è di…» (… on riigist…)), jäävad alles.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laadib `cty.dat` alla saidilt country-files.com (AD1C) ja `MASTER.SCP` saidilt supercheckpartial.com. Failid lähevad profiili; programm loeb need kohe uuesti sisse, ka võistluse ajal: riigid ja punktid arvutatakse ümber ning avatud logi jääb nii, nagu on, koos oma tagasivõtmisega. Alumise riba teade ütleb, mida uuendati. Riigid, mille olete ise parandanud («… è di…» (… on riigist…)), jäävad alles.
 
-**Programmi uuendused.** Igal käivitamisel (15 sekundi pärast) ja seejärel iga 6 tunni järel kontrollib YA-CONTEST GitHubist, kas on uuem versioon. Vaikimisi teeb see kõik ise ja **mitte kunagi võistluse ajal**: laadib uue versiooni taustal alla, kontrollib, et fail on avaldatuga identne (GitHubi teatatud SHA-256), annab sellest teada kirjaga all ja paigaldab selle **programmi sulgemisel**; järgmisel korral avaneb see juba uuendatuna. Kui avatud logi võistlus käib või viimasest QSO-st on möödas vähem kui tund, ei paigalda see midagi ja ootab järgmist sulgemist. Sama kehtib siis, kui lülitate arvutit välja. Kui samast kaustast on avatud veel üks YA-CONTESTi koopia või teie avatud VHF moodul, ootab uuendus järgmist sulgemist: sel juhul sulgege moodul enne programmi. Programmi enda avatud moodul sulgub ise. Logi, seaded ja kaasaskantav profiil jäävad alles. Samad valikud on jaotises **Impostazioni › Rete… › Aggiornamento automatico** (Seaded › Võrk… › Automaatne uuendamine), koos paigalduse tüübi ja viimase kontrolli kuupäevaga. Uuendamise viis sõltub sellest, kuidas te programmi paigaldasite:
+**Programmi uuendused.** Igal käivitamisel (15 sekundi pärast) ja seejärel iga 6 tunni järel kontrollib YA-CONTEST GitHubist, kas on uuem versioon. Vaikimisi teeb see kõik ise ja **mitte kunagi võistluse ajal**: võistluse ajal ei otsi ega laadi see midagi alla, vaid ootab lõppu (**Controlla adesso** (Kontrolli kohe) töötab alati). Seejärel laadib see uue versiooni taustal alla, kontrollib, et fail on avaldatuga identne (GitHubi teatatud SHA-256), annab sellest teada kirjaga all ja paigaldab selle **programmi sulgemisel**; järgmisel korral avaneb see juba uuendatuna. Kui avatud logi võistlus käib või viimasest QSO-st on möödas vähem kui tund, ei paigalda see midagi ja ootab järgmist sulgemist. Sama kehtib siis, kui lülitate arvutit välja. Kui samast kaustast on avatud veel üks YA-CONTESTi koopia või teie avatud VHF moodul, ootab uuendus järgmist sulgemist: sel juhul sulgege moodul enne programmi. Programmi enda avatud moodul sulgub ise. Logi, seaded ja kaasaskantav profiil jäävad alles. Samad valikud on jaotises **Impostazioni › Rete… › Aggiornamento automatico** (Seaded › Võrk… › Automaatne uuendamine), koos paigalduse tüübi ja viimase kontrolli kuupäevaga. Uuendamise viis sõltub sellest, kuidas te programmi paigaldasite:
 
 | Paigaldus | Kuidas uueneb |
 |---|---|
 | Windows paigaldusfailiga | Sulgemisel käivitub uus paigaldusfail vaikselt (kui paigaldasite kõigile kasutajatele, küsib Windows administraatori luba). |
-| Linux .deb-paketiga | apt-iga nagu ülejäänud süsteem: pakett lisab ise YA-CONTESTi allkirjastatud hoidla, nii et uuendus tuleb **Aggiornamenti software** (Tarkvarauuendused) kaudu või käsuga `sudo apt update && sudo apt upgrade`; kui süsteemis on automaatsed uuendused (unattended-upgrades), paigaldub see ka ise. Lisaks teeb seda programm: laadib uue paketi alla ja paigaldab selle sulgemisel; süsteem küsib parooli. Kui apt on selle juba uuendanud, ei küsi see midagi. |
+| Linux .deb-paketiga | apt-iga nagu ülejäänud süsteem: pakett lisab ise YA-CONTESTi allkirjastatud hoidla, nii et uuendus tuleb **Aggiornamenti software** (Tarkvarauuendused) kaudu või käsuga `sudo apt update && sudo apt upgrade`. Süsteemi automaatsed uuendused (unattended-upgrades) seda ei puuduta, nii et see ei muutu keset võistlust. Lisaks teeb seda programm: laadib uue paketi alla ja paigaldab selle sulgemisel; süsteem küsib parooli. Kui apt on selle juba uuendanud, ei küsi see midagi. |
 | Linux: `.rpm`, Arch, Slackware | Programm laadib uue paketi alla ja paigaldab selle sulgemisel; süsteem küsib parooli. |
-| Kaasaskantav kaust (Windowsi zip, Linuxi tar.gz, macOS-i zip), `.AppImage`, `YA-CONTEST.app` | Sulgemisel asendab uus versioon vana: teie enda faile (profiil, portable.txt, logid) ei puudutata. Kui midagi läheb valesti, taastub ise eelmine versioon. Kaust peab olema kirjutatav; kui ei ole, avaneb väljalaske leht. |
+| Kaasaskantav kaust (Windowsi zip, Linuxi tar.gz, macOS-i zip), `.AppImage`, `YA-CONTEST.app` | Sulgemisel asendab uus versioon vana: teie enda faile (profiil, portable.txt, logid) ei puudutata. Kui midagi läheb valesti, taastub ise eelmine versioon. `.AppImage` ja `YA-CONTEST.app` puhul jääb vana versioon kõrvale, nimega, mille lõpus on `.vecchio`, kuni uus on avanenud: kui uus ei käivitu, kustutage see ja eemaldage vana nimest `.vecchio`. Kaust peab olema kirjutatav; kui ei ole, avaneb väljalaske leht. |
 
-**Kui kausta uuendamine katkeb** (voolukatkestus, viirusetõrje), taastab YA-CONTEST esimesel käivitamisel eelmise versiooni, avaneb uuesti ja teatab sellest. Kui see aga ei avane, leiate programmi kaustast faili `RIPRISTINA-YA-CONTEST.cmd` (Linuxis ja Macis `ripristina-ya-contest.sh`): tehke sellel topeltklõps ja eelmine versioon tuleb tagasi. Fail on olemas ainult seni, kuni uus versioon on korralikult avanenud.
+**Kui kaua see kestab.** Failide vahetamine on tavaliselt sekundite küsimus; aeglases või koormatud arvutis võib see kesta paar minutit. Kui teete vahepeal YA-CONTESTil topeltklõpsu, ei avane see kohe: see ootab lõppu ja avaneb ise, ainult üks kord.
+
+**Kui uuendamine katkeb** (voolukatkestus, viirusetõrje), olgu kausta või Windowsi paigaldusprogrammi puhul, taastab YA-CONTEST esimesel käivitamisel eelmise versiooni, avaneb uuesti ja teatab sellest. Kui see aga ei avane, leiate programmi kaustast faili `RIPRISTINA-YA-CONTEST.cmd` (Linuxis ja Macis `ripristina-ya-contest.sh`): tehke sellel topeltklõps ja eelmine versioon tuleb tagasi. Fail on olemas ainult seni, kuni uus versioon on korralikult avanenud. Paigaldusprogrammi puhul taastab Windows eelmise versiooni ka ise, kui järgmine kord sisse logite; kui paigaldasite kõigile kasutajatele, võib see küsida administraatori luba.
 
 > ℹ Märkus: kui Windowsi failitees on rõhumärgiga täht (näiteks kasutaja «Nicolò»), siis kuni versioonini 0.9.9 automaatne uuendus ei paigaldunud: laadige see versioon alla käsitsi, järgmised tulevad ise.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Või laadige väljalaske lehelt alla `ya-contest_<versione>_amd64.deb` ja paigaldage see käsuga `sudo apt install ./ya-contest_<versione>_amd64.deb`: hoidla lisatakse ise. Käsud on `ya-contest` ja `ya-contest-vhf` ning kaks kirjet on rakenduste menüüs (Raadioamatöörid). Kõige eemaldamiseks: `sudo apt purge ya-contest`.
+Või laadige väljalaske lehelt alla `ya-contest_<versione>_amd64.deb` ja paigaldage see käsuga `sudo apt install ./ya-contest_<versione>_amd64.deb`: hoidla lisatakse esimesel korral ise; kui te selle hiljem eemaldate, ei tule see tagasi. Käsud on `ya-contest` ja `ya-contest-vhf` ning kaks kirjet on rakenduste menüüs (Raadioamatöörid). Kõige eemaldamiseks: `sudo apt purge ya-contest`.
 
-**Kaasasolevad andmebaasid.** Pakett sisaldab juba faile `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UKV lokaatorid) ja `vhfdb_eme_ghz.txt` (EME ja GHz) programmi kaustas `data/db`: check partial, N+1 ja lokaatorid töötavad kohe. Sama nimega fail profiili kaustas `dati` asendab kaasasoleva. Esimesel käivitamisel ja seejärel iga 7 päeva järel laadib programm ise alla uuendatud `cty.dat` ja `MASTER.SCP` (vaikselt; teade ilmub ainult siis, kui on midagi uut). IARU roboti UKV lokaatoreid ei laadita ise alla, sest sait ei luba seda programmidele: alles jääb kaasasolev koopia, kuni panete uue kausta `dati`. Kui check partial ei leia ühtki andmebaasi, ilmub paneelile hoiatus koos lahendusega.
+**Kaasasolevad andmebaasid.** Pakett sisaldab juba faile `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UKV lokaatorid) ja `vhfdb_eme_ghz.txt` (EME ja GHz) programmi kaustas `data/db`: check partial, N+1 ja lokaatorid töötavad kohe. `vhf.csv` ja `MasterVHF.dta` pärinevad IARU 1. piirkonna Euroopa VHF-võistluste andmebaasist. Sama nimega fail profiili kaustas `dati` asendab kaasasoleva. Esimesel käivitamisel ja seejärel iga 7 päeva järel laadib programm ise alla uuendatud `cty.dat` ja `MASTER.SCP` (vaikselt; teade ilmub ainult siis, kui on midagi uut). IARU roboti UKV lokaatoreid ei laadita ise alla, sest sait ei luba seda programmidele: alles jääb kaasasolev koopia, kuni panete uue kausta `dati`. Kui check partial ei leia ühtki andmebaasi, ilmub paneelile hoiatus koos lahendusega.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Seaded › Andmebaasid › Ava andmebaaside kaust…) avab kausta `dati`. Sinna saate käsitsi kopeerida:
 
@@ -280,7 +285,7 @@ Kasutajaliidese font rakendub täielikult järgmisel käivitamisel; suurus ja fi
 
 **File › Nuovo contest…** (Fail › Uus võistlus…) avab võistluste nimekirja. Kasti **Cerca** (Otsi) kirjutage osa nimest või Cabrillo koodist. See on tabel, üks rida võistluse kohta: **Data** (Kuupäev: järgmine toimumiskord), **Contest** (Võistlus), **Cabrillo / titolo EDI** (Cabrillo / EDI nimetus: nimi, mis kirjutatakse logifaili), **Modi** (Režiimid), **Bande** (Sagedusalad), **Ore** (Tunnid). Klõps veeru pealkirjal sorteerib, teine klõps pöörab järjestuse ümber; vaikimisi on järjestus kuupäeva järgi, tänasest edasi, ja valik jääb alles. Tavalises kirjas kuupäev on avaldatud kuupäev; **≈** tähendab, et see on arvutatud võistluse reegli järgi (nt «märtsi teine täispikk nädalavahetus») ja vajab kinnitamist; kaldkirjas on võistlused, mille kohta on teada ainult kuu («giorno da fissare» (päev määramata)), ja lõpus need, mille kohta on teada ainult juba möödunud toimumiskord. Kui hiir real peatada, ilmub juhendi tekst. Paremal valitakse ulatus (**Tutti** (Kõik), **HF**, **VHF / UHF / SHF**) ja kuupäevad (**Tutte le date** (Kõik kuupäevad), **Solo date accertate** (Ainult kinnitatud kuupäevad), **Prossimi 30 giorni** (Järgmised 30 päeva)). Võistlused, mis on reserveeritud teise riigi jaamadele või kus teie riigist punkte ei saa, on **hallid** ja põhjus on nime kõrval (nt «in classifica solo stazioni in Germania» (arvestuses ainult Saksamaa jaamad), «da fuori W/VE non si fanno punti» (väljaspool W/VE punkte ei saa)); riik tuleb kutsungist jaotises **Stazione** (Jaam). Neid saab endiselt valida.
 
-Käivitamisel avab programm uuesti viimase võistluse ja viimase logi. Kui võistlus avatakse ilma määratud logita, on fail `CODICE_AAAA.yalog`.
+Käivitamisel avab programm uuesti viimase võistluse ja viimase logi. Kui võistlus avatakse ilma määratud logita, on fail `CODICE_AAAA.yalog`. Kui seda logi ei leita (mälupulk, võrguketas või pilv pole veel valmis), jääb programm ootele ja küsib: **Riprova** (Proovi uuesti), **Scegli il log** (Vali logi) või **Comincia un log nuovo** (Alusta uut logi). Kui alustate uut logi, eelmist ei unustata: kui see jälle ilmub, pakub programm seda teile.
 
 **Etappide või õhtutena peetavad võistlused.** Kui käivitamisel on avatud logi etapp lõppenud ja sama võistluse järgmine etapp käib või algab 6 tunni jooksul, avab programm ise uue logi samade andmetega ja teatab sellest. Eelmine logi jääb puutumata: leiate selle menüüst **File › Apri log…** (Fail › Ava logi…). Seda ei juhtu logiga, mille avasite ise viimase 24 tunni jooksul; mitme operaatori korral või kui kuupäevad pole kindlad, tuleb ainult hoiatus. Lülitatakse välja aknas **Dati e categoria** (Andmed ja kategooria), kirje **Contest a tappe** (Etappidega võistlused).
 
@@ -299,7 +304,7 @@ Võistluse avamisel:
 
 Logi `.yalog` on tekstifail, millele ainult lisatakse: iga sisestus, muudatus, kustutamine ja QTC on rida, mis kirjutatakse kohe kettale. Faili nimi on `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, näiteks `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» asemel on «-»): sama võistluse kaks logi, üks kodust ja teine portatiivselt, on nime järgi eristatavad. Kui parandate avatud logis kutsungit või lokaatorit, muutub ka faili nimi (mitte mitme operaatori režiimis). Esimesel real on logi põhiandmed. Varasemate versioonidega tehtud logid säilitavad oma nime ja saavad andmed siis, kui need esimest korda avate. Kui arvuti välja lülitub, läheb kaotsi kõige rohkem pooleli olev QSO; pärast krahhi pooleli jäänud rida jäetakse uuesti lugemisel vahele. **File › Apri cartella dei log** (Fail › Ava logide kaust) avab kausta.
 
-**Sama logi kaks korda avatud.** Kui logi on juba avatud teises YA-CONTESTi koopias, selles arvutis või mõnes teises võrgu arvutis, avaneb see siin **ainult lugemiseks**, punase ribaga üleval: saate seda vaadata ja eksportida, kuid mitte salvestada, parandada ega kustutada. Nii järjekorranumbrid ei kordu. Siit kirjutamiseks sulgege teine koopia ja vajutage ribal **Rileggi il log** (Loe logi uuesti).
+**Sama logi kaks korda avatud.** Kui logi on juba avatud teises YA-CONTESTi koopias, selles arvutis või mõnes teises võrgu arvutis, avaneb see siin **ainult lugemiseks**, punase ribaga üleval: saate seda vaadata ja eksportida, kuid mitte salvestada, parandada ega kustutada. Nii järjekorranumbrid ei kordu. Siit kirjutamiseks sulgege teine koopia ja vajutage ribal **Rileggi il log** (Loe logi uuesti). Ka ainult lugemiseks avatud koopias muudetud seadeid ei salvestata. Kui kaks koopiat on avatud eri logidega, salvestab kumbki ainult selle, mida te seal muutsite.
 
 **Uuema versiooniga tehtud logi.** Alates versioonist 1.0 on igasse logisse kirjutatud, millise YA-CONTESTi versiooniga see tehti. Kui avate uuema versiooni logi, näiteks teises, uuendamata arvutis, teeb programm sellest enne logi kõrvale koopia `…_versione-1-2-0.copia-data-ora.yalog` ja teatab sellest siis üleval kollasel ribal koos koopia asukohaga. Võite kohe tööle hakata: andmeid, mida see versioon ei tunne, ei näidata, kuid QSO või QTC parandamisel jäävad need logisse alles. Iga logi ja versiooni kohta tehakse ainult üks koopia. Kui koopia ei õnnestu, ütleb riba põhjuse ja logi avaneb ikkagi. Hoiatus ilmub ainult siis, kui logi vorming on tõesti muutunud, mitte iga versiooniga; selle saab ära võtta jaotises **Impostazioni › Rete › Backup** (Seaded › Võrk › Varukoopia), kast **Log di una versione più nuova** (Uuema versiooni logi), kuid koopia tehakse igal juhul.
 
@@ -404,7 +409,7 @@ Kui jaam teile vastab, minge tühiku või Tabiga kontrollnumbrile. Pärast vastu
 
 **VFO keeramine S&P-s** (ainult HF). Kui liigute ära jaamalt, mille kutsung on kirjutatud, kuid keda te pole veel kutsunud, eemaldatakse kutsung väljalt, et te ei salvestaks üht jaama teise sagedusele. See jääb band mapile sinna, kus oli, tuhmi märgiga «non chiamata» (kutsumata). Kui olete kontrollnumbri juba kirjutanud, ei puudutata midagi. Lülitatakse välja valikuga **Cambio di stazione in S&P** (Jaama vahetus S&P-s) (15. peatükk).
 
-**Millal QSO logisse läheb.** QSO salvestatakse siis, kui seda lõpetav sõnum tõesti välja läheb. Kui see välja ei lähe (transiiver pole ühendatud, saatmine pole lubatud, Esc enne algust), jäävad väljad täidetuks ja näete teadet «⚠ … non registrato, il messaggio non è partito» (… salvestamata, sõnumit ei saadetud): vajutage uuesti Enter või **Ctrl+Enter**, et igal juhul salvestada. Kui vajutate Esc, kui sõnum on juba eetris, on QSO logis ja programm teatab sellest. Kui saata pole midagi, salvestatakse kohe.
+**Millal QSO logisse läheb.** QSO salvestatakse siis, kui seda lõpetav sõnum tõesti välja läheb. Kui see välja ei lähe (transiiver või port pole ühendatud, PTT pole valmis, saatmine pole lubatud, Esc enne algust), jäävad väljad täidetuks ja näete teadet «⚠ … non registrato, il messaggio non è partito» (… salvestamata, sõnumit ei saadetud): vajutage uuesti Enter või **Ctrl+Enter**, et igal juhul salvestada. Kui vajutate Esc, kui sõnum on juba eetris, on QSO logis ja programm teatab sellest. Kui saata pole midagi, salvestatakse kohe.
 
 Kõnes on F5 + F2 kaks häälsõnumit üksteise järel, PTT sees.
 
@@ -671,7 +676,7 @@ Manipulaator valitakse jaotises **Impostazioni › Radio, keyer e audio › Mani
 | none | manipulaatorit pole |
 | winkeyer | WinKeyer valitud pordis; kiirus, kaal ja PTT ajad (kasutatava sagedusala omad) tulevad YA-CONTEST-ist |
 | dtr / rts | jadapordi DTR- või RTS-liin (ka sama port mis CAT-il, sisemise sillaga) |
-| audio | CW-toon transiiveri helisisendisse, transiiver jääb USB/AM/FM-režiimi |
+| audio | CW-toon transiiveri helisisendisse, transiiver jääb USB/AM/FM-režiimi; üksteise järel vajutatud sõnumid lähevad järjekorda |
 | cat | CW-d genereerib transiiver üle CAT-i, kui Hamlib seda võimaldab |
 
 DTR/RTS-i korral, kui PTT kasutab sama liini kui manipulaator, eraldi PTT-d ei kasutata.
@@ -1018,7 +1023,7 @@ Kõik seadistatakse aknas **Impostazioni › Radio, keyer e audio…** (Seaded �
 
 Transiiverite loend tuleb laaditud Hamlibi teegist (muidu failist `data/hamlib_rigs.csv`): eespool Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, seejärel muud tootjad. Otsimiseks kirjutage esimesed tähed. Sulgudes olev number on Hamlibi mudel.
 
-Kui transiiver ei vasta, proovib programm ise uuesti. Loetud sagedus läheb ribale; transiiveri režiim muudab programmi režiimi (ainult FT8/FT4 võistlusel või sisselülitatud WSJT-X-iga loetakse DATA/USB FT8/FT4-ks). Programm mäletab viimast sagedust igal sagedusalal ja režiimis. Kui transiiver keeldub sagedusest (sagedusala, mida tal pole, piir ületatud), lähevad ekraan ja logi tagasi tegelikule.
+Kui transiiver ei vasta või USB-kaabel tuleb lahti, proovib programm ise uuesti: kui ühendus taastub, pole vaja seadeid uuesti avada. Loetud sagedus läheb ribale; transiiveri režiim muudab programmi režiimi (ainult FT8/FT4 võistlusel või sisselülitatud WSJT-X-iga loetakse DATA/USB FT8/FT4-ks). Programm mäletab viimast sagedust igal sagedusalal ja režiimis. Kui transiiver keeldub sagedusest (sagedusala, mida tal pole, piir ületatud), lähevad ekraan ja logi tagasi tegelikule.
 
 **DATA tähendab.** Paljud transiiverid kasutavad DATA-režiimi (USB-D, LSB-D) nii RTTY kui ka arvutist saadetavate häälsõnumite jaoks. Jaotises **Impostazioni › Radio, keyer e audio…** (Seaded › Transiiver, manipulaator ja heli…) valige, mida see logi jaoks tähendab: **secondo il contest** (võistluse järgi; vaikimisi), **RTTY** või **SSB**. «Secondo il contest» tähendab SSB-d kõnevõistlustel, kus pole RTTY-d ega digirežiime, ja RTTY-d teistel. SSB puhul jääb transiiver DATA-sse.
 
@@ -1098,7 +1103,7 @@ Serveri automaatset otsimist MQTT-maaklerite kaudu, portide tsüklit ja IP-TRX-C
 
 **Turvalisus.**
 - Kogu liiklus (käsud, heli, spekter) on krüpteeritud **AES-256-GCM**-iga; igal seansil on uued võtmed (ECDH P-256 vahetus, autenditud sidumisvõtmega: kes võtme varastaks, ei saaks varem salvestatud seansse dekrüpteerida).
-- **Sidumisvõti** on YA-CONTEST-i seadetes (impostazioni.json) nagu transiiverite ja teenuste paroolid: ära anna seda faili teistele. Juurdepääsu eemaldamiseks: serveris «togli l'accesso» (eemalda juurdepääs) sellele kliendile, YA-CONTEST-is «Dimentica» (Unusta).
+- **Sidumisvõti** on YA-CONTEST-i seadetes (impostazioni.json ja selle koopiad `.buona` ja `.illeggibile`) nagu transiiverite ja teenuste paroolid: ära anna neid faile teistele. Juurdepääsu eemaldamiseks: serveris «togli l'accesso» (eemalda juurdepääs) sellele kliendile, YA-CONTEST-is «Dimentica» (Unusta).
 - Numbrid ja võtmed ei lähe kunagi logidesse: `diagnosi/remoto.log` sisaldab ainult liini olekuid ja mõõtmisi.
 - Serveri **fikseeritud kood** on mugav, aga vähem turvaline kui ajutine number: anna seda ainult usaldusväärsetele inimestele. Server peatab sidumise pärast liiga paljusid valesid koode.
 - Serveri internetti avatud pordid võtavad vastu ainult seotud kliente; VPN-iga pole vaja neid avada.
@@ -1268,11 +1273,13 @@ Viidet ja saba saab iga sagedusala jaoks muuta kohas **Tabella per banda…** (S
 
 **Tempo massimo di trasmissione** (Saate maksimaalne aeg; vaikimisi 120 sekundit, 15. peatükk): kui sõnum või programmi juhitav PTT jääb kauemaks eetrisse, saatmine peatub, kaasa arvatud automaatne CQ; hoiatus tuleb 10 sekundit varem. Arvestus algab uuesti iga sõnumiga ja iga otse eetrisse kirjutatud märgiga. Mikrofoni ja transiiveri võtit see ei puuduta.
 
+**Valvur.** Koos programmiga käivitub teine YA-CONTESTi protsess, ilma aknata. Kui programm jookseb saate ajal kokku või suletakse sunniviisiliselt, viib valvur transiiveri kohe tagasi vastuvõtule; kui programm hangub, teeb ta seda 5 sekundi pärast. Vastuvõtu ajal ei tee ta midagi ja sulgub koos programmiga. Jadapordi puhul ja siis, kui programm on täielikult hangunud, saab ta tegutseda alles pärast seda, kui sulgete programmi Tegumihalduris. IP-TRX-CTRL-i puhul hoolitseb selle eest server.
+
 > ⚠ Tähelepanu: Neid kaitseid pole päris transiiveritega proovitud ja need ei saa midagi teha, kui transiiver arvutit enam ei kuula: hoidke transiiveri või võimendi lüliti käepärast.
 
 ### TUNE
 
-Nupp **TUNE** saadab kandesagedust nii mitu sekundit, kui on määratud väljal **TUNE (secondi)** (TUNE, sekundid; vaikimisi 5, 1 kuni 60). Peatamiseks vajutage uuesti TUNE või Esc.
+Nupp **TUNE** saadab kandesagedust nii mitu sekundit, kui on määratud väljal **TUNE (secondi)** (TUNE, sekundid; vaikimisi 5, 1 kuni 60). Peatamiseks vajutage uuesti TUNE või Esc. Sõnumi ajal TUNE ei käivitu; TUNE ajal vajutatud DTR/RTS-i CW-makro läheb välja selle lõpus.
 
 | Režiim | Mida saadab |
 |---|---|
@@ -1296,7 +1303,13 @@ Transiiveri akna jaotis **Amplificatore** (Võimendi):
 | Elecraft KPA1500 | COM 38400 või võrk |
 | FlexRadio PowerGenius XL | võrk |
 
-Olek kuvatakse alumisel ribal: OPER/STBY/TX, sagedusala, võimsus, SWR, temperatuur ja võimalik rike (⚠-ga, häirevärviga). **Klõps** olekul: OPER/STBY. **Ctrl+klõps**: häirete lähtestamine. Valikuga **Banda automatica** (Automaatne sagedusala) järgib võimendi transiiveri sagedusala, kuid mitte kunagi saatmise ajal.
+Olek kuvatakse alumisel ribal: OPER/STBY/TX, sagedusala, võimsus, SWR, temperatuur ja võimalik rike (⚠-ga, häirevärviga). **Klõps** olekul: OPER/STBY. **Ctrl+klõps**: häirete lähtestamine. Valikuga **Banda automatica** (Automaatne sagedusala) järgib võimendi transiiveri sagedusala, kuid mitte kunagi saatmise ajal. SPE Experti puhul avab **paremklõps** selle paneeli.
+
+**Pannello SPE Expert** (SPE Experti paneel) (Impostazioni › Pannello SPE Expert… (Seaded › SPE Experti paneel…)): OPER, STBY, TUNE, antenn, sisend, võimsus L/M/H, ekraanivalgus, väljalülitamine ja mõõdikud: võimsus, antenni SWR ja SWR enne ATU-d, pinge, vool, temperatuurid. Saate ajal töötavad ainult STBY ja valgus; TUNE ainult STBY-s. Kui võimendi nupuvajutuse mõju ei näita, ütleb programm seda ega korda vajutust: vaadake ekraani. Taurus 1.0K puhul on ainult OPER/STBY, valgus ja mõõdikud. Paneeli saab eemaldada valikuga **Pannello SPE Expert** (SPE Experti paneel) jaotises Amplificatore (Võimendi).
+
+**Accendi…** (Lülita sisse…) lülitab Experti arvutist sisse ainult USB-kaabliga, pärast kinnitust. Mitte võrgu kaudu, mitte RS-232-ga, mitte Expert 1K-FA ega Taurus 1.0K puhul.
+
+> ⚠ Tähelepanu: Arvutist sisselülitamist pole kunagi päris võimendiga proovitud.
 
 > ⚠ Tähelepanu: Võimendite protokolle on katsetatud ametlike dokumentide põhjal ehitatud simulaatoritega, mitte päris võimendiga. Üksikasjad failides `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Võimendi töötab ainult **lubatud** sagedusaladel: nendel, mida mudel katab, v
 
 Kui transiiver läheb sagedusalale, mis pole lubatud, toimitakse vastavalt valikule **Fuori dalle bande ammesse** (Väljaspool lubatud sagedusalasid):
 
-- **STBY automatico** (Automaatne STBY) (vaikimisi): võimendi läheb STBY-sse ja saadetakse ilma selleta; sellele sagedusalale sagedusala käsku ei saadeta. Enne programmi iga saadet (CW, RTTY, hääl, CW klaviatuur) ootab programm, kuni võimendi STBY kinnitab: kui see ei kinnita ühe sekundi jooksul, saadet ei toimu.
+- **STBY automatico** (Automaatne STBY) (vaikimisi): võimendi läheb STBY-sse ja saadetakse ilma selleta; sellele sagedusalale sagedusala käsku ei saadeta. Enne programmi iga saadet (CW, RTTY, hääl, CW klaviatuur) ootab programm, kuni võimendi STBY kinnitab: kui see ei kinnita ühe sekundi jooksul, saadet ei toimu. Ka lubatud sagedusalal ootab programm kuni ühe sekundi, et võimendi sagedusala kinnitaks: kui see ei kinnita, paneb programm võimendi STBY-sse ja saadab ainult transiiveriga.
 - **Blocca la trasmissione del programma** (Blokeeri programmi saade): PTT puudub, kuni olete tagasi lubatud sagedusalal.
 - **Solo avviso** (Ainult hoiatus).
 
-Valikuga **Rimetti OPER** (Taasta OPER) läheb võimendi lubatud sagedusalale naastes ise tagasi OPER-isse, kuid ainult siis, kui STBY pani programm, alarmideta ja pärast seda, kui võimendi on õige sagedusala kinnitanud. Saate ajal ei saadeta kunagi sagedusala, STBY ega OPER käske.
+Valikuga **Rimetti OPER** (Taasta OPER) läheb võimendi lubatud sagedusalale naastes ise tagasi OPER-isse, kuid ainult siis, kui STBY pani programm, alarmideta ja pärast seda, kui võimendi on õige sagedusala kinnitanud. Saate ajal ei saadeta kunagi sagedusala, STBY ega OPER käske. Saate ajal küsitud sagedusala vahetus või STBY läheb välja kohe, kui minnakse tagasi vastuvõtule.
 
 Võistluse sagedusalad ei **blokeeri** võimendit **kunagi**: väljaspool võistlust töötatakse ka diplomite jaoks, k.a WARC ja 60 m. Valikuga **Avvisa quando la banda non è del contest aperto** (Hoiata, kui sagedusala ei kuulu avatud võistlusse) ilmub ainult hoiatus.
 
@@ -1401,6 +1414,8 @@ Lühendid: **SP5** = lülita võimendi 5 minutiks välja ja proovi uuesti; **RPA
 | Alt+L / Alt+Shift+L | pöörab sagedusala rotaatorid kutsunguväljal oleva jaama poole / pikk tee |
 | Ctrl+Shift+B | **peatab kõik rotaatorid** |
 
+Pärast **STOP**-i ütleb programm «fermo» (seisab) alles siis, kui näeb, et antenn seisab. Kui STOP kohale ei jõua, kordab programm seda kaks minutit ja teatab sellest; kui antenn pöörleb ka pärast kolme STOP-i, lülitage kontrolleri toide välja. EasyComm I-l pole STOP-käsku.
+
 **Keelatud sektorid.** Need kirjutatakse ükshaaval eraldi reale, kraadides ja päripäeva, soovi korral nimega: `120-150 tetto del vicino`. Teine vahemik samal real või nimi, milles on kaks sidekriipsuga ühendatud arvu (`casa 12-14`), lükatakse tagasi. Endine viis, ilma nimedeta ja semikooloniga (`300-20; 90-110`), sobib endiselt. Need on roosidel ja kaardil näha punasena (saab eemaldada vahekaardil **Valikud**) ning kuulamisring jätab neisse jäävad etapid vahele. Rotaator ei lähe sinna ja valib otse juhituna tee, mis neid ei läbi; kui sellist pole, siis see ei liigu ja programm ütleb, milline sektor seda takistab. YA-ROT-i, PstRotatori, N1MM-i vormingu ja kaugserveri puhul kontrollitakse ainult sihtkohta, sest tee valivad nemad.
 
 **Ohutus.** Kui rotaator on saanud käsu, kuid asend 10 sekundi jooksul ei muutu, või kui see pöörleb üle 120 sekundi, peatab programm selle ja hoiatab (**Rotaator kinni jäänud** ja **Pikim pööre**, 0 = kontroll väljas). Selleks peab rotaator oma asendit teatama.
@@ -1441,7 +1456,7 @@ Mida programm teeb:
 
 ## 11. Klaster ja spotid
 
-Aknas **Impostazioni › Rete…** (Seaded › Võrk…), jaotises **Cluster / RBN / skimmer** valige loendist sõlm: 58 avalikku CW/RTTY-skimmeriga sõlme (fail `data/clusters.csv`), kõigepealt RBN-serverid, siis Itaalia sõlmed, Euroopa sõlmed ja ülejäänud maailm. Nime kõrval on skimmeri tüüp. Või valige üks kahest **indirizzi tuoi** (oma aadressist; host:port). Valikuga **Connetti all'avvio** (Ühenda käivitamisel) ühendub programm teie kutsungiga; vaikimisi on see väljas.
+Aknas **Impostazioni › Rete…** (Seaded › Võrk…), jaotises **Cluster / RBN / skimmer** valige loendist sõlm: 58 avalikku CW/RTTY-skimmeriga sõlme (fail `data/clusters.csv`), kõigepealt RBN-serverid, siis Itaalia sõlmed, Euroopa sõlmed ja ülejäänud maailm. Nime kõrval on skimmeri tüüp. Või valige üks kahest **indirizzi tuoi** (oma aadressist; host:port). Valikuga **Connetti all'avvio** (Ühenda käivitamisel) ühendub programm teie kutsungiga; vaikimisi on see väljas. Kui klaster pole 15 minutit midagi saatnud, ühendub programm ise uuesti ja teatab sellest alumisel ribal.
 
 | Tegevus | Soovitatav sõlm |
 |---|---|
@@ -1517,12 +1532,18 @@ Mitu YA-CONTEST-i koopiat võrgus jagavad logi, koos saatmise interlockiga. Sead
 2. Ühel töökohal: **Collega più postazioni** (Ühenda mitu töökohta) sees, **Questa postazione** (See töökoht) = principale (peamine).
 3. Teistel: secondaria (teisene), koos **Indirizzo della principale** (Peamise töökoha aadress; nt 192.168.1.10).
 4. **Nome della postazione** (Töökoha nimi) igal erinev (nt RUN1, MULT; tühi = arvuti nimi). Kui kahel arvutil on sama nimi, lükatakse teine tagasi teatega, mis palub seda muuta.
-5. Kõigil sama **Porta TCP** (TCP-port; vaikimisi 12070) ja sama **Parola segreta** (Salasõna).
+5. Kõigil sama **Porta TCP** (TCP-port; vaikimisi 12070). **Parola segreta** (Salasõna) loob peamine töökoht ise: teistesse pole seda vaja kirjutada.
 6. **Trasmettitore** (Saatja): 1 (run) või 2 (mult / TX2).
+
+**Arvuti lubamine võrku.** Esimesel korral küsib teisene töökoht luba liituda: mõlemas arvutis ilmub üleval sama 6-kohaline kood. Kui see klapib, vajutage peamises töökohas **Accetta** (Luba). Arvuti saab salasõna ja jääb **PC di fiducia** (Usaldatud arvutid) hulka (**Impostazioni › Rete…** (Seaded › Võrk…)): järgmistel kordadel liitub see ise. Pärast nuppu **Rifiuta** (Keeldu) see arvuti peale ei käi: **Chiedi di nuovo** (Küsi uuesti) proovib uuesti.
+
+Kui usaldatud arvuti esitab teistsuguse võtme, peatub võrk ja küsib, mida teha: nuppu **È lo stesso PC** (See on sama arvuti) vajutage ainult siis, kui olete selle uuesti paigaldanud või sinna vanema versiooni pannud. **Togli** (Eemalda) peamises töökohas eemaldab arvuti võrgust ja muudab salasõna; teised saavad uue ise.
+
+Vanema versiooniga arvuti ei oska luba küsida: uuendage seda või kopeerige salasõna sinna käsitsi (**Mostra** (Näita) või **Copia** (Kopeeri) peamises töökohas). Uuendage kõik arvutid korraga, mitte kunagi võistluse ajal.
 
 Iga töökoha QSO-d ja QTC-d jõuavad teiste logidesse; samuti muudatused ja kustutamised. Juba täidetud logi alustab esimesest sünkroonimisest. Ühenduse olekut näitab alumine riba. Logi kõrval on fail `.multiop.json` jagamise olekuga. Järjekorranumbriga võistlustel **reserveeritakse number peamisest töökohast**, kui saadate kontrollnumbri (foonis siis, kui liigute kutsungilt kontrollnumbrile): just see läheb logisse ja seni, kuni võrk töötab, ei saada kaks operaatorit kunagi sama numbrit. Kui QSO jääb pooleli, jääb number reas vahele. Kui peamine töökoht ei vasta, teatab hoiatus, et kasutatakse selle arvuti loendurit.
 
-**Erinev logi.** Kui teisese töökoha logis on teine kutsung või QSO-d, mis erinevad võrgu omadest rohkem kui 3 tundi, ei vahetata ühtegi QSO-d enne, kui valite: **Log nuovo vuoto** (Uus tühi logi; see täitub võrgu QSO-dega, praegune jääb arhiivi), **Unisci** (Liida; kahest logist saab üks, kõigi jaoks) või **Annulla** (Loobu; töökoht jääb ühendamata; **Collega** (Ühenda) ülemisel ribal proovib uuesti). Veidi enne võistlust tehtud proovilogi võib tunduda samasugune: kontrollige ise.
+**Erinev logi.** Kui teisese töökoha logis on teine kutsung (ka siis, kui logi on tühi) või QSO-d, mis erinevad võrgu omadest rohkem kui 3 tundi, ei vahetata ühtegi QSO-d enne, kui valite: **Log nuovo vuoto** (Uus tühi logi; see täitub võrgu QSO-dega, praegune jääb arhiivi), **Unisci** (Liida; kahest logist saab üks, kõigi jaoks) või **Annulla** (Loobu; töökoht jääb ühendamata; **Collega** (Ühenda) ülemisel ribal proovib uuesti). Veidi enne võistlust tehtud proovilogi võib tunduda samasugune: kontrollige ise.
 
 **Arvutite kellaaeg.** Kui töökoha kell ja peamise töökoha kell erinevad rohkem kui 2 sekundit, ilmub hoiatus. Kelli ei muudeta: sünkroonige need operatsioonisüsteemis.
 
@@ -1539,6 +1560,8 @@ Iga töökoha QSO-d ja QTC-d jõuavad teiste logidesse; samuti muudatused ja kus
 Sõnumid jäävad alles, kuni programm on avatud.
 
 ### Kui peamine töökoht seisma jääb
+
+Kui peamine töökoht vastab, kuid ei lase arvutit sisse, ütleb riba «Non collegato» (Pole ühendatud) ja põhjuse: salasõna, kell, nimi juba kasutusel, teine võistlus. Sel juhul nuppu **Diventa principale** (Muutu peamiseks) ei ilmu: muidu oleks neid kaks.
 
 Pärast 5 sekundit ilma vastuseta ilmub teisestel töökohtadel üles riba «Rete caduta dalle …» (Võrk katkes kell …). Igaüks jätkab salvestamist oma arvutis.
 
@@ -1585,11 +1608,11 @@ Enne iga saadet (makro, hääl, TUNE, CW-klaviatuur) küsib töökoht luba; kui 
 
 IAC-is kasutab iga kutsungit ainult selle omanik. Rühm võib töötada ühe logiga, samast arvutist või mitmest võrgus olevast arvutist: igal operaatoril on oma kordused, oma boonused, oma punktid ja oma EDI-failid. Sektsiooni kutsungiga (IQ) jääb logi ühtseks ja operaatorid on operaatorite väljal.
 
-**Operaatorid.** Aknas **Impostazioni › Operatori, ognuno col suo nominativo…** (Seaded › Operaatorid, igaüks oma kutsungiga…) vajutage **Aggiungi un operatore** (Lisa operaator) ja kirjutage kutsung, lokaator, vatid, nimi, e-post, PClub (ARI sektsiooni kood, 3 märki) ja vajaduse korral alamkategooria. Tühjad lokaator ja vatid on samad mis logi omanikul. Üleval on reeglid, mida enne alustamist teada. Kui parandate kutsungit, muutub see ka juba peetud QSO-des, siin ja teistes töökohtades. Uut logi alustab omanik.
+**Operaatorid.** Aknas **Impostazioni › Operatori, ognuno col suo nominativo…** (Seaded › Operaatorid, igaüks oma kutsungiga…) vajutage **Aggiungi un operatore** (Lisa operaator) ja kirjutage kutsung, lokaator, vatid, nimi, e-post, PClub (ARI sektsiooni kood, 3 märki) ja vajaduse korral alamkategooria. Tühjad lokaator ja vatid on samad mis logi omanikul. Üleval on reeglid, mida enne alustamist teada. Kui parandate kutsungit, ka omaniku oma, muutub see juba peetud QSO-des ja pooleli kirjetes, siin ja teistes ühendatud töökohtades; kes seal selle kutsungiga parajasti töötab, saab õige. Uut logi alustab omanik.
 
 **Operaatori vahetamine.** Klõpsake väljade all kirja **Operatore:** (Operaator) kõrval oleval kutsungil ja valige, kes nüüd töötab; või kirjutage **OPON** ja vajutage Enter. Sealtpeale on kutsung, lokaator ja võimsus sõnumites, QSO-des ja tulemuses tema omad. Logis ütleb veerg **Operatore** (Operaator), kelle oma iga QSO on. Logi uuesti avamisel jätkatakse sellega, kes viimati töötas.
 
-**Mitu arvutit võrgus.** Iga QSO jääb sellele, kes selle pidas. Kuid **operaatorite andmed võrgu kaudu ei liigu**: kutsung, lokaator ja muu tuleb kirjutada igas arvutis. Kui saabub QSO operaatorilt, keda seal pole, ilmub reale **Operatore** (Operaator) **⚠ NOMINATIVO: da completare** (KUTSUNG: täiendada): klõpsake, kontrollige kutsungit ja lokaatorit, seejärel **OK**. Tema QSO-d teistele ei loe; kuni lokaator on tühi, arvestatakse km-id omaniku lokaatorist. Kui kutsungi asemel on «?», kirjutage, kes need QSO-d pidas.
+**Mitu arvutit võrgus.** Iga QSO jääb sellele, kes selle pidas. Kuid **operaatorite andmed võrgu kaudu ei liigu**: kutsung, lokaator ja muu tuleb kirjutada igas arvutis. Liigub ainult kutsungi parandus, nendesse arvutitesse, mis on sel hetkel ühendatud: kui mõni arvuti oli ühendamata, parandage see ka seal. Kui saabub QSO operaatorilt, keda seal pole, ilmub reale **Operatore** (Operaator) **⚠ NOMINATIVO: da completare** (KUTSUNG: täiendada): klõpsake, kontrollige kutsungit ja lokaatorit, seejärel **OK**. Tema QSO-d teistele ei loe; kuni lokaator on tühi, arvestatakse km-id omaniku lokaatorist. Kui kutsungi asemel on «?», kirjutage, kes need QSO-d pidas.
 
 **Eelmisest logist kopeerimine.** Koostab loendi, **QSO-sid ei salvesta**: juhend nõuab, et iga operaator peaks oma QSO tõesti ise.
 
@@ -1597,7 +1620,7 @@ IAC-is kasutab iga kutsungit ainult selle omanik. Rühm võib töötada ühe log
 - Klõps jaamal või **Alt+D** esimese jaoks paneb väljadele kutsungi ja lokaatori, mis tuleb kinnitada. Sagedus ei muutu ja midagi ei saadeta.
 - Kutsuge jaama ja pidage QSO: see läheb logisse Enteriga, oma raporti ja oma kellaajaga. Seejärel kaob jaam loendist.
 
-**Üks EDI iga operaatori ja sagedusala kohta.** **File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab need kõik korraga; väljal **File di:** (Kelle failid) valite, kelle kontrolli vaadata. Igaüks saadab enda omad. Alamkategooria (NEWBIE, PORTATILE) läheb faili märkustesse. Kui impordite EDI-, Cabrillo- või ADIF-faili operaatorilt, keda logis pole, lisatakse ta koos oma QSO-dega rühma; Cabrillo ja ADIF-i puhul programm küsib enne (**Aggiungi e importa** (Lisa ja impordi)). Seejärel kontrollige tema andmeid operaatorite aknas.
+**Üks EDI iga operaatori ja sagedusala kohta.** **File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab need kõik korraga; väljal **File di:** (Kelle failid) valite, kelle kontrolli vaadata. Igaüks saadab enda omad. Alamkategooria (NEWBIE, PORTATILE) läheb faili märkustesse. Kui impordite EDI-, Cabrillo- või ADIF-faili operaatorilt, keda logis pole, lisatakse ta koos oma QSO-dega rühma; impordieelne kokkuvõte ütleb seda. Seejärel kontrollige tema andmeid operaatorite aknas.
 
 **Mis välja läheb ja millise kutsungiga.** QSO läheb välja ainult selle kutsungiga, kes selle pidas. Kus teenus lubab ainult üht kutsungit, jäävad teised QSO-d välja ja hoiatus ütleb, mitu neid on.
 
@@ -1639,7 +1662,7 @@ Tee **nominativo di stazione** (jaama kutsung) asendab sellel teel teie oma: see
 
 > ⚠ Tähelepanu: Ärge saatke teed samale pordile, millel YA-CONTEST võtab vastu WSJT-X-ilt: kaks programmi samas masinas ei saa kuulata sama porti (välja arvatud multicastiga). YA-CONTESTi enda tagasi tulevaid QSO-sid eiratakse igal juhul.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (vaikimisi väljas, port 2237): dekodeeringud ilmuvad paneelile Testo ricevuto (Vastuvõetud tekst), WSJT-X-i salvestatud QSO-d lähevad ise logisse («Registrato da …», Salvestanud …), dekodeeritud lokaatoriga, kui kontrollnumber seda ei sisalda; kaks korda saabunud sama QSO jäetakse kõrvale. Režiim järgib WSJT-X-i ainult siis, kui transiiver on DATA-s või kui CAT-i pole; CW-s, SSB-s ja FM-is jääb transiiveri oma. Kõneta võistlustel järgib see seda ka SSB-s. Ilma CAT-ita ütleb sagedusala WSJT-X: 28,074 MHz on 10 meetrit või 144 MHz, kui kohas **Tabella per banda…** (Sagedusalade tabel…) on see transverter ja võistlus on ainult VHF. Kui võistlus seda režiimi ei luba, siis QSO logisse ei lähe: see jääb WSJT-X-i logisse ja teade ütleb seda. Kui porti kasutab juba teine programm (JTAlert, GridTracker, teine logiprogramm), kasutage **Indirizzo multicast** (Multicast-aadress) 224.0.0.1, sama ka WSJT-X-is (Settings › Reporting › UDP Server): nii saavad kõik.
+**WSJT-X / JTDX / MSHV / NBMODES** (vaikimisi väljas, port 2237): dekodeeringud ilmuvad paneelile Testo ricevuto (Vastuvõetud tekst), WSJT-X-i salvestatud QSO-d lähevad ise logisse («Registrato da …», Salvestanud …), dekodeeritud lokaatoriga, kui kontrollnumber seda ei sisalda; kaks korda saabunud sama QSO jäetakse kõrvale. Režiim järgib WSJT-X-i ainult siis, kui transiiver on DATA-s või kui CAT-i pole; CW-s, SSB-s ja FM-is jääb transiiveri oma. Kõneta võistlustel järgib see seda ka SSB-s. Ilma CAT-ita ütleb sagedusala WSJT-X: 28,074 MHz on 10 meetrit või 144 MHz, kui kohas **Tabella per banda…** (Sagedusalade tabel…) on see transverter ja võistlus on ainult VHF. Kui võistlus seda režiimi ei luba, siis QSO logisse ei lähe: see jääb WSJT-X-i logisse ja teade ütleb seda. Kui porti kasutab juba teine programm (JTAlert, GridTracker, teine logiprogramm), kasutage **Indirizzo multicast** (Multicast-aadress) 224.0.0.1, sama ka WSJT-X-is (Settings › Reporting › UDP Server): nii saavad kõik. Arvestatakse ainult programme, mis töötavad selles arvutis; kui teie WSJT-X on mõnes teises arvutis, lülitage sisse **Da un altro PC** (Teisest arvutist).
 
 ### Veebitulemus
 
@@ -1680,13 +1703,13 @@ Mõnel võistlusel on serveriti erinevad nimed ja YA-CONTEST kohandab need ise. 
 
 ### Varukoopia
 
-**Cartella di copia (anche cloud)** (Koopiakaust, ka pilves): näiteks OneDrive'i või Dropboxi kaust või mälupulk. Logi kopeeritakse iga 10 QSO ja iga 10 minuti järel uude faili `… .copia-data-ora.yalog`; alles jäävad iga logi viimased 5 koopiat.
+**Cartella di copia (anche cloud)** (Koopiakaust, ka pilves): näiteks OneDrive'i või Dropboxi kaust või mälupulk. Kirjutage see või valige nupuga **Sfoglia…** (Sirvi…). Logi kopeeritakse iga 10 QSO ja iga 10 minuti järel uude faili `… .copia-data-ora.yalog`; alles jäävad iga logi viimased 5 koopiat.
 
 Kui kausta pole, pakub uue võistluse avamisel seda üleval kollane riba: **Scegli la cartella…** (Vali kaust…), **Non chiedermelo più** (Ära enam küsi) või **Chiudi** (Sulge) (märkeruut **Senza cartella** (Ilma kaustata)). Kui kopeerimine enam ei õnnestu, näiteks seetõttu, et mälupulk tuli lahti, teatab riba sellest koos põhjusega, kuni see jälle töötab; avatud logi jääb puutumata.
 
 ### Club Log
 
-Valikuga **Invia i QSO a Club Log** (Saada QSO-d Club Logi) läheb iga äsja salvestatud QSO saidile clublog.org võistlusel **DXpedition**; valikuga **Anche nei contest** (Ka võistlustel) kõigil võistlustel. Ilma võrguta jäävad QSO-d järjekorda ja saadetakse, kui võrk taastub. Vaja on **E-mail**, **Password** (Parool; parem Club Logi «Application Password»), **Nominativo del log** (Logi kutsung; tühi = avatud võistluse oma) ja **Chiave API** (API-võti), mille Club Log annab taotluse peale oma kasutajatoe kaudu.
+Valikuga **Invia i QSO a Club Log** (Saada QSO-d Club Logi) läheb iga äsja salvestatud QSO saidile clublog.org võistlusel **DXpedition**; valikuga **Anche nei contest** (Ka võistlustel) kõigil võistlustel. Ilma võrguta jäävad QSO-d järjekorda ja saadetakse, kui võrk taastub. Kui Club Log mõne QSO tagasi lükkab, ütleb alumine riba, millise ja miks, ning teiste saatmine jätkub. Vaja on **E-mail**, **Password** (Parool; parem Club Logi «Application Password»), **Nominativo del log** (Logi kutsung; tühi = avatud võistluse oma) ja **Chiave API** (API-võti), mille Club Log annab taotluse peale oma kasutajatoe kaudu.
 
 **File › Invia tutto il log a Club Log** (Fail › Saada kogu logi Club Logi) saadab kogu logi ühes failis: esmakordseks saatmiseks või pärast pikka võrgukatkestust. IAC-is rühmas saadetakse ainult ühe kutsungi QSO-d (12. peatükk).
 
@@ -1736,9 +1759,9 @@ Cabrillo eripärad juhendite järgi:
 - saatja veerg WRTC, multi-two ja nende multi-single'i kategooriate jaoks, mis lubavad mult-jaama;
 - CQ WW RTTY: «DX» jaamadele väljaspool USA-d ja Kanadat; IOTA: CATEGORY-DXPEDITION.
 
-**Importimine.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fail › Impordi › Cabrillo, ADIF või EDI logi…) lisab QSO-d avatud võistlusele, jättes vahele juba olemasolevad (sama kutsung, sagedusala, režiim ja minut; kui failis on samas minutis kaks ja logis ainult üks, siis teine lisatakse). WAE võistlustel tulevad Cabrillo failist (ka N1MM-i omast) kaasa ka **QTC-d**, nii vastuvõetud kui ka saadetud, juba olemasolevaid kordamata. **File › Importa › Definizione di contest N1MM (.udc)…** (Fail › Impordi › N1MM-i võistluse kirjeldus (.udc)…) lisab võistluse (salvestatakse profiilis kausta `contest`): kontrollige punkte ja kordajaid, UDC ei kirjelda kõiki.
+**Importimine.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fail › Impordi › Cabrillo, ADIF või EDI logi…) näitab enne kõigi valitud failide kokkuvõtet: kutsung, kuupäevad, uued ja juba logis olevad QSO-d ning hoiatused (teine võistlus, teine kutsung, väljaspool võistlusaega). Nupuga **Importa** (Impordi) teeb programm logist koopia algse faili kõrvale ja lisab QSO-d, jättes vahele juba olemasolevad (sama kutsung, sagedusala, režiim ja minut; kui failis on samas minutis kaks ja logis ainult üks, siis teine lisatakse). WAE võistlustel tulevad Cabrillo failist (ka N1MM-i omast) kaasa ka **QTC-d**, nii vastuvõetud kui ka saadetud, juba olemasolevaid kordamata. **File › Importa › Definizione di contest N1MM (.udc)…** (Fail › Impordi › N1MM-i võistluse kirjeldus (.udc)…) lisab võistluse (salvestatakse profiilis kausta `contest`): kontrollige punkte ja kordajaid, UDC ei kirjelda kõiki. **Modifica › Annulla ultima modifica al log** (Muuda › Võta logi viimane muudatus tagasi) eemaldab kõik korraga, ka QTC-d, ka teistes töökohtades.
 
-**EDI-faili importimine.** Enne ilmub eelvaade: mitu QSO-d on uued, mitu on juba logis (sama jaam ja sagedusala 10 minuti piires; kus režiim loeb korduste puhul, on CW ja kõne kaks QSO-d), ning hoiatus, kui fail on teisest võistlusest või teise kutsungiga. Read `ERROR` jäävad välja. QSO-d lisatakse ainult nupuga **Unisci** (Liida) ja **Modifica › Annulla ultima modifica al log** (Muuda › Võta logi viimane muudatus tagasi) eemaldab need kõik korraga.
+**EDI-faili importimine.** Kokkuvõttes loetakse QSO juba logis olevaks, kui sellel on sama jaam ja sagedusala 10 minuti piires (kus režiim loeb korduste puhul, on CW ja kõne kaks QSO-d). Read `ERROR` jäävad välja.
 
 Logi saatmine korraldajale toimub tema veebilehe kaudu või e-postiga, eksporditud Cabrillo (või EDI) failiga.
 
@@ -1759,7 +1782,7 @@ Logi saatmine korraldajale toimub tema veebilehe kaudu või e-postiga, ekspordit
 
 ### EDI-logide ettevalmistamine saatmiseks
 
-**File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab kohe iga töötatud sagedusala kohta ühe EDI-faili kausta `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (kaasaskantavas versioonis kausta `profilo/EDI`; nupuga **Cambia cartella…** (Muuda kausta…) valite teise), lisaks aruande `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ja kontrollib neid nii, nagu teevad kontrollrobotid (IARU/ARI robot, VHFcc, UBN aruanded). Üleval kokkuvõte sagedusalade kaupa: QSO-d, kordused, punktid, tulemus, ODX, sektsioon ja kategooria. Selle all märkused, sagedusala kaupa ja esmalt vead: puuduvad, vigased või 4-märgilised lokaatorid; lokaator, mis erineb andmebaasides olevast (call history, MasterVHF, CALL3, vhf.csv: näidatakse mõlemat) või sama jaama poolt teisel sagedusalal antust; teie omaga sama lokaator; sagedus väljaspool faili sagedusala; märkimata kordused; QSO-d väljaspool kuupäevi või võistluse kestusest pikemad; puuduvad, mittenumbrilised, korduvad või lünkadega RST-d ja järjekorranumbrid; režiimikood, mis ei klapi RST-dega; vigased kutsungid; puudulik päis (PCall, PWWLo, PSect, PBand, RName, e-post RHBBS-is, operaatorid mitme operaatori korral, TName); ümberarvutatud punktid, summad ja ODX; ebatavalised kaugused mikrolainetel. Euroopas võistluse ajal lokaatorit ei vahetata: teise lokaatoriga saadetud QSO või eri sagedusalade erineva PWWLo-ga failid on vead. Klõps märkusel valib QSO logis (topeltklõps logis selle parandamiseks); seejärel **Ricontrolla e riscrivi** (Kontrolli uuesti ja kirjuta üle). Kui juhendi sektsiooni pole valitud, ütleb aken seda ja **Dati e categoria…** (Andmed ja kategooria…) laseb selle valida. **Apri cartella** (Ava kaust) näitab faile, mis on valmis võistluse veebisaidile üleslaadimiseks.
+**File › Prepara i log EDI per l'invio…** (Fail › Valmista EDI-logid saatmiseks ette…) kirjutab kohe iga töötatud sagedusala kohta ühe EDI-faili kausta `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (kaasaskantavas versioonis kausta `profilo/EDI`; nupuga **Cambia cartella…** (Muuda kausta…) valite teise), lisaks aruande `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ja kontrollib neid nii, nagu teevad kontrollrobotid (IARU/ARI robot, VHFcc, UBN aruanded). Üleval kokkuvõte sagedusalade kaupa: QSO-d, kordused, punktid, tulemus, ODX, sektsioon ja kategooria. Selle all märkused, sagedusala kaupa ja esmalt vead: puuduvad, vigased või 4-märgilised lokaatorid; lokaator, mis erineb andmebaasides olevast (call history, MasterVHF, CALL3, vhf.csv: näidatakse mõlemat) või sama jaama poolt teisel sagedusalal antust; teie omaga sama lokaator; sagedus väljaspool faili sagedusala; märkimata kordused; QSO-d väljaspool kuupäevi või võistluse kestusest pikemad; puuduvad, mittenumbrilised, korduvad või lünkadega RST-d ja järjekorranumbrid; režiimikood, mis ei klapi RST-dega; vigased kutsungid; puudulik päis (PCall, PWWLo, PSect, PBand, RName, e-post RHBBS-is, operaatorid mitme operaatori korral, TName); ümberarvutatud punktid, summad ja ODX; ebatavalised kaugused mikrolainetel. Euroopas võistluse ajal lokaatorit ei vahetata: teise lokaatoriga saadetud QSO või eri sagedusalade erineva PWWLo-ga failid on vead. Klõps märkusel valib QSO logis (topeltklõps logis selle parandamiseks); seejärel **Ricontrolla e riscrivi** (Kontrolli uuesti ja kirjuta üle). Kui juhendi sektsiooni pole valitud, ütleb aken seda ja **Dati e categoria…** (Andmed ja kategooria…) laseb selle valida. **Apri cartella** (Ava kaust) näitab faile, mis on valmis võistluse veebisaidile üleslaadimiseks. Kui olete EDI-faili käsitsi muutnud, ei kirjuta programm seda ise üle: see küsib **Tieni il mio** (Jäta minu oma) või **Riscrivi** (Kirjuta üle). Alles jäetud fail jääb nii, nagu on, isegi kui te hiljem logi parandate; **Ricontrolla e riscrivi** (Kontrolli uuesti ja kirjuta üle) küsib uuesti.
 
 **Kuhu saata.** Üleval on aadress, kuhu logid saata, tähtaeg ja juhendi märkused, koos nupuga **Apri** (Ava), mis viib veebisaidile või e-posti juurde. Programm ise midagi ei saada. Kui sagedusaladel on eri päevadel tähtaeg, ütleb veerg **Entro il** (Tähtaeg) iga sagedusala kõrval selle kuupäeva; üleval ja käivitamisel ilmuvas meeldetuletuses on kõige lähem. IAC-is rühmas on iga operaatori ja iga sagedusala kohta üks fail (12. peatükk).
 
@@ -1964,7 +1987,7 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 
 **Schermo** (Ekraan): **Disegno software** (Tarkvaraline joonistamine), kui vanade videodraiveritega on aken must, vilgub või hangub; rakendub järgmisel käivitamisel.
 
-**Amplificatore** (Võimendi): Modello (Mudel), Porta COM dell'ampli (Võimendi COM-port), Velocità (Kiirus; 0 = mudeli standard), Indirizzo IP (IP-aadress; võrguvõimendi; tühi = COM-port), Porta di rete (Võrguport; 0 = standardne), Banda automatica (Automaatne sagedusala; vaikimisi sees).
+**Amplificatore** (Võimendi): Modello (Mudel), Porta COM dell'ampli (Võimendi COM-port), Velocità (Kiirus; 0 = mudeli standard), Indirizzo IP (IP-aadress; võrguvõimendi; tühi = COM-port), Porta di rete (Võrguport; 0 = standardne), Banda automatica (Automaatne sagedusala; vaikimisi sees), Pannello SPE Expert (SPE Experti paneel; vaikimisi sees).
 
 **SO2R (dispositivo OTRSP)** (SO2R (OTRSP-seade)): Dispositivo (Seade; vaikimisi puudub), Porta COM del dispositivo (Seadme COM-port), Velocità (Kiirus; 9600), Cuffie (Kõrvaklapid; vaikimisi ainult fookusega transiiver), Banda al dispositivo (Sagedusala seadmele; väljas) ja nupp **Prova manuale…** (Käsitsi proov…). Üksikasjad peatükis 10, «SO2R: OTRSP-seade».
 
@@ -1976,14 +1999,14 @@ OK-ga avatakse võistlus uuesti ja punktid arvutatakse ümber.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (loend või oma aadress), Indirizzo tuo n. 1 e n. 2 (Teie aadress nr 1 ja nr 2), Connetti all'avvio (Ühenda käivitamisel) |
 | Band map | järjestus, vabad alad koos värvi ja kaugustega; Tieni gli spot scritti da persone (Hoia inimeste kirjutatud spotte; 30 minutit) ja Tieni gli spot automatici (Hoia automaatseid spotte; 30 minutit), 5 kuni 240; CQ kaugus alates 50 MHz, nõrgast häälest (3000 Hz) ja väga tugevast häälest (10000 Hz); Frequenza di chiamata (Kutsesagedus; hoiatus, sees); Distanza per «Nascondi oltre… km» (Kaugus valiku «Peida kaugemad kui… km» jaoks; 800) (11. peatükk) |
-| Altri programmi (Muud programmid) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-sõnumid nagu N1MM, Sihtkoht ja RadioInfo kohe üle (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicast-aadress) |
+| Altri programmi (Muud programmid) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-sõnumid nagu N1MM, Sihtkoht ja RadioInfo kohe üle (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (Teisest arvutist; väljas), Porta UDP (UDP-port), Indirizzo multicast (Multicast-aadress) |
 | Punteggio online (Veebitulemus) | Questo contest (See võistlus), Tutti i contest (Kõik võistlused), Ogni (minuti) (Iga, minutid), contestonlinescore.com koos Nominativo ja Password COSB (COSB kutsung ja parool), contestscope.com, contest.run koos Utente (Kasutaja) ja Password, Altri server (Muud serverid) koos Utente ja Password, Ultimo invio (Viimane saatmine) ja Invia ora (Saada kohe) |
 | Aggiornamento automatico (Automaatne uuendamine) | Cerca da solo le versioni nuove (Otsi uusi versioone ise); Versione nuova (Uus versioon: laadi alla ja paigalda, kui programmi sulgen); Questa installazione (See paigaldus): tüüp, viimane kontroll ja võimalik käsitsi antav käsk (2. peatükk) |
 | Backup (Varukoopia) | Cartella di copia (Koopiakaust); Senza cartella (Ilma kaustata: paku seda, kui avan uue võistluse); Log di una versione più nuova (Uuema versiooni logi; hoiatus, sees) |
 | Club Log | Invia i QSO (Saada QSO-d), Anche nei contest (Ka võistlustel), E-mail, Password (Parool), Nominativo del log (Logi kutsung), Chiave API (API-võti) |
 | QRZ.com | Cerca i nominativi (Otsi kutsungeid), Utente (Kasutaja), Password (Parool), Invia i QSO al logbook (Saada QSO-d logbooki), Anche nei contest (Ka võistlustel), Chiave API del logbook (Logbooki API-võti) |
 | QLog | Invia i QSO a QLog (Saada QSO-d QLogi), Metodo (Meetod: Database või UDP), File qlog.db e Sfoglia (Fail qlog.db ja Sirvi), Copia di sicurezza (Varukoopia), Schemi più recenti (Uuemad skeemid), Indirizzo UDP di QLog (QLogi UDP-aadress), Prova (Proovi) |
-| Multi-operatore (Mitu operaatorit) | Collega più postazioni (Ühenda mitu töökohta), Questa postazione (See töökoht), Nome (Nimi), Indirizzo della principale (Peamise töökoha aadress), Porta TCP (TCP-port), Parola segreta (Salasõna), Regole di trasmissione (Saatmisreeglid), Trasmettitore (Saatja); Rete caduta (Võrk katkes; riba üleval, sees); TX VIETATO (TX KEELATUD; punane kast logi kohal, sees); CQ automatico e QSO degli altri (Automaatne CQ ja teiste QSO-d; sees) |
+| Multi-operatore (Mitu operaatorit) | Collega più postazioni (Ühenda mitu töökohta), Questa postazione (See töökoht), Nome (Nimi), Indirizzo della principale (Peamise töökoha aadress), Porta TCP (TCP-port), Parola segreta (Salasõna), PC di fiducia (Usaldatud arvutid), Regole di trasmissione (Saatmisreeglid), Trasmettitore (Saatja); Rete caduta (Võrk katkes; riba üleval, sees); TX VIETATO (TX KEELATUD; punane kast logi kohal, sees); CQ automatico e QSO degli altri (Automaatne CQ ja teiste QSO-d; sees) |
 
 Tähendus on selgitatud peatükkides 11, 12 ja 13.
 
@@ -2019,7 +2042,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | Alt+F9 / Alt+F10 | CW kiirus −2 / +2 WPM |
 | Ctrl+T | tune (ainult CW-s) |
 | Ctrl+Home / Ctrl+End | logi esimene / viimane QSO |
-| Alt+E | väljub programmist |
+| Alt+E | väljub programmist; võistluse ajal, saate ajal või poolelioleva QSO korral küsib enne (**Chiudi** (Sulge) C, **Resta** (Jää) R) |
 | Ctrl+A | näitab või peidab bandmapi / klastri |
 | Ctrl+O | tegevustunnid ja pausid (peatükk 5) |
 | Ctrl+B / Ctrl+Shift+B | pöörab sagedusala rotaatorid jaama poole / peatab kõik rotaatorid |
@@ -2079,6 +2102,7 @@ Jaotised **Macro CW** (CW-makrod) ja **Macro RTTY** (RTTY-makrod; kummaski 12 ri
 | paremklõps | F-nupp | avab selle klahvi makro kasutatavas seerias (RUN või S&P) |
 | klõps | sagedusala ribal | QSY sellele sagedusalale |
 | klõps / Ctrl+klõps | võimendi olek | OPER/STBY / häirete lähtestamine |
+| paremklõps | võimendi olek (SPE Expert) | Experti paneel |
 | topeltklõps | logi rida | muudab QSO-d |
 | klõps / paremklõps | jaam «Da finire» (Pooleli) QSO-de hulgas | taastab sageduse, režiimi ja väljad / pöörab antenni või eemaldab jaama |
 | klõps / paremklõps | «↺ 30 s» alumisel ribal | mängib viimased 30 sekundit uuesti ette / salvestab need faili |
@@ -2114,6 +2138,8 @@ Kui on muutunud juhendeid, ütleb seda alumise riba teade.
 
 ### Vead
 
+Ootamatu viga ei sulge programmi: saade peatub, ilmub hoiatus **Errore imprevisto** (Ootamatu viga) koos põhjusega ja töö jätkub.
+
 Vead kirjutatakse faili `errori.log` profiili kaustas `diagnosi` (**Aiuto › Apri cartella della diagnosi**, Abi › Ava diagnostika kaust). Üle 2 MB muutub fail failiks `errori.log.1` ja avatakse uus.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Abi › Loo diagnostikafail, arendajale saatmiseks…) salvestab teie valitud kohta zip-faili, milles on:
@@ -2138,6 +2164,7 @@ Kui programm ei avane, käivita see võtmega `--verboso`: see salvestab kõik es
 
 | Probleem | Mida teha |
 |---|---|
+| «il PTT non è pronto» (PTT pole valmis) | PTT porti pole või transiiver ei vasta: kontrollige kaablit ja välja **PTT** jaotises Impostazioni › Radio (Seaded › Transiiver). Järgmise sõnumi ajal proovib programm uuesti |
 | «Hamlib non trovata» (Hamlibi ei leitud) | Windows: Hamlib on paketis; Linux: paigaldage `libhamlib4`; macOS: Hamlib Homebrew'st; või kirjutage **Cartella di Hamlib** (Hamlibi kaust) |
 | «La porta del CAT è aperta da Hamlib» (CAT-pordi on avanud Hamlib) | lülitage sisse **Porta condivisa (ponte interno)** (Jagatud port, sisemine sild), et kasutada DTR/RTS-i samas pordis |
 | «CAT perso» (CAT katkes), sagedus punane | transiiver ei vasta: kontrollige kaablit, toidet ja porti. Logi jätkub; kinnitage sagedusala esimese QSO juures (10. peatükk) |
@@ -2190,7 +2217,7 @@ YA-CONTEST on vaba tarkvara: GNU General Public License v3.0 või uuem (fail `LI
 
 ## 20. VHF moodul: ON4KST vestlus ja aircraft scatter
 
-VHF moodul on teine programm, **YA-CONTEST-VHF**, mõeldud teisele ekraanile VHF/UHF võistluste ajal. See paigaldatakse koos YA-CONTESTiga (Start-menüüs: «YA-CONTEST VHF»), kuid käivitub ainult siis, kui YA-CONTEST juba töötab: muidu ilmub hoiatus ja see sulgub. Nii jääb põhiprogramm kergeks. VHF-võistlustel, kus kasutatakse mõnda selle töökoha sagedusala, avaneb see ise, klaviatuuri üle võtmata, ja sulgub koos programmiga. Võistlustel, kus on ka HF-sagedusalasid, avaneb see ainult siis, kui transiiver läheb mõnele neist sagedusaladest alates 50 MHz. Kui sulgete selle ise, ei tule see tagasi enne, kui vahetate võistlust. Seda saab avada ka käsuga **Visualizza › Apri il modulo VHF** (Vaade › Ava VHF moodul); välja lülitatakse valikuga **Impostazioni › Modulo VHF da solo nei contest VHF** (Seaded › VHF moodul avaneb VHF-võistlustel ise).
+VHF moodul on teine programm, **YA-CONTEST-VHF**, mõeldud teisele ekraanile VHF/UHF võistluste ajal. See paigaldatakse koos YA-CONTESTiga (Start-menüüs: «YA-CONTEST VHF»), kuid käivitub ainult siis, kui YA-CONTEST juba töötab: muidu ilmub hoiatus ja see sulgub. Korraga avaneb ainult üks: kui avate selle uuesti, ütleb hoiatus, et see on juba avatud. Nii jääb põhiprogramm kergeks. VHF-võistlustel, kus kasutatakse mõnda selle töökoha sagedusala, avaneb see ise, klaviatuuri üle võtmata, ja sulgub koos programmiga. Võistlustel, kus on ka HF-sagedusalasid, avaneb see ainult siis, kui transiiver läheb mõnele neist sagedusaladest alates 50 MHz. Kui sulgete selle ise, ei tule see tagasi enne, kui vahetate võistlust. Seda saab avada ka käsuga **Visualizza › Apri il modulo VHF** (Vaade › Ava VHF moodul); välja lülitatakse valikuga **Impostazioni › Modulo VHF da solo nei contest VHF** (Seaded › VHF moodul avaneb VHF-võistlustel ise).
 
 > ℹ Märkus: Kahe programmi vaheline ühendus on kohalik (127.0.0.1, port 12071). See lülitatakse sisse kohas **Impostazioni › Rete… › Collegamento modulo VHF** (Seaded › Võrk… › VHF mooduli ühendus) (vaikimisi sees).
 
@@ -2274,7 +2301,7 @@ Kui kasutate DL2ALF-i AirScouti, lülitage selle server AirScouti seadetes sisse
 
 ### Maastik (Copernicus)
 
-Ilma AirScoutita saab moodul kontrollida ka otsenähtavust üle maastiku, teie ja DX-i oma lennukini, digitaalse mudeliga Copernicus (GLO-90, umbes 90 m; GLO-30 soovi korral). Ruudud laaditakse alla ainult siis, kui lülitate sisse **Scarica il terreno Copernicus** (Laadi alla Copernicuse maastik), ja ainult tee ulatuses; need jäävad profiili kausta `dem`. Oma antenni kõrgus kirjutatakse aknas **Procedura guidata** (Seadistusviisard) või mooduli **Impostazioni…** (Seaded…) all, kus on ka k-tegur (vaikimisi 4/3).
+Ilma AirScoutita saab moodul kontrollida ka otsenähtavust üle maastiku, teie ja DX-i oma lennukini, digitaalse mudeliga Copernicus (GLO-90, umbes 90 m; GLO-30 soovi korral). Ruudud laaditakse alla ainult siis, kui lülitate sisse **Scarica il terreno Copernicus** (Laadi alla Copernicuse maastik), ja ainult tee ulatuses; need jäävad profiili kausta `dem`. Mälus võtab maastik kõige rohkem 300 MB. Mooduli **Impostazioni…** (Seaded…) all, kirjel **Terreno sul disco** (Maastik kettal), näete, kui palju ruumi see võtab, ja nupuga **Svuota** (Tühjenda) kustutate selle (esimene klõps küsib kinnitust); vajalikud alad laaditakse uuesti alla. Oma antenni kõrgus kirjutatakse aknas **Procedura guidata** (Seadistusviisard) või mooduli **Impostazioni…** (Seaded…) all, kus on ka k-tegur (vaikimisi 4/3).
 
 > ℹ Märkus: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Ilma AirScoutita saab moodul kontrollida ka otsenähtavust üle maastiku, teie j
 
 All, sakki **Aircraft scatter** kõrval, on viis võistlust abistavat sakki. Nende seaded on mooduli **Impostazioni…** (Seaded…) lõpus, osas «Strumenti VHF» (VHF tööriistad). Esimene, **Suunamine**, ütleb, kuhu tasub antenn pöörata: see liidab igas suunas veel töötamata jaamade kilomeetrid (ON4KST vestlus, cluster, järgmise 10 minuti skedid ja väikese kaaluga lokaatorite andmebaasid) ning langetab hiljuti kuulatud suunad. **Pööra** või klõps roosil viib antenni sinna. **Kuulamisring** liigub ühest suunast teise teie kirjutatud aegadega (asimuut/sekundid, nt `325/60, 0/60`), aegadega, mis on võetud **Parimatest suundadest** või **Kõige tihedamatest väikeruutudest**: see ootab, kui saadate või väljal on kutsung, ja jääb pausile, kui pöörate antenni muul viisil. Keelatud sektorites olevad etapid jäetakse vahele. CQ kutsumise ajal antenn ise ei liigu, isegi mitte pausides, ja ring jätkub minut pärast viimast CQ-d. Valikuga **Pööra ka siis, kui kutsun CQ-d, iga N CQ järel** (vaikimisi väljas, N = 3) teeb see igas suunas N CQ-d, kuulab pärast viimast terve pausi ja siis pöörab; automaatne CQ ootab, kuni antenn on kohale jõudnud, kõige rohkem poolteist minutit. Kui vajutate F1 ise, läheb CQ kohe välja. Iga etapi kõrval on linn ja selle suuna kõige rohkemate jaamadega 6-märgilised väikeruudud (nt «Roma JN61FU 23, JN61GV 23»), loetud IARU roboti andmebaasist (iaru.oevsv.at) 750 km raadiuses teist; kaugust saab muuta väljal **Väikeruudud kuni km**. **Kõik väikeruudud** avab täieliku loendi ruutude kaupa ja kõigi riikide kohta: klõps pöörab antenni sinna. Allpool on sammud **±1, ±2, ±5 ja ±10** kraadi, **vaba pööramine** mõlemas suunas ja **STOP**. Valikuga **Arvesta tropoprognoosi** kaaluvad üle 200 km kaugusel olevad jaamad rohkem seal, kus tropo on avatud. Kehtib alates 144 MHz; 50 ja 70 MHz-l oma linnukesega; KL-il on see välja lülitatud. Ilma rotaatorita jääb see meeldetuletuseks pöörata käsitsi.
 
-**Tropo** — troposfäärilise levi prognoos järgmiseks 72 tunniks, arvutatud IC8TEM-i **LIVETROPOVHF**-i mootoriga (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburni (dxinfocentre.com) ja F5LEN-i (tropo.f5len.org) tropoindeksi kaarte loetakse värvi kaupa ja neist võetakse proove piki suurringjoont teie lokaatorist peamiste riikide suunas (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Põhja-Aafrika…). Väljal **Värskenda** kõrval valitakse allikas: kaks kaarti või ainult üks neist või **oma (GFS)**, LIVETROPOVHF-i «oma» prognoos, mille moodul arvutab GFS-mudeli (NOAA) profiilidest. See katab umbes 1000 km teie 4-märgilise ruudu ümber, iga 3 tunni järel 3 päeva kohta, sama indeksiga 0 kuni 10, 144 MHz jaoks. See laadib umbes pooleteise minutiga alla umbes 1,5 MB, ainult siis, kui selle valite, igal uuel mudeli arvutuskorral (neli korda päevas); kui NOAA ei vasta, proovib see Open-Meteot. Maapinnalähedased õhukesed lainejuhid võivad sellel märkamata jääda.
+**Tropo** — troposfäärilise levi prognoos järgmiseks 72 tunniks, arvutatud IC8TEM-i **LIVETROPOVHF**-i mootoriga (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburni (dxinfocentre.com) ja F5LEN-i (tropo.f5len.org) tropoindeksi kaarte loetakse värvi kaupa ja neist võetakse proove piki suurringjoont teie lokaatorist peamiste riikide suunas (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Põhja-Aafrika…). Väljal **Värskenda** kõrval valitakse allikas: kaks kaarti või ainult üks neist või **oma (GFS)**, mis on vaikimisi: LIVETROPOVHF-i «oma» prognoos, mille moodul arvutab GFS-mudeli (NOAA) profiilidest. See katab umbes 1000 km teie 4-märgilise ruudu ümber, iga 3 tunni järel 3 päeva kohta, sama indeksiga 0 kuni 10, 144 MHz jaoks. See laadib umbes pooleteise minutiga alla umbes 1,5 MB, kui allalaadimine on sees, igal uuel mudeli arvutuskorral (neli korda päevas); kui NOAA ei vasta, proovib see Open-Meteot. Maapinnalähedased õhukesed lainejuhid võivad sellel märkamata jääda.
 
 - Tabelis on üks rida iga suuna kohta (asimuut ja kaugus) ja üks veerg iga 6 tunni kohta; arv on teekonna keskmine indeks, Hepburni legendi värvides. «Fino a» (Kuni) on kaugus, milleni keskmine püsib 3 või kõrgemal.
 - Roos vasakul näitab samu suundi väljal **Ora** (Kellaaeg) valitud ajal: värviline kiir ulatub nii kaugele, kui kanal (duct) avatuks jääb.
 - Üleval parim prognoositud avanemine, koos asimuudiga, kuhu antenn pöörata, ja proovitavate sagedusaladega (indeks 2–4: 144; 4–6: ka 432; 6–8: ka 1296; alates 8: kanal, ka mikrolained), piiratud võistluse sagedusaladega.
 - Klõps real (või kiirel): üksikasjad ja **Gira il rotore** (Pööra rootorit) selles suunas.
-- Kaardid laaditakse alla nii nagu LIVETROPOVHF seda teeb (samad lehed, samad failid, iga 6 tunni järel) ja hoitakse profiili kaustas `tropo`: kui avate mooduli 6 tunni jooksul uuesti, neid uuesti alla ei laadita. Kui määrate paigaldatud **LIVETROPOVHF**-i kausta ja seal on värsked kaardid (kaust `Dati`), kasutab moodul neid midagi alla laadimata; **Apri LIVETROPOVHF** (Ava LIVETROPOVHF) käivitab programmi täieliku kaardi ja reaalajas spottide jaoks.
+- Kaardid laaditakse alla nii nagu LIVETROPOVHF seda teeb (samad lehed, samad failid, iga 6 tunni järel) ja hoitakse profiili kaustas `tropo`: kui avate mooduli 6 tunni jooksul uuesti, neid uuesti alla ei laadita. Kui ühendus poole peal katkeb, jäävad puuduvate tundide jaoks alles eelmised kaardid ja tunni aja pärast proovitakse uuesti. Kui määrate paigaldatud **LIVETROPOVHF**-i kausta ja seal on värsked kaardid (kaust `Dati`), kasutab moodul neid midagi alla laadimata; **Apri LIVETROPOVHF** (Ava LIVETROPOVHF) käivitab programmi täieliku kaardi ja reaalajas spottide jaoks.
+
+**Mappa tropo** (Tropo kaart), nupp mooduli ülaosas, avab akna prognoosiga, mille YA-CONTEST arvutab ilmamudeli GFS andmetest. Värvid ulatuvad nõrgast väga tugevani: nooltega vaatate järgmist 24 tundi, ülemiste nuppudega vahetate sagedusala. Aken ei võta klaviatuuri QSO väljalt ära ja selle võite panna, kuhu soovite.
+
+Kohe pärast avamist otsib moodul ise lainejuhte ehk õhukihte, mis viivad signaali kaugele. Roheline joon riigi suunas: tõenäoline lainejuht; oranž: võimalik; lilla katkendjoon: pole piisavalt andmeid; õhuke hall: lainejuhti pole. Roheline või oranž katkendjoon tähendab, et lainejuht tekib hiljem, riigi alla kirjutatud tundidel. Kui klõpsate riigil, näete all, milliste kõrguste vahel lainejuht on, kas teie antenn on selle sees, mis tundidel (UTC) ja millistel sagedusaladel. **Gira a…** (Pööra suunda…) pöörab antenni; ise ei liigu see kunagi.
+
+Esimesel korral kulub andmete allalaadimiseks umbes kaks minutit ja selle saate katkestada; hiljem kõige rohkem üks kord iga 6 tunni järel. Mooduli **Impostazioni…** (Seaded…) all, osas «Strumenti VHF» (VHF tööriistad), lülitate välja nupu, automaatse otsimise või allalaadimise ja kirjutate maapinna kõrguse: kui see on tühi, kehtib juba alla laaditud maastiku kõrgus või selle puudumisel mudeli oma, mis võib rannikute ja mägede lähedal tegelikust kaugel olla. Ruudustiku ruudud on umbes 100 km: prognoos ütleb, kus proovida, kuid ei taga sidet.
 
 > ℹ Märkus: Indeks on mudelprognoos: kinnitage alati majakate ja klastri spottidega.
 

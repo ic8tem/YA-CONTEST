@@ -4,6 +4,11 @@ Ampli: {0}	앰프: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: 열린 콘테스트의 밴드가 아닙니다(경고만)
 Ampli di nuovo in OPER ({0})	앰프를 다시 OPER로 전환했습니다({0})
 Trasmissione bloccata: {0}	송신 차단됨: {0}
+non conferma i {0}	{0} 밴드를 확인하지 않음
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	송신 차단됨: 앰프가 이미 송신 중이며 {0}
+l'amplificatore {0}	앰프가 {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	앰프 STBY: {0}, 무선기만으로 송신합니다
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	앰프: OPER 상태였는데 응답이 없습니다. 앰프에서 밴드와 STBY를 확인하세요
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	송신 차단됨: {0}, 앰프가 STBY를 확인하지 않습니다
 Amplificatore non risponde: è acceso?	앰프 응답 없음: 켜져 있습니까?
 Ampli: non risponde, è acceso?{0}	앰프: 응답 없음, 켜져 있습니까?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	앰프 없음
 ACOM serie S (500S…2020S)	ACOM S 시리즈(500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL(네트워크)
 Ampli Italab: allarme {0}	Italab 앰프: 경보 {0}
+Ampli Italab: {0}	Italab 앰프: {0}
 ROS	SWR
 potenza	출력
 corrente	전류
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE 앰프: {0}
 Ampli KPA500: {0}	KPA500 앰프: {0}
 Ampli KPA1500: {0}	KPA1500 앰프: {0}
 Ampli PowerGenius: {0}	PowerGenius 앰프: {0}
-Ampli: cambio banda non riuscito	앰프: 밴드 변경 실패
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: 무선기 출력은 최대 {1} W(프로그램은 출력을 조절하지 않습니다)
 Frequenza non cambiata: {0}	주파수가 바뀌지 않음: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. 수정: 설정 › 무선기 › 밴드별 표
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	필터 {0}: {1} Hz
 largo	넓게
 stretto	좁게
 Filtro {0} Hz	필터 {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	송신 중지됨: 프로그램이 5초 동안 응답하지 않았습니다
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	원격 무선기(IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	원격 무선기(IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	강풍: {1}°에서 {0} km/h
 Vento {0} km/h: antenna lungo il vento, {1}°	바람 {0} km/h: 안테나를 바람 방향으로 나란히, {1}°
 TX vietato: {0}	TX 금지: {0}
 Multi-op: la postazione principale ora è {0} ({1})	멀티 오퍼레이터: 이제 주 스테이션은 {0}({1})입니다
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	멀티 오퍼레이터: 네트워크 암호 단어를 만들었습니다. 다른 PC가 참여를 요청하면 여기서 수락합니다
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	멀티 오퍼레이터: 이 PC가 네트워크에 참여했습니다. 암호 단어를 받아 저장했습니다
+ (ATTENZIONE, altro nominativo: {0})	 (주의, 다른 콜사인: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0}이(가) 이전과 다른 키를 제시합니다{1}: 같은 PC를 다시 설치한 것입니까?
+, codice {0}	, 코드 {0}
+È lo stesso PC	같은 PC입니다
+Rifiuta	거부
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0}이(가) 네트워크 참여를 요청합니다: 그 PC에 코드 {1}이(가) 보입니까?
+Accetta	수락
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	네트워크 참여를 요청했습니다: 주 스테이션에서 코드 {0}을(를) 확인하고 수락을 누르세요
+Non collegato: {0}. Si continua a registrare qui	연결 안 됨: {0}. 여기서 계속 기록합니다
+Chiedi di nuovo	다시 요청
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	주 스테이션이 둘입니다: 이 스테이션의 연결이 끊긴 동안 {0}이(가) 주 스테이션이 되었습니다{1}
 un'altra	다른 스테이션
  alle {0}	 ({0})
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	{1} UTC에 {0}(으)로 시계 확인: 오차 {2}초
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	주의: {0}(서버 {1}). QSO 시각이 틀리게 됩니다: PC 시각을 동기화하세요.
 Orologio a posto: scarto {0} s ({1})	시계 정상: 오차 {0}초({1})
-Importa {0}	{0} 가져오기
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	파일에 {0}이(가) 있으며, 이 로그에는 {1}.\n\n다른 운용자의 것으로 들어가며 중복, 점수, EDI 파일을 따로 가집니다. 그런 다음 그룹 운용자에서 로케이터와 정보를 채우세요.
-{0} QSO di {1}	{1}의 QSO {0}개
-c'è	없습니다
-ci sono	없습니다
-Aggiungi e importa	추가하고 가져오기
 loc	로케이터
 Split: radio non collegata	스플릿: 무선기 연결 안 됨
 Split: non durante la trasmissione	스플릿: 송신 중에는 할 수 없습니다
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	추천: {0}° · 교신할 국 {1}
 Consiglio: {0}°	추천: {0}°
 Rotore → {0}° (automatico)	로테이터 → {0}°(자동)
 Direzione sconosciuta: serve il locatore	방향을 알 수 없음: 로케이터가 필요합니다
-Rotore fermo	로테이터 멈춤
-Rotori fermi	로테이터 모두 멈춤
+STOP ai rotori…	로테이터 모두 STOP…
+STOP al rotore…	로테이터 STOP…
+fermo	멈춤
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP을 보냈지만 위치를 알려 주지 않습니다: 멈췄는지 확인하세요
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP이 전달되지 않음({0}). 다시 시도합니다. 아직 돌고 있으면 컨트롤러의 전원을 끊으세요
+gira ancora dopo lo STOP, lo ripeto	STOP 뒤에도 아직 돌고 있어 다시 보냅니다
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	STOP을 세 번 보냈는데도 아직 돌고 있음: 컨트롤러의 전원을 끊으세요
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP이 끝내 전달되지 않음({0}): 안테나를 확인하고, 돌고 있으면 컨트롤러의 전원을 끊으세요
 In trasmissione: l'accordatore non si tocca	송신 중: 안테나 튜너를 조작할 수 없습니다
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL 서버 0.6.3: 튜닝 때문에 몇 분 동안 송신이 막힐 수 있습니다(무선기 앞에 있는 사람이 우선). 서버를 0.6.4로 업데이트하세요
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK를 쓸 수 없습니다(선 또는 포트 사용 불가): 설정 › 무선기를 확인하거나 AFSK를 고르세요
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	네트워크 Icom: 무선기 IP 주소가 없습니다(설정 › 무선기)
 Radio non collegata: {0} (ritento)	무선기 연결 안 됨: {0}(다시 시도)
 WinKeyer pronto	WinKeyer 준비됨
+WinKeyer: {0} (ritento)	WinKeyer: {0}(다시 시도 중)
 lettera per lettera	한 글자씩
 Keyer CW: {0}	CW 키어: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0}(다음 송신 때 다시 시도합니다)
+non aperta: {0}	열리지 않음: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT 포트를 Hamlib이 열고 있습니다: 같은 포트에서 DTR/RTS를 쓰려면 내부 브리지를 켜세요.
+{0} (riprovo alla prossima trasmissione)	{0}(다음 송신 때 다시 시도합니다)
 Nessuna radio (Impostazioni › Radio)	무선기 없음(설정 › 무선기)
 {0} · collegamento…	{0} · 연결 중…
 {0} · errore: {1}	{0} · 오류: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW 키어가 설정되지
 il keyer CW non è pronto (Impostazioni › Radio)	CW 키어가 준비되지 않았습니다(설정 › 무선기)
 In fonia i tasti F suonano i messaggi registrati	음성 모드에서는 F 키가 녹음된 메시지를 재생합니다
 Trasmissione: {0}	송신: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	메시지가 나가지 않음: PTT가 준비되지 않았습니다(설정 › 무선기)
+il PTT non è pronto	PTT가 준비되지 않았습니다
 Messaggio non partito: la radio non è collegata	메시지가 나가지 않음: 무선기가 연결되어 있지 않습니다
 il keyer CW non ha trasmesso	CW 키어가 송신하지 않았습니다
 il keyer FSK non ha trasmesso	FSK 키어가 송신하지 않았습니다
 RTTY in FSK non attivo	FSK 방식 RTTY가 켜져 있지 않음
 libreria RTTY non trovata	RTTY 라이브러리를 찾을 수 없음
+il PTT non è pronto (Impostazioni › Radio)	PTT가 준비되지 않았습니다(설정 › 무선기)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: 송신 중입니다. 끝날 때까지 기다리거나 Esc로 멈추세요
 TUNE: la radio remota ora non può trasmettere	TUNE: 원격 무선기가 지금은 송신할 수 없습니다
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: CW 키어(DTR/RTS, WinKeyer, 오디오) 또는 CAT로 연결된 무선기가 필요합니다
 {0} in coda ({1})	{0} 대기열에 추가({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW 디코더: {0} — 다시
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW 디코더를 쓸 수 없습니다: {0}(설정 › 무선기에서 오디오 입력을 확인하세요)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 동조됨: 마크 {0} Hz, 스페이스 {1} Hz
 RTTY non disponibile: {0}	RTTY를 쓸 수 없습니다: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: 다른 PC({0})에서 온 QSO라서 기록하지 않았습니다. 내 WSJT-X가 그 PC에서 실행 중이면 설정 › 네트워크에서 «다른 PC에서»를 켜세요
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 연결 안 됨: UDP 포트 {0}을(를) 다른 프로그램(JTAlert, GridTracker, 다른 로거 또는 아직 열려 있는 YA-CONTEST)이 독점하고 있습니다. 그 프로그램을 닫거나, WSJT-X와 여기(설정 › 네트워크)에서 멀티캐스트 주소 224.0.0.1을 쓰면 모두 받을 수 있습니다.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: 이메일, 비밀번호, 콜사인 또는 API 키가 없습니다(설정 › 네트워크)
 Registrato da {0}: {1}	{0}이(가) 기록: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	클러스터가 연결되지 않아 보�
 Al cluster: {0}	클러스터로: {0}
 Scrivi il nominativo da segnalare	스폿할 콜사인을 입력하세요
 Spot inviato: {0}	스폿 보냄: {0}
+{0} delle {1}	{0}({1})
 Multi-op: regole «{0}»	멀티 오퍼레이터: 규칙 «{0}»
 Multi-op non avviato: {0}	멀티 오퍼레이터를 시작하지 못했습니다: {0}
 Automatica (dal contest e dalla categoria)	자동(콘테스트와 부문에 따라)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	주파수가 비콘 구간에 있습니�
 la frequenza della radio col transverter è impossibile	트랜스버터를 쓸 때 무선기 주파수가 불가능한 값입니다
 fermata dall'amplificatore	앰프가 중지시킴
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW 키보드: CW 키어 없음(설정 › 무선기)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW 키보드: PTT가 준비되지 않았습니다(설정 › 무선기)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ 로그북: API 키가 거부되어 전송을 멈췄습니다({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(일부 데이터만: QRZ XML 구독 필요)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: Club Log의 로그 콜사인 {0}(으)로 보낼 QSO가 없습니다. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	내보낼 QSO가 없습니다
 Cartella per i file EDI (uno per banda)	EDI 파일 폴더(밴드별 파일 1개)
 Scritti {0} file EDI{1} in {2}	{2}에 EDI 파일 {0}개를 썼습니다{1}
  di {0} operatori	 (운용자 {0}명)
+; tenuti i tuoi: {0}	; 직접 고친 파일은 그대로 둠: {0}
 Testo	텍스트
 Esportazione non riuscita: {0}	내보내기 실패: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	신고 점수({0}): {1}   QSO {2}, 점수 {3}, 멀티플라이어 {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	진단 파일 저장됨: {0}
 File di diagnosi non creato: {0}	진단 파일을 만들지 못했습니다: {0}
 Salva {0}	{0} 저장
 Salvato {0}	{0} 저장됨
-Importa log Cabrillo, ADIF o EDI nel contest aperto	열린 콘테스트에 Cabrillo, ADIF 또는 EDI 로그 가져오기
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	QSO {0}개를 가져왔습니다({1}개는 이미 있음)
- e {0} QTC ({1} già presenti)	 및 QTC {0}개({1}개는 이미 있음)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · QTC {0}개 제외: 이 콘테스트에는 QTC가 없습니다
-Importazione non riuscita: {0}	가져오기 실패: {0}
 Importa macro N1MM (.mc)	N1MM 매크로 가져오기(.mc)
 Macro N1MM	N1MM 매크로
 Macro non lette: {0}	매크로를 읽지 못했습니다: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	다시 계산
 Non riesco a calcolare le categorie di questo log.	이 로그의 부문을 계산할 수 없습니다.
 Log	로그
-importazione di {0} QSO	QSO {0}개 가져오기
+importazione di {0} QSO{1}	QSO {0}개{1} 가져오기
+ e {0} QTC	 및 QTC {0}개
 inserimento di {0}	{0} 입력
 modifica di {0}	{0} 수정
 cancellazione di {0}	{0} 삭제
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	허용 밴드 밖
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: 앰프가 대기 상태가 되고 앰프 없이 송신합니다(PTT 전에 프로그램이 확인을 기다림). 송신 중에는 절대 명령을 보내지 않습니다.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	허용 밴드로 돌아오면 OPER 복귀(프로그램이 STBY로 바꿨고 경보가 없을 때만)
 Avvisa quando la banda non è del contest aperto (solo avviso)	열린 콘테스트의 밴드가 아니면 경고(경고만)
+Pannello SPE Expert	SPE Expert 패널
+Pannello con comandi e strumenti dell'Expert	Expert의 조작 버튼과 계기가 있는 패널
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	설정 › SPE Expert 패널 메뉴, 또는 아래쪽 앰프 상태를 오른쪽 클릭해서 엽니다. SPE Expert 전용입니다.
 Rotore	로테이터
 Rotori d'antenna…	안테나 로테이터…
 Rotori	로테이터
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF 모듈 연결
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF(ON4KST 채팅, 항공기 산란)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	이 컴퓨터에서만(127.0.0.1:12071). VHF 모듈은 이 상자가 켜져 있을 때만 시작됩니다.
 Ricevi decodifiche e QSO	디코딩과 QSO 받기
+Da un altro PC	다른 PC에서
+Accetta anche WSJT-X che gira su un altro computer	다른 컴퓨터에서 실행 중인 WSJT-X도 받음
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	꺼짐: 이 PC의 프로그램만 인정하므로 다른 스테이션의 QSO가 두 번 들어가지 않습니다. 내 WSJT-X가 이 PC가 아닌 다른 PC에 있으면 켜세요.
 Porta UDP	UDP 포트
 Indirizzo multicast	멀티캐스트 주소
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	선택 사항, 예: 224.0.0.1. WSJT-X에도 같은 것을 설정하세요(Settings › Reporting › UDP Server). JTAlert나 GridTracker도 WSJT-X에서 받을 때 필요합니다.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	내려받고 프로그램을 �
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	콘테스트 중에는 하지 않습니다. 선택하지 않으면 프로그램이 알리고 어떻게 할지 묻습니다.
 Questa installazione	이 설치본
 Backup	백업
+Sfoglia…	찾아보기…
+Cartella per le copie di sicurezza del log	로그 백업 사본 폴더
 Cartella di copia (anche cloud)	복사 폴더(클라우드도 가능)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	예: OneDrive나 Dropbox 폴더, 또는 USB 메모리. QSO 10개마다, 그리고 10분마다 이름에 날짜와 시각을 넣어 복사합니다: 로그마다 최근 5개가 남습니다.
 Senza cartella	폴더가 없으면
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	기록된 모든 QSO를 QLog 로그
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	새 QSO만: YA-CONTEST에서 한 수정과 삭제는 QLog에 전달되지 않습니다. 로그 전체는 파일 › 로그 전체를 QLog로 보내기(이미 있는 QSO는 건너뜀).
 Metodo	방식
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	데이터베이스: qlog.db에 직접 씁니다(추가만 하고 QLog의 줄은 절대 바꾸지 않음). QLog이 열려 있으면 새 QSO는 QLog이 표를 다시 읽을 때(필터 변경 또는 재시작)에야 나타납니다: QLog은 다른 프로그램이 쓴 것을 스스로 알아채지 못합니다. UDP: QLog이 열려 있을 때 더 안전하며, QLog이 WSJT-X의 QSO처럼 기록합니다.
-Sfoglia…	찾아보기…
 qlog.db di QLog	QLog의 qlog.db
 File qlog.db	qlog.db 파일
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	비움 = QLog의 기본 파일(Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db, Linux: ~/.local/share/hamradio/QLog/qlog.db, macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	주 스테이션 주소
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	보조 스테이션만: 주 PC의 IP나 이름(예: 192.168.1.10).
 Porta TCP	TCP 포트
 Parola segreta	암호 단어
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	모든 스테이션에서 같아야 합니다: 모르는 사람은 QSO를 보낼 수 없습니다.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	주 스테이션이 스스로 만들어 수락한 PC에 전달합니다: 직접 입력할 필요가 없습니다. 이전 버전을 쓰는 PC에서만 손으로 입력합니다. 이 단어를 모르면 QSO를 보낼 수 없습니다.
+PC di fiducia	신뢰하는 PC
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	이미 네트워크에 참여한 PC: 각자의 키로 알아봅니다. 주 스테이션에서 «빼기»를 누르면 암호 단어도 바뀝니다. 나머지 신뢰하는 PC는 새 단어를 자동으로 받습니다.
  Per {0} con la categoria «{1}»: {2}.	 {0}, 부문 «{1}»의 경우: {2}.
 Regole di trasmissione	송신 규칙
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	자동 = 열린 콘테스트의 규정과 부문에 따름(멀티 싱글, 멀티 투, 멀티 멀티).{0} 다른 항목은 특정 규칙을 강제합니다.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	S&P 버전 제거
 In S&P il tasto torna a mandare il messaggio di RUN	S&P에서 이 키가 다시 RUN 메시지를 보냅니다
 Sì (Invio)	예(Enter)
 No (Esc)	아니요(Esc)
-Importa un file EDI	EDI 파일 가져오기
-contest senza nome	이름 없는 콘테스트
-QSO nuovi: {0}   Già nel log: {1}	새 QSO: {0}   이미 로그에 있음: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	이미 로그에 있음 = 같은 국, 같은 밴드, {0}분 이내. 로그의 QSO는 바뀌지 않습니다.{1}
- Righe ERROR lasciate fuori: {0}.	 제외한 ERROR 줄: {0}.
-Unisci {0} QSO	QSO {0}개 합치기
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{1}에서 QSO {0}개를 가져왔습니다. «마지막 변경 취소»로 모두 한꺼번에 없앨 수 있습니다
+File EDI cambiato a mano	직접 고친 EDI 파일
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	YA-CONTEST가 쓴 뒤에 이 파일이 변경되었습니다:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«내 것 유지»: 나중에 로그를 고쳐도 파일은 그대로 남습니다. «다시 쓰기»: 로그에서 새로 만들며, 파일에서 직접 고친 내용은 사라집니다.
+Tieni il mio	내 것 유지
+Riscrivi	다시 쓰기
 Log EDI per l'invio	제출용 EDI 로그
 Cambia cartella…	폴더 변경…
 Cartella per i log EDI (uno per banda)	EDI 로그 폴더(밴드별 파일 1개)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	알림(클릭 = 로그에서 QSO 
 Log EDI per l'invio — {0}	제출용 EDI 로그 — {0}
 Nessun QSO nel log: non c'è niente da inviare.	로그에 QSO가 없습니다: 보낼 것이 없습니다.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	운용자 {1}명의 EDI 파일 {0}개를 각자의 콜사인으로 쓰고 보고서도 각각 썼습니다: 각자 자기 파일을 보내세요. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	EDI 파일 {0}개({1})와 보고서 {2}을(를) 썼습니다. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	EDI 파일 {0}개{1}와 보고서 {2}을(를) 썼습니다. 
 Nessun problema trovato: pronti per l'invio.	문제 없음: 보낼 준비가 되었습니다.
 {0} errori e {1} avvisi da guardare prima dell'invio.	보내기 전에 살펴볼 오류 {0}개, 경고 {1}개.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\n직접 고쳐서 그대로 둔 파일: {0}. 검사는 그 파일이 아니라 로그를 대상으로 합니다. «다시 검사하고 다시 쓰기»를 누르면 다시 묻습니다.
 Scrittura in {0} non riuscita: {1}	{0}에 쓰기 실패: {1}
 File di:	파일 대상:
 , 1 errore	, 오류 1개
@@ -1569,6 +1602,9 @@ Entro il	마감
 {0} — {1} errori, {2} avvisi	{0} — 오류 {1}개, 경고 {2}개
 Tutte le bande	모든 밴드
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	클릭: 로그에서 QSO 선택(편집하려면 로그에서 더블 클릭)
+Errore imprevisto	예기치 않은 오류
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	예기치 않은 오류: 송신을 중지했으며 프로그램은 계속 실행됩니다.\n\n{0}\n\n자세한 내용은 오류 기록에 있습니다: 도움말 › 진단 폴더 열기.
+Errore imprevisto: {0}	예기치 않은 오류: {0}
 Operatori, ognuno col suo nominativo — {0}	운용자, 각자 자기 콜사인 — {0}
 Prima di cominciare in gruppo:\n{0}	그룹으로 시작하기 전에:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	운용자마다 중복, 점수, EDI 파일을 따로 가집니다. 로케이터와 와트를 비워 두면 로그 소유자와 같습니다.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	내 신호가 들리는 곳(RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	클러스터가 연결되지 않았습니다: 설정 › 네트워크에서 RBN 스폿이 있는 노드를 고르세요.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	최근 15분 동안 당신을 수신한 스키머가 없습니다. CW나 RTTY로 CQ를 내고 노드가 RBN 스폿을 보내는지 확인하세요.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	최근 15분 동안 당신을 수신한 스키머와 신호 세기 중앙값입니다. 막대는 최근 3시간입니다. 스키머는 같은 스폿을 약 10분마다 한 번만 반복합니다.
+Importa nel log aperto	열린 로그로 가져오기
+Nominativo: {0}	콜사인: {0}
+non scritto nel file	파일에 적혀 있지 않음
+Date: {0}	날짜: {0}
+QSO nuovi: {0}   Già nel log: {1}	새 QSO: {0}   이미 로그에 있음: {1}
+QTC nuovi: {0}   Già nel log: {1}	새 QTC: {0}   이미 로그에 있음: {1}
+Righe ERROR lasciate fuori: {0}.	제외한 ERROR 줄: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	{0}에 들어갑니다. 먼저 원본 옆에 로그 사본을 만듭니다. 나중에 «마지막 변경 취소»로 모두 한꺼번에 없앨 수 있습니다.
+Importa {0} QSO e {1} QTC	QSO {0}개와 QTC {1}개 가져오기
+Importa {0} QSO	QSO {0}개 가져오기
+Importa log Cabrillo, ADIF o EDI nel contest aperto	열린 콘테스트에 Cabrillo, ADIF 또는 EDI 로그 가져오기
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	QSO {0}개{1}를 가져왔습니다. «마지막 변경 취소»로 모두 한꺼번에 없앨 수 있습니다{2}
+; copia del log di prima: {0}	; 이전 로그의 사본: {0}
+Importazione non riuscita: {0}	가져오기 실패: {0}
 QSO incompleto — {0}	미완성 QSO — {0}
 Salvalo lo stesso (S)	그래도 저장(S)
 Non salvarlo (N)	저장하지 않음(N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	확인할 메시지가 {0}개 있습니다.
 Non chiedermelo più	다시 묻지 않기
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	이 로그에는 백업 사본이 없습니다: USB 메모리, 네트워크 또는 클라우드의 폴더를 고르세요
 Scegli la cartella…	폴더 선택…
-Cartella per le copie di sicurezza del log	로그 백업 사본 폴더
 Copie di sicurezza del log in {0}	로그 백업 사본 위치: {0}
 paese sconosciuto	알 수 없는 국가
 {0} è di… (ora: {1})	{0}의 국가는…(지금: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	운용자 {0}: QSO {1}, {2}점{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	이 로그에는 콜사인이 하나뿐입니다: 운용자는 이 콘테스트의 정보와 부문에 적습니다
 Nominativo non corretto nei QSO già fatti: {0}	이미 한 QSO의 콜사인을 고치지 못함: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0}은(는) 이미 그룹 운용자입니다: 이 로그의 소유자는 그대로 {1}입니다. 운용을 맡기려면 운용자를 쓰세요
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	다른 스테이션에서 콜사인을 고쳤습니다: {0}. 여기에도 적용됩니다
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	{0}의 QSO, 이 로그에 {1}: 그대로 그 운용자의 것으로 남습니다. 그룹 운용자에서 로케이터와 정보를 채우세요
 è dichiarato	등록되어 있지 않음
 sono dichiarati	등록되어 있지 않음
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT가 풀리지 않음: 무선기를 확
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	프로그램이 수신으로 돌아가라고 요청했지만 확인을 받지 못해 1초마다 다시 시도합니다. Esc로 바로 다시 시도
 lettura|{0}	읽기|{0}
 Log già aperto	이미 열린 로그
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	로그 {0}이(가) 이 PC나 네트워크의 다른 PC에 있는 다른 YA-CONTEST에서 이미 열려 있습니다.\n\n여기서는 읽기 전용으로 열립니다: 보고 내보낼 수는 있지만 QSO를 기록, 편집, 삭제할 수는 없습니다. 그래야 일련번호가 겹치지 않고 아무것도 잃지 않습니다.\n\n여기서 쓰려면 다른 YA-CONTEST를 닫고 위쪽 빨간 띠의 «로그 다시 읽기»를 누르세요.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	로그 {0}이(가) 이 PC나 네트워크의 다른 PC에 있는 다른 YA-CONTEST에서 이미 열려 있습니다.\n\n여기서는 읽기 전용으로 열립니다: 보고 내보낼 수는 있지만 QSO를 기록, 편집, 삭제할 수는 없습니다. 그래야 일련번호가 겹치지 않고 아무것도 잃지 않습니다.\n\n여기서 쓰려면 다른 YA-CONTEST를 닫고 위쪽 빨간 띠의 «로그 다시 읽기»를 누르세요.\n\n여기서 바꾼 설정도 저장되지 않습니다.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	읽기 전용: 이 로그는 다른 YA-CONTEST에서 열려 있어 여기서는 기록하거나 편집할 수 없습니다
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	읽기 전용 — 이 로그는 다른 YA-CONTEST에서 열려 있습니다: 여기서는 아무것도 기록하거나 편집하지 않습니다
 Rileggi il log	로그 다시 읽기
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	주파수가 바뀜: 자동 CQ를 중�
 Nessuna frequenza di CQ: la memorizza F1	CQ 주파수 없음: F1이 기억합니다
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ {0}와(과)의 QSO가 완성되었지만 기록되지 않았습니다: 기록하거나, 버리려면 명령을 다시 하세요
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ 자동 CQ가 호출 주파수 {0} 근처입니다: 가능한 한 빨리 옮기세요
+Pannello SPE Expert…	SPE Expert 패널…
 In attesa:	대기 중:
 Clic: nel campo adesso · tasto destro: via dall'attesa	클릭: 지금 입력란에 넣기 · 오른쪽 클릭: 대기에서 빼기
 Scrivi il nominativo da mettere in attesa, poi Alt+A	대기에 둘 콜사인을 입력한 뒤 Alt+A를 누르세요
@@ -1783,8 +1835,25 @@ Log di un'altra data	다른 날짜의 로그
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	열린 로그는 {0}입니다: QSO {1}개, 마지막 {2}.{3}\n\n지금이 다른 대회라면 파일 › 새 콘테스트로 새 로그를 여세요: 그러지 않으면 그때의 국이 중복으로 나오고 번호가 이어집니다.
  Una tappa nuova di {0} {1}.	 {0}의 새 회차가 {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\n«이 콘테스트의 정보와 부문» 창의 «여러 회차 콘테스트» 항목에서 끌 수 있습니다.
+⚠ Impostazioni non salvate: {0}	⚠ 설정이 저장되지 않음: {0}
+Impostazioni non lette	설정을 읽지 못함
+Nessun log aperto: riaprilo da File › Apri log	열린 로그 없음: 파일 › 로그 열기에서 다시 여세요
+Il log di prima è tornato	이전 로그를 다시 찾았습니다
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	찾을 수 없었던 로그가 이제 있습니다:\n{0}\n\n지금 열지 않아도 그대로 남아 있습니다: 파일 › 로그 열기.
+Apri quel log	그 로그 열기
+Log non trovato	로그를 찾을 수 없음
+Il log dell'ultima volta non si trova:	지난번 로그를 찾을 수 없습니다:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	USB 메모리, 네트워크 디스크 또는 클라우드가 아직 준비되지 않았을 수 있습니다. 고를 때까지 아무 로그도 열지 않으며, 이 로그는 잊지 않습니다.
+Ancora non si trova.	아직 찾을 수 없습니다.
+Riprova	다시 시도
+Scegli il log	로그 선택
+Comincia un log nuovo	새 로그 시작
+Chiudere YA-CONTEST?	YA-CONTEST를 닫을까요?
+Chiudi (C)	닫기(C)
+Resta (R)	계속 사용(R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	이 스테이션이 쓰지 않는 밴드 숨기기: {0} — 변경
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF 콘테스트에서 VHF 모듈 자동 열기: {0} — 변경
+Aggiungila	추가
 Nascondi	숨기기
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	QSO 없이 지난 분: 두 QSO 사이의 휴식은 규정의 최소 길이에 이르러야만 유효합니다. Ctrl+O: 운용 시간
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	내 부문의 규칙: 언제부터 밴드를 바꿀 수 있는지, 그리고 시계 기준 이 1시간에 이미 바꾼 횟수. Ctrl+O: 자세히
@@ -1926,7 +1995,8 @@ Molt./Bonus	멀티/보너스
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	무선기의 수신 필터. 클릭 또는 Ctrl+Shift+F: 좁게 / 넓게(폭은 설정 › 무선기, 키어, 오디오)
 Riduzione del rumore in SSB	SSB 잡음 감소
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	잡음을 줄인 오디오를 들으려면 무선기의 오디오 출력이 아니라 PC에 연결된 헤드폰이나 스피커(설정 › 무선기, 키어, 오디오 › 오디오에서 고른 출력)로 들으세요: 무선기의 스피커와 헤드폰 단자는 잡음이 그대로인 원래 오디오를 계속 냅니다.\n\n수십 밀리초 어긋난 두 오디오가 함께 들리지 않도록 무선기의 볼륨을 낮추세요(또는 무선기에서 헤드폰을 빼세요).\n\n신경망은 SSB, AM, FM에서만 동작합니다. CW, RTTY, 디지털에서는 오디오가 그대로 통과합니다. 아주 약한 신호(신호 대 잡음비 약 5 dB 미만)에서는 목소리 일부도 지워집니다: 혼합을 낮추거나 끄세요(Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	클릭: OPER/STBY · Ctrl+클릭: 경보 리셋
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	클릭: OPER/STBY · Ctrl+클릭: 경보 리셋{0}
+ · tasto destro: pannello	 · 오른쪽 클릭: 패널
 {0}: tolti i nominativi in attesa	{0}: 대기 중인 콜사인을 지웠습니다
 Verifica del regolamento	규정 검사
 Verifica non riuscita: {0}	검사 실패: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	이 콘테스트에는 멀티플라이어�
 {0}: nessuno ancora	{0}: 아직 없음
 {0}: {1} collegati	{0}: {1}개 교신
 Totale	합계
+Mostra	보기
+Copia	복사
+Togli	빼기
+Nessuno	없음
 tutti	모두
 Postazione	스테이션
 Frequenza	주파수
@@ -2087,6 +2161,7 @@ Passa nominativo	콜사인 넘기기
 Postazioni in rete	네트워크의 스테이션
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	입력란의 콜사인과 주파수를 선택한 스테이션에 보냅니다: 그쪽은 여기와 자기 밴드맵에서 볼 수 있습니다
 Invia	보내기
+A:	받는 곳:
 Compare da sola quando arriva un messaggio	메시지가 오면 자동으로 나타남
 Multi-operatore spento (Impostazioni › Rete)	멀티 오퍼레이터 꺼짐(설정 › 네트워크)
 Nessun'altra postazione collegata	연결된 다른 스테이션 없음
@@ -2106,6 +2181,7 @@ superate di {0}	{0} 초과
 senza pause finiscono alle {0} UTC	휴식 없이 하면 {0} UTC에 끝남
 bastano fino alla fine	끝까지 충분함
 Pausa in corso	휴식 중
+oltre le {0} pause ammesse	허용된 휴식 {0}회 초과
 già valida	이미 유효
 valida alle {0} UTC	{0} UTC에 유효
 Pause valide	유효 휴식
@@ -2425,7 +2501,6 @@ Barre	막대
 Cumulato	누계
 Confronta con	비교 대상
 Altro file…	다른 파일…
-Togli	빼기
 Obiettivo	목표
 Per banda	밴드별
 Per modo	모드별
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	안테나가 그쪽으로 움직였습니
 Bene: il rotore è a posto.	좋습니다: 로테이터가 정상입니다.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	방향이 뒤바뀌었습니다: 모터 배선이나 컨트롤러 설정을 확인하고 다시 시험하세요. 그때까지 PC로 제어하지 마세요: 금지 구간으로 들어갈 수 있습니다.
 STOP	STOP
+Rotore fermo	로테이터 멈춤
 YA-ROT su questo PC (UDP)	이 PC의 YA-ROT(UDP)
 YA-ROT server in rete (rotctld)	네트워크의 YA-ROT 서버(rotctld)
 Stazione remota (IP-TRX-CTRL)	원격 국(IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator(UDP)
 Formato N1MM (UDP)	N1MM 형식(UDP)
 di serie	기본
 rosso	빨강
+arancio	주황
 giallo	노랑
 verde	초록
+celeste	하늘색
+blu	파랑
 viola	보라
+rosa	분홍
 solo se fuori dal fascio	빔 밖일 때만
 Rotori d'antenna	안테나 로테이터
 Opzioni	옵션
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0}/{1}…
 {0} rifiutati ({1})	{0}개 거부됨({1})
 fermato: {0}, {1} non inviati	중지됨: {0}, {1}개 보내지 않음
 blu notte	밤하늘 파랑
+\n\nIl file rovinato è stato messo da parte: {0}	\n\n손상된 파일은 따로 보관했습니다: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	설정 파일이 손상되어 읽을 수 없습니다. 마지막으로 정상 시작했을 때의 설정을 되살렸습니다: 그 뒤에 바꾼 것이 있으면 다시 확인하세요. 로그는 건드리지 않았습니다.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	설정 파일이 손상되어 읽을 수 없습니다: 기본 설정으로 다시 시작합니다. 로그는 건드리지 않았습니다: 파일 › 로그 열기에서 다시 여세요.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	다른 프로그램(백신, 클라우드 복사)이 설정 파일을 사용 중입니다: 읽지도 건드리지도 않았습니다. 지금은 마지막으로 정상 시작했을 때의 설정을 쓰며, 바꾼 내용은 저장되지 않습니다. YA-CONTEST를 닫고 잠시 뒤 다시 여세요.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	다른 프로그램(백신, 클라우드 복사)이 설정 파일을 사용 중입니다: 읽지도 건드리지도 않았습니다. 지금은 기본 설정을 쓰며, 바꾼 내용은 저장되지 않습니다. YA-CONTEST를 닫고 잠시 뒤 다시 여세요.
 Scambio	교환 정보
 Mio call	내 콜
 Suo call	상대 콜
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	모두 정상입니다: 시작할 수 있습니�
 Resta una cosa da controllare.	확인할 것이 하나 남았습니다.
 Restano {0} cose da controllare.	확인할 것이 {0}개 남았습니다.
 Vai al passo	단계로 이동
+ (saltato)	 (건너뜀)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	같은 항목을 언제든 설정 메뉴에서 바꿀 수 있습니다. 이 안내는 도움말 › 이 버전의 새 옵션에서 다시 열립니다.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	남은 것이 있어도 운용할 수 있습니다: 이 설정은 언제든 설정 메뉴에서 바꿀 수 있고, 이 안내는 도움말 › 설정 점검 안내에서 다시 열립니다.
 Per cominciare: File › Nuovo contest.	시작하려면: 파일 › 새 콘테스트.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU 튜닝: 키를 누른 뒤 Expert가 무선기의 반송파를 기다립니다
+Cambia	변경
+Passa all'antenna successiva della banda	그 밴드의 다음 안테나로 전환
+Ingresso	입력
+Passa all'altro ingresso (1 o 2)	다른 입력(1 또는 2)으로 전환
+Bassa	낮음
+Media	중간
+Alta	높음
+Luce del display	디스플레이 조명
+Accesa	켜짐
+Spenta	꺼짐
+Potenza d'uscita	출력 전력
+ROS d'antenna	안테나 SWR
+ROS prima dell'ATU	ATU 앞 SWR
+Tensione	전압
+Corrente	전류
+Dissipatore sopra	위쪽 방열판
+Dissipatore sotto	아래쪽 방열판
+Combinatore	컴바이너
+Accendi…	켜기…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	USB 케이블로 PC에서 전원 켜기: 실제 앰프로 시험한 적이 없습니다
+Spegni…	끄기…
+Spegne l'amplificatore (chiede conferma)	앰프를 끕니다(확인을 요청함)
+Spegnere l'Expert?	Expert를 끌까요?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	앰프가 꺼집니다. 다시 켜려면 앰프의 전원 스위치를 쓰거나, USB 케이블로 «켜기…»를 써야 합니다(실제 앰프로 시험한 적이 없음).
+Spegni	끄기
+{0}: annullato	{0}: 취소됨
+{0}: fatto	{0}: 완료
+Accendere l'Expert dal PC?	PC에서 Expert를 켤까요?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	PC에서 전원을 켜는 기능은 실제 앰프로 직접 시험한 적이 없습니다: 이 순서는 2K-FA에서 동작하는 것을 본 아마추어 무선사(M9XDT)의 메모에서 가져왔습니다.\n\n• PC와 앰프 사이의 USB 케이블로만 됩니다: 네트워크나 RS-232로는 안 됩니다.\n• 구형 Expert 1K-FA(OFF 버튼이 더 이상 반응하지 않을 수 있음)와 Taurus 1.0K에서는 쓰지 마세요.\n• {0}이(가) 앰프의 포트인지 확인하세요: 무선기의 포트라면 같은 펄스 때문에 무선기가 송신할 수 있습니다.\n• 펄스는 한 번만 나갑니다. 앰프가 응답하지 않으면 다시 시도하기 전에 켜졌는지 확인하세요.
+Accensione	전원 켜기
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · ATU 없음
+amplificatore non collegato	앰프 연결 안 됨
+amplificatore non avviato	앰프가 시작되지 않음
+è già acceso	이미 켜져 있음
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	이 중 50 MHz 이상 밴드를 쓰는 콘테스트에서 VHF 모듈(ON4KST 채팅, 항공기) 자동으로 열기
 Va bene	확인
 Bande di questa postazione	이 스테이션의 밴드
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	내려받은 파일이 일치하지 
 Estraggo il pacchetto…	패키지 압축 푸는 중…
 nel pacchetto manca YA-CONTEST.app	패키지에 YA-CONTEST.app이 없습니다
 un'altra installazione è in corso	다른 설치가 진행 중입니다
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	먼저 이전 버전으로 되돌려야 합니다: 프로그램을 닫고 그 폴더의 {0}을(를) 실행하세요
 nel pacchetto manca {0}	패키지에 {0}이(가) 없습니다
 nome non ammesso nel pacchetto: {0}	패키지에서 허용되지 않는 이름: {0}
 il percorso della cartella del programma è troppo lungo	프로그램 폴더의 경로가 너무 깁니다
 nella cartella è preparata un'altra versione	폴더에 다른 버전이 준비되어 있습니다
 interrotto	중단됨
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NO  네트워크: {0}
 ESITO: aggiornamento riuscito	결과: 업데이트 성공
 ESITO: aggiornamento non riuscito (codice {0})	결과: 업데이트 실패(코드 {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	설치가 도중에 중단되어 이전 버전으로 돌아감
 alcuni file sono della versione nuova e altri della vecchia	일부 파일은 새 버전, 나머지는 이전 버전임
 hai rimesso la versione di prima	직접 이전 버전으로 되돌림
+la versione nuova non si è aperta, è tornata quella di prima	새 버전이 열리지 않아 이전 버전으로 돌아갔습니다
 il setup non è arrivato in fondo (codice {0})	설치 프로그램이 끝까지 진행되지 않음(코드 {0})
 errore {0} del gestore dei pacchetti	패키지 관리자 오류 {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	최대 밴드{0} 변경:
  per trasmettitore	 (송신기별)
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: 첫 QSO부터 최대 {1}분, 이후 {2}분 휴식. 다른 밴드에서 QSO를 하면 세션이 종료됩니다
 Limiti provvisori: da confermare sul regolamento ufficiale	임시 제한: 공식 규정으로 확인해야 함
-oltre le {0} pause ammesse	허용된 휴식 {0}회 초과
 troppo corta (meno di {0} minuti)	너무 짧음({0}분 미만)
 inizio	시작
 prima del primo QSO	첫 QSO 전
@@ -3131,10 +3253,13 @@ la riga	줄
 le righe	줄
 con {0} restano {1} QTC su {2}	{0}와(과)는 QTC {2}개 중 {1}개 남음
 una stazione non scritta	입력하지 않은 국
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1줄 받음{0}: 저장할까요, 삭제할까요?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0}줄 받음{1}: 저장할까요, 삭제할까요?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	{1}에서 {0}줄 중 1줄 받음: 저장할까요, 삭제할까요?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{2}에서 {1}줄 중 {0}줄 받음: 저장할까요, 삭제할까요?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	{0}에서 1줄 받음: 저장할까요, 삭제할까요?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{1}에서 {0}줄 받음: 저장할까요, 삭제할까요?
 \nNessuna riga è completa: non c'è niente da salvare.	\n완성된 줄이 없습니다: 저장할 것이 없습니다.
-\nSalvando, rest{0} fuori: {1}.	\n저장하면 제외됨({0}): {1}.
+\nSalvando, resta fuori: {0}.	\n저장하면 제외되는 줄: {0}.
+\nSalvando, restano fuori: {0}.	\n저장하면 제외되는 줄: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\n저장하려면 먼저 «콜사인» 입력란에 국을 쓰세요.
 mie eccezioni	내 예외
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	규칙상 송신이 금지된 동안 기록됨: 밴드 변경을 확인하세요
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	{1} m의 의무 휴식 
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	싱글 오퍼레이터: 같은 분에 두 밴드를 오간 QSO {0}개, 두 밴드에서 동시에 송신한 것처럼 보입니다(예: {1}). 싱글 오퍼레이터는 언제든 밴드를 바꿀 수 있지만 한 번에 한 밴드만 쓸 수 있습니다.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	같은 1분 안에 두 밴드를 번갈아 사용: 싱글 오퍼레이터는 한 번에 한 밴드에서만 송신합니다
 Regola dei {0} minuti	{0}분 규칙
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {3}분이 지나기 전에 다른 밴드{2}에서 한 QSO {1}개(예: {4}).
 {0}: cambio di banda{1} troppo presto	{0}: 밴드{1}를 너무 일찍 바꿈
  o di modo	 또는 모드
@@ -3223,6 +3349,9 @@ continente	대륙
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	이미 한 QSO에는 아직 이전에 보낸 교환 정보가 들어 있습니다:\n\n{0}\n\n프로그램은 그것을 바꾸지 않았습니다. 실제로 이전 정보를 송신했다면 그대로 두면 됩니다: 로그에는 실제로 보낸 것이 있어야 합니다. 프로그램에서만 틀렸던 것이라면 로그의 QSO를 더블 클릭해 «보낸 교환 정보» 항목에서 고치세요.
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	스폿을 보내지 않음: 마지막 QSO({0})가 최근 {1}분 안의 것이 아닙니다. 입력란에 콜사인을 쓰세요
 Spot non inviato: la frequenza del QSO con {0} non è nel log	스폿을 보내지 않음: {0}와(과)의 QSO 주파수가 로그에 없습니다
+Stai trasmettendo: il messaggio si interrompe.	송신 중입니다: 메시지가 중간에 끊깁니다.
+Il QSO con {0} non è ancora nel log: si perde.	{0}와(과)의 QSO가 아직 로그에 없습니다: 사라집니다.
+La gara è in corso.	콘테스트가 진행 중입니다.
 fermato con Esc prima di partire	시작하기 전에 Esc로 중지됨
 la trasmissione non è partita	송신이 시작되지 않음
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0}을(를) 기록하지 않음, 메시지가 나가지 않음: {1} — Ctrl+Enter로 그대로 기록
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	폴더가 응답하지 않음
 La copia di sicurezza del log funziona di nuovo ({0})	로그 백업이 다시 작동합니다({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	{0}에 로그를 백업하지 못합니다: {1}. 열린 로그는 손대지 않았습니다.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	파일에 {0}이(가) 있으며, 이 로그에는 {1}. 다른 운용자의 것으로 들어가며 중복, 점수, EDI 파일을 따로 가집니다. 그런 다음 그룹 운용자에서 로케이터와 정보를 채우세요.
+{0} QSO di {1}	{1}의 QSO {0}개
+c'è	없습니다
+ci sono	없습니다
+{0} QTC restano fuori: questo contest non ne ha.	QTC {0}개는 제외됩니다: 이 콘테스트에는 QTC가 없습니다.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0}은(는) 이미 다른 프로그램 사본에서 열려 있음
 blocco non creato: {0}	잠금을 만들지 못함: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX(CODXC) 없음: {0} {1} {2} km입니
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	신고된 ODX {0} {1} {2} km, 재계산 {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR 줄(0점, 시각과 보낸 번호는 남음): {0}개, 그중 {1}개는 직접 «계산하지 않음»으로 표시한 것입니다.
 {0} errori, {1} avvisi.	오류 {0}개, 경고 {1}개.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	대회 {1}시간 이후의 {0}: 파일에 0점으로 {2}, 신고 점수는 {3}시간까지의 것입니다. {4}
 1 QSO fatto	QSO 1개
 {0} QSO fatti	QSO {0}개
 resta	남음
 restano	남음
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	콘테스트 {1}시간이 지난 뒤의 {0}: 0점으로 파일에 {2}, 신고 점수는 {3}시간 동안의 점수입니다.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	대회 {1}시간 이후의 {0}: 파일에 0점으로 {2}, 신고 점수는 {3}시간까지의 것입니다. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	섹션이 여러 밴드를 합칠 때 점수를 어떻게 신고할지 규정에 없습니다: 파일에는 이 밴드의 점수 합계가 들어가며 멀티플라이어는 주최 측이 넣습니다.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	이 밴드의 점수는 다른 밴드의 QSO에도 달려 있습니다: 신고 점수는 점수 합계입니다.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: 이 밴드에서 QSO를 {1}, 파일의 운용자 목록에는 안 {2}
-hanno	했음
-è	들어 있음
-sono	들어 있음
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: 목록에 {1}, 이 밴드 QSO는 없음
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: 이 밴드에서 QSO를 했지만 파일의 운용자 목록에 없습니다
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: 이 밴드에서 QSO를 했지만 모두 파일의 운용자 목록에 없습니다
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: 목록에 있지만 이 밴드에 QSO가 없습니다
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: 모두 목록에 있지만 이 밴드에 QSO가 없습니다
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: 데이터베이스 {0}이(가) 없습니다. QLog을 한 번 이상 실행하거나 설정 › 네트워크 › QLog에서 qlog.db 파일을 고르세요.
 QLog: non riesco ad aprire {0}: {1}	QLog: {0}을(를) 열 수 없습니다: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0}은(는) 읽을 수 있는 SQLite 데이터베이스가 아닙니다({1}).
@@ -3516,6 +3651,7 @@ Manca su	빠진 밴드
 Paesi DXCC	DXCC 국가
 Quadrati	그리드
 Percorsi	경로
+Mercatore	메르카토르
 Azimutale dalla stazione	내 국 중심 방위도
 Proiezione	투영법
 Vista iniziale	처음 화면
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	멀티 오퍼레이터
 Singolo operatore	싱글 오퍼레이터
 fonia	음성
+digitale	디지털
 Banda non indicata	밴드가 지정되지 않음
 Interlock: {0} sta trasmettendo sui {1}	인터록: {0}이(가) {1}에서 송신 중
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: 송신기 TX{0}은(는) 허용되지 않음(TX1..TX{1}만)
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	멀티 멀티: 밴�
 {0} QSO dal {1} al {2}	QSO {0}개, {1}부터 {2}까지
 il nominativo è diverso ({0} qui, {1} là)	콜사인이 다릅니다(여기 {0}, 저쪽 {1})
 i QSO non sono delle stesse ore	QSO가 같은 시간대의 것이 아닙니다
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	두 PC의 시계가 맞지 않습니다(여기 {0} UTC, 저쪽 {1} UTC): 틀린 쪽을 맞추세요
+la parola segreta della rete qui non è quella giusta	여기 네트워크 암호 단어가 맞지 않습니다
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	주 스테이션에 암호 단어가 없습니다: 거기에도 입력하거나(설정 › 네트워크) 여기서 지우세요
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	주 스테이션이 이유를 알리지 않고 연결을 닫습니다(이전 버전임): 대개 암호 단어가 다르거나 두 PC 중 하나의 시계가 틀린 경우입니다
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	네트워크 암호 단어가 필요합니다: 이 PC의 YA-CONTEST를 업데이트하고 참여를 요청하거나, 설정 › 네트워크에 단어를 입력하세요
+il nome {0} è già usato dalla postazione principale: {1}	이름 {0}은(는) 주 스테이션이 이미 쓰고 있습니다: {1}
+Contest diverso: il master è su {0}, {1} su {2}	콘테스트가 다름: 주 스테이션은 {0}, {1}은(는) {2}
+Versione del protocollo diversa ({0} invece di {1})	프로토콜 버전이 다름({1}이(가) 아니라 {0})
+il nome {0} è già usato da un altro PC collegato: {1}	이름 {0}은(는) 연결된 다른 PC가 이미 쓰고 있습니다: {1}
+Rifiutata la connessione di {0}: {1}	{0}의 연결 거부: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	주 스테이션에서 방금 거부했습니다: 2분쯤 뒤에 다시 시도하세요
+ci sono già altri PC che aspettano di entrare: riprova fra poco	참여를 기다리는 다른 PC가 이미 있습니다: 잠시 뒤 다시 시도하세요
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	주 스테이션에서 아무도 참여 요청에 답하지 않았습니다
+sulla postazione principale hanno detto di no	주 스테이션에서 거부했습니다
+la chiave di questo PC non è stata dimostrata	이 PC의 키가 증명되지 않았습니다
+{0} ha ricevuto la parola della rete	{0}이(가) 네트워크 암호 단어를 받았습니다
+la postazione principale non ha dimostrato la sua chiave	주 스테이션이 자신의 키를 증명하지 못했습니다
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0}의 키가 이전과 다릅니다: 다시 설치했거나 더 오래된 버전이면 확인해 주세요
+{0} deve accettare questo PC	{0}이(가) 이 PC를 수락해야 합니다
+Chiesto di entrare nella rete di {0}: codice {1}	{0}의 네트워크에 참여를 요청했습니다: 코드 {1}
 Non attivo	켜지지 않음
 Master in ascolto sulla porta {0}	주 스테이션이 포트 {0}에서 대기 중
 Indirizzo del master non impostato	주 스테이션 주소가 설정되지 않음
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	인터록: 주 스테이션에 연결할 수
 Interlock non attivo: master non raggiungibile	인터록 꺼짐: 주 스테이션에 연결할 수 없음
 Connessione rifiutata: {0}	연결 거부됨: {0}
 hello mancante	hello 없음
-il nome {0} è già usato dalla postazione principale: {1}	이름 {0}은(는) 주 스테이션이 이미 쓰고 있습니다: {1}
-Contest diverso: il master è su {0}, {1} su {2}	콘테스트가 다름: 주 스테이션은 {0}, {1}은(는) {2}
-Versione del protocollo diversa ({0} invece di {1})	프로토콜 버전이 다름({1}이(가) 아니라 {0})
-il nome {0} è già usato da un altro PC collegato: {1}	이름 {0}은(는) 연결된 다른 PC가 이미 쓰고 있습니다: {1}
-Rifiutata la connessione di {0}: {1}	{0}의 연결 거부: {1}
 {0} collegato{1}	{0} 연결됨{1}
 {0} scollegato	{0} 연결 끊김
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	설정 › 네트워크 › 스테이션 이름에서 바꾸세요(PC마다 다르게)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, 그러나 QTC를 주고받지 않는 이전 버전입니다: 업데이트하세요
 Connessione al master {0}:{1}...	주 스테이션 {0}:{1}에 연결 중...
 Master non raggiungibile: {0}	주 스테이션에 연결할 수 없음: {0}
+Collegamento rifiutato: {0}	연결 거부됨: {0}
 {0} fra {1} s	{1}초 뒤 {0}
 Collegamento rifiutato: {0}. Nuovo tentativo	연결 거부됨: {0}. 다시 시도
 Riconnessione	다시 연결
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	변경 횟수 소진: {0}에 가능
 {0} libera alle {1}	{0}, {1}에 가능
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log이 설정되지 않음(이메일, 비밀번호, 콜사인, API 키)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log이 접속을 거부했습니다: {0} — 전송을 멈췄습니다. 이메일, 비밀번호, 콜사인, API 키를 확인하세요
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log이 {0}와(과)의 QSO를 받아들이지 않습니다: {1}. 나머지는 계속 전송됩니다
 Non connesso	연결 안 됨
 Connessione a {0}:{1}...	{0}:{1}에 연결 중...
+{0} non risponde	{0} 응답 없음
 Connesso a {0}:{1}	{0}:{1}에 연결됨
 Connessione chiusa dal server	서버가 연결을 닫음
+{0} non manda più niente da {1} minuti: mi ricollego	{0}이(가) {1}분 동안 아무것도 보내지 않았습니다: 다시 연결합니다
 Errore: {0}	오류: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	지금 스케드 | pse sked {FREQ} {MODE} now?\n10분 뒤 스케드 | pse sked {FREQ} {MODE} at {TIME+10}?\n내가 호출 | calling you now {FREQ} {MODE}\n먼저 호출 | ok, you call first\n기다려 주세요 | QRX 5 min pse\n안 들림 | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\n감사 | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	먼저 사용자 목록에서 국을 고르세요
@@ -4055,7 +4211,9 @@ avvio	시작
 servizio	서비스
 accordo ATU	ATU 튜닝
 menu impostazioni	설정 메뉴
+spegnimento	전원 끄는 중
 trama ACOM troppo lunga	ACOM 프레임이 너무 김
+cambio banda non riuscito{0}	밴드 변경 실패{0}
 riavvio del watchdog	워치독 재시작
 corrente dei finali troppo alta	종단 전류가 너무 높음
 temperatura troppo alta (si azzera raffreddandosi)	온도가 너무 높음(식으면 해제됨)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	입력 구동 과다
 temperatura eccessiva	온도 과다
 avviso sconosciuto '{0}'	알 수 없는 경고 '{0}'
 allarme sconosciuto '{0}'	알 수 없는 경보 '{0}'
-livello di potenza: L, M o H	출력 레벨: L, M 또는 H
-l'Expert non è passato al livello {0}	Expert가 레벨 {0}(으)로 바뀌지 않음
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert에는 경보를 해제하는 명령이 없음
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert 응답 없음(꺼짐, 잘못된 포트나 케이블, KTerm이 열려 있음?)
 RX somma di controllo errata, scartato	RX 체크섬 오류, 버림
 nessun ACK per il tasto 0x{0}	키 0x{0}에 대한 ACK 없음
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert가 더 이상 응답하지 않음(요청 {1}개 무응답)
 banda non gestita dall'Expert: {0}	Expert가 지원하지 않는 밴드: {0}
+cambio banda superato da un altro comando	밴드 변경이 다른 명령으로 대체됨
+cambio banda fermato dalla trasmissione	송신 때문에 밴드 변경이 중단됨
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert가 {0} m로 바뀌지 않았습니다(밴드가 활성화되지 않았거나 CAT가 제어 중일 수 있음). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert가 {0} m로 바뀌지 않음(밴드가 꺼져 있거나 CAT로 제어될 수 있음)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	Taurus 1.0K에서는 이 명령이 확인되지 않았습니다: 앰프의 패널을 쓰세요
+solo in ricezione	수신 중에만 가능
+TUNE solo in STBY	TUNE은 STBY에서만 가능
+l'Expert non risponde: comando non mandato	Expert가 응답하지 않음: 명령을 보내지 않았습니다
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. 반복하지 않습니다: 앰프의 디스플레이를 보세요
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert가 키 입력을 받았지만 상태가 바뀌지 않았습니다
+l'Expert non ha confermato il tasto	Expert가 키 입력을 확인하지 않았습니다
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert가 키 입력을 확인하지 않았습니다. 반복하지 않습니다: 앰프의 디스플레이를 보세요
+livello di potenza: L, M o H	출력 레벨: L, M 또는 H
+l'Expert non è passato al livello {0}	Expert가 레벨 {0}(으)로 바뀌지 않음
+Luce del display: l'Expert non ha confermato il tasto	디스플레이 조명: Expert가 키 입력을 확인하지 않았습니다
+serve il cavo USB: per rete non si può accendere	USB 케이블이 필요합니다: 네트워크로는 켤 수 없습니다
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K는 프로그램에서 켤 수 없습니다
+la porta è usata anche da un'altra funzione del programma	프로그램의 다른 기능도 이 포트를 쓰고 있습니다
+accensione già in corso	이미 전원을 켜는 중입니다
+l'Expert risponde già: è acceso	Expert가 이미 응답합니다: 켜져 있습니다
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	전원 켜기: DTR 올림, 내림, RTS {0} ms 동안 올림, RTS를 내린 채 DTR 올림
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	펄스를 보냈지만 Expert가 응답하지 않습니다: 켜졌는지 확인하세요. 자동으로 반복하지 않습니다
 {0}: apertura	{0}: 여는 중
 {0}: lettura parametri	{0}: 매개변수 읽기
 {0}: attivazione ricezione	{0}: 수신 활성화
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	{1}의 {0}에 연결됨
 {0}: scopio in rete non ancora disponibile	{0}: 네트워크 스코프를 아직 쓸 수 없음
 scopio di {0} (CI-V {1}h) sul flusso di rete	네트워크 스트림의 {0} 스코프(CI-V {1}h)
 collegamento perso (nessuna risposta da {0} da {1} s)	연결 끊김({0}에서 {1}초 동안 응답 없음)
-{0} non risponde	{0} 응답 없음
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}. 곧 다시 시도합니다
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: 연결 안 됨, {0}바이트 버림
 solo ricezione	수신만
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	무선기에서 스펙
 sulla radio lo spettro dev'essere acceso	무선기에서 스펙트럼을 켜야 합니다
 ; servono 115200 baud)	. 115200 baud 필요)
 scegli DTR o RTS per il CW	CW용으로 DTR 또는 RTS를 고르세요
+{0} non è aperta	{0}이(가) 열려 있지 않음
 questa radio o questa versione di Hamlib non inviano CW via CAT	이 무선기 또는 이 버전의 Hamlib은 CAT로 CW를 보내지 못함
 scegli DTR o RTS per l'FSK	FSK용으로 DTR 또는 RTS를 고르세요
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	이 포트는 정지 비트 1.5를 지원하지 않음: 정지 비트 2를 씁니다
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0}이(가) 없음: 포트 번호가 틀렸거나 케이블이 빠짐
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: 어댑터가 5비트 {1} baud를 받아들이지 않음({2}). DTR/RTS의 FSK나 FTDI 어댑터를 쓰세요
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0}을(를) 다른 프로그램이 이미 쓰고 있거나 권한이 없음(Linux에서는 dialout 그룹)
 {0}: apertura non riuscita	{0}: 열기 실패
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	DTR/RTS의 PTT에는 포트가 필요함
 per il PTT via CAT serve la radio	CAT를 통한 PTT에는 무선기가 필요함
 PTT su {0} di {1}	PTT: {1}의 {0}
 radio non collegata	무선기 연결 안 됨
-{0} non è aperta	{0}이(가) 열려 있지 않음
 la radio non ha risposto al comando	무선기가 명령에 응답하지 않음
+il programma non risponde e stava trasmettendo	프로그램이 응답하지 않으며 송신 중이었습니다
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	프로그램이 송신 중에 비정상 종료되었거나 강제로 닫혔습니다
+il programma risponde di nuovo	프로그램이 다시 응답합니다
+{0}: ricezione	{0}: 수신
+{0}: rinuncio	{0}: 포기합니다
+la radio non risponde	무선기가 응답하지 않습니다
 WinKeyer {0} su {1}	WinKeyer {0}({1})
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	{0}의 WinKeyer 응답 없음(포트, 케이블, 전원을 확인하세요. 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	{0}의 WinKeyer가 열기(host open)에 응답하지 않음
 WinKeyer non pronto	WinKeyer 준비 안 됨
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: 권한 거부됨. Linux에서는 사용자를 dialout 그룹에 추가하고(sudo usermod -aG dialout $USER) 다시 로그인하세요. 또는 다른 프로그램이 포트를 쓰고 있습니다
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0}을(를) 다른 프로그램(다른 로거, Omni-Rig, WSJT-X, fldigi…)이 이미 쓰고 있음: 닫거나 포트를 YA-CONTEST에 넘기세요
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0}이(가) 없음: 포트 번호가 틀렸거나 케이블이 빠짐
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: 어댑터가 지원하지 않는 설정({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} 응답 없음(잘못된 주소나 포트, 기기가 꺼짐 또는 TCP 포트가 꺼짐)
 {0}: collegamento chiuso dall'altra parte	{0}: 상대 쪽에서 연결을 닫음
@@ -4408,6 +4590,7 @@ porta non indicata	포트가 지정되지 않음
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0}을(를) YA-CONTEST의 다른 기능이 이미 {1}(으)로 열었음: 여기서도 쓰려면 설정이 같아야 합니다(현재 {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: 이 포트에는 DTR/RTS 선이 없음(네트워크 연결)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: {1} 선은 이미 {2}에 쓰이므로 {3}에는 쓸 수 없음
+porta caduta	포트가 끊김
 {0}: scrittura non riuscita ({1})	{0}: 쓰기 실패({1})
 {0}: lettura non riuscita ({1})	{0}: 읽기 실패({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	공유 포트에서는 Hamlib의 PTT가 RIG 또는 NONE이어야 함: DTR과 RTS는 YA-CONTEST가 제어합니다
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» 실행되지 않음(RP
 rigctld: frequenza non leggibile	rigctld: 주파수를 읽을 수 없음
 nessuna risposta	응답 없음
 il controllore non accetta la velocità: rampa non usata	컨트롤러가 속도 명령을 받지 않음: 속도 램프를 쓰지 않음
+{0}: porta persa	{0}: 포트 연결이 끊김
 il controllore GS-232 non risponde	GS-232 컨트롤러 응답 없음
 risposta GS-232 non valida: {0}	잘못된 GS-232 응답: {0}
 il controllore SPID non risponde	SPID 컨트롤러 응답 없음
 il controllore EasyComm non risponde	EasyComm 컨트롤러 응답 없음
 risposta EasyComm non valida: {0}	잘못된 EasyComm 응답: {0}
+EasyComm I non ha il comando di STOP	EasyComm I에는 STOP 명령이 없습니다
 il controllore Prosistel segnala un errore{0}	Prosistel 컨트롤러가 오류를 알림{0}
  (codice {0})	 (코드 {0})
 Prosistel su {0}	Prosistel({0})
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	{0}:{1}에서 rotctld 응답 없음
 rotctld ha chiuso il collegamento	rotctld가 연결을 닫음
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP 포트 {0} 사용 중: 로테이터 위치를 읽지 않습니다({1})
 invio UDP al programma dei rotori non riuscito: {0}	로테이터 프로그램으로 UDP 보내기 실패: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: 명령이 2초 안에 나가지 않았습니다
 RX nessuna risposta in {0} ms	RX {0} ms 안에 응답 없음
 RX (senza terminatore) {0}	RX(종결 문자 없음) {0}
 RX incompleta	RX 불완전
 {0}° è fuori dalla corsa	{0}°는 회전 범위 밖입니다
 {0}° è dentro un settore vietato{1}	{0}°는 금지 구간 안입니다{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	{0}°에 도달하려면 안테나가 금지 구간을 지나야 합니다{1}
+STOP non arrivato: {0}	STOP이 전달되지 않음: {0}
+il controllore non risponde	컨트롤러가 응답하지 않습니다
+gira ancora dopo lo STOP	STOP 뒤에도 아직 돌고 있음
 porta AUX 0…9	AUX 포트 0…9
 valore AUX 0…255	AUX 값 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP는 무선기 1 또는 무선기 2를 제어합니다
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	일반 TIFF만(BigTIFF 아님)
 atteso float32	float32여야 함
 georeferenziazione assente	지리 참조 정보 없음
+immagine del terreno incompleta	지형 이미지가 불완전함
 compressione non gestita: {0}	지원하지 않는 압축: {0}
 DEM: scarico {0}	DEM: {0} 내려받는 중
 DEM pronto	DEM 준비됨
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: 구역 {0}개를 내려받지 못했습니다. 몇 분 뒤 다시 시도합니다
+scaricamento interrotto	내려받기가 중단됨
+la linea non risponde	회선이 응답하지 않습니다
+Sicuro? Cancella {0}	정말입니까? {0} 삭제
+Svuota ({0})	비우기({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	내려받은 Copernicus 지형을 디스크에서 지웁니다. 내려받기가 켜져 있으면 필요한 구역은 다시 내려받습니다.
 ON4KST: collegato	ON4KST: 연결됨
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: 연결 끊김, {0}초 뒤 다시 시도
 Bande WARC	WARC 밴드
@@ -4563,6 +4759,7 @@ accesso rifiutato	접속 거부됨
 password errata	틀린 비밀번호
 ON4KST: accesso come {0}	ON4KST: {0}(으)로 접속 중
 ON4KST: password errata	ON4KST: 틀린 비밀번호
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	이 설정을 쓰는 VHF 모듈이 이미 열려 있습니다: 그것을 쓰세요. 보이지 않으면 열린 창 중에서 찾거나 닫은 뒤 다시 시도하세요.
 YA-CONTEST non è avviato	YA-CONTEST가 실행 중이 아닙니다
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF 모듈은 메인 프로그램과 함께 동작하며 로그, 밴드, 찾고 있는 국을 거기서 받습니다. 먼저 YA-CONTEST를 시작하고(네트워크 설정에서 «VHF 모듈 연결»을 켠 채로) 이 모듈을 다시 여세요.
 Sked (dalla chat ON4KST e a mano)	스케드(ON4KST 채팅과 수동 입력)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	이 밴드에서 이미 교신함
 da collegare	교신할 국
  · quadrato nuovo	 · 새 그리드
 Quadrati nuovi in questa direzione ({0}): {1}	이 방향의 새 그리드({0}): {1}
+Mappa tropo	트로포 지도
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	GFS 모델의 트로포 예보를 색으로 보여 주고 가까운 나라 쪽의 덕트를 찾습니다. 별도의 창으로 열립니다
+Manca il locatore della stazione in YA-CONTEST	YA-CONTEST에 국 로케이터가 없습니다
+{0} — dati insufficienti per cercare i condotti	{0} — 덕트를 찾기에 데이터가 부족함
+Scaricamento dei dati tropo spento nelle impostazioni	설정에서 트로포 데이터 내려받기가 꺼져 있음
+Verifica annullata	확인이 취소됨
+Verifica dei condotti non riuscita: {0}	덕트 확인 실패: {0}
+Verifica di nuovo	다시 확인
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — 트로포 지도(GFS 예보)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	덕트를 다시 계산합니다. 아직 유효한 데이터는 다시 내려받지 않습니다
+debole	약함
+discreto	보통
+buono	좋음
+forte	강함
+molto forte	매우 강함
+condotto probabile	덕트 가능성 높음
+condotto possibile	덕트 가능성 있음
+Cerco i condotti…	덕트 찾는 중…
+Nessuna verifica dei condotti	덕트 확인 결과 없음
+Gira a {0}°	{0}°로 회전
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	덕트 확인 {0} UTC, 앞으로 {1}시간 · {2} UTC GFS({3}) · 안테나 해발 {4} m{5}
+ (suolo del modello)	 (모델의 지면 높이)
+ · senza climatologia ITU-R P.453	 · ITU-R P.453 기후 자료 없음
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	약 100 km 격자의 예보입니다: 어디를 시도할지 알려 줄 뿐 교신을 보장하지 않습니다.
 Calcola	계산
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	유성우: {0}. 극대는 태양 황경으로 계산합니다. 시간과 복사점의 방향은 단순화한 모델입니다(복사점이 지평선 위에 있고, 중간 높이에서 경로 옆쪽일 때 좋음).
 Corrispondente:	상대국:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	{0}에서 본 달: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0}에서: az {1}° el {2}°
 Doppler della mia eco {0} Hz	내 에코의 도플러 {0} Hz
 con {0} {1} Hz	{0}와(과) {1} Hz
-Mostra	보기
 ultimi QSO	최근 QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	QSO가 끝날 때마다 그 국과 할 수 있는 콘테스트의 더 높은 밴드가 여기에 나타납니다.
 Invia in chat e crea gli sked	채팅으로 보내고 스케드 만들기
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	다음 방향: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	채팅 또는 클러스터에 {0}, 그 밖에 알려진 국 {1}{2}
  · {0}° di rotazione	 · 회전 {0}°
  · nessun rotore: gira a mano	 · 로테이터 없음: 직접 돌리세요
-Gira a {0}°	{0}°로 회전
  · tropo {0}	 · 트로포 {0}
 {0} da collegare · {1} km	교신할 국 {0} · {1} km
 nessuno adesso · {0} note	지금은 없음 · 알려진 국 {0}
@@ -4776,7 +4995,10 @@ Puntamento	안테나 지향
 Nel fascio	빔 안
 Multibanda	멀티밴드
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	로케이터 데이터베이스(MasterVHF, CALL3, vhf.csv…)의 국도 포함
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Hepburn과 F5LEN 트로포 지도 내려받기(LIVETROPOVHF처럼 6시간마다)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	트로포 데이터 내려받기: GFS 프로필과 Hepburn, F5LEN 지도(최대 6시간마다 한 번)
+Pulsante «Mappa tropo» in alto nella finestra	창 위쪽의 «트로포 지도» 버튼
+Aprendo la mappa tropo cerca da solo i condotti	트로포 지도를 열면 자동으로 덕트를 찾음
+vuoto = dal terreno scaricato o dal modello	비움 = 내려받은 지형 또는 모델에서
 Hepburn Europa	Hepburn 유럽
 Hepburn Europa NO	Hepburn 북서유럽
 Hepburn Europa E	Hepburn 동유럽
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	최대 거리(km)
 Strumenti VHF: previsione tropo	VHF 도구: 트로포 예보
 Indice	지수
+Quota del terreno (m sul mare)	지면 높이(해발 m)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	지도는 William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org)의 것이며, 이를 읽는 엔진은 IC8TEM의 LIVETROPOVHF 엔진입니다. 설치된 LIVETROPOVHF의 폴더를 지정하고 거기에 최근 지도가 있으면 모듈은 아무것도 내려받지 않고 그것을 씁니다.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«자체 (GFS)»는 GFS 모델 프로필로 여기서 계산하는 LIVETROPOVHF 자체 예보입니다. 이를 선택하면 모듈이 새 모델 실행마다(하루 4번, 약 1분 30초) 내 4자 그리드 주변 약 1000 km를 NOMADS(NOAA)에서 내려받습니다.
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«자체 (GFS)»는 GFS 모델 프로필로 여기서 계산하는 LIVETROPOVHF 자체 예보입니다. 트로포 지도와 덕트 찾기에도 쓰입니다. 모듈은 새 모델 실행마다(하루 4번, 약 1분 30초) 내 4자 그리드 주변 약 1000 km의 프로필을 NOMADS(NOAA)에서 내려받습니다.
 Strumenti VHF: multibanda	VHF 도구: 멀티밴드
 Messaggio di QSY	QSY 메시지
 Frequenze di QSY	QSY 주파수
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	스케드까지(분)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	메시지에서: {freq} = 주파수(MHz), {call} = 콜사인, {band} = 밴드.
 Strumenti VHF: EME	VHF 도구: EME
 Elevazione minima Luna (°)	달 최소 고도(°)
+probabile	가능성 높음
+possibile	가능성 있음
+dati insufficienti	데이터 부족
+mancano i profili del modello in quella zona	그 구역의 모델 프로필이 없음
+nessuno strato che faccia da condotto	덕트 역할을 하는 층이 없음
+il condotto si ferma troppo presto	덕트가 너무 일찍 끝남
+il condotto è troppo lontano dalla quota dell'antenna	덕트가 안테나 높이에서 너무 멀리 떨어져 있음
+il condotto copre solo una parte della tratta	덕트가 경로의 일부만 덮음
+antenna fuori dal condotto: il segnale entra a fatica	안테나가 덕트 밖에 있음: 신호가 들어가기 어려움
+il corrispondente resta fuori dal condotto	상대국이 덕트 밖에 있음
+vento, mare caldo o temporali possono romperlo	바람, 따뜻한 바다 또는 뇌우 때문에 깨질 수 있음
+strato sottile per questa banda	이 밴드에는 층이 얇음
+strato stimato senza la climatologia ITU-R P.453	ITU-R P.453 기후 자료 없이 추정한 층
+dati insufficienti: {0}	데이터 부족: {0}
+nessun condotto a {0} MHz: {1}	{0} MHz에 덕트 없음: {1}
+l'antenna è dentro	안테나가 덕트 안에 있음
+l'antenna è sotto di {0} m	안테나가 {0} m 아래에 있음
+l'antenna è sopra di {0} m	안테나가 {0} m 위에 있음
+condotto {0} fra {1} sul mare · {2} · {3}	덕트 {0}, 해발 {1} · {2} · {3}
+Zona della stazione: {0}	국 주변 구역: {0}
 risposta troppo grande	응답이 너무 큼
 NOMADS: risposta {0}, attendo 30 s	NOMADS: 응답 {0}, 30초 대기
 NOMADS non risponde	NOMADS가 응답하지 않음
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	받은 데이터에 유효한 프�
 Previsione propria: interrotta	자체 예보: 중단됨
 Previsione propria non riuscita: {0}	자체 예보 실패: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	자체 예보: {0} UTC GFS({1}), 지점 {2}개, {3} UTC에 계산
+griglia salvata rovinata	저장된 격자가 손상됨
 Indice tropo: nessun dato	트로포 지수: 데이터 없음
 taratura assente	교정 없음
+{0} {1}: nessuna mappa in elenco	{0} {1}: 목록에 지도 없음
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: 지도 {3}개 읽음
-Indice tropo: {0} mappe scaricate alle {1} UTC	트로포 지수: 지도 {0}개, {1} UTC에 내려받음
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	트로포 지수: 지도 {0}개, {1} UTC에 내려받음{2}
+, {0} tenute da prima (scaricamento incompleto)	, 이전 것 {0}개 유지(내려받기가 불완전함)
 Indice tropo: nessuna mappa letta{0}	트로포 지수: 읽은 지도 없음{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	트로포 지수: 지도 {0}개({1} UTC에 내려받음)
 Indice tropo salvato non leggibile: {0}	저장된 트로포 지수를 읽을 수 없음: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	트로포 지수: 지도 {0}개({1} UTC에 내려받음)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	트로포 지수: LIVETROPOVHF의 지도 {0}개({1} UTC에 내려받음)
 Italia	이탈리아
 Sardegna	사르데냐
@@ -4861,8 +5107,6 @@ Libia	리비아
 nessun dato	데이터 없음
 normale	보통
 miglioramento	향상
-forte	강함
-molto forte	매우 강함
 condotto	덕트
 cornice non trovata	틀을 찾을 수 없음
 estremi lat/lon della regione da inserire	지역의 위도/경도 범위를 입력해야 함
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	팬어댑터 닫기
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST에서 소스가 바뀜: 팬어댑터를 다시 엽니다…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST가 SDR 요청에 응답하지 않습니다(메인 프로그램 버전이 오래되었습니까?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	팬어댑터가 별도 창에 있습니다(닫으면 여기로 돌아옴).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	YA-CONTEST와의 연결이 끊겼습니다: 여기서 다시 열려면 «팬어댑터 열기»를 누르세요
 Impostazioni del modulo VHF	VHF 모듈 설정
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	주파수를 적은 국은 팬어댑터에 나타나고, 이미 교신한 국은 밴드맵에서 이동합니다. 끔: 채팅 글은 아무것도 옮기지 않습니다.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, 포트 23000(NBMODES-IC8TEM과 같음)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	항공기: 다른 출처
 Chiave airplanes.live	airplanes.live 키
 Richiesta ogni (s)	요청 간격(초)
 Calcolo interno	내부 계산
+Terreno sul disco	디스크의 지형
 Fattore k	k 계수
 Corridoio (km)	회랑 폭(km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	지형: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	입력란에 넣기(YA-CONTEST)
 Testo AS in chat	AS 텍스트를 채팅으로
 Mostra in AirScout	AirScout에서 보기
 Scollega ON4KST	ON4KST 연결 끊기
+Collegamento con YA-CONTEST ripreso	YA-CONTEST와 다시 연결됨
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST가 닫혔거나 응답하지 않습니다: VHF 모듈을 닫습니다.
 ON4KST: scollegato	ON4KST: 연결 끊김
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: 설정에서 콜사인과 비밀번호를 입력하세요
@@ -5150,3 +5397,4 @@ Anno	연도
 Classe	클래스
 Stazione bonus	보너스 국
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI 지부 코드, 3글자(예: T01)

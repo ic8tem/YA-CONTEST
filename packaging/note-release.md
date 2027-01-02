@@ -46,7 +46,7 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 - **Spot**: andandoci la radio prende il modo dello spot; split e RIT si spengono; «UP 2» si vede e un secondo clic accende lo split. Di ogni stazione resta un posto solo. La band map non ha più un limite di numero: scegli tu quanti minuti restano gli spot.
 - **Log**: Canc chiede conferma e dice che cosa perdi; copie di sicurezza con data e ora, le ultime 5, con un avviso se si fermano; lo stesso log aperto due volte si apre in sola lettura. Ogni log porta scritto con quale versione è stato fatto: se è più nuova del programma, avviso e copia di scorta.
 - **Invio**: «Prepara il Cabrillo per l'invio» controlla il log, confronta le categorie e dichiara il punteggio della tua; all'avvio il programma ricorda i log ancora da mandare.
-- **Orologio**: pausa in corso con l'ora da cui vale, regola dei 10 minuti e cambi di banda all'ora. L'ora del PC si controlla ogni ora, e durante la gara il PC non va in sospensione.
+- **Orologio**: pausa in corso con l'ora da cui vale, una terza pausa non è più detta valida dove ne contano due (ARRL RTTY), regola dei 10 minuti e cambi di banda all'ora. L'ora del PC si controlla ogni ora, e durante la gara il PC non va in sospensione.
 - **Moltiplicatori**: in Ctrl+M le lettere dei modi fatti su ogni banda; stati, province e sezioni controllati contest per contest; puoi dare tu il paese giusto a un nominativo.
 - **WAE**: una serie di QTC completa si salva da sola, una incompleta chiede cosa farne; le righe non salvate si ritrovano alla riapertura. Un QSO già mandato non si rimanda se lo correggi.
 - **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest, e quando vietano di trasmettere sopra il log lampeggia «TX VIETATO». Nuova finestra «Postazioni in rete» (Alt+J) con messaggi (Alt+G) e nominativi da passare. Se la postazione principale si ferma un'altra prende il suo posto con «Diventa principale». Un log di un'altra gara non si unisce più da solo, CLEARLOG si dà solo dalla principale e prima fa una copia, e un avviso dice se gli orologi dei PC non vanno d'accordo. Anche i QTC sono condivisi. Aggiorna tutte le postazioni alla stessa versione.
@@ -88,7 +88,7 @@ Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux
 
 - Non serve installare .NET: è dentro ogni pacchetto.
 - **Senza DeepCW** (il CW si decodifica col metodo classico): Windows 7/8, ARM a 32 bit, Alpine.
-- **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`.
+- **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`. Con l'IC-9700 la voce «MAIN e SUB» chiede la 4.6 o più nuova: con la 4.5 di Ubuntu 24.04 il programma segue il ricevitore scelto sulla radio.
 - **Debian, Ubuntu, Mint, Raspberry Pi OS**: `sudo apt install ./ya-contest_VER_amd64.deb` (o `arm64`, `armhf`); gli aggiornamenti arrivano poi da soli, dal programma o con apt.
 - **Fedora**: `sudo dnf install ./ya-contest-VER.x86_64.rpm`. **openSUSE**: `sudo zypper install ./ya-contest-VER.x86_64.rpm`.
 - **Arch**: `sudo pacman -U ya-contest-VER-1-x86_64.pkg.tar.zst`. **Slackware**: da root `installpkg` (la prima volta) o `upgradepkg`.

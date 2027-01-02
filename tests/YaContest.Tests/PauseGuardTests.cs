@@ -132,4 +132,21 @@ public class PauseGuardTests
         Assert.NotNull(P(log.Where((_, i) => i != 1)));
         Assert.Null(P(log));
     }
+
+    /// <summary>ARRL RTTY: terza pausa in corso. Non è «già valida»: il log checker tiene le due più lunghe.</summary>
+    [Fact]
+    public void TerzaPausaInCorso()
+    {
+        var lim = TimeLimits.For(Def("ARRLRTTY"), "SINGLE-OP ALL LOW RTTY ONE"); var log = new[] { 0, 60, 120 }.Select(m => Q(T0.AddMinutes(m))).ToList();
+        var mine = new List<DeclaredPause> { new() { StartUtc = T0.AddMinutes(121) } };
+        TimeReport R(int min, params int[] resume) => OperatingTimeCalc.Compute(lim, log.Concat(resume.Select(m => Q(T0.AddMinutes(m)))).ToList(), null, mine, T0.AddMinutes(min), T0);
+        foreach (int min in new[] { 135, 165 })
+        {
+            var r = R(min); Assert.True(r.Current!.Extra); Assert.Equal("oltre le 2 pause ammesse", r.Current.Note);
+            Assert.DoesNotContain(r.Hints, h => h.Contains("valida")); Assert.False(r.Pauses[0].Valid); Assert.Equal("oltre le 2 pause ammesse", r.Pauses[0].Message);
+        }
+        var longer = R(200); Assert.False(longer.Current!.Extra); Assert.True(longer.Current.Counted); Assert.True(longer.Pauses[0].Valid);   // la più lunga: vale lei al posto di una delle altre
+        // riprendendo, quella detta «oltre» è davvero attività
+        var back = R(170, 166); Assert.Equal(2, back.CountedOffPeriods); Assert.False(back.OffPeriods.Single(p => p.FromUtc == T0.AddMinutes(121)).Counted);
+    }
 }

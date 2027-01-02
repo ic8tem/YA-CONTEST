@@ -38,9 +38,9 @@ Nie trzeba instalować .NET: każdy pakiet zawiera już wszystko.
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | instalator tego samego pakietu |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib w zestawie, z DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib w zestawie, z DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 i nowsze, 32 bit | .NET 6, Hamlib w zestawie, **bez DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 i nowsze | instalator tego samego pakietu |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 i nowsze, 64 bit | .NET 6, Hamlib w zestawie, **bez DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 i nowsze, 32 bit | .NET 6, Hamlib w zestawie, **bez DeepCW**. Połączenia z internetem używają TLS 1.2: niewypróbowane w Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 i nowsze | instalator tego samego pakietu. Połączenia z internetem używają TLS 1.2: niewypróbowane w Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 i nowsze, 64 bit | .NET 6, Hamlib w zestawie, **bez DeepCW**. Połączenia z internetem używają TLS 1.2: niewypróbowane w Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib z pakietu `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib z pakietu `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib z pakietu `libhamlib4`, **bez DeepCW** |
@@ -77,6 +77,9 @@ W folderze profilu:
 | Plik lub folder | Zawartość |
 |---|---|
 | `impostazioni.json` | wszystkie ustawienia |
+| `impostazioni.buona.json` | kopia ustawień zrobiona przy ostatnim udanym uruchomieniu: program sam jej używa, jeśli plik się uszkodzi |
+| `impostazioni.illeggibile-DATA.json` | uszkodzony plik, odłożony na bok |
+| `edi-scritti.json` | służy do rozpoznawania plików EDI zmienionych ręcznie |
 | `log` | logi (`.yalog`) i zdekodowany tekst z danego dnia (`decodifica_AAAAMMGG.txt`) |
 | `dati` | bazy danych: Master.dta, MASTER.SCP, call history, CALL3, pliki UKF |
 | `voce` | nagrane litery i cyfry do składanego głosu |
@@ -100,18 +103,20 @@ W folderze profilu:
 
 ### Aktualizacja baz danych
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Bazy danych › Pobierz aktualne cty.dat i MASTER.SCP) pobiera `cty.dat` z country-files.com (AD1C) i `MASTER.SCP` z supercheckpartial.com. Pliki trafiają do profilu; program od razu je wczytuje i ponownie otwiera zawody, więc kraje i punkty są przeliczane. Komunikat na dolnym pasku mówi, co zostało zaktualizowane. Kraje, które sam poprawiłeś («… è di…» (… jest z…)), zostają.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Ustawienia › Bazy danych › Pobierz aktualne cty.dat i MASTER.SCP) pobiera `cty.dat` z country-files.com (AD1C) i `MASTER.SCP` z supercheckpartial.com. Pliki trafiają do profilu; program od razu je wczytuje, także w trakcie zawodów: kraje i punkty są przeliczane, a otwarty log zostaje taki, jaki jest, razem ze swoim Annulla (Cofnij). Komunikat na dolnym pasku mówi, co zostało zaktualizowane. Kraje, które sam poprawiłeś («… è di…» (… jest z…)), zostają.
 
-**Aktualizacje programu.** Przy każdym uruchomieniu (po 15 sekundach) i potem co 6 godzin YA-CONTEST sprawdza na GitHubie, czy jest nowsza wersja. Domyślnie robi wszystko sam i **nigdy w trakcie zawodów**: pobiera nową wersję w tle, sprawdza, czy plik jest identyczny z opublikowanym (SHA-256 podany przez GitHub), informuje napisem na dole i instaluje ją **przy zamykaniu programu**; następnym razem otwiera się już zaktualizowany. Jeśli zawody z otwartego logu trwają albo ostatnie QSO było mniej niż godzinę temu, nic nie instaluje i czeka na następne zamknięcie. Tak samo, gdy właśnie wyłączasz komputer. Jeśli z tego samego folderu otwarta jest inna kopia YA-CONTEST albo moduł VHF otwarty przez ciebie, aktualizacja czeka na następne zamknięcie: w takim przypadku zamknij moduł przed programem. Moduł otwarty przez program zamyka się sam. Log, ustawienia i profil przenośny zostają. Te same opcje są w **Impostazioni › Rete… › Aggiornamento automatico** (Ustawienia › Sieć… › Automatyczna aktualizacja), razem z rodzajem instalacji i datą ostatniego sprawdzenia. Sposób aktualizacji zależy od tego, jak program zainstalowałeś:
+**Aktualizacje programu.** Przy każdym uruchomieniu (po 15 sekundach) i potem co 6 godzin YA-CONTEST sprawdza na GitHubie, czy jest nowsza wersja. Domyślnie robi wszystko sam i **nigdy w trakcie zawodów**: podczas zawodów niczego nie szuka ani nie pobiera, czeka na ich koniec (**Controlla adesso** (Sprawdź teraz) działa zawsze). Potem pobiera nową wersję w tle, sprawdza, czy plik jest identyczny z opublikowanym (SHA-256 podany przez GitHub), informuje napisem na dole i instaluje ją **przy zamykaniu programu**; następnym razem otwiera się już zaktualizowany. Jeśli zawody z otwartego logu trwają albo ostatnie QSO było mniej niż godzinę temu, nic nie instaluje i czeka na następne zamknięcie. Tak samo, gdy właśnie wyłączasz komputer. Jeśli z tego samego folderu otwarta jest inna kopia YA-CONTEST albo moduł VHF otwarty przez ciebie, aktualizacja czeka na następne zamknięcie: w takim przypadku zamknij moduł przed programem. Moduł otwarty przez program zamyka się sam. Log, ustawienia i profil przenośny zostają. Te same opcje są w **Impostazioni › Rete… › Aggiornamento automatico** (Ustawienia › Sieć… › Automatyczna aktualizacja), razem z rodzajem instalacji i datą ostatniego sprawdzenia. Sposób aktualizacji zależy od tego, jak program zainstalowałeś:
 
 | Instalacja | Jak się aktualizuje |
 |---|---|
 | Windows z instalatorem | Przy zamykaniu nowy instalator uruchamia się po cichu (jeśli instalowałeś dla wszystkich użytkowników, Windows prosi o uprawnienia administratora). |
-| Linux z pakietem .deb | Przez apt, jak reszta systemu: pakiet sam dodaje podpisane repozytorium YA-CONTEST, więc aktualizacja przychodzi przez **Aktualizacje oprogramowania** lub poleceniem `sudo apt update && sudo apt upgrade`; jeśli system ma automatyczne aktualizacje (unattended-upgrades), instaluje się też sama. Oprócz tego robi to program: pobiera nowy pakiet i instaluje go przy zamykaniu; system pyta o hasło. Jeśli apt już go zaktualizował, o nic nie pyta. |
+| Linux z pakietem .deb | Przez apt, jak reszta systemu: pakiet sam dodaje podpisane repozytorium YA-CONTEST, więc aktualizacja przychodzi przez **Aktualizacje oprogramowania** lub poleceniem `sudo apt update && sudo apt upgrade`. Automatyczne aktualizacje systemu (unattended-upgrades) go nie ruszają, więc nie zmienia się w środku zawodów. Oprócz tego robi to program: pobiera nowy pakiet i instaluje go przy zamykaniu; system pyta o hasło. Jeśli apt już go zaktualizował, o nic nie pyta. |
 | Linux: `.rpm`, Arch, Slackware | Program pobiera nowy pakiet i instaluje go przy zamykaniu; system pyta o hasło. |
-| Folder przenośny (zip dla Windows, tar.gz dla Linuksa, zip dla macOS), `.AppImage`, `YA-CONTEST.app` | Przy zamykaniu nowa wersja zajmuje miejsce starej: twoje pliki (profil, portable.txt, log) nie są ruszane. Jeśli coś pójdzie nie tak, sama wraca poprzednia wersja. Folder musi być zapisywalny; jeśli nie jest, otwiera się strona wydania. |
+| Folder przenośny (zip dla Windows, tar.gz dla Linuksa, zip dla macOS), `.AppImage`, `YA-CONTEST.app` | Przy zamykaniu nowa wersja zajmuje miejsce starej: twoje pliki (profil, portable.txt, log) nie są ruszane. Jeśli coś pójdzie nie tak, sama wraca poprzednia wersja. Przy `.AppImage` i `YA-CONTEST.app` stara zostaje obok, z nazwą kończącą się na `.vecchio`, dopóki nowa się nie otworzy: jeśli nowa się nie uruchamia, usuń ją i skasuj `.vecchio` z nazwy. Folder musi być zapisywalny; jeśli nie jest, otwiera się strona wydania. |
 
-**Jeśli aktualizacja folderu zostanie przerwana** (prąd, antywirus), przy pierwszym uruchomieniu YA-CONTEST przywraca poprzednią wersję, otwiera się ponownie i o tym informuje. Jeśli natomiast się nie otwiera, w jego folderze znajdziesz `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` w systemach Linux i Mac): kliknij dwukrotnie, a wróci poprzednia wersja. Plik istnieje tylko do chwili, gdy nowa wersja otworzy się poprawnie.
+**Ile to trwa.** Podmiana plików to zwykle kwestia sekund; na wolnym lub obciążonym komputerze może potrwać parę minut. Jeśli w tym czasie klikniesz dwukrotnie YA-CONTEST, nie otworzy się od razu: poczeka do końca i otworzy się sam, tylko raz.
+
+**Jeśli aktualizacja zostanie przerwana** (prąd, antywirus), przy folderze lub przy instalatorze Windows, przy pierwszym uruchomieniu YA-CONTEST przywraca poprzednią wersję, otwiera się ponownie i o tym informuje. Jeśli natomiast się nie otwiera, w jego folderze znajdziesz `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` w systemach Linux i Mac): kliknij dwukrotnie, a wróci poprzednia wersja. Plik istnieje tylko do chwili, gdy nowa wersja otworzy się poprawnie. Przy instalatorze Windows przywraca poprzednią wersję także sam, gdy zalogujesz się następnym razem; jeśli instalowałeś dla wszystkich użytkowników, może poprosić o zgodę administratora.
 
 > ℹ Uwaga: jeśli ścieżka w Windows zawiera literę ze znakiem diakrytycznym (na przykład użytkownik «Nicolò»), do wersji 0.9.9 automatyczna aktualizacja się nie instalowała: tę wersję pobierz ręcznie, następne przyjdą same.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Albo pobierz `ya-contest_<versione>_amd64.deb` ze strony wydania i zainstaluj go poleceniem `sudo apt install ./ya-contest_<versione>_amd64.deb`: repozytorium dodaje się samo. Polecenia to `ya-contest` i `ya-contest-vhf`, a obie pozycje są w menu aplikacji (Krótkofalarstwo). Aby wszystko usunąć: `sudo apt purge ya-contest`.
+Albo pobierz `ya-contest_<versione>_amd64.deb` ze strony wydania i zainstaluj go poleceniem `sudo apt install ./ya-contest_<versione>_amd64.deb`: repozytorium dodaje się samo, za pierwszym razem; jeśli je potem usuniesz, nie wraca. Polecenia to `ya-contest` i `ya-contest-vhf`, a obie pozycje są w menu aplikacji (Krótkofalarstwo). Aby wszystko usunąć: `sudo apt purge ya-contest`.
 
-**Dołączone bazy danych.** Pakiet zawiera już `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatory UKF) i `vhfdb_eme_ghz.txt` (EME i GHz) w folderze programu `data/db`: check partial, N+1 i lokatory działają od razu. Plik o tej samej nazwie w folderze `dati` profilu zastępuje dołączony. Przy pierwszym uruchomieniu, a potem co 7 dni, program sam pobiera aktualne `cty.dat` i `MASTER.SCP` (po cichu; komunikat pojawia się tylko, gdy jest coś nowego). Lokatory UKF z robota IARU nie pobierają się same, bo strona nie pozwala na to programom: zostaje dołączona kopia, dopóki nie umieścisz nowej w folderze `dati`. Jeśli check partial nie znajdzie żadnej bazy danych, w panelu pojawia się ostrzeżenie z rozwiązaniem.
+**Dołączone bazy danych.** Pakiet zawiera już `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatory UKF) i `vhfdb_eme_ghz.txt` (EME i GHz) w folderze programu `data/db`: check partial, N+1 i lokatory działają od razu. `vhf.csv` i `MasterVHF.dta` pochodzą z bazy danych europejskich zawodów UKF 1. Regionu IARU. Plik o tej samej nazwie w folderze `dati` profilu zastępuje dołączony. Przy pierwszym uruchomieniu, a potem co 7 dni, program sam pobiera aktualne `cty.dat` i `MASTER.SCP` (po cichu; komunikat pojawia się tylko, gdy jest coś nowego). Lokatory UKF z robota IARU nie pobierają się same, bo strona nie pozwala na to programom: zostaje dołączona kopia, dopóki nie umieścisz nowej w folderze `dati`. Jeśli check partial nie znajdzie żadnej bazy danych, w panelu pojawia się ostrzeżenie z rozwiązaniem.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Ustawienia › Bazy danych › Otwórz folder baz danych…) otwiera folder `dati`. Można do niego ręcznie skopiować:
 
@@ -280,7 +285,7 @@ Czcionka interfejsu działa w pełni od następnego uruchomienia; rozmiar i czci
 
 **File › Nuovo contest…** (Plik › Nowe zawody…) otwiera listę zawodów. W polu **Cerca** (Szukaj) wpisz część nazwy lub kodu Cabrillo. Jest to tabela, jeden wiersz na zawody: **Data** (Data: najbliższy termin zawodów), **Contest** (Zawody), **Cabrillo / titolo EDI** (Cabrillo / tytuł EDI: nazwa zapisana w pliku logu), **Modi** (Emisje), **Bande** (Pasma), **Ore** (Godziny). Kliknięcie tytułu kolumny sortuje, kolejne odwraca; domyślnie kolejność jest według daty, od dziś w przód, a wybrane sortowanie zostaje zapamiętane. Data zapisana zwykłą czcionką jest datą opublikowaną; **≈** oznacza datę obliczoną z reguły zawodów (np. «secondo weekend completo di marzo» (drugi pełny weekend marca)), do potwierdzenia; kursywą są zawody, dla których znany jest tylko miesiąc («giorno da fissare» (dzień do ustalenia)), a na samym dole te, dla których znana jest tylko już miniona edycja. Po zatrzymaniu myszy na wierszu pojawia się tekst regulaminu. Po prawej wybiera się zakres (**Tutti** (Wszystkie), **HF**, **VHF / UHF / SHF**) i daty (**Tutte le date** (Wszystkie daty), **Solo date accertate** (Tylko potwierdzone daty), **Prossimi 30 giorni** (Najbliższe 30 dni)). Zawody zastrzeżone dla stacji z innego kraju albo takie, w których z twojego kraju nie zdobywa się punktów, są **wyszarzone** z powodem obok nazwy (np. «in classifica solo stazioni in Germania» (w klasyfikacji tylko stacje w Niemczech), «da fuori W/VE non si fanno punti» (spoza W/VE nie zdobywa się punktów)); kraj wynika ze znaku w **Stazione** (Stacja). Nadal można je wybrać.
 
-Przy uruchomieniu program ponownie otwiera ostatnie zawody i ostatni log. Jeśli zawody są otwierane bez wskazanego logu, plik nazywa się `CODICE_AAAA.yalog`.
+Przy uruchomieniu program ponownie otwiera ostatnie zawody i ostatni log. Jeśli zawody są otwierane bez wskazanego logu, plik nazywa się `CODICE_AAAA.yalog`. Jeśli tego logu nie można znaleźć (pendrive, dysk sieciowy lub chmura jeszcze niegotowe), program zatrzymuje się i pyta: **Riprova** (Spróbuj ponownie), **Scegli il log** (Wybierz log) czy **Comincia un log nuovo** (Zacznij nowy log). Jeśli zaczniesz nowy log, poprzedni nie zostaje zapomniany: gdy znów się pojawi, program ci go zaproponuje.
 
 **Zawody etapowe lub wieczorne.** Jeśli przy uruchomieniu etap z otwartego logu już się skończył, a inny etap tych samych zawodów trwa albo zaczyna się w ciągu 6 godzin, program sam otwiera nowy log z tymi samymi danymi i o tym informuje. Poprzedni log zostaje nienaruszony: znajdziesz go w **File › Apri log…** (Plik › Otwórz log…). Nie dzieje się tak z logiem, który sam otworzyłeś w ciągu ostatnich 24 godzin; w pracy wielooperatorskiej albo gdy daty nie są pewne, jest tylko ostrzeżenie. Wyłącza się to w **Dati e categoria** (Dane i kategoria), pozycja **Contest a tappe** (Zawody etapowe).
 
@@ -299,7 +304,7 @@ Przy otwieraniu zawodów:
 
 Log `.yalog` to plik tekstowy, do którego tylko się dopisuje: każde wprowadzenie, edycja, usunięcie i QTC to wiersz od razu zapisywany na dysk. Nazywa się `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, na przykład `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» zamienia się na «-»): dwa logi z tych samych zawodów, jeden z domu, a drugi z pracy portable, rozróżnisz po nazwie. Jeśli poprawisz znak lub lokator przy otwartym logu, zmieni się też nazwa pliku (nie w pracy wielooperatorskiej). W pierwszym wierszu są podstawowe dane logu. Logi z poprzednich wersji zachowują swoją nazwę i otrzymują te dane przy pierwszym otwarciu. Jeśli komputer się wyłączy, traci się najwyżej bieżące QSO; wiersz urwany po awarii jest pomijany przy ponownym odczycie. **File › Apri cartella dei log** (Plik › Otwórz folder logów) otwiera folder.
 
-**Ten sam log otwarty dwa razy.** Jeśli log jest już otwarty w innej kopii YA-CONTEST, na tym komputerze lub na innym w sieci, tutaj otwiera się **tylko do odczytu**, z czerwonym paskiem u góry: możesz go przeglądać i eksportować, ale nie zapisywać, poprawiać ani usuwać. Dzięki temu numery kolejne się nie powtarzają. Aby pisać stąd, zamknij drugą kopię i naciśnij **Rileggi il log** (Odczytaj log ponownie) na pasku.
+**Ten sam log otwarty dwa razy.** Jeśli log jest już otwarty w innej kopii YA-CONTEST, na tym komputerze lub na innym w sieci, tutaj otwiera się **tylko do odczytu**, z czerwonym paskiem u góry: możesz go przeglądać i eksportować, ale nie zapisywać, poprawiać ani usuwać. Dzięki temu numery kolejne się nie powtarzają. Aby pisać stąd, zamknij drugą kopię i naciśnij **Rileggi il log** (Odczytaj log ponownie) na pasku. Ustawienia zmienione w kopii otwartej tylko do odczytu też się nie zapisują. Przy dwóch kopiach otwartych na różnych logach każda zapisuje tylko to, co w niej zmieniłeś.
 
 **Log z nowszej wersji.** Od wersji 1.0 w każdym logu zapisane jest, którą wersją YA-CONTEST został utworzony. Jeśli otworzysz log z nowszej wersji, na przykład na drugim, niezaktualizowanym komputerze, program najpierw robi jego kopię obok logu, `…_versione-1-2-0.copia-data-ora.yalog`, a potem informuje o tym na żółtym pasku u góry, podając ścieżkę kopii. Możesz pracować od razu: danych, których ta wersja nie zna, nie widać, ale przy poprawianiu QSO lub QTC zostają w logu. Kopia jest tylko jedna dla danego logu i wersji. Jeśli kopia się nie uda, pasek mówi dlaczego, a log i tak się otwiera. Ostrzeżenie pojawia się tylko wtedy, gdy format logu naprawdę się zmienił, nie przy każdej wersji; wyłącza się je w **Impostazioni › Rete › Backup** (Ustawienia › Sieć › Kopia zapasowa), pole **Log di una versione più nuova** (Log z nowszej wersji), ale kopia i tak jest robiona.
 
@@ -404,7 +409,7 @@ Gdy stacja ci odpowie, przejdź do wymiany spacją lub klawiszem Tab. Po odpowie
 
 **Przestrojenie VFO w S&P** (tylko KF). Jeśli odejdziesz od stacji wpisanej, ale jeszcze niewywołanej, znak znika z pola, dzięki czemu nie zapiszesz stacji na częstotliwości innej. Zostaje na band map, tam gdzie był, z bladym znacznikiem «non chiamata» (niewywołana). Jeśli wpisałeś już wymianę, nic się nie zmienia. Wyłącza się to przez **Cambio di stazione in S&P** (Zmiana stacji w S&P; rozdział 15).
 
-**Kiedy QSO trafia do logu.** QSO zostaje zapisane, gdy komunikat, który je kończy, naprawdę wychodzi w eter. Jeśli nie wyjdzie (radio odłączone, nadawanie niedozwolone, Esc przed rozpoczęciem), pola pozostają wypełnione i widać «⚠ … non registrato, il messaggio non è partito» (… niezalogowany, komunikat nie wyszedł): naciśnij ponownie Enter albo **Ctrl+Enter**, aby mimo to zapisać. Po Esc, gdy komunikat jest już w eterze, QSO jest w logu i program o tym mówi. Jeśli nie ma nic do nadania, zapis następuje od razu.
+**Kiedy QSO trafia do logu.** QSO zostaje zapisane, gdy komunikat, który je kończy, naprawdę wychodzi w eter. Jeśli nie wyjdzie (radio lub port odłączone, PTT niegotowe, nadawanie niedozwolone, Esc przed rozpoczęciem), pola pozostają wypełnione i widać «⚠ … non registrato, il messaggio non è partito» (… niezalogowany, komunikat nie wyszedł): naciśnij ponownie Enter albo **Ctrl+Enter**, aby mimo to zapisać. Po Esc, gdy komunikat jest już w eterze, QSO jest w logu i program o tym mówi. Jeśli nie ma nic do nadania, zapis następuje od razu.
 
 W fonii F5 + F2 to dwa komunikaty głosowe jeden po drugim, przy włączonym PTT.
 
@@ -671,7 +676,7 @@ Kluczownik wybiera się w **Impostazioni › Radio, keyer e audio › Manipolazi
 | none | bez kluczownika |
 | winkeyer | WinKeyer na wybranym porcie; prędkość, waga i czasy PTT (używanego pasma) pochodzą z YA-CONTEST |
 | dtr / rts | linia DTR lub RTS portu szeregowego (także tego samego co CAT, przez wewnętrzny mostek) |
-| audio | ton CW na wejście audio radia, które pozostaje w USB/AM/FM |
+| audio | ton CW na wejście audio radia, które pozostaje w USB/AM/FM; komunikaty wywoływane jeden po drugim ustawiają się w kolejce |
 | cat | CW generuje radio przez CAT, jeśli Hamlib na to pozwala |
 
 Przy DTR/RTS, jeśli PTT używa tej samej linii co kluczownik, osobne PTT nie jest używane.
@@ -1018,7 +1023,7 @@ Wszystko ustawia się w **Impostazioni › Radio, keyer e audio…** (Ustawienia
 
 Lista radiostacji pochodzi z załadowanej biblioteki Hamlib (w przeciwnym razie z `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache na początku, potem pozostałe marki. Wpisz pierwsze litery, aby wyszukać. Liczba w nawiasie to model Hamlib.
 
-Jeśli radio nie odpowiada, program sam ponawia próby. Odczytana częstotliwość trafia na pasek radia; emisja radia zmienia emisję programu (w zawodach tylko FT8/FT4 lub przy aktywnym WSJT-X DATA/USB liczy się jako FT8/FT4). Program pamięta ostatnią częstotliwość na każdym paśmie i w każdej emisji. Jeśli radio odrzuci częstotliwość (pasmo, którego nie ma, przekroczony zakres), ekran i log wracają na rzeczywistą.
+Jeśli radio nie odpowiada albo odłączy się kabel USB, program sam ponawia próby: gdy połączenie wróci, nie trzeba otwierać ustawień. Odczytana częstotliwość trafia na pasek radia; emisja radia zmienia emisję programu (w zawodach tylko FT8/FT4 lub przy aktywnym WSJT-X DATA/USB liczy się jako FT8/FT4). Program pamięta ostatnią częstotliwość na każdym paśmie i w każdej emisji. Jeśli radio odrzuci częstotliwość (pasmo, którego nie ma, przekroczony zakres), ekran i log wracają na rzeczywistą.
 
 **DATA oznacza.** Wiele radiów używa trybu DATA (USB-D, LSB-D) zarówno do RTTY, jak i do komunikatów głosowych z komputera. W **Impostazioni › Radio, keyer e audio…** (Ustawienia › Radio, kluczownik i audio…) wybierasz, co oznacza on dla logu: **secondo il contest** (zależnie od zawodów; domyślnie), **RTTY** lub **SSB**. «Secondo il contest» oznacza SSB w zawodach z fonią i bez RTTY oraz emisji cyfrowych, a RTTY w pozostałych. Przy SSB radio zostaje w DATA.
 
@@ -1098,7 +1103,7 @@ Na **dolnym pasku** pojawia się «Remoto: banda larga» (Zdalnie: szerokie pasm
 
 **Bezpieczeństwo.**
 - Cały ruch (polecenia, audio, widmo) jest szyfrowany **AES-256-GCM**; każda sesja ma nowe klucze (wymiana ECDH P-256 uwierzytelniona kluczem parowania: ktoś, kto ukradłby klucz, nie odszyfruje sesji nagranych wcześniej).
-- **Klucz parowania** jest w ustawieniach YA-CONTEST (impostazioni.json), tak jak hasła radiów i serwisów: nie dawaj tego pliku innym. Aby odebrać dostęp: na serwerze «odbierz dostęp» temu klientowi, w YA-CONTEST «Dimentica» (Zapomnij).
+- **Klucz parowania** jest w ustawieniach YA-CONTEST (impostazioni.json i jego kopie `.buona` oraz `.illeggibile`), tak jak hasła radiów i serwisów: nie dawaj tych plików innym. Aby odebrać dostęp: na serwerze «odbierz dostęp» temu klientowi, w YA-CONTEST «Dimentica» (Zapomnij).
 - Liczby i klucze nigdy nie trafiają do dzienników: w `diagnosi/remoto.log` są tylko stany i pomiary łącza.
 - **Stały kod** serwera jest wygodny, ale mniej bezpieczny niż liczba tymczasowa: dawaj go tylko zaufanym osobom. Serwer wstrzymuje parowanie po zbyt wielu błędnych kodach.
 - Porty serwera otwarte na internet przyjmują tylko sparowanych klientów; z VPN nie trzeba ich otwierać.
@@ -1268,11 +1273,13 @@ Opóźnienie i podtrzymanie można zmieniać osobno dla każdego pasma w **Tabel
 
 **Tempo massimo di trasmissione** (Maksymalny czas nadawania; domyślnie 120 sekund, rozdział 15): jeśli komunikat lub PTT sterowane przez program pozostaje w eterze dłużej, nadawanie zostaje zatrzymane, łącznie z automatycznym CQ; ostrzeżenie przychodzi 10 sekund wcześniej. Liczenie zaczyna się od nowa przy każdym komunikacie i przy każdym znaku pisanym na żywo. Mikrofonu i klucza radia to nie dotyczy.
 
+**Strażnik.** Razem z programem uruchamia się drugi proces YA-CONTEST, bez okna. Jeśli program ulegnie awarii albo zostanie zamknięty na siłę podczas nadawania, strażnik od razu przełącza radio na odbiór; jeśli program się zawiesi, robi to po 5 sekundach. Przy odbiorze nie robi nic i zamyka się razem z programem. Przy porcie szeregowym i całkowicie zawieszonym programie może zadziałać dopiero, gdy zamkniesz program w Menedżerze zadań. Przy IP-TRX-CTRL dba o to serwer.
+
 > ⚠ Ostrzeżenie: Tych zabezpieczeń nie sprawdzono z prawdziwymi radiami i nic nie mogą zrobić, jeśli radio nie słucha już komputera: miej pod ręką wyłącznik radia lub wzmacniacza.
 
 ### TUNE
 
-Przycisk **TUNE** nadaje nośną przez czas ustawiony w **TUNE (secondi)** (TUNE, sekundy; domyślnie 5, od 1 do 60). Ponowne naciśnięcie TUNE lub Esc zatrzymuje.
+Przycisk **TUNE** nadaje nośną przez czas ustawiony w **TUNE (secondi)** (TUNE, sekundy; domyślnie 5, od 1 do 60). Ponowne naciśnięcie TUNE lub Esc zatrzymuje. W trakcie komunikatu TUNE nie rusza; makro CW na DTR/RTS wywołane podczas TUNE rusza po jego zakończeniu.
 
 | Emisja | Co nadaje |
 |---|---|
@@ -1296,7 +1303,13 @@ Sekcja **Amplificatore** (Wzmacniacz) okna radia:
 | Elecraft KPA1500 | COM 38400 lub sieć |
 | FlexRadio PowerGenius XL | sieć |
 
-Stan pojawia się na dolnym pasku: OPER/STBY/TX, pasmo, moc, WFS, temperatura i ewentualna usterka (z ⚠, w kolorze alarmowym). **Kliknięcie** stanu: OPER/STBY. **Ctrl+kliknięcie**: reset alarmów. Z **Banda automatica** (Automatyczne pasmo) wzmacniacz podąża za pasmem radia, nigdy podczas nadawania.
+Stan pojawia się na dolnym pasku: OPER/STBY/TX, pasmo, moc, WFS, temperatura i ewentualna usterka (z ⚠, w kolorze alarmowym). **Kliknięcie** stanu: OPER/STBY. **Ctrl+kliknięcie**: reset alarmów. Z **Banda automatica** (Automatyczne pasmo) wzmacniacz podąża za pasmem radia, nigdy podczas nadawania. Przy SPE Expert **prawy przycisk** otwiera jego panel.
+
+**Pannello SPE Expert** (Panel SPE Expert; Impostazioni › Pannello SPE Expert… (Ustawienia › Panel SPE Expert…)): OPER, STBY, TUNE, antena, wejście, moc L/M/H, podświetlenie wyświetlacza, wyłączanie oraz wskaźniki: moc, SWR anteny i SWR przed ATU, napięcie, prąd, temperatury. Podczas nadawania działają tylko STBY i podświetlenie; TUNE tylko w STBY. Jeśli wzmacniacz nie pokazuje skutku naciśnięcia klawisza, program o tym mówi i go nie powtarza: sprawdź wyświetlacz. Przy Taurusie 1.0K są tylko OPER/STBY, podświetlenie i wskaźniki. Panel usuwa się opcją **Pannello SPE Expert** (Panel SPE Expert) w sekcji Amplificatore (Wzmacniacz).
+
+**Accendi…** (Włącz…) włącza Experta z komputera, tylko przez kabel USB, po potwierdzeniu. Nie przez sieć, nie przez RS-232, nie z Expertem 1K-FA ani z Taurusem 1.0K.
+
+> ⚠ Ostrzeżenie: Włączania z komputera nigdy nie wypróbowano na prawdziwym wzmacniaczu.
 
 > ⚠ Ostrzeżenie: Protokoły wzmacniaczy przetestowano na symulatorach zbudowanych według oficjalnej dokumentacji, a nie na prawdziwym wzmacniaczu. Szczegóły w `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Wzmacniacz pracuje tylko na pasmach **dozwolonych**: tych, które obejmuje model
 
 Gdy radio przechodzi na niedozwolone pasmo, działa ustawienie **Fuori dalle bande ammesse** (Poza dozwolonymi pasmami):
 
-- **STBY automatico** (Automatyczne STBY) (domyślnie): PA przechodzi w STBY i nadaje się bez niego; żadnego polecenia pasma dla tego pasma. Przed każdym nadawaniem programu (CW, RTTY, głos, klawiatura CW) program czeka, aż PA potwierdzi STBY: jeśli nie potwierdzi w ciągu sekundy, program nie nadaje.
+- **STBY automatico** (Automatyczne STBY) (domyślnie): PA przechodzi w STBY i nadaje się bez niego; żadnego polecenia pasma dla tego pasma. Przed każdym nadawaniem programu (CW, RTTY, głos, klawiatura CW) program czeka, aż PA potwierdzi STBY: jeśli nie potwierdzi w ciągu sekundy, program nie nadaje. Także na dozwolonym paśmie czeka do sekundy, aż PA potwierdzi pasmo: jeśli nie potwierdzi, przełącza go w STBY i nadaje samym radiem.
 - **Blocca la trasmissione del programma** (Blokuj nadawanie programu): żadnego PTT, dopóki nie wrócisz na dozwolone pasmo.
 - **Solo avviso** (Tylko ostrzeżenie).
 
-Z opcją **Rimetti OPER** (Przywróć OPER) PA po powrocie na dozwolone pasmo sam wraca do OPER, ale tylko jeśli STBY ustawił program, bez alarmów i po potwierdzeniu przez PA właściwego pasma. Nigdy poleceń pasma, STBY ani OPER podczas nadawania.
+Z opcją **Rimetti OPER** (Przywróć OPER) PA po powrocie na dozwolone pasmo sam wraca do OPER, ale tylko jeśli STBY ustawił program, bez alarmów i po potwierdzeniu przez PA właściwego pasma. Nigdy poleceń pasma, STBY ani OPER podczas nadawania. Zmiana pasma lub STBY zażądane podczas nadawania wychodzą, gdy tylko wróci odbiór.
 
 Pasma zawodów **nigdy nie blokują** wzmacniacza: poza zawodami pracuje się też do dyplomów, łącznie z WARC i 60 m. Z opcją **Avvisa quando la banda non è del contest aperto** (Ostrzegaj, gdy pasmo nie należy do otwartych zawodów) pojawia się tylko ostrzeżenie.
 
@@ -1401,6 +1414,8 @@ Od jednego do czterech rotorów, w **Ustawienia › Rotory antenowe…**. Rotor 
 | Alt+L / Alt+Shift+L | obraca rotory pasma w stronę stacji z pola znaku / długa droga |
 | Ctrl+Shift+B | **zatrzymuje wszystkie rotory** |
 
+Po **STOP** program pisze «fermo» (zatrzymany) dopiero, gdy widzi, że antena stoi. Jeśli STOP nie dociera, powtarza go przez dwie minuty i o tym mówi; jeśli antena nadal się obraca po trzech STOP, odłącz zasilanie sterownika. EasyComm I nie ma polecenia STOP.
+
 **Sektory zabronione.** Wpisuje się je po jednym w wierszu, w stopniach i zgodnie z ruchem wskazówek zegara, z nazwą, jeśli chcesz: `120-150 tetto del vicino`. Drugi zakres w tym samym wierszu albo nazwa zawierająca dwie liczby połączone łącznikiem (`casa 12-14`) zostaje odrzucona. Poprzedni zapis, bez nazw i ze średnikiem (`300-20; 90-110`), nadal jest dobry. Widać je na czerwono na różach i na mapie (wyłącza się to w zakładce **Opcje**), a obchód nasłuchu pomija przystanki, które w nie wpadają. Rotor tam nie wjeżdża, a jeśli jest sterowany bezpośrednio, wybiera drogę, która przez nie nie przechodzi; jeśli takiej nie ma, nie rusza się, a program mówi, który sektor na to nie pozwala. Przy YA-ROT, PstRotator, formacie N1MM i serwerze zdalnym sprawdzany jest tylko cel, bo o drodze decydują one same.
 
 **Bezpieczeństwo.** Jeśli rotor dostał polecenie, ale pozycja nie zmienia się przez 10 sekund, albo obraca się dłużej niż 120 sekund, program zatrzymuje go i ostrzega (**Zablokowany rotor** i **Najdłuższy obrót**, 0 = kontrola wyłączona). Potrzebny jest rotor, który podaje swoją pozycję.
@@ -1441,7 +1456,7 @@ Co robi program:
 
 ## 11. Klaster i spoty
 
-W **Impostazioni › Rete…** (Ustawienia › Sieć…), sekcja **Cluster / RBN / skimmer**, wybierz węzeł z listy: 58 publicznych węzłów ze skimmerami CW/RTTY (plik `data/clusters.csv`), najpierw serwery RBN, potem węzły włoskie, europejskie i reszta świata. Obok nazwy jest typ skimmera. Albo wybierz jeden z dwóch **indirizzi tuoi** (twoich adresów, host:port). Z **Connetti all'avvio** (Połącz przy uruchomieniu) program łączy się z twoim znakiem; domyślnie wyłączone.
+W **Impostazioni › Rete…** (Ustawienia › Sieć…), sekcja **Cluster / RBN / skimmer**, wybierz węzeł z listy: 58 publicznych węzłów ze skimmerami CW/RTTY (plik `data/clusters.csv`), najpierw serwery RBN, potem węzły włoskie, europejskie i reszta świata. Obok nazwy jest typ skimmera. Albo wybierz jeden z dwóch **indirizzi tuoi** (twoich adresów, host:port). Z **Connetti all'avvio** (Połącz przy uruchomieniu) program łączy się z twoim znakiem; domyślnie wyłączone. Jeśli klaster przez 15 minut nic nie przysyła, program sam łączy się ponownie i mówi o tym na dolnym pasku.
 
 | Aktywność | Zalecany węzeł |
 |---|---|
@@ -1517,12 +1532,18 @@ Kilka kopii YA-CONTEST w sieci współdzieli log, z blokadą nadawania (interloc
 2. Na jednym stanowisku: **Collega più postazioni** (Połącz stanowiska) włączone, **Questa postazione** (To stanowisko) = principale (główne).
 3. Na pozostałych: secondaria (pomocnicze), z **Indirizzo della principale** (Adres głównego; np. 192.168.1.10).
 4. **Nome della postazione** (Nazwa stanowiska) różna na każdym (np. RUN1, MULT; puste = nazwa komputera). Jeśli dwa komputery mają tę samą nazwę, drugi zostaje odrzucony z komunikatem, by ją zmienić.
-5. Ten sam **Porta TCP** (Port TCP; domyślnie 12070) i ta sama **Parola segreta** (Tajne hasło) na wszystkich.
+5. Ten sam **Porta TCP** (Port TCP; domyślnie 12070). **Parola segreta** (Tajne hasło) tworzy samo stanowisko główne: na pozostałych się go nie wpisuje.
 6. **Trasmettitore** (Nadajnik): 1 (run) lub 2 (mult / TX2).
+
+**Wejście komputera do sieci.** Za pierwszym razem stanowisko pomocnicze prosi o wejście: u góry, na obu komputerach, pojawia się ten sam 6-cyfrowy kod. Jeśli się zgadza, na stanowisku głównym naciśnij **Accetta** (Przyjmij). Komputer dostaje hasło i zostaje wśród **PC di fiducia** (Zaufane PC; **Impostazioni › Rete…** (Ustawienia › Sieć…)): następnym razem wchodzi sam. Po **Rifiuta** (Odrzuć) ten komputer nie nalega: **Chiedi di nuovo** (Poproś ponownie) próbuje jeszcze raz.
+
+Jeśli zaufany komputer przedstawi się innym kluczem, sieć się zatrzymuje i pyta: **È lo stesso PC** (To ten sam PC) wybierz tylko wtedy, gdy zainstalowałeś go ponownie albo wgrałeś na niego starszą wersję. **Togli** (Usuń), na stanowisku głównym, usuwa komputer z sieci i zmienia hasło; pozostałe same dostają nowe.
+
+Komputer ze starszą wersją nie umie poprosić o wejście: zaktualizuj go albo przepisz na niego hasło ręcznie (**Mostra** (Pokaż) lub **Copia** (Kopiuj) na stanowisku głównym). Aktualizuj wszystkie komputery razem, nigdy w trakcie zawodów.
 
 QSO i QTC z każdego stanowiska trafiają do logu pozostałych; edycje i usunięcia również. Już wypełniony log jest przesyłany przy pierwszej synchronizacji. Stan połączenia pojawia się na dolnym pasku. Obok logu jest plik `.multiop.json` ze stanem współdzielenia. W zawodach z numerem kolejnym numer **rezerwuje się na stanowisku głównym**, gdy nadajesz wymianę (na fonii, gdy przechodzisz ze znaku do wymiany): to on trafia do logu i, dopóki sieć działa, dwaj operatorzy nigdy nie nadają tego samego. Jeśli QSO się nie uda, numer zostaje luką w serii. Jeśli stanowisko główne nie odpowiada, ostrzeżenie informuje, że używany jest licznik tego komputera.
 
-**Inny log.** Jeśli log stanowiska pomocniczego ma inny znak albo QSO oddalone o więcej niż 3 godziny od tych w sieci, żadne QSO nie są wymieniane, dopóki nie wybierzesz: **Log nuovo vuoto** (Nowy pusty log; wypełnia się QSO z sieci, a obecny zostaje w archiwum), **Unisci** (Scal; dwa logi stają się jednym, dla wszystkich) lub **Annulla** (Anuluj; stanowisko pozostaje odłączone, a **Collega** (Połącz) na pasku u góry próbuje ponownie). Log próbny zrobiony tuż przed zawodami może wyglądać na ten sam: sprawdź sam.
+**Inny log.** Jeśli log stanowiska pomocniczego ma inny znak (nawet jeśli jest pusty) albo QSO oddalone o więcej niż 3 godziny od tych w sieci, żadne QSO nie są wymieniane, dopóki nie wybierzesz: **Log nuovo vuoto** (Nowy pusty log; wypełnia się QSO z sieci, a obecny zostaje w archiwum), **Unisci** (Scal; dwa logi stają się jednym, dla wszystkich) lub **Annulla** (Anuluj; stanowisko pozostaje odłączone, a **Collega** (Połącz) na pasku u góry próbuje ponownie). Log próbny zrobiony tuż przed zawodami może wyglądać na ten sam: sprawdź sam.
 
 **Czas komputerów.** Jeśli zegar któregoś stanowiska i zegar stanowiska głównego różnią się o więcej niż 2 sekundy, pojawia się ostrzeżenie. Zegary nie są zmieniane: zsynchronizuj je w systemie operacyjnym.
 
@@ -1539,6 +1560,8 @@ QSO i QTC z każdego stanowiska trafiają do logu pozostałych; edycje i usunię
 Wiadomości zostają, dopóki program jest otwarty.
 
 ### Gdy stanowisko główne przestaje działać
+
+Jeśli stanowisko główne odpowiada, ale nie wpuszcza komputera, pasek pokazuje «Non collegato» (Brak połączenia) i powód: tajne hasło, zegar, nazwa już używana, inne zawody. W takim przypadku **Diventa principale** (Zostań głównym) się nie pojawia: byłyby dwa stanowiska główne.
 
 Po 5 sekundach bez odpowiedzi na stanowiskach pomocniczych pojawia się u góry pasek «Rete caduta dalle …» (Sieć przerwana od …). Każdy dalej zapisuje na swoim komputerze.
 
@@ -1585,11 +1608,11 @@ Przed każdym nadawaniem (makro, głos, TUNE, klawiatura CW) stanowisko prosi o 
 
 W IAC każdego znaku używa tylko jego właściciel. Grupa może pracować z jednym logiem, z tego samego komputera lub z kilku komputerów w sieci: każdy operator ma własne duplikaty, własne bonusy, własne punkty i własne pliki EDI. Ze znakiem sekcji (IQ) log pozostaje jeden, z operatorami wpisanymi w polu operatorów.
 
-**Operatorzy.** W **Impostazioni › Operatori, ognuno col suo nominativo…** (Ustawienia › Operatorzy, każdy z własnym znakiem…) naciśnij **Aggiungi un operatore** (Dodaj operatora) i wpisz znak, lokator, waty, imię, e-mail, PClub (kod sekcji ARI, 3 znaki) oraz, jeśli trzeba, podkategorię. Puste lokator i waty są takie jak u właściciela logu. Na górze są zasady, które trzeba znać przed rozpoczęciem. Jeśli poprawisz znak, zmienia się on także w QSO, które ten operator już zrobił, tutaj i na pozostałych stanowiskach. Nowy log rozpoczyna właściciel.
+**Operatorzy.** W **Impostazioni › Operatori, ognuno col suo nominativo…** (Ustawienia › Operatorzy, każdy z własnym znakiem…) naciśnij **Aggiungi un operatore** (Dodaj operatora) i wpisz znak, lokator, waty, imię, e-mail, PClub (kod sekcji ARI, 3 znaki) oraz, jeśli trzeba, podkategorię. Puste lokator i waty są takie jak u właściciela logu. Na górze są zasady, które trzeba znać przed rozpoczęciem. Jeśli poprawisz znak, także znak właściciela, zmienia się on w już zrobionych QSO i we wpisach do dokończenia, tutaj i na pozostałych połączonych stanowiskach; kto tam pracuje pod tym znakiem, dostaje właściwy. Nowy log rozpoczyna właściciel.
 
 **Zmiana operatora.** Kliknij znak obok **Operatore:** (Operator:), pod polami, i wybierz, kto teraz pracuje; albo wpisz **OPON** i naciśnij Enter. Od tej chwili znak, lokator i moc są jego w komunikatach, w QSO i w wyniku. W logu kolumna **Operatore** (Operator) mówi, czyje jest każde QSO. Po ponownym otwarciu logu zaczyna się od tego, kto ostatnio pracował.
 
-**Kilka komputerów w sieci.** Każde QSO pozostaje tego, kto je zrobił. Ale **dane operatorów nie przechodzą przez sieć**: znak, lokator i resztę trzeba wpisać na każdym komputerze. Jeśli przyjdzie QSO operatora, którego tam nie ma, w wierszu **Operatore** (Operator) pojawia się **⚠ NOMINATIVO: da completare** (ZNAK: do uzupełnienia): kliknij, sprawdź znak i lokator, potem **OK**. Jego QSO nie liczą się innym; dopóki lokator jest pusty, kilometry liczy się od lokatora właściciela. Jeśli zamiast znaku jest «?», wpisz, kto zrobił te QSO.
+**Kilka komputerów w sieci.** Każde QSO pozostaje tego, kto je zrobił. Ale **dane operatorów nie przechodzą przez sieć**: znak, lokator i resztę trzeba wpisać na każdym komputerze. Przechodzi tylko poprawka znaku, do komputerów połączonych w danej chwili: na komputerze, który był odłączony, popraw go także tam. Jeśli przyjdzie QSO operatora, którego tam nie ma, w wierszu **Operatore** (Operator) pojawia się **⚠ NOMINATIVO: da completare** (ZNAK: do uzupełnienia): kliknij, sprawdź znak i lokator, potem **OK**. Jego QSO nie liczą się innym; dopóki lokator jest pusty, kilometry liczy się od lokatora właściciela. Jeśli zamiast znaku jest «?», wpisz, kto zrobił te QSO.
 
 **Kopiowanie z poprzedniego logu (Copia dal log precedente).** Przygotowuje listę, **nie zapisuje QSO**: regulamin wymaga, by każdy operator naprawdę zrobił swoje.
 
@@ -1597,7 +1620,7 @@ W IAC każdego znaku używa tylko jego właściciel. Grupa może pracować z jed
 - Kliknięcie stacji albo **Alt+D** dla pierwszej wstawia do pól znak i lokator, do potwierdzenia. Częstotliwość się nie zmienia i nic nie jest nadawane.
 - Zawołaj stację i zrób QSO: trafia do logu klawiszem Enter, z własnym raportem i własną godziną. Potem stacja znika z listy.
 
-**Jeden EDI na operatora i na pasmo.** **File › Prepara i log EDI per l'invio…** (Plik › Przygotuj logi EDI do wysłania…) zapisuje je wszystkie naraz; przez **File di:** (Pliki operatora:) wybierasz, czyją kontrolę oglądać. Każdy wysyła swoje. Podkategoria (NEWBIE, PORTATILE) trafia do uwag w pliku. Jeśli zaimportujesz plik EDI, Cabrillo lub ADIF operatora, którego nie ma w logu, wchodzi on do grupy ze swoimi QSO; przy Cabrillo i ADIF program najpierw pyta (**Aggiungi e importa** (Dodaj i importuj)). Potem sprawdź jego dane wśród operatorów.
+**Jeden EDI na operatora i na pasmo.** **File › Prepara i log EDI per l'invio…** (Plik › Przygotuj logi EDI do wysłania…) zapisuje je wszystkie naraz; przez **File di:** (Pliki operatora:) wybierasz, czyją kontrolę oglądać. Każdy wysyła swoje. Podkategoria (NEWBIE, PORTATILE) trafia do uwag w pliku. Jeśli zaimportujesz plik EDI, Cabrillo lub ADIF operatora, którego nie ma w logu, wchodzi on do grupy ze swoimi QSO; mówi o tym podsumowanie przed importem. Potem sprawdź jego dane wśród operatorów.
 
 **Co wychodzi i pod jakim znakiem.** QSO wychodzi tylko pod znakiem tego, kto je zrobił. Tam, gdzie serwis przechowuje tylko jeden znak, pozostałe QSO są pomijane, a ostrzeżenie mówi, ile ich jest.
 
@@ -1639,7 +1662,7 @@ Wszystko w **Impostazioni › Rete…** (Ustawienia › Sieć…); po OK połąc
 
 > ⚠ Ostrzeżenie: Nie wysyłaj drogi na ten sam port, na którym YA-CONTEST odbiera z WSJT-X: dwa programy na tym samym komputerze nie mogą nasłuchiwać tego samego portu (poza multicastem). Własne QSO YA-CONTEST, które wracają, i tak są ignorowane.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (domyślnie wyłączone, port 2237): dekodowania pojawiają się w Testo ricevuto (Tekst odebrany), QSO zapisane przez WSJT-X same trafiają do logu («Registrato da …», «Zapisane przez …»), ze zdekodowanym lokatorem, jeśli wymiana go nie zawiera; to samo QSO otrzymane dwukrotnie jest odrzucane. Emisja podąża za WSJT-X tylko wtedy, gdy radio jest w DATA albo nie ma CAT; w CW, SSB i FM zostaje emisja radia. W zawodach bez fonii podąża za nim także w SSB. Bez CAT pasmo podaje WSJT-X: 28,074 MHz to 10 metrów albo 144 MHz, jeśli w **Tabella per banda…** (Tabela pasm…) jest taki transwerter, a zawody są tylko UKF. Jeśli zawody nie dopuszczają tej emisji, QSO nie trafia do logu: zostaje w logu WSJT-X, a komunikat o tym mówi. Jeśli port jest już używany przez inny program (JTAlert, GridTracker, inny logger), użyj **Indirizzo multicast** (Adres multicast) 224.0.0.1, tego samego w WSJT-X (Settings › Reporting › UDP Server): wtedy odbierają wszyscy.
+**WSJT-X / JTDX / MSHV / NBMODES** (domyślnie wyłączone, port 2237): dekodowania pojawiają się w Testo ricevuto (Tekst odebrany), QSO zapisane przez WSJT-X same trafiają do logu («Registrato da …», «Zapisane przez …»), ze zdekodowanym lokatorem, jeśli wymiana go nie zawiera; to samo QSO otrzymane dwukrotnie jest odrzucane. Emisja podąża za WSJT-X tylko wtedy, gdy radio jest w DATA albo nie ma CAT; w CW, SSB i FM zostaje emisja radia. W zawodach bez fonii podąża za nim także w SSB. Bez CAT pasmo podaje WSJT-X: 28,074 MHz to 10 metrów albo 144 MHz, jeśli w **Tabella per banda…** (Tabela pasm…) jest taki transwerter, a zawody są tylko UKF. Jeśli zawody nie dopuszczają tej emisji, QSO nie trafia do logu: zostaje w logu WSJT-X, a komunikat o tym mówi. Jeśli port jest już używany przez inny program (JTAlert, GridTracker, inny logger), użyj **Indirizzo multicast** (Adres multicast) 224.0.0.1, tego samego w WSJT-X (Settings › Reporting › UDP Server): wtedy odbierają wszyscy. Liczą się tylko programy działające na tym komputerze; jeśli twój WSJT-X jest na innym komputerze, włącz **Da un altro PC** (Z innego PC).
 
 ### Wynik online
 
@@ -1680,13 +1703,13 @@ Niektóre zawody mają różne nazwy na różnych serwerach i YA-CONTEST sam je 
 
 ### Kopia zapasowa
 
-**Cartella di copia (anche cloud)** (Folder kopii, także w chmurze): na przykład folder OneDrive lub Dropbox albo pendrive. Log jest kopiowany co 10 QSO i co 10 minut do nowego pliku, `… .copia-data-ora.yalog`; zostaje 5 ostatnich kopii każdego logu.
+**Cartella di copia (anche cloud)** (Folder kopii, także w chmurze): na przykład folder OneDrive lub Dropbox albo pendrive. Wpisz go lub wybierz przyciskiem **Sfoglia…** (Przeglądaj…). Log jest kopiowany co 10 QSO i co 10 minut do nowego pliku, `… .copia-data-ora.yalog`; zostaje 5 ostatnich kopii każdego logu.
 
 Jeśli brakuje folderu, przy otwieraniu nowych zawodów proponuje go żółty pasek u góry: **Scegli la cartella…** (Wybierz folder…), **Non chiedermelo più** (Nie pytaj więcej) lub **Chiudi** (Zamknij) (pole **Senza cartella** (Bez folderu)). Jeśli kopia przestaje się udawać, na przykład dlatego, że pendrive się odłączył, pasek mówi o tym z podaniem przyczyny, dopóki kopiowanie nie wróci; otwarty log pozostaje nietknięty.
 
 ### Club Log
 
-Z **Invia i QSO a Club Log** (Wysyłaj QSO do Club Log) każde właśnie zapisane QSO trafia do clublog.org w zawodach **DXpedition**; z **Anche nei contest** (Także w zawodach) we wszystkich zawodach. Bez sieci QSO czekają w kolejce i wychodzą, gdy sieć wróci. Potrzebne są **E-mail**, **Password** (Hasło; najlepiej «Application Password» Club Log), **Nominativo del log** (Znak logu; puste = znak z otwartych zawodów) i **Chiave API** (Klucz API), który Club Log wydaje na prośbę skierowaną do swojego helpdesku.
+Z **Invia i QSO a Club Log** (Wysyłaj QSO do Club Log) każde właśnie zapisane QSO trafia do clublog.org w zawodach **DXpedition**; z **Anche nei contest** (Także w zawodach) we wszystkich zawodach. Bez sieci QSO czekają w kolejce i wychodzą, gdy sieć wróci. Jeśli Club Log odrzuci QSO, dolny pasek mówi które i dlaczego, a pozostałe są nadal wysyłane. Potrzebne są **E-mail**, **Password** (Hasło; najlepiej «Application Password» Club Log), **Nominativo del log** (Znak logu; puste = znak z otwartych zawodów) i **Chiave API** (Klucz API), który Club Log wydaje na prośbę skierowaną do swojego helpdesku.
 
 **File › Invia tutto il log a Club Log** (Plik › Wyślij cały log do Club Log) wysyła cały log w jednym pliku: przy pierwszym wysłaniu lub po długim braku sieci. W grupie w IAC wychodzą tylko QSO jednego znaku (rozdział 12).
 
@@ -1736,9 +1759,9 @@ Szczegóły Cabrillo zgodnie z regulaminami:
 - kolumna nadajnika dla WRTC, dla multi-two i dla multi-single, które dopuszczają stację mnożnikową;
 - CQ WW RTTY: «DX» dla stacji spoza USA i Kanady; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Plik › Importuj › Log Cabrillo, ADIF lub EDI…) dodaje QSO do otwartych zawodów, pomijając te już obecne (ten sam znak, pasmo, emisja i minuta; jeśli w pliku są dwa w tej samej minucie, a w logu tylko jedno, drugie zostaje dodane). W zawodach WAE z pliku Cabrillo (także z N1MM) wczytywane są również **QTC**, odebrane i nadane, bez powtarzania tych, które już są w logu. **File › Importa › Definizione di contest N1MM (.udc)…** (Plik › Importuj › Definicja zawodów N1MM (.udc)…) dodaje zawody (zapisane w `contest` w profilu): sprawdź punkty i mnożniki, UDC nie opisuje wszystkich.
+**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Plik › Importuj › Log Cabrillo, ADIF lub EDI…) najpierw pokazuje podsumowanie wszystkich wybranych plików: znak, daty, QSO nowe i już obecne w logu oraz ostrzeżenia (inne zawody, inny znak, poza czasem zawodów). Po naciśnięciu **Importa** (Importuj) program robi kopię logu obok oryginału i dodaje QSO, pomijając te już obecne (ten sam znak, pasmo, emisja i minuta; jeśli w pliku są dwa w tej samej minucie, a w logu tylko jedno, drugie zostaje dodane). W zawodach WAE z pliku Cabrillo (także z N1MM) wczytywane są również **QTC**, odebrane i nadane, bez powtarzania tych, które już są w logu. **File › Importa › Definizione di contest N1MM (.udc)…** (Plik › Importuj › Definicja zawodów N1MM (.udc)…) dodaje zawody (zapisane w `contest` w profilu): sprawdź punkty i mnożniki, UDC nie opisuje wszystkich. **Modifica › Annulla ultima modifica al log** (Edycja › Cofnij ostatnią zmianę w logu) usuwa wszystko razem, łącznie z QTC, także na pozostałych stanowiskach.
 
-**Import pliku EDI.** Najpierw pojawia się podgląd: ile QSO jest nowych, ile jest już w logu (ta sama stacja i pasmo w odstępie do 10 minut; tam, gdzie emisja liczy się przy duplikatach, CW i fonia to dwa QSO), oraz ostrzeżenie, jeśli plik jest z innych zawodów lub innego znaku. Wiersze `ERROR` są pomijane. QSO wchodzą do logu dopiero po naciśnięciu **Unisci** (Scal), a **Modifica › Annulla ultima modifica al log** (Edycja › Cofnij ostatnią zmianę w logu) usuwa je wszystkie naraz.
+**Import pliku EDI.** W podsumowaniu QSO jest już w logu, jeśli ma tę samą stację i pasmo w odstępie do 10 minut (tam, gdzie emisja liczy się przy duplikatach, CW i fonia to dwa QSO). Wiersze `ERROR` są pomijane.
 
 Log wysyła się organizatorowi przez jego stronę lub e-mailem, z wyeksportowanym plikiem Cabrillo (lub EDI).
 
@@ -1759,7 +1782,7 @@ Log wysyła się organizatorowi przez jego stronę lub e-mailem, z wyeksportowan
 
 ### Przygotowanie logów EDI do wysłania
 
-**File › Prepara i log EDI per l'invio…** (Plik › Przygotuj logi EDI do wysłania…) od razu zapisuje po jednym pliku EDI dla każdego zaliczonego pasma w `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (w wersji przenośnej w `profilo/EDI`; przyciskiem **Cambia cartella…** (Zmień folder…) wybierasz inny), plus raport `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, i sprawdza je tak jak roboty sprawdzające (robot IARU/ARI, VHFcc, raporty UBN). U góry podsumowanie według pasm: QSO, duplikaty, punkty, wynik, ODX, sekcja i kategoria. Poniżej uwagi, pasmo po paśmie i najpierw błędy: brakujące, nieprawidłowe lub 4-znakowe lokatory; lokator inny niż w bazach danych (call history, MasterVHF, CALL3, vhf.csv: widać oba) lub niż podany przez tę samą stację na innym paśmie; lokator taki sam jak twój; częstotliwość poza pasmem pliku; nieoznaczone duplikaty; QSO poza datami lub dłuższe niż czas trwania zawodów; RST i numery kolejne brakujące, nienumeryczne, powtórzone lub z lukami; kod emisji niezgodny z RST; nieprawidłowe znaki; niepełny nagłówek (PCall, PWWLo, PSect, PBand, RName, e-mail w RHBBS, operatorzy przy wielu operatorach, TName); przeliczone punkty, sumy i ODX; nietypowe odległości na mikrofalach. W Europie lokatora nie zmienia się w czasie zawodów: QSO nadane z innym lokatorem albo pliki różnych pasm z różnym PWWLo to błędy. Kliknięcie uwagi zaznacza QSO w logu (dwuklik w logu, by je poprawić); potem **Ricontrolla e riscrivi** (Sprawdź ponownie i zapisz). Jeśli nie wybrano sekcji regulaminu, okno o tym mówi, a **Dati e categoria…** (Dane i kategoria…) pozwala ją wybrać. **Apri cartella** (Otwórz folder) pokazuje pliki gotowe do wgrania na stronę zawodów.
+**File › Prepara i log EDI per l'invio…** (Plik › Przygotuj logi EDI do wysłania…) od razu zapisuje po jednym pliku EDI dla każdego zaliczonego pasma w `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (w wersji przenośnej w `profilo/EDI`; przyciskiem **Cambia cartella…** (Zmień folder…) wybierasz inny), plus raport `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, i sprawdza je tak jak roboty sprawdzające (robot IARU/ARI, VHFcc, raporty UBN). U góry podsumowanie według pasm: QSO, duplikaty, punkty, wynik, ODX, sekcja i kategoria. Poniżej uwagi, pasmo po paśmie i najpierw błędy: brakujące, nieprawidłowe lub 4-znakowe lokatory; lokator inny niż w bazach danych (call history, MasterVHF, CALL3, vhf.csv: widać oba) lub niż podany przez tę samą stację na innym paśmie; lokator taki sam jak twój; częstotliwość poza pasmem pliku; nieoznaczone duplikaty; QSO poza datami lub dłuższe niż czas trwania zawodów; RST i numery kolejne brakujące, nienumeryczne, powtórzone lub z lukami; kod emisji niezgodny z RST; nieprawidłowe znaki; niepełny nagłówek (PCall, PWWLo, PSect, PBand, RName, e-mail w RHBBS, operatorzy przy wielu operatorach, TName); przeliczone punkty, sumy i ODX; nietypowe odległości na mikrofalach. W Europie lokatora nie zmienia się w czasie zawodów: QSO nadane z innym lokatorem albo pliki różnych pasm z różnym PWWLo to błędy. Kliknięcie uwagi zaznacza QSO w logu (dwuklik w logu, by je poprawić); potem **Ricontrolla e riscrivi** (Sprawdź ponownie i zapisz). Jeśli nie wybrano sekcji regulaminu, okno o tym mówi, a **Dati e categoria…** (Dane i kategoria…) pozwala ją wybrać. **Apri cartella** (Otwórz folder) pokazuje pliki gotowe do wgrania na stronę zawodów. Jeśli zmieniłeś plik EDI ręcznie, program nie zapisuje go sam od nowa: pyta **Tieni il mio** (Zachowaj mój) czy **Riscrivi** (Zapisz od nowa). Zachowany plik zostaje bez zmian, nawet jeśli potem poprawisz log; **Ricontrolla e riscrivi** (Sprawdź ponownie i zapisz) pyta jeszcze raz.
 
 **Dokąd wysłać.** U góry są adres, na który wysyła się logi, termin i uwagi z regulaminu, z przyciskiem **Apri** (Otwórz), który prowadzi na stronę lub do poczty. Program sam niczego nie wysyła. Jeśli terminy pasm przypadają w różne dni, kolumna **Entro il** (Do dnia) obok każdego pasma podaje jego datę; u góry i w przypomnieniu przy uruchomieniu jest najbliższa. W grupie w IAC jest jeden plik na każdego operatora i na każde pasmo (rozdział 12).
 
@@ -1964,7 +1987,7 @@ Po OK zawody otwierają się ponownie, a punkty są przeliczane.
 
 **Schermo** (Ekran): **Disegno software** (Renderowanie programowe) przy czarnym oknie, migotaniu lub zawieszaniu się ze starymi sterownikami grafiki; działa od następnego uruchomienia.
 
-**Amplificatore** (Wzmacniacz): Modello (model), Porta COM dell'ampli (port COM wzmacniacza), Velocità (prędkość; 0 = standardowa dla modelu), Indirizzo IP (adres IP; wzmacniacz sieciowy; puste = port COM), Porta di rete (port sieciowy; 0 = standardowy), Banda automatica (automatyczne pasmo; domyślnie włączone).
+**Amplificatore** (Wzmacniacz): Modello (model), Porta COM dell'ampli (port COM wzmacniacza), Velocità (prędkość; 0 = standardowa dla modelu), Indirizzo IP (adres IP; wzmacniacz sieciowy; puste = port COM), Porta di rete (port sieciowy; 0 = standardowy), Banda automatica (automatyczne pasmo; domyślnie włączone), Pannello SPE Expert (panel SPE Expert; domyślnie włączony).
 
 **SO2R (dispositivo OTRSP)** (SO2R, urządzenie OTRSP): Dispositivo (urządzenie; domyślnie brak), Porta COM del dispositivo (port COM urządzenia), Velocità (prędkość; 9600), Cuffie (słuchawki; domyślnie tylko radio z fokusem), Banda al dispositivo (pasmo do urządzenia; wyłączone) i przycisk **Prova manuale…** (Test ręczny…). Szczegóły w rozdziale 10, «SO2R: urządzenie OTRSP».
 
@@ -1976,14 +1999,14 @@ Po OK zawody otwierają się ponownie, a punkty są przeliczane.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (klaster: lista lub twój adres), Indirizzo tuo n. 1 e n. 2 (twój adres nr 1 i nr 2), Connetti all'avvio (połącz przy uruchomieniu) |
 | Band map (mapa pasma) | kolejność, wolne miejsca z kolorem i odległościami; Tieni gli spot scritti da persone (trzymaj spoty wpisane przez ludzi; 30 minut) i Tieni gli spot automatici (trzymaj spoty automatyczne; 30 minut), od 5 do 240; odległość CQ od 50 MHz w górę od słabego głosu (3000 Hz) i od bardzo silnego (10000 Hz); Frequenza di chiamata (częstotliwość wywoławcza: ostrzeżenie, włączone); Distanza per «Nascondi oltre… km» (odległość dla «Ukryj dalsze niż… km»; 800) (rozdział 11) |
-| Altri programmi (inne programy) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (komunikaty UDP jak w N1MM, cel i RadioInfo od razu powyżej (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (port UDP), Indirizzo multicast (adres multicast) |
+| Altri programmi (inne programy) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (komunikaty UDP jak w N1MM, cel i RadioInfo od razu powyżej (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (z innego PC; wyłączone), Porta UDP (port UDP), Indirizzo multicast (adres multicast) |
 | Punteggio online (wynik online) | Questo contest (te zawody), Tutti i contest (wszystkie zawody), Ogni (minuti) (co ile minut), contestonlinescore.com z Nominativo e Password COSB (znak i hasło COSB), contestscope.com, contest.run z Utente e Password (użytkownik i hasło), Altri server (inne serwery) z Utente e Password, Ultimo invio (ostatnie wysłanie) i Invia ora (wyślij teraz) |
 | Aggiornamento automatico (automatyczna aktualizacja) | Cerca da solo le versioni nuove (sam szukaj nowych wersji); Versione nuova (nowa wersja: pobierz ją i zainstaluj, gdy zamykam program); Questa installazione (ta instalacja): rodzaj, ostatnie sprawdzenie i ewentualne polecenie ręczne (rozdział 2) |
 | Backup (kopia zapasowa) | Cartella di copia (folder kopii); Senza cartella (bez folderu: proponuj go, gdy otwieram nowe zawody); Log di una versione più nuova (log z nowszej wersji: ostrzeżenie, włączone) |
 | Club Log | Invia i QSO (wysyłaj QSO), Anche nei contest (także w zawodach), E-mail, Password (hasło), Nominativo del log (znak logu), Chiave API (klucz API) |
 | QRZ.com | Cerca i nominativi (szukaj znaków), Utente (użytkownik), Password (hasło), Invia i QSO al logbook (wysyłaj QSO do logbooka), Anche nei contest (także w zawodach), Chiave API del logbook (klucz API logbooka) |
 | QLog | Invia i QSO a QLog (wysyłaj QSO do QLog), Metodo (metoda: Database lub UDP), File qlog.db (plik qlog.db) i Sfoglia (przeglądaj), Copia di sicurezza (kopia zapasowa), Schemi più recenti (nowsze schematy), Indirizzo UDP di QLog (adres UDP QLog), Prova (test) |
-| Multi-operatore (wielu operatorów) | Collega più postazioni (połącz stanowiska), Questa postazione (to stanowisko), Nome (nazwa), Indirizzo della principale (adres głównego), Porta TCP (port TCP), Parola segreta (tajne hasło), Regole di trasmissione (reguły nadawania), Trasmettitore (nadajnik); Rete caduta (przerwana sieć: pasek u góry, włączony); TX VIETATO (TX zabronione: czerwone pole nad logiem, włączone); CQ automatico e QSO degli altri (automatyczne CQ i QSO innych; włączone) |
+| Multi-operatore (wielu operatorów) | Collega più postazioni (połącz stanowiska), Questa postazione (to stanowisko), Nome (nazwa), Indirizzo della principale (adres głównego), Porta TCP (port TCP), Parola segreta (tajne hasło), PC di fiducia (zaufane PC), Regole di trasmissione (reguły nadawania), Trasmettitore (nadajnik); Rete caduta (przerwana sieć: pasek u góry, włączony); TX VIETATO (TX zabronione: czerwone pole nad logiem, włączone); CQ automatico e QSO degli altri (automatyczne CQ i QSO innych; włączone) |
 
 Znaczenie pól jest opisane w rozdziałach 11, 12 i 13.
 
@@ -2019,7 +2042,7 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | Alt+F9 / Alt+F10 | szybkość CW −2 / +2 WPM |
 | Ctrl+T | tune (tylko w CW) |
 | Ctrl+Home / Ctrl+End | pierwsze / ostatnie QSO w logu |
-| Alt+E | zamyka program |
+| Alt+E | zamyka program; w trakcie zawodów, podczas nadawania lub przy QSO wpisanym do połowy najpierw pyta (**Chiudi** (Zamknij) C, **Resta** (Zostań) R) |
 | Ctrl+A | pokazuje lub ukrywa mapę pasma / klaster |
 | Ctrl+O | godziny aktywności i przerwy (rozdział 5) |
 | Ctrl+B / Ctrl+Shift+B | obraca rotory pasma w stronę stacji / zatrzymuje wszystkie rotory |
@@ -2079,6 +2102,7 @@ Sekcje **Macro CW** (Makra CW) i **Macro RTTY** (Makra RTTY) (po 12 wierszy; w s
 | prawy przycisk | przycisk F | otwiera makro tego klawisza, w używanej serii (RUN lub S&P) |
 | kliknięcie | pasmo na pasku radia | QSY na to pasmo |
 | kliknięcie / Ctrl+kliknięcie | stan wzmacniacza | OPER/STBY / reset alarmów |
+| prawy przycisk | stan wzmacniacza (SPE Expert) | panel Experta |
 | dwukrotne kliknięcie | wiersz logu | edycja QSO |
 | kliknięcie / prawy przycisk | stacja wśród QSO «Da finire» (Do dokończenia) | przywraca częstotliwość, emisję i pola / obraca antenę lub usuwa stację |
 | kliknięcie / prawy przycisk | «↺ 30 s» na dolnym pasku | odtwarza ostatnie 30 sekund / zapisuje je do pliku |
@@ -2114,6 +2138,8 @@ Jeśli są zmienione regulaminy, informuje o tym komunikat na dolnym pasku.
 
 ### Błędy
 
+Nieoczekiwany błąd nie zamyka programu: nadawanie się zatrzymuje, pojawia się okno **Errore imprevisto** (Nieoczekiwany błąd) z przyczyną i pracuje się dalej.
+
 Błędy zapisywane są w `errori.log` w folderze `diagnosi` profilu (**Aiuto › Apri cartella della diagnosi**, Pomoc › Otwórz folder diagnostyki). Powyżej 2 MB plik staje się `errori.log.1` i otwierany jest nowy.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pomoc › Utwórz plik diagnostyczny dla twórców…) zapisuje plik zip w wybranym miejscu, zawierający:
@@ -2138,6 +2164,7 @@ Jeśli program się nie otwiera, uruchom go z `--verboso`: zapisuje wszystko od 
 
 | Problem | Co zrobić |
 |---|---|
+| «il PTT non è pronto» (PTT nie jest gotowe) | nie ma portu PTT albo radio nie odpowiada: sprawdź kabel i **PTT** w Impostazioni › Radio (Ustawienia › Radio). Przy następnym komunikacie program próbuje ponownie |
 | «Hamlib non trovata» (nie znaleziono Hamlib) | Windows: Hamlib jest w pakiecie; Linux: zainstaluj `libhamlib4`; macOS: Hamlib z Homebrew; albo wpisz **Cartella di Hamlib** (folder Hamlib) |
 | «La porta del CAT è aperta da Hamlib» (port CAT jest otwarty przez Hamlib) | włącz **Porta condivisa (ponte interno)** (wspólny port, wewnętrzny mostek), aby używać DTR/RTS na tym samym porcie |
 | «CAT perso» (CAT zerwany), częstotliwość na czerwono | radio nie odpowiada: sprawdź kabel, zasilanie i port. Log działa dalej; potwierdź pasmo przy pierwszym QSO (rozdział 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST jest wolnym oprogramowaniem: GNU General Public License v3.0 lub nows
 
 ## 20. Moduł VHF: czat ON4KST i aircraft scatter
 
-Moduł VHF to drugi program, **YA-CONTEST-VHF**, przeznaczony na drugi ekran podczas zawodów VHF/UHF. Instaluje się razem z YA-CONTEST (w menu Start: «YA-CONTEST VHF»), ale uruchamia się tylko wtedy, gdy YA-CONTEST już działa: w przeciwnym razie pokazuje ostrzeżenie i się zamyka. Dzięki temu program główny pozostaje lekki. W zawodach UKF, które używają któregoś z pasm tego stanowiska, otwiera się sam, nie przejmując klawiatury, i zamyka razem z programem. W zawodach, które mają też pasma KF, otwiera się dopiero, gdy radio przejdzie na jedno z tych pasm od 50 MHz w górę. Jeśli zamkniesz go sam, nie wraca, dopóki nie zmienisz zawodów. Otwiera się go też przez **Visualizza › Apri il modulo VHF** (Widok › Otwórz moduł VHF); samoczynne otwieranie wyłącza się przez **Impostazioni › Modulo VHF da solo nei contest VHF** (Ustawienia › Moduł VHF sam w zawodach UKF).
+Moduł VHF to drugi program, **YA-CONTEST-VHF**, przeznaczony na drugi ekran podczas zawodów VHF/UHF. Instaluje się razem z YA-CONTEST (w menu Start: «YA-CONTEST VHF»), ale uruchamia się tylko wtedy, gdy YA-CONTEST już działa: w przeciwnym razie pokazuje ostrzeżenie i się zamyka. Otwarty może być tylko jeden naraz: przy ponownym otwieraniu ostrzeżenie mówi, że już jest. Dzięki temu program główny pozostaje lekki. W zawodach UKF, które używają któregoś z pasm tego stanowiska, otwiera się sam, nie przejmując klawiatury, i zamyka razem z programem. W zawodach, które mają też pasma KF, otwiera się dopiero, gdy radio przejdzie na jedno z tych pasm od 50 MHz w górę. Jeśli zamkniesz go sam, nie wraca, dopóki nie zmienisz zawodów. Otwiera się go też przez **Visualizza › Apri il modulo VHF** (Widok › Otwórz moduł VHF); samoczynne otwieranie wyłącza się przez **Impostazioni › Modulo VHF da solo nei contest VHF** (Ustawienia › Moduł VHF sam w zawodach UKF).
 
 > ℹ Uwaga: Połączenie między dwoma programami jest lokalne (127.0.0.1, port 12071). Włącza się je w **Impostazioni › Rete… › Collegamento modulo VHF** (Ustawienia › Sieć… › Połączenie z modułem VHF) (domyślnie włączone).
 
@@ -2274,7 +2301,7 @@ Jeśli używasz AirScouta autorstwa DL2ALF, włącz jego serwer w opcjach AirSco
 
 ### Teren (Copernicus)
 
-Bez AirScouta moduł może też sprawdzić widoczność optyczną nad terenem, twoją i DX do samolotu, za pomocą cyfrowego modelu Copernicus (GLO-90, około 90 m; GLO-30 na życzenie). Kafle pobiera się tylko wtedy, gdy włączysz **Scarica il terreno Copernicus** (Pobierz teren Copernicus), i tylko wzdłuż trasy; pozostają w folderze `dem` profilu. Wysokość swojej anteny wpisujesz w **Procedura guidata** (Kreator konfiguracji) lub w **Impostazioni…** (Ustawienia…), gdzie jest też współczynnik k (domyślnie 4/3).
+Bez AirScouta moduł może też sprawdzić widoczność optyczną nad terenem, twoją i DX do samolotu, za pomocą cyfrowego modelu Copernicus (GLO-90, około 90 m; GLO-30 na życzenie). Kafle pobiera się tylko wtedy, gdy włączysz **Scarica il terreno Copernicus** (Pobierz teren Copernicus), i tylko wzdłuż trasy; pozostają w folderze `dem` profilu. W pamięci teren zajmuje najwyżej 300 MB. W **Impostazioni…** (Ustawienia…), w pozycji **Terreno sul disco** (Teren na dysku), widać, ile miejsca zajmuje, a przyciskiem **Svuota** (Wyczyść) go usuwasz (pierwsze kliknięcie prosi o potwierdzenie); potrzebne obszary pobierają się ponownie. Wysokość swojej anteny wpisujesz w **Procedura guidata** (Kreator konfiguracji) lub w **Impostazioni…** (Ustawienia…), gdzie jest też współczynnik k (domyślnie 4/3).
 
 > ℹ Uwaga: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Bez AirScouta moduł może też sprawdzić widoczność optyczną nad terenem, t
 
 Na dole, obok zakładki **Aircraft scatter**, jest pięć zakładek pomocy w zawodach. Ustawienia są na końcu **Impostazioni…** (Ustawienia…) modułu, w części «Strumenti VHF» (Narzędzia UKF). Pierwsza, **Kierowanie**, mówi, gdzie warto obrócić antenę: sumuje kilometry stacji jeszcze do zrobienia w każdym kierunku (czat ON4KST, cluster, skedy na najbliższe 10 minut i z małą wagą bazy lokatorów), a niedawno słuchane kierunki przesuwa w dół. **Obróć** lub kliknięcie na róży kieruje tam antenę. **Obchód nasłuchu** przechodzi z jednego kierunku na drugi z czasami, które wpiszesz (azymut/sekundy, np. `325/60, 0/60`), z kierunkami wziętymi **Z najlepszych kierunków** lub **Z najliczniej obsadzonych małych kwadratów**: czeka, gdy nadajesz lub w polu jest znak, i zostaje wstrzymany, jeśli obrócisz antenę w inny sposób. Przystanki w sektorach zabronionych są pomijane. Gdy wołasz CQ, antena nie rusza się sama, nawet w przerwach, a obchód rusza ponownie minutę po ostatnim CQ. Z opcją **Obracaj także, gdy wołam CQ, co N CQ** (domyślnie wyłączona, N = 3) robi N razy CQ na kierunek, słucha przez całą przerwę po ostatnim, a potem obraca; automatyczne CQ czeka, aż antena dojedzie, najwyżej półtorej minuty. Jeśli sam naciśniesz F1, CQ wychodzi od razu. Przy każdym przystanku są miasto i 6-znakowe małe kwadraty z największą liczbą stacji w tym kierunku (np. «Roma JN61FU 23, JN61GV 23»), policzone w bazie robota IARU (iaru.oevsv.at) do 750 km od ciebie; odległość zmienia się w **Małe kwadraty do km**. **Wszystkie małe kwadraty** otwiera pełną listę, kwadrat po kwadracie i dla wszystkich krajów: kliknięcie kieruje tam antenę. Niżej są kroki **±1, ±2, ±5 i ±10** stopni, **swobodny obrót** w obie strony i **STOP**. Z opcją **Uwzględniaj prognozę tropo** stacje dalej niż 200 km mają większą wagę tam, gdzie tropo jest otwarte. Działa od 144 MHz w górę; na 50 i 70 MHz z własnym polem wyboru; na KF jest wyłączone. Bez rotora pozostaje przypomnieniem o ręcznym obracaniu.
 
-**Tropo** — prognoza propagacji troposferycznej na najbliższe 72 godziny, liczona silnikiem **LIVETROPOVHF** autorstwa IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): mapy indeksu tropo Williama Hepburna (dxinfocentre.com) i F5LEN (tropo.f5len.org) są odczytywane kolor po kolorze i próbkowane wzdłuż koła wielkiego od twojego lokatora w stronę głównych krajów (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afryka Północna…). W polu obok przycisku **Odśwież** wybiera się źródło: obie mapy lub tylko jedną, albo **własna (GFS)**, prognozę «Propria» z LIVETROPOVHF, liczoną przez moduł z profili modelu GFS (NOAA). Obejmuje około 1000 km wokół twojego 4-znakowego kwadratu, co 3 godziny na 3 dni, z tym samym indeksem od 0 do 10, dla 144 MHz. Pobiera około 1,5 MB w półtorej minuty, tylko jeśli ją wybierzesz, przy każdym nowym przebiegu modelu (cztery dziennie); jeśli NOAA nie odpowiada, próbuje Open-Meteo. Cienkie dukty przy ziemi mogą jej umknąć.
+**Tropo** — prognoza propagacji troposferycznej na najbliższe 72 godziny, liczona silnikiem **LIVETROPOVHF** autorstwa IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): mapy indeksu tropo Williama Hepburna (dxinfocentre.com) i F5LEN (tropo.f5len.org) są odczytywane kolor po kolorze i próbkowane wzdłuż koła wielkiego od twojego lokatora w stronę głównych krajów (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afryka Północna…). W polu obok przycisku **Odśwież** wybiera się źródło: obie mapy lub tylko jedną, albo **własna (GFS)**, domyślne: prognozę «Propria» z LIVETROPOVHF, liczoną przez moduł z profili modelu GFS (NOAA). Obejmuje około 1000 km wokół twojego 4-znakowego kwadratu, co 3 godziny na 3 dni, z tym samym indeksem od 0 do 10, dla 144 MHz. Pobiera około 1,5 MB w półtorej minuty, jeśli pobieranie jest włączone, przy każdym nowym przebiegu modelu (cztery dziennie); jeśli NOAA nie odpowiada, próbuje Open-Meteo. Cienkie dukty przy ziemi mogą jej umknąć.
 
 - Tabela ma wiersz na każdy kierunek (azymut i odległość) i kolumnę co 6 godzin; liczba to średni indeks na trasie, w kolorach legendy Hepburna. «Fino a» (Do) to odległość, do której średnia pozostaje na poziomie 3 lub wyżej.
 - Róża po lewej pokazuje te same kierunki o godzinie wybranej w **Ora** (Godzina): kolorowy promień sięga tak daleko, jak daleko kanał pozostaje otwarty.
 - U góry najlepsze przewidywane otwarcie, z azymutem, na który obrócić antenę, i pasmami do spróbowania (indeks 2–4: 144; 4–6: także 432; 6–8: także 1296; od 8: dukt, także mikrofale), ograniczonymi do pasm zawodów.
 - Kliknięcie wiersza (lub promienia): szczegóły i **Gira il rotore** (Obróć rotor) w tym kierunku.
-- Mapy są pobierane tak jak w LIVETROPOVHF (te same strony, te same pliki, co 6 godzin) i przechowywane w folderze `tropo` profilu: po ponownym otwarciu modułu w ciągu 6 godzin nie są pobierane ponownie. Jeśli wskażesz folder zainstalowanego **LIVETROPOVHF** i są tam świeże mapy (folder `Dati`), moduł używa ich bez pobierania czegokolwiek; **Apri LIVETROPOVHF** (Otwórz LIVETROPOVHF) uruchamia program z pełną mapą i spotami w czasie rzeczywistym.
+- Mapy są pobierane tak jak w LIVETROPOVHF (te same strony, te same pliki, co 6 godzin) i przechowywane w folderze `tropo` profilu: po ponownym otwarciu modułu w ciągu 6 godzin nie są pobierane ponownie. Jeśli łącze zerwie się w połowie, dla brakujących godzin zostają poprzednie mapy, a ponowna próba następuje po godzinie. Jeśli wskażesz folder zainstalowanego **LIVETROPOVHF** i są tam świeże mapy (folder `Dati`), moduł używa ich bez pobierania czegokolwiek; **Apri LIVETROPOVHF** (Otwórz LIVETROPOVHF) uruchamia program z pełną mapą i spotami w czasie rzeczywistym.
+
+**Mappa tropo** (Mapa tropo), przycisk u góry modułu, otwiera okno z prognozą liczoną przez YA-CONTEST z danych modelu pogodowego GFS. Kolory idą od słabych do bardzo silnych warunków: strzałkami oglądasz najbliższe 24 godziny, przyciskami u góry zmieniasz pasmo. Okno nie odbiera klawiatury polu QSO i umieszczasz je, gdzie chcesz.
+
+Gdy tylko się otworzy, moduł sam szuka duktów, czyli warstw powietrza, które niosą sygnał daleko. Zielona linia w stronę kraju: dukt prawdopodobny; pomarańczowa: możliwy; fioletowa przerywana: za mało danych; cienka szara: brak duktu. Przerywana zielona lub pomarańczowa linia oznacza, że dukt pojawi się później, o godzinach podanych pod krajem. Po kliknięciu kraju czytasz na dole, między jakimi wysokościami leży dukt, czy twoja antena jest wewnątrz, o jakich godzinach (UTC) i na jakich pasmach. **Gira a…** (Obróć na…) obraca antenę; sama nie rusza się nigdy.
+
+Za pierwszym razem pobranie danych zajmuje około dwóch minut i można je anulować; potem najwyżej raz na 6 godzin. W **Impostazioni…** (Ustawienia…), w części «Strumenti VHF» (Narzędzia UKF), wyłączasz przycisk, automatyczne szukanie lub pobieranie i wpisujesz wysokość terenu: jeśli jest pusta, obowiązuje wysokość z już pobranego terenu albo, jeśli go brakuje, z modelu, która w pobliżu wybrzeży i gór może być daleka od prawdziwej. Oczka siatki mają około 100 km: prognoza mówi, gdzie próbować, nie gwarantuje łączności.
 
 > ℹ Uwaga: Indeks to prognoza modelowa: zawsze potwierdzaj ją beaconami i spotami z klastra.
 

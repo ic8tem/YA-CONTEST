@@ -4,6 +4,11 @@ Ampli: {0}	Stiprintuvas: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: diapazonas nepriklauso atidarytoms varžyboms (tik įspėjimas)
 Ampli di nuovo in OPER ({0})	Stiprintuvas vėl OPER ({0})
 Trasmissione bloccata: {0}	Siuntimas užblokuotas: {0}
+non conferma i {0}	nepatvirtina {0} diapazono
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Siuntimas užblokuotas: stiprintuvas jau siunčia ir {0}
+l'amplificatore {0}	stiprintuvas {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Stiprintuvas STBY: {0}, siunčiama tik transiveriu
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Stiprintuvas: buvo OPER ir neatsako, patikrinkite diapazoną ir STBY pačiame stiprintuve
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Siuntimas užblokuotas: {0}, o stiprintuvas nepatvirtina STBY
 Amplificatore non risponde: è acceso?	Stiprintuvas neatsako: ar jis įjungtas?
 Ampli: non risponde, è acceso?{0}	Stiprintuvas neatsako, ar jis įjungtas?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	be stiprintuvo
 ACOM serie S (500S…2020S)	ACOM S serija (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (tinklas)
 Ampli Italab: allarme {0}	Stiprintuvas Italab: aliarmas {0}
+Ampli Italab: {0}	Stiprintuvas Italab: {0}
 ROS	SWR
 potenza	galia
 corrente	srovė
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Stiprintuvas SPE: {0}
 Ampli KPA500: {0}	Stiprintuvas KPA500: {0}
 Ampli KPA1500: {0}	Stiprintuvas KPA1500: {0}
 Ampli PowerGenius: {0}	Stiprintuvas PowerGenius: {0}
-Ampli: cambio banda non riuscito	Stiprintuvas: nepavyko pakeisti diapazono
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: iš transiverio daugiausia {1} W (programa galios nereguliuoja)
 Frequenza non cambiata: {0}	Dažnis nepakeistas: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Pataisykite: Nustatymai › Transiveris › Lentelė pagal diapazoną
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filtras {0}: {1} Hz
 largo	platus
 stretto	siauras
 Filtro {0} Hz	Filtras {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Siuntimas sustabdytas: programa 5 sekundes neatsakė
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Nuotolinis transiveris (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	nuotolinis transiveris (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Stiprus vėjas: {0} km/h iš {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vėjas {0} km/h: antena pavėjui, {1}°
 TX vietato: {0}	TX draudžiama: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: pagrindinė darbo vieta dabar yra {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: sukurtas tinklo slaptažodis. Kiti kompiuteriai prašo prisijungti ir priimami čia
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: šis kompiuteris prisijungė prie tinklo, slaptažodis gautas ir įrašytas
+ (ATTENZIONE, altro nominativo: {0})	 (DĖMESIO, kitas šaukinys: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} prisistato kitu raktu nei anksčiau{1}: ar tai tas pats kompiuteris, įdiegtas iš naujo?
+, codice {0}	, kodas {0}
+È lo stesso PC	Tai tas pats kompiuteris
+Rifiuta	Atmesti
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} prašo prisijungti prie tinklo: ar tame kompiuteryje rodomas kodas {1}?
+Accetta	Priimti
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Paprašyta prisijungti prie tinklo: pagrindinėje darbo vietoje patikrinkite kodą {0} ir paspauskite «Priimti»
+Non collegato: {0}. Si continua a registrare qui	Neprijungta: {0}. Čia įrašinėjama toliau
+Chiedi di nuovo	Prašyti dar kartą
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Dvi pagrindinės darbo vietos: {0} tapo pagrindine{1}, kol ši buvo atjungta
 un'altra	kita
  alle {0}	 ({0})
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Laikrodis patikrintas pagal {0}, {1} UTC: nuokrypis {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Dėmesio: {0} (serveris {1}). QSO laikai bus neteisingi: sinchronizuokite kompiuterio laiką.
 Orologio a posto: scarto {0} s ({1})	Laikrodis tvarkoje: nuokrypis {0} s ({1})
-Importa {0}	Importuoti {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Faile: {0}; šiame žurnale {1}.\n\nJie įtraukiami kaip kito operatoriaus QSO, su jo pakartotiniais, jo taškais ir jo EDI failu. Paskui papildykite lokatorių ir duomenis lange Grupės operatoriai.
-{0} QSO di {1}	{0} QSO ({1})
-c'è	tokio operatoriaus nėra
-ci sono	tokių operatorių nėra
-Aggiungi e importa	Pridėti ir importuoti
 loc	loc
 Split: radio non collegata	Split: transiveris neprijungtas
 Split: non durante la trasmissione	Split: ne siuntimo metu
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Patarimas: {0}° · dar nedirbta: {1}
 Consiglio: {0}°	Patarimas: {0}°
 Rotore → {0}° (automatico)	Sukimo įrenginys → {0}° (automatiškai)
 Direzione sconosciuta: serve il locatore	Kryptis nežinoma: reikia lokatoriaus
-Rotore fermo	Sukimo įrenginys sustabdytas
-Rotori fermi	Sukimo įrenginiai sustabdyti
+STOP ai rotori…	STOP sukimo įrenginiams…
+STOP al rotore…	STOP sukimo įrenginiui…
+fermo	sustojo
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP išsiųstas, bet įrenginys nepraneša padėties: patikrinkite, ar jis sustojo
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NEPERDUOTAS ({0}). Bandoma vėl; jei vis dar sukasi, išjunkite valdiklio maitinimą
+gira ancora dopo lo STOP, lo ripeto	po STOP vis dar sukasi, STOP kartojamas
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	VIS DAR SUKASI po trijų STOP: išjunkite valdiklio maitinimą
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP TAIP IR NEPERDUOTAS ({0}): pažiūrėkite į anteną ir, jei ji sukasi, išjunkite valdiklio maitinimą
 In trasmissione: l'accordatore non si tocca	Vyksta siuntimas: derintuvo liesti negalima
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL serveris 0.6.3: derinimas gali kelioms minutėms užblokuoti siuntimą (pirmenybė tam, kas yra prie transiverio); atnaujinkite serverį iki 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY su FSK neveikia (linija arba prievadas neprieinamas): patikrinkite Nustatymai › Transiveris arba pasirinkite AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom tinkle: trūksta transiverio IP adreso (Nustatymai › Transiveris)
 Radio non collegata: {0} (ritento)	Transiveris neprijungtas: {0} (bandoma vėl)
 WinKeyer pronto	WinKeyer pasiruošęs
+WinKeyer: {0} (ritento)	WinKeyer: {0} (bandoma vėl)
 lettera per lettera	po vieną raidę
 Keyer CW: {0}	CW manipuliatorius: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (bus bandoma vėl per kitą siuntimą)
+non aperta: {0}	neatidarytas: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT prievadą atidarė Hamlib: norėdami tame pačiame prievade naudoti DTR/RTS, įjunkite vidinį tiltą.
+{0} (riprovo alla prossima trasmissione)	{0} (bus bandoma vėl per kitą siuntimą)
 Nessuna radio (Impostazioni › Radio)	Nėra transiverio (Nustatymai › Transiveris)
 {0} · collegamento…	{0} · jungiamasi…
 {0} · errore: {1}	{0} · klaida: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW manipuliatorius nesuko
 il keyer CW non è pronto (Impostazioni › Radio)	CW manipuliatorius nepasiruošęs (Nustatymai › Transiveris)
 In fonia i tasti F suonano i messaggi registrati	Telefonijoje F klavišai groja įrašytus pranešimus
 Trasmissione: {0}	Siuntimas: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Pranešimas neišsiųstas: PTT neparengtas (Nustatymai › Transiveris)
+il PTT non è pronto	PTT neparengtas
 Messaggio non partito: la radio non è collegata	Pranešimas neišsiųstas: transiveris neprijungtas
 il keyer CW non ha trasmesso	CW manipuliatorius nesiuntė
 il keyer FSK non ha trasmesso	FSK manipuliatorius nesiuntė
 RTTY in FSK non attivo	RTTY FSK režimu neveikia
 libreria RTTY non trovata	RTTY biblioteka nerasta
+il PTT non è pronto (Impostazioni › Radio)	PTT neparengtas (Nustatymai › Transiveris)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: vyksta siuntimas, palaukite pabaigos arba sustabdykite jį klavišu Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: nuotolinis transiveris dabar negali siųsti
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: reikia CW manipuliatoriaus (DTR/RTS, WinKeyer, garsas) arba per CAT prijungto transiverio
 {0} in coda ({1})	{0} eilėje ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW dekoderis: {0} — naujas
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW dekoderis neprieinamas: {0} (patikrinkite garso įėjimą skiltyje Nustatymai › Transiveris)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY suderinta: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY neprieinama: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO gautas iš kito kompiuterio ({0}) ir neįrašytas. Jei jūsų WSJT-X veikia ten, įjunkite «Iš kito kompiuterio» skiltyje Nustatymai › Tinklas
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X neprijungtas: UDP prievadą {0} jau išimtinai naudoja kita programa (JTAlert, GridTracker, kitas žurnalas arba dar atidaryta YA-CONTEST kopija). Uždarykite ją arba programoje WSJT-X ir čia (Nustatymai › Tinklas) naudokite multicast adresą 224.0.0.1, tada priims visos.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: trūksta el. pašto, slaptažodžio, šaukinio arba API rakto (Nustatymai › Tinklas)
 Registrato da {0}: {1}	Įrašė {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Klasteris neprijungtas, neišsiųsta: {0
 Al cluster: {0}	Klasteriui: {0}
 Scrivi il nominativo da segnalare	Įrašykite šaukinį, apie kurį pranešti
 Spot inviato: {0}	Spotas išsiųstas: {0}
+{0} delle {1}	{0} ({1})
 Multi-op: regole «{0}»	Multi-op: taisyklės «{0}»
 Multi-op non avviato: {0}	Multi-op nepaleistas: {0}
 Automatica (dal contest e dalla categoria)	Automatiškai (pagal varžybas ir kategoriją)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	dažnis yra švyturių segmente
 la frequenza della radio col transverter è impossibile	transiverio dažnis su transverteriu neįmanomas
 fermata dall'amplificatore	sustabdė stiprintuvas
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW klaviatūra: nėra CW manipuliatoriaus (Nustatymai › Transiveris)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW klaviatūra: PTT neparengtas (Nustatymai › Transiveris)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API raktas atmestas, siuntimas sustabdytas ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(sumažinti duomenys: reikia QRZ XML prenumeratos)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: nėra siųstinų QSO, skirtų {0}, t. y. žurnalo šaukiniui Club Log sistemoje. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Nėra QSO eksportuoti
 Cartella per i file EDI (uno per banda)	EDI failų aplankas (po vieną kiekvienam diapazonui)
 Scritti {0} file EDI{1} in {2}	Įrašyti EDI failai: {0}{1}, aplankas {2}
  di {0} operatori	 (operatorių: {0})
+; tenuti i tuoi: {0}	; palikti jūsų failai: {0}
 Testo	Tekstas
 Esportazione non riuscita: {0}	Eksportuoti nepavyko: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Deklaruotas rezultatas ({0}): {1}   {2} QSO, taškai {3}, daugikliai {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnostikos failas įrašytas: {0}
 File di diagnosi non creato: {0}	Diagnostikos failas nesukurtas: {0}
 Salva {0}	Įrašyti {0}
 Salvato {0}	Įrašyta {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Importuoti Cabrillo, ADIF arba EDI žurnalą į atidarytas varžybas
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	Importuota {0} QSO (jau buvo {1})
- e {0} QTC ({1} già presenti)	 ir {0} QTC (jau buvo {1})
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC praleista: šiose varžybose jų nėra
-Importazione non riuscita: {0}	Importuoti nepavyko: {0}
 Importa macro N1MM (.mc)	Importuoti N1MM makrokomandas (.mc)
 Macro N1MM	N1MM makrokomandos
 Macro non lette: {0}	Makrokomandos nenuskaitytos: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Perskaičiuoti
 Non riesco a calcolare le categorie di questo log.	Nepavyksta apskaičiuoti šio žurnalo kategorijų.
 Log	Žurnalas
-importazione di {0} QSO	{0} QSO importavimas
+importazione di {0} QSO{1}	{0} QSO{1} importas
+ e {0} QTC	 ir {0} QTC
 inserimento di {0}	{0} įrašymas
 modifica di {0}	{0} keitimas
 cancellazione di {0}	{0} ištrynimas
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Už leidžiamų diapazonų
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: stiprintuvas pereina į budėjimą ir siunčiama be jo (prieš PTT programa laukia patvirtinimo). Siuntimo metu – niekada jokių komandų.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Grąžinti OPER grįžus į leidžiamą diapazoną (tik jei STBY buvo įjungusi programa ir nėra aliarmų)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Įspėti, kai diapazonas nepriklauso atidarytoms varžyboms (tik įspėjimas)
+Pannello SPE Expert	SPE Expert skydelis
+Pannello con comandi e strumenti dell'Expert	Skydelis su Expert valdikliais ir matuokliais
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Meniu Nustatymai › SPE Expert skydelis arba dešinysis spustelėjimas ant stiprintuvo būsenos apačioje. Tik stiprintuvams SPE Expert.
 Rotore	Sukimo įrenginys
 Rotori d'antenna…	Antenų sukimo įrenginiai…
 Rotori	Sukimo įrenginiai
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF modulio ryšys
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST pokalbiai, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Tik šiame kompiuteryje (127.0.0.1:12071). VHF modulis paleidžiamas tik jei šis langelis pažymėtas.
 Ricevi decodifiche e QSO	Priimti dekodavimus ir QSO
+Da un altro PC	Iš kito kompiuterio
+Accetta anche WSJT-X che gira su un altro computer	Priimti ir kitame kompiuteryje veikiantį WSJT-X
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Išjungta: galioja tik šio kompiuterio programos, o kitos darbo vietos QSO neįrašomi du kartus. Įjunkite, jei jūsų WSJT-X yra ne šiame kompiuteryje.
 Porta UDP	UDP prievadas
 Indirizzo multicast	Multicast adresas
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Nebūtinas, pvz., 224.0.0.1: tokį patį reikia nustatyti programoje WSJT-X (Settings › Reporting › UDP Server). Reikalingas, jei iš WSJT-X priima ir JTAlert arba GridTracker.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Atsisiųsti ir įdiegti ją u�
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Niekada varžybų metu. Be šios žymos programa įspėja ir klausia, ką daryti.
 Questa installazione	Šis diegimas
 Backup	Atsarginė kopija
+Sfoglia…	Naršyti…
+Cartella per le copie di sicurezza del log	Žurnalo atsarginių kopijų aplankas
 Cartella di copia (anche cloud)	Kopijų aplankas (gali būti debesyje)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Pvz., OneDrive ar Dropbox aplankas arba USB atmintinė. Kopija daroma kas 10 QSO ir kas 10 minučių, su data ir laiku pavadinime: lieka 5 paskutinės kiekvieno žurnalo kopijos.
 Senza cartella	Be aplanko
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Kiekvienas įrašytas QSO patenka i
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Tik nauji QSO: YA-CONTEST atlikti pataisymai ir ištrynimai QLog nepasiekia. Visam žurnalui: Failas › Siųsti visą žurnalą į QLog (praleidžia jau esamus QSO).
 Metodo	Metodas
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Duomenų bazė: rašo tiesiai į qlog.db (tik prideda, niekada nekeičia QLog eilučių). Kai QLog atidarytas, nauji QSO jo lentelėje atsiranda tik kai QLog ją perskaito iš naujo (pakeitus filtrą arba paleidus iš naujo): QLog pats nepastebi kitų programų įrašų. UDP: saugiau, kai QLog atidarytas, QLog juos įrašo kaip gautus iš WSJT-X.
-Sfoglia…	Naršyti…
 qlog.db di QLog	QLog failas qlog.db
 File qlog.db	Failas qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Tuščia = numatytasis QLog failas (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Pagrindinės darbo vietos adresas
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Tik antrinėms: pagrindinio kompiuterio IP arba vardas (pvz., 192.168.1.10).
 Porta TCP	TCP prievadas
 Parola segreta	Slaptažodis
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Vienodas visose darbo vietose: kas jo nežino, negali siųsti QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Jį pati sukuria pagrindinė darbo vieta ir perduoda jūsų priimtiems kompiuteriams: įrašyti nereikia. Ranka įrašomas tik kompiuteriuose su senesne versija. Kas jo nežino, negali siųsti QSO.
+PC di fiducia	Patikimi kompiuteriai
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Kompiuteriai, jau prisijungę prie tinklo: jie atpažįstami pagal savo raktą. «Pašalinti» pagrindinėje darbo vietoje pakeičia ir slaptažodį: kiti patikimi kompiuteriai naująjį gauna savaime.
  Per {0} con la categoria «{1}»: {2}.	 Varžyboms {0} su kategorija «{1}»: {2}.
 Regole di trasmissione	Siuntimo taisyklės
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatiškai = pagal atidarytų varžybų nuostatus ir kategoriją (multi-single, multi-two, multi-multi).{0} Kiti punktai priverstinai nustato taisykles.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Pašalinti S&P variantą
 In S&P il tasto torna a mandare il messaggio di RUN	S&P režimu klavišas vėl siunčia RUN pranešimą
 Sì (Invio)	Taip (Enter)
 No (Esc)	Ne (Esc)
-Importa un file EDI	Importuoti EDI failą
-contest senza nome	varžybos be pavadinimo
-QSO nuovi: {0}   Già nel log: {1}	Nauji QSO: {0}   Jau žurnale: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Jau žurnale = ta pati stotis, tas pats diapazonas, ne daugiau kaip {0} min. skirtumas. Žurnalo QSO nesikeičia.{1}
- Righe ERROR lasciate fuori: {0}.	 Praleistos ERROR eilutės: {0}.
-Unisci {0} QSO	Sujungti {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	Importuota {0} QSO iš {1}. «Atšaukti paskutinį pakeitimą» pašalina juos visus kartu
+File EDI cambiato a mano	EDI failas pakeistas ranka
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Šis failas buvo pakeistas po to, kai YA-CONTEST jį įrašė:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Palikti manąjį»: lieka kaip yra, net jei paskui pataisysite žurnalą. «Perrašyti»: sukuriamas iš naujo pagal žurnalą, o ranka faile atlikti pataisymai prarandami.
+Tieni il mio	Palikti manąjį
+Riscrivi	Perrašyti
 Log EDI per l'invio	EDI žurnalai siuntimui
 Cambia cartella…	Keisti aplanką…
 Cartella per i log EDI (uno per banda)	EDI žurnalų aplankas (po vieną kiekvienam diapazonui)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Pranešimai (spustelėjus pažymi
 Log EDI per l'invio — {0}	EDI žurnalai siuntimui — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Žurnale nėra QSO: nėra ko siųsti.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	Įrašyti EDI failai: {0} (operatorių: {1}), kiekvienas su savo šaukiniu, ir po ataskaitą kiekvienam: kiekvienas siunčia savuosius. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	Įrašyti EDI failai: {0} ({1}) ir ataskaita {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	Įrašyti EDI failai: {0}{1} ir ataskaita {2}. 
 Nessun problema trovato: pronti per l'invio.	Problemų nerasta: paruošta siųsti.
 {0} errori e {1} avvisi da guardare prima dell'invio.	Prieš siunčiant peržiūrėkite: klaidos {0}, įspėjimai {1}.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nPalikti jūsų failai, pakeisti ranka: {0}. Tikrinamas žurnalas, o ne tie failai. «Tikrinti dar kartą ir perrašyti» klausia iš naujo.
 Scrittura in {0} non riuscita: {1}	Nepavyko įrašyti į {0}: {1}
 File di:	Kieno failai:
 , 1 errore	, 1 klaida
@@ -1569,6 +1602,9 @@ Entro il	Iki
 {0} — {1} errori, {2} avvisi	{0} — klaidos {1}, įspėjimai {2}
 Tutte le bande	Visi diapazonai
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Spustelėjus: pažymimas QSO žurnale (dvigubas spustelėjimas žurnale – keisti)
+Errore imprevisto	Nenumatyta klaida
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Nenumatyta klaida: siuntimas sustabdytas, programa veikia toliau.\n\n{0}\n\nIšsami informacija yra klaidų žurnale: Pagalba › Atidaryti diagnostikos aplanką.
+Errore imprevisto: {0}	Nenumatyta klaida: {0}
 Operatori, ognuno col suo nominativo — {0}	Operatoriai, kiekvienas su savo šaukiniu — {0}
 Prima di cominciare in gruppo:\n{0}	Prieš pradedant grupėje:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Kiekvienas operatorius turi savo pakartotinius, savo taškus ir savo EDI failą. Tušti lokatoriaus ir vatų langeliai reiškia tą patį, kas žurnalo savininko.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Kur mane girdi (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klasteris neprijungtas: Nustatymai › Tinklas pasirinkite mazgą su RBN spotais.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Per pastarąsias 15 minučių joks skimeris jūsų negirdėjo. Kvieskite CQ CW arba RTTY ir patikrinkite, ar mazgas siunčia RBN spotus.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimeriai, girdintys jus per pastarąsias 15 minučių, ir signalo stiprio mediana; stulpeliai rodo pastarąsias 3 valandas. Tą patį spotą skimeris pakartoja tik maždaug kas 10 minučių.
+Importa nel log aperto	Importuoti į atidarytą žurnalą
+Nominativo: {0}	Šaukinys: {0}
+non scritto nel file	faile neįrašytas
+Date: {0}	Datos: {0}
+QSO nuovi: {0}   Già nel log: {1}	Nauji QSO: {0}   Jau žurnale: {1}
+QTC nuovi: {0}   Già nel log: {1}	Nauji QTC: {0}   Jau žurnale: {1}
+Righe ERROR lasciate fuori: {0}.	Praleistos ERROR eilutės: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Įtraukiami į {0}. Pirma šalia originalo padaroma žurnalo kopija; paskui «Atšaukti paskutinį pakeitimą» pašalina juos visus kartu.
+Importa {0} QSO e {1} QTC	Importuoti {0} QSO ir {1} QTC
+Importa {0} QSO	Importuoti {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Importuoti Cabrillo, ADIF arba EDI žurnalą į atidarytas varžybas
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Importuota {0} QSO{1}. «Atšaukti paskutinį pakeitimą» pašalina juos visus kartu{2}
+; copia del log di prima: {0}	; ankstesnio žurnalo kopija: {0}
+Importazione non riuscita: {0}	Importuoti nepavyko: {0}
 QSO incompleto — {0}	Nepilnas QSO — {0}
 Salvalo lo stesso (S)	Vis tiek įrašyti (S)
 Non salvarlo (N)	Neįrašyti (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Tikrintinų pranešimų: {0}.
 Non chiedermelo più	Daugiau neklausti
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Šis žurnalas neturi atsarginės kopijos: pasirinkite aplanką USB atmintinėje, tinkle arba debesyje
 Scegli la cartella…	Pasirinkti aplanką…
-Cartella per le copie di sicurezza del log	Žurnalo atsarginių kopijų aplankas
 Copie di sicurezza del log in {0}	Žurnalo atsarginės kopijos: {0}
 paese sconosciuto	nežinoma šalis
 {0} è di… (ora: {1})	{0} yra iš… (dabar: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Dirba {0}: {1} QSO, {2} tšk.{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Šiame žurnale šaukinys tik vienas: operatoriai įrašomi skiltyje Šių varžybų duomenys ir kategorija
 Nominativo non corretto nei QSO già fatti: {0}	Šaukinys jau atliktuose QSO nepataisytas: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} jau yra grupės operatorius: šio žurnalo savininkas lieka {1}. Kad jis dirbtų, naudokite Operatorius
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Šaukinys pataisytas kitoje darbo vietoje: {0}. Galioja ir čia
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	{0} QSO: šiame žurnale {1}, QSO lieka kaip buvę. Papildykite lokatorių ir duomenis lange Grupės operatoriai
 è dichiarato	operatorius nenurodytas
 sono dichiarati	operatoriai nenurodyti
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT neatleistas: patikrinkite transiverį
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Programa paprašė grįžti į priėmimą, bet negavo patvirtinimo ir bando kas sekundę. Esc bando iš karto
 lettura|{0}	skaitymas|{0}
 Log già aperto	Žurnalas jau atidarytas
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Žurnalas {0} jau atidarytas kitoje YA-CONTEST kopijoje, šiame arba kitame tinklo kompiuteryje.\n\nČia jis atidaromas tik skaitymui: galite jį žiūrėti ir eksportuoti, bet ne įrašyti, keisti ar trinti QSO. Taip eilės numeriai nesikartoja ir niekas neprarandama.\n\nKad galėtumėte rašyti iš čia, uždarykite kitą kopiją ir raudonoje juostoje viršuje paspauskite «Perskaityti žurnalą iš naujo».
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Žurnalas {0} jau atidarytas kitoje YA-CONTEST kopijoje, šiame arba kitame tinklo kompiuteryje.\n\nČia jis atidaromas tik skaitymui: galite jį žiūrėti ir eksportuoti, bet ne įrašyti, keisti ar trinti QSO. Taip eilės numeriai nesikartoja ir niekas neprarandama.\n\nKad galėtumėte rašyti iš čia, uždarykite kitą kopiją ir raudonoje juostoje viršuje paspauskite «Perskaityti žurnalą iš naujo».\n\nIš čia pakeisti nustatymai taip pat neįrašomi.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	TIK SKAITYMAS: šis žurnalas atidarytas kitoje YA-CONTEST kopijoje, iš čia neįrašoma ir nekeičiama
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	TIK SKAITYMAS — šis žurnalas atidarytas kitoje YA-CONTEST kopijoje: čia niekas neįrašoma ir nekeičiama
 Rileggi il log	Perskaityti žurnalą iš naujo
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Dažnis pakeistas: automatinis CQ sust
 Nessuna frequenza di CQ: la memorizza F1	CQ dažnio nėra: jį įsimena F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO su {0} pilnas, bet neįrašytas: įrašykite jį arba pakartokite komandą, kad jo atsisakytumėte
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ automatinis CQ netoli kvietimo dažnio {0}: kai tik galėsite, pasitraukite
+Pannello SPE Expert…	SPE Expert skydelis…
 In attesa:	Laukia:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Spustelėjus: dabar įrašyti į lauką · dešinysis spustelėjimas: pašalinti iš laukiančių
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Įrašykite šaukinį, kurį norite įtraukti į laukiančius, tada Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Kitos datos žurnalas
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Atidarytas žurnalas {0}: {1} QSO, paskutinis {2}.{3}\n\nJei dabar kitos varžybos, atidarykite naują žurnalą per Failas › Naujos varžybos: kitaip tuometinės stotys bus laikomos pakartotinėmis, o numeriai tęsis.
  Una tappa nuova di {0} {1}.	 Naujas {0} etapas {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nTai galima išjungti lange «Šių varžybų duomenys ir kategorija», punkte «Etapinės varžybos».
+⚠ Impostazioni non salvate: {0}	⚠ Nustatymai neįrašyti: {0}
+Impostazioni non lette	Nustatymai neperskaityti
+Nessun log aperto: riaprilo da File › Apri log	Neatidarytas joks žurnalas: atidarykite jį per Failas › Atidaryti žurnalą
+Il log di prima è tornato	Ankstesnis žurnalas vėl rastas
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Žurnalas, kurio nepavyko rasti, dabar yra:\n{0}\n\nJei dabar jo neatidarysite, jis liks ten pat: Failas › Atidaryti žurnalą.
+Apri quel log	Atidaryti tą žurnalą
+Log non trovato	Žurnalas nerastas
+Il log dell'ultima volta non si trova:	Nerandamas praėjusio karto žurnalas:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Galbūt USB atmintinė, tinklo diskas arba debesis dar neparengti. Kol nepasirinksite, joks žurnalas neatidaromas, o šis nepamirštamas.
+Ancora non si trova.	Vis dar nerandamas.
+Riprova	Bandyti dar kartą
+Scegli il log	Pasirinkti žurnalą
+Comincia un log nuovo	Pradėti naują žurnalą
+Chiudere YA-CONTEST?	Uždaryti YA-CONTEST?
+Chiudi (C)	Uždaryti (C)
+Resta (R)	Likti (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Slėpti šios darbo vietos nenaudojamus diapazonus: {0} — keisti
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF modulis automatiškai VHF varžybose: {0} — keisti
+Aggiungila	Pridėti
 Nascondi	Slėpti
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minutės be QSO: tarp dviejų QSO pertrauka įskaitoma tik jei pasiekia nuostatuose numatytą mažiausią trukmę. Ctrl+O: veiklos valandos
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Jūsų kategorijos taisyklė: nuo kada galite keisti diapazoną ir kiek keitimų jau atlikta šią laikrodžio valandą. Ctrl+O: išsamiau
@@ -1926,7 +1995,8 @@ Molt./Bonus	Daug./premija
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Transiverio priėmimo filtras. Spustelėjus arba Ctrl+Shift+F: siauras / platus (pločiai skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas)
 Riduzione del rumore in SSB	Triukšmo slopinimas SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Kad girdėtumėte išvalytą garsą, klausykitės AUSINĖMIS arba GARSIAKALBIAIS, PRIJUNGTAIS PRIE KOMPIUTERIO (išėjimas, pasirinktas skiltyje Nustatymai › Transiveris, manipuliatorius ir garsas › Garsas), o ne per transiverio garso išėjimą: transiverio garsiakalbis ir ausinių lizdas toliau duoda pradinį garsą su visu triukšmu.\n\nSumažinkite transiverio garsumą (arba atjunkite nuo jo ausines), kad negirdėtumėte abiejų garsų kartu, pasislinkusių keliomis dešimtimis milisekundžių.\n\nTinklas veikia tik SSB, AM ir FM; CW, RTTY ir skaitmeniniais režimais garsas praleidžiamas nepakeistas. Esant labai silpniems signalams (žemiau maždaug 5 dB signalo ir triukšmo santykio) jis pašalina ir dalį balso: sumažinkite maišymą arba jį išjunkite (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Spustelėjus: OPER/STBY · Ctrl+spustelėjimas: aliarmų atstatymas
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Spustelėjus: OPER/STBY · Ctrl+spustelėjimas: aliarmų atstatymas{0}
+ · tasto destro: pannello	 · dešinysis spustelėjimas: skydelis
 {0}: tolti i nominativi in attesa	{0}: laukiantys šaukiniai pašalinti
 Verifica del regolamento	Nuostatų patikra
 Verifica non riuscita: {0}	Patikrinti nepavyko: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Šiose varžybose nėra daugiklių.
 {0}: nessuno ancora	{0}: dar nė vieno
 {0}: {1} collegati	{0}: dirbta {1}
 Totale	Iš viso
+Mostra	Rodyti
+Copia	Kopijuoti
+Togli	Pašalinti
+Nessuno	Nėra
 tutti	visi
 Postazione	Darbo vieta
 Frequenza	Dažnis
@@ -2087,6 +2161,7 @@ Passa nominativo	Perduoti šaukinį
 Postazioni in rete	Darbo vietos tinkle
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Pasirinktai darbo vietai siunčia lauke esantį šaukinį ir dažnį: ji juos mato čia ir savo bandmap lange
 Invia	Siųsti
+A:	Kam:
 Compare da sola quando arriva un messaggio	Atsiranda savaime gavus žinutę
 Multi-operatore spento (Impostazioni › Rete)	Kelių operatorių režimas išjungtas (Nustatymai › Tinklas)
 Nessun'altra postazione collegata	Neprijungta jokia kita darbo vieta
@@ -2106,6 +2181,7 @@ superate di {0}	viršyta {0}
 senza pause finiscono alle {0} UTC	be pertraukų baigsis {0} UTC
 bastano fino alla fine	užtenka iki pabaigos
 Pausa in corso	Vyksta pertrauka
+oltre le {0} pause ammesse	viršija leidžiamas pertraukas ({0})
 già valida	jau tinkama
 valida alle {0} UTC	tinkama nuo {0} UTC
 Pause valide	Tinkamos pertraukos
@@ -2425,7 +2501,6 @@ Barre	Stulpeliai
 Cumulato	Sukauptai
 Confronta con	Palyginti su
 Altro file…	Kitas failas…
-Togli	Pašalinti
 Obiettivo	Tikslas
 Per banda	Pagal diapazoną
 Per modo	Pagal režimą
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Ar antena pajudėjo į tą pusę?
 Bene: il rotore è a posto.	Gerai: sukimo įrenginys tvarkoje.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Kryptis sukeista: patikrinkite variklio laidus arba valdiklio nustatymą, tada pakartokite bandymą. Iki tol nevaldykite jo iš kompiuterio: jis gali įsisukti į draudžiamus sektorius.
 STOP	STOP
+Rotore fermo	Sukimo įrenginys sustabdytas
 YA-ROT su questo PC (UDP)	YA-ROT šiame kompiuteryje (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT serveris tinkle (rotctld)
 Stazione remota (IP-TRX-CTRL)	Nuotolinė stotis (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM formatas (UDP)
 di serie	numatytoji
 rosso	raudona
+arancio	oranžinė
 giallo	geltona
 verde	žalia
+celeste	žydra
+blu	mėlyna
 viola	violetinė
+rosa	rožinė
 solo se fuori dal fascio	tik jei už spindulio ribų
 Rotori d'antenna	Antenų sukimo įrenginiai
 Opzioni	Parinktys
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} iš {1}…
 {0} rifiutati ({1})	atmesta {0} ({1})
 fermato: {0}, {1} non inviati	sustabdyta: {0}, neišsiųsta {1}
 blu notte	nakties mėlyna
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nSugadintas failas padėtas atskirai: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Nustatymų failas sugadintas ir neperskaitomas. Grąžinti paskutinio sėkmingo paleidimo nustatymai: jei po to ką nors keitėte, patikrinkite. Žurnalai nepaliesti.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Nustatymų failas sugadintas ir neperskaitomas: pradedama nuo numatytųjų nustatymų. Žurnalai nepaliesti: atidarykite juos per Failas › Atidaryti žurnalą.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Nustatymų failą užėmusi kita programa (antivirusinė, kopija debesyje): jis neperskaitytas ir nepaliestas. Kol kas naudojami paskutinio sėkmingo paleidimo nustatymai, o jūsų pakeitimai neįrašomi. Uždarykite YA-CONTEST ir po akimirkos vėl atidarykite.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Nustatymų failą užėmusi kita programa (antivirusinė, kopija debesyje): jis neperskaitytas ir nepaliestas. Kol kas naudojami numatytieji nustatymai, o jūsų pakeitimai neįrašomi. Uždarykite YA-CONTEST ir po akimirkos vėl atidarykite.
 Scambio	Kontr. numeris
 Mio call	Mano šaukinys
 Suo call	Jo šaukinys
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Viskas tvarkoje: galite pradėti.
 Resta una cosa da controllare.	Liko patikrinti vieną dalyką.
 Restano {0} cose da controllare.	Liko patikrinti dalykų: {0}.
 Vai al passo	Eiti į žingsnį
+ (saltato)	 (praleista)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Tuos pačius punktus bet kada galite keisti meniu Nustatymai. Šis vedlys vėl atidaromas per Pagalba › Naujos šios versijos parinktys.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Dirbti galima ir jei kas nors liko: šiuos nustatymus bet kada galite keisti meniu Nustatymai, o šis vedlys vėl atidaromas per Pagalba › Nustatymų vedlys.
 Per cominciare: File › Nuovo contest.	Kad pradėtumėte: Failas › Naujos varžybos.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU derinimas: paspaudus mygtuką, Expert laukia transiverio nešlio
+Cambia	Keisti
+Passa all'antenna successiva della banda	Perjungia į kitą diapazono anteną
+Ingresso	Įėjimas
+Passa all'altro ingresso (1 o 2)	Perjungia į kitą įėjimą (1 arba 2)
+Bassa	Maža
+Media	Vidutinė
+Alta	Didelė
+Luce del display	Ekrano apšvietimas
+Accesa	Įjungta
+Spenta	Išjungta
+Potenza d'uscita	Išėjimo galia
+ROS d'antenna	Antenos SWR
+ROS prima dell'ATU	SWR prieš ATU
+Tensione	Įtampa
+Corrente	Srovė
+Dissipatore sopra	Viršutinis radiatorius
+Dissipatore sotto	Apatinis radiatorius
+Combinatore	Sumatorius
+Accendi…	Įjungti…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Įjungimas iš kompiuterio USB kabeliu: niekada nebandytas su tikru stiprintuvu
+Spegni…	Išjungti…
+Spegne l'amplificatore (chiede conferma)	Išjungia stiprintuvą (prašo patvirtinti)
+Spegnere l'Expert?	Išjungti Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Stiprintuvas išsijungs. Jam vėl įjungti reikės jo paties jungiklio arba «Įjungti…» su USB kabeliu (niekada nebandyta su tikru stiprintuvu).
+Spegni	Išjungti
+{0}: annullato	{0}: atšaukta
+{0}: fatto	{0}: atlikta
+Accendere l'Expert dal PC?	Įjungti Expert iš kompiuterio?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Įjungimo iš kompiuterio niekada nesame išbandę su tikru stiprintuvu: seka paimta iš užrašų radijo mėgėjo (M9XDT), kuris matė ją veikiant su 2K-FA.\n\n• Tik USB kabeliu tarp kompiuterio ir stiprintuvo: ne per tinklą ir ne per RS-232.\n• Ne su senuoju Expert 1K-FA (jo mygtukas OFF gali nustoti reaguoti) ir ne su Taurus 1.0K.\n• Patikrinkite, ar {0} yra stiprintuvo prievadas: transiverio prievade tas pats impulsas gali įjungti jo siuntimą.\n• Impulsas siunčiamas tik vieną kartą. Jei stiprintuvas neatsako, prieš bandydami dar kartą pažiūrėkite, ar jis neįsijungė.
+Accensione	Įjungimas
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · be ATU
+amplificatore non collegato	stiprintuvas neprijungtas
+amplificatore non avviato	stiprintuvas nepaleistas
+è già acceso	jau įjungtas
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Automatiškai atidaryti VHF modulį (ON4KST pokalbiai, lėktuvai) varžybose, kuriose naudojamas vienas iš šių diapazonų nuo 50 MHz
 Va bene	Gerai
 Bande di questa postazione	Šios darbo vietos diapazonai
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	atsisiųstas failas nesutampa (SHA-2
 Estraggo il pacchetto…	Išskleidžiamas paketas…
 nel pacchetto manca YA-CONTEST.app	pakete trūksta YA-CONTEST.app
 un'altra installazione è in corso	vyksta kitas diegimas
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	pirmiausia reikia grąžinti ankstesnę versiją: uždarykite programą ir paleiskite {0} jos aplanke
 nel pacchetto manca {0}	pakete trūksta {0}
 nome non ammesso nel pacchetto: {0}	neleistinas pavadinimas pakete: {0}
 il percorso della cartella del programma è troppo lungo	programos aplanko kelias per ilgas
 nella cartella è preparata un'altra versione	aplanke paruošta kita versija
 interrotto	nutraukta
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NE  tinklas: {0}
 ESITO: aggiornamento riuscito	REZULTATAS: atnaujinti pavyko
 ESITO: aggiornamento non riuscito (codice {0})	REZULTATAS: atnaujinti nepavyko (kodas {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	diegimas nutrūko pusiaukelėje, grąžinta ankstesnė versija
 alcuni file sono della versione nuova e altri della vecchia	dalis failų yra naujos versijos, kiti – senos
 hai rimesso la versione di prima	grąžinote ankstesnę versiją
+la versione nuova non si è aperta, è tornata quella di prima	naujoji versija neatsidarė, grąžinta ankstesnė
 il setup non è arrivato in fondo (codice {0})	diegimo programa nebaigė darbo (kodas {0})
 errore {0} del gestore dei pacchetti	paketų tvarkytuvės klaida {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Diapazono{0} keitimų da
  per trasmettitore	 kiekvienam siųstuvui
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: daugiausia {1} min. nuo pirmojo QSO, paskui {2} min. pertrauka; QSO kitame diapazone užbaigia seansą
 Limiti provvisori: da confermare sul regolamento ufficiale	Laikinos ribos: reikia patvirtinti pagal oficialius nuostatus
-oltre le {0} pause ammesse	viršija leidžiamas pertraukas ({0})
 troppo corta (meno di {0} minuti)	per trumpa (mažiau kaip {0} min.)
 inizio	pradžia
 prima del primo QSO	prieš pirmąjį QSO
@@ -3131,10 +3253,13 @@ la riga	eilutę
 le righe	eilutes
 con {0} restano {1} QTC su {2}	su {0} liko {1} QTC iš {2}
 una stazione non scritta	neįrašyta stotis
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Priimta 1 eilutė{0}: įrašyti ar ištrinti?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Priimta eilučių: {0}{1}. Įrašyti ar ištrinti?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Stotis {1}: priimta 1 eilutė iš {0}. Įrašyti ją ar ištrinti?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Stotis {2}: priimta eilučių {0} iš {1}. Įrašyti jas ar ištrinti?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Stotis {0}: priimta 1 eilutė. Įrašyti ją ar ištrinti?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Stotis {1}: priimta eilučių: {0}. Įrašyti jas ar ištrinti?
 \nNessuna riga è completa: non c'è niente da salvare.	\nNė viena eilutė nėra pilna: nėra ko įrašyti.
-\nSalvando, rest{0} fuori: {1}.	\nĮrašant praleidžiama ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nĮrašant praleidžiama eilutė: {0}.
+\nSalvando, restano fuori: {0}.	\nĮrašant praleidžiamos eilutės: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nKad jas įrašytumėte, pirma įveskite stotį lauke «Šaukinys».
 mie eccezioni	mano išimtys
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	įrašyta, nors taisyklė draudė siųsti: patikrinkite diapazono keitimus
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO per privalomą {0} 
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Vienas operatorius: {0} QSO per tą pačią minutę kaitaliojasi tarp dviejų diapazonų, tarsi būtų siunčiama dviem diapazonais iš karto (pvz., {1}). Vienas operatorius gali keisti diapazoną kada nori, bet vienu metu dirba tik viename.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Du diapazonai pakaitomis tą pačią minutę: vienas operatorius vienu metu siunčia tik viename diapazone
 Regola dei {0} minuti	{0} minučių taisyklė
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO kitame diapazone{2} nepraėjus {3} minučių (pvz., {4}).
 {0}: cambio di banda{1} troppo presto	{0}: diapazonas{1} pakeistas per anksti
  o di modo	 arba režimas
@@ -3223,6 +3349,9 @@ continente	žemynas
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Jau atlikti QSO dar turi ankstesnį išsiųstą kontrolinį numerį:\n\n{0}\n\nPrograma jų nepakeitė. Jei tikrai siuntėte ankstesnius duomenis, viskas gerai: žurnale turi būti tai, ką išsiuntėte. Jei klaida buvo tik programoje, pataisykite juos dukart spustelėdami QSO žurnale, laukas «Išsiųstas kontrolinis numeris».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spotas neišsiųstas: paskutinis QSO ({0}) senesnis nei {1} min. Įrašykite šaukinį lauke
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spotas neišsiųstas: QSO su {0} dažnio žurnale nėra
+Stai trasmettendo: il messaggio si interrompe.	Siunčiate: pranešimas nutrūks.
+Il QSO con {0} non è ancora nel log: si perde.	QSO su {0} dar neįrašytas į žurnalą: jis bus prarastas.
+La gara è in corso.	Vyksta varžybos.
 fermato con Esc prima di partire	sustabdyta Esc klavišu dar neprasidėjus
 la trasmissione non è partita	siuntimas neprasidėjo
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} neįrašytas, pranešimas neišsiųstas: {1} — Ctrl+Enter vis tiek įrašo
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	aplankas neatsako
 La copia di sicurezza del log funziona di nuovo ({0})	Žurnalo atsarginė kopija vėl veikia ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Žurnalo atsarginės kopijos į {0} padaryti NEPAVYKSTA: {1}. Atidarytas žurnalas nepaliestas.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Faile: {0}; šiame žurnale {1}. Jie įtraukiami kaip kito operatoriaus QSO, su jo pakartotiniais, jo taškais ir jo EDI failu. Paskui papildykite lokatorių ir duomenis lange Grupės operatoriai.
+{0} QSO di {1}	{0} QSO ({1})
+c'è	tokio operatoriaus nėra
+ci sono	tokių operatorių nėra
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC praleidžiama: šiose varžybose jų nėra.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} jau atidaryta kitos kopijos
 blocco non creato: {0}	užraktas nesukurtas: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	Trūksta ODX (CODXC): tai {0} {1} {2} k
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Nurodytas ODX {0} {1} {2} km, perskaičiuotas {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR eilutės (0 taškų, lieka laikas ir išsiųstas numeris): {0}, iš jų jūsų pažymėtos «Neskaičiuoti»: {1}.
 {0} errori, {1} avvisi.	Klaidos {0}, įspėjimai {1}.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} varžybų valandų: {2} faile su 0 taškų, deklaruotas rezultatas yra {3} valandų. {4}
 1 QSO fatto	1 QSO, atliktas
 {0} QSO fatti	{0} QSO, atlikti
 resta	lieka
 restano	lieka
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} po {1} varžybų valandų: {2} faile su 0 taškų, deklaruotas rezultatas yra {3} valandų.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} varžybų valandų: {2} faile su 0 taškų, deklaruotas rezultatas yra {3} valandų. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Nuostatuose nenurodyta, kaip deklaruoti rezultatą, kai sekcija apima kelis diapazonus: faile yra šio diapazono taškų suma, o daugiklius prideda rengėjas.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Šio diapazono taškai priklauso ir nuo kitų diapazonų QSO: deklaruotas rezultatas yra taškų suma.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} QSO šiame diapazone, bet nėra {2} tarp failo operatorių
-hanno	turi
-è	įrašytas
-sono	įrašyti
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} sąraše, bet be QSO šiame diapazone
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: šiame diapazone atliko QSO, bet jo nėra tarp failo operatorių
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: šiame diapazone atliko QSO, bet jų nėra tarp failo operatorių
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: įtrauktas į sąrašą, bet šiame diapazone QSO neturi
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: įtraukti į sąrašą, bet šiame diapazone QSO neturi
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: duomenų bazės {0} nėra. Bent kartą paleiskite QLog arba pasirinkite failą qlog.db skiltyje Nustatymai › Tinklas › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: nepavyksta atidaryti {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} nėra įskaitoma SQLite duomenų bazė ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Trūksta
 Paesi DXCC	DXCC šalys
 Quadrati	Kvadratai
 Percorsi	Trasos
+Mercatore	Merkatorius
 Azimutale dalla stazione	Azimutinė nuo stoties
 Proiezione	Projekcija
 Vista iniziale	Pradinis vaizdas
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Keli operatoriai
 Singolo operatore	Vienas operatorius
 fonia	telefonija
+digitale	skaitmeninis
 Banda non indicata	Diapazonas nenurodytas
 Interlock: {0} sta trasmettendo sui {1}	Blokuotė: {0} siunčia diapazone {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: siųstuvas TX{0} neleidžiamas (tik TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: tik vi
 {0} QSO dal {1} al {2}	{0} QSO nuo {1} iki {2}
 il nominativo è diverso ({0} qui, {1} là)	skiriasi šaukinys ({0} čia, {1} ten)
 i QSO non sono delle stesse ore	QSO nėra tų pačių valandų
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	dviejų kompiuterių laikrodžiai nesutampa ({0} UTC čia, {1} UTC ten): pataisykite tą, kuris klysta
+la parola segreta della rete qui non è quella giusta	tinklo slaptažodis čia neteisingas
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	pagrindinėje darbo vietoje nėra slaptažodžio: įrašykite jį ir ten (Nustatymai › Tinklas) arba pašalinkite čia
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	pagrindinė darbo vieta nutraukia ryšį nenurodydama priežasties (jos versija sena): paprastai skiriasi slaptažodis arba vieno iš dviejų kompiuterių laikrodis neteisingas
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	reikia tinklo slaptažodžio: atnaujinkite YA-CONTEST šiame kompiuteryje ir paprašykite prisijungti arba įrašykite slaptažodį skiltyje Nustatymai › Tinklas
+il nome {0} è già usato dalla postazione principale: {1}	pavadinimą {0} jau naudoja pagrindinė darbo vieta: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Kitos varžybos: pagrindinis yra {0}, {1} yra {2}
+Versione del protocollo diversa ({0} invece di {1})	Skirtinga protokolo versija ({0}, o ne {1})
+il nome {0} è già usato da un altro PC collegato: {1}	pavadinimą {0} jau naudoja kitas prijungtas kompiuteris: {1}
+Rifiutata la connessione di {0}: {1}	{0} ryšys atmestas: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	pagrindinėje darbo vietoje ką tik atsisakyta: bandykite dar kartą po poros minučių
+ci sono già altri PC che aspettano di entrare: riprova fra poco	prisijungti jau laukia kiti kompiuteriai: bandykite dar kartą po akimirkos
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	pagrindinėje darbo vietoje niekas neatsakė į prašymą prisijungti
+sulla postazione principale hanno detto di no	pagrindinėje darbo vietoje atsisakyta
+la chiave di questo PC non è stata dimostrata	šio kompiuterio raktas nepatvirtintas
+{0} ha ricevuto la parola della rete	{0} gavo tinklo slaptažodį
+la postazione principale non ha dimostrato la sua chiave	pagrindinė darbo vieta nepatvirtino savo rakto
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} raktas kitoks nei anksčiau: jei kompiuteris įdiegtas iš naujo arba jo versija senesnė, patvirtinkite
+{0} deve accettare questo PC	{0} turi priimti šį kompiuterį
+Chiesto di entrare nella rete di {0}: codice {1}	Paprašyta prisijungti prie {0} tinklo: kodas {1}
 Non attivo	Neaktyvu
 Master in ascolto sulla porta {0}	Pagrindinis klausosi prievade {0}
 Indirizzo del master non impostato	Pagrindinio adresas nenustatytas
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Blokuotė: pagrindinis nepasiekiamas
 Interlock non attivo: master non raggiungibile	Blokuotė neveikia: pagrindinis nepasiekiamas
 Connessione rifiutata: {0}	Ryšys atmestas: {0}
 hello mancante	trūksta hello
-il nome {0} è già usato dalla postazione principale: {1}	pavadinimą {0} jau naudoja pagrindinė darbo vieta: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Kitos varžybos: pagrindinis yra {0}, {1} yra {2}
-Versione del protocollo diversa ({0} invece di {1})	Skirtinga protokolo versija ({0}, o ne {1})
-il nome {0} è già usato da un altro PC collegato: {1}	pavadinimą {0} jau naudoja kitas prijungtas kompiuteris: {1}
-Rifiutata la connessione di {0}: {1}	{0} ryšys atmestas: {1}
 {0} collegato{1}	{0} prisijungė{1}
 {0} scollegato	{0} atsijungė
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	pakeiskite jį Nustatymai › Tinklas › Darbo vietos pavadinimas (kiekviename kompiuteryje skirtingas)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, bet jo versija sena ir nesikeičia QTC: atnaujinkite ją
 Connessione al master {0}:{1}...	Jungiamasi prie pagrindinio {0}:{1}...
 Master non raggiungibile: {0}	Pagrindinis nepasiekiamas: {0}
+Collegamento rifiutato: {0}	Ryšys atmestas: {0}
 {0} fra {1} s	{0} po {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Ryšys atmestas: {0}. Bus bandoma dar kartą
 Riconnessione	Bus jungiamasi iš naujo
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	keitimai išnaudoti: laisva nuo {0}
 {0} libera alle {1}	{0} laisva nuo {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log nesukonfigūruotas (el. paštas, slaptažodis, šaukinys, API raktas)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log atmetė prisijungimą: {0} — siuntimas sustabdytas, patikrinkite el. paštą, slaptažodį, šaukinį ir API raktą
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log nepriima QSO su {0}: {1}. Kiti siunčiami toliau
 Non connesso	Nėra ryšio
 Connessione a {0}:{1}...	Jungiamasi prie {0}:{1}...
+{0} non risponde	{0} neatsako
 Connesso a {0}:{1}	Prisijungta prie {0}:{1}
 Connessione chiusa dal server	Serveris uždarė ryšį
+{0} non manda più niente da {1} minuti: mi ricollego	{0} nieko nebesiunčia jau {1} min.: jungiamasi iš naujo
 Errore: {0}	Klaida: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked dabar | pse sked {FREQ} {MODE} now?\nSked po 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nKviečiu | calling you now {FREQ} {MODE}\nKvieskite jūs | ok, you call first\nPalaukite | QRX 5 min pse\nNegirdžiu | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nAčiū | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Pirma pasirinkite stotį naudotojų sąraše
@@ -4055,7 +4211,9 @@ avvio	paleidimas
 servizio	priežiūra
 accordo ATU	ATU derinimas
 menu impostazioni	nustatymų meniu
+spegnimento	išjungiama
 trama ACOM troppo lunga	ACOM kadras per ilgas
+cambio banda non riuscito{0}	diapazono pakeisti nepavyko{0}
 riavvio del watchdog	watchdog paleidimas iš naujo
 corrente dei finali troppo alta	galinių tranzistorių srovė per didelė
 temperatura troppo alta (si azzera raffreddandosi)	temperatūra per aukšta (išnyksta atvėsus)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	pernelyg didelis žadinimas įėjime
 temperatura eccessiva	pernelyg aukšta temperatūra
 avviso sconosciuto '{0}'	nežinomas įspėjimas '{0}'
 allarme sconosciuto '{0}'	nežinomas aliarmas '{0}'
-livello di potenza: L, M o H	galios lygis: L, M arba H
-l'Expert non è passato al livello {0}	Expert neperėjo į lygį {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert neturi komandos aliarmams atstatyti
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert neatsako (išjungtas, netinkamas prievadas ar kabelis, atidarytas KTerm?)
 RX somma di controllo errata, scartato	RX neteisinga kontrolinė suma, atmesta
 nessun ACK per il tasto 0x{0}	nėra ACK klavišui 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert nebeatsako (užklausų be atsakymo: {1})
 banda non gestita dall'Expert: {0}	Expert šio diapazono nepalaiko: {0}
+cambio banda superato da un altro comando	diapazono keitimą nustelbė kita komanda
+cambio banda fermato dalla trasmissione	diapazono keitimą sustabdė siuntimas
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert neperjungė į {0} m (galbūt diapazonas neleidžiamas arba valdomas per CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert neperėjo į {0} m (diapazonas galbūt neįjungtas arba valdomas per CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	su Taurus 1.0K ši komanda nepatvirtinta: naudokite paties stiprintuvo skydelį
+solo in ricezione	tik priėmimo metu
+TUNE solo in STBY	TUNE tik STBY būsenoje
+l'Expert non risponde: comando non mandato	Expert neatsako: komanda neišsiųsta
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Nekartojama: pažiūrėkite į jo ekraną
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert priėmė mygtuko paspaudimą, bet būsena nepasikeitė
+l'Expert non ha confermato il tasto	Expert nepatvirtino mygtuko paspaudimo
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert nepatvirtino mygtuko paspaudimo. Nekartojama: pažiūrėkite į jo ekraną
+livello di potenza: L, M o H	galios lygis: L, M arba H
+l'Expert non è passato al livello {0}	Expert neperėjo į lygį {0}
+Luce del display: l'Expert non ha confermato il tasto	Ekrano apšvietimas: Expert nepatvirtino mygtuko paspaudimo
+serve il cavo USB: per rete non si può accendere	reikia USB kabelio: per tinklą įjungti negalima
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K iš programos neįjungiamas
+la porta è usata anche da un'altra funzione del programma	prievadą naudoja ir kita programos funkcija
+accensione già in corso	jau įjungiama
+l'Expert risponde già: è acceso	Expert jau atsako: jis įjungtas
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	įjungimas: DTR aukštas, žemas, RTS aukštas {0} ms, DTR aukštas, kai RTS žemas
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impulsas išsiųstas, bet Expert neatsako: pažiūrėkite, ar jis įsijungė. Automatiškai nekartojama
 {0}: apertura	{0}: atidarymas
 {0}: lettura parametri	{0}: parametrų skaitymas
 {0}: attivazione ricezione	{0}: priėmimo įjungimas
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	prisijungta prie {0}, {1}
 {0}: scopio in rete non ancora disponibile	{0}: tinklo spektroskopas dar neprieinamas
 scopio di {0} (CI-V {1}h) sul flusso di rete	{0} spektroskopas (CI-V {1}h) tinklo sraute
 collegamento perso (nessuna risposta da {0} da {1} s)	ryšys nutrūko (nėra atsakymo iš {0} jau {1} s)
-{0} non risponde	{0} neatsako
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; netrukus bus bandoma vėl
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: neprisijungta, atmesta baitų: {0}
 solo ricezione	tik priėmimas
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	transiveryje spektras 
 sulla radio lo spettro dev'essere acceso	transiveryje spektras turi būti įjungtas
 ; servono 115200 baud)	; reikia 115200 baud)
 scegli DTR o RTS per il CW	pasirinkite DTR arba RTS skirtą CW
+{0} non è aperta	{0} neatidarytas
 questa radio o questa versione di Hamlib non inviano CW via CAT	šis transiveris arba ši Hamlib versija nesiunčia CW per CAT
 scegli DTR o RTS per l'FSK	pasirinkite DTR arba RTS skirtą FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	šis prievadas nepalaiko 1,5 stop bito: naudojami 2 stop bitai
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} nėra: neteisingas prievado numeris arba atjungtas kabelis
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: adapteris nepriima {1} baud su 5 bitais ({2}). Naudokite FSK per DTR/RTS arba FTDI adapterį
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} jau naudoja kita programa arba trūksta leidimo (sistemoje Linux – grupė dialout)
 {0}: apertura non riuscita	{0}: atidaryti nepavyko
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT per DTR/RTS reikia prievado
 per il PTT via CAT serve la radio	PTT per CAT reikia transiverio
 PTT su {0} di {1}	PTT per {0}, prievadas {1}
 radio non collegata	transiveris neprijungtas
-{0} non è aperta	{0} neatidarytas
 la radio non ha risposto al comando	transiveris neatsakė į komandą
+il programma non risponde e stava trasmettendo	programa neatsako, o ji siuntė
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	programa užlūžo arba buvo priverstinai uždaryta siunčiant
+il programma risponde di nuovo	programa vėl atsako
+{0}: ricezione	{0}: priėmimas
+{0}: rinuncio	{0}: nebebandoma
+la radio non risponde	transiveris neatsako
 WinKeyer {0} su {1}	WinKeyer {0} prievade {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer neatsako prievade {0} (patikrinkite prievadą, kabelį ir maitinimą; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer prievade {0} neatsakė į atidarymą (host open)
 WinKeyer non pronto	WinKeyer nepasiruošęs
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: prieiga uždrausta. Sistemoje Linux pridėkite naudotoją į grupę dialout (sudo usermod -aG dialout $USER) ir prisijunkite iš naujo; arba prievadą naudoja kita programa
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} jau naudoja kita programa (kitas žurnalas, Omni-Rig, WSJT-X, fldigi…): uždarykite ją arba palikite prievadą YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} nėra: neteisingas prievado numeris arba atjungtas kabelis
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: adapteris nepalaiko šių nustatymų ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} neatsako (neteisingas adresas ar prievadas, įrenginys išjungtas arba TCP prievadas neaktyvus)
 {0}: collegamento chiuso dall'altra parte	{0}: ryšį uždarė kita pusė
@@ -4408,6 +4590,7 @@ porta non indicata	prievadas nenurodytas
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} su {1} jau atidarė kita YA-CONTEST funkcija: norint naudoti ir čia, reikia tų pačių nustatymų (dabar {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: šis prievadas neturi DTR/RTS linijų (tinklo ryšys)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: linija {1} jau naudojama ({2}), jos negalima naudoti dar ir {3}
+porta caduta	prievado ryšys nutrūko
 {0}: scrittura non riuscita ({1})	{0}: įrašyti nepavyko ({1})
 {0}: lettura non riuscita ({1})	{0}: nuskaityti nepavyko ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	su bendru prievadu Hamlib PTT turi būti RIG arba NONE: DTR ir RTS valdo YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» neįvykdyta (RPRT {1})
 rigctld: frequenza non leggibile	rigctld: dažnis neįskaitomas
 nessuna risposta	nėra atsakymo
 il controllore non accetta la velocità: rampa non usata	valdiklis nepriima greičio: rampa nenaudojama
+{0}: porta persa	{0}: prievadas prarastas
 il controllore GS-232 non risponde	GS-232 valdiklis neatsako
 risposta GS-232 non valida: {0}	netinkamas GS-232 atsakymas: {0}
 il controllore SPID non risponde	SPID valdiklis neatsako
 il controllore EasyComm non risponde	EasyComm valdiklis neatsako
 risposta EasyComm non valida: {0}	netinkamas EasyComm atsakymas: {0}
+EasyComm I non ha il comando di STOP	EasyComm I neturi komandos STOP
 il controllore Prosistel segnala un errore{0}	Prosistel valdiklis praneša apie klaidą{0}
  (codice {0})	 (kodas {0})
 Prosistel su {0}	Prosistel prievade {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld neatsako {0}:{1}
 rotctld ha chiuso il collegamento	rotctld uždarė ryšį
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP prievadas {0} užimtas: sukimo įrenginio padėtis nebus skaitoma ({1})
 invio UDP al programma dei rotori non riuscito: {0}	nepavyko išsiųsti per UDP į sukimo įrenginių programą: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: komanda neišsiųsta per 2 sekundes
 RX nessuna risposta in {0} ms	RX nėra atsakymo per {0} ms
 RX (senza terminatore) {0}	RX (be pabaigos ženklo) {0}
 RX incompleta	RX nepilna
 {0}° è fuori dalla corsa	{0}° yra už eigos ribų
 {0}° è dentro un settore vietato{1}	{0}° yra draudžiamame sektoriuje{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	kad pasiektų {0}°, antena turėtų suktis per draudžiamą sektorių{1}
+STOP non arrivato: {0}	STOP neperduotas: {0}
+il controllore non risponde	valdiklis neatsako
+gira ancora dopo lo STOP	po STOP vis dar sukasi
 porta AUX 0…9	AUX prievadas 0…9
 valore AUX 0…255	AUX vertė 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP valdo 1-ą arba 2-ą transiverį
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	tik klasikinis TIFF (ne BigTIFF)
 atteso float32	laukta float32
 georeferenziazione assente	nėra georeferencijos
+immagine del terreno incompleta	nepilnas reljefo vaizdas
 compressione non gestita: {0}	suspaudimas nepalaikomas: {0}
 DEM: scarico {0}	DEM: atsisiunčiama {0}
 DEM pronto	DEM paruoštas
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: neatsisiųsta zonų: {0}, bus bandoma vėl po kelių minučių
+scaricamento interrotto	atsisiuntimas nutrūko
+la linea non risponde	interneto ryšys neatsako
+Sicuro? Cancella {0}	Tikrai? Ištrinti {0}
+Svuota ({0})	Išvalyti ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Pašalina iš disko atsisiųstą Copernicus reljefą. Kai atsisiuntimas įjungtas, reikalingos zonos atsisiunčiamos iš naujo.
 ON4KST: collegato	ON4KST: prisijungta
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: atjungta, naujas bandymas po {0} s
 Bande WARC	WARC diapazonai
@@ -4563,6 +4759,7 @@ accesso rifiutato	prieiga atmesta
 password errata	neteisingas slaptažodis
 ON4KST: accesso come {0}	ON4KST: jungiamasi kaip {0}
 ON4KST: password errata	ON4KST: neteisingas slaptažodis
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	VHF modulis su šiais nustatymais jau atidarytas: naudokite jį. Jei jo nematote, ieškokite tarp atidarytų langų arba jį uždarykite, tada bandykite dar kartą.
 YA-CONTEST non è avviato	YA-CONTEST nepaleistas
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF modulis veikia kartu su pagrindine programa: iš jos ima žurnalą, diapazoną ir stotį, kurios ieškote. Pirmiausia paleiskite YA-CONTEST (tinklo nustatymuose įjungę «VHF modulio ryšys»), tada vėl atidarykite šį modulį.
 Sked (dalla chat ON4KST e a mano)	Sked (iš ON4KST pokalbių ir rankiniu būdu)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	šiame diapazone jau dirbta
 da collegare	nedirbta
  · quadrato nuovo	 · naujas kvadratas
 Quadrati nuovi in questa direzione ({0}): {1}	Nauji kvadratai šia kryptimi ({0}): {1}
+Mappa tropo	Tropo žemėlapis
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Spalvota tropo prognozė pagal GFS modelį ir bangolaidžių paieška kaimyninių šalių kryptimis, atskirame lange
+Manca il locatore della stazione in YA-CONTEST	Programoje YA-CONTEST trūksta stoties lokatoriaus
+{0} — dati insufficienti per cercare i condotti	{0} — nepakanka duomenų bangolaidžiams ieškoti
+Scaricamento dei dati tropo spento nelle impostazioni	Tropo duomenų atsisiuntimas nustatymuose išjungtas
+Verifica annullata	Patikra atšaukta
+Verifica dei condotti non riuscita: {0}	Bangolaidžių patikrinti nepavyko: {0}
+Verifica di nuovo	Tikrinti dar kartą
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo žemėlapis (GFS prognozė)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Iš naujo apskaičiuoja bangolaidžius; dar galiojantys duomenys iš naujo neatsisiunčiami
+debole	silpna
+discreto	vidutinė
+buono	gera
+forte	stipru
+molto forte	labai stipru
+condotto probabile	tikėtinas bangolaidis
+condotto possibile	galimas bangolaidis
+Cerco i condotti…	Ieškoma bangolaidžių…
+Nessuna verifica dei condotti	Bangolaidžiai netikrinti
+Gira a {0}°	Sukti į {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Bangolaidžiai patikrinti {0} UTC, artimiausios {1} val. · {2} UTC GFS ({3}) · antena {4} m virš jūros lygio{5}
+ (suolo del modello)	 (žemės paviršius pagal modelį)
+ · senza climatologia ITU-R P.453	 · be ITU-R P.453 klimatologijos
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Prognozė maždaug 100 km tinklelio langeliais: ji nurodo, kur verta bandyti, bet ryšio negarantuoja.
 Calcola	Skaičiuoti
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Srautai: {0}. Maksimumas apskaičiuotas pagal Saulės ilgumą; valandos ir radianto pusė – pagal supaprastintą modelį (radiantas virš horizonto, geriau vidutiniame aukštyje ir į šoną nuo kelio).
 Corrispondente:	Korespondentas:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Mėnulis iš {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	iš {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Mano aido Doplerio poslinkis {0} Hz
 con {0} {1} Hz	su {0} {1} Hz
-Mostra	Rodyti
 ultimi QSO	paskutiniai QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Po kiekvieno QSO čia rodomi aukštesni varžybų diapazonai su ta stotimi.
 Invia in chat e crea gli sked	Siųsti į pokalbį ir sukurti sked
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Kita kryptis: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} pokalbiuose ar clusteryje, dar {1} žinomos{2}
  · {0}° di rotazione	 · {0}° sukimo
  · nessun rotore: gira a mano	 · nėra sukimo įrenginio: sukite ranka
-Gira a {0}°	Sukti į {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	nedirbta: {0} · {1} km
 nessuno adesso · {0} note	dabar nėra · žinomos: {0}
@@ -4776,7 +4995,10 @@ Puntamento	Krypties patarimai
 Nel fascio	Spindulyje
 Multibanda	Keli diapaz.
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Taip pat stotys iš lokatorių duomenų bazių (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Atsisiųsti Hepburn ir F5LEN tropo žemėlapius (kas 6 valandas, kaip LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Atsisiųsti tropo duomenis: GFS profilius ir Hepburn bei F5LEN žemėlapius (ne dažniau kaip kas 6 valandas)
+Pulsante «Mappa tropo» in alto nella finestra	Mygtukas «Tropo žemėlapis» lango viršuje
+Aprendo la mappa tropo cerca da solo i condotti	Atidarius tropo žemėlapį automatiškai ieškoti bangolaidžių
+vuoto = dal terreno scaricato o dal modello	tuščia = iš atsisiųsto reljefo arba iš modelio
 Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn ŠV Europa
 Hepburn Europa E	Hepburn R Europa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Didžiausias atstumas (km)
 Strumenti VHF: previsione tropo	VHF įrankiai: tropo prognozė
 Indice	Indeksas
+Quota del terreno (m sul mare)	Žemės paviršiaus aukštis (m virš jūros lygio)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Žemėlapių autoriai yra William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org); juos skaito IC8TEM programos LIVETROPOVHF variklis. Jei nurodote įdiegtos LIVETROPOVHF aplanką ir jame yra naujų žemėlapių, modulis naudoja juos nieko neatsisiųsdamas.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«sava (GFS)» yra sava LIVETROPOVHF prognozė, apskaičiuota čia iš GFS modelio profilių: ją pasirinkus, modulis iš NOMADS (NOAA) atsisiunčia maždaug 1000 km aplink jūsų kvadratą per kiekvieną naują skaičiavimą (4 kartus per dieną, apie pusantros minutės).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«sava (GFS)» yra sava LIVETROPOVHF prognozė, apskaičiuota čia iš GFS modelio profilių. Ji reikalinga ir tropo žemėlapiui bei bangolaidžių paieškai. Modulis iš NOMADS (NOAA) atsisiunčia profilius maždaug 1000 km spinduliu aplink jūsų kvadratą per kiekvieną naują skaičiavimą (4 kartus per dieną, apie pusantros minutės).
 Strumenti VHF: multibanda	VHF įrankiai: keli diapazonai
 Messaggio di QSY	QSY pranešimas
 Frequenze di QSY	QSY dažniai
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked po (minučių)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Pranešime: {freq} = dažnis MHz, {call} = šaukinys, {band} = diapazonas.
 Strumenti VHF: EME	VHF įrankiai: EME
 Elevazione minima Luna (°)	Mažiausias Mėnulio aukštis (°)
+probabile	tikėtinas
+possibile	galimas
+dati insufficienti	nepakanka duomenų
+mancano i profili del modello in quella zona	toje zonoje trūksta modelio profilių
+nessuno strato che faccia da condotto	nėra sluoksnio, kuris veiktų kaip bangolaidis
+il condotto si ferma troppo presto	bangolaidis baigiasi per anksti
+il condotto è troppo lontano dalla quota dell'antenna	bangolaidis per toli nuo antenos aukščio
+il condotto copre solo una parte della tratta	bangolaidis apima tik dalį trasos
+antenna fuori dal condotto: il segnale entra a fatica	antena už bangolaidžio ribų: signalas į jį patenka sunkiai
+il corrispondente resta fuori dal condotto	korespondentas lieka už bangolaidžio ribų
+vento, mare caldo o temporali possono romperlo	jį gali suardyti vėjas, šilta jūra arba perkūnijos
+strato sottile per questa banda	šiam diapazonui sluoksnis plonas
+strato stimato senza la climatologia ITU-R P.453	sluoksnis įvertintas be ITU-R P.453 klimatologijos
+dati insufficienti: {0}	nepakanka duomenų: {0}
+nessun condotto a {0} MHz: {1}	{0} MHz bangolaidžio nėra: {1}
+l'antenna è dentro	antena yra jo viduje
+l'antenna è sotto di {0} m	antena yra {0} m žemiau jo
+l'antenna è sopra di {0} m	antena yra {0} m aukščiau jo
+condotto {0} fra {1} sul mare · {2} · {3}	{0} bangolaidis tarp {1} virš jūros lygio · {2} · {3}
+Zona della stazione: {0}	Stoties zona: {0}
 risposta troppo grande	atsakymas per didelis
 NOMADS: risposta {0}, attendo 30 s	NOMADS: atsakymas {0}, laukiu 30 s
 NOMADS non risponde	NOMADS neatsako
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	gautuose duomenyse nėra tinkamų 
 Previsione propria: interrotta	Sava prognozė: nutraukta
 Previsione propria non riuscita: {0}	Sava prognozė nepavyko: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Sava prognozė: {0} UTC GFS iš {1}, {2} taškų, apskaičiuota {3} UTC
+griglia salvata rovinata	įrašytas tinklelis sugadintas
 Indice tropo: nessun dato	Tropo indeksas: nėra duomenų
 taratura assente	nėra kalibravimo
+{0} {1}: nessuna mappa in elenco	{0} {1}: sąraše nėra nė vieno žemėlapio
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: perskaityta žemėlapių: {3}
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo indeksas: žemėlapiai {0}, atsisiųsti {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo indeksas: žemėlapiai {0}, atsisiųsti {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, palikti ankstesni: {0} (atsisiųsta ne viskas)
 Indice tropo: nessuna mappa letta{0}	Tropo indeksas: neperskaitytas joks žemėlapis{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo indeksas: žemėlapiai {0} (atsisiųsti {1} UTC)
 Indice tropo salvato non leggibile: {0}	Įrašytas tropo indeksas neįskaitomas: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo indeksas: žemėlapiai {0} (atsisiųsti {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo indeksas: žemėlapiai iš LIVETROPOVHF {0} (atsisiųsti {1} UTC)
 Italia	Italija
 Sardegna	Sardinija
@@ -4861,8 +5107,6 @@ Libia	Libija
 nessun dato	nėra duomenų
 normale	normalu
 miglioramento	pagerėjimas
-forte	stipru
-molto forte	labai stipru
 condotto	bangolaidis
 cornice non trovata	rėmelis nerastas
 estremi lat/lon della regione da inserire	reikia įvesti regiono lat/lon ribas
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Uždaryti panadapterį
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST šaltinis pakeistas: panadapteris atidaromas iš naujo…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST neatsako į SDR užklausą (sena pagrindinės programos versija?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapteris yra atskirame lange (uždarykite jį, kad grįžtų čia).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Ryšys su YA-CONTEST nutrūko: paspauskite «Atidaryti panadapterį», kad jį čia vėl atidarytumėte
 Impostazioni del modulo VHF	VHF modulio nustatymai
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Dažnį parašiusios stotys atsiranda panadapteryje; jau dirbtos perkeliamos band map. Išjungta: pokalbių tekstas nieko neperkelia.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, prievadas 23000 (kaip NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Lėktuvai: kiti šaltiniai
 Chiave airplanes.live	airplanes.live raktas
 Richiesta ogni (s)	Užklausa kas (s)
 Calcolo interno	Vidinis skaičiavimas
+Terreno sul disco	Reljefas diske
 Fattore k	Koeficientas k
 Corridoio (km)	Koridorius (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Reljefas: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Įrašyti į lauką (YA-CONTEST)
 Testo AS in chat	AS tekstas į pokalbius
 Mostra in AirScout	Rodyti AirScout
 Scollega ON4KST	Atjungti ON4KST
+Collegamento con YA-CONTEST ripreso	Ryšys su YA-CONTEST atkurtas
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST užsidarė (arba neatsako): VHF modulis uždaromas.
 ON4KST: scollegato	ON4KST: atjungta
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: įveskite šaukinį ir slaptažodį skiltyje Nustatymai
@@ -5150,3 +5397,4 @@ Anno	Metai
 Classe	Klasė
 Stazione bonus	Premijinė stotis
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI skyriaus kodas, 3 simboliai (pvz., T01)

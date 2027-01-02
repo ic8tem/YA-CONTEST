@@ -224,9 +224,22 @@ public static class ContestDates
     /// <summary>Prossima data del contest da <paramref name="today"/> (UTC) in poi; un contest in corso conta ancora.</summary>
     public static ContestDate Next(ContestDefinition d, DateOnly today) => Next(d.When, d.Modes, today);
 
+    // interpretare il testo costa circa un millisecondo e si chiede per ogni quarto d'ora e banda del log: la risposta per quel giorno non cambia
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<(string When, string Modes, DateOnly Day), ContestDate> Known = new();
+    const int MaxKnown = 4000;
+
     public static ContestDate Next(string when, IReadOnlyList<string> modes, DateOnly today)
     {
         if (string.IsNullOrWhiteSpace(when)) return default;
+        var key = (when, string.Join(",", modes), today);
+        if (Known.TryGetValue(key, out var d)) return d;
+        d = Compute(when, modes, today);
+        if (Known.Count >= MaxKnown) Known.Clear();
+        return Known[key] = d;
+    }
+
+    static ContestDate Compute(string when, IReadOnlyList<string> modes, DateOnly today)
+    {
         var (pub, rule, friday) = Read(when, modes);
         bool any = false;
         for (int y = today.Year; y <= today.Year + 2; y++)

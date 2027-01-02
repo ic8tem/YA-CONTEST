@@ -51,7 +51,7 @@ public sealed class HamlibRig : RigBase
 
     /// <summary>Modelli Hamlib con MAIN e SUB su bande diverse, TX sempre dal MAIN: l'IC-9700.</summary>
     public static bool HasMainSub(int model) => model == 3081;
-    readonly MainSubTracker? _ms;
+    MainSubTracker? _ms;
     /// <summary>Quando un giro di letture ha visto per l'ultima volta la banda certa (TickCount64, 0 = no): letto anche dal thread di chi chiede.</summary>
     long _mainSeen;
     const int MainFreshMs = 400;   // un giro di letture parte ogni 250 ms
@@ -86,6 +86,7 @@ public sealed class HamlibRig : RigBase
     protected override void DoConnect()
     {
         if (!HamlibNative.Load()) throw new IOException(HamlibNative.Error);
+        if (_ms != null && !HamlibNative.SelectsMainSub) _ms = null;   // Hamlib vecchia: si segue il ricevitore scelto, come le altre radio
         string path;
         if (_o.SharedPort != null)
         {

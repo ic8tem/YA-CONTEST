@@ -34,7 +34,15 @@ public static class Lang
     public static string UserDir { get; set; } = "";
     public static string DataDir { get; set; } = Path.Combine(AppContext.BaseDirectory, "data", "lingue");
 
-    sealed record Modello(string[] Parti, int[] Posti, string Trad, int Peso);
+    sealed record Modello(string[] Parti, int[] Posti, string Trad, int Peso, bool Debole);
+
+    // « per {0}», «{0} delle {1}»: da sole non bastano a riconoscere una frase
+    static readonly HashSet<string> Particelle = new(StringComparer.Ordinal)
+        { "a", "al", "alla", "alle", "con", "da", "dal", "dalla", "dalle", "del", "della", "delle", "di", "e", "fra", "i", "il", "in", "la", "le", "o", "per", "su", "sui", "sul", "è" };
+    static bool SoloParticelle(string[] parti) => parti.SelectMany(p => Regex.Matches(p, @"\p{L}+").Select(x => x.Value)).All(Particelle.Contains);
+
+    /// <summary>Un pezzo di frase (almeno tre parole) che non si sa tradurre.</summary>
+    static bool FraseIgnota(Stato st, string s, int prof) => Regex.Matches(s, @"\p{Ll}{2,}").Count >= 3 && Componi(st, s, prof) == null;
 
     /// <summary>Tutto ciò che dipende dalla lingua, sostituito in blocco (lettura sicura da ogni thread).</summary>
     sealed class Stato
@@ -126,7 +134,7 @@ public static class Lang
             parti[i] = k[da..];
             int peso = parti.Sum(p => p.Count(char.IsLetter));
             if (peso < 2) return;   // solo punteggiatura: si riconoscerebbe dappertutto
-            var mod = new Modello(parti, posti, v, peso);
+            var mod = new Modello(parti, posti, v, peso, SoloParticelle(parti));
             if (parti[0].Length > 0) Aggiungi(st.PerInizio, parti[0][0], mod);
             else if (parti[^1].Length > 0) Aggiungi(st.PerFine, parti[^1][^1], mod);
             else st.Liberi.Add(mod);
@@ -221,6 +229,8 @@ public static class Lang
         if (a > 0 && a < s.Length && st.PerInizio.TryGetValue(s[a], out var l3)) Prova(l3, s[a..], s[..a]);   // «• Durata del contest: …»
         // una frase corta («{0} inviati») non deve prendersi un testo lungo fatto di pezzi riconosciuti
         if (m is { Peso: < 12 } && Dividi(st, s, prof, true) is { } pezzi) return pezzi;
+        // se no una nota in italiano uscirebbe mescolata («DX für le stazioni non USA»)
+        if (m is { Debole: true } && dati!.Any(x => FraseIgnota(st, x, prof + 1))) m = null;
         if (m != null)
         {
             var tr = m; var dd = dati!;

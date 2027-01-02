@@ -114,6 +114,14 @@ public static class HamlibNative
     public static string Version { get; private set; } = "";
     public static bool CanSendMorse => _sendMorse != null;
 
+    /// <summary>La libreria caricata sa scegliere MAIN e SUB sull'IC-9700. Fino alla 4.5 (Ubuntu 24.04, Debian 12) «MAIN» diventa «VFO A».</summary>
+    public static bool SelectsMainSub => MainSubSince46(Version);
+    public static bool MainSubSince46(string version)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(version, @"(\d+)\.(\d+)");
+        return !m.Success || (int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value)).CompareTo((4, 6)) >= 0;
+    }
+
     /// <summary>Nomi dei file da provare, in ordine.</summary>
     public static IEnumerable<string> Candidates(string? folder = null)
     {

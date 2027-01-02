@@ -21,9 +21,11 @@ public class Ic9700Tests
 
     static bool Wait(Func<bool> ok, int ms = 6000) { var t = Environment.TickCount64; while (Environment.TickCount64 - t < ms) { if (ok()) return true; Thread.Sleep(20); } return ok(); }
 
-    void WithRadio(Action<HamlibRig, Ic9700Simulator> test, bool followMain = true, HamlibPttType ptt = HamlibPttType.Rig, Action<Ic9700Simulator>? before = null, double start = 144300)
+    void WithRadio(Action<HamlibRig, Ic9700Simulator> test, bool followMain = true, HamlibPttType ptt = HamlibPttType.Rig, Action<Ic9700Simulator>? before = null, double start = 144300, bool? old = false)
     {
         if (!HamlibNative.Load()) { _out.WriteLine("SALTATO: " + HamlibNative.Error); return; }
+        // old: false = la prova chiede una Hamlib che sceglie MAIN e SUB, true = una che non lo fa, null = vanno bene tutte
+        if (followMain && old is bool o && o == HamlibNative.SelectsMainSub) { _out.WriteLine("SALTATO: " + HamlibNative.Version); return; }
         var (near, far) = MemoryPortTransport.CreatePair("IC9700"); far.Open();
         var p = new SharedPort(near); p.Acquire();
         var sim = new Ic9700Simulator(far); before?.Invoke(sim); sim.Start();
@@ -33,6 +35,7 @@ public class Ic9700Tests
             Assert.True(rig.ConnectAsync().Wait(15000));
             Assert.Equal(start, rig.FreqKHz, 3);
             Thread.Sleep(600);   // passa la memoria di Hamlib
+            lock (sim.Log) sim.Log.Clear();   // quello che Hamlib manda da sola collegandosi non conta
             test(rig, sim);
         }
         finally { sim.Stop(); p.Release(); }
@@ -225,13 +228,23 @@ public class Ic9700Tests
     });
 
     [Fact]
-    public void Voce_spenta_si_segue_il_ricevitore_scelto() => WithRadio((rig, sim) =>
+    public void Voce_spenta_si_segue_il_ricevitore_scelto() => WithRadio(FollowsSelected, followMain: false);
+
+    /// <summary>La Hamlib 4.5 di Ubuntu 24.04 non sa scegliere il MAIN: la voce accesa non cambia niente, e niente si sposta da solo.</summary>
+    [Fact]
+    public void Con_una_Hamlib_vecchia_si_segue_il_ricevitore_scelto() => WithRadio(FollowsSelected, old: true);
+
+    [Theory]
+    [InlineData("Hamlib 4.5.5 2023-04-05T", false), InlineData("Hamlib 4.3.1", false), InlineData("Hamlib 4.6", true), InlineData("Hamlib 4.6.5 2025", true), InlineData("Hamlib 4.10", true), InlineData("Hamlib 5.0~git", true), InlineData("", true)]
+    public void Quali_Hamlib_scelgono_il_MAIN(string version, bool yes) => Assert.Equal(yes, HamlibNative.MainSubSince46(version));
+
+    static void FollowsSelected(HamlibRig rig, Ic9700Simulator sim)
     {
         sim.SubSelected = true;
         Assert.True(Wait(() => Math.Abs(rig.FreqKHz - 432200) < 0.01));
         Assert.Equal(0, rig.ListenKHz); Assert.False(rig.MainDoubt);
         Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result); Assert.Equal("", sim.Selections());
-    }, followMain: false);
+    }
 
     [Fact]
     public void Solo_lIC9700_ha_MAIN_e_SUB() { Assert.True(HamlibRig.HasMainSub(3081)); Assert.False(HamlibRig.HasMainSub(3073)); Assert.False(HamlibRig.HasMainSub(3078)); }
@@ -285,7 +298,7 @@ public class Ic9700Tests
         Assert.True(rig.Ptt); Assert.False(rig.RadioTx);   // quello del programma resta quello del programma
         rig.SetPttAsync(false).Wait(3000);
         Assert.False(sim.Ptt);
-    }, ptt: type);
+    }, ptt: type, old: null);
 
     sealed class FakeRig : RigBase
     {

@@ -38,9 +38,9 @@ Co umí, v kostce:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | instalátor téhož balíčku |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib přiložen, s DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib přiložen, s DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 a novější, 32 bit | .NET 6, Hamlib přiložen, **bez DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 a novější | instalátor téhož balíčku |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 a novější, 64 bit | .NET 6, Hamlib přiložen, **bez DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 a novější, 32 bit | .NET 6, Hamlib přiložen, **bez DeepCW**. Připojení k internetu používají TLS 1.2: na Windows 7 nevyzkoušeno |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 a novější | instalátor téhož balíčku. Připojení k internetu používají TLS 1.2: na Windows 7 nevyzkoušeno |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 a novější, 64 bit | .NET 6, Hamlib přiložen, **bez DeepCW**. Připojení k internetu používají TLS 1.2: na Windows 7 nevyzkoušeno |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib z balíčku `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib z balíčku `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib z balíčku `libhamlib4`, **bez DeepCW** |
@@ -77,6 +77,9 @@ Ve složce profilu:
 | Soubor nebo složka | Obsah |
 |---|---|
 | `impostazioni.json` | veškerá nastavení |
+| `impostazioni.buona.json` | kopie nastavení vytvořená při posledním úspěšném spuštění: použije se sama, když se soubor poškodí |
+| `impostazioni.illeggibile-DATA.json` | poškozený soubor, odložený stranou |
+| `edi-scritti.json` | slouží k rozpoznání souborů EDI změněných ručně |
 | `log` | deníky (`.yalog`) a dekódovaný text daného dne (`decodifica_AAAAMMGG.txt`) |
 | `dati` | databáze: Master.dta, MASTER.SCP, call history, CALL3, soubory VKV |
 | `voce` | nahraná písmena a číslice pro skládaný hlas |
@@ -100,18 +103,20 @@ Ve složce profilu:
 
 ### Aktualizace databází
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Databáze › Stáhnout aktuální cty.dat a MASTER.SCP) stáhne `cty.dat` z country-files.com (AD1C) a `MASTER.SCP` ze supercheckpartial.com. Soubory se uloží do profilu; program je ihned znovu načte a znovu otevře závod, takže se země i body přepočítají. Zpráva ve spodní liště řekne, co bylo aktualizováno. Země, které jste opravili sami («… je z…»), zůstanou.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavení › Databáze › Stáhnout aktuální cty.dat a MASTER.SCP) stáhne `cty.dat` z country-files.com (AD1C) a `MASTER.SCP` ze supercheckpartial.com. Soubory se uloží do profilu; program je ihned znovu načte, i během závodu: země a body se přepočítají a otevřený deník zůstane, jak je, i se svou funkcí Zpět. Zpráva ve spodní liště řekne, co bylo aktualizováno. Země, které jste opravili sami («… je z…»), zůstanou.
 
-**Aktualizace programu.** Při každém spuštění (po 15 sekundách) a pak každých 6 hodin YA-CONTEST zkontroluje na GitHubu, zda existuje novější verze. Ve výchozím nastavení vše udělá sám a **nikdy během závodu**: stáhne novou verzi na pozadí, ověří, že soubor je shodný se zveřejněným (SHA-256 uvedený na GitHubu), upozorní nápisem dole a nainstaluje ji **při zavření programu**; příště se už otevře aktualizovaný. Pokud závod otevřeného deníku právě probíhá nebo je poslední spojení staré méně než hodinu, nic nenainstaluje a počká na další zavření. Totéž platí, když vypínáte PC. Je-li ze stejné složky otevřená další kopie YA-CONTEST nebo modul VHF, který jste otevřeli sami, aktualizace počká na další zavření: v takovém případě zavřete modul dřív než program. Modul otevřený programem se zavře sám. Deník, nastavení i přenosný profil zůstanou. Stejné volby jsou v **Impostazioni › Rete… › Aggiornamento automatico** (Nastavení › Síť… › Automatická aktualizace), i s typem instalace a datem poslední kontroly. Způsob aktualizace závisí na tom, jak jste program nainstalovali:
+**Aktualizace programu.** Při každém spuštění (po 15 sekundách) a pak každých 6 hodin YA-CONTEST zkontroluje na GitHubu, zda existuje novější verze. Ve výchozím nastavení vše udělá sám a **nikdy během závodu**: při závodě nic nehledá ani nestahuje, počká na konec (**Controlla adesso** (Zkontrolovat nyní) funguje vždy). Potom stáhne novou verzi na pozadí, ověří, že soubor je shodný se zveřejněným (SHA-256 uvedený na GitHubu), upozorní nápisem dole a nainstaluje ji **při zavření programu**; příště se už otevře aktualizovaný. Pokud závod otevřeného deníku právě probíhá nebo je poslední spojení staré méně než hodinu, nic nenainstaluje a počká na další zavření. Totéž platí, když vypínáte PC. Je-li ze stejné složky otevřená další kopie YA-CONTEST nebo modul VHF, který jste otevřeli sami, aktualizace počká na další zavření: v takovém případě zavřete modul dřív než program. Modul otevřený programem se zavře sám. Deník, nastavení i přenosný profil zůstanou. Stejné volby jsou v **Impostazioni › Rete… › Aggiornamento automatico** (Nastavení › Síť… › Automatická aktualizace), i s typem instalace a datem poslední kontroly. Způsob aktualizace závisí na tom, jak jste program nainstalovali:
 
 | Instalace | Jak se aktualizuje |
 |---|---|
 | Windows se setupem | Při zavření se tiše spustí nový setup (pokud jste instalovali pro všechny uživatele, Windows požádá o oprávnění správce). |
-| Linux s balíčkem .deb | Přes apt, jako zbytek systému: balíček sám přidá podepsaný archiv YA-CONTEST, takže aktualizace přijde přes **Aggiornamenti software** (Aktualizace softwaru) nebo příkazem `sudo apt update && sudo apt upgrade`; má-li systém automatické aktualizace (unattended-upgrades), nainstaluje se i sama. Navíc to udělá i program: stáhne nový balíček a při zavření ho nainstaluje; systém se vás zeptá na heslo. Pokud ho už apt aktualizoval, na nic se neptá. |
+| Linux s balíčkem .deb | Přes apt, jako zbytek systému: balíček sám přidá podepsaný archiv YA-CONTEST, takže aktualizace přijde přes **Aggiornamenti software** (Aktualizace softwaru) nebo příkazem `sudo apt update && sudo apt upgrade`. Automatické aktualizace systému (unattended-upgrades) se ho netýkají, takže se nezmění uprostřed závodu. Navíc to udělá i program: stáhne nový balíček a při zavření ho nainstaluje; systém se vás zeptá na heslo. Pokud ho už apt aktualizoval, na nic se neptá. |
 | Linux: `.rpm`, Arch, Slackware | Program stáhne nový balíček a při zavření ho nainstaluje; systém se vás zeptá na heslo. |
-| Přenosná složka (zip pro Windows, tar.gz pro Linux, zip pro macOS), `.AppImage`, `YA-CONTEST.app` | Při zavření nahradí nová verze starou: vaše soubory (profil, portable.txt, deníky) zůstanou nedotčené. Když se něco nepovede, vrátí se sama předchozí verze. Složka musí být zapisovatelná; pokud není, otevře se stránka vydání. |
+| Přenosná složka (zip pro Windows, tar.gz pro Linux, zip pro macOS), `.AppImage`, `YA-CONTEST.app` | Při zavření nahradí nová verze starou: vaše soubory (profil, portable.txt, deníky) zůstanou nedotčené. Když se něco nepovede, vrátí se sama předchozí verze. U `.AppImage` a `YA-CONTEST.app` zůstane stará verze vedle, s názvem končícím na `.vecchio`, dokud se nová neotevře: pokud se nová nespustí, smažte ji a odstraňte `.vecchio` z názvu. Složka musí být zapisovatelná; pokud není, otevře se stránka vydání. |
 
-**Když se aktualizace složky přeruší** (výpadek proudu, antivirus), YA-CONTEST při prvním spuštění vrátí předchozí verzi, znovu se otevře a oznámí to. Pokud se naopak neotevře, najdete v jeho složce `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` v Linuxu a na Macu): dvojklikem na něj se vrátí předchozí verze. Soubor tam je jen do chvíle, než se nová verze v pořádku otevře.
+**Jak dlouho to trvá.** Výměna souborů je obvykle otázkou sekund; na pomalém nebo vytíženém PC může trvat pár minut. Pokud mezitím dvakrát klepnete na YA-CONTEST, neotevře se hned: počká na konec a otevře se sám, jen jednou.
+
+**Když se aktualizace přeruší** (výpadek proudu, antivirus), u složky nebo u setupu pro Windows, YA-CONTEST při prvním spuštění vrátí předchozí verzi, znovu se otevře a oznámí to. Pokud se naopak neotevře, najdete v jeho složce `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` v Linuxu a na Macu): dvojklikem na něj se vrátí předchozí verze. Soubor tam je jen do chvíle, než se nová verze v pořádku otevře. U setupu vrátí Windows předchozí verzi i samy, při vašem příštím přihlášení; pokud jste instalovali pro všechny uživatele, mohou vás požádat o oprávnění správce.
 
 > ℹ Poznámka: má-li cesta ve Windows písmeno s diakritikou (například uživatel «Nicolò»), až do verze 0.9.9 se automatická aktualizace nenainstalovala: tuto verzi stáhněte ručně, další už přijdou samy.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Nebo stáhněte `ya-contest_<versione>_amd64.deb` ze stránky vydání a nainstalujte ho příkazem `sudo apt install ./ya-contest_<versione>_amd64.deb`: archiv se přidá sám. Příkazy jsou `ya-contest` a `ya-contest-vhf` a obě položky jsou v nabídce aplikací (Radioamatéři). Odstranění všeho: `sudo apt purge ya-contest`.
+Nebo stáhněte `ya-contest_<versione>_amd64.deb` ze stránky vydání a nainstalujte ho příkazem `sudo apt install ./ya-contest_<versione>_amd64.deb`: archiv se přidá sám, poprvé; pokud ho pak odeberete, už se nevrátí. Příkazy jsou `ya-contest` a `ya-contest-vhf` a obě položky jsou v nabídce aplikací (Radioamatéři). Odstranění všeho: `sudo apt purge ya-contest`.
 
-**Přiložené databáze.** Balíček už obsahuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokátory VKV) a `vhfdb_eme_ghz.txt` (EME a GHz) ve složce programu `data/db`: check partial, N+1 a lokátory fungují hned. Soubor se stejným názvem ve složce profilu `dati` nahradí ten přiložený. Při prvním spuštění a pak každých 7 dní program sám stáhne aktuální `cty.dat` a `MASTER.SCP` (potichu; zpráva se objeví, jen když je něco nového). Lokátory VKV z robota IARU se samy nestahují, protože web to programům nedovoluje: zůstává přiložená kopie, dokud nevložíte novou do složky `dati`. Pokud check partial nenajde žádnou databázi, objeví se v panelu upozornění s nápravou.
+**Přiložené databáze.** Balíček už obsahuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokátory VKV) a `vhfdb_eme_ghz.txt` (EME a GHz) ve složce programu `data/db`: check partial, N+1 a lokátory fungují hned. `vhf.csv` a `MasterVHF.dta` pocházejí z databáze evropských VKV závodů 1. oblasti IARU. Soubor se stejným názvem ve složce profilu `dati` nahradí ten přiložený. Při prvním spuštění a pak každých 7 dní program sám stáhne aktuální `cty.dat` a `MASTER.SCP` (potichu; zpráva se objeví, jen když je něco nového). Lokátory VKV z robota IARU se samy nestahují, protože web to programům nedovoluje: zůstává přiložená kopie, dokud nevložíte novou do složky `dati`. Pokud check partial nenajde žádnou databázi, objeví se v panelu upozornění s nápravou.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Nastavení › Databáze › Otevřít složku databází…) otevře složku `dati`. Můžete do ní ručně zkopírovat:
 
@@ -280,7 +285,7 @@ Písmo rozhraní platí plně od příštího spuštění; velikost a neproporci
 
 **File › Nuovo contest…** (Soubor › Nový závod…) otevře seznam závodů. Do pole **Cerca** (Hledat) napište část názvu nebo kódu Cabrillo. Je to tabulka, jeden řádek na závod: **Data** (Datum: kdy se závod jede příště), **Contest** (Závod), **Cabrillo / titolo EDI** (Cabrillo / název EDI: název zapsaný v souboru deníku), **Modi** (Druhy provozu), **Bande** (Pásma), **Ore** (Hodiny). Klik na titulek sloupce řadí, další klik pořadí obrátí; výchozí je řazení podle data, od dneška dál, a zvolené řazení zůstane. Datum psané normálním písmem je zveřejněné; **≈** znamená vypočtené z pravidla závodu (např. «secondo weekend completo di marzo» (druhý celý víkend v březnu)), je třeba ho ověřit; kurzívou jsou závody, u nichž je znám jen měsíc («giorno da fissare» (den bude určen)), a úplně dole ty, u nichž je znám jen už proběhlý ročník. Když myš zastavíte na řádku, zobrazí se text propozic. Vpravo se volí rozsah (**Tutti** (Vše), **HF**, **VHF / UHF / SHF**) a data (**Tutte le date** (Všechna data), **Solo date accertate** (Jen ověřená data), **Prossimi 30 giorni** (Příštích 30 dní)). Závody vyhrazené stanicím jiné země nebo ty, v nichž z vaší země nezískáte body, jsou zobrazeny **šedě** s důvodem vedle názvu (např. «in classifica solo stazioni in Germania» (hodnoceny jen stanice v Německu), «da fuori W/VE non si fanno punti» (mimo W/VE se body nezískávají)); země se určí ze značky v **Stazione** (Stanice). Zůstávají volitelné.
 
-Při spuštění program znovu otevře poslední závod a poslední deník. Pokud se závod otevře bez určeného deníku, soubor je `CODICE_AAAA.yalog`.
+Při spuštění program znovu otevře poslední závod a poslední deník. Pokud se závod otevře bez určeného deníku, soubor je `CODICE_AAAA.yalog`. Když se ten deník nenajde (flash disk, síťový disk nebo cloud ještě nejsou připravené), program se zastaví a zeptá se: **Riprova** (Zkusit znovu), **Scegli il log** (Zvolit deník) nebo **Comincia un log nuovo** (Začít nový deník). Začnete-li nový deník, na předchozí se nezapomene: až se znovu objeví, program vám ho nabídne.
 
 **Závody na etapy nebo večery.** Pokud při spuštění etapa otevřeného deníku už skončila a jiná etapa téhož závodu probíhá nebo začíná do 6 hodin, program sám otevře nový deník se stejnými údaji a oznámí to. Předchozí deník zůstane beze změn: najdete ho v **File › Apri log…** (Soubor › Otevřít deník…). Neděje se to u deníku, který jste v posledních 24 hodinách otevřeli sami; při provozu více operátorů, nebo když data nejsou jistá, se zobrazí jen upozornění. Vypíná se v **Dati e categoria** (Údaje a kategorie), položka **Contest a tappe** (Etapové závody).
 
@@ -299,7 +304,7 @@ Při otevření závodu:
 
 Deník `.yalog` je textový soubor, do kterého se pouze připisuje: každé zadání, úprava, smazání a QTC je řádek okamžitě zapsaný na disk. Jmenuje se `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, například `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» se změní na «-»): dva deníky téhož závodu, jeden z domova a druhý z přechodného QTH, se poznají podle názvu. Opravíte-li při otevřeném deníku značku nebo lokátor, změní se i název souboru (ne při provozu více operátorů). V prvním řádku jsou základní údaje deníku. Deníky z předchozích verzí si ponechají svůj název a údaje dostanou při prvním otevření. Pokud se počítač vypne, ztratí se nejvýše rozpracované spojení; řádek zůstavší napůl po havárii se při opětovném čtení přeskočí. **File › Apri cartella dei log** (Soubor › Otevřít složku deníků) otevře složku.
 
-**Stejný deník otevřený dvakrát.** Je-li deník už otevřen v jiné kopii YA-CONTEST, na tomto PC nebo na jiném v síti, otevře se zde **jen pro čtení**, s červeným pruhem nahoře: můžete ho prohlížet a exportovat, ale ne zapisovat, opravovat ani mazat. Pořadová čísla se tak neopakují. Chcete-li psát odsud, zavřete druhou kopii a v pruhu stiskněte **Rileggi il log** (Znovu načíst deník).
+**Stejný deník otevřený dvakrát.** Je-li deník už otevřen v jiné kopii YA-CONTEST, na tomto PC nebo na jiném v síti, otevře se zde **jen pro čtení**, s červeným pruhem nahoře: můžete ho prohlížet a exportovat, ale ne zapisovat, opravovat ani mazat. Pořadová čísla se tak neopakují. Chcete-li psát odsud, zavřete druhou kopii a v pruhu stiskněte **Rileggi il log** (Znovu načíst deník). Neuloží se ani nastavení změněná v kopii otevřené jen pro čtení. Jsou-li otevřené dvě kopie s různými deníky, každá uloží jen to, co jste změnili v ní.
 
 **Deník vytvořený v novější verzi.** Od verze 1.0 je v každém deníku zapsáno, kterou verzí YA-CONTEST byl vytvořen. Když otevřete deník z novější verze, například na druhém PC, které není aktualizované, program nejdřív vedle deníku vytvoří jeho kopii, `…_versione-1-2-0.copia-data-ora.yalog`, a pak to oznámí ve žlutém pruhu nahoře i s cestou ke kopii. Pracovat můžete hned: údaje, které tato verze nezná, nejsou vidět, ale při opravě spojení nebo QTC v deníku zůstanou. Kopie je jen jedna pro každý deník a verzi. Když se kopie nepodaří, pruh řekne proč a deník se přesto otevře. Upozornění se objeví jen tehdy, když se formát deníku opravdu změnil, ne při každé verzi; vypíná se v **Impostazioni › Rete › Backup** (Nastavení › Síť › Záloha), políčko **Log di una versione più nuova** (Deník z novější verze), kopie se ale vytvoří vždy.
 
@@ -404,7 +409,7 @@ Když vám stanice odpoví, přejděte do soutěžního kódu mezerníkem nebo k
 
 **Otočení VFO v S&P** (jen KV). Když se odladíte od stanice, kterou jste napsali, ale ještě nezavolali, značka se z pole odstraní, takže nezapíšete stanici na kmitočtu jiné. Zůstane v band map tam, kde byla, s bledou značkou «nevolaná». Pokud jste už zapsali soutěžní kód, nic se nemění. Vypíná se pomocí **Cambio di stazione in S&P** (Změna stanice v S&P) (kapitola 15).
 
-**Kdy jde spojení do deníku.** Spojení se zapíše, když zpráva, která ho uzavírá, opravdu odejde. Pokud neodejde (odpojený transceiver, nepovolené vysílání, Esc dřív, než začne), pole zůstanou vyplněná a objeví se «⚠ … nezapsáno, zpráva neodešla»: stiskněte znovu Enter, nebo **Ctrl+Enter**, chcete-li přesto zapsat. Při Esc, když už je zpráva na pásmu, je spojení v deníku a program to oznámí. Není-li co vysílat, zapíše se hned.
+**Kdy jde spojení do deníku.** Spojení se zapíše, když zpráva, která ho uzavírá, opravdu odejde. Pokud neodejde (odpojený transceiver nebo port, nepřipravené PTT, nepovolené vysílání, Esc dřív, než začne), pole zůstanou vyplněná a objeví se «⚠ … nezapsáno, zpráva neodešla»: stiskněte znovu Enter, nebo **Ctrl+Enter**, chcete-li přesto zapsat. Při Esc, když už je zpráva na pásmu, je spojení v deníku a program to oznámí. Není-li co vysílat, zapíše se hned.
 
 Na fone jsou F5 + F2 dvě hlasové zprávy po sobě, se zapnutým PTT.
 
@@ -671,7 +676,7 @@ Klíčovač se volí v **Impostazioni › Radio, keyer e audio › Manipolazione
 | none | žádný klíčovač |
 | winkeyer | WinKeyer na zvoleném portu; rychlost, váha a časy PTT (pro používané pásmo) přicházejí z YA-CONTEST |
 | dtr / rts | linka DTR nebo RTS sériového portu (i téhož jako CAT, přes interní můstek) |
-| audio | tón CW do zvukového vstupu transceiveru, který zůstává v USB/AM/FM |
+| audio | tón CW do zvukového vstupu transceiveru, který zůstává v USB/AM/FM; zprávy stisknuté jedna po druhé se řadí do fronty |
 | cat | CW generuje transceiver přes CAT, pokud to Hamlib umožňuje |
 
 U DTR/RTS, pokud PTT používá stejnou linku jako klíčovač, samostatné PTT se nepoužívá.
@@ -1018,7 +1023,7 @@ Vše se nastavuje v **Impostazioni › Radio, keyer e audio…** (Nastavení ›
 
 Seznam transceiverů pochází z načtené knihovny Hamlib (jinak z `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache nahoře, pak ostatní značky. Pro hledání napište první písmena. Číslo v závorce je model Hamlib.
 
-Pokud transceiver neodpovídá, program to sám zkouší znovu. Načtený kmitočet se zobrazí v pruhu; druh provozu transceiveru mění druh provozu programu (v závodě jen FT8/FT4, nebo s aktivním WSJT-X, platí DATA/USB jako FT8/FT4). Program si pamatuje poslední kmitočet na každém pásmu a druhu provozu. Když transceiver kmitočet odmítne (pásmo, které nemá, překročený limit), obrazovka i deník se vrátí na ten skutečný.
+Pokud transceiver neodpovídá nebo se odpojí kabel USB, program to sám zkouší znovu: až se vrátí, není třeba znovu otevírat nastavení. Načtený kmitočet se zobrazí v pruhu; druh provozu transceiveru mění druh provozu programu (v závodě jen FT8/FT4, nebo s aktivním WSJT-X, platí DATA/USB jako FT8/FT4). Program si pamatuje poslední kmitočet na každém pásmu a druhu provozu. Když transceiver kmitočet odmítne (pásmo, které nemá, překročený limit), obrazovka i deník se vrátí na ten skutečný.
 
 **DATA znamená.** Mnoho transceiverů používá režim DATA (USB-D, LSB-D) jak pro RTTY, tak pro hlasové zprávy z PC. V **Impostazioni › Radio, keyer e audio…** (Nastavení › Transceiver, klíčovač a zvuk…) zvolte, co má znamenat pro deník: **secondo il contest** (podle závodu; výchozí), **RTTY** nebo **SSB**. «Podle závodu» znamená SSB v závodech s fone a bez RTTY i digitálních druhů provozu, v ostatních RTTY. Se SSB transceiver zůstane v DATA.
 
@@ -1098,7 +1103,7 @@ Na **spodní liště** se objeví «Remoto: banda larga» (Vzdáleně: širokop�
 
 **Bezpečnost.**
 - Veškerý provoz (příkazy, zvuk, spektrum) je šifrován **AES-256-GCM**; každá relace má nové klíče (výměna ECDH P-256 ověřená párovacím klíčem: kdo by klíč ukradl, nemohl by dešifrovat dříve zaznamenané relace).
-- **Párovací klíč** je v nastavení YA-CONTEST (impostazioni.json) jako hesla transceiverů a služeb: ten soubor nikomu nedávejte. Odebrání přístupu: na serveru «togli l'accesso» (odebrat přístup) tomuto klientovi, v YA-CONTEST «Dimentica» (Zapomenout).
+- **Párovací klíč** je v nastavení YA-CONTEST (impostazioni.json a jeho kopie `.buona` a `.illeggibile`) jako hesla transceiverů a služeb: ty soubory nikomu nedávejte. Odebrání přístupu: na serveru «togli l'accesso» (odebrat přístup) tomuto klientovi, v YA-CONTEST «Dimentica» (Zapomenout).
 - Čísla a klíče se nikdy nezapisují do protokolů: v `diagnosi/remoto.log` jsou jen stavy a měření linky.
 - **Pevný kód** serveru je pohodlný, ale méně bezpečný než dočasné číslo: dávejte ho jen důvěryhodným lidem. Server po příliš mnoha špatných kódech párování pozastaví.
 - Porty serveru otevřené do internetu přijímají jen spárované klienty; s VPN je otevírat netřeba.
@@ -1268,11 +1273,13 @@ Zpoždění a doběh lze měnit pro každé pásmo zvlášť v **Tabella per ban
 
 **Nejdelší doba vysílání** (výchozí 120 sekund, kapitola 15): když zpráva nebo PTT ovládané programem zůstane na pásmu déle, vysílání se zastaví, včetně automatického CQ; 10 sekund předtím přijde upozornění. Čas se počítá znovu při každé zprávě a při každém znaku psaném přímo. Mikrofonu a klíče připojeného k transceiveru se to netýká.
 
+**Hlídač.** Spolu s programem se spustí druhý proces YA-CONTEST, bez okna. Když program během vysílání spadne nebo je násilně ukončen, hlídač hned vrátí transceiver na příjem; když program zamrzne, udělá to po 5 sekundách. Při příjmu nedělá nic a zavře se s programem. Se sériovým portem a zcela zamrzlým programem může zasáhnout, až když program ukončíte ve Správci úloh. S IP-TRX-CTRL se o to stará server.
+
 > ⚠ Upozornění: Tyto ochrany nebyly vyzkoušeny se skutečnými transceivery a nezmohou nic, když transceiver PC už neposlouchá: mějte po ruce vypínač transceiveru nebo zesilovače.
 
 ### TUNE
 
-Tlačítko **TUNE** vysílá nosnou po dobu **TUNE (secondi)** (TUNE, sekundy; výchozí 5, od 1 do 60). Opětovné stisknutí TUNE nebo Esc zastaví.
+Tlačítko **TUNE** vysílá nosnou po dobu **TUNE (secondi)** (TUNE, sekundy; výchozí 5, od 1 do 60). Opětovné stisknutí TUNE nebo Esc zastaví. Během zprávy se TUNE nespustí; makro CW přes DTR/RTS stisknuté během TUNE odejde po jeho skončení.
 
 | Druh provozu | Co vysílá |
 |---|---|
@@ -1296,7 +1303,13 @@ Sekce **Amplificatore** (Zesilovač) okna transceiveru:
 | Elecraft KPA1500 | COM 38400, nebo síť |
 | FlexRadio PowerGenius XL | síť |
 
-Stav se zobrazí ve spodní liště: OPER/STBY/TX, pásmo, výkon, PSV, teplota a případná porucha (s ⚠, v poplachové barvě). **Klepnutí** na stav: OPER/STBY. **Ctrl+klepnutí**: reset poplachů. S **Banda automatica** (Automatické pásmo) zesilovač sleduje pásmo transceiveru, nikdy během vysílání.
+Stav se zobrazí ve spodní liště: OPER/STBY/TX, pásmo, výkon, PSV, teplota a případná porucha (s ⚠, v poplachové barvě). **Klepnutí** na stav: OPER/STBY. **Ctrl+klepnutí**: reset poplachů. S **Banda automatica** (Automatické pásmo) zesilovač sleduje pásmo transceiveru, nikdy během vysílání. U SPE Expert otevře **pravé tlačítko** jeho panel.
+
+**Pannello SPE Expert** (Panel SPE Expert; Impostazioni › Pannello SPE Expert…, Nastavení › Panel SPE Expert…): OPER, STBY, TUNE, anténa, vstup, výkon L/M/H, podsvícení displeje, vypnutí a měřidla: výkon, PSV antény a před ATU, napětí, proud, teploty. Při vysílání platí jen STBY a podsvícení; TUNE jen ve STBY. Pokud se na zesilovači účinek tlačítka neprojeví, program to oznámí a příkaz neopakuje: podívejte se na displej. U Taurusu 1.0K jsou jen OPER/STBY, podsvícení a měřidla. Vypíná se volbou **Pannello SPE Expert** (Panel SPE Expert) v oddílu Amplificatore (Zesilovač).
+
+**Accendi…** (Zapnout…) zapne Expert z PC jen kabelem USB, po potvrzení. Ne po síti, ne přes RS-232, ne u Expertu 1K-FA ani u Taurusu 1.0K.
+
+> ⚠ Upozornění: Zapnutí z PC nebylo nikdy vyzkoušeno na skutečném zesilovači.
 
 > ⚠ Upozornění: Protokoly zesilovačů byly vyzkoušeny se simulátory postavenými podle oficiální dokumentace, ne na skutečném zesilovači. Podrobnosti v `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Zesilovač pracuje jen na **povolených** pásmech: těch, která model pokrýv�
 
 Když transceiver přejde na nepovolené pásmo, platí volba **Fuori dalle bande ammesse** (Mimo povolená pásma):
 
-- **STBY automatico** (Automatické STBY) (výchozí): PA přejde do STBY a vysílá se bez něj; žádný příkaz pásma pro to pásmo. Před každým vysíláním programu (CW, RTTY, hlas, CW klávesnice) program čeká, až PA STBY potvrdí: nepotvrdí-li ho do jedné sekundy, nevysílá.
+- **STBY automatico** (Automatické STBY) (výchozí): PA přejde do STBY a vysílá se bez něj; žádný příkaz pásma pro to pásmo. Před každým vysíláním programu (CW, RTTY, hlas, CW klávesnice) program čeká, až PA STBY potvrdí: nepotvrdí-li ho do jedné sekundy, nevysílá. I na povoleném pásmu čeká až jednu sekundu, než PA pásmo potvrdí: nepotvrdí-li ho, přepne ho do STBY a vysílá jen s transceiverem.
 - **Blocca la trasmissione del programma** (Blokovat vysílání programu): žádné PTT, dokud se nevrátíte na povolené pásmo.
 - **Solo avviso** (Jen upozornění).
 
-S volbou **Rimetti OPER** (Obnovit OPER) se PA po návratu na povolené pásmo sám vrátí do OPER, ale jen pokud STBY nastavil program, bez alarmů a poté, co PA potvrdí správné pásmo. Nikdy příkazy pásma, STBY ani OPER během vysílání.
+S volbou **Rimetti OPER** (Obnovit OPER) se PA po návratu na povolené pásmo sám vrátí do OPER, ale jen pokud STBY nastavil program, bez alarmů a poté, co PA potvrdí správné pásmo. Nikdy příkazy pásma, STBY ani OPER během vysílání. Změna pásma nebo STBY vyžádané během vysílání se provedou hned po návratu na příjem.
 
 Pásma závodu zesilovač **nikdy neblokují**: mimo závod se pracuje i pro diplomy, včetně WARC a 60 m. S volbou **Avvisa quando la banda non è del contest aperto** (Upozornit, když pásmo nepatří do otevřeného závodu) se objeví jen upozornění.
 
@@ -1401,6 +1414,8 @@ Jeden až čtyři rotátory, v **Nastavení › Anténní rotátory…**. Rotát
 | Alt+L / Alt+Shift+L | natočí rotátory pásma ke stanici v poli značky / dlouhá cesta |
 | Ctrl+Shift+B | **zastaví všechny rotátory** |
 
+Po **STOP** program hlásí «zastaven», teprve když vidí, že anténa stojí. Pokud STOP nedorazí, opakuje ho dvě minuty a oznámí to; pokud se anténa po třech STOP stále otáčí, odpojte řídicí jednotku od napájení. EasyComm I nemá příkaz STOP.
+
 **Zakázané sektory.** Zapisují se po jednom na řádek, ve stupních a ve směru hodinových ručiček, a chcete-li, i s názvem: `120-150 tetto del vicino`. Druhý interval na stejném řádku nebo název, ve kterém jsou dvě čísla spojená pomlčkou (`casa 12-14`), se odmítne. Dřívější způsob, bez názvů a se středníkem (`300-20; 90-110`), stále platí. Jsou vidět červeně na růžicích a na mapě (skrývají se na kartě **Možnosti**) a poslechová obchůzka přeskakuje zastávky, které do nich padnou. Rotátor do nich nejde, a pokud je ovládán přímo, zvolí cestu, která jimi neprochází; když taková není, nepohne se a program oznámí, který sektor tomu brání. S YA-ROT, PstRotator, formátem N1MM a vzdáleným serverem se kontroluje jen cíl, protože o cestě rozhodují samy.
 
 **Bezpečnost.** Pokud rotátor dostal povel, ale poloha se 10 sekund nemění, nebo se otáčí déle než 120 sekund, program ho zastaví a upozorní (**Zablokovaný rotátor** a **Nejdelší otáčení**, 0 = kontrola vypnuta). Je potřeba rotátor, který hlásí svou polohu.
@@ -1441,7 +1456,7 @@ Co program dělá:
 
 ## 11. Cluster a spoty
 
-V **Impostazioni › Rete…** (Nastavení › Síť…), sekce **Cluster / RBN / skimmer**, zvolte uzel ze seznamu: 58 veřejných uzlů se skimmery CW/RTTY (soubor `data/clusters.csv`), nejprve servery RBN, pak italské uzly, evropské a zbytek světa. Vedle názvu je typ skimmeru. Nebo zvolte jednu ze dvou **indirizzi tuoi** (vašich adres, host:port). S **Connetti all'avvio** (Připojit při spuštění) se program připojí s vaší značkou; výchozí vypnuto.
+V **Impostazioni › Rete…** (Nastavení › Síť…), sekce **Cluster / RBN / skimmer**, zvolte uzel ze seznamu: 58 veřejných uzlů se skimmery CW/RTTY (soubor `data/clusters.csv`), nejprve servery RBN, pak italské uzly, evropské a zbytek světa. Vedle názvu je typ skimmeru. Nebo zvolte jednu ze dvou **indirizzi tuoi** (vašich adres, host:port). S **Connetti all'avvio** (Připojit při spuštění) se program připojí s vaší značkou; výchozí vypnuto. Pokud cluster 15 minut nic nepošle, program se sám znovu připojí a oznámí to ve spodní liště.
 
 | Činnost | Doporučený uzel |
 |---|---|
@@ -1517,12 +1532,18 @@ Více kopií YA-CONTEST v síti sdílí deník, s blokováním vysílání (inte
 2. Na jednom pracovišti: **Collega più postazioni** (Propojit pracoviště) zapnuto, **Questa postazione** (Toto pracoviště) = principale (hlavní).
 3. Na ostatních: secondaria (vedlejší), s **Indirizzo della principale** (Adresa hlavního; např. 192.168.1.10).
 4. **Nome della postazione** (Název pracoviště) na každém jiný (např. RUN1, MULT; prázdný = název PC). Mají-li dvě PC stejný název, druhé se odmítne se zprávou, že ho máte změnit.
-5. Stejný **Porta TCP** (Port TCP; výchozí 12070) a stejné **Parola segreta** (Tajné heslo) na všech.
+5. Stejný **Porta TCP** (Port TCP; výchozí 12070). **Parola segreta** (Tajné heslo) vytvoří hlavní pracoviště samo: na ostatních se nepíše.
 6. **Trasmettitore** (Vysílač): 1 (run) nebo 2 (mult / TX2).
+
+**Vstup PC do sítě.** Vedlejší pracoviště poprvé žádá o vstup: nahoře se na obou PC objeví stejný 6místný kód. Pokud souhlasí, stiskněte na hlavním **Accetta** (Přijmout). PC dostane heslo a zůstane mezi **PC di fiducia** (Důvěryhodná PC) (**Impostazioni › Rete…**, Nastavení › Síť…): příště už vstoupí samo. Po **Rifiuta** (Odmítnout) to PC dál nenaléhá: **Chiedi di nuovo** (Požádat znovu) to zkusí znovu.
+
+Pokud se důvěryhodné PC hlásí s jiným klíčem, síť se zastaví a zeptá se: **È lo stesso PC** (Je to totéž PC) jen tehdy, když jste ho přeinstalovali nebo na něj dali starší verzi. **Togli** (Odebrat) na hlavním pracovišti vyřadí PC a změní heslo; ostatní dostanou nové sama.
+
+PC se starší verzí o vstup požádat neumí: aktualizujte ho, nebo na něj heslo zkopírujte ručně (**Mostra** (Zobrazit) nebo **Copia** (Kopírovat) na hlavním). Aktualizujte všechna PC najednou, nikdy během závodu.
 
 Spojení i QTC z každého pracoviště přicházejí do deníku ostatních; úpravy a smazání také. Již zaplněný deník se přenese při první synchronizaci. Stav propojení se zobrazuje ve spodní liště. Vedle deníku je soubor `.multiop.json` se stavem sdílení. V závodech s pořadovým číslem se číslo **rezervuje u hlavního pracoviště**, když vysíláte soutěžní kód (na fone když přejdete ze značky na kód): právě to se zapíše do deníku, a dokud síť funguje, dva operátoři nikdy nevyšlou stejné. Když se spojení nedokončí, zůstane číslo mezerou v řadě. Pokud hlavní pracoviště neodpovídá, upozornění oznámí, že se používá počítadlo daného PC.
 
-**Jiný deník.** Má-li deník vedlejšího pracoviště jinou značku, nebo spojení vzdálená více než 3 hodiny od těch v síti, nevyměňují se žádná spojení, dokud nezvolíte: **Log nuovo vuoto** (Nový prázdný deník) (naplní se spojeními ze sítě; ten současný zůstane v archivu), **Unisci** (Sloučit) (z obou deníků bude jeden, pro všechny) nebo **Annulla** (Zrušit) (pracoviště zůstane odpojené; **Collega** (Připojit) v pruhu nahoře to zkusí znovu). Zkušební deník vytvořený krátce před závodem může vypadat stejně: zkontrolujte to sami.
+**Jiný deník.** Má-li deník vedlejšího pracoviště jinou značku (i když je prázdný), nebo spojení vzdálená více než 3 hodiny od těch v síti, nevyměňují se žádná spojení, dokud nezvolíte: **Log nuovo vuoto** (Nový prázdný deník) (naplní se spojeními ze sítě; ten současný zůstane v archivu), **Unisci** (Sloučit) (z obou deníků bude jeden, pro všechny) nebo **Annulla** (Zrušit) (pracoviště zůstane odpojené; **Collega** (Připojit) v pruhu nahoře to zkusí znovu). Zkušební deník vytvořený krátce před závodem může vypadat stejně: zkontrolujte to sami.
 
 **Čas PC.** Když se hodiny některého pracoviště a hlavního liší o více než 2 sekundy, objeví se upozornění. Hodiny se nemění: synchronizujte je v operačním systému.
 
@@ -1539,6 +1560,8 @@ Spojení i QTC z každého pracoviště přicházejí do deníku ostatních; úp
 Zprávy zůstávají, dokud je program otevřený.
 
 ### Když se hlavní pracoviště zastaví
+
+Pokud hlavní pracoviště odpovídá, ale PC nepustí dovnitř, pruh ukáže «Nepřipojeno» a důvod: tajné heslo, hodiny, už použitý název, jiný závod. V tom případě se **Diventa principale** (Stát se hlavním) neobjeví: hlavní pracoviště by pak byla dvě.
 
 Po 5 sekundách bez odpovědi se na vedlejších pracovištích objeví nahoře pruh «Síť vypadla v …». Každý zapisuje dál na svém PC.
 
@@ -1585,11 +1608,11 @@ Před každým vysíláním (makro, hlas, TUNE, CW klávesnice) pracoviště ž�
 
 V IAC používá každou značku jen její držitel. Skupina může pracovat s jediným deníkem, z jednoho PC nebo z více PC v síti: každý operátor má své duplicity, své bonusy, své body a své soubory EDI. Se značkou sekce (IQ) zůstává deník společný, s operátory v poli operátorů.
 
-**Operátoři.** V **Impostazioni › Operatori, ognuno col suo nominativo…** (Nastavení › Operátoři, každý se svou značkou…) stiskněte **Aggiungi un operatore** (Přidat operátora) a napište značku, lokátor, watty, jméno, e-mail, PClub (kód sekce ARI, 3 znaky) a podle potřeby podkategorii. Prázdný lokátor a watty jsou ty od držitele deníku. Nahoře jsou pravidla, která je třeba znát, než začnete. Když opravíte značku, změní se i v už navázaných spojeních, zde i na ostatních pracovištích. Nový deník začíná držitel.
+**Operátoři.** V **Impostazioni › Operatori, ognuno col suo nominativo…** (Nastavení › Operátoři, každý se svou značkou…) stiskněte **Aggiungi un operatore** (Přidat operátora) a napište značku, lokátor, watty, jméno, e-mail, PClub (kód sekce ARI, 3 znaky) a podle potřeby podkategorii. Prázdný lokátor a watty jsou ty od držitele deníku. Nahoře jsou pravidla, která je třeba znát, než začnete. Když opravíte značku, i značku držitele, změní se v už navázaných spojeních i v položkách k dokončení, zde i na ostatních připojených pracovištích; kdo tam s touto značkou právě pracuje, převezme správnou. Nový deník začíná držitel.
 
 **Změna operátora.** Klepněte na značku vedle **Operatore:** (Operátor:) pod poli a zvolte, kdo teď vysílá; nebo napište **OPON** a Enter. Od té chvíle jsou značka, lokátor a výkon ve zprávách, spojeních i skóre jeho. Sloupec **Operatore** (Operátor) v deníku říká, čí které spojení je. Po novém otevření deníku se pokračuje s tím, kdo vysílal naposledy.
 
-**Více PC v síti.** Každé spojení zůstává tomu, kdo ho navázal. Ale **údaje operátorů se po síti nepřenášejí**: značku, lokátor a ostatní je třeba napsat na každém PC. Když přijde spojení operátora, který tam není, objeví se v řádku **Operatore** (Operátor) **⚠ ZNAČKA: k doplnění**: klepněte, zkontrolujte značku a lokátor, pak **OK**. Jeho spojení se ostatním nepočítají; dokud je lokátor prázdný, počítají se km od lokátoru držitele. Je-li místo značky «?», napište, kdo ta spojení navázal.
+**Více PC v síti.** Každé spojení zůstává tomu, kdo ho navázal. Ale **údaje operátorů se po síti nepřenášejí**: značku, lokátor a ostatní je třeba napsat na každém PC. Přenáší se jen oprava značky, na PC, která jsou v tu chvíli připojená: na PC, které bylo odpojené, ji opravte i tam. Když přijde spojení operátora, který tam není, objeví se v řádku **Operatore** (Operátor) **⚠ ZNAČKA: k doplnění**: klepněte, zkontrolujte značku a lokátor, pak **OK**. Jeho spojení se ostatním nepočítají; dokud je lokátor prázdný, počítají se km od lokátoru držitele. Je-li místo značky «?», napište, kdo ta spojení navázal.
 
 **Kopírování z předchozího deníku.** Připraví seznam, **nezapisuje spojení**: propozice chtějí, aby každý operátor opravdu navázal své.
 
@@ -1597,7 +1620,7 @@ V IAC používá každou značku jen její držitel. Skupina může pracovat s j
 - Klepnutí na stanici, nebo **Alt+D** pro první, vloží do polí značku a lokátor k potvrzení. Kmitočet se nemění a nic se nevysílá.
 - Zavolejte stanici a navažte spojení: do deníku se zapíše klávesou Enter, se svým reportem a svým časem. Pak stanice ze seznamu zmizí.
 
-**Jeden EDI na operátora a na pásmo.** **File › Prepara i log EDI per l'invio…** (Soubor › Připravit deníky EDI k odeslání…) je zapíše všechny najednou; pomocí **File di:** (Soubory od:) zvolíte, čí kontrolu chcete vidět. Každý odesílá své. Podkategorie (NEWBIE, PORTATILE) jde do poznámek souboru. Když importujete soubor EDI, Cabrillo nebo ADIF operátora, který v deníku není, přidá se do skupiny se svými spojeními; u Cabrilla a ADIF se program nejdřív zeptá (**Aggiungi e importa** (Přidat a importovat)). Potom zkontrolujte jeho údaje mezi operátory.
+**Jeden EDI na operátora a na pásmo.** **File › Prepara i log EDI per l'invio…** (Soubor › Připravit deníky EDI k odeslání…) je zapíše všechny najednou; pomocí **File di:** (Soubory od:) zvolíte, čí kontrolu chcete vidět. Každý odesílá své. Podkategorie (NEWBIE, PORTATILE) jde do poznámek souboru. Když importujete soubor EDI, Cabrillo nebo ADIF operátora, který v deníku není, přidá se do skupiny se svými spojeními; oznámí to souhrn před importem. Potom zkontrolujte jeho údaje mezi operátory.
 
 **Co odchází a pod jakou značkou.** Spojení odchází jen pod značkou toho, kdo ho navázal. Kde služba vede jedinou značku, ostatní spojení zůstanou stranou a upozornění řekne, kolik jich je.
 
@@ -1639,7 +1662,7 @@ Vše v **Impostazioni › Rete…** (Nastavení › Síť…); po OK se spojení
 
 > ⚠ Upozornění: Neposílejte cestu na stejný port, na kterém YA-CONTEST přijímá z WSJT-X: dva programy na stejném počítači nemohou poslouchat stejný port (kromě multicastu). Vlastní QSO YA-CONTEST, která se vrátí, se tak jako tak ignorují.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (výchozí vypnuto, port 2237): dekódování se objevují v Testo ricevuto (Přijatý text), spojení uložená ve WSJT-X se sama zapíší do deníku («Registrato da …», «Zapsáno z …»), s dekódovaným lokátorem, pokud ho soutěžní kód neobsahuje; stejné spojení přijaté dvakrát se zahodí. Druh provozu se řídí WSJT-X jen tehdy, je-li transceiver v DATA nebo není-li CAT; v CW, SSB a FM zůstává ten z transceiveru. V závodech bez fone se jím řídí i v SSB. Bez CAT určuje pásmo WSJT-X: 28,074 MHz je 10 metrů, nebo 144 MHz, je-li v **Tabella per banda…** (Tabulka podle pásem…) takový transvertor a závod je jen na VKV. Pokud závod daný druh provozu nepřipouští, spojení se do deníku nezapíše: zůstane v deníku WSJT-X a zpráva to oznámí. Pokud port už používá jiný program (JTAlert, GridTracker, jiný deník), použijte **Indirizzo multicast** (Adresa multicast) 224.0.0.1, stejnou ve WSJT-X (Settings › Reporting › UDP Server): tak přijímají všichni.
+**WSJT-X / JTDX / MSHV / NBMODES** (výchozí vypnuto, port 2237): dekódování se objevují v Testo ricevuto (Přijatý text), spojení uložená ve WSJT-X se sama zapíší do deníku («Registrato da …», «Zapsáno z …»), s dekódovaným lokátorem, pokud ho soutěžní kód neobsahuje; stejné spojení přijaté dvakrát se zahodí. Druh provozu se řídí WSJT-X jen tehdy, je-li transceiver v DATA nebo není-li CAT; v CW, SSB a FM zůstává ten z transceiveru. V závodech bez fone se jím řídí i v SSB. Bez CAT určuje pásmo WSJT-X: 28,074 MHz je 10 metrů, nebo 144 MHz, je-li v **Tabella per banda…** (Tabulka podle pásem…) takový transvertor a závod je jen na VKV. Pokud závod daný druh provozu nepřipouští, spojení se do deníku nezapíše: zůstane v deníku WSJT-X a zpráva to oznámí. Pokud port už používá jiný program (JTAlert, GridTracker, jiný deník), použijte **Indirizzo multicast** (Adresa multicast) 224.0.0.1, stejnou ve WSJT-X (Settings › Reporting › UDP Server): tak přijímají všichni. Berou se jen programy, které běží na tomto PC; je-li váš WSJT-X na jiném počítači, zapněte **Da un altro PC** (Z jiného PC).
 
 ### Online skóre
 
@@ -1680,13 +1703,13 @@ Některé závody mají na různých serverech různé názvy a YA-CONTEST je s�
 
 ### Záloha
 
-**Cartella di copia (anche cloud)** (Složka kopie, i cloudová): například složka OneDrive nebo Dropbox, nebo flash disk. Deník se kopíruje každých 10 spojení a každých 10 minut do nového souboru, `… .copia-data-ora.yalog`; z každého deníku zůstává posledních 5 kopií.
+**Cartella di copia (anche cloud)** (Složka kopie, i cloudová): například složka OneDrive nebo Dropbox, nebo flash disk. Napište ji nebo ji vyberte pomocí **Sfoglia…** (Procházet…). Deník se kopíruje každých 10 spojení a každých 10 minut do nového souboru, `… .copia-data-ora.yalog`; z každého deníku zůstává posledních 5 kopií.
 
 Pokud složka chybí, žlutý pruh nahoře ji při otevření nového závodu navrhne: **Scegli la cartella…** (Zvolit složku…), **Non chiedermelo più** (Už se neptat) nebo **Chiudi** (Zavřít) (políčko **Senza cartella** (Bez složky)). Když se kopie přestane dařit, například proto, že se flash disk odpojil, pruh to hlásí i s důvodem, dokud se zase nerozběhne; otevřeného deníku se to netýká.
 
 ### Club Log
 
-S **Invia i QSO a Club Log** (Odesílat spojení do Club Log) jde každé právě uložené spojení na clublog.org v závodě **DXpedition**; s **Anche nei contest** (I v závodech) ve všech závodech. Bez sítě zůstanou spojení ve frontě a odejdou, až se síť vrátí. Je potřeba **E-mail**, **Password** (Heslo; lépe «Application Password» Club Logu), **Nominativo del log** (Značka deníku; prázdné = značka otevřeného závodu) a **Chiave API** (Klíč API), který Club Log vydá na žádost své podpory.
+S **Invia i QSO a Club Log** (Odesílat spojení do Club Log) jde každé právě uložené spojení na clublog.org v závodě **DXpedition**; s **Anche nei contest** (I v závodech) ve všech závodech. Bez sítě zůstanou spojení ve frontě a odejdou, až se síť vrátí. Když Club Log některé spojení odmítne, spodní lišta řekne které a proč a ostatní se odesílají dál. Je potřeba **E-mail**, **Password** (Heslo; lépe «Application Password» Club Logu), **Nominativo del log** (Značka deníku; prázdné = značka otevřeného závodu) a **Chiave API** (Klíč API), který Club Log vydá na žádost své podpory.
 
 **File › Invia tutto il log a Club Log** (Soubor › Odeslat celý deník do Club Log) odešle celý deník v jednom souboru: pro první odeslání nebo po dlouhém výpadku sítě. Ve skupině v IAC odejdou jen spojení jedné značky (kapitola 12).
 
@@ -1736,9 +1759,9 @@ Zvláštnosti Cabrillo podle propozic:
 - sloupec vysílače pro WRTC, pro multi-two a pro multi-single, které připouštějí stanici mult;
 - CQ WW RTTY: «DX» pro stanice mimo USA a Kanadu; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Soubor › Importovat › Deník Cabrillo, ADIF nebo EDI…) přidá spojení do otevřeného závodu, přičemž přeskočí již existující (stejná značka, pásmo, druh provozu a minuta; jsou-li v souboru dvě ve stejné minutě a v deníku jen jedno, druhé se přidá). V závodech WAE se z Cabrilla (i z N1MM) načtou také **QTC**, přijatá i odeslaná, bez opakování těch, která už v deníku jsou. **File › Importa › Definizione di contest N1MM (.udc)…** (Soubor › Importovat › Definice závodu N1MM (.udc)…) přidá závod (uložený v `contest` v profilu): zkontrolujte body a násobiče, UDC je nepopisuje všechny.
+**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Soubor › Importovat › Deník Cabrillo, ADIF nebo EDI…) nejdřív ukáže souhrn všech zvolených souborů: značku, data, spojení nová a už v deníku a upozornění (jiný závod, jiná značka, mimo dobu závodu). Po stisknutí **Importa** (Importovat) program vytvoří vedle originálu kopii deníku a přidá spojení, přičemž přeskočí již existující (stejná značka, pásmo, druh provozu a minuta; jsou-li v souboru dvě ve stejné minutě a v deníku jen jedno, druhé se přidá). V závodech WAE se z Cabrilla (i z N1MM) načtou také **QTC**, přijatá i odeslaná, bez opakování těch, která už v deníku jsou. **File › Importa › Definizione di contest N1MM (.udc)…** (Soubor › Importovat › Definice závodu N1MM (.udc)…) přidá závod (uložený v `contest` v profilu): zkontrolujte body a násobiče, UDC je nepopisuje všechny. **Modifica › Annulla ultima modifica al log** (Úpravy › Vrátit poslední změnu deníku) odebere vše najednou, včetně QTC, i ostatním pracovištím.
 
-**Import souboru EDI.** Nejdřív se zobrazí náhled: kolik spojení je nových, kolik už je v deníku (stejná stanice a pásmo do 10 minut; kde se druh provozu počítá pro duplicity, jsou CW a fone dvě spojení) a upozornění, pokud je soubor z jiného závodu nebo pod jinou značkou. Řádky `ERROR` se vynechají. Spojení se přidají jen tlačítkem **Unisci** (Sloučit) a **Modifica › Annulla ultima modifica al log** (Úpravy › Vrátit poslední změnu deníku) je všechna najednou odebere.
+**Import souboru EDI.** V souhrnu je spojení už v deníku, má-li stejnou stanici a pásmo do 10 minut (kde se druh provozu počítá pro duplicity, jsou CW a fone dvě spojení). Řádky `ERROR` se vynechají.
 
 Deník se pořadateli odesílá přes jeho web nebo e-mailem, s exportovaným souborem Cabrillo (nebo EDI).
 
@@ -1759,7 +1782,7 @@ Deník se pořadateli odesílá přes jeho web nebo e-mailem, s exportovaným so
 
 ### Příprava deníků EDI k odeslání
 
-**File › Prepara i log EDI per l'invio…** (Soubor › Připravit deníky EDI k odeslání…) hned zapíše jeden soubor EDI pro každé navázané pásmo do `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (v přenosné verzi do `profilo/EDI`; pomocí **Cambia cartella…** (Změnit složku…) zvolíte jinou), k tomu zprávu `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, a zkontroluje je tak, jak to dělají vyhodnocovací roboti (robot IARU/ARI, VHFcc, zprávy UBN). Nahoře souhrn po pásmech: spojení, duplicitní, body, skóre, ODX, sekce a kategorie. Pod ním upozornění, pásmo po pásmu a nejprve chyby: chybějící, neplatné nebo čtyřznakové lokátory; lokátor odlišný od lokátoru v databázích (call history, MasterVHF, CALL3, vhf.csv: zobrazí se oba) nebo od lokátoru, který tatáž stanice dala na jiném pásmu; lokátor shodný s vaším; kmitočet mimo pásmo souboru; neoznačená duplicitní spojení; spojení mimo data nebo delší než trvání závodu; RST a pořadová čísla chybějící, nečíselná, opakovaná nebo s mezerami; kód druhu provozu, který nesouhlasí s RST; neplatné značky; neúplná hlavička (PCall, PWWLo, PSect, PBand, RName, e-mail v RHBBS, operátoři u více operátorů, TName); přepočtené body, součty a ODX; neobvyklé vzdálenosti na mikrovlnách. V Evropě se lokátor během závodu nemění: spojení odeslané s jiným lokátorem nebo soubory různých pásem s různým PWWLo jsou chyby. Klik na upozornění vybere spojení v deníku (dvojklik na deník pro opravu); pak **Ricontrolla e riscrivi** (Znovu zkontrolovat a přepsat). Není-li zvolena sekce propozic, okno to oznámí a **Dati e categoria…** (Údaje a kategorie…) ji nechá zvolit. **Apri cartella** (Otevřít složku) ukáže soubory připravené k nahrání na web závodu.
+**File › Prepara i log EDI per l'invio…** (Soubor › Připravit deníky EDI k odeslání…) hned zapíše jeden soubor EDI pro každé navázané pásmo do `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (v přenosné verzi do `profilo/EDI`; pomocí **Cambia cartella…** (Změnit složku…) zvolíte jinou), k tomu zprávu `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, a zkontroluje je tak, jak to dělají vyhodnocovací roboti (robot IARU/ARI, VHFcc, zprávy UBN). Nahoře souhrn po pásmech: spojení, duplicitní, body, skóre, ODX, sekce a kategorie. Pod ním upozornění, pásmo po pásmu a nejprve chyby: chybějící, neplatné nebo čtyřznakové lokátory; lokátor odlišný od lokátoru v databázích (call history, MasterVHF, CALL3, vhf.csv: zobrazí se oba) nebo od lokátoru, který tatáž stanice dala na jiném pásmu; lokátor shodný s vaším; kmitočet mimo pásmo souboru; neoznačená duplicitní spojení; spojení mimo data nebo delší než trvání závodu; RST a pořadová čísla chybějící, nečíselná, opakovaná nebo s mezerami; kód druhu provozu, který nesouhlasí s RST; neplatné značky; neúplná hlavička (PCall, PWWLo, PSect, PBand, RName, e-mail v RHBBS, operátoři u více operátorů, TName); přepočtené body, součty a ODX; neobvyklé vzdálenosti na mikrovlnách. V Evropě se lokátor během závodu nemění: spojení odeslané s jiným lokátorem nebo soubory různých pásem s různým PWWLo jsou chyby. Klik na upozornění vybere spojení v deníku (dvojklik na deník pro opravu); pak **Ricontrolla e riscrivi** (Znovu zkontrolovat a přepsat). Není-li zvolena sekce propozic, okno to oznámí a **Dati e categoria…** (Údaje a kategorie…) ji nechá zvolit. **Apri cartella** (Otevřít složku) ukáže soubory připravené k nahrání na web závodu. Pokud jste soubor EDI změnili ručně, program ho sám nepřepíše: zeptá se **Tieni il mio** (Ponechat můj) nebo **Riscrivi** (Přepsat). Ponechaný soubor zůstane, jak je, i když pak deník opravíte; **Ricontrolla e riscrivi** (Znovu zkontrolovat a přepsat) se zeptá znovu.
 
 **Kam se odesílá.** Nahoře je adresa, na kterou se deníky posílají, uzávěrka a poznámky z propozic, s **Apri** (Otevřít) pro přechod na web nebo do pošty. Program sám nic neposílá. Mají-li pásma uzávěrku v různé dny, uvádí sloupec **Entro il** (Do) vedle každého pásma jeho datum; nahoře a v připomínce při spuštění je to nejbližší. Ve skupině v IAC je jeden soubor pro každého operátora a pro každé pásmo (kapitola 12).
 
@@ -1964,7 +1987,7 @@ Po OK se závod znovu otevře a body se přepočítají.
 
 **Schermo** (Obrazovka): **Disegno software** (Softwarové vykreslování) při černém okně, blikání nebo zamrzání se starými ovladači grafiky; platí od příštího spuštění.
 
-**Amplificatore** (Zesilovač): Modello (model), Porta COM dell'ampli (port COM zesilovače), Velocità (rychlost; 0 = standardní pro model), Indirizzo IP (IP adresa; síťový zesilovač; prázdné = port COM), Porta di rete (síťový port; 0 = standardní), Banda automatica (automatické pásmo; výchozí zapnuto).
+**Amplificatore** (Zesilovač): Modello (model), Porta COM dell'ampli (port COM zesilovače), Velocità (rychlost; 0 = standardní pro model), Indirizzo IP (IP adresa; síťový zesilovač; prázdné = port COM), Porta di rete (síťový port; 0 = standardní), Banda automatica (automatické pásmo; výchozí zapnuto), Pannello SPE Expert (panel SPE Expert; výchozí zapnuto).
 
 **SO2R (dispositivo OTRSP)** (SO2R (zařízení OTRSP)): Dispositivo (zařízení; výchozí žádné), Porta COM del dispositivo (port COM zařízení), Velocità (rychlost; 9600), Cuffie (sluchátka; výchozí jen transceiver s fokusem), Banda al dispositivo (pásmo do zařízení; vypnuto) a tlačítko **Prova manuale…** (Ruční zkouška…). Podrobnosti v kapitole 10, «SO2R: zařízení OTRSP».
 
@@ -1976,14 +1999,14 @@ Po OK se závod znovu otevře a body se přepočítají.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (seznam nebo vaše adresa), Indirizzo tuo n. 1 e n. 2 (vaše adresa č. 1 a č. 2), Connetti all'avvio (připojit při spuštění) |
 | Band map | pořadí, volná místa s barvou a vzdálenostmi; Tieni gli spot scritti da persone (držet spoty psané lidmi; 30 minut) a Tieni gli spot automatici (držet automatické spoty; 30 minut), od 5 do 240; odstup CQ od 50 MHz výše, od slabého hlasu (3000 Hz) a od velmi silného (10000 Hz); Frequenza di chiamata (volací kmitočet; upozornění, zapnuto); Distanza per «Nascondi oltre… km» (vzdálenost pro «Skrýt nad… km»; 800) (kapitola 11) |
-| Altri programmi (ostatní programy) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (zprávy UDP jako v N1MM, cíl a RadioInfo ihned nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (port UDP), Indirizzo multicast (adresa multicast) |
+| Altri programmi (ostatní programy) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (zprávy UDP jako v N1MM, cíl a RadioInfo ihned nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (z jiného PC; vypnuto), Porta UDP (port UDP), Indirizzo multicast (adresa multicast) |
 | Punteggio online (online skóre) | Questo contest (tento závod), Tutti i contest (všechny závody), Ogni (minuti) (každých, minut), contestonlinescore.com s Nominativo a Password COSB (značka a heslo COSB), contestscope.com, contest.run s Utente (uživatel) a Password, Altri server (další servery) s Utente a Password, Ultimo invio (poslední odeslání) a Invia ora (odeslat nyní) |
 | Aggiornamento automatico (automatická aktualizace) | Cerca da solo le versioni nuove (automaticky hledat nové verze); Versione nuova (nová verze: stáhnout a nainstalovat, až program zavřu); Questa installazione (tato instalace): typ, poslední kontrola a případný příkaz k ručnímu spuštění (kapitola 2) |
 | Backup (záloha) | Cartella di copia (složka kopie); Senza cartella (bez složky: navrhnout ji, když otevírám nový závod); Log di una versione più nuova (deník z novější verze; upozornění, zapnuto) |
 | Club Log | Invia i QSO (odesílat spojení), Anche nei contest (i v závodech), E-mail, Password (heslo), Nominativo del log (značka deníku), Chiave API (klíč API) |
 | QRZ.com | Cerca i nominativi (hledat značky), Utente (uživatel), Password (heslo), Invia i QSO al logbook (odesílat spojení do logbooku), Anche nei contest (i v závodech), Chiave API del logbook (klíč API logbooku) |
 | QLog | Invia i QSO a QLog (posílat QSO do QLog), Metodo (metoda: Database nebo UDP), File qlog.db e Sfoglia (soubor qlog.db a procházet), Copia di sicurezza (záložní kopie), Schemi più recenti (novější schémata), Indirizzo UDP di QLog (adresa UDP QLog), Prova (zkouška) |
-| Multi-operatore (více operátorů) | Collega più postazioni (propojit pracoviště), Questa postazione (toto pracoviště), Nome (název), Indirizzo della principale (adresa hlavního), Porta TCP (port TCP), Parola segreta (tajné heslo), Regole di trasmissione (pravidla vysílání), Trasmettitore (vysílač); Rete caduta (výpadek sítě; pruh nahoře, zapnuto); TX VIETATO (TX ZAKÁZÁNO; červený rámeček nad deníkem, zapnuto); CQ automatico e QSO degli altri (automatické CQ a spojení ostatních; zapnuto) |
+| Multi-operatore (více operátorů) | Collega più postazioni (propojit pracoviště), Questa postazione (toto pracoviště), Nome (název), Indirizzo della principale (adresa hlavního), Porta TCP (port TCP), Parola segreta (tajné heslo), PC di fiducia (důvěryhodná PC), Regole di trasmissione (pravidla vysílání), Trasmettitore (vysílač); Rete caduta (výpadek sítě; pruh nahoře, zapnuto); TX VIETATO (TX ZAKÁZÁNO; červený rámeček nad deníkem, zapnuto); CQ automatico e QSO degli altri (automatické CQ a spojení ostatních; zapnuto) |
 
 Význam polí je popsán v kapitolách 11, 12 a 13.
 
@@ -2019,7 +2042,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | Alt+F9 / Alt+F10 | rychlost CW −2 / +2 WPM |
 | Ctrl+T | tune (jen v CW) |
 | Ctrl+Home / Ctrl+End | první / poslední QSO v deníku |
-| Alt+E | ukončí program |
+| Alt+E | ukončí program; během závodu, při vysílání nebo s rozepsaným spojením se nejdřív zeptá (**Chiudi** (Zavřít) C, **Resta** (Zůstat) R) |
 | Ctrl+A | zobrazí nebo skryje mapu pásma / cluster |
 | Ctrl+O | hodiny provozu a přestávky (kapitola 5) |
 | Ctrl+B / Ctrl+Shift+B | natočí rotátory pásma ke stanici / zastaví všechny rotátory |
@@ -2079,6 +2102,7 @@ Sekce **Macro CW** (Makra CW) a **Macro RTTY** (Makra RTTY) (každá 12 řádků
 | pravé tlačítko | tlačítko F | otevře makro této klávesy, v používané sadě (RUN nebo S&P) |
 | klepnutí | pásmo v pruhu | QSY na toto pásmo |
 | klepnutí / Ctrl+klepnutí | stav zesilovače | OPER/STBY / reset poplachů |
+| pravé tlačítko | stav zesilovače (SPE Expert) | panel zesilovače Expert |
 | dvojklik | řádek deníku | úprava spojení |
 | klepnutí / pravé tlačítko | stanice mezi spojeními «K dokončení» | obnoví kmitočet, druh provozu a pole / natočí anténu nebo ji odebere |
 | klepnutí / pravé tlačítko | «↺ 30 s» ve spodní liště | přehraje posledních 30 sekund / uloží je do souboru |
@@ -2114,6 +2138,8 @@ Jsou-li nějaké propozice změněné, oznámí to zpráva ve spodní liště.
 
 ### Chyby
 
+Neočekávaná chyba program nezavře: vysílání se zastaví, objeví se upozornění **Errore imprevisto** (Neočekávaná chyba) s důvodem a pokračuje se dál.
+
 Chyby se zapisují do `errori.log` ve složce `diagnosi` profilu (**Aiuto › Apri cartella della diagnosi**, Nápověda › Otevřít složku diagnostiky). Nad 2 MB se soubor změní na `errori.log.1` a otevře se nový.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Nápověda › Vytvořit diagnostický soubor pro vývojáře…) uloží zip na zvolené místo, s obsahem:
@@ -2138,6 +2164,7 @@ Pokud se program neotevře, spusťte ho s `--verboso`: zaznamenává vše od prv
 
 | Problém | Co dělat |
 |---|---|
+| «il PTT non è pronto» (PTT není připraveno) | port PTT chybí nebo transceiver neodpovídá: zkontrolujte kabel a **PTT** v Impostazioni › Radio (Nastavení › Transceiver). Při další zprávě to program zkusí znovu |
 | «Hamlib non trovata» (Hamlib nenalezen) | Windows: Hamlib je v balíčku; Linux: nainstalujte `libhamlib4`; macOS: Hamlib z Homebrew; nebo zadejte **Cartella di Hamlib** (složka Hamlib) |
 | «La porta del CAT è aperta da Hamlib» (port CAT je otevřen Hamlibem) | zapněte **Porta condivisa (ponte interno)** (sdílený port, interní můstek), abyste mohli používat DTR/RTS na stejném portu |
 | «CAT ztracen», kmitočet červeně | transceiver neodpovídá: zkontrolujte kabel, napájení a port. Deník pokračuje; při prvním spojení potvrďte pásmo (kapitola 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST je svobodný software: GNU General Public License v3.0 nebo novějš�
 
 ## 20. Modul VHF: chat ON4KST a aircraft scatter
 
-Modul VHF je druhý program, **YA-CONTEST-VHF**, určený pro druhou obrazovku při závodech VHF/UHF. Instaluje se spolu s YA-CONTEST (v nabídce Start: «YA-CONTEST VHF»), ale spustí se jen tehdy, když YA-CONTEST už běží: jinak zobrazí upozornění a zavře se. Hlavní program tak zůstává lehký. Ve VKV závodech, které používají některé z pásem tohoto pracoviště, se otevře sám, aniž by převzal klávesnici, a zavře se spolu s programem. V závodech, které mají i KV pásma, se otevře, až když transceiver přejde na některé z oněch pásem od 50 MHz výše. Když ho zavřete sami, nevrátí se, dokud nezměníte závod. Otevřít ho lze i z **Visualizza › Apri il modulo VHF** (Zobrazení › Otevřít modul VHF); vypíná se z **Impostazioni › Modulo VHF da solo nei contest VHF** (Nastavení › Modul VHF automaticky ve VKV závodech).
+Modul VHF je druhý program, **YA-CONTEST-VHF**, určený pro druhou obrazovku při závodech VHF/UHF. Instaluje se spolu s YA-CONTEST (v nabídce Start: «YA-CONTEST VHF»), ale spustí se jen tehdy, když YA-CONTEST už běží: jinak zobrazí upozornění a zavře se. Otevřený může být vždy jen jeden: když ho otevřete znovu, upozornění vám řekne, že už běží. Hlavní program tak zůstává lehký. Ve VKV závodech, které používají některé z pásem tohoto pracoviště, se otevře sám, aniž by převzal klávesnici, a zavře se spolu s programem. V závodech, které mají i KV pásma, se otevře, až když transceiver přejde na některé z oněch pásem od 50 MHz výše. Když ho zavřete sami, nevrátí se, dokud nezměníte závod. Otevřít ho lze i z **Visualizza › Apri il modulo VHF** (Zobrazení › Otevřít modul VHF); vypíná se z **Impostazioni › Modulo VHF da solo nei contest VHF** (Nastavení › Modul VHF automaticky ve VKV závodech).
 
 > ℹ Poznámka: Spojení mezi oběma programy je místní (127.0.0.1, port 12071). Zapíná se v **Impostazioni › Rete… › Collegamento modulo VHF** (Nastavení › Síť… › Spojení s modulem VHF) (ve výchozím stavu zapnuto).
 
@@ -2274,7 +2301,7 @@ Používáte-li AirScout od DL2ALF, zapněte jeho server v nastavení AirScoutu 
 
 ### Terén (Copernicus)
 
-Bez AirScoutu umí modul ověřit i přímou viditelnost přes terén, vaši i DX k letadlu, pomocí digitálního modelu Copernicus (GLO-90, asi 90 m; GLO-30 na požádání). Dlaždice se stahují jen tehdy, zapnete-li **Scarica il terreno Copernicus** (Stáhnout terén Copernicus), a jen podél trasy; zůstávají ve složce `dem` profilu. Výška vaší antény se zapisuje v **Procedura guidata** (Průvodce) nebo v **Impostazioni…** (Nastavení…), kde je i činitel k (výchozí 4/3).
+Bez AirScoutu umí modul ověřit i přímou viditelnost přes terén, vaši i DX k letadlu, pomocí digitálního modelu Copernicus (GLO-90, asi 90 m; GLO-30 na požádání). Dlaždice se stahují jen tehdy, zapnete-li **Scarica il terreno Copernicus** (Stáhnout terén Copernicus), a jen podél trasy; zůstávají ve složce `dem` profilu. V paměti zabere terén nejvýše 300 MB. V **Impostazioni…** (Nastavení…), u položky **Terreno sul disco** (Terén na disku), vidíte, kolik místa zabírá, a tlačítkem **Svuota** (Vyprázdnit) ho smažete (první klepnutí žádá o potvrzení); potřebné oblasti se stáhnou znovu. Výška vaší antény se zapisuje v **Procedura guidata** (Průvodce) nebo v **Impostazioni…** (Nastavení…), kde je i činitel k (výchozí 4/3).
 
 > ℹ Poznámka: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Bez AirScoutu umí modul ověřit i přímou viditelnost přes terén, vaši i D
 
 Dole, vedle záložky **Aircraft scatter**, je pět pomocných záložek pro závod. Nastavení je na konci **Impostazioni…** (Nastavení…) modulu, v části «Strumenti VHF» (Nástroje VHF). První, **Směrování**, říká, kam se vyplatí natočit anténu: sečte kilometry stanic, které v každém směru zbývá navázat (chat ON4KST, cluster, skedy na nejbližších 10 minut a s malou vahou databáze lokátorů), a nedávno poslouchané směry posune níž. **Natočit** nebo kliknutí na růžici tam natočí anténu. **Poslechová obchůzka** přechází z jednoho směru na druhý s časy, které napíšete (azimut/sekundy, např. `325/60, 0/60`), se směry převzatými **Z nejlepších směrů** nebo **Z nejobsazenějších čtverečků**: čeká, když vysíláte nebo je v poli značka, a pozastaví se, když anténu natočíte jinak. Zastávky v zakázaných sektorech se přeskakují. Když voláte CQ, anténa se sama nepohne, ani v pauzách, a obchůzka se rozběhne znovu minutu po posledním CQ. S **Otáčet i při volání CQ, každých N CQ** (ve výchozím stavu vypnuto, N = 3) udělá N CQ na směr, po posledním poslouchá celou pauzu a pak se otočí; automatické CQ čeká, až anténa dojede, nejvýše minutu a půl. Stisknete-li F1 sami, CQ odejde hned. U každé zastávky je město a 6znakové čtverečky s nejvíce stanicemi v tom směru (např. «Roma JN61FU 23, JN61GV 23»), spočítané v databázi robota IARU (iaru.oevsv.at) do 750 km od vás; vzdálenost se mění v **Čtverečky do km**. **Všechny čtverečky** otevře úplný seznam, čtverec po čtverci a pro všechny země: kliknutím tam natočíte anténu. Pod tím jsou kroky po **±1, ±2, ±5 a ±10** stupních, **volné otáčení** oběma směry a **STOP**. Se **Zohlednit předpověď tropo** mají stanice vzdálené přes 200 km větší váhu tam, kde je tropo otevřené. Platí od 144 MHz výše; na 50 a 70 MHz s vlastním zaškrtávacím políčkem; na KV je vypnuto. Bez rotátoru zůstává jako připomínka k ručnímu natáčení.
 
-**Tropo** — předpověď troposférického šíření na příštích 72 hodin, počítaná jádrem **LIVETROPOVHF** od IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): mapy tropo indexu Williama Hepburna (dxinfocentre.com) a F5LEN (tropo.f5len.org) se čtou barvu po barvě a vzorkují se podél ortodromy z vašeho lokátoru směrem k hlavním zemím (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, severní Afrika…). V poli vedle tlačítka **Obnovit** se volí zdroj: obě mapy nebo jen jedna, případně **vlastní (GFS)**, předpověď «Propria» z LIVETROPOVHF, kterou modul počítá z profilů modelu GFS (NOAA). Pokrývá asi 1000 km kolem vašeho 4znakového čtverce, po 3 hodinách na 3 dny, se stejným indexem od 0 do 10, pro 144 MHz. Stáhne asi 1,5 MB za minutu a půl, jen když ji zvolíte, při každém novém běhu modelu (čtyři denně); když NOAA neodpovídá, zkusí Open-Meteo. Tenké dukty blízko země jí mohou uniknout.
+**Tropo** — předpověď troposférického šíření na příštích 72 hodin, počítaná jádrem **LIVETROPOVHF** od IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): mapy tropo indexu Williama Hepburna (dxinfocentre.com) a F5LEN (tropo.f5len.org) se čtou barvu po barvě a vzorkují se podél ortodromy z vašeho lokátoru směrem k hlavním zemím (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, severní Afrika…). V poli vedle tlačítka **Obnovit** se volí zdroj: obě mapy nebo jen jedna, případně **vlastní (GFS)**, která je výchozí: předpověď «Propria» z LIVETROPOVHF, kterou modul počítá z profilů modelu GFS (NOAA). Pokrývá asi 1000 km kolem vašeho 4znakového čtverce, po 3 hodinách na 3 dny, se stejným indexem od 0 do 10, pro 144 MHz. Stáhne asi 1,5 MB za minutu a půl, je-li stahování zapnuté, při každém novém běhu modelu (čtyři denně); když NOAA neodpovídá, zkusí Open-Meteo. Tenké dukty blízko země jí mohou uniknout.
 
 - Tabulka má jeden řádek pro každý směr (azimut a vzdálenost) a jeden sloupec každých 6 hodin; číslo je průměrný index na trase, v barvách Hepburnovy legendy. «Fino a» (Až do) je vzdálenost, do které průměr zůstává na 3 nebo výš.
 - Růžice vlevo ukazuje stejné směry v čase zvoleném v **Ora** (Čas): barevný paprsek sahá tak daleko, kam zůstává dukt otevřený.
 - Nahoře nejlepší předpovídané otevření, s azimutem, na který natočit anténu, a pásmy, která zkusit (index 2–4: 144; 4–6: i 432; 6–8: i 1296; od 8: dukt, i mikrovlny), omezenými na pásma závodu.
 - Klepnutí na řádek (nebo na paprsek): podrobnosti a **Gira il rotore** (Otočit rotátor) tím směrem.
-- Mapy se stahují stejně jako v LIVETROPOVHF (stejné stránky, stejné soubory, každých 6 hodin) a uchovávají se ve složce `tropo` profilu: při novém otevření modulu do 6 hodin se znovu nestahují. Pokud zadáte složku nainstalovaného **LIVETROPOVHF** a jsou v ní čerstvé mapy (složka `Dati`), modul použije ty a nic nestahuje; **Apri LIVETROPOVHF** (Otevřít LIVETROPOVHF) spustí program pro úplnou mapu a spoty v reálném čase.
+- Mapy se stahují stejně jako v LIVETROPOVHF (stejné stránky, stejné soubory, každých 6 hodin) a uchovávají se ve složce `tropo` profilu: při novém otevření modulu do 6 hodin se znovu nestahují. Když linka v půlce vypadne, zůstanou pro chybějící hodiny předchozí mapy a po hodině se to zkusí znovu. Pokud zadáte složku nainstalovaného **LIVETROPOVHF** a jsou v ní čerstvé mapy (složka `Dati`), modul použije ty a nic nestahuje; **Apri LIVETROPOVHF** (Otevřít LIVETROPOVHF) spustí program pro úplnou mapu a spoty v reálném čase.
+
+**Mappa tropo** (Mapa tropo), tlačítko nahoře v modulu, otevře okno s předpovědí, kterou YA-CONTEST počítá z dat meteorologického modelu GFS. Barvy jdou od «slabé» po «velmi silné»: šipkami procházíte příštích 24 hodin, tlačítky nahoře měníte pásmo. Okno neodebírá klávesnici poli spojení a umístíte ho, kam chcete.
+
+Jakmile se otevře, modul sám hledá dukty, tedy vrstvy vzduchu, které nesou signál daleko. Zelená čára k některé zemi: pravděpodobný dukt; oranžová: možný; fialová čárkovaná: nedostatek dat; tenká šedá: žádný dukt. Zelená nebo oranžová čárkovaná čára znamená, že dukt přijde později, v hodinách napsaných pod názvem země. Po klepnutí na některou zemi dole čtete, mezi jakými výškami dukt leží, zda je vaše anténa uvnitř, ve kterých hodinách (UTC) a na kterých pásmech. **Gira a…** (Natočit na…) natočí anténu; sama se nikdy nepohne.
+
+Poprvé jsou ke stažení dat potřeba asi dvě minuty a stahování můžete zrušit; potom nejvýše jednou za 6 hodin. V **Impostazioni…** (Nastavení…), v části «Strumenti VHF» (Nástroje VHF), vypnete tlačítko, automatické hledání nebo stahování a napíšete výšku terénu: je-li prázdná, platí výška z už staženého terénu, nebo pokud chybí, výška z modelu, která může být u pobřeží a hor daleko od skutečnosti. Buňky sítě mají asi 100 km: předpověď říká, kde to zkusit, spojení nezaručuje.
 
 > ℹ Poznámka: Index je modelová předpověď: vždy ho ověřte pomocí majáků a spotů z clusteru.
 

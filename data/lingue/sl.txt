@@ -4,6 +4,11 @@ Ampli: {0}	Ojačevalnik: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: pas ne pripada odprtemu tekmovanju (samo opozorilo)
 Ampli di nuovo in OPER ({0})	Ojačevalnik spet v OPER ({0})
 Trasmissione bloccata: {0}	Oddajanje blokirano: {0}
+non conferma i {0}	ne potrdi pasu {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Oddajanje blokirano: ojačevalnik že oddaja in {0}
+l'amplificatore {0}	ojačevalnik {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Ojačevalnik v STBY: {0}, oddaja se samo z radiem
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Ojačevalnik: bil je v OPER in ne odgovarja, preverite pas in STBY na ojačevalniku
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Oddajanje blokirano: {0} in ojačevalnik ne potrdi STBY
 Amplificatore non risponde: è acceso?	Ojačevalnik ne odgovarja: je vklopljen?
 Ampli: non risponde, è acceso?{0}	Ojačevalnik: ne odgovarja, je vklopljen?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	brez ojačevalnika
 ACOM serie S (500S…2020S)	ACOM serija S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (omrežje)
 Ampli Italab: allarme {0}	Ojačevalnik Italab: alarm {0}
+Ampli Italab: {0}	Ojačevalnik Italab: {0}
 ROS	SWR
 potenza	moč
 corrente	tok
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Ojačevalnik SPE: {0}
 Ampli KPA500: {0}	Ojačevalnik KPA500: {0}
 Ampli KPA1500: {0}	Ojačevalnik KPA1500: {0}
 Ampli PowerGenius: {0}	Ojačevalnik PowerGenius: {0}
-Ampli: cambio banda non riuscito	Ojačevalnik: menjava pasu ni uspela
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: največ {1} W iz radia (program moči ne nastavlja)
 Frequenza non cambiata: {0}	Frekvenca ni spremenjena: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Popravite: Nastavitve › Radio › Tabela po pasovih
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filter {0}: {1} Hz
 largo	širok
 stretto	ozek
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Oddajanje ustavljeno: program se 5 sekund ni odzival
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Oddaljeni radio (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	oddaljeni radio (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Močan veter: {0} km/h iz {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Veter {0} km/h: antena vzdolž vetra, {1}°
 TX vietato: {0}	TX prepovedan: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: glavno mesto je zdaj {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: ustvarjeno je skrivno geslo omrežja. Drugi PC zaprosijo za vstop in jih sprejmete tukaj
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: ta PC je vstopil v omrežje, skrivno geslo je prejeto in shranjeno
+ (ATTENZIONE, altro nominativo: {0})	 (POZOR, drug klicni znak: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} se predstavlja z drugačnim ključem kot prej{1}: je to isti PC, znova nameščen?
+, codice {0}	, koda {0}
+È lo stesso PC	To je isti PC
+Rifiuta	Zavrni
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} prosi za vstop v omrežje: je na tistem PC izpisana koda {1}?
+Accetta	Sprejmi
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Zahteva za vstop v omrežje je poslana: na glavnem mestu preverite kodo {0} in pritisnite Sprejmi
+Non collegato: {0}. Si continua a registrare qui	Ni povezano: {0}. Vpisovanje se nadaljuje tukaj
+Chiedi di nuovo	Zaprosi znova
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Dve glavni mesti: {0} je postalo glavno{1}, medtem ko je bilo to odklopljeno
 un'altra	drugo mesto
  alle {0}	 ob {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Ura preverjena z {0} ob {1} UTC: odstopanje {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Pozor: {0} (strežnik {1}). Časi zvez bodo napačni: uskladite uro PC.
 Orologio a posto: scarto {0} s ({1})	Ura je v redu: odstopanje {0} s ({1})
-Importa {0}	Uvozi {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	V datoteki: {0}; v tem dnevniku {1}.\n\nVpišejo se kot zveze drugega operaterja, z njegovimi dvojniki, točkami in datoteko EDI. Nato dopolnite lokator in podatke v Operaterji skupine.
-{0} QSO di {1}	{0} QSO od {1}
-c'è	ga ni
-ci sono	jih ni
-Aggiungi e importa	Dodaj in uvozi
 loc	lok
 Split: radio non collegata	Split: radio ni povezan
 Split: non durante la trasmissione	Split: ne med oddajanjem
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Nasvet: {0}° · {1} za delati
 Consiglio: {0}°	Nasvet: {0}°
 Rotore → {0}° (automatico)	Rotator → {0}° (samodejno)
 Direzione sconosciuta: serve il locatore	Neznana smer: potreben je lokator
-Rotore fermo	Rotator ustavljen
-Rotori fermi	Rotatorji ustavljeni
+STOP ai rotori…	STOP rotatorjem…
+STOP al rotore…	STOP rotatorju…
+fermo	ustavljen
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP poslan, vendar ne sporoča položaja: preverite, ali stoji
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NI PRISPEL ({0}). Poskušam znova; če se še vrti, odklopite napajanje krmilnika
+gira ancora dopo lo STOP, lo ripeto	po ukazu STOP se še vrti, ponavljam ga
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	PO TREH UKAZIH STOP SE ŠE VRTI: odklopite napajanje krmilnika
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP NI NIKOLI PRISPEL ({0}): preverite anteno in, če se vrti, odklopite napajanje krmilnika
 In trasmissione: l'accordatore non si tocca	Med oddajanjem antenskega uglaševalnika ni mogoče preklapljati
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Strežnik IP-TRX-CTRL 0.6.3: uglaševanje lahko za nekaj minut blokira oddajanje (prednost ima operater ob radiu); posodobite strežnik na 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY v FSK ni dejaven (linija ali vrata niso na voljo): preverite Nastavitve › Radio ali izberite AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom v omrežju: manjka naslov IP radia (Nastavitve › Radio)
 Radio non collegata: {0} (ritento)	Radio ni povezan: {0} (poskušam znova)
 WinKeyer pronto	WinKeyer pripravljen
+WinKeyer: {0} (ritento)	WinKeyer: {0} (poskušam znova)
 lettera per lettera	črka za črko
 Keyer CW: {0}	CW keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (nov poskus ob naslednjem oddajanju)
+non aperta: {0}	niso odprta: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Vrata CAT je odprl Hamlib: za uporabo DTR/RTS na istih vratih vklopite notranji most.
+{0} (riprovo alla prossima trasmissione)	{0} (nov poskus ob naslednjem oddajanju)
 Nessuna radio (Impostazioni › Radio)	Ni radia (Nastavitve › Radio)
 {0} · collegamento…	{0} · povezovanje…
 {0} · errore: {1}	{0} · napaka: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer ni nastavljen (N
 il keyer CW non è pronto (Impostazioni › Radio)	CW keyer ni pripravljen (Nastavitve › Radio)
 In fonia i tasti F suonano i messaggi registrati	V foniji tipke F predvajajo posneta sporočila
 Trasmissione: {0}	Oddajanje: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Sporočilo ni poslano: PTT ni pripravljen (Nastavitve › Radio)
+il PTT non è pronto	PTT ni pripravljen
 Messaggio non partito: la radio non è collegata	Sporočilo ni poslano: radio ni povezan
 il keyer CW non ha trasmesso	CW keyer ni oddal
 il keyer FSK non ha trasmesso	FSK keyer ni oddal
 RTTY in FSK non attivo	RTTY v FSK ni dejaven
 libreria RTTY non trovata	knjižnica RTTY ni najdena
+il PTT non è pronto (Impostazioni › Radio)	PTT ni pripravljen (Nastavitve › Radio)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: oddajanje že poteka, počakajte na konec ali ga ustavite z Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: oddaljeni radio zdaj ne more oddajati
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: potreben je CW keyer (DTR/RTS, WinKeyer, zvok) ali radio, povezan prek CAT
 {0} in coda ({1})	{0} v čakalni vrsti ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekoder CW: {0} — nov posk
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekoder CW ni na voljo: {0} (preverite zvočni vhod v Nastavitve › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY uglašen: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY ni na voljo: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: zveza je prišla z drugega PC ({0}) in ni vpisana. Če vaš WSJT-X teče tam, vklopite »Z drugega PC« v Nastavitve › Omrežje
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ni povezan: vrata UDP {0} že izključno uporablja drug program (JTAlert, GridTracker, drug dnevnik ali še odprta kopija YA-CONTEST). Zaprite ga ali pa v WSJT-X in tukaj (Nastavitve › Omrežje) uporabite naslov multicast 224.0.0.1, da sprejemajo vsi.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: manjkajo e-pošta, geslo, klicni znak ali ključ API (Nastavitve › Omrežje)
 Registrato da {0}: {1}	Vpisal {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster ni povezan, ni poslano: {0}
 Al cluster: {0}	V cluster: {0}
 Scrivi il nominativo da segnalare	Vpišite klicni znak za spot
 Spot inviato: {0}	Spot poslan: {0}
+{0} delle {1}	{0} ob {1}
 Multi-op: regole «{0}»	Multi-op: pravila »{0}«
 Multi-op non avviato: {0}	Multi-op ni zagnan: {0}
 Automatica (dal contest e dalla categoria)	Samodejno (po tekmovanju in kategoriji)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	frekvenca je v segmentu svetilnikov
 la frequenza della radio col transverter è impossibile	frekvenca radia s transverterjem ni mogoča
 fermata dall'amplificatore	ustavil ojačevalnik
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW tipkovnica: ni CW keyerja (Nastavitve › Radio)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW tipkovnica: PTT ni pripravljen (Nastavitve › Radio)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: ključ API zavrnjen, pošiljanje ustavljeno ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(omejeni podatki: potrebna je naročnina QRZ XML)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: ni zvez za pošiljanje za {0}, klicni znak dnevnika na Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Ni zvez za izvoz
 Cartella per i file EDI (uno per banda)	Mapa za datoteke EDI (ena na pas)
 Scritti {0} file EDI{1} in {2}	Zapisanih {0} datotek EDI{1} v {2}
  di {0} operatori	 za {0} operaterjev
+; tenuti i tuoi: {0}	; ohranjene vaše: {0}
 Testo	Besedilo
 Esportazione non riuscita: {0}	Izvoz ni uspel: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Prijavljeni rezultat ({0}): {1}   {2} QSO, točke {3}, množitelji {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnostična datoteka shranjena: {0}
 File di diagnosi non creato: {0}	Diagnostična datoteka ni ustvarjena: {0}
 Salva {0}	Shrani {0}
 Salvato {0}	Shranjeno {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Uvozi dnevnik Cabrillo, ADIF ali EDI v odprto tekmovanje
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	Uvoženih {0} zvez ({1} že prisotnih)
- e {0} QTC ({1} già presenti)	 in {0} QTC ({1} že prisotnih)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC izpuščenih: to tekmovanje jih nima
-Importazione non riuscita: {0}	Uvoz ni uspel: {0}
 Importa macro N1MM (.mc)	Uvozi makre N1MM (.mc)
 Macro N1MM	Makri N1MM
 Macro non lette: {0}	Makri niso prebrani: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Preračunaj
 Non riesco a calcolare le categorie di questo log.	Kategorij tega dnevnika ni mogoče izračunati.
 Log	Dnevnik
-importazione di {0} QSO	uvoz {0} QSO
+importazione di {0} QSO{1}	uvoz {0} QSO{1}
+ e {0} QTC	 in {0} QTC
 inserimento di {0}	vnos {0}
 modifica di {0}	sprememba {0}
 cancellazione di {0}	izbris {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Zunaj dovoljenih pasov
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: ojačevalnik gre v standby in oddajate brez njega (pred PTT program počaka na potrditev). Med oddajanjem nikoli ni ukazov.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Vrni OPER ob vrnitvi na dovoljen pas (samo če je STBY nastavil program in brez alarmov)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Opozori, ko pas ne pripada odprtemu tekmovanju (samo opozorilo)
+Pannello SPE Expert	Plošča SPE Expert
+Pannello con comandi e strumenti dell'Expert	Plošča z ukazi in merilniki Experta
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	V meniju Nastavitve › Plošča SPE Expert ali z desnim klikom na stanje ojačevalnika spodaj. Samo za SPE Expert.
 Rotore	Rotator
 Rotori d'antenna…	Antenski rotatorji…
 Rotori	Rotatorji
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Povezava modula VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (klepet ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Samo na tem računalniku (127.0.0.1:12071). Modul VHF se zažene samo, če je to polje označeno.
 Ricevi decodifiche e QSO	Sprejemaj dekodiranja in zveze
+Da un altro PC	Z drugega PC
+Accetta anche WSJT-X che gira su un altro computer	Sprejmi tudi WSJT-X, ki teče na drugem računalniku
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Izklopljeno: štejejo samo programi na tem PC in zveze drugega delovnega mesta se ne vpišejo dvakrat. Vklopite, če je vaš WSJT-X na drugem PC kot ta program.
 Porta UDP	Vrata UDP
 Indirizzo multicast	Naslov multicast
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Neobvezno, npr. 224.0.0.1: enakega nastavite v WSJT-X (Settings › Reporting › UDP Server). Potrebno, če iz WSJT-X sprejemata tudi JTAlert ali GridTracker.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Prenesi in namesti jo, ko zapr
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Nikoli med tekmovanjem. Brez te kljukice vas program obvesti in vpraša, kaj storiti.
 Questa installazione	Ta namestitev
 Backup	Varnostna kopija
+Sfoglia…	Prebrskaj…
+Cartella per le copie di sicurezza del log	Mapa za varnostne kopije dnevnika
 Cartella di copia (anche cloud)	Mapa za kopijo (tudi v oblaku)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Npr. mapa OneDrive ali Dropbox ali ključek USB. Ena kopija vsakih 10 zvez in vsakih 10 minut, z datumom in uro v imenu: ostane zadnjih 5 za vsak dnevnik.
 Senza cartella	Brez mape
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Vsaka vpisana zveza gre tudi v dnev
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Samo nove zveze: popravki in izbrisi v YA-CONTEST ne pridejo v QLog. Za ves dnevnik: Datoteka › Pošlji ves dnevnik v QLog (preskoči že prisotne zveze).
 Metodo	Metoda
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Podatkovna baza: piše neposredno v qlog.db (samo dodajanje, nikoli spreminjanje vrstic QLog). Ko je QLog odprt, se nove zveze v njegovi tabeli pokažejo šele, ko jo QLog znova prebere (sprememba filtra ali ponovni zagon): QLog sam ne opazi zapisov drugih programov. UDP: varneje, ko je QLog odprt, QLog jih vpiše kot tiste iz WSJT-X.
-Sfoglia…	Prebrskaj…
 qlog.db di QLog	qlog.db programa QLog
 File qlog.db	Datoteka qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Prazno = privzeta datoteka QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Naslov glavnega
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Samo za sekundarna: IP ali ime glavnega PC (npr. 192.168.1.10).
 Porta TCP	Vrata TCP
 Parola segreta	Skrivno geslo
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Enako na vseh delovnih mestih: kdor ga ne pozna, ne more pošiljati zvez.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Glavno mesto ga ustvari samo in ga preda PC, ki jih sprejmete: ni ga treba vpisovati. Ročno ga vpišite samo na PC s starejšo različico. Kdor ga ne pozna, ne more pošiljati zvez.
+PC di fiducia	Zaupanja vredni PC
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	PC, ki so že vstopili v omrežje: prepoznajo se po svojem ključu. »Odstrani« na glavnem mestu spremeni tudi geslo: drugi zaupanja vredni PC novega prejmejo sami.
  Per {0} con la categoria «{1}»: {2}.	 Za {0} s kategorijo »{1}«: {2}.
 Regole di trasmissione	Pravila oddajanja
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Samodejno = po pravilniku odprtega tekmovanja in kategoriji (multi-single, multi-two, multi-multi).{0} Druge možnosti vsilijo določen pravilnik.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Odstrani različico S&P
 In S&P il tasto torna a mandare il messaggio di RUN	V S&P tipka spet pošilja sporočilo za RUN
 Sì (Invio)	Da (Enter)
 No (Esc)	Ne (Esc)
-Importa un file EDI	Uvozi datoteko EDI
-contest senza nome	tekmovanje brez imena
-QSO nuovi: {0}   Già nel log: {1}	Nove zveze: {0}   Že v dnevniku: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Že v dnevniku = ista postaja, isti pas, znotraj {0} minut. Tiste iz dnevnika se ne spremenijo.{1}
- Righe ERROR lasciate fuori: {0}.	 Izpuščene vrstice ERROR: {0}.
-Unisci {0} QSO	Združi {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	Uvoženih {0} QSO iz {1}. »Razveljavi zadnjo spremembo« jih odstrani vse hkrati
+File EDI cambiato a mano	Datoteka EDI ročno spremenjena
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Ta datoteka je bila spremenjena, potem ko jo je YA-CONTEST zapisal:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	»Obdrži mojo«: ostane, kakršna je, tudi če pozneje popravite dnevnik. »Prepiši«: znova se naredi iz dnevnika, ročni popravki v datoteki pa se izgubijo.
+Tieni il mio	Obdrži mojo
+Riscrivi	Prepiši
 Log EDI per l'invio	Dnevniki EDI za pošiljanje
 Cambia cartella…	Spremeni mapo…
 Cartella per i log EDI (uno per banda)	Mapa za dnevnike EDI (eden na pas)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Opozorila (klik = izbere zvezo v 
 Log EDI per l'invio — {0}	Dnevniki EDI za pošiljanje — {0}
 Nessun QSO nel log: non c'è niente da inviare.	V dnevniku ni zvez: ni česa poslati.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	Zapisanih {0} datotek EDI za {1} operaterjev, vsak s svojim klicnim znakom, in poročilo za vsakega: vsak pošlje svoje. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	Zapisanih {0} datotek EDI ({1}) in poročilo {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	Zapisanih {0} datotek EDI{1} in poročilo {2}. 
 Nessun problema trovato: pronti per l'invio.	Ni težav: pripravljeno za pošiljanje.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} napak in {1} opozoril, ki jih preglejte pred pošiljanjem.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nOhranjene vaše, ročno spremenjene: {0}. Preverja se dnevnik, ne te datoteke. »Ponovno preveri in prepiši« vpraša znova.
 Scrittura in {0} non riuscita: {1}	Zapis v {0} ni uspel: {1}
 File di:	Datoteke od:
 , 1 errore	, 1 napaka
@@ -1569,6 +1602,9 @@ Entro il	Rok do
 {0} — {1} errori, {2} avvisi	{0} — {1} napak, {2} opozoril
 Tutte le bande	Vsi pasovi
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: izbere zvezo v dnevniku (dvojni klik na dnevnik za urejanje)
+Errore imprevisto	Nepričakovana napaka
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Nepričakovana napaka: oddajanje je bilo ustavljeno, program deluje naprej.\n\n{0}\n\nPodrobnosti so v dnevniku napak: Pomoč › Odpri diagnostično mapo.
+Errore imprevisto: {0}	Nepričakovana napaka: {0}
 Operatori, ognuno col suo nominativo — {0}	Operaterji, vsak s svojim klicnim znakom — {0}
 Prima di cominciare in gruppo:\n{0}	Pred začetkom v skupini:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Vsak operater ima svoje dvojnike, svoje točke in svojo datoteko EDI. Kar v Lokator in Vati pustite prazno, je enako kot za imetnika dnevnika.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Kje me slišijo (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster ni povezan: v Nastavitve › Omrežje izberite vozlišče s spoti RBN.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	V zadnjih 15 minutah vas ni slišal noben skimmer. Kličite CQ v CW ali RTTY in preverite, ali vozlišče pošilja spote RBN.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerji, ki so vas slišali v zadnjih 15 minutah, in mediana moči signala; stolpci prikazujejo zadnje 3 ure. Skimmer isti spot ponovi le približno vsakih 10 minut.
+Importa nel log aperto	Uvoz v odprti dnevnik
+Nominativo: {0}	Klicni znak: {0}
+non scritto nel file	ni zapisan v datoteki
+Date: {0}	Datumi: {0}
+QSO nuovi: {0}   Già nel log: {1}	Nove zveze: {0}   Že v dnevniku: {1}
+QTC nuovi: {0}   Già nel log: {1}	Novi QTC: {0}   Že v dnevniku: {1}
+Righe ERROR lasciate fuori: {0}.	Izpuščene vrstice ERROR: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Vpišejo se v {0}. Najprej se ob izvirniku naredi kopija dnevnika; pozneje jih »Razveljavi zadnjo spremembo« odstrani vse hkrati.
+Importa {0} QSO e {1} QTC	Uvozi {0} QSO in {1} QTC
+Importa {0} QSO	Uvozi {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Uvozi dnevnik Cabrillo, ADIF ali EDI v odprto tekmovanje
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Uvoženih {0} QSO{1}. »Razveljavi zadnjo spremembo« jih odstrani vse hkrati{2}
+; copia del log di prima: {0}	; kopija prejšnjega dnevnika: {0}
+Importazione non riuscita: {0}	Uvoz ni uspel: {0}
 QSO incompleto — {0}	Nepopolna zveza — {0}
 Salvalo lo stesso (S)	Vseeno shrani (S)
 Non salvarlo (N)	Ne shrani (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Sporočila, ki jih je treba preveriti: {0}.
 Non chiedermelo più	Ne sprašuj me več
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Ta dnevnik nima varnostne kopije: izberite mapo na ključku USB, v omrežju ali v oblaku
 Scegli la cartella…	Izberi mapo…
-Cartella per le copie di sicurezza del log	Mapa za varnostne kopije dnevnika
 Copie di sicurezza del log in {0}	Varnostne kopije dnevnika v {0}
 paese sconosciuto	neznana država
 {0} è di… (ora: {1})	{0} je iz… (zdaj: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Dela {0}: {1} QSO, {2} točk{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	V tem dnevniku je klicni znak en sam: operaterji se vpišejo v Podatki in kategorija tega tekmovanja
 Nominativo non corretto nei QSO già fatti: {0}	Klicni znak v že narejenih zvezah ni popravljen: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} je že operater skupine: imetnik tega dnevnika ostane {1}. Da bo delal, uporabite Operater
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Klicni znak popravljen na drugem delovnem mestu: {0}. Velja tudi tukaj
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	Zveze od {0}, ki v tem dnevniku {1}: ostanejo njegove. Dopolnite lokator in podatke v Operaterji skupine
 è dichiarato	ni prijavljen
 sono dichiarati	niso prijavljeni
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT ni sproščen: preverite radio
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Program je zahteval vrnitev v sprejem, a ni dobil potrditve, in poskuša znova vsako sekundo. Esc poskusi takoj
 lettura|{0}	branje|{0}
 Log già aperto	Dnevnik je že odprt
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Dnevnik {0} je že odprt v drugi kopiji YA-CONTEST, na tem PC ali na drugem v omrežju.\n\nTukaj se odpre samo za branje: lahko ga pregledujete in izvažate, ne morete pa vpisovati, urejati ali brisati zvez. Tako se zaporedne številke ne ponavljajo in se nič ne izgubi.\n\nČe želite pisati od tu, zaprite drugo kopijo in pritisnite »Znova preberi dnevnik« v rdečem traku zgoraj.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Dnevnik {0} je že odprt v drugi kopiji YA-CONTEST, na tem PC ali na drugem v omrežju.\n\nTukaj se odpre samo za branje: lahko ga pregledujete in izvažate, ne morete pa vpisovati, urejati ali brisati zvez. Tako se zaporedne številke ne ponavljajo in se nič ne izgubi.\n\nČe želite pisati od tu, zaprite drugo kopijo in pritisnite »Znova preberi dnevnik« v rdečem traku zgoraj.\n\nTudi nastavitve, spremenjene od tu, se ne shranijo.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	SAMO ZA BRANJE: ta dnevnik je odprt v drugi kopiji YA-CONTEST, od tu se ne vpisuje in ne ureja
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	SAMO ZA BRANJE — ta dnevnik je odprt v drugi kopiji YA-CONTEST: tukaj se nič ne vpisuje in ne ureja
 Rileggi il log	Znova preberi dnevnik
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frekvenca spremenjena: samodejni CQ us
 Nessuna frequenza di CQ: la memorizza F1	Ni frekvence CQ: shrani jo F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ Zveza z {0} je popolna, a ni vpisana: vpišite jo ali ponovite ukaz, da jo opustite
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Samodejni CQ blizu klicne frekvence {0}: premaknite se, takoj ko lahko
+Pannello SPE Expert…	Plošča SPE Expert…
 In attesa:	Na čakanju:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Klik: zdaj v polje · desni klik: odstrani s čakanja
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Vpišite klicni znak, ki ga želite dati na čakanje, nato Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Dnevnik z drugim datumom
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Odprti dnevnik je {0}: {1} QSO, zadnja {2}.{3}\n\nČe je zdaj drugo tekmovanje, odprite nov dnevnik z Datoteka › Novo tekmovanje: sicer bodo takratne postaje dvojniki in številke se bodo nadaljevale.
  Una tappa nuova di {0} {1}.	 Nova etapa {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nIzklopi se v oknu »Podatki in kategorija tega tekmovanja«, postavka »Tekmovanja v etapah«.
+⚠ Impostazioni non salvate: {0}	⚠ Nastavitve niso shranjene: {0}
+Impostazioni non lette	Nastavitve niso prebrane
+Nessun log aperto: riaprilo da File › Apri log	Ni odprtega dnevnika: znova ga odprite v Datoteka › Odpri dnevnik
+Il log di prima è tornato	Prejšnji dnevnik je spet na voljo
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Dnevnik, ki ga ni bilo mogoče najti, je zdaj tu:\n{0}\n\nČe ga zdaj ne odprete, ostane tam: Datoteka › Odpri dnevnik.
+Apri quel log	Odpri ta dnevnik
+Log non trovato	Dnevnik ni najden
+Il log dell'ultima volta non si trova:	Zadnjega uporabljenega dnevnika ni mogoče najti:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Morda ključek USB, omrežni disk ali oblak še niso pripravljeni. Dokler ne izberete, se ne odpre noben dnevnik in ta se ne pozabi.
+Ancora non si trova.	Še vedno ga ni mogoče najti.
+Riprova	Poskusi znova
+Scegli il log	Izberi dnevnik
+Comincia un log nuovo	Začni nov dnevnik
+Chiudere YA-CONTEST?	Zaprem YA-CONTEST?
+Chiudi (C)	Zapri (C)
+Resta (R)	Ostani (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Skrij pasove, ki jih to delovno mesto ne uporablja: {0} — spremeni
 Modulo VHF da solo nei contest VHF: {0} — cambia	Modul VHF samodejno v tekmovanjih VHF: {0} — spremeni
+Aggiungila	Dodaj ga
 Nascondi	Skrij
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minute brez zvez: med dvema zvezama premor velja samo, če doseže najkrajše trajanje iz pravilnika. Ctrl+O: ure delovanja
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Pravilo vaše kategorije: od kdaj lahko menjate pas in koliko menjav je že narejenih v tej uri. Ctrl+O: podrobnosti
@@ -1926,7 +1995,8 @@ Molt./Bonus	Množ./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Sprejemni filter radia. Klik ali Ctrl+Shift+F: ozek / širok (širine v Nastavitve › Radio, keyer in zvok)
 Riduzione del rumore in SSB	Zmanjšanje šuma v SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Očiščeni zvok poslušajte s SLUŠALKAMI ali ZVOČNIKI, PRIKLJUČENIMI NA PC (izhod, izbran v Nastavitve › Radio, keyer in zvok › Zvok), ne z zvočnim izhodom radia: zvočnik in slušalčni priključek radia še naprej dajeta izvirni zvok z vsem šumom.\n\nZnižajte glasnost radia (ali odklopite slušalke iz radia), da ne slišite obeh zvokov hkrati, zamaknjenih za nekaj deset milisekund.\n\nMreža deluje samo v SSB, AM in FM; v CW, RTTY in digitalnih načinih gre zvok skozi nespremenjen. Pri zelo šibkih signalih (pod približno 5 dB razmerja signal/šum) odstrani tudi del glasu: zmanjšajte mešanico ali jo izklopite (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Klik: OPER/STBY · Ctrl+klik: ponastavitev alarmov
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Klik: OPER/STBY · Ctrl+klik: ponastavitev alarmov{0}
+ · tasto destro: pannello	 · desni klik: plošča
 {0}: tolti i nominativi in attesa	{0}: klicni znaki na čakanju odstranjeni
 Verifica del regolamento	Preverjanje pravilnika
 Verifica non riuscita: {0}	Preverjanje ni uspelo: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	To tekmovanje nima množiteljev.
 {0}: nessuno ancora	{0}: še nobenega
 {0}: {1} collegati	{0}: {1} narejenih
 Totale	Skupaj
+Mostra	Prikaži
+Copia	Kopiraj
+Togli	Odstrani
+Nessuno	Nobeden
 tutti	vsi
 Postazione	Delovno mesto
 Frequenza	Frekvenca
@@ -2087,6 +2161,7 @@ Passa nominativo	Predaj klicni znak
 Postazioni in rete	Delovna mesta v omrežju
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Izbranemu delovnemu mestu pošlje klicni znak iz polja in frekvenco: najde ga tukaj in v svojem band map
 Invia	Pošlji
+A:	Za:
 Compare da sola quando arriva un messaggio	Prikaže se samo, ko pride sporočilo
 Multi-operatore spento (Impostazioni › Rete)	Več operaterjev izklopljeno (Nastavitve › Omrežje)
 Nessun'altra postazione collegata	Ni povezanih drugih delovnih mest
@@ -2106,6 +2181,7 @@ superate di {0}	preseženo za {0}
 senza pause finiscono alle {0} UTC	brez premorov se iztečejo ob {0} UTC
 bastano fino alla fine	zadošča do konca
 Pausa in corso	Premor v teku
+oltre le {0} pause ammesse	nad {0} dovoljenimi premori
 già valida	že veljaven
 valida alle {0} UTC	veljaven ob {0} UTC
 Pause valide	Veljavni premori
@@ -2425,7 +2501,6 @@ Barre	Stolpci
 Cumulato	Kumulativno
 Confronta con	Primerjaj z
 Altro file…	Druga datoteka…
-Togli	Odstrani
 Obiettivo	Cilj
 Per banda	Po pasu
 Per modo	Po načinu dela
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Se je antena premaknila v to smer?
 Bene: il rotore è a posto.	Dobro: rotator je v redu.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Smer je zamenjana: preverite žice motorja ali nastavitev krmilnika, nato ponovite preizkus. Do takrat ga ne krmilite iz PC: lahko bi zašel v prepovedane sektorje.
 STOP	STOP
+Rotore fermo	Rotator ustavljen
 YA-ROT su questo PC (UDP)	YA-ROT na tem PC (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT strežnik v omrežju (rotctld)
 Stazione remota (IP-TRX-CTRL)	Oddaljena postaja (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	privzeta
 rosso	rdeča
+arancio	oranžna
 giallo	rumena
 verde	zelena
+celeste	svetlo modra
+blu	modra
 viola	vijolična
+rosa	roza
 solo se fuori dal fascio	samo če je zunaj snopa
 Rotori d'antenna	Antenski rotatorji
 Opzioni	Možnosti
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} od {1}…
 {0} rifiutati ({1})	{0} zavrnjenih ({1})
 fermato: {0}, {1} non inviati	ustavljeno: {0}, {1} neposlanih
 blu notte	nočna modra
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nPoškodovana datoteka je bila dana na stran: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Datoteka z nastavitvami je poškodovana in je ni mogoče prebrati. Povrnjene so nastavitve zadnjega uspešnega zagona: če ste pozneje kaj spremenili, to znova preverite. Dnevniki so nedotaknjeni.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Datoteka z nastavitvami je poškodovana in je ni mogoče prebrati: začne se znova s privzetimi. Dnevniki so nedotaknjeni: znova jih odprete v Datoteka › Odpri dnevnik.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Datoteko z nastavitvami zaseda drug program (protivirusni, kopiranje v oblak): ni bila ne prebrana ne spremenjena. Za zdaj se uporabljajo nastavitve zadnjega uspešnega zagona, vaše spremembe pa se ne shranijo. Zaprite YA-CONTEST in ga čez nekaj časa znova odprite.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Datoteko z nastavitvami zaseda drug program (protivirusni, kopiranje v oblak): ni bila ne prebrana ne spremenjena. Za zdaj se uporabljajo privzete nastavitve, vaše spremembe pa se ne shranijo. Zaprite YA-CONTEST in ga čez nekaj časa znova odprite.
 Scambio	Izmenjava
 Mio call	Moj znak
 Suo call	Njegov znak
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Vse je v redu: lahko začnete.
 Resta una cosa da controllare.	Preveriti je treba še eno stvar.
 Restano {0} cose da controllare.	Stvari, ki jih je treba še preveriti: {0}.
 Vai al passo	Pojdi na korak
+ (saltato)	 (preskočeno)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Iste postavke lahko kadar koli spremenite v meniju Nastavitve. Ta vodnik se znova odpre v Pomoč › Nove možnosti te različice.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Delate lahko, tudi če še kaj ostane: te nastavitve lahko kadar koli spremenite v meniju Nastavitve, ta vodnik pa se znova odpre v Pomoč › Vodeno preverjanje nastavitev.
 Per cominciare: File › Nuovo contest.	Za začetek: Datoteka › Novo tekmovanje.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Uglaševanje ATU: po pritisku tipke Expert čaka na nosilec radia
+Cambia	Zamenjaj
+Passa all'antenna successiva della banda	Preklopi na naslednjo anteno za ta pas
+Ingresso	Vhod
+Passa all'altro ingresso (1 o 2)	Preklopi na drugi vhod (1 ali 2)
+Bassa	Nizka
+Media	Srednja
+Alta	Visoka
+Luce del display	Osvetlitev zaslona
+Accesa	Vklopljena
+Spenta	Izklopljena
+Potenza d'uscita	Izhodna moč
+ROS d'antenna	SWR antene
+ROS prima dell'ATU	SWR pred ATU
+Tensione	Napetost
+Corrente	Tok
+Dissipatore sopra	Zgornji hladilnik
+Dissipatore sotto	Spodnji hladilnik
+Combinatore	Kombinator
+Accendi…	Vklopi…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Vklop s PC prek kabla USB: nikoli preizkušen na pravem ojačevalniku
+Spegni…	Izklopi…
+Spegne l'amplificatore (chiede conferma)	Izklopi ojačevalnik (zahteva potrditev)
+Spegnere l'Expert?	Izklopim Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Ojačevalnik se izklopi. Za ponovni vklop je potrebno njegovo stikalo ali »Vklopi…« s kablom USB (nikoli preizkušeno na pravem ojačevalniku).
+Spegni	Izklopi
+{0}: annullato	{0}: preklicano
+{0}: fatto	{0}: opravljeno
+Accendere l'Expert dal PC?	Vklopim Expert s PC?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Vklopa s PC nismo nikoli preizkusili na pravem ojačevalniku: zaporedje izhaja iz zapiskov radioamaterja (M9XDT), ki je videl, da deluje na 2K-FA.\n\n• Samo s kablom USB med PC in ojačevalnikom: ne prek omrežja, ne z RS-232.\n• Ne s starim Expertom 1K-FA (njegova tipka OFF se lahko neha odzivati) in ne s Taurusom 1.0K.\n• Preverite, ali so {0} vrata ojačevalnika: na vratih radia lahko isti impulz vklopi oddajanje.\n• Impulz se pošlje samo enkrat. Če ojačevalnik ne odgovori, pred novim poskusom poglejte, ali se je vklopil.
+Accensione	Vklop
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · brez ATU
+amplificatore non collegato	ojačevalnik ni povezan
+amplificatore non avviato	ojačevalnik ni zagnan
+è già acceso	je že vklopljen
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Samodejno odpri modul VHF (klepet ON4KST, letala) v tekmovanjih, ki uporabljajo enega od teh pasov od 50 MHz navzgor
 Va bene	V redu
 Bande di questa postazione	Pasovi tega delovnega mesta
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	prenesena datoteka se ne ujema (SHA-
 Estraggo il pacchetto…	Razširjanje paketa…
 nel pacchetto manca YA-CONTEST.app	v paketu manjka YA-CONTEST.app
 un'altra installazione è in corso	druga namestitev je v teku
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	najprej je treba vrniti prejšnjo različico: zaprite program in zaženite {0} v njegovi mapi
 nel pacchetto manca {0}	v paketu manjka {0}
 nome non ammesso nel pacchetto: {0}	nedovoljeno ime v paketu: {0}
 il percorso della cartella del programma è troppo lungo	pot do mape programa je predolga
 nella cartella è preparata un'altra versione	v mapi je pripravljena druga različica
 interrotto	prekinjeno
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NE  omrežje: {0}
 ESITO: aggiornamento riuscito	IZID: posodobitev uspela
 ESITO: aggiornamento non riuscito (codice {0})	IZID: posodobitev ni uspela (koda {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	namestitev se je prekinila na polovici, vrnila se je prejšnja različica
 alcuni file sono della versione nuova e altri della vecchia	nekatere datoteke so iz nove različice, druge iz stare
 hai rimesso la versione di prima	vrnili ste prejšnjo različico
+la versione nuova non si è aperta, è tornata quella di prima	nova različica se ni odprla, vrnila se je prejšnja
 il setup non è arrivato in fondo (codice {0})	namestitveni program ni prišel do konca (koda {0})
 errore {0} del gestore dei pacchetti	napaka {0} upravitelja paketov
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Največ menjav pasu{0}: 
  per trasmettitore	 na oddajnik
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: največ {1} minut od prve zveze, nato {2} minut premora; zveza na drugem pasu zaključi sejo
 Limiti provvisori: da confermare sul regolamento ufficiale	Začasne omejitve: potrdite jih v uradnem pravilniku
-oltre le {0} pause ammesse	nad {0} dovoljenimi premori
 troppo corta (meno di {0} minuti)	prekratek (manj kot {0} minut)
 inizio	začetek
 prima del primo QSO	pred prvo zvezo
@@ -3131,10 +3253,13 @@ la riga	vrstica
 le righe	vrstice
 con {0} restano {1} QTC su {2}	s postajo {0} ostane {1} QTC od {2}
 una stazione non scritta	nevpisane postaje
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Prejeta 1 vrstica{0}: jo shranim ali izbrišem?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Prejete vrstice: {0}{1}. Jih shranim ali izbrišem?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Prejeta 1 vrstica od {0} (postaja {1}): jo shranim ali izbrišem?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Prejete vrstice: {0} od {1} (postaja {2}). Jih shranim ali izbrišem?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Prejeta 1 vrstica od postaje {0}: jo shranim ali izbrišem?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Prejete vrstice: {0} (postaja {1}). Jih shranim ali izbrišem?
 \nNessuna riga è completa: non c'è niente da salvare.	\nNobena vrstica ni popolna: ni česa shraniti.
-\nSalvando, rest{0} fuori: {1}.	\nOb shranjevanju izpade ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nPri shranjevanju ostane izpuščena: {0}.
+\nSalvando, restano fuori: {0}.	\nPri shranjevanju ostanejo izpuščene: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nČe jih želite shraniti, najprej vpišite postajo v polje »Klicni znak«.
 mie eccezioni	moje izjeme
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	vpisano, ko je pravilo prepovedovalo oddajanje: preverite menjave pasu
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	Zveza med obveznim prem
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	En operater: {0} zvez, ki se v isti minuti izmenjujejo med dvema pasovoma, kot da bi oddajali na dveh pasovih hkrati (npr. {1}). En operater lahko menja pas, kadar želi, vendar en pas naenkrat.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Dva pasova izmenično v isti minuti: en operater oddaja na enem pasu naenkrat
 Regola dei {0} minuti	Pravilo {0} minut
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO na drugem pasu{2} pred iztekom {3} minut (npr. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: prezgodnja menjava pasu{1}
  o di modo	 ali načina dela
@@ -3223,6 +3349,9 @@ continente	celina
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Že narejene zveze imajo še prejšnjo poslano izmenjavo:\n\n{0}\n\nProgram jih ni spremenil. Če ste res oddali prejšnji podatek, so v redu take: dnevnik mora povedati, kar ste poslali. Če pa je bil napačen samo v programu, jih popravite z dvojnim klikom na zvezo v dnevniku, polje »Poslana izmenjava«.
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot ni poslan: zadnja zveza ({0}) ni iz zadnjih {1} minut. Vpišite klicni znak v polje
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot ni poslan: frekvence zveze z {0} ni v dnevniku
+Stai trasmettendo: il messaggio si interrompe.	Oddajate: sporočilo se bo prekinilo.
+Il QSO con {0} non è ancora nel log: si perde.	Zveza z {0} še ni v dnevniku: izgubila se bo.
+La gara è in corso.	Tekmovanje poteka.
 fermato con Esc prima di partire	ustavljeno z Esc pred začetkom
 la trasmissione non è partita	oddajanje se ni začelo
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} ni vpisan, sporočilo ni bilo oddano: {1} — Ctrl+Enter vseeno vpiše
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	mapa ne odgovarja
 La copia di sicurezza del log funziona di nuovo ({0})	Varnostna kopija dnevnika spet deluje ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Varnostna kopija dnevnika v {0} NE uspe: {1}. Odprti dnevnik ni prizadet.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	V datoteki: {0}; v tem dnevniku {1}. Vpišejo se kot zveze drugega operaterja, z njegovimi dvojniki, točkami in datoteko EDI. Nato dopolnite lokator in podatke v Operaterji skupine.
+{0} QSO di {1}	{0} QSO od {1}
+c'è	ga ni
+ci sono	jih ni
+{0} QTC restano fuori: questo contest non ne ha.	Izpuščenih {0} QTC: to tekmovanje jih nima.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} že odprt v drugi kopiji
 blocco non creato: {0}	zaklep ni ustvarjen: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	Manjka ODX (CODXC): to je {0} {1} {2} k
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Navedeni ODX {0} {1} {2} km, izračunani {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Vrstice ERROR (0 točk, ostaneta čas in poslana številka): {0}, od tega ste jih {1} z »Ne štej« označili vi.
 {0} errori, {1} avvisi.	{0} napak, {1} opozoril.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} urah tekmovanja: {2} v datoteki z 0 točkami, prijavljeni rezultat velja za {3} ur. {4}
 1 QSO fatto	1 QSO narejen
 {0} QSO fatti	{0} QSO narejenih
 resta	ostane
 restano	ostanejo
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} po {1} urah tekmovanja: {2} v datoteki z 0 točkami, prijavljeni rezultat velja za {3} ur.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} urah tekmovanja: {2} v datoteki z 0 točkami, prijavljeni rezultat velja za {3} ur. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Pravilnik ne pove, kako prijaviti rezultat, kadar sekcija združuje več pasov: v datoteki je vsota točk tega pasu, množitelje doda organizator.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Točke tega pasu so odvisne tudi od zvez na drugih: prijavljeni rezultat je vsota točk.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} zveze na tem pasu, vendar {2} zunaj seznama operaterjev datoteke
-hanno	imajo
-è	je
-sono	so
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} na seznamu, vendar brez zvez na tem pasu
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: ima zveze na tem pasu, a ni med operaterji v datoteki
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: imajo zveze na tem pasu, a niso med operaterji v datoteki
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: je na seznamu, a brez zvez na tem pasu
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: so na seznamu, a brez zvez na tem pasu
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: podatkovna baza {0} ne obstaja. Vsaj enkrat zaženite QLog ali izberite datoteko qlog.db v Nastavitve › Omrežje › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: ni mogoče odpreti {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} ni berljiva podatkovna baza SQLite ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Manjka na
 Paesi DXCC	Države DXCC
 Quadrati	Kvadrati
 Percorsi	Poti
+Mercatore	Mercator
 Azimutale dalla stazione	Azimutna od postaje
 Proiezione	Projekcija
 Vista iniziale	Začetni pogled
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Več operaterjev
 Singolo operatore	En operater
 fonia	fonija
+digitale	digitalno
 Banda non indicata	Pas ni naveden
 Interlock: {0} sta trasmettendo sui {1}	Zapora: {0} oddaja na {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: oddajnik TX{0} ni dovoljen (samo TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: en sam
 {0} QSO dal {1} al {2}	{0} QSO od {1} do {2}
 il nominativo è diverso ({0} qui, {1} là)	klicni znak je drugačen ({0} tukaj, {1} tam)
 i QSO non sono delle stesse ore	zveze niso iz istih ur
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	uri obeh PC se ne ujemata ({0} UTC tukaj, {1} UTC tam): popravite napačno
+la parola segreta della rete qui non è quella giusta	skrivno geslo omrežja tukaj ni pravo
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	glavno mesto nima skrivnega gesla: vpišite ga tudi tam (Nastavitve › Omrežje) ali ga odstranite tukaj
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	glavno mesto prekine povezavo brez navedbe razloga (ima staro različico): običajno je skrivno geslo drugačno ali pa je ura enega od obeh PC napačna
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	potrebno je skrivno geslo omrežja: posodobite YA-CONTEST na tem PC in zaprosite za vstop ali vpišite geslo v Nastavitve › Omrežje
+il nome {0} è già usato dalla postazione principale: {1}	ime {0} že uporablja glavno mesto: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Različno tekmovanje: glavno mesto je na {0}, {1} na {2}
+Versione del protocollo diversa ({0} invece di {1})	Različna različica protokola ({0} namesto {1})
+il nome {0} è già usato da un altro PC collegato: {1}	ime {0} že uporablja drug povezan PC: {1}
+Rifiutata la connessione di {0}: {1}	Povezava od {0} zavrnjena: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	na glavnem mestu so pravkar zavrnili: poskusite znova čez nekaj minut
+ci sono già altri PC che aspettano di entrare: riprova fra poco	na vstop že čakajo drugi PC: poskusite znova čez nekaj časa
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	na glavnem mestu ni nihče odgovoril na zahtevo za vstop
+sulla postazione principale hanno detto di no	na glavnem mestu so zavrnili
+la chiave di questo PC non è stata dimostrata	ključ tega PC ni bil dokazan
+{0} ha ricevuto la parola della rete	{0} je prejel geslo omrežja
+la postazione principale non ha dimostrato la sua chiave	glavno mesto ni dokazalo svojega ključa
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} ima drugačen ključ kot prej: če je bil znova nameščen ali ima starejšo različico, ga potrdite
+{0} deve accettare questo PC	{0} mora sprejeti ta PC
+Chiesto di entrare nella rete di {0}: codice {1}	Poslana zahteva za vstop v omrežje {0}: koda {1}
 Non attivo	Ni dejavno
 Master in ascolto sulla porta {0}	Glavno mesto posluša na vratih {0}
 Indirizzo del master non impostato	Naslov glavnega mesta ni nastavljen
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Zapora: glavno mesto ni dosegljivo
 Interlock non attivo: master non raggiungibile	Zapora ni dejavna: glavno mesto ni dosegljivo
 Connessione rifiutata: {0}	Povezava zavrnjena: {0}
 hello mancante	manjka hello
-il nome {0} è già usato dalla postazione principale: {1}	ime {0} že uporablja glavno mesto: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Različno tekmovanje: glavno mesto je na {0}, {1} na {2}
-Versione del protocollo diversa ({0} invece di {1})	Različna različica protokola ({0} namesto {1})
-il nome {0} è già usato da un altro PC collegato: {1}	ime {0} že uporablja drug povezan PC: {1}
-Rifiutata la connessione di {0}: {1}	Povezava od {0} zavrnjena: {1}
 {0} collegato{1}	{0} povezano{1}
 {0} scollegato	{0} odklopljen
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	spremenite ga v Nastavitve › Omrežje › Ime delovnega mesta (na vsakem PC drugačno)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, vendar s staro različico, ki ne izmenjuje QTC: posodobite jo
 Connessione al master {0}:{1}...	Povezovanje z glavnim mestom {0}:{1}...
 Master non raggiungibile: {0}	Glavno mesto ni dosegljivo: {0}
+Collegamento rifiutato: {0}	Povezava zavrnjena: {0}
 {0} fra {1} s	{0} čez {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Povezava zavrnjena: {0}. Nov poskus
 Riconnessione	Ponovna povezava
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	menjave porabljene: prosto ob {0}
 {0} libera alle {1}	{0} prosto ob {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log ni nastavljen (e-pošta, geslo, klicni znak, ključ API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log je zavrnil dostop: {0} — pošiljanje ustavljeno, preverite e-pošto, geslo, klicni znak in ključ API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log ne sprejme zveze z {0}: {1}. Druge se pošiljajo naprej
 Non connesso	Ni povezano
 Connessione a {0}:{1}...	Povezovanje z {0}:{1}...
+{0} non risponde	{0} ne odgovarja
 Connesso a {0}:{1}	Povezano z {0}:{1}
 Connessione chiusa dal server	Strežnik je zaprl povezavo
+{0} non manda più niente da {1} minuti: mi ricollego	{0} že {1} minut ne pošilja ničesar: znova se povezujem
 Errore: {0}	Napaka: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked zdaj | pse sked {FREQ} {MODE} now?\nSked čez 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nKličem vas | calling you now {FREQ} {MODE}\nKličite vi | ok, you call first\nPočakajte | QRX 5 min pse\nNe slišim | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nHvala | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Najprej izberite postajo na seznamu uporabnikov
@@ -4055,7 +4211,9 @@ avvio	zagon
 servizio	servis
 accordo ATU	uglaševanje ATU
 menu impostazioni	meni nastavitev
+spegnimento	izklapljanje
 trama ACOM troppo lunga	okvir ACOM je predolg
+cambio banda non riuscito{0}	menjava pasu ni uspela{0}
 riavvio del watchdog	ponovni zagon watchdoga
 corrente dei finali troppo alta	tok končnih tranzistorjev previsok
 temperatura troppo alta (si azzera raffreddandosi)	temperatura previsoka (izbriše se z ohlajanjem)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	čezmerno vhodno krmiljenje
 temperatura eccessiva	čezmerna temperatura
 avviso sconosciuto '{0}'	neznano opozorilo '{0}'
 allarme sconosciuto '{0}'	neznan alarm '{0}'
-livello di potenza: L, M o H	stopnja moči: L, M ali H
-l'Expert non è passato al livello {0}	Expert ni preklopil na stopnjo {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert nima ukaza za brisanje alarmov
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert ne odgovarja (izklopljen, napačna vrata ali kabel, odprt KTerm?)
 RX somma di controllo errata, scartato	RX napačna kontrolna vsota, zavrženo
 nessun ACK per il tasto 0x{0}	ni ACK za tipko 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert ne odgovarja več ({1} zahtev brez odgovora)
 banda non gestita dall'Expert: {0}	pas, ki ga Expert ne podpira: {0}
+cambio banda superato da un altro comando	menjavo pasu je prehitel drug ukaz
+cambio banda fermato dalla trasmissione	menjavo pasu je ustavilo oddajanje
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert ni preklopil na {0} m (pas morda ni omogočen ali ga upravlja CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert ni preklopil na {0} m (pas morda ni omogočen ali ga vodi CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	na Taurusu 1.0K ta ukaz ni potrjen: uporabite ploščo ojačevalnika
+solo in ricezione	samo med sprejemom
+TUNE solo in STBY	TUNE samo v STBY
+l'Expert non risponde: comando non mandato	Expert ne odgovarja: ukaz ni poslan
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Ne ponavljam: poglejte njegov zaslon
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert je prejel tipko, a se stanje ni spremenilo
+l'Expert non ha confermato il tasto	Expert ni potrdil tipke
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert ni potrdil tipke. Ne ponavljam: poglejte njegov zaslon
+livello di potenza: L, M o H	stopnja moči: L, M ali H
+l'Expert non è passato al livello {0}	Expert ni preklopil na stopnjo {0}
+Luce del display: l'Expert non ha confermato il tasto	Osvetlitev zaslona: Expert ni potrdil tipke
+serve il cavo USB: per rete non si può accendere	potreben je kabel USB: prek omrežja vklop ni mogoč
+il Taurus 1.0K non si accende dal programma	Taurusa 1.0K ni mogoče vklopiti iz programa
+la porta è usata anche da un'altra funzione del programma	ista vrata uporablja tudi druga funkcija programa
+accensione già in corso	vklop že poteka
+l'Expert risponde già: è acceso	Expert že odgovarja: je vklopljen
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	vklop: DTR gor, dol, RTS gor {0} ms, DTR gor z RTS dol
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impulz poslan, vendar Expert ne odgovarja: poglejte, ali se je vklopil. Sam ga ne ponovim
 {0}: apertura	{0}: odpiranje
 {0}: lettura parametri	{0}: branje parametrov
 {0}: attivazione ricezione	{0}: vklop sprejema
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	povezano z {0} na {1}
 {0}: scopio in rete non ancora disponibile	{0}: omrežni spektroskop še ni na voljo
 scopio di {0} (CI-V {1}h) sul flusso di rete	spektroskop {0} (CI-V {1}h) v omrežnem toku
 collegamento perso (nessuna risposta da {0} da {1} s)	povezava izgubljena ({0} ne odgovarja {1} s)
-{0} non risponde	{0} ne odgovarja
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; nov poskus v kratkem
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: ni povezano, zavrženih {0} bajtov
 solo ricezione	samo sprejem
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	na radiu mora biti spe
 sulla radio lo spettro dev'essere acceso	na radiu mora biti spekter vklopljen
 ; servono 115200 baud)	; potrebnih je 115200 baud)
 scegli DTR o RTS per il CW	izberite DTR ali RTS za CW
+{0} non è aperta	{0} ni odprt
 questa radio o questa versione di Hamlib non inviano CW via CAT	ta radio ali ta različica Hamlib ne pošilja CW prek CAT
 scegli DTR o RTS per l'FSK	izberite DTR ali RTS za FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	ta vrata ne podpirajo 1,5 stop bita: uporabita se 2 stop bita
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} ne obstaja: napačna številka vrat ali odklopljen kabel
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: pretvornik ne sprejme {1} baud s 5 biti ({2}). Uporabite FSK na DTR/RTS ali pretvornik FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} že uporablja drug program ali manjka dovoljenje (skupina dialout v Linuxu)
 {0}: apertura non riuscita	{0}: odpiranje ni uspelo
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	za PTT na DTR/RTS so potrebna vrata
 per il PTT via CAT serve la radio	za PTT prek CAT je potreben radio
 PTT su {0} di {1}	PTT na {0} od {1}
 radio non collegata	radio ni povezan
-{0} non è aperta	{0} ni odprt
 la radio non ha risposto al comando	radio ni odgovoril na ukaz
+il programma non risponde e stava trasmettendo	program se ne odziva, medtem ko je oddajal
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	program se je sesul ali je bil prisilno zaprt med oddajanjem
+il programma risponde di nuovo	program se spet odziva
+{0}: ricezione	{0}: sprejem
+{0}: rinuncio	{0}: opuščam
+la radio non risponde	radio ne odgovarja
 WinKeyer {0} su {1}	WinKeyer {0} na {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer na {0} ne odgovarja (preverite vrata, kabel in napajanje; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer na {0} ni odgovoril na odpiranje (host open)
 WinKeyer non pronto	WinKeyer ni pripravljen
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: dovoljenje zavrnjeno. V Linuxu dodajte uporabnika v skupino dialout (sudo usermod -aG dialout $USER) in se znova prijavite; ali pa vrata uporablja drug program
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} že uporablja drug program (drug dnevnik, Omni-Rig, WSJT-X, fldigi…): zaprite ga ali prepustite vrata YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} ne obstaja: napačna številka vrat ali odklopljen kabel
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: pretvornik ne podpira nastavitev ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} ne odgovarja (napačen naslov ali vrata, naprava izklopljena ali vrata TCP niso dejavna)
 {0}: collegamento chiuso dall'altra parte	{0}: povezavo je zaprla druga stran
@@ -4408,6 +4590,7 @@ porta non indicata	vrata niso navedena
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} je že odprla druga funkcija YA-CONTEST z {1}: za uporabo tudi tukaj so potrebne enake nastavitve (zdaj {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: ta vrata nimajo linij DTR/RTS (omrežna povezava)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: linija {1} se že uporablja za {2}, ni je mogoče uporabiti še za {3}
+porta caduta	povezava z vrati je prekinjena
 {0}: scrittura non riuscita ({1})	{0}: pisanje ni uspelo ({1})
 {0}: lettura non riuscita ({1})	{0}: branje ni uspelo ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	pri deljenih vratih mora biti PTT Hamlib RIG ali NONE: DTR in RTS upravlja YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: »{0}« ni izveden (RPRT {1})
 rigctld: frequenza non leggibile	rigctld: frekvence ni mogoče prebrati
 nessuna risposta	ni odgovora
 il controllore non accetta la velocità: rampa non usata	krmilnik ne sprejme hitrosti: rampa ni uporabljena
+{0}: porta persa	{0}: vrata izgubljena
 il controllore GS-232 non risponde	krmilnik GS-232 ne odgovarja
 risposta GS-232 non valida: {0}	odgovor GS-232 ni veljaven: {0}
 il controllore SPID non risponde	krmilnik SPID ne odgovarja
 il controllore EasyComm non risponde	krmilnik EasyComm ne odgovarja
 risposta EasyComm non valida: {0}	odgovor EasyComm ni veljaven: {0}
+EasyComm I non ha il comando di STOP	EasyComm I nima ukaza STOP
 il controllore Prosistel segnala un errore{0}	krmilnik Prosistel javlja napako{0}
  (codice {0})	 (koda {0})
 Prosistel su {0}	Prosistel na {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld ne odgovarja na {0}:{1}
 rotctld ha chiuso il collegamento	rotctld je zaprl povezavo
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	vrata UDP {0} so zasedena: položaj rotatorja se ne bo bral ({1})
 invio UDP al programma dei rotori non riuscito: {0}	pošiljanje UDP programu za rotatorje ni uspelo: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: ukaz ni bil poslan v 2 sekundah
 RX nessuna risposta in {0} ms	RX ni odgovora v {0} ms
 RX (senza terminatore) {0}	RX (brez zaključka) {0}
 RX incompleta	RX nepopoln
 {0}° è fuori dalla corsa	{0}° je zunaj hoda
 {0}° è dentro un settore vietato{1}	{0}° je v prepovedanem sektorju{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	na poti do {0}° bi morala antena skozi prepovedani sektor{1}
+STOP non arrivato: {0}	STOP ni prispel: {0}
+il controllore non risponde	krmilnik ne odgovarja
+gira ancora dopo lo STOP	po ukazu STOP se še vrti
 porta AUX 0…9	vrata AUX 0…9
 valore AUX 0…255	vrednost AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP upravlja radio 1 ali radio 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	samo klasični TIFF (ne BigTIFF)
 atteso float32	pričakovan float32
 georeferenziazione assente	manjka georeferenca
+immagine del terreno incompleta	nepopolna slika terena
 compressione non gestita: {0}	nepodprto stiskanje: {0}
 DEM: scarico {0}	DEM: prenašanje {0}
 DEM pronto	DEM pripravljen
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} območij ni prenesenih, nov poskus čez nekaj minut
+scaricamento interrotto	prenos prekinjen
+la linea non risponde	povezava se ne odziva
+Sicuro? Cancella {0}	Zares? Izbriši {0}
+Svuota ({0})	Izprazni ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Z diska odstrani preneseni teren Copernicus. Če je prenašanje vklopljeno, se potrebna območja prenesejo znova.
 ON4KST: collegato	ON4KST: povezano
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: odklopljeno, nov poskus čez {0} s
 Bande WARC	Pasovi WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	dostop zavrnjen
 password errata	napačno geslo
 ON4KST: accesso come {0}	ON4KST: prijava kot {0}
 ON4KST: password errata	ON4KST: napačno geslo
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Modul VHF s temi nastavitvami je že odprt: uporabite tega. Če ga ne vidite, ga poiščite med odprtimi okni ali ga zaprite in poskusite znova.
 YA-CONTEST non è avviato	YA-CONTEST ni zagnan
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Modul VHF deluje skupaj z glavnim programom: od njega dobi dnevnik, pas in postajo, ki jo iščete. Najprej zaženite YA-CONTEST (z dejavno »Povezava modula VHF« v omrežnih nastavitvah), nato znova odprite ta modul.
 Sked (dalla chat ON4KST e a mano)	Skedi (iz klepeta ON4KST in ročno)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	že narejena na tem pasu
 da collegare	še nenarejena
  · quadrato nuovo	 · nov kvadrat
 Quadrati nuovi in questa direzione ({0}): {1}	Novi kvadrati v tej smeri ({0}): {1}
+Mappa tropo	Karta tropo
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Barvna napoved tropo iz modela GFS in iskanje kanalov proti sosednjim državam, v ločenem oknu
+Manca il locatore della stazione in YA-CONTEST	V YA-CONTEST manjka lokator postaje
+{0} — dati insufficienti per cercare i condotti	{0} — premalo podatkov za iskanje kanalov
+Scaricamento dei dati tropo spento nelle impostazioni	Prenašanje podatkov tropo je v nastavitvah izklopljeno
+Verifica annullata	Preverjanje preklicano
+Verifica dei condotti non riuscita: {0}	Preverjanje kanalov ni uspelo: {0}
+Verifica di nuovo	Preveri znova
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — karta tropo (napoved GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Znova izračuna kanale; še veljavni podatki se ne prenašajo znova
+debole	šibko
+discreto	zmerno
+buono	dobro
+forte	močno
+molto forte	zelo močno
+condotto probabile	verjeten kanal
+condotto possibile	možen kanal
+Cerco i condotti…	Iščem kanale…
+Nessuna verifica dei condotti	Kanali niso preverjeni
+Gira a {0}°	Zavrti na {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Kanali preverjeni ob {0} UTC, naslednjih {1} ur · GFS ob {2} UTC ({3}) · antena {4} m nad morjem{5}
+ (suolo del modello)	 (tla po modelu)
+ · senza climatologia ITU-R P.453	 · brez klimatologije ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Napoved na celicah mreže po približno 100 km: pove, kje poskusiti, zveze ne zagotavlja.
 Calcola	Izračunaj
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Roji: {0}. Maksimum je izračunan iz Sončeve dolžine; ure in stran radianta po poenostavljenem modelu (radiant nad obzorjem, bolje na srednji višini in ob strani poti).
 Corrispondente:	Korespondent:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Luna iz {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	iz {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler mojega odmeva {0} Hz
 con {0} {1} Hz	z {0} {1} Hz
-Mostra	Prikaži
 ultimi QSO	zadnje zveze
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Po vsaki zvezi se tu pokažejo višji pasovi tekmovanja s to postajo.
 Invia in chat e crea gli sked	Pošlji v klepet in ustvari skede
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Naslednja smer: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} v klepetu ali na clustru, še {1} znanih{2}
  · {0}° di rotazione	 · {0}° vrtenja
  · nessun rotore: gira a mano	 · ni rotatorja: obrnite ročno
-Gira a {0}°	Zavrti na {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} za delati · {1} km
 nessuno adesso · {0} note	trenutno nihče · {0} znanih
@@ -4776,7 +4995,10 @@ Puntamento	Usmerjanje
 Nel fascio	V snopu
 Multibanda	Več pasov
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Tudi postaje iz zbirk lokatorjev (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Prenašaj karte tropo Hepburn in F5LEN (vsakih 6 ur, kot LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Prenašaj podatke tropo: profile GFS ter karte Hepburn in F5LEN (največ vsakih 6 ur)
+Pulsante «Mappa tropo» in alto nella finestra	Gumb »Karta tropo« na vrhu okna
+Aprendo la mappa tropo cerca da solo i condotti	Ob odprtju karte tropo samodejno poišči kanale
+vuoto = dal terreno scaricato o dal modello	prazno = iz prenesenega terena ali iz modela
 Hepburn Europa	Hepburn Evropa
 Hepburn Europa NO	Hepburn SZ Evropa
 Hepburn Europa E	Hepburn V Evropa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Največja razdalja (km)
 Strumenti VHF: previsione tropo	Orodja VHF: napoved tropo
 Indice	Indeks
+Quota del terreno (m sul mare)	Nadmorska višina terena (m)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Karte so delo Williama Hepburna (dxinfocentre.com) in F5LEN (tropo.f5len.org); jedro, ki jih bere, je iz LIVETROPOVHF avtorja IC8TEM. Če navedete mapo nameščenega LIVETROPOVHF in so v njej novejše karte, modul uporabi te in ničesar ne prenaša.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	»lastna (GFS)« je lastna napoved LIVETROPOVHF, izračunana tukaj iz profilov modela GFS: če jo izberete, modul z NOMADS (NOAA) prenese približno 1000 km okoli vašega velikega kvadrata ob vsakem novem zagonu modela (4 na dan, približno minuto in pol).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	»lastna (GFS)« je lastna napoved LIVETROPOVHF, izračunana tukaj iz profilov modela GFS. Uporablja se tudi za karto tropo in iskanje kanalov. Modul z NOMADS (NOAA) prenese profile za približno 1000 km okoli vašega velikega kvadrata ob vsakem novem zagonu modela (4 na dan, približno minuto in pol).
 Strumenti VHF: multibanda	Orodja VHF: več pasov
 Messaggio di QSY	Sporočilo QSY
 Frequenze di QSY	Frekvence QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked čez (minut)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	V sporočilu: {freq} = frekvenca v MHz, {call} = klicni znak, {band} = pas.
 Strumenti VHF: EME	Orodja VHF: EME
 Elevazione minima Luna (°)	Najmanjša višina Lune (°)
+probabile	verjeten
+possibile	možen
+dati insufficienti	premalo podatkov
+mancano i profili del modello in quella zona	za to območje manjkajo profili modela
+nessuno strato che faccia da condotto	ni plasti, ki bi delovala kot kanal
+il condotto si ferma troppo presto	kanal se konča prekmalu
+il condotto è troppo lontano dalla quota dell'antenna	kanal je predaleč od višine antene
+il condotto copre solo una parte della tratta	kanal pokriva samo del poti
+antenna fuori dal condotto: il segnale entra a fatica	antena je zunaj kanala: signal težko vstopi
+il corrispondente resta fuori dal condotto	korespondent je zunaj kanala
+vento, mare caldo o temporali possono romperlo	veter, toplo morje ali nevihte ga lahko porušijo
+strato sottile per questa banda	tanka plast za ta pas
+strato stimato senza la climatologia ITU-R P.453	plast ocenjena brez klimatologije ITU-R P.453
+dati insufficienti: {0}	premalo podatkov: {0}
+nessun condotto a {0} MHz: {1}	ni kanala na {0} MHz: {1}
+l'antenna è dentro	antena je v njem
+l'antenna è sotto di {0} m	antena je {0} m pod njim
+l'antenna è sopra di {0} m	antena je {0} m nad njim
+condotto {0} fra {1} sul mare · {2} · {3}	{0} kanal med {1} nad morjem · {2} · {3}
+Zona della stazione: {0}	Območje postaje: {0}
 risposta troppo grande	odgovor je prevelik
 NOMADS: risposta {0}, attendo 30 s	NOMADS: odgovor {0}, čakam 30 s
 NOMADS non risponde	NOMADS se ne odziva
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	prejeti podatki ne vsebujejo velja
 Previsione propria: interrotta	Lastna napoved: prekinjena
 Previsione propria non riuscita: {0}	Lastna napoved ni uspela: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Lastna napoved: GFS ob {0} UTC iz {1}, {2} točk, izračunana ob {3} UTC
+griglia salvata rovinata	shranjena mreža je poškodovana
 Indice tropo: nessun dato	Indeks tropo: ni podatkov
 taratura assente	manjka umeritev
+{0} {1}: nessuna mappa in elenco	{0} {1}: na seznamu ni nobene karte
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: prebranih {3} kart
-Indice tropo: {0} mappe scaricate alle {1} UTC	Indeks tropo: {0} kart, prenesenih ob {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Indeks tropo: {0} kart, prenesenih ob {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} ohranjenih od prej (nepopoln prenos)
 Indice tropo: nessuna mappa letta{0}	Indeks tropo: nobena karta ni prebrana{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indeks tropo: {0} kart (prenesene ob {1} UTC)
 Indice tropo salvato non leggibile: {0}	Shranjeni indeks tropo ni berljiv: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indeks tropo: {0} kart (prenesene ob {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Indeks tropo: {0} kart iz LIVETROPOVHF (prenesene ob {1} UTC)
 Italia	Italija
 Sardegna	Sardinija
@@ -4861,8 +5107,6 @@ Libia	Libija
 nessun dato	ni podatkov
 normale	običajno
 miglioramento	izboljšanje
-forte	močno
-molto forte	zelo močno
 condotto	kanal
 cornice non trovata	okvir ni najden
 estremi lat/lon della regione da inserire	vnesti je treba meje regije (lat/lon)
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Zapri panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Vir spremenjen v YA-CONTEST: znova odpiram panadapter…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST ne odgovarja na zahtevo za SDR (stara različica glavnega programa?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapter je v ločenem oknu (zaprite ga, da se vrne sem).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Povezava z YA-CONTEST je prekinjena: pritisnite »Odpri panadapter«, da ga tu znova odprete
 Impostazioni del modulo VHF	Nastavitve modula VHF
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Postaje, ki napišejo frekvenco, se prikažejo na panadapterju; že narejene se premaknejo na band map. Izklopljeno: besedilo klepeta ne premakne ničesar.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, vrata 23000 (kot NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Letala: drugi viri
 Chiave airplanes.live	Ključ airplanes.live
 Richiesta ogni (s)	Zahteva vsakih (s)
 Calcolo interno	Notranji izračun
+Terreno sul disco	Teren na disku
 Fattore k	Faktor k
 Corridoio (km)	Koridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Teren: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Daj v polje (YA-CONTEST)
 Testo AS in chat	Besedilo AS v klepet
 Mostra in AirScout	Prikaži v AirScoutu
 Scollega ON4KST	Odklopi ON4KST
+Collegamento con YA-CONTEST ripreso	Povezava z YA-CONTEST je obnovljena
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST se je zaprl (ali ne odgovarja): modul VHF se zapira.
 ON4KST: scollegato	ON4KST: odklopljeno
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: vpišite klicni znak in geslo v Nastavitve
@@ -5150,3 +5397,4 @@ Anno	Leto
 Classe	Razred
 Stazione bonus	Bonus postaja
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	koda sekcije ARI, 3 znaki (npr. T01)

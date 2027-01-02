@@ -38,9 +38,9 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64비트 | 같은 패키지의 설치 프로그램 |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32비트 | Hamlib 포함, DeepCW 포함 |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib 포함, DeepCW 포함 |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 이상, 32비트 | .NET 6, Hamlib 포함, **DeepCW 없음** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 이상 | 같은 패키지의 설치 프로그램 |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 이상, 64비트 | .NET 6, Hamlib 포함, **DeepCW 없음** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 이상, 32비트 | .NET 6, Hamlib 포함, **DeepCW 없음**. 인터넷 연결은 TLS 1.2를 사용: Windows 7에서는 시험하지 않음 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 이상 | 같은 패키지의 설치 프로그램. 인터넷 연결은 TLS 1.2를 사용: Windows 7에서는 시험하지 않음 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 이상, 64비트 | .NET 6, Hamlib 포함, **DeepCW 없음**. 인터넷 연결은 TLS 1.2를 사용: Windows 7에서는 시험하지 않음 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64비트 | Hamlib은 `libhamlib4` 패키지에서 |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib은 `libhamlib4` 패키지에서 |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib은 `libhamlib4` 패키지에서, **DeepCW 없음** |
@@ -77,6 +77,9 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 | 파일 또는 폴더 | 내용 |
 |---|---|
 | `impostazioni.json` | 모든 설정 |
+| `impostazioni.buona.json` | 마지막으로 정상 시작했을 때 만든 설정 사본: 설정 파일이 손상되면 자동으로 쓰임 |
+| `impostazioni.illeggibile-DATA.json` | 따로 보관한 손상된 파일 |
+| `edi-scritti.json` | 직접 고친 EDI 파일을 알아보는 데 쓰임 |
 | `log` | 로그(`.yalog`)와 그날의 디코딩 텍스트(`decodifica_AAAAMMGG.txt`) |
 | `dati` | 데이터베이스: Master.dta, MASTER.SCP, 콜 히스토리, CALL3, VHF 파일 |
 | `voce` | 조합 음성용으로 녹음한 문자와 숫자 |
@@ -100,18 +103,20 @@ YA-CONTEST("Yet Another CONTEST logger")는 IC8TEM이 만든 HF·VHF 아마추�
 
 ### 데이터베이스 업데이트
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**는 country-files.com(AD1C)에서 `cty.dat`를, supercheckpartial.com에서 `MASTER.SCP`를 내려받습니다. 파일은 프로필에 저장되고, 프로그램이 곧바로 다시 읽어 콘테스트를 다시 열기 때문에 엔티티와 점수가 재계산됩니다. 무엇이 업데이트되었는지는 아래쪽 막대의 메시지로 알려 줍니다. 직접 고친 국가(«… è di…»(…의 국가는…))는 그대로 남습니다.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**는 country-files.com(AD1C)에서 `cty.dat`를, supercheckpartial.com에서 `MASTER.SCP`를 내려받습니다. 파일은 프로필에 저장되고, 프로그램이 콘테스트 중에도 곧바로 다시 읽습니다: 엔티티와 점수는 재계산되고, 열린 로그는 실행 취소 기록까지 그대로 남습니다. 무엇이 업데이트되었는지는 아래쪽 막대의 메시지로 알려 줍니다. 직접 고친 국가(«… è di…»(…의 국가는…))는 그대로 남습니다.
 
-**프로그램 업데이트.** 시작할 때마다(15초 후) 그리고 그 뒤 6시간마다 YA-CONTEST는 GitHub에서 더 새로운 버전이 있는지 확인합니다. 기본적으로 모든 일을 스스로 하며 **콘테스트 중에는 절대 하지 않습니다**: 새 버전을 백그라운드에서 내려받고, 파일이 게시된 것과 같은지(GitHub가 공개한 SHA-256) 확인한 뒤, 아래쪽 문구로 알리고 **프로그램을 닫을 때** 설치합니다. 다음에는 이미 업데이트된 상태로 열립니다. 열려 있는 로그의 콘테스트가 진행 중이거나 마지막 QSO가 한 시간이 안 되었으면 아무것도 설치하지 않고 다음번 닫을 때까지 기다립니다. PC를 끄는 중일 때도 마찬가지입니다. 같은 폴더의 다른 YA-CONTEST나 직접 연 VHF 모듈이 열려 있으면 업데이트는 다음번 닫을 때까지 기다립니다: 이때는 프로그램보다 모듈을 먼저 닫으십시오. 프로그램이 연 모듈은 저절로 닫힙니다. 로그, 설정, 포터블 프로필은 그대로 남습니다. 같은 선택 항목이 **Impostazioni › Rete… › Aggiornamento automatico**(설정 › 네트워크… › 자동 업데이트)에도 있으며, 설치 유형과 마지막 확인 날짜가 함께 나옵니다. 업데이트 방식은 설치한 방법에 따라 다릅니다:
+**프로그램 업데이트.** 시작할 때마다(15초 후) 그리고 그 뒤 6시간마다 YA-CONTEST는 GitHub에서 더 새로운 버전이 있는지 확인합니다. 기본적으로 모든 일을 스스로 하며 **콘테스트 중에는 절대 하지 않습니다**: 콘테스트 중에는 아무것도 찾거나 내려받지 않고 끝날 때까지 기다립니다(**Controlla adesso**(지금 확인)는 언제나 됩니다). 그다음 새 버전을 백그라운드에서 내려받고, 파일이 게시된 것과 같은지(GitHub가 공개한 SHA-256) 확인한 뒤, 아래쪽 문구로 알리고 **프로그램을 닫을 때** 설치합니다. 다음에는 이미 업데이트된 상태로 열립니다. 열려 있는 로그의 콘테스트가 진행 중이거나 마지막 QSO가 한 시간이 안 되었으면 아무것도 설치하지 않고 다음번 닫을 때까지 기다립니다. PC를 끄는 중일 때도 마찬가지입니다. 같은 폴더의 다른 YA-CONTEST나 직접 연 VHF 모듈이 열려 있으면 업데이트는 다음번 닫을 때까지 기다립니다: 이때는 프로그램보다 모듈을 먼저 닫으십시오. 프로그램이 연 모듈은 저절로 닫힙니다. 로그, 설정, 포터블 프로필은 그대로 남습니다. 같은 선택 항목이 **Impostazioni › Rete… › Aggiornamento automatico**(설정 › 네트워크… › 자동 업데이트)에도 있으며, 설치 유형과 마지막 확인 날짜가 함께 나옵니다. 업데이트 방식은 설치한 방법에 따라 다릅니다:
 
 | 설치 | 업데이트 방식 |
 |---|---|
 | Windows 설치 파일 | 닫을 때 새 설치 파일이 조용히 실행됩니다(모든 사용자용으로 설치했다면 Windows가 관리자 권한을 요청합니다). |
-| Linux .deb 패키지 | 시스템의 나머지와 마찬가지로 apt로: 패키지가 서명된 YA-CONTEST 저장소를 스스로 추가하므로 **소프트웨어 업데이트** 또는 `sudo apt update && sudo apt upgrade`로 받습니다. 시스템에 자동 업데이트(unattended-upgrades)가 있으면 저절로 설치되기도 합니다. 그 밖에 프로그램도 직접 합니다: 새 패키지를 내려받아 닫을 때 설치하며, 비밀번호는 시스템이 묻습니다. apt가 이미 업데이트했으면 아무것도 묻지 않습니다. |
+| Linux .deb 패키지 | 시스템의 나머지와 마찬가지로 apt로: 패키지가 서명된 YA-CONTEST 저장소를 스스로 추가하므로 **소프트웨어 업데이트** 또는 `sudo apt update && sudo apt upgrade`로 받습니다. 시스템의 자동 업데이트(unattended-upgrades)는 이 패키지를 건드리지 않으므로 콘테스트 도중에 바뀌는 일이 없습니다. 그 밖에 프로그램도 직접 합니다: 새 패키지를 내려받아 닫을 때 설치하며, 비밀번호는 시스템이 묻습니다. apt가 이미 업데이트했으면 아무것도 묻지 않습니다. |
 | Linux: `.rpm`, Arch, Slackware | 프로그램이 새 패키지를 내려받아 닫을 때 설치합니다. 비밀번호는 시스템이 묻습니다. |
-| 포터블 폴더(Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | 닫을 때 새 버전이 이전 버전을 대신합니다: 사용자 파일(프로필, portable.txt, 로그)은 건드리지 않습니다. 문제가 생기면 이전 버전으로 저절로 돌아갑니다. 폴더에 쓰기 권한이 있어야 하며, 없으면 릴리스 페이지가 열립니다. |
+| 포터블 폴더(Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | 닫을 때 새 버전이 이전 버전을 대신합니다: 사용자 파일(프로필, portable.txt, 로그)은 건드리지 않습니다. 문제가 생기면 이전 버전으로 저절로 돌아갑니다. `.AppImage`와 `YA-CONTEST.app`에서는 새 버전이 열릴 때까지 이전 버전이 이름 끝에 `.vecchio`가 붙은 채 옆에 남습니다: 새 버전이 시작되지 않으면 새 버전을 지우고 이전 버전의 이름에서 `.vecchio`를 빼십시오. 폴더에 쓰기 권한이 있어야 하며, 없으면 릴리스 페이지가 열립니다. |
 
-**폴더 업데이트가 중단되면**(정전, 백신), 다음에 처음 시작할 때 YA-CONTEST가 이전 버전을 되돌려 놓고 다시 열리며 그 사실을 알려 줍니다. 그래도 열리지 않으면 프로그램 폴더에 `RIPRISTINA-YA-CONTEST.cmd`(Linux와 Mac에서는 `ripristina-ya-contest.sh`)가 있습니다: 더블 클릭하면 이전 버전으로 돌아갑니다. 이 파일은 새 버전이 제대로 열릴 때까지만 있습니다.
+**걸리는 시간.** 파일 교체는 대개 몇 초면 끝나지만, 느리거나 바쁜 PC에서는 2분쯤 걸릴 수 있습니다. 그동안 YA-CONTEST를 더블 클릭하면 바로 열리지 않습니다: 끝날 때까지 기다렸다가 저절로 한 번만 열립니다.
+
+**업데이트가 중단되면**(정전, 백신), 폴더 방식이든 Windows 설치 프로그램 방식이든 다음에 처음 시작할 때 YA-CONTEST가 이전 버전을 되돌려 놓고 다시 열리며 그 사실을 알려 줍니다. 그래도 열리지 않으면 프로그램 폴더에 `RIPRISTINA-YA-CONTEST.cmd`(Linux와 Mac에서는 `ripristina-ya-contest.sh`)가 있습니다: 더블 클릭하면 이전 버전으로 돌아갑니다. 이 파일은 새 버전이 제대로 열릴 때까지만 있습니다. 설치 프로그램으로 설치했다면 다음에 처음 로그인할 때 Windows가 스스로 이전 버전을 되돌려 놓기도 합니다. 모든 사용자용으로 설치했으면 관리자 권한을 요청할 수 있습니다.
 
 > ℹ 참고: Windows 경로에 악센트 문자가 있으면(예: 사용자 «Nicolò») 0.9.9까지는 자동 업데이트가 설치되지 않았습니다: 이번 버전은 직접 내려받으십시오. 그다음 버전부터는 저절로 받습니다.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-또는 릴리스 페이지에서 `ya-contest_<versione>_amd64.deb`를 내려받아 `sudo apt install ./ya-contest_<versione>_amd64.deb`로 설치합니다: 저장소는 저절로 추가됩니다. 명령은 `ya-contest`와 `ya-contest-vhf`이고, 두 항목은 애플리케이션 메뉴(아마추어 무선)에 있습니다. 모두 지우려면: `sudo apt purge ya-contest`.
+또는 릴리스 페이지에서 `ya-contest_<versione>_amd64.deb`를 내려받아 `sudo apt install ./ya-contest_<versione>_amd64.deb`로 설치합니다: 저장소는 처음 한 번 저절로 추가되며, 나중에 지우면 다시 추가되지 않습니다. 명령은 `ya-contest`와 `ya-contest-vhf`이고, 두 항목은 애플리케이션 메뉴(아마추어 무선)에 있습니다. 모두 지우려면: `sudo apt purge ya-contest`.
 
-**포함된 데이터베이스.** 패키지에는 이미 `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv`(VHF 로케이터), `vhfdb_eme_ghz.txt`(EME 및 GHz)가 프로그램의 `data/db` 폴더에 들어 있어 체크 파셜, N+1, 로케이터가 바로 동작합니다. 프로필의 `dati` 폴더에 같은 이름의 파일이 있으면 포함된 파일 대신 쓰입니다. 처음 시작할 때와 그 뒤 7일마다 프로그램이 최신 `cty.dat`과 `MASTER.SCP`를 스스로 내려받습니다(조용히 받으며, 새것이 있을 때만 메시지가 나타남). IARU 로봇의 VHF 로케이터는 사이트가 프로그램의 다운로드를 허용하지 않아 자동으로 받지 않습니다. `dati` 폴더에 새 파일을 넣을 때까지 포함된 사본이 쓰입니다. 체크 파셜이 데이터베이스를 하나도 찾지 못하면 패널에 해결 방법과 함께 경고가 나타납니다.
+**포함된 데이터베이스.** 패키지에는 이미 `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv`(VHF 로케이터), `vhfdb_eme_ghz.txt`(EME 및 GHz)가 프로그램의 `data/db` 폴더에 들어 있어 체크 파셜, N+1, 로케이터가 바로 동작합니다. `vhf.csv`와 `MasterVHF.dta`는 IARU 제1지역의 유럽 VHF 콘테스트 데이터베이스에서 가져온 것입니다. 프로필의 `dati` 폴더에 같은 이름의 파일이 있으면 포함된 파일 대신 쓰입니다. 처음 시작할 때와 그 뒤 7일마다 프로그램이 최신 `cty.dat`과 `MASTER.SCP`를 스스로 내려받습니다(조용히 받으며, 새것이 있을 때만 메시지가 나타남). IARU 로봇의 VHF 로케이터는 사이트가 프로그램의 다운로드를 허용하지 않아 자동으로 받지 않습니다. `dati` 폴더에 새 파일을 넣을 때까지 포함된 사본이 쓰입니다. 체크 파셜이 데이터베이스를 하나도 찾지 못하면 패널에 해결 방법과 함께 경고가 나타납니다.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…**(설정 › 데이터베이스 › 데이터베이스 폴더 열기…)는 `dati` 폴더를 엽니다. 다음 파일을 직접 복사해 넣을 수 있습니다:
 
@@ -280,7 +285,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Visualizza › Mappa 
 
 **File › Nuovo contest…**(파일 › 새 콘테스트…)는 콘테스트 목록을 엽니다. **Cerca**(검색) 입력란에 이름이나 Cabrillo 코드의 일부를 입력합니다. 목록은 콘테스트당 한 줄인 표입니다: **Data**(날짜, 다음에 열리는 날), **Contest**(콘테스트), **Cabrillo / titolo EDI**(Cabrillo / EDI 제목, 로그 파일에 쓰이는 이름), **Modi**(모드), **Bande**(밴드), **Ore**(시간). 열 제목을 클릭하면 정렬되고, 한 번 더 클릭하면 역순이 됩니다. 기본값은 오늘부터의 날짜순이며, 고른 정렬은 저장됩니다. 보통 글씨로 쓰인 날짜는 공표된 날짜입니다. **≈**는 콘테스트 규칙(예: «3월의 두 번째 온전한 주말»)으로 계산한 날짜라는 뜻으로, 확인이 필요합니다. 기울임꼴은 열리는 달만 알려진 콘테스트(«giorno da fissare»(날짜 미정))와, 맨 아래에 놓이는, 이미 지난 대회만 알려진 콘테스트입니다. 줄 위에 마우스를 멈추면 규정 본문이 나타납니다. 오른쪽에서 범위(**Tutti**(전체), **HF**, **VHF / UHF / SHF**)와 날짜(**Tutte le date**(모든 날짜), **Solo date accertate**(확정된 날짜만), **Prossimi 30 giorni**(앞으로 30일))를 고릅니다. 다른 나라 국에만 허용된 콘테스트나 내 나라에서는 점수를 얻을 수 없는 콘테스트는 **회색**으로 보이며 이름 옆에 이유가 붙습니다(예: «in classifica solo stazioni in Germania»(순위는 독일 국만), «da fuori W/VE non si fanno punti»(W/VE 밖에서는 점수 없음)). 나라는 **Stazione**(국)의 콜사인으로 정합니다. 선택은 여전히 가능합니다.
 
-시작할 때 프로그램은 마지막 콘테스트와 마지막 로그를 다시 엽니다. 로그를 지정하지 않고 콘테스트를 열면 파일은 `CODICE_AAAA.yalog`가 됩니다.
+시작할 때 프로그램은 마지막 콘테스트와 마지막 로그를 다시 엽니다. 로그를 지정하지 않고 콘테스트를 열면 파일은 `CODICE_AAAA.yalog`가 됩니다. 그 로그를 찾을 수 없으면(USB 메모리, 네트워크 디스크 또는 클라우드가 아직 준비되지 않음) 멈추고 묻습니다: **Riprova**(다시 시도), **Scegli il log**(로그 선택) 또는 **Comincia un log nuovo**(새 로그 시작). 새 로그를 시작해도 이전 로그는 잊지 않습니다: 다시 나타나면 프로그램이 열겠느냐고 제안합니다.
 
 **여러 회차나 저녁 세션으로 열리는 콘테스트.** 시작할 때 열린 로그의 회차가 끝났고 같은 콘테스트의 다른 회차가 진행 중이거나 6시간 안에 시작되면, 프로그램이 같은 정보로 새 로그를 저절로 열고 알려 줍니다. 이전 로그는 그대로 남으며 **File › Apri log…**(파일 › 로그 열기…)에서 찾을 수 있습니다. 최근 24시간 안에 직접 연 로그에는 적용되지 않습니다. 멀티 오퍼레이터이거나 날짜가 확실하지 않으면 알림만 나옵니다. **Dati e categoria**(정보와 부문)의 **Contest a tappe**(여러 회차 콘테스트) 항목에서 끕니다.
 
@@ -299,7 +304,7 @@ VHF 콘테스트에서 지도는 선택 사항입니다: **Visualizza › Mappa 
 
 `.yalog` 로그는 추가 전용 텍스트 파일입니다. 입력, 편집, 삭제, QTC가 각각 한 줄씩 즉시 디스크에 기록됩니다. 파일 이름은 `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` 형식이며, 예를 들어 `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog`입니다(«/»는 «-»로 바뀝니다). 그래서 같은 콘테스트의 두 로그, 예컨대 집에서 만든 것과 이동 운용에서 만든 것을 이름으로 구별할 수 있습니다. 로그가 열린 상태에서 콜사인이나 로케이터를 고치면 파일 이름도 바뀝니다(멀티 오퍼레이터에서는 제외). 첫 줄에는 로그의 기본 정보가 있습니다. 이전 버전으로 만든 로그는 이름을 그대로 유지하며, 처음 열 때 기본 정보가 들어갑니다. PC가 꺼져도 잃는 것은 최대 진행 중인 QSO 하나뿐입니다. 크래시로 반쯤 쓰인 줄은 다시 읽을 때 건너뜁니다. **File › Apri cartella dei log**(파일 › 로그 폴더 열기)로 폴더를 엽니다.
 
-**같은 로그를 두 번 열었을 때.** 로그가 이 PC나 네트워크의 다른 PC에 있는 다른 YA-CONTEST에서 이미 열려 있으면, 여기서는 위쪽에 빨간 띠와 함께 **읽기 전용**으로 열립니다: 보고 내보낼 수는 있지만 기록, 편집, 삭제는 할 수 없습니다. 그래야 일련번호가 겹치지 않습니다. 여기서 쓰려면 다른 쪽을 닫고 띠에 있는 **Rileggi il log**(로그 다시 읽기)를 누르십시오.
+**같은 로그를 두 번 열었을 때.** 로그가 이 PC나 네트워크의 다른 PC에 있는 다른 YA-CONTEST에서 이미 열려 있으면, 여기서는 위쪽에 빨간 띠와 함께 **읽기 전용**으로 열립니다: 보고 내보낼 수는 있지만 기록, 편집, 삭제는 할 수 없습니다. 그래야 일련번호가 겹치지 않습니다. 여기서 쓰려면 다른 쪽을 닫고 띠에 있는 **Rileggi il log**(로그 다시 읽기)를 누르십시오. 읽기 전용으로 열린 쪽에서 바꾼 설정도 저장되지 않습니다. 두 YA-CONTEST가 서로 다른 로그를 열고 있으면 각자 그쪽에서 바꾼 설정만 저장합니다.
 
 **더 새로운 버전으로 만든 로그.** 1.0부터는 로그마다 어느 버전의 YA-CONTEST로 만들었는지 기록됩니다. 더 새로운 버전의 로그를 열면(예: 업데이트하지 않은 두 번째 PC에서), 프로그램은 먼저 로그 옆에 사본 `…_versione-1-2-0.copia-data-ora.yalog`를 만들고, 위쪽의 노란 띠에 사본의 경로와 함께 알려 줍니다. 바로 작업할 수 있습니다: 이 버전이 모르는 데이터는 보이지 않지만, QSO나 QTC를 고쳐도 로그에 남습니다. 사본은 로그와 버전마다 하나뿐입니다. 사본을 만들지 못하면 띠에 이유가 나오고, 로그는 그대로 열립니다. 이 알림은 버전마다 나오는 것이 아니라 로그 형식이 실제로 바뀌었을 때만 나옵니다. **Impostazioni › Rete › Backup**(설정 › 네트워크 › 백업)의 **Log di una versione più nuova**(더 새로운 버전의 로그) 상자에서 없앨 수 있지만, 사본은 그래도 만듭니다.
 
@@ -404,7 +409,7 @@ S&P일 때:
 
 **S&P에서 VFO를 돌렸을 때**(HF에서만). 입력했지만 아직 부르지 않은 국에서 벗어나면 콜사인이 입력란에서 지워지므로, 어떤 국을 다른 국의 주파수로 기록하는 일이 없습니다. 그 국은 밴드맵의 원래 자리에 «non chiamata»(호출 안 함)라는 흐린 표시와 함께 남습니다. 교환 정보를 이미 적었으면 아무것도 건드리지 않습니다. **Cambio di stazione in S&P**(S&P에서 국 변경)로 끕니다(15장).
 
-**QSO가 로그에 들어가는 때.** QSO는 이를 마치는 메시지가 실제로 나갈 때 기록됩니다. 메시지가 나가지 않으면(무선기 연결 끊김, 송신 금지, 시작 전에 Esc) 입력란은 채워진 채로 남고 «⚠ … non registrato, il messaggio non è partito»(⚠ …을(를) 기록하지 않음, 메시지가 나가지 않음)가 나옵니다: Enter를 다시 누르거나, 그래도 기록하려면 **Ctrl+Enter**를 누르십시오. 메시지가 이미 나가는 중에 Esc를 누르면 QSO는 로그에 들어가 있고 프로그램이 이를 알려 줍니다. 송신할 것이 없으면 바로 기록합니다.
+**QSO가 로그에 들어가는 때.** QSO는 이를 마치는 메시지가 실제로 나갈 때 기록됩니다. 메시지가 나가지 않으면(무선기나 포트 연결 끊김, PTT가 준비되지 않음, 송신 금지, 시작 전에 Esc) 입력란은 채워진 채로 남고 «⚠ … non registrato, il messaggio non è partito»(⚠ …을(를) 기록하지 않음, 메시지가 나가지 않음)가 나옵니다: Enter를 다시 누르거나, 그래도 기록하려면 **Ctrl+Enter**를 누르십시오. 메시지가 이미 나가는 중에 Esc를 누르면 QSO는 로그에 들어가 있고 프로그램이 이를 알려 줍니다. 송신할 것이 없으면 바로 기록합니다.
 
 음성에서 F5 + F2는 PTT를 누른 채로 두 음성 메시지를 연달아 보냅니다.
 
@@ -671,7 +676,7 @@ CW에서 599는 항상 5NN이 됩니다. 일련번호의 0과 9는 **Numeri tagl
 | none | 키어 없음 |
 | winkeyer | 선택한 포트의 WinKeyer. 속도, 웨이트, PTT 타이밍(사용 중인 밴드의 것)은 YA-CONTEST가 설정 |
 | dtr / rts | 시리얼 포트의 DTR 또는 RTS 라인(내부 브리지로 CAT와 같은 포트도 가능) |
-| audio | 무선기 오디오 입력으로 CW 톤을 보냄. 무선기는 USB/AM/FM 상태 유지 |
+| audio | 무선기 오디오 입력으로 CW 톤을 보냄. 무선기는 USB/AM/FM 상태 유지. 잇달아 누른 메시지는 차례로 대기 |
 | cat | Hamlib이 지원하면 무선기가 CAT로 CW를 생성 |
 
 DTR/RTS에서 PTT가 키어와 같은 라인을 쓰면 별도의 PTT는 쓰지 않습니다.
@@ -1018,7 +1023,7 @@ QTC는 저장되었을 때만 로그에 들어가고 점수가 올라갑니다: 
 
 무선기 목록은 불러온 Hamlib 라이브러리에서 가져옵니다(안 되면 `data/hamlib_rigs.csv`에서): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache가 맨 위, 그다음 다른 제조사. 처음 몇 글자를 입력해 검색합니다. 괄호 안의 숫자는 Hamlib 모델 번호입니다.
 
-무선기가 응답하지 않으면 프로그램이 스스로 다시 시도합니다. 읽은 주파수는 표시줄에 나옵니다. 무선기의 모드가 프로그램의 모드를 바꿉니다(FT8/FT4 전용 콘테스트이거나 WSJT-X가 켜져 있으면 DATA/USB를 FT8/FT4로 봄). 프로그램은 밴드와 모드별로 마지막 주파수를 기억합니다. 무선기가 주파수를 거부하면(없는 밴드, 한계 초과) 화면과 로그는 실제 주파수로 돌아갑니다.
+무선기가 응답하지 않거나 USB 케이블이 빠지면 프로그램이 스스로 다시 시도합니다: 다시 연결되면 설정을 다시 열 필요가 없습니다. 읽은 주파수는 표시줄에 나옵니다. 무선기의 모드가 프로그램의 모드를 바꿉니다(FT8/FT4 전용 콘테스트이거나 WSJT-X가 켜져 있으면 DATA/USB를 FT8/FT4로 봄). 프로그램은 밴드와 모드별로 마지막 주파수를 기억합니다. 무선기가 주파수를 거부하면(없는 밴드, 한계 초과) 화면과 로그는 실제 주파수로 돌아갑니다.
 
 **DATA의 의미.** 많은 무선기가 DATA 모드(USB-D, LSB-D)를 RTTY에도, PC에서 보내는 음성 메시지에도 씁니다. **Impostazioni › Radio, keyer e audio…**(설정 › 무선기, 키어, 오디오…)에서 로그에 무엇으로 볼지 고르십시오: **secondo il contest**(콘테스트에 따라, 기본), **RTTY** 또는 **SSB**. «콘테스트에 따라»는 음성이 있고 RTTY와 디지털이 없는 콘테스트에서는 SSB, 나머지에서는 RTTY입니다. SSB를 골라도 무선기는 DATA에 그대로 있습니다.
 
@@ -1098,7 +1103,7 @@ IP-TRX-CTRL 그래픽 클라이언트의 MQTT 브로커를 통한 서버 자동 
 
 **보안.**
 - 모든 통신(명령, 오디오, 스펙트럼)은 **AES-256-GCM**으로 암호화됩니다. 세션마다 새 키를 씁니다(페어링 키로 인증한 ECDH P-256 교환: 키를 훔친 사람도 그 전에 녹화된 세션은 복호화할 수 없음).
-- **페어링 키**는 무선기와 서비스의 비밀번호처럼 YA-CONTEST 설정(impostazioni.json)에 저장됩니다. 이 파일을 남에게 주지 마세요. 접근을 취소하려면 서버에서 그 클라이언트의 «접근 취소», YA-CONTEST에서 «Dimentica»(잊기)를 실행합니다.
+- **페어링 키**는 무선기와 서비스의 비밀번호처럼 YA-CONTEST 설정(impostazioni.json과 그 사본 `.buona`, `.illeggibile`)에 저장됩니다. 이 파일들을 남에게 주지 마세요. 접근을 취소하려면 서버에서 그 클라이언트의 «접근 취소», YA-CONTEST에서 «Dimentica»(잊기)를 실행합니다.
 - 숫자와 키는 기록 파일에 절대 남지 않습니다. `diagnosi/remoto.log`에는 회선의 상태와 측정값만 있습니다.
 - 서버의 **고정 코드**는 편리하지만 임시 숫자보다 덜 안전합니다. 믿을 수 있는 사람에게만 알려 주세요. 틀린 코드가 너무 많으면 서버가 페어링을 중지합니다.
 - 인터넷에 열린 서버 포트는 페어링된 클라이언트만 받습니다. VPN을 쓰면 열 필요가 없습니다.
@@ -1268,11 +1273,13 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 **최대 송신 시간**(기본 120초, 15장): 메시지나 프로그램이 제어하는 PTT가 이보다 오래 송신 상태로 있으면 자동 CQ까지 포함해 송신이 멈춥니다. 10초 전에 알림이 나옵니다. 시간은 메시지마다, 그리고 실시간으로 친 글자마다 처음부터 다시 셉니다. 마이크와 무선기의 키는 건드리지 않습니다.
 
+**감시 프로세스.** 프로그램과 함께 창이 없는 두 번째 YA-CONTEST 프로세스가 시작됩니다. 송신 중에 프로그램이 비정상 종료되거나 강제로 닫히면 감시 프로세스가 무선기를 곧바로 수신으로 되돌립니다. 프로그램이 멈춘 채로 있으면 5초 뒤에 되돌립니다. 수신 중에는 아무것도 하지 않으며 프로그램과 함께 닫힙니다. 시리얼 포트를 쓰고 프로그램이 완전히 멈춘 경우에는 작업 관리자에서 프로그램을 닫은 뒤에만 동작할 수 있습니다. IP-TRX-CTRL에서는 서버가 이 일을 맡습니다.
+
 > ⚠ 주의: 이 보호 기능은 실제 무선기로 시험하지 않았으며, 무선기가 더 이상 PC의 명령을 듣지 않으면 아무것도 할 수 없습니다: 무선기나 앰프의 전원 스위치를 손이 닿는 곳에 두십시오.
 
 ### TUNE
 
-**TUNE** 버튼은 **TUNE (secondi)**(TUNE 초, 기본 5, 1~60)만큼 캐리어를 송신합니다. TUNE을 다시 누르거나 Esc를 누르면 멈춥니다.
+**TUNE** 버튼은 **TUNE (secondi)**(TUNE 초, 기본 5, 1~60)만큼 캐리어를 송신합니다. TUNE을 다시 누르거나 Esc를 누르면 멈춥니다. 메시지가 나가는 동안에는 TUNE이 시작되지 않습니다. TUNE 중에 누른 DTR/RTS CW 매크로는 TUNE이 끝나면 나갑니다.
 
 | 모드 | 송신 내용 |
 |---|---|
@@ -1296,7 +1303,13 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Elecraft KPA1500 | COM 38400 또는 네트워크 |
 | FlexRadio PowerGenius XL | 네트워크 |
 
-상태는 아래쪽 막대에 표시됩니다: OPER/STBY/TX, 밴드, 출력, SWR, 온도, 고장이 있으면 그 내용(⚠ 표시, 경고 색). 상태 **클릭**: OPER/STBY. **Ctrl+클릭**: 경보 리셋. **Banda automatica**(자동 밴드)를 켜면 앰프가 무선기의 밴드를 따라가며, 송신 중에는 바꾸지 않습니다.
+상태는 아래쪽 막대에 표시됩니다: OPER/STBY/TX, 밴드, 출력, SWR, 온도, 고장이 있으면 그 내용(⚠ 표시, 경고 색). 상태 **클릭**: OPER/STBY. **Ctrl+클릭**: 경보 리셋. **Banda automatica**(자동 밴드)를 켜면 앰프가 무선기의 밴드를 따라가며, 송신 중에는 바꾸지 않습니다. SPE Expert에서는 **오른쪽 클릭**하면 전용 패널이 열립니다.
+
+**Pannello SPE Expert**(SPE Expert 패널)(Impostazioni › Pannello SPE Expert…(설정 › SPE Expert 패널…)): OPER, STBY, TUNE, 안테나, 입력, 출력 L/M/H, 디스플레이 조명, 전원 끄기, 그리고 계기: 출력, 안테나 SWR과 ATU 앞 SWR, 전압, 전류, 온도. 송신 중에는 STBY와 조명만 되고, TUNE은 STBY에서만 됩니다. 앰프에서 버튼의 효과가 보이지 않으면 프로그램이 이를 알리고 반복하지 않습니다: 디스플레이를 보십시오. Taurus 1.0K에서는 OPER/STBY, 조명, 계기만 있습니다. 앰프 섹션의 **Pannello SPE Expert**(SPE Expert 패널)에서 없앨 수 있습니다.
+
+**Accendi…**(켜기…)는 확인을 거친 뒤 USB 케이블로만 PC에서 Expert를 켭니다. 네트워크나 RS-232로는 안 되며, Expert 1K-FA와 Taurus 1.0K에서도 안 됩니다.
+
+> ⚠ 주의: PC에서 전원을 켜는 기능은 실제 앰프로 시험한 적이 없습니다.
 
 > ⚠ 주의: 앰프 프로토콜은 공식 문서를 바탕으로 만든 시뮬레이터로 시험했으며 실제 앰프로는 시험하지 않았습니다. 자세한 내용은 `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`에 있습니다.
 
@@ -1312,11 +1325,11 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 무선기가 허용되지 않은 밴드로 가면 **Fuori dalle bande ammesse**(허용 밴드 밖) 설정에 따릅니다:
 
-- **STBY automatico**(자동 STBY)(기본): 앰프는 STBY가 되고 앰프 없이 송신합니다. 그 밴드로 밴드 명령을 보내지 않습니다. 프로그램의 각 송신(CW, RTTY, 음성, CW 키보드) 전에 프로그램은 앰프가 STBY를 확인할 때까지 기다립니다. 1초 안에 확인하지 않으면 송신하지 않습니다.
+- **STBY automatico**(자동 STBY)(기본): 앰프는 STBY가 되고 앰프 없이 송신합니다. 그 밴드로 밴드 명령을 보내지 않습니다. 프로그램의 각 송신(CW, RTTY, 음성, CW 키보드) 전에 프로그램은 앰프가 STBY를 확인할 때까지 기다립니다. 1초 안에 확인하지 않으면 송신하지 않습니다. 허용된 밴드에서도 앰프가 밴드를 확인할 때까지 최대 1초를 기다립니다: 확인하지 않으면 앰프를 STBY로 두고 무선기만으로 송신합니다.
 - **Blocca la trasmissione del programma**(프로그램 송신 차단): 허용된 밴드로 돌아갈 때까지 PTT가 없습니다.
 - **Solo avviso**(경고만).
 
-**Rimetti OPER**(OPER 복귀)를 켜면 허용된 밴드로 돌아왔을 때 앰프가 스스로 OPER로 돌아갑니다. 단, STBY를 프로그램이 넣었고, 경보가 없으며, 앰프가 올바른 밴드를 확인한 뒤일 때만입니다. 송신 중에는 밴드, STBY, OPER 명령을 절대 보내지 않습니다.
+**Rimetti OPER**(OPER 복귀)를 켜면 허용된 밴드로 돌아왔을 때 앰프가 스스로 OPER로 돌아갑니다. 단, STBY를 프로그램이 넣었고, 경보가 없으며, 앰프가 올바른 밴드를 확인한 뒤일 때만입니다. 송신 중에는 밴드, STBY, OPER 명령을 절대 보내지 않습니다. 송신 중에 요청한 밴드 변경이나 STBY는 수신으로 돌아오는 즉시 나갑니다.
 
 콘테스트 밴드는 앰프를 **절대 막지 않습니다**: 콘테스트 밖에서도 어워드를 위해 운용하며, WARC와 60 m도 포함됩니다. **Avvisa quando la banda non è del contest aperto**(열린 콘테스트의 밴드가 아니면 경고)를 켜면 경고만 나옵니다.
 
@@ -1401,6 +1414,8 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Alt+L / Alt+Shift+L | 해당 밴드의 로테이터를 콜사인 입력란의 국 쪽으로 돌림 / 롱 패스 |
 | Ctrl+Shift+B | **모든 로테이터 정지** |
 
+**STOP** 뒤에 프로그램은 안테나가 멈춘 것을 확인했을 때만 «fermo»(멈춤)라고 표시합니다. STOP이 전달되지 않으면 2분 동안 반복해서 보내고 이를 알려 줍니다. STOP을 세 번 보낸 뒤에도 안테나가 아직 돌고 있으면 컨트롤러의 전원을 끊으십시오. EasyComm I에는 STOP 명령이 없습니다.
+
 **금지 구간.** 한 줄에 하나씩 도 단위로 시계 방향으로 쓰고, 원하면 이름을 붙입니다: `120-150 tetto del vicino`. 같은 줄의 두 번째 구간이나, 붙임표로 이은 두 숫자가 들어 있는 이름(`casa 12-14`)은 받아들이지 않습니다. 이름 없이 세미콜론으로 구분하던 이전 방식(`300-20; 90-110`)도 계속 쓸 수 있습니다. 방위판과 지도에 빨간색으로 표시되며(**옵션** 탭에서 없앨 수 있음), 청취 순회는 그 안에 들어가는 순회 단계를 건너뜁니다. 로테이터는 그쪽으로 가지 않으며, 직접 제어할 때는 금지 구간을 지나지 않는 경로를 고릅니다. 그런 경로가 없으면 움직이지 않고 어느 금지 구간 때문인지 프로그램이 알려 줍니다. YA-ROT, PstRotator, N1MM 형식, 원격 서버에서는 경로를 그쪽에서 정하므로 목표만 확인합니다.
 
 **안전.** 로테이터에 지시했는데 10초 동안 위치가 바뀌지 않거나 120초 넘게 돌고 있으면 프로그램이 정지시키고 알려 줍니다(**로테이터 걸림**과 **최장 회전 시간**, 0 = 감시 꺼짐). 위치를 알려 주는 로테이터가 필요합니다.
@@ -1441,7 +1456,7 @@ YA-CONTEST는 **OTRSP**(K1XM의 Open Two Radio Switching Protocol)로 SO2R 전�
 
 ## 11. 클러스터와 스팟
 
-**Impostazioni › Rete…**(설정 › 네트워크…)의 **Cluster / RBN / skimmer**(클러스터 / RBN / 스키머) 섹션에서 목록의 노드를 고릅니다: CW/RTTY 스키머가 있는 공개 노드 58개(파일 `data/clusters.csv`). 먼저 RBN 서버, 이어서 이탈리아 노드, 유럽 노드, 그 밖의 지역 순입니다. 이름 옆에 스키머 종류가 있습니다. 또는 두 개의 **자기 주소**(host:port) 중 하나를 고릅니다. **Connetti all'avvio**(시작 시 연결)를 켜면 프로그램이 내 콜사인으로 접속합니다. 기본은 꺼짐입니다.
+**Impostazioni › Rete…**(설정 › 네트워크…)의 **Cluster / RBN / skimmer**(클러스터 / RBN / 스키머) 섹션에서 목록의 노드를 고릅니다: CW/RTTY 스키머가 있는 공개 노드 58개(파일 `data/clusters.csv`). 먼저 RBN 서버, 이어서 이탈리아 노드, 유럽 노드, 그 밖의 지역 순입니다. 이름 옆에 스키머 종류가 있습니다. 또는 두 개의 **자기 주소**(host:port) 중 하나를 고릅니다. **Connetti all'avvio**(시작 시 연결)를 켜면 프로그램이 내 콜사인으로 접속합니다. 기본은 꺼짐입니다. 클러스터가 15분 동안 아무것도 보내지 않으면 프로그램이 스스로 다시 연결하고 아래쪽 막대에 알려 줍니다.
 
 | 활동 | 추천 노드 |
 |---|---|
@@ -1517,12 +1532,18 @@ YA-CONTEST는 **OTRSP**(K1XM의 Open Two Radio Switching Protocol)로 SO2R 전�
 2. 한 스테이션에서: **Collega più postazioni**(여러 스테이션 연결)를 켜고, **Questa postazione**(이 스테이션) = principale(주 스테이션).
 3. 나머지 스테이션에서: secondaria(보조), **Indirizzo della principale**(주 스테이션 주소, 예: 192.168.1.10) 입력.
 4. **Nome della postazione**(스테이션 이름)은 각각 다르게(예: RUN1, MULT. 비우면 PC 이름). 두 PC의 이름이 같으면 두 번째 PC는 이름을 바꾸라는 메시지와 함께 거부됩니다.
-5. 모두 같은 **Porta TCP**(TCP 포트, 기본 12070)와 같은 **Parola segreta**(암호 단어).
+5. 모두 같은 **Porta TCP**(TCP 포트, 기본 12070). **Parola segreta**(암호 단어)는 주 스테이션이 스스로 만듭니다: 다른 스테이션에는 입력할 필요가 없습니다.
 6. **Trasmettitore**(송신기): 1(런) 또는 2(멀트 / TX2).
+
+**PC를 네트워크에 참여시키기.** 처음에는 보조 스테이션이 참여를 요청합니다: 두 PC의 위쪽에 같은 6자리 코드가 나타납니다. 코드가 일치하면 주 스테이션에서 **Accetta**(수락)를 누르십시오. 그 PC는 암호 단어를 받고 **PC di fiducia**(신뢰하는 PC)에 남습니다(**Impostazioni › Rete…**(설정 › 네트워크…)): 다음부터는 저절로 참여합니다. **Rifiuta**(거부)를 누르면 그 PC는 더 요청하지 않습니다: **Chiedi di nuovo**(다시 요청)로 다시 시도합니다.
+
+신뢰하는 PC가 다른 키를 제시하면 네트워크가 멈추고 묻습니다: **È lo stesso PC**(같은 PC입니다)는 그 PC를 다시 설치했거나 더 오래된 버전을 설치한 경우에만 누르십시오. 주 스테이션에서 **Togli**(빼기)를 누르면 PC 하나를 내보내고 암호 단어를 바꿉니다. 나머지 PC는 새 단어를 자동으로 받습니다.
+
+이전 버전을 쓰는 PC는 참여를 요청할 줄 모릅니다: 업데이트하거나, 암호 단어를 직접 옮겨 넣으십시오(주 스테이션의 **Mostra**(보기) 또는 **Copia**(복사)). 모든 PC를 함께 업데이트하고, 콘테스트 중에는 절대 하지 마십시오.
 
 각 스테이션의 QSO와 QTC가 다른 스테이션의 로그로 들어가며, 편집과 삭제도 마찬가지입니다. 이미 QSO가 있는 로그는 첫 동기화부터 시작합니다. 연결 상태는 아래쪽 막대에 표시됩니다. 로그 옆에 공유 상태를 담은 `.multiop.json` 파일이 있습니다. 일련번호를 쓰는 콘테스트에서는 교환 정보를 송신할 때(음성에서는 콜사인에서 교환 정보로 넘어갈 때) 번호를 **주 스테이션에서 예약**합니다. 그 번호가 로그에 들어가며, 네트워크가 동작하는 동안에는 두 운용자가 같은 번호를 보내는 일이 없습니다. QSO가 무산되면 그 번호는 빈 번호로 남습니다. 주 스테이션이 응답하지 않으면 그 PC의 카운터를 쓴다는 경고가 나옵니다.
 
-**다른 로그.** 보조 스테이션의 로그가 콜사인이 다르거나 네트워크의 QSO와 3시간 넘게 떨어진 QSO를 담고 있으면, 다음 중 하나를 고를 때까지 QSO를 주고받지 않습니다: **Log nuovo vuoto**(빈 새 로그)(네트워크의 QSO로 채워지고, 지금 로그는 보관됨), **Unisci**(합치기)(두 로그가 모두에게 하나가 됨) 또는 **Annulla**(취소)(스테이션은 연결되지 않은 채로 남음. 위쪽 띠의 **Collega**(연결)로 다시 시도). 콘테스트 직전에 만든 시험 로그는 같은 로그처럼 보일 수 있습니다: 직접 확인하십시오.
+**다른 로그.** 보조 스테이션의 로그가 콜사인이 다르거나(비어 있어도 마찬가지) 네트워크의 QSO와 3시간 넘게 떨어진 QSO를 담고 있으면, 다음 중 하나를 고를 때까지 QSO를 주고받지 않습니다: **Log nuovo vuoto**(빈 새 로그)(네트워크의 QSO로 채워지고, 지금 로그는 보관됨), **Unisci**(합치기)(두 로그가 모두에게 하나가 됨) 또는 **Annulla**(취소)(스테이션은 연결되지 않은 채로 남음. 위쪽 띠의 **Collega**(연결)로 다시 시도). 콘테스트 직전에 만든 시험 로그는 같은 로그처럼 보일 수 있습니다: 직접 확인하십시오.
 
 **PC들의 시각.** 어떤 스테이션의 시계와 주 스테이션의 시계가 2초보다 많이 다르면 알림이 나옵니다. 시계는 바꾸지 않습니다: 운영 체제에서 동기화하십시오.
 
@@ -1539,6 +1560,8 @@ YA-CONTEST는 **OTRSP**(K1XM의 Open Two Radio Switching Protocol)로 SO2R 전�
 메시지는 프로그램이 열려 있는 동안 남습니다.
 
 ### 주 스테이션이 멈추면
+
+주 스테이션이 응답하지만 PC를 참여시키지 않으면, 띠에 «Non collegato»(연결 안 됨)와 이유가 나옵니다: 암호 단어, 시계, 이미 쓰는 이름, 다른 콘테스트. 이때는 **Diventa principale**(주 스테이션으로 전환)가 나타나지 않습니다: 주 스테이션이 둘이 되기 때문입니다.
 
 5초 동안 응답이 없으면 보조 스테이션의 위쪽에 «Rete caduta dalle …»(…부터 네트워크 끊김) 띠가 나타납니다. 각자 자기 PC에서 계속 기록합니다.
 
@@ -1585,11 +1608,11 @@ YA-CONTEST는 **OTRSP**(K1XM의 Open Two Radio Switching Protocol)로 SO2R 전�
 
 IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 대 또는 네트워크의 여러 PC에서 로그 하나로 운용할 수 있습니다: 운용자마다 중복, 보너스, 점수, EDI 파일을 따로 가집니다. 지부 콜사인(IQ)을 쓰면 로그는 하나로 남고, 운용자는 운용자 입력란에 적습니다.
 
-**운용자.** **Impostazioni › Operatori, ognuno col suo nominativo…**(설정 › 운용자, 각자 자기 콜사인…)에서 **Aggiungi un operatore**(운용자 추가)를 누르고 콜사인, 로케이터, 와트, 이름, 이메일, PClub(ARI 지부 코드, 3글자), 그리고 필요하면 하위 부문을 적습니다. 로케이터와 와트를 비워 두면 로그 소유자의 것을 씁니다. 맨 위에는 시작하기 전에 알아야 할 규칙이 있습니다. 콜사인을 고치면 이미 한 QSO에서도, 여기와 다른 스테이션에서 모두 바뀝니다. 새 로그는 소유자가 시작합니다.
+**운용자.** **Impostazioni › Operatori, ognuno col suo nominativo…**(설정 › 운용자, 각자 자기 콜사인…)에서 **Aggiungi un operatore**(운용자 추가)를 누르고 콜사인, 로케이터, 와트, 이름, 이메일, PClub(ARI 지부 코드, 3글자), 그리고 필요하면 하위 부문을 적습니다. 로케이터와 와트를 비워 두면 로그 소유자의 것을 씁니다. 맨 위에는 시작하기 전에 알아야 할 규칙이 있습니다. 콜사인을 고치면 로그 소유자의 콜사인이라도 이미 한 QSO와 마무리할 QSO에서, 여기와 연결된 다른 스테이션에서 모두 바뀝니다. 거기서 그 콜사인으로 운용 중인 사람은 올바른 콜사인으로 바뀝니다. 새 로그는 소유자가 시작합니다.
 
 **운용자 바꾸기.** 입력란 아래 **Operatore:**(운용자:) 옆의 콜사인을 클릭하고 지금 운용할 사람을 고르거나, **OPON**을 입력하고 Enter를 누릅니다. 그때부터 메시지, QSO, 점수에서 콜사인, 로케이터, 출력은 그 사람의 것입니다. 로그의 **Operatore**(운용자) 열은 각 QSO가 누구의 것인지 알려 줍니다. 로그를 다시 열면 마지막으로 운용하던 사람부터 다시 시작합니다.
 
-**네트워크의 여러 PC.** QSO는 언제나 그것을 한 사람의 것입니다. 그러나 **운용자 정보는 네트워크로 전달되지 않습니다**: 콜사인, 로케이터와 나머지는 PC마다 적어야 합니다. 그 PC에 없는 운용자의 QSO가 오면 **Operatore**(운용자) 줄에 **⚠ NOMINATIVO: da completare**(⚠ 콜사인: 보완 필요)가 나타납니다: 클릭해서 콜사인과 로케이터를 확인한 뒤 **OK**를 누르십시오. 그 사람의 QSO는 다른 사람에게 계산되지 않습니다. 로케이터가 비어 있는 동안 km는 소유자의 로케이터로 계산합니다. 콜사인 자리에 «?»가 있으면 그 QSO를 누가 했는지 적으십시오.
+**네트워크의 여러 PC.** QSO는 언제나 그것을 한 사람의 것입니다. 그러나 **운용자 정보는 네트워크로 전달되지 않습니다**: 콜사인, 로케이터와 나머지는 PC마다 적어야 합니다. 콜사인 수정만 그 순간 연결되어 있는 PC에 전달됩니다: 연결이 끊겨 있던 PC에서는 거기서도 고치십시오. 그 PC에 없는 운용자의 QSO가 오면 **Operatore**(운용자) 줄에 **⚠ NOMINATIVO: da completare**(⚠ 콜사인: 보완 필요)가 나타납니다: 클릭해서 콜사인과 로케이터를 확인한 뒤 **OK**를 누르십시오. 그 사람의 QSO는 다른 사람에게 계산되지 않습니다. 로케이터가 비어 있는 동안 km는 소유자의 로케이터로 계산합니다. 콜사인 자리에 «?»가 있으면 그 QSO를 누가 했는지 적으십시오.
 
 **이전 로그에서 복사.** 목록을 준비할 뿐 **QSO를 기록하지 않습니다**: 규정은 운용자마다 자기 QSO를 실제로 할 것을 요구합니다.
 
@@ -1597,7 +1620,7 @@ IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 �
 - 국을 클릭하거나 첫 번째 국에 대해 **Alt+D**를 누르면 콜사인과 로케이터가 확인이 필요한 값으로 입력란에 들어갑니다. 주파수는 바뀌지 않고 아무것도 송신하지 않습니다.
 - 그 국을 불러 QSO를 하십시오: Enter를 누르면 그 QSO의 리포트와 시각으로 로그에 들어갑니다. 그러면 그 국은 목록에서 사라집니다.
 
-**운용자별, 밴드별 EDI 하나.** **File › Prepara i log EDI per l'invio…**(파일 › 제출용 EDI 로그 준비…)가 모두 한꺼번에 씁니다. **File di:**(파일 대상:)에서 누구의 검사 결과를 볼지 고릅니다. 각자 자기 파일을 보냅니다. 하위 부문(NEWBIE, PORTATILE)은 파일의 비고에 들어갑니다. 로그에 없는 운용자의 EDI, Cabrillo 또는 ADIF 파일을 가져오면 그 운용자가 자기 QSO와 함께 그룹에 들어갑니다. Cabrillo와 ADIF에서는 프로그램이 먼저 묻습니다(**Aggiungi e importa**(추가하고 가져오기)). 그다음 운용자 목록에서 그 사람의 정보를 확인하십시오.
+**운용자별, 밴드별 EDI 하나.** **File › Prepara i log EDI per l'invio…**(파일 › 제출용 EDI 로그 준비…)가 모두 한꺼번에 씁니다. **File di:**(파일 대상:)에서 누구의 검사 결과를 볼지 고릅니다. 각자 자기 파일을 보냅니다. 하위 부문(NEWBIE, PORTATILE)은 파일의 비고에 들어갑니다. 로그에 없는 운용자의 EDI, Cabrillo 또는 ADIF 파일을 가져오면 그 운용자가 자기 QSO와 함께 그룹에 들어갑니다. 가져오기 전의 요약이 이를 알려 줍니다. 그다음 운용자 목록에서 그 사람의 정보를 확인하십시오.
 
 **무엇이, 어떤 콜사인으로 나가는지.** QSO는 그것을 한 사람의 콜사인으로만 나갑니다. 서비스가 콜사인을 하나만 받는 곳에서는 나머지 QSO가 빠지고 몇 개인지 알림이 나옵니다.
 
@@ -1639,7 +1662,7 @@ IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 �
 
 > ⚠ 주의: YA-CONTEST가 WSJT-X에서 받는 것과 같은 포트로 경로를 보내지 마세요: 같은 컴퓨터의 두 프로그램은 같은 포트를 들을 수 없습니다(멀티캐스트 제외). 되돌아온 YA-CONTEST 자신의 QSO는 어쨌든 무시됩니다.
 
-**WSJT-X / JTDX / MSHV / NBMODES**(기본 꺼짐, 포트 2237): 디코딩 결과가 수신 텍스트에 나오고, WSJT-X가 기록한 QSO가 자동으로 로그에 들어갑니다(«Registrato da …» = …가 기록). 교환 정보에 로케이터가 없으면 디코딩한 로케이터를 씁니다. 같은 QSO가 두 번 오면 버립니다. 모드는 무선기가 DATA이거나 CAT가 없을 때만 WSJT-X를 따릅니다. CW, SSB, FM에서는 무선기의 모드가 유지됩니다. 음성이 없는 콘테스트에서는 SSB일 때도 따릅니다. CAT가 없으면 밴드는 WSJT-X가 알려 줍니다: 28,074 MHz는 10 m이지만, **Tabella per banda…**(밴드별 표…)에 그 트랜스버터가 있고 VHF 전용 콘테스트이면 144 MHz입니다. 콘테스트가 그 모드를 허용하지 않으면 QSO는 로그에 들어가지 않습니다: WSJT-X의 로그에 남고 메시지가 이를 알려 줍니다. 포트를 다른 프로그램(JTAlert, GridTracker, 다른 로거)이 이미 쓰고 있으면 **Indirizzo multicast**(멀티캐스트 주소) 224.0.0.1을 쓰고, WSJT-X에도 같게 설정합니다(Settings › Reporting › UDP Server). 그러면 모두 받을 수 있습니다.
+**WSJT-X / JTDX / MSHV / NBMODES**(기본 꺼짐, 포트 2237): 디코딩 결과가 수신 텍스트에 나오고, WSJT-X가 기록한 QSO가 자동으로 로그에 들어갑니다(«Registrato da …» = …가 기록). 교환 정보에 로케이터가 없으면 디코딩한 로케이터를 씁니다. 같은 QSO가 두 번 오면 버립니다. 모드는 무선기가 DATA이거나 CAT가 없을 때만 WSJT-X를 따릅니다. CW, SSB, FM에서는 무선기의 모드가 유지됩니다. 음성이 없는 콘테스트에서는 SSB일 때도 따릅니다. CAT가 없으면 밴드는 WSJT-X가 알려 줍니다: 28,074 MHz는 10 m이지만, **Tabella per banda…**(밴드별 표…)에 그 트랜스버터가 있고 VHF 전용 콘테스트이면 144 MHz입니다. 콘테스트가 그 모드를 허용하지 않으면 QSO는 로그에 들어가지 않습니다: WSJT-X의 로그에 남고 메시지가 이를 알려 줍니다. 포트를 다른 프로그램(JTAlert, GridTracker, 다른 로거)이 이미 쓰고 있으면 **Indirizzo multicast**(멀티캐스트 주소) 224.0.0.1을 쓰고, WSJT-X에도 같게 설정합니다(Settings › Reporting › UDP Server). 그러면 모두 받을 수 있습니다. 이 PC에서 실행 중인 프로그램만 인정합니다. 내 WSJT-X가 다른 컴퓨터에 있으면 **Da un altro PC**(다른 PC에서)를 켜세요.
 
 ### 온라인 점수
 
@@ -1680,13 +1703,13 @@ IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 �
 
 ### 백업
 
-**Cartella di copia (anche cloud)**(복사 폴더(클라우드도 가능)): 예를 들어 OneDrive나 Dropbox 폴더, 또는 USB 메모리. 로그는 10 QSO마다, 그리고 10분마다 새 파일 `… .copia-data-ora.yalog`로 복사됩니다. 로그마다 최근 사본 5개가 남습니다.
+**Cartella di copia (anche cloud)**(복사 폴더(클라우드도 가능)): 예를 들어 OneDrive나 Dropbox 폴더, 또는 USB 메모리. 직접 입력하거나 **Sfoglia…**(찾아보기…)로 고르세요. 로그는 10 QSO마다, 그리고 10분마다 새 파일 `… .copia-data-ora.yalog`로 복사됩니다. 로그마다 최근 사본 5개가 남습니다.
 
 폴더가 없으면 새 콘테스트를 열 때 위쪽의 노란 띠가 제안합니다: **Scegli la cartella…**(폴더 선택…), **Non chiedermelo più**(다시 묻지 않기) 또는 **Chiudi**(닫기)(**Senza cartella**(폴더가 없으면) 상자). USB 메모리가 빠지는 등의 이유로 복사가 더 이상 되지 않으면, 다시 될 때까지 띠가 이유와 함께 알려 줍니다. 열려 있는 로그는 건드리지 않습니다.
 
 ### Club Log
 
-**Invia i QSO a Club Log**(QSO를 Club Log로 보내기)를 켜면 **DXpedition** 콘테스트에서 기록한 QSO가 바로 clublog.org로 갑니다. **Anche nei contest**(콘테스트에서도)를 켜면 모든 콘테스트에서 보냅니다. 네트워크가 없으면 QSO가 대기열에 남았다가 복구되면 전송됩니다. 필요한 것: **E-mail**, **Password**(Club Log의 «Application Password» 권장), **Nominativo del log**(로그 콜사인, 비우면 열린 콘테스트의 콜사인), 그리고 Club Log 헬프데스크에 요청하면 발급되는 **Chiave API**(API 키).
+**Invia i QSO a Club Log**(QSO를 Club Log로 보내기)를 켜면 **DXpedition** 콘테스트에서 기록한 QSO가 바로 clublog.org로 갑니다. **Anche nei contest**(콘테스트에서도)를 켜면 모든 콘테스트에서 보냅니다. 네트워크가 없으면 QSO가 대기열에 남았다가 복구되면 전송됩니다. Club Log이 QSO를 거부하면 어느 QSO가 왜 거부되었는지 아래쪽 막대에 나오고, 나머지는 계속 전송됩니다. 필요한 것: **E-mail**, **Password**(Club Log의 «Application Password» 권장), **Nominativo del log**(로그 콜사인, 비우면 열린 콘테스트의 콜사인), 그리고 Club Log 헬프데스크에 요청하면 발급되는 **Chiave API**(API 키).
 
 **File › Invia tutto il log a Club Log**(파일 › 로그 전체를 Club Log로 보내기)는 로그 전체를 파일 하나로 보냅니다. 처음 보낼 때나 오랫동안 네트워크가 없었을 때 씁니다. IAC 그룹 운용에서는 한 콜사인의 QSO만 나갑니다(12장).
 
@@ -1736,9 +1759,9 @@ IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 �
 - WRTC, 멀티 투, 그리고 멀트 스테이션을 허용하는 멀티 싱글에서는 송신기 열;
 - CQ WW RTTY: 미국과 캐나다 밖의 스테이션은 «DX». IOTA: CATEGORY-DXPEDITION.
 
-**가져오기.** **File › Importa › Log Cabrillo, ADIF o EDI…**(파일 › 가져오기 › Cabrillo, ADIF 또는 EDI 로그…)는 열린 콘테스트에 QSO를 추가하며, 이미 있는 것(같은 콜사인, 밴드, 모드, 분)은 건너뜁니다. 파일에 같은 분의 QSO가 둘 있고 로그에는 하나뿐이면 나머지 하나가 들어갑니다. WAE 콘테스트에서는 Cabrillo(N1MM의 것도 포함)에서 받은 것과 보낸 것 모두 **QTC**도 가져오며, 이미 있는 것은 중복되지 않습니다. **File › Importa › Definizione di contest N1MM (.udc)…**(파일 › 가져오기 › N1MM 콘테스트 정의 (.udc)…)는 콘테스트를 추가합니다(프로필의 `contest`에 저장). UDC가 모든 것을 기술하지는 않으므로 점수와 멀티플라이어를 확인하세요.
+**가져오기.** **File › Importa › Log Cabrillo, ADIF o EDI…**(파일 › 가져오기 › Cabrillo, ADIF 또는 EDI 로그…)는 먼저 고른 모든 파일의 요약을 보여 줍니다: 콜사인, 날짜, 새 QSO와 이미 로그에 있는 QSO, 그리고 경고(다른 콘테스트, 다른 콜사인, 시간 범위 밖). **Importa**(가져오기)를 누르면 프로그램이 원본 옆에 로그 사본을 만들고 QSO를 추가하며, 이미 있는 것(같은 콜사인, 밴드, 모드, 분)은 건너뜁니다. 파일에 같은 분의 QSO가 둘 있고 로그에는 하나뿐이면 나머지 하나가 들어갑니다. WAE 콘테스트에서는 Cabrillo(N1MM의 것도 포함)에서 받은 것과 보낸 것 모두 **QTC**도 가져오며, 이미 있는 것은 중복되지 않습니다. **File › Importa › Definizione di contest N1MM (.udc)…**(파일 › 가져오기 › N1MM 콘테스트 정의 (.udc)…)는 콘테스트를 추가합니다(프로필의 `contest`에 저장). UDC가 모든 것을 기술하지는 않으므로 점수와 멀티플라이어를 확인하세요. **Modifica › Annulla ultima modifica al log**(편집 › 로그의 마지막 변경 취소)는 QTC까지 포함해 모두 한꺼번에 없애며, 다른 스테이션에서도 없앱니다.
 
-**EDI 파일 가져오기.** 먼저 미리 보기가 나타납니다: 새 QSO가 몇 개인지, 이미 로그에 있는 것이 몇 개인지(같은 국과 밴드, 10분 이내. 중복을 모드별로 세는 콘테스트에서는 CW와 음성이 서로 다른 QSO), 그리고 파일이 다른 콘테스트나 다른 콜사인의 것이면 경고가 나옵니다. `ERROR` 줄은 빠집니다. QSO는 **Unisci**(합치기) 버튼을 눌러야만 들어가며, **Modifica › Annulla ultima modifica al log**(편집 › 로그의 마지막 변경 취소)로 모두 한꺼번에 없앱니다.
+**EDI 파일 가져오기.** 요약에서는 같은 국과 밴드의 QSO가 10분 이내에 있으면 이미 로그에 있는 것으로 봅니다(중복을 모드별로 세는 콘테스트에서는 CW와 음성이 서로 다른 QSO). `ERROR` 줄은 빠집니다.
 
 주최 측에 로그를 제출하는 것은 주최 측 웹사이트나 이메일로, 내보낸 Cabrillo(또는 EDI) 파일을 써서 합니다.
 
@@ -1759,7 +1782,7 @@ IAC에서 콜사인은 그 소유자만 쓸 수 있습니다. 그룹은 PC 한 �
 
 ### 제출용 EDI 로그 준비
 
-**File › Prepara i log EDI per l'invio…**(파일 › 제출용 EDI 로그 준비…)는 교신한 각 밴드의 EDI 파일을 곧바로 `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA`에 쓰고(포터블 버전에서는 `profilo/EDI`. **Cambia cartella…**(폴더 변경…)로 다른 폴더를 고를 수 있음), 보고서 `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`도 만들며, 로그 검사 로봇(IARU/ARI 로봇, VHFcc, UBN 보고서)처럼 검사합니다. 위에는 밴드별 요약: QSO, 중복, 점수, 총점, ODX, 섹션, 부문. 아래에는 지적 사항이 밴드별로, 오류부터 표시됩니다: 없거나, 잘못되었거나, 4자리인 로케이터. 데이터베이스(콜 히스토리, MasterVHF, CALL3, vhf.csv: 둘 다 표시)의 것이나 같은 국이 다른 밴드에서 보낸 것과 다른 로케이터. 내 로케이터와 같은 로케이터. 파일의 밴드를 벗어난 주파수. 표시되지 않은 중복. 날짜를 벗어나거나 콘테스트 시간보다 긴 QSO. 없거나, 숫자가 아니거나, 반복되거나, 빠진 번호가 있는 RST와 일련번호. RST와 맞지 않는 모드 코드. 잘못된 콜사인. 불완전한 헤더(PCall, PWWLo, PSect, PBand, RName, RHBBS의 이메일, 멀티 오퍼레이터의 운용자, TName). 다시 계산한 점수, 합계, ODX. 마이크로파에서 이례적인 거리. 유럽에서는 콘테스트 중에 로케이터를 바꾸지 않습니다: 다른 로케이터로 보낸 QSO나 PWWLo가 서로 다른 밴드별 파일은 오류입니다. 지적 사항을 클릭하면 로그에서 그 QSO가 선택됩니다(고치려면 로그를 더블 클릭). 그다음 **Ricontrolla e riscrivi**(다시 검사하고 다시 쓰기)를 누릅니다. 규정의 섹션을 고르지 않았으면 창이 알려 주고 **Dati e categoria…**(정보와 부문…)에서 고를 수 있습니다. **Apri cartella**(폴더 열기)는 콘테스트 사이트에 올릴 준비가 된 파일을 보여 줍니다.
+**File › Prepara i log EDI per l'invio…**(파일 › 제출용 EDI 로그 준비…)는 교신한 각 밴드의 EDI 파일을 곧바로 `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA`에 쓰고(포터블 버전에서는 `profilo/EDI`. **Cambia cartella…**(폴더 변경…)로 다른 폴더를 고를 수 있음), 보고서 `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`도 만들며, 로그 검사 로봇(IARU/ARI 로봇, VHFcc, UBN 보고서)처럼 검사합니다. 위에는 밴드별 요약: QSO, 중복, 점수, 총점, ODX, 섹션, 부문. 아래에는 지적 사항이 밴드별로, 오류부터 표시됩니다: 없거나, 잘못되었거나, 4자리인 로케이터. 데이터베이스(콜 히스토리, MasterVHF, CALL3, vhf.csv: 둘 다 표시)의 것이나 같은 국이 다른 밴드에서 보낸 것과 다른 로케이터. 내 로케이터와 같은 로케이터. 파일의 밴드를 벗어난 주파수. 표시되지 않은 중복. 날짜를 벗어나거나 콘테스트 시간보다 긴 QSO. 없거나, 숫자가 아니거나, 반복되거나, 빠진 번호가 있는 RST와 일련번호. RST와 맞지 않는 모드 코드. 잘못된 콜사인. 불완전한 헤더(PCall, PWWLo, PSect, PBand, RName, RHBBS의 이메일, 멀티 오퍼레이터의 운용자, TName). 다시 계산한 점수, 합계, ODX. 마이크로파에서 이례적인 거리. 유럽에서는 콘테스트 중에 로케이터를 바꾸지 않습니다: 다른 로케이터로 보낸 QSO나 PWWLo가 서로 다른 밴드별 파일은 오류입니다. 지적 사항을 클릭하면 로그에서 그 QSO가 선택됩니다(고치려면 로그를 더블 클릭). 그다음 **Ricontrolla e riscrivi**(다시 검사하고 다시 쓰기)를 누릅니다. 규정의 섹션을 고르지 않았으면 창이 알려 주고 **Dati e categoria…**(정보와 부문…)에서 고를 수 있습니다. **Apri cartella**(폴더 열기)는 콘테스트 사이트에 올릴 준비가 된 파일을 보여 줍니다. EDI 파일을 직접 고쳤으면 프로그램이 마음대로 다시 쓰지 않습니다: **Tieni il mio**(내 것 유지) 또는 **Riscrivi**(다시 쓰기)를 묻습니다. 유지한 파일은 나중에 로그를 고쳐도 그대로 남습니다. **Ricontrolla e riscrivi**(다시 검사하고 다시 쓰기)를 누르면 다시 묻습니다.
 
 **보낼 곳.** 위쪽에는 로그를 보낼 주소, 마감, 규정의 참고 사항이 있으며 **Apri**(열기)로 사이트나 메일로 갑니다. 프로그램은 아무것도 저절로 보내지 않습니다. 밴드마다 마감일이 다르면 각 밴드 옆의 **Entro il**(마감) 열에 그 날짜가 나옵니다. 위쪽과 시작할 때의 알림에는 가장 가까운 날짜가 나옵니다. IAC 그룹 운용에서는 운용자마다, 밴드마다 파일이 하나씩 있습니다(12장).
 
@@ -1964,7 +1987,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 **Schermo**(화면): **Disegno software**(소프트웨어 렌더링)는 오래된 그래픽 드라이버에서 검은 창, 깜박임, 멈춤이 생길 때 씁니다. 다음 실행부터 적용됩니다.
 
-**Amplificatore**(앰프): Modello(모델), Porta COM dell'ampli(앰프 COM 포트), Velocità(속도, 0 = 모델 표준), Indirizzo IP(IP 주소, 네트워크 앰프. 비우면 COM 포트), Porta di rete(네트워크 포트, 0 = 표준), Banda automatica(자동 밴드, 기본 켜짐).
+**Amplificatore**(앰프): Modello(모델), Porta COM dell'ampli(앰프 COM 포트), Velocità(속도, 0 = 모델 표준), Indirizzo IP(IP 주소, 네트워크 앰프. 비우면 COM 포트), Porta di rete(네트워크 포트, 0 = 표준), Banda automatica(자동 밴드, 기본 켜짐), Pannello SPE Expert(SPE Expert 패널, 기본 켜짐).
 
 **SO2R (dispositivo OTRSP)**(SO2R: OTRSP 장치): Dispositivo(장치, 기본 없음), Porta COM del dispositivo(장치 COM 포트), Velocità(속도, 9600), Cuffie(헤드폰, 기본 포커스 무선기만), Banda al dispositivo(장치로 밴드 전송, 꺼짐)와 **Prova manuale…**(수동 시험…) 버튼. 자세한 내용은 10장 «SO2R: OTRSP 장치».
 
@@ -1976,14 +1999,14 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 |---|---|
 | Cluster / RBN / skimmer(클러스터 / RBN / 스키머) | Cluster(클러스터: 목록 또는 자기 주소), Indirizzo tuo n. 1 e n. 2(자기 주소 1, 2), Connetti all'avvio(시작 시 연결) |
 | Band map(밴드맵) | 순서, 색과 거리를 정하는 빈 구간; Tieni gli spot scritti da persone(사람이 올린 스폿 유지, 30분)와 Tieni gli spot automatici(자동 스폿 유지, 30분), 5에서 240까지; 50 MHz 이상에서 CQ의 거리, 약한 음성 신호에서(3000 Hz)와 아주 강한 음성 신호에서(10000 Hz); Frequenza di chiamata(호출 주파수)(알림, 켜짐); Distanza per «Nascondi oltre… km»(«… km 넘으면 숨기기»의 거리)(800)(11장) |
-| Altri programmi(다른 프로그램) | Messaggi UDP come N1MM(N1MM 방식 UDP 메시지), Destinazione(대상)와 RadioInfo subito oltre (Hz)(이 값을 넘으면 즉시 RadioInfo(Hz)). WSJT-X / JTDX / MSHV / NBMODES, Porta UDP(UDP 포트), Indirizzo multicast(멀티캐스트 주소) |
+| Altri programmi(다른 프로그램) | Messaggi UDP come N1MM(N1MM 방식 UDP 메시지), Destinazione(대상)와 RadioInfo subito oltre (Hz)(이 값을 넘으면 즉시 RadioInfo(Hz)). WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC(다른 PC에서, 꺼짐), Porta UDP(UDP 포트), Indirizzo multicast(멀티캐스트 주소) |
 | Punteggio online(온라인 점수) | Questo contest(이 콘테스트), Tutti i contest(모든 콘테스트), Ogni (minuti)(간격, 분), contestonlinescore.com과 Nominativo e Password COSB(COSB 콜사인과 비밀번호), contestscope.com, contest.run과 Utente e Password(사용자와 비밀번호), Altri server(다른 서버)와 Utente e Password, Ultimo invio(마지막 전송)와 Invia ora(지금 보내기) |
 | Aggiornamento automatico(자동 업데이트) | Cerca da solo le versioni nuove(새 버전을 자동으로 찾기); Versione nuova(새 버전)(내려받아 두었다가 프로그램을 닫을 때 설치); Questa installazione(이 설치본): 유형, 마지막 확인, 필요하면 직접 입력할 명령(2장) |
 | Backup(백업) | Cartella di copia(복사 폴더); Senza cartella(폴더가 없으면)(새 콘테스트를 열 때 제안); Log di una versione più nuova(더 새로운 버전의 로그)(알림, 켜짐) |
 | Club Log | Invia i QSO(QSO 보내기), Anche nei contest(콘테스트에서도), E-mail, Password, Nominativo del log(로그 콜사인), Chiave API(API 키) |
 | QRZ.com | Cerca i nominativi(콜사인 검색), Utente(사용자), Password, Invia i QSO al logbook(QSO를 로그북으로 보내기), Anche nei contest(콘테스트에서도), Chiave API del logbook(로그북 API 키) |
 | QLog | Invia i QSO a QLog(QSO를 QLog로 보내기), Metodo(방식: Database 또는 UDP), File qlog.db(qlog.db 파일)와 Sfoglia(찾아보기), Copia di sicurezza(백업), Schemi più recenti(더 새로운 스키마), Indirizzo UDP di QLog(QLog UDP 주소), Prova(시험) |
-| Multi-operatore(멀티 오퍼레이터) | Collega più postazioni(여러 스테이션 연결), Questa postazione(이 스테이션), Nome(이름), Indirizzo della principale(주 스테이션 주소), Porta TCP(TCP 포트), Parola segreta(암호 단어), Regole di trasmissione(송신 규칙), Trasmettitore(송신기); Rete caduta(네트워크 끊김)(위쪽 띠, 켜짐); TX VIETATO(TX 금지)(로그 위의 빨간 상자, 켜짐); CQ automatico e QSO degli altri(자동 CQ와 다른 사람의 QSO)(켜짐) |
+| Multi-operatore(멀티 오퍼레이터) | Collega più postazioni(여러 스테이션 연결), Questa postazione(이 스테이션), Nome(이름), Indirizzo della principale(주 스테이션 주소), Porta TCP(TCP 포트), Parola segreta(암호 단어), PC di fiducia(신뢰하는 PC), Regole di trasmissione(송신 규칙), Trasmettitore(송신기); Rete caduta(네트워크 끊김)(위쪽 띠, 켜짐); TX VIETATO(TX 금지)(로그 위의 빨간 상자, 켜짐); CQ automatico e QSO degli altri(자동 CQ와 다른 사람의 QSO)(켜짐) |
 
 각 항목의 의미는 11, 12, 13장에 있습니다.
 
@@ -2019,7 +2042,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | Alt+F9 / Alt+F10 | CW 속도 −2 / +2 WPM |
 | Ctrl+T | tune(CW에서만) |
 | Ctrl+Home / Ctrl+End | 로그의 첫 / 마지막 QSO |
-| Alt+E | 프로그램 종료 |
+| Alt+E | 프로그램 종료. 콘테스트 중, 송신 중이거나 쓰다 만 QSO가 있으면 먼저 물음(**Chiudi**(닫기) C, **Resta**(계속 사용) R) |
 | Ctrl+A | 밴드맵 / 클러스터 표시 또는 숨기기 |
 | Ctrl+O | 운용 시간과 휴식(5장) |
 | Ctrl+B / Ctrl+Shift+B | 해당 밴드의 로테이터를 상대국 방향으로 돌림 / 모든 로테이터 정지 |
@@ -2079,6 +2102,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 | 오른쪽 클릭 | F 버튼 | 사용 중인 세트(RUN 또는 S&P)에서 그 키의 매크로 열기 |
 | 클릭 | 표시줄의 밴드 | 그 밴드로 QSY |
 | 클릭 / Ctrl+클릭 | 앰프 상태 | OPER/STBY / 경보 리셋 |
+| 오른쪽 클릭 | 앰프 상태(SPE Expert) | Expert의 패널 |
 | 더블 클릭 | 로그 줄 | QSO 편집 |
 | 클릭 / 오른쪽 클릭 | «Da finire»(마무리할 QSO)의 국 | 주파수, 모드, 입력란을 되돌림 / 안테나를 돌리거나 그 국을 제거 |
 | 클릭 / 오른쪽 클릭 | 아래쪽 막대의 «↺ 30 s» | 최근 30초 다시 듣기 / 파일로 저장 |
@@ -2114,6 +2138,8 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 ### 오류
 
+예기치 않은 오류가 나도 프로그램은 닫히지 않습니다: 송신이 멈추고 이유와 함께 **Errore imprevisto**(예기치 않은 오류) 알림이 나타나며, 계속 쓸 수 있습니다.
+
 오류는 프로필의 `diagnosi` 폴더 안 `errori.log`에 기록됩니다(**Aiuto › Apri cartella della diagnosi** = 도움말 › 진단 폴더 열기). 2 MB를 넘으면 파일이 `errori.log.1`이 되고 새 파일이 열립니다.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**(도움말 › 진단 파일 만들기(개발자에게 보낼 용도)…)는 고른 곳에 zip을 저장하며, 내용은 다음과 같습니다:
@@ -2138,6 +2164,7 @@ OK를 누르면 콘테스트가 다시 열리고 점수가 재계산됩니다.
 
 | 문제 | 해결 방법 |
 |---|---|
+| «il PTT non è pronto»(PTT가 준비되지 않았습니다) | PTT 포트가 없거나 무선기가 응답하지 않음: 케이블과 Impostazioni › Radio(설정 › 무선기)의 **PTT**를 확인. 다음 메시지 때 프로그램이 다시 시도함 |
 | «Hamlib non trovata»(Hamlib을 찾을 수 없음) | Windows: Hamlib은 패키지에 포함. Linux: `libhamlib4` 설치. macOS: Homebrew로 Hamlib 설치. 또는 **Cartella di Hamlib**(Hamlib 폴더)를 지정 |
 | «La porta del CAT è aperta da Hamlib»(CAT 포트를 Hamlib이 열고 있음) | 같은 포트에서 DTR/RTS를 쓰려면 **Porta condivisa (ponte interno)**(공유 포트(내부 브리지))를 켬 |
 | «CAT perso»(CAT 끊김), 주파수가 빨간색 | 무선기가 응답하지 않음: 케이블, 전원, 포트를 확인. 로그는 계속됨. 첫 QSO에서 밴드를 확인(10장) |
@@ -2190,7 +2217,7 @@ YA-CONTEST는 자유 소프트웨어입니다: GNU General Public License v3.0 �
 
 ## 20. VHF 모듈: ON4KST 채팅과 aircraft scatter
 
-VHF 모듈은 두 번째 프로그램 **YA-CONTEST-VHF**로, VHF/UHF 콘테스트 중 두 번째 화면에서 쓰기 위한 것입니다. YA-CONTEST와 함께 설치되지만(시작 메뉴: «YA-CONTEST VHF»), YA-CONTEST가 이미 실행 중일 때만 시작됩니다. 그렇지 않으면 경고를 내고 닫힙니다. 이렇게 해서 주 프로그램을 가볍게 유지합니다. 이 스테이션의 밴드 중 하나를 쓰는 VHF 콘테스트에서는 키보드 포커스를 가져가지 않고 저절로 열리며, 프로그램과 함께 닫힙니다. HF 밴드도 있는 콘테스트에서는 무선기가 그중 50 MHz 이상인 밴드로 갈 때만 열립니다. 직접 닫으면 콘테스트를 바꿀 때까지 다시 나타나지 않습니다. **Visualizza › Apri il modulo VHF**(보기 › VHF 모듈 열기)에서도 열 수 있습니다. **Impostazioni › Modulo VHF da solo nei contest VHF**(설정 › VHF 콘테스트에서 VHF 모듈 자동 열기)에서 끕니다.
+VHF 모듈은 두 번째 프로그램 **YA-CONTEST-VHF**로, VHF/UHF 콘테스트 중 두 번째 화면에서 쓰기 위한 것입니다. YA-CONTEST와 함께 설치되지만(시작 메뉴: «YA-CONTEST VHF»), YA-CONTEST가 이미 실행 중일 때만 시작됩니다. 그렇지 않으면 경고를 내고 닫힙니다. 한 번에 하나만 열립니다: 다시 열면 이미 열려 있다는 알림이 나옵니다. 이렇게 해서 주 프로그램을 가볍게 유지합니다. 이 스테이션의 밴드 중 하나를 쓰는 VHF 콘테스트에서는 키보드 포커스를 가져가지 않고 저절로 열리며, 프로그램과 함께 닫힙니다. HF 밴드도 있는 콘테스트에서는 무선기가 그중 50 MHz 이상인 밴드로 갈 때만 열립니다. 직접 닫으면 콘테스트를 바꿀 때까지 다시 나타나지 않습니다. **Visualizza › Apri il modulo VHF**(보기 › VHF 모듈 열기)에서도 열 수 있습니다. **Impostazioni › Modulo VHF da solo nei contest VHF**(설정 › VHF 콘테스트에서 VHF 모듈 자동 열기)에서 끕니다.
 
 > ℹ 참고: 두 프로그램의 연결은 로컬입니다(127.0.0.1, 포트 12071). **Impostazioni › Rete… › Collegamento modulo VHF**(설정 › 네트워크… › VHF 모듈 연결)에서 켭니다(기본으로 켜짐).
 
@@ -2274,7 +2301,7 @@ DL2ALF의 AirScout를 쓴다면 AirScout 옵션에서 그 서버를 켜세요(UD
 
 ### 지형(Copernicus)
 
-AirScout가 없어도 모듈은 Copernicus 디지털 모델(GLO-90, 약 90 m; 요청 시 GLO-30)로 나와 DX에서 항공기까지 지형 너머의 가시선을 확인할 수 있습니다. 타일은 **Scarica il terreno Copernicus**(Copernicus 지형 내려받기)를 켰을 때만, 경로를 따라서만 내려받으며, 프로필의 `dem` 폴더에 남습니다. 내 안테나 높이는 **Procedura guidata**(설정 마법사)나 **Impostazioni…**(설정…)에 적으며, 설정에는 k 계수(기본 4/3)도 있습니다.
+AirScout가 없어도 모듈은 Copernicus 디지털 모델(GLO-90, 약 90 m; 요청 시 GLO-30)로 나와 DX에서 항공기까지 지형 너머의 가시선을 확인할 수 있습니다. 타일은 **Scarica il terreno Copernicus**(Copernicus 지형 내려받기)를 켰을 때만, 경로를 따라서만 내려받으며, 프로필의 `dem` 폴더에 남습니다. 메모리에서 지형은 최대 300 MB를 차지합니다. **Impostazioni…**(설정…)의 **Terreno sul disco**(디스크의 지형) 항목에서 차지하는 공간을 볼 수 있고 **Svuota**(비우기)로 지웁니다(첫 클릭은 확인을 요청함). 필요한 구역은 다시 내려받습니다. 내 안테나 높이는 **Procedura guidata**(설정 마법사)나 **Impostazioni…**(설정…)에 적으며, 설정에는 k 계수(기본 4/3)도 있습니다.
 
 > ℹ 참고: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ AirScout가 없어도 모듈은 Copernicus 디지털 모델(GLO-90, 약 90 m; �
 
 아래쪽 **Aircraft scatter** 탭 옆에 콘테스트를 돕는 탭이 다섯 개 있습니다. 설정은 모듈의 **Impostazioni…**(설정…) 맨 아래 «Strumenti VHF»(VHF 도구) 부분에 있습니다. 첫 번째 **안테나 지향**은 안테나를 어디로 돌리면 좋은지 알려 줍니다: 각 방향에서 아직 교신할 국의 km를 합산하고(ON4KST 채팅, 클러스터, 앞으로 10분의 스케드, 그리고 낮은 비중으로 로케이터 데이터베이스), 최근에 들은 방향의 순위를 낮춥니다. **회전**을 누르거나 방위도를 클릭하면 안테나가 그쪽으로 향합니다. **청취 순회**는 적어 둔 시간에 따라 방향을 차례로 옮기거나(방위각/초, 예: `325/60, 0/60`), **가장 좋은 방향에서** 또는 **국이 많은 서브그리드에서**로 가져온 시간을 씁니다: 송신 중이거나 입력란에 콜사인이 있으면 기다리고, 다른 방법으로 안테나를 돌리면 일시 정지합니다. 금지 구간에 들어가는 단계는 건너뜁니다. CQ를 내는 동안에는 쉬는 사이에도 안테나가 저절로 움직이지 않으며, 순회는 마지막 CQ 1분 뒤에 다시 시작합니다. **Gira anche mentre chiamo CQ, ogni N CQ**(CQ를 내는 동안에도 돌리기, CQ N회마다)(기본으로 꺼짐, N = 3)를 켜면 방향마다 CQ를 N회 내고, 마지막 CQ 뒤의 쉬는 시간 내내 들은 다음 돌립니다. 자동 CQ는 안테나가 도착할 때까지, 최대 1분 30초 기다립니다. F1을 직접 누르면 CQ가 바로 나갑니다. 단계마다 옆에 그 방향의 도시와 국이 많은 6자 서브그리드가 표시됩니다(예: «Roma JN61FU 23, JN61GV 23»). IARU 로봇 데이터베이스(iaru.oevsv.at)에서 내 위치 750 km 이내를 센 것이며, 거리는 **서브그리드 범위(km)**에서 바꿉니다. **모든 서브그리드**를 누르면 모든 나라를 그리드별로 정리한 전체 목록이 열리고, 클릭하면 안테나가 그쪽으로 돕니다. 아래에는 **±1, ±2, ±5, ±10**도 단계, 양방향 **자유 회전**과 **STOP**이 있습니다. **트로포 예보 반영**을 켜면 트로포가 열린 방향의 200 km 넘는 국에 더 큰 비중을 둡니다. 144 MHz 이상에서 적용되고, 50 및 70 MHz는 해당 확인란을 선택해야 하며, HF에서는 꺼져 있습니다. 로테이터가 없으면 직접 돌리라는 알림으로 남습니다.
 
-**Tropo** — 앞으로 72시간의 대류권 전파 예측으로, IC8TEM의 **LIVETROPOVHF** 엔진(GPL-3.0, github.com/ic8tem/LIVETROPOVHF)으로 계산합니다: William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org)의 tropo 지수 지도를 색 단위로 읽어, 내 로케이터에서 주요 국가(I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, 북아프리카…)로 향하는 대권을 따라 표본을 뽑습니다. **새로 고침** 옆의 칸에서 소스를 고릅니다: 두 지도 모두 또는 하나, 또는 **자체 (GFS)**, 즉 모듈이 GFS 모델(NOAA) 프로필로 계산하는 LIVETROPOVHF의 «자체» 예보입니다. 내 4자 그리드 주변 약 1000 km를 3일 동안 3시간 간격으로, 같은 0~10 지수로, 144 MHz에 대해 계산합니다. 선택한 경우에만 모델의 새 실행마다(하루 네 번) 약 1.5 MB를 1분 30초쯤 걸려 내려받습니다. NOAA가 응답하지 않으면 Open-Meteo를 시도합니다. 지면 가까이의 얇은 덕트는 놓칠 수 있습니다.
+**Tropo** — 앞으로 72시간의 대류권 전파 예측으로, IC8TEM의 **LIVETROPOVHF** 엔진(GPL-3.0, github.com/ic8tem/LIVETROPOVHF)으로 계산합니다: William Hepburn(dxinfocentre.com)과 F5LEN(tropo.f5len.org)의 tropo 지수 지도를 색 단위로 읽어, 내 로케이터에서 주요 국가(I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, 북아프리카…)로 향하는 대권을 따라 표본을 뽑습니다. **새로 고침** 옆의 칸에서 소스를 고릅니다: 두 지도 모두 또는 하나, 또는 기본값인 **자체 (GFS)**: 모듈이 GFS 모델(NOAA) 프로필로 계산하는 LIVETROPOVHF의 «자체» 예보입니다. 내 4자 그리드 주변 약 1000 km를 3일 동안 3시간 간격으로, 같은 0~10 지수로, 144 MHz에 대해 계산합니다. 내려받기가 켜져 있으면 모델의 새 실행마다(하루 네 번) 약 1.5 MB를 1분 30초쯤 걸려 내려받습니다. NOAA가 응답하지 않으면 Open-Meteo를 시도합니다. 지면 가까이의 얇은 덕트는 놓칠 수 있습니다.
 
 - 표는 방향마다 한 행(방위각과 거리), 6시간마다 한 열입니다. 숫자는 경로의 평균 지수이며 Hepburn 범례의 색으로 표시됩니다. «Fino a»(까지)는 평균이 3 이상을 유지하는 거리입니다.
 - 왼쪽의 로즈는 **Ora**(시각)에서 고른 시각의 같은 방향들을 보여 줍니다: 색칠된 선은 덕트가 열려 있는 곳까지 뻗습니다.
 - 위쪽에는 예상되는 최고의 오픈을, 안테나를 돌릴 방위각과 시도할 밴드(지수 2–4: 144; 4–6: 432도; 6–8: 1296도; 8 이상: 덕트, 마이크로파도)와 함께 보여 줍니다. 밴드는 콘테스트의 밴드로 한정됩니다.
 - 행(또는 선)을 클릭: 자세한 내용과 그 방향으로 **Gira il rotore**(로테이터 돌리기).
-- 지도는 LIVETROPOVHF와 같은 방식(같은 페이지, 같은 파일, 6시간마다)으로 내려받아 프로필의 `tropo` 폴더에 보관합니다: 6시간 안에 모듈을 다시 열면 다시 받지 않습니다. 설치된 **LIVETROPOVHF**의 폴더를 지정하고 거기에 최근 지도(`Dati` 폴더)가 있으면, 모듈은 아무것도 내려받지 않고 그것을 씁니다. **Apri LIVETROPOVHF**(LIVETROPOVHF 열기)는 전체 지도와 실시간 스폿을 위해 그 프로그램을 실행합니다.
+- 지도는 LIVETROPOVHF와 같은 방식(같은 페이지, 같은 파일, 6시간마다)으로 내려받아 프로필의 `tropo` 폴더에 보관합니다: 6시간 안에 모듈을 다시 열면 다시 받지 않습니다. 중간에 회선이 끊기면 받지 못한 시각에는 이전 지도가 남고 한 시간 뒤에 다시 시도합니다. 설치된 **LIVETROPOVHF**의 폴더를 지정하고 거기에 최근 지도(`Dati` 폴더)가 있으면, 모듈은 아무것도 내려받지 않고 그것을 씁니다. **Apri LIVETROPOVHF**(LIVETROPOVHF 열기)는 전체 지도와 실시간 스폿을 위해 그 프로그램을 실행합니다.
+
+모듈 위쪽의 **Mappa tropo**(트로포 지도) 버튼은 YA-CONTEST가 GFS 기상 모델의 데이터로 계산한 예보를 보여 주는 창을 엽니다. 색은 약함에서 매우 강함까지입니다: 화살표로 앞으로 24시간을 보고, 위쪽 버튼으로 밴드를 바꿉니다. 이 창은 QSO 입력란에서 키보드 포커스를 가져가지 않으며 원하는 곳에 둘 수 있습니다.
+
+열리자마자 모듈이 스스로 덕트, 즉 신호를 멀리 나르는 공기층을 찾습니다. 어떤 나라로 향하는 초록색 선은 덕트 가능성 높음, 주황색은 가능성 있음, 보라색 점선은 데이터 부족, 가는 회색은 덕트 없음입니다. 초록색이나 주황색 점선은 덕트가 더 늦게, 나라 아래에 적힌 시각에 온다는 뜻입니다. 나라를 클릭하면 아래쪽에서 덕트가 어느 높이 사이에 있는지, 내 안테나가 그 안에 있는지, 몇 시(UTC)에 어느 밴드에서 열리는지 볼 수 있습니다. **Gira a…**(…로 회전)는 안테나를 돌립니다. 안테나가 저절로 움직이는 일은 없습니다.
+
+처음에는 데이터를 내려받는 데 2분쯤 걸리며 취소할 수 있습니다. 그 뒤로는 최대 6시간마다 한 번입니다. **Impostazioni…**(설정…)의 «Strumenti VHF»(VHF 도구) 부분에서 버튼, 자동 찾기, 내려받기를 끄고 지면 높이를 적습니다: 비워 두면 이미 내려받은 지형의 높이를 쓰고, 그것도 없으면 모델의 높이를 쓰는데, 해안과 산 가까이에서는 실제와 크게 다를 수 있습니다. 격자 칸은 약 100 km입니다: 예보는 어디를 시도할지 알려 줄 뿐 교신을 보장하지 않습니다.
 
 > ℹ 참고: 지수는 모델에 의한 예측입니다: 항상 비컨과 클러스터의 스폿으로 확인하십시오.
 

@@ -4,6 +4,11 @@ Ampli: {0}	Magnari: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: tíðnisvið utan opinnar keppni (aðeins viðvörun)
 Ampli di nuovo in OPER ({0})	Magnari aftur í OPER ({0})
 Trasmissione bloccata: {0}	Sending stöðvuð: {0}
+non conferma i {0}	staðfestir ekki {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Sending stöðvuð: magnarinn er þegar að senda og {0}
+l'amplificatore {0}	magnarinn {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Magnari í STBY: {0}, sent er aðeins með stöðinni
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Magnari: var í OPER og svarar ekki, athugaðu tíðnisvið og STBY á magnaranum
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Sending stöðvuð: {0} og magnarinn staðfestir ekki STBY
 Amplificatore non risponde: è acceso?	Magnarinn svarar ekki: er kveikt á honum?
 Ampli: non risponde, è acceso?{0}	Magnari: svarar ekki, er kveikt á honum?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	enginn magnari
 ACOM serie S (500S…2020S)	ACOM S-lína (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (net)
 Ampli Italab: allarme {0}	Italab-magnari: viðvörun {0}
+Ampli Italab: {0}	Italab-magnari: {0}
 ROS	SWR
 potenza	afl
 corrente	straumur
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE-magnari: {0}
 Ampli KPA500: {0}	KPA500-magnari: {0}
 Ampli KPA1500: {0}	KPA1500-magnari: {0}
 Ampli PowerGenius: {0}	PowerGenius-magnari: {0}
-Ampli: cambio banda non riuscito	Magnari: ekki tókst að skipta um tíðnisvið
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: mest {1} W úr stöðinni (forritið stillir ekki aflið)
 Frequenza non cambiata: {0}	Tíðni ekki breytt: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Leiðréttu: Stillingar › Stöð › Tafla eftir tíðnisviði
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	{0}-sía: {1} Hz
 largo	breið
 stretto	þröng
 Filtro {0} Hz	Sía {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Sending stöðvuð: forritið hafði ekki svarað í 5 sekúndur
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Fjarstöð (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	fjarstýrð stöð (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Hvassviðri: {0} km/klst úr {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vindur {0} km/klst: loftnetið eftir vindstefnu, {1}°
 TX vietato: {0}	TX BANNAÐ: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: aðalstöðin er nú {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: leyniorð netsins búið til. Hinar tölvurnar biðja um aðgang og eru samþykktar hér
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: þessi tölva er komin inn á netið, leyniorð móttekið og vistað
+ (ATTENZIONE, altro nominativo: {0})	 (ATHUGIÐ, annað kallmerki: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} gefur upp annan lykil en áður{1}: er þetta sama tölvan, enduruppsett?
+, codice {0}	, kóði {0}
+È lo stesso PC	Þetta er sama tölvan
+Rifiuta	Hafna
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} biður um aðgang að netinu: stendur kóðinn {1} á þeirri tölvu?
+Accetta	Samþykkja
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Beðið um aðgang að netinu: athugaðu kóðann {0} á aðalstöðinni og ýttu þar á Samþykkja
+Non collegato: {0}. Si continua a registrare qui	Ekki tengt: {0}. Skráning heldur áfram hér
+Chiedi di nuovo	Biðja aftur
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Tvær aðalstöðvar: {0} varð aðalstöð{1} á meðan þessi var aftengd
 un'altra	önnur
  alle {0}	 kl. {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Klukkan borin saman við {0} kl. {1} UTC: frávik {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Varúð: {0} (þjónn {1}). Tímar QSO verða rangir: samstilltu klukku tölvunnar.
 Orologio a posto: scarto {0} s ({1})	Klukkan er rétt: frávik {0} s ({1})
-Importa {0}	Flytja inn {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Í skránni: {0}, sem {1} í þessari dagbók.\n\nÞau fara inn sem QSO annars stjórnanda, með eigin tvítekningar, stig og EDI-skrá. Fylltu svo út lokator og gögn í Stjórnendur hópsins.
-{0} QSO di {1}	{0} QSO frá {1}
-c'è	er ekki
-ci sono	eru ekki
-Aggiungi e importa	Bæta við og flytja inn
 loc	lokator
 Split: radio non collegata	Split: stöð ekki tengd
 Split: non durante la trasmissione	Split: ekki meðan á sendingu stendur
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Tillaga: {0}° · {1} eftir að ná
 Consiglio: {0}°	Tillaga: {0}°
 Rotore → {0}° (automatico)	Snúningsmótor → {0}° (sjálfvirkt)
 Direzione sconosciuta: serve il locatore	Stefna óþekkt: lokator þarf
-Rotore fermo	Snúningsmótor stopp
-Rotori fermi	Snúningsmótorar stopp
+STOP ai rotori…	STOP á snúningsmótora…
+STOP al rotore…	STOP á snúningsmótor…
+fermo	stopp
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP sent, en hann gefur ekki upp stöðu sína: athugaðu hvort hann sé stopp
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP BARST EKKI ({0}). Reyni aftur; ef hann snýst enn skaltu taka strauminn af stýringunni
+gira ancora dopo lo STOP, lo ripeto	snýst enn eftir STOP, ég endurtek það
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	SNÝST ENN eftir þrjú STOP: taktu strauminn af stýringunni
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP BARST ALDREI ({0}): athugaðu loftnetið, og ef það snýst skaltu taka strauminn af stýringunni
 In trasmissione: l'accordatore non si tocca	Í sendingu er ekki átt við loftnetsstillinn
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-þjónn 0.6.3: stilling loftnetsins getur lokað á sendingu í nokkrar mínútur (sá sem er við stöðina hefur forgang); uppfærðu þjóninn í 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY í FSK ekki virkt (lína eða tengi ekki tiltækt): athugaðu Stillingar › Stöð, eða veldu AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom á neti: IP-vistfang stöðvarinnar vantar (Stillingar › Stöð)
 Radio non collegata: {0} (ritento)	Stöð ekki tengd: {0} (reyni aftur)
 WinKeyer pronto	WinKeyer tilbúinn
+WinKeyer: {0} (ritento)	WinKeyer: {0} (reyni aftur)
 lettera per lettera	staf fyrir staf
 Keyer CW: {0}	CW-keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (reyni aftur við næstu sendingu)
+non aperta: {0}	ekki opnað: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT-tengið er opið hjá Hamlib: til að nota DTR/RTS á sama tengi skaltu virkja innri brúna.
+{0} (riprovo alla prossima trasmissione)	{0} (reyni aftur við næstu sendingu)
 Nessuna radio (Impostazioni › Radio)	Engin stöð (Stillingar › Stöð)
 {0} · collegamento…	{0} · tengist…
 {0} · errore: {1}	{0} · villa: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer ekki stilltur (S
 il keyer CW non è pronto (Impostazioni › Radio)	CW-keyerinn er ekki tilbúinn (Stillingar › Stöð)
 In fonia i tasti F suonano i messaggi registrati	Í tali spila F-lyklarnir upptekin skilaboð
 Trasmissione: {0}	Sending: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Skilaboð fóru ekki af stað: PTT er ekki tilbúið (Stillingar › Stöð)
+il PTT non è pronto	PTT er ekki tilbúið
 Messaggio non partito: la radio non è collegata	Skilaboð fóru ekki af stað: stöðin er ekki tengd
 il keyer CW non ha trasmesso	CW-keyerinn sendi ekki
 il keyer FSK non ha trasmesso	FSK-keyerinn sendi ekki
 RTTY in FSK non attivo	RTTY í FSK ekki virkt
 libreria RTTY non trovata	RTTY-safnið fannst ekki
+il PTT non è pronto (Impostazioni › Radio)	PTT er ekki tilbúið (Stillingar › Stöð)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: sending stendur yfir, bíddu þar til henni lýkur eða stöðvaðu hana með Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: fjarstýrða stöðin getur ekki sent núna
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: þarf CW-keyer (DTR/RTS, WinKeyer, hljóð) eða stöð tengda um CAT
 {0} in coda ({1})	{0} í biðröð ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-afkóðari: {0} — ný t
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-afkóðari ekki tiltækur: {0} (athugaðu hljóðinnganginn í Stillingar › Stöð)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY stillt: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY ekki tiltækt: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO barst frá annarri tölvu ({0}) og var ekki skráð. Ef þitt WSJT-X keyrir þar skaltu kveikja á «Frá annarri tölvu» í Stillingar › Net
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ekki tengt: annað forrit hefur þegar tekið UDP-tengi {0} til einkanota (JTAlert, GridTracker, annað dagbókarforrit eða eintak af YA-CONTEST sem er enn opið). Lokaðu því, eða notaðu multicast-vistfangið 224.0.0.1 bæði í WSJT-X og hér (Stillingar › Net), þá taka allir við.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: netfang, lykilorð, kallmerki eða API-lykil vantar (Stillingar › Net)
 Registrato da {0}: {1}	Skráð af {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster ekki tengt, ekki sent: {0}
 Al cluster: {0}	Til cluster: {0}
 Scrivi il nominativo da segnalare	Sláðu inn kallmerkið sem á að tilkynna
 Spot inviato: {0}	Spot sent: {0}
+{0} delle {1}	{0} kl. {1}
 Multi-op: regole «{0}»	Multi-op: reglur «{0}»
 Multi-op non avviato: {0}	Multi-op ekki ræst: {0}
 Automatica (dal contest e dalla categoria)	Sjálfvirkt (eftir keppni og flokki)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	tíðnin er í tíðnibili vitanna
 la frequenza della radio col transverter è impossibile	tíðni stöðvarinnar með transverter er ómöguleg
 fermata dall'amplificatore	stöðvuð af magnaranum
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW-lyklaborð: enginn CW-keyer (Stillingar › Stöð)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW-lyklaborð: PTT er ekki tilbúið (Stillingar › Stöð)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API-lykli hafnað, sendingar stöðvaðar ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(takmörkuð gögn: XML-áskrift hjá QRZ er nauðsynleg)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: engin QSO til að senda fyrir {0}, kallmerki dagbókarinnar á Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Engin QSO til að flytja út
 Cartella per i file EDI (uno per banda)	Mappa fyrir EDI-skrár (ein á hvert tíðnisvið)
 Scritti {0} file EDI{1} in {2}	{0} EDI-skrár skrifaðar{1} í {2}
  di {0} operatori	 fyrir {0} stjórnendur
+; tenuti i tuoi: {0}	; þínum haldið: {0}
 Testo	Texti
 Esportazione non riuscita: {0}	Útflutningur mistókst: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Uppgefin stig ({0}): {1}   {2} QSO, stig {3}, margfaldarar {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Greiningarskrá vistuð: {0}
 File di diagnosi non creato: {0}	Greiningarskrá ekki búin til: {0}
 Salva {0}	Vista {0}
 Salvato {0}	Vistað {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Flytja Cabrillo-, ADIF- eða EDI-dagbók inn í opnu keppnina
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO flutt inn ({1} þegar til staðar)
- e {0} QTC ({1} già presenti)	 og {0} QTC ({1} þegar til staðar)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC sleppt: þessi keppni hefur þau ekki
-Importazione non riuscita: {0}	Innflutningur mistókst: {0}
 Importa macro N1MM (.mc)	Flytja inn N1MM-fjölva (.mc)
 Macro N1MM	N1MM-fjölvar
 Macro non lette: {0}	Fjölvar ekki lesnir: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Reikna aftur
 Non riesco a calcolare le categorie di questo log.	Ekki tókst að reikna flokka þessarar dagbókar.
 Log	Dagbók
-importazione di {0} QSO	innflutningur á {0} QSO
+importazione di {0} QSO{1}	innflutningur {0} QSO{1}
+ e {0} QTC	 og {0} QTC
 inserimento di {0}	innsláttur {0}
 modifica di {0}	breyting á {0}
 cancellazione di {0}	eyðing {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Utan leyfðra tíðnisviða
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: magnarinn fer í biðstöðu og sent er án hans (forritið bíður eftir staðfestingu á undan PTT). Aldrei eru sendar skipanir meðan á sendingu stendur.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Endurheimta OPER þegar komið er aftur á leyft tíðnisvið (aðeins ef forritið setti á STBY og engar viðvaranir eru)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Vara við þegar tíðnisviðið er ekki í opinni keppni (aðeins viðvörun)
+Pannello SPE Expert	SPE Expert-spjald
+Pannello con comandi e strumenti dell'Expert	Spjald með stjórntækjum og mælum Expert
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Úr valmyndinni Stillingar › SPE Expert-spjald, eða með hægrismelli á stöðu magnarans neðst. Aðeins fyrir SPE Expert.
 Rotore	Snúningsmótor
 Rotori d'antenna…	Snúningsmótorar loftneta…
 Rotori	Snúningsmótorar
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Tenging VHF-einingar
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST-spjall, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Aðeins á þessari tölvu (127.0.0.1:12071). VHF-einingin fer aðeins í gang ef hakað er við þennan reit.
 Ricevi decodifiche e QSO	Taka við afkóðunum og QSO
+Da un altro PC	Frá annarri tölvu
+Accetta anche WSJT-X che gira su un altro computer	Taka líka við frá WSJT-X sem keyrir á annarri tölvu
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Slökkt: aðeins forritin á þessari tölvu gilda og QSO annarrar vinnustöðvar fara ekki inn tvisvar. Kveiktu á þessu ef þitt WSJT-X er á annarri tölvu en þessari.
 Porta UDP	UDP-tengi
 Indirizzo multicast	Multicast-vistfang
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Valfrjálst, t.d. 224.0.0.1: það sama þarf að setja í WSJT-X (Settings › Reporting › UDP Server). Nauðsynlegt ef JTAlert eða GridTracker taka líka við frá WSJT-X.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Sækja hana og setja upp þega
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Aldrei meðan á keppni stendur. Án þessa haks lætur forritið þig vita og spyr hvað gera skuli.
 Questa installazione	Þessi uppsetning
 Backup	Öryggisafrit
+Sfoglia…	Fletta…
+Cartella per le copie di sicurezza del log	Mappa fyrir öryggisafrit dagbókarinnar
 Cartella di copia (anche cloud)	Afritunarmappa (líka í skýi)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	T.d. OneDrive- eða Dropbox-mappan, eða USB-lykill. Afrit á 10 QSO fresti og á 10 mínútna fresti, með dagsetningu og tíma í heitinu: síðustu 5 afrit hverrar dagbókar haldast.
 Senza cartella	Án möppu
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Hvert skráð QSO fer líka í dagb
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Aðeins ný QSO: leiðréttingar og eyðingar í YA-CONTEST berast ekki til QLog. Fyrir alla dagbókina: Skrá › Senda alla dagbókina til QLog (sleppir QSO sem eru þegar til).
 Metodo	Aðferð
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Gagnagrunnur: skrifar beint í qlog.db (aðeins viðbætur, aldrei breytingar á línum QLog). Sé QLog opið birtast ný QSO í töflunni aðeins þegar QLog les hana aftur (síu breytt eða endurræsing): QLog tekur ekki sjálft eftir því sem önnur forrit skrifa. UDP: öruggara með QLog opið, QLog skráir þau eins og QSO frá WSJT-X.
-Sfoglia…	Fletta…
 qlog.db di QLog	qlog.db frá QLog
 File qlog.db	Skráin qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Tómt = sjálfgefin skrá QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Vistfang aðalstöðvar
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Aðeins fyrir undirstöðvar: IP eða heiti aðaltölvunnar (t.d. 192.168.1.10).
 Porta TCP	TCP-tengi
 Parola segreta	Leyniorð
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Það sama á öllum vinnustöðvum: sá sem ekki þekkir það getur ekki sent QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Aðalstöðin býr það til sjálf og sendir það til tölvanna sem þú samþykkir: ekki þarf að slá það inn. Aðeins þarf að slá það inn handvirkt á tölvum með eldri útgáfu. Sá sem þekkir það ekki getur ekki sent QSO.
+PC di fiducia	Traustar tölvur
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Tölvurnar sem þegar eru komnar inn á netið: þær þekkjast á lyklinum sínum. «Fjarlægja» á aðalstöðinni breytir líka leyniorðinu: hinar traustu tölvurnar fá nýja orðið sjálfkrafa.
  Per {0} con la categoria «{1}»: {2}.	 Fyrir {0} með flokkinn «{1}»: {2}.
 Regole di trasmissione	Sendireglur
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Sjálfvirkt = samkvæmt reglum opnu keppninnar og flokknum (multi-single, multi-two, multi-multi).{0} Aðrir valkostir þvinga fram ákveðnar reglur.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Fjarlægja S&P-útgáfuna
 In S&P il tasto torna a mandare il messaggio di RUN	Í S&P sendir lykillinn aftur skilaboð RUN
 Sì (Invio)	Já (Enter)
 No (Esc)	Nei (Esc)
-Importa un file EDI	Flytja inn EDI-skrá
-contest senza nome	keppni án heitis
-QSO nuovi: {0}   Già nel log: {1}	Ný QSO: {0}   Þegar í dagbók: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Þegar í dagbók = sama stöð, sama tíðnisvið, innan {0} mínútna. Þau sem eru í dagbókinni breytast ekki.{1}
- Righe ERROR lasciate fuori: {0}.	 ERROR-línum sleppt: {0}.
-Unisci {0} QSO	Sameina {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO flutt inn úr {1}. «Afturkalla síðustu breytingu» fjarlægir þau öll í einu
+File EDI cambiato a mano	EDI-skrá breytt handvirkt
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Þessari skrá var breytt eftir að YA-CONTEST skrifaði hana:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Halda minni»: hún helst eins og hún er, þótt þú leiðréttir dagbókina síðar. «Endurskrifa»: hún er gerð upp á nýtt úr dagbókinni og handvirkar leiðréttingar í skránni glatast.
+Tieni il mio	Halda minni
+Riscrivi	Endurskrifa
 Log EDI per l'invio	EDI-dagbækur til sendingar
 Cambia cartella…	Skipta um möppu…
 Cartella per i log EDI (uno per banda)	Mappa fyrir EDI-dagbækur (ein á hvert tíðnisvið)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Ábendingar (smellur = velur QSO 
 Log EDI per l'invio — {0}	EDI-dagbækur til sendingar — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Engin QSO í dagbókinni: ekkert til að senda.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{0} EDI-skrár skrifaðar fyrir {1} stjórnendur, hver með sitt kallmerki, og skýrsla fyrir hvern: hver sendir sínar. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} EDI-skrár skrifaðar ({1}) og skýrslan {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} EDI-skrár skrifaðar{1} og skýrslan {2}. 
 Nessun problema trovato: pronti per l'invio.	Ekkert vandamál fannst: tilbúið til sendingar.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} villur og {1} viðvaranir sem þarf að skoða fyrir sendingu.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nÞínum skrám haldið, breyttum handvirkt: {0}. Athugunin nær til dagbókarinnar, ekki þessara skráa. «Athuga aftur og endurskrifa» spyr á ný.
 Scrittura in {0} non riuscita: {1}	Ekki tókst að skrifa í {0}: {1}
 File di:	Skrár fyrir:
 , 1 errore	, 1 villa
@@ -1569,6 +1602,9 @@ Entro il	Fyrir
 {0} — {1} errori, {2} avvisi	{0} — {1} villur, {2} viðvaranir
 Tutte le bande	Öll tíðnisvið
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Smellur: velur QSO í dagbókinni (tvísmelltu í dagbókinni til að breyta því)
+Errore imprevisto	Óvænt villa
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Óvænt villa: sendingin var stöðvuð, forritið heldur áfram.\n\n{0}\n\nNánari upplýsingar eru í villuskránni: Hjálp › Opna greiningarmöppu.
+Errore imprevisto: {0}	Óvænt villa: {0}
 Operatori, ognuno col suo nominativo — {0}	Stjórnendur, hver með sitt kallmerki — {0}
 Prima di cominciare in gruppo:\n{0}	Áður en byrjað er í hóp:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Hver stjórnandi hefur sínar tvítekningar, sín stig og sína EDI-skrá. Það sem þú skilur eftir tómt í Lokator og Vött er eins og hjá eiganda dagbókarinnar.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Hvar heyrist í mér (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster er ekki tengdur: veldu hnút með RBN-spotum í Stillingar › Net.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Enginn skimmer hefur heyrt í þér síðustu 15 mínútur. Kallaðu CQ á CW eða RTTY og athugaðu að hnúturinn sendi RBN-spot.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerar sem hafa heyrt í þér síðustu 15 mínútur og miðgildi styrks; súlurnar sýna síðustu 3 klukkustundir. Skimmer endurtekur sama spot aðeins á um 10 mínútna fresti.
+Importa nel log aperto	Flytja inn í opnu dagbókina
+Nominativo: {0}	Kallmerki: {0}
+non scritto nel file	ekki skrifað í skrána
+Date: {0}	Dagsetningar: {0}
+QSO nuovi: {0}   Già nel log: {1}	Ný QSO: {0}   Þegar í dagbók: {1}
+QTC nuovi: {0}   Già nel log: {1}	Ný QTC: {0}   Þegar í dagbók: {1}
+Righe ERROR lasciate fuori: {0}.	ERROR-línum sleppt: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Þau fara inn í {0}. Fyrst er afrit af dagbókinni tekið við hlið frumritsins; eftir á fjarlægir «Afturkalla síðustu breytingu» þau öll í einu.
+Importa {0} QSO e {1} QTC	Flytja inn {0} QSO og {1} QTC
+Importa {0} QSO	Flytja inn {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Flytja Cabrillo-, ADIF- eða EDI-dagbók inn í opnu keppnina
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO{1} flutt inn. «Afturkalla síðustu breytingu» fjarlægir þau öll í einu{2}
+; copia del log di prima: {0}	; afrit af fyrri dagbók: {0}
+Importazione non riuscita: {0}	Innflutningur mistókst: {0}
 QSO incompleto — {0}	Ófullgert QSO — {0}
 Salvalo lo stesso (S)	Vista það samt (S)
 Non salvarlo (N)	Ekki vista það (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	{0} skilaboð þarf að athuga.
 Non chiedermelo più	Ekki spyrja aftur
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Þessi dagbók á sér ekkert öryggisafrit: veldu möppu á USB-lykli, á neti eða í skýi
 Scegli la cartella…	Velja möppu…
-Cartella per le copie di sicurezza del log	Mappa fyrir öryggisafrit dagbókarinnar
 Copie di sicurezza del log in {0}	Öryggisafrit dagbókarinnar í {0}
 paese sconosciuto	óþekkt land
 {0} è di… (ora: {1})	{0} er frá… (nú: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	{0} stjórnar: {1} QSO, {2} stig{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Í þessari dagbók er aðeins eitt kallmerki: stjórnendur eru skráðir í Gögn og flokkur þessarar keppni
 Nominativo non corretto nei QSO già fatti: {0}	Kallmerki ekki leiðrétt í QSO sem þegar eru gerð: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} er þegar stjórnandi í hópnum: eigandi þessarar dagbókar er áfram {1}. Notaðu Stjórnandi til að láta hann taka við
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Kallmerki leiðrétt á annarri vinnustöð: {0}. Gildir líka hér
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO frá {0}, sem {1} í þessari dagbók: þau haldast hans. Fylltu út lokator og gögn í Stjórnendur hópsins
 è dichiarato	er ekki skráður
 sono dichiarati	eru ekki skráðir
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT ekki sleppt: athugaðu stöðina
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Forritið bað um að fara aftur í móttöku en fékk enga staðfestingu og reynir aftur á hverri sekúndu. Esc reynir strax aftur
 lettura|{0}	lestur|{0}
 Log già aperto	Dagbók þegar opin
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Dagbókin {0} er þegar opin í öðru eintaki af YA-CONTEST, á þessari tölvu eða annarri á netinu.\n\nHér opnast hún aðeins til lestrar: þú getur skoðað hana og flutt út, en ekki skráð, breytt eða eytt QSO. Þannig endurtaka raðnúmerin sig ekki og ekkert glatast.\n\nTil að skrifa héðan skaltu loka hinu eintakinu og ýta á «Lesa dagbókina aftur» í rauða borðanum efst.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Dagbókin {0} er þegar opin í öðru eintaki af YA-CONTEST, á þessari tölvu eða annarri á netinu.\n\nHér opnast hún aðeins til lestrar: þú getur skoðað hana og flutt út, en ekki skráð, breytt eða eytt QSO. Þannig endurtaka raðnúmerin sig ekki og ekkert glatast.\n\nTil að skrifa héðan skaltu loka hinu eintakinu og ýta á «Lesa dagbókina aftur» í rauða borðanum efst.\n\nStillingar sem breytt er héðan vistast ekki heldur.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	AÐEINS TIL LESTRAR: þessi dagbók er opin í öðru eintaki af YA-CONTEST, héðan er ekki skráð og engu breytt
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	AÐEINS TIL LESTRAR — þessi dagbók er opin í öðru eintaki af YA-CONTEST: hér er ekkert skráð og engu breytt
 Rileggi il log	Lesa dagbókina aftur
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Tíðni breytt: sjálfvirkt CQ stöðv
 Nessuna frequenza di CQ: la memorizza F1	Engin CQ-tíðni: F1 leggur hana á minnið
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO við {0} er fullgert en ekki skráð: skráðu það, eða endurtaktu skipunina til að hætta við það
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Sjálfvirkt CQ nálægt kalltíðninni {0}: færðu þig um leið og þú getur
+Pannello SPE Expert…	SPE Expert-spjald…
 In attesa:	Í bið:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Smellur: í reitinn núna · hægrismellur: taka úr bið
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Skrifaðu kallmerkið sem á að fara í bið og svo Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Dagbók með aðra dagsetningu
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Opna dagbókin er {0}: {1} QSO, það síðasta {2}.{3}\n\nEf þetta er nú önnur keppni skaltu opna nýja dagbók með Skrá › Ný keppni: annars teljast stöðvarnar frá þeim tíma tvíteknar og númerin halda áfram.
  Una tappa nuova di {0} {1}.	 Nýr áfangi í {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nHægt er að slökkva á þessu í glugganum «Gögn og flokkur þessarar keppni», liðnum «Keppni í áföngum».
+⚠ Impostazioni non salvate: {0}	⚠ Stillingar ekki vistaðar: {0}
+Impostazioni non lette	Stillingar ekki lesnar
+Nessun log aperto: riaprilo da File › Apri log	Engin dagbók opin: opnaðu hana aftur með Skrá › Opna dagbók
+Il log di prima è tornato	Fyrri dagbókin er komin aftur
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Dagbókin sem fannst ekki er nú til staðar:\n{0}\n\nEf þú opnar hana ekki núna er hún þar áfram: Skrá › Opna dagbók.
+Apri quel log	Opna þá dagbók
+Log non trovato	Dagbók fannst ekki
+Il log dell'ultima volta non si trova:	Dagbókin frá síðasta skipti finnst ekki:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Kannski er USB-lykillinn, netdiskurinn eða skýið ekki tilbúið enn. Engin dagbók er opnuð fyrr en þú velur, og þessi gleymist ekki.
+Ancora non si trova.	Finnst ekki enn.
+Riprova	Reyna aftur
+Scegli il log	Velja dagbókina
+Comincia un log nuovo	Byrja nýja dagbók
+Chiudere YA-CONTEST?	Loka YA-CONTEST?
+Chiudi (C)	Loka (C)
+Resta (R)	Vera áfram (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Fela tíðnisvið sem þessi vinnustöð notar ekki: {0} — breyta
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF-eining sjálfkrafa í VHF-keppnum: {0} — breyta
+Aggiungila	Bæta við
 Nascondi	Fela
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Mínútur án QSO: milli tveggja QSO gildir hléið aðeins ef það nær lágmarkslengd reglnanna. Ctrl+O: virkir tímar
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Regla flokksins þíns: hvenær þú mátt skipta um tíðnisvið og skipti sem þegar eru gerð á þessari klukkustund. Ctrl+O: nánar
@@ -1926,7 +1995,8 @@ Molt./Bonus	Margf./Bónus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Móttökusía stöðvarinnar. Smellur eða Ctrl+Shift+F: þröng / breið (breiddir í Stillingar › Stöð, keyer og hljóð)
 Riduzione del rumore in SSB	Suðdeyfing í SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Til að heyra hreinsaða hljóðið skaltu hlusta í HEYRNARTÓLUM eða HÁTÖLURUM TENGDUM VIÐ TÖLVUNA (útgangurinn sem valinn er í Stillingar › Stöð, keyer og hljóð › Hljóð), ekki á hljóðútgangi stöðvarinnar: hátalari og heyrnartólstengi stöðvarinnar skila áfram upprunalega hljóðinu með öllu suðinu.\n\nLækkaðu í stöðinni (eða taktu heyrnartólin úr sambandi við hana) til að heyra ekki bæði hljóðin í einu með nokkurra tuga millisekúndna mun.\n\nTauganetið virkar aðeins í SSB, AM og FM; í CW, RTTY og stafrænum sendingarháttum fer hljóðið óbreytt í gegn. Með mjög veikum merkjum (undir um 5 dB merkis-/suðhlutfalli) hverfur líka hluti af talinu: lækkaðu blöndunina eða slökktu á henni (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Smellur: OPER/STBY · Ctrl+smellur: endurstilla viðvaranir
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Smellur: OPER/STBY · Ctrl+smellur: endurstilla viðvaranir{0}
+ · tasto destro: pannello	 · hægrismellur: spjald
 {0}: tolti i nominativi in attesa	{0}: kallmerki í bið fjarlægð
 Verifica del regolamento	Reglnaathugun
 Verifica non riuscita: {0}	Athugun mistókst: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Þessi keppni hefur enga margfaldara.
 {0}: nessuno ancora	{0}: enn enginn
 {0}: {1} collegati	{0}: {1} náð
 Totale	Samtals
+Mostra	Sýna
+Copia	Afrita
+Togli	Fjarlægja
+Nessuno	Engin
 tutti	öll
 Postazione	Vinnustöð
 Frequenza	Tíðni
@@ -2087,6 +2161,7 @@ Passa nominativo	Senda kallmerki áfram
 Postazioni in rete	Vinnustöðvar á neti
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Sendir kallmerkið í reitnum og tíðnina til valinnar vinnustöðvar: hún finnur það hér og í sínu bandmap
 Invia	Senda
+A:	Til:
 Compare da sola quando arriva un messaggio	Birtist sjálfkrafa þegar skilaboð berast
 Multi-operatore spento (Impostazioni › Rete)	Slökkt á mörgum stjórnendum (Stillingar › Net)
 Nessun'altra postazione collegata	Engin önnur vinnustöð tengd
@@ -2106,6 +2181,7 @@ superate di {0}	farið yfir um {0}
 senza pause finiscono alle {0} UTC	án hléa klárast þeir kl. {0} UTC
 bastano fino alla fine	duga til loka
 Pausa in corso	Hlé stendur yfir
+oltre le {0} pause ammesse	umfram {0} leyfð hlé
 già valida	þegar gilt
 valida alle {0} UTC	gilt kl. {0} UTC
 Pause valide	Gild hlé
@@ -2425,7 +2501,6 @@ Barre	Súlur
 Cumulato	Uppsafnað
 Confronta con	Bera saman við
 Altro file…	Önnur skrá…
-Togli	Fjarlægja
 Obiettivo	Markmið
 Per banda	Eftir tíðnisviði
 Per modo	Eftir sendingarhætti
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Hreyfðist loftnetið í þá átt?
 Bene: il rotore è a posto.	Gott: snúningsmótorinn er í lagi.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Snúningsáttin er öfug: athugaðu víra mótorsins eða stillingu stýringarinnar og endurtaktu svo prófunina. Ekki stýra honum úr tölvunni fyrr en þá: hann gæti farið inn í bannaða geira.
 STOP	STOP
+Rotore fermo	Snúningsmótor stopp
 YA-ROT su questo PC (UDP)	YA-ROT á þessari tölvu (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT-þjónn á neti (rotctld)
 Stazione remota (IP-TRX-CTRL)	Fjarstöð (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM-snið (UDP)
 di serie	sjálfgefið
 rosso	rautt
+arancio	appelsínugult
 giallo	gult
 verde	grænt
+celeste	ljósblátt
+blu	blátt
 viola	fjólublátt
+rosa	bleikt
 solo se fuori dal fascio	aðeins ef utan geislans
 Rotori d'antenna	Snúningsmótorar loftneta
 Opzioni	Valkostir
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} af {1}…
 {0} rifiutati ({1})	{0} hafnað ({1})
 fermato: {0}, {1} non inviati	stöðvað: {0}, {1} ekki send
 blu notte	næturblár
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nSkemmda skráin var lögð til hliðar: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Stillingaskráin er skemmd og ekki er hægt að lesa hana. Stillingarnar frá síðustu vel heppnuðu ræsingu voru teknar upp aftur: ef þú breyttir einhverju eftir það skaltu athuga það. Ekki var hreyft við dagbókunum.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Stillingaskráin er skemmd og ekki er hægt að lesa hana: byrjað er aftur með sjálfgefnum stillingum. Ekki var hreyft við dagbókunum: opnaðu þær aftur með Skrá › Opna dagbók.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Annað forrit (veiruvörn, afritun í ský) heldur stillingaskránni upptekinni: hún var hvorki lesin né hreyfð. Í bili eru notaðar stillingarnar frá síðustu vel heppnuðu ræsingu, og það sem þú breytir vistast ekki. Lokaðu YA-CONTEST og opnaðu það aftur eftir smástund.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Annað forrit (veiruvörn, afritun í ský) heldur stillingaskránni upptekinni: hún var hvorki lesin né hreyfð. Í bili eru notaðar sjálfgefnar stillingar, og það sem þú breytir vistast ekki. Lokaðu YA-CONTEST og opnaðu það aftur eftir smástund.
 Scambio	Skipti
 Mio call	Mitt kall
 Suo call	Kall hins
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Allt í lagi: þú getur byrjað.
 Resta una cosa da controllare.	Eitt atriði er eftir að athuga.
 Restano {0} cose da controllare.	{0} atriði er eftir að athuga.
 Vai al passo	Fara í skrefið
+ (saltato)	 (sleppt)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Sömu atriðum er breytt hvenær sem er í valmyndinni Stillingar. Þessi leiðsögn er opnuð aftur í Hjálp › Nýir valkostir þessarar útgáfu.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Hægt er að vinna þótt eitthvað sé eftir: þessum stillingum er breytt hvenær sem er í valmyndinni Stillingar og þessi leiðsögn er opnuð aftur í Hjálp › Leiðsögn um stillingarnar.
 Per cominciare: File › Nuovo contest.	Til að byrja: Skrá › Ný keppni.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU-stilling: eftir hnappinn bíður Expert eftir burðarbylgju stöðvarinnar
+Cambia	Skipta
+Passa all'antenna successiva della banda	Skiptir yfir í næsta loftnet tíðnisviðsins
+Ingresso	Inngangur
+Passa all'altro ingresso (1 o 2)	Skiptir yfir í hinn innganginn (1 eða 2)
+Bassa	Lágt
+Media	Miðlungs
+Alta	Hátt
+Luce del display	Skjálýsing
+Accesa	Kveikt
+Spenta	Slökkt
+Potenza d'uscita	Útgangsafl
+ROS d'antenna	SWR loftnets
+ROS prima dell'ATU	SWR á undan ATU
+Tensione	Spenna
+Corrente	Straumur
+Dissipatore sopra	Efri kæliplata
+Dissipatore sotto	Neðri kæliplata
+Combinatore	Samtengi (combiner)
+Accendi…	Kveikja…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Kveikt úr tölvunni með USB-kaplinum: aldrei prófað á raunverulegum magnara
+Spegni…	Slökkva…
+Spegne l'amplificatore (chiede conferma)	Slekkur á magnaranum (biður um staðfestingu)
+Spegnere l'Expert?	Slökkva á Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Það slokknar á magnaranum. Til að kveikja aftur á honum þarf rofann á honum sjálfum, eða «Kveikja…» með USB-kaplinum (aldrei prófað á raunverulegum magnara).
+Spegni	Slökkva
+{0}: annullato	{0}: hætt við
+{0}: fatto	{0}: lokið
+Accendere l'Expert dal PC?	Kveikja á Expert úr tölvunni?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Við höfum aldrei prófað að kveikja úr tölvunni á raunverulegum magnara: runan kemur úr minnispunktum radíóamatörs (M9XDT) sem sá hana virka á 2K-FA.\n\n• Aðeins með USB-kaplinum milli tölvu og magnara: ekki um net, ekki með RS-232.\n• Ekki með gamla Expert 1K-FA (OFF-hnappurinn á honum gæti hætt að svara) og ekki með Taurus 1.0K.\n• Athugaðu hvort {0} sé tengi magnarans: á tengi stöðvar getur sami púls sett hana í sendingu.\n• Púlsinn er aðeins sendur einu sinni. Ef magnarinn svarar ekki skaltu gá hvort kviknað hafi á honum áður en þú reynir aftur.
+Accensione	Ræsing
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · án ATU
+amplificatore non collegato	magnari ekki tengdur
+amplificatore non avviato	magnari ekki ræstur
+è già acceso	það er þegar kveikt á honum
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Opna VHF-eininguna sjálfkrafa (ON4KST-spjall, flugvélar) í keppnum sem nota eitt af þessum tíðnisviðum frá 50 MHz og upp
 Va bene	Í lagi
 Bande di questa postazione	Tíðnisvið þessarar vinnustöðvar
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	skráin sem var sótt stemmir ekki (
 Estraggo il pacchetto…	Afþjappa pakkanum…
 nel pacchetto manca YA-CONTEST.app	YA-CONTEST.app vantar í pakkann
 un'altra installazione è in corso	önnur uppsetning er í gangi
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	fyrst þarf að setja fyrri útgáfuna aftur upp: lokaðu forritinu og ræstu {0} í möppu þess
 nel pacchetto manca {0}	í pakkann vantar {0}
 nome non ammesso nel pacchetto: {0}	óleyfilegt heiti í pakkanum: {0}
 il percorso della cartella del programma è troppo lungo	slóð forritsmöppunnar er of löng
 nella cartella è preparata un'altra versione	önnur útgáfa er tilbúin í möppunni
 interrotto	stöðvað
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NEI  net: {0}
 ESITO: aggiornamento riuscito	NIÐURSTAÐA: uppfærsla tókst
 ESITO: aggiornamento non riuscito (codice {0})	NIÐURSTAÐA: uppfærsla mistókst (kóði {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	uppsetningin rofnaði í miðjum klíðum, fyrri útgáfan er komin aftur
 alcuni file sono della versione nuova e altri della vecchia	sumar skrár eru úr nýju útgáfunni og aðrar úr þeirri gömlu
 hai rimesso la versione di prima	þú settir fyrri útgáfuna upp aftur
+la versione nuova non si è aperta, è tornata quella di prima	nýja útgáfan opnaðist ekki, fyrri útgáfan er komin aftur
 il setup non è arrivato in fondo (codice {0})	uppsetningarforritið komst ekki á enda (kóði {0})
 errore {0} del gestore dei pacchetti	villa {0} frá pakkastjóranum
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Mesti fjöldi skipta um 
  per trasmettitore	 á hvern sendi
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: mest {1} mínútur frá fyrsta QSO, síðan {2} mínútna hlé; QSO á öðru tíðnisviði lokar lotunni
 Limiti provvisori: da confermare sul regolamento ufficiale	Bráðabirgðatakmörk: þarf að staðfesta í opinberu reglunum
-oltre le {0} pause ammesse	umfram {0} leyfð hlé
 troppo corta (meno di {0} minuti)	of stutt (innan við {0} mínútur)
 inizio	upphaf
 prima del primo QSO	fyrir fyrsta QSO
@@ -3131,10 +3253,13 @@ la riga	línu
 le righe	línur
 con {0} restano {1} QTC su {2}	við {0} eru {1} QTC eftir af {2}
 una stazione non scritta	óskráðri stöð
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1 lína móttekin{0}: vista hana eða eyða henni?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0} línur mótteknar{1}: vista þær eða eyða þeim?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	1 lína af {0} móttekin frá {1}: vista hana eða eyða henni?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{0} línur af {1} mótteknar frá {2}: vista þær eða eyða þeim?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	1 lína móttekin frá {0}: vista hana eða eyða henni?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{0} línur mótteknar frá {1}: vista þær eða eyða þeim?
 \nNessuna riga è completa: non c'è niente da salvare.	\nEngin lína er heil: ekkert er til að vista.
-\nSalvando, rest{0} fuori: {1}.	\nEf vistað er falla þessar út ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nEf þú vistar verður þessi skilin eftir: {0}.
+\nSalvando, restano fuori: {0}.	\nEf þú vistar verða þessar skildar eftir: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nTil að vista þær skaltu fyrst skrifa stöðina í reitinn «Kallmerki».
 mie eccezioni	undantekningar mínar
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	skráð á meðan reglan bannaði sendingu: athugaðu skipti um tíðnisvið
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO í skylduhléinu se
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Einn stjórnandi: {0} QSO skiptast á milli tveggja tíðnisviða á sömu mínútu, eins og sent væri á tveimur tíðnisviðum í einu (t.d. {1}). Einn stjórnandi má skipta um tíðnisvið hvenær sem er, en aðeins vera á einu í einu.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Skipst á tveimur tíðnisviðum á sömu mínútu: einn stjórnandi sendir á einu tíðnisviði í einu
 Regola dei {0} minuti	{0} mínútna regla
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO á öðru tíðnisviði{2} áður en {3} mínútur voru liðnar (t.d. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: of snemma skipt um tíðnisvið{1}
  o di modo	 eða hátt
@@ -3223,6 +3349,9 @@ continente	heimsálfa
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	QSO sem þegar eru gerð hafa enn fyrri sendar skiptiupplýsingar:\n\n{0}\n\nForritið breytti þeim ekki. Ef þú sendir í raun fyrri gögnin er þetta í lagi: dagbókin á að segja það sem þú sendir. Ef þau voru hins vegar aðeins röng í forritinu skaltu leiðrétta þau með tvísmelli á QSO í dagbókinni, reitinn «Sendar skiptiupplýsingar».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot ekki sent: síðasta QSO ({0}) er ekki frá síðustu {1} mínútum. Skrifaðu kallmerkið í reitinn
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot ekki sent: tíðni QSO við {0} er ekki í dagbókinni
+Stai trasmettendo: il messaggio si interrompe.	Þú ert að senda: skilaboðin rofna.
+Il QSO con {0} non è ancora nel log: si perde.	QSO við {0} er ekki enn í dagbókinni: það glatast.
+La gara è in corso.	Keppnin stendur yfir.
 fermato con Esc prima di partire	stöðvað með Esc áður en það fór af stað
 la trasmissione non è partita	sendingin fór ekki af stað
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} ekki skráð, skilaboðin fóru ekki af stað: {1} — Ctrl+Enter skráir samt
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	mappan svarar ekki
 La copia di sicurezza del log funziona di nuovo ({0})	Öryggisafritun dagbókarinnar virkar aftur ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Öryggisafritun dagbókarinnar í {0} tekst EKKI: {1}. Ekki er hreyft við opnu dagbókinni.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Í skránni: {0}, sem {1} í þessari dagbók. Þau fara inn sem QSO annars stjórnanda, með eigin tvítekningar, stig og EDI-skrá. Fylltu svo út lokator og gögn í Stjórnendur hópsins.
+{0} QSO di {1}	{0} QSO frá {1}
+c'è	er ekki
+ci sono	eru ekki
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC er sleppt: þessi keppni hefur þau ekki.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} er þegar opin í öðru eintaki
 blocco non creato: {0}	lás ekki búinn til: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) vantar: það er {0} {1} {2
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Uppgefið ODX {0} {1} {2} km, endurreiknað {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR-línur (0 stig, tími og sent númer haldast): {0}, þar af {1} merktar «Ekki telja» af þér.
 {0} errori, {1} avvisi.	{0} villur, {1} viðvaranir.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} eftir {1} klst. keppninnar: {2} í skránni með 0 stigum, uppgefnu stigin eru fyrir {3} klst. {4}
 1 QSO fatto	1 QSO gert
 {0} QSO fatti	{0} QSO gerð
 resta	helst
 restano	haldast
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} eftir {1} klst. keppninnar: {2} í skránni með 0 stigum, uppgefnu stigin eru fyrir {3} klst.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} eftir {1} klst. keppninnar: {2} í skránni með 0 stigum, uppgefnu stigin eru fyrir {3} klst. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Reglurnar segja ekki hvernig gefa á upp stigin þegar hlutinn sameinar fleiri tíðnisvið: í skránni er summa stiga þessa tíðnisviðs, skipuleggjandinn bætir margföldurunum við.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Stig þessa tíðnisviðs ráðast líka af QSO á hinum: uppgefnu stigin eru summa stiganna.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} gert QSO á þessu tíðnisviði en {2} ekki meðal stjórnenda skrárinnar
-hanno	hafa
-è	er
-sono	eru
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} á listanum en án QSO á þessu tíðnisviði
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: gerði QSO á þessu tíðnisviði en er ekki meðal stjórnenda skrárinnar
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: gerðu QSO á þessu tíðnisviði en eru ekki meðal stjórnenda skrárinnar
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: er á listanum en án QSO á þessu tíðnisviði
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: eru á listanum en án QSO á þessu tíðnisviði
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: gagnagrunnurinn {0} er ekki til. Ræstu QLog minnst einu sinni eða veldu skrána qlog.db í Stillingar › Net › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: get ekki opnað {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} er ekki læsilegur SQLite-gagnagrunnur ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Vantar á
 Paesi DXCC	DXCC-lönd
 Quadrati	Reitir
 Percorsi	Leiðir
+Mercatore	Mercator
 Azimutale dalla stazione	Stefnuvarp frá stöðinni
 Proiezione	Vörpun
 Vista iniziale	Upphafssýn
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Margir stjórnendur
 Singolo operatore	Einn stjórnandi
 fonia	tal
+digitale	stafrænt
 Banda non indicata	Tíðnisvið ekki gefið upp
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} er að senda á {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: sendirinn TX{0} er ekki leyfður (aðeins TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: aðein
 {0} QSO dal {1} al {2}	{0} QSO frá {1} til {2}
 il nominativo è diverso ({0} qui, {1} là)	kallmerkið er annað ({0} hér, {1} þar)
 i QSO non sono delle stesse ore	QSO eru ekki frá sömu tímum
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	klukkum tölvanna tveggja ber ekki saman ({0} UTC hér, {1} UTC þar): stilltu þá sem er röng
+la parola segreta della rete qui non è quella giusta	leyniorð netsins hér er ekki það rétta
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	aðalstöðin er ekki með leyniorð: skrifaðu það líka þar (Stillingar › Net) eða fjarlægðu það hér
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	aðalstöðin lokar án þess að segja hvers vegna (hún er með gamla útgáfu): yfirleitt er leyniorðið ekki það sama, eða klukka annarrar tölvunnar röng
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	leyniorð netsins vantar: uppfærðu YA-CONTEST á þessari tölvu og biddu um aðgang, eða skrifaðu orðið í Stillingar › Net
+il nome {0} è già usato dalla postazione principale: {1}	heitið {0} er þegar notað af aðalstöðinni: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Önnur keppni: aðalstöðin er á {0}, {1} á {2}
+Versione del protocollo diversa ({0} invece di {1})	Önnur útgáfa samskiptareglu ({0} í stað {1})
+il nome {0} è già usato da un altro PC collegato: {1}	heitið {0} er þegar notað af annarri tengdri tölvu: {1}
+Rifiutata la connessione di {0}: {1}	Tengingu {0} hafnað: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	á aðalstöðinni var beiðninni rétt í þessu hafnað: reyndu aftur eftir nokkrar mínútur
+ci sono già altri PC che aspettano di entrare: riprova fra poco	aðrar tölvur bíða þegar eftir aðgangi: reyndu aftur eftir smástund
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	enginn á aðalstöðinni svaraði beiðninni um aðgang
+sulla postazione principale hanno detto di no	beiðninni var hafnað á aðalstöðinni
+la chiave di questo PC non è stata dimostrata	lykill þessarar tölvu var ekki sannreyndur
+{0} ha ricevuto la parola della rete	{0} hefur fengið leyniorð netsins
+la postazione principale non ha dimostrato la sua chiave	aðalstöðin sannreyndi ekki lykil sinn
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} er með annan lykil en áður: ef hún var sett upp aftur, eða er með eldri útgáfu, skaltu staðfesta hana
+{0} deve accettare questo PC	{0} þarf að samþykkja þessa tölvu
+Chiesto di entrare nella rete di {0}: codice {1}	Beðið um aðgang að neti {0}: kóði {1}
 Non attivo	Ekki virkt
 Master in ascolto sulla porta {0}	Aðalstöð hlustar á tengi {0}
 Indirizzo del master non impostato	Vistfang aðalstöðvar ekki stillt
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: næst ekki í aðalstöð
 Interlock non attivo: master non raggiungibile	Interlock ekki virkt: næst ekki í aðalstöð
 Connessione rifiutata: {0}	Tengingu hafnað: {0}
 hello mancante	hello vantar
-il nome {0} è già usato dalla postazione principale: {1}	heitið {0} er þegar notað af aðalstöðinni: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Önnur keppni: aðalstöðin er á {0}, {1} á {2}
-Versione del protocollo diversa ({0} invece di {1})	Önnur útgáfa samskiptareglu ({0} í stað {1})
-il nome {0} è già usato da un altro PC collegato: {1}	heitið {0} er þegar notað af annarri tengdri tölvu: {1}
-Rifiutata la connessione di {0}: {1}	Tengingu {0} hafnað: {1}
 {0} collegato{1}	{0} tengt{1}
 {0} scollegato	{0} aftengt
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	breyttu því í Stillingar › Net › Heiti vinnustöðvar (ólíkt á hverri tölvu)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, en með gamalli útgáfu sem skiptist ekki á QTC: uppfærðu hana
 Connessione al master {0}:{1}...	Tengist aðalstöð {0}:{1}...
 Master non raggiungibile: {0}	Næst ekki í aðalstöð: {0}
+Collegamento rifiutato: {0}	Tengingu hafnað: {0}
 {0} fra {1} s	{0} eftir {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Tengingu hafnað: {0}. Ný tilraun
 Riconnessione	Endurtenging
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	skipti búin: laust kl. {0}
 {0} libera alle {1}	{0} laust kl. {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log ekki stillt (netfang, lykilorð, kallmerki, API-lykill)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log hafnaði aðgangi: {0} — sendingar stöðvaðar, athugaðu netfang, lykilorð, kallmerki og API-lykil
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log tekur ekki við QSO við {0}: {1}. Hin halda áfram að fara
 Non connesso	Ekki tengt
 Connessione a {0}:{1}...	Tengist {0}:{1}...
+{0} non risponde	{0} svarar ekki
 Connesso a {0}:{1}	Tengt við {0}:{1}
 Connessione chiusa dal server	Þjónninn lokaði tengingunni
+{0} non manda più niente da {1} minuti: mi ricollego	{0} hefur ekki sent neitt í {1} mínútur: tengist aftur
 Errore: {0}	Villa: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked núna | pse sked {FREQ} {MODE} now?\nSked eftir 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nÉg kalla | calling you now {FREQ} {MODE}\nKallaðu þú | ok, you call first\nBíddu | QRX 5 min pse\nHeyri ekki | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nTakk | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Veldu fyrst stöð á notendalistanum
@@ -4055,7 +4211,9 @@ avvio	ræsing
 servizio	þjónusta
 accordo ATU	ATU-stilling
 menu impostazioni	stillingavalmynd
+spegnimento	slekkur á sér
 trama ACOM troppo lunga	of langur ACOM-rammi
+cambio banda non riuscito{0}	ekki tókst að skipta um tíðnisvið{0}
 riavvio del watchdog	endurræsing varðhunds (watchdog)
 corrente dei finali troppo alta	straumur útgangstransistora of mikill
 temperatura troppo alta (si azzera raffreddandosi)	hitastig of hátt (hreinsast við kælingu)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	allt of mikið drifafl á inngangi
 temperatura eccessiva	allt of hátt hitastig
 avviso sconosciuto '{0}'	óþekkt aðvörun '{0}'
 allarme sconosciuto '{0}'	óþekkt viðvörun '{0}'
-livello di potenza: L, M o H	aflstig: L, M eða H
-l'Expert non è passato al livello {0}	Expert skipti ekki á stigið {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert hefur enga skipun til að hreinsa viðvaranir
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert svarar ekki (slökkt, rangt tengi eða kapall, KTerm opið?)
 RX somma di controllo errata, scartato	RX röng gátsumma, hunsað
 nessun ACK per il tasto 0x{0}	ekkert ACK fyrir takkann 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert svarar ekki lengur ({1} fyrirspurnir án svars)
 banda non gestita dall'Expert: {0}	tíðnisvið sem Expert styður ekki: {0}
+cambio banda superato da un altro comando	önnur skipun tók við af skiptunum um tíðnisvið
+cambio banda fermato dalla trasmissione	skipti um tíðnisvið stöðvuð af sendingunni
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert skipti ekki yfir á {0} m (tíðnisviðið kannski ekki virkt eða því stýrt af CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert skipti ekki á {0} m (tíðnisviðið kannski ekki virkt eða stýrt af CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	á Taurus 1.0K er þessi skipun ekki staðfest: notaðu stjórnborð magnarans
+solo in ricezione	aðeins í móttöku
+TUNE solo in STBY	TUNE aðeins í STBY
+l'Expert non risponde: comando non mandato	Expert svarar ekki: skipun ekki send
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Ég endurtek það ekki: líttu á skjáinn á honum
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert tók við hnappinum en staðan breyttist ekki
+l'Expert non ha confermato il tasto	Expert staðfesti ekki hnappinn
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert staðfesti ekki hnappinn. Ég endurtek það ekki: líttu á skjáinn á honum
+livello di potenza: L, M o H	aflstig: L, M eða H
+l'Expert non è passato al livello {0}	Expert skipti ekki á stigið {0}
+Luce del display: l'Expert non ha confermato il tasto	Skjálýsing: Expert staðfesti ekki hnappinn
+serve il cavo USB: per rete non si può accendere	það þarf USB-kapalinn: ekki er hægt að kveikja um net
+il Taurus 1.0K non si accende dal programma	ekki er hægt að kveikja á Taurus 1.0K úr forritinu
+la porta è usata anche da un'altra funzione del programma	annar eiginleiki forritsins notar líka tengið
+accensione già in corso	ræsing stendur þegar yfir
+l'Expert risponde già: è acceso	Expert svarar þegar: það er kveikt á honum
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	ræsing: DTR upp, niður, RTS upp í {0} ms, DTR upp með RTS niðri
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	púls sendur, en Expert svarar ekki: gáðu hvort kviknað hafi á honum. Ég endurtek hann ekki sjálfkrafa
 {0}: apertura	{0}: opnun
 {0}: lettura parametri	{0}: les færibreytur
 {0}: attivazione ricezione	{0}: virkja móttöku
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	tengt við {0} á {1}
 {0}: scopio in rete non ancora disponibile	{0}: skjár um net ekki tiltækur enn
 scopio di {0} (CI-V {1}h) sul flusso di rete	skjár {0} (CI-V {1}h) á netstraumnum
 collegamento perso (nessuna risposta da {0} da {1} s)	tenging rofnaði (ekkert svar frá {0} í {1} s)
-{0} non risponde	{0} svarar ekki
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; ný tilraun innan skamms
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: ekki tengt, {0} bætum hent
 solo ricezione	aðeins móttaka
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	á stöðinni þarf a�
 sulla radio lo spettro dev'essere acceso	á stöðinni þarf að vera kveikt á rófinu
 ; servono 115200 baud)	; þarf 115200 baud)
 scegli DTR o RTS per il CW	veldu DTR eða RTS fyrir CW
+{0} non è aperta	{0} er ekki opið
 questa radio o questa versione di Hamlib non inviano CW via CAT	þessi stöð eða þessi útgáfa Hamlib sendir ekki CW um CAT
 scegli DTR o RTS per l'FSK	veldu DTR eða RTS fyrir FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	þetta tengi styður ekki 1,5 stoppbita: notaðir eru 2 stoppbitar
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} er ekki til: rangt tenginúmer eða kapall aftengdur
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: breytistykkið tekur ekki við {1} baud með 5 bitum ({2}). Notaðu FSK á DTR/RTS eða FTDI-breytistykki
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} er þegar í notkun hjá öðru forriti eða heimild vantar (hópurinn dialout á Linux)
 {0}: apertura non riuscita	{0}: opnun mistókst
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT á DTR/RTS þarf tengi
 per il PTT via CAT serve la radio	PTT um CAT þarf stöðina
 PTT su {0} di {1}	PTT á {0} á {1}
 radio non collegata	stöð ekki tengd
-{0} non è aperta	{0} er ekki opið
 la radio non ha risposto al comando	stöðin svaraði ekki skipuninni
+il programma non risponde e stava trasmettendo	forritið svarar ekki og var að senda
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	forritið hrundi eða var þvingað til að loka á meðan það var að senda
+il programma risponde di nuovo	forritið svarar aftur
+{0}: ricezione	{0}: móttaka
+{0}: rinuncio	{0}: gefst upp
+la radio non risponde	stöðin svarar ekki
 WinKeyer {0} su {1}	WinKeyer {0} á {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer svarar ekki á {0} (athugaðu tengi, kapal og aflgjöf; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer á {0} svaraði ekki við opnun (host open)
 WinKeyer non pronto	WinKeyer ekki tilbúinn
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: aðgangi hafnað. Á Linux skaltu bæta notandanum í hópinn dialout (sudo usermod -aG dialout $USER) og skrá þig aftur inn; eða annað forrit er að nota tengið
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} er þegar í notkun hjá öðru forriti (annað dagbókarforrit, Omni-Rig, WSJT-X, fldigi…): lokaðu því eða láttu YA-CONTEST eftir tengið
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} er ekki til: rangt tenginúmer eða kapall aftengdur
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: breytistykkið styður ekki stillingarnar ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} svarar ekki (rangt vistfang eða tengi, slökkt á tækinu eða TCP-tengi ekki virkt)
 {0}: collegamento chiuso dall'altra parte	{0}: hinn endinn lokaði tengingunni
@@ -4408,6 +4590,7 @@ porta non indicata	tengi ekki gefið upp
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} er þegar opið á {1} hjá annarri aðgerð YA-CONTEST: til að nota það líka hér þurfa stillingarnar að vera þær sömu (nú {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: þetta tengi hefur ekki DTR/RTS-línur (nettenging)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: línan {1} er þegar notuð fyrir {2}, ekki er hægt að nota hana líka fyrir {3}
+porta caduta	tengi datt út
 {0}: scrittura non riuscita ({1})	{0}: skrif mistókust ({1})
 {0}: lettura non riuscita ({1})	{0}: lestur mistókst ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	með sameiginlegu tengi þarf PTT í Hamlib að vera RIG eða NONE: YA-CONTEST stýrir DTR og RTS
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» ekki framkvæmt (RPRT 
 rigctld: frequenza non leggibile	rigctld: ekki hægt að lesa tíðni
 nessuna risposta	ekkert svar
 il controllore non accetta la velocità: rampa non usata	stýringin tekur ekki við hraða: rampi ekki notaður
+{0}: porta persa	{0}: tengi glataðist
 il controllore GS-232 non risponde	GS-232-stýringin svarar ekki
 risposta GS-232 non valida: {0}	ógilt GS-232-svar: {0}
 il controllore SPID non risponde	SPID-stýringin svarar ekki
 il controllore EasyComm non risponde	EasyComm-stýringin svarar ekki
 risposta EasyComm non valida: {0}	ógilt EasyComm-svar: {0}
+EasyComm I non ha il comando di STOP	EasyComm I hefur enga STOP-skipun
 il controllore Prosistel segnala un errore{0}	Prosistel-stýringin tilkynnir villu{0}
  (codice {0})	 (kóði {0})
 Prosistel su {0}	Prosistel á {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld svarar ekki á {0}:{1}
 rotctld ha chiuso il collegamento	rotctld lokaði tengingunni
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP-tengi {0} upptekið: staða snúningsmótorsins verður ekki lesin ({1})
 invio UDP al programma dei rotori non riuscito: {0}	UDP-sending til snúningsmótorforritsins mistókst: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: skipunin fór ekki út innan 2 sekúndna
 RX nessuna risposta in {0} ms	RX ekkert svar innan {0} ms
 RX (senza terminatore) {0}	RX (án endatákns) {0}
 RX incompleta	RX ófullgert
 {0}° è fuori dalla corsa	{0}° er utan snúningssviðsins
 {0}° è dentro un settore vietato{1}	{0}° er innan bannaðs geira{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	til að komast á {0}° þyrfti loftnetið að fara um bannaðan geira{1}
+STOP non arrivato: {0}	STOP barst ekki: {0}
+il controllore non risponde	stýringin svarar ekki
+gira ancora dopo lo STOP	snýst enn eftir STOP
 porta AUX 0…9	AUX-tengi 0…9
 valore AUX 0…255	AUX-gildi 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP stýrir stöð 1 eða stöð 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	aðeins hefðbundið TIFF (ekki BigTIFF)
 atteso float32	búist við float32
 georeferenziazione assente	landfræðilega staðsetningu vantar
+immagine del terreno incompleta	landslagsmyndin er ófullgerð
 compressione non gestita: {0}	þjöppun ekki studd: {0}
 DEM: scarico {0}	DEM: sæki {0}
 DEM pronto	DEM tilbúið
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} svæði ekki sótt, reyni aftur eftir nokkrar mínútur
+scaricamento interrotto	niðurhal rofnaði
+la linea non risponde	línan svarar ekki
+Sicuro? Cancella {0}	Ertu viss? Eyða {0}
+Svuota ({0})	Tæma ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Fjarlægir sótta Copernicus-landslagið af diskinum. Ef kveikt er á niðurhali eru svæðin sem þörf er á sótt aftur.
 ON4KST: collegato	ON4KST: tengt
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: aftengt, ný tilraun eftir {0} s
 Bande WARC	WARC-tíðnisvið
@@ -4563,6 +4759,7 @@ accesso rifiutato	aðgangi hafnað
 password errata	rangt lykilorð
 ON4KST: accesso come {0}	ON4KST: innskráning sem {0}
 ON4KST: password errata	ON4KST: rangt lykilorð
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	VHF-eining með þessum stillingum er þegar opin: notaðu hana. Ef þú sérð hana ekki skaltu leita að henni meðal opnu glugganna eða loka henni og reyna svo aftur.
 YA-CONTEST non è avviato	YA-CONTEST er ekki í gangi
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF-einingin vinnur með aðalforritinu: þaðan fær hún dagbókina, tíðnisviðið og stöðina sem þú ert að leita að. Ræstu fyrst YA-CONTEST (með «Tenging VHF-einingar» virka í netstillingunum) og opnaðu svo þessa einingu aftur.
 Sked (dalla chat ON4KST e a mano)	Sked (úr ON4KST-spjalli og handvirkt)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	þegar náð á þessu tíðnisviði
 da collegare	eftir að ná
  · quadrato nuovo	 · nýr reitur
 Quadrati nuovi in questa direzione ({0}): {1}	Nýir reitir í þessa stefnu ({0}): {1}
+Mappa tropo	Tropo-kort
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Tropo-spá úr GFS-líkaninu í litum og leit að leiðslulögum í átt að nálægum löndum, í sérstökum glugga
+Manca il locatore della stazione in YA-CONTEST	Lokator stöðvarinnar vantar í YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — ónóg gögn til að leita að leiðslulögum
+Scaricamento dei dati tropo spento nelle impostazioni	Slökkt er á niðurhali tropo-gagna í stillingunum
+Verifica annullata	Hætt við athugun
+Verifica dei condotti non riuscita: {0}	Athugun leiðslulaga mistókst: {0}
+Verifica di nuovo	Athuga aftur
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo-kort (GFS-spá)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Reiknar leiðslulögin upp á nýtt; gögn sem enn gilda eru ekki sótt aftur
+debole	veikt
+discreto	miðlungs
+buono	gott
+forte	sterkt
+molto forte	mjög sterkt
+condotto probabile	líklegt leiðslulag
+condotto possibile	mögulegt leiðslulag
+Cerco i condotti…	Leita að leiðslulögum…
+Nessuna verifica dei condotti	Engin athugun leiðslulaga
+Gira a {0}°	Snúa í {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Leiðslulög athuguð kl. {0} UTC, næstu {1} klst. · GFS frá kl. {2} UTC ({3}) · loftnet {4} m yfir sjávarmáli{5}
+ (suolo del modello)	 (landhæð úr líkaninu)
+ · senza climatologia ITU-R P.453	 · án ITU-R P.453-veðurfarsgagna
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Spá í um 100 km möskvum: hún segir hvar á að reyna, en tryggir ekki sambandið.
 Calcola	Reikna
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Loftsteinadrífur: {0}. Hámark reiknað út frá sólarlengd; tímar og hlið geislapunkts með einfölduðu líkani (geislapunktur ofan við sjóndeildarhring, best í miðlungshæð og til hliðar við leiðina).
 Corrispondente:	Mótstöð:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Tungl frá {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	frá {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler míns bergmáls {0} Hz
 con {0} {1} Hz	við {0} {1} Hz
-Mostra	Sýna
 ultimi QSO	síðustu QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Eftir hvert QSO birtast hér hærri tíðnisvið keppninnar með þeirri stöð.
 Invia in chat e crea gli sked	Senda í spjall og búa til sked
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Næsta stefna: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} á spjalli eða cluster, {1} þekktar að auki{2}
  · {0}° di rotazione	 · {0}° snúningur
  · nessun rotore: gira a mano	 · enginn mótor: snúðu handvirkt
-Gira a {0}°	Snúa í {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} eftir að ná · {1} km
 nessuno adesso · {0} note	engin núna · {0} þekktar
@@ -4776,7 +4995,10 @@ Puntamento	Stefnuráðgjöf
 Nel fascio	Í geislanum
 Multibanda	Fleiri tíðnisvið
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Líka stöðvar úr lokatorgagnagrunnum (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Sækja tropo-kort Hepburns og F5LEN (á 6 klst. fresti, eins og LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Sækja tropo-gögnin: GFS-snið og kort Hepburns og F5LEN (í mesta lagi á 6 klst. fresti)
+Pulsante «Mappa tropo» in alto nella finestra	Hnappurinn «Tropo-kort» efst í glugganum
+Aprendo la mappa tropo cerca da solo i condotti	Leita sjálfkrafa að leiðslulögum þegar tropo-kortið er opnað
+vuoto = dal terreno scaricato o dal modello	tómt = úr sótta landslaginu eða úr líkaninu
 Hepburn Europa	Hepburn Evrópa
 Hepburn Europa NO	Hepburn NV-Evrópa
 Hepburn Europa E	Hepburn A-Evrópa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Hámarksfjarlægð (km)
 Strumenti VHF: previsione tropo	VHF-tól: tropo-spá
 Indice	Vísitala
+Quota del terreno (m sul mare)	Landhæð (m yfir sjávarmáli)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Kortin eru eftir William Hepburn (dxinfocentre.com) og F5LEN (tropo.f5len.org); vélin sem les þau er úr LIVETROPOVHF eftir IC8TEM. Ef þú gefur upp möppu uppsetts LIVETROPOVHF og þar eru nýleg kort notar einingin þau án þess að sækja neitt.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«eigin (GFS)» er eigin spá LIVETROPOVHF, reiknuð hér úr sniðum GFS-líkansins: sé hún valin sækir einingin frá NOMADS (NOAA) um 1000 km í kringum reitinn þinn við hverja nýja keyrslu (4 á dag, um ein og hálf mínúta).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«eigin (GFS)» er eigin spá LIVETROPOVHF, reiknuð hér úr sniðum GFS-líkansins. Hún er líka notuð í tropo-kortið og í leitina að leiðslulögum. Einingin sækir frá NOMADS (NOAA) sniðin fyrir um 1000 km í kringum reitinn þinn við hverja nýja keyrslu (4 á dag, um ein og hálf mínúta).
 Strumenti VHF: multibanda	VHF-tól: fleiri tíðnisvið
 Messaggio di QSY	QSY-skilaboð
 Frequenze di QSY	QSY-tíðnir
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked eftir (mínútur)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Í skilaboðunum: {freq} = tíðni í MHz, {call} = kallmerki, {band} = tíðnisvið.
 Strumenti VHF: EME	VHF-tól: EME
 Elevazione minima Luna (°)	Lágmarkshæð tungls (°)
+probabile	líklegt
+possibile	mögulegt
+dati insufficienti	ónóg gögn
+mancano i profili del modello in quella zona	snið líkansins vantar á því svæði
+nessuno strato che faccia da condotto	ekkert lag sem virkar sem leiðslulag
+il condotto si ferma troppo presto	leiðslulagið endar of snemma
+il condotto è troppo lontano dalla quota dell'antenna	leiðslulagið er of langt frá hæð loftnetsins
+il condotto copre solo una parte della tratta	leiðslulagið nær aðeins yfir hluta leiðarinnar
+antenna fuori dal condotto: il segnale entra a fatica	loftnetið utan leiðslulagsins: merkið á erfitt með að komast inn
+il corrispondente resta fuori dal condotto	mótstöðin lendir utan leiðslulagsins
+vento, mare caldo o temporali possono romperlo	vindur, hlýr sjór eða þrumuveður geta rofið það
+strato sottile per questa banda	lagið er þunnt fyrir þetta tíðnisvið
+strato stimato senza la climatologia ITU-R P.453	lagið er áætlað án ITU-R P.453-veðurfarsgagna
+dati insufficienti: {0}	ónóg gögn: {0}
+nessun condotto a {0} MHz: {1}	ekkert leiðslulag á {0} MHz: {1}
+l'antenna è dentro	loftnetið er inni í því
+l'antenna è sotto di {0} m	loftnetið er {0} m fyrir neðan
+l'antenna è sopra di {0} m	loftnetið er {0} m fyrir ofan
+condotto {0} fra {1} sul mare · {2} · {3}	{0} leiðslulag milli {1} yfir sjávarmáli · {2} · {3}
+Zona della stazione: {0}	Svæði stöðvarinnar: {0}
 risposta troppo grande	svarið er of stórt
 NOMADS: risposta {0}, attendo 30 s	NOMADS: svar {0}, bíð í 30 s
 NOMADS non risponde	NOMADS svarar ekki
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	móttekin gögn innihalda engin gi
 Previsione propria: interrotta	Eigin spá: hætt við
 Previsione propria non riuscita: {0}	Eigin spá mistókst: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Eigin spá: GFS {0} UTC frá {1}, {2} punktar, reiknuð {3} UTC
+griglia salvata rovinata	vistaða hnitanetið er skemmt
 Indice tropo: nessun dato	Tropo-vísitala: engin gögn
 taratura assente	kvörðun vantar
+{0} {1}: nessuna mappa in elenco	{0} {1}: engin kort á listanum
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kort lesin
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo-vísitala: {0} kort sótt kl. {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo-vísitala: {0} kort sótt kl. {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} haldið frá fyrra skipti (ófullgert niðurhal)
 Indice tropo: nessuna mappa letta{0}	Tropo-vísitala: engin kort lesin{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo-vísitala: {0} kort (sótt kl. {1} UTC)
 Indice tropo salvato non leggibile: {0}	Vistuð tropo-vísitala ólæsileg: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo-vísitala: {0} kort (sótt kl. {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo-vísitala: {0} kort úr LIVETROPOVHF (sótt kl. {1} UTC)
 Italia	Ítalía
 Sardegna	Sardinía
@@ -4861,8 +5107,6 @@ Libia	Líbía
 nessun dato	engin gögn
 normale	venjulegt
 miglioramento	aukning
-forte	sterkt
-molto forte	mjög sterkt
 condotto	leiðslulag
 cornice non trovata	rammi fannst ekki
 estremi lat/lon della regione da inserire	slá þarf inn breiddar- og lengdarmörk svæðisins
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Loka panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Uppsprettu breytt í YA-CONTEST: opna panadapter aftur…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST svarar ekki beiðni um SDR (gömul útgáfa aðalforritsins?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapter er í sérstökum glugga (lokaðu honum til að fá hann aftur hingað).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Tengingin við YA-CONTEST rofnaði: ýttu á «Opna panadapter» til að opna hann aftur hér
 Impostazioni del modulo VHF	Stillingar VHF-einingar
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stöðvar sem skrifa tíðni birtast á panadapternum; þær sem þegar hefur verið haft samband við færast á band map. Slökkt: texti spjallsins færir ekkert.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, tengi 23000 (eins og NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Flugvélar: aðrar heimildir
 Chiave airplanes.live	airplanes.live-lykill
 Richiesta ogni (s)	Fyrirspurn á fresti (s)
 Calcolo interno	Innri útreikningur
+Terreno sul disco	Landslag á diski
 Fattore k	k-stuðull
 Corridoio (km)	Leiðarbreidd (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Landslag: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Setja í reitinn (YA-CONTEST)
 Testo AS in chat	AS-texti í spjall
 Mostra in AirScout	Sýna í AirScout
 Scollega ON4KST	Aftengja ON4KST
+Collegamento con YA-CONTEST ripreso	Tengingin við YA-CONTEST er komin aftur á
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST hefur lokast (eða svarar ekki): VHF-einingin lokast.
 ON4KST: scollegato	ON4KST: aftengt
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: sláðu inn kallmerki og lykilorð í Stillingar
@@ -5150,3 +5397,4 @@ Anno	Ár
 Classe	Flokkur
 Stazione bonus	Bónusstöð
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	kóði ARI-deildarinnar, 3 stafir (t.d. T01)

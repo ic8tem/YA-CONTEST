@@ -234,6 +234,8 @@ public sealed class OffPeriod
     public string Kind { get; set; } = "pausa";
     /// <summary>Conta come pausa (off-time); falso = conta come attività.</summary>
     public bool Counted { get; set; }
+    /// <summary>Pausa in corso quando quelle ammesse sono già state usate tutte, e non più lunga di quelle: riprendendo conta come attività.</summary>
+    public bool Extra { get; set; }
     public string Note { get; set; } = "";
 }
 
@@ -386,10 +388,13 @@ public static class OperatingTimeCalc
             {
                 bool c = ended ? (!lim.CalendarMinutes || tail >= minOff) : tail >= minOff;
                 for (int m = last + 1; m < horizon; m++) state[m] = c ? (byte)2 : (byte)1;
+                // ARRL RTTY, terza pausa: il log checker tiene le due più lunghe
+                bool extra = !ended && lim.MaxOffPeriods is int mxp && counted.Count >= mxp && (lim.CountFirst || counted.All(g => g.Len >= tail));
                 var op = new OffPeriod
                 {
-                    FromUtc = start.AddMinutes(last + 1), ToUtc = start.AddMinutes(horizon), Minutes = tail, Kind = ended ? "fine" : "in corso", Counted = c,
+                    Extra = extra, FromUtc = start.AddMinutes(last + 1), ToUtc = start.AddMinutes(horizon), Minutes = tail, Kind = ended ? "fine" : "in corso", Counted = c,
                     Note = ended ? (c ? "dopo l'ultimo QSO" : "dopo l'ultimo QSO, troppo corta")
+                        : extra ? $"oltre le {lim.MaxOffPeriods} pause ammesse"
                         : c ? "pausa in corso, già valida" : $"pausa in corso: diventa valida alle {start.AddMinutes(last + 1 + minOff):HH:mm} UTC",
                 };
                 rep.OffPeriods.Add(op);
@@ -468,7 +473,7 @@ public static class OperatingTimeCalc
             else if (periods == mp && rep.Current?.Counted == true)
                 rep.Hints.Add($"Hai già usato i {mp} periodi di attività: se riprendi apri un periodo in più.");
         }
-        if (rep.Current is { } cur && act.Count > 0 && !rep.Ended && lim.HasHourLimit)
+        if (rep.Current is { Extra: false } cur && act.Count > 0 && !rep.Ended && lim.HasHourLimit)
             rep.Hints.Add(cur.Counted
                 ? $"Pausa in corso da {TimeReport.Hm(cur.Minutes)}: è già valida."
                 : $"Pausa in corso da {cur.Minutes} min: vale come pausa solo dopo {minOff} minuti senza QSO, alle {cur.FromUtc.AddMinutes(minOff):HH:mm} UTC (se riprendi prima, conta come attività).");
@@ -501,6 +506,8 @@ public static class OperatingTimeCalc
             int freeFrom = prev == int.MinValue ? Math.Min(s, 0) : prev + 1;
             if (c.QsosInside > 0)
                 c.Message = $"{c.QsosInside} QSO durante la pausa dichiarata: per il regolamento la pausa è interrotta.";
+            else if (next == int.MaxValue && p.EndUtc == null && rep.Current?.Extra == true)
+                c.Message = $"oltre le {rep.Limits.MaxOffPeriods} pause ammesse";
             else if (next == int.MaxValue && p.EndUtc == null)
             {
                 var validAt = start.AddMinutes(freeFrom + minOff);

@@ -38,9 +38,9 @@ A .NET-et nem kell telepíteni: minden csomag már mindent tartalmaz.
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | ugyanennek a csomagnak a telepítője |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib mellékelve, DeepCW-vel |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib mellékelve, DeepCW-vel |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 és újabb, 32 bit | .NET 6, Hamlib mellékelve, **DeepCW nélkül** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 és újabb | ugyanennek a csomagnak a telepítője |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 és újabb, 64 bit | .NET 6, Hamlib mellékelve, **DeepCW nélkül** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 és újabb, 32 bit | .NET 6, Hamlib mellékelve, **DeepCW nélkül**. Az internetkapcsolatok TLS 1.2-t használnak: Windows 7-en nem próbáltuk |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 és újabb | ugyanennek a csomagnak a telepítője. Az internetkapcsolatok TLS 1.2-t használnak: Windows 7-en nem próbáltuk |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 és újabb, 64 bit | .NET 6, Hamlib mellékelve, **DeepCW nélkül**. Az internetkapcsolatok TLS 1.2-t használnak: Windows 7-en nem próbáltuk |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib a `libhamlib4` csomagból |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib a `libhamlib4` csomagból |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib a `libhamlib4` csomagból, **DeepCW nélkül** |
@@ -77,6 +77,9 @@ A profilmappán belül:
 | Fájl vagy mappa | Tartalom |
 |---|---|
 | `impostazioni.json` | az összes beállítás |
+| `impostazioni.buona.json` | a beállítások másolata az utolsó sikeres indításból: ha a fájl megsérül, a program magától ezt használja |
+| `impostazioni.illeggibile-DATA.json` | a félretett sérült fájl |
+| `edi-scritti.json` | a kézzel módosított EDI-fájlok felismeréséhez kell |
 | `log` | a naplók (`.yalog`) és a napi dekódolt szöveg (`decodifica_AAAAMMGG.txt`) |
 | `dati` | adatbázisok: Master.dta, MASTER.SCP, call history, CALL3, URH-fájlok |
 | `voce` | felvett betűk és számjegyek az összerakott hanghoz |
@@ -100,18 +103,20 @@ A profilmappán belül:
 
 ### Az adatbázisok frissítése
 
-Az **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Adatbázisok › Friss cty.dat és MASTER.SCP letöltése) letölti a `cty.dat` fájlt a country-files.com-ról (AD1C) és a `MASTER.SCP` fájlt a supercheckpartial.com-ról. A fájlok a profilba kerülnek; a program azonnal újraolvassa őket és újranyitja a versenyt, így az országok és a pontok újraszámolódnak. Az alsó sávban egy üzenet jelzi, mi frissült. Az Ön által javított országok («… országa…») megmaradnak.
+Az **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Beállítások › Adatbázisok › Friss cty.dat és MASTER.SCP letöltése) letölti a `cty.dat` fájlt a country-files.com-ról (AD1C) és a `MASTER.SCP` fájlt a supercheckpartial.com-ról. A fájlok a profilba kerülnek; a program azonnal újraolvassa őket, verseny közben is: az országok és a pontok újraszámolódnak, a megnyitott napló pedig változatlan marad, a visszavonási lehetőségével együtt. Az alsó sávban egy üzenet jelzi, mi frissült. Az Ön által javított országok («… országa…») megmaradnak.
 
-**Programfrissítések.** Minden induláskor (15 másodperc után), majd 6 óránként a YA-CONTEST megnézi a GitHubon, van-e újabb verzió. Alapértelmezés szerint mindent maga végez, és **soha nem verseny közben**: a háttérben letölti az új verziót, ellenőrzi, hogy a fájl azonos-e a közzétettel (a GitHub által megadott SHA-256), lent egy felirattal jelzi, és **a program bezárásakor** telepíti; a következő alkalommal már frissítve nyílik meg. Ha a megnyitott napló versenye folyamatban van, vagy az utolsó QSO egy óránál frissebb, semmit sem telepít, és a következő bezárást várja meg. Ugyanígy, ha éppen leállítja a PC-t. Ha ugyanabból a mappából a YA-CONTEST egy másik példánya is fut, vagy az Ön által megnyitott VHF-modul, a frissítés a következő bezárásra vár: ilyenkor a modult a program előtt zárja be. Amelyiket a program nyitotta meg, magától bezárul. A napló, a beállítások és a hordozható profil megmaradnak. Ugyanezek a választások megtalálhatók itt: **Impostazioni › Rete… › Aggiornamento automatico** (Beállítások › Hálózat… › Automatikus frissítés), a telepítés típusával és az utolsó ellenőrzés dátumával együtt. A frissítés módja attól függ, hogyan telepítette:
+**Programfrissítések.** Minden induláskor (15 másodperc után), majd 6 óránként a YA-CONTEST megnézi a GitHubon, van-e újabb verzió. Alapértelmezés szerint mindent maga végez, és **soha nem verseny közben**: verseny alatt semmit sem keres és semmit sem tölt le, megvárja a végét (a **Controlla adesso** (Ellenőrzés most) mindig működik). Utána a háttérben letölti az új verziót, ellenőrzi, hogy a fájl azonos-e a közzétettel (a GitHub által megadott SHA-256), lent egy felirattal jelzi, és **a program bezárásakor** telepíti; a következő alkalommal már frissítve nyílik meg. Ha a megnyitott napló versenye folyamatban van, vagy az utolsó QSO egy óránál frissebb, semmit sem telepít, és a következő bezárást várja meg. Ugyanígy, ha éppen leállítja a PC-t. Ha ugyanabból a mappából a YA-CONTEST egy másik példánya is fut, vagy az Ön által megnyitott VHF-modul, a frissítés a következő bezárásra vár: ilyenkor a modult a program előtt zárja be. Amelyiket a program nyitotta meg, magától bezárul. A napló, a beállítások és a hordozható profil megmaradnak. Ugyanezek a választások megtalálhatók itt: **Impostazioni › Rete… › Aggiornamento automatico** (Beállítások › Hálózat… › Automatikus frissítés), a telepítés típusával és az utolsó ellenőrzés dátumával együtt. A frissítés módja attól függ, hogyan telepítette:
 
 | Telepítés | Hogyan frissül |
 |---|---|
 | Windows, telepítővel | Bezáráskor csendben elindul az új telepítő (ha minden felhasználónak telepítette, a Windows rendszergazdai engedélyt kér). |
-| Linux, .deb csomaggal | Apt-tal, mint a rendszer többi része: a csomag magától hozzáadja a YA-CONTEST aláírt tárolóját, így a frissítés a **Szoftverfrissítések** révén vagy a `sudo apt update && sudo apt upgrade` paranccsal érkezik; ha a rendszerben be vannak kapcsolva az automatikus frissítések (unattended-upgrades), magától is települ. Ezenfelül a program is elvégzi: letölti az új csomagot, és bezáráskor telepíti; a jelszót a rendszer kéri. Ha az apt már frissítette, nem kér semmit. |
+| Linux, .deb csomaggal | Apt-tal, mint a rendszer többi része: a csomag magától hozzáadja a YA-CONTEST aláírt tárolóját, így a frissítés a **Szoftverfrissítések** révén vagy a `sudo apt update && sudo apt upgrade` paranccsal érkezik. A rendszer automatikus frissítései (unattended-upgrades) nem nyúlnak hozzá, így a verseny kellős közepén nem változik meg. Ezenfelül a program is elvégzi: letölti az új csomagot, és bezáráskor telepíti; a jelszót a rendszer kéri. Ha az apt már frissítette, nem kér semmit. |
 | Linux: `.rpm`, Arch, Slackware | A program letölti az új csomagot, és bezáráskor telepíti; a jelszót a rendszer kéri. |
-| Hordozható mappa (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Bezáráskor az új verzió a régi helyére lép: az Ön fájljaihoz (profil, portable.txt, naplók) nem nyúl. Ha valami nem sikerül, magától visszaáll az előző verzió. A mappának írhatónak kell lennie; ha nem az, a kiadás oldala nyílik meg. |
+| Hordozható mappa (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Bezáráskor az új verzió a régi helyére lép: az Ön fájljaihoz (profil, portable.txt, naplók) nem nyúl. Ha valami nem sikerül, magától visszaáll az előző verzió. Az `.AppImage` és a `YA-CONTEST.app` esetén a régi mellette marad, `.vecchio` végű néven, amíg az új meg nem nyílt: ha az új nem indul el, törölje, és vegye le a `.vecchio` végződést a névről. A mappának írhatónak kell lennie; ha nem az, a kiadás oldala nyílik meg. |
 
-**Ha a mappa frissítése megszakad** (áramszünet, vírusirtó), a YA-CONTEST az első induláskor visszateszi az előző verziót, újra megnyílik, és ezt jelzi. Ha viszont nem nyílik meg, a mappájában ott a `RIPRISTINA-YA-CONTEST.cmd` (Linuxon és Macen `ripristina-ya-contest.sh`): kattintson rá duplán, és visszaáll az előző verzió. A fájl csak addig van ott, amíg az új verzió rendben meg nem nyílt.
+**Mennyi ideig tart.** A fájlok cseréje általában másodpercek kérdése; lassú vagy leterhelt PC-n néhány percig is eltarthat. Ha közben duplán kattint a YA-CONTEST-re, nem nyílik meg azonnal: megvárja a végét, és magától megnyílik, csak egyszer.
+
+**Ha a frissítés megszakad** (áramszünet, vírusirtó), akár a mappánál, akár a Windows-telepítőnél, a YA-CONTEST az első induláskor visszateszi az előző verziót, újra megnyílik, és ezt jelzi. Ha viszont nem nyílik meg, a mappájában ott a `RIPRISTINA-YA-CONTEST.cmd` (Linuxon és Macen `ripristina-ya-contest.sh`): kattintson rá duplán, és visszaáll az előző verzió. A fájl csak addig van ott, amíg az új verzió rendben meg nem nyílt. Telepítő esetén a Windows magától is visszateszi az előző verziót, amikor legközelebb bejelentkezik; ha minden felhasználónak telepítette, rendszergazdai engedélyt kérhet.
 
 > ℹ Megjegyzés: ha a Windows elérési útjában ékezet van (például a «Nicolò» felhasználónál), a 0.9.9-es verzióig az automatikus frissítés nem települt: ezt a verziót kézzel töltse le, a következők már maguktól érkeznek.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Vagy töltse le a `ya-contest_<versione>_amd64.deb` fájlt a kiadás oldaláról, és telepítse a `sudo apt install ./ya-contest_<versione>_amd64.deb` paranccsal: a tároló magától hozzáadódik. A parancsok `ya-contest` és `ya-contest-vhf`, a két bejegyzés pedig az alkalmazásmenüben van (Rádióamatőrök). Minden eltávolítása: `sudo apt purge ya-contest`.
+Vagy töltse le a `ya-contest_<versione>_amd64.deb` fájlt a kiadás oldaláról, és telepítse a `sudo apt install ./ya-contest_<versione>_amd64.deb` paranccsal: a tároló első alkalommal magától hozzáadódik; ha később eltávolítja, nem kerül vissza. A parancsok `ya-contest` és `ya-contest-vhf`, a két bejegyzés pedig az alkalmazásmenüben van (Rádióamatőrök). Minden eltávolítása: `sudo apt purge ya-contest`.
 
-**Mellékelt adatbázisok.** A csomag már tartalmazza a `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (URH lokátorok) és `vhfdb_eme_ghz.txt` (EME és GHz) fájlt a program `data/db` mappájában: a check partial, az N+1 és a lokátorok azonnal működnek. A profil `dati` mappájában lévő azonos nevű fájl a mellékelt helyébe lép. Az első induláskor, majd 7 naponta a program magától letölti a frissített `cty.dat` és `MASTER.SCP` fájlt (csendben; csak ha van valami új, jelenik meg üzenet). Az IARU robot URH lokátorai nem töltődnek le maguktól, mert a webhely ezt programoknak nem engedi: a mellékelt példány marad, amíg újat nem tesz a `dati` mappába. Ha a check partial nem talál adatbázist, a panelen figyelmeztetés jelenik meg a megoldással.
+**Mellékelt adatbázisok.** A csomag már tartalmazza a `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (URH lokátorok) és `vhfdb_eme_ghz.txt` (EME és GHz) fájlt a program `data/db` mappájában: a check partial, az N+1 és a lokátorok azonnal működnek. A `vhf.csv` és a `MasterVHF.dta` az IARU 1. régió európai URH-versenyeinek adatbázisából származik. A profil `dati` mappájában lévő azonos nevű fájl a mellékelt helyébe lép. Az első induláskor, majd 7 naponta a program magától letölti a frissített `cty.dat` és `MASTER.SCP` fájlt (csendben; csak ha van valami új, jelenik meg üzenet). Az IARU robot URH lokátorai nem töltődnek le maguktól, mert a webhely ezt programoknak nem engedi: a mellékelt példány marad, amíg újat nem tesz a `dati` mappába. Ha a check partial nem talál adatbázist, a panelen figyelmeztetés jelenik meg a megoldással.
 
 Az **Impostazioni › Banche dati › Apri cartella banche dati…** (Beállítások › Adatbázisok › Adatbázismappa megnyitása…) megnyitja a `dati` mappát. Kézzel ide másolhatók:
 
@@ -280,7 +285,7 @@ A **Tema** (Téma) (Visualizza › Tema menü (Nézet › Téma)) az NBMODES-IC8
 
 A **File › Nuovo contest…** (Fájl › Új verseny…) megnyitja a versenyek listáját. A **Cerca** (Keresés) mezőbe írja be a név vagy a Cabrillo-kód egy részét. Ez egy táblázat, versenyenként egy sorral: **Data** (Dátum: mikor rendezik legközelebb), **Contest** (Verseny), **Cabrillo / titolo EDI** (Cabrillo / EDI-cím: a naplófájlba írt név), **Modi** (Üzemmódok), **Bande** (Sávok), **Ore** (Órák). Egy oszlopcímre kattintva rendez, újabb kattintás megfordítja; alapértelmezés szerint dátum szerint rendez, a mai naptól előre, és a választott rendezés megmarad. A normál betűvel írt dátum a közzétett; a **≈** azt jelenti, hogy a verseny szabályából számított (pl. «secondo weekend completo di marzo» (március második teljes hétvégéje)), ezért ellenőrizendő; dőlt betűvel állnak azok a versenyek, amelyeknek csak a hónapja ismert («giorno da fissare» (a nap még kitűzendő)), a lista végén pedig azok, amelyeknek csak egy már lezajlott kiadása ismert. Ha az egeret egy soron megállítja, megjelenik a versenykiírás szövege. Jobbra választható a kör (**Tutti** (Mind), **HF**, **VHF / UHF / SHF**) és a dátumok (**Tutte le date** (Minden dátum), **Solo date accertate** (Csak biztos dátumok), **Prossimi 30 giorni** (Következő 30 nap)). A más ország állomásainak fenntartott versenyek, vagy amelyekben az Ön országából nem lehet pontot szerezni, **szürkén** látszanak, a név mellett az okkal (pl. «in classifica solo stazioni in Germania» (az eredménylistán csak németországi állomások), «da fuori W/VE non si fanno punti» (W/VE-n kívülről nincs pont)); az ország a **Stazione** (Állomás) hívójeléből adódik. Továbbra is kiválaszthatók.
 
-Induláskor a program újranyitja az utolsó versenyt és az utolsó naplót. Ha a verseny megadott napló nélkül nyílik meg, a fájl neve `CODICE_AAAA.yalog`.
+Induláskor a program újranyitja az utolsó versenyt és az utolsó naplót. Ha a verseny megadott napló nélkül nyílik meg, a fájl neve `CODICE_AAAA.yalog`. Ha az a napló nem található (a pendrive, a hálózati meghajtó vagy a felhő még nem áll készen), a program megáll és megkérdezi: **Riprova** (Újra), **Scegli il log** (Napló kiválasztása) vagy **Comincia un log nuovo** (Új napló kezdése). Ha új naplót kezd, a korábbit a program nem felejti el: amikor újra megjelenik, felajánlja.
 
 **Többfordulós vagy több estés versenyek.** Ha induláskor a megnyitott napló fordulója véget ért, és ugyanannak a versenynek egy másik fordulója folyamatban van vagy 6 órán belül kezdődik, a program magától új naplót nyit ugyanazokkal az adatokkal, és ezt jelzi. Az előző napló érintetlen marad: a **File › Apri log…** (Fájl › Napló megnyitása…) alatt megtalálja. Nem történik meg azzal a naplóval, amelyet Ön nyitott meg az utolsó 24 órában; több operátoros üzemben, vagy ha a dátumok nem biztosak, csak figyelmeztetés van. Kikapcsolása: **Dati e categoria** (Adatok és kategória), **Contest a tappe** (Többfordulós verseny) pont.
 
@@ -299,7 +304,7 @@ Verseny megnyitásakor:
 
 A `.yalog` napló csak hozzáírásra szolgáló szövegfájl: minden bevitel, módosítás, törlés és QTC egy sor, amely azonnal lemezre íródik. A neve `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, például `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (a «/» helyén «-» áll): ugyanannak a versenynek két naplója, az egyik otthonról, a másik kitelepülésről, a nevéről megkülönböztethető. Ha nyitott naplónál kijavítja a hívójelet vagy a lokátort, a fájl neve is megváltozik (többoperátoros üzemben nem). Az első sorban a napló alapadatai vannak. A korábbi verziókkal készült naplók megtartják a nevüket, és az első megnyitáskor kapják meg az adatokat. Ha a számítógép kikapcsol, legfeljebb a folyamatban lévő QSO vész el; az összeomlás után félbemaradt sort újraolvasáskor kihagyja. Az **File › Apri cartella dei log** (Fájl › Naplómappa megnyitása) megnyitja a mappát.
 
-**Ugyanaz a napló kétszer megnyitva.** Ha a napló már nyitva van a YA-CONTEST egy másik példányában, ezen a PC-n vagy a hálózat egy másik gépén, itt **csak olvasásra** nyílik meg, felül piros csíkkal: megnézheti és exportálhatja, de nem rögzíthet, nem javíthat és nem törölhet. Így a sorszámok nem ismétlődnek. Ha innen akar írni, zárja be a másik példányt, és nyomja meg a csíkon a **Rileggi il log** (Napló újraolvasása) gombot.
+**Ugyanaz a napló kétszer megnyitva.** Ha a napló már nyitva van a YA-CONTEST egy másik példányában, ezen a PC-n vagy a hálózat egy másik gépén, itt **csak olvasásra** nyílik meg, felül piros csíkkal: megnézheti és exportálhatja, de nem rögzíthet, nem javíthat és nem törölhet. Így a sorszámok nem ismétlődnek. Ha innen akar írni, zárja be a másik példányt, és nyomja meg a csíkon a **Rileggi il log** (Napló újraolvasása) gombot. A csak olvasásra megnyitott példányban módosított beállítások sem kerülnek mentésre. Ha két példány különböző naplókkal van nyitva, mindegyik csak azt menti, amit ott módosított.
 
 **Újabb verzióval készült napló.** Az 1.0-tól minden naplóban benne van, a YA-CONTEST melyik verziójával készült. Ha egy újabb verzió naplóját nyitja meg, például egy nem frissített második PC-n, a program előbb másolatot készít róla a napló mellé, `…_versione-1-2-0.copia-data-ora.yalog`, majd felül egy sárga csíkban jelzi, a másolat elérési útjával. Azonnal dolgozhat: azok az adatok, amelyeket ez a verzió nem ismer, nem látszanak, de egy QSO vagy QTC javításakor a naplóban maradnak. Naplónként és verziónként egyetlen másolat készül. Ha a másolás nem sikerül, a csík megmondja, miért, és a napló így is megnyílik. A figyelmeztetés csak akkor jelenik meg, ha a napló formátuma valóban megváltozott, nem minden verziónál; kikapcsolása: **Impostazioni › Rete › Backup** (Beállítások › Hálózat › Biztonsági mentés), **Log di una versione più nuova** (Újabb verzió naplója) jelölőnégyzet, de a másolat akkor is elkészül.
 
@@ -404,7 +409,7 @@ Amikor az állomás válaszol Önnek, Szóközzel vagy Tabbal lépjen a versenys
 
 **A VFO elforgatása S&P-ben** (csak HF). Ha elhangol egy beírt, de még nem hívott állomásról, a hívójel törlődik a mezőből, így nem rögzít egy állomást egy másik frekvenciáján. A sávtérképen ott marad, ahol volt, halvány «nem hívott» jelöléssel. Ha már beírta a versenyszámot, semmihez nem nyúl. Kikapcsolása: **Cambio di stazione in S&P** (Állomásváltás S&P-ben; 15. fejezet).
 
-**Mikor kerül a QSO a naplóba.** A QSO akkor rögzül, amikor a lezáró üzenet valóban elindul. Ha nem indul el (a rádió nincs csatlakozva, az adás nem megengedett, Esc még a kezdete előtt), a mezők kitöltve maradnak, és ez olvasható: «⚠ … nincs rögzítve, az üzenet nem indult el»: nyomja meg újra az Entert, vagy a **Ctrl+Enter** billentyűket, ha így is rögzíteni akarja. Ha az Escet már futó üzenetnél nyomja meg, a QSO a naplóban van, és a program ezt jelzi. Ha nincs mit adni, azonnal rögzül.
+**Mikor kerül a QSO a naplóba.** A QSO akkor rögzül, amikor a lezáró üzenet valóban elindul. Ha nem indul el (a rádió vagy a port nincs csatlakoztatva, a PTT nem kész, az adás nem megengedett, Esc még a kezdete előtt), a mezők kitöltve maradnak, és ez olvasható: «⚠ … nincs rögzítve, az üzenet nem indult el»: nyomja meg újra az Entert, vagy a **Ctrl+Enter** billentyűket, ha így is rögzíteni akarja. Ha az Escet már futó üzenetnél nyomja meg, a QSO a naplóban van, és a program ezt jelzi. Ha nincs mit adni, azonnal rögzül.
 
 Fóniában az F5 + F2 két egymás utáni hangüzenet, bekapcsolt PTT mellett.
 
@@ -671,7 +676,7 @@ A billentyűzőt az **Impostazioni › Radio, keyer e audio › Manipolazione CW
 | none | nincs billentyűző |
 | winkeyer | WinKeyer a kiválasztott porton; a sebességet, a súlyozást és (az aktuális sáv) PTT-időzítését a YA-CONTEST adja |
 | dtr / rts | soros port DTR vagy RTS vonala (akár a CAT-tal azonos porté is, a belső híddal) |
-| audio | CW-hang a rádió hangbemenetére, amely USB/AM/FM módban marad |
+| audio | CW-hang a rádió hangbemenetére, amely USB/AM/FM módban marad; az egymás után megnyomott üzenetek sorba állnak |
 | cat | a CW-t a rádió állítja elő CAT-on keresztül, ha a Hamlib lehetővé teszi |
 
 DTR/RTS esetén, ha a PTT ugyanazt a vonalat használja, mint a billentyűző, külön PTT-t nem használ.
@@ -1018,7 +1023,7 @@ Mindent az **Impostazioni › Radio, keyer e audio…** (Beállítások › Rád
 
 A rádiók listája a betöltött Hamlib könyvtárból származik (ennek hiányában a `data/hamlib_rigs.csv` fájlból): elöl Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, utána a többi gyártó. Kereséshez írja be az első betűket. A zárójelben lévő szám a Hamlib-modell.
 
-Ha a rádió nem válaszol, a program magától újrapróbálkozik. A kiolvasott frekvencia a rádiósávba kerül; a rádió üzemmódja megváltoztatja a program üzemmódját (csak FT8/FT4 versenyben, vagy aktív WSJT-X esetén a DATA/USB FT8/FT4-nek számít). A program megjegyzi az utolsó frekvenciát minden sávon és üzemmódban. Ha a rádió visszautasít egy frekvenciát (nem létező sáv, túllépett határ), a képernyő és a napló visszatér a valódira.
+Ha a rádió nem válaszol, vagy kihúzódik az USB-kábel, a program magától újrapróbálkozik: amikor visszatér, nem kell újra megnyitni a beállításokat. A kiolvasott frekvencia a rádiósávba kerül; a rádió üzemmódja megváltoztatja a program üzemmódját (csak FT8/FT4 versenyben, vagy aktív WSJT-X esetén a DATA/USB FT8/FT4-nek számít). A program megjegyzi az utolsó frekvenciát minden sávon és üzemmódban. Ha a rádió visszautasít egy frekvenciát (nem létező sáv, túllépett határ), a képernyő és a napló visszatér a valódira.
 
 **A DATA jelentése.** Sok rádió a DATA üzemmódot (USB-D, LSB-D) az RTTY-hez és a PC-ről adott hangüzenetekhez egyaránt használja. Az **Impostazioni › Radio, keyer e audio…** (Beállítások › Rádió, billentyűző és hang…) ablakban válassza ki, mit jelentsen a naplónak: **secondo il contest** (a verseny szerint; alapértelmezés), **RTTY** vagy **SSB**. «A verseny szerint» SSB-t jelent a fóniás, RTTY és digitális üzemmód nélküli versenyekben, a többiben RTTY-t. SSB esetén a rádió DATA-ban marad.
 
@@ -1098,7 +1103,7 @@ Az **alsó sávban** «Remoto: banda larga» (Távoli: szélessáv) vagy «Remot
 
 **Biztonság.**
 - Minden forgalom (parancsok, hang, spektrum) **AES-256-GCM** titkosítású; minden munkamenetnek új kulcsai vannak (a párosítási kulccsal hitelesített ECDH P-256 kulcscsere: aki ellopná a kulcsot, nem tudná visszafejteni a korábban rögzített munkameneteket).
-- A **párosítási kulcs** a YA-CONTEST beállításaiban van (impostazioni.json), mint a rádiók és szolgáltatások jelszavai: ne adja oda ezt a fájlt másnak. A hozzáférés megvonása: a szerveren «hozzáférés megvonása» az adott kliensnél, a YA-CONTEST-ben «Dimentica» (Elfelejtés).
+- A **párosítási kulcs** a YA-CONTEST beállításaiban van (impostazioni.json, valamint a `.buona` és az `.illeggibile` másolata), mint a rádiók és szolgáltatások jelszavai: ne adja oda ezeket a fájlokat másnak. A hozzáférés megvonása: a szerveren «hozzáférés megvonása» az adott kliensnél, a YA-CONTEST-ben «Dimentica» (Elfelejtés).
 - Számok és kulcsok soha nem kerülnek a naplófájlokba: a `diagnosi/remoto.log` fájlban csak a vonal állapotai és mérései vannak.
 - A szerver **fix kódja** kényelmes, de kevésbé biztonságos, mint az ideiglenes szám: csak megbízható embereknek adja meg. A szerver túl sok hibás kód után felfüggeszti a párosítást.
 - A szerver internet felé nyitott portjai csak párosított klienseket fogadnak; VPN-nel nem kell megnyitni őket.
@@ -1268,11 +1273,13 @@ A késleltetés és az utótartás sávonként módosítható a **Tabella per ba
 
 **Leghosszabb adásidő** (alapértelmezés 120 másodperc, 15. fejezet): ha egy üzenet vagy a program által vezérelt PTT ennél tovább marad adásban, az adás leáll, az automatikus CQ is; 10 másodperccel előtte figyelmeztetés érkezik. A számlálás minden üzenetnél és minden élőben beírt karakternél újraindul. A mikrofonhoz és a rádió billentyűjéhez nem nyúl.
 
+**Őrfolyamat.** A programmal együtt elindul egy második, ablak nélküli YA-CONTEST-folyamat. Ha a program adás közben összeomlik vagy kényszerítve bezárják, az őrfolyamat azonnal vételre állítja vissza a rádiót; ha a program lefagy, ezt 5 másodperc után teszi meg. Vételben nem csinál semmit, és a programmal együtt bezárul. Soros portnál és teljesen lefagyott programnál csak azután tud beavatkozni, hogy Ön a Feladatkezelőből bezárta a programot. IP-TRX-CTRL esetén erről a szerver gondoskodik.
+
 > ⚠ Figyelem: Ezeket a védelmeket valódi rádiókkal nem próbáltuk ki, és tehetetlenek, ha a rádió már nem hallgat a PC-re: tartsa kéznél a rádió vagy az erősítő kapcsolóját.
 
 ### TUNE
 
-A **TUNE** gomb a **TUNE (secondi)** (TUNE, másodperc; alapértelmezés 5, 1-től 60-ig) ideig vivőt ad. A TUNE újbóli megnyomása vagy az Esc leállítja.
+A **TUNE** gomb a **TUNE (secondi)** (TUNE, másodperc; alapértelmezés 5, 1-től 60-ig) ideig vivőt ad. A TUNE újbóli megnyomása vagy az Esc leállítja. Üzenet közben a TUNE nem indul el; a TUNE alatt megnyomott DTR/RTS-es CW-makró a végén indul.
 
 | Üzemmód | Mit ad |
 |---|---|
@@ -1296,7 +1303,13 @@ A rádióablak **Amplificatore** (Erősítő) szakasza:
 | Elecraft KPA1500 | COM 38400, vagy hálózat |
 | FlexRadio PowerGenius XL | hálózat |
 
-Az állapot az alsó sávban jelenik meg: OPER/STBY/TX, sáv, teljesítmény, állóhullám-arány, hőmérséklet és esetleges hiba (⚠ jellel, riasztási színnel). **Kattintás** az állapotra: OPER/STBY. **Ctrl+kattintás**: a riasztások törlése. A **Banda automatica** (Automatikus sáv) beállítással az erősítő követi a rádió sávját, adás közben soha.
+Az állapot az alsó sávban jelenik meg: OPER/STBY/TX, sáv, teljesítmény, állóhullám-arány, hőmérséklet és esetleges hiba (⚠ jellel, riasztási színnel). **Kattintás** az állapotra: OPER/STBY. **Ctrl+kattintás**: a riasztások törlése. A **Banda automatica** (Automatikus sáv) beállítással az erősítő követi a rádió sávját, adás közben soha. SPE Expert esetén a **jobb gomb** megnyitja a paneljét.
+
+**Pannello SPE Expert** (SPE Expert panel) (Impostazioni › Pannello SPE Expert…, Beállítások › SPE Expert panel…): OPER, STBY, TUNE, antenna, bemenet, L/M/H teljesítmény, a kijelző világítása, kikapcsolás, valamint a műszerek: teljesítmény, az antenna és az ATU előtti pont állóhullám-aránya, feszültség, áram, hőmérsékletek. Adás közben csak az STBY és a világítás működik; a TUNE csak STBY-ban. Ha az erősítőn nem látszik egy gombnyomás hatása, a program jelzi, és nem ismétli meg: nézze meg a kijelzőt. A Taurus 1.0K-nál csak az OPER/STBY, a világítás és a műszerek érhetők el. Kikapcsolható az Amplificatore (Erősítő) szakasz **Pannello SPE Expert** (SPE Expert panel) beállításával.
+
+Az **Accendi…** (Bekapcsolás…) megerősítés után a PC-ről kapcsolja be az Expertet, kizárólag USB-kábellel. Hálózaton nem, RS-232-n sem, és az Expert 1K-FA-nál, valamint a Taurus 1.0K-nál sem.
+
+> ⚠ Figyelem: A PC-ről való bekapcsolást valódi erősítőn még soha nem próbáltuk.
 
 > ⚠ Figyelem: Az erősítőprotokollokat a hivatalos dokumentáció alapján épített szimulátorokkal próbálták ki, nem valódi erősítővel. Részletek: `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Az erősítő csak az **engedélyezett** sávokon dolgozik: azokon, amelyeket a 
 
 Ha a rádió nem engedélyezett sávra megy, a **Fuori dalle bande ammesse** (Az engedélyezett sávokon kívül) beállítás szerint:
 
-- **STBY automatico** (Automatikus STBY) (alapértelmezés): az erősítő STBY-ba megy, és nélküle ad; arra a sávra semmilyen sávparancs nem megy. A program minden adása előtt (CW, RTTY, hang, CW-billentyűzet) a program megvárja, hogy az erősítő visszaigazolja az STBY-t: ha egy másodpercen belül nem igazolja vissza, nem ad.
+- **STBY automatico** (Automatikus STBY) (alapértelmezés): az erősítő STBY-ba megy, és nélküle ad; arra a sávra semmilyen sávparancs nem megy. A program minden adása előtt (CW, RTTY, hang, CW-billentyűzet) a program megvárja, hogy az erősítő visszaigazolja az STBY-t: ha egy másodpercen belül nem igazolja vissza, nem ad. Engedélyezett sávon is vár legfeljebb egy másodpercet, hogy az erősítő visszaigazolja a sávot: ha nem igazolja vissza, STBY-ba teszi, és csak a rádióval ad.
 - **Blocca la trasmissione del programma** (A program adásának tiltása): nincs PTT, amíg vissza nem tér egy engedélyezett sávra.
 - **Solo avviso** (Csak figyelmeztetés).
 
-A **Rimetti OPER** (OPER visszaállítása) beállítással az erősítő engedélyezett sávra visszatérve magától visszamegy OPER-be, de csak ha az STBY-t a program állította be, riasztás nélkül, és miután az erősítő visszaigazolta a helyes sávot. Adás közben soha nincs sáv-, STBY- vagy OPER-parancs.
+A **Rimetti OPER** (OPER visszaállítása) beállítással az erősítő engedélyezett sávra visszatérve magától visszamegy OPER-be, de csak ha az STBY-t a program állította be, riasztás nélkül, és miután az erősítő visszaigazolta a helyes sávot. Adás közben soha nincs sáv-, STBY- vagy OPER-parancs. Az adás közben kért sávváltás vagy STBY a vételre való visszatéréskor azonnal végrehajtódik.
 
 A verseny sávjai **soha nem tiltják** le az erősítőt: versenyen kívül diplomákért is forgalmazunk, a WARC- és a 60 m-es sávval együtt. Az **Avvisa quando la banda non è del contest aperto** (Figyelmeztetés, ha a sáv nem a megnyitott versenyé) beállítással csak figyelmeztetés jelenik meg.
 
@@ -1401,6 +1414,8 @@ Egy–négy forgató, a **Beállítások › Antennaforgatók…** alatt. A kor�
 | Alt+L / Alt+Shift+L | a sáv forgatóit a hívójelmezőben lévő állomás felé fordítja / hosszú út |
 | Ctrl+Shift+B | **minden forgatót leállít** |
 
+**STOP** után a program csak akkor írja ki, hogy «fermo» (áll), amikor látja, hogy az antenna megállt. Ha a STOP nem érkezik meg, két percig ismétli, és jelzi; ha az antenna három STOP után is forog, áramtalanítsa a vezérlőt. Az EasyComm I-nek nincs STOP parancsa.
+
 **Tiltott szektorok.** Soronként egyet kell beírni, fokban és az óramutató járása szerint, ha akarja, névvel: `120-150 tetto del vicino`. Ugyanabban a sorban egy második tartományt, vagy olyan nevet, amelyben két szám kötőjellel kapcsolódik (`casa 12-14`), a program visszautasít. A korábbi mód, nevek nélkül és pontosvesszővel (`300-20; 90-110`), továbbra is jó. Pirossal látszanak a rózsákon és a térképen (az **Opciók** fülön kikapcsolható), a lehallgató kör pedig átugorja a beléjük eső szakaszokat. A forgató nem megy oda, és közvetlen vezérlésnél olyan utat választ, amely nem halad át rajtuk; ha nincs ilyen, nem mozdul, és a program megmondja, melyik szektor akadályozza. YA-ROT, PstRotator, N1MM-formátum és távoli szerver esetén csak a cél ellenőrzése történik meg, mert az útról azok döntenek.
 
 **Biztonság.** Ha a forgató parancsot kapott, de a helyzete 10 másodpercig nem változik, vagy több mint 120 másodperce forog, a program leállítja és figyelmeztet (**Elakadt forgató** és **Leghosszabb forgás**, 0 = ellenőrzés kikapcsolva). Olyan forgató kell hozzá, amely jelzi a helyzetét.
@@ -1441,7 +1456,7 @@ Mit csinál a program:
 
 ## 11. Cluster és spotok
 
-Az **Impostazioni › Rete…** (Beállítások › Hálózat…) ablak **Cluster / RBN / skimmer** szakaszában válasszon csomópontot a listából: 58 nyilvános csomópont CW/RTTY skimmerrel (`data/clusters.csv` fájl), elöl az RBN-szerverek, majd az olasz, az európai csomópontok és a világ többi része. A név mellett a skimmer típusa látható. Vagy válassza a két **indirizzi tuoi** (saját cím, host:port) egyikét. A **Connetti all'avvio** (Csatlakozás induláskor) beállítással a program az Ön hívójelével csatlakozik; alapértelmezés szerint ki.
+Az **Impostazioni › Rete…** (Beállítások › Hálózat…) ablak **Cluster / RBN / skimmer** szakaszában válasszon csomópontot a listából: 58 nyilvános csomópont CW/RTTY skimmerrel (`data/clusters.csv` fájl), elöl az RBN-szerverek, majd az olasz, az európai csomópontok és a világ többi része. A név mellett a skimmer típusa látható. Vagy válassza a két **indirizzi tuoi** (saját cím, host:port) egyikét. A **Connetti all'avvio** (Csatlakozás induláskor) beállítással a program az Ön hívójelével csatlakozik; alapértelmezés szerint ki. Ha a cluster 15 percig nem küld semmit, a program magától újracsatlakozik, és ezt az alsó sávban jelzi.
 
 | Tevékenység | Javasolt csomópont |
 |---|---|
@@ -1517,12 +1532,18 @@ A YA-CONTEST több, hálózatba kötött példánya közösen használja a napl�
 2. Az egyik munkahelyen: **Collega più postazioni** (Munkahelyek összekapcsolása) bekapcsolva, **Questa postazione** (Ez a munkahely) = principale (fő).
 3. A többin: secondaria (mellék), az **Indirizzo della principale** (A fő munkahely címe; pl. 192.168.1.10) megadásával.
 4. **Nome della postazione** (Munkahely neve) mindegyiken más (pl. RUN1, MULT; üres = a PC neve). Ha két PC-nek azonos a neve, a program a másodikat visszautasítja, és üzenetben kéri, hogy módosítsa.
-5. Ugyanaz a **Porta TCP** (TCP-port; alapértelmezés 12070) és ugyanaz a **Parola segreta** (Titkos szó) mindegyiken.
+5. Ugyanaz a **Porta TCP** (TCP-port; alapértelmezés 12070). A **Parola segreta** (Titkos szó) értékét a fő munkahely magától létrehozza: a többin nem kell beírni.
 6. **Trasmettitore** (Adó): 1 (run) vagy 2 (mult / TX2).
+
+**Egy PC beléptetése.** Az első alkalommal a másodlagos munkahely belépést kér: felül, mindkét PC-n ugyanaz a 6 jegyű kód jelenik meg. Ha egyezik, a fő munkahelyen nyomja meg az **Accetta** (Elfogadás) gombot. A PC megkapja a szót, és a **PC di fiducia** (Megbízható PC-k) között marad (**Impostazioni › Rete…**, Beállítások › Hálózat…): legközelebb már magától lép be. Egy **Rifiuta** (Elutasítás) után az a PC nem próbálkozik tovább: a **Chiedi di nuovo** (Új kérés) újra megpróbálja.
+
+Ha egy megbízható PC eltérő kulccsal jelentkezik, a hálózat megáll és kérdez: az **È lo stesso PC** (Ugyanaz a PC) gombot csak akkor nyomja meg, ha újratelepítette, vagy régebbi verziót tett rá. A **Togli** (Eltávolítás) a fő munkahelyen kilépteti a PC-t, és megváltoztatja a szót; a többiek magától megkapják az újat.
+
+A régebbi verziót futtató PC nem tud belépést kérni: frissítse, vagy írja be rajta kézzel a szót (**Mostra** (Mutatás) vagy **Copia** (Másolás) a fő munkahelyen). Az összes PC-t egyszerre frissítse, soha ne folyamatban lévő verseny alatt.
 
 Minden munkahely QSO-i és QTC-i bekerülnek a többi naplójába; a módosítások és törlések is. Egy már kitöltött napló az első szinkronizáláskor kerül át. A kapcsolat állapota az alsó sávban jelenik meg. A napló mellett van a `.multiop.json` fájl a megosztás állapotával. A sorszámos versenyeken a számot a program **a fő munkahelytől foglalja le**, amikor leadja a versenyszámot (fóniában, amikor a hívójelről a versenyszámra lép): ez kerül a naplóba, és amíg a hálózat működik, két operátor soha nem adja ugyanazt. Ha a QSO meghiúsul, a szám hézag marad a sorban. Ha a fő munkahely nem válaszol, figyelmeztetés jelzi, hogy az adott PC számlálója van használatban.
 
-**Eltérő napló.** Ha egy másodlagos munkahely naplójában más a hívójel, vagy a QSO-i több mint 3 órára esnek a hálózatéitól, egyetlen QSO sem cserélődik, amíg nem választ: **Log nuovo vuoto** (Új üres napló; a hálózat QSO-ival telik meg, a mostani az archívumban marad), **Unisci** (Egyesítés; a két naplóból egy lesz, mindenkinek) vagy **Annulla** (Mégse; a munkahely nem csatlakozik, a felső csíkon a **Collega** (Csatlakozás) újra megpróbálja). Egy röviddel a verseny előtt készült próbanapló azonosnak tűnhet: ellenőrizze Ön.
+**Eltérő napló.** Ha egy másodlagos munkahely naplójában más a hívójel (akkor is, ha a napló üres), vagy a QSO-i több mint 3 órára esnek a hálózatéitól, egyetlen QSO sem cserélődik, amíg nem választ: **Log nuovo vuoto** (Új üres napló; a hálózat QSO-ival telik meg, a mostani az archívumban marad), **Unisci** (Egyesítés; a két naplóból egy lesz, mindenkinek) vagy **Annulla** (Mégse; a munkahely nem csatlakozik, a felső csíkon a **Collega** (Csatlakozás) újra megpróbálja). Egy röviddel a verseny előtt készült próbanapló azonosnak tűnhet: ellenőrizze Ön.
 
 **A PC-k ideje.** Ha egy munkahely órája és a fő munkahelyé több mint 2 másodperccel eltér, figyelmeztetés jelenik meg. Az órákat a program nem állítja át: szinkronizálja őket az operációs rendszerben.
 
@@ -1539,6 +1560,8 @@ A **Visualizza › Postazioni in rete e messaggi…** (Nézet › Munkahelyek a 
 Az üzenetek addig maradnak meg, amíg a program nyitva van.
 
 ### Ha a fő munkahely leáll
+
+Ha a fő munkahely válaszol, de nem engedi be a PC-t, a csíkon a «Non collegato» (Nincs csatlakoztatva) felirat és az ok olvasható: titkos szó, óra, már használt név, eltérő verseny. Ilyenkor a **Diventa principale** (Legyen fő munkahely) nem jelenik meg: különben kettő lenne belőle.
 
 5 másodperc válasz nélkül a másodlagos munkahelyeken felül megjelenik az «A hálózat … óta nem működik» csík. Mindenki tovább rögzít a saját PC-jén.
 
@@ -1585,11 +1608,11 @@ Minden adás előtt (makró, hang, TUNE, CW-billentyűzet) a munkahely engedély
 
 Az IAC-ben minden hívójelet csak a tulajdonosa használhat. Egy csoport dolgozhat egyetlen naplóval, ugyanarról a PC-ről vagy több hálózatba kötött PC-ről: minden operátornak megvannak a saját duplái, bónuszai, pontjai és EDI-fájljai. Szekcióhívójellel (IQ) a napló egységes marad, az operátorokkal az operátorok mezőjében.
 
-**Az operátorok.** Az **Impostazioni › Operatori, ognuno col suo nominativo…** (Beállítások › Operátorok, mindenki saját hívójellel…) ablakban nyomja meg az **Aggiungi un operatore** (Operátor hozzáadása) gombot, és írja be a hívójelet, a lokátort, a wattot, a nevet, az e-mailt, a PClubot (az ARI-szekció kódja, 3 karakter) és ha kell, az alkategóriát. Az üres lokátor és watt a napló tulajdonosáé. Felül olvashatók a kezdés előtt tudnivaló szabályok. Ha kijavít egy hívójelet, az a már elkészített QSO-iban is megváltozik, itt és a többi munkahelyen. Új naplót a tulajdonos kezd.
+**Az operátorok.** Az **Impostazioni › Operatori, ognuno col suo nominativo…** (Beállítások › Operátorok, mindenki saját hívójellel…) ablakban nyomja meg az **Aggiungi un operatore** (Operátor hozzáadása) gombot, és írja be a hívójelet, a lokátort, a wattot, a nevet, az e-mailt, a PClubot (az ARI-szekció kódja, 3 karakter) és ha kell, az alkategóriát. Az üres lokátor és watt a napló tulajdonosáé. Felül olvashatók a kezdés előtt tudnivaló szabályok. Ha kijavít egy hívójelet, akár a tulajdonosét is, az a már elkészített QSO-kban és a befejezendő tételekben is megváltozik, itt és a többi csatlakoztatott munkahelyen; aki ott éppen azzal a hívójellel dolgozik, megkapja a helyeset. Új naplót a tulajdonos kezd.
 
 **Operátorváltás.** Kattintson a mezők alatti **Operatore:** (Operátor:) melletti hívójelre, és válassza ki, ki dolgozik most; vagy írja be: **OPON**, és Enter. Onnantól az üzenetekben, a QSO-kban és a pontszámban az ő hívójele, lokátora és teljesítménye szerepel. A naplóban az **Operatore** (Operátor) oszlop mutatja, kié az egyes QSO. A napló újbóli megnyitásakor az folytatja, aki utoljára dolgozott.
 
-**Több PC a hálózaton.** Minden QSO azé marad, aki készítette. De **az operátorok adatai nem mennek át a hálózaton**: a hívójelet, a lokátort és a többit minden PC-n be kell írni. Ha olyan operátor QSO-ja érkezik, aki ott nem szerepel, az **Operatore** (Operátor) sorban megjelenik: **⚠ HÍVÓJEL: kiegészítendő**: kattintson rá, ellenőrizze a hívójelet és a lokátort, majd **OK**. Az ő QSO-i a többieknek nem számítanak; amíg a lokátor üres, a km a tulajdonosétól számolódik. Ha a hívójel helyén «?» áll, írja be, ki készítette azokat a QSO-kat.
+**Több PC a hálózaton.** Minden QSO azé marad, aki készítette. De **az operátorok adatai nem mennek át a hálózaton**: a hívójelet, a lokátort és a többit minden PC-n be kell írni. Csak a hívójel javítása megy át, az éppen csatlakoztatott PC-kre: amelyik PC nem volt csatlakoztatva, azon is javítsa ki. Ha olyan operátor QSO-ja érkezik, aki ott nem szerepel, az **Operatore** (Operátor) sorban megjelenik: **⚠ HÍVÓJEL: kiegészítendő**: kattintson rá, ellenőrizze a hívójelet és a lokátort, majd **OK**. Az ő QSO-i a többieknek nem számítanak; amíg a lokátor üres, a km a tulajdonosétól számolódik. Ha a hívójel helyén «?» áll, írja be, ki készítette azokat a QSO-kat.
 
 **Másolás az előző naplóból.** Listát készít elő, **nem rögzít QSO-kat**: a kiírás megköveteli, hogy minden operátor valóban elkészítse a sajátját.
 
@@ -1597,7 +1620,7 @@ Az IAC-ben minden hívójelet csak a tulajdonosa használhat. Egy csoport dolgoz
 - Egy kattintás egy állomásra, vagy az elsőhöz az **Alt+D**, a mezőkbe teszi a hívójelet és a megerősítendő lokátort. A frekvencia nem változik, és semmi sem megy ki.
 - Hívja az állomást, és készítse el a QSO-t: Enterrel kerül a naplóba, a saját riportjával és a saját időpontjával. Utána az állomás eltűnik a listáról.
 
-**Operátoronként és sávonként egy EDI.** A **File › Prepara i log EDI per l'invio…** (Fájl › EDI-naplók előkészítése beküldésre…) egyszerre írja meg mindet; a **File di:** (Fájlok:) mezőben választja ki, kinek az ellenőrzését nézi. Mindenki a sajátját küldi be. Az alkategória (NEWBIE, PORTATILE) a fájl megjegyzéseibe kerül. Ha olyan operátor EDI-, Cabrillo- vagy ADIF-fájlját importálja, aki nincs a naplóban, a QSO-ival együtt bekerül a csoportba; Cabrillónál és ADIF-nál a program előbb kérdez (**Aggiungi e importa** (Hozzáadás és importálás)). Utána ellenőrizze az adatait az operátorok között.
+**Operátoronként és sávonként egy EDI.** A **File › Prepara i log EDI per l'invio…** (Fájl › EDI-naplók előkészítése beküldésre…) egyszerre írja meg mindet; a **File di:** (Fájlok:) mezőben választja ki, kinek az ellenőrzését nézi. Mindenki a sajátját küldi be. Az alkategória (NEWBIE, PORTATILE) a fájl megjegyzéseibe kerül. Ha olyan operátor EDI-, Cabrillo- vagy ADIF-fájlját importálja, aki nincs a naplóban, a QSO-ival együtt bekerül a csoportba; ezt az importálás előtti összesítő jelzi. Utána ellenőrizze az adatait az operátorok között.
 
 **Mi megy ki, és milyen hívójellel.** Egy QSO csak annak a hívójelével megy ki, aki készítette. Ahol a szolgáltatás egyetlen hívójelet kezel, a többi QSO kimarad, és egy figyelmeztetés megmondja, hány ilyen van.
 
@@ -1639,7 +1662,7 @@ Egy út **nominativo di stazione** (állomás hívójele) mezője azon az úton 
 
 > ⚠ Figyelem: Ne küldjön utat ugyanarra a portra, amelyen a YA-CONTEST a WSJT-X-től fogad: ugyanazon a gépen két program nem figyelheti ugyanazt a portot (kivéve multicast esetén). A YA-CONTEST visszaérkező saját QSO-it a program mindenképp figyelmen kívül hagyja.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (alapértelmezés szerint ki, 2237-es port): a dekódolások a Testo ricevuto (Vett szöveg) panelen jelennek meg, a WSJT-X által rögzített QSO-k maguktól bekerülnek a naplóba («Registrato da …», «Rögzítette: …»), a dekódolt lokátorral, ha a versenyszám nem tartalmazza; a kétszer érkezett ugyanazon QSO-t eldobja. Az üzemmód csak akkor követi a WSJT-X-et, ha a rádió DATA-ban van, vagy ha nincs CAT; CW-ben, SSB-ben és FM-ben a rádióé marad. A fónia nélküli versenyekben SSB-ben is követi. CAT nélkül a sávot a WSJT-X mondja meg: 28,074 MHz a 10 méter, vagy a 144 MHz, ha a **Tabella per banda…** (Sávtáblázat…) tartalmazza azt a transzvertert, és a verseny csak URH-s. Ha a verseny nem engedi azt az üzemmódot, a QSO nem kerül a naplóba: a WSJT-X naplójában marad, és ezt üzenet jelzi. Ha a portot már egy másik program használja (JTAlert, GridTracker, másik napló), használja a 224.0.0.1 **Indirizzo multicast** (Multicast-cím) beállítást, ugyanezt a WSJT-X-ben is (Settings › Reporting › UDP Server): így mindenki vesz.
+**WSJT-X / JTDX / MSHV / NBMODES** (alapértelmezés szerint ki, 2237-es port): a dekódolások a Testo ricevuto (Vett szöveg) panelen jelennek meg, a WSJT-X által rögzített QSO-k maguktól bekerülnek a naplóba («Registrato da …», «Rögzítette: …»), a dekódolt lokátorral, ha a versenyszám nem tartalmazza; a kétszer érkezett ugyanazon QSO-t eldobja. Az üzemmód csak akkor követi a WSJT-X-et, ha a rádió DATA-ban van, vagy ha nincs CAT; CW-ben, SSB-ben és FM-ben a rádióé marad. A fónia nélküli versenyekben SSB-ben is követi. CAT nélkül a sávot a WSJT-X mondja meg: 28,074 MHz a 10 méter, vagy a 144 MHz, ha a **Tabella per banda…** (Sávtáblázat…) tartalmazza azt a transzvertert, és a verseny csak URH-s. Ha a verseny nem engedi azt az üzemmódot, a QSO nem kerül a naplóba: a WSJT-X naplójában marad, és ezt üzenet jelzi. Ha a portot már egy másik program használja (JTAlert, GridTracker, másik napló), használja a 224.0.0.1 **Indirizzo multicast** (Multicast-cím) beállítást, ugyanezt a WSJT-X-ben is (Settings › Reporting › UDP Server): így mindenki vesz. Csak az ezen a PC-n futó programok számítanak; ha az Ön WSJT-X-e másik számítógépen fut, kapcsolja be a **Da un altro PC** (Másik PC-ről) beállítást.
 
 ### Online pontszám
 
@@ -1680,13 +1703,13 @@ Egyes versenyeknek szerverenként más a neve, ezeket a YA-CONTEST magától át
 
 ### Biztonsági mentés
 
-**Cartella di copia (anche cloud)** (Másolási mappa, felhőben is): például a OneDrive vagy a Dropbox mappája, vagy egy pendrive. A napló 10 QSO-nként és 10 percenként új fájlba másolódik, `… .copia-data-ora.yalog`; minden naplónak az utolsó 5 másolata marad meg.
+**Cartella di copia (anche cloud)** (Másolási mappa, felhőben is): például a OneDrive vagy a Dropbox mappája, vagy egy pendrive. Írja be, vagy válassza ki a **Sfoglia…** (Tallózás…) gombbal. A napló 10 QSO-nként és 10 percenként új fájlba másolódik, `… .copia-data-ora.yalog`; minden naplónak az utolsó 5 másolata marad meg.
 
 Ha nincs ilyen mappa, új verseny megnyitásakor felül egy sárga csík ajánlja fel: **Scegli la cartella…** (Mappa kiválasztása…), **Non chiedermelo più** (Ne kérdezze többet) vagy **Chiudi** (Bezárás) (**Senza cartella** (Mappa nélkül) jelölőnégyzet). Ha a másolás többé nem sikerül, például mert a pendrive levált, a csík az okkal együtt jelzi, amíg helyre nem áll; a megnyitott naplóhoz nem nyúl.
 
 ### Club Log
 
-Az **Invia i QSO a Club Log** (QSO-k küldése a Club Lognak) beállítással minden frissen rögzített QSO a **DXpedition** versenyben megy a clublog.org-ra; az **Anche nei contest** (Versenyekben is) beállítással minden versenyben. Hálózat nélkül a QSO-k sorban várnak, és a hálózat visszatérésekor mennek el. Kell hozzá **E-mail**, **Password** (Jelszó; inkább a Club Log «Application Password»-je), **Nominativo del log** (A napló hívójele; üres = a megnyitott versenyé) és **Chiave API** (API-kulcs), amelyet a Club Log a helpdeskjénél kérve ad ki.
+Az **Invia i QSO a Club Log** (QSO-k küldése a Club Lognak) beállítással minden frissen rögzített QSO a **DXpedition** versenyben megy a clublog.org-ra; az **Anche nei contest** (Versenyekben is) beállítással minden versenyben. Hálózat nélkül a QSO-k sorban várnak, és a hálózat visszatérésekor mennek el. Ha a Club Log elutasít egy QSO-t, az alsó sáv megmondja, melyiket és miért, a többi pedig továbbra is kimegy. Kell hozzá **E-mail**, **Password** (Jelszó; inkább a Club Log «Application Password»-je), **Nominativo del log** (A napló hívójele; üres = a megnyitott versenyé) és **Chiave API** (API-kulcs), amelyet a Club Log a helpdeskjénél kérve ad ki.
 
 A **File › Invia tutto il log a Club Log** (Fájl › A teljes napló elküldése a Club Lognak) a teljes naplót egy fájlban küldi el: az első küldéshez vagy hosszú hálózatkiesés után. Az IAC-ben, csoportban csak egyetlen hívójel QSO-i mennek ki (12. fejezet).
 
@@ -1736,9 +1759,9 @@ A Cabrillo sajátosságai a versenykiírások szerint:
 - adóoszlop a WRTC, a multi-two és a mult állomást megengedő multi-single esetén;
 - CQ WW RTTY: «DX» az USA-n és Kanadán kívüli állomásoknak; IOTA: CATEGORY-DXPEDITION.
 
-**Importálás.** A **File › Importa › Log Cabrillo, ADIF o EDI…** (Fájl › Importálás › Cabrillo-, ADIF- vagy EDI-napló…) hozzáadja a QSO-kat a megnyitott versenyhez, a már meglévőket (azonos hívójel, sáv, üzemmód és perc) kihagyva; ha a fájlban ugyanabban a percben kettő van, a naplóban pedig csak egy, a másik bekerül. A WAE-versenyeknél a Cabrillo-fájlból (az N1MM-éből is) a **QTC-k** is bekerülnek, a vettek és a küldöttek egyaránt, a már meglévők ismétlése nélkül. A **File › Importa › Definizione di contest N1MM (.udc)…** (Fájl › Importálás › N1MM versenydefiníció (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet.
+**Importálás.** A **File › Importa › Log Cabrillo, ADIF o EDI…** (Fájl › Importálás › Cabrillo-, ADIF- vagy EDI-napló…) előbb összesítőt mutat az összes kiválasztott fájlról: hívójel, dátumok, új és a naplóban már meglévő QSO-k, valamint a figyelmeztetések (másik verseny, másik hívójel, versenyidőn kívül). Az **Importa** (Importálás) gombra a program másolatot készít a naplóról az eredeti mellé, és hozzáadja a QSO-kat, a már meglévőket (azonos hívójel, sáv, üzemmód és perc) kihagyva; ha a fájlban ugyanabban a percben kettő van, a naplóban pedig csak egy, a másik bekerül. A WAE-versenyeknél a Cabrillo-fájlból (az N1MM-éből is) a **QTC-k** is bekerülnek, a vettek és a küldöttek egyaránt, a már meglévők ismétlése nélkül. A **File › Importa › Definizione di contest N1MM (.udc)…** (Fájl › Importálás › N1MM versenydefiníció (.udc)…) hozzáad egy versenyt (a profil `contest` mappájába mentve): ellenőrizze a pontokat és a szorzókat, az UDC nem írja le mindet. A **Modifica › Annulla ultima modifica al log** (Szerkesztés › A napló utolsó módosításának visszavonása) egyszerre eltávolít mindent, a QTC-ket is, a többi munkahelyről is.
 
-**EDI-fájl importálása.** Előbb előnézet jelenik meg: hány QSO új, hány van már a naplóban (ugyanaz az állomás és sáv 10 percen belül; ahol az üzemmód számít a dupláknál, a CW és a fónia két QSO), és figyelmeztetés, ha a fájl egy másik versenyé vagy egy másik hívójelé. Az `ERROR` sorok kimaradnak. A QSO-k csak az **Unisci** (Egyesítés) gombbal kerülnek be, és a **Modifica › Annulla ultima modifica al log** (Szerkesztés › A napló utolsó módosításának visszavonása) egyszerre törli mindet.
+**EDI-fájl importálása.** Az összesítőben egy QSO akkor számít a naplóban már meglévőnek, ha az állomás és a sáv azonos, 10 percen belül (ahol az üzemmód számít a dupláknál, a CW és a fónia két QSO). Az `ERROR` sorok kimaradnak.
 
 A napló beküldése a szervezőnek az ő honlapján vagy e-mailben történik, az exportált Cabrillo- (vagy EDI-) fájllal.
 
@@ -1759,7 +1782,7 @@ A **File › Quale categoria?…** (Fájl › Melyik kategória?…) csak a kate
 
 ### Az EDI naplók előkészítése beküldésre
 
-A **File › Prepara i log EDI per l'invio…** (Fájl › EDI naplók előkészítése beküldésre…) azonnal ír egy EDI fájlt minden megdolgozott sávhoz a `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` mappába (a hordozható változatban: `profilo/EDI`; a **Cambia cartella…** (Mappa módosítása…) gombbal másikat választhat), valamint a `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` jelentést, és úgy ellenőrzi őket, ahogy a kiértékelő robotok (IARU/ARI robot, VHFcc, UBN-jelentések). Felül a sávonkénti összesítő: QSO-k, duplák, pontok, pontszám, ODX, szekció és kategória. Alatta a megjegyzések, sávonként és elöl a hibák: hiányzó, érvénytelen vagy 4 karakteres lokátorok; az adatbázisokban (call history, MasterVHF, CALL3, vhf.csv: mindkettő látszik) lévőtől vagy az ugyanazon állomás által másik sávon megadottól eltérő lokátor; az Önével azonos lokátor; a fájl sávján kívüli frekvencia; jelöletlen duplák; a dátumokon kívüli vagy a verseny időtartamánál hosszabb QSO-k; hiányzó, nem numerikus, ismétlődő vagy hézagos RST-k és sorszámok; az RST-kkel nem egyező üzemmódkód; érvénytelen hívójelek; hiányos fejléc (PCall, PWWLo, PSect, PBand, RName, e-mail az RHBBS-ben, operátorok a többoperátoros kategóriában, TName); újraszámolt pontok, összegek és ODX; szokatlan távolságok a mikrohullámokon. Európában a lokátor a verseny alatt nem változik: a más lokátorral küldött QSO, vagy a különböző sávok eltérő PWWLo-jú fájljai hibák. Egy megjegyzésre kattintva kijelölődik a QSO a naplóban (dupla kattintás a naplóban a javításhoz); utána **Ricontrolla e riscrivi** (Újraellenőrzés és újraírás). Ha a versenykiírás szekciója nincs kiválasztva, az ablak jelzi, és a **Dati e categoria…** (Adatok és kategória…) segítségével kiválasztható. Az **Apri cartella** (Mappa megnyitása) megmutatja a verseny webhelyére feltöltésre kész fájlokat.
+A **File › Prepara i log EDI per l'invio…** (Fájl › EDI naplók előkészítése beküldésre…) azonnal ír egy EDI fájlt minden megdolgozott sávhoz a `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` mappába (a hordozható változatban: `profilo/EDI`; a **Cambia cartella…** (Mappa módosítása…) gombbal másikat választhat), valamint a `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` jelentést, és úgy ellenőrzi őket, ahogy a kiértékelő robotok (IARU/ARI robot, VHFcc, UBN-jelentések). Felül a sávonkénti összesítő: QSO-k, duplák, pontok, pontszám, ODX, szekció és kategória. Alatta a megjegyzések, sávonként és elöl a hibák: hiányzó, érvénytelen vagy 4 karakteres lokátorok; az adatbázisokban (call history, MasterVHF, CALL3, vhf.csv: mindkettő látszik) lévőtől vagy az ugyanazon állomás által másik sávon megadottól eltérő lokátor; az Önével azonos lokátor; a fájl sávján kívüli frekvencia; jelöletlen duplák; a dátumokon kívüli vagy a verseny időtartamánál hosszabb QSO-k; hiányzó, nem numerikus, ismétlődő vagy hézagos RST-k és sorszámok; az RST-kkel nem egyező üzemmódkód; érvénytelen hívójelek; hiányos fejléc (PCall, PWWLo, PSect, PBand, RName, e-mail az RHBBS-ben, operátorok a többoperátoros kategóriában, TName); újraszámolt pontok, összegek és ODX; szokatlan távolságok a mikrohullámokon. Európában a lokátor a verseny alatt nem változik: a más lokátorral küldött QSO, vagy a különböző sávok eltérő PWWLo-jú fájljai hibák. Egy megjegyzésre kattintva kijelölődik a QSO a naplóban (dupla kattintás a naplóban a javításhoz); utána **Ricontrolla e riscrivi** (Újraellenőrzés és újraírás). Ha a versenykiírás szekciója nincs kiválasztva, az ablak jelzi, és a **Dati e categoria…** (Adatok és kategória…) segítségével kiválasztható. Az **Apri cartella** (Mappa megnyitása) megmutatja a verseny webhelyére feltöltésre kész fájlokat. Ha kézzel módosított egy EDI-fájlt, a program nem írja újra magától, hanem megkérdezi: **Tieni il mio** (Az enyém marad) vagy **Riscrivi** (Újraírás). A megtartott fájl akkor is változatlan marad, ha később javítja a naplót; a **Ricontrolla e riscrivi** (Újraellenőrzés és újraírás) újra megkérdezi.
 
 **Hová kell küldeni.** Felül látható a cím, ahová a naplókat küldeni kell, a határidő és a kiírás megjegyzései, az **Apri** (Megnyitás) gombbal, amely a webhelyre vagy a levelezőbe visz. A program magától semmit sem küld el. Ha a sávok határideje különböző napokra esik, az **Entro il** (Határidő) oszlop minden sáv mellett a saját dátumát mutatja; felül és az induláskori emlékeztetőben a legközelebbi látszik. Az IAC-ben, csoportban operátoronként és sávonként egy fájl van (12. fejezet).
 
@@ -1964,7 +1987,7 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 
 **Schermo** (Képernyő): **Disegno software** (Szoftveres rajzolás) fekete ablak, villogás vagy lefagyás esetén régi videóillesztőkkel; a következő indítástól érvényes.
 
-**Amplificatore** (Erősítő): Modello (modell), Porta COM dell'ampli (az erősítő COM-portja), Velocità (sebesség; 0 = a modell szabványos értéke), Indirizzo IP (IP-cím; hálózati erősítő; üres = COM-port), Porta di rete (hálózati port; 0 = szabványos), Banda automatica (automatikus sáv; alapértelmezés szerint be).
+**Amplificatore** (Erősítő): Modello (modell), Porta COM dell'ampli (az erősítő COM-portja), Velocità (sebesség; 0 = a modell szabványos értéke), Indirizzo IP (IP-cím; hálózati erősítő; üres = COM-port), Porta di rete (hálózati port; 0 = szabványos), Banda automatica (automatikus sáv; alapértelmezés szerint be), Pannello SPE Expert (SPE Expert panel; alapértelmezés szerint be).
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP eszköz): Dispositivo (eszköz; alapértelmezés nincs), Porta COM del dispositivo (az eszköz COM-portja), Velocità (sebesség; 9600), Cuffie (fejhallgató; alapértelmezés csak a fókuszban lévő rádió), Banda al dispositivo (sáv az eszköznek; kikapcsolva) és a **Prova manuale…** (Kézi próba…) gomb. Részletek a 10. fejezetben, «SO2R: OTRSP eszköz».
 
@@ -1976,14 +1999,14 @@ OK-ra a verseny újranyílik, és a pontok újraszámolódnak.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (lista vagy saját cím), Indirizzo tuo n. 1 e n. 2 (1. és 2. saját cím), Connetti all'avvio (csatlakozás induláskor) |
 | Band map (sávtérkép) | sorrend, szabad helyek színnel és távolságokkal; Tieni gli spot scritti da persone (Kézzel írt spotok megtartása, 30 perc) és Tieni gli spot automatici (Automatikus spotok megtartása, 30 perc), 5 és 240 között; a CQ távolsága 50 MHz-től felfelé egy gyenge hangtól (3000 Hz) és egy nagyon erőstől (10000 Hz); Frequenza di chiamata (Hívófrekvencia; figyelmeztetés, be); Távolság az «Elrejtés … km-en túl» szűrőhöz (800) (11. fejezet) |
-| Altri programmi (más programok) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-üzenetek mint az N1MM-ben, célcím és RadioInfo azonnal e fölött (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (multicast-cím) |
+| Altri programmi (más programok) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP-üzenetek mint az N1MM-ben, célcím és RadioInfo azonnal e fölött (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (másik PC-ről; ki), Porta UDP (UDP-port), Indirizzo multicast (multicast-cím) |
 | Punteggio online (online pontszám) | Questo contest (ez a verseny), Tutti i contest (minden verseny), Ogni (minuti) (gyakoriság, perc), contestonlinescore.com Nominativo e Password COSB adatokkal (COSB hívójel és jelszó), contestscope.com, contest.run Utente e Password adatokkal (felhasználó és jelszó), Altri server (egyéb szerverek) Utente e Password adatokkal, Ultimo invio (utolsó küldés) és Invia ora (küldés most) |
 | Aggiornamento automatico (Automatikus frissítés) | Cerca da solo le versioni nuove (Az új verziók automatikus keresése); Versione nuova (Új verzió: letöltés, és telepítés a program bezárásakor); Questa installazione (Ez a telepítés): típus, utolsó ellenőrzés és az esetleges kézi parancs (2. fejezet) |
 | Backup (Biztonsági mentés) | Cartella di copia (Másolási mappa); Senza cartella (Mappa nélkül: ajánlja fel új verseny megnyitásakor); Log di una versione più nuova (Újabb verzió naplója; figyelmeztetés, be) |
 | Club Log | Invia i QSO (QSO-k küldése), Anche nei contest (versenyekben is), E-mail, Password (jelszó), Nominativo del log (a napló hívójele), Chiave API (API-kulcs) |
 | QRZ.com | Cerca i nominativi (hívójelek keresése), Utente (felhasználó), Password (jelszó), Invia i QSO al logbook (QSO-k küldése a logbookba), Anche nei contest (versenyekben is), Chiave API del logbook (logbook API-kulcs) |
 | QLog | Invia i QSO a QLog (QSO-k küldése a QLognak), Metodo (módszer: Database vagy UDP), File qlog.db (qlog.db fájl) e Sfoglia (tallózás), Copia di sicurezza (biztonsági mentés), Schemi più recenti (újabb sémák), Indirizzo UDP di QLog (a QLog UDP-címe), Prova (próba) |
-| Multi-operatore (több operátor) | Collega più postazioni (munkahelyek összekapcsolása), Questa postazione (ez a munkahely), Nome (név), Indirizzo della principale (a fő munkahely címe), Porta TCP (TCP-port), Parola segreta (titkos szó), Regole di trasmissione (adási szabályok), Trasmettitore (adó); Rete caduta (hálózat megszakadt; felső csík, be); TX VIETATO (ADÁS TILTVA; piros mező a napló fölött, be); CQ automatico e QSO degli altri (automatikus CQ és a többiek QSO-i; be) |
+| Multi-operatore (több operátor) | Collega più postazioni (munkahelyek összekapcsolása), Questa postazione (ez a munkahely), Nome (név), Indirizzo della principale (a fő munkahely címe), Porta TCP (TCP-port), Parola segreta (titkos szó), PC di fiducia (megbízható PC-k), Regole di trasmissione (adási szabályok), Trasmettitore (adó); Rete caduta (hálózat megszakadt; felső csík, be); TX VIETATO (ADÁS TILTVA; piros mező a napló fölött, be); CQ automatico e QSO degli altri (automatikus CQ és a többiek QSO-i; be) |
 
 A mezők jelentése a 11., 12. és 13. fejezetben olvasható.
 
@@ -2019,7 +2042,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | Alt+F9 / Alt+F10 | CW-sebesség −2 / +2 WPM |
 | Ctrl+T | tune (csak CW-ben) |
 | Ctrl+Home / Ctrl+End | a napló első / utolsó QSO-ja |
-| Alt+E | kilép a programból |
+| Alt+E | kilép a programból; verseny közben, adáskor vagy félig beírt QSO esetén előbb kérdez (**Chiudi** (Bezárás) C, **Resta** (Maradás) R) |
 | Ctrl+A | megjeleníti vagy elrejti a sávtérképet / clustert |
 | Ctrl+O | aktív órák és szünetek (5. fejezet) |
 | Ctrl+B / Ctrl+Shift+B | a sáv forgatóit az állomás felé fordítja / minden forgatót leállít |
@@ -2079,6 +2102,7 @@ A **Macro CW** (CW-makrók) és a **Macro RTTY** (RTTY-makrók) szakasz (mindket
 | jobb gomb | F gomb | megnyitja annak a billentyűnek a makróját, az éppen használt sorozatban (RUN vagy S&P) |
 | kattintás | sáv a rádiósávban | QSY arra a sávra |
 | kattintás / Ctrl+kattintás | az erősítő állapota | OPER/STBY / riasztások törlése |
+| jobb gomb | az erősítő állapota (SPE Expert) | az Expert panelje |
 | dupla kattintás | naplósor | a QSO módosítása |
 | kattintás / jobb gomb | állomás a «Da finire» (Befejezendő) QSO-k között | visszaállítja a frekvenciát, az üzemmódot és a mezőket / odafordítja az antennát, vagy törli |
 | kattintás / jobb gomb | «↺ 30 s» az alsó sávban | visszajátssza az utolsó 30 másodpercet / fájlba menti |
@@ -2114,6 +2138,8 @@ Ha vannak megváltozott kiírások, az alsó sávban egy üzenet jelzi.
 
 ### Hibák
 
+Egy váratlan hiba nem zárja be a programot: az adás leáll, megjelenik az **Errore imprevisto** (Váratlan hiba) figyelmeztetés az okkal, és a munka folytatható.
+
 A hibák a profil `diagnosi` mappájában lévő `errori.log` fájlba íródnak (**Aiuto › Apri cartella della diagnosi**, Súgó › Diagnosztikai mappa megnyitása). 2 MB felett a fájlból `errori.log.1` lesz, és új nyílik.
 
 Az **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Súgó › Diagnosztikai fájl létrehozása a fejlesztőnek…) egy zip-fájlt ment a választott helyre, a következőkkel:
@@ -2138,6 +2164,7 @@ Ha a program nem nyílik meg, indítsd a `--verboso` kapcsolóval: az első pill
 
 | Probléma | Teendő |
 |---|---|
+| «il PTT non è pronto» (a PTT nem kész) | a PTT portja hiányzik, vagy a rádió nem válaszol: ellenőrizze a kábelt és a **PTT** beállítást itt: Impostazioni › Radio (Beállítások › Rádió). A következő üzenetnél a program újra megpróbálja |
 | «Hamlib non trovata» (Hamlib nem található) | Windows: a Hamlib benne van a csomagban; Linux: telepítse a `libhamlib4` csomagot; macOS: Hamlib Homebrew-ból; vagy adja meg a **Cartella di Hamlib** (Hamlib-mappa) mezőt |
 | «La porta del CAT è aperta da Hamlib» (a CAT-portot a Hamlib nyitotta meg) | kapcsolja be a **Porta condivisa (ponte interno)** (közös port, belső híd) beállítást, hogy ugyanazon a porton DTR/RTS-t használhasson |
 | «CAT megszakadt», piros frekvencia | a rádió nem válaszol: ellenőrizze a kábelt, a tápellátást és a portot. A napló folytatódik; az első QSO-nál erősítse meg a sávot (10. fejezet) |
@@ -2190,7 +2217,7 @@ Az **Aiuto › Informazioni e crediti** (Súgó › Névjegy és köszönetnyilv
 
 ## 20. VHF-modul: ON4KST-chat és aircraft scatter
 
-A VHF-modul egy második program, a **YA-CONTEST-VHF**, amely VHF/UHF-versenyek alatt egy második képernyőre készült. A YA-CONTEST-tel együtt települ (a Start menüben: «YA-CONTEST VHF»), de csak akkor indul el, ha a YA-CONTEST már fut: különben figyelmeztet és bezárul. Így a főprogram könnyű marad. Azokban az URH-versenyekben, amelyek e munkahely valamelyik sávját használják, magától megnyílik, a billentyűzet átvétele nélkül, és a programmal együtt bezárul. Azokban a versenyekben, amelyekben HF-sávok is vannak, csak akkor nyílik meg, amikor a rádió valamelyik ilyen, 50 MHz-től felfelé eső sávra vált. Ha Ön zárja be, nem tér vissza, amíg versenyt nem vált. Innen is megnyitható: **Visualizza › Apri il modulo VHF** (Nézet › VHF-modul megnyitása); kikapcsolása: **Impostazioni › Modulo VHF da solo nei contest VHF** (Beállítások › VHF-modul automatikus megnyitása VHF-versenyekben).
+A VHF-modul egy második program, a **YA-CONTEST-VHF**, amely VHF/UHF-versenyek alatt egy második képernyőre készült. A YA-CONTEST-tel együtt települ (a Start menüben: «YA-CONTEST VHF»), de csak akkor indul el, ha a YA-CONTEST már fut: különben figyelmeztet és bezárul. Egyszerre csak egy nyitható meg: ha újra megnyitja, figyelmeztetés jelzi, hogy már fut. Így a főprogram könnyű marad. Azokban az URH-versenyekben, amelyek e munkahely valamelyik sávját használják, magától megnyílik, a billentyűzet átvétele nélkül, és a programmal együtt bezárul. Azokban a versenyekben, amelyekben HF-sávok is vannak, csak akkor nyílik meg, amikor a rádió valamelyik ilyen, 50 MHz-től felfelé eső sávra vált. Ha Ön zárja be, nem tér vissza, amíg versenyt nem vált. Innen is megnyitható: **Visualizza › Apri il modulo VHF** (Nézet › VHF-modul megnyitása); kikapcsolása: **Impostazioni › Modulo VHF da solo nei contest VHF** (Beállítások › VHF-modul automatikus megnyitása VHF-versenyekben).
 
 > ℹ Megjegyzés: A két program közti kapcsolat helyi (127.0.0.1, 12071-es port). Bekapcsolása: **Impostazioni › Rete… › Collegamento modulo VHF** (Beállítások › Hálózat… › VHF-modul kapcsolata) (alapértelmezés szerint bekapcsolva).
 
@@ -2274,7 +2301,7 @@ Ha DL2ALF AirScoutját használja, kapcsolja be a szerverét az AirScout beáll�
 
 ### Domborzat (Copernicus)
 
-AirScout nélkül a modul a domborzat feletti optikai rálátást is ellenőrizheti, az Önét és a DX-ét a repülőgépre, a Copernicus digitális modellel (GLO-90, kb. 90 m; GLO-30 kérésre). A csempék csak akkor töltődnek le, ha bekapcsolja a **Scarica il terreno Copernicus** (Copernicus-domborzat letöltése) beállítást, és csak az útvonal mentén; a profil `dem` mappájában maradnak. Az antennája magasságát a **Procedura guidata** (Varázsló) vagy az **Impostazioni…** (Beállítások…) ablakban adja meg; az utóbbiban van a k-tényező is (alapértelmezés szerint 4/3).
+AirScout nélkül a modul a domborzat feletti optikai rálátást is ellenőrizheti, az Önét és a DX-ét a repülőgépre, a Copernicus digitális modellel (GLO-90, kb. 90 m; GLO-30 kérésre). A csempék csak akkor töltődnek le, ha bekapcsolja a **Scarica il terreno Copernicus** (Copernicus-domborzat letöltése) beállítást, és csak az útvonal mentén; a profil `dem` mappájában maradnak. A memóriában a domborzat legfeljebb 300 MB-ot foglal. Az **Impostazioni…** (Beállítások…) ablak **Terreno sul disco** (Domborzat a lemezen) sorában olvasható, mennyi helyet foglal, és a **Svuota** (Ürítés) gombbal törölheti (az első kattintás megerősítést kér); a szükséges területek újra letöltődnek. Az antennája magasságát a **Procedura guidata** (Varázsló) vagy az **Impostazioni…** (Beállítások…) ablakban adja meg; az utóbbiban van a k-tényező is (alapértelmezés szerint 4/3).
 
 > ℹ Megjegyzés: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ AirScout nélkül a modul a domborzat feletti optikai rálátást is ellenőrizh
 
 Lent, az **Aircraft scatter** fül mellett öt segédfül van a versenyhez. A beállításaik a modul **Impostazioni…** (Beállítások…) ablakának alján vannak, a «Strumenti VHF» (URH-eszközök) részben. Az első, az **Irányjavaslat**, megmondja, merre érdemes forgatni az antennát: irányonként összeadja a még meg nem dolgozott állomások kilométereit (ON4KST chat, cluster, a következő 10 perc skedjei és kis súllyal a lokátor-adatbázisok), és lejjebb sorolja a nemrég lehallgatott irányokat. A **Forgat**, vagy egy kattintás a rózsán, oda viszi az antennát. A **Lehallgató kör** egyik irányról a másikra lép a beírt idők szerint (azimut/másodperc, pl. `325/60, 0/60`), illetve **A legjobb irányokból** vagy **A legsűrűbb kisnégyzetekből** vett idők szerint: vár, amíg ad, vagy hívójel van a mezőben, és szünetel, ha másképp forgatja az antennát. A tiltott szektorokba eső szakaszok kimaradnak. Amíg CQ-t hív, az antenna magától nem mozdul, a szünetekben sem, és a kör az utolsó CQ után egy perccel folytatódik. A **CQ-hívás közben is forogjon, ennyi CQ után: N** beállítással (alapértelmezés szerint ki, N = 3) irányonként N CQ-t ad, az utolsó után végighallgatja a teljes szünetet, azután fordul; az automatikus CQ megvárja, amíg az antenna odaér, legfeljebb másfél percig. Ha Ön nyomja meg az F1-et, a CQ azonnal indul. Minden szakasz mellett ott a város és az abban az irányban legtöbb állomást tartalmazó 6 karakteres kisnégyzetek (pl. «Roma JN61FU 23, JN61GV 23»), az IARU-robot adatbázisában (iaru.oevsv.at) az Öntől 750 km-en belül megszámolva; a távolság a **Kisnégyzetek ennyi km-en belül** mezőben módosítható. Az **Összes kisnégyzet** megnyitja a teljes listát, négyzetenként és minden országra: egy kattintás odafordítja az antennát. Alatta a **±1, ±2, ±5 és ±10** fokos lépések, a **szabad forgatás** mindkét irányban és a **STOP** található. **A tropo-előrejelzés figyelembevétele** bekapcsolásával a 200 km-nél távolabbi állomások nagyobb súllyal számítanak ott, ahol nyitott a tropo. 144 MHz-től felfelé érvényes; 50 és 70 MHz-en a saját jelölőjével; HF-en ki van kapcsolva. Forgató nélkül emlékeztető marad a kézi forgatáshoz.
 
-**Tropo** — a troposzférikus terjedés előrejelzése a következő 72 órára, az IC8TEM **LIVETROPOVHF** motorjával számolva (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) és F5LEN (tropo.f5len.org) tropoindex-térképeit színről színre olvassa, és az Ön lokátorától a fő országok felé tartó főkör mentén mintavételezi (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Észak-Afrika…). A **Frissítés** melletti mezőben választható a forrás: a két térkép vagy csak az egyik, illetve a **saját (GFS)**, a LIVETROPOVHF «saját» előrejelzése, amelyet a modul a GFS-modell (NOAA) profiljaiból számol. Kb. 1000 km-t fed le az Ön 4 karakteres négyzete körül, 3 óránként 3 napra, ugyanazzal a 0-tól 10-ig terjedő indexszel, 144 MHz-re. Kb. másfél perc alatt mintegy 1,5 MB-ot tölt le, csak ha ezt választja, a modell minden új futtatásakor (naponta négyszer); ha a NOAA nem válaszol, az Open-Meteóval próbálkozik. A talaj közeli vékony csatornák elkerülhetik a figyelmét.
+**Tropo** — a troposzférikus terjedés előrejelzése a következő 72 órára, az IC8TEM **LIVETROPOVHF** motorjával számolva (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) és F5LEN (tropo.f5len.org) tropoindex-térképeit színről színre olvassa, és az Ön lokátorától a fő országok felé tartó főkör mentén mintavételezi (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Észak-Afrika…). A **Frissítés** melletti mezőben választható a forrás: a két térkép vagy csak az egyik, illetve a **saját (GFS)**, ez az alapértelmezés: a LIVETROPOVHF «saját» előrejelzése, amelyet a modul a GFS-modell (NOAA) profiljaiból számol. Kb. 1000 km-t fed le az Ön 4 karakteres négyzete körül, 3 óránként 3 napra, ugyanazzal a 0-tól 10-ig terjedő indexszel, 144 MHz-re. Kb. másfél perc alatt mintegy 1,5 MB-ot tölt le, ha a letöltés be van kapcsolva, a modell minden új futtatásakor (naponta négyszer); ha a NOAA nem válaszol, az Open-Meteóval próbálkozik. A talaj közeli vékony csatornák elkerülhetik a figyelmét.
 
 - A táblázatban irányonként egy sor (azimut és távolság) és 6 óránként egy oszlop van; a szám az útvonal menti átlagindex, Hepburn jelmagyarázatának színeivel. A «Fino a» (Eddig) az a távolság, ameddig az átlag 3 vagy afölött marad.
 - A bal oldali rózsa ugyanezeket az irányokat mutatja az **Ora** (Óra) mezőben választott időpontban: a színes sugár addig ér, ameddig a csatorna nyitva marad.
 - Felül a legjobb várható nyitás, az azimuttal, amerre az antennát forgatni kell, és a kipróbálandó sávokkal (index 2–4: 144; 4–6: 432 is; 6–8: 1296 is; 8-tól: csatorna, a mikrohullámok is), a verseny sávjaira szűkítve.
 - Kattintás egy sorra (vagy a sugárra): részletek és **Gira il rotore** (Rotor forgatása) abba az irányba.
-- A térképeket úgy tölti le, mint a LIVETROPOVHF (ugyanazok az oldalak, ugyanazok a fájlok, 6 óránként), és a profil `tropo` mappájában tárolja: ha 6 órán belül újranyitja a modult, nem tölti le őket újra. Ha megadja egy telepített **LIVETROPOVHF** mappáját, és ott friss térképek vannak (`Dati` mappa), a modul azokat használja letöltés nélkül; az **Apri LIVETROPOVHF** (LIVETROPOVHF megnyitása) elindítja a programot a teljes térképhez és a valós idejű spotokhoz.
+- A térképeket úgy tölti le, mint a LIVETROPOVHF (ugyanazok az oldalak, ugyanazok a fájlok, 6 óránként), és a profil `tropo` mappájában tárolja: ha 6 órán belül újranyitja a modult, nem tölti le őket újra. Ha a kapcsolat félúton megszakad, a hiányzó órákra a korábbi térképek maradnak meg, és egy óra múlva újra próbálkozik. Ha megadja egy telepített **LIVETROPOVHF** mappáját, és ott friss térképek vannak (`Dati` mappa), a modul azokat használja letöltés nélkül; az **Apri LIVETROPOVHF** (LIVETROPOVHF megnyitása) elindítja a programot a teljes térképhez és a valós idejű spotokhoz.
+
+A **Mappa tropo** (Tropotérkép) gomb a modul tetején ablakot nyit a YA-CONTEST által a GFS időjárási modell adataiból számolt előrejelzéssel. A színek a gyengétől a nagyon erősig terjednek: a nyilakkal a következő 24 órát nézheti végig, a felső gombokkal sávot válthat. Az ablak nem veszi el a billentyűzetet a QSO-mezőtől, és oda teheti, ahová akarja.
+
+Amint megnyílik, a modul magától keresi a hullámcsatornákat, vagyis azokat a légrétegeket, amelyek messzire viszik a jelet. Zöld vonal egy ország felé: valószínű csatorna; narancssárga: lehetséges; szaggatott lila: nincs elég adat; vékony szürke: nincs csatorna. A szaggatott zöld vagy narancssárga vonal azt jelenti, hogy a csatorna később alakul ki, az ország alá írt órákban. Egy országra kattintva alul olvasható, milyen magasságok között van a csatorna, benne van-e az antennája, mely órákban (UTC) és mely sávokon. A **Gira a…** (Forgatás ide…) elforgatja az antennát; magától soha nem mozdul.
+
+Első alkalommal kb. két perc kell az adatok letöltéséhez, ezt megszakíthatja; utána legfeljebb 6 óránként egyszer. Az **Impostazioni…** (Beállítások…) ablak «Strumenti VHF» (URH-eszközök) részében kikapcsolhatja a gombot, az automatikus keresést vagy a letöltést, és beírhatja a terepmagasságot: ha üres, a már letöltött domborzaté érvényes, vagy ha az hiányzik, a modellé, amely partok és hegyek közelében messze lehet a valóságtól. A rácscellák kb. 100 km-esek: az előrejelzés megmutatja, hol érdemes próbálkozni, de nem garantálja az összeköttetést.
 
 > ℹ Megjegyzés: Az index modellen alapuló előrejelzés: mindig erősítse meg a jeladókkal és a cluster spotjaival.
 

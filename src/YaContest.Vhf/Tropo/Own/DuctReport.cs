@@ -86,7 +86,7 @@ internal static class DuctText
         if (n.Verdict == DuctVerdict.NoData) return "dati insufficienti: " + why;
         if (n.Verdict == DuctVerdict.No) return $"nessun condotto a {TropoOutlook.BandLabel(band)} MHz: {why}";
         string ant = n.Gap == 0 ? "l'antenna è dentro" : n.Gap > 0 ? $"l'antenna è sotto di {n.Gap:0} m" : $"l'antenna è sopra di {-n.Gap:0} m";
-        return $"condotto {Verdict(n.Verdict)} fra {Height(n).Replace("–", " e ")} sul mare · {ant} · {When(p, nowUtc)}{Bands(r, all)}{(why.Length > 0 ? " · " + why : "")}";
+        return $"condotto {Verdict(n.Verdict)} fra {(Lang.Code == "it" ? Height(n).Replace("–", " e ") : Height(n))} sul mare · {ant} · {When(p, nowUtc)}{Bands(r, all)}{(why.Length > 0 ? " · " + why : "")}";
     }
 
     public static string Row(DuctRow x, DuctReport r, string band, DateTime nowUtc) => $"{x.Target.Prefix} {x.Target.Name}, {x.Az:0}°, {x.Km:0} km: {Body(x.Bands[band], r, x.Bands, band, nowUtc)}";

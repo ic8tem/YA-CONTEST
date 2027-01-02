@@ -38,9 +38,9 @@ Kaj počne, na kratko:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | namestitveni program istega paketa |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib priložen, z DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib priložen, z DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 in novejši, 32 bit | .NET 6, Hamlib priložen, **brez DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 in novejši | namestitveni program istega paketa |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 in novejši, 64 bit | .NET 6, Hamlib priložen, **brez DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 in novejši, 32 bit | .NET 6, Hamlib priložen, **brez DeepCW**. Internetne povezave uporabljajo TLS 1.2: ni preizkušeno v Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 in novejši | namestitveni program istega paketa. Internetne povezave uporabljajo TLS 1.2: ni preizkušeno v Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 in novejši, 64 bit | .NET 6, Hamlib priložen, **brez DeepCW**. Internetne povezave uporabljajo TLS 1.2: ni preizkušeno v Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib iz paketa `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib iz paketa `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib iz paketa `libhamlib4`, **brez DeepCW** |
@@ -77,6 +77,9 @@ Znotraj mape profila:
 | Datoteka ali mapa | Vsebina |
 |---|---|
 | `impostazioni.json` | vse nastavitve |
+| `impostazioni.buona.json` | kopija nastavitev, narejena ob zadnjem uspešnem zagonu: uporabi se sama, če se datoteka poškoduje |
+| `impostazioni.illeggibile-DATA.json` | poškodovana datoteka, dana na stran |
+| `edi-scritti.json` | služi za prepoznavanje ročno spremenjenih datotek EDI |
 | `log` | dnevniki (`.yalog`) in dekodirano besedilo dneva (`decodifica_AAAAMMGG.txt`) |
 | `dati` | podatkovne zbirke: Master.dta, MASTER.SCP, call history, CALL3, datoteke UKV |
 | `voce` | posnete črke in številke za sestavljeni glas |
@@ -100,18 +103,20 @@ Znotraj mape profila:
 
 ### Posodabljanje podatkovnih zbirk
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavitve › Podatkovne zbirke › Prenesi posodobljena cty.dat in MASTER.SCP) prenese `cty.dat` s country-files.com (AD1C) in `MASTER.SCP` s supercheckpartial.com. Datoteki se shranita v profil; program ju takoj znova prebere in znova odpre tekmovanje, tako da se države in točke preračunajo. Sporočilo v spodnji vrstici pove, kaj je bilo posodobljeno. Države, ki ste jih popravili sami («… è di…», … je iz…), ostanejo.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** (Nastavitve › Podatkovne zbirke › Prenesi posodobljena cty.dat in MASTER.SCP) prenese `cty.dat` s country-files.com (AD1C) in `MASTER.SCP` s supercheckpartial.com. Datoteki se shranita v profil; program ju takoj znova prebere, tudi med tekmovanjem: države in točke se preračunajo, odprti dnevnik pa ostane, kakršen je, s svojo razveljavitvijo vred. Sporočilo v spodnji vrstici pove, kaj je bilo posodobljeno. Države, ki ste jih popravili sami («… è di…», … je iz…), ostanejo.
 
-**Posodobitve programa.** Ob vsakem zagonu (po 15 sekundah) in nato vsakih 6 ur YA-CONTEST na GitHubu preveri, ali obstaja novejša različica. Privzeto naredi vse sam in **nikoli med tekmovanjem**: novo različico prenese v ozadju, preveri, da je datoteka enaka objavljeni (SHA-256, ki ga navaja GitHub), opozori z napisom spodaj in jo namesti **ob zaprtju programa**; naslednjič se odpre že posodobljen. Če tekmovanje odprtega dnevnika še poteka ali je od zadnje zveze minilo manj kot eno uro, ne namesti ničesar in počaka na naslednje zaprtje. Enako velja, če računalnik ugašate. Če je iz iste mape odprta druga kopija YA-CONTEST ali modul VHF, ki ste ga odprli sami, posodobitev počaka na naslednje zaprtje: v tem primeru zaprite modul pred programom. Tisti, ki ga je odprl program, se zapre sam. Dnevnik, nastavitve in prenosni profil ostanejo. Iste izbire so v **Impostazioni › Rete… › Aggiornamento automatico** (Nastavitve › Omrežje… › Samodejna posodobitev), z vrsto namestitve in datumom zadnjega preverjanja. Način posodabljanja je odvisen od tega, kako ste program namestili:
+**Posodobitve programa.** Ob vsakem zagonu (po 15 sekundah) in nato vsakih 6 ur YA-CONTEST na GitHubu preveri, ali obstaja novejša različica. Privzeto naredi vse sam in **nikoli med tekmovanjem**: med tekmovanjem ničesar ne išče in ne prenaša, počaka na konec (**Controlla adesso** (Preveri zdaj) deluje vedno). Nato novo različico prenese v ozadju, preveri, da je datoteka enaka objavljeni (SHA-256, ki ga navaja GitHub), opozori z napisom spodaj in jo namesti **ob zaprtju programa**; naslednjič se odpre že posodobljen. Če tekmovanje odprtega dnevnika še poteka ali je od zadnje zveze minilo manj kot eno uro, ne namesti ničesar in počaka na naslednje zaprtje. Enako velja, če računalnik ugašate. Če je iz iste mape odprta druga kopija YA-CONTEST ali modul VHF, ki ste ga odprli sami, posodobitev počaka na naslednje zaprtje: v tem primeru zaprite modul pred programom. Tisti, ki ga je odprl program, se zapre sam. Dnevnik, nastavitve in prenosni profil ostanejo. Iste izbire so v **Impostazioni › Rete… › Aggiornamento automatico** (Nastavitve › Omrežje… › Samodejna posodobitev), z vrsto namestitve in datumom zadnjega preverjanja. Način posodabljanja je odvisen od tega, kako ste program namestili:
 
 | Namestitev | Kako se posodablja |
 |---|---|
 | Windows z namestitvenim programom | Ob zaprtju se novi namestitveni program tiho zažene (če ste namestili za vse uporabnike, Windows zahteva skrbniško dovoljenje). |
-| Linux s paketom .deb | Prek apt, kot preostali sistem: paket sam doda podpisani arhiv YA-CONTEST, zato posodobitev pride prek **Posodobitve programske opreme** ali z ukazom `sudo apt update && sudo apt upgrade`; če ima sistem samodejne posodobitve (unattended-upgrades), se namesti tudi sama. Poleg tega to naredi tudi program: prenese novi paket in ga ob zaprtju namesti; sistem vas vpraša za geslo. Če ga je apt že posodobil, ne vpraša ničesar. |
+| Linux s paketom .deb | Prek apt, kot preostali sistem: paket sam doda podpisani arhiv YA-CONTEST, zato posodobitev pride prek **Posodobitve programske opreme** ali z ukazom `sudo apt update && sudo apt upgrade`. Samodejne posodobitve sistema (unattended-upgrades) se ga ne dotaknejo, zato se ne spremeni sredi tekmovanja. Poleg tega to naredi tudi program: prenese novi paket in ga ob zaprtju namesti; sistem vas vpraša za geslo. Če ga je apt že posodobil, ne vpraša ničesar. |
 | Linux: `.rpm`, Arch, Slackware | Program prenese novi paket in ga ob zaprtju namesti; sistem vas vpraša za geslo. |
-| Prenosna mapa (zip za Windows, tar.gz za Linux, zip za macOS), `.AppImage`, `YA-CONTEST.app` | Ob zaprtju nova različica zamenja staro: vaše datoteke (profil, portable.txt, dnevniki) ostanejo nedotaknjene. Če gre kaj narobe, se prejšnja različica vrne sama. Mapa mora biti zapisljiva; če ni, se odpre stran izdaje. |
+| Prenosna mapa (zip za Windows, tar.gz za Linux, zip za macOS), `.AppImage`, `YA-CONTEST.app` | Ob zaprtju nova različica zamenja staro: vaše datoteke (profil, portable.txt, dnevniki) ostanejo nedotaknjene. Če gre kaj narobe, se prejšnja različica vrne sama. Pri `.AppImage` in `YA-CONTEST.app` stara ostane poleg nove, z imenom, ki se konča na `.vecchio`, dokler se nova ne odpre: če se nova ne zažene, jo izbrišite in iz imena stare odstranite `.vecchio`. Mapa mora biti zapisljiva; če ni, se odpre stran izdaje. |
 
-**Če se posodobitev mape prekine** (izpad elektrike, protivirusni program), YA-CONTEST ob prvem zagonu vrne prejšnjo različico, se znova odpre in vam to pove. Če pa se ne odpre, je v njegovi mapi `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` v Linuxu in Macu): dvokliknite ga in prejšnja različica se vrne. Datoteka obstaja samo, dokler se nova različica ne odpre pravilno.
+**Koliko časa traja.** Zamenjava datotek običajno traja nekaj sekund; na počasnem ali obremenjenem računalniku lahko traja nekaj minut. Če medtem dvokliknete YA-CONTEST, se ne odpre takoj: počaka na konec in se odpre sam, samo enkrat.
+
+**Če se posodobitev prekine** (izpad elektrike, protivirusni program), pri mapi ali pri namestitvenem programu za Windows, YA-CONTEST ob prvem zagonu vrne prejšnjo različico, se znova odpre in vam to pove. Če pa se ne odpre, je v njegovi mapi `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` v Linuxu in Macu): dvokliknite ga in prejšnja različica se vrne. Datoteka obstaja samo, dokler se nova različica ne odpre pravilno. Pri namestitvenem programu Windows vrne prejšnjo različico tudi sam, ko se naslednjič prijavite; če ste program namestili za vse uporabnike, vas lahko vpraša za skrbniško dovoljenje.
 
 > ℹ Opomba: če ima pot v Windows naglašeno črko (na primer uporabnik «Nicolò»), se samodejna posodobitev do različice 0.9.9 ni namestila: to različico prenesite ročno, naslednje pridejo same.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Lahko pa prenesete `ya-contest_<versione>_amd64.deb` s strani izdaje in ga namestite z ukazom `sudo apt install ./ya-contest_<versione>_amd64.deb`: arhiv se doda sam. Ukaza sta `ya-contest` in `ya-contest-vhf`, obe postavki pa sta v meniju aplikacij (Radioamaterji). Za odstranitev vsega: `sudo apt purge ya-contest`.
+Lahko pa prenesete `ya-contest_<versione>_amd64.deb` s strani izdaje in ga namestite z ukazom `sudo apt install ./ya-contest_<versione>_amd64.deb`: arhiv se prvič doda sam; če ga pozneje odstranite, se ne vrne. Ukaza sta `ya-contest` in `ya-contest-vhf`, obe postavki pa sta v meniju aplikacij (Radioamaterji). Za odstranitev vsega: `sudo apt purge ya-contest`.
 
-**Priložene podatkovne zbirke.** Paket že vsebuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatorji UKV) in `vhfdb_eme_ghz.txt` (EME in GHz) v mapi programa `data/db`: check partial, N+1 in lokatorji delujejo takoj. Datoteka z enakim imenom v mapi profila `dati` nadomesti priloženo. Ob prvem zagonu in nato vsakih 7 dni program sam prenese posodobljena `cty.dat` in `MASTER.SCP` (tiho; sporočilo se pojavi samo, če je kaj novega). Lokatorji UKV z robota IARU se ne prenašajo sami, ker spletno mesto tega programom ne dovoli: ostane priložena kopija, dokler v mapo `dati` ne vstavite nove. Če check partial ne najde nobene podatkovne zbirke, se na plošči pojavi opozorilo z rešitvijo.
+**Priložene podatkovne zbirke.** Paket že vsebuje `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokatorji UKV) in `vhfdb_eme_ghz.txt` (EME in GHz) v mapi programa `data/db`: check partial, N+1 in lokatorji delujejo takoj. `vhf.csv` in `MasterVHF.dta` izhajata iz podatkovne zbirke evropskih tekmovanj VHF 1. regije IARU. Datoteka z enakim imenom v mapi profila `dati` nadomesti priloženo. Ob prvem zagonu in nato vsakih 7 dni program sam prenese posodobljena `cty.dat` in `MASTER.SCP` (tiho; sporočilo se pojavi samo, če je kaj novega). Lokatorji UKV z robota IARU se ne prenašajo sami, ker spletno mesto tega programom ne dovoli: ostane priložena kopija, dokler v mapo `dati` ne vstavite nove. Če check partial ne najde nobene podatkovne zbirke, se na plošči pojavi opozorilo z rešitvijo.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Nastavitve › Podatkovne zbirke › Odpri mapo podatkovnih zbirk…) odpre mapo `dati`. Vanjo lahko ročno prekopirate:
 
@@ -280,7 +285,7 @@ Pisava vmesnika v celoti velja od naslednjega zagona; velikost in pisava z nespr
 
 **File › Nuovo contest…** (Datoteka › Novo tekmovanje…) odpre seznam tekmovanj. V polje **Cerca** (Išči) vpišite del imena ali kode Cabrillo. Seznam je tabela z eno vrstico na tekmovanje: **Data** (Datum: naslednji termin), **Contest** (Tekmovanje), **Cabrillo / titolo EDI** (Cabrillo / naslov EDI: ime, zapisano v datoteki dnevnika), **Modi** (Načini dela), **Bande** (Pasovi), **Ore** (Ure). Klik na naslov stolpca razvrsti, ponovni klik obrne vrstni red; privzeto je razvrščeno po datumu, od danes naprej, izbira pa ostane. Datum v navadni pisavi je objavljeni datum; **≈** pomeni, da je izračunan po pravilu tekmovanja (npr. «drugi polni konec tedna v marcu») in ga je treba še potrditi; ležeče so tekmovanja, za katera je znan samo mesec («giorno da fissare» – dan še ni določen), in na dnu tista, za katera je znana samo že pretekla izvedba. Če se z miško ustavite na vrstici, se prikaže besedilo pravilnika. Desno izberete pas (**Tutti** (Vsa), **HF**, **VHF / UHF / SHF**) in datume (**Tutte le date** (Vsi datumi), **Solo date accertate** (Samo potrjeni datumi), **Prossimi 30 giorni** (Naslednjih 30 dni)). Tekmovanja, namenjena postajam druge države ali taka, v katerih se iz vaše države ne dobijo točke, so prikazana **sivo** z razlogom poleg imena (npr. «in classifica solo stazioni in Germania» – na lestvici samo postaje v Nemčiji, «da fuori W/VE non si fanno punti» – zunaj W/VE se točke ne dobijo); država se določi iz klicnega znaka v **Stazione** (Postaja). Še vedno jih je mogoče izbrati.
 
-Ob zagonu program znova odpre zadnje tekmovanje in zadnji dnevnik. Če se tekmovanje odpre brez določenega dnevnika, je datoteka `CODICE_AAAA.yalog`.
+Ob zagonu program znova odpre zadnje tekmovanje in zadnji dnevnik. Če se tekmovanje odpre brez določenega dnevnika, je datoteka `CODICE_AAAA.yalog`. Če tega dnevnika ni mogoče najti (ključek USB, omrežni disk ali oblak še niso pripravljeni), se ustavi in vpraša: **Riprova** (Poskusi znova), **Scegli il log** (Izberi dnevnik) ali **Comincia un log nuovo** (Začni nov dnevnik). Če začnete nov dnevnik, se prejšnji ne pozabi: ko se spet pojavi, vam ga program ponudi.
 
 **Tekmovanja v etapah ali po večerih.** Če je ob zagonu etapa odprtega dnevnika že končana, druga etapa istega tekmovanja pa že poteka ali se začne v 6 urah, program sam odpre nov dnevnik z istimi podatki in to sporoči. Prejšnji dnevnik ostane nedotaknjen: najdete ga v **File › Apri log…** (Datoteka › Odpri dnevnik…). To se ne zgodi pri dnevniku, ki ste ga v zadnjih 24 urah odprli sami; pri več operaterjih ali če datumi niso zanesljivi, se prikaže samo opozorilo. Izklopi se v **Dati e categoria** (Podatki in kategorija), postavka **Contest a tappe** (Tekmovanja v etapah).
 
@@ -299,7 +304,7 @@ Ob odprtju tekmovanja:
 
 Dnevnik `.yalog` je besedilna datoteka, v katero se samo dopisuje: vsak vnos, sprememba, izbris in QTC je vrstica, ki se takoj zapiše na disk. Imenuje se `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` (tekmovanje, klicni znak, lokator, datum, ura), na primer `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» postane «-»): dva dnevnika istega tekmovanja, eden od doma in eden s premične lokacije, se ločita po imenu. Če pri odprtem dnevniku popravite klicni znak ali lokator, se spremeni tudi ime datoteke (ne pri delu več operaterjev). V prvi vrstici so osnovni podatki dnevnika. Dnevniki, narejeni s prejšnjimi različicami, obdržijo svoje ime in dobijo podatke, ko jih prvič odprete. Če se računalnik ugasne, se izgubi največ zveza, ki je v delu; vrstica, ki po sesutju ostane napol zapisana, se pri ponovnem branju preskoči. **File › Apri cartella dei log** (Datoteka › Odpri mapo dnevnikov) odpre mapo.
 
-**Isti dnevnik odprt dvakrat.** Če je dnevnik že odprt v drugi kopiji YA-CONTEST, na tem računalniku ali na drugem v omrežju, se tukaj odpre **samo za branje**, z rdečim trakom zgoraj: lahko ga pregledujete in izvozite, ne morete pa vpisovati, popravljati ali brisati. Tako se zaporedne številke ne ponavljajo. Če želite pisati od tukaj, zaprite drugo kopijo in na traku pritisnite **Rileggi il log** (Znova preberi dnevnik).
+**Isti dnevnik odprt dvakrat.** Če je dnevnik že odprt v drugi kopiji YA-CONTEST, na tem računalniku ali na drugem v omrežju, se tukaj odpre **samo za branje**, z rdečim trakom zgoraj: lahko ga pregledujete in izvozite, ne morete pa vpisovati, popravljati ali brisati. Tako se zaporedne številke ne ponavljajo. Če želite pisati od tukaj, zaprite drugo kopijo in na traku pritisnite **Rileggi il log** (Znova preberi dnevnik). Tudi nastavitve, spremenjene v kopiji samo za branje, se ne shranijo. Če sta odprti dve kopiji z različnima dnevnikoma, vsaka shrani samo tisto, kar ste spremenili v njej.
 
 **Dnevnik, narejen z novejšo različico.** Od različice 1.0 je v vsakem dnevniku zapisano, s katero različico YA-CONTEST je bil narejen. Če odprete dnevnik novejše različice, na primer na drugem računalniku, ki ni posodobljen, program najprej naredi kopijo ob dnevniku, `…_versione-1-2-0.copia-data-ora.yalog`, nato to sporoči na rumenem traku zgoraj s potjo do kopije. Delati lahko začnete takoj: podatki, ki jih ta različica ne pozna, niso vidni, ko popravite zvezo ali QTC, pa ostanejo v dnevniku. Za vsak dnevnik in različico je kopija ena sama. Če kopija ne uspe, trak pove zakaj, dnevnik pa se vseeno odpre. Opozorilo se prikaže samo, kadar se je oblika dnevnika res spremenila, ne ob vsaki različici; izklopi se v **Impostazioni › Rete › Backup** (Nastavitve › Omrežje › Varnostna kopija), polje **Log di una versione più nuova** (Dnevnik novejše različice), kopija pa se vseeno naredi.
 
@@ -404,7 +409,7 @@ Ko vam postaja odgovori, pojdite v izmenjavo s preslednico ali Tab. Po odgovoru 
 
 **Zavrten VFO v S&P** (samo HF). Če se odmaknete od postaje, ki ste jo vpisali, a je še niste poklicali, se klicni znak odstrani iz polja, da ne vpišete postaje na frekvenci druge. V band map ostane, kjer je bila, z bledo oznako «non chiamata» (neklicana). Če ste izmenjavo že vpisali, se ne spremeni nič. Izklopi se s **Cambio di stazione in S&P** (Menjava postaje v S&P; poglavje 15).
 
-**Kdaj gre zveza v dnevnik.** Zveza se vpiše, ko se sporočilo, ki jo zaključi, res začne oddajati. Če se ne odda (radio ni povezan, oddajanje ni dovoljeno, Esc pred začetkom), polja ostanejo polna in izpiše se «⚠ … non registrato, il messaggio non è partito» (… ni vpisan, sporočilo ni bilo oddano): znova pritisnite Enter ali **Ctrl+Enter**, da jo vseeno vpišete. Z Esc, ko je sporočilo že v etru, je zveza v dnevniku in program to pove. Če ni ničesar za oddajo, se vpiše takoj.
+**Kdaj gre zveza v dnevnik.** Zveza se vpiše, ko se sporočilo, ki jo zaključi, res začne oddajati. Če se ne odda (radio ali vrata niso povezani, PTT ni pripravljen, oddajanje ni dovoljeno, Esc pred začetkom), polja ostanejo polna in izpiše se «⚠ … non registrato, il messaggio non è partito» (… ni vpisan, sporočilo ni bilo oddano): znova pritisnite Enter ali **Ctrl+Enter**, da jo vseeno vpišete. Z Esc, ko je sporočilo že v etru, je zveza v dnevniku in program to pove. Če ni ničesar za oddajo, se vpiše takoj.
 
 V foniji sta F5 + F2 dve glasovni sporočili zaporedoma, z vklopljenim PTT.
 
@@ -671,7 +676,7 @@ Keyer se izbere v **Impostazioni › Radio, keyer e audio › Manipolazione CW**
 | none | brez keyerja |
 | winkeyer | WinKeyer na izbranih vratih; hitrost, teža in časi PTT (trenutnega pasu) prihajajo iz YA-CONTEST |
 | dtr / rts | linija DTR ali RTS serijskih vrat (tudi istih kot CAT, prek notranjega mostu) |
-| audio | ton CW v zvočni vhod radia, ki ostane v USB/AM/FM |
+| audio | ton CW v zvočni vhod radia, ki ostane v USB/AM/FM; sporočila, pritisnjena eno za drugim, se postavijo v vrsto |
 | cat | CW ustvari radio prek CAT, če Hamlib to omogoča |
 
 Pri DTR/RTS, če PTT uporablja isto linijo kot keyer, ločen PTT ni uporabljen.
@@ -1018,7 +1023,7 @@ Vse se nastavi v **Impostazioni › Radio, keyer e audio…** (Nastavitve › Ra
 
 Seznam postaj prihaja iz naložene knjižnice Hamlib (sicer iz `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache na vrhu, nato druge znamke. Za iskanje vpišite prve črke. Številka v oklepaju je model Hamlib.
 
-Če postaja ne odgovori, program sam poskusi znova. Prebrana frekvenca gre v trak; način dela postaje spremeni način dela programa (v tekmovanju samo FT8/FT4 ali z aktivnim WSJT-X velja DATA/USB kot FT8/FT4). Program si zapomni zadnjo frekvenco na vsakem pasu in načinu dela. Če postaja frekvenco zavrne (pas, ki ga nima, presežena omejitev), se zaslon in dnevnik vrneta na dejansko.
+Če postaja ne odgovori ali se kabel USB odklopi, program sam poskusi znova: ko se povezava vrne, nastavitev ni treba znova odpirati. Prebrana frekvenca gre v trak; način dela postaje spremeni način dela programa (v tekmovanju samo FT8/FT4 ali z aktivnim WSJT-X velja DATA/USB kot FT8/FT4). Program si zapomni zadnjo frekvenco na vsakem pasu in načinu dela. Če postaja frekvenco zavrne (pas, ki ga nima, presežena omejitev), se zaslon in dnevnik vrneta na dejansko.
 
 **DATA pomeni.** Mnoge postaje uporabljajo način DATA (USB-D, LSB-D) tako za RTTY kot za glasovna sporočila iz računalnika. V **Impostazioni › Radio, keyer e audio…** (Nastavitve › Radio, keyer in zvok…) izberete, kaj pomeni za dnevnik: **secondo il contest** (glede na tekmovanje; privzeto), **RTTY** ali **SSB**. «Secondo il contest» pomeni SSB v tekmovanjih s fonijo ter brez RTTY in digitalnih načinov, v drugih RTTY. Pri SSB postaja ostane v DATA.
 
@@ -1098,7 +1103,7 @@ V **spodnji vrstici** se prikaže «Remoto: banda larga» (širokopasovno) ali �
 
 **Varnost.**
 - Ves promet (ukazi, zvok, spekter) je šifriran z **AES-256-GCM**; vsaka seja ima nove ključe (izmenjava ECDH P-256, overjena s ključem seznanjanja: kdor bi ključ ukradel, ne bi mogel dešifrirati prej posnetih sej).
-- **Ključ seznanjanja** je v nastavitvah YA-CONTEST (impostazioni.json), tako kot gesla postaj in storitev: te datoteke ne dajajte drugim. Odvzem dostopa: na strežniku «togli l'accesso» (odvzemi dostop) temu odjemalcu, v YA-CONTEST «Dimentica» (Pozabi).
+- **Ključ seznanjanja** je v nastavitvah YA-CONTEST (impostazioni.json in njegovi kopiji `.buona` in `.illeggibile`), tako kot gesla postaj in storitev: teh datotek ne dajajte drugim. Odvzem dostopa: na strežniku «togli l'accesso» (odvzemi dostop) temu odjemalcu, v YA-CONTEST «Dimentica» (Pozabi).
 - Števila in ključi nikoli ne pridejo v dnevniške zapise: v `diagnosi/remoto.log` so samo stanja in meritve povezave.
 - **Stalna koda** strežnika je priročna, a manj varna od začasnega števila: dajte jo samo zaupanja vrednim ljudem. Strežnik po preveč napačnih kodah začasno ustavi seznanjanje.
 - Vrata strežnika, odprta v internet, sprejemajo samo seznanjene odjemalce; z VPN jih ni treba odpirati.
@@ -1268,11 +1273,13 @@ Zakasnitev in podaljšek je mogoče spremeniti za vsak pas posebej v **Tabella p
 
 **Največji čas oddajanja** (privzeto 120 sekund, poglavje 15): če sporočilo ali PTT, ki ga krmili program, ostane v etru dlje, se oddajanje ustavi, tudi samodejni CQ; opozorilo pride 10 sekund prej. Čas začne teči znova z vsakim sporočilom in z vsakim neposredno vtipkanim znakom. Mikrofona in tipkala postaje se ne dotakne.
 
+**Varuh.** Skupaj s programom se zažene drugi proces YA-CONTEST, brez okna. Če se program med oddajanjem sesuje ali je prisilno zaprt, varuh postajo takoj vrne v sprejem; če program obvisi, to naredi po 5 sekundah. Med sprejemom ne dela ničesar in se zapre skupaj s programom. Pri serijskih vratih in popolnoma obviselem programu lahko ukrepa šele, ko program zaprete v Upravitelju opravil. Pri IP-TRX-CTRL za to poskrbi strežnik.
+
 > ⚠ Pozor: Te zaščite niso bile preizkušene s pravimi postajami in ne morejo ničesar, če postaja računalnika ne posluša več: stikalo postaje ali ojačevalnika imejte pri roki.
 
 ### TUNE
 
-Gumb **TUNE** odda nosilec za toliko sekund, kot je nastavljeno v **TUNE (secondi)** (TUNE, sekunde; privzeto 5, od 1 do 60). Ponoven pritisk na TUNE ali Esc ustavi.
+Gumb **TUNE** odda nosilec za toliko sekund, kot je nastavljeno v **TUNE (secondi)** (TUNE, sekunde; privzeto 5, od 1 do 60). Ponoven pritisk na TUNE ali Esc ustavi. Med sporočilom se TUNE ne začne; makro CW na DTR/RTS, pritisnjen med TUNE, se odda na koncu.
 
 | Način dela | Kaj odda |
 |---|---|
@@ -1296,7 +1303,13 @@ Razdelek **Amplificatore** (Ojačevalnik) okna postaje:
 | Elecraft KPA1500 | COM 38400 ali omrežje |
 | FlexRadio PowerGenius XL | omrežje |
 
-Stanje se prikaže v spodnji vrstici: OPER/STBY/TX, pas, moč, SWR, temperatura in morebitna okvara (z ⚠, v alarmni barvi). **Klik** na stanje: OPER/STBY. **Ctrl+klik**: ponastavitev alarmov. Z **Banda automatica** (Samodejni pas) ojačevalnik sledi pasu postaje, nikoli med oddajanjem.
+Stanje se prikaže v spodnji vrstici: OPER/STBY/TX, pas, moč, SWR, temperatura in morebitna okvara (z ⚠, v alarmni barvi). **Klik** na stanje: OPER/STBY. **Ctrl+klik**: ponastavitev alarmov. Z **Banda automatica** (Samodejni pas) ojačevalnik sledi pasu postaje, nikoli med oddajanjem. Pri SPE Expert **desni klik** odpre njegovo ploščo.
+
+**Pannello SPE Expert** (Plošča SPE Expert; Impostazioni › Pannello SPE Expert…, Nastavitve › Plošča SPE Expert…): OPER, STBY, TUNE, antena, vhod, moč L/M/H, osvetlitev zaslona, izklop in merilniki: moč, SWR antene in SWR pred ATU, napetost, tok, temperature. Med oddajanjem delujeta samo STBY in osvetlitev; TUNE samo v STBY. Če ojačevalnik ne pokaže učinka tipke, program to pove in je ne ponovi: poglejte zaslon. Pri Taurusu 1.0K so samo OPER/STBY, osvetlitev in merilniki. Odstrani se s **Pannello SPE Expert** (Plošča SPE Expert) v razdelku Amplificatore (Ojačevalnik).
+
+**Accendi…** (Vklopi…) vklopi Expert s PC samo prek kabla USB, po potrditvi. Ne prek omrežja, ne z RS-232, ne pri Expertu 1K-FA in ne pri Taurusu 1.0K.
+
+> ⚠ Pozor: Vklop s PC ni bil nikoli preizkušen na pravem ojačevalniku.
 
 > ⚠ Pozor: Protokoli ojačevalnikov so bili preizkušeni s simulatorji, izdelanimi po uradni dokumentaciji, ne na pravem ojačevalniku. Podrobnosti v `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Ojačevalnik deluje samo na **dovoljenih** pasovih: tistih, ki jih model pokriva
 
 Ko postaja preide na nedovoljen pas, velja izbira **Fuori dalle bande ammesse** (Zunaj dovoljenih pasov):
 
-- **STBY automatico** (Samodejni STBY) (privzeto): ojačevalnik preide v STBY in oddaja se brez njega; nobenega ukaza za pas proti temu pasu. Pred vsakim oddajanjem programa (CW, RTTY, glas, CW tipkovnica) program počaka, da ojačevalnik potrdi STBY: če ga ne potrdi v eni sekundi, ne odda.
+- **STBY automatico** (Samodejni STBY) (privzeto): ojačevalnik preide v STBY in oddaja se brez njega; nobenega ukaza za pas proti temu pasu. Pred vsakim oddajanjem programa (CW, RTTY, glas, CW tipkovnica) program počaka, da ojačevalnik potrdi STBY: če ga ne potrdi v eni sekundi, ne odda. Tudi na dovoljenem pasu do ene sekunde čaka, da ojačevalnik potrdi pas: če ga ne potrdi, ga preklopi v STBY in oddaja samo s postajo.
 - **Blocca la trasmissione del programma** (Blokiraj oddajanje programa): brez PTT, dokler se ne vrnete na dovoljen pas.
 - **Solo avviso** (Samo opozorilo).
 
-Z **Rimetti OPER** (Vrni OPER) se ojačevalnik ob vrnitvi na dovoljen pas sam vrne v OPER, a samo, če je STBY nastavil program, brez alarmov in potem, ko je ojačevalnik potrdil pravi pas. Nikoli ukazov za pas, STBY ali OPER med oddajanjem.
+Z **Rimetti OPER** (Vrni OPER) se ojačevalnik ob vrnitvi na dovoljen pas sam vrne v OPER, a samo, če je STBY nastavil program, brez alarmov in potem, ko je ojačevalnik potrdil pravi pas. Nikoli ukazov za pas, STBY ali OPER med oddajanjem. Menjava pasu ali STBY, zahtevana med oddajanjem, se izvede takoj po vrnitvi v sprejem.
 
 Pasovi tekmovanja ojačevalnika **nikoli ne blokirajo**: zunaj tekmovanja se dela tudi za diplome, vključno z WARC in 60 m. Z **Avvisa quando la banda non è del contest aperto** (Opozori, ko pas ne pripada odprtemu tekmovanju) se prikaže samo opozorilo.
 
@@ -1401,6 +1414,8 @@ Od enega do štirih rotatorjev, v **Nastavitve › Antenski rotatorji…**. Rota
 | Alt+L / Alt+Shift+L | zavrti rotatorje pasu proti postaji v polju klicnega znaka / dolga pot |
 | Ctrl+Shift+B | **ustavi vse rotatorje** |
 
+Po ukazu **STOP** program izpiše «fermo» (ustavljen) šele, ko vidi, da antena stoji. Če STOP ne prispe, ga ponavlja dve minuti in vam to pove; če se antena po treh ukazih STOP še vrti, odklopite napajanje krmilnika. EasyComm I nima ukaza STOP.
+
 **Prepovedani sektorji.** Vpišejo se po eden na vrstico, v stopinjah in v smeri urnega kazalca, po želji z imenom: `120-150 tetto del vicino`. Drugi interval v isti vrstici ali ime, ki vsebuje dve številki, povezani z vezajem (`casa 12-14`), se zavrne. Prejšnji način, brez imen in s podpičjem (`300-20; 90-110`), je še vedno v redu. Na vetrovnicah in na zemljevidu so prikazani v rdeči (izklopijo se na zavihku **Možnosti**), obhod poslušanja pa preskoči postaje obhoda, ki padejo vanje. Rotator tja ne gre in, če je krmiljen neposredno, izbere pot, ki jih ne prečka; če je ni, se ne premakne in program pove, kateri sektor to preprečuje. Pri YA-ROT, PstRotator, formatu N1MM in oddaljenem strežniku se preverja samo cilj, ker o poti odločajo sami.
 
 **Varnost.** Če je rotator dobil ukaz, položaj pa se 10 sekund ne spremeni, ali če se vrti več kot 120 sekund, ga program ustavi in opozori (**Blokiran rotator** in **Najdaljše vrtenje**, 0 = nadzor izklopljen). Potreben je rotator, ki sporoča svoj položaj.
@@ -1441,7 +1456,7 @@ Kaj naredi program:
 
 ## 11. Cluster in spoti
 
-V **Impostazioni › Rete…** (Nastavitve › Omrežje…), razdelek **Cluster / RBN / skimmer**, izberite vozlišče s seznama: 58 javnih vozlišč s skimmerji CW/RTTY (datoteka `data/clusters.csv`), najprej strežniki RBN, nato italijanska vozlišča, evropska in preostali svet. Ob imenu je vrsta skimmerja. Ali pa izberite enega od dveh **indirizzi tuoi** (vaših naslovov, host:vrata). S **Connetti all'avvio** (Poveži ob zagonu) se program poveže z vašim klicnim znakom; privzeto izklopljeno.
+V **Impostazioni › Rete…** (Nastavitve › Omrežje…), razdelek **Cluster / RBN / skimmer**, izberite vozlišče s seznama: 58 javnih vozlišč s skimmerji CW/RTTY (datoteka `data/clusters.csv`), najprej strežniki RBN, nato italijanska vozlišča, evropska in preostali svet. Ob imenu je vrsta skimmerja. Ali pa izberite enega od dveh **indirizzi tuoi** (vaših naslovov, host:vrata). S **Connetti all'avvio** (Poveži ob zagonu) se program poveže z vašim klicnim znakom; privzeto izklopljeno. Če cluster 15 minut ne pošlje ničesar, se program sam znova poveže in to pove v spodnji vrstici.
 
 | Dejavnost | Priporočeno vozlišče |
 |---|---|
@@ -1517,12 +1532,18 @@ Več kopij YA-CONTEST v omrežju si deli dnevnik, z zaporo oddajanja (interlock)
 2. Na enem delovnem mestu: **Collega più postazioni** (Poveži delovna mesta) vklopljeno, **Questa postazione** (To delovno mesto) = principale (glavno).
 3. Na ostalih: secondaria (pomožno), z **Indirizzo della principale** (Naslov glavnega; npr. 192.168.1.10).
 4. **Nome della postazione** (Ime delovnega mesta) na vsakem drugačno (npr. RUN1, MULT; prazno = ime računalnika). Če imata dva računalnika enako ime, se drugi zavrne s sporočilom, da ga je treba spremeniti.
-5. Enaka **Porta TCP** (Vrata TCP; privzeto 12070) in enaka **Parola segreta** (Skrivno geslo) na vseh.
+5. Enaka **Porta TCP** (Vrata TCP; privzeto 12070). **Parola segreta** (Skrivno geslo) ustvari glavno delovno mesto samo: na drugih je ni treba vpisati.
 6. **Trasmettitore** (Oddajnik): 1 (run) ali 2 (mult / TX2).
+
+**Vstop PC v omrežje.** Prvič sekundarno delovno mesto zaprosi za vstop: zgoraj se na obeh PC prikaže ista 6-mestna koda. Če se ujema, na glavnem pritisnite **Accetta** (Sprejmi). PC prejme geslo in ostane med **PC di fiducia** (Zaupanja vredni PC; **Impostazioni › Rete…**, Nastavitve › Omrežje…): naslednjič vstopi sam. Po **Rifiuta** (Zavrni) ta PC ne vztraja: **Chiedi di nuovo** (Zaprosi znova) poskusi še enkrat.
+
+Če se zaupanja vreden PC predstavi z drugačnim ključem, se omrežje ustavi in vpraša: **È lo stesso PC** (To je isti PC) izberite samo, če ste ga znova namestili ali nanj dali starejšo različico. **Togli** (Odstrani) na glavnem delovnem mestu izloči PC in spremeni geslo; drugi novega prejmejo sami.
+
+PC s starejšo različico ne zna zaprositi: posodobite ga ali pa geslo vanj prepišite ročno (**Mostra** (Prikaži) ali **Copia** (Kopiraj) na glavnem). Posodobite vse PC hkrati, nikoli med tekmovanjem.
 
 Zveze in QTC z vsakega delovnega mesta pridejo v dnevnik ostalih; prav tako popravki in brisanja. Že poln dnevnik se prenese ob prvi sinhronizaciji. Stanje povezave je prikazano v spodnji vrstici. Poleg dnevnika je datoteka `.multiop.json` s stanjem deljenja. V tekmovanjih z zaporedno številko se številka **rezervira pri glavni postaji**, ko oddajate izmenjavo (v foniji, ko s klicnega znaka preidete na izmenjavo): ta gre v dnevnik in, dokler omrežje deluje, dva operaterja nikoli ne pošljeta iste. Če zveza ne uspe, številka ostane vrzel v zaporedju. Če glavna postaja ne odgovori, opozorilo pove, da se uporablja števec tistega računalnika.
 
-**Drugačen dnevnik.** Če ima dnevnik sekundarnega delovnega mesta drug klicni znak ali zveze, ki so več kot 3 ure oddaljene od zvez v omrežju, se ne izmenja nobena zveza, dokler ne izberete: **Log nuovo vuoto** (Nov prazen dnevnik; napolni se z zvezami iz omrežja, sedanji ostane v arhivu), **Unisci** (Združi; oba dnevnika postaneta eden, za vse) ali **Annulla** (Prekliči; delovno mesto ostane nepovezano; **Collega** (Poveži) na traku zgoraj poskusi znova). Poskusni dnevnik, narejen malo pred tekmovanjem, je lahko videti enak: preverite sami.
+**Drugačen dnevnik.** Če ima dnevnik sekundarnega delovnega mesta drug klicni znak (tudi če je prazen) ali zveze, ki so več kot 3 ure oddaljene od zvez v omrežju, se ne izmenja nobena zveza, dokler ne izberete: **Log nuovo vuoto** (Nov prazen dnevnik; napolni se z zvezami iz omrežja, sedanji ostane v arhivu), **Unisci** (Združi; oba dnevnika postaneta eden, za vse) ali **Annulla** (Prekliči; delovno mesto ostane nepovezano; **Collega** (Poveži) na traku zgoraj poskusi znova). Poskusni dnevnik, narejen malo pred tekmovanjem, je lahko videti enak: preverite sami.
 
 **Ura računalnikov.** Če se ura delovnega mesta in ura glavnega razlikujeta za več kot 2 sekundi, se prikaže opozorilo. Ure se ne spreminjajo: uskladite jih v operacijskem sistemu.
 
@@ -1539,6 +1560,8 @@ Zveze in QTC z vsakega delovnega mesta pridejo v dnevnik ostalih; prav tako popr
 Sporočila ostanejo, dokler je program odprt.
 
 ### Če se glavno delovno mesto ustavi
+
+Če glavno delovno mesto odgovori, a PC ne spusti v omrežje, na traku piše «Non collegato» (Ni povezano) in razlog: skrivno geslo, ura, že uporabljeno ime, drugo tekmovanje. V tem primeru se **Diventa principale** (Postani glavno) ne prikaže: bili bi dve glavni.
 
 Po 5 sekundah brez odgovora se na sekundarnih zgoraj prikaže trak «Rete caduta dalle …» (Omrežje ne deluje od …). Vsak nadaljuje z vpisovanjem na svojem računalniku.
 
@@ -1585,11 +1608,11 @@ Pred vsakim oddajanjem (makro, glas, TUNE, CW tipkovnica) delovno mesto zaprosi 
 
 V IAC vsak klicni znak uporablja samo njegov imetnik. Skupina lahko dela z enim samim dnevnikom, z istega računalnika ali z več računalnikov v omrežju: vsak operater ima svoje dvojnike, svoje bonuse, svoje točke in svoje datoteke EDI. S klicnim znakom sekcije (IQ) ostane dnevnik enoten, z operaterji v polju operaterjev.
 
-**Operaterji.** V **Impostazioni › Operatori, ognuno col suo nominativo…** (Nastavitve › Operaterji, vsak s svojim klicnim znakom…) pritisnite **Aggiungi un operatore** (Dodaj operaterja) in vpišite klicni znak, lokator, vate, ime, e-pošto, PClub (koda sekcije ARI, 3 znaki) in po potrebi podkategorijo. Prazen lokator in prazni vati so enaki kot pri imetniku dnevnika. Na vrhu so pravila, ki jih je treba poznati pred začetkom. Če popravite klicni znak, se spremeni tudi v zvezah, ki jih je že naredil, tukaj in na drugih delovnih mestih. Nov dnevnik začne imetnik.
+**Operaterji.** V **Impostazioni › Operatori, ognuno col suo nominativo…** (Nastavitve › Operaterji, vsak s svojim klicnim znakom…) pritisnite **Aggiungi un operatore** (Dodaj operaterja) in vpišite klicni znak, lokator, vate, ime, e-pošto, PClub (koda sekcije ARI, 3 znaki) in po potrebi podkategorijo. Prazen lokator in prazni vati so enaki kot pri imetniku dnevnika. Na vrhu so pravila, ki jih je treba poznati pred začetkom. Če popravite klicni znak, tudi imetnikov, se spremeni v že narejenih zvezah in v zvezah za dokončanje, tukaj in na drugih povezanih delovnih mestih; kdor tam dela s tem klicnim znakom, dobi pravega. Nov dnevnik začne imetnik.
 
 **Menjava operaterja.** Kliknite klicni znak ob **Operatore:** (Operater:) pod polji in izberite, kdo zdaj dela; ali vpišite **OPON** in Enter. Odtlej so klicni znak, lokator in moč njegovi v sporočilih, v zvezah in v rezultatu. V dnevniku stolpec **Operatore** (Operater) pove, čigava je vsaka zveza. Ko dnevnik znova odprete, se nadaljuje s tistim, ki je delal.
 
-**Več računalnikov v omrežju.** Vsaka zveza ostane od tistega, ki jo je naredil. Toda **podatki operaterjev se ne prenašajo po omrežju**: klicni znak, lokator in ostalo je treba vpisati na vsakem računalniku. Če pride zveza operaterja, ki ga tam ni, se v vrstici **Operatore** (Operater) prikaže **⚠ NOMINATIVO: da completare** (KLICNI ZNAK: za dopolnitev): kliknite, preverite klicni znak in lokator, nato **OK**. Njegove zveze ne štejejo za druge; dokler je lokator prazen, se kilometri računajo od imetnikovega. Če je namesto klicnega znaka «?», vpišite, kdo je naredil te zveze.
+**Več računalnikov v omrežju.** Vsaka zveza ostane od tistega, ki jo je naredil. Toda **podatki operaterjev se ne prenašajo po omrežju**: klicni znak, lokator in ostalo je treba vpisati na vsakem računalniku. Prenese se samo popravek klicnega znaka, in to računalnikom, ki so v tistem trenutku povezani: na računalniku, ki ni bil povezan, ga popravite tudi tam. Če pride zveza operaterja, ki ga tam ni, se v vrstici **Operatore** (Operater) prikaže **⚠ NOMINATIVO: da completare** (KLICNI ZNAK: za dopolnitev): kliknite, preverite klicni znak in lokator, nato **OK**. Njegove zveze ne štejejo za druge; dokler je lokator prazen, se kilometri računajo od imetnikovega. Če je namesto klicnega znaka «?», vpišite, kdo je naredil te zveze.
 
 **Kopiranje iz prejšnjega dnevnika.** Pripravi seznam, **ne vpisuje zvez**: pravilnik zahteva, da vsak operater svojo zvezo res naredi.
 
@@ -1597,7 +1620,7 @@ V IAC vsak klicni znak uporablja samo njegov imetnik. Skupina lahko dela z enim 
 - Klik na postajo ali **Alt+D** za prvo vstavi v polja klicni znak in lokator, ki ju je treba potrditi. Frekvenca se ne spremeni in ne odda se nič.
 - Pokličite postajo in naredite zvezo: v dnevnik gre z Enter, s svojim raportom in svojo uro. Nato postaja izgine s seznama.
 
-**En EDI na operaterja in na pas.** **File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) jih zapiše vse skupaj; z **File di:** (Datoteke od:) izberete, čigavo preverjanje si ogledate. Vsak pošlje svoje. Podkategorija (NEWBIE, PORTATILE) gre v opombe datoteke. Če uvozite datoteko EDI, Cabrillo ali ADIF operaterja, ki ga v dnevniku ni, se ta s svojimi zvezami pridruži skupini; pri Cabrillo in ADIF program prej vpraša (**Aggiungi e importa** (Dodaj in uvozi)). Nato preverite njegove podatke med operaterji.
+**En EDI na operaterja in na pas.** **File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) jih zapiše vse skupaj; z **File di:** (Datoteke od:) izberete, čigavo preverjanje si ogledate. Vsak pošlje svoje. Podkategorija (NEWBIE, PORTATILE) gre v opombe datoteke. Če uvozite datoteko EDI, Cabrillo ali ADIF operaterja, ki ga v dnevniku ni, se ta s svojimi zvezami pridruži skupini; povzetek pred uvozom to pove. Nato preverite njegove podatke med operaterji.
 
 **Kaj gre ven in s katerim klicnim znakom.** Zveza gre ven samo s klicnim znakom tistega, ki jo je naredil. Kjer storitev vodi en sam klicni znak, druge zveze ostanejo zunaj in opozorilo pove, koliko jih je.
 
@@ -1639,7 +1662,7 @@ Vse v **Impostazioni › Rete…** (Nastavitve › Omrežje…); ob OK se poveza
 
 > ⚠ Pozor: Ne pošiljajte poti na ista vrata, na katerih YA-CONTEST sprejema iz WSJT-X: dva programa na istem računalniku ne moreta poslušati istih vrat (razen multicasta). Zveze YA-CONTEST, ki se vrnejo, se vseeno prezrejo.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (privzeto izklopljeno, vrata 2237): dekodiranja se prikažejo v Testo ricevuto (Prejeto besedilo), zveze, zapisane v WSJT-X, same pridejo v dnevnik («Registrato da …», «Zapisano iz …»), z dekodiranim lokatorjem, če ga izmenjava ne vsebuje; ista zveza, prejeta dvakrat, se zavrže. Način dela sledi WSJT-X samo, če je radio v DATA ali če ni CAT; v CW, SSB in FM ostane način radia. V tekmovanjih brez fonije mu sledi tudi v SSB. Brez CAT pas pove WSJT-X: 28,074 MHz je 10 metrov ali 144 MHz, če je v **Tabella per banda…** (Tabela po pasovih…) ta transverter in je tekmovanje samo VHF. Če tekmovanje tega načina dela ne dovoljuje, zveza ne gre v dnevnik: ostane v dnevniku WSJT-X in sporočilo to pove. Če vrata že uporablja drug program (JTAlert, GridTracker, drug dnevnik), uporabite **Indirizzo multicast** (Naslov multicast) 224.0.0.1, enak v WSJT-X (Settings › Reporting › UDP Server): tako sprejemajo vsi.
+**WSJT-X / JTDX / MSHV / NBMODES** (privzeto izklopljeno, vrata 2237): dekodiranja se prikažejo v Testo ricevuto (Prejeto besedilo), zveze, zapisane v WSJT-X, same pridejo v dnevnik («Registrato da …», «Zapisano iz …»), z dekodiranim lokatorjem, če ga izmenjava ne vsebuje; ista zveza, prejeta dvakrat, se zavrže. Način dela sledi WSJT-X samo, če je radio v DATA ali če ni CAT; v CW, SSB in FM ostane način radia. V tekmovanjih brez fonije mu sledi tudi v SSB. Brez CAT pas pove WSJT-X: 28,074 MHz je 10 metrov ali 144 MHz, če je v **Tabella per banda…** (Tabela po pasovih…) ta transverter in je tekmovanje samo VHF. Če tekmovanje tega načina dela ne dovoljuje, zveza ne gre v dnevnik: ostane v dnevniku WSJT-X in sporočilo to pove. Če vrata že uporablja drug program (JTAlert, GridTracker, drug dnevnik), uporabite **Indirizzo multicast** (Naslov multicast) 224.0.0.1, enak v WSJT-X (Settings › Reporting › UDP Server): tako sprejemajo vsi. Štejejo samo programi, ki tečejo na tem računalniku; če je vaš WSJT-X na drugem računalniku, vklopite **Da un altro PC** (Z drugega PC).
 
 ### Sprotni rezultat
 
@@ -1680,13 +1703,13 @@ Nekatera tekmovanja imajo na različnih strežnikih različna imena in YA-CONTES
 
 ### Varnostna kopija
 
-**Cartella di copia (anche cloud)** (Mapa za kopijo, tudi v oblaku): na primer mapa OneDrive ali Dropbox ali ključek USB. Dnevnik se kopira vsakih 10 zvez in vsakih 10 minut v novo datoteko, `… .copia-data-ora.yalog`; ohrani se zadnjih 5 kopij vsakega dnevnika.
+**Cartella di copia (anche cloud)** (Mapa za kopijo, tudi v oblaku): na primer mapa OneDrive ali Dropbox ali ključek USB. Vpišite jo ali izberite s **Sfoglia…** (Prebrskaj…). Dnevnik se kopira vsakih 10 zvez in vsakih 10 minut v novo datoteko, `… .copia-data-ora.yalog`; ohrani se zadnjih 5 kopij vsakega dnevnika.
 
 Če mape ni, jo ob odprtju novega tekmovanja predlaga rumen trak zgoraj: **Scegli la cartella…** (Izberi mapo…), **Non chiedermelo più** (Ne sprašuj me več) ali **Chiudi** (Zapri) (polje **Senza cartella** (Brez mape)). Če kopiranje preneha uspevati, na primer ker se je ključek USB odklopil, trak to pove z razlogom, dokler se spet ne začne; odprti dnevnik ostane nedotaknjen.
 
 ### Club Log
 
-Z **Invia i QSO a Club Log** (Pošiljaj zveze v Club Log) gre vsaka pravkar zapisana zveza na clublog.org v tekmovanju **DXpedition**; z **Anche nei contest** (Tudi v tekmovanjih) v vseh tekmovanjih. Brez omrežja ostanejo zveze v čakalni vrsti in odidejo, ko se omrežje vrne. Potrebni so **E-mail** (e-pošta), **Password** (Geslo; bolje «Application Password» Club Loga), **Nominativo del log** (Klicni znak dnevnika; prazno = klicni znak odprtega tekmovanja) in **Chiave API** (Ključ API), ki ga Club Log izda na zahtevo svoje podpore.
+Z **Invia i QSO a Club Log** (Pošiljaj zveze v Club Log) gre vsaka pravkar zapisana zveza na clublog.org v tekmovanju **DXpedition**; z **Anche nei contest** (Tudi v tekmovanjih) v vseh tekmovanjih. Brez omrežja ostanejo zveze v čakalni vrsti in odidejo, ko se omrežje vrne. Če Club Log zvezo zavrne, spodnja vrstica pove, katero in zakaj, druge pa se pošiljajo naprej. Potrebni so **E-mail** (e-pošta), **Password** (Geslo; bolje «Application Password» Club Loga), **Nominativo del log** (Klicni znak dnevnika; prazno = klicni znak odprtega tekmovanja) in **Chiave API** (Ključ API), ki ga Club Log izda na zahtevo svoje podpore.
 
 **File › Invia tutto il log a Club Log** (Datoteka › Pošlji ves dnevnik v Club Log) pošlje ves dnevnik v eni datoteki: za prvo pošiljanje ali po dolgem izpadu omrežja. V skupini v IAC gredo samo zveze enega klicnega znaka (poglavje 12).
 
@@ -1736,9 +1759,9 @@ Posebnosti Cabrilla po pravilnikih:
 - stolpec oddajnika za WRTC, za multi-two in za multi-single, ki dovoljujejo postajo za množitelje (mult);
 - CQ WW RTTY: «DX» za postaje zunaj ZDA in Kanade; IOTA: CATEGORY-DXPEDITION.
 
-**Uvoz.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Datoteka › Uvoz › Dnevnik Cabrillo, ADIF ali EDI…) doda zveze v odprto tekmovanje in preskoči že obstoječe (enak klicni znak, pas, način dela in minuta; če sta v datoteki v isti minuti dve, v dnevniku pa samo ena, se druga vpiše). Pri tekmovanjih WAE se iz dnevnika Cabrillo (tudi iz tistega iz N1MM) uvozijo tudi **QTC**, sprejeti in poslani, brez ponavljanja tistih, ki so že v dnevniku. **File › Importa › Definizione di contest N1MM (.udc)…** (Datoteka › Uvoz › Definicija tekmovanja N1MM (.udc)…) doda tekmovanje (shranjeno v `contest` v profilu): preverite točke in množitelje, UDC jih ne opisuje vseh.
+**Uvoz.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Datoteka › Uvoz › Dnevnik Cabrillo, ADIF ali EDI…) najprej prikaže povzetek vseh izbranih datotek: klicni znak, datumi, nove zveze in zveze, ki so že v dnevniku, ter opozorila (drugo tekmovanje, drug klicni znak, zunaj časa tekmovanja). Z **Importa** (Uvozi) program ob izvirniku naredi kopijo dnevnika in doda zveze, pri tem pa preskoči že obstoječe (enak klicni znak, pas, način dela in minuta; če sta v datoteki v isti minuti dve, v dnevniku pa samo ena, se druga vpiše). Pri tekmovanjih WAE se iz dnevnika Cabrillo (tudi iz tistega iz N1MM) uvozijo tudi **QTC**, sprejeti in poslani, brez ponavljanja tistih, ki so že v dnevniku. **File › Importa › Definizione di contest N1MM (.udc)…** (Datoteka › Uvoz › Definicija tekmovanja N1MM (.udc)…) doda tekmovanje (shranjeno v `contest` v profilu): preverite točke in množitelje, UDC jih ne opisuje vseh. **Modifica › Annulla ultima modifica al log** (Uredi › Razveljavi zadnjo spremembo dnevnika) odstrani vse skupaj, vključno s QTC, tudi na drugih delovnih mestih.
 
-**Uvoz datoteke EDI.** Najprej se prikaže predogled: koliko zvez je novih, koliko jih je že v dnevniku (ista postaja in pas znotraj 10 minut; kjer pri dvojnikih šteje način dela, sta CW in fonija dve zvezi), in opozorilo, če je datoteka iz drugega tekmovanja ali z drugim klicnim znakom. Vrstice `ERROR` ostanejo zunaj. Zveze se vpišejo šele z gumbom **Unisci** (Združi), **Modifica › Annulla ultima modifica al log** (Uredi › Razveljavi zadnjo spremembo dnevnika) pa jih odstrani vse skupaj.
+**Uvoz datoteke EDI.** V povzetku je zveza že v dnevniku, če ima isto postajo in pas znotraj 10 minut (kjer pri dvojnikih šteje način dela, sta CW in fonija dve zvezi). Vrstice `ERROR` ostanejo zunaj.
 
 Dnevnik organizatorju pošljete prek njegove spletne strani ali po e-pošti, z izvoženo datoteko Cabrillo (ali EDI).
 
@@ -1759,7 +1782,7 @@ Dnevnik organizatorju pošljete prek njegove spletne strani ali po e-pošti, z i
 
 ### Priprava dnevnikov EDI za pošiljanje
 
-**File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) takoj zapiše po eno datoteko EDI za vsak delani pas v `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (v prenosni različici v `profilo/EDI`; s **Cambia cartella…** (Spremeni mapo…) izberete drugo), poleg tega poročilo `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, in jih preveri tako, kot to delajo roboti za vrednotenje (robot IARU/ARI, VHFcc, poročila UBN). Zgoraj povzetek po pasovih: zveze, podvojene, točke, rezultat, ODX, sekcija in kategorija. Spodaj opozorila, pas za pasom in najprej napake: manjkajoči, neveljavni ali 4-mestni lokatorji; lokator, drugačen od tistega v bazah podatkov (call history, MasterVHF, CALL3, vhf.csv: prikazana sta oba) ali od tistega, ki ga je ista postaja dala na drugem pasu; lokator enak vašemu; frekvenca zunaj pasu datoteke; neoznačene podvojene zveze; zveze zunaj datumov ali daljše od trajanja tekmovanja; RST in zaporedne številke manjkajoče, neštevilske, ponovljene ali z vrzelmi; koda načina dela, ki se ne ujema z RST; neveljavni klicni znaki; nepopolna glava (PCall, PWWLo, PSect, PBand, RName, e-pošta v RHBBS, operaterji pri več operaterjih, TName); preračunane točke, vsote in ODX; nenavadne razdalje na mikrovalovih. V Evropi se lokator med tekmovanjem ne spreminja: zveza, poslana z drugim lokatorjem, ali datoteke različnih pasov z različnim PWWLo so napake. Klik na opozorilo izbere zvezo v dnevniku (dvoklik na dnevnik za popravek); nato **Ricontrolla e riscrivi** (Ponovno preveri in prepiši). Če sekcija pravilnika ni izbrana, okno to sporoči in **Dati e categoria…** (Podatki in kategorija…) jo omogoči izbrati. **Apri cartella** (Odpri mapo) pokaže datoteke, pripravljene za nalaganje na spletno stran tekmovanja.
+**File › Prepara i log EDI per l'invio…** (Datoteka › Pripravi dnevnike EDI za pošiljanje…) takoj zapiše po eno datoteko EDI za vsak delani pas v `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (v prenosni različici v `profilo/EDI`; s **Cambia cartella…** (Spremeni mapo…) izberete drugo), poleg tega poročilo `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, in jih preveri tako, kot to delajo roboti za vrednotenje (robot IARU/ARI, VHFcc, poročila UBN). Zgoraj povzetek po pasovih: zveze, podvojene, točke, rezultat, ODX, sekcija in kategorija. Spodaj opozorila, pas za pasom in najprej napake: manjkajoči, neveljavni ali 4-mestni lokatorji; lokator, drugačen od tistega v bazah podatkov (call history, MasterVHF, CALL3, vhf.csv: prikazana sta oba) ali od tistega, ki ga je ista postaja dala na drugem pasu; lokator enak vašemu; frekvenca zunaj pasu datoteke; neoznačene podvojene zveze; zveze zunaj datumov ali daljše od trajanja tekmovanja; RST in zaporedne številke manjkajoče, neštevilske, ponovljene ali z vrzelmi; koda načina dela, ki se ne ujema z RST; neveljavni klicni znaki; nepopolna glava (PCall, PWWLo, PSect, PBand, RName, e-pošta v RHBBS, operaterji pri več operaterjih, TName); preračunane točke, vsote in ODX; nenavadne razdalje na mikrovalovih. V Evropi se lokator med tekmovanjem ne spreminja: zveza, poslana z drugim lokatorjem, ali datoteke različnih pasov z različnim PWWLo so napake. Klik na opozorilo izbere zvezo v dnevniku (dvoklik na dnevnik za popravek); nato **Ricontrolla e riscrivi** (Ponovno preveri in prepiši). Če sekcija pravilnika ni izbrana, okno to sporoči in **Dati e categoria…** (Podatki in kategorija…) jo omogoči izbrati. **Apri cartella** (Odpri mapo) pokaže datoteke, pripravljene za nalaganje na spletno stran tekmovanja. Če ste datoteko EDI ročno spremenili, je program ne prepiše sam: ponudi **Tieni il mio** (Obdrži mojo) ali **Riscrivi** (Prepiši). Obdržana datoteka ostane, kakršna je, tudi če pozneje popravite dnevnik; **Ricontrolla e riscrivi** (Ponovno preveri in prepiši) vpraša znova.
 
 **Kam se pošlje.** Zgoraj so naslov, na katerega se pošljejo dnevniki, rok in opombe iz pravilnika, z **Apri** (Odpri) za dostop do spletne strani ali pošte. Program sam ne pošlje ničesar. Če imajo pasovi različne roke, stolpec **Entro il** (Rok do) ob vsakem pasu navaja njegov datum; zgoraj in v opomniku ob zagonu je najbližji. V skupini v IAC je ena datoteka za vsakega operaterja in za vsak pas (poglavje 12).
 
@@ -1964,7 +1987,7 @@ Ob OK se tekmovanje znova odpre in točke se preračunajo.
 
 **Schermo** (Zaslon): **Disegno software** (Programsko izrisovanje) pri črnem oknu, utripanju ali zamrznitvah s starimi grafičnimi gonilniki; velja od naslednjega zagona.
 
-**Amplificatore** (Ojačevalnik): Modello (model), Porta COM dell'ampli (vrata COM ojačevalnika), Velocità (hitrost; 0 = standardna za model), Indirizzo IP (naslov IP; omrežni ojačevalnik; prazno = vrata COM), Porta di rete (omrežna vrata; 0 = standardna), Banda automatica (samodejni pas; privzeto vklopljeno).
+**Amplificatore** (Ojačevalnik): Modello (model), Porta COM dell'ampli (vrata COM ojačevalnika), Velocità (hitrost; 0 = standardna za model), Indirizzo IP (naslov IP; omrežni ojačevalnik; prazno = vrata COM), Porta di rete (omrežna vrata; 0 = standardna), Banda automatica (samodejni pas; privzeto vklopljeno), Pannello SPE Expert (plošča SPE Expert; privzeto vklopljena).
 
 **SO2R (dispositivo OTRSP)** (SO2R (naprava OTRSP)): Dispositivo (naprava; privzeto nobena), Porta COM del dispositivo (vrata COM naprave), Velocità (hitrost; 9600), Cuffie (slušalke; privzeto samo radio s fokusom), Banda al dispositivo (pas napravi; izklopljeno) in gumb **Prova manuale…** (Ročni preizkus…). Podrobnosti v poglavju 10, «SO2R: naprava OTRSP».
 
@@ -1976,14 +1999,14 @@ Ob OK se tekmovanje znova odpre in točke se preračunajo.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (seznam ali vaš naslov), Indirizzo tuo n. 1 e n. 2 (vaš naslov št. 1 in št. 2), Connetti all'avvio (poveži ob zagonu) |
 | Band map | vrstni red, prosti prostori z barvo in razdaljami; Tieni gli spot scritti da persone (ohrani spote, ki so jih napisali ljudje; 30 minut) in Tieni gli spot automatici (ohrani samodejne spote; 30 minut), od 5 do 240; razdalja CQ od 50 MHz navzgor od šibkega glasu (3000 Hz) in od zelo močnega (10000 Hz); Frequenza di chiamata (klicna frekvenca; opozorilo, vklopljeno); Distanza per «Nascondi oltre… km» (razdalja za «Skrij nad… km»; 800) (poglavje 11) |
-| Altri programmi (drugi programi) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (sporočila UDP kot N1MM, cilj in RadioInfo takoj nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (vrata UDP), Indirizzo multicast (naslov multicast) |
+| Altri programmi (drugi programi) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (sporočila UDP kot N1MM, cilj in RadioInfo takoj nad (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (z drugega PC; izklopljeno), Porta UDP (vrata UDP), Indirizzo multicast (naslov multicast) |
 | Punteggio online (sprotni rezultat) | Questo contest (to tekmovanje), Tutti i contest (vsa tekmovanja), Ogni (minuti) (vsakih, minut), contestonlinescore.com z Nominativo in Password COSB (klicni znak in geslo COSB), contestscope.com, contest.run z Utente (uporabnik) in Password, Altri server (drugi strežniki) z Utente in Password, Ultimo invio (zadnje pošiljanje) in Invia ora (pošlji zdaj) |
 | Aggiornamento automatico (samodejna posodobitev) | Cerca da solo le versioni nuove (samodejno išči nove različice); Versione nuova (nova različica; prenesi jo in jo namesti, ko zaprem program); Questa installazione (ta namestitev): vrsta, zadnje preverjanje in morebitni ročni ukaz (poglavje 2) |
 | Backup (varnostna kopija) | Cartella di copia (mapa za kopijo); Senza cartella (brez mape; predlagaj jo, ko odprem novo tekmovanje); Log di una versione più nuova (dnevnik novejše različice; opozorilo, vklopljeno) |
 | Club Log | Invia i QSO (pošiljaj zveze), Anche nei contest (tudi v tekmovanjih), E-mail, Password (geslo), Nominativo del log (klicni znak dnevnika), Chiave API (ključ API) |
 | QRZ.com | Cerca i nominativi (iskanje klicnih znakov), Utente (uporabnik), Password (geslo), Invia i QSO al logbook (pošiljaj zveze v logbook), Anche nei contest (tudi v tekmovanjih), Chiave API del logbook (ključ API logbooka) |
 | QLog | Invia i QSO a QLog (pošiljaj zveze v QLog), Metodo (metoda: Database ali UDP), File qlog.db e Sfoglia (datoteka qlog.db in prebrskaj), Copia di sicurezza (varnostna kopija), Schemi più recenti (novejše sheme), Indirizzo UDP di QLog (naslov UDP QLog), Prova (preizkus) |
-| Multi-operatore (več operaterjev) | Collega più postazioni (poveži delovna mesta), Questa postazione (to delovno mesto), Nome (ime), Indirizzo della principale (naslov glavnega), Porta TCP (vrata TCP), Parola segreta (skrivno geslo), Regole di trasmissione (pravila oddajanja), Trasmettitore (oddajnik); Rete caduta (omrežje ne deluje; trak zgoraj, vklopljen); TX VIETATO (TX prepovedan; rdeč okvir nad dnevnikom, vklopljen); CQ automatico e QSO degli altri (samodejni CQ in zveze drugih; vklopljeno) |
+| Multi-operatore (več operaterjev) | Collega più postazioni (poveži delovna mesta), Questa postazione (to delovno mesto), Nome (ime), Indirizzo della principale (naslov glavnega), Porta TCP (vrata TCP), Parola segreta (skrivno geslo), PC di fiducia (zaupanja vredni PC), Regole di trasmissione (pravila oddajanja), Trasmettitore (oddajnik); Rete caduta (omrežje ne deluje; trak zgoraj, vklopljen); TX VIETATO (TX prepovedan; rdeč okvir nad dnevnikom, vklopljen); CQ automatico e QSO degli altri (samodejni CQ in zveze drugih; vklopljeno) |
 
 Pomen polj je opisan v poglavjih 11, 12 in 13.
 
@@ -2019,7 +2042,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | Alt+F9 / Alt+F10 | hitrost CW −2 / +2 WPM |
 | Ctrl+T | tune (samo v CW) |
 | Ctrl+Home / Ctrl+End | prva / zadnja zveza v dnevniku |
-| Alt+E | zapre program |
+| Alt+E | zapre program; med tekmovanjem, med oddajanjem ali z na pol vpisano zvezo prej vpraša (**Chiudi** (Zapri) C, **Resta** (Ostani) R) |
 | Ctrl+A | prikaže ali skrije band map / cluster |
 | Ctrl+O | ure dela in premori (poglavje 5) |
 | Ctrl+B / Ctrl+Shift+B | zavrti rotatorje pasu proti postaji / ustavi vse rotatorje |
@@ -2079,6 +2102,7 @@ Razdelka **Macro CW** (Makri CW) in **Macro RTTY** (Makri RTTY) (vsak po 12 vrst
 | desni klik | gumb F | odpre makro te tipke, v trenutnem nizu (RUN ali S&P) |
 | klik | pas v traku | QSY na ta pas |
 | klik / Ctrl+klik | stanje ojačevalnika | OPER/STBY / ponastavitev alarmov |
+| desni klik | stanje ojačevalnika (SPE Expert) | plošča Experta |
 | dvoklik | vrstica dnevnika | urejanje zveze |
 | klik / desni klik | postaja med zvezami «Da finire» (za dokončanje) | povrne frekvenco, način dela in polja / zavrti anteno ali jo odstrani |
 | klik / desni klik | «↺ 30 s» v spodnji vrstici | predvaja zadnjih 30 sekund / jih shrani v datoteko |
@@ -2114,6 +2138,8 @@ Enkrat na mesec, dve minuti po zagonu in brez motenja, program prenese uradne st
 
 ### Napake
 
+Nepričakovana napaka ne zapre programa: oddajanje se ustavi, prikaže se opozorilo **Errore imprevisto** (Nepričakovana napaka) z razlogom in delo se nadaljuje.
+
 Napake se zapisujejo v `errori.log` v mapi `diagnosi` profila (**Aiuto › Apri cartella della diagnosi**, Pomoč › Odpri mapo diagnostike). Nad 2 MB se datoteka preimenuje v `errori.log.1` in odpre se nova.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pomoč › Ustvari diagnostično datoteko (za razvijalca)…) shrani zip, kamor izberete, z:
@@ -2138,6 +2164,7 @@ Tema **Vsi spoti in band map** zapiše vsako vrstico iz clustra, zavržene spote
 
 | Težava | Kaj storiti |
 |---|---|
+| «il PTT non è pronto» (PTT ni pripravljen) | vrat za PTT ni ali pa radio ne odgovarja: preverite kabel in **PTT** v Impostazioni › Radio (Nastavitve › Radio). Ob naslednjem sporočilu program poskusi znova |
 | «Hamlib non trovata» (Hamlib ni najden) | Windows: Hamlib je v paketu; Linux: namestite `libhamlib4`; macOS: Hamlib iz Homebrew; ali vpišite **Cartella di Hamlib** (Mapa Hamlib) |
 | «La porta del CAT è aperta da Hamlib» (Vrata CAT je odprl Hamlib) | vklopite **Porta condivisa (ponte interno)** (Deljena vrata, notranji most), da uporabite DTR/RTS na istih vratih |
 | «CAT perso» (CAT izgubljen), frekvenca v rdeči | radio se ne odziva: preverite kabel, napajanje in vrata. Dnevnik deluje naprej; ob prvi zvezi potrdite pas (poglavje 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST je prosto programje: GNU General Public License v3.0 ali novejša (da
 
 ## 20. Modul VHF: klepet ON4KST in aircraft scatter
 
-Modul VHF je drugi program, **YA-CONTEST-VHF**, namenjen drugemu zaslonu med VHF/UHF tekmovanji. Namesti se skupaj z YA-CONTEST (v meniju Start: «YA-CONTEST VHF»), vendar se zažene samo, če YA-CONTEST že teče: sicer prikaže opozorilo in se zapre. Tako glavni program ostane lahek. V VHF tekmovanjih, ki uporabljajo katerega od pasov tega delovnega mesta, se odpre sam, ne da bi prevzel tipkovnico, in se zapre skupaj s programom. V tekmovanjih, ki imajo tudi pasove HF, se odpre šele, ko gre radio na enega od teh pasov od 50 MHz navzgor. Če ga zaprete sami, se ne vrne, dokler ne zamenjate tekmovanja. Odpre se tudi z **Visualizza › Apri il modulo VHF** (Pogled › Odpri modul VHF); izklopi se v **Impostazioni › Modulo VHF da solo nei contest VHF** (Nastavitve › Modul VHF samodejno v tekmovanjih VHF).
+Modul VHF je drugi program, **YA-CONTEST-VHF**, namenjen drugemu zaslonu med VHF/UHF tekmovanji. Namesti se skupaj z YA-CONTEST (v meniju Start: «YA-CONTEST VHF»), vendar se zažene samo, če YA-CONTEST že teče: sicer prikaže opozorilo in se zapre. Odpre se lahko samo eden naenkrat: če ga odprete še enkrat, vas opozorilo obvesti, da je že odprt. Tako glavni program ostane lahek. V VHF tekmovanjih, ki uporabljajo katerega od pasov tega delovnega mesta, se odpre sam, ne da bi prevzel tipkovnico, in se zapre skupaj s programom. V tekmovanjih, ki imajo tudi pasove HF, se odpre šele, ko gre radio na enega od teh pasov od 50 MHz navzgor. Če ga zaprete sami, se ne vrne, dokler ne zamenjate tekmovanja. Odpre se tudi z **Visualizza › Apri il modulo VHF** (Pogled › Odpri modul VHF); izklopi se v **Impostazioni › Modulo VHF da solo nei contest VHF** (Nastavitve › Modul VHF samodejno v tekmovanjih VHF).
 
 > ℹ Opomba: Povezava med obema programoma je lokalna (127.0.0.1, vrata 12071). Vklopi se v **Impostazioni › Rete… › Collegamento modulo VHF** (Nastavitve › Omrežje… › Povezava modula VHF) (privzeto vklopljeno).
 
@@ -2274,7 +2301,7 @@ Poverilnice ostanejo v datoteki `modulo-vhf.json` vašega profila, na tem račun
 
 ### Teren (Copernicus)
 
-Brez AirScouta lahko modul preveri tudi optično vidljivost nad terenom, vašo in od DX proti letalu, z digitalnim modelom Copernicus (GLO-90, približno 90 m; GLO-30 na zahtevo). Ploščice se prenesejo samo, če vklopite **Scarica il terreno Copernicus** (Prenesi teren Copernicus), in samo vzdolž poti; ostanejo v mapi `dem` profila. Višina vaše antene se vpiše v **Procedura guidata** (Čarovnik) ali v **Impostazioni…** (Nastavitve…), kjer je tudi faktor k (privzeto 4/3).
+Brez AirScouta lahko modul preveri tudi optično vidljivost nad terenom, vašo in od DX proti letalu, z digitalnim modelom Copernicus (GLO-90, približno 90 m; GLO-30 na zahtevo). Ploščice se prenesejo samo, če vklopite **Scarica il terreno Copernicus** (Prenesi teren Copernicus), in samo vzdolž poti; ostanejo v mapi `dem` profila. V pomnilniku teren zasede največ 300 MB. V **Impostazioni…** (Nastavitve…) pri postavki **Terreno sul disco** (Teren na disku) vidite, koliko prostora zaseda, in ga s **Svuota** (Izprazni) izbrišete (prvi klik zahteva potrditev); potrebna območja se prenesejo znova. Višina vaše antene se vpiše v **Procedura guidata** (Čarovnik) ali v **Impostazioni…** (Nastavitve…), kjer je tudi faktor k (privzeto 4/3).
 
 > ℹ Opomba: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Brez AirScouta lahko modul preveri tudi optično vidljivost nad terenom, vašo i
 
 Spodaj, poleg zavihka **Aircraft scatter**, je pet zavihkov za pomoč pri tekmovanju. Nastavitve so na dnu **Impostazioni…** (Nastavitve…) modula, v delu «Strumenti VHF» (Orodja VHF). Prvi, **Usmerjanje**, pove, kam se splača obrniti anteno: sešteje kilometre postaj, ki jih je v vsaki smeri še treba delati (klepet ON4KST, cluster, sked naslednjih 10 minut in z majhno težo baze lokatorjev), nedavno poslušane smeri pa pomakne navzdol. **Zavrti** ali klik na rožo obrne anteno tja. **Obhod poslušanja** prehaja iz ene smeri v drugo s časi, ki jih vpišete (azimut/sekunde, npr. `325/60, 0/60`), s tistimi, vzetimi **Iz najboljših smeri** ali **Iz najbolj obljudenih kvadratkov**: čaka, medtem ko oddajate ali je v polju klicni znak, in gre v premor, če anteno obrnete drugače. Postaje obhoda v prepovedanih sektorjih se preskočijo. Medtem ko kličete CQ, se antena ne premika sama, niti v premorih, obhod pa se nadaljuje minuto po zadnjem CQ. Z **Gira anche mentre chiamo CQ, ogni N CQ** (Vrti tudi, ko kličem CQ, vsakih N CQ; privzeto izklopljeno, N = 3) naredi N CQ na smer, po zadnjem posluša ves premor, nato obrne; samodejni CQ počaka, da antena pride na položaj, največ minuto in pol. Če F1 pritisnete sami, se CQ odda takoj. Ob vsaki postaji obhoda so mesto in 6-znakovni kvadratki z največ postajami v tisti smeri (npr. «Roma JN61FU 23, JN61GV 23»), prešteti v bazi robota IARU (iaru.oevsv.at) do 750 km od vas; razdalja se spremeni v **Kvadratki znotraj km**. **Vsi kvadratki** odpre celoten seznam, kvadrat za kvadratom in za vse države: klik obrne anteno tja. Spodaj so koraki **±1, ±2, ±5 in ±10** stopinj, **prosto vrtenje** v obe smeri in **STOP**. Z **Upoštevaj napoved tropo** postaje dlje od 200 km štejejo več tam, kjer je tropo odprt. Velja od 144 MHz navzgor; na 50 in 70 MHz s svojo kljukico; na HF je izklopljeno. Brez rotatorja ostane opomnik za ročno obračanje.
 
-**Tropo** — napoved troposferskega razširjanja za naslednjih 72 ur, izračunana z jedrom **LIVETROPOVHF** avtorja IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): zemljevidi tropo indeksa Williama Hepburna (dxinfocentre.com) in F5LEN (tropo.f5len.org) se berejo barvo za barvo in vzorčijo vzdolž velikega kroga od vašega lokatorja proti glavnim državam (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Severna Afrika…). V polju ob gumbu **Osveži** izberete vir: obe karti ali samo eno, ali pa **lastna (GFS)**, napoved »Propria« programa LIVETROPOVHF, ki jo modul izračuna iz profilov modela GFS (NOAA). Pokriva približno 1000 km okoli vašega 4-znakovnega kvadrata, vsake 3 ure za 3 dni, z istim indeksom od 0 do 10, za 144 MHz. Prenese približno 1,5 MB v minuti in pol, samo če jo izberete, ob vsakem novem zagonu modela (štirikrat na dan); če se NOAA ne odziva, poskusi z Open-Meteo. Tanki kanali blizu tal ji lahko uidejo.
+**Tropo** — napoved troposferskega razširjanja za naslednjih 72 ur, izračunana z jedrom **LIVETROPOVHF** avtorja IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): zemljevidi tropo indeksa Williama Hepburna (dxinfocentre.com) in F5LEN (tropo.f5len.org) se berejo barvo za barvo in vzorčijo vzdolž velikega kroga od vašega lokatorja proti glavnim državam (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Severna Afrika…). V polju ob gumbu **Osveži** izberete vir: obe karti ali samo eno, ali pa **lastna (GFS)**, ki je privzeta: napoved »Propria« programa LIVETROPOVHF, ki jo modul izračuna iz profilov modela GFS (NOAA). Pokriva približno 1000 km okoli vašega 4-znakovnega kvadrata, vsake 3 ure za 3 dni, z istim indeksom od 0 do 10, za 144 MHz. Prenese približno 1,5 MB v minuti in pol, če je prenašanje vklopljeno, ob vsakem novem zagonu modela (štirikrat na dan); če se NOAA ne odziva, poskusi z Open-Meteo. Tanki kanali blizu tal ji lahko uidejo.
 
 - Tabela ima eno vrstico na smer (azimut in razdalja) in en stolpec na vsakih 6 ur; število je povprečni indeks vzdolž poti, z barvami Hepburnove legende. «Fino a» (Do) je razdalja, do katere povprečje ostane 3 ali več.
 - Roža na levi prikazuje iste smeri ob uri, izbrani v **Ora** (Ura): obarvani žarek seže, dokler je kanal odprt.
 - Zgoraj najboljše napovedano odprtje, z azimutom, na katerega obrnete anteno, in pasovi, ki jih velja poskusiti (indeks 2–4: 144; 4–6: tudi 432; 6–8: tudi 1296; od 8: kanal, tudi mikrovalovi), omejeno na pasove tekmovanja.
 - Klik na vrstico (ali na žarek): podrobnosti in **Gira il rotore** (Zavrti rotator) v to smer.
-- Zemljevidi se prenašajo tako kot v LIVETROPOVHF (iste strani, iste datoteke, vsakih 6 ur) in se hranijo v mapi `tropo` profila: če modul znova odprete v 6 urah, se ne prenašajo znova. Če navedete mapo nameščenega **LIVETROPOVHF** in so tam novejši zemljevidi (mapa `Dati`), jih modul uporabi brez prenašanja; **Apri LIVETROPOVHF** (Odpri LIVETROPOVHF) zažene program za celoten zemljevid in spote v realnem času.
+- Zemljevidi se prenašajo tako kot v LIVETROPOVHF (iste strani, iste datoteke, vsakih 6 ur) in se hranijo v mapi `tropo` profila: če modul znova odprete v 6 urah, se ne prenašajo znova. Če se povezava prekine na polovici, za manjkajoče ure ostanejo prejšnji zemljevidi in po eni uri sledi nov poskus. Če navedete mapo nameščenega **LIVETROPOVHF** in so tam novejši zemljevidi (mapa `Dati`), jih modul uporabi brez prenašanja; **Apri LIVETROPOVHF** (Odpri LIVETROPOVHF) zažene program za celoten zemljevid in spote v realnem času.
+
+**Mappa tropo** (Karta tropo), gumb na vrhu modula, odpre okno z napovedjo, ki jo YA-CONTEST izračuna iz podatkov vremenskega modela GFS. Barve gredo od šibko do zelo močno: s puščicama pregledujete naslednjih 24 ur, z gumbi na vrhu zamenjate pas. Okno polju zveze ne odvzame tipkovnice in ga lahko postavite, kamor želite.
+
+Takoj ko se odpre, modul sam poišče kanale, torej plasti zraka, ki signal ponesejo daleč. Zelena črta proti državi: verjeten kanal; oranžna: možen; vijolična črtkana: premalo podatkov; tanka siva: ni kanala. Črtkana zelena ali oranžna črta pomeni, da kanal pride pozneje, ob urah, napisanih pod državo. S klikom na državo spodaj preberete, med katerima višinama je kanal, ali je vaša antena v njem, ob katerih urah (UTC) in na katerih pasovih. **Gira a…** (Zavrti na…) zavrti anteno; sama se nikoli ne premakne.
+
+Prvič prenos podatkov traja približno dve minuti in ga lahko prekličete; pozneje največ enkrat na 6 ur. V **Impostazioni…** (Nastavitve…), v delu «Strumenti VHF» (Orodja VHF), izklopite gumb, samodejno iskanje ali prenašanje in vpišete nadmorsko višino terena: če je polje prazno, velja višina iz že prenesenega terena ali, če ga ni, iz modela, ki je lahko blizu obal in gora daleč od resnične. Celice mreže merijo približno 100 km: napoved pove, kje poskusiti, zveze ne zagotavlja.
 
 > ℹ Opomba: Indeks je modelska napoved: vedno ga potrdite z radijskimi svetilniki in s spoti v clustru.
 

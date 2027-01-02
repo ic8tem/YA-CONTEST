@@ -4,6 +4,11 @@ Ampli: {0}	Amplificator: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: bandă în afara concursului deschis (doar avertisment)
 Ampli di nuovo in OPER ({0})	Amplificator din nou în OPER ({0})
 Trasmissione bloccata: {0}	Emisie blocată: {0}
+non conferma i {0}	nu confirmă banda {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Emisie blocată: amplificatorul emite deja și {0}
+l'amplificatore {0}	amplificatorul {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Amplificator în STBY: {0}, se emite doar cu stația
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Amplificator: era în OPER și nu răspunde, verifică banda și STBY pe amplificator
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Emisie blocată: {0} și amplificatorul nu confirmă STBY
 Amplificatore non risponde: è acceso?	Amplificatorul nu răspunde: e pornit?
 Ampli: non risponde, è acceso?{0}	Amplificator: nu răspunde, e pornit?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	niciun amplificator
 ACOM serie S (500S…2020S)	ACOM seria S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (rețea)
 Ampli Italab: allarme {0}	Amplificator Italab: alarmă {0}
+Ampli Italab: {0}	Amplificator Italab: {0}
 ROS	SWR
 potenza	putere
 corrente	curent
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Amplificator SPE: {0}
 Ampli KPA500: {0}	Amplificator KPA500: {0}
 Ampli KPA1500: {0}	Amplificator KPA1500: {0}
 Ampli PowerGenius: {0}	Amplificator PowerGenius: {0}
-Ampli: cambio banda non riuscito	Amplificator: schimbarea benzii nu a reușit
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: cel mult {1} W din stație (programul nu reglează puterea)
 Frequenza non cambiata: {0}	Frecvență neschimbată: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Corectează: Setări › Stație, keyer și audio › Tabel pe benzi
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filtru {0}: {1} Hz
 largo	larg
 stretto	îngust
 Filtro {0} Hz	Filtru {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Emisie oprită: programul nu răspundea de 5 secunde
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Stație la distanță (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	stație la distanță (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Vânt puternic: {0} km/h din {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vânt {0} km/h: antena pe direcția vântului, {1}°
 TX vietato: {0}	TX interzis: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: postul principal este acum {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: parola secretă a rețelei a fost creată. Celelalte PC-uri cer să intre și se acceptă aici
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: acest PC a intrat în rețea, parola secretă a fost primită și salvată
+ (ATTENZIONE, altro nominativo: {0})	 (ATENȚIE, alt indicativ: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} se prezintă cu o cheie diferită de cea dinainte{1}: este același PC, reinstalat?
+, codice {0}	, cod {0}
+È lo stesso PC	Este același PC
+Rifiuta	Refuză
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} cere să intre în rețea: pe acel PC se citește codul {1}?
+Accetta	Acceptă
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	S-a cerut intrarea în rețea: pe postul principal verifică codul {0} și apasă Acceptă
+Non collegato: {0}. Si continua a registrare qui	Neconectat: {0}. Se înregistrează în continuare aici
+Chiedi di nuovo	Cere din nou
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Două posturi principale: {0} a devenit principal{1} cât timp acest post era deconectat
 un'altra	un alt post
  alle {0}	 la {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Ceas verificat cu {0} la {1} UTC: abatere {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Atenție: {0} (server {1}). Orele QSO-urilor vor fi greșite: sincronizează ora PC-ului.
 Orologio a posto: scarto {0} s ({1})	Ceas în regulă: abatere {0} s ({1})
-Importa {0}	Importă {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	În fișier: {0}, care în acest log nu {1}.\n\nIntră ca ale altui operator, cu dublurile lui, punctele lui și fișierul lui EDI. Apoi completează locatorul și datele în Operatorii grupului.
-{0} QSO di {1}	{0} QSO ale lui {1}
-c'è	există
-ci sono	există
-Aggiungi e importa	Adaugă și importă
 loc	loc
 Split: radio non collegata	Split: stația nu este conectată
 Split: non durante la trasmissione	Split: nu în timpul emisiei
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Sfat: {0}° · {1} de lucrat
 Consiglio: {0}°	Sfat: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automat)
 Direzione sconosciuta: serve il locatore	Direcție necunoscută: e nevoie de locator
-Rotore fermo	Rotor oprit
-Rotori fermi	Rotoare oprite
+STOP ai rotori…	STOP la rotoare…
+STOP al rotore…	STOP la rotor…
+fermo	oprit
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP trimis, dar nu spune unde se află: verifică dacă s-a oprit
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NU A AJUNS ({0}). Reîncerc; dacă încă se rotește, întrerupe alimentarea controlerului
+gira ancora dopo lo STOP, lo ripeto	încă se rotește după STOP, îl repet
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	ÎNCĂ SE ROTEȘTE după trei STOP-uri: întrerupe alimentarea controlerului
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP NU A AJUNS DELOC ({0}): verifică antena și, dacă se rotește, întrerupe alimentarea controlerului
 In trasmissione: l'accordatore non si tocca	În emisie: acordorul de antenă nu se comută
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Server IP-TRX-CTRL 0.6.3: acordul poate bloca emisia câteva minute (prioritate are cine este la stație); actualizează serverul la 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY în FSK inactiv (linie sau port indisponibil): verifică Setări › Stație, keyer și audio sau alege AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom în rețea: lipsește adresa IP a stației (Setări › Stație, keyer și audio)
 Radio non collegata: {0} (ritento)	Stație neconectată: {0} (reîncerc)
 WinKeyer pronto	WinKeyer gata
+WinKeyer: {0} (ritento)	WinKeyer: {0} (reîncerc)
 lettera per lettera	literă cu literă
 Keyer CW: {0}	Keyer CW: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (reîncerc la următoarea emisie)
+non aperta: {0}	nu s-a deschis: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Portul CAT este deschis de Hamlib: pentru a folosi DTR/RTS pe același port activează puntea internă.
+{0} (riprovo alla prossima trasmissione)	{0} (reîncerc la următoarea emisie)
 Nessuna radio (Impostazioni › Radio)	Nicio stație radio (Setări › Stație, keyer și audio)
 {0} · collegamento…	{0} · conectare…
 {0} · errore: {1}	{0} · eroare: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	Keyer CW neconfigurat (Se
 il keyer CW non è pronto (Impostazioni › Radio)	keyerul CW nu este gata (Setări › Stație, keyer și audio)
 In fonia i tasti F suonano i messaggi registrati	În fonie tastele F redau mesajele înregistrate
 Trasmissione: {0}	Emisie: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Mesajul nu a plecat: PTT-ul nu este pregătit (Setări › Stație, keyer și audio)
+il PTT non è pronto	PTT-ul nu este pregătit
 Messaggio non partito: la radio non è collegata	Mesajul nu a plecat: stația nu este conectată
 il keyer CW non ha trasmesso	keyerul CW nu a emis
 il keyer FSK non ha trasmesso	keyerul FSK nu a emis
 RTTY in FSK non attivo	RTTY în FSK nu este activ
 libreria RTTY non trovata	biblioteca RTTY nu a fost găsită
+il PTT non è pronto (Impostazioni › Radio)	PTT-ul nu este pregătit (Setări › Stație, keyer și audio)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: o emisie este în curs, așteaptă sfârșitul sau oprește-o cu Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: stația la distanță nu poate emite acum
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: e nevoie de un keyer CW (DTR/RTS, WinKeyer, audio) sau de stația conectată prin CAT
 {0} in coda ({1})	{0} în coadă ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	Decodor CW: {0} — nouă î
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Decodor CW indisponibil: {0} (verifică intrarea audio în Setări › Stație, keyer și audio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY acordat: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY indisponibil: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO sosit de pe alt PC ({0}) și neînregistrat. Dacă WSJT-X-ul tău rulează acolo, activează „De pe alt PC” în Setări › Rețea
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X neconectat: portul UDP {0} este deja folosit exclusiv de alt program (JTAlert, GridTracker, alt logger sau o copie YA-CONTEST încă deschisă). Închide-l sau, în WSJT-X și aici (Setări › Rețea), folosește adresa multicast 224.0.0.1, astfel încât să recepționeze toate.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: lipsesc e-mailul, parola, indicativul sau cheia API (Setări › Rețea)
 Registrato da {0}: {1}	Înregistrat de {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster neconectat, netrimis: {0}
 Al cluster: {0}	Către cluster: {0}
 Scrivi il nominativo da segnalare	Scrie indicativul de semnalat
 Spot inviato: {0}	Spot trimis: {0}
+{0} delle {1}	{0} de la {1}
 Multi-op: regole «{0}»	Multi-op: reguli „{0}”
 Multi-op non avviato: {0}	Multi-op nepornit: {0}
 Automatica (dal contest e dalla categoria)	Automată (din concurs și categorie)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	frecvența este în segmentul balizelor
 la frequenza della radio col transverter è impossibile	frecvența stației cu transverterul este imposibilă
 fermata dall'amplificatore	oprită de amplificator
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	Tastatură CW: niciun keyer CW (Setări › Stație, keyer și audio)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	Tastatură CW: PTT-ul nu este pregătit (Setări › Stație, keyer și audio)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: cheie API refuzată, trimiteri oprite ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(date reduse: e nevoie de abonamentul XML QRZ)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: niciun QSO de trimis pentru {0}, indicativul logului pe Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Niciun QSO de exportat
 Cartella per i file EDI (uno per banda)	Dosar pentru fișierele EDI (unul pe bandă)
 Scritti {0} file EDI{1} in {2}	S-au scris {0} fișiere EDI{1} în {2}
  di {0} operatori	 ale {0} operatori
+; tenuti i tuoi: {0}	; păstrate ale tale: {0}
 Testo	Text
 Esportazione non riuscita: {0}	Exportul nu a reușit: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Punctaj declarat ({0}): {1}   {2} QSO, puncte {3}, multiplicatori {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Fișier de diagnostic salvat: {0}
 File di diagnosi non creato: {0}	Fișier de diagnostic necreat: {0}
 Salva {0}	Salvează {0}
 Salvato {0}	Salvat {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Importă un log Cabrillo, ADIF sau EDI în concursul deschis
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	Importate {0} QSO ({1} deja prezente)
- e {0} QTC ({1} già presenti)	 și {0} QTC ({1} deja prezente)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC lăsate deoparte: acest concurs nu are
-Importazione non riuscita: {0}	Importul nu a reușit: {0}
 Importa macro N1MM (.mc)	Importă macro-uri N1MM (.mc)
 Macro N1MM	Macro-uri N1MM
 Macro non lette: {0}	Macro-uri necitite: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Recalculează
 Non riesco a calcolare le categorie di questo log.	Nu reușesc să calculez categoriile acestui log.
 Log	Log
-importazione di {0} QSO	importul a {0} QSO
+importazione di {0} QSO{1}	importul a {0} QSO{1}
+ e {0} QTC	 și {0} QTC
 inserimento di {0}	introducerea {0}
 modifica di {0}	modificarea {0}
 cancellazione di {0}	ștergerea {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	În afara benzilor admise
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: amplificatorul trece în standby și se transmite fără el (înainte de PTT programul așteaptă confirmarea). Niciodată comenzi în timpul emisiei.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Repune OPER la revenirea pe o bandă admisă (doar dacă programul l-a pus în STBY și fără alarme)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Avertizează când banda nu este a concursului deschis (doar avertisment)
+Pannello SPE Expert	Panou SPE Expert
+Pannello con comandi e strumenti dell'Expert	Panou cu comenzile și instrumentele Expert-ului
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Din meniul Setări › Panou SPE Expert sau cu clic dreapta pe starea amplificatorului, jos. Doar pentru SPE Expert.
 Rotore	Rotor
 Rotori d'antenna…	Rotoare de antenă…
 Rotori	Rotoare
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Legătura cu modulul VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (chat ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Doar pe acest computer (127.0.0.1:12071). Modulul VHF pornește doar dacă această casetă este activă.
 Ricevi decodifiche e QSO	Primește decodări și QSO-uri
+Da un altro PC	De pe alt PC
+Accetta anche WSJT-X che gira su un altro computer	Acceptă și WSJT-X care rulează pe alt calculator
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Oprit: contează doar programele de pe acest PC, iar QSO-urile altui post nu intră de două ori. Activează-l dacă WSJT-X-ul tău este pe alt PC decât acesta.
 Porta UDP	Port UDP
 Indirizzo multicast	Adresă multicast
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Opțional, ex. 224.0.0.1: aceeași se pune în WSJT-X (Setări › Reporting › UDP Server). Necesară dacă și JTAlert sau GridTracker primesc de la WSJT-X.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Descarc-o și instaleaz-o cân
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Niciodată în timpul concursului. Fără această bifă programul te anunță și întreabă ce să facă.
 Questa installazione	Această instalare
 Backup	Copie de rezervă
+Sfoglia…	Răsfoiește…
+Cartella per le copie di sicurezza del log	Dosar pentru copiile de siguranță ale logului
 Cartella di copia (anche cloud)	Dosar de copiere (și cloud)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Ex. dosarul OneDrive sau Dropbox, ori un stick USB. O copie la fiecare 10 QSO și la fiecare 10 minute, cu data și ora în nume: rămân ultimele 5 ale fiecărui log.
 Senza cartella	Fără dosar
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Fiecare QSO înregistrat merge și 
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Doar QSO-urile noi: corecturile și ștergerile făcute în YA-CONTEST nu ajung în QLog. Pentru logul întreg: Fișier › Trimite tot logul la QLog (sare peste QSO-urile deja prezente).
 Metodo	Metodă
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Bază de date: scrie direct în qlog.db (doar adăugări, niciodată modificări ale rândurilor QLog). Cu QLog deschis, QSO-urile noi apar în tabelul lui doar când QLog îl recitește (schimbare de filtru sau repornire): QLog nu observă singur ce scriu alte programe. UDP: mai sigur cu QLog deschis, QLog le înregistrează ca pe cele de la WSJT-X.
-Sfoglia…	Răsfoiește…
 qlog.db di QLog	qlog.db al QLog
 File qlog.db	Fișier qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Gol = cel implicit al QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Adresa postului principal
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Doar pentru cele secundare: IP-ul sau numele PC-ului principal (ex. 192.168.1.10).
 Porta TCP	Port TCP
 Parola segreta	Parolă secretă
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Aceeași pe toate posturile: cine nu o cunoaște nu poate trimite QSO-uri.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	O creează singur postul principal și o transmite PC-urilor pe care le accepți: nu trebuie scrisă. Se scrie manual doar pe PC-urile cu o versiune mai veche. Cine nu o știe nu poate trimite QSO-uri.
+PC di fiducia	PC-uri de încredere
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	PC-urile intrate deja în rețea: se recunosc după cheia lor. „Elimină” pe postul principal schimbă și parola: celelalte PC-uri de încredere o primesc singure pe cea nouă.
  Per {0} con la categoria «{1}»: {2}.	 Pentru {0} cu categoria „{1}”: {2}.
 Regole di trasmissione	Reguli de emisie
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automată = conform regulamentului concursului deschis și categoriei (multi-single, multi-two, multi-multi).{0} Celelalte opțiuni impun un regulament.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Elimină versiunea S&P
 In S&P il tasto torna a mandare il messaggio di RUN	În S&P tasta trimite din nou mesajul de RUN
 Sì (Invio)	Da (Enter)
 No (Esc)	Nu (Esc)
-Importa un file EDI	Importă un fișier EDI
-contest senza nome	concurs fără nume
-QSO nuovi: {0}   Già nel log: {1}	QSO-uri noi: {0}   Deja în log: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Deja în log = aceeași stație, aceeași bandă, la cel mult {0} minute. Cele din log nu se schimbă.{1}
- Righe ERROR lasciate fuori: {0}.	 Rânduri ERROR lăsate pe dinafară: {0}.
-Unisci {0} QSO	Unește {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	Importate {0} QSO din {1}. „Anulează ultima modificare” le elimină pe toate odată
+File EDI cambiato a mano	Fișier EDI modificat manual
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Acest fișier a fost modificat după ce l-a scris YA-CONTEST:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	„Păstrează-l pe al meu”: rămâne cum este, chiar dacă apoi corectezi logul. „Rescrie”: se reface din log, iar corecturile făcute manual în fișier se pierd.
+Tieni il mio	Păstrează-l pe al meu
+Riscrivi	Rescrie
 Log EDI per l'invio	Loguri EDI pentru trimitere
 Cambia cartella…	Schimbă dosarul…
 Cartella per i log EDI (uno per banda)	Dosar pentru logurile EDI (unul pe bandă)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Semnalări (clic = selectează QS
 Log EDI per l'invio — {0}	Loguri EDI pentru trimitere — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Niciun QSO în log: nu e nimic de trimis.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	S-au scris {0} fișiere EDI ale {1} operatori, fiecare cu indicativul lui, și câte un raport pentru fiecare: fiecare le trimite pe ale lui. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	S-au scris {0} fișiere EDI ({1}) și raportul {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	S-au scris {0} fișiere EDI{1} și raportul {2}. 
 Nessun problema trovato: pronti per l'invio.	Nicio problemă găsită: gata de trimis.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} erori și {1} avertismente de văzut înainte de trimitere.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nPăstrate ale tale, modificate manual: {0}. Verificarea se face pe log, nu pe acele fișiere. „Verifică din nou și rescrie” întreabă din nou.
 Scrittura in {0} non riuscita: {1}	Scrierea în {0} nu a reușit: {1}
 File di:	Fișierele lui:
 , 1 errore	, 1 eroare
@@ -1569,6 +1602,9 @@ Entro il	Până la
 {0} — {1} errori, {2} avvisi	{0} — {1} erori, {2} avertismente
 Tutte le bande	Toate benzile
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Clic: selectează QSO-ul în log (dublu clic pe log pentru a-l modifica)
+Errore imprevisto	Eroare neprevăzută
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Eroare neprevăzută: emisia a fost oprită, programul continuă.\n\n{0}\n\nDetaliile sunt în jurnalul de erori: Ajutor › Deschide dosarul de diagnostic.
+Errore imprevisto: {0}	Eroare neprevăzută: {0}
 Operatori, ognuno col suo nominativo — {0}	Operatori, fiecare cu indicativul lui — {0}
 Prima di cominciare in gruppo:\n{0}	Înainte de a începe în grup:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Fiecare operator are dublurile lui, punctele lui și fișierul lui EDI. Ce lași gol la Locator și Wați este ca la titularul logului.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Unde sunt auzit (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Clusterul nu este conectat: alege un nod cu spoturi RBN în Setări › Rețea.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Niciun skimmer nu te-a auzit în ultimele 15 minute. Cheamă CQ în CW sau RTTY și verifică dacă nodul trimite spoturile RBN.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerele care te aud în ultimele 15 minute și intensitatea mediană; barele reprezintă ultimele 3 ore. Un skimmer repetă același spot doar la circa 10 minute.
+Importa nel log aperto	Importă în logul deschis
+Nominativo: {0}	Indicativ: {0}
+non scritto nel file	nescris în fișier
+Date: {0}	Date: {0}
+QSO nuovi: {0}   Già nel log: {1}	QSO-uri noi: {0}   Deja în log: {1}
+QTC nuovi: {0}   Già nel log: {1}	QTC-uri noi: {0}   Deja în log: {1}
+Righe ERROR lasciate fuori: {0}.	Rânduri ERROR lăsate pe dinafară: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Intră în {0}. Mai întâi se face o copie a logului lângă original; după aceea, „Anulează ultima modificare” le elimină pe toate odată.
+Importa {0} QSO e {1} QTC	Importă {0} QSO și {1} QTC
+Importa {0} QSO	Importă {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Importă un log Cabrillo, ADIF sau EDI în concursul deschis
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Importate {0} QSO{1}. „Anulează ultima modificare” le elimină pe toate odată{2}
+; copia del log di prima: {0}	; copia logului dinainte: {0}
+Importazione non riuscita: {0}	Importul nu a reușit: {0}
 QSO incompleto — {0}	QSO incomplet — {0}
 Salvalo lo stesso (S)	Salvează-l oricum (S)
 Non salvarlo (N)	Nu-l salva (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Sunt {0} mesaje de verificat.
 Non chiedermelo più	Nu mă mai întreba
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Acest log nu are o copie de siguranță: alege un dosar pe un stick USB, în rețea sau în cloud
 Scegli la cartella…	Alege dosarul…
-Cartella per le copie di sicurezza del log	Dosar pentru copiile de siguranță ale logului
 Copie di sicurezza del log in {0}	Copii de siguranță ale logului în {0}
 paese sconosciuto	țară necunoscută
 {0} è di… (ora: {1})	{0} este din… (acum: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Operează {0}: {1} QSO, {2} puncte{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	În acest log indicativul este unul singur: operatorii se scriu în Datele și categoria acestui concurs
 Nominativo non corretto nei QSO già fatti: {0}	Indicativ necorectat în QSO-urile deja făcute: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} este deja un operator al grupului: titularul acestui log rămâne {1}. Ca să opereze el, folosește Operator
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Indicativ corectat pe alt post: {0}. Este valabil și aici
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO-uri ale lui {0}, care în acest log nu {1}: rămân ale lui. Completează locatorul și datele în Operatorii grupului
 è dichiarato	este declarat
 sono dichiarati	sunt declarați
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT neeliberat: verifică stația
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Programul a cerut revenirea la recepție, dar nu a primit confirmare și reîncearcă în fiecare secundă. Esc reîncearcă imediat
 lettura|{0}	citire|{0}
 Log già aperto	Log deja deschis
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Logul {0} este deja deschis în altă copie a YA-CONTEST, pe acest PC sau pe altul din rețea.\n\nAici se deschide doar pentru citire: îl poți privi și exporta, dar nu poți înregistra, modifica sau șterge QSO-uri. Astfel numerele de ordine nu se repetă și nu se pierde nimic.\n\nCa să scrii de aici, închide cealaltă copie și apasă „Recitește logul” în banda roșie de sus.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Logul {0} este deja deschis în altă copie a YA-CONTEST, pe acest PC sau pe altul din rețea.\n\nAici se deschide doar pentru citire: îl poți privi și exporta, dar nu poți înregistra, modifica sau șterge QSO-uri. Astfel numerele de ordine nu se repetă și nu se pierde nimic.\n\nCa să scrii de aici, închide cealaltă copie și apasă „Recitește logul” în banda roșie de sus.\n\nNici setările schimbate de aici nu se salvează.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	DOAR CITIRE: acest log este deschis în altă copie a YA-CONTEST, de aici nu se înregistrează și nu se modifică
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	DOAR CITIRE — acest log este deschis în altă copie a YA-CONTEST: aici nu se înregistrează și nu se modifică nimic
 Rileggi il log	Recitește logul
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frecvență schimbată: CQ automat opr
 Nessuna frequenza di CQ: la memorizza F1	Nicio frecvență de CQ: o memorează F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO cu {0} complet, dar neînregistrat: înregistrează-l sau repetă comanda pentru a-l abandona
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ CQ automat aproape de frecvența de apel {0}: mută-te cât de curând poți
+Pannello SPE Expert…	Panou SPE Expert…
 In attesa:	În așteptare:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Clic: în câmp acum · clic dreapta: scoate din așteptare
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Scrie indicativul de pus în așteptare, apoi Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Log din altă dată
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Logul deschis este {0}: {1} QSO, ultimul din {2}.{3}\n\nDacă acum este alt concurs, deschide un log nou cu Fișier › Concurs nou: altfel stațiile de atunci apar ca dubluri, iar numerele continuă.
  Una tappa nuova di {0} {1}.	 O etapă nouă din {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nSe poate opri în fereastra „Datele și categoria acestui concurs”, opțiunea „Concursuri pe etape”.
+⚠ Impostazioni non salvate: {0}	⚠ Setări nesalvate: {0}
+Impostazioni non lette	Setări necitite
+Nessun log aperto: riaprilo da File › Apri log	Niciun log deschis: redeschide-l din Fișier › Deschide log
+Il log di prima è tornato	Logul dinainte a reapărut
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Logul care nu se găsea există acum:\n{0}\n\nDacă nu îl deschizi acum, rămâne acolo: Fișier › Deschide log.
+Apri quel log	Deschide acel log
+Log non trovato	Log negăsit
+Il log dell'ultima volta non si trova:	Logul folosit ultima dată nu se găsește:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Poate că stick-ul USB, discul de rețea sau cloud-ul nu sunt încă pregătite. Până nu alegi, nu se deschide niciun log, iar acesta nu se uită.
+Ancora non si trova.	Tot nu se găsește.
+Riprova	Încearcă din nou
+Scegli il log	Alege logul
+Comincia un log nuovo	Începe un log nou
+Chiudere YA-CONTEST?	Închizi YA-CONTEST?
+Chiudi (C)	Închide (C)
+Resta (R)	Rămâi (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Ascunde benzile pe care acest post nu le folosește: {0} — schimbă
 Modulo VHF da solo nei contest VHF: {0} — cambia	Modulul VHF se deschide singur în concursurile VHF: {0} — schimbă
+Aggiungila	Adaug-o
 Nascondi	Ascunde
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minute fără QSO: între două QSO-uri pauza contează doar dacă atinge durata minimă din regulament. Ctrl+O: ore de activitate
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Regula categoriei tale: de când poți schimba banda și schimbările deja făcute în această oră de ceas. Ctrl+O: detalii
@@ -1926,7 +1995,8 @@ Molt./Bonus	Mult./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Filtrul de recepție al stației. Clic sau Ctrl+Shift+F: îngust / larg (lățimi în Setări › Stație, keyer și audio)
 Riduzione del rumore in SSB	Reducerea zgomotului în SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Ca să auzi sunetul curățat, ascultă în CĂȘTILE sau BOXELE CONECTATE LA PC (ieșirea aleasă în Setări › Stație, keyer și audio › Audio), nu la ieșirea audio a stației: difuzorul și mufa de căști ale stației dau în continuare sunetul original, cu tot zgomotul.\n\nDă mai încet volumul stației (sau scoate căștile din stație), ca să nu auzi ambele sunete împreună, decalate cu câteva zeci de milisecunde.\n\nRețeaua lucrează doar în SSB, AM și FM; în CW, RTTY și digitale sunetul trece neschimbat. Cu semnale foarte slabe (sub circa 5 dB raport semnal/zgomot) elimină și o parte din voce: redu amestecul sau oprește-o (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Clic: OPER/STBY · Ctrl+clic: resetarea alarmelor
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Clic: OPER/STBY · Ctrl+clic: resetarea alarmelor{0}
+ · tasto destro: pannello	 · clic dreapta: panou
 {0}: tolti i nominativi in attesa	{0}: indicativele în așteptare au fost eliminate
 Verifica del regolamento	Verificarea regulamentului
 Verifica non riuscita: {0}	Verificare nereușită: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Acest concurs nu are multiplicatori.
 {0}: nessuno ancora	{0}: încă niciunul
 {0}: {1} collegati	{0}: {1} lucrați
 Totale	Total
+Mostra	Arată
+Copia	Copiază
+Togli	Elimină
+Nessuno	Niciunul
 tutti	toți
 Postazione	Post
 Frequenza	Frecvență
@@ -2087,6 +2161,7 @@ Passa nominativo	Transmite indicativul
 Postazioni in rete	Posturi în rețea
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Trimite postului ales indicativul din câmp și frecvența: le găsește aici și în band map-ul lui
 Invia	Trimite
+A:	Către:
 Compare da sola quando arriva un messaggio	Apare singură când sosește un mesaj
 Multi-operatore spento (Impostazioni › Rete)	Multi-operator oprit (Setări › Rețea)
 Nessun'altra postazione collegata	Niciun alt post conectat
@@ -2106,6 +2181,7 @@ superate di {0}	depășite cu {0}
 senza pause finiscono alle {0} UTC	fără pauze se termină la {0} UTC
 bastano fino alla fine	ajung până la sfârșit
 Pausa in corso	Pauză în curs
+oltre le {0} pause ammesse	peste cele {0} pauze admise
 già valida	deja valabilă
 valida alle {0} UTC	valabilă la {0} UTC
 Pause valide	Pauze valabile
@@ -2425,7 +2501,6 @@ Barre	Bare
 Cumulato	Cumulat
 Confronta con	Compară cu
 Altro file…	Alt fișier…
-Togli	Elimină
 Obiettivo	Obiectiv
 Per banda	Pe bandă
 Per modo	Pe mod
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Antena s-a mișcat în acea parte?
 Bene: il rotore è a posto.	Bine: rotorul este în regulă.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Sensul este inversat: verifică firele motorului sau setarea controlerului, apoi refă proba. Până atunci nu-l comanda de la PC: ar putea intra în sectoarele interzise.
 STOP	STOP
+Rotore fermo	Rotor oprit
 YA-ROT su questo PC (UDP)	YA-ROT pe acest PC (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT server în rețea (rotctld)
 Stazione remota (IP-TRX-CTRL)	Stație la distanță (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	implicită
 rosso	roșu
+arancio	portocaliu
 giallo	galben
 verde	verde
+celeste	albastru deschis
+blu	albastru
 viola	violet
+rosa	roz
 solo se fuori dal fascio	doar dacă e în afara lobului
 Rotori d'antenna	Rotoare de antenă
 Opzioni	Opțiuni
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} din {1}…
 {0} rifiutati ({1})	{0} refuzate ({1})
 fermato: {0}, {1} non inviati	oprit: {0}, {1} netrimise
 blu notte	albastru de noapte
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nFișierul deteriorat a fost pus deoparte: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Fișierul setărilor este deteriorat și nu se poate citi. Am reluat setările de la ultima pornire reușită: dacă ai schimbat ceva după aceea, verifică din nou. Logurile nu au fost atinse.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Fișierul setărilor este deteriorat și nu se poate citi: se pornește din nou cu setările implicite. Logurile nu au fost atinse: le redeschizi din Fișier › Deschide log.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Alt program (antivirus, copie în cloud) ține ocupat fișierul setărilor: nu l-am citit și nu l-am atins. Deocamdată se folosesc setările de la ultima pornire reușită, iar ce schimbi nu se salvează. Închide YA-CONTEST și redeschide-l peste puțin timp.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Alt program (antivirus, copie în cloud) ține ocupat fișierul setărilor: nu l-am citit și nu l-am atins. Deocamdată se folosesc setările implicite, iar ce schimbi nu se salvează. Închide YA-CONTEST și redeschide-l peste puțin timp.
 Scambio	Schimb
 Mio call	Indicativul meu
 Suo call	Indicativul lui
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Totul este în regulă: poți începe.
 Resta una cosa da controllare.	A mai rămas un lucru de verificat.
 Restano {0} cose da controllare.	Au mai rămas {0} lucruri de verificat.
 Vai al passo	Du-te la pas
+ (saltato)	 (omis)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Aceleași opțiuni se schimbă oricând din meniul Setări. Acest ghid se redeschide din Ajutor › Opțiuni noi ale acestei versiuni.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Se poate lucra și dacă mai rămâne ceva: aceste setări se schimbă oricând din meniul Setări, iar acest ghid se redeschide din Ajutor › Verificare ghidată a setărilor.
 Per cominciare: File › Nuovo contest.	Pentru început: Fișier › Concurs nou.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Acordul ATU: după tastă, Expert-ul așteaptă purtătoarea stației
+Cambia	Schimbă
+Passa all'antenna successiva della banda	Trece la următoarea antenă a benzii
+Ingresso	Intrare
+Passa all'altro ingresso (1 o 2)	Trece la cealaltă intrare (1 sau 2)
+Bassa	Mică
+Media	Medie
+Alta	Mare
+Luce del display	Lumina afișajului
+Accesa	Pornită
+Spenta	Oprită
+Potenza d'uscita	Putere de ieșire
+ROS d'antenna	SWR la antenă
+ROS prima dell'ATU	SWR înainte de ATU
+Tensione	Tensiune
+Corrente	Curent
+Dissipatore sopra	Radiator sus
+Dissipatore sotto	Radiator jos
+Combinatore	Combinator
+Accendi…	Pornește…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Pornire de la PC cu cablul USB: niciodată încercată pe un amplificator real
+Spegni…	Oprește…
+Spegne l'amplificatore (chiede conferma)	Oprește amplificatorul (cere confirmare)
+Spegnere l'Expert?	Oprești Expert-ul?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Amplificatorul se oprește. Ca să-l repornești e nevoie de întrerupătorul lui sau de „Pornește…” cu cablul USB (niciodată încercat pe un amplificator real).
+Spegni	Oprește
+{0}: annullato	{0}: anulat
+{0}: fatto	{0}: gata
+Accendere l'Expert dal PC?	Pornești Expert-ul de la PC?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Pornirea de la PC nu a fost încercată niciodată de noi pe un amplificator real: secvența vine din notițele unui radioamator (M9XDT), care a văzut-o funcționând pe un 2K-FA.\n\n• Doar cu cablul USB între PC și amplificator: nu prin rețea, nu cu RS-232.\n• Nu cu vechiul Expert 1K-FA (tasta lui OFF poate să nu mai răspundă) și nu cu Taurus 1.0K.\n• Verifică dacă {0} este portul amplificatorului: pe portul unei stații același impuls o poate trece în emisie.\n• Impulsul pleacă o singură dată. Dacă amplificatorul nu răspunde, uită-te dacă s-a pornit înainte să încerci din nou.
+Accensione	Pornire
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · fără ATU
+amplificatore non collegato	amplificator neconectat
+amplificatore non avviato	conexiunea cu amplificatorul nu este pornită
+è già acceso	este deja pornit
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Deschide singur modulul VHF (chat ON4KST, avioane) în concursurile care folosesc una dintre aceste benzi de la 50 MHz în sus
 Va bene	E bine
 Bande di questa postazione	Benzile acestui post
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	fișierul descărcat nu corespunde (
 Estraggo il pacchetto…	Se extrage pachetul…
 nel pacchetto manca YA-CONTEST.app	în pachet lipsește YA-CONTEST.app
 un'altra installazione è in corso	altă instalare este în curs
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	mai întâi trebuie repusă versiunea dinainte: închide programul și pornește {0} din dosarul lui
 nel pacchetto manca {0}	din pachet lipsește {0}
 nome non ammesso nel pacchetto: {0}	nume nepermis în pachet: {0}
 il percorso della cartella del programma è troppo lungo	calea dosarului programului este prea lungă
 nella cartella è preparata un'altra versione	în dosar este pregătită altă versiune
 interrotto	întrerupt
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NU  rețea: {0}
 ESITO: aggiornamento riuscito	REZULTAT: actualizare reușită
 ESITO: aggiornamento non riuscito (codice {0})	REZULTAT: actualizare nereușită (cod {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	instalarea s-a întrerupt la jumătate, a revenit versiunea dinainte
 alcuni file sono della versione nuova e altri della vecchia	unele fișiere sunt din versiunea nouă, iar altele din cea veche
 hai rimesso la versione di prima	ai repus versiunea dinainte
+la versione nuova non si è aperta, è tornata quella di prima	versiunea nouă nu s-a deschis, a revenit cea dinainte
 il setup non è arrivato in fondo (codice {0})	setup-ul nu a ajuns până la capăt (cod {0})
 errore {0} del gestore dei pacchetti	eroarea {0} a managerului de pachete
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Schimbări de bandă{0},
  per trasmettitore	 pe emițător
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: cel mult {1} minute de la primul QSO, apoi {2} minute de pauză; un QSO în altă bandă încheie sesiunea
 Limiti provvisori: da confermare sul regolamento ufficiale	Limite provizorii: de confirmat în regulamentul oficial
-oltre le {0} pause ammesse	peste cele {0} pauze admise
 troppo corta (meno di {0} minuti)	prea scurtă (sub {0} minute)
 inizio	început
 prima del primo QSO	înaintea primului QSO
@@ -3131,10 +3253,13 @@ la riga	rândul
 le righe	rândurile
 con {0} restano {1} QTC su {2}	cu {0} mai rămân {1} QTC din {2}
 una stazione non scritta	o stație nescrisă
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Primit 1 rând{0}: îl salvez sau îl șterg?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Primite {0} rânduri{1}: le salvez sau le șterg?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Primit 1 rând din {0} de la {1}: îl salvez sau îl șterg?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Primite {0} rânduri din {1} de la {2}: le salvez sau le șterg?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Primit 1 rând de la {0}: îl salvez sau îl șterg?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Primite {0} rânduri de la {1}: le salvez sau le șterg?
 \nNessuna riga è completa: non c'è niente da salvare.	\nNiciun rând nu este complet: nu este nimic de salvat.
-\nSalvando, rest{0} fuori: {1}.	\nLăsate pe dinafară la salvare ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nDacă salvezi, rămâne pe dinafară: {0}.
+\nSalvando, restano fuori: {0}.	\nDacă salvezi, rămân pe dinafară: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nCa să le salvezi, scrie mai întâi stația în câmpul „Indicativ”.
 mie eccezioni	excepțiile mele
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	înregistrat în timp ce regula interzicea emisia: verifică schimbările de bandă
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO în timpul pauzei o
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Un singur operator: {0} QSO care alternează între două benzi în același minut, ca și cum s-ar transmite pe două benzi deodată (ex. {1}). Operatorul unic poate schimba banda când vrea, dar o singură bandă o dată.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Două benzi alternate în același minut: operatorul unic emite pe câte o singură bandă
 Regola dei {0} minuti	Regula celor {0} minute
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO pe altă bandă{2} înainte de {3} minute (ex. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: schimbare de bandă{1} prea devreme
  o di modo	 sau de mod
@@ -3223,6 +3349,9 @@ continente	continent
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	QSO-urile deja făcute au încă schimbul trimis dinainte:\n\n{0}\n\nProgramul nu le-a schimbat. Dacă ai transmis într-adevăr datele dinainte, sunt bune așa: logul trebuie să spună ce ai trimis. Dacă însă era greșit doar în program, corectează-le cu dublu clic pe QSO în log, câmpul „Schimb trimis”.
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot netrimis: ultimul QSO ({0}) nu este din ultimele {1} minute. Scrie indicativul în câmp
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot netrimis: frecvența QSO-ului cu {0} nu este în log
+Stai trasmettendo: il messaggio si interrompe.	Ești în emisie: mesajul se întrerupe.
+Il QSO con {0} non è ancora nel log: si perde.	QSO-ul cu {0} nu este încă în log: se pierde.
+La gara è in corso.	Concursul este în desfășurare.
 fermato con Esc prima di partire	oprit cu Esc înainte de a pleca
 la trasmissione non è partita	emisia nu a pornit
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} neînregistrat, mesajul nu a plecat: {1} — Ctrl+Enter înregistrează oricum
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	dosarul nu răspunde
 La copia di sicurezza del log funziona di nuovo ({0})	Copia de siguranță a logului funcționează din nou ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Copia de siguranță a logului în {0} NU reușește: {1}. Logul deschis nu este afectat.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	În fișier: {0}, care în acest log nu {1}. Intră ca ale altui operator, cu dublurile lui, punctele lui și fișierul lui EDI. Apoi completează locatorul și datele în Operatorii grupului.
+{0} QSO di {1}	{0} QSO ale lui {1}
+c'è	există
+ci sono	există
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC rămân pe dinafară: acest concurs nu are QTC-uri.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} deja deschis de altă copie
 blocco non creato: {0}	blocare necreată: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) lipsă: este {0} {1} {2} km
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	ODX declarat {0} {1} {2} km, recalculat {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Rânduri ERROR (0 puncte, rămân ora și numărul trimis): {0}, dintre care {1} marcate „Nu număra” de tine.
 {0} errori, {1} avvisi.	{0} erori, {1} avertismente.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} după cele {1} ore de concurs: {2} în fișier cu 0 puncte, punctajul declarat este cel al celor {3} ore. {4}
 1 QSO fatto	1 QSO făcut
 {0} QSO fatti	{0} QSO făcute
 resta	rămâne
 restano	rămân
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} după cele {1} ore de concurs: {2} în fișier cu 0 puncte, punctajul declarat este cel al celor {3} ore.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} după cele {1} ore de concurs: {2} în fișier cu 0 puncte, punctajul declarat este cel al celor {3} ore. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Regulamentul nu spune cum se declară punctajul când secțiunea reunește mai multe benzi: în fișier este suma punctelor acestei benzi, multiplicatorii îi pune organizatorul.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Punctele acestei benzi depind și de QSO-urile de pe celelalte: punctajul declarat este suma punctelor.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} făcut QSO-uri pe această bandă, dar nu {2} printre operatorii fișierului
-hanno	au
-è	este
-sono	sunt
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} în listă, dar fără QSO-uri pe această bandă
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: a făcut QSO-uri pe această bandă, dar nu este printre operatorii din fișier
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: au făcut QSO-uri pe această bandă, dar nu sunt printre operatorii din fișier
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: este în listă, dar fără QSO-uri pe această bandă
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: sunt în listă, dar fără QSO-uri pe această bandă
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: baza de date {0} nu există. Pornește QLog cel puțin o dată sau alege fișierul qlog.db în Setări › Rețea › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: nu pot deschide {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} nu este o bază de date SQLite care poate fi citită ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Lipsește pe
 Paesi DXCC	Țări DXCC
 Quadrati	Pătrate
 Percorsi	Trasee
+Mercatore	Mercator
 Azimutale dalla stazione	Azimutală din stație
 Proiezione	Proiecție
 Vista iniziale	Vedere inițială
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Multi-operator
 Singolo operatore	Un singur operator
 fonia	fonie
+digitale	digital
 Banda non indicata	Bandă neindicată
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} transmite pe {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: emițătorul TX{0} nu este admis (doar TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: un sin
 {0} QSO dal {1} al {2}	{0} QSO din {1} până în {2}
 il nominativo è diverso ({0} qui, {1} là)	indicativul este diferit ({0} aici, {1} acolo)
 i QSO non sono delle stesse ore	QSO-urile nu sunt din aceleași ore
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	ceasurile celor două PC-uri nu se potrivesc ({0} UTC aici, {1} UTC acolo): potrivește-l pe cel greșit
+la parola segreta della rete qui non è quella giusta	parola secretă a rețelei de aici nu este cea corectă
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	postul principal nu are parola secretă: scrie-o și acolo (Setări › Rețea) sau șterge-o aici
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	postul principal închide conexiunea fără să spună de ce (are o versiune veche): de obicei parola secretă este diferită sau ceasul unuia dintre cele două PC-uri este greșit
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	e nevoie de parola secretă a rețelei: actualizează YA-CONTEST pe acest PC și cere să intri sau scrie parola în Setări › Rețea
+il nome {0} è già usato dalla postazione principale: {1}	numele {0} este deja folosit de postul principal: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Concurs diferit: masterul este pe {0}, {1} pe {2}
+Versione del protocollo diversa ({0} invece di {1})	Versiune diferită a protocolului ({0} în loc de {1})
+il nome {0} è già usato da un altro PC collegato: {1}	numele {0} este deja folosit de alt PC conectat: {1}
+Rifiutata la connessione di {0}: {1}	Conexiunea de la {0} a fost refuzată: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	pe postul principal tocmai s-a spus nu: încearcă din nou peste vreo două minute
+ci sono già altri PC che aspettano di entrare: riprova fra poco	alte PC-uri așteaptă deja să intre: încearcă din nou peste puțin timp
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	pe postul principal nimeni nu a răspuns la cererea de intrare
+sulla postazione principale hanno detto di no	pe postul principal s-a spus nu
+la chiave di questo PC non è stata dimostrata	cheia acestui PC nu a fost dovedită
+{0} ha ricevuto la parola della rete	{0} a primit parola rețelei
+la postazione principale non ha dimostrato la sua chiave	postul principal nu și-a dovedit cheia
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} are o cheie diferită de cea dinainte: dacă a fost reinstalat sau are o versiune mai veche, confirmă-l
+{0} deve accettare questo PC	{0} trebuie să accepte acest PC
+Chiesto di entrare nella rete di {0}: codice {1}	S-a cerut intrarea în rețeaua lui {0}: cod {1}
 Non attivo	Inactiv
 Master in ascolto sulla porta {0}	Masterul ascultă pe portul {0}
 Indirizzo del master non impostato	Adresa masterului nu este setată
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: masterul nu poate fi contactat
 Interlock non attivo: master non raggiungibile	Interlock inactiv: masterul nu poate fi contactat
 Connessione rifiutata: {0}	Conexiune refuzată: {0}
 hello mancante	lipsește hello
-il nome {0} è già usato dalla postazione principale: {1}	numele {0} este deja folosit de postul principal: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Concurs diferit: masterul este pe {0}, {1} pe {2}
-Versione del protocollo diversa ({0} invece di {1})	Versiune diferită a protocolului ({0} în loc de {1})
-il nome {0} è già usato da un altro PC collegato: {1}	numele {0} este deja folosit de alt PC conectat: {1}
-Rifiutata la connessione di {0}: {1}	Conexiunea de la {0} a fost refuzată: {1}
 {0} collegato{1}	{0} conectat{1}
 {0} scollegato	{0} deconectat
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	schimbă-l în Setări › Rețea › Numele postului (diferit pe fiecare PC)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, dar cu o versiune veche care nu face schimb de QTC-uri: actualizeaz-o
 Connessione al master {0}:{1}...	Conectare la masterul {0}:{1}...
 Master non raggiungibile: {0}	Masterul nu poate fi contactat: {0}
+Collegamento rifiutato: {0}	Conexiune refuzată: {0}
 {0} fra {1} s	{0} peste {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Conexiune refuzată: {0}. O nouă încercare
 Riconnessione	Reconectare
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	schimbări epuizate: liberă la {0}
 {0} libera alle {1}	{0} liberă la {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log neconfigurat (e-mail, parolă, indicativ, cheie API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log a refuzat accesul: {0} — trimiteri oprite, verifică e-mailul, parola, indicativul și cheia API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log nu acceptă QSO-ul cu {0}: {1}. Celelalte pleacă în continuare
 Non connesso	Neconectat
 Connessione a {0}:{1}...	Conectare la {0}:{1}...
+{0} non risponde	{0} nu răspunde
 Connesso a {0}:{1}	Conectat la {0}:{1}
 Connessione chiusa dal server	Conexiune închisă de server
+{0} non manda più niente da {1} minuti: mi ricollego	{0} nu mai trimite nimic de {1} minute: mă reconectez
 Errore: {0}	Eroare: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked acum | pse sked {FREQ} {MODE} now?\nSked peste 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTe chem | calling you now {FREQ} {MODE}\nCheamă tu | ok, you call first\nAșteaptă | QRX 5 min pse\nNu te aud | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nMulțumesc | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Alege mai întâi o stație din lista de utilizatori
@@ -4055,7 +4211,9 @@ avvio	pornire
 servizio	service
 accordo ATU	acord ATU
 menu impostazioni	meniul de setări
+spegnimento	oprire în curs
 trama ACOM troppo lunga	cadru ACOM prea lung
+cambio banda non riuscito{0}	schimbarea benzii nu a reușit{0}
 riavvio del watchdog	repornire de la watchdog
 corrente dei finali troppo alta	curentul finalilor prea mare
 temperatura troppo alta (si azzera raffreddandosi)	temperatură prea mare (se resetează la răcire)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	excitație excesivă la intrare
 temperatura eccessiva	temperatură excesivă
 avviso sconosciuto '{0}'	avertisment necunoscut '{0}'
 allarme sconosciuto '{0}'	alarmă necunoscută '{0}'
-livello di potenza: L, M o H	nivel de putere: L, M sau H
-l'Expert non è passato al livello {0}	Expert nu a trecut la nivelul {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert nu are o comandă pentru ștergerea alarmelor
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert nu răspunde (oprit, port sau cablu greșit, KTerm deschis?)
 RX somma di controllo errata, scartato	RX sumă de control greșită, eliminat
 nessun ACK per il tasto 0x{0}	niciun ACK pentru tasta 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert nu mai răspunde ({1} cereri fără răspuns)
 banda non gestita dall'Expert: {0}	bandă nesuportată de Expert: {0}
+cambio banda superato da un altro comando	schimbarea benzii înlocuită de altă comandă
+cambio banda fermato dalla trasmissione	schimbarea benzii oprită de emisie
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert-ul nu a trecut pe {0} m (banda poate nu este activată sau este comandată de CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert nu a trecut pe {0} m (bandă poate neactivată sau comandată prin CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	pe Taurus 1.0K această comandă nu este confirmată: folosește panoul amplificatorului
+solo in ricezione	doar la recepție
+TUNE solo in STBY	TUNE doar în STBY
+l'Expert non risponde: comando non mandato	Expert-ul nu răspunde: comandă netrimisă
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Nu repet: uită-te la afișajul lui
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert-ul a primit tasta, dar starea nu s-a schimbat
+l'Expert non ha confermato il tasto	Expert-ul nu a confirmat tasta
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert-ul nu a confirmat tasta. Nu o repet: uită-te la afișajul lui
+livello di potenza: L, M o H	nivel de putere: L, M sau H
+l'Expert non è passato al livello {0}	Expert nu a trecut la nivelul {0}
+Luce del display: l'Expert non ha confermato il tasto	Lumina afișajului: Expert-ul nu a confirmat tasta
+serve il cavo USB: per rete non si può accendere	e nevoie de cablul USB: prin rețea nu se poate porni
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K nu se pornește din program
+la porta è usata anche da un'altra funzione del programma	portul este folosit și de altă funcție a programului
+accensione già in corso	pornire deja în curs
+l'Expert risponde già: è acceso	Expert-ul răspunde deja: este pornit
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	pornire: DTR sus, jos, RTS sus {0} ms, DTR sus cu RTS jos
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impuls trimis, dar Expert-ul nu răspunde: uită-te dacă s-a pornit. Nu îl repet singur
 {0}: apertura	{0}: deschidere
 {0}: lettura parametri	{0}: citirea parametrilor
 {0}: attivazione ricezione	{0}: activarea recepției
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	conectat la {0} pe {1}
 {0}: scopio in rete non ancora disponibile	{0}: spectrul prin rețea nu este încă disponibil
 scopio di {0} (CI-V {1}h) sul flusso di rete	spectrul {0} (CI-V {1}h) pe fluxul de rețea
 collegamento perso (nessuna risposta da {0} da {1} s)	conexiune pierdută (niciun răspuns de la {0} de {1} s)
-{0} non risponde	{0} nu răspunde
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; nouă încercare în curând
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: neconectat, {0} byți eliminați
 solo ricezione	doar recepție
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	pe stație spectrul tr
 sulla radio lo spettro dev'essere acceso	pe stație spectrul trebuie să fie pornit
 ; servono 115200 baud)	; sunt necesari 115200 baud)
 scegli DTR o RTS per il CW	alege DTR sau RTS pentru CW
+{0} non è aperta	{0} nu este deschis
 questa radio o questa versione di Hamlib non inviano CW via CAT	această stație sau această versiune Hamlib nu trimite CW prin CAT
 scegli DTR o RTS per l'FSK	alege DTR sau RTS pentru FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	1,5 biți de stop nesuportați de acest port: se folosesc 2 biți de stop
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} nu există: număr de port greșit sau cablu deconectat
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: adaptorul nu acceptă {1} baud pe 5 biți ({2}). Folosește FSK pe DTR/RTS sau un adaptor FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} este deja folosit de alt program sau lipsește permisiunea (grupul dialout în Linux)
 {0}: apertura non riuscita	{0}: deschidere nereușită
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	pentru PTT pe DTR/RTS e nevoie de port
 per il PTT via CAT serve la radio	pentru PTT prin CAT e nevoie de stație
 PTT su {0} di {1}	PTT pe {0} al {1}
 radio non collegata	stație neconectată
-{0} non è aperta	{0} nu este deschis
 la radio non ha risposto al comando	stația nu a răspuns la comandă
+il programma non risponde e stava trasmettendo	programul nu răspunde și era în emisie
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	programul s-a închis pe neașteptate sau a fost închis forțat în timpul emisiei
+il programma risponde di nuovo	programul răspunde din nou
+{0}: ricezione	{0}: recepție
+{0}: rinuncio	{0}: renunț
+la radio non risponde	stația nu răspunde
 WinKeyer {0} su {1}	WinKeyer {0} pe {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer nu răspunde pe {0} (verifică portul, cablul și alimentarea; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer de pe {0} nu a răspuns la deschidere (host open)
 WinKeyer non pronto	WinKeyer nu este gata
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: permisiune refuzată. În Linux adaugă utilizatorul în grupul dialout (sudo usermod -aG dialout $USER) și autentifică-te din nou; sau portul este folosit de alt program
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} este deja folosit de alt program (alt logger, Omni-Rig, WSJT-X, fldigi…): închide-l sau lasă portul pentru YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} nu există: număr de port greșit sau cablu deconectat
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: setări nesuportate de adaptor ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} nu răspunde (adresă sau port greșite, aparat oprit sau port TCP inactiv)
 {0}: collegamento chiuso dall'altra parte	{0}: conexiune închisă de cealaltă parte
@@ -4408,6 +4590,7 @@ porta non indicata	port neindicat
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} este deja deschis la {1} de altă funcție a YA-CONTEST: pentru a-l folosi și aici trebuie aceleași setări (acum {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: acest port nu are liniile DTR/RTS (conexiune de rețea)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: linia {1} este deja folosită pentru {2}, nu se poate folosi și pentru {3}
+porta caduta	port căzut
 {0}: scrittura non riuscita ({1})	{0}: scriere nereușită ({1})
 {0}: lettura non riuscita ({1})	{0}: citire nereușită ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	cu portul partajat, PTT-ul Hamlib trebuie să fie RIG sau NONE: DTR și RTS sunt comandate de YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: „{0}” neexecutat (RPRT {1}
 rigctld: frequenza non leggibile	rigctld: frecvența nu poate fi citită
 nessuna risposta	niciun răspuns
 il controllore non accetta la velocità: rampa non usata	controlerul nu acceptă viteza: rampa nu este folosită
+{0}: porta persa	{0}: port pierdut
 il controllore GS-232 non risponde	controlerul GS-232 nu răspunde
 risposta GS-232 non valida: {0}	răspuns GS-232 nevalid: {0}
 il controllore SPID non risponde	controlerul SPID nu răspunde
 il controllore EasyComm non risponde	controlerul EasyComm nu răspunde
 risposta EasyComm non valida: {0}	răspuns EasyComm nevalid: {0}
+EasyComm I non ha il comando di STOP	EasyComm I nu are comanda STOP
 il controllore Prosistel segnala un errore{0}	controlerul Prosistel semnalează o eroare{0}
  (codice {0})	 (cod {0})
 Prosistel su {0}	Prosistel pe {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld nu răspunde pe {0}:{1}
 rotctld ha chiuso il collegamento	rotctld a închis conexiunea
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	port UDP {0} ocupat: poziția rotorului nu va fi citită ({1})
 invio UDP al programma dei rotori non riuscito: {0}	trimiterea UDP către programul de rotoare nu a reușit: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: comanda nu a ieșit în 2 secunde
 RX nessuna risposta in {0} ms	RX niciun răspuns în {0} ms
 RX (senza terminatore) {0}	RX (fără terminator) {0}
 RX incompleta	RX incomplet
 {0}° è fuori dalla corsa	{0}° este în afara cursei
 {0}° è dentro un settore vietato{1}	{0}° este într-un sector interzis{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	ca să ajungă la {0}° antena ar trebui să treacă printr-un sector interzis{1}
+STOP non arrivato: {0}	STOP nu a ajuns: {0}
+il controllore non risponde	controlerul nu răspunde
+gira ancora dopo lo STOP	încă se rotește după STOP
 porta AUX 0…9	port AUX 0…9
 valore AUX 0…255	valoare AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP comandă stația 1 sau stația 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	doar TIFF clasic (nu BigTIFF)
 atteso float32	se aștepta float32
 georeferenziazione assente	lipsește georeferențierea
+immagine del terreno incompleta	imagine a terenului incompletă
 compressione non gestita: {0}	compresie nesuportată: {0}
 DEM: scarico {0}	DEM: descarc {0}
 DEM pronto	DEM gata
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} zone nedescărcate, reîncerc peste câteva minute
+scaricamento interrotto	descărcare întreruptă
+la linea non risponde	linia nu răspunde
+Sicuro? Cancella {0}	Sigur? Șterge {0}
+Svuota ({0})	Golește ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Elimină de pe disc terenul Copernicus descărcat. Cu descărcarea activată, zonele necesare se descarcă din nou.
 ON4KST: collegato	ON4KST: conectat
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: deconectat, nouă încercare peste {0} s
 Bande WARC	Benzi WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	acces refuzat
 password errata	parolă greșită
 ON4KST: accesso come {0}	ON4KST: autentificare ca {0}
 ON4KST: password errata	ON4KST: parolă greșită
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Există deja un modul VHF deschis cu aceste setări: folosește-l pe acela. Dacă nu îl vezi, caută-l printre ferestrele deschise sau închide-l, apoi încearcă din nou.
 YA-CONTEST non è avviato	YA-CONTEST nu este pornit
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Modulul VHF lucrează împreună cu programul principal: ia de acolo logul, banda și stația pe care o cauți. Pornește mai întâi YA-CONTEST (cu „Legătura cu modulul VHF” activă în setările de rețea), apoi deschide din nou acest modul.
 Sked (dalla chat ON4KST e a mano)	Sked-uri (din chatul ON4KST și manuale)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	deja lucrată pe această bandă
 da collegare	de lucrat
  · quadrato nuovo	 · pătrat nou
 Quadrati nuovi in questa direzione ({0}): {1}	Pătrate noi în această direcție ({0}): {1}
+Mappa tropo	Hartă tropo
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Prognoză tropo colorată din modelul GFS și căutarea ducturilor spre țările vecine, într-o fereastră separată
+Manca il locatore della stazione in YA-CONTEST	Lipsește locatorul stației în YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — date insuficiente pentru căutarea ducturilor
+Scaricamento dei dati tropo spento nelle impostazioni	Descărcarea datelor tropo este oprită în setări
+Verifica annullata	Verificare anulată
+Verifica dei condotti non riuscita: {0}	Verificarea ducturilor nu a reușit: {0}
+Verifica di nuovo	Verifică din nou
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — hartă tropo (prognoză GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Reface calculul ducturilor; datele încă valabile nu se descarcă din nou
+debole	slab
+discreto	moderat
+buono	bun
+forte	puternic
+molto forte	foarte puternic
+condotto probabile	duct probabil
+condotto possibile	duct posibil
+Cerco i condotti…	Caut ducturile…
+Nessuna verifica dei condotti	Nicio verificare a ducturilor
+Gira a {0}°	Rotește la {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Ducturi verificate la {0} UTC, următoarele {1} ore · GFS de la {2} UTC ({3}) · antenă la {4} m deasupra mării{5}
+ (suolo del modello)	 (solul din model)
+ · senza climatologia ITU-R P.453	 · fără climatologia ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Prognoză pe celule de circa 100 km: spune unde să încerci, nu garantează legătura.
 Calcola	Calculează
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Curenți meteorici: {0}. Maximul este calculat din longitudinea solară; orele și partea radiantului cu un model simplificat (radiant deasupra orizontului, mai bine la înălțime medie și lateral față de traseu).
 Corrispondente:	Corespondent:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Luna din {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	din {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler al propriului ecou {0} Hz
 con {0} {1} Hz	cu {0} {1} Hz
-Mostra	Arată
 ultimi QSO	ultimele QSO-uri
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	După fiecare QSO apar aici benzile superioare ale concursului cu acea stație.
 Invia in chat e crea gli sked	Trimite în chat și creează sked-urile
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Următoarea direcție: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} în chat sau pe cluster, alte {1} cunoscute{2}
  · {0}° di rotazione	 · {0}° de rotire
  · nessun rotore: gira a mano	 · niciun rotor: rotește manual
-Gira a {0}°	Rotește la {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} de lucrat · {1} km
 nessuno adesso · {0} note	nimeni acum · {0} cunoscute
@@ -4776,7 +4995,10 @@ Puntamento	Orientare
 Nel fascio	În lob
 Multibanda	Multibandă
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Și stațiile din bazele de date de locatoare (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Descarcă hărțile tropo Hepburn și F5LEN (la fiecare 6 ore, ca LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Descarcă datele tropo: profiluri GFS și hărți Hepburn și F5LEN (cel mult la fiecare 6 ore)
+Pulsante «Mappa tropo» in alto nella finestra	Butonul „Hartă tropo” în partea de sus a ferestrei
+Aprendo la mappa tropo cerca da solo i condotti	La deschiderea hărții tropo caută singur ducturile
+vuoto = dal terreno scaricato o dal modello	gol = din terenul descărcat sau din model
 Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NV
 Hepburn Europa E	Hepburn Europa E
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Distanță maximă (km)
 Strumenti VHF: previsione tropo	Instrumente VHF: prognoză tropo
 Indice	Indice
+Quota del terreno (m sul mare)	Altitudinea terenului (m deasupra mării)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Hărțile sunt de William Hepburn (dxinfocentre.com) și de F5LEN (tropo.f5len.org); motorul care le citește este cel din LIVETROPOVHF de IC8TEM. Dacă indici dosarul unui LIVETROPOVHF instalat și acolo există hărți recente, modulul le folosește pe acelea fără să descarce nimic.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	„proprie (GFS)” este prognoza proprie a LIVETROPOVHF, calculată aici din profilurile modelului GFS: dacă o alegi, modulul descarcă de pe NOMADS (NOAA) circa 1000 km în jurul pătratului tău de 4 caractere, la fiecare rulare nouă a modelului (4 pe zi, cam un minut și jumătate).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	„proprie (GFS)” este prognoza proprie a LIVETROPOVHF, calculată aici din profilurile modelului GFS. Servește și la harta tropo și la căutarea ducturilor. Modulul descarcă de pe NOMADS (NOAA) profilurile pe circa 1000 km în jurul pătratului tău de 4 caractere, la fiecare rulare nouă a modelului (4 pe zi, cam un minut și jumătate).
 Strumenti VHF: multibanda	Instrumente VHF: multibandă
 Messaggio di QSY	Mesaj de QSY
 Frequenze di QSY	Frecvențe de QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked peste (minute)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	În mesaj: {freq} = frecvența în MHz, {call} = indicativ, {band} = bandă.
 Strumenti VHF: EME	Instrumente VHF: EME
 Elevazione minima Luna (°)	Elevația minimă a Lunii (°)
+probabile	probabil
+possibile	posibil
+dati insufficienti	date insuficiente
+mancano i profili del modello in quella zona	lipsesc profilurile modelului în acea zonă
+nessuno strato che faccia da condotto	niciun strat care să formeze un duct
+il condotto si ferma troppo presto	ductul se oprește prea devreme
+il condotto è troppo lontano dalla quota dell'antenna	ductul este prea departe de înălțimea antenei
+il condotto copre solo una parte della tratta	ductul acoperă doar o parte din traseu
+antenna fuori dal condotto: il segnale entra a fatica	antena în afara ductului: semnalul intră cu greu
+il corrispondente resta fuori dal condotto	corespondentul rămâne în afara ductului
+vento, mare caldo o temporali possono romperlo	vântul, marea caldă sau furtunile îl pot destrăma
+strato sottile per questa banda	strat subțire pentru această bandă
+strato stimato senza la climatologia ITU-R P.453	strat estimat fără climatologia ITU-R P.453
+dati insufficienti: {0}	date insuficiente: {0}
+nessun condotto a {0} MHz: {1}	niciun duct la {0} MHz: {1}
+l'antenna è dentro	antena este înăuntru
+l'antenna è sotto di {0} m	antena este cu {0} m dedesubt
+l'antenna è sopra di {0} m	antena este cu {0} m deasupra
+condotto {0} fra {1} sul mare · {2} · {3}	duct {0} între {1} deasupra mării · {2} · {3}
+Zona della stazione: {0}	Zona stației: {0}
 risposta troppo grande	răspuns prea mare
 NOMADS: risposta {0}, attendo 30 s	NOMADS: răspuns {0}, aștept 30 s
 NOMADS non risponde	NOMADS nu răspunde
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	datele primite nu conțin profilur
 Previsione propria: interrotta	Prognoza proprie: întreruptă
 Previsione propria non riuscita: {0}	Prognoza proprie nu a reușit: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Prognoza proprie: GFS de la {0} UTC de pe {1}, {2} puncte, calculată la {3} UTC
+griglia salvata rovinata	grilă salvată deteriorată
 Indice tropo: nessun dato	Indice tropo: nicio dată
 taratura assente	lipsește calibrarea
+{0} {1}: nessuna mappa in elenco	{0} {1}: nicio hartă în listă
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} hărți citite
-Indice tropo: {0} mappe scaricate alle {1} UTC	Indice tropo: {0} hărți descărcate la {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Indice tropo: {0} hărți descărcate la {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} păstrate dinainte (descărcare incompletă)
 Indice tropo: nessuna mappa letta{0}	Indice tropo: nicio hartă citită{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indice tropo: {0} hărți (descărcate la {1} UTC)
 Indice tropo salvato non leggibile: {0}	Indicele tropo salvat nu poate fi citit: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indice tropo: {0} hărți (descărcate la {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Indice tropo: {0} hărți din LIVETROPOVHF (descărcate la {1} UTC)
 Italia	Italia
 Sardegna	Sardinia
@@ -4861,8 +5107,6 @@ Libia	Libia
 nessun dato	nicio dată
 normale	normal
 miglioramento	îmbunătățire
-forte	puternic
-molto forte	foarte puternic
 condotto	duct
 cornice non trovata	cadru negăsit
 estremi lat/lon della regione da inserire	limitele lat/lon ale regiunii trebuie introduse
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Închide panadapterul
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Sursă schimbată în YA-CONTEST: redeschid panadapterul…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST nu răspunde la cererea pentru SDR (versiune veche a programului principal?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapterul este într-o fereastră separată (închide-o pentru a-l readuce aici).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Legătura cu YA-CONTEST s-a întrerupt: apasă „Deschide panadapterul” ca să-l redeschizi aici
 Impostazioni del modulo VHF	Setările modulului VHF
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stațiile care scriu o frecvență apar pe panadapter; cele deja lucrate se mută în band map. Oprit: textul din chat nu mută nimic.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (ca NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Avioane: alte surse
 Chiave airplanes.live	Cheie airplanes.live
 Richiesta ogni (s)	Cerere la fiecare (s)
 Calcolo interno	Calcul intern
+Terreno sul disco	Teren pe disc
 Fattore k	Factor k
 Corridoio (km)	Coridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Teren: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Pune în câmp (YA-CONTEST)
 Testo AS in chat	Text AS în chat
 Mostra in AirScout	Arată în AirScout
 Scollega ON4KST	Deconectează ON4KST
+Collegamento con YA-CONTEST ripreso	Legătura cu YA-CONTEST a fost reluată
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST s-a închis (sau nu răspunde): modulul VHF se închide.
 ON4KST: scollegato	ON4KST: deconectat
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: introdu indicativul și parola în Setări
@@ -5150,3 +5397,4 @@ Anno	An
 Classe	Clasă
 Stazione bonus	Stație bonus
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	codul secției ARI, 3 caractere (ex. T01)

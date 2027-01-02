@@ -85,9 +85,10 @@ def dmg(iso, out):
         csum = lambda v: struct.pack(">III", 2, 32, v) + bytes(124)
         mish = struct.pack(">4sIQQQII", b"mish", 1, 0, sectors, 0, RUN + 8, 0) + bytes(24) + csum(crc_raw) \
             + struct.pack(">I", len(runs)) + b"".join(runs)
+        # la prima partizione deve avere il numero -1, come nei .dmg fatti da hdiutil: con 0 macOS risponde «Bad file descriptor»
         xml = plistlib.dumps({"resource-fork": {"blkx": [{
-            "Attributes": "0x0050", "CFName": "whole disk (unknown partition : 0)", "Data": mish, "ID": "0",
-            "Name": "whole disk (unknown partition : 0)"}], "plst": [{
+            "Attributes": "0x0050", "CFName": "YA-CONTEST (Apple_ISO : 0)", "Data": mish, "ID": "-1",
+            "Name": "YA-CONTEST (Apple_ISO : 0)"}], "plst": [{
                 "Attributes": "0x0050", "Data": bytes(1032), "ID": "0", "Name": ""}]}})
         o.write(xml)
         master = zlib.crc32(struct.pack(">I", crc_raw))
@@ -103,7 +104,9 @@ def prova(path, iso=None):
     assert k[:4] == b"koly"
     fork = struct.unpack(">Q", k[32:40])[0]
     xo, xl = struct.unpack(">QQ", k[216:232])
-    m = plistlib.loads(b[xo:xo + xl])["resource-fork"]["blkx"][0]["Data"]
+    blkx = plistlib.loads(b[xo:xo + xl])["resource-fork"]["blkx"][0]
+    assert blkx["ID"] == "-1", "numero della prima partizione: macOS non aprirebbe il .dmg"
+    m = blkx["Data"]
     sectors, n = struct.unpack(">Q", m[16:24])[0], struct.unpack(">I", m[200:204])[0]
     raw = bytearray()
     for i in range(n):

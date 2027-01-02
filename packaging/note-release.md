@@ -54,6 +54,8 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. Lo stesso vale per IC-9700, rotori, transverter, amplificatori e guardiano della trasmissione.
 
+**Mac**: il file .dmg ora si apre; quello della 0.9.5 dava un errore.
+
 **Chi usa .rpm, Arch o Slackware**: l'aggiornamento automatico vale dalla versione successiva a questa.
 
 **Windows, cartella con un accento nel percorso** (per esempio l'utente «Nicolò»): fino alla 0.9.5 l'aggiornamento automatico non si installava. Scarica questa versione a mano; le successive arrivano da sole.

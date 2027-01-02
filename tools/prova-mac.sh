@@ -14,7 +14,7 @@ err() {
 }
 aperta() { pgrep -f "$app/Contents/.*YA-CONTEST" > /dev/null; }
 
-hdiutil attach "$1" -nobrowse -readonly -quiet -mountpoint "$t/disco" || err "il .dmg non si apre"
+hdiutil attach "$1" -nobrowse -readonly -mountpoint "$t/disco" > "$t/log" 2>&1 || { cat "$t/log"; err "il .dmg non si apre: $(tail -1 "$t/log")"; }
 cp -R "$t/disco/YA-CONTEST.app" "$app" || err "nel .dmg non c'è YA-CONTEST.app"
 codesign --verify --deep --strict "$app" 2> "$t/log" || { cat "$t/log"; err "la firma dell'app non torna"; }
 "$app/Contents/MacOS/YA-CONTEST" --prova-pacchetto 2>&1 | tee "$t/log"

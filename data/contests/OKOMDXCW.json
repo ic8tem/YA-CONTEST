@@ -67,6 +67,12 @@
  "points": [
   {
    "when": {
+    "his": "RU/BY"
+   },
+   "points": 0
+  },
+  {
+   "when": {
     "his": "MM"
    },
    "points": 5
@@ -120,7 +126,7 @@
    "per": "band",
    "label": "Paese (DXCC + WAE)",
    "when": {
-    "his": "!MM"
+    "his": "!MM&!RU/BY"
    }
   }
  ],

@@ -13,11 +13,14 @@ public static class EdiSections
     public static CategoryRule? Find(ContestDefinition def, string id) =>
         Cats(def).FirstOrDefault(c => c.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) ?? Cats(def).FirstOrDefault(c => c.EdiSections.Values.Contains(id, StringComparer.OrdinalIgnoreCase));
 
+    /// <summary>Sottocategoria che va nelle note del file e non in PSect (IAC: NEWBIE, PORTATILE).</summary>
+    public static bool IsRemark(ContestDefinition def, CategoryRule c) => def.Rules?.Submission?.Remarks.Contains(c.Id, StringComparer.OrdinalIgnoreCase) == true;
+
     /// <summary>La sezione si può usare su questa banda (le sezioni senza banda valgono per tutte).</summary>
     public static bool Covers(CategoryRule c, string band) => ContestRounds.BandsOf(c) is var b && (b.Count == 0 || b.Contains(band, StringComparer.OrdinalIgnoreCase));
 
     /// <summary>Sezioni ammesse su una banda, per la scelta.</summary>
-    public static List<CategoryRule> For(ContestDefinition def, string band) => Cats(def).Where(c => Covers(c, band)).ToList();
+    public static List<CategoryRule> For(ContestDefinition def, string band) => Cats(def).Where(c => Covers(c, band) && !IsRemark(def, c)).ToList();
 
     /// <summary>Sezione di una banda: quella scelta per la banda, quella del contest se ci sta, o la corrispondente (proposta).</summary>
     public static (CategoryRule? Rule, string Code, bool Proposed) Of(ContestDefinition def, string section, string category, IReadOnlyDictionary<string, string>? bandSections, string band)
@@ -33,12 +36,12 @@ public static class EdiSections
     public static string Code(CategoryRule c, string band) => c.EdiSections.TryGetValue(band, out var s) ? s : c.Id;
 
     /// <summary>Tutti i codici che il regolamento ammette.</summary>
-    public static List<string> Codes(ContestDefinition def) => Cats(def).SelectMany(c => c.EdiSections.Count > 0 ? c.EdiSections.Values.Distinct().Append(c.Id) : new[] { c.Id }).Where(x => x.Length > 0).ToList();
+    public static List<string> Codes(ContestDefinition def) => Cats(def).Where(c => !IsRemark(def, c)).SelectMany(c => c.EdiSections.Count > 0 ? c.EdiSections.Values.Distinct().Append(c.Id) : new[] { c.Id }).Where(x => x.Length > 0).ToList();
 
     /// <summary>La sezione di <paramref name="chosen"/> che corrisponde su un'altra banda: stessi operatori, potenza, modo e ore; null se non ce n'è.</summary>
     public static CategoryRule? Suggest(ContestDefinition def, CategoryRule chosen, string band)
     {
-        if (Covers(chosen, band)) return chosen;
+        if (Covers(chosen, band) && !IsRemark(def, chosen)) return chosen;
         static int Same(string? a, string? b, int w) => string.Equals(a ?? "", b ?? "", StringComparison.OrdinalIgnoreCase) ? w : -w;
         var words = Words(chosen.Label);
         double Score(CategoryRule c)

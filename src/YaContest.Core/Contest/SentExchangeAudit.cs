@@ -35,7 +35,7 @@ public static class SentExchangeAudit
         var res = new Dictionary<(string Name, string Old, string New), int>();
         foreach (var q in log)
         {
-            if (q.XQso || q.Station.Length > 0 && !q.Station.Equals(engine.Me.Call, StringComparison.OrdinalIgnoreCase)) continue;
+            if (q.XQso || !engine.IsMine(q) || q.Station.Length > 0 && !q.Station.Equals(engine.Me.Call, StringComparison.OrdinalIgnoreCase)) continue;
             var t = q.SentExch.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (t.Length == 0) continue;
             var parts = engine.SentExchangeParts(Math.Max(1, q.SentNr), q.Mode);

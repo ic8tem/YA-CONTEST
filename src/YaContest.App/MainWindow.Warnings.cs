@@ -53,9 +53,9 @@ public partial class MainWindow
 
     void ShowRule()
     {
-        var t = RuleNow();
+        var t = RuleNow() is { } r ? $"⚠ {BandTimes.Name(CurrentBand)} {_mode}: {r}" : _s.RuleBanner && _session is { } s && OwnCallRuleNow(s) is { } own ? "⚠ " + own : null;
         _ruleBar.IsVisible = t != null;
-        if (t != null) _ruleText.Text = $"⚠ {BandTimes.Name(CurrentBand)} {_mode}: {t}";
+        if (t != null) _ruleText.Text = t;
     }
 
     // ------------------------------------------------------------------ fine della gara

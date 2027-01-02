@@ -24,6 +24,8 @@ public sealed class EdiContest
     /// <summary>Operatori scelti per una banda al posto dell'elenco della stazione.</summary>
     public IReadOnlyDictionary<string, string> BandOperators { get; init; } = new Dictionary<string, string>();
     public DateTime? StartOverrideUtc { get; init; }
+    /// <summary>Sottocategoria da scrivere nelle note del file (IAC: NEWBIE o PORTATILE); vuota = nessuna.</summary>
+    public string Remark { get; init; } = "";
 
     HashSet<Qso>? _late;
     /// <summary>QSO che nel file ci sono, con 0 punti, e nei totali no: dopo la fine, senza il locatore intero, oltre le ore della categoria.</summary>
@@ -118,6 +120,9 @@ public sealed class EdiContest
             PExch = string.Join(" ", _engine.SentExchangeParts(1, Mode.SSB).Where(p => p.Kind is not ("rst" or "serial" or "locator" or "locator4")).Select(p => p.Text)),
             NotCounted = OutOfTotals, ClaimedScore = claim.Score, WwlBonus = claim.Wwl, ExcBonus = claim.Exc, DxccBonus = claim.Dxcc, NewMults = claim.News,
         };
+        // chi ha scelto NEWBIE come categoria del contest la ritrova qui: in PSect ci va la sezione della banda
+        var note = Remark.Length > 0 ? Remark : EdiSections.Find(Def, Section) is { } sc && EdiSections.IsRemark(Def, sc) ? sc.Id : "";
+        if (note.Length > 0) o.Remarks.Add(note);
         if (PeriodOf(band) is { } p)
         {
             o.StartDate = p.Start; o.EndDate = p.End.AddMinutes(-1);
@@ -159,6 +164,7 @@ public sealed class EdiContest
             BonusPoints = Def.Bonuses.SelectMany(b => b.Values.Values).ToHashSet(),
             SkipPoints = q => q.Points == 0 || !Def.AllowsMode(q.Mode),
             NotCounted = OutOfTotals, NoPlace = _engine.IsVoid,
+            ClubPattern = Def.Rules?.Submission?.ClubPattern ?? "", ClubNote = Def.Rules?.Submission?.ClubNote ?? "", BadCall = c => OwnCalls.SuffixWarning(Def, c),
             ForBand = BandCheck,
         };
     }

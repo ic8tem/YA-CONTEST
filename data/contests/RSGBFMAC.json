@@ -70,6 +70,9 @@
    "durationHours": 0.9166666666666666,
    "rounds": [
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       4,
       5,
@@ -79,10 +82,15 @@
       9,
       10
      ],
+     "weekday": "Tuesday",
+     "nth": 1,
      "startTimeUtc": "18:00",
      "durationHours": 0.9166666666666666
     },
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       11,
       12,
@@ -90,6 +98,42 @@
       2,
       3
      ],
+     "weekday": "Tuesday",
+     "nth": 1,
+     "startTimeUtc": "19:00",
+     "durationHours": 0.9166666666666666
+    },
+    {
+     "bands": [
+      "70cm"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 2,
+     "startTimeUtc": "18:00",
+     "durationHours": 0.9166666666666666
+    },
+    {
+     "bands": [
+      "70cm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 2,
      "startTimeUtc": "19:00",
      "durationHours": 0.9166666666666666
     }

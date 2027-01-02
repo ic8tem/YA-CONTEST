@@ -56,7 +56,7 @@ public sealed partial class AppServices
             TxFreqKHz = tx,
             Mode = N1mmBroadcaster.ModeName(_w.CurrentMode, f),
             MyCall = _s.Station.Call,
-            OpCall = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call,
+            OpCall = _s.OperatorNow,
             IsRunning = _w.IsRunMode,
             FocusRadioNr = FocusRadioNr,
             ActiveRadioNr = ActiveRadioNr,

@@ -137,6 +137,9 @@
    "durationHours": 4,
    "rounds": [
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       4,
       5,
@@ -146,10 +149,15 @@
       9,
       10
      ],
+     "weekday": "Tuesday",
+     "nth": 1,
      "startTimeUtc": "17:00",
      "durationHours": 4
     },
     {
+     "bands": [
+      "2"
+     ],
      "months": [
       11,
       12,
@@ -157,9 +165,214 @@
       2,
       3
      ],
+     "weekday": "Tuesday",
+     "nth": 1,
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "70cm"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 2,
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "70cm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 2,
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "23cm"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 3,
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "23cm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 3,
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Tuesday",
+     "nth": 4,
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Tuesday",
+     "nth": 4,
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "6"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Thursday",
+     "nth": 2,
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "6"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Thursday",
+     "nth": 2,
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "4"
+     ],
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "weekday": "Thursday",
+     "nth": 3,
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "bands": [
+      "4"
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "weekday": "Thursday",
+     "nth": 3,
      "startTimeUtc": "18:00",
      "durationHours": 4
     }
+   ]
+  },
+  "ownCalls": {
+   "clubCall": "^IQ[0-9]",
+   "reason": "Il regolamento vuole un QSO vero con ogni nominativo, fatto dal suo titolare («ho già tutti i call» è vietato): qui le stazioni sono solo pronte da chiamare, nel log entrano quando fai il QSO e premi Invio.",
+   "suffixes": [
+    "/QRP",
+    "/P",
+    "/M"
+   ],
+   "suffixReason": "IAC: è vietato aggiungere /QRP, /P o /M al proprio nominativo, il log va in control log",
+   "groupModes": [
+    "CW",
+    "DIG"
+   ],
+   "groupModeReason": "IAC: chi partecipa in gruppo non può fare QSO in CW né in digitale",
+   "groupNotes": [
+    "Ogni nominativo lo opera solo il suo titolare; fa eccezione quello di sezione (IQ), che ha un log solo con gli operatori nel campo operatori.",
+    "In gruppo niente CW e niente digitale.",
+    "Mai due in trasmissione insieme, nemmeno su parti diverse della banda.",
+    "Niente /QRP, /P o /M dopo il nominativo: il log va in control log."
    ]
   },
   "categories": [
@@ -282,7 +495,13 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Solo EDI, tramite contest.ari.it entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. Categoria 5IT/5EC: un file EDI per banda con PSect 51IT/51EC (2,3 GHz), 52 (5,7), 53 (10), 54 (24), 55 (47 GHz)… Sottocategorie NEWBIE/PORTATILE nel campo [Remarks]; per la classifica sezioni PClub = codice sezione. Orario: aprile–ottobre 17–21 UTC, novembre–marzo 18–22 UTC."
+   "notes": "Solo EDI, tramite contest.ari.it entro tre giorni dalla tornata. Il log deve contenere almeno un QSO con una stazione italiana. Categoria 5IT/5EC: un file EDI per banda con PSect 51IT/51EC (2,3 GHz), 52 (5,7), 53 (10), 54 (24), 55 (47 GHz)… Sottocategorie NEWBIE/PORTATILE nel campo [Remarks]; per la classifica sezioni PClub = codice sezione. Orario: aprile–ottobre 17–21 UTC, novembre–marzo 18–22 UTC.",
+   "remarks": [
+    "NEWBIE",
+    "PORTATILE"
+   ],
+   "clubPattern": "^[A-Z0-9]{3}$",
+   "clubNote": "codice della sezione ARI, 3 caratteri (es. T01)"
   },
   "forbidden": [
    {

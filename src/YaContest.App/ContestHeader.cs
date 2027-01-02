@@ -6,6 +6,24 @@ using YaContest.Core.Model;
 
 namespace YaContest.App;
 
+/// <summary>Un operatore che in questo log usa il suo nominativo (IAC in gruppo). Quello che è vuoto è come per il log.</summary>
+public sealed class GroupOperator
+{
+    public string Call { get; set; } = "";
+    public string Locator { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    /// <summary>Codice della sua sezione (PClub).</summary>
+    public string Club { get; set; } = "";
+    public double? PowerW { get; set; }
+    /// <summary>Sottocategoria nelle note del file EDI.</summary>
+    public string Remark { get; set; } = "";
+    /// <summary>Sezioni scelte per i suoi file, banda per banda.</summary>
+    public Dictionary<string, string> EdiSections { get; set; } = new();
+    /// <summary>Nominativi scritti prima di una correzione: i QSO fatti con quelli sono suoi.</summary>
+    public List<string> Was { get; set; } = new();
+}
+
 public sealed class ContestHeader
 {
     public string Name { get; set; } = "";
@@ -19,6 +37,12 @@ public sealed class ContestHeader
     public Dictionary<string, string> EdiSections { get; set; } = new();
     /// <summary>Operatori di una banda accettati dal confronto col log (banda → nominativi); le bande assenti seguono <see cref="Operators"/>.</summary>
     public Dictionary<string, string> EdiOperators { get; set; } = new();
+    /// <summary>Gli altri operatori, dove ognuno usa il suo nominativo; il titolare del log è in <see cref="Call"/>.</summary>
+    public List<GroupOperator> Group { get; set; } = new();
+    /// <summary>Chi del gruppo opera adesso; vuoto = il titolare.</summary>
+    public string OnAir { get; set; } = "";
+    /// <summary>Sottocategoria del titolare nelle note del file EDI.</summary>
+    public string EdiRemark { get; set; } = "";
     /// <summary>Nominativo e locatore usati in questo contest; vuoti = quelli generali di Impostazioni › Stazione.</summary>
     public string Call { get; set; } = "";
     public string Locator { get; set; } = "";
@@ -50,6 +74,18 @@ public sealed class ContestHeader
         st.Section = Section ?? general.Section; st.Province = Province ?? general.Province; st.AriAsc = AriAsc ?? general.AriAsc;
         st.IotaRef = IotaRef ?? general.IotaRef; st.IsIsland = st.IotaRef.Length > 0; st.MemberNr = MemberNr ?? general.MemberNr;
         st.PowerW = PowerW ?? general.PowerW; st.Antenna = Antenna ?? general.Antenna; st.Address = Address ?? general.Address;
+    }
+
+    public GroupOperator? Operator(string call) => Group.FirstOrDefault(g => g.Call.Equals(call, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>I dati di un operatore del gruppo sopra quelli del log, già in <paramref name="st"/>; il titolare li lascia come sono.</summary>
+    public void ApplyOperator(StationInfo st, string call)
+    {
+        if (Operator(call) is not { } g) return;
+        st.Call = g.Call; st.Operators = "";
+        st.Name = g.Name; st.Email = g.Email; st.Club = g.Club;   // vuoti: nel file dell'altro non vanno quelli del titolare
+        if (g.Locator.Length > 0) st.Locator = g.Locator;
+        if (g.PowerW is double w) st.PowerW = w;
     }
 
     /// <summary>Copia con tutti i dati scritti per esteso, da tenere nel log: non cambia più se si cambia la stazione generale.</summary>

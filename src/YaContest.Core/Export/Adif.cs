@@ -13,6 +13,8 @@ public sealed class AdifOptions
     public string ProgramVersion { get; set; } = "0.1";
     /// <summary>Log di stazione: i campi ricevuti sono RST, nome, QTH e locatore (NAME, QTH, GRIDSQUARE), non uno scambio di contest.</summary>
     public bool StationLog { get; set; }
+    /// <summary>Nominativo e locatore con cui è stato fatto ogni QSO, dove nel log ci sono più operatori ognuno col suo; null = quelli della stazione.</summary>
+    public Func<Qso, (string Call, string Locator)>? StationOf { get; set; }
 }
 
 /// <summary>Scrittura ADIF 3 (.adi).</summary>
@@ -98,9 +100,10 @@ public static class AdifWriter
             F(sb, "CONTEST_ID", o.ContestId);
             }
             if (q.DistanceKm > 0) F(sb, "DISTANCE", q.DistanceKm.ToString(CultureInfo.InvariantCulture));
-            F(sb, "OPERATOR", q.Operator.Length > 0 ? q.Operator.ToUpperInvariant() : null);
-            F(sb, "STATION_CALLSIGN", (q.Station.Length > 0 ? q.Station : me.Call).ToUpperInvariant());
-            F(sb, "MY_GRIDSQUARE", me.Locator.ToUpperInvariant());
+            var own = o.StationOf?.Invoke(q);
+            F(sb, "OPERATOR", own?.Call ?? (q.Operator.Length > 0 ? q.Operator.ToUpperInvariant() : null));
+            F(sb, "STATION_CALLSIGN", (own?.Call ?? (q.Station.Length > 0 ? q.Station : me.Call)).ToUpperInvariant());
+            F(sb, "MY_GRIDSQUARE", (own?.Locator ?? me.Locator).ToUpperInvariant());
             if (q.CqZone > 0) F(sb, "CQZ", q.CqZone.ToString(CultureInfo.InvariantCulture));
             if (q.ItuZone > 0) F(sb, "ITUZ", q.ItuZone.ToString(CultureInfo.InvariantCulture));
             F(sb, "COMMENT", q.Comment);

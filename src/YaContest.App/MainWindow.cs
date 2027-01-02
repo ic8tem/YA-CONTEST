@@ -443,6 +443,7 @@ public sealed partial class MainWindow : Window
         {
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
+            Item("Operatori, ognuno col suo nominativo…", () => OpenGroup()),
             LanguageMenu(),
             GuideToggleItem(),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
@@ -504,7 +505,7 @@ public sealed partial class MainWindow : Window
         var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
         left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar());
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
-        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar); info.Children.Add(_todoBar);
+        info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar); info.Children.Add(_todoBar); info.Children.Add(_groupBar);
         _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
         ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
@@ -883,9 +884,16 @@ public sealed partial class MainWindow : Window
         try
         {
             // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
-            void Use(ContestHeader h) { _s.ContestHeaders[def.Id] = h.Clone(); _s.UseContest(def.Id); }
+            void Use(ContestHeader? h)
+            {
+                if (h != null) _s.ContestHeaders[def.Id] = h.Clone();
+                var now = _s.UseContest(def.Id);
+                // un altro operatore è di turno solo dove ognuno usa il suo nominativo
+                _s.OwnCalls = OwnCalls.For(def, now.Call.Length > 0 ? now.Call : _s.GeneralCall) != null;
+                if (!_s.OwnCalls && now.OnAir.Length > 0) { now.OnAir = ""; _s.UseContest(def.Id); }
+            }
             var head = def.IsStationLog ? null : ContestSession.ReadHeader(file);
-            if (head is { } hd) Use(hd.Header); else _s.UseContest(def.Id);
+            Use(head?.Header);
             logLock = LockLog(file, out bool readOnly);
             _session = ContestSession.Open(def, _s.Station, _cty, file, readOnly, logLock, _logLock, head == null && !def.IsStationLog ? Use : null);
         }
@@ -893,7 +901,7 @@ public sealed partial class MainWindow : Window
         {
             // il log di prima continua coi dati del suo contest
             if (before != null) _s.ContestHeaders[def.Id] = before; else _s.ContestHeaders.Remove(def.Id);
-            if (_session != null) _s.UseContest(_session.Def.Id);
+            if (_session != null) { _s.UseContest(_session.Def.Id); _s.OwnCalls = _session.OwnCalls != null; }
             Diagnostics.Write("Apertura del log", ex);
             var why = $"Non riesco ad aprire il log {Path.GetFileName(file)}: " + (LogLock.InUse(ex) ? "lo sta usando un altro programma (antivirus, copia nel cloud). Riprova fra poco" : ErrorText.Of(ex));
             Toast(why);
@@ -904,6 +912,7 @@ public sealed partial class MainWindow : Window
         LogOpened(logLock);
         CheckLogVersion(_session);   // prima di scriverci
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
+        if (!string.Equals(_s.LastLogFile, file, StringComparison.OrdinalIgnoreCase)) { _copyOn = false; _copyFrom = null; }   // lo stesso log riaperto (cty.dat nuovo, dati cambiati) tiene l'elenco
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
@@ -1071,7 +1080,7 @@ public sealed partial class MainWindow : Window
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}" + (s.Def.Distance != null && _s.Station.Locator.Length > 0 ? $" · {_s.Station.Locator}" : "");
         Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : "");
         var r = s.Score;
-        RefreshRows(s, r);
+        RefreshRows(s, r); ShowGroup();
         _status.Text = $"QSO {r.Qsos}   Punti {r.Points:N0}" + (_session?.Def.Mults.Count > 0 ? $"   Molt. {r.Mults:0.#}" : "") + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + $"  Rate {Rate(10)}/h";
         _scoreStatus.Text = $"{r.Score:N0}";
         // nella striscia della radio: nei contest VHF l'ODX, in HF il punteggio (che allora non si ripete nella fascia)
@@ -1106,6 +1115,7 @@ public sealed partial class MainWindow : Window
             _grid.Columns.Add(new DataGridTextColumn { Header = h, Binding = new Binding(b), Width = w > 0 ? DataGridLength.Auto : new DataGridLength(1, DataGridLengthUnitType.Star), MinWidth = w > 0 ? w : 70 });
         // larghezze minime; le colonne si allargano da sole sul contenuto (UTC intero, IOTA EU-121…)
         Col("UTC", "Time", 76); Col("Banda", "Band", 46); Col("Modo", "Mode", 44); Col("Nominativo", "Call", 96);
+        if (def != null && _session?.Engine.Group != null) Col("Operatore", "Op", 84);
         // inviato diviso come il ricevuto: RST tx, Nr tx e l'eventuale moltiplicatore che invio (IOTA, provincia, zona…);
         // il proprio locatore (uguale in tutti i QSO) non ha colonna
         var sentSpec = def?.SentFor("*") ?? new List<string> { "rst", "serial" };
@@ -1841,7 +1851,7 @@ public sealed partial class MainWindow : Window
             TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode,
             Call = CallText.Trim().ToUpperInvariant(),
             RcvdExch = ExchNow().Select(t => t.Trim().ToUpperInvariant()).ToArray(),
-            IsRun = _run, Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Comment = _pendingNote,
+            IsRun = _run, Operator = _s.OperatorNow, Comment = _pendingNote,
             NoCat = Services?.CatDoubtful == true, TxForbidden = Services?.Ban?.BreaksRule == true,
         };
         q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
@@ -2209,6 +2219,7 @@ public sealed partial class MainWindow : Window
             }
             case "OPON":
             {
+                if (_session?.OwnCalls != null) { if (_session.Engine.Group != null && _s.OperatorBar) OperatorMenu(_groupBar); else OpenGroup(); return true; }   // qui chi cambia porta il suo nominativo
                 var d = new TextPromptDialog("Operatore", "Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):", _s.CurrentOperator);
                 _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
                 {
@@ -2633,6 +2644,8 @@ public sealed class LogRow
         T = t;
         Q = new Qso { Id = -t.Id, TimeUtc = t.TimeUtc, Band = t.Band, Mode = t.Mode, FreqKHz = t.FreqKHz, Call = YaContest.Core.Contest.QtcRules.OtherOf(t), Points = 1 };
     }
+    /// <summary>Di chi è il QSO, dove ognuno usa il suo nominativo.</summary>
+    public string Op => _engine?.OperatorOf(Q) ?? "";
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.NoCat ? Q.Band + " ⚠" : Q.Band;   // registrato col CAT perso: banda da rivedere
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();

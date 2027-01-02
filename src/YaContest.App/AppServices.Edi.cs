@@ -12,6 +12,10 @@ namespace YaContest.App;
 /// <summary>File EDI di un contest con il loro controllo.</summary>
 public sealed class EdiPackage
 {
+    /// <summary>Nominativo del file: dove ognuno usa il suo, c'è un gruppo di file per ogni operatore.</summary>
+    public string Call { get; init; } = "";
+    /// <summary>Sottocategoria scritta nelle note.</summary>
+    public string Remark { get; init; } = "";
     public string Title { get; init; } = "";
     public string Category { get; init; } = "";
     public string Section { get; init; } = "";
@@ -37,18 +41,50 @@ public sealed class EdiPackage
 
 public sealed partial class AppServices
 {
-    /// <summary>File EDI del contest aperto (gli stessi per l'esportazione e per i log da inviare).</summary>
-    EdiContest EdiFor(ContestSession s, IReadOnlyList<Qso> log) => new(s.Engine, _s.Station, log)
-    {
-        Section = _s.EdiSectionFor(s.Def.Id), BandSections = _s.HeaderFor(s.Def.Id).EdiSections, BandOperators = _s.HeaderFor(s.Def.Id).EdiOperators, Category = RulesCategory(s), Stations = _s.BandStations, StartOverrideUtc = s.StartOverrideUtc,
-    };
+    /// <summary>Il titolare del log, anche mentre opera un altro del gruppo.</summary>
+    StationInfo LogOwner(ContestSession s) => StationOf(s, s.Engine.Group?.Owner ?? "");
 
-    /// <summary>Sezione di una banda scelta dall'operatore; vuota = di nuovo quella che corrisponde alla sezione del contest.</summary>
-    public void SetEdiSection(string band, string id, Action after)
+    StationInfo StationOf(ContestSession s, string call)
+    {
+        if (s.Engine.Group == null) return _s.Station;
+        var h = _s.HeaderFor(s.Def.Id); var st = new StationInfo();
+        h.ApplyTo(st, _s.GeneralStation()); h.ApplyOperator(st, call);
+        return st;
+    }
+
+    /// <summary>File EDI di un operatore del contest aperto (gli stessi per l'esportazione e per i log da inviare): i suoi QSO, i suoi dati.</summary>
+    EdiContest EdiFor(ContestSession s, StationInfo me, IReadOnlyList<Qso> log)
+    {
+        var h = _s.HeaderFor(s.Def.Id); var g = s.Engine.Group == null ? null : h.Operator(me.Call);
+        IReadOnlyDictionary<string, BandStation> st = _s.BandStations;
+        // i watt dell'operatore valgono più di quelli della tabella per banda, che sono della stazione
+        if (g?.PowerW is double w) st = st.ToDictionary(x => x.Key, x => new BandStation { PowerW = w, Antenna = x.Value.Antenna, HeightM = x.Value.HeightM, Radio = x.Value.Radio });
+        return new(s.Engine.Group == null ? s.Engine : s.Engine.Alone(me), me, log)
+        {
+            Section = h.EdiSection, BandSections = Sections(h, g), BandOperators = g == null ? h.EdiOperators : new(), Category = RulesCategory(s), Stations = st, StartOverrideUtc = s.StartOverrideUtc,
+            Remark = g == null ? h.EdiRemark : g.Remark,
+        };
+    }
+
+    /// <summary>Le sezioni scelte banda per banda: quelle dell'operatore, se ne ha.</summary>
+    static Dictionary<string, string> Sections(ContestHeader h, GroupOperator? g) => g == null ? h.EdiSections : h.EdiSections.Where(x => !g.EdiSections.ContainsKey(x.Key)).Concat(g.EdiSections).ToDictionary(x => x.Key, x => x.Value);
+
+    /// <summary>Sottocategoria nelle note del file (IAC: NEWBIE, PORTATILE); vuota = nessuna.</summary>
+    public void SetEdiRemark(string call, string remark, Action after)
     {
         if (_w.Session is not { } s || _w.Refused()) return;
         var h = _s.HeaderFor(s.Def.Id);
-        if (id.Length == 0) h.EdiSections.Remove(band); else h.EdiSections[band] = id;
+        if (h.Operator(call) is { } g) g.Remark = remark; else h.EdiRemark = remark;
+        _s.Save();
+        _w.ApplyHeader(after);
+    }
+
+    /// <summary>Sezione di una banda scelta dall'operatore; vuota = di nuovo quella che corrisponde alla sezione del contest.</summary>
+    public void SetEdiSection(string call, string band, string id, Action after)
+    {
+        if (_w.Session is not { } s || _w.Refused()) return;
+        var h = _s.HeaderFor(s.Def.Id); var secs = h.Operator(call)?.EdiSections ?? h.EdiSections;
+        if (id.Length == 0) secs.Remove(band); else secs[band] = id;
         _s.Save();
         _w.ApplyHeader(after);
     }
@@ -64,7 +100,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>Nomi dei file: quello che vuole il regolamento, altrimenti il nostro.</summary>
-    Dictionary<string, string> EdiNames(EdiContest ec, string ours) => EdiFileName.All(ec, _s.Station.Call, b => EdiWriter.FileName(ours, b));
+    static Dictionary<string, string> EdiNames(EdiContest ec, string call, string ours) => EdiFileName.All(ec, call, b => EdiWriter.FileName(ours, b));
 
     /// <summary>Tabella «Stazione per banda»: le bande del contest aperto, o tutte quelle da 50 MHz in su.</summary>
     public async Task EditBandStationsAsync(Avalonia.Controls.Window owner, Action? after = null)
@@ -122,33 +158,43 @@ public sealed partial class AppServices
         var date = (s?.Log.Count > 0 ? s.Log.Min(q => q.TimeUtc) : DateTime.UtcNow).ToString("yyyyMMdd");
         var id = string.Concat((s?.Def.Id ?? "contest").Select(c => Path.GetInvalidFileNameChars().Contains(c) || c == ' ' ? '_' : c));
         var root = Settings.Portable ? Settings.ConfigDir : Path.Combine(docs, "YA-CONTEST");   // portatile: nel profilo, accanto ai log
-        return Path.Combine(root, "EDI", $"{LogNames.Stem(id, _s.Station.Call, _s.Station.Locator)}_{date}");
+        return Path.Combine(root, "EDI", $"{LogNames.Stem(id, s == null ? _s.Station.Call : LogOwner(s).Call, s == null ? _s.Station.Locator : LogOwner(s).Locator)}_{date}");
     }
 
-    /// <summary>Prepara (in memoria) i file EDI di tutte le bande lavorate e li controlla; null se non c'è un contest aperto.</summary>
-    public EdiPackage? BuildEdiPackage()
+    /// <summary>Prepara (in memoria) i file EDI di tutte le bande lavorate e li controlla: un pacchetto solo, o uno per ogni operatore che ha
+    /// fatto QSO dove ognuno usa il suo nominativo. Vuoto se non c'è un contest aperto.</summary>
+    public List<EdiPackage> BuildEdiPackages()
     {
-        var s = _w.Session;
-        if (s == null) return null;
-        var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
-        var ec = EdiFor(s, log);
+        if (_w.Session is not { } s) return new();
+        var calls = s.Engine.Group?.Calls.Where(c => s.LogOf(c).Count > 0).ToList() ?? new() { _s.Station.Call };
+        if (calls.Count == 0) calls.Add(s.Engine.Group!.Owner);
+        var l = calls.Select(c => BuildEdiPackage(s, StationOf(s, c), s.LogOf(c).OrderBy(q => q.TimeUtc).ToList())).ToList();
+        // il regolamento può volere lo stesso nome per tutti: allora ogni operatore ha la sua cartella
+        var twice = l.SelectMany(p => p.FileNames.Values).GroupBy(n => n, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1);
+        if (twice && l.Count > 1) foreach (var p in l) foreach (var b in p.FileNames.Keys.ToList()) p.FileNames[b] = Path.Combine(p.Call.Replace('/', '-'), p.FileNames[b]);
+        return l;
+    }
+
+    EdiPackage BuildEdiPackage(ContestSession s, StationInfo me, List<Qso> log)
+    {
+        var ec = EdiFor(s, me, log);
         var files = ec.Write();
-        var call = LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
-        var names = EdiNames(ec, call);
+        var call = LogNames.Export(me.Call, me.Locator, "", log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
+        var names = EdiNames(ec, me.Call, call);
         var co = ec.CheckOptions();
         co.KnownLocator = DatabaseLocator; co.KnownCall = KnownInDatabases; co.CallsFrom = CallsByLocator(); co.LocatorHistory = LocatorCounts;
         var secs = files.Keys.ToDictionary(b => b, b => ec.SectionOf(b), StringComparer.OrdinalIgnoreCase);
         var sect = string.Join(", ", secs.Values.Select(x => x.Code).Distinct());
-        var own = _s.HeaderFor(s.Def.Id).EdiSections;
+        var h = _s.HeaderFor(s.Def.Id); var g = s.Engine.Group == null ? null : h.Operator(me.Call); var own = g?.EdiSections ?? h.EdiSections;
         var end = ContestPeriod.LastEnded(s.Def, RulesCategory(s), log, DateTime.UtcNow, s.StartOverrideUtc) ?? ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
         var findings = EdiChecker.CheckAll(files, log, co);
-        var title = $"{s.Def.Name} — {_s.Station.Call} — {_s.Station.Locator}";
+        var title = $"{s.Def.Name} — {me.Call} — {me.Locator}";
         var cat = _s.Category;
         var reportName = $"{call}_{s.Def.Id}_controllo.txt";
         return new EdiPackage
         {
-            Title = title, Category = cat, Section = sect, SectionMissing = !co.SectionChosen, BandSections = secs.ToDictionary(x => x.Key, x => (x.Value.Rule?.Id ?? "", own.ContainsKey(x.Key)), StringComparer.OrdinalIgnoreCase),
-            Files = files, FileNames = names, Findings = findings, Operators = files.Keys.ToDictionary(b => b, b => (ec.OperatorsOf(b), _s.HeaderFor(s.Def.Id).EdiOperators.ContainsKey(b)), StringComparer.OrdinalIgnoreCase),
+            Call = me.Call, Remark = ec.Remark, Title = title, Category = cat, Section = sect, SectionMissing = !co.SectionChosen, BandSections = secs.ToDictionary(x => x.Key, x => (x.Value.Rule?.Id ?? "", own.ContainsKey(x.Key)), StringComparer.OrdinalIgnoreCase),
+            Files = files, FileNames = names, Findings = findings, Operators = files.Keys.ToDictionary(b => b, b => (ec.OperatorsOf(b), g == null && h.EdiOperators.ContainsKey(b)), StringComparer.OrdinalIgnoreCase),
             Summaries = files.Keys.OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).Select(b => EdiChecker.Summarize(b, files[b], findings)).ToList(),
             ReportName = reportName, NotCounted = log.Count(q => q.XQso && EdiWriter.BandOf(q).Length > 0),
             DeadlineUtc = end is { } p ? ContestPeriod.Deadline(s.Def, p.End) : null, RobotDeadline = end is { } e ? ContestPeriod.RobotDeadline(s.Def, e.Start) : null, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,

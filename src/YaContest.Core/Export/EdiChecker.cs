@@ -153,6 +153,11 @@ public sealed class EdiCheckOptions
     public Func<Qso, bool>? NotCounted { get; set; }
     /// <summary>QSO che non occupa il posto di quello buono: la stessa stazione rifatta non è un doppio.</summary>
     public Func<Qso, bool>? NoPlace { get; set; }
+    /// <summary>Forma del codice in PClub e che cos'è (IAC: sezione ARI di 3 caratteri); vuota = non controllata.</summary>
+    public string ClubPattern { get; set; } = "";
+    public string ClubNote { get; set; } = "";
+    /// <summary>Perché il regolamento non accetta questo nominativo di stazione («/P» nell'IAC), o null.</summary>
+    public Func<string, string?>? BadCall { get; set; }
     /// <summary>Quello che cambia da una banda all'altra: orario della tornata, sezione, punteggio.</summary>
     public Func<string, EdiBandCheck>? ForBand { get; set; }
     /// <summary>Distanza usata per l'ODX (di serie la formula dei robot IARU).</summary>
@@ -354,6 +359,10 @@ public static class EdiChecker
         var pcall = f.H("PCall").ToUpperInvariant();
         if (pcall.Length == 0) H(EdiSeverity.Error, "Manca il nominativo della stazione (PCall).", "pcall");
         else if (!LooksLikeCall(pcall)) H(EdiSeverity.Error, $"Nominativo della stazione «{pcall}» non valido (PCall).", "pcall");
+        else if (o.BadCall?.Invoke(pcall) is { } bad) H(EdiSeverity.Error, $"{pcall} (PCall): {bad}.", "pcall");
+        var club = f.H("PClub");
+        if (o.ClubPattern.Length > 0 && !Regex.IsMatch(club, o.ClubPattern, RegexOptions.IgnoreCase))
+            H(club.Length == 0 ? EdiSeverity.Info : EdiSeverity.Warning, (club.Length == 0 ? "Manca PClub" : $"PClub «{club}» non va bene") + $": ci vuole il {o.ClubNote}. Senza, i punti non vanno alla sezione.", "pclub");
         var my = f.H("PWWLo").ToUpperInvariant();
         bool myOk = Loc6Rx.IsMatch(my);
         if (my.Length == 0) H(EdiSeverity.Error, "Manca il locatore della stazione (PWWLo): senza, il robot non calcola le distanze.", "pwwlo");

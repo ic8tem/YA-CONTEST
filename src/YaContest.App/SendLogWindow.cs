@@ -62,11 +62,11 @@ public sealed class SendLogWindow : Window
     }
 
     bool SameCall(LotwLocation l) => l.Call.Equals(_ses.Me.Call.Trim(), StringComparison.OrdinalIgnoreCase);
-    List<Qso> Todo(string service) => _ses.Log.Where(q => q.Counts && (_again.IsChecked == true || !_ses.IsSent(service, q))).OrderBy(q => q.TimeUtc).ToList();
+    List<Qso> Todo(string service) => _ses.Log.Where(q => q.Counts && _ses.Engine.IsMine(q) && (_again.IsChecked == true || !_ses.IsSent(service, q))).OrderBy(q => q.TimeUtc).ToList();
 
     void Counts()
     {
-        int all = _ses.Log.Count(q => q.Counts);
+        int all = _ses.Log.Count(q => q.Counts && _ses.Engine.IsMine(q));
         string T(string s) { int n = Todo(s).Count; return n == 0 ? $"nessun QSO da inviare (già inviati {all})" : $"{n} QSO da inviare su {all}"; }
         _lotw.Content = "LoTW: " + T("lotw"); _qrz.Content = "QRZ.com: " + T("qrz");
     }

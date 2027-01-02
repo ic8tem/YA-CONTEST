@@ -203,7 +203,7 @@ public sealed partial class AppServices
         _statusSent = now; _statusUtc = DateTime.UtcNow;
         l.UpdateStatus(new StationStatus
         {
-            Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
+            Operator = _s.OperatorNow, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
             Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run, Bands = bands,
         });
     }

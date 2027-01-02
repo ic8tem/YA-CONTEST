@@ -2064,7 +2064,7 @@ public sealed partial class AppServices : IDisposable
         var q = new Qso
         {
             TimeUtc = m.TimeOff == default ? DateTime.UtcNow : m.TimeOff, FreqKHz = khz, Band = Band.FromKHz(khz)?.Name ?? _w.CurrentBand,
-            Mode = mode, Call = m.DxCall.ToUpperInvariant(), Operator = m.OperatorCall.Length > 0 ? m.OperatorCall : _s.Station.Call,
+            Mode = mode, Call = m.DxCall.ToUpperInvariant(), Operator = m.OperatorCall.Length > 0 && !_s.OwnCalls ? m.OperatorCall : _s.Station.Call,
             SentRst = m.ReportSent, RcvdRst = m.ReportReceived, Comment = "da " + m.Id,
         };
         q.SentNr = s.NextSerial(q.Band);
@@ -2688,7 +2688,8 @@ public sealed partial class AppServices : IDisposable
         try
         {
             var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
-            var name = LogNames.Export(_s.Station.Call, _s.Station.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
+            var own = LogOwner(s);
+            var name = LogNames.Export(own.Call, own.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
             switch (kind)
             {
                 case "cabrillo" when s.Def.IsStationLog: _w.Toast("Il log di stazione non è un contest: esportalo in ADIF"); break;
@@ -2704,14 +2705,13 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "edi":
                 {
-                    var ec = EdiFor(s, log); var files = ec.Write();
-                    if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
+                    var packs = BuildEdiPackages();
+                    if (packs.Sum(p => p.Files.Count) == 0) { _w.Toast("Nessun QSO da esportare"); return; }
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
-                    var names = EdiNames(ec, LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log[0].TimeUtc));
-                    foreach (var (band, text) in files) await WriteEdiAsync(dir, names[band], text);
-                    _w.Toast($"Scritti {files.Count} file EDI in {dir}");
+                    foreach (var p in packs) foreach (var (band, text) in p.Files) await WriteEdiAsync(dir, p.FileNames[band], text);
+                    _w.Toast($"Scritti {packs.Sum(p => p.Files.Count)} file EDI{(packs.Count > 1 ? $" di {packs.Count} operatori" : "")} in {dir}");
                     break;
                 }
                 case "summary":

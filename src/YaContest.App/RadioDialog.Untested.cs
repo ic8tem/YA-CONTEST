@@ -28,6 +28,6 @@ public sealed partial class RadioDialog
         Untested.Attach(_ampType, s, () => "ampli-" + Amp(), _ampType);
         Untested.Attach(_ampPanel, s, () => Amp() == "spe" ? "ampli-spe-accensione" : null, _ampType);
         Untested.Attach(_so2rDev, s, () => "so2r-" + Key(So2rDevices, _so2rDev), _so2rDev);
-        Untested.Attach(rotors, s, () => (s.Rotors ?? new()).Select(r => "rotore-" + r.Type).FirstOrDefault(i => Untested.List.Find(i) != null));
+        Untested.Attach(rotors, s, () => (s.Rotors ?? new()).Where(r => r.Enabled).Select(r => "rotore-" + r.Type).FirstOrDefault(i => Untested.List.Find(i) != null));
     }
 }

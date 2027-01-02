@@ -52,7 +52,7 @@ static class Untested
         if (s.PanIfTap) ids.Add("pan-if-tap");
         ids.Add("ampli-" + s.AmpType);
         if (s.AmpType == "spe") ids.Add("ampli-spe-accensione");
-        foreach (var r in s.Rotors ?? new()) { ids.Add("rotore-" + r.Type); if (r.Ramp && r.TakesSpeed) ids.Add("rotore-rampa"); }
+        foreach (var r in (s.Rotors ?? new()).Where(r => r.Enabled)) { ids.Add("rotore-" + r.Type); if (r.Ramp && r.TakesSpeed) ids.Add("rotore-rampa"); }
         if (s.So2rDevice != "none") ids.Add("so2r-" + s.So2rDevice);
         if (s.MultiOpEnabled) ids.Add("multi-op");
         if (s.QLog?.Enabled == true) ids.Add("qlog");

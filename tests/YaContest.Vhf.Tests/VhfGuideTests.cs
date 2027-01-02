@@ -152,16 +152,17 @@ public class VhfGuideTests
         await Bad("collegamento a x:1…", "non risponde");
     }
 
-    [Fact]
-    public async Task Prova_della_chat_col_client_vero_e_un_server_finto()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]   // server che tace per più di un secondo: con TcpClient.Connected, su .NET 8, il client non entrava mai nella stanza
+    public async Task Prova_della_chat_col_client_vero_e_un_server_finto(bool parla)
     {
         var l = new TcpListener(IPAddress.Loopback, 0); l.Start(); var got = new StringBuilder();
         var srv = Task.Run(async () =>
         {
             using var t = await l.AcceptTcpClientAsync(); var s = t.GetStream(); var buf = new byte[500]; int n;
             async Task Send(string x) => await s.WriteAsync(Encoding.ASCII.GetBytes(x));
-            // il server vero parla di continuo mentre si entra; se tace per un secondo, su .NET 8 il client non arriva alla stanza (KstTelnet.cs, TcpClient.Connected)
-            _ = Task.Run(async () => { try { while (true) { await Task.Delay(300); await Send("benvenuto\r\n"); } } catch (Exception) { } });
+            if (parla) _ = Task.Run(async () => { try { while (true) { await Task.Delay(300); await Send("benvenuto\r\n"); } } catch (Exception) { } });
             await Send("Login: ");
             try
             {

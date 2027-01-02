@@ -394,6 +394,8 @@ public sealed partial class MainWindow : Window
                 Item("Log Cabrillo, ADIF o EDI…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
+            Item("Porta tutto su un altro PC…", () => _ = MoveProfile(this, false)),
+            Item("Riprendi da un altro PC…", () => _ = MoveProfile(this, true)),
             Item("Invia i QSO a LoTW e QRZ…", ShowSendLog),
             Item("Copia questo contest nel log di stazione", CopyToStationLog),
             Item("Invia tutto il log a Club Log", () => _ = Services?.UploadLogToClubLogAsync()),

@@ -218,7 +218,12 @@ public sealed partial class SetupGuideWindow : Window
         _title.Text = SetupGuide.Title(step);
         switch (step)
         {
-            case GuideStep.Language: LanguagePage(); break;
+            case GuideStep.Language:
+                LanguagePage();
+                if (!_p.Pending || _news) break;   // solo in una nuova installazione
+                Say("Hai già YA-CONTEST su un altro PC? Lì scegli File › Porta tutto su un altro PC…, poi riprendi da qui log, impostazioni, macro e messaggi vocali.");
+                Actions(Btn("Riprendi da un altro PC…", () => _w.MoveProfile(this, true)));
+                break;
             case GuideStep.Station:
                 Say("Il tuo nominativo e il tuo locatore valgono per tutti i contest. Il locatore serve per distanze, direzioni d'antenna e contest VHF: due lettere, due cifre, due lettere, per esempio JN70CN.");
                 Say("Nella stessa finestra ci sono provincia, zone e potenza: i contest le chiedono nello scambio.");

@@ -16,6 +16,25 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 - **IAC con più operatori**: un log solo, con doppi, punti e file EDI separati per ognuno, anche con più PC in rete. Le stazioni da rifare si copiano dall'operatore di prima.
 - **Messaggi**: a ogni contest nuovo il programma ti fa verificare le macro.
 
+### Trasmissione, radio e amplificatori
+
+- **Guardiano della trasmissione**: se il programma cade, viene chiuso a forza o resta bloccato mentre trasmetti, la radio torna in ricezione. Con il programma bloccato del tutto la porta seriale resta sua: va chiuso a mano.
+- **Errore imprevisto**: si ferma la trasmissione, compare un avviso e il programma continua.
+- **Cavo staccato**: radio, keyer, PTT e rotore si ricollegano da soli. Se il PTT non è pronto il messaggio non parte e il QSO resta nei campi.
+- **Amplificatore**: prima di trasmettere si aspetta la conferma della banda; se non arriva va in STBY e si usa la sola radio. Se non conferma nemmeno lo STBY la trasmissione si blocca con un messaggio. **Con un Italab provalo prima di una gara.**
+- **SPE Expert**: pannello con OPER, STBY, TUNE, antenna, ingresso, potenza, strumenti e accensione dal PC.
+- **STOP del rotore**: «fermo» si legge solo quando l'antenna è ferma davvero; se il comando non arriva si ritenta.
+
+### Log, rete e impostazioni
+
+- **Impostazioni**: un file rovinato non azzera più tutto, torna l'ultima copia buona. Il log dell'ultima volta non trovato si chiede, e in gara la chiusura chiede conferma.
+- **Importazione**: un riepilogo solo per tutti i file, copia del log prima, un solo Annulla. Un file EDI corretto a mano non si riscrive senza chiedere.
+- **Cartella delle copie**: il pulsante «Sfoglia…» in Impostazioni › Rete › Backup.
+- **Rete fra postazioni**: la parola segreta la crea la principale, e ogni PC nuovo si accetta una volta con un codice di 6 cifre. La finestra non si ferma più mentre arriva il log. **Aggiorna tutti i PC insieme, mai a gara in corso.**
+- **WSJT-X su un altro computer**: ora va accesa la casella «Da un altro PC» in Impostazioni › Rete.
+- **Cluster e Club Log**: un cluster muto si ricollega da solo; un QSO rifiutato da Club Log non blocca più gli altri.
+- **Setup di Windows interrotto**: torna da sola la versione di prima.
+
 ### HF e programma
 
 - **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
@@ -33,7 +52,7 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 - **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest, e quando vietano di trasmettere sopra il log lampeggia «TX VIETATO». Nuova finestra «Postazioni in rete» (Alt+J) con messaggi (Alt+G) e nominativi da passare. Se la postazione principale si ferma un'altra prende il suo posto con «Diventa principale». Un log di un'altra gara non si unisce più da solo, CLEARLOG si dà solo dalla principale e prima fa una copia, e un avviso dice se gli orologi dei PC non vanno d'accordo. Anche i QTC sono condivisi. Aggiorna tutte le postazioni alla stessa versione.
 - **Un operatore con due PC**: il messaggio di un QSO ferma il CQ dell'altra radio.
 
-Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. Lo stesso vale per IC-9700, rotori, transverter e amplificatori.
+Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. Lo stesso vale per IC-9700, rotori, transverter, amplificatori e guardiano della trasmissione.
 
 **Chi usa .rpm, Arch o Slackware**: l'aggiornamento automatico vale dalla versione successiva a questa.
 

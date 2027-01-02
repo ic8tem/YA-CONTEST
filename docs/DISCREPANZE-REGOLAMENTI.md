@@ -46,7 +46,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **ARRL10**: mancano i moltiplicatori regione ITU delle /MM.
 - **AGCWQRPP**: le note danno intervalli su 40/15/10 m che il regolamento non indica (solo 80 e 20 m).
 - **ARI4080**: rulesUrl corretto (contest.ari.it/hf_web/rules/).
-- **AGBNEMIGA, AGBPARTY, AGBNYSB**: solo fonti vecchie (2002–2005).
+- **AGBNEMIGA, AGBPARTY, AGBNYSB**: rivisti il 2027-01-02 su ev5agb.com; nessuna classifica dopo il 2022.
 - **ALARA**: tipo OM dedotto dal campo socio (Y, YL, A, M, ALARA = YL).
 
 ## Gruppo 3
@@ -54,7 +54,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **NSARA**: logFormat "adif" ma il regolamento chiede carta, testo o ASCII.
 - **LABREDX**: doppi per modo da confermare.
 - **MQC144**: QRP o QRO nello scambio inviato dalla potenza della stazione (fino a 5 W QRP, e ogni QSO vale doppio); fra due QRP il raddoppio si applica una volta sola (×2): il regolamento non dice se sono due.
-- **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: solo fonte 2001.
+- **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: rivisto il 2027-01-02 sul regolamento UARL 2026.
 
 ## Gruppo 5
 - **QRP ARCI** (Fall, Spring, Hoot Owl, Summer, Holiday): gli SPC sembrano contare per banda; oggi una volta nel contest.

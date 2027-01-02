@@ -86,7 +86,8 @@ public static class LogCompare
     {
         var name = mult.StartsWith("Extra ", StringComparison.Ordinal) ? "" : mult;
         var r = def.Mults.Where(m => name.StartsWith((m.Label.Length > 0 ? m.Label : m.Id) + " ", StringComparison.Ordinal)).OrderByDescending(m => m.Label.Length).FirstOrDefault();
-        return r?.Per switch { "band" => q.Band, "bandmode" => q.Band + " " + ModeName(def, q.Mode), "mode" => ModeName(def, q.Mode), _ => "" };
+        return r?.Per switch { "band" => q.Band, "bandmode" => q.Band + " " + ModeName(def, q.Mode), "mode" => ModeName(def, q.Mode),
+            "bandperiod" => $"{q.Band} {q.TimeUtc.AddTicks(-(q.TimeUtc.Ticks % ((def.DupePeriodMinutes ?? 1440) * TimeSpan.TicksPerMinute))):HH:mm}", _ => "" };
     }
 
     /// <summary>I modi come li conta il punteggio: fonia, CW e i digitali tutti insieme (chi l'ha fatto in PSK non l'ha perso in RTTY). Se il contest ha

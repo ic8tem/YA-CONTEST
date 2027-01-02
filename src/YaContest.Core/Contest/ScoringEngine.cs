@@ -573,6 +573,9 @@ public sealed class ScoringEngine
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
     string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
 
+    /// <summary>Turno di DupePeriodMinutes in cui cade l'ora (0 se il contest non ha turni).</summary>
+    static long PeriodOf(ContestDefinition def, DateTime utc) => def.DupePeriodMinutes is int pm && pm > 0 ? (long)(utc - DateTime.UnixEpoch).TotalMinutes / pm : 0;
+
     /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
     public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;
 
@@ -620,6 +623,7 @@ public sealed class ScoringEngine
         "bandmode" => $"{r.Id}|{q.Band}|{ModeGroup(q.Mode)}|{v}",
         "mode" => $"{r.Id}|{ModeGroup(q.Mode)}|{v}",
         "contest" => $"{r.Id}|{v}",
+        "bandperiod" => $"{r.Id}|{q.Band}|{v}|{PeriodOf(Def, q.TimeUtc)}",   // campionato ucraino: regioni nuove a ogni turno
         _ => $"{r.Id}|{q.Band}|{v}",
     };
 

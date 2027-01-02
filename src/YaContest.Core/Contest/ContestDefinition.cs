@@ -25,6 +25,11 @@ public sealed class ContestDefinition
     public string RulesVersion { get; set; } = "";
     /// <summary>Regola della data, testo libero per il calendario (es. "ultimo weekend completo di novembre").</summary>
     public string When { get; set; } = "";
+    /// <summary>Perché il contest non si propone più (nessuna classifica da più di 3 anni); vuoto = si propone. La definizione resta:
+    /// i log già fatti si aprono, si contano e si importano come prima.</summary>
+    public string Retired { get; set; } = "";
+    /// <summary>I contest da proporre per un log nuovo.</summary>
+    public static List<ContestDefinition> Offered(IEnumerable<ContestDefinition> all) => all.Where(d => d.Retired.Length == 0).ToList();
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
 
@@ -300,7 +305,7 @@ public sealed class MultRule
     /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call
     /// | firstLetter:&lt;campo&gt; (prima lettera del campo ricevuto, cifre iniziali saltate: distretto DARC dal DOK nel WAG, "60CHILD" → C)</summary>
     public string Source { get; set; } = "dxcc";
-    /// <summary>band | bandmode | mode | contest</summary>
+    /// <summary>band | bandmode | mode | contest | bandperiod (banda e turno di <see cref="ContestDefinition.DupePeriodMinutes"/>)</summary>
     public string Per { get; set; } = "band";
     /// <summary>La finestra dei moltiplicatori mostra i modi fatti anche se il moltiplicatore vale una volta per banda (ARI DX).</summary>
     public bool ShowModes { get; set; }

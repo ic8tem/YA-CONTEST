@@ -19,7 +19,7 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | 9KCC 15-m Contest | LEGACY CONTEST | 9KCC-{MODE} | — | segnato da DXLog come LEGACY (non più svolto o sostituito): non esaminato |  |
 | A.R.I. International DX Contest | — | ARI-DX | `ARIDX.json` |  | [regolamento](https://contest.ari.it/hf_web/index_hf.php) |
 | A1CLUB Weekly Contest | — | AWT | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](https://a1club.org/contest/awt/AWTen.pdf) (non verificato) |
-| AGB Party Contest | — | AGB-PARTY | `AGBPARTY.json` |  | [regolamento](https://www.qsl.net/eu1eu/agb_party.htm) |
+| AGB Party Contest | — | AGB-PARTY | `AGBPARTY.json` |  | [regolamento](http://www.ev5agb.com/contest/agb_party.htm) |
 | AGCW Handtastenparty | — | AGCW-HTP | `AGCWHTP.json` |  | [regolamento](https://www.agcw.de/contest/htp/htp-en/) |
 | AGCW Happy New Year Contest | — | AGCW HNY | `AGCWHNY.json` |  | [regolamento](https://www.agcw.de/contest/hnyc/hnyc-engl/) |
 | AGCW QRP Contest | — | AGCW-QRP | `AGCWQRP.json` |  | [regolamento](https://www.agcw.de/contest/qrp/qrp-c-engl/) |
@@ -299,7 +299,7 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | Oklahoma QSO Party (OKQP) | NA QSO PARTY | OK-QSO-PARTY | `QP_OK.json` |  | [regolamento](http://www.k5cm.com/okqp2026rules.pdf) |
 | Old New Year Contest | — | RADIO-ONY | — | organizzato dalla rivista «Радио»: radio.ru irraggiungibile (503) il 2026-12-20 | [link DXLog](https://www.contest.ru/old-new-year-sng-contest/) (non verificato) |
 | Ontario QSO Party (OQP) | NA QSO PARTY | ON-QSO-PARTY | `QP_ON.json` |  | [regolamento](https://va3cco.com/oqp/rules.htm) |
-| Open Ukraine RTTY Championship | DIGITAL MODES | UKR-CHAMP-RTTY | `OPENUKRRTTY.json` |  | [regolamento](https://www.qsl.net/ru3rq/rules/urrtty.htm) |
+| Campionato ucraino HF, RTTY (Open Ukraine RTTY Championship) | DIGITAL MODES | UKR-CHAMP-RTTY | `OPENUKRRTTY.json` |  | [regolamento](https://uarl.org.ua/files/stories2026/Reglament_ChU-2026-or-040226.pdf) |
 | Original QRP Contest | — | OQRP | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](http://www.qrpcc.de/contestrules/oqrpr.html) (non verificato) |
 | PA Beker | PA LOCAL CONTEST | PABEKER-{MODE} | — | contest nazionale/locale (PA): non esaminato in questo giro | [link DXLog](https://www.veron.nl/vereniging/commissies-en-werkgroepen/traffic-bureau/hf-contesten/pa-beker/pa-beker-reglement/) (non verificato) |
 | PACC Contest | — | PACC | `PACC.json` |  | [regolamento](https://veron.nl/wp-content/uploads/2025/12/PACC_2026_rules_eng.pdf) |

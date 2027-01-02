@@ -60,7 +60,7 @@ public static class InterlockDefinition
         ("EUHFC", "1,2,8", Note.ModeChange),
         ("BARTGHF BARTGSPRINT", "MS", Note.Min5),
         ("OKDXRTTY", "C", Note.Min5),
-        ("OPENUKRRTTY", "D", Note.Min10),
+        ("OPENUKRRTTY", "MO", Note.Min5),
         ("IARUHF", "HQ", Note.PerMode),
         ("QP_FL", "MM-*", Note.PerMode),
         ("QP_ID", "MM", Note.PerMode),

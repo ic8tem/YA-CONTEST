@@ -3,17 +3,23 @@
  "name": "AGB New Year Snowball Contest",
  "cabrillo": "AGB-NYSB",
  "sponsor": "AGB (Activity Group of Belarus)",
- "rulesUrl": "https://www.qsl.net/e/eu1eu/contest/contests.htm",
- "rulesVersion": "DA VERIFICARE · solo copie vecchie (2002–2005) su qsl.net/eu1eu, nessun regolamento ufficiale attuale né specifica Cabrillo",
+ "rulesUrl": "http://www.ev5agb.com/contest/agb_nysb.htm",
+ "rulesVersion": "Regolamento senza anno (con le categorie FT8 e FT4 aggiunte nel 2020), ultimo pubblicato dal club su ev5agb.com · verificato sul regolamento ufficiale il 2027-01-02 · resta incerto: se la gara si fa ancora (nessuna classifica dopo il 1° gennaio 2022), il nome Cabrillo (il regolamento non lo scrive), la scadenza (3 settimane nella pagina in inglese, un mese in quella in russo)",
  "when": "1° gennaio, 00:00–01:00 UTC",
+ "retired": "nessuna classifica da più di 3 anni: l'ultima è del 1° gennaio 2022 (http://www.ev5agb.com/contest/contests_res.htm, letto il 2027-01-02)",
  "modes": [
   "CW",
-  "SSB"
+  "SSB",
+  "RTTY",
+  "PSK",
+  "FT8",
+  "FT4",
+  "DIGI"
  ],
  "bands": [
   "80"
  ],
- "dupe": "mode",
+ "dupe": "bandExactMode",
  "dupePeriodMinutes": 15,
  "stationTypes": {
   "AGB": {
@@ -50,6 +56,15 @@
  "points": [
   {
    "when": {
+    "mode": [
+     "FT8",
+     "FT4"
+    ]
+   },
+   "points": 1
+  },
+  {
+   "when": {
     "his": "AGB"
    },
    "points": 5
@@ -73,20 +88,38 @@
    "source": "rcvd:agb",
    "per": "contest",
    "label": "Socio AGB",
-   "regex": "^[0-9]+$"
+   "regex": "^[0-9]+$",
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "RTTY",
+     "PSK",
+     "DIGI"
+    ]
+   }
   },
   {
    "id": "dxcc",
    "source": "waeDxcc",
    "per": "contest",
-   "label": "DXCC/WAE"
+   "label": "DXCC/WAE",
+   "when": {
+    "mode": [
+     "CW",
+     "PH",
+     "RTTY",
+     "PSK",
+     "DIGI"
+    ]
+   }
   }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Solo 80 m (CW 3510–3555, SSB 3700–3750). Stazione lavorabile di nuovo in ogni periodo di 15 minuti (xx:00–14, 15–29, 30–44, 45–59) una volta in CW e una in SSB. Scambio: RS(T) + progressivo; i soci AGB aggiungono /numero socio (599001/060: qui il numero socio va nel terzo campo). Punti: stesso continente 1, altro continente 3, con soci AGB 5. Moltiplicatori: ogni socio AGB + ogni paese DXCC/WAE (una volta nel contest). Punteggio: punti × moltiplicatori. Fonte: solo vecchie copie su qsl.net/eu1eu (AGB, Activity Group of Belarus), nessuna pagina ufficiale attuale trovata.",
+ "notes": "Solo 80 m: CW 3510–3555, SSB 3700–3750, digitale 3570–3600 kHz (consigliate; vietati però CW nel tratto SSB e SSB nel tratto CW). La stessa stazione si rilavora in ogni periodo di 15 minuti (00:00–14, 15–29, 30–44, 45–59), una volta in CW, una in SSB e una in ogni modo digitale. Scambio: RS(T) + progressivo; i soci AGB aggiungono il numero di socio (599001/060 o 599001A60: qui va nel terzo campo). Punti: stesso continente 1, altro continente 3, con soci AGB 5. Moltiplicatori: ogni socio AGB + ogni paese DXCC/WAE (una volta nel contest). Punteggio: punti × moltiplicatori. In FT8 e FT4 si fanno QSO normali senza numero (nel programma il campo Nr resta vuoto e il QSO risulta incompleto), 1 punto l'uno e senza moltiplicatori: nelle categorie solo FT8 o FT4 il risultato ufficiale è il numero dei QSO, mentre il programma mostra 0 perché mancano i moltiplicatori. Ultime classifiche pubblicate sul sito del club: New Year Snowball 1° gennaio 2022, Party 17 dicembre 2021, Nemiga 16 settembre 2022; dopo, nessuna.",
  "rules": {
-  "source": "Fonte: solo la vecchia copia del regolamento su qsl.net/eu1eu (programma contest AGB (in russo, anni 2002–2005)), https://www.qsl.net/e/eu1eu/contest/contests.htm; nessun regolamento ufficiale attuale trovato; verificato il 2026-12-20",
+  "source": "Regolamento sul sito del club AGB, http://www.ev5agb.com/contest/agb_nysb.htm (inglese) e agb_nysb_rus.htm (russo), letto il 2027-01-02; classifiche: http://www.ev5agb.com/contest/contests_res.htm",
   "timing": {
    "durationHours": 1
   },
@@ -156,16 +189,48 @@
    },
    {
     "id": "J",
-    "label": "J – Digitale (RTTY, PSK, AMTOR, PACTOR…)",
+    "label": "J – Digitale (RTTY, PSK…)",
     "mode": "DIGI"
+   },
+   {
+    "id": "K",
+    "label": "K – Singolo operatore FT8, socio AGB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "QSO normali senza numero, 1 punto l'uno, senza moltiplicatori."
+   },
+   {
+    "id": "L",
+    "label": "L – Singolo operatore FT4, socio AGB",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "QSO normali senza numero, 1 punto l'uno, senza moltiplicatori."
+   },
+   {
+    "id": "M",
+    "label": "M – Singolo operatore FT8",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "QSO normali senza numero, 1 punto l'uno, senza moltiplicatori."
+   },
+   {
+    "id": "N",
+    "label": "N – Singolo operatore FT4",
+    "operator": "SINGLE-OP",
+    "band": "80M",
+    "mode": "DIGI",
+    "notes": "QSO normali senza numero, 1 punto l'uno, senza moltiplicatori."
    }
   ],
   "submission": {
    "method": "email",
-   "address": "eu1eu@qsl.net",
-   "deadlineDays": 60,
-   "format": "other",
-   "notes": "Dopo 2 mesi dalla fine non si accettano più log. Log con ora UTC, modo, nominativo, rapporti inviato e ricevuto, moltiplicatori (solo la prima volta) e punti di ogni QSO. Anche per posta: EU1EU, P.O.Box 143, Minsk 220005, Bielorussia."
+   "address": "eu1eu@mail.ru",
+   "deadlineDays": 21,
+   "format": "cabrillo",
+   "notes": "Entro 3 settimane (la pagina in russo dice un mese). Per posta: Igor «Harry» Getmann EU1EU, P.O.Box 143, Minsk 220005, Bielorussia."
   },
   "checks": {
    "serialIncreasing": true

@@ -990,7 +990,7 @@ public sealed partial class MainWindow : Window
 
     async Task PickContest(bool next30 = false)
     {
-        var dlg = new ContestPicker(_defs, _s, _cty, next30);
+        var dlg = new ContestPicker(ContestDefinition.Offered(_defs), _s, _cty, next30);
         var id = await dlg.ShowDialog<string?>(this);
         if (id == ContestDefinition.StationLogId) OpenStationLog();
         else if (id != null) await NewContest(id);

@@ -64,7 +64,37 @@ public sealed partial class AppServices
         OpenVhfModule(false);
     }
 
-    void OpenVhfModule(bool auto)
+    string? _vhfGuidePage;      // pagina della procedura guidata da aprire appena il modulo è collegato
+
+    /// <summary>La procedura guidata del modulo VHF, da una pagina («» = da dov'era rimasta); se il modulo è chiuso lo apre. Torna la frase da mostrare.</summary>
+    public string OpenVhfGuide(string page)
+    {
+        if (_vhf == null) return _s.VhfLink ? "Il collegamento col modulo VHF non è partito: forse è aperta un'altra copia di YA-CONTEST." : "Il modulo VHF ha bisogno di «Collegamento modulo VHF»: accendilo in Impostazioni › Rete.";
+        if (_vhf.Clients > 0) { SendVhfGuide(page); return "La procedura guidata si apre nella finestra del modulo VHF."; }
+        if (!VhfModuleRunning() && !OpenVhfModule(false)) return _w.ToastNow;
+        bool waiting = _vhfGuidePage != null; _vhfGuidePage = page;
+        if (waiting) return "Apro il modulo VHF…";
+        var until = DateTime.UtcNow.AddSeconds(40);
+        var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        t.Tick += (_, _) =>
+        {
+            bool on = _vhf is { Clients: > 0 };
+            if (!on && DateTime.UtcNow < until) return;
+            t.Stop(); var p = _vhfGuidePage ?? ""; _vhfGuidePage = null;
+            if (on) SendVhfGuide(p); else _w.Toast("Il modulo VHF non si è collegato: aprilo e premi «Procedura guidata»");
+        };
+        t.Start();
+        return "Apro il modulo VHF: la procedura guidata si apre nella sua finestra.";
+    }
+
+    void SendVhfGuide(string page)
+    {
+        if (OperatingSystem.IsWindows()) Safe(() => AllowSetForegroundWindow(-1));   // il clic è qui, la finestra da portare davanti è del modulo
+        Safe(() => _vhf?.Send(new { t = "guide", page }));
+    }
+
+    /// <summary>Falso se il modulo non è partito: il motivo è nell'avviso in basso.</summary>
+    bool OpenVhfModule(bool auto)
     {
         var exe = Path.Combine(AppContext.BaseDirectory, OperatingSystem.IsWindows() ? VhfModuleName + ".exe" : VhfModuleName);
         string? bad = null;
@@ -81,9 +111,11 @@ public sealed partial class AppServices
             }
         }
         catch (Exception ex) { Diagnostics.Write("Modulo VHF", ex); bad = "Il modulo VHF non si apre: " + ErrorText.Of(ex); }
-        if (bad == null || auto && _vhfMissingTold) return;
+        if (bad == null) return true;
+        if (auto && _vhfMissingTold) return false;
         _vhfMissingTold |= auto;   // da solo lo dice una volta; dal menu risponde sempre
         _w.Toast(bad);
+        return false;
     }
 
     /// <summary>

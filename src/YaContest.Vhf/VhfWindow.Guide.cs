@@ -69,18 +69,29 @@ public sealed partial class VhfWindow
         Bands = ContestBands().Select(b => b.Name).ToList(), Rotor = _link.RotorAz != null, Panadapter = _link.Rig is { Lend: true }, Room = _kst.Connected ? _kstRoom : 0,
     };
 
-    async Task OpenGuide()
+    async Task OpenGuide(VhfGuidePage? at = null)
     {
         if (_guideOpen) return;
         _guideOpen = true;
         try
         {
-            var w = new VhfGuideWindow(_s, new VhfGuideHost(GuideFacts, SwitchRoom, () => { _kst.Stop(); return NewKst(); }, KstClientName));
+            var w = new VhfGuideWindow(_s, new VhfGuideHost(GuideFacts, SwitchRoom, () => { _kst.Stop(); return NewKst(); }, KstClientName), at);
             await w.ShowDialog(this);
             if (w.Changed) SettingsApplied();
         }
         finally { _guideOpen = false; }
         RenderGuideRow();
+    }
+
+    /// <summary>La guida chiesta da YA-CONTEST: la finestra viene davanti. Se qui è già aperta una domanda resta quella.</summary>
+    async void GuideFromMain(string page)
+    {
+        for (int i = 0; i < 50 && !IsVisible; i++) await Task.Delay(100);   // modulo appena partito
+        if (!IsVisible) return;
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+        if (OwnedWindows.FirstOrDefault(w => w.IsVisible) is { } open) { open.Activate(); return; }
+        await OpenGuide(Enum.TryParse<VhfGuidePage>(page, out var p) ? p : null);
     }
 
     /// <summary>Dopo «Impostazioni…» o la guida: chi tiene una copia dei valori la rinfresca.</summary>

@@ -189,6 +189,20 @@ public class AllowedHoursTests
         }
     }
 
+    /// <summary>Una banda sola dove il regolamento ha solo ALL: le 24 ore restano. Vinceva l'overlay «Antenne limitate», che ha il solo operatore e nessuna ora.</summary>
+    [Theory]
+    [InlineData("SINGLE-OP 20M HIGH", "SOHP")]
+    [InlineData("SINGLE-OP 20M LOW", "SOLP")]
+    [InlineData("SINGLE-OP ALL HIGH", "SOHP")]
+    [InlineData("SINGLE-OP ASSISTED 20M HIGH RTTY ONE FIXED", "SOUHP")]
+    [InlineData("SINGLE-OP", "LIMITED-ANT")]                // senza potenza non si sceglie a caso una riga con le ore
+    [InlineData("MULTI-OP 20M HIGH", "MSHP")]
+    public void ArrlRtty_BandaSola_LeOreRestano(string cat, string id)
+    {
+        Assert.Equal(id, RulesChecker.MatchCategory(Def("ARRLRTTY"), cat)?.Id);
+        Assert.Equal(id.StartsWith("SO") ? 24d : (double?)null, TimeLimits.For(Def("ARRLRTTY"), cat)?.MaxOperatingHours);
+    }
+
     /// <summary>ARRL RTTY, terza pausa: il programma non la dice «già valida», perché riprendendo diventa attività.</summary>
     [Fact]
     public void TerzaPausaInCorso()

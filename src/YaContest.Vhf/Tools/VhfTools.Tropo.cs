@@ -101,7 +101,12 @@ public sealed partial class VhfTools
         ToolTip.SetTip(_tropoSrc, "Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS");
         _tropoSrc.SelectionChanged += (_, _) => PickTropoSource();
         _tropoHour = new ComboBox { MinWidth = 170 };
-        _tropoHour.SelectionChanged += (_, _) => { if (_tropoHour.SelectedIndex >= 0) { _tropoStep = _tropoHour.SelectedIndex; RenderTropo(); } };
+        _tropoHour.SelectionChanged += (_, _) =>
+        {
+            int i = _tropoHour.SelectedIndex;
+            if (i < 0 || _tropoFilling) return;
+            _tropoStep = i; _tropoWant = i > 0 && i < _tropoSteps.Count ? _tropoSteps[i] : null; RenderTropo();
+        };
         _tropoRotate = new Button { Content = "Gira il rotore", IsEnabled = false };
         _tropoRotate.Click += (_, _) => { if (_tropoSel == null) return; PauseTour(); _link.Rotor(_tropoSel.AzDeg); };
         _ltOpen = new Button { Content = "Apri LIVETROPOVHF" };
@@ -178,14 +183,15 @@ public sealed partial class VhfTools
             if (own)
             {
                 // senza la propria restano le mappe già sul disco, mai scaricate apposta
-                if (!await RefreshOwnAsync(lt) && !_tropo.HasData && !await Task.Run(() => lt != null && _tropo.LoadLiveTropo(lt, 72)))
+                if (!await RefreshOwnAsync(lt, force) && !_tropo.HasData && !(await LiveTropoMapsAsync(lt)).Any)
                     await Task.Run(() => _tropo.LoadCache(TropoCacheDir));
                 return;
             }
             bool ok = false;
             if (!force)
             {
-                ok = await Task.Run(() => lt != null && _tropo.LoadLiveTropo(lt, 72));
+                var live = await LiveTropoMapsAsync(lt);
+                ok = _s.TropoDownload ? live.All : live.Any;      // se ne manca una parte e si può scaricare, si scarica
                 if (!ok) ok = await Task.Run(() => _tropo.LoadCache(TropoCacheDir));
             }
             if (!ok && (_s.TropoDownload || force))
@@ -209,17 +215,38 @@ public sealed partial class VhfTools
         }
     }
 
+    /// <summary>Mappe di un LIVETROPOVHF installato; con gli scaricamenti permessi si chiede al sito se sono ancora quelle e di che ora sono.</summary>
+    async Task<(bool Any, bool All)> LiveTropoMapsAsync(string? dir)
+    {
+        if (dir == null) return (false, false);
+        _tropoCts?.Cancel(); _tropoCts = new CancellationTokenSource();
+        var ct = _tropoCts.Token; var http = _s.TropoDownload ? _http : null;
+        return await Task.Run(() => _tropo.LoadLiveTropoAsync(dir, 72, http!, ct));
+    }
+
     /// <summary>Previsione propria: mostra subito la griglia salvata, poi scarica se serve (circa un minuto e mezzo, fuori dal thread della finestra).</summary>
-    async Task<bool> RefreshOwnAsync(string? liveTropo)
+    async Task<bool> RefreshOwnAsync(string? liveTropo, bool force)
     {
         var loc = MyLoc;
         if (!LocOk(loc)) { _tropoStatus.Text = NoLocator; return false; }
         _tropoCts?.Cancel(); _tropoCts = new CancellationTokenSource();
         var ct = _tropoCts.Token;
+        await LoadOwnAsync(liveTropo, loc);
+        if (OwnReady) RecomputeTropo();
+        if (!_s.TropoDownload && !force) return _own.Covers(loc, DateTime.UtcNow);   // scaricamento spento nelle impostazioni
+        return await DownloadOwnAsync(loc, ct);
+    }
+
+    /// <summary>Griglia salvata sul disco, se quella in memoria non va bene per adesso.</summary>
+    Task LoadOwnAsync(string? liveTropo, string loc)
+    {
         // climatologia ITU-R P.453 dei condotti: solo se l'utente l'ha scaricata con LIVETROPOVHF (o messa in tropo/P453)
         var p453 = new[] { liveTropo ?? "", TropoCacheDir }.Where(d => d.Length > 0).Select(d => Path.Combine(d, "P453")).FirstOrDefault(Directory.Exists);
-        await Task.Run(() => { P453.Use(p453); if (!_own.Covers(loc, DateTime.UtcNow)) _own.LoadCache(TropoCacheDir, loc); });
-        if (OwnReady) RecomputeTropo();
+        return Task.Run(() => { P453.Use(p453); if (!_own.Covers(loc, DateTime.UtcNow)) _own.LoadCache(TropoCacheDir, loc); });
+    }
+
+    async Task<bool> DownloadOwnAsync(string loc, CancellationToken ct)
+    {
         using var http = NewHttp();
         http.Timeout = TimeSpan.FromSeconds(90);   // il singolo ritaglio ha il suo limite di 60 s
         return await Task.Run(() => _own.UpdateAsync(http, TropoCacheDir, loc, ct));
@@ -249,10 +276,26 @@ public sealed partial class VhfTools
         }
     }
 
+    string _tropoLoc = "";
+    DateTime? _tropoWant;          // ora scelta a mano; null = adesso
+    bool _tropoFilling;            // elenco delle ore in riempimento dal programma
+
+    /// <summary>Tabella e rosa in pari con l'orologio e col locatore: senza, «ora» restava quella dell'ultimo scaricamento, fino a 6 ore prima.</summary>
+    void TropoClock()
+    {
+        if (!TropoReady || !LocOk(MyLoc) || _tropoBusy) return;
+        if (_tropoDirs.Count == 0 || _tropoLoc != MyLoc || _tropoSteps.Count == 0 || _tropoSteps[0] != TropoOutlook.Steps(DateTime.UtcNow)[0]) RecomputeTropo();
+    }
+
+    /// <summary>Posto nell'elenco delle ore di quella scelta a mano: la più vicina (a pari distanza la successiva); «adesso» se non scelta o già passata.</summary>
+    internal static int KeepStep(DateTime? want, IReadOnlyList<DateTime> steps) =>
+        want is not { } w || steps.Count == 0 || w <= steps[0] ? 0 : Enumerable.Range(0, steps.Count).OrderBy(i => Math.Abs((steps[i] - w).TotalMinutes)).ThenByDescending(i => i).First();
+
     void RecomputeTropo()
     {
         if (!LocOk(MyLoc)) { _tropoStatus.Text = NoLocator; return; }
-        var me = Geo.FromLocator(MyLoc);
+        var loc = MyLoc;
+        var me = Geo.FromLocator(loc);
         var steps = TropoOutlook.Steps(DateTime.UtcNow);
         var src = TropoSourceNow;
         _ = Task.Run(() => TropoOutlook.Directions((la, lo, t) => TropoValue(src, la, lo, t), me, steps)).ContinueWith(t =>
@@ -260,10 +303,14 @@ public sealed partial class VhfTools
             if (t.IsFaulted) return;
             Dispatcher.UIThread.Post(() =>
             {
-                if (src != TropoSourceNow) return;   // sorgente cambiata nel frattempo
-                _tropoDirs = t.Result; _tropoSteps = steps;
+                if (src != TropoSourceNow || loc != MyLoc) return;   // sorgente o locatore cambiati nel frattempo
+                _tropoStep = KeepStep(_tropoWant, steps);
+                _tropoDirs = t.Result; _tropoSteps = steps; _tropoLoc = loc;
+                if (_tropoSel != null) _tropoSel = _tropoDirs.FirstOrDefault(d => d.Target.Prefix == _tropoSel.Target.Prefix);
+                _tropoFilling = true;
                 _tropoHour.ItemsSource = steps.Select((s, i) => i == 0 ? $"adesso ({s:dd/MM HH}Z)" : $"+{(s - steps[0]).TotalHours:0} h ({s:ddd dd HH}Z)").ToList();
-                _tropoHour.SelectedIndex = Math.Min(_tropoStep, steps.Count - 1);
+                _tropoHour.SelectedIndex = _tropoStep;
+                _tropoFilling = false;
                 RenderTropo();
             });
         });

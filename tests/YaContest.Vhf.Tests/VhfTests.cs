@@ -115,7 +115,7 @@ public class AirTests
 public class DemTests
 {
     /// <summary>GeoTIFF minimo come quelli Copernicus: float32, una tessera, DEFLATE, predittore 3.</summary>
-    static byte[] Tiff(int n, Func<int, int, float> h)
+    internal static byte[] Tiff(int n, Func<int, int, float> h, int rows = -1)
     {
         var raw = new byte[n * n * 4];
         for (int r = 0; r < n; r++)
@@ -128,7 +128,7 @@ public class DemTests
             for (int i = planes.Length - 1; i > 0; i--) planes[i] = (byte)(planes[i] - planes[i - 1]);
             planes.CopyTo(raw, r * n * 4);
         }
-        var ms = new MemoryStream(); using (var z = new ZLibStream(ms, CompressionLevel.Fastest, true)) z.Write(raw);
+        var ms = new MemoryStream(); using (var z = new ZLibStream(ms, CompressionLevel.Fastest, true)) z.Write(raw, 0, rows < 0 ? raw.Length : rows * n * 4);
         var data = ms.ToArray();
         var o = new MemoryStream(); var w = new BinaryWriter(o);
         w.Write((byte)'I'); w.Write((byte)'I'); w.Write((ushort)42); w.Write(8u);
@@ -161,13 +161,16 @@ public class DemTests
         Assert.Equal(t.At(41.5, 14.5), u.At(41.5, 14.5));
     }
 
+    /// <summary>Zona 41N 14E con una fascia alta 3000 m nel mezzo.</summary>
+    internal static DemTile Wall() => DemTile.FromGeoTiff(Tiff(120, (r, c) => c is > 55 and < 65 ? 3000 : 0));
+
     [Fact]
     public void Linea_di_vista_su_un_monte()
     {
         var dir = Path.Combine(Path.GetTempPath(), "dem-los-" + Guid.NewGuid());
         var dem = new CopernicusDem(dir);
         // un "monte" di 3000 m in una fascia a metà della tessera
-        DemTile.FromGeoTiff(Tiff(120, (r, c) => c is > 55 and < 65 ? 3000 : 0)).Save(Path.Combine(dir, CopernicusDem.TileName(41, 14, false) + ".q16"));
+        Wall().Save(Path.Combine(dir, CopernicusDem.TileName(41, 14, false) + ".q16"));
         var st = new GeoPoint(41.5, 14.05);
         Assert.False(dem.LineOfSight(st, 10, new GeoPoint(41.5, 14.95), 1000));   // aereo basso dietro il monte
         Assert.True(dem.LineOfSight(st, 10, new GeoPoint(41.5, 14.95), 12000));   // aereo alto

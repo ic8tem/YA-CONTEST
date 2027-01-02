@@ -77,6 +77,7 @@ public sealed partial class VhfWindow : Window
         _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
         _dem.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Terreno", m, true);
         _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
+        _dem.Loaded += () => Dispatcher.UIThread.Post(RenderWindows);
 
         _chatList.ItemsSource = _chat;
         var connect = new Button { Content = "Collega ON4KST" };
@@ -144,7 +145,8 @@ public sealed partial class VhfWindow : Window
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
         // in basso: aircraft scatter, panadapter (SDRplay o IC-7610, preso in prestito da YA-CONTEST) e gli strumenti VHF
-        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList());
+        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList(), _dem.Elevation);
+        btns.Children.Insert(1, _tools.MapButton);
         _pan = new VhfPanadapter(_s, _link);
         var bottomTabs = new TabControl { Margin = new Thickness(10, 0, 10, 10) };
         air.Margin = new Thickness(0);
@@ -643,7 +645,7 @@ public sealed partial class VhfWindow : Window
     {
         if (!TryDx(out var u) || !YaContest.Core.Geo.Locator.IsValid(_link.Hello.MyLoc)) return new();
         var o = new ScatterOptions { CorridorKm = _s.CorridorKm, K = _s.KFactor, MyAntM = _s.AntennaM };
-        o.LineOfSight = (st, pl, alt) => _dem.LineOfSight(st, st.Equals(Geo.FromLocator(_link.Hello.MyLoc)) ? _s.AntennaM : 10, pl, alt, _s.KFactor);
+        o.LineOfSight = (st, pl, alt) => _dem.LineOfSight(st, st.Equals(Geo.FromLocator(_link.Hello.MyLoc)) ? _s.AntennaM : 10, pl, alt, _s.KFactor, wait: false);
         return Scatter.Windows(Geo.FromLocator(_link.Hello.MyLoc), Geo.FromLocator(u.Locator), _planes, DateTime.UtcNow, o);
     }
 

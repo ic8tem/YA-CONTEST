@@ -145,6 +145,8 @@ public sealed class TropoCacheEntry
     public string File { get; set; } = "";
     public DateTime RunUtc { get; set; }
     public DateTime FetchedUtc { get; set; }
+    /// <summary>Lo scaricamento non era completo: si riprova prima (<see cref="TropoIndex.RetryHours"/>).</summary>
+    public bool Partial { get; set; }
 }
 
 /// <summary>
@@ -156,6 +158,9 @@ public sealed class TropoIndex
 {
     /// <summary>Stesso intervallo di aggiornamento di LIVETROPOVHF (Pressure.RefreshHours = 6).</summary>
     public const double RefreshHours = 6;
+    /// <summary>Dopo uno scaricamento a metà si riprova dopo un'ora.</summary>
+    public const double RetryHours = 1;
+    static DateTime Age(DateTime fetchedUtc, bool partial) => partial ? fetchedUtc.AddHours(RetryHours - RefreshHours) : fetchedUtc;
 
     public List<TropoCalibration> Calibrations = TropoCalibration.Defaults();
     public string Status = "Indice tropo: nessun dato";
@@ -176,11 +181,11 @@ public sealed class TropoIndex
     /// <summary>Decodifica di un'immagine (sostituibile nelle prove).</summary>
     public static Func<byte[], (int w, int h, int stride, byte[] px, bool rgba)> Decoder = ReadPixels;
 
-    /// <summary>Sostituisce le immagini lette (per fonte e regione).</summary>
-    public void SetRasters(IEnumerable<TropoRaster> list)
+    /// <summary>Sostituisce le immagini lette (per fonte e regione). <paramref name="fetchedUtc"/> = quando sono state scaricate (adesso, se manca).</summary>
+    public void SetRasters(IEnumerable<TropoRaster> list, DateTime? fetchedUtc = null)
     {
         lock (_lock) { _rasters = list.ToList(); _cand.Clear(); Version++; }
-        LastUpdateUtc = DateTime.UtcNow;
+        LastUpdateUtc = fetchedUtc ?? DateTime.UtcNow;   // lette dal disco restano vecchie come sono: a 6 ore si riscaricano
         Changed?.Invoke();
     }
 
@@ -207,15 +212,20 @@ public sealed class TropoIndex
         return (bytes, lm.HasValue ? lm.Value.UtcDateTime : DateTime.UtcNow);
     }
 
+    /// <summary>L'ora valida di una mappa serve: non è passata da più di 3 ore e sta nell'orizzonte (più 6 ore, per l'ultima colonna).</summary>
+    internal static bool Useful(DateTime validUtc, DateTime nowUtc, int maxHours) => validUtc >= nowUtc.AddHours(-3) && validUtc <= nowUtc.AddHours(maxHours + 6);
+
     static string IndexPath(string dir) => Path.Combine(dir, "tropo_indice.json");
 
     /// <summary>
     /// Scarica le immagini delle regioni scelte (come LIVETROPOVHF: per Hepburn legge la pagina della regione, per
     /// F5LEN i nomi fissi), solo le ore fino a <paramref name="maxHours"/>; le salva in <paramref name="cacheDir"/>.
+    /// Se ne arriva solo una parte, per le altre restano le mappe di prima che valgono ancora.
     /// </summary>
     public async Task UpdateAsync(HttpClient http, string cacheDir, int maxHours, CancellationToken ct)
     {
         var fresh = new List<TropoRaster>(); var index = new List<TropoCacheEntry>(); var problems = new List<string>(); var files = new List<byte[]>();
+        var holes = new HashSet<string>(); bool retry = false;   // regioni a cui manca qualcosa; mancanze da riprovare presto
         Directory.CreateDirectory(cacheDir);
         foreach (var fonte in new[] { "hepburn", "f5len" })
         {
@@ -223,50 +233,94 @@ public sealed class TropoIndex
             {
                 List<TropoImageRef> refs;
                 try { refs = await TropoSources.ListImages(http, reg); }
-                catch (Exception ex) { problems.Add($"{fonte} {reg.Nome}: {ex.Message}"); continue; }
-                // ore passate della corsa e oltre l'orizzonte richiesto: non servono
-                foreach (var im in refs.Where(x => x.Hours <= maxHours + 6))
+                catch (Exception ex) { problems.Add($"{fonte} {reg.Nome}: {ex.Message}"); holes.Add(reg.Key); retry = true; continue; }
+                if (refs.Count == 0) { problems.Add($"{fonte} {reg.Nome}: nessuna mappa in elenco"); holes.Add(reg.Key); retry = true; }
+                // ore già passate e oltre l'orizzonte richiesto: non servono. L'orizzonte si conta da adesso e non dalla corsa, che può
+                // avere più di un giorno (Hepburn ne fa una sola): contato dalla corsa mancavano le ultime ore
+                DateTime? regRun = null;   // F5LEN: la corsa si sa dalla prima immagine
+                foreach (var im in refs)
                 {
                     ct.ThrowIfCancellationRequested();
                     try
                     {
-                        if (im.RunUtc is DateTime known && known.AddHours(im.Hours) < DateTime.UtcNow.AddHours(-3)) continue;
+                        var known = im.RunUtc ?? regRun;
+                        if (known is DateTime k ? !Useful(k.AddHours(im.Hours), DateTime.UtcNow, maxHours) : im.Hours > maxHours + 6) continue;
                         var (bytes, produced) = await Download(http, im.Url, ct);
-                        var file = $"tropo_{reg.Key}_{im.Hours:000}.png";
                         var run = im.RunUtc ?? TropoSources.EstimateRun(fonte, produced);
+                        var file = $"tropo_{reg.Key}_{run:yyyyMMddHH}_{im.Hours:000}.png";   // con la corsa: le mappe nuove non coprono quelle di prima
                         var r = Build(reg, fonte, Decoder(bytes), im.Hours, run, im.Url, out var why);
-                        if (r == null) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {why}"); continue; }
+                        if (r == null) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {why}"); holes.Add(reg.Key); continue; }
+                        regRun ??= run;
                         fresh.Add(r);
                         index.Add(new TropoCacheEntry { Region = reg.Key, Fonte = fonte, Hours = im.Hours, Url = im.Url, File = file, RunUtc = run, FetchedUtc = DateTime.UtcNow });
                         files.Add(bytes);
                     }
-                    catch (OperationCanceledException) { throw; }
-                    catch (Exception ex) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {ex.Message}"); }
+                    catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }   // un tempo scaduto (40 s) è un'immagine persa, non un annullamento
+                    catch (Exception ex)
+                    {
+                        problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {ex.Message}"); holes.Add(reg.Key);
+                        retry |= ex is not HttpRequestException { StatusCode: System.Net.HttpStatusCode.NotFound };   // una mappa che il sito non ha non si richiede ogni ora
+                    }
                 }
                 Log?.Invoke($"{DateTime.UtcNow:HH:mm:ss}  {(fonte == "hepburn" ? "Hepburn" : "F5LEN")} {reg.Nome}: {fresh.Count(x => x.Region == reg.Key)} mappe lette");
             }
         }
         foreach (var p in problems.Take(12)) Log?.Invoke($"{DateTime.UtcNow:HH:mm:ss}  {p}");
-        if (fresh.Count > 0)
+        int got = fresh.Count;
+        if (holes.Count > 0) KeepOld(cacheDir, maxHours, holes, fresh, index, files);
+        if (got > 0)
         {
+            foreach (var e in index) e.Partial = retry;
             SaveCache(cacheDir, index, files);
-            SetRasters(fresh);
+            SetRasters(fresh, Age(DateTime.UtcNow, retry));
         }
-        Status = fresh.Count > 0 ? $"Indice tropo: {fresh.Count} mappe scaricate alle {DateTime.UtcNow:HH:mm} UTC" : "Indice tropo: nessuna mappa letta" + (problems.Count > 0 ? " (" + problems[0] + ")" : "");
+        else if (fresh.Count > 0 && !HasData) SetRasters(fresh, fresh.Max(x => x.FetchedUtc));   // niente di nuovo: meglio quelle di prima, con la loro età
+        Status = got > 0 ? $"Indice tropo: {got} mappe scaricate alle {DateTime.UtcNow:HH:mm} UTC" + (fresh.Count > got ? $", {fresh.Count - got} tenute da prima (scaricamento incompleto)" : "") : "Indice tropo: nessuna mappa letta" + (problems.Count > 0 ? " (" + problems[0] + ")" : "");
         Changed?.Invoke();
     }
 
+    /// <summary>Aggiunge a quelle nuove le mappe di prima delle regioni <paramref name="holes"/>, dal disco e dalla memoria: solo le ore che mancano e che servono ancora.</summary>
+    void KeepOld(string dir, int maxHours, HashSet<string> holes, List<TropoRaster> fresh, List<TropoCacheEntry> index, List<byte[]> files)
+    {
+        var now = DateTime.UtcNow; var mem = Rasters;
+        bool Missing(string region, DateTime valid) => holes.Contains(region) && Useful(valid, now, maxHours) && !fresh.Any(x => x.Region == region && Math.Abs((x.ValidUtc - valid).TotalMinutes) < 1);
+        try
+        {
+            foreach (var e in ReadIndex(dir).OrderByDescending(x => x.RunUtc))
+            {
+                if (!Missing(e.Region, e.RunUtc.AddHours(e.Hours)) || !File.Exists(Path.Combine(dir, e.File))) continue;
+                var r = mem.FirstOrDefault(x => x.Region == e.Region && x.RunUtc == e.RunUtc && x.Hours == e.Hours) ?? FromDisk(dir, e);
+                if (r != null) { fresh.Add(r); index.Add(e); files.Add(null); }
+            }
+        }
+        catch (Exception ex) { Log?.Invoke("Indice tropo salvato non leggibile: " + ex.Message); }
+        foreach (var r in mem.OrderByDescending(x => x.RunUtc)) if (Missing(r.Region, r.ValidUtc)) fresh.Add(r);   // prese da LIVETROPOVHF: qui sul disco non ci sono
+    }
+
+    static List<TropoCacheEntry> ReadIndex(string dir) => File.Exists(IndexPath(dir)) ? JsonSerializer.Deserialize<List<TropoCacheEntry>>(File.ReadAllText(IndexPath(dir))) ?? new() : new();
+
+    TropoRaster FromDisk(string dir, TropoCacheEntry e)
+    {
+        var reg = TropoSources.Regions.FirstOrDefault(r => r.Key == e.Region); var p = Path.Combine(dir, e.File);
+        if (reg == null || !RegionEnabled(reg) || !File.Exists(p)) return null;
+        var r = Build(reg, e.Fonte, Decoder(File.ReadAllBytes(p)), e.Hours, e.RunUtc, e.Url, out _);
+        if (r != null) r.FetchedUtc = e.FetchedUtc;
+        return r;
+    }
+
     /// <summary>
-    /// Immagini e indice su disco, solo a scaricamento finito: uno interrotto lascia intatto quello che c'era. L'indice vecchio
-    /// si toglie per primo, così non si abbina mai la sua corsa a immagini nuove.
+    /// Immagini e indice su disco, solo a scaricamento finito: uno interrotto lascia intatto quello che c'era. Prima le immagini
+    /// nuove (hanno la corsa nel nome, non coprono quelle di prima), poi l'indice tutto insieme, infine si tolgono quelle che non servono più.
     /// </summary>
     static void SaveCache(string dir, List<TropoCacheEntry> index, List<byte[]> files)
     {
         try
         {
-            File.Delete(IndexPath(dir));
-            for (int i = 0; i < index.Count; i++) File.WriteAllBytes(Path.Combine(dir, index[i].File), files[i]);
-            File.WriteAllText(IndexPath(dir), JsonSerializer.Serialize(index));
+            for (int i = 0; i < index.Count; i++) if (files[i] != null) File.WriteAllBytes(Path.Combine(dir, index[i].File), files[i]);
+            var tmp = IndexPath(dir) + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(index)); File.Move(tmp, IndexPath(dir), true);
+            var used = index.Select(x => x.File).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var f in Directory.GetFiles(dir, "tropo_*.png")) if (!used.Contains(Path.GetFileName(f))) File.Delete(f);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
@@ -276,20 +330,13 @@ public sealed class TropoIndex
     {
         try
         {
-            if (!File.Exists(IndexPath(cacheDir))) return false;
-            var idx = JsonSerializer.Deserialize<List<TropoCacheEntry>>(File.ReadAllText(IndexPath(cacheDir))) ?? new();
-            if (idx.Count == 0 || DateTime.UtcNow - idx.Max(x => x.FetchedUtc) > TimeSpan.FromHours(RefreshHours)) return false;
-            var list = new List<TropoRaster>();
-            foreach (var e in idx)
-            {
-                var reg = TropoSources.Regions.FirstOrDefault(r => r.Key == e.Region);
-                var p = Path.Combine(cacheDir, e.File);
-                if (reg == null || !RegionEnabled(reg) || !File.Exists(p)) continue;
-                var r = Build(reg, e.Fonte, Decoder(File.ReadAllBytes(p)), e.Hours, e.RunUtc, e.Url, out _);
-                if (r != null) { r.FetchedUtc = e.FetchedUtc; list.Add(r); }
-            }
+            var idx = ReadIndex(cacheDir);
+            if (idx.Count == 0) return false;
+            var age = Age(idx.Max(x => x.FetchedUtc), idx.Any(x => x.Partial));
+            if (DateTime.UtcNow - age > TimeSpan.FromHours(RefreshHours)) return false;
+            var list = idx.Select(e => FromDisk(cacheDir, e)).Where(r => r != null).ToList();
             if (list.Count == 0) return false;
-            SetRasters(list);
+            SetRasters(list, age);
             Status = $"Indice tropo: {list.Count} mappe (scaricate alle {idx.Max(x => x.FetchedUtc):HH:mm} UTC)";
             Changed?.Invoke();
             return true;
@@ -298,34 +345,81 @@ public sealed class TropoIndex
     }
 
     /// <summary>
-    /// Immagini già scaricate da LIVETROPOVHF (cartella Dati, file tropo_{regione}_{ore}.png): nessun accesso alla rete.
-    /// La corsa si stima dall'ora del file come fa LIVETROPOVHF quando il nome non la dice.
+    /// Corsa di Hepburn dall'ora in cui la mappa è stata scaricata, senza la rete: esce una volta al giorno verso le 17:50 UTC.
+    /// Scaricata fra le 16 e le 18:30 può essere quella di oggi o di ieri: null, non si sa.
     /// </summary>
-    public bool LoadLiveTropo(string dataDir, int maxHours)
+    internal static DateTime? HepburnRunAt(DateTime savedUtc)
+    {
+        var h = savedUtc.TimeOfDay.TotalHours;
+        return h is >= 16 and < 18.5 ? null : savedUtc.Date.AddHours(h < 16 ? -12 : 12);
+    }
+
+    /// <summary>
+    /// Immagini già scaricate da LIVETROPOVHF (cartella Dati, file tropo_{regione}_{ore}.png). L'ora del file è quella dello
+    /// scaricamento, non della mappa: fra le due possono passare 12 ore, quindi da sola non dice la corsa. Con
+    /// <paramref name="http"/> si chiede al sito la sola intestazione di un'immagine per regione: se è ancora la stessa
+    /// (stessa lunghezza) dà l'ora di produzione; se il sito ne ha una più nuova quelle sul disco si lasciano stare. Senza risposta
+    /// si usano solo le mappe di Hepburn scaricate in ore in cui la corsa è certa. Any = qualcosa di letto, All = tutte le regioni.
+    /// </summary>
+    public async Task<(bool Any, bool All)> LoadLiveTropoAsync(string dataDir, int maxHours, HttpClient http, CancellationToken ct)
     {
         try
         {
-            if (!Directory.Exists(dataDir)) return false;
+            if (!Directory.Exists(dataDir)) return (false, false);
             var list = new List<TropoRaster>();
-            DateTime newest = default;
+            DateTime newest = default, now = DateTime.UtcNow; bool all = true, asked = http != null;
             foreach (var reg in TropoSources.Regions.Where(r => RegionEnabled(r) && r.HasExtents))
+            {
+                var files = new List<(string Path, int Hours, DateTime Saved)>();
                 foreach (var f in Directory.EnumerateFiles(dataDir, $"tropo_{reg.Key}_*.png"))
                 {
                     var name = Path.GetFileNameWithoutExtension(f);
-                    if (!int.TryParse(name.Substring(name.LastIndexOf('_') + 1), NumberStyles.None, CultureInfo.InvariantCulture, out var h) || h > maxHours + 6) continue;
+                    if (!int.TryParse(name.Substring(name.LastIndexOf('_') + 1), NumberStyles.None, CultureInfo.InvariantCulture, out var h)) continue;
                     var when = File.GetLastWriteTimeUtc(f);
-                    if (DateTime.UtcNow - when > TimeSpan.FromHours(RefreshHours * 2)) continue;   // LIVETROPOVHF spento da tempo
-                    var run = TropoSources.EstimateRun(reg.Fonte, when);
-                    var r = Build(reg, reg.Fonte, Decoder(File.ReadAllBytes(f)), h, run, f, out _);
-                    if (r != null) { list.Add(r); if (when > newest) newest = when; }
+                    if (now - when <= TimeSpan.FromHours(RefreshHours * 2)) files.Add((f, h, when));   // più vecchie: LIVETROPOVHF spento da tempo
                 }
-            if (list.Count == 0) return false;
-            SetRasters(list);
+                DateTime? run = null;
+                if (files.Count > 0)
+                {
+                    var probe = files.OrderBy(x => x.Hours).First();
+                    var (answered, made) = http == null ? (false, null) : await Produced(http, TropoSources.ImageUrl(reg, probe.Hours), new FileInfo(probe.Path).Length, ct);
+                    if (made is DateTime m) run = TropoSources.EstimateRun(reg.Fonte, m);
+                    else if (!answered) { asked = false; run = reg.Fonte == "hepburn" ? HepburnRunAt(probe.Saved) : null; }
+                    // scaricate in più volte: la corsa vale solo per quelle prese insieme
+                    files.RemoveAll(x => Math.Abs((x.Saved - probe.Saved).TotalMinutes) > 20);
+                }
+                int before = list.Count;
+                if (run is DateTime rr)
+                    foreach (var (path, h, when) in files.Where(x => Useful(rr.AddHours(x.Hours), now, maxHours)))
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        var r = Build(reg, reg.Fonte, Decoder(File.ReadAllBytes(path)), h, rr, path, out _);
+                        if (r != null) { r.FetchedUtc = when; list.Add(r); if (when > newest) newest = when; }
+                    }
+                if (list.Count == before) all = false;
+            }
+            if (list.Count == 0) return (false, false);
+            // con la rete le mappe sono state appena confrontate col sito: valgono come scaricate adesso
+            SetRasters(list, asked ? now : newest);
             Status = $"Indice tropo: {list.Count} mappe da LIVETROPOVHF (scaricate alle {newest:HH:mm} UTC)";
             Changed?.Invoke();
-            return true;
+            return (true, all);
         }
-        catch (Exception ex) { Log?.Invoke("LIVETROPOVHF: " + ex.Message); return false; }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex) { Log?.Invoke("LIVETROPOVHF: " + ex.Message); return (false, false); }
+    }
+
+    /// <summary>Il sito ha risposto? E l'ora di produzione (Last-Modified) dell'immagine, se è ancora lunga quanto quella sul disco.</summary>
+    static async Task<(bool Answered, DateTime? Made)> Produced(HttpClient http, string url, long length, CancellationToken ct)
+    {
+        try
+        {
+            using var q = new HttpRequestMessage(HttpMethod.Head, url);
+            using var resp = await http.SendAsync(q, ct);
+            if (!resp.IsSuccessStatusCode) return (false, null);
+            return (true, resp.Content.Headers.ContentLength == length ? resp.Content.Headers.LastModified?.UtcDateTime : null);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException || ex is OperationCanceledException && !ct.IsCancellationRequested) { return (false, null); }
     }
 
     /// <summary>Pixel di un'immagine: larghezza, altezza, riga in byte, dati, ordine RGBA (altrimenti BGRA).</summary>

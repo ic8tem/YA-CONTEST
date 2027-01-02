@@ -312,7 +312,7 @@ public sealed class VhfGuideWindow : Window
         Say("Col terreno il modulo sa se un aereo si vede davvero da casa tua, montagne comprese. I dati si scaricano solo se lo accendi, e solo lungo il percorso verso la stazione scelta.");
         Box("Scarica il terreno Copernicus lungo il percorso (circa 3–6 MB per grado quadrato)", s => s.DemDownload, (s, v) => s.DemDownload = v);
         Say("Le mappe tropo dicono dove la propagazione è aperta oltre l'orizzonte.");
-        Box("Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)", s => s.TropoDownload, (s, v) => s.TropoDownload = v);
+        Box("Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)", s => s.TropoDownload, (s, v) => s.TropoDownload = v);
         Box("Conta la previsione tropo nel puntamento", s => s.PointingTropo, (s, v) => s.PointingTropo = v);
         Say("Regioni e indice delle mappe si scelgono da «Impostazioni…».", 12, "GMuted");
     }

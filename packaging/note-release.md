@@ -10,6 +10,7 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 - **QSO da finire**: una stazione a metà resta in elenco finché non hai i dati che mancano. I locatori mai sentiti o incompleti si vedono.
 - **Sked e aerei**: avvisi con «Vai», proposta dell'orario col riflesso migliore, chat ON4KST con chi è presente.
 - **Stazione**: tabella per banda con transverter, potenza e antenna; amplificatore in STBY prima di un cambio di banda; IC-9700 sempre sul ricevitore MAIN.
+- **Mappa tropo**: previsione propria sui dati GFS in una finestra a parte, con la ricerca automatica dei condotti verso i paesi vicini. Gli aerei non rallentano più la finestra, e il terreno usa al massimo 300 MB di memoria.
 - **Riascolto** facoltativo degli ultimi 30 secondi.
 - **File EDI**: uno per banda e per tappa, nomi e categorie secondo il regolamento, QSO «Non contare» come ERROR, controllo prima dell'invio e importazione.
 - **IAC con più operatori**: un log solo, con doppi, punti e file EDI separati per ognuno, anche con più PC in rete. Le stazioni da rifare si copiano dall'operatore di prima.

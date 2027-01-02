@@ -42,6 +42,7 @@ public class OwnForecastTests
 
         var inv = Analyze(Inversion(), 90);
         Assert.Contains(inv.Layers, l => l.Inversion && l.Deficit > 0);
+        Assert.All(inv.Layers, l => Assert.Equal(!l.Resolved, l.Guess));   // qui la climatologia non c'è
         Assert.True(inv.DuctLike(144.3));
         Assert.InRange(inv.Index(144.3), 7, 10);
         Assert.True(inv.Index(1296) >= inv.Index(144.3) - 0.5);   // un condotto che porta i 2 m porta anche i 23 cm
@@ -285,10 +286,49 @@ public class OwnForecastTests
         Assert.False(again.LoadCache(dir, "JN70CN", Now.AddDays(5)));
         Assert.True(again.LoadCache(dir, "JN70AA", Now));
         Assert.Equal(own.Value(44.3, 14.6, Now), again.Value(44.3, 14.6, Now));
+        // i condotti di ogni cella vanno e tornano dal disco: inversione a est, niente a ovest
+        int ti = OwnForecast.TimeIndex(own.Current!, Now);
+        DuctCell e1 = OwnForecast.Cell(own.Current!, ti, 41, 20)!, e2 = OwnForecast.Cell(again.Current!, ti, 41, 20)!;
+        for (int f = 0; f < OwnForecast.Freqs.Length; f++) Assert.Equal(OwnForecast.Value(own.Current!, 44.3, 14.6, Now, f), OwnForecast.Value(again.Current!, 44.3, 14.6, Now, f));
+        Assert.NotEmpty(e1.Ducts);
+        Assert.Equal(e1.Ducts, e2.Ducts);
+        Assert.Equal(e1.Elev, e2.Elev);
+        Assert.Empty(OwnForecast.Cell(again.Current!, ti, 41, 10)!.Ducts);
+        Assert.Null(OwnForecast.Cell(again.Current!, ti, 60, 20));
         // direzioni: verso est il condotto, verso ovest niente
         var dirs = TropoOutlook.Directions(own.Value, YaContest.Vhf.Air.Geo.FromLocator("JN70"), TropoOutlook.Steps(Now));
         Assert.True(dirs.Single(d => d.Target.Prefix == "LZ").Cells[0].Mean > 7);
         Assert.True(dirs.Single(d => d.Target.Prefix == "EA6").Cells[0].Mean < 1.5);
+    });
+
+    [Fact]
+    public Task Verifica_dei_condotti_sul_giro_completo() => WithDir(async dir =>
+    {
+        var fake = new FakeNomads(); using var http = new HttpClient(fake);
+        var own = new OwnForecast();
+        Assert.True(await own.UpdateAsync(http, dir, "JN70CN", CancellationToken.None, Now));
+        int asked = fake.Asked.Count;
+        var me = new YaContest.Vhf.Air.GeoPoint(41, 16);                                      // dentro la zona con l'inversione
+        var r = DuctReport.Build(own.Current!, me, DuctReport.BandsFor(new[] { "20", "2", "70cm" }), 900, 10, Now, CancellationToken.None);
+        Assert.Equal(new[] { "2", "70cm" }, r.Bands);
+        Assert.Equal((910.0, false), (r.Antenna, r.AntennaFromModel));
+        Assert.True(r.Climate);                                                               // inversione spessa, già risolta dai livelli del modello: nessuno strato stimato
+        Assert.Equal((DuctVerdict.Likely, DuctReason.None), (r.Zone["2"].Best.Verdict, r.Zone["2"].Best.Reason));
+        Assert.Equal(Now.AddHours(24).AddMinutes(-100), r.Zone["2"].To);                      // ultimo istante entro 24 ore: le 12Z di domani
+        Assert.Contains(r.Open("2"), x => x.Target.Prefix == "LZ");                           // a est condotto, a ovest atmosfera normale
+        Assert.Equal(DuctReason.NoDuct, DuctReport.Build(own.Current!, new(41, 8), r.Bands, null, 10, Now, CancellationToken.None).Zone["2"].Best.Reason);
+        Assert.Equal(DuctVerdict.NoData, DuctReport.Build(own.Current!, new(70, 40), r.Bands, null, 10, Now, CancellationToken.None).Zone["2"].Best.Verdict);
+        // lo strato sta fra 770 e 1000 m circa (925–900 hPa): dal livello del mare è troppo alto, da 3000 m troppo basso
+        var low = DuctReport.Build(own.Current!, me, r.Bands, null, 10, Now, CancellationToken.None);
+        Assert.True(low.AntennaFromModel);
+        Assert.InRange(low.Antenna, 105, 115);                                                // suolo del modello a 100 m più 10 di antenna
+        Assert.Equal((DuctVerdict.No, DuctReason.TooHigh), (low.Zone["2"].Best.Verdict, low.Zone["2"].Best.Reason));
+        Assert.True(low.Zone["2"].Best.Gap > 500);
+        Assert.Equal(DuctReason.TooHigh, DuctReport.Build(own.Current!, me, r.Bands, 3000, 10, Now, CancellationToken.None).Zone["2"].Best.Reason);
+        Assert.Equal(new[] { "2", "70cm", "23cm" }, DuctReport.BandsFor(new[] { "20", "40" }));
+        Assert.Equal(asked, fake.Asked.Count);                                                // il conto non tocca la rete
+        using var cts = new CancellationTokenSource(); cts.Cancel();
+        Assert.ThrowsAny<OperationCanceledException>(() => DuctReport.Build(own.Current!, me, r.Bands, null, 10, Now, cts.Token));
     });
 
     [Fact]

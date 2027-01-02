@@ -4,6 +4,11 @@ Ampli: {0}	Võimendi: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: sagedusala ei kuulu avatud võistlusse (ainult hoiatus)
 Ampli di nuovo in OPER ({0})	Võimendi jälle OPER-is ({0})
 Trasmissione bloccata: {0}	Saade blokeeritud: {0}
+non conferma i {0}	ei kinnita sagedusala {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Saade blokeeritud: võimendi juba saadab ja {0}
+l'amplificatore {0}	võimendi {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Võimendi STBY-s: {0}, saadetakse ainult transiiveriga
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Võimendi: oli OPER-is ja ei vasta, kontrollige võimendil sagedusala ja STBY-d
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Saade blokeeritud: {0} ja võimendi ei kinnita STBY-d
 Amplificatore non risponde: è acceso?	Võimendi ei vasta: kas see on sees?
 Ampli: non risponde, è acceso?{0}	Võimendi: ei vasta, kas see on sees?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	võimendit pole
 ACOM serie S (500S…2020S)	ACOM S-seeria (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (võrk)
 Ampli Italab: allarme {0}	Italabi võimendi: häire {0}
+Ampli Italab: {0}	Italabi võimendi: {0}
 ROS	SWR
 potenza	võimsus
 corrente	vool
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE võimendi: {0}
 Ampli KPA500: {0}	KPA500 võimendi: {0}
 Ampli KPA1500: {0}	KPA1500 võimendi: {0}
 Ampli PowerGenius: {0}	PowerGeniuse võimendi: {0}
-Ampli: cambio banda non riuscito	Võimendi: sagedusala vahetus ebaõnnestus
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: transiiverist kõige rohkem {1} W (programm võimsust ei reguleeri)
 Frequenza non cambiata: {0}	Sagedust ei muudetud: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Parandage: Seaded › Transiiver › Sagedusalade tabel
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	{0} filter: {1} Hz
 largo	lai
 stretto	kitsas
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Saade peatatud: programm polnud 5 sekundit vastanud
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Kaugtransiiver (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	kaugtransiiver (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Tugev tuul: {0} km/h suunast {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Tuul {0} km/h: antenn piki tuult, {1}°
 TX vietato: {0}	TX keelatud: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: peamine töökoht on nüüd {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: võrgu salasõna loodud. Teised arvutid küsivad luba liituda ja neid lubatakse siin
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: see arvuti liitus võrguga, salasõna on saadud ja salvestatud
+ (ATTENZIONE, altro nominativo: {0})	 (TÄHELEPANU, teine kutsung: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} esitab varasemast erineva võtme{1}: kas see on sama arvuti, uuesti paigaldatud?
+, codice {0}	, kood {0}
+È lo stesso PC	See on sama arvuti
+Rifiuta	Keeldu
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} soovib võrguga liituda: kas selles arvutis on näha kood {1}?
+Accetta	Luba
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Liitumistaotlus võrku saadetud: kontrollige peamises töökohas koodi {0} ja vajutage Luba
+Non collegato: {0}. Si continua a registrare qui	Pole ühendatud: {0}. Siin jätkub salvestamine
+Chiedi di nuovo	Küsi uuesti
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Kaks peamist töökohta: {0} sai peamiseks{1}, kui see siin oli ühenduseta
 un'altra	üks teine
  alle {0}	 kell {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Kell kontrollitud serveriga {0} kell {1} UTC: erinevus {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Tähelepanu: {0} (server {1}). QSO-de kellaajad tulevad valed: sünkroonige arvuti kell.
 Orologio a posto: scarto {0} s ({1})	Kell on õige: erinevus {0} s ({1})
-Importa {0}	Impordi {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Failis: {0}, keda selles logis ei {1}.\n\nNeed lisatakse teise operaatori QSO-dena, tema oma korduste, punktide ja EDI-failiga. Seejärel täiendage lokaatorit ja andmeid aknas Rühma operaatorid.
-{0} QSO di {1}	{0} QSO-d operaatorilt {1}
-c'è	ole
-ci sono	ole
-Aggiungi e importa	Lisa ja impordi
 loc	lok
 Split: radio non collegata	Split: transiiver pole ühendatud
 Split: non durante la trasmissione	Split: mitte saate ajal
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Soovitus: {0}° · {1} veel töötamata
 Consiglio: {0}°	Soovitus: {0}°
 Rotore → {0}° (automatico)	Rotaator → {0}° (automaatne)
 Direzione sconosciuta: serve il locatore	Suund teadmata: vaja on lokaatorit
-Rotore fermo	Rotaator seisab
-Rotori fermi	Rotaatorid seisavad
+STOP ai rotori…	STOP rotaatoritele…
+STOP al rotore…	STOP rotaatorile…
+fermo	seisab
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP saadetud, kuid asendit ei teatata: kontrollige, kas see seisab
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP EI JÕUDNUD KOHALE ({0}). Proovin uuesti; kui antenn ikka pöörleb, lülitage kontrolleri toide välja
+gira ancora dopo lo STOP, lo ripeto	pöörleb pärast STOP-i edasi, kordan käsku
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	PÖÖRLEB IKKA pärast kolme STOP-i: lülitage kontrolleri toide välja
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP EI JÕUDNUDKI KOHALE ({0}): kontrollige antenni ja kui see pöörleb, lülitage kontrolleri toide välja
 In trasmissione: l'accordatore non si tocca	Saate ajal tuunerit ei puudutata
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-i server 0.6.3: häälestamine võib saatmise mõneks minutiks blokeerida (eelis on transiiveri juures olijal); uuendage server versioonile 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK-s ei tööta (liin või port pole saadaval): kontrollige Seaded › Transiiver või valige AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom võrgus: puudub transiiveri IP-aadress (Seaded › Transiiver)
 Radio non collegata: {0} (ritento)	Transiiver pole ühendatud: {0} (proovin uuesti)
 WinKeyer pronto	WinKeyer valmis
+WinKeyer: {0} (ritento)	WinKeyer: {0} (proovin uuesti)
 lettera per lettera	täht-tähelt
 Keyer CW: {0}	CW-manipulaator: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (proovin uuesti järgmisel saatel)
+non aperta: {0}	ei avatud: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT-pordi on avanud Hamlib: DTR/RTS-i kasutamiseks samal pordil lülitage sisse sisemine sild.
+{0} (riprovo alla prossima trasmissione)	{0} (proovin uuesti järgmisel saatel)
 Nessuna radio (Impostazioni › Radio)	Transiiverit pole (Seaded › Transiiver)
 {0} · collegamento…	{0} · ühendamine…
 {0} · errore: {1}	{0} · viga: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW-manipulaator seadistam
 il keyer CW non è pronto (Impostazioni › Radio)	CW-manipulaator pole valmis (Seaded › Transiiver)
 In fonia i tasti F suonano i messaggi registrati	Kõnerežiimis mängivad F-klahvid salvestatud sõnumeid
 Trasmissione: {0}	Saade: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Sõnumit ei saadetud: PTT pole valmis (Seaded › Transiiver)
+il PTT non è pronto	PTT pole valmis
 Messaggio non partito: la radio non è collegata	Sõnumit ei saadetud: transiiver pole ühendatud
 il keyer CW non ha trasmesso	CW-manipulaator ei saatnud
 il keyer FSK non ha trasmesso	FSK-manipulaator ei saatnud
 RTTY in FSK non attivo	RTTY FSK-s ei tööta
 libreria RTTY non trovata	RTTY teeki ei leitud
+il PTT non è pronto (Impostazioni › Radio)	PTT pole valmis (Seaded › Transiiver)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: saade käib, oodake selle lõppu või peatage see Esc-klahviga
 TUNE: la radio remota ora non può trasmettere	TUNE: kaugtransiiver ei saa praegu saata
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: vaja on CW-manipulaatorit (DTR/RTS, WinKeyer, heli) või CAT-iga ühendatud transiiverit
 {0} in coda ({1})	{0} järjekorras ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-dekooder: {0} — uus kat
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-dekooder pole saadaval: {0} (kontrollige helisisendit jaotises Seaded › Transiiver)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY häälestatud: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY pole saadaval: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO saabus teisest arvutist ({0}) ja jäi salvestamata. Kui teie WSJT-X töötab seal, lülitage sisse «Teisest arvutist» jaotises Seaded › Võrk
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X pole ühendatud: UDP-porti {0} kasutab juba ainuõigusega teine programm (JTAlert, GridTracker, mõni teine logiprogramm või veel avatud YA-CONTEST). Sulgege see või kasutage nii WSJT-X-is kui ka siin (Seaded › Võrk) multicast-aadressi 224.0.0.1, siis võtavad kõik vastu.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: puudub e-post, parool, kutsung või API-võti (Seaded › Võrk)
 Registrato da {0}: {1}	Logis töökohalt {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Klaster pole ühendatud, saatmata: {0}
 Al cluster: {0}	Klastrisse: {0}
 Scrivi il nominativo da segnalare	Sisestage spotitav kutsung
 Spot inviato: {0}	Spot saadetud: {0}
+{0} delle {1}	{0} kell {1}
 Multi-op: regole «{0}»	Multi-op: reeglid «{0}»
 Multi-op non avviato: {0}	Multi-op ei käivitunud: {0}
 Automatica (dal contest e dalla categoria)	Automaatne (võistluse ja kategooria järgi)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	sagedus on majakate lõigus
 la frequenza della radio col transverter è impossibile	transiiveri sagedus on transverteriga võimatu
 fermata dall'amplificatore	võimendi peatas
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW-klaviatuur: CW-manipulaatorit pole (Seaded › Transiiver)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW-klaviatuur: PTT pole valmis (Seaded › Transiiver)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API-võti tagasi lükatud, saatmine peatatud ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(piiratud andmed: vaja on QRZ XML-tellimust)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: pole QSO-sid, mida saata kutsungi {0} alla, mis on logi kutsung Club Logis. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Eksporditavaid QSO-sid pole
 Cartella per i file EDI (uno per banda)	EDI-failide kaust (üks sagedusala kohta)
 Scritti {0} file EDI{1} in {2}	{0} EDI-faili{1} kirjutatud kausta {2}
  di {0} operatori	 {0} operaatorilt
+; tenuti i tuoi: {0}	; teie omad alles jäetud: {0}
 Testo	Tekst
 Esportazione non riuscita: {0}	Eksport ebaõnnestus: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Deklareeritud tulemus ({0}): {1}   {2} QSO-d, punkte {3}, kordajaid {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnostikafail salvestatud: {0}
 File di diagnosi non creato: {0}	Diagnostikafail loomata: {0}
 Salva {0}	Salvesta {0}
 Salvato {0}	Salvestatud {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Impordi Cabrillo, ADIF või EDI logi avatud võistlusse
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO-d imporditud ({1} juba olemas)
- e {0} QTC ({1} già presenti)	 ja {0} QTC-d ({1} juba olemas)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC-d välja jäetud: sellel võistlusel neid pole
-Importazione non riuscita: {0}	Import ebaõnnestus: {0}
 Importa macro N1MM (.mc)	Impordi N1MM-i makrod (.mc)
 Macro N1MM	N1MM-i makrod
 Macro non lette: {0}	Makrod lugemata: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Arvuta uuesti
 Non riesco a calcolare le categorie di questo log.	Selle logi kategooriaid ei õnnestu arvutada.
 Log	Logi
-importazione di {0} QSO	{0} QSO importimine
+importazione di {0} QSO{1}	{0} QSO{1} importimine
+ e {0} QTC	 ja {0} QTC
 inserimento di {0}	{0} sisestamine
 modifica di {0}	{0} muutmine
 cancellazione di {0}	{0} kustutamine
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Väljaspool lubatud sagedusalasid
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: võimendi läheb ooterežiimi ja saadetakse ilma selleta (enne PTT-d ootab programm kinnitust). Saate ajal ei saadeta kunagi käske.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Taasta OPER lubatud sagedusalale naastes (ainult siis, kui STBY pani programm ja häireid pole)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Hoiata, kui sagedusala ei kuulu avatud võistlusse (ainult hoiatus)
+Pannello SPE Expert	SPE Experti paneel
+Pannello con comandi e strumenti dell'Expert	Paneel Experti käskude ja mõõdikutega
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Menüüst Seaded › SPE Experti paneel või paremklõpsuga võimendi olekul all. Ainult SPE Experti võimenditele.
 Rotore	Rotaator
 Rotori d'antenna…	Antennirotaatorid…
 Rotori	Rotaatorid
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF mooduli ühendus
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST vestlus, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Ainult selles arvutis (127.0.0.1:12071). VHF moodul käivitub ainult siis, kui see ruut on märgitud.
 Ricevi decodifiche e QSO	Võta vastu dekodeeringuid ja QSO-sid
+Da un altro PC	Teisest arvutist
+Accetta anche WSJT-X che gira su un altro computer	Võta vastu ka teises arvutis töötav WSJT-X
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Väljas: arvestatakse ainult selle arvuti programme ja teise töökoha QSO-d ei lähe logisse kaks korda. Lülitage sisse, kui teie WSJT-X on mõnes teises arvutis.
 Porta UDP	UDP-port
 Indirizzo multicast	Multicast-aadress
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Valikuline, nt 224.0.0.1: sama tuleb panna ka WSJT-X-i (Settings › Reporting › UDP Server). Vajalik, kui WSJT-X-ist võtavad vastu ka JTAlert või GridTracker.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Laadi alla ja paigalda, kui pr
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Mitte kunagi võistluse ajal. Ilma selle linnukeseta programm teatab ja küsib, mida teha.
 Questa installazione	See paigaldus
 Backup	Varukoopia
+Sfoglia…	Sirvi…
+Cartella per le copie di sicurezza del log	Logi varukoopiate kaust
 Cartella di copia (anche cloud)	Koopiakaust (ka pilves)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Nt OneDrive'i või Dropboxi kaust või mälupulk. Koopia iga 10 QSO ja iga 10 minuti järel, nimes kuupäev ja kellaaeg: igast logist jääb alles 5 viimast.
 Senza cartella	Ilma kaustata
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Iga salvestatud QSO läheb ka QLogi
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Ainult uued QSO-d: YA-CONTEST-is tehtud parandused ja kustutamised QLogi ei jõua. Kogu logi jaoks: Fail › Saada kogu logi QLogi (jätab juba olemasolevad QSO-d vahele).
 Metodo	Meetod
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Andmebaas: kirjutab otse faili qlog.db (ainult lisab, QLogi ridu ei muuda kunagi). Avatud QLogi puhul ilmuvad uued QSO-d selle tabelisse alles siis, kui QLog selle uuesti loeb (filtri muutmine või taaskäivitus): QLog ise ei märka teiste programmide kirjutatut. UDP: avatud QLogiga ohutum, QLog salvestab need nagu WSJT-X-i omad.
-Sfoglia…	Sirvi…
 qlog.db di QLog	QLogi qlog.db
 File qlog.db	Fail qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Tühi = QLogi vaikefail (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Peamise töökoha aadress
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Ainult teiseste töökohtade jaoks: peamise arvuti IP või nimi (nt 192.168.1.10).
 Porta TCP	TCP-port
 Parola segreta	Salasõna
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Kõigil töökohtadel sama: kes seda ei tea, ei saa QSO-sid saata.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Peamine töökoht loob selle ise ja annab edasi arvutitele, mida te lubate: seda pole vaja kirjutada. Käsitsi tuleb see kirjutada ainult vanema versiooniga arvutites. Kes seda ei tea, ei saa QSO-sid saata.
+PC di fiducia	Usaldatud arvutid
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Arvutid, mis on juba võrguga liitunud: need tuntakse ära võtme järgi. «Eemalda» muudab peamises töökohas ka salasõna: teised usaldatud arvutid saavad uue ise.
  Per {0} con la categoria «{1}»: {2}.	 {0}, kategooria «{1}»: {2}.
 Regole di trasmissione	Saatmisreeglid
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automaatne = avatud võistluse juhendi ja kategooria järgi (multi-single, multi-two, multi-multi).{0} Teised valikud sunnivad peale kindlad reeglid.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Eemalda S&P versioon
 In S&P il tasto torna a mandare il messaggio di RUN	S&P-s saadab klahv jälle RUN-i sõnumit
 Sì (Invio)	Jah (Enter)
 No (Esc)	Ei (Esc)
-Importa un file EDI	Impordi EDI-fail
-contest senza nome	nimeta võistlus
-QSO nuovi: {0}   Già nel log: {1}	Uusi QSO-sid: {0}   Juba logis: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Juba logis = sama jaam, sama sagedusala, {0} minuti piires. Logis olevaid ei muudeta.{1}
- Righe ERROR lasciate fuori: {0}.	 Välja jäetud ERROR-ridu: {0}.
-Unisci {0} QSO	Liida {0} QSO-d
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO-d imporditud failist {1}. «Võta logi viimane muudatus tagasi» eemaldab need kõik korraga
+File EDI cambiato a mano	EDI-faili on käsitsi muudetud
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Seda faili on muudetud pärast seda, kui YA-CONTEST selle kirjutas:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Jäta minu oma»: see jääb nii, nagu on, isegi kui te hiljem logi parandate. «Kirjuta üle»: see tehakse logist uuesti ja failis käsitsi tehtud parandused lähevad kaotsi.
+Tieni il mio	Jäta minu oma
+Riscrivi	Kirjuta üle
 Log EDI per l'invio	EDI-logid saatmiseks
 Cambia cartella…	Muuda kausta…
 Cartella per i log EDI (uno per banda)	EDI-logide kaust (üks sagedusala kohta)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Teated (klõps = valib QSO logis)
 Log EDI per l'invio — {0}	EDI-logid saatmiseks — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Logis pole QSO-sid: pole midagi saata.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	Kirjutatud {0} EDI-faili {1} operaatorilt, igaüks oma kutsungiga, ja igaühe kohta aruanne: igaüks saadab enda omad. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	Kirjutatud {0} EDI-faili ({1}) ja aruanne {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	Kirjutatud {0} EDI-faili{1} ja aruanne {2}. 
 Nessun problema trovato: pronti per l'invio.	Probleeme ei leitud: saatmiseks valmis.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} viga ja {1} hoiatust, mis tuleb enne saatmist üle vaadata.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nTeie käsitsi muudetud failid alles jäetud: {0}. Kontrollitakse logi, mitte neid faile. «Kontrolli uuesti ja kirjuta üle» küsib uuesti.
 Scrittura in {0} non riuscita: {1}	Kirjutamine asukohta {0} ebaõnnestus: {1}
 File di:	Kelle failid:
 , 1 errore	, 1 viga
@@ -1569,6 +1602,9 @@ Entro il	Tähtaeg
 {0} — {1} errori, {2} avvisi	{0} — {1} viga, {2} hoiatust
 Tutte le bande	Kõik sagedusalad
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klõps: valib QSO logis (muutmiseks topeltklõps logil)
+Errore imprevisto	Ootamatu viga
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Ootamatu viga: saade on peatatud, programm töötab edasi.\n\n{0}\n\nÜksikasjad on vealogis: Abi › Ava diagnostikakaust.
+Errore imprevisto: {0}	Ootamatu viga: {0}
 Operatori, ognuno col suo nominativo — {0}	Operaatorid, igaüks oma kutsungiga — {0}
 Prima di cominciare in gruppo:\n{0}	Enne rühmas alustamist:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Igal operaatoril on oma kordused, punktid ja EDI-fail. Mis jääb väljadel Lokaator ja Vatid tühjaks, on sama mis logi omanikul.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Kus mind kuuldakse (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klaster pole ühendatud: valige Seaded › Võrk all RBN-spotte saatev sõlm.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Viimase 15 minuti jooksul pole ükski skimmer teid kuulnud. Kutsuge CQ CW-s või RTTY-s ja kontrollige, et sõlm saadaks RBN-spotte.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmerid, mis on teid viimase 15 minuti jooksul kuulnud, ja signaalitugevuse mediaan; tulbad näitavad viimast 3 tundi. Skimmer kordab sama spotti ainult umbes iga 10 minuti järel.
+Importa nel log aperto	Import avatud logisse
+Nominativo: {0}	Kutsung: {0}
+non scritto nel file	failis märkimata
+Date: {0}	Kuupäevad: {0}
+QSO nuovi: {0}   Già nel log: {1}	Uusi QSO-sid: {0}   Juba logis: {1}
+QTC nuovi: {0}   Già nel log: {1}	Uusi QTC-sid: {0}   Juba logis: {1}
+Righe ERROR lasciate fuori: {0}.	ERROR-read välja jäetud: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Need lisatakse logisse {0}. Enne tehakse logist koopia algse faili kõrvale; hiljem eemaldab «Võta logi viimane muudatus tagasi» need kõik korraga.
+Importa {0} QSO e {1} QTC	Impordi {0} QSO-d ja {1} QTC-d
+Importa {0} QSO	Impordi {0} QSO-d
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Impordi Cabrillo, ADIF või EDI logi avatud võistlusse
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Imporditud {0} QSO{1}. «Võta logi viimane muudatus tagasi» eemaldab need kõik korraga{2}
+; copia del log di prima: {0}	; eelmise logi koopia: {0}
+Importazione non riuscita: {0}	Import ebaõnnestus: {0}
 QSO incompleto — {0}	Puudulik QSO — {0}
 Salvalo lo stesso (S)	Salvesta ikkagi (S)
 Non salvarlo (N)	Ära salvesta (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	{0} sõnumit vajab kontrollimist.
 Non chiedermelo più	Ära enam küsi
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Sellel logil pole varukoopiat: valige kaust mälupulgal, võrgus või pilves
 Scegli la cartella…	Vali kaust…
-Cartella per le copie di sicurezza del log	Logi varukoopiate kaust
 Copie di sicurezza del log in {0}	Logi varukoopiad kaustas {0}
 paese sconosciuto	tundmatu riik
 {0} è di… (ora: {1})	{0} on riigist… (praegu: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Töötab {0}: {1} QSO-d, {2} punkti{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Selles logis on ainult üks kutsung: operaatorid kirjutatakse aknasse Selle võistluse andmed ja kategooria
 Nominativo non corretto nei QSO già fatti: {0}	Juba peetud QSO-des jäi kutsung parandamata: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} on juba rühma operaator: selle logi omanik on endiselt {1}. Et ta saaks töötada, kasutage valikut Operaator
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Kutsung parandati teises töökohas: {0}. See kehtib ka siin
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	Operaatori {0} QSO-d, keda selles logis ei {1}: need jäävad tema omaks. Täiendage lokaatorit ja andmeid aknas Rühma operaatorid
 è dichiarato	ole lisatud
 sono dichiarati	ole lisatud
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT pole vabastatud: kontrollige transiiv
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Programm palus minna tagasi vastuvõtule, kuid ei saanud kinnitust, ja proovib iga sekund uuesti. Esc proovib kohe
 lettura|{0}	lugemine|{0}
 Log già aperto	Logi on juba avatud
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Logi {0} on juba avatud teises YA-CONTEST-i koopias, selles või mõnes teises võrgu arvutis.\n\nSiin avatakse see ainult lugemiseks: saate seda vaadata ja eksportida, kuid mitte QSO-sid salvestada, muuta ega kustutada. Nii ei kordu järjekorranumbrid ja midagi ei lähe kaotsi.\n\nEt siit kirjutada, sulgege teine koopia ja vajutage ülal punasel ribal «Loe logi uuesti».
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Logi {0} on juba avatud teises YA-CONTEST-i koopias, selles või mõnes teises võrgu arvutis.\n\nSiin avatakse see ainult lugemiseks: saate seda vaadata ja eksportida, kuid mitte QSO-sid salvestada, muuta ega kustutada. Nii ei kordu järjekorranumbrid ja midagi ei lähe kaotsi.\n\nEt siit kirjutada, sulgege teine koopia ja vajutage ülal punasel ribal «Loe logi uuesti».\n\nKa siit muudetud seadeid ei salvestata.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	AINULT LUGEMISEKS: see logi on avatud teises YA-CONTEST-i koopias, siit ei saa salvestada ega muuta
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	AINULT LUGEMISEKS — see logi on avatud teises YA-CONTEST-i koopias: siin ei saa midagi salvestada ega muuta
 Rileggi il log	Loe logi uuesti
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Sagedus muutus: automaatne CQ peatatud
 Nessuna frequenza di CQ: la memorizza F1	CQ sagedust pole: selle jätab meelde F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO jaamaga {0} on täielik, kuid salvestamata: salvestage see või korrake käsku, et sellest loobuda
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Automaatne CQ on kutsesageduse {0} lähedal: liikuge esimesel võimalusel eemale
+Pannello SPE Expert…	SPE Experti paneel…
 In attesa:	Ootel:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Klõps: kohe väljale · paremklõps: ootelt maha
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Kirjutage kutsung, mille soovite ootele panna, seejärel Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Teise kuupäeva logi
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Avatud logi on {0}: {1} QSO-d, viimane {2}.{3}\n\nKui nüüd on teine võistlus, avage uus logi menüüst Fail › Uus võistlus: muidu loetakse tolleaegsed jaamad kordusteks ja numbrid jätkuvad.
  Una tappa nuova di {0} {1}.	 Võistluse {0} uus etapp {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nSelle saab välja lülitada aknas «Selle võistluse andmed ja kategooria», valik «Etappidega võistlused».
+⚠ Impostazioni non salvate: {0}	⚠ Seaded salvestamata: {0}
+Impostazioni non lette	Seadeid ei loetud
+Nessun log aperto: riaprilo da File › Apri log	Ühtegi logi pole avatud: avage see uuesti menüüst Fail › Ava logi
+Il log di prima è tornato	Eelmine logi on tagasi
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Logi, mida ei leitud, on nüüd olemas:\n{0}\n\nKui te seda praegu ei ava, jääb see sinna: Fail › Ava logi.
+Apri quel log	Ava see logi
+Log non trovato	Logi ei leitud
+Il log dell'ultima volta non si trova:	Eelmise korra logi ei leita:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Võib-olla pole mälupulk, võrguketas või pilv veel valmis. Kuni te pole valinud, ei avata ühtegi logi ja seda logi ei unustata.
+Ancora non si trova.	Ikka veel ei leita.
+Riprova	Proovi uuesti
+Scegli il log	Vali logi
+Comincia un log nuovo	Alusta uut logi
+Chiudere YA-CONTEST?	Kas sulgeda YA-CONTEST?
+Chiudi (C)	Sulge (C)
+Resta (R)	Jää (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Peida sagedusalad, mida see töökoht ei kasuta: {0} — muuda
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF moodul avaneb VHF-võistlustel ise: {0} — muuda
+Aggiungila	Lisa see
 Nascondi	Peida
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	QSO-ta minutid: kahe QSO vaheline paus kehtib ainult siis, kui see täidab juhendis nõutud vähima kestuse. Ctrl+O: tegevustunnid
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Teie kategooria reegel: millal tohite sagedusala vahetada ja mitu vahetust on sel kellatunnil juba tehtud. Ctrl+O: üksikasjad
@@ -1926,7 +1995,8 @@ Molt./Bonus	Kord./Boonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Transiiveri vastuvõtufilter. Klõps või Ctrl+Shift+F: kitsas / lai (laiused jaotises Seaded › Transiiver, manipulaator ja heli)
 Riduzione del rumore in SSB	SSB mürasummutus
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Puhastatud heli kuulmiseks kasutage ARVUTIGA ÜHENDATUD KÕRVAKLAPPE või KÕLAREID (väljund, mis on valitud jaotises Seaded › Transiiver, manipulaator ja heli › Heli), mitte transiiveri heliväljundit: transiiveri kõlar ja kõrvaklapipesa annavad endiselt algset heli koos kogu müraga.\n\nKeerake transiiveri helitugevus maha (või eemaldage kõrvaklapid transiiverist), et mitte kuulda mõlemat heli korraga, mõnekümne millisekundilise nihkega.\n\nNärvivõrk töötab ainult SSB-s, AM-is ja FM-is; CW-s, RTTY-s ja digirežiimides läheb heli läbi muutmata. Väga nõrkade signaalide puhul (signaali/müra suhe alla umbes 5 dB) kaob ka osa häälest: vähendage segu või lülitage see välja (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Klõps: OPER/STBY · Ctrl+klõps: häirete lähtestamine
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Klõps: OPER/STBY · Ctrl+klõps: häirete lähtestamine{0}
+ · tasto destro: pannello	 · paremklõps: paneel
 {0}: tolti i nominativi in attesa	{0}: ootel kutsungid eemaldatud
 Verifica del regolamento	Reeglite kontroll
 Verifica non riuscita: {0}	Kontroll ebaõnnestus: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Sellel võistlusel kordajaid pole.
 {0}: nessuno ancora	{0}: veel ühtegi
 {0}: {1} collegati	{0}: {1} töötatud
 Totale	Kokku
+Mostra	Näita
+Copia	Kopeeri
+Togli	Eemalda
+Nessuno	Pole ühtegi
 tutti	kõik
 Postazione	Töökoht
 Frequenza	Sagedus
@@ -2087,6 +2161,7 @@ Passa nominativo	Anna kutsung edasi
 Postazioni in rete	Võrgus olevad töökohad
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Saadab valitud töökohale väljal oleva kutsungi ja sageduse: see ilmub seal samasse aknasse ja bandmap'i
 Invia	Saada
+A:	Kellele:
 Compare da sola quando arriva un messaggio	Ilmub ise, kui saabub sõnum
 Multi-operatore spento (Impostazioni › Rete)	Mitme operaatori režiim väljas (Seaded › Võrk)
 Nessun'altra postazione collegata	Ühtegi teist töökohta pole ühendatud
@@ -2106,6 +2181,7 @@ superate di {0}	ületatud {0} võrra
 senza pause finiscono alle {0} UTC	ilma pausideta saavad otsa kell {0} UTC
 bastano fino alla fine	piisab lõpuni
 Pausa in corso	Paus käib
+oltre le {0} pause ammesse	üle lubatud {0} pausi
 già valida	juba kehtiv
 valida alle {0} UTC	kehtib alates {0} UTC
 Pause valide	Kehtivad pausid
@@ -2425,7 +2501,6 @@ Barre	Tulbad
 Cumulato	Kumulatiivne
 Confronta con	Võrdle
 Altro file…	Muu fail…
-Togli	Eemalda
 Obiettivo	Eesmärk
 Per banda	Sagedusala kaupa
 Per modo	Režiimi kaupa
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Kas antenn liikus sinnapoole?
 Bene: il rotore è a posto.	Hästi: rotaator on korras.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Suund on vahetuses: kontrollige mootori juhtmeid või kontrolleri seadistust, seejärel korrake proovi. Seni ärge juhtige seda arvutist: see võib minna keelatud sektoritesse.
 STOP	STOP
+Rotore fermo	Rotaator seisab
 YA-ROT su questo PC (UDP)	YA-ROT selles arvutis (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT-i server võrgus (rotctld)
 Stazione remota (IP-TRX-CTRL)	Kaugjaam (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM-i vorming (UDP)
 di serie	vaikimisi
 rosso	punane
+arancio	oranž
 giallo	kollane
 verde	roheline
+celeste	helesinine
+blu	sinine
 viola	lilla
+rosa	roosa
 solo se fuori dal fascio	ainult kui kiirest väljas
 Rotori d'antenna	Antennirotaatorid
 Opzioni	Valikud
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0}/{1}…
 {0} rifiutati ({1})	{0} tagasi lükatud ({1})
 fermato: {0}, {1} non inviati	peatatud: {0}, {1} saatmata
 blu notte	öösinine
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nRikutud fail on kõrvale pandud: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Seadete fail on rikutud ja seda ei saa lugeda. Taastasin viimase õnnestunud käivituse seaded: kui muutsite hiljem midagi, kontrollige see üle. Logisid pole puudutatud.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Seadete fail on rikutud ja seda ei saa lugeda: alustatakse vaikeseadetega. Logisid pole puudutatud: avage need uuesti menüüst Fail › Ava logi.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Seadete fail on teise programmi (viirusetõrje, pilvekoopia) kasutuses: ma ei lugenud ega puudutanud seda. Praegu kasutatakse viimase õnnestunud käivituse seadeid ja teie muudatusi ei salvestata. Sulgege YA-CONTEST ja avage see varsti uuesti.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Seadete fail on teise programmi (viirusetõrje, pilvekoopia) kasutuses: ma ei lugenud ega puudutanud seda. Praegu kasutatakse vaikeseadeid ja teie muudatusi ei salvestata. Sulgege YA-CONTEST ja avage see varsti uuesti.
 Scambio	Kontrollnr
 Mio call	Minu kutsung
 Suo call	Tema kutsung
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Kõik on korras: võite alustada.
 Resta una cosa da controllare.	Üks asi vajab veel kontrollimist.
 Restano {0} cose da controllare.	{0} asja vajab veel kontrollimist.
 Vai al passo	Mine sammule
+ (saltato)	 (vahele jäetud)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Samu valikuid saab igal ajal muuta menüüst Seaded. Selle viisardi saab uuesti avada menüüst Abi › Selle versiooni uued valikud.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Töötada saab ka siis, kui midagi on veel tegemata: neid seadeid saab igal ajal muuta menüüst Seaded ja selle viisardi saab uuesti avada menüüst Abi › Seadete juhendatud kontroll.
 Per cominciare: File › Nuovo contest.	Alustamiseks: Fail › Uus võistlus.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU häälestus: pärast nupuvajutust ootab Expert transiiveri kandevlainet
+Cambia	Vaheta
+Passa all'antenna successiva della banda	Lülitub sagedusala järgmisele antennile
+Ingresso	Sisend
+Passa all'altro ingresso (1 o 2)	Lülitub teisele sisendile (1 või 2)
+Bassa	Väike
+Media	Keskmine
+Alta	Suur
+Luce del display	Ekraanivalgus
+Accesa	Sees
+Spenta	Väljas
+Potenza d'uscita	Väljundvõimsus
+ROS d'antenna	Antenni SWR
+ROS prima dell'ATU	SWR enne ATU-d
+Tensione	Pinge
+Corrente	Vool
+Dissipatore sopra	Ülemine jahutusradiaator
+Dissipatore sotto	Alumine jahutusradiaator
+Combinatore	Summaator
+Accendi…	Lülita sisse…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Sisselülitamine arvutist USB-kaabliga: päris võimendiga pole seda kunagi proovitud
+Spegni…	Lülita välja…
+Spegne l'amplificatore (chiede conferma)	Lülitab võimendi välja (küsib kinnitust)
+Spegnere l'Expert?	Kas lülitada Expert välja?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Võimendi lülitub välja. Uuesti sisselülitamiseks on vaja selle enda lülitit või nuppu «Lülita sisse…» USB-kaabliga (päris võimendiga pole seda kunagi proovitud).
+Spegni	Lülita välja
+{0}: annullato	{0}: tühistatud
+{0}: fatto	{0}: tehtud
+Accendere l'Expert dal PC?	Kas lülitada Expert arvutist sisse?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Me pole arvutist sisselülitamist kunagi päris võimendiga proovinud: käsujada pärineb ühe raadioamatööri (M9XDT) märkmetest, kes nägi seda töötamas 2K-FA-l.\n\n• Ainult USB-kaabliga arvuti ja võimendi vahel: mitte võrgu kaudu, mitte RS-232-ga.\n• Mitte vana Expert 1K-FA-ga (selle OFF-nupp võib lakata reageerimast) ega Taurus 1.0K-ga.\n• Kontrollige, et {0} oleks võimendi port: transiiveri pordis võib sama impulss panna transiiveri saatele.\n• Impulss saadetakse ainult üks kord. Kui võimendi ei vasta, vaadake enne uuesti proovimist, kas see lülitus sisse.
+Accensione	Sisselülitamine
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · ilma ATU-ta
+amplificatore non collegato	võimendi pole ühendatud
+amplificatore non avviato	võimendi pole käivitatud
+è già acceso	see on juba sees
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Ava VHF moodul (ON4KST vestlus, lennukid) ise võistlustel, kus kasutatakse mõnda neist sagedusaladest alates 50 MHz
 Va bene	Sobib
 Bande di questa postazione	Selle töökoha sagedusalad
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	allalaaditud fail ei vasta (SHA-256)
 Estraggo il pacchetto…	Pakin paketi lahti…
 nel pacchetto manca YA-CONTEST.app	paketist puudub YA-CONTEST.app
 un'altra installazione è in corso	üks paigaldus juba käib
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	enne tuleb taastada eelmine versioon: sulgege programm ja käivitage selle kaustas {0}
 nel pacchetto manca {0}	paketist puudub {0}
 nome non ammesso nel pacchetto: {0}	lubamatu nimi paketis: {0}
 il percorso della cartella del programma è troppo lungo	programmi kausta tee on liiga pikk
 nella cartella è preparata un'altra versione	kausta on ette valmistatud teine versioon
 interrotto	katkestatud
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  EI  võrk: {0}
 ESITO: aggiornamento riuscito	TULEMUS: uuendamine õnnestus
 ESITO: aggiornamento non riuscito (codice {0})	TULEMUS: uuendamine ebaõnnestus (kood {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	paigaldamine katkes poole peal, taastati eelmine versioon
 alcuni file sono della versione nuova e altri della vecchia	osa faile on uuest ja osa vanast versioonist
 hai rimesso la versione di prima	panite eelmise versiooni tagasi
+la versione nuova non si è aperta, è tornata quella di prima	uus versioon ei avanenud, eelmine on tagasi
 il setup non è arrivato in fondo (codice {0})	paigaldusprogramm ei jõudnud lõpuni (kood {0})
 errore {0} del gestore dei pacchetti	paketihalduri viga {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Sagedusala{0} vahetusi k
  per trasmettitore	 saatja kohta
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: kõige rohkem {1} minutit esimesest QSO-st, seejärel {2} minutit pausi; QSO teisel sagedusalal lõpetab seansi
 Limiti provvisori: da confermare sul regolamento ufficiale	Esialgsed piirangud: kinnitada ametliku juhendi järgi
-oltre le {0} pause ammesse	üle lubatud {0} pausi
 troppo corta (meno di {0} minuti)	liiga lühike (alla {0} minuti)
 inizio	algus
 prima del primo QSO	enne esimest QSO-d
@@ -3131,10 +3253,13 @@ la riga	rida
 le righe	read
 con {0} restano {1} QTC su {2}	jaamaga {0} on jäänud {1} QTC-d {2}-st
 una stazione non scritta	sisestamata jaam
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Vastu võetud 1 rida{0}: kas salvestada või kustutada?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Vastu võetud {0} rida{1}: kas salvestada või kustutada?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Vastu võetud 1 rida (kokku {0}) jaamalt {1}: kas salvestada või kustutada?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Vastu võetud {0} rida (kokku {1}) jaamalt {2}: kas salvestada või kustutada?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Vastu võetud 1 rida jaamalt {0}: kas salvestada või kustutada?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Vastu võetud {0} rida jaamalt {1}: kas salvestada või kustutada?
 \nNessuna riga è completa: non c'è niente da salvare.	\nÜkski rida pole täielik: pole midagi salvestada.
-\nSalvando, rest{0} fuori: {1}.	\nSalvestamisel jäävad välja ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nSalvestamisel jääb välja: {0}.
+\nSalvando, restano fuori: {0}.	\nSalvestamisel jäävad välja: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nNende salvestamiseks kirjutage enne jaam väljale «Kutsung».
 mie eccezioni	minu erandid
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	salvestatud ajal, kui reegel keelas saatmise: kontrollige sagedusala vahetusi
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO {0}-minutilise kohu
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Üksikoperaator: {0} QSO-d vahelduvad samal minutil kahe sagedusala vahel, nagu saadetaks korraga kahel (nt {1}). Üksikoperaator võib sagedusala vahetada millal tahes, kuid olla korraga ainult ühel.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Kaks sagedusala vaheldumisi samal minutil: üksikoperaator saadab korraga ühel sagedusalal
 Regola dei {0} minuti	{0} minuti reegel
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO-d teisel sagedusalal{2} enne {3} minuti täitumist (nt {4}).
 {0}: cambio di banda{1} troppo presto	{0}: sagedusala{1} vahetus liiga vara
  o di modo	 või režiimi
@@ -3223,6 +3349,9 @@ continente	manner
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Juba peetud QSO-des on veel endine saadetud kontrollnumber:\n\n{0}\n\nProgramm pole neid muutnud. Kui saatsite tegelikult endised andmed, on kõik korras: logi peab ütlema, mida te saatsite. Kui need olid valed ainult programmis, parandage need topeltklõpsuga logi QSO-l, väljal «Saadetud kontrollnumber».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot saatmata: viimane QSO ({0}) pole viimase {1} minuti seast. Kirjutage kutsung väljale
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot saatmata: QSO sagedust jaamaga {0} pole logis
+Stai trasmettendo: il messaggio si interrompe.	Saade käib: sõnum katkeb.
+Il QSO con {0} non è ancora nel log: si perde.	QSO jaamaga {0} pole veel logis: see läheb kaotsi.
+La gara è in corso.	Võistlus käib.
 fermato con Esc prima di partire	peatatud Esc-iga enne algust
 la trasmissione non è partita	saade ei alanud
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} salvestamata, sõnumit ei saadetud: {1} — Ctrl+Enter salvestab igal juhul
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	kaust ei vasta
 La copia di sicurezza del log funziona di nuovo ({0})	Logi varukoopia töötab jälle ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Logi varukoopia kausta {0} EBAÕNNESTUB: {1}. Avatud logi on puutumata.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Failis: {0}, keda selles logis ei {1}. Need lisatakse teise operaatori QSO-dena, tema oma korduste, punktide ja EDI-failiga. Seejärel täiendage lokaatorit ja andmeid aknas Rühma operaatorid.
+{0} QSO di {1}	{0} QSO-d operaatorilt {1}
+c'è	ole
+ci sono	ole
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC-d jäävad välja: sellel võistlusel neid pole.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} on juba avatud teises koopias
 blocco non creato: {0}	lukustusfail loomata: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) puudub: see on {0} {1} {2} 
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Deklareeritud ODX {0} {1} {2} km, uuesti arvutatuna {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR-read (0 punkti, kellaaeg ja saadetud number jäävad alles): {0}, neist {1} olete ise märkinud «Ära arvesta».
 {0} errori, {1} avvisi.	{0} viga, {1} hoiatust.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} pärast {1} võistlustundi: {2} faili 0 punktiga, deklareeritud tulemus on {3} tunni oma. {4}
 1 QSO fatto	1 QSO peetud
 {0} QSO fatti	{0} QSO-d peetud
 resta	jääb
 restano	jäävad
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} pärast {1} võistlustundi: {2} faili 0 punktiga, deklareeritud tulemus on {3} tunni oma.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} pärast {1} võistlustundi: {2} faili 0 punktiga, deklareeritud tulemus on {3} tunni oma. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Juhend ei ütle, kuidas tulemust deklareerida, kui sektsioon ühendab mitut sagedusala: failis on selle sagedusala punktide summa, kordajad lisab korraldaja.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Selle sagedusala punktid sõltuvad ka teiste sagedusalade QSO-dest: deklareeritud tulemus on punktide summa.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} sellel sagedusalal QSO-sid pidanud, kuid {2} faili operaatorite hulgast puudu
-hanno	on
-è	on
-sono	on
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} loendis, kuid sellel sagedusalal QSO-deta
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: pidas sellel sagedusalal QSO-sid, kuid pole faili operaatorite hulgas
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: pidasid sellel sagedusalal QSO-sid, kuid pole faili operaatorite hulgas
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: on loendis, kuid sellel sagedusalal QSO-sid pole
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: on loendis, kuid neil pole sellel sagedusalal QSO-sid
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: andmebaasi {0} pole olemas. Käivitage QLog vähemalt üks kord või valige fail qlog.db jaotises Seaded › Võrk › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: ei saa avada {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} pole loetav SQLite'i andmebaas ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Puudub sagedusalal
 Paesi DXCC	DXCC riigid
 Quadrati	Ruudud
 Percorsi	Trassid
+Mercatore	Mercator
 Azimutale dalla stazione	Asimutaalne jaamast
 Proiezione	Projektsioon
 Vista iniziale	Algvaade
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Mitu operaatorit
 Singolo operatore	Üksikoperaator
 fonia	kõne
+digitale	digitaalne
 Banda non indicata	Sagedusala märkimata
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} saadab sagedusalal {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: saatja TX{0} pole lubatud (ainult TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: ainult
 {0} QSO dal {1} al {2}	{0} QSO-d, {1} kuni {2}
 il nominativo è diverso ({0} qui, {1} là)	kutsung on erinev ({0} siin, {1} seal)
 i QSO non sono delle stesse ore	QSO-d pole samadest tundidest
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	kahe arvuti kellad ei klapi ({0} UTC siin, {1} UTC seal): seadke vale kell õigeks
+la parola segreta della rete qui non è quella giusta	siinne võrgu salasõna pole õige
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	peamisel töökohal pole salasõna: kirjutage see ka sinna (Seaded › Võrk) või eemaldage see siit
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	peamine töökoht katkestab ühenduse põhjust ütlemata (sellel on vana versioon): tavaliselt on salasõna erinev või ühe arvuti kell on vale
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	vaja on võrgu salasõna: uuendage selles arvutis YA-CONTEST ja küsige luba liituda või kirjutage salasõna jaotises Seaded › Võrk
+il nome {0} è già usato dalla postazione principale: {1}	nime {0} kasutab juba peamine töökoht: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Erinev võistlus: peamine töökoht on {0}, {1} on {2}
+Versione del protocollo diversa ({0} invece di {1})	Erinev protokolli versioon ({0}, peaks olema {1})
+il nome {0} è già usato da un altro PC collegato: {1}	nime {0} kasutab juba teine ühendatud arvuti: {1}
+Rifiutata la connessione di {0}: {1}	Ühendus {0} tagasi lükatud: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	peamises töökohas keelduti äsja: proovige paari minuti pärast uuesti
+ci sono già altri PC che aspettano di entrare: riprova fra poco	teised arvutid juba ootavad liitumist: proovige varsti uuesti
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	peamises töökohas ei vastanud keegi liitumissoovile
+sulla postazione principale hanno detto di no	peamises töökohas keelduti
+la chiave di questo PC non è stata dimostrata	selle arvuti võtit pole tõendatud
+{0} ha ricevuto la parola della rete	{0} sai võrgu salasõna
+la postazione principale non ha dimostrato la sua chiave	peamine töökoht pole oma võtit tõendanud
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	töökohal {0} on varasemast erinev võti: kui see on uuesti paigaldatud või sellel on vanem versioon, kinnitage see
+{0} deve accettare questo PC	{0} peab selle arvuti lubama
+Chiesto di entrare nella rete di {0}: codice {1}	Liitumistaotlus saadetud töökoha {0} võrku: kood {1}
 Non attivo	Pole sees
 Master in ascolto sulla porta {0}	Peamine töökoht kuulab pordil {0}
 Indirizzo del master non impostato	Peamise töökoha aadress määramata
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: peamine töökoht pole kättesaad
 Interlock non attivo: master non raggiungibile	Interlock ei tööta: peamine töökoht pole kättesaadav
 Connessione rifiutata: {0}	Ühendus tagasi lükatud: {0}
 hello mancante	hello puudub
-il nome {0} è già usato dalla postazione principale: {1}	nime {0} kasutab juba peamine töökoht: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Erinev võistlus: peamine töökoht on {0}, {1} on {2}
-Versione del protocollo diversa ({0} invece di {1})	Erinev protokolli versioon ({0}, peaks olema {1})
-il nome {0} è già usato da un altro PC collegato: {1}	nime {0} kasutab juba teine ühendatud arvuti: {1}
-Rifiutata la connessione di {0}: {1}	Ühendus {0} tagasi lükatud: {1}
 {0} collegato{1}	{0} ühendatud{1}
 {0} scollegato	{0} lahti ühendatud
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	muutke seda jaotises Seaded › Võrk › Töökoha nimi (igas arvutis erinev)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, kuid vana versiooniga, mis ei vaheta QTC-sid: uuendage seda
 Connessione al master {0}:{1}...	Ühendamine peamise töökohaga {0}:{1}...
 Master non raggiungibile: {0}	Peamine töökoht pole kättesaadav: {0}
+Collegamento rifiutato: {0}	Ühendus tagasi lükatud: {0}
 {0} fra {1} s	{0} {1} s pärast
 Collegamento rifiutato: {0}. Nuovo tentativo	Ühendus tagasi lükatud: {0}. Uus katse
 Riconnessione	Uuesti ühendamine
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	vahetused otsas: vaba kell {0}
 {0} libera alle {1}	{0} vaba kell {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log seadistamata (e-post, parool, kutsung, API-võti)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log keeldus sisselogimisest: {0} — saatmine peatatud, kontrollige e-posti, parooli, kutsungit ja API-võtit
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log ei võta vastu QSO-d jaamaga {0}: {1}. Teiste saatmine jätkub
 Non connesso	Pole ühendatud
 Connessione a {0}:{1}...	Ühendamine: {0}:{1}...
+{0} non risponde	{0} ei vasta
 Connesso a {0}:{1}	Ühendatud: {0}:{1}
 Connessione chiusa dal server	Server sulges ühenduse
+{0} non manda più niente da {1} minuti: mi ricollego	{0} pole {1} minutit midagi saatnud: ühendan uuesti
 Errore: {0}	Viga: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked kohe | pse sked {FREQ} {MODE} now?\nSked 10 min pärast | pse sked {FREQ} {MODE} at {TIME+10}?\nKutsun teid | calling you now {FREQ} {MODE}\nKutsuge teie | ok, you call first\nOodake | QRX 5 min pse\nEi kuule teid | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nTänan | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Valige enne kasutajate loendist jaam
@@ -4055,7 +4211,9 @@ avvio	käivitus
 servizio	hooldus
 accordo ATU	ATU häälestus
 menu impostazioni	seadete menüü
+spegnimento	väljalülitumine
 trama ACOM troppo lunga	liiga pikk ACOM-i kaader
+cambio banda non riuscito{0}	sagedusala vahetus ebaõnnestus{0}
 riavvio del watchdog	watchdog'i taaskäivitus
 corrente dei finali troppo alta	lõpptransistoride vool liiga suur
 temperatura troppo alta (si azzera raffreddandosi)	temperatuur liiga kõrge (kaob jahtudes)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	ülemäärane ergutus sisendis
 temperatura eccessiva	ülemäärane temperatuur
 avviso sconosciuto '{0}'	tundmatu hoiatus '{0}'
 allarme sconosciuto '{0}'	tundmatu häire '{0}'
-livello di potenza: L, M o H	võimsusaste: L, M või H
-l'Expert non è passato al livello {0}	Expert ei läinud astmele {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expertil pole häirete lähtestamise käsku
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert ei vasta (väljas, vale port või kaabel, KTerm avatud?)
 RX somma di controllo errata, scartato	RX vale kontrollsumma, kõrvale jäetud
 nessun ACK per il tasto 0x{0}	klahvile 0x{0} ACK-i pole
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert ei vasta enam ({1} vastuseta päringut)
 banda non gestita dall'Expert: {0}	Expert ei toeta sagedusala: {0}
+cambio banda superato da un altro comando	sagedusala vahetuse asendas teine käsk
+cambio banda fermato dalla trasmissione	saade peatas sagedusala vahetuse
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert ei läinud sagedusalale {0} m (see on võib-olla keelatud või juhib seda CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert ei läinud sagedusalale {0} m (see on võib-olla keelatud või juhib seda CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	Taurus 1.0K puhul pole see käsk kinnitatud: kasutage võimendi enda paneeli
+solo in ricezione	ainult vastuvõtul
+TUNE solo in STBY	TUNE ainult STBY-s
+l'Expert non risponde: comando non mandato	Expert ei vasta: käsku ei saadetud
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Ma ei korda seda: vaadake võimendi ekraani
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert sai nupuvajutuse kätte, kuid olek ei muutunud
+l'Expert non ha confermato il tasto	Expert ei kinnitanud nupuvajutust
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert ei kinnitanud nupuvajutust. Ma ei korda seda: vaadake võimendi ekraani
+livello di potenza: L, M o H	võimsusaste: L, M või H
+l'Expert non è passato al livello {0}	Expert ei läinud astmele {0}
+Luce del display: l'Expert non ha confermato il tasto	Ekraanivalgus: Expert ei kinnitanud nupuvajutust
+serve il cavo USB: per rete non si può accendere	vaja on USB-kaablit: võrgu kaudu ei saa sisse lülitada
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K-d ei saa programmist sisse lülitada
+la porta è usata anche da un'altra funzione del programma	porti kasutab ka programmi teine funktsioon
+accensione già in corso	sisselülitamine juba käib
+l'Expert risponde già: è acceso	Expert juba vastab: see on sees
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	sisselülitamine: DTR üles, alla, RTS üles {0} ms, DTR üles ja RTS all
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impulss saadetud, kuid Expert ei vasta: vaadake, kas see lülitus sisse. Ma ei korda seda ise
 {0}: apertura	{0}: avamine
 {0}: lettura parametri	{0}: parameetrite lugemine
 {0}: attivazione ricezione	{0}: vastuvõtu sisselülitamine
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	ühendatud: {0}, {1}
 {0}: scopio in rete non ancora disponibile	{0}: võrguskoop pole veel saadaval
 scopio di {0} (CI-V {1}h) sul flusso di rete	{0} skoop (CI-V {1}h) võrguvoos
 collegamento perso (nessuna risposta da {0} da {1} s)	ühendus katkes ({0} pole vastanud {1} s)
-{0} non risponde	{0} ei vasta
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; varsti uus katse
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: pole ühendatud, {0} baiti kõrvale jäetud
 solo ricezione	ainult vastuvõtt
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	transiiveris peab spek
 sulla radio lo spettro dev'essere acceso	transiiveris peab spekter olema sees
 ; servono 115200 baud)	; vaja on 115200 baudi)
 scegli DTR o RTS per il CW	valige CW jaoks DTR või RTS
+{0} non è aperta	{0} pole avatud
 questa radio o questa versione di Hamlib non inviano CW via CAT	see transiiver või Hamlibi versioon ei saada CW-d CAT-i kaudu
 scegli DTR o RTS per l'FSK	valige FSK jaoks DTR või RTS
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	see port ei toeta 1,5 stoppbitti: kasutatakse 2 stoppbitti
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} pole olemas: vale pordi number või kaabel lahti
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: adapter ei toeta {1} baudi 5 bitiga ({2}). Kasutage FSK-d DTR/RTS-il või FTDI adapterit
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} on juba teise programmi kasutuses või puudub õigus (Linuxis grupp dialout)
 {0}: apertura non riuscita	{0}: avamine ebaõnnestus
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT DTR/RTS-il vajab porti
 per il PTT via CAT serve la radio	PTT CAT-i kaudu vajab transiiverit
 PTT su {0} di {1}	PTT liinil {0}, {1}
 radio non collegata	transiiver pole ühendatud
-{0} non è aperta	{0} pole avatud
 la radio non ha risposto al comando	transiiver ei vastanud käsule
+il programma non risponde e stava trasmettendo	programm ei vasta ja saade käis
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	programm jooksis kokku või suleti sunniviisiliselt saate ajal
+il programma risponde di nuovo	programm vastab jälle
+{0}: ricezione	{0}: vastuvõtt
+{0}: rinuncio	{0}: loobun
+la radio non risponde	transiiver ei vasta
 WinKeyer {0} su {1}	WinKeyer {0} pordil {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer ei vasta pordil {0} (kontrollige porti, kaablit ja toidet; 1200 baudi)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer pordil {0} ei vastanud avamisele (host open)
 WinKeyer non pronto	WinKeyer pole valmis
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: juurdepääs keelatud. Linuxis lisage kasutaja gruppi dialout (sudo usermod -aG dialout $USER) ja logige uuesti sisse; või kasutab porti teine programm
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} on juba teise programmi kasutuses (teine logiprogramm, Omni-Rig, WSJT-X, fldigi…): sulgege see või jätke port YA-CONTEST-ile
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} pole olemas: vale pordi number või kaabel lahti
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: adapter ei toeta seadeid ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} ei vasta (vale aadress või port, seade väljas või TCP-port pole avatud)
 {0}: collegamento chiuso dall'altra parte	{0}: teine pool sulges ühenduse
@@ -4408,6 +4590,7 @@ porta non indicata	port on määramata
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} on juba avatud seadega {1} YA-CONTEST-i teise funktsiooni poolt: et seda ka siin kasutada, peavad seaded olema samad (praegu {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: sellel pordil pole DTR/RTS-liine (võrguühendus)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: liin {1} on juba kasutusel ({2}), seda ei saa kasutada ka selleks: {3}
+porta caduta	port katkes
 {0}: scrittura non riuscita ({1})	{0}: kirjutamine ebaõnnestus ({1})
 {0}: lettura non riuscita ({1})	{0}: lugemine ebaõnnestus ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	jagatud pordi puhul peab Hamlibi PTT olema RIG või NONE: DTR-i ja RTS-i juhib YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» jäi täitmata (RPRT {
 rigctld: frequenza non leggibile	rigctld: sagedust ei saa lugeda
 nessuna risposta	vastust pole
 il controllore non accetta la velocità: rampa non usata	kontroller ei võta kiirust vastu: rampi ei kasutata
+{0}: porta persa	{0}: port kadunud
 il controllore GS-232 non risponde	GS-232 kontroller ei vasta
 risposta GS-232 non valida: {0}	vigane GS-232 vastus: {0}
 il controllore SPID non risponde	SPID-i kontroller ei vasta
 il controllore EasyComm non risponde	EasyCommi kontroller ei vasta
 risposta EasyComm non valida: {0}	vigane EasyCommi vastus: {0}
+EasyComm I non ha il comando di STOP	EasyComm I-l pole STOP-käsku
 il controllore Prosistel segnala un errore{0}	Prosisteli kontroller teatab veast{0}
  (codice {0})	 (kood {0})
 Prosistel su {0}	Prosistel pordil {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld ei vasta aadressil {0}:{1}
 rotctld ha chiuso il collegamento	rotctld sulges ühenduse
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP-port {0} on hõivatud: rotaatori asendit ei loeta ({1})
 invio UDP al programma dei rotori non riuscito: {0}	UDP saatmine rotaatorite programmile ebaõnnestus: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: käsk ei läinud 2 sekundi jooksul välja
 RX nessuna risposta in {0} ms	RX {0} ms jooksul vastust pole
 RX (senza terminatore) {0}	RX (lõpumärgita) {0}
 RX incompleta	RX poolik
 {0}° è fuori dalla corsa	{0}° on väljaspool pöördeulatust
 {0}° è dentro un settore vietato{1}	{0}° on keelatud sektoris{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	et jõuda suunda {0}°, peaks antenn läbima keelatud sektori{1}
+STOP non arrivato: {0}	STOP ei jõudnud kohale: {0}
+il controllore non risponde	kontroller ei vasta
+gira ancora dopo lo STOP	pöörleb pärast STOP-i edasi
 porta AUX 0…9	AUX-port 0…9
 valore AUX 0…255	AUX väärtus 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP juhib transiiverit 1 või 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	ainult klassikaline TIFF (mitte BigTIFF)
 atteso float32	oodati float32
 georeferenziazione assente	georeferents puudub
+immagine del terreno incompleta	maastiku pilt pole täielik
 compressione non gestita: {0}	tihendus pole toetatud: {0}
 DEM: scarico {0}	DEM: laadin alla {0}
 DEM pronto	DEM valmis
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} ala jäi alla laadimata, proovin mõne minuti pärast uuesti
+scaricamento interrotto	allalaadimine katkes
+la linea non risponde	ühendus ei vasta
+Sicuro? Cancella {0}	Kindel? Kustuta {0}
+Svuota ({0})	Tühjenda ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Eemaldab kettalt alla laaditud Copernicuse maastiku. Kui allalaadimine on sees, laaditakse vajalikud alad uuesti alla.
 ON4KST: collegato	ON4KST: ühendatud
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: lahti ühendatud, uus katse {0} s pärast
 Bande WARC	WARC-alad
@@ -4563,6 +4759,7 @@ accesso rifiutato	juurdepääs keelatud
 password errata	vale parool
 ON4KST: accesso come {0}	ON4KST: sisselogimine kutsungiga {0}
 ON4KST: password errata	ON4KST: vale parool
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Nende seadetega VHF moodul on juba avatud: kasutage seda. Kui te seda ei näe, otsige see avatud akende hulgast või sulgege ja proovige siis uuesti.
 YA-CONTEST non è avviato	YA-CONTEST ei tööta
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF moodul töötab koos põhiprogrammiga: sealt saab see logi, sagedusala ja otsitava jaama. Käivitage enne YA-CONTEST (võrgu seadetes peab olema sees «VHF mooduli ühendus») ja avage siis see moodul uuesti.
 Sked (dalla chat ON4KST e a mano)	Skedid (ON4KST vestlusest ja käsitsi)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	sellel sagedusalal juba töötatud
 da collegare	töötamata
  · quadrato nuovo	 · uus ruut
 Quadrati nuovi in questa direzione ({0}): {1}	Uued ruudud selles suunas ({0}): {1}
+Mappa tropo	Tropo kaart
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	GFS-mudeli tropo prognoos värvidega ja lainejuhtide otsimine naaberriikide suunas, eraldi aknas
+Manca il locatore della stazione in YA-CONTEST	YA-CONTEST-is puudub jaama lokaator
+{0} — dati insufficienti per cercare i condotti	{0} — lainejuhtide otsimiseks pole piisavalt andmeid
+Scaricamento dei dati tropo spento nelle impostazioni	Tropoandmete allalaadimine on seadetes välja lülitatud
+Verifica annullata	Kontroll tühistatud
+Verifica dei condotti non riuscita: {0}	Lainejuhtide kontroll ebaõnnestus: {0}
+Verifica di nuovo	Kontrolli uuesti
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo kaart (GFS-i prognoos)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Arvutab lainejuhid uuesti; veel kehtivaid andmeid uuesti alla ei laadita
+debole	nõrk
+discreto	keskmine
+buono	hea
+forte	tugev
+molto forte	väga tugev
+condotto probabile	tõenäoline lainejuht
+condotto possibile	võimalik lainejuht
+Cerco i condotti…	Otsin lainejuhte…
+Nessuna verifica dei condotti	Lainejuhte pole kontrollitud
+Gira a {0}°	Pööra suunda {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Lainejuhid kontrollitud kell {0} UTC, järgmised {1} tundi · GFS {2} UTC ({3}) · antenn {4} m merepinnast{5}
+ (suolo del modello)	 (maapind mudelist)
+ · senza climatologia ITU-R P.453	 · ilma ITU-R P.453 klimatoloogiata
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Prognoos umbes 100 km ruutudega ruudustikul: see ütleb, kus proovida, kuid ei taga sidet.
 Calcola	Arvuta
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Meteoorivoolud: {0}. Maksimum on arvutatud Päikese pikkuse järgi; tunnid ja radiandi pool lihtsustatud mudeliga (radiant horisondi kohal, parem keskmisel kõrgusel ja tee suhtes külje peal).
 Corrispondente:	Korrespondent:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Kuu kohast {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	kohast {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Minu kaja Doppler {0} Hz
 con {0} {1} Hz	jaamaga {0} {1} Hz
-Mostra	Näita
 ultimi QSO	viimased QSO-d
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Pärast iga QSO-d ilmuvad siia võistluse kõrgemad sagedusalad selle jaamaga.
 Invia in chat e crea gli sked	Saada vestlusesse ja loo skedid
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Järgmine suund: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} vestluses või clusteris, veel {1} teadaolevat{2}
  · {0}° di rotazione	 · {0}° pööramist
  · nessun rotore: gira a mano	 · rotaatorit pole: pöörake käsitsi
-Gira a {0}°	Pööra suunda {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} töötamata · {1} km
 nessuno adesso · {0} note	praegu mitte ühtegi · {0} teadaolevat
@@ -4776,7 +4995,10 @@ Puntamento	Suunamine
 Nel fascio	Kiire sees
 Multibanda	Mitu sagedusala
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Ka jaamad lokaatorite andmebaasidest (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Laadi alla Hepburni ja F5LEN-i tropokaardid (iga 6 tunni järel, nagu LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Laadi alla tropoandmed: GFS-i profiilid ning Hepburni ja F5LEN-i kaardid (kõige rohkem iga 6 tunni järel)
+Pulsante «Mappa tropo» in alto nella finestra	Nupp «Tropo kaart» akna ülaosas
+Aprendo la mappa tropo cerca da solo i condotti	Tropo kaardi avamisel otsi lainejuhte ise
+vuoto = dal terreno scaricato o dal modello	tühi = alla laaditud maastikust või mudelist
 Hepburn Europa	Hepburn, Euroopa
 Hepburn Europa NO	Hepburn, Loode-Euroopa
 Hepburn Europa E	Hepburn, Ida-Euroopa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Suurim kaugus (km)
 Strumenti VHF: previsione tropo	VHF tööriistad: tropo prognoos
 Indice	Indeks
+Quota del terreno (m sul mare)	Maapinna kõrgus (m merepinnast)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Kaartide autorid on William Hepburn (dxinfocentre.com) ja F5LEN (tropo.f5len.org); neid loeb IC8TEM-i LIVETROPOVHF-i mootor. Kui määrate paigaldatud LIVETROPOVHF-i kausta ja seal on värskeid kaarte, kasutab moodul neid midagi alla laadimata.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«oma (GFS)» on LIVETROPOVHF-i oma prognoos, mis arvutatakse siin GFS-mudeli profiilidest: selle valimisel laadib moodul NOMADS-ist (NOAA) alla umbes 1000 km teie ruudu ümber, igal uuel arvutuskorral (4 korda päevas, umbes poolteist minutit).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«oma (GFS)» on LIVETROPOVHF-i oma prognoos, mis arvutatakse siin GFS-mudeli profiilidest. Seda kasutatakse ka tropo kaardil ja lainejuhtide otsimisel. Moodul laadib NOMADS-ist (NOAA) alla umbes 1000 km profiilid teie ruudu ümber, igal uuel arvutuskorral (4 korda päevas, umbes poolteist minutit).
 Strumenti VHF: multibanda	VHF tööriistad: mitu sagedusala
 Messaggio di QSY	QSY-sõnum
 Frequenze di QSY	QSY-sagedused
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Skedini (minutit)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Sõnumis: {freq} = sagedus MHz-des, {call} = kutsung, {band} = sagedusala.
 Strumenti VHF: EME	VHF tööriistad: EME
 Elevazione minima Luna (°)	Kuu vähim kõrgus (°)
+probabile	tõenäoline
+possibile	võimalik
+dati insufficienti	pole piisavalt andmeid
+mancano i profili del modello in quella zona	selles piirkonnas puuduvad mudeli profiilid
+nessuno strato che faccia da condotto	pole kihti, mis toimiks lainejuhina
+il condotto si ferma troppo presto	lainejuht lõpeb liiga vara
+il condotto è troppo lontano dalla quota dell'antenna	lainejuht on antenni kõrgusest liiga kaugel
+il condotto copre solo una parte della tratta	lainejuht katab ainult osa teest
+antenna fuori dal condotto: il segnale entra a fatica	antenn väljaspool lainejuhti: signaal pääseb sinna raskesti
+il corrispondente resta fuori dal condotto	korrespondent jääb lainejuhist välja
+vento, mare caldo o temporali possono romperlo	tuul, soe meri või äike võivad selle lõhkuda
+strato sottile per questa banda	selle sagedusala jaoks õhuke kiht
+strato stimato senza la climatologia ITU-R P.453	kiht hinnatud ilma ITU-R P.453 klimatoloogiata
+dati insufficienti: {0}	pole piisavalt andmeid: {0}
+nessun condotto a {0} MHz: {1}	{0} MHz-l lainejuhti pole: {1}
+l'antenna è dentro	antenn on selle sees
+l'antenna è sotto di {0} m	antenn on sellest {0} m madalamal
+l'antenna è sopra di {0} m	antenn on sellest {0} m kõrgemal
+condotto {0} fra {1} sul mare · {2} · {3}	{0} lainejuht, kõrgusvahemik {1} merepinnast · {2} · {3}
+Zona della stazione: {0}	Jaama piirkond: {0}
 risposta troppo grande	vastus on liiga suur
 NOMADS: risposta {0}, attendo 30 s	NOMADS: vastus {0}, ootan 30 s
 NOMADS non risponde	NOMADS ei vasta
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	saadud andmetes pole kehtivaid pro
 Previsione propria: interrotta	Oma prognoos: katkestatud
 Previsione propria non riuscita: {0}	Oma prognoos ebaõnnestus: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Oma prognoos: GFS {0} UTC allikast {1}, {2} punkti, arvutatud kell {3} UTC
+griglia salvata rovinata	salvestatud ruudustik on rikutud
 Indice tropo: nessun dato	Tropo indeks: andmeid pole
 taratura assente	kalibreering puudub
+{0} {1}: nessuna mappa in elenco	{0} {1}: loendis pole ühtegi kaarti
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kaarti loetud
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo indeks: {0} kaarti alla laaditud kell {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo indeks: {0} kaarti alla laaditud kell {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} jäi varasemast alles (allalaadimine pole täielik)
 Indice tropo: nessuna mappa letta{0}	Tropo indeks: ühtegi kaarti ei loetud{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo indeks: {0} kaarti (alla laaditud kell {1} UTC)
 Indice tropo salvato non leggibile: {0}	Salvestatud tropo indeks on loetamatu: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo indeks: {0} kaarti (alla laaditud kell {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo indeks: {0} kaarti LIVETROPOVHF-ist (alla laaditud kell {1} UTC)
 Italia	Itaalia
 Sardegna	Sardiinia
@@ -4861,8 +5107,6 @@ Libia	Liibüa
 nessun dato	andmeid pole
 normale	tavaline
 miglioramento	paranemine
-forte	tugev
-molto forte	väga tugev
 condotto	lainejuht
 cornice non trovata	raami ei leitud
 estremi lat/lon della regione da inserire	piirkonna laius- ja pikkuskraadide piirid sisestamata
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Sulge panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Allikas muutus YA-CONTEST-is: avan panadapteri uuesti…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST ei vasta SDR-i päringule (põhiprogrammi vana versioon?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapter on eraldi aknas (siia tagasi toomiseks sulgege see).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Ühendus YA-CONTEST-iga katkes: siin uuesti avamiseks vajutage «Ava panadapter»
 Impostazioni del modulo VHF	VHF mooduli seaded
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Jaamad, kes kirjutavad sageduse, ilmuvad panadapterile; juba töötatud jaamad liiguvad band mapil. Väljas: vestluse tekst ei liiguta midagi.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (nagu NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Lennukid: muud allikad
 Chiave airplanes.live	airplanes.live võti
 Richiesta ogni (s)	Päring iga (s)
 Calcolo interno	Sisemine arvutus
+Terreno sul disco	Maastik kettal
 Fattore k	k-tegur
 Corridoio (km)	Koridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Maastik: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Pane väljale (YA-CONTEST)
 Testo AS in chat	AS-tekst vestlusesse
 Mostra in AirScout	Näita AirScoutis
 Scollega ON4KST	Katkesta ON4KST
+Collegamento con YA-CONTEST ripreso	Ühendus YA-CONTEST-iga taastatud
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST sulgus (või ei vasta): VHF moodul sulgub.
 ON4KST: scollegato	ON4KST: lahti ühendatud
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: sisestage kutsung ja parool jaotises Seaded
@@ -5150,3 +5397,4 @@ Anno	Aasta
 Classe	Klass
 Stazione bonus	Boonusjaam
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI sektsiooni kood, 3 märki (nt T01)

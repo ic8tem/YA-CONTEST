@@ -38,9 +38,9 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 位 | 同一安裝套件的安裝程式 |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 位 | 含 Hamlib，含 DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | 含 Hamlib，含 DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 及以上，32 位 | .NET 6，含 Hamlib，**不含 DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 及以上 | 同一安裝套件的安裝程式 |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 及以上，64 位 | .NET 6，含 Hamlib，**不含 DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 及以上，32 位 | .NET 6，含 Hamlib，**不含 DeepCW**。網際網路連線使用 TLS 1.2：未在 Windows 7 上測試過 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 及以上 | 同一安裝套件的安裝程式。網際網路連線使用 TLS 1.2：未在 Windows 7 上測試過 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 及以上，64 位 | .NET 6，含 Hamlib，**不含 DeepCW**。網際網路連線使用 TLS 1.2：未在 Windows 7 上測試過 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 位 | Hamlib 來自 `libhamlib4` 套件 |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib 來自 `libhamlib4` 套件 |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib 來自 `libhamlib4` 套件, **不含 DeepCW** |
@@ -77,6 +77,9 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 | 檔案或資料夾 | 內容 |
 |---|---|
 | `impostazioni.json` | 全部設定 |
+| `impostazioni.buona.json` | 上次成功啟動時建立的設定副本：設定檔案損壞時會自動使用 |
+| `impostazioni.illeggibile-DATA.json` | 另外保存的損壞檔案 |
+| `edi-scritti.json` | 用於辨識手動修改過的 EDI 檔案 |
 | `log` | 日誌（`.yalog`）和當天的解碼文字（`decodifica_AAAAMMGG.txt`） |
 | `dati` | 資料庫：Master.dta、MASTER.SCP、呼號歷史、CALL3、VHF 檔案 |
 | `voce` | 用於拼合語音的字母和數字錄音 |
@@ -100,18 +103,20 @@ YA-CONTEST（"Yet Another CONTEST logger"）是由 IC8TEM 編寫的 HF 和 VHF �
 
 ### 更新資料庫
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** 從 country-files.com（AD1C）下載 `cty.dat`，從 supercheckpartial.com 下載 `MASTER.SCP`。檔案儲存在設定檔資料夾中；程式會立即重新讀取並重新開啟競賽，從而重新計算國家/實體和得分。底部狀態列會顯示更新了哪些內容。你自己更正過的國家（「… 屬於…」）會保留。
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** 從 country-files.com（AD1C）下載 `cty.dat`，從 supercheckpartial.com 下載 `MASTER.SCP`。檔案儲存在設定檔資料夾中；程式會立即重新讀取，即使在比賽中也一樣：國家/實體和得分會重新計算，而開啟的日誌保持原樣，復原功能也照常可用。底部狀態列會顯示更新了哪些內容。你自己更正過的國家（「… 屬於…」）會保留。
 
-**程式更新。** 每次啟動時（15 秒後）以及之後每 6 小時，YA-CONTEST 在 GitHub 上檢查是否有更新的版本。預設情況下一切自動完成，且**絕不在競賽期間進行**：在背景下載新版本，檢查檔案與發布的檔案完全一致（GitHub 宣告的 SHA-256），在底部顯示一行提示，並在**你關閉程式時**安裝；下次開啟時就已經是新版本。如果目前所開日誌的競賽正在進行，或最後一個 QSO 是在不到一小時前做的，就不會安裝任何東西，而是等到下一次關閉。你正在關閉電腦時也一樣。如果同一資料夾中還開著另一份 YA-CONTEST，或由你自己開啟的 VHF 模組，更新也會等到下一次關閉：這種情況下請先關閉模組，再關閉程式。由程式開啟的模組會自動關閉。日誌、設定和可攜設定檔都會保留。同樣的選項也在 **Impostazioni › Rete… › Aggiornamento automatico**（設定 › 網路… › 自動更新）中，並顯示安裝類型和最近一次檢查的日期。更新方式取決於你的安裝方式：
+**程式更新。** 每次啟動時（15 秒後）以及之後每 6 小時，YA-CONTEST 在 GitHub 上檢查是否有更新的版本。預設情況下一切自動完成，且**絕不在競賽期間進行**：比賽中不檢查也不下載任何東西，而是等到比賽結束（**Controlla adesso**（立即檢查）隨時可用）。然後在背景下載新版本，檢查檔案與發布的檔案完全一致（GitHub 宣告的 SHA-256），在底部顯示一行提示，並在**你關閉程式時**安裝；下次開啟時就已經是新版本。如果目前所開日誌的競賽正在進行，或最後一個 QSO 是在不到一小時前做的，就不會安裝任何東西，而是等到下一次關閉。你正在關閉電腦時也一樣。如果同一資料夾中還開著另一份 YA-CONTEST，或由你自己開啟的 VHF 模組，更新也會等到下一次關閉：這種情況下請先關閉模組，再關閉程式。由程式開啟的模組會自動關閉。日誌、設定和可攜設定檔都會保留。同樣的選項也在 **Impostazioni › Rete… › Aggiornamento automatico**（設定 › 網路… › 自動更新）中，並顯示安裝類型和最近一次檢查的日期。更新方式取決於你的安裝方式：
 
 | 安裝方式 | 如何更新 |
 |---|---|
 | Windows 安裝程式 | 關閉時新的安裝程式靜默執行（如果當初為所有使用者安裝，Windows 會請求管理員許可權）。 |
-| Linux 的 .deb 套件 | 與系統其他部分一樣透過 apt：套件會自動新增 YA-CONTEST 的簽名軟體源，因此更新透過**軟體更新器**或 `sudo apt update && sudo apt upgrade` 到來；如果系統開啟了自動更新（unattended-upgrades），也會自動安裝。此外，程式本身也會更新：它下載新套件，並在關閉時安裝；系統會要求你輸入密碼。如果 apt 已經更新過，就不會再詢問。 |
+| Linux 的 .deb 套件 | 與系統其他部分一樣透過 apt：套件會自動新增 YA-CONTEST 的簽名軟體源，因此更新透過**軟體更新器**或 `sudo apt update && sudo apt upgrade` 到來。系統的自動更新（unattended-upgrades）不會動到它，因此不會在比賽中途變更版本。此外，程式本身也會更新：它下載新套件，並在關閉時安裝；系統會要求你輸入密碼。如果 apt 已經更新過，就不會再詢問。 |
 | Linux: `.rpm`, Arch, Slackware | 程式下載新套件，並在關閉時安裝；系統會要求你輸入密碼。 |
-| 可攜資料夾（Windows 的 zip、Linux 的 tar.gz、macOS 的 zip）, `.AppImage`, `YA-CONTEST.app` | 關閉時新版本取代舊版本：你自己的檔案（設定檔、portable.txt、日誌）不會被改動。如果出了問題，會自動恢復先前的版本。資料夾必須可寫；否則會打開發布頁面。 |
+| 可攜資料夾（Windows 的 zip、Linux 的 tar.gz、macOS 的 zip）, `.AppImage`, `YA-CONTEST.app` | 關閉時新版本取代舊版本：你自己的檔案（設定檔、portable.txt、日誌）不會被改動。如果出了問題，會自動恢復先前的版本。使用 `.AppImage` 和 `YA-CONTEST.app` 時，舊版本會留在旁邊，名稱以 `.vecchio` 結尾，直到新版本順利開啟為止：如果新版本無法啟動，請刪除它，並從舊版本的名稱中去掉 `.vecchio`。資料夾必須可寫；否則會打開發布頁面。 |
 
-**如果資料夾的更新中斷**（停電、防毒軟體），YA-CONTEST 會在下次啟動時恢復先前的版本、重新開啟並告訴你。如果它無法開啟，在程式資料夾中可以找到 `RIPRISTINA-YA-CONTEST.cmd`（Linux 和 Mac 上為 `ripristina-ya-contest.sh`）：按兩下它即可恢復先前的版本。這個檔案只在新版本尚未順利開啟之前存在。
+**需要多久。** 替換檔案通常只需幾秒鐘；在較慢或負載較重的電腦上可能需要幾分鐘。如果你在此期間按兩下 YA-CONTEST，它不會立即開啟：它會等待更新完成，然後自動開啟，而且只開啟一次。
+
+**如果更新中斷**（停電、防毒軟體），無論是資料夾還是 Windows 安裝程式，YA-CONTEST 都會在下次啟動時恢復先前的版本、重新開啟並告訴你。如果它無法開啟，在程式資料夾中可以找到 `RIPRISTINA-YA-CONTEST.cmd`（Linux 和 Mac 上為 `ripristina-ya-contest.sh`）：按兩下它即可恢復先前的版本。這個檔案只在新版本尚未順利開啟之前存在。使用安裝程式時，Windows 也會在你下次登入時自動恢復先前的版本；如果當初為所有使用者安裝，可能會要求管理員權限。
 
 > ℹ 說明: 如果 Windows 的路徑中有帶重音的字母（例如使用者「Nicolò」），在 0.9.9 及之前的版本中自動更新無法安裝：這個版本請手動下載，之後的版本會自動到來。
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-或者從發布頁面下載 `ya-contest_<versione>_amd64.deb`，用 `sudo apt install ./ya-contest_<versione>_amd64.deb` 安裝：軟體源會自動新增。命令為 `ya-contest` 和 `ya-contest-vhf`，兩個條目都在應用程式選單中（業餘無線電）。要全部刪除：`sudo apt purge ya-contest`。
+或者從發布頁面下載 `ya-contest_<versione>_amd64.deb`，用 `sudo apt install ./ya-contest_<versione>_amd64.deb` 安裝：軟體源會在第一次安裝時自動新增；如果之後你將它移除，就不會再加回來。命令為 `ya-contest` 和 `ya-contest-vhf`，兩個條目都在應用程式選單中（業餘無線電）。要全部刪除：`sudo apt purge ya-contest`。
 
-**內建資料庫。** 安裝套件已在程式的 `data/db` 資料夾中包含 `Master.dta`、`MasterVHF.dta`、`MASTER.SCP`、`vhf.csv`（VHF 網格座標）和 `vhfdb_eme_ghz.txt`（EME 和 GHz）：check partial、N+1 和網格座標立即可用。設定檔 `dati` 資料夾中的同名檔案會取代內建檔案。首次啟動時以及之後每 7 天，程式會自動下載最新的 `cty.dat` 和 `MASTER.SCP`（靜默進行；只有有新內容時才顯示訊息）。IARU 機器人的 VHF 網格座標不會自動下載，因為該網站不允許程式下載：在你把新檔案放入 `dati` 資料夾之前，一直使用內建副本。如果 check partial 找不到任何資料庫，面板中會出現附解決辦法的提示。
+**內建資料庫。** 安裝套件已在程式的 `data/db` 資料夾中包含 `Master.dta`、`MasterVHF.dta`、`MASTER.SCP`、`vhf.csv`（VHF 網格座標）和 `vhfdb_eme_ghz.txt`（EME 和 GHz）：check partial、N+1 和網格座標立即可用。`vhf.csv` 和 `MasterVHF.dta` 來自 IARU 1 區的歐洲 VHF 競賽資料庫。設定檔 `dati` 資料夾中的同名檔案會取代內建檔案。首次啟動時以及之後每 7 天，程式會自動下載最新的 `cty.dat` 和 `MASTER.SCP`（靜默進行；只有有新內容時才顯示訊息）。IARU 機器人的 VHF 網格座標不會自動下載，因為該網站不允許程式下載：在你把新檔案放入 `dati` 資料夾之前，一直使用內建副本。如果 check partial 找不到任何資料庫，面板中會出現附解決辦法的提示。
 
 **Impostazioni › Banche dati › Apri cartella banche dati…**（設定 › 資料庫 › 開啟資料庫資料夾…）開啟 `dati` 資料夾。可以手動複製以下檔案：
 
@@ -280,7 +285,7 @@ sudo apt update && sudo apt install ya-contest
 
 **File › Nuovo contest…**（檔案 › 新增競賽…）開啟競賽清單。在 **Cerca**（搜尋）框中輸入名稱或 Cabrillo 代碼的一部分。清單是一張表格，每個競賽一行：**Data**（日期，即下一次舉行的日期）、**Contest**（競賽）、**Cabrillo / titolo EDI**（Cabrillo / EDI 標題，即寫入日誌檔案的名稱）、**Modi**（模式）、**Bande**（波段）、**Ore**（時數）。按一下欄標題排序，再按一下反向；預設從今天起按日期排序，所選排序會儲存。以一般字體顯示的日期是已公布的日期；**≈** 表示根據競賽規則推算（例如「三月的第二個完整週末」），有待確認；斜體表示只知道月份的競賽（«giorno da fissare»，即日期待定），以及排在最後的、只知道往屆日期的競賽。滑鼠停在某一行上會顯示規則文字。右側可選擇範圍（**Tutti**（全部）、**HF**、**VHF / UHF / SHF**）和日期（**Tutte le date**（所有日期）、**Solo date accertate**（僅已確認的日期）、**Prossimi 30 giorni**（未來 30 天））。僅限其他國家電台參加的競賽，或從你的國家參加不得分的競賽，以**灰色**顯示，並在名稱旁註明原因（例如 «in classifica solo stazioni in Germania»，即僅德國電台參加排名；«da fuori W/VE non si fanno punti»，即 W/VE 以外不得分）；國家取自 **Stazione**（電台）中的呼號。這些競賽仍可選擇。
 
-啟動時程式會重新開啟上次的競賽和日誌。如果開啟競賽時未指定日誌，檔案為 `CODICE_AAAA.yalog`。
+啟動時程式會重新開啟上次的競賽和日誌。如果開啟競賽時未指定日誌，檔案為 `CODICE_AAAA.yalog`。如果找不到該日誌（隨身碟、網路磁碟機或雲端尚未就緒），程式會停下來詢問：**Riprova**（重試）、**Scegli il log**（選擇日誌）或 **Comincia un log nuovo**（開始新日誌）。如果你開始新日誌，先前的日誌不會被忘記：當它再次出現時，程式會提議開啟它。
 
 **分場次或分晚舉行的競賽。** 如果啟動時所開日誌的那一場已經結束，而同一競賽的另一場正在進行或將在 6 小時內開始，程式會自動以相同的資料開啟新日誌，並告訴你。先前的日誌保持完整：可在 **File › Apri log…**（檔案 › 開啟日誌…）中找到。如果該日誌是你自己在最近 24 小時內開啟的，則不會這樣做；在多人操作時，或日期不確定時，只會顯示提醒。可在 **Dati e categoria**（資料和類別）的 **Contest a tappe**（分場次的競賽）項目中關閉。
 
@@ -299,7 +304,7 @@ sudo apt update && sudo apt install ya-contest
 
 `.yalog` 日誌是隻追加的文字檔案：每次輸入、修改、刪除和 QTC 都作為一行立即寫入磁碟。檔案名稱為 `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`，例如 `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog`（「/」變為「-」）：同一競賽的兩個日誌，一個在家操作、一個攜帶式運作，從檔名就能區分。如果在日誌開啟時更正呼號或網格座標，檔案名稱也會隨之改變（多人操作時除外）。第一行是日誌的基本資料。用以前版本製作的日誌保留原來的名稱，並在你第一次開啟時寫入這些資料。即使電腦斷電，最多隻丟失正在進行的 QSO；崩潰後寫了一半的行在重新讀取時會被跳過。**File › Apri cartella dei log**（檔案 › 開啟日誌資料夾）開啟該資料夾。
 
-**同一日誌開啟兩次。** 如果該日誌已在另一份 YA-CONTEST 中開啟，無論是在這台電腦還是網路上的另一台電腦，這裡會以**唯讀**方式開啟，頂端顯示紅色提示列：你可以檢視和匯出，但不能記錄、修改或刪除。這樣序號就不會重複。要從這裡寫入，請關閉另一份程式，並按提示列中的 **Rileggi il log**（重新讀取日誌）。
+**同一日誌開啟兩次。** 如果該日誌已在另一份 YA-CONTEST 中開啟，無論是在這台電腦還是網路上的另一台電腦，這裡會以**唯讀**方式開啟，頂端顯示紅色提示列：你可以檢視和匯出，但不能記錄、修改或刪除。這樣序號就不會重複。要從這裡寫入，請關閉另一份程式，並按提示列中的 **Rileggi il log**（重新讀取日誌）。在唯讀的那一份中變更的設定也不會儲存。如果兩份程式開啟的是不同的日誌，每一份只儲存你在其中變更的內容。
 
 **由較新版本寫入的日誌。** 從 1.0 起，每個日誌都記有它是由哪個版本的 YA-CONTEST 寫入的。如果你開啟由較新版本寫入的日誌，例如在一台尚未更新的備用電腦上，程式會先在日誌旁建立一份副本 `…_versione-1-2-0.copia-data-ora.yalog`，再以頂端的黃色提示列告訴你，並顯示副本的路徑。你可以立即開始工作：本版本不認識的資料不會顯示，但修改 QSO 或 QTC 時它們仍會保留在日誌中。每個日誌和版本只建立一份副本。如果副本建立失敗，提示列會說明原因，日誌仍會開啟。只有日誌格式真的改變時才會出現提醒，而不是每個版本都出現；可在 **Impostazioni › Rete › Backup**（設定 › 網路 › 備份）的 **Log di una versione più nuova**（由較新版本寫入的日誌）核取方塊中關閉，但副本仍會建立。
 
@@ -404,7 +409,7 @@ S&P 時：
 
 **在 S&P 中轉動 VFO**（僅 HF）。如果你離開一個已輸入但尚未呼叫的電台，呼號會從輸入欄移除，這樣就不會把一個電台記錄在另一個電台的頻率上。它仍留在頻段圖的原處，帶有淡色標記「未呼叫」。如果你已經填寫了交換資訊，則什麼都不會改動。可用 **Cambio di stazione in S&P**（S&P 時更換電台）關閉（第 15 章）。
 
-**QSO 何時寫入日誌。** 結束 QSO 的訊息真正發出時，QSO 才會記錄。如果訊息沒有發出（電台未連線、不允許發射、在開始前按了 Esc），各欄保持原有內容，並顯示「⚠ … 未記錄，訊息未發出」：請再按一次 Enter，或按 **Ctrl+Enter** 仍然記錄。如果在訊息已經發射時按 Esc，QSO 已在日誌中，程式會告訴你。如果沒有需要發射的內容，則立即記錄。
+**QSO 何時寫入日誌。** 結束 QSO 的訊息真正發出時，QSO 才會記錄。如果訊息沒有發出（電台或連線埠未連線、PTT 尚未就緒、不允許發射、在開始前按了 Esc），各欄保持原有內容，並顯示「⚠ … 未記錄，訊息未發出」：請再按一次 Enter，或按 **Ctrl+Enter** 仍然記錄。如果在訊息已經發射時按 Esc，QSO 已在日誌中，程式會告訴你。如果沒有需要發射的內容，則立即記錄。
 
 話音模式下，F5 + F2 是兩條語音訊息，在 PTT 按下的狀態下連續發出。
 
@@ -671,7 +676,7 @@ F1–F12 鍵（或輸入行右側的按鈕）傳送當前模式的巨集：CW、
 | none | 無電鍵器 |
 | winkeyer | 所選連線埠上的 WinKeyer；速度、權重和 PTT 時間（目前波段的）由 YA-CONTEST 設定 |
 | dtr / rts | 序列埠的 DTR 或 RTS 線（藉助內部橋接，也可與 CAT 使用同一連線埠） |
-| audio | 向電台音訊輸入傳送 CW 音調，電台保持 USB/AM/FM |
+| audio | 向電台音訊輸入傳送 CW 音調，電台保持 USB/AM/FM；連續按下的訊息會排入佇列 |
 | cat | 如果 Hamlib 支援，由電台透過 CAT 產生 CW |
 
 使用 DTR/RTS 時，如果 PTT 與電鍵器使用同一條線，則不使用單獨的 PTT。
@@ -1018,7 +1023,7 @@ QSL?? BK DE IC8TEM K
 
 電台清單來自已載入的 Hamlib 函式庫（否則來自 `data/hamlib_rigs.csv`）：Icom、Kenwood、Yaesu、Elecraft、FlexRadio、Apache 在前，然後是其他品牌。輸入前幾個字母即可搜尋。括號中的數字是 Hamlib 型號編號。
 
-如果電台沒有回應，程式會自動重試。讀取的頻率顯示在電台條中；電台的模式會改變程式的模式（在僅 FT8/FT4 的競賽中，或 WSJT-X 啟用時，DATA/USB 視為 FT8/FT4）。程式會記住每個波段和模式最後使用的頻率。如果電台拒絕某個頻率（沒有該波段、超出限制），螢幕和日誌會恢復為實際頻率。
+如果電台沒有回應，或 USB 電纜鬆脫，程式會自動重試：恢復後不必重新開啟設定。讀取的頻率顯示在電台條中；電台的模式會改變程式的模式（在僅 FT8/FT4 的競賽中，或 WSJT-X 啟用時，DATA/USB 視為 FT8/FT4）。程式會記住每個波段和模式最後使用的頻率。如果電台拒絕某個頻率（沒有該波段、超出限制），螢幕和日誌會恢復為實際頻率。
 
 **DATA 表示。** 許多電台的 DATA 模式（USB-D、LSB-D）既用於 RTTY，也用於從電腦發送的語音訊息。在 **Impostazioni › Radio, keyer e audio…**（設定 › 電台、電鍵器和音訊…）中選擇它在日誌中代表什麼：**secondo il contest**（依競賽而定，預設）、**RTTY** 或 **SSB**。「依競賽而定」在有話音而沒有 RTTY 或數位模式的競賽中視為 SSB，在其他競賽中視為 RTTY。選擇 SSB 時，電台仍保持在 DATA。
 
@@ -1098,7 +1103,7 @@ IP-TRX-CTRL 圖形用戶端的 MQTT 代理自動發現伺服器、連線埠輪�
 
 **安全。**
 - 所有流量（命令、音訊、頻譜）都用 **AES-256-GCM** 加密；每個會話使用新金鑰（用配對金鑰認證的 ECDH P-256 交換：即使有人竊取金鑰，也無法解密之前錄下的會話）。
-- **配對金鑰**與電台和服務的密碼一樣儲存在 YA-CONTEST 的設定中（impostazioni.json）：不要把這個檔案交給別人。撤銷存取：在伺服器上對該用戶端執行«togli l'accesso»（撤銷存取），在 YA-CONTEST 中執行«Dimentica»（忘記）。
+- **配對金鑰**與電台和服務的密碼一樣儲存在 YA-CONTEST 的設定中（impostazioni.json 及其副本 `.buona` 和 `.illeggibile`）：不要把這些檔案交給別人。撤銷存取：在伺服器上對該用戶端執行«togli l'accesso»（撤銷存取），在 YA-CONTEST 中執行«Dimentica»（忘記）。
 - 數字和金鑰絕不會寫入記錄：`diagnosi/remoto.log` 中只有線路的狀態和測量值。
 - 伺服器的**固定代碼**方便，但不如臨時數字安全：只給信得過的人。錯誤代碼太多時，伺服器會暫停配對。
 - 伺服器開放到網際網路的連線埠只接受已配對的用戶端；使用 VPN 時無需開放。
@@ -1268,11 +1273,13 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 **最長發射時間**（預設 120 秒，第 15 章）：如果訊息或由程式控制的 PTT 持續發射超過此時間，發射會停止，包括自動 CQ；停止前 10 秒會發出提醒。每則訊息和每個直接鍵入的字元都會重新計時。麥克風和電台上的電鍵不受影響。
 
+**守護程序。** 程式啟動時，會同時啟動第二個沒有視窗的 YA-CONTEST 處理程序。如果程式在發射時當掉或被強制關閉，守護程序會立即讓電台返回接收；如果程式停止回應，則在 5 秒後這樣做。接收時它不做任何事，並隨程式一起關閉。使用序列埠且程式完全卡死時，只有在你從工作管理員關閉程式之後它才能動作。使用 IP-TRX-CTRL 時由伺服器負責。
+
 > ⚠ 注意: 這些保護功能尚未用真實電台測試過，而且如果電台不再聽從電腦，它們也無能為力：請確保隨時能搆到電台或放大器的電源開關。
 
 ### TUNE
 
-**TUNE** 按鈕發射載波，持續 **TUNE (secondi)**（TUNE 秒數，預設 5，1 至 60）設定的秒數。再次按 TUNE 或按 Esc 停止。
+**TUNE** 按鈕發射載波，持續 **TUNE (secondi)**（TUNE 秒數，預設 5，1 至 60）設定的秒數。再次按 TUNE 或按 Esc 停止。訊息發射期間 TUNE 不會啟動；TUNE 期間按下的 DTR/RTS 方式 CW 巨集會在結束後發出。
 
 | 模式 | 發射內容 |
 |---|---|
@@ -1296,7 +1303,13 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Elecraft KPA1500 | COM 38400，或網路 |
 | FlexRadio PowerGenius XL | 網路 |
 
-狀態顯示在底部狀態列：OPER/STBY/TX、波段、功率、駐波比、溫度以及可能的故障（帶 ⚠，以警報色顯示）。**按一下**狀態：OPER/STBY。**Ctrl+按一下**：重設警報。開啟 **Banda automatica**（自動波段）時放大器跟隨電台波段，發射期間不切換。
+狀態顯示在底部狀態列：OPER/STBY/TX、波段、功率、駐波比、溫度以及可能的故障（帶 ⚠，以警報色顯示）。**按一下**狀態：OPER/STBY。**Ctrl+按一下**：重設警報。開啟 **Banda automatica**（自動波段）時放大器跟隨電台波段，發射期間不切換。使用 SPE Expert 時，**按右鍵**會開啟它的面板。
+
+**Pannello SPE Expert**（SPE Expert 面板；Impostazioni › Pannello SPE Expert…，即設定 › SPE Expert 面板…）：OPER、STBY、TUNE、天線、輸入、功率 L/M/H、螢幕背光、關機，以及各項儀表：功率、天線駐波比和 ATU 前駐波比、電壓、電流、溫度。發射期間只有 STBY 和背光有效；TUNE 僅限 STBY 時。如果放大器沒有顯示按鍵的效果，程式會告訴你，而且不會重送：請查看放大器的螢幕。使用 Taurus 1.0K 時只有 OPER/STBY、背光和儀表。可用 Amplificatore（放大器）部分的 **Pannello SPE Expert**（SPE Expert 面板）將其關閉。
+
+**Accendi…**（開機…）在確認後，僅透過 USB 電纜從電腦將 Expert 開機。不能透過網路，不能用 RS-232，也不可用於 Expert 1K-FA 或 Taurus 1.0K。
+
+> ⚠ 注意: 從電腦開機從未在真實放大器上測試過。
 
 > ⚠ 注意: 放大器協定是用依據官方文件建構的模擬器測試的，沒有在真實放大器上測試。詳情見 `docs/AMPLIFICATORI.md`、`docs/ITALAB.md`、`docs/ACOM.md`。
 
@@ -1312,11 +1325,11 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 
 當電台轉到不允許的波段時，依照 **Fuori dalle bande ammesse**（允許波段之外）的設定：
 
-- **STBY automatico**（自動 STBY）（預設）：功率放大器進入 STBY，不經功率放大器發射；不向該波段傳送任何波段命令。程式每次發射（CW、RTTY、語音、CW 鍵盤）之前，都會等待功率放大器確認 STBY：如果一秒內沒有確認，就不發射。
+- **STBY automatico**（自動 STBY）（預設）：功率放大器進入 STBY，不經功率放大器發射；不向該波段傳送任何波段命令。程式每次發射（CW、RTTY、語音、CW 鍵盤）之前，都會等待功率放大器確認 STBY：如果一秒內沒有確認，就不發射。即使在允許的波段上，程式也會等待最多一秒，讓功率放大器確認波段：如果沒有確認，就將它設為 STBY，僅用電台本身發射。
 - **Blocca la trasmissione del programma**（禁止程式發射）：在你回到允許的波段之前沒有 PTT。
 - **Solo avviso**（僅警告）。
 
-開啟 **Rimetti OPER**（恢復 OPER）後，回到允許的波段時功率放大器會自動回到 OPER，但僅限於 STBY 是由程式設定的、沒有警報、且功率放大器已確認正確波段之後。發射期間從不傳送波段、STBY 或 OPER 命令。
+開啟 **Rimetti OPER**（恢復 OPER）後，回到允許的波段時功率放大器會自動回到 OPER，但僅限於 STBY 是由程式設定的、沒有警報、且功率放大器已確認正確波段之後。發射期間從不傳送波段、STBY 或 OPER 命令。發射期間要求的波段切換或 STBY，會在返回接收後立即執行。
 
 競賽的波段**從不阻止**功率放大器：競賽之外也可以為獎狀通聯，包括 WARC 和 60 m。開啟 **Avvisa quando la banda non è del contest aperto**（波段不屬於已開啟的競賽時警告）時只顯示警告。
 
@@ -1401,6 +1414,8 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", GROUP="plug
 | Alt+L / Alt+Shift+L | 將本波段的旋轉器轉向呼號欄中的電台 / 長路徑 |
 | Ctrl+Shift+B | **停止所有旋轉器** |
 
+按下 **STOP** 之後，程式只有在看到天線確實停住時才會顯示「已停止」。如果 STOP 未送達，程式會重試兩分鐘並告訴你；如果三次 STOP 之後天線仍在轉動，請切斷控制器的電源。EasyComm I 沒有 STOP 命令。
+
 **禁區。** 每行填寫一個，以度為單位按順時針方向書寫，可以加上名稱：`120-150 tetto del vicino`（鄰居屋頂）。同一行中的第二個區間，或名稱中含有用連字號相連的兩個數字（`casa 12-14`），都會被拒絕。先前不帶名稱、用分號分隔的寫法（`300-20; 90-110`）仍然有效。禁區在方位盤和地圖上以紅色顯示（可在**選項**索引標籤中取消），輪聽會略過位於其中的站點。旋轉器不會轉到禁區；直接控制時，會選擇不穿過禁區的路徑；如果沒有這樣的路徑，則不轉動，程式會說明是哪個禁區造成阻礙。使用 YA-ROT、PstRotator、N1MM 格式和遠端伺服器時只檢查目標，因為路徑由它們決定。
 
 **安全。** 如果旋轉器已收到命令而位置在 10 秒內沒有變化，或轉動超過 120 秒，程式會將其停止並提示（**旋轉器卡住**和**最長轉動時間**，0 = 關閉檢查）。需要能回報位置的旋轉器。
@@ -1441,7 +1456,7 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 ## 11. 叢集和報告
 
-在 **Impostazioni › Rete…**（設定 › 網路…）的 **Cluster / RBN / skimmer**（叢集 / RBN / Skimmer）部分，從清單中選擇一個節點：58 個帶 CW/RTTY Skimmer 的公共節點（檔案 `data/clusters.csv`），依次為 RBN 伺服器、義大利節點、歐洲節點和世界其他地區節點。名稱旁註明 Skimmer 類型。也可以選擇兩個**自訂位址**（host:port）之一。開啟 **Connetti all'avvio**（啟動時連線）後，程式用你的呼號登入；預設關閉。
+在 **Impostazioni › Rete…**（設定 › 網路…）的 **Cluster / RBN / skimmer**（叢集 / RBN / Skimmer）部分，從清單中選擇一個節點：58 個帶 CW/RTTY Skimmer 的公共節點（檔案 `data/clusters.csv`），依次為 RBN 伺服器、義大利節點、歐洲節點和世界其他地區節點。名稱旁註明 Skimmer 類型。也可以選擇兩個**自訂位址**（host:port）之一。開啟 **Connetti all'avvio**（啟動時連線）後，程式用你的呼號登入；預設關閉。如果叢集連續 15 分鐘沒有傳送任何內容，程式會自動重新連線，並在底部狀態列告訴你。
 
 | 活動 | 推薦節點 |
 |---|---|
@@ -1517,12 +1532,18 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 2. 在一個工作站上：開啟 **Collega più postazioni**（連線多個工作站），**Questa postazione**（本工作站）= principale（主工作站）。
 3. 在其他工作站上：secondaria（從工作站），並填寫 **Indirizzo della principale**（主工作站位址，例如 192.168.1.10）。
 4. 每個工作站的 **Nome della postazione**（工作站名稱）各不相同（例如 RUN1、MULT；為空 = 電腦名）。如果兩台電腦的名稱相同，第二台會被拒絕，並有訊息要求你變更名稱。
-5. 所有工作站使用相同的 **Porta TCP**（TCP 連線埠，預設 12070）和相同的 **Parola segreta**（通關密語）。
+5. 所有工作站使用相同的 **Porta TCP**（TCP 連線埠，預設 12070）。**Parola segreta**（通關密語）由主工作站自動建立：在其他工作站上不必填寫。
 6. **Trasmettitore**（發射機）：1（run）或 2（mult / TX2）。
+
+**讓一台電腦加入。** 從工作站第一次會要求加入：兩台電腦的頂端會出現相同的 6 位數代碼。如果一致，請在主工作站上按 **Accetta**（接受）。該電腦會收到通關密語，並留在 **PC di fiducia**（受信任的電腦）之中（**Impostazioni › Rete…**，即設定 › 網路…）：以後會自動加入。按下 **Rifiuta**（拒絕）後，該電腦不會繼續要求：按 **Chiedi di nuovo**（再次要求）可重試。
+
+如果受信任的電腦使用不同的金鑰，網路連線會停下來詢問：只有在你重新安裝過它或裝上較舊的版本時，才按 **È lo stesso PC**（是同一台電腦）。在主工作站上按 **Togli**（移除）會讓一台電腦退出並更換通關密語；其他電腦會自動收到新的通關密語。
+
+使用較舊版本的電腦無法要求加入：請更新它，或手動把通關密語抄過去（在主工作站上按 **Mostra**（顯示）或 **Copia**（複製））。請同時更新所有電腦，絕不要在比賽進行中更新。
 
 每個工作站的 QSO 和 QTC 都會進入其他工作站的日誌；修改和刪除也一樣。已有內容的日誌從第一次同步開始。連線狀態顯示在底部狀態列。日誌旁有 `.multiop.json` 檔案，記錄共享狀態。在使用序號的競賽中，當你發送交換資訊時（語音模式為從呼號移到交換資訊時），號碼會**向主站預留**：寫入日誌的就是這個號碼，只要網路正常，兩位操作員就絕不會發出相同的號碼。如果 QSO 未完成，該號碼會成為序列中的空號。如果主站沒有回應，會有警告說明正在使用該電腦自己的計數器。
 
-**不同的日誌。** 如果某個從工作站的日誌使用另一個呼號，或其 QSO 與網路上的 QSO 相差超過 3 小時，在你選擇之前不會交換任何 QSO：**Log nuovo vuoto**（新的空白日誌：用網路上的 QSO 填入，目前的日誌保留在封存中）、**Unisci**（合併：兩個日誌合而為一，對所有工作站都生效）或 **Annulla**（取消：該工作站保持未連線；頂端提示列中的 **Collega**（連線）可重試）。比賽前不久建立的測試日誌看起來可能是同一個：請自行檢查。
+**不同的日誌。** 如果某個從工作站的日誌使用另一個呼號（即使是空白日誌），或其 QSO 與網路上的 QSO 相差超過 3 小時，在你選擇之前不會交換任何 QSO：**Log nuovo vuoto**（新的空白日誌：用網路上的 QSO 填入，目前的日誌保留在封存中）、**Unisci**（合併：兩個日誌合而為一，對所有工作站都生效）或 **Annulla**（取消：該工作站保持未連線；頂端提示列中的 **Collega**（連線）可重試）。比賽前不久建立的測試日誌看起來可能是同一個：請自行檢查。
 
 **電腦時間。** 如果某個工作站的時鐘與主工作站相差超過 2 秒，會出現提醒。程式不會更改時鐘：請在作業系統中同步。
 
@@ -1539,6 +1560,8 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 訊息會保留到程式關閉為止。
 
 ### 如果主工作站停止運作
+
+如果主工作站有回應但不讓電腦加入，提示列會顯示「未連線」及原因：通關密語、時鐘、名稱已被使用、競賽不同。這種情況下不會出現 **Diventa principale**（改為主工作站）：否則會有兩個主工作站。
 
 5 秒沒有回應後，從工作站頂端會出現「網路自 … 起中斷」提示列。每個人都在自己的電腦上繼續記錄。
 
@@ -1585,11 +1608,11 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 在 IAC 中，每個呼號只能由其持有人使用。一個群組可以用同一個日誌操作，在同一台電腦或多台連網的電腦上皆可：每位操作員有各自的重複、獎勵分、分數和 EDI 檔案。使用分部呼號（IQ）時，日誌仍是單一的，操作員填在操作員欄中。
 
-**操作員。** 在 **Impostazioni › Operatori, ognuno col suo nominativo…**（設定 › 操作員，各自使用自己的呼號…）中按 **Aggiungi un operatore**（新增操作員），並填寫呼號、網格座標、功率、姓名、電子郵件、PClub（ARI 分部代碼，3 個字元），以及需要時的子類別。網格座標和功率留空時，採用日誌持有人的資料。頂端列出開始之前需要知道的規則。如果你更正某個呼號，該操作員已做的 QSO 中的呼號也會改變，包括這裡和其他工作站。新日誌由持有人開始。
+**操作員。** 在 **Impostazioni › Operatori, ognuno col suo nominativo…**（設定 › 操作員，各自使用自己的呼號…）中按 **Aggiungi un operatore**（新增操作員），並填寫呼號、網格座標、功率、姓名、電子郵件、PClub（ARI 分部代碼，3 個字元），以及需要時的子類別。網格座標和功率留空時，採用日誌持有人的資料。頂端列出開始之前需要知道的規則。如果你更正某個呼號，包括持有人的呼號，已做的 QSO 和待完成項目中的呼號也會改變，包括這裡和其他已連線的工作站；正在那裡以該呼號操作的人也會改用正確的呼號。新日誌由持有人開始。
 
 **更換操作員。** 按一下輸入欄下方 **Operatore:**（操作員：）旁的呼號，選擇目前由誰操作；或輸入 **OPON** 並按 Enter。從那時起，訊息、QSO 和得分中的呼號、網格座標和功率都採用該操作員的。日誌中的 **Operatore**（操作員）欄說明每個 QSO 屬於誰。重新開啟日誌時，從上次操作的人繼續。
 
-**多台電腦連網。** 每個 QSO 都屬於做它的人。但**操作員的資料不會透過網路傳送**：呼號、網格座標和其他資料必須在每台電腦上填寫。如果收到某位操作員的 QSO，而這裡沒有該操作員，**Operatore**（操作員）列會顯示 **⚠ 呼號：待補充**：按一下，檢查呼號和網格座標，然後按 **OK**。該操作員的 QSO 不計入其他人；網格座標空白時，距離從持有人的網格座標計算。如果呼號處顯示「?」，請填寫這些 QSO 是誰做的。
+**多台電腦連網。** 每個 QSO 都屬於做它的人。但**操作員的資料不會透過網路傳送**：呼號、網格座標和其他資料必須在每台電腦上填寫。只有呼號的更正會傳送，而且只傳給當時已連線的電腦：當時未連線的電腦，請在那裡也更正。如果收到某位操作員的 QSO，而這裡沒有該操作員，**Operatore**（操作員）列會顯示 **⚠ 呼號：待補充**：按一下，檢查呼號和網格座標，然後按 **OK**。該操作員的 QSO 不計入其他人；網格座標空白時，距離從持有人的網格座標計算。如果呼號處顯示「?」，請填寫這些 QSO 是誰做的。
 
 **從以前的日誌複製。** 它準備的是一份清單，**不會記錄 QSO**：規則要求每位操作員都真正做自己的 QSO。
 
@@ -1597,7 +1620,7 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 - 按一下某個電台，或按 **Alt+D** 選取第一個，會把呼號和網格座標填入各欄，等待確認。頻率不變，也不會發射任何內容。
 - 呼叫該電台並完成 QSO：按 Enter 寫入日誌，使用它自己的訊號報告和時間。之後該電台就會從清單中消失。
 
-**每位操作員、每個波段一個 EDI 檔案。** **File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）會一次寫入全部檔案；用 **File di:**（檔案所屬：）選擇要檢視誰的檢查結果。每個人提交自己的檔案。子類別（NEWBIE、PORTATILE）寫入檔案的備註中。如果你匯入的 EDI、Cabrillo 或 ADIF 檔案屬於日誌中沒有的操作員，該操作員會連同其 QSO 一起加入群組；對於 Cabrillo 和 ADIF，程式會先詢問（**Aggiungi e importa**（新增並匯入））。之後請在操作員清單中檢查其資料。
+**每位操作員、每個波段一個 EDI 檔案。** **File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）會一次寫入全部檔案；用 **File di:**（檔案所屬：）選擇要檢視誰的檢查結果。每個人提交自己的檔案。子類別（NEWBIE、PORTATILE）寫入檔案的備註中。如果你匯入的 EDI、Cabrillo 或 ADIF 檔案屬於日誌中沒有的操作員，該操作員會連同其 QSO 一起加入群組；匯入前的摘要會說明這一點。之後請在操作員清單中檢查其資料。
 
 **輸出哪些內容，使用哪個呼號。** QSO 只以實際操作者的呼號輸出。如果某項服務只接受一個呼號，其他 QSO 就不包含在內，並有提醒說明有多少個。
 
@@ -1639,7 +1662,7 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 > ⚠ 注意: 不要把通道傳往 YA-CONTEST 接收 WSJT-X 資料的同一個連接埠：同一台機器上的兩個程式不能監聽同一個連接埠（多點傳播除外）。YA-CONTEST 自己送出又返回的 QSO 無論如何都會被忽略。
 
-**WSJT-X / JTDX / MSHV / NBMODES**（預設關閉，連線埠 2237）：解碼結果顯示在接收文字中，WSJT-X 記錄的 QSO 會自動進入日誌（«Registrato da …»，即「由 … 記錄」）；如果交換資訊中沒有網格座標，則使用解碼得到的網格座標；同一 QSO 收到兩次時丟棄。只有在電台處於 DATA 或沒有 CAT 時，模式才跟隨 WSJT-X；在 CW、SSB 和 FM 中保持電台的模式。在沒有話音的競賽中，處於 SSB 時也會跟隨。沒有 CAT 時，波段由 WSJT-X 提供：28,074 MHz 為 10 m；如果 **Tabella per banda…**（波段表…）中有對應的變頻器，且競賽只在 VHF 進行，則為 144 MHz。如果競賽不允許該模式，QSO 不會進入日誌：它保留在 WSJT-X 的日誌中，並有訊息說明。如果連線埠已被其他程式（JTAlert、GridTracker、其他日誌軟體）佔用，請使用 **Indirizzo multicast**（群播位址）224.0.0.1，並在 WSJT-X 中設定相同位址（Settings › Reporting › UDP Server）：這樣大家都能收到。
+**WSJT-X / JTDX / MSHV / NBMODES**（預設關閉，連線埠 2237）：解碼結果顯示在接收文字中，WSJT-X 記錄的 QSO 會自動進入日誌（«Registrato da …»，即「由 … 記錄」）；如果交換資訊中沒有網格座標，則使用解碼得到的網格座標；同一 QSO 收到兩次時丟棄。只有在電台處於 DATA 或沒有 CAT 時，模式才跟隨 WSJT-X；在 CW、SSB 和 FM 中保持電台的模式。在沒有話音的競賽中，處於 SSB 時也會跟隨。沒有 CAT 時，波段由 WSJT-X 提供：28,074 MHz 為 10 m；如果 **Tabella per banda…**（波段表…）中有對應的變頻器，且競賽只在 VHF 進行，則為 144 MHz。如果競賽不允許該模式，QSO 不會進入日誌：它保留在 WSJT-X 的日誌中，並有訊息說明。如果連線埠已被其他程式（JTAlert、GridTracker、其他日誌軟體）佔用，請使用 **Indirizzo multicast**（群播位址）224.0.0.1，並在 WSJT-X 中設定相同位址（Settings › Reporting › UDP Server）：這樣大家都能收到。只計入在這台電腦上執行的程式；如果你的 WSJT-X 在另一台電腦上，請開啟 **Da un altro PC**（來自另一台電腦）。
 
 ### 線上得分
 
@@ -1680,13 +1703,13 @@ YA-CONTEST 用 **OTRSP** 協議（K1XM 的 Open Two Radio Switching Protocol）�
 
 ### 備份
 
-**Cartella di copia (anche cloud)**（備份資料夾（也可為雲端硬碟））：例如 OneDrive 或 Dropbox 資料夾，或隨身碟。日誌每 10 個 QSO 和每 10 分鐘複製到一個新檔案 `… .copia-data-ora.yalog`；每個日誌保留最近 5 份副本。
+**Cartella di copia (anche cloud)**（備份資料夾（也可為雲端硬碟））：例如 OneDrive 或 Dropbox 資料夾，或隨身碟。可直接輸入，或用 **Sfoglia…**（瀏覽…）選擇。日誌每 10 個 QSO 和每 10 分鐘複製到一個新檔案 `… .copia-data-ora.yalog`；每個日誌保留最近 5 份副本。
 
 如果沒有設定資料夾，開啟新競賽時頂端的黃色提示列會建議設定：**Scegli la cartella…**（選擇資料夾…）、**Non chiedermelo più**（不要再問我）或 **Chiudi**（關閉）（**Senza cartella**（未設資料夾時）核取方塊）。如果備份不再成功，例如隨身碟被拔除，提示列會持續顯示原因，直到備份恢復；目前開啟的日誌不受影響。
 
 ### Club Log
 
-開啟 **Invia i QSO a Club Log**（將 QSO 傳送到 Club Log）後，在 **DXpedition** 競賽中每個剛記錄的 QSO 會發送到 clublog.org；開啟 **Anche nei contest**（競賽中也傳送）則在所有競賽中傳送。沒有網路時 QSO 留在佇列中，網路恢復後發出。需要 **E-mail**、**Password**（最好使用 Club Log 的 «Application Password»）、**Nominativo del log**（日誌呼號，為空 = 所開啟競賽的呼號）和 **Chiave API**（API 金鑰），後者需向 Club Log 服務台申請。
+開啟 **Invia i QSO a Club Log**（將 QSO 傳送到 Club Log）後，在 **DXpedition** 競賽中每個剛記錄的 QSO 會發送到 clublog.org；開啟 **Anche nei contest**（競賽中也傳送）則在所有競賽中傳送。沒有網路時 QSO 留在佇列中，網路恢復後發出。如果 Club Log 拒絕某個 QSO，底部狀態列會說明是哪一個以及原因，其他 QSO 會繼續傳送。需要 **E-mail**、**Password**（最好使用 Club Log 的 «Application Password»）、**Nominativo del log**（日誌呼號，為空 = 所開啟競賽的呼號）和 **Chiave API**（API 金鑰），後者需向 Club Log 服務台申請。
 
 **File › Invia tutto il log a Club Log**（檔案 › 將整個日誌傳送到 Club Log）以一個檔案傳送整個日誌：用於第一次上傳或長時間斷線之後。在 IAC 群組操作中，只傳送一個呼號的 QSO（第 12 章）。
 
@@ -1736,9 +1759,9 @@ Cabrillo 的特殊之處（依各競賽規則）：
 - WRTC、多人雙機以及允許 Mult 電台的多人單機有發射機欄；
 - CQ WW RTTY：美國和加拿大以外的電台填 «DX»；IOTA：CATEGORY-DXPEDITION。
 
-**匯入。** **File › Importa › Log Cabrillo, ADIF o EDI…**（檔案 › 匯入 › Cabrillo、ADIF 或 EDI 日誌…）將 QSO 新增到當前競賽，跳過已存在的（相同呼號、波段、模式和分鐘；如果檔案中同一分鐘有兩個而日誌中只有一個，另一個會匯入）。在 WAE 競賽中，還會從 Cabrillo（包括 N1MM 的 Cabrillo）匯入收到和送出的 **QTC**，已有的不會重複。**File › Importa › Definizione di contest N1MM (.udc)…**（檔案 › 匯入 › N1MM 競賽定義 (.udc)…）新增一個競賽（儲存在設定檔資料夾的 `contest` 中）：請核對分數和乘數，UDC 並不能描述全部規則。
+**匯入。** **File › Importa › Log Cabrillo, ADIF o EDI…**（檔案 › 匯入 › Cabrillo、ADIF 或 EDI 日誌…）會先顯示所有所選檔案的摘要：呼號、日期、新的和已在日誌中的 QSO，以及各項提醒（其他競賽、其他呼號、超出時間範圍）。按 **Importa**（匯入）後，程式會在原檔旁建立日誌的副本，並新增 QSO，跳過已存在的（相同呼號、波段、模式和分鐘；如果檔案中同一分鐘有兩個而日誌中只有一個，另一個會匯入）。在 WAE 競賽中，還會從 Cabrillo（包括 N1MM 的 Cabrillo）匯入收到和送出的 **QTC**，已有的不會重複。**File › Importa › Definizione di contest N1MM (.udc)…**（檔案 › 匯入 › N1MM 競賽定義 (.udc)…）新增一個競賽（儲存在設定檔資料夾的 `contest` 中）：請核對分數和乘數，UDC 並不能描述全部規則。**Modifica › Annulla ultima modifica al log**（編輯 › 復原對日誌的最後修改）會把它們一次全部移除，包括 QTC，其他工作站上也一樣。
 
-**匯入 EDI 檔案。** 首先會顯示預覽：有多少 QSO 是新的，有多少已在日誌中（同一電台和波段，相差 10 分鐘以內；如果判斷重複時模式也計入，則 CW 和話音算兩個 QSO），並在檔案屬於另一個競賽或另一個呼號時提醒。`ERROR` 行不會匯入。只有按下 **Unisci**（合併）按鈕後 QSO 才會匯入，而 **Modifica › Annulla ultima modifica al log**（編輯 › 復原對日誌的最後修改）會把它們一次全部移除。
+**匯入 EDI 檔案。** 在摘要中，如果 QSO 與日誌中的某個 QSO 為同一電台和波段，且相差 10 分鐘以內，就視為已在日誌中（如果判斷重複時模式也計入，則 CW 和話音算兩個 QSO）。`ERROR` 行不會匯入。
 
 向主辦方提交日誌透過其網站或電子郵件進行，使用匯出的 Cabrillo（或 EDI）檔案。
 
@@ -1759,7 +1782,7 @@ Cabrillo 的特殊之處（依各競賽規則）：
 
 ### 準備提交的 EDI 日誌
 
-**File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）立即為每個已工作的波段在 `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` 中寫入一個 EDI 檔案（可攜版本為 `profilo/EDI`；用 **Cambia cartella…**（變更資料夾…）可選擇其他資料夾），另加報告 `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`，並像日誌審核機器人（IARU/ARI 機器人、VHFcc、UBN 報告）那樣檢查它們。上方是依波段的彙總：QSO、重複、分數、總分、ODX、組別和類別。下方是提示，依波段排列，錯誤在前：缺少、無效或只有 4 位的網格座標；與資料庫（呼號歷史、MasterVHF、CALL3、vhf.csv：兩者都會顯示）中的不同，或與同一電台在另一波段給出的不同的網格座標；與你相同的網格座標；超出檔案所屬波段的頻率；未標記的重複；超出日期範圍或長於競賽時長的 QSO；缺少、非數字、重複或有缺口的 RST 和序號；與 RST 不符的模式代碼；無效呼號；不完整的標頭（PCall、PWWLo、PSect、PBand、RName、RHBBS 中的電子郵件、多人操作的操作員、TName）；重新計算的分數、合計和 ODX；微波波段上不尋常的距離。在歐洲，競賽期間不變更網格座標：用另一個網格座標發送的 QSO，或 PWWLo 不同的不同波段檔案，都是錯誤。按一下某條提示會在日誌中選取該 QSO（按兩下日誌進行修改）；然後按 **Ricontrolla e riscrivi**（重新檢查並重寫）。如果尚未選擇規則中的組別，視窗會提示，並可透過 **Dati e categoria…**（資料和類別…）選擇。**Apri cartella**（開啟資料夾）顯示可上傳到競賽網站的檔案。
+**File › Prepara i log EDI per l'invio…**（檔案 › 準備提交的 EDI 日誌…）立即為每個已工作的波段在 `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` 中寫入一個 EDI 檔案（可攜版本為 `profilo/EDI`；用 **Cambia cartella…**（變更資料夾…）可選擇其他資料夾），另加報告 `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`，並像日誌審核機器人（IARU/ARI 機器人、VHFcc、UBN 報告）那樣檢查它們。上方是依波段的彙總：QSO、重複、分數、總分、ODX、組別和類別。下方是提示，依波段排列，錯誤在前：缺少、無效或只有 4 位的網格座標；與資料庫（呼號歷史、MasterVHF、CALL3、vhf.csv：兩者都會顯示）中的不同，或與同一電台在另一波段給出的不同的網格座標；與你相同的網格座標；超出檔案所屬波段的頻率；未標記的重複；超出日期範圍或長於競賽時長的 QSO；缺少、非數字、重複或有缺口的 RST 和序號；與 RST 不符的模式代碼；無效呼號；不完整的標頭（PCall、PWWLo、PSect、PBand、RName、RHBBS 中的電子郵件、多人操作的操作員、TName）；重新計算的分數、合計和 ODX；微波波段上不尋常的距離。在歐洲，競賽期間不變更網格座標：用另一個網格座標發送的 QSO，或 PWWLo 不同的不同波段檔案，都是錯誤。按一下某條提示會在日誌中選取該 QSO（按兩下日誌進行修改）；然後按 **Ricontrolla e riscrivi**（重新檢查並重寫）。如果尚未選擇規則中的組別，視窗會提示，並可透過 **Dati e categoria…**（資料和類別…）選擇。**Apri cartella**（開啟資料夾）顯示可上傳到競賽網站的檔案。如果你手動修改過某個 EDI 檔案，程式不會自行重寫它，而會詢問：**Tieni il mio**（保留我的檔案）或 **Riscrivi**（重寫）。保留的檔案即使你之後更正日誌也保持原樣；**Ricontrolla e riscrivi**（重新檢查並重寫）會再次詢問。
 
 **提交到哪裡。** 頂端顯示日誌的提交地址、截止時間和規則中的說明，按 **Apri**（開啟）可前往網站或開啟郵件。程式不會自行提交任何內容。如果各波段的截止日不同，每個波段旁的 **Entro il**（截止日）欄會顯示其日期；頂端和啟動時的提醒顯示的是最近的一個。在 IAC 群組操作中，每位操作員、每個波段各有一個檔案（第 12 章）。
 
@@ -1964,7 +1987,7 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 
 **Schermo**（螢幕）：**Disegno software**（軟體繪製）用於舊顯示卡驅動下出現黑視窗、閃爍或卡死的情況；下次啟動後生效。
 
-**Amplificatore**（放大器）：Modello（型號）、Porta COM dell'ampli（放大器 COM 連線埠）、Velocità（速率，0 = 該型號標準值）、Indirizzo IP（IP 位址，網路放大器；為空 = COM 連線埠）、Porta di rete（網路連線埠，0 = 標準）、Banda automatica（自動波段，預設開）。
+**Amplificatore**（放大器）：Modello（型號）、Porta COM dell'ampli（放大器 COM 連線埠）、Velocità（速率，0 = 該型號標準值）、Indirizzo IP（IP 位址，網路放大器；為空 = COM 連線埠）、Porta di rete（網路連線埠，0 = 標準）、Banda automatica（自動波段，預設開）、Pannello SPE Expert（SPE Expert 面板，預設開）。
 
 **SO2R (dispositivo OTRSP)**（SO2R，OTRSP 裝置）：Dispositivo（裝置，預設無）、Porta COM del dispositivo（裝置的 COM 連線埠）、Velocità（速率，9600）、Cuffie（耳機，預設只聽有焦點的電台）、Banda al dispositivo（波段發給裝置，關）以及 **Prova manuale…**（手動測試…）按鈕。詳見第 10 章«SO2R：OTRSP 裝置»。
 
@@ -1976,14 +1999,14 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 |---|---|
 | Cluster / RBN / skimmer（叢集 / RBN / Skimmer） | Cluster（叢集：清單或自訂位址）、Indirizzo tuo n. 1 e n. 2（自訂位址 1 和 2）、Connetti all'avvio（啟動時連線） |
 | Band map（頻段圖） | 順序、空閒區段及其顏色和間距；Tieni gli spot scritti da persone（由人輸入的 spot 保留時間，30 分鐘）和 Tieni gli spot automatici（自動 spot 保留時間，30 分鐘），範圍 5 到 240；50 MHz 及以上的 CQ 間距：與微弱語音（3000 Hz）和與極強語音（10000 Hz）；Frequenza di chiamata（呼叫頻率：提醒，開）；Distanza per «Nascondi oltre… km»（「隱藏超過…km」的距離，800）（第 11 章） |
-| Altri programmi（其他程式） | Messaggi UDP come N1MM（與 N1MM 相同的 UDP 訊息）、Destinazione（目標）和 RadioInfo subito oltre (Hz)（超過此值立即傳送 RadioInfo，Hz）；WSJT-X / JTDX / MSHV / NBMODES、Porta UDP（UDP 連線埠）、Indirizzo multicast（組播位址） |
+| Altri programmi（其他程式） | Messaggi UDP come N1MM（與 N1MM 相同的 UDP 訊息）、Destinazione（目標）和 RadioInfo subito oltre (Hz)（超過此值立即傳送 RadioInfo，Hz）；WSJT-X / JTDX / MSHV / NBMODES、Da un altro PC（來自另一台電腦，關）、Porta UDP（UDP 連線埠）、Indirizzo multicast（組播位址） |
 | Punteggio online（線上得分） | Questo contest（本競賽）、Tutti i contest（所有競賽）、Ogni (minuti)（間隔，分鐘）、contestonlinescore.com 及 Nominativo 和 Password COSB（COSB 呼號和密碼）、contestscope.com、contest.run 及 Utente 和 Password（使用者和密碼）、Altri server（其他伺服器）及 Utente 和 Password、Ultimo invio（上次傳送）和 Invia ora（立即傳送） |
 | Aggiornamento automatico（自動更新） | Cerca da solo le versioni nuove（自動尋找新版本）；Versione nuova（新版本：自動下載，並在我關閉程式時安裝）；Questa installazione（本安裝）：類型、最近一次檢查，以及可能需要手動執行的命令（第 2 章） |
 | Backup（備份） | Cartella di copia（備份資料夾）；Senza cartella（未設資料夾時：開啟新競賽時建議設定）；Log di una versione più nuova（由較新版本寫入的日誌：提醒，開） |
 | Club Log | Invia i QSO（傳送 QSO）、Anche nei contest（競賽中也傳送）、E-mail、Password、Nominativo del log（日誌呼號）、Chiave API（API 金鑰） |
 | QRZ.com | Cerca i nominativi（查詢呼號）、Utente（使用者）、Password、Invia i QSO al logbook（將 QSO 傳送到日誌簿）、Anche nei contest（競賽中也傳送）、Chiave API del logbook（日誌簿 API 金鑰） |
 | QLog | Invia i QSO a QLog（將 QSO 傳送到 QLog）、Metodo（方法：Database 或 UDP）、File qlog.db（qlog.db 檔案）和 Sfoglia（瀏覽）、Copia di sicurezza（安全副本）、Schemi più recenti（更新的結構版本）、Indirizzo UDP di QLog（QLog 的 UDP 位址）、Prova（測試） |
-| Multi-operatore（多人操作） | Collega più postazioni（連線多個工作站）、Questa postazione（本工作站）、Nome（名稱）、Indirizzo della principale（主工作站位址）、Porta TCP（TCP 連線埠）、Parola segreta（通關密語）、Regole di trasmissione（發射規則）、Trasmettitore（發射機）；Rete caduta（網路中斷：頂端提示列，開）；TX VIETATO（禁止發射：日誌上方的紅色方框，開）；CQ automatico e QSO degli altri（自動 CQ 與他人的 QSO，開） |
+| Multi-operatore（多人操作） | Collega più postazioni（連線多個工作站）、Questa postazione（本工作站）、Nome（名稱）、Indirizzo della principale（主工作站位址）、Porta TCP（TCP 連線埠）、Parola segreta（通關密語）、PC di fiducia（受信任的電腦）、Regole di trasmissione（發射規則）、Trasmettitore（發射機）；Rete caduta（網路中斷：頂端提示列，開）；TX VIETATO（禁止發射：日誌上方的紅色方框，開）；CQ automatico e QSO degli altri（自動 CQ 與他人的 QSO，開） |
 
 含義見第 11、12 和 13 章。
 
@@ -2019,7 +2042,7 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 | Alt+F9 / Alt+F10 | CW 速度 −2 / +2 WPM |
 | Ctrl+T | tune（僅 CW） |
 | Ctrl+Home / Ctrl+End | 日誌的第一個 / 最後一個 QSO |
-| Alt+E | 結束程式 |
+| Alt+E | 結束程式；在比賽中、發射中或有輸入到一半的 QSO 時會先詢問（**Chiudi**（關閉）C，**Resta**（留下）R） |
 | Ctrl+A | 顯示或隱藏頻段圖 / 叢集 |
 | Ctrl+O | 活動時間和休息（第 5 章） |
 | Ctrl+B / Ctrl+Shift+B | 將本波段的旋轉器轉向該電台 / 停止所有旋轉器 |
@@ -2079,6 +2102,7 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 | 右鍵 | F 按鈕 | 開啟該鍵在目前這一組（RUN 或 S&P）中的巨集 |
 | 按一下 | 電台條中的波段 | QSY 到該波段 |
 | 按一下 / Ctrl+按一下 | 放大器狀態 | OPER/STBY / 重設警報 |
+| 右鍵 | 放大器狀態（SPE Expert） | Expert 面板 |
 | 按兩下 | 日誌行 | 修改 QSO |
 | 按一下 / 右鍵 | 「待完成」QSO 中的電台 | 恢復頻率、模式和各欄內容 / 轉動天線或將其移除 |
 | 按一下 / 右鍵 | 底部狀態列中的「↺ 30 s」 | 重播最近 30 秒 / 將其儲存到檔案 |
@@ -2114,6 +2138,8 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 
 ### 錯誤
 
+發生非預期的錯誤時程式不會關閉：發射會停止，出現 **Errore imprevisto**（非預期的錯誤）提醒並說明原因，然後繼續執行。
+
 錯誤寫入設定檔資料夾 `diagnosi` 資料夾中的 `errori.log`（**Aiuto › Apri cartella della diagnosi**，即說明 › 開啟診斷資料夾）。超過 2 MB 時檔案改名為 `errori.log.1` 並新增一個。
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…**（說明 › 建立診斷檔案（傳送給開發者）…）在你選擇的位置儲存一個 zip，內含：
@@ -2138,6 +2164,7 @@ YA-CONTEST --confronta LOG1 LOG2 LOG3 --uscita CARTELLA
 
 | 問題 | 解決辦法 |
 |---|---|
+| «il PTT non è pronto»（PTT 尚未就緒） | PTT 連線埠不存在或電台沒有回應：請檢查電纜，以及 Impostazioni › Radio（設定 › 電台）中的 **PTT**。下一則訊息時程式會重試 |
 | «Hamlib non trovata»（找不到 Hamlib） | Windows：Hamlib 已含在安裝套件中；Linux：安裝 `libhamlib4`；macOS：用 Homebrew 安裝 Hamlib；或填寫 **Cartella di Hamlib**（Hamlib 資料夾） |
 | «La porta del CAT è aperta da Hamlib»（CAT 連線埠已被 Hamlib 開啟） | 開啟 **Porta condivisa (ponte interno)**（共用連線埠（內部橋接））以在同一連線埠使用 DTR/RTS |
 | 「CAT 中斷」，頻率為紅色 | 電台沒有回應：請檢查電纜、電源和連線埠。日誌會繼續；請在第一個 QSO 時確認波段（第 10 章） |
@@ -2190,7 +2217,7 @@ YA-CONTEST 是自由軟體：GNU General Public License v3.0 或更高版本（�
 
 ## 20. VHF 模組：ON4KST 聊天和 aircraft scatter
 
-VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的第二個螢幕。它與 YA-CONTEST 一起安裝（開始功能表中：«YA-CONTEST VHF»），但只有在 YA-CONTEST 已經執行時才會啟動：否則顯示警告並關閉。這樣主程式保持輕巧。在使用本工作站任一波段的 VHF 競賽中，它會自動開啟而不搶走鍵盤焦點，並與程式一起關閉。在同時包含 HF 波段的競賽中，只有當電台切換到其中 50 MHz 及以上的波段時才會開啟。如果由你自己關閉，則在更換競賽之前不會再出現。也可從 **Visualizza › Apri il modulo VHF**（檢視 › 開啟 VHF 模組）開啟；可從 **Impostazioni › Modulo VHF da solo nei contest VHF**（設定 › VHF 競賽時自動開啟 VHF 模組）關閉此功能。
+VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的第二個螢幕。它與 YA-CONTEST 一起安裝（開始功能表中：«YA-CONTEST VHF»），但只有在 YA-CONTEST 已經執行時才會啟動：否則顯示警告並關閉。一次只能開啟一個：再次開啟時，會有提醒告訴你它已經開啟。這樣主程式保持輕巧。在使用本工作站任一波段的 VHF 競賽中，它會自動開啟而不搶走鍵盤焦點，並與程式一起關閉。在同時包含 HF 波段的競賽中，只有當電台切換到其中 50 MHz 及以上的波段時才會開啟。如果由你自己關閉，則在更換競賽之前不會再出現。也可從 **Visualizza › Apri il modulo VHF**（檢視 › 開啟 VHF 模組）開啟；可從 **Impostazioni › Modulo VHF da solo nei contest VHF**（設定 › VHF 競賽時自動開啟 VHF 模組）關閉此功能。
 
 > ℹ 說明: 兩個程式之間的連線是本機的（127.0.0.1，連接埠 12071）。在 **Impostazioni › Rete… › Collegamento modulo VHF**（設定 › 網路… › VHF 模組連線）中開啟（預設開啟）。
 
@@ -2274,7 +2301,7 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 
 ### 地形（Copernicus）
 
-沒有 AirScout 時，模組也能用 Copernicus 數位模型（GLO-90，約 90 m；可依需求使用 GLO-30）檢查你和 DX 到飛機越過地形的視線。只有開啟 **Scarica il terreno Copernicus**（下載 Copernicus 地形）時才會下載圖塊，而且只沿路徑下載；它們保存在設定檔的 `dem` 資料夾中。你的天線高度在 **Procedura guidata**（設定精靈）或 **Impostazioni…**（設定…）中填寫，後者還有 k 係數（預設 4/3）。
+沒有 AirScout 時，模組也能用 Copernicus 數位模型（GLO-90，約 90 m；可依需求使用 GLO-30）檢查你和 DX 到飛機越過地形的視線。只有開啟 **Scarica il terreno Copernicus**（下載 Copernicus 地形）時才會下載圖塊，而且只沿路徑下載；它們保存在設定檔的 `dem` 資料夾中。地形資料最多佔用 300 MB 記憶體。在 **Impostazioni…**（設定…）的 **Terreno sul disco**（磁碟上的地形）一項，可以看到它佔用多少空間，並可用 **Svuota**（清空）刪除（第一次按下會要求確認）；需要的區域會重新下載。你的天線高度在 **Procedura guidata**（設定精靈）或 **Impostazioni…**（設定…）中填寫，後者還有 k 係數（預設 4/3）。
 
 > ℹ 說明: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ VHF 模組是第二個程式 **YA-CONTEST-VHF**，用於 VHF/UHF 競賽期間的
 
 在底部 **Aircraft scatter** 標籤旁邊，有五個輔助競賽的標籤。其設定位於模組 **Impostazioni…**（設定…）的末尾，«Strumenti VHF»（VHF 工具）部分。第一個 **指向**指出天線往哪裡轉最合適：它累加各方向仍待通聯電台的公里數（ON4KST 聊天、cluster、未來 10 分鐘的約定，以及權重很小的網格座標資料庫），並把最近收聽過的方向排名下調。**轉動**或按一下方向圖即可將天線轉到那裡。**輪聽**依你填寫的時間依序從一個方向轉到下一個（方位角/秒數，例如 `325/60, 0/60`），也可使用**取自最佳方向**或**取自台站最密的子網格**產生的時間表：發射時或輸入欄位中有呼號時它會等待，若以其他方式轉動天線則暫停。位於禁區內的站點會略過。在你呼叫 CQ 時，天線不會自行轉動，即使在停頓期間也一樣，輪聽在最後一次 CQ 一分鐘後恢復。開啟**呼叫 CQ 時也轉動，每隔 N 次 CQ**（預設關閉，N = 3）後，它會在每個方向呼叫 N 次 CQ，在最後一次之後收聽整個停頓時間，然後轉動；自動 CQ 會等待天線到位，最多一分半鐘。如果你自己按 F1，CQ 會立即發出。每一站旁邊顯示該方向上的城市和電台最多的 6 位子網格（例如「Roma JN61FU 23, JN61GV 23」），依 IARU robot 資料庫（iaru.oevsv.at）統計，範圍是距你 750 km 以內；距離可在**子網格範圍 km** 中修改。**全部子網格**開啟完整清單，依網格列出，涵蓋所有國家：按一下即可將天線轉到那裡。下方有 **±1、±2、±5、±10** 度步進、兩個方向的**自由旋轉**和 **STOP**。勾選**計入對流層預報**後，在對流層通道開啟的方向，超過 200 km 的電台權重更高。適用於 144 MHz 及以上；50 和 70 MHz 需勾選相應的方塊；HF 上關閉。沒有旋轉器時，它仍可作為手動轉動天線的提醒。
 
-**Tropo**（對流層）— 未來 72 小時的對流層傳播預報，使用 IC8TEM 的 **LIVETROPOVHF** 引擎計算（GPL-3.0，github.com/ic8tem/LIVETROPOVHF）：逐色讀取 William Hepburn（dxinfocentre.com）和 F5LEN（tropo.f5len.org）的對流層指數地圖，並沿從你的網格座標到主要國家的大圓路徑取樣（I、9A、S5、OE、HA、YU、OK、OM、SP、YO、LZ、SV、HB9、F、DL、G、EA、CT、9H、北非…）。在**重新整理**旁邊的方塊中選擇來源：兩張地圖或其中一張，或者**自有 (GFS)**，即 LIVETROPOVHF 的「自有」預報，由模組依 GFS 模式（NOAA）剖面計算。它涵蓋你所在 4 位網格周圍約 1000 km，每 3 小時一個時次，共 3 天，使用同樣的 0 到 10 指數，針對 144 MHz。僅在選擇它時下載，每次新的模式運算（每天四次）約 1.5 MB，費時約一分半鐘；如果 NOAA 沒有回應則改用 Open-Meteo。貼近地面的薄波導層可能被漏掉。
+**Tropo**（對流層）— 未來 72 小時的對流層傳播預報，使用 IC8TEM 的 **LIVETROPOVHF** 引擎計算（GPL-3.0，github.com/ic8tem/LIVETROPOVHF）：逐色讀取 William Hepburn（dxinfocentre.com）和 F5LEN（tropo.f5len.org）的對流層指數地圖，並沿從你的網格座標到主要國家的大圓路徑取樣（I、9A、S5、OE、HA、YU、OK、OM、SP、YO、LZ、SV、HB9、F、DL、G、EA、CT、9H、北非…）。在**重新整理**旁邊的方塊中選擇來源：兩張地圖或其中一張，或者**自有 (GFS)**，這是預設來源：即 LIVETROPOVHF 的「自有」預報，由模組依 GFS 模式（NOAA）剖面計算。它涵蓋你所在 4 位網格周圍約 1000 km，每 3 小時一個時次，共 3 天，使用同樣的 0 到 10 指數，針對 144 MHz。如果已開啟下載，每次新的模式運算（每天四次）會下載約 1.5 MB，費時約一分半鐘；如果 NOAA 沒有回應則改用 Open-Meteo。貼近地面的薄波導層可能被漏掉。
 
 - 表格中每個方向（方位角和距離）一行，每 6 小時一列；數字是路徑上的平均指數，使用 Hepburn 圖例的顏色。«Fino a»（直到）是平均值保持在 3 及以上的距離。
 - 左側的方向玫瑰圖顯示在 **Ora**（時間）中所選時刻的相同方向：彩色射線延伸到波導仍然開放的地方。
 - 頂部是預計最佳的開通，附有天線應轉向的方位角和值得嘗試的波段（指數 2–4：144；4–6：還有 432；6–8：還有 1296；8 以上：波導，還有微波），限於競賽的波段。
 - 按一下某行（或射線）：顯示詳情，並可 **Gira il rotore**（轉動旋轉器）到該方向。
-- 地圖的下載方式與 LIVETROPOVHF 相同（相同的頁面、相同的檔案，每 6 小時一次），儲存在設定檔的 `tropo` 資料夾中：6 小時內重新開啟模組不會重新下載。如果你指定了已安裝的 **LIVETROPOVHF** 的資料夾，且其中有最近的地圖（`Dati` 資料夾），模組會直接使用它們而不下載；**Apri LIVETROPOVHF**（開啟 LIVETROPOVHF）啟動該程式，檢視完整地圖和實時 spot。
+- 地圖的下載方式與 LIVETROPOVHF 相同（相同的頁面、相同的檔案，每 6 小時一次），儲存在設定檔的 `tropo` 資料夾中：6 小時內重新開啟模組不會重新下載。如果下載到一半網路中斷，缺少的時次會沿用先前的地圖，並在一小時後重試。如果你指定了已安裝的 **LIVETROPOVHF** 的資料夾，且其中有最近的地圖（`Dati` 資料夾），模組會直接使用它們而不下載；**Apri LIVETROPOVHF**（開啟 LIVETROPOVHF）啟動該程式，檢視完整地圖和實時 spot。
+
+**Mappa tropo**（對流層地圖）是模組頂端的按鈕，會開啟一個視窗，顯示 YA-CONTEST 依 GFS 氣象模式資料計算的預報。顏色從弱到很強：用箭頭檢視未來 24 小時，用頂端的按鈕切換波段。此視窗不會搶走 QSO 輸入欄的鍵盤焦點，你可以把它放在任何位置。
+
+一開啟，模組就會自動搜尋波導，也就是把訊號帶到遠方的氣層。通往某個國家的綠線：很可能有波導；橙色：可能有；紫色虛線：資料不足；灰色細線：沒有波導。綠色或橙色的虛線表示波導稍後才會出現，時間寫在該國家下方。按一下某個國家，底部會顯示波導位於哪些高度之間、你的天線是否在其中、在哪些時間（UTC）以及哪些波段。**Gira a…**（轉到…）會轉動天線；天線從不自行轉動。
+
+第一次需要約兩分鐘下載資料，你可以取消；之後最多每 6 小時一次。在 **Impostazioni…**（設定…）的 «Strumenti VHF»（VHF 工具）部分，可以關閉此按鈕、自動搜尋或下載，並填寫地面高度：如果留空，則採用已下載地形的高度；若沒有，則採用模式的高度，而在海岸和山區附近，它可能與實際相差很大。預報網格約 100 km：它告訴你可以往哪裡嘗試，但不保證能通聯。
 
 > ℹ 提示: 該指數是模型預報：務必用信標和叢集 spot 進行確認。
 

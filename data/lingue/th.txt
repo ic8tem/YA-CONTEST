@@ -4,6 +4,11 @@ Ampli: {0}	แอมป์: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: แบนด์อยู่นอกคอนเทสต์ที่เปิดอยู่ (เตือนเท่านั้น)
 Ampli di nuovo in OPER ({0})	แอมป์กลับสู่ OPER แล้ว ({0})
 Trasmissione bloccata: {0}	การส่งถูกระงับ: {0}
+non conferma i {0}	ไม่ยืนยันแบนด์ {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	การส่งถูกระงับ: แอมป์กำลังส่งอยู่แล้วและ{0}
+l'amplificatore {0}	แอมป์{0}
+Ampli in STBY: {0}, si trasmette con la sola radio	แอมป์อยู่ใน STBY: {0} จึงส่งด้วยวิทยุอย่างเดียว
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	แอมป์: เคยอยู่ใน OPER แต่ตอนนี้ไม่ตอบสนอง ตรวจแบนด์และ STBY ที่ตัวแอมป์
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	การส่งถูกระงับ: {0} และแอมป์ไม่ยืนยัน STBY
 Amplificatore non risponde: è acceso?	แอมป์ไม่ตอบสนอง: เปิดอยู่หรือไม่?
 Ampli: non risponde, è acceso?{0}	แอมป์: ไม่ตอบสนอง เปิดอยู่หรือไม่?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	ไม่มีแอมป์
 ACOM serie S (500S…2020S)	ACOM ซีรีส์ S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (เครือข่าย)
 Ampli Italab: allarme {0}	แอมป์ Italab: สัญญาณเตือน {0}
+Ampli Italab: {0}	แอมป์ Italab: {0}
 ROS	SWR
 potenza	กำลังส่ง
 corrente	กระแส
@@ -31,7 +37,6 @@ Ampli SPE: {0}	แอมป์ SPE: {0}
 Ampli KPA500: {0}	แอมป์ KPA500: {0}
 Ampli KPA1500: {0}	แอมป์ KPA1500: {0}
 Ampli PowerGenius: {0}	แอมป์ PowerGenius: {0}
-Ampli: cambio banda non riuscito	แอมป์: เปลี่ยนแบนด์ไม่สำเร็จ
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: สูงสุด {1} W จากวิทยุ (โปรแกรมไม่ปรับกำลังส่งให้)
 Frequenza non cambiata: {0}	ไม่ได้เปลี่ยนความถี่: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. แก้ไขได้ที่: การตั้งค่า › วิทยุ › ตารางแยกตามแบนด์
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	ฟิลเตอร์ {0}: {1} Hz
 largo	กว้าง
 stretto	แคบ
 Filtro {0} Hz	ฟิลเตอร์ {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	หยุดการส่งแล้ว: โปรแกรมไม่ตอบสนองมา 5 วินาที
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	วิทยุระยะไกล (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	วิทยุระยะไกล (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	ลมแรง: {0} km/h จาก {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	ลม {0} km/h: วางสายอากาศตามแนวลม {1}°
 TX vietato: {0}	ห้ามส่ง: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: ตอนนี้สถานีหลักคือ {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: สร้างคำลับของเครือข่ายแล้ว พีซีเครื่องอื่นจะขอเข้าร่วม และยอมรับได้ที่นี่
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: พีซีนี้เข้าร่วมเครือข่ายแล้ว ได้รับและบันทึกคำลับแล้ว
+ (ATTENZIONE, altro nominativo: {0})	 (ระวัง คอลซายน์ต่างกัน: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} แสดงคีย์ที่ต่างจากครั้งก่อน{1}: เป็นพีซีเครื่องเดิมที่ติดตั้งใหม่หรือไม่?
+, codice {0}	, รหัส {0}
+È lo stesso PC	เป็นพีซีเครื่องเดิม
+Rifiuta	ปฏิเสธ
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} ขอเข้าร่วมเครือข่าย: บนพีซีเครื่องนั้นแสดงรหัส {1} หรือไม่?
+Accetta	ยอมรับ
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	ขอเข้าร่วมเครือข่ายแล้ว: ที่สถานีหลักให้ตรวจรหัส {0} แล้วกด ยอมรับ
+Non collegato: {0}. Si continua a registrare qui	ไม่ได้เชื่อมต่อ: {0} ยังบันทึกที่นี่ต่อไปได้
+Chiedi di nuovo	ขออีกครั้ง
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	มีสถานีหลักสองเครื่อง: {0} กลายเป็นสถานีหลัก{1} ระหว่างที่เครื่องนี้หลุดการเชื่อมต่อ
 un'altra	อีกเครื่องหนึ่ง
  alle {0}	 เมื่อ {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	ตรวจนาฬิกากับ {0} เมื่อ {1} UTC: คลาดเคลื่อน {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	คำเตือน: {0} (เซิร์ฟเวอร์ {1}) เวลาของ QSO จะผิด: ซิงก์เวลาของพีซี
 Orologio a posto: scarto {0} s ({1})	นาฬิกาตรงดี: คลาดเคลื่อน {0} s ({1})
-Importa {0}	นำเข้า {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	ในไฟล์: {0} ซึ่งในล็อกนี้ไม่{1}\n\nจะเข้ามาเป็นของผู้ควบคุมอีกคน พร้อมรายการซ้ำ คะแนน และไฟล์ EDI ของเขาเอง จากนั้นเติมโลเคเตอร์และข้อมูลใน ผู้ควบคุมของกลุ่ม
-{0} QSO di {1}	QSO {0} รายการของ {1}
-c'è	มี
-ci sono	มี
-Aggiungi e importa	เพิ่มและนำเข้า
 loc	loc
 Split: radio non collegata	Split: วิทยุไม่ได้เชื่อมต่อ
 Split: non durante la trasmissione	Split: ทำระหว่างส่งไม่ได้
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	แนะนำ: {0}° · ยังไม�
 Consiglio: {0}°	แนะนำ: {0}°
 Rotore → {0}° (automatico)	โรเตเตอร์ → {0}° (อัตโนมัติ)
 Direzione sconosciuta: serve il locatore	ไม่ทราบทิศทาง: ต้องมีโลเคเตอร์
-Rotore fermo	โรเตเตอร์หยุดแล้ว
-Rotori fermi	โรเตเตอร์หยุดแล้วทั้งหมด
+STOP ai rotori…	กำลังส่ง STOP ไปยังโรเตเตอร์ทุกตัว…
+STOP al rotore…	กำลังส่ง STOP ไปยังโรเตเตอร์…
+fermo	หยุดแล้ว
+STOP mandato, ma non dice dov'è: controlla che sia fermo	ส่ง STOP แล้ว แต่ไม่บอกตำแหน่ง: ตรวจดูว่าหยุดแล้วจริง
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP ไปไม่ถึง ({0}) กำลังลองใหม่ ถ้ายังหมุนอยู่ ให้ตัดไฟตัวควบคุม
+gira ancora dopo lo STOP, lo ripeto	ยังหมุนอยู่หลัง STOP กำลังส่งซ้ำ
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	ยังหมุนอยู่หลังส่ง STOP สามครั้ง: ตัดไฟตัวควบคุม
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP ไปไม่ถึงเลย ({0}): ตรวจดูสายอากาศ ถ้ายังหมุนอยู่ให้ตัดไฟตัวควบคุม
 In trasmissione: l'accordatore non si tocca	กำลังส่ง: ห้ามแตะจูนเนอร์
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	เซิร์ฟเวอร์ IP-TRX-CTRL 0.6.3: การจูนอาจทำให้ส่งไม่ได้หลายนาที (ให้สิทธิ์ผู้ที่อยู่หน้าวิทยุก่อน) อัปเดตเซิร์ฟเวอร์เป็น 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY แบบ FSK ไม่ทำงาน (ไม่มีสายหรือพอร์ต): ตรวจ การตั้งค่า › วิทยุ หรือเลือก AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom ผ่านเครือข่าย: ไม่มี IP แอดเดรสของวิทยุ (การตั้งค่า › วิทยุ)
 Radio non collegata: {0} (ritento)	วิทยุไม่ได้เชื่อมต่อ: {0} (กำลังลองใหม่)
 WinKeyer pronto	WinKeyer พร้อม
+WinKeyer: {0} (ritento)	WinKeyer: {0} (กำลังลองใหม่)
 lettera per lettera	ทีละตัวอักษร
 Keyer CW: {0}	คีย์เยอร์ CW: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (จะลองใหม่เมื่อส่งครั้งต่อไป)
+non aperta: {0}	เปิดไม่ได้: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Hamlib เปิดพอร์ต CAT อยู่: ถ้าจะใช้ DTR/RTS บนพอร์ตเดียวกัน ให้เปิดบริดจ์ภายใน
+{0} (riprovo alla prossima trasmissione)	{0} (จะลองใหม่เมื่อส่งครั้งต่อไป)
 Nessuna radio (Impostazioni › Radio)	ไม่มีวิทยุ (การตั้งค่า › วิทยุ)
 {0} · collegamento…	{0} · กำลังเชื่อมต่อ…
 {0} · errore: {1}	{0} · ข้อผิดพลาด: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	ยังไม่ได�
 il keyer CW non è pronto (Impostazioni › Radio)	คีย์เยอร์ CW ยังไม่พร้อม (การตั้งค่า › วิทยุ)
 In fonia i tasti F suonano i messaggi registrati	ในโหมดเสียงพูด ปุ่ม F เล่นข้อความที่บันทึกไว้
 Trasmissione: {0}	การส่ง: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	ข้อความไม่ได้ออกอากาศ: PTT ยังไม่พร้อม (การตั้งค่า › วิทยุ)
+il PTT non è pronto	PTT ยังไม่พร้อม
 Messaggio non partito: la radio non è collegata	ข้อความไม่ได้ออกอากาศ: วิทยุไม่ได้เชื่อมต่อ
 il keyer CW non ha trasmesso	คีย์เยอร์ CW ไม่ได้ส่ง
 il keyer FSK non ha trasmesso	คีย์เยอร์ FSK ไม่ได้ส่ง
 RTTY in FSK non attivo	RTTY แบบ FSK ไม่ทำงาน
 libreria RTTY non trovata	ไม่พบไลบรารี RTTY
+il PTT non è pronto (Impostazioni › Radio)	PTT ยังไม่พร้อม (การตั้งค่า › วิทยุ)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: กำลังส่งอยู่ รอให้จบหรือหยุดด้วย Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: ตอนนี้วิทยุระยะไกลส่งไม่ได้
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: ต้องมีคีย์เยอร์ CW (DTR/RTS, WinKeyer, เสียง) หรือวิทยุที่เชื่อมต่อผ่าน CAT
 {0} in coda ({1})	{0} อยู่ในคิว ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	ตัวถอดรหั�
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	ตัวถอดรหัส CW ใช้ไม่ได้: {0} (ตรวจอินพุตเสียงใน การตั้งค่า › วิทยุ)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	จูน RTTY แล้ว: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY ใช้ไม่ได้: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: มี QSO มาจากพีซีเครื่องอื่น ({0}) และไม่ได้บันทึก ถ้า WSJT-X ของคุณทำงานอยู่ที่นั่น ให้เปิด «จากพีซีเครื่องอื่น» ใน การตั้งค่า › เครือข่าย
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X ไม่ได้เชื่อมต่อ: โปรแกรมอื่นใช้พอร์ต UDP {0} แบบผูกขาดอยู่ (JTAlert, GridTracker, โปรแกรมล็อกอื่น หรือ YA-CONTEST อีกตัวที่ยังเปิดอยู่) ปิดโปรแกรมนั้น หรือใช้แอดเดรสมัลติคาสต์ 224.0.0.1 ทั้งใน WSJT-X และที่นี่ (การตั้งค่า › เครือข่าย) เพื่อให้ทุกโปรแกรมรับได้
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: ขาดอีเมล รหัสผ่าน คอลซายน์ หรือคีย์ API (การตั้งค่า › เครือข่าย)
 Registrato da {0}: {1}	บันทึกโดย {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	คลัสเตอร์ไม่ไ�
 Al cluster: {0}	ไปยังคลัสเตอร์: {0}
 Scrivi il nominativo da segnalare	พิมพ์คอลซายน์ที่จะแจ้งสปอต
 Spot inviato: {0}	ส่งสปอตแล้ว: {0}
+{0} delle {1}	{0} เมื่อ {1}
 Multi-op: regole «{0}»	Multi-op: กฎ «{0}»
 Multi-op non avviato: {0}	เริ่ม multi-op ไม่ได้: {0}
 Automatica (dal contest e dalla categoria)	อัตโนมัติ (ตามคอนเทสต์และประเภท)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	ความถี่อยู่ใน�
 la frequenza della radio col transverter è impossibile	ความถี่ของวิทยุเมื่อใช้ทรานสเวอร์เตอร์เป็นไปไม่ได้
 fermata dall'amplificatore	แอมป์สั่งหยุด
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	คีย์บอร์ด CW: ไม่มีคีย์เยอร์ CW (การตั้งค่า › วิทยุ)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	คีย์บอร์ด CW: PTT ยังไม่พร้อม (การตั้งค่า › วิทยุ)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: คีย์ API ถูกปฏิเสธ หยุดส่งแล้ว ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(ข้อมูลไม่ครบ: ต้องสมัครสมาชิก XML ของ QRZ)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: ไม่มี QSO ที่จะส่งสำหรับ {0} ซึ่งเป็นคอลซายน์ของล็อกบน Club Log {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	ไม่มี QSO ที่จะส่งออก
 Cartella per i file EDI (uno per banda)	โฟลเดอร์สำหรับไฟล์ EDI (แบนด์ละไฟล์)
 Scritti {0} file EDI{1} in {2}	เขียนแล้ว {0} ไฟล์ EDI{1} ลงใน {2}
  di {0} operatori	 ของผู้ควบคุม {0} คน
+; tenuti i tuoi: {0}	; เก็บไฟล์ของคุณไว้: {0}
 Testo	ข้อความ
 Esportazione non riuscita: {0}	ส่งออกไม่สำเร็จ: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	คะแนนรวมที่แจ้ง ({0}): {1}   {2} QSO, คะแนน {3}, ตัวคูณ {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	บันทึกไฟล์วินิจฉ�
 File di diagnosi non creato: {0}	ไม่ได้สร้างไฟล์วินิจฉัย: {0}
 Salva {0}	บันทึก {0}
 Salvato {0}	บันทึก {0} แล้ว
-Importa log Cabrillo, ADIF o EDI nel contest aperto	นำเข้าล็อก Cabrillo, ADIF หรือ EDI เข้าคอนเทสต์ที่เปิดอยู่
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	นำเข้าแล้ว {0} QSO (มีอยู่แล้ว {1})
- e {0} QTC ({1} già presenti)	 และ {0} QTC (มีอยู่แล้ว {1})
- · {0} QTC lasciati fuori: questo contest non ne ha	 · ละไว้ {0} QTC: คอนเทสต์นี้ไม่มี QTC
-Importazione non riuscita: {0}	นำเข้าไม่สำเร็จ: {0}
 Importa macro N1MM (.mc)	นำเข้าแมโคร N1MM (.mc)
 Macro N1MM	แมโคร N1MM
 Macro non lette: {0}	อ่านแมโครไม่ได้: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	คำนวณใหม่
 Non riesco a calcolare le categorie di questo log.	คำนวณประเภทของล็อกนี้ไม่ได้
 Log	ล็อก
-importazione di {0} QSO	การนำเข้า {0} QSO
+importazione di {0} QSO{1}	การนำเข้า {0} QSO{1}
+ e {0} QTC	 และ {0} QTC
 inserimento di {0}	การเพิ่ม {0}
 modifica di {0}	การแก้ไข {0}
 cancellazione di {0}	การลบ {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	นอกแบนด์ที่อนุญาต
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: แอมป์เข้าสแตนด์บายและส่งโดยไม่ใช้แอมป์ (ก่อน PTT โปรแกรมจะรอการยืนยัน) ไม่ส่งคำสั่งใด ๆ ระหว่างส่ง
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	คืน OPER เมื่อกลับสู่แบนด์ที่อนุญาต (เฉพาะเมื่อโปรแกรมเป็นผู้ตั้ง STBY และไม่มีสัญญาณเตือน)
 Avvisa quando la banda non è del contest aperto (solo avviso)	เตือนเมื่อแบนด์ไม่ใช่ของคอนเทสต์ที่เปิดอยู่ (เตือนเท่านั้น)
+Pannello SPE Expert	แผง SPE Expert
+Pannello con comandi e strumenti dell'Expert	แผงที่มีปุ่มสั่งงานและมิเตอร์ของ Expert
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	เปิดจากเมนู การตั้งค่า › แผง SPE Expert หรือคลิกขวาที่สถานะแอมป์ด้านล่าง ใช้กับ SPE Expert เท่านั้น
 Rotore	โรเตเตอร์
 Rotori d'antenna…	โรเตเตอร์สายอากาศ…
 Rotori	โรเตเตอร์
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	การเชื่อมต่อโมดูล VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (แชต ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	เฉพาะบนคอมพิวเตอร์เครื่องนี้ (127.0.0.1:12071) โมดูล VHF จะเริ่มเมื่อเลือกช่องนี้เท่านั้น
 Ricevi decodifiche e QSO	รับข้อความถอดรหัสและ QSO
+Da un altro PC	จากพีซีเครื่องอื่น
+Accetta anche WSJT-X che gira su un altro computer	รับ WSJT-X ที่ทำงานบนคอมพิวเตอร์เครื่องอื่นด้วย
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	ปิด: รับเฉพาะโปรแกรมบนพีซีนี้ และ QSO ของสถานีงานอื่นจะไม่เข้าซ้ำสองครั้ง เปิดถ้า WSJT-X ของคุณอยู่บนพีซีคนละเครื่องกับเครื่องนี้
 Porta UDP	พอร์ต UDP
 Indirizzo multicast	แอดเดรสมัลติคาสต์
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	ไม่บังคับ เช่น 224.0.0.1: ต้องใส่ค่าเดียวกันใน WSJT-X (Settings › Reporting › UDP Server) ใช้เมื่อ JTAlert หรือ GridTracker รับจาก WSJT-X ด้วย
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	ดาวน์โหลดแ
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	ไม่ทำระหว่างคอนเทสต์ ถ้าไม่เลือกช่องนี้ โปรแกรมจะแจ้งและถามว่าจะทำอย่างไร
 Questa installazione	การติดตั้งนี้
 Backup	การสำรองข้อมูล
+Sfoglia…	เรียกดู…
+Cartella per le copie di sicurezza del log	โฟลเดอร์สำหรับสำเนาสำรองของล็อก
 Cartella di copia (anche cloud)	โฟลเดอร์สำเนา (คลาวด์ก็ได้)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	เช่น โฟลเดอร์ OneDrive หรือ Dropbox หรือแฟลชไดรฟ์ ทำสำเนาทุก 10 QSO และทุก 10 นาที โดยมีวันที่และเวลาในชื่อ: เก็บ 5 ชุดล่าสุดของแต่ละล็อก
 Senza cartella	ไม่มีโฟลเดอร์
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	ทุก QSO ที่บันท
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	เฉพาะ QSO ใหม่: การแก้ไขและการลบที่ทำใน YA-CONTEST จะไม่ไปถึง QLog สำหรับล็อกทั้งหมด: ไฟล์ › ส่งล็อกทั้งหมดไปยัง QLog (ข้าม QSO ที่มีอยู่แล้ว)
 Metodo	วิธี
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	ฐานข้อมูล: เขียนลง qlog.db โดยตรง (เพิ่มเท่านั้น ไม่แก้แถวของ QLog) ถ้าเปิด QLog อยู่ QSO ใหม่จะปรากฏในตารางเมื่อ QLog อ่านใหม่เท่านั้น (เปลี่ยนตัวกรองหรือเปิดใหม่): QLog ไม่รู้เองว่าโปรแกรมอื่นเขียนข้อมูล UDP: ปลอดภัยกว่าเมื่อเปิด QLog อยู่ QLog จะบันทึกเหมือน QSO จาก WSJT-X
-Sfoglia…	เรียกดู…
 qlog.db di QLog	qlog.db ของ QLog
 File qlog.db	ไฟล์ qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	ว่าง = ไฟล์เริ่มต้นของ QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db)
@@ -1250,7 +1282,9 @@ Indirizzo della principale	แอดเดรสของสถานีหล�
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	เฉพาะสถานีรอง: IP หรือชื่อของพีซีหลัก (เช่น 192.168.1.10)
 Porta TCP	พอร์ต TCP
 Parola segreta	คำลับ
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	เหมือนกันทุกสถานีงาน: ใครไม่รู้คำนี้จะส่ง QSO ไม่ได้
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	สถานีหลักสร้างคำลับเองและส่งให้พีซีที่คุณยอมรับ: ไม่ต้องพิมพ์ ต้องพิมพ์เองเฉพาะบนพีซีที่ใช้รุ่นเก่ากว่า ผู้ที่ไม่รู้คำลับส่ง QSO ไม่ได้
+PC di fiducia	พีซีที่เชื่อถือ
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	พีซีที่เคยเข้าร่วมเครือข่ายแล้ว: จำได้จากคีย์ของแต่ละเครื่อง «เอาออก» ที่สถานีหลักจะเปลี่ยนคำลับด้วย: พีซีที่เชื่อถือเครื่องอื่นจะได้รับคำลับใหม่เอง
  Per {0} con la categoria «{1}»: {2}.	 สำหรับ {0} ในประเภท «{1}»: {2}
 Regole di trasmissione	กฎการส่ง
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	อัตโนมัติ = ตามกติกาของคอนเทสต์ที่เปิดอยู่และประเภท (multi-single, multi-two, multi-multi){0} ตัวเลือกอื่นบังคับใช้กฎชุดใดชุดหนึ่ง
@@ -1518,13 +1552,11 @@ Togli la versione S&P	ลบข้อความ S&P
 In S&P il tasto torna a mandare il messaggio di RUN	ใน S&P ปุ่มจะกลับไปส่งข้อความของ RUN
 Sì (Invio)	ใช่ (Enter)
 No (Esc)	ไม่ (Esc)
-Importa un file EDI	นำเข้าไฟล์ EDI
-contest senza nome	คอนเทสต์ไม่มีชื่อ
-QSO nuovi: {0}   Già nel log: {1}	QSO ใหม่: {0}   มีในล็อกแล้ว: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	มีในล็อกแล้ว = สถานีเดียวกัน แบนด์เดียวกัน ภายใน {0} นาที รายการในล็อกไม่เปลี่ยน{1}
- Righe ERROR lasciate fuori: {0}.	 บรรทัด ERROR ที่ถูกละไว้: {0}
-Unisci {0} QSO	รวม {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	นำเข้า {0} QSO จาก {1} แล้ว «เลิกทำการเปลี่ยนแปลงล่าสุด» จะเอาออกทั้งหมดพร้อมกัน
+File EDI cambiato a mano	ไฟล์ EDI ถูกแก้ด้วยมือ
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	ไฟล์นี้ถูกแก้ไขหลังจากที่ YA-CONTEST เขียนไว้:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«เก็บของฉันไว้»: ไฟล์คงเดิม แม้คุณจะแก้ล็อกภายหลัง «เขียนใหม่»: สร้างใหม่จากล็อก และสิ่งที่แก้ด้วยมือในไฟล์จะหายไป
+Tieni il mio	เก็บของฉันไว้
+Riscrivi	เขียนใหม่
 Log EDI per l'invio	ล็อก EDI สำหรับส่ง
 Cambia cartella…	เปลี่ยนโฟลเดอร์…
 Cartella per i log EDI (uno per banda)	โฟลเดอร์สำหรับล็อก EDI (แบนด์ละไฟล์)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	รายการแจ้ง (�
 Log EDI per l'invio — {0}	ล็อก EDI สำหรับส่ง — {0}
 Nessun QSO nel log: non c'è niente da inviare.	ไม่มี QSO ในล็อก: ไม่มีอะไรให้ส่ง
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	เขียนไฟล์ EDI {0} ไฟล์ของผู้ควบคุม {1} คนแล้ว แต่ละคนใช้คอลซายน์ของตัวเอง พร้อมรายงานคนละฉบับ: แต่ละคนส่งไฟล์ของตัวเอง 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	เขียนไฟล์ EDI {0} ไฟล์ ({1}) และรายงาน {2} แล้ว 
+Scritti {0} file EDI{1} e il rapporto {2}. 	เขียนแล้ว {0} ไฟล์ EDI{1} และรายงาน {2} 
 Nessun problema trovato: pronti per l'invio.	ไม่พบปัญหา: พร้อมส่ง
 {0} errori e {1} avvisi da guardare prima dell'invio.	มีข้อผิดพลาด {0} และคำเตือน {1} ที่ต้องดูก่อนส่ง
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nเก็บไฟล์ของคุณที่แก้ด้วยมือไว้: {0} การตรวจทำกับล็อก ไม่ใช่กับไฟล์เหล่านั้น «ตรวจใหม่และเขียนใหม่» จะถามอีกครั้ง
 Scrittura in {0} non riuscita: {1}	เขียนลง {0} ไม่สำเร็จ: {1}
 File di:	ไฟล์ของ:
 , 1 errore	, 1 ข้อผิดพลาด
@@ -1569,6 +1602,9 @@ Entro il	ส่งภายใน
 {0} — {1} errori, {2} avvisi	{0} — ข้อผิดพลาด {1}, คำเตือน {2}
 Tutte le bande	ทุกแบนด์
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	คลิก: เลือก QSO ในล็อก (ดับเบิลคลิกที่ล็อกเพื่อแก้ไข)
+Errore imprevisto	ข้อผิดพลาดที่ไม่คาดคิด
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	ข้อผิดพลาดที่ไม่คาดคิด: หยุดการส่งแล้ว โปรแกรมยังทำงานต่อ\n\n{0}\n\nรายละเอียดอยู่ในบันทึกข้อผิดพลาด: วิธีใช้ › เปิดโฟลเดอร์วินิจฉัย
+Errore imprevisto: {0}	ข้อผิดพลาดที่ไม่คาดคิด: {0}
 Operatori, ognuno col suo nominativo — {0}	ผู้ควบคุม แต่ละคนใช้คอลซายน์ของตัวเอง — {0}
 Prima di cominciare in gruppo:\n{0}	ก่อนเริ่มเป็นกลุ่ม:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	ผู้ควบคุมแต่ละคนมีรายการซ้ำ คะแนน และไฟล์ EDI ของตัวเอง ช่อง โลเคเตอร์ และ วัตต์ ที่เว้นว่างจะใช้ค่าเดียวกับเจ้าของล็อก{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	ได้ยินฉันที่ไหนบ้าง 
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	คลัสเตอร์ไม่ได้เชื่อมต่อ: เลือกโหนดที่ส่งสปอต RBN ใน การตั้งค่า › เครือข่าย
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	ไม่มีสกิมเมอร์ได้ยินคุณเลยใน 15 นาทีล่าสุด ให้เรียก CQ ในโหมด CW หรือ RTTY และตรวจว่าโหนดส่งสปอต RBN
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	สกิมเมอร์ที่ได้ยินคุณใน 15 นาทีล่าสุดและค่ามัธยฐานของความแรงสัญญาณ แท่งกราฟคือ 3 ชั่วโมงล่าสุด สกิมเมอร์จะส่งสปอตเดิมซ้ำประมาณทุก 10 นาทีเท่านั้น
+Importa nel log aperto	นำเข้าเข้าล็อกที่เปิดอยู่
+Nominativo: {0}	คอลซายน์: {0}
+non scritto nel file	ไม่ได้ระบุไว้ในไฟล์
+Date: {0}	วันที่: {0}
+QSO nuovi: {0}   Già nel log: {1}	QSO ใหม่: {0}   มีในล็อกแล้ว: {1}
+QTC nuovi: {0}   Già nel log: {1}	QTC ใหม่: {0}   มีในล็อกแล้ว: {1}
+Righe ERROR lasciate fuori: {0}.	บรรทัด ERROR ที่ละไว้: {0}
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	จะเข้าไปใน {0} ก่อนอื่นจะทำสำเนาล็อกไว้ข้างไฟล์ต้นฉบับ หลังจากนั้น «เลิกทำการเปลี่ยนแปลงล่าสุด» จะเอาออกทั้งหมดพร้อมกัน
+Importa {0} QSO e {1} QTC	นำเข้า {0} QSO และ {1} QTC
+Importa {0} QSO	นำเข้า {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	นำเข้าล็อก Cabrillo, ADIF หรือ EDI เข้าคอนเทสต์ที่เปิดอยู่
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	นำเข้า {0} QSO{1} แล้ว «เลิกทำการเปลี่ยนแปลงล่าสุด» จะเอาออกทั้งหมดพร้อมกัน{2}
+; copia del log di prima: {0}	; สำเนาของล็อกก่อนหน้า: {0}
+Importazione non riuscita: {0}	นำเข้าไม่สำเร็จ: {0}
 QSO incompleto — {0}	QSO ไม่ครบ — {0}
 Salvalo lo stesso (S)	บันทึกอยู่ดี (S)
 Non salvarlo (N)	ไม่บันทึก (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	มีข้อความ {0} ราย�
 Non chiedermelo più	ไม่ต้องถามอีก
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	ล็อกนี้ไม่มีสำเนาสำรอง: เลือกโฟลเดอร์บนแฟลชไดรฟ์ ในเครือข่าย หรือบนคลาวด์
 Scegli la cartella…	เลือกโฟลเดอร์…
-Cartella per le copie di sicurezza del log	โฟลเดอร์สำหรับสำเนาสำรองของล็อก
 Copie di sicurezza del log in {0}	สำเนาสำรองของล็อกอยู่ใน {0}
 paese sconosciuto	ไม่ทราบประเทศ
 {0} è di… (ora: {1})	{0} อยู่ใน… (ตอนนี้: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	ผู้ควบคุมตอนนี้ {
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	ล็อกนี้มีคอลซายน์เดียว: เขียนรายชื่อผู้ควบคุมได้ใน ข้อมูลและประเภทของคอนเทสต์นี้
 Nominativo non corretto nei QSO già fatti: {0}	ไม่ได้แก้คอลซายน์ใน QSO ที่ทำไปแล้ว: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} เป็นผู้ควบคุมของกลุ่มอยู่แล้ว: เจ้าของล็อกนี้ยังเป็น {1} ถ้าจะให้เขาทำงาน ใช้ ผู้ควบคุม
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	คอลซายน์ถูกแก้ที่สถานีงานอื่น: {0} มีผลที่นี่ด้วย
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO ของ {0} ซึ่งในล็อกนี้ยังไม่{1}: ยังเป็นของเขา เติมโลเคเตอร์และข้อมูลใน ผู้ควบคุมของกลุ่ม
 è dichiarato	ได้ระบุไว้
 sono dichiarati	ได้ระบุไว้
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT ไม่ปล่อย: ตรว�
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	โปรแกรมสั่งให้กลับไปรับแล้ว แต่ไม่ได้รับการยืนยัน และกำลังลองใหม่ทุกวินาที กด Esc เพื่อลองใหม่ทันที
 lettura|{0}	อ่าน|{0}
 Log già aperto	ล็อกเปิดอยู่แล้ว
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	ล็อก {0} เปิดอยู่แล้วใน YA-CONTEST อีกชุดหนึ่ง บนพีซีนี้หรือบนเครื่องอื่นในเครือข่าย\n\nที่นี่เปิดแบบอ่านอย่างเดียว: ดูและส่งออกได้ แต่บันทึก แก้ไข หรือลบ QSO ไม่ได้ วิธีนี้หมายเลขลำดับจะไม่ซ้ำและไม่มีข้อมูลสูญหาย\n\nถ้าจะเขียนจากที่นี่ ให้ปิดอีกชุดหนึ่งแล้วกด «อ่านล็อกใหม่» ในแถบสีแดงด้านบน
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	ล็อก {0} เปิดอยู่แล้วใน YA-CONTEST อีกชุดหนึ่ง บนพีซีนี้หรือเครื่องอื่นในเครือข่าย\n\nที่นี่จะเปิดแบบอ่านอย่างเดียว: ดูและส่งออกได้ แต่บันทึก แก้ไข หรือลบ QSO ไม่ได้ หมายเลขลำดับจึงไม่ซ้ำกันและไม่มีอะไรสูญหาย\n\nถ้าต้องการเขียนจากที่นี่ ให้ปิดอีกชุดแล้วกด «อ่านล็อกใหม่» ในแถบสีแดงด้านบน\n\nการตั้งค่าที่เปลี่ยนจากที่นี่ก็จะไม่ถูกบันทึกเช่นกัน
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	อ่านอย่างเดียว: ล็อกนี้เปิดอยู่ใน YA-CONTEST อีกชุดหนึ่ง จากที่นี่บันทึกและแก้ไขไม่ได้
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	อ่านอย่างเดียว — ล็อกนี้เปิดอยู่ใน YA-CONTEST อีกชุดหนึ่ง: ที่นี่บันทึกและแก้ไขอะไรไม่ได้
 Rileggi il log	อ่านล็อกใหม่
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	ความถี่เปลี่�
 Nessuna frequenza di CQ: la memorizza F1	ไม่มีความถี่ CQ: กด F1 เพื่อจำ
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO กับ {0} ครบแล้วแต่ยังไม่ได้บันทึก: บันทึกเลย หรือสั่งซ้ำอีกครั้งเพื่อทิ้ง QSO นี้
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ CQ อัตโนมัติอยู่ใกล้ความถี่เรียกขาน {0}: ย้ายออกทันทีที่ทำได้
+Pannello SPE Expert…	แผง SPE Expert…
 In attesa:	รออยู่:
 Clic: nel campo adesso · tasto destro: via dall'attesa	คลิก: ใส่ในช่องตอนนี้ · คลิกขวา: เอาออกจากรายการรอ
 Scrivi il nominativo da mettere in attesa, poi Alt+A	พิมพ์คอลซายน์ที่จะใส่ในรายการรอ แล้วกด Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	ล็อกของวันอื่น
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	ล็อกที่เปิดอยู่คือ {0}: {1} QSO รายการล่าสุดวันที่ {2}{3}\n\nถ้าตอนนี้เป็นการแข่งขันอื่น ให้เปิดล็อกใหม่ด้วย ไฟล์ › คอนเทสต์ใหม่: มิฉะนั้นสถานีจากครั้งก่อนจะกลายเป็นรายการซ้ำและหมายเลขจะนับต่อ
  Una tappa nuova di {0} {1}.	 รอบใหม่ของ {0} {1}
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nปิดได้ในหน้าต่าง «ข้อมูลและประเภทของคอนเทสต์นี้» หัวข้อ «คอนเทสต์แบบหลายรอบ»
+⚠ Impostazioni non salvate: {0}	⚠ ไม่ได้บันทึกการตั้งค่า: {0}
+Impostazioni non lette	อ่านการตั้งค่าไม่ได้
+Nessun log aperto: riaprilo da File › Apri log	ไม่มีล็อกเปิดอยู่: เปิดอีกครั้งจาก ไฟล์ › เปิดล็อก
+Il log di prima è tornato	ล็อกก่อนหน้ากลับมาแล้ว
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	ล็อกที่หาไม่พบตอนนี้มีแล้ว:\n{0}\n\nถ้าไม่เปิดตอนนี้ ล็อกจะยังอยู่ที่เดิม: ไฟล์ › เปิดล็อก
+Apri quel log	เปิดล็อกนั้น
+Log non trovato	ไม่พบล็อก
+Il log dell'ultima volta non si trova:	ไม่พบล็อกที่ใช้ครั้งล่าสุด:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	แฟลชไดรฟ์ ไดรฟ์เครือข่าย หรือคลาวด์อาจยังไม่พร้อม จนกว่าคุณจะเลือก จะไม่เปิดล็อกใดเลย และโปรแกรมจะยังจำล็อกนี้ไว้
+Ancora non si trova.	ยังไม่พบ
+Riprova	ลองใหม่
+Scegli il log	เลือกล็อก
+Comincia un log nuovo	เริ่มล็อกใหม่
+Chiudere YA-CONTEST?	ปิด YA-CONTEST หรือไม่?
+Chiudi (C)	ปิด (C)
+Resta (R)	อยู่ต่อ (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	ซ่อนแบนด์ที่สถานีงานนี้ไม่ใช้: {0} — เปลี่ยน
 Modulo VHF da solo nei contest VHF: {0} — cambia	เปิดโมดูล VHF เองในคอนเทสต์ VHF: {0} — เปลี่ยน
+Aggiungila	เพิ่มแบนด์นี้
 Nascondi	ซ่อน
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	จำนวนนาทีที่ไม่มี QSO: ระหว่างสอง QSO การพักนับได้เมื่อถึงระยะเวลาต่ำสุดตามกติกาเท่านั้น Ctrl+O: ชั่วโมงทำงาน
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	กฎของประเภทของคุณ: เปลี่ยนแบนด์ได้ตั้งแต่เมื่อใด และเปลี่ยนไปแล้วกี่ครั้งในชั่วโมงนาฬิกานี้ Ctrl+O: รายละเอียด
@@ -1926,7 +1995,8 @@ Molt./Bonus	ตัวคูณ/โบนัส
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	ฟิลเตอร์รับของวิทยุ คลิกหรือ Ctrl+Shift+F: แคบ / กว้าง (ความกว้างใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง)
 Riduzione del rumore in SSB	การลดสัญญาณรบกวนใน SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	ถ้าจะฟังเสียงที่ทำความสะอาดแล้ว ให้ฟังจากหูฟังหรือลำโพงที่ต่อกับพีซี (เอาต์พุตที่เลือกใน การตั้งค่า › วิทยุ คีย์เยอร์ และเสียง › เสียง) ไม่ใช่จากช่องเสียงออกของวิทยุ: ลำโพงและช่องหูฟังของวิทยุยังให้เสียงต้นฉบับพร้อมสัญญาณรบกวนทั้งหมด\n\nลดเสียงของวิทยุ (หรือถอดหูฟังออกจากวิทยุ) เพื่อไม่ให้ได้ยินสองเสียงพร้อมกันโดยเหลื่อมกันไม่กี่สิบมิลลิวินาที\n\nโครงข่ายทำงานเฉพาะใน SSB, AM และ FM; ใน CW, RTTY และดิจิทัล เสียงผ่านไปตามเดิม ถ้าสัญญาณอ่อนมาก (อัตราสัญญาณต่อสัญญาณรบกวนต่ำกว่าประมาณ 5 dB) เสียงพูดบางส่วนจะหายไปด้วย: ลดค่าการผสมหรือปิด (Ctrl+Shift+N)
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	คลิก: OPER/STBY · Ctrl+คลิก: รีเซ็ตสัญญาณเตือน
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	คลิก: OPER/STBY · Ctrl+คลิก: รีเซ็ตสัญญาณเตือน{0}
+ · tasto destro: pannello	 · คลิกขวา: แผง
 {0}: tolti i nominativi in attesa	{0}: ลบคอลซายน์ในรายการรอแล้ว
 Verifica del regolamento	ตรวจกติกา
 Verifica non riuscita: {0}	ตรวจไม่สำเร็จ: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	คอนเทสต์นี้ไม่
 {0}: nessuno ancora	{0}: ยังไม่มี
 {0}: {1} collegati	{0}: ติดต่อแล้ว {1}
 Totale	รวม
+Mostra	แสดง
+Copia	คัดลอก
+Togli	เอาออก
+Nessuno	ไม่มี
 tutti	ทั้งหมด
 Postazione	สถานีงาน
 Frequenza	ความถี่
@@ -2087,6 +2161,7 @@ Passa nominativo	ส่งต่อคอลซายน์
 Postazioni in rete	สถานีงานในเครือข่าย
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	ส่งคอลซายน์ในช่องและความถี่ไปยังสถานีงานที่เลือก: เขาจะเห็นที่นี่และในแบนด์แมปของเขา
 Invia	ส่ง
+A:	ถึง:
 Compare da sola quando arriva un messaggio	แสดงขึ้นเองเมื่อมีข้อความเข้ามา
 Multi-operatore spento (Impostazioni › Rete)	ปิดหลายผู้ควบคุมอยู่ (การตั้งค่า › เครือข่าย)
 Nessun'altra postazione collegata	ไม่มีสถานีงานอื่นเชื่อมต่ออยู่
@@ -2106,6 +2181,7 @@ superate di {0}	เกินไป {0}
 senza pause finiscono alle {0} UTC	ถ้าไม่พักจะหมดเวลา {0} UTC
 bastano fino alla fine	พอจนจบ
 Pausa in corso	กำลังพัก
+oltre le {0} pause ammesse	เกินจำนวนการพัก {0} ครั้งที่อนุญาต
 già valida	นับได้แล้ว
 valida alle {0} UTC	นับได้เมื่อ {0} UTC
 Pause valide	การพักที่นับได้
@@ -2425,7 +2501,6 @@ Barre	แท่ง
 Cumulato	สะสม
 Confronta con	เปรียบเทียบกับ
 Altro file…	ไฟล์อื่น…
-Togli	เอาออก
 Obiettivo	เป้าหมาย
 Per banda	ตามแบนด์
 Per modo	ตามโหมด
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	สายอากาศหมุนไ�
 Bene: il rotore è a posto.	ดี: โรเตเตอร์เรียบร้อย
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	ทิศการหมุนสลับกัน: ตรวจสายของมอเตอร์หรือการตั้งค่าของตัวควบคุม แล้วทดสอบใหม่ ก่อนถึงตอนนั้นอย่าสั่งจากพีซี: อาจหมุนเข้าเขตห้าม
 STOP	STOP
+Rotore fermo	โรเตเตอร์หยุดแล้ว
 YA-ROT su questo PC (UDP)	YA-ROT บนพีซีเครื่องนี้ (UDP)
 YA-ROT server in rete (rotctld)	เซิร์ฟเวอร์ YA-ROT ในเครือข่าย (rotctld)
 Stazione remota (IP-TRX-CTRL)	สถานีระยะไกล (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	รูปแบบ N1MM (UDP)
 di serie	ค่าเริ่มต้น
 rosso	แดง
+arancio	ส้ม
 giallo	เหลือง
 verde	เขียว
+celeste	ฟ้า
+blu	น้ำเงิน
 viola	ม่วง
+rosa	ชมพู
 solo se fuori dal fascio	เฉพาะเมื่ออยู่นอกลำคลื่น
 Rotori d'antenna	โรเตเตอร์สายอากาศ
 Opzioni	ตัวเลือก
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} จาก {1}…
 {0} rifiutati ({1})	ถูกปฏิเสธ {0} ({1})
 fermato: {0}, {1} non inviati	หยุดแล้ว: {0}, ไม่ได้ส่ง {1}
 blu notte	น้ำเงินกลางคืน
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nไฟล์ที่เสียหายถูกแยกเก็บไว้: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	ไฟล์การตั้งค่าเสียหายและอ่านไม่ได้ โปรแกรมนำการตั้งค่าของการเปิดครั้งล่าสุดที่สำเร็จกลับมาใช้: ถ้าคุณเปลี่ยนอะไรหลังจากนั้น ให้ตรวจอีกครั้ง ล็อกไม่ถูกแตะต้อง{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	ไฟล์การตั้งค่าเสียหายและอ่านไม่ได้: เริ่มใหม่ด้วยค่าเริ่มต้น ล็อกไม่ถูกแตะต้อง: เปิดอีกครั้งได้จาก ไฟล์ › เปิดล็อก{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	โปรแกรมอื่น (แอนติไวรัส, การคัดลอกไปคลาวด์) กำลังใช้ไฟล์การตั้งค่าอยู่: ไม่ได้อ่านและไม่ได้แตะต้องไฟล์นี้ ตอนนี้ใช้การตั้งค่าของการเปิดครั้งล่าสุดที่สำเร็จ และสิ่งที่คุณเปลี่ยนจะไม่ถูกบันทึก ปิด YA-CONTEST แล้วเปิดใหม่ในอีกสักครู่
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	โปรแกรมอื่น (แอนติไวรัส, การคัดลอกไปคลาวด์) กำลังใช้ไฟล์การตั้งค่าอยู่: ไม่ได้อ่านและไม่ได้แตะต้องไฟล์นี้ ตอนนี้ใช้ค่าเริ่มต้น และสิ่งที่คุณเปลี่ยนจะไม่ถูกบันทึก ปิด YA-CONTEST แล้วเปิดใหม่ในอีกสักครู่
 Scambio	ข้อมูลแลกเปลี่ยน
 Mio call	คอลของฉัน
 Suo call	คอลของเขา
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	เรียบร้อยทั้งหมด
 Resta una cosa da controllare.	เหลือหนึ่งอย่างที่ต้องตรวจ
 Restano {0} cose da controllare.	เหลือ {0} อย่างที่ต้องตรวจ
 Vai al passo	ไปที่ขั้นตอน
+ (saltato)	 (ข้ามแล้ว)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	เปลี่ยนหัวข้อเหล่านี้ได้ทุกเมื่อจากเมนู การตั้งค่า เปิดคำแนะนำนี้ใหม่ได้จาก วิธีใช้ › ตัวเลือกใหม่ในรุ่นนี้
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	ทำงานได้แม้ยังเหลือบางอย่าง: เปลี่ยนการตั้งค่าเหล่านี้ได้ทุกเมื่อจากเมนู การตั้งค่า และเปิดคำแนะนำนี้ใหม่ได้จาก วิธีใช้ › ตรวจการตั้งค่าทีละขั้น
 Per cominciare: File › Nuovo contest.	เริ่มต้น: ไฟล์ › คอนเทสต์ใหม่
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	จูน ATU: หลังกดปุ่ม Expert จะรอคลื่นพาห์จากวิทยุ
+Cambia	เปลี่ยน
+Passa all'antenna successiva della banda	เปลี่ยนไปใช้สายอากาศตัวถัดไปของแบนด์
+Ingresso	อินพุต
+Passa all'altro ingresso (1 o 2)	เปลี่ยนไปใช้อีกอินพุตหนึ่ง (1 หรือ 2)
+Bassa	ต่ำ
+Media	กลาง
+Alta	สูง
+Luce del display	ไฟจอแสดงผล
+Accesa	เปิด
+Spenta	ปิด
+Potenza d'uscita	กำลังส่งขาออก
+ROS d'antenna	SWR ของสายอากาศ
+ROS prima dell'ATU	SWR ก่อน ATU
+Tensione	แรงดัน
+Corrente	กระแส
+Dissipatore sopra	ฮีตซิงก์บน
+Dissipatore sotto	ฮีตซิงก์ล่าง
+Combinatore	คอมไบเนอร์
+Accendi…	เปิดเครื่อง…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	เปิดเครื่องจากพีซีด้วยสาย USB: ยังไม่เคยทดสอบกับแอมป์จริง
+Spegni…	ปิดเครื่อง…
+Spegne l'amplificatore (chiede conferma)	ปิดเครื่องแอมป์ (ถามยืนยันก่อน)
+Spegnere l'Expert?	ปิดเครื่อง Expert หรือไม่?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	แอมป์จะปิดเครื่อง ถ้าจะเปิดอีกครั้งต้องใช้สวิตช์ที่ตัวเครื่อง หรือ «เปิดเครื่อง…» ผ่านสาย USB (ยังไม่เคยทดสอบกับแอมป์จริง)
+Spegni	ปิดเครื่อง
+{0}: annullato	{0}: ยกเลิกแล้ว
+{0}: fatto	{0}: เรียบร้อย
+Accendere l'Expert dal PC?	เปิดเครื่อง Expert จากพีซีหรือไม่?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	เรายังไม่เคยทดสอบการเปิดเครื่องจากพีซีกับแอมป์จริง: ลำดับสัญญาณมาจากบันทึกของนักวิทยุสมัครเล่นคนหนึ่ง (M9XDT) ซึ่งเห็นว่าใช้ได้กับ 2K-FA\n\n• ใช้กับสาย USB ระหว่างพีซีกับแอมป์เท่านั้น: ไม่ใช่ผ่านเครือข่าย ไม่ใช่ผ่าน RS-232\n• ห้ามใช้กับ Expert 1K-FA รุ่นเก่า (ปุ่ม OFF ของเครื่องอาจไม่ตอบสนองอีก) และห้ามใช้กับ Taurus 1.0K\n• ตรวจว่า {0} เป็นพอร์ตของแอมป์: ถ้าเป็นพอร์ตของวิทยุ พัลส์เดียวกันนี้อาจทำให้วิทยุส่งออกอากาศ\n• พัลส์จะส่งเพียงครั้งเดียว ถ้าแอมป์ไม่ตอบสนอง ให้ดูก่อนว่าเครื่องเปิดแล้วหรือไม่ แล้วค่อยลองใหม่
+Accensione	การเปิดเครื่อง
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · ไม่ใช้ ATU
+amplificatore non collegato	แอมป์ไม่ได้เชื่อมต่อ
+amplificatore non avviato	แอมป์ยังไม่ได้เริ่มทำงาน
+è già acceso	เปิดเครื่องอยู่แล้ว
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	เปิดโมดูล VHF เอง (แชต ON4KST, เครื่องบิน) ในคอนเทสต์ที่ใช้แบนด์เหล่านี้ตั้งแต่ 50 MHz ขึ้นไป
 Va bene	ตกลง
 Bande di questa postazione	แบนด์ของสถานีงานนี้
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	ไฟล์ที่ดาวน์
 Estraggo il pacchetto…	กำลังแตกแพ็กเกจ…
 nel pacchetto manca YA-CONTEST.app	ในแพ็กเกจไม่มี YA-CONTEST.app
 un'altra installazione è in corso	มีการติดตั้งอื่นกำลังดำเนินอยู่
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	ต้องคืนรุ่นก่อนหน้าก่อน: ปิดโปรแกรมแล้วเปิด {0} ในโฟลเดอร์ของโปรแกรม
 nel pacchetto manca {0}	ในแพ็กเกจไม่มี {0}
 nome non ammesso nel pacchetto: {0}	ชื่อที่ไม่อนุญาตในแพ็กเกจ: {0}
 il percorso della cartella del programma è troppo lungo	พาธของโฟลเดอร์โปรแกรมยาวเกินไป
 nella cartella è preparata un'altra versione	ในโฟลเดอร์มีรุ่นอื่นเตรียมไว้แล้ว
 interrotto	ถูกขัดจังหวะ
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NO  เครือข่าย: {0}
 ESITO: aggiornamento riuscito	ผล: อัปเดตสำเร็จ
 ESITO: aggiornamento non riuscito (codice {0})	ผล: อัปเดตไม่สำเร็จ (รหัส {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	การติดตั้งหยุดกลางคัน กลับเป็นรุ่นเดิมแล้ว
 alcuni file sono della versione nuova e altri della vecchia	บางไฟล์เป็นของรุ่นใหม่และบางไฟล์เป็นของรุ่นเก่า
 hai rimesso la versione di prima	คุณนำรุ่นเดิมกลับมาใช้
+la versione nuova non si è aperta, è tornata quella di prima	รุ่นใหม่เปิดไม่ขึ้น กลับมาใช้รุ่นก่อนหน้าแล้ว
 il setup non è arrivato in fondo (codice {0})	โปรแกรมติดตั้งทำงานไม่จบ (รหัส {0})
 errore {0} del gestore dei pacchetti	ข้อผิดพลาด {0} ของตัวจัดการแพ็กเกจ
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	เปลี่ยนแ
  per trasmettitore	 ต่อเครื่องส่ง
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: ไม่เกิน {1} นาทีนับจาก QSO แรก แล้วพัก {2} นาที; QSO บนแบนด์อื่นจะปิดรอบ
 Limiti provvisori: da confermare sul regolamento ufficiale	ขีดจำกัดชั่วคราว: ต้องยืนยันกับกติกาทางการ
-oltre le {0} pause ammesse	เกินจำนวนการพัก {0} ครั้งที่อนุญาต
 troppo corta (meno di {0} minuti)	สั้นเกินไป (น้อยกว่า {0} นาที)
 inizio	เริ่ม
 prima del primo QSO	ก่อน QSO แรก
@@ -3131,10 +3253,13 @@ la riga	บรรทัด
 le righe	บรรทัด
 con {0} restano {1} QTC su {2}	กับ {0} เหลือ {1} QTC จาก {2}
 una stazione non scritta	สถานีที่ไม่ได้ระบุ
-Ricevuta 1 riga{0}: salvarla o cancellarla?	รับ 1 บรรทัด{0}: บันทึกหรือลบ?
-Ricevute {0} righe{1}: salvarle o cancellarle?	รับ {0} บรรทัด{1}: บันทึกหรือลบ?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	รับ 1 บรรทัดจากทั้งหมด {0} จากสถานี {1}: บันทึกหรือลบ?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	รับ {0} บรรทัดจากทั้งหมด {1} จากสถานี {2}: บันทึกหรือลบ?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	รับ 1 บรรทัดจาก {0}: บันทึกหรือลบ?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	รับ {0} บรรทัดจาก {1}: บันทึกหรือลบ?
 \nNessuna riga è completa: non c'è niente da salvare.	\nไม่มีบรรทัดใดครบ: ไม่มีอะไรให้บันทึก
-\nSalvando, rest{0} fuori: {1}.	\nบรรทัดที่จะถูกละไว้ถ้าบันทึก ({0}): {1}
+\nSalvando, resta fuori: {0}.	\nถ้าบันทึก บรรทัดนี้จะถูกละไว้: {0}
+\nSalvando, restano fuori: {0}.	\nถ้าบันทึก บรรทัดเหล่านี้จะถูกละไว้: {0}
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nถ้าจะบันทึก ให้พิมพ์สถานีในช่อง «คอลซายน์» ก่อน
 mie eccezioni	ข้อยกเว้นของฉัน
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	บันทึกขณะที่กฎห้ามส่ง: ตรวจการเปลี่ยนแบนด์
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO ระหว่า�
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	ผู้ควบคุมคนเดียว: {0} QSO สลับไปมาระหว่างสองแบนด์ในนาทีเดียวกัน เหมือนส่งพร้อมกันสองแบนด์ (เช่น {1}) ผู้ควบคุมคนเดียวเปลี่ยนแบนด์ได้เมื่อต้องการ แต่ครั้งละหนึ่งแบนด์
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	สองแบนด์สลับกันในนาทีเดียวกัน: ผู้ควบคุมคนเดียวส่งได้ครั้งละหนึ่งแบนด์
 Regola dei {0} minuti	กฎ {0} นาที
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO ในแบนด์อื่น{2} ก่อนครบ {3} นาที (เช่น {4})
 {0}: cambio di banda{1} troppo presto	{0}: เปลี่ยนแบนด์{1} เร็วเกินไป
  o di modo	 หรือโหมด
@@ -3223,6 +3349,9 @@ continente	ทวีป
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	QSO ที่ทำไปแล้วยังมีข้อมูลแลกเปลี่ยนที่ส่งแบบเดิม:\n\n{0}\n\nโปรแกรมไม่ได้เปลี่ยนให้ ถ้าคุณส่งข้อมูลเดิมออกอากาศจริง ก็ถูกต้องแล้ว: ล็อกต้องบอกสิ่งที่คุณส่ง แต่ถ้าผิดเฉพาะในโปรแกรม ให้แก้ไขโดยดับเบิลคลิกที่ QSO ในล็อก ช่อง «ข้อมูลแลกเปลี่ยนที่ส่ง»
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	ไม่ได้ส่งสปอต: QSO ล่าสุด ({0}) ไม่ได้อยู่ใน {1} นาทีที่ผ่านมา พิมพ์คอลซายน์ในช่อง
 Spot non inviato: la frequenza del QSO con {0} non è nel log	ไม่ได้ส่งสปอต: ความถี่ของ QSO กับ {0} ไม่มีในล็อก
+Stai trasmettendo: il messaggio si interrompe.	คุณกำลังส่งอยู่: ข้อความจะถูกตัดกลางคัน
+Il QSO con {0} non è ancora nel log: si perde.	QSO กับ {0} ยังไม่ได้ลงล็อก: จะสูญหาย
+La gara è in corso.	การแข่งขันกำลังดำเนินอยู่
 fermato con Esc prima di partire	ถูกหยุดด้วย Esc ก่อนเริ่ม
 la trasmissione non è partita	การส่งไม่เริ่มทำงาน
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ ไม่ได้บันทึก {0} ข้อความไม่ได้ออกอากาศ: {1} — Ctrl+Enter บันทึกอยู่ดี
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	โฟลเดอร์ไม่ตอบสนอง
 La copia di sicurezza del log funziona di nuovo ({0})	สำเนาสำรองของล็อกทำงานได้อีกครั้งแล้ว ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	สำเนาสำรองของล็อกใน {0} ทำไม่สำเร็จ: {1} ล็อกที่เปิดอยู่ไม่ถูกแตะต้อง
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	ในไฟล์: {0} ซึ่งในล็อกนี้ไม่{1} จะเข้ามาเป็นของผู้ควบคุมอีกคน พร้อมรายการซ้ำ คะแนน และไฟล์ EDI ของเขาเอง จากนั้นเติมโลเคเตอร์และข้อมูลใน ผู้ควบคุมของกลุ่ม
+{0} QSO di {1}	QSO {0} รายการของ {1}
+c'è	มี
+ci sono	มี
+{0} QTC restano fuori: questo contest non ne ha.	ละ QTC ไว้ {0} รายการ: คอนเทสต์นี้ไม่มี QTC
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} เปิดอยู่แล้วในโปรแกรมอีกชุดหนึ่ง
 blocco non creato: {0}	สร้างไฟล์ล็อก (lock) ไม่ได้: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ไม่มี ODX (CODXC): คือ 
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	ODX ที่ระบุ {0} {1} {2} km, คำนวณใหม่ได้ {3} {4} {5} km
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	บรรทัด ERROR (0 คะแนน เหลือเวลาและหมายเลขที่ส่งไว้): {0} ในจำนวนนี้คุณทำเครื่องหมาย «ไม่นับ» ไว้ {1}
 {0} errori, {1} avvisi.	ข้อผิดพลาด {0}, คำเตือน {1}
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0}หลังครบ {1} ชั่วโมงของการแข่งขัน: {2}ในไฟล์ด้วย 0 คะแนน คะแนนรวมที่แจ้งคือของ {3} ชั่วโมงนั้น {4}
 1 QSO fatto	1 QSO ที่ทำ
 {0} QSO fatti	{0} QSO ที่ทำ
 resta	ยังอยู่
 restano	ยังอยู่
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} หลังครบ {1} ชั่วโมงของการแข่งขัน: {2}ในไฟล์โดยได้ 0 คะแนน คะแนนรวมที่แจ้งเป็นของ {3} ชั่วโมง
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0}หลังครบ {1} ชั่วโมงของการแข่งขัน: {2}ในไฟล์ด้วย 0 คะแนน คะแนนรวมที่แจ้งคือของ {3} ชั่วโมงนั้น {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	กติกาไม่ได้บอกว่าต้องแจ้งคะแนนรวมอย่างไรเมื่อ section รวมหลายแบนด์: ในไฟล์เป็นผลรวมคะแนนของแบนด์นี้ ผู้จัดจะใส่ตัวคูณเอง
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	คะแนนของแบนด์นี้ขึ้นอยู่กับ QSO ของแบนด์อื่นด้วย: คะแนนรวมที่แจ้งคือผลรวมของคะแนน
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1}ทำ QSO ในแบนด์นี้ แต่ไม่{2}ในรายชื่อผู้ควบคุมของไฟล์
-hanno	ได้
-è	อยู่
-sono	อยู่
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1}ในรายชื่อ แต่ไม่มี QSO ในแบนด์นี้
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: ทำ QSO ในแบนด์นี้ แต่ไม่อยู่ในรายชื่อผู้ควบคุมของไฟล์
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: ต่างทำ QSO ในแบนด์นี้ แต่ไม่อยู่ในรายชื่อผู้ควบคุมของไฟล์
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: อยู่ในรายชื่อ แต่ไม่มี QSO ในแบนด์นี้
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: ต่างอยู่ในรายชื่อ แต่ไม่มี QSO ในแบนด์นี้
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: ไม่มีฐานข้อมูล {0} เปิด QLog อย่างน้อยหนึ่งครั้งหรือเลือกไฟล์ qlog.db ใน การตั้งค่า › เครือข่าย › QLog
 QLog: non riesco ad aprire {0}: {1}	QLog: เปิด {0} ไม่ได้: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} ไม่ใช่ฐานข้อมูล SQLite ที่อ่านได้ ({1})
@@ -3516,6 +3651,7 @@ Manca su	ยังขาดใน
 Paesi DXCC	ประเทศ DXCC
 Quadrati	กริด
 Percorsi	เส้นทาง
+Mercatore	เมอร์เคเตอร์
 Azimutale dalla stazione	อะซิมัทจากสถานี
 Proiezione	การฉายแผนที่
 Vista iniziale	มุมมองเริ่มต้น
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	หลายผู้ควบคุม
 Singolo operatore	ผู้ควบคุมคนเดียว
 fonia	เสียงพูด
+digitale	ดิจิทัล
 Banda non indicata	ไม่ได้ระบุแบนด์
 Interlock: {0} sta trasmettendo sui {1}	อินเทอร์ล็อก: {0} กำลังส่งบน {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: ไม่อนุญาตเครื่องส่ง TX{0} (เฉพาะ TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: หน
 {0} QSO dal {1} al {2}	{0} QSO ตั้งแต่ {1} ถึง {2}
 il nominativo è diverso ({0} qui, {1} là)	คอลซายน์ต่างกัน (ที่นี่ {0}, ที่นั่น {1})
 i QSO non sono delle stesse ore	QSO ไม่ได้อยู่ในช่วงเวลาเดียวกัน
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	นาฬิกาของพีซีสองเครื่องไม่ตรงกัน (ที่นี่ {0} UTC, ที่นั่น {1} UTC): ตั้งเครื่องที่ผิดให้ถูกต้อง
+la parola segreta della rete qui non è quella giusta	คำลับของเครือข่ายที่นี่ไม่ถูกต้อง
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	สถานีหลักไม่มีคำลับ: พิมพ์ที่นั่นด้วย (การตั้งค่า › เครือข่าย) หรือลบออกจากที่นี่
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	สถานีหลักตัดการเชื่อมต่อโดยไม่บอกเหตุผล (ใช้รุ่นเก่า): ปกติเป็นเพราะคำลับไม่ตรงกัน หรือนาฬิกาของพีซีเครื่องใดเครื่องหนึ่งผิด
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	ต้องมีคำลับของเครือข่าย: อัปเดต YA-CONTEST บนพีซีนี้แล้วขอเข้าร่วม หรือพิมพ์คำลับใน การตั้งค่า › เครือข่าย
+il nome {0} è già usato dalla postazione principale: {1}	ชื่อ {0} ถูกใช้โดยสถานีหลักอยู่แล้ว: {1}
+Contest diverso: il master è su {0}, {1} su {2}	คนละคอนเทสต์: สถานีหลักอยู่ที่ {0}, {1} อยู่ที่ {2}
+Versione del protocollo diversa ({0} invece di {1})	รุ่นโปรโตคอลต่างกัน ({0} แทนที่จะเป็น {1})
+il nome {0} è già usato da un altro PC collegato: {1}	ชื่อ {0} ถูกใช้โดยพีซีอื่นที่เชื่อมต่ออยู่แล้ว: {1}
+Rifiutata la connessione di {0}: {1}	ปฏิเสธการเชื่อมต่อของ {0}: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	ที่สถานีหลักเพิ่งตอบปฏิเสธ: ลองใหม่ในอีกสองสามนาที
+ci sono già altri PC che aspettano di entrare: riprova fra poco	มีพีซีเครื่องอื่นรอเข้าร่วมอยู่แล้ว: ลองใหม่ในอีกสักครู่
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	ที่สถานีหลักไม่มีใครตอบคำขอเข้าร่วม
+sulla postazione principale hanno detto di no	ที่สถานีหลักตอบปฏิเสธ
+la chiave di questo PC non è stata dimostrata	ยังพิสูจน์คีย์ของพีซีนี้ไม่ได้
+{0} ha ricevuto la parola della rete	{0} ได้รับคำลับของเครือข่ายแล้ว
+la postazione principale non ha dimostrato la sua chiave	สถานีหลักไม่ได้พิสูจน์คีย์ของตน
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} มีคีย์ต่างจากครั้งก่อน: ถ้าติดตั้งใหม่หรือใช้รุ่นเก่ากว่า ให้ยืนยัน
+{0} deve accettare questo PC	{0} ต้องยอมรับพีซีนี้
+Chiesto di entrare nella rete di {0}: codice {1}	ขอเข้าร่วมเครือข่ายของ {0} แล้ว: รหัส {1}
 Non attivo	ไม่ทำงาน
 Master in ascolto sulla porta {0}	สถานีหลักกำลังรอรับที่พอร์ต {0}
 Indirizzo del master non impostato	ยังไม่ได้ตั้งแอดเดรสของสถานีหลัก
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	อินเทอร์ล็อก: เข
 Interlock non attivo: master non raggiungibile	อินเทอร์ล็อกไม่ทำงาน: เข้าไม่ถึงสถานีหลัก
 Connessione rifiutata: {0}	การเชื่อมต่อถูกปฏิเสธ: {0}
 hello mancante	ไม่มี hello
-il nome {0} è già usato dalla postazione principale: {1}	ชื่อ {0} ถูกใช้โดยสถานีหลักอยู่แล้ว: {1}
-Contest diverso: il master è su {0}, {1} su {2}	คนละคอนเทสต์: สถานีหลักอยู่ที่ {0}, {1} อยู่ที่ {2}
-Versione del protocollo diversa ({0} invece di {1})	รุ่นโปรโตคอลต่างกัน ({0} แทนที่จะเป็น {1})
-il nome {0} è già usato da un altro PC collegato: {1}	ชื่อ {0} ถูกใช้โดยพีซีอื่นที่เชื่อมต่ออยู่แล้ว: {1}
-Rifiutata la connessione di {0}: {1}	ปฏิเสธการเชื่อมต่อของ {0}: {1}
 {0} collegato{1}	เชื่อมต่อ {0} แล้ว{1}
 {0} scollegato	{0} ตัดการเชื่อมต่อแล้ว
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	เปลี่ยนได้ใน การตั้งค่า › เครือข่าย › ชื่อสถานีงาน (ต้องไม่ซ้ำกันในแต่ละพีซี)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, แต่เป็นรุ่นเก่าที่ไม่แลกเปลี่ยน QTC: อัปเดตเครื่องนั้น
 Connessione al master {0}:{1}...	กำลังเชื่อมต่อสถานีหลัก {0}:{1}...
 Master non raggiungibile: {0}	เข้าไม่ถึงสถานีหลัก: {0}
+Collegamento rifiutato: {0}	การเชื่อมต่อถูกปฏิเสธ: {0}
 {0} fra {1} s	{0} ใน {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	การเชื่อมต่อถูกปฏิเสธ: {0} ลองใหม่
 Riconnessione	เชื่อมต่อใหม่
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	เปลี่ยนครบจำนวนแ�
 {0} libera alle {1}	{0} ว่างเวลา {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	ยังไม่ได้ตั้งค่า Club Log (อีเมล รหัสผ่าน คอลซายน์ คีย์ API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log ปฏิเสธการเข้าถึง: {0} — หยุดส่งแล้ว ตรวจอีเมล รหัสผ่าน คอลซายน์ และคีย์ API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log ไม่รับ QSO กับ {0}: {1} รายการอื่นยังส่งต่อไป
 Non connesso	ไม่ได้เชื่อมต่อ
 Connessione a {0}:{1}...	กำลังเชื่อมต่อ {0}:{1}...
+{0} non risponde	{0} ไม่ตอบ
 Connesso a {0}:{1}	เชื่อมต่อ {0}:{1} แล้ว
 Connessione chiusa dal server	เซิร์ฟเวอร์ปิดการเชื่อมต่อ
+{0} non manda più niente da {1} minuti: mi ricollego	{0} ไม่ส่งอะไรมา {1} นาทีแล้ว: กำลังเชื่อมต่อใหม่
 Errore: {0}	ข้อผิดพลาด: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	สเก็ดเดี๋ยวนี้ | pse sked {FREQ} {MODE} now?\nสเก็ดในอีก 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nจะเรียกคุณ | calling you now {FREQ} {MODE}\nคุณเรียก | ok, you call first\nรอก่อน | QRX 5 min pse\nไม่ได้ยิน | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nขอบคุณ | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	เลือกสถานีในรายชื่อผู้ใช้ก่อน
@@ -4055,7 +4211,9 @@ avvio	เริ่ม
 servizio	ซ่อมบำรุง
 accordo ATU	จูน ATU
 menu impostazioni	เมนูการตั้งค่า
+spegnimento	กำลังปิดเครื่อง
 trama ACOM troppo lunga	เฟรม ACOM ยาวเกินไป
+cambio banda non riuscito{0}	เปลี่ยนแบนด์ไม่สำเร็จ{0}
 riavvio del watchdog	เริ่มใหม่โดย watchdog
 corrente dei finali troppo alta	กระแสทรานซิสเตอร์ขาออกสูงเกินไป
 temperatura troppo alta (si azzera raffreddandosi)	อุณหภูมิสูงเกินไป (หายเองเมื่อเย็นลง)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	กำลังขับอินพุตเ�
 temperatura eccessiva	อุณหภูมิเกิน
 avviso sconosciuto '{0}'	คำเตือนที่ไม่รู้จัก '{0}'
 allarme sconosciuto '{0}'	สัญญาณเตือนที่ไม่รู้จัก '{0}'
-livello di potenza: L, M o H	ระดับกำลัง: L, M หรือ H
-l'Expert non è passato al livello {0}	Expert ไม่ได้เปลี่ยนเป็นระดับ {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert ไม่มีคำสั่งล้างสัญญาณเตือน
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert ไม่ตอบ (ปิดอยู่, พอร์ตหรือสายผิด, เปิด KTerm อยู่?)
 RX somma di controllo errata, scartato	RX เช็กซัมผิด ทิ้งไป
 nessun ACK per il tasto 0x{0}	ไม่มี ACK สำหรับปุ่ม 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert ไม่ตอบอีกแล้ว ({1} คำขอไม่มีคำตอบ)
 banda non gestita dall'Expert: {0}	Expert ไม่รองรับแบนด์: {0}
+cambio banda superato da un altro comando	การเปลี่ยนแบนด์ถูกแทนที่ด้วยคำสั่งอื่น
+cambio banda fermato dalla trasmissione	การเปลี่ยนแบนด์ถูกหยุดเพราะกำลังส่ง
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert ไม่ได้เปลี่ยนเป็น {0} m (แบนด์อาจไม่ได้เปิดใช้หรือ CAT ควบคุมอยู่) {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert ไม่ได้เปลี่ยนเป็น {0} m (แบนด์อาจไม่ได้เปิดใช้หรือ CAT ควบคุมอยู่)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	บน Taurus 1.0K คำสั่งนี้ยังไม่ได้รับการยืนยัน: ใช้แผงหน้าปัดของแอมป์
+solo in ricezione	ใช้ได้เฉพาะขณะรับ
+TUNE solo in STBY	TUNE ได้เฉพาะใน STBY
+l'Expert non risponde: comando non mandato	Expert ไม่ตอบ: ไม่ได้ส่งคำสั่ง
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1} จะไม่ส่งซ้ำ: ดูที่จอของเครื่อง
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert ได้รับการกดปุ่มแล้ว แต่สถานะไม่เปลี่ยน
+l'Expert non ha confermato il tasto	Expert ไม่ยืนยันการกดปุ่ม
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert ไม่ยืนยันการกดปุ่ม จะไม่ส่งซ้ำ: ดูที่จอของเครื่อง
+livello di potenza: L, M o H	ระดับกำลัง: L, M หรือ H
+l'Expert non è passato al livello {0}	Expert ไม่ได้เปลี่ยนเป็นระดับ {0}
+Luce del display: l'Expert non ha confermato il tasto	ไฟจอแสดงผล: Expert ไม่ยืนยันการกดปุ่ม
+serve il cavo USB: per rete non si può accendere	ต้องใช้สาย USB: เปิดเครื่องผ่านเครือข่ายไม่ได้
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K เปิดเครื่องจากโปรแกรมไม่ได้
+la porta è usata anche da un'altra funzione del programma	พอร์ตนี้ถูกใช้โดยฟังก์ชันอื่นของโปรแกรมด้วย
+accensione già in corso	กำลังเปิดเครื่องอยู่แล้ว
+l'Expert risponde già: è acceso	Expert ตอบอยู่แล้ว: เครื่องเปิดอยู่
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	การเปิดเครื่อง: DTR ขึ้น, ลง, RTS ขึ้น {0} ms, DTR ขึ้นโดย RTS ลง
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	ส่งพัลส์แล้ว แต่ Expert ไม่ตอบ: ดูว่าเครื่องเปิดแล้วหรือไม่ โปรแกรมจะไม่ส่งซ้ำเอง
 {0}: apertura	{0}: กำลังเปิด
 {0}: lettura parametri	{0}: กำลังอ่านพารามิเตอร์
 {0}: attivazione ricezione	{0}: กำลังเปิดการรับ
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	เชื่อมต่อ {0} ที่ {1} แล้�
 {0}: scopio in rete non ancora disponibile	{0}: สโคปผ่านเครือข่ายยังใช้ไม่ได้
 scopio di {0} (CI-V {1}h) sul flusso di rete	สโคปของ {0} (CI-V {1}h) บนสตรีมเครือข่าย
 collegamento perso (nessuna risposta da {0} da {1} s)	การเชื่อมต่อหลุด (ไม่มีคำตอบจาก {0} นาน {1} s)
-{0} non risponde	{0} ไม่ตอบ
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; จะลองใหม่ในไม่ช้า
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: ไม่ได้เชื่อมต่อ ทิ้งไป {0} ไบต์
 solo ricezione	รับอย่างเดียว
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	บนวิทยุ�
 sulla radio lo spettro dev'essere acceso	บนวิทยุต้องเปิดสเปกตรัม
 ; servono 115200 baud)	; ต้องใช้ 115200 baud)
 scegli DTR o RTS per il CW	เลือก DTR หรือ RTS สำหรับ CW
+{0} non è aperta	ไม่ได้เปิด {0}
 questa radio o questa versione di Hamlib non inviano CW via CAT	วิทยุนี้หรือ Hamlib รุ่นนี้ส่ง CW ผ่าน CAT ไม่ได้
 scegli DTR o RTS per l'FSK	เลือก DTR หรือ RTS สำหรับ FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	พอร์ตนี้ไม่รองรับสต็อปบิต 1.5: ใช้สต็อปบิต 2
+{0} non esiste: numero di porta sbagliato o cavo scollegato	ไม่มี {0}: หมายเลขพอร์ตผิดหรือสายหลุด
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: อะแดปเตอร์ไม่รับ {1} baud แบบ 5 บิต ({2}) ใช้ FSK บน DTR/RTS หรืออะแดปเตอร์ FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} ถูกโปรแกรมอื่นใช้อยู่หรือไม่มีสิทธิ์ (กลุ่ม dialout บน Linux)
 {0}: apertura non riuscita	{0}: เปิดไม่สำเร็จ
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT บน DTR/RTS ต้องระบุ
 per il PTT via CAT serve la radio	PTT ผ่าน CAT ต้องมีวิทยุ
 PTT su {0} di {1}	PTT บน {0} ของ {1}
 radio non collegata	วิทยุไม่ได้เชื่อมต่อ
-{0} non è aperta	ไม่ได้เปิด {0}
 la radio non ha risposto al comando	วิทยุไม่ตอบคำสั่ง
+il programma non risponde e stava trasmettendo	โปรแกรมไม่ตอบสนองและกำลังส่งอยู่
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	โปรแกรมล่มหรือถูกบังคับปิดขณะกำลังส่ง
+il programma risponde di nuovo	โปรแกรมตอบสนองอีกครั้งแล้ว
+{0}: ricezione	{0}: กลับสู่การรับ
+{0}: rinuncio	{0}: เลิกพยายาม
+la radio non risponde	วิทยุไม่ตอบสนอง
 WinKeyer {0} su {1}	WinKeyer {0} ที่ {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer ไม่ตอบที่ {0} (ตรวจพอร์ต สาย และไฟเลี้ยง; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer ที่ {0} ไม่ตอบการเปิด (host open)
 WinKeyer non pronto	WinKeyer ยังไม่พร้อม
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: ไม่มีสิทธิ์ บน Linux ให้เพิ่มผู้ใช้ในกลุ่ม dialout (sudo usermod -aG dialout $USER) แล้วเข้าสู่ระบบใหม่; หรือโปรแกรมอื่นใช้พอร์ตนี้อยู่
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} ถูกโปรแกรมอื่นใช้อยู่ (โปรแกรมล็อกอื่น, Omni-Rig, WSJT-X, fldigi…): ปิดโปรแกรมนั้นหรือปล่อยพอร์ตให้ YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	ไม่มี {0}: หมายเลขพอร์ตผิดหรือสายหลุด
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: อะแดปเตอร์ไม่รองรับการตั้งค่า ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} ไม่ตอบ (แอดเดรสหรือพอร์ตผิด อุปกรณ์ปิดอยู่ หรือพอร์ต TCP ไม่ทำงาน)
 {0}: collegamento chiuso dall'altra parte	{0}: อีกฝ่ายปิดการเชื่อมต่อ
@@ -4408,6 +4590,7 @@ porta non indicata	ไม่ได้ระบุพอร์ต
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} ถูกฟังก์ชันอื่นของ YA-CONTEST เปิดไว้แล้วที่ {1}: ถ้าจะใช้ที่นี่ด้วยต้องตั้งค่าเหมือนกัน (ตอนนี้ {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: พอร์ตนี้ไม่มีสาย DTR/RTS (เชื่อมต่อผ่านเครือข่าย)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: สาย {1} ใช้สำหรับ {2} อยู่แล้ว ใช้กับ {3} ด้วยไม่ได้
+porta caduta	พอร์ตหลุด
 {0}: scrittura non riuscita ({1})	{0}: เขียนไม่สำเร็จ ({1})
 {0}: lettura non riuscita ({1})	{0}: อ่านไม่สำเร็จ ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	เมื่อใช้พอร์ตใช้ร่วม PTT ของ Hamlib ต้องเป็น RIG หรือ NONE: YA-CONTEST เป็นผู้ควบคุม DTR และ RTS
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: ไม่ได้ดำเน
 rigctld: frequenza non leggibile	rigctld: อ่านความถี่ไม่ได้
 nessuna risposta	ไม่มีคำตอบ
 il controllore non accetta la velocità: rampa non usata	คอนโทรลเลอร์ไม่รับคำสั่งความเร็ว: ไม่ใช้ทางลาดความเร็ว
+{0}: porta persa	{0}: พอร์ตขาดการเชื่อมต่อ
 il controllore GS-232 non risponde	ตัวควบคุม GS-232 ไม่ตอบ
 risposta GS-232 non valida: {0}	คำตอบ GS-232 ไม่ถูกต้อง: {0}
 il controllore SPID non risponde	ตัวควบคุม SPID ไม่ตอบ
 il controllore EasyComm non risponde	ตัวควบคุม EasyComm ไม่ตอบ
 risposta EasyComm non valida: {0}	คำตอบ EasyComm ไม่ถูกต้อง: {0}
+EasyComm I non ha il comando di STOP	EasyComm I ไม่มีคำสั่ง STOP
 il controllore Prosistel segnala un errore{0}	ตัวควบคุม Prosistel แจ้งข้อผิดพลาด{0}
  (codice {0})	 (รหัส {0})
 Prosistel su {0}	Prosistel ที่ {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld ไม่ตอบที่ {0}:{1}
 rotctld ha chiuso il collegamento	rotctld ปิดการเชื่อมต่อ
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	พอร์ต UDP {0} ไม่ว่าง: จะอ่านตำแหน่งโรเตเตอร์ไม่ได้ ({1})
 invio UDP al programma dei rotori non riuscito: {0}	ส่ง UDP ไปยังโปรแกรมโรเตเตอร์ไม่สำเร็จ: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: คำสั่งไม่ได้ส่งออกไปภายใน 2 วินาที
 RX nessuna risposta in {0} ms	RX ไม่มีคำตอบใน {0} ms
 RX (senza terminatore) {0}	RX (ไม่มีตัวจบ) {0}
 RX incompleta	RX ไม่ครบ
 {0}° è fuori dalla corsa	{0}° อยู่นอกระยะหมุน
 {0}° è dentro un settore vietato{1}	{0}° อยู่ในเขตห้าม{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	ถ้าจะไปที่ {0}° สายอากาศต้องผ่านเขตห้าม{1}
+STOP non arrivato: {0}	STOP ไปไม่ถึง: {0}
+il controllore non risponde	ตัวควบคุมไม่ตอบ
+gira ancora dopo lo STOP	ยังหมุนอยู่หลัง STOP
 porta AUX 0…9	พอร์ต AUX 0…9
 valore AUX 0…255	ค่า AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP ควบคุมวิทยุ 1 หรือวิทยุ 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	เฉพาะ TIFF แบบดั้งเดิม (ไม่รองรับ BigTIFF)
 atteso float32	ต้องเป็น float32
 georeferenziazione assente	ไม่มีข้อมูลอ้างอิงพิกัดภูมิศาสตร์
+immagine del terreno incompleta	ภาพภูมิประเทศไม่สมบูรณ์
 compressione non gestita: {0}	ไม่รองรับการบีบอัด: {0}
 DEM: scarico {0}	DEM: กำลังดาวน์โหลด {0}
 DEM pronto	DEM พร้อม
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: ดาวน์โหลดไม่ได้ {0} พื้นที่ จะลองใหม่ในอีกไม่กี่นาที
+scaricamento interrotto	การดาวน์โหลดถูกขัดจังหวะ
+la linea non risponde	เครือข่ายไม่ตอบสนอง
+Sicuro? Cancella {0}	แน่ใจหรือไม่? ลบ {0}
+Svuota ({0})	ล้าง ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	ลบภูมิประเทศ Copernicus ที่ดาวน์โหลดไว้ออกจากดิสก์ ถ้าเปิดการดาวน์โหลดอยู่ พื้นที่ที่จำเป็นจะดาวน์โหลดใหม่
 ON4KST: collegato	ON4KST: เชื่อมต่อแล้ว
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: ตัดการเชื่อมต่อแล้ว ลองใหม่ใน {0} s
 Bande WARC	แบนด์ WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	การเข้าถึงถูกปฏิเสธ
 password errata	รหัสผ่านผิด
 ON4KST: accesso come {0}	ON4KST: เข้าสู่ระบบในชื่อ {0}
 ON4KST: password errata	ON4KST: รหัสผ่านผิด
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	มีโมดูล VHF ที่ใช้การตั้งค่านี้เปิดอยู่แล้ว: ใช้อันนั้น ถ้ามองไม่เห็น ให้หาในหน้าต่างที่เปิดอยู่หรือปิดมัน แล้วลองใหม่
 YA-CONTEST non è avviato	YA-CONTEST ไม่ได้เปิดอยู่
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	โมดูล VHF ทำงานร่วมกับโปรแกรมหลัก: รับล็อก แบนด์ และสถานีที่คุณกำลังหาจากที่นั่น เปิด YA-CONTEST ก่อน (โดยเปิด «การเชื่อมต่อโมดูล VHF» ในการตั้งค่าเครือข่าย) แล้วเปิดโมดูลนี้อีกครั้ง
 Sked (dalla chat ON4KST e a mano)	สเก็ด (จากแชต ON4KST และที่ใส่เอง)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	ติดต่อแล้วในแบนด�
 da collegare	ยังไม่ได้ติดต่อ
  · quadrato nuovo	 · กริดใหม่
 Quadrati nuovi in questa direzione ({0}): {1}	กริดใหม่ในทิศนี้ ({0}): {1}
+Mappa tropo	แผนที่โทรโพ
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	พยากรณ์โทรโพแบบสีจากแบบจำลอง GFS และการค้นหาท่อนำคลื่นไปยังประเทศใกล้เคียง ในหน้าต่างแยก
+Manca il locatore della stazione in YA-CONTEST	ไม่มีโลเคเตอร์ของสถานีใน YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — ข้อมูลไม่พอสำหรับค้นหาท่อนำคลื่น
+Scaricamento dei dati tropo spento nelle impostazioni	ปิดการดาวน์โหลดข้อมูลโทรโพไว้ในการตั้งค่า
+Verifica annullata	ยกเลิกการตรวจแล้ว
+Verifica dei condotti non riuscita: {0}	ตรวจท่อนำคลื่นไม่สำเร็จ: {0}
+Verifica di nuovo	ตรวจอีกครั้ง
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — แผนที่โทรโพ (พยากรณ์ GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	คำนวณท่อนำคลื่นใหม่ ข้อมูลที่ยังใช้ได้จะไม่ดาวน์โหลดซ้ำ
+debole	อ่อน
+discreto	ปานกลาง
+buono	ดี
+forte	แรง
+molto forte	แรงมาก
+condotto probabile	น่าจะมีท่อนำคลื่น
+condotto possibile	อาจมีท่อนำคลื่น
+Cerco i condotti…	กำลังค้นหาท่อนำคลื่น…
+Nessuna verifica dei condotti	ยังไม่ได้ตรวจท่อนำคลื่น
+Gira a {0}°	หมุนไป {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	ตรวจท่อนำคลื่นเมื่อ {0} UTC สำหรับ {1} ชั่วโมงข้างหน้า · GFS รอบ {2} UTC ({3}) · สายอากาศสูง {4} m เหนือระดับน้ำทะเล{5}
+ (suolo del modello)	 (ระดับพื้นดินจากแบบจำลอง)
+ · senza climatologia ITU-R P.453	 · ไม่มีข้อมูลภูมิอากาศ ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	พยากรณ์บนเซลล์กริดขนาดประมาณ 100 km: บอกว่าควรลองทางไหน ไม่รับประกันว่าจะติดต่อได้
 Calcola	คำนวณ
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	ฝนดาวตก: {0} ช่วงสูงสุดคำนวณจากลองจิจูดดวงอาทิตย์; ชั่วโมงและด้านของเรเดียนต์ใช้แบบจำลองอย่างง่าย (เรเดียนต์อยู่เหนือขอบฟ้า ดีที่สุดเมื่อสูงปานกลางและอยู่ด้านข้างของเส้นทาง)
 Corrispondente:	คู่สถานี:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	ดวงจันทร์จาก {0}: az {1}�
 da {0}: az {1}° el {2}°	จาก {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	ดอปเปลอร์ของเสียงสะท้อนของฉัน {0} Hz
 con {0} {1} Hz	กับ {0} {1} Hz
-Mostra	แสดง
 ultimi QSO	QSO ล่าสุด
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	หลังแต่ละ QSO แบนด์ที่สูงกว่าของคอนเทสต์กับสถานีนั้นจะปรากฏที่นี่
 Invia in chat e crea gli sked	ส่งในแชตและสร้างสเก็ด
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	ทิศถัดไป: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} ในแชตหรือบน cluster อีก {1} ที่รู้จัก{2}
  · {0}° di rotazione	 · หมุน {0}°
  · nessun rotore: gira a mano	 · ไม่มีโรเตเตอร์: หมุนเอง
-Gira a {0}°	หมุนไป {0}°
  · tropo {0}	 · โทรโพ {0}
 {0} da collegare · {1} km	ยังไม่ได้ติดต่อ {0} · {1} km
 nessuno adesso · {0} note	ตอนนี้ไม่มี · รู้จัก {0}
@@ -4776,7 +4995,10 @@ Puntamento	การชี้สายอากาศ
 Nel fascio	ในลำคลื่น
 Multibanda	หลายแบนด์
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	รวมสถานีจากฐานข้อมูลโลเคเตอร์ด้วย (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	ดาวน์โหลดแผนที่โทรโพ Hepburn และ F5LEN (ทุก 6 ชั่วโมง เหมือน LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	ดาวน์โหลดข้อมูลโทรโพ: โปรไฟล์ GFS และแผนที่ Hepburn และ F5LEN (อย่างมากทุก 6 ชั่วโมง)
+Pulsante «Mappa tropo» in alto nella finestra	ปุ่ม «แผนที่โทรโพ» ด้านบนของหน้าต่าง
+Aprendo la mappa tropo cerca da solo i condotti	ค้นหาท่อนำคลื่นเองเมื่อเปิดแผนที่โทรโพ
+vuoto = dal terreno scaricato o dal modello	ว่าง = จากภูมิประเทศที่ดาวน์โหลดไว้หรือจากแบบจำลอง
 Hepburn Europa	Hepburn ยุโรป
 Hepburn Europa NO	Hepburn ยุโรปตะวันตกเฉียงเหนือ
 Hepburn Europa E	Hepburn ยุโรปตะวันออก
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	ระยะทางสูงสุด (km)
 Strumenti VHF: previsione tropo	เครื่องมือ VHF: พยากรณ์โทรโพ
 Indice	ดัชนี
+Quota del terreno (m sul mare)	ความสูงของพื้นดิน (m เหนือระดับน้ำทะเล)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	แผนที่เป็นของ William Hepburn (dxinfocentre.com) และ F5LEN (tropo.f5len.org); เอนจินที่อ่านเป็นของ LIVETROPOVHF ของ IC8TEM ถ้าระบุโฟลเดอร์ของ LIVETROPOVHF ที่ติดตั้งไว้และมีแผนที่ล่าสุดอยู่ โมดูลจะใช้แผนที่นั้นโดยไม่ดาวน์โหลดอะไร
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«ของโปรแกรม (GFS)» คือพยากรณ์ของ LIVETROPOVHF เอง คำนวณที่นี่จากโปรไฟล์ของแบบจำลอง GFS: เมื่อเลือกตัวนี้ โมดูลจะดาวน์โหลดข้อมูลรัศมีประมาณ 1000 km รอบกริดใหญ่ของคุณจาก NOMADS (NOAA) ทุกครั้งที่แบบจำลองรันใหม่ (วันละ 4 ครั้ง ใช้เวลาราวหนึ่งนาทีครึ่ง)
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«ของโปรแกรม (GFS)» คือพยากรณ์ของ LIVETROPOVHF เอง ซึ่งคำนวณที่นี่จากโปรไฟล์ของแบบจำลอง GFS ใช้กับแผนที่โทรโพและการค้นหาท่อนำคลื่นด้วย โมดูลดาวน์โหลดโปรไฟล์ในรัศมีประมาณ 1000 km รอบกริด 4 อักขระของคุณจาก NOMADS (NOAA) ทุกครั้งที่แบบจำลองรันใหม่ (วันละ 4 ครั้ง ประมาณหนึ่งนาทีครึ่ง)
 Strumenti VHF: multibanda	เครื่องมือ VHF: หลายแบนด์
 Messaggio di QSY	ข้อความ QSY
 Frequenze di QSY	ความถี่ QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	สเก็ดในอีก (นาที)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	ในข้อความ: {freq} = ความถี่เป็น MHz, {call} = คอลซายน์, {band} = แบนด์
 Strumenti VHF: EME	เครื่องมือ VHF: EME
 Elevazione minima Luna (°)	มุมเงยต่ำสุดของดวงจันทร์ (°)
+probabile	น่าจะมี
+possibile	อาจมี
+dati insufficienti	ข้อมูลไม่พอ
+mancano i profili del modello in quella zona	ไม่มีโปรไฟล์ของแบบจำลองในพื้นที่นั้น
+nessuno strato che faccia da condotto	ไม่มีชั้นอากาศที่ทำหน้าที่เป็นท่อนำคลื่น
+il condotto si ferma troppo presto	ท่อนำคลื่นสิ้นสุดเร็วเกินไป
+il condotto è troppo lontano dalla quota dell'antenna	ท่อนำคลื่นอยู่ห่างจากระดับความสูงของสายอากาศเกินไป
+il condotto copre solo una parte della tratta	ท่อนำคลื่นครอบคลุมเส้นทางเพียงบางส่วน
+antenna fuori dal condotto: il segnale entra a fatica	สายอากาศอยู่นอกท่อนำคลื่น: สัญญาณเข้าได้ยาก
+il corrispondente resta fuori dal condotto	คู่สถานีอยู่นอกท่อนำคลื่น
+vento, mare caldo o temporali possono romperlo	ลม ทะเลอุ่น หรือพายุฝนฟ้าคะนองอาจทำให้ท่อนำคลื่นสลายได้
+strato sottile per questa banda	ชั้นอากาศบางสำหรับแบนด์นี้
+strato stimato senza la climatologia ITU-R P.453	ประมาณชั้นอากาศโดยไม่มีข้อมูลภูมิอากาศ ITU-R P.453
+dati insufficienti: {0}	ข้อมูลไม่พอ: {0}
+nessun condotto a {0} MHz: {1}	ไม่มีท่อนำคลื่นที่ {0} MHz: {1}
+l'antenna è dentro	สายอากาศอยู่ข้างใน
+l'antenna è sotto di {0} m	สายอากาศอยู่ใต้ท่อนำคลื่น {0} m
+l'antenna è sopra di {0} m	สายอากาศอยู่เหนือท่อนำคลื่น {0} m
+condotto {0} fra {1} sul mare · {2} · {3}	ท่อนำคลื่น ({0}) ระหว่าง {1} เหนือระดับน้ำทะเล · {2} · {3}
+Zona della stazione: {0}	พื้นที่ของสถานี: {0}
 risposta troppo grande	การตอบกลับใหญ่เกินไป
 NOMADS: risposta {0}, attendo 30 s	NOMADS: ตอบกลับ {0} รอ 30 วินาที
 NOMADS non risponde	NOMADS ไม่ตอบสนอง
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	ข้อมูลที่ได�
 Previsione propria: interrotta	พยากรณ์ของโปรแกรม: ถูกขัดจังหวะ
 Previsione propria non riuscita: {0}	พยากรณ์ของโปรแกรมไม่สำเร็จ: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	พยากรณ์ของโปรแกรม: GFS รอบ {0} UTC จาก {1}, {2} จุด, คำนวณเมื่อ {3} UTC
+griglia salvata rovinata	กริดที่บันทึกไว้เสียหาย
 Indice tropo: nessun dato	ดัชนีโทรโพ: ไม่มีข้อมูล
 taratura assente	ไม่มีการปรับเทียบ
+{0} {1}: nessuna mappa in elenco	{0} {1}: ไม่มีแผนที่ในรายการ
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: อ่านแล้ว {3} แผนที่
-Indice tropo: {0} mappe scaricate alle {1} UTC	ดัชนีโทรโพ: ดาวน์โหลด {0} แผนที่เมื่อ {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	ดัชนีโทรโพ: ดาวน์โหลด {0} แผนที่เมื่อ {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, เก็บของเดิมไว้ {0} (ดาวน์โหลดไม่ครบ)
 Indice tropo: nessuna mappa letta{0}	ดัชนีโทรโพ: ไม่ได้อ่านแผนที่ใดเลย{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	ดัชนีโทรโพ: {0} แผนที่ (ดาวน์โหลดเมื่อ {1} UTC)
 Indice tropo salvato non leggibile: {0}	อ่านดัชนีโทรโพที่บันทึกไว้ไม่ได้: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	ดัชนีโทรโพ: {0} แผนที่ (ดาวน์โหลดเมื่อ {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	ดัชนีโทรโพ: {0} แผนที่จาก LIVETROPOVHF (ดาวน์โหลดเมื่อ {1} UTC)
 Italia	อิตาลี
 Sardegna	ซาร์ดิเนีย
@@ -4861,8 +5107,6 @@ Libia	ลิเบีย
 nessun dato	ไม่มีข้อมูล
 normale	ปกติ
 miglioramento	ดีขึ้น
-forte	แรง
-molto forte	แรงมาก
 condotto	ท่อนำคลื่น
 cornice non trovata	ไม่พบกรอบ
 estremi lat/lon della regione da inserire	ต้องใส่ขอบเขต lat/lon ของพื้นที่
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	ปิดแพนอะแดปเตอร์
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	แหล่งใน YA-CONTEST เปลี่ยนไป: กำลังเปิดแพนอะแดปเตอร์ใหม่…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST ไม่ตอบคำขอ SDR (โปรแกรมหลักเป็นรุ่นเก่า?)
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	แพนอะแดปเตอร์อยู่ในหน้าต่างแยก (ปิดหน้าต่างนั้นเพื่อนำกลับมาที่นี่)
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	การเชื่อมต่อกับ YA-CONTEST ขาดหาย: กด «เปิดแพนอะแดปเตอร์» เพื่อเปิดที่นี่อีกครั้ง
 Impostazioni del modulo VHF	การตั้งค่าโมดูล VHF
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	สถานีที่พิมพ์ความถี่จะปรากฏบนแพนอะแดปเตอร์ สถานีที่ติดต่อแล้วจะย้ายบนแบนด์แมป เมื่อปิด: ข้อความแชตจะไม่ย้ายอะไร
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, พอร์ต 23000 (แบบ NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	เครื่องบิน: แหล่งอื่น
 Chiave airplanes.live	คีย์ airplanes.live
 Richiesta ogni (s)	ขอข้อมูลทุก (s)
 Calcolo interno	การคำนวณภายใน
+Terreno sul disco	ภูมิประเทศบนดิสก์
 Fattore k	แฟกเตอร์ k
 Corridoio (km)	แนวระเบียง (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	ภูมิประเทศ: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	ใส่ในช่อง (YA-CONTEST)
 Testo AS in chat	ข้อความ AS ลงแชต
 Mostra in AirScout	แสดงใน AirScout
 Scollega ON4KST	ตัดการเชื่อมต่อ ON4KST
+Collegamento con YA-CONTEST ripreso	การเชื่อมต่อกับ YA-CONTEST กลับมาแล้ว
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST ปิดไปแล้ว (หรือไม่ตอบ): โมดูล VHF จะปิด
 ON4KST: scollegato	ON4KST: ตัดการเชื่อมต่อแล้ว
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: ใส่คอลซายน์และรหัสผ่านใน การตั้งค่า
@@ -5150,3 +5397,4 @@ Anno	ปี
 Classe	คลาส
 Stazione bonus	สถานีโบนัส
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	รหัสของเซกชัน ARI 3 อักขระ (เช่น T01)

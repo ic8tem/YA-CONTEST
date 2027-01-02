@@ -38,9 +38,9 @@ Tidak perlu memasang .NET: setiap paket sudah berisi semua yang diperlukan.
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer untuk paket yang sama |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | termasuk Hamlib, dengan DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | termasuk Hamlib, dengan DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 dan lebih baru, 32 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 dan lebih baru | installer untuk paket yang sama |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 dan lebih baru, 64 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 dan lebih baru, 32 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW**. Koneksi internet memakai TLS 1.2: belum diuji di Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 dan lebih baru | installer untuk paket yang sama. Koneksi internet memakai TLS 1.2: belum diuji di Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 dan lebih baru, 64 bit | .NET 6, termasuk Hamlib, **tanpa DeepCW**. Koneksi internet memakai TLS 1.2: belum diuji di Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib dari paket `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib dari paket `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib dari paket `libhamlib4`, **tanpa DeepCW** |
@@ -77,6 +77,9 @@ Isi folder profil:
 | File atau folder | Isi |
 |---|---|
 | `impostazioni.json` | semua pengaturan |
+| `impostazioni.buona.json` | salinan pengaturan yang dibuat saat terakhir kali program berhasil dimulai: dipakai sendiri jika file pengaturan rusak |
+| `impostazioni.illeggibile-DATA.json` | file yang rusak, disisihkan |
+| `edi-scritti.json` | dipakai untuk mengenali file EDI yang diubah secara manual |
 | `log` | log (`.yalog`) dan teks hasil dekode hari itu (`decodifica_AAAAMMGG.txt`) |
 | `dati` | basis data: Master.dta, MASTER.SCP, call history, CALL3, file VHF |
 | `voce` | rekaman huruf dan angka untuk suara rangkaian |
@@ -100,18 +103,20 @@ Isi folder profil:
 
 ### Memperbarui basis data
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** mengunduh `cty.dat` dari country-files.com (AD1C) dan `MASTER.SCP` dari supercheckpartial.com. File disimpan di profil; program langsung membacanya lagi dan membuka ulang kontes, sehingga negara dan poin dihitung ulang. Pesan di bilah bawah memberi tahu apa yang diperbarui. Negara yang sudah Anda koreksi sendiri («… berasal dari…») tetap ada.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** mengunduh `cty.dat` dari country-files.com (AD1C) dan `MASTER.SCP` dari supercheckpartial.com. File disimpan di profil; program langsung membacanya lagi, juga selama kontes: negara dan poin dihitung ulang dan log yang terbuka tetap seperti semula, dan perubahannya masih bisa dibatalkan. Pesan di bilah bawah memberi tahu apa yang diperbarui. Negara yang sudah Anda koreksi sendiri («… berasal dari…») tetap ada.
 
-**Pembaruan program.** Setiap kali mulai (setelah 15 detik) lalu setiap 6 jam, YA-CONTEST memeriksa di GitHub apakah ada versi yang lebih baru. Secara bawaan semuanya dikerjakan sendiri dan **tidak pernah selama kontes**: versi baru diunduh di latar belakang, file diperiksa apakah identik dengan yang dipublikasikan (SHA-256 yang dinyatakan oleh GitHub), pemberitahuan muncul sebagai tulisan di bawah, dan pemasangan dilakukan **saat Anda menutup program**; berikutnya program sudah terbuka dalam versi baru. Jika kontes pada log yang terbuka sedang berlangsung, atau QSO terakhir belum lewat satu jam, tidak ada yang dipasang dan program menunggu penutupan berikutnya. Begitu pula jika Anda sedang mematikan PC. Jika dari folder yang sama ada salinan YA-CONTEST lain yang terbuka, atau modul VHF yang Anda buka sendiri, pembaruan menunggu penutupan berikutnya: dalam hal itu tutup modul sebelum program. Modul yang dibuka oleh program tertutup sendiri. Log, pengaturan, dan profil portabel tetap ada. Pilihan yang sama ada di **Impostazioni › Rete… › Aggiornamento automatico** (Pengaturan › Jaringan… › Pembaruan otomatis), beserta jenis instalasi dan tanggal pemeriksaan terakhir. Cara pembaruannya tergantung cara Anda memasangnya:
+**Pembaruan program.** Setiap kali mulai (setelah 15 detik) lalu setiap 6 jam, YA-CONTEST memeriksa di GitHub apakah ada versi yang lebih baru. Secara bawaan semuanya dikerjakan sendiri dan **tidak pernah selama kontes**: selama lomba program tidak mencari dan tidak mengunduh apa pun, melainkan menunggu sampai selesai (**Controlla adesso** (Periksa sekarang) selalu berfungsi). Setelah itu versi baru diunduh di latar belakang, file diperiksa apakah identik dengan yang dipublikasikan (SHA-256 yang dinyatakan oleh GitHub), pemberitahuan muncul sebagai tulisan di bawah, dan pemasangan dilakukan **saat Anda menutup program**; berikutnya program sudah terbuka dalam versi baru. Jika kontes pada log yang terbuka sedang berlangsung, atau QSO terakhir belum lewat satu jam, tidak ada yang dipasang dan program menunggu penutupan berikutnya. Begitu pula jika Anda sedang mematikan PC. Jika dari folder yang sama ada salinan YA-CONTEST lain yang terbuka, atau modul VHF yang Anda buka sendiri, pembaruan menunggu penutupan berikutnya: dalam hal itu tutup modul sebelum program. Modul yang dibuka oleh program tertutup sendiri. Log, pengaturan, dan profil portabel tetap ada. Pilihan yang sama ada di **Impostazioni › Rete… › Aggiornamento automatico** (Pengaturan › Jaringan… › Pembaruan otomatis), beserta jenis instalasi dan tanggal pemeriksaan terakhir. Cara pembaruannya tergantung cara Anda memasangnya:
 
 | Pemasangan | Cara pembaruan |
 |---|---|
 | Windows dengan setup | Saat ditutup, setup baru berjalan diam-diam (jika Anda memasang untuk semua pengguna, Windows meminta izin administrator). |
-| Linux dengan paket .deb | Dengan apt, seperti bagian sistem lainnya: paket menambahkan sendiri arsip YA-CONTEST yang bertanda tangan, jadi pembaruan datang lewat **Pembaruan Perangkat Lunak** atau dengan `sudo apt update && sudo apt upgrade`; jika sistem memakai pembaruan otomatis (unattended-upgrades), pembaruan juga terpasang sendiri. Selain itu program juga melakukannya: ia mengunduh paket baru dan memasangnya saat ditutup; sistem meminta kata sandi Anda. Jika apt sudah memperbaruinya, tidak ada yang ditanyakan. |
+| Linux dengan paket .deb | Dengan apt, seperti bagian sistem lainnya: paket menambahkan sendiri arsip YA-CONTEST yang bertanda tangan, jadi pembaruan datang lewat **Pembaruan Perangkat Lunak** atau dengan `sudo apt update && sudo apt upgrade`. Pembaruan otomatis sistem (unattended-upgrades) tidak menyentuhnya, sehingga program tidak berubah di tengah kontes. Selain itu program juga melakukannya: ia mengunduh paket baru dan memasangnya saat ditutup; sistem meminta kata sandi Anda. Jika apt sudah memperbaruinya, tidak ada yang ditanyakan. |
 | Linux: `.rpm`, Arch, Slackware | Program mengunduh paket baru dan memasangnya saat ditutup; sistem meminta kata sandi Anda. |
-| Folder portabel (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | Saat ditutup, versi baru menggantikan yang lama: file Anda sendiri (profil, portable.txt, log) tidak disentuh. Jika ada yang tidak beres, versi sebelumnya kembali sendiri. Folder harus dapat ditulisi; jika tidak, halaman rilis dibuka. |
+| Folder portabel (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | Saat ditutup, versi baru menggantikan yang lama: file Anda sendiri (profil, portable.txt, log) tidak disentuh. Jika ada yang tidak beres, versi sebelumnya kembali sendiri. Dengan `.AppImage` dan `YA-CONTEST.app`, versi lama tetap ada di sampingnya, dengan nama yang berakhiran `.vecchio`, sampai versi baru berhasil terbuka: jika versi baru tidak mau berjalan, hapus versi itu dan buang `.vecchio` dari namanya. Folder harus dapat ditulisi; jika tidak, halaman rilis dibuka. |
 
-**Jika pembaruan folder terputus** (listrik, antivirus), pada saat mulai berikutnya YA-CONTEST memasang kembali versi sebelumnya, membuka lagi, dan memberi tahu Anda. Jika program justru tidak mau terbuka, di foldernya ada `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` di Linux dan Mac): klik ganda dan versi sebelumnya kembali. File itu hanya ada selama versi baru belum berhasil terbuka dengan baik.
+**Berapa lama.** Pertukaran file biasanya hanya beberapa detik; di PC yang lambat atau sibuk bisa memakan waktu beberapa menit. Jika sementara itu Anda mengklik ganda YA-CONTEST, program tidak langsung terbuka: ia menunggu sampai selesai lalu terbuka sendiri, satu kali saja.
+
+**Jika pembaruan terputus** (listrik, antivirus), baik dengan folder maupun dengan setup Windows, pada saat mulai berikutnya YA-CONTEST memasang kembali versi sebelumnya, membuka lagi, dan memberi tahu Anda. Jika program justru tidak mau terbuka, di foldernya ada `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` di Linux dan Mac): klik ganda dan versi sebelumnya kembali. File itu hanya ada selama versi baru belum berhasil terbuka dengan baik. Dengan setup, Windows juga memasang kembali versi sebelumnya dengan sendirinya, saat Anda masuk lagi untuk pertama kali; jika dulu dipasang untuk semua pengguna, Windows bisa meminta izin administrator.
 
 > ℹ Catatan: jika jalur folder Windows mengandung huruf beraksen (misalnya pengguna «Nicolò»), sampai versi 0.9.9 pembaruan otomatis tidak terpasang: unduh versi ini secara manual, versi berikutnya datang sendiri.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Atau unduh `ya-contest_<versione>_amd64.deb` dari halaman rilis dan pasang dengan `sudo apt install ./ya-contest_<versione>_amd64.deb`: arsipnya ditambahkan sendiri. Perintahnya `ya-contest` dan `ya-contest-vhf`, dan kedua entri ada di menu aplikasi (Radio Amatir). Untuk menghapus semuanya: `sudo apt purge ya-contest`.
+Atau unduh `ya-contest_<versione>_amd64.deb` dari halaman rilis dan pasang dengan `sudo apt install ./ya-contest_<versione>_amd64.deb`: arsipnya ditambahkan sendiri, pada kali pertama; jika kemudian Anda menghapusnya, arsip itu tidak kembali. Perintahnya `ya-contest` dan `ya-contest-vhf`, dan kedua entri ada di menu aplikasi (Radio Amatir). Untuk menghapus semuanya: `sudo apt purge ya-contest`.
 
-**Basis data bawaan.** Paket sudah berisi `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokator VHF), dan `vhfdb_eme_ghz.txt` (EME dan GHz) di folder `data/db` program: partial check, N+1, dan lokator langsung berfungsi. File dengan nama yang sama di folder `dati` profil menggantikan yang bawaan. Saat pertama kali mulai, lalu setiap 7 hari, program sendiri mengunduh `cty.dat` dan `MASTER.SCP` terbaru (diam-diam; pesan hanya muncul jika ada yang baru). Lokator VHF dari robot IARU tidak diunduh otomatis, karena situsnya tidak mengizinkan program: salinan bawaan tetap dipakai sampai Anda menaruh yang baru di folder `dati`. Jika partial check tidak menemukan basis data apa pun, di panel muncul peringatan beserta solusinya.
+**Basis data bawaan.** Paket sudah berisi `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (lokator VHF), dan `vhfdb_eme_ghz.txt` (EME dan GHz) di folder `data/db` program: partial check, N+1, dan lokator langsung berfungsi. `vhf.csv` dan `MasterVHF.dta` berasal dari basis data kontes VHF Eropa IARU Region 1. File dengan nama yang sama di folder `dati` profil menggantikan yang bawaan. Saat pertama kali mulai, lalu setiap 7 hari, program sendiri mengunduh `cty.dat` dan `MASTER.SCP` terbaru (diam-diam; pesan hanya muncul jika ada yang baru). Lokator VHF dari robot IARU tidak diunduh otomatis, karena situsnya tidak mengizinkan program: salinan bawaan tetap dipakai sampai Anda menaruh yang baru di folder `dati`. Jika partial check tidak menemukan basis data apa pun, di panel muncul peringatan beserta solusinya.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Pengaturan › Basis data › Buka folder basis data…) membuka folder `dati`. Anda bisa menyalin secara manual:
 
@@ -280,7 +285,7 @@ Font antarmuka berlaku sepenuhnya mulai sesi berikutnya; ukuran dan font lebar t
 
 **File › Nuovo contest…** (File › Kontes baru…) membuka daftar kontes. Di kotak **Cerca** (Cari) ketik sebagian nama atau kode Cabrillo. Daftar ini berupa tabel, satu baris per kontes: **Data** (Tanggal, saat kontes berikutnya berlangsung), **Contest** (Kontes), **Cabrillo / titolo EDI** (Cabrillo / judul EDI, nama yang ditulis di file log), **Modi** (Mode), **Bande** (Band), **Ore** (Jam). Klik pada judul kolom mengurutkan, klik lagi membalik; bawaannya urut tanggal, mulai hari ini ke depan, dan pilihan Anda tetap tersimpan. Tanggal dengan huruf biasa adalah tanggal yang sudah diumumkan; **≈** berarti dihitung dari aturan kontes (mis. «akhir pekan penuh kedua bulan Maret»), masih perlu dipastikan; huruf miring untuk kontes yang baru diketahui bulannya («giorno da fissare» (hari belum ditentukan)) dan, di bagian akhir, kontes yang hanya diketahui penyelenggaraan sebelumnya. Jika mouse didiamkan di atas sebuah baris, teks peraturannya muncul. Di kanan dipilih cakupan (**Tutti** (Semua), **HF**, **VHF / UHF / SHF**) dan tanggal (**Tutte le date** (Semua tanggal), **Solo date accertate** (Hanya tanggal yang sudah pasti), **Prossimi 30 giorni** (30 hari ke depan)). Kontes yang khusus untuk stasiun dari negara lain, atau yang dari negara Anda tidak memberi poin, tampil **abu-abu** dengan alasannya di samping nama (mis. «in classifica solo stazioni in Germania» (di klasemen hanya stasiun di Jerman), «da fuori W/VE non si fanno punti» (dari luar W/VE tidak ada poin)); negara diambil dari callsign di **Stazione** (Stasiun). Kontes itu tetap bisa dipilih.
 
-Saat dimulai, program membuka kembali kontes dan log terakhir. Jika kontes dibuka tanpa log tertentu, file-nya adalah `CODICE_AAAA.yalog`.
+Saat dimulai, program membuka kembali kontes dan log terakhir. Jika kontes dibuka tanpa log tertentu, file-nya adalah `CODICE_AAAA.yalog`. Jika log itu tidak ditemukan (flash disk, disk jaringan, atau cloud belum siap), program berhenti dan bertanya: **Riprova** (Coba lagi), **Scegli il log** (Pilih log), atau **Comincia un log nuovo** (Mulai log baru). Jika Anda memulai log baru, log sebelumnya tidak dilupakan: saat muncul lagi, program menawarkannya kepada Anda.
 
 **Kontes bertahap atau per malam.** Jika saat program dibuka tahap pada log yang terbuka sudah selesai dan tahap lain dari kontes yang sama sedang berlangsung, atau dimulai dalam 6 jam, program membuka sendiri log baru dengan data yang sama dan memberi tahu. Log sebelumnya tetap utuh: Anda menemukannya di **File › Apri log…** (File › Buka log…). Hal ini tidak terjadi pada log yang Anda buka sendiri dalam 24 jam terakhir; dalam multi-operator, atau jika tanggalnya tidak pasti, hanya ada pemberitahuan. Dimatikan di **Dati e categoria** (Data dan kategori), pilihan **Contest a tappe** (Kontes bertahap).
 
@@ -299,7 +304,7 @@ Saat Anda membuka kontes:
 
 Log `.yalog` adalah file teks yang hanya ditambah: setiap input, edit, penghapusan, dan QTC adalah satu baris yang langsung ditulis ke disk. Namanya `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, misalnya `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» menjadi «-»): dua log dari kontes yang sama, satu dari rumah dan satu portabel, bisa dibedakan dari namanya. Jika Anda memperbaiki callsign atau lokator saat log terbuka, nama file ikut berubah (tidak pada multi-operator). Baris pertama berisi data dasar log. Log yang dibuat dengan versi sebelumnya mempertahankan namanya dan mendapat data itu saat pertama kali Anda membukanya. Jika PC mati, yang hilang paling banyak hanya QSO yang sedang berlangsung; baris yang tertulis setengah setelah crash dilewati saat dibaca ulang. **File › Apri cartella dei log** (File › Buka folder log) membuka folder tersebut.
 
-**Log yang sama dibuka dua kali.** Jika log sudah terbuka di salinan YA-CONTEST lain, di PC ini atau di PC lain dalam jaringan, di sini ia terbuka **hanya-baca**, dengan strip merah di atas: Anda bisa melihat dan mengekspornya, tetapi tidak bisa mencatat, mengoreksi, atau menghapus. Dengan begitu nomor urut tidak berulang. Untuk menulis dari sini, tutup salinan yang lain dan tekan **Rileggi il log** (Baca ulang log) di strip itu.
+**Log yang sama dibuka dua kali.** Jika log sudah terbuka di salinan YA-CONTEST lain, di PC ini atau di PC lain dalam jaringan, di sini ia terbuka **hanya-baca**, dengan strip merah di atas: Anda bisa melihat dan mengekspornya, tetapi tidak bisa mencatat, mengoreksi, atau menghapus. Dengan begitu nomor urut tidak berulang. Untuk menulis dari sini, tutup salinan yang lain dan tekan **Rileggi il log** (Baca ulang log) di strip itu. Pengaturan yang diubah dari salinan hanya-baca juga tidak disimpan. Jika dua salinan terbuka dengan log yang berbeda, masing-masing hanya menyimpan apa yang Anda ubah di sana.
 
 **Log yang dibuat dengan versi lebih baru.** Mulai 1.0 setiap log memuat keterangan dengan versi YA-CONTEST mana ia dibuat. Jika Anda membuka log dari versi yang lebih baru, misalnya di PC kedua yang belum diperbarui, program lebih dulu membuat salinannya di samping log, `…_versione-1-2-0.copia-data-ora.yalog`, lalu memberi tahu lewat strip kuning di atas beserta jalur salinannya. Anda bisa langsung bekerja: data yang tidak dikenal versi ini tidak terlihat, tetapi tetap ada di log ketika Anda mengoreksi QSO atau QTC. Salinannya hanya satu untuk setiap log dan versi. Jika salinan gagal dibuat, strip menyebutkan alasannya, dan log tetap terbuka. Pemberitahuan hanya muncul bila format log memang berubah, tidak pada setiap versi; dimatikan di **Impostazioni › Rete › Backup** (Pengaturan › Jaringan › Cadangan), kotak **Log di una versione più nuova** (Log dari versi yang lebih baru), tetapi salinan tetap dibuat.
 
@@ -404,7 +409,7 @@ Ketika stasiun itu menjawab Anda, masuklah ke exchange dengan Spasi atau Tab. Ja
 
 **VFO diputar saat S&P** (hanya HF). Jika Anda bergeser dari stasiun yang sudah ditulis tetapi belum dipanggil, callsign dihapus dari kolom, sehingga Anda tidak mencatat satu stasiun pada frekuensi stasiun lain. Ia tetap ada di band map, di tempatnya semula, dengan tanda redup «belum dipanggil». Jika exchange sudah Anda tulis, tidak ada yang disentuh. Dimatikan dengan **Cambio di stazione in S&P** (Ganti stasiun di S&P) (bab 15).
 
-**Kapan QSO masuk ke log.** QSO dicatat ketika pesan yang menutupnya benar-benar mulai dipancarkan. Jika pesan tidak terkirim (radio tidak terhubung, pemancaran tidak diizinkan, Esc sebelum dimulai), kolom tetap terisi dan terbaca «⚠ … tidak dicatat, pesan tidak terkirim»: tekan Enter lagi, atau **Ctrl+Enter** untuk tetap mencatat. Dengan Esc saat pesan sudah di udara, QSO sudah ada di log, dan program memberi tahu. Jika tidak ada yang harus dipancarkan, QSO langsung dicatat.
+**Kapan QSO masuk ke log.** QSO dicatat ketika pesan yang menutupnya benar-benar mulai dipancarkan. Jika pesan tidak terkirim (radio atau port tidak terhubung, PTT belum siap, pemancaran tidak diizinkan, Esc sebelum dimulai), kolom tetap terisi dan terbaca «⚠ … tidak dicatat, pesan tidak terkirim»: tekan Enter lagi, atau **Ctrl+Enter** untuk tetap mencatat. Dengan Esc saat pesan sudah di udara, QSO sudah ada di log, dan program memberi tahu. Jika tidak ada yang harus dipancarkan, QSO langsung dicatat.
 
 Di phone, F5 + F2 adalah dua pesan suara berturut-turut, dengan PTT tetap aktif.
 
@@ -671,7 +676,7 @@ Keyer dipilih di **Impostazioni › Radio, keyer e audio › Manipolazione CW** 
 | none | tanpa keyer |
 | winkeyer | WinKeyer di port yang dipilih; kecepatan, weight, dan waktu PTT (untuk band yang dipakai) berasal dari YA-CONTEST |
 | dtr / rts | jalur DTR atau RTS dari port serial (bisa juga port yang sama dengan CAT, dengan jembatan internal) |
-| audio | nada CW ke input audio radio, yang tetap di USB/AM/FM |
+| audio | nada CW ke input audio radio, yang tetap di USB/AM/FM; pesan yang ditekan berturut-turut masuk antrean |
 | cat | CW dibangkitkan oleh radio lewat CAT, jika Hamlib mendukung |
 
 Dengan DTR/RTS, jika PTT memakai jalur yang sama dengan keyer, PTT terpisah tidak dipakai.
@@ -1018,7 +1023,7 @@ Semuanya diatur di **Impostazioni › Radio, keyer e audio…** (Pengaturan › 
 
 Daftar radio berasal dari pustaka Hamlib yang dimuat (jika tidak, dari `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache di atas, lalu merek lain. Ketik huruf-huruf pertama untuk mencari. Angka di dalam kurung adalah model Hamlib.
 
-Jika radio tidak merespons, program mencoba lagi sendiri. Frekuensi yang terbaca masuk ke strip; mode radio mengubah mode program (pada kontes khusus FT8/FT4, atau dengan WSJT-X aktif, DATA/USB dianggap FT8/FT4). Program mengingat frekuensi terakhir di setiap band dan mode. Jika radio menolak sebuah frekuensi (band yang tidak dimilikinya, batas terlampaui), layar dan log kembali ke frekuensi yang sebenarnya.
+Jika radio tidak merespons, atau kabel USB terlepas, program mencoba lagi sendiri: saat radio kembali, pengaturan tidak perlu dibuka lagi. Frekuensi yang terbaca masuk ke strip; mode radio mengubah mode program (pada kontes khusus FT8/FT4, atau dengan WSJT-X aktif, DATA/USB dianggap FT8/FT4). Program mengingat frekuensi terakhir di setiap band dan mode. Jika radio menolak sebuah frekuensi (band yang tidak dimilikinya, batas terlampaui), layar dan log kembali ke frekuensi yang sebenarnya.
 
 **DATA significa** (DATA berarti). Banyak radio memakai mode DATA (USB-D, LSB-D) baik untuk RTTY maupun untuk pesan suara dari PC. Di **Impostazioni › Radio, keyer e audio…** (Pengaturan › Radio, keyer, dan audio…) pilih apa artinya bagi log: **secondo il contest** (menurut kontes; bawaan), **RTTY**, atau **SSB**. «Menurut kontes» berarti SSB pada kontes dengan phone dan tanpa RTTY maupun digital, RTTY pada yang lain. Dengan SSB radio tetap di DATA.
 
@@ -1098,7 +1103,7 @@ Di **bilah bawah** muncul «Remoto: banda larga» (Jarak jauh: pita lebar) atau 
 
 **Keamanan.**
 - Semua lalu lintas (perintah, audio, spektrum) dienkripsi dengan **AES-256-GCM**; setiap sesi punya kunci baru (pertukaran ECDH P-256 yang diautentikasi dengan kunci pemasangan: orang yang mencuri kunci tidak bisa mendekripsi sesi yang direkam sebelumnya).
-- **Kunci pemasangan** disimpan di pengaturan YA-CONTEST (impostazioni.json) seperti kata sandi radio dan layanan: jangan berikan berkas itu ke orang lain. Untuk mencabut akses: di server «cabut akses» klien itu, di YA-CONTEST «Dimentica» (Lupakan).
+- **Kunci pemasangan** disimpan di pengaturan YA-CONTEST (impostazioni.json dan salinannya `.buona` dan `.illeggibile`) seperti kata sandi radio dan layanan: jangan berikan berkas-berkas itu ke orang lain. Untuk mencabut akses: di server «cabut akses» klien itu, di YA-CONTEST «Dimentica» (Lupakan).
 - Angka dan kunci tidak pernah masuk catatan: di `diagnosi/remoto.log` hanya ada status dan ukuran jalur.
 - **Kode tetap** server praktis tetapi kurang aman dibanding angka sementara: berikan hanya kepada orang tepercaya. Server menangguhkan pemasangan setelah terlalu banyak kode salah.
 - Port server yang terbuka ke internet hanya menerima klien yang sudah dipasangkan; dengan VPN port tidak perlu dibuka.
@@ -1268,11 +1273,13 @@ Tunda dan ekor bisa diubah per band di **Tabella per banda…** (Tabel per band�
 
 **Waktu pemancaran maksimum** (bawaan 120 detik, bab 15): jika sebuah pesan atau PTT yang dikendalikan program berada di udara lebih lama dari itu, pemancaran dihentikan, termasuk CQ otomatis; peringatan datang 10 detik sebelumnya. Hitungan dimulai lagi pada setiap pesan dan setiap karakter yang diketik langsung. Mikrofon dan key yang tersambung ke radio tidak disentuh.
 
+**Penjaga.** Bersama program berjalan proses YA-CONTEST kedua, tanpa jendela. Jika program berhenti mendadak atau ditutup paksa saat memancar, penjaga langsung mengembalikan radio ke penerimaan; jika program macet, ia melakukannya setelah 5 detik. Saat menerima ia tidak melakukan apa-apa, dan ia tertutup bersama program. Dengan port serial dan program yang macet total, ia baru bisa bertindak setelah Anda menutup program dari Task Manager. Dengan IP-TRX-CTRL, server yang mengurusnya.
+
 > ⚠ Perhatian: Perlindungan ini belum diuji dengan radio sungguhan, dan tidak bisa berbuat apa-apa jika radio tidak lagi menanggapi PC: pastikan sakelar radio atau amplifier selalu dalam jangkauan tangan.
 
 ### TUNE
 
-Tombol **TUNE** memancarkan carrier selama detik di **TUNE (secondi)** (TUNE (detik), bawaan 5, dari 1 sampai 60). Tekan TUNE lagi, atau Esc, untuk berhenti.
+Tombol **TUNE** memancarkan carrier selama detik di **TUNE (secondi)** (TUNE (detik), bawaan 5, dari 1 sampai 60). Tekan TUNE lagi, atau Esc, untuk berhenti. Selama sebuah pesan dipancarkan, TUNE tidak mulai; makro CW di DTR/RTS yang ditekan selama TUNE berjalan setelah TUNE selesai.
 
 | Mode | Yang dipancarkan |
 |---|---|
@@ -1296,7 +1303,13 @@ Bagian **Amplificatore** (Amplifier) di jendela radio:
 | Elecraft KPA1500 | COM 38400, atau jaringan |
 | FlexRadio PowerGenius XL | jaringan |
 
-Status tampil di bilah bawah: OPER/STBY/TX, band, daya, SWR, suhu, dan gangguan bila ada (dengan ⚠, dalam warna peringatan). **Klik** pada status: OPER/STBY. **Ctrl+klik**: reset alarm. Dengan **Banda automatica** (Band otomatis), amplifier mengikuti band radio, tidak pernah selama pemancaran.
+Status tampil di bilah bawah: OPER/STBY/TX, band, daya, SWR, suhu, dan gangguan bila ada (dengan ⚠, dalam warna peringatan). **Klik** pada status: OPER/STBY. **Ctrl+klik**: reset alarm. Dengan **Banda automatica** (Band otomatis), amplifier mengikuti band radio, tidak pernah selama pemancaran. Dengan SPE Expert, **klik kanan** membuka panelnya.
+
+**Pannello SPE Expert** (Panel SPE Expert) (Impostazioni › Pannello SPE Expert… (Pengaturan › Panel SPE Expert…)): OPER, STBY, TUNE, antena, input, daya L/M/H, lampu layar, mematikan amplifier, dan alat ukurnya: daya, SWR antena dan SWR sebelum ATU, tegangan, arus, suhu. Saat memancar hanya STBY dan lampu layar yang berlaku; TUNE hanya di STBY. Jika amplifier tidak menunjukkan efek sebuah tombol, program memberi tahu dan tidak mengulanginya: lihat layar amplifier. Pada Taurus 1.0K hanya ada OPER/STBY, lampu layar, dan alat ukur. Panel ini dihilangkan dengan **Pannello SPE Expert** (Panel SPE Expert) di bagian Amplificatore (Amplifier).
+
+**Accendi…** (Nyalakan…) menyalakan Expert dari PC hanya dengan kabel USB, setelah konfirmasi. Tidak lewat jaringan, tidak dengan RS-232, tidak dengan Expert 1K-FA maupun Taurus 1.0K.
+
+> ⚠ Perhatian: Penyalaan dari PC belum pernah diuji pada amplifier sungguhan.
 
 > ⚠ Perhatian: Protokol amplifier diuji dengan simulator yang dibuat berdasarkan dokumen resmi, bukan dengan amplifier sungguhan. Rincian ada di `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Amplifier hanya bekerja pada band yang **diizinkan**: band yang dicakup model, d
 
 Ketika radio pindah ke band yang tidak diizinkan, sesuai **Fuori dalle bande ammesse** (Di luar band yang diizinkan):
 
-- **STBY automatico** (STBY otomatis) (bawaan): amplifier masuk STBY dan pemancaran berjalan tanpanya; tidak ada perintah band ke band itu. Sebelum setiap pemancaran oleh program (CW, RTTY, suara, keyboard CW) program menunggu amplifier mengonfirmasi STBY: jika tidak dikonfirmasi dalam satu detik, program tidak memancar.
+- **STBY automatico** (STBY otomatis) (bawaan): amplifier masuk STBY dan pemancaran berjalan tanpanya; tidak ada perintah band ke band itu. Sebelum setiap pemancaran oleh program (CW, RTTY, suara, keyboard CW) program menunggu amplifier mengonfirmasi STBY: jika tidak dikonfirmasi dalam satu detik, program tidak memancar. Di band yang diizinkan pun program menunggu sampai satu detik agar amplifier mengonfirmasi band: jika tidak dikonfirmasi, amplifier dibuat STBY dan pemancaran dilakukan dengan radio saja.
 - **Blocca la trasmissione del programma** (Blokir pemancaran program): tidak ada PTT sampai Anda kembali ke band yang diizinkan.
 - **Solo avviso** (Hanya peringatan).
 
-Dengan **Rimetti OPER** (Kembalikan OPER) amplifier kembali sendiri ke OPER saat Anda kembali ke band yang diizinkan, tetapi hanya jika STBY dipasang oleh program, tanpa alarm, dan setelah amplifier mengonfirmasi band yang benar. Tidak pernah ada perintah band, STBY, atau OPER selama memancar.
+Dengan **Rimetti OPER** (Kembalikan OPER) amplifier kembali sendiri ke OPER saat Anda kembali ke band yang diizinkan, tetapi hanya jika STBY dipasang oleh program, tanpa alarm, dan setelah amplifier mengonfirmasi band yang benar. Tidak pernah ada perintah band, STBY, atau OPER selama memancar. Pergantian band atau STBY yang diminta saat memancar dikirim begitu kembali ke penerimaan.
 
 Band kontes **tidak pernah memblokir** amplifier: di luar kontes Anda juga bekerja untuk diploma, termasuk WARC dan 60 m. Dengan **Avvisa quando la banda non è del contest aperto** (Peringatkan jika band bukan band kontes yang dibuka) hanya muncul peringatan.
 
@@ -1401,6 +1414,8 @@ Satu sampai empat rotator, di **Pengaturan › Rotator antena…**. Rotator yang
 | Alt+L / Alt+Shift+L | memutar rotator band ini ke arah stasiun di kolom callsign / long path |
 | Ctrl+Shift+B | **menghentikan semua rotator** |
 
+Setelah **STOP** program baru mengatakan «fermo» (berhenti) ketika melihat antena sudah diam. Jika STOP tidak sampai, program mengulanginya selama dua menit dan memberi tahu Anda; jika antena masih berputar setelah tiga kali STOP, putuskan listrik pengendali. EasyComm I tidak punya perintah STOP.
+
 **Sektor terlarang.** Ditulis satu per baris, dalam derajat dan searah jarum jam, dengan nama jika Anda mau: `120-150 tetto del vicino`. Rentang kedua di baris yang sama, atau nama yang memuat dua angka yang dihubungkan tanda hubung (`casa 12-14`), ditolak. Cara lama, tanpa nama dan dengan titik koma (`300-20; 90-110`), masih diterima. Sektor terlihat merah pada mawar kompas dan peta (dihilangkan dari tab **Opsi**), dan tur dengar melewati perhentian yang jatuh di dalamnya. Rotator tidak menuju ke sana dan, jika dikendalikan langsung, memilih jalan yang tidak melintasinya; jika tidak ada, rotator tidak bergerak dan program menyebutkan sektor mana yang menghalangi. Dengan YA-ROT, PstRotator, format N1MM, dan server jarak jauh hanya tujuannya yang diperiksa, karena merekalah yang menentukan jalannya.
 
 **Keamanan.** Jika rotator diperintah tetapi posisinya tidak berubah selama 10 detik, atau berputar lebih dari 120 detik, program menghentikannya dan memberi tahu (**Rotator macet** dan **Putaran terlama**, 0 = pemeriksaan mati). Diperlukan rotator yang melaporkan posisinya.
@@ -1441,7 +1456,7 @@ Yang dilakukan program:
 
 ## 11. Cluster dan spot
 
-Di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Cluster / RBN / skimmer**, pilih sebuah node dari daftar: 58 node publik dengan skimmer CW/RTTY (file `data/clusters.csv`), mula-mula server RBN, lalu node Italia, node Eropa, dan bagian dunia lainnya. Di samping nama tertera jenis skimmer. Atau pilih salah satu dari dua **alamat Anda sendiri** (host:port). Dengan **Connetti all'avvio** (Sambungkan saat mulai) program terhubung dengan callsign Anda; bawaannya mati.
+Di **Impostazioni › Rete…** (Pengaturan › Jaringan…), bagian **Cluster / RBN / skimmer**, pilih sebuah node dari daftar: 58 node publik dengan skimmer CW/RTTY (file `data/clusters.csv`), mula-mula server RBN, lalu node Italia, node Eropa, dan bagian dunia lainnya. Di samping nama tertera jenis skimmer. Atau pilih salah satu dari dua **alamat Anda sendiri** (host:port). Dengan **Connetti all'avvio** (Sambungkan saat mulai) program terhubung dengan callsign Anda; bawaannya mati. Jika cluster tidak mengirim apa-apa lagi selama 15 menit, program menyambung ulang sendiri dan memberitahukannya di bilah bawah.
 
 | Kegiatan | Node yang disarankan |
 |---|---|
@@ -1517,12 +1532,18 @@ Beberapa salinan YA-CONTEST dalam jaringan berbagi log, dengan interlock pemanca
 2. Di satu stasiun kerja: **Collega più postazioni** (Hubungkan beberapa stasiun kerja) aktif, **Questa postazione** (Stasiun kerja ini) = principale (utama).
 3. Di stasiun kerja lain: secondaria (sekunder), dengan **Indirizzo della principale** (Alamat stasiun utama, mis. 192.168.1.10).
 4. **Nome della postazione** (Nama stasiun kerja) berbeda di masing-masing (mis. RUN1, MULT; kosong = nama PC). Jika dua PC bernama sama, yang kedua ditolak dengan pesan yang meminta untuk menggantinya.
-5. **Porta TCP** (Port TCP, bawaan 12070) dan **Parola segreta** (Kata rahasia) yang sama di semuanya.
+5. **Porta TCP** (Port TCP, bawaan 12070) yang sama. **Parola segreta** (Kata rahasia) dibuat sendiri oleh stasiun utama: di stasiun lain tidak perlu ditulis.
 6. **Trasmettitore** (Pemancar): 1 (run) atau 2 (mult / TX2).
+
+**Memasukkan sebuah PC.** Pada kali pertama, stasiun sekunder meminta bergabung: di bagian atas, di kedua PC, muncul kode 6 digit yang sama. Jika cocok, di stasiun utama tekan **Accetta** (Terima). PC itu menerima kata rahasia dan tetap tercatat di antara **PC di fiducia** (PC tepercaya) (**Impostazioni › Rete…** (Pengaturan › Jaringan…)): sesudah itu ia bergabung sendiri. Setelah **Rifiuta** (Tolak) PC itu tidak mendesak: **Chiedi di nuovo** (Minta lagi) mencoba lagi.
+
+Jika sebuah PC tepercaya datang dengan kunci yang berbeda, jaringan berhenti dan bertanya: tekan **È lo stesso PC** (Ini PC yang sama) hanya jika Anda memasangnya ulang atau memasang versi yang lebih lama di sana. **Togli** (Hapus), di stasiun utama, mengeluarkan sebuah PC dan mengganti kata rahasia; yang lain menerima yang baru dengan sendirinya.
+
+PC dengan versi yang lebih lama tidak bisa meminta bergabung: perbarui, atau salin kata rahasia ke sana secara manual (**Mostra** (Tampilkan) atau **Copia** (Salin) di stasiun utama). Perbarui semua PC bersamaan, jangan pernah saat kontes berlangsung.
 
 QSO dan QTC dari setiap stasiun kerja masuk ke log yang lain; begitu pula edit dan penghapusan. Log yang sudah berisi dimulai dengan sinkronisasi pertama. Status koneksi tampil di bilah bawah. Di samping log ada file `.multiop.json` berisi status berbagi. Dalam kontes dengan nomor urut, nomornya **dipesan dari stasiun utama** saat Anda mengirim exchange (di phone saat Anda pindah dari callsign ke exchange): nomor itulah yang masuk ke log dan, selama jaringan berfungsi, dua operator tidak pernah mengirim nomor yang sama. Jika QSO gagal, nomor itu menjadi celah dalam urutan. Jika stasiun utama tidak menjawab, sebuah peringatan memberi tahu bahwa penghitung PC tersebut yang dipakai.
 
-**Log berbeda.** Jika log sebuah stasiun sekunder memakai callsign lain, atau berisi QSO yang terpaut lebih dari 3 jam dari QSO jaringan, tidak ada QSO yang dipertukarkan sampai Anda memilih: **Log nuovo vuoto** (Log baru kosong; terisi dengan QSO jaringan, yang sekarang tetap di arsip), **Unisci** (Gabungkan; kedua log menjadi satu, untuk semua), atau **Annulla** (Batal; stasiun kerja tetap terputus; **Collega** (Hubungkan), di strip atas, mencoba lagi). Log uji coba yang dibuat sesaat sebelum kontes bisa tampak sama: periksa sendiri.
+**Log berbeda.** Jika log sebuah stasiun sekunder memakai callsign lain (walaupun log itu kosong), atau berisi QSO yang terpaut lebih dari 3 jam dari QSO jaringan, tidak ada QSO yang dipertukarkan sampai Anda memilih: **Log nuovo vuoto** (Log baru kosong; terisi dengan QSO jaringan, yang sekarang tetap di arsip), **Unisci** (Gabungkan; kedua log menjadi satu, untuk semua), atau **Annulla** (Batal; stasiun kerja tetap terputus; **Collega** (Hubungkan), di strip atas, mencoba lagi). Log uji coba yang dibuat sesaat sebelum kontes bisa tampak sama: periksa sendiri.
 
 **Jam PC.** Jika jam sebuah stasiun kerja dan jam stasiun utama berselisih lebih dari 2 detik, muncul peringatan. Jam tidak diubah: sinkronkan di sistem operasi.
 
@@ -1539,6 +1560,8 @@ QSO dan QTC dari setiap stasiun kerja masuk ke log yang lain; begitu pula edit d
 Pesan tetap ada selama program terbuka.
 
 ### Jika stasiun utama berhenti
+
+Jika stasiun utama menjawab tetapi tidak menerima PC itu, strip menampilkan «Non collegato» (Tidak terhubung) dan alasannya: kata rahasia, jam, nama sudah dipakai, kontes berbeda. Dalam hal itu **Diventa principale** (Jadi utama) tidak muncul: nanti akan ada dua.
 
 Setelah 5 detik tanpa jawaban, di stasiun sekunder muncul strip di atas «Jaringan putus sejak …». Setiap orang terus mencatat di PC-nya sendiri.
 
@@ -1585,11 +1608,11 @@ Sebelum setiap pemancaran (makro, suara, TUNE, keyboard CW), stasiun kerja memin
 
 Di IAC setiap callsign hanya dipakai oleh pemiliknya. Sebuah grup bisa beroperasi dengan satu log saja, dari PC yang sama atau dari beberapa PC dalam jaringan: setiap operator punya dupe, bonus, poin, dan file EDI sendiri. Dengan callsign seksi (IQ) log tetap satu, dengan para operator di kolom operator.
 
-**Para operator.** Di **Impostazioni › Operatori, ognuno col suo nominativo…** (Pengaturan › Operator, masing-masing dengan callsign sendiri…) tekan **Aggiungi un operatore** (Tambah operator) dan tulis callsign, lokator, watt, nama, e-mail, PClub (kode seksi ARI, 3 karakter) dan, bila perlu, subkategori. Lokator dan watt yang kosong sama dengan milik pemilik log. Di bagian atas ada aturan yang perlu diketahui sebelum mulai. Jika Anda mengoreksi sebuah callsign, callsign itu juga berubah di QSO yang sudah dibuatnya, di sini dan di stasiun kerja lain. Log baru dimulai oleh pemiliknya.
+**Para operator.** Di **Impostazioni › Operatori, ognuno col suo nominativo…** (Pengaturan › Operator, masing-masing dengan callsign sendiri…) tekan **Aggiungi un operatore** (Tambah operator) dan tulis callsign, lokator, watt, nama, e-mail, PClub (kode seksi ARI, 3 karakter) dan, bila perlu, subkategori. Lokator dan watt yang kosong sama dengan milik pemilik log. Di bagian atas ada aturan yang perlu diketahui sebelum mulai. Jika Anda mengoreksi sebuah callsign, termasuk callsign pemilik log, callsign itu berubah di QSO yang sudah dibuat dan di entri yang belum selesai, di sini dan di stasiun kerja lain yang terhubung; yang sedang beroperasi di sana dengan callsign itu mendapat callsign yang benar. Log baru dimulai oleh pemiliknya.
 
 **Berganti operator.** Klik pada callsign di samping **Operatore:** (Operator:), di bawah kolom, lalu pilih siapa yang beroperasi sekarang; atau tulis **OPON** dan Enter. Sejak itu callsign, lokator, dan daya miliknyalah yang dipakai di pesan, QSO, dan skor. Di log, kolom **Operatore** (Operator) menyebutkan milik siapa setiap QSO. Saat log dibuka lagi, program melanjutkan dengan operator yang terakhir beroperasi.
 
-**Beberapa PC dalam jaringan.** Setiap QSO tetap milik yang membuatnya. Tetapi **data operator tidak dikirim lewat jaringan**: callsign, lokator, dan lainnya harus ditulis di setiap PC. Jika datang QSO dari operator yang tidak ada di sana, di baris **Operatore** (Operator) muncul **⚠ NOMINATIVO: da completare** (⚠ CALLSIGN: perlu dilengkapi): klik, periksa callsign dan lokator, lalu **OK**. QSO-nya tidak dihitung untuk yang lain; selama lokatornya kosong, km dihitung dari lokator pemilik log. Jika di tempat callsign ada «?», tulis siapa yang membuat QSO itu.
+**Beberapa PC dalam jaringan.** Setiap QSO tetap milik yang membuatnya. Tetapi **data operator tidak dikirim lewat jaringan**: callsign, lokator, dan lainnya harus ditulis di setiap PC. Yang dikirim hanya koreksi sebuah callsign, ke PC yang terhubung saat itu: di PC yang sedang terputus, koreksilah juga di sana. Jika datang QSO dari operator yang tidak ada di sana, di baris **Operatore** (Operator) muncul **⚠ NOMINATIVO: da completare** (⚠ CALLSIGN: perlu dilengkapi): klik, periksa callsign dan lokator, lalu **OK**. QSO-nya tidak dihitung untuk yang lain; selama lokatornya kosong, km dihitung dari lokator pemilik log. Jika di tempat callsign ada «?», tulis siapa yang membuat QSO itu.
 
 **Copia dal log precedente** (Salin dari log sebelumnya). Menyiapkan sebuah daftar, **tidak mencatat QSO**: peraturan menghendaki setiap operator benar-benar membuat QSO-nya sendiri.
 
@@ -1597,7 +1620,7 @@ Di IAC setiap callsign hanya dipakai oleh pemiliknya. Sebuah grup bisa beroperas
 - Satu klik pada sebuah stasiun, atau **Alt+D** untuk yang pertama, menaruh callsign dan lokator di kolom, untuk dikonfirmasi. Frekuensi tidak berubah dan tidak ada yang dipancarkan.
 - Panggil stasiun itu dan buat QSO-nya: QSO masuk ke log dengan Enter, dengan laporan dan jamnya sendiri. Lalu stasiun itu hilang dari daftar.
 
-**Satu EDI per operator dan per band.** **File › Prepara i log EDI per l'invio…** (File › Siapkan log EDI untuk dikirim…) menulis semuanya sekaligus; dengan **File di:** (File milik:) Anda memilih pemeriksaan milik siapa yang ditampilkan. Setiap orang mengirim miliknya sendiri. Subkategori (NEWBIE, PORTATILE) masuk ke catatan file. Jika Anda mengimpor file EDI, Cabrillo, atau ADIF milik operator yang tidak ada di log, ia masuk ke grup beserta QSO-nya; untuk Cabrillo dan ADIF program bertanya dulu (**Aggiungi e importa** (Tambahkan dan impor)). Lalu periksa datanya di daftar operator.
+**Satu EDI per operator dan per band.** **File › Prepara i log EDI per l'invio…** (File › Siapkan log EDI untuk dikirim…) menulis semuanya sekaligus; dengan **File di:** (File milik:) Anda memilih pemeriksaan milik siapa yang ditampilkan. Setiap orang mengirim miliknya sendiri. Subkategori (NEWBIE, PORTATILE) masuk ke catatan file. Jika Anda mengimpor file EDI, Cabrillo, atau ADIF milik operator yang tidak ada di log, ia masuk ke grup beserta QSO-nya; ringkasan sebelum impor memberitahukannya. Lalu periksa datanya di daftar operator.
 
 **Apa yang keluar, dan dengan callsign mana.** Sebuah QSO hanya keluar dengan callsign yang membuatnya. Bila layanannya hanya memegang satu callsign, QSO lainnya tidak ikut dan sebuah pemberitahuan menyebutkan jumlahnya.
 
@@ -1639,7 +1662,7 @@ Semuanya di **Impostazioni › Rete…** (Pengaturan › Jaringan…); dengan OK
 
 > ⚠ Perhatian: Jangan kirim jalur ke port yang sama tempat YA-CONTEST menerima dari WSJT-X: dua program di mesin yang sama tidak bisa mendengarkan port yang sama (kecuali dengan multicast). QSO milik YA-CONTEST sendiri yang kembali tetap diabaikan.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (bawaan mati, port 2237): hasil dekode tampil di Teks diterima, QSO yang dicatat WSJT-X masuk sendiri ke log («Registrato da …» = Dicatat oleh …), dengan lokator hasil dekode jika exchange tidak memuatnya; QSO yang sama yang datang dua kali dibuang. Mode mengikuti WSJT-X hanya jika radio di DATA atau jika tidak ada CAT; di CW, SSB, dan FM tetap memakai mode radio. Pada kontes tanpa phone, mode juga mengikuti WSJT-X di SSB. Tanpa CAT, band ditentukan WSJT-X: 28,074 MHz adalah 10 meter, atau 144 MHz jika di **Tabella per banda…** (Tabel per band…) ada transverter itu dan kontesnya hanya VHF. Jika kontes tidak mengizinkan mode itu, QSO tidak masuk ke log: ia tetap di log WSJT-X, dan sebuah pesan memberi tahu. Jika port sudah dipakai program lain (JTAlert, GridTracker, logger lain) gunakan **Indirizzo multicast** (Alamat multicast) 224.0.0.1, yang sama juga di WSJT-X (Settings › Reporting › UDP Server): dengan begitu semua bisa menerima.
+**WSJT-X / JTDX / MSHV / NBMODES** (bawaan mati, port 2237): hasil dekode tampil di Teks diterima, QSO yang dicatat WSJT-X masuk sendiri ke log («Registrato da …» = Dicatat oleh …), dengan lokator hasil dekode jika exchange tidak memuatnya; QSO yang sama yang datang dua kali dibuang. Mode mengikuti WSJT-X hanya jika radio di DATA atau jika tidak ada CAT; di CW, SSB, dan FM tetap memakai mode radio. Pada kontes tanpa phone, mode juga mengikuti WSJT-X di SSB. Tanpa CAT, band ditentukan WSJT-X: 28,074 MHz adalah 10 meter, atau 144 MHz jika di **Tabella per banda…** (Tabel per band…) ada transverter itu dan kontesnya hanya VHF. Jika kontes tidak mengizinkan mode itu, QSO tidak masuk ke log: ia tetap di log WSJT-X, dan sebuah pesan memberi tahu. Jika port sudah dipakai program lain (JTAlert, GridTracker, logger lain) gunakan **Indirizzo multicast** (Alamat multicast) 224.0.0.1, yang sama juga di WSJT-X (Settings › Reporting › UDP Server): dengan begitu semua bisa menerima. Hanya program yang berjalan di PC ini yang dihitung; jika WSJT-X Anda ada di komputer lain, aktifkan **Da un altro PC** (Dari PC lain).
 
 ### Skor online
 
@@ -1680,13 +1703,13 @@ Beberapa kontes memiliki nama berbeda dari satu server ke server lain, dan YA-CO
 
 ### Cadangan
 
-**Cartella di copia (anche cloud)** (Folder salinan (juga cloud)): misalnya folder OneDrive atau Dropbox, atau flash disk. Log disalin setiap 10 QSO dan setiap 10 menit ke file baru, `… .copia-data-ora.yalog`; yang disimpan 5 salinan terakhir dari setiap log.
+**Cartella di copia (anche cloud)** (Folder salinan (juga cloud)): misalnya folder OneDrive atau Dropbox, atau flash disk. Tulis foldernya atau pilih dengan **Sfoglia…** (Telusuri…). Log disalin setiap 10 QSO dan setiap 10 menit ke file baru, `… .copia-data-ora.yalog`; yang disimpan 5 salinan terakhir dari setiap log.
 
 Jika folder itu belum ada, saat Anda membuka kontes baru sebuah strip kuning di atas mengusulkannya: **Scegli la cartella…** (Pilih folder…), **Non chiedermelo più** (Jangan tanyakan lagi), atau **Chiudi** (Tutup) (kotak **Senza cartella** (Tanpa folder)). Jika penyalinan tidak lagi berhasil, misalnya karena flash disk terlepas, strip memberi tahu beserta alasannya sampai berjalan lagi; log yang terbuka tidak disentuh.
 
 ### Club Log
 
-Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru dicatat dikirim ke clublog.org pada kontes **DXpedition**; dengan **Anche nei contest** (Juga di kontes) pada semua kontes. Tanpa jaringan, QSO tetap di antrean dan dikirim saat jaringan kembali. Diperlukan **E-mail**, **Password** (sebaiknya «Application Password» Club Log), **Nominativo del log** (Callsign log; kosong = callsign kontes yang terbuka), dan **Chiave API** (Kunci API), yang diberikan Club Log atas permintaan ke helpdesk-nya.
+Dengan **Invia i QSO a Club Log** (Kirim QSO ke Club Log), setiap QSO yang baru dicatat dikirim ke clublog.org pada kontes **DXpedition**; dengan **Anche nei contest** (Juga di kontes) pada semua kontes. Tanpa jaringan, QSO tetap di antrean dan dikirim saat jaringan kembali. Jika Club Log menolak sebuah QSO, bilah bawah menyebutkan yang mana dan alasannya, dan yang lain tetap dikirim. Diperlukan **E-mail**, **Password** (sebaiknya «Application Password» Club Log), **Nominativo del log** (Callsign log; kosong = callsign kontes yang terbuka), dan **Chiave API** (Kunci API), yang diberikan Club Log atas permintaan ke helpdesk-nya.
 
 **File › Invia tutto il log a Club Log** (File › Kirim seluruh log ke Club Log) mengirim seluruh log dalam satu file: untuk pengiriman pertama atau setelah lama tanpa jaringan. Dalam grup di IAC hanya QSO satu callsign yang dikirim (bab 12).
 
@@ -1736,9 +1759,9 @@ Kekhususan Cabrillo, sesuai peraturan:
 - kolom pemancar untuk WRTC, untuk multi-two, dan untuk multi-single yang mengizinkan stasiun mult;
 - CQ WW RTTY: «DX» untuk stasiun di luar AS dan Kanada; IOTA: CATEGORY-DXPEDITION.
 
-**Impor.** **File › Importa › Log Cabrillo, ADIF o EDI…** (File › Impor › Log Cabrillo, ADIF, atau EDI…) menambahkan QSO ke kontes yang terbuka, melewati yang sudah ada (callsign, band, mode, dan menit yang sama; jika di file ada dua pada menit yang sama dan di log hanya satu, yang satunya tetap masuk). Dalam kontes WAE, dari Cabrillo (termasuk yang dari N1MM) ikut masuk juga **QTC**, baik yang diterima maupun yang dikirim, tanpa menggandakan yang sudah ada. **File › Importa › Definizione di contest N1MM (.udc)…** (File › Impor › Definisi kontes N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya.
+**Impor.** **File › Importa › Log Cabrillo, ADIF o EDI…** (File › Impor › Log Cabrillo, ADIF, atau EDI…) lebih dulu menampilkan ringkasan semua file yang dipilih: callsign, tanggal, QSO baru dan yang sudah ada di log, serta peringatan (kontes lain, callsign lain, di luar jam kontes). Dengan **Importa** (Impor) program membuat salinan log di samping aslinya lalu menambahkan QSO, melewati yang sudah ada (callsign, band, mode, dan menit yang sama; jika di file ada dua pada menit yang sama dan di log hanya satu, yang satunya tetap masuk). Dalam kontes WAE, dari Cabrillo (termasuk yang dari N1MM) ikut masuk juga **QTC**, baik yang diterima maupun yang dikirim, tanpa menggandakan yang sudah ada. **File › Importa › Definizione di contest N1MM (.udc)…** (File › Impor › Definisi kontes N1MM (.udc)…) menambahkan sebuah kontes (disimpan di `contest` di profil): periksa poin dan multiplier, karena UDC tidak menjelaskan semuanya. **Modifica › Annulla ultima modifica al log** (Edit › Batalkan perubahan terakhir pada log) menghapus semuanya sekaligus, termasuk QTC, juga di stasiun kerja lain.
 
-**Mengimpor file EDI.** Lebih dulu muncul pratinjau: berapa QSO yang baru, berapa yang sudah ada di log (stasiun dan band yang sama dalam 10 menit; bila mode diperhitungkan untuk dupe, CW dan phone adalah dua QSO), dan peringatan jika file itu dari kontes lain atau callsign lain. Baris `ERROR` tidak ikut. QSO hanya masuk dengan tombol **Unisci** (Gabungkan), dan **Modifica › Annulla ultima modifica al log** (Edit › Batalkan perubahan terakhir pada log) menghapus semuanya sekaligus.
+**Mengimpor file EDI.** Dalam ringkasan, sebuah QSO dianggap sudah ada di log jika stasiun dan band-nya sama dalam 10 menit (bila mode diperhitungkan untuk dupe, CW dan phone adalah dua QSO). Baris `ERROR` tidak ikut.
 
 Pengiriman log ke penyelenggara dilakukan lewat situsnya atau lewat e-mail, dengan file Cabrillo (atau EDI) yang diekspor.
 
@@ -1759,7 +1782,7 @@ Pengiriman log ke penyelenggara dilakukan lewat situsnya atau lewat e-mail, deng
 
 ### Menyiapkan log EDI untuk dikirim
 
-**File › Prepara i log EDI per l'invio…** (File › Siapkan log EDI untuk dikirim…) langsung menulis satu file EDI untuk setiap band yang dikerjakan di `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (pada versi portabel di `profilo/EDI`; dengan **Cambia cartella…** (Ganti folder…) Anda memilih folder lain), ditambah laporan `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, dan memeriksanya seperti yang dilakukan robot pemeriksa (robot IARU/ARI, VHFcc, laporan UBN). Di atas ringkasan per band: QSO, dupe, poin, skor, ODX, seksi, dan kategori. Di bawahnya temuan, band demi band dan kesalahan lebih dulu: lokator yang hilang, tidak valid, atau 4 karakter; lokator yang berbeda dari yang ada di basis data (call history, MasterVHF, CALL3, vhf.csv: keduanya ditampilkan) atau dari yang diberikan stasiun yang sama di band lain; lokator sama dengan milik Anda; frekuensi di luar band file; dupe yang tidak ditandai; QSO di luar tanggal atau lebih lama dari durasi kontes; RST dan nomor urut yang hilang, bukan angka, berulang, atau berlubang; kode mode yang tidak cocok dengan RST; callsign tidak valid; header tidak lengkap (PCall, PWWLo, PSect, PBand, RName, e-mail di RHBBS, operator untuk multi-operator, TName); poin, total, dan ODX dihitung ulang; jarak yang tidak biasa di gelombang mikro. Di Eropa lokator tidak diubah selama kontes: QSO yang dikirim dengan lokator lain, atau file band berbeda dengan PWWLo berbeda, adalah kesalahan. Klik pada temuan memilih QSO di log (klik ganda di log untuk memperbaikinya); lalu **Ricontrolla e riscrivi** (Periksa ulang dan tulis ulang). Jika seksi peraturan belum dipilih, jendela memberitahukannya dan **Dati e categoria…** (Data dan kategori…) memungkinkan Anda memilihnya. **Apri cartella** (Buka folder) menampilkan file yang siap diunggah ke situs kontes.
+**File › Prepara i log EDI per l'invio…** (File › Siapkan log EDI untuk dikirim…) langsung menulis satu file EDI untuk setiap band yang dikerjakan di `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (pada versi portabel di `profilo/EDI`; dengan **Cambia cartella…** (Ganti folder…) Anda memilih folder lain), ditambah laporan `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, dan memeriksanya seperti yang dilakukan robot pemeriksa (robot IARU/ARI, VHFcc, laporan UBN). Di atas ringkasan per band: QSO, dupe, poin, skor, ODX, seksi, dan kategori. Di bawahnya temuan, band demi band dan kesalahan lebih dulu: lokator yang hilang, tidak valid, atau 4 karakter; lokator yang berbeda dari yang ada di basis data (call history, MasterVHF, CALL3, vhf.csv: keduanya ditampilkan) atau dari yang diberikan stasiun yang sama di band lain; lokator sama dengan milik Anda; frekuensi di luar band file; dupe yang tidak ditandai; QSO di luar tanggal atau lebih lama dari durasi kontes; RST dan nomor urut yang hilang, bukan angka, berulang, atau berlubang; kode mode yang tidak cocok dengan RST; callsign tidak valid; header tidak lengkap (PCall, PWWLo, PSect, PBand, RName, e-mail di RHBBS, operator untuk multi-operator, TName); poin, total, dan ODX dihitung ulang; jarak yang tidak biasa di gelombang mikro. Di Eropa lokator tidak diubah selama kontes: QSO yang dikirim dengan lokator lain, atau file band berbeda dengan PWWLo berbeda, adalah kesalahan. Klik pada temuan memilih QSO di log (klik ganda di log untuk memperbaikinya); lalu **Ricontrolla e riscrivi** (Periksa ulang dan tulis ulang). Jika seksi peraturan belum dipilih, jendela memberitahukannya dan **Dati e categoria…** (Data dan kategori…) memungkinkan Anda memilihnya. **Apri cartella** (Buka folder) menampilkan file yang siap diunggah ke situs kontes. Jika Anda mengubah sebuah file EDI secara manual, program tidak menulisnya ulang sendiri: ia menanyakan **Tieni il mio** (Pertahankan milik saya) atau **Riscrivi** (Tulis ulang). File yang dipertahankan dibiarkan apa adanya walaupun nanti Anda mengoreksi log; **Ricontrolla e riscrivi** (Periksa ulang dan tulis ulang) bertanya lagi.
 
 **Ke mana dikirim.** Di bagian atas ada alamat tujuan pengiriman log, tenggat, dan catatan dari peraturan, dengan **Apri** (Buka) untuk menuju situs atau program e-mail. Program tidak mengirim apa pun sendiri. Jika band-band punya tenggat pada hari yang berbeda, kolom **Entro il** (Paling lambat), di samping setiap band, menyebutkan tanggalnya; di bagian atas dan di pengingat saat mulai tercantum yang paling dekat. Dalam grup di IAC ada satu file untuk setiap operator dan setiap band (bab 12).
 
@@ -1964,7 +1987,7 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 
 **Schermo** (Layar): **Disegno software** (Gambar perangkat lunak) untuk jendela hitam, berkedip, atau macet dengan driver video lama; berlaku mulai sesi berikutnya.
 
-**Amplificatore** (Amplifier): Modello (Model), Porta COM dell'ampli (Port COM amplifier), Velocità (Kecepatan; 0 = standar model), Indirizzo IP (Alamat IP; amplifier jaringan; kosong = port COM), Porta di rete (Port jaringan; 0 = standar), Banda automatica (Band otomatis; bawaan aktif).
+**Amplificatore** (Amplifier): Modello (Model), Porta COM dell'ampli (Port COM amplifier), Velocità (Kecepatan; 0 = standar model), Indirizzo IP (Alamat IP; amplifier jaringan; kosong = port COM), Porta di rete (Port jaringan; 0 = standar), Banda automatica (Band otomatis; bawaan aktif), Pannello SPE Expert (Panel SPE Expert; bawaan aktif).
 
 **SO2R (dispositivo OTRSP)** (SO2R, perangkat OTRSP): Dispositivo (Perangkat; bawaan tidak ada), Porta COM del dispositivo (Port COM perangkat), Velocità (Kecepatan; 9600), Cuffie (Headphone; bawaan hanya radio yang difokus), Banda al dispositivo (Band ke perangkat; mati) dan tombol **Prova manuale…** (Uji manual…). Rincian di bab 10, «SO2R: perangkat OTRSP».
 
@@ -1976,14 +1999,14 @@ Dengan OK kontes dibuka ulang dan poin dihitung ulang.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (daftar atau alamat Anda), Indirizzo tuo n. 1 e n. 2 (Alamat Anda no. 1 dan no. 2), Connetti all'avvio (Sambungkan saat mulai) |
 | Band map | urutan, ruang kosong dengan warna dan jaraknya; Tieni gli spot scritti da persone (Simpan spot yang ditulis orang; 30 menit) dan Tieni gli spot automatici (Simpan spot otomatis; 30 menit), dari 5 sampai 240; jarak CQ dari 50 MHz ke atas, dari suara lemah (3000 Hz) dan dari suara sangat kuat (10000 Hz); Frequenza di chiamata (Frekuensi panggilan; peringatan, aktif); Distanza per «Nascondi oltre… km» (Jarak untuk «Sembunyikan di atas… km»; 800) (bab 11) |
-| Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM), Destinazione (Tujuan) dan RadioInfo subito oltre (Hz) (RadioInfo segera di atas (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
+| Altri programmi (Program lain) | Messaggi UDP come N1MM (Pesan UDP seperti N1MM), Destinazione (Tujuan) dan RadioInfo subito oltre (Hz) (RadioInfo segera di atas (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (Dari PC lain; mati), Porta UDP (Port UDP), Indirizzo multicast (Alamat multicast) |
 | Punteggio online (Skor online) | Questo contest (Kontes ini), Tutti i contest (Semua kontes), Ogni (minuti) (Setiap (menit)), contestonlinescore.com dengan Nominativo e Password COSB (Callsign dan Kata sandi COSB), contestscope.com, contest.run dengan Utente e Password (Pengguna dan Kata sandi), Altri server (Server lain) dengan Utente e Password, Ultimo invio (Pengiriman terakhir) dan Invia ora (Kirim sekarang) |
 | Aggiornamento automatico (Pembaruan otomatis) | Cerca da solo le versioni nuove (Cari versi baru secara otomatis); Versione nuova (Versi baru: unduh dan pasang saat saya menutup program); Questa installazione (Instalasi ini): jenis, pemeriksaan terakhir, dan bila ada, perintah untuk dijalankan manual (bab 2) |
 | Backup (Cadangan) | Cartella di copia (Folder salinan); Senza cartella (Tanpa folder: usulkan saat saya membuka kontes baru); Log di una versione più nuova (Log dari versi yang lebih baru; pemberitahuan, aktif) |
 | Club Log | Invia i QSO (Kirim QSO), Anche nei contest (Juga di kontes), E-mail, Password, Nominativo del log (Callsign log), Chiave API (Kunci API) |
 | QRZ.com | Cerca i nominativi (Cari callsign), Utente (Pengguna), Password, Invia i QSO al logbook (Kirim QSO ke logbook), Anche nei contest (Juga di kontes), Chiave API del logbook (Kunci API logbook) |
 | QLog | Invia i QSO a QLog (Kirim QSO ke QLog), Metodo (Metode: Database atau UDP), File qlog.db (Berkas qlog.db) dan Sfoglia (Telusuri), Copia di sicurezza (Salinan cadangan), Schemi più recenti (Skema yang lebih baru), Indirizzo UDP di QLog (Alamat UDP QLog), Prova (Uji) |
-| Multi-operatore (Multi-operator) | Collega più postazioni (Hubungkan beberapa stasiun kerja), Questa postazione (Stasiun kerja ini), Nome (Nama), Indirizzo della principale (Alamat stasiun utama), Porta TCP (Port TCP), Parola segreta (Kata rahasia), Regole di trasmissione (Aturan pemancaran), Trasmettitore (Pemancar); Rete caduta (Jaringan putus: strip di atas, aktif); TX VIETATO (TX DILARANG: panel merah di atas log, aktif); CQ automatico e QSO degli altri (CQ otomatis dan QSO stasiun lain; aktif) |
+| Multi-operatore (Multi-operator) | Collega più postazioni (Hubungkan beberapa stasiun kerja), Questa postazione (Stasiun kerja ini), Nome (Nama), Indirizzo della principale (Alamat stasiun utama), Porta TCP (Port TCP), Parola segreta (Kata rahasia), PC di fiducia (PC tepercaya), Regole di trasmissione (Aturan pemancaran), Trasmettitore (Pemancar); Rete caduta (Jaringan putus: strip di atas, aktif); TX VIETATO (TX DILARANG: panel merah di atas log, aktif); CQ automatico e QSO degli altri (CQ otomatis dan QSO stasiun lain; aktif) |
 
 Maknanya ada di bab 11, 12, dan 13.
 
@@ -2019,7 +2042,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | Alt+F9 / Alt+F10 | kecepatan CW −2 / +2 WPM |
 | Ctrl+T | tune (hanya di CW) |
 | Ctrl+Home / Ctrl+End | QSO pertama / terakhir di log |
-| Alt+E | keluar dari program |
+| Alt+E | keluar dari program; saat kontes, saat memancar, atau dengan QSO yang baru setengah ditulis, program bertanya dulu (**Chiudi** (Tutup) C, **Resta** (Tetap di sini) R) |
 | Ctrl+A | menampilkan atau menyembunyikan bandmap / cluster |
 | Ctrl+O | jam aktivitas dan jeda (bab 5) |
 | Ctrl+B / Ctrl+Shift+B | memutar rotator band ini ke arah stasiun / menghentikan semua rotator |
@@ -2079,6 +2102,7 @@ Bagian **Macro CW** (Makro CW) dan **Macro RTTY** (Makro RTTY) (masing-masing 12
 | klik kanan | tombol F | membuka makro tombol itu, dalam seri yang sedang dipakai (RUN atau S&P) |
 | klik | band di strip | QSY ke band itu |
 | klik / Ctrl+klik | status amplifier | OPER/STBY / reset alarm |
+| klik kanan | status amplifier (SPE Expert) | panel Expert |
 | klik ganda | baris log | mengedit QSO |
 | klik / klik kanan | stasiun di antara QSO «Belum selesai» | mengembalikan frekuensi, mode, dan kolom-kolom / memutar antena atau menghapusnya |
 | klik / klik kanan | «↺ 30 s» di bilah bawah | memutar ulang 30 detik terakhir / menyimpannya ke file |
@@ -2114,6 +2138,8 @@ Jika ada peraturan yang berubah, pesan di bilah bawah memberitahukannya.
 
 ### Kesalahan
 
+Kesalahan tak terduga tidak menutup program: pemancaran berhenti, muncul pemberitahuan **Errore imprevisto** (Kesalahan tak terduga) beserta alasannya, dan Anda bisa melanjutkan.
+
 Kesalahan ditulis ke `errori.log` di folder `diagnosi` profil (**Aiuto › Apri cartella della diagnosi** = Bantuan › Buka folder diagnosis). Lebih dari 2 MB, file menjadi `errori.log.1` dan dibuat file baru.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Bantuan › Buat file diagnosis (untuk dikirim ke pengembang)…) menyimpan sebuah zip di tempat yang Anda pilih, berisi:
@@ -2138,6 +2164,7 @@ Jika program tidak terbuka, jalankan dengan `--verboso`: semuanya dicatat sejak 
 
 | Masalah | Yang harus dilakukan |
 |---|---|
+| «il PTT non è pronto» (PTT belum siap) | port PTT tidak ada atau radio tidak merespons: periksa kabel dan **PTT** di Impostazioni › Radio (Pengaturan › Radio). Pada pesan berikutnya program mencoba lagi |
 | «Hamlib non trovata» (Hamlib tidak ditemukan) | Windows: Hamlib ada di dalam paket; Linux: pasang `libhamlib4`; macOS: Hamlib dari Homebrew; atau isi **Cartella di Hamlib** (Folder Hamlib) |
 | «La porta del CAT è aperta da Hamlib» (Port CAT dibuka oleh Hamlib) | aktifkan **Porta condivisa (ponte interno)** (Port bersama (jembatan internal)) untuk memakai DTR/RTS di port yang sama |
 | «CAT putus», frekuensi berwarna merah | radio tidak merespons: periksa kabel, catu daya, dan port. Log berlanjut; konfirmasikan band pada QSO pertama (bab 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST adalah perangkat lunak bebas: GNU General Public License v3.0 atau ya
 
 ## 20. Modul VHF: chat ON4KST dan aircraft scatter
 
-Modul VHF adalah program kedua, **YA-CONTEST-VHF**, untuk layar kedua selama kontes VHF/UHF. Modul ini dipasang bersama YA-CONTEST (di menu Start: «YA-CONTEST VHF») tetapi hanya berjalan jika YA-CONTEST sudah berjalan: jika tidak, muncul peringatan lalu tertutup. Dengan begitu program utama tetap ringan. Pada kontes VHF yang memakai salah satu band stasiun kerja ini, modul terbuka sendiri, tanpa mengambil alih keyboard, dan tertutup bersama program. Pada kontes yang juga memiliki band HF, modul baru terbuka saat radio pindah ke salah satu band itu dari 50 MHz ke atas. Jika Anda sendiri yang menutupnya, ia tidak kembali sampai Anda berganti kontes. Modul juga dibuka dari **Visualizza › Apri il modulo VHF** (Tampilan › Buka modul VHF); dimatikan dari **Impostazioni › Modulo VHF da solo nei contest VHF** (Pengaturan › Modul VHF otomatis di kontes VHF).
+Modul VHF adalah program kedua, **YA-CONTEST-VHF**, untuk layar kedua selama kontes VHF/UHF. Modul ini dipasang bersama YA-CONTEST (di menu Start: «YA-CONTEST VHF») tetapi hanya berjalan jika YA-CONTEST sudah berjalan: jika tidak, muncul peringatan lalu tertutup. Hanya satu yang bisa terbuka pada satu waktu: jika dibuka lagi, sebuah pemberitahuan mengatakan bahwa modul sudah ada. Dengan begitu program utama tetap ringan. Pada kontes VHF yang memakai salah satu band stasiun kerja ini, modul terbuka sendiri, tanpa mengambil alih keyboard, dan tertutup bersama program. Pada kontes yang juga memiliki band HF, modul baru terbuka saat radio pindah ke salah satu band itu dari 50 MHz ke atas. Jika Anda sendiri yang menutupnya, ia tidak kembali sampai Anda berganti kontes. Modul juga dibuka dari **Visualizza › Apri il modulo VHF** (Tampilan › Buka modul VHF); dimatikan dari **Impostazioni › Modulo VHF da solo nei contest VHF** (Pengaturan › Modul VHF otomatis di kontes VHF).
 
 > ℹ Catatan: Koneksi antara kedua program bersifat lokal (127.0.0.1, port 12071). Diaktifkan di **Impostazioni › Rete… › Collegamento modulo VHF** (Pengaturan › Jaringan… › Koneksi modul VHF) (bawaan aktif).
 
@@ -2274,7 +2301,7 @@ Jika Anda memakai AirScout karya DL2ALF, aktifkan servernya di opsi AirScout (UD
 
 ### Medan (Copernicus)
 
-Tanpa AirScout modul juga dapat memeriksa garis pandang di atas medan, milik Anda dan milik DX ke pesawat, dengan model digital Copernicus (GLO-90, sekitar 90 m; GLO-30 atas permintaan). Petak hanya diunduh jika Anda mengaktifkan **Scarica il terreno Copernicus** (Unduh medan Copernicus) dan hanya di sepanjang jalur; petak disimpan di folder `dem` profil. Tinggi antena Anda ditulis di **Procedura guidata** (Penyiapan terpandu) atau di **Impostazioni…** (Pengaturan…), tempat faktor k (bawaan 4/3) juga berada.
+Tanpa AirScout modul juga dapat memeriksa garis pandang di atas medan, milik Anda dan milik DX ke pesawat, dengan model digital Copernicus (GLO-90, sekitar 90 m; GLO-30 atas permintaan). Petak hanya diunduh jika Anda mengaktifkan **Scarica il terreno Copernicus** (Unduh medan Copernicus) dan hanya di sepanjang jalur; petak disimpan di folder `dem` profil. Di memori, medan memakai paling banyak 300 MB. Di **Impostazioni…** (Pengaturan…), pada **Terreno sul disco** (Medan di disk), terbaca berapa ruang yang dipakai, dan dengan **Svuota** (Kosongkan) Anda menghapusnya (klik pertama meminta konfirmasi); area yang diperlukan diunduh lagi. Tinggi antena Anda ditulis di **Procedura guidata** (Penyiapan terpandu) atau di **Impostazioni…** (Pengaturan…), tempat faktor k (bawaan 4/3) juga berada.
 
 > ℹ Catatan: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Tanpa AirScout modul juga dapat memeriksa garis pandang di atas medan, milik And
 
 Di bawah, di samping tab **Aircraft scatter**, ada lima tab bantuan untuk kontes. Pengaturannya ada di bagian bawah **Impostazioni…** (Pengaturan…) modul, pada bagian «Strumenti VHF» (Alat VHF). Yang pertama, **Pengarahan antena**, menunjukkan ke mana sebaiknya antena diputar: ia menjumlahkan km stasiun yang belum dihubungi di tiap arah (chat ON4KST, cluster, sked 10 menit ke depan, dan, dengan bobot kecil, basis data lokator) serta menurunkan peringkat arah yang baru saja didengarkan. **Putar**, atau klik pada mawar kompas, membawa antena ke sana. **Tur dengar** berpindah dari satu arah ke arah lain dengan waktu yang Anda tulis (azimut/detik, mis. `325/60, 0/60`), atau dengan yang diambil **Dari arah terbaik** atau **Dari subgrid terpadat**: ia menunggu saat Anda memancar atau ada callsign di kolom, dan dijeda jika antena diputar dengan cara lain. Perhentian di dalam sektor terlarang dilewati. Saat Anda memanggil CQ antena tidak bergerak sendiri, bahkan dalam jeda, dan tur berlanjut satu menit setelah CQ terakhir. Dengan **Putar juga saat saya memanggil CQ, setiap N CQ** (bawaannya mati, N = 3) tur melakukan N CQ per arah, mendengarkan selama seluruh jeda setelah yang terakhir, lalu berputar; CQ otomatis menunggu sampai antena tiba, paling lama satu setengah menit. Jika Anda sendiri menekan F1, CQ langsung dikirim. Di samping tiap perhentian ada kota dan subgrid 6 karakter dengan stasiun terbanyak di arah itu (mis. «Roma JN61FU 23, JN61GV 23»), dihitung dari basis data robot IARU (iaru.oevsv.at) dalam 750 km dari Anda; jaraknya diubah di **Subgrid dalam radius km**. **Semua subgrid** membuka daftar lengkap, per grid dan untuk semua negara: satu klik memutar antena ke sana. Di bawahnya ada langkah **±1, ±2, ±5 dan ±10** derajat, **putar bebas** ke dua arah, dan **STOP**. Dengan **Perhitungkan prakiraan tropo**, stasiun lebih dari 200 km diberi bobot lebih di arah yang tropo-nya terbuka. Berlaku dari 144 MHz ke atas; di 50 dan 70 MHz dengan kotaknya sendiri; di HF mati. Tanpa rotator, ia tetap menjadi pengingat untuk memutar manual.
 
-**Tropo** — prakiraan propagasi troposfer untuk 72 jam ke depan, dihitung dengan mesin **LIVETROPOVHF** karya IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): peta indeks tropo dari William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org) dibaca warna demi warna dan disampel sepanjang lingkaran besar dari lokator Anda ke negara-negara utama (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afrika Utara…). Di kotak di samping **Segarkan** dipilih sumbernya: kedua peta atau salah satu saja, atau **mandiri (GFS)**, prakiraan «mandiri» milik LIVETROPOVHF yang dihitung modul dari profil model GFS (NOAA). Cakupannya sekitar 1000 km di sekeliling grid 4 karakter Anda, tiap 3 jam selama 3 hari, dengan indeks 0 sampai 10 yang sama, untuk 144 MHz. Sekitar 1,5 MB diunduh dalam satu setengah menit, hanya bila Anda memilihnya, pada setiap run baru model (empat kali sehari); jika NOAA tidak merespons, dicoba Open-Meteo. Duct tipis dekat permukaan tanah bisa terlewat.
+**Tropo** — prakiraan propagasi troposfer untuk 72 jam ke depan, dihitung dengan mesin **LIVETROPOVHF** karya IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): peta indeks tropo dari William Hepburn (dxinfocentre.com) dan F5LEN (tropo.f5len.org) dibaca warna demi warna dan disampel sepanjang lingkaran besar dari lokator Anda ke negara-negara utama (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afrika Utara…). Di kotak di samping **Segarkan** dipilih sumbernya: kedua peta atau salah satu saja, atau **mandiri (GFS)**, yang menjadi bawaan: prakiraan «mandiri» milik LIVETROPOVHF yang dihitung modul dari profil model GFS (NOAA). Cakupannya sekitar 1000 km di sekeliling grid 4 karakter Anda, tiap 3 jam selama 3 hari, dengan indeks 0 sampai 10 yang sama, untuk 144 MHz. Sekitar 1,5 MB diunduh dalam satu setengah menit, jika pengunduhan aktif, pada setiap run baru model (empat kali sehari); jika NOAA tidak merespons, dicoba Open-Meteo. Duct tipis dekat permukaan tanah bisa terlewat.
 
 - Tabel memiliki satu baris per arah (azimut dan jarak) dan satu kolom setiap 6 jam; angkanya adalah indeks rata-rata di sepanjang lintasan, dengan warna legenda Hepburn. «Fino a» (Sampai) adalah jarak sejauh rata-ratanya tetap 3 atau lebih.
 - Mawar di kiri menampilkan arah yang sama pada jam yang dipilih di **Ora** (Jam): jari-jari berwarna mencapai sejauh saluran tetap terbuka.
 - Di atas, pembukaan terbaik yang diperkirakan, dengan azimut tujuan antena dan band yang patut dicoba (indeks 2–4: 144; 4–6: juga 432; 6–8: juga 1296; mulai 8: duct, juga gelombang mikro), dibatasi pada band kontes.
 - Klik pada sebuah baris (atau jari-jari): rincian dan **Gira il rotore** (Putar rotor) ke arah itu.
-- Peta diunduh seperti yang dilakukan LIVETROPOVHF (halaman yang sama, file yang sama, setiap 6 jam) dan disimpan di folder `tropo` profil: jika modul dibuka lagi dalam 6 jam, peta tidak diunduh ulang. Jika Anda menunjuk folder **LIVETROPOVHF** yang terpasang dan di sana ada peta terbaru (folder `Dati`), modul memakainya tanpa mengunduh apa pun; **Apri LIVETROPOVHF** (Buka LIVETROPOVHF) menjalankan program untuk peta lengkap dan spot waktu nyata.
+- Peta diunduh seperti yang dilakukan LIVETROPOVHF (halaman yang sama, file yang sama, setiap 6 jam) dan disimpan di folder `tropo` profil: jika modul dibuka lagi dalam 6 jam, peta tidak diunduh ulang. Jika koneksi putus di tengah jalan, untuk jam yang kurang tetap dipakai peta sebelumnya dan dicoba lagi setelah satu jam. Jika Anda menunjuk folder **LIVETROPOVHF** yang terpasang dan di sana ada peta terbaru (folder `Dati`), modul memakainya tanpa mengunduh apa pun; **Apri LIVETROPOVHF** (Buka LIVETROPOVHF) menjalankan program untuk peta lengkap dan spot waktu nyata.
+
+**Mappa tropo** (Peta tropo), tombol di bagian atas modul, membuka jendela berisi prakiraan yang dihitung YA-CONTEST dari data model cuaca GFS. Warnanya dari lemah sampai sangat kuat: dengan tanda panah Anda melihat 24 jam ke depan, dengan tombol di atas Anda mengganti band. Jendela ini tidak mengambil keyboard dari kolom QSO dan bisa Anda taruh di mana saja.
+
+Begitu terbuka, modul sendiri mencari duct, yaitu lapisan udara yang membawa sinyal jauh. Garis hijau ke arah sebuah negara: kemungkinan besar ada duct; oranye: mungkin ada; ungu putus-putus: data tidak cukup; abu-abu tipis: tidak ada duct. Garis hijau atau oranye yang putus-putus berarti duct datang kemudian, pada jam yang tertulis di bawah negara itu. Dengan klik pada sebuah negara, di bawah terbaca di antara ketinggian berapa duct berada, apakah antena Anda ada di dalamnya, pada jam berapa (UTC), dan di band mana. **Gira a…** (Putar ke…) memutar antena; antena tidak pernah bergerak sendiri.
+
+Pada kali pertama diperlukan sekitar dua menit untuk mengunduh data, dan Anda bisa membatalkannya; sesudah itu paling banyak sekali setiap 6 jam. Di **Impostazioni…** (Pengaturan…), pada bagian «Strumenti VHF» (Alat VHF), Anda mematikan tombolnya, pencarian otomatis, atau pengunduhan, dan menulis ketinggian tanah: jika kosong, yang dipakai adalah ketinggian medan yang sudah diunduh atau, jika tidak ada, ketinggian dari model, yang di dekat pantai dan pegunungan bisa jauh dari kenyataan. Sel grid berukuran sekitar 100 km: prakiraan menunjukkan di mana sebaiknya mencoba, tidak menjamin kontak.
 
 > ℹ Catatan: Indeks ini adalah prakiraan model: selalu pastikan dengan beacon dan spot dari cluster.
 

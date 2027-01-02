@@ -4,6 +4,11 @@ Ampli: {0}	Amplifikatör: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: bant açık yarışmaya ait değil (yalnızca uyarı)
 Ampli di nuovo in OPER ({0})	Amplifikatör yeniden OPER'de ({0})
 Trasmissione bloccata: {0}	Gönderim engellendi: {0}
+non conferma i {0}	{0} bandını doğrulamıyor
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Gönderim engellendi: amplifikatör zaten gönderimde ve {0}
+l'amplificatore {0}	amplifikatör {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Amplifikatör STBY'da: {0}, yalnızca telsizle gönderiliyor
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Amplifikatör: OPER'deydi ve yanıt vermiyor, amplifikatörün bandını ve STBY'ını denetleyin
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Gönderim engellendi: {0} ve amplifikatör STBY'ı doğrulamıyor
 Amplificatore non risponde: è acceso?	Amplifikatör yanıt vermiyor: açık mı?
 Ampli: non risponde, è acceso?{0}	Amplifikatör: yanıt vermiyor, açık mı?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	amplifikatör yok
 ACOM serie S (500S…2020S)	ACOM S serisi (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (ağ)
 Ampli Italab: allarme {0}	Italab amplifikatör: alarm {0}
+Ampli Italab: {0}	Italab amplifikatör: {0}
 ROS	SWR
 potenza	güç
 corrente	akım
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE amplifikatör: {0}
 Ampli KPA500: {0}	KPA500 amplifikatör: {0}
 Ampli KPA1500: {0}	KPA1500 amplifikatör: {0}
 Ampli PowerGenius: {0}	PowerGenius amplifikatör: {0}
-Ampli: cambio banda non riuscito	Amplifikatör: bant değişimi başarısız
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: telsizden en çok {1} W (program gücü ayarlamaz)
 Frequenza non cambiata: {0}	Frekans değiştirilmedi: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Düzeltin: Ayarlar › Telsiz › Bant tablosu
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	{0} filtre: {1} Hz
 largo	geniş
 stretto	dar
 Filtro {0} Hz	Filtre {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Gönderim durduruldu: program 5 saniyedir yanıt vermiyordu
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Uzak telsiz (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	uzak telsiz (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Kuvvetli rüzgâr: {1}° yönünden {0} km/h
 Vento {0} km/h: antenna lungo il vento, {1}°	Rüzgâr {0} km/h: anten rüzgâr doğrultusunda, {1}°
 TX vietato: {0}	TX yasak: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: ana istasyon artık {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: ağın gizli sözcüğü oluşturuldu. Diğer PC'ler katılmak ister, burada kabul edilir
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: bu PC ağa katıldı, gizli sözcük alındı ve kaydedildi
+ (ATTENZIONE, altro nominativo: {0})	 (DİKKAT, farklı çağrı işareti: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} öncekinden farklı bir anahtarla geliyor{1}: yeniden kurulmuş aynı PC mi?
+, codice {0}	, kod {0}
+È lo stesso PC	Aynı PC
+Rifiuta	Reddet
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} ağa katılmak istiyor: o PC'de {1} kodu mu görünüyor?
+Accetta	Kabul et
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Ağa katılma istendi: ana istasyonda {0} kodunu denetleyin ve «Kabul et» düğmesine basın
+Non collegato: {0}. Si continua a registrare qui	Bağlı değil: {0}. Kayda burada devam ediliyor
+Chiedi di nuovo	Yeniden iste
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	İki ana istasyon var: bu istasyon bağlı değilken {0} ana istasyon oldu{1}
 un'altra	başka bir istasyon
  alle {0}	 ({0})
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Saat {0} ile {1} UTC'de denetlendi: sapma {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Dikkat: {0} (sunucu {1}). QSO saatleri yanlış olacak: PC saatini eşitleyin.
 Orologio a posto: scarto {0} s ({1})	Saat doğru: sapma {0} s ({1})
-Importa {0}	{0} içe aktar
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Dosyada: {0}; bu logda {1} değil.\n\nBaşka bir operatörün QSO'ları olarak, kendi tekrarları, kendi puanları ve kendi EDI dosyasıyla girerler. Sonra Grup operatörleri içinde lokatörü ve bilgileri tamamlayın.
-{0} QSO di {1}	{0} QSO, {1}
-c'è	mevcut
-ci sono	mevcut
-Aggiungi e importa	Ekle ve içe aktar
 loc	lok
 Split: radio non collegata	Split: telsiz bağlı değil
 Split: non durante la trasmissione	Split: gönderim sırasında olmaz
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Öneri: {0}° · çalışılacak {1}
 Consiglio: {0}°	Öneri: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (otomatik)
 Direzione sconosciuta: serve il locatore	Yön bilinmiyor: lokatör gerekli
-Rotore fermo	Rotor durdu
-Rotori fermi	Rotorlar durdu
+STOP ai rotori…	Rotorlara STOP…
+STOP al rotore…	Rotora STOP…
+fermo	durdu
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP gönderildi ama konumunu bildirmiyor: durduğunu denetleyin
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP ULAŞMADI ({0}). Yeniden deneniyor; hâlâ dönüyorsa denetleyicinin elektriğini kesin
+gira ancora dopo lo STOP, lo ripeto	STOP'tan sonra hâlâ dönüyor, yineleniyor
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	üç STOP'tan sonra HÂLÂ DÖNÜYOR: denetleyicinin elektriğini kesin
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP HİÇ ULAŞMADI ({0}): anteni denetleyin, dönüyorsa denetleyicinin elektriğini kesin
 In trasmissione: l'accordatore non si tocca	Gönderim sürüyor: tuner'a dokunulmaz
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL sunucusu 0.6.3: akort işlemi gönderimi birkaç dakika engelleyebilir (öncelik telsizin başındakindedir); sunucuyu 0.6.4'e güncelleyin
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	FSK ile RTTY etkin değil (hat veya port kullanılamıyor): Ayarlar › Telsiz bölümünü denetleyin ya da AFSK seçin
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Ağda
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Ağdaki Icom: telsizin IP adresi eksik (Ayarlar › Telsiz)
 Radio non collegata: {0} (ritento)	Telsiz bağlı değil: {0} (yeniden deneniyor)
 WinKeyer pronto	WinKeyer hazır
+WinKeyer: {0} (ritento)	WinKeyer: {0} (yeniden deneniyor)
 lettera per lettera	harf harf
 Keyer CW: {0}	CW keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (sonraki gönderimde yeniden denenecek)
+non aperta: {0}	açılmadı: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT portunu Hamlib açmış: aynı portta DTR/RTS kullanmak için dahili köprüyü açın.
+{0} (riprovo alla prossima trasmissione)	{0} (sonraki gönderimde yeniden denenecek)
 Nessuna radio (Impostazioni › Radio)	Telsiz yok (Ayarlar › Telsiz)
 {0} · collegamento…	{0} · bağlanıyor…
 {0} · errore: {1}	{0} · hata: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW keyer yapılandırılm
 il keyer CW non è pronto (Impostazioni › Radio)	CW keyer'ı hazır değil (Ayarlar › Telsiz)
 In fonia i tasti F suonano i messaggi registrati	Fonide F tuşları kayıtlı mesajları çalar
 Trasmissione: {0}	Gönderim: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Mesaj gitmedi: PTT hazır değil (Ayarlar › Telsiz)
+il PTT non è pronto	PTT hazır değil
 Messaggio non partito: la radio non è collegata	Mesaj gitmedi: telsiz bağlı değil
 il keyer CW non ha trasmesso	CW keyer'ı gönderim yapmadı
 il keyer FSK non ha trasmesso	FSK keyer'ı gönderim yapmadı
 RTTY in FSK non attivo	FSK ile RTTY etkin değil
 libreria RTTY non trovata	RTTY kütüphanesi bulunamadı
+il PTT non è pronto (Impostazioni › Radio)	PTT hazır değil (Ayarlar › Telsiz)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: süren bir gönderim var, bitmesini bekleyin veya Esc ile durdurun
 TUNE: la radio remota ora non può trasmettere	TUNE: uzak telsiz şu anda gönderim yapamıyor
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: CW keyer (DTR/RTS, WinKeyer, ses) veya CAT ile bağlı telsiz gerekli
 {0} in coda ({1})	{0} kuyrukta ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW çözücü: {0} — yeni 
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW çözücü kullanılamıyor: {0} (Ayarlar › Telsiz içindeki ses girişini denetleyin)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY ayarlandı: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY kullanılamıyor: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: başka bir PC'den ({0}) QSO geldi ve kaydedilmedi. WSJT-X'iniz orada çalışıyorsa Ayarlar › Ağ içinde «Başka bir PC'den» seçeneğini açın
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X bağlı değil: UDP {0} portunu başka bir program tek başına kullanıyor (JTAlert, GridTracker, başka bir logger veya hâlâ açık bir YA-CONTEST kopyası). Onu kapatın ya da WSJT-X'te ve burada (Ayarlar › Ağ) 224.0.0.1 multicast adresini kullanın; böylece hepsi alır.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-posta, parola, çağrı işareti veya API anahtarı eksik (Ayarlar › Ağ)
 Registrato da {0}: {1}	{0} tarafından kaydedildi: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster bağlı değil, gönderilmedi: {
 Al cluster: {0}	Cluster'a: {0}
 Scrivi il nominativo da segnalare	Spot verilecek çağrı işaretini yazın
 Spot inviato: {0}	Spot gönderildi: {0}
+{0} delle {1}	{0}, saat {1}
 Multi-op: regole «{0}»	Multi-op: kurallar «{0}»
 Multi-op non avviato: {0}	Multi-op başlatılamadı: {0}
 Automatica (dal contest e dalla categoria)	Otomatik (yarışmaya ve kategoriye göre)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	frekans beacon bölümünde
 la frequenza della radio col transverter è impossibile	transverter ile telsizin frekansı olanaksız
 fermata dall'amplificatore	amplifikatör durdurdu
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW klavyesi: CW keyer yok (Ayarlar › Telsiz)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW klavyesi: PTT hazır değil (Ayarlar › Telsiz)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API anahtarı reddedildi, gönderimler durduruldu ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(sınırlı veri: QRZ XML aboneliği gerekli)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: logun Club Log'daki çağrı işareti {0} için gönderilecek QSO yok. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Dışa aktarılacak QSO yok
 Cartella per i file EDI (uno per banda)	EDI dosyaları için klasör (bant başına bir dosya)
 Scritti {0} file EDI{1} in {2}	{0} EDI dosyası{1} yazıldı: {2}
  di {0} operatori	 ({0} operatör)
+; tenuti i tuoi: {0}	; sizinkiler korundu: {0}
 Testo	Metin
 Esportazione non riuscita: {0}	Dışa aktarma başarısız: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Beyan edilen skor ({0}): {1}   {2} QSO, {3} puan, {4} çarpan
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Tanılama dosyası kaydedildi: {0}
 File di diagnosi non creato: {0}	Tanılama dosyası oluşturulamadı: {0}
 Salva {0}	{0} kaydet
 Salvato {0}	{0} kaydedildi
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Cabrillo, ADIF veya EDI logunu açık yarışmaya içe aktar
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO içe aktarıldı ({1} zaten vardı)
- e {0} QTC ({1} già presenti)	 ve {0} QTC ({1} zaten vardı)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC dışarıda bırakıldı: bu yarışmada QTC yok
-Importazione non riuscita: {0}	İçe aktarma başarısız: {0}
 Importa macro N1MM (.mc)	N1MM makrolarını içe aktar (.mc)
 Macro N1MM	N1MM makroları
 Macro non lette: {0}	Makrolar okunamadı: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Yeniden hesapla
 Non riesco a calcolare le categorie di questo log.	Bu logun kategorileri hesaplanamıyor.
 Log	Log
-importazione di {0} QSO	{0} QSO'nun içe aktarılması
+importazione di {0} QSO{1}	içe aktarma: {0} QSO{1}
+ e {0} QTC	 ve {0} QTC
 inserimento di {0}	{0} girişi
 modifica di {0}	{0} değişikliği
 cancellazione di {0}	{0} silinmesi
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	İzin verilen bantların dışında
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: amplifikatör bekleme durumuna geçer ve onsuz gönderim yapılır (program PTT'den önce onayı bekler). Gönderim sırasında asla komut verilmez.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	İzin verilen banda dönünce OPER'e geri al (yalnızca STBY'ı program koyduysa ve alarm yoksa)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Bant açık yarışmanın bandı değilse uyar (yalnızca uyarı)
+Pannello SPE Expert	SPE Expert paneli
+Pannello con comandi e strumenti dell'Expert	Expert'in komutlarını ve göstergelerini içeren panel
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Ayarlar › SPE Expert paneli menüsünden veya alttaki amplifikatör durumuna sağ tıklayarak açılır. Yalnızca SPE Expert'ler için.
 Rotore	Rotor
 Rotori d'antenna…	Anten rotorları…
 Rotori	Rotorlar
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF modülü bağlantısı
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST sohbeti, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Yalnızca bu bilgisayarda (127.0.0.1:12071). VHF modülü ancak bu kutu işaretliyse başlar.
 Ricevi decodifiche e QSO	Çözümleri ve QSO'ları al
+Da un altro PC	Başka bir PC'den
+Accetta anche WSJT-X che gira su un altro computer	Başka bir bilgisayarda çalışan WSJT-X'i de kabul et
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Kapalı: yalnızca bu PC'deki programlar geçerlidir ve başka bir istasyonun QSO'ları iki kez girmez. WSJT-X'iniz bundan başka bir PC'deyse açın.
 Porta UDP	UDP portu
 Indirizzo multicast	Multicast adresi
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	İsteğe bağlı, örn. 224.0.0.1: aynısı WSJT-X'e de girilmelidir (Ayarlar › Reporting › UDP Server). JTAlert veya GridTracker da WSJT-X'ten alıyorsa gerekir.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Programı kapattığımda indi
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Yarışma sırasında asla. Bu işaret olmadan program sizi uyarır ve ne yapılacağını sorar.
 Questa installazione	Bu kurulum
 Backup	Yedekleme
+Sfoglia…	Gözat…
+Cartella per le copie di sicurezza del log	Logun yedek kopyaları için klasör
 Cartella di copia (anche cloud)	Kopya klasörü (bulut da olabilir)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Örn. OneDrive veya Dropbox klasörü ya da bir USB bellek. Her 10 QSO'da ve her 10 dakikada bir, adında tarih ve saat olan bir kopya: her logun son 5 kopyası kalır.
 Senza cartella	Klasör yoksa
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Kaydedilen her QSO, QLog'un loguna 
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Yalnızca yeni QSO'lar: YA-CONTEST'te yapılan düzeltmeler ve silmeler QLog'a ulaşmaz. Logun tamamı için: Dosya › Tüm logu QLog'a gönder (zaten var olan QSO'ları atlar).
 Metodo	Yöntem
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Veritabanı: doğrudan qlog.db'ye yazar (yalnızca ekler, QLog'un satırlarını asla değiştirmez). QLog açıkken yeni QSO'lar tablosunda ancak QLog onu yeniden okuduğunda görünür (filtre değişimi veya yeniden başlatma): QLog başka programların yazdıklarını kendiliğinden fark etmez. UDP: QLog açıkken daha güvenlidir, QLog onları WSJT-X'ten gelenler gibi kaydeder.
-Sfoglia…	Gözat…
 qlog.db di QLog	QLog'un qlog.db'si
 File qlog.db	qlog.db dosyası
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Boş = QLog'un varsayılanı (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Ana istasyonun adresi
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Yalnızca ikinciller için: ana PC'nin IP'si veya adı (örn. 192.168.1.10).
 Porta TCP	TCP portu
 Parola segreta	Gizli sözcük
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Tüm istasyonlarda aynıdır: bilmeyen QSO gönderemez.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Ana istasyon bunu kendiliğinden oluşturur ve kabul ettiğiniz PC'lere iletir: yazmanız gerekmez. Yalnızca daha eski sürümü olan PC'lere elle yazılır. Sözcüğü bilmeyen QSO gönderemez.
+PC di fiducia	Güvenilen PC'ler
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Ağa daha önce katılmış PC'ler: anahtarlarından tanınırlar. Ana istasyonda «Kaldır» sözcüğü de değiştirir: diğer güvenilen PC'ler yenisini kendiliğinden alır.
  Per {0} con la categoria «{1}»: {2}.	 {0} için «{1}» kategorisiyle: {2}.
 Regole di trasmissione	Gönderim kuralları
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Otomatik = açık yarışmanın kurallarına ve kategoriye göre (multi-single, multi-two, multi-multi).{0} Diğer seçenekler belirli kuralları zorunlu kılar.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	S&P sürümünü kaldır
 In S&P il tasto torna a mandare il messaggio di RUN	S&P'de tuş yeniden RUN mesajını gönderir
 Sì (Invio)	Evet (Enter)
 No (Esc)	Hayır (Esc)
-Importa un file EDI	EDI dosyasını içe aktar
-contest senza nome	adsız yarışma
-QSO nuovi: {0}   Già nel log: {1}	Yeni QSO: {0}   Logda zaten var: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Logda zaten var = aynı istasyon, aynı bant, {0} dakika içinde. Logdakiler değişmez.{1}
- Righe ERROR lasciate fuori: {0}.	 Dışarıda bırakılan ERROR satırları: {0}.
-Unisci {0} QSO	{0} QSO'yu birleştir
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{1} dosyasından {0} QSO içe aktarıldı. «Logdaki son değişikliği geri al» hepsini birlikte kaldırır
+File EDI cambiato a mano	Elle değiştirilmiş EDI dosyası
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Bu dosya YA-CONTEST yazdıktan sonra değiştirilmiş:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Benimkini koru»: sonradan logu düzeltseniz bile olduğu gibi kalır. «Yeniden yaz»: logdan yeniden oluşturulur ve dosyada elle yapılan düzeltmeler kaybolur.
+Tieni il mio	Benimkini koru
+Riscrivi	Yeniden yaz
 Log EDI per l'invio	Gönderilecek EDI logları
 Cambia cartella…	Klasörü değiştir…
 Cartella per i log EDI (uno per banda)	EDI logları için klasör (bant başına bir dosya)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Bildirimler (tıklama = QSO'yu lo
 Log EDI per l'invio — {0}	Gönderilecek EDI logları — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Logda QSO yok: gönderilecek bir şey yok.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{1} operatörün {0} EDI dosyası, her biri kendi çağrı işaretiyle, ve her biri için bir rapor yazıldı: herkes kendininkileri gönderir. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} EDI dosyası ({1}) ve {2} raporu yazıldı. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} EDI dosyası{1} ve {2} raporu yazıldı. 
 Nessun problema trovato: pronti per l'invio.	Sorun bulunmadı: gönderilmeye hazır.
 {0} errori e {1} avvisi da guardare prima dell'invio.	Göndermeden önce bakılacak {0} hata ve {1} uyarı.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nElle değiştirdiğiniz dosyalar korundu: {0}. Denetim o dosyalar üzerinde değil, log üzerindedir. «Yeniden denetle ve yeniden yaz» yeniden sorar.
 Scrittura in {0} non riuscita: {1}	Yazma başarısız ({0}): {1}
 File di:	Dosya sahibi:
 , 1 errore	, 1 hata
@@ -1569,6 +1602,9 @@ Entro il	Son tarih
 {0} — {1} errori, {2} avvisi	{0} — {1} hata, {2} uyarı
 Tutte le bande	Tüm bantlar
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Tıklama: QSO'yu logda seçer (düzenlemek için logda çift tıklayın)
+Errore imprevisto	Beklenmeyen hata
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Beklenmeyen hata: gönderim durduruldu, program devam ediyor.\n\n{0}\n\nAyrıntılar hata kaydında: Yardım › Tanılama klasörünü aç.
+Errore imprevisto: {0}	Beklenmeyen hata: {0}
 Operatori, ognuno col suo nominativo — {0}	Operatörler, her biri kendi çağrı işaretiyle — {0}
 Prima di cominciare in gruppo:\n{0}	Grupla başlamadan önce:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Her operatörün kendi tekrarları, kendi puanları ve kendi EDI dosyası vardır. Lokatör ve Watt'ta boş bıraktıklarınız log sahibininki gibidir.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Nerede duyuluyorum (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster bağlı değil: Ayarlar › Ağ içinden RBN spotları veren bir düğüm seçin.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Son 15 dakikada hiçbir skimmer sizi duymadı. CW veya RTTY ile CQ çağırın ve düğümün RBN spotlarını gönderdiğini denetleyin.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Son 15 dakikada sizi duyan skimmer'lar ve ortanca sinyal gücü; çubuklar son 3 saati gösterir. Bir skimmer aynı spotu yalnızca yaklaşık 10 dakikada bir yineler.
+Importa nel log aperto	Açık loga içe aktar
+Nominativo: {0}	Çağrı işareti: {0}
+non scritto nel file	dosyada yazmıyor
+Date: {0}	Tarihler: {0}
+QSO nuovi: {0}   Già nel log: {1}	Yeni QSO: {0}   Logda zaten var: {1}
+QTC nuovi: {0}   Già nel log: {1}	Yeni QTC: {0}   Zaten logda: {1}
+Righe ERROR lasciate fuori: {0}.	Dışarıda bırakılan ERROR satırları: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Şu loga girerler: {0}. Önce aslının yanına logun bir kopyası alınır; sonra «Logdaki son değişikliği geri al» hepsini birlikte kaldırır.
+Importa {0} QSO e {1} QTC	{0} QSO ve {1} QTC içe aktar
+Importa {0} QSO	{0} QSO içe aktar
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Cabrillo, ADIF veya EDI logunu açık yarışmaya içe aktar
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO{1} içe aktarıldı. «Logdaki son değişikliği geri al» hepsini birlikte kaldırır{2}
+; copia del log di prima: {0}	; logun önceki halinin kopyası: {0}
+Importazione non riuscita: {0}	İçe aktarma başarısız: {0}
 QSO incompleto — {0}	Eksik QSO — {0}
 Salvalo lo stesso (S)	Yine de kaydet (S)
 Non salvarlo (N)	Kaydetme (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Denetlenecek {0} mesaj var.
 Non chiedermelo più	Bir daha sorma
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Bu logun yedek kopyası yok: USB bellekte, ağda veya bulutta bir klasör seçin
 Scegli la cartella…	Klasörü seç…
-Cartella per le copie di sicurezza del log	Logun yedek kopyaları için klasör
 Copie di sicurezza del log in {0}	Logun yedek kopyaları: {0}
 paese sconosciuto	bilinmeyen ülke
 {0} è di… (ora: {1})	{0} hangi ülkeden… (şu an: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Çalışan {0}: {1} QSO, {2} puan{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Bu logda tek çağrı işareti var: operatörler Bu yarışmanın bilgileri ve kategorisi içinde yazılır
 Nominativo non corretto nei QSO già fatti: {0}	Yapılmış QSO'larda çağrı işareti düzeltilemedi: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} zaten grubun bir operatörü: bu logun sahibi {1} olarak kalır. Onu çalıştırmak için Operatör'ü kullanın
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Çağrı işareti başka bir istasyonda düzeltildi: {0}. Burada da geçerli
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	{0} QSO'ları: bu logda {1} değil, onun olarak kalırlar. Grup operatörleri içinde lokatörü ve bilgileri tamamlayın
 è dichiarato	tanımlı
 sono dichiarati	tanımlı
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT bırakılmadı: telsizi denetleyin
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Program alıma dönmeyi istedi ama onay alamadı ve her saniye yeniden deniyor. Esc hemen yeniden dener
 lettura|{0}	okuma|{0}
 Log già aperto	Log zaten açık
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	{0} logu, bu PC'de veya ağdaki başka bir PC'de YA-CONTEST'in başka bir kopyasında zaten açık.\n\nBurada salt okunur açılır: bakabilir ve dışa aktarabilirsiniz, ama QSO kaydedemez, düzenleyemez veya silemezsiniz. Böylece seri numaraları yinelenmez ve hiçbir şey kaybolmaz.\n\nBuradan yazmak için diğer kopyayı kapatın ve üstteki kırmızı şeritte «Logu yeniden oku» düğmesine basın.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	{0} logu, bu PC'de veya ağdaki başka bir PC'de YA-CONTEST'in başka bir kopyasında zaten açık.\n\nBurada salt okunur açılır: bakabilir ve dışa aktarabilirsiniz, ama QSO kaydedemez, düzenleyemez veya silemezsiniz. Böylece seri numaraları yinelenmez ve hiçbir şey kaybolmaz.\n\nBuradan yazmak için diğer kopyayı kapatın ve üstteki kırmızı şeritte «Logu yeniden oku» düğmesine basın.\n\nBuradan değiştirilen ayarlar da kaydedilmez.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	SALT OKUNUR: bu log YA-CONTEST'in başka bir kopyasında açık, buradan kayıt ve değişiklik yapılamaz
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	SALT OKUNUR — bu log YA-CONTEST'in başka bir kopyasında açık: burada hiçbir şey kaydedilemez ve değiştirilemez
 Rileggi il log	Logu yeniden oku
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frekans değişti: otomatik CQ durduru
 Nessuna frequenza di CQ: la memorizza F1	CQ frekansı yok: F1 belleğe alır
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ {0} ile QSO tamam ama kaydedilmedi: kaydedin veya vazgeçmek için komutu yineleyin
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Otomatik CQ çağrı frekansına ({0}) yakın: ilk fırsatta başka yere geçin
+Pannello SPE Expert…	SPE Expert paneli…
 In attesa:	Beklemede:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Tıklama: şimdi alana · sağ tıklama: beklemeden çıkar
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Beklemeye alınacak çağrı işaretini yazın, sonra Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Başka tarihli log
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Açık log: {0}, {1} QSO, sonuncusu {2}.{3}\n\nŞimdi başka bir yarışmadaysanız Dosya › Yeni yarışma ile yeni bir log açın: yoksa o zamanki istasyonlar tekrar görünür ve numaralar sürer.
  Una tappa nuova di {0} {1}.	 {0} için yeni bir etap {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\n«Bu yarışmanın bilgileri ve kategorisi» penceresinde «Etaplı yarışmalar» seçeneğinden kapatılabilir.
+⚠ Impostazioni non salvate: {0}	⚠ Ayarlar kaydedilmedi: {0}
+Impostazioni non lette	Ayarlar okunamadı
+Nessun log aperto: riaprilo da File › Apri log	Açık log yok: Dosya › Log aç ile yeniden açın
+Il log di prima è tornato	Önceki log geri geldi
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Bulunamayan log artık yerinde:\n{0}\n\nŞimdi açmazsanız orada kalır: Dosya › Log aç.
+Apri quel log	O logu aç
+Log non trovato	Log bulunamadı
+Il log dell'ultima volta non si trova:	Son kullanılan log bulunamıyor:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	USB bellek, ağ sürücüsü veya bulut henüz hazır olmayabilir. Siz seçene kadar hiçbir log açılmaz ve bu log unutulmaz.
+Ancora non si trova.	Hâlâ bulunamıyor.
+Riprova	Yeniden dene
+Scegli il log	Logu seç
+Comincia un log nuovo	Yeni bir log başlat
+Chiudere YA-CONTEST?	YA-CONTEST kapatılsın mı?
+Chiudi (C)	Kapat (C)
+Resta (R)	Kal (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Bu istasyonun kullanmadığı bantları gizle: {0} — değiştir
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF yarışmalarında VHF modülü kendiliğinden: {0} — değiştir
+Aggiungila	Ekle
 Nascondi	Gizle
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	QSO'suz dakikalar: iki QSO arasındaki mola yalnızca kuralların en az süresine ulaşırsa geçerlidir. Ctrl+O: etkinlik saatleri
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Kategorinizin kuralı: ne zamandan itibaren bant değiştirebileceğiniz ve bu saat içinde yapılmış değişimler. Ctrl+O: ayrıntılar
@@ -1926,7 +1995,8 @@ Molt./Bonus	Çarp./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Telsizin alım filtresi. Tıklama veya Ctrl+Shift+F: dar / geniş (genişlikler Ayarlar › Telsiz, keyer ve ses içinde)
 Riduzione del rumore in SSB	SSB'de gürültü azaltma
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Temizlenmiş sesi duymak için telsizin ses çıkışıyla değil, PC'YE BAĞLI KULAKLIK veya HOPARLÖRLE (Ayarlar › Telsiz, keyer ve ses › Ses içinde seçilen çıkış) dinleyin: telsizin hoparlörü ve kulaklık soketi tüm gürültüsüyle özgün sesi vermeye devam eder.\n\nBirkaç on milisaniye kaymış iki sesi birlikte duymamak için telsizin sesini kısın (veya kulaklığı telsizden çıkarın).\n\nAğ yalnızca SSB, AM ve FM'de çalışır; CW, RTTY ve dijitalde ses olduğu gibi geçer. Çok zayıf sinyallerde (sinyal/gürültü oranı yaklaşık 5 dB'nin altında) konuşmanın bir kısmını da siler: karışımı azaltın veya kapatın (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Tıklama: OPER/STBY · Ctrl+tıklama: alarmları sıfırlar
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Tıklama: OPER/STBY · Ctrl+tıklama: alarmları sıfırlama{0}
+ · tasto destro: pannello	 · sağ tıklama: panel
 {0}: tolti i nominativi in attesa	{0}: bekleyen çağrı işaretleri kaldırıldı
 Verifica del regolamento	Kural denetimi
 Verifica non riuscita: {0}	Denetim başarısız: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Bu yarışmada çarpan yok.
 {0}: nessuno ancora	{0}: henüz yok
 {0}: {1} collegati	{0}: {1} çalışıldı
 Totale	Toplam
+Mostra	Göster
+Copia	Kopyala
+Togli	Kaldır
+Nessuno	Yok
 tutti	tümü
 Postazione	İstasyon
 Frequenza	Frekans
@@ -2087,6 +2161,7 @@ Passa nominativo	Çağrı işaretini aktar
 Postazioni in rete	Ağdaki istasyonlar
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Alandaki çağrı işaretini ve frekansı seçilen istasyona gönderir: o istasyon bunu bu pencerede ve kendi band map'inde bulur
 Invia	Gönder
+A:	Kime:
 Compare da sola quando arriva un messaggio	Mesaj gelince kendiliğinden görünür
 Multi-operatore spento (Impostazioni › Rete)	Çoklu operatör kapalı (Ayarlar › Ağ)
 Nessun'altra postazione collegata	Bağlı başka istasyon yok
@@ -2106,6 +2181,7 @@ superate di {0}	{0} aşıldı
 senza pause finiscono alle {0} UTC	molasız {0} UTC'de biter
 bastano fino alla fine	sona kadar yeter
 Pausa in corso	Süren mola
+oltre le {0} pause ammesse	izin verilen {0} moladan fazla
 già valida	şimdiden geçerli
 valida alle {0} UTC	{0} UTC'de geçerli
 Pause valide	Geçerli molalar
@@ -2425,7 +2501,6 @@ Barre	Çubuklar
 Cumulato	Kümülatif
 Confronta con	Şununla karşılaştır
 Altro file…	Başka dosya…
-Togli	Kaldır
 Obiettivo	Hedef
 Per banda	Banda göre
 Per modo	Moda göre
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Anten o yöne mi hareket etti?
 Bene: il rotore è a posto.	İyi: rotor düzgün çalışıyor.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Yön ters: motor kablolarını veya denetleyicinin ayarını denetleyin, sonra denemeyi yineleyin. O zamana kadar PC'den kumanda etmeyin: yasak sektörlere girebilir.
 STOP	STOP
+Rotore fermo	Rotor durdu
 YA-ROT su questo PC (UDP)	Bu PC'de YA-ROT (UDP)
 YA-ROT server in rete (rotctld)	Ağdaki YA-ROT sunucusu (rotctld)
 Stazione remota (IP-TRX-CTRL)	Uzak istasyon (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM biçimi (UDP)
 di serie	varsayılan
 rosso	kırmızı
+arancio	turuncu
 giallo	sarı
 verde	yeşil
+celeste	açık mavi
+blu	mavi
 viola	mor
+rosa	pembe
 solo se fuori dal fascio	yalnızca huzme dışındaysa
 Rotori d'antenna	Anten rotorları
 Opzioni	Seçenekler
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} / {1}…
 {0} rifiutati ({1})	{0} reddedildi ({1})
 fermato: {0}, {1} non inviati	durduruldu: {0}, {1} gönderilmedi
 blu notte	gece mavisi
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nBozuk dosya bir kenara kondu: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Ayar dosyası bozuk ve okunamıyor. Son başarılı açılışın ayarları geri getirildi: sonrasında bir şey değiştirdiyseniz yeniden denetleyin. Loglara dokunulmadı.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Ayar dosyası bozuk ve okunamıyor: varsayılan ayarlarla yeniden başlanıyor. Loglara dokunulmadı: Dosya › Log aç ile yeniden açın.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Başka bir program (antivirüs, buluta kopyalama) ayar dosyasını meşgul tutuyor: dosya okunmadı ve ona dokunulmadı. Şimdilik son başarılı açılışın ayarları kullanılıyor ve değiştirdikleriniz kaydedilmiyor. YA-CONTEST'i kapatıp birazdan yeniden açın.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Başka bir program (antivirüs, buluta kopyalama) ayar dosyasını meşgul tutuyor: dosya okunmadı ve ona dokunulmadı. Şimdilik varsayılan ayarlar kullanılıyor ve değiştirdikleriniz kaydedilmiyor. YA-CONTEST'i kapatıp birazdan yeniden açın.
 Scambio	Değişim
 Mio call	Benim çağrım
 Suo call	Onun çağrısı
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Her şey yolunda: başlayabilirsiniz.
 Resta una cosa da controllare.	Denetlenecek bir şey kaldı.
 Restano {0} cose da controllare.	Denetlenecek {0} şey kaldı.
 Vai al passo	Adıma git
+ (saltato)	 (atlandı)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Aynı seçenekler istediğiniz zaman Ayarlar menüsünden değiştirilir. Bu rehber Yardım › Bu sürümün yeni seçenekleri ile yeniden açılır.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Bir şey kalsa da çalışılabilir: bu ayarlar istediğiniz zaman Ayarlar menüsünden değiştirilir ve bu rehber Yardım › Adım adım ayar denetimi ile yeniden açılır.
 Per cominciare: File › Nuovo contest.	Başlamak için: Dosya › Yeni yarışma.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU akordu: tuştan sonra Expert telsizin taşıyıcısını bekler
+Cambia	Değiştir
+Passa all'antenna successiva della banda	Bandın sonraki antenine geçer
+Ingresso	Giriş
+Passa all'altro ingresso (1 o 2)	Diğer girişe geçer (1 veya 2)
+Bassa	Düşük
+Media	Orta
+Alta	Yüksek
+Luce del display	Ekran ışığı
+Accesa	Açık
+Spenta	Kapalı
+Potenza d'uscita	Çıkış gücü
+ROS d'antenna	Anten SWR'si
+ROS prima dell'ATU	ATU öncesi SWR
+Tensione	Gerilim
+Corrente	Akım
+Dissipatore sopra	Üst soğutucu
+Dissipatore sotto	Alt soğutucu
+Combinatore	Birleştirici
+Accendi…	Aç…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	USB kablosuyla PC'den açma: gerçek bir amplifikatörde hiç denenmedi
+Spegni…	Gücü kapat…
+Spegne l'amplificatore (chiede conferma)	Amplifikatörü kapatır (onay ister)
+Spegnere l'Expert?	Expert kapatılsın mı?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Amplifikatör kapanır. Yeniden açmak için kendi anahtarı veya USB kablosuyla «Aç…» gerekir (gerçek bir amplifikatörde hiç denenmedi).
+Spegni	Gücü kapat
+{0}: annullato	{0}: iptal edildi
+{0}: fatto	{0}: tamam
+Accendere l'Expert dal PC?	Expert PC'den açılsın mı?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	PC'den açmayı gerçek bir amplifikatörde hiç denemedik: sıra, bunun bir 2K-FA'da çalıştığını gören bir radyo amatörünün (M9XDT) notlarından alınmıştır.\n\n• Yalnızca PC ile amplifikatör arasındaki USB kablosuyla: ağ üzerinden değil, RS-232 ile değil.\n• Eski Expert 1K-FA ile değil (OFF tuşu yanıt vermez olabilir) ve Taurus 1.0K ile değil.\n• {0} portunun amplifikatörün portu olduğunu denetleyin: bir telsizin portunda aynı darbe telsizi gönderime geçirebilir.\n• Darbe yalnızca bir kez gönderilir. Amplifikatör yanıt vermezse yeniden denemeden önce açılıp açılmadığına bakın.
+Accensione	Açma
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · ATU'suz
+amplificatore non collegato	amplifikatör bağlı değil
+amplificatore non avviato	amplifikatör başlatılmadı
+è già acceso	zaten açık
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Bu 50 MHz ve üstü bantlardan birini kullanan yarışmalarda VHF modülünü (ON4KST sohbeti, uçaklar) kendiliğinden aç
 Va bene	Tamam
 Bande di questa postazione	Bu istasyonun bantları
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	indirilen dosya uyuşmuyor (SHA-256)
 Estraggo il pacchetto…	Paket açılıyor…
 nel pacchetto manca YA-CONTEST.app	pakette YA-CONTEST.app eksik
 un'altra installazione è in corso	başka bir kurulum sürüyor
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	önce önceki sürüm geri konmalı: programı kapatın ve klasöründeki {0} dosyasını çalıştırın
 nel pacchetto manca {0}	pakette eksik: {0}
 nome non ammesso nel pacchetto: {0}	pakette izin verilmeyen ad: {0}
 il percorso della cartella del programma è troppo lungo	program klasörünün yolu çok uzun
 nella cartella è preparata un'altra versione	klasörde başka bir sürüm hazırlanmış
 interrotto	kesildi
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  HAYIR  ağ: {0}
 ESITO: aggiornamento riuscito	SONUÇ: güncelleme başarılı
 ESITO: aggiornamento non riuscito (codice {0})	SONUÇ: güncelleme başarısız (kod {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	kurulum yarıda kesildi, önceki sürüm geri geldi
 alcuni file sono della versione nuova e altri della vecchia	bazı dosyalar yeni sürümden, diğerleri eskisinden
 hai rimesso la versione di prima	önceki sürümü geri yüklediniz
+la versione nuova non si è aperta, è tornata quella di prima	yeni sürüm açılmadı, önceki sürüm geri geldi
 il setup non è arrivato in fondo (codice {0})	kurulum programı sonuna kadar gitmedi (kod {0})
 errore {0} del gestore dei pacchetti	paket yöneticisi hatası {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	En çok bant{0} değişi
  per trasmettitore	 (verici başına)
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: ilk QSO'dan itibaren en fazla {1} dakika, sonra {2} dakika mola; başka bantta yapılan bir QSO oturumu kapatır
 Limiti provvisori: da confermare sul regolamento ufficiale	Geçici sınırlar: resmî kurallardan doğrulanacak
-oltre le {0} pause ammesse	izin verilen {0} moladan fazla
 troppo corta (meno di {0} minuti)	çok kısa ({0} dakikadan az)
 inizio	başlangıç
 prima del primo QSO	ilk QSO'dan önce
@@ -3131,10 +3253,13 @@ la riga	satır
 le righe	satırlar
 con {0} restano {1} QTC su {2}	{0} için {2} QTC'den {1} tanesi kaldı
 una stazione non scritta	yazılmamış bir istasyon
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1 satır alındı{0}: kaydedilsin mi, silinsin mi?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0} satır alındı{1}: kaydedilsin mi, silinsin mi?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	{0} satırdan 1 tanesi alındı, gönderen {1}: kaydedilsin mi, silinsin mi?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{1} satırdan {0} tanesi alındı, gönderen {2}: kaydedilsin mi, silinsin mi?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	1 satır alındı, gönderen {0}: kaydedilsin mi, silinsin mi?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{0} satır alındı, gönderen {1}: kaydedilsin mi, silinsin mi?
 \nNessuna riga è completa: non c'è niente da salvare.	\nHiçbir satır tam değil: kaydedilecek bir şey yok.
-\nSalvando, rest{0} fuori: {1}.	\nKaydederseniz dışarıda kalan satırlar ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nKaydederseniz şu dışarıda kalır: {0}.
+\nSalvando, restano fuori: {0}.	\nKaydederseniz şunlar dışarıda kalır: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nKaydetmek için önce «Çağrı işareti» alanına istasyonu yazın.
 mie eccezioni	istisnalarım
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	kural gönderimi yasaklarken kaydedildi: bant değişimlerini denetleyin
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	{1} m'de zorunlu {0} da
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Tek operatör: aynı dakikada iki bant arasında gidip gelen {0} QSO, sanki aynı anda iki bantta gönderim yapılıyormuş gibi (örn. {1}). Tek operatör istediği zaman bant değiştirebilir, ama her seferinde tek bant.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Aynı dakikada dönüşümlü iki bant: tek operatör her seferinde bir bantta gönderim yapar
 Regola dei {0} minuti	{0} dakika kuralı
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {3} dakika dolmadan başka bir bantta{2} {1} QSO (örn. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: bant{1} değişimi çok erken
  o di modo	 veya mod
@@ -3223,6 +3349,9 @@ continente	kıta
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Yapılmış QSO'larda hâlâ önceki gönderilen değişim var:\n\n{0}\n\nProgram bunları değiştirmedi. Gerçekten önceki bilgiyi gönderdiyseniz böyle doğrudur: log ne gönderdiğinizi söylemelidir. Yalnızca programda yanlışsa logdaki QSO'ya çift tıklayıp «Gönderilen değişim» alanından düzeltin.
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot gönderilmedi: son QSO ({0}) son {1} dakikadan değil. Çağrı işaretini alana yazın
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot gönderilmedi: {0} ile QSO'nun frekansı logda yok
+Stai trasmettendo: il messaggio si interrompe.	Gönderim yapıyorsunuz: mesaj yarıda kesilecek.
+Il QSO con {0} non è ancora nel log: si perde.	{0} ile QSO henüz logda değil: kaybolacak.
+La gara è in corso.	Yarışma sürüyor.
 fermato con Esc prima di partire	başlamadan Esc ile durduruldu
 la trasmissione non è partita	gönderim başlamadı
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} kaydedilmedi, mesaj gitmedi: {1} — Ctrl+Enter yine de kaydeder
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	klasör yanıt vermiyor
 La copia di sicurezza del log funziona di nuovo ({0})	Logun yedek kopyası yeniden çalışıyor ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Logun {0} içindeki yedek kopyası YAPILAMIYOR: {1}. Açık loga dokunulmadı.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Dosyada: {0}; bu logda {1} değil. Başka bir operatörün QSO'ları olarak, kendi tekrarları, kendi puanları ve kendi EDI dosyasıyla girerler. Sonra Grup operatörleri içinde lokatörü ve bilgileri tamamlayın.
+{0} QSO di {1}	{0} QSO, {1}
+c'è	mevcut
+ci sono	mevcut
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC dışarıda kalıyor: bu yarışmada QTC yok.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} başka bir kopyada zaten açık
 blocco non creato: {0}	kilit oluşturulamadı: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) eksik: {0} {1} {2} km.
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Bildirilen ODX {0} {1} {2} km, yeniden hesaplanan {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR satırları (0 puan, saat ve gönderilen numara kalır): {0}, bunlardan {1} tanesini siz «Sayma» olarak işaretlediniz.
 {0} errori, {1} avvisi.	{0} hata, {1} uyarı.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{1} yarışma saatinden sonra {0}: dosyada 0 puanla {2}, beyan edilen skor {3} saatinkidir. {4}
 1 QSO fatto	1 QSO yapıldı
 {0} QSO fatti	{0} QSO yapıldı
 resta	kalıyor
 restano	kalıyor
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{1} yarışma saatinden sonra {0}: dosyada 0 puanla {2}, beyan edilen skor {3} saatinkidir.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{1} yarışma saatinden sonra {0}: dosyada 0 puanla {2}, beyan edilen skor {3} saatinkidir. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Kurallar, bölüm birden çok bandı birleştirdiğinde skorun nasıl beyan edileceğini söylemiyor: dosyada bu bandın puan toplamı var, çarpanları düzenleyici ekler.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Bu bandın puanları diğerlerinin QSO'larına da bağlıdır: beyan edilen skor puan toplamıdır.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: bu bantta QSO {1} ama dosyanın operatörleri arasında {2} değil
-hanno	yaptı
-è	kayıtlı
-sono	kayıtlı
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: listede {1} ama bu bantta QSO'su yok
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: bu bantta QSO yaptı ama dosyanın operatörleri arasında değil
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: bu bantta QSO yaptılar ama dosyanın operatörleri arasında değiller
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: listede var ama bu bantta QSO'su yok
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: listede varlar ama bu bantta QSO'ları yok
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: {0} veritabanı yok. QLog'u en az bir kez çalıştırın veya Ayarlar › Ağ › QLog içinde qlog.db dosyasını seçin.
 QLog: non riesco ad aprire {0}: {1}	QLog: {0} açılamıyor: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} okunabilir bir SQLite veritabanı değil ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Eksik olan
 Paesi DXCC	DXCC ülkeleri
 Quadrati	Kareler
 Percorsi	Yollar
+Mercatore	Mercator
 Azimutale dalla stazione	İstasyondan azimutal
 Proiezione	Projeksiyon
 Vista iniziale	Başlangıç görünümü
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Çoklu operatör
 Singolo operatore	Tek operatör
 fonia	fonik
+digitale	dijital
 Banda non indicata	Bant belirtilmemiş
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} gönderim yapıyor, bant {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: TX{0} vericisine izin yok (yalnızca TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: bant b
 {0} QSO dal {1} al {2}	{0} QSO, {1} – {2}
 il nominativo è diverso ({0} qui, {1} là)	çağrı işareti farklı (burada {0}, orada {1})
 i QSO non sono delle stesse ore	QSO'lar aynı saatlerden değil
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	iki PC'nin saatleri uyuşmuyor (burada {0} UTC, orada {1} UTC): yanlış olanı ayarlayın
+la parola segreta della rete qui non è quella giusta	buradaki ağ gizli sözcüğü doğru değil
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	ana istasyonda gizli sözcük yok: oraya da yazın (Ayarlar › Ağ) veya buradakini kaldırın
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	ana istasyon nedenini söylemeden bağlantıyı kapatıyor (eski bir sürümü var): genellikle gizli sözcük farklıdır veya iki PC'den birinin saati yanlıştır
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	ağın gizli sözcüğü gerekli: bu PC'de YA-CONTEST'i güncelleyip katılma isteyin veya sözcüğü Ayarlar › Ağ içine yazın
+il nome {0} è già usato dalla postazione principale: {1}	{0} adını ana istasyon zaten kullanıyor: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Farklı yarışma: ana istasyon {0}, {1} ise {2}
+Versione del protocollo diversa ({0} invece di {1})	Farklı protokol sürümü ({1} yerine {0})
+il nome {0} è già usato da un altro PC collegato: {1}	{0} adını bağlı başka bir PC zaten kullanıyor: {1}
+Rifiutata la connessione di {0}: {1}	{0} bağlantısı reddedildi: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	ana istasyonda az önce hayır dendi: birkaç dakika sonra yeniden deneyin
+ci sono già altri PC che aspettano di entrare: riprova fra poco	katılmayı bekleyen başka PC'ler zaten var: birazdan yeniden deneyin
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	ana istasyonda katılma isteğine kimse yanıt vermedi
+sulla postazione principale hanno detto di no	ana istasyonda hayır dendi
+la chiave di questo PC non è stata dimostrata	bu PC'nin anahtarı kanıtlanmadı
+{0} ha ricevuto la parola della rete	{0} ağın sözcüğünü aldı
+la postazione principale non ha dimostrato la sua chiave	ana istasyon anahtarını kanıtlamadı
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} öncekinden farklı bir anahtar kullanıyor: yeniden kurulduysa veya daha eski bir sürümü varsa onaylayın
+{0} deve accettare questo PC	{0} bu PC'yi kabul etmeli
+Chiesto di entrare nella rete di {0}: codice {1}	{0} ağına katılma istendi: kod {1}
 Non attivo	Etkin değil
 Master in ascolto sulla porta {0}	Ana istasyon {0} portunda dinliyor
 Indirizzo del master non impostato	Ana istasyonun adresi girilmemiş
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: ana istasyona ulaşılamıyor
 Interlock non attivo: master non raggiungibile	Interlock etkin değil: ana istasyona ulaşılamıyor
 Connessione rifiutata: {0}	Bağlantı reddedildi: {0}
 hello mancante	hello eksik
-il nome {0} è già usato dalla postazione principale: {1}	{0} adını ana istasyon zaten kullanıyor: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Farklı yarışma: ana istasyon {0}, {1} ise {2}
-Versione del protocollo diversa ({0} invece di {1})	Farklı protokol sürümü ({1} yerine {0})
-il nome {0} è già usato da un altro PC collegato: {1}	{0} adını bağlı başka bir PC zaten kullanıyor: {1}
-Rifiutata la connessione di {0}: {1}	{0} bağlantısı reddedildi: {1}
 {0} collegato{1}	{0} bağlandı{1}
 {0} scollegato	{0} bağlantısı kesildi
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	Ayarlar › Ağ › İstasyon adı içinden değiştirin (her PC'de farklı)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, ama QTC alışverişi yapmayan eski bir sürümle: güncelleyin
 Connessione al master {0}:{1}...	Ana istasyona bağlanıyor {0}:{1}...
 Master non raggiungibile: {0}	Ana istasyona ulaşılamıyor: {0}
+Collegamento rifiutato: {0}	Bağlantı reddedildi: {0}
 {0} fra {1} s	{0}: {1} s sonra
 Collegamento rifiutato: {0}. Nuovo tentativo	Bağlantı reddedildi: {0}. Yeni deneme
 Riconnessione	Yeniden bağlanma
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	değişim hakkı bitti: {0} itibarıyla serbest
 {0} libera alle {1}	{0}, {1} itibarıyla serbest
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log yapılandırılmamış (e-posta, parola, çağrı işareti, API anahtarı)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log erişimi reddetti: {0} — gönderimler durduruldu; e-posta, parola, çağrı işareti ve API anahtarını denetleyin
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log {0} ile QSO'yu kabul etmiyor: {1}. Diğerleri gönderilmeye devam ediyor
 Non connesso	Bağlı değil
 Connessione a {0}:{1}...	Bağlanıyor: {0}:{1}...
+{0} non risponde	{0} yanıt vermiyor
 Connesso a {0}:{1}	Bağlandı: {0}:{1}
 Connessione chiusa dal server	Bağlantıyı sunucu kapattı
+{0} non manda più niente da {1} minuti: mi ricollego	{0}, {1} dakikadır hiçbir şey göndermiyor: yeniden bağlanılıyor
 Errore: {0}	Hata: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Şimdi sked | pse sked {FREQ} {MODE} now?\n10 dk sonra sked | pse sked {FREQ} {MODE} at {TIME+10}?\nÇağırıyorum | calling you now {FREQ} {MODE}\nSen çağır | ok, you call first\nBekle | QRX 5 min pse\nDuyamıyorum | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nTeşekkürler | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Önce kullanıcı listesinden bir istasyon seçin
@@ -4055,7 +4211,9 @@ avvio	başlatma
 servizio	servis
 accordo ATU	ATU akordu
 menu impostazioni	ayarlar menüsü
+spegnimento	kapanıyor
 trama ACOM troppo lunga	ACOM veri çerçevesi çok uzun
+cambio banda non riuscito{0}	bant değişimi başarısız{0}
 riavvio del watchdog	watchdog yeniden başlatması
 corrente dei finali troppo alta	çıkış transistörlerinin akımı çok yüksek
 temperatura troppo alta (si azzera raffreddandosi)	sıcaklık çok yüksek (soğuyunca sıfırlanır)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	girişte aşırı sürme gücü
 temperatura eccessiva	aşırı sıcaklık
 avviso sconosciuto '{0}'	bilinmeyen uyarı '{0}'
 allarme sconosciuto '{0}'	bilinmeyen alarm '{0}'
-livello di potenza: L, M o H	güç seviyesi: L, M veya H
-l'Expert non è passato al livello {0}	Expert {0} seviyesine geçmedi
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert'te alarmları sıfırlayan komut yok
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert yanıt vermiyor (kapalı, yanlış port veya kablo, KTerm açık mı?)
 RX somma di controllo errata, scartato	RX sağlama toplamı hatalı, atıldı
 nessun ACK per il tasto 0x{0}	0x{0} tuşu için ACK yok
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert artık yanıt vermiyor ({1} istek yanıtsız)
 banda non gestita dall'Expert: {0}	Expert'in desteklemediği bant: {0}
+cambio banda superato da un altro comando	bant değişiminin yerini başka bir komut aldı
+cambio banda fermato dalla trasmissione	bant değişimi gönderim nedeniyle durduruldu
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert {0} m bandına geçmedi (bant etkin olmayabilir veya CAT ile kumanda ediliyor olabilir). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert {0} m bandına geçmedi (bant etkin olmayabilir veya CAT yönetiyor)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	Taurus 1.0K'da bu komut doğrulanmış değil: amplifikatörün kendi panelini kullanın
+solo in ricezione	yalnızca alımda
+TUNE solo in STBY	TUNE yalnızca STBY'da
+l'Expert non risponde: comando non mandato	Expert yanıt vermiyor: komut gönderilmedi
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Yinelenmeyecek: Expert'in ekranına bakın
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert tuşu aldı ama durum değişmedi
+l'Expert non ha confermato il tasto	Expert tuşu doğrulamadı
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert tuşu doğrulamadı. Yinelenmeyecek: Expert'in ekranına bakın
+livello di potenza: L, M o H	güç seviyesi: L, M veya H
+l'Expert non è passato al livello {0}	Expert {0} seviyesine geçmedi
+Luce del display: l'Expert non ha confermato il tasto	Ekran ışığı: Expert tuşu doğrulamadı
+serve il cavo USB: per rete non si può accendere	USB kablosu gerekli: ağ üzerinden açılamaz
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K programdan açılamaz
+la porta è usata anche da un'altra funzione del programma	portu programın başka bir işlevi de kullanıyor
+accensione già in corso	açma işlemi zaten sürüyor
+l'Expert risponde già: è acceso	Expert zaten yanıt veriyor: açık
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	açma: DTR yukarı, aşağı, RTS {0} ms yukarı, RTS aşağıdayken DTR yukarı
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	darbe gönderildi ama Expert yanıt vermiyor: açılıp açılmadığına bakın. Darbe kendiliğinden yinelenmez
 {0}: apertura	{0}: açılıyor
 {0}: lettura parametri	{0}: parametreler okunuyor
 {0}: attivazione ricezione	{0}: alım etkinleştiriliyor
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	bağlandı: {0}, adres {1}
 {0}: scopio in rete non ancora disponibile	{0}: ağ üzerinden skop henüz kullanılamıyor
 scopio di {0} (CI-V {1}h) sul flusso di rete	ağ akışında {0} skopu (CI-V {1}h)
 collegamento perso (nessuna risposta da {0} da {1} s)	bağlantı koptu ({0} {1} s'dir yanıt vermiyor)
-{0} non risponde	{0} yanıt vermiyor
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; birazdan yeniden denenecek
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: bağlı değil, {0} bayt atıldı
 solo ricezione	yalnızca alım
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	telsizde spektrum aç�
 sulla radio lo spettro dev'essere acceso	telsizde spektrum açık olmalıdır
 ; servono 115200 baud)	; 115200 baud gerekli)
 scegli DTR o RTS per il CW	CW için DTR veya RTS seçin
+{0} non è aperta	{0} açık değil
 questa radio o questa versione di Hamlib non inviano CW via CAT	bu telsiz veya bu Hamlib sürümü CAT ile CW göndermiyor
 scegli DTR o RTS per l'FSK	FSK için DTR veya RTS seçin
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	bu port 1,5 durdurma bitini desteklemiyor: 2 durdurma biti kullanılıyor
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} yok: port numarası yanlış veya kablo takılı değil
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: bağdaştırıcı 5 bitle {1} baud kabul etmiyor ({2}). DTR/RTS'de FSK veya bir FTDI bağdaştırıcı kullanın
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} zaten başka bir program tarafından kullanılıyor veya izin yok (Linux'ta dialout grubu)
 {0}: apertura non riuscita	{0}: açılamadı
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	DTR/RTS'de PTT için port gerekli
 per il PTT via CAT serve la radio	CAT ile PTT için telsiz gerekli
 PTT su {0} di {1}	PTT: {0}, port {1}
 radio non collegata	telsiz bağlı değil
-{0} non è aperta	{0} açık değil
 la radio non ha risposto al comando	telsiz komuta yanıt vermedi
+il programma non risponde e stava trasmettendo	program yanıt vermiyor ve gönderimdeydi
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	program gönderimdeyken çöktü veya zorla kapatıldı
+il programma risponde di nuovo	program yeniden yanıt veriyor
+{0}: ricezione	{0}: alım
+{0}: rinuncio	{0}: vazgeçildi
+la radio non risponde	telsiz yanıt vermiyor
 WinKeyer {0} su {1}	WinKeyer {0}, port {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer {0} portunda yanıt vermiyor (portu, kabloyu ve beslemeyi denetleyin; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	{0} portundaki WinKeyer açılışa yanıt vermedi (host open)
 WinKeyer non pronto	WinKeyer hazır değil
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: izin reddedildi. Linux'ta kullanıcıyı dialout grubuna ekleyin (sudo usermod -aG dialout $USER) ve yeniden oturum açın; ya da portu başka bir program kullanıyor
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} zaten başka bir program tarafından kullanılıyor (başka bir logger, Omni-Rig, WSJT-X, fldigi…): onu kapatın veya portu YA-CONTEST'e bırakın
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} yok: port numarası yanlış veya kablo takılı değil
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: bağdaştırıcının desteklemediği ayarlar ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} yanıt vermiyor (adres veya port yanlış, aygıt kapalı veya TCP portu etkin değil)
 {0}: collegamento chiuso dall'altra parte	{0}: bağlantıyı karşı taraf kapattı
@@ -4408,6 +4590,7 @@ porta non indicata	port belirtilmemiş
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} YA-CONTEST'in başka bir işlevi tarafından {1} ile zaten açık: burada da kullanmak için aynı ayarlar gerekli (şu an {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: bu portun DTR/RTS hatları yok (ağ bağlantısı)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: {1} hattı zaten {2} için kullanılıyor, {3} için de kullanılamaz
+porta caduta	port bağlantısı koptu
 {0}: scrittura non riuscita ({1})	{0}: yazma başarısız ({1})
 {0}: lettura non riuscita ({1})	{0}: okuma başarısız ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	paylaşılan portta Hamlib PTT'si RIG veya NONE olmalı: DTR ve RTS'yi YA-CONTEST yönetir
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» yürütülmedi (RPRT {
 rigctld: frequenza non leggibile	rigctld: frekans okunamıyor
 nessuna risposta	yanıt yok
 il controllore non accetta la velocità: rampa non usata	kontrolcü hız komutunu kabul etmiyor: hız rampası kullanılmadı
+{0}: porta persa	{0}: port kayboldu
 il controllore GS-232 non risponde	GS-232 denetleyicisi yanıt vermiyor
 risposta GS-232 non valida: {0}	geçersiz GS-232 yanıtı: {0}
 il controllore SPID non risponde	SPID denetleyicisi yanıt vermiyor
 il controllore EasyComm non risponde	EasyComm denetleyicisi yanıt vermiyor
 risposta EasyComm non valida: {0}	geçersiz EasyComm yanıtı: {0}
+EasyComm I non ha il comando di STOP	EasyComm I'de STOP komutu yok
 il controllore Prosistel segnala un errore{0}	Prosistel denetleyicisi hata bildiriyor{0}
  (codice {0})	 (kod {0})
 Prosistel su {0}	Prosistel, port {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld {0}:{1} adresinde yanıt vermiyor
 rotctld ha chiuso il collegamento	rotctld bağlantıyı kapattı
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP {0} portu meşgul: rotorun konumu okunmayacak ({1})
 invio UDP al programma dei rotori non riuscito: {0}	rotor programına UDP gönderimi başarısız: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: komut 2 saniye içinde çıkmadı
 RX nessuna risposta in {0} ms	RX {0} ms içinde yanıt yok
 RX (senza terminatore) {0}	RX (sonlandırıcısız) {0}
 RX incompleta	RX eksik
 {0}° è fuori dalla corsa	{0}° dönüş aralığının dışında
 {0}° è dentro un settore vietato{1}	{0}° yasak bir sektörün içinde{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	{0}° yönüne varmak için antenin yasak bir sektörden geçmesi gerekirdi{1}
+STOP non arrivato: {0}	STOP ulaşmadı: {0}
+il controllore non risponde	denetleyici yanıt vermiyor
+gira ancora dopo lo STOP	STOP'tan sonra hâlâ dönüyor
 porta AUX 0…9	AUX portu 0…9
 valore AUX 0…255	AUX değeri 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP telsiz 1'i veya telsiz 2'yi yönetir
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	yalnızca klasik TIFF (BigTIFF değil)
 atteso float32	float32 bekleniyordu
 georeferenziazione assente	coğrafi referans yok
+immagine del terreno incompleta	arazi görüntüsü eksik
 compressione non gestita: {0}	desteklenmeyen sıkıştırma: {0}
 DEM: scarico {0}	DEM: indiriliyor {0}
 DEM pronto	DEM hazır
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} bölge indirilemedi, birkaç dakika sonra yeniden denenecek
+scaricamento interrotto	indirme yarıda kesildi
+la linea non risponde	hat yanıt vermiyor
+Sicuro? Cancella {0}	Emin misiniz? Sil: {0}
+Svuota ({0})	Boşalt ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	İndirilmiş Copernicus arazisini diskten siler. İndirme açıksa gereken bölgeler yeniden indirilir.
 ON4KST: collegato	ON4KST: bağlı
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: bağlantı kesildi, {0} s sonra yeniden denenecek
 Bande WARC	WARC bantları
@@ -4563,6 +4759,7 @@ accesso rifiutato	erişim reddedildi
 password errata	yanlış parola
 ON4KST: accesso come {0}	ON4KST: {0} olarak giriş
 ON4KST: password errata	ON4KST: yanlış parola
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Bu ayarlarla açık bir VHF modülü zaten var: onu kullanın. Görmüyorsanız açık pencereler arasında arayın veya kapatın, sonra yeniden deneyin.
 YA-CONTEST non è avviato	YA-CONTEST çalışmıyor
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF modülü ana programla birlikte çalışır: logu, bandı ve aradığınız istasyonu oradan alır. Önce YA-CONTEST'i başlatın (ağ ayarlarında «VHF modülü bağlantısı» açık olarak), sonra bu modülü yeniden açın.
 Sked (dalla chat ON4KST e a mano)	Sked'ler (ON4KST sohbetinden ve elle)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	bu bantta zaten çalışıldı
 da collegare	çalışılacak
  · quadrato nuovo	 · yeni kare
 Quadrati nuovi in questa direzione ({0}): {1}	Bu yöndeki yeni kareler ({0}): {1}
+Mappa tropo	Tropo haritası
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Ayrı bir pencerede, GFS modelinden renkli tropo tahmini ve yakın ülkelere doğru kanal (duct) araması
+Manca il locatore della stazione in YA-CONTEST	YA-CONTEST'te istasyon lokatörü eksik
+{0} — dati insufficienti per cercare i condotti	{0} — kanalları aramak için veri yetersiz
+Scaricamento dei dati tropo spento nelle impostazioni	Tropo verilerinin indirilmesi ayarlarda kapalı
+Verifica annullata	Denetim iptal edildi
+Verifica dei condotti non riuscita: {0}	Kanal denetimi başarısız: {0}
+Verifica di nuovo	Yeniden denetle
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo haritası (GFS tahmini)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Kanalları yeniden hesaplar; hâlâ geçerli olan veriler yeniden indirilmez
+debole	zayıf
+discreto	orta
+buono	iyi
+forte	güçlü
+molto forte	çok güçlü
+condotto probabile	kanal muhtemel
+condotto possibile	kanal mümkün
+Cerco i condotti…	Kanallar aranıyor…
+Nessuna verifica dei condotti	Kanal denetimi yok
+Gira a {0}°	{0}° yönüne döndür
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Kanallar {0} UTC'de denetlendi, sonraki {1} saat · {2} UTC GFS'i ({3}) · anten deniz seviyesinden {4} m yukarıda{5}
+ (suolo del modello)	 (modelin zemin yüksekliği)
+ · senza climatologia ITU-R P.453	 · ITU-R P.453 klimatolojisi olmadan
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Tahmin, yaklaşık 100 km'lik ızgara hücrelerine dayanır: nerede deneneceğini söyler, bağlantıyı garanti etmez.
 Calcola	Hesapla
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Yağmurlar: {0}. Maksimum, güneş boylamından hesaplanır; radyantın saatleri ve yönü basitleştirilmiş bir modelle (radyant ufkun üstünde, orta yükseklikte ve yolun yanında olması daha iyidir).
 Corrispondente:	Karşı istasyon:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	{0} konumundan Ay: az {1}° el {2}°
 da {0}: az {1}° el {2}°	{0} konumundan: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Kendi yankımın Doppler'i {0} Hz
 con {0} {1} Hz	{0} ile {1} Hz
-Mostra	Göster
 ultimi QSO	son QSO'lar
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Her QSO'dan sonra o istasyonla yarışmanın daha yüksek bantları burada görünür.
 Invia in chat e crea gli sked	Sohbete gönder ve sked oluştur
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Sonraki yön: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	sohbette veya cluster'da {0}, bilinen {1} tane daha{2}
  · {0}° di rotazione	 · {0}° dönüş
  · nessun rotore: gira a mano	 · rotor yok: elle döndür
-Gira a {0}°	{0}° yönüne döndür
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	çalışılacak {0} · {1} km
 nessuno adesso · {0} note	şu an kimse yok · bilinen {0}
@@ -4776,7 +4995,10 @@ Puntamento	Yönlendirme
 Nel fascio	Huzmede
 Multibanda	Çok bantlı
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Lokatör veritabanlarındaki istasyonlar da (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Hepburn ve F5LEN tropo haritalarını indir (6 saatte bir, LIVETROPOVHF gibi)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Tropo verilerini indir: GFS profilleri ile Hepburn ve F5LEN haritaları (en çok 6 saatte bir)
+Pulsante «Mappa tropo» in alto nella finestra	Pencerenin üstünde «Tropo haritası» düğmesi
+Aprendo la mappa tropo cerca da solo i condotti	Tropo haritası açılınca kanalları kendiliğinden ara
+vuoto = dal terreno scaricato o dal modello	boş = indirilmiş araziden veya modelden
 Hepburn Europa	Hepburn Avrupa
 Hepburn Europa NO	Hepburn KB Avrupa
 Hepburn Europa E	Hepburn D Avrupa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	En çok mesafe (km)
 Strumenti VHF: previsione tropo	VHF araçları: tropo tahmini
 Indice	Endeks
+Quota del terreno (m sul mare)	Arazi yüksekliği (deniz seviyesinden m)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Haritalar William Hepburn (dxinfocentre.com) ve F5LEN'e (tropo.f5len.org) aittir; onları okuyan motor IC8TEM'in LIVETROPOVHF programınınkidir. Kurulu bir LIVETROPOVHF'nin klasörünü belirtirseniz ve orada yeni haritalar varsa, modül hiçbir şey indirmeden onları kullanır.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«kendi (GFS)», LIVETROPOVHF'in burada GFS modeli profillerinden hesaplanan kendi tahminidir: bunu seçtiğinizde modül, dört karakterli karenizin çevresinde yaklaşık 1000 km'lik veriyi her yeni çalıştırmada NOMADS'tan (NOAA) indirir (günde 4 kez, yaklaşık bir buçuk dakika).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«kendi (GFS)», LIVETROPOVHF'nin kendi tahminidir ve burada GFS modelinin profillerinden hesaplanır. Tropo haritası ve kanal araması için de kullanılır. Modül, dört karakterli karenizin çevresindeki yaklaşık 1000 km'nin profillerini her yeni çalıştırmada (günde 4 kez, yaklaşık bir buçuk dakika) NOMADS'tan (NOAA) indirir.
 Strumenti VHF: multibanda	VHF araçları: çok bantlı
 Messaggio di QSY	QSY mesajı
 Frequenze di QSY	QSY frekansları
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked'e kalan (dakika)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Mesajda: {freq} = MHz cinsinden frekans, {call} = çağrı işareti, {band} = bant.
 Strumenti VHF: EME	VHF araçları: EME
 Elevazione minima Luna (°)	En az Ay yükselişi (°)
+probabile	muhtemel
+possibile	mümkün
+dati insufficienti	veri yetersiz
+mancano i profili del modello in quella zona	o bölge için modelin profilleri eksik
+nessuno strato che faccia da condotto	kanal oluşturan bir katman yok
+il condotto si ferma troppo presto	kanal çok erken bitiyor
+il condotto è troppo lontano dalla quota dell'antenna	kanal antenin yüksekliğinden çok uzakta
+il condotto copre solo una parte della tratta	kanal yolun yalnızca bir bölümünü kapsıyor
+antenna fuori dal condotto: il segnale entra a fatica	anten kanalın dışında: sinyal zor giriyor
+il corrispondente resta fuori dal condotto	karşı istasyon kanalın dışında kalıyor
+vento, mare caldo o temporali possono romperlo	rüzgâr, sıcak deniz veya gök gürültülü fırtınalar kanalı bozabilir
+strato sottile per questa banda	bu bant için ince katman
+strato stimato senza la climatologia ITU-R P.453	katman ITU-R P.453 klimatolojisi olmadan tahmin edildi
+dati insufficienti: {0}	veri yetersiz: {0}
+nessun condotto a {0} MHz: {1}	{0} MHz'de kanal yok: {1}
+l'antenna è dentro	anten kanalın içinde
+l'antenna è sotto di {0} m	anten kanalın {0} m altında
+l'antenna è sopra di {0} m	anten kanalın {0} m üstünde
+condotto {0} fra {1} sul mare · {2} · {3}	kanal {0}, deniz seviyesinden yükseklik {1} · {2} · {3}
+Zona della stazione: {0}	İstasyon bölgesi: {0}
 risposta troppo grande	yanıt çok büyük
 NOMADS: risposta {0}, attendo 30 s	NOMADS: yanıt {0}, 30 s bekleniyor
 NOMADS non risponde	NOMADS yanıt vermiyor
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	alınan verilerde geçerli profil 
 Previsione propria: interrotta	Kendi tahmini: durduruldu
 Previsione propria non riuscita: {0}	Kendi tahmini başarısız: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Kendi tahmini: {1} kaynağından {0} UTC GFS'i, {2} nokta, {3} UTC'de hesaplandı
+griglia salvata rovinata	kayıtlı ızgara bozuk
 Indice tropo: nessun dato	Tropo endeksi: veri yok
 taratura assente	kalibrasyon yok
+{0} {1}: nessuna mappa in elenco	{0} {1}: listede harita yok
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} harita okundu
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo endeksi: {0} harita {1} UTC'de indirildi
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo endeksi: {0} harita {1} UTC'de indirildi{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} tanesi öncekilerden kaldı (eksik indirme)
 Indice tropo: nessuna mappa letta{0}	Tropo endeksi: hiçbir harita okunamadı{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo endeksi: {0} harita ({1} UTC'de indirildi)
 Indice tropo salvato non leggibile: {0}	Kayıtlı tropo endeksi okunamıyor: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo endeksi: {0} harita ({1} UTC'de indirildi)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo endeksi: LIVETROPOVHF'den {0} harita ({1} UTC'de indirildi)
 Italia	İtalya
 Sardegna	Sardinya
@@ -4861,8 +5107,6 @@ Libia	Libya
 nessun dato	veri yok
 normale	normal
 miglioramento	iyileşme
-forte	güçlü
-molto forte	çok güçlü
 condotto	dalga kılavuzu
 cornice non trovata	harita çerçevesi bulunamadı
 estremi lat/lon della regione da inserire	bölgenin lat/lon sınırları girilmeli
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Panadapter'i kapat
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST'te kaynak değişti: panadapter yeniden açılıyor…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST SDR isteğine yanıt vermiyor (ana programın eski sürümü mü?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapter ayrı bir pencerede (buraya geri getirmek için kapatın).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	YA-CONTEST bağlantısı kesildi: burada yeniden açmak için «Panadapter'i aç» düğmesine basın
 Impostazioni del modulo VHF	VHF modülü ayarları
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Frekans yazan istasyonlar panadapter'de görünür; daha önce çalışılanlar band map'te taşınır. Kapalı: sohbet metni hiçbir şeyi taşımaz.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (NBMODES-IC8TEM gibi)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Uçaklar: diğer kaynaklar
 Chiave airplanes.live	airplanes.live anahtarı
 Richiesta ogni (s)	İstek aralığı (s)
 Calcolo interno	Dahili hesaplama
+Terreno sul disco	Diskteki arazi
 Fattore k	k katsayısı
 Corridoio (km)	Koridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Arazi: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Alana koy (YA-CONTEST)
 Testo AS in chat	Sohbete AS metni
 Mostra in AirScout	AirScout'ta göster
 Scollega ON4KST	ON4KST bağlantısını kes
+Collegamento con YA-CONTEST ripreso	YA-CONTEST bağlantısı yeniden kuruldu
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST kapandı (veya yanıt vermiyor): VHF modülü kapanıyor.
 ON4KST: scollegato	ON4KST: bağlantı kesildi
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: Ayarlar'da çağrı işareti ve parolayı girin
@@ -5150,3 +5397,4 @@ Anno	Yıl
 Classe	Sınıf
 Stazione bonus	Bonus istasyonu
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI şubesinin kodu, 3 karakter (örn. T01)

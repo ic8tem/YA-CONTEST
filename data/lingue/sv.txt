@@ -4,6 +4,11 @@ Ampli: {0}	Slutsteg: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: bandet ingår inte i den öppna contesten (bara varning)
 Ampli di nuovo in OPER ({0})	Slutsteget åter i OPER ({0})
 Trasmissione bloccata: {0}	Sändningen spärrad: {0}
+non conferma i {0}	bekräftar inte {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Sändningen spärrad: slutsteget sänder redan och {0}
+l'amplificatore {0}	slutsteget {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Slutsteg i STBY: {0}, sändning med enbart radion
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Slutsteg: det var i OPER och svarar inte, kontrollera band och STBY på slutsteget
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Sändningen spärrad: {0} och slutsteget bekräftar inte STBY
 Amplificatore non risponde: è acceso?	Slutsteget svarar inte: är det på?
 Ampli: non risponde, è acceso?{0}	Slutsteg: svarar inte, är det på?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	inget slutsteg
 ACOM serie S (500S…2020S)	ACOM S-serien (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (nätverk)
 Ampli Italab: allarme {0}	Slutsteg Italab: larm {0}
+Ampli Italab: {0}	Slutsteg Italab: {0}
 ROS	SWR
 potenza	effekt
 corrente	ström
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Slutsteg SPE: {0}
 Ampli KPA500: {0}	Slutsteg KPA500: {0}
 Ampli KPA1500: {0}	Slutsteg KPA1500: {0}
 Ampli PowerGenius: {0}	Slutsteg PowerGenius: {0}
-Ampli: cambio banda non riuscito	Slutsteg: bandbytet misslyckades
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: högst {1} W från radion (programmet reglerar inte effekten)
 Frequenza non cambiata: {0}	Frekvensen inte ändrad: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Rätta: Inställningar › Radio › Tabell per band
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filter {0}: {1} Hz
 largo	brett
 stretto	smalt
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Sändningen stoppad: programmet hade inte svarat på 5 sekunder
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Fjärradio (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	fjärradio (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Stark vind: {0} km/h från {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vind {0} km/h: antennen i vindriktningen, {1}°
 TX vietato: {0}	TX förbjudet: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: huvudplatsen är nu {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: nätverkets hemliga ord har skapats. De andra datorerna ber om att få gå med och godkänns här
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: den här datorn har kommit med i nätverket, det hemliga ordet mottaget och sparat
+ (ATTENZIONE, altro nominativo: {0})	 (VARNING, annan anropssignal: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} visar en annan nyckel än tidigare{1}: är det samma dator, ominstallerad?
+, codice {0}	, kod {0}
+È lo stesso PC	Det är samma dator
+Rifiuta	Neka
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} ber om att få gå med i nätverket: visar den datorn koden {1}?
+Accetta	Godkänn
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Begäran om att gå med i nätverket är skickad: kontrollera koden {0} på huvudplatsen och tryck på Godkänn
+Non collegato: {0}. Si continua a registrare qui	Inte ansluten: {0}. Loggningen fortsätter här
+Chiedi di nuovo	Fråga igen
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Två huvudplatser: {0} blev det{1} medan den här var frånkopplad
 un'altra	en annan
  alle {0}	 kl. {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Klockan kontrollerad mot {0} kl. {1} UTC: avvikelse {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Varning: {0} (server {1}). QSO-tiderna blir fel: synkronisera datorns klocka.
 Orologio a posto: scarto {0} s ({1})	Klockan stämmer: avvikelse {0} s ({1})
-Importa {0}	Importera {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	I filen: {0}, som inte {1} i denna logg.\n\nDe läggs in som en annan operatörs, med egna dubbletter, egna poäng och egen EDI-fil. Komplettera sedan lokator och uppgifter i Gruppens operatörer.
-{0} QSO di {1}	{0} QSO av {1}
-c'è	finns
-ci sono	finns
-Aggiungi e importa	Lägg till och importera
 loc	loc
 Split: radio non collegata	Split: radion inte ansluten
 Split: non durante la trasmissione	Split: inte under sändning
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Förslag: {0}° · {1} att köra
 Consiglio: {0}°	Förslag: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automatisk)
 Direzione sconosciuta: serve il locatore	Okänd riktning: lokatorn behövs
-Rotore fermo	Rotorn stoppad
-Rotori fermi	Rotorer stoppade
+STOP ai rotori…	STOP till rotorerna…
+STOP al rotore…	STOP till rotorn…
+fermo	stoppad
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP skickat, men den anger inte var den står: kontrollera att den har stannat
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP KOM INTE FRAM ({0}). Försöker igen; om den fortfarande vrider sig, bryt strömmen till styrenheten
+gira ancora dopo lo STOP, lo ripeto	vrider sig fortfarande efter STOP, jag upprepar det
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	VRIDER SIG FORTFARANDE efter tre STOP: bryt strömmen till styrenheten
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP KOM ALDRIG FRAM ({0}): kontrollera antennen, och om den vrider sig bryt strömmen till styrenheten
 In trasmissione: l'accordatore non si tocca	Under sändning rörs inte tunern
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-server 0.6.3: avstämningen kan spärra sändningen i några minuter (den som sitter vid radion har företräde); uppdatera servern till 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY i FSK inte aktivt (linje eller port ej tillgänglig): kontrollera Inställningar › Radio eller välj AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom via LAN: radions IP-adress saknas (Inställningar › Radio)
 Radio non collegata: {0} (ritento)	Radion inte ansluten: {0} (försöker igen)
 WinKeyer pronto	WinKeyer klar
+WinKeyer: {0} (ritento)	WinKeyer: {0} (försöker igen)
 lettera per lettera	bokstav för bokstav
 Keyer CW: {0}	CW-keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (försöker igen vid nästa sändning)
+non aperta: {0}	inte öppnad: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT-porten är öppnad av Hamlib: aktivera den interna bryggan för att använda DTR/RTS på samma port.
+{0} (riprovo alla prossima trasmissione)	{0} (försöker igen vid nästa sändning)
 Nessuna radio (Impostazioni › Radio)	Ingen radio (Inställningar › Radio)
 {0} · collegamento…	{0} · ansluter…
 {0} · errore: {1}	{0} · fel: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer inte konfigurera
 il keyer CW non è pronto (Impostazioni › Radio)	CW-keyern är inte klar (Inställningar › Radio)
 In fonia i tasti F suonano i messaggi registrati	På foni spelar F-tangenterna upp de inspelade meddelandena
 Trasmissione: {0}	Sändning: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Meddelandet gick inte iväg: PTT är inte klar (Inställningar › Radio)
+il PTT non è pronto	PTT är inte klar
 Messaggio non partito: la radio non è collegata	Meddelandet gick inte iväg: radion är inte ansluten
 il keyer CW non ha trasmesso	CW-keyern sände inte
 il keyer FSK non ha trasmesso	FSK-keyern sände inte
 RTTY in FSK non attivo	RTTY i FSK inte aktivt
 libreria RTTY non trovata	RTTY-biblioteket hittades inte
+il PTT non è pronto (Impostazioni › Radio)	PTT är inte klar (Inställningar › Radio)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: en sändning pågår, vänta tills den är slut eller stoppa den med Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: fjärradion kan inte sända just nu
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: kräver en CW-keyer (DTR/RTS, WinKeyer, ljud) eller radion ansluten via CAT
 {0} in coda ({1})	{0} i kö ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-avkodare: {0} — nytt f�
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-avkodaren inte tillgänglig: {0} (kontrollera ljudingången i Inställningar › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY avstämt: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY inte tillgängligt: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO från en annan dator ({0}) mottaget och inte loggat. Om din WSJT-X körs där, slå på «Från en annan dator» i Inställningar › Nätverk
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X inte anslutet: UDP-port {0} används redan exklusivt av ett annat program (JTAlert, GridTracker, en annan logger eller en kopia av YA-CONTEST som fortfarande är öppen). Stäng det, eller använd multicastadressen 224.0.0.1 i WSJT-X och här (Inställningar › Nätverk), så tar alla emot.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-post, lösenord, anropssignal eller API-nyckel saknas (Inställningar › Nätverk)
 Registrato da {0}: {1}	Loggat av {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Kluster inte anslutet, inte skickat: {0}
 Al cluster: {0}	Till klustret: {0}
 Scrivi il nominativo da segnalare	Skriv anropssignalen som ska spottas
 Spot inviato: {0}	Spott skickad: {0}
+{0} delle {1}	{0} kl. {1}
 Multi-op: regole «{0}»	Multi-op: regler «{0}»
 Multi-op non avviato: {0}	Multi-op inte startat: {0}
 Automatica (dal contest e dalla categoria)	Automatisk (enligt contesten och klassen)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	frekvensen ligger i fyrsegmentet
 la frequenza della radio col transverter è impossibile	radions frekvens med transvertern är omöjlig
 fermata dall'amplificatore	stoppad av slutsteget
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW-tangentbord: ingen CW-keyer (Inställningar › Radio)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW-tangentbord: PTT är inte klar (Inställningar › Radio)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API-nyckeln nekad, sändningarna stoppade ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(begränsade data: QRZ:s XML-abonnemang krävs)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: inga QSO att skicka för {0}, loggens anropssignal på Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Inga QSO att exportera
 Cartella per i file EDI (uno per banda)	Mapp för EDI-filerna (en per band)
 Scritti {0} file EDI{1} in {2}	{0} EDI-filer skrivna{1} i {2}
  di {0} operatori	 för {0} operatörer
+; tenuti i tuoi: {0}	; dina egna behållna: {0}
 Testo	Text
 Esportazione non riuscita: {0}	Exporten misslyckades: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Uppgiven poäng ({0}): {1}   {2} QSO, poäng {3}, multiplikatorer {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnosfil sparad: {0}
 File di diagnosi non creato: {0}	Diagnosfil inte skapad: {0}
 Salva {0}	Spara {0}
 Salvato {0}	{0} sparad
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Importera Cabrillo-, ADIF- eller EDI-logg till den öppna contesten
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO importerade ({1} fanns redan)
- e {0} QTC ({1} già presenti)	 och {0} QTC ({1} fanns redan)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC utelämnade: den här contesten har inga
-Importazione non riuscita: {0}	Importen misslyckades: {0}
 Importa macro N1MM (.mc)	Importera N1MM-makron (.mc)
 Macro N1MM	N1MM-makron
 Macro non lette: {0}	Makron inte lästa: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Räkna om
 Non riesco a calcolare le categorie di questo log.	Det går inte att räkna ut klasserna för denna logg.
 Log	Logg
-importazione di {0} QSO	import av {0} QSO
+importazione di {0} QSO{1}	import av {0} QSO{1}
+ e {0} QTC	 och {0} QTC
 inserimento di {0}	inmatning av {0}
 modifica di {0}	ändring av {0}
 cancellazione di {0}	borttagning av {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Utanför de tillåtna banden
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: slutsteget går till standby och du sänder utan det (före PTT väntar programmet på bekräftelsen). Aldrig kommandon under sändning.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Återställ OPER när du är tillbaka på ett tillåtet band (bara om programmet hade satt STBY och utan larm)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Varna när bandet inte hör till den öppna contesten (bara varning)
+Pannello SPE Expert	SPE Expert-panel
+Pannello con comandi e strumenti dell'Expert	Panel med Experts reglage och mätare
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Från menyn Inställningar › SPE Expert-panel, eller med högerklick på slutstegets status längst ner. Bara för SPE Expert.
 Rotore	Rotor
 Rotori d'antenna…	Antennrotorer…
 Rotori	Rotorer
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Anslutning till VHF-modul
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST-chatt, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Bara på den här datorn (127.0.0.1:12071). VHF-modulen startar bara om rutan är markerad.
 Ricevi decodifiche e QSO	Ta emot avkodningar och QSO
+Da un altro PC	Från en annan dator
+Accetta anche WSJT-X che gira su un altro computer	Ta även emot WSJT-X som körs på en annan dator
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Av: bara programmen på den här datorn räknas, och QSO från en annan plats kommer inte in två gånger. Slå på det om din WSJT-X finns på en annan dator än den här.
 Porta UDP	UDP-port
 Indirizzo multicast	Multicastadress
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Valfritt, t.ex. 224.0.0.1: samma ska anges i WSJT-X (Inställningar › Reporting › UDP Server). Behövs om även JTAlert eller GridTracker tar emot från WSJT-X.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Hämta den och installera den 
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Aldrig under contesten. Utan denna bock meddelar programmet dig och frågar vad du vill göra.
 Questa installazione	Denna installation
 Backup	Säkerhetskopia
+Sfoglia…	Bläddra…
+Cartella per le copie di sicurezza del log	Mapp för loggens säkerhetskopior
 Cartella di copia (anche cloud)	Kopieringsmapp (även molnet)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	T.ex. OneDrive- eller Dropbox-mappen, eller ett USB-minne. En kopia var 10:e QSO och var 10:e minut, med datum och tid i namnet: de 5 senaste av varje logg sparas.
 Senza cartella	Utan mapp
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Varje loggat QSO går även till QL
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Bara nya QSO: rättelser och borttagningar som görs i YA-CONTEST når inte QLog. För hela loggen: Arkiv › Skicka hela loggen till QLog (hoppar över QSO som redan finns).
 Metodo	Metod
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Databas: skriver direkt i qlog.db (bara tillägg, aldrig ändringar i QLogs rader). Med QLog öppet syns de nya QSO:na i dess tabell först när QLog läser om den (byte av filter eller omstart): QLog märker inte själv vad andra program skriver. UDP: säkrare med QLog öppet, QLog loggar dem som dem från WSJT-X.
-Sfoglia…	Bläddra…
 qlog.db di QLog	QLogs qlog.db
 File qlog.db	Fil qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Tomt = QLogs standardfil (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Huvudplatsens adress
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Bara för de sekundära: IP eller namn på huvuddatorn (t.ex. 192.168.1.10).
 Porta TCP	TCP-port
 Parola segreta	Hemligt ord
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Samma på alla platser: den som inte känner till det kan inte skicka QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Huvudplatsen skapar det själv och skickar det till de datorer du godkänner: det behöver inte skrivas in. Skriv in det för hand bara på datorer med en äldre version. Den som inte känner till det kan inte skicka QSO.
+PC di fiducia	Betrodda datorer
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Datorerna som redan har kommit med i nätverket: de känns igen på sin nyckel. «Ta bort» på huvudplatsen byter också ordet: de andra betrodda datorerna får det nya av sig själva.
  Per {0} con la categoria «{1}»: {2}.	 För {0} med klassen «{1}»: {2}.
 Regole di trasmissione	Sändningsregler
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatisk = enligt den öppna contestens regelverk och klassen (multi-single, multi-two, multi-multi).{0} De andra valen tvingar fram ett visst regelverk.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Ta bort S&P-versionen
 In S&P il tasto torna a mandare il messaggio di RUN	I S&P sänder tangenten åter meddelandet för RUN
 Sì (Invio)	Ja (Enter)
 No (Esc)	Nej (Esc)
-Importa un file EDI	Importera en EDI-fil
-contest senza nome	contest utan namn
-QSO nuovi: {0}   Già nel log: {1}	Nya QSO: {0}   Redan i loggen: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Redan i loggen = samma station, samma band, inom {0} minuter. De i loggen ändras inte.{1}
- Righe ERROR lasciate fuori: {0}.	 Utelämnade ERROR-rader: {0}.
-Unisci {0} QSO	Lägg in {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO importerade från {1}. «Ångra senaste ändringen» tar bort alla på en gång
+File EDI cambiato a mano	EDI-fil ändrad för hand
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Den här filen har ändrats efter att YA-CONTEST skrev den:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Behåll min»: den förblir som den är, även om du rättar loggen senare. «Skriv om»: den görs om från loggen, och rättelserna som gjorts för hand i filen går förlorade.
+Tieni il mio	Behåll min
+Riscrivi	Skriv om
 Log EDI per l'invio	EDI-loggar för insändning
 Cambia cartella…	Byt mapp…
 Cartella per i log EDI (uno per banda)	Mapp för EDI-loggarna (en per band)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Anmärkningar (klick = markerar Q
 Log EDI per l'invio — {0}	EDI-loggar för insändning — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Inga QSO i loggen: det finns inget att skicka in.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{0} EDI-filer skrivna för {1} operatörer, var och en med sin anropssignal, och en rapport för varje: var och en skickar sina egna. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} EDI-filer skrivna ({1}) och rapporten {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} EDI-filer{1} och rapporten {2} skrivna. 
 Nessun problema trovato: pronti per l'invio.	Inga problem hittade: klara att skickas in.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} fel och {1} varningar att se över före insändning.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nDina egna behållna, ändrade för hand: {0}. Kontrollen gäller loggen, inte de filerna. «Kontrollera igen och skriv om» frågar på nytt.
 Scrittura in {0} non riuscita: {1}	Det gick inte att skriva i {0}: {1}
 File di:	Filer för:
 , 1 errore	, 1 fel
@@ -1569,6 +1602,9 @@ Entro il	Senast den
 {0} — {1} errori, {2} avvisi	{0} — {1} fel, {2} varningar
 Tutte le bande	Alla band
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klick: markerar QSO:t i loggen (dubbelklicka i loggen för att redigera det)
+Errore imprevisto	Oväntat fel
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Oväntat fel: sändningen har stoppats, programmet fortsätter.\n\n{0}\n\nDetaljerna finns i felloggen: Hjälp › Öppna diagnosmappen.
+Errore imprevisto: {0}	Oväntat fel: {0}
 Operatori, ognuno col suo nominativo — {0}	Operatörer, var och en med sin anropssignal — {0}
 Prima di cominciare in gruppo:\n{0}	Innan ni börjar i grupp:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Varje operatör har sina egna dubbletter, sina egna poäng och sin egen EDI-fil. Det du lämnar tomt i Lokator och Watt är som för loggens innehavare.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Var jag hörs (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Klustret är inte anslutet: välj en nod med RBN-spottar i Inställningar › Nätverk.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Ingen skimmer har hört dig de senaste 15 minuterna. Ropa CQ på CW eller RTTY och kontrollera att noden skickar RBN-spottar.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmers som hört dig de senaste 15 minuterna och medianstyrkan; staplarna visar de senaste 3 timmarna. En skimmer upprepar samma spot bara ungefär var 10:e minut.
+Importa nel log aperto	Importera till den öppna loggen
+Nominativo: {0}	Anropssignal: {0}
+non scritto nel file	inte angiven i filen
+Date: {0}	Datum: {0}
+QSO nuovi: {0}   Già nel log: {1}	Nya QSO: {0}   Redan i loggen: {1}
+QTC nuovi: {0}   Già nel log: {1}	Nya QTC: {0}   Redan i loggen: {1}
+Righe ERROR lasciate fuori: {0}.	ERROR-rader som utelämnats: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	De läggs in i {0}. Först görs en kopia av loggen bredvid originalet; efteråt tar «Ångra senaste ändringen» bort alla på en gång.
+Importa {0} QSO e {1} QTC	Importera {0} QSO och {1} QTC
+Importa {0} QSO	Importera {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Importera Cabrillo-, ADIF- eller EDI-logg till den öppna contesten
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO{1} importerade. «Ångra senaste ändringen» tar bort alla på en gång{2}
+; copia del log di prima: {0}	; kopia av den tidigare loggen: {0}
+Importazione non riuscita: {0}	Importen misslyckades: {0}
 QSO incompleto — {0}	Ofullständigt QSO — {0}
 Salvalo lo stesso (S)	Spara det ändå (S)
 Non salvarlo (N)	Spara det inte (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Det finns {0} meddelanden att kontrollera.
 Non chiedermelo più	Fråga mig inte igen
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Den här loggen har ingen säkerhetskopia: välj en mapp på ett USB-minne, i nätverket eller i molnet
 Scegli la cartella…	Välj mappen…
-Cartella per le copie di sicurezza del log	Mapp för loggens säkerhetskopior
 Copie di sicurezza del log in {0}	Loggens säkerhetskopior i {0}
 paese sconosciuto	okänt land
 {0} è di… (ora: {1})	{0} är från… (nu: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	{0} kör: {1} QSO, {2} poäng{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	I den här loggen finns bara en anropssignal: operatörerna skrivs i Uppgifter och klass för denna contest
 Nominativo non corretto nei QSO già fatti: {0}	Anropssignalen inte rättad i redan gjorda QSO: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} är redan en av gruppens operatörer: loggens innehavare är fortfarande {1}. Använd Operatör för att låta denne köra
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Anropssignal rättad på en annan plats: {0}. Gäller även här
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO från {0}, som inte {1} i denna logg: de förblir operatörens egna. Komplettera lokator och uppgifter i Gruppens operatörer
 è dichiarato	är angiven
 sono dichiarati	är angivna
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT inte släppt: kontrollera radion
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Programmet har begärt återgång till mottagning men inte fått bekräftelse, och försöker igen varje sekund. Esc försöker igen direkt
 lettura|{0}	läsning|{0}
 Log già aperto	Loggen är redan öppen
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Loggen {0} är redan öppen i en annan kopia av YA-CONTEST, på denna dator eller på en annan i nätverket.\n\nHär öppnas den skrivskyddad: du kan titta på den och exportera den, men inte logga, redigera eller ta bort QSO. På så sätt upprepas inga löpnummer och ingenting går förlorat.\n\nFör att skriva härifrån, stäng den andra kopian och tryck på «Läs om loggen» i den röda remsan högst upp.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Loggen {0} är redan öppen i en annan kopia av YA-CONTEST, på denna dator eller på en annan i nätverket.\n\nHär öppnas den skrivskyddad: du kan titta på den och exportera den, men inte logga, redigera eller ta bort QSO. På så sätt upprepas inga löpnummer och ingenting går förlorat.\n\nFör att skriva härifrån, stäng den andra kopian och tryck på «Läs om loggen» i den röda remsan högst upp.\n\nInställningar som ändras härifrån sparas inte heller.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	SKRIVSKYDDAD: den här loggen är öppen i en annan kopia av YA-CONTEST, härifrån går det inte att logga eller redigera
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	SKRIVSKYDDAD — den här loggen är öppen i en annan kopia av YA-CONTEST: här går det inte att logga eller redigera något
 Rileggi il log	Läs om loggen
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frekvensen ändrad: automatisk CQ stop
 Nessuna frequenza di CQ: la memorizza F1	Ingen CQ-frekvens: F1 lagrar den
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO med {0} komplett men inte loggat: logga det, eller upprepa kommandot för att överge det
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ automatisk CQ nära anropsfrekvensen {0}: flytta dig så snart du kan
+Pannello SPE Expert…	SPE Expert-panel…
 In attesa:	Väntar:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Klick: till fältet nu · högerklick: ta bort från väntelistan
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Skriv anropssignalen som ska vänta, tryck sedan Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Logg från ett annat datum
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Den öppna loggen är {0}: {1} QSO, det senaste från den {2}.{3}\n\nOm det är en annan tävling nu, öppna en ny logg med Arkiv › Ny contest: annars räknas de gamla stationerna som dubbletter och numren fortsätter.
  Una tappa nuova di {0} {1}.	 En ny etapp av {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nDet kan stängas av i fönstret «Uppgifter och klass för denna contest», punkten «Contest i etapper».
+⚠ Impostazioni non salvate: {0}	⚠ Inställningarna sparades inte: {0}
+Impostazioni non lette	Inställningarna lästes inte
+Nessun log aperto: riaprilo da File › Apri log	Ingen logg öppen: öppna den igen från Arkiv › Öppna logg
+Il log di prima è tornato	Den tidigare loggen är tillbaka
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Loggen som inte hittades finns nu:\n{0}\n\nOm du inte öppnar den nu ligger den kvar: Arkiv › Öppna logg.
+Apri quel log	Öppna den loggen
+Log non trovato	Loggen hittades inte
+Il log dell'ultima volta non si trova:	Loggen från förra gången hittas inte:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	USB-minnet, nätverksdisken eller molnet är kanske inte klara än. Ingen logg öppnas förrän du väljer, och den här glöms inte bort.
+Ancora non si trova.	Den hittas fortfarande inte.
+Riprova	Försök igen
+Scegli il log	Välj logg
+Comincia un log nuovo	Börja en ny logg
+Chiudere YA-CONTEST?	Stänga YA-CONTEST?
+Chiudi (C)	Stäng (C)
+Resta (R)	Stanna kvar (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Dölj banden som denna plats inte använder: {0} — ändra
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF-modulen automatiskt i VHF-contester: {0} — ändra
+Aggiungila	Lägg till det
 Nascondi	Dölj
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minuter utan QSO: mellan två QSO gäller pausen bara om den når upp till regelverkets minsta längd. Ctrl+O: aktiva timmar
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Regel för din klass: från när du får byta band, och byten som redan gjorts denna klocktimme. Ctrl+O: detaljer
@@ -1926,7 +1995,8 @@ Molt./Bonus	Mult./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Radions mottagningsfilter. Klick eller Ctrl+Shift+F: smalt / brett (bredder i Inställningar › Radio, keyer och ljud)
 Riduzione del rumore in SSB	Brusreducering i SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	För att höra det rensade ljudet, lyssna med HÖRLURARNA eller HÖGTALARNA SOM ÄR ANSLUTNA TILL DATORN (utgången som valts i Inställningar › Radio, keyer och ljud › Ljud), inte med radions ljudutgång: radions högtalare och hörlursuttag fortsätter att ge originalljudet med allt brus.\n\nSänk radions volym (eller koppla ur hörlurarna ur radion) så att du inte hör båda ljuden samtidigt, förskjutna några tiotal millisekunder.\n\nNätverket arbetar bara i SSB, AM och FM; i CW, RTTY och digitala trafiksätt passerar ljudet oförändrat. Vid mycket svaga signaler (under ungefär 5 dB signal/brus-förhållande) försvinner även en del av rösten: sänk blandningen eller stäng av den (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Klick: OPER/STBY · Ctrl+klick: återställ larm
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Klick: OPER/STBY · Ctrl+klick: återställ larm{0}
+ · tasto destro: pannello	 · högerklick: panel
 {0}: tolti i nominativi in attesa	{0}: väntande anropssignaler borttagna
 Verifica del regolamento	Regelkontroll
 Verifica non riuscita: {0}	Kontrollen misslyckades: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Denna contest har inga multiplikatorer.
 {0}: nessuno ancora	{0}: ingen än
 {0}: {1} collegati	{0}: {1} körda
 Totale	Totalt
+Mostra	Visa
+Copia	Kopiera
+Togli	Ta bort
+Nessuno	Inga
 tutti	alla
 Postazione	Plats
 Frequenza	Frekvens
@@ -2087,6 +2161,7 @@ Passa nominativo	Lämna över anropssignal
 Postazioni in rete	Platser i nätverket
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Skickar anropssignalen i fältet och frekvensen till den valda platsen: den hittar dem här och i sin band map
 Invia	Skicka
+A:	Till:
 Compare da sola quando arriva un messaggio	Visas automatiskt när ett meddelande kommer
 Multi-operatore spento (Impostazioni › Rete)	Multioperatör avstängt (Inställningar › Nätverk)
 Nessun'altra postazione collegata	Ingen annan plats ansluten
@@ -2106,6 +2181,7 @@ superate di {0}	överskridet med {0}
 senza pause finiscono alle {0} UTC	utan pauser är de slut kl. {0} UTC
 bastano fino alla fine	räcker till slutet
 Pausa in corso	Pågående paus
+oltre le {0} pause ammesse	utöver de {0} tillåtna pauserna
 già valida	redan giltig
 valida alle {0} UTC	giltig kl. {0} UTC
 Pause valide	Giltiga pauser
@@ -2425,7 +2501,6 @@ Barre	Staplar
 Cumulato	Ackumulerat
 Confronta con	Jämför med
 Altro file…	Annan fil…
-Togli	Ta bort
 Obiettivo	Mål
 Per banda	Per band
 Per modo	Per mode
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Rörde sig antennen åt det hållet?
 Bene: il rotore è a posto.	Bra: rotorn är i ordning.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Riktningen är omkastad: kontrollera motorns ledningar eller styrenhetens inställning och gör om testet. Styr den inte från datorn förrän dess: den kan gå in i de förbjudna sektorerna.
 STOP	STOP
+Rotore fermo	Rotorn stoppad
 YA-ROT su questo PC (UDP)	YA-ROT på den här datorn (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT-server i nätverk (rotctld)
 Stazione remota (IP-TRX-CTRL)	Fjärrstation (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM-format (UDP)
 di serie	standard
 rosso	rött
+arancio	orange
 giallo	gult
 verde	grön
+celeste	ljusblå
+blu	blå
 viola	violett
+rosa	rosa
 solo se fuori dal fascio	bara om utanför loben
 Rotori d'antenna	Antennrotorer
 Opzioni	Alternativ
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} av {1}…
 {0} rifiutati ({1})	{0} nekade ({1})
 fermato: {0}, {1} non inviati	stoppat: {0}, {1} inte skickade
 blu notte	nattblå
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nDen skadade filen har lagts undan: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Inställningsfilen är skadad och går inte att läsa. Jag har återställt inställningarna från den senaste lyckade starten: om du har ändrat något efter det, kontrollera det igen. Loggarna har inte rörts.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Inställningsfilen är skadad och går inte att läsa: programmet börjar om med standardinställningarna. Loggarna har inte rörts: öppna dem igen från Arkiv › Öppna logg.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Ett annat program (antivirus, kopiering till molnet) håller inställningsfilen upptagen: jag har varken läst eller rört den. Tills vidare används inställningarna från den senaste lyckade starten, och det du ändrar sparas inte. Stäng YA-CONTEST och öppna det igen om en stund.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Ett annat program (antivirus, kopiering till molnet) håller inställningsfilen upptagen: jag har varken läst eller rört den. Tills vidare används standardinställningarna, och det du ändrar sparas inte. Stäng YA-CONTEST och öppna det igen om en stund.
 Scambio	Utväxling
 Mio call	Mitt call
 Suo call	Motst. call
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Allt är i ordning: du kan börja.
 Resta una cosa da controllare.	En sak återstår att kontrollera.
 Restano {0} cose da controllare.	{0} saker återstår att kontrollera.
 Vai al passo	Gå till steget
+ (saltato)	 (överhoppat)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Samma alternativ ändras när du vill från menyn Inställningar. Denna guide öppnas igen från Hjälp › Nya alternativ i denna version.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Det går att köra även om något återstår: inställningarna ändras när du vill från menyn Inställningar, och denna guide öppnas igen från Hjälp › Guidad kontroll av inställningarna.
 Per cominciare: File › Nuovo contest.	För att börja: Arkiv › Ny contest.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU-avstämning: efter knapptryckningen väntar Expert på radions bärvåg
+Cambia	Byt
+Passa all'antenna successiva della banda	Går till bandets nästa antenn
+Ingresso	Ingång
+Passa all'altro ingresso (1 o 2)	Går till den andra ingången (1 eller 2)
+Bassa	Låg
+Media	Medel
+Alta	Hög
+Luce del display	Displaybelysning
+Accesa	På
+Spenta	Av
+Potenza d'uscita	Uteffekt
+ROS d'antenna	Antennens SWR
+ROS prima dell'ATU	SWR före ATU
+Tensione	Spänning
+Corrente	Ström
+Dissipatore sopra	Övre kylfläns
+Dissipatore sotto	Nedre kylfläns
+Combinatore	Kombinerare
+Accendi…	Slå på…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Påslagning från datorn med USB-kabeln: aldrig provad på ett riktigt slutsteg
+Spegni…	Stäng av…
+Spegne l'amplificatore (chiede conferma)	Stänger av slutsteget (ber om bekräftelse)
+Spegnere l'Expert?	Stänga av Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Slutsteget stängs av. För att slå på det igen behövs dess egen strömbrytare, eller «Slå på…» med USB-kabeln (aldrig provat på ett riktigt slutsteg).
+Spegni	Stäng av
+{0}: annullato	{0}: avbrutet
+{0}: fatto	{0}: klart
+Accendere l'Expert dal PC?	Slå på Expert från datorn?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Påslagning från datorn har vi aldrig provat på ett riktigt slutsteg: sekvensen kommer från en radioamatörs anteckningar (M9XDT), som har sett den fungera på en 2K-FA.\n\n• Bara med USB-kabeln mellan dator och slutsteg: inte via nätverk, inte med RS-232.\n• Inte med den gamla Expert 1K-FA (dess OFF-knapp kan sluta svara) och inte med Taurus 1.0K.\n• Kontrollera att {0} är slutstegets port: på en radios port kan samma puls få radion att börja sända.\n• Pulsen skickas bara en gång. Om slutsteget inte svarar, titta efter om det har slagits på innan du försöker igen.
+Accensione	Påslagning
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · utan ATU
+amplificatore non collegato	slutsteget inte anslutet
+amplificatore non avviato	slutsteget inte startat
+è già acceso	det är redan på
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Öppna VHF-modulen automatiskt (ON4KST-chatt, flygplan) i contester som använder något av dessa band från 50 MHz och uppåt
 Va bene	Det är bra
 Bande di questa postazione	Band för denna plats
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	den hämtade filen stämmer inte (SH
 Estraggo il pacchetto…	Packar upp paketet…
 nel pacchetto manca YA-CONTEST.app	YA-CONTEST.app saknas i paketet
 un'altra installazione è in corso	en annan installation pågår
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	först måste den tidigare versionen läggas tillbaka: stäng programmet och starta {0} i dess mapp
 nel pacchetto manca {0}	{0} saknas i paketet
 nome non ammesso nel pacchetto: {0}	otillåtet namn i paketet: {0}
 il percorso della cartella del programma è troppo lungo	sökvägen till programmappen är för lång
 nella cartella è preparata un'altra versione	en annan version är förberedd i mappen
 interrotto	avbruten
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NEJ  nätverk: {0}
 ESITO: aggiornamento riuscito	RESULTAT: uppdateringen lyckades
 ESITO: aggiornamento non riuscito (codice {0})	RESULTAT: uppdateringen misslyckades (kod {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	installationen avbröts halvvägs, den tidigare versionen är tillbaka
 alcuni file sono della versione nuova e altri della vecchia	några filer är från den nya versionen och andra från den gamla
 hai rimesso la versione di prima	du har lagt tillbaka den tidigare versionen
+la versione nuova non si è aperta, è tornata quella di prima	den nya versionen gick inte att öppna, den tidigare är tillbaka
 il setup non è arrivato in fondo (codice {0})	installationsprogrammet kom inte till slutet (kod {0})
 errore {0} del gestore dei pacchetti	fel {0} från pakethanteraren
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Högst antal bandbyten{0
  per trasmettitore	 per sändare
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: högst {1} minuter från första QSO, sedan {2} minuters paus; ett QSO på ett annat band avslutar passet
 Limiti provvisori: da confermare sul regolamento ufficiale	Preliminära gränser: ska bekräftas i det officiella regelverket
-oltre le {0} pause ammesse	utöver de {0} tillåtna pauserna
 troppo corta (meno di {0} minuti)	för kort (mindre än {0} minuter)
 inizio	start
 prima del primo QSO	före första QSO
@@ -3131,10 +3253,13 @@ la riga	rad
 le righe	raderna
 con {0} restano {1} QTC su {2}	med {0} återstår {1} QTC av {2}
 una stazione non scritta	en station som inte är angiven
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1 rad mottagen{0}: spara den eller ta bort den?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0} rader mottagna{1}: spara dem eller ta bort dem?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	1 av {0} rader mottagen från {1}: spara den eller ta bort den?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{0} av {1} rader mottagna från {2}: spara dem eller ta bort dem?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	1 rad mottagen från {0}: spara den eller ta bort den?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{0} rader mottagna från {1}: spara dem eller ta bort dem?
 \nNessuna riga è completa: non c'è niente da salvare.	\nIngen rad är komplett: det finns inget att spara.
-\nSalvando, rest{0} fuori: {1}.	\nUtelämnas om du sparar ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nOm du sparar utelämnas den här: {0}.
+\nSalvando, restano fuori: {0}.	\nOm du sparar utelämnas de här: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nFör att spara dem, skriv först stationen i fältet «Anropssignal».
 mie eccezioni	mina undantag
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	loggat medan regeln förbjöd sändning: kontrollera bandbytena
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO under den obligator
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Singleoperatör: {0} QSO som växlar mellan två band inom samma minut, som om man sände på två band samtidigt (t.ex. {1}). En singleoperatör får byta band när som helst, men bara ett band i taget.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Två band omväxlande i samma minut: en singleoperatör sänder på ett band i taget
 Regola dei {0} minuti	{0}-minutersregeln
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO på ett annat band{2} innan de {3} minuterna gått (t.ex. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: bandbyte{1} för tidigt
  o di modo	 eller byte av trafiksätt
@@ -3223,6 +3349,9 @@ continente	kontinent
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Redan gjorda QSO har fortfarande den tidigare sända utväxlingen:\n\n{0}\n\nProgrammet har inte ändrat dem. Om du verkligen sände den tidigare uppgiften är det rätt så: loggen ska visa det du sände. Om den däremot bara var fel i programmet, rätta dem genom att dubbelklicka på QSO:t i loggen, fältet «Sänd utväxling».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spotten skickades inte: det senaste QSO:t ({0}) är äldre än {1} minuter. Skriv anropssignalen i fältet
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spotten skickades inte: frekvensen för QSO:t med {0} finns inte i loggen
+Stai trasmettendo: il messaggio si interrompe.	Du sänder: meddelandet avbryts.
+Il QSO con {0} non è ancora nel log: si perde.	QSO:t med {0} finns inte i loggen än: det går förlorat.
+La gara è in corso.	Tävlingen pågår.
 fermato con Esc prima di partire	stoppat med Esc före start
 la trasmissione non è partita	sändningen startade inte
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} inte loggat, meddelandet gick inte iväg: {1} — Ctrl+Enter loggar ändå
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	mappen svarar inte
 La copia di sicurezza del log funziona di nuovo ({0})	Loggens säkerhetskopia fungerar igen ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Loggens säkerhetskopia i {0} misslyckas: {1}. Den öppna loggen är orörd.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	I filen: {0}, som inte {1} i denna logg. De läggs in som en annan operatörs, med egna dubbletter, egna poäng och egen EDI-fil. Komplettera sedan lokator och uppgifter i Gruppens operatörer.
+{0} QSO di {1}	{0} QSO av {1}
+c'è	finns
+ci sono	finns
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC utelämnas: den här contesten har inga.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} redan öppen i en annan kopia
 blocco non creato: {0}	låset skapades inte: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) saknas: det är {0} {1} {2}
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Uppgivet ODX {0} {1} {2} km, omräknat {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR-rader (0 poäng, tid och sänt nummer finns kvar): {0}, varav {1} markerade «Räkna inte» av dig.
 {0} errori, {1} avvisi.	{0} fel, {1} varningar.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} efter tävlingens {1} timmar: {2} i filen med 0 poäng, den uppgivna poängen är den för de {3} timmarna. {4}
 1 QSO fatto	1 QSO gjort
 {0} QSO fatti	{0} QSO gjorda
 resta	står kvar
 restano	står kvar
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} efter tävlingens {1} timmar: {2} i filen med 0 poäng, den uppgivna poängen är den för de {3} timmarna.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} efter tävlingens {1} timmar: {2} i filen med 0 poäng, den uppgivna poängen är den för de {3} timmarna. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Regelverket säger inte hur poängen ska anges när sektionen omfattar flera band: i filen står summan av poängen på detta band, multiplikatorerna lägger arrangören till.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Poängen på detta band beror även på QSO på de andra: den uppgivna poängen är summan av poängen.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} gjort QSO på detta band men {2} inte med bland filens operatörer
-hanno	har
-è	är
-sono	är
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} med i listan men utan QSO på detta band
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: har kört QSO på detta band men finns inte bland filens operatörer
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: har kört QSO på detta band men finns inte bland filens operatörer
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: finns i listan men utan QSO på detta band
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: finns i listan men utan QSO på detta band
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: databasen {0} finns inte. Starta QLog minst en gång eller välj filen qlog.db i Inställningar › Nätverk › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: det går inte att öppna {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} är inte en läsbar SQLite-databas ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Saknas på
 Paesi DXCC	DXCC-länder
 Quadrati	Rutor
 Percorsi	Vägar
+Mercatore	Mercator
 Azimutale dalla stazione	Azimutal från stationen
 Proiezione	Projektion
 Vista iniziale	Startvy
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Multioperatör
 Singolo operatore	Singleoperatör
 fonia	foni
+digitale	digital
 Banda non indicata	Band ej angivet
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} sänder på {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: sändaren TX{0} är inte tillåten (bara TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: bara e
 {0} QSO dal {1} al {2}	{0} QSO från {1} till {2}
 il nominativo è diverso ({0} qui, {1} là)	anropssignalen är en annan ({0} här, {1} där)
 i QSO non sono delle stesse ore	QSO är inte från samma timmar
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	de två datorernas klockor stämmer inte överens ({0} UTC här, {1} UTC där): ställ den som går fel
+la parola segreta della rete qui non è quella giusta	nätverkets hemliga ord är inte det rätta här
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	huvudplatsen har inget hemligt ord: skriv in det även där (Inställningar › Nätverk), eller ta bort det här
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	huvudplatsen stänger utan att säga varför (den har en gammal version): oftast är det hemliga ordet ett annat, eller så går klockan fel på en av de två datorerna
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	nätverkets hemliga ord behövs: uppdatera YA-CONTEST på den här datorn och be om att få gå med, eller skriv in ordet i Inställningar › Nätverk
+il nome {0} è già usato dalla postazione principale: {1}	namnet {0} används redan av huvudplatsen: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Annan contest: huvudplatsen har {0}, {1} har {2}
+Versione del protocollo diversa ({0} invece di {1})	Annan protokollversion ({0} i stället för {1})
+il nome {0} è già usato da un altro PC collegato: {1}	namnet {0} används redan av en annan ansluten dator: {1}
+Rifiutata la connessione di {0}: {1}	Anslutningen från {0} nekad: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	på huvudplatsen har man just sagt nej: försök igen om ett par minuter
+ci sono già altri PC che aspettano di entrare: riprova fra poco	andra datorer väntar redan på att få gå med: försök igen om en stund
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	ingen på huvudplatsen har svarat på begäran om att få gå med
+sulla postazione principale hanno detto di no	på huvudplatsen har man sagt nej
+la chiave di questo PC non è stata dimostrata	den här datorns nyckel har inte styrkts
+{0} ha ricevuto la parola della rete	{0} har fått nätverkets ord
+la postazione principale non ha dimostrato la sua chiave	huvudplatsen har inte styrkt sin nyckel
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} har en annan nyckel än tidigare: om den har installerats om, eller har en äldre version, bekräfta den
+{0} deve accettare questo PC	{0} måste godkänna den här datorn
+Chiesto di entrare nella rete di {0}: codice {1}	Begäran om att gå med i nätverket hos {0} skickad: kod {1}
 Non attivo	Inte aktiv
 Master in ascolto sulla porta {0}	Huvudplatsen lyssnar på port {0}
 Indirizzo del master non impostato	Huvudplatsens adress inte angiven
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: huvudplatsen går inte att nå
 Interlock non attivo: master non raggiungibile	Interlock inte aktiv: huvudplatsen går inte att nå
 Connessione rifiutata: {0}	Anslutningen nekad: {0}
 hello mancante	hello saknas
-il nome {0} è già usato dalla postazione principale: {1}	namnet {0} används redan av huvudplatsen: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Annan contest: huvudplatsen har {0}, {1} har {2}
-Versione del protocollo diversa ({0} invece di {1})	Annan protokollversion ({0} i stället för {1})
-il nome {0} è già usato da un altro PC collegato: {1}	namnet {0} används redan av en annan ansluten dator: {1}
-Rifiutata la connessione di {0}: {1}	Anslutningen från {0} nekad: {1}
 {0} collegato{1}	{0} ansluten{1}
 {0} scollegato	{0} frånkopplad
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	ändra det i Inställningar › Nätverk › Platsens namn (olika på varje dator)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, men med en gammal version som inte utväxlar QTC: uppdatera den
 Connessione al master {0}:{1}...	Ansluter till huvudplatsen {0}:{1}...
 Master non raggiungibile: {0}	Huvudplatsen går inte att nå: {0}
+Collegamento rifiutato: {0}	Anslutningen nekad: {0}
 {0} fra {1} s	{0} om {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Anslutningen nekad: {0}. Nytt försök
 Riconnessione	Återanslutning
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	bytena är slut: fritt kl. {0}
 {0} libera alle {1}	{0} fritt kl. {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log inte konfigurerat (e-post, lösenord, anropssignal, API-nyckel)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log nekade åtkomst: {0} — sändningarna stoppade, kontrollera e-post, lösenord, anropssignal och API-nyckel
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log godtar inte QSO:t med {0}: {1}. De andra fortsätter att skickas
 Non connesso	Inte ansluten
 Connessione a {0}:{1}...	Ansluter till {0}:{1}...
+{0} non risponde	{0} svarar inte
 Connesso a {0}:{1}	Ansluten till {0}:{1}
 Connessione chiusa dal server	Anslutningen stängd av servern
+{0} non manda più niente da {1} minuti: mi ricollego	{0} har inte skickat något på {1} minuter: ansluter igen
 Errore: {0}	Fel: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked nu | pse sked {FREQ} {MODE} now?\nSked om 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nJag anropar | calling you now {FREQ} {MODE}\nAnropa du | ok, you call first\nVänta | QRX 5 min pse\nHör dig inte | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nTack | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Välj först en station i användarlistan
@@ -4055,7 +4211,9 @@ avvio	start
 servizio	service
 accordo ATU	ATU-avstämning
 menu impostazioni	inställningsmeny
+spegnimento	avstängning
 trama ACOM troppo lunga	ACOM-ramen är för lång
+cambio banda non riuscito{0}	bandbytet misslyckades{0}
 riavvio del watchdog	omstart av watchdog
 corrente dei finali troppo alta	för hög ström i sluttransistorerna
 temperatura troppo alta (si azzera raffreddandosi)	för hög temperatur (nollställs vid avsvalning)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	alldeles för hög driveffekt på ingången
 temperatura eccessiva	övertemperatur
 avviso sconosciuto '{0}'	okänd varning '{0}'
 allarme sconosciuto '{0}'	okänt larm '{0}'
-livello di potenza: L, M o H	effektnivå: L, M eller H
-l'Expert non è passato al livello {0}	Expert har inte gått till nivå {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert har inget kommando för att nollställa larm
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert svarar inte (avstängt, fel port eller kabel, KTerm öppet?)
 RX somma di controllo errata, scartato	RX felaktig kontrollsumma, förkastat
 nessun ACK per il tasto 0x{0}	inget ACK för tangenten 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert svarar inte längre ({1} förfrågningar utan svar)
 banda non gestita dall'Expert: {0}	bandet hanteras inte av Expert: {0}
+cambio banda superato da un altro comando	bandbytet ersattes av ett annat kommando
+cambio banda fermato dalla trasmissione	bandbytet stoppades av sändningen
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert gick inte över till {0} m (bandet är kanske inte aktiverat, eller styrs av CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert har inte gått till {0} m (bandet är kanske inte aktiverat eller styrs av CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	på Taurus 1.0K är det här kommandot inte bekräftat: använd slutstegets egen panel
+solo in ricezione	bara vid mottagning
+TUNE solo in STBY	TUNE bara i STBY
+l'Expert non risponde: comando non mandato	Expert svarar inte: kommandot skickades inte
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Jag upprepar det inte: titta på dess display
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert tog emot knapptryckningen men statusen ändrades inte
+l'Expert non ha confermato il tasto	Expert bekräftade inte knapptryckningen
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert bekräftade inte knapptryckningen. Jag upprepar den inte: titta på dess display
+livello di potenza: L, M o H	effektnivå: L, M eller H
+l'Expert non è passato al livello {0}	Expert har inte gått till nivå {0}
+Luce del display: l'Expert non ha confermato il tasto	Displaybelysning: Expert bekräftade inte knapptryckningen
+serve il cavo USB: per rete non si può accendere	USB-kabeln behövs: via nätverk går det inte att slå på
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K kan inte slås på från programmet
+la porta è usata anche da un'altra funzione del programma	porten används också av en annan funktion i programmet
+accensione già in corso	påslagning pågår redan
+l'Expert risponde già: è acceso	Expert svarar redan: det är på
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	påslagning: DTR hög, låg, RTS hög i {0} ms, DTR hög med RTS låg
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	pulsen skickad, men Expert svarar inte: titta efter om det har slagits på. Jag upprepar den inte på egen hand
 {0}: apertura	{0}: öppning
 {0}: lettura parametri	{0}: läser parametrar
 {0}: attivazione ricezione	{0}: aktiverar mottagning
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	ansluten till {0} på {1}
 {0}: scopio in rete non ancora disponibile	{0}: spektrumskopet via nätverk ännu inte tillgängligt
 scopio di {0} (CI-V {1}h) sul flusso di rete	spektrumskop från {0} (CI-V {1}h) i nätverksströmmen
 collegamento perso (nessuna risposta da {0} da {1} s)	anslutningen bruten (inget svar från {0} på {1} s)
-{0} non risponde	{0} svarar inte
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; nytt försök strax
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: inte ansluten, {0} byte förkastade
 solo ricezione	bara mottagning
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	på radion måste spek
 sulla radio lo spettro dev'essere acceso	på radion måste spektrumet vara på
 ; servono 115200 baud)	; 115200 baud krävs)
 scegli DTR o RTS per il CW	välj DTR eller RTS för CW
+{0} non è aperta	{0} är inte öppen
 questa radio o questa versione di Hamlib non inviano CW via CAT	denna radio eller denna version av Hamlib sänder inte CW via CAT
 scegli DTR o RTS per l'FSK	välj DTR eller RTS för FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	1,5 stoppbitar stöds inte av denna port: 2 stoppbitar används
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} finns inte: fel portnummer eller kabeln urkopplad
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: adaptern godtar inte {1} baud med 5 bitar ({2}). Använd FSK på DTR/RTS eller en FTDI-adapter
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} används redan av ett annat program eller så saknas behörighet (gruppen dialout i Linux)
 {0}: apertura non riuscita	{0}: det gick inte att öppna
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT på DTR/RTS kräver en port
 per il PTT via CAT serve la radio	PTT via CAT kräver radion
 PTT su {0} di {1}	PTT på {0} på {1}
 radio non collegata	radion inte ansluten
-{0} non è aperta	{0} är inte öppen
 la radio non ha risposto al comando	radion svarade inte på kommandot
+il programma non risponde e stava trasmettendo	programmet svarar inte och höll på att sända
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	programmet kraschade eller tvingades att stängas medan det sände
+il programma risponde di nuovo	programmet svarar igen
+{0}: ricezione	{0}: mottagning
+{0}: rinuncio	{0}: ger upp
+la radio non risponde	radion svarar inte
 WinKeyer {0} su {1}	WinKeyer {0} på {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer svarar inte på {0} (kontrollera port, kabel och matning; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer på {0} svarade inte vid öppningen (host open)
 WinKeyer non pronto	WinKeyer inte klar
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: åtkomst nekad. Lägg i Linux till användaren i gruppen dialout (sudo usermod -aG dialout $USER) och logga in igen; eller så används porten av ett annat program
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} används redan av ett annat program (en annan logger, Omni-Rig, WSJT-X, fldigi…): stäng det eller lämna porten till YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} finns inte: fel portnummer eller kabeln urkopplad
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: inställningarna stöds inte av adaptern ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} svarar inte (fel adress eller port, apparaten avstängd eller TCP-porten inte aktiv)
 {0}: collegamento chiuso dall'altra parte	{0}: anslutningen stängd av motparten
@@ -4408,6 +4590,7 @@ porta non indicata	port ej angiven
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} är redan öppen med {1} av en annan funktion i YA-CONTEST: för att använda den även här krävs samma inställningar (nu {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: denna port har inga DTR/RTS-linjer (nätverksanslutning)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: linjen {1} används redan för {2}, den kan inte även användas för {3}
+porta caduta	porten försvann
 {0}: scrittura non riuscita ({1})	{0}: skrivningen misslyckades ({1})
 {0}: lettura non riuscita ({1})	{0}: läsningen misslyckades ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	med delad port måste Hamlibs PTT vara RIG eller NONE: DTR och RTS styrs av YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» inte utfört (RPRT {1}
 rigctld: frequenza non leggibile	rigctld: frekvensen går inte att läsa
 nessuna risposta	inget svar
 il controllore non accetta la velocità: rampa non usata	styrenheten godtar ingen hastighet: rampen används inte
+{0}: porta persa	{0}: porten förlorad
 il controllore GS-232 non risponde	GS-232-styrenheten svarar inte
 risposta GS-232 non valida: {0}	ogiltigt GS-232-svar: {0}
 il controllore SPID non risponde	SPID-styrenheten svarar inte
 il controllore EasyComm non risponde	EasyComm-styrenheten svarar inte
 risposta EasyComm non valida: {0}	ogiltigt EasyComm-svar: {0}
+EasyComm I non ha il comando di STOP	EasyComm I har inget STOP-kommando
 il controllore Prosistel segnala un errore{0}	Prosistel-styrenheten rapporterar ett fel{0}
  (codice {0})	 (kod {0})
 Prosistel su {0}	Prosistel på {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld svarar inte på {0}:{1}
 rotctld ha chiuso il collegamento	rotctld stängde anslutningen
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP-port {0} upptagen: rotorns position kommer inte att läsas ({1})
 invio UDP al programma dei rotori non riuscito: {0}	UDP-sändningen till rotorprogrammet misslyckades: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: kommandot gick inte iväg inom 2 sekunder
 RX nessuna risposta in {0} ms	RX inget svar på {0} ms
 RX (senza terminatore) {0}	RX (utan avslutningstecken) {0}
 RX incompleta	RX ofullständig
 {0}° è fuori dalla corsa	{0}° ligger utanför vridområdet
 {0}° è dentro un settore vietato{1}	{0}° ligger i en förbjuden sektor{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	för att nå {0}° måste antennen gå genom en förbjuden sektor{1}
+STOP non arrivato: {0}	STOP kom inte fram: {0}
+il controllore non risponde	styrenheten svarar inte
+gira ancora dopo lo STOP	vrider sig fortfarande efter STOP
 porta AUX 0…9	AUX-port 0…9
 valore AUX 0…255	AUX-värde 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP styr radio 1 eller radio 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	bara klassisk TIFF (inte BigTIFF)
 atteso float32	float32 väntades
 georeferenziazione assente	georeferens saknas
+immagine del terreno incompleta	ofullständig terrängbild
 compressione non gestita: {0}	komprimeringen hanteras inte: {0}
 DEM: scarico {0}	DEM: hämtar {0}
 DEM pronto	DEM klar
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} områden inte hämtade, nytt försök om några minuter
+scaricamento interrotto	hämtningen avbröts
+la linea non risponde	linjen svarar inte
+Sicuro? Cancella {0}	Säker? Ta bort {0}
+Svuota ({0})	Töm ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Tar bort den hämtade Copernicus-terrängen från disken. Med hämtningen på hämtas de områden som behövs igen.
 ON4KST: collegato	ON4KST: ansluten
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: frånkopplad, nytt försök om {0} s
 Bande WARC	WARC-band
@@ -4563,6 +4759,7 @@ accesso rifiutato	åtkomst nekad
 password errata	fel lösenord
 ON4KST: accesso come {0}	ON4KST: loggar in som {0}
 ON4KST: password errata	ON4KST: fel lösenord
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	En VHF-modul med de här inställningarna är redan öppen: använd den. Om du inte ser den, leta bland de öppna fönstren eller stäng den, och försök sedan igen.
 YA-CONTEST non è avviato	YA-CONTEST är inte igång
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF-modulen arbetar tillsammans med huvudprogrammet: därifrån hämtar den loggen, bandet och stationen du söker. Starta först YA-CONTEST (med «Anslutning till VHF-modul» aktiv i nätverksinställningarna) och öppna sedan den här modulen igen.
 Sked (dalla chat ON4KST e a mano)	Sked (från ON4KST-chatten och manuella)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	redan körd på detta band
 da collegare	att köra
  · quadrato nuovo	 · ny ruta
 Quadrati nuovi in questa direzione ({0}): {1}	Nya rutor i denna riktning ({0}): {1}
+Mappa tropo	Tropokarta
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Tropoprognos i färg från GFS-modellen och sökning efter dukter mot grannländerna, i ett eget fönster
+Manca il locatore della stazione in YA-CONTEST	Stationens lokator saknas i YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — otillräckliga data för att söka efter dukter
+Scaricamento dei dati tropo spento nelle impostazioni	Hämtningen av tropodata är avstängd i inställningarna
+Verifica annullata	Kontrollen avbruten
+Verifica dei condotti non riuscita: {0}	Kontrollen av dukter misslyckades: {0}
+Verifica di nuovo	Kontrollera igen
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropokarta (GFS-prognos)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Räknar om dukterna; data som fortfarande gäller hämtas inte igen
+debole	svagt
+discreto	måttlig
+buono	bra
+forte	starkt
+molto forte	mycket starkt
+condotto probabile	trolig dukt
+condotto possibile	möjlig dukt
+Cerco i condotti…	Söker efter dukter…
+Nessuna verifica dei condotti	Ingen kontroll av dukter
+Gira a {0}°	Vrid till {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Dukter kontrollerade kl. {0} UTC, närmaste {1} timmarna · GFS kl. {2} UTC ({3}) · antenn {4} m över havet{5}
+ (suolo del modello)	 (modellens marknivå)
+ · senza climatologia ITU-R P.453	 · utan ITU-R P.453-klimatologi
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Prognos i modellrutor om cirka 100 km: den säger var det är värt att försöka, den garanterar inte förbindelsen.
 Calcola	Beräkna
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Svärmar: {0}. Maximum beräknat ur solens longitud; timmar och radiantens sida med en förenklad modell (radianten över horisonten, bäst på medelhöjd och vid sidan av vägen).
 Corrispondente:	Motstation:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Månen från {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	från {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler på mitt eko {0} Hz
 con {0} {1} Hz	med {0} {1} Hz
-Mostra	Visa
 ultimi QSO	senaste QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Efter varje QSO visas här contestens högre band med den stationen.
 Invia in chat e crea gli sked	Skicka i chatten och skapa sked
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Nästa riktning: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} i chatten eller på clustret, ytterligare {1} kända{2}
  · {0}° di rotazione	 · {0}° vridning
  · nessun rotore: gira a mano	 · ingen rotor: vrid för hand
-Gira a {0}°	Vrid till {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} att köra · {1} km
 nessuno adesso · {0} note	ingen just nu · {0} kända
@@ -4776,7 +4995,10 @@ Puntamento	Riktning
 Nel fascio	I loben
 Multibanda	Flerband
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Även stationerna i lokatordatabaserna (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Hämta tropokartorna Hepburn och F5LEN (var 6:e timme, som LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Hämta tropodata: GFS-profiler och kartor från Hepburn och F5LEN (högst var 6:e timme)
+Pulsante «Mappa tropo» in alto nella finestra	Knappen «Tropokarta» högst upp i fönstret
+Aprendo la mappa tropo cerca da solo i condotti	Sök automatiskt efter dukter när tropokartan öppnas
+vuoto = dal terreno scaricato o dal modello	tomt = från den hämtade terrängen eller från modellen
 Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NV
 Hepburn Europa E	Hepburn Europa Ö
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Största avstånd (km)
 Strumenti VHF: previsione tropo	VHF-verktyg: tropoprognos
 Indice	Index
+Quota del terreno (m sul mare)	Markens höjd (m över havet)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Kartorna är gjorda av William Hepburn (dxinfocentre.com) och F5LEN (tropo.f5len.org); motorn som läser dem är den i LIVETROPOVHF av IC8TEM. Om du anger mappen för ett installerat LIVETROPOVHF och där finns aktuella kartor använder modulen dem utan att hämta något.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«egen (GFS)» är LIVETROPOVHF:s egen prognos, beräknad här ur GFS-modellens profiler: väljer du den hämtar modulen från NOMADS (NOAA) cirka 1000 km runt din ruta, vid varje ny körning (4 per dag, ungefär en och en halv minut).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«egen (GFS)» är LIVETROPOVHF:s egen prognos, som beräknas här ur profilerna i GFS-modellen. Den används även för tropokartan och för sökningen efter dukter. Modulen hämtar från NOMADS (NOAA) profilerna för cirka 1000 km runt din ruta med 4 tecken, vid varje ny modellkörning (4 om dagen, cirka en och en halv minut).
 Strumenti VHF: multibanda	VHF-verktyg: flerband
 Messaggio di QSY	QSY-meddelande
 Frequenze di QSY	QSY-frekvenser
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked om (minuter)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	I meddelandet: {freq} = frekvens i MHz, {call} = anropssignal, {band} = band.
 Strumenti VHF: EME	VHF-verktyg: EME
 Elevazione minima Luna (°)	Minsta månhöjd (°)
+probabile	trolig
+possibile	möjlig
+dati insufficienti	otillräckliga data
+mancano i profili del modello in quella zona	modellens profiler saknas i det området
+nessuno strato che faccia da condotto	inget skikt som fungerar som dukt
+il condotto si ferma troppo presto	dukten tar slut för tidigt
+il condotto è troppo lontano dalla quota dell'antenna	dukten ligger för långt från antennens höjd
+il condotto copre solo una parte della tratta	dukten täcker bara en del av sträckan
+antenna fuori dal condotto: il segnale entra a fatica	antennen utanför dukten: signalen kommer svårligen in
+il corrispondente resta fuori dal condotto	motstationen hamnar utanför dukten
+vento, mare caldo o temporali possono romperlo	vind, varmt hav eller åskväder kan bryta upp den
+strato sottile per questa banda	tunt skikt för det här bandet
+strato stimato senza la climatologia ITU-R P.453	skiktet uppskattat utan ITU-R P.453-klimatologin
+dati insufficienti: {0}	otillräckliga data: {0}
+nessun condotto a {0} MHz: {1}	ingen dukt på {0} MHz: {1}
+l'antenna è dentro	antennen är inne i den
+l'antenna è sotto di {0} m	antennen ligger {0} m under den
+l'antenna è sopra di {0} m	antennen ligger {0} m över den
+condotto {0} fra {1} sul mare · {2} · {3}	{0} dukt mellan {1} över havet · {2} · {3}
+Zona della stazione: {0}	Stationens område: {0}
 risposta troppo grande	svaret är för stort
 NOMADS: risposta {0}, attendo 30 s	NOMADS: svar {0}, väntar 30 s
 NOMADS non risponde	NOMADS svarar inte
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	mottagna data innehåller inga gil
 Previsione propria: interrotta	Egen prognos: avbruten
 Previsione propria non riuscita: {0}	Egen prognos misslyckades: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Egen prognos: GFS {0} UTC från {1}, {2} punkter, beräknad {3} UTC
+griglia salvata rovinata	sparat rutnät skadat
 Indice tropo: nessun dato	Tropoindex: inga data
 taratura assente	kalibrering saknas
+{0} {1}: nessuna mappa in elenco	{0} {1}: ingen karta i listan
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kartor lästa
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropoindex: {0} kartor hämtade kl. {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropoindex: {0} kartor hämtade kl. {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} kvar från tidigare (ofullständig hämtning)
 Indice tropo: nessuna mappa letta{0}	Tropoindex: inga kartor lästa{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropoindex: {0} kartor (hämtade kl. {1} UTC)
 Indice tropo salvato non leggibile: {0}	Sparat tropoindex går inte att läsa: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropoindex: {0} kartor (hämtade kl. {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropoindex: {0} kartor från LIVETROPOVHF (hämtade kl. {1} UTC)
 Italia	Italien
 Sardegna	Sardinien
@@ -4861,8 +5107,6 @@ Libia	Libyen
 nessun dato	inga data
 normale	normalt
 miglioramento	förbättring
-forte	starkt
-molto forte	mycket starkt
 condotto	ledningsskikt
 cornice non trovata	ramen hittades inte
 estremi lat/lon della regione da inserire	regionens lat/lon-gränser ska anges
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Stäng panadaptern
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Källan ändrad i YA-CONTEST: öppnar panadaptern igen…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST svarar inte på begäran om SDR:en (gammal version av huvudprogrammet?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadaptern är i ett eget fönster (stäng det för att få tillbaka den hit).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Anslutningen till YA-CONTEST bröts: tryck på «Öppna panadaptern» för att öppna den här igen
 Impostazioni del modulo VHF	VHF-modulens inställningar
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stationer som skriver en frekvens visas på panadaptern; redan körda flyttas på band mapen. Av: chattexten flyttar ingenting.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (som NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Flygplan: andra källor
 Chiave airplanes.live	airplanes.live-nyckel
 Richiesta ogni (s)	Förfrågan var (s)
 Calcolo interno	Intern beräkning
+Terreno sul disco	Terräng på disken
 Fattore k	k-faktor
 Corridoio (km)	Korridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Terräng: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Sätt i fältet (YA-CONTEST)
 Testo AS in chat	AS-text i chatten
 Mostra in AirScout	Visa i AirScout
 Scollega ON4KST	Koppla från ON4KST
+Collegamento con YA-CONTEST ripreso	Anslutningen till YA-CONTEST är tillbaka
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST har stängts (eller svarar inte): VHF-modulen stängs.
 ON4KST: scollegato	ON4KST: frånkopplad
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: ange anropssignal och lösenord i Inställningar
@@ -5150,3 +5397,4 @@ Anno	År
 Classe	Klass
 Stazione bonus	Bonusstation
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI-sektionens kod, 3 tecken (t.ex. T01)

@@ -4,6 +4,11 @@ Ampli: {0}	Ampli : {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0} : bande hors du concours ouvert (simple avertissement)
 Ampli di nuovo in OPER ({0})	Ampli de nouveau en OPER ({0})
 Trasmissione bloccata: {0}	Émission bloquée : {0}
+non conferma i {0}	ne confirme pas la bande {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Émission bloquée : l'amplificateur est déjà en émission et {0}
+l'amplificatore {0}	l'amplificateur {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Ampli en STBY : {0}, on émet avec la radio seule
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Ampli : il était en OPER et ne répond pas, vérifiez la bande et le STBY sur l'amplificateur
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Émission bloquée : {0} et l'amplificateur ne confirme pas le STBY
 Amplificatore non risponde: è acceso?	L'amplificateur ne répond pas : est-il allumé ?
 Ampli: non risponde, è acceso?{0}	Ampli : ne répond pas, est-il allumé ?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	aucun amplificateur
 ACOM serie S (500S…2020S)	ACOM série S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (réseau)
 Ampli Italab: allarme {0}	Ampli Italab : alarme {0}
+Ampli Italab: {0}	Ampli Italab : {0}
 ROS	ROS
 potenza	puissance
 corrente	courant
@@ -31,7 +37,6 @@ Ampli SPE: {0}	Ampli SPE : {0}
 Ampli KPA500: {0}	Ampli KPA500 : {0}
 Ampli KPA1500: {0}	Ampli KPA1500 : {0}
 Ampli PowerGenius: {0}	Ampli PowerGenius : {0}
-Ampli: cambio banda non riuscito	Ampli : échec du changement de bande
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0} : au maximum {1} W depuis la radio (le programme ne règle pas la puissance)
 Frequenza non cambiata: {0}	Fréquence non changée : {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. À corriger : Paramètres › Radio › Tableau par bande
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filtre {0} : {1} Hz
 largo	large
 stretto	étroit
 Filtro {0} Hz	Filtre {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Émission arrêtée : le programme ne répondait plus depuis 5 secondes
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Radio distante (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	radio distante (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Vent fort : {0} km/h du {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vent {0} km/h : antenne dans le lit du vent, {1}°
 TX vietato: {0}	TX interdit : {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op : le poste principal est maintenant {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op : le mot secret du réseau est créé. Les autres PC demandent à entrer et on les accepte ici
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op : ce PC est entré dans le réseau, mot secret reçu et enregistré
+ (ATTENZIONE, altro nominativo: {0})	 (ATTENTION, autre indicatif : {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} se présente avec une clé différente de celle d'avant{1} : est-ce le même PC, réinstallé ?
+, codice {0}	, code {0}
+È lo stesso PC	C'est le même PC
+Rifiuta	Refuser
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} demande à entrer dans le réseau : le code {1} s'affiche-t-il sur ce PC-là ?
+Accetta	Accepter
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Demande d'entrée dans le réseau envoyée : sur le poste principal, vérifiez le code {0} et appuyez sur Accepter
+Non collegato: {0}. Si continua a registrare qui	Non connecté : {0}. On continue à enregistrer ici
+Chiedi di nuovo	Redemander
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Deux postes principaux : {0} l'est devenu{1} pendant que celui-ci était déconnecté
 un'altra	un autre
  alle {0}	 à {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Horloge vérifiée avec {0} à {1} UTC : écart {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Attention : {0} (serveur {1}). Les heures des QSO seront fausses : synchronisez l'heure du PC.
 Orologio a posto: scarto {0} s ({1})	Horloge correcte : écart {0} s ({1})
-Importa {0}	Importer {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Dans le fichier : {0}, qui {1} dans ce log.\n\nIls entrent comme ceux d'un autre opérateur, avec ses doublons, ses points et son fichier EDI. Complétez ensuite le locator et les données dans Opérateurs du groupe.
-{0} QSO di {1}	{0} QSO de {1}
-c'è	n'est pas
-ci sono	ne sont pas
-Aggiungi e importa	Ajouter et importer
 loc	loc.
 Split: radio non collegata	Split : radio non connectée
 Split: non durante la trasmissione	Split : pas pendant l'émission
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Conseil : {0}° · {1} à contacter
 Consiglio: {0}°	Conseil : {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (automatique)
 Direzione sconosciuta: serve il locatore	Direction inconnue : il faut le locator
-Rotore fermo	Rotor arrêté
-Rotori fermi	Rotors arrêtés
+STOP ai rotori…	STOP aux rotors…
+STOP al rotore…	STOP au rotor…
+fermo	arrêté
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP envoyé, mais il n'indique pas sa position : vérifiez qu'il est bien arrêté
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NON ARRIVÉ ({0}). Nouvel essai ; s'il tourne encore, coupez l'alimentation du contrôleur
+gira ancora dopo lo STOP, lo ripeto	tourne encore après le STOP, je le répète
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	TOURNE ENCORE après trois STOP : coupez l'alimentation du contrôleur
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP JAMAIS ARRIVÉ ({0}) : vérifiez l'antenne et, si elle tourne, coupez l'alimentation du contrôleur
 In trasmissione: l'accordatore non si tocca	En émission : on ne touche pas au coupleur
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Serveur IP-TRX-CTRL 0.6.3 : l'accord peut bloquer l'émission pendant quelques minutes (priorité à l'opérateur devant la radio) ; mettez le serveur à jour vers la 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY en FSK non actif (ligne ou port non disponible) : vérifiez Paramètres › Radio, ou choisissez AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom en réseau : l'adresse IP de la radio manque (Paramètres › Radio)
 Radio non collegata: {0} (ritento)	Radio non connectée : {0} (nouvel essai)
 WinKeyer pronto	WinKeyer prêt
+WinKeyer: {0} (ritento)	WinKeyer : {0} (nouvel essai)
 lettera per lettera	lettre par lettre
 Keyer CW: {0}	Manipulateur CW : {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK : {0} (nouvel essai à la prochaine émission)
+non aperta: {0}	non ouvert : {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Le port du CAT est ouvert par Hamlib : pour utiliser DTR/RTS sur le même port, activez le pont interne.
+{0} (riprovo alla prossima trasmissione)	{0} (nouvel essai à la prochaine émission)
 Nessuna radio (Impostazioni › Radio)	Aucune radio (Paramètres › Radio)
 {0} · collegamento…	{0} · connexion en cours…
 {0} · errore: {1}	{0} · erreur : {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	Manipulateur CW non confi
 il keyer CW non è pronto (Impostazioni › Radio)	le manipulateur CW n'est pas prêt (Paramètres › Radio)
 In fonia i tasti F suonano i messaggi registrati	En phonie, les touches F jouent les messages enregistrés
 Trasmissione: {0}	Émission : {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Message non parti : le PTT n'est pas prêt (Paramètres › Radio)
+il PTT non è pronto	le PTT n'est pas prêt
 Messaggio non partito: la radio non è collegata	Message non parti : la radio n'est pas connectée
 il keyer CW non ha trasmesso	le manipulateur CW n'a pas émis
 il keyer FSK non ha trasmesso	le manipulateur FSK n'a pas émis
 RTTY in FSK non attivo	RTTY en FSK non actif
 libreria RTTY non trovata	bibliothèque RTTY introuvable
+il PTT non è pronto (Impostazioni › Radio)	le PTT n'est pas prêt (Paramètres › Radio)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE : une émission est en cours, attendez la fin ou arrêtez-la avec Échap
 TUNE: la radio remota ora non può trasmettere	TUNE : la radio distante ne peut pas émettre pour le moment
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE : il faut un manipulateur CW (DTR/RTS, WinKeyer, audio) ou la radio connectée via CAT
 {0} in coda ({1})	{0} en file d'attente ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	Décodeur CW : {0} — nouve
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Décodeur CW non disponible : {0} (vérifiez l'entrée audio dans Paramètres › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY accordé : mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY non disponible : {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X : QSO arrivé d'un autre PC ({0}) et non enregistré. Si votre WSJT-X tourne là-bas, activez « Depuis un autre PC » dans Paramètres › Réseau
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X non connecté : le port UDP {0} est déjà utilisé en exclusivité par un autre programme (JTAlert, GridTracker, un autre logger ou une copie de YA-CONTEST encore ouverte). Fermez-le, ou bien dans WSJT-X et ici (Paramètres › Réseau) utilisez l'adresse multicast 224.0.0.1, ainsi tous reçoivent.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log : il manque l'e-mail, le mot de passe, l'indicatif ou la clé API (Paramètres › Réseau)
 Registrato da {0}: {1}	Enregistré par {0} : {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster non connecté, non envoyé : {0}
 Al cluster: {0}	Au cluster : {0}
 Scrivi il nominativo da segnalare	Saisissez l'indicatif à signaler
 Spot inviato: {0}	Spot envoyé : {0}
+{0} delle {1}	{0} à {1}
 Multi-op: regole «{0}»	Multi-op : règles « {0} »
 Multi-op non avviato: {0}	Multi-op non démarré : {0}
 Automatica (dal contest e dalla categoria)	Automatique (selon le concours et la catégorie)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	la fréquence est dans le segment des ba
 la frequenza della radio col transverter è impossibile	la fréquence de la radio avec le transverter est impossible
 fermata dall'amplificatore	arrêtée par l'amplificateur
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	Clavier CW : aucun manipulateur CW (Paramètres › Radio)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	Clavier CW : le PTT n'est pas prêt (Paramètres › Radio)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook : clé API refusée, envois arrêtés ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(données réduites : il faut l'abonnement XML de QRZ)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log : aucun QSO à envoyer pour {0}, l'indicatif du log sur Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Aucun QSO à exporter
 Cartella per i file EDI (uno per banda)	Dossier pour les fichiers EDI (un par bande)
 Scritti {0} file EDI{1} in {2}	Écrits : {0} fichiers EDI{1} dans {2}
  di {0} operatori	 de {0} opérateurs
+; tenuti i tuoi: {0}	; les vôtres conservés : {0}
 Testo	Texte
 Esportazione non riuscita: {0}	Échec de l'exportation : {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Score déclaré ({0}) : {1}   {2} QSO, points {3}, multiplicateurs {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Fichier de diagnostic enregistré : {0}
 File di diagnosi non creato: {0}	Fichier de diagnostic non créé : {0}
 Salva {0}	Enregistrer {0}
 Salvato {0}	{0} enregistré
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Importer un log Cabrillo, ADIF ou EDI dans le concours ouvert
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO importés ({1} déjà présents)
- e {0} QTC ({1} già presenti)	 et {0} QTC ({1} déjà présents)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC laissés de côté : ce concours n'en a pas
-Importazione non riuscita: {0}	Échec de l'importation : {0}
 Importa macro N1MM (.mc)	Importer des macros N1MM (.mc)
 Macro N1MM	Macros N1MM
 Macro non lette: {0}	Macros non lues : {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Recalculer
 Non riesco a calcolare le categorie di questo log.	Je n'arrive pas à calculer les catégories de ce log.
 Log	Log
-importazione di {0} QSO	importation de {0} QSO
+importazione di {0} QSO{1}	importation de {0} QSO{1}
+ e {0} QTC	 et {0} QTC
 inserimento di {0}	saisie de {0}
 modifica di {0}	modification de {0}
 cancellazione di {0}	suppression de {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Hors des bandes autorisées
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY : l'ampli passe en standby et l'on émet sans lui (avant le PTT, le programme attend la confirmation). Jamais de commandes pendant l'émission.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Remettre OPER au retour sur une bande autorisée (seulement si le STBY avait été mis par le programme et sans alarmes)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Avertir quand la bande n'est pas celle du concours ouvert (simple avertissement)
+Pannello SPE Expert	Panneau SPE Expert
+Pannello con comandi e strumenti dell'Expert	Panneau avec les commandes et les mesures de l'Expert
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Depuis le menu Paramètres › Panneau SPE Expert, ou par clic droit sur l'état de l'ampli en bas. Seulement pour les SPE Expert.
 Rotore	Rotor
 Rotori d'antenna…	Rotors d'antenne…
 Rotori	Rotors
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Liaison du module VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (chat ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Seulement sur cet ordinateur (127.0.0.1:12071). Le module VHF ne démarre que si cette case est cochée.
 Ricevi decodifiche e QSO	Recevoir décodages et QSO
+Da un altro PC	Depuis un autre PC
+Accetta anche WSJT-X che gira su un altro computer	Accepter aussi WSJT-X qui tourne sur un autre ordinateur
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Désactivé : seuls comptent les programmes de ce PC, et les QSO d'un autre poste n'entrent pas deux fois. Activez-le si votre WSJT-X est sur un PC différent de celui-ci.
 Porta UDP	Port UDP
 Indirizzo multicast	Adresse multicast
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Facultative, ex. 224.0.0.1 : la même doit être mise dans WSJT-X (Paramètres › Reporting › UDP Server). Nécessaire si JTAlert ou GridTracker reçoivent aussi de WSJT-X.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	La télécharger et l'installe
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Jamais pendant le concours. Sans cette case cochée, le programme vous avertit et demande quoi faire.
 Questa installazione	Cette installation
 Backup	Sauvegarde
+Sfoglia…	Parcourir…
+Cartella per le copie di sicurezza del log	Dossier pour les copies de sécurité du log
 Cartella di copia (anche cloud)	Dossier de copie (cloud aussi)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Ex. le dossier de OneDrive ou Dropbox, ou une clé USB. Une copie tous les 10 QSO et toutes les 10 minutes, avec date et heure dans le nom : les 5 dernières de chaque log sont gardées.
 Senza cartella	Sans dossier
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Chaque QSO enregistré va aussi dan
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Seulement les nouveaux QSO : les corrections et les suppressions faites dans YA-CONTEST n'arrivent pas à QLog. Pour le log entier : Fichier › Envoyer tout le log à QLog (saute les QSO déjà présents).
 Metodo	Méthode
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Base de données : écrit directement dans qlog.db (seulement des ajouts, jamais de modifications aux lignes de QLog). Avec QLog ouvert, les nouveaux QSO n'apparaissent dans sa table que lorsque QLog la relit (changement de filtre ou redémarrage) : QLog ne remarque pas tout seul les écritures d'autres programmes. UDP : plus sûr avec QLog ouvert, QLog les enregistre comme ceux de WSJT-X.
-Sfoglia…	Parcourir…
 qlog.db di QLog	qlog.db de QLog
 File qlog.db	Fichier qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Vide = celui par défaut de QLog (Windows : %LOCALAPPDATA%\hamradio\QLog\qlog.db ; Linux : ~/.local/share/hamradio/QLog/qlog.db ; macOS : ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Adresse du poste principal
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Seulement pour les secondaires : IP ou nom du PC principal (ex. 192.168.1.10).
 Porta TCP	Port TCP
 Parola segreta	Mot secret
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Identique sur tous les postes : qui ne le connaît pas ne peut pas envoyer de QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Le poste principal le crée tout seul et le passe aux PC que vous acceptez : il n'y a pas à le saisir. À saisir à la main seulement sur les PC avec une version plus ancienne. Qui ne le connaît pas ne peut pas envoyer de QSO.
+PC di fiducia	PC de confiance
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Les PC déjà entrés dans le réseau : ils se reconnaissent à leur clé. « Retirer » sur le poste principal change aussi le mot : les autres PC de confiance reçoivent le nouveau tout seuls.
  Per {0} con la categoria «{1}»: {2}.	 Pour {0} avec la catégorie « {1} » : {2}.
 Regole di trasmissione	Règles d'émission
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automatique = selon le règlement du concours ouvert et la catégorie (multi-single, multi-two, multi-multi).{0} Les autres choix imposent un règlement.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Retirer la version S&P
 In S&P il tasto torna a mandare il messaggio di RUN	En S&P, la touche envoie de nouveau le message de RUN
 Sì (Invio)	Oui (Entrée)
 No (Esc)	Non (Échap)
-Importa un file EDI	Importer un fichier EDI
-contest senza nome	concours sans nom
-QSO nuovi: {0}   Già nel log: {1}	Nouveaux QSO : {0}   Déjà dans le log : {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Déjà dans le log = même station, même bande, à moins de {0} minutes. Ceux du log ne changent pas.{1}
- Righe ERROR lasciate fuori: {0}.	 Lignes ERROR laissées de côté : {0}.
-Unisci {0} QSO	Fusionner {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO importés depuis {1}. « Annuler la dernière modification » les retire tous ensemble
+File EDI cambiato a mano	Fichier EDI modifié à la main
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Ce fichier a été modifié après que YA-CONTEST l'a écrit :
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	« Garder le mien » : il reste tel quel, même si vous corrigez ensuite le log. « Réécrire » : il est refait à partir du log, et les corrections faites à la main dans le fichier sont perdues.
+Tieni il mio	Garder le mien
+Riscrivi	Réécrire
 Log EDI per l'invio	Logs EDI pour l'envoi
 Cambia cartella…	Changer de dossier…
 Cartella per i log EDI (uno per banda)	Dossier pour les logs EDI (un par bande)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Signalements (clic = sélectionne
 Log EDI per l'invio — {0}	Logs EDI pour l'envoi — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Aucun QSO dans le log : il n'y a rien à envoyer.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{0} fichiers EDI de {1} opérateurs écrits, chacun avec son indicatif, et un rapport pour chacun : chacun envoie les siens. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} fichiers EDI écrits ({1}) et le rapport {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} fichiers EDI{1} et le rapport {2} écrits. 
 Nessun problema trovato: pronti per l'invio.	Aucun problème trouvé : prêts pour l'envoi.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} erreurs et {1} avertissements à examiner avant l'envoi.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nLes vôtres, modifiés à la main, conservés : {0}. Le contrôle porte sur le log, pas sur ces fichiers. « Recontrôler et réécrire » demande de nouveau.
 Scrittura in {0} non riuscita: {1}	Échec de l'écriture dans {0} : {1}
 File di:	Fichiers de :
 , 1 errore	, 1 erreur
@@ -1569,6 +1602,9 @@ Entro il	Avant le
 {0} — {1} errori, {2} avvisi	{0} — {1} erreurs, {2} avertissements
 Tutte le bande	Toutes les bandes
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Clic : sélectionne le QSO dans le log (double clic sur le log pour le modifier)
+Errore imprevisto	Erreur imprévue
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Erreur imprévue : l'émission a été arrêtée, le programme continue.\n\n{0}\n\nLes détails sont dans le journal des erreurs : Aide › Ouvrir le dossier de diagnostic.
+Errore imprevisto: {0}	Erreur imprévue : {0}
 Operatori, ognuno col suo nominativo — {0}	Opérateurs, chacun avec son indicatif — {0}
 Prima di cominciare in gruppo:\n{0}	Avant de commencer en groupe :\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Chaque opérateur a ses doublons, ses points et son fichier EDI. Ce que vous laissez vide dans Locator et Watts est comme pour le titulaire du log.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Où l'on m'entend (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Le cluster n'est pas connecté : choisissez un nœud avec les spots RBN dans Paramètres › Réseau.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Aucun skimmer ne vous a entendu ces 15 dernières minutes. Lancez CQ en CW ou RTTY et vérifiez que le nœud envoie les spots RBN.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmers qui vous entendent depuis 15 minutes et intensité médiane ; les barres couvrent les 3 dernières heures. Un skimmer ne répète le même spot que toutes les 10 minutes environ.
+Importa nel log aperto	Importer dans le log ouvert
+Nominativo: {0}	Indicatif : {0}
+non scritto nel file	non indiqué dans le fichier
+Date: {0}	Dates : {0}
+QSO nuovi: {0}   Già nel log: {1}	Nouveaux QSO : {0}   Déjà dans le log : {1}
+QTC nuovi: {0}   Già nel log: {1}	Nouveaux QTC : {0}   Déjà dans le log : {1}
+Righe ERROR lasciate fuori: {0}.	Lignes ERROR laissées dehors : {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Ils entrent dans {0}. D'abord, une copie du log est faite à côté de l'original ; ensuite, « Annuler la dernière modification » les retire tous ensemble.
+Importa {0} QSO e {1} QTC	Importer {0} QSO et {1} QTC
+Importa {0} QSO	Importer {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Importer un log Cabrillo, ADIF ou EDI dans le concours ouvert
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO{1} importés. « Annuler la dernière modification » les retire tous ensemble{2}
+; copia del log di prima: {0}	; copie du log d'avant : {0}
+Importazione non riuscita: {0}	Échec de l'importation : {0}
 QSO incompleto — {0}	QSO incomplet — {0}
 Salvalo lo stesso (S)	L'enregistrer quand même (S)
 Non salvarlo (N)	Ne pas l'enregistrer (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Il y a {0} messages à vérifier.
 Non chiedermelo più	Ne plus me le demander
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Ce log n'a pas de copie de sécurité : choisissez un dossier sur une clé USB, en réseau ou dans le cloud
 Scegli la cartella…	Choisir le dossier…
-Cartella per le copie di sicurezza del log	Dossier pour les copies de sécurité du log
 Copie di sicurezza del log in {0}	Copies de sécurité du log dans {0}
 paese sconosciuto	pays inconnu
 {0} è di… (ora: {1})	{0} est de… (maintenant : {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	{0} opère : {1} QSO, {2} points{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Dans ce log il n'y a qu'un seul indicatif : les opérateurs s'écrivent dans Données et catégorie de ce concours
 Nominativo non corretto nei QSO già fatti: {0}	Indicatif non corrigé dans les QSO déjà faits : {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} est déjà un opérateur du groupe : le titulaire de ce log reste {1}. Pour le faire opérer, utilisez Opérateur
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Indicatif corrigé sur un autre poste : {0}. Cela vaut aussi ici
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO de {0}, qui dans ce log {1} : ils restent à lui. Complétez le locator et les données dans Opérateurs du groupe
 è dichiarato	n'est pas déclaré
 sono dichiarati	ne sont pas déclarés
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT non relâché : vérifiez la radio
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Le programme a demandé de revenir en réception mais n'a pas eu de confirmation, et il réessaie chaque seconde. Échap réessaie tout de suite
 lettura|{0}	lecture|{0}
 Log già aperto	Log déjà ouvert
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Le log {0} est déjà ouvert dans une autre copie de YA-CONTEST, sur ce PC ou sur un autre du réseau.\n\nIci, il s'ouvre en lecture seule : vous pouvez le regarder et l'exporter, mais pas enregistrer, modifier ou supprimer des QSO. Ainsi, les numéros de série ne se répètent pas et rien ne se perd.\n\nPour écrire d'ici, fermez l'autre copie et appuyez sur « Relire le log » dans le bandeau rouge en haut.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Le log {0} est déjà ouvert dans une autre copie de YA-CONTEST, sur ce PC ou sur un autre du réseau.\n\nIci, il s'ouvre en lecture seule : vous pouvez le regarder et l'exporter, mais pas enregistrer, modifier ou supprimer des QSO. Ainsi, les numéros de série ne se répètent pas et rien ne se perd.\n\nPour écrire d'ici, fermez l'autre copie et appuyez sur « Relire le log » dans le bandeau rouge en haut.\n\nLes paramètres changés d'ici ne sont pas enregistrés non plus.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	LECTURE SEULE : ce log est ouvert dans une autre copie de YA-CONTEST, d'ici on n'enregistre pas et on ne modifie pas
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	LECTURE SEULE — ce log est ouvert dans une autre copie de YA-CONTEST : ici, on n'enregistre et on ne modifie rien
 Rileggi il log	Relire le log
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Fréquence changée : CQ automatique a
 Nessuna frequenza di CQ: la memorizza F1	Aucune fréquence de CQ : c'est F1 qui la mémorise
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO avec {0} complet mais non enregistré : enregistrez-le, ou répétez la commande pour l'abandonner
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ CQ automatique près de la fréquence d'appel {0} : déplacez-vous dès que possible
+Pannello SPE Expert…	Panneau SPE Expert…
 In attesa:	En attente :
 Clic: nel campo adesso · tasto destro: via dall'attesa	Clic : dans le champ maintenant · clic droit : retirer de l'attente
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Saisissez l'indicatif à mettre en attente, puis Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Log d'une autre date
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Le log ouvert est {0} : {1} QSO, le dernier du {2}.{3}\n\nSi c'est maintenant un autre concours, ouvrez un nouveau log avec Fichier › Nouveau concours : sinon les stations d'alors apparaissent en doublon et les numéros continuent.
  Una tappa nuova di {0} {1}.	 Une nouvelle étape de {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nCela se désactive dans la fenêtre « Données et catégorie de ce concours », rubrique « Concours par étapes ».
+⚠ Impostazioni non salvate: {0}	⚠ Paramètres non enregistrés : {0}
+Impostazioni non lette	Paramètres non lus
+Nessun log aperto: riaprilo da File › Apri log	Aucun log ouvert : rouvrez-le depuis Fichier › Ouvrir un log
+Il log di prima è tornato	Le log d'avant est revenu
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Le log introuvable est maintenant là :\n{0}\n\nSi vous ne l'ouvrez pas maintenant, il reste là : Fichier › Ouvrir un log.
+Apri quel log	Ouvrir ce log
+Log non trovato	Log introuvable
+Il log dell'ultima volta non si trova:	Le log de la dernière fois est introuvable :
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	La clé USB, le disque réseau ou le cloud ne sont peut-être pas encore prêts. Tant que vous n'avez pas choisi, aucun log ne s'ouvre, et celui-ci n'est pas oublié.
+Ancora non si trova.	Toujours introuvable.
+Riprova	Réessayer
+Scegli il log	Choisir le log
+Comincia un log nuovo	Commencer un nouveau log
+Chiudere YA-CONTEST?	Fermer YA-CONTEST ?
+Chiudi (C)	Fermer (C)
+Resta (R)	Rester (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Masquer les bandes que ce poste n'utilise pas : {0} — changer
 Modulo VHF da solo nei contest VHF: {0} — cambia	Module VHF automatique dans les concours VHF : {0} — changer
+Aggiungila	L'ajouter
 Nascondi	Masquer
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minutes sans QSO : entre deux QSO, la pause ne vaut que si elle atteint la durée minimale du règlement. Ctrl+O : heures d'activité
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Règle de votre catégorie : à partir de quand vous pouvez changer de bande, et changements déjà faits dans cette heure d'horloge. Ctrl+O : détails
@@ -1926,7 +1995,8 @@ Molt./Bonus	Mult./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Filtre de réception de la radio. Clic ou Ctrl+Shift+F : étroit / large (largeurs dans Paramètres › Radio, manipulateur et audio)
 Riduzione del rumore in SSB	Réduction du bruit en SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Pour entendre l'audio nettoyé, écoutez avec le CASQUE ou les HAUT-PARLEURS RELIÉS AU PC (la sortie choisie dans Paramètres › Radio, manipulateur et audio › Audio), pas avec la sortie audio de la radio : le haut-parleur et la prise casque de la radio continuent à donner l'audio d'origine, avec tout le bruit.\n\nBaissez le volume de la radio (ou débranchez le casque de la radio) pour ne pas entendre les deux audios ensemble, décalés de quelques dizaines de millisecondes.\n\nLe réseau neuronal ne travaille qu'en SSB, AM et FM ; en CW, RTTY et numérique, l'audio passe tel quel. Avec des signaux très faibles (sous environ 5 dB de rapport signal/bruit), il enlève aussi une partie de la voix : baissez le mélange ou désactivez-le (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Clic : OPER/STBY · Ctrl+clic : reset des alarmes
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Clic : OPER/STBY · Ctrl+clic : reset des alarmes{0}
+ · tasto destro: pannello	 · clic droit : panneau
 {0}: tolti i nominativi in attesa	{0} : indicatifs en attente retirés
 Verifica del regolamento	Vérification du règlement
 Verifica non riuscita: {0}	Échec de la vérification : {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Ce concours n'a pas de multiplicateurs.
 {0}: nessuno ancora	{0} : aucun pour l'instant
 {0}: {1} collegati	{0} : {1} contactés
 Totale	Total
+Mostra	Afficher
+Copia	Copier
+Togli	Retirer
+Nessuno	Aucun
 tutti	tous
 Postazione	Poste
 Frequenza	Fréquence
@@ -2087,6 +2161,7 @@ Passa nominativo	Passer l'indicatif
 Postazioni in rete	Postes en réseau
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Envoie au poste choisi l'indicatif du champ et la fréquence : il le trouve ici et dans sa bandmap
 Invia	Envoyer
+A:	À :
 Compare da sola quando arriva un messaggio	Apparaît toute seule quand un message arrive
 Multi-operatore spento (Impostazioni › Rete)	Multi-opérateur désactivé (Paramètres › Réseau)
 Nessun'altra postazione collegata	Aucun autre poste connecté
@@ -2106,6 +2181,7 @@ superate di {0}	dépassées de {0}
 senza pause finiscono alle {0} UTC	sans pauses, elles s'épuisent à {0} UTC
 bastano fino alla fine	suffisantes jusqu'à la fin
 Pausa in corso	Pause en cours
+oltre le {0} pause ammesse	au-delà des {0} pauses autorisées
 già valida	déjà valable
 valida alle {0} UTC	valable à {0} UTC
 Pause valide	Pauses valables
@@ -2425,7 +2501,6 @@ Barre	Barres
 Cumulato	Cumulé
 Confronta con	Comparer avec
 Altro file…	Autre fichier…
-Togli	Retirer
 Obiettivo	Objectif
 Per banda	Par bande
 Per modo	Par mode
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	L'antenne a-t-elle bougé de ce côté-l�
 Bene: il rotore è a posto.	Bien : le rotor est en ordre.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Le sens est inversé : vérifiez les fils du moteur ou le réglage du contrôleur, puis refaites l'essai. D'ici là, ne le commandez pas depuis le PC : il pourrait entrer dans les secteurs interdits.
 STOP	STOP
+Rotore fermo	Rotor arrêté
 YA-ROT su questo PC (UDP)	YA-ROT sur ce PC (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT serveur réseau (rotctld)
 Stazione remota (IP-TRX-CTRL)	Station distante (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	Format N1MM (UDP)
 di serie	par défaut
 rosso	rouge
+arancio	orange
 giallo	jaune
 verde	vert
+celeste	bleu clair
+blu	bleu
 viola	violet
+rosa	rose
 solo se fuori dal fascio	seulement si hors du lobe
 Rotori d'antenna	Rotors d'antenne
 Opzioni	Options
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ : {0} sur {1}…
 {0} rifiutati ({1})	{0} refusés ({1})
 fermato: {0}, {1} non inviati	arrêté : {0}, {1} non envoyés
 blu notte	bleu nuit
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nLe fichier endommagé a été mis de côté : {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Le fichier des paramètres est endommagé et illisible. J'ai repris ceux du dernier démarrage réussi : si vous avez changé quelque chose depuis, revérifiez-le. Les logs n'ont pas été touchés.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Le fichier des paramètres est endommagé et illisible : on repart des paramètres par défaut. Les logs n'ont pas été touchés : vous les rouvrez depuis Fichier › Ouvrir un log.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Un autre programme (antivirus, copie dans le cloud) occupe le fichier des paramètres : je ne l'ai ni lu ni touché. Pour l'instant, ce sont les paramètres du dernier démarrage réussi qui servent, et ce que vous changez n'est pas enregistré. Fermez YA-CONTEST et rouvrez-le dans un instant.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Un autre programme (antivirus, copie dans le cloud) occupe le fichier des paramètres : je ne l'ai ni lu ni touché. Pour l'instant, ce sont les paramètres par défaut qui servent, et ce que vous changez n'est pas enregistré. Fermez YA-CONTEST et rouvrez-le dans un instant.
 Scambio	Échange
 Mio call	Mon call
 Suo call	Son call
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Tout est en ordre : vous pouvez commencer.
 Resta una cosa da controllare.	Il reste une chose à vérifier.
 Restano {0} cose da controllare.	Il reste {0} choses à vérifier.
 Vai al passo	Aller à l'étape
+ (saltato)	 (ignoré)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Les mêmes éléments se changent quand vous voulez depuis le menu Paramètres. Ce guide se rouvre depuis Aide › Nouvelles options de cette version.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	On peut travailler même s'il reste quelque chose : ces réglages se changent quand vous voulez depuis le menu Paramètres, et ce guide se rouvre depuis Aide › Vérification guidée des paramètres.
 Per cominciare: File › Nuovo contest.	Pour commencer : Fichier › Nouveau concours.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Accord de l'ATU : après la touche, l'Expert attend la porteuse de la radio
+Cambia	Changer
+Passa all'antenna successiva della banda	Passe à l'antenne suivante de la bande
+Ingresso	Entrée
+Passa all'altro ingresso (1 o 2)	Passe à l'autre entrée (1 ou 2)
+Bassa	Basse
+Media	Moyenne
+Alta	Haute
+Luce del display	Éclairage de l'écran
+Accesa	Allumé
+Spenta	Éteint
+Potenza d'uscita	Puissance de sortie
+ROS d'antenna	ROS d'antenne
+ROS prima dell'ATU	ROS avant l'ATU
+Tensione	Tension
+Corrente	Courant
+Dissipatore sopra	Radiateur du haut
+Dissipatore sotto	Radiateur du bas
+Combinatore	Combineur
+Accendi…	Allumer…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Allumage depuis le PC avec le câble USB : jamais essayé sur un vrai amplificateur
+Spegni…	Éteindre…
+Spegne l'amplificatore (chiede conferma)	Éteint l'amplificateur (demande confirmation)
+Spegnere l'Expert?	Éteindre l'Expert ?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	L'amplificateur s'éteint. Pour le rallumer, il faut son interrupteur, ou « Allumer… » avec le câble USB (jamais essayé sur un vrai amplificateur).
+Spegni	Éteindre
+{0}: annullato	{0} : annulé
+{0}: fatto	{0} : fait
+Accendere l'Expert dal PC?	Allumer l'Expert depuis le PC ?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Nous n'avons jamais essayé l'allumage depuis le PC sur un vrai amplificateur : la séquence vient des notes d'un radioamateur (M9XDT), qui l'a vue fonctionner sur un 2K-FA.\n\n• Seulement avec le câble USB entre PC et amplificateur : pas par le réseau, pas avec la RS-232.\n• Pas avec l'ancien Expert 1K-FA (sa touche OFF peut cesser de répondre) ni avec le Taurus 1.0K.\n• Vérifiez que {0} est bien le port de l'amplificateur : sur celui d'une radio, la même impulsion peut la faire passer en émission.\n• L'impulsion ne part qu'une seule fois. Si l'amplificateur ne répond pas, regardez s'il s'est allumé avant de réessayer.
+Accensione	Allumage
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · sans ATU
+amplificatore non collegato	amplificateur non connecté
+amplificatore non avviato	amplificateur non démarré
+è già acceso	il est déjà allumé
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Ouvrir automatiquement le module VHF (chat ON4KST, avions) dans les concours qui utilisent une de ces bandes à partir de 50 MHz
 Va bene	D'accord
 Bande di questa postazione	Bandes de ce poste
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	le fichier téléchargé ne correspo
 Estraggo il pacchetto…	Extraction du paquet…
 nel pacchetto manca YA-CONTEST.app	il manque YA-CONTEST.app dans le paquet
 un'altra installazione è in corso	une autre installation est en cours
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	il faut d'abord remettre la version précédente : fermez le programme et lancez {0} dans son dossier
 nel pacchetto manca {0}	il manque {0} dans le paquet
 nome non ammesso nel pacchetto: {0}	nom non admis dans le paquet : {0}
 il percorso della cartella del programma è troppo lungo	le chemin du dossier du programme est trop long
 nella cartella è preparata un'altra versione	une autre version est préparée dans le dossier
 interrotto	interrompu
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NON  réseau : {0}
 ESITO: aggiornamento riuscito	RÉSULTAT : mise à jour réussie
 ESITO: aggiornamento non riuscito (codice {0})	RÉSULTAT : mise à jour non réussie (code {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	l'installation s'est interrompue à mi-chemin, la version précédente est revenue
 alcuni file sono della versione nuova e altri della vecchia	certains fichiers sont de la nouvelle version et d'autres de l'ancienne
 hai rimesso la versione di prima	vous avez remis la version précédente
+la versione nuova non si è aperta, è tornata quella di prima	la nouvelle version ne s'est pas ouverte, la précédente est revenue
 il setup non è arrivato in fondo (codice {0})	le programme d'installation n'est pas allé au bout (code {0})
 errore {0} del gestore dei pacchetti	erreur {0} du gestionnaire de paquets
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Changements de bande{0} 
  per trasmettitore	 par émetteur
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m : au maximum {1} minutes à partir du premier QSO, puis {2} minutes de pause ; un QSO sur une autre bande ferme la session
 Limiti provvisori: da confermare sul regolamento ufficiale	Limites provisoires : à confirmer dans le règlement officiel
-oltre le {0} pause ammesse	au-delà des {0} pauses autorisées
 troppo corta (meno di {0} minuti)	trop courte (moins de {0} minutes)
 inizio	début
 prima del primo QSO	avant le premier QSO
@@ -3131,10 +3253,13 @@ la riga	la ligne
 le righe	les lignes
 con {0} restano {1} QTC su {2}	avec {0}, il reste {1} QTC sur {2}
 una stazione non scritta	une station non indiquée
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1 ligne reçue{0} : l'enregistrer ou la supprimer ?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0} lignes reçues{1} : les enregistrer ou les supprimer ?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	1 ligne sur {0} reçue de {1} : l'enregistrer ou la supprimer ?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{0} lignes sur {1} reçues de {2} : les enregistrer ou les supprimer ?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	1 ligne reçue de {0} : l'enregistrer ou la supprimer ?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{0} lignes reçues de {1} : les enregistrer ou les supprimer ?
 \nNessuna riga è completa: non c'è niente da salvare.	\nAucune ligne n'est complète : il n'y a rien à enregistrer.
-\nSalvando, rest{0} fuori: {1}.	\nLaissé de côté si vous enregistrez ({0}) : {1}.
+\nSalvando, resta fuori: {0}.	\nSi vous enregistrez, cette ligne reste dehors : {0}.
+\nSalvando, restano fuori: {0}.	\nSi vous enregistrez, ces lignes restent dehors : {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nPour les enregistrer, saisissez d'abord la station dans le champ « Indicatif ».
 mie eccezioni	mes exceptions
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	enregistré alors que la règle interdisait d'émettre : vérifiez les changements de bande
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO pendant la pause ob
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Mono-opérateur : {0} QSO alternant entre deux bandes dans la même minute, comme si l'on émettait sur deux bandes à la fois (ex. {1}). Le mono-opérateur peut changer de bande quand il veut, mais une bande à la fois.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Deux bandes alternées dans la même minute : le mono-opérateur émet sur une seule bande à la fois
 Regola dei {0} minuti	Règle des {0} minutes
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0} : {1} QSO sur une autre bande{2} avant les {3} minutes (ex. {4}).
 {0}: cambio di banda{1} troppo presto	{0} : changement de bande{1} trop tôt
  o di modo	 ou de mode
@@ -3223,6 +3349,9 @@ continente	continent
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Les QSO déjà faits ont encore l'échange envoyé d'avant :\n\n{0}\n\nLe programme ne les a pas changés. Si vous avez vraiment émis la donnée d'avant, c'est bon ainsi : le log doit dire ce que vous avez envoyé. Si en revanche elle n'était fausse que dans le programme, corrigez-les par double clic sur le QSO dans le log, champ « Échange envoyé ».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot non envoyé : le dernier QSO ({0}) ne date pas des {1} dernières minutes. Saisissez l'indicatif dans le champ
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot non envoyé : la fréquence du QSO avec {0} n'est pas dans le log
+Stai trasmettendo: il messaggio si interrompe.	Vous êtes en émission : le message s'interrompt.
+Il QSO con {0} non è ancora nel log: si perde.	Le QSO avec {0} n'est pas encore dans le log : il sera perdu.
+La gara è in corso.	Le concours est en cours.
 fermato con Esc prima di partire	arrêté avec Échap avant de partir
 la trasmissione non è partita	l'émission n'a pas démarré
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} non enregistré, le message n'est pas parti : {1} — Ctrl+Entrée enregistre quand même
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	le dossier ne répond pas
 La copia di sicurezza del log funziona di nuovo ({0})	La copie de sécurité du log fonctionne de nouveau ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	La copie de sécurité du log dans {0} ÉCHOUE : {1}. Le log ouvert n'est pas touché.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Dans le fichier : {0}, qui {1} dans ce log. Ils entrent comme ceux d'un autre opérateur, avec ses doublons, ses points et son fichier EDI. Complétez ensuite le locator et les données dans Opérateurs du groupe.
+{0} QSO di {1}	{0} QSO de {1}
+c'è	n'est pas
+ci sono	ne sont pas
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC restent dehors : ce concours n'en a pas.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} déjà ouvert par une autre copie
 blocco non creato: {0}	verrou non créé : {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) manquant : c'est {0} {1} {2
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	ODX déclaré {0} {1} {2} km, recalculé {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Lignes ERROR (0 point, l'heure et le numéro envoyé restent) : {0}, dont {1} marquées « Ne pas compter » par vous.
 {0} errori, {1} avvisi.	{0} erreurs, {1} avertissements.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} après les {1} heures de concours : {2} dans le fichier avec 0 point, le score déclaré est celui des {3} heures. {4}
 1 QSO fatto	1 QSO fait
 {0} QSO fatti	{0} QSO faits
 resta	reste
 restano	restent
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} après les {1} heures de concours : {2} dans le fichier avec 0 point, le score déclaré est celui des {3} heures.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} après les {1} heures de concours : {2} dans le fichier avec 0 point, le score déclaré est celui des {3} heures. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Le règlement ne dit pas comment déclarer le score quand la section réunit plusieurs bandes : le fichier contient la somme des points de cette bande, c'est l'organisateur qui applique les multiplicateurs.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Les points de cette bande dépendent aussi des QSO des autres : le score déclaré est la somme des points.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0} : {1} fait des QSO sur cette bande mais {2} hors de la liste des opérateurs du fichier
-hanno	ont
-è	est
-sono	sont
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0} : {1} dans la liste mais sans QSO sur cette bande
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0} : a fait des QSO sur cette bande mais n'est pas parmi les opérateurs du fichier
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0} : ont fait des QSO sur cette bande mais ne sont pas parmi les opérateurs du fichier
+{0}: è nell'elenco ma senza QSO su questa banda	{0} : est dans la liste mais sans QSO sur cette bande
+{0}: sono nell'elenco ma senza QSO su questa banda	{0} : sont dans la liste mais sans QSO sur cette bande
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog : la base de données {0} n'existe pas. Lancez QLog au moins une fois ou choisissez le fichier qlog.db dans Paramètres › Réseau › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog : impossible d'ouvrir {0} : {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog : {0} n'est pas une base de données SQLite lisible ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Manque sur
 Paesi DXCC	Pays DXCC
 Quadrati	Carrés
 Percorsi	Trajets
+Mercatore	Mercator
 Azimutale dalla stazione	Azimutale depuis la station
 Proiezione	Projection
 Vista iniziale	Vue initiale
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Multi-opérateur
 Singolo operatore	Mono-opérateur
 fonia	phonie
+digitale	numérique
 Banda non indicata	Bande non indiquée
 Interlock: {0} sta trasmettendo sui {1}	Interlock : {0} est en émission sur {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2 : l'émetteur TX{0} n'est pas autorisé (seulement TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi : un se
 {0} QSO dal {1} al {2}	{0} QSO du {1} au {2}
 il nominativo è diverso ({0} qui, {1} là)	l'indicatif est différent ({0} ici, {1} là-bas)
 i QSO non sono delle stesse ore	les QSO ne sont pas des mêmes heures
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	les horloges des deux PC ne concordent pas ({0} UTC ici, {1} UTC là-bas) : réglez celle qui est fausse
+la parola segreta della rete qui non è quella giusta	le mot secret du réseau n'est pas le bon ici
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	le poste principal n'a pas le mot secret : saisissez-le aussi là-bas (Paramètres › Réseau), ou retirez-le ici
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	le poste principal ferme la connexion sans dire pourquoi (il a une ancienne version) : d'habitude, le mot secret est différent, ou l'horloge de l'un des deux PC est fausse
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	il faut le mot secret du réseau : mettez à jour YA-CONTEST sur ce PC et demandez à entrer, ou saisissez le mot dans Paramètres › Réseau
+il nome {0} è già usato dalla postazione principale: {1}	le nom {0} est déjà utilisé par le poste principal : {1}
+Contest diverso: il master è su {0}, {1} su {2}	Concours différent : le poste principal est sur {0}, {1} sur {2}
+Versione del protocollo diversa ({0} invece di {1})	Version du protocole différente ({0} au lieu de {1})
+il nome {0} è già usato da un altro PC collegato: {1}	le nom {0} est déjà utilisé par un autre PC connecté : {1}
+Rifiutata la connessione di {0}: {1}	Connexion de {0} refusée : {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	le poste principal vient de dire non : réessayez dans deux ou trois minutes
+ci sono già altri PC che aspettano di entrare: riprova fra poco	d'autres PC attendent déjà d'entrer : réessayez dans un instant
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	sur le poste principal, personne n'a répondu à la demande d'entrée
+sulla postazione principale hanno detto di no	le poste principal a dit non
+la chiave di questo PC non è stata dimostrata	la clé de ce PC n'a pas été prouvée
+{0} ha ricevuto la parola della rete	{0} a reçu le mot du réseau
+la postazione principale non ha dimostrato la sua chiave	le poste principal n'a pas prouvé sa clé
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} a une clé différente de celle d'avant : s'il a été réinstallé, ou s'il a une version plus ancienne, confirmez-le
+{0} deve accettare questo PC	{0} doit accepter ce PC
+Chiesto di entrare nella rete di {0}: codice {1}	Demande d'entrée dans le réseau de {0} envoyée : code {1}
 Non attivo	Inactif
 Master in ascolto sulla porta {0}	Poste principal à l'écoute sur le port {0}
 Indirizzo del master non impostato	Adresse du poste principal non définie
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock : poste principal injoignable
 Interlock non attivo: master non raggiungibile	Interlock inactif : poste principal injoignable
 Connessione rifiutata: {0}	Connexion refusée : {0}
 hello mancante	hello manquant
-il nome {0} è già usato dalla postazione principale: {1}	le nom {0} est déjà utilisé par le poste principal : {1}
-Contest diverso: il master è su {0}, {1} su {2}	Concours différent : le poste principal est sur {0}, {1} sur {2}
-Versione del protocollo diversa ({0} invece di {1})	Version du protocole différente ({0} au lieu de {1})
-il nome {0} è già usato da un altro PC collegato: {1}	le nom {0} est déjà utilisé par un autre PC connecté : {1}
-Rifiutata la connessione di {0}: {1}	Connexion de {0} refusée : {1}
 {0} collegato{1}	{0} connecté{1}
 {0} scollegato	{0} déconnecté
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	changez-le dans Paramètres › Réseau › Nom du poste (différent sur chaque PC)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, mais avec une ancienne version qui n'échange pas les QTC : mettez-la à jour
 Connessione al master {0}:{1}...	Connexion au poste principal {0}:{1}...
 Master non raggiungibile: {0}	Poste principal injoignable : {0}
+Collegamento rifiutato: {0}	Connexion refusée : {0}
 {0} fra {1} s	{0} dans {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Connexion refusée : {0}. Nouvelle tentative
 Riconnessione	Reconnexion
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	changements épuisés : libre à {0}
 {0} libera alle {1}	{0} libre à {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log non configuré (e-mail, mot de passe, indicatif, clé API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log a refusé l'accès : {0} — envois arrêtés, vérifiez l'e-mail, le mot de passe, l'indicatif et la clé API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log n'accepte pas le QSO avec {0} : {1}. Les autres continuent à partir
 Non connesso	Non connecté
 Connessione a {0}:{1}...	Connexion à {0}:{1}...
+{0} non risponde	{0} ne répond pas
 Connesso a {0}:{1}	Connecté à {0}:{1}
 Connessione chiusa dal server	Connexion fermée par le serveur
+{0} non manda più niente da {1} minuti: mi ricollego	{0} n'envoie plus rien depuis {1} minutes : je me reconnecte
 Errore: {0}	Erreur : {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked maintenant | pse sked {FREQ} {MODE} now?\nSked dans 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nJe t'appelle | calling you now {FREQ} {MODE}\nAppelle, toi | ok, you call first\nAttends | QRX 5 min pse\nJe ne t'entends pas | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nMerci | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Choisissez d'abord une station dans la liste des utilisateurs
@@ -4055,7 +4211,9 @@ avvio	démarrage
 servizio	service
 accordo ATU	accord ATU
 menu impostazioni	menu des réglages
+spegnimento	arrêt en cours
 trama ACOM troppo lunga	trame ACOM trop longue
+cambio banda non riuscito{0}	échec du changement de bande{0}
 riavvio del watchdog	redémarrage du watchdog
 corrente dei finali troppo alta	courant des transistors finaux trop élevé
 temperatura troppo alta (si azzera raffreddandosi)	température trop élevée (s'efface en refroidissant)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	excitation excessive à l'entrée
 temperatura eccessiva	température excessive
 avviso sconosciuto '{0}'	avertissement inconnu '{0}'
 allarme sconosciuto '{0}'	alarme inconnue '{0}'
-livello di potenza: L, M o H	niveau de puissance : L, M ou H
-l'Expert non è passato al livello {0}	l'Expert n'est pas passé au niveau {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	le SPE Expert n'a pas de commande pour effacer les alarmes
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0} : l'Expert ne répond pas (éteint, mauvais port ou câble, KTerm ouvert ?)
 RX somma di controllo errata, scartato	RX somme de contrôle erronée, ignoré
 nessun ACK per il tasto 0x{0}	aucun ACK pour la touche 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0} : l'Expert ne répond plus ({1} requêtes sans réponse)
 banda non gestita dall'Expert: {0}	bande non gérée par l'Expert : {0}
+cambio banda superato da un altro comando	changement de bande remplacé par une autre commande
+cambio banda fermato dalla trasmissione	changement de bande arrêté par l'émission
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	l'Expert n'est pas passé sur {0} m (bande peut-être non activée ou commandée par le CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	l'Expert n'est pas passé sur {0} m (bande peut-être non activée ou commandée par le CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	sur le Taurus 1.0K, cette commande n'est pas confirmée : utilisez la façade de l'amplificateur
+solo in ricezione	seulement en réception
+TUNE solo in STBY	TUNE seulement en STBY
+l'Expert non risponde: comando non mandato	l'Expert ne répond pas : commande non envoyée
+{0}: {1}. Non lo ripeto: guarda il suo display	{0} : {1}. Je ne la répète pas : regardez son écran
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	l'Expert a reçu la touche mais l'état n'a pas changé
+l'Expert non ha confermato il tasto	l'Expert n'a pas confirmé la touche
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE : l'Expert n'a pas confirmé la touche. Je ne la répète pas : regardez son écran
+livello di potenza: L, M o H	niveau de puissance : L, M ou H
+l'Expert non è passato al livello {0}	l'Expert n'est pas passé au niveau {0}
+Luce del display: l'Expert non ha confermato il tasto	Éclairage de l'écran : l'Expert n'a pas confirmé la touche
+serve il cavo USB: per rete non si può accendere	il faut le câble USB : par le réseau, on ne peut pas l'allumer
+il Taurus 1.0K non si accende dal programma	le Taurus 1.0K ne s'allume pas depuis le programme
+la porta è usata anche da un'altra funzione del programma	le port est utilisé aussi par une autre fonction du programme
+accensione già in corso	allumage déjà en cours
+l'Expert risponde già: è acceso	l'Expert répond déjà : il est allumé
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	allumage : DTR haut, bas, RTS haut {0} ms, DTR haut avec RTS bas
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impulsion envoyée, mais l'Expert ne répond pas : regardez s'il s'est allumé. Je ne la répète pas tout seul
 {0}: apertura	{0} : ouverture
 {0}: lettura parametri	{0} : lecture des paramètres
 {0}: attivazione ricezione	{0} : activation de la réception
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	connecté à {0} sur {1}
 {0}: scopio in rete non ancora disponibile	{0} : scope en réseau pas encore disponible
 scopio di {0} (CI-V {1}h) sul flusso di rete	scope de {0} (CI-V {1}h) sur le flux réseau
 collegamento perso (nessuna risposta da {0} da {1} s)	connexion perdue (aucune réponse de {0} depuis {1} s)
-{0} non risponde	{0} ne répond pas
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN : {0} ; nouvelle tentative sous peu
 Icom LAN: non collegato, scartati {0} byte	Icom LAN : non connecté, {0} octets ignorés
 solo ricezione	réception seule
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	sur la radio, le spect
 sulla radio lo spettro dev'essere acceso	sur la radio, le spectre doit être activé
 ; servono 115200 baud)	 ; il faut 115200 bauds)
 scegli DTR o RTS per il CW	choisissez DTR ou RTS pour la CW
+{0} non è aperta	{0} n'est pas ouvert
 questa radio o questa versione di Hamlib non inviano CW via CAT	cette radio ou cette version de Hamlib n'envoie pas de CW via CAT
 scegli DTR o RTS per l'FSK	choisissez DTR ou RTS pour le FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	1,5 bit de stop non pris en charge par ce port : 2 bits de stop sont utilisés
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} n'existe pas : mauvais numéro de port ou câble débranché
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0} : l'adaptateur n'accepte pas {1} bauds à 5 bits ({2}). Utilisez le FSK sur DTR/RTS ou un adaptateur FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} est déjà utilisé par un autre programme ou l'autorisation manque (groupe dialout sous Linux)
 {0}: apertura non riuscita	{0} : échec de l'ouverture
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	pour le PTT sur DTR/RTS, il faut le port
 per il PTT via CAT serve la radio	pour le PTT via CAT, il faut la radio
 PTT su {0} di {1}	PTT sur {0} de {1}
 radio non collegata	radio non connectée
-{0} non è aperta	{0} n'est pas ouvert
 la radio non ha risposto al comando	la radio n'a pas répondu à la commande
+il programma non risponde e stava trasmettendo	le programme ne répond pas et il était en émission
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	le programme a planté ou a été fermé de force pendant qu'il émettait
+il programma risponde di nuovo	le programme répond de nouveau
+{0}: ricezione	{0} : réception
+{0}: rinuncio	{0} : j'abandonne
+la radio non risponde	la radio ne répond pas
 WinKeyer {0} su {1}	WinKeyer {0} sur {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	Le WinKeyer ne répond pas sur {0} (vérifiez le port, le câble et l'alimentation ; 1200 bauds)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	Le WinKeyer sur {0} n'a pas répondu à l'ouverture (host open)
 WinKeyer non pronto	WinKeyer pas prêt
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0} : autorisation refusée. Sous Linux, ajoutez l'utilisateur au groupe dialout (sudo usermod -aG dialout $USER) et rouvrez la session ; ou bien le port est utilisé par un autre programme
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} est déjà utilisé par un autre programme (un autre logger, Omni-Rig, WSJT-X, fldigi…) : fermez-le ou laissez le port à YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} n'existe pas : mauvais numéro de port ou câble débranché
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0} : réglages non pris en charge par l'adaptateur ({1}) : {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} ne répond pas (mauvaise adresse ou mauvais port, appareil éteint ou port TCP non actif)
 {0}: collegamento chiuso dall'altra parte	{0} : connexion fermée par l'autre côté
@@ -4408,6 +4590,7 @@ porta non indicata	port non indiqué
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} est déjà ouvert à {1} par une autre fonction de YA-CONTEST : pour l'utiliser ici aussi, il faut les mêmes réglages (actuellement {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0} : ce port n'a pas les lignes DTR/RTS (connexion réseau)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0} : la ligne {1} est déjà utilisée pour {2}, on ne peut pas l'utiliser aussi pour {3}
+porta caduta	port coupé
 {0}: scrittura non riuscita ({1})	{0} : échec de l'écriture ({1})
 {0}: lettura non riuscita ({1})	{0} : échec de la lecture ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	avec le port partagé, le PTT de Hamlib doit être RIG ou NONE : DTR et RTS sont commandés par YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld : « {0} » non exécuté (RPRT
 rigctld: frequenza non leggibile	rigctld : fréquence illisible
 nessuna risposta	aucune réponse
 il controllore non accetta la velocità: rampa non usata	le contrôleur n'accepte pas la vitesse : rampe non utilisée
+{0}: porta persa	{0} : port perdu
 il controllore GS-232 non risponde	le contrôleur GS-232 ne répond pas
 risposta GS-232 non valida: {0}	réponse GS-232 non valide : {0}
 il controllore SPID non risponde	le contrôleur SPID ne répond pas
 il controllore EasyComm non risponde	le contrôleur EasyComm ne répond pas
 risposta EasyComm non valida: {0}	réponse EasyComm non valide : {0}
+EasyComm I non ha il comando di STOP	EasyComm I n'a pas la commande de STOP
 il controllore Prosistel segnala un errore{0}	le contrôleur Prosistel signale une erreur{0}
  (codice {0})	 (code {0})
 Prosistel su {0}	Prosistel sur {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld ne répond pas sur {0}:{1}
 rotctld ha chiuso il collegamento	rotctld a fermé la connexion
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	port UDP {0} occupé : la position du rotor ne sera pas lue ({1})
 invio UDP al programma dei rotori non riuscito: {0}	échec de l'envoi UDP au programme des rotors : {0}
+{0}: il comando non è uscito in 2 secondi	{0} : la commande n'est pas sortie en 2 secondes
 RX nessuna risposta in {0} ms	RX aucune réponse en {0} ms
 RX (senza terminatore) {0}	RX (sans terminateur) {0}
 RX incompleta	RX incomplète
 {0}° è fuori dalla corsa	{0}° est hors de la course
 {0}° è dentro un settore vietato{1}	{0}° est dans un secteur interdit{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	pour arriver à {0}°, l'antenne devrait passer dans un secteur interdit{1}
+STOP non arrivato: {0}	STOP non arrivé : {0}
+il controllore non risponde	le contrôleur ne répond pas
+gira ancora dopo lo STOP	tourne encore après le STOP
 porta AUX 0…9	port AUX 0…9
 valore AUX 0…255	valeur AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP commande la radio 1 ou la radio 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	seulement le TIFF classique (pas BigTIFF)
 atteso float32	float32 attendu
 georeferenziazione assente	géoréférencement absent
+immagine del terreno incompleta	image du terrain incomplète
 compressione non gestita: {0}	compression non gérée : {0}
 DEM: scarico {0}	DEM : téléchargement de {0}
 DEM pronto	DEM prêt
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM : {0} zones non téléchargées, nouvel essai dans quelques minutes
+scaricamento interrotto	téléchargement interrompu
+la linea non risponde	la ligne ne répond pas
+Sicuro? Cancella {0}	Sûr ? Supprimer {0}
+Svuota ({0})	Vider ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Retire du disque le terrain Copernicus téléchargé. Avec le téléchargement activé, les zones nécessaires se téléchargent de nouveau.
 ON4KST: collegato	ON4KST : connecté
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST : déconnecté, nouvelle tentative dans {0} s
 Bande WARC	Bandes WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	accès refusé
 password errata	mot de passe erroné
 ON4KST: accesso come {0}	ON4KST : accès en tant que {0}
 ON4KST: password errata	ON4KST : mot de passe erroné
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Un module VHF est déjà ouvert avec ces paramètres : utilisez celui-là. Si vous ne le voyez pas, cherchez-le parmi les fenêtres ouvertes ou fermez-le, puis réessayez.
 YA-CONTEST non è avviato	YA-CONTEST n'est pas lancé
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Le module VHF travaille avec le programme principal : il y prend le log, la bande et la station que vous cherchez. Lancez d'abord YA-CONTEST (avec « Liaison du module VHF » activée dans les paramètres réseau), puis ouvrez de nouveau ce module.
 Sked (dalla chat ON4KST e a mano)	Skeds (du chat ON4KST et à la main)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	déjà contactée sur cette bande
 da collegare	à contacter
  · quadrato nuovo	 · nouveau carré
 Quadrati nuovi in questa direzione ({0}): {1}	Nouveaux carrés dans cette direction ({0}) : {1}
+Mappa tropo	Carte tropo
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Prévision tropo en couleurs d'après le modèle GFS et recherche des conduits vers les pays voisins, dans une fenêtre à part
+Manca il locatore della stazione in YA-CONTEST	Il manque le locator de la station dans YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — données insuffisantes pour chercher les conduits
+Scaricamento dei dati tropo spento nelle impostazioni	Téléchargement des données tropo désactivé dans les paramètres
+Verifica annullata	Vérification annulée
+Verifica dei condotti non riuscita: {0}	Échec de la vérification des conduits : {0}
+Verifica di nuovo	Revérifier
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — carte tropo (prévision GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Refait le calcul des conduits ; les données encore valables ne se téléchargent pas de nouveau
+debole	faible
+discreto	moyen
+buono	bon
+forte	fort
+molto forte	très fort
+condotto probabile	conduit probable
+condotto possibile	conduit possible
+Cerco i condotti…	Recherche des conduits…
+Nessuna verifica dei condotti	Aucune vérification des conduits
+Gira a {0}°	Tourner à {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Conduits vérifiés à {0} UTC, {1} prochaines heures · GFS de {2} UTC ({3}) · antenne à {4} m au-dessus de la mer{5}
+ (suolo del modello)	 (sol du modèle)
+ · senza climatologia ITU-R P.453	 · sans climatologie ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Prévision sur des mailles d'environ 100 km : elle dit où essayer, elle ne garantit pas la liaison.
 Calcola	Calculer
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Essaims : {0}. Maximum calculé d'après la longitude solaire ; heures et côté du radiant selon un modèle simplifié (radiant au-dessus de l'horizon, de préférence à mi-hauteur et sur le côté par rapport au trajet).
 Corrispondente:	Correspondant :
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Lune depuis {0} : az {1}° él {2}°
 da {0}: az {1}° el {2}°	depuis {0} : az {1}° él {2}°
 Doppler della mia eco {0} Hz	Doppler de mon écho {0} Hz
 con {0} {1} Hz	avec {0} {1} Hz
-Mostra	Afficher
 ultimi QSO	derniers QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Après chaque QSO, les bandes supérieures du concours avec cette station apparaissent ici.
 Invia in chat e crea gli sked	Envoyer dans le chat et créer les skeds
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Prochaine direction : {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} sur le chat ou le cluster, {1} autres connues{2}
  · {0}° di rotazione	 · {0}° de rotation
  · nessun rotore: gira a mano	 · aucun rotor : tournez à la main
-Gira a {0}°	Tourner à {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} à contacter · {1} km
 nessuno adesso · {0} note	personne pour l'instant · {0} connues
@@ -4776,7 +4995,10 @@ Puntamento	Pointage
 Nel fascio	Dans le lobe
 Multibanda	Multibande
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Aussi les stations des bases de données des locators (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Télécharger les cartes tropo Hepburn et F5LEN (toutes les 6 heures, comme LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Télécharger les données tropo : profils GFS et cartes Hepburn et F5LEN (au plus toutes les 6 heures)
+Pulsante «Mappa tropo» in alto nella finestra	Bouton « Carte tropo » en haut de la fenêtre
+Aprendo la mappa tropo cerca da solo i condotti	À l'ouverture de la carte tropo, chercher automatiquement les conduits
+vuoto = dal terreno scaricato o dal modello	vide = d'après le terrain téléchargé ou le modèle
 Hepburn Europa	Hepburn Europe
 Hepburn Europa NO	Hepburn Europe NO
 Hepburn Europa E	Hepburn Europe E
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Distance maximale (km)
 Strumenti VHF: previsione tropo	Outils VHF : prévision tropo
 Indice	Indice
+Quota del terreno (m sul mare)	Altitude du terrain (m au-dessus de la mer)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Les cartes sont de William Hepburn (dxinfocentre.com) et de F5LEN (tropo.f5len.org) ; le moteur qui les lit est celui de LIVETROPOVHF d'IC8TEM. Si vous indiquez le dossier d'un LIVETROPOVHF installé et qu'il contient des cartes récentes, le module les utilise sans rien télécharger.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	« propre (GFS) » est la prévision propre de LIVETROPOVHF, calculée ici à partir des profils du modèle GFS : avec ce choix, le module télécharge depuis NOMADS (NOAA) environ 1000 km autour de votre carré à 4 caractères, à chaque nouveau calcul du modèle (4 par jour, environ une minute et demie).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	« propre (GFS) » est la prévision propre de LIVETROPOVHF, calculée ici à partir des profils du modèle GFS. Elle sert aussi à la carte tropo et à la recherche des conduits. Le module télécharge depuis NOMADS (NOAA) les profils sur environ 1000 km autour de votre carré à 4 caractères, à chaque nouveau calcul du modèle (4 par jour, environ une minute et demie).
 Strumenti VHF: multibanda	Outils VHF : multibande
 Messaggio di QSY	Message de QSY
 Frequenze di QSY	Fréquences de QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked dans (minutes)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Dans le message : {freq} = fréquence en MHz, {call} = indicatif, {band} = bande.
 Strumenti VHF: EME	Outils VHF : EME
 Elevazione minima Luna (°)	Élévation minimale de la Lune (°)
+probabile	probable
+possibile	possible
+dati insufficienti	données insuffisantes
+mancano i profili del modello in quella zona	il manque les profils du modèle dans cette zone
+nessuno strato che faccia da condotto	aucune couche qui serve de conduit
+il condotto si ferma troppo presto	le conduit s'arrête trop tôt
+il condotto è troppo lontano dalla quota dell'antenna	le conduit est trop loin de l'altitude de l'antenne
+il condotto copre solo una parte della tratta	le conduit ne couvre qu'une partie du trajet
+antenna fuori dal condotto: il segnale entra a fatica	antenne hors du conduit : le signal y entre difficilement
+il corrispondente resta fuori dal condotto	le correspondant reste hors du conduit
+vento, mare caldo o temporali possono romperlo	le vent, une mer chaude ou des orages peuvent le rompre
+strato sottile per questa banda	couche mince pour cette bande
+strato stimato senza la climatologia ITU-R P.453	couche estimée sans la climatologie ITU-R P.453
+dati insufficienti: {0}	données insuffisantes : {0}
+nessun condotto a {0} MHz: {1}	aucun conduit sur {0} MHz : {1}
+l'antenna è dentro	l'antenne est dedans
+l'antenna è sotto di {0} m	l'antenne est {0} m en dessous
+l'antenna è sopra di {0} m	l'antenne est {0} m au-dessus
+condotto {0} fra {1} sul mare · {2} · {3}	conduit {0} entre {1} au-dessus de la mer · {2} · {3}
+Zona della stazione: {0}	Zone de la station : {0}
 risposta troppo grande	réponse trop volumineuse
 NOMADS: risposta {0}, attendo 30 s	NOMADS : réponse {0}, attente de 30 s
 NOMADS non risponde	NOMADS ne répond pas
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	les données reçues ne contiennen
 Previsione propria: interrotta	Prévision propre : interrompue
 Previsione propria non riuscita: {0}	Échec de la prévision propre : {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Prévision propre : GFS de {0} UTC depuis {1}, {2} points, calculée à {3} UTC
+griglia salvata rovinata	grille enregistrée endommagée
 Indice tropo: nessun dato	Indice tropo : aucune donnée
 taratura assente	étalonnage absent
+{0} {1}: nessuna mappa in elenco	{0} {1} : aucune carte dans la liste
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2} : {3} cartes lues
-Indice tropo: {0} mappe scaricate alle {1} UTC	Indice tropo : {0} cartes téléchargées à {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Indice tropo : {0} cartes téléchargées à {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} gardées d'avant (téléchargement incomplet)
 Indice tropo: nessuna mappa letta{0}	Indice tropo : aucune carte lue{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indice tropo : {0} cartes (téléchargées à {1} UTC)
 Indice tropo salvato non leggibile: {0}	Indice tropo enregistré illisible : {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Indice tropo : {0} cartes (téléchargées à {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Indice tropo : {0} cartes de LIVETROPOVHF (téléchargées à {1} UTC)
 Italia	Italie
 Sardegna	Sardaigne
@@ -4861,8 +5107,6 @@ Libia	Libye
 nessun dato	aucune donnée
 normale	normal
 miglioramento	amélioration
-forte	fort
-molto forte	très fort
 condotto	conduit
 cornice non trovata	cadre introuvable
 estremi lat/lon della regione da inserire	limites lat/lon de la région à saisir
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Fermer le panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Source changée dans YA-CONTEST : réouverture du panadapter…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST ne répond pas à la demande du SDR (ancienne version du programme principal ?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Le panadapter est dans une fenêtre séparée (fermez-la pour le ramener ici).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Liaison avec YA-CONTEST interrompue : appuyez sur « Ouvrir le panadapter » pour le rouvrir ici
 Impostazioni del modulo VHF	Paramètres du module VHF
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Les stations qui écrivent une fréquence apparaissent sur le panadapter ; celles déjà contactées sont déplacées sur la band map. Désactivé : le texte du chat ne déplace rien.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (comme NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Avions : autres sources
 Chiave airplanes.live	Clé airplanes.live
 Richiesta ogni (s)	Requête toutes les (s)
 Calcolo interno	Calcul interne
+Terreno sul disco	Terrain sur le disque
 Fattore k	Facteur k
 Corridoio (km)	Couloir (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Terrain : Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Mettre dans le champ (YA-CONTEST)
 Testo AS in chat	Texte AS dans le chat
 Mostra in AirScout	Afficher dans AirScout
 Scollega ON4KST	Déconnecter ON4KST
+Collegamento con YA-CONTEST ripreso	Liaison avec YA-CONTEST rétablie
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST s'est fermé (ou ne répond pas) : le module VHF se ferme.
 ON4KST: scollegato	ON4KST : déconnecté
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST : saisissez l'indicatif et le mot de passe dans Paramètres
@@ -5150,3 +5397,4 @@ Anno	Année
 Classe	Classe
 Stazione bonus	Station bonus
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	code de la section ARI, 3 caractères (ex. T01)

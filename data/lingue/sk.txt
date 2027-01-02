@@ -4,6 +4,11 @@ Ampli: {0}	PA: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: pásmo nepatrí otvoreným pretekom (len upozornenie)
 Ampli di nuovo in OPER ({0})	PA znova v OPER ({0})
 Trasmissione bloccata: {0}	Vysielanie zablokované: {0}
+non conferma i {0}	nepotvrdzuje {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Vysielanie zablokované: zosilňovač už vysiela a {0}
+l'amplificatore {0}	zosilňovač {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	PA v STBY: {0}, vysiela sa len s transceiverom
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	PA: bol v OPER a neodpovedá, skontrolujte pásmo a STBY na zosilňovači
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Vysielanie zablokované: {0} a zosilňovač nepotvrdzuje STBY
 Amplificatore non risponde: è acceso?	Zosilňovač neodpovedá: je zapnutý?
 Ampli: non risponde, è acceso?{0}	PA: neodpovedá, je zapnutý?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	žiadny zosilňovač
 ACOM serie S (500S…2020S)	ACOM rad S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (sieť)
 Ampli Italab: allarme {0}	PA Italab: alarm {0}
+Ampli Italab: {0}	PA Italab: {0}
 ROS	SWR
 potenza	výkon
 corrente	prúd
@@ -31,7 +37,6 @@ Ampli SPE: {0}	PA SPE: {0}
 Ampli KPA500: {0}	PA KPA500: {0}
 Ampli KPA1500: {0}	PA KPA1500: {0}
 Ampli PowerGenius: {0}	PA PowerGenius: {0}
-Ampli: cambio banda non riuscito	PA: zmena pásma zlyhala
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: najviac {1} W z transceivera (program výkon nereguluje)
 Frequenza non cambiata: {0}	Frekvencia nezmenená: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Opravte: Nastavenia › Transceiver › Tabuľka podľa pásma
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filter {0}: {1} Hz
 largo	široký
 stretto	úzky
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Vysielanie zastavené: program 5 sekúnd neodpovedal
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Vzdialený transceiver (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	vzdialený transceiver (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Silný vietor: {0} km/h z {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Vietor {0} km/h: anténa pozdĺž vetra, {1}°
 TX vietato: {0}	TX zakázané: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: hlavné pracovisko je teraz {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: tajné heslo siete vytvorené. Ostatné PC žiadajú o vstup a prijímajú sa tu
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: toto PC vstúpilo do siete, tajné heslo prijaté a uložené
+ (ATTENZIONE, altro nominativo: {0})	 (POZOR, iná značka: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} sa hlási s iným kľúčom ako predtým{1}: ide o to isté PC, znova nainštalované?
+, codice {0}	, kód {0}
+È lo stesso PC	Ide o to isté PC
+Rifiuta	Odmietnuť
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} žiada o vstup do siete: vidno na tom PC kód {1}?
+Accetta	Prijať
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Žiadosť o vstup do siete odoslaná: na hlavnom pracovisku skontrolujte kód {0} a stlačte Prijať
+Non collegato: {0}. Si continua a registrare qui	Nepripojené: {0}. Tu sa zapisuje ďalej
+Chiedi di nuovo	Požiadať znova
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Dve hlavné pracoviská: {0} sa ním stalo{1}, kým toto bolo odpojené
 un'altra	iné
  alle {0}	 o {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Hodiny skontrolované podľa {0} o {1} UTC: odchýlka {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Pozor: {0} (server {1}). Časy spojení budú nesprávne: synchronizujte hodiny PC.
 Orologio a posto: scarto {0} s ({1})	Hodiny v poriadku: odchýlka {0} s ({1})
-Importa {0}	Importovať {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	V súbore: {0}; v tomto denníku nie {1}.\n\nZapíšu sa ako spojenia iného operátora, s jeho duplicitami, jeho bodmi a jeho súborom EDI. Potom doplňte lokátor a údaje v Operátori skupiny.
-{0} QSO di {1}	{0} QSO značky {1}
-c'è	je
-ci sono	sú
-Aggiungi e importa	Pridať a importovať
 loc	lok.
 Split: radio non collegata	Split: transceiver nepripojený
 Split: non durante la trasmissione	Split: nie počas vysielania
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Rada: {0}° · {1} na nadviazanie
 Consiglio: {0}°	Rada: {0}°
 Rotore → {0}° (automatico)	Rotátor → {0}° (automaticky)
 Direzione sconosciuta: serve il locatore	Smer neznámy: treba lokátor
-Rotore fermo	Rotátor zastavený
-Rotori fermi	Rotátory zastavené
+STOP ai rotori…	STOP rotátorom…
+STOP al rotore…	STOP rotátoru…
+fermo	zastavený
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP odoslaný, ale nehlási polohu: skontrolujte, či stojí
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NEDORAZIL ({0}). Skúša sa znova; ak sa stále otáča, odpojte ovládač od prúdu
+gira ancora dopo lo STOP, lo ripeto	po STOP sa stále otáča, opakuje sa
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	PO TROCH STOP SA STÁLE OTÁČA: odpojte ovládač od prúdu
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP VÔBEC NEDORAZIL ({0}): skontrolujte anténu, a ak sa otáča, odpojte ovládač od prúdu
 In trasmissione: l'accordatore non si tocca	Vysiela sa: anténny tuner sa nedá prepínať
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	Server IP-TRX-CTRL 0.6.3: ladenie môže na niekoľko minút zablokovať vysielanie (prednosť má operátor pri transceiveri); aktualizujte server na 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY v FSK nie je aktívne (linka alebo port nie sú dostupné): skontrolujte Nastavenia › Transceiver, alebo zvoľte AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom v sieti: chýba IP adresa transceivera (Nastavenia › Transceiver)
 Radio non collegata: {0} (ritento)	Transceiver nepripojený: {0} (skúša sa znova)
 WinKeyer pronto	WinKeyer pripravený
+WinKeyer: {0} (ritento)	WinKeyer: {0} (skúša sa znova)
 lettera per lettera	písmeno po písmene
 Keyer CW: {0}	Kľúčovač CW: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (nový pokus pri ďalšom vysielaní)
+non aperta: {0}	neotvorený: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Port CAT je otvorený Hamlibom: na použitie DTR/RTS na tom istom porte zapnite interný mostík.
+{0} (riprovo alla prossima trasmissione)	{0} (nový pokus pri ďalšom vysielaní)
 Nessuna radio (Impostazioni › Radio)	Žiadny transceiver (Nastavenia › Transceiver)
 {0} · collegamento…	{0} · pripájanie…
 {0} · errore: {1}	{0} · chyba: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	Kľúčovač CW nie je na
 il keyer CW non è pronto (Impostazioni › Radio)	kľúčovač CW nie je pripravený (Nastavenia › Transceiver)
 In fonia i tasti F suonano i messaggi registrati	Na fónii klávesy F prehrávajú nahrané správy
 Trasmissione: {0}	Vysielanie: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Správa neodoslaná: PTT nie je pripravené (Nastavenia › Transceiver)
+il PTT non è pronto	PTT nie je pripravené
 Messaggio non partito: la radio non è collegata	Správa neodoslaná: transceiver nie je pripojený
 il keyer CW non ha trasmesso	kľúčovač CW nevysielal
 il keyer FSK non ha trasmesso	kľúčovač FSK nevysielal
 RTTY in FSK non attivo	RTTY v FSK nie je aktívne
 libreria RTTY non trovata	knižnica RTTY sa nenašla
+il PTT non è pronto (Impostazioni › Radio)	PTT nie je pripravené (Nastavenia › Transceiver)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: práve sa vysiela, počkajte na koniec alebo vysielanie zastavte klávesom Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: vzdialený transceiver teraz nemôže vysielať
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: treba kľúčovač CW (DTR/RTS, WinKeyer, zvuk) alebo transceiver pripojený cez CAT
 {0} in coda ({1})	{0} v poradí ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	Dekodér CW: {0} — nový p
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Dekodér CW nie je k dispozícii: {0} (skontrolujte zvukový vstup v Nastavenia › Transceiver)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY naladené: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY nie je k dispozícii: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO prišlo z iného PC ({0}) a nebolo zapísané. Ak váš WSJT-X beží tam, zapnite «Z iného PC» v Nastavenia › Sieť
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X nepripojený: port UDP {0} už výhradne používa iný program (JTAlert, GridTracker, iný logger alebo ešte otvorená kópia YA-CONTEST). Zatvorte ho, alebo vo WSJT-X aj tu (Nastavenia › Sieť) použite adresu multicast 224.0.0.1, potom prijímajú všetci.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: chýba e-mail, heslo, značka alebo kľúč API (Nastavenia › Sieť)
 Registrato da {0}: {1}	Zapísal {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster nepripojený, neodoslané: {0}
 Al cluster: {0}	Do clustera: {0}
 Scrivi il nominativo da segnalare	Napíšte značku, ktorú chcete spotovať
 Spot inviato: {0}	Spot odoslaný: {0}
+{0} delle {1}	{0} o {1}
 Multi-op: regole «{0}»	Multi-op: pravidlá «{0}»
 Multi-op non avviato: {0}	Multi-op sa nespustil: {0}
 Automatica (dal contest e dalla categoria)	Automaticky (podľa pretekov a kategórie)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	frekvencia je v majákovom segmente
 la frequenza della radio col transverter è impossibile	frekvencia transceivera s transvertorom je nemožná
 fermata dall'amplificatore	zastavené zosilňovačom
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW klávesnica: žiadny kľúčovač CW (Nastavenia › Transceiver)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW klávesnica: PTT nie je pripravené (Nastavenia › Transceiver)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: kľúč API odmietnutý, odosielanie zastavené ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(obmedzené údaje: treba predplatné XML na QRZ)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: žiadne QSO na odoslanie pre {0}, značku denníka na Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Žiadne spojenia na export
 Cartella per i file EDI (uno per banda)	Priečinok pre súbory EDI (jeden na pásmo)
 Scritti {0} file EDI{1} in {2}	Zapísaných {0} súborov EDI{1} do {2}
  di {0} operatori	 od {0} operátorov
+; tenuti i tuoi: {0}	; vaše ponechané: {0}
 Testo	Text
 Esportazione non riuscita: {0}	Export zlyhal: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Deklarované skóre ({0}): {1}   {2} QSO, body {3}, násobiče {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnostický súbor uložený: {0}
 File di diagnosi non creato: {0}	Diagnostický súbor nebol vytvorený: {0}
 Salva {0}	Uložiť {0}
 Salvato {0}	Uložené {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Importovať denník Cabrillo, ADIF alebo EDI do otvorených pretekov
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	Importovaných {0} QSO ({1} tam už bolo)
- e {0} QTC ({1} già presenti)	 a {0} QTC ({1} tam už bolo)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC vynechaných: tieto preteky ich nemajú
-Importazione non riuscita: {0}	Import zlyhal: {0}
 Importa macro N1MM (.mc)	Importovať makrá N1MM (.mc)
 Macro N1MM	Makrá N1MM
 Macro non lette: {0}	Makrá sa nepodarilo prečítať: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Prepočítať
 Non riesco a calcolare le categorie di questo log.	Kategórie tohto denníka sa nedajú vypočítať.
 Log	Denník
-importazione di {0} QSO	import {0} QSO
+importazione di {0} QSO{1}	import {0} QSO{1}
+ e {0} QTC	 a {0} QTC
 inserimento di {0}	zápis {0}
 modifica di {0}	zmena {0}
 cancellazione di {0}	zmazanie {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Mimo povolených pásiem
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: zosilňovač prejde do standby a vysiela sa bez neho (pred PTT program čaká na potvrdenie). Nikdy žiadne príkazy počas vysielania.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Obnoviť OPER pri návrate na povolené pásmo (len ak STBY nastavil program a bez alarmov)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Upozorniť, keď pásmo nepatrí otvoreným pretekom (len upozornenie)
+Pannello SPE Expert	Panel SPE Expert
+Pannello con comandi e strumenti dell'Expert	Panel s ovládaním a meracími prístrojmi Expertu
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Z ponuky Nastavenia › Panel SPE Expert, alebo pravým tlačidlom na stave zosilňovača dole. Len pre SPE Expert.
 Rotore	Rotátor
 Rotori d'antenna…	Anténne rotátory…
 Rotori	Rotátory
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Spojenie s modulom VHF
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (chat ON4KST, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Len na tomto počítači (127.0.0.1:12071). Modul VHF sa spustí, len keď je toto políčko zaškrtnuté.
 Ricevi decodifiche e QSO	Prijímať dekódovania a QSO
+Da un altro PC	Z iného PC
+Accetta anche WSJT-X che gira su un altro computer	Prijímať aj WSJT-X, ktorý beží na inom počítači
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Vypnuté: počítajú sa len programy na tomto PC a spojenia iného pracoviska sa nezapíšu dvakrát. Zapnite to, ak je váš WSJT-X na inom PC ako toto.
 Porta UDP	Port UDP
 Indirizzo multicast	Adresa multicast
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Voliteľné, napr. 224.0.0.1: rovnakú treba nastaviť vo WSJT-X (Settings › Reporting › UDP Server). Nutné, ak z WSJT-X prijíma aj JTAlert alebo GridTracker.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Stiahnuť ju a nainštalovať 
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Nikdy počas pretekov. Bez tohto zaškrtnutia vás program upozorní a spýta sa, čo robiť.
 Questa installazione	Táto inštalácia
 Backup	Záloha
+Sfoglia…	Prehľadávať…
+Cartella per le copie di sicurezza del log	Priečinok pre záložné kópie denníka
 Cartella di copia (anche cloud)	Priečinok kópie (aj cloudový)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Napr. priečinok OneDrive alebo Dropbox, alebo USB kľúč. Kópia každých 10 QSO a každých 10 minút, s dátumom a časom v názve: z každého denníka zostáva posledných 5.
 Senza cartella	Bez priečinka
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Každé zapísané spojenie ide aj 
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Len nové spojenia: opravy a mazania urobené v YA-CONTEST sa do QLog nedostanú. Pre celý denník: Súbor › Odoslať celý denník do QLog (preskočí spojenia, ktoré tam už sú).
 Metodo	Metóda
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Databáza: zapisuje priamo do qlog.db (len pridáva, nikdy nemení riadky QLog). Ak je QLog otvorený, nové spojenia sa v jeho tabuľke objavia, až keď ju znova načíta (zmena filtra alebo reštart): QLog si zápisy iných programov sám nevšimne. UDP: bezpečnejšie s otvoreným QLog, QLog ich zapíše ako tie z WSJT-X.
-Sfoglia…	Prehľadávať…
 qlog.db di QLog	qlog.db programu QLog
 File qlog.db	Súbor qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Prázdne = predvolený súbor QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Adresa hlavného
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Len pre vedľajšie: IP alebo názov hlavného PC (napr. 192.168.1.10).
 Porta TCP	Port TCP
 Parola segreta	Tajné heslo
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Rovnaké na všetkých pracoviskách: kto ho nepozná, nemôže posielať QSO.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Hlavné pracovisko ho vytvorí samo a odovzdá ho PC, ktoré prijmete: netreba ho písať. Ručne ho treba zapísať len na PC so staršou verziou. Kto ho nepozná, nemôže posielať QSO.
+PC di fiducia	Dôveryhodné PC
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	PC, ktoré už vstúpili do siete: rozpoznajú sa podľa svojho kľúča. «Odstrániť» na hlavnom pracovisku zmení aj heslo: ostatné dôveryhodné PC dostanú nové samy.
  Per {0} con la categoria «{1}»: {2}.	 Pre {0} s kategóriou «{1}»: {2}.
 Regole di trasmissione	Pravidlá vysielania
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Automaticky = podľa propozícií otvorených pretekov a kategórie (multi-single, multi-two, multi-multi).{0} Ostatné položky vynútia dané pravidlá.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Zrušiť verziu S&P
 In S&P il tasto torna a mandare il messaggio di RUN	V S&P bude kláves znova posielať správu z RUN
 Sì (Invio)	Áno (Enter)
 No (Esc)	Nie (Esc)
-Importa un file EDI	Import súboru EDI
-contest senza nome	preteky bez názvu
-QSO nuovi: {0}   Già nel log: {1}	Nové QSO: {0}   Už v denníku: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Už v denníku = tá istá stanica, to isté pásmo, do {0} minút. Spojenia v denníku sa nemenia.{1}
- Righe ERROR lasciate fuori: {0}.	 Vynechané riadky ERROR: {0}.
-Unisci {0} QSO	Zlúčiť {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	Importovaných {0} QSO z {1}. «Vrátiť poslednú zmenu» ich odstráni všetky naraz
+File EDI cambiato a mano	Súbor EDI zmenený ručne
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Tento súbor bol zmenený po tom, čo ho YA-CONTEST zapísal:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Ponechať môj»: zostane tak, ako je, aj keď potom opravíte denník. «Prepísať»: vytvorí sa znova z denníka a opravy urobené v súbore ručne sa stratia.
+Tieni il mio	Ponechať môj
+Riscrivi	Prepísať
 Log EDI per l'invio	Denníky EDI na odoslanie
 Cambia cartella…	Zmeniť priečinok…
 Cartella per i log EDI (uno per banda)	Priečinok pre denníky EDI (jeden na pásmo)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Hlásenia (klik = vyberie spojeni
 Log EDI per l'invio — {0}	Denníky EDI na odoslanie — {0}
 Nessun QSO nel log: non c'è niente da inviare.	V denníku nie je žiadne spojenie: nie je čo odoslať.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	Zapísaných {0} súborov EDI od {1} operátorov, každý so svojou značkou, a pre každého správa: každý posiela svoje. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	Zapísaných {0} súborov EDI ({1}) a správa {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	Zapísaných {0} súborov EDI{1} a správa {2}. 
 Nessun problema trovato: pronti per l'invio.	Nenašiel sa žiadny problém: pripravené na odoslanie.
 {0} errori e {1} avvisi da guardare prima dell'invio.	Pred odoslaním prejdite: chyby {0}, upozornenia {1}.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nPonechané vaše, zmenené ručne: {0}. Kontroluje sa denník, nie tieto súbory. «Znova skontrolovať a prepísať» sa spýta znova.
 Scrittura in {0} non riuscita: {1}	Zápis do {0} zlyhal: {1}
 File di:	Súbory operátora:
 , 1 errore	, 1 chyba
@@ -1569,6 +1602,9 @@ Entro il	Do
 {0} — {1} errori, {2} avvisi	{0} — chyby: {1}, upozornenia: {2}
 Tutte le bande	Všetky pásma
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: vyberie spojenie v denníku (dvojklikom v denníku ho upravíte)
+Errore imprevisto	Neočakávaná chyba
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Neočakávaná chyba: vysielanie bolo zastavené, program pokračuje.\n\n{0}\n\nPodrobnosti sú v zázname chýb: Pomocník › Otvoriť priečinok diagnostiky.
+Errore imprevisto: {0}	Neočakávaná chyba: {0}
 Operatori, ognuno col suo nominativo — {0}	Operátori, každý so svojou značkou — {0}
 Prima di cominciare in gruppo:\n{0}	Skôr než začnete v skupine:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Každý operátor má svoje duplicity, svoje body a svoj súbor EDI. Čo necháte v Lokátor a Watty prázdne, platí ako pre majiteľa denníka.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Kde ma počuť (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Cluster nie je pripojený: v Nastavenia › Sieť zvoľte uzol so spotmi RBN.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Za posledných 15 minút vás nepočul žiadny skimmer. Zavolajte CQ v CW alebo RTTY a skontrolujte, či uzol posiela spoty RBN.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmery, ktoré vás počuli za posledných 15 minút, a medián sily signálu; stĺpce ukazujú posledné 3 hodiny. Skimmer opakuje ten istý spot len približne každých 10 minút.
+Importa nel log aperto	Import do otvoreného denníka
+Nominativo: {0}	Značka: {0}
+non scritto nel file	v súbore neuvedená
+Date: {0}	Dátumy: {0}
+QSO nuovi: {0}   Già nel log: {1}	Nové QSO: {0}   Už v denníku: {1}
+QTC nuovi: {0}   Già nel log: {1}	Nové QTC: {0}   Už v denníku: {1}
+Righe ERROR lasciate fuori: {0}.	Vynechané riadky ERROR: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Pridajú sa do {0}. Najprv sa vedľa originálu vytvorí kópia denníka; potom ich «Vrátiť poslednú zmenu» odstráni všetky naraz.
+Importa {0} QSO e {1} QTC	Importovať {0} QSO a {1} QTC
+Importa {0} QSO	Importovať {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Importovať denník Cabrillo, ADIF alebo EDI do otvorených pretekov
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	Importovaných {0} QSO{1}. «Vrátiť poslednú zmenu» ich odstráni všetky naraz{2}
+; copia del log di prima: {0}	; kópia predchádzajúceho denníka: {0}
+Importazione non riuscita: {0}	Import zlyhal: {0}
 QSO incompleto — {0}	Neúplné QSO — {0}
 Salvalo lo stesso (S)	Aj tak uložiť (S)
 Non salvarlo (N)	Neuložiť (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Správy na kontrolu: {0}.
 Non chiedermelo più	Viac sa nepýtať
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Tento denník nemá záložnú kópiu: zvoľte priečinok na USB kľúči, v sieti alebo v cloude
 Scegli la cartella…	Zvoliť priečinok…
-Cartella per le copie di sicurezza del log	Priečinok pre záložné kópie denníka
 Copie di sicurezza del log in {0}	Záložné kópie denníka v {0}
 paese sconosciuto	neznáma krajina
 {0} è di… (ora: {1})	{0} je z… (teraz: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Pracuje {0}: {1} QSO, {2} bodov{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	V tomto denníku je len jedna značka: operátori sa zapisujú v Údaje a kategória týchto pretekov
 Nominativo non corretto nei QSO già fatti: {0}	Značka v už urobených spojeniach neopravená: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} už je operátorom skupiny: majiteľom tohto denníka zostáva {1}. Aby mohol pracovať, použite Operátor
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Značka opravená na inom pracovisku: {0}. Platí aj tu
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO operátorov: {0}; v tomto denníku nie {1}. QSO zostávajú ich. Doplňte lokátor a údaje v Operátori skupiny
 è dichiarato	je uvedený
 sono dichiarati	sú uvedení
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT neuvoľnené: skontrolujte transceive
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Program žiadal o návrat na príjem, ale nedostal potvrdenie, a skúša to každú sekundu. Esc to skúsi hneď
 lettura|{0}	čítanie|{0}
 Log già aperto	Denník už je otvorený
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Denník {0} už je otvorený v inej kópii YA-CONTEST, na tomto PC alebo na inom v sieti.\n\nTu sa otvorí len na čítanie: môžete si ho prezerať a exportovať, ale nie zapisovať, upravovať ani mazať spojenia. Poradové čísla sa tak nezopakujú a nič sa nestratí.\n\nAk chcete zapisovať odtiaľto, zatvorte druhú kópiu a v červenom pruhu hore stlačte «Znova načítať denník».
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Denník {0} už je otvorený v inej kópii YA-CONTEST, na tomto PC alebo na inom v sieti.\n\nTu sa otvorí len na čítanie: môžete si ho prezerať a exportovať, ale nie zapisovať, upravovať ani mazať spojenia. Poradové čísla sa tak nezopakujú a nič sa nestratí.\n\nAk chcete zapisovať odtiaľto, zatvorte druhú kópiu a v červenom pruhu hore stlačte «Znova načítať denník».\n\nNeuložia sa ani nastavenia zmenené odtiaľto.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	LEN NA ČÍTANIE: tento denník je otvorený v inej kópii YA-CONTEST, odtiaľto sa nezapisuje ani neupravuje
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	LEN NA ČÍTANIE — tento denník je otvorený v inej kópii YA-CONTEST: tu sa nič nezapisuje ani neupravuje
 Rileggi il log	Znova načítať denník
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frekvencia zmenená: automatické CQ z
 Nessuna frequenza di CQ: la memorizza F1	Žiadna frekvencia CQ: uloží ju F1
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO s {0} je úplné, ale nezapísané: zapíšte ho, alebo ho zopakovaním príkazu opustite
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ automatické CQ blízko volacej frekvencie {0}: čo najskôr sa presuňte
+Pannello SPE Expert…	Panel SPE Expert…
 In attesa:	Čakajú:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Klik: hneď do poľa · pravé tlačidlo: odstrániť z čakania
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Napíšte značku, ktorú chcete dať do čakania, potom Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Denník z iného dátumu
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Otvorený denník je {0}: {1} QSO, posledné z {2}.{3}\n\nAk sú to teraz iné preteky, otvorte nový denník cez Súbor › Nové preteky: inak budú vtedajšie stanice duplicitné a čísla budú pokračovať.
  Una tappa nuova di {0} {1}.	 Nové kolo {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nDá sa to vypnúť v okne «Údaje a kategória týchto pretekov», položka «Preteky na viac kôl».
+⚠ Impostazioni non salvate: {0}	⚠ Nastavenia neuložené: {0}
+Impostazioni non lette	Nastavenia sa nenačítali
+Nessun log aperto: riaprilo da File › Apri log	Nie je otvorený žiadny denník: znova ho otvorte cez Súbor › Otvoriť denník
+Il log di prima è tornato	Predchádzajúci denník je späť
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Denník, ktorý sa nenašiel, je teraz k dispozícii:\n{0}\n\nAk ho teraz neotvoríte, zostane tam: Súbor › Otvoriť denník.
+Apri quel log	Otvoriť ten denník
+Log non trovato	Denník sa nenašiel
+Il log dell'ultima volta non si trova:	Denník z minula sa nedá nájsť:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	USB kľúč, sieťový disk alebo cloud možno ešte nie sú pripravené. Kým si nevyberiete, neotvorí sa žiadny denník a na tento sa nezabudne.
+Ancora non si trova.	Stále sa nenašiel.
+Riprova	Skúsiť znova
+Scegli il log	Zvoliť denník
+Comincia un log nuovo	Začať nový denník
+Chiudere YA-CONTEST?	Zatvoriť YA-CONTEST?
+Chiudi (C)	Zatvoriť (C)
+Resta (R)	Zostať (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Skryť pásma, ktoré toto pracovisko nepoužíva: {0} — zmeniť
 Modulo VHF da solo nei contest VHF: {0} — cambia	Modul VHF automaticky vo VKV pretekoch: {0} — zmeniť
+Aggiungila	Pridať
 Nascondi	Skryť
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minúty bez QSO: medzi dvoma spojeniami platí prestávka, len ak dosiahne najkratšie trvanie z propozícií. Ctrl+O: hodiny činnosti
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Pravidlo vašej kategórie: odkedy môžete zmeniť pásmo a zmeny už urobené v tejto celej hodine. Ctrl+O: podrobnosti
@@ -1926,7 +1995,8 @@ Molt./Bonus	Nás./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Prijímací filter transceivera. Klik alebo Ctrl+Shift+F: úzky / široký (šírky v Nastavenia › Transceiver, kľúčovač a zvuk)
 Riduzione del rumore in SSB	Potlačenie šumu v SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Vyčistený zvuk počúvajte v SLÚCHADLÁCH alebo REPRODUKTOROCH PRIPOJENÝCH K PC (výstup zvolený v Nastavenia › Transceiver, kľúčovač a zvuk › Zvuk), nie z výstupu transceivera: reproduktor a slúchadlová zásuvka transceivera dávajú naďalej pôvodný zvuk so všetkým šumom.\n\nStlmte transceiver (alebo z neho odpojte slúchadlá), aby ste nepočuli oba zvuky naraz, posunuté o niekoľko desiatok milisekúnd.\n\nSieť pracuje len v SSB, AM a FM; v CW, RTTY a digitálnych prevádzkach zvuk prechádza bez zmeny. Pri veľmi slabých signáloch (pod asi 5 dB odstupu signál/šum) odstráni aj časť hlasu: znížte zmes alebo ju vypnite (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Klik: OPER/STBY · Ctrl+klik: reset alarmov
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Klik: OPER/STBY · Ctrl+klik: reset alarmov{0}
+ · tasto destro: pannello	 · pravé tlačidlo: panel
 {0}: tolti i nominativi in attesa	{0}: čakajúce značky odstránené
 Verifica del regolamento	Kontrola propozícií
 Verifica non riuscita: {0}	Kontrola zlyhala: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Tieto preteky nemajú násobiče.
 {0}: nessuno ancora	{0}: zatiaľ žiadny
 {0}: {1} collegati	{0}: nadviazané {1}
 Totale	Spolu
+Mostra	Zobraziť
+Copia	Kopírovať
+Togli	Odstrániť
+Nessuno	Žiadne
 tutti	všetky
 Postazione	Pracovisko
 Frequenza	Frekvencia
@@ -2087,6 +2161,7 @@ Passa nominativo	Odovzdať značku
 Postazioni in rete	Pracoviská v sieti
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Pošle zvolenému pracovisku značku z poľa a frekvenciu: nájde ju tu a vo svojej mape pásma
 Invia	Odoslať
+A:	Komu:
 Compare da sola quando arriva un messaggio	Zobrazí sa samo, keď príde správa
 Multi-operatore spento (Impostazioni › Rete)	Viac operátorov je vypnuté (Nastavenia › Sieť)
 Nessun'altra postazione collegata	Nie je pripojené žiadne iné pracovisko
@@ -2106,6 +2181,7 @@ superate di {0}	prekročené o {0}
 senza pause finiscono alle {0} UTC	bez prestávok sa skončia o {0} UTC
 bastano fino alla fine	vystačí do konca
 Pausa in corso	Prebiehajúca prestávka
+oltre le {0} pause ammesse	nad {0} povolených prestávok
 già valida	už platná
 valida alle {0} UTC	platná o {0} UTC
 Pause valide	Platné prestávky
@@ -2425,7 +2501,6 @@ Barre	Stĺpce
 Cumulato	Kumulatívne
 Confronta con	Porovnať s
 Altro file…	Iný súbor…
-Togli	Odstrániť
 Obiettivo	Cieľ
 Per banda	Podľa pásma
 Per modo	Podľa druhu prevádzky
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Pohla sa anténa tým smerom?
 Bene: il rotore è a posto.	Dobre: rotátor je v poriadku.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Smer je prehodený: skontrolujte vodiče motora alebo nastavenie ovládača, potom skúšku zopakujte. Dovtedy ho z PC neovládajte: mohol by vojsť do zakázaných sektorov.
 STOP	STOP
+Rotore fermo	Rotátor zastavený
 YA-ROT su questo PC (UDP)	YA-ROT na tomto PC (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT server v sieti (rotctld)
 Stazione remota (IP-TRX-CTRL)	Vzdialená stanica (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	Formát N1MM (UDP)
 di serie	predvolená
 rosso	červená
+arancio	oranžová
 giallo	žltá
 verde	zelená
+celeste	svetlomodrá
+blu	modrá
 viola	fialová
+rosa	ružová
 solo se fuori dal fascio	len ak je mimo zväzku
 Rotori d'antenna	Anténne rotátory
 Opzioni	Možnosti
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} z {1}…
 {0} rifiutati ({1})	{0} odmietnutých ({1})
 fermato: {0}, {1} non inviati	zastavené: {0}, {1} neodoslaných
 blu notte	nočná modrá
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nPoškodený súbor bol odložený: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Súbor nastavení je poškodený a nedá sa načítať. Obnovili sa nastavenia z posledného úspešného spustenia: ak ste potom niečo zmenili, skontrolujte to. Denníky zostali nedotknuté.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Súbor nastavení je poškodený a nedá sa načítať: začína sa znova s predvolenými. Denníky zostali nedotknuté: znova ich otvoríte cez Súbor › Otvoriť denník.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Súbor nastavení práve používa iný program (antivírus, kopírovanie do cloudu): nebol načítaný ani zmenený. Zatiaľ platia nastavenia z posledného úspešného spustenia a to, čo zmeníte, sa neuloží. Zatvorte YA-CONTEST a o chvíľu ho znova otvorte.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Súbor nastavení práve používa iný program (antivírus, kopírovanie do cloudu): nebol načítaný ani zmenený. Zatiaľ platia predvolené nastavenia a to, čo zmeníte, sa neuloží. Zatvorte YA-CONTEST a o chvíľu ho znova otvorte.
 Scambio	Súťažný kód
 Mio call	Moja značka
 Suo call	Jeho značka
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Všetko je v poriadku: môžete začať.
 Resta una cosa da controllare.	Zostáva skontrolovať jednu vec.
 Restano {0} cose da controllare.	Ešte treba skontrolovať: {0}.
 Vai al passo	Prejsť na krok
+ (saltato)	 (preskočené)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Tie isté položky môžete kedykoľvek zmeniť v ponuke Nastavenia. Tohto sprievodcu znova otvoríte cez Pomocník › Nové možnosti tejto verzie.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Pracovať sa dá, aj keď niečo zostane: tieto nastavenia môžete kedykoľvek zmeniť v ponuke Nastavenia a tohto sprievodcu znova otvoríte cez Pomocník › Sprievodca kontrolou nastavení.
 Per cominciare: File › Nuovo contest.	Na začiatok: Súbor › Nové preteky.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Ladenie ATU: po stlačení tlačidla Expert čaká na nosnú z transceivera
+Cambia	Zmeniť
+Passa all'antenna successiva della banda	Prepne na ďalšiu anténu pásma
+Ingresso	Vstup
+Passa all'altro ingresso (1 o 2)	Prepne na druhý vstup (1 alebo 2)
+Bassa	Nízky
+Media	Stredný
+Alta	Vysoký
+Luce del display	Podsvietenie displeja
+Accesa	Zapnuté
+Spenta	Vypnuté
+Potenza d'uscita	Výstupný výkon
+ROS d'antenna	SWR antény
+ROS prima dell'ATU	SWR pred ATU
+Tensione	Napätie
+Corrente	Prúd
+Dissipatore sopra	Chladič hore
+Dissipatore sotto	Chladič dole
+Combinatore	Zlučovač
+Accendi…	Zapnúť…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Zapnutie z PC cez kábel USB: nikdy nevyskúšané na skutočnom zosilňovači
+Spegni…	Vypnúť…
+Spegne l'amplificatore (chiede conferma)	Vypne zosilňovač (žiada potvrdenie)
+Spegnere l'Expert?	Vypnúť Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Zosilňovač sa vypne. Na opätovné zapnutie treba jeho vypínač, alebo «Zapnúť…» s káblom USB (nikdy nevyskúšané na skutočnom zosilňovači).
+Spegni	Vypnúť
+{0}: annullato	{0}: zrušené
+{0}: fatto	{0}: hotovo
+Accendere l'Expert dal PC?	Zapnúť Expert z PC?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Zapnutie z PC sme na skutočnom zosilňovači nikdy neskúšali: postup pochádza z poznámok rádioamatéra (M9XDT), ktorý ho videl fungovať na 2K-FA.\n\n• Len s káblom USB medzi PC a zosilňovačom: nie cez sieť, nie cez RS-232.\n• Nie so starým Expert 1K-FA (jeho tlačidlo OFF môže prestať reagovať) a nie s Taurus 1.0K.\n• Skontrolujte, či {0} je port zosilňovača: na porte transceivera ho ten istý impulz môže uviesť do vysielania.\n• Impulz sa pošle len raz. Ak zosilňovač neodpovedá, pozrite sa, či sa zapol, skôr než to skúsite znova.
+Accensione	Zapnutie
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · bez ATU
+amplificatore non collegato	zosilňovač nie je pripojený
+amplificatore non avviato	zosilňovač nie je spustený
+è già acceso	už je zapnutý
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Automaticky otvoriť modul VHF (chat ON4KST, lietadlá) v pretekoch, ktoré používajú niektoré z týchto pásiem od 50 MHz vyššie
 Va bene	V poriadku
 Bande di questa postazione	Pásma tohto pracoviska
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	stiahnutý súbor nesúhlasí (SHA-2
 Estraggo il pacchetto…	Rozbaľuje sa balík…
 nel pacchetto manca YA-CONTEST.app	v balíku chýba YA-CONTEST.app
 un'altra installazione è in corso	prebieha iná inštalácia
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	najprv treba vrátiť predchádzajúcu verziu: zatvorte program a spustite {0} v jeho priečinku
 nel pacchetto manca {0}	v balíku chýba {0}
 nome non ammesso nel pacchetto: {0}	nepovolený názov v balíku: {0}
 il percorso della cartella del programma è troppo lungo	cesta k priečinku programu je príliš dlhá
 nella cartella è preparata un'altra versione	v priečinku je pripravená iná verzia
 interrotto	prerušené
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NIE  sieť: {0}
 ESITO: aggiornamento riuscito	VÝSLEDOK: aktualizácia úspešná
 ESITO: aggiornamento non riuscito (codice {0})	VÝSLEDOK: aktualizácia zlyhala (kód {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	inštalácia sa prerušila uprostred, vrátila sa predchádzajúca verzia
 alcuni file sono della versione nuova e altri della vecchia	niektoré súbory sú z novej verzie a iné zo starej
 hai rimesso la versione di prima	vrátili ste predchádzajúcu verziu
+la versione nuova non si è aperta, è tornata quella di prima	nová verzia sa neotvorila, vrátila sa predchádzajúca
 il setup non è arrivato in fondo (codice {0})	inštalátor nedobehol do konca (kód {0})
 errore {0} del gestore dei pacchetti	chyba {0} správcu balíkov
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Najviac zmien pásma{0}:
  per trasmettitore	 na vysielač
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: najviac {1} minút od prvého QSO, potom {2} minút prestávka; QSO na inom pásme ukončí reláciu
 Limiti provvisori: da confermare sul regolamento ufficiale	Predbežné limity: treba potvrdiť v oficiálnych propozíciách
-oltre le {0} pause ammesse	nad {0} povolených prestávok
 troppo corta (meno di {0} minuti)	príliš krátka (menej ako {0} minút)
 inizio	začiatok
 prima del primo QSO	pred prvým spojením
@@ -3131,10 +3253,13 @@ la riga	riadok
 le righe	riadky
 con {0} restano {1} QTC su {2}	s {0} zostáva {1} QTC z {2}
 una stazione non scritta	nezapísanej stanice
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Prijatý 1 riadok{0}: uložiť alebo zmazať?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Prijatých {0} riadkov{1}: uložiť alebo zmazať?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Prijatý 1 riadok z {0} od {1}: uložiť alebo zmazať?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Prijatých {0} riadkov z {1} od {2}: uložiť alebo zmazať?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Prijatý 1 riadok od {0}: uložiť alebo zmazať?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Prijatých {0} riadkov od {1}: uložiť alebo zmazať?
 \nNessuna riga è completa: non c'è niente da salvare.	\nŽiadny riadok nie je úplný: nie je čo uložiť.
-\nSalvando, rest{0} fuori: {1}.	\nPri uložení sa vynechá ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nPri uložení sa vynechá: {0}.
+\nSalvando, restano fuori: {0}.	\nPri uložení sa vynechajú: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nAk ich chcete uložiť, napíšte najprv stanicu do poľa «Značka».
 mie eccezioni	moje výnimky
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	zapísané, hoci pravidlo zakazovalo vysielať: skontrolujte zmeny pásma
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO počas povinnej {0}
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Jeden operátor: {0} QSO striedavo na dvoch pásmach v tej istej minúte, akoby sa vysielalo na dvoch pásmach naraz (napr. {1}). Jeden operátor môže meniť pásmo, kedy chce, ale vždy len jedno pásmo naraz.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Dve pásma striedané v tej istej minúte: jeden operátor vysiela naraz len na jednom pásme
 Regola dei {0} minuti	Pravidlo {0} minút
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO na inom pásme{2} pred uplynutím {3} minút (napr. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: priskorá zmena pásma{1}
  o di modo	 alebo druhu prevádzky
@@ -3223,6 +3349,9 @@ continente	kontinent
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Už urobené spojenia majú ešte predchádzajúci odoslaný kód:\n\n{0}\n\nProgram ich nezmenil. Ak ste naozaj vysielali predchádzajúci údaj, sú takto v poriadku: denník má uvádzať to, čo ste odoslali. Ak bol však nesprávny len v programe, opravte ich dvojklikom na spojenie v denníku, pole «Odoslaný súťažný kód».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot neodoslaný: posledné QSO ({0}) nie je z posledných {1} minút. Napíšte značku do poľa
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot neodoslaný: frekvencia QSO s {0} nie je v denníku
+Stai trasmettendo: il messaggio si interrompe.	Práve vysielate: správa sa preruší.
+Il QSO con {0} non è ancora nel log: si perde.	QSO s {0} ešte nie je v denníku: stratí sa.
+La gara è in corso.	Preteky práve prebiehajú.
 fermato con Esc prima di partire	zastavené klávesom Esc pred začiatkom
 la trasmissione non è partita	vysielanie sa nezačalo
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} nezapísané, správa sa neodvysielala: {1} — Ctrl+Enter zapíše aj tak
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	priečinok neodpovedá
 La copia di sicurezza del log funziona di nuovo ({0})	Záložná kópia denníka opäť funguje ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Záložná kópia denníka do {0} sa NEDARÍ: {1}. Otvoreného denníka sa to netýka.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	V súbore: {0}; v tomto denníku nie {1}. Zapíšu sa ako spojenia iného operátora, s jeho duplicitami, jeho bodmi a jeho súborom EDI. Potom doplňte lokátor a údaje v Operátori skupiny.
+{0} QSO di {1}	{0} QSO značky {1}
+c'è	je
+ci sono	sú
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC sa vynechá: tieto preteky ich nemajú.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} už je otvorený v inej kópii
 blocco non creato: {0}	zámok nebol vytvorený: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	Chýba ODX (CODXC): je to {0} {1} {2} k
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Uvedené ODX {0} {1} {2} km, prepočítané {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Riadky ERROR (0 bodov, čas a odoslané číslo zostávajú): {0}, z toho vami označené «Nepočítať»: {1}.
 {0} errori, {1} avvisi.	Chyby: {0}, upozornenia: {1}.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} hodinách pretekov: {2} v súbore s 0 bodmi, deklarované skóre je za {3} hodín. {4}
 1 QSO fatto	1 QSO urobené
 {0} QSO fatti	{0} QSO urobených
 resta	zostáva
 restano	zostávajú
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} po {1} hodinách pretekov: {2} v súbore s 0 bodmi, deklarované skóre je za {3} hodín.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} po {1} hodinách pretekov: {2} v súbore s 0 bodmi, deklarované skóre je za {3} hodín. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Propozície neuvádzajú, ako deklarovať skóre, keď sekcia spája viac pásiem: v súbore je súčet bodov tohto pásma, násobiče doplní organizátor.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Body tohto pásma závisia aj od QSO na ostatných: deklarované skóre je súčet bodov.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: na tomto pásme {1} QSO, ale medzi operátormi súboru nie {2}
-hanno	majú
-è	je
-sono	sú
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} v zozname, ale bez QSO na tomto pásme
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: na tomto pásme urobil QSO, ale nie je medzi operátormi súboru
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: na tomto pásme urobili QSO, ale nie sú medzi operátormi súboru
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: je v zozname, ale na tomto pásme nemá QSO
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: sú v zozname, ale na tomto pásme nemajú QSO
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: databáza {0} neexistuje. Spustite QLog aspoň raz, alebo zvoľte súbor qlog.db v Nastavenia › Sieť › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: nedá sa otvoriť {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} nie je čitateľná databáza SQLite ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Chýba na
 Paesi DXCC	Krajiny DXCC
 Quadrati	Štvorce
 Percorsi	Trasy
+Mercatore	Mercator
 Azimutale dalla stazione	Azimutálna od stanice
 Proiezione	Projekcia
 Vista iniziale	Východiskové zobrazenie
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Viac operátorov
 Singolo operatore	Jeden operátor
 fonia	fónia
+digitale	digitálny
 Banda non indicata	Pásmo nie je uvedené
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} vysiela na {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: vysielač TX{0} nie je povolený (len TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: len je
 {0} QSO dal {1} al {2}	{0} QSO od {1} do {2}
 il nominativo è diverso ({0} qui, {1} là)	značka je iná ({0} tu, {1} tam)
 i QSO non sono delle stesse ore	QSO nie sú z rovnakých hodín
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	hodiny oboch PC sa nezhodujú ({0} UTC tu, {1} UTC tam): opravte tie, ktoré idú zle
+la parola segreta della rete qui non è quella giusta	tajné heslo siete tu nie je správne
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	hlavné pracovisko nemá tajné heslo: napíšte ho aj tam (Nastavenia › Sieť), alebo ho tu odstráňte
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	hlavné pracovisko spojenie ukončuje bez udania dôvodu (má starú verziu): zvyčajne je tajné heslo iné, alebo má jeden z PC nesprávne hodiny
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	treba tajné heslo siete: aktualizujte YA-CONTEST na tomto PC a požiadajte o vstup, alebo heslo napíšte v Nastavenia › Sieť
+il nome {0} è già usato dalla postazione principale: {1}	názov {0} už používa hlavné pracovisko: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Iné preteky: hlavné pracovisko má {0}, {1} má {2}
+Versione del protocollo diversa ({0} invece di {1})	Iná verzia protokolu ({0} namiesto {1})
+il nome {0} è già usato da un altro PC collegato: {1}	názov {0} už používa iné pripojené PC: {1}
+Rifiutata la connessione di {0}: {1}	Pripojenie od {0} odmietnuté: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	na hlavnom pracovisku práve odmietli: skúste to znova o pár minút
+ci sono già altri PC che aspettano di entrare: riprova fra poco	na vstup už čakajú iné PC: skúste to o chvíľu
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	na hlavnom pracovisku na žiadosť o vstup nikto neodpovedal
+sulla postazione principale hanno detto di no	na hlavnom pracovisku odmietli
+la chiave di questo PC non è stata dimostrata	kľúč tohto PC nebol preukázaný
+{0} ha ricevuto la parola della rete	{0} dostalo heslo siete
+la postazione principale non ha dimostrato la sua chiave	hlavné pracovisko nepreukázalo svoj kľúč
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} má iný kľúč ako predtým: ak bolo znova nainštalované alebo má staršiu verziu, potvrďte ho
+{0} deve accettare questo PC	{0} musí toto PC prijať
+Chiesto di entrare nella rete di {0}: codice {1}	Žiadosť o vstup do siete {0} odoslaná: kód {1}
 Non attivo	Neaktívne
 Master in ascolto sulla porta {0}	Hlavné pracovisko počúva na porte {0}
 Indirizzo del master non impostato	Adresa hlavného pracoviska nie je nastavená
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: hlavné pracovisko je nedostupné
 Interlock non attivo: master non raggiungibile	Interlock nie je aktívny: hlavné pracovisko je nedostupné
 Connessione rifiutata: {0}	Pripojenie odmietnuté: {0}
 hello mancante	chýba hello
-il nome {0} è già usato dalla postazione principale: {1}	názov {0} už používa hlavné pracovisko: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Iné preteky: hlavné pracovisko má {0}, {1} má {2}
-Versione del protocollo diversa ({0} invece di {1})	Iná verzia protokolu ({0} namiesto {1})
-il nome {0} è già usato da un altro PC collegato: {1}	názov {0} už používa iné pripojené PC: {1}
-Rifiutata la connessione di {0}: {1}	Pripojenie od {0} odmietnuté: {1}
 {0} collegato{1}	{0} pripojené{1}
 {0} scollegato	{0} odpojené
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	zmeňte ho v Nastavenia › Sieť › Názov pracoviska (na každom PC iný)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, ale so starou verziou, ktorá si nevymieňa QTC: aktualizujte ju
 Connessione al master {0}:{1}...	Pripájanie k hlavnému pracovisku {0}:{1}...
 Master non raggiungibile: {0}	Hlavné pracovisko je nedostupné: {0}
+Collegamento rifiutato: {0}	Spojenie odmietnuté: {0}
 {0} fra {1} s	{0} o {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Pripojenie odmietnuté: {0}. Nový pokus
 Riconnessione	Opätovné pripojenie
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	zmeny vyčerpané: voľné o {0}
 {0} libera alle {1}	{0} voľné o {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log nie je nastavený (e-mail, heslo, značka, kľúč API)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log odmietol prístup: {0} — odosielanie zastavené, skontrolujte e-mail, heslo, značku a kľúč API
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log neprijíma QSO s {0}: {1}. Ostatné sa odosielajú ďalej
 Non connesso	Nepripojené
 Connessione a {0}:{1}...	Pripájanie k {0}:{1}...
+{0} non risponde	{0} neodpovedá
 Connesso a {0}:{1}	Pripojené k {0}:{1}
 Connessione chiusa dal server	Pripojenie ukončil server
+{0} non manda più niente da {1} minuti: mi ricollego	{0} už {1} minút nič neposiela: pripája sa znova
 Errore: {0}	Chyba: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked teraz | pse sked {FREQ} {MODE} now?\nSked o 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nVolám vás | calling you now {FREQ} {MODE}\nVolajte vy | ok, you call first\nPočkajte | QRX 5 min pse\nNepočujem | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nĎakujem | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Najprv vyberte stanicu v zozname používateľov
@@ -4055,7 +4211,9 @@ avvio	spúšťanie
 servizio	servis
 accordo ATU	ladenie ATU
 menu impostazioni	menu nastavení
+spegnimento	vypínanie
 trama ACOM troppo lunga	príliš dlhý rámec ACOM
+cambio banda non riuscito{0}	zmena pásma zlyhala{0}
 riavvio del watchdog	reštart watchdogom
 corrente dei finali troppo alta	príliš veľký prúd koncových tranzistorov
 temperatura troppo alta (si azzera raffreddandosi)	príliš vysoká teplota (zruší sa po ochladení)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	nadmerné budenie na vstupe
 temperatura eccessiva	nadmerná teplota
 avviso sconosciuto '{0}'	neznáme upozornenie '{0}'
 allarme sconosciuto '{0}'	neznámy alarm '{0}'
-livello di potenza: L, M o H	úroveň výkonu: L, M alebo H
-l'Expert non è passato al livello {0}	Expert neprešiel na úroveň {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert nemá príkaz na zmazanie alarmov
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: Expert neodpovedá (vypnutý, nesprávny port alebo kábel, otvorený KTerm?)
 RX somma di controllo errata, scartato	RX nesprávny kontrolný súčet, zahodené
 nessun ACK per il tasto 0x{0}	žiadne ACK pre kláves 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: Expert prestal odpovedať (dopytov bez odpovede: {1})
 banda non gestita dall'Expert: {0}	pásmo Expert nepodporuje: {0}
+cambio banda superato da un altro comando	zmenu pásma nahradil iný príkaz
+cambio banda fermato dalla trasmissione	zmenu pásma zastavilo vysielanie
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert neprešiel na {0} m (pásmo možno nie je povolené alebo ho riadi CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert neprešiel na {0} m (pásmo možno nie je povolené alebo ho riadi CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	na Taurus 1.0K tento príkaz nie je overený: použite panel zosilňovača
+solo in ricezione	len pri príjme
+TUNE solo in STBY	TUNE len v STBY
+l'Expert non risponde: comando non mandato	Expert neodpovedá: príkaz neodoslaný
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Neopakuje sa: pozrite sa na jeho displej
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert tlačidlo prijal, ale stav sa nezmenil
+l'Expert non ha confermato il tasto	Expert nepotvrdil tlačidlo
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: Expert nepotvrdil tlačidlo. Neopakuje sa: pozrite sa na jeho displej
+livello di potenza: L, M o H	úroveň výkonu: L, M alebo H
+l'Expert non è passato al livello {0}	Expert neprešiel na úroveň {0}
+Luce del display: l'Expert non ha confermato il tasto	Podsvietenie displeja: Expert nepotvrdil tlačidlo
+serve il cavo USB: per rete non si può accendere	treba kábel USB: cez sieť sa zapnúť nedá
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K sa z programu nedá zapnúť
+la porta è usata anche da un'altra funzione del programma	port používa aj iná funkcia programu
+accensione già in corso	zapínanie už prebieha
+l'Expert risponde già: è acceso	Expert už odpovedá: je zapnutý
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	zapnutie: DTR hore, dole, RTS hore na {0} ms, DTR hore s RTS dole
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	impulz odoslaný, ale Expert neodpovedá: pozrite sa, či sa zapol. Sám sa nezopakuje
 {0}: apertura	{0}: otváranie
 {0}: lettura parametri	{0}: čítanie parametrov
 {0}: attivazione ricezione	{0}: zapnutie príjmu
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	pripojené k {0} na {1}
 {0}: scopio in rete non ancora disponibile	{0}: spektroskop po sieti ešte nie je k dispozícii
 scopio di {0} (CI-V {1}h) sul flusso di rete	spektroskop {0} (CI-V {1}h) v sieťovom toku
 collegamento perso (nessuna risposta da {0} da {1} s)	pripojenie stratené ({0} neodpovedá už {1} s)
-{0} non risponde	{0} neodpovedá
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; čoskoro nový pokus
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: nepripojené, zahodených bajtov: {0}
 solo ricezione	len príjem
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	na transceiveri musí 
 sulla radio lo spettro dev'essere acceso	na transceiveri musí byť spektrum zapnuté
 ; servono 115200 baud)	; treba 115200 Bd)
 scegli DTR o RTS per il CW	zvoľte DTR alebo RTS pre CW
+{0} non è aperta	{0} nie je otvorený
 questa radio o questa versione di Hamlib non inviano CW via CAT	tento transceiver alebo táto verzia Hamlibu nevie CW cez CAT
 scegli DTR o RTS per l'FSK	zvoľte DTR alebo RTS pre FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	tento port nepodporuje 1,5 stop bitu: použijú sa 2 stop bity
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} neexistuje: nesprávne číslo portu alebo odpojený kábel
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: prevodník neprijíma {1} Bd pri 5 bitoch ({2}). Použite FSK na DTR/RTS, alebo prevodník FTDI
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} už používa iný program, alebo chýba oprávnenie (skupina dialout v Linuxe)
 {0}: apertura non riuscita	{0}: otvorenie zlyhalo
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	PTT na DTR/RTS potrebuje port
 per il PTT via CAT serve la radio	PTT cez CAT potrebuje transceiver
 PTT su {0} di {1}	PTT na {0} portu {1}
 radio non collegata	transceiver nie je pripojený
-{0} non è aperta	{0} nie je otvorený
 la radio non ha risposto al comando	transceiver na príkaz neodpovedal
+il programma non risponde e stava trasmettendo	program neodpovedá a práve vysielal
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	program počas vysielania spadol alebo bol násilne ukončený
+il programma risponde di nuovo	program znova odpovedá
+{0}: ricezione	{0}: príjem
+{0}: rinuncio	{0}: koniec pokusov
+la radio non risponde	transceiver neodpovedá
 WinKeyer {0} su {1}	WinKeyer {0} na {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer na {0} neodpovedá (skontrolujte port, kábel a napájanie; 1200 Bd)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	WinKeyer na {0} neodpovedal na otvorenie (host open)
 WinKeyer non pronto	WinKeyer nie je pripravený
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: prístup zamietnutý. V Linuxe pridajte používateľa do skupiny dialout (sudo usermod -aG dialout $USER) a znova sa prihláste; alebo port používa iný program
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} už používa iný program (iný logger, Omni-Rig, WSJT-X, fldigi…): zatvorte ho, alebo nechajte port pre YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} neexistuje: nesprávne číslo portu alebo odpojený kábel
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: nastavenie prevodník nepodporuje ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} neodpovedá (nesprávna adresa alebo port, zariadenie vypnuté, alebo port TCP nie je aktívny)
 {0}: collegamento chiuso dall'altra parte	{0}: pripojenie ukončila druhá strana
@@ -4408,6 +4590,7 @@ porta non indicata	port nie je uvedený
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} už je otvorený s {1} inou funkciou YA-CONTEST: na použitie aj tu treba rovnaké nastavenie (teraz {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: tento port nemá linky DTR/RTS (sieťové pripojenie)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: linka {1} už slúži pre {2}, nedá sa použiť aj pre {3}
+porta caduta	port vypadol
 {0}: scrittura non riuscita ({1})	{0}: zápis zlyhal ({1})
 {0}: lettura non riuscita ({1})	{0}: čítanie zlyhalo ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	so zdieľaným portom musí byť PTT v Hamlibe RIG alebo NONE: DTR a RTS ovláda YA-CONTEST
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» nevykonané (RPRT {1})
 rigctld: frequenza non leggibile	rigctld: frekvencia sa nedá prečítať
 nessuna risposta	žiadna odpoveď
 il controllore non accetta la velocità: rampa non usata	ovládač neprijíma rýchlosť: rampa sa nepoužije
+{0}: porta persa	{0}: port stratený
 il controllore GS-232 non risponde	riadiaca jednotka GS-232 neodpovedá
 risposta GS-232 non valida: {0}	neplatná odpoveď GS-232: {0}
 il controllore SPID non risponde	riadiaca jednotka SPID neodpovedá
 il controllore EasyComm non risponde	riadiaca jednotka EasyComm neodpovedá
 risposta EasyComm non valida: {0}	neplatná odpoveď EasyComm: {0}
+EasyComm I non ha il comando di STOP	EasyComm I nemá príkaz STOP
 il controllore Prosistel segnala un errore{0}	riadiaca jednotka Prosistel hlási chybu{0}
  (codice {0})	 (kód {0})
 Prosistel su {0}	Prosistel na {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld neodpovedá na {0}:{1}
 rotctld ha chiuso il collegamento	rotctld ukončil pripojenie
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	port UDP {0} je obsadený: poloha rotátora sa nebude čítať ({1})
 invio UDP al programma dei rotori non riuscito: {0}	odoslanie UDP programu rotátorov zlyhalo: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: príkaz sa do 2 sekúnd neodoslal
 RX nessuna risposta in {0} ms	RX žiadna odpoveď do {0} ms
 RX (senza terminatore) {0}	RX (bez ukončovacieho znaku) {0}
 RX incompleta	RX neúplné
 {0}° è fuori dalla corsa	{0}° je mimo rozsahu otáčania
 {0}° è dentro un settore vietato{1}	{0}° je v zakázanom sektore{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	na dosiahnutie {0}° by anténa musela prejsť zakázaným sektorom{1}
+STOP non arrivato: {0}	STOP nedorazil: {0}
+il controllore non risponde	ovládač neodpovedá
+gira ancora dopo lo STOP	po STOP sa stále otáča
 porta AUX 0…9	port AUX 0…9
 valore AUX 0…255	hodnota AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP ovláda transceiver 1 alebo transceiver 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	len klasický TIFF (nie BigTIFF)
 atteso float32	očakávané float32
 georeferenziazione assente	chýba georeferencia
+immagine del terreno incompleta	neúplný obraz terénu
 compressione non gestita: {0}	nepodporovaná kompresia: {0}
 DEM: scarico {0}	DEM: sťahuje sa {0}
 DEM pronto	DEM pripravený
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} oblastí nestiahnutých, nový pokus o niekoľko minút
+scaricamento interrotto	sťahovanie prerušené
+la linea non risponde	linka neodpovedá
+Sicuro? Cancella {0}	Naozaj? Zmazať {0}
+Svuota ({0})	Vyprázdniť ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Odstráni z disku stiahnutý terén Copernicus. Pri zapnutom sťahovaní sa potrebné oblasti stiahnu znova.
 ON4KST: collegato	ON4KST: pripojené
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: odpojené, nový pokus o {0} s
 Bande WARC	Pásma WARC
@@ -4563,6 +4759,7 @@ accesso rifiutato	prístup odmietnutý
 password errata	nesprávne heslo
 ON4KST: accesso come {0}	ON4KST: prihlásenie ako {0}
 ON4KST: password errata	ON4KST: nesprávne heslo
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Modul VHF s týmito nastaveniami už je otvorený: použite ten. Ak ho nevidíte, nájdite ho medzi otvorenými oknami alebo ho zatvorte, potom to skúste znova.
 YA-CONTEST non è avviato	YA-CONTEST nebeží
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Modul VHF pracuje spolu s hlavným programom: berie si z neho denník, pásmo a stanicu, ktorú hľadáte. Najprv spustite YA-CONTEST (so zapnutým «Spojenie s modulom VHF» v nastaveniach siete), potom tento modul znova otvorte.
 Sked (dalla chat ON4KST e a mano)	Skedy (z chatu ON4KST a ručné)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	už nadviazaná na tomto pásme
 da collegare	na nadviazanie
  · quadrato nuovo	 · nový štvorec
 Quadrati nuovi in questa direzione ({0}): {1}	Nové štvorce v tomto smere ({0}): {1}
+Mappa tropo	Mapa tropo
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Farebná predpoveď tropo z modelu GFS a hľadanie duktov k susedným krajinám, v samostatnom okne
+Manca il locatore della stazione in YA-CONTEST	V YA-CONTEST chýba lokátor stanice
+{0} — dati insufficienti per cercare i condotti	{0} — nedostatok údajov na hľadanie duktov
+Scaricamento dei dati tropo spento nelle impostazioni	Sťahovanie údajov tropo je v nastaveniach vypnuté
+Verifica annullata	Overovanie zrušené
+Verifica dei condotti non riuscita: {0}	Overenie duktov zlyhalo: {0}
+Verifica di nuovo	Overiť znova
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — mapa tropo (predpoveď GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Znova vypočíta dukty; údaje, ktoré ešte platia, sa znova nesťahujú
+debole	slabé
+discreto	stredné
+buono	dobré
+forte	silné
+molto forte	veľmi silné
+condotto probabile	pravdepodobný dukt
+condotto possibile	možný dukt
+Cerco i condotti…	Hľadajú sa dukty…
+Nessuna verifica dei condotti	Dukty neoverené
+Gira a {0}°	Natočiť na {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Dukty overené o {0} UTC, najbližších {1} hodín · GFS z {2} UTC ({3}) · anténa {4} m nad morom{5}
+ (suolo del modello)	 (terén podľa modelu)
+ · senza climatologia ITU-R P.453	 · bez klimatológie ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Predpoveď na bunkách siete asi 100 km: hovorí, kde to skúsiť, spojenie nezaručuje.
 Calcola	Vypočítať
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Roje: {0}. Maximum vypočítané zo slnečnej dĺžky; hodiny a strana radiantu podľa zjednodušeného modelu (radiant nad obzorom, najlepšie v strednej výške a bokom od trasy).
 Corrispondente:	Protistanica:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Mesiac z {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	z {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler mojej ozveny {0} Hz
 con {0} {1} Hz	s {0} {1} Hz
-Mostra	Zobraziť
 ultimi QSO	posledné spojenia
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Po každom spojení sa tu objavia vyššie pásma pretekov s touto stanicou.
 Invia in chat e crea gli sked	Poslať do chatu a vytvoriť skedy
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Ďalší smer: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} v chate alebo v clustri, ďalších {1} známych{2}
  · {0}° di rotazione	 · otočenie o {0}°
  · nessun rotore: gira a mano	 · žiadny rotátor: natočte ručne
-Gira a {0}°	Natočiť na {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} na nadviazanie · {1} km
 nessuno adesso · {0} note	teraz nikto · {0} známych
@@ -4776,7 +4995,10 @@ Puntamento	Smerovanie
 Nel fascio	V zväzku
 Multibanda	Viacpásmové
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Aj stanice z databáz lokátorov (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Sťahovať mapy tropo Hepburn a F5LEN (každých 6 hodín, ako LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Sťahovať údaje tropo: profily GFS a mapy Hepburn a F5LEN (najviac každých 6 hodín)
+Pulsante «Mappa tropo» in alto nella finestra	Tlačidlo «Mapa tropo» hore v okne
+Aprendo la mappa tropo cerca da solo i condotti	Po otvorení mapy tropo automaticky hľadať dukty
+vuoto = dal terreno scaricato o dal modello	prázdne = zo stiahnutého terénu alebo z modelu
 Hepburn Europa	Hepburn Európa
 Hepburn Europa NO	Hepburn SZ Európa
 Hepburn Europa E	Hepburn V Európa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Maximálna vzdialenosť (km)
 Strumenti VHF: previsione tropo	Nástroje VHF: predpoveď tropo
 Indice	Index
+Quota del terreno (m sul mare)	Nadmorská výška terénu (m)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Mapy sú od Williama Hepburna (dxinfocentre.com) a F5LEN (tropo.f5len.org); číta ich engine z LIVETROPOVHF od IC8TEM. Ak zadáte priečinok nainštalovaného LIVETROPOVHF a sú v ňom aktuálne mapy, modul použije tie a nič nesťahuje.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«vlastná (GFS)» je vlastná predpoveď LIVETROPOVHF, vypočítaná tu z profilov modelu GFS: ak ju zvolíte, modul stiahne z NOMADS (NOAA) asi 1000 km okolo vášho veľkého štvorca pri každom novom behu modelu (4 denne, asi minúta a pol).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«vlastná (GFS)» je vlastná predpoveď LIVETROPOVHF, vypočítaná tu z profilov modelu GFS. Slúži aj pre mapu tropo a hľadanie duktov. Modul sťahuje z NOMADS (NOAA) profily asi 1000 km okolo vášho 4-znakového štvorca, pri každom novom behu (4 denne, asi minútu a pol).
 Strumenti VHF: multibanda	Nástroje VHF: viacpásmové
 Messaggio di QSY	Správa o QSY
 Frequenze di QSY	Frekvencie QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked o (minúty)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	V správe: {freq} = frekvencia v MHz, {call} = značka, {band} = pásmo.
 Strumenti VHF: EME	Nástroje VHF: EME
 Elevazione minima Luna (°)	Minimálna elevácia Mesiaca (°)
+probabile	pravdepodobný
+possibile	možný
+dati insufficienti	nedostatok údajov
+mancano i profili del modello in quella zona	pre túto oblasť chýbajú profily modelu
+nessuno strato che faccia da condotto	žiadna vrstva, ktorá by tvorila dukt
+il condotto si ferma troppo presto	dukt sa končí príliš skoro
+il condotto è troppo lontano dalla quota dell'antenna	dukt je príliš ďaleko od výšky antény
+il condotto copre solo una parte della tratta	dukt pokrýva len časť trasy
+antenna fuori dal condotto: il segnale entra a fatica	anténa mimo duktu: signál sa doň dostáva ťažko
+il corrispondente resta fuori dal condotto	protistanica je mimo duktu
+vento, mare caldo o temporali possono romperlo	vietor, teplé more alebo búrky ho môžu narušiť
+strato sottile per questa banda	tenká vrstva pre toto pásmo
+strato stimato senza la climatologia ITU-R P.453	vrstva odhadnutá bez klimatológie ITU-R P.453
+dati insufficienti: {0}	nedostatok údajov: {0}
+nessun condotto a {0} MHz: {1}	žiadny dukt na {0} MHz: {1}
+l'antenna è dentro	anténa je v ňom
+l'antenna è sotto di {0} m	anténa je {0} m pod ním
+l'antenna è sopra di {0} m	anténa je {0} m nad ním
+condotto {0} fra {1} sul mare · {2} · {3}	{0} dukt medzi {1} nad morom · {2} · {3}
+Zona della stazione: {0}	Oblasť stanice: {0}
 risposta troppo grande	odpoveď je príliš veľká
 NOMADS: risposta {0}, attendo 30 s	NOMADS: odpoveď {0}, čakám 30 s
 NOMADS non risponde	NOMADS neodpovedá
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	prijaté údaje neobsahujú platn�
 Previsione propria: interrotta	Vlastná predpoveď: prerušená
 Previsione propria non riuscita: {0}	Vlastná predpoveď zlyhala: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Vlastná predpoveď: GFS z {0} UTC z {1}, {2} bodov, vypočítaná o {3} UTC
+griglia salvata rovinata	uložená mriežka je poškodená
 Indice tropo: nessun dato	Index tropo: žiadne dáta
 taratura assente	chýba kalibrácia
+{0} {1}: nessuna mappa in elenco	{0} {1}: v zozname nie je žiadna mapa
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: prečítané mapy: {3}
-Indice tropo: {0} mappe scaricate alle {1} UTC	Index tropo: mapy ({0}) stiahnuté o {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Index tropo: mapy ({0}) stiahnuté o {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, ponechané predchádzajúce: {0} (neúplné sťahovanie)
 Indice tropo: nessuna mappa letta{0}	Index tropo: žiadna mapa neprečítaná{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Index tropo: mapy: {0} (stiahnuté o {1} UTC)
 Indice tropo salvato non leggibile: {0}	Uložený index tropo sa nedá prečítať: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Index tropo: mapy: {0} (stiahnuté o {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Index tropo: mapy z LIVETROPOVHF: {0} (stiahnuté o {1} UTC)
 Italia	Taliansko
 Sardegna	Sardínia
@@ -4861,8 +5107,6 @@ Libia	Líbya
 nessun dato	žiadne dáta
 normale	normálne
 miglioramento	zlepšenie
-forte	silné
-molto forte	veľmi silné
 condotto	dukt
 cornice non trovata	rámček sa nenašiel
 estremi lat/lon della regione da inserire	treba zadať medze zem. šírky/dĺžky oblasti
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Zatvoriť panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Zdroj v YA-CONTEST zmenený: panadapter sa znova otvára…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST neodpovedá na žiadosť o SDR (stará verzia hlavného programu?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Panadapter je v samostatnom okne (zatvorením ho vrátite sem).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Spojenie s YA-CONTEST prerušené: stlačením «Otvoriť panadapter» ho tu znova otvoríte
 Impostazioni del modulo VHF	Nastavenia modulu VHF
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stanice, ktoré napíšu kmitočet, sa zobrazia na panadapteri; už urobené sa presunú v band map. Vypnuté: text z chatu nič nepresúva.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (ako NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Lietadlá: ďalšie zdroje
 Chiave airplanes.live	Kľúč airplanes.live
 Richiesta ogni (s)	Dopyt každých (s)
 Calcolo interno	Vnútorný výpočet
+Terreno sul disco	Terén na disku
 Fattore k	Koeficient k
 Corridoio (km)	Koridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Terén: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Vložiť do poľa (YA-CONTEST)
 Testo AS in chat	Text AS do chatu
 Mostra in AirScout	Zobraziť v AirScoute
 Scollega ON4KST	Odpojiť ON4KST
+Collegamento con YA-CONTEST ripreso	Spojenie s YA-CONTEST obnovené
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST sa ukončil (alebo neodpovedá): modul VHF sa zatvára.
 ON4KST: scollegato	ON4KST: odpojené
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: zadajte značku a heslo v Nastaveniach
@@ -5150,3 +5397,4 @@ Anno	Rok
 Classe	Trieda
 Stazione bonus	Bonusová stanica
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	kód sekcie ARI, 3 znaky (napr. T01)

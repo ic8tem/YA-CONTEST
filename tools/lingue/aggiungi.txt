@@ -115,3 +115,14 @@ Puntamento
 Aggiungila
 A:
 codice della sezione ARI, 3 caratteri (es. T01)
+probabile
+discreto
+arancio
+celeste
+blu
+rosa
+ (saltato)
+digitale
+spegnimento
+Mercatore
+{0} rispettata.

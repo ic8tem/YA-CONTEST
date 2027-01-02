@@ -4,6 +4,11 @@ Ampli: {0}	Amp: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: ang banda ay wala sa nakabukas na contest (babala lang)
 Ampli di nuovo in OPER ({0})	Balik sa OPER ang amp ({0})
 Trasmissione bloccata: {0}	Hinarang ang pagpapadala: {0}
+non conferma i {0}	hindi nagkukumpirma ng {0}
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Hinarang ang pagpapadala: nagpapadala na ang amplifier at {0}
+l'amplificatore {0}	ang amplifier ay {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Naka-STBY ang amp: {0}, radyo lang ang ginagamit sa pagpapadala
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Amp: naka-OPER ito at hindi sumasagot, suriin ang banda at STBY sa amplifier
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Hinarang ang pagpapadala: {0} at hindi kinukumpirma ng amplifier ang STBY
 Amplificatore non risponde: è acceso?	Hindi sumasagot ang amplifier: naka-on ba?
 Ampli: non risponde, è acceso?{0}	Amp: hindi sumasagot, naka-on ba?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	walang amplifier
 ACOM serie S (500S…2020S)	ACOM serye S (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (network)
 Ampli Italab: allarme {0}	Italab amp: alarma {0}
+Ampli Italab: {0}	Italab amp: {0}
 ROS	SWR
 potenza	lakas
 corrente	kuryente
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE amp: {0}
 Ampli KPA500: {0}	KPA500 amp: {0}
 Ampli KPA1500: {0}	KPA1500 amp: {0}
 Ampli PowerGenius: {0}	PowerGenius amp: {0}
-Ampli: cambio banda non riuscito	Amp: hindi nagtagumpay ang pagpalit ng banda
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: hanggang {1} W lang mula sa radyo (hindi inaayos ng programa ang lakas)
 Frequenza non cambiata: {0}	Hindi nabago ang frequency: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Itama sa: Mga setting › Radyo › Talahanayan bawat banda
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filter na {0}: {1} Hz
 largo	malapad
 stretto	makitid
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Inihinto ang pagpapadala: 5 segundo nang hindi tumutugon ang programa
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Remote na radyo (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	remote na radyo (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Malakas na hangin: {0} km/h mula {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Hangin {0} km/h: antenna nakahanay sa hangin, {1}°
 TX vietato: {0}	Bawal ang TX: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: {0} na ngayon ang pangunahing istasyon ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: nagawa na ang lihim na salita ng network. Humihiling pumasok ang ibang mga PC at dito sila tinatanggap
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: nakapasok na sa network ang PC na ito, natanggap at na-save ang lihim na salita
+ (ATTENZIONE, altro nominativo: {0})	 (PANSIN, ibang call sign: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	Nagpakilala ang {0} nang may key na iba sa dati{1}: ito pa rin ba ang PC na iyon, na muling in-install?
+, codice {0}	, code {0}
+È lo stesso PC	Ito pa rin ang PC na iyon
+Rifiuta	Tanggihan
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	Humihiling pumasok sa network ang {0}: nababasa ba sa PC na iyon ang code na {1}?
+Accetta	Tanggapin
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Humiling nang pumasok sa network: sa pangunahing istasyon, suriin ang code na {0} at pindutin ang Tanggapin
+Non collegato: {0}. Si continua a registrare qui	Hindi nakakonekta: {0}. Patuloy ang pag-log dito
+Chiedi di nuovo	Humiling muli
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Dalawang pangunahing istasyon: naging pangunahin ang {0}{1} habang nakadiskonekta ang istasyong ito
 un'altra	ibang istasyon
  alle {0}	 noong {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Nasuri ang orasan sa {0} noong {1} UTC: agwat {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Babala: {0} (server {1}). Magiging mali ang oras ng mga QSO: i-synchronize ang orasan ng PC.
 Orologio a posto: scarto {0} s ({1})	Tama ang orasan: agwat {0} s ({1})
-Importa {0}	I-import ang {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Nasa file: {0}, na {1} sa log na ito.\n\nPapasok ang mga ito bilang sa ibang operator, may sariling mga dupe, puntos at EDI file. Pagkatapos, kumpletuhin ang locator at datos sa Mga operator ng grupo.
-{0} QSO di {1}	{0} QSO ni {1}
-c'è	wala
-ci sono	wala
-Aggiungi e importa	Idagdag at i-import
 loc	loc
 Split: radio non collegata	Split: hindi nakakonekta ang radyo
 Split: non durante la trasmissione	Split: hindi puwede habang nagpapadala
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Payo: {0}° · {1} kokontakin
 Consiglio: {0}°	Payo: {0}°
 Rotore → {0}° (automatico)	Rotator → {0}° (awtomatiko)
 Direzione sconosciuta: serve il locatore	Hindi alam ang direksyon: kailangan ang locator
-Rotore fermo	Huminto ang rotator
-Rotori fermi	Huminto ang mga rotator
+STOP ai rotori…	STOP sa mga rotator…
+STOP al rotore…	STOP sa rotator…
+fermo	nakahinto
+STOP mandato, ma non dice dov'è: controlla che sia fermo	naipadala ang STOP, pero hindi sinasabi ang posisyon: tiyaking nakahinto ito
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	HINDI NAKARATING ANG STOP ({0}). Susubukan muli; kung umiikot pa, putulin ang kuryente ng controller
+gira ancora dopo lo STOP, lo ripeto	umiikot pa rin pagkatapos ng STOP, uulitin ito
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	UMIIKOT PA RIN pagkatapos ng tatlong STOP: putulin ang kuryente ng controller
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	HINDI KAILANMAN NAKARATING ANG STOP ({0}): suriin ang antenna, at kung umiikot, putulin ang kuryente ng controller
 In trasmissione: l'accordatore non si tocca	Nagpapadala: hindi magagalaw ang antenna tuner
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL server 0.6.3: maaaring harangin ng pag-tune ang pagpapadala nang ilang minuto (may prayoridad ang nasa harap ng radyo); i-update ang server sa 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	Hindi aktibo ang RTTY sa FSK (hindi available ang linya o port): suriin ang Mga setting › Radyo, o piliin ang AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom sa network: kulang ang IP address ng radyo (Mga setting › Radyo)
 Radio non collegata: {0} (ritento)	Hindi nakakonekta ang radyo: {0} (sinusubukan muli)
 WinKeyer pronto	Handa ang WinKeyer
+WinKeyer: {0} (ritento)	WinKeyer: {0} (sinusubukan muli)
 lettera per lettera	bawat titik
 Keyer CW: {0}	CW keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (susubukan muli sa susunod na pagpapadala)
+non aperta: {0}	hindi nabuksan: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Hamlib ang nagbukas ng CAT port: para magamit ang DTR/RTS sa parehong port, i-on ang panloob na tulay.
+{0} (riprovo alla prossima trasmissione)	{0} (susubukan muli sa susunod na pagpapadala)
 Nessuna radio (Impostazioni › Radio)	Walang radyo (Mga setting › Radyo)
 {0} · collegamento…	{0} · kumokonekta…
 {0} · errore: {1}	{0} · error: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	Hindi naka-configure ang 
 il keyer CW non è pronto (Impostazioni › Radio)	hindi handa ang CW keyer (Mga setting › Radyo)
 In fonia i tasti F suonano i messaggi registrati	Sa phone, pinapatugtog ng mga F key ang mga naka-record na mensahe
 Trasmissione: {0}	Pagpapadala: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Hindi naipadala ang mensahe: hindi handa ang PTT (Mga setting › Radyo)
+il PTT non è pronto	hindi handa ang PTT
 Messaggio non partito: la radio non è collegata	Hindi naipadala ang mensahe: hindi nakakonekta ang radyo
 il keyer CW non ha trasmesso	hindi nagpadala ang CW keyer
 il keyer FSK non ha trasmesso	hindi nagpadala ang FSK keyer
 RTTY in FSK non attivo	hindi aktibo ang RTTY sa FSK
 libreria RTTY non trovata	hindi nakita ang RTTY library
+il PTT non è pronto (Impostazioni › Radio)	hindi handa ang PTT (Mga setting › Radyo)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: may kasalukuyang pagpapadala, hintaying matapos o ihinto ito gamit ang Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: hindi makapagpadala ngayon ang remote na radyo
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: kailangan ng CW keyer (DTR/RTS, WinKeyer, audio) o radyong nakakonekta sa CAT
 {0} in coda ({1})	Nakapila ang {0} ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW decoder: {0} — bagong s
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	Hindi available ang CW decoder: {0} (suriin ang audio input sa Mga setting › Radyo)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	Na-tune ang RTTY: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	Hindi available ang RTTY: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: may dumating na QSO mula sa ibang PC ({0}) at hindi ito na-log. Kung doon tumatakbo ang WSJT-X mo, i-on ang «Mula sa ibang PC» sa Mga setting › Network
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	Hindi nakakonekta ang WSJT-X: ginagamit na nang eksklusibo ng ibang programa ang UDP port {0} (JTAlert, GridTracker, ibang logger o isa pang YA-CONTEST na bukas pa). Isara ito, o sa WSJT-X at dito (Mga setting › Network) gamitin ang multicast address na 224.0.0.1 para makatanggap ang lahat.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: kulang ang email, password, call sign o API key (Mga setting › Network)
 Registrato da {0}: {1}	Ini-log ni {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Hindi nakakonekta ang cluster, hindi nai
 Al cluster: {0}	Sa cluster: {0}
 Scrivi il nominativo da segnalare	Isulat ang call sign na ise-spot
 Spot inviato: {0}	Naipadala ang spot: {0}
+{0} delle {1}	{0} noong {1}
 Multi-op: regole «{0}»	Multi-op: mga patakarang «{0}»
 Multi-op non avviato: {0}	Hindi nasimulan ang multi-op: {0}
 Automatica (dal contest e dalla categoria)	Awtomatiko (mula sa contest at sa kategorya)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	nasa beacon segment ang frequency
 la frequenza della radio col transverter è impossibile	imposible ang frequency ng radyo kasama ang transverter
 fermata dall'amplificatore	inihinto ng amplifier
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW keyboard: walang CW keyer (Mga setting › Radyo)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW keyboard: hindi handa ang PTT (Mga setting › Radyo)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: tinanggihan ang API key, itinigil ang pagpapadala ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(kulang na datos: kailangan ang XML subscription ng QRZ)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: walang QSO na ipapadala para kay {0}, ang call sign ng log sa Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Walang QSO na ie-export
 Cartella per i file EDI (uno per banda)	Folder para sa mga EDI file (isa bawat banda)
 Scritti {0} file EDI{1} in {2}	{0} EDI file{1} ang naisulat sa {2}
  di {0} operatori	 ng {0} operator
+; tenuti i tuoi: {0}	; pinanatili ang sa iyo: {0}
 Testo	Teksto
 Esportazione non riuscita: {0}	Hindi nagtagumpay ang pag-export: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Idineklarang iskor ({0}): {1}   {2} QSO, puntos {3}, mga multiplier {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Na-save ang diagnostic file: {0}
 File di diagnosi non creato: {0}	Hindi nagawa ang diagnostic file: {0}
 Salva {0}	I-save ang {0}
 Salvato {0}	Na-save ang {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Mag-import ng log na Cabrillo, ADIF o EDI sa nakabukas na contest
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO ang na-import ({1} ang naroon na)
- e {0} QTC ({1} già presenti)	 at {0} QTC ({1} ang naroon na)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC ang hindi isinama: wala nito sa contest na ito
-Importazione non riuscita: {0}	Hindi nagtagumpay ang pag-import: {0}
 Importa macro N1MM (.mc)	Mag-import ng mga macro ng N1MM (.mc)
 Macro N1MM	Mga macro ng N1MM
 Macro non lette: {0}	Hindi nabasa ang mga macro: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Kalkulahin muli
 Non riesco a calcolare le categorie di questo log.	Hindi makalkula ang mga kategorya ng log na ito.
 Log	Log
-importazione di {0} QSO	pag-import ng {0} QSO
+importazione di {0} QSO{1}	pag-import ng {0} QSO{1}
+ e {0} QTC	 at {0} QTC
 inserimento di {0}	pagpasok ng {0}
 modifica di {0}	pagbabago ng {0}
 cancellazione di {0}	pagbura ng {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Labas sa pinapayagang banda
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: naka-standby ang amp at nagpapadala nang wala ito (bago ang PTT, hinihintay ng programa ang kumpirmasyon). Walang utos kailanman habang nagpapadala.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Ibalik ang OPER pagbalik sa pinapayagang banda (kung ang programa lang ang naglagay ng STBY at walang alarma)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Magbabala kapag ang banda ay hindi sa nakabukas na contest (babala lang)
+Pannello SPE Expert	Panel ng SPE Expert
+Pannello con comandi e strumenti dell'Expert	Panel na may mga kontrol at metro ng Expert
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Mula sa menu na Mga setting › Panel ng SPE Expert, o sa right-click sa status ng amp sa ibaba. Para lang sa mga SPE Expert.
 Rotore	Rotator
 Rotori d'antenna…	Mga antenna rotator…
 Rotori	Mga rotator
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Koneksyon ng VHF module
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST chat, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Sa computer lang na ito (127.0.0.1:12071). Magsisimula lang ang VHF module kung may tsek ang kahong ito.
 Ricevi decodifiche e QSO	Tumanggap ng mga decode at QSO
+Da un altro PC	Mula sa ibang PC
+Accetta anche WSJT-X che gira su un altro computer	Tanggapin din ang WSJT-X na tumatakbo sa ibang computer
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Naka-off: ang mga programa lang ng PC na ito ang binibilang, at hindi pumapasok nang dalawang beses ang mga QSO ng ibang istasyon. I-on ito kung nasa ibang PC ang WSJT-X mo.
 Porta UDP	UDP port
 Indirizzo multicast	Multicast address
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Opsyonal, hal. 224.0.0.1: ganoon din ang dapat ilagay sa WSJT-X (Settings › Reporting › UDP Server). Kailangan kung tumatanggap din ang JTAlert o GridTracker mula sa WSJT-X.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	I-download at i-install ito ka
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Hindi kailanman habang may contest. Kapag walang tsek, inaabisuhan ka ng programa at itinatanong kung ano ang gagawin.
 Questa installazione	Ang installation na ito
 Backup	Backup
+Sfoglia…	Mag-browse…
+Cartella per le copie di sicurezza del log	Folder para sa mga backup na kopya ng log
 Cartella di copia (anche cloud)	Folder ng kopya (pati cloud)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Hal. ang folder ng OneDrive o Dropbox, o isang USB stick. Isang kopya bawat 10 QSO at bawat 10 minuto, may petsa at oras sa pangalan: nananatili ang huling 5 ng bawat log.
 Senza cartella	Walang folder
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Napupunta rin sa log ng QLog ang ba
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Mga bagong QSO lang: hindi umaabot sa QLog ang mga pagwawasto at pagbura na ginawa sa YA-CONTEST. Para sa buong log: File › Ipadala ang buong log sa QLog (nilalaktawan ang mga QSO na naroon na).
 Metodo	Paraan
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Database: direktang sumusulat sa qlog.db (dagdag lang, hindi kailanman binabago ang mga hanay ng QLog). Kapag bukas ang QLog, lumalabas lang ang mga bagong QSO sa talahanayan nito kapag binasa ulit ito ng QLog (pagpalit ng filter o pag-restart): hindi kusang napapansin ng QLog ang isinusulat ng ibang programa. UDP: mas ligtas kapag bukas ang QLog, nila-log nito ang mga QSO gaya ng mula sa WSJT-X.
-Sfoglia…	Mag-browse…
 qlog.db di QLog	qlog.db ng QLog
 File qlog.db	File na qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Walang laman = ang default ng QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Address ng pangunahin
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Para lang sa mga pangalawa: IP o pangalan ng pangunahing PC (hal. 192.168.1.10).
 Porta TCP	TCP port
 Parola segreta	Lihim na salita
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Pareho sa lahat ng istasyon: hindi makapagpapadala ng QSO ang hindi nakakaalam nito.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Kusa itong ginagawa ng pangunahing istasyon at ipinapasa sa mga PC na tinatanggap mo: hindi na kailangang isulat. Mano-mano lang itong isinusulat sa mga PC na may mas lumang bersyon. Hindi makapagpapadala ng QSO ang hindi nakakaalam nito.
+PC di fiducia	Mga pinagkakatiwalaang PC
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Ang mga PC na nakapasok na sa network: nakikilala sila sa kanilang key. Sa pangunahin, pinapalitan din ng «Alisin» ang salita: kusang natatanggap ng ibang mga pinagkakatiwalaang PC ang bago.
  Per {0} con la categoria «{1}»: {2}.	 Para sa {0} na may kategoryang «{1}»: {2}.
 Regole di trasmissione	Mga patakaran sa pagpapadala
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Awtomatiko = ayon sa patakaran ng nakabukas na contest at sa kategorya (multi-single, multi-two, multi-multi).{0} Ipinipilit ng ibang pagpipilian ang isang patakaran.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Alisin ang S&P na bersyon
 In S&P il tasto torna a mandare il messaggio di RUN	Sa S&P, mensahe ulit ng RUN ang ipapadala ng key
 Sì (Invio)	Oo (Enter)
 No (Esc)	Hindi (Esc)
-Importa un file EDI	Mag-import ng EDI file
-contest senza nome	contest na walang pangalan
-QSO nuovi: {0}   Già nel log: {1}	Mga bagong QSO: {0}   Nasa log na: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Nasa log na = parehong istasyon, parehong banda, sa loob ng {0} minuto. Hindi nababago ang mga nasa log.{1}
- Righe ERROR lasciate fuori: {0}.	 Mga hanay na ERROR na hindi isinama: {0}.
-Unisci {0} QSO	Pagsamahin ang {0} QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO ang na-import mula sa {1}. Inaalis ang lahat nang sabay-sabay ng «I-undo ang huling pagbabago»
+File EDI cambiato a mano	EDI file na binago nang mano-mano
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Binago ang file na ito pagkatapos itong isulat ng YA-CONTEST:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Panatilihin ang sa akin»: mananatili ito sa dati, kahit itama mo ang log pagkatapos. «Isulat muli»: gagawin itong muli mula sa log, at mawawala ang mga pagtatamang ginawa nang mano-mano sa file.
+Tieni il mio	Panatilihin ang sa akin
+Riscrivi	Isulat muli
 Log EDI per l'invio	Mga EDI log na ipapadala
 Cambia cartella…	Palitan ang folder…
 Cartella per i log EDI (uno per banda)	Folder para sa mga EDI log (isa bawat banda)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Mga napansin (click = piliin ang 
 Log EDI per l'invio — {0}	Mga EDI log na ipapadala — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Walang QSO sa log: walang maipapadala.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{0} EDI file ng {1} operator ang naisulat, bawat isa sa sarili niyang call sign, at may ulat para sa bawat isa: bawat isa ang magpapadala ng kanya. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} EDI file ang naisulat ({1}) at ang ulat na {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} EDI file{1} ang naisulat at ang ulat na {2}. 
 Nessun problema trovato: pronti per l'invio.	Walang nakitang problema: handa nang ipadala.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} error at {1} babala ang dapat tingnan bago ipadala.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nPinanatili ang sa iyo, na binago nang mano-mano: {0}. Ang log ang sinusuri, hindi ang mga file na iyon. Magtatanong muli ang «Suriin muli at isulat muli».
 Scrittura in {0} non riuscita: {1}	Hindi nagtagumpay ang pagsulat sa {0}: {1}
 File di:	Mga file ni:
 , 1 errore	, 1 error
@@ -1569,6 +1602,9 @@ Entro il	Hanggang sa
 {0} — {1} errori, {2} avvisi	{0} — {1} error, {2} babala
 Tutte le bande	Lahat ng banda
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Click: pinipili ang QSO sa log (double-click sa log para baguhin ito)
+Errore imprevisto	Hindi inaasahang error
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Hindi inaasahang error: inihinto ang pagpapadala, nagpapatuloy ang programa.\n\n{0}\n\nNasa log ng mga error ang mga detalye: Tulong › Buksan ang folder ng diagnostics.
+Errore imprevisto: {0}	Hindi inaasahang error: {0}
 Operatori, ognuno col suo nominativo — {0}	Mga operator, bawat isa sa sarili niyang call sign — {0}
 Prima di cominciare in gruppo:\n{0}	Bago magsimula bilang grupo:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	May sariling mga dupe, puntos at EDI file ang bawat operator. Ang iiwan mong walang laman sa Locator at Watt ay kapareho ng sa may-ari ng log.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Saan ako naririnig (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Hindi nakakonekta ang cluster: pumili ng node na may mga RBN spot sa Mga setting › Network.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Walang skimmer na nakarinig sa iyo sa huling 15 minuto. Mag-CQ sa CW o RTTY at tiyaking nagpapadala ang node ng mga RBN spot.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Mga skimmer na nakarinig sa iyo sa huling 15 minuto at ang median na lakas ng signal; ang mga bar ay ang huling 3 oras. Halos bawat 10 minuto lang inuulit ng skimmer ang parehong spot.
+Importa nel log aperto	Mag-import sa nakabukas na log
+Nominativo: {0}	Call sign: {0}
+non scritto nel file	hindi nakasulat sa file
+Date: {0}	Mga petsa: {0}
+QSO nuovi: {0}   Già nel log: {1}	Mga bagong QSO: {0}   Nasa log na: {1}
+QTC nuovi: {0}   Già nel log: {1}	Mga bagong QTC: {0}   Nasa log na: {1}
+Righe ERROR lasciate fuori: {0}.	Mga linyang ERROR na hindi isinama: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Papasok ang mga ito sa {0}. Gagawa muna ng kopya ng log katabi ng orihinal; pagkatapos, aalisin ang lahat nang sabay-sabay ng «I-undo ang huling pagbabago».
+Importa {0} QSO e {1} QTC	I-import ang {0} QSO at {1} QTC
+Importa {0} QSO	I-import ang {0} QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Mag-import ng log na Cabrillo, ADIF o EDI sa nakabukas na contest
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO{1} ang na-import. Inaalis ang lahat nang sabay-sabay ng «I-undo ang huling pagbabago»{2}
+; copia del log di prima: {0}	; kopya ng naunang log: {0}
+Importazione non riuscita: {0}	Hindi nagtagumpay ang pag-import: {0}
 QSO incompleto — {0}	Hindi kumpletong QSO — {0}
 Salvalo lo stesso (S)	I-save pa rin (S)
 Non salvarlo (N)	Huwag i-save (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	May {0} mensaheng dapat suriin.
 Non chiedermelo più	Huwag nang itanong ito
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Walang backup na kopya ang log na ito: pumili ng folder sa USB stick, sa network o sa cloud
 Scegli la cartella…	Piliin ang folder…
-Cartella per le copie di sicurezza del log	Folder para sa mga backup na kopya ng log
 Copie di sicurezza del log in {0}	Mga backup na kopya ng log sa {0}
 paese sconosciuto	hindi kilalang bansa
 {0} è di… (ora: {1})	Ang {0} ay mula sa… (ngayon: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	Nag-o-operate si {0}: {1} QSO, {2} puntos{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	Iisa ang call sign sa log na ito: isinusulat ang mga operator sa Datos at kategorya ng contest na ito
 Nominativo non corretto nei QSO già fatti: {0}	Hindi naitama ang call sign sa mga QSO na nagawa na: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	Operator na ng grupo si {0}: mananatiling may-ari ng log na ito si {1}. Para siya ang mag-operate, gamitin ang Operator
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Itinama ang call sign sa ibang istasyon: {0}. May bisa rin ito rito
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	Mga QSO ni {0}, na {1} sa log na ito: mananatili sa kanya ang mga ito. Kumpletuhin ang locator at datos sa Mga operator ng grupo
 è dichiarato	hindi nakadeklara
 sono dichiarati	hindi nakadeklara
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	Hindi nabitawan ang PTT: suriin ang radyo
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Hiniling ng programa na bumalik sa pagtanggap pero walang kumpirmasyon, at sinusubukan muli bawat segundo. Esc para subukan agad
 lettura|{0}	pagbasa|{0}
 Log già aperto	Nakabukas na ang log
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Nakabukas na ang log na {0} sa ibang kopya ng YA-CONTEST, sa PC na ito o sa iba sa network.\n\nDito, bubukas ito para basahin lang: matitingnan at mai-export mo ito, pero hindi makakapag-log, makakapagbago o makakapagbura ng QSO. Sa ganito, hindi nauulit ang mga serial number at walang nawawala.\n\nPara makasulat mula rito, isara ang ibang kopya at pindutin ang «Basahin muli ang log» sa pulang strip sa itaas.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Nakabukas na ang log na {0} sa ibang kopya ng YA-CONTEST, sa PC na ito o sa iba sa network.\n\nDito, bubukas ito para basahin lang: matitingnan at mai-export mo ito, pero hindi makakapag-log, makakapagbago o makakapagbura ng QSO. Sa ganito, hindi nauulit ang mga serial number at walang nawawala.\n\nPara makasulat mula rito, isara ang ibang kopya at pindutin ang «Basahin muli ang log» sa pulang strip sa itaas.\n\nHindi rin nase-save ang mga setting na binago mula rito.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	PARA BASAHIN LANG: nakabukas ang log na ito sa ibang kopya ng YA-CONTEST, mula rito hindi puwedeng mag-log o magbago
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	PARA BASAHIN LANG — nakabukas ang log na ito sa ibang kopya ng YA-CONTEST: dito, walang nalo-log at walang nababago
 Rileggi il log	Basahin muli ang log
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Nagbago ang frequency: inihinto ang aw
 Nessuna frequenza di CQ: la memorizza F1	Walang CQ frequency: F1 ang nagtatala nito
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ Kumpleto ang QSO kay {0} pero hindi pa naka-log: i-log ito, o ulitin ang utos para iwan ito
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Malapit sa calling frequency na {0} ang awtomatikong CQ: lumipat kapag kaya mo na
+Pannello SPE Expert…	Panel ng SPE Expert…
 In attesa:	Naghihintay:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Click: sa field ngayon · right-click: alisin sa mga naghihintay
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Isulat ang call sign na paghihintayin, saka Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Log mula sa ibang petsa
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Ang nakabukas na log ay {0}: {1} QSO, ang huli noong {2}.{3}\n\nKung ibang contest na ngayon, magbukas ng bagong log sa File › Bagong contest: kung hindi, lalabas na dupe ang mga istasyon noon at magpapatuloy ang mga numero.
  Una tappa nuova di {0} {1}.	 Isang bagong yugto ng {0} ang {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nMaaari itong i-off sa window na «Datos at kategorya ng contest na ito», item na «Contest na may mga yugto».
+⚠ Impostazioni non salvate: {0}	⚠ Hindi na-save ang mga setting: {0}
+Impostazioni non lette	Hindi nabasa ang mga setting
+Nessun log aperto: riaprilo da File › Apri log	Walang nakabukas na log: buksan muli ito sa File › Buksan ang log
+Il log di prima è tornato	Bumalik na ang naunang log
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Narito na ngayon ang log na hindi makita kanina:\n{0}\n\nKung hindi mo ito bubuksan ngayon, mananatili ito roon: File › Buksan ang log.
+Apri quel log	Buksan ang log na iyon
+Log non trovato	Hindi nakita ang log
+Il log dell'ultima volta non si trova:	Hindi makita ang log mula noong huling beses:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Baka hindi pa handa ang USB stick, ang network drive o ang cloud. Hangga't hindi ka pumipili, walang bubuksang log, at hindi ito kakalimutan.
+Ancora non si trova.	Hindi pa rin makita.
+Riprova	Subukan muli
+Scegli il log	Piliin ang log
+Comincia un log nuovo	Magsimula ng bagong log
+Chiudere YA-CONTEST?	Isara ang YA-CONTEST?
+Chiudi (C)	Isara (C)
+Resta (R)	Manatili (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Itago ang mga bandang hindi ginagamit ng istasyong ito: {0} — palitan
 Modulo VHF da solo nei contest VHF: {0} — cambia	Kusang VHF module sa mga VHF contest: {0} — palitan
+Aggiungila	Idagdag ito
 Nascondi	Itago
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minutong walang QSO: sa pagitan ng dalawang QSO, may bisa lang ang pahinga kapag umabot sa pinakamaikling tagal na nasa patakaran. Ctrl+O: mga oras ng aktibidad
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Patakaran ng kategorya mo: kung kailan ka puwedeng magpalit ng banda, at ang mga pagpalit na nagawa na sa oras ng orasan na ito. Ctrl+O: mga detalye
@@ -1926,7 +1995,8 @@ Molt./Bonus	Mult/Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Filter ng pagtanggap ng radyo. Click o Ctrl+Shift+F: makitid / malapad (nasa Mga setting › Radyo, keyer at audio ang mga lapad)
 Riduzione del rumore in SSB	Pagbabawas ng ingay sa SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Para marinig ang nilinis na audio, makinig sa HEADPHONE o SPEAKER NA NAKAKONEKTA SA PC (ang output na pinili sa Mga setting › Radyo, keyer at audio › Audio), hindi sa audio output ng radyo: orihinal na audio pa rin, kasama ang lahat ng ingay, ang inilalabas ng speaker at saksakan ng headphone ng radyo.\n\nHinaan ang volume ng radyo (o tanggalin ang headphone sa radyo) para hindi sabay na marinig ang dalawang audio na may ilang sampung millisecond na agwat.\n\nGumagana lang ang neural network sa SSB, AM at FM; sa CW, RTTY at digital, dumadaan ang audio nang walang bago. Sa napakahihinang signal (mababa sa mga 5 dB na signal-to-noise ratio), nababawasan din ang boses: babaan ang halo o i-off ito (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Click: OPER/STBY · Ctrl+click: i-reset ang mga alarma
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Click: OPER/STBY · Ctrl+click: i-reset ang mga alarma{0}
+ · tasto destro: pannello	 · right-click: panel
 {0}: tolti i nominativi in attesa	{0}: inalis ang mga naghihintay na call sign
 Verifica del regolamento	Pagsusuri ng patakaran
 Verifica non riuscita: {0}	Hindi nagtagumpay ang pagsusuri: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Walang multiplier ang contest na ito.
 {0}: nessuno ancora	{0}: wala pa
 {0}: {1} collegati	{0}: {1} ang nakontak
 Totale	Kabuuan
+Mostra	Ipakita
+Copia	Kopyahin
+Togli	Alisin
+Nessuno	Wala
 tutti	lahat
 Postazione	Istasyon
 Frequenza	Frequency
@@ -2087,6 +2161,7 @@ Passa nominativo	Ipasa ang call sign
 Postazioni in rete	Mga istasyon sa network
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Ipinapadala sa napiling istasyon ang call sign na nasa field at ang frequency: makikita iyon dito at sa band map nito
 Invia	Ipadala
+A:	Kay:
 Compare da sola quando arriva un messaggio	Kusang lumalabas kapag may dumating na mensahe
 Multi-operatore spento (Impostazioni › Rete)	Naka-off ang multi-operator (Mga setting › Network)
 Nessun'altra postazione collegata	Walang ibang istasyong nakakonekta
@@ -2106,6 +2181,7 @@ superate di {0}	lumampas nang {0}
 senza pause finiscono alle {0} UTC	kung walang pahinga, mauubos sa {0} UTC
 bastano fino alla fine	sapat hanggang sa dulo
 Pausa in corso	Kasalukuyang pahinga
+oltre le {0} pause ammesse	lampas sa {0} pinapayagang pahinga
 già valida	balido na
 valida alle {0} UTC	magiging balido sa {0} UTC
 Pause valide	Mga validong pahinga
@@ -2425,7 +2501,6 @@ Barre	Mga bar
 Cumulato	Naipon
 Confronta con	Ihambing sa
 Altro file…	Ibang file…
-Togli	Alisin
 Obiettivo	Layunin
 Per banda	Ayon sa banda
 Per modo	Ayon sa mode
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Gumalaw ba ang antenna patungo sa panig n
 Bene: il rotore è a posto.	Mabuti: ayos ang rotator.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Baligtad ang direksyon: suriin ang mga kable ng motor o ang setting ng controller, saka ulitin ang pagsubok. Hanggang hindi pa ito naaayos, huwag itong kontrolin mula sa PC: maaari itong pumasok sa mga bawal na sektor.
 STOP	STOP
+Rotore fermo	Huminto ang rotator
 YA-ROT su questo PC (UDP)	YA-ROT sa PC na ito (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT server sa network (rotctld)
 Stazione remota (IP-TRX-CTRL)	Remote na istasyon (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM format (UDP)
 di serie	default
 rosso	pula
+arancio	kahel
 giallo	dilaw
 verde	berde
+celeste	mapusyaw na asul
+blu	asul
 viola	lila
+rosa	rosas
 solo se fuori dal fascio	kung wala lang sa beam
 Rotori d'antenna	Mga antenna rotator
 Opzioni	Mga opsyon
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} sa {1}…
 {0} rifiutati ({1})	{0} ang tinanggihan ({1})
 fermato: {0}, {1} non inviati	inihinto: {0}, {1} ang hindi naipadala
 blu notte	asul ng gabi
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nItinabi ang sirang file: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Sira ang file ng mga setting at hindi mabasa. Ibinalik ang mga setting ng huling matagumpay na pagbukas: kung may binago ka pagkatapos noon, suriin itong muli. Hindi ginalaw ang mga log.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Sira ang file ng mga setting at hindi mabasa: magsisimula muli sa mga default na setting. Hindi ginalaw ang mga log: buksan muli ang mga ito sa File › Buksan ang log.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Ginagamit ng ibang programa (antivirus, kopya sa cloud) ang file ng mga setting: hindi ito binasa at hindi ito ginalaw. Sa ngayon, ginagamit ang mga setting ng huling matagumpay na pagbukas, at hindi nase-save ang binabago mo. Isara ang YA-CONTEST at buksan itong muli maya-maya.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	Ginagamit ng ibang programa (antivirus, kopya sa cloud) ang file ng mga setting: hindi ito binasa at hindi ito ginalaw. Sa ngayon, ginagamit ang mga default na setting, at hindi nase-save ang binabago mo. Isara ang YA-CONTEST at buksan itong muli maya-maya.
 Scambio	Exchange
 Mio call	Call ko
 Suo call	Call niya
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Ayos ang lahat: puwede ka nang magsimula.
 Resta una cosa da controllare.	May isang bagay pang dapat suriin.
 Restano {0} cose da controllare.	May {0} bagay pang dapat suriin.
 Vai al passo	Pumunta sa hakbang
+ (saltato)	 (nilaktawan)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Mapapalitan mo ang parehong mga item kahit kailan sa menu na Mga setting. Nabubuksan muli ang gabay na ito sa Tulong › Mga bagong opsyon ng bersyong ito.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Puwede kang magtrabaho kahit may natitira pa: mapapalitan mo ang mga setting na ito kahit kailan sa menu na Mga setting, at nabubuksan muli ang gabay na ito sa Tulong › Gabay na pagsusuri ng mga setting.
 Per cominciare: File › Nuovo contest.	Para magsimula: File › Bagong contest.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	Pag-tune ng ATU: pagkatapos ng key, hinihintay ng Expert ang carrier ng radyo
+Cambia	Palitan
+Passa all'antenna successiva della banda	Lumilipat sa susunod na antenna ng banda
+Ingresso	Input
+Passa all'altro ingresso (1 o 2)	Lumilipat sa kabilang input (1 o 2)
+Bassa	Mababa
+Media	Katamtaman
+Alta	Mataas
+Luce del display	Ilaw ng display
+Accesa	Naka-on
+Spenta	Naka-off
+Potenza d'uscita	Output power
+ROS d'antenna	SWR ng antenna
+ROS prima dell'ATU	SWR bago ang ATU
+Tensione	Boltahe
+Corrente	Kuryente
+Dissipatore sopra	Heatsink sa itaas
+Dissipatore sotto	Heatsink sa ibaba
+Combinatore	Combiner
+Accendi…	I-on…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Pag-on mula sa PC gamit ang USB cable: hindi pa nasusubok sa totoong amplifier
+Spegni…	I-off…
+Spegne l'amplificatore (chiede conferma)	Ino-off ang amplifier (humihingi ng kumpirmasyon)
+Spegnere l'Expert?	I-off ang Expert?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Mamamatay ang amplifier. Para i-on itong muli, kailangan ang sarili nitong switch, o ang «I-on…» gamit ang USB cable (hindi pa nasusubok sa totoong amplifier).
+Spegni	I-off
+{0}: annullato	{0}: kinansela
+{0}: fatto	{0}: tapos na
+Accendere l'Expert dal PC?	I-on ang Expert mula sa PC?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Hindi pa namin nasusubok sa totoong amplifier ang pag-on mula sa PC: galing ang sequence sa mga tala ng isang radio amateur (M9XDT), na nakitang gumana ito sa isang 2K-FA.\n\n• Sa USB cable lang sa pagitan ng PC at amplifier: hindi sa network, hindi sa RS-232.\n• Hindi sa lumang Expert 1K-FA (maaaring hindi na tumugon ang OFF key nito) at hindi sa Taurus 1.0K.\n• Tiyaking ang {0} ang port ng amplifier: sa port ng isang radyo, maaaring mapagpadala ito ng parehong pulse.\n• Isang beses lang ipinapadala ang pulse. Kung hindi sumasagot ang amplifier, tingnan kung naka-on na ito bago sumubok muli.
+Accensione	Pag-on
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · walang ATU
+amplificatore non collegato	hindi nakakonekta ang amplifier
+amplificatore non avviato	hindi sinimulan ang amplifier
+è già acceso	naka-on na ito
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Kusang buksan ang VHF module (ON4KST chat, mga eroplano) sa mga contest na gumagamit ng isa sa mga bandang ito mula 50 MHz pataas
 Va bene	Ayos
 Bande di questa postazione	Mga banda ng istasyong ito
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	hindi tugma ang na-download na file 
 Estraggo il pacchetto…	Ine-extract ang package…
 nel pacchetto manca YA-CONTEST.app	wala sa package ang YA-CONTEST.app
 un'altra installazione è in corso	may kasalukuyang ibang pag-install
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	kailangan munang ibalik ang dating bersyon: isara ang programa at patakbuhin ang {0} sa folder nito
 nel pacchetto manca {0}	wala sa package ang {0}
 nome non ammesso nel pacchetto: {0}	hindi pinapayagang pangalan sa package: {0}
 il percorso della cartella del programma è troppo lungo	masyadong mahaba ang path ng folder ng programa
 nella cartella è preparata un'altra versione	may nakahandang ibang bersyon sa folder
 interrotto	interrotto
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  HINDI  network: {0}
 ESITO: aggiornamento riuscito	RESULTA: matagumpay ang update
 ESITO: aggiornamento non riuscito (codice {0})	RESULTA: hindi nagtagumpay ang update (code {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	naputol sa kalagitnaan ang pag-install, bumalik ang dating bersyon
 alcuni file sono della versione nuova e altri della vecchia	may mga file na sa bagong bersyon at may mga sa luma
 hai rimesso la versione di prima	ibinalik mo ang dating bersyon
+la versione nuova non si è aperta, è tornata quella di prima	hindi bumukas ang bagong bersyon, bumalik ang dati
 il setup non è arrivato in fondo (codice {0})	hindi natapos ang setup (code {0})
 errore {0} del gestore dei pacchetti	error {0} ng package manager
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Pinakamaraming pagpalit 
  per trasmettitore	 bawat transmitter
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: hanggang {1} minuto mula sa unang QSO, pagkatapos {2} minutong pahinga; isinasara ng QSO sa ibang banda ang sesyon
 Limiti provvisori: da confermare sul regolamento ufficiale	Pansamantalang mga limitasyon: kukumpirmahin sa opisyal na patakaran
-oltre le {0} pause ammesse	lampas sa {0} pinapayagang pahinga
 troppo corta (meno di {0} minuti)	masyadong maikli (mababa sa {0} minuto)
 inizio	simula
 prima del primo QSO	bago ang unang QSO
@@ -3131,10 +3253,13 @@ la riga	ang hanay
 le righe	ang mga hanay
 con {0} restano {1} QTC su {2}	kay {0}, {1} QTC na lang ang natitira sa {2}
 una stazione non scritta	istasyong hindi naisulat
-Ricevuta 1 riga{0}: salvarla o cancellarla?	Natanggap ang 1 hanay{0}: i-save o burahin?
-Ricevute {0} righe{1}: salvarle o cancellarle?	Natanggap ang {0} hanay{1}: i-save o burahin?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	Natanggap ang 1 hanay sa {0} mula sa {1}: i-save o burahin?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	Natanggap ang {0} hanay sa {1} mula sa {2}: i-save o burahin?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	Natanggap ang 1 hanay mula sa {0}: i-save o burahin?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	Natanggap ang {0} hanay mula sa {1}: i-save o burahin?
 \nNessuna riga è completa: non c'è niente da salvare.	\nWalang kumpletong hanay: walang mase-save.
-\nSalvando, rest{0} fuori: {1}.	\nKapag na-save, hindi kasam{0} ang: {1}.
+\nSalvando, resta fuori: {0}.	\nKapag nag-save, hindi kasama ang: {0}.
+\nSalvando, restano fuori: {0}.	\nKapag nag-save, hindi kasama ang mga ito: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nPara ma-save ang mga ito, isulat muna ang istasyon sa field na «Call sign».
 mie eccezioni	mga exception ko
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	na-log habang ipinagbabawal ng patakaran ang pagpapadala: suriin ang mga pagpalit ng banda
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO habang nasa obligad
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Single operator: {0} QSO ang nagsasalitan sa dalawang banda sa loob ng parehong minuto, na parang sabay na nagpapadala sa dalawang banda (hal. {1}). Puwedeng magpalit ng banda ang single operator kahit kailan, pero isang banda sa bawat pagkakataon.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Dalawang bandang salitan sa loob ng parehong minuto: sa isang banda lang sa bawat pagkakataon nagpapadala ang single operator
 Regola dei {0} minuti	Patakarang {0} minuto
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO sa ibang banda{2} bago ang {3} minuto (hal. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: masyadong maagang pagpalit ng banda{1}
  o di modo	 o mode
@@ -3223,6 +3349,9 @@ continente	kontinente
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	Nasa mga QSO na nagawa na ang dating ipinadalang exchange:\n\n{0}\n\nHindi binago ng programa ang mga ito. Kung ang dating datos talaga ang ipinadala mo, ayos na ang mga ito: dapat sabihin ng log kung ano ang ipinadala mo. Pero kung mali lang ito sa programa, itama ang mga ito sa double-click sa QSO sa log, field na «Ipinadalang exchange».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Hindi naipadala ang spot: ang huling QSO ({0}) ay hindi sa huling {1} minuto. Isulat ang call sign sa field
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Hindi naipadala ang spot: wala sa log ang frequency ng QSO kay {0}
+Stai trasmettendo: il messaggio si interrompe.	Nagpapadala ka: mapuputol ang mensahe.
+Il QSO con {0} non è ancora nel log: si perde.	Wala pa sa log ang QSO kay {0}: mawawala ito.
+La gara è in corso.	Kasalukuyang nagaganap ang contest.
 fermato con Esc prima di partire	inihinto ng Esc bago magsimula
 la trasmissione non è partita	hindi nagsimula ang pagpapadala
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ Hindi na-log si {0}, hindi naipadala ang mensahe: {1} — Ctrl+Enter para i-log pa rin
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	hindi sumasagot ang folder
 La copia di sicurezza del log funziona di nuovo ({0})	Gumagana na ulit ang backup na kopya ng log ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	HINDI nagtatagumpay ang backup na kopya ng log sa {0}: {1}. Hindi ginagalaw ang nakabukas na log.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	Nasa file: {0}, na {1} sa log na ito. Papasok ang mga ito bilang sa ibang operator, may sariling mga dupe, puntos at EDI file. Pagkatapos, kumpletuhin ang locator at datos sa Mga operator ng grupo.
+{0} QSO di {1}	{0} QSO ni {1}
+c'è	wala
+ci sono	wala
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC ang hindi isasama: wala nito sa contest na ito.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	nakabukas na ang {0} sa ibang kopya
 blocco non creato: {0}	hindi nagawa ang lock: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	Kulang ang ODX (CODXC): ito ay {0} {1} 
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Idineklarang ODX {0} {1} {2} km, muling kinalkula {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	Mga hanay na ERROR (0 puntos, nananatili ang oras at ipinadalang numero): {0}, kung saan {1} ang minarkahan mo ng «Huwag bilangin».
 {0} errori, {1} avvisi.	{0} error, {1} babala.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} pagkatapos ng {1} oras ng contest: {2} sa file na may 0 puntos, ang idineklarang iskor ay ang sa {3} oras. {4}
 1 QSO fatto	1 QSO ang ginawa
 {0} QSO fatti	{0} QSO ang ginawa
 resta	nananatili
 restano	nananatili
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} pagkatapos ng {1} oras ng contest: {2} sa file na may 0 puntos, ang idineklarang iskor ay ang sa {3} oras.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} pagkatapos ng {1} oras ng contest: {2} sa file na may 0 puntos, ang idineklarang iskor ay ang sa {3} oras. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Hindi sinasabi ng patakaran kung paano idedeklara ang iskor kapag pinagsasama ng section ang ilang banda: nasa file ang kabuuan ng mga puntos ng bandang ito, ang tagapag-organisa ang maglalagay ng mga multiplier.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Nakadepende rin sa mga QSO ng ibang banda ang mga puntos ng bandang ito: ang idineklarang iskor ay ang kabuuan ng mga puntos.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} QSO sa bandang ito pero hindi {2} sa mga operator ng file
-hanno	may
-è	kasama
-sono	kasama
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} sa listahan pero walang QSO sa bandang ito
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: may ginawang QSO sa bandang ito pero hindi kabilang sa mga operator ng file
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: may mga ginawang QSO sa bandang ito pero hindi kabilang ang mga ito sa mga operator ng file
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: nasa listahan pero walang QSO sa bandang ito
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: nasa listahan ang mga ito pero walang QSO sa bandang ito
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: wala ang database na {0}. Buksan ang QLog kahit isang beses o piliin ang file na qlog.db sa Mga setting › Network › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: hindi mabuksan ang {0}: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: hindi nababasang SQLite database ang {0} ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Kulang sa
 Paesi DXCC	Mga bansang DXCC
 Quadrati	Mga grid square
 Percorsi	Mga ruta
+Mercatore	Mercator
 Azimutale dalla stazione	Azimuthal mula sa istasyon
 Proiezione	Projection
 Vista iniziale	Panimulang view
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Multi-operator
 Singolo operatore	Single operator
 fonia	phone
+digitale	digital
 Banda non indicata	Hindi nakasaad ang banda
 Interlock: {0} sta trasmettendo sui {1}	Interlock: nagpapadala si {0} sa {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: hindi pinapayagan ang transmitter na TX{0} (TX1..TX{1} lang)
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: isang 
 {0} QSO dal {1} al {2}	{0} QSO mula {1} hanggang {2}
 il nominativo è diverso ({0} qui, {1} là)	magkaiba ang call sign ({0} dito, {1} doon)
 i QSO non sono delle stesse ore	hindi sa parehong mga oras ang mga QSO
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	hindi nagkakatugma ang mga orasan ng dalawang PC ({0} UTC dito, {1} UTC doon): itama ang mali
+la parola segreta della rete qui non è quella giusta	hindi tama ang lihim na salita ng network dito
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	walang lihim na salita ang pangunahing istasyon: isulat din ito roon (Mga setting › Network), o alisin ito rito
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	nagsasara ang pangunahing istasyon nang hindi sinasabi kung bakit (luma ang bersyon nito): kadalasan, magkaiba ang lihim na salita, o mali ang orasan ng isa sa dalawang PC
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	kailangan ang lihim na salita ng network: i-update ang YA-CONTEST sa PC na ito at humiling pumasok, o isulat ang salita sa Mga setting › Network
+il nome {0} è già usato dalla postazione principale: {1}	ginagamit na ng pangunahing istasyon ang pangalang {0}: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Magkaibang contest: nasa {0} ang pangunahin, nasa {2} si {1}
+Versione del protocollo diversa ({0} invece di {1})	Magkaibang bersyon ng protocol ({0} sa halip na {1})
+il nome {0} è già usato da un altro PC collegato: {1}	ginagamit na ng ibang nakakonektang PC ang pangalang {0}: {1}
+Rifiutata la connessione di {0}: {1}	Tinanggihan ang koneksyon ni {0}: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	kakatanggi lang ng pangunahing istasyon: subukan muli pagkalipas ng ilang minuto
+ci sono già altri PC che aspettano di entrare: riprova fra poco	may ibang mga PC nang naghihintay pumasok: subukan muli maya-maya
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	walang sumagot sa pangunahing istasyon sa hiling na pumasok
+sulla postazione principale hanno detto di no	tumanggi ang pangunahing istasyon
+la chiave di questo PC non è stata dimostrata	hindi napatunayan ang key ng PC na ito
+{0} ha ricevuto la parola della rete	natanggap ng {0} ang salita ng network
+la postazione principale non ha dimostrato la sua chiave	hindi napatunayan ng pangunahing istasyon ang key nito
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	iba sa dati ang key ng {0}: kung muli itong in-install, o may mas lumang bersyon, kumpirmahin ito
+{0} deve accettare questo PC	kailangang tanggapin ng {0} ang PC na ito
+Chiesto di entrare nella rete di {0}: codice {1}	Humiling nang pumasok sa network ng {0}: code {1}
 Non attivo	Hindi aktibo
 Master in ascolto sulla porta {0}	Nakikinig ang pangunahin sa port {0}
 Indirizzo del master non impostato	Hindi nakatakda ang address ng pangunahin
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: hindi maabot ang pangunahin
 Interlock non attivo: master non raggiungibile	Hindi aktibo ang interlock: hindi maabot ang pangunahin
 Connessione rifiutata: {0}	Tinanggihan ang koneksyon: {0}
 hello mancante	kulang ang hello
-il nome {0} è già usato dalla postazione principale: {1}	ginagamit na ng pangunahing istasyon ang pangalang {0}: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Magkaibang contest: nasa {0} ang pangunahin, nasa {2} si {1}
-Versione del protocollo diversa ({0} invece di {1})	Magkaibang bersyon ng protocol ({0} sa halip na {1})
-il nome {0} è già usato da un altro PC collegato: {1}	ginagamit na ng ibang nakakonektang PC ang pangalang {0}: {1}
-Rifiutata la connessione di {0}: {1}	Tinanggihan ang koneksyon ni {0}: {1}
 {0} collegato{1}	Nakakonekta ang {0}{1}
 {0} scollegato	Nadiskonekta si {0}
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	palitan ito sa Mga setting › Network › Pangalan ng istasyon (iba sa bawat PC)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, pero may lumang bersyon na hindi nakikipagpalitan ng QTC: i-update ito
 Connessione al master {0}:{1}...	Kumokonekta sa pangunahin {0}:{1}...
 Master non raggiungibile: {0}	Hindi maabot ang pangunahin: {0}
+Collegamento rifiutato: {0}	Tinanggihan ang koneksyon: {0}
 {0} fra {1} s	{0} sa loob ng {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Tinanggihan ang koneksyon: {0}. Bagong subok
 Riconnessione	Muling pagkonekta
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	ubos na ang mga pagpalit: libre sa {0}
 {0} libera alle {1}	libre ang {0} sa {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Hindi naka-configure ang Club Log (email, password, call sign, API key)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Tinanggihan ng Club Log ang access: {0} — itinigil ang pagpapadala, suriin ang email, password, call sign at API key
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Hindi tinatanggap ng Club Log ang QSO kay {0}: {1}. Patuloy na ipinapadala ang iba
 Non connesso	Hindi nakakonekta
 Connessione a {0}:{1}...	Kumokonekta sa {0}:{1}...
+{0} non risponde	hindi sumasagot ang {0}
 Connesso a {0}:{1}	Nakakonekta sa {0}:{1}
 Connessione chiusa dal server	Isinara ng server ang koneksyon
+{0} non manda più niente da {1} minuti: mi ricollego	{1} minuto nang walang ipinapadala ang {0}: kumokonekta muli
 Errore: {0}	Error: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked ngayon | pse sked {FREQ} {MODE} now?\nSked sa 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTinatawag ka | calling you now {FREQ} {MODE}\nIkaw ang tumawag | ok, you call first\nMaghintay | QRX 5 min pse\nHindi kita naririnig | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nSalamat | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Pumili muna ng istasyon sa listahan ng mga user
@@ -4055,7 +4211,9 @@ avvio	pagsisimula
 servizio	serbisyo
 accordo ATU	tuning ng ATU
 menu impostazioni	menu ng mga setting
+spegnimento	pinapatay
 trama ACOM troppo lunga	masyadong mahaba ang ACOM frame
+cambio banda non riuscito{0}	hindi nagtagumpay ang pagpalit ng banda{0}
 riavvio del watchdog	restart ng watchdog
 corrente dei finali troppo alta	masyadong mataas ang kuryente ng mga final
 temperatura troppo alta (si azzera raffreddandosi)	masyadong mataas ang temperatura (nawawala kapag lumamig)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	sobrang drive sa input
 temperatura eccessiva	sobrang temperatura
 avviso sconosciuto '{0}'	hindi kilalang babala '{0}'
 allarme sconosciuto '{0}'	hindi kilalang alarma '{0}'
-livello di potenza: L, M o H	antas ng lakas: L, M o H
-l'Expert non è passato al livello {0}	hindi lumipat ang Expert sa antas na {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	walang utos ang SPE Expert para burahin ang mga alarma
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: hindi sumasagot ang Expert (naka-off, maling port o cable, bukas ang KTerm?)
 RX somma di controllo errata, scartato	RX maling checksum, itinapon
 nessun ACK per il tasto 0x{0}	walang ACK para sa key 0x{0}
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: hindi na sumasagot ang Expert ({1} kahilingang walang sagot)
 banda non gestita dall'Expert: {0}	bandang hindi sakop ng Expert: {0}
+cambio banda superato da un altro comando	naunahan ng ibang utos ang pagpalit ng banda
+cambio banda fermato dalla trasmissione	pinahinto ng pagpapadala ang pagpalit ng banda
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	hindi lumipat ang Expert sa {0} m (baka hindi naka-enable ang banda o kontrolado ito ng CAT). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	hindi lumipat ang Expert sa {0} m (baka hindi naka-enable ang banda o kontrolado ng CAT)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	hindi kumpirmado ang utos na ito sa Taurus 1.0K: gamitin ang panel ng amplifier
+solo in ricezione	habang tumatanggap lang
+TUNE solo in STBY	TUNE sa STBY lang
+l'Expert non risponde: comando non mandato	hindi sumasagot ang Expert: hindi ipinadala ang utos
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Hindi ito uulitin: tingnan ang display nito
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	natanggap ng Expert ang key pero hindi nagbago ang status
+l'Expert non ha confermato il tasto	hindi kinumpirma ng Expert ang key
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: hindi kinumpirma ng Expert ang key. Hindi ito uulitin: tingnan ang display nito
+livello di potenza: L, M o H	antas ng lakas: L, M o H
+l'Expert non è passato al livello {0}	hindi lumipat ang Expert sa antas na {0}
+Luce del display: l'Expert non ha confermato il tasto	Ilaw ng display: hindi kinumpirma ng Expert ang key
+serve il cavo USB: per rete non si può accendere	kailangan ang USB cable: hindi ito mabubuksan sa pamamagitan ng network
+il Taurus 1.0K non si accende dal programma	hindi mabubuksan mula sa programa ang Taurus 1.0K
+la porta è usata anche da un'altra funzione del programma	ginagamit din ng ibang function ng programa ang port
+accensione già in corso	kasalukuyan nang ino-on
+l'Expert risponde già: è acceso	sumasagot na ang Expert: naka-on ito
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	pag-on: DTR taas, baba, RTS taas nang {0} ms, DTR taas habang RTS baba
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	naipadala ang pulse, pero hindi sumasagot ang Expert: tingnan kung naka-on na ito. Hindi ito kusang uulitin
 {0}: apertura	{0}: binubuksan
 {0}: lettura parametri	{0}: binabasa ang mga parameter
 {0}: attivazione ricezione	{0}: ina-activate ang pagtanggap
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	nakakonekta sa {0} sa {1}
 {0}: scopio in rete non ancora disponibile	{0}: hindi pa available ang scope sa network
 scopio di {0} (CI-V {1}h) sul flusso di rete	scope ng {0} (CI-V {1}h) sa network stream
 collegamento perso (nessuna risposta da {0} da {1} s)	nawala ang koneksyon (walang sagot mula sa {0} nang {1} s)
-{0} non risponde	hindi sumasagot ang {0}
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; susubukan muli maya-maya
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: hindi nakakonekta, {0} byte ang itinapon
 solo ricezione	pagtanggap lang
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	sa radyo, dapat naka-o
 sulla radio lo spettro dev'essere acceso	sa radyo, dapat naka-on ang spectrum
 ; servono 115200 baud)	; kailangan ng 115200 baud)
 scegli DTR o RTS per il CW	piliin ang DTR o RTS para sa CW
+{0} non è aperta	hindi nakabukas ang {0}
 questa radio o questa versione di Hamlib non inviano CW via CAT	hindi nagpapadala ng CW sa CAT ang radyong ito o ang bersyong ito ng Hamlib
 scegli DTR o RTS per l'FSK	piliin ang DTR o RTS para sa FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	hindi suportado ng port na ito ang 1.5 stop bit: 2 stop bit ang ginagamit
+{0} non esiste: numero di porta sbagliato o cavo scollegato	wala ang {0}: maling numero ng port o nakatanggal ang cable
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: hindi tinatanggap ng adapter ang {1} baud sa 5 bit ({2}). Gamitin ang FSK sa DTR/RTS o isang FTDI adapter
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	ginagamit na ng ibang programa ang {0} o walang pahintulot (dialout group sa Linux)
 {0}: apertura non riuscita	{0}: hindi nabuksan
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	kailangan ng port para sa PTT sa DTR/RTS
 per il PTT via CAT serve la radio	kailangan ang radyo para sa PTT sa CAT
 PTT su {0} di {1}	PTT sa {0} ng {1}
 radio non collegata	hindi nakakonekta ang radyo
-{0} non è aperta	hindi nakabukas ang {0}
 la radio non ha risposto al comando	hindi sumagot ang radyo sa utos
+il programma non risponde e stava trasmettendo	hindi tumutugon ang programa at nagpapadala ito noon
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	nag-crash ang programa o sapilitang isinara habang nagpapadala
+il programma risponde di nuovo	tumutugon na muli ang programa
+{0}: ricezione	{0}: balik sa pagtanggap
+{0}: rinuncio	{0}: hindi na susubukan
+la radio non risponde	hindi sumasagot ang radyo
 WinKeyer {0} su {1}	WinKeyer {0} sa {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	Hindi sumasagot ang WinKeyer sa {0} (suriin ang port, cable at power; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	Hindi sumagot ang WinKeyer sa {0} sa pagbukas (host open)
 WinKeyer non pronto	hindi handa ang WinKeyer
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: tinanggihan ang pahintulot. Sa Linux, idagdag ang user sa dialout group (sudo usermod -aG dialout $USER) at mag-login muli; o ginagamit ng ibang programa ang port
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	ginagamit na ng ibang programa ang {0} (ibang logger, Omni-Rig, WSJT-X, fldigi…): isara ito o ipaubaya ang port sa YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	wala ang {0}: maling numero ng port o nakatanggal ang cable
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: hindi suportado ng adapter ang mga setting ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	hindi sumasagot ang {0} (maling address o port, naka-off ang device o hindi aktibo ang TCP port)
 {0}: collegamento chiuso dall'altra parte	{0}: isinara ng kabilang panig ang koneksyon
@@ -4408,6 +4590,7 @@ porta non indicata	hindi nakasaad ang port
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	nakabukas na ang {0} sa {1} para sa ibang function ng YA-CONTEST: para magamit din dito, dapat pareho ang mga setting (ngayon {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: walang mga linyang DTR/RTS ang port na ito (koneksyon sa network)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: gamit na ang linyang {1} para sa {2}, hindi na puwede para sa {3}
+porta caduta	naputol ang port
 {0}: scrittura non riuscita ({1})	{0}: hindi nagtagumpay ang pagsulat ({1})
 {0}: lettura non riuscita ({1})	{0}: hindi nagtagumpay ang pagbasa ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	sa pinagsasaluhang port, dapat RIG o NONE ang PTT ng Hamlib: ang YA-CONTEST ang nagkokontrol sa DTR at RTS
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: hindi naisagawa ang «{0}» (R
 rigctld: frequenza non leggibile	rigctld: hindi mabasa ang frequency
 nessuna risposta	walang sagot
 il controllore non accetta la velocità: rampa non usata	hindi tumatanggap ng utos sa bilis ang controller: hindi ginamit ang rampa
+{0}: porta persa	{0}: nawala ang port
 il controllore GS-232 non risponde	hindi sumasagot ang GS-232 controller
 risposta GS-232 non valida: {0}	hindi valid ang sagot ng GS-232: {0}
 il controllore SPID non risponde	hindi sumasagot ang SPID controller
 il controllore EasyComm non risponde	hindi sumasagot ang EasyComm controller
 risposta EasyComm non valida: {0}	hindi valid ang sagot ng EasyComm: {0}
+EasyComm I non ha il comando di STOP	walang utos na STOP ang EasyComm I
 il controllore Prosistel segnala un errore{0}	nag-uulat ng error ang Prosistel controller{0}
  (codice {0})	 (code {0})
 Prosistel su {0}	Prosistel sa {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	hindi sumasagot ang rotctld sa {0}:{1}
 rotctld ha chiuso il collegamento	isinara ng rotctld ang koneksyon
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	abala ang UDP port {0}: hindi mababasa ang posisyon ng rotator ({1})
 invio UDP al programma dei rotori non riuscito: {0}	hindi nagtagumpay ang UDP na pagpapadala sa programa ng rotator: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: hindi lumabas ang utos sa loob ng 2 segundo
 RX nessuna risposta in {0} ms	RX walang sagot sa loob ng {0} ms
 RX (senza terminatore) {0}	RX (walang terminator) {0}
 RX incompleta	RX hindi kumpleto
 {0}° è fuori dalla corsa	lampas sa saklaw ng ikot ang {0}°
 {0}° è dentro un settore vietato{1}	nasa loob ng bawal na sektor ang {0}°{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	para makarating sa {0}°, kailangang dumaan ang antenna sa bawal na sektor{1}
+STOP non arrivato: {0}	hindi nakarating ang STOP: {0}
+il controllore non risponde	hindi sumasagot ang controller
+gira ancora dopo lo STOP	umiikot pa rin pagkatapos ng STOP
 porta AUX 0…9	AUX port 0…9
 valore AUX 0…255	halaga ng AUX 0…255
 OTRSP comanda la radio 1 o la radio 2	kinokontrol ng OTRSP ang radyo 1 o radyo 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	klasikong TIFF lang (hindi BigTIFF)
 atteso float32	float32 ang inaasahan
 georeferenziazione assente	walang georeferencing
+immagine del terreno incompleta	hindi kumpleto ang larawan ng terrain
 compressione non gestita: {0}	hindi suportadong compression: {0}
 DEM: scarico {0}	DEM: dina-download ang {0}
 DEM pronto	Handa ang DEM
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} lugar ang hindi na-download, susubukan muli pagkalipas ng ilang minuto
+scaricamento interrotto	naputol ang pag-download
+la linea non risponde	hindi tumutugon ang koneksyon
+Sicuro? Cancella {0}	Sigurado? Burahin ang {0}
+Svuota ({0})	Linisin ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Inaalis sa disk ang na-download na Copernicus terrain. Kapag naka-on ang pag-download, muling dina-download ang mga lugar na kailangan.
 ON4KST: collegato	ON4KST: nakakonekta
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: nadiskonekta, susubukan muli sa loob ng {0} s
 Bande WARC	Mga WARC band
@@ -4563,6 +4759,7 @@ accesso rifiutato	tinanggihan ang access
 password errata	maling password
 ON4KST: accesso come {0}	ON4KST: nagla-login bilang {0}
 ON4KST: password errata	ON4KST: maling password
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	May nakabukas nang VHF module na may ganitong mga setting: iyon ang gamitin. Kung hindi mo ito makita, hanapin ito sa mga nakabukas na window o isara ito, saka subukan muli.
 YA-CONTEST non è avviato	Hindi bukas ang YA-CONTEST
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Gumagana ang VHF module kasama ang pangunahing programa: doon nito kinukuha ang log, ang banda at ang istasyong hinahanap mo. Buksan muna ang YA-CONTEST (na aktibo ang «Koneksyon ng VHF module» sa mga setting ng network), saka buksan muli ang module na ito.
 Sked (dalla chat ON4KST e a mano)	Mga sked (mula sa ON4KST chat at manu-mano)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	nakontak na sa bandang ito
 da collegare	kokontakin
  · quadrato nuovo	 · bagong grid square
 Quadrati nuovi in questa direzione ({0}): {1}	Mga bagong grid square sa direksyong ito ({0}): {1}
+Mappa tropo	Tropo map
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	May kulay na pagtataya ng tropo mula sa modelong GFS at paghahanap ng mga duct papunta sa mga kalapit na bansa, sa hiwalay na window
+Manca il locatore della stazione in YA-CONTEST	Kulang ang locator ng istasyon sa YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — kulang ang datos para maghanap ng mga duct
+Scaricamento dei dati tropo spento nelle impostazioni	Naka-off sa mga setting ang pag-download ng datos ng tropo
+Verifica annullata	Kinansela ang pagsusuri
+Verifica dei condotti non riuscita: {0}	Hindi nagtagumpay ang pagsusuri ng mga duct: {0}
+Verifica di nuovo	Suriin muli
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo map (pagtataya ng GFS)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Muling kinakalkula ang mga duct; hindi na muling dina-download ang datos na may bisa pa
+debole	mahina
+discreto	katamtaman
+buono	mabuti
+forte	malakas
+molto forte	napakalakas
+condotto probabile	malamang na duct
+condotto possibile	posibleng duct
+Cerco i condotti…	Naghahanap ng mga duct…
+Nessuna verifica dei condotti	Walang pagsusuri ng mga duct
+Gira a {0}°	Ipihit sa {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Sinuri ang mga duct nang {0} UTC, susunod na {1} oras · GFS ng {2} UTC ({3}) · antenna sa {4} m sa ibabaw ng dagat{5}
+ (suolo del modello)	 (lupa ayon sa modelo)
+ · senza climatologia ITU-R P.453	 · walang climatology ng ITU-R P.453
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Pagtataya sa mga cell ng grid na mga 100 km: sinasabi nito kung saan susubok, hindi nito ginagarantiyahan ang kontak.
 Calcola	Kalkulahin
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Mga meteor shower: {0}. Kinakalkula ang maximum mula sa solar longitude; ang mga oras at panig ng radiant ay sa pinasimpleng modelo (radiant sa ibabaw ng horizon, mas mabuti sa katamtamang taas at nasa gilid ng landas).
 Corrispondente:	Kausap na istasyon:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Buwan mula sa {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	mula sa {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler ng sarili kong echo {0} Hz
 con {0} {1} Hz	kay {0} {1} Hz
-Mostra	Ipakita
 ultimi QSO	mga huling QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Pagkatapos ng bawat QSO, lumalabas dito ang mas matataas na banda ng contest sa istasyong iyon.
 Invia in chat e crea gli sked	Ipadala sa chat at gumawa ng mga sked
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Susunod na direksiyon: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} sa chat o sa cluster, {1} pang kilala{2}
  · {0}° di rotazione	 · {0}° na pag-ikot
  · nessun rotore: gira a mano	 · walang rotator: ipihit nang mano-mano
-Gira a {0}°	Ipihit sa {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} kokontakin · {1} km
 nessuno adesso · {0} note	wala ngayon · {0} kilala
@@ -4776,7 +4995,10 @@ Puntamento	Pagtutok ng antenna
 Nel fascio	Nasa beam
 Multibanda	Maramihang banda
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Pati ang mga istasyon mula sa mga database ng locator (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	I-download ang mga tropo map ng Hepburn at F5LEN (bawat 6 na oras, gaya ng LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	I-download ang datos ng tropo: mga profile ng GFS at mga mapa ng Hepburn at F5LEN (hindi hihigit sa isang beses bawat 6 na oras)
+Pulsante «Mappa tropo» in alto nella finestra	Button na «Tropo map» sa itaas ng window
+Aprendo la mappa tropo cerca da solo i condotti	Kusang maghanap ng mga duct kapag binuksan ang tropo map
+vuoto = dal terreno scaricato o dal modello	walang laman = mula sa na-download na terrain o mula sa modelo
 Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Hilagang-Kanlurang Europa
 Hepburn Europa E	Hepburn Silangang Europa
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Pinakamalayong distansya (km)
 Strumenti VHF: previsione tropo	Mga VHF tool: pagtataya ng tropo
 Indice	Index
+Quota del terreno (m sul mare)	Taas ng lupa (m sa ibabaw ng dagat)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Gawa nina William Hepburn (dxinfocentre.com) at F5LEN (tropo.f5len.org) ang mga mapa; mula sa LIVETROPOVHF ni IC8TEM ang engine na bumabasa sa mga ito. Kung ituturo mo ang folder ng naka-install na LIVETROPOVHF at may mga bagong mapa roon, iyon ang gagamitin ng module nang walang dina-download.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	Ang «sarili (GFS)» ay ang sariling pagtataya ng LIVETROPOVHF, kinakalkula rito mula sa mga profile ng modelong GFS: kapag ito ang pinili, dina-download ng module mula sa NOMADS (NOAA) ang mga 1000 km sa paligid ng 4 na karakter mong grid square, sa bawat bagong run (4 na beses sa isang araw, mga isa't kalahating minuto).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	Ang «sarili (GFS)» ay ang sariling pagtataya ng LIVETROPOVHF, kinakalkula rito mula sa mga profile ng modelong GFS. Ginagamit din ito ng tropo map at ng paghahanap ng mga duct. Dina-download ng module mula sa NOMADS (NOAA) ang mga profile ng mga 1000 km sa paligid ng 4 na karakter mong grid square, sa bawat bagong run (4 na beses sa isang araw, mga isa't kalahating minuto).
 Strumenti VHF: multibanda	Mga VHF tool: maramihang banda
 Messaggio di QSY	Mensahe ng QSY
 Frequenze di QSY	Mga frequency ng QSY
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked sa loob ng (minuto)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	Sa mensahe: {freq} = frequency sa MHz, {call} = call sign, {band} = banda.
 Strumenti VHF: EME	Mga VHF tool: EME
 Elevazione minima Luna (°)	Pinakamababang elevation ng Buwan (°)
+probabile	malamang
+possibile	posible
+dati insufficienti	kulang ang datos
+mancano i profili del modello in quella zona	walang mga profile ng modelo sa lugar na iyon
+nessuno strato che faccia da condotto	walang layer na nagsisilbing duct
+il condotto si ferma troppo presto	masyadong maagang natatapos ang duct
+il condotto è troppo lontano dalla quota dell'antenna	masyadong malayo ang duct sa taas ng antenna
+il condotto copre solo una parte della tratta	bahagi lang ng path ang sakop ng duct
+antenna fuori dal condotto: il segnale entra a fatica	nasa labas ng duct ang antenna: nahihirapang pumasok ang signal
+il corrispondente resta fuori dal condotto	nasa labas ng duct ang kausap na istasyon
+vento, mare caldo o temporali possono romperlo	maaari itong masira ng hangin, mainit na dagat o mga bagyong may kulog
+strato sottile per questa banda	manipis ang layer para sa bandang ito
+strato stimato senza la climatologia ITU-R P.453	tinantiyang layer nang walang climatology ng ITU-R P.453
+dati insufficienti: {0}	kulang ang datos: {0}
+nessun condotto a {0} MHz: {1}	walang duct sa {0} MHz: {1}
+l'antenna è dentro	nasa loob ang antenna
+l'antenna è sotto di {0} m	nasa ibaba nang {0} m ang antenna
+l'antenna è sopra di {0} m	nasa itaas nang {0} m ang antenna
+condotto {0} fra {1} sul mare · {2} · {3}	duct: {0}, sa pagitan ng {1} sa ibabaw ng dagat · {2} · {3}
+Zona della stazione: {0}	Lugar ng istasyon: {0}
 risposta troppo grande	masyadong malaki ang tugon
 NOMADS: risposta {0}, attendo 30 s	NOMADS: tugon {0}, maghihintay ng 30 s
 NOMADS non risponde	Hindi tumutugon ang NOMADS
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	walang wastong profile ang natangg
 Previsione propria: interrotta	Sariling pagtataya: naputol
 Previsione propria non riuscita: {0}	Hindi nagtagumpay ang sariling pagtataya: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Sariling pagtataya: GFS ng {0} UTC mula sa {1}, {2} punto, kinalkula nang {3} UTC
+griglia salvata rovinata	sira ang naka-save na grid
 Indice tropo: nessun dato	Tropo index: walang data
 taratura assente	walang calibration
+{0} {1}: nessuna mappa in elenco	{0} {1}: walang mapa sa listahan
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} mapa ang nabasa
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo index: {0} mapa ang na-download noong {1} UTC
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo index: {0} mapa ang na-download nang {1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} ang pinanatili mula sa dati (hindi kumpleto ang pag-download)
 Indice tropo: nessuna mappa letta{0}	Tropo index: walang nabasang mapa{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo index: {0} mapa (na-download noong {1} UTC)
 Indice tropo salvato non leggibile: {0}	Hindi mabasa ang naka-save na tropo index: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo index: {0} mapa (na-download noong {1} UTC)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo index: {0} mapa mula sa LIVETROPOVHF (na-download noong {1} UTC)
 Italia	Italya
 Sardegna	Sardinia
@@ -4861,8 +5107,6 @@ Libia	Libya
 nessun dato	walang data
 normale	normal
 miglioramento	pagbuti
-forte	malakas
-molto forte	napakalakas
 condotto	duct
 cornice non trovata	hindi nakita ang frame
 estremi lat/lon della regione da inserire	ilalagay pa ang mga hangganang lat/lon ng rehiyon
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Isara ang panadapter
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Napalitan ang pinagmulan sa YA-CONTEST: binubuksan muli ang panadapter…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	Hindi sumasagot ang YA-CONTEST sa kahilingan para sa SDR (lumang bersyon ng pangunahing programa?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Nasa hiwalay na window ang panadapter (isara ito para maibalik dito).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Naputol ang koneksyon sa YA-CONTEST: pindutin ang «Buksan ang panadapter» para buksan itong muli rito
 Impostazioni del modulo VHF	Mga setting ng VHF module
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Lumalabas sa panadapter ang mga istasyong nagsusulat ng frequency; ang mga nakontak na ay inililipat sa band map. Naka-off: walang inililipat ang teksto ng chat.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, port 23000 (gaya ng NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Mga eroplano: ibang pinagmulan
 Chiave airplanes.live	Key ng airplanes.live
 Richiesta ogni (s)	Kahilingan bawat (s)
 Calcolo interno	Panloob na pagkalkula
+Terreno sul disco	Terrain sa disk
 Fattore k	k factor
 Corridoio (km)	Pasilyo (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Terrain: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Ilagay sa field (YA-CONTEST)
 Testo AS in chat	AS text sa chat
 Mostra in AirScout	Ipakita sa AirScout
 Scollega ON4KST	Idiskonekta ang ON4KST
+Collegamento con YA-CONTEST ripreso	Bumalik ang koneksyon sa YA-CONTEST
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	Nagsara na ang YA-CONTEST (o hindi sumasagot): magsasara ang VHF module.
 ON4KST: scollegato	ON4KST: nadiskonekta
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: ilagay ang call sign at password sa Mga setting
@@ -5150,3 +5397,4 @@ Anno	Taon
 Classe	Klase
 Stazione bonus	Bonus station
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	code ng ARI section, 3 karakter (hal. T01)

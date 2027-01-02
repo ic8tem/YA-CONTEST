@@ -4,6 +4,11 @@ Ampli: {0}	Versterker: {0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}: band is nie in die oop kompetisie nie (slegs waarskuwing)
 Ampli di nuovo in OPER ({0})	Versterker weer in OPER ({0})
 Trasmissione bloccata: {0}	Uitsending geblokkeer: {0}
+non conferma i {0}	bevestig nie {0} nie
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	Uitsending geblokkeer: die versterker is reeds besig om uit te saai en {0}
+l'amplificatore {0}	die versterker {0}
+Ampli in STBY: {0}, si trasmette con la sola radio	Versterker in STBY: {0}, daar word net met die radio uitgesaai
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	Versterker: dit was in OPER en antwoord nie, kontroleer band en STBY op die versterker
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	Uitsending geblokkeer: {0} en die versterker bevestig nie STBY nie
 Amplificatore non risponde: è acceso?	Versterker antwoord nie: is dit aan?
 Ampli: non risponde, è acceso?{0}	Versterker: antwoord nie, is dit aan?{0}
@@ -17,6 +22,7 @@ nessun amplificatore	geen versterker
 ACOM serie S (500S…2020S)	ACOM S-reeks (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL (netwerk)
 Ampli Italab: allarme {0}	Italab-versterker: alarm {0}
+Ampli Italab: {0}	Italab-versterker: {0}
 ROS	SWR
 potenza	drywing
 corrente	stroom
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE-versterker: {0}
 Ampli KPA500: {0}	KPA500-versterker: {0}
 Ampli KPA1500: {0}	KPA1500-versterker: {0}
 Ampli PowerGenius: {0}	PowerGenius-versterker: {0}
-Ampli: cambio banda non riuscito	Versterker: bandwisseling het misluk
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}: hoogstens {1} W uit die radio (die program stel nie die drywing nie)
 Frequenza non cambiata: {0}	Frekwensie nie verander nie: {0}
 . Correggi: Impostazioni › Radio › Tabella per banda	. Maak reg: Instellings › Radio › Tabel per band
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	Filter {0}: {1} Hz
 largo	breed
 stretto	smal
 Filtro {0} Hz	Filter {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	Uitsending gestop: die program het al 5 sekondes lank nie geantwoord nie
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	Afgeleë radio (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	afgeleë radio (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	Sterk wind: {0} km/h uit {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	Wind {0} km/h: antenna in lyn met die wind, {1}°
 TX vietato: {0}	TX verbied: {0}
 Multi-op: la postazione principale ora è {0} ({1})	Multi-op: die hoofposisie is nou {0} ({1})
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	Multi-op: die geheime woord van die netwerk is geskep. Die ander rekenaars vra om in te kom en word hier aanvaar
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	Multi-op: hierdie rekenaar is nou in die netwerk, geheime woord ontvang en gestoor
+ (ATTENZIONE, altro nominativo: {0})	 (LET OP, ander roepsein: {0})
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} meld aan met 'n ander sleutel as voorheen{1}: is dit dieselfde rekenaar, maar herinstalleer?
+, codice {0}	, kode {0}
+È lo stesso PC	Dit is dieselfde rekenaar
+Rifiuta	Weier
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} vra om in die netwerk te kom: wys daardie rekenaar die kode {1}?
+Accetta	Aanvaar
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	Gevra om in die netwerk te kom: kontroleer die kode {0} op die hoofposisie en druk Aanvaar
+Non collegato: {0}. Si continua a registrare qui	Nie gekoppel nie: {0}. Hier word steeds gelog
+Chiedi di nuovo	Vra weer
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	Twee hoofposisies: {0} het dit geword{1} terwyl hierdie een ontkoppel was
 un'altra	'n ander een
  alle {0}	 om {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	Klok gekontroleer met {0} om {1} UTC: afwyking {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	Waarskuwing: {0} (bediener {1}). Die QSO-tye sal verkeerd wees: sinkroniseer die rekenaar se klok.
 Orologio a posto: scarto {0} s ({1})	Klok in orde: afwyking {0} s ({1})
-Importa {0}	Voer {0} in
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	In die lêer: {0}, wat nie in hierdie logboek {1} nie.\n\nDit kom in as dié van 'n ander operateur, met sy eie duplikate, sy eie punte en sy eie EDI-lêer. Vul dan lokator en data aan in Operateurs van die groep.
-{0} QSO di {1}	{0} QSO's van {1}
-c'è	is
-ci sono	is
-Aggiungi e importa	Voeg by en voer in
 loc	lok
 Split: radio non collegata	Split: radio nie gekoppel nie
 Split: non durante la trasmissione	Split: nie tydens uitsending nie
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	Aanbeveling: {0}° · {1} om te werk
 Consiglio: {0}°	Aanbeveling: {0}°
 Rotore → {0}° (automatico)	Rotor → {0}° (outomaties)
 Direzione sconosciuta: serve il locatore	Rigting onbekend: die lokator is nodig
-Rotore fermo	Rotor gestop
-Rotori fermi	Rotors gestop
+STOP ai rotori…	STOP na die rotors…
+STOP al rotore…	STOP na die rotor…
+fermo	gestop
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP gestuur, maar dit sê nie waar dit is nie: kontroleer dat dit stilstaan
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP NIE AANGEKOM NIE ({0}). Ek probeer weer; as dit nog draai, sny die beheerder se krag af
+gira ancora dopo lo STOP, lo ripeto	draai nog ná die STOP, ek herhaal dit
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	DRAAI NOG ná drie STOP's: sny die beheerder se krag af
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP NOOIT AANGEKOM NIE ({0}): kyk na die antenna, en as dit draai, sny die beheerder se krag af
 In trasmissione: l'accordatore non si tocca	Besig om te stuur: die antennatuner kan nie verander word nie
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL-bediener 0.6.3: die instemming kan die uitsending 'n paar minute lank blokkeer (wie by die radio sit, het voorrang); werk die bediener by na 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY in FSK nie aktief nie (lyn of poort nie beskikbaar nie): kontroleer Instellings › Radio, of kies AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Kenwo
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	Icom oor die netwerk: die radio se IP-adres ontbreek (Instellings › Radio)
 Radio non collegata: {0} (ritento)	Radio nie gekoppel nie: {0} (probeer weer)
 WinKeyer pronto	WinKeyer gereed
+WinKeyer: {0} (ritento)	WinKeyer: {0} (probeer weer)
 lettera per lettera	letter vir letter
 Keyer CW: {0}	CW-keyer: {0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK: {0} (ek probeer weer by die volgende uitsending)
+non aperta: {0}	nie oopgemaak nie: {0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	Die CAT-poort is deur Hamlib oopgemaak: skakel die interne brug aan om DTR/RTS op dieselfde poort te gebruik.
+{0} (riprovo alla prossima trasmissione)	{0} (ek probeer weer by die volgende uitsending)
 Nessuna radio (Impostazioni › Radio)	Geen radio nie (Instellings › Radio)
 {0} · collegamento…	{0} · koppel tans…
 {0} · errore: {1}	{0} · fout: {1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	CW-keyer nie opgestel nie
 il keyer CW non è pronto (Impostazioni › Radio)	die CW-keyer is nie gereed nie (Instellings › Radio)
 In fonia i tasti F suonano i messaggi registrati	In fonie speel die F-sleutels die opgeneemde boodskappe
 Trasmissione: {0}	Uitsending: {0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	Boodskap nie uitgesaai nie: die PTT is nie gereed nie (Instellings › Radio)
+il PTT non è pronto	die PTT is nie gereed nie
 Messaggio non partito: la radio non è collegata	Boodskap nie uitgesaai nie: die radio is nie gekoppel nie
 il keyer CW non ha trasmesso	die CW-keyer het nie uitgesaai nie
 il keyer FSK non ha trasmesso	die FSK-keyer het nie uitgesaai nie
 RTTY in FSK non attivo	RTTY in FSK nie aktief nie
 libreria RTTY non trovata	RTTY-biblioteek nie gevind nie
+il PTT non è pronto (Impostazioni › Radio)	die PTT is nie gereed nie (Instellings › Radio)
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE: 'n uitsending is aan die gang, wag tot dit klaar is of stop dit met Esc
 TUNE: la radio remota ora non può trasmettere	TUNE: die afgeleë radio kan nie nou uitsaai nie
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE: 'n CW-keyer (DTR/RTS, WinKeyer, klank) of 'n radio wat via CAT gekoppel is, is nodig
 {0} in coda ({1})	{0} in die tou ({1})
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW-dekodeerder: {0} — nuwe
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW-dekodeerder nie beskikbaar nie: {0} (kontroleer die klankinset in Instellings › Radio)
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY ingestem: mark {0} Hz, space {1} Hz
 RTTY non disponibile: {0}	RTTY nie beskikbaar nie: {0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X: QSO van 'n ander rekenaar ({0}) ontvang en nie gelog nie. As jou WSJT-X daar loop, skakel «Van 'n ander rekenaar» aan in Instellings › Netwerk
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X nie gekoppel nie: UDP-poort {0} word reeds eksklusief deur 'n ander program gebruik (JTAlert, GridTracker, 'n ander logprogram of 'n kopie van YA-CONTEST wat nog oop is). Maak dit toe, of gebruik in WSJT-X en hier (Instellings › Netwerk) die multicast-adres 224.0.0.1, dan ontvang almal.
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log: e-pos, wagwoord, roepsein of API-sleutel ontbreek (Instellings › Netwerk)
 Registrato da {0}: {1}	Gelog deur {0}: {1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	Cluster nie gekoppel nie, nie gestuur ni
 Al cluster: {0}	Na die cluster: {0}
 Scrivi il nominativo da segnalare	Tik die roepsein wat jy wil spot
 Spot inviato: {0}	Spot gestuur: {0}
+{0} delle {1}	{0} om {1}
 Multi-op: regole «{0}»	Multi-op: reëls «{0}»
 Multi-op non avviato: {0}	Multi-op nie begin nie: {0}
 Automatica (dal contest e dalla categoria)	Outomaties (volgens die kompetisie en die kategorie)
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	die frekwensie is in die bakensegment
 la frequenza della radio col transverter è impossibile	die radio se frekwensie met die transverter is onmoontlik
 fermata dall'amplificatore	deur die versterker gestop
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW-sleutelbord: geen CW-keyer nie (Instellings › Radio)
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW-sleutelbord: die PTT is nie gereed nie (Instellings › Radio)
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook: API-sleutel geweier, versending gestop ({0})
 (dati ridotti: serve l'abbonamento XML di QRZ)	(beperkte data: QRZ se XML-intekening is nodig)
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log: geen QSO's om vir {0} te stuur nie, die roepsein van die logboek op Club Log. {1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	Geen QSO's om uit te voer nie
 Cartella per i file EDI (uno per banda)	Vouer vir die EDI-lêers (een per band)
 Scritti {0} file EDI{1} in {2}	{0} EDI-lêers{1} in {2} geskryf
  di {0} operatori	 van {0} operateurs
+; tenuti i tuoi: {0}	; joune behou: {0}
 Testo	Teks
 Esportazione non riuscita: {0}	Uitvoer het misluk: {0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	Geëiste telling ({0}): {1}   {2} QSO's, punte {3}, vermenigvuldigers {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	Diagnoselêer gestoor: {0}
 File di diagnosi non creato: {0}	Diagnoselêer nie geskep nie: {0}
 Salva {0}	Stoor {0}
 Salvato {0}	{0} gestoor
-Importa log Cabrillo, ADIF o EDI nel contest aperto	Voer 'n Cabrillo-, ADIF- of EDI-logboek in die oop kompetisie in
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	{0} QSO's ingevoer ({1} reeds daar)
- e {0} QTC ({1} già presenti)	 en {0} QTC's ({1} reeds daar)
- · {0} QTC lasciati fuori: questo contest non ne ha	 · {0} QTC's uitgelaat: hierdie kompetisie het nie QTC's nie
-Importazione non riuscita: {0}	Invoer het misluk: {0}
 Importa macro N1MM (.mc)	Voer N1MM-makro's in (.mc)
 Macro N1MM	N1MM-makro's
 Macro non lette: {0}	Makro's nie gelees nie: {0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	Herbereken
 Non riesco a calcolare le categorie di questo log.	Kan nie hierdie logboek se kategorieë bereken nie.
 Log	Logboek
-importazione di {0} QSO	invoer van {0} QSO's
+importazione di {0} QSO{1}	invoer van {0} QSO's{1}
+ e {0} QTC	 en {0} QTC's
 inserimento di {0}	byvoeging van {0}
 modifica di {0}	wysiging van {0}
 cancellazione di {0}	skrapping van {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	Buite die toegelate bande
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY: die versterker gaan op bystand en daar word daarsonder uitgesend (voor die PTT wag die program vir bevestiging). Nooit opdragte tydens uitsending nie.
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	Herstel OPER met terugkeer na 'n toegelate band (net as die program die STBY gestel het en sonder alarms)
 Avvisa quando la banda non è del contest aperto (solo avviso)	Waarsku wanneer die band nie van die oop kompetisie is nie (slegs waarskuwing)
+Pannello SPE Expert	SPE Expert-paneel
+Pannello con comandi e strumenti dell'Expert	Paneel met die Expert se knoppies en meters
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	Uit die kieslys Instellings › SPE Expert-paneel, of met regsklik op die versterker se status onderaan. Net vir die SPE Expert-versterkers.
 Rotore	Rotor
 Rotori d'antenna…	Antennarotors…
 Rotori	Rotors
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	Verbinding met VHF-module
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF (ON4KST-klets, aircraft scatter)
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	Net op hierdie rekenaar (127.0.0.1:12071). Die VHF-module begin net as hierdie blokkie gemerk is.
 Ricevi decodifiche e QSO	Ontvang dekoderings en QSO's
+Da un altro PC	Van 'n ander rekenaar
+Accetta anche WSJT-X che gira su un altro computer	Aanvaar ook WSJT-X wat op 'n ander rekenaar loop
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	Af: net die programme op hierdie rekenaar tel, en 'n ander posisie se QSO's kom nie twee keer in nie. Skakel dit aan as jou WSJT-X op 'n ander rekenaar as hierdie een is.
 Porta UDP	UDP-poort
 Indirizzo multicast	Multicast-adres
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	Opsioneel, bv. 224.0.0.1: dieselfde moet in WSJT-X gestel word (Instellings › Reporting › UDP Server). Nodig as JTAlert of GridTracker ook van WSJT-X ontvang.
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	Laai dit af en installeer dit 
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	Nooit tydens die kompetisie nie. Sonder hierdie merkie waarsku die program jou en vra wat om te doen.
 Questa installazione	Hierdie installasie
 Backup	Rugsteun
+Sfoglia…	Blaai…
+Cartella per le copie di sicurezza del log	Vouer vir die logboek se rugsteunkopieë
 Cartella di copia (anche cloud)	Kopievouer (ook wolk)
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	Bv. die vouer van OneDrive of Dropbox, of 'n geheuestokkie. Een kopie elke 10 QSO's en elke 10 minute, met datum en tyd in die naam: die laaste 5 van elke logboek bly.
 Senza cartella	Sonder vouer
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	Elke gelogde QSO gaan ook na QLog s
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	Net nuwe QSO's: regstellings en skrappings wat in YA-CONTEST gedoen is, bereik nie QLog nie. Vir die hele logboek: Lêer › Stuur hele logboek na QLog (slaan die QSO's oor wat reeds daar is).
 Metodo	Metode
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	Databasis: skryf direk in qlog.db (net byvoegings, nooit veranderinge aan QLog se rye nie). Met QLog oop verskyn die nuwe QSO's eers in sy tabel wanneer QLog dit weer lees (filterverandering of herbegin): QLog merk nie self op wat ander programme skryf nie. UDP: veiliger met QLog oop, QLog log hulle soos dié van WSJT-X.
-Sfoglia…	Blaai…
 qlog.db di QLog	QLog se qlog.db
 File qlog.db	Lêer qlog.db
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	Leeg = QLog se versteklêer (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).
@@ -1250,7 +1282,9 @@ Indirizzo della principale	Adres van die hoofposisie
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	Net vir sekondêres: IP of naam van die hoofrekenaar (bv. 192.168.1.10).
 Porta TCP	TCP-poort
 Parola segreta	Geheime woord
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	Dieselfde op al die posisies: wie dit nie ken nie, kan nie QSO's stuur nie.
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	Die hoofposisie skep dit self en gee dit aan die rekenaars wat jy aanvaar: jy hoef dit nie in te tik nie. Tik dit net met die hand in op rekenaars met 'n ouer weergawe. Wie dit nie ken nie, kan nie QSO's stuur nie.
+PC di fiducia	Vertroude rekenaars
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	Die rekenaars wat reeds in die netwerk gekom het: hulle word aan hul sleutel herken. «Verwyder» op die hoofposisie verander ook die woord: die ander vertroude rekenaars kry die nuwe een vanself.
  Per {0} con la categoria «{1}»: {2}.	 Vir {0} met die kategorie «{1}»: {2}.
 Regole di trasmissione	Uitsaaireëls
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	Outomaties = volgens die reëls van die oop kompetisie en die kategorie (multi-single, multi-two, multi-multi).{0} Die ander keuses dwing 'n stel reëls af.
@@ -1518,13 +1552,11 @@ Togli la versione S&P	Verwyder die S&P-weergawe
 In S&P il tasto torna a mandare il messaggio di RUN	In S&P stuur die sleutel weer die RUN-boodskap
 Sì (Invio)	Ja (Enter)
 No (Esc)	Nee (Esc)
-Importa un file EDI	Voer 'n EDI-lêer in
-contest senza nome	kompetisie sonder naam
-QSO nuovi: {0}   Già nel log: {1}	Nuwe QSO's: {0}   Reeds in die logboek: {1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	Reeds in die logboek = dieselfde stasie, dieselfde band, binne {0} minute. Dié in die logboek verander nie.{1}
- Righe ERROR lasciate fuori: {0}.	 ERROR-reëls uitgelaat: {0}.
-Unisci {0} QSO	Voeg {0} QSO's saam
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	{0} QSO's uit {1} ingevoer. «Ontdoen laaste wysiging» verwyder almal saam
+File EDI cambiato a mano	EDI-lêer met die hand verander
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	Hierdie lêer is verander nadat YA-CONTEST dit geskryf het:
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	«Hou myne»: dit bly soos dit is, selfs as jy later die logboek regmaak. «Herskryf»: dit word weer uit die logboek gemaak, en die regstellings wat met die hand in die lêer gemaak is, gaan verlore.
+Tieni il mio	Hou myne
+Riscrivi	Herskryf
 Log EDI per l'invio	EDI-logboeke vir indiening
 Cambia cartella…	Verander vouer…
 Cartella per i log EDI (uno per banda)	Vouer vir die EDI-logboeke (een per band)
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	Meldings (klik = kies die QSO in 
 Log EDI per l'invio — {0}	EDI-logboeke vir indiening — {0}
 Nessun QSO nel log: non c'è niente da inviare.	Geen QSO's in die logboek nie: daar is niks om in te dien nie.
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	{0} EDI-lêers van {1} operateurs geskryf, elk met sy eie roepsein, en 'n verslag vir elkeen: elkeen stuur sy eie. 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	{0} EDI-lêers geskryf ({1}) en die verslag {2}. 
+Scritti {0} file EDI{1} e il rapporto {2}. 	{0} EDI-lêers{1} en die verslag {2} geskryf. 
 Nessun problema trovato: pronti per l'invio.	Geen probleme gevind nie: gereed vir indiening.
 {0} errori e {1} avvisi da guardare prima dell'invio.	{0} foute en {1} waarskuwings om voor indiening na te gaan.
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\nJoune behou, met die hand verander: {0}. Die kontrole is op die logboek, nie op daardie lêers nie. «Kontroleer weer en herskryf» vra weer.
 Scrittura in {0} non riuscita: {1}	Skryf in {0} het misluk: {1}
 File di:	Lêers van:
 , 1 errore	, 1 fout
@@ -1569,6 +1602,9 @@ Entro il	Sperdatum
 {0} — {1} errori, {2} avvisi	{0} — {1} foute, {2} waarskuwings
 Tutte le bande	Alle bande
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	Klik: kies die QSO in die logboek (dubbelklik in die logboek om dit te wysig)
+Errore imprevisto	Onverwagte fout
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	Onverwagte fout: die uitsending is gestop, die program gaan voort.\n\n{0}\n\nDie besonderhede is in die foutelog: Hulp › Maak die diagnosevouer oop.
+Errore imprevisto: {0}	Onverwagte fout: {0}
 Operatori, ognuno col suo nominativo — {0}	Operateurs, elk met sy eie roepsein — {0}
 Prima di cominciare in gruppo:\n{0}	Voor julle as groep begin:\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	Elke operateur het sy eie duplikate, sy eie punte en sy eie EDI-lêer. Wat jy by Lokator en Watt leeg laat, is soos vir die eienaar van die logboek.{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	Waar word ek gehoor (RBN)
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	Die cluster is nie verbind nie: kies 'n nodus met RBN-spots in Instellings › Netwerk.
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	Geen skimmer het jou die afgelope 15 minute gehoor nie. Roep CQ in CW of RTTY en kontroleer dat die nodus die RBN-spots stuur.
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	Skimmers wat jou die afgelope 15 minute gehoor het en die mediaan seinsterkte; die stawe is die laaste 3 uur. 'n Skimmer herhaal dieselfde spot net omtrent elke 10 minute.
+Importa nel log aperto	Voer in die oop logboek in
+Nominativo: {0}	Roepsein: {0}
+non scritto nel file	nie in die lêer geskryf nie
+Date: {0}	Datums: {0}
+QSO nuovi: {0}   Già nel log: {1}	Nuwe QSO's: {0}   Reeds in die logboek: {1}
+QTC nuovi: {0}   Già nel log: {1}	Nuwe QTC's: {0}   Reeds in die logboek: {1}
+Righe ERROR lasciate fuori: {0}.	ERROR-reëls uitgelaat: {0}.
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	Dit kom in {0}. Eers word 'n kopie van die logboek langs die oorspronklike gemaak; daarna verwyder «Ontdoen laaste wysiging» almal saam.
+Importa {0} QSO e {1} QTC	Voer {0} QSO's en {1} QTC's in
+Importa {0} QSO	Voer {0} QSO's in
+Importa log Cabrillo, ADIF o EDI nel contest aperto	Voer 'n Cabrillo-, ADIF- of EDI-logboek in die oop kompetisie in
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	{0} QSO's{1} ingevoer. «Ontdoen laaste wysiging» verwyder almal saam{2}
+; copia del log di prima: {0}	; kopie van die vorige logboek: {0}
+Importazione non riuscita: {0}	Invoer het misluk: {0}
 QSO incompleto — {0}	Onvolledige QSO — {0}
 Salvalo lo stesso (S)	Stoor dit tog (S)
 Non salvarlo (N)	Moenie dit stoor nie (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	Daar is {0} boodskappe om na te gaan.
 Non chiedermelo più	Moenie my weer vra nie
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	Hierdie logboek het geen rugsteunkopie nie: kies 'n vouer op 'n geheuestokkie, in die netwerk of in die wolk
 Scegli la cartella…	Kies die vouer…
-Cartella per le copie di sicurezza del log	Vouer vir die logboek se rugsteunkopieë
 Copie di sicurezza del log in {0}	Rugsteunkopieë van die logboek in {0}
 paese sconosciuto	onbekende land
 {0} è di… (ora: {1})	{0} is van… (nou: {1})
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	{0} werk nou: {1} QSO's, {2} punte{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	In hierdie logboek is daar net een roepsein: die operateurs word in Data en kategorie van hierdie kompetisie geskryf
 Nominativo non corretto nei QSO già fatti: {0}	Roepsein nie reggemaak in QSO's wat reeds gemaak is nie: {0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} is reeds 'n operateur van die groep: die eienaar van hierdie logboek bly {1}. Gebruik Operateur om hom te laat werk
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	Roepsein op 'n ander posisie reggestel: {0}. Dit geld ook hier
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	QSO's van {0}, wat nie in hierdie logboek {1} nie: hulle bly syne. Vul lokator en data aan in Operateurs van die groep
 è dichiarato	verklaar is
 sono dichiarati	verklaar is
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT nie losgelaat nie: kontroleer die rad
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	Die program het gevra om na ontvangs terug te gaan maar het geen bevestiging gekry nie, en probeer elke sekonde weer. Esc probeer dadelik weer
 lettura|{0}	lees|{0}
 Log già aperto	Logboek reeds oop
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	Die logboek {0} is reeds oop in 'n ander kopie van YA-CONTEST, op hierdie rekenaar of op 'n ander in die netwerk.\n\nHier maak dit net-lees oop: jy kan dit bekyk en uitvoer, maar nie QSO's log, wysig of skrap nie. So word volgnommers nie herhaal nie en gaan niks verlore nie.\n\nOm hiervandaan te skryf, maak die ander kopie toe en druk «Lees die logboek weer» in die rooi strook bo.
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	Die logboek {0} is reeds oop in 'n ander kopie van YA-CONTEST, op hierdie rekenaar of op 'n ander in die netwerk.\n\nHier maak dit net-lees oop: jy kan dit bekyk en uitvoer, maar nie QSO's log, wysig of skrap nie. So word volgnommers nie herhaal nie en gaan niks verlore nie.\n\nOm hiervandaan te skryf, maak die ander kopie toe en druk «Lees die logboek weer» in die rooi strook bo.\n\nOok die instellings wat hiervandaan verander word, word nie gestoor nie.
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	NET LEES: hierdie logboek is in 'n ander kopie van YA-CONTEST oop, hiervandaan kan nie gelog of gewysig word nie
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	NET LEES — hierdie logboek is in 'n ander kopie van YA-CONTEST oop: hier word niks gelog of gewysig nie
 Rileggi il log	Lees die logboek weer
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	Frekwensie verander: outomatiese CQ ge
 Nessuna frequenza di CQ: la memorizza F1	Geen CQ-frekwensie nie: F1 onthou dit
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ QSO met {0} volledig maar nie gelog nie: log dit, of herhaal die opdrag om dit te laat vaar
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ Outomatiese CQ naby die roepfrekwensie {0}: skuif sodra jy kan
+Pannello SPE Expert…	SPE Expert-paneel…
 In attesa:	Waglys:
 Clic: nel campo adesso · tasto destro: via dall'attesa	Klik: nou in die veld · regsklik: uit die waglys
 Scrivi il nominativo da mettere in attesa, poi Alt+A	Tik die roepsein wat moet wag, dan Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	Logboek van 'n ander datum
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	Die oop logboek is {0}: {1} QSO's, die laaste op {2}.{3}\n\nAs dit nou 'n ander kompetisie is, maak 'n nuwe logboek oop met Lêer › Nuwe kompetisie: anders verskyn die stasies van destyds as duplikate en gaan die nommers voort.
  Una tappa nuova di {0} {1}.	 'n Nuwe rondte van {0} {1}.
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\nDit kan afgeskakel word in die venster «Data en kategorie van hierdie kompetisie», item «Kompetisies in rondtes».
+⚠ Impostazioni non salvate: {0}	⚠ Instellings nie gestoor nie: {0}
+Impostazioni non lette	Instellings nie gelees nie
+Nessun log aperto: riaprilo da File › Apri log	Geen logboek oop nie: maak dit weer oop by Lêer › Maak logboek oop
+Il log di prima è tornato	Die vorige logboek is terug
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	Die logboek wat nie gevind kon word nie, is nou daar:\n{0}\n\nAs jy dit nie nou oopmaak nie, bly dit daar: Lêer › Maak logboek oop.
+Apri quel log	Maak daardie logboek oop
+Log non trovato	Logboek nie gevind nie
+Il log dell'ultima volta non si trova:	Die logboek van die vorige keer kan nie gevind word nie:
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	Dalk is die geheuestokkie, die netwerkskyf of die wolk nog nie gereed nie. Solank jy nie kies nie, word geen logboek oopgemaak nie, en hierdie een word nie vergeet nie.
+Ancora non si trova.	Nog steeds nie gevind nie.
+Riprova	Probeer weer
+Scegli il log	Kies die logboek
+Comincia un log nuovo	Begin 'n nuwe logboek
+Chiudere YA-CONTEST?	YA-CONTEST toemaak?
+Chiudi (C)	Maak toe (C)
+Resta (R)	Bly (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	Versteek die bande wat hierdie posisie nie gebruik nie: {0} — verander
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF-module vanself in VHF-kompetisies: {0} — verander
+Aggiungila	Voeg dit by
 Nascondi	Versteek
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	Minute sonder QSO: tussen twee QSO's geld die pouse net as dit die minimum duur van die reëls bereik. Ctrl+O: aktiwiteitsure
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	Reël van jou kategorie: van wanneer af jy van band kan wissel, en wisselings wat reeds in hierdie klokuur gedoen is. Ctrl+O: besonderhede
@@ -1926,7 +1995,8 @@ Molt./Bonus	Verm./Bonus
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	Ontvangsfilter van die radio. Klik of Ctrl+Shift+F: smal / breed (breedtes in Instellings › Radio, keyer en klank)
 Riduzione del rumore in SSB	Geraasvermindering in SSB
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	Om die skoongemaakte klank te hoor, luister met die KOPTELEFOON of LUIDSPREKERS WAT AAN DIE REKENAAR GEKOPPEL IS (die uitset wat in Instellings › Radio, keyer en klank › Klank gekies is), nie met die radio se klankuitset nie: die radio se luidspreker en koptelefoonsok gee steeds die oorspronklike klank, met al die geraas.\n\nDraai die radio se volume af (of trek die koptelefoon uit die radio) om nie albei klanke saam te hoor nie, 'n paar tientalle millisekondes uitmekaar.\n\nDie netwerk werk net in SSB, AM en FM; in CW, RTTY en digitale modusse gaan die klank onveranderd deur. Met baie swak seine (onder omtrent 5 dB sein-tot-ruisverhouding) verwyder dit ook 'n deel van die stem: verlaag die menging of skakel dit af (Ctrl+Shift+N).
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	Klik: OPER/STBY · Ctrl+klik: herstel alarms
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	Klik: OPER/STBY · Ctrl+klik: herstel alarms{0}
+ · tasto destro: pannello	 · regsklik: paneel
 {0}: tolti i nominativi in attesa	{0}: wagtende roepseine verwyder
 Verifica del regolamento	Reëlkontrole
 Verifica non riuscita: {0}	Kontrole het misluk: {0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	Hierdie kompetisie het nie vermenigvuldige
 {0}: nessuno ancora	{0}: nog geen
 {0}: {1} collegati	{0}: {1} gewerk
 Totale	Totaal
+Mostra	Wys
+Copia	Kopieer
+Togli	Verwyder
+Nessuno	Geen
 tutti	almal
 Postazione	Posisie
 Frequenza	Frekwensie
@@ -2087,6 +2161,7 @@ Passa nominativo	Gee roepsein aan
 Postazioni in rete	Posisies in die netwerk
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	Stuur die roepsein in die veld en die frekwensie na die gekose posisie: dit verskyn hier en in sy bandmap
 Invia	Stuur
+A:	Aan:
 Compare da sola quando arriva un messaggio	Verskyn vanself wanneer 'n boodskap aankom
 Multi-operatore spento (Impostazioni › Rete)	Multi-operateur af (Instellings › Netwerk)
 Nessun'altra postazione collegata	Geen ander posisie gekoppel nie
@@ -2106,6 +2181,7 @@ superate di {0}	oorskry met {0}
 senza pause finiscono alle {0} UTC	sonder pouses is hulle op om {0} UTC
 bastano fino alla fine	genoeg tot die einde
 Pausa in corso	Huidige pouse
+oltre le {0} pause ammesse	bo die {0} toegelate pouses
 già valida	reeds geldig
 valida alle {0} UTC	geldig om {0} UTC
 Pause valide	Geldige pouses
@@ -2425,7 +2501,6 @@ Barre	Stawe
 Cumulato	Kumulatief
 Confronta con	Vergelyk met
 Altro file…	Ander lêer…
-Togli	Verwyder
 Obiettivo	Doelwit
 Per banda	Per band
 Per modo	Per modus
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	Het die antenna na daardie kant toe bewee
 Bene: il rotore è a posto.	Goed: die rotor is in orde.
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	Die draairigting is omgeruil: kontroleer die motor se drade of die beheerder se instelling en doen dan die toets oor. Moet dit tot dan nie vanaf die rekenaar beheer nie: dit kan in die verbode sektore ingaan.
 STOP	STOP
+Rotore fermo	Rotor gestop
 YA-ROT su questo PC (UDP)	YA-ROT op hierdie rekenaar (UDP)
 YA-ROT server in rete (rotctld)	YA-ROT-bediener op die netwerk (rotctld)
 Stazione remota (IP-TRX-CTRL)	Afgeleë stasie (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM-formaat (UDP)
 di serie	verstek
 rosso	rooi
+arancio	oranje
 giallo	geel
 verde	groen
+celeste	ligblou
+blu	blou
 viola	pers
+rosa	pienk
 solo se fuori dal fascio	slegs buite die bundel
 Rotori d'antenna	Antennarotors
 Opzioni	Opsies
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ: {0} van {1}…
 {0} rifiutati ({1})	{0} geweier ({1})
 fermato: {0}, {1} non inviati	gestop: {0}, {1} nie gestuur nie
 blu notte	nagblou
+\n\nIl file rovinato è stato messo da parte: {0}	\n\nDie beskadigde lêer is opsy gesit: {0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	Die instellingslêer is beskadig en kan nie gelees word nie. Die instellings van die laaste suksesvolle begin is teruggesit: as jy daarna iets verander het, gaan dit weer na. Die logboeke is nie aangeraak nie.{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	Die instellingslêer is beskadig en kan nie gelees word nie: die program begin weer met die verstekinstellings. Die logboeke is nie aangeraak nie: maak hulle weer oop by Lêer › Maak logboek oop.{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	'n Ander program (antivirus, wolkkopie) hou die instellingslêer besig: dit is nie gelees nie en nie aangeraak nie. Vir eers word die instellings van die laaste suksesvolle begin gebruik, en wat jy verander, word nie gestoor nie. Maak YA-CONTEST toe en maak dit netnou weer oop.
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	'n Ander program (antivirus, wolkkopie) hou die instellingslêer besig: dit is nie gelees nie en nie aangeraak nie. Vir eers word die verstekinstellings gebruik, en wat jy verander, word nie gestoor nie. Maak YA-CONTEST toe en maak dit netnou weer oop.
 Scambio	Uitruiling
 Mio call	My call
 Suo call	Sy call
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	Alles in orde: jy kan begin.
 Resta una cosa da controllare.	Daar is nog een ding om na te gaan.
 Restano {0} cose da controllare.	Daar is nog {0} dinge om na te gaan.
 Vai al passo	Gaan na die stap
+ (saltato)	 (oorgeslaan)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	Dieselfde items kan jy enige tyd in die kieslys Instellings verander. Hierdie gids maak weer oop by Hulp › Nuwe opsies van hierdie weergawe.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	Jy kan werk al is daar nog iets oor: hierdie instellings kan jy enige tyd in die kieslys Instellings verander, en hierdie gids maak weer oop by Hulp › Begeleide kontrole van die instellings.
 Per cominciare: File › Nuovo contest.	Om te begin: Lêer › Nuwe kompetisie.
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU-instemming: ná die knoppie wag die Expert vir die radio se draaggolf
+Cambia	Verander
+Passa all'antenna successiva della banda	Skakel oor na die volgende antenna van die band
+Ingresso	Inset
+Passa all'altro ingresso (1 o 2)	Skakel oor na die ander inset (1 of 2)
+Bassa	Laag
+Media	Medium
+Alta	Hoog
+Luce del display	Skermlig
+Accesa	Aan
+Spenta	Af
+Potenza d'uscita	Uitsetdrywing
+ROS d'antenna	Antenna-SWR
+ROS prima dell'ATU	SWR voor die ATU
+Tensione	Spanning
+Corrente	Stroom
+Dissipatore sopra	Koelplaat bo
+Dissipatore sotto	Koelplaat onder
+Combinatore	Kombineerder
+Accendi…	Skakel aan…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	Aanskakeling vanaf die rekenaar met die USB-kabel: nog nooit op 'n regte versterker getoets nie
+Spegni…	Skakel af…
+Spegne l'amplificatore (chiede conferma)	Skakel die versterker af (vra bevestiging)
+Spegnere l'Expert?	Die Expert afskakel?
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	Die versterker skakel af. Om dit weer aan te skakel, het jy sy eie skakelaar nodig, of «Skakel aan…» met die USB-kabel (nog nooit op 'n regte versterker getoets nie).
+Spegni	Skakel af
+{0}: annullato	{0}: gekanselleer
+{0}: fatto	{0}: klaar
+Accendere l'Expert dal PC?	Die Expert vanaf die rekenaar aanskakel?
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	Ons het die aanskakeling vanaf die rekenaar nog nooit op 'n regte versterker getoets nie: die volgorde kom uit die aantekeninge van 'n radioamateur (M9XDT), wat dit op 'n 2K-FA sien werk het.\n\n• Net met die USB-kabel tussen rekenaar en versterker: nie oor die netwerk nie, nie met RS-232 nie.\n• Nie met die ou Expert 1K-FA nie (sy OFF-knoppie kan ophou reageer) en nie met die Taurus 1.0K nie.\n• Kontroleer dat {0} die versterker se poort is: op 'n radio se poort kan dieselfde puls die radio laat uitsaai.\n• Die puls word net een keer gestuur. As die versterker nie antwoord nie, kyk of dit aangeskakel het voordat jy weer probeer.
+Accensione	Aanskakeling
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · sonder ATU
+amplificatore non collegato	versterker nie gekoppel nie
+amplificatore non avviato	versterker nie begin nie
+è già acceso	dit is reeds aan
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	Maak die VHF-module (ON4KST-klets, vliegtuie) vanself oop in kompetisies wat een van hierdie bande van 50 MHz af op gebruik
 Va bene	Goed so
 Bande di questa postazione	Bande van hierdie posisie
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	die afgelaaide lêer stem nie ooreen
 Estraggo il pacchetto…	Pak die pakket uit…
 nel pacchetto manca YA-CONTEST.app	YA-CONTEST.app ontbreek in die pakket
 un'altra installazione è in corso	'n ander installasie is aan die gang
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	die vorige weergawe moet eers teruggesit word: maak die program toe en begin {0} in sy vouer
 nel pacchetto manca {0}	in die pakket ontbreek {0}
 nome non ammesso nel pacchetto: {0}	naam nie in die pakket toegelaat nie: {0}
 il percorso della cartella del programma è troppo lungo	die pad van die programvouer is te lank
 nella cartella è preparata un'altra versione	'n ander weergawe is in die vouer voorberei
 interrotto	onderbreek
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  NEE netwerk: {0}
 ESITO: aggiornamento riuscito	UITSLAG: opdatering geslaag
 ESITO: aggiornamento non riuscito (codice {0})	UITSLAG: opdatering het misluk (kode {0})
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	die installasie is halfpad onderbreek, die vorige weergawe is terug
 alcuni file sono della versione nuova e altri della vecchia	sommige lêers is van die nuwe weergawe en ander van die oue
 hai rimesso la versione di prima	jy het die vorige weergawe teruggesit
+la versione nuova non si è aperta, è tornata quella di prima	die nuwe weergawe het nie oopgemaak nie, die vorige een is terug
 il setup non è arrivato in fondo (codice {0})	die setup het nie klaargemaak nie (kode {0})
 errore {0} del gestore dei pacchetti	fout {0} van die pakketbestuurder
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	Maksimum bandwisselings{
  per trasmettitore	 per sender
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m: hoogstens {1} minute vanaf die eerste QSO, dan {2} minute pouse; ’n QSO op ’n ander band sluit die sessie
 Limiti provvisori: da confermare sul regolamento ufficiale	Voorlopige perke: moet teen die amptelike reëls bevestig word
-oltre le {0} pause ammesse	bo die {0} toegelate pouses
 troppo corta (meno di {0} minuti)	te kort (minder as {0} minute)
 inizio	begin
 prima del primo QSO	voor die eerste QSO
@@ -3131,10 +3253,13 @@ la riga	reël
 le righe	reëls
 con {0} restano {1} QTC su {2}	met {0} bly daar {1} van {2} QTC's oor
 una stazione non scritta	'n stasie wat nie ingevul is nie
-Ricevuta 1 riga{0}: salvarla o cancellarla?	1 reël ontvang{0}: moet dit gestoor of geskrap word?
-Ricevute {0} righe{1}: salvarle o cancellarle?	{0} reëls ontvang{1}: moet hulle gestoor of geskrap word?
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	1 van {0} reëls van {1} ontvang: moet dit gestoor of geskrap word?
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	{0} van {1} reëls van {2} ontvang: moet hulle gestoor of geskrap word?
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	1 reël van {0} ontvang: moet dit gestoor of geskrap word?
+Ricevute {0} righe da {1}: salvarle o cancellarle?	{0} reëls van {1} ontvang: moet hulle gestoor of geskrap word?
 \nNessuna riga è completa: non c'è niente da salvare.	\nGeen reël is volledig nie: daar is niks om te stoor nie.
-\nSalvando, rest{0} fuori: {1}.	\nNie saam gestoor nie ({0}): {1}.
+\nSalvando, resta fuori: {0}.	\nAs jy stoor, bly hierdie een uit: {0}.
+\nSalvando, restano fuori: {0}.	\nAs jy stoor, bly hierdie uit: {0}.
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\nOm hulle te stoor, skryf eers die stasie in die veld «Roepsein».
 mie eccezioni	my uitsonderings
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	gelog terwyl die reël uitsending verbied het: kontroleer die bandwisselings
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO tydens die verpligt
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	Enkeloperateur: {0} QSO's wat in dieselfde minuut tussen twee bande wissel, asof daar op twee bande gelyktydig uitgesend is (bv. {1}). 'n Enkeloperateur mag van band verander wanneer hy wil, maar een band op 'n slag.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	Twee bande afgewissel in dieselfde minuut: die enkeloperateur saai op een band op 'n slag uit
 Regola dei {0} minuti	Reël van {0} minute
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}: {1} QSO's op 'n ander band{2} voor die {3} minute om was (bv. {4}).
 {0}: cambio di banda{1} troppo presto	{0}: bandwisseling{1} te vroeg
  o di modo	 of moduswisseling
@@ -3223,6 +3349,9 @@ continente	kontinent
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	QSO's wat reeds gemaak is, het nog die vorige gestuurde uitruiling:\n\n{0}\n\nDie program het hulle nie verander nie. As jy regtig die vorige waarde uitgesaai het, is hulle so reg: die logboek moet sê wat jy gestuur het. As dit egter net in die program verkeerd was, maak hulle reg met dubbelklik op die QSO in die logboek, veld «Gestuurde uitruiling».
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	Spot nie gestuur nie: die laaste QSO ({0}) is nie van die laaste {1} minute nie. Tik die roepsein in die veld
 Spot non inviato: la frequenza del QSO con {0} non è nel log	Spot nie gestuur nie: die frekwensie van die QSO met {0} is nie in die logboek nie
+Stai trasmettendo: il messaggio si interrompe.	Jy is besig om uit te saai: die boodskap word afgebreek.
+Il QSO con {0} non è ancora nel log: si perde.	Die QSO met {0} is nog nie in die logboek nie: dit gaan verlore.
+La gara è in corso.	Die kompetisie is aan die gang.
 fermato con Esc prima di partire	met Esc gestop voor dit begin het
 la trasmissione non è partita	die uitsending het nie begin nie
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} nie gelog nie, die boodskap is nie uitgesaai nie: {1} — Ctrl+Enter log dit tog
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	die vouer antwoord nie
 La copia di sicurezza del log funziona di nuovo ({0})	Die rugsteunkopie van die logboek werk weer ({0})
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	Die rugsteunkopie van die logboek in {0} MISLUK: {1}. Die oop logboek is onaangeraak.
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	In die lêer: {0}, wat nie in hierdie logboek {1} nie. Dit kom in as dié van 'n ander operateur, met sy eie duplikate, sy eie punte en sy eie EDI-lêer. Vul dan lokator en data aan in Operateurs van die groep.
+{0} QSO di {1}	{0} QSO's van {1}
+c'è	is
+ci sono	is
+{0} QTC restano fuori: questo contest non ne ha.	{0} QTC's bly uit: hierdie kompetisie het nie QTC's nie.
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} reeds deur 'n ander kopie oopgemaak
 blocco non creato: {0}	slot nie geskep nie: {0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	ODX (CODXC) ontbreek: dit is {0} {1} {2
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	Verklaarde ODX {0} {1} {2} km, herbereken {3} {4} {5} km.
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR-reëls (0 punte, tyd en gestuurde nommer bly): {0}, waarvan {1} deur jou «Moenie tel nie» gemerk is.
 {0} errori, {1} avvisi.	{0} foute, {1} waarskuwings.
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} ná die {1} kompetisie-ure: {2} in die lêer met 0 punte, die geëiste telling is dié van die {3} uur. {4}
 1 QSO fatto	1 QSO gemaak
 {0} QSO fatti	{0} QSO's gemaak
 resta	bly
 restano	bly
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} ná die {1} kompetisie-ure: {2} in die lêer met 0 punte, die geëiste telling is dié van die {3} uur.
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} ná die {1} kompetisie-ure: {2} in die lêer met 0 punte, die geëiste telling is dié van die {3} uur. {4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	Die reëls sê nie hoe die telling geëis moet word wanneer die afdeling verskeie bande saamvoeg nie: in die lêer staan die som van hierdie band se punte, die organiseerder voeg die vermenigvuldigers by.
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	Hierdie band se punte hang ook van die ander bande se QSO's af: die geëiste telling is die som van die punte.
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}: {1} QSO's op hierdie band gemaak maar {2} nie by die lêer se operateurs nie
-hanno	het
-è	is
-sono	is
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}: {1} in die lys maar sonder QSO's op hierdie band
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}: het QSO's op hierdie band gemaak maar is nie by die operateurs van die lêer nie
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}: het QSO's op hierdie band gemaak maar is nie by die operateurs van die lêer nie
+{0}: è nell'elenco ma senza QSO su questa banda	{0}: is in die lys maar sonder QSO's op hierdie band
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}: is in die lys maar sonder QSO's op hierdie band
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog: die databasis {0} bestaan nie. Begin QLog minstens een keer of kies die lêer qlog.db in Instellings › Netwerk › QLog.
 QLog: non riesco ad aprire {0}: {1}	QLog: kan {0} nie oopmaak nie: {1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog: {0} is nie 'n leesbare SQLite-databasis nie ({1}).
@@ -3516,6 +3651,7 @@ Manca su	Ontbreek op
 Paesi DXCC	DXCC-lande
 Quadrati	Blokke
 Percorsi	Roetes
+Mercatore	Mercator
 Azimutale dalla stazione	Asimutaal vanaf die stasie
 Proiezione	Projeksie
 Vista iniziale	Beginaansig
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	Multi-operateur
 Singolo operatore	Enkeloperateur
 fonia	fonie
+digitale	digitaal
 Banda non indicata	Band nie aangedui nie
 Interlock: {0} sta trasmettendo sui {1}	Interlock: {0} is besig om op {1} uit te send
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2: sender TX{0} word nie toegelaat nie (net TX1..TX{1})
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	Multi-multi: net ee
 {0} QSO dal {1} al {2}	{0} QSO's van {1} tot {2}
 il nominativo è diverso ({0} qui, {1} là)	die roepsein verskil ({0} hier, {1} daar)
 i QSO non sono delle stesse ore	die QSO's is nie van dieselfde ure nie
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	die horlosies van die twee rekenaars stem nie ooreen nie ({0} UTC hier, {1} UTC daar): stel die verkeerde een reg
+la parola segreta della rete qui non è quella giusta	die geheime woord van die netwerk is hier nie die regte een nie
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	die hoofposisie het nie die geheime woord nie: tik dit ook daar in (Instellings › Netwerk), of verwyder dit hier
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	die hoofposisie verbreek die verbinding sonder om te sê waarom (dit het 'n ou weergawe): gewoonlik verskil die geheime woord, of een van die twee rekenaars se horlosie is verkeerd
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	die geheime woord van die netwerk is nodig: werk YA-CONTEST op hierdie rekenaar by en vra om in te kom, of tik die woord in by Instellings › Netwerk
+il nome {0} è già usato dalla postazione principale: {1}	die naam {0} word reeds deur die hoofposisie gebruik: {1}
+Contest diverso: il master è su {0}, {1} su {2}	Ander kompetisie: die hoofposisie is op {0}, {1} op {2}
+Versione del protocollo diversa ({0} invece di {1})	Ander protokolweergawe ({0} in plaas van {1})
+il nome {0} è già usato da un altro PC collegato: {1}	die naam {0} word reeds deur 'n ander gekoppelde rekenaar gebruik: {1}
+Rifiutata la connessione di {0}: {1}	Verbinding van {0} geweier: {1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	die hoofposisie het pas nee gesê: probeer oor 'n paar minute weer
+ci sono già altri PC che aspettano di entrare: riprova fra poco	ander rekenaars wag reeds om in te kom: probeer netnou weer
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	niemand by die hoofposisie het op die versoek om in te kom geantwoord nie
+sulla postazione principale hanno detto di no	die hoofposisie het nee gesê
+la chiave di questo PC non è stata dimostrata	hierdie rekenaar se sleutel is nie bewys nie
+{0} ha ricevuto la parola della rete	{0} het die woord van die netwerk ontvang
+la postazione principale non ha dimostrato la sua chiave	die hoofposisie het nie sy sleutel bewys nie
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} het 'n ander sleutel as voorheen: as dit herinstalleer is, of 'n ouer weergawe het, bevestig dit
+{0} deve accettare questo PC	{0} moet hierdie rekenaar aanvaar
+Chiesto di entrare nella rete di {0}: codice {1}	Gevra om in die netwerk van {0} te kom: kode {1}
 Non attivo	Nie aktief nie
 Master in ascolto sulla porta {0}	Hoofposisie luister op poort {0}
 Indirizzo del master non impostato	Adres van die hoofposisie nie gestel nie
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	Interlock: hoofposisie nie bereikbaar nie
 Interlock non attivo: master non raggiungibile	Interlock nie aktief nie: hoofposisie nie bereikbaar nie
 Connessione rifiutata: {0}	Verbinding geweier: {0}
 hello mancante	hello ontbreek
-il nome {0} è già usato dalla postazione principale: {1}	die naam {0} word reeds deur die hoofposisie gebruik: {1}
-Contest diverso: il master è su {0}, {1} su {2}	Ander kompetisie: die hoofposisie is op {0}, {1} op {2}
-Versione del protocollo diversa ({0} invece di {1})	Ander protokolweergawe ({0} in plaas van {1})
-il nome {0} è già usato da un altro PC collegato: {1}	die naam {0} word reeds deur 'n ander gekoppelde rekenaar gebruik: {1}
-Rifiutata la connessione di {0}: {1}	Verbinding van {0} geweier: {1}
 {0} collegato{1}	{0} gekoppel{1}
 {0} scollegato	{0} ontkoppel
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	verander dit in Instellings › Netwerk › Naam van die posisie (anders op elke rekenaar)
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	, maar met 'n ou weergawe wat nie QTC's uitruil nie: werk dit by
 Connessione al master {0}:{1}...	Koppel tans aan hoofposisie {0}:{1}...
 Master non raggiungibile: {0}	Hoofposisie nie bereikbaar nie: {0}
+Collegamento rifiutato: {0}	Verbinding geweier: {0}
 {0} fra {1} s	{0} oor {1} s
 Collegamento rifiutato: {0}. Nuovo tentativo	Verbinding geweier: {0}. Nuwe poging
 Riconnessione	Koppel weer
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	wisselings opgebruik: vry om {0}
 {0} libera alle {1}	{0} vry om {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log nie opgestel nie (e-pos, wagwoord, roepsein, API-sleutel)
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log het toegang geweier: {0} — versending gestop, kontroleer e-pos, wagwoord, roepsein en API-sleutel
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log aanvaar nie die QSO met {0} nie: {1}. Die ander gaan steeds uit
 Non connesso	Nie gekoppel nie
 Connessione a {0}:{1}...	Koppel tans aan {0}:{1}...
+{0} non risponde	{0} antwoord nie
 Connesso a {0}:{1}	Gekoppel aan {0}:{1}
 Connessione chiusa dal server	Verbinding deur die bediener gesluit
+{0} non manda più niente da {1} minuti: mi ricollego	{0} stuur al {1} minute lank niks meer nie: ek koppel weer
 Errore: {0}	Fout: {0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	Sked nou | pse sked {FREQ} {MODE} now?\nSked oor 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nEk roep jou | calling you now {FREQ} {MODE}\nRoep jy | ok, you call first\nWag | QRX 5 min pse\nHoor jou nie | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nDankie | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	Kies eers 'n stasie in die gebruikerslys
@@ -4055,7 +4211,9 @@ avvio	begin
 servizio	diens
 accordo ATU	ATU-instemming
 menu impostazioni	instellingskieslys
+spegnimento	skakel af
 trama ACOM troppo lunga	ACOM-raam te lank
+cambio banda non riuscito{0}	bandwisseling het misluk{0}
 riavvio del watchdog	herbegin van die waghond
 corrente dei finali troppo alta	stroom van die eindtransistors te hoog
 temperatura troppo alta (si azzera raffreddandosi)	temperatuur te hoog (herstel met afkoeling)
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	oormatige aandrywing by die inset
 temperatura eccessiva	oormatige temperatuur
 avviso sconosciuto '{0}'	onbekende waarskuwing '{0}'
 allarme sconosciuto '{0}'	onbekende alarm '{0}'
-livello di potenza: L, M o H	drywingsvlak: L, M of H
-l'Expert non è passato al livello {0}	die Expert het nie na vlak {0} oorgeskakel nie
 l'SPE Expert non ha un comando per azzerare gli allarmi	die SPE Expert het nie 'n opdrag om alarms te herstel nie
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}: die Expert antwoord nie (af, verkeerde poort of kabel, KTerm oop?)
 RX somma di controllo errata, scartato	RX verkeerde kontrolesom, weggegooi
 nessun ACK per il tasto 0x{0}	geen ACK vir sleutel 0x{0} nie
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}: die Expert antwoord nie meer nie ({1} versoeke sonder antwoord)
 banda non gestita dall'Expert: {0}	band nie deur die Expert ondersteun nie: {0}
+cambio banda superato da un altro comando	bandwisseling deur 'n ander opdrag vervang
+cambio banda fermato dalla trasmissione	bandwisseling deur die uitsending gestop
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	die Expert het nie na {0} m oorgeskakel nie (band dalk nie geaktiveer nie of deur die CAT beheer). {1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	die Expert het nie na {0} m oorgeskakel nie (band dalk nie geaktiveer nie of deur die CAT beheer)
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	op die Taurus 1.0K is hierdie opdrag nie bevestig nie: gebruik die versterker se eie paneel
+solo in ricezione	net tydens ontvangs
+TUNE solo in STBY	TUNE net in STBY
+l'Expert non risponde: comando non mandato	die Expert antwoord nie: opdrag nie gestuur nie
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}: {1}. Ek herhaal dit nie: kyk op sy vertoonskerm
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	die Expert het die knoppie ontvang maar die status het nie verander nie
+l'Expert non ha confermato il tasto	die Expert het nie die knoppie bevestig nie
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE: die Expert het nie die knoppie bevestig nie. Ek herhaal dit nie: kyk op sy vertoonskerm
+livello di potenza: L, M o H	drywingsvlak: L, M of H
+l'Expert non è passato al livello {0}	die Expert het nie na vlak {0} oorgeskakel nie
+Luce del display: l'Expert non ha confermato il tasto	Skermlig: die Expert het nie die knoppie bevestig nie
+serve il cavo USB: per rete non si può accendere	die USB-kabel is nodig: oor die netwerk kan dit nie aangeskakel word nie
+il Taurus 1.0K non si accende dal programma	die Taurus 1.0K kan nie vanuit die program aangeskakel word nie
+la porta è usata anche da un'altra funzione del programma	die poort word ook deur 'n ander funksie van die program gebruik
+accensione già in corso	aanskakeling reeds aan die gang
+l'Expert risponde già: è acceso	die Expert antwoord reeds: dit is aan
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	aanskakeling: DTR hoog, laag, RTS {0} ms hoog, DTR hoog met RTS laag
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	puls gestuur, maar die Expert antwoord nie: kyk of dit aangeskakel het. Ek herhaal dit nie vanself nie
 {0}: apertura	{0}: oopmaak
 {0}: lettura parametri	{0}: lees parameters
 {0}: attivazione ricezione	{0}: aktiveer ontvangs
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	gekoppel aan {0} op {1}
 {0}: scopio in rete non ancora disponibile	{0}: scope oor die netwerk nog nie beskikbaar nie
 scopio di {0} (CI-V {1}h) sul flusso di rete	scope van {0} (CI-V {1}h) op die netwerkstroom
 collegamento perso (nessuna risposta da {0} da {1} s)	verbinding verloor (vir {1} s geen antwoord van {0} nie)
-{0} non risponde	{0} antwoord nie
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN: {0}; nuwe poging binnekort
 Icom LAN: non collegato, scartati {0} byte	Icom LAN: nie gekoppel nie, {0} grepe weggegooi
 solo ricezione	slegs ontvangs
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	op die radio moet die 
 sulla radio lo spettro dev'essere acceso	op die radio moet die spektrum aan wees
 ; servono 115200 baud)	; 115200 baud nodig)
 scegli DTR o RTS per il CW	kies DTR of RTS vir CW
+{0} non è aperta	{0} is nie oop nie
 questa radio o questa versione di Hamlib non inviano CW via CAT	hierdie radio of hierdie weergawe van Hamlib stuur nie CW via CAT nie
 scegli DTR o RTS per l'FSK	kies DTR of RTS vir FSK
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	1,5 stopbis nie deur hierdie poort ondersteun nie: 2 stopbisse word gebruik
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} bestaan nie: verkeerde poortnommer of kabel ontkoppel
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}: die adapter aanvaar nie {1} baud met 5 bisse nie ({2}). Gebruik FSK op DTR/RTS of 'n FTDI-adapter
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} word reeds deur 'n ander program gebruik of die toestemming ontbreek (groep dialout op Linux)
 {0}: apertura non riuscita	{0}: oopmaak het misluk
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	vir PTT op DTR/RTS is die poort nodig
 per il PTT via CAT serve la radio	vir PTT via CAT is die radio nodig
 PTT su {0} di {1}	PTT op {0} van {1}
 radio non collegata	radio nie gekoppel nie
-{0} non è aperta	{0} is nie oop nie
 la radio non ha risposto al comando	die radio het nie op die opdrag geantwoord nie
+il programma non risponde e stava trasmettendo	die program reageer nie en was besig om uit te saai
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	die program het omgeval of is met geweld toegemaak terwyl dit uitgesaai het
+il programma risponde di nuovo	die program reageer weer
+{0}: ricezione	{0}: ontvangs
+{0}: rinuncio	{0}: opgegee
+la radio non risponde	die radio antwoord nie
 WinKeyer {0} su {1}	WinKeyer {0} op {1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	Die WinKeyer antwoord nie op {0} nie (kontroleer poort, kabel en kragtoevoer; 1200 baud)
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	Die WinKeyer op {0} het nie op die oopmaak geantwoord nie (host open)
 WinKeyer non pronto	WinKeyer nie gereed nie
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}: toestemming geweier. Voeg op Linux die gebruiker by die groep dialout (sudo usermod -aG dialout $USER) en meld weer aan; of die poort word deur 'n ander program gebruik
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} word reeds deur 'n ander program gebruik ('n ander logprogram, Omni-Rig, WSJT-X, fldigi…): maak dit toe of laat die poort aan YA-CONTEST oor
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} bestaan nie: verkeerde poortnommer of kabel ontkoppel
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}: instellings nie deur die adapter ondersteun nie ({1}): {2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} antwoord nie (verkeerde adres of poort, toestel af of TCP-poort nie aktief nie)
 {0}: collegamento chiuso dall'altra parte	{0}: verbinding deur die ander kant gesluit
@@ -4408,6 +4590,7 @@ porta non indicata	poort nie aangedui nie
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} is reeds teen {1} oop deur 'n ander funksie van YA-CONTEST: om dit ook hier te gebruik is dieselfde instellings nodig (nou {2})
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}: hierdie poort het nie DTR/RTS-lyne nie (netwerkverbinding)
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}: lyn {1} word reeds vir {2} gebruik, dit kan nie ook vir {3} gebruik word nie
+porta caduta	poort het weggeval
 {0}: scrittura non riuscita ({1})	{0}: skryf het misluk ({1})
 {0}: lettura non riuscita ({1})	{0}: lees het misluk ({1})
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	met die gedeelde poort moet Hamlib se PTT RIG of NONE wees: YA-CONTEST beheer DTR en RTS
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld: «{0}» nie uitgevoer nie (RPR
 rigctld: frequenza non leggibile	rigctld: frekwensie nie leesbaar nie
 nessuna risposta	geen antwoord nie
 il controllore non accetta la velocità: rampa non usata	die beheerder aanvaar nie die spoed nie: spoedhelling nie gebruik nie
+{0}: porta persa	{0}: poort verloor
 il controllore GS-232 non risponde	die GS-232-beheerder antwoord nie
 risposta GS-232 non valida: {0}	ongeldige GS-232-antwoord: {0}
 il controllore SPID non risponde	die SPID-beheerder antwoord nie
 il controllore EasyComm non risponde	die EasyComm-beheerder antwoord nie
 risposta EasyComm non valida: {0}	ongeldige EasyComm-antwoord: {0}
+EasyComm I non ha il comando di STOP	EasyComm I het nie 'n STOP-opdrag nie
 il controllore Prosistel segnala un errore{0}	die Prosistel-beheerder meld 'n fout{0}
  (codice {0})	 (kode {0})
 Prosistel su {0}	Prosistel op {0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld antwoord nie op {0}:{1} nie
 rotctld ha chiuso il collegamento	rotctld het die verbinding gesluit
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP-poort {0} beset: die rotor se posisie sal nie gelees word nie ({1})
 invio UDP al programma dei rotori non riuscito: {0}	UDP-versending na die rotorprogram het misluk: {0}
+{0}: il comando non è uscito in 2 secondi	{0}: die opdrag het nie binne 2 sekondes uitgegaan nie
 RX nessuna risposta in {0} ms	RX geen antwoord in {0} ms nie
 RX (senza terminatore) {0}	RX (sonder afsluitkarakter) {0}
 RX incompleta	RX onvolledig
 {0}° è fuori dalla corsa	{0}° is buite die draaigebied
 {0}° è dentro un settore vietato{1}	{0}° is binne 'n verbode sektor{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	om by {0}° te kom, sou die antenna deur 'n verbode sektor moes gaan{1}
+STOP non arrivato: {0}	STOP nie aangekom nie: {0}
+il controllore non risponde	die beheerder antwoord nie
+gira ancora dopo lo STOP	draai nog ná die STOP
 porta AUX 0…9	AUX-poort 0…9
 valore AUX 0…255	AUX-waarde 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP beheer radio 1 of radio 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	net klassieke TIFF (nie BigTIFF nie)
 atteso float32	float32 verwag
 georeferenziazione assente	georeferensie ontbreek
+immagine del terreno incompleta	terreinbeeld onvolledig
 compressione non gestita: {0}	kompressie nie ondersteun nie: {0}
 DEM: scarico {0}	DEM: laai {0} af
 DEM pronto	DEM gereed
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM: {0} gebiede nie afgelaai nie, ek probeer oor 'n paar minute weer
+scaricamento interrotto	aflaai onderbreek
+la linea non risponde	die verbinding antwoord nie
+Sicuro? Cancella {0}	Seker? Skrap {0}
+Svuota ({0})	Maak leeg ({0})
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	Verwyder die afgelaaide Copernicus-terrein van die skyf. Met aflaai aan word die gebiede wat nodig is, weer afgelaai.
 ON4KST: collegato	ON4KST: gekoppel
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST: ontkoppel, nuwe poging oor {0} s
 Bande WARC	WARC-bande
@@ -4563,6 +4759,7 @@ accesso rifiutato	toegang geweier
 password errata	verkeerde wagwoord
 ON4KST: accesso come {0}	ON4KST: meld aan as {0}
 ON4KST: password errata	ON4KST: verkeerde wagwoord
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	Daar is reeds 'n VHF-module met hierdie instellings oop: gebruik daardie een. As jy dit nie sien nie, soek dit tussen die oop vensters of maak dit toe, en probeer dan weer.
 YA-CONTEST non è avviato	YA-CONTEST loop nie
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	Die VHF-module werk saam met die hoofprogram: daar kry dit die logboek, die band en die stasie wat jy soek. Begin eers YA-CONTEST (met «Verbinding met VHF-module» aktief in die netwerkinstellings), en maak dan hierdie module weer oop.
 Sked (dalla chat ON4KST e a mano)	Skeds (uit die ON4KST-klets en met die hand)
@@ -4627,6 +4824,30 @@ già collegata su questa banda	reeds op hierdie band gewerk
 da collegare	om te werk
  · quadrato nuovo	 · nuwe blok
 Quadrati nuovi in questa direzione ({0}): {1}	Nuwe blokke in hierdie rigting ({0}): {1}
+Mappa tropo	Tropo-kaart
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	Tropo-voorspelling uit die GFS-model in kleur en soektog na kanale na die buurlande, in 'n aparte venster
+Manca il locatore della stazione in YA-CONTEST	Die stasielokator ontbreek in YA-CONTEST
+{0} — dati insufficienti per cercare i condotti	{0} — te min data om na kanale te soek
+Scaricamento dei dati tropo spento nelle impostazioni	Aflaai van tropo-data in die instellings afgeskakel
+Verifica annullata	Kontrole gekanselleer
+Verifica dei condotti non riuscita: {0}	Kontrole van die kanale het misluk: {0}
+Verifica di nuovo	Kontroleer weer
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — tropo-kaart (GFS-voorspelling)
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	Bereken die kanale weer; data wat nog geldig is, word nie weer afgelaai nie
+debole	swak
+discreto	matig
+buono	goed
+forte	sterk
+molto forte	baie sterk
+condotto probabile	waarskynlike kanaal
+condotto possibile	moontlike kanaal
+Cerco i condotti…	Ek soek na kanale…
+Nessuna verifica dei condotti	Geen kontrole van kanale nie
+Gira a {0}°	Draai na {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	Kanale om {0} UTC nagegaan, volgende {1} uur · GFS van {2} UTC ({3}) · antenna op {4} m bo seespieël{5}
+ (suolo del modello)	 (grondhoogte uit die model)
+ · senza climatologia ITU-R P.453	 · sonder ITU-R P.453-klimatologie
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	Voorspelling op roosterselle van omtrent 100 km: dit sê waar om te probeer, dit waarborg nie die verbinding nie.
 Calcola	Bereken
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	Swerms: {0}. Maksimum uit die sonlengte bereken; ure en kant van die radiant met 'n vereenvoudigde model (radiant bo die horison, beter op medium hoogte en eenkant van die pad).
 Corrispondente:	Ander stasie:
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	Maan vanuit {0}: az {1}° el {2}°
 da {0}: az {1}° el {2}°	vanuit {0}: az {1}° el {2}°
 Doppler della mia eco {0} Hz	Doppler van my eggo {0} Hz
 con {0} {1} Hz	met {0} {1} Hz
-Mostra	Wys
 ultimi QSO	laaste QSO's
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	Ná elke QSO verskyn hier die hoër bande van die kompetisie met daardie stasie.
 Invia in chat e crea gli sked	Stuur in die klets en skep die skeds
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	Volgende rigting: {0}°
 {0} in chat o sul cluster, altre {1} note{2}	{0} in die klets of op die cluster, nog {1} bekend{2}
  · {0}° di rotazione	 · {0}° draai
  · nessun rotore: gira a mano	 · geen rotor: draai met die hand
-Gira a {0}°	Draai na {0}°
  · tropo {0}	 · tropo {0}
 {0} da collegare · {1} km	{0} om te werk · {1} km
 nessuno adesso · {0} note	niemand nou nie · {0} bekend
@@ -4776,7 +4995,10 @@ Puntamento	Rigtinghulp
 Nel fascio	In die bundel
 Multibanda	Multiband
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	Ook die stasies uit die lokatordatabasisse (MasterVHF, CALL3, vhf.csv…)
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	Laai die tropo-kaarte van Hepburn en F5LEN af (elke 6 uur, soos LIVETROPOVHF)
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	Laai die tropo-data af: GFS-profiele en kaarte van Hepburn en F5LEN (hoogstens elke 6 uur)
+Pulsante «Mappa tropo» in alto nella finestra	Knoppie «Tropo-kaart» bo in die venster
+Aprendo la mappa tropo cerca da solo i condotti	Soek vanself na kanale wanneer die tropo-kaart oopmaak
+vuoto = dal terreno scaricato o dal modello	leeg = uit die afgelaaide terrein of uit die model
 Hepburn Europa	Hepburn Europa
 Hepburn Europa NO	Hepburn Europa NW
 Hepburn Europa E	Hepburn Europa O
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	Maksimum afstand (km)
 Strumenti VHF: previsione tropo	VHF-hulpmiddels: tropo-voorspelling
 Indice	Indeks
+Quota del terreno (m sul mare)	Terreinhoogte (m bo seespieël)
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	Die kaarte is van William Hepburn (dxinfocentre.com) en van F5LEN (tropo.f5len.org); die enjin wat hulle lees, is dié van IC8TEM se LIVETROPOVHF. As jy die vouer van 'n geïnstalleerde LIVETROPOVHF aandui en daar onlangse kaarte in is, gebruik die module dié sonder om iets af te laai.
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«eie (GFS)» is die eie voorspelling van LIVETROPOVHF, hier uit die profiele van die GFS-model bereken: as jy dit kies, laai die module by elke nuwe lopie ongeveer 1000 km rondom jou blok van 4 karakters van NOMADS (NOAA) af (4 per dag, ongeveer 'n minuut en 'n half).
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	«eie (GFS)» is die eie voorspelling van LIVETROPOVHF, hier uit die profiele van die GFS-model bereken. Dit word ook vir die tropo-kaart en die soektog na kanale gebruik. Die module laai by elke nuwe lopie die profiele van ongeveer 1000 km rondom jou blok van 4 karakters van NOMADS (NOAA) af (4 per dag, ongeveer 'n minuut en 'n half).
 Strumenti VHF: multibanda	VHF-hulpmiddels: multiband
 Messaggio di QSY	QSY-boodskap
 Frequenze di QSY	QSY-frekwensies
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	Sked oor (minute)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	In die boodskap: {freq} = frekwensie in MHz, {call} = roepsein, {band} = band.
 Strumenti VHF: EME	VHF-hulpmiddels: EME
 Elevazione minima Luna (°)	Minimum elevasie van die Maan (°)
+probabile	waarskynlik
+possibile	moontlik
+dati insufficienti	te min data
+mancano i profili del modello in quella zona	die model se profiele vir daardie gebied ontbreek
+nessuno strato che faccia da condotto	geen laag wat as kanaal dien nie
+il condotto si ferma troppo presto	die kanaal hou te gou op
+il condotto è troppo lontano dalla quota dell'antenna	die kanaal is te ver van die antenna se hoogte
+il condotto copre solo una parte della tratta	die kanaal dek net 'n deel van die pad
+antenna fuori dal condotto: il segnale entra a fatica	antenna buite die kanaal: die sein kom moeilik in
+il corrispondente resta fuori dal condotto	die ander stasie bly buite die kanaal
+vento, mare caldo o temporali possono romperlo	wind, warm see of donderstorms kan dit opbreek
+strato sottile per questa banda	dun laag vir hierdie band
+strato stimato senza la climatologia ITU-R P.453	laag geskat sonder die ITU-R P.453-klimatologie
+dati insufficienti: {0}	te min data: {0}
+nessun condotto a {0} MHz: {1}	geen kanaal op {0} MHz nie: {1}
+l'antenna è dentro	die antenna is binne-in
+l'antenna è sotto di {0} m	die antenna is {0} m daaronder
+l'antenna è sopra di {0} m	die antenna is {0} m daarbo
+condotto {0} fra {1} sul mare · {2} · {3}	kanaal {0} tussen {1} bo seespieël · {2} · {3}
+Zona della stazione: {0}	Gebied van die stasie: {0}
 risposta troppo grande	antwoord te groot
 NOMADS: risposta {0}, attendo 30 s	NOMADS: antwoord {0}, wag 30 s
 NOMADS non risponde	NOMADS antwoord nie
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	die ontvangde data bevat geen geld
 Previsione propria: interrotta	Eie voorspelling: onderbreek
 Previsione propria non riuscita: {0}	Eie voorspelling het misluk: {0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	Eie voorspelling: GFS van {0} UTC van {1}, {2} punte, bereken om {3} UTC
+griglia salvata rovinata	gestoorde rooster beskadig
 Indice tropo: nessun dato	Tropo-indeks: geen data
 taratura assente	kalibrasie ontbreek
+{0} {1}: nessuna mappa in elenco	{0} {1}: geen kaart in die lys nie
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}: {3} kaarte gelees
-Indice tropo: {0} mappe scaricate alle {1} UTC	Tropo-indeks: {0} kaarte om {1} UTC afgelaai
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	Tropo-indeks: {0} kaarte om {1} UTC afgelaai{2}
+, {0} tenute da prima (scaricamento incompleto)	, {0} van vroeër behou (aflaai onvolledig)
 Indice tropo: nessuna mappa letta{0}	Tropo-indeks: geen kaart gelees nie{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo-indeks: {0} kaarte (om {1} UTC afgelaai)
 Indice tropo salvato non leggibile: {0}	Gestoorde tropo-indeks nie leesbaar nie: {0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	Tropo-indeks: {0} kaarte (om {1} UTC afgelaai)
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	Tropo-indeks: {0} kaarte uit LIVETROPOVHF (om {1} UTC afgelaai)
 Italia	Italië
 Sardegna	Sardinië
@@ -4861,8 +5107,6 @@ Libia	Libië
 nessun dato	geen data
 normale	normaal
 miglioramento	verbetering
-forte	sterk
-molto forte	baie sterk
 condotto	kanaal
 cornice non trovata	raam nie gevind nie
 estremi lat/lon della regione da inserire	lat/lon-grense van die streek moet ingevul word
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	Maak die panadapter toe
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	Bron in YA-CONTEST verander: die panadapter word weer oopgemaak…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST antwoord nie op die versoek om die SDR nie (ou weergawe van die hoofprogram?).
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	Die panadapter is in 'n aparte venster (maak dit toe om dit hierheen terug te bring).
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	Verbinding met YA-CONTEST onderbreek: druk «Maak die panadapter oop» om dit hier weer oop te maak
 Impostazioni del modulo VHF	Instellings van die VHF-module
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	Stasies wat ’n frekwensie skryf, verskyn op die panadapter; dié wat reeds gewerk is, word op die band map geskuif. Af: die kletsteks skuif niks.
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet, poort 23000 (soos NBMODES-IC8TEM)
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	Vliegtuie: ander bronne
 Chiave airplanes.live	Sleutel van airplanes.live
 Richiesta ogni (s)	Versoek elke (s)
 Calcolo interno	Interne berekening
+Terreno sul disco	Terrein op die skyf
 Fattore k	k-faktor
 Corridoio (km)	Korridor (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	Terrein: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	Sit in die veld (YA-CONTEST)
 Testo AS in chat	AS-teks in die klets
 Mostra in AirScout	Wys in AirScout
 Scollega ON4KST	Ontkoppel ON4KST
+Collegamento con YA-CONTEST ripreso	Verbinding met YA-CONTEST herstel
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST het toegemaak (of antwoord nie): die VHF-module maak toe.
 ON4KST: scollegato	ON4KST: ontkoppel
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST: tik roepsein en wagwoord by Instellings in
@@ -5150,3 +5397,4 @@ Anno	Jaar
 Classe	Klas
 Stazione bonus	Bonusstasie
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	kode van die ARI-afdeling, 3 karakters (bv. T01)

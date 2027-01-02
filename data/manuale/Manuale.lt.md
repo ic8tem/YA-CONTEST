@@ -38,9 +38,9 @@ Ką ji daro, trumpai:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bitų | to paties paketo diegimo programa |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bitų | su Hamlib, su DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | su Hamlib, su DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ir naujesnės, 32 bitų | .NET 6, su Hamlib, **be DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ir naujesnės | to paties paketo diegimo programa |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ir naujesnės, 64 bitų | .NET 6, su Hamlib, **be DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ir naujesnės, 32 bitų | .NET 6, su Hamlib, **be DeepCW**. Interneto ryšiams naudojamas TLS 1.2: su Windows 7 neišbandyta |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ir naujesnės | to paties paketo diegimo programa. Interneto ryšiams naudojamas TLS 1.2: su Windows 7 neišbandyta |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ir naujesnės, 64 bitų | .NET 6, su Hamlib, **be DeepCW**. Interneto ryšiams naudojamas TLS 1.2: su Windows 7 neišbandyta |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bitų | Hamlib iš paketo `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib iš paketo `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib iš paketo `libhamlib4`, **be DeepCW** |
@@ -77,6 +77,9 @@ Profilio aplanke:
 | Failas arba aplankas | Turinys |
 |---|---|
 | `impostazioni.json` | visi nustatymai |
+| `impostazioni.buona.json` | nustatymų kopija, padaryta per paskutinį sėkmingą paleidimą: naudojama savaime, jei failas sugadinamas |
+| `impostazioni.illeggibile-DATA.json` | sugadintas failas, padėtas atskirai |
+| `edi-scritti.json` | pagal jį atpažįstami ranka pakeisti EDI failai |
 | `log` | žurnalai (`.yalog`) ir dienos dekoduotas tekstas (`decodifica_AAAAMMGG.txt`) |
 | `dati` | duomenų bazės: Master.dta, MASTER.SCP, call history, CALL3, VHF failai |
 | `voce` | įrašytos raidės ir skaitmenys sudedamajam balsui |
@@ -100,18 +103,20 @@ Profilio aplanke:
 
 ### Duomenų bazių atnaujinimas
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** atsisiunčia `cty.dat` iš country-files.com (AD1C) ir `MASTER.SCP` iš supercheckpartial.com. Failai patenka į profilį; programa iš karto juos perskaito ir iš naujo atidaro varžybas, todėl šalys ir taškai perskaičiuojami. Pranešimas apatinėje juostoje nurodo, kas atnaujinta. Šalys, kurias pataisėte patys («… è di…» (… yra iš…)), išlieka.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** atsisiunčia `cty.dat` iš country-files.com (AD1C) ir `MASTER.SCP` iš supercheckpartial.com. Failai patenka į profilį; programa iš karto juos perskaito, net ir varžybų metu: šalys ir taškai perskaičiuojami, o atidarytas žurnalas lieka koks buvęs, su savo atšaukimo galimybe. Pranešimas apatinėje juostoje nurodo, kas atnaujinta. Šalys, kurias pataisėte patys («… è di…» (… yra iš…)), išlieka.
 
-**Programos atnaujinimai.** Kiekvieną kartą paleidus (po 15 sekundžių) ir vėliau kas 6 valandas YA-CONTEST patikrina GitHub, ar yra naujesnė versija. Pagal numatytuosius nustatymus viską atlieka pati ir **niekada varžybų metu**: fone atsisiunčia naują versiją, patikrina, ar failas sutampa su paskelbtuoju (GitHub nurodyta SHA-256), praneša užrašu apačioje ir įdiegia **kai uždarote programą**; kitą kartą ji atsidaro jau atnaujinta. Jei atidaryto žurnalo varžybos dar vyksta arba paskutinis QSO padarytas mažiau nei prieš valandą, ji nieko nediegia ir laukia kito uždarymo. Taip pat ir tada, kai išjungiate kompiuterį. Jei iš to paties aplanko atidaryta kita YA-CONTEST kopija arba jūsų pačių atidarytas VHF modulis, atnaujinimas laukia kito uždarymo: tokiu atveju modulį uždarykite anksčiau už programą. Programos atidarytas modulis užsidaro pats. Žurnalas, nustatymai ir nešiojamasis profilis išlieka. Tie patys pasirinkimai yra **Impostazioni › Rete… › Aggiornamento automatico** (Nustatymai › Tinklas… › Automatinis atnaujinimas), kartu su diegimo tipu ir paskutinės patikros data. Kaip atnaujinama, priklauso nuo to, kaip ją įdiegėte:
+**Programos atnaujinimai.** Kiekvieną kartą paleidus (po 15 sekundžių) ir vėliau kas 6 valandas YA-CONTEST patikrina GitHub, ar yra naujesnė versija. Pagal numatytuosius nustatymus viską atlieka pati ir **niekada varžybų metu**: per varžybas nieko neieško ir nesiunčia, laukia jų pabaigos (**Controlla adesso** (Tikrinti dabar) veikia visada). Tada fone atsisiunčia naują versiją, patikrina, ar failas sutampa su paskelbtuoju (GitHub nurodyta SHA-256), praneša užrašu apačioje ir įdiegia **kai uždarote programą**; kitą kartą ji atsidaro jau atnaujinta. Jei atidaryto žurnalo varžybos dar vyksta arba paskutinis QSO padarytas mažiau nei prieš valandą, ji nieko nediegia ir laukia kito uždarymo. Taip pat ir tada, kai išjungiate kompiuterį. Jei iš to paties aplanko atidaryta kita YA-CONTEST kopija arba jūsų pačių atidarytas VHF modulis, atnaujinimas laukia kito uždarymo: tokiu atveju modulį uždarykite anksčiau už programą. Programos atidarytas modulis užsidaro pats. Žurnalas, nustatymai ir nešiojamasis profilis išlieka. Tie patys pasirinkimai yra **Impostazioni › Rete… › Aggiornamento automatico** (Nustatymai › Tinklas… › Automatinis atnaujinimas), kartu su diegimo tipu ir paskutinės patikros data. Kaip atnaujinama, priklauso nuo to, kaip ją įdiegėte:
 
 | Diegimas | Kaip atnaujinama |
 |---|---|
 | Windows su diegimo programa | Uždarant tyliai paleidžiama nauja diegimo programa (jei diegėte visiems naudotojams, Windows paprašo administratoriaus leidimo). |
-| Linux su .deb paketu | Su apt, kaip ir likusi sistema: paketas pats prideda pasirašytą YA-CONTEST saugyklą, todėl atnaujinimas ateina per **Programinės įrangos atnaujinimus** arba su `sudo apt update && sudo apt upgrade`; jei sistemoje įjungti automatiniai atnaujinimai (unattended-upgrades), jis įdiegiamas ir savaime. Be to, tai daro ir programa: atsisiunčia naują paketą ir uždarant jį įdiegia; sistema paprašo slaptažodžio. Jei apt jau atnaujino, nieko neklausiama. |
+| Linux su .deb paketu | Su apt, kaip ir likusi sistema: paketas pats prideda pasirašytą YA-CONTEST saugyklą, todėl atnaujinimas ateina per **Programinės įrangos atnaujinimus** arba su `sudo apt update && sudo apt upgrade`. Automatiniai sistemos atnaujinimai (unattended-upgrades) jo neliečia, todėl versija nepasikeičia pačiame varžybų įkarštyje. Be to, tai daro ir programa: atsisiunčia naują paketą ir uždarant jį įdiegia; sistema paprašo slaptažodžio. Jei apt jau atnaujino, nieko neklausiama. |
 | Linux: `.rpm`, Arch, Slackware | Programa atsisiunčia naują paketą ir uždarant jį įdiegia; sistema paprašo slaptažodžio. |
-| Nešiojamasis aplankas (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Uždarant naujoji versija pakeičia senąją: jūsų failai (profilis, portable.txt, žurnalai) neliečiami. Jei kas nors nepavyksta, ankstesnė versija grįžta pati. Aplankas turi būti įrašomas; jei ne, atsidaro leidimo puslapis. |
+| Nešiojamasis aplankas (Windows zip, Linux tar.gz, macOS zip), `.AppImage`, `YA-CONTEST.app` | Uždarant naujoji versija pakeičia senąją: jūsų failai (profilis, portable.txt, žurnalai) neliečiami. Jei kas nors nepavyksta, ankstesnė versija grįžta pati. Naudojant `.AppImage` ir `YA-CONTEST.app`, senoji lieka šalia, jos pavadinimas baigiasi `.vecchio`, kol naujoji neatsidaro: jei naujoji nepasileidžia, ištrinkite ją ir iš pavadinimo pašalinkite `.vecchio`. Aplankas turi būti įrašomas; jei ne, atsidaro leidimo puslapis. |
 
-**Jei aplanko atnaujinimas nutrūksta** (dingo elektra, antivirusinė), kitą kartą paleidus YA-CONTEST grąžina ankstesnę versiją, atsidaro iš naujo ir apie tai praneša. Jei ji visai neatsidaro, jos aplanke rasite `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` Linux ir Mac sistemose): dukart spustelėkite ir grįš ankstesnė versija. Šis failas yra tik tol, kol naujoji versija sėkmingai neatsidaro.
+**Kiek tai trunka.** Failai paprastai pakeičiami per kelias sekundes; lėtame ar apkrautame kompiuteryje tai gali trukti porą minučių. Jei tuo metu dukart spustelėsite YA-CONTEST, ji neatsidarys iš karto: palauks pabaigos ir atsidarys pati, tik vieną kartą.
+
+**Jei atnaujinimas nutrūksta** (dingo elektra, antivirusinė), naudojant aplanką arba Windows diegimo programą, kitą kartą paleidus YA-CONTEST grąžina ankstesnę versiją, atsidaro iš naujo ir apie tai praneša. Jei ji visai neatsidaro, jos aplanke rasite `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` Linux ir Mac sistemose): dukart spustelėkite ir grįš ankstesnė versija. Šis failas yra tik tol, kol naujoji versija sėkmingai neatsidaro. Jei diegėte diegimo programa, Windows ir pati grąžina ankstesnę versiją, kai pirmą kartą vėl prisijungiate; jei buvote įdiegę visiems naudotojams, ji gali paprašyti administratoriaus leidimo.
 
 > ℹ Pastaba: jei Windows kelyje yra raidė su diakritiku (pavyzdžiui, naudotojas «Nicolò»), iki 0.9.9 imtinai automatinis atnaujinimas neįsidiegdavo: šią versiją atsisiųskite ranka, kitos ateis pačios.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Arba atsisiųskite `ya-contest_<versione>_amd64.deb` iš leidimo puslapio ir įdiekite su `sudo apt install ./ya-contest_<versione>_amd64.deb`: saugykla pridedama savaime. Komandos yra `ya-contest` ir `ya-contest-vhf`, o abu įrašai yra programų meniu (Radijo mėgėjai). Norėdami viską pašalinti: `sudo apt purge ya-contest`.
+Arba atsisiųskite `ya-contest_<versione>_amd64.deb` iš leidimo puslapio ir įdiekite su `sudo apt install ./ya-contest_<versione>_amd64.deb`: saugykla pridedama savaime, pirmą kartą; jei vėliau ją pašalinsite, ji nebegrįš. Komandos yra `ya-contest` ir `ya-contest-vhf`, o abu įrašai yra programų meniu (Radijo mėgėjai). Norėdami viską pašalinti: `sudo apt purge ya-contest`.
 
-**Pridėtos duomenų bazės.** Pakete jau yra `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UTB lokatoriai) ir `vhfdb_eme_ghz.txt` (EME ir GHz) programos aplanke `data/db`: check partial, N+1 ir lokatoriai veikia iš karto. To paties pavadinimo failas profilio aplanke `dati` pakeičia pridėtąjį. Pirmą kartą paleidus, o vėliau kas 7 dienas programa pati atsisiunčia atnaujintus `cty.dat` ir `MASTER.SCP` (tyliai; pranešimas pasirodo tik tada, kai yra kas nors naujo). IARU roboto UTB lokatoriai patys nesiunčiami, nes svetainė to neleidžia programoms: lieka pridėtoji kopija, kol į aplanką `dati` įdėsite naują. Jei check partial neranda jokios duomenų bazės, skydelyje pasirodo įspėjimas su sprendimu.
+**Pridėtos duomenų bazės.** Pakete jau yra `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (UTB lokatoriai) ir `vhfdb_eme_ghz.txt` (EME ir GHz) programos aplanke `data/db`: check partial, N+1 ir lokatoriai veikia iš karto. `vhf.csv` ir `MasterVHF.dta` paimti iš IARU 1-ojo regiono Europos VHF varžybų duomenų bazės. To paties pavadinimo failas profilio aplanke `dati` pakeičia pridėtąjį. Pirmą kartą paleidus, o vėliau kas 7 dienas programa pati atsisiunčia atnaujintus `cty.dat` ir `MASTER.SCP` (tyliai; pranešimas pasirodo tik tada, kai yra kas nors naujo). IARU roboto UTB lokatoriai patys nesiunčiami, nes svetainė to neleidžia programoms: lieka pridėtoji kopija, kol į aplanką `dati` įdėsite naują. Jei check partial neranda jokios duomenų bazės, skydelyje pasirodo įspėjimas su sprendimu.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Nustatymai › Duomenų bazės › Atidaryti duomenų bazių aplanką…) atidaro aplanką `dati`. Į jį galite rankiniu būdu nukopijuoti:
 
@@ -280,7 +285,7 @@ Sąsajos šriftas visiškai įsigalioja nuo kito paleidimo; dydis ir fiksuoto pl
 
 **File › Nuovo contest…** (Failas › Naujos varžybos…) atidaro varžybų sąrašą. Laukelyje **Cerca** (Ieškoti) įrašykite dalį pavadinimo arba Cabrillo kodo. Tai lentelė, viena eilutė varžyboms: **Data** (Data: kada varžybos vyks kitą kartą), **Contest** (Varžybos), **Cabrillo / titolo EDI** (Cabrillo / EDI pavadinimas: vardas, įrašomas į žurnalo failą), **Modi** (Režimai), **Bande** (Diapazonai), **Ore** (Valandos). Spustelėjus stulpelio pavadinimą rikiuojama, dar kartą spustelėjus – atvirkščiai; numatytoji tvarka yra pagal datą, nuo šiandien į priekį, o pasirinkimas išlieka. Įprastu šriftu parašyta data yra paskelbtoji; **≈** reiškia, kad ji apskaičiuota pagal varžybų taisyklę (pvz., «antrasis pilnas kovo savaitgalis») ir ją reikia patvirtinti; kursyvu rodomos varžybos, kurių žinomas tik mėnuo («giorno da fissare» (diena dar nenustatyta)), o pabaigoje – tos, kurių žinomas tik jau praėjęs kartas. Sustabdžius pelę ant eilutės pasirodo nuostatų tekstas. Dešinėje pasirenkama apimtis (**Tutti** (Visos), **HF**, **VHF / UHF / SHF**) ir datos (**Tutte le date** (Visos datos), **Solo date accertate** (Tik patvirtintos datos), **Prossimi 30 giorni** (Artimiausios 30 dienų)). Varžybos, skirtos kitos šalies stotims, arba tos, kuriose iš jūsų šalies taškų negaunama, rodomos **pilkai** su priežastimi šalia pavadinimo (pvz., «in classifica solo stazioni in Germania» (įskaitoje tik Vokietijos stotys), «da fuori W/VE non si fanno punti» (už W/VE ribų taškų negaunama)); šalis nustatoma iš šaukinio, nurodyto **Stazione** (Stotis). Jas vis tiek galima pasirinkti.
 
-Paleidžiant programa iš naujo atidaro paskutines varžybas ir paskutinį žurnalą. Jei varžybos atidaromos nenurodžius žurnalo, failas yra `CODICE_AAAA.yalog`.
+Paleidžiant programa iš naujo atidaro paskutines varžybas ir paskutinį žurnalą. Jei varžybos atidaromos nenurodžius žurnalo, failas yra `CODICE_AAAA.yalog`. Jei to žurnalo nepavyksta rasti (USB atmintinė, tinklo diskas ar debesis dar neparengti), programa sustoja ir klausia: **Riprova** (Bandyti dar kartą), **Scegli il log** (Pasirinkti žurnalą) arba **Comincia un log nuovo** (Pradėti naują žurnalą). Jei pradedate naują žurnalą, ankstesnis nepamirštamas: kai jis vėl atsiranda, programa jį pasiūlo.
 
 **Etapinės arba kelių vakarų varžybos.** Jei paleidžiant programą atidaryto žurnalo etapas jau baigęsis, o kitas tų pačių varžybų etapas vyksta arba prasidės per 6 valandas, programa pati atidaro naują žurnalą su tais pačiais duomenimis ir apie tai praneša. Ankstesnis žurnalas lieka nepaliestas: rasite jį **File › Apri log…** (Failas › Atidaryti žurnalą…). Taip nenutinka su žurnalu, kurį patys atidarėte per paskutines 24 valandas; dirbant keliems operatoriams arba jei datos nėra tikros, tik įspėjama. Išjungiama **Dati e categoria** (Duomenys ir kategorija), punkte **Contest a tappe** (Etapinės varžybos).
 
@@ -299,7 +304,7 @@ Kai atidarote varžybas:
 
 Žurnalas `.yalog` yra tekstinis failas, į kurį tik pridedama: kiekvienas įrašas, pakeitimas, ištrynimas ir QTC yra eilutė, iš karto įrašoma į diską. Jo pavadinimas – `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, pavyzdžiui, `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» virsta «-»): du tų pačių varžybų žurnalai, vienas iš namų, kitas iš nešiojamos stoties, atskiriami iš pavadinimo. Jei pataisote šaukinį ar lokatorių, kai žurnalas atidarytas, pasikeičia ir failo pavadinimas (ne kelių operatorių režimu). Pirmoje eilutėje yra pagrindiniai žurnalo duomenys. Ankstesnėmis versijomis sukurti žurnalai išlaiko savo pavadinimą, o duomenis gauna pirmą kartą juos atidarius. Jei kompiuteris išsijungia, prarandamas daugiausia vykstantis QSO; po strigties pusiau įrašyta eilutė perskaitant praleidžiama. **File › Apri cartella dei log** (Failas › Atidaryti žurnalų aplanką) atidaro aplanką.
 
-**Tas pats žurnalas atidarytas du kartus.** Jei žurnalas jau atidarytas kitoje YA-CONTEST kopijoje, šiame arba kitame tinklo kompiuteryje, čia jis atidaromas **tik skaitymui**, su raudona juosta viršuje: galite jį žiūrėti ir eksportuoti, bet ne įrašyti, taisyti ar trinti. Taip eilės numeriai nesikartoja. Norėdami rašyti iš čia, uždarykite kitą kopiją ir juostoje paspauskite **Rileggi il log** (Perskaityti žurnalą iš naujo).
+**Tas pats žurnalas atidarytas du kartus.** Jei žurnalas jau atidarytas kitoje YA-CONTEST kopijoje, šiame arba kitame tinklo kompiuteryje, čia jis atidaromas **tik skaitymui**, su raudona juosta viršuje: galite jį žiūrėti ir eksportuoti, bet ne įrašyti, taisyti ar trinti. Taip eilės numeriai nesikartoja. Norėdami rašyti iš čia, uždarykite kitą kopiją ir juostoje paspauskite **Rileggi il log** (Perskaityti žurnalą iš naujo). Tik skaitymui atidarytoje kopijoje pakeisti nustatymai taip pat neįrašomi. Kai atidarytos dvi kopijos su skirtingais žurnalais, kiekviena įrašo tik tai, ką pakeitėte joje.
 
 **Naujesne versija sukurtas žurnalas.** Nuo 1.0 kiekviename žurnale įrašyta, kuria YA-CONTEST versija jis sukurtas. Jei atidarote naujesnės versijos žurnalą, pavyzdžiui, antrame neatnaujintame kompiuteryje, programa pirma šalia žurnalo padaro jo kopiją, `…_versione-1-2-0.copia-data-ora.yalog`, o paskui geltonoje juostoje viršuje apie tai praneša ir nurodo kopijos kelią. Dirbti galite iš karto: duomenys, kurių ši versija nepažįsta, nematomi, bet taisant QSO ar QTC jie lieka žurnale. Kiekvienam žurnalui ir versijai daroma tik viena kopija. Jei kopijos padaryti nepavyksta, juosta nurodo priežastį, o žurnalas vis tiek atsidaro. Įspėjimas rodomas tik tada, kai žurnalo formatas iš tikrųjų pasikeitė, o ne su kiekviena versija; jis išjungiamas **Impostazioni › Rete › Backup** (Nustatymai › Tinklas › Atsarginė kopija), langelis **Log di una versione più nuova** (Naujesnės versijos žurnalas), bet kopija daroma bet kuriuo atveju.
 
@@ -404,7 +409,7 @@ Kai stotis jums atsako, į kontrolinį numerį pereikite tarpu arba Tab. Taigi p
 
 **VFO pasuktas S&P režimu** (tik HF). Jei nutolstate nuo įrašytos, bet dar nekviestos stoties, šaukinys iš lauko pašalinamas, kad neįrašytumėte vienos stoties kitos dažnyje. Jis lieka band map lange, kur buvo, su blankiu ženklu «non chiamata» (nekviesta). Jei kontrolinį numerį jau įrašėte, niekas neliečiama. Išjungiama su **Cambio di stazione in S&P** (Stoties keitimas S&P režimu; 15 skyrius).
 
-**Kada QSO patenka į žurnalą.** QSO įrašomas, kai jį užbaigiantis pranešimas iš tikrųjų pradedamas siųsti. Jei jis neišsiunčiamas (transiveris atjungtas, siųsti neleidžiama, Esc dar neprasidėjus), laukai lieka užpildyti ir matote «⚠ … neįrašytas, pranešimas neišsiųstas»: vėl paspauskite Enter arba **Ctrl+Enter**, kad vis tiek įrašytumėte. Paspaudus Esc, kai pranešimas jau eteryje, QSO yra žurnale, ir programa tai praneša. Jei nėra ko siųsti, įrašoma iš karto.
+**Kada QSO patenka į žurnalą.** QSO įrašomas, kai jį užbaigiantis pranešimas iš tikrųjų pradedamas siųsti. Jei jis neišsiunčiamas (atjungtas transiveris arba prievadas, PTT neparengtas, siųsti neleidžiama, Esc dar neprasidėjus), laukai lieka užpildyti ir matote «⚠ … neįrašytas, pranešimas neišsiųstas»: vėl paspauskite Enter arba **Ctrl+Enter**, kad vis tiek įrašytumėte. Paspaudus Esc, kai pranešimas jau eteryje, QSO yra žurnale, ir programa tai praneša. Jei nėra ko siųsti, įrašoma iš karto.
 
 Telefonijoje F5 + F2 yra du balso pranešimai vienas po kito, kai PTT įjungtas.
 
@@ -671,7 +676,7 @@ Manipuliatorius pasirenkamas **Impostazioni › Radio, keyer e audio › Manipol
 | none | be manipuliatoriaus |
 | winkeyer | WinKeyer pasirinktame prievade; greitis, svoris ir PTT laikai (naudojamo diapazono) imami iš YA-CONTEST |
 | dtr / rts | nuosekliojo prievado DTR arba RTS linija (ir tas pats prievadas kaip CAT, su vidiniu tiltu) |
-| audio | CW tonas į transiverio garso įėjimą; transiveris lieka USB/AM/FM režime |
+| audio | CW tonas į transiverio garso įėjimą; transiveris lieka USB/AM/FM režime; vienas po kito paspausti pranešimai stoja į eilę |
 | cat | CW generuoja transiveris per CAT, jei leidžia Hamlib |
 
 Naudojant DTR/RTS, jei PTT naudoja tą pačią liniją kaip manipuliatorius, atskiras PTT nenaudojamas.
@@ -1018,7 +1023,7 @@ Viskas nustatoma **Impostazioni › Radio, keyer e audio…** (Nustatymai › Tr
 
 Transiverių sąrašas imamas iš įkeltos Hamlib bibliotekos (kitu atveju iš `data/hamlib_rigs.csv`): pirmiausia Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, po to kiti gamintojai. Paieškai įrašykite pirmąsias raides. Skaičius skliaustuose yra Hamlib modelis.
 
-Jei transiveris neatsako, programa pati bando iš naujo. Nuskaitytas dažnis rodomas juostoje; transiverio režimas pakeičia programos režimą (varžybose tik FT8/FT4 arba kai įjungtas WSJT-X, DATA/USB laikomas FT8/FT4). Programa įsimena paskutinį dažnį kiekviename diapazone ir režime. Jei transiveris atmeta dažnį (neturi to diapazono, viršyta riba), ekrane ir žurnale grąžinamas tikrasis.
+Jei transiveris neatsako arba atsijungia USB kabelis, programa pati bando iš naujo: kai ryšys grįžta, nustatymų iš naujo atidaryti nereikia. Nuskaitytas dažnis rodomas juostoje; transiverio režimas pakeičia programos režimą (varžybose tik FT8/FT4 arba kai įjungtas WSJT-X, DATA/USB laikomas FT8/FT4). Programa įsimena paskutinį dažnį kiekviename diapazone ir režime. Jei transiveris atmeta dažnį (neturi to diapazono, viršyta riba), ekrane ir žurnale grąžinamas tikrasis.
 
 **DATA reiškia.** Daugelis transiverių režimą DATA (USB-D, LSB-D) naudoja ir RTTY, ir balso pranešimams iš kompiuterio. **Impostazioni › Radio, keyer e audio…** (Nustatymai › Transiveris, manipuliatorius ir garsas…) pasirinkite, ką jis reiškia žurnalui: **secondo il contest** (pagal varžybas; numatytasis), **RTTY** arba **SSB**. «Pagal varžybas» reiškia SSB varžybose su telefonija ir be RTTY bei skaitmeninių režimų, kitose – RTTY. Pasirinkus SSB, transiveris lieka DATA režime.
 
@@ -1098,7 +1103,7 @@ Automatinio serverio paieškos MQTT brokeriuose, prievadų ciklo ir UPnP iš IP-
 
 **Saugumas.**
 - Visas srautas (komandos, garsas, spektras) šifruojamas **AES-256-GCM**; kiekviena sesija turi naujus raktus (ECDH P-256 mainai, autentifikuoti susiejimo raktu: pavogęs raktą negalėtų iššifruoti anksčiau įrašytų sesijų).
-- **Susiejimo raktas** yra YA-CONTEST nustatymuose (impostazioni.json), kaip ir transiverių bei paslaugų slaptažodžiai: neduokite šio failo kitiems. Prieigai atšaukti: serveryje tam klientui «atšaukti prieigą», YA-CONTEST «Dimentica» (Pamiršti).
+- **Susiejimo raktas** yra YA-CONTEST nustatymuose (impostazioni.json ir jo kopijose `.buona` bei `.illeggibile`), kaip ir transiverių bei paslaugų slaptažodžiai: neduokite šių failų kitiems. Prieigai atšaukti: serveryje tam klientui «atšaukti prieigą», YA-CONTEST «Dimentica» (Pamiršti).
 - Skaičiai ir raktai niekada nepatenka į žurnalus: `diagnosi/remoto.log` yra tik linijos būsenos ir matavimai.
 - Serverio **fiksuotas kodas** patogus, bet mažiau saugus nei laikinas skaičius: duokite jį tik patikimiems žmonėms. Po per daug klaidingų kodų serveris sustabdo susiejimą.
 - Į internetą atidaryti serverio prievadai priima tik susietus klientus; su VPN jų atidaryti nereikia.
@@ -1268,11 +1273,13 @@ Delsą ir uodegą galima keisti kiekvienam diapazonui atskirai lange **Tabella p
 
 **Ilgiausias siuntimo laikas** (numatytai 120 sekundžių, 15 skyrius): jei pranešimas arba programos valdomas PTT eteryje užsitęsia ilgiau, siuntimas sustabdomas, įskaitant automatinį CQ; likus 10 sekundžių įspėjama. Laikas skaičiuojamas iš naujo su kiekvienu pranešimu ir kiekvienu tiesiogiai rašomu simboliu. Mikrofonas ir transiverio raktas neliečiami.
 
+**Sargas.** Kartu su programa paleidžiamas antras YA-CONTEST procesas, be lango. Jei programa siųsdama užlūžta arba priverstinai uždaroma, sargas iš karto grąžina transiverį į priėmimą; jei programa užstringa, jis tai padaro po 5 sekundžių. Priėmimo metu jis nieko nedaro ir užsidaro kartu su programa. Kai naudojamas nuoseklusis prievadas, o programa visiškai užstrigusi, jis gali veikti tik tada, kai ją uždarote Užduočių tvarkytuvėje. Naudojant IP-TRX-CTRL tuo pasirūpina serveris.
+
 > ⚠ Dėmesio: Šios apsaugos su tikrais transiveriais neišbandytos ir negali nieko padaryti, jei transiveris nebeklauso kompiuterio: transiverio arba stiprintuvo jungiklį laikykite ranka pasiekiamoje vietoje.
 
 ### TUNE
 
-Mygtukas **TUNE** siunčia nešlį tiek sekundžių, kiek nurodyta **TUNE (secondi)** (TUNE, sekundės; numatytasis 5, nuo 1 iki 60). Norėdami sustabdyti, dar kartą paspauskite TUNE arba Esc.
+Mygtukas **TUNE** siunčia nešlį tiek sekundžių, kiek nurodyta **TUNE (secondi)** (TUNE, sekundės; numatytasis 5, nuo 1 iki 60). Norėdami sustabdyti, dar kartą paspauskite TUNE arba Esc. Kol siunčiamas pranešimas, TUNE nepaleidžiamas; TUNE metu paspausta CW makrokomanda per DTR/RTS pradedama siųsti jam pasibaigus.
 
 | Režimas | Ką siunčia |
 |---|---|
@@ -1296,7 +1303,13 @@ Transiverio lango skiltis **Amplificatore** (Stiprintuvas):
 | Elecraft KPA1500 | COM 38400 arba tinklas |
 | FlexRadio PowerGenius XL | tinklas |
 
-Būsena rodoma apatinėje juostoje: OPER/STBY/TX, diapazonas, galia, SWR, temperatūra ir galimas gedimas (su ⚠, aliarmo spalva). **Spustelėjimas** ant būsenos: OPER/STBY. **Ctrl+spustelėjimas**: aliarmų atstatymas. Su **Banda automatica** (Automatinis diapazonas) stiprintuvas seka transiverio diapazoną, bet niekada siuntimo metu.
+Būsena rodoma apatinėje juostoje: OPER/STBY/TX, diapazonas, galia, SWR, temperatūra ir galimas gedimas (su ⚠, aliarmo spalva). **Spustelėjimas** ant būsenos: OPER/STBY. **Ctrl+spustelėjimas**: aliarmų atstatymas. Su **Banda automatica** (Automatinis diapazonas) stiprintuvas seka transiverio diapazoną, bet niekada siuntimo metu. Su SPE Expert **dešinysis spustelėjimas** atidaro jo skydelį.
+
+**Pannello SPE Expert** (SPE Expert skydelis; Impostazioni › Pannello SPE Expert…, Nustatymai › SPE Expert skydelis…): OPER, STBY, TUNE, antena, įėjimas, galia L/M/H, ekrano apšvietimas, išjungimas ir matuokliai: galia, antenos SWR ir SWR prieš ATU, įtampa, srovė, temperatūros. Siuntimo metu veikia tik STBY ir apšvietimas; TUNE tik STBY būsenoje. Jei stiprintuvas neparodo mygtuko poveikio, programa tai praneša ir jo nekartoja: pažiūrėkite į ekraną. Su Taurus 1.0K yra tik OPER/STBY, apšvietimas ir matuokliai. Skydelis išjungiamas **Pannello SPE Expert** (SPE Expert skydelis) skiltyje Amplificatore (Stiprintuvas).
+
+**Accendi…** (Įjungti…) įjungia Expert iš kompiuterio tik USB kabeliu, po patvirtinimo. Ne per tinklą, ne per RS-232, ne su Expert 1K-FA ir ne su Taurus 1.0K.
+
+> ⚠ Dėmesio: Įjungimas iš kompiuterio niekada nebuvo išbandytas su tikru stiprintuvu.
 
 > ⚠ Dėmesio: Stiprintuvų protokolai išbandyti su simuliatoriais, sukurtais pagal oficialius dokumentus, o ne su tikru stiprintuvu. Išsamiau `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md`.
 
@@ -1312,11 +1325,11 @@ Stiprintuvas dirba tik **leidžiamuose** diapazonuose: tuose, kuriuos apima mode
 
 Kai transiveris pereina į neleidžiamą diapazoną, veikiama pagal **Fuori dalle bande ammesse** (Už leidžiamų diapazonų):
 
-- **STBY automatico** (Automatinis STBY) (numatytasis): stiprintuvas pereina į STBY ir siunčiama be jo; jokios diapazono komandos tam diapazonui. Prieš kiekvieną programos siuntimą (CW, RTTY, balsas, CW klaviatūra) programa laukia, kol stiprintuvas patvirtins STBY: jei per sekundę nepatvirtina, nesiunčiama.
+- **STBY automatico** (Automatinis STBY) (numatytasis): stiprintuvas pereina į STBY ir siunčiama be jo; jokios diapazono komandos tam diapazonui. Prieš kiekvieną programos siuntimą (CW, RTTY, balsas, CW klaviatūra) programa laukia, kol stiprintuvas patvirtins STBY: jei per sekundę nepatvirtina, nesiunčiama. Ir leidžiamame diapazone ji iki vienos sekundės laukia, kol stiprintuvas patvirtins diapazoną: jei jis nepatvirtina, programa perjungia jį į STBY ir siunčia tik transiveriu.
 - **Blocca la trasmissione del programma** (Blokuoti programos siuntimą): jokio PTT, kol negrįšite į leidžiamą diapazoną.
 - **Solo avviso** (Tik įspėjimas).
 
-Su **Rimetti OPER** (Grąžinti OPER) stiprintuvas grįžus į leidžiamą diapazoną pats grįžta į OPER, bet tik jei STBY buvo nustatęs programa, be aliarmų ir stiprintuvui patvirtinus teisingą diapazoną. Siunčiant niekada nesiunčiamos diapazono, STBY ar OPER komandos.
+Su **Rimetti OPER** (Grąžinti OPER) stiprintuvas grįžus į leidžiamą diapazoną pats grįžta į OPER, bet tik jei STBY buvo nustatęs programa, be aliarmų ir stiprintuvui patvirtinus teisingą diapazoną. Siunčiant niekada nesiunčiamos diapazono, STBY ar OPER komandos. Siuntimo metu paprašytas diapazono keitimas arba STBY įvykdomas vos grįžus į priėmimą.
 
 Varžybų diapazonai **niekada neblokuoja** stiprintuvo: ne varžybų metu dirbama ir diplomams, įskaitant WARC ir 60 m. Su **Avvisa quando la banda non è del contest aperto** (Įspėti, kai diapazonas nepriklauso atidarytoms varžyboms) pasirodo tik įspėjimas.
 
@@ -1401,6 +1414,8 @@ Nuo vieno iki keturių sukimo įrenginių, **Nustatymai › Antenų sukimo įren
 | Alt+L / Alt+Shift+L | pasuka diapazono sukimo įrenginius į stotį, esančią šaukinio lauke / ilguoju keliu |
 | Ctrl+Shift+B | **sustabdo visus sukimo įrenginius** |
 
+Po **STOP** programa rašo «fermo» (sustojo) tik tada, kai mato, kad antena nejuda. Jei STOP neperduodamas, ji kartoja jį dvi minutes ir apie tai praneša; jei po trijų STOP antena vis dar sukasi, išjunkite valdiklio maitinimą. EasyComm I neturi komandos STOP.
+
 **Draudžiami sektoriai.** Rašomi po vieną eilutėje, laipsniais ir pagal laikrodžio rodyklę, jei norite – su pavadinimu: `120-150 tetto del vicino` (kaimyno stogas). Antras intervalas toje pačioje eilutėje arba pavadinimas, kuriame yra du brūkšneliu sujungti skaičiai (`casa 12-14`), atmetamas. Ankstesnis būdas, be pavadinimų ir su kabliataškiu (`300-20; 90-110`), tebetinka. Jie raudonai matomi krypčių rožėse ir žemėlapyje (paslepiami kortelėje **Parinktys**), o klausymo ratas praleidžia į juos patenkančius etapus. Sukimo įrenginys ten nesisuka ir, jei valdomas tiesiogiai, renkasi kelią, kuris jų nekerta; jei tokio nėra, jis nejuda ir programa nurodo, kuris sektorius trukdo. Su YA-ROT, PstRotator, N1MM formatu ir nuotoliniu serveriu tikrinamas tik tikslas, nes kelią parenka jie patys.
 
 **Sauga.** Jei sukimo įrenginiui duota komanda, bet padėtis nesikeičia 10 sekundžių, arba jis sukasi ilgiau nei 120 sekundžių, programa jį sustabdo ir įspėja (**Sukimo įrenginys užstrigo** ir **Ilgiausias sukimas**, 0 = kontrolė išjungta). Reikia sukimo įrenginio, kuris praneša savo padėtį.
@@ -1441,7 +1456,7 @@ Ką daro programa:
 
 ## 11. Klasteris ir spotai
 
-Lange **Impostazioni › Rete…** (Nustatymai › Tinklas…), skiltyje **Cluster / RBN / skimmer**, pasirinkite mazgą iš sąrašo: 58 viešieji mazgai su CW/RTTY skimeriais (failas `data/clusters.csv`), pirmiausia RBN serveriai, po to Italijos mazgai, Europos mazgai ir likęs pasaulis. Šalia pavadinimo nurodytas skimerio tipas. Arba pasirinkite vieną iš dviejų **indirizzi tuoi** (savų adresų; host:prievadas). Su **Connetti all'avvio** (Prisijungti paleidžiant) programa prisijungia jūsų šaukiniu; pagal numatytuosius nustatymus išjungta.
+Lange **Impostazioni › Rete…** (Nustatymai › Tinklas…), skiltyje **Cluster / RBN / skimmer**, pasirinkite mazgą iš sąrašo: 58 viešieji mazgai su CW/RTTY skimeriais (failas `data/clusters.csv`), pirmiausia RBN serveriai, po to Italijos mazgai, Europos mazgai ir likęs pasaulis. Šalia pavadinimo nurodytas skimerio tipas. Arba pasirinkite vieną iš dviejų **indirizzi tuoi** (savų adresų; host:prievadas). Su **Connetti all'avvio** (Prisijungti paleidžiant) programa prisijungia jūsų šaukiniu; pagal numatytuosius nustatymus išjungta. Jei klasteris 15 minučių nieko nebesiunčia, programa pati prisijungia iš naujo ir praneša apie tai apatinėje juostoje.
 
 | Veikla | Rekomenduojamas mazgas |
 |---|---|
@@ -1517,12 +1532,18 @@ Kelios YA-CONTEST kopijos tinkle dalijasi žurnalu, su siuntimo interlock. Nusta
 2. Vienoje darbo vietoje: **Collega più postazioni** (Sujungti kelias darbo vietas) įjungta, **Questa postazione** (Ši darbo vieta) = principale (pagrindinė).
 3. Kitose: secondaria (antrinė), su **Indirizzo della principale** (Pagrindinės darbo vietos adresas; pvz., 192.168.1.10).
 4. **Nome della postazione** (Darbo vietos pavadinimas) kiekvienoje skirtingas (pvz., RUN1, MULT; tuščias = kompiuterio pavadinimas). Jei dviejų kompiuterių pavadinimas toks pat, antrasis atmetamas su pranešimu, kad jį reikia pakeisti.
-5. Visose tas pats **Porta TCP** (TCP prievadas; numatytasis 12070) ir tas pats **Parola segreta** (Slaptažodis).
+5. Visose tas pats **Porta TCP** (TCP prievadas; numatytasis 12070). **Parola segreta** (Slaptažodis) pagrindinė darbo vieta sukuria pati: kitose jo įrašyti nereikia.
 6. **Trasmettitore** (Siųstuvas): 1 (run) arba 2 (mult / TX2).
+
+**Kompiuterio priėmimas į tinklą.** Pirmą kartą antrinė darbo vieta prašo prisijungti: abiejuose kompiuteriuose viršuje pasirodo tas pats 6 skaitmenų kodas. Jei jis sutampa, pagrindinėje darbo vietoje paspauskite **Accetta** (Priimti). Kompiuteris gauna slaptažodį ir lieka tarp **PC di fiducia** (Patikimi kompiuteriai; **Impostazioni › Rete…**, Nustatymai › Tinklas…): kitus kartus jis prisijungia pats. Po **Rifiuta** (Atmesti) tas kompiuteris nebeprašo: **Chiedi di nuovo** (Prašyti dar kartą) bando iš naujo.
+
+Jei patikimas kompiuteris prisistato kitu raktu, tinklas sustoja ir klausia: **È lo stesso PC** (Tai tas pats kompiuteris) spauskite tik tada, jei programą jame įdiegėte iš naujo arba įdiegėte senesnę versiją. **Togli** (Pašalinti) pagrindinėje darbo vietoje pašalina kompiuterį iš tinklo ir pakeičia slaptažodį; kiti naująjį gauna savaime.
+
+Kompiuteris su senesne versija prašyti nemoka: atnaujinkite jį arba slaptažodį į jį nukopijuokite ranka (**Mostra** (Rodyti) arba **Copia** (Kopijuoti) pagrindinėje darbo vietoje). Visus kompiuterius atnaujinkite kartu, niekada varžybų metu.
 
 Kiekvienos darbo vietos QSO ir QTC patenka į kitų žurnalą; taip pat ir pakeitimai bei ištrynimai. Jau užpildytas žurnalas pradedamas pirmuoju sinchronizavimu. Ryšio būsena rodoma apatinėje juostoje. Šalia žurnalo yra failas `.multiop.json` su bendrinimo būsena. Varžybose su eilės numeriu numeris **rezervuojamas pagrindinėje stotyje**, kai perduodate kontrolinį numerį (telefonija – kai pereinate nuo šaukinio prie kontrolinio numerio): būtent jis įrašomas į žurnalą, ir, kol tinklas veikia, du operatoriai niekada nesiunčia to paties. Jei QSO nepavyksta, numeris lieka tarpu sekoje. Jei pagrindinė stotis neatsako, įspėjimas praneša, kad naudojamas to kompiuterio skaitiklis.
 
-**Kitoks žurnalas.** Jei antrinės darbo vietos žurnale yra kitas šaukinys arba QSO, nuo tinklo QSO nutolę daugiau kaip 3 valandas, nesikeičiama jokiais QSO, kol nepasirenkate: **Log nuovo vuoto** (Naujas tuščias žurnalas; jis užpildomas tinklo QSO, o dabartinis lieka archyve), **Unisci** (Sujungti; abu žurnalai tampa vienu, visiems) arba **Annulla** (Atšaukti; darbo vieta lieka neprijungta, **Collega** (Prijungti) viršutinėje juostoje bando dar kartą). Prieš pat varžybas sukurtas bandomasis žurnalas gali atrodyti toks pat: patikrinkite patys.
+**Kitoks žurnalas.** Jei antrinės darbo vietos žurnale yra kitas šaukinys (net jei žurnalas tuščias) arba QSO, nuo tinklo QSO nutolę daugiau kaip 3 valandas, nesikeičiama jokiais QSO, kol nepasirenkate: **Log nuovo vuoto** (Naujas tuščias žurnalas; jis užpildomas tinklo QSO, o dabartinis lieka archyve), **Unisci** (Sujungti; abu žurnalai tampa vienu, visiems) arba **Annulla** (Atšaukti; darbo vieta lieka neprijungta, **Collega** (Prijungti) viršutinėje juostoje bando dar kartą). Prieš pat varžybas sukurtas bandomasis žurnalas gali atrodyti toks pat: patikrinkite patys.
 
 **Kompiuterių laikas.** Jei darbo vietos ir pagrindinės darbo vietos laikrodžiai skiriasi daugiau nei 2 sekundėmis, pasirodo įspėjimas. Laikrodžiai nekeičiami: sinchronizuokite juos operacinėje sistemoje.
 
@@ -1539,6 +1560,8 @@ Kiekvienos darbo vietos QSO ir QTC patenka į kitų žurnalą; taip pat ir pakei
 Žinutės lieka, kol programa atidaryta.
 
 ### Jei pagrindinė darbo vieta sustoja
+
+Jei pagrindinė darbo vieta atsako, bet kompiuterio neįsileidžia, juostoje rašoma «Non collegato» (Neprijungta) ir priežastis: slaptažodis, laikrodis, jau naudojamas pavadinimas, kitos varžybos. Tokiu atveju **Diventa principale** (Tapti pagrindine) nerodoma: jų būtų dvi.
 
 Po 5 sekundžių be atsakymo antrinėse darbo vietose viršuje pasirodo juosta «Tinklas neveikia nuo …». Kiekvienas toliau įrašinėja savo kompiuteryje.
 
@@ -1585,11 +1608,11 @@ Prieš kiekvieną siuntimą (makrokomanda, balsas, TUNE, CW klaviatūra) darbo v
 
 IAC varžybose kiekvieną šaukinį naudoja tik jo savininkas. Grupė gali dirbti su vienu žurnalu, iš to paties kompiuterio arba iš kelių kompiuterių tinkle: kiekvienas operatorius turi savo pakartotinius, savo premijas, savo taškus ir savo EDI failus. Su skyriaus šaukiniu (IQ) žurnalas lieka vienas, o operatoriai nurodomi operatorių lauke.
 
-**Operatoriai.** **Impostazioni › Operatori, ognuno col suo nominativo…** (Nustatymai › Operatoriai, kiekvienas su savo šaukiniu…) paspauskite **Aggiungi un operatore** (Pridėti operatorių) ir įrašykite šaukinį, lokatorių, vatus, vardą, el. paštą, PClub (ARI skyriaus kodas, 3 simboliai) ir, jei reikia, subkategoriją. Tušti lokatoriaus ir vatų laukai reiškia žurnalo savininko duomenis. Viršuje pateiktos taisyklės, kurias reikia žinoti prieš pradedant. Jei pataisote šaukinį, jis pasikeičia ir to operatoriaus jau padarytuose QSO, čia ir kitose darbo vietose. Naują žurnalą pradeda savininkas.
+**Operatoriai.** **Impostazioni › Operatori, ognuno col suo nominativo…** (Nustatymai › Operatoriai, kiekvienas su savo šaukiniu…) paspauskite **Aggiungi un operatore** (Pridėti operatorių) ir įrašykite šaukinį, lokatorių, vatus, vardą, el. paštą, PClub (ARI skyriaus kodas, 3 simboliai) ir, jei reikia, subkategoriją. Tušti lokatoriaus ir vatų laukai reiškia žurnalo savininko duomenis. Viršuje pateiktos taisyklės, kurias reikia žinoti prieš pradedant. Jei pataisote šaukinį, net ir savininko, jis pasikeičia jau padarytuose QSO ir nebaigtuose įrašuose, čia ir kitose prijungtose darbo vietose; kas ten dirba tuo šaukiniu, gauna teisingąjį. Naują žurnalą pradeda savininkas.
 
 **Operatoriaus keitimas.** Spustelėkite šaukinį šalia **Operatore:** (Operatorius), po laukais, ir pasirinkite, kas dabar dirba; arba įrašykite **OPON** ir paspauskite Enter. Nuo tada pranešimuose, QSO ir rezultate naudojamas jo šaukinys, lokatorius ir galia. Žurnalo stulpelis **Operatore** (Operatorius) rodo, kieno yra kiekvienas QSO. Vėl atidarius žurnalą, tęsiama su tuo, kas dirbo paskutinis.
 
-**Keli kompiuteriai tinkle.** Kiekvienas QSO lieka to, kas jį padarė. Tačiau **operatorių duomenys tinklu neperduodami**: šaukinį, lokatorių ir visa kita reikia įrašyti kiekviename kompiuteryje. Jei gaunamas QSO operatoriaus, kurio ten nėra, eilutėje **Operatore** (Operatorius) pasirodo **⚠ NOMINATIVO: da completare** (reikia papildyti): spustelėkite, patikrinkite šaukinį ir lokatorių, tada **OK**. Jo QSO kitiems neskaičiuojami; kol lokatorius tuščias, kilometrai skaičiuojami nuo savininko lokatoriaus. Jei vietoj šaukinio yra «?», įrašykite, kas padarė tuos QSO.
+**Keli kompiuteriai tinkle.** Kiekvienas QSO lieka to, kas jį padarė. Tačiau **operatorių duomenys tinklu neperduodami**: šaukinį, lokatorių ir visa kita reikia įrašyti kiekviename kompiuteryje. Perduodamas tik šaukinio pataisymas, ir tik tuo metu prijungtiems kompiuteriams: kompiuteryje, kuris buvo atjungtas, pataisykite jį ir ten. Jei gaunamas QSO operatoriaus, kurio ten nėra, eilutėje **Operatore** (Operatorius) pasirodo **⚠ NOMINATIVO: da completare** (reikia papildyti): spustelėkite, patikrinkite šaukinį ir lokatorių, tada **OK**. Jo QSO kitiems neskaičiuojami; kol lokatorius tuščias, kilometrai skaičiuojami nuo savininko lokatoriaus. Jei vietoj šaukinio yra «?», įrašykite, kas padarė tuos QSO.
 
 **Kopijuoti iš ankstesnio žurnalo.** Paruošia sąrašą, **QSO neįrašo**: nuostatai reikalauja, kad kiekvienas operatorius iš tikrųjų padarytų savąjį.
 
@@ -1597,7 +1620,7 @@ IAC varžybose kiekvieną šaukinį naudoja tik jo savininkas. Grupė gali dirbt
 - Spustelėjus stotį arba paspaudus **Alt+D** pirmajai, į laukus įrašomas šaukinys ir lokatorius, kuriuos reikia patvirtinti. Dažnis nesikeičia ir niekas nesiunčiama.
 - Pakvieskite stotį ir padarykite QSO: jis patenka į žurnalą paspaudus Enter, su savo raportu ir savo laiku. Tada stotis iš sąrašo dingsta.
 
-**Po vieną EDI kiekvienam operatoriui ir diapazonui.** **File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) įrašo juos visus kartu; su **File di:** (Kieno failai) pasirenkate, kieno patikrą žiūrėti. Kiekvienas siunčia savuosius. Subkategorija (NEWBIE, PORTATILE) įrašoma į failo pastabas. Jei importuojate EDI, Cabrillo ar ADIF failą operatoriaus, kurio žurnale nėra, jis įtraukiamas į grupę su savo QSO; dėl Cabrillo ir ADIF programa pirma klausia (**Aggiungi e importa** (Pridėti ir importuoti)). Paskui patikrinkite jo duomenis tarp operatorių.
+**Po vieną EDI kiekvienam operatoriui ir diapazonui.** **File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) įrašo juos visus kartu; su **File di:** (Kieno failai) pasirenkate, kieno patikrą žiūrėti. Kiekvienas siunčia savuosius. Subkategorija (NEWBIE, PORTATILE) įrašoma į failo pastabas. Jei importuojate EDI, Cabrillo ar ADIF failą operatoriaus, kurio žurnale nėra, jis įtraukiamas į grupę su savo QSO; tai nurodyta suvestinėje prieš importuojant. Paskui patikrinkite jo duomenis tarp operatorių.
 
 **Kas išvedama ir su kokiu šaukiniu.** QSO išvedamas tik su to, kas jį padarė, šaukiniu. Kur paslauga priima tik vieną šaukinį, kiti QSO neįtraukiami, ir įspėjimas nurodo, kiek jų yra.
 
@@ -1639,7 +1662,7 @@ Kelio **nominativo di stazione** (stoties šaukinys) tame kelyje pakeičia jūs�
 
 > ⚠ Dėmesio: Nesiųskite kelio į tą patį prievadą, kuriuo YA-CONTEST priima iš WSJT-X: dvi programos tame pačiame kompiuteryje negali klausytis to paties prievado (išskyrus multicast). Grįžtantys paties YA-CONTEST QSO bet kuriuo atveju ignoruojami.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (numatytasis išjungta, prievadas 2237): dekodavimai rodomi Testo ricevuto (Priimtas tekstas), WSJT-X įrašyti QSO savaime patenka į žurnalą («Registrato da …», Įrašė …), su dekoduotu lokatoriumi, jei kontroliniame numeryje jo nėra; tas pats QSO, atėjęs du kartus, atmetamas. Režimas seka WSJT-X tik tada, kai transiveris yra DATA režime arba kai nėra CAT; CW, SSB ir FM lieka transiverio režimas. Varžybose be telefonijos jis seka ir esant SSB. Be CAT diapazoną nurodo WSJT-X: 28,074 MHz yra 10 metrų arba 144 MHz, jei lange **Tabella per banda…** (Lentelė pagal diapazoną…) yra toks transverteris, o varžybos tik VHF. Jei varžybos to režimo neleidžia, QSO į žurnalą nepatenka: jis lieka WSJT-X žurnale, ir apie tai pranešama. Jei prievadą jau naudoja kita programa (JTAlert, GridTracker, kita žurnalo programa), naudokite **Indirizzo multicast** (Multicast adresas) 224.0.0.1, tą patį ir WSJT-X (Settings › Reporting › UDP Server): taip gauna visos.
+**WSJT-X / JTDX / MSHV / NBMODES** (numatytasis išjungta, prievadas 2237): dekodavimai rodomi Testo ricevuto (Priimtas tekstas), WSJT-X įrašyti QSO savaime patenka į žurnalą («Registrato da …», Įrašė …), su dekoduotu lokatoriumi, jei kontroliniame numeryje jo nėra; tas pats QSO, atėjęs du kartus, atmetamas. Režimas seka WSJT-X tik tada, kai transiveris yra DATA režime arba kai nėra CAT; CW, SSB ir FM lieka transiverio režimas. Varžybose be telefonijos jis seka ir esant SSB. Be CAT diapazoną nurodo WSJT-X: 28,074 MHz yra 10 metrų arba 144 MHz, jei lange **Tabella per banda…** (Lentelė pagal diapazoną…) yra toks transverteris, o varžybos tik VHF. Jei varžybos to režimo neleidžia, QSO į žurnalą nepatenka: jis lieka WSJT-X žurnale, ir apie tai pranešama. Jei prievadą jau naudoja kita programa (JTAlert, GridTracker, kita žurnalo programa), naudokite **Indirizzo multicast** (Multicast adresas) 224.0.0.1, tą patį ir WSJT-X (Settings › Reporting › UDP Server): taip gauna visos. Galioja tik šiame kompiuteryje veikiančios programos; jei jūsų WSJT-X yra kitame kompiuteryje, įjunkite **Da un altro PC** (Iš kito kompiuterio).
 
 ### Rezultatas internete
 
@@ -1680,13 +1703,13 @@ Kai kurios varžybos skirtinguose serveriuose vadinasi skirtingai, ir YA-CONTEST
 
 ### Atsarginė kopija
 
-**Cartella di copia (anche cloud)** (Kopijų aplankas, gali būti debesyje): pavyzdžiui, OneDrive arba Dropbox aplankas arba USB atmintinė. Žurnalas kopijuojamas kas 10 QSO ir kas 10 minučių į naują failą, `… .copia-data-ora.yalog`; lieka 5 paskutinės kiekvieno žurnalo kopijos.
+**Cartella di copia (anche cloud)** (Kopijų aplankas, gali būti debesyje): pavyzdžiui, OneDrive arba Dropbox aplankas arba USB atmintinė. Įrašykite jį arba pasirinkite mygtuku **Sfoglia…** (Naršyti…). Žurnalas kopijuojamas kas 10 QSO ir kas 10 minučių į naują failą, `… .copia-data-ora.yalog`; lieka 5 paskutinės kiekvieno žurnalo kopijos.
 
 Jei aplankas nenurodytas, atidarant naujas varžybas geltona juosta viršuje jį pasiūlo: **Scegli la cartella…** (Pasirinkti aplanką…), **Non chiedermelo più** (Daugiau neklausti) arba **Chiudi** (Uždaryti) (langelis **Senza cartella** (Be aplanko)). Jei kopijuoti nebepavyksta, pavyzdžiui, atsijungus USB atmintinei, juosta tai rodo su priežastimi, kol kopijavimas vėl neatsinaujina; atidarytas žurnalas neliečiamas.
 
 ### Club Log
 
-Su **Invia i QSO a Club Log** (Siųsti QSO į Club Log) kiekvienas ką tik įrašytas QSO siunčiamas į clublog.org varžybose **DXpedition**; su **Anche nei contest** (Ir varžybose) – visose varžybose. Nesant tinklo QSO lieka eilėje ir išsiunčiami, kai tinklas atsiranda. Reikia **E-mail**, **Password** (Slaptažodis; geriau Club Log «Application Password»), **Nominativo del log** (Žurnalo šaukinys; tuščias = atidarytų varžybų šaukinys) ir **Chiave API** (API raktas), kurį Club Log suteikia paprašius per savo pagalbos tarnybą.
+Su **Invia i QSO a Club Log** (Siųsti QSO į Club Log) kiekvienas ką tik įrašytas QSO siunčiamas į clublog.org varžybose **DXpedition**; su **Anche nei contest** (Ir varžybose) – visose varžybose. Nesant tinklo QSO lieka eilėje ir išsiunčiami, kai tinklas atsiranda. Jei Club Log atmeta QSO, apatinė juosta nurodo, kurį ir kodėl, o kiti siunčiami toliau. Reikia **E-mail**, **Password** (Slaptažodis; geriau Club Log «Application Password»), **Nominativo del log** (Žurnalo šaukinys; tuščias = atidarytų varžybų šaukinys) ir **Chiave API** (API raktas), kurį Club Log suteikia paprašius per savo pagalbos tarnybą.
 
 **File › Invia tutto il log a Club Log** (Failas › Siųsti visą žurnalą į Club Log) siunčia visą žurnalą vienu failu: pirmajam siuntimui arba po ilgo tinklo nebuvimo. IAC varžybose, dirbant grupe, siunčiami tik vieno šaukinio QSO (12 skyrius).
 
@@ -1736,9 +1759,9 @@ Cabrillo ypatumai pagal nuostatus:
 - siųstuvo stulpelis WRTC, multi-two ir multi-single kategorijoms, kurios leidžia mult stotį;
 - CQ WW RTTY: «DX» stotims už JAV ir Kanados ribų; IOTA: CATEGORY-DXPEDITION.
 
-**Importas.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Failas › Importuoti › Cabrillo, ADIF arba EDI žurnalas…) prideda QSO prie atidarytų varžybų, praleisdamas jau esamus (tas pats šaukinys, diapazonas, režimas ir minutė; jei faile tą pačią minutę yra du, o žurnale tik vienas, kitas įtraukiamas). WAE varžybose iš Cabrillo (taip pat ir N1MM sukurto) įkeliami ir **QTC**, priimti bei išsiųsti, nekartojant jau esamų. **File › Importa › Definizione di contest N1MM (.udc)…** (Failas › Importuoti › N1MM varžybų aprašas (.udc)…) prideda varžybas (išsaugomos profilio aplanke `contest`): patikrinkite taškus ir daugiklius, UDC aprašo ne viską.
+**Importas.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Failas › Importuoti › Cabrillo, ADIF arba EDI žurnalas…) pirma parodo visų pasirinktų failų suvestinę: šaukinį, datas, naujus ir jau žurnale esančius QSO bei įspėjimus (kitos varžybos, kitas šaukinys, ne varžybų laikas). Paspaudus **Importa** (Importuoti), programa šalia originalo padaro žurnalo kopiją ir prideda QSO, praleisdama jau esamus (tas pats šaukinys, diapazonas, režimas ir minutė; jei faile tą pačią minutę yra du, o žurnale tik vienas, kitas įtraukiamas). WAE varžybose iš Cabrillo (taip pat ir N1MM sukurto) įkeliami ir **QTC**, priimti bei išsiųsti, nekartojant jau esamų. **File › Importa › Definizione di contest N1MM (.udc)…** (Failas › Importuoti › N1MM varžybų aprašas (.udc)…) prideda varžybas (išsaugomos profilio aplanke `contest`): patikrinkite taškus ir daugiklius, UDC aprašo ne viską. **Modifica › Annulla ultima modifica al log** (Taisa › Atšaukti paskutinį žurnalo pakeitimą) pašalina viską kartu, įskaitant QTC, ir kitose darbo vietose.
 
-**EDI failo importas.** Pirma parodoma peržiūra: kiek QSO yra naujų, kiek jau yra žurnale (ta pati stotis ir diapazonas per 10 minučių; kur režimas svarbus pakartotiniams, CW ir telefonija yra du QSO), ir įspėjimas, jei failas yra iš kitų varžybų arba su kitu šaukiniu. `ERROR` eilutės neįtraukiamos. QSO įtraukiami tik paspaudus mygtuką **Unisci** (Sujungti), o **Modifica › Annulla ultima modifica al log** (Taisa › Atšaukti paskutinį žurnalo pakeitimą) pašalina juos visus kartu.
+**EDI failo importas.** Suvestinėje QSO laikomas jau esančiu žurnale, jei sutampa stotis ir diapazonas 10 minučių ribose (kur režimas svarbus pakartotiniams, CW ir telefonija yra du QSO). `ERROR` eilutės neįtraukiamos.
 
 Žurnalas organizatoriui siunčiamas per jo svetainę arba el. paštu, su eksportuotu Cabrillo (arba EDI) failu.
 
@@ -1759,7 +1782,7 @@ Cabrillo ypatumai pagal nuostatus:
 
 ### EDI žurnalų paruošimas siuntimui
 
-**File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) iš karto įrašo po EDI failą kiekvienam diapazonui, kuriame dirbta, į `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (nešiojamojoje versijoje į `profilo/EDI`; mygtuku **Cambia cartella…** (Keisti aplanką…) pasirenkate kitą), taip pat ataskaitą `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ir patikrina juos taip, kaip tai daro tikrinimo robotai (IARU/ARI robotas, VHFcc, UBN ataskaitos). Viršuje suvestinė pagal diapazonus: QSO, pakartotiniai, taškai, rezultatas, ODX, sekcija ir kategorija. Žemiau pastabos, pagal diapazonus ir pirmiausia klaidos: trūkstami, neteisingi arba 4 ženklų lokatoriai; lokatorius, kuris skiriasi nuo esančio duomenų bazėse (call history, MasterVHF, CALL3, vhf.csv: rodomi abu) arba nuo tos pačios stoties nurodyto kitame diapazone; lokatorius, sutampantis su jūsų; dažnis už failo diapazono ribų; nepažymėti pakartotiniai; QSO už datų ribų arba ilgesni už varžybų trukmę; trūkstami, neskaitiniai, pasikartojantys arba su spragomis RST ir eilės numeriai; režimo kodas, nesutampantis su RST; neteisingi šaukiniai; nepilna antraštė (PCall, PWWLo, PSect, PBand, RName, el. paštas RHBBS, operatoriai kelių operatorių kategorijoje, TName); perskaičiuoti taškai, sumos ir ODX; neįprasti atstumai mikrobangose. Europoje lokatorius varžybų metu nekeičiamas: QSO, išsiųstas su kitu lokatoriumi, arba skirtingų diapazonų failai su skirtingu PWWLo yra klaidos. Spustelėjus pastabą QSO pažymimas žurnale (dukart spustelėkite žurnale, kad pataisytumėte); tada **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti). Jei nuostatų sekcija nepasirinkta, langas tai praneša, o **Dati e categoria…** (Duomenys ir kategorija…) leidžia ją pasirinkti. **Apri cartella** (Atidaryti aplanką) parodo failus, paruoštus įkelti į varžybų svetainę.
+**File › Prepara i log EDI per l'invio…** (Failas › Paruošti EDI žurnalus siuntimui…) iš karto įrašo po EDI failą kiekvienam diapazonui, kuriame dirbta, į `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (nešiojamojoje versijoje į `profilo/EDI`; mygtuku **Cambia cartella…** (Keisti aplanką…) pasirenkate kitą), taip pat ataskaitą `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, ir patikrina juos taip, kaip tai daro tikrinimo robotai (IARU/ARI robotas, VHFcc, UBN ataskaitos). Viršuje suvestinė pagal diapazonus: QSO, pakartotiniai, taškai, rezultatas, ODX, sekcija ir kategorija. Žemiau pastabos, pagal diapazonus ir pirmiausia klaidos: trūkstami, neteisingi arba 4 ženklų lokatoriai; lokatorius, kuris skiriasi nuo esančio duomenų bazėse (call history, MasterVHF, CALL3, vhf.csv: rodomi abu) arba nuo tos pačios stoties nurodyto kitame diapazone; lokatorius, sutampantis su jūsų; dažnis už failo diapazono ribų; nepažymėti pakartotiniai; QSO už datų ribų arba ilgesni už varžybų trukmę; trūkstami, neskaitiniai, pasikartojantys arba su spragomis RST ir eilės numeriai; režimo kodas, nesutampantis su RST; neteisingi šaukiniai; nepilna antraštė (PCall, PWWLo, PSect, PBand, RName, el. paštas RHBBS, operatoriai kelių operatorių kategorijoje, TName); perskaičiuoti taškai, sumos ir ODX; neįprasti atstumai mikrobangose. Europoje lokatorius varžybų metu nekeičiamas: QSO, išsiųstas su kitu lokatoriumi, arba skirtingų diapazonų failai su skirtingu PWWLo yra klaidos. Spustelėjus pastabą QSO pažymimas žurnale (dukart spustelėkite žurnale, kad pataisytumėte); tada **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti). Jei nuostatų sekcija nepasirinkta, langas tai praneša, o **Dati e categoria…** (Duomenys ir kategorija…) leidžia ją pasirinkti. **Apri cartella** (Atidaryti aplanką) parodo failus, paruoštus įkelti į varžybų svetainę. Jei EDI failą pakeitėte ranka, programa pati jo neperrašo: ji klausia **Tieni il mio** (Palikti manąjį) arba **Riscrivi** (Perrašyti). Paliktas failas lieka koks buvęs, net jei paskui pataisote žurnalą; **Ricontrolla e riscrivi** (Tikrinti dar kartą ir perrašyti) klausia iš naujo.
 
 **Kur siųsti.** Viršuje nurodytas adresas, kuriuo siunčiami žurnalai, terminas ir nuostatų pastabos, su **Apri** (Atidaryti), kad pereitumėte į svetainę arba paštą. Programa pati nieko nesiunčia. Jei diapazonų terminai baigiasi skirtingomis dienomis, stulpelis **Entro il** (Iki) šalia kiekvieno diapazono nurodo jo datą; viršuje ir paleidimo priminime yra artimiausia. IAC varžybose, dirbant grupe, yra po failą kiekvienam operatoriui ir kiekvienam diapazonui (12 skyrius).
 
@@ -1964,7 +1987,7 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 
 **Schermo** (Ekranas): **Disegno software** (Programinis piešimas) – kai su senomis vaizdo tvarkyklėmis langas juodas, mirga arba stringa; galioja nuo kito paleidimo.
 
-**Amplificatore** (Stiprintuvas): Modello (Modelis), Porta COM dell'ampli (Stiprintuvo COM prievadas), Velocità (Greitis; 0 = modelio standartas), Indirizzo IP (IP adresas; tinklo stiprintuvas; tuščias = COM prievadas), Porta di rete (Tinklo prievadas; 0 = standartinis), Banda automatica (Automatinis diapazonas; numatytasis įjungta).
+**Amplificatore** (Stiprintuvas): Modello (Modelis), Porta COM dell'ampli (Stiprintuvo COM prievadas), Velocità (Greitis; 0 = modelio standartas), Indirizzo IP (IP adresas; tinklo stiprintuvas; tuščias = COM prievadas), Porta di rete (Tinklo prievadas; 0 = standartinis), Banda automatica (Automatinis diapazonas; numatytasis įjungta), Pannello SPE Expert (SPE Expert skydelis; numatytasis įjungta).
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP įrenginys): Dispositivo (Įrenginys; numatytasis jokio), Porta COM del dispositivo (Įrenginio COM prievadas), Velocità (Greitis; 9600), Cuffie (Ausinės; numatytasis tik transiveris su fokusu), Banda al dispositivo (Diapazonas įrenginiui; išjungta) ir mygtukas **Prova manuale…** (Rankinis bandymas…). Išsamiau 10 skyriuje, «SO2R: OTRSP įrenginys».
 
@@ -1976,14 +1999,14 @@ Paspaudus OK varžybos atidaromos iš naujo, o taškai perskaičiuojami.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (sąrašas arba savas adresas), Indirizzo tuo n. 1 e n. 2 (Jūsų adresas Nr. 1 ir Nr. 2), Connetti all'avvio (Prisijungti paleidžiant) |
 | Band map | tvarka, laisvi tarpai su spalva ir atstumais; Tieni gli spot scritti da persone (Laikyti žmonių parašytus spotus; 30 minučių) ir Tieni gli spot automatici (Laikyti automatinius spotus; 30 minučių), nuo 5 iki 240; CQ atstumas nuo 50 MHz: nuo silpno balso (3000 Hz) ir nuo labai stipraus (10000 Hz); Frequenza di chiamata (Kvietimo dažnis; įspėjimas, įjungta); Distanza per «Nascondi oltre… km» (Atstumas parinkčiai «Slėpti toliau nei… km»; 800) (11 skyrius) |
-| Altri programmi (Kitos programos) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP pranešimai kaip N1MM, Paskirtis ir RadioInfo iš karto virš (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
+| Altri programmi (Kitos programos) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (UDP pranešimai kaip N1MM, Paskirtis ir RadioInfo iš karto virš (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (Iš kito kompiuterio; išjungta), Porta UDP (UDP prievadas), Indirizzo multicast (Multicast adresas) |
 | Punteggio online (Rezultatas internete) | Questo contest (Šios varžybos), Tutti i contest (Visos varžybos), Ogni (minuti) (Kas, minutės), contestonlinescore.com su Nominativo e Password COSB (COSB šaukinys ir slaptažodis), contestscope.com, contest.run su Utente e Password (Naudotojas ir slaptažodis), Altri server (Kiti serveriai) su Utente e Password, Ultimo invio (Paskutinis siuntimas) ir Invia ora (Siųsti dabar) |
 | Aggiornamento automatico (Automatinis atnaujinimas) | Cerca da solo le versioni nuove (Automatiškai ieškoti naujų versijų); Versione nuova (Nauja versija: atsisiųsti ir įdiegti uždarant programą); Questa installazione (Šis diegimas): tipas, paskutinė patikra ir, jei reikia, rankinė komanda (2 skyrius) |
 | Backup (Atsarginė kopija) | Cartella di copia (Kopijų aplankas); Senza cartella (Be aplanko: pasiūlyti jį atidarant naujas varžybas); Log di una versione più nuova (Naujesnės versijos žurnalas; įspėjimas, įjungta) |
 | Club Log | Invia i QSO (Siųsti QSO), Anche nei contest (Ir varžybose), E-mail, Password (Slaptažodis), Nominativo del log (Žurnalo šaukinys), Chiave API (API raktas) |
 | QRZ.com | Cerca i nominativi (Ieškoti šaukinių), Utente (Naudotojas), Password (Slaptažodis), Invia i QSO al logbook (Siųsti QSO į logbook), Anche nei contest (Ir varžybose), Chiave API del logbook (Logbook API raktas) |
 | QLog | Invia i QSO a QLog (Siųsti QSO į QLog), Metodo (Metodas: Database arba UDP), File qlog.db (Failas qlog.db) ir Sfoglia (Naršyti), Copia di sicurezza (Atsarginė kopija), Schemi più recenti (Naujesnės schemos), Indirizzo UDP di QLog (QLog UDP adresas), Prova (Bandyti) |
-| Multi-operatore (Keli operatoriai) | Collega più postazioni (Sujungti kelias darbo vietas), Questa postazione (Ši darbo vieta), Nome (Pavadinimas), Indirizzo della principale (Pagrindinės darbo vietos adresas), Porta TCP (TCP prievadas), Parola segreta (Slaptažodis), Regole di trasmissione (Siuntimo taisyklės), Trasmettitore (Siųstuvas); Rete caduta (Tinklas neveikia; juosta viršuje, įjungta); TX VIETATO (TX DRAUDŽIAMA; raudonas langelis virš žurnalo, įjungta); CQ automatico e QSO degli altri (Automatinis CQ ir kitų QSO; įjungta) |
+| Multi-operatore (Keli operatoriai) | Collega più postazioni (Sujungti kelias darbo vietas), Questa postazione (Ši darbo vieta), Nome (Pavadinimas), Indirizzo della principale (Pagrindinės darbo vietos adresas), Porta TCP (TCP prievadas), Parola segreta (Slaptažodis), PC di fiducia (Patikimi kompiuteriai), Regole di trasmissione (Siuntimo taisyklės), Trasmettitore (Siųstuvas); Rete caduta (Tinklas neveikia; juosta viršuje, įjungta); TX VIETATO (TX DRAUDŽIAMA; raudonas langelis virš žurnalo, įjungta); CQ automatico e QSO degli altri (Automatinis CQ ir kitų QSO; įjungta) |
 
 Reikšmės paaiškintos 11, 12 ir 13 skyriuose.
 
@@ -2019,7 +2042,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | Alt+F9 / Alt+F10 | CW greitis −2 / +2 WPM |
 | Ctrl+T | tune (tik CW) |
 | Ctrl+Home / Ctrl+End | pirmas / paskutinis žurnalo QSO |
-| Alt+E | išeina iš programos |
+| Alt+E | išeina iš programos; varžybų metu, siunčiant arba esant pusiau įrašytam QSO pirma klausia (**Chiudi** (Uždaryti) C, **Resta** (Likti) R) |
 | Ctrl+A | parodo arba paslepia bandmap / klasterį |
 | Ctrl+O | veiklos valandos ir pertraukos (5 skyrius) |
 | Ctrl+B / Ctrl+Shift+B | pasuka diapazono sukimo įrenginius į stotį / sustabdo visus sukimo įrenginius |
@@ -2079,6 +2102,7 @@ Skiltys **Macro CW** (CW makrokomandos) ir **Macro RTTY** (RTTY makrokomandos; p
 | dešinysis spustelėjimas | F mygtukas | atidaro to klavišo makrokomandą, naudojamame rinkinyje (RUN arba S&P) |
 | spustelėjimas | diapazonas juostoje | QSY į tą diapazoną |
 | spustelėjimas / Ctrl+spustelėjimas | stiprintuvo būsena | OPER/STBY / aliarmų atstatymas |
+| dešinysis spustelėjimas | stiprintuvo būsena (SPE Expert) | Expert skydelis |
 | dvigubas spustelėjimas | žurnalo eilutė | keičia QSO |
 | spustelėjimas / dešinysis spustelėjimas | stotis tarp QSO «Da finire» (Nebaigti) | grąžina dažnį, režimą ir laukus / pasuka anteną arba pašalina stotį |
 | spustelėjimas / dešinysis spustelėjimas | «↺ 30 s» apatinėje juostoje | perklausyti paskutines 30 sekundžių / išsaugoti jas faile |
@@ -2114,6 +2138,8 @@ Jei yra pasikeitusių nuostatų, apie tai praneša pranešimas apatinėje juosto
 
 ### Klaidos
 
+Nenumatyta klaida programos neuždaro: siuntimas sustabdomas, pasirodo įspėjimas **Errore imprevisto** (Nenumatyta klaida) su priežastimi, ir dirbama toliau.
+
 Klaidos rašomos į `errori.log` profilio aplanke `diagnosi` (**Aiuto › Apri cartella della diagnosi**, Pagalba › Atidaryti diagnostikos aplanką). Viršijus 2 MB failas tampa `errori.log.1` ir atidaromas naujas.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Pagalba › Sukurti diagnostikos failą, siųsti kūrėjui…) jūsų pasirinktoje vietoje išsaugo zip archyvą, kuriame yra:
@@ -2138,6 +2164,7 @@ Jei programa neatsidaro, paleiskite ją su `--verboso`: ji įrašo viską nuo pi
 
 | Problema | Ką daryti |
 |---|---|
+| «il PTT non è pronto» (PTT neparengtas) | nėra PTT prievado arba transiveris neatsako: patikrinkite kabelį ir **PTT** skiltyje Impostazioni › Radio (Nustatymai › Transiveris). Per kitą pranešimą programa bando vėl |
 | «Hamlib non trovata» (Hamlib nerasta) | Windows: Hamlib yra pakete; Linux: įdiekite `libhamlib4`; macOS: Hamlib iš Homebrew; arba įrašykite **Cartella di Hamlib** (Hamlib aplankas) |
 | «La porta del CAT è aperta da Hamlib» (CAT prievadą atidarė Hamlib) | įjunkite **Porta condivisa (ponte interno)** (Bendras prievadas, vidinis tiltas), kad galėtumėte naudoti DTR/RTS tame pačiame prievade |
 | «CAT perso» (CAT nutrūko), dažnis raudonai | transiveris neatsako: patikrinkite kabelį, maitinimą ir prievadą. Žurnalas tęsiamas; per pirmąjį QSO patvirtinkite diapazoną (10 skyrius) |
@@ -2190,7 +2217,7 @@ YA-CONTEST yra laisva programinė įranga: GNU General Public License v3.0 arba 
 
 ## 20. VHF modulis: ON4KST pokalbiai ir aircraft scatter
 
-VHF modulis yra antra programa, **YA-CONTEST-VHF**, skirta antram ekranui per VHF/UHF varžybas. Ji įdiegiama kartu su YA-CONTEST (meniu Start: «YA-CONTEST VHF»), bet paleidžiama tik jei YA-CONTEST jau veikia: kitaip parodomas įspėjimas ir ji užsidaro. Taip pagrindinė programa lieka lengva. VHF varžybose, kuriose naudojamas bent vienas šios darbo vietos diapazonas, ji atsidaro pati, neperimdama klaviatūros, ir užsidaro kartu su programa. Varžybose, kuriose yra ir HF diapazonų, ji atsidaro tik tada, kai transiveris pereina į vieną iš tų diapazonų nuo 50 MHz. Jei ją uždarote patys, ji nebegrįžta, kol nepakeičiate varžybų. Ji atidaroma ir per **Visualizza › Apri il modulo VHF** (Rodinys › Atidaryti VHF modulį); išjungiama per **Impostazioni › Modulo VHF da solo nei contest VHF** (Nustatymai › VHF modulis automatiškai VHF varžybose).
+VHF modulis yra antra programa, **YA-CONTEST-VHF**, skirta antram ekranui per VHF/UHF varžybas. Ji įdiegiama kartu su YA-CONTEST (meniu Start: «YA-CONTEST VHF»), bet paleidžiama tik jei YA-CONTEST jau veikia: kitaip parodomas įspėjimas ir ji užsidaro. Vienu metu gali būti atidaryta tik viena: atidarant dar kartą įspėjimas praneša, kad ji jau yra. Taip pagrindinė programa lieka lengva. VHF varžybose, kuriose naudojamas bent vienas šios darbo vietos diapazonas, ji atsidaro pati, neperimdama klaviatūros, ir užsidaro kartu su programa. Varžybose, kuriose yra ir HF diapazonų, ji atsidaro tik tada, kai transiveris pereina į vieną iš tų diapazonų nuo 50 MHz. Jei ją uždarote patys, ji nebegrįžta, kol nepakeičiate varžybų. Ji atidaroma ir per **Visualizza › Apri il modulo VHF** (Rodinys › Atidaryti VHF modulį); išjungiama per **Impostazioni › Modulo VHF da solo nei contest VHF** (Nustatymai › VHF modulis automatiškai VHF varžybose).
 
 > ℹ Pastaba: Ryšys tarp dviejų programų yra vietinis (127.0.0.1, prievadas 12071). Jis įjungiamas **Impostazioni › Rete… › Collegamento modulo VHF** (Nustatymai › Tinklas… › VHF modulio ryšys) (numatytai įjungtas).
 
@@ -2274,7 +2301,7 @@ Jei naudojate DL2ALF AirScout, įjunkite jo serverį AirScout parinktyse (UDP, p
 
 ### Reljefas (Copernicus)
 
-Be AirScout modulis taip pat gali patikrinti optinį matomumą virš reljefo, jūsų ir DX iki lėktuvo, naudodamas skaitmeninį modelį Copernicus (GLO-90, apie 90 m; GLO-30 pageidaujant). Plytelės atsisiunčiamos tik jei įjungiate **Scarica il terreno Copernicus** (Atsisiųsti Copernicus reljefą) ir tik palei trasą; jos lieka profilio aplanke `dem`. Savo antenos aukštį įrašote lange **Procedura guidata** (Sąrankos vedlys) arba **Impostazioni…** (Nustatymai…), kur yra ir k koeficientas (numatytai 4/3).
+Be AirScout modulis taip pat gali patikrinti optinį matomumą virš reljefo, jūsų ir DX iki lėktuvo, naudodamas skaitmeninį modelį Copernicus (GLO-90, apie 90 m; GLO-30 pageidaujant). Plytelės atsisiunčiamos tik jei įjungiate **Scarica il terreno Copernicus** (Atsisiųsti Copernicus reljefą) ir tik palei trasą; jos lieka profilio aplanke `dem`. Atmintyje reljefas užima ne daugiau kaip 300 MB. Lange **Impostazioni…** (Nustatymai…), ties **Terreno sul disco** (Reljefas diske), matote, kiek vietos jis užima, ir mygtuku **Svuota** (Išvalyti) jį ištrinate (pirmas spustelėjimas prašo patvirtinti); reikalingos zonos atsisiunčiamos iš naujo. Savo antenos aukštį įrašote lange **Procedura guidata** (Sąrankos vedlys) arba **Impostazioni…** (Nustatymai…), kur yra ir k koeficientas (numatytai 4/3).
 
 > ℹ Pastaba: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ Be AirScout modulis taip pat gali patikrinti optinį matomumą virš reljefo, j�
 
 Apačioje, šalia kortelės **Aircraft scatter**, yra penkios pagalbinės kortelės varžyboms. Nustatymai yra modulio **Impostazioni…** (Nustatymai…) apačioje, dalyje «Strumenti VHF» (VHF įrankiai). Pirmoji, **Krypties patarimai**, parodo, kur verta pasukti anteną: ji kiekvienai krypčiai sudeda dar nedirbtų stočių kilometrus (ON4KST pokalbiai, clusteris, artimiausių 10 minučių skedai ir, mažu svoriu, lokatorių duomenų bazės) ir nuleidžia neseniai klausytas kryptis. **Sukti** arba spustelėjimas ant rožės nuveda anteną ten. **Klausymo ratas** pereina nuo vienos krypties prie kitos jūsų įrašytais laikais (azimutas/sekundės, pvz., `325/60, 0/60`), laikais, paimtais **Iš geriausių krypčių** arba **Iš tankiausių mažųjų kvadratų**: jis laukia, kol siunčiate arba lauke yra šaukinys, ir pristabdomas, jei anteną pasukate kitaip. Etapai draudžiamuose sektoriuose praleidžiami. Kol kviečiate CQ, antena pati nejuda, net ir per pauzes, o ratas atnaujinamas praėjus minutei po paskutinio CQ. Su **Sukti ir kai kviečiu CQ, kas N CQ** (numatytai išjungta, N = 3) kiekviena kryptimi kviečiama N CQ, po paskutinio išklausoma visa pauzė, tada pasukama; automatinis CQ laukia, kol antena pasisuks, ne ilgiau kaip pusantros minutės. Jei F1 paspaudžiate patys, CQ siunčiamas iš karto. Šalia kiekvieno etapo nurodytas miestas ir 6 simbolių mažieji kvadratai, kuriuose ta kryptimi daugiausia stočių (pvz., «Roma JN61FU 23, JN61GV 23»), suskaičiuoti IARU roboto duomenų bazėje (iaru.oevsv.at) 750 km atstumu nuo jūsų; atstumas keičiamas lauke **Mažieji kvadratai iki km**. **Visi mažieji kvadratai** atveria visą sąrašą, kvadratas po kvadrato ir visoms šalims: spustelėjus antena pasukama ten. Žemiau yra žingsniai po **±1, ±2, ±5 ir ±10** laipsnių, **laisvas sukimas** abiem kryptimis ir **STOP**. Pažymėjus **Atsižvelgti į tropo prognozę**, toliau nei 200 km esančios stotys sveria daugiau ten, kur tropo atviras. Galioja nuo 144 MHz; 50 ir 70 MHz su savo varnele; KB išjungta. Be sukimo įrenginio lieka priminimas sukti ranka.
 
-**Tropo** — troposferinio sklidimo prognozė kitoms 72 valandoms, apskaičiuota IC8TEM **LIVETROPOVHF** varikliu (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org) tropo indekso žemėlapiai skaitomi spalva po spalvos ir imami mėginiai didžiuoju apskritimu nuo jūsų lokatoriaus link pagrindinių šalių (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Šiaurės Afrika…). Laukelyje šalia **Atnaujinti** pasirenkamas šaltinis: abu žemėlapiai arba tik vienas, arba **sava (GFS)** – LIVETROPOVHF «sava» prognozė, kurią modulis apskaičiuoja iš GFS modelio (NOAA) profilių. Ji apima maždaug 1000 km aplink jūsų 4 simbolių kvadratą, kas 3 valandas 3 dienoms, su tuo pačiu indeksu nuo 0 iki 10, 144 MHz diapazonui. Ji per pusantros minutės atsisiunčia apie 1,5 MB, tik jei ją pasirenkate, per kiekvieną naują modelio skaičiavimą (keturis kartus per dieną); jei NOAA neatsako, bando per Open-Meteo. Plonų bangolaidžių prie žemės ji gali nepastebėti.
+**Tropo** — troposferinio sklidimo prognozė kitoms 72 valandoms, apskaičiuota IC8TEM **LIVETROPOVHF** varikliu (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn (dxinfocentre.com) ir F5LEN (tropo.f5len.org) tropo indekso žemėlapiai skaitomi spalva po spalvos ir imami mėginiai didžiuoju apskritimu nuo jūsų lokatoriaus link pagrindinių šalių (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Šiaurės Afrika…). Laukelyje šalia **Atnaujinti** pasirenkamas šaltinis: abu žemėlapiai arba tik vienas, arba **sava (GFS)**, numatytasis: LIVETROPOVHF «sava» prognozė, kurią modulis apskaičiuoja iš GFS modelio (NOAA) profilių. Ji apima maždaug 1000 km aplink jūsų 4 simbolių kvadratą, kas 3 valandas 3 dienoms, su tuo pačiu indeksu nuo 0 iki 10, 144 MHz diapazonui. Ji per pusantros minutės atsisiunčia apie 1,5 MB, jei atsisiuntimas įjungtas, per kiekvieną naują modelio skaičiavimą (keturis kartus per dieną); jei NOAA neatsako, bando per Open-Meteo. Plonų bangolaidžių prie žemės ji gali nepastebėti.
 
 - Lentelėje viena eilutė kiekvienai krypčiai (azimutas ir atstumas) ir vienas stulpelis kas 6 valandas; skaičius yra vidutinis indeksas trasoje, Hepburn legendos spalvomis. «Fino a» (Iki) – atstumas, iki kurio vidurkis išlieka 3 ar didesnis.
 - Rožė kairėje rodo tas pačias kryptis valandą, pasirinktą **Ora** (Valanda): spalvotas spindulys siekia tiek, kiek kanalas lieka atviras.
 - Viršuje geriausias tikėtinas atsivėrimas, su azimutu, į kurį pasukti anteną, ir diapazonais, kuriuos verta išbandyti (indeksas 2–4: 144; 4–6: dar 432; 6–8: dar 1296; nuo 8: kanalas (duct), dar ir mikrobangos), apribotais varžybų diapazonais.
 - Spustelėkite eilutę (arba spindulį): išsami informacija ir **Gira il rotore** (Pasukti rotorių) ta kryptimi.
-- Žemėlapiai atsisiunčiami taip, kaip daro LIVETROPOVHF (tie patys puslapiai, tie patys failai, kas 6 valandas), ir saugomi profilio aplanke `tropo`: vėl atidarius modulį per 6 valandas, jie iš naujo nesiunčiami. Jei nurodote įdiegto **LIVETROPOVHF** aplanką ir ten yra naujų žemėlapių (aplankas `Dati`), modulis naudoja juos nieko nesiųsdamas; **Apri LIVETROPOVHF** (Atidaryti LIVETROPOVHF) paleidžia programą su visu žemėlapiu ir realaus laiko spotais.
+- Žemėlapiai atsisiunčiami taip, kaip daro LIVETROPOVHF (tie patys puslapiai, tie patys failai, kas 6 valandas), ir saugomi profilio aplanke `tropo`: vėl atidarius modulį per 6 valandas, jie iš naujo nesiunčiami. Jei ryšys nutrūksta pusiaukelėje, trūkstamoms valandoms lieka ankstesni žemėlapiai ir po valandos bandoma vėl. Jei nurodote įdiegto **LIVETROPOVHF** aplanką ir ten yra naujų žemėlapių (aplankas `Dati`), modulis naudoja juos nieko nesiųsdamas; **Apri LIVETROPOVHF** (Atidaryti LIVETROPOVHF) paleidžia programą su visu žemėlapiu ir realaus laiko spotais.
+
+**Mappa tropo** (Tropo žemėlapis), mygtukas modulio viršuje, atidaro langą su prognoze, kurią YA-CONTEST apskaičiuoja iš GFS orų modelio duomenų. Spalvos eina nuo silpnos iki labai stiprios: rodyklėmis peržiūrite artimiausias 24 valandas, mygtukais viršuje keičiate diapazoną. Langas neatima klaviatūros iš QSO lauko, ir jį galite pasidėti kur norite.
+
+Vos atidarytas modulis pats ieško bangolaidžių, t. y. oro sluoksnių, kurie nuneša signalą toli. Žalia linija į šalį: tikėtinas bangolaidis; oranžinė: galimas; violetinė punktyrinė: nepakanka duomenų; plona pilka: bangolaidžio nėra. Punktyrinė žalia arba oranžinė linija reiškia, kad bangolaidis atsiras vėliau, po šalimi nurodytomis valandomis. Spustelėję šalį, apačioje matote, tarp kokių aukščių yra bangolaidis, ar jūsų antena yra jo viduje, kokiomis valandomis (UTC) ir kuriuose diapazonuose. **Gira a…** (Sukti į…) pasuka anteną; pati ji niekada nejuda.
+
+Pirmą kartą duomenims atsisiųsti reikia maždaug dviejų minučių, ir tai galite atšaukti; paskui – ne dažniau kaip kartą per 6 valandas. Lange **Impostazioni…** (Nustatymai…), dalyje «Strumenti VHF» (VHF įrankiai), išjungiate mygtuką, automatinę paiešką arba atsisiuntimą ir įrašote žemės paviršiaus aukštį: jei jis tuščias, galioja jau atsisiųsto reljefo aukštis arba, jei jo nėra, modelio aukštis, kuris prie krantų ir kalnų gali gerokai skirtis nuo tikrojo. Tinklelio langeliai yra maždaug 100 km: prognozė nurodo, kur verta bandyti, bet ryšio negarantuoja.
 
 > ℹ Pastaba: Indeksas yra modelio prognozė: visada patvirtinkite švyturiais ir klasterio spotais.
 

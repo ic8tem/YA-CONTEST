@@ -4,6 +4,11 @@ Ampli: {0}	功放：{0}
 {0}: banda fuori dal contest aperto (solo avviso)	{0}：波段不属于已打开的竞赛（仅警告）
 Ampli di nuovo in OPER ({0})	功放已恢复 OPER（{0}）
 Trasmissione bloccata: {0}	发射已禁止：{0}
+non conferma i {0}	未确认 {0} 波段
+Trasmissione bloccata: l'amplificatore sta già trasmettendo e {0}	发射已禁止：功放正在发射，且{0}
+l'amplificatore {0}	功放{0}
+Ampli in STBY: {0}, si trasmette con la sola radio	功放处于 STBY：{0}，仅用电台发射
+Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore	功放：之前处于 OPER，现在没有应答，请检查功放上的波段和 STBY
 Trasmissione bloccata: {0} e l'amplificatore non conferma lo STBY	发射已禁止：{0}，且功放未确认 STBY
 Amplificatore non risponde: è acceso?	功放无响应：是否已开机？
 Ampli: non risponde, è acceso?{0}	功放：无响应，是否已开机？{0}
@@ -17,6 +22,7 @@ nessun amplificatore	无功放
 ACOM serie S (500S…2020S)	ACOM S 系列 (500S…2020S)
 FlexRadio PowerGenius XL (rete)	FlexRadio PowerGenius XL（网络）
 Ampli Italab: allarme {0}	Italab 功放：报警 {0}
+Ampli Italab: {0}	Italab 功放：{0}
 ROS	驻波比
 potenza	功率
 corrente	电流
@@ -31,7 +37,6 @@ Ampli SPE: {0}	SPE 功放：{0}
 Ampli KPA500: {0}	KPA500 功放：{0}
 Ampli KPA1500: {0}	KPA1500 功放：{0}
 Ampli PowerGenius: {0}	PowerGenius 功放：{0}
-Ampli: cambio banda non riuscito	功放：切换波段失败
 {0}: al massimo {1} W dalla radio (il programma non regola la potenza)	{0}：电台功率最大 {1} W（程序不调节功率）
 Frequenza non cambiata: {0}	频率未更改：{0}
 . Correggi: Impostazioni › Radio › Tabella per banda	。请更正：设置 › 电台 › 各波段设置表
@@ -62,6 +67,7 @@ Filtro {0}: {1} Hz	{0}滤波器：{1} Hz
 largo	宽
 stretto	窄
 Filtro {0} Hz	滤波器 {0} Hz
+Trasmissione fermata: il programma non rispondeva da 5 secondi	发射已停止：程序已有 5 秒没有响应
 rigctld {0}	rigctld {0}
 Radio remota (IP-TRX-CTRL)	远程电台 (IP-TRX-CTRL)
 radio remota (IP-TRX-CTRL)	远程电台 (IP-TRX-CTRL)
@@ -120,6 +126,18 @@ Vento forte: {0} km/h da {1}°	强风：{0} km/h，来自 {1}°
 Vento {0} km/h: antenna lungo il vento, {1}°	风速 {0} km/h：天线顺风方向放置，{1}°
 TX vietato: {0}	禁止发射：{0}
 Multi-op: la postazione principale ora è {0} ({1})	多人操作：主工位现在是 {0}（{1}）
+Multi-op: creata la parola segreta della rete. Gli altri PC chiedono di entrare e si accettano qui	多人操作：已生成网络口令。其他电脑会请求加入，在此处接受
+Multi-op: questo PC è entrato in rete, parola segreta ricevuta e salvata	多人操作：本机已加入网络，口令已收到并保存
+ (ATTENZIONE, altro nominativo: {0})	 （注意，呼号不同：{0}）
+{0} si presenta con una chiave diversa da quella di prima{1}: è lo stesso PC, reinstallato?	{0} 出示的密钥与之前不同{1}：是同一台电脑重新安装过吗？
+, codice {0}	，代码 {0}
+È lo stesso PC	是同一台电脑
+Rifiuta	拒绝
+{0} chiede di entrare in rete: su quel PC si legge il codice {1}?	{0} 请求加入网络：那台电脑上显示的代码是 {1} 吗？
+Accetta	接受
+Chiesto di entrare in rete: sulla postazione principale controlla il codice {0} e premi Accetta	已请求加入网络：请在主工位上核对代码 {0} 并按“接受”
+Non collegato: {0}. Si continua a registrare qui	未连接：{0}。可继续在此记录
+Chiedi di nuovo	再次请求
 Due postazioni principali: {0} lo è diventata{1} mentre questa era scollegata	有两个主工位：本工位断开期间，{0}{1} 成为了主工位
 un'altra	另一个工位
  alle {0}	 于 {0}
@@ -162,12 +180,6 @@ Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendo
 Orologio controllato con {0} alle {1} UTC: scarto {2} s	已用 {0} 于 {1} UTC 检查时钟：偏差 {2} s
 Attenzione: {0} (server {1}). Gli orari dei QSO saranno sbagliati: sincronizza l'ora del PC.	注意：{0}（服务器 {1}）。QSO 的时间会出错：请同步电脑时间。
 Orologio a posto: scarto {0} s ({1})	时钟正常：偏差 {0} s（{1}）
-Importa {0}	导入 {0}
-Nel file: {0}, che in questo log non {1}.\n\nEntrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	文件中有：{0}，其操作员{1}本日志中。\n\n这些 QSO 将作为另一位操作员的 QSO 导入，有各自的重复检查、分数和 EDI 文件。之后请在“小组操作员”中补全网格坐标和数据。
-{0} QSO di {1}	{1} 的 {0} 个 QSO
-c'è	不在
-ci sono	均不在
-Aggiungi e importa	添加并导入
 loc	网格
 Split: radio non collegata	Split：电台未连接
 Split: non durante la trasmissione	Split：发射期间不可用
@@ -266,8 +278,14 @@ Consiglio: {0}° · {1} da collegare	建议：{0}° · {1} 个待通联
 Consiglio: {0}°	建议：{0}°
 Rotore → {0}° (automatico)	旋转器 → {0}°（自动）
 Direzione sconosciuta: serve il locatore	方向未知：需要网格坐标
-Rotore fermo	旋转器已停止
-Rotori fermi	旋转器已全部停止
+STOP ai rotori…	正在向各旋转器发送 STOP…
+STOP al rotore…	正在向旋转器发送 STOP…
+fermo	已停止
+STOP mandato, ma non dice dov'è: controlla che sia fermo	STOP 已发送，但未报告位置：请确认它已停止
+STOP NON ARRIVATO ({0}). Riprovo; se gira ancora togli corrente al controllore	STOP 未送达（{0}）。正在重试；如果仍在转动，请切断控制器电源
+gira ancora dopo lo STOP, lo ripeto	STOP 之后仍在转动，正在重发
+GIRA ANCORA dopo tre STOP: togli corrente al controllore	三次 STOP 之后仍在转动：请切断控制器电源
+STOP MAI ARRIVATO ({0}): controlla l'antenna, e se gira togli corrente al controllore	STOP 始终未送达（{0}）：请检查天线，如果在转动，请切断控制器电源
 In trasmissione: l'accordatore non si tocca	正在发射：不能操作天调
 Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4	IP-TRX-CTRL 服务器 0.6.3：调谐可能使发射被锁住几分钟（电台旁的操作员优先）；请将服务器更新到 0.6.4
 RTTY in FSK non attivo (linea o porta non disponibile): controlla Impostazioni › Radio, oppure scegli AFSK	RTTY FSK 未启用（线路或端口不可用）：请检查 设置 › 电台，或选择 AFSK
@@ -378,9 +396,13 @@ Kenwood in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	局�
 Icom in rete: manca l'indirizzo IP della radio (Impostazioni › Radio)	局域网 Icom：缺少电台 IP 地址（设置 › 电台）
 Radio non collegata: {0} (ritento)	电台未连接：{0}（正在重试）
 WinKeyer pronto	WinKeyer 已就绪
+WinKeyer: {0} (ritento)	WinKeyer：{0}（正在重试）
 lettera per lettera	逐个字母
 Keyer CW: {0}	CW 电键器：{0}
+FSK: {0} (riprovo alla prossima trasmissione)	FSK：{0}（下次发射时重试）
+non aperta: {0}	未打开：{0}
 La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno.	CAT 端口已被 Hamlib 打开：要在同一端口上使用 DTR/RTS，请开启内部桥接。
+{0} (riprovo alla prossima trasmissione)	{0}（下次发射时重试）
 Nessuna radio (Impostazioni › Radio)	无电台（设置 › 电台）
 {0} · collegamento…	{0} · 正在连接…
 {0} · errore: {1}	{0} · 错误：{1}
@@ -397,11 +419,15 @@ Keyer CW non configurato (Impostazioni › Radio): {0}	未配置 CW 电键器（
 il keyer CW non è pronto (Impostazioni › Radio)	CW 电键器未就绪（设置 › 电台）
 In fonia i tasti F suonano i messaggi registrati	话音模式下 F 键播放录制的消息
 Trasmissione: {0}	发射：{0}
+Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)	消息未发出：PTT 未就绪（设置 › 电台）
+il PTT non è pronto	PTT 未就绪
 Messaggio non partito: la radio non è collegata	消息未发出：电台未连接
 il keyer CW non ha trasmesso	CW 电键器未发射
 il keyer FSK non ha trasmesso	FSK 电键器未发射
 RTTY in FSK non attivo	FSK RTTY 未启用
 libreria RTTY non trovata	找不到 RTTY 库
+il PTT non è pronto (Impostazioni › Radio)	PTT 未就绪（设置 › 电台）
+TUNE: c'è una trasmissione in corso, aspetta la fine o fermala con Esc	TUNE：正在发射，请等待结束或按 Esc 停止
 TUNE: la radio remota ora non può trasmettere	TUNE：远程电台目前不能发射
 TUNE: serve un keyer CW (DTR/RTS, WinKeyer, audio) o la radio collegata via CAT	TUNE：需要 CW 电键器（DTR/RTS、WinKeyer、音频）或通过 CAT 连接的电台
 {0} in coda ({1})	{0} 已排队（{1}）
@@ -414,6 +440,7 @@ Decodificatore CW: {0} — nuovo tentativo {1}/5…	CW 解码器：{0} — 第 {
 Decodificatore CW non disponibile: {0} (controlla l'ingresso audio in Impostazioni › Radio)	CW 解码器不可用：{0}（请检查 设置 › 电台 中的音频输入）
 RTTY sintonizzato: mark {0} Hz, space {1} Hz	RTTY 已调谐：mark {0} Hz，space {1} Hz
 RTTY non disponibile: {0}	RTTY 不可用：{0}
+WSJT-X: QSO arrivato da un altro PC ({0}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete	WSJT-X：收到来自另一台电脑（{0}）的 QSO，未记录。如果你的 WSJT-X 在那台电脑上运行，请在 设置 › 网络 中开启“来自另一台电脑”
 WSJT-X non collegato: la porta UDP {0} è già usata in esclusiva da un altro programma (JTAlert, GridTracker, un altro logger o una copia di YA-CONTEST ancora aperta). Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.	WSJT-X 未连接：UDP 端口 {0} 已被其他程序独占（JTAlert、GridTracker、其他日志软件或仍在运行的另一个 YA-CONTEST）。请关闭它，或在 WSJT-X 和此处（设置 › 网络）使用组播地址 224.0.0.1，这样所有程序都能接收。
 Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)	Club Log：缺少邮箱、密码、呼号或 API 密钥（设置 › 网络）
 Registrato da {0}: {1}	由 {0} 记录：{1}
@@ -423,6 +450,7 @@ Cluster non collegato, non inviato: {0}	集群未连接，未发送：{0}
 Al cluster: {0}	发往集群：{0}
 Scrivi il nominativo da segnalare	请输入要报告的呼号
 Spot inviato: {0}	Spot 已发送：{0}
+{0} delle {1}	{0}（{1}）
 Multi-op: regole «{0}»	多人操作：规则“{0}”
 Multi-op non avviato: {0}	多人操作未启动：{0}
 Automatica (dal contest e dalla categoria)	自动（根据竞赛和类别）
@@ -433,6 +461,7 @@ la frequenza è nel segmento dei beacon	该频率位于信标段内
 la frequenza della radio col transverter è impossibile	电台配合变频器的频率不可能实现
 fermata dall'amplificatore	被功放中止
 Tastiera CW: nessun keyer CW (Impostazioni › Radio)	CW 键盘：没有 CW 电键器（设置 › 电台）
+Tastiera CW: il PTT non è pronto (Impostazioni › Radio)	CW 键盘：PTT 未就绪（设置 › 电台）
 QRZ Logbook: chiave API rifiutata, invii fermati ({0})	QRZ Logbook：API 密钥被拒绝，已停止发送（{0}）
 (dati ridotti: serve l'abbonamento XML di QRZ)	（数据不完整：需要 QRZ XML 订阅）
 Club Log: nessun QSO da inviare per {0}, il nominativo del log su Club Log. {1}	Club Log：没有可为 {0} 发送的 QSO，该呼号是 Club Log 上日志的呼号。{1}
@@ -464,6 +493,7 @@ Nessun QSO da esportare	没有可导出的 QSO
 Cartella per i file EDI (uno per banda)	EDI 文件的文件夹（每个波段一个文件）
 Scritti {0} file EDI{1} in {2}	已将 {0} 个 EDI 文件{1}写入 {2}
  di {0} operatori	 （{0} 位操作员）
+; tenuti i tuoi: {0}	；已保留你的文件：{0}
 Testo	文本
 Esportazione non riuscita: {0}	导出失败：{0}
 Punteggio dichiarato ({0}): {1}   {2} QSO, punti {3}, moltiplicatori {4}	申报得分（{0}）：{1}   {2} 个 QSO，分数 {3}，乘数 {4}
@@ -476,12 +506,6 @@ File di diagnosi salvato: {0}	诊断文件已保存：{0}
 File di diagnosi non creato: {0}	诊断文件未创建：{0}
 Salva {0}	保存 {0}
 Salvato {0}	已保存 {0}
-Importa log Cabrillo, ADIF o EDI nel contest aperto	将 Cabrillo、ADIF 或 EDI 日志导入已打开的竞赛
-Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
-Importati {0} QSO ({1} già presenti)	已导入 {0} 个 QSO（{1} 个已存在）
- e {0} QTC ({1} già presenti)	 和 {0} 个 QTC（{1} 个已存在）
- · {0} QTC lasciati fuori: questo contest non ne ha	 · 略过 {0} 个 QTC：本竞赛没有 QTC
-Importazione non riuscita: {0}	导入失败：{0}
 Importa macro N1MM (.mc)	导入 N1MM 宏 (.mc)
 Macro N1MM	N1MM 宏
 Macro non lette: {0}	宏读取失败：{0}
@@ -604,7 +628,8 @@ Prima dell'invio controlla i QSO fuori dalla categoria e dichiara nel Cabrillo i
 Ricalcola	重新计算
 Non riesco a calcolare le categorie di questo log.	无法计算此日志的类别。
 Log	日志
-importazione di {0} QSO	导入 {0} 个 QSO
+importazione di {0} QSO{1}	导入 {0} 个 QSO{1}
+ e {0} QTC	 和 {0} 个 QTC
 inserimento di {0}	录入 {0}
 modifica di {0}	修改 {0}
 cancellazione di {0}	删除 {0}
@@ -1041,6 +1066,9 @@ Fuori dalle bande ammesse	允许波段之外
 STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.	STBY：功放转入待机，不经功放发射（PTT 之前程序会等待确认）。发射期间绝不发送命令。
 Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)	回到允许的波段时恢复 OPER（仅当 STBY 是由程序设置且没有报警时）
 Avvisa quando la banda non è del contest aperto (solo avviso)	波段不属于已打开的竞赛时警告（仅警告）
+Pannello SPE Expert	SPE Expert 面板
+Pannello con comandi e strumenti dell'Expert	带有 Expert 控制按钮和仪表的面板
+Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.	从菜单 设置 › SPE Expert 面板 打开，或右键单击底部的功放状态。仅适用于 SPE Expert。
 Rotore	旋转器
 Rotori d'antenna…	天线旋转器…
 Rotori	旋转器
@@ -1142,6 +1170,9 @@ Collegamento modulo VHF	VHF 模块连接
 YA-CONTEST-VHF (chat ON4KST, aircraft scatter)	YA-CONTEST-VHF（ON4KST 聊天、飞机散射）
 Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.	仅限本机 (127.0.0.1:12071)。只有勾选此框，VHF 模块才会启动。
 Ricevi decodifiche e QSO	接收解码和 QSO
+Da un altro PC	来自另一台电脑
+Accetta anche WSJT-X che gira su un altro computer	也接受在另一台电脑上运行的 WSJT-X
+Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.	关闭时：只接受本机上的程序，其他工位的 QSO 不会重复进入。如果你的 WSJT-X 在另一台电脑上，请开启。
 Porta UDP	UDP 端口
 Indirizzo multicast	组播地址
 Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.	可选，例如 224.0.0.1：WSJT-X 中（Settings › Reporting › UDP Server）需设置相同的地址。当 JTAlert 或 GridTracker 也从 WSJT-X 接收时需要。
@@ -1188,6 +1219,8 @@ Scaricala e installala quando chiudo il programma	下载并在我关闭程序时
 Mai durante il contest. Senza questa spunta il programma ti avvisa e chiede cosa fare.	绝不在竞赛期间进行。不勾选时，程序会通知你并询问如何处理。
 Questa installazione	本次安装
 Backup	备份
+Sfoglia…	浏览…
+Cartella per le copie di sicurezza del log	日志安全副本的文件夹
 Cartella di copia (anche cloud)	备份文件夹（也可为云端）
 Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.	例如 OneDrive 或 Dropbox 文件夹，或 U 盘。每 10 个 QSO 和每 10 分钟备份一次，文件名含日期和时间：每个日志保留最近 5 份。
 Senza cartella	没有文件夹时
@@ -1223,7 +1256,6 @@ Ogni QSO registrato va anche nel log di QLog	每个记录的 QSO 也写入 QLog 
 Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).	仅限新的 QSO：在 YA-CONTEST 中所做的更正和删除不会传到 QLog。发送整个日志：文件 › 将整个日志发送到 QLog（跳过已存在的 QSO）。
 Metodo	方式
 Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge (cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.	数据库：直接写入 qlog.db（只添加，从不修改 QLog 的记录）。QLog 打开时，新 QSO 只有在 QLog 重新读取后（更换筛选或重新启动）才会出现在其表格中：QLog 不会自动察觉其他程序的写入。UDP：QLog 打开时更安全，QLog 会像记录 WSJT-X 的 QSO 一样记录它们。
-Sfoglia…	浏览…
 qlog.db di QLog	QLog 的 qlog.db
 File qlog.db	qlog.db 文件
 Vuoto = quello di serie di QLog (Windows: %LOCALAPPDATA%\hamradio\QLog\qlog.db; Linux: ~/.local/share/hamradio/QLog/qlog.db; macOS: ~/Library/Application Support/hamradio/QLog/qlog.db).	留空 = QLog 的默认文件（Windows：%LOCALAPPDATA%\hamradio\QLog\qlog.db；Linux：~/.local/share/hamradio/QLog/qlog.db；macOS：~/Library/Application Support/hamradio/QLog/qlog.db）。
@@ -1250,7 +1282,9 @@ Indirizzo della principale	主工位地址
 Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).	仅用于从工位：主电脑的 IP 或名称（例如 192.168.1.10）。
 Porta TCP	TCP 端口
 Parola segreta	口令
-Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.	所有工位相同：不知道口令的人无法发送 QSO。
+La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.	由主工位自动生成，并传给你接受的电脑：无需填写。只有在版本较旧的电脑上才需手动填写。不知道口令的电脑无法发送 QSO。
+PC di fiducia	受信任的电脑
+I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.	已加入过网络的电脑：通过各自的密钥识别。在主工位上“移除”还会更换口令：其他受信任的电脑会自动收到新口令。
  Per {0} con la categoria «{1}»: {2}.	 对于 {0}，类别“{1}”：{2}。
 Regole di trasmissione	发射规则
 Automatica = secondo il regolamento del contest aperto e la categoria (multi-single, multi-two, multi-multi).{0} Le altre voci forzano un regolamento.	自动 = 按已打开竞赛的规则和类别（多人单机、多人双机、多人多机）。{0} 其他选项强制使用某一规则。
@@ -1518,13 +1552,11 @@ Togli la versione S&P	移除 S&P 版本
 In S&P il tasto torna a mandare il messaggio di RUN	S&P 中该按键恢复发送 RUN 的消息
 Sì (Invio)	是 (Enter)
 No (Esc)	否 (Esc)
-Importa un file EDI	导入 EDI 文件
-contest senza nome	未命名的竞赛
-QSO nuovi: {0}   Già nel log: {1}	新 QSO：{0}   已在日志中：{1}
-Già nel log = stessa stazione, stessa banda, entro {0} minuti. Quelli del log non cambiano.{1}	已在日志中 = 相同电台、相同波段、相差 {0} 分钟以内。日志中的 QSO 不会改变。{1}
- Righe ERROR lasciate fuori: {0}.	 略过的 ERROR 行：{0}。
-Unisci {0} QSO	合并 {0} 个 QSO
-Importati {0} QSO da {1}. «Annulla l'ultima modifica» li toglie tutti insieme	已从 {1} 导入 {0} 个 QSO。“撤销对日志的最后修改”可将其全部移除
+File EDI cambiato a mano	EDI 文件已被手动更改
+Questo file è stato cambiato dopo che YA-CONTEST l'aveva scritto:	此文件在 YA-CONTEST 写入之后被更改过：
+«Tieni il mio»: resta com'è, anche se poi correggi il log. «Riscrivi»: si rifà dal log, e le correzioni fatte a mano nel file si perdono.	“保留我的”：文件保持原样，即使你之后修改日志。“重写”：根据日志重新生成，文件中手动所做的修改会丢失。
+Tieni il mio	保留我的
+Riscrivi	重写
 Log EDI per l'invio	待提交的 EDI 日志
 Cambia cartella…	更改文件夹…
 Cartella per i log EDI (uno per banda)	EDI 日志的文件夹（每个波段一个文件）
@@ -1538,9 +1570,10 @@ Segnalazioni (clic = seleziona il QSO nel log)	报告（单击 = 在日志中选
 Log EDI per l'invio — {0}	待提交的 EDI 日志 — {0}
 Nessun QSO nel log: non c'è niente da inviare.	日志中没有 QSO：没有可提交的内容。
 Scritti {0} file EDI di {1} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. 	已写入 {1} 位操作员的 {0} 个 EDI 文件，各用自己的呼号，每人一份报告：各自提交自己的文件。 
-Scritti {0} file EDI ({1}) e il rapporto {2}. 	已写入 {0} 个 EDI 文件（{1}）和报告 {2}。 
+Scritti {0} file EDI{1} e il rapporto {2}. 	已写入 {0} 个 EDI 文件{1}和报告 {2}。 
 Nessun problema trovato: pronti per l'invio.	未发现问题：可以提交。
 {0} errori e {1} avvisi da guardare prima dell'invio.	提交前请查看 {0} 个错误和 {1} 个警告。
+\nTenuti i tuoi, cambiati a mano: {0}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo.	\n已保留你手动更改过的文件：{0}。检查针对的是日志，而不是这些文件。“重新检查并重写”会再次询问。
 Scrittura in {0} non riuscita: {1}	写入 {0} 失败：{1}
 File di:	文件属于：
 , 1 errore	，1 个错误
@@ -1569,6 +1602,9 @@ Entro il	截止日期
 {0} — {1} errori, {2} avvisi	{0} — {1} 个错误，{2} 个警告
 Tutte le bande	所有波段
 Clic: seleziona il QSO nel log (doppio clic sul log per modificarlo)	单击：在日志中选中该 QSO（在日志中双击可修改）
+Errore imprevisto	意外错误
+Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n{0}\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.	意外错误：发射已停止，程序继续运行。\n\n{0}\n\n详细信息在错误日志中：帮助 › 打开诊断文件夹。
+Errore imprevisto: {0}	意外错误：{0}
 Operatori, ognuno col suo nominativo — {0}	操作员，各用自己的呼号 — {0}
 Prima di cominciare in gruppo:\n{0}	小组操作开始之前：\n{0}
 Ogni operatore ha i suoi doppi, i suoi punti e il suo file EDI. Quello che lasci vuoto in Locatore e Watt è come per il titolare del log.{0}	每位操作员都有自己的重复检查、分数和 EDI 文件。网格坐标和瓦数留空时，与日志持有者相同。{0}
@@ -1592,6 +1628,21 @@ Dove mi sentono (RBN)	哪里能听到我（RBN）
 Il cluster non è collegato: scegli un nodo con gli spot RBN in Impostazioni › Rete.	集群未连接：请在 设置 › 网络 中选择一个带 RBN spot 的节点。
 Nessuno skimmer ti ha sentito negli ultimi 15 minuti. Chiama CQ in CW o RTTY e controlla che il nodo mandi gli spot RBN.	最近 15 分钟内没有 Skimmer 听到你。请用 CW 或 RTTY 呼叫 CQ，并检查节点是否发送 RBN spot。
 Skimmer che ti sentono negli ultimi 15 minuti e intensità mediana; le barre sono le ultime 3 ore. Uno skimmer ripete lo stesso spot solo ogni 10 minuti circa.	最近 15 分钟内听到你的 Skimmer 及中位信号强度；柱状条为最近 3 小时。同一个 Skimmer 大约每 10 分钟才重复一次相同的 spot。
+Importa nel log aperto	导入到打开的日志
+Nominativo: {0}	呼号：{0}
+non scritto nel file	文件中未填写
+Date: {0}	日期：{0}
+QSO nuovi: {0}   Già nel log: {1}	新 QSO：{0}   已在日志中：{1}
+QTC nuovi: {0}   Già nel log: {1}	新 QTC：{0}   已在日志中：{1}
+Righe ERROR lasciate fuori: {0}.	略过的 ERROR 行：{0}。
+Entrano in {0}. Prima si fa una copia del log accanto all'originale; dopo, «Annulla l'ultima modifica» li toglie tutti insieme.	将导入到 {0}。导入前先在原日志旁保存一份副本；之后“撤销对日志的最后修改”可将其全部移除。
+Importa {0} QSO e {1} QTC	导入 {0} 个 QSO 和 {1} 个 QTC
+Importa {0} QSO	导入 {0} 个 QSO
+Importa log Cabrillo, ADIF o EDI nel contest aperto	将 Cabrillo、ADIF 或 EDI 日志导入已打开的竞赛
+Cabrillo / ADIF / EDI	Cabrillo / ADIF / EDI
+Importati {0} QSO{1}. «Annulla l'ultima modifica» li toglie tutti insieme{2}	已导入 {0} 个 QSO{1}。“撤销对日志的最后修改”可将其全部移除{2}
+; copia del log di prima: {0}	；导入前的日志副本：{0}
+Importazione non riuscita: {0}	导入失败：{0}
 QSO incompleto — {0}	QSO 不完整 — {0}
 Salvalo lo stesso (S)	仍然保存 (S)
 Non salvarlo (N)	不保存 (N)
@@ -1643,7 +1694,6 @@ Ci sono {0} messaggi da controllare.	有 {0} 条消息需要检查。
 Non chiedermelo più	不再询问
 Questo log non ha una copia di sicurezza: scegli una cartella su una chiavetta, in rete o nel cloud	此日志没有安全副本：请选择 U 盘、网络或云端的文件夹
 Scegli la cartella…	选择文件夹…
-Cartella per le copie di sicurezza del log	日志安全副本的文件夹
 Copie di sicurezza del log in {0}	日志的安全副本保存在 {0}
 paese sconosciuto	未知国家
 {0} è di… (ora: {1})	{0} 属于…（当前：{1}）
@@ -1703,6 +1753,7 @@ Opera {0}: {1} QSO, {2} punti{3}	当前操作员 {0}：{1} 个 QSO，{2} 分{3}
 In questo log il nominativo è uno solo: gli operatori si scrivono in Dati e categoria di questo contest	此日志只有一个呼号：操作员在“本竞赛的数据和类别”中填写
 Nominativo non corretto nei QSO già fatti: {0}	已完成 QSO 中的呼号未更正：{0}
 {0} è già un operatore del gruppo: il titolare di questo log resta {1}. Per farlo operare usa Operatore	{0} 已是小组操作员：此日志的持有者仍为 {1}。要让他操作，请使用“操作员”
+Nominativo corretto su un'altra postazione: {0}. Vale anche qui	另一个工位已更正呼号：{0}。此处同样生效
 QSO di {0}, che in questo log non {1}: restano suoi. Completa locatore e dati in Operatori del gruppo	{0} 的 QSO，其操作员在此日志中{1}：这些 QSO 仍归其所有。请在“小组操作员”中补全网格坐标和数据
 è dichiarato	未声明
 sono dichiarati	均未声明
@@ -1756,7 +1807,7 @@ PTT non rilasciato: controlla la radio	PTT 未释放：请检查电台
 Il programma ha chiesto di tornare in ricezione ma non ha avuto conferma, e ritenta ogni secondo. Esc ritenta subito	程序已请求返回接收，但没有得到确认，将每秒重试。按 Esc 立即重试
 lettura|{0}	只读|{0}
 Log già aperto	日志已经打开
-Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.	日志 {0} 已在另一个 YA-CONTEST 中打开，可能在本机，也可能在网络上的另一台电脑。\n\n此处以只读方式打开：可以查看和导出，但不能记录、修改或删除 QSO。这样流水号不会重复，也不会丢失任何内容。\n\n要在此写入，请关闭另一个程序，然后按顶部红色横条中的“重新读取日志”。
+Il log {0} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\nQui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\nPer scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\nAnche le impostazioni cambiate da qui non si salvano.	日志 {0} 已在另一个 YA-CONTEST 中打开，可能在本机，也可能在网络上的另一台电脑。\n\n此处以只读方式打开：可以查看和导出，但不能记录、修改或删除 QSO。这样流水号不会重复，也不会丢失任何内容。\n\n要在此写入，请关闭另一个程序，然后按顶部红色横条中的“重新读取日志”。\n\n在此处更改的设置也不会保存。
 SOLA LETTURA: questo log è aperto in un'altra copia di YA-CONTEST, da qui non si registra e non si modifica	只读：此日志已在另一个 YA-CONTEST 中打开，此处不能记录和修改
 SOLA LETTURA — questo log è aperto in un'altra copia di YA-CONTEST: qui non si registra e non si modifica niente	只读 — 此日志已在另一个 YA-CONTEST 中打开：此处不能记录和修改任何内容
 Rileggi il log	重新读取日志
@@ -1770,6 +1821,7 @@ Frequenza cambiata: CQ automatico fermato	频率已改变：自动 CQ 已停止
 Nessuna frequenza di CQ: la memorizza F1	没有 CQ 频率：按 F1 可存储
 ⚠ QSO con {0} completo ma non registrato: registralo, o ripeti il comando per abbandonarlo	⚠ 与 {0} 的 QSO 已完整但未记录：请记录，或重复该命令以放弃
 ⚠ CQ automatico vicino alla frequenza di chiamata {0}: spostati appena puoi	⚠ 自动 CQ 靠近呼叫频率 {0}：请尽快移开
+Pannello SPE Expert…	SPE Expert 面板…
 In attesa:	等候：
 Clic: nel campo adesso · tasto destro: via dall'attesa	单击：现在放入输入栏 · 右键：从等候中移除
 Scrivi il nominativo da mettere in attesa, poi Alt+A	请输入要放入等候的呼号，然后按 Alt+A
@@ -1783,8 +1835,25 @@ Log di un'altra data	其他日期的日志
 Il log aperto è {0}: {1} QSO, l'ultimo del {2}.{3}\n\nSe adesso è un'altra gara, apri un log nuovo con File › Nuovo contest: altrimenti le stazioni di allora risultano doppie e i numeri continuano.	打开的日志是 {0}：{1} 个 QSO，最后一个在 {2}。{3}\n\n如果现在是另一场比赛，请用 文件 › 新建竞赛 打开新日志：否则当时的电台会显示为重复，号码也会接着递增。
  Una tappa nuova di {0} {1}.	 {0} 的新场次{1}。
 {0}\n\nSi può spegnere nella finestra «Dati e categoria di questo contest», voce «Contest a tappe».	{0}\n\n可在“本竞赛的数据和类别”窗口的“分场次竞赛”一项中关闭。
+⚠ Impostazioni non salvate: {0}	⚠ 设置未保存：{0}
+Impostazioni non lette	设置未读取
+Nessun log aperto: riaprilo da File › Apri log	没有打开的日志：请从 文件 › 打开日志 重新打开
+Il log di prima è tornato	之前的日志又找到了
+Il log che non si trovava adesso c'è:\n{0}\n\nSe non lo apri adesso resta lì: File › Apri log.	之前找不到的日志现在已存在：\n{0}\n\n如果现在不打开，它仍会留在原处：文件 › 打开日志。
+Apri quel log	打开该日志
+Log non trovato	找不到日志
+Il log dell'ultima volta non si trova:	找不到上次的日志：
+Forse la chiavetta, il disco di rete o il cloud non sono ancora pronti. Finché non scegli non si apre nessun log, e questo non si dimentica.	可能是 U 盘、网络磁盘或云端尚未就绪。在你作出选择之前不会打开任何日志，这份日志也不会被忘记。
+Ancora non si trova.	仍然找不到。
+Riprova	重试
+Scegli il log	选择日志
+Comincia un log nuovo	新建日志
+Chiudere YA-CONTEST?	关闭 YA-CONTEST？
+Chiudi (C)	关闭 (C)
+Resta (R)	留在程序 (R)
 Nascondi le bande che questa postazione non usa: {0} — cambia	隐藏本工位不使用的波段：{0} — 更改
 Modulo VHF da solo nei contest VHF: {0} — cambia	VHF 竞赛中自动打开 VHF 模块：{0} — 更改
+Aggiungila	添加
 Nascondi	隐藏
 Minuti senza QSO: fra due QSO la pausa vale solo se arriva alla durata minima del regolamento. Ctrl+O: ore di attività	无 QSO 的分钟数：两个 QSO 之间的休息只有达到规则的最短时长才有效。Ctrl+O：活动时间
 Regola della tua categoria: da quando puoi cambiare banda, e cambi già fatti in quest'ora d'orologio. Ctrl+O: dettagli	你的类别的规则：何时可以换波段，以及本整点小时内已换的次数。Ctrl+O：详情
@@ -1926,7 +1995,8 @@ Molt./Bonus	乘数/奖励
 Filtro di ricezione della radio. Clic o Ctrl+Maiusc+F: stretto / largo (larghezze in Impostazioni › Radio, keyer e audio)	电台的接收滤波器。单击或 Ctrl+Shift+F：窄 / 宽（带宽见 设置 › 电台、电键器和音频）
 Riduzione del rumore in SSB	SSB 降噪
 Per sentire l'audio ripulito ascolta con le CUFFIE o gli ALTOPARLANTI COLLEGATI AL PC (l'uscita scelta in Impostazioni › Radio, keyer e audio › Audio), non con l'uscita audio della radio: l'altoparlante e la presa cuffie della radio continuano a dare l'audio originale, con tutto il rumore.\n\nAbbassa il volume della radio (o togli le cuffie dalla radio) per non sentire i due audio insieme, sfasati di qualche decina di millisecondi.\n\nLa rete lavora solo in SSB, AM e FM; in CW, RTTY e digitali l'audio passa com'è. Con segnali molto deboli (sotto circa 5 dB di rapporto segnale/rumore) toglie anche parte della voce: abbassa la miscela o spegnila (Ctrl+Maiusc+N).	要听到降噪后的音频，请使用【连接电脑】的耳机或扬声器（在 设置 › 电台、电键器和音频 › 音频 中选择的输出），而不是电台的音频输出：电台的扬声器和耳机插孔仍然输出带全部噪声的原始音频。\n\n请调低电台音量（或拔下电台上的耳机），以免同时听到两路相差几十毫秒的音频。\n\n该网络只在 SSB、AM 和 FM 下工作；在 CW、RTTY 和数字模式下音频原样通过。信号很弱时（信噪比低于约 5 dB）也会去掉部分语音：请降低混合比例或将其关闭 (Ctrl+Shift+N)。
-Clic: OPER/STBY · Ctrl+clic: reset degli allarmi	单击：OPER/STBY · Ctrl+单击：复位报警
+Clic: OPER/STBY · Ctrl+clic: reset degli allarmi{0}	单击：OPER/STBY · Ctrl+单击：复位报警{0}
+ · tasto destro: pannello	 · 右键：面板
 {0}: tolti i nominativi in attesa	{0}：已移除等候中的呼号
 Verifica del regolamento	规则检查
 Verifica non riuscita: {0}	检查失败：{0}
@@ -2076,6 +2146,10 @@ Questo contest non ha moltiplicatori.	本竞赛没有乘数。
 {0}: nessuno ancora	{0}：尚无
 {0}: {1} collegati	{0}：已通联 {1}
 Totale	总计
+Mostra	显示
+Copia	复制
+Togli	移除
+Nessuno	无
 tutti	全部
 Postazione	工位
 Frequenza	频率
@@ -2087,6 +2161,7 @@ Passa nominativo	转交呼号
 Postazioni in rete	联网工位
 Manda alla postazione scelta il nominativo nel campo e la frequenza: lo trova qui e nella sua band map	将输入栏中的呼号和频率发送到所选工位：对方会在此窗口及其频段图中看到
 Invia	发送
+A:	发给：
 Compare da sola quando arriva un messaggio	收到消息时自动显示
 Multi-operatore spento (Impostazioni › Rete)	多人操作已关闭（设置 › 网络）
 Nessun'altra postazione collegata	没有其他已连接的工位
@@ -2106,6 +2181,7 @@ superate di {0}	超出 {0}
 senza pause finiscono alle {0} UTC	不休息则于 {0} UTC 用完
 bastano fino alla fine	足够用到结束
 Pausa in corso	正在休息
+oltre le {0} pause ammesse	超出允许的 {0} 次休息
 già valida	已有效
 valida alle {0} UTC	{0} UTC 起有效
 Pause valide	有效休息
@@ -2425,7 +2501,6 @@ Barre	柱状
 Cumulato	累计
 Confronta con	与…比较
 Altro file…	其他文件…
-Togli	移除
 Obiettivo	目标
 Per banda	按波段
 Per modo	按模式
@@ -2499,6 +2574,7 @@ L'antenna si è mossa da quella parte?	天线是朝那个方向转动的吗？
 Bene: il rotore è a posto.	很好：旋转器工作正常。
 Il verso è scambiato: controlla i fili del motore o l'impostazione del controllore, poi rifai la prova. Fino ad allora non comandarlo dal PC: potrebbe entrare nei settori vietati.	转动方向相反：请检查电机接线或控制器设置，然后重新测试。在此之前请勿从电脑控制它：天线可能进入禁区。
 STOP	STOP
+Rotore fermo	旋转器已停止
 YA-ROT su questo PC (UDP)	本机上的 YA-ROT (UDP)
 YA-ROT server in rete (rotctld)	网络上的 YA-ROT 服务器 (rotctld)
 Stazione remota (IP-TRX-CTRL)	远程台站 (IP-TRX-CTRL)
@@ -2506,9 +2582,13 @@ PstRotator (UDP)	PstRotator (UDP)
 Formato N1MM (UDP)	N1MM 格式 (UDP)
 di serie	默认
 rosso	红色
+arancio	橙色
 giallo	黄色
 verde	绿色
+celeste	天蓝色
+blu	蓝色
 viola	紫色
+rosa	粉色
 solo se fuori dal fascio	仅在波束外时
 Rotori d'antenna	天线旋转器
 Opzioni	选项
@@ -2609,6 +2689,11 @@ QRZ: {0} di {1}…	QRZ：{0}/{1}…
 {0} rifiutati ({1})	{0} 个被拒绝（{1}）
 fermato: {0}, {1} non inviati	已停止：{0}，{1} 个未发送
 blu notte	夜蓝
+\n\nIl file rovinato è stato messo da parte: {0}	\n\n损坏的文件已另行保存：{0}
+Il file delle impostazioni è rovinato e non si legge. Ho ripreso quelle dell'ultimo avvio riuscito: se dopo hai cambiato qualcosa, ricontrollalo. I log non sono stati toccati.{0}	设置文件已损坏，无法读取。已恢复上次成功启动时的设置：如果之后更改过什么，请重新检查。日志未受影响。{0}
+Il file delle impostazioni è rovinato e non si legge: si riparte da quelle di serie. I log non sono stati toccati: li riapri da File › Apri log.{0}	设置文件已损坏，无法读取：将从默认设置重新开始。日志未受影响：请从 文件 › 打开日志 重新打开。{0}
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle dell'ultimo avvio riuscito, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	另一个程序（杀毒软件、云端备份）正在占用设置文件：既未读取，也未改动。目前使用上次成功启动时的设置，你所做的更改不会保存。请关闭 YA-CONTEST，稍后重新打开。
+Un altro programma (antivirus, copia nel cloud) tiene occupato il file delle impostazioni: non l'ho letto e non l'ho toccato. Per ora si usano quelle di serie, e ciò che cambi non si salva. Chiudi YA-CONTEST e riaprilo fra poco.	另一个程序（杀毒软件、云端备份）正在占用设置文件：既未读取，也未改动。目前使用默认设置，你所做的更改不会保存。请关闭 YA-CONTEST，稍后重新打开。
 Scambio	交换信息
 Mio call	我的呼号
 Suo call	对方呼号
@@ -2711,9 +2796,47 @@ Tutto a posto: puoi cominciare.	一切就绪：可以开始了。
 Resta una cosa da controllare.	还有一项需要检查。
 Restano {0} cose da controllare.	还有 {0} 项需要检查。
 Vai al passo	前往此步
+ (saltato)	 (已跳过)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.	这些选项可随时从“设置”菜单更改。此向导可从 帮助 › 此版本的新选项 重新打开。
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.	即使还有未完成的项目，也可以开始操作：这些设置可随时从“设置”菜单更改，此向导可从 帮助 › 设置检查向导 重新打开。
 Per cominciare: File › Nuovo contest.	开始使用：文件 › 新建竞赛。
+Accordo dell'ATU: dopo il tasto l'Expert aspetta la portante della radio	ATU 调谐：按键后，Expert 等待电台的载波
+Cambia	切换
+Passa all'antenna successiva della banda	切换到本波段的下一副天线
+Ingresso	输入
+Passa all'altro ingresso (1 o 2)	切换到另一个输入（1 或 2）
+Bassa	低
+Media	中
+Alta	高
+Luce del display	显示屏背光
+Accesa	开
+Spenta	关
+Potenza d'uscita	输出功率
+ROS d'antenna	天线驻波比
+ROS prima dell'ATU	ATU 前驻波比
+Tensione	电压
+Corrente	电流
+Dissipatore sopra	上部散热器
+Dissipatore sotto	下部散热器
+Combinatore	合成器
+Accendi…	开机…
+Accensione dal PC con il cavo USB: mai provata su un amplificatore vero	用 USB 电缆从电脑开机：从未在真实功放上测试过
+Spegni…	关机…
+Spegne l'amplificatore (chiede conferma)	关闭功放（会要求确认）
+Spegnere l'Expert?	关闭 Expert？
+L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).	功放将关机。要重新开机，需使用它自己的开关，或用 USB 电缆按“开机…”（从未在真实功放上测试过）。
+Spegni	关机
+{0}: annullato	{0}：已取消
+{0}: fatto	{0}：已完成
+Accendere l'Expert dal PC?	从电脑开启 Expert？
+L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n• Controlla che {0} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n• L'impulso parte una volta sola. Se l'amplificatore non risponde, guarda se si è acceso prima di riprovare.	我们从未在真实功放上测试过从电脑开机：该时序来自一位业余无线电爱好者（M9XDT）的笔记，他曾见它在 2K-FA 上成功。\n\n• 仅限用 USB 电缆连接电脑和功放：不能经网络，也不能用 RS-232。\n• 不适用于旧款 Expert 1K-FA（其 OFF 键可能不再响应），也不适用于 Taurus 1.0K。\n• 请确认 {0} 是功放的端口：如果是电台的端口，同样的脉冲可能使电台进入发射状态。\n• 脉冲只发送一次。如果功放没有应答，请先查看它是否已开机，再重试。
+Accensione	开机
+SPE Expert	SPE Expert
+ · ATU	 · ATU
+ · senza ATU	 · 无 ATU
+amplificatore non collegato	功放未连接
+amplificatore non avviato	功放未启动
+è già acceso	已经开机
 Apri da solo il modulo VHF (chat ON4KST, aerei) nei contest che usano una di queste bande da 50 MHz in su	在使用以下任一 50 MHz 及以上波段的竞赛中自动打开 VHF 模块（ON4KST 聊天、飞机）
 Va bene	确定
 Bande di questa postazione	本工位的波段
@@ -2846,13 +2969,12 @@ il file scaricato non corrisponde (SHA-256)	下载的文件不匹配 (SHA-256)
 Estraggo il pacchetto…	正在解压软件包…
 nel pacchetto manca YA-CONTEST.app	软件包中缺少 YA-CONTEST.app
 un'altra installazione è in corso	另一个安装正在进行
+prima va rimessa la versione di prima: chiudi il programma e avvia {0} nella sua cartella	须先恢复之前的版本：请关闭程序，然后在其文件夹中运行 {0}
 nel pacchetto manca {0}	软件包中缺少 {0}
 nome non ammesso nel pacchetto: {0}	软件包中有不允许的名称：{0}
 il percorso della cartella del programma è troppo lungo	程序文件夹的路径过长
 nella cartella è preparata un'altra versione	文件夹中已准备好另一个版本
 interrotto	已中断
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n	#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n	#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$v" "$YA_NUOVO"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & fi\nfi\nexit ${e:-0}\n}\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then chmod +x "$n" && sync && mv -f "$n" "$YA_APP"; return; fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}	  失败  网络：{0}
 ESITO: aggiornamento riuscito	结果：更新成功
 ESITO: aggiornamento non riuscito (codice {0})	结果：更新失败（代码 {0}）
@@ -2892,6 +3014,7 @@ i file nuovi non si sono potuti mettere al loro posto, è rimasta la versione di
 l'installazione si è interrotta a metà, è tornata la versione di prima	安装中途中断，已恢复到之前的版本
 alcuni file sono della versione nuova e altri della vecchia	部分文件为新版本，部分为旧版本
 hai rimesso la versione di prima	你已恢复到之前的版本
+la versione nuova non si è aperta, è tornata quella di prima	新版本未能打开，已恢复到之前的版本
 il setup non è arrivato in fondo (codice {0})	安装程序未完成（代码 {0}）
 errore {0} del gestore dei pacchetti	软件包管理器错误 {0}
 -1-{0}.pkg.tar.zst	-1-{0}.pkg.tar.zst
@@ -3030,7 +3153,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}	最多换波段{0}次数
  per trasmettitore	 （每台发射机）
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione	{0} m：自第一个 QSO 起最多 {1} 分钟，然后暂停 {2} 分钟；在其他波段的 QSO 会结束本时段
 Limiti provvisori: da confermare sul regolamento ufficiale	临时限制：有待按官方规则确认
-oltre le {0} pause ammesse	超出允许的 {0} 次休息
 troppo corta (meno di {0} minuti)	太短（不足 {0} 分钟）
 inizio	开始
 prima del primo QSO	第一个 QSO 之前
@@ -3131,10 +3253,13 @@ la riga	行
 le righe	各行
 con {0} restano {1} QTC su {2}	与 {0} 还可交换 {1} 条 QTC，上限 {2} 条
 una stazione non scritta	未填写的电台
-Ricevuta 1 riga{0}: salvarla o cancellarla?	已收到 1 行{0}：保存还是删除？
-Ricevute {0} righe{1}: salvarle o cancellarle?	已收到 {0} 行{1}：保存还是删除？
+Ricevuta 1 riga su {0} da {1}: salvarla o cancellarla?	应收 {0} 行，从 {1} 收到 1 行：保存还是删除？
+Ricevute {0} righe su {1} da {2}: salvarle o cancellarle?	应收 {1} 行，从 {2} 收到 {0} 行：保存还是删除？
+Ricevuta 1 riga da {0}: salvarla o cancellarla?	从 {0} 收到 1 行：保存还是删除？
+Ricevute {0} righe da {1}: salvarle o cancellarle?	从 {1} 收到 {0} 行：保存还是删除？
 \nNessuna riga è completa: non c'è niente da salvare.	\n没有完整的行：没有可保存的内容。
-\nSalvando, rest{0} fuori: {1}.	\n保存时将略过（{0}）：{1}。
+\nSalvando, resta fuori: {0}.	\n保存时将略过这一行：{0}。
+\nSalvando, restano fuori: {0}.	\n保存时将略过这些行：{0}。
 \nPer salvarle scrivi prima la stazione nel campo «Nominativo».	\n要保存，请先在“呼号”栏中输入电台。
 mie eccezioni	我的例外
 registrato mentre la regola vietava di trasmettere: controlla i cambi di banda	记录时规则禁止发射：请检查换波段情况
@@ -3178,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m	QSO 在 {1} m 的 {0} �
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.	单人操作：{0} 个 QSO 在同一分钟内交替于两个波段，如同在两个波段上同时发射（例如 {1}）。单人操作可以随时换波段，但一次只能使用一个波段。
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta	同一分钟内在两个波段间交替：单人操作一次只能在一个波段发射
 Regola dei {0} minuti	{0} 分钟规则
+{0} rispettata.	{0}: OK
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).	{0}：不足 {3} 分钟即在另一波段{2}做了 {1} 个 QSO（例如 {4}）。
 {0}: cambio di banda{1} troppo presto	{0}：换波段{1}过早
  o di modo	 或模式
@@ -3223,6 +3349,9 @@ continente	大洲
 I QSO già fatti hanno ancora lo scambio inviato di prima:\n\n{0}\n\nIl programma non li ha cambiati. Se hai trasmesso davvero il dato di prima vanno bene così: il log deve dire quello che hai mandato. Se invece era sbagliato solo nel programma, correggili con doppio clic sul QSO nel log, campo «Scambio inviato».	已完成的 QSO 仍使用之前发出的交换信息：\n\n{0}\n\n程序没有更改它们。如果你当时确实发送的是之前的数据，则保持不变即可：日志必须反映你实际发送的内容。如果只是程序中的数据有误，请在日志中双击该 QSO，在“发出的交换信息”栏中更正。
 Spot non inviato: l'ultimo QSO ({0}) non è degli ultimi {1} minuti. Scrivi il nominativo nel campo	spot 未发送：最后一个 QSO（{0}）不在最近 {1} 分钟内。请在输入栏中填写呼号
 Spot non inviato: la frequenza del QSO con {0} non è nel log	spot 未发送：日志中没有与 {0} 的 QSO 的频率
+Stai trasmettendo: il messaggio si interrompe.	正在发射：消息将中断。
+Il QSO con {0} non è ancora nel log: si perde.	与 {0} 的 QSO 尚未写入日志：将会丢失。
+La gara è in corso.	比赛正在进行。
 fermato con Esc prima di partire	发出前已用 Esc 停止
 la trasmissione non è partita	发射未启动
 ⚠ {0} non registrato, il messaggio non è partito: {1} — Ctrl+Invio registra comunque	⚠ {0} 未记录，消息未发出：{1} — 按 Ctrl+Enter 仍然记录
@@ -3255,6 +3384,12 @@ righe {0}, aggiunti {1}, call vuoti {2}, *ERROR {3}, call non validi {4}, locato
 la cartella non risponde	文件夹没有响应
 La copia di sicurezza del log funziona di nuovo ({0})	日志的安全副本已恢复正常（{0}）
 La copia di sicurezza del log in {0} NON riesce: {1}. Il log aperto non è toccato.	无法在 {0} 创建日志的安全副本：{1}。打开的日志不受影响。
+Nel file: {0}, che in questo log non {1}. Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.	文件中有：{0}，其操作员{1}此日志中。这些 QSO 将作为另一位操作员的 QSO 导入，带有自己的重复检查、分数和 EDI 文件。之后请在“小组操作员”中补全网格坐标和数据。
+{0} QSO di {1}	{1} 的 {0} 个 QSO
+c'è	不在
+ci sono	均不在
+{0} QTC restano fuori: questo contest non ne ha.	略过 {0} 个 QTC：本竞赛没有 QTC。
+{0} – {1} UTC	{0} – {1} UTC
 {0}.lock	{0}.lock
 {0} già aperto da un'altra copia	{0} 已由另一个 YA-CONTEST 打开
 blocco non creato: {0}	未能创建锁定：{0}
@@ -3423,18 +3558,18 @@ ODX (CODXC) mancante: è {0} {1} {2} km.	缺少 ODX (CODXC)：应为 {0} {1} {2}
 ODX dichiarato {0} {1} {2} km, ricalcolato {3} {4} {5} km.	声明的 ODX 为 {0} {1} {2} km，重新计算为 {3} {4} {5} km。
 Righe ERROR (0 punti, restano ora e numero inviato): {0}, di cui {1} segnate «Non contare» da te.	ERROR 行（0 分，保留时间和发出的号码）：{0}，其中 {1} 行由你标记为“不计入”。
 {0} errori, {1} avvisi.	{0} 个错误，{1} 个警告。
-{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} 超过 {1} 小时的比赛时间：{2}在文件中，计 0 分，申报得分为 {3} 小时内的得分。{4}
 1 QSO fatto	1 个 QSO
 {0} QSO fatti	{0} 个 QSO
 resta	保留
 restano	保留
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore.	{0} 超过 {1} 小时的比赛时间：{2}在文件中，计 0 分，申报得分为 {3} 小时内的得分。
+{0} dopo le {1} ore di gara: {2} nel file con 0 punti, il punteggio dichiarato è quello delle {3} ore. {4}	{0} 超过 {1} 小时的比赛时间：{2}在文件中，计 0 分，申报得分为 {3} 小时内的得分。{4}
 Il regolamento non dice come dichiarare il punteggio quando la sezione unisce più bande: nel file c'è la somma dei punti di questa banda, i moltiplicatori li mette l'organizzatore.	规则未说明当分组包含多个波段时如何申报得分：文件中为此波段的分数之和，乘数由主办方计算。
 I punti di questa banda dipendono anche dai QSO delle altre: il punteggio dichiarato è la somma dei punti.	此波段的分数还取决于其他波段的 QSO：申报得分为分数之和。
-{0}: {1} fatto QSO su questa banda ma non {2} fra gli operatori del file	{0}：{1}在此波段做过 QSO，但不{2}文件的操作员之中
-hanno	都
-è	在
-sono	在
-{0}: {1} nell'elenco ma senza QSO su questa banda	{0}：{1}名单中，但在此波段没有 QSO
+{0}: ha fatto QSO su questa banda ma non è fra gli operatori del file	{0}：在此波段做过 QSO，但不在文件的操作员之中
+{0}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file	{0}：均在此波段做过 QSO，但不在文件的操作员之中
+{0}: è nell'elenco ma senza QSO su questa banda	{0}：在名单中，但在此波段没有 QSO
+{0}: sono nell'elenco ma senza QSO su questa banda	{0}：均在名单中，但在此波段没有 QSO
 QLog: il database {0} non esiste. Avvia QLog almeno una volta o scegli il file qlog.db in Impostazioni › Rete › QLog.	QLog：数据库 {0} 不存在。请至少启动一次 QLog，或在 设置 › 网络 › QLog 中选择 qlog.db 文件。
 QLog: non riesco ad aprire {0}: {1}	QLog：无法打开 {0}：{1}
 QLog: {0} non è un database SQLite leggibile ({1}).	QLog：{0} 不是可读取的 SQLite 数据库（{1}）。
@@ -3516,6 +3651,7 @@ Manca su	尚缺于
 Paesi DXCC	DXCC 国家
 Quadrati	网格
 Percorsi	路径
+Mercatore	墨卡托
 Azimutale dalla stazione	以本台为中心的方位图
 Proiezione	投影
 Vista iniziale	初始视图
@@ -3662,6 +3798,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore	多人操作
 Singolo operatore	单人操作
 fonia	话音
+digitale	数字
 Banda non indicata	未指定波段
 Interlock: {0} sta trasmettendo sui {1}	互锁：{0} 正在 {1} 上发射
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})	M2：不允许发射机 TX{0}（仅 TX1..TX{1}）
@@ -3723,6 +3860,26 @@ Multi-multi: un solo segnale per banda, nessun altro limite.	多人多机：每�
 {0} QSO dal {1} al {2}	{0} 个 QSO，从 {1} 到 {2}
 il nominativo è diverso ({0} qui, {1} là)	呼号不同（此处 {0}，对方 {1}）
 i QSO non sono delle stesse ore	QSO 不在同一时间段
+gli orologi dei due PC non vanno d'accordo ({0} UTC qui, {1} UTC là): regola quello sbagliato	两台电脑的时钟不一致（此处 {0} UTC，对方 {1} UTC）：请校正有误的那台
+la parola segreta della rete qui non è quella giusta	此处的网络口令不正确
+la postazione principale non ha la parola segreta: scrivila anche là (Impostazioni › Rete), o toglila qui	主工位没有设置口令：请在那边也填写（设置 › 网络），或在此处清除
+la postazione principale chiude senza dire il perché (ha una versione vecchia): di solito la parola segreta è diversa, o l'orologio di uno dei due PC è sbagliato	主工位断开连接但未说明原因（其版本较旧）：通常是口令不同，或两台电脑之一的时钟有误
+serve la parola segreta della rete: aggiorna YA-CONTEST su questo PC e chiedi di entrare, o scrivi la parola in Impostazioni › Rete	需要网络口令：请更新本机的 YA-CONTEST 并请求加入，或在 设置 › 网络 中填写口令
+il nome {0} è già usato dalla postazione principale: {1}	名称 {0} 已被主工位使用：{1}
+Contest diverso: il master è su {0}, {1} su {2}	竞赛不同：主工位是 {0}，{1} 是 {2}
+Versione del protocollo diversa ({0} invece di {1})	协议版本不同（{0}，应为 {1}）
+il nome {0} è già usato da un altro PC collegato: {1}	名称 {0} 已被另一台已连接的电脑使用：{1}
+Rifiutata la connessione di {0}: {1}	已拒绝 {0} 的连接：{1}
+sulla postazione principale hanno appena detto di no: riprova fra un paio di minuti	主工位刚刚拒绝了请求：请过一两分钟再试
+ci sono già altri PC che aspettano di entrare: riprova fra poco	已有其他电脑在等待加入：请稍后再试
+sulla postazione principale nessuno ha risposto alla richiesta di entrare	主工位没有人回应加入请求
+sulla postazione principale hanno detto di no	主工位拒绝了请求
+la chiave di questo PC non è stata dimostrata	本机的密钥未通过验证
+{0} ha ricevuto la parola della rete	{0} 已收到网络口令
+la postazione principale non ha dimostrato la sua chiave	主工位的密钥未通过验证
+{0} ha una chiave diversa da quella di prima: se è stato reinstallato, o ha una versione più vecchia, confermalo	{0} 的密钥与之前不同：如果它重新安装过，或版本较旧，请确认
+{0} deve accettare questo PC	{0} 需要接受本机
+Chiesto di entrare nella rete di {0}: codice {1}	已请求加入 {0} 的网络：代码 {1}
 Non attivo	未启用
 Master in ascolto sulla porta {0}	主工位正在监听端口 {0}
 Indirizzo del master non impostato	未设置主工位地址
@@ -3730,11 +3887,6 @@ Interlock: master non raggiungibile	互锁：无法连接主工位
 Interlock non attivo: master non raggiungibile	互锁未启用：无法连接主工位
 Connessione rifiutata: {0}	连接被拒绝：{0}
 hello mancante	缺少 hello
-il nome {0} è già usato dalla postazione principale: {1}	名称 {0} 已被主工位使用：{1}
-Contest diverso: il master è su {0}, {1} su {2}	竞赛不同：主工位是 {0}，{1} 是 {2}
-Versione del protocollo diversa ({0} invece di {1})	协议版本不同（{0}，应为 {1}）
-il nome {0} è già usato da un altro PC collegato: {1}	名称 {0} 已被另一台已连接的电脑使用：{1}
-Rifiutata la connessione di {0}: {1}	已拒绝 {0} 的连接：{1}
 {0} collegato{1}	{0} 已连接{1}
 {0} scollegato	{0} 已断开
 cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)	请在 设置 › 网络 › 工位名称 中更改（每台电脑不同）
@@ -3742,6 +3894,7 @@ cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)
 , ma con una versione vecchia che non scambia i QTC: aggiornala	，但其版本较旧，不交换 QTC：请更新
 Connessione al master {0}:{1}...	正在连接主工位 {0}:{1}...
 Master non raggiungibile: {0}	无法连接主工位：{0}
+Collegamento rifiutato: {0}	连接被拒绝：{0}
 {0} fra {1} s	{0}，{1} 秒后
 Collegamento rifiutato: {0}. Nuovo tentativo	连接被拒绝：{0}。重新尝试
 Riconnessione	重新连接
@@ -3769,10 +3922,13 @@ cambi finiti: libera alle {0}	更换次数已用完，恢复可用时间 {0}
 {0} libera alle {1}	{0} 恢复可用时间 {1}
 Club Log non configurato (e-mail, password, nominativo, chiave API)	Club Log 未配置（邮箱、密码、呼号、API 密钥）
 Club Log ha rifiutato l'accesso: {0} — invii fermati, controlla e-mail, password, nominativo e chiave API	Club Log 拒绝访问：{0} — 已停止发送，请检查邮箱、密码、呼号和 API 密钥
+Club Log non accetta il QSO con {0}: {1}. Gli altri continuano a partire	Club Log 不接受与 {0} 的 QSO：{1}。其他 QSO 继续发送
 Non connesso	未连接
 Connessione a {0}:{1}...	正在连接 {0}:{1}...
+{0} non risponde	{0} 没有应答
 Connesso a {0}:{1}	已连接 {0}:{1}
 Connessione chiusa dal server	连接被服务器关闭
+{0} non manda più niente da {1} minuti: mi ricollego	{0} 已有 {1} 分钟没有发送任何内容：正在重新连接
 Errore: {0}	错误：{0}
 Sked ora | pse sked {FREQ} {MODE} now?\nSked fra 10 | pse sked {FREQ} {MODE} at {TIME+10}?\nTi chiamo | calling you now {FREQ} {MODE}\nChiama tu | ok, you call first\nAspetta | QRX 5 min pse\nNon ti sento | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\nGrazie | tnx QSO 73	现在约定 | pse sked {FREQ} {MODE} now?\n10 分钟后约定 | pse sked {FREQ} {MODE} at {TIME+10}?\n我来呼叫 | calling you now {FREQ} {MODE}\n你来呼叫 | ok, you call first\n请等待 | QRX 5 min pse\n听不到你 | no copy, pse again\nQRV? | QRV {MODE}? my ant to you\n感谢 | tnx QSO 73
 Scegli prima una stazione nell'elenco utenti	请先在用户列表中选择一个电台
@@ -4055,7 +4211,9 @@ avvio	启动
 servizio	维护
 accordo ATU	ATU 调谐
 menu impostazioni	设置菜单
+spegnimento	正在关机
 trama ACOM troppo lunga	ACOM 帧太长
+cambio banda non riuscito{0}	切换波段失败{0}
 riavvio del watchdog	看门狗重启
 corrente dei finali troppo alta	末级电流过高
 temperatura troppo alta (si azzera raffreddandosi)	温度过高（冷却后自动清除）
@@ -4167,15 +4325,34 @@ pilotaggio eccessivo in ingresso	输入激励超限
 temperatura eccessiva	温度超限
 avviso sconosciuto '{0}'	未知警告“{0}”
 allarme sconosciuto '{0}'	未知报警“{0}”
-livello di potenza: L, M o H	功率档位：L、M 或 H
-l'Expert non è passato al livello {0}	Expert 未切换到档位 {0}
 l'SPE Expert non ha un comando per azzerare gli allarmi	SPE Expert 没有清除报警的命令
 {0}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)	{0}：Expert 没有应答（已关机、端口或电缆错误、KTerm 已打开？）
 RX somma di controllo errata, scartato	RX 校验和错误，已丢弃
 nessun ACK per il tasto 0x{0}	按键 0x{0} 没有 ACK
 {0}: l'Expert non risponde più ({1} richieste senza risposta)	{0}：Expert 不再应答（{1} 次请求没有应答）
 banda non gestita dall'Expert: {0}	Expert 不支持的波段：{0}
+cambio banda superato da un altro comando	切换波段已被另一个命令取代
+cambio banda fermato dalla trasmissione	切换波段因发射而中止
+l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT). {1}	Expert 未切换到 {0} m（该波段可能未启用，或由 CAT 控制）。{1}
 l'Expert non è passato ai {0} m (banda forse non abilitata o comandata dal CAT)	Expert 未切换到 {0} m（该波段可能未启用或由 CAT 控制）
+sul Taurus 1.0K questo comando non è confermato: usa il pannello dell'amplificatore	在 Taurus 1.0K 上此命令未经确认：请使用功放自身的面板
+solo in ricezione	仅限接收时
+TUNE solo in STBY	TUNE 仅限 STBY 时
+l'Expert non risponde: comando non mandato	Expert 没有应答：命令未发送
+{0}: {1}. Non lo ripeto: guarda il suo display	{0}：{1}。不会重发：请查看其显示屏
+l'Expert ha ricevuto il tasto ma lo stato non è cambiato	Expert 已收到按键，但状态没有变化
+l'Expert non ha confermato il tasto	Expert 未确认按键
+TUNE: l'Expert non ha confermato il tasto. Non lo ripeto: guarda il suo display	TUNE：Expert 未确认按键。不会重发：请查看其显示屏
+livello di potenza: L, M o H	功率档位：L、M 或 H
+l'Expert non è passato al livello {0}	Expert 未切换到档位 {0}
+Luce del display: l'Expert non ha confermato il tasto	显示屏背光：Expert 未确认按键
+serve il cavo USB: per rete non si può accendere	需要 USB 电缆：无法经网络开机
+il Taurus 1.0K non si accende dal programma	Taurus 1.0K 无法从程序开机
+la porta è usata anche da un'altra funzione del programma	该端口也被程序的另一项功能使用
+accensione già in corso	正在开机
+l'Expert risponde già: è acceso	Expert 已有应答：它已开机
+accensione: DTR su, giù, RTS su {0} ms, DTR su con RTS giù	开机：DTR 置高，置低，RTS 置高 {0} ms，DTR 置高且 RTS 置低
+impulso mandato, ma l'Expert non risponde: guarda se si è acceso. Non lo ripeto da solo	脉冲已发送，但 Expert 没有应答：请查看它是否已开机。不会自动重发
 {0}: apertura	{0}：打开
 {0}: lettura parametri	{0}：读取参数
 {0}: attivazione ricezione	{0}：启用接收
@@ -4249,7 +4426,6 @@ collegato a {0} su {1}	已连接 {0}，地址 {1}
 {0}: scopio in rete non ancora disponibile	{0}：网络频谱示波器尚不可用
 scopio di {0} (CI-V {1}h) sul flusso di rete	{0} 的频谱示波器 (CI-V {1}h)，经网络流
 collegamento perso (nessuna risposta da {0} da {1} s)	连接丢失（{0} 已 {1} s 没有应答）
-{0} non risponde	{0} 没有应答
 Icom LAN: {0}; nuovo tentativo tra poco	Icom LAN：{0}；稍后重试
 Icom LAN: non collegato, scartati {0} byte	Icom LAN：未连接，已丢弃 {0} 字节
 solo ricezione	仅接收
@@ -4381,9 +4557,11 @@ sulla radio lo spettro dev'essere acceso ed EXPAND spento	电台上必须开启�
 sulla radio lo spettro dev'essere acceso	电台上必须开启频谱
 ; servono 115200 baud)	；需要 115200 波特）
 scegli DTR o RTS per il CW	请为 CW 选择 DTR 或 RTS
+{0} non è aperta	{0} 未打开
 questa radio o questa versione di Hamlib non inviano CW via CAT	此电台或此版本的 Hamlib 不支持经 CAT 发送 CW
 scegli DTR o RTS per l'FSK	请为 FSK 选择 DTR 或 RTS
 1,5 bit di stop non supportati da questa porta: si usano 2 bit di stop	此端口不支持 1.5 个停止位：使用 2 个停止位
+{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} 不存在：端口号错误或电缆未连接
 {0}: l'adattatore non accetta {1} baud a 5 bit ({2}). Usa l'FSK su DTR/RTS oppure un adattatore FTDI	{0}：适配器不接受 {1} 波特、5 位（{2}）。请使用 DTR/RTS 上的 FSK 或 FTDI 适配器
 {0} è già usata da un altro programma o manca il permesso (gruppo dialout su Linux)	{0} 已被其他程序使用或缺少权限（Linux 上的 dialout 组）
 {0}: apertura non riuscita	{0}：打开失败
@@ -4392,15 +4570,19 @@ per il PTT su DTR/RTS serve la porta	DTR/RTS 上的 PTT 需要指定端口
 per il PTT via CAT serve la radio	经 CAT 的 PTT 需要电台
 PTT su {0} di {1}	PTT 使用 {1} 的 {0}
 radio non collegata	电台未连接
-{0} non è aperta	{0} 未打开
 la radio non ha risposto al comando	电台对命令没有应答
+il programma non risponde e stava trasmettendo	程序没有响应，且当时正在发射
+il programma è caduto o è stato chiuso a forza mentre trasmetteva	程序在发射时崩溃或被强行关闭
+il programma risponde di nuovo	程序已恢复响应
+{0}: ricezione	{0}：接收
+{0}: rinuncio	{0}：放弃
+la radio non risponde	电台没有响应
 WinKeyer {0} su {1}	WinKeyer {0}，{1}
 Il WinKeyer non risponde su {0} (controlla porta, cavo e alimentazione; 1200 baud)	WinKeyer 在 {0} 上没有应答（请检查端口、电缆和供电；1200 波特）
 Il WinKeyer su {0} non ha risposto all'apertura (host open)	{0} 上的 WinKeyer 没有应答打开命令 (host open)
 WinKeyer non pronto	WinKeyer 未就绪
 {0}: permesso negato. Su Linux aggiungi l'utente al gruppo dialout (sudo usermod -aG dialout $USER) e rientra nella sessione; oppure la porta è usata da un altro programma	{0}：权限被拒绝。在 Linux 上请将用户加入 dialout 组 (sudo usermod -aG dialout $USER) 并重新登录；也可能端口正被其他程序使用
 {0} è già usata da un altro programma (un altro logger, Omni-Rig, WSJT-X, fldigi…): chiudilo o lascia la porta a YA-CONTEST	{0} 已被其他程序使用（其他日志软件、Omni-Rig、WSJT-X、fldigi…）：请关闭它，或把端口留给 YA-CONTEST
-{0} non esiste: numero di porta sbagliato o cavo scollegato	{0} 不存在：端口号错误或电缆未连接
 {0}: impostazioni non supportate dall'adattatore ({1}): {2}	{0}：适配器不支持这些设置（{1}）：{2}
 {0} non risponde (indirizzo o porta sbagliati, apparecchio spento o porta TCP non attiva)	{0} 没有应答（地址或端口错误、设备已关机或 TCP 端口未启用）
 {0}: collegamento chiuso dall'altra parte	{0}：连接被对方关闭
@@ -4408,6 +4590,7 @@ porta non indicata	未指定端口
 {0} è già aperta a {1} da un'altra funzione di YA-CONTEST: per usarla anche qui servono le stesse impostazioni (ora {2})	{0} 已由 YA-CONTEST 的其他功能以 {1} 打开：要在此处也使用它，设置必须相同（当前为 {2}）
 {0}: questa porta non ha le linee DTR/RTS (collegamento di rete)	{0}：此端口没有 DTR/RTS 线（网络连接）
 {0}: la linea {1} è già usata per {2}, non si può usare anche per {3}	{0}：{1} 线已用于 {2}，不能再用于 {3}
+porta caduta	端口已断开
 {0}: scrittura non riuscita ({1})	{0}：写入失败（{1}）
 {0}: lettura non riuscita ({1})	{0}：读取失败（{1}）
 con la porta condivisa il PTT di Hamlib deve essere RIG o NONE: DTR e RTS li comanda YA-CONTEST	使用共用端口时，Hamlib 的 PTT 必须为 RIG 或 NONE：DTR 和 RTS 由 YA-CONTEST 控制
@@ -4434,11 +4617,13 @@ rigctld: «{0}» non eseguito (RPRT {1})	rigctld：“{0}”未执行 (RPRT {1})
 rigctld: frequenza non leggibile	rigctld：无法读取频率
 nessuna risposta	没有应答
 il controllore non accetta la velocità: rampa non usata	控制器不接受速度命令：未使用缓启缓停
+{0}: porta persa	{0}：端口已丢失
 il controllore GS-232 non risponde	GS-232 控制器没有应答
 risposta GS-232 non valida: {0}	GS-232 应答无效：{0}
 il controllore SPID non risponde	SPID 控制器没有应答
 il controllore EasyComm non risponde	EasyComm 控制器没有应答
 risposta EasyComm non valida: {0}	EasyComm 应答无效：{0}
+EasyComm I non ha il comando di STOP	EasyComm I 没有 STOP 命令
 il controllore Prosistel segnala un errore{0}	Prosistel 控制器报告错误{0}
  (codice {0})	 （代码 {0}）
 Prosistel su {0}	Prosistel，{0}
@@ -4450,12 +4635,16 @@ rotctld non risponde su {0}:{1}	rotctld 在 {0}:{1} 上没有应答
 rotctld ha chiuso il collegamento	rotctld 已关闭连接
 porta UDP {0} occupata: la posizione del rotore non verrà letta ({1})	UDP 端口 {0} 被占用：将无法读取旋转器位置（{1}）
 invio UDP al programma dei rotori non riuscito: {0}	向旋转器程序发送 UDP 失败：{0}
+{0}: il comando non è uscito in 2 secondi	{0}：命令在 2 秒内未能发出
 RX nessuna risposta in {0} ms	RX {0} ms 内没有应答
 RX (senza terminatore) {0}	RX（无结束符）{0}
 RX incompleta	RX 不完整
 {0}° è fuori dalla corsa	{0}° 超出行程
 {0}° è dentro un settore vietato{1}	{0}° 位于禁区内{1}
 per arrivare a {0}° l'antenna dovrebbe passare in un settore vietato{1}	要到达 {0}°，天线必须穿过禁区{1}
+STOP non arrivato: {0}	STOP 未送达：{0}
+il controllore non risponde	控制器没有应答
+gira ancora dopo lo STOP	STOP 之后仍在转动
 porta AUX 0…9	AUX 端口 0…9
 valore AUX 0…255	AUX 值 0…255
 OTRSP comanda la radio 1 o la radio 2	OTRSP 控制电台 1 或电台 2
@@ -4551,9 +4740,16 @@ AS {0}z {1} pot {2} {3}	AS {0}z {1} pot {2} {3}
 solo TIFF classico (non BigTIFF)	仅支持经典 TIFF（不支持 BigTIFF）
 atteso float32	应为 float32
 georeferenziazione assente	缺少地理参考信息
+immagine del terreno incompleta	地形图像不完整
 compressione non gestita: {0}	不支持的压缩方式：{0}
 DEM: scarico {0}	DEM：正在下载 {0}
 DEM pronto	DEM 已就绪
+DEM: {0} zone non scaricate, riprovo fra qualche minuto	DEM：{0} 个区域未下载，几分钟后重试
+scaricamento interrotto	下载中断
+la linea non risponde	网络连接没有响应
+Sicuro? Cancella {0}	确定？删除 {0}
+Svuota ({0})	清空（{0}）
+Toglie dal disco il terreno Copernicus scaricato. Con lo scaricamento acceso le zone che servono si riscaricano.	从磁盘删除已下载的 Copernicus 地形。开启下载时，需要的区域会重新下载。
 ON4KST: collegato	ON4KST：已连接
 ON4KST: scollegato, nuovo tentativo fra {0} s	ON4KST：已断开，{0} s 后重试
 Bande WARC	WARC 波段
@@ -4563,6 +4759,7 @@ accesso rifiutato	登录被拒绝
 password errata	密码错误
 ON4KST: accesso come {0}	ON4KST：以 {0} 登录
 ON4KST: password errata	ON4KST：密码错误
+C'è già un modulo VHF aperto con queste impostazioni: usa quello. Se non lo vedi, cercalo fra le finestre aperte o chiudilo, poi riprova.	已有一个使用这些设置的 VHF 模块打开：请使用那一个。如果看不到它，请在已打开的窗口中查找或将其关闭，然后重试。
 YA-CONTEST non è avviato	YA-CONTEST 未运行
 Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.	VHF 模块与主程序配合工作：从主程序获取日志、波段和你正在寻找的电台。请先启动 YA-CONTEST（在网络设置中启用“VHF 模块连接”），然后重新打开此模块。
 Sked (dalla chat ON4KST e a mano)	约定（来自 ON4KST 聊天和手动输入）
@@ -4627,6 +4824,30 @@ già collegata su questa banda	本波段已通联
 da collegare	待通联
  · quadrato nuovo	 · 新网格
 Quadrati nuovi in questa direzione ({0}): {1}	此方向的新网格（{0}）：{1}
+Mappa tropo	对流层地图
+Previsione tropo dal modello GFS a colori e ricerca dei condotti verso i paesi vicini, in una finestra a parte	在单独的窗口中，以彩色显示根据 GFS 模式的对流层预报，并查找通往邻近国家的波导
+Manca il locatore della stazione in YA-CONTEST	YA-CONTEST 中缺少电台的网格坐标
+{0} — dati insufficienti per cercare i condotti	{0} — 数据不足，无法查找波导
+Scaricamento dei dati tropo spento nelle impostazioni	设置中已关闭对流层数据下载
+Verifica annullata	检查已取消
+Verifica dei condotti non riuscita: {0}	波导检查失败：{0}
+Verifica di nuovo	重新检查
+YA-CONTEST VHF — mappa tropo (previsione GFS)	YA-CONTEST VHF — 对流层地图（GFS 预报）
+Rifà il conto dei condotti; i dati ancora validi non si riscaricano	重新计算波导；仍有效的数据不会重新下载
+debole	弱
+discreto	中等
+buono	良好
+forte	强
+molto forte	很强
+condotto probabile	很可能有波导
+condotto possibile	可能有波导
+Cerco i condotti…	正在查找波导…
+Nessuna verifica dei condotti	尚未检查波导
+Gira a {0}°	转到 {0}°
+Condotti verificati alle {0} UTC, prossime {1} ore · GFS delle {2} UTC ({3}) · antenna a {4} m sul mare{5}	波导检查于 {0} UTC，未来 {1} 小时 · {2} UTC 的 GFS（{3}） · 天线海拔 {4} m{5}
+ (suolo del modello)	 （模式的地面高度）
+ · senza climatologia ITU-R P.453	 · 无 ITU-R P.453 气候资料
+Previsione su maglie di circa 100 km: dice dove provare, non garantisce il collegamento.	预报采用约 100 km 的网格单元：它指出哪里值得尝试，但不保证能够通联。
 Calcola	计算
 Sciami: {0}. Massimo calcolato dalla longitudine solare; ore e lato del radiante con un modello semplificato (radiante sopra l'orizzonte, meglio a media altezza e di lato rispetto al percorso).	流星雨：{0}。极大时刻由太阳黄经计算；时段和辐射点方位采用简化模型（辐射点位于地平线以上，最好处于中等高度并在路径侧面）。
 Corrispondente:	对方电台：
@@ -4656,7 +4877,6 @@ Luna da {0}: az {1}° el {2}°	从 {0} 看月球：az {1}° el {2}°
 da {0}: az {1}° el {2}°	从 {0}：az {1}° el {2}°
 Doppler della mia eco {0} Hz	自身回波多普勒 {0} Hz
 con {0} {1} Hz	与 {0}：{1} Hz
-Mostra	显示
 ultimi QSO	最近的 QSO
 Dopo ogni QSO qui compaiono le bande più alte del contest con quella stazione.	每个 QSO 之后，此处会显示竞赛中可与该电台通联的更高波段。
 Invia in chat e crea gli sked	发送到聊天并创建约定
@@ -4723,7 +4943,6 @@ Prossima direzione: {0}°	下一个方向：{0}°
 {0} in chat o sul cluster, altre {1} note{2}	聊天或 cluster 上 {0} 个，另有已知 {1} 个{2}
  · {0}° di rotazione	 · 转动 {0}°
  · nessun rotore: gira a mano	 · 无旋转器：请手动转动
-Gira a {0}°	转到 {0}°
  · tropo {0}	 · 对流层 {0}
 {0} da collegare · {1} km	{0} 个待通联 · {1} km
 nessuno adesso · {0} note	目前无 · 已知 {0} 个
@@ -4776,7 +4995,10 @@ Puntamento	指向
 Nel fascio	波束内
 Multibanda	多波段
 Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)	也包括网格坐标数据库中的电台（MasterVHF、CALL3、vhf.csv…）
-Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)	下载 Hepburn 和 F5LEN 对流层地图（每 6 小时，与 LIVETROPOVHF 相同）
+Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)	下载对流层数据：GFS 廓线以及 Hepburn 和 F5LEN 地图（最多每 6 小时一次）
+Pulsante «Mappa tropo» in alto nella finestra	窗口顶部的“对流层地图”按钮
+Aprendo la mappa tropo cerca da solo i condotti	打开对流层地图时自动查找波导
+vuoto = dal terreno scaricato o dal modello	留空 = 取自已下载的地形或模式
 Hepburn Europa	Hepburn 欧洲
 Hepburn Europa NO	Hepburn 欧洲西北
 Hepburn Europa E	Hepburn 欧洲东部
@@ -4789,8 +5011,9 @@ Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche p
 Distanza massima (km)	最大距离 (km)
 Strumenti VHF: previsione tropo	VHF 工具：对流层预报
 Indice	指数
+Quota del terreno (m sul mare)	地面高度（海拔，m）
 Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente.	地图来自 William Hepburn (dxinfocentre.com) 和 F5LEN (tropo.f5len.org)；读图引擎来自 IC8TEM 的 LIVETROPOVHF。如果指定已安装的 LIVETROPOVHF 文件夹且其中有最近的地图，模块会直接使用它们，不再下载。
-«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	“自有 (GFS)”是 LIVETROPOVHF 的自有预报，在本机根据 GFS 模式廓线计算：选择它后，模块会在每次新的模式运行时（每天 4 次，约一分半钟）从 NOMADS (NOAA) 下载你所在大网格周围约 1000 km 的数据。
+«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo).	“自有 (GFS)”是 LIVETROPOVHF 的自有预报，在本机根据 GFS 模式廓线计算。它也用于对流层地图和查找波导。模块会在每次新的模式运行时（每天 4 次，约一分半钟）从 NOMADS (NOAA) 下载你所在大网格周围约 1000 km 的廓线。
 Strumenti VHF: multibanda	VHF 工具：多波段
 Messaggio di QSY	QSY 消息
 Frequenze di QSY	QSY 频率
@@ -4798,6 +5021,26 @@ Sked fra (minuti)	约定间隔（分钟）
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.	消息中：{freq} = 频率 (MHz)，{call} = 呼号，{band} = 波段。
 Strumenti VHF: EME	VHF 工具：EME
 Elevazione minima Luna (°)	月球最小仰角 (°)
+probabile	很可能
+possibile	可能
+dati insufficienti	数据不足
+mancano i profili del modello in quella zona	缺少该区域的模式廓线
+nessuno strato che faccia da condotto	没有可形成波导的气层
+il condotto si ferma troppo presto	波导过早中断
+il condotto è troppo lontano dalla quota dell'antenna	波导与天线高度相差太远
+il condotto copre solo una parte della tratta	波导只覆盖部分路径
+antenna fuori dal condotto: il segnale entra a fatica	天线在波导之外：信号难以进入
+il corrispondente resta fuori dal condotto	对方电台在波导之外
+vento, mare caldo o temporali possono romperlo	风、温暖的海面或雷暴可能会破坏它
+strato sottile per questa banda	对此波段来说气层太薄
+strato stimato senza la climatologia ITU-R P.453	气层为估计值，未使用 ITU-R P.453 气候资料
+dati insufficienti: {0}	数据不足：{0}
+nessun condotto a {0} MHz: {1}	{0} MHz 无波导：{1}
+l'antenna è dentro	天线在波导内
+l'antenna è sotto di {0} m	天线低于波导 {0} m
+l'antenna è sopra di {0} m	天线高于波导 {0} m
+condotto {0} fra {1} sul mare · {2} · {3}	波导（{0}），海拔 {1} · {2} · {3}
+Zona della stazione: {0}	电台所在区域：{0}
 risposta troppo grande	响应过大
 NOMADS: risposta {0}, attendo 30 s	NOMADS：返回 {0}，等待 30 s
 NOMADS non risponde	NOMADS 无响应
@@ -4818,13 +5061,16 @@ i dati ricevuti non contengono profili validi	收到的数据不含有效廓线
 Previsione propria: interrotta	自有预报：已中断
 Previsione propria non riuscita: {0}	自有预报失败：{0}
 Previsione propria: GFS delle {0} UTC da {1}, {2} punti, calcolata alle {3} UTC	自有预报：{0} UTC 的 GFS，来自 {1}，{2} 个点，计算于 {3} UTC
+griglia salvata rovinata	已保存的网格数据损坏
 Indice tropo: nessun dato	对流层指数：无数据
 taratura assente	缺少校准
+{0} {1}: nessuna mappa in elenco	{0} {1}：列表中没有地图
 {0}  {1} {2}: {3} mappe lette	{0}  {1} {2}：已读取 {3} 张地图
-Indice tropo: {0} mappe scaricate alle {1} UTC	对流层指数：{1} UTC 已下载 {0} 张地图
+Indice tropo: {0} mappe scaricate alle {1} UTC{2}	对流层指数：已下载 {0} 张地图，{1} UTC{2}
+, {0} tenute da prima (scaricamento incompleto)	，{0} 张沿用之前的（下载不完整）
 Indice tropo: nessuna mappa letta{0}	对流层指数：未读取任何地图{0}
-Indice tropo: {0} mappe (scaricate alle {1} UTC)	对流层指数：{0} 张地图（{1} UTC 下载）
 Indice tropo salvato non leggibile: {0}	无法读取已保存的对流层指数：{0}
+Indice tropo: {0} mappe (scaricate alle {1} UTC)	对流层指数：{0} 张地图（{1} UTC 下载）
 Indice tropo: {0} mappe da LIVETROPOVHF (scaricate alle {1} UTC)	对流层指数：来自 LIVETROPOVHF 的 {0} 张地图（{1} UTC 下载）
 Italia	意大利
 Sardegna	撒丁岛
@@ -4861,8 +5107,6 @@ Libia	利比亚
 nessun dato	无数据
 normale	正常
 miglioramento	增强
-forte	强
-molto forte	很强
 condotto	波导
 cornice non trovata	未找到图框
 estremi lat/lon della regione da inserire	需填写该区域的经纬度范围
@@ -5028,6 +5272,7 @@ Chiudi il panadapter	关闭全景显示
 Sorgente cambiata in YA-CONTEST: riapro il panadapter…	YA-CONTEST 中的信号源已更改：正在重新打开全景显示…
 YA-CONTEST non risponde alla richiesta dell'SDR (versione vecchia del programma principale?).	YA-CONTEST 没有应答 SDR 请求（主程序版本太旧？）。
 Il panadapter è in una finestra a parte (chiudila per riportarlo qui).	全景显示位于单独的窗口中（关闭该窗口即可回到此处）。
+Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui	与 YA-CONTEST 的连接已中断：按“打开全景显示”可在此重新打开
 Impostazioni del modulo VHF	VHF 模块设置
 Le stazioni che scrivono una frequenza compaiono sul panadapter; quelle già collegate si spostano sulla band map. Spento: il testo della chat non sposta nulla.	发出频率的电台会显示在全景显示上；已通联的电台会在频段图上移动。关闭时：聊天文字不移动任何内容。
 telnet, porta 23000 (come NBMODES-IC8TEM)	telnet，端口 23000（与 NBMODES-IC8TEM 相同）
@@ -5053,6 +5298,7 @@ Aerei: altre fonti	飞机：其他来源
 Chiave airplanes.live	airplanes.live 密钥
 Richiesta ogni (s)	请求间隔 (s)
 Calcolo interno	内部计算
+Terreno sul disco	磁盘上的地形
 Fattore k	k 系数
 Corridoio (km)	走廊宽度 (km)
 Terreno: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.	地形：Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
@@ -5076,6 +5322,7 @@ Metti nel campo (YA-CONTEST)	放入呼号栏 (YA-CONTEST)
 Testo AS in chat	AS 文本到聊天
 Mostra in AirScout	在 AirScout 中显示
 Scollega ON4KST	断开 ON4KST
+Collegamento con YA-CONTEST ripreso	与 YA-CONTEST 的连接已恢复
 YA-CONTEST si è chiuso (o non risponde): il modulo VHF si chiude.	YA-CONTEST 已关闭（或没有应答）：VHF 模块将关闭。
 ON4KST: scollegato	ON4KST：已断开
 ON4KST: inserisci nominativo e password in Impostazioni	ON4KST：请在 设置 中填写呼号和密码
@@ -5150,3 +5397,4 @@ Anno	年份
 Classe	类别
 Stazione bonus	奖励电台
 Ctrl+{0}	Ctrl+{0}
+codice della sezione ARI, 3 caratteri (es. T01)	ARI 分部代码，3 个字符（例如 T01）

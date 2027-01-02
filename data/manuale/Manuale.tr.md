@@ -38,9 +38,9 @@ Kısaca ne yapar:
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | aynı paketin kurulum programı |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib dahil, DeepCW ile |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib dahil, DeepCW ile |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ve sonrası, 32 bit | .NET 6, Hamlib dahil, **DeepCW olmadan** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ve sonrası | aynı paketin kurulum programı |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ve sonrası, 64 bit | .NET 6, Hamlib dahil, **DeepCW olmadan** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 ve sonrası, 32 bit | .NET 6, Hamlib dahil, **DeepCW olmadan**. İnternet bağlantıları TLS 1.2 kullanır: Windows 7'de denenmedi |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 ve sonrası | aynı paketin kurulum programı. İnternet bağlantıları TLS 1.2 kullanır: Windows 7'de denenmedi |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 ve sonrası, 64 bit | .NET 6, Hamlib dahil, **DeepCW olmadan**. İnternet bağlantıları TLS 1.2 kullanır: Windows 7'de denenmedi |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib `libhamlib4` paketinden |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib `libhamlib4` paketinden |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib `libhamlib4` paketinden, **DeepCW olmadan** |
@@ -77,6 +77,9 @@ Profil klasörünün içinde:
 | Dosya veya klasör | İçerik |
 |---|---|
 | `impostazioni.json` | tüm ayarlar |
+| `impostazioni.buona.json` | ayarların son başarılı açılışta alınan kopyası: dosya bozulursa kendiliğinden kullanılır |
+| `impostazioni.illeggibile-DATA.json` | bir kenara konmuş bozuk dosya |
+| `edi-scritti.json` | elle değiştirilmiş EDI dosyalarını tanımaya yarar |
 | `log` | loglar (`.yalog`) ve günün çözülmüş metni (`decodifica_AAAAMMGG.txt`) |
 | `dati` | veritabanları: Master.dta, MASTER.SCP, call history, CALL3, VHF dosyaları |
 | `voce` | oluşturulan ses için kaydedilmiş harfler ve rakamlar |
@@ -100,18 +103,20 @@ Profil klasörünün içinde:
 
 ### Veritabanlarını güncelleme
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**, `cty.dat` dosyasını country-files.com'dan (AD1C) ve `MASTER.SCP` dosyasını supercheckpartial.com'dan indirir. Dosyalar profile gider; program bunları hemen yeniden okur ve yarışmayı yeniden açar, böylece ülkeler ve puanlar yeniden hesaplanır. Alt çubuktaki bir mesaj neyin güncellendiğini söyler. Sizin düzelttiğiniz ülkeler («… è di…», … hangi ülkeden…) korunur.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**, `cty.dat` dosyasını country-files.com'dan (AD1C) ve `MASTER.SCP` dosyasını supercheckpartial.com'dan indirir. Dosyalar profile gider; program bunları yarışma sırasında da hemen yeniden okur: ülkeler ve puanlar yeniden hesaplanır, açık log ise geri alma geçmişiyle birlikte olduğu gibi kalır. Alt çubuktaki bir mesaj neyin güncellendiğini söyler. Sizin düzelttiğiniz ülkeler («… è di…», … hangi ülkeden…) korunur.
 
-**Program güncellemeleri.** Her açılışta (15 saniye sonra) ve ardından her 6 saatte bir YA-CONTEST, GitHub'da daha yeni bir sürüm olup olmadığına bakar. Varsayılan olarak her şeyi kendisi yapar ve **yarışma sırasında asla**: yeni sürümü arka planda indirir, dosyanın yayımlananla aynı olduğunu denetler (GitHub'ın bildirdiği SHA-256), altta bir yazıyla haber verir ve **programı kapattığınızda** kurar; bir sonraki açılışta program zaten güncel olarak açılır. Açık logun yarışması sürüyorsa veya son QSO bir saatten kısa süre önce yapıldıysa hiçbir şey kurmaz ve bir sonraki kapanışı bekler. PC'yi kapatıyorsanız da aynısı geçerlidir. Aynı klasörden YA-CONTEST'in başka bir kopyası veya sizin açtığınız VHF modülü açıksa güncelleme bir sonraki kapanışı bekler: bu durumda modülü programdan önce kapatın. Programın açtığı modül kendiliğinden kapanır. Log, ayarlar ve taşınabilir profil korunur. Aynı seçenekler, kurulum türü ve son denetimin tarihiyle birlikte **Impostazioni › Rete… › Aggiornamento automatico** (Ayarlar › Ağ… › Otomatik güncelleme) içindedir. Güncellemenin nasıl yapılacağı, programı nasıl kurduğunuza bağlıdır:
+**Program güncellemeleri.** Her açılışta (15 saniye sonra) ve ardından her 6 saatte bir YA-CONTEST, GitHub'da daha yeni bir sürüm olup olmadığına bakar. Varsayılan olarak her şeyi kendisi yapar ve **yarışma sırasında asla**: yarışmada hiçbir şey aramaz ve indirmez, bitmesini bekler (**Controlla adesso** (Şimdi denetle) her zaman çalışır). Sonra yeni sürümü arka planda indirir, dosyanın yayımlananla aynı olduğunu denetler (GitHub'ın bildirdiği SHA-256), altta bir yazıyla haber verir ve **programı kapattığınızda** kurar; bir sonraki açılışta program zaten güncel olarak açılır. Açık logun yarışması sürüyorsa veya son QSO bir saatten kısa süre önce yapıldıysa hiçbir şey kurmaz ve bir sonraki kapanışı bekler. PC'yi kapatıyorsanız da aynısı geçerlidir. Aynı klasörden YA-CONTEST'in başka bir kopyası veya sizin açtığınız VHF modülü açıksa güncelleme bir sonraki kapanışı bekler: bu durumda modülü programdan önce kapatın. Programın açtığı modül kendiliğinden kapanır. Log, ayarlar ve taşınabilir profil korunur. Aynı seçenekler, kurulum türü ve son denetimin tarihiyle birlikte **Impostazioni › Rete… › Aggiornamento automatico** (Ayarlar › Ağ… › Otomatik güncelleme) içindedir. Güncellemenin nasıl yapılacağı, programı nasıl kurduğunuza bağlıdır:
 
 | Kurulum | Nasıl güncellenir |
 |---|---|
 | Kurulum programıyla Windows | Kapanışta yeni kurulum programı sessizce başlar (tüm kullanıcılar için kurduysanız Windows yönetici izni ister). |
-| .deb paketiyle Linux | Sistemin geri kalanı gibi apt ile: paket YA-CONTEST'in imzalı arşivini kendisi ekler, bu yüzden güncelleme **Yazılım Güncelleyici** ile veya `sudo apt update && sudo apt upgrade` ile gelir; sistemde otomatik güncellemeler (unattended-upgrades) açıksa kendiliğinden de kurulur. Bunun yanında program da yapar: yeni paketi indirir ve kapanışta kurar; sistem sizden parolayı ister. apt zaten güncellediyse hiçbir şey sormaz. |
+| .deb paketiyle Linux | Sistemin geri kalanı gibi apt ile: paket YA-CONTEST'in imzalı arşivini kendisi ekler, bu yüzden güncelleme **Yazılım Güncelleyici** ile veya `sudo apt update && sudo apt upgrade` ile gelir. Sistemin otomatik güncellemeleri (unattended-upgrades) ona dokunmaz, böylece yarışmanın ortasında değişmez. Bunun yanında program da yapar: yeni paketi indirir ve kapanışta kurar; sistem sizden parolayı ister. apt zaten güncellediyse hiçbir şey sormaz. |
 | Linux: `.rpm`, Arch, Slackware | Program yeni paketi indirir ve kapanışta kurar; sistem sizden parolayı ister. |
-| Taşınabilir klasör (Windows zip'i, Linux tar.gz'si, macOS zip'i), `.AppImage`, `YA-CONTEST.app` | Kapanışta yeni sürüm eskisinin yerini alır: sizin dosyalarınıza (profil, portable.txt, log) dokunulmaz. Bir şey ters giderse önceki sürüm kendiliğinden geri gelir. Klasörün yazılabilir olması gerekir; değilse sürüm sayfası açılır. |
+| Taşınabilir klasör (Windows zip'i, Linux tar.gz'si, macOS zip'i), `.AppImage`, `YA-CONTEST.app` | Kapanışta yeni sürüm eskisinin yerini alır: sizin dosyalarınıza (profil, portable.txt, log) dokunulmaz. Bir şey ters giderse önceki sürüm kendiliğinden geri gelir. `.AppImage` ve `YA-CONTEST.app` ile eskisi, yenisi açılana kadar, adı `.vecchio` ile biter halde yanında kalır: yenisi başlamazsa onu silin ve addan `.vecchio` ekini kaldırın. Klasörün yazılabilir olması gerekir; değilse sürüm sayfası açılır. |
 
-**Klasörün güncellenmesi yarıda kesilirse** (elektrik, antivirüs), YA-CONTEST ilk açılışta önceki sürümü geri koyar, yeniden açılır ve size bunu söyler. Hiç açılmıyorsa klasöründe `RIPRISTINA-YA-CONTEST.cmd` dosyasını bulursunuz (Linux ve Mac'te `ripristina-ya-contest.sh`): çift tıklayın, önceki sürüm geri gelir. Bu dosya yalnızca yeni sürüm düzgün açılana kadar vardır.
+**Ne kadar sürer.** Dosyaların değiştirilmesi genellikle birkaç saniyelik iştir; yavaş veya yüklü bir PC'de birkaç dakika sürebilir. Bu sırada YA-CONTEST'e çift tıklarsanız hemen açılmaz: işin bitmesini bekler ve kendiliğinden, yalnızca bir kez açılır.
+
+**Güncelleme yarıda kesilirse** (elektrik, antivirüs), ister klasörle ister Windows kurulum programıyla olsun, YA-CONTEST ilk açılışta önceki sürümü geri koyar, yeniden açılır ve size bunu söyler. Hiç açılmıyorsa klasöründe `RIPRISTINA-YA-CONTEST.cmd` dosyasını bulursunuz (Linux ve Mac'te `ripristina-ya-contest.sh`): çift tıklayın, önceki sürüm geri gelir. Bu dosya yalnızca yeni sürüm düzgün açılana kadar vardır. Kurulum programıyla kurulduysa Windows da yeniden oturum açtığınız ilk seferde önceki sürümü kendiliğinden geri koyar; tüm kullanıcılar için kurduysanız yönetici izni isteyebilir.
 
 > ℹ Not: Windows yolunda aksanlı bir harf varsa (örneğin kullanıcı «Nicolò»), 0.9.9'a kadar otomatik güncelleme kurulmuyordu: bu sürümü elle indirin, sonrakiler kendiliğinden gelir.
 
@@ -132,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Ya da `ya-contest_<versione>_amd64.deb` dosyasını sürüm sayfasından indirip `sudo apt install ./ya-contest_<versione>_amd64.deb` ile kurun: arşiv kendiliğinden eklenir. Komutlar `ya-contest` ve `ya-contest-vhf`'dir; iki öğe de uygulama menüsündedir (Amatör Telsiz). Her şeyi kaldırmak için: `sudo apt purge ya-contest`.
+Ya da `ya-contest_<versione>_amd64.deb` dosyasını sürüm sayfasından indirip `sudo apt install ./ya-contest_<versione>_amd64.deb` ile kurun: arşiv ilk seferde kendiliğinden eklenir; sonradan kaldırırsanız geri gelmez. Komutlar `ya-contest` ve `ya-contest-vhf`'dir; iki öğe de uygulama menüsündedir (Amatör Telsiz). Her şeyi kaldırmak için: `sudo apt purge ya-contest`.
 
-**Dahili veritabanları.** Paket zaten `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF lokatörleri) ve `vhfdb_eme_ghz.txt` (EME ve GHz) dosyalarını programın `data/db` klasöründe içerir: check partial, N+1 ve lokatörler hemen çalışır. Profilin `dati` klasöründe aynı adlı bir dosya, dahili olanın yerini alır. İlk açılışta ve sonra her 7 günde bir program güncel `cty.dat` ve `MASTER.SCP` dosyalarını kendisi indirir (sessizce; yalnızca yeni bir şey varsa bir mesaj görünür). IARU robotunun VHF lokatörleri kendiliğinden indirilmez, çünkü site buna programlar için izin vermez: `dati` klasörüne yenisini koyana kadar dahili kopya kalır. Check partial hiçbir veritabanı bulamazsa panelde çözümüyle birlikte bir uyarı görünür.
+**Dahili veritabanları.** Paket zaten `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (VHF lokatörleri) ve `vhfdb_eme_ghz.txt` (EME ve GHz) dosyalarını programın `data/db` klasöründe içerir: check partial, N+1 ve lokatörler hemen çalışır. `vhf.csv` ve `MasterVHF.dta`, IARU 1. Bölge'nin Avrupa VHF yarışmaları veritabanından gelir. Profilin `dati` klasöründe aynı adlı bir dosya, dahili olanın yerini alır. İlk açılışta ve sonra her 7 günde bir program güncel `cty.dat` ve `MASTER.SCP` dosyalarını kendisi indirir (sessizce; yalnızca yeni bir şey varsa bir mesaj görünür). IARU robotunun VHF lokatörleri kendiliğinden indirilmez, çünkü site buna programlar için izin vermez: `dati` klasörüne yenisini koyana kadar dahili kopya kalır. Check partial hiçbir veritabanı bulamazsa panelde çözümüyle birlikte bir uyarı görünür.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** (Ayarlar › Veritabanları › Veritabanı klasörünü aç…) `dati` klasörünü açar. Buraya elle kopyalayabilirsiniz:
 
@@ -280,7 +285,7 @@ Arayüz yazı tipi tam olarak bir sonraki açılıştan itibaren geçerli olur; 
 
 **File › Nuovo contest…** (Dosya › Yeni yarışma…) yarışma listesini açar. **Cerca** (Ara) kutusuna adın veya Cabrillo kodunun bir kısmını yazın. Bu, yarışma başına bir satırlık bir tablodur: **Data** (Tarih: bir sonraki yapılışı), **Contest** (Yarışma), **Cabrillo / titolo EDI** (Cabrillo / EDI başlığı: log dosyasına yazılan ad), **Modi** (Modlar), **Bande** (Bantlar), **Ore** (Saat). Bir sütun başlığına tıklamak sıralar, bir tıklama daha ters çevirir; varsayılan sıralama tarihe göredir, bugünden ileriye doğru, ve seçim korunur. Normal yazılmış tarih, yayımlanmış tarihtir; **≈** yarışmanın kuralından hesaplandığını (örn. «Mart ayının ikinci tam hafta sonu») ve doğrulanması gerektiğini belirtir; yalnızca ayı bilinen yarışmalar («giorno da fissare» (günü belirlenecek)) ve en altta yalnızca geçmiş bir yapılışı bilinenler italik yazılır. Fareyi bir satırın üzerinde durdurunca kuralların metni görünür. Sağda kapsam (**Tutti** (Tümü), **HF**, **VHF / UHF / SHF**) ve tarihler (**Tutte le date** (Tüm tarihler), **Solo date accertate** (Yalnızca kesinleşmiş tarihler), **Prossimi 30 giorni** (Önümüzdeki 30 gün)) seçilir. Başka bir ülkenin istasyonlarına ayrılmış ya da sizin ülkenizden puan alınamayan yarışmalar, adlarının yanında nedeniyle birlikte **gri** görünür (örn. «in classifica solo stazioni in Germania» – sıralamada yalnızca Almanya'daki istasyonlar, «da fuori W/VE non si fanno punti» – W/VE dışından puan alınmaz); ülke, **Stazione** (İstasyon) içindeki çağrı işaretinden belirlenir. Yine de seçilebilirler.
 
-Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur.
+Açılışta program son yarışmayı ve son logu yeniden açar. Belirtilmiş bir log olmadan bir yarışma açılırsa dosya `CODICE_AAAA.yalog` olur. O log bulunamazsa (USB bellek, ağ sürücüsü veya bulut henüz hazır değilse) program durur ve sorar: **Riprova** (Yeniden dene), **Scegli il log** (Logu seç) veya **Comincia un log nuovo** (Yeni bir log başlat). Yeni bir log başlatırsanız önceki unutulmaz: yeniden ortaya çıkınca program size onu önerir.
 
 **Etaplı veya akşamlara bölünmüş yarışmalar.** Açılışta, açık logun etabı bitmişse ve aynı yarışmanın bir başka etabı sürüyorsa ya da 6 saat içinde başlıyorsa, program aynı bilgilerle kendiliğinden yeni bir log açar ve bunu söyler. Önceki log olduğu gibi kalır: onu **File › Apri log…** (Dosya › Log aç…) içinde bulursunuz. Son 24 saatte sizin açtığınız bir logda bu olmaz; çoklu operatörde veya tarihler kesin değilse yalnızca bir uyarı çıkar. **Dati e categoria** (Bilgiler ve kategori) içinde, **Contest a tappe** (Etaplı yarışmalar) satırından kapatılır.
 
@@ -299,7 +304,7 @@ Bir yarışma açtığınızda:
 
 `.yalog` logu yalnızca ekleme yapılan bir metin dosyasıdır: her giriş, değişiklik, silme ve QTC anında diske yazılan bir satırdır. Adı `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` biçimindedir, örneğin `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» yerine «-» konur): aynı yarışmanın biri evden, diğeri portatif yapılmış iki logu adlarından ayırt edilir. Log açıkken çağrı işaretini veya lokatörü düzeltirseniz dosyanın adı da değişir (çoklu operatörde değişmez). İlk satırda logun temel bilgileri bulunur. Önceki sürümlerle yapılmış loglar adlarını korur ve bilgileri ilk açtığınızda alır. PC kapanırsa en fazla devam eden QSO kaybolur; çökme sonrası yarım kalan bir satır yeniden okunurken atlanır. **File › Apri cartella dei log** (Dosya › Log klasörünü aç) klasörü açar.
 
-**Aynı logun iki kez açılması.** Log, bu PC'de veya ağdaki başka bir PC'de, YA-CONTEST'in başka bir kopyasında zaten açıksa burada üstte kırmızı bir şeritle **salt okunur** açılır: ona bakabilir ve dışa aktarabilirsiniz, ama kaydedemez, düzeltemez veya silemezsiniz. Böylece seri numaraları tekrarlanmaz. Buradan yazmak için diğer kopyayı kapatın ve şeritteki **Rileggi il log** (Logu yeniden oku) düğmesine basın.
+**Aynı logun iki kez açılması.** Log, bu PC'de veya ağdaki başka bir PC'de, YA-CONTEST'in başka bir kopyasında zaten açıksa burada üstte kırmızı bir şeritle **salt okunur** açılır: ona bakabilir ve dışa aktarabilirsiniz, ama kaydedemez, düzeltemez veya silemezsiniz. Böylece seri numaraları tekrarlanmaz. Buradan yazmak için diğer kopyayı kapatın ve şeritteki **Rileggi il log** (Logu yeniden oku) düğmesine basın. Salt okunur bir kopyadan değiştirilen ayarlar da kaydedilmez. Farklı loglarda iki kopya açıksa her biri yalnızca orada değiştirdiklerinizi kaydeder.
 
 **Daha yeni bir sürümle yapılmış log.** 1.0'dan itibaren her logda YA-CONTEST'in hangi sürümüyle yapıldığı yazar. Daha yeni bir sürümün logunu açarsanız, örneğin güncellenmemiş ikinci bir PC'de, program önce logun yanına bir kopyasını koyar, `…_versione-1-2-0.copia-data-ora.yalog`, sonra bunu üstte sarı bir şeritte kopyanın yoluyla birlikte bildirir. Hemen çalışmaya başlayabilirsiniz: bu sürümün tanımadığı bilgiler görünmez, ama bir QSO'yu veya QTC'yi düzeltseniz de logda kalır. Her log ve sürüm için tek bir kopya yapılır. Kopya yapılamazsa şerit nedenini söyler ve log yine de açılır. Uyarı her sürümde değil, yalnızca logun biçimi gerçekten değiştiğinde görünür; **Impostazioni › Rete › Backup** (Ayarlar › Ağ › Yedekleme) içindeki **Log di una versione più nuova** (Daha yeni sürümün logu) kutusundan kaldırılır, ama kopya yine de yapılır.
 
@@ -404,7 +409,7 @@ S&P'de:
 
 **S&P'de VFO'nun çevrilmesi** (yalnızca HF). Yazılmış ama henüz çağrılmamış bir istasyondan uzaklaşırsanız çağrı işareti alandan kaldırılır; böylece bir istasyonu başkasının frekansında kaydetmezsiniz. Band map'te, bulunduğu yerde, soluk bir «çağrılmadı» işaretiyle kalır. Değişimi zaten yazdıysanız hiçbir şeye dokunulmaz. **Cambio di stazione in S&P** (S&P'de istasyon değiştirme) ile kapatılır (bölüm 15).
 
-**QSO loga ne zaman girer.** QSO, onu kapatan mesaj gerçekten başlayınca kaydedilir. Başlamazsa (telsiz bağlı değil, gönderime izin yok, başlamadan önce Esc) alanlar dolu kalır ve «⚠ … kaydedilmedi, mesaj gitmedi» yazar: yeniden Enter'a basın veya yine de kaydetmek için **Ctrl+Enter** kullanın. Mesaj zaten havadayken Esc'ye basarsanız QSO logdadır ve program bunu söyler. Gönderilecek bir şey yoksa hemen kaydedilir.
+**QSO loga ne zaman girer.** QSO, onu kapatan mesaj gerçekten başlayınca kaydedilir. Başlamazsa (telsiz veya port bağlı değil, PTT hazır değil, gönderime izin yok, başlamadan önce Esc) alanlar dolu kalır ve «⚠ … kaydedilmedi, mesaj gitmedi» yazar: yeniden Enter'a basın veya yine de kaydetmek için **Ctrl+Enter** kullanın. Mesaj zaten havadayken Esc'ye basarsanız QSO logdadır ve program bunu söyler. Gönderilecek bir şey yoksa hemen kaydedilir.
 
 Fonide F5 + F2, PTT kapalıyken art arda iki sesli mesajdır.
 
@@ -671,7 +676,7 @@ Keyer, **Impostazioni › Radio, keyer e audio › Manipolazione CW** (Ayarlar �
 | none | keyer yok |
 | winkeyer | seçilen porttaki WinKeyer; hız, ağırlık ve (kullanılan bandın) PTT zamanlamaları YA-CONTEST'ten gelir |
 | dtr / rts | bir seri portun DTR veya RTS hattı (dahili köprüyle CAT ile aynı port da olabilir) |
-| audio | telsizin ses girişine CW tonu; telsiz USB/AM/FM'de kalır |
+| audio | telsizin ses girişine CW tonu; telsiz USB/AM/FM'de kalır; art arda basılan mesajlar sıraya girer |
 | cat | Hamlib izin veriyorsa CW'yi telsiz CAT üzerinden üretir |
 
 DTR/RTS ile, PTT keyer ile aynı hattı kullanıyorsa ayrı bir PTT kullanılmaz.
@@ -1018,7 +1023,7 @@ Her şey **Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer
 
 Telsiz listesi yüklü Hamlib kütüphanesinden gelir (yoksa `data/hamlib_rigs.csv` dosyasından): başta Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache, ardından diğer markalar. Aramak için ilk harfleri yazın. Parantez içindeki sayı Hamlib modelidir.
 
-Telsiz yanıt vermezse program kendiliğinden yeniden dener. Okunan frekans şeride gider; telsizin modu programın modunu değiştirir (yalnızca FT8/FT4 olan bir yarışmada veya WSJT-X etkinken DATA/USB, FT8/FT4 sayılır). Program her bant ve mod için son frekansı hatırlar. Telsiz bir frekansı reddederse (sahip olmadığı bant, aşılan sınır) ekran ve log gerçek frekansa döner.
+Telsiz yanıt vermezse veya USB kablosu çıkarsa program kendiliğinden yeniden dener: telsiz geri gelince ayarları yeniden açmak gerekmez. Okunan frekans şeride gider; telsizin modu programın modunu değiştirir (yalnızca FT8/FT4 olan bir yarışmada veya WSJT-X etkinken DATA/USB, FT8/FT4 sayılır). Program her bant ve mod için son frekansı hatırlar. Telsiz bir frekansı reddederse (sahip olmadığı bant, aşılan sınır) ekran ve log gerçek frekansa döner.
 
 **DATA'nın anlamı.** Birçok telsiz DATA modunu (USB-D, LSB-D) hem RTTY hem de PC'den sesli mesajlar için kullanır. **Impostazioni › Radio, keyer e audio…** (Ayarlar › Telsiz, keyer ve ses…) içinde bunun log için ne anlama geldiğini seçersiniz: **secondo il contest** (yarışmaya göre; varsayılan), **RTTY** veya **SSB**. «Yarışmaya göre», fonisi olan, RTTY'si ve dijitali olmayan yarışmalarda SSB, diğerlerinde RTTY demektir. SSB ile telsiz DATA'da kalır.
 
@@ -1098,7 +1103,7 @@ IP-TRX-CTRL grafik istemcisinin MQTT broker'ları üzerinden otomatik sunucu bul
 
 **Güvenlik.**
 - Tüm trafik (komutlar, ses, spektrum) **AES-256-GCM** ile şifrelenir; her oturumun yeni anahtarları vardır (eşleştirme anahtarıyla doğrulanan ECDH P-256 değişimi: anahtarı çalan, daha önce kaydedilmiş oturumları çözemez).
-- **Eşleştirme anahtarı**, telsizlerin ve hizmetlerin parolaları gibi YA-CONTEST ayarlarında (impostazioni.json) durur: bu dosyayı başkalarına vermeyin. Erişimi kaldırmak için: sunucuda o istemci için «togli l'accesso» (erişimi kaldır), YA-CONTEST'te «Dimentica» (Unut).
+- **Eşleştirme anahtarı**, telsizlerin ve hizmetlerin parolaları gibi YA-CONTEST ayarlarında (impostazioni.json ve kopyaları `.buona` ile `.illeggibile`) durur: bu dosyaları başkalarına vermeyin. Erişimi kaldırmak için: sunucuda o istemci için «togli l'accesso» (erişimi kaldır), YA-CONTEST'te «Dimentica» (Unut).
 - Numaralar ve anahtarlar asla kayıtlara girmez: `diagnosi/remoto.log` içinde yalnızca durumlar ve hat ölçümleri vardır.
 - Sunucunun **sabit kodu** kullanışlıdır ama geçici numaradan daha az güvenlidir: yalnızca güvendiğiniz kişilere verin. Sunucu çok fazla hatalı koddan sonra eşleştirmeleri askıya alır.
 - Sunucunun internete açık portları yalnızca eşleşmiş istemcileri kabul eder; VPN ile açmaya gerek yoktur.
@@ -1268,11 +1273,13 @@ Gecikme ve kuyruk **Tabella per banda…** (Bant tablosu…) içinde bant bant d
 
 **En uzun gönderim süresi** (varsayılan 120 saniye, bölüm 15): bir mesaj veya programın kumanda ettiği PTT bundan uzun süre havada kalırsa, otomatik CQ dahil gönderim durur; 10 saniye önce bir uyarı gelir. Sayım her mesajda ve canlı yazılan her karakterde yeniden başlar. Mikrofona ve telsizin anahtarına dokunulmaz.
 
+**Koruyucu.** Programla birlikte penceresi olmayan ikinci bir YA-CONTEST işlemi başlar. Program gönderimdeyken çökerse veya zorla kapatılırsa koruyucu telsizi hemen alıma döndürür; program donup kalırsa bunu 5 saniye sonra yapar. Alımda hiçbir şey yapmaz ve programla birlikte kapanır. Seri port kullanılıyorsa ve program tamamen donmuşsa ancak siz onu Görev Yöneticisi'nden kapattıktan sonra müdahale edebilir. IP-TRX-CTRL ile bu işi sunucu üstlenir.
+
 > ⚠ Dikkat: Bu korumalar gerçek telsizlerle denenmemiştir ve telsiz artık PC'yi dinlemiyorsa hiçbir şey yapamazlar: telsizin veya amplifikatörün anahtarını elinizin altında bulundurun.
 
 ### TUNE
 
-**TUNE** düğmesi, **TUNE (secondi)** (TUNE, saniye; varsayılan 5, 1'den 60'a) süresince bir taşıyıcı gönderir. Durdurmak için TUNE'a yeniden basın veya Esc'ye basın.
+**TUNE** düğmesi, **TUNE (secondi)** (TUNE, saniye; varsayılan 5, 1'den 60'a) süresince bir taşıyıcı gönderir. Durdurmak için TUNE'a yeniden basın veya Esc'ye basın. Bir mesaj sırasında TUNE başlamaz; TUNE sırasında basılan DTR/RTS üzerindeki bir CW makrosu sonunda başlar.
 
 | Mod | Ne gönderir |
 |---|---|
@@ -1296,7 +1303,13 @@ Telsiz penceresinin **Amplificatore** (Amplifikatör) bölümü:
 | Elecraft KPA1500 | COM 38400 veya ağ |
 | FlexRadio PowerGenius XL | ağ |
 
-Durum alt çubukta görünür: OPER/STBY/TX, bant, güç, SWR, sıcaklık ve olası bir arıza (⚠ ile, alarm renginde). Duruma **tıklama**: OPER/STBY. **Ctrl+tıklama**: alarmları sıfırlama. **Banda automatica** (Otomatik bant) ile amplifikatör telsizin bandını izler, gönderim sırasında asla.
+Durum alt çubukta görünür: OPER/STBY/TX, bant, güç, SWR, sıcaklık ve olası bir arıza (⚠ ile, alarm renginde). Duruma **tıklama**: OPER/STBY. **Ctrl+tıklama**: alarmları sıfırlama. **Banda automatica** (Otomatik bant) ile amplifikatör telsizin bandını izler, gönderim sırasında asla. Bir SPE Expert'te **sağ tıklama** onun panelini açar.
+
+**Pannello SPE Expert** (SPE Expert paneli; Impostazioni › Pannello SPE Expert…, Ayarlar › SPE Expert paneli…): OPER, STBY, TUNE, anten, giriş, L/M/H gücü, ekran ışığı, kapatma ve göstergeler: güç, anten SWR'si ve ATU öncesi SWR, gerilim, akım, sıcaklıklar. Gönderimde yalnızca STBY ve ışık geçerlidir; TUNE yalnızca STBY'de. Amplifikatör bir tuşun etkisini göstermezse program bunu söyler ve tuşu yinelemez: ekrana bakın. Taurus 1.0K'da yalnızca OPER/STBY, ışık ve göstergeler vardır. Amplificatore (Amplifikatör) bölümündeki **Pannello SPE Expert** (SPE Expert paneli) ile kaldırılır.
+
+**Accendi…** (Aç…) Expert'i, bir onaydan sonra, yalnızca USB kablosuyla PC'den açar. Ağ üzerinden, RS-232 ile, Expert 1K-FA ile veya Taurus 1.0K ile olmaz.
+
+> DİKKAT: PC'den açma gerçek bir amplifikatörde hiç denenmedi.
 
 > ⚠ Dikkat: Amplifikatör protokolleri gerçek bir amplifikatörde değil, resmi belgelere dayanarak oluşturulmuş simülatörlerle denenmiştir. Ayrıntılar `docs/AMPLIFICATORI.md`, `docs/ITALAB.md`, `docs/ACOM.md` içinde.
 
@@ -1312,11 +1325,11 @@ Amplifikatör yalnızca **izin verilen** bantlarda çalışır: modelin kapsadı
 
 Telsiz izin verilmeyen bir banda geçtiğinde, **Fuori dalle bande ammesse** (İzin verilen bantların dışında) ayarına göre:
 
-- **STBY automatico** (Otomatik STBY) (varsayılan): amplifikatör STBY'ye geçer ve onsuz yayın yapılır; o banda hiçbir bant komutu gönderilmez. Programın her yayınından önce (CW, RTTY, ses, CW klavyesi) program amplifikatörün STBY'yi onaylamasını bekler: bir saniye içinde onaylamazsa yayın yapmaz.
+- **STBY automatico** (Otomatik STBY) (varsayılan): amplifikatör STBY'ye geçer ve onsuz yayın yapılır; o banda hiçbir bant komutu gönderilmez. Programın her yayınından önce (CW, RTTY, ses, CW klavyesi) program amplifikatörün STBY'yi onaylamasını bekler: bir saniye içinde onaylamazsa yayın yapmaz. İzin verilen bir bantta da amplifikatörün bandı onaylamasını en çok bir saniye bekler: onaylamazsa onu STBY'ye alır ve yalnızca telsizle yayın yapar.
 - **Blocca la trasmissione del programma** (Programın yayınını engelle): izin verilen bir banda dönene kadar PTT yok.
 - **Solo avviso** (Yalnızca uyarı).
 
-**Rimetti OPER** (OPER'e geri al) ile amplifikatör izin verilen bir banda dönüldüğünde kendiliğinden OPER'e döner, ama yalnızca STBY'yi program koymuşsa, alarm yoksa ve amplifikatör doğru bandı onayladıktan sonra. Yayın sırasında asla bant, STBY veya OPER komutu gönderilmez.
+**Rimetti OPER** (OPER'e geri al) ile amplifikatör izin verilen bir banda dönüldüğünde kendiliğinden OPER'e döner, ama yalnızca STBY'yi program koymuşsa, alarm yoksa ve amplifikatör doğru bandı onayladıktan sonra. Yayın sırasında asla bant, STBY veya OPER komutu gönderilmez. Yayın sırasında istenen bir bant değişimi veya STBY, alıma dönülür dönülmez uygulanır.
 
 Yarışmanın bantları amplifikatörü **asla engellemez**: yarışma dışında diplomalar için de çalışılır, WARC ve 60 m dahil. **Avvisa quando la banda non è del contest aperto** (Bant açık yarışmanın bandı değilse uyar) ile yalnızca bir uyarı çıkar.
 
@@ -1401,6 +1414,8 @@ Kısaltmalar: **SP5** = amplifikatörü 5 dakika kapatın ve yeniden deneyin; **
 | Alt+L / Alt+Shift+L | bandın rotorlarını çağrı işareti alanındaki istasyona çevirir / uzun yol |
 | Ctrl+Shift+B | **tüm rotorları durdurur** |
 
+Bir **STOP**'tan sonra program ancak antenin durduğunu görünce «durdu» der. STOP ulaşmazsa onu iki dakika boyunca yineler ve size söyler; anten üç STOP'tan sonra hâlâ dönüyorsa denetleyicinin elektriğini kesin. EasyComm I'de STOP komutu yoktur.
+
 **Yasak sektörler.** Her satıra bir tane, derece olarak ve saat yönünde, isterseniz bir adla yazılır: `120-150 tetto del vicino` (komşunun çatısı). Aynı satırdaki ikinci bir aralık veya içinde tireyle birleştirilmiş iki sayı bulunan bir ad (`casa 12-14`) reddedilir. Adsız ve noktalı virgüllü eski biçim (`300-20; 90-110`) hâlâ geçerlidir. Pusula güllerinde ve haritada kırmızı görünürler (**Seçenekler** sekmesinden kaldırılır) ve dinleme turu içlerine düşen durakları atlar. Rotor oraya gitmez ve doğrudan kumanda ediliyorsa içlerinden geçmeyen bir yol seçer; böyle bir yol yoksa hareket etmez ve program hangi sektörün engellediğini söyler. YA-ROT, PstRotator, N1MM biçimi ve uzak sunucuda yalnızca hedef denetlenir, çünkü yolu onlar belirler.
 
 **Güvenlik.** Rotora komut verilmiş ama konum 10 saniye değişmiyorsa veya rotor 120 saniyeden uzun süredir dönüyorsa program onu durdurur ve uyarır (**Rotor sıkıştı** ve **En uzun dönüş**, 0 = denetim kapalı). Konumunu bildiren bir rotor gerekir.
@@ -1441,7 +1456,7 @@ Programın yaptıkları:
 
 ## 11. Cluster ve spotlar
 
-**Impostazioni › Rete…** (Ayarlar › Ağ…) içindeki **Cluster / RBN / skimmer** bölümünde listeden bir düğüm seçin: CW/RTTY skimmer'lı 58 genel düğüm (`data/clusters.csv` dosyası), önce RBN sunucuları, ardından İtalyan düğümler, Avrupa düğümleri ve dünyanın geri kalanı. Adın yanında skimmer türü yazar. Ya da iki **indirizzi tuoi** (kendi adresleriniz; host:port) arasından birini seçin. **Connetti all'avvio** (Açılışta bağlan) ile program sizin çağrı işaretinizle bağlanır; varsayılan olarak kapalıdır.
+**Impostazioni › Rete…** (Ayarlar › Ağ…) içindeki **Cluster / RBN / skimmer** bölümünde listeden bir düğüm seçin: CW/RTTY skimmer'lı 58 genel düğüm (`data/clusters.csv` dosyası), önce RBN sunucuları, ardından İtalyan düğümler, Avrupa düğümleri ve dünyanın geri kalanı. Adın yanında skimmer türü yazar. Ya da iki **indirizzi tuoi** (kendi adresleriniz; host:port) arasından birini seçin. **Connetti all'avvio** (Açılışta bağlan) ile program sizin çağrı işaretinizle bağlanır; varsayılan olarak kapalıdır. Cluster 15 dakika boyunca hiçbir şey göndermezse program kendiliğinden yeniden bağlanır ve bunu alt çubukta söyler.
 
 | Etkinlik | Önerilen düğüm |
 |---|---|
@@ -1517,12 +1532,18 @@ Ağdaki birden fazla YA-CONTEST kopyası, gönderim interlock'u ile logu paylaş
 2. Bir istasyonda: **Collega più postazioni** (Birden fazla istasyonu bağla) açık, **Questa postazione** (Bu istasyon) = principale (ana).
 3. Diğerlerinde: secondaria (ikincil), **Indirizzo della principale** (Ana istasyonun adresi; örn. 192.168.1.10) ile.
 4. Her birinde farklı **Nome della postazione** (İstasyon adı) (örn. RUN1, MULT; boş = PC'nin adı). İki PC'nin adı aynıysa ikincisi, adın değiştirilmesini söyleyen bir mesajla reddedilir.
-5. Hepsinde aynı **Porta TCP** (TCP portu; varsayılan 12070) ve aynı **Parola segreta** (Gizli sözcük).
+5. Hepsinde aynı **Porta TCP** (TCP portu; varsayılan 12070). **Parola segreta**'yı (Gizli sözcük) ana istasyon kendiliğinden oluşturur: diğerlerine yazılması gerekmez.
 6. **Trasmettitore** (Verici): 1 (run) veya 2 (mult / TX2).
+
+**Bir PC'yi ağa almak.** İkincil bir istasyon ilk seferinde katılmak ister: iki PC'de de üstte aynı 6 rakamlı kod görünür. Kodlar aynıysa ana istasyonda **Accetta** (Kabul et) düğmesine basın. PC sözcüğü alır ve **PC di fiducia** (Güvenilen PC'ler; **Impostazioni › Rete…**, Ayarlar › Ağ…) arasında kalır: sonraki seferlerde kendiliğinden girer. Bir **Rifiuta**'dan (Reddet) sonra o PC ısrar etmez: **Chiedi di nuovo** (Yeniden iste) yeniden dener.
+
+Güvenilen bir PC farklı bir anahtarla gelirse ağ durur ve sorar: **È lo stesso PC** (Aynı PC) düğmesine yalnızca onu yeniden kurduysanız veya daha eski bir sürüm yüklediyseniz basın. Ana istasyondaki **Togli** (Kaldır) bir PC'yi çıkarır ve sözcüğü değiştirir; diğerleri yenisini kendiliğinden alır.
+
+Daha eski sürümü olan bir PC katılma isteyemez: onu güncelleyin veya sözcüğü elle kopyalayın (ana istasyonda **Mostra** (Göster) veya **Copia** (Kopyala)). Tüm PC'leri birlikte güncelleyin, yarışma sürerken asla.
 
 Her istasyonun QSO'ları ve QTC'leri diğerlerinin loguna ulaşır; değişiklikler ve silmeler de. Zaten dolu bir log ilk eşitlemeyle başlar. Bağlantı durumu alt çubukta görünür. Logun yanında, paylaşımın durumunu içeren `.multiop.json` dosyası bulunur. Sıra numaralı yarışmalarda numara, değişimi gönderdiğinizde (fonide çağrı işaretinden değişime geçtiğinizde) **ana istasyondan ayrılır**: loga giren numara budur ve ağ çalıştığı sürece iki operatör asla aynı numarayı göndermez. QSO tamamlanmazsa numara dizide boşluk olarak kalır. Ana istasyon yanıt vermezse bir uyarı, o bilgisayarın sayacının kullanıldığını bildirir.
 
-**Farklı log.** İkincil bir istasyonun logunda başka bir çağrı işareti veya ağdakilerden 3 saatten fazla uzak QSO'lar varsa, siz seçene kadar hiçbir QSO alışverişi yapılmaz: **Log nuovo vuoto** (Yeni boş log; ağın QSO'larıyla dolar, şimdiki arşivde kalır), **Unisci** (Birleştir; iki log herkes için tek log olur) veya **Annulla** (İptal; istasyon bağlantısız kalır, üstteki şeritte **Collega** (Bağlan) yeniden dener). Yarışmadan az önce yapılmış bir deneme logu aynı gibi görünebilir: siz kontrol edin.
+**Farklı log.** İkincil bir istasyonun logunda (boş olsa bile) başka bir çağrı işareti veya ağdakilerden 3 saatten fazla uzak QSO'lar varsa, siz seçene kadar hiçbir QSO alışverişi yapılmaz: **Log nuovo vuoto** (Yeni boş log; ağın QSO'larıyla dolar, şimdiki arşivde kalır), **Unisci** (Birleştir; iki log herkes için tek log olur) veya **Annulla** (İptal; istasyon bağlantısız kalır, üstteki şeritte **Collega** (Bağlan) yeniden dener). Yarışmadan az önce yapılmış bir deneme logu aynı gibi görünebilir: siz kontrol edin.
 
 **PC'lerin saati.** Bir istasyonun saati ile ana istasyonunki arasında 2 saniyeden fazla fark varsa bir uyarı görünür. Saatler değiştirilmez: onları işletim sisteminde eşitleyin.
 
@@ -1539,6 +1560,8 @@ Her istasyonun QSO'ları ve QTC'leri diğerlerinin loguna ulaşır; değişiklik
 Mesajlar program açık olduğu sürece kalır.
 
 ### Ana istasyon durursa
+
+Ana istasyon yanıt veriyor ama PC'yi ağa almıyorsa şeritte «Non collegato» (Bağlı değil) ve nedeni yazar: gizli sözcük, saat, zaten kullanılan ad, farklı yarışma. Bu durumda **Diventa principale** (Ana istasyon ol) görünmez: yoksa iki ana istasyon olurdu.
 
 Yanıtsız 5 saniyeden sonra ikincil istasyonlarda üstte «Ağ … itibarıyla kesildi» şeridi görünür. Herkes kendi PC'sinde kaydetmeye devam eder.
 
@@ -1585,11 +1608,11 @@ Her gönderimden önce (makro, ses, TUNE, CW klavyesi) istasyon izin ister; kura
 
 IAC'de her çağrı işaretini yalnızca sahibi kullanır. Bir grup, aynı PC'den veya ağdaki birden fazla PC'den, tek bir logla çalışabilir: her operatörün kendi tekrarları, kendi bonusları, kendi puanları ve kendi EDI dosyaları vardır. Bir şube çağrı işaretiyle (IQ) log tek kalır, operatörler operatörler alanına yazılır.
 
-**Operatörler.** **Impostazioni › Operatori, ognuno col suo nominativo…** (Ayarlar › Operatörler, her biri kendi çağrı işaretiyle…) içinde **Aggiungi un operatore** (Operatör ekle) düğmesine basın ve çağrı işaretini, lokatörü, watt değerini, adı, e-postayı, PClub'ı (ARI şubesinin kodu, 3 karakter) ve gerekirse alt kategoriyi yazın. Boş lokatör ve watt, log sahibininkilerdir. En üstte başlamadan önce bilinmesi gereken kurallar vardır. Bir çağrı işaretini düzeltirseniz, burada ve diğer istasyonlarda, o operatörün zaten yaptığı QSO'larda da değişir. Yeni bir loga log sahibi başlar.
+**Operatörler.** **Impostazioni › Operatori, ognuno col suo nominativo…** (Ayarlar › Operatörler, her biri kendi çağrı işaretiyle…) içinde **Aggiungi un operatore** (Operatör ekle) düğmesine basın ve çağrı işaretini, lokatörü, watt değerini, adı, e-postayı, PClub'ı (ARI şubesinin kodu, 3 karakter) ve gerekirse alt kategoriyi yazın. Boş lokatör ve watt, log sahibininkilerdir. En üstte başlamadan önce bilinmesi gereken kurallar vardır. Bir çağrı işaretini, log sahibininki de olsa, düzeltirseniz, burada ve bağlı diğer istasyonlarda zaten yapılmış QSO'larda ve tamamlanacak kayıtlarda da değişir; orada o çağrı işaretiyle çalışan kişi doğrusunu alır. Yeni bir loga log sahibi başlar.
 
 **Operatör değiştirmek.** Alanların altındaki **Operatore:** (Operatör:) yanındaki çağrı işaretine tıklayın ve şimdi kimin çalıştığını seçin; ya da **OPON** yazıp Enter'a basın. O andan itibaren mesajlarda, QSO'larda ve skorda çağrı işareti, lokatör ve güç onunkilerdir. Logda **Operatore** (Operatör) sütunu her QSO'nun kime ait olduğunu söyler. Log yeniden açılınca en son çalışan operatörle sürer.
 
-**Ağda birden fazla PC.** Her QSO onu yapanın kalır. Ama **operatörlerin bilgileri ağdan geçmez**: çağrı işareti, lokatör ve geri kalanı her PC'ye yazılmalıdır. Orada bulunmayan bir operatörün QSO'su gelirse **Operatore** (Operatör) satırında **⚠ NOMINATIVO: da completare** (⚠ ÇAĞRI İŞARETİ: tamamlanacak) görünür: tıklayın, çağrı işaretini ve lokatörü kontrol edin, sonra **OK**. Onun QSO'ları diğerleri için sayılmaz; lokatör boş olduğu sürece km'ler log sahibinin lokatöründen hesaplanır. Çağrı işareti yerine «?» varsa o QSO'ları kimin yaptığını yazın.
+**Ağda birden fazla PC.** Her QSO onu yapanın kalır. Ama **operatörlerin bilgileri ağdan geçmez**: çağrı işareti, lokatör ve geri kalanı her PC'ye yazılmalıdır. Yalnızca bir çağrı işaretinin düzeltilmesi, o anda bağlı olan PC'lere geçer: bağlı olmayan bir PC'de onu orada da düzeltin. Orada bulunmayan bir operatörün QSO'su gelirse **Operatore** (Operatör) satırında **⚠ NOMINATIVO: da completare** (⚠ ÇAĞRI İŞARETİ: tamamlanacak) görünür: tıklayın, çağrı işaretini ve lokatörü kontrol edin, sonra **OK**. Onun QSO'ları diğerleri için sayılmaz; lokatör boş olduğu sürece km'ler log sahibinin lokatöründen hesaplanır. Çağrı işareti yerine «?» varsa o QSO'ları kimin yaptığını yazın.
 
 **Önceki logdan kopyala.** Bir liste hazırlar, **QSO kaydetmez**: kurallar her operatörün kendi QSO'sunu gerçekten yapmasını ister.
 
@@ -1597,7 +1620,7 @@ IAC'de her çağrı işaretini yalnızca sahibi kullanır. Bir grup, aynı PC'de
 - Bir istasyona tıklama veya ilki için **Alt+D**, çağrı işaretini ve onaylanacak lokatörü alanlara koyar. Frekans değişmez ve hiçbir şey gönderilmez.
 - İstasyonu çağırın ve QSO'yu yapın: Enter ile, kendi raporu ve kendi saatiyle loga girer. Ardından istasyon listeden kaybolur.
 
-**Her operatör ve her bant için bir EDI.** **File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) hepsini birlikte yazar; **File di:** (Dosya sahibi:) ile kimin denetimine bakılacağını seçersiniz. Herkes kendininkileri gönderir. Alt kategori (NEWBIE, PORTATILE) dosyanın notlarına yazılır. Logda bulunmayan bir operatörün EDI, Cabrillo veya ADIF dosyasını içe aktarırsanız, operatör QSO'larıyla birlikte gruba girer; Cabrillo ve ADIF için program önce sorar (**Aggiungi e importa** (Ekle ve içe aktar)). Sonra operatörler arasında onun bilgilerini kontrol edin.
+**Her operatör ve her bant için bir EDI.** **File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) hepsini birlikte yazar; **File di:** (Dosya sahibi:) ile kimin denetimine bakılacağını seçersiniz. Herkes kendininkileri gönderir. Alt kategori (NEWBIE, PORTATILE) dosyanın notlarına yazılır. Logda bulunmayan bir operatörün EDI, Cabrillo veya ADIF dosyasını içe aktarırsanız, operatör QSO'larıyla birlikte gruba girer; içe aktarmadan önceki özet bunu söyler. Sonra operatörler arasında onun bilgilerini kontrol edin.
 
 **Ne çıkar ve hangi çağrı işaretiyle.** Bir QSO yalnızca onu yapanın çağrı işaretiyle çıkar. Hizmet tek bir çağrı işareti tutuyorsa diğer QSO'lar dışarıda kalır ve bir uyarı kaç tane olduğunu söyler.
 
@@ -1639,7 +1662,7 @@ Bir yolun **nominativo di stazione** (istasyon çağrı işareti) alanı o yolda
 
 > ⚠ Dikkat: Bir yolu, YA-CONTEST'in WSJT-X'ten veri aldığı porta göndermeyin: aynı makinedeki iki program aynı portu dinleyemez (multicast hariç). YA-CONTEST'in geri dönen kendi QSO'ları zaten yok sayılır.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (varsayılan kapalı, port 2237): çözümlemeler Testo ricevuto (Alınan metin) içinde görünür, WSJT-X'in kaydettiği QSO'lar loga kendiliğinden girer («Registrato da …», … tarafından kaydedildi), değişim içermiyorsa çözülen lokatörle; iki kez gelen aynı QSO atılır. Mod WSJT-X'i yalnızca telsiz DATA'daysa veya CAT yoksa izler; CW, SSB ve FM'de telsizinki kalır. Fonisiz yarışmalarda SSB'de de izler. CAT yoksa bandı WSJT-X söyler: 28,074 MHz 10 metredir, ya da **Tabella per banda…** (Bant tablosu…) içinde o transverter varsa ve yarışma yalnızca VHF ise 144 MHz'dir. Yarışma o moda izin vermiyorsa QSO loga girmez: WSJT-X'inkinde kalır ve bir mesaj bunu söyler. Port başka bir program (JTAlert, GridTracker, başka bir logger) tarafından zaten kullanılıyorsa **Indirizzo multicast** (Multicast adresi) 224.0.0.1'i kullanın, WSJT-X'te de aynısını (Settings › Reporting › UDP Server): böylece hepsi alır.
+**WSJT-X / JTDX / MSHV / NBMODES** (varsayılan kapalı, port 2237): çözümlemeler Testo ricevuto (Alınan metin) içinde görünür, WSJT-X'in kaydettiği QSO'lar loga kendiliğinden girer («Registrato da …», … tarafından kaydedildi), değişim içermiyorsa çözülen lokatörle; iki kez gelen aynı QSO atılır. Mod WSJT-X'i yalnızca telsiz DATA'daysa veya CAT yoksa izler; CW, SSB ve FM'de telsizinki kalır. Fonisiz yarışmalarda SSB'de de izler. CAT yoksa bandı WSJT-X söyler: 28,074 MHz 10 metredir, ya da **Tabella per banda…** (Bant tablosu…) içinde o transverter varsa ve yarışma yalnızca VHF ise 144 MHz'dir. Yarışma o moda izin vermiyorsa QSO loga girmez: WSJT-X'inkinde kalır ve bir mesaj bunu söyler. Port başka bir program (JTAlert, GridTracker, başka bir logger) tarafından zaten kullanılıyorsa **Indirizzo multicast** (Multicast adresi) 224.0.0.1'i kullanın, WSJT-X'te de aynısını (Settings › Reporting › UDP Server): böylece hepsi alır. Yalnızca bu PC'de çalışan programlar geçerlidir; WSJT-X'iniz başka bir bilgisayardaysa **Da un altro PC** (Başka bir PC'den) seçeneğini açın.
 
 ### Çevrimiçi skor
 
@@ -1680,13 +1703,13 @@ Bazı yarışmaların adı sunucudan sunucuya değişir ve YA-CONTEST bunları k
 
 ### Yedekleme
 
-**Cartella di copia (anche cloud)** (Kopya klasörü, bulut da olabilir): örneğin OneDrive veya Dropbox klasörü ya da bir USB bellek. Log her 10 QSO'da ve her 10 dakikada yeni bir dosyaya kopyalanır, `… .copia-data-ora.yalog`; her logun son 5 kopyası kalır.
+**Cartella di copia (anche cloud)** (Kopya klasörü, bulut da olabilir): örneğin OneDrive veya Dropbox klasörü ya da bir USB bellek. Yazın veya **Sfoglia…** (Gözat…) ile seçin. Log her 10 QSO'da ve her 10 dakikada yeni bir dosyaya kopyalanır, `… .copia-data-ora.yalog`; her logun son 5 kopyası kalır.
 
 Klasör yoksa, yeni bir yarışma açtığınızda üstteki sarı bir şerit bunu önerir: **Scegli la cartella…** (Klasörü seç…), **Non chiedermelo più** (Bir daha sorma) veya **Chiudi** (Kapat) (**Senza cartella** (Klasör yoksa) kutusu). Kopyalama artık yapılamazsa, örneğin USB bellek çıktığı için, şerit yeniden başlayana kadar bunu nedeniyle söyler; açık loga dokunulmaz.
 
 ### Club Log
 
-**Invia i QSO a Club Log** (QSO'ları Club Log'a gönder) ile yeni kaydedilen her QSO **DXpedition** yarışmasında clublog.org'a gider; **Anche nei contest** (Yarışmalarda da) ile tüm yarışmalarda. Ağ yoksa QSO'lar kuyrukta kalır ve ağ geri gelince gider. **E-mail**, **Password** (Parola; tercihen Club Log'un «Application Password»'ü), **Nominativo del log** (Logun çağrı işareti; boş = açık yarışmanınki) ve Club Log'un yardım masasına talep üzerine verdiği **Chiave API** (API anahtarı) gerekir.
+**Invia i QSO a Club Log** (QSO'ları Club Log'a gönder) ile yeni kaydedilen her QSO **DXpedition** yarışmasında clublog.org'a gider; **Anche nei contest** (Yarışmalarda da) ile tüm yarışmalarda. Ağ yoksa QSO'lar kuyrukta kalır ve ağ geri gelince gider. Club Log bir QSO'yu reddederse alt çubuk hangisini ve nedenini söyler, diğerleri gönderilmeye devam eder. **E-mail**, **Password** (Parola; tercihen Club Log'un «Application Password»'ü), **Nominativo del log** (Logun çağrı işareti; boş = açık yarışmanınki) ve Club Log'un yardım masasına talep üzerine verdiği **Chiave API** (API anahtarı) gerekir.
 
 **File › Invia tutto il log a Club Log** (Dosya › Tüm logu Club Log'a gönder) tüm logu tek bir dosyada gönderir: ilk gönderim için veya uzun süre ağ yokluğundan sonra. Grup hâlinde IAC'de yalnızca tek bir çağrı işaretinin QSO'ları gider (bölüm 12).
 
@@ -1736,9 +1759,9 @@ Kurallara göre Cabrillo'nun özellikleri:
 - WRTC, multi-two ve mult istasyonuna izin veren multi-single için verici sütunu;
 - CQ WW RTTY: ABD ve Kanada dışındaki istasyonlar için «DX»; IOTA: CATEGORY-DXPEDITION.
 
-**İçe aktarma.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Dosya › İçe aktar › Cabrillo, ADIF veya EDI logu…) QSO'ları açık yarışmaya ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve dakika; dosyada aynı dakikada iki tane, logda yalnızca bir tane varsa diğeri girer) atlar. WAE yarışmalarında Cabrillo'dan (N1MM'inki dahil) alınan ve gönderilen **QTC'ler** de, zaten mevcut olanlar tekrarlanmadan eklenir. **File › Importa › Definizione di contest N1MM (.udc)…** (Dosya › İçe aktar › N1MM yarışma tanımı) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz.
+**İçe aktarma.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Dosya › İçe aktar › Cabrillo, ADIF veya EDI logu…) önce seçilen tüm dosyaların bir özetini gösterir: çağrı işareti, tarihler, yeni ve zaten logda olan QSO'lar ve uyarılar (başka yarışma, başka çağrı işareti, yarışma saatleri dışında). **Importa** (İçe aktar) ile program aslının yanına logun bir kopyasını alır ve QSO'ları ekler, zaten mevcut olanları (aynı çağrı işareti, bant, mod ve dakika; dosyada aynı dakikada iki tane, logda yalnızca bir tane varsa diğeri girer) atlar. WAE yarışmalarında Cabrillo'dan (N1MM'inki dahil) alınan ve gönderilen **QTC'ler** de, zaten mevcut olanlar tekrarlanmadan eklenir. **File › Importa › Definizione di contest N1MM (.udc)…** (Dosya › İçe aktar › N1MM yarışma tanımı) bir yarışma ekler (profilde `contest` içine kaydedilir): puanları ve çarpanları kontrol edin, UDC hepsini tanımlamaz. **Modifica › Annulla ultima modifica al log** (Düzen › Logdaki son değişikliği geri al), QTC'ler dahil hepsini birlikte kaldırır, diğer istasyonlardan da.
 
-**Bir EDI dosyasını içe aktarmak.** Önce bir önizleme görünür: kaç QSO'nun yeni olduğu, kaçının zaten logda bulunduğu (aynı istasyon ve bant, 10 dakika içinde; modun tekrarlar için sayıldığı yerde CW ve foni iki ayrı QSO'dur) ve dosya başka bir yarışmaya veya başka bir çağrı işaretine aitse bir uyarı. `ERROR` satırları dışarıda kalır. QSO'lar yalnızca **Unisci** (Birleştir) düğmesiyle girer ve **Modifica › Annulla ultima modifica al log** (Düzen › Logdaki son değişikliği geri al) hepsini birlikte kaldırır.
+**Bir EDI dosyasını içe aktarmak.** Özette bir QSO, aynı istasyon ve banda sahipse ve 10 dakika içindeyse zaten logda sayılır (modun tekrarlar için sayıldığı yerde CW ve foni iki ayrı QSO'dur). `ERROR` satırları dışarıda kalır.
 
 Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyasıyla organizatörün sitesinden veya e-postayla yapılır.
 
@@ -1759,7 +1782,7 @@ Logun organizatöre gönderilmesi, dışa aktarılan Cabrillo (veya EDI) dosyas�
 
 ### EDI loglarını göndermeye hazırlama
 
-**File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) çalışılan her bant için hemen bir EDI dosyasını `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` içine yazar (taşınabilir sürümde `profilo/EDI` içine; **Cambia cartella…** (Klasörü değiştir…) ile başka bir klasör seçersiniz), ayrıca `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` raporunu yazar ve bunları değerlendirme robotlarının yaptığı gibi denetler (IARU/ARI robotu, VHFcc, UBN raporları). Üstte bant başına özet: QSO, tekrarlar, puanlar, skor, ODX, bölüm ve kategori. Altında uyarılar, bant bant ve önce hatalar: eksik, geçersiz veya 4 karakterli lokatörler; veritabanlarındakinden (call history, MasterVHF, CALL3, vhf.csv: ikisi de görünür) veya aynı istasyonun başka bir bantta verdiğinden farklı lokatör; sizinkiyle aynı lokatör; dosyanın bandı dışında frekans; işaretlenmemiş tekrarlar; tarihlerin dışında veya yarışma süresinden uzun QSO'lar; eksik, sayısal olmayan, tekrarlanan veya boşluklu RST ve sıra numaraları; RST'lerle uyuşmayan mod kodu; geçersiz çağrı işaretleri; eksik başlık (PCall, PWWLo, PSect, PBand, RName, RHBBS'de e-posta, çok operatörlü için operatörler, TName); yeniden hesaplanan puanlar, toplamlar ve ODX; mikrodalgalarda alışılmadık mesafeler. Avrupa'da lokatör yarışma sırasında değiştirilmez: başka bir lokatörle gönderilen bir QSO veya farklı PWWLo'ya sahip farklı bantların dosyaları hatadır. Bir uyarıya tıklamak QSO'yu log'da seçer (düzeltmek için log'da çift tıklayın); sonra **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz). Kuralların bölümü seçilmemişse pencere bunu söyler ve **Dati e categoria…** (Bilgiler ve kategori…) onu seçtirir. **Apri cartella** (Klasörü aç) yarışma sitesine yüklenmeye hazır dosyaları gösterir.
+**File › Prepara i log EDI per l'invio…** (Dosya › EDI loglarını göndermeye hazırla…) çalışılan her bant için hemen bir EDI dosyasını `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` içine yazar (taşınabilir sürümde `profilo/EDI` içine; **Cambia cartella…** (Klasörü değiştir…) ile başka bir klasör seçersiniz), ayrıca `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt` raporunu yazar ve bunları değerlendirme robotlarının yaptığı gibi denetler (IARU/ARI robotu, VHFcc, UBN raporları). Üstte bant başına özet: QSO, tekrarlar, puanlar, skor, ODX, bölüm ve kategori. Altında uyarılar, bant bant ve önce hatalar: eksik, geçersiz veya 4 karakterli lokatörler; veritabanlarındakinden (call history, MasterVHF, CALL3, vhf.csv: ikisi de görünür) veya aynı istasyonun başka bir bantta verdiğinden farklı lokatör; sizinkiyle aynı lokatör; dosyanın bandı dışında frekans; işaretlenmemiş tekrarlar; tarihlerin dışında veya yarışma süresinden uzun QSO'lar; eksik, sayısal olmayan, tekrarlanan veya boşluklu RST ve sıra numaraları; RST'lerle uyuşmayan mod kodu; geçersiz çağrı işaretleri; eksik başlık (PCall, PWWLo, PSect, PBand, RName, RHBBS'de e-posta, çok operatörlü için operatörler, TName); yeniden hesaplanan puanlar, toplamlar ve ODX; mikrodalgalarda alışılmadık mesafeler. Avrupa'da lokatör yarışma sırasında değiştirilmez: başka bir lokatörle gönderilen bir QSO veya farklı PWWLo'ya sahip farklı bantların dosyaları hatadır. Bir uyarıya tıklamak QSO'yu log'da seçer (düzeltmek için log'da çift tıklayın); sonra **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz). Kuralların bölümü seçilmemişse pencere bunu söyler ve **Dati e categoria…** (Bilgiler ve kategori…) onu seçtirir. **Apri cartella** (Klasörü aç) yarışma sitesine yüklenmeye hazır dosyaları gösterir. Bir EDI dosyasını elle değiştirdiyseniz program onu kendiliğinden yeniden yazmaz: **Tieni il mio** (Benimkini koru) veya **Riscrivi** (Yeniden yaz) diye sorar. Korunan bir dosya, sonradan logu düzeltseniz bile olduğu gibi kalır; **Ricontrolla e riscrivi** (Yeniden denetle ve yeniden yaz) yeniden sorar.
 
 **Nereye gönderilir.** Üstte logların gönderileceği adres, son tarih ve kuralların notları vardır; **Apri** (Aç) siteye veya e-postaya götürür. Program kendiliğinden hiçbir şey göndermez. Bantların son tarihleri farklı günlerdeyse her bandın yanındaki **Entro il** (Son tarih) sütunu kendi tarihini söyler; üstte ve açılıştaki hatırlatmada en yakını yazar. Grup hâlinde IAC'de her operatör ve her bant için bir dosya vardır (bölüm 12).
 
@@ -1964,7 +1987,7 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 
 **Schermo** (Ekran): eski ekran sürücüleriyle siyah pencere, titreme veya donmalar için **Disegno software** (Yazılımla çizim); bir sonraki açılıştan itibaren geçerlidir.
 
-**Amplificatore** (Amplifikatör): Modello (Model), Porta COM dell'ampli (Amplifikatör COM portu), Velocità (Hız; 0 = modelin standardı), Indirizzo IP (IP adresi; ağdaki amplifikatör; boş = COM portu), Porta di rete (Ağ portu; 0 = standart), Banda automatica (Otomatik bant; varsayılan açık).
+**Amplificatore** (Amplifikatör): Modello (Model), Porta COM dell'ampli (Amplifikatör COM portu), Velocità (Hız; 0 = modelin standardı), Indirizzo IP (IP adresi; ağdaki amplifikatör; boş = COM portu), Porta di rete (Ağ portu; 0 = standart), Banda automatica (Otomatik bant; varsayılan açık), Pannello SPE Expert (SPE Expert paneli; varsayılan açık).
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP cihazı): Dispositivo (Cihaz; varsayılan yok), Porta COM del dispositivo (Cihazın COM portu), Velocità (Hız; 9600), Cuffie (Kulaklık; varsayılan yalnızca odaktaki telsiz), Banda al dispositivo (Cihaza bant; kapalı) ve **Prova manuale…** (Elle deneme…) düğmesi. Ayrıntılar bölüm 10'da, «SO2R: OTRSP cihazı».
 
@@ -1976,14 +1999,14 @@ OK ile yarışma yeniden açılır ve puanlar yeniden hesaplanır.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste veya kendi adresiniz), Indirizzo tuo n. 1 e n. 2 (Kendi adresiniz no. 1 ve no. 2), Connetti all'avvio (Açılışta bağlan) |
 | Band map | sıra, renk ve mesafeleriyle boş alanlar; Tieni gli spot scritti da persone (Kişilerin yazdığı spotları tut; 30 dakika) ve Tieni gli spot automatici (Otomatik spotları tut; 30 dakika), 5 ile 240 arası; 50 MHz ve üstünde CQ'nun zayıf bir sesten (3000 Hz) ve çok güçlü bir sesten (10000 Hz) mesafesi; Frequenza di chiamata (Çağrı frekansı; uyarı, açık); Distanza per «Nascondi oltre… km» («Uzaktakileri gizle… km» mesafesi; 800) (bölüm 11) |
-| Altri programmi (Diğer programlar) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (N1MM gibi UDP mesajları, Hedef ve şu değerin üstünde hemen RadioInfo, Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
+| Altri programmi (Diğer programlar) | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz) (N1MM gibi UDP mesajları, Hedef ve şu değerin üstünde hemen RadioInfo, Hz); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (Başka bir PC'den; kapalı), Porta UDP (UDP portu), Indirizzo multicast (Multicast adresi) |
 | Punteggio online (Çevrimiçi skor) | Questo contest (Bu yarışma), Tutti i contest (Tüm yarışmalar), Ogni (minuti) (Her, dakika), Nominativo ve Password COSB (COSB çağrı işareti ve parolası) ile contestonlinescore.com, contestscope.com, Utente ve Password (Kullanıcı ve Parola) ile contest.run, Utente ve Password ile Altri server (Diğer sunucular), Ultimo invio (Son gönderim) ve Invia ora (Şimdi gönder) |
 | Aggiornamento automatico (Otomatik güncelleme) | Cerca da solo le versioni nuove (Yeni sürümleri kendiliğinden ara); Versione nuova (Yeni sürüm; indir ve programı kapattığımda kur); Questa installazione (Bu kurulum): tür, son denetim ve varsa elle verilecek komut (bölüm 2) |
 | Backup (Yedekleme) | Cartella di copia (Kopya klasörü); Senza cartella (Klasör yoksa; yeni yarışma açtığımda öner); Log di una versione più nuova (Daha yeni sürümün logu; uyarı, açık) |
 | Club Log | Invia i QSO (QSO'ları gönder), Anche nei contest (Yarışmalarda da), E-mail, Password (Parola), Nominativo del log (Logun çağrı işareti), Chiave API (API anahtarı) |
 | QRZ.com | Cerca i nominativi (Çağrı işaretlerini ara), Utente (Kullanıcı), Password (Parola), Invia i QSO al logbook (QSO'ları logbook'a gönder), Anche nei contest (Yarışmalarda da), Chiave API del logbook (Logbook API anahtarı) |
 | QLog | Invia i QSO a QLog (QSO'ları QLog'a gönder), Metodo (Yöntem: Database veya UDP), File qlog.db (qlog.db dosyası) ve Sfoglia (Gözat), Copia di sicurezza (Yedek kopya), Schemi più recenti (Daha yeni şemalar), Indirizzo UDP di QLog (QLog UDP adresi), Prova (Dene) |
-| Multi-operatore (Çoklu operatör) | Collega più postazioni (Birden fazla istasyonu bağla), Questa postazione (Bu istasyon), Nome (Ad), Indirizzo della principale (Ana istasyonun adresi), Porta TCP (TCP portu), Parola segreta (Gizli sözcük), Regole di trasmissione (Gönderim kuralları), Trasmettitore (Verici); Rete caduta (Ağ kesildi; üstteki şerit, açık); TX VIETATO (TX YASAK; logun üstündeki kırmızı kutu, açık); CQ automatico e QSO degli altri (Otomatik CQ ve başkalarının QSO'su; açık) |
+| Multi-operatore (Çoklu operatör) | Collega più postazioni (Birden fazla istasyonu bağla), Questa postazione (Bu istasyon), Nome (Ad), Indirizzo della principale (Ana istasyonun adresi), Porta TCP (TCP portu), Parola segreta (Gizli sözcük), PC di fiducia (Güvenilen PC'ler), Regole di trasmissione (Gönderim kuralları), Trasmettitore (Verici); Rete caduta (Ağ kesildi; üstteki şerit, açık); TX VIETATO (TX YASAK; logun üstündeki kırmızı kutu, açık); CQ automatico e QSO degli altri (Otomatik CQ ve başkalarının QSO'su; açık) |
 
 Anlamları 11, 12 ve 13. bölümlerdedir.
 
@@ -2019,7 +2042,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | Alt+F9 / Alt+F10 | CW hızı −2 / +2 WPM |
 | Ctrl+T | tune (yalnızca CW'de) |
 | Ctrl+Home / Ctrl+End | logun ilk / son QSO'su |
-| Alt+E | programdan çıkar |
+| Alt+E | programdan çıkar; yarışma sırasında, gönderimde veya yarım yazılmış bir QSO varken önce sorar (**Chiudi** (Kapat) C, **Resta** (Kal) R) |
 | Ctrl+A | bandmap / cluster'ı gösterir veya gizler |
 | Ctrl+O | etkinlik saatleri ve molalar (bölüm 5) |
 | Ctrl+B / Ctrl+Shift+B | bandın rotorlarını istasyona çevirir / tüm rotorları durdurur |
@@ -2079,6 +2102,7 @@ Anlamları 11, 12 ve 13. bölümlerdedir.
 | sağ tıklama | F düğmesi | kullanılan seride (RUN veya S&P) o tuşun makrosunu açar |
 | tıklama | şeritteki bant | o banda QSY |
 | tıklama / Ctrl+tıklama | amplifikatör durumu | OPER/STBY / alarmları sıfırlama |
+| sağ tıklama | amplifikatör durumu (SPE Expert) | Expert'in paneli |
 | çift tıklama | log satırı | QSO'yu değiştirir |
 | tıklama / sağ tıklama | «Da finire» (Tamamlanacak) QSO'lar arasındaki istasyon | frekansı, modu ve alanları geri getirir / anteni döndürür veya onu kaldırır |
 | tıklama / sağ tıklama | alt çubuktaki «↺ 30 s» | son 30 saniyeyi yeniden dinletir / bir dosyaya kaydeder |
@@ -2114,6 +2138,8 @@ Değişen kurallar varsa alt çubuktaki bir mesaj bunu söyler.
 
 ### Hatalar
 
+Beklenmeyen bir hata programı kapatmaz: gönderim durur, nedeniyle birlikte **Errore imprevisto** (Beklenmeyen hata) uyarısı görünür ve çalışmaya devam edilir.
+
 Hatalar profilin `diagnosi` klasöründeki `errori.log` dosyasına yazılır (**Aiuto › Apri cartella della diagnosi**, Yardım › Tanılama klasörünü aç). 2 MB'ı aşınca dosya `errori.log.1` olur ve yenisi açılır.
 
 **Aiuto › Crea file di diagnosi (da mandare a chi sviluppa)…** (Yardım › Tanılama dosyası oluştur, geliştiriciye gönderilmek üzere…) seçtiğiniz yere şunları içeren bir zip kaydeder:
@@ -2138,6 +2164,7 @@ Program açılmıyorsa `--verboso` ile başlatın: yalnızca o seferlik, ilk and
 
 | Sorun | Ne yapılmalı |
 |---|---|
+| «il PTT non è pronto» (PTT hazır değil) | PTT portu yok veya telsiz yanıt vermiyor: kabloyu ve Impostazioni › Radio (Ayarlar › Telsiz) içindeki **PTT** ayarını denetleyin. Program bir sonraki mesajda yeniden dener |
 | «Hamlib non trovata» (Hamlib bulunamadı) | Windows: Hamlib pakettedir; Linux: `libhamlib4` kurun; macOS: Homebrew'dan Hamlib; ya da **Cartella di Hamlib** (Hamlib klasörü) yazın |
 | «La porta del CAT è aperta da Hamlib» (CAT portu Hamlib tarafından açık) | aynı portta DTR/RTS kullanmak için **Porta condivisa (ponte interno)** (Paylaşılan port, dahili köprü) seçeneğini açın |
 | «CAT perso» (CAT kesildi), frekans kırmızı | telsiz yanıt vermiyor: kabloyu, beslemeyi ve portu denetleyin. Log sürer; ilk QSO'da bandı onaylayın (bölüm 10) |
@@ -2190,7 +2217,7 @@ YA-CONTEST özgür yazılımdır: GNU General Public License v3.0 veya sonrası 
 
 ## 20. VHF modülü: ON4KST sohbeti ve aircraft scatter
 
-VHF modülü ikinci bir programdır, **YA-CONTEST-VHF**; VHF/UHF yarışmalarında ikinci bir ekran için tasarlanmıştır. YA-CONTEST ile birlikte kurulur (Başlat menüsünde: «YA-CONTEST VHF») ama yalnızca YA-CONTEST zaten çalışıyorsa açılır: aksi halde bir uyarı verip kapanır. Böylece ana program hafif kalır. Bu istasyonun bantlarından birini kullanan VHF yarışmalarında klavyeyi almadan kendiliğinden açılır ve programla birlikte kapanır. HF bantları da olan yarışmalarda yalnızca telsiz 50 MHz ve üstündeki o bantlardan birine geçince açılır. Siz kapatırsanız yarışmayı değiştirene kadar geri gelmez. **Visualizza › Apri il modulo VHF** (Görünüm › VHF modülünü aç) ile de açılır; **Impostazioni › Modulo VHF da solo nei contest VHF** (Ayarlar › VHF yarışmalarında VHF modülü kendiliğinden) ile kapatılır.
+VHF modülü ikinci bir programdır, **YA-CONTEST-VHF**; VHF/UHF yarışmalarında ikinci bir ekran için tasarlanmıştır. YA-CONTEST ile birlikte kurulur (Başlat menüsünde: «YA-CONTEST VHF») ama yalnızca YA-CONTEST zaten çalışıyorsa açılır: aksi halde bir uyarı verip kapanır. Aynı anda yalnızca bir tane açılır: yeniden açmak isterseniz bir uyarı zaten açık olduğunu söyler. Böylece ana program hafif kalır. Bu istasyonun bantlarından birini kullanan VHF yarışmalarında klavyeyi almadan kendiliğinden açılır ve programla birlikte kapanır. HF bantları da olan yarışmalarda yalnızca telsiz 50 MHz ve üstündeki o bantlardan birine geçince açılır. Siz kapatırsanız yarışmayı değiştirene kadar geri gelmez. **Visualizza › Apri il modulo VHF** (Görünüm › VHF modülünü aç) ile de açılır; **Impostazioni › Modulo VHF da solo nei contest VHF** (Ayarlar › VHF yarışmalarında VHF modülü kendiliğinden) ile kapatılır.
 
 > ℹ Not: İki program arasındaki bağlantı yereldir (127.0.0.1, port 12071). **Impostazioni › Rete… › Collegamento modulo VHF** (Ayarlar › Ağ… › VHF modülü bağlantısı) içinden açılır (varsayılan olarak açık).
 
@@ -2274,7 +2301,7 @@ DL2ALF'nin AirScout'unu kullanıyorsanız, AirScout seçeneklerinde sunucusunu a
 
 ### Arazi (Copernicus)
 
-AirScout olmadan modül, sizin ve DX'in uçağa olan, arazi üzerindeki optik görüşünü de Copernicus dijital modeliyle (GLO-90, yaklaşık 90 m; istek üzerine GLO-30) denetleyebilir. Karolar yalnızca **Scarica il terreno Copernicus** (Copernicus arazisini indir) açıksa ve yalnızca yol boyunca indirilir; profilin `dem` klasöründe kalır. Anteninizin yüksekliği **Procedura guidata** (Sihirbaz) içine veya k katsayısının da (varsayılan 4/3) bulunduğu **Impostazioni…** (Ayarlar…) bölümüne yazılır.
+AirScout olmadan modül, sizin ve DX'in uçağa olan, arazi üzerindeki optik görüşünü de Copernicus dijital modeliyle (GLO-90, yaklaşık 90 m; istek üzerine GLO-30) denetleyebilir. Karolar yalnızca **Scarica il terreno Copernicus** (Copernicus arazisini indir) açıksa ve yalnızca yol boyunca indirilir; profilin `dem` klasöründe kalır. Arazi bellekte en çok 300 MB yer kaplar. **Impostazioni…** (Ayarlar…) içindeki **Terreno sul disco** (Diskteki arazi) satırında ne kadar yer kapladığını okur ve **Svuota** (Boşalt) ile silersiniz (ilk tıklama onay ister); gereken bölgeler yeniden indirilir. Anteninizin yüksekliği **Procedura guidata** (Sihirbaz) içine veya k katsayısının da (varsayılan 4/3) bulunduğu **Impostazioni…** (Ayarlar…) bölümüne yazılır.
 
 > ℹ Not: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -2282,13 +2309,19 @@ AirScout olmadan modül, sizin ve DX'in uçağa olan, arazi üzerindeki optik g�
 
 Altta, **Aircraft scatter** sekmesinin yanında yarışma için beş yardım sekmesi vardır. Ayarları modülün **Impostazioni…** (Ayarlar…) bölümünün sonunda, «Strumenti VHF» (VHF araçları) kısmındadır. İlki, **Yönlendirme**, anteni nereye döndürmenin uygun olduğunu söyler: her yönde henüz çalışılmamış istasyonların kilometrelerini toplar (ON4KST sohbeti, cluster, sonraki 10 dakikanın sked'leri ve küçük bir ağırlıkla lokatör veritabanları) ve yakın zamanda dinlenen yönleri sıralamada düşürür. **Döndür** veya pusula gülüne tıklama anteni oraya götürür. **Dinleme turu** yazdığınız sürelerle (azimut/saniye, örn. `325/60, 0/60`) ya da **En iyi yönlerden** veya **En kalabalık alt karelerden** alınan sürelerle bir yönden diğerine geçer: yayın yaparken veya alanda çağrı işareti varken bekler, anteni başka yolla döndürürseniz duraklar. Yasak sektörlerdeki duraklar atlanır. CQ çağırırken anten, aralarda bile kendiliğinden hareket etmez ve tur son CQ'dan bir dakika sonra yeniden başlar. **CQ çağırırken de dön, her N CQ** (varsayılan olarak kapalı, N = 3) ile her yönde N CQ yapar, sonuncudan sonraki aranın tamamını dinler, sonra döner; otomatik CQ antenin yerine gelmesini en fazla bir buçuk dakika bekler. F1'e siz basarsanız CQ hemen gider. Her durağın yanında şehir ve o yönde en çok istasyon bulunan 6 karakterli alt kareler yazar (örn. «Roma JN61FU 23, JN61GV 23»); bunlar IARU robotunun veritabanında (iaru.oevsv.at) sizden 750 km içinde sayılır; mesafe **Şu km içindeki alt kareler** alanında değiştirilir. **Tüm alt kareler** tam listeyi kare kare ve tüm ülkeler için açar: bir tıklama anteni oraya döndürür. Altta **±1, ±2, ±5 ve ±10** derecelik adımlar, iki yönde **Serbest dönüş** ve **STOP** bulunur. **Tropo tahminini hesaba kat** açıkken 200 km'den uzaktaki istasyonlar tropo'nun açık olduğu yönde daha ağır basar. 144 MHz ve üstünde geçerlidir; 50 ve 70 MHz'de kendi kutusuyla; HF'de kapalıdır. Rotor yoksa elle döndürmek için bir hatırlatıcı olarak kalır.
 
-**Tropo** — önümüzdeki 72 saat için troposferik yayılım tahmini, IC8TEM'in **LIVETROPOVHF** motoruyla hesaplanır (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn'ün (dxinfocentre.com) ve F5LEN'in (tropo.f5len.org) tropo indeksi haritaları renk renk okunur ve lokatörünüzden başlıca ülkelere doğru büyük daire boyunca örneklenir (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Kuzey Afrika…). **Yenile** yanındaki kutudan kaynak seçilir: iki harita veya yalnızca biri, ya da **kendi (GFS)**, yani modülün GFS modeli (NOAA) profillerinden hesapladığı, LIVETROPOVHF'in «kendi» tahmini. Dört karakterli karenizin çevresinde yaklaşık 1000 km'yi, 3 gün boyunca 3 saatte bir, aynı 0–10 indeksiyle, 144 MHz için kapsar. Yalnızca seçerseniz, modelin her yeni çalıştırmasında (günde dört kez) bir buçuk dakikada yaklaşık 1,5 MB indirir; NOAA yanıt vermezse Open-Meteo'yu dener. Yere yakın ince kanalları (duct) kaçırabilir.
+**Tropo** — önümüzdeki 72 saat için troposferik yayılım tahmini, IC8TEM'in **LIVETROPOVHF** motoruyla hesaplanır (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): William Hepburn'ün (dxinfocentre.com) ve F5LEN'in (tropo.f5len.org) tropo indeksi haritaları renk renk okunur ve lokatörünüzden başlıca ülkelere doğru büyük daire boyunca örneklenir (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Kuzey Afrika…). **Yenile** yanındaki kutudan kaynak seçilir: iki harita veya yalnızca biri, ya da varsayılan olan **kendi (GFS)**: modülün GFS modeli (NOAA) profillerinden hesapladığı, LIVETROPOVHF'in «kendi» tahmini. Dört karakterli karenizin çevresinde yaklaşık 1000 km'yi, 3 gün boyunca 3 saatte bir, aynı 0–10 indeksiyle, 144 MHz için kapsar. İndirme açıksa, modelin her yeni çalıştırmasında (günde dört kez) bir buçuk dakikada yaklaşık 1,5 MB indirir; NOAA yanıt vermezse Open-Meteo'yu dener. Yere yakın ince kanalları (duct) kaçırabilir.
 
 - Tabloda her yön (azimut ve mesafe) için bir satır ve her 6 saat için bir sütun vardır; sayı, yol üzerindeki ortalama indekstir ve Hepburn'ün lejant renkleriyle gösterilir. «Fino a» (Şuraya kadar), ortalamanın 3 ve üzerinde kaldığı mesafedir.
 - Soldaki gül aynı yönleri **Ora** (Saat) içinde seçilen saatte gösterir: renkli ışın, kanalın açık kaldığı yere kadar uzanır.
 - Üstte öngörülen en iyi açılım, antenin döndürüleceği azimut ve denenecek bantlarla (indeks 2–4: 144; 4–6: 432 de; 6–8: 1296 da; 8'den itibaren: kanal, mikrodalgalar da), yarışmanın bantlarıyla sınırlı.
 - Bir satıra (veya ışına) tıklama: ayrıntılar ve o yöne **Gira il rotore** (Rotoru çevir).
-- Haritalar LIVETROPOVHF'nin yaptığı gibi indirilir (aynı sayfalar, aynı dosyalar, her 6 saatte bir) ve profilin `tropo` klasöründe saklanır: modülü 6 saat içinde yeniden açarsanız yeniden indirilmez. Kurulu bir **LIVETROPOVHF**'nin klasörünü belirtirseniz ve orada yeni haritalar varsa (`Dati` klasörü), modül hiçbir şey indirmeden onları kullanır; **Apri LIVETROPOVHF** (LIVETROPOVHF'yi aç) tam harita ve gerçek zamanlı spotlar için programı başlatır.
+- Haritalar LIVETROPOVHF'nin yaptığı gibi indirilir (aynı sayfalar, aynı dosyalar, her 6 saatte bir) ve profilin `tropo` klasöründe saklanır: modülü 6 saat içinde yeniden açarsanız yeniden indirilmez. Hat yarıda kesilirse eksik saatler için önceki haritalar kalır ve bir saat sonra yeniden denenir. Kurulu bir **LIVETROPOVHF**'nin klasörünü belirtirseniz ve orada yeni haritalar varsa (`Dati` klasörü), modül hiçbir şey indirmeden onları kullanır; **Apri LIVETROPOVHF** (LIVETROPOVHF'yi aç) tam harita ve gerçek zamanlı spotlar için programı başlatır.
+
+Modülün üstündeki **Mappa tropo** (Tropo haritası) düğmesi, YA-CONTEST'in GFS hava modelinin verilerinden hesapladığı tahmini içeren bir pencere açar. Renkler zayıftan çok güçlüye gider: oklarla önümüzdeki 24 saate bakar, üstteki düğmelerle bandı değiştirirsiniz. Pencere klavyeyi QSO alanından almaz ve onu istediğiniz yere koyarsınız.
+
+Pencere açılır açılmaz modül kanalları (duct), yani sinyali uzağa taşıyan hava katmanlarını kendiliğinden arar. Bir ülkeye doğru yeşil çizgi: kanal muhtemel; turuncu: mümkün; kesikli mor: veri yetersiz; ince gri: kanal yok. Kesikli yeşil veya turuncu çizgi, kanalın daha sonra, ülkenin altında yazan saatlerde geleceği anlamına gelir. Bir ülkeye tıklayınca altta kanalın hangi yükseklikler arasında olduğunu, anteninizin içinde olup olmadığını, hangi saatlerde (UTC) ve hangi bantlarda geçerli olduğunu okursunuz. **Gira a…** (… yönüne döndür) anteni döndürür; anten kendiliğinden asla hareket etmez.
+
+İlk seferinde verileri indirmek yaklaşık iki dakika sürer, bunu iptal edebilirsiniz; sonra en çok 6 saatte bir indirilir. **Impostazioni…** (Ayarlar…) içinde, «Strumenti VHF» (VHF araçları) kısmında düğmeyi, otomatik aramayı veya indirmeyi kapatır ve arazi yüksekliğini yazarsınız: boşsa zaten indirilmiş arazininki, o da yoksa modelinki geçerlidir; bu değer kıyıların ve dağların yakınında gerçekten uzak olabilir. Izgara hücreleri yaklaşık 100 km'dir: tahmin nerede deneneceğini söyler, bağlantıyı garanti etmez.
 
 > ℹ Not: İndeks bir model tahminidir: her zaman beaconlar ve cluster spotlarıyla doğrulayın.
 

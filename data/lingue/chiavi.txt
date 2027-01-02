@@ -2582,9 +2582,13 @@ PstRotator (UDP)
 Formato N1MM (UDP)
 di serie
 rosso
+arancio
 giallo
 verde
+celeste
+blu
 viola
+rosa
 solo se fuori dal fascio
 Rotori d'antenna
 Opzioni
@@ -2792,6 +2796,7 @@ Tutto a posto: puoi cominciare.
 Resta una cosa da controllare.
 Restano {0} cose da controllare.
 Vai al passo
+ (saltato)
 Le stesse voci si cambiano quando vuoi dal menu Impostazioni. Questa guida si riapre da Aiuto › Opzioni nuove di questa versione.
 Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.
 Per cominciare: File › Nuovo contest.
@@ -3298,6 +3303,7 @@ QSO durante la pausa obbligatoria di {0} minuti in {1} m
 Singolo operatore: {0} QSO che si alternano fra due bande nello stesso minuto, come se si trasmettesse su due bande insieme (es. {1}). Il singolo operatore può cambiare banda quando vuole, ma una banda alla volta.
 Due bande alternate nello stesso minuto: il singolo operatore trasmette su una banda alla volta
 Regola dei {0} minuti
+{0} rispettata.
 {0}: {1} QSO su un'altra banda{2} prima dei {3} minuti (es. {4}).
 {0}: cambio di banda{1} troppo presto
  o di modo
@@ -3647,6 +3653,7 @@ Manca su
 Paesi DXCC
 Quadrati
 Percorsi
+Mercatore
 Azimutale dalla stazione
 Proiezione
 Vista iniziale
@@ -3793,6 +3800,7 @@ La definizione del contest non ha questa categoria: valgono solo i trasmettitori
 Multi-operatore
 Singolo operatore
 fonia
+digitale
 Banda non indicata
 Interlock: {0} sta trasmettendo sui {1}
 M2: il trasmettitore TX{0} non è ammesso (solo TX1..TX{1})
@@ -3907,7 +3915,6 @@ firma non valida (segreto diverso?)
 messaggio ripetuto
 ora del messaggio fuori tolleranza (orologi sincronizzati?)
 riga troppo lunga
-YA-CONTEST rete\n{0}
  sui {0}
 trasmette {0} su {1}
 {0}: è la banda della run
@@ -4206,6 +4213,7 @@ avvio
 servizio
 accordo ATU
 menu impostazioni
+spegnimento
 trama ACOM troppo lunga
 cambio banda non riuscito{0}
 riavvio del watchdog
@@ -4829,6 +4837,7 @@ Verifica di nuovo
 YA-CONTEST VHF — mappa tropo (previsione GFS)
 Rifà il conto dei condotti; i dati ancora validi non si riscaricano
 debole
+discreto
 buono
 forte
 molto forte
@@ -5014,6 +5023,7 @@ Sked fra (minuti)
 Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda.
 Strumenti VHF: EME
 Elevazione minima Luna (°)
+probabile
 possibile
 dati insufficienti
 mancano i profili del modello in quella zona

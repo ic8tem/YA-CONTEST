@@ -570,8 +570,12 @@ public sealed class ScoringEngine
         return country + d;
     }
 
+    string? _ownRefs;
+    /// <summary>Log «Attivazione»: le mie referenze di adesso. Cambiando parco la stessa stazione non è più un doppio.</summary>
+    public string? OwnRefs { get => _ownRefs; set { if (value == _ownRefs) return; _ownRefs = value; _state = null; } }
+
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
-    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Activation.Is(Def) ? "|" + (q.MyRefs ?? OwnRefs) : "") + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
 
     /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
     public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;

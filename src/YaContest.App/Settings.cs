@@ -511,6 +511,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool LogMultiSelect { get; set; } = true;
     /// <summary>Casella «Cerca nel log» sopra il log.</summary>
     public bool LogSearchBox { get; set; } = true;
+    /// <summary>Log «Attivazione»: sotto i campi, a nominativo vuoto, quanti QSO mancano per l'attivazione valida.</summary>
+    public bool ActivationProgress { get; set; } = true;
     /// <summary>Voci «Aggiungi un QSO…» e «Modo carta» nel menu Modifica. Il modo carta acceso non si salva: riaprendo il programma è spento.</summary>
     public bool ManualQsoMenu { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>

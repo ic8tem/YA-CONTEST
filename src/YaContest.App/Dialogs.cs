@@ -207,7 +207,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly Settings _s;
     readonly string _id;
     readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc, _ant, _addr;
-    readonly TextBox? _sec, _prov, _asc, _iota, _member;
+    readonly TextBox? _sec, _prov, _asc, _iota, _member, _refs;
     readonly NumericUpDown _cq, _itu, _pwr;
     readonly ContestDefinition? _def;
     readonly bool _start;
@@ -242,6 +242,13 @@ public sealed class ContestHeaderDialog : FormDialog
         if (Sends("province")) _prov = Row("Provincia", Tb(now.Province, true), "Sigla della provincia da cui operi (es. NA).");
         if (Sends("asc") || def?.Cabrillo is "ARI-SEZ" or "ARI-40-80") _asc = Row("Codice ASC Sezione ARI", Tb(now.AriAsc, true), "Es. C08; vuoto = non socio (NM).");
         if (Sends("iota") || def?.Cabrillo == "RSGB-IOTA") _iota = Row("Riferimento IOTA", Tb(now.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
+        if (def != null && Activation.Is(def))
+        {
+            var refs = _refs = Row("Le mie referenze", Tb(h.MyRefs, true), "Anche più d'una, separate da virgola: IT-1234 (POTA), I/LO-001 (SOTA), IFF-0001 (WWFF), DCI-CN001 e I-00001 (castello DCI e WCA). Se cambi posto, cambiale qui: i QSO già fatti tengono quelle di prima.");
+            var odd = Wide(Ui.Text("", 12, true, "YaMult1")); odd.TextWrapping = TextWrapping.Wrap; odd.Margin = new Thickness(220, 0, 0, 4);
+            void Look() { var w = Activation.Warnings(refs.Text, mine: true); odd.Text = w.Count == 0 ? "" : "⚠ " + string.Join("; ", w) + ". Si può continuare lo stesso."; odd.IsVisible = w.Count > 0; }
+            Look(); refs.TextChanged += (_, _) => Look();
+        }
         if (Sends("member", "memberOpt", "memberNm")) _member = Row("Club e numero socio", Tb(now.MemberNr, true), "Come lo manda questo contest (es. INORC 123, MF 456).");
         _cq = Row("Zona CQ", Num(now.CqZone ?? 0, 0, 40), "Ricavata dal nominativo; cambiala solo se operi da un'altra zona.");
         _itu = Row("Zona ITU", Num(now.ItuZone ?? 0, 0, 90));
@@ -371,6 +378,7 @@ public sealed class ContestHeaderDialog : FormDialog
         h.Call = Up(_hCall); h.Locator = Up(_hLoc); if (_start) h.TakeOver(h.Call, before); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
         h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
         if (_sec != null) h.Section = Up(_sec); if (_prov != null) h.Province = Up(_prov); if (_asc != null) h.AriAsc = Up(_asc); if (_iota != null) h.IotaRef = Up(_iota); if (_member != null) h.MemberNr = Up(_member);
+        if (_refs != null) h.MyRefs = Activation.Clean(_refs.Text);
         h.Unpin(_s.GeneralStation());   // uguale a quello generale = segue quello generale
         static List<string> Picked(List<CheckBox> cbs) => cbs.All(c => c.IsChecked == true) ? new() : cbs.Where(c => c.IsChecked == true).Select(c => (string)c.Tag!).ToList();
         if (_bandChecks.Count > 0) h.Bands = Picked(_bandChecks);
@@ -1449,7 +1457,7 @@ public sealed class QsoEditDialog : FormDialog
     readonly string? _time0, _freq0;
     readonly TextBox _call, _freq, _time, _sentExch, _sentNr, _sentRst;
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
-    readonly TextBox? _rcvdExtra;
+    readonly TextBox? _rcvdExtra, _myRefs;
     readonly ComboBox _mode;
     readonly ComboBox? _tx;
     readonly CheckBox _xqso; readonly CheckBox? _noCat, _locUnc;
@@ -1479,6 +1487,7 @@ public sealed class QsoEditDialog : FormDialog
         }
         if (q.RcvdExch.Length > fields.Count || fields.Count == 0)
             _rcvdExtra = Row("Ricevuto: altro (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Skip(fields.Count)), true));
+        if (Activation.Is(s.Def)) _myRefs = Row("Le mie referenze", Tb(q.MyRefs ?? s.Header?.MyRefs, true), "Dove ero in questo QSO; più d'una separate da virgola.");
         if (q.LocUnconfirmed) _locUnc = Row("Locatore non confermato", new CheckBox { IsChecked = true, Content = "Viene da una banca dati, non sentito" }, "Togli il segno se l'hai sentito davvero; cambiando il locatore si toglie da solo.");
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
@@ -1531,6 +1540,7 @@ public sealed class QsoEditDialog : FormDialog
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);
         _q.RcvdExch = rc.ToArray();
+        if (_myRefs != null && Activation.Clean(_myRefs.Text) is var mr && mr != (_orig.MyRefs ?? _s.Header?.MyRefs ?? "")) _q.MyRefs = mr;
         int li = _rcvd.FindIndex(r => r.Kind is "locator" or "locator4");
         _q.LocUnconfirmed = _locUnc?.IsChecked == true && li >= 0 && _q.Exch(li) == _orig.Exch(li).ToUpperInvariant();
         int ri = _rcvd.FindIndex(r => r.Kind == "rst");

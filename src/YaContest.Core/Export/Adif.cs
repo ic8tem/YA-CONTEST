@@ -15,6 +15,8 @@ public sealed class AdifOptions
     public bool StationLog { get; set; }
     /// <summary>Nominativo e locatore con cui è stato fatto ogni QSO, dove nel log ci sono più operatori ognuno col suo; null = quelli della stazione.</summary>
     public Func<Qso, (string Call, string Locator)>? StationOf { get; set; }
+    /// <summary>Log «Attivazione»: le mie referenze, per i QSO che non ne hanno di scritte.</summary>
+    public string? OwnRefs { get; set; }
 }
 
 /// <summary>Scrittura ADIF 3 (.adi).</summary>
@@ -67,7 +69,7 @@ public static class AdifWriter
     /// <summary>Sigla ADIF della propagazione, o null se non è una di quelle.</summary>
     public static string? PropName(string name) => Array.Find(Props, p => p == name.Trim().ToUpperInvariant());
 
-    static void F(StringBuilder sb, string name, string? value)
+    internal static void F(StringBuilder sb, string name, string? value)
     {
         if (string.IsNullOrEmpty(value)) return;
         // lunghezza in byte: il file è UTF-8 e gli altri programmi contano i byte («Nicolò» = 7)
@@ -122,6 +124,7 @@ public static class AdifWriter
             if (q.ItuZone > 0) F(sb, "ITUZ", q.ItuZone.ToString(CultureInfo.InvariantCulture));
             F(sb, "COMMENT", q.Comment);
             if (q.XQso) F(sb, "APP_YACONTEST_XQSO", "Y");
+            foreach (var (name, value) in Contest.Activation.AdifFields(q, o.OwnRefs)) F(sb, name, value);
             sb.Append("<EOR>\r\n");
         }
         return sb.ToString();
@@ -225,6 +228,7 @@ public static class AdifReader
             };
             if (q.Mode == Mode.DIGI && G("MODE").ToUpperInvariant() is { Length: > 0 } dm and not ("DATA" or "DIGI")) q.DigitalMode = G("SUBMODE").Length > 0 ? dm + "/" + G("SUBMODE").ToUpperInvariant() : dm;
             q.PropMode = AdifWriter.PropName(G("PROP_MODE"));
+            if (G("APP_YACONTEST_MYREFS").Length > 0) q.MyRefs = G("APP_YACONTEST_MYREFS");
             res.Add(q);
         }
         return res;

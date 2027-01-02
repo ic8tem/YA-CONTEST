@@ -93,7 +93,7 @@ public class AntennaTests
         var r = new Rig(); r.Sw.Follow(1, "20");
         r.Tx = true; r.Sw.Follow(1, "80"); Assert.False(r.Sw.Hold(1));                       // radio ancora in aria: si aspetta
         r.Tx = false; Assert.True(r.Sw.Hold(1)); Assert.Equal("Dipolo", r.Now());
-        Assert.Equal(AntennaSwitch.InTx, r.Sw.Next(1)); r.Sw.Follow(1, "20"); Assert.Equal("Dipolo", r.Now());
+        Assert.Equal(AntennaSwitch.InTx, r.Sw.Choose(1, "Dipolo")); r.Sw.Follow(1, "20"); Assert.Equal("Dipolo", r.Now());
         Assert.True(r.Sw.Hold(1));                                                           // un altro messaggio in coda: già fermo
         r.Sw.Release(); Assert.Equal("Yagi", r.Now());
         r.Tx = true; r.Sw.Follow(2, "40"); Assert.True(r.Sw.Hold(1));                        // la radio 2 in sospeso non ferma la 1

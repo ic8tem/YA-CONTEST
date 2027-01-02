@@ -518,9 +518,9 @@ public sealed partial class MainWindow
     bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.SerialPerBand || _resBand == band);
 
     /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
-    int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);
+    int NextNr(string band) => HasReservation(band) ? _resNr : _other != null && !NetSerials ? TwoSerials.Show(_line, band) : _session!.NextSerial(band);
 
-    public void ClearSerialReservation() { _resNr = 0; _serialWait?.Forget(); UpdateSentInfo(); }
+    public void ClearSerialReservation() { _resNr = 0; _serialWait?.Forget(); _serials2?.Clear(); UpdateSentInfo(); OtherLine(() => { _resNr = 0; _serialWait?.Forget(); UpdateSentInfo(); }); }
 
     /// <summary>
     /// Con più postazioni collegate prenota dal master il numero per il QSO in corso (una volta sola) e poi esegue
@@ -534,6 +534,7 @@ public sealed partial class MainWindow
         if (Services is { MainDoubt: true } sv) { _ = MainFirst(sv, then, logs); return; }
         // si aspetta già il numero: l'Invio resta da parte. Un messaggio di un QSO che il suo numero ce l'ha (si aspetta quello del prossimo) parte subito
         if ((logs || !HasReservation(CurrentBand)) && Serials.Keep(then, logs)) return;
+        if (_other != null && _session != null && !NetSerials && SendsSerial) TwoSerials.Take(_line, CurrentBand);   // da qui il numero è di questa riga
         if (_session is not { } s || HasReservation(CurrentBand) || !NetSerials) { then?.Invoke(); return; }
         Serials.Get(s.SerialPerBand, then, logs, nr => { if (NetSerials) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); }, WithSerial);
     }
@@ -544,16 +545,16 @@ public sealed partial class MainWindow
     async Task MainFirst(AppServices sv, Action? then, bool logs)
     {
         if (!_mainWait.Start((_session, CurrentBand), EntryCall, then, logs)) return;   // si aspetta già: l'Invio resta da parte
-        string? why = null; KeptAction.Result end;
-        try { why = await sv.MainProblemAsync(); } finally { end = _mainWait.End((_session, CurrentBand), EntryCall); }
+        string? why = null; KeptAction.Result end = default; int line = _line;
+        try { why = await sv.MainProblemAsync(); } finally { InLine(line, () => end = _mainWait.End((_session, CurrentBand), EntryCall)); }
         if (why != null) { Toast("Niente messaggio e niente QSO nel log: " + why); return; }
         SayLost(end);
-        if (end.Go) WithSerial(end.Then, end.Logs);
+        if (end.Go) InLine(line, () => WithSerial(end.Then, end.Logs));
     }
 
     bool SendsSerial => _session?.Def.Sent.Values.Any(l => l.Contains("serial")) == true;
 
-    void Reserve(int nr, string band) { _resNr = nr; _resBand = band; _resSession = _session; UpdateSentInfo(); }
+    void Reserve(int nr, string band) { if (_other != null && !NetSerials) { TwoSerials.Bind(_line, band, nr); UpdateSentInfo(); return; } _resNr = nr; _resBand = band; _resSession = _session; UpdateSentInfo(); }
 
     SerialWait? _serialWait;
     SerialWait Serials
@@ -574,7 +575,7 @@ public sealed partial class MainWindow
     }
 
     /// <summary>I numeri avuti dalla principale e non usati non valgono più.</summary>
-    public void DropSpareSerials() => _serialWait?.DropSpare();
+    public void DropSpareSerials() { _serialWait?.DropSpare(); _other?.SerialWait?.DropSpare(); }
 
     bool NetSerials => _session != null && Services?.SharedSerials == true && SendsSerial;
 

@@ -153,6 +153,7 @@ public partial class MainWindow
         _esmBtn.Classes.Set("lit", EsmOn);
         bool active = EsmOn && _session is { Def.IsStationLog: false };
         if (CallText.Trim().Length == 0) _esmCall = "";
+        if (_visiting) return;   // i tasti F mostrano la riga col fuoco
         var step = active ? EsmFlow.Next(EsmNow(_lastEv?.IsDupe == true)) : EsmStep.Nothing;
         for (int i = 0; i < _fk.Length; i++) _fk[i]?.Classes.Set("next", step.Keys.Contains(i + 1));
     }

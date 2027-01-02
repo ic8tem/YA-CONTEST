@@ -16,7 +16,7 @@ public class EntrySlotTests
         _grid _groupBar _groupDrawn _guide _guideWaiting _heardStatus _heardWin _holds _joinDlg _layout _line _lists _locAsking _logBox _logLock _main _map
         _meInfo _modeBtn _multWin _netBar _netButtons _netText _netWin _nrStatus _odx _offWin _openWin _other _panWin _pauseGuard _pauseNote _pttText _qtc
         _qtcRx _qtcTold _qtcTx _radioInfo _rateWin _recStatus _remoteStatus _resWarned _roBanner _rows _rowsItem _rowsLogCount _rowsQtcCount _rowsScore
-        _rowsSession _rpt _rptTimer _ruleBar _ruleNote _ruleText _runBtn _s _score _scoreStatus _session _spots _station _status _tabs _timesPlace _title
+        _rowsSession _row2 _rpt _rptTimer _ruleBar _ruleNote _ruleText _runBtn _s _score _scoreStatus _serials2 _session _shown _spots _station _status _tabs _tag1 _tag2 _timesPlace _title
         _toDo _toastShown _toastTimer _todoBar _todoDrawn _todoGone _todoGoneOf _told _tuneBtn _tuneTimer _txBan _txClosing _txLine _verBar _verLog _verText
         _vhfAlerts _visiting _wpmBox _wpmDown _wpmText _wpmUp _zoom
         """;

@@ -39,6 +39,22 @@ public sealed class So2rSerials
         return n;
     }
 
+    /// <summary>Il numero del QSO dopo quello di questa riga, per chi chiude un QSO e ne comincia un altro con lo stesso messaggio («TU NOW»).</summary>
+    public int Following(int radio, string band)
+    {
+        int n = _next(band);
+        while (_inLog(band, n) || _mine.Any(m => m is { } x && x.Key == Key(band) && x.Nr == n)) n++;
+        return n == Show(radio, band) ? n + 1 : n;
+    }
+
+    /// <summary>Questo numero è già stato mandato per il QSO della riga.</summary>
+    public void Bind(int radio, string band, int nr)
+    {
+        Back(radio);
+        if (_back.TryGetValue(Key(band), out var b)) b.Remove(nr);
+        _mine[radio] = (Key(band), nr);
+    }
+
     /// <summary>QSO lasciato (campi puliti) senza registrarlo: il numero torna libero.</summary>
     public void Back(int radio)
     {

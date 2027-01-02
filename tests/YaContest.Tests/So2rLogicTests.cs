@@ -217,6 +217,19 @@ public class So2rLogicTests
     }
 
     [Fact]
+    public void Serials_TuNow_TakesTheNumberAfter()
+    {
+        var l = new Log();
+        Assert.Equal(1, l.S.Take(1, "20")); Assert.Equal(2, l.S.Following(1, "20"));
+        Assert.Equal(2, l.S.Take(2, "40")); Assert.Equal(3, l.S.Following(1, "20"));     // il 2 è già dell'altra riga
+        l.Q.Add(new Qso { Band = "20", SentNr = 1 }); l.S.Logged(1, 1);
+        l.S.Bind(1, "20", 3);                                                            // mandato nel messaggio che chiudeva l'1
+        Assert.Equal(3, l.S.Show(1, "20")); Assert.Equal(2, l.S.Show(2, "40"));
+        Assert.Equal(2, l.Work(2, "40")); Assert.Equal(3, l.Work(1, "20"));
+        Assert.Equal(4, l.S.Show(2, "40"));
+    }
+
+    [Fact]
     public void Serials_TwoLines_NeverTheSame()
     {
         var l = new Log();

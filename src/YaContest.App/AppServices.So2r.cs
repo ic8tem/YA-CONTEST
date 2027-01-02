@@ -16,7 +16,7 @@ public sealed partial class AppServices
     /// <summary>Il dispositivo SO2R acceso (null se non configurato o non aperto).</summary>
     public OtrspDevice? So2rDevice => _otrsp;
 
-    /// <summary>Radio col fuoco: riceve in cuffia e trasmette. Con una radio sola è sempre la 1.</summary>
+    /// <summary>Radio col fuoco: riceve in cuffia. Con una radio sola è sempre la 1.</summary>
     public int So2rFocusRadio { get; private set; } = 1;
 
     public static OtrspHeadphones So2rHeadphones(string key) => key switch
@@ -42,7 +42,7 @@ public sealed partial class AppServices
                 if (gen != _startGen) { d.Dispose(); return; }
                 _otrsp = d;
                 bool known = await d.IdentifyAsync().ConfigureAwait(false);
-                d.SetTx(So2rFocusRadio);
+                d.SetTx(So2rTxRadio);
                 d.SetRx(So2rFocusRadio, So2rHeadphones(_s.So2rHeadphones));
                 So2rBand2Again();
                 Ui(() => _w.Toast(known ? $"SO2R: {d.Name}{(d.Firmware.Length > 0 ? " (firmware " + d.Firmware + ")" : "")} pronto"
@@ -68,7 +68,7 @@ public sealed partial class AppServices
     async Task So2rBeforeTransmitAsync()
     {
         var d = _otrsp; if (d == null || d.Transmitting) return;
-        try { if (d.EnsureTx(So2rFocusRadio)) await Task.Delay(20).ConfigureAwait(false); }   // tempo dei relè del dispositivo
+        try { if (d.EnsureTx(So2rTxRadio)) await Task.Delay(20).ConfigureAwait(false); }   // tempo dei relè del dispositivo
         catch (Exception ex) { Diagnostics.Write("SO2R", ex); Ui(() => _w.Toast("SO2R: " + ErrorText.Of(ex))); }
     }
 
@@ -80,7 +80,7 @@ public sealed partial class AppServices
         if (!tx) So2rBand2Again();
     }
 
-    /// <summary>Cambia la radio col fuoco: le cuffie la seguono subito, la trasmissione al prossimo PTT.</summary>
+    /// <summary>Cambia la radio col fuoco: le cuffie la seguono subito.</summary>
     public void So2rSetFocus(int radio)
     {
         if (radio is not (1 or 2)) return;

@@ -52,7 +52,7 @@ public sealed partial class MainWindow
     {
         int line = _line;
         _call.TextChanged += (_, _) => InLine(line, () => { if (!LineSeen()) OnCallChanged(); ShowEsm(); });
-        _call.GotFocus += (_, _) => InLine(line, ShowEsm);
+        _call.GotFocus += (_, _) => { if (Reach(line)) InLine(line, ShowEsm); };
         _call.LostFocus += (_, _) => InLine(line, () => { CheckCall(); Services?.Lookup(CallText); });
     }
 
@@ -92,11 +92,12 @@ public sealed partial class MainWindow
     {
         if (_other == null || radio == _line) { a(); return; }
         var (was, cursor) = (_visiting, FocusManager?.GetFocusedElement() as Control);
+        if (!was) _shown = new(_freqKHz, _mode, CurrentBand);
         _visiting = true; SwapLine();
         try { a(); }
         finally
         {
-            SwapLine();
+            SwapLine(); if (!was) _shown = null;
             if (!was && cursor is { IsFocused: false }) cursor.Focus();
             _visiting = was;
         }

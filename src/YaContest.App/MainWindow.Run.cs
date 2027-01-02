@@ -76,7 +76,7 @@ public partial class MainWindow
     void CheckStationMove()
     {
         if (!_s.ClearOnQsy || _run || _txWait || _freqKHz >= 30000 || _qtc.Active || _session is null or { Def.IsStationLog: true }) return;
-        if (Services?.SplitTxKHz != null || Services?.Transmitting == true) return;
+        if (SplitTx != null || Services?.Transmitting == true) return;
         if (!_place.Left(_freqKHz, CurrentBand, _mode, Services?.If12Active == true) || ExchangeTyped()) return;
         if (_place.Wait(DateTime.UtcNow) is var wait && wait > TimeSpan.Zero)
         {

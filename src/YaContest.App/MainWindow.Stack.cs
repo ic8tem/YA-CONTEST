@@ -18,7 +18,7 @@ public partial class MainWindow
 
     void ShowStack()
     {
-        _digital.ShowStack();
+        if (!_visiting) _digital.ShowStack();
         FillStack(_waitBar, _mode != Mode.RTTY);
     }
 

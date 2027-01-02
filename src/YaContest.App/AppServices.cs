@@ -732,12 +732,12 @@ public sealed partial class AppServices : IDisposable
             if (_rig is YaContest.Radio.DeviceWorker dw) dw.Trace = Diagnostics.Tap(LogTopic.Radio, "CAT");
             void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
             _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { BandFollow(r.FreqKHz); BandTell.Tell(RigToRf(r.FreqKHz), HasXvtr); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { BandFollow(r.FreqKHz); BandTell.Tell(RigToRf(r.FreqKHz), HasXvtr); } catch { } } Ui(() => { if (r.FreqKHz > 0 && !Aside(r)) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
             _rig.FrequencyChanged += r => Ui(() => ListenChanged(r));
-            _rig.ModeChanged += r => Ui(() => RigMode(r));
+            _rig.ModeChanged += r => Ui(() => { if (!Aside(r)) RigMode(r); });
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
             var (cat, catRig) = (StartCatWatch(), _rig);
-            _rig.StatusChanged += (st, msg) => Ui(() => { CatStatus(cat, catRig, st == DeviceStatus.Connected); _w.RefreshAll(); ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
+            _rig.StatusChanged += (st, msg) => Ui(() => { CatStatus(cat, catRig, st == DeviceStatus.Connected); _w.RefreshAll(); if (Aside(catRig)) return; ShowRigFilter(); if (st == DeviceStatus.Connected) { _ = ReadRigPitchAsync(); RestoreIf12AtStart(); } });
             var rig = _rig;
             _ = Task.Run(async () =>
             {
@@ -2292,6 +2292,13 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> TxGateCore(TxAttempt? tx)
     {
+        // SO2R: PTT e keyer sono ancora solo quelli della prima radio; un messaggio della riga 2 uscirebbe sulla radio sbagliata
+        if (So2rFocusRadio == 2)
+        {
+            Ui(() => _w.Toast("Radio 2: per ora si ascolta e si registra, non si trasmette"));
+            tx?.Fail("la radio 2 per ora non trasmette");
+            return false;
+        }
         // IC-9700: si trasmette dal MAIN, e la sua banda dev'essere certa (log, numero, amplificatore e antenna sono i suoi)
         if (await MainProblemAsync().ConfigureAwait(false) is { } main)
         {

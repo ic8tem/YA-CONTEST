@@ -24,6 +24,7 @@ public sealed partial class AppServices
         public ICwKeyer? Cw;
         public FskKeyer? Fsk;
         public YaContest.Core.Contest.CatWatch? Cat;
+        public int RitHz;
         public bool PttMissing;   // scelto ma non aperto: un messaggio non andrebbe in aria
     }
 
@@ -40,8 +41,44 @@ public sealed partial class AppServices
         _s.PttMethod, _s.PttMethod is "dtr" or "rts" ? PttPortName : "", _s.CwKeyer, _s.CwKeyer is "dtr" or "rts" ? CwLinePortName : _s.CwKeyer == "winkeyer" ? _s.CwPort : "",
         _s.RttyTx, _s.RttyTx.StartsWith("fsk", StringComparison.Ordinal) ? _s.RttyFskPort.Length > 0 ? _s.RttyFskPort : PttPortName : "");
 
-    /// <summary>Dopo la prima radio, a ogni avvio.</summary>
-    void StartRadio2()
+    /// <summary>Dopo la prima radio, a ogni avvio. La seconda riga d'inserimento c'è solo con la seconda radio.</summary>
+    void StartRadio2() { OpenRadio2(); _w.SecondLine(TwoRadios); }
+
+    // ------------------------------------------------------------------ radio col fuoco
+    /// <summary>
+    /// Tastiera, clic, CAT e cuffie passano a quella radio. <c>_rig</c>, il suo controllo e il RIT sono sempre della radio col fuoco; quelli
+    /// dell'altra stanno in <c>_radio2</c>. PTT e keyer non si scambiano: per ora trasmette solo la prima (TxGateCore).
+    /// </summary>
+    /// <returns>Falso se non si può, e lo si è detto.</returns>
+    public bool FocusRadio(int radio)
+    {
+        if (_radio2 is not { } u || radio is not (1 or 2) || radio == So2rFocusRadio) return false;
+        if (Transmitting) { _w.Toast("In trasmissione: si passa all'altra radio alla fine"); return false; }
+        if (_if12 != null) { _w.Toast("Con la IF a 12 kHz accesa resta la radio 1: spegnila per passare alla 2"); return false; }
+        SwapRig(u); FocusRadioNr = radio; So2rSetFocus(radio);
+        return true;
+    }
+
+    /// <summary>La finestra mostra già la riga nuova: filtro e decodificatori seguono il suo modo.</summary>
+    public void FocusMoved() { ResetRigFilter(); ShowRigFilter(); UpdateRx(_w.CurrentMode); }
+
+    /// <summary>Radio che trasmette: la prima, finché la seconda non ha la sua trasmissione.</summary>
+    const int So2rTxRadio = 1;
+
+    void SwapRig(RadioUnit u) { (_rig, u.Rig) = (u.Rig, _rig); (_cat, u.Cat) = (u.Cat, _cat); (_ritHz, u.RitHz) = (u.RitHz, _ritHz); }
+
+    /// <summary>Frequenza di trasmissione in split della radio senza fuoco.</summary>
+    public double? OtherSplitTxKHz => _radio2?.Rig is { Split: true, TxFreqKHz: double tx } && tx > 0 ? RigToRf(tx) : null;
+
+    /// <summary>La lettura è della radio senza fuoco: va alla sua riga e basta. Con una radio sola è sempre falso.</summary>
+    bool Aside(IRig r)
+    {
+        if (_radio2 is not { } u || ReferenceEquals(r, _rig)) return false;
+        if (ReferenceEquals(r, u.Rig) && r.FreqKHz > 0) _w.OtherRadio(RigToRf(r.FreqKHz), RigModeForContest(r.Mode));
+        return true;
+    }
+
+    void OpenRadio2()
     {
         var c = _s.Radio2;
         if (!c.On) return;
@@ -156,13 +193,17 @@ public sealed partial class AppServices
         {
             if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio 2", $"{r.FreqKHz:0.00} kHz {r.RawMode}{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}");
             if (r.FreqKHz > 0) So2rBand2(r.FreqKHz);
+            Ui(() => { if (ReferenceEquals(_radio2, u) && !Aside(r) && r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } });
         };
+        rig.ModeChanged += r => Ui(() => { if (ReferenceEquals(_radio2, u) && !Aside(r)) RigMode(r); });
+        rig.FilterChanged += r => Ui(() => { if (ReferenceEquals(_radio2, u) && !Aside(r)) OnRigFilterRead(); });
+        var cat = u.Cat;   // col fuoco quello in u è della prima radio
         rig.StatusChanged += (st, msg) => Ui(() =>
         {
-            if (!ReferenceEquals(_radio2?.Rig, rig)) return;
+            if (!ReferenceEquals(_radio2, u)) return;
             bool on = st == DeviceStatus.Connected;
-            if (on != u.Cat.Connected) _w.Toast(on ? "Radio 2 collegata" : "Radio 2: CAT perso" + (msg.Length > 0 ? " (" + msg + ")" : ""));
-            u.Cat.Update(on, DateTime.UtcNow); _w.RefreshAll();
+            if (on != cat.Connected) _w.Toast(on ? "Radio 2 collegata" : "Radio 2: CAT perso" + (msg.Length > 0 ? " (" + msg + ")" : ""));
+            CatStatus(cat, rig, on); _w.RefreshAll(); Aside(rig);
         });
         _ = Task.Run(async () =>
         {
@@ -183,11 +224,12 @@ public sealed partial class AppServices
     }
 
     /// <summary>Commutatore appena pronto, o trasmissione finita: la banda rimasta indietro.</summary>
-    void So2rBand2Again() { if (_radio2?.Rig is { FreqKHz: > 0 } r && (_late2 > 0 || _band2KHz == 0)) So2rBand2(r.FreqKHz); }
+    void So2rBand2Again() { if ((So2rFocusRadio == 2 ? _rig : _radio2?.Rig) is { FreqKHz: > 0 } r && TwoRadios && (_late2 > 0 || _band2KHz == 0)) So2rBand2(r.FreqKHz); }
 
     /// <summary>Prima della prima radio, che chiude gli apparecchi in comune.</summary>
     void StopRadio2()
     {
+        if (_radio2 != null && So2rFocusRadio == 2) { SwapRig(_radio2); So2rFocusRadio = FocusRadioNr = 1; _w.FirstLine(); }
         var u = _radio2; _radio2 = null; _band2KHz = _late2 = 0;
         if (u == null) return;
         if (!ReferenceEquals(u.Cw, _cw)) Safe(() => u.Cw?.Dispose());

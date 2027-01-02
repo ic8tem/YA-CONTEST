@@ -45,6 +45,13 @@ public sealed record AmpView(
 /// <summary>Adattatore comune.</summary>
 public abstract class AmpAdapter : IDisposable, IAmpTarget
 {
+    /// <summary>La banda la cambia il programma: non con «Banda automatica» tolta, né coi modelli che la scelgono da soli.</summary>
+    public virtual bool SwitchesBand => true;
+    public virtual bool StandbyConfirmed => View.Operate == false;
+    public virtual bool OnBand(double khz) => View.Band.Length > 0 && AmpBandGuard.Norm(View.Band) == (YaContest.Core.Model.Band.FromKHz(khz) is { } b ? AmpBandGuard.Norm(b.Name) : "?");
+    public virtual void BandNow(double khz) => FollowKHz(khz);
+    /// <summary>La radio trasmette anche senza il programma (pedale, PTT sul microfono): lo dice il CAT.</summary>
+    public Func<bool> RadioOnAir { get; set; } = () => false;
     bool IAmpTarget.Connected => View.Connected;
     bool? IAmpTarget.Operate => View.Operate;
     bool IAmpTarget.Transmitting => View.Transmitting;
@@ -95,6 +102,7 @@ sealed class ItalabAdapter : AmpAdapter
         _a.StatusChanged += st => Raise(Map(st));
         _a.ConnectionChanged += (ok, msg) => { if (!ok) Raise(AmpView.Off(msg)); };
         _a.Fault += (ind, on, st) => { if (on) Warn("Ampli Italab: allarme " + ind); };
+        _a.BandGivenUp += m => Warn("Ampli Italab: " + m);
     }
     static AmpView Map(ItalabStatus st) => new(st.Connected, st.Operate, st.OnAir, st.BandName, st.ForwardW, st.ReflectedW,
         double.IsNaN(st.Swr) ? null : st.Swr, double.IsNaN(st.TemperatureC) ? null : st.TemperatureC,
@@ -103,6 +111,10 @@ sealed class ItalabAdapter : AmpAdapter
     public override Task SetOperate(bool on) { _a.Operate(on); return Task.CompletedTask; }
     public override Task Reset() => _a.ResetAsync();
     public override void FollowKHz(double khz) => _a.FollowFrequency(khz);
+    public override void BandNow(double khz) => _a.BandNow(khz);
+    public override bool OnBand(double khz) => _a.OnBand(khz);
+    public override bool SwitchesBand => _a.Settings.FollowBand;
+    public override bool StandbyConfirmed => _a.Status is { Operate: false, OperateConfirmed: true };
     public override void SetTransmitting(bool tx) => _a.SetTransmitting(tx);
     public override void Dispose() => _a.Dispose();
 }
@@ -142,7 +154,8 @@ sealed class AcomAdapter : AmpAdapter
     volatile bool _tx;
     /// <summary>Anche il PTT del programma conta: niente frequenze nuove all'ACOM mentre si trasmette.</summary>
     public override void SetTransmitting(bool tx) => _tx = tx;
-    public override void FollowKHz(double khz) { if (!_tx) _a.SetRigFrequencyKhz(khz); }
+    public override void FollowKHz(double khz) { if (!_tx) _a.SetRigFrequencyKhz(khz); }   // quella persa qui la rimanda il guardiano (AmpBandGuard)
+    public override bool SwitchesBand => _a.Settings.FollowRigBand && _a.Settings.Family != AcomFamily.Acom2000A;   // il 2000A sente la radiofrequenza
     public override void Dispose() => _a.Dispose();
 }
 
@@ -152,8 +165,9 @@ sealed class GenericAdapter : AmpAdapter
     readonly IDisposable _amp;
     readonly Func<Task> _open, _operate, _standby, _reset;
     readonly Func<double, Task> _band;
+    readonly AmpBandFollow _bands;
+    readonly Func<double, bool>? _onBand;
     readonly bool _follow;
-    string _lastBand = "";
     volatile bool _tx;
 
     public GenericAdapter(Settings s)
@@ -202,9 +216,12 @@ sealed class GenericAdapter : AmpAdapter
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli PowerGenius: " + f);
                 _amp = a; _open = () => a.OpenAsync(); _operate = a.Operate; _standby = a.Standby; _reset = a.ResetFault; _band = a.SetBandKhz;
+                // due ingressi, una banda ciascuno: basta che uno sia su quella giusta; se non dice la banda non si può giudicare
+                _onBand = k => a.Current is { } c && (c.BandA.Length + c.BandB.Length == 0 || YaContest.Core.Model.Band.FromKHz(k)?.Name is { } n && (c.BandA == n || c.BandB == n));
                 break;
             }
         }
+        _bands = new AmpBandFollow(_band, m => Warn("Ampli: " + m));
     }
 
     public override Task StartAsync() => _open();
@@ -213,18 +230,10 @@ sealed class GenericAdapter : AmpAdapter
     /// <summary>Anche il PTT del programma conta come trasmissione (non solo lo stato letto dall'amplificatore).</summary>
     public override void SetTransmitting(bool tx) => _tx = tx;
 
-    public override void FollowKHz(double khz)
-    {
-        if (!_follow || _tx || View.Transmitting) return;
-        var b = YaContest.Core.Model.Band.FromKHz(khz)?.Name ?? "";
-        if (b.Length == 0 || b == _lastBand) return;
-        // la banda si ricorda solo se il comando riesce: se fallisce, al giro dopo si riprova
-        _ = _band(khz).ContinueWith(t =>
-        {
-            if (!t.IsFaulted) { _lastBand = b; return; }
-            if (t.Exception?.InnerException is NotSupportedException) { _lastBand = b; return; }   // PGXL: segue la radio da solo
-            Warn("Ampli: cambio banda non riuscito");
-        });
-    }
+    bool MayChange => _follow && !_tx && !View.Transmitting;
+    public override void FollowKHz(double khz) { if (MayChange) _bands.Go(khz); }
+    public override void BandNow(double khz) { if (MayChange) _bands.Go(khz, again: true); }
+    public override bool SwitchesBand => _follow && _onBand == null;
+    public override bool OnBand(double khz) => _onBand?.Invoke(khz) ?? (base.OnBand(khz) && !_bands.GoingElsewhere(YaContest.Core.Model.Band.FromKHz(khz)?.Name ?? ""));
     public override void Dispose() => _amp.Dispose();
 }

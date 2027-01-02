@@ -608,6 +608,7 @@ public sealed partial class AppServices : IDisposable
                 AmpType = _s.AmpType, Excluded = AmpExcluded, Action = _s.AmpOutOfBand, AutoOperate = _s.AmpAutoOperate, ContestWarn = _s.AmpContestBandWarn,
             }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m)));
             a.Changed += v => { Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0)); try { g.OnStateChanged(); } catch { } };
+            a.RadioOnAir = () => RadioOnAir;
             a.Alert += m => Ui(() => _w.Toast(m));
             a.NoAnswer += () => Ui(() => AmpNoAnswerNotice(a));
             _w.SetAmpStatus(a.View.Compact());

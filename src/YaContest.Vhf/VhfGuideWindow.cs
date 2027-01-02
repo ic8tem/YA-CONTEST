@@ -42,7 +42,8 @@ public sealed class VhfGuideWindow : Window
     /// <summary>Le impostazioni sono cambiate: la finestra del modulo le rilegge.</summary>
     public bool Changed { get; private set; }
 
-    public VhfGuideWindow(VhfSettings s, VhfGuideHost host)
+    /// <param name="at">Pagina da cui partire; null = da dov'era rimasta.</param>
+    public VhfGuideWindow(VhfSettings s, VhfGuideHost host, VhfGuidePage? at = null)
     {
         _s = s; _h = host; _g = new VhfGuide(s); _p = s.Guide;
         Title = "Procedura guidata del modulo VHF"; Width = 860; Height = 620; MinWidth = 700; MinHeight = 440;
@@ -84,7 +85,7 @@ public sealed class VhfGuideWindow : Window
         DockPanel.SetDock(bar, Dock.Bottom); DockPanel.SetDock(side, Dock.Left);
         Content = new DockPanel { Children = { bar, side, page } };
 
-        List(); Go(VhfGuide.Resume(_p, _pages));
+        List(); Go(at is { } p && _pages.Contains(p) ? p : VhfGuide.Resume(_p, _pages));
         Opened += (_, _) =>
         {
             if (Screens.ScreenFromWindow(this) is { } scr)   // schermi piccoli: la finestra sta tutta nell'area di lavoro

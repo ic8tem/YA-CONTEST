@@ -39,10 +39,10 @@ public sealed partial class MainWindow
     bool GuideAtStart(Action station)
     {
         bool file = SetupGuide.OpenedWithFile(Environment.GetCommandLineArgs().Skip(1)), running = ContestRunningNow();
-        bool guide = SetupGuide.ShowAtStart(_s.Guide, _s.GuideOn, file, running), bands = StationBands.AskAtStart(_s.StationBandsOn, SavedBands, file, running);
-        if (!guide && !bands) return false;
+        bool guide = SetupGuide.ShowAtStart(_s.Guide, _s.GuideOn, file, running), news = !guide && SetupGuide.ShowNews(_s.Guide, file, running), bands = StationBands.AskAtStart(_s.StationBandsOn, SavedBands, file, running);
+        if (!guide && !news && !bands) return false;
         _guideWaiting = true;
-        Action next = guide ? OpenGuide : () => { GuideEnded(); station(); };
+        Action next = guide ? OpenGuide : news ? () => OpenGuide(true, station) : () => { GuideEnded(); station(); };
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
         t.Tick += (_, _) => { if (_bandsOpen || _holds > 0 || DialogOpen) return; t.Stop(); if (bands && SavedBands == null) OpenStationBands(true, next); else next(); };
         t.Start();
@@ -57,14 +57,19 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Aiuto › Verifica guidata delle impostazioni.</summary>
-    void OpenGuide()
+    void OpenGuide() => OpenGuide(false, null);
+
+    /// <summary>La guida intera, o quella breve con le sole opzioni nuove: da sola si apre una volta, poi sta in Aiuto › Opzioni nuove di questa versione.</summary>
+    void OpenGuide(bool news, Action? then)
     {
         if (_guide != null) { _guide.Activate(); return; }
-        _guide = new SetupGuideWindow(this, _s);
+        if (news) { _s.Guide.NewsSeen(); _s.Save(); }
+        _guide = new SetupGuideWindow(this, _s, news);
         _ = _guide.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
             GuideEnded();
             _call.Focus();
+            then?.Invoke();
         }));
     }
 
@@ -84,6 +89,19 @@ public sealed partial class MainWindow
     /// <summary>Dopo «Stazione» e «Macro» aperte dalla guida: come dal menu Impostazioni.</summary>
     internal void GuideStationSaved() => HeaderChanged();
     internal void GuideMacrosSaved() => RefreshRadio();
+    /// <summary>Dopo ogni voce cambiata nella guida: band map, tasto ESM e rotori si ridisegnano; il resto legge le impostazioni quando serve.</summary>
+    internal void GuideOptionsChanged() { SpotsPanel.Render(CurrentBand); Services?.BandmapFiltersChanged(); Services?.RotorSetupChanged(); ShowEsm(); }
+    /// <summary>Il contest aperto è solo da 50 MHz in su.</summary>
+    internal bool VhfContest => _session is { Def: { IsStationLog: false, Bands.Count: > 0 } d } && d.Bands.All(StationBands.IsVhf);
+
+    MenuItem NewsToggleItem()
+    {
+        string Label() => $"Opzioni nuove dopo un aggiornamento: {(_s.Guide.NewsOn ? "sì" : "no")} — cambia";
+        var it = new MenuItem { Header = Label() };
+        it.Click += (_, _) => { _s.Guide.NewsOn = !_s.Guide.NewsOn; _s.Save(); it.Header = Label(); };
+        it.AttachedToVisualTree += (_, _) => it.Header = Label();
+        return it;
+    }
 
     MenuItem GuideToggleItem()
     {

@@ -444,7 +444,7 @@ public sealed partial class MainWindow : Window
             Item("Stazione…", () => _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged))),
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             LanguageMenu(),
-            GuideToggleItem(),
+            GuideToggleItem(), NewsToggleItem(),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             StationBandsToggleItem(),
             VhfModuleToggleItem(),
@@ -470,6 +470,7 @@ public sealed partial class MainWindow : Window
             Item("Manuale in PDF (da stampare)", OpenManualPdf),
             Item("Tasti rapidi", () => _ = new HelpDialog().ShowDialog(this), G(Key.H, KeyModifiers.Alt)),
             Item("Verifica guidata delle impostazioni…", OpenGuide),
+            Item("Opzioni nuove di questa versione…", () => OpenGuide(true, null)),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             new Separator(),
             Item("Regolamenti cambiati…", () => _ = new RulesChangedDialog().ShowDialog(this)),
@@ -970,7 +971,7 @@ public sealed partial class MainWindow : Window
         var groups = ContestModes().Select(m => m is Mode.CW ? "CW" : m is Mode.SSB or Mode.FM or Mode.AM ? "SSB" : m is Mode.RTTY or Mode.PSK ? "RTTY" : "").Where(g => g.Length > 0).Distinct().ToList();
         if (groups.Count == 0) return;   // solo FT8 e simili: i messaggi li manda l'altro programma
         string Rst(Mode m) => m is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
-        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
+        var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), _s.EsmAskMissing && IsLocatorContest(s.Def), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
         await w.ShowDialog(this);
         GuideMacrosSaved();
         if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1).ShowDialog<bool>(this); GuideMacrosSaved(); }

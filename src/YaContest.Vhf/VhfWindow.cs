@@ -163,6 +163,7 @@ public sealed partial class VhfWindow : Window
         _link.Notice += m => Dispatcher.UIThread.Post(() => ShowNote("⚠ YA-CONTEST: " + m, 20));
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         _link.Quit += () => Dispatcher.UIThread.Post(() => { if (Program.Auto) Close(); });
+        _link.GuideAsked += p => Dispatcher.UIThread.Post(() => GuideFromMain(p));
         RestartAirScout();
         RenderWindows();
         _timer.Tick += (_, _) => OnTick();

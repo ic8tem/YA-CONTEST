@@ -16,6 +16,7 @@ public partial class MainWindow
     /// <summary>Alt+V: nel rapporto ricevuto (con Maiusc in quello inviato) con la seconda cifra selezionata, «2» fa 52.</summary>
     void EditRst(bool sent)
     {
+        LeaveLine();
         int i = _session == null ? -1 : _session.Engine.FieldsFor(CallText, _exch.Select(t => t.Text ?? "").ToArray()).ToList().FindIndex(f => f.Kind == "rst");
         var box = sent ? _sentRstBox : i >= 0 && i < _exch.Count ? _exch[i] : null;
         if (box == null) { Toast("In questo contest non si riceve il rapporto"); return; }
@@ -32,6 +33,7 @@ public partial class MainWindow
     {
         var back = _rstBack; _rstBack = null;
         if (back is not { } b || b.Rst != tb) return false;
+        if (b.From == _call && _s.FreeEntry) { StayInLine(); return true; }
         b.From.Focus();
         b.From.SelectionStart = b.From.SelectionEnd = b.From.CaretIndex = Math.Min(b.Caret, (b.From.Text ?? "").Length);
         return true;

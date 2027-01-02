@@ -28,14 +28,14 @@ public partial class MainWindow
     void SendThenLog(Func<TxAttempt?> send, bool force = false, Action? logged = null, bool called = false)
     {
         if (_txWait || _session is not { } s) return;
-        var call = EntryCall; var q = Candidate(); var line = LineNow();   // com'è adesso: mentre si aspetta si può già scrivere il prossimo
+        var call = EntryCall; var q = Candidate(); var line = LineNow(); var todo = _taken;   // com'è adesso: mentre si aspetta si può già scrivere il prossimo
         TxAttempt? tx;
         _txClosing = true;
         try { tx = send(); } finally { _txClosing = false; }
         void Log()
         {
-            var ahead = EntryLine.TypedAhead(line, LineNow());
-            LogNow(q, keep: ahead == null, waiting: EntryLine.TakesWaiting(ahead, called));
+            var ahead = EntryLine.TypedAhead(line, LineNow())?.TrimStart();   // con la scrittura libera fra i due nominativi c'è uno spazio
+            LogNow(q, keep: ahead == null, waiting: EntryLine.TakesWaiting(ahead, called), taken: todo);
             if (ahead != null) logged?.Invoke();
             if (ahead is { Length: > 0 })
             {

@@ -191,6 +191,18 @@ public class FreeLineTests
     [Fact]
     public void Sweepstakes_due_numeri_e_due_sigle() => Assert.Equal("call=K1ABC serial=123 text=A number=74 section=CT", R("K1ABC 123 A 74 CT", Ctx("ARRLSSSSB")));
 
+    /// <summary>Lo spazio messo in fondo dopo Invio non è un'altra stazione: il numero del master e l'avviso già dato valgono ancora.</summary>
+    [Theory]
+    [InlineData("IC8FAX")] [InlineData("IC8FAX ")] [InlineData("IC8FAX 014")] [InlineData("IC8FAX JN7")] [InlineData("014 IC8FAX ")]
+    public void Il_nominativo_della_riga_e_sempre_lo_stesso(string line)
+    {
+        var c = Ctx("ROMAGNAVHF");
+        Assert.Equal("IC8FAX", FreeLine.CallOf(line, FreeLine.IsLine(line, c) ? FreeLine.Parse(line, c) : null));
+    }
+
+    [Fact]
+    public void Riga_vuota_nessun_nominativo() { Assert.Equal("", FreeLine.CallOf(null, null)); Assert.Equal("", FreeLine.CallOf(" ", null)); }
+
     /// <summary>In tutti i contest: niente eccezioni, e niente che sparisca dalla riga.</summary>
     [Fact]
     public void Tutti_i_contest_nessun_pezzo_sparisce()

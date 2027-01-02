@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using YaContest.Core.Contest;
+using YaContest.Core.Model;
 
 namespace YaContest.App;
 
@@ -14,6 +15,9 @@ public partial class MainWindow
     const int TodoShown = 6;
     readonly WrapPanel _todoBar = new() { IsVisible = false };
     List<UnfinishedQso>? _todoDrawn;
+    UnfinishedQso? _taken;      // ripreso con un clic e ancora nei campi
+    readonly Dictionary<long, List<UnfinishedQso>> _todoGone = new();   // tolti registrando quel QSO: annullando tornano
+    ContestSession? _todoGoneOf;
 
     /// <summary>Alt+A qui mette fra i QSO da finire invece che fra i nominativi in attesa.</summary>
     bool TodoInstead => _s.UnfinishedList && _session is { Def.IsStationLog: false } && EntryCall.Length >= 3
@@ -24,14 +28,14 @@ public partial class MainWindow
         if (_session is not { } s || Refused() || _txWait) return;
         var q = Candidate();
         var fields = s.Engine.FieldsFor(q.Call, q.RcvdExch);
-        var u = new UnfinishedQso { TimeUtc = q.TimeUtc, Call = q.Call, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, SentRst = q.SentRst, Note = _pendingNote, Azimuth = Services?.AntennaAz };
+        var u = new UnfinishedQso { TimeUtc = q.TimeUtc, Call = q.Call, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, SentRst = q.SentRst, Note = _pendingNote, Rest = string.Join(" ", Line()?.Unknown.Select(p => p.Text) ?? Array.Empty<string>()), Azimuth = Services?.AntennaAz };
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (q.Exch(i).Length == 0) continue;
             u.Got[fields[i].Id] = q.Exch(i);
             if (IsProposed(_exch[i])) u.Proposed.Add(fields[i].Id);
         }
-        if (!SaveTodo(UnfinishedQsos.Add(s.Unfinished, u))) return;
+        if (!SaveTodo(UnfinishedQsos.Add(s.Unfinished.Except(UnfinishedQsos.Done(s.Unfinished, u.Call, u.Band, _taken)), u))) return;
         ClearForNewStation();   // il progressivo resta per il prossimo
         _call.Text = ""; _call.Focus();
         Toast($"{u.Call} fra i QSO da finire: il numero resta libero, se richiama ne avrà uno nuovo");
@@ -46,9 +50,17 @@ public partial class MainWindow
     }
 
     /// <summary>Registrato il QSO con quella stazione su quella banda, non è più da finire.</summary>
-    void TodoDone(string call, string band)
+    void TodoDone(Qso q, UnfinishedQso? taken)
     {
-        if (_session is { } s && s.Unfinished.Any(u => u.Is(call, band))) SaveTodo(UnfinishedQsos.Remove(s.Unfinished, call, band));
+        if (_session is not { } s || UnfinishedQsos.Done(s.Unfinished, q.Call, q.Band, taken) is not { Count: > 0 } gone || !SaveTodo(s.Unfinished.Except(gone).ToList())) return;
+        if (_todoGoneOf != s) { _todoGone.Clear(); _todoGoneOf = s; }
+        _todoGone[q.Id] = gone;
+    }
+
+    /// <summary>Annullata la registrazione di quel QSO: torna da finire coi pezzi di allora.</summary>
+    void TodoBack(long id)
+    {
+        if (_session is { } s && _todoGoneOf == s && _todoGone.Remove(id, out var gone)) SaveTodo(UnfinishedQsos.Back(s.Unfinished, gone));
     }
 
     /// <summary>Clic: frequenza e modo di allora, nominativo e pezzi nei campi. Resta nell'elenco finché non si registra.</summary>
@@ -59,7 +71,8 @@ public partial class MainWindow
         ClearForNewStation(); _call.Text = "";
         Services?.QsyTyped(u.FreqKHz);
         if (u.Mode != _mode) ChangeMode(u.Mode);
-        _call.Text = u.Call;
+        _autoRotTimer?.Stop(); _taken = u;
+        _call.Text = _s.FreeEntry && u.Rest.Length > 0 ? u.Call + " " + u.Rest : u.Call;
         var fields = _session.Engine.FieldsFor(u.Call, _exch.Select(t => t.Text ?? "").ToArray());
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
@@ -68,7 +81,15 @@ public partial class MainWindow
         }
         if (u.SentRst.Length > 0) _sentRstBox.Text = u.SentRst;
         _pendingNote = u.Note;
-        _call.Focus(); _call.CaretIndex = u.Call.Length;
+        if (_s.FreeEntry) StayInLine();
+        else
+        {
+            _call.Focus(); _call.CaretIndex = u.Call.Length;
+            int li = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
+            var (loc, note) = u.RestInFields(li >= 0 && li < _exch.Count && string.IsNullOrEmpty(_exch[li].Text));
+            if (loc.Length > 0) _exch[li].Text = loc;
+            _pendingNote = note;
+        }
         if (u.Azimuth is int az && Services?.AntennaAz is int now && Math.Abs(YaContest.Radio.Rotators.RotorPlanner.AngDiff(az, now)) > 5) Toast($"{u.Call}: l'antenna era a {az}°, ora è a {now}° (tasto destro sull'elenco per girarla)");
     }
 

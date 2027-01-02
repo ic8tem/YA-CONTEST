@@ -41,7 +41,7 @@ public partial class MainWindow
         return m == "loc" && MacroGroup() != "SSB" && string.IsNullOrWhiteSpace(Macro(EsmFlow.LocKey)) ? "" : m;
     }
 
-    int NrKey => MacroActions.KeyWith("NR?", 9, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k));
+    int NrKey => EsmFlow.NrKeyOf(k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k), MacroGroup() == "SSB");
 
     EsmState EsmNow(bool dupe, bool force = false)
     {
@@ -64,7 +64,7 @@ public partial class MainWindow
     {
         foreach (var t in _exch) t.Text = "";
         _autoZone.Clear(); _exchFor.Clear();
-        _esmCall = ""; _pendingNote = ""; _warnedSig = ""; _lineCall = _lineSeen = "";
+        _esmCall = ""; _pendingNote = ""; _warnedSig = ""; _lineCall = _lineSeen = ""; _taken = null;
         _sentRstBox.Text = SentRstDefault;
         PrefillRst();
     }

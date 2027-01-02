@@ -2,6 +2,7 @@
 // Panadapter: split dal tasto destro (la radio trasmette sulla frequenza cliccata e resta in ricezione dov'è),
 // spot del cluster e frequenze annunciate nella chat ON4KST (dal modulo VHF) da mostrare sopra lo spettro.
 using System.Text.Json;
+using YaContest.Core.Contest;
 using YaContest.Core.Model;
 using YaContest.Radio;
 
@@ -44,7 +45,7 @@ public sealed partial class AppServices
         {
             _kstSpots.RemoveAll(x => x.Call == s.Call && Band.FromKHz(x.FreqKHz)?.Name == band);
             _kstSpots.Add(s);
-            _kstSpots.RemoveAll(x => (DateTime.UtcNow - x.TimeUtc).TotalMinutes > 60);
+            _kstSpots.RemoveAll(x => (DateTime.UtcNow - x.TimeUtc).TotalMinutes > SpotAge.Max);
             while (_kstSpots.Count > 300) _kstSpots.RemoveAt(0);
         }
         // anche la stazione già collegata che annuncia un'altra frequenza si sposta sulla band map
@@ -55,7 +56,7 @@ public sealed partial class AppServices
 
     /// <summary>
     /// Spot da mostrare sul panadapter fra <paramref name="loKHz"/> e <paramref name="hiKHz"/> (frequenze vere): cluster
-    /// (ultimi 30 minuti, modi del contest) e chat ON4KST, con lo stato rispetto al log (doppio / molt. / nuovo).
+    /// (non scaduti, modi del contest) e chat ON4KST, con lo stato rispetto al log (doppio / molt. / nuovo).
     /// </summary>
     public List<PanSpot> PanadapterSpots(double loKHz, double hiKHz)
     {
@@ -63,13 +64,14 @@ public sealed partial class AppServices
         var res = new List<PanSpot>();
         var visible = SpotVisibility();   // gli stessi filtri della band map
         var cluster = new List<SpotItem>();
-        foreach (var s in WithWorked(_w.SpotsPanel.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.Time).TotalMinutes < 30 && SpotAllowed(x)), f => f >= loKHz && f <= hiKHz))
+        var keep = SpotAge.Keep(SpotSource.Kst, _s.SpotMinutesPeople, _s.SpotMinutesAuto);   // la stessa età della band map
+        foreach (var s in WithWorked(_w.SpotsPanel.Spots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && SpotFresh(x, now) && SpotAllowed(x)), f => f >= loKHz && f <= hiKHz))
         {
             cluster.Add(s);
             var st = SpotStatus(s, out _, out var pts);
             if (visible(s, st, pts)) res.Add(new PanSpot(s, st, false, s.Comment));
         }
-        foreach (var k in KstSpots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && (now - x.TimeUtc).TotalMinutes < 30))
+        foreach (var k in KstSpots.Where(x => x.FreqKHz >= loKHz && x.FreqKHz <= hiKHz && now - x.TimeUtc < keep))
         {
             if (cluster.Any(r => string.Equals(r.Call, k.Call, StringComparison.OrdinalIgnoreCase) && Math.Abs(r.FreqKHz - k.FreqKHz) < 1)) continue;   // già spottato dal cluster
             var si = KstSpotItem(k);

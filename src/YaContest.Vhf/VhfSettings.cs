@@ -54,8 +54,18 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     // sked
     /// <summary>Al clic su «Vai» il principale gira anche il rotore verso la stazione (se un rotore è configurato).</summary>
     public bool SkedRotate { get; set; } = true;
-    /// <summary>Suono di sistema agli avvisi (un minuto prima e all'ora).</summary>
+    /// <summary>Suono di sistema agli avvisi degli sked.</summary>
     public bool SkedSound { get; set; } = true;
+    /// <summary>Avviso a video degli sked, che resta finché non si risponde.</summary>
+    public bool SkedAlert { get; set; } = true;
+    /// <summary>Primo avviso tanti minuti prima (il secondo è sempre all'ora).</summary>
+    public int SkedLeadMinutes { get; set; } = 3;
+    /// <summary>Avviso a video, senza suono, dei messaggi scritti a me e della chat caduta.</summary>
+    public bool KstAlert { get; set; } = true;
+    /// <summary>Gli stessi avvisi anche nella finestra principale di YA-CONTEST.</summary>
+    public bool MainAlerts { get; set; } = true;
+    /// <summary>In contest, un messaggio con rapporto e numero (o locatore) chiede un secondo Invio.</summary>
+    public bool KstExchangeCheck { get; set; } = true;
 
     // strumenti VHF (linguette Tropo, Nel fascio, Multibanda, MS/EME)
     /// <summary>Larghezza del fascio a −3 dB per banda (gradi).</summary>

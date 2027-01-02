@@ -239,6 +239,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(ReadOnlyBanner());
         root.Children.Add(NetBar());
         root.Children.Add(BackupBar());
+        root.Children.Add(VhfAlertBar());
         root.Children.Add(LogVersionBar());
 
         // striscia radio

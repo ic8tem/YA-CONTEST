@@ -1,0 +1,95 @@
+// YA-CONTEST — GPL-3.0-or-later
+// Striscia gialla con gli avvisi del modulo VHF, uguale nei due programmi: sked vicini (Vai, Aspetta, chiudi), messaggi scritti a me
+// nella chat ON4KST (Rispondi), chat caduta. Resta finché non si risponde, non toglie la tastiera e non copre niente (il resto si
+// sposta). Dalla tastiera, sulla prima riga: Alt+V (Vai / Rispondi), Alt+P (Aspetta), Alt+X (chiudi).
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using YaContest.Core.Net;
+
+namespace YaContest.Panadapter;
+
+public sealed class AlertStrip : Border
+{
+    List<VhfLinkAlert> _items = new();
+    readonly StackPanel _rows = new() { Spacing = 2 };
+    readonly List<TextBlock> _texts = new();
+
+    /// <summary>«Vai» su uno sked o «Rispondi» a un messaggio: la riga resta finché il comando non è riuscito.</summary>
+    public event Action<VhfLinkAlert>? Go;
+    public event Action<VhfLinkAlert, int>? Wait;
+    public event Action<VhfLinkAlert>? Closed;
+
+    public AlertStrip()
+    {
+        // tema chiaro qui dentro: sul giallo le scritte chiare dei pulsanti non si leggono
+        Child = new ThemeVariantScope { RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light, Child = new ScrollViewer { Content = _rows, MaxHeight = 130, Margin = new Thickness(12, 4) } };
+        Background = new SolidColorBrush(Color.Parse("#FFC107"));
+        IsVisible = false;
+        DockPanel.SetDock(this, Dock.Top);
+    }
+
+    /// <summary>Elenco degli avvisi aperti (vuoto = striscia nascosta).</summary>
+    public void Show(IEnumerable<VhfLinkAlert> items)
+    {
+        _items = items.Take(VhfLinkAlerts.Max).ToList();
+        _rows.Children.Clear(); _texts.Clear();
+        foreach (var a in _items) AddRow(a, a == _items[0]);
+        IsVisible = _items.Count > 0;
+        Refresh();
+    }
+
+    void AddRow(VhfLinkAlert a, bool first)
+    {
+        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(12, 0, 0, 0) };
+        void B(string text, Action act, string tip)
+        {
+            var b = new Button { Content = text, FontSize = 12, Padding = new Thickness(10, 2), Focusable = false };
+            ToolTip.SetTip(b, tip); b.Click += (_, _) => act(); btns.Children.Add(b);
+        }
+        if (a.Kind == VhfLinkAlert.Sked)
+        {
+            B(first ? "Vai (Alt+V)" : "Vai", () => Go?.Invoke(a), a.Rotate ? "QSY, modo, nominativo e locatore nei campi, rotore" : "QSY, modo, nominativo e locatore nei campi");
+            foreach (var m in VhfAlerts.WaitMinutes)
+                B(m == VhfAlerts.WaitMinutes[0] ? $"Aspetta {m} min" : first && m == VhfAlerts.KeyWait ? $"{m} min (Alt+P)" : $"{m} min", () => Wait?.Invoke(a, m), "Toglie l'avviso e lo ripete dopo questi minuti");
+        }
+        else if (a.Kind == VhfLinkAlert.Message) B(first ? "Rispondi (Alt+V)" : "Rispondi", () => Go?.Invoke(a), "Apre la risposta nel modulo VHF, senza mandarla");
+        B(first ? "✕ (Alt+X)" : "✕", () => Closed?.Invoke(a), a.Kind == VhfLinkAlert.Sked ? "Chiude questo avviso: quello all'ora dello sked arriva lo stesso" : "Chiude l'avviso");
+        var t = new TextBlock { Foreground = Brushes.Black, FontSize = 13, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+        // un messaggio si apre anche con un clic sulla riga
+        if (a.Kind == VhfLinkAlert.Message) { t.Background = Brushes.Transparent; t.Cursor = new Cursor(StandardCursorType.Hand); t.PointerPressed += (_, _) => Go?.Invoke(a); }
+        _texts.Add(t);
+        var row = new DockPanel();
+        DockPanel.SetDock(btns, Dock.Right); row.Children.Add(btns); row.Children.Add(t);
+        _rows.Children.Add(row);
+    }
+
+    readonly List<string> _lines = new();
+
+    /// <summary>Ogni secondo: i minuti che mancano.</summary>
+    public void Refresh()
+    {
+        while (_lines.Count < _texts.Count) _lines.Add("");
+        for (int i = 0; i < _texts.Count; i++)
+        {
+            var line = _items[i].Line(DateTime.UtcNow);
+            if (_texts[i].Text?.Length > 0 && _lines[i] == line) continue;   // il testo mostrato può essere tradotto: si confronta l'originale
+            _lines[i] = line; _texts[i].Text = line;
+        }
+    }
+
+    /// <summary>La riga va via subito, prima che arrivi l'elenco nuovo.</summary>
+    public void Drop(VhfLinkAlert a) => Show(_items.Where(x => x.Id != a.Id).ToList());
+
+    /// <summary>Alt+V, Alt+P e Alt+X, solo con un avviso a video.</summary>
+    public bool HandleKey(KeyEventArgs e)
+    {
+        if (e.KeyModifiers != KeyModifiers.Alt || _items.FirstOrDefault() is not { } a) return false;
+        if (e.Key == Key.V && a.Kind != VhfLinkAlert.ChatLost) { Go?.Invoke(a); return true; }
+        if (e.Key == Key.X) { Closed?.Invoke(a); return true; }
+        if (e.Key == Key.P && a.Kind == VhfLinkAlert.Sked) { Wait?.Invoke(a, VhfAlerts.KeyWait); return true; }
+        return false;
+    }
+}

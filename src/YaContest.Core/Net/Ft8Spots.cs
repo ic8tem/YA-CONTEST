@@ -23,6 +23,7 @@ public static class Ft8Spots
     public static string ModeIn(string comment) => Word.Match(comment ?? "") is { Success: true } m ? m.Value.EndsWith('4') ? "FT4" : "FT8" : "";
 
     public static bool FrequencySaysFt8(double khz) => In(Ft8Dials, khz);
+    public static bool FrequencySaysFt4(double khz) => In(Ft4Dials, khz);
 
     public static bool Is(double khz, string mode, string comment)
     {

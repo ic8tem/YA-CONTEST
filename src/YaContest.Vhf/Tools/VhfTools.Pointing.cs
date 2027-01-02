@@ -218,7 +218,7 @@ public sealed partial class VhfTools
             if (YaContest.Core.Model.Band.FromKHz(sp.FreqKHz)?.Name == band)
                 Put(sp.Call, LocOk(sp.Loc) ? sp.Loc : _data.Loaded ? _data.Lookup(sp.Call).Best ?? "" : "", PointingAdvisor.SpotWeight((now - sp.TimeUtc).TotalMinutes));
         foreach (var k in _sked.Book.Items)
-            if (k.Open && k.Band == band && (k.TimeUtc - now).TotalMinutes is > -3 and < 10) Put(k.Call, k.Locator, PointingAdvisor.SkedWeight);
+            if (k.Open && k.Band == band && (k.TimeUtc - now).TotalMinutes is > -3 and < 10) Put(k.Call, k.Locator, PointingAdvisor.SkedWeight * (k.Invite ? 0.25 : 1));   // un mio invito senza risposta pesa meno
         var l = best.Values.ToList();
         if (!_s.BeamUseDb || !_data.Loaded) return l;
         var all = _data.All;

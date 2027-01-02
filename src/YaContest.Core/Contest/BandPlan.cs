@@ -49,9 +49,35 @@ public static class BandPlan
         return m;
     }
 
+    // ------------------------------------------------------------------ da 50 MHz in su
+
+    /// <summary>Segmenti dei beacon (kHz, frequenza vera).</summary>
+    static readonly (double Lo, double Hi)[] BeaconSegments = { (144400, 144500), (432400, 432490), (1296800, 1296994) };
+    public static bool InBeaconSegment(double khz) => BeaconSegments.Any(b => khz >= b.Lo && khz <= b.Hi);
+
+    /// <summary>Un beacon, per il nominativo (/B, /BCN) o perché sta nel loro segmento: si ascolta, non si lavora.</summary>
+    public static bool IsBeacon(string call, double khz) =>
+        InBeaconSegment(khz) || call.EndsWith("/B", StringComparison.OrdinalIgnoreCase) || call.EndsWith("/BCN", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Bande col confine scelto dall'utente: la parte in banda stretta, dove finisce il CW e comincia la SSB, e dove finisce
+    /// (da lì APRS, FM e ripetitori).</summary>
+    static readonly Dictionary<string, (double From, double Phone, double To)> Narrow = new()
+    {
+        ["2"] = (144000, 144150, 144794), ["70cm"] = (432000, 432150, 432500), ["23cm"] = (1296000, 1296150, 1296994),
+    };
+
+    /// <summary>Modo da mettere a una frequenza da 50 MHz in su di cui non si sa il modo; null = non si tocca.</summary>
+    static Mode? VhfMode(double khz, IReadOnlyCollection<Mode>? contest)
+    {
+        if (contest is { Count: 1 }) return contest.First();   // Marconi: CW ovunque
+        if (Ft8Spots.FrequencySaysFt8(khz) || Ft8Spots.FrequencySaysFt4(khz) || InBeaconSegment(khz)) return null;
+        if (Band.FromKHz(khz) is not { } b || !Narrow.TryGetValue(b.Name, out var n) || khz < n.From || khz >= n.To) return null;
+        return khz < n.Phone ? Mode.CW : Mode.SSB;
+    }
+
     /// <summary>
     /// Modo in cui mettere la radio andando su uno spot, null = resta com'è: il modo dichiarato dallo spot ("CW", "PH", "RTTY"…; ""
-    /// se non lo dice) o, in HF, quello del tratto di banda se è chiaro. Mai un modo che il contest non prevede
+    /// se non lo dice) o quello del tratto di banda se è chiaro (da 50 MHz in su: <see cref="VhfMode"/>). Mai un modo che il contest non prevede
     /// (<paramref name="contest"/> null = nessun contest aperto).
     /// </summary>
     public static Mode? RadioMode(string declared, double khz, IReadOnlyCollection<Mode>? contest, Mode current)
@@ -59,7 +85,8 @@ public static class BandPlan
         bool Has(Mode m) => contest == null || contest.Contains(m);
         if (declared.Length == 0)
         {
-            if (khz >= 50000 || Ft8Spots.FrequencySaysFt8(khz)) return null;
+            if (khz >= 50000) return VhfMode(khz, contest) is { } v && v != current && Has(v) ? v : null;
+            if (Ft8Spots.FrequencySaysFt8(khz)) return null;
             declared = ModeAt(khz, contest == null || Has(Mode.RTTY) || Has(Mode.PSK) || Has(Mode.DIGI));
         }
         Mode[] want = declared switch

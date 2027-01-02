@@ -133,5 +133,18 @@ public static class Scatter
 
     /// <summary>Testo pronto per la chat (l'operatore lo rilegge e lo invia: nulla parte da solo).</summary>
     public static string KstText(ScatterWindow w, string band) =>
-        $"AS {w.StartUtc:HH:mm}z {w.Seconds}s {w.Plane.Label} FL{w.AltM / 0.3048 / 100:000} {band}";
+        $"AS {w.StartUtc:HH:mm}z {w.Seconds}s {w.Plane.Label} FL{w.AltM / 0.3048 / 100:000} {BandMHz(band)}";
+
+    /// <summary>La stessa cosa con i dati di AirScout.</summary>
+    public static string KstText(AsPlane p, string band, DateTime now) =>
+        $"AS {(p.Minutes > 0 ? now.AddMinutes(p.Minutes) : now):HH:mm}z {p.Flight} pot {p.Potential} {BandMHz(band)}";
+
+    /// <summary>L'aereo migliore di AirScout: il potenziale più alto, poi il più vicino nel tempo. Null se nessuno serve.</summary>
+    public static AsPlane? Best(AsNearest? n) => n?.Planes.Where(p => p.Potential > 0).OrderByDescending(p => p.Potential).ThenBy(p => p.Minutes).FirstOrDefault();
+
+    /// <summary>La banda come la si scrive in chat: 144, non «2».</summary>
+    public static string BandMHz(string band) => band switch
+    {
+        "6" => "50", "4" => "70", "2" => "144", "70cm" => "432", "23cm" => "1296", "13cm" => "2320", "9cm" => "3400", "6cm" => "5760", "3cm" => "10368", _ => band,
+    };
 }

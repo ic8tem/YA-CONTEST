@@ -109,4 +109,37 @@ public class BandPlanTests
         Assert.Equal(Mode.CW, BandPlan.RadioMode("", 1839, CwSsb, Mode.SSB));
         Assert.Null(BandPlan.RadioMode("", 1839, Mixed, Mode.SSB));      // CW o RTTY: non si tocca
     }
+
+    [Theory]   // confine dell'utente: 144,150, 432,150 e 1296,150
+    [InlineData(144050, "CW")] [InlineData(144149.9, "CW")] [InlineData(144150, "SSB")] [InlineData(144287, "SSB")] [InlineData(144390, "SSB")]
+    [InlineData(432100, "CW")] [InlineData(432150, "SSB")] [InlineData(432300, "SSB")] [InlineData(1296149, "CW")] [InlineData(1296200, "SSB")]
+    [InlineData(144174.5, null)]    // FT8
+    [InlineData(144170.5, null)]    // FT4
+    [InlineData(144430, null)] [InlineData(432450, null)] [InlineData(1296850, null)]   // beacon
+    [InlineData(144800, null)] [InlineData(145500, null)] [InlineData(433500, null)] [InlineData(1297500, null)] [InlineData(431900, null)]   // APRS, FM, ripetitori
+    [InlineData(50120, null)] [InlineData(70200, null)] [InlineData(2320200, null)] [InlineData(10368100, null)]
+    public void Vhf_ModoDallaFrequenza(double khz, string? mode)
+    {
+        Mode? m = mode == null ? null : Enum.Parse<Mode>(mode);
+        foreach (var cur in new[] { Mode.CW, Mode.SSB, Mode.FM })
+            Assert.Equal(m == cur ? null : m, BandPlan.RadioMode("", khz, new[] { Mode.CW, Mode.SSB, Mode.FM }, cur));
+    }
+
+    [Fact]
+    public void Vhf_ModoDichiarato_e_ContestDiUnSoloModo()
+    {
+        Assert.Equal(Mode.SSB, BandPlan.RadioMode("PH", 144145, CwSsb, Mode.CW));          // sked SSB sotto il confine: resta SSB
+        Assert.Equal(Mode.CW, BandPlan.RadioMode("CW", 144310, CwSsb, Mode.SSB));
+        var marconi = new[] { Mode.CW };
+        foreach (var khz in new[] { 144050.0, 144287, 144390, 432300, 50120, 10368100 }) Assert.Equal(Mode.CW, BandPlan.RadioMode("", khz, marconi, Mode.SSB));
+        Assert.Null(BandPlan.RadioMode("", 144287, marconi, Mode.CW));
+        Assert.Null(BandPlan.RadioMode("", 144050, new[] { Mode.SSB, Mode.FM }, Mode.SSB));   // il CW non è ammesso
+    }
+
+    [Fact]
+    public void Beacon_PerNominativoOSegmento()
+    {
+        Assert.True(BandPlan.IsBeacon("IQ8XX/B", 144250)); Assert.True(BandPlan.IsBeacon("ik0abc/bcn", 50050));
+        Assert.True(BandPlan.IsBeacon("I0ABC", 144415)); Assert.False(BandPlan.IsBeacon("I0ABC", 144399)); Assert.False(BandPlan.IsBeacon("I0ABC/P", 432200));
+    }
 }

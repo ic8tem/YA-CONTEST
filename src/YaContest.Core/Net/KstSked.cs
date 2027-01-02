@@ -1,7 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Sked dalla chat ON4KST: riconoscimento prudente delle proposte ("sked 144.360 at 2130", "QRV 432.200 in 5 min",
 // "1296.200 20:45z", "ok 144.370 cw 21.30") nei messaggi fra me e un'altra stazione, ed elenco degli sked con stato,
-// avvisi (un minuto prima e all'ora) e salvataggio. Tutto puro: niente rete né interfaccia.
+// avvisi (qualche minuto prima e all'ora, che restano finché non si risponde) e salvataggio. Tutto puro: niente rete né interfaccia.
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -31,7 +31,25 @@ public sealed class Sked
     public bool AlertedBefore { get; set; }
     public bool AlertedAt { get; set; }
     public DateTime UpdatedUtc { get; set; }
+    /// <summary>L'ultima proposta l'ho scritta io.</summary>
+    public bool FromMe { get; set; }
+    /// <summary>L'avviso è a video e aspetta una risposta («Vai», «Aspetta» o chiudi): fino ad allora lo sked non scade.</summary>
+    public bool Alerting { get; set; }
+    /// <summary>«Aspetta»: si riavvisa a quest'ora; fino ad allora silenzio, anche all'ora dello sked.</summary>
+    public DateTime? RemindUtc { get; set; }
+    /// <summary>Rimandato fin qui, o qui ci si è andati: la scadenza si conta da questa, se viene dopo l'ora fissata.</summary>
+    public DateTime? HeldUtc { get; set; }
+    /// <summary>Chiuso perché uno dei due ha rinunciato («sorry, no sked»).</summary>
+    public bool Cancelled { get; set; }
+    /// <summary>Stato prima che un QSO del log lo segnasse «fatto»: se il QSO sparisce si torna a questo.</summary>
+    public SkedStatus? WasStatus { get; set; }
 
+    /// <summary>Ora cambiata: gli avvisi ripartono da capo.</summary>
+    public void ResetAlerts() { AlertedBefore = AlertedAt = Alerting = false; RemindUtc = HeldUtc = null; }
+
+    /// <summary>Un mio invito a cui nessuno ha risposto: resta in giallo nell'elenco, senza avviso.</summary>
+    [JsonIgnore] public bool Invite => Status == SkedStatus.Proposto && FromMe && !Manual;
+    [JsonIgnore] public string StateText => Status == SkedStatus.Scaduto && Cancelled ? "annullato" : StatusText(Status);
     [JsonIgnore] public bool Open => Status is SkedStatus.Proposto or SkedStatus.Confermato;
 
     public static string StatusText(SkedStatus s) => s switch
@@ -40,10 +58,14 @@ public sealed class Sked
     };
 }
 
-public enum SkedHintKind { Proposal, Confirm, Done }
+public enum SkedHintKind { Proposal, Confirm, Done, Cancel }
 
 /// <summary>Quello che un messaggio della chat dice di uno sked con <see cref="Call"/>.</summary>
-public sealed record SkedHint(SkedHintKind Kind, string Call, string Locator, DateTime? TimeUtc, double? FreqKHz, string Mode, bool Confirm, bool TimeIsNow, string Text);
+public sealed record SkedHint(SkedHintKind Kind, string Call, string Locator, DateTime? TimeUtc, double? FreqKHz, string Mode, bool Confirm, bool TimeIsNow, string Text)
+{
+    /// <summary>L'ho scritto io.</summary>
+    public bool FromMe { get; init; }
+}
 
 public static class SkedParser
 {
@@ -122,6 +144,12 @@ public static class SkedParser
         + @"|ho\s+sento|no\s+estic\s+qrv|cancel(?:·|\.)?lat|anul·lat|síntoo|sintoo|non\s+estou\s+qrv|sentitzen\s+dut|barkatu|ez\s+nago\s+qrv|bertan\s+behera"
         + @"|net\s+qrv|ofgesot|sku(?:ż|z)ani|jiddispja(?:ċ|c)ini|mhux\s+qrv|kan(?:ċ|c)ellat|t(?:á|a)\s+br(?:ó|o)n\s+orm|n(?:í|i)l\s+m(?:é|e)\s+qrv|cealaithe"
         + @"|mae'n\s+ddrwg|sori|dim\s+qrv|canslo|სამწუხაროდ|samtsukharod|ցավոք|tsavok)(?![a-z0-9])", O);
+    // saluti e scuse: da soli non sono una rinuncia («ok 144.370 at 2130 73 Klaus»). «nil» (non ti sento) non annulla e non propone
+    static readonly Regex SoftRx = new(@"^(?:73|qsl|nil|sri|sorry|leider|désolé|desole|helaas|niestety|nažalost|nazalost|žal|zal|regret|lo\s+siento|desculpe|sajnos|bohužel|bohuzel|žiaľ|ziaľ|zial|съжалявам|sazhalyavam|δυστυχώς|δυστυχως|λυπάμαι|dystyxos"
+        + @"|desværre|desvaerre|tyvärr|tyvarr|förlåt|dessverre|beklager|því\s+miður|thvi\s+midur|valitettavasti|pahoittelen|kahjuks|vabandust|diemžēl|diemzel|atsiprašau|atsiprasau"
+        + @"|извини|извините|izvini|izvinite|к\s+сожалению|k\s+sozhaleniyu|на\s+жаль|na\s+zhal|вибачте|vybachte|прабачце|prabachce|жал\s+ми\s+е|нажалост|më\s+vjen\s+keq|me\s+vjen\s+keq|maalesef|üzgünüm|uzgunum"
+        + @"|ho\s+sento|síntoo|sintoo|sentitzen\s+dut|barkatu|sku(?:ż|z)ani|jiddispja(?:ċ|c)ini|t(?:á|a)\s+br(?:ó|o)n\s+orm|mae'n\s+ddrwg|sori|სამწუხაროდ|samtsukharod|ցավոք|tsavok)$", O);
+    static readonly Regex NilRx = new(@"(?<![a-z0-9])nil(?![a-z0-9])", O);
     static readonly Regex BandWord = new(@"(?<![\w.,])(?:(6|4|2)\s?m|(70|33|23|13|9|6|3)\s?cm|(50|70|144|432|1296|2320|3400|5760|10368)(?:\s?mhz)?)(?![\w]|[.,]\d)", O);
 
     static string Base(string call)
@@ -224,26 +252,31 @@ public static class SkedParser
         var loc = fromMe ? "" : KstFreq.Locator(clean);
         if (loc.Length > 0) clean = clean.Replace(loc, " ", StringComparison.OrdinalIgnoreCase);
         var mode = ModeOf(clean);
-        if (DoneRx.IsMatch(clean)) return new SkedHint(SkedHintKind.Done, other, loc, null, null, mode, false, false, text);
-        if (NegRx.IsMatch(clean)) return null;
+        if (DoneRx.IsMatch(clean)) return new SkedHint(SkedHintKind.Done, other, loc, null, null, mode, false, false, text) { FromMe = fromMe };
+        var neg = NegRx.Matches(clean);
         var bl = (bands ?? KstFreq.VhfBands).ToList();
         var hint = BandHint(clean);
         var freqs = KstFreq.Find(clean, bl, hint ?? currentBand);
         var time = TimeOf(clean, msgUtc, out var isNow);
         bool confirm = ConfirmRx.IsMatch(clean);
+        bool later = time > msgUtc.AddMinutes(1);
+        if (neg.Any(m => !SoftRx.IsMatch(m.Value) && !(later && m.Value.Equals("qrt", StringComparison.OrdinalIgnoreCase))))   // rinuncia vera: chiude lo sked aperto, sulla banda nominata se c'è
+            return new SkedHint(SkedHintKind.Cancel, other, loc, null, freqs.Count > 0 ? freqs[0] : hint != null ? Band.FromName(hint)?.LowKHz : null, mode, false, false, text) { FromMe = fromMe };
+        // con un saluto o una scusa vale solo un'ora scritta e non ancora passata: «tnx 144.370, 73» non propone niente
+        if (neg.Count > 0 && (!later || NilRx.IsMatch(clean) || neg.Any(m => !SoftRx.IsMatch(m.Value)))) return null;
         if (freqs.Count == 0)
         {
             // solo conferma ("ok", "cfm 2130", "rr tnx"): messaggio breve, diretto o che mi nomina
             if (confirm && clean.Length <= 40)
             {
                 time ??= TimeOf(clean, msgUtc, true, out isNow);
-                return new SkedHint(SkedHintKind.Confirm, other, loc, time, null, mode, true, isNow, text);
+                return new SkedHint(SkedHintKind.Confirm, other, loc, time, null, mode, true, isNow, text) { FromMe = fromMe };
             }
             return null;
         }
         if (time == null && !KeyRx.IsMatch(clean)) return null;
         if (time == null) { time = new DateTime(msgUtc.Year, msgUtc.Month, msgUtc.Day, msgUtc.Hour, msgUtc.Minute, msgUtc.Second, DateTimeKind.Utc); isNow = true; }
-        return new SkedHint(SkedHintKind.Proposal, other, loc, time, freqs[0], mode, confirm, isNow, text);
+        return new SkedHint(SkedHintKind.Proposal, other, loc, time, freqs[0], mode, confirm, isNow, text) { FromMe = fromMe };
     }
 }
 
@@ -254,6 +287,8 @@ public sealed class SkedBook
 {
     /// <summary>Uno sked non fatto diventa "scaduto" quando sono passati questi minuti dall'ora fissata.</summary>
     public const int ExpireMinutes = 15;
+    /// <summary>Un mio invito senza risposta si toglie dall'elenco dopo questi minuti.</summary>
+    public const int InviteMinutes = 5;
 
     public List<Sked> Items { get; set; } = new();
 
@@ -286,7 +321,8 @@ public sealed class SkedBook
                     t = s.TimeUtc < now ? t : s.TimeUtc;
                 }
                 bool changed = s.FreqKHz != f || s.TimeUtc != t;
-                if (s.TimeUtc != t) { s.AlertedBefore = s.AlertedAt = false; }
+                if (s.TimeUtc != t) s.ResetAlerts();
+                if (changed || !h.FromMe) s.FromMe = h.FromMe;   // mi risponde con la stessa frequenza: non è più solo un mio invito
                 s.FreqKHz = Math.Round(f, 1); s.TimeUtc = t;
                 if (h.Mode.Length > 0) s.Mode = h.Mode;
                 if (loc.Length > 0) s.Locator = loc;
@@ -296,11 +332,22 @@ public sealed class SkedBook
                 MarkPastAlerts(s, now);
                 return s;
             }
+            case SkedHintKind.Cancel:
+            {
+                var band = h.FreqKHz is double f ? Band.FromKHz(f)?.Name : null;
+                var s = Items.Where(x => x.Open && Same(x.Call, h.Call) && (band == null || x.Band == band)).OrderByDescending(x => x.UpdatedUtc).FirstOrDefault();
+                if (s == null) return null;
+                s.Status = SkedStatus.Scaduto; s.Cancelled = true; s.ResetAlerts(); s.UpdatedUtc = now;
+                s.Text = h.Text.Length > 200 ? h.Text[..200] : h.Text;
+                return s;
+            }
             case SkedHintKind.Confirm:
             {
                 var s = Items.Where(x => x.Open && Same(x.Call, h.Call) && x.TimeUtc > now.AddMinutes(-ExpireMinutes)).OrderByDescending(x => x.UpdatedUtc).FirstOrDefault();
-                if (s == null) return null;
-                if (h.TimeUtc is DateTime t && !h.TimeIsNow && t != s.TimeUtc) { s.TimeUtc = t; s.AlertedBefore = s.AlertedAt = false; MarkPastAlerts(s, now); }
+                if (s == null || s.Invite && h.FromMe) return null;   // il mio «ok» non conferma il mio invito
+                // accetta adesso un invito fatto qualche minuto fa: l'ora buona è questa
+                if (s.Invite && s.TimeUtc < now) { s.TimeUtc = now; s.ResetAlerts(); MarkPastAlerts(s, now); }
+                if (h.TimeUtc is DateTime t && !h.TimeIsNow && t != s.TimeUtc) { s.TimeUtc = t; s.ResetAlerts(); MarkPastAlerts(s, now); }
                 if (h.Mode.Length > 0) s.Mode = h.Mode;
                 if (loc.Length > 0 && s.Locator.Length == 0) s.Locator = loc;
                 s.Status = SkedStatus.Confermato; s.UpdatedUtc = now;
@@ -310,7 +357,7 @@ public sealed class SkedBook
             {
                 Sked? last = null;
                 foreach (var s in Items.Where(x => x.Open && Same(x.Call, h.Call) && x.TimeUtc <= now.AddMinutes(10)))
-                { s.Status = SkedStatus.Fatto; s.UpdatedUtc = now; last = s; }
+                { s.Status = SkedStatus.Fatto; s.ResetAlerts(); s.UpdatedUtc = now; last = s; }
                 return last;
             }
         }
@@ -329,26 +376,71 @@ public sealed class SkedBook
     {
         var res = new List<Sked>();
         foreach (var s in Items.Where(x => x.Open && Same(x.Call, call) && (band.Length == 0 || x.Band == band) && x.TimeUtc <= now.AddMinutes(30)))
-        { s.Status = SkedStatus.Fatto; s.UpdatedUtc = now; res.Add(s); }
+        { s.WasStatus = s.Status; s.Status = SkedStatus.Fatto; s.ResetAlerts(); s.UpdatedUtc = now; res.Add(s); }
         return res;
     }
 
-    /// <summary>Avvisi da dare adesso (un minuto prima e all'ora) e sked scaduti; da chiamare ogni secondo.</summary>
-    public List<(Sked Sked, SkedAlertStage Stage)> Tick(DateTime now, out bool changed)
+    /// <summary>QSO tolto o corretto nel log: gli sked segnati «fatto» da quel QSO tornano com'erano (se l'ora è passata scadono da soli).</summary>
+    public int Reopen(string call, string band, DateTime now)
     {
-        changed = false;
+        int n = 0;
+        foreach (var s in Items.Where(x => x.Status == SkedStatus.Fatto && x.WasStatus != null && Same(x.Call, call) && x.Band == band))
+        {
+            s.Status = s.WasStatus!.Value; s.WasStatus = null; s.UpdatedUtc = now; n++;
+            MarkPastAlerts(s, now);
+        }
+        return n;
+    }
+
+    /// <summary>«Aspetta»: l'avviso si toglie e torna fra questi minuti.</summary>
+    public bool Wait(string id, int minutes, DateTime now)
+    {
+        if (Items.FirstOrDefault(x => x.Id == id) is not { Open: true } s) return false;
+        s.Alerting = false; s.RemindUtc = s.HeldUtc = now.AddMinutes(Math.Clamp(minutes, 1, 60));
+        return true;
+    }
+
+    /// <summary>«Vai» eseguito: l'avviso si toglie (quello all'ora, se non è ancora arrivato, resta).</summary>
+    public bool Went(string id, DateTime now)
+    {
+        if (Items.FirstOrDefault(x => x.Id == id) is not { } s) return false;
+        s.Alerting = false; s.RemindUtc = null; s.HeldUtc = now;
+        return true;
+    }
+
+    /// <summary>Sked del pulsante «Vai»: quello scelto se è aperto, altrimenti quello che sta avvisando, altrimenti il prossimo.</summary>
+    public Sked? Target(Sked? selected, DateTime now) =>
+        selected is { Open: true } ? selected : Items.Where(x => x.Open && x.Alerting).OrderBy(x => x.TimeUtc).FirstOrDefault() ?? Next(now);
+
+    /// <summary>
+    /// Avvisi da dare adesso (<paramref name="leadMinutes"/> minuti prima, all'ora, e alla fine di un «Aspetta») e sked scaduti;
+    /// da chiamare ogni secondo. Lo sked avvisato resta <see cref="Sked.Alerting"/> finché l'operatore non risponde.
+    /// Avvisano i confermati e le proposte ricevute, non i miei inviti (<see cref="Sked.Invite"/>).
+    /// </summary>
+    public List<(Sked Sked, SkedAlertStage Stage)> Tick(DateTime now, out bool changed, int leadMinutes = 1)
+    {
+        changed = Items.RemoveAll(x => x.Invite && now > x.TimeUtc.AddMinutes(InviteMinutes)) > 0;
         var res = new List<(Sked, SkedAlertStage)>();
         foreach (var s in Items)
         {
-            if (!s.Open) continue;
-            if (now > s.TimeUtc.AddMinutes(ExpireMinutes)) { s.Status = SkedStatus.Scaduto; s.UpdatedUtc = now; changed = true; continue; }
+            if (!s.Open || s.Invite) continue;
+            if (s.RemindUtc is { } again)
+            {
+                if (now < again) continue;
+                s.RemindUtc = null; s.Alerting = true; changed = true;
+                if (now >= s.TimeUtc) s.AlertedBefore = s.AlertedAt = true;
+                res.Add((s, now >= s.TimeUtc ? SkedAlertStage.At : SkedAlertStage.Before));
+                continue;
+            }
+            var until = s.HeldUtc is { } held && held > s.TimeUtc ? held : s.TimeUtc;
+            if (!s.Alerting && now > until.AddMinutes(ExpireMinutes)) { s.Status = SkedStatus.Scaduto; s.UpdatedUtc = now; changed = true; continue; }
             if (!s.AlertedAt && now >= s.TimeUtc)
             {
                 s.AlertedAt = s.AlertedBefore = true; changed = true;
-                if (now < s.TimeUtc.AddMinutes(2)) res.Add((s, SkedAlertStage.At));
+                if (now < s.TimeUtc.AddMinutes(2)) { s.Alerting = true; res.Add((s, SkedAlertStage.At)); }
             }
-            else if (!s.AlertedBefore && now >= s.TimeUtc.AddSeconds(-60))
-            { s.AlertedBefore = true; changed = true; res.Add((s, SkedAlertStage.Before)); }
+            else if (!s.AlertedBefore && now >= s.TimeUtc.AddMinutes(-Math.Max(1, leadMinutes)))
+            { s.AlertedBefore = s.Alerting = true; changed = true; res.Add((s, SkedAlertStage.Before)); }
         }
         return res;
     }
@@ -396,16 +488,6 @@ public sealed class VhfLinkSkedGo
     [JsonPropertyName("mode")] public string Mode { get; set; } = "";
     [JsonPropertyName("rotate")] public bool Rotate { get; set; }
     [JsonPropertyName("longPath")] public bool LongPath { get; set; }
-}
-
-/// <summary>Messaggio "skedalert": avviso di uno sked (un minuto prima o all'ora) da mostrare anche nel principale.</summary>
-public sealed class VhfLinkSkedAlert
-{
-    [JsonPropertyName("t")] public string T { get; set; } = "skedalert";
-    [JsonPropertyName("call")] public string Call { get; set; } = "";
-    [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
-    [JsonPropertyName("mode")] public string Mode { get; set; } = "";
-    [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
-    /// <summary>"before" = fra un minuto, "at" = adesso.</summary>
-    [JsonPropertyName("stage")] public string Stage { get; set; } = "before";
+    /// <summary>Lo sked nell'elenco del modulo: quando il principale ci è andato davvero risponde "alert" "go" con questo.</summary>
+    [JsonPropertyName("id")] public string Id { get; set; } = "";
 }

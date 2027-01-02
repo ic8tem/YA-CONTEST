@@ -220,9 +220,11 @@ public sealed class ScorePanel : UserControl
 public sealed record SpotItem(double FreqKHz, string Call, string Spotter, string Comment, DateTime Time, string Mode, string Source = "")
 {
     public const string Skimmer = "skim", Beacon = "beacon", Worked = "log", Presence = "ssb";
+    /// <summary>Beacon spottato sul cluster (/B, o nel segmento dei beacon): si va solo ad ascoltarlo.</summary>
+    public const string ClusterBeacon = "bcn";
     /// <summary>Voce vista sul panadapter, senza nominativo.</summary>
     public bool IsPresence => Source == Presence;
-    public bool IsBeacon => Source == Beacon;
+    public bool IsBeacon => Source is Beacon or ClusterBeacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
     /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
     public const string InQso = "QSO";   // non «in QSO»: nei commenti «IN» si legge come Indiana

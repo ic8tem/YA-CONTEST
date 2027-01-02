@@ -190,7 +190,7 @@ public sealed class QtcShare
                 return null;
             }
             var q = r.Qtc!;
-            if (local is long id) { q.Id = id; if (!PeerQtcLog.Equal(_local().First(x => x.Id == id), q)) _update(q); }
+            if (local is long id) { q.Id = id; var here = _local().First(x => x.Id == id); if (!PeerQtcLog.Equal(here, q)) { q.Extra = here.Extra; _update(q); } }
             // lo stesso QTC già nel log ma senza legame (file della condivisione perso): si lega, non si raddoppia
             else if (Twin(q) is { } twin) Shared.Bind(gid, twin.Id);
             else { try { _add(q); } finally { if (_local().Any(x => ReferenceEquals(x, q))) Shared.Bind(gid, q.Id); } }   // anche se è solo in memoria, o partirebbe come nuovo

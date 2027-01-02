@@ -68,7 +68,7 @@ public sealed class QsoShare
             // già nel log ma senza legame, o col legame a un identificativo unito a questo
             if (here == null && _local().FirstOrDefault(x => PeerLog.SameQso(x, q) && (_shared.GidOf(x.Id) is not { } g || _shared.Get(g) is { Deleted: true })) is { } twin)
             { here = twin; _shared.Bind(gid, twin.Id); }
-            if (here != null) { q.Id = here.Id; if (!QsoEdit.Same(here, q)) _update(q); }
+            if (here != null) { q.Id = here.Id; if (!QsoEdit.Same(here, q)) { q.Extra = here.Extra; _update(q); } }
             else
             {
                 if (local is long was) _forgetUndo(was);   // tornato dopo una cancellazione: prende un numero nuovo

@@ -417,6 +417,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Aprendo un contest senza cartella di copia la si propone, una volta per log (BackupAsked: nomi dei log a cui è già stato chiesto).</summary>
     public bool BackupAsk { get; set; } = true;
     public List<string> BackupAsked { get; set; } = new();
+    /// <summary>Avviso aprendo un log scritto da un YA-CONTEST più nuovo; la copia accanto al log si fa comunque.</summary>
+    public bool NewerLogWarn { get; set; } = true;
     /// <summary>All'avvio ricorda i log di gara finiti e non ancora mandati.</summary>
     public bool LogReminder { get; set; } = true;
     /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>

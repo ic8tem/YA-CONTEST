@@ -54,9 +54,11 @@ public sealed class SendLogWindow : Window
         }
         g.Children.Add(_lotw); g.Children.Add(Line("Station Location di TQSL", _loc)); g.Children.Add(Line("Programma tqsl", _tqsl));
         g.Children.Add(Note("LoTW passa da TQSL dell'ARRL, che deve essere installato e avere il tuo certificato: se il certificato ha una password la chiede TQSL, qui non si scrive."));
+        g.Children.Add(Untested.Note(s, () => "lotw"));
         g.Children.Add(_lotwRes);
         g.Children.Add(_qrz); g.Children.Add(Line("Chiave API del logbook QRZ", _key));
         g.Children.Add(Note("La chiave è nelle impostazioni del tuo logbook su qrz.com. QRZ riceve i QSO uno alla volta, circa due al secondo."));
+        g.Children.Add(Untested.Note(s, () => "qrz-logbook"));
         g.Children.Add(_qrzRes); g.Children.Add(_again);
         g.Children.Add(Note("I doppi e i QSO «non contare» non si inviano. Un QSO corretto dopo l'invio (nominativo, ora, banda o modo) torna fra quelli da inviare."));
         g.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { _close, _go } });

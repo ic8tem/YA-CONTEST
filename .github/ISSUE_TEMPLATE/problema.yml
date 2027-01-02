@@ -1,0 +1,45 @@
+name: Segnala un problema
+description: Qualcosa in YA-CONTEST non va come dovrebbe
+title: "Problema: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Questa pagina è pubblica**: la può leggere chiunque. Non scrivere password, e-mail o il tuo locatore preciso.
+        Dal programma è più comodo: **Aiuto › Segnala un problema…** compila quasi tutto da solo.
+  - type: textarea
+    id: facendo
+    attributes:
+      label: Che cosa stavi facendo?
+      placeholder: "Per esempio: in RUN in CW, ho premuto F2 dopo il nominativo"
+    validations:
+      required: true
+  - type: textarea
+    id: successo
+    attributes:
+      label: Che cosa è successo?
+      description: Che cosa hai visto, e che cosa ti aspettavi.
+    validations:
+      required: true
+  - type: dropdown
+    id: ancora
+    attributes:
+      label: Succede di nuovo se riprovi?
+      options: ["non so", "sì", "no"]
+  - type: input
+    id: versione
+    attributes:
+      label: Versione di YA-CONTEST e sistema
+      placeholder: "1.0.0, Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: radio
+    attributes:
+      label: Radio e contest
+      placeholder: "Icom IC-7300, CQ WW CW"
+  - type: markdown
+    attributes:
+      value: |
+        Il file di diagnosi è facoltativo. Dentro restano nominativi, messaggi trasmessi e buona parte delle impostazioni, e se lo alleghi
+        lo può scaricare chiunque: prima guardalo con **Aiuto › Segnala un problema… › Crea il file di diagnosi…**

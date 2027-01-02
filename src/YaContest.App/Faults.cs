@@ -29,7 +29,8 @@ static class Faults
         try
         {
             new NoticeDialog("Errore imprevisto", "Errore imprevisto: la trasmissione è stata fermata, il programma continua.\n\n" + ErrorText.Of(ex.GetBaseException()) +
-                "\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.") { ShowActivated = false }.Show(w);
+                "\n\nI dettagli sono nel registro degli errori: Aiuto › Apri cartella della diagnosi.",
+                "Segnala un problema…", () => new ProblemWindow(w, ex).Show(w), false) { ShowActivated = false }.Show(w);   // si apre solo se lo premi: in gara si può fare dopo
         }
         catch { try { w.Toast("Errore imprevisto: " + ex.GetBaseException().Message); } catch { } }
         return true;

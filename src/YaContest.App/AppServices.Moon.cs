@@ -21,10 +21,10 @@ public sealed partial class AppServices
     {
         if (on)
         {
-            if (!HasRotor) { _w.Toast("Nessun rotore configurato"); return; }
+            if (!CanTurn()) return;
             if (!Locator.IsValid(_s.Station.Locator)) { _w.Toast("Luna: serve il locatore della stazione"); return; }
             _moon.Reset(); _moonTick = 0; _moonSaid.Clear(); RotorHand(); _moonSession = _w.Session; MoonOn = true;
-            bool elevation = _rotors.For(_w.CurrentBand).Any(u => u.Config.Elevation);
+            bool elevation = RotorsNow.Any(u => u.Config.Elevation);
             _w.Toast(elevation ? "Inseguo la Luna: STOP per smettere" : "Inseguo la Luna solo in azimut: STOP per smettere");
             MoonTick();
         }
@@ -53,7 +53,7 @@ public sealed partial class AppServices
     {
         if (!MoonOn) return;
         if (!ReferenceEquals(_moonSession, _w.Session) || !HasRotor) { SetMoon(false); return; }
-        var l = _rotors.For(_w.CurrentBand);
+        var l = RotorsNow;
         if (!_moonUnits.SequenceEqual(l)) { _moonUnits = l.ToList(); _moon.Reset(); _moonTick = 0; _moonSaid.Clear(); }   // altra banda o altri rotori: si ricomincia
         if (_moonTick++ % 10 != 0) return;
         var (lon, lat) = Locator.Center(_s.Station.Locator);
@@ -68,7 +68,7 @@ public sealed partial class AppServices
                 if (!all && u.CommandError.Length == 0) continue;   // si rimanda solo a chi non ha ricevuto l'ultimo comando
                 else if (u.Goto(Bearing360(to.Az + (l.Count > 1 ? u.Config.Offset : 0)), null, Math.Max(0, to.El)) is var why && why == RotorRefusal.None) _moonSaid.Remove(u);
                 else if (_moonSaid.Add(u))
-                    _w.Toast(why == RotorRefusal.ForbiddenSector ? $"Rotore {u.Name}: la Luna è in un settore vietato" : $"Rotore {u.Name}: la Luna è fuori dalla corsa");
+                    _w.Toast(why == RotorRefusal.ForbiddenSector ? $"Rotore {u.Name}: Luna, " + RotorSectors.WhyNot(u.Config, to.Az + (l.Count > 1 ? u.Config.Offset : 0), u.Rotator.AzimuthDeg ?? u.Rotator.TargetDeg, why, Math.Max(0, to.El)) : $"Rotore {u.Name}: la Luna è fuori dalla corsa");
         }
         finally { _moonCmd = false; }
         SendMoon(); RotorsChanged?.Invoke();

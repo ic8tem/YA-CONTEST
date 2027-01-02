@@ -108,8 +108,8 @@ public class VhfChatHelpTests
         Assert.Equal(3, CqSpace.Need(null, 3, 10)); Assert.Equal(3, CqSpace.Need(10, 3, 10)); Assert.Equal(10, CqSpace.Need(60, 3, 10));
         Assert.InRange(CqSpace.Need(32, 3, 10), 6, 7); Assert.Equal(4, CqSpace.Need(60, 4, 4));
         // vicino debole a 144,200 e fortissimo a 144,250
-        var g = BandGaps.Free(new[] { (144200.0, CqSpace.Need(12, 3, 10)), (144250.0, CqSpace.Need(55, 3, 10)) }, 144150, 144400);
-        Assert.Equal(new[] { (144150.0, 144197.0), (144203.0, 144240.0), (144260.0, 144400.0) }, g);
+        var g = BandGaps.FreeForCq(new[] { (144200.0, CqSpace.Need(12, 3, 10)), (144250.0, CqSpace.Need(55, 3, 10)) }, "2", 144000, 148000, true);
+        Assert.Equal(new[] { (144150.0, 144197.0), (144203.0, 144240.0), (144260.0, 144400.0), (144500.0, 146000.0) }, g);
     }
 
     [Fact]
@@ -117,10 +117,9 @@ public class VhfChatHelpTests
     {
         foreach (var b in new[] { "6", "2", "70cm", "23cm" })
             foreach (var m in new[] { Mode.SSB, Mode.CW })
-                foreach (var (lo, hi) in CqSpace.Spans(Band.FromName(b)!, m))
-                    for (double f = lo + 0.5; f < hi; f += 5) Assert.False(BandPlan.InBeaconSegment(f), $"{b} {m} {f}");
-        Assert.Equal((144150.0, 144400.0), Assert.Single(CqSpace.Spans(Band.FromName("2")!, Mode.SSB)));
-        var hf = Band.FromName("20")!; Assert.Equal((hf.LowKHz, hf.HighKHz), Assert.Single(CqSpace.Spans(hf, Mode.SSB)));
+                foreach (var (lo, hi) in BandGaps.FreeForCq(Array.Empty<(double, double)>(), b, Band.FromName(b)!.LowKHz, Band.FromName(b)!.HighKHz, m != Mode.CW, m == Mode.FM))
+                    for (double f = lo + 0.5; f < hi; f += 5) Assert.False(BeaconSpots.InSegment(f), $"{b} {m} {f}");
+        Assert.Equal(new[] { (144500.0, 144794.0), (145194.0, 145594.0) }, BandGaps.FreeForCq(Array.Empty<(double, double)>(), "2", 144000, 148000, true, fm: true));
     }
 
     [Theory]

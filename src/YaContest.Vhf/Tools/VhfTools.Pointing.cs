@@ -17,6 +17,7 @@ public sealed partial class VhfTools
 {
     readonly PointingAdvisor _advisor = new();
     readonly ListenTour _tour = new();
+    readonly RotorLink _rotor;
     readonly AimRose _aimRose = new() { MinWidth = 220, MinHeight = 220 };
     readonly StackPanel _aimRows = new() { Spacing = 2 }, _tourRows = new() { Spacing = 2 };
     TextBlock _aimTitle = null!, _aimSub = null!, _aimIn = null!, _tourState = null!;
@@ -30,13 +31,15 @@ public sealed partial class VhfTools
     // stazioni della banca dati già misurate dal mio locatore: si rifà solo se cambia uno dei due
     string _dbFrom = ""; object? _dbList; List<(string Base, double Az, int Km)> _dbAims = new();
 
+    static readonly IBrush Forbidden = new SolidColorBrush(Color.Parse("#FF7B72"));
+
     Control BuildPointing()
     {
         _aimTitle = T("", Good); _aimTitle.FontSize = 20; _aimTitle.FontWeight = FontWeight.Bold;
         _aimSub = T("", Text); _aimIn = T("", Text); _aimIn.FontSize = 12;
         _aimGo = new Button { Content = "Gira", FontSize = 16, FontWeight = FontWeight.Bold, Padding = new Thickness(18, 8), Background = new SolidColorBrush(Color.Parse("#1F8A4C")), Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center };
         _aimGo.Click += (_, _) => { if (_aim is { } a) Aim(a.Az); };
-        ToolTip.SetTip(_aimRose, "Spicchi = km ancora da collegare in ogni direzione. Clic = gira l'antenna lì");
+        ToolTip.SetTip(_aimRose, "Spicchi = km ancora da collegare in ogni direzione; in rosso i settori vietati. Clic = gira l'antenna lì");
         _aimRose.Picked += Aim;
 
         var p50 = new CheckBox { Content = "Anche a 50 e 70 MHz", IsChecked = _s.Pointing50 };
@@ -78,7 +81,7 @@ public sealed partial class VhfTools
         var stop = new Button { Content = "STOP", FontWeight = FontWeight.Bold, Background = new SolidColorBrush(Color.Parse("#B3363A")), Foreground = Brushes.White };
         ToolTip.SetTip(stop, "Ferma il giro e tutti i rotori");
         stop.Click += (_, _) => { _tour.Stop(); _link.RotorStop(); RenderTour(); };
-        Button FreeBtn(string text, int dir) { var b = new Button { Content = text }; ToolTip.SetTip(b, "Gira finché non premi STOP, o fino al fine corsa"); b.Click += (_, _) => { _tour.Pause(); _link.RotorFree(dir); RenderTour(); }; return b; }
+        Button FreeBtn(string text, int dir) { var b = new Button { Content = text }; ToolTip.SetTip(b, "Gira finché non premi STOP, o fino al fine corsa"); b.Click += (_, _) => { _tour.Pause(moved: true); _link.RotorFree(dir); RenderTour(); }; return b; }
         var bar = new WrapPanel { Children = { _tourStart, _tourSkip, fromDb, fromBest } };
         var allSq = new Button { Content = "Tutti i quadratini" };
         ToolTip.SetTip(allSq, "L'elenco dei quadratini con più stazioni, quadrato per quadrato: un clic gira l'antenna lì");
@@ -91,12 +94,19 @@ public sealed partial class VhfTools
         {
             var b = new Button { Content = d > 0 ? "+" + d : "−" + -d, MinWidth = 46, HorizontalContentAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 4, 4), FontFamily = Mono };
             ToolTip.SetTip(b, "Passo in gradi da dov'è l'antenna; i clic in fila si sommano");
-            b.Click += (_, _) => { _tour.Pause(); _link.RotorStep(d); RenderTour(); };
+            b.Click += (_, _) => { _tour.Pause(moved: true); _link.RotorStep(d); RenderTour(); };
             nudge.Children.Add(b);
         }
+        var cqOn = new CheckBox { Content = "Gira anche mentre chiamo CQ, ogni", IsChecked = _s.TourCq, VerticalAlignment = VerticalAlignment.Center };
+        ToolTip.SetTip(cqOn, "Spento: finché chiami CQ l'antenna non si muove da sola, nemmeno nelle pause. Acceso: dopo l'ultimo CQ di una direzione si ascolta tutta la pausa, poi l'antenna gira e il CQ automatico aspetta che sia arrivata (al massimo un minuto e mezzo). Se premi F1 tu, il CQ parte subito");
+        cqOn.IsCheckedChanged += (_, _) => { _s.TourCq = cqOn.IsChecked == true; _s.Save(); CqToTour(); RenderTour(); };
+        var cqN = new NumericUpDown { Value = Math.Clamp(_s.TourCqCount, 1, 20), Minimum = 1, Maximum = 20, Increment = 1, FormatString = "0", Width = 110, VerticalAlignment = VerticalAlignment.Center };
+        cqN.ValueChanged += (_, _) => { _s.TourCqCount = (int)(cqN.Value ?? 3); _s.Save(); CqToTour(); RenderTour(); };
+        var cqRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { cqOn, cqN, T("CQ", Muted) } };
+        cqRow.Children[2].VerticalAlignment = VerticalAlignment.Center;
         foreach (var c in bar.Children) c.Margin = new Thickness(0, 0, 6, 4);
-        var right = new StackPanel { Spacing = 8, Children = { Title("Gira a mano"), nudge, free, Title("Giro d'ascolto"), bar, _tourState, _tourRows, _tourBox, within,
-            T("Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo. Se giri l'antenna in altro modo, il giro va in pausa.", Muted) } };
+        var right = new StackPanel { Spacing = 8, Children = { Title("Gira a mano"), nudge, free, Title("Giro d'ascolto"), bar, _tourState, _tourRows, _tourBox, cqRow, within,
+            T("Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo, e finché chiami CQ (riparte un minuto dopo l'ultimo). Le tappe nei settori vietati si saltano. Se giri l'antenna in altro modo, il giro va in pausa.", Muted) } };
 
         var g = new Grid { ColumnDefinitions = new ColumnDefinitions("2*,3*,3*"), Margin = new Thickness(4) };
         g.Children.Add(_aimRose);
@@ -164,12 +174,12 @@ public sealed partial class VhfTools
     }
 
     /// <summary>Il rotore è stato girato o fermato in altro modo.</summary>
-    public void PauseTour() { if (!_tour.Running) return; _tour.Pause(); RenderTour(); }
+    public void PauseTour() { if (!_tour.Running) return; _tour.Pause(moved: true); RenderTour(); }
 
     void Command(int? az) { if (az is int a) _link.Rotor(a); RenderTour(); }
 
     /// <summary>Gira l'antenna a mano: un giro d'ascolto in corso si mette in pausa.</summary>
-    void Aim(int az) { _tour.Pause(); _link.Rotor(az); RenderTour(); }
+    void Aim(int az) { _tour.Pause(moved: true); _link.Rotor(az); RenderTour(); }
 
     /// <summary>Da 144 MHz in su sempre; a 50 e 70 MHz se l'operatore vuole; in HF no.</summary>
     internal static bool PointingFor(double lowKHz, bool also50) => lowKHz >= 100000 || lowKHz >= 50000 && also50;
@@ -237,14 +247,24 @@ public sealed partial class VhfTools
         return l;
     }
 
+    /// <summary>Il CQ di YA-CONTEST e la scelta dell'operatore passano al giro.</summary>
+    void CqToTour()
+    {
+        _tour.CqPerStep = _s.TourCq ? Math.Clamp(_s.TourCqCount, 1, 20) : 0;
+        _tour.Cq = _rotor.Now(TourBusy, DateTime.UtcNow);
+    }
+
+    bool TourBusy => _link.Rig?.Tx == true || _link.DxCall.Length >= 3;
+
     void PointingTick()
     {
         bool on = PointingOn;
+        CqToTour(); if (_link.Connected) _rotor.TellBeams(_s.BeamWidths);
         if (on && _link.Rig?.Tx != true) _advisor.Listened(_link.RotorAz, BeamLobe.Beamwidth(_s.BeamWidths, Band));
         if (!on && _tour.Running) _tour.Pause();
         if (_tour.Running)
         {
-            var next = _tour.Tick(_link.RotorAz, _link.Rig?.Tx == true || _link.DxCall.Length >= 3);
+            var next = _tour.Tick(_link.RotorAz, TourBusy);
             if (next is int a) _link.Rotor(a);
             RenderTour();
         }
@@ -255,7 +275,7 @@ public sealed partial class VhfTools
 
     double[] _scores = Array.Empty<double>();
 
-    void PaintRose() => _aimRose.Set(_scores, PointingOn ? _link.RotorAz : null, BeamLobe.Beamwidth(_s.BeamWidths, Band), _aim?.Az);
+    void PaintRose() => _aimRose.Set(_scores, PointingOn ? _link.RotorAz : null, BeamLobe.Beamwidth(_s.BeamWidths, Band), _aim?.Az, _rotor.Sectors);
 
     void RenderPointing()
     {
@@ -299,6 +319,7 @@ public sealed partial class VhfTools
     void RenderTour()
     {
         if (_tourStart == null) return;
+        if (_link.Connected) _rotor.Tell(_tour);
         bool on = _tour.State != TourState.Stopped;
         var steps = on ? _tour.Steps : ListenTour.Parse(_tourBox.Text, out _);
         _tourStart.Content = _tour.Running ? "Pausa" : on ? "Riprendi" : "Avvia il giro"; _tourStart.IsEnabled = PointingOn || _tour.Running; _tourSkip.IsEnabled = on && PointingOn; _tourBox.IsEnabled = !on;
@@ -306,12 +327,17 @@ public sealed partial class VhfTools
         {
             TourState.Turning => $"Tappa {_tour.Index + 1}/{steps.Count}: l'antenna va a {steps[_tour.Index].Az:000}°",
             TourState.Listening => _link.RotorAz == null ? $"Gira a mano a {steps[_tour.Index].Az:000}° · ancora {_tour.Left} s" : $"In ascolto a {steps[_tour.Index].Az:000}° · ancora {_tour.Left} s",
+            TourState.Calling when _link.DxCall.Length >= 3 => "In attesa: c'è un nominativo nel campo",
+            TourState.Calling when !_s.TourCq => $"Fermo a {steps[_tour.Index].Az:000}°: stai chiamando CQ. Riparte un minuto dopo l'ultimo",
+            TourState.Calling => $"CQ a {steps[_tour.Index].Az:000}°: {_tour.CqDone} di {_tour.CqPerStep}" + (_tour.HoldCq ? " · ascolto, poi giro" : ""),
             TourState.Waiting => "In attesa: stai trasmettendo o c'è un nominativo nel campo",
             TourState.Paused => "In pausa",
             TourState.PausedByHand => "In pausa: l'antenna è stata girata in altro modo",
-            _ => _tour.Failed ? "Giro fermato: il rotore non raggiunge nessuna tappa" : "",
+            _ => !_tour.Failed ? "" : steps.Count > 0 && steps.All(x => _rotor.Sectors.At(x.Az) != null) ? "Giro fermato: tutte le tappe sono in settori vietati" : "Giro fermato: il rotore non raggiunge nessuna tappa",
         };
-        var sig = ListenTour.Format(steps) + (on ? _tour.Index : -1) + "|" + MyLoc + Band + _data.Squares.Count;
+        if (_tour.Running && _tour.Jumped.Count > 0)
+            _tourState.Text += " · saltata " + string.Join(", ", _tour.Jumped.Select(a => $"{a:000}°")) + (_tour.Jumped.All(a => _rotor.Sectors.At(a) != null) ? " (settore vietato)" : " (rifiutata da YA-CONTEST)");
+        var sig = ListenTour.Format(steps) + (on ? _tour.Index : -1) + "|" + MyLoc + Band + _data.Squares.Count + string.Join(",", steps.Select(x => _rotor.Sectors.At(x.Az)?.Name));
         if (sig == _tourSig) return;
         _tourSig = sig; _tourRows.Children.Clear();
         for (int i = 0; i < steps.Count; i++)
@@ -319,7 +345,8 @@ public sealed partial class VhfTools
             bool cur = on && i == _tour.Index;
             var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
             row.Children.Add(T($"{(cur ? "▶" : " ")} {steps[i].Az:000}°  {steps[i].Seconds,4} s  ", cur ? Gold : Text, true));
-            var pl = T(Places(steps[i].Az, 2), cur ? Gold : Text); pl.TextWrapping = TextWrapping.NoWrap; pl.TextTrimming = TextTrimming.CharacterEllipsis;
+            var no = _rotor.Sectors.At(steps[i].Az);
+            var pl = no != null ? T("si salta: settore vietato" + (no.Name.Length > 0 ? $" ({no.Name})" : ""), Forbidden) : T(Places(steps[i].Az, 2), cur ? Gold : Text); pl.TextWrapping = TextWrapping.NoWrap; pl.TextTrimming = TextTrimming.CharacterEllipsis;
             if (Places(steps[i].Az, 8) is { Length: > 0 } all) ToolTip.SetTip(pl, all);
             Grid.SetColumn(pl, 1); row.Children.Add(pl);
             _tourRows.Children.Add(row);

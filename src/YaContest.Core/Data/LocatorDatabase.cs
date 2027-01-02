@@ -174,9 +174,16 @@ public sealed class LocatorDatabase
         var c = call.Trim().ToUpperInvariant();
         if (!_db.TryGetValue(c, out var list) || list.Length == 0) return new LocatorResult(c, null, Array.Empty<LocatorCandidate>(), false, false);
         var ordered = list.OrderBy(x => x.Source).ThenByDescending(x => x.Count).ThenByDescending(x => DateKey(x.Date)).ThenByDescending(x => x.Locator.Length).ToList();
+        // solo il quadrato dalla fonte migliore («JN54»), il locatore intero da un'altra («JN54AA»): vale quello intero
+        if (ordered[0].Locator.Length == 4 && ordered.Find(x => x.Locator.Length >= 6 && x.Locator.StartsWith(ordered[0].Locator, StringComparison.Ordinal)) is { } full)
+        { ordered.Remove(full); ordered.Insert(0, full); }
         var squares = ordered.Select(x => x.Locator.Substring(0, 4)).Distinct().Count();
         return new LocatorResult(c, ordered[0].Locator, ordered, squares > 1, _suspicious.Contains(c));
     }
+
+    /// <summary>«JN54AA (CALL3), JN63AA (vhf.csv)»: i locatori diversi che danno le banche dati, il migliore davanti.</summary>
+    public static string ConflictText(LocatorResult r) =>
+        string.Join(", ", r.Candidates.GroupBy(c => c.Locator[..4]).Take(3).Select(g => $"{g.First().Locator} ({LocatorConfirm.SourceName(g.First().Source)})"));
 
     /// <summary>"MM/YYYY" → YYYYMM per ordinare per data.</summary>
     static int DateKey(string d)

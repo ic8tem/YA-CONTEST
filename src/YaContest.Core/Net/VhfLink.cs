@@ -28,6 +28,7 @@
 //   → {"t":"notice","text"}              perché un comando del modulo non è stato eseguito (si trasmette, QSO non registrato)
 //                                        un principale più vecchio ignora i tipi che non conosce (e viceversa)
 //   panadapter nel modulo (proprietà dell'SDR, stato della radio, etichette, QSY/split, skimmer): vedi VhfLinkPan.cs
+//   rotore e CQ (settori vietati, CQ in corso, giro in pausa, larghezza del fascio): vedi VhfLinkRotor.cs
 // Il modulo VHF capisce che il principale è avviato perché questa porta risponde. YA_VHF_PORT (solo prove) cambia
 // la porta in entrambi, per due copie sulla stessa macchina.
 using System.Net;

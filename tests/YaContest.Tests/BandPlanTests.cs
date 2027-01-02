@@ -139,7 +139,7 @@ public class BandPlanTests
     [Fact]
     public void Beacon_PerNominativoOSegmento()
     {
-        Assert.True(BandPlan.IsBeacon("IQ8XX/B", 144250)); Assert.True(BandPlan.IsBeacon("ik0abc/bcn", 50050));
-        Assert.True(BandPlan.IsBeacon("I0ABC", 144415)); Assert.False(BandPlan.IsBeacon("I0ABC", 144399)); Assert.False(BandPlan.IsBeacon("I0ABC/P", 432200));
+        Assert.True(BeaconSpots.Is(144250, "IQ8XX/B", "")); Assert.True(BeaconSpots.Is(50050, "ik0abc/bcn", ""));
+        Assert.True(BeaconSpots.Is(144415, "I0ABC", "")); Assert.False(BeaconSpots.Is(144399, "I0ABC", "")); Assert.False(BeaconSpots.Is(432200, "I0ABC/P", ""));
     }
 }

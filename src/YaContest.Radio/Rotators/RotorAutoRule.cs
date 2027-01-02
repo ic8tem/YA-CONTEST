@@ -20,11 +20,20 @@ public static class RotorAutoRule
         return d > Math.Clamp(beamWidth, 5, 180) / 2 + 1e-9;
     }
 
-    /// <summary>Vero se il rotore deve girare da solo. Con «fuori dal fascio» e posizione non nota si gira: non c'è altro modo di saperlo.</summary>
-    public static bool Turn(RotorAutoMode mode, double az, double? rotorAz, double beamWidth, bool bidirectional = false) => mode switch
+    /// <summary>Vero se il rotore deve girare da solo. Con «fuori dal fascio» e posizione non nota si gira: non c'è altro modo di saperlo.
+    /// Mentre si chiama CQ (<paramref name="run"/>) mai: chi aspetta nella direzione di prima non sentirebbe più.</summary>
+    public static bool Turn(RotorAutoMode mode, double az, double? rotorAz, double beamWidth, bool bidirectional = false, bool run = false) => run ? false : mode switch
     {
         RotorAutoMode.Always => true,
         RotorAutoMode.OutOfLobe => rotorAz == null || OutOfLobe(az, rotorAz, beamWidth, bidirectional),
         _ => false,
     };
+
+    /// <summary>L'antenna è già a <paramref name="az"/>, o ci sta andando (<paramref name="target"/>). Posizione non nota: si considera arrivata.</summary>
+    public static bool Settled(double az, double? rotorAz, double? target, bool bidirectional = false)
+    {
+        if ((target ?? rotorAz) is not double r) return true;
+        double d = Math.Abs(RotorPlanner.AngDiff(az, r));
+        return (bidirectional ? Math.Min(d, 180 - d) : d) <= 6;   // molti controllori si fermano qualche grado prima
+    }
 }

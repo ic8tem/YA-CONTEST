@@ -83,6 +83,10 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public string TourSteps { get; set; } = "0/60, 90/60, 180/60, 270/60";
     /// <summary>Raggio (km) entro cui si cercano i quadratini più popolati.</summary>
     public int TourKm { get; set; } = 750;
+    /// <summary>Il giro d'ascolto gira anche mentre si chiama CQ. Spento di serie: durante il CQ l'antenna non si muove da sola.</summary>
+    public bool TourCq { get; set; }
+    /// <summary>CQ per ogni direzione, con la voce qui sopra accesa.</summary>
+    public int TourCqCount { get; set; } = 3;
     /// <summary>La previsione tropo pesa sulla direzione consigliata.</summary>
     public bool PointingTropo { get; set; } = true;
     /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>

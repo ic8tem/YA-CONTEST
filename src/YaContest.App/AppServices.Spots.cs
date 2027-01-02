@@ -41,8 +41,8 @@ public sealed partial class AppServices
             return;
         }
         NoteOpening(s);
-        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»)
-        bool beacon = BandPlan.IsBeacon(s.Call, s.FreqKHz);   // non è una stazione da lavorare né una direzione da consigliare
+        bool beacon = BeaconSpots.Is(s.FreqKHz, s.Call, s.Comment, s.RbnType);
+        // modulo VHF: spot da 50 MHz in su, con il locatore del commento («chi è nel mio fascio»); i beacon non si lavorano
         if (_vhf != null && !beacon && s.FreqKHz >= 50000 && _vhf.Clients > 0 && !SpotTooFar(new SpotItem(s.FreqKHz, s.Call, s.Spotter, s.Comment, s.TimeUtc, ""))) Safe(() => _vhf.SendSpot(s.Call, KstFreq.Locator(s.Comment), s.FreqKHz, s.TimeUtc));
         if (session != null && band != null && session.Def.Bands.Count > 0 && !session.Def.Bands.Contains(band.Name))
         {   // bande fuori dal contest
@@ -56,7 +56,7 @@ public sealed partial class AppServices
         if (session != null)
         {
             SpotExchange(item);   // legge subito il commento (IOTA, locatore, zona...): resta noto anche se uno spot dopo non lo ripete
-            if (SpotAllowed(item)) ToastOtherMode(item);
+            if (SpotAllowed(item)) { if (!beacon) ToastOtherMode(item); }
             else if (Diagnostics.On(LogTopic.Spots)) Diagnostics.Trace(LogTopic.Spots, "Band map", $"{s.Call} {s.FreqKHz:0.0}: nascosto, modo {SpotMode(item)} fuori dal contest");
         }
         _w.SpotsPanel.Add(item);

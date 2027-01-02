@@ -69,6 +69,7 @@ public sealed partial class AppServices
             _w.ProposeLocator(loc);
         }
 
+        bool refused = false;   // il motivo l'ha già detto TurnRotor: non va coperto
         if (g.Rotate)
         {
             var target = loc.Length >= 4 ? loc : call.Length >= 3 ? KnownLocator(call) ?? "" : "";
@@ -78,10 +79,11 @@ public sealed partial class AppServices
             {
                 var az = YaContest.Core.Geo.Locator.Azimuth(_s.Station.Locator, target[..Math.Min(6, target.Length)]);
                 var deg = Bearing.Norm360(az + (g.LongPath ? 180 : 0));
-                if (TurnRotor(deg)) { RotorHand(); msg.Add($"rotore → {deg:0}°" + (g.LongPath ? " (percorso lungo)" : "")); }   // il giro d'ascolto si ferma solo se l'antenna parte davvero
+                refused = !TurnRotor(deg);
+                if (!refused) { RotorHand(); msg.Add($"rotore → {deg:0}°" + (g.LongPath ? " (percorso lungo)" : "")); }   // il giro d'ascolto si ferma solo se l'antenna parte davvero
             }
         }
-        if (msg.Count > 0) _w.Toast(string.Join(" · ", msg));
+        if (msg.Count > 0 && !refused) _w.Toast(string.Join(" · ", msg));
         if (g.Id.Length > 0) VhfAlertDone(g.Id, VhfLinkAlertDone.Go);
         return true;
     }

@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Dove chiamare CQ da 50 MHz in su: quanto stare lontani da ogni voce secondo la sua forza (3 kHz dai deboli, fino a 10 dai fortissimi),
-// quali tratti di banda guardare (senza beacon né frequenze che da noi non si usano) e le frequenze di chiamata da lasciare libere.
+// Dove chiamare CQ da 50 MHz in su: quanto stare lontani da ogni voce secondo la sua forza (3 kHz dai deboli, fino a 10 dai fortissimi)
+// e le frequenze di chiamata da lasciare libere. I tratti di banda da guardare li dice BandGaps.FreeForCq.
 using YaContest.Core.Model;
 
 namespace YaContest.Core.Contest;
@@ -17,22 +17,6 @@ public static class CqSpace
     {
         if (snrDb is not { } db || maxKHz <= minKHz) return minKHz;
         return minKHz + (maxKHz - minKHz) * Math.Clamp((db - WeakDb) / (StrongDb - WeakDb), 0, 1);
-    }
-
-    /// <summary>Tratti della banda da guardare. In HF, e dove non c'è un piano scelto, la banda intera.</summary>
-    public static IReadOnlyList<(double Lo, double Hi)> Spans(Band b, Mode mode)
-    {
-        if (mode == Mode.FM && b.Name == "2") return new[] { (144500.0, 144794.0), (145194.0, 145594.0) };
-        if (mode == Mode.FM && b.Name == "70cm") return new[] { (433000.0, 434600.0) };
-        bool phone = mode is Mode.SSB or Mode.AM or Mode.FM;
-        return b.Name switch
-        {
-            "6" => new[] { (phone ? 50100.0 : 50080.0, 50400.0) },
-            "2" => new[] { (phone ? 144150.0 : 144025.0, 144400.0) },
-            "70cm" => new[] { (phone ? 432150.0 : 432025.0, 432400.0) },
-            "23cm" => new[] { (phone ? 1296150.0 : 1296025.0, 1296800.0) },
-            _ => new[] { (b.LowKHz, b.HighKHz) },
-        };
     }
 
     /// <summary>Frequenza di chiamata della banda (kHz) in SSB o in CW; null dove non c'è o in altri modi.</summary>

@@ -51,14 +51,6 @@ public static class BandPlan
 
     // ------------------------------------------------------------------ da 50 MHz in su
 
-    /// <summary>Segmenti dei beacon (kHz, frequenza vera).</summary>
-    static readonly (double Lo, double Hi)[] BeaconSegments = { (144400, 144500), (432400, 432490), (1296800, 1296994) };
-    public static bool InBeaconSegment(double khz) => BeaconSegments.Any(b => khz >= b.Lo && khz <= b.Hi);
-
-    /// <summary>Un beacon, per il nominativo (/B, /BCN) o perché sta nel loro segmento: si ascolta, non si lavora.</summary>
-    public static bool IsBeacon(string call, double khz) =>
-        InBeaconSegment(khz) || call.EndsWith("/B", StringComparison.OrdinalIgnoreCase) || call.EndsWith("/BCN", StringComparison.OrdinalIgnoreCase);
-
     /// <summary>Bande col confine scelto dall'utente: la parte in banda stretta, dove finisce il CW e comincia la SSB, e dove finisce
     /// (da lì APRS, FM e ripetitori).</summary>
     static readonly Dictionary<string, (double From, double Phone, double To)> Narrow = new()
@@ -70,7 +62,7 @@ public static class BandPlan
     static Mode? VhfMode(double khz, IReadOnlyCollection<Mode>? contest)
     {
         if (contest is { Count: 1 }) return contest.First();   // Marconi: CW ovunque
-        if (Ft8Spots.FrequencySaysFt8(khz) || Ft8Spots.FrequencySaysFt4(khz) || InBeaconSegment(khz)) return null;
+        if (Ft8Spots.FrequencySaysFt8(khz) || Ft8Spots.FrequencySaysFt4(khz) || BeaconSpots.InSegment(khz)) return null;
         if (Band.FromKHz(khz) is not { } b || !Narrow.TryGetValue(b.Name, out var n) || khz < n.From || khz >= n.To) return null;
         return khz < n.Phone ? Mode.CW : Mode.SSB;
     }

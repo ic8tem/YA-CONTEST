@@ -1,7 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Striscia gialla con gli avvisi del modulo VHF, uguale nei due programmi: sked vicini (Vai, Aspetta, chiudi), messaggi scritti a me
 // nella chat ON4KST (Rispondi), chat caduta, sked troppo vicini o andati a vuoto (preparano il messaggio). Resta finché non si risponde, non toglie la tastiera e non copre niente (il resto si
-// sposta). Dalla tastiera, sulla prima riga: Alt+V (Vai / Rispondi), Alt+P (Aspetta), Alt+X (chiudi).
+// sposta). Dalla tastiera, sulla prima riga: Alt+O (Vai / Rispondi), Alt+P (Aspetta), Alt+X (chiudi).
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -53,13 +53,13 @@ public sealed class AlertStrip : Border
         }
         if (a.Kind == VhfLinkAlert.Sked)
         {
-            B(first ? "Vai (Alt+V)" : "Vai", () => Go?.Invoke(a), a.Rotate ? "QSY, modo, nominativo e locatore nei campi, rotore" : "QSY, modo, nominativo e locatore nei campi");
+            B(first ? "Vai (Alt+O)" : "Vai", () => Go?.Invoke(a), a.Rotate ? "QSY, modo, nominativo e locatore nei campi, rotore" : "QSY, modo, nominativo e locatore nei campi");
             foreach (var m in VhfAlerts.WaitMinutes)
                 B(m == VhfAlerts.WaitMinutes[0] ? $"Aspetta {m} min" : first && m == VhfAlerts.KeyWait ? $"{m} min (Alt+P)" : $"{m} min", () => Wait?.Invoke(a, m), "Toglie l'avviso e lo ripete dopo questi minuti");
         }
         if (a.Retry) B("Riprova…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio per riprovare: lo rileggi e lo mandi tu");
-        if (a.Kind == VhfLinkAlert.Clash) B(first ? "Sposta " + a.Call + "… (Alt+V)" : "Sposta " + a.Call + "…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio per spostare lo sked: lo rileggi e lo mandi tu");
-        if (a.Kind == VhfLinkAlert.Message) B(first ? "Rispondi (Alt+V)" : "Rispondi", () => Reply?.Invoke(a), "Apre la risposta nel modulo VHF, senza mandarla");
+        if (a.Kind == VhfLinkAlert.Clash) B(first ? "Sposta " + a.Call + "… (Alt+O)" : "Sposta " + a.Call + "…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio per spostare lo sked: lo rileggi e lo mandi tu");
+        if (a.Kind == VhfLinkAlert.Message) B(first ? "Rispondi (Alt+O)" : "Rispondi", () => Reply?.Invoke(a), "Apre la risposta nel modulo VHF, senza mandarla");
         B(first ? "✕ (Alt+X)" : "✕", () => Closed?.Invoke(a), a.Kind == VhfLinkAlert.Sked ? "Chiude questo avviso: quello all'ora dello sked arriva lo stesso" : "Chiude l'avviso");
         var t = new TextBlock { Foreground = Brushes.Black, FontSize = 13, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
         // un messaggio si apre anche con un clic sulla riga
@@ -87,11 +87,11 @@ public sealed class AlertStrip : Border
     /// <summary>La riga va via subito, prima che arrivi l'elenco nuovo.</summary>
     public void Drop(VhfLinkAlert a) => Show(_items.Where(x => x.Id != a.Id).ToList());
 
-    /// <summary>Alt+V, Alt+P e Alt+X, solo con un avviso a video.</summary>
+    /// <summary>Alt+O, Alt+P e Alt+X, solo con un avviso a video (Alt+V è del rapporto ricevuto: radio e antenna non si muovono con quello).</summary>
     public bool HandleKey(KeyEventArgs e)
     {
         if (e.KeyModifiers != KeyModifiers.Alt || _items.FirstOrDefault() is not { } a) return false;
-        if (e.Key == Key.V && a.Kind != VhfLinkAlert.ChatLost) { if (a.Kind == VhfLinkAlert.Sked) Go?.Invoke(a); else Reply?.Invoke(a); return true; }
+        if (e.Key == Key.O && a.Kind != VhfLinkAlert.ChatLost) { if (a.Kind == VhfLinkAlert.Sked) Go?.Invoke(a); else Reply?.Invoke(a); return true; }
         if (e.Key == Key.X) { Closed?.Invoke(a); return true; }
         if (e.Key == Key.P && a.Kind == VhfLinkAlert.Sked) { Wait?.Invoke(a, VhfAlerts.KeyWait); return true; }
         return false;

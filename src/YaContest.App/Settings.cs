@@ -421,6 +421,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Obiettivo della finestra «Andamento del rate» (0 = nessuno), in QSO o in punti.</summary>
     public long RateTarget { get; set; }
     public bool RateTargetIsScore { get; set; }
+    /// <summary>Tabella per operatore nella finestra del rate e nel riepilogo del punteggio, quando nel log ce n'è più d'uno.</summary>
+    public bool OperatorTable { get; set; } = true;
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
     /// <summary>Su Windows 7, 8 e 8.1 dice fino a quando arrivano le novità (OldWindows).</summary>

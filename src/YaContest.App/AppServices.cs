@@ -2812,6 +2812,7 @@ public sealed partial class AppServices : IDisposable
         sb.AppendLine("Banda      QSO   Punti   Molt.");
         foreach (var b in r.ByBand) sb.AppendLine($"{b.Band,-8} {b.Qsos,5} {b.Points,7} {b.Mults.Values.Sum(),7}");
         sb.AppendLine();
+        AddOperators(sb, s);
         sb.AppendLine($"QSO validi {r.Qsos}  doppi {r.Dupes}  QTC {r.Qtcs}");
         sb.AppendLine($"Punti {r.Points:N0}  Moltiplicatori {r.Mults:0.#}");
         foreach (var (k, v) in r.MultsById) sb.AppendLine($"  {k}: {v}");

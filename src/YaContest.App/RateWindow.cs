@@ -15,7 +15,7 @@ namespace YaContest.App;
 /// <summary>
 /// Finestra «Andamento del rate» (Visualizza, Ctrl+R): rate attuali e migliori, QSO per ora UTC divisi per banda,
 /// modo o run / S&amp;P, curva dei cumulati (QSO, punti o punteggio) con un log precedente a confronto, tabelle per
-/// banda e per modo, proiezione a fine contest e obiettivo. Si aggiorna da sola dopo ogni QSO. I conti stanno in
+/// banda, per modo e per operatore, proiezione a fine contest e obiettivo. Si aggiorna da sola dopo ogni QSO. I conti stanno in
 /// <see cref="RateStats"/> (Core).
 /// </summary>
 public sealed class RateWindow : Window
@@ -23,7 +23,10 @@ public sealed class RateWindow : Window
     readonly MainWindow _w;
     readonly RateChart _chart = new();
     readonly WrapPanel _tiles = new() { Margin = new Thickness(0, 0, 0, 6) };
-    readonly Grid _bandTable = new(), _modeTable = new();
+    readonly Grid _bandTable = new(), _modeTable = new(), _opTable = new();
+    readonly StackPanel _opBox = new() { Spacing = 4, Margin = new Thickness(0, 10, 0, 0), IsVisible = false };
+    readonly TextBlock _opNote = Ui.Text("", 11, false, "YaMuted");
+    OperatorStats? _opShown;
     readonly TextBlock _proj = Ui.Text("", 12, false, "YaText");
     readonly TextBlock _target = Ui.Text("", 12, true, "YaText");
     readonly TextBox _targetBox = new() { Watermark = "es. 1500", Width = 110 };
@@ -82,6 +85,11 @@ public sealed class RateWindow : Window
         Grid.SetColumn(mt, 2);
         tables.Children.Add(bt); tables.Children.Add(mt);
 
+        var byOp = new CheckBox { Content = "Per operatore (anche nel riepilogo del punteggio)", IsChecked = _w.Settings.OperatorTable };
+        byOp.IsCheckedChanged += (_, _) => { _w.Settings.OperatorTable = byOp.IsChecked == true; _w.Settings.Save(); FillOperators(); };
+        _opNote.TextWrapping = TextWrapping.Wrap;
+        _opBox.Children.Add(byOp); _opBox.Children.Add(_opTable); _opBox.Children.Add(_opNote);
+
         var projBox = new StackPanel { Spacing = 4, Margin = new Thickness(0, 10, 0, 0) };
         projBox.Children.Add(Ui.Text("Proiezione a fine contest", 13, true, "YaText"));
         projBox.Children.Add(_proj); projBox.Children.Add(tgt); projBox.Children.Add(_target);
@@ -89,7 +97,7 @@ public sealed class RateWindow : Window
         _chart.Height = 400;
         var body = new StackPanel { Margin = new Thickness(12, 10, 12, 12) };
         body.Children.Add(_tiles); body.Children.Add(bar); body.Children.Add(_chart); body.Children.Add(_prevInfo);
-        body.Children.Add(tables); body.Children.Add(projBox);
+        body.Children.Add(tables); body.Children.Add(_opBox); body.Children.Add(projBox);
         Content = new ScrollViewer { Content = body };
 
         FillPrevList();
@@ -222,11 +230,44 @@ public sealed class RateWindow : Window
         Cell(row, 3, F(rows.Sum(x => x.Mults)), true); Cell(row, 4, rows.Count > 0 ? "100 %" : "", true); Cell(row, 5, $"{rows.Sum(x => x.LastHour)}/h", true);
     }
 
+    /// <summary>Tabella per operatore, coi QSO di tutte le postazioni; con un operatore solo non compare.</summary>
+    void FillOperators()
+    {
+        OperatorStats? st = null;
+        try { if (_w.Session is { } s && _w.Services is { } sv) st = sv.OperatorsOf(s); }
+        catch (Exception ex) { Diagnostics.Write("Rate per operatore", ex); }
+        _opBox.IsVisible = st?.Any == true;
+        bool on = _opBox.IsVisible && _w.Settings.OperatorTable;
+        _opTable.IsVisible = _opNote.IsVisible = on;
+        if (!on) return;
+        _opNote.Text = string.Join("\n", st!.Notes(_w.Session!.Score, _w.Session.Engine.Group != null).Prepend(st.HoursNote));
+        if (ReferenceEquals(st, _opShown)) return;   // log uguale: niente da ridisegnare
+        _opShown = st;
+        _opTable.Children.Clear();
+        _opTable.ColumnDefinitions = new ColumnDefinitions("Auto,*,*,*,*,*,*");
+        _opTable.RowDefinitions = new RowDefinitions(string.Join(",", Enumerable.Repeat("Auto", st.Rows.Count + 2)));
+        void Line(int r, bool head, params string[] cells)
+        {
+            for (int c = 0; c < cells.Length; c++)
+            {
+                var tb = Ui.Text(cells[c], 12, head, head ? "YaMuted" : "YaText", !head);
+                tb.Margin = new Thickness(0, 1, 12, 1);
+                tb.HorizontalAlignment = c == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+                Grid.SetRow(tb, r); Grid.SetColumn(tb, c); _opTable.Children.Add(tb);
+            }
+        }
+        void Row(int r, bool head, string name, OperatorRow x) =>
+            Line(r, head, name, F(x.Qsos), F(x.Points), F(x.Mults), TimeReport.Hm(x.OnMinutes), OperatorStats.Rate(x.Best60Min), OperatorStats.Rate(x.Best10Min));
+        Line(0, true, OperatorStats.Heads.ToArray());
+        for (int i = 0; i < st.Rows.Count; i++) Row(i + 1, false, st.Rows[i].Name, st.Rows[i]);
+        Row(st.Rows.Count + 1, true, "Tot.", st.Total);
+    }
+
     /// <summary>Ricalcola e ridisegna (dopo ogni QSO, al cambio delle scelte e ogni 30 secondi).</summary>
     public void Fill()
     {
         var s = _w.Session;
-        if (s == null) { _tiles.Children.Clear(); _tiles.Children.Add(Ui.Text("Nessun contest aperto", 13)); return; }
+        if (s == null) { _opBox.IsVisible = false; _tiles.Children.Clear(); _tiles.Children.Add(Ui.Text("Nessun contest aperto", 13)); return; }
         var now = DateTime.UtcNow;
         var dur = s.Def.Rules?.Timing?.DurationHours;
         if (s.Score.Generation != _scoreGen || s.Log.Count < _scoreCount) { _scoreCache.Clear(); _shadowLog = null; _shadow = null; }
@@ -249,6 +290,7 @@ public sealed class RateWindow : Window
 
         Table(_bandTable, "Banda", st.ByBand);
         Table(_modeTable, "Modo", st.ByMode);
+        FillOperators();
 
         // proiezione
         var p = st.Projection!;

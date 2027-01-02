@@ -29,7 +29,7 @@ Architecture: $DEB
 Maintainer: YA-CONTEST (IC8TEM) <https://github.com/ic8tem/YA-CONTEST/issues>
 Installed-Size: $size
 Depends: libc6 (>= 2.27), libgcc-s1 | libgcc1, libstdc++6, zlib1g, libfontconfig1, libx11-6, libice6, libsm6,
- libicu78 | libicu77 | libicu76 | libicu75 | libicu74 | libicu73 | libicu72 | libicu71 | libicu70 | libicu69 | libicu67 | libicu66 | libicu63 | libicu60
+ libicu82 | libicu81 | libicu80 | libicu79 | libicu78 | libicu77 | libicu76 | libicu75 | libicu74 | libicu73 | libicu72 | libicu71 | libicu70 | libicu69 | libicu67 | libicu66 | libicu63 | libicu60
 Recommends: pkexec | policykit-1, libhamlib4t64 | libhamlib4, libssl3t64 | libssl3 | libssl1.1, libasound2t64 | libasound2
 Homepage: https://github.com/ic8tem/YA-CONTEST
 Description: logger per contest radioamatoriali HF e VHF

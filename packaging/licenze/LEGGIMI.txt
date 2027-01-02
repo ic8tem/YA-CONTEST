@@ -1,0 +1,18 @@
+Licenze delle parti di altri dentro YA-CONTEST (il programma è GPL-3.0-or-later: vedi LICENSE)
+
+Avalonia.txt                  interfaccia (MIT)
+ANGLE.txt                     grafica su Windows (BSD-3-Clause)
+SkiaSharp-HarfBuzzSharp.txt   disegno e testi (MIT), con le licenze di quello che contengono
+MicroCom.txt                  usato da Avalonia (MIT)
+Tmds.DBus.txt                 usato da Avalonia su Linux (MIT)
+dotnet.txt                    .NET, compresi System.IO.Ports e Microsoft.Data.Sqlite (MIT), con le licenze di quello che contiene
+SQLitePCLRaw.txt              lettura dei file SQLite (Apache-2.0)
+ONNX-Runtime.txt              esegue DeepCW (MIT); manca nei pacchetti per Windows 7, Alpine e Raspberry a 32 bit
+DeepCW.txt                    decodificatore CW di e04 (MIT)
+DeepRTTY.txt                  decodificatore RTTY di e04 (MIT)
+Concentus-Opus.txt            audio Opus della stazione remota (BSD-3-Clause)
+Inter-OFL.txt                 carattere Inter (SIL Open Font License 1.1)
+RobotoMono-OFL.txt            carattere Roboto Mono (SIL Open Font License 1.1)
+
+Nella cartella del programma: RNNOISE-BSD.txt (riduzione del rumore) e, su Windows, HAMLIB-LGPL.txt (comando delle radio).
+Gli altri crediti sono in README.md.

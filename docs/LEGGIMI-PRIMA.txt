@@ -1,5 +1,5 @@
-YA-CONTEST 0.1 — prima prova
-=============================
+YA-CONTEST
+==========
 
 Avvio
 - Windows: decomprimere la cartella e lanciare YA-CONTEST.exe (non serve installare .NET).

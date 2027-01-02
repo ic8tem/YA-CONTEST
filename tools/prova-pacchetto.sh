@@ -5,6 +5,7 @@ set -eu
 t="$(mktemp -d)"; cp -r "$1"/. "$t/"; cd "$t"; touch portable.txt   # profilo dentro la copia
 chmod +x YA-CONTEST YA-CONTEST-VHF
 ./YA-CONTEST --prova-pacchetto
+for f in Avalonia dotnet ONNX-Runtime DeepCW DeepRTTY Concentus-Opus SkiaSharp-HarfBuzzSharp; do [ -s "licenze/$f.txt" ] || { echo "manca licenze/$f.txt"; exit 1; }; done
 command -v xvfb-run >/dev/null || { echo "manca xvfb-run: finestra non provata"; exit 0; }
 for p in YA-CONTEST YA-CONTEST-VHF; do
   # deve restare aperto finché non lo si ferma: timeout esce con 124 (143 in Alpine)

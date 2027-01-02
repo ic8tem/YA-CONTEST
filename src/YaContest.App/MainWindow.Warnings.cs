@@ -22,23 +22,18 @@ public partial class MainWindow
         var now = FocusManager?.GetFocusedElement() as TextBox;
         var from = _rstBack is { } b && now == b.Rst ? (b.From, b.Caret) : now != null && now != box && (now == _call || _exch.Contains(now)) ? (now, now.CaretIndex) : (_call, (_call.Text ?? "").Length);
         box.Focus();
-        var (a, z) = RstCheck.SecondDigit(box.Text);
+        var (a, z) = EntryFocus.Selection(true, box.Text);
         box.CaretIndex = z; box.SelectionStart = a; box.SelectionEnd = z;
         _rstBack = (box, from.Item1, from.Item2);
     }
 
-    /// <summary>Invio, Spazio o Tab nel rapporto aperto così, e sempre in RST tx: il cursore torna dov'era. Falso se non c'entra.</summary>
+    /// <summary>Invio, Spazio o Tab nel rapporto aperto così: il cursore torna dov'era. Falso se ci si è arrivati in un altro modo.</summary>
     bool RstDone(TextBox tb)
     {
         var back = _rstBack; _rstBack = null;
-        if (back is { } b && b.Rst == tb)
-        {
-            b.From.Focus();
-            b.From.SelectionStart = b.From.SelectionEnd = b.From.CaretIndex = Math.Min(b.Caret, (b.From.Text ?? "").Length);
-            return true;
-        }
-        if (tb != _sentRstBox) return false;
-        if (EntryCall.Length < 3) _call.Focus(); else FocusNext(_call);   // arrivati col mouse: avanti col QSO
+        if (back is not { } b || b.Rst != tb) return false;
+        b.From.Focus();
+        b.From.SelectionStart = b.From.SelectionEnd = b.From.CaretIndex = Math.Min(b.Caret, (b.From.Text ?? "").Length);
         return true;
     }
 

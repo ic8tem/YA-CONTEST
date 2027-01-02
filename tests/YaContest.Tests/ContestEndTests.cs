@@ -1,0 +1,101 @@
+using YaContest.App;
+using YaContest.Core.Contest;
+using YaContest.Core.Model;
+using Xunit;
+
+namespace YaContest.Tests;
+
+/// <summary>R1: conto alla rovescia e QSO fatti dopo la fine della gara.</summary>
+public class ContestEndTests
+{
+    static readonly string Root = FindRoot();
+    static string FindRoot() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }
+    static ContestDefinition Def(string id) => ContestDefinition.FromJson(File.ReadAllText(Path.Combine(Root, "data", "contests", id + ".json")));
+    static readonly StationInfo Me = new() { Call = "IC8TST", Locator = "JN70CN" };
+    static DateTime U(int mo, int d, int h, int mi = 0, int s = 0) => new(2026, mo, d, h, mi, s, DateTimeKind.Utc);
+    static Qso Q(string call, DateTime t, string band = "2", string loc = "JN48AA") => new() { Call = call, Band = band, Mode = Mode.SSB, RcvdExch = new[] { "59", "001", loc }, TimeUtc = t };
+
+    [Fact]
+    public void ContoEFine()
+    {
+        var e = ContestEnd.For(Def("IARUR1VHF"), "")!;   // 145 MHz: 5-6 settembre 2026, 14-14 UTC
+        Assert.Equal("", e.Text(U(9, 6, 13, 40)));
+        Assert.Equal("Fine fra 15 min", e.Text(U(9, 6, 13, 45)));
+        Assert.Equal("Fine fra 1 min", e.Text(U(9, 6, 13, 59, 30)));
+        Assert.Equal(ContestEnd.Over, e.Text(U(9, 6, 14)));
+        Assert.Equal("", e.Text(U(9, 8, 14)));           // due giorni dopo non si scrive più niente
+        Assert.Equal("", e.Text(U(9, 5, 13, 50)));       // prima dell'inizio
+        Assert.Null(e.EndedBefore(U(9, 6, 13, 59, 59)));
+        Assert.Equal(U(9, 6, 14), e.EndedBefore(U(9, 6, 14)));
+        Assert.Equal(U(9, 6, 14), e.EndedBefore(U(9, 6, 14, 0, 59)));
+        Assert.Null(e.EndedBefore(U(8, 1, 10)));         // un giorno qualunque
+    }
+
+    [Fact]
+    public void PiuTappeNelloStessoLog_OgnunaConLaSuaFine()
+    {
+        var e = ContestEnd.For(Def("IARUR1VHF"), "")!;   // UHF: 3-4 ottobre
+        Assert.Null(e.EndedBefore(U(10, 3, 15)));        // la tappa dopo non è «dopo la fine» di quella prima
+        Assert.Equal(U(10, 4, 14), e.EndedBefore(U(10, 4, 14, 4)));
+    }
+
+    [Fact]
+    public void FineAMezzanotte()
+    {
+        var d = Def("CQWWCW");   // 28-29 novembre 2026
+        var e = ContestEnd.For(d, "")!;
+        Assert.Null(e.EndedBefore(U(11, 29, 23, 59, 59)));
+        Assert.Equal(U(11, 30, 0), e.EndedBefore(U(11, 30, 0)));
+        Assert.Equal("Fine fra 10 min", e.Text(U(11, 29, 23, 50)));
+    }
+
+    [Theory]
+    [InlineData("IAC")]           // ore diverse d'estate e d'inverno, una serata per banda
+    [InlineData("SEZVUSHF")]
+    [InlineData("DX")]
+    public void FineNonCerta_NienteScritta(string id)
+    {
+        if (ContestEnd.For(Def(id), "") is not { } e) return;
+        // se la definizione basta, l'ora dev'essere una sola
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(Def(id).When, @"\d\d:\d\d.\d\d:\d\d").Select(m => m.Value).Distinct());
+        Assert.Equal("", e.Text(U(8, 12, 3)));
+    }
+
+    [Fact]
+    public void Iac_NonCerta() => Assert.Null(ContestEnd.For(Def("IAC"), ""));
+
+    [Fact]
+    public void DopoLaFine_NelLogAZero_NonOccupaENonDaMoltiplicatori()
+    {
+        var e = new ScoringEngine(Def("IARUR1VHF"), Me, null) { End = ContestEnd.For(Def("IARUR1VHF"), "") };
+        var log = new[] { Q("DL1ABC", U(9, 6, 13, 59, 59)), Q("OK1XYZ", U(9, 6, 14, 4)), Q("DL1ABC", U(9, 6, 14, 5)) };
+        var r = e.Score(log);
+        Assert.True(log[0].Points > 0); Assert.Equal(log[0].Points, r.Points);
+        Assert.Equal(new[] { 0, 0 }, log.Skip(1).Select(q => q.Points)); Assert.DoesNotContain(log, q => q.IsDupe);
+        Assert.Equal(3, r.Qsos);
+        Assert.Contains("dopo la fine della gara (14:00 UTC): 0 punti", RiskyQsos.Find(e, log, null).Select(x => x.ReasonText).Last());
+        Assert.Contains(RulesChecker.Check(e, log.ToList(), ""), m => m.Contains("2 QSO dopo la fine della gara"));
+        var ev = e.Evaluate(Q("F1ABC", U(9, 6, 14, 6)), log);
+        Assert.Equal(0, ev.Points); Assert.Contains(ev.RuleWarnings, w => w.StartsWith("dopo la fine della gara"));
+        // senza la fine i punti sono quelli di sempre
+        Assert.True(new ScoringEngine(Def("IARUR1VHF"), Me, null).Score(log.Select(q => Q(q.Call, q.TimeUtc)).ToArray()).Points > r.Points);
+    }
+
+    [Fact]
+    public void Sessione_IncrementaleUgualeAlRicalcolo_EInizioSceltoAMano()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "ya-end-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var s = new ContestSession(Def("IARUR1VHF"), Me, null, Path.Combine(dir, "a.yalog"));
+            foreach (var q in new[] { Q("DL1ABC", U(9, 6, 13)), Q("OK1XYZ", U(9, 6, 14, 4)), Q("F1ABC", U(9, 6, 13, 30)) }) s.Add(q);
+            Assert.Equal(0, s.Log[1].Points);
+            long inc = s.Score.Score; s.Rescore(); Assert.Equal(inc, s.Score.Score);
+            s.SetStartOverride(U(9, 5, 15));   // un'ora più tardi: 14:04 è ancora gara
+            Assert.True(s.Log[1].Points > 0); Assert.True(s.Score.Score > inc);
+            s.SetStartOverride(null); Assert.Equal(inc, s.Score.Score);
+        }
+        finally { try { Directory.Delete(dir, true); } catch { } }
+    }
+}

@@ -27,7 +27,4 @@ public static class RstCheck
     /// <summary>«RST ricevuto 95: controlla»; null se va bene o è vuoto.</summary>
     public static string? Warning(string? rst, Mode mode, bool sent = false) =>
         IsValid(rst, mode) ? null : $"rapporto {(sent ? "inviato" : "ricevuto")} «{rst!.Trim().ToUpperInvariant()}» impossibile";
-
-    /// <summary>La cifra da scrivere quando ti danno un rapporto vero (59 → 52): la seconda. Le lettere in fondo restano.</summary>
-    public static (int Start, int End) SecondDigit(string? text) => (text ?? "").Length >= 2 ? (1, 2) : (0, (text ?? "").Length);
 }

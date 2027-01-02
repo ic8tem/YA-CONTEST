@@ -265,8 +265,8 @@ public sealed class ContestSession
     public void SaveUnfinished(List<UnfinishedQso> list)
     {
         if (Refuse()) return;
+        Append(new Rec { Op = "todo", U = list });   // se il disco rifiuta, l'elenco resta quello di prima
         Unfinished = list;
-        Append(new Rec { Op = "todo", U = list });
     }
 
     /// <summary>I QSO fatti dopo la fine della gara valgono 0 (dove la fine è certa). Spento: punti come prima.</summary>

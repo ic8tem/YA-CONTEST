@@ -17,7 +17,7 @@ public partial class MainWindow
 
     /// <summary>Alt+A qui mette fra i QSO da finire invece che fra i nominativi in attesa.</summary>
     bool TodoInstead => _s.UnfinishedList && _session is { Def.IsStationLog: false } && EntryCall.Length >= 3
-        && UnfinishedQsos.Instead(_freqKHz, _run, ExchangeTyped(), _exch.Any(t => t.IsFocused) || EntryCall.Equals(_esmCall, StringComparison.OrdinalIgnoreCase));
+        && UnfinishedQsos.Instead(_freqKHz, _run, ExchangeTyped(), _sentRstBox.IsFocused || _exch.Any(t => t.IsFocused) || EntryCall.Equals(_esmCall, StringComparison.OrdinalIgnoreCase));
 
     void PutAside()
     {
@@ -69,10 +69,8 @@ public partial class MainWindow
         if (u.SentRst.Length > 0) _sentRstBox.Text = u.SentRst;
         _pendingNote = u.Note;
         _call.Focus(); _call.CaretIndex = u.Call.Length;
-        if (u.Azimuth is int az && Services?.AntennaAz is int now && RotorPlannerDiff(az, now) > 5) Toast($"{u.Call}: l'antenna era a {az}°, ora è a {now}° (tasto destro sull'elenco per girarla)");
+        if (u.Azimuth is int az && Services?.AntennaAz is int now && Math.Abs(YaContest.Radio.Rotators.RotorPlanner.AngDiff(az, now)) > 5) Toast($"{u.Call}: l'antenna era a {az}°, ora è a {now}° (tasto destro sull'elenco per girarla)");
     }
-
-    static double RotorPlannerDiff(double a, double b) => Math.Abs(YaContest.Core.Devices.RotorPlanner.AngDiff(a, b));
 
     /// <summary>La riga «Da finire» sotto i campi: gli ultimi, e quanti altri ce ne sono.</summary>
     void ShowTodo()

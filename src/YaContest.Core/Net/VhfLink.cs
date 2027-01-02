@@ -83,7 +83,7 @@ public sealed class VhfLinkServer : IDisposable
 {
     public const int DefaultPort = 12071;
     /// <summary>Porta in uso: <see cref="DefaultPort"/>, oppure YA_VHF_PORT solo per le prove (due copie sulla stessa macchina).</summary>
-    public static int Port => int.TryParse(Environment.GetEnvironmentVariable("YA_VHF_PORT"), out var p) && p is > 1024 and < 65536 ? p : DefaultPort;
+    public static int Port => int.TryParse(Environment.GetEnvironmentVariable("YA_VHF_PORT"), out var p) && p is > 1024 and < 65536 ? p : Data.TrialProfile.On ? Data.TrialProfile.VhfPort : DefaultPort;
     readonly Func<VhfLinkHello> _hello;
     readonly int _port;
     TcpListener? _listener;

@@ -179,7 +179,7 @@ public sealed class ClusterClient : IDisposable
     public async Task<bool> SendAsync(string command)
     {
         var s = _stream;
-        if (s == null || PracticeLog.Active) return false;
+        if (s == null || PracticeLog.Silent) return false;
         var data = Encoding.Latin1.GetBytes(command + "\r\n");
         await _writeLock.WaitAsync().ConfigureAwait(false);
         try { await s.WriteAsync(data, 0, data.Length).ConfigureAwait(false); return true; }

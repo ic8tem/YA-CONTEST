@@ -18,6 +18,7 @@ public sealed partial class AppServices
 
     string RecorderWanted()
     {
+        if (YaContest.Core.Contest.PracticeLog.Held) return "";   // la scheda audio è dell'altro programma
         bool rec = _s.RecOn && _w.Session != null;
         if (!rec && !_s.HeardOn || _if12 != null) return "";   // con la IF a 12 kHz dalla scheda non arriva audio da ascoltare
         var how = (rec ? $"{_s.RecBeforeS}/{_s.RecAfterS}" : "-") + (_s.HeardOn ? " 30" : "");

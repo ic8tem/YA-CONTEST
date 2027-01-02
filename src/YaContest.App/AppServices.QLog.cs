@@ -82,6 +82,7 @@ public sealed partial class AppServices
         var s = _w.Session;
         if (PracticeRefused()) return;
         if (s == null || s.Log.Count == 0) { _w.Toast("Nessun QSO da inviare"); return; }
+        if (!await Trial.MaySend(_w, _s, "QLog")) return;
         _s.QLog ??= new QLogSettings();
         List<Qso> log;
         lock (s.Log) log = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();

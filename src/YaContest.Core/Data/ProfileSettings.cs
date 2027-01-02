@@ -70,7 +70,7 @@ public static class ProfileSettings
         Url.Match(text.Trim()) is { Success: true } m && (m.Groups[2].Length > 0 || m.Groups[4].Length > 1) ? m.Groups[1].Value + m.Groups[3].Value : null;
 
     // ------------------------------------------------------------------ giro delle voci
-    static JsonObject Parse(string json)
+    internal static JsonObject Parse(string json)
     {
         try { if (JsonNode.Parse(json) is JsonObject o) { _ = o.Count; return o; } }
         catch (Exception ex) when (ex is JsonException or ArgumentException) { }
@@ -78,7 +78,7 @@ public static class ProfileSettings
     }
 
     /// <summary>Ogni testo del file: nome della voce (per un elenco, quello dell'elenco), valore, e come cambiarlo (null = toglierlo).</summary>
-    static void Walk(JsonNode? n, string name, Action<string, string, Action<string?>> f)
+    internal static void Walk(JsonNode? n, string name, Action<string, string, Action<string?>> f)
     {
         static string? Text(JsonNode? v) => v is JsonValue x && x.TryGetValue<string>(out var s) ? s : null;
         try
@@ -93,14 +93,14 @@ public static class ProfileSettings
         catch (ArgumentException) { throw new InvalidDataException("il file delle impostazioni ha una voce scritta due volte"); }
     }
 
-    static JsonNode? Drop(JsonObject o, string name)
+    internal static JsonNode? Drop(JsonObject o, string name)
     {
         JsonNode? had = null;
         foreach (var k in o.Select(p => p.Key).Where(k => k.Equals(name, StringComparison.OrdinalIgnoreCase)).ToList()) { had ??= o[k]; o.Remove(k); }
         return had;
     }
-    static string Value(JsonObject o, string name) => o.FirstOrDefault(p => p.Key.Equals(name, StringComparison.OrdinalIgnoreCase)).Value?.ToString() ?? "";
-    static string Out(JsonObject o) => o.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
+    internal static string Value(JsonObject o, string name) => o.FirstOrDefault(p => p.Key.Equals(name, StringComparison.OrdinalIgnoreCase)).Value?.ToString() ?? "";
+    internal static string Out(JsonObject o) => o.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
 
     /// <summary>Un percorso intero di Windows, di Linux o del Mac, qualunque sia il sistema che legge.</summary>
     public static bool IsRooted(string p) => p.Length > 0 && p[0] is '/' or '\\' || p.Length > 1 && p[1] == ':' && char.IsLetter(p[0]);

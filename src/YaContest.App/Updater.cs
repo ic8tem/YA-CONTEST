@@ -284,11 +284,12 @@ public static partial class Updater
     /// </summary>
     public static string DownloadRoot()
     {
-        if (!OperatingSystem.IsLinux()) return Path.Combine(Path.GetTempPath(), "YA-CONTEST-aggiornamento");
+        var own = YaContest.Core.Data.TrialProfile.On ? "-prova" : "";   // la versione di prova non tocca gli scaricamenti dell'altra
+        if (!OperatingSystem.IsLinux()) return Path.Combine(Path.GetTempPath(), "YA-CONTEST-aggiornamento" + own);
         var cache = Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
         if (cache is not { Length: > 0 } || !Path.IsPathRooted(cache))
             cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache");
-        return Path.Combine(cache, "ya-contest", "aggiornamento");
+        return Path.Combine(cache, "ya-contest", "aggiornamento" + own);
     }
 
     /// <summary>
@@ -332,7 +333,7 @@ public static partial class Updater
         return found;
     }
 
-    static string? ProgramPath(int pid)
+    internal static string? ProgramPath(int pid)
     {
         try
         {

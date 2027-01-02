@@ -90,6 +90,9 @@ public sealed class SendLogWindow : Window
 
     async Task SendAsync()
     {
+        if (_lotw.IsChecked == true && !await Trial.MaySend(this, _s, "LoTW")) _lotw.IsChecked = false;
+        if (_qrz.IsChecked == true && !await Trial.MaySend(this, _s, "QRZ.com")) _qrz.IsChecked = false;
+        if (_lotw.IsChecked != true && _qrz.IsChecked != true) return;
         _s.LotwTqslPath = (_tqsl.Text ?? "").Trim(); var key = (_key.Text ?? "").Trim();
         if (KeyOwner(key) != null) { }   // la chiave di un altro: non si tiene, e QRZ non parte
         else if (Guest is not { } op) _s.QrzLogbookKey = key;

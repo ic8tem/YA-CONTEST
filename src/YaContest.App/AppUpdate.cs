@@ -132,6 +132,7 @@ public sealed partial class AppServices
     /// <summary>Contest in corso? Nel dubbio sì: il controllo automatico può aspettare.</summary>
     async Task<bool> InContestAsync()
     {
+        if (YaContest.Core.Contest.PracticeLog.Held) return true;   // versione di prova con l'altro programma aperto: può essere in gara lui
         try { return await Dispatcher.UIThread.InvokeAsync(() => _w.ContestForUpdate()); } catch { return true; }
     }
 

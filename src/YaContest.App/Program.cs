@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 using Avalonia;
 using Avalonia.Media;
+using YaContest.Core.Data;
 
 namespace YaContest.App;
 
@@ -31,6 +32,7 @@ internal static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (Interlocked.Exchange(ref _falling, 1) == 0) try { Emergency?.Invoke(); } catch { } Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
         ProfileStart.Apply();   // profilo ripreso da un altro PC: prima che si legga o si scriva qualsiasi cosa
+        if (TrialProfile.On) Trial.Problem = TrialProfile.Prepare(AppContext.BaseDirectory);
         Diagnostics.Begin(args);   // --verboso: registro dettagliato dal primo istante
         Render = RenderChoice(args);
         Diagnostics.Trace(LogTopic.Contest, "Avvio", $"disegno: {(Render.Length > 0 ? Render : "automatico")}; cartella {Settings.ConfigDir}");

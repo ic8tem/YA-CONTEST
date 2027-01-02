@@ -147,7 +147,7 @@ public sealed partial class AppServices
         _ = Task.Run(async () =>
         {
             await Task.Delay(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
-            await CheckClockAsync(false).ConfigureAwait(false);
+            if (!PracticeLog.Held) await CheckClockAsync(false).ConfigureAwait(false);
         });
     }
 

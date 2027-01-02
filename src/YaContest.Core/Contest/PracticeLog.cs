@@ -16,6 +16,16 @@ public static class PracticeLog
     /// <summary>Il log aperto è quello di prova. Vale per tutto il programma: si accende prima di aprirlo e si spegne quando ne è aperto un altro.</summary>
     public static bool Active { get => _active; set => _active = value; }
 
+    static volatile bool _held;
+    /// <summary>Versione di prova (TrialProfile) con un altro YA-CONTEST aperto: radio, porte e rete sono sue, qui si tace.</summary>
+    public static bool Held { get => _held; set => _held = value; }
+    /// <summary>Non si trasmette e non si manda niente, per il log di prova o perché è aperto l'altro programma.</summary>
+    public static bool Silent => _active || _held;
+    public static string WhyNoTx => _active ? NoTx : HeldNoTx;
+    public static string WhyNotSent => _active ? NotSent : HeldNotSent;
+    public const string HeldNoTx = "È aperto l'altro YA-CONTEST: da questa prova non si trasmette";
+    public const string HeldNotSent = "È aperto l'altro YA-CONTEST: da questa prova non si manda niente in rete";
+
     public const string NoTx = "Log di prova: non si trasmette";
     public const string NotSent = "Log di prova: non si manda niente in rete";
     public const string NoExport = "Log di prova: non si esporta e non si invia";
@@ -25,7 +35,7 @@ public static class PracticeLog
     public static string WouldSend(string text) => "PROVA, non trasmesso: " + text;
 
     /// <summary>Prima di andare in trasmissione. È un «no», non un guasto: chi chiama non resta con un rilascio da ritentare.</summary>
-    public static void Check() { if (_active) throw new InvalidOperationException(NoTx); }
+    public static void Check() { if (Silent) throw new InvalidOperationException(WhyNoTx); }
 
     /// <summary>Non sta in data/contests: non è un contest da scegliere dall'elenco.</summary>
     public static ContestDefinition Definition { get; } = new()

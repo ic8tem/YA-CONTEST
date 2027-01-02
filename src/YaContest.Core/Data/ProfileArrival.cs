@@ -20,7 +20,11 @@ public enum ArrivalState
 
 /// <param name="Notes">Che cosa va scelto di nuovo su questo PC.</param>
 /// <param name="Copy">Dove sta il profilo che c'era prima; vuoto se non c'era.</param>
-public sealed record ArrivalResult(ArrivalState State, string Text, IReadOnlyList<string> Notes, string Copy);
+public sealed record ArrivalResult(ArrivalState State, string Text, IReadOnlyList<string> Notes, string Copy)
+{
+    /// <summary>È la copia fatta dalla versione di prova (TrialProfile): porte e schede sono le stesse, è lo stesso PC.</summary>
+    public bool Trial { get; init; }
+}
 
 public static class ProfileArrival
 {
@@ -40,6 +44,8 @@ public static class ProfileArrival
         /// <summary>Cartelle grandi che non si copiano: dopo lo scambio si spostano dal profilo di prima (da, a).</summary>
         public Dictionary<string, string> Move { get; set; } = new();
         public int Both { get; set; }
+        /// <summary>Copiato dalla versione di prova, sullo stesso PC.</summary>
+        public bool Trial { get; set; }
     }
 
     static string Root(string profile) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(profile)) + ".arrivo";
@@ -96,7 +102,7 @@ public static class ProfileArrival
                 else if (Directory.Exists(profile))
                 {
                     if (WhyNot(profile, a.PreparedUtc, nowUtc) is { } why)
-                        return new(ArrivalState.Waiting, $"Il profilo dell'altro PC è pronto, ma non è ancora al suo posto: {why}. Ci va da solo alla prossima apertura.", Array.Empty<string>(), "");
+                        return new(ArrivalState.Waiting, $"{Who(a)} è pronto, ma non è ancora al suo posto: {why}. Ci va da solo alla prossima apertura.", Array.Empty<string>(), "") { Trial = a.Trial };
                     Merge(profile, fresh, a);
                     a.Copy = FreeName(profile, nowUtc); Save(profile, a);
                     Rename(profile, a.Copy);
@@ -108,9 +114,11 @@ public static class ProfileArrival
         }
         catch (Exception ex) when (Disk(ex) || ex is InvalidDataException or JsonException or ArgumentException or NotSupportedException)
         {
-            return new(ArrivalState.Failed, $"Il profilo dell'altro PC non si riesce a mettere al suo posto: {ex.Message}\n\nÈ in uso quello di prima, intero. Si riprova alla prossima apertura; per lasciar perdere: File › Riprendi da un altro PC…", Array.Empty<string>(), "");
+            return new(ArrivalState.Failed, $"{Who(a)} non si riesce a mettere al suo posto: {ex.Message}\n\nÈ in uso quello di prima, intero. Si riprova alla prossima apertura; per lasciar perdere: File › Riprendi da un altro PC…", Array.Empty<string>(), "") { Trial = a?.Trial == true };
         }
     }
+
+    static string Who(Note? a) => a?.Trial == true ? "Il profilo copiato dal tuo YA-CONTEST" : "Il profilo dell'altro PC";
 
     static string FreeName(string profile, DateTime nowUtc)
     {
@@ -203,12 +211,12 @@ public static class ProfileArrival
                 if (Directory.Exists(t)) { if (from.StartsWith("log/", StringComparison.Ordinal)) notes.Add($"Registrazioni di questo PC rimaste nella copia di prima: {f}"); continue; }
                 try { Directory.Move(f, t); } catch (Exception ex) when (Disk(ex)) { notes.Add($"Cartella rimasta nella copia di prima: {f}"); }
             }
-        var text = $"Il profilo dell'altro PC è pronto: {a.Logs} log, {a.Qsos} QSO."
+        var text = $"{Who(a)} è pronto: {a.Logs} log, {a.Qsos} QSO."
             + (a.Both > 0 ? $"\n\nLog con lo stesso nome ma diversi: {a.Both}. Ci sono tutti e due; quello che era qui finisce con «_di-questo-PC»." : "")
-            + (had ? $"\n\nQuello che c'era prima su questo PC non è stato cancellato: è in\n{a.Copy}" : "");
-        try { File.WriteAllText(Path.Combine(profile, NotesFile), text + "\n\nDa scegliere di nuovo su questo PC:\n" + string.Join("\n", notes.Select(n => "- " + n)) + "\n"); } catch (Exception ex) when (Disk(ex)) { }
+            + (had ? $"\n\n{(a.Trial ? "Il profilo che la prova aveva prima" : "Quello che c'era prima su questo PC")} non è stato cancellato: è in\n{a.Copy}" : "");
+        if (!a.Trial) try { File.WriteAllText(Path.Combine(profile, NotesFile), text + "\n\nDa scegliere di nuovo su questo PC:\n" + string.Join("\n", notes.Select(n => "- " + n)) + "\n"); } catch (Exception ex) when (Disk(ex)) { }
         try { File.Delete(NoteFile(profile)); Directory.Delete(Root(profile), true); } catch (Exception ex) when (Disk(ex)) { }
-        return new(ArrivalState.Done, text, notes, had ? a.Copy : "");
+        return new(ArrivalState.Done, text, notes, had ? a.Copy : "") { Trial = a.Trial };
     }
 
     /// <summary>Perché adesso non si può né portare né riprendere; null se si può.</summary>

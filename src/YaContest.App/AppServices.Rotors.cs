@@ -19,6 +19,8 @@ public sealed partial class AppServices
 
     /// <summary>C'è almeno un rotore acceso.</summary>
     public bool HasRotor => _rotors.Units.Count > 0;
+    /// <summary>Dov'è girata l'antenna della banda in uso; null se il rotore non lo dice.</summary>
+    public int? AntennaAz => RotorNow?.Azimuth is double az ? (int)Math.Round(Bearing.Norm360(az)) % 360 : null;
     /// <summary>Rotore di riferimento della banda in uso (mappa, stato, modulo VHF).</summary>
     RotorUnit? RotorNow { get { _rotors.SetBand(_w.CurrentBand); return _rotors.Primary(_w.CurrentBand); } }
     /// <summary>Rotori che un comando muove adesso: quelli della banda in uso, o quello scelto finché non si cambia banda.</summary>

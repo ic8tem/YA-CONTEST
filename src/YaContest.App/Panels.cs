@@ -1478,7 +1478,7 @@ public static class QtcMsg
     public static string Name(int k) => k switch
     {
         Roger => "Roger QTC", AgnRows => "QTC: righe daccapo ({N} = numeri)", AgnHeader => "QTC: intestazione daccapo", AgnAll => "QTC: tutto daccapo",
-        Ready => "QTC: pronto a ricevere", AskReady => "QTC: sei pronto?", AskQsl => "QTC: conferma a fine serie", _ => $"F{k}",
+        Ready => "QTC: pronto a ricevere", AskReady => "QTC: sei pronto?", AskQsl => "QTC: conferma a fine serie", EsmFlow.LocKey => "LOC?", _ => $"F{k}",
     };
 }
 

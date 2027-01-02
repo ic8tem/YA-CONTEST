@@ -238,6 +238,7 @@ public sealed partial class AppServices : IDisposable
             TrimMemoryOnce();
             LoadHistoryForContest();
             InvalidateSpotHints();
+            ResetLocCountries();
         }
         catch (Exception ex) { Diagnostics.Write("Banche dati", ex); }
         DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + " oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)" : "Banche dati: " + string.Join(", ", notes);
@@ -474,7 +475,7 @@ public sealed partial class AppServices : IDisposable
             LocatorResult r;
             lock (_locLock) r = _locators.Lookup(call);
             if (r.Best == null) return null;
-            return r.Best + (r.Conflict ? " (in conflitto: " + string.Join(", ", r.Candidates.Take(3).Select(c => c.ToString())) + ")" : "");
+            return r.Best + (r.Conflict ? " (in conflitto: " + LocatorDatabase.ConflictText(r) + ")" : "");
         }
         catch { return null; }
     }
@@ -491,17 +492,13 @@ public sealed partial class AppServices : IDisposable
         var fromLog = _w.Session?.Log.Where(q => q.Call.Equals(call, StringComparison.OrdinalIgnoreCase) && q.Counts)
             .SelectMany(q => q.RcvdExch).LastOrDefault(x => x.Length >= 6 && YaContest.Core.Geo.Locator.IsValid(x));
         if (fromLog != null) return fromLog.ToUpperInvariant()[..6];
+        string? db = null;
+        if (!(call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")))
+            try { lock (_locLock) db = _locators.Lookup(call).Best; } catch { }
         if (HistoryFor(call) is { } h)
             foreach (var k in new[] { "locator", "Loc1", "LOC1", "Grid", "GRID", "Locator", "loc1" })
-                if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) return v.ToUpperInvariant();
-        if (call.EndsWith("/P") || call.EndsWith("/M") || call.EndsWith("/MM") || call.EndsWith("/AM")) return null;
-        try
-        {
-            LocatorResult r;
-            lock (_locLock) r = _locators.Lookup(call);
-            return r.Best;
-        }
-        catch { return null; }
+                if (h.TryGetValue(k, out var v) && v.Length >= 4 && YaContest.Core.Geo.Locator.IsValid(v)) return LocatorConfirm.Fuller(v.ToUpperInvariant(), db);
+        return db;
     }
 
     /// <summary>
@@ -1991,6 +1988,7 @@ public sealed partial class AppServices : IDisposable
                     _wsjtxSeen = DateTime.UtcNow;
                     var mode = st.Mode.ToUpperInvariant() switch { "FT8" => Mode.FT8, "FT4" => Mode.FT4, _ => (Mode?)null };
                     if (mode != null) _wsjtxMode = mode;
+                    if (mode != null) mode = WsjtxModes.Follow(mode.Value, _rig is { Status: DeviceStatus.Connected } rg ? rg.Mode : null, _w.Session?.Def.Modes);
                     // la frequenza la dà la radio se c'è il CAT; il modo segue WSJT-X (la radio vede solo USB/DATA)
                     var khz = _rig == null && st.DialFrequencyHz > 0 ? st.DialFrequencyHz / 1000.0 : _w.FreqKHz;
                     if (mode != null && mode != _w.CurrentMode) { _w.SetRadio(khz, mode); UpdateRx(_w.CurrentMode); }

@@ -15,8 +15,10 @@ namespace YaContest.Core.Contest;
 /// <param name="InExchange">Il cursore è in un campo dello scambio.</param>
 /// <param name="WorkDupes">In RUN un doppio si lavora come gli altri (spesso chi richiama non ha il QSO nel suo log).</param>
 /// <param name="B4Key">Tasto con «QSO B4».</param>
+/// <param name="Missing">Manca un pezzo solo: "nr" o "loc" (<see cref="IncompleteQso.Piece"/>); "" = si fa ripetere tutto.</param>
+/// <param name="NrKey">Tasto con «NR?».</param>
 /// <param name="Force">Ctrl+Invio: con lo scambio completo si saluta e si registra comunque, anche un doppio.</param>
-public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false, bool WorkDupes = false, int B4Key = 7);
+public readonly record struct EsmState(bool Run, string Call, bool Dupe, bool Complete, bool Typed, string AnsweredCall, bool InExchange, bool Force = false, bool WorkDupes = false, int B4Key = 7, string Missing = "", int NrKey = 9);
 
 /// <summary>Messaggi da mandare (tasti F, nell'ordine), se si registra e se il cursore passa allo scambio.</summary>
 public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = false)
@@ -26,6 +28,9 @@ public sealed record EsmStep(int[] Keys, bool Log = false, bool ToExchange = fal
 
 public static class EsmFlow
 {
+    /// <summary>Messaggio «LOC?»: fra le macro dopo F1–F12 e quelli dei QTC.</summary>
+    public const int LocKey = 20;
+
     public static EsmStep Next(in EsmState s)
     {
         var call = s.Call.Trim();
@@ -43,7 +48,7 @@ public static class EsmFlow
         if (s.Dupe && !s.WorkDupes && !(s.Force && s.Complete)) return new(new[] { s.B4Key });   // QSO B4
         if (!received)
             return answered && s.InExchange && Same(call, s.AnsweredCall)
-                ? new(new[] { 8 })                                           // ho già risposto e manca il rapporto: AGN
+                ? new(new[] { s.Missing switch { "loc" => LocKey, "nr" => s.NrKey, _ => 8 } })   // ho già risposto e manca un pezzo: LOC?, NR? o AGN
                 : new(new[] { 5, 2 }, ToExchange: true);                     // suo nominativo e rapporto
         // nominativo corretto dopo la risposta: si ripete giusto prima del TU
         return answered && !Same(call, s.AnsweredCall) ? new(new[] { 5, 3 }, Log: true) : new(new[] { 3 }, Log: true);

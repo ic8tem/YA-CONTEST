@@ -114,7 +114,14 @@ public sealed class ScoringEngine
 
     /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
     /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
-    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours };
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, End = End };
+
+    ContestEnd? _end;
+    /// <summary>Fine della gara, se è certa (<see cref="ContestEnd.For"/>): i QSO dopo valgono 0 e non occupano niente. Null = nessun limite.</summary>
+    public ContestEnd? End { get => _end; set { if (ReferenceEquals(value, _end)) return; _end = value; _state = null; } }
+
+    /// <summary>«dopo la fine della gara (14:00): 0 punti», o null.</summary>
+    public string? LateWarning(DateTime utc) => _end?.EndedBefore(utc) is { } e ? $"dopo la fine della gara ({e:HH:mm} UTC): 0 punti" : null;
 
     /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante (null = tutte): dipende dalla categoria,
     /// vedi <see cref="RulesChecker.BestClockHours"/>. Vale per i contest a somma di punti.</summary>
@@ -675,8 +682,15 @@ public sealed class ScoringEngine
         var x = Prepare(q);
         // X-QSO: non conta e non occupa il posto del QSO buono (la stazione si può rilavorare)
         if (q.XQso) { q.IsDupe = false; q.Points = 0; return; }
-        // modo che il contest non prevede: resta fra i QSO ma vale 0 e non occupa il posto del QSO buono
-        if (!_modeOk[(int)q.Mode]) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
+        // modo che il contest non prevede, o gara già finita: resta fra i QSO ma vale 0 e non occupa il posto del QSO buono
+        if (!_modeOk[(int)q.Mode] || _end?.EndedBefore(q.TimeUtc) != null) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
+        // senza il locatore intero il QSO non vale finché non lo si completa: la stazione si può ricollegare, e quello buono conta
+        if (Half(x))
+        {
+            q.Points = 0; q.DistanceKm = 0; q.IsDupe = st.Dupes.Contains(DupeKey(q));
+            if (q.IsDupe) st.Dupes_++; else { st.Qsos++; Row(st, q.Band).Qsos++; }
+            return;
+        }
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
         if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
         st.Qsos++;
@@ -730,11 +744,47 @@ public sealed class ScoringEngine
 
     static BandScore Row(ScoreState st, string band) => st.ByBand.TryGetValue(band, out var b) ? b : st.ByBand[band] = new BandScore { Band = band };
 
-    /// <summary>Il QSO conta per doppi e moltiplicatori: non è un X-QSO ed è in un modo del contest.</summary>
-    bool Scored(Qso q) => q.Counts && _modeOk[(int)q.Mode];
+    /// <summary>Il QSO conta per doppi e moltiplicatori: non è un X-QSO, è in un modo del contest, non è dopo la fine e ha il locatore intero.</summary>
+    bool Scored(Qso q) => q.Counts && _modeOk[(int)q.Mode] && _end?.EndedBefore(q.TimeUtc) == null && !IsHalf(q);
+
+    /// <summary>Contest a chilometri: il locatore ricevuto manca, o ha 4 caratteri dove ne servono 6. Il QSO vale 0 finché non lo si completa.</summary>
+    public bool IsHalf(Qso q) => Def.Distance != null && Half(Prepare(q));
+
+    bool Half(Ctx x)
+    {
+        if (Def.Distance == null) return false;
+        for (int i = 0; i < x.Fields.Count; i++)
+            if (x.Fields[i] is { Optional: false, Kind: "locator" or "locator4" } f) return !LocatorComplete(f, x.Q.Exch(i), x.Q.Band, x.Q.Call);
+        return false;
+    }
+
+    /// <summary>Il locatore c'è tutto: 6 caratteri, o 4 dove il contest li accetta.</summary>
+    public bool LocatorComplete(ExchangeField f, string? value, string band, string call)
+    {
+        var v = (value ?? "").Trim();
+        return v.Length >= 4 && Locator.IsValid(v) && (v.Length >= 6 || v.Length == 4 && (f.Kind == "locator4" || AllowsLocator4(band, call)));
+    }
 
     /// <summary>Avviso per un modo che il contest non prevede («SSB non previsto da questo contest: 0 punti»), o null.</summary>
     public string? ModeWarning(Mode m) => _modeOk[(int)m] ? null : $"{m} non previsto da questo contest: 0 punti";
+
+    /// <summary>Avviso per una banda che il contest non ha; il punteggio non cambia. Null nel log di stazione e nei QSO generici.</summary>
+    public string? BandWarning(string band) =>
+        band.Length == 0 || Def.Bands.Count == 0 || Def.IsStationLog || Def.Id is "DX" or "DXPEDITION" || Def.Bands.Contains(band, StringComparer.OrdinalIgnoreCase) ? null
+            : $"{BandTimes.Name(band)} non è fra le bande di questo contest";
+
+    /// <summary>
+    /// Perché su questa banda e in questo modo il contest non ammette QSO, qualunque sia la stazione: banda o modo non previsti, o
+    /// modo vietato lì (es. FM a 144 MHz). Serve prima ancora di scrivere il nominativo. Null = ammesso.
+    /// </summary>
+    public string? NotAllowed(string band, Mode mode, DateTime utc)
+    {
+        if ((BandWarning(band) ?? ModeWarning(mode)) is { } w) return w;
+        var x = Prepare(new Qso { Band = band, Mode = mode, TimeUtc = utc });
+        return Def.Rules?.Forbidden.FirstOrDefault(r => r.When is { Mode: not null, His: null, Rel: null } && Match(r.When, x)) is { } f ? ForbiddenText(f) : null;
+    }
+
+    static string ForbiddenText(ForbiddenRule r) => r.Reason.Length > 0 ? r.Reason : "QSO non ammesso dal regolamento";
 
     /// <summary>Risultato dallo stato (copiato: lo stato continua a cambiare con i QSO successivi).</summary>
     ScoreResult Finish(ScoreState st, IEnumerable<Qtc>? qtcs)
@@ -808,7 +858,7 @@ public sealed class ScoringEngine
     {
         if (Def.Rules?.Forbidden is not { Count: > 0 } rules) return null;
         var x = Prepare(q);
-        foreach (var r in rules) if (Match(r.When, x)) return r.Reason.Length > 0 ? r.Reason : "QSO non ammesso dal regolamento";
+        foreach (var r in rules) if (Match(r.When, x)) return ForbiddenText(r);
         return null;
     }
 
@@ -902,8 +952,11 @@ public sealed class ScoringEngine
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
-        bool ok = _modeOk[(int)candidate.Mode];
+        var late = LateWarning(candidate.TimeUtc);
+        bool ok = _modeOk[(int)candidate.Mode] && late == null;
+        if (late != null) ev.RuleWarnings.Add(late);
         if ((ForbiddenReason(candidate) ?? ModeWarning(candidate.Mode)) is { } why) ev.RuleWarnings.Add(why);
+        if (BandWarning(candidate.Band) is { } noBand) ev.RuleWarnings.Add(noBand);
         if (SegmentWarning(candidate) is { } seg) ev.RuleWarnings.Add(seg);
         if (CautionFor(candidate) is { } caution) ev.RuleWarnings.Add(caution);
         if (BandPauseWarning(candidate, log) is { } pause) ev.RuleWarnings.Add(pause);
@@ -943,7 +996,7 @@ public sealed class ScoringEngine
                 if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && !taken.Contains($"{b.Label}|{v}")) evPts += bonus;
             }
         }
-        ev.Points = ev.IsDupe || !ok ? 0 : evPts;
+        ev.Points = ev.IsDupe || !ok || Half(x) ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         loc = IaruLocator(loc, candidate.Band);
@@ -1065,8 +1118,9 @@ public sealed class ScoringEngine
     /// <summary>Moltiplicatori che un QSO porta (tipo, valore), anche se non nuovi: per la tabella per banda e per modo.</summary>
     public List<(string Id, string Label, string Value)> MultValuesOf(Qso q)
     {
-        if (!_modeOk[(int)q.Mode]) return new();
+        if (!_modeOk[(int)q.Mode] || _end?.EndedBefore(q.TimeUtc) != null) return new();
         var x = Prepare(q);
+        if (Half(x)) return new();
         return MultValues(x, logged: true).Where(t => t.Value.Length > 0)
             .Select(t => (t.Rule.Id, t.Rule.Label.Length > 0 ? t.Rule.Label : t.Rule.Id, t.Value)).ToList();
     }
@@ -1121,6 +1175,7 @@ public sealed class ScoringEngine
                 "power" => Me.PowerW.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
                 "powerW" => PowerW(Me.PowerW),
                 "agcwclass" => Me.PowerW <= 5 ? "A" : Me.PowerW <= 50 ? "B" : "C",   // AGCW VHF/UHF: A ≤5 W, B >5–50 W, C >50 W
+                "qrpqro" => Me.PowerW <= 5 ? "QRP" : "QRO",   // Contest MQC: QRP fino a 5 W
                 "iota" => Me.IotaRef,
                 "dxcc" => Me.Country,   // prefisso DXCC principale (QSO party: le stazioni DX inviano il prefisso, es. "I")
                 "coords" => RaemCoords(),   // RAEM: latitudine e longitudine arrotondate al grado (es. 41N14O)
@@ -1154,8 +1209,10 @@ public sealed class ScoringEngine
     public string IaruLocator(string loc, string band) =>
         Def.Distance?.Method == "iaru" && loc.Length == 4 && band is "6" or "4" ? loc.ToUpperInvariant() + "MM" : loc;
 
-    /// <summary>Il locatore di 4 caratteri è ammesso su questa banda (IARU R1 50/70 MHz, QSO fuori Regione 1).</summary>
-    public bool AllowsLocator4(string band) => Def.Distance?.Method == "iaru" && band is "6" or "4";
+    /// <summary>Il locatore di 4 caratteri è ammesso da questa stazione: a 50 MHz da chi è fuori dalla Regione 1 (VHF Handbook), e da
+    /// tutti sulle bande dove lo dice il regolamento del contest (NAC a 50 e 70 MHz).</summary>
+    public bool AllowsLocator4(string band, string call) =>
+        Def.Distance is { } d && (d.Locator4Bands is { } l ? l.Contains(band, StringComparer.OrdinalIgnoreCase) : d.Method == "iaru" && band == "6" && !ItuRegion.IsRegion1(call, _cty));
 
     /// <summary>Numeri abbreviati del CW nel progressivo: N = 9, T = 0 (anche O), A = 1 ("1TN" → "109"). Solo se il risultato è tutto cifre.</summary>
     public static string CutNumbers(string v)

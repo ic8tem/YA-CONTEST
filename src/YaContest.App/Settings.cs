@@ -54,6 +54,18 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool UnknownCountryWarn { get; set; } = true;
     /// <summary>Avviso «già collegato come IK1ABC» scrivendo IK1ABC/P (/QRP, /M, /A) e viceversa.</summary>
     public bool CallVariantWarn { get; set; } = true;
+    /// <summary>Da 50 MHz in su Alt+A mette una stazione sparita a metà fra i QSO «da finire».</summary>
+    public bool UnfinishedList { get; set; } = true;
+    /// <summary>Segna i QSO col locatore proposto dal programma e mai confermato.</summary>
+    public bool MarkUnconfirmedLoc { get; set; } = true;
+    /// <summary>Avviso «JN41: qui non si conoscono stazioni DL».</summary>
+    public bool LocatorCountryWarn { get; set; } = true;
+    /// <summary>Riga sotto i campi quando il contest non ammette il modo o la banda della radio.</summary>
+    public bool RuleBanner { get; set; } = true;
+    /// <summary>Conto alla rovescia nell'ultimo quarto d'ora; i QSO dopo la fine della gara valgono 0.</summary>
+    public bool LateZero { get; set; } = true;
+    /// <summary>ESM in RUN: se manca solo il locatore o solo il numero, Invio chiede quello (LOC?, NR?) invece di AGN.</summary>
+    public bool EsmAskMissing { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     public int RunSerial { get; set; } = 1;
@@ -615,6 +627,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         D("RTTY.F14", "AGN {N} AGN {N}"); D("RTTY.F15", "HEADER AGN HEADER AGN"); D("RTTY.F16", "ALL AGN ALL AGN"); D("RTTY.F17", "QRV QRV"); D("RTTY.F18", "R U QRV BK"); D("RTTY.F19", "QSL?? BK DE * K");
         D("RTTY.F1", "CQ TEST * * TEST"); D("RTTY.F2", "! {EXCH} {EXCH} !"); D("RTTY.F3", "TU * TEST"); D("RTTY.F4", "* *"); D("RTTY.F5", "!");
         D("RTTY.F6", "?"); D("RTTY.F7", "QSO B4 TU"); D("RTTY.F8", "AGN AGN"); D("RTTY.F9", "NR? NR?"); D("RTTY.F10", "QRV QTC?"); D("RTTY.F11", "{WIPE}"); D("RTTY.F12", "QRZ? *");
+        D("CW.F20", "LOC?"); D("RTTY.F20", "LOC? LOC?");   // ESM: manca solo il locatore
+        if (!Voice.ContainsKey("F20")) Voice["F20"] = new VoiceMessage { Label = "LOC?" };
         string[] labels = { "CQ", "Scambio", "TU", "Mio call", "Suo call", "?", "QSO B4", "AGN", "NR?", "Spot", "Wipe", "QRZ" };
         for (int i = 1; i <= 12; i++)
             if (!Voice.ContainsKey($"F{i}")) Voice[$"F{i}"] = new VoiceMessage { Label = labels[i - 1] };

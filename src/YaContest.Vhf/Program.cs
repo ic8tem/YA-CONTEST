@@ -50,6 +50,7 @@ public sealed class VhfApp : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d)
         {
             d.ShutdownMode = ShutdownMode.OnMainWindowClose;
+            if (OneModule.AlreadyOpen(VhfSettings.ConfigDir)) { d.MainWindow = Notice("Il modulo VHF è già aperto", OneModule.Text); base.OnFrameworkInitializationCompleted(); return; }
             var running = Task.Run(() => MainLink.MainRunningAsync()).GetAwaiter().GetResult();   // fuori dal thread dell'interfaccia: niente stallo
             VhfLog.Write(YaContest.Core.Diag.LogTopic.Contest, "Avvio", running ? "programma principale trovato" : "programma principale NON trovato");
             d.MainWindow = running ? new VhfWindow() : NotRunning();
@@ -58,7 +59,9 @@ public sealed class VhfApp : Application
     }
 
     /// <summary>Avviso: manca il programma principale. Il modulo si chiude con la finestra.</summary>
-    static Window NotRunning()
+    static Window NotRunning() => Notice("YA-CONTEST non è avviato", "Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo.");
+
+    static Window Notice(string title, string text)
     {
         var w = new Window { Title = "YA-CONTEST VHF", Background = new SolidColorBrush(Color.Parse("#171E27")), Width = 520, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterScreen, CanResize = false };
         var ok = new Button { Content = "Chiudi", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
@@ -68,8 +71,8 @@ public sealed class VhfApp : Application
             Margin = new Thickness(20), Spacing = 14,
             Children =
             {
-                new TextBlock { Text = "YA-CONTEST non è avviato", FontSize = 18, FontWeight = FontWeight.SemiBold },
-                new TextBlock { TextWrapping = TextWrapping.Wrap, Text = "Il modulo VHF lavora insieme al programma principale: prende da lì il log, la banda e la stazione che stai cercando. Avvia prima YA-CONTEST (con «Collegamento modulo VHF» attivo nelle impostazioni di rete), poi apri di nuovo questo modulo." },
+                new TextBlock { Text = title, FontSize = 18, FontWeight = FontWeight.SemiBold },
+                new TextBlock { TextWrapping = TextWrapping.Wrap, Text = text },
                 ok,
             }
         };

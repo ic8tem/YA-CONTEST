@@ -11,19 +11,22 @@ namespace YaContest.Core.Data;
 
 public static class ProfileSettings
 {
-    public const string Main = "impostazioni.json", Vhf = "modulo-vhf.json";
+    public const string Main = "impostazioni.json", Vhf = "modulo-vhf.json", Messages = "messaggi.json";
+    /// <summary>File di impostazioni: non si copia com'è, si adatta alla partenza e all'arrivo.</summary>
+    public static bool IsSettings(string name) => name is Main or Vhf or Messages;
     /// <summary>Al posto della cartella del profilo, che su ogni PC è diversa.</summary>
     public const string Here = "{profilo}/";
 
     /// <summary>L'identità di questo PC fra le postazioni in rete: non parte mai, neanche con le password. Due PC con la stessa chiave
     /// sarebbero lo stesso PC per gli altri; quello nuovo si presenta da solo e lo si accetta una volta.</summary>
-    public static readonly string[] Identity = { "MultiOpKey", "MultiOpSecret", "MultiOpTrusted", "MultiOpEnabled", "MultiOpMaster", "MultiOpStation" };
+    public static readonly string[] Identity = { "MultiOpKey", "MultiOpSecret", "MultiOpTrusted", "MultiOpEnabled", "MultiOpMaster", "MultiOpStation", "MultiOpInternet" };
 
     /// <summary>Posto delle finestre, disegno e versioni: di quel PC e basta, si tolgono senza dirlo.</summary>
     static readonly string[] Silent =
     {
         "PanX", "PanY", "PanW", "PanH", "NetWinX", "NetWinY", "NetWinW", "NetWinH", "X", "Y", "Width", "Height", "TropoMapX", "TropoMapY",
         "RenderMode", "LastAppVersion", "PreviousAppVersion", "LastAppUpdateCheck", "MissingLog", "LogByHandUtc",
+        "Radio2",   // SO2R: porte e linee della seconda radio si rifanno tutte insieme
     };
     static readonly string[] Audio = { "AudioInDevice", "AudioOutDevice", "DenoiseOutDevice", "RemoteAudioOut", "RemoteMicIn" };
 
@@ -40,7 +43,7 @@ public static class ProfileSettings
         ["RemoteAudioOut"] = "Cuffie per la stazione remota", ["RemoteMicIn"] = "Microfono per la stazione remota",
         ["BackupFolder"] = "Cartella di copia", ["LotwTqslPath"] = "Programma TQSL", ["HamlibPath"] = "Libreria Hamlib", ["ExtIoDll"] = "Libreria ExtIO",
         ["Ic7610D3xxPath"] = "Libreria D3XX dell'IC-7610", ["Ft4222Path"] = "Libreria FT4222", ["DbPath"] = "Archivio di QLog", ["LiveTropoDir"] = "Cartella di LIVETROPOVHF",
-        ["FontUi"] = "Carattere dell'interfaccia", ["WavPath"] = "Messaggio vocale", ["LastLogFile"] = "Ultimo log aperto",
+        ["FontUi"] = "Carattere dell'interfaccia", ["WavPath"] = "Messaggio vocale", ["VoiceFolder"] = "Cartella con la voce di un operatore", ["LastLogFile"] = "Ultimo log aperto",
         ["QrzPassword"] = "QRZ.com (password)", ["QrzLogbookKey"] = "QRZ.com (chiave del logbook)", ["LogbookKey"] = "QRZ.com (chiavi degli operatori)",
         ["ClubLogPassword"] = "Club Log (password)", ["ClubLogApiKey"] = "Club Log (chiave)", ["RigLanPassword"] = "Radio in rete (password)",
         ["RemoteKey"] = "Stazione remota (abbinamento)", ["CosbPassword"] = "Punteggio online COSB (password)", ["ContestRunPassword"] = "Punteggio online ContestRun (password)",
@@ -150,11 +153,17 @@ public static class ProfileSettings
         var gone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         Walk(root, "", (name, text, set) =>
         {
+            if (name.StartsWith(SettingsSecrets.Mark, StringComparison.OrdinalIgnoreCase)) { set(null); return; }   // cifrata per un altro PC: qui non serve
             if (text.Trim().Length == 0) return;
             if (name.Equals("WavPath", StringComparison.OrdinalIgnoreCase))
             {
                 var rel = text.Replace('\\', '/');
                 if (!IsRooted(text) && ProfileNames.Ok("WAV/" + rel)) { set(rel); return; }
+            }
+            else if (name.Equals("VoiceFolder", StringComparison.OrdinalIgnoreCase))
+            {
+                var rel = text.Trim().Replace('\\', '/');
+                if (!IsRooted(rel) && ProfileNames.Ok("WAV/" + rel + "/a.wav")) { set(rel); return; }
             }
             else if (name.Equals("LastLogFile", StringComparison.OrdinalIgnoreCase))
             {
@@ -194,7 +203,7 @@ public static class ProfileSettings
         JsonObject old; try { old = Parse(mine); } catch (InvalidDataException) { return arrived; }
         var root = Parse(arrived);
         static JsonNode? Copy(JsonNode? n) => n == null ? null : JsonNode.Parse(n.ToJsonString());
-        foreach (var n in Identity) if (old[n] is { } v) { Drop(root, n); root[n] = Copy(v); }
+        foreach (var n in Identity.SelectMany(n => new[] { n, SettingsSecrets.Mark + n })) if (old[n] is { } v) { Drop(root, n); root[n] = Copy(v); }   // sul disco la chiave è cifrata
         if (old["StationBands"] is JsonObject b)
         {
             if (root["StationBands"] is not JsonObject to) { Drop(root, "StationBands"); root["StationBands"] = to = new JsonObject(); }

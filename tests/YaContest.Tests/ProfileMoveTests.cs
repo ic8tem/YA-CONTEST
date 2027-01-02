@@ -96,6 +96,43 @@ public sealed class ProfileMoveTests : IDisposable
         Assert.DoesNotContain("identita", all);
     }
 
+    /// <summary>Sul disco password e chiavi sono cifrate per quel PC: nel file vanno in chiaro se lo si chiede, mai le cifre; la chiave di rete di qui resta.</summary>
+    [Fact]
+    public void PasswordCifrateSulDisco()
+    {
+        Fill();
+        foreach (var n in new[] { "impostazioni.json", "modulo-vhf.json" }) Put(Old, n, SettingsSecrets.For(Old).Seal(Get(Old, n)));
+        Assert.DoesNotContain("segreta1", Get(Old, "impostazioni.json"));
+        Save();
+        var all = string.Join("\n", Names().Where(n => n.EndsWith(".json")).Select(Zipped));
+        Assert.DoesNotContain("segreta", all); Assert.DoesNotContain("\"" + SettingsSecrets.Mark, all);
+        Save(secrets: true);
+        Assert.Equal("segreta1", (string)Json(Zipped("impostazioni.json"))["QrzPassword"]!); Assert.Equal("segreta6", (string)Json(Zipped("modulo-vhf.json"))["KstPassword"]!);
+        // questo PC aveva già la sua chiave, cifrata
+        Put(New, "impostazioni.json", SettingsSecrets.For(New).Seal("{\"MultiOpKey\":\"mia\",\"QrzPassword\":\"vecchia\"}"));
+        Assert.Equal(ArrivalState.Done, Take()!.State);
+        var j = Json(SettingsSecrets.For(New).Open(Get(New, "impostazioni.json")));
+        Assert.Equal("mia", (string)j["MultiOpKey"]!); Assert.Equal("segreta1", (string)j["QrzPassword"]!);
+        Assert.DoesNotContain("CifraQrzPassword", ProfileSettings.ForThisPc("{\"QrzPassword\":\"\",\"CifraQrzPassword\":\"w1:AAAA\"}", true, New, _ => false, new List<string>()));
+    }
+
+    /// <summary>messaggi.json passa: i file di voce entrano, le cartelle scelte da altri no.</summary>
+    [Fact]
+    public void MessaggiDeiContestEProfili()
+    {
+        Fill(); var wav = Put(_dir, "altrove/f2.wav", "x"); Put(Old, "WAV/IK8AAA/a.wav", "a");
+        Put(Old, "messaggi.json", new JsonObject
+        {
+            ["Contests"] = new JsonObject { ["CQWWSSB"] = new JsonObject { ["Voice"] = new JsonObject { ["F2"] = new JsonObject { ["WavPath"] = wav } } } },
+            ["Operators"] = new JsonObject { ["IK8AAA"] = new JsonObject { ["VoiceFolder"] = "IK8AAA" }, ["IK8BBB"] = new JsonObject { ["VoiceFolder"] = "C:\\voci" } },
+        }.ToJsonString());
+        Save(); var r = Take()!;
+        var j = Json(Get(New, "messaggi.json"));
+        Assert.Equal("f2.wav", (string)j["Contests"]!["CQWWSSB"]!["Voice"]!["F2"]!["WavPath"]!); Assert.True(Has(New, "WAV/f2.wav")); Assert.True(Has(New, "WAV/IK8AAA/a.wav"));
+        Assert.Equal("IK8AAA", (string)j["Operators"]!["IK8AAA"]!["VoiceFolder"]!); Assert.False(((JsonObject)j["Operators"]!["IK8BBB"]!).ContainsKey("VoiceFolder"));
+        Assert.Contains(r.Notes, n => n.StartsWith("Cartella con la voce di un operatore"));
+    }
+
     [Theory]
     [InlineData("QrzPassword", true)] [InlineData("LogbookKey", true)] [InlineData("RemoteKey", true)] [InlineData("KstPassword", true)] [InlineData("OpenSkyClientSecret", true)]
     [InlineData("RigPwd", true)] [InlineData("WebPass", true)] [InlineData("ApiToken", true)]

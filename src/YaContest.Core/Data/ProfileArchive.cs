@@ -15,7 +15,7 @@ namespace YaContest.Core.Data;
 public static class ProfileNames
 {
     // solo ciò che si conosce: le copie delle impostazioni («buona», «illeggibile») hanno dentro le password, mappe e registri si rifanno
-    static readonly string[] Files = { ProfileSettings.Main, ProfileSettings.Vhf, "cty.dat", "regolamenti.json", CallExceptions.FileName };
+    static readonly string[] Files = { ProfileSettings.Main, ProfileSettings.Vhf, ProfileSettings.Messages, "cty.dat", "regolamenti.json", CallExceptions.FileName };
     static readonly string[] Folders = { "log", "dati", "voce", "WAV", "contest", "lingue", "sked" };
     static readonly HashSet<string> Programs = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -222,7 +222,7 @@ public sealed class ProfileExport
 
         foreach (var i in ProfileNames.Scan(profile))
         {
-            if (i.Name is ProfileSettings.Main or ProfileSettings.Vhf) { settings.Add(i); used.Add(i.Name); continue; }
+            if (ProfileSettings.IsSettings(i.Name)) { settings.Add(i); used.Add(i.Name); continue; }
             if (ProfileNames.IsRecording(i.Name)) { RecordingsHere += i.Size; if (!recordings) continue; }
             Put(i);
         }
@@ -234,10 +234,10 @@ public sealed class ProfileExport
             if (new FileInfo(full) is not { Exists: true } f) return null;
             var name = Put(new(full, folder + "/" + f.Name, f.Length), full);
             if (name != null && ProfileNames.IsLog(name))
-                foreach (var x in new[] { LogBackup.ShareExt, ".qtc.json", ".qtc2.json" }) if (new FileInfo(full + x) is { Exists: true } s) Put(new(s.FullName, folder + "/" + s.Name, s.Length), full);
+                foreach (var x in new[] { LogBackup.ShareExt, ".qtc.json", ".qtc2.json", ".qtctx.json", ".qtctx2.json" }) if (new FileInfo(full + x) is { Exists: true } s) Put(new(s.FullName, folder + "/" + s.Name, s.Length), full);
             return name;
         }
-        foreach (var i in settings) _texts[i.Name] = ProfileSettings.ForTravel(ReadText(i.Source), secrets, Pack, _removed);
+        foreach (var i in settings) _texts[i.Name] = ProfileSettings.ForTravel(SettingsSecrets.For(profile).Open(ReadText(i.Source)), secrets, Pack, _removed);   // sul disco sono cifrate per questo PC
 
         int logs = 0, qsos = 0;
         foreach (var i in _items.Where(i => ProfileNames.IsLog(i.Name))) { var q = new QsoCounter(); using var s = Open(i.Source); ProfilePump.Run(s, Stream.Null, long.MaxValue, q); logs++; qsos += q.Count; }
@@ -427,7 +427,7 @@ public static class ProfileImport
                 var to = Path.GetFullPath(Path.Combine(fresh, i.Name.Replace('/', Path.DirectorySeparatorChar)));
                 if (!to.StartsWith(fresh + Path.DirectorySeparatorChar, StringComparison.Ordinal)) throw Bad("c'è un nome fuori dal profilo");   // i nomi sono già controllati: seconda chiave
                 Directory.CreateDirectory(Path.GetDirectoryName(to)!);
-                if (i.Name is ProfileSettings.Main or ProfileSettings.Vhf)
+                if (ProfileSettings.IsSettings(i.Name))
                 {
                     if (i.Size > MaxText) throw Bad("le impostazioni sono troppo grandi");
                     using var ms = new MemoryStream(); Copy(e, i, ms);

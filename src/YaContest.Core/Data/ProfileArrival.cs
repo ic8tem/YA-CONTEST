@@ -178,7 +178,8 @@ public static class ProfileArrival
             File.Copy(i.Source, dst, true);
         }
         foreach (var d in new[] { "dem", "tropo" }) a.Move[d] = d;   // terreno e mappe già scaricati
-        var edi = Path.Combine(profile, "edi-scritti.json"); if (File.Exists(edi)) File.Copy(edi, Path.Combine(fresh, "edi-scritti.json"), true);
+        foreach (var n in new[] { "edi-scritti.json", SystemProtector.KeyFileName })   // la seconda c'è dove il sistema non custodisce password: apre la chiave di rete che si tiene qui sotto
+            if (Path.Combine(profile, n) is var f && File.Exists(f)) { var to = Path.Combine(fresh, n); File.Copy(f, to, true); if (n == SystemProtector.KeyFileName) ProfileSpace.OnlyMine(to); }
         var set = Path.Combine(fresh, ProfileSettings.Main); var old = Path.Combine(profile, ProfileSettings.Main);
         if (came.Contains(ProfileSettings.Main) && File.Exists(old)) Write(set, ProfileSettings.KeepIdentity(ProfileExport.ReadText(set), ProfileExport.ReadText(old)));
     }

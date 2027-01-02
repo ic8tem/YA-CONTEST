@@ -94,6 +94,9 @@ public static class InternetLinks
         new("kofi", LinkGroup.Browser, "Ko-fi", "ko-fi.com", "Niente dal programma.", "Quando lo apri tu.", new[] { "ko-fi.com" }),
         new("iota", LinkGroup.Browser, "Elenco IOTA", "iota-world.org", "Niente dal programma.", "Quando lo apri tu.", new[] { "www.iota-world.org" }),
         new("qrz-pagina", LinkGroup.Browser, "Pagina di una stazione su QRZ.com", "qrz.com", "Il nominativo della stazione.", "Quando la apri tu.", new[] { "www.qrz.com" }),
+        new("attivazioni", LinkGroup.Browser, "Siti di POTA, SOTA, WWFF e castelli", "pota.app, sotadata.org.uk, wwff.co e diplomaradio.it", "Niente dal programma: il file lo carichi tu.", "Quando premi il pulsante del sito dopo l'esportazione.",
+            new[] { "pota.app", "www.sotadata.org.uk", "wwff.co", "www.diplomaradio.it" }),
+        new("tabellone", LinkGroup.Browser, "Tabellone dei punteggi", "contestonlinescore.com, contest.run o il server che hai aggiunto tu", "Niente dal programma.", "Quando la apri tu.", new[] { "contestonlinescore.com", "contest.run" }),
         new("siti-contest", LinkGroup.Browser, "Regolamenti e invio del log", "Il sito o la posta del contest", "Niente dal programma: il log lo carichi tu.", "Quando premi «Apri».", Array.Empty<string>()),
     };
 

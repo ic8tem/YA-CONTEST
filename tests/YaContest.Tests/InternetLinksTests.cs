@@ -94,6 +94,7 @@ public class InternetLinksTests
     {
         ["YaContest.App/AppServices.cs"] = "banche-dati", ["YaContest.App/AppServices.IfPan.cs"] = "apparecchi", ["YaContest.App/AppServices.Moon.cs"] = "vento",
         ["YaContest.App/AppUpdate.cs"] = "versione", ["YaContest.App/MainWindow.cs"] = "github kofi iota qrz-pagina", ["YaContest.App/SubmissionPanel.cs"] = "siti-contest",
+        ["YaContest.App/MainWindow.Activation.cs"] = "attivazioni", ["YaContest.App/MainWindow.Map.cs"] = "tabellone",
         ["YaContest.App/Untested.cs"] = "github", ["YaContest.App/UpdateTrial.cs"] = "versione",
         ["YaContest.Core/MultiOp/PeerDiscovery.cs"] = "postazioni", ["YaContest.Core/MultiOp/PeerLink.cs"] = "postazioni", ["YaContest.Core/MultiOp/PeerLink.Line.cs"] = "postazioni",
         ["YaContest.Core/MultiOp/PeerProtocol.cs"] = "postazioni",

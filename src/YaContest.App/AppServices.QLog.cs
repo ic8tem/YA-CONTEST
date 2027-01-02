@@ -43,7 +43,7 @@ public sealed partial class AppServices
     /// <summary>Invio in sottofondo; gli errori si mostrano una volta (finché non cambia il messaggio o non si torna a scrivere).</summary>
     async Task<QLogResult?> SendToQLogAsync(IReadOnlyList<Qso> qsos, bool quiet)
     {
-        if (qsos.Count == 0) return null;
+        if (qsos.Count == 0 || PracticeRefused()) return null;
         var sender = QLogSenderNow();
         var o = QLogAdifOptions();
         // QLog tiene QSO di più nominativi: in un gruppo ognuno va col suo. I dati si fissano adesso: fra poco può operare un altro
@@ -80,6 +80,7 @@ public sealed partial class AppServices
     public async Task SendLogToQLogAsync()
     {
         var s = _w.Session;
+        if (PracticeRefused()) return;
         if (s == null || s.Log.Count == 0) { _w.Toast("Nessun QSO da inviare"); return; }
         _s.QLog ??= new QLogSettings();
         List<Qso> log;

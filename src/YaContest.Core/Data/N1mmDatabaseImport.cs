@@ -6,7 +6,21 @@ using YaContest.Core.Model;
 namespace YaContest.Core.Data;
 
 /// <summary>Un contest (istanza) presente nel database N1MM.</summary>
-public sealed record N1mmContestInstance(int ContestNr, string ContestName, string StartDate, string SentExchange, int QsoCount);
+public sealed record N1mmContestInstance(int ContestNr, string ContestName, string StartDate, string SentExchange, int QsoCount)
+{
+    public DateTime? FirstUtc { get; init; }
+    public DateTime? LastUtc { get; init; }
+    /// <summary>Nome Cabrillo e nome per esteso, se l'archivio li ha.</summary>
+    public string Cabrillo { get; init; } = "";
+    public string FullName { get; init; } = "";
+    /// <summary>Categoria come parole Cabrillo separate da spazi; vuota se non scritta.</summary>
+    public string Category { get; init; } = "";
+    public string Operators { get; init; } = "";
+    /// <summary>Punteggio dichiarato salvato da N1MM; null se non c'è.</summary>
+    public long? Claimed { get; init; }
+    /// <summary>Il contenitore dei QSO cancellati, non un contest.</summary>
+    public bool Deleted => ContestNr < 0 || ContestName.Equals("DELETEDQS", StringComparison.OrdinalIgnoreCase);
+}
 
 /// <summary>Un QSO letto da N1MM, con i campi grezzi (nome colonna → valore) per mappature specifiche.</summary>
 public sealed class N1mmRecord
@@ -19,7 +33,7 @@ public sealed class N1mmRecord
 }
 
 /// <summary>
-/// Importa i QSO da un database N1MM Logger+ (.s3db, SQLite, tabella DXLOG). Il file è aperto in sola lettura.
+/// Importa i QSO da un database N1MM Logger+ (.s3db, SQLite, tabella DXLOG). Si legge da una copia temporanea (<see cref="N1mmArchive"/>).
 /// La banda è ricalcolata dalla frequenza (alcune righe hanno la frequenza nel campo Band).
 /// </summary>
 public static class N1mmDatabaseImport
@@ -27,97 +41,106 @@ public static class N1mmDatabaseImport
     /// <summary>Colonne usate per comporre lo scambio ricevuto (RcvdExch), nell'ordine, se non vuote.</summary>
     public static readonly string[] DefaultExchangeColumns = { "NR", "Exchange1", "Sect", "ZN", "GridSquare", "Name", "Power", "MiscText", "Prec", "CK", "QTH" };
 
-    static SqliteConnection Open(string path, out string? tempCopy)
-    {
-        tempCopy = null;
-        try
-        {
-            var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
-            c.Open();
-            using var cmd = c.CreateCommand(); cmd.CommandText = "SELECT count(*) FROM sqlite_master"; cmd.ExecuteScalar();
-            return c;
-        }
-        catch (SqliteException)
-        {
-            // file in cartella di sola lettura con WAL: si lavora su una copia temporanea
-            tempCopy = Path.Combine(Path.GetTempPath(), "yac_n1mm_" + Guid.NewGuid().ToString("N") + ".s3db");
-            File.Copy(path, tempCopy);
-            var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = tempCopy, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
-            c.Open();
-            return c;
-        }
-    }
-
-    static void Close(SqliteConnection c, string? temp)
-    {
-        c.Dispose();
-        if (temp != null) try { File.Delete(temp); } catch { /* ignora */ }
-    }
-
     public static List<N1mmContestInstance> ListContests(string path)
     {
-        var res = new List<N1mmContestInstance>();
-        var c = Open(path, out var temp);
-        try
+        using var a = N1mmArchive.Open(path);
+        return a.AllContests();
+    }
+
+    /// <summary>Legge i QSO (di un solo contest se contestNr è indicato).</summary>
+    public static List<N1mmRecord> ReadQsos(string path, int? contestNr = null, string[]? exchangeColumns = null)
+    {
+        using var a = N1mmArchive.Open(path);
+        return a.Read(contestNr, default, exchangeColumns);
+    }
+
+    /// <summary>Le righe di una ricerca, colonna → valore: le versioni di N1MM non hanno tutte le stesse colonne.</summary>
+    static IEnumerable<Dictionary<string, string>> Rows(SqliteConnection c, string sql, int? nr = null)
+    {
+        using var cmd = c.CreateCommand(); cmd.CommandText = sql;
+        if (nr != null) cmd.Parameters.AddWithValue("$nr", nr.Value);
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
         {
-            var counts = new Dictionary<int, int>();
-            using (var cmd = c.CreateCommand())
-            {
-                cmd.CommandText = "SELECT ContestNR, count(*) FROM DXLOG GROUP BY ContestNR";
-                using var r = cmd.ExecuteReader();
-                while (r.Read()) counts[r.IsDBNull(0) ? 0 : Convert.ToInt32(r.GetValue(0), CultureInfo.InvariantCulture)] = r.GetInt32(1);
-            }
-            bool hasInstances = TableExists(c, "ContestInstance");
-            if (hasInstances)
-            {
-                using var cmd = c.CreateCommand();
-                cmd.CommandText = "SELECT ContestNR, ContestName, StartDate, SentExchange FROM ContestInstance ORDER BY ContestNR";
-                using var r = cmd.ExecuteReader();
-                while (r.Read())
-                {
-                    int nr = r.IsDBNull(0) ? 0 : Convert.ToInt32(r.GetValue(0), CultureInfo.InvariantCulture);
-                    res.Add(new N1mmContestInstance(nr, S(r, 1), S(r, 2), S(r, 3), counts.GetValueOrDefault(nr)));
-                    counts.Remove(nr);
-                }
-            }
-            foreach (var kv in counts) res.Add(new N1mmContestInstance(kv.Key, "", "", "", kv.Value));
+            var raw = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < r.FieldCount; i++) raw[r.GetName(i)] = S(r, i);
+            yield return raw;
         }
-        finally { Close(c, temp); }
+    }
+
+    static string Get(Dictionary<string, string> row, string column) => row.TryGetValue(column, out var v) ? v.Trim() : "";
+
+    internal static List<N1mmContestInstance> ReadContests(SqliteConnection c)
+    {
+        var counts = new Dictionary<int, (int N, DateTime? First, DateTime? Last)>();
+        foreach (var r in Rows(c, "SELECT ContestNR AS nr, count(*) AS n, min(CASE WHEN TS LIKE '____-%' THEN TS END) AS a, max(CASE WHEN TS LIKE '____-%' THEN TS END) AS b FROM DXLOG GROUP BY ContestNR"))
+        {
+            int.TryParse(Get(r, "nr"), out var nr); int.TryParse(Get(r, "n"), out var n);
+            counts[nr] = (counts.GetValueOrDefault(nr).N + n, Time(Get(r, "a")), Time(Get(r, "b")));   // senza numero = 0
+        }
+        N1mmContestInstance With(N1mmContestInstance x) => counts.Remove(x.ContestNr, out var k) ? (x with { QsoCount = k.N, FirstUtc = k.First, LastUtc = k.Last }) : x;
+        var names = new Dictionary<string, (string Cabrillo, string Full)>(StringComparer.OrdinalIgnoreCase);
+        if (TableExists(c, "Contest")) foreach (var r in Rows(c, "SELECT * FROM Contest")) names[Get(r, "Name")] = (Get(r, "CabrilloName"), Get(r, "DisplayName"));
+        var res = new List<N1mmContestInstance>();
+        if (TableExists(c, "ContestInstance"))
+            foreach (var r in Rows(c, "SELECT * FROM ContestInstance ORDER BY ContestNR"))
+            {
+                int.TryParse(Get(r, "ContestNR"), out var nr);
+                var (cab, full) = names.GetValueOrDefault(Get(r, "ContestName"));
+                res.Add(With(new N1mmContestInstance(nr, Get(r, "ContestName"), Get(r, "StartDate"), Get(r, "SentExchange"), 0)
+                {
+                    Cabrillo = cab ?? "", FullName = full ?? "", Operators = Get(r, "Operators"), Category = CategoryOf(r),
+                    Claimed = long.TryParse(Get(r, "ClaimedScore"), out var s) && s > 0 ? s : null,
+                }));
+            }
+        // QSO di un contest che non è nell'elenco: il nome è scritto nei QSO
+        foreach (var nr in counts.Keys.ToList())
+        {
+            var name = Rows(c, "SELECT * FROM DXLOG WHERE ifnull(ContestNR, 0) = $nr LIMIT 1", nr).Select(r => Get(r, "ContestName")).FirstOrDefault() ?? "";
+            var (cab, full) = names.GetValueOrDefault(name);
+            res.Add(With(new N1mmContestInstance(nr, name, "", "", 0) { Cabrillo = cab ?? "", FullName = full ?? "" }));
+        }
         return res;
     }
 
-    static bool TableExists(SqliteConnection c, string name)
+    static readonly string[] CategoryColumns = { "OperatorCategory", "AssistedCategory", "BandCategory", "PowerCategory", "ModeCategory", "TransmitterCategory", "StationCategory", "TimeCategory", "OverlayCategory" };
+
+    /// <summary>Le voci della categoria che sono parole Cabrillo («N/A» e le altre restano fuori).</summary>
+    static string CategoryOf(Dictionary<string, string> row)
+    {
+        var w = CategoryColumns.SelectMany(k => Get(row, k).ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries)).Where(Export.ContestCategory.IsWord).Distinct().ToList();
+        return w.Count == 0 ? "" : string.Join(" ", w.Any(x => x.StartsWith("SINGLE", StringComparison.Ordinal) || x.StartsWith("MULTI", StringComparison.Ordinal) || x == "CHECKLOG") ? w : w.Prepend("SINGLE-OP"));
+    }
+
+    internal static N1mmStation ReadStation(SqliteConnection c)
+    {
+        if (!TableExists(c, "Station") || Rows(c, "SELECT * FROM Station LIMIT 1").FirstOrDefault() is not { } r) return new();
+        int.TryParse(Get(r, "CQZone"), out var cq); int.TryParse(Get(r, "IARUZone"), out var itu);
+        return new(Get(r, "Call").ToUpperInvariant(), Get(r, "Name"), Geo.Locator.IsValid(Get(r, "GridSquare")) ? Get(r, "GridSquare").ToUpperInvariant() : "", cq, itu);
+    }
+
+    internal static List<N1mmRecord> ReadRecords(SqliteConnection c, int? nr, string[] exchangeColumns, CancellationToken ct)
+    {
+        var res = new List<N1mmRecord>();
+        foreach (var raw in Rows(c, "SELECT * FROM DXLOG" + (nr != null ? " WHERE ifnull(ContestNR, 0) = $nr" : "") + " ORDER BY TS", nr))
+        {
+            ct.ThrowIfCancellationRequested();
+            res.Add(ToRecord(raw, exchangeColumns));
+        }
+        return res;
+    }
+
+    internal static bool TableExists(SqliteConnection c, string name)
     {
         using var cmd = c.CreateCommand();
-        cmd.CommandText = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name=$n";
+        cmd.CommandText = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name=$n COLLATE NOCASE";
         cmd.Parameters.AddWithValue("$n", name);
         return Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture) > 0;
     }
 
     static string S(SqliteDataReader r, int i) => r.IsDBNull(i) ? "" : Convert.ToString(r.GetValue(i), CultureInfo.InvariantCulture) ?? "";
 
-    /// <summary>Legge i QSO (di un solo contest se contestNr è indicato).</summary>
-    public static List<N1mmRecord> ReadQsos(string path, int? contestNr = null, string[]? exchangeColumns = null)
-    {
-        exchangeColumns ??= DefaultExchangeColumns;
-        var res = new List<N1mmRecord>();
-        var c = Open(path, out var temp);
-        try
-        {
-            using var cmd = c.CreateCommand();
-            cmd.CommandText = "SELECT * FROM DXLOG" + (contestNr != null ? " WHERE ContestNR = $nr" : "") + " ORDER BY TS";
-            if (contestNr != null) cmd.Parameters.AddWithValue("$nr", contestNr.Value);
-            using var r = cmd.ExecuteReader();
-            while (r.Read())
-            {
-                var raw = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                for (int i = 0; i < r.FieldCount; i++) raw[r.GetName(i)] = S(r, i);
-                res.Add(ToRecord(raw, exchangeColumns));
-            }
-        }
-        finally { Close(c, temp); }
-        return res;
-    }
+    static DateTime? Time(string s) => DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var t) ? t : null;
 
     /// <summary>Converte una riga DXLOG (colonne → valori) in QSO.</summary>
     public static N1mmRecord ToRecord(Dictionary<string, string> raw, string[] exchangeColumns)
@@ -128,7 +151,7 @@ public static class N1mmDatabaseImport
         if (freq <= 0 && bandCol > 1000) freq = bandCol;            // frequenza finita nel campo Band
         if (freq <= 0 && bandCol > 0) freq = bandCol * 1000;          // solo banda in MHz
         var band = Band.FromKHz(freq)?.Name ?? (bandCol > 1000 ? Band.FromKHz(bandCol)?.Name : Band.FromKHz(bandCol * 1000)?.Name) ?? "";
-        var ts = DateTime.TryParse(G("TS"), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var t) ? t : default;
+        var ts = Time(G("TS")) ?? default;
         var exch = new List<string>();
         foreach (var col in exchangeColumns)
         {

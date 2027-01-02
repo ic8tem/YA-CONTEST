@@ -18,6 +18,7 @@
 // wfview annuncia: 0x0001 = 24000, 0x0200 = 16000, 0x0400 = 32000, 0x0800 = 48000, 0x8000 = 12000, 0x8b01 = tutte;
 // 0x0100 = 8000 è dedotto (unico bit rimasto in 0x8b01).
 using YaContest.Radio.Ports;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Icom;
 
@@ -230,7 +231,7 @@ public sealed class IcomLanAudio : ILanAudio
     {
         IcomAudioStream? s;
         lock (_lock) s = _stream;
-        if (s == null || !s.IsReady) return;
+        if (s == null || !s.IsReady || PracticeLog.Active) return;
         var payload = new byte[frame.Length * 2];
         for (int i = 0; i < frame.Length; i++) { payload[2 * i] = (byte)frame[i]; payload[2 * i + 1] = (byte)(frame[i] >> 8); }
         s.SendAudio(payload);

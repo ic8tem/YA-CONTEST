@@ -155,15 +155,16 @@ public sealed partial class MainWindow : Window
             }
             if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1" && Screens.ScreenFromWindow(this) is { } ts)
             { var wa = ts.WorkingArea.Size.ToSize(ts.Scaling); Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
+            _firstLog = FirstStart.Ask(_s.LastLogFile, FirstStart.AnyLog(Settings.LogDir));   // mai avuto un log: si sceglie dopo la guida
             bool gone = LastLogGone();   // il log dell'ultima volta non si trova: se ne parla appena la finestra è pronta
-            if (!gone && OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
+            if (!gone && !_firstLog && OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
             _station.Attach(Services);
             Services.Start();
             using (HoldNotices()) await AskAtStart(gone);
-            void NoCall() { if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged)); }
+            void NoCall() { if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { HeaderChanged(); AskFirstLog(); })); else AskFirstLog(); }
             if (!GuideAtStart(NoCall)) NoCall();
             _call.Focus();
             RemindLogs();
@@ -239,6 +240,7 @@ public sealed partial class MainWindow : Window
         top.Children.Add(_title);
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
+        root.Children.Add(PracticeBanner());
         root.Children.Add(ReadOnlyBanner());
         root.Children.Add(NetBar());
         root.Children.Add(BackupBar());
@@ -370,6 +372,8 @@ public sealed partial class MainWindow : Window
             Item("Nuovo contest…", () => _ = PickContest()),
             Item("Apri log…", () => _ = OpenLogFile()),
             Item("Log di stazione", OpenStationLog),
+            Item("Log di prova", OpenPracticeLog),
+            Item("Cancella il log di prova…", () => _ = DeletePracticeLog()),
             Item("Apri cartella dei log", () => OpenFolder(Settings.LogDir)),
             new Separator(),
             Sub("Esporta",
@@ -383,6 +387,7 @@ public sealed partial class MainWindow : Window
             Item("Prepara il Cabrillo per l'invio…", ShowCabrillo),
             Item("Quale categoria?…", ShowCategoryReport),
             Sub("Importa",
+                Item("Arrivo da un altro programma…", () => _ = ShowArrival()),
                 Item("Log Cabrillo, ADIF o EDI…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
@@ -450,7 +455,7 @@ public sealed partial class MainWindow : Window
             Item("Dati e categoria di questo contest…", () => OpenContestHeader()),
             Item("Operatori, ognuno col suo nominativo…", () => OpenGroup()),
             LanguageMenu(),
-            GuideToggleItem(), NewsToggleItem(),
+            GuideToggleItem(), ArrivalToggleItem(), NewsToggleItem(),
             Item("Bande di questa postazione…", () => OpenStationBands(SavedBands == null, null)),
             StationBandsToggleItem(),
             VhfModuleToggleItem(),
@@ -883,14 +888,16 @@ public sealed partial class MainWindow : Window
     /// <summary>Apre il log di un contest. Falso se non ci riesce: lo dice all'operatore, e resta aperto il log di prima coi suoi dati.</summary>
     public bool OpenContest(string id, string? file = null)
     {
-        var def = _defs.FirstOrDefault(d => d.Id == id) ?? (string.IsNullOrEmpty(file) ? null : RulesOfLog(id, file)?.Def) ?? _defs.FirstOrDefault();   // un log tiene anche un contest tolto dalle regole nuove
+        bool practice = PracticeLog.Is(id);
+        var def = practice ? PracticeLog.Definition : _defs.FirstOrDefault(d => d.Id == id) ?? (string.IsNullOrEmpty(file) ? null : RulesOfLog(id, file)?.Def) ?? _defs.FirstOrDefault();   // un log tiene anche un contest tolto dalle regole nuove
         if (def == null) return false;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
-            file = def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
-        var rules = RulesOfLog(def.Id, file);   // quelle con cui il log è nato
+            file = practice ? PracticeFile : def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        var rules = practice ? null : RulesOfLog(def.Id, file);   // quelle con cui il log è nato; il log di prova non ne ha
         if (rules != null) def = rules.Def;
         var before = _s.ContestHeaders.GetValueOrDefault(def.Id);
         LogLock? logLock;
+        if (practice) { if (!PracticeLog.Active) RememberLog(); PracticeLog.Active = true; }   // il blocco viene prima del log
         try
         {
             // i dati di base sono quelli scritti nel log; un log di prima, senza dati, prende quelli usati per ultimi e da qui se li tiene
@@ -909,6 +916,7 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            PracticeLog.Active = PracticeLog.Is(_session?.Def.Id);
             // il log di prima continua coi dati del suo contest
             if (before != null) _s.ContestHeaders[def.Id] = before; else _s.ContestHeaders.Remove(def.Id);
             if (_session != null) { _s.UseContest(_session.Def.Id); _s.OwnCalls = _session.OwnCalls != null; }
@@ -919,6 +927,7 @@ public sealed partial class MainWindow : Window
             if (_session == null) Dispatcher.UIThread.Post(() => _ = new NoticeDialog("Log non aperto", why + ".\n\nAdesso non c'è nessun log aperto: riprova da File › Apri log.").ShowDialog(this));
             return false;
         }
+        PracticeLog.Active = practice; ShowPractice();
         LogOpened(logLock);
         UseLogCountries(_session);
         var opened = _session; opened.OperatorsChanged += () => OperatorsFound(opened);
@@ -962,9 +971,9 @@ public sealed partial class MainWindow : Window
     static string ModeGroup(Mode m) => m switch { Mode.SSB or Mode.FM or Mode.AM => "SSB", Mode.CW => "CW", Mode.RTTY => "RTTY", Mode.FT8 => "FT8", Mode.FT4 => "FT4", _ => "DIGI" };
     static Mode ParseMode(string s) => s.ToUpperInvariant() switch { "CW" => Mode.CW, "SSB" or "PH" => Mode.SSB, "FM" => Mode.FM, "RTTY" or "RY" => Mode.RTTY, "PSK" => Mode.PSK, "FT8" => Mode.FT8, "FT4" => Mode.FT4, "MSK144" => Mode.MSK144, "JT6M" => Mode.JT6M, "FSK441" => Mode.FSK441, _ => Mode.DIGI };
 
-    async Task PickContest()
+    async Task PickContest(bool next30 = false)
     {
-        var dlg = new ContestPicker(_defs, _s, _cty);
+        var dlg = new ContestPicker(_defs, _s, _cty, next30);
         var id = await dlg.ShowDialog<string?>(this);
         if (id == ContestDefinition.StationLogId) OpenStationLog();
         else if (id != null) await NewContest(id);
@@ -1011,7 +1020,7 @@ public sealed partial class MainWindow : Window
     /// <summary>I dati di base sono cambiati dalle impostazioni: si scrivono nel log aperto, che si riapre (e cambia nome con loro).</summary>
     void HeaderChanged()
     {
-        if (_session is not { } s) { if (LastLogGone()) _ = AskMissingLog(); else OpenContest(_s.LastContest, _s.LastLogFile); return; }
+        if (_session is not { } s) { if (LastLogGone()) _ = AskMissingLog(); else if (!_firstLog) OpenContest(_s.LastContest, _s.LastLogFile); return; }
         var file = s.FilePath;
         if (s.ReadOnly) { if (OpenContest(s.Def.Id, file)) Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
         if (!s.Def.IsStationLog)
@@ -1047,6 +1056,7 @@ public sealed partial class MainWindow : Window
 
     void ShowSendLog()
     {
+        if (PracticeRefused()) return;
         if (_session == null || _session.Log.Count == 0) { Toast("Il log è vuoto"); return; }
         if (Refused()) return;   // non si potrebbe segnare che cosa è già stato inviato
         if (_s.Station.Call.Length == 0) { Toast("Scrivi prima il tuo nominativo in Stazione"); return; }
@@ -1055,7 +1065,7 @@ public sealed partial class MainWindow : Window
 
     void CopyToStationLog()
     {
-        if (_session == null || _defs.FirstOrDefault(d => d.IsStationLog) is not { } def) return;
+        if (_session == null || PracticeRefused() || _defs.FirstOrDefault(d => d.IsStationLog) is not { } def) return;
         if (_session.Def.IsStationLog) { Toast("Questo è già il log di stazione: apri prima il contest da copiare"); return; }
         using var hold = YaContest.Core.Data.LogLock.TryTake(StationLogFile, out bool busy);
         if (busy) { Toast("Il log di stazione è aperto in un'altra copia di YA-CONTEST: chiudila e riprova"); return; }
@@ -1088,7 +1098,7 @@ public sealed partial class MainWindow : Window
 
     void OpenLog(string f)
     {
-        var ids = _defs.Select(d => d.Id).ToList();
+        var ids = _defs.Select(d => d.Id).Append(PracticeLog.Id).ToList();
         var id = ContestSession.ReadHeader(f) is { } h && (ids.Contains(h.Contest) || RulesOfLog(h.Contest, f) != null) ? h.Contest : LogNames.ContestOf(f, ids);
         if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }
         OpenByHand(id, f);
@@ -2682,6 +2692,7 @@ public sealed partial class MainWindow : Window
     void ShowEdiPackage()
     {
         if (_session == null || Services == null) { Toast("Apri prima un contest"); return; }
+        if (PracticeRefused()) return;
         if (_ediWin is { IsVisible: true }) { _ediWin.Activate(); _ediWin.Rebuild(); return; }
         _ediWin = new EdiPackageWindow(this, Services);
         _ediWin.Show(this);

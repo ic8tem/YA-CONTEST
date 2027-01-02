@@ -95,11 +95,24 @@ Dentro la cartella del profilo:
 ### Primo avvio
 
 1. La prima volta su ogni PC si apre **Bande di questa postazione**: segna quelle che puoi usare da qui. Poi, in una nuova installazione, si apre la **Verifica guidata**: un passo alla volta controlla nominativo, radio, trasmissione, audio e il resto (capitolo 15). Se l'hai spenta e il nominativo manca, si apre la finestra **Stazione**: scrivi nominativo e locatore.
-2. **File › Nuovo contest…**: scegli il contest (capitolo 4).
+2. **Da dove cominci?** L'ultima pagina della guida fa scegliere fra **Comincia un contest** (l'elenco si apre sui prossimi 30 giorni), **Log di stazione** e **Log di prova** (capitolo 4). Se hai saltato o spento la guida la stessa scelta arriva in una finestra piccola, solo finché non hai mai avuto un log. Con **Decido dopo** non si apre nessun log: i tre comandi sono nel menu **File**. Chi aggiorna ritrova il suo ultimo log.
 3. **Impostazioni › Radio, keyer e audio…**: collegamento della radio, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…**: cluster, UDP, punteggio online.
 5. **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati**.
 6. Per la fonia: **Impostazioni › Macro e messaggi vocali…**.
+
+**Il tuo primo contest.** Dall'apertura del programma all'invio del log, in breve:
+
+1. **Fai una prova.** Con **File › Log di prova** scrivi qualche QSO inventato: il programma si comporta come in gara ma non trasmette. Quando hai finito, **File › Cancella il log di prova…**.
+2. **Scegli la gara.** **File › Nuovo contest…**: cerca il contest, selezionalo e premi **Avanti**. Fermando il mouse su una riga leggi il regolamento.
+3. **Controlla i tuoi dati.** La maschera chiede nominativo, locatore, potenza e categoria: finiscono nel log da mandare. Scegli la categoria prima di cominciare.
+4. **Controlla i messaggi.** Subito dopo il programma mostra i messaggi dei tasti F per quel contest: CQ, scambio, saluto (capitolo 6).
+5. **Prova la radio.** La frequenza nella striscia in alto deve seguire quella della radio. Poi prova un messaggio su un carico fittizio, o a potenza minima su una frequenza libera. **Esc** ferma tutto.
+6. **Scegli come operare.** **RUN** se chiami tu, con il CQ su **F1**; **S&P** se cerchi chi chiama: girando la sintonia o con un clic su uno spot (capitolo 11).
+7. **Fai il QSO.** In RUN scrivi il nominativo di chi ti risponde e premi **Invio**: parte lo scambio. Scrivi quello che ricevi e premi di nuovo **Invio**: parte il saluto e il QSO va nel log (ESM, capitolo 5). Sotto i campi leggi se è un doppio o un moltiplicatore nuovo.
+8. **Se sbagli**, doppio clic sulla riga del log per correggere, o **Ctrl+Maiusc+Z** per annullare l'ultima modifica. Ogni QSO è scritto subito su disco: se il PC si spegne, riapri il programma e continui.
+9. **A fine gara** apri **File › Prepara il Cabrillo per l'invio…** (nei contest VHF con log EDI, **File › Prepara i log EDI per l'invio…**). Guarda le segnalazioni, poi salva il file.
+10. **Manda il file** come dice la finestra, entro la scadenza scritta nel regolamento, e premi **Log inviato**. Il programma non spedisce da solo il log all'organizzatore.
 
 ### Aggiornare le banche dati
 
@@ -337,6 +350,16 @@ La categoria serve anche al multi-operatore per scegliere le regole di trasmissi
 **Log di stazione.** **File › Log di stazione** apre il log di tutti i giorni, fuori dai contest: un solo file, `STATION_log.yalog`, che non finisce mai. Non ha punteggio, moltiplicatori né doppi. Si inseriscono nominativo, rapporti, nome, QTH e note; sotto i campi si legge «Mai collegato» o quante volte e quando hai già lavorato quella stazione.
 
 **File › Copia questo contest nel log di stazione** aggiunge i QSO del contest aperto, saltando quelli che ci sono già.
+
+**Log di prova.** **File › Log di prova** apre un log per imparare: `PROVA_log.yalog`, riconoscibile da una striscia viola fissa in alto, «LOG DI PROVA». I QSO si scrivono come in gara, con rapporto e progressivo, punti, doppi e un moltiplicatore per paese e banda. Finché è aperto:
+
+- il programma **non trasmette mai**: CW, voce, RTTY, TUNE e PTT sono fermi. Premendo un tasto F leggi in basso che cosa sarebbe partito, per esempio «PROVA, non trasmesso: TEST IC8TEM»;
+- **non manda niente in rete**: cluster, UDP, WSJT-X, punteggio online, Club Log, QRZ, LoTW, QLog e multi-operatore sono spenti, e ripartono da soli quando apri un altro log;
+- **non si esporta**, non si copia nel log di stazione e non se ne fa la copia di sicurezza.
+
+La radio si legge e si sintonizza, e i rotori si muovono. **File › Cancella il log di prova…**, o il pulsante nella striscia, chiede conferma, cancella tutti i QSO di prova e torna al log che avevi aperto prima.
+
+> ATTENZIONE: il programma non può fermare quello che comandi dalla radio: il suo microfono, il suo tasto, il suo VOX e gli altri programmi collegati trasmettono anche col log di prova aperto.
 
 ## 5. Inserire i QSO
 
@@ -1864,7 +1887,7 @@ In una nuova installazione si apre da sola al primo avvio; chi aggiorna vede inv
 | Copia di sicurezza | la cartella delle copie del log |
 | Aggiornamenti | se cercarli e installarli da solo |
 | Funzioni facoltative | scrittura libera, Spazio che salta i rapporti, riascolto degli ultimi 30 secondi, spot lontani nascosti: tutte spente di serie |
-| Riepilogo | che cosa resta da controllare |
+| Riepilogo | che cosa resta da controllare, e da dove cominciare: un contest, il log di stazione o il log di prova. Con **Fine** resta aperto il log che c'è |
 
 Accanto a ogni passo c'è ✓ (a posto), **!** (da controllare) o **–** (non usato). **Avanti** (anche Invio) e **Indietro** si spostano; **Salta questo passo** va oltre e il riepilogo te lo ricorda; **Finisci dopo** (o Esc) chiude, e al prossimo avvio si riparte da lì; **Non mostrarla più** la spegne. Le scelte sono quelle delle finestre di questo capitolo: la guida apre le stesse finestre. Al primo avvio si spegne anche da **Impostazioni › Verifica guidata al primo avvio**. Nella guida breve **Finisci dopo** ricorda il passo, ma non si riapre da sola: la ritrovi in **Aiuto**. Si spegne da **Impostazioni › Opzioni nuove dopo un aggiornamento**.
 
@@ -2018,7 +2041,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 
 | Menu | Voci |
 |---|---|
-| File | Nuovo contest, Apri log, Log di stazione, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo, ADIF o EDI, definizione N1MM, macro N1MM); Invia i QSO a LoTW e QRZ; Copia questo contest nel log di stazione; Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Prepara il Cabrillo per l'invio; Quale categoria?; Verifica del regolamento; Esci (Alt+E); Statistiche e verifica dei log |
+| File | Nuovo contest, Apri log, Log di stazione, Log di prova, Cancella il log di prova, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo, ADIF o EDI, definizione N1MM, macro N1MM); Invia i QSO a LoTW e QRZ; Copia questo contest nel log di stazione; Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Prepara il Cabrillo per l'invio; Quale categoria?; Verifica del regolamento; Esci (Alt+E); Statistiche e verifica dei log |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Chiedi prima di cancellare sì/no; Metti in attesa il nominativo scritto (Alt+A); Nota per il QSO in corso (Alt+N); Cambia il rapporto ricevuto (Alt+V); Cambia il rapporto inviato (Alt+Maiusc+V) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Postazioni in rete e messaggi (Alt+J); Scrivi un messaggio alle postazioni (Alt+G); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Log sopra e spettro sotto; Apri il modulo VHF; Riduzione del rumore in SSB (Ctrl+Maiusc+N); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso); Aperture di banda (dagli spot); Dove mi sentono (RBN) |
 | Impostazioni | Stazione; Dati e categoria di questo contest; Operatori, ognuno col suo nominativo; Verifica guidata al primo avvio sì/no; Opzioni nuove dopo un aggiornamento sì/no; Bande di questa postazione; Nascondi le bande che questa postazione non usa sì/no; Modulo VHF da solo nei contest VHF sì/no; Radio, keyer e audio; Rotori d'antenna; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
@@ -2200,6 +2223,7 @@ YA-CONTEST è software libero: GNU General Public License v3.0 o successiva (fil
 | Opus | Concentus (BSD-3-Clause, Logan Stromberg), da libopus di Xiph.Org e altri |
 | Italab | da PC Controller 1K di IC8TEM |
 | Ringraziamenti | IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran |
+| Idea | Grazie a IU1DOF Mario per l'idea |
 | Audio | miniaudio |
 | Riduzione del rumore in SSB | RNNoise 0.1.1 di Jean-Marc Valin, Xiph.Org e Mozilla (BSD-3-Clause, file `RNNOISE-BSD.txt`) |
 | Paesi | cty.dat di AD1C (country-files.com) |

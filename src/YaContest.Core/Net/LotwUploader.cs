@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using YaContest.Core.Export;
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Core.Net;
 
@@ -83,6 +84,7 @@ public static class LotwUploader
     /// <summary>Firma e invia con TQSL. TQSL può chiedere in una sua finestra la password del certificato.</summary>
     public static async Task<LotwResult> UploadAsync(string tqsl, string location, string myCall, IReadOnlyCollection<Qso> qsos, CancellationToken ct = default, bool group = false)
     {
+        if (PracticeLog.Active) throw new InvalidOperationException(PracticeLog.NotSent);
         var file = Path.Combine(Path.GetTempPath(), $"ya-contest-lotw-{Guid.NewGuid():N}.adi");
         try
         {

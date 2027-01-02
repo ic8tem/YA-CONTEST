@@ -33,6 +33,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public string ManualLanguage { get; set; } = "";
     /// <summary>Verifica guidata delle impostazioni: si apre da sola al primo avvio di una nuova installazione; a che punto è arrivata.</summary>
     public bool GuideOn { get; set; } = true;
+    /// <summary>Fra le scelte del primo avvio c'è anche «Arrivo da un altro programma».</summary>
+    public bool ArrivalOffer { get; set; } = true;
     public SetupGuideProgress Guide { get; set; } = new();
     /// <summary>Bande che si possono usare, per PC (nome del computer): un profilo portato su un altro PC lì chiede di nuovo. Chi manca: tutte.</summary>
     public Dictionary<string, List<string>> StationBands { get; set; } = new();
@@ -87,6 +89,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool NewLogPerStage { get; set; } = true;
     /// <summary>Ultima volta che un log è stato aperto a mano (File › Apri log).</summary>
     public DateTime? LogByHandUtc { get; set; }
+    /// <summary>Il log che era aperto prima di quello di prova: ci si torna quando lo si cancella.</summary>
+    public string LogBeforePractice { get; set; } = "";
     public int RunSerial { get; set; } = 1;
     /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da ContestCategory.Parse.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";

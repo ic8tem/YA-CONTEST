@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Xml;
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Core.Net;
 
@@ -284,6 +285,7 @@ public sealed class N1mmBroadcaster : IDisposable
     /// <summary>Invia un pacchetto a tutte le destinazioni. Non solleva eccezioni; restituisce il numero di invii riusciti.</summary>
     public int Send(string xml)
     {
+        if (PracticeLog.Active) return 0;
         var data = Encoding.UTF8.GetBytes(xml);
         int ok = 0;
         foreach (var t in Targets.ToArray())

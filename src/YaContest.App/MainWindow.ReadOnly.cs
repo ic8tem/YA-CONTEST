@@ -107,6 +107,7 @@ public sealed partial class MainWindow
     bool ContestOpen()
     {
         if (_session == null || Services == null) { Toast("Apri prima un contest"); return false; }
+        if (PracticeRefused()) return false;
         if (_session.Def.IsStationLog) { Toast("Il log di stazione non è un contest: esportalo in ADIF"); return false; }
         return true;
     }

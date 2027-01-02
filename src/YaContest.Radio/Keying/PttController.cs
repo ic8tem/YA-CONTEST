@@ -5,6 +5,7 @@
 // il PTT si abbassa quando l'ultimo lo rilascia.
 using YaContest.Radio.Ports;
 using YaContest.Radio.Rig;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Keying;
 
@@ -54,6 +55,7 @@ public sealed class PttController : IDisposable
     /// <summary>Manda il comando senza aspettare: via CAT i comandi restano in fila, nell'ordine in cui partono.</summary>
     Task Send(bool on)
     {
+        if (on) PracticeLog.Check();
         if (Method == PttMethod.None) return Task.CompletedTask;
         if (Method != PttMethod.Cat) { SetLine(_port!, Line, on); return Task.CompletedTask; }
         var t = _rig!.SetPttAsync(on);

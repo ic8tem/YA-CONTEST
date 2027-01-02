@@ -12,6 +12,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO.Ports;
 using YaContest.Radio.Ports;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Keying;
 
@@ -114,7 +115,7 @@ public sealed class FskKeyer : IDisposable
     public Task<bool> SendAsync(string text)
     {
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        if (_disposed) { tcs.SetResult(false); return tcs.Task; }
+        if (_disposed || PracticeLog.Active) { tcs.SetResult(false); return tcs.Task; }
         _abort = false;
         _q.Add((text, tcs));
         return tcs.Task;

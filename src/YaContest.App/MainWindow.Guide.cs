@@ -52,7 +52,7 @@ public sealed partial class MainWindow
 
     bool ContestRunningNow()
     {
-        if (_session is not { } s || s.Def.IsStationLog || s.Log.Count == 0) return false;
+        if (_session is not { } s || s.Def.IsStationLog || PracticeLog.Active || s.Log.Count == 0) return false;
         try { return SetupGuide.ContestRunning(s.Def, _s.Category, s.Log.ToList(), DateTime.UtcNow, s.StartOverrideUtc); }
         catch (Exception ex) { Diagnostics.Write("Verifica guidata", ex); return true; }   // nel dubbio non si disturba
     }
@@ -66,10 +66,11 @@ public sealed partial class MainWindow
         if (_guide != null) { _guide.Activate(); return; }
         if (news) { _s.Guide.NewsSeen(); _s.Save(); }
         _guide = new SetupGuideWindow(this, _s, news);
-        _ = _guide.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
+        var g = _guide;
+        _ = g.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(async () =>
         {
-            GuideEnded();
-            _call.Focus();
+            // gli altri avvisi aspettano anche la scelta del log
+            using (HoldNotices()) { GuideEnded(); _call.Focus(); if (!news || g.Choice != StartChoice.None) await BeginAsync(g.Choice); }
             then?.Invoke();
         }));
     }

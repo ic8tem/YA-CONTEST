@@ -27,6 +27,11 @@ public sealed class ContestCategory
     static bool IsBand(string w) => Array.IndexOf(Bands, w) >= 0;
     static bool IsMode(string w) => w is "CW" or "SSB" or "RTTY" or "MIXED" or "FM" or "DIGI";
 
+    /// <summary>È una delle parole che <see cref="Parse"/> capisce.</summary>
+    public static bool IsWord(string w) => IsMode(w) || IsBand(w) || w.StartsWith("SINGLE", StringComparison.Ordinal) || w.StartsWith("MULTI", StringComparison.Ordinal) || w is "CHECKLOG" or "HIGH" or "LOW" or "QRP" or "ASSISTED" or "NON-ASSISTED"
+        or "ONE" or "TWO" or "LIMITED" or "UNLIMITED" or "SWL" or "FIXED" or "MOBILE" or "PORTABLE" or "ROVER" or "ROVER-LIMITED" or "ROVER-UNLIMITED" or "EXPEDITION" or "HQ" or "SCHOOL" or "EXPLORER"
+        or "6-HOURS" or "8-HOURS" or "12-HOURS" or "24-HOURS" or "6H" or "CLASSIC" or "ROOKIE" or "YOUTH" or "TB-WIRES" or "NOVICE-TECH" or "OVER-50" or "RESTRICTED" or "OPEN";
+
     /// <summary>Legge la categoria salvata come parole Cabrillo separate da spazi (es. "SINGLE-OP ASSISTED ALL LOW CW").</summary>
     public static ContestCategory Parse(string? text)
     {

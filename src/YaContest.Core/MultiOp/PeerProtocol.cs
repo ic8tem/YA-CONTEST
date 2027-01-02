@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Core.MultiOp;
 
@@ -273,7 +274,7 @@ internal sealed class PeerConnection : IDisposable
 
     public async Task<bool> SendAsync(string type, object body)
     {
-        if (_closed) return false;
+        if (_closed || PracticeLog.Active) return false;
         await _wl.WaitAsync().ConfigureAwait(false);
         try
         {

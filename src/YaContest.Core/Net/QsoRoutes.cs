@@ -11,6 +11,7 @@ using System.Net.Sockets;
 using System.Text;
 using YaContest.Core.Export;
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Core.Net;
 
@@ -98,6 +99,7 @@ public sealed class QsoRouter : IDisposable
 
     void SendTo(List<IPEndPoint> eps, byte[] b)
     {
+        if (PracticeLog.Active) return;
         foreach (var ep in eps) { try { _udp.Send(b, b.Length, ep); } catch { } }
     }
 

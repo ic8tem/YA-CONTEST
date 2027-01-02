@@ -192,7 +192,7 @@ public sealed class StationDialog : FormDialog
         st.Antenna = _ant.Text ?? "";
         _s.Station.LicenseYear = st.LicenseYear; _s.Station.Country = ""; _s.Station.Continent = "";
         _s.GeneralCall = st.Call; _s.GeneralLocator = st.Locator;
-        if (_s.LastContest.Length > 0) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
+        if (_s.LastContest.Length > 0 && _s.LastLogFile.Length > 0) _s.UseContest(_s.LastContest);   // il contest aperto può avere nominativo e locatore suoi
         else new ContestHeader { Name = _s.Station.Name, Email = _s.Station.Email, Club = _s.Station.Club, Operators = _s.Station.Operators }.ApplyTo(_s.Station, st);
         _s.Save();
     }
@@ -1276,8 +1276,10 @@ public sealed class ContestPicker : Window
         _ => "Nessuna data.",
     };
 
-    public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null, YaContest.Core.Geo.CtyDat? cty = null)
+    /// <param name="next30">L'elenco si apre sui prossimi 30 giorni.</param>
+    public ContestPicker(IReadOnlyList<ContestDefinition> defs, Settings? settings = null, YaContest.Core.Geo.CtyDat? cty = null, bool next30 = false)
     {
+        if (next30) _when = 2;
         // contest riservati alle stazioni di un altro paese: in grigio con il motivo, ma selezionabili
         var notOk = new Dictionary<ContestDefinition, string?>(ReferenceEqualityComparer.Instance);
         var dates = new Dictionary<ContestDefinition, ContestDate>(ReferenceEqualityComparer.Instance);
@@ -1675,6 +1677,7 @@ CREDITI
 • Regole dei contest: dai regolamenti ufficiali degli organizzatori (vedi docs/CONTEST.md).
 • Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
 • Grazie per prove e segnalazioni: IU1DOF Mario, IV3FSG Elvira, KR4RLU Robert, S55OO Goran.
+• Grazie a IU1DOF Mario per l'idea.
 
 Le definizioni contrassegnate 'da verificare' vanno confrontate con il regolamento ufficiale prima dell'uso in gara." } };
     }

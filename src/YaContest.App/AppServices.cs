@@ -1090,6 +1090,7 @@ public sealed partial class AppServices : IDisposable
     {
         text = text.Trim();
         if (text.Length == 0) return TxAttempt.ByHand();
+        if (PracticeLog.Active) { _w.Toast(PracticeLog.WouldSend(text)); return TxAttempt.ByHand(); }   // il QSO va avanti come in gara
         var tx = new TxAttempt();
         Diagnostics.Trace(LogTopic.Audio, "Trasmissione", $"{mode}: «{text}»");
         switch (mode)
@@ -1343,6 +1344,7 @@ public sealed partial class AppServices : IDisposable
 
     async Task PlayAudio(float[] samples, int rate, CancellationTokenSource cts, Action? started = null)
     {
+        PracticeLog.Check();   // in VOX basta l'audio per andare in trasmissione
         if (_lanAudio is { CanTransmit: true } la)
         {
             // radio in rete: l'audio (AFSK, messaggi vocali, TUNE) va alla radio via LAN
@@ -1541,6 +1543,7 @@ public sealed partial class AppServices : IDisposable
     /// </summary>
     public TxAttempt PlayVoice(int[] keys, string call)
     {
+        if (PracticeLog.Active) { _w.Toast(PracticeLog.WouldSend(keys.All(k => k == 0) ? call : "messaggio vocale " + MacroSeries.KeyNames(keys))); return TxAttempt.ByHand(); }
         var tx = new TxAttempt();
         PlayVoice(keys, call, tx);
         return tx;
@@ -1969,6 +1972,7 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== rete
     void StartNetwork()
     {
+        _netOff = PracticeLog.Active; if (_netOff) return;   // riparte aprendo un altro log (PracticeNetwork)
         // Cluster
         if (_s.ClusterAutoConnect && _s.ClusterHost.Length > 0 && _s.Station.Call.Length > 0)
         {
@@ -2101,7 +2105,7 @@ public sealed partial class AppServices : IDisposable
     void LogFromWsjtx(WsjtxQsoLogged m)
     {
         var s = _w.Session;
-        if (s == null || m.DxCall.Length < 3 || _w.Refused()) return;
+        if (s == null || PracticeLog.Active || m.DxCall.Length < 3 || _w.Refused()) return;   // un FT8 vero non finisce nel log di prova
         var khz = WsjtxKHz(m.TxFrequencyHz / 1000.0);
         var q = WsjtxContest.Build(m, s.Engine, khz, _w.CurrentBand, _s.OperatorNow, s.NextSerial);
         if (_s.OwnCalls) q.Operator = _s.Station.Call;   // ognuno col suo nominativo: è di chi opera adesso qui
@@ -2123,7 +2127,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Self-spot: il proprio nominativo sulla frequenza attuale (AltGr+F3 / Ctrl+Alt+F3). Molti regolamenti lo vietano.</summary>
     public void SelfSpot()
     {
-        if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
+        if (_cluster == null) { _w.Toast(NoCluster); return; }
         var cmd = DxCommands.Self(_w.FreqKHz, SplitTxKHz, _s.Station.Call);
         if (YaContest.Core.Contest.SpotRules.SelfSpotForbidden(_w.Session?.Def.Rules, _w.CurrentMode)) { AskSelfSpot(cmd); return; }
         _ = SendCluster(cmd, "Self-spot inviato: " + cmd + " — controlla che il regolamento lo ammetta");
@@ -2141,7 +2145,7 @@ public sealed partial class AppServices : IDisposable
     public void ClusterCommand(string cmd)
     {
         if (string.IsNullOrWhiteSpace(cmd)) return;
-        if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
+        if (_cluster == null) { _w.Toast(NoCluster); return; }
         _ = SendCluster(cmd.Trim(), "Al cluster: " + cmd.Trim());
     }
 
@@ -2150,7 +2154,7 @@ public sealed partial class AppServices : IDisposable
     {
         call = call.Trim().ToUpperInvariant();
         if (call.Length < 3) { _w.Toast("Scrivi il nominativo da segnalare"); return; }
-        if (_cluster == null) { _w.Toast("Cluster non collegato"); return; }
+        if (_cluster == null) { _w.Toast(NoCluster); return; }
         var cmd = DxCommands.Spot(khz ?? _w.FreqKHz, call);
         _ = SendCluster(cmd, "Spot inviato: " + cmd);
     }
@@ -2185,6 +2189,7 @@ public sealed partial class AppServices : IDisposable
     void StartLink()
     {
         var session = _w.Session;
+        if (PracticeLog.Active) { _linkWaits = false; return; }   // lo riavvia PracticeNetwork
         if (!_s.MultiOpEnabled) return;
         if (session == null) { _linkWaits = true; return; }   // il log non si è aperto: si parte col prossimo
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
@@ -2253,13 +2258,13 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoUpdated(Qso q)
     {
-        if (_w.Session?.ReadOnly == true) return;
+        if (_w.Session?.ReadOnly == true || PracticeLog.Active) return;
         try { _link?.PublishUpdate(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Updated(q, StationFor(_w.Session, q), ContestNameForUdp(), _w.Session.Engine.Group != null));
     }
     public void OnQsoDeleted(Qso q)
     {
-        if (_w.Session?.ReadOnly == true) return;
+        if (_w.Session?.ReadOnly == true || PracticeLog.Active) return;
         try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) { _link?.ResetSerials(); _w.DropSpareSerials(); } } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, StationFor(_w.Session, q), ContestNameForUdp()));
     }
@@ -2278,6 +2283,7 @@ public sealed partial class AppServices : IDisposable
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
     {
+        if (PracticeLog.Active) { _w.Toast(PracticeLog.NoTx); tx?.Fail(PracticeLog.NoTx); return false; }   // TUNE, tastiera CW, RTTY in diretta
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
         StopReplay();   // avviato mentre il messaggio aspettava il permesso
@@ -2496,6 +2502,7 @@ public sealed partial class AppServices : IDisposable
     public async Task UploadLogToClubLogAsync()
     {
         var s = _w.Session;
+        if (PracticeRefused()) return;
         if (s == null || s.Log.Count == 0) { _w.Toast("Nessun QSO da inviare"); return; }
         var cl = _clublog ?? new ClubLogClient
         {
@@ -2562,7 +2569,7 @@ public sealed partial class AppServices : IDisposable
 
     public void OnQsoLogged(Qso q)
     {
-        if (_w.Session?.ReadOnly == true) return;
+        if (_w.Session?.ReadOnly == true || PracticeLog.Active) return;
         Safe(() => RecordQso(q));
         if (_vhf != null && !q.IsDupe) Safe(() => { _vhfWorked.Sent(new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }); _vhf.SendQso(q.Call, VhfLoc(q), q.Band); });
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
@@ -2590,6 +2597,7 @@ public sealed partial class AppServices : IDisposable
         Safe(() => _vhf?.SendHello());
         _assistWarned.Clear();   // nuovo contest o categoria cambiata: l'avviso NON-ASSISTED può ripresentarsi
         if (_s.MultiOpEnabled && _w.Session != null && (_link?.Log != null || _linkWaits)) { StopLink(); StartLink(); }   // il log condiviso è per contest
+        PracticeNetwork();
         _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
         InvalidateSpotHints();
         CheckIotaForContest();
@@ -2604,7 +2612,7 @@ public sealed partial class AppServices : IDisposable
     void StartScoreUpload()
     {
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
-        if (os.AnyEnabled && _upload == null)
+        if (os.AnyEnabled && _upload == null && !PracticeLog.Active)
         {
             try
             {
@@ -2627,7 +2635,7 @@ public sealed partial class AppServices : IDisposable
         var s = _w.Session;
         _scoreOutside = false;
         // niente XML (quindi niente invio) se il punteggio online non è acceso per questo contest
-        if (s == null || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
+        if (s == null || PracticeLog.Active || s.Def.IsStationLog || _s.Station.Call.Length == 0 || _s.OnlineScore?.IsEnabledFor(s.Def.Id) != true) { _scoreXml = null; return; }
         try
         {
             // log riaperto dopo la gara (per correggerlo): da solo non parte più niente
@@ -2669,6 +2677,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
     public async Task<string> SendScoreNowAsync()
     {
+        if (PracticeLog.Active) return PracticeLog.NotSent;
         UpdateScoreXml(true);
         if (_upload == null) return "Punteggio online spento";
         if (_scoreXml is not { } xml) return "Niente da inviare: apri un contest con l'invio acceso e imposta il nominativo";
@@ -2733,7 +2742,7 @@ public sealed partial class AppServices : IDisposable
     public async Task ExportAsync(string kind)
     {
         var s = _w.Session;
-        if (s == null) return;
+        if (s == null || PracticeRefused()) return;
         try
         {
             var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
@@ -2882,6 +2891,7 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> SaveText(string suggested, string typeName, string patterns, string text, IStorageProvider? from = null)
     {
+        if (PracticeRefused()) return false;   // anche da una finestra rimasta aperta
         var f = await (from ?? _w.StorageProvider).SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Lang.T("Salva " + typeName), SuggestedFileName = suggested, ShowOverwritePrompt = true,

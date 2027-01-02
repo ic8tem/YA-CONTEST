@@ -20,7 +20,7 @@ public partial class MainWindow
     /// <summary>Solo subito dopo la riapertura automatica dell'ultimo log, all'avvio.</summary>
     void StageAtStart()
     {
-        if (!_s.NewLogPerStage || _session is not { ReadOnly: false } s) return;
+        if (!_s.NewLogPerStage || PracticeLog.Active || _session is not { ReadOnly: false } s) return;
         try
         {
             var a = ContestStages.AtStartup(s.Def, s.Log, DateTime.UtcNow, s.StartOverrideUtc, _s.LogByHandUtc);

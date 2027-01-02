@@ -12,6 +12,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.IpTrx;
 
@@ -394,7 +395,7 @@ public sealed class IpTrxClient : IDisposable
             if (ctl == null) continue;
             try
             {
-                if (_ptt) await SendAsync(ctl, new MsgWriter(Msg.Ptt).U8(1).Build()).ConfigureAwait(false);
+                if (_ptt && !PracticeLog.Active) await SendAsync(ctl, new MsgWriter(Msg.Ptt).U8(1).Build()).ConfigureAwait(false);
                 if (tick % 8 == 0)
                 {
                     if (Interlocked.Read(ref _pingSentTicks) == 0)
@@ -459,7 +460,7 @@ public sealed class IpTrxClient : IDisposable
     /// <summary>Larghezza (Hz) del filtro della radio per un modo Hamlib.</summary>
     public void SetPassband(string mode, int hz) => SendNow(new MsgWriter(Msg.SetPassband).Str(mode).I32(hz).Build());
     /// <summary>Comando della radio del server: TUNER 0/1 (accordatore), TUNE (avvia l'accordatura), NR, NB, ANF, COMP…</summary>
-    public void SetRadioCtl(string name, float value) => SendNow(new MsgWriter(Msg.SetRadioCtl).Str(name).F32(value).Build());
+    public void SetRadioCtl(string name, float value) { if (name != "TUNE" || value == 0 || !PracticeLog.Active) SendNow(new MsgWriter(Msg.SetRadioCtl).Str(name).F32(value).Build()); }
     /// <summary>Sblocca la trasmissione che il server ha fermato per ROS alto.</summary>
     public void SwrUnlock() => SendNow(new MsgWriter(Msg.SwrUnlock).Build());
     /// <summary>Gira un rotore remoto (indice da 0; -1 = tutti, ognuno con lo scostamento impostato sul server).</summary>
@@ -470,12 +471,12 @@ public sealed class IpTrxClient : IDisposable
     /// <summary>Potenza: in watt oppure relativa 0..1.</summary>
     public void SetPower(float value, bool watts) => SendNow(new MsgWriter(Msg.SetPower).F32(value).Bool(watts).Build());
     public void SetKeySpeed(int wpm) => SendNow(new MsgWriter(Msg.SetKeySpeed).I32(Math.Clamp(wpm, 5, 60)).Build());
-    public void SendMorse(string text, int wpm) => SendNow(new MsgWriter(Msg.SendMorse).Str(text).I32(Math.Clamp(wpm, 5, 60)).Build());
+    public void SendMorse(string text, int wpm) { if (!PracticeLog.Active) SendNow(new MsgWriter(Msg.SendMorse).Str(text).I32(Math.Clamp(wpm, 5, 60)).Build()); }
     public void StopMorse() => SendNow(new MsgWriter(Msg.StopMorse).Build());
 
     public void SetPtt(bool on)
     {
-        if (on == _ptt) return;
+        if (on == _ptt || on && PracticeLog.Active) return;
         _ptt = on;
         _pttChanged = DateTime.UtcNow;
         SendNow(new MsgWriter(Msg.Ptt).U8((byte)(on ? 1 : 0)).Build());
@@ -485,7 +486,7 @@ public sealed class IpTrxClient : IDisposable
     public void SendTxFrame(short[] frame)
     {
         var a = _audio;
-        if (a == null) return;
+        if (a == null || PracticeLog.Active) return;
         var pcm = new byte[frame.Length * 2];
         for (int i = 0; i < frame.Length; i++) { pcm[2 * i] = (byte)frame[i]; pcm[2 * i + 1] = (byte)(frame[i] >> 8); }
         var opus = _opusTx.Encode(pcm, pcm.Length);

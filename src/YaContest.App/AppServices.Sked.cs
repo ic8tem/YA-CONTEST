@@ -102,7 +102,7 @@ public sealed partial class AppServices
 
     List<VhfLinkQso> VhfQsos()
     {
-        if (_w.Session is not { } s) return new();
+        if (_w.Session is not { } s || PracticeLog.Active) return new();
         lock (s.Log) return s.Mine.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
     }
 

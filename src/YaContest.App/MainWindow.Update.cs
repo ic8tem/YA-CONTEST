@@ -13,7 +13,7 @@ public partial class MainWindow
     internal bool ContestForUpdate()
     {
         if (ContestRunningNow()) return true;
-        if (_session is not { } s || s.Def.IsStationLog) return false;
+        if (_session is not { } s || s.Def.IsStationLog || PracticeLog.Active) return false;
         try { return ContestPeriod.Running(s.Def, _s.Category, s.Log.ToList(), DateTime.UtcNow, TimeSpan.Zero, s.StartOverrideUtc) == true; }
         catch (Exception ex) { Diagnostics.Write("Aggiornamento", ex); return true; }   // nel dubbio si rimanda
     }

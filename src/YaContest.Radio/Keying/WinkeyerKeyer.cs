@@ -17,6 +17,7 @@ using System.Collections.Concurrent;
 using System.IO.Ports;
 using System.Text;
 using YaContest.Radio.Ports;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Keying;
 
@@ -235,6 +236,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
 
     public Task<bool> SendAsync(string text)
     {
+        if (PracticeLog.Active) return Task.FromResult(false);
         var bytes = WinkeyerProtocol.EncodeText(text);
         var job = new Job { Bytes = bytes };
         if (bytes.Length == 0 || _disposed) { job.Done.SetResult(!_disposed); return job.Done.Task; }
@@ -309,7 +311,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
     /// <summary>Accordatura: comando «Key Immediate» del WinKeyer (0x0B 01 … 0x0B 00); il PTT lo gestisce il WinKeyer.</summary>
     public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
     {
-        if (_needInit) return false;
+        if (_needInit || PracticeLog.Active) return false;
         if (Retry.Started() is { } f) try { await f.ConfigureAwait(false); } catch { }
         if (_needInit) { Retry.Request(); return false; }
         try { _port.Write(new byte[] { 0x0B, 0x01 }); } catch { return false; }

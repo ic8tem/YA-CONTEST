@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.RegularExpressions;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Core.Net;
 
@@ -178,7 +179,7 @@ public sealed class ClusterClient : IDisposable
     public async Task<bool> SendAsync(string command)
     {
         var s = _stream;
-        if (s == null) return false;
+        if (s == null || PracticeLog.Active) return false;
         var data = Encoding.Latin1.GetBytes(command + "\r\n");
         await _writeLock.WaitAsync().ConfigureAwait(false);
         try { await s.WriteAsync(data, 0, data.Length).ConfigureAwait(false); return true; }

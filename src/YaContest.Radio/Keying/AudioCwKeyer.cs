@@ -2,6 +2,7 @@
 // CW come nota audio (la radio resta in SSB). I testi si suonano uno dopo l'altro col PTT chiuso: uno nuovo aspetta la fine di
 // quello in aria, non lo taglia. Le lettere battute sulla tastiera CW mentre una suona si uniscono in una nota sola.
 using System.Collections.Concurrent;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Keying;
 
@@ -41,7 +42,7 @@ public sealed class AudioCwKeyer : ICwKeyer
     static TaskCompletionSource<bool> New() => new(TaskCreationOptions.RunContinuationsAsynchronously);
     Task<bool> Add(Job j)
     {
-        try { if (_disposed == 0) _q.Add(j); else j.Done.TrySetResult(false); } catch (InvalidOperationException) { j.Done.TrySetResult(false); }
+        try { if (_disposed == 0 && !PracticeLog.Active) _q.Add(j); else j.Done.TrySetResult(false); } catch (InvalidOperationException) { j.Done.TrySetResult(false); }
         return j.Done.Task;
     }
 

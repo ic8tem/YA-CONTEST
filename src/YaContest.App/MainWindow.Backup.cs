@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using YaContest.Core.Data;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.App;
 
@@ -20,7 +21,7 @@ public sealed partial class MainWindow
 
     public void BackupLog()
     {
-        if (_s.BackupFolder.Length == 0 || _session is not { ReadOnly: false } s) return;
+        if (PracticeLog.Active || _s.BackupFolder.Length == 0 || _session is not { ReadOnly: false } s) return;
         if (_backup == null)
         {
             _backup = new LogBackupRunner(ErrorText.Of);
@@ -36,7 +37,7 @@ public sealed partial class MainWindow
     void OfferBackup()
     {
         if (_bkBar is { IsVisible: true } && _bkNever.IsVisible) _bkBar.IsVisible = false;   // l'invito era per il log di prima
-        if (!_s.BackupAsk || _s.BackupFolder.Length > 0 || _session is not { ReadOnly: false, Def.IsStationLog: false } s) return;
+        if (PracticeLog.Active || !_s.BackupAsk || _s.BackupFolder.Length > 0 || _session is not { ReadOnly: false, Def.IsStationLog: false } s) return;
         var name = Path.GetFileName(s.FilePath);
         if (_s.BackupAsked.Contains(name, StringComparer.OrdinalIgnoreCase)) return;
         _s.BackupAsked.Add(name); if (_s.BackupAsked.Count > 50) _s.BackupAsked.RemoveAt(0);

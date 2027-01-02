@@ -167,6 +167,7 @@ public sealed partial class AppServices
     /// fatto QSO dove ognuno usa il suo nominativo. Vuoto se non c'è un contest aperto.</summary>
     public List<EdiPackage> BuildEdiPackages()
     {
+        if (PracticeRefused()) return new();
         if (_w.Session is not { } s) return new();
         var calls = s.Engine.Group?.Calls.Where(c => c != "?" && s.LogOf(c).Count > 0).ToList() ?? new() { _s.Station.Call };
         if (calls.Count == 0) calls.Add(s.Engine.Group!.Owner);

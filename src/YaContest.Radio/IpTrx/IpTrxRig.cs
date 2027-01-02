@@ -7,6 +7,7 @@ using YaContest.Core.Model;
 using YaContest.Radio.Keying;
 using YaContest.Radio.Ports;
 using YaContest.Radio.Rig;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.IpTrx;
 
@@ -147,6 +148,7 @@ public sealed class IpTrxRig : IRig
 
     public Task SetPttAsync(bool on)
     {
+        if (on && PracticeLog.Active) return Task.FromException(new InvalidOperationException(PracticeLog.NoTx));
         if (on && !_c.Connected) return Task.FromException(new InvalidOperationException("server IP-TRX-CTRL non collegato"));
         if (on && _c.ListenOnly) return Task.FromException(new InvalidOperationException($"IP-TRX-CTRL: solo ascolto (trasmette {_c.ListenOnlyOperator})"));
         if (on && _c.HasTelemetry && !_c.Telemetry.TxAllowed)
@@ -160,6 +162,7 @@ public sealed class IpTrxRig : IRig
 
     public Task SendMorseAsync(string text)
     {
+        if (PracticeLog.Active) return Task.FromException(new InvalidOperationException(PracticeLog.NoTx));
         if (!_c.Connected) return Task.FromException(new InvalidOperationException("server IP-TRX-CTRL non collegato"));
         _c.SendMorse(text, CwWpm);
         return Task.CompletedTask;
@@ -200,6 +203,7 @@ public sealed class IpTrxCwKeyer : ICwKeyer
 
     public async Task<bool> SendAsync(string text)
     {
+        if (PracticeLog.Active) return false;
         if (!_rig.CanSendMorse) throw new InvalidOperationException("server IP-TRX-CTRL non collegato");
         if (Interlocked.Increment(ref _sending) == 1) SendingChanged?.Invoke(true);
         try

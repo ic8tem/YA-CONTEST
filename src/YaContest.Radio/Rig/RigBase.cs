@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Rig;
 
@@ -183,10 +184,11 @@ public abstract class RigBase : DeviceWorker, IRig
         return RigModes.FromHamlibName(raw, ModeOptions);
     }
 
-    public Task SetPttAsync(bool on) => Enqueue(() => { DoSetPtt(on); Publish(_s with { Ptt = on }); });
+    static Task Practice() => Task.FromException(new InvalidOperationException(PracticeLog.NoTx));
+    public Task SetPttAsync(bool on) => on && PracticeLog.Active ? Practice() : Enqueue(() => { DoSetPtt(on); Publish(_s with { Ptt = on }); });
     public Task SetSplitAsync(bool on, double? txKHz = null) => Enqueue(() => { DoSetSplit(on, txKHz); Publish(_s with { Split = on, TxFreqKHz = on ? txKHz ?? _s.TxFreqKHz : null }); });
     public Task SetRitAsync(int hz) => Enqueue(() => { DoSetRit(hz); Publish(_s with { RitHz = hz }); });
-    public Task SendMorseAsync(string text) => Enqueue(() => DoSendMorse(text));
+    public Task SendMorseAsync(string text) => PracticeLog.Active ? Practice() : Enqueue(() => DoSendMorse(text));
     public Task StopMorseAsync() => Enqueue(DoStopMorse);
     public Task<bool> SetKeySpeedAsync(int wpm) => Enqueue(() => { try { return DoSetKeySpeed(wpm); } catch { return false; } });
     /// <summary>Velocità del keyer della radio (livello KEYSPD di Hamlib); false = non accettata.</summary>

@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Net.WebSockets;
 using System.Text;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Audio;
 
@@ -60,6 +61,7 @@ public sealed class TciAudio : IDisposable
     /// <summary>PTT con sorgente audio TCI sul ricevitore 0, o rilascio.</summary>
     public Task PttAsync(bool on)
     {
+        if (on) PracticeLog.Check();
         lock (_lk) _ptt = on;
         return SendAsync(on ? "trx:0,true,tci;" : "trx:0,false;");
     }
@@ -67,6 +69,7 @@ public sealed class TciAudio : IDisposable
     /// <summary>Trasmette i campioni mono (alla frequenza <paramref name="rate"/>); ritorna a consegna finita, più 150 ms di silenzio.</summary>
     public async Task PlayAsync(float[] samples, int rate, CancellationToken ct)
     {
+        PracticeLog.Check();
         var first = await Task.WhenAny(_rateSeen.Task, _closed.Task, Task.Delay(3000, ct)).ConfigureAwait(false);
         if (first != _rateSeen.Task)
         {

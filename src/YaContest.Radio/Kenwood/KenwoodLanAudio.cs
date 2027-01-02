@@ -24,6 +24,7 @@ using System.Buffers.Binary;
 using System.Net;
 using System.Net.Sockets;
 using YaContest.Radio.Ports;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Kenwood;
 
@@ -284,7 +285,7 @@ public sealed class KenwoodLanAudio : ILanAudio
     {
         Socket? sock; IPEndPoint? ep;
         lock (_lock) { sock = _sock; ep = _radioEp; }
-        if (sock == null || ep == null) return;
+        if (sock == null || ep == null || PracticeLog.Active) return;
         var p = BuildTxPacket(frame, _txSeq++, _s.TxEncoding);
         try { sock.SendTo(p, ep); Interlocked.Increment(ref TxPacketsSent); }
         catch (Exception ex) when (ex is SocketException or ObjectDisposedException) { Trace?.Invoke("VoIP TX: " + ex.Message); }

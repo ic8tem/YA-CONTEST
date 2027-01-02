@@ -5,6 +5,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using YaContest.Radio.Ports;
 using YaContest.Radio.Rig;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.Radio.Keying;
 
@@ -75,7 +76,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
     public Task<bool> SendAsync(string text)
     {
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        if (_disposed) { tcs.SetResult(false); return tcs.Task; }
+        if (_disposed || PracticeLog.Active) { tcs.SetResult(false); return tcs.Task; }
         _abort = false;
         _q.Add((text, tcs));
         return tcs.Task;
@@ -103,7 +104,7 @@ public sealed class SerialLineCwKeyer : ICwKeyer
 
     public async Task<bool> TuneAsync(TimeSpan duration, CancellationToken ct)
     {
-        if (IsSending) return false;
+        if (IsSending || PracticeLog.Active) return false;
         _tuning = true; IsSending = true; SendingChanged?.Invoke(true);
         bool pttUp = false, keyed = Retry.Pending;
         try
@@ -287,6 +288,7 @@ public sealed class RigCwKeyer : ICwKeyer
 
     public Task<bool> SendAsync(string text)
     {
+        if (PracticeLog.Active) return Task.FromResult(false);
         if (!_rig.CanSendMorse) throw new NotSupportedException("questa radio o questa versione di Hamlib non inviano CW via CAT");
         var it = new Item(Clean(text), new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously));
         lock (_lock)

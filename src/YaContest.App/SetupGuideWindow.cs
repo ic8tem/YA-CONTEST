@@ -10,6 +10,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using YaContest.Core.Contest;
 using YaContest.Core.Model;
 using YaContest.Rtty;
 
@@ -106,6 +107,9 @@ public sealed partial class SetupGuideWindow : Window
         _timer.Tick += (_, _) => Tick();
         Closing += (_, _) => { StopTune(); _timer.Stop(); if (_done) { } else if (_news) _p.NewsStep = _step.ToString(); else _p.Later(_step); _s.Save(); };
     }
+
+    /// <summary>Che cosa aprire quando la guida si chiude (ultima pagina).</summary>
+    public StartChoice Choice { get; private set; }
 
     void Finish() { StopTune(); _done = true; if (_news) { _p.NewsSeen(); _p.NewsStep = ""; } else _p.Done(); Close(); }
 
@@ -476,7 +480,16 @@ public sealed partial class SetupGuideWindow : Window
             return;
         }
         Say("Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.");
-        Say("Per cominciare: File › Nuovo contest.");
+        Say(_w.Session is { } open ? $"Da dove cominci? Se non scegli resta aperto il log di adesso: {open.Def.Name}." : "Da dove cominci?").FontWeight = FontWeight.Bold;
+        foreach (var (c, button, text) in FirstStart.Choices)
+        {
+            var b = new Button { Content = button, MinWidth = 190, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 12, 0) };
+            b.Click += (_, _) => { Choice = c; Finish(); };
+            var row = new DockPanel(); DockPanel.SetDock(b, Dock.Left); row.Children.Add(b);
+            row.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 13, VerticalAlignment = VerticalAlignment.Center }.Res(TextBlock.ForegroundProperty, "YaText"));
+            _body.Children.Add(row);
+        }
+        Say("Li ritrovi tutti e tre nel menu File.");
     }
 
     // ------------------------------------------------------------------ pezzi

@@ -5,6 +5,7 @@ using System.Diagnostics;
 using Avalonia.Threading;
 using YaContest.Core.Diag;
 using YaContest.Core.Model;
+using PracticeLog = YaContest.Core.Contest.PracticeLog;
 
 namespace YaContest.App;
 
@@ -36,7 +37,7 @@ public sealed partial class AppServices
             var step = VhfModuleStep.None;
             try
             {
-                if (_w.Session is { Def.IsStationLog: false, ReadOnly: false } s)
+                if (_w.Session is { Def.IsStationLog: false, ReadOnly: false } s && !PracticeLog.Active)
                 {
                     bool want = _s.VhfModuleAuto && _vhf != null && StationBands.WantsVhfModule(_w.PickedBands(), _w.SavedBands, _w.CurrentBand);
                     bool running = want && await Task.Run(VhfModuleRunning);

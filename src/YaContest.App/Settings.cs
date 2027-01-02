@@ -87,6 +87,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool NewLogPerStage { get; set; } = true;
     /// <summary>Ultima volta che un log è stato aperto a mano (File › Apri log).</summary>
     public DateTime? LogByHandUtc { get; set; }
+    /// <summary>Il log che era aperto prima di quello di prova: ci si torna quando lo si cancella.</summary>
+    public string LogBeforePractice { get; set; } = "";
     public int RunSerial { get; set; } = 1;
     /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da ContestCategory.Parse.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";

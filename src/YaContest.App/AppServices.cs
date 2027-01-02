@@ -2190,7 +2190,7 @@ public sealed partial class AppServices : IDisposable
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => PreemptCq(link, who));
             link.StatusReceived += st => Ui(() => OnPeerStatus(link, st));
-            link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
+            link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.DropSpareSerials(); _w.RefreshAll(); });   // una principale nuova o riaccesa può ridare gli stessi numeri
             link.ChatReceived += m => Ui(() => NetMessage(link, m));
             link.ClockSample += PeerClockSample;
             WatchNetwork(link);
@@ -2224,7 +2224,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             if (!share.Remote(c.Gid)) return;   // nel frattempo si è aperto un altro log
-            if (c.Kind == YaContest.Core.MultiOp.PeerChangeKind.Deleted && s.Log.Count == 0) l.ResetSerials();
+            if (c.Kind == YaContest.Core.MultiOp.PeerChangeKind.Deleted && s.Log.Count == 0) { l.ResetSerials(); _w.DropSpareSerials(); }
             if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
         }
         catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }
@@ -2239,7 +2239,7 @@ public sealed partial class AppServices : IDisposable
     public void OnQsoDeleted(Qso q)
     {
         if (_w.Session?.ReadOnly == true) return;
-        try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) _link?.ResetSerials(); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
+        try { _link?.PublishDelete(q.Id); if (_w.Session?.Log.Count == 0) { _link?.ResetSerials(); _w.DropSpareSerials(); } } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (_router != null && _w.Session != null) Safe(() => _router.Deleted(q, StationFor(_w.Session, q), ContestNameForUdp()));
     }
 

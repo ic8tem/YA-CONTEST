@@ -8,6 +8,7 @@ using YaContest.Core.Contest;
 using YaContest.Core.Data;
 using YaContest.Core.Geo;
 using YaContest.Core.Model;
+using YaContest.Core.MultiOp;
 
 namespace YaContest.App;
 
@@ -512,14 +513,14 @@ public sealed partial class MainWindow
     int _resNr;
     string _resBand = "";
     ContestSession? _resSession;
-    bool _resPending, _resWarned;
+    bool _resWarned;
 
     bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.SerialPerBand || _resBand == band);
 
     /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
     int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);
 
-    public void ClearSerialReservation() { _resNr = 0; UpdateSentInfo(); }
+    public void ClearSerialReservation() { _resNr = 0; _serialWait?.Forget(); UpdateSentInfo(); }
 
     /// <summary>
     /// Con più postazioni collegate prenota dal master il numero per il QSO in corso (una volta sola) e poi esegue
@@ -527,49 +528,57 @@ public sealed partial class MainWindow
     /// progressivo, esegue subito. Se il master non risponde si usa il contatore di questo PC, con un avviso.
     /// </summary>
     /// <param name="then">null = solo la prenotazione.</param>
-    void WithSerial(Action? then)
+    /// <param name="logs">L'azione registra il QSO.</param>
+    void WithSerial(Action? then, bool logs = false)
     {
-        if (Services is { MainDoubt: true } sv) { _ = MainFirst(sv, then); return; }
-        if (_session is not { } s || HasReservation(CurrentBand)) { then?.Invoke(); return; }
-        NetSerial(nr => { if (Services?.SharedSerials == true && SendsSerial) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); then?.Invoke(); });
+        if (Services is { MainDoubt: true } sv) { _ = MainFirst(sv, then, logs); return; }
+        // si aspetta già il numero: l'Invio resta da parte. Un messaggio di un QSO che il suo numero ce l'ha (si aspetta quello del prossimo) parte subito
+        if ((logs || !HasReservation(CurrentBand)) && Serials.Keep(then, logs)) return;
+        if (_session is not { } s || HasReservation(CurrentBand) || !NetSerials) { then?.Invoke(); return; }
+        Serials.Get(s.SerialPerBand, then, logs, nr => { if (NetSerials) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); }, WithSerial);
     }
 
-    readonly Core.Contest.KeptAction _mainWait = new();
+    readonly KeptAction _mainWait = new();
 
     /// <summary>IC-9700: prima di dare un numero, trasmettere o registrare si accerta la banda del MAIN. Se non è quella del log ci si ferma e lo si dice: numero e doppio sono cambiati.</summary>
-    async Task MainFirst(AppServices sv, Action? then)
+    async Task MainFirst(AppServices sv, Action? then, bool logs)
     {
-        if (!_mainWait.Start(_session, EntryCall, then)) return;   // si aspetta già: l'Invio resta da parte
-        string? why = null; (bool Go, Action? Then, string Lost) end;
-        try { why = await sv.MainProblemAsync(); } finally { end = _mainWait.End(_session, EntryCall); }
+        if (!_mainWait.Start((_session, CurrentBand), EntryCall, then, logs)) return;   // si aspetta già: l'Invio resta da parte
+        string? why = null; KeptAction.Result end;
+        try { why = await sv.MainProblemAsync(); } finally { end = _mainWait.End((_session, CurrentBand), EntryCall); }
         if (why != null) { Toast("Niente messaggio e niente QSO nel log: " + why); return; }
-        if (end.Lost.Length > 0) Toast($"⚠ {end.Lost}. QSO non registrato");   // intanto il campo è cambiato
-        if (end.Go) WithSerial(end.Then);
+        SayLost(end);
+        if (end.Go) WithSerial(end.Then, end.Logs);
     }
 
     bool SendsSerial => _session?.Def.Sent.Values.Any(l => l.Contains("serial")) == true;
 
     void Reserve(int nr, string band) { _resNr = nr; _resBand = band; _resSession = _session; UpdateSentInfo(); }
 
-    /// <summary>Un numero nuovo dal master, per il QSO in corso o per chi aspetta in coda; null senza rete o se il master non risponde.</summary>
-    void NetSerial(Action<int?> then)
+    SerialWait? _serialWait;
+    SerialWait Serials
     {
-        if (_session == null || Services?.SharedSerials != true || !SendsSerial) { then(null); return; }
-        if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
-        var s = _session; var band = CurrentBand; var call = CallText;
-        void Done(int? nr)
+        get
         {
-            if (nr == null && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");
-            _resWarned = nr == null;
-            // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
-            if (_session != s || CurrentBand != band || CallText != call) return;
-            then(nr);
+            if (_serialWait is { } w) return w;
+            _serialWait = w = new(() => (_session, CurrentBand, EntryCall), b => Services?.ReserveSerialAsync(b) ?? Task.FromResult<int?>(null), a => Dispatcher.UIThread.Post(a));
+            w.Answered += ok =>
+            {
+                if (!ok && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");
+                _resWarned = !ok;
+            };
+            w.LeftBehind += SayLost;
+            return w;
         }
-        var t = Services.ReserveSerialAsync(band);
-        if (t.IsCompletedSuccessfully) { Done(t.Result); return; }
-        _resPending = true;
-        _ = t.ContinueWith(x => Avalonia.Threading.Dispatcher.UIThread.Post(() => { _resPending = false; Done(x.IsCompletedSuccessfully ? x.Result : null); }));
     }
+
+    /// <summary>I numeri avuti dalla principale e non usati non valgono più.</summary>
+    public void DropSpareSerials() => _serialWait?.DropSpare();
+
+    bool NetSerials => _session != null && Services?.SharedSerials == true && SendsSerial;
+
+    /// <summary>Il campo è cambiato mentre si aspettava: l'azione non si esegue al posto di un altro QSO, ma lo si dice.</summary>
+    void SayLost(KeptAction.Result r) { if (r.Lost.Length > 0) Toast(r.LostLog ? $"⚠ {r.Lost}. QSO non registrato" : $"Non trasmesso: {r.Lost}"); }
 
     /// <summary>
     /// Campi zona CQ/ITU vuoti: si compilano con la zona data in questo contest, della call history o di cty.dat (come N1MM). Se il valore è ancora quello messo

@@ -110,7 +110,7 @@ public partial class MainWindow
         if (missing.Count == 0) return false;
         if (Refused()) return true;
         var call = EntryCall;
-        void Save() => WithSerial(() => { LogNow(); Toast($"{call} nel log, da completare: manca {string.Join(", ", missing)}"); });
+        void Save() => WithSerial(() => { LogNow(); Toast($"{call} nel log, da completare: manca {string.Join(", ", missing)}"); }, logs: true);
         if (_s.IncompleteQso == "save") { Save(); return true; }
         bool serial = s.Engine.SentExchangeParts(1, _mode).Any(p => p.Kind == "serial");
         var d = new IncompleteQsoDialog(call, missing, serial, Services?.SharedSerials == true && !HasReservation(CurrentBand) ? null : NextNr(CurrentBand));
@@ -185,7 +185,7 @@ public partial class MainWindow
         }
         if (!ExchangeValidOrWarn(force, () => EsmEnter(force, true))) return;
         if (_run) FinishRunQso(force, step.Keys);
-        else WithSerial(() => SendThenLog(() => SendBeforeLog(step.Keys), force));
+        else WithSerial(() => SendThenLog(() => SendBeforeLog(step.Keys), force), logs: true);
         ShowEsm();
     }
 
@@ -222,7 +222,7 @@ public partial class MainWindow
             FocusNext(_call); return;
         }
         if (!ExchangeValidOrWarn(false, () => SendAndLog(key))) return;
-        if (_run && key == 3) FinishRunQso(false, key); else WithSerial(() => SendThenLog(() => SendBeforeLog(key)));
+        if (_run && key == 3) FinishRunQso(false, key); else WithSerial(() => SendThenLog(() => SendBeforeLog(key)), logs: true);
         ShowEsm();
     }
 

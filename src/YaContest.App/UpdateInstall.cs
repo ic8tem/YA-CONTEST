@@ -235,7 +235,7 @@ public static partial class Updater
             }
             if (!waited || ScriptAlive(work)) return false;
             Thread.Sleep(500);
-            if (OtherCopy() == "YA-CONTEST") return true;   // l'ha già riaperto il copione
+            if (OtherCopy(app, Environment.ProcessId, RunningCopies()) == "YA-CONTEST") return true;   // l'ha già riaperto il copione (non OtherCopy(): il file di questo processo è stato spostato)
             var psi = new ProcessStartInfo(Path.Combine(app, OperatingSystem.IsWindows() ? "YA-CONTEST.exe" : "YA-CONTEST")) { UseShellExecute = false };
             foreach (var a in args) psi.ArgumentList.Add(a);
             Process.Start(psi)?.Dispose();

@@ -37,7 +37,7 @@ public partial class MainWindow
     string MissingPiece()
     {
         if (!_run || _session == null || EntryCall.Length < 3) return "";
-        var m = IncompleteQso.Piece(_session.Engine, EntryCall, _exch.Select(t => t.Text ?? "").ToArray(), CurrentBand);
+        var m = IncompleteQso.Piece(_session.Engine, EntryCall, ExchNow(), CurrentBand);
         return m == "loc" && MacroGroup() != "SSB" && string.IsNullOrWhiteSpace(Macro(EsmFlow.LocKey)) ? "" : m;
     }
 
@@ -50,8 +50,8 @@ public partial class MainWindow
         return m.Length == 0 ? st : st with { Missing = m, NrKey = NrKey, Complete = st.Complete && (force || m != "loc") };   // locatore a metà: non è completo
     }
 
-    EsmState EsmBase(bool dupe, bool force) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
-        _exch.Any(t => t.IsFocused) || _sentRstBox.IsFocused || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes, MacroActions.KeyWith("B4", 7, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k)));   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
+    EsmState EsmBase(bool dupe, bool force) => new(_run, CallText.Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
+        _exch.Any(t => t.IsFocused) || _sentRstBox.IsFocused || LineTyped || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes, MacroActions.KeyWith("B4", 7, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k)));   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
@@ -64,7 +64,7 @@ public partial class MainWindow
     {
         foreach (var t in _exch) t.Text = "";
         _autoZone.Clear(); _exchFor.Clear();
-        _esmCall = ""; _pendingNote = ""; _warnedSig = "";
+        _esmCall = ""; _pendingNote = ""; _warnedSig = ""; _lineCall = _lineSeen = "";
         _sentRstBox.Text = SentRstDefault;
         PrefillRst();
     }
@@ -82,21 +82,20 @@ public partial class MainWindow
 
     // ------------------------------------------------------------------ scambio incompleto
     /// <summary>Primo campo obbligatorio vuoto, o -1.</summary>
-    int MissingField() => _session == null ? -1 : EntryLine.FirstMissing(_session.Engine.FieldsFor(_call.Text ?? "", _exch.Select(t => t.Text ?? "").ToArray()), _exch.Select(t => t.Text).ToArray());
+    int MissingField() => _session == null ? -1 : EntryLine.FirstMissing(_session.Engine.FieldsFor(CallText, ExchNow()), ExchNow());
 
     /// <summary>Vero se lo scambio è completo; altrimenti dice quale campo manca e ci porta il cursore (campo nominativo vuoto: niente).</summary>
     bool CompleteOrWarn()
     {
         if (ExchangeComplete()) return true;
-        var call = (_call.Text ?? "").Trim();
+        var call = CallText.Trim();
         if (_session == null || call.Length == 0) return false;
         int i = call.Length < 3 ? -1 : MissingField();
         if (i >= 0 && _call.IsFocused) FocusNext(_call);   // come con Spazio: in fonia si prenota il numero
         var f = i < 0 ? null : _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray())[i];
         _info2.Text = f == null ? "⚠ nominativo incompleto: QSO non registrato" : $"⚠ manca {(f.Label.Length > 0 ? f.Label : f.Id)}: QSO non registrato";
         _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
-        var box = i < 0 ? _call : _exch[i];
-        box.Focus(); box.SelectAll();
+        FocusToFix(i < 0 ? _call : _exch[i]);
         return false;
     }
 
@@ -130,6 +129,7 @@ public partial class MainWindow
     /// <summary>Stile CT, tasto +: TU e registra.</summary>
     void PlusKey()
     {
+        if (LineFirst(PlusKey)) return;
         if (CompleteOrWarn() && ExchangeValidOrWarn(false, PlusKey)) FinishRunQso(false);
     }
 
@@ -137,13 +137,14 @@ public partial class MainWindow
     bool ExchangeTyped()
     {
         if (_session == null) return false;
-        var f = _session.Engine.FieldsFor(_call.Text ?? "", _exch.Select(t => t.Text ?? "").ToArray());
+        var f = _session.Engine.FieldsFor(CallText, _exch.Select(t => t.Text ?? "").ToArray());
+        if (Line()?.HasExchange == true) return true;
         bool any = false;
         for (int i = 0; i < f.Count && i < _exch.Count; i++)
         {
             if (f[i].Kind == "rst") continue;
             any = true;
-            if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i]) && !IsStale(_exch[i], _call.Text ?? "")) return true;
+            if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i]) && !IsStale(_exch[i], CallText)) return true;
         }
         return !any && _exch.Any(t => t.IsFocused);   // contest col solo rapporto: basta essere passati allo scambio
     }
@@ -153,7 +154,7 @@ public partial class MainWindow
     {
         _esmBtn.Classes.Set("lit", EsmOn);
         bool active = EsmOn && _session is { Def.IsStationLog: false };
-        if ((_call.Text ?? "").Trim().Length == 0) _esmCall = "";
+        if (CallText.Trim().Length == 0) _esmCall = "";
         var step = active ? EsmFlow.Next(EsmNow(_lastEv?.IsDupe == true)) : EsmStep.Nothing;
         for (int i = 0; i < _fk.Length; i++) _fk[i]?.Classes.Set("next", step.Keys.Contains(i + 1));
     }
@@ -162,7 +163,7 @@ public partial class MainWindow
     /// <param name="confirmed">Ripetuto dopo la conferma del locatore: il cursore può non essere ancora tornato nello scambio.</param>
     void EsmEnter(bool force, bool confirmed = false)
     {
-        var call = (_call.Text ?? "").Trim();
+        var call = CallText.Trim();
         // un'altra stazione scritta sopra quella di prima: lo scambio di prima non è il suo (Ctrl+Invio registra quello che c'è)
         if (!force && call.Length > 0 && ClearStale(call)) OnCallChanged();
         bool dupe = call.Length >= 3 && _session != null && _session.Engine.Evaluate(Candidate(), _session.Log).IsDupe;
@@ -178,7 +179,7 @@ public partial class MainWindow
             }
             if (step.Keys.Length == 1) SendKey(step.Keys[0]); else SendKeys(step.Keys);
             if (step.Keys[0] is 4 or 5) _esmCall = call;
-            if (step.ToExchange) FocusNext(_call);
+            if (step.ToExchange) FocusNext(_call); else if (_s.FreeEntry && _call.IsFocused) StayInLine();
             ShowEsm();
             return;
         }
@@ -212,7 +213,8 @@ public partial class MainWindow
     /// </summary>
     void SendAndLog(int key)
     {
-        if ((_call.Text ?? "").Trim().Length < 3 || _session == null) { SendKey(key); return; }
+        if (LineFirst(() => SendAndLog(key))) return;
+        if (CallText.Trim().Length < 3 || _session == null) { SendKey(key); return; }
         if (!ExchangeComplete())
         {
             _info2.Text = "⚠ " + YaContest.Core.Lang.T("scambio incompleto: messaggio non mandato e QSO non registrato");

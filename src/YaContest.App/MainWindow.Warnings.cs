@@ -16,11 +16,11 @@ public partial class MainWindow
     /// <summary>Alt+V: nel rapporto ricevuto (con Maiusc in quello inviato) con la seconda cifra selezionata, «2» fa 52.</summary>
     void EditRst(bool sent)
     {
-        int i = _session == null ? -1 : _session.Engine.FieldsFor(_call.Text ?? "", _exch.Select(t => t.Text ?? "").ToArray()).ToList().FindIndex(f => f.Kind == "rst");
+        int i = _session == null ? -1 : _session.Engine.FieldsFor(CallText, _exch.Select(t => t.Text ?? "").ToArray()).ToList().FindIndex(f => f.Kind == "rst");
         var box = sent ? _sentRstBox : i >= 0 && i < _exch.Count ? _exch[i] : null;
         if (box == null) { Toast("In questo contest non si riceve il rapporto"); return; }
         var now = FocusManager?.GetFocusedElement() as TextBox;
-        var from = _rstBack is { } b && now == b.Rst ? (b.From, b.Caret) : now != null && now != box && (now == _call || _exch.Contains(now)) ? (now, now.CaretIndex) : (_call, (_call.Text ?? "").Length);
+        var from = _rstBack is { } b && now == b.Rst ? (b.From, b.Caret) : now != null && now != box && (now == _call || _exch.Contains(now)) ? (now, now.CaretIndex) : (_call, CallText.Length);
         box.Focus();
         var (a, z) = EntryFocus.Selection(true, box.Text);
         box.CaretIndex = z; box.SelectionStart = a; box.SelectionEnd = z;

@@ -45,6 +45,7 @@ public partial class MainWindow
     /// risposto, va fra i QSO da finire.</summary>
     void StackEntry()
     {
+        SpreadLine();
         var call = EntryCall;
         if (TodoInstead) { PutAside(); return; }
         _call.Focus();

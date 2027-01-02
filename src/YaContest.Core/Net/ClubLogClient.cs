@@ -61,26 +61,27 @@ public sealed class ClubLogClient
     /// <summary>Dopo aver corretto le credenziali.</summary>
     public void Reset() { Blocked = false; LastMessage = ""; }
 
-    string Adif(IEnumerable<Qso> qsos, StationInfo me, string? callsign) => AdifWriter.Write(me, new AdifOptions
+    string Adif(IEnumerable<Qso> qsos, StationInfo me, string? callsign, bool sign) => AdifWriter.Write(me, new AdifOptions
     {
-        ProgramVersion = ProgramVersion, StationOf = callsign == null ? null : _ => (callsign, me.Locator),
+        ProgramVersion = ProgramVersion, StationOf = callsign == null || !sign ? null : _ => (callsign, me.Locator),
     }, qsos);
 
     /// <summary>Un QSO appena registrato (realtime.php: un QSO per chiamata, come chiede Club Log).</summary>
-    /// <param name="callsign">Log di un gruppo: il nominativo di chi ha fatto il QSO, al posto di <see cref="Callsign"/>.</param>
-    public async Task<ClubLogResult> UploadQsoAsync(Qso q, StationInfo me, CancellationToken ct = default, string? callsign = null)
+    /// <param name="callsign">Il log su Club Log in cui va, al posto di <see cref="Callsign"/>, che intanto può cambiare.</param>
+    /// <param name="sign">Scrive quel nominativo anche nell'ADIF (log di un gruppo: è di chi ha fatto il QSO); falso = resta la stazione del QSO.</param>
+    public async Task<ClubLogResult> UploadQsoAsync(Qso q, StationInfo me, CancellationToken ct = default, string? callsign = null, bool sign = true)
     {
         if (Blocked) return new(ClubLogStatus.Rejected, LastMessage);
         if (!Configured) return new(ClubLogStatus.Error, "Club Log non configurato (e-mail, password, nominativo, chiave API)");
         var form = new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            ["email"] = Email, ["password"] = Password, ["callsign"] = callsign ?? Callsign, ["api"] = ApiKey, ["adif"] = Adif(new[] { q }, me, callsign),
+            ["email"] = Email, ["password"] = Password, ["callsign"] = callsign ?? Callsign, ["api"] = ApiKey, ["adif"] = Adif(new[] { q }, me, callsign, sign),
         });
         return await Send(BaseUrl + "/realtime.php", form, ct).ConfigureAwait(false);
     }
 
     /// <summary>Tutto il log (putlogs.php, file ADIF): per il primo invio o dopo una lunga assenza di rete.</summary>
-    public async Task<ClubLogResult> UploadLogAsync(IEnumerable<Qso> qsos, StationInfo me, CancellationToken ct = default, string? callsign = null)
+    public async Task<ClubLogResult> UploadLogAsync(IEnumerable<Qso> qsos, StationInfo me, CancellationToken ct = default, string? callsign = null, bool sign = true)
     {
         if (Blocked) return new(ClubLogStatus.Rejected, LastMessage);
         if (!Configured) return new(ClubLogStatus.Error, "Club Log non configurato (e-mail, password, nominativo, chiave API)");
@@ -91,7 +92,7 @@ public sealed class ClubLogClient
             { new StringContent(callsign ?? Callsign), "callsign" },
             { new StringContent(ApiKey), "api" },
         };
-        var file = new ByteArrayContent(Encoding.UTF8.GetBytes(Adif(qsos, me, callsign)));
+        var file = new ByteArrayContent(Encoding.UTF8.GetBytes(Adif(qsos, me, callsign, sign)));
         file.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
         form.Add(file, "file", (callsign ?? Callsign).Replace('/', '_') + ".adi");
         return await Send(BaseUrl + "/putlogs.php", form, ct).ConfigureAwait(false);

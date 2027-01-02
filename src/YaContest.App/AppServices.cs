@@ -71,14 +71,14 @@ public sealed partial class AppServices : IDisposable
     WsjtxServer? _wsjtx;
     ScoreUploader? _upload;
     ClubLogClient? _clublog;
-    readonly System.Collections.Concurrent.ConcurrentQueue<(Qso Q, StationInfo Me, string? Log)> _clQueue = new();
+    readonly SendQueue<(Qso Q, StationInfo Me, string? Log)> _clQueue = new();
     CancellationTokenSource? _clCts;
     YaContest.Core.MultiOp.PeerLink? _link;
     string? _linkFile;
     public string MultiOpStatus => _link?.StatusText ?? "";
     QrzClient? _qrz;
     QrzLogbookClient? _qrzLog;
-    readonly System.Collections.Concurrent.ConcurrentQueue<(Qso Q, StationInfo Me, string? Log)> _qrzQueue = new();
+    readonly SendQueue<(Qso Q, StationInfo Me, string? Log)> _qrzQueue = new();
     volatile string? _scoreXml;
     volatile N1mmRadioInfo _radioSnapshot = new();
     int _ticks;
@@ -2138,9 +2138,9 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
-                if (x.Log == null) cl.Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
-                var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, x.Log);
-                if (r.Status == ClubLogStatus.Ok) { _clQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
+                var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
+                var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, to, sign: x.Log != null);
+                if (r.Status == ClubLogStatus.Ok) { _clQueue.Remove(x); await Task.Delay(500, ct); continue; }
                 if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
                 Diagnostics.Write("Club Log", new Exception(r.Message));
                 await Task.Delay(TimeSpan.FromMinutes(1), ct);
@@ -2187,6 +2187,7 @@ public sealed partial class AppServices : IDisposable
             if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             session.MeetRemote(FromOther);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
+            link.CallsCorrected += to => Ui(() => { if (_link == link) _w.CorrectedElsewhere(session, to); });
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => PreemptCq(link, who));
             link.StatusReceived += st => Ui(() => OnPeerStatus(link, st));
@@ -2432,13 +2433,13 @@ public sealed partial class AppServices : IDisposable
                 if (!_qrzQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
                 var q = x.Q;
                 var r = await ql.InsertAsync(x.Me, q, false, ct);
-                if (r.IsSuccess) { _qrzQueue.TryDequeue(out _); Ui(() => { if (_w.Session is { } ss && ss.Log.Contains(q)) ss.MarkSent("qrz", new[] { q }); }); await Task.Delay(500, ct); continue; }
+                if (r.IsSuccess) { _qrzQueue.Remove(x); Ui(() => { if (_w.Session is { } ss && ss.Log.Contains(q)) ss.MarkSent("qrz", new[] { q }); }); await Task.Delay(500, ct); continue; }
                 if (r.Status == QrzLogbookStatus.Auth)
                 {
                     Dispatcher.UIThread.Post(() => _w.Toast("QRZ Logbook: chiave API rifiutata, invii fermati (" + r.Reason + ")"));
                     return;
                 }
-                if (r.Status == QrzLogbookStatus.Fail) { _qrzQueue.TryDequeue(out _); Diagnostics.Write("QRZ Logbook", new Exception(q.Call + ": " + r.Reason)); continue; }
+                if (r.Status == QrzLogbookStatus.Fail) { _qrzQueue.Remove(x); Diagnostics.Write("QRZ Logbook", new Exception(q.Call + ": " + r.Reason)); continue; }
                 await Task.Delay(TimeSpan.FromMinutes(1), ct);
             }
             catch (OperationCanceledException) { return; }
@@ -2488,8 +2489,9 @@ public sealed partial class AppServices : IDisposable
         if (group && log.Count == 0) { _w.Toast($"Club Log: nessun QSO da inviare per {call}, il nominativo del log su Club Log. {share.Left}"); return; }
         _w.Toast($"Club Log: invio di {(group ? log.Count : s.Log.Count)} QSO…");
         var me = group ? StationOf(s, call) : _s.Station;
-        var r = await Task.Run(() => cl.UploadLogAsync(log, me, default, group ? call : null));
-        if (r.Status == ClubLogStatus.Ok) while (_clQueue.TryDequeue(out _)) { }
+        var r = await Task.Run(() => cl.UploadLogAsync(log, me, default, call, sign: group));
+        // dalla coda escono solo i QSO di questo file: possono essercene di un altro log, o registrati intanto
+        if (r.Status == ClubLogStatus.Ok) { var sent = new HashSet<Qso>(log, ReferenceEqualityComparer.Instance); _clQueue.RemoveWhere(x => sent.Contains(x.Q)); }
         _w.Toast(r.Status == ClubLogStatus.Ok ? $"Club Log: {log.Count} QSO inviati" + (group ? $" per {call}. {share.Left}".TrimEnd() : "") : r.Message);
     }
 

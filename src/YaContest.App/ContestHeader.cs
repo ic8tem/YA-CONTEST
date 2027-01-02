@@ -76,6 +76,29 @@ public sealed class ContestHeader
         foreach (var g in Group) g.EdiSections.Clear();
     }
 
+    /// <summary>
+    /// Nominativi corretti su un'altra postazione (vecchio → nuovo), tutti insieme: titolare, gruppo e operatore di turno. Chi non è in questo
+    /// log non c'entra. Il titolare resta com'è se il nominativo nuovo qui è di un altro operatore dichiarato. Restituisce quelli che qui valgono.
+    /// </summary>
+    public Dictionary<string, string> Correct(IReadOnlyDictionary<string, string> corrected, string owner)
+    {
+        static bool Eq(string a, string b) => a.Equals(b, StringComparison.OrdinalIgnoreCase);
+        var to = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); foreach (var (a, b) in corrected) if (!Eq(a, b) && b.Trim().Length > 0) to[a] = b.Trim().ToUpperInvariant();
+        var done = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string Now(string c) => to.TryGetValue(c, out var n) ? n : c;
+        var me = Now(owner);
+        if (!Eq(me, owner)) { if (Group.Any(g => !g.Unknown && Eq(Now(g.Call), me))) me = owner; else done[owner] = me; }
+        // due voci per la stessa persona: resta quella dichiarata, e fra due quella che il nominativo giusto ce l'aveva già
+        var group = Clone().Group.Select((g, i) => (G: g, Order: i, Was: g.Call)).Where(x => !Eq(x.Was, owner)).ToList();
+        foreach (var x in group) if (to.ContainsKey(x.Was)) { x.G.Call = Now(x.Was); done[x.Was] = x.G.Call; }
+        if (done.Count == 0) return done;
+        Group = group.Where(x => !Eq(x.G.Call, me)).GroupBy(x => x.G.Call, StringComparer.OrdinalIgnoreCase)
+            .Select(l => l.OrderBy(x => x.G.Unknown).ThenBy(x => Eq(x.Was, x.G.Call) ? 0 : 1).First()).OrderBy(x => x.Order).Select(x => x.G).ToList();
+        if (!Eq(me, owner)) Call = me;
+        OnAir = Operator(Now(OnAir))?.Call ?? "";
+        return done;
+    }
+
     /// <summary>I dati per un log vuoto dello stesso contest; <paramref name="call"/> vuoto = lo stesso nominativo.</summary>
     public ContestHeader ForNewLog(string call)
     {

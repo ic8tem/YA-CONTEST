@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using YaContest.Core.Contest;
+using YaContest.Core.Model;
 
 namespace YaContest.App;
 
@@ -142,8 +143,33 @@ public partial class MainWindow
     void Corrected(ContestSession s, Dictionary<string, string> to)
     {
         if (!ReferenceEquals(s, _session)) return;
-        try { foreach (var q in s.Reassign(to)) Services?.OnQsoUpdated(q); }
+        Services?.SendCorrection(s, to);
+        Rewrite(s, to, q => Services?.OnQsoUpdated(q));
+    }
+
+    void Rewrite(ContestSession s, IReadOnlyDictionary<string, string> to, Action<Qso> changed)
+    {
+        try { foreach (var q in s.Reassign(to)) changed(q); }
         catch (Exception ex) { Diagnostics.Write("Nominativo corretto", ex); Toast("Nominativo non corretto nei QSO già fatti: " + ErrorText.Of(ex)); }
+    }
+
+    /// <summary>Nominativi corretti su un'altra postazione dello stesso log: chi qui ha il vecchio (titolare, gruppo, di turno) prende il nuovo, senza
+    /// toccare quello che si sta scrivendo. Non si rimanda la correzione, o rimbalzerebbe fra i PC.</summary>
+    public void CorrectedElsewhere(ContestSession s, Dictionary<string, string> to)
+    {
+        if (!ReferenceEquals(s, _session) || s.ReadOnly || s.OwnCalls == null || s.Header?.Call is not { Length: > 0 } owner) return;
+        var here = to.Where(x => x.Key != "?" && x.Value is { Length: > 0 } && OwnCalls.For(s.Def, x.Value) != null).ToDictionary(x => x.Key, x => x.Value, StringComparer.OrdinalIgnoreCase);
+        var h = _s.HeaderFor(s.Def.Id); var done = h.Correct(here, owner);
+        if (here.TryGetValue(owner, out var now) && !done.ContainsKey(owner)) Toast($"{now} è già un operatore del gruppo: il titolare di questo log resta {owner}. Per farlo operare usa Operatore");
+        if (done.Count == 0) return;
+        foreach (var w in OwnedWindows.Where(w => w is GroupDialog or ContestHeaderDialog).ToList()) w.Close(false);   // hanno ancora il nominativo vecchio: un OK lo rimetterebbe
+        Rewrite(s, done, q => Services?.OnCorrectedElsewhere(q));
+        _s.UseContest(s.Def.Id); _s.Save();
+        WriteHeader(s, _s.HeaderForLog(s.Def.Id)); Services?.OwnerChanged(s.Header!.Call);
+        s.Rescore(); RefreshAll(); ShowTodo(); UpdateSentInfo();
+        // un momento dopo: l'altra postazione si ricollega, e i suoi avvisi lo coprirebbero
+        var list = string.Join(", ", done.Select(x => x.Key + " → " + x.Value));
+        DispatcherTimer.RunOnce(() => Toast($"Nominativo corretto su un'altra postazione: {list}. Vale anche qui"), TimeSpan.FromSeconds(8));
     }
 
     /// <summary>È cambiato il nominativo del titolare: è una correzione, e i suoi QSO lo seguono. Se quello nuovo è di un altro operatore del
@@ -154,7 +180,11 @@ public partial class MainWindow
         var now = _s.HeaderForLog(s.Def.Id).Call;
         if (now.Length == 0 || now.Equals(old.Call, StringComparison.OrdinalIgnoreCase) || OwnCalls.For(s.Def, now) == null) return;
         var h = _s.HeaderFor(s.Def.Id);
-        if (h.Operator(now) == null) { Corrected(s, new(StringComparer.OrdinalIgnoreCase) { [old.Call] = now }); return; }
+        if (h.Operator(now) is not { Unknown: false })
+        {
+            h.Group.RemoveAll(g => g.Call.Equals(now, StringComparison.OrdinalIgnoreCase));   // sconosciuto: era lui, corretto prima su un altro PC
+            _s.Save(); Corrected(s, new(StringComparer.OrdinalIgnoreCase) { [old.Call] = now }); return;
+        }
         h.Call = old.Call; h.Locator = old.Locator; _s.UseContest(s.Def.Id); _s.Save();
         Toast($"{now} è già un operatore del gruppo: il titolare di questo log resta {old.Call}. Per farlo operare usa Operatore");
     }

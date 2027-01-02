@@ -22,7 +22,7 @@ public sealed class GroupDialog : FormDialog
     readonly Grid _grid = new() { ColumnDefinitions = new ColumnDefinitions("104,84,58,*,*,70,112,34") };
     readonly TextBlock _warn = Ui.Text("", 12, true, "YaMult");
     readonly List<string> _notes;
-    /// <summary>Nominativi corretti (vecchio → nuovo) di chi ha già QSO nel log.</summary>
+    /// <summary>Nominativi corretti (vecchio → nuovo) di chi c'era già, anche senza QSO: può averne da finire, o essere di turno su un altro PC.</summary>
     public Dictionary<string, string> Renamed { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public GroupDialog(Settings s, ContestSession ses, OwnCallRule rule) : base("Operatori, ognuno col suo nominativo — " + ses.Def.Name, 900, 520)
@@ -117,7 +117,7 @@ public sealed class GroupDialog : FormDialog
                 continue;
             }
             var c = U(l.Call); if (c.Length == 0) continue;
-            if (l.Qsos > 0 && (g.Was.Count > 0 || !g.Call.Equals(c, StringComparison.OrdinalIgnoreCase))) { Renamed[g.Call] = c; g.Was.Clear(); }   // corretto: i QSO già fatti lo seguono
+            if (g.Call.Length > 0 && (g.Was.Count > 0 || !g.Call.Equals(c, StringComparison.OrdinalIgnoreCase))) { Renamed[g.Call] = c; g.Was.Clear(); }   // corretto: i QSO già fatti lo seguono
             if (g.Unknown && _lines.Any(x => x != l && U(x.Call) == c && (x.Old?.Unknown != true || _h.Operator(c) != null))) continue;
             g.Unknown = c == "?";
             if (g.Call.Length > 0 && _h.OnAir.Equals(g.Call, StringComparison.OrdinalIgnoreCase)) _h.OnAir = c;

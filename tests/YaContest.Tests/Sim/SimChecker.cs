@@ -122,7 +122,8 @@ public static class SimChecker
         Try(res, "PLAUS", () => CheckPlausibility(def, st, log, sc, res));
         Try(res, "DUPE", () => CheckDupes(def, log, res));
         Try(res, "EVAL", () => CheckEvaluate(def, log, eng, res));
-        Try(res, "CAB", () => CheckCabrillo(w, def, st, log, sc, res));
+        if (Activation.NoCabrillo(def) == null) Try(res, "CAB", () => CheckCabrillo(w, def, st, log, sc, res));
+        else Try(res, "ATTIV", () => CheckActivation(w, def, st, log, res));   // il programma non fa il Cabrillo: si controllano i suoi file
         Try(res, "ADIF", () => CheckAdif(w, def, st, log, sc, res));
         if (def.LogFormat == "edi") Try(res, "EDI", () => CheckEdi(def, st, log, sc, res));
         Try(res, "JOURNAL", () => CheckJournal(w, file, def, st, log, sc, tmpDir, res));
@@ -427,6 +428,40 @@ public static class SimChecker
             string code = x == null || y == null ? "ADIF-RESCORE" : x.Band != y.Band ? "ADIF-RESCORE-BAND"
                 : x.RcvdRst.Length > 0 && x.RcvdExch.Length > 0 && x.RcvdExch[0] != x.RcvdRst ? "ADIF-RESCORE-RSTDUP" : "ADIF-RESCORE";
             res.P(code, $"log riletto: {sc2.Score} ≠ {sc.Score}; {FirstDiff(sorted, back)}");
+        }
+    }
+
+    // ------------------------------------------------------------------ attivazione
+    /// <summary>A metà log cambia parco: l'ADIF riletto deve dare gli stessi punti e doppi, e i file per i siti avere tutti i QSO buoni.</summary>
+    static void CheckActivation(SimWorld w, ContestDefinition def, SimStation st, SimLog log, SimResult res)
+    {
+        const string first = "IT-1234, IFF-0001", then = "IT-5678, I/LO-001";
+        var qsos = log.Qsos.OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).Select(SimGenerator.CloneInput).ToList();
+        for (int i = 0; i < qsos.Count; i++) qsos[i].MyRefs = i < qsos.Count / 2 ? first : then;
+        var sc = new ScoringEngine(def, st.Clone(), w.Cty).Score(qsos);
+        var back = AdifReader.Parse(AdifWriter.Write(st.Info, new AdifOptions { OwnRefs = then }, qsos));
+        if (back.Count != qsos.Count) { res.P("ATTIV-ADIF", $"{back.Count} record per {qsos.Count} QSO"); return; }
+        var sc2 = new ScoringEngine(def, st.Clone(), w.Cty).Score(back);
+        if (sc2.Score != sc.Score || sc2.Dupes != sc.Dupes) res.P("ATTIV-ADIF", $"log riletto: {sc2.Score} ≠ {sc.Score}; doppi {sc2.Dupes}/{sc.Dupes}; {FirstDiff(qsos, back)}");
+
+        var (files, without) = ActivationFiles.Build(qsos, st.Info, then, "1.0");
+        if (without.Count > 0) res.P("ATTIV-FILE", "senza file: " + string.Join("; ", without));
+        foreach (var g in files.GroupBy(f => f.Ref))
+        {
+            int want = qsos.Count(q => Activation.Mine(q, then).Contains(g.Key)), got = g.Sum(f => f.Qsos + f.Left);
+            if (got != want) res.P("ATTIV-FILE", $"{g.Key.Code}: {got} QSO nei file su {want}");
+        }
+        var pota = files.Where(f => f.Ref.Program == RefProgram.Pota).ToList();
+        if (pota.Select(f => f.Ref.Code).Distinct().Count() != 2) res.P("ATTIV-FILE", $"{pota.Count} file POTA per due parchi");
+        if (pota.Sum(f => f.Left) != sc.Dupes) res.P("ATTIV-FILE", $"POTA: {pota.Sum(f => f.Left)} lasciati fuori, {sc.Dupes} doppi nel log");
+        var source = qsos.Select(q => (q.Call, q.Band, q.Mode, q.TimeUtc)).ToHashSet();
+        foreach (var f in files)
+        {
+            bool csv = f.Ref.Program == RefProgram.Sota;
+            var l = csv ? new List<Qso>() : AdifReader.Parse(f.Text);
+            int n = csv ? f.Text.Split("\r\n", StringSplitOptions.RemoveEmptyEntries).Length : l.Count;
+            if (n != f.Qsos) res.P("ATTIV-FILE", $"{f.FileName}: {n} righe per {f.Qsos} QSO");
+            if (l.FirstOrDefault(q => !source.Contains((q.Call, q.Band, q.Mode, q.TimeUtc))) is { } odd) res.P("ATTIV-FILE", $"{f.FileName}: {Fmt(odd)} non è nel log");
         }
     }
 

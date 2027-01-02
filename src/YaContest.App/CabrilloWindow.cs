@@ -87,9 +87,10 @@ public sealed class CabrilloWindow : Window
     CabrilloPackage? Prepare()
     {
         CabrilloPackage? p;
-        try { p = _w.Session is { Def.IsStationLog: false } ? _svc.BuildCabrillo(_allQsos.IsChecked == true) : null; }
+        var no = _w.Session is { } open ? YaContest.Core.Contest.Activation.NoCabrillo(open.Def) : null;   // con la finestra aperta si può cambiare log
+        try { p = no == null && _w.Session is { Def.IsStationLog: false } ? _svc.BuildCabrillo(_allQsos.IsChecked == true) : null; }
         catch (Exception ex) { Diagnostics.Write("Cabrillo", ex); _status.Text = "Preparazione non riuscita: " + ErrorText.Of(ex); return null; }
-        if (p == null) { _status.Text = "Nessun contest aperto."; return null; }
+        if (p == null) { _status.Text = no ?? "Nessun contest aperto."; return null; }
         Title = "Cabrillo per l'invio — " + p.Title;
 
         _cat.Show(p.Report);

@@ -2,7 +2,8 @@
 // Messaggi F1–F12 oltre a quelli generali: la serie di un contest e il profilo di un operatore. Facoltativi: un tasto che la serie non ha
 // prende il messaggio generale.
 // Chi vince, tasto per tasto: il TESTO è del contest, poi dell'operatore, poi generale; la VOCE e la VELOCITÀ sono dell'operatore.
-// I tasti di S&P sono tasti come gli altri: prima si cerca il messaggio S&P in tutte le serie, e se non c'è vale quello di RUN.
+// In S&P si guarda una serie alla volta: il suo messaggio S&P, poi il suo di RUN, e solo dopo la serie seguente. Quello che si è scritto per
+// un contest vince sempre, anche su un messaggio S&P generale: altrimenti in S&P partirebbe uno scambio che per quel contest è sbagliato.
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using YaContest.Core.Export;
@@ -56,13 +57,21 @@ public static class MessageChoice
     /// <summary>Il messaggio CW o RTTY di un tasto («CW.F2»), fra quello del contest, dell'operatore e generale.</summary>
     public static MessagePick Text(string key, bool run, IReadOnlyDictionary<string, string> general, ContestMessages? contest, OperatorProfile? op)
     {
-        foreach (var k in run ? new[] { key } : new[] { MacroSeries.Sp + key, key })
-        {
-            if (contest?.Macros.GetValueOrDefault(k) is { } c && c.Trim().Length > 0) return new(MessageSource.Contest, k, c);
-            if (op?.Macros.GetValueOrDefault(k) is { } o && o.Trim().Length > 0) return new(MessageSource.Operator, k, o);
-            if (general.GetValueOrDefault(k) is { } g && (g.Trim().Length > 0 || k == key)) return new(MessageSource.General, k, g);
-        }
-        return new(MessageSource.General, key, "");
+        var keys = run ? new[] { key } : new[] { MacroSeries.Sp + key, key };
+        foreach (var (from, d) in new (MessageSource, IReadOnlyDictionary<string, string>?)[] { (MessageSource.Contest, contest?.Macros), (MessageSource.Operator, op?.Macros), (MessageSource.General, general) })
+            foreach (var k in keys)
+                if (d?.GetValueOrDefault(k) is { } t && !string.IsNullOrWhiteSpace(t)) return new(from, k, t);
+        return new(MessageSource.General, key, general.GetValueOrDefault(key) ?? "");
+    }
+
+    /// <summary>In fonia, il tasto («F2» o «SP.F2») del messaggio in uso, con lo stesso ordine: contest S&amp;P, contest RUN, generale S&amp;P, generale RUN.</summary>
+    public static string VoiceKey(string key, bool run, IReadOnlyDictionary<string, VoiceMessage> general, ContestMessages? contest)
+    {
+        var sp = MacroSeries.Sp + key;
+        if (run) return key;
+        if (contest?.Voice.GetValueOrDefault(sp) is { IsEmpty: false }) return sp;
+        if (contest?.Voice.GetValueOrDefault(key) is { IsEmpty: false }) return key;
+        return general.GetValueOrDefault(sp) is { IsEmpty: false } ? sp : key;
     }
 
     /// <summary>Il messaggio vocale di un tasto («F2», «SP.F2»): quello del contest, se c'è, altrimenti il generale. L'etichetta o il file che mancano sono quelli generali.</summary>

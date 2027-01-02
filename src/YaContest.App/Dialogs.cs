@@ -1174,7 +1174,7 @@ public sealed partial class MacroDialog : FormDialog
             var lab = new TextBox { Width = 100, Watermark = "Etichetta" };
             var txt = new TextBox { Width = 120, Watermark = "Testo" };
             var wav = new TextBox { Width = 160, Watermark = "File WAV" };
-            wav.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty && !_loading) LikeGeneral(id); };
+            wav.PropertyChanged += (_, e) => { if (e.Property == TextBox.TextProperty && !_loading) { LikeGeneral(id); ShowUnder(); } };
             ToolTip.SetTip(wav, "Il file scelto viene copiato nella cartella WAV: " + Settings.WavDir);
             var comp = new CheckBox { IsChecked = false, Content = "composta" };
             ToolTip.SetTip(comp, "Voce composta: dopo il file, il nominativo detto lettera per lettera con le registrazioni della cartella «voce»");
@@ -2020,7 +2020,7 @@ public sealed class MacroPopup : Window
         this.Res(BackgroundProperty, "YaPanel");
         var sp = new StackPanel { Margin = new Thickness(14), Spacing = 8, MinWidth = 520 };
         sp.Children.Add(Ui.Text($"{name} · {group}" + (run ? key <= 12 ? " · RUN" : "" : " · S&P"), 14, true));
-        if (!run) sp.Children.Add(Ui.Text("Messaggio solo per S&P. Vuoto = lo stesso di RUN.", 11, false, "YaMuted"));
+        if (!run) sp.Children.Add(Ui.Text(own ? "Messaggio solo per S&P. Vuoto = quello di RUN di questa serie; se manca anche quello, il generale." : "Messaggio solo per S&P. Vuoto = lo stesso di RUN.", 11, false, "YaMuted"));
         Action save = () => { };
         if (series.Count > 1)
         {
@@ -2030,11 +2030,12 @@ public sealed class MacroPopup : Window
             line.Children.Add(Ui.Text("Stai cambiando:", 12, true)); line.Children.Add(pick); sp.Children.Add(line);
             var now = group == "SSB" ? s.VoicePick(s.VoiceKey(key, run)).From : s.Pick(group, key, run).From;
             if (now != MessageSource.General && now != from && from != MessageSource.Contest) sp.Children.Add(Ui.Text($"Adesso su questo tasto parte il messaggio {s.SourceName(now)}.", 11, false, "YaMult1"));
-            else if (own) sp.Children.Add(Ui.Text("Vuoto = il messaggio generale.", 11, false, "YaMuted"));
+            else if (own && run) sp.Children.Add(Ui.Text("Vuoto = il messaggio generale.", 11, false, "YaMuted"));
         }
         if (group == "SSB")
         {
-            var under = own ? s.OwnVoice(MessageSource.General, pre + id) : null;   // che cosa parte se qui non c'è niente
+            // che cosa parte se qui non c'è niente: in S&P il messaggio di RUN della stessa serie, poi il generale
+            var under = own && (run || s.OwnVoice(from, id) is not { IsEmpty: false }) ? s.OwnVoice(MessageSource.General, pre + id) : null;
             bool fromGen = under != null;
             if (under == null && !run) under = s.VoiceFor(key);
             // la serie non ha ancora questo tasto: {LOG} e voce composta sono quelli di adesso, o col solo file nuovo il QSO non si registrerebbe più
@@ -2079,7 +2080,7 @@ public sealed class MacroPopup : Window
         }
         else
         {
-            var gen = own ? s.OwnText(MessageSource.General, pre + id) : "";
+            var gen = own && (run || string.IsNullOrWhiteSpace(s.OwnText(from, id))) ? s.OwnText(MessageSource.General, pre + id) : "";
             var tb = new TextBox { Text = s.OwnText(from, pre + id), Watermark = gen.Trim().Length > 0 ? "Generale: " + gen : run ? null : "In RUN: " + s.MacroFor(group, key, true), FontFamily = Ui.Mono, FontSize = 15 };
             sp.Children.Add(tb);
             var hint = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO · {WIPE} · {SPOT}"

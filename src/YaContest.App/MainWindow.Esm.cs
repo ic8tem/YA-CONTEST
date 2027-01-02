@@ -233,9 +233,9 @@ public partial class MainWindow
     /// <summary>Tasto vocale della serie in uso.</summary>
     int Vk(int k) => _s.VoiceKey(k, _run);
 
-    /// <summary>Testo (o etichetta) del tasto nella sua versione S&amp;P; "" se non c'è.</summary>
+    /// <summary>Testo (o etichetta) del tasto nella sua versione S&amp;P; "" se in S&amp;P parte un messaggio di RUN.</summary>
     string SpText(int k) => MacroGroup() != "SSB" ? _s.Pick(MacroGroup(), k, false) is { IsSp: true } p ? p.Text : ""
-        : _s.VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } v ? (v.Label + " " + v.Text + " " + v.WavPath).Trim() : "";
+        : _s.VoiceKey(k, false) is var vk && vk != k && _s.VoiceFor(vk) is { } v ? (v.Label + " " + v.Text + " " + v.WavPath).Trim() : "";
 
     /// <summary>Pulsanti F con la serie in uso; in corsivo quelli che in S&amp;P hanno un messaggio loro.</summary>
     void ShowFKeys()

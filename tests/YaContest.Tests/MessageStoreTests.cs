@@ -46,17 +46,44 @@ public class MessageStoreTests
     }
 
     [Fact]
-    public void In_SP_si_cerca_prima_il_messaggio_di_SP_in_tutte_le_serie()
+    public void In_SP_il_messaggio_del_contest_vince_anche_su_quello_SP_generale()
     {
         var s = Store();
+        Assert.Equal(new MessagePick(MessageSource.General, "SP.CW.F2", "TU {EXCH}"), Pick(s, "CW.F2", false));   // nessuna serie ha F2
         s.SetText(MessageSource.Contest, "romagna", "", "CW.F2", "{EXCH} {LOC}");
-        Assert.Equal(new MessagePick(MessageSource.General, "SP.CW.F2", "TU {EXCH}"), Pick(s, "CW.F2", false));   // quello S&P generale non è stato cambiato
-        Assert.Equal("{EXCH} {LOC}", Pick(s, "CW.F2", true).Text);
+        Assert.Equal(new MessagePick(MessageSource.Contest, "CW.F2", "{EXCH} {LOC}"), Pick(s, "CW.F2", false));
+        Assert.Equal("{EXCH} {LOC}", Pick(s, "CW.F2", true).Text); Assert.Equal("TU {EXCH}", Pick(s, "CW.F2", false, "arrl-rtty").Text);
         s.SetText(MessageSource.Contest, "romagna", "", "SP.CW.F2", "TU {EXCH} {LOC}");
         Assert.Equal(new MessagePick(MessageSource.Contest, "SP.CW.F2", "TU {EXCH} {LOC}"), Pick(s, "CW.F2", false));
-        // nessuno ha l'S&P (un testo di soli spazi non conta): vale quello di RUN in uso
+        // un testo S&P di soli spazi non conta: vale quello di RUN
         Assert.Equal(new MessagePick(MessageSource.Operator, "CW.F3", "TU 73 *"), Pick(s, "CW.F3", false));
         Assert.True(Pick(s, "CW.F2", false).IsSp); Assert.False(Pick(s, "CW.F3", false).IsSp);
+    }
+
+    [Fact]
+    public void In_SP_si_guarda_una_serie_alla_volta()
+    {
+        // si toglie ogni volta quello che ha vinto: contest S&P, contest RUN, operatore S&P, operatore RUN, generale S&P, generale RUN
+        var s = new MessageStore(); var g = new Dictionary<string, string> { ["SP.CW.F2"] = "g sp", ["CW.F2"] = "g run" };
+        foreach (var (from, id) in new[] { (MessageSource.Contest, "romagna"), (MessageSource.Operator, "IK0ABC") })
+            foreach (var k in new[] { "SP.CW.F2", "CW.F2" }) s.SetText(from, id, "", k, from + " " + k);
+        string Now() => MessageChoice.Text("CW.F2", false, g, s.Contest("romagna"), s.Operator("IK0ABC")).Text;
+        foreach (var (from, id) in new[] { (MessageSource.Contest, "romagna"), (MessageSource.Operator, "IK0ABC") })
+            foreach (var k in new[] { "SP.CW.F2", "CW.F2" }) { Assert.Equal(from + " " + k, Now()); s.SetText(from, id, "", k, ""); }
+        Assert.Equal("g sp", Now()); g.Remove("SP.CW.F2"); Assert.Equal("g run", Now());
+    }
+
+    [Fact]
+    public void In_SP_anche_in_fonia_vince_il_contest()
+    {
+        var g = new Dictionary<string, VoiceMessage> { ["F2"] = new() { WavPath = "2.wav" }, ["SP.F2"] = new() { WavPath = "2sp.wav" }, ["F3"] = new() { WavPath = "3.wav" } };
+        var s = new MessageStore();
+        string Key(string k, bool run = false) => MessageChoice.VoiceKey(k, run, g, s.Contest("romagna"));
+        Assert.Equal(("SP.F2", "F2", "F3"), (Key("F2"), Key("F2", true), Key("F3")));
+        s.SetVoice("romagna", "", "F2", new VoiceMessage { WavPath = "romagna2.wav" });
+        Assert.Equal("F2", Key("F2")); Assert.Equal("romagna2.wav", MessageChoice.Voice(Key("F2"), g, s.Contest("romagna")).Message!.WavPath);
+        s.SetVoice("romagna", "", "SP.F2", new VoiceMessage { WavPath = "romagna2sp.wav" });
+        Assert.Equal(("SP.F2", "F2"), (Key("F2"), Key("F2", true)));
     }
 
     [Fact]

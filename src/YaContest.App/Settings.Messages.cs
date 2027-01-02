@@ -49,7 +49,7 @@ public sealed partial class Settings
     public MessagePick Pick(string group, int k, bool run) => MessageChoice.Text($"{group}.F{k}", run, Macros, Messages.Contest(InUse.Contest), ProfileNow);
     public string MacroFor(string group, int k, bool run) => Pick(group, k, run).Text;
     /// <summary>Numero del tasto vocale in uso (oltre 100 = versione S&amp;P), per <see cref="VoiceFor"/> e PlayVoice.</summary>
-    public int VoiceKey(int k, bool run) => !run && VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } ? k + MacroSeries.SpVoice : k;
+    public int VoiceKey(int k, bool run) => MessageChoice.VoiceKey(MacroSeries.VoiceName(k), run, Voice, Messages.Contest(InUse.Contest)) == MacroSeries.VoiceName(k) ? k : k + MacroSeries.SpVoice;
     public VoiceMessage? VoiceFor(int k) => VoicePick(k).Message;
     public (MessageSource From, VoiceMessage? Message) VoicePick(int k) => MessageChoice.Voice(MacroSeries.VoiceName(k), Voice, Messages.Contest(InUse.Contest));
 

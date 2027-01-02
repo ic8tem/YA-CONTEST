@@ -122,7 +122,7 @@ public sealed partial class MacroDialog
 
     void About() => _about.Text = _cur.From switch
     {
-        MessageSource.Contest => "Scrivi solo i tasti che in questo contest devono dire altro: un tasto vuoto manda il messaggio generale, scritto in grigio."
+        MessageSource.Contest => "Scrivi solo i tasti che in questo contest devono dire altro: un tasto vuoto manda il messaggio generale, scritto in grigio. Un tasto di RUN vale anche in S&P, se lì non ne scrivi un altro."
             + (_store.ContestsOn ? "" : " Adesso i messaggi dei contest sono esclusi."),
         MessageSource.Operator => "Si carica con OPON. Un tasto vuoto manda il messaggio generale; se anche il contest ha un testo suo, vale quello del contest. "
             + "In fonia i messaggi restano gli stessi, detti da questo operatore: dalla sua cartella si prende il file con lo stesso nome o, per un tasto senza file, F1.wav … F12.wav; anche a.wav … 9.wav per i nominativi."
@@ -139,10 +139,13 @@ public sealed partial class MacroDialog
             bool sp = k.StartsWith(MacroSeries.Sp); var run = sp ? k[MacroSeries.Sp.Length..] : k;
             if (_cur.From == MessageSource.General) { t.Watermark = sp ? Typed(run) : ""; continue; }
             var gen = _gen.GetValueOrDefault(k) ?? "";
-            t.Watermark = gen.Trim().Length > 0 ? "generale: " + gen : !sp ? "" : Typed(run) is { Length: > 0 } r ? "come in RUN: " + r : "generale: " + _gen.GetValueOrDefault(run);
+            // in S&P il messaggio di RUN di questa serie viene prima di quello S&P generale
+            t.Watermark = sp && Typed(run) is { Length: > 0 } r ? "come in RUN: " + r : gen.Trim().Length > 0 ? "generale: " + gen : sp ? "generale: " + _gen.GetValueOrDefault(run) : "";
         }
         foreach (var (k, v) in _v)
-            v.wav.Watermark = _cur.From == MessageSource.Contest && _genVoice.GetValueOrDefault(k)?.WavPath is { Length: > 0 } f ? "generale: " + f : "File WAV";
+            v.wav.Watermark = _cur.From != MessageSource.Contest ? "File WAV"
+                : k.StartsWith(MacroSeries.Sp) && _v[k[MacroSeries.Sp.Length..]].wav.Text is { Length: > 0 } w ? "come in RUN: " + w
+                : _genVoice.GetValueOrDefault(k)?.WavPath is { Length: > 0 } f ? "generale: " + f : "File WAV";
     }
 
     /// <summary>
@@ -152,7 +155,10 @@ public sealed partial class MacroDialog
     void LikeGeneral(string k)
     {
         if (_cur.From != MessageSource.Contest || !_v.TryGetValue(k, out var v)) return;
-        if ((_genVoice.GetValueOrDefault(k) ?? _genVoice.GetValueOrDefault(k.Replace(MacroSeries.Sp, ""))) is not { } g) return;
+        // in S&P si parte dal messaggio di RUN dello stesso contest, se c'è: è quello che vale adesso
+        var run = k.StartsWith(MacroSeries.Sp) ? k[MacroSeries.Sp.Length..] : k;
+        var g = run != k && Said(_v[run]) is { IsEmpty: false } own ? own : _genVoice.GetValueOrDefault(k) ?? _genVoice.GetValueOrDefault(run);
+        if (g == null) return;
         string label = v.label.Text ?? "", text = v.text.Text ?? ""; bool comp = v.comp.IsChecked == true;
         if (string.IsNullOrWhiteSpace(v.wav.Text))
         {
@@ -161,11 +167,12 @@ public sealed partial class MacroDialog
         else if (label.Length == 0 && text.Length == 0 && !comp) { v.label.Text = g.Label; v.text.Text = g.Text; v.comp.IsChecked = g.Composed; }
     }
 
+    static VoiceMessage Said((TextBox label, TextBox text, TextBox wav, CheckBox comp) v) =>
+        new() { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
+
     /// <summary>Quello che c'è nei campi, nella copia della serie scelta.</summary>
     void Keep()
     {
-        static VoiceMessage Said((TextBox label, TextBox text, TextBox wav, CheckBox comp) v) =>
-            new() { Label = v.label.Text ?? "", Text = v.text.Text ?? "", WavPath = v.wav.Text ?? "", Composed = v.comp.IsChecked == true };
         if (_cur.From == MessageSource.General)
         {
             foreach (var (k, t) in _t) if (k.StartsWith(MacroSeries.Sp) && string.IsNullOrWhiteSpace(t.Text)) _gen.Remove(k); else _gen[k] = t.Text ?? "";

@@ -1,7 +1,8 @@
 // YA-CONTEST — GPL-3.0-or-later
 // File › Prepara i log EDI per l'invio: scrive subito un file EDI per banda nella cartella proposta (o in quella
 // scelta), li controlla e mostra il riepilogo per banda e le segnalazioni, prima gli errori. Un clic su una
-// segnalazione seleziona il QSO nel log; la finestra resta aperta mentre si corregge e «Ricontrolla» riscrive tutto.
+// segnalazione seleziona il QSO nel log; la finestra resta aperta mentre si corregge e «Ricontrolla» riscrive tutto. Un file corretto a
+// mano non si riscrive senza averlo chiesto.
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -58,7 +59,7 @@ public sealed class EdiPackageWindow : Window
         };
 
         var again = new Button { Content = "Ricontrolla e riscrivi" };
-        again.Click += (_, _) => Rebuild();
+        again.Click += (_, _) => Rebuild(true);
         var open = new Button { Content = "Apri cartella" };
         open.Click += (_, _) => _w.OpenFolderPublic(_dir);
         var hdr2 = new Button { Content = "Dati e categoria…" };
@@ -86,8 +87,14 @@ public sealed class EdiPackageWindow : Window
     }
 
     /// <summary>Rifà i file dal log attuale, li scrive nella cartella e ricontrolla.</summary>
-    public async void Rebuild()
+    public void Rebuild() => Rebuild(false);
+
+    bool _busy;
+
+    /// <param name="askAgain">Chiede di nuovo anche per i file corretti a mano già tenuti.</param>
+    async void Rebuild(bool askAgain)
     {
+        if (_busy) return;   // c'è già la domanda su un file
         _dirBox.Text = _dir;
         List<EdiPackage> all;
         try { all = _svc.BuildEdiPackages(); }
@@ -99,14 +106,17 @@ public sealed class EdiPackageWindow : Window
         if (p.Files.Count == 0) { _status.Text = "Nessun QSO nel log: non c'è niente da inviare."; Fill(p); return; }
         try
         {
-            int n = 0; foreach (var x in all) n += await AppServices.WriteEdiPackageAsync(x, _dir);
+            _busy = true;
+            var (written, kept) = await AppServices.WriteEdiAsync(this, all, _dir, report: true, askAgain); int n = written.Count;
             int Count(EdiSeverity s) => all.Sum(x => x.Findings.Count(f => f.Severity == s));
             int e = Count(EdiSeverity.Error), w = Count(EdiSeverity.Warning);
             _status.Text = (all.Count > 1 ? $"Scritti {n} file EDI di {all.Count} operatori, ognuno col suo nominativo, e un rapporto per ciascuno: ognuno manda i suoi. "
-                    : $"Scritti {n} file EDI ({string.Join(", ", p.FileNames.Values.OrderBy(x => x))}) e il rapporto {p.ReportName}. ")
-                + (e == 0 && w == 0 ? "Nessun problema trovato: pronti per l'invio." : $"{e} errori e {w} avvisi da guardare prima dell'invio.");
+                    : $"Scritti {n} file EDI{(n > 0 ? $" ({string.Join(", ", written.OrderBy(x => x))})" : "")} e il rapporto {p.ReportName}. ")
+                + (e == 0 && w == 0 ? "Nessun problema trovato: pronti per l'invio." : $"{e} errori e {w} avvisi da guardare prima dell'invio.")
+                + (kept.Count > 0 ? $"\nTenuti i tuoi, cambiati a mano: {string.Join(", ", kept)}. Il controllo è sul log, non su quei file. «Ricontrolla e riscrivi» chiede di nuovo." : "");
         }
         catch (Exception ex) { Diagnostics.Write("Log EDI", ex); _status.Text = $"Scrittura in {_dir} non riuscita: {ErrorText.Of(ex)}"; }
+        finally { _busy = false; }
         Fill(p);
     }
 

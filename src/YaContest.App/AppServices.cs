@@ -2738,8 +2738,8 @@ public sealed partial class AppServices : IDisposable
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
-                    foreach (var p in packs) foreach (var (band, text) in p.Files) await WriteEdiAsync(dir, p.FileNames[band], text);
-                    _w.Toast($"Scritti {packs.Sum(p => p.Files.Count)} file EDI{(packs.Count > 1 ? $" di {packs.Count} operatori" : "")} in {dir}");
+                    var (written, kept) = await WriteEdiAsync(_w, packs, dir, report: false, askAgain: true);
+                    _w.Toast($"Scritti {written.Count} file EDI{(packs.Count > 1 ? $" di {packs.Count} operatori" : "")} in {dir}" + (kept.Count > 0 ? $"; tenuti i tuoi: {string.Join(", ", kept)}" : ""));
                     break;
                 }
                 case "summary":
@@ -2874,54 +2874,6 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ================================================================== importazioni
-    public async Task ImportAsync()
-    {
-        var s = _w.Session;
-        if (s == null) return;
-        var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = Lang.T("Importa log Cabrillo, ADIF o EDI nel contest aperto"), AllowMultiple = true,   // gli EDI sono uno per banda
-            FileTypeFilter = new[] { new FilePickerFileType("Cabrillo / ADIF / EDI") { Patterns = new[] { "*.log", "*.cbr", "*.txt", "*.adi", "*.adif", "*.edi", "*.EDI" } } },
-        });
-        foreach (var f in files) if (f.TryGetLocalPath() is { } path) await ImportFileAsync(path);
-    }
-
-    /// <summary>Importa un log Cabrillo (QSO e, nel WAE, QTC) o ADIF nel contest aperto; quello che c'è già non si ripete.</summary>
-    public async Task ImportFileAsync(string path)
-    {
-        var s = _w.Session;
-        if (s == null || _w.Refused()) return;
-        try
-        {
-            var text = await File.ReadAllTextAsync(path);
-            if (YaContest.Core.Data.EdiImport.IsEdi(text)) { await ImportEdiAsync(s, await File.ReadAllTextAsync(path, Encoding.Latin1), Path.GetFileName(path)); return; }
-            List<Qso> qsos; List<Qtc> qtcs = new(); var fileCall = "";
-            if (path.EndsWith(".adi", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".adif", StringComparison.OrdinalIgnoreCase) || text.Contains("<EOR>", StringComparison.OrdinalIgnoreCase))
-                qsos = AdifReader.Parse(text, s.Def.IsStationLog);
-            else
-            {
-                var cab = CabrilloReader.Parse(text);
-                qsos = cab.Qsos; qtcs = cab.Qtcs; fileCall = cab.Callsign;
-                if (cab.Callsign.Length == 0) foreach (var t in qtcs) t.Sent = t.SenderCall.Equals(s.Me.Call, StringComparison.OrdinalIgnoreCase);
-            }
-            if (s.OwnCalls != null && !await SignImportAsync(s, qsos, fileCall, Path.GetFileName(path))) return;
-            var add = YaContest.Core.Data.ImportMatch.NotYetIn(s.Log, qsos, s.OperatorKey());
-            s.AddRange(add);
-            // le altre postazioni li ricevono subito, come quelli registrati a mano
-            foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }
-            var msg = $"Importati {add.Count} QSO ({qsos.Count - add.Count} già presenti)";
-            if (qtcs.Count > 0 && s.Def.Qtc?.Enabled == true)
-            {
-                var addT = YaContest.Core.Contest.QtcRules.NotYetIn(s.Qtcs, qtcs);
-                s.AddQtcs(addT);
-                msg += $" e {addT.Count} QTC ({qtcs.Count - addT.Count} già presenti)";
-            }
-            else if (qtcs.Count > 0) msg += $" · {qtcs.Count} QTC lasciati fuori: questo contest non ne ha";
-            _w.Toast(msg);
-        }
-        catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ErrorText.Of(ex)); }
-    }
-
     /// <summary>Importa un file di macro N1MM (.mc): tasti F1–F12 delle sezioni RUN e S&amp;P, convertiti nelle nostre variabili.</summary>
     public async Task ImportMacrosAsync()
     {

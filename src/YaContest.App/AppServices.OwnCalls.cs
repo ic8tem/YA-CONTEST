@@ -1,7 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Log di un gruppo (IAC): fuori dal programma ogni QSO esce solo col nominativo di chi l'ha fatto. Dove il servizio tiene un
 // nominativo solo (Club Log, la chiave di un logbook QRZ) partono solo i suoi, e si dice quanti ne restano fuori.
-using Avalonia.Threading;
 using YaContest.Core.Contest;
 using YaContest.Core.Model;
 using YaContest.Core.Net;
@@ -12,19 +11,6 @@ public sealed partial class AppServices
 {
     /// <summary>Il nominativo del log su Club Log: quello delle impostazioni, altrimenti la stazione (in un gruppo il titolare).</summary>
     string ClubLogCall(ContestSession? s) => (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : s?.Engine.Group?.Owner ?? _s.Station.Call).ToUpperInvariant();
-
-    /// <summary>File da importare dove ognuno usa il suo nominativo: scrive in ogni QSO chi l'ha fatto, e chiede prima di far entrare un operatore nuovo.</summary>
-    async Task<bool> SignImportAsync(ContestSession s, List<Qso> qsos, string fileCall, string file)
-    {
-        OwnCalls.Sign(qsos, fileCall, s.Operators);
-        var fresh = qsos.GroupBy(q => q.Operator, StringComparer.OrdinalIgnoreCase).Where(g => !s.Operators.Contains(g.Key, StringComparer.OrdinalIgnoreCase)).ToList();
-        if (fresh.Count == 0) return true;
-        var said = new TaskCompletionSource<bool>();
-        await new NoticeDialog("Importa " + file, $"Nel file: {string.Join(", ", fresh.Select(g => $"{g.Count()} QSO di {g.Key}"))}, che in questo log non {(fresh.Count == 1 ? "c'è" : "ci sono")}.\n\n"
-            + "Entrano come quelli di un altro operatore, coi suoi doppi, i suoi punti e il suo file EDI. Poi completa locatore e dati in Operatori del gruppo.", "Aggiungi e importa", () => said.TrySetResult(true)).ShowDialog(_w);
-        Dispatcher.UIThread.Post(() => said.TrySetResult(false));
-        return await said.Task && _w.Session == s && !_w.Refused();
-    }
 
     /// <summary>La stazione di chi ha fatto il QSO.</summary>
     StationInfo StationFor(ContestSession s, Qso q) => s.Engine.Group == null ? _s.Station : StationOf(s, s.Engine.OperatorOf(q));

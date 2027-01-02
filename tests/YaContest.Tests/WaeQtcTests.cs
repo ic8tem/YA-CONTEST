@@ -239,7 +239,7 @@ public class WaeQtcTests
         {
             YaContest.App.ContestSession Open() => new(Def("WAERTTY"), new StationInfo { Call = "IC8TEM" }, Cty, file);
             var src = YaContest.Core.Export.CabrilloReader.Parse(N1mm);
-            var s = Open(); s.AddRange(src.Qsos); s.AddQtcs(src.Qtcs);
+            var s = Open(); s.Import(src.Qsos, src.Qtcs);
             Assert.Equal(3, s.Score.Qtcs);
             s.UpdateQtc(new Qtc { Id = 1, TimeUtc = s.Qtcs[0].TimeUtc, Band = "10", Mode = Mode.RTTY, SenderCall = "W1AAA", ReceiverCall = "IC8TEM", Group = "35/2", QsoTime = "1505", QsoCall = "HA3XX", QsoNr = "266" });
             s.DeleteQtc(2);

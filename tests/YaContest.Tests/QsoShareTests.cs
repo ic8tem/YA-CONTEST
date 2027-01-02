@@ -253,10 +253,22 @@ public class QsoShareTests
         }
     });
 
+    /// <summary>Importare e annullare con la rete accesa: i QTC entrano e spariscono anche dalle altre postazioni.</summary>
+    [Fact]
+    public void ImportedQtcs_GoToTheOthers_AndOneUndoTakesThemBack() => With((open, _) =>
+    {
+        var s = open("a.yalog"); s.AddQtc(T("DL9AA", 0));
+        QtcLink(s, (l, _) =>
+        {
+            s.Import(new[] { Q("K1ABC", 1), Q("K2ABC", 2) }, new[] { T("DL1AA", 10), T("DL2AA", 20) }); Assert.Equal(3, l.Count);
+            Assert.True(s.Undo()); Assert.Equal("DL9AA", Calls(s.Qtcs)); Assert.Empty(s.Log); Assert.Equal(2, s.UndoneMany.Count); Assert.Equal(1, l.Count);
+        });
+    });
+
     [Fact]
     public void QtcsDeletedWithTheLinkOff_StayOut_AndTheOthersKeepThem() => With((open, _) =>
     {
-        var s = open("a.yalog"); s.AddQtcs(new[] { T("DL1AA", 0), T("DL2AA", 0), T("DL3AA", 0) });
+        var s = open("a.yalog"); s.Import(Array.Empty<Qso>(), new[] { T("DL1AA", 0), T("DL2AA", 0), T("DL3AA", 0) });
         QtcLink(s);
         s = open("a.yalog"); s.DeleteQtc(s.Qtcs.Single(t => t.QsoCall == "DL3AA").Id);
         var n = T("DL4AA", 60); s.AddQtc(n); Assert.Equal(4, n.Id);                       // il numero del cancellato non si riusa

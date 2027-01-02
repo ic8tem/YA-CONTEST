@@ -212,21 +212,4 @@ public sealed partial class AppServices
             Report = EdiChecker.Report(title, $"{cat}   sezione EDI (PSect): {sect}", files, names, findings) + $"\r\nCreato con YA-CONTEST {Version}\r\n",
         };
     }
-
-    /// <summary>Il nome può avere una cartella davanti, se il regolamento vuole lo stesso nome per ogni banda.</summary>
-    static Task WriteEdiAsync(string dir, string name, string text)
-    {
-        var f = Path.Combine(dir, name); Directory.CreateDirectory(Path.GetDirectoryName(f)!);
-        return File.WriteAllTextAsync(f, text, Encoding.Latin1);
-    }
-
-    /// <summary>Scrive i file EDI e il rapporto nella cartella (creata se manca). Restituisce quanti file EDI ha scritto.</summary>
-    public static async Task<int> WriteEdiPackageAsync(EdiPackage p, string dir)
-    {
-        Directory.CreateDirectory(dir);
-        foreach (var (band, text) in p.Files)
-            await WriteEdiAsync(dir, p.FileNames[band], text);
-        await File.WriteAllTextAsync(Path.Combine(dir, p.ReportName), p.Report.Replace("\r\n", "\n").Replace("\n", "\r\n"), new UTF8Encoding(true));
-        return p.Files.Count;
-    }
 }

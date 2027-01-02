@@ -16,6 +16,7 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Faults.Install();
         var settings = Settings.Load();
         Diagnostics.Apply(settings);
         // i sei temi di NBMODES-IC8TEM più Arancione, Verde e Rosso; i vecchi valori «dark»/«light» diventano «Notte»/«Chiaro»

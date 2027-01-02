@@ -128,6 +128,7 @@ public sealed partial class AppServices : IDisposable
         ScheduleRulesCheck();
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
+        StartGuard();
         StartRadio();
         StartDenoise();
         StartAmp();
@@ -135,6 +136,7 @@ public sealed partial class AppServices : IDisposable
         StartNetwork();
         OnContestChanged();
         if (_s.StartupNotice is { Length: > 0 } notice) { _s.StartupNotice = null; _s.Save(); _w.Toast(notice); }
+        Faults.Watch(_w);
     }
 
     int _clusterLines, _clusterSpots, _wsjtxPackets;
@@ -159,7 +161,7 @@ public sealed partial class AppServices : IDisposable
         PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() { _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
+    public void Dispose() { Faults.Watch(null); _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; StopGuard(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -828,6 +830,7 @@ public sealed partial class AppServices : IDisposable
         }
         catch (Exception ex) { Diagnostics.Write("FSK", ex); _w.Toast("FSK: " + ErrorText.Of(ex)); }
 
+        TellGuard();
         StartRotors();
     }
 

@@ -41,6 +41,8 @@ public sealed class PttController : IDisposable
     /// <summary>Tempo per cui il PTT resta alzato dopo l'ultimo rilascio (ms).</summary>
     public int TailMs { get; set; } = 30;
     public bool IsOn { get { lock (_lock) return _on; } }
+    /// <summary>Come <see cref="IsOn"/> ma senza aspettare un comando in corso.</summary>
+    public bool OnAir => Volatile.Read(ref _on);
     public event Action<bool>? Changed;
     /// <summary>Il PTT non si è chiuso (motivo): la trasmissione non parte.</summary>
     public event Action<string>? Refused;
@@ -75,7 +77,7 @@ public sealed class PttController : IDisposable
     });
 
     /// <summary>La radio ha risposto di no (funzione assente, trasmissione non permessa): non è andata in trasmissione.</summary>
-    static bool SaidNo(Exception ex) => ex is InvalidOperationException or NotSupportedException
+    internal static bool SaidNo(Exception ex) => ex is InvalidOperationException or NotSupportedException
         || ex is Hamlib.HamlibException { IsCommunication: false }
         || ex.Message.Contains("(RPRT") && !ex.Message.Contains("RPRT -5") && !ex.Message.Contains("RPRT -6");
 

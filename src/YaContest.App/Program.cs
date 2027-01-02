@@ -7,7 +7,19 @@ namespace YaContest.App;
 internal static class Program
 {
     [STAThread]
-    public static int Main(string[] args) => Updater.AtStart(AppContext.BaseDirectory, args) ? 0 : Run(args);
+    public static int Main(string[] args) => args.Length == 1 && args[0] == "--guardiano" ? Guard() : Updater.AtStart(AppContext.BaseDirectory, args) ? 0 : Run(args);
+
+    /// <summary>Da chiamare se il programma cade: apre il PTT.</summary>
+    public static Action? Emergency;
+    static int _falling;
+
+    /// <summary>Il guardiano della trasmissione (TxGuard), avviato dal programma stesso: niente finestre né impostazioni.</summary>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static int Guard()
+    {
+        using var input = new StreamReader(Console.OpenStandardInput(), new System.Text.UTF8Encoding(false));
+        return YaContest.Radio.Keying.TxGuard.Run(input, t => YaContest.Radio.Keying.TxGuard.Release(t), s => Diagnostics.Write("Guardiano: " + s, null));
+    }
 
     /// <summary>A parte: dopo un aggiornamento interrotto possono mancare delle librerie, e AtStart deve poter girare lo stesso.</summary>
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -16,7 +28,7 @@ internal static class Program
         if (args.Contains("--prova-pacchetto")) return PackageCheck.Run(Console.Out);
         if (args.Contains("--prova-aggiornamento")) return UpdateTrial.Run(args, Console.Out);
         if (args.Contains("--statistiche") || args.Contains("--confronta")) return StatsWindow.Cli(args, Console.Out);   // statistiche di una cartella di log, senza finestre
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => { Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (Interlocked.Exchange(ref _falling, 1) == 0) try { Emergency?.Invoke(); } catch { } Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
         Diagnostics.Begin(args);   // --verboso: registro dettagliato dal primo istante
         Render = RenderChoice(args);

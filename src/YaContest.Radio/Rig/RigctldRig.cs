@@ -109,6 +109,8 @@ public sealed class RigctldRig : RigBase
 
     static double D(string s) => double.Parse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture);
 
+    protected override int TxStaleMs => 600;   // dall'altra parte c'è Hamlib, che per mezzo secondo ridà la risposta di prima
+
     protected override void DoPoll()
     {
         var f = Get("f", 1) ?? throw new IOException("rigctld: frequenza non leggibile");
@@ -141,7 +143,7 @@ public sealed class RigctldRig : RigBase
                 if (j == null) _ritReadable = false; else rit = (int)D(j[0]);
             }
         }
-        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width, RadioTx = PollTx(() => Get("t", 1) is { } t ? t[0].Trim() == "1" : null) });
+        Publish(State with { FreqKHz = khz, RawMode = raw, Mode = mode, Split = split, TxFreqKHz = tx, RitHz = rit, FilterHz = width, RadioTx = PollTx(() => Get("t", 1) is { } t ? t[0].Trim() == "1" : null, khz) });
     }
 
     protected override void OnCommandError(Exception ex)

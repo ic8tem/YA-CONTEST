@@ -29,7 +29,6 @@ public sealed partial class AppServices
     }
 
     RadioUnit? _radio2;
-    double _band2KHz, _late2;
 
     /// <summary>La seconda radio è accesa e i suoi collegamenti vanno bene.</summary>
     public bool TwoRadios => _radio2 != null;
@@ -212,26 +211,16 @@ public sealed partial class AppServices
         });
     }
 
-    /// <summary>Banda della seconda radio al commutatore (BAND2 e AUX2), mai in trasmissione: in quel caso alla fine.</summary>
-    void So2rBand2(double khz)
-    {
-        var d = _otrsp;
-        _late2 = d is { Transmitting: true } ? khz : 0;
-        if (d == null || !_s.So2rSendBand || d.Transmitting || khz <= 0) return;
-        if (_band2KHz > 0 && Otrsp.BandStartMHz(_band2KHz) == Otrsp.BandStartMHz(khz)) return;
-        _band2KHz = khz;
-        try { d.SetBand(2, khz); d.SetAux(2, Otrsp.YaesuBcd(khz)); } catch (Exception ex) { Diagnostics.Write("SO2R", ex); }
-    }
-
-    /// <summary>Commutatore appena pronto, o trasmissione finita: la banda rimasta indietro.</summary>
-    void So2rBand2Again() { if ((So2rFocusRadio == 2 ? _rig : _radio2?.Rig) is { FreqKHz: > 0 } r && TwoRadios && (_late2 > 0 || _band2KHz == 0)) So2rBand2(r.FreqKHz); }
+    /// <summary>Banda della seconda radio: antenna e commutatore (BAND2 e AUX2), mai in trasmissione: in quel caso alla fine.</summary>
+    void So2rBand2(double khz) { if (TwoRadios) { AntennaBand(2, khz); _bandOut?.Follow(2, khz); } }
 
     /// <summary>Prima della prima radio, che chiude gli apparecchi in comune.</summary>
     void StopRadio2()
     {
         if (_radio2 != null && So2rFocusRadio == 2) { SwapRig(_radio2); So2rFocusRadio = FocusRadioNr = 1; _w.FirstLine(); }
-        var u = _radio2; _radio2 = null; _band2KHz = _late2 = 0;
+        var u = _radio2; _radio2 = null; _bandOut?.Forget(2);
         if (u == null) return;
+        _ant?.Follow(2, "");   // lascia la sua antenna alla prima
         if (!ReferenceEquals(u.Cw, _cw)) Safe(() => u.Cw?.Dispose());
         if (!ReferenceEquals(u.Fsk, _fsk)) Safe(() => u.Fsk?.Dispose());
         if (!ReferenceEquals(u.CatPtt, u.Ptt)) Safe(() => u.CatPtt?.Dispose());

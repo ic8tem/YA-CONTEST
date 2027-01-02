@@ -474,6 +474,7 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
+            Item("Antenne per banda…", OpenAntennas),
             SpePanelItem(),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync, Services?.RulesPanel()).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Collegamenti a internet…", () => _ = new InternetWindow(_s, this).ShowDialog(this)),
@@ -1340,7 +1341,7 @@ public sealed partial class MainWindow : Window
         if (_visiting) return;      // da qui in giù è la finestra, che mostra la radio col fuoco
         Services?.RadioMoved();
         _freq.Text = PaperOn ? PaperFreqText : _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
-        ShowCat();
+        ShowCat(); ShowAntenna();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _wpmText.Text = $"{_s.WpmNow} WPM";

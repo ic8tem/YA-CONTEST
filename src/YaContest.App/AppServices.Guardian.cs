@@ -59,7 +59,10 @@ public sealed partial class AppServices
     }
 
     /// <summary>In aria, o non si sa ancora se la radio ha smesso. Senza attese: lo chiede il battito.</summary>
-    bool OnAir => _txOn || _cwKbd || Tuning || _ptt?.OnAir == true || _catPtt?.OnAir == true || _cw?.IsSending == true || _fsk?.IsSending == true || Ptts2().Any(p => p.OnAir) || Releases().Any(r => r.Pending);
+    bool OnAir => _txOn || _cwKbd || Tuning || AirNow;
+
+    /// <summary>Apparecchi che trasmettono davvero, o non hanno confermato di aver smesso; senza i messaggi che aspettano ancora il permesso.</summary>
+    bool AirNow => _ptt?.OnAir == true || _catPtt?.OnAir == true || _cw?.IsSending == true || _fsk?.IsSending == true || Ptts2().Any(p => p.OnAir) || Releases().Any(r => r.Pending);
 
     /// <summary>A ogni avvio della radio: da quali apparati togliere la trasmissione. Con IP-TRX-CTRL nessuno: caduto il collegamento, la toglie il server.</summary>
     void TellGuard()

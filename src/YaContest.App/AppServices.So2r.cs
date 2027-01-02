@@ -4,6 +4,7 @@
 // trasmissione, le cuffie seguono il fuoco (mono, stereo o stereo invertito). Il pannello di prova (Impostazioni ›
 // Radio, keyer e audio › SO2R) manda a mano TX1/TX2/RX…; le due righe d'inserimento e la seconda radio non ci sono
 // ancora.
+using YaContest.Radio.Rig;
 using YaContest.Radio.So2r;
 
 namespace YaContest.App;
@@ -11,7 +12,7 @@ namespace YaContest.App;
 public sealed partial class AppServices
 {
     OtrspDevice? _otrsp;
-    double _so2rBandKhz, _so2rLate;
+    BandOutput? _bandOut;   // BAND1/BAND2 e AUX: solo in ricezione
 
     /// <summary>Il dispositivo SO2R acceso (null se non configurato o non aperto).</summary>
     public OtrspDevice? So2rDevice => _otrsp;
@@ -44,7 +45,8 @@ public sealed partial class AppServices
                 bool known = await d.IdentifyAsync().ConfigureAwait(false);
                 d.SetTx(So2rTxRadio);
                 d.SetRx(So2rFocusRadio, So2rHeadphones(_s.So2rHeadphones));
-                So2rBand2Again();
+                _bandOut?.Tick();   // la banda che la radio ha detto prima che il commutatore fosse pronto
+                _ant?.Resend();
                 Ui(() => _w.Toast(known ? $"SO2R: {d.Name}{(d.Firmware.Length > 0 ? " (firmware " + d.Firmware + ")" : "")} pronto"
                                         : "SO2R: il dispositivo non risponde a ?NAME/?FW (alcuni non rispondono): comandi mandati comunque"));
             }
@@ -60,7 +62,7 @@ public sealed partial class AppServices
 
     void StopSo2r()
     {
-        var d = _otrsp; _otrsp = null; _so2rBandKhz = 0;
+        var d = _otrsp; _otrsp = null; _bandOut?.Forget(1); _bandOut?.Forget(2);
         if (d != null) Safe(d.Dispose);
     }
 
@@ -74,10 +76,8 @@ public sealed partial class AppServices
 
     void So2rSetTransmitting(bool tx)
     {
-        if (_otrsp is not { } d) return;
-        d.Transmitting = tx;
-        if (!tx && _so2rLate > 0) So2rFrequency(_so2rLate);
-        if (!tx) So2rBand2Again();
+        if (_otrsp is { } d) d.Transmitting = tx;
+        if (tx) _bandOut?.Lock(); else _bandOut?.Release();
     }
 
     /// <summary>Cambia la radio col fuoco: le cuffie la seguono subito.</summary>
@@ -88,15 +88,18 @@ public sealed partial class AppServices
         try { _otrsp?.SetRx(radio, So2rHeadphones(_s.So2rHeadphones)); } catch (Exception ex) { _w.Toast("SO2R: " + ErrorText.Of(ex)); }
     }
 
-    /// <summary>Frequenza della radio 1: con l'opzione, banda al dispositivo (BAND1 e AUX1 in BCD Yaesu), non in trasmissione.</summary>
-    /// <param name="silent">La radio non la ridirà (transverter con la stessa IF). Una banda cambiata in trasmissione va comunque al dispositivo alla fine.</param>
+    /// <summary>Frequenza della radio 1: antenna e, con l'opzione, banda al dispositivo (BAND1 e AUX1 in BCD Yaesu). In trasmissione, anche a pedale, si aspetta la fine.</summary>
+    /// <param name="silent">La radio non si muove (transverter con la stessa IF): se è in aria lo si richiede adesso.</param>
     void So2rFrequency(double khz, bool silent = false)
     {
-        var d = _otrsp;
-        _so2rLate = d is { Transmitting: true } ? khz : 0;
-        if (d == null || !_s.So2rSendBand || d.Transmitting || khz <= 0) return;
-        if (_so2rBandKhz > 0 && Otrsp.BandStartMHz(_so2rBandKhz) == Otrsp.BandStartMHz(khz)) return;
-        _so2rBandKhz = khz;
-        try { d.SetBand(1, khz); d.SetAux(1, Otrsp.YaesuBcd(khz)); } catch (Exception ex) { Diagnostics.Write("SO2R", ex); }
+        if (silent) (FirstRig as RigBase)?.DoubtTx();
+        AntennaBand(1, khz);
+        _bandOut?.Follow(1, khz);
+    }
+
+    void SendBand(int radio, double khz)
+    {
+        if (_otrsp is not { } d) return;
+        try { d.SetBand(radio, khz); if (!AntennaOnAux) d.SetAux(radio, Otrsp.YaesuBcd(khz)); } catch (Exception ex) { Diagnostics.Write("SO2R", ex); }
     }
 }

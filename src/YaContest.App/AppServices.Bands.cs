@@ -40,7 +40,7 @@ public sealed partial class AppServices
 
     BandNotifier? _bandTell;
     /// <summary>La banda vera all'amplificatore e al dispositivo SO2R.</summary>
-    BandNotifier BandTell => _bandTell ??= new(() => _ampGuard, So2rFrequency, () => _otrsp != null && _s.So2rSendBand, m => Ui(() => _w.Toast(m)));
+    BandNotifier BandTell => _bandTell ??= new(() => _ampGuard, So2rFrequency, () => _otrsp != null && _s.So2rSendBand || _ant?.On == true, m => Ui(() => _w.Toast(m)));
 
     /// <summary>La radio può andare su questa frequenza vera? Se no si dice perché, e chi chiama non tocca niente (modo, split, nominativo).</summary>
     public bool FreqPossible(double rfKHz)

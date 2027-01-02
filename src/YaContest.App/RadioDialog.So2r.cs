@@ -33,7 +33,7 @@ public sealed partial class RadioDialog
         _so2rHp = Row("Cuffie", Combo(So2rPhones.Values, So2rPhones.GetValueOrDefault(s.So2rHeadphones, So2rPhones["mono"])),
             "Come sentire la radio senza fuoco. Se il dispositivo non sa fare lo stereo (o l'invertito) usa quello che sa fare (regola di OTRSP).");
         _so2rBand = Row("Banda al dispositivo", new CheckBox { IsChecked = s.So2rSendBand, Content = "a ogni cambio di banda manda BAND1 e AUX1 (codice BCD Yaesu: 160 m = 1 … 10 m = 9, 6 m = 10)" },
-            "Per i dispositivi con uscite ausiliarie usate come decodificatore di banda o per le antenne. Mai mentre si trasmette.");
+            "Per i dispositivi con uscite ausiliarie usate come decodificatore di banda o per le antenne. Mai mentre si trasmette, neanche col pedale: l'uscita cambia al ritorno in ricezione. Per il pedale serve «Trasmissione letta dalla radio», nella linguetta «Trasmissione»; se la radio non lo dice, il programma avvisa.");
         var test = new Button { Content = "Prova manuale…", HorizontalAlignment = HorizontalAlignment.Left };
         test.Click += (_, _) => OpenSo2rTest();
         Row("Pannello di prova", test, "TX1/TX2, RX1/RX2, stereo e query ?NAME/?FW a mano, con il registro di quello che passa sulla porta. Usa il dispositivo acceso o apre la porta scelta qui sopra.");

@@ -115,12 +115,16 @@ public sealed class HamlibRig : RigBase
 
     HamlibNative.RigHandle H => _h ?? throw new IOException("radio non collegata");
 
+    // Hamlib per mezzo secondo ridà la risposta di prima
+    protected override int TxStaleMs => HamlibNative.CanSkipCache ? 0 : 600;
+    protected override void TxFresh(bool on) { if (on) _h?.NoCache(); else if (_ms == null) _h?.UsualCache(); }
+
     protected override void DoPoll()
     {
         var h = H;
         if (_ms != null) h.NoCache();
         double hz = h.GetFreqHz();
-        bool txNow = PollTx(() => { try { return h.GetPtt(); } catch (HamlibException ex) when (ex.IsNotSupported) { return null; } });
+        bool txNow = PollTx(() => { try { return h.GetPtt(); } catch (HamlibException ex) when (ex.IsNotSupported) { return null; } }, hz / 1000.0);
         // in split e in modo satellite MAIN e SUB lavorano in coppia: tutto come le altre radio
         if (_ms != null && (State.Split || _sat)) _ms.Reset();
         else if (_ms != null && Environment.TickCount64 < _msHold && !MainSubTracker.SameBand(hz / 1000.0, _ms.SelectedKHz)) { Publish(State with { RadioTx = txNow }); return; }

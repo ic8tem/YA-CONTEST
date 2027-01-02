@@ -53,7 +53,10 @@ public abstract class RigBase : DeviceWorker, IRig
     /// <summary>Aggiorna lo stato e solleva gli eventi per ciò che è cambiato.</summary>
     protected void Publish(RigSnapshot n)
     {
-        var old = _s; _s = n;
+        var old = _s;
+        // cambiata da qui (comando, scambio MAIN/SUB) e non dalla lettura, che la trasmissione l'ha già chiesta
+        if (_txKHz > 0 && !SameBand(old.FreqKHz, n.FreqKHz) && !SameBand(_txKHz, n.FreqKHz)) DoubtTx();
+        _s = n;
         if (Math.Abs(old.FreqKHz - n.FreqKHz) > 1e-6 || old.TxFreqKHz != n.TxFreqKHz || old.Split != n.Split || old.RitHz != n.RitHz || old.ListenKHz != n.ListenKHz || old.MainDoubt != n.MainDoubt && n.ListenKHz > 0)
             try { FrequencyChanged?.Invoke(this); } catch { }
         if (old.Mode != n.Mode || old.RawMode != n.RawMode)
@@ -62,27 +65,50 @@ public abstract class RigBase : DeviceWorker, IRig
             try { FilterChanged?.Invoke(this); } catch { }
     }
 
-    int _txPoll, _txErr;
-    bool _txReadable = true;
+    int _txPoll, _txErr, _txAsk;
+    volatile bool _txReadable = true, _txSure;
+    double _txKHz;
+    long _txFrom;
+
+    public bool? TxKnown => !ReadTx || !_txReadable || _txKHz <= 0 ? false : _txSure ? true : null;   // prima della prima frequenza letta non c'è niente da aspettare
 
     /// <summary>A ogni nuovo collegamento si riprova a leggere la trasmissione.</summary>
-    protected void TxReadReset() { _txPoll = _txErr = 0; _txReadable = true; }
+    protected void TxReadReset() { _txPoll = _txErr = 0; _txKHz = 0; _txReadable = true; _txSure = false; }
+
+    /// <summary>Per quanto tempo la risposta può essere quella di prima (ms): chi ha una memoria che non si può saltare la dichiara.</summary>
+    protected virtual int TxStaleMs => 0;
+    /// <summary>Attorno a una lettura che dev'essere fresca: salta (true) e rimette (false) la memoria della libreria.</summary>
+    protected virtual void TxFresh(bool on) { }
+
+    /// <summary>L'ultima lettura della trasmissione non basta più: ne serve una fatta da adesso in poi.</summary>
+    public void DoubtTx() { Volatile.Write(ref _txFrom, Environment.TickCount64 + TxStaleMs); Interlocked.Increment(ref _txAsk); _txSure = false; }
+
+    static bool SameBand(double a, double b) => Band.FromKHz(a)?.Name == Band.FromKHz(b)?.Name;
 
     /// <summary>
     /// La radio trasmette? Da chiamare a ogni giro: si chiede un giro su due (mezzo secondo), mai mentre trasmette il programma.
     /// Se la radio non lo dice (null) o non risponde tre volte di fila non si chiede più, per non rallentare la frequenza.
+    /// Su una banda nuova si chiede subito, nello stesso giro: chi comanda antenne e filtri deve sapere se è in aria adesso.
     /// </summary>
-    protected bool PollTx(Func<bool?> read)
+    /// <param name="khz">Frequenza letta in questo giro.</param>
+    protected bool PollTx(Func<bool?> read, double khz = 0)
     {
+        if (khz > 0) { if (!SameBand(_txKHz, khz)) DoubtTx(); _txKHz = khz; }
         if (!ReadTx || !_txReadable || _s.Ptt) return false;
-        if (_txPoll++ % 2 != 0) return _s.RadioTx;
+        bool fresh = !_txSure;
+        if (fresh) _txPoll = 1; else if (_txPoll++ % 2 != 0) return _s.RadioTx;
+        int ask = Volatile.Read(ref _txAsk); long at = Environment.TickCount64;
         try
         {
-            if (read() is bool on) { _txErr = 0; return on; }
+            bool? tx;
+            if (fresh) TxFresh(true);
+            try { tx = read(); } finally { if (fresh) TxFresh(false); }
+            if (tx is bool on) { _txErr = 0; _txSure = at >= Volatile.Read(ref _txFrom); if (ask != Volatile.Read(ref _txAsk)) _txSure = false; return on; }
             _txReadable = false;
         }
         catch (Exception ex) when (ex is not ObjectDisposedException)
         {
+            _txSure = false;
             if (++_txErr < 3) return _s.RadioTx;
             _txReadable = false; Trace?.Invoke("trasmissione non leggibile dal CAT: " + ex.Message);
         }

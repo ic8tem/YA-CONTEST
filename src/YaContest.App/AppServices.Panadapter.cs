@@ -9,7 +9,7 @@ using YaContest.Radio;
 namespace YaContest.App;
 
 /// <summary>Stazione che nella chat ON4KST ha scritto una frequenza.</summary>
-public sealed record KstSpot(string Call, string Locator, double FreqKHz, string Text, DateTime TimeUtc);
+public sealed record KstSpot(string Call, string Locator, double FreqKHz, string Text, DateTime TimeUtc, bool Keep = false);
 
 /// <summary>Uno spot da disegnare sul panadapter: Kst = annunciato nella chat ON4KST (colore a parte).</summary>
 public sealed record PanSpot(SpotItem Spot, string Status, bool Kst, string Text)
@@ -35,7 +35,7 @@ public sealed partial class AppServices
         if (call.Length < 3) return;
         var time = e.TryGetProperty("time", out var tv) && tv.ValueKind == JsonValueKind.String && tv.TryGetDateTime(out var t) ? t.ToUniversalTime() : DateTime.UtcNow;
         var text = S("text"); if (text.Length > 200) text = text[..200];
-        AddKstSpot(new KstSpot(call, S("loc").Trim().ToUpperInvariant(), f, text, time));
+        AddKstSpot(new KstSpot(call, S("loc").Trim().ToUpperInvariant(), f, text, time, e.TryGetProperty("keep", out var kv) && kv.ValueKind == JsonValueKind.True));
     }
 
     public void AddKstSpot(KstSpot s)
@@ -89,12 +89,12 @@ public sealed partial class AppServices
         if (b == null) return new();
         var now = DateTime.UtcNow;
         var res = new List<PanSpot>();
-        foreach (var s in _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == b.Name && (now - x.Time).TotalMinutes < 60))
+        foreach (var s in _w.SpotsPanel.Spots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == b.Name && (now - x.Time).TotalMinutes < 60 && !SpotTooFar(x)))
             res.Add(new PanSpot(s, SpotStatus(s), false, s.Comment));
         foreach (var k in KstSpots.Where(x => Band.FromKHz(x.FreqKHz)?.Name == b.Name && (now - x.TimeUtc).TotalMinutes < 60))
         {
             var si = KstSpotItem(k);
-            res.Add(new PanSpot(si, SpotStatus(si), true, k.Text));
+            if (!SpotTooFar(si)) res.Add(new PanSpot(si, SpotStatus(si), true, k.Text));
         }
         return res.OrderByDescending(p => p.Spot.Time).Take(max).ToList();
     }
@@ -102,7 +102,7 @@ public sealed partial class AppServices
     /// <summary>Filtri della band map cambiati: anche il panadapter del modulo VHF si aggiorna subito.</summary>
     public void BandmapFiltersChanged() { _vhfSpotsSig = ""; Safe(VhfPanTick); }
 
-    static SpotItem KstSpotItem(KstSpot k) => new(k.FreqKHz, k.Call, "ON4KST" + (k.Locator.Length > 0 ? " " + k.Locator : ""), k.Text, k.TimeUtc, "");
+    static SpotItem KstSpotItem(KstSpot k) => new(k.FreqKHz, k.Call, "ON4KST" + (k.Locator.Length > 0 ? " " + k.Locator : ""), k.Text, k.TimeUtc, "") { Keep = k.Keep };
 
     // ------------------------------------------------------------------ split
 

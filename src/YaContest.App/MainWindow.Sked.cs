@@ -15,12 +15,19 @@ public sealed partial class MainWindow
     {
         _vhfAlerts.Go += a =>
         {
-            if (a.Kind == VhfLinkAlert.Message) Services?.VhfAlertDone(a.Id, VhfLinkAlertDone.Reply);
-            else if (Services?.GoToSked(new VhfLinkSkedGo { Id = a.Id, Call = a.Call, Loc = a.Loc, FreqKHz = a.FreqKHz, Mode = a.Mode, Rotate = a.Rotate }) == true) _vhfAlerts.Drop(a);
+            if (Services?.GoToSked(new VhfLinkSkedGo { Id = a.Id, Call = a.Call, Loc = a.Loc, FreqKHz = a.FreqKHz, Mode = a.Mode, Rotate = a.Rotate }) == true) _vhfAlerts.Drop(a);
         };
+        _vhfAlerts.Reply += a => Services?.VhfAlertDone(a.Id, VhfLinkAlertDone.Reply);
         _vhfAlerts.Wait += (a, min) => { Services?.VhfAlertDone(a.Id, VhfLinkAlertDone.Wait, min); _vhfAlerts.Drop(a); };
         _vhfAlerts.Closed += a => { Services?.VhfAlertDone(a.Id, VhfLinkAlertDone.Close); _vhfAlerts.Drop(a); };
         return _vhfAlerts;
+    }
+
+    /// <summary>Il CQ automatico parte sulla frequenza di chiamata o lì vicino: solo un avviso.</summary>
+    void WarnCalling()
+    {
+        if (Settings.CqCallingWarn && YaContest.Core.Contest.CqSpace.NearCalling(TxKHz, CurrentMode) is { } c)
+            Toast(FormattableString.Invariant($"⚠ CQ automatico vicino alla frequenza di chiamata {c / 1000:0.000}: spostati appena puoi"));
     }
 
     /// <summary>Elenco degli avvisi aperti nel modulo VHF (vuoto = nessuno).</summary>

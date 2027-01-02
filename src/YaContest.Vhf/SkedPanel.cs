@@ -153,7 +153,7 @@ public sealed class SkedPanel : DockPanel
     public void Tick()
     {
         var now = DateTime.UtcNow;
-        var alerts = Book.Tick(now, out var changed, _s.SkedLeadMinutes);
+        var alerts = Book.Tick(now, out var changed, _s.SkedLeadMinutes, _s.SkedRescue);
         if (alerts.Count > 0)
         {
             _list.SelectedItem = null;   // «Vai» prende quello che avvisa, non la riga scelta chissà quando

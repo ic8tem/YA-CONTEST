@@ -2265,7 +2265,7 @@ public sealed partial class MainWindow : Window
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
         if (!fromLoop && k == 1 && MacroSeries.F1CallsCq(_run, SpText(1))) NoteCq();
-        if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
+        if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; WarnCalling(); } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;
         using var cq = k == 1 ? Services?.AsCq() : null;

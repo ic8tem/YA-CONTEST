@@ -37,6 +37,9 @@ public sealed class VhfSettingsDialog : Window
         var corr = new NumericUpDown { Value = (decimal)s.CorridorKm, Minimum = 5, Maximum = 100, Increment = 5, FormatString = "0" };
         var side = new CheckBox { Content = "Riflessi laterali (beta): anche gli aerei fuori linea visti da tutti e due", IsChecked = s.SideScatter };
         var aSked = new CheckBox { Content = "Avviso degli sked, che resta a video finché non rispondi", IsChecked = s.SkedAlert };
+        var aResc = new CheckBox { Content = "Avviso se due sked sono a meno di 5 minuti, o se dopo 5 minuti il QSO non c'è", IsChecked = s.SkedRescue };
+        var aBtns = new TextBox { Text = s.KstButtons, AcceptsReturn = true, MinHeight = 120, TextWrapping = Avalonia.Media.TextWrapping.NoWrap };
+        ToolTip.SetTip(aBtns, "Una riga per pulsante: scritta | testo. {CALL} stazione scelta, {FREQ} frequenza della radio, {MODE} modo, {TIME} ora UTC, {TIME+10} fra 10 minuti.");
         var aLead = new NumericUpDown { Value = s.SkedLeadMinutes, Minimum = 1, Maximum = 30, Increment = 1, FormatString = "0" };
         var aKst = new CheckBox { Content = "Avviso (senza suono) dei messaggi scritti a te e della chat caduta", IsChecked = s.KstAlert };
         var aMain = new CheckBox { Content = "Mostra gli avvisi anche nella finestra di YA-CONTEST", IsChecked = s.MainAlerts };
@@ -69,7 +72,7 @@ public sealed class VhfSettingsDialog : Window
             s.AirScout = asOn.IsChecked == true; s.AirScoutHost = (asHost.Text ?? "127.0.0.1").Trim(); s.AirScoutPort = (int)(asPort.Value ?? 9872);
             s.DemDownload = dem.IsChecked == true; s.DemGlo30 = glo30.IsChecked == true;
             s.AntennaM = (double)(ant.Value ?? 10); s.KFactor = (double)(kf.Value ?? 1.33m); s.CorridorKm = (double)(corr.Value ?? 25); s.SideScatter = side.IsChecked == true;
-            s.SkedAlert = aSked.IsChecked == true; s.SkedLeadMinutes = (int)(aLead.Value ?? 3); s.KstAlert = aKst.IsChecked == true; s.MainAlerts = aMain.IsChecked == true; s.KstExchangeCheck = aExch.IsChecked == true;
+            s.SkedAlert = aSked.IsChecked == true; s.SkedLeadMinutes = (int)(aLead.Value ?? 3); s.KstAlert = aKst.IsChecked == true; s.MainAlerts = aMain.IsChecked == true; s.KstExchangeCheck = aExch.IsChecked == true; s.SkedRescue = aResc.IsChecked == true; s.KstButtons = (aBtns.Text ?? "").Replace("\r", "").Trim();
             tools.Apply();
             Close(true);
         };
@@ -84,7 +87,8 @@ public sealed class VhfSettingsDialog : Window
                 {
                     H("Chat ON4KST"), L("Nominativo", kCall), L("Password", kPwd), L("Stanza", rooms), L("Collegamento", kMode), kAuto, kFreq,
                     new TextBlock { Text = "Serve un account su on4kst.org; la password viaggia in chiaro: usane una solo per la chat.", Opacity = 0.7, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
-                    H("Avvisi"), aSked, L("Primo avviso, minuti prima", aLead), aKst, aMain, aExch,
+                    H("Avvisi"), aSked, L("Primo avviso, minuti prima", aLead), aResc, aKst, aMain, aExch,
+                    H("Pulsanti dei messaggi in chat"), new TextBlock { Text = "Una riga per pulsante: scritta | testo. Il clic riempie la casella, mandi tu con Invio. Vuoto = nessun pulsante.", Opacity = 0.7, TextWrapping = Avalonia.Media.TextWrapping.Wrap }, aBtns,
                     H("Aerei: server VRS (es. il tuo feed di AirScout)"), L("Indirizzo", vUrl), L("Utente", vUser), L("Password", vPwd), vGeo, imp,
                     H("Aerei: altre fonti"), fi, L("Chiave airplanes.live", alKey), L("OpenSky client_id", osId), L("OpenSky client_secret", osSecret), L("Richiesta ogni (s)", poll),
                     H("AirScout"), asOn, L("Indirizzo", asHost), L("Porta UDP", asPort),

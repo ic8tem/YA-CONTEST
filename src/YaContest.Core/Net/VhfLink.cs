@@ -73,6 +73,8 @@ public sealed class VhfLinkKstSpot
     [JsonPropertyName("text")] public string Text { get; set; } = "";
     /// <summary>Ora UTC del messaggio (ISO 8601).</summary>
     [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
+    /// <summary>Scritto a me, o da chi ha uno sked con me: nessun filtro di distanza lo nasconde.</summary>
+    [JsonPropertyName("keep")] public bool Keep { get; set; }
 }
 
 public sealed class VhfLinkServer : IDisposable

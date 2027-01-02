@@ -56,6 +56,7 @@ public sealed class VhfWindow : Window
     DateTime _noteUntil;
     readonly Button _toEnd = new() { FontSize = 12, Padding = new Thickness(10, 2), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 20, 8), IsVisible = false, Focusable = false };
     int _unread;
+    readonly WrapPanel _quick = new() { Margin = new Thickness(0, 6, 0, 0) };
     string _skedKey = "";
     string _sel = "";
     List<Aircraft> _planes = new();
@@ -84,7 +85,7 @@ public sealed class VhfWindow : Window
         var connect = new Button { Content = "Collega ON4KST" };
         connect.Click += (_, _) => ToggleKst(connect);
         var settings = new Button { Content = "Impostazioni…" };
-        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools?.SettingsChanged(); if (!_s.KstAlert) _alerts.ClearChat(); PushAlerts(); } };
+        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools?.SettingsChanged(); if (!_s.KstAlert) _alerts.ClearChat(); PushAlerts(); BuildQuick(); } };
         var top = new DockPanel { Margin = new Thickness(10, 8), LastChildFill = true };
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _hideWorked, connect, settings } };
         DockPanel.SetDock(btns, Dock.Right); top.Children.Add(btns); top.Children.Add(_status);
@@ -100,11 +101,13 @@ public sealed class VhfWindow : Window
         inRow.Children.Add(_input);
         var chat = new DockPanel { Margin = new Thickness(10, 0, 5, 10) };
         DockPanel.SetDock(inRow, Dock.Bottom); chat.Children.Add(inRow);
+        DockPanel.SetDock(_quick, Dock.Bottom); chat.Children.Add(_quick); BuildQuick();
         DockPanel.SetDock(_note, Dock.Bottom); chat.Children.Add(_note);
         chat.Children.Add(_strip);   // gli avvisi accorciano solo la chat: lo spettro in basso resta intero
         _toEnd.Click += (_, _) => { if (_chat.Count > 0) _chatList.ScrollIntoView(_chat[^1]); _unread = 0; _toEnd.IsVisible = false; };
         chat.Children.Add(Box("Chat", new Panel { Children = { _chatList, _toEnd } }));
-        _strip.Go += a => { if (a.Kind == YaContest.Core.Net.VhfLinkAlert.Message) Reply(a.Id); else if (_sked.Book.Items.FirstOrDefault(x => x.Id == a.Id) is { } k) SkedGo(k, false); };
+        _strip.Go += a => { if (_sked.Book.Items.FirstOrDefault(x => x.Id == a.Id) is { } k) SkedGo(k, false); };
+        _strip.Reply += a => Reply(a.Id);
         _strip.Wait += (a, min) => OnAlertDone(new() { Id = a.Id, Action = YaContest.Core.Net.VhfLinkAlertDone.Wait, Minutes = min });
         _strip.Closed += a => OnAlertDone(new() { Id = a.Id, Action = YaContest.Core.Net.VhfLinkAlertDone.Close });
         AddHandler(KeyDownEvent, (_, e) => { if (_strip.HandleKey(e)) e.Handled = true; }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
@@ -284,11 +287,12 @@ public sealed class VhfWindow : Window
     /// <summary>Avvisi aperti: qui subito, e al principale a ogni cambio.</summary>
     void PushAlerts()
     {
-        var l = _alerts.List(_sked.Book, _s.SkedRotate, UserLocator);
+        var l = _alerts.List(_sked.Book, _s.SkedRotate, UserLocator, _s.SkedAlert && _s.SkedRescue ? DateTime.UtcNow : null);
         var json = YaContest.Core.Net.VhfLinkMsg.Serialize(new YaContest.Core.Net.VhfLinkAlerts { Items = l });
         if (json != _alertsShown) { _alertsShown = json; _strip.Show(l); } else _strip.Refresh();
         if (!_s.MainAlerts) json = "";
-        if (json == _alertsSent || !_link.Connected) return;
+        if (!_link.Connected) { _alertsSent = "-"; return; }   // al ritorno l'elenco riparte intero
+        if (json == _alertsSent) return;
         _alertsSent = json; _link.Alerts(new() { Items = _s.MainAlerts ? l : new() });
     }
 
@@ -311,11 +315,33 @@ public sealed class VhfWindow : Window
     /// <summary>Apre la risposta a un messaggio: stazione scelta, messaggio diretto, cursore nella casella. Non manda niente.</summary>
     void Reply(string id)
     {
-        if (_alerts.List(_sked.Book, false, _ => "").FirstOrDefault(x => x.Id == id) is not { } a) return;
-        Select(_users.ContainsKey(a.Call) ? a.Call : _users.Keys.FirstOrDefault(u => MainLink.Base(u) == MainLink.Base(a.Call)) ?? a.Call);
+        var ready = YaContest.Core.Net.VhfAlerts.Prepare(id, _sked.Book, DateTime.UtcNow);   // sked da spostare o riprovare
+        var call = ready?.Call ?? _alerts.List(_sked.Book, false, _ => "").FirstOrDefault(x => x.Id == id)?.Call;
+        if (call == null) return;
+        Select(_users.ContainsKey(call) ? call : _users.Keys.FirstOrDefault(u => MainLink.Base(u) == MainLink.Base(call)) ?? call);
         _direct.IsChecked = true;
         Activate(); _input.Focus();
-        ShowNote($"Risposta a {_sel}: scrivi il messaggio, Invio lo manda", 20);
+        if (ready is { } r) { _input.Text = r.Text; _input.CaretIndex = r.Text.Length; }
+        ShowNote(ready != null ? $"Messaggio pronto per {_sel}: rileggilo, Invio lo manda" : $"Risposta a {_sel}: scrivi il messaggio, Invio lo manda", 20);
+    }
+
+    /// <summary>Pulsanti coi messaggi pronti: riempiono la casella, non mandano.</summary>
+    void BuildQuick()
+    {
+        _quick.Children.Clear();
+        foreach (var (label, text) in YaContest.Core.Net.KstQuick.Parse(_s.KstButtons))
+        {
+            var b = new Button { Content = label, FontSize = 12, Padding = new Thickness(8, 2), Margin = new Thickness(0, 0, 4, 4), Focusable = false };
+            ToolTip.SetTip(b, text);
+            b.Click += (_, _) =>
+            {
+                var r = _link.Connected ? _link.Rig : null;
+                if (YaContest.Core.Net.KstQuick.Fill(text, _sel, r?.FreqKHz ?? 0, r?.Mode ?? "", DateTime.UtcNow, out var missing) is not { } t) { ShowNote("⚠ " + missing, 15); return; }
+                _input.Text = t; _input.CaretIndex = t.Length; _input.Focus();
+            };
+            _quick.Children.Add(b);
+        }
+        _quick.IsVisible = _quick.Children.Count > 0;
     }
 
     /// <param name="seconds">0 = resta finché non cambia il testo nella casella.</param>
@@ -336,8 +362,10 @@ public sealed class VhfWindow : Window
         if (freqs.Count == 0) return;
         var loc = _users.TryGetValue(c.Call, out var u) && YaContest.Core.Geo.Locator.IsValid(u.Locator) ? u.Locator : YaContest.Core.Net.KstFreq.Locator(c.Text);
         var text = c.Text.Length > 200 ? c.Text[..200] : c.Text;
+        var me = MainLink.Base(_s.KstCall.Length > 0 ? _s.KstCall : _link.Hello.MyCall);
+        bool keep = c.Direct && MainLink.Base(c.To) == me || _sked.Book.Items.Any(x => x.Open && MainLink.Base(x.Call) == MainLink.Base(c.Call));
         foreach (var f in freqs)
-            _link.KstFreq(new YaContest.Core.Net.VhfLinkKstSpot { Call = c.Call, Loc = loc, FreqKHz = f, Text = text, TimeUtc = c.TimeUtc });
+            _link.KstFreq(new YaContest.Core.Net.VhfLinkKstSpot { Call = c.Call, Loc = loc, FreqKHz = f, Text = text, TimeUtc = c.TimeUtc, Keep = keep });
     }
 
     /// <summary>Bande del contest da 50 MHz in su (vuoto = nessun contest: tutte).</summary>
@@ -364,7 +392,7 @@ public sealed class VhfWindow : Window
     /// <summary>«Vai» su uno sked: il principale fa QSY, mette nominativo e locatore nel campo e gira il rotore.</summary>
     void SkedGo(YaContest.Core.Net.Sked s, bool longPath)
     {
-        if (!_link.Connected) return;
+        if (!_link.Connected) { ShowNote("⚠ YA-CONTEST non è collegato: la radio non si può spostare da qui", 15); return; }
         var loc = s.Locator.Length > 0 ? s.Locator : UserLocator(s.Call);
         // il giro d'ascolto lo ferma il principale, se l'antenna parte davvero
         _link.SkedGo(new YaContest.Core.Net.VhfLinkSkedGo { Id = s.Id, Call = s.Call, Loc = loc, FreqKHz = s.FreqKHz, Mode = s.Mode, Rotate = _s.SkedRotate, LongPath = longPath });

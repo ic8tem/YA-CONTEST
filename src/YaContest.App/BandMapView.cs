@@ -29,7 +29,7 @@ public sealed class BandMapView : Control
     public string? Band { get; set; }
     /// <summary>Frequenze di TUTTI gli spot della banda, anche quelli nascosti dai filtri: occupano la frequenza nel calcolo
     /// degli spazi liberi per il CQ. Null = quelle degli spot disegnati.</summary>
-    public IReadOnlyList<double>? OccupiedKHz { get; set; }
+    public IReadOnlyList<(double KHz, double? SnrDb)>? Occupied { get; set; }
     public string EmptyMessage { get; set; } = "";
     /// <summary>Tasto destro: menu per togliere gli spot (quello sotto il mouse, se c'è).</summary>
     public event Action<SpotItem?>? ClearRequested;
@@ -98,10 +98,15 @@ public sealed class BandMapView : Control
         if (S?.BandmapShowGaps == true && b != null)
         {
             var mode = Owner?.CurrentMode ?? Mode.CW;
-            double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
+            bool phone = mode is Mode.SSB or Mode.AM or Mode.FM, vhf = phone && b.LowKHz >= 50000;
+            double need = (phone ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
+            // in fonia da 50 MHz in su conta la forza: un vicino fortissimo sporca più largo
+            double Need(double? snr) => vhf ? YaContest.Core.Contest.CqSpace.Need(snr, S.CqGapVhfMinHz / 1000.0, S.CqGapVhfMaxHz / 1000.0) : need;
+            var busy = (Occupied ?? Items.Select(i => (i.FreqKHz, i.SnrDb)).ToList()).Where(o => o.KHz >= b.LowKHz && o.KHz <= b.HighKHz).Select(o => (o.KHz, Need(o.SnrDb))).ToList();
             var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
             // tutti gli spot occupano la frequenza, anche i doppi, quelli grigi delle stazioni non collegabili e quelli nascosti dai filtri
-            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(OccupiedKHz ?? Items.Select(i => i.FreqKHz).ToList(), b.LowKHz, b.HighKHz, need))
+            foreach (var (lo, hi) in YaContest.Core.Contest.CqSpace.Spans(b, mode))
+            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(busy, lo, hi))
                 if (to > fLo && from < fHi) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
         }
 
@@ -154,7 +159,7 @@ public sealed class BandMapView : Control
             var (status, bust, extra) = Look(s);
             double ly = Math.Max(it.y - LineH / 2, last + LineH);
             last = ly;
-            var color = s.IsBeacon ? Beacon : s.IsPresence ? Skimmer : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
+            var color = s.IsBeacon ? Beacon : s.IsPresence ? (s.Maybe.Length > 0 ? Br("YaDupe", Brushes.Gray) : Skimmer) : status == "molt.2" ? Br("YaMult2", Brushes.LimeGreen) : status == "molt." ? Br("YaMult1", Brushes.Red)
                       : status == "doppio" ? Br("YaDupe", Brushes.Gray)
                       : s.Source == AppServices.LeftMark ? muted               // lasciata senza chiamarla girando il VFO
                       : status == YaContest.Core.Contest.BandGaps.NotWorkable ? muted   // non collegabile dal regolamento: visibile ma spento

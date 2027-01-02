@@ -10,9 +10,9 @@ namespace YaContest.Core.Net;
 /// <summary>Una voce dell'elenco degli avvisi.</summary>
 public sealed class VhfLinkAlert
 {
-    public const string Sked = "sked", Message = "msg", ChatLost = "chat";
+    public const string Sked = "sked", Message = "msg", ChatLost = "chat", Clash = "clash";
     [JsonPropertyName("id")] public string Id { get; set; } = "";
-    /// <summary>"sked", "msg" (messaggio diretto a me) o "chat" (collegamento caduto).</summary>
+    /// <summary>"sked", "msg" (messaggio diretto a me), "chat" (collegamento caduto) o "clash" (due sked troppo vicini: Call è quello da spostare).</summary>
     [JsonPropertyName("kind")] public string Kind { get; set; } = "";
     [JsonPropertyName("call")] public string Call { get; set; } = "";
     [JsonPropertyName("loc")] public string Loc { get; set; } = "";
@@ -24,15 +24,19 @@ public sealed class VhfLinkAlert
     /// <summary>«Vai» gira anche il rotore (scelta nel riquadro degli sked).</summary>
     [JsonPropertyName("rotate")] public bool Rotate { get; set; }
 
+    /// <summary>Sked andato a vuoto: c'è anche «Riprova».</summary>
+    [JsonPropertyName("retry")] public bool Retry { get; set; }
+
     /// <summary>La riga da mostrare, col tempo che manca contato adesso.</summary>
     public string Line(DateTime now)
     {
         if (Kind == Message) return $"✉ {Call} ti ha scritto ({TimeUtc:HH:mm}): {Text}";
         if (Kind == ChatLost) return $"⚠ La chat ON4KST è caduta alle {TimeUtc:HH:mm} UTC";
+        if (Kind == Clash) return $"⚠ Sked a meno di 5 minuti: {Text}";
         var who = Call + (FreqKHz > 0 ? " · " + (FreqKHz / 1000).ToString("0.000", CultureInfo.InvariantCulture) + " MHz" : "") + (Mode.Length > 0 ? " " + Mode : "")
             + (Loc.Length > 0 ? " · " + Loc : "") + $" · {TimeUtc:HH:mm} UTC";
         var left = (TimeUtc - now).TotalSeconds;
-        return left > 0 ? $"⏰ Fra {(int)Math.Ceiling(left / 60)} min: sked con {who}" : left > -120 ? $"⏰ ADESSO: sked con {who}" : $"⏰ Da {(int)(-left / 60)} min: sked con {who}";
+        return left > 0 ? $"⏰ Fra {(int)Math.Ceiling(left / 60)} min: sked con {who}" : left > -120 ? $"⏰ ADESSO: sked con {who}" : $"⏰ Da {(int)(-left / 60)} min: sked con {who}" + (Retry ? " · QSO non fatto" : "");
     }
 }
 
@@ -50,7 +54,7 @@ public sealed class VhfLinkAlertDone
     public const string Go = "go", Wait = "wait", Close = "close", Reply = "reply";
     [JsonPropertyName("t")] public string T { get; set; } = "alert";
     [JsonPropertyName("id")] public string Id { get; set; } = "";
-    /// <summary>"go" (andato), "wait" (riavvisa fra <see cref="Minutes"/>), "close", "reply" (apri la risposta nel modulo, senza mandarla).</summary>
+    /// <summary>"go" (andato), "wait" (riavvisa fra <see cref="Minutes"/>), "close", "reply" (apri la risposta nel modulo, o prepara il messaggio per spostare o riprovare, senza mandarlo).</summary>
     [JsonPropertyName("action")] public string Action { get; set; } = "";
     [JsonPropertyName("minutes")] public int Minutes { get; set; }
 }
@@ -140,17 +144,38 @@ public sealed class VhfAlerts
     public bool Close(string id, SkedBook book)
     {
         if (_chat?.Id == id) { _chat = null; return true; }
+        if (ClashOf(id, book) is { } p) { p.Second.ClashOk = p.First.Id; return true; }
         if (book.Items.FirstOrDefault(x => x.Id == id) is { Alerting: true } s) { s.Alerting = false; return true; }
         return _msgs.RemoveAll(x => x.Id == id) > 0;
     }
 
+    const string ClashId = "x:";
+    /// <summary>La coppia di sked vicini di un avviso, o null.</summary>
+    public static (Sked First, Sked Second)? ClashOf(string id, SkedBook book) =>
+        id.StartsWith(ClashId, StringComparison.Ordinal) && id[ClashId.Length..].Split(':') is [var a, var b]
+        && book.Items.FirstOrDefault(x => x.Id == a) is { } f && book.Items.FirstOrDefault(x => x.Id == b) is { } s ? (f, s) : null;
+
+    /// <summary>Messaggio da preparare nella casella della chat per un avviso (a chi, che cosa); null se non c'è niente da proporre.</summary>
+    public static (string Call, string Text)? Prepare(string id, SkedBook book, DateTime now)
+    {
+        if (ClashOf(id, book) is { } p) { var m = SkedBook.ToMove(p.First, p.Second); return (m.Call, book.MoveText(m, now)); }
+        return book.Items.FirstOrDefault(x => x.Id == id) is { Open: true } s ? (s.Call, book.RetryText(s, now)) : null;
+    }
+
     /// <summary>Avvisi aperti: prima gli sked per ora, poi la chat caduta, poi chi mi ha scritto.</summary>
-    public List<VhfLinkAlert> List(SkedBook book, bool rotate, Func<string, string> locOf)
+    /// <param name="clashAt">Ora a cui cercare gli sked troppo vicini; null = non si cercano.</param>
+    public List<VhfLinkAlert> List(SkedBook book, bool rotate, Func<string, string> locOf, DateTime? clashAt = null)
     {
         var l = book.Items.Where(x => x.Open && x.Alerting).OrderBy(x => x.TimeUtc).Select(s => new VhfLinkAlert
         {
-            Id = s.Id, Kind = VhfLinkAlert.Sked, Call = s.Call, Loc = s.Locator.Length > 0 ? s.Locator : locOf(s.Call), FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Rotate = rotate,
+            Id = s.Id, Kind = VhfLinkAlert.Sked, Call = s.Call, Loc = s.Locator.Length > 0 ? s.Locator : locOf(s.Call), FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Rotate = rotate, Retry = s.Missed,
         }).ToList();
+        if (clashAt is { } now)
+            l.AddRange(book.Clashes(now).Select(p => new VhfLinkAlert
+            {
+                Id = ClashId + p.First.Id + ":" + p.Second.Id, Kind = VhfLinkAlert.Clash, Call = SkedBook.ToMove(p.First, p.Second).Call, TimeUtc = p.Second.TimeUtc,
+                Text = $"{p.First.Call} {p.First.TimeUtc:HH:mm} · {p.Second.Call} {p.Second.TimeUtc:HH:mm} UTC",
+            }));
         if (_chat != null) l.Add(_chat);
         l.AddRange(_msgs.OrderBy(x => x.TimeUtc));
         return l.Count > VhfLinkAlerts.Max ? l.GetRange(0, VhfLinkAlerts.Max) : l;

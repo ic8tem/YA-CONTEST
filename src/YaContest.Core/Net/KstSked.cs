@@ -44,8 +44,13 @@ public sealed class Sked
     /// <summary>Stato prima che un QSO del log lo segnasse «fatto»: se il QSO sparisce si torna a questo.</summary>
     public SkedStatus? WasStatus { get; set; }
 
+    /// <summary>Passati 5 minuti dall'ora senza il QSO: l'avviso torna una volta, con «Riprova».</summary>
+    public bool Missed { get; set; }
+    /// <summary>Lo sked troppo vicino a questo di cui ho già chiuso l'avviso.</summary>
+    public string ClashOk { get; set; } = "";
+
     /// <summary>Ora cambiata: gli avvisi ripartono da capo.</summary>
-    public void ResetAlerts() { AlertedBefore = AlertedAt = Alerting = false; RemindUtc = HeldUtc = null; }
+    public void ResetAlerts() { AlertedBefore = AlertedAt = Alerting = Missed = false; RemindUtc = HeldUtc = null; ClashOk = ""; }
 
     /// <summary>Un mio invito a cui nessuno ha risposto: resta in giallo nell'elenco, senza avviso.</summary>
     [JsonIgnore] public bool Invite => Status == SkedStatus.Proposto && FromMe && !Manual;
@@ -289,6 +294,8 @@ public sealed class SkedBook
     public const int ExpireMinutes = 15;
     /// <summary>Un mio invito senza risposta si toglie dall'elenco dopo questi minuti.</summary>
     public const int InviteMinutes = 5;
+    /// <summary>Due sked più vicini di così si disturbano; dopo lo stesso tempo senza QSO lo sked è andato a vuoto.</summary>
+    public const int ClashMinutes = 5, MissedMinutes = 5;
 
     public List<Sked> Items { get; set; } = new();
 
@@ -417,7 +424,7 @@ public sealed class SkedBook
     /// da chiamare ogni secondo. Lo sked avvisato resta <see cref="Sked.Alerting"/> finché l'operatore non risponde.
     /// Avvisano i confermati e le proposte ricevute, non i miei inviti (<see cref="Sked.Invite"/>).
     /// </summary>
-    public List<(Sked Sked, SkedAlertStage Stage)> Tick(DateTime now, out bool changed, int leadMinutes = 1)
+    public List<(Sked Sked, SkedAlertStage Stage)> Tick(DateTime now, out bool changed, int leadMinutes = 1, bool missed = false)
     {
         changed = Items.RemoveAll(x => x.Invite && now > x.TimeUtc.AddMinutes(InviteMinutes)) > 0;
         var res = new List<(Sked, SkedAlertStage)>();
@@ -434,6 +441,7 @@ public sealed class SkedBook
             }
             var until = s.HeldUtc is { } held && held > s.TimeUtc ? held : s.TimeUtc;
             if (!s.Alerting && now > until.AddMinutes(ExpireMinutes)) { s.Status = SkedStatus.Scaduto; s.UpdatedUtc = now; changed = true; continue; }
+            if (missed && !s.Missed && now >= until.AddMinutes(MissedMinutes)) { s.Missed = s.Alerting = s.AlertedBefore = s.AlertedAt = true; changed = true; continue; }
             if (!s.AlertedAt && now >= s.TimeUtc)
             {
                 s.AlertedAt = s.AlertedBefore = true; changed = true;
@@ -444,6 +452,34 @@ public sealed class SkedBook
         }
         return res;
     }
+
+    /// <summary>Coppie di sked aperti con stazioni diverse a meno di <see cref="ClashMinutes"/> minuti, il primo e quello dopo; non gli inviti
+    /// senza risposta né le coppie di cui ho già chiuso l'avviso.</summary>
+    public List<(Sked First, Sked Second)> Clashes(DateTime now)
+    {
+        var l = Items.Where(x => x.Open && !x.Invite && x.TimeUtc > now.AddMinutes(-ClashMinutes)).OrderBy(x => x.TimeUtc).ThenBy(x => x.Id, StringComparer.Ordinal).ToList();
+        return l.Zip(l.Skip(1)).Where(p => p.Second.TimeUtc > now && p.Second.TimeUtc - p.First.TimeUtc < TimeSpan.FromMinutes(ClashMinutes)
+            && !Same(p.First.Call, p.Second.Call) && p.Second.ClashOk != p.First.Id).ToList();
+    }
+
+    /// <summary>Di due sked vicini, quello da spostare: uno non ancora confermato, altrimenti il secondo.</summary>
+    public static Sked ToMove(Sked first, Sked second) => first.Status == SkedStatus.Proposto && second.Status == SkedStatus.Confermato ? first : second;
+
+    /// <summary>Prima ora tonda (5 minuti) da <paramref name="from"/> in poi, lontana dagli altri sked e fra almeno 3 minuti.</summary>
+    public DateTime FreeTime(Sked s, DateTime from, DateTime now)
+    {
+        long five = TimeSpan.FromMinutes(5).Ticks;
+        var t = from > now.AddMinutes(3) ? from : now.AddMinutes(3);
+        t = new DateTime((t.Ticks + five - 1) / five * five, DateTimeKind.Utc);
+        while (Items.Any(x => x != s && x.Open && !x.Invite && Math.Abs((x.TimeUtc - t).TotalMinutes) < ClashMinutes)) t = t.AddMinutes(5);
+        return t;
+    }
+
+    /// <summary>Messaggi da rileggere e mandare a mano: spostare uno sked, riprovarne uno andato a vuoto.</summary>
+    public string MoveText(Sked s, DateTime now) => Ask("pse can we move our sked at", s, s.TimeUtc, now);
+    public string RetryText(Sked s, DateTime now) => Ask("no copy, pse try again at", s, now, now);
+    string Ask(string what, Sked s, DateTime from, DateTime now) =>
+        FormattableString.Invariant($"{what} {FreeTime(s, from, now):HHmm} {s.FreqKHz / 1000:0.000} {s.Mode}").TrimEnd() + " ?";
 
     /// <summary>Prossimo sked aperto (anche appena iniziato, fino a 2 minuti dopo l'ora).</summary>
     public Sked? Next(DateTime now) => Items.Where(x => x.Open && x.TimeUtc >= now.AddMinutes(-2)).OrderBy(x => x.TimeUtc).FirstOrDefault();

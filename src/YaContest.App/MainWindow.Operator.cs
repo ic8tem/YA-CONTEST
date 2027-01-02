@@ -478,7 +478,7 @@ public sealed partial class MainWindow
     }
 
     // ------------------------------------------------------------------ zone da cty.dat
-    readonly Dictionary<TextBox, string> _autoZone = new();
+    Dictionary<TextBox, string> _autoZone = new();
 
     /// <summary>Il campo contiene ancora il valore proposto dal programma, non confermato né riscritto dall'operatore.</summary>
     bool IsProposed(TextBox tb) => _autoZone.TryGetValue(tb, out var v) && v.Length > 0 && v == (tb.Text ?? "");
@@ -538,7 +538,7 @@ public sealed partial class MainWindow
         Serials.Get(s.SerialPerBand, then, logs, nr => { if (NetSerials) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); }, WithSerial);
     }
 
-    readonly KeptAction _mainWait = new();
+    KeptAction _mainWait = new();
 
     /// <summary>IC-9700: prima di dare un numero, trasmettere o registrare si accerta la banda del MAIN. Se non è quella del log ci si ferma e lo si dice: numero e doppio sono cambiati.</summary>
     async Task MainFirst(AppServices sv, Action? then, bool logs)
@@ -561,7 +561,8 @@ public sealed partial class MainWindow
         get
         {
             if (_serialWait is { } w) return w;
-            _serialWait = w = new(() => (_session, CurrentBand, EntryCall), b => Services?.ReserveSerialAsync(b) ?? Task.FromResult<int?>(null), a => Dispatcher.UIThread.Post(a));
+            int line = _line;
+            _serialWait = w = new(() => (_session, CurrentBand, EntryCall), b => Services?.ReserveSerialAsync(b) ?? Task.FromResult<int?>(null), a => Dispatcher.UIThread.Post(() => InLine(line, a)));
             w.Answered += ok =>
             {
                 if (!ok && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");

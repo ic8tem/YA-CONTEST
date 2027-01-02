@@ -21,8 +21,6 @@ public partial class MainWindow
     {
         _esmBtn.Click += (_, _) => { ToggleEsm(); _call.Focus(); };
         ToolTip.SetTip(_esmBtn, "ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto");
-        _call.GotFocus += (_, _) => ShowEsm();
-        _call.LostFocus += (_, _) => CheckCall();
         ShowEsm();
     }
 
@@ -55,7 +53,7 @@ public partial class MainWindow
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
-    readonly Dictionary<TextBox, string> _exchFor = new();
+    Dictionary<TextBox, string> _exchFor = new();
 
     bool IsStale(TextBox t, string call) => !string.IsNullOrWhiteSpace(t.Text) && _exchFor.TryGetValue(t, out var c) && c.Length > 0 && !EntryLine.SameStation(c, call);
 

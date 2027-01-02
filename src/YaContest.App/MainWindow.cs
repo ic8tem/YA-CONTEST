@@ -50,17 +50,17 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _radioInfo = Ui.Text("", 12, false, "YaMuted");
     readonly StackPanel _bandPanel = new() { Orientation = Orientation.Horizontal };
     readonly DataGrid _grid = new() { IsReadOnly = true, CanUserSortColumns = false, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column, FontFamily = Ui.Mono, SelectionMode = DataGridSelectionMode.Single };
-    readonly TextBox _call = new() { FontFamily = Ui.Mono, FontSize = 22, FontWeight = FontWeight.Bold, Width = 210, Height = 38, Watermark = "Nominativo" };
-    readonly StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    TextBox _call = NewCallBox();
+    StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     // parte inviata della riga di inserimento: RST tx (si può cambiare), poi in grassetto progressivo e altri dati inviati
-    readonly TextBox _sentRstBox = new() { Width = 64, Height = 38, FontSize = 20, Tag = "rsttx", IsTabStop = false };
-    readonly StackPanel _sentInfo = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    TextBox _sentRstBox = NewSentRstBox();
+    StackPanel _sentInfo = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     string SentRstDefault => _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
-    readonly List<TextBox> _exch = new();
-    readonly TextBlock _info1 = Ui.Text("", 12, true);
-    readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
-    readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
-    readonly TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
+    List<TextBox> _exch = new();
+    TextBlock _info1 = Ui.Text("", 12, true);
+    TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
+    TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
+    TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
     string _decCall = "";
     bool _decUnsure;   // nominativo dal decodificatore incerto (decodifica guidata): «?» e più tenue
     CancellationTokenSource? _qrzCts;
@@ -539,8 +539,7 @@ public sealed partial class MainWindow : Window
         }
         Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
         box.Children.Add(_fkeys);
-        _call.TextChanged += (_, _) => { if (!LineSeen()) OnCallChanged(); ShowEsm(); };
-        _call.LostFocus += (_, _) => Services?.Lookup(CallText);
+        HookLine();
         StyleInput(_call, true);
         return new Border { Child = box, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
     }
@@ -1636,10 +1635,11 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         var fields = _session.Engine.FieldsFor(call.Length >= 2 ? call : "XX0XX", _exch.Select(t => t.Text ?? "").ToArray());
         if (_exch.Count == fields.Count && _exch.Select(t => t.Tag as string).SequenceEqual(fields.Select(f => f.Id))) return;
+        int line = _line;
         var old = _exch.Select(t => t.Text).ToList();
         _exchPanel.Children.Clear(); _exch.Clear();
         // prima quello che invio: RST tx, numero e altri dati (in grassetto), poi quello che ricevo
-        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); _sentRstBox.GotFocus += (_, _) => LeaveLine(); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
+        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); _sentRstBox.GotFocus += (_, _) => InLine(line, LeaveLine); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
         // l'RST tx resta lo stesso controllo: va staccato dal riquadro di prima (DL → SP nello SP DX RTTY cambia i campi)
         if (_sentRstBox.Parent is Panel oldParent) oldParent.Children.Remove(_sentRstBox);
         _exchPanel.Children.Add(Labeled("RST tx", _sentRstBox));
@@ -1650,16 +1650,16 @@ public sealed partial class MainWindow : Window
             var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
-                tb.TextChanged += (_, _) =>
+                tb.TextChanged += (_, _) => InLine(line, () =>
                 {
                     // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
                     var t = tb.Text ?? "";
                     if (t.Length == 0 || t.All(char.IsDigit)) return;
                     var n = EntryLine.SerialTyped(t, _s.CutNumbers, _txWait);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
-                };
-            tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
-            tb.GotFocus += (_, _) => { LeaveLine(); ShowEsm(); };
+                });
+            tb.TextChanged += (_, _) => InLine(line, () => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); });
+            tb.GotFocus += (_, _) => InLine(line, () => { LeaveLine(); ShowEsm(); });
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             var lab = f.Label.Length > 0 ? f.Label : f.Id;
@@ -1749,7 +1749,7 @@ public sealed partial class MainWindow : Window
         if (Services != null && _s.QrzLookup && call.Length >= 3)
         {
             // dopo una pausa di scrittura, per non chiedere a QRZ ogni lettera
-            var cts = _qrzCts = new CancellationTokenSource();
+            var cts = _qrzCts = new CancellationTokenSource(); int line = _line;
             var svc = Services;
             _ = Task.Run(async () =>
             {
@@ -1757,7 +1757,7 @@ public sealed partial class MainWindow : Window
                 {
                     await Task.Delay(800, cts.Token);
                     var txt = await svc.QrzInfoAsync(call, cts.Token);
-                    Dispatcher.UIThread.Post(() => { if (!cts.IsCancellationRequested && CallText.Trim().ToUpperInvariant() == call) _info3.Text = txt; });
+                    Dispatcher.UIThread.Post(() => InLine(line, () => { if (!cts.IsCancellationRequested && CallText.Trim().ToUpperInvariant() == call) _info3.Text = txt; }));
                 }
                 catch { }
             });
@@ -1934,7 +1934,7 @@ public sealed partial class MainWindow : Window
 
     // ------------------------------------------------------------------ nominativi in attesa (call stacking)
     /// <summary>Stazioni che hanno risposto mentre se ne lavorava un'altra: Alt+A, o Ctrl+clic nel testo ricevuto, le mette in attesa.</summary>
-    public YaContest.Core.Contest.CallStack Stack { get; } = new();
+    public YaContest.Core.Contest.CallStack Stack { get; private set; } = new();
 
     /// <summary>Valutazione di un nominativo adesso, su questa banda e in questo modo (null se non si può).</summary>
     Evaluation? EvaluateNow(string call)

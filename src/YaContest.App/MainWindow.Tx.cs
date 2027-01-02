@@ -46,8 +46,8 @@ public partial class MainWindow
             if (tx != null) _ = tx.Ended.ContinueWith(_ => { if (tx.AfterLog(call) is { } m) Toast(m); }, TaskScheduler.Default);
         }
         if (tx == null || force || tx.Started.IsCompleted && tx.Started.Result) { Log(); return; }
-        _txWait = true; _txWaitCall = call;
-        _ = tx.Started.ContinueWith(t => Dispatcher.UIThread.Post(() =>
+        _txWait = true; _txWaitCall = call; int mine = _line;
+        _ = tx.Started.ContinueWith(t => Dispatcher.UIThread.Post(() => InLine(mine, () =>
         {
             _txWait = false;
             if (!t.Result)
@@ -58,7 +58,7 @@ public partial class MainWindow
             }
             if (_session == s) Log();
             else Toast($"{call} non registrato: nel frattempo è stato aperto un altro log");
-        }), TaskScheduler.Default);
+        })), TaskScheduler.Default);
     }
 
     // ------------------------------------------------------------------ «NR?» dopo la registrazione
@@ -78,12 +78,12 @@ public partial class MainWindow
     {
         var call = EntryCall;
         if (tx == null || call.Length < 3) return tx;
-        bool first = _place.Sent(call);
+        bool first = _place.Sent(call); int mine = _line;
         if (_txClosing) return tx;
         _ = tx.Started.ContinueWith(t =>
         {
             if (t.Result) return;
-            Dispatcher.UIThread.Post(() => { if (first && _place.Call == call) _place.NotSent(); if (_esmCall.Equals(call, StringComparison.OrdinalIgnoreCase)) { _esmCall = ""; ShowEsm(); } });
+            Dispatcher.UIThread.Post(() => InLine(mine, () => { if (first && _place.Call == call) _place.NotSent(); if (_esmCall.Equals(call, StringComparison.OrdinalIgnoreCase)) { _esmCall = ""; ShowEsm(); } }));
         }, TaskScheduler.Default);
         return tx;
     }

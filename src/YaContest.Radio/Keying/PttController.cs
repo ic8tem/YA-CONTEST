@@ -68,6 +68,8 @@ public sealed class PttController : IDisposable
         if (level) p.Ready();
         if (!p.IsOpen) throw new IOException($"{p.Name} non è aperta");
         p.SetLine(line, level);
+        // chiusa intanto da un altro (PTT e CW sulla stessa porta caduta): la linea non si è mossa, non è un rilascio riuscito
+        if (!p.IsOpen) throw new IOException($"{p.Name} non è aperta");
     }
 
     /// <summary>Ritento su una linea: se la porta è persa (USB staccata e riattaccata) si riapre, e all'apertura le linee sono basse.</summary>

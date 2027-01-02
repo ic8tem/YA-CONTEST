@@ -263,7 +263,7 @@ public static class SpeExpertProtocol
 /// Tutte le operazioni avvengono su un thread in sottofondo con lettura periodica e ricollegamento automatico.
 /// Gli eventi arrivano da quel thread: l'interfaccia deve passare al proprio thread.
 /// </summary>
-public sealed class SpeExpertAmplifier : IDisposable
+public sealed partial class SpeExpertAmplifier : IDisposable
 {
     /// <summary>115200 8N1: l'amplificatore si adatta da solo anche alle velocità più basse.</summary>
     public static SerialSettings DefaultSerial => new(115200);
@@ -276,7 +276,7 @@ public sealed class SpeExpertAmplifier : IDisposable
     readonly List<byte> _rx = new();
     readonly AutoResetEvent _arrived = new(false);
     int _misses;
-    bool _subscribed;
+    bool _subscribed, _again;
 
     public SpeExpertAmplifier(SharedPort port, SpeExpertSettings? settings = null, bool releasePortOnDispose = true)
     {
@@ -318,28 +318,20 @@ public sealed class SpeExpertAmplifier : IDisposable
     public Task OpenAsync(CancellationToken ct = default) => _w.Start(ct);
     public void Close() => _w.Stop();
 
-    public Task Operate() => _w.Run(() => { if (!Poll(true).Operate) Key(SpeExpertProtocol.Operate); Poll(true); });
-    public Task Standby() => _w.Run(() => { if (Poll(true).Operate) Key(SpeExpertProtocol.Operate); Poll(true); });
-    /// <summary>Banda per nome ("20", "20m") o frequenza in kHz ("14025"): preme BAND± finché lo stato non la mostra.</summary>
-    public Task SetBand(string band) => _w.Run(() => StepTo(band));
+    public Task Operate() => _w.Run(() => SetMode(true));
+    /// <summary>STBY: interrompe anche un cambio di banda in corso, che la tiene in coda.</summary>
+    public Task Standby() { Interlocked.Increment(ref _bandAge); return _w.Run(() => SetMode(false)); }
+    /// <summary>
+    /// Banda per nome ("20", "20m") o frequenza in kHz ("14025"): preme BAND± finché lo stato non la mostra. Una richiesta nuova, o lo STBY,
+    /// ferma quella in corso (il Task finisce annullato).
+    /// </summary>
+    public Task SetBand(string band) { int age = Interlocked.Increment(ref _bandAge); return _w.Run(() => StepTo(band, age)); }
     public Task SetBandKhz(double khz) => SetBand(khz.ToString(CultureInfo.InvariantCulture));
+    int _bandAge;
     /// <summary>Livello di potenza 'L', 'M' o 'H': preme POWER finché lo stato non lo mostra.</summary>
-    public Task SetPowerLevel(char level) => _w.Run(() =>
-    {
-        level = char.ToUpperInvariant(level);
-        if (level is not ('L' or 'M' or 'H')) throw new ArgumentException("livello di potenza: L, M o H");
-        for (int i = 0; i < 4; i++) { if (Poll(true).PowerLevel == level) return; Key(SpeExpertProtocol.Power); }
-        if (Poll(true).PowerLevel != level) throw new IOException($"l'Expert non è passato al livello {level}");
-    });
+    public Task SetPowerLevel(char level) => _w.Run(() => StepPower(level, panel: false));
     /// <summary>L'Expert non ha un comando di azzeramento degli allarmi.</summary>
     public Task ResetFault() => Task.FromException(new NotSupportedException("l'SPE Expert non ha un comando per azzerare gli allarmi"));
-    public Task Tune() => _w.Run(() => Key(SpeExpertProtocol.Tune));
-    public Task NextAntenna() => _w.Run(() => Key(SpeExpertProtocol.Antenna));
-    public Task NextInput() => _w.Run(() => Key(SpeExpertProtocol.Input));
-    public Task PowerOff() => _w.Run(() => Key(SpeExpertProtocol.SwitchOff));
-    public Task Backlight(bool on) => _w.Run(() => Key(on ? SpeExpertProtocol.BacklightOn : SpeExpertProtocol.BacklightOff));
-    /// <summary>Un tasto qualsiasi del pannello (codici in <see cref="SpeExpertProtocol"/>).</summary>
-    public Task PressKey(byte code) => _w.Run(() => Key(code));
 
     // ------------------------------------------------------------------ thread di lavoro
 
@@ -364,7 +356,7 @@ public sealed class SpeExpertAmplifier : IDisposable
     {
         if (!_subscribed) { _port.DataReceived += OnData; _subscribed = true; }
         EnsurePort();
-        _misses = 0;
+        _misses = 0; _again = true;   // dopo un ricollegamento lo stato si ridice anche se è uguale a prima
         var s = PollOrNull(false);
         if (s == null) throw new IOException($"{_port.Name}: l'Expert non risponde (spento, porta o cavo sbagliati, KTerm aperto?)");
     }
@@ -401,10 +393,13 @@ public sealed class SpeExpertAmplifier : IDisposable
         }
     }
 
-    void Key(byte code)
+    /// <summary>Un tasto, una volta sola; falso se l'Expert non l'ha confermato (può averlo sentito lo stesso).</summary>
+    bool Key(byte code)
     {
-        var ack = Exchange(SpeExpertProtocol.Command(code), d => d.Length == 1 && d[0] == code || d.Length > 1);
-        if (ack == null) Trace?.Invoke($"nessun ACK per il tasto 0x{code:X2}");
+        // vale solo la conferma di questo tasto: uno stato in ritardo non dice niente
+        if (Exchange(SpeExpertProtocol.Command(code), d => d.Length == 1 && d[0] == code) != null) return true;
+        Trace?.Invoke($"nessun ACK per il tasto 0x{code:X2}");
+        return false;
     }
 
     /// <summary>Chiede lo stato. Con strict, dopo MaxMissedReplies risposte mancate di fila lancia (→ ricollegamento).</summary>
@@ -428,33 +423,32 @@ public sealed class SpeExpertAmplifier : IDisposable
     void Publish(SpeExpertStatus s)
     {
         var old = Current;
-        if (s == old) return;
-        Current = s;
+        if (s == old && !_again) return;
+        _again = false; Current = s;
         try { StatusChanged?.Invoke(s); } catch { }
         if (s.Fault != "" && s.Fault != old.Fault) try { Fault?.Invoke(s.Fault); } catch { }
     }
 
-    void StepTo(string band)
+    void StepTo(string band, int age)
     {
         int target = SpeExpertProtocol.BandIndexOf(band);
         if (target < 0) throw new ArgumentException($"banda non gestita dall'Expert: {band}");
-        int lastIdx = int.MinValue, stuck = 0;
-        for (int step = 0; step < 24; step++)
+        for (int step = 0; ; step++)
         {
-            var s = Poll(true);
+            var s = Fresh();
             if (s.BandIndex == target) return;
-            if (s.BandIndex == lastIdx && ++stuck >= 2) break;
-            if (s.BandIndex != lastIdx) stuck = 0;
-            lastIdx = s.BandIndex;
-            Key(s.BandIndex < 0 || s.BandIndex < target ? SpeExpertProtocol.BandUp : SpeExpertProtocol.BandDown);
+            if (age != Volatile.Read(ref _bandAge)) throw new OperationCanceledException("cambio banda superato da un altro comando");
+            if (s.Transmitting || Is(RadioOnAir)) throw new OperationCanceledException("cambio banda fermato dalla trasmissione");
+            if (step >= 24) break;
+            try { Press(s.BandIndex < 0 || s.BandIndex < target ? SpeExpertProtocol.BandUp : SpeExpertProtocol.BandDown, "Banda", x => x.BandIndex != s.BandIndex); }
+            catch (IOException ex) when (_misses == 0) { throw new IOException($"l'Expert non è passato ai {SpeExpertProtocol.Bands[target]} m (banda forse non abilitata o comandata dal CAT). {ex.Message}"); }
         }
-        if (Poll(true).BandIndex != target)
-            throw new IOException($"l'Expert non è passato ai {SpeExpertProtocol.Bands[target]} m (banda forse non abilitata o comandata dal CAT)");
+        throw new IOException($"l'Expert non è passato ai {SpeExpertProtocol.Bands[target]} m (banda forse non abilitata o comandata dal CAT)");
     }
 
     public void Dispose()
     {
-        Close();
+        _disposed = true; Close();
         _port.Faulted -= OnPortFaulted;
         DoDisconnect();
         if (_release) try { _port.Release(); } catch { }

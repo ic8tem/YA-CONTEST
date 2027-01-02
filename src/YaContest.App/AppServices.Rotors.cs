@@ -119,6 +119,7 @@ public sealed partial class AppServices
         _rotors.SetBand(_w.CurrentBand);
         foreach (var u in _rotors.Units)
         {
+            StopTold(u, u.TickStop(DateTime.UtcNow));
             var moving = u.Moving;
             var alarm = u.Tick(DateTime.UtcNow, Math.Max(0, _s.RotorStallSec), Math.Max(0, _s.RotorMaxSec));
             if (moving && alarm == RotorAlarm.Stalled) _w.Toast($"Rotore {u.Name}: fermato, la posizione non cambia da {_s.RotorStallSec} secondi. Controlla motore, freno e antenna");
@@ -292,11 +293,29 @@ public sealed partial class AppServices
         MoonByHand(); HandOnRotor();
         try
         {
-            if (only != null) { only.Stop(); _w.Toast("Rotore fermo"); }
-            else { _rotors.StopAll(); _w.Toast(_rotors.Units.Count > 1 ? "Rotori fermi" : "Rotore fermo"); }
+            if (only != null) only.Stop(); else _rotors.StopAll();
+            _w.Toast(only == null && _rotors.Units.Count > 1 ? "STOP ai rotori…" : "STOP al rotore…");   // «fermo» si dice solo dopo averlo visto (StopTold)
         }
         catch (Exception ex) { _w.Toast("Rotore: " + ErrorText.Of(ex)); }
         RotorsChanged?.Invoke();
+    }
+
+    /// <summary>Com'è andato lo STOP: arrivato e fermo, ripetuto, o perso.</summary>
+    void StopTold(RotorUnit u, RotorStopNews news)
+    {
+        var text = news switch
+        {
+            RotorStopNews.Stopped => "fermo",
+            RotorStopNews.Sent => "STOP mandato, ma non dice dov'è: controlla che sia fermo",
+            RotorStopNews.NotSent => $"STOP NON ARRIVATO ({u.StopError}). Riprovo; se gira ancora togli corrente al controllore",
+            RotorStopNews.StillTurning => "gira ancora dopo lo STOP, lo ripeto",
+            RotorStopNews.Ineffective => "GIRA ANCORA dopo tre STOP: togli corrente al controllore",
+            RotorStopNews.GivenUp => $"STOP MAI ARRIVATO ({u.StopError}): controlla l'antenna, e se gira togli corrente al controllore",
+            _ => "",
+        };
+        if (text.Length == 0) return;
+        _w.Toast($"Rotore {u.Name}: {text}");
+        if (news is not (RotorStopNews.Stopped or RotorStopNews.Sent)) Diagnostics.Trace(LogTopic.Radio, "Rotore " + u.Name, text);
     }
 
     // ------------------------------------------------------------------ radio remota: accordatore, TUNE, filtro, ROS

@@ -323,8 +323,8 @@ public sealed partial class MainWindow : Window
         stL.Children.Add(_remoteStatus);
         _filterStatus.PointerPressed += (_, _) => Services?.ToggleRigFilter();
         _nrStatus.PointerPressed += (_, _) => ToggleDenoise();
-        // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi
-        _ampStatus.PointerPressed += (_, e) => { if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
+        // clic sull'ampli: OPER/STBY; Ctrl+clic: reset degli allarmi; tasto destro: pannello dell'SPE Expert
+        _ampStatus.PointerPressed += (_, e) => { if (Services?.SpePanelAvailable == true && e.GetCurrentPoint(_ampStatus).Properties.IsRightButtonPressed) Services.OpenSpePanel(); else if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) Services?.AmpReset(); else Services?.AmpToggleOperate(); };
         DockPanel.SetDock(stL, Dock.Left); st.Children.Add(stL);
         // i messaggi prendono lo spazio che resta: uno lungo si accorcia, non copre lo stato a sinistra
         _txLine.VerticalAlignment = VerticalAlignment.Center; _txLine.HorizontalAlignment = HorizontalAlignment.Right; _txLine.Margin = new Thickness(14, 0, 0, 0);
@@ -465,6 +465,7 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
+            SpePanelItem(),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             new Separator(),
@@ -1268,7 +1269,7 @@ public sealed partial class MainWindow : Window
     {
         _ampStatus.Text = text;
         _ampStatus.Res(TextBlock.ForegroundProperty, alarm ? "YaDupe" : "YaBarMuted");
-        ToolTip.SetTip(_ampStatus, text.Length > 0 ? "Clic: OPER/STBY · Ctrl+clic: reset degli allarmi" : null);
+        ToolTip.SetTip(_ampStatus, text.Length > 0 ? "Clic: OPER/STBY · Ctrl+clic: reset degli allarmi" + (Services?.SpePanelAvailable == true ? " · tasto destro: pannello" : "") : null);
     }
 
     public void SetRadio(double khz, Mode? mode)

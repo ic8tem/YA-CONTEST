@@ -370,6 +370,40 @@ public class ItalabTests
     }
 
     [Fact]
+    public void Italab_GiveUp_IsTold_AndBandNowTriesAgain()
+    {
+        using var r = new Rig();
+        r.OpenReady(band: 0);
+        string told = ""; r.Amp.BandGivenUp += m => told = m;
+        r.Amp.FollowFrequency(21074);
+        Assert.True(Wait(() => told.Contains("17/15"))); Assert.False(r.Amp.OnBand(21074));
+        r.Sim.Clear(); r.Sim.ConfirmBand = true;
+        r.Amp.BandNow(21074);                          // sta per trasmettere: si riprova
+        Assert.True(Wait(() => r.Amp.OnBand(21074))); Assert.Equal("B4\n", r.Sim.Sent);
+        Assert.True(r.Amp.OnBand(18100)); Assert.False(r.Amp.OnBand(14074));   // 17 e 15 m: stesso filtro
+    }
+
+    [Fact]
+    public void Italab_BandNow_DoesNotWaitForTheVfo_NorTransmits()
+    {
+        using var r = new Rig();
+        r.OpenReady(band: 3);
+        r.Sim.ConfirmBand = true;
+        r.Amp.SetTransmitting(true); r.Amp.BandNow(7025); Thread.Sleep(150); Assert.Equal("", r.Sim.Sent); Assert.False(r.Amp.OnBand(7025));
+        r.Amp.SetTransmitting(false); Assert.True(r.Sim.WaitSent("B2\n")); Assert.True(Wait(() => r.Amp.OnBand(7025)));
+        r.Amp.BandNow(7025); Thread.Sleep(100); Assert.Equal("B2\n", r.Sim.Sent);
+    }
+
+    [Fact]
+    public void Italab_Standby_IsConfirmedOnlyByTheAmplifier()
+    {
+        using var r = new Rig();
+        r.OpenReady();
+        r.Amp.Standby(); Assert.False(r.Amp.Status.Operate); Assert.False(r.Amp.Status.OperateConfirmed);
+        r.Sim.Reply("T10"); Assert.True(Wait(() => r.Amp.Status.OperateConfirmed));
+    }
+
+    [Fact]
     public void Italab_Follow_Disabled()
     {
         using var r = new Rig(new ItalabSettings { Port = "COM7", FollowBand = false });

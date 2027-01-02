@@ -90,6 +90,7 @@ public sealed class ItalabAmplifier : IDisposable
     // ---- stato (sotto _lock) ----
     string _mode = "";
     bool? _operate, _auto;
+    bool? _operateSaid;   // ultimo T1x arrivato dopo l'ultimo comando: l'ha detto l'amplificatore
     int _ampBand = -1;
     string _callsign = "";
     readonly bool[] _ind = new bool[8];
@@ -146,6 +147,8 @@ public sealed class ItalabAmplifier : IDisposable
     public event Action<bool, string>? ConnectionChanged;
     /// <summary>Messaggi informativi in italiano (reset della porta, banda non confermata…).</summary>
     public event Action<string>? Message;
+    /// <summary>L'amplificatore non ha confermato la banda e il programma ha rinunciato a cambiarla (testo in italiano).</summary>
+    public event Action<string>? BandGivenUp;
     /// <summary>Diagnosi: "TX testo" / "RX riga".</summary>
     public Action<string>? Trace { get; set; }
 
@@ -310,7 +313,7 @@ public sealed class ItalabAmplifier : IDisposable
     {
         Array.Clear(_ind, 0, _ind.Length);
         _ampBand = -1;
-        _operate = null; _auto = null;
+        _operate = _operateSaid = null; _auto = null;
         _rawF = _rawR = 0;
         _temp = double.NaN; _tempText = "";
         _wantBand = -1;
@@ -435,7 +438,7 @@ public sealed class ItalabAmplifier : IDisposable
                     break;
                 case ItalabMessage.Operate o:
                     if (_operate != o.On) try { log?.Operate(o.On); } catch { }
-                    _operate = o.On;
+                    _operate = _operateSaid = o.On;
                     break;
                 case ItalabMessage.Temperature t:
                     _temp = t.Celsius; _tempText = t.Text;
@@ -471,6 +474,7 @@ public sealed class ItalabAmplifier : IDisposable
     /// <summary>OPERATE (true) o STANDBY (false). Lo stato mostrato cambia subito e viene confermato da T1x.</summary>
     public bool Operate(bool on)
     {
+        lock (_lock) _operateSaid = null;   // prima del comando: la conferma può arrivare subito
         if (!Command(on ? ItalabProtocol.OperateOn : ItalabProtocol.OperateOff, on ? "OPERATE ON" : "OPERATE OFF")) return false;
         lock (_lock) _operate = on;
         RaiseStatus();
@@ -594,6 +598,33 @@ public sealed class ItalabAmplifier : IDisposable
             }
         }
         if (changed) RaiseStatus();
+    }
+
+    /// <summary>
+    /// Si sta per trasmettere su questa frequenza: la banda si chiede subito, senza aspettare che il VFO si fermi, e coi tentativi da
+    /// capo anche se prima si era rinunciato.
+    /// </summary>
+    public void BandNow(double kHz)
+    {
+        lock (_lock)
+        {
+            if (!_settings.FollowBand) return;
+            int pos = ItalabBands.PositionForKHz(kHz, _settings.BandMap);
+            if (pos < 0 || _wantBand < 0 && _ampBand == pos) return;
+            if (_wantBand != pos) { _wantBand = pos; _bandTries = 0; _lastHam = ItalabBands.HamBandIndexKHz(kHz); _followKHz = kHz; }
+            _wantSince = Now - _tm.BandSettleMs;
+        }
+        RaiseStatus();
+    }
+
+    /// <summary>L'amplificatore dice di essere sul filtro di questa frequenza (o la tabella dice di non cambiarlo mai per lei).</summary>
+    public bool OnBand(double kHz)
+    {
+        lock (_lock)
+        {
+            int pos = ItalabBands.PositionForKHz(kHz, _settings.BandMap);
+            return pos < 0 || _ampBand == pos && (_wantBand < 0 || _wantBand == pos);
+        }
     }
 
     /// <summary>La radio trasmette (PTT dal programma o letto via CAT): il cambio banda aspetta la ricezione.</summary>
@@ -786,6 +817,7 @@ public sealed class ItalabAmplifier : IDisposable
         {
             try { UsageLog?.Note("SORGENTE BANDA", note); } catch { }
             Raise(() => Message?.Invoke(note));
+            Raise(() => BandGivenUp?.Invoke(note));
         }
         if (status) RaiseStatus();
     }
@@ -805,6 +837,7 @@ public sealed class ItalabAmplifier : IDisposable
             PortName = _link != null ? _settings.Port : "",
             LinkMode = _link != null ? _mode : "",
             Operate = _operate,
+            OperateConfirmed = _operate != null && _operate == _operateSaid,
             Auto = _auto,
             Band = _ampBand,
             Callsign = _callsign,

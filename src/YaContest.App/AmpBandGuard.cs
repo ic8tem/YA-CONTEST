@@ -5,7 +5,10 @@
 //  - mai comandi di banda, STBY o OPER mentre si trasmette (hot switching);
 //  - OPER rimesso da solo solo se lo STBY l'aveva messo il programma, senza allarmi e con la banda confermata
 //    dall'amplificatore (un allarme non si azzera mai da solo);
-//  - prima del PTT: banda non ammessa → STBY e attesa della conferma; se non arriva, niente trasmissione.
+//  - prima del PTT: banda non ammessa → STBY e attesa della conferma; se non arriva, niente trasmissione;
+//  - prima del PTT su una banda ammessa: fino a 1 secondo perché l'amplificatore dica di esserci; se no STBY e si trasmette
+//    con la sola radio;
+//  - quello che cambia mentre si trasmette (banda, STBY su una banda esclusa) si rimanda appena si torna in ricezione.
 // Le bande del contest non bloccano mai (avviso facoltativo): fuori contest si lavora anche per i diplomi.
 using YaContest.Core.Model;
 // (nessuna dipendenza da Avalonia o da Settings: si prova nei test con un amplificatore finto)
@@ -23,6 +26,14 @@ public interface IAmpTarget
     Task SetOperate(bool on);
     void FollowKHz(double khz);
     void SetTransmitting(bool tx);
+    /// <summary>L'amplificatore dice di essere sulla banda di questa frequenza.</summary>
+    bool OnBand(double khz) => Band.Length > 0 && AmpBandGuard.Norm(Band) == (YaContest.Core.Model.Band.FromKHz(khz) is { } b ? AmpBandGuard.Norm(b.Name) : "?");
+    /// <summary>La banda serve adesso: la si chiede anche se è già stata chiesta, senza aspettare che il VFO si fermi.</summary>
+    void BandNow(double khz) => FollowKHz(khz);
+    /// <summary>La banda la cambia il programma; falso se la sceglie l'amplificatore da solo (magari solo sentendo la radiofrequenza).</summary>
+    bool SwitchesBand => true;
+    /// <summary>Lo STBY l'ha detto l'amplificatore, non solo il programma.</summary>
+    bool StandbyConfirmed => Operate == false;
 }
 
 /// <summary>Impostazioni del confinamento (da Settings).</summary>
@@ -43,8 +54,12 @@ public sealed class AmpBandGuard
     readonly Func<IReadOnlyCollection<string>?> _contestBands;
     readonly Action<string> _toast;
     volatile bool _tx;
-    bool _stbyByUs;
-    double _held;   // banda cambiata in trasmissione con la radio ferma sulla stessa IF: nessuno la ridice, si riprende alla fine
+    bool _stbyByUs, _sawStandby, _wasTx;
+    double _held;   // banda cambiata in trasmissione: si riprende alla fine
+    double _last;   // ultima frequenza su una banda ammessa
+    DateTime _armed;            // si sta per trasmettere: niente OPER proprio adesso
+    string _told = "";          // ultima banda vista in ricezione
+    string _unconfirmed = "";   // banda per cui l'amplificatore è stato messo in STBY perché non la confermava
     string _pendingBand = "", _lastWarned = "", _lastContestWarned = "";
     readonly object _lock = new();
 
@@ -58,7 +73,7 @@ public sealed class AmpBandGuard
 
     public AmpBandVerdict Verdict(double khz) => AmpBandPolicy.EvaluateKHz(_s.AmpType, khz, _s.Excluded);
 
-    static string Norm(string b) => b.Trim().ToLowerInvariant().Replace(" ", "").TrimEnd('m');
+    internal static string Norm(string b) => b.Trim().ToLowerInvariant().Replace(" ", "").TrimEnd('m');
 
     /// <summary>Lo STBY per questa banda è dovuto ma l'amplificatore non l'ha ancora confermato.</summary>
     public bool StandbyPending(double khz) =>
@@ -68,26 +83,32 @@ public sealed class AmpBandGuard
     /// <param name="silent">La banda vera è cambiata ma la radio no (transverter con la stessa IF): se si sta trasmettendo la si riprende a fine trasmissione.</param>
     public void OnFrequency(double khz, bool silent = false)
     {
-        _held = Transmitting && (silent || _held > 0) ? khz : 0;   // RIT e split ridicono la frequenza: la banda che aspetta non si perde
         var band = Band.FromKHz(khz)?.Name ?? "";
+        lock (_lock)
+        {
+            // in trasmissione l'amplificatore non si tocca: la banda nuova aspetta. RIT e split la ridicono, e non si perde
+            if (Transmitting) { _wasTx = true; if (silent || _held > 0 || band != _told) _held = khz; }
+            else { _held = 0; _told = band; }
+            if (_unconfirmed != band) _unconfirmed = "";
+        }
         var v = AmpBandPolicy.Evaluate(_s.AmpType, band, _s.Excluded);
         if (v != AmpBandVerdict.Allowed)
         {
-            lock (_lock) _pendingBand = "";
+            lock (_lock) { _pendingBand = ""; _last = 0; }
             if (band.Length == 0) return;   // VFO fuori banda (es. fra due bande): si aspetta
             var why = AmpBandPolicy.Reason(v, band);
             if (_s.Action == "stby" && !Transmitting && _a.Operate == true)
             {
-                lock (_lock) _stbyByUs = true;
-                _ = _a.SetOperate(false);
-                Warn($"Ampli in STBY: {why}", band);
+                StandbyByUs();
+                Quiet(_a.SetOperate(false));
+                Warn($"Ampli in STBY: {why}", band, true);
             }
             else Warn($"Ampli: {why}", band);
             return;   // nessun comando di banda verso una banda non ammessa
         }
         _lastWarned = "";
+        lock (_lock) { _last = khz; if (_stbyByUs && _s.AutoOperate) _pendingBand = band; }
         _a.FollowKHz(khz);
-        lock (_lock) if (_stbyByUs && _s.AutoOperate) _pendingBand = band;
         if (_s.ContestWarn && AmpBandPolicy.OutsideContest(band, _contestBands()) && _lastContestWarned != band)
         {
             _lastContestWarned = band;
@@ -96,21 +117,41 @@ public sealed class AmpBandGuard
         TryRestore();
     }
 
-    void Warn(string text, string band)
+    void Warn(string text, string band, bool standby = false)
     {
-        if (_lastWarned == band) return;
-        _lastWarned = band;
+        // in trasmissione si è già detto perché: lo STBY messo dopo va detto lo stesso
+        if (_lastWarned == band + "!" || _lastWarned == band && !standby) return;
+        _lastWarned = standby ? band + "!" : band;
         _toast(text);
     }
 
     /// <summary>Nuovo stato dall'amplificatore: OPER si rimette solo quando la banda giusta è confermata.</summary>
-    public void OnStateChanged() { Held(); TryRestore(); }
-
-    void Held()
+    public void OnStateChanged()
     {
-        var k = _held;
-        if (k > 0 && !Transmitting) OnFrequency(k);
+        lock (_lock)
+        {
+            if (_stbyByUs && _a.Operate == false) _sawStandby = true;
+            else if (_stbyByUs && _sawStandby && _a.Operate == true) { _stbyByUs = false; _pendingBand = ""; }   // OPER rimesso a mano: da qui decide l'operatore
+        }
+        Received(); TryRestore();
     }
+
+    /// <summary>Tornati in ricezione si rimanda la banda cambiata in trasmissione, o quella che l'amplificatore non ha preso.</summary>
+    void Received()
+    {
+        double held, last; bool end;
+        lock (_lock)
+        {
+            bool tx = Transmitting; end = _wasTx && !tx; _wasTx = tx;
+            if (tx) return;
+            held = _held; last = _last;
+        }
+        if (held > 0) OnFrequency(held);
+        else if (end && last > 0 && _a.Connected && _a.Band.Length > 0 && !_a.OnBand(last)) _a.BandNow(last);
+    }
+
+    void StandbyByUs() { lock (_lock) { _stbyByUs = true; _sawStandby = false; } }
+    static void Quiet(Task t) => _ = t.ContinueWith(x => _ = x.Exception, TaskContinuationOptions.OnlyOnFaulted);
 
     void TryRestore()
     {
@@ -119,11 +160,11 @@ public sealed class AmpBandGuard
         lock (_lock)
         {
             if (_pendingBand.Length == 0 || !_stbyByUs) return;
-            if (Transmitting || !v.Connected || v.Operate != false || v.Fault.Length > 0) return;
-            if (v.Band.Length > 0 && Norm(v.Band) != Norm(_pendingBand)) return;   // banda non ancora confermata
-            band = _pendingBand; _pendingBand = ""; _stbyByUs = false;
+            if (Transmitting || DateTime.UtcNow < _armed || !v.Connected || v.Operate != false || v.Fault.Length > 0) return;
+            if ((v.Band.Length > 0 || _unconfirmed.Length > 0) && !v.OnBand(_last)) return;   // banda non ancora confermata
+            band = _pendingBand; _pendingBand = _unconfirmed = ""; _stbyByUs = false;
         }
-        _ = _a.SetOperate(true);
+        Quiet(_a.SetOperate(true));
         _toast($"Ampli di nuovo in OPER ({AmpBandPolicy.Label(band)})");
     }
 
@@ -132,7 +173,7 @@ public sealed class AmpBandGuard
     {
         var band = Band.FromKHz(khz)?.Name ?? "";
         var v = AmpBandPolicy.Evaluate(_s.AmpType, band, _s.Excluded);
-        if (v == AmpBandVerdict.Allowed) return (true, "");
+        if (v == AmpBandVerdict.Allowed) return await ConfirmBandAsync(khz, band, confirmMs).ConfigureAwait(false);
         var why = AmpBandPolicy.Reason(v, band);
         switch (_s.Action)
         {
@@ -140,13 +181,46 @@ public sealed class AmpBandGuard
             case "block": return (false, "Trasmissione bloccata: " + why);
         }
         if (_a.Operate != true) return (true, "");   // già in STBY o non collegato: la radio trasmette senza ampli
-        lock (_lock) _stbyByUs = true;
-        await _a.SetOperate(false).ConfigureAwait(false);
-        var until = DateTime.UtcNow.AddMilliseconds(confirmMs);
-        while (DateTime.UtcNow < until)
+        return await StandbyAsync(why, $"Ampli in STBY: {why}", confirmMs).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Banda ammessa: con l'amplificatore in OPER si aspetta che dica di esserci arrivato. Se entro <paramref name="confirmMs"/>
+    /// non lo dice va in STBY e si trasmette con la sola radio; torna in OPER da solo quando la conferma.
+    /// </summary>
+    async Task<(bool Ok, string Message)> ConfirmBandAsync(double khz, string band, int confirmMs)
+    {
+        if (_tx) return (true, "");   // un altro messaggio mentre si trasmette già
+        bool asked = false;
+        for (var until = DateTime.UtcNow.AddMilliseconds(confirmMs); ; await Task.Delay(25).ConfigureAwait(false))
         {
-            if (_a.Operate == false) return (true, $"Ampli in STBY: {why}");
-            await Task.Delay(50).ConfigureAwait(false);
+            if (!_a.Connected || _a.Operate != true)
+            {   // la radio trasmette senza ampli: intanto che parte, OPER non si rimette
+                lock (_lock) _armed = DateTime.UtcNow.AddSeconds(2);
+                return (true, "");
+            }
+            if (_a.OnBand(khz)) { lock (_lock) if (_unconfirmed == band) _unconfirmed = ""; return (true, ""); }
+            // la banda la sceglie l'amplificatore, e dopo il nostro STBY l'operatore ha rimesso OPER: decide lui
+            if (!_a.SwitchesBand && _unconfirmed == band) return (true, "");
+            if (!asked && !_a.Transmitting) { asked = true; _a.BandNow(khz); }
+            if (DateTime.UtcNow >= until) break;
+        }
+        var what = $"non conferma i {AmpBandPolicy.Label(band)}";
+        if (_a.Transmitting) return (false, $"Trasmissione bloccata: l'amplificatore sta già trasmettendo e {what}");   // mai STBY in trasmissione
+        lock (_lock) { _unconfirmed = band; _last = khz; if (_s.AutoOperate) _pendingBand = band; }
+        return await StandbyAsync("l'amplificatore " + what, $"Ampli in STBY: {what}, si trasmette con la sola radio", confirmMs).ConfigureAwait(false);
+    }
+
+    /// <summary>STBY e attesa della conferma; senza conferma non si trasmette.</summary>
+    async Task<(bool Ok, string Message)> StandbyAsync(string why, string done, int confirmMs)
+    {
+        StandbyByUs();
+        lock (_lock) _armed = DateTime.UtcNow.AddMilliseconds(confirmMs + 2000);
+        Quiet(_a.SetOperate(false));   // non si aspetta la coda dei comandi: conta quello che dice l'amplificatore
+        for (var until = DateTime.UtcNow.AddMilliseconds(confirmMs); ; await Task.Delay(25).ConfigureAwait(false))
+        {
+            if (_a.StandbyConfirmed) return (true, done);
+            if (DateTime.UtcNow >= until) break;
         }
         return (false, $"Trasmissione bloccata: {why} e l'amplificatore non conferma lo STBY");
     }
@@ -154,7 +228,8 @@ public sealed class AmpBandGuard
     public void SetTransmitting(bool tx)
     {
         _tx = tx;
+        lock (_lock) { _armed = default; if (tx) _wasTx = true; }
         _a.SetTransmitting(tx);
-        if (!tx) { Held(); TryRestore(); }
+        if (!tx) { Received(); TryRestore(); }
     }
 }

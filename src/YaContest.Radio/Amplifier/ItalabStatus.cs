@@ -108,6 +108,8 @@ public sealed record ItalabStatus
     public string LinkMode { get; init; } = "";
     /// <summary>OPERATE (T11) o STANDBY (T10); null finché l'amplificatore non lo dice.</summary>
     public bool? Operate { get; init; }
+    /// <summary>Lo stato qui sopra l'ha detto l'amplificatore (T1x), non è solo il comando appena mandato.</summary>
+    public bool OperateConfirmed { get; init; }
     /// <summary>AUTO (A1: l'amplificatore sceglie la banda da sé) o MANUALE (A0); null se non noto.</summary>
     public bool? Auto { get; init; }
     /// <summary>Posizione del filtro 0..6 riportata dall'amplificatore (B&lt;n&gt;), -1 se non nota.</summary>

@@ -58,6 +58,11 @@ public sealed class IpTrxRotator : IRotator, INamedRotor
     }
 
     public void Stop() => _c.RotorStop(_index);
+    public Task StopAsync()
+    {
+        if (!_c.Connected) return Task.FromException(new IOException(LastError));
+        Stop(); return Task.CompletedTask;
+    }
 
     public void Dispose() { _c.RotorsChanged -= OnChanged; _c.StateChanged -= OnState; }
 }

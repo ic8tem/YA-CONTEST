@@ -124,6 +124,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public string AmpOutOfBand { get; set; } = "stby";
     public bool AmpAutoOperate { get; set; } = true;
     public bool AmpContestBandWarn { get; set; }
+    public bool AmpPanel { get; set; } = true;          // pannello dell'SPE Expert
     // SO2R: dispositivo OTRSP (none | otrsp), porta, velocità, cuffie (mono | stereo | reverse), banda su AUX/BAND
     public string So2rDevice { get; set; } = "none";
     public string So2rPort { get; set; } = "";

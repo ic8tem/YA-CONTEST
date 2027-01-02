@@ -360,13 +360,15 @@ public sealed class ContestSession
     {
         if (Refuse()) return;
         var recs = new List<Rec>();
+        var step = new Step("delmany", 0);
         foreach (var q in qsos)
         {
             q.Id = _nextId++;
-            Log.Add(q);
+            Log.Add(q); step.Ids.Add(q.Id);
             recs.Add(new Rec { Op = "add", Q = q });
         }
         Append(recs);
+        if (recs.Count > 0) Push(step);   // un'importazione si annulla tutta insieme
         Rescore();
     }
 
@@ -475,6 +477,7 @@ public sealed class ContestSession
         if (Refuse()) return;
         StartOverrideUtc = startUtc;
         Append(new Rec { Op = "start", S = startUtc });
+        if (Engine.Hours != null) Rescore();   // le ore che contano partono da lì
     }
 
     /// <summary>
@@ -503,15 +506,22 @@ public sealed class ContestSession
     /// <summary>Il QSO toccato dall'ultimo Undo, da mandare alle altre postazioni: tolto dal log, o rimesso com'era. Null se erano QTC.</summary>
     public (bool Removed, Qso Q)? Undone { get; private set; }
 
+    /// <summary>I QSO tolti annullando un'importazione.</summary>
+    public IReadOnlyList<Qso> UndoneMany { get; private set; } = Array.Empty<Qso>();
+
     /// <summary>Annulla l'ultima modifica fatta al log da questa postazione.</summary>
     public bool Undo()
     {
         if (_undo.Count == 0 || Refuse()) return false;
         var step = _undo[^1]; _undo.RemoveAt(_undo.Count - 1);
         var (op, sid, data) = step;
-        Undone = null;
+        Undone = null; UndoneMany = Array.Empty<Qso>();
         switch (op)
         {
+            case "delmany":
+                var ids = step.Ids.ToHashSet(); UndoneMany = Log.Where(x => ids.Contains(x.Id)).ToList();
+                Log.RemoveAll(x => ids.Contains(x.Id)); Append(UndoneMany.Select(x => new Rec { Op = "del", Id = x.Id }).ToList());
+                LastUndo = $"importazione di {UndoneMany.Count} QSO"; break;
             case "del":
                 if (Log.FirstOrDefault(x => x.Id == sid) is { } gone) { Log.Remove(gone); Undone = (true, gone); }
                 Append(new Rec { Op = "del", Id = sid }); LastUndo = "inserimento di " + (Undone?.Q.Call ?? "QSO"); break;
@@ -535,7 +545,7 @@ public sealed class ContestSession
     /// (a 5000+ QSO il ricalcolo completo a ogni QSO pesa sui PC vecchi); se non si può, ricalcola tutto.</summary>
     void RescoreAppended()
     {
-        Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
+        Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);   // le ore contate (Hours) cambiano solo con Rescore
         Score = Engine.ScoreAppended(Log, Qtcs) ?? Engine.Score(Log, Qtcs);
         Changed?.Invoke();
     }
@@ -543,6 +553,7 @@ public sealed class ContestSession
     public void Rescore()
     {
         Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
+        Engine.Hours = CountedHours.For(Def, Header?.Category, Header?.EdiSection, Header?.EdiSections, StartOverrideUtc);
         Score = Engine.Score(Log, Qtcs);
         Changed?.Invoke();
     }

@@ -170,6 +170,8 @@ public sealed class EdiBandCheck
     public bool MultiOp { get; init; }
     /// <summary>Più bande nel log e nessuna riga per questa nella tabella «Stazione per banda».</summary>
     public bool StationMissing { get; init; }
+    /// <summary>Operatori del file e operatori dei QSO di questa banda.</summary>
+    public EdiOperators? Operators { get; init; }
 }
 
 public static class EdiChecker
@@ -384,6 +386,7 @@ public static class EdiChecker
         if (multi && ops.Count == 0) H(EdiSeverity.Warning, "Categoria multi-operatore senza operatori (MOpe1/MOpe2): vanno elencati i nominativi di chi ha operato.", "mope");
         if (!multi && ops.Count > 1)
             H(EdiSeverity.Warning, $"Sezione a singolo operatore ma ci sono più operatori in MOpe1/MOpe2 ({string.Join(", ", ops)}).", "mope");
+        if (bc.Operators is { Same: false } who) H(who.Missing.Count > 0 ? EdiSeverity.Warning : EdiSeverity.Info, who.Text() + " Se vuoi cambiarlo usa il pulsante qui sopra.", "mope");
         if (f.DeclaredRecords is null) H(EdiSeverity.Error, "Manca la riga «[QSORecords;N]».", "records");
         else if (f.DeclaredRecords != f.Records.Count) H(EdiSeverity.Error, $"«[QSORecords;{f.DeclaredRecords}]» ma le righe QSO sono {f.Records.Count}.", "records");
         if (f.Records.Count == 0) H(EdiSeverity.Warning, "Nessun QSO in questa banda.", "empty");

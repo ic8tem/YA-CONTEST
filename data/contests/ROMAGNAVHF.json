@@ -219,6 +219,25 @@
     "2027-01-03": "2027-01-13"
    },
    "deadlineDays": 8,
+   "fileName": "{call}_{code}.edi",
+   "fileCodes": {
+    "144F 2": "144F",
+    "144P 2": "144P",
+    "432F 70cm": "432F",
+    "432P 70cm": "432P",
+    "1296F 23cm": "1296F",
+    "1296F 13cm": "2300F",
+    "1296F 6cm": "5700F",
+    "1296P 23cm": "1296P",
+    "1296P 13cm": "2300P",
+    "1296P 6cm": "5700P",
+    "10GF 3cm": "10GF",
+    "10GF 1.2cm": "24GF",
+    "10GF 6mm": "47GF",
+    "10GP 3cm": "10GP",
+    "10GP 1.2cm": "24GP",
+    "10GP 6mm": "47GP"
+   },
    "format": "edi",
    "notes": "Solo EDI per email entro 8 giorni dal contest; file nominativo_banda + F (fisso) o P (portatile), es. IZ4GWE_432F.edi, IZ4GWE_2300P. Per il Romagna 144 si può caricare il log anche su contest.ari.it. SHF: un log per banda; gradito un riepilogo dei punti × coefficienti. I romagnoli indicano nel log la sezione."
   },

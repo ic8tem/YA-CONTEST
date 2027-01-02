@@ -190,6 +190,7 @@
    "method": "web",
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
+   "fileName": "{section}-{call}.EDI",
    "format": "edi",
    "notes": "Entro tre giorni dalla gara, solo EDI IARU R1, con RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = 6F o 6P; TDate uguale alla data del contest. Nome consigliato categoria-nominativo.EDI (es. 6F-I7CSB.EDI). Contest Romagna: i romagnoli indicano nel log la sezione. Log in ritardo = control log."
   },

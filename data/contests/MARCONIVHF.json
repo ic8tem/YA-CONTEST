@@ -101,7 +101,8 @@
     "mode": "CW",
     "maxOperatingHours": 6,
     "notes": "Sei ore consecutive dal primo QSO; si può continuare ma si dichiara solo il punteggio delle prime sei ore. Per la classifica IARU indicare se singolo o multi e il punteggio su tutte le ore.",
-    "consecutiveHours": true
+    "consecutiveHours": true,
+    "countFirstHours": "band"
    },
    {
     "id": "MS",

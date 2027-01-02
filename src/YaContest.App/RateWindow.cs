@@ -168,7 +168,7 @@ public sealed class RateWindow : Window
     {
         if (t > lastQso) return s.Score.Score;
         if (_scoreCache.TryGetValue(t, out var v)) return v;
-        _shadow ??= new ScoringEngine(s.Def, s.Me, _w.Cty) { BestClockHours = s.Engine.BestClockHours };
+        _shadow ??= new ScoringEngine(s.Def, s.Me, _w.Cty) { BestClockHours = s.Engine.BestClockHours, Hours = s.Engine.Hours };
         _shadowLog ??= s.Log.Select(Clone).OrderBy(q => q.TimeUtc).ToList();
         v = _shadow.Score(_shadowLog.Where(q => q.TimeUtc < t).ToList(), s.Qtcs.Where(x => x.TimeUtc < t)).Score;
         _scoreCache[t] = v;

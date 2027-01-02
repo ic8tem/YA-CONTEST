@@ -1538,7 +1538,7 @@ public sealed class HelpDialog : Window
         ("LZ / NOLZ", "progressivo CW con / senza zeri iniziali"),
         ("RUN / MULT", "multi-operatore: questo PC è RUN / MULT"),
         ("OPON", "cambia l'operatore"),
-        ("IMPORTCAB", "importa un log Cabrillo o ADIF"),
+        ("IMPORTCAB", "importa un log Cabrillo, ADIF o EDI"),
         ("SAVELOGX", "copia del log nell'unità X (Windows)"),
         ("CLEARLOG", "cancella tutto il log (conferma con CANCELLA)"),
         ("", "TESTO RICEVUTO (RTTY, CW, PSK)"),

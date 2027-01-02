@@ -8,7 +8,7 @@ namespace YaContest.Tests;
 /// <summary>Contest a tornate (ogni banda o stagione col suo orario), scadenze con l'ora del regolamento, 6 ore di seguito.</summary>
 public class ContestRoundsTests
 {
-    static string Root() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }
+    internal static string Root() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }
     internal static ContestDefinition Def(string id) => ContestDefinition.FromJson(File.ReadAllText(Path.Combine(Root(), "data", "contests", id + ".json")));
     static DateTime U(int y, int m, int d, int h, int min = 0) => new(y, m, d, h, min, 0, DateTimeKind.Utc);
     static long _id;

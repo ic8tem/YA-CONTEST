@@ -98,6 +98,7 @@
    "method": "robot",
    "address": "https://www.hamradio.hr/cac/index.php",
    "deadlineDays": 2,
+   "fileName": "{call}.edi",
    "format": "edi",
    "notes": "Entro 48 ore dalla fine del periodo. Il regolamento indica ADIF (NOMINATIVO.adi, uno per banda); il robot CAC accetta anche EDI (NOMINATIVO.edi). Dopo il caricamento il robot chiede nominativo, locatore e categoria (HP o LP). I doppi restano nel log a 0 punti."
   }

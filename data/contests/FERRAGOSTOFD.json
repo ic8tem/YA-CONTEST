@@ -143,6 +143,7 @@
    "method": "email",
    "address": "contest(at)arimagenta.it",
    "deadlineDays": 7,
+   "fileName": "{section}_{call}.EDI",
    "format": "edi",
    "notes": "File EDI rinominato Categoria_Nominativo.EDI (es. F_IW2NTF.EDI, QP_IW2NTF.EDI) entro 7 giorni. Consigliati JContestLogHQB o QARTest (dalla 12.8.1)."
   },

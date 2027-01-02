@@ -19,6 +19,16 @@ public static class EdiSections
     /// <summary>Sezioni ammesse su una banda, per la scelta.</summary>
     public static List<CategoryRule> For(ContestDefinition def, string band) => Cats(def).Where(c => Covers(c, band)).ToList();
 
+    /// <summary>Sezione di una banda: quella scelta per la banda, quella del contest se ci sta, o la corrispondente (proposta).</summary>
+    public static (CategoryRule? Rule, string Code, bool Proposed) Of(ContestDefinition def, string section, string category, IReadOnlyDictionary<string, string>? bandSections, string band)
+    {
+        if (bandSections?.FirstOrDefault(k => k.Key.Equals(band, StringComparison.OrdinalIgnoreCase)).Value is { Length: > 0 } s && Find(def, s) is { } own) return (own, Code(own, band), false);
+        var chosen = section.Length > 0 ? Find(def, section) : RulesChecker.MatchCategory(def, category);
+        if (chosen == null) return (null, section.Length > 0 ? section : category.Contains("MULTI", StringComparison.OrdinalIgnoreCase) ? "MULTI" : "SINGLE", false);
+        var c = Suggest(def, chosen, band) ?? chosen;
+        return (c, Code(c, band), c != chosen);
+    }
+
     /// <summary>Codice da scrivere in PSect: di solito l'identificativo, nell'IAC cambia banda per banda (5IT a 2,3 GHz = 51IT).</summary>
     public static string Code(CategoryRule c, string band) => c.EdiSections.TryGetValue(band, out var s) ? s : c.Id;
 

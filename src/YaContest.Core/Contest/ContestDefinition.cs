@@ -428,6 +428,9 @@ public sealed class CategoryRule
     public int? MinOffTimeMinutes { get; set; }
     /// <summary>Le ore ammesse sono di seguito dal primo QSO, pause comprese (Marconi 144 «6 ore»): niente si scala.</summary>
     public bool ConsecutiveHours { get; set; }
+    /// <summary>Contano solo le prime ore dal primo QSO (con le pause ammesse), quelle dopo valgono 0: «band» = ogni banda ha le sue, «log» = le
+    /// stesse per tutte. Null = la definizione non lo dice e si conta tutto.</summary>
+    public string? CountFirstHours { get; set; }
     /// <summary>Regola dei 10 minuti (multi-single): una banda per almeno 10 minuti dal primo QSO su di essa.</summary>
     public bool TenMinuteRule { get; set; }
     /// <summary>La regola dei 10 minuti vale anche per il cambio di modo (IARU HF: «band and mode»).</summary>
@@ -466,6 +469,10 @@ public sealed class LogSubmission
     public string? DeadlineTimeUtc { get; set; }
     /// <summary>Ultimo giorno di caricamento su contest.ari.it (giorno d'inizio della gara → giorno, aaaa-MM-gg), se non è la scadenza del regolamento.</summary>
     public Dictionary<string, string> RobotDeadlines { get; set; } = new();
+    /// <summary>Nome del file EDI voluto dal regolamento, con {call}, {section}, {code}, {month}, {yyyyMM}; assente = quello del programma.</summary>
+    public string? FileName { get; set; }
+    /// <summary>Valori di {code}: «sezione banda» o solo «banda» (Repubblica Ceca: «SO 2» → 01; Romagna: «1296F 13cm» → 2300F).</summary>
+    public Dictionary<string, string> FileCodes { get; set; } = new();
     /// <summary>cabrillo | edi | adif | other</summary>
     public string Format { get; set; } = "cabrillo";
     public string Notes { get; set; } = "";

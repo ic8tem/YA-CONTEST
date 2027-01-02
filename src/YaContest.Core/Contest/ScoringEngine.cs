@@ -114,11 +114,14 @@ public sealed class ScoringEngine
 
     /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
     /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
-    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours };
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, Hours = Hours };
 
     /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante (null = tutte): dipende dalla categoria,
     /// vedi <see cref="RulesChecker.BestClockHours"/>. Vale per i contest a somma di punti.</summary>
     public int? BestClockHours { get; set; }
+
+    /// <summary>Categoria a ore: i QSO oltre quelle ammesse restano nel log e valgono 0 (null = contano tutti). Vedi <see cref="CountedHours.For"/>.</summary>
+    public CountedHours? Hours { get; set; }
 
     List<string> TypesOf(string call, string country, string continent, IList<ExchangeField>? fields, string[] rcvd)
     {
@@ -626,6 +629,7 @@ public sealed class ScoringEngine
         public object? Source;
         public StationPrint Me;
         public long Generation;
+        public CountedHours.Clock? Clock;
     }
 
     readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
@@ -645,7 +649,7 @@ public sealed class ScoringEngine
     /// <summary>Ricalcola punti, doppi e moltiplicatori di tutto il log e restituisce il punteggio.</summary>
     public ScoreResult Score(IEnumerable<Qso> log, IEnumerable<Qtc>? qtcs = null)
     {
-        var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation };
+        var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation, Clock = Hours?.NewClock() };
         var list = log as IReadOnlyList<Qso> ?? log.ToList();
         foreach (var q in list) st.Prints.Add(QsoPrint.Of(q));
         foreach (var q in list.OrderBy(q => q.TimeUtc)) Accumulate(st, q);
@@ -684,8 +688,9 @@ public sealed class ScoringEngine
         // modo che il contest non prevede: resta fra i QSO ma vale 0 e non occupa il posto del QSO buono
         if (!_modeOk[(int)q.Mode]) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
-        if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
+        if (q.IsDupe) { q.Points = 0; st.Dupes_++; st.Clock?.Add(q); return; }
         st.Qsos++;
+        if (st.Clock?.Add(q) == true) { q.Points = 0; Row(st, q.Band).Qsos++; return; }
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
         foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
@@ -800,6 +805,16 @@ public sealed class ScoringEngine
         int i = 0;
         foreach (var q in log) if (!st.Prints[i++].Same(q)) return null;
         return st;
+    }
+
+    /// <summary>QSO oltre le ore della categoria.</summary>
+    public IReadOnlyCollection<Qso> Late(IEnumerable<Qso> log) => Hours?.Late(log.Where(Scored)) ?? new HashSet<Qso>();
+
+    CountedHours.Clock? ClockOf(IEnumerable<Qso> log)
+    {
+        var c = Hours?.NewClock();
+        if (c != null) foreach (var q in log.Where(Scored).OrderBy(q => q.TimeUtc)) c.Add(q);
+        return c;
     }
 
     double PowerFactor()
@@ -949,7 +964,9 @@ public sealed class ScoringEngine
                 if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && !taken.Contains($"{b.Label}|{v}")) evPts += bonus;
             }
         }
-        ev.Points = ev.IsDupe || !ok ? 0 : evPts;
+        bool late = Hours != null && ok && (st?.Clock ?? ClockOf(log))?.IsLate(candidate) == true;
+        if (late) ev.RuleWarnings.Add($"oltre le {Hours!.HoursOn(candidate.Band):0.#} ore della categoria: resta nel log, 0 punti");
+        ev.Points = ev.IsDupe || !ok || late ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         loc = IaruLocator(loc, candidate.Band);

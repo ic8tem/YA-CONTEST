@@ -21,6 +21,8 @@ public sealed class EdiPackage
     public Dictionary<string, (string Id, bool Chosen)> BandSections { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> Files { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> FileNames { get; init; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Operatori del file e dei QSO, banda per banda, e se l'elenco è stato scelto per quella banda.</summary>
+    public Dictionary<string, (EdiOperators Who, bool Chosen)> Operators { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public List<EdiFinding> Findings { get; init; } = new();
     public List<EdiBandSummary> Summaries { get; init; } = new();
     public string ReportName { get; init; } = "";
@@ -38,7 +40,7 @@ public sealed partial class AppServices
     /// <summary>File EDI del contest aperto (gli stessi per l'esportazione e per i log da inviare).</summary>
     EdiContest EdiFor(ContestSession s, IReadOnlyList<Qso> log) => new(s.Engine, _s.Station, log)
     {
-        Section = _s.EdiSectionFor(s.Def.Id), BandSections = _s.HeaderFor(s.Def.Id).EdiSections, Category = RulesCategory(s), Stations = _s.BandStations, StartOverrideUtc = s.StartOverrideUtc,
+        Section = _s.EdiSectionFor(s.Def.Id), BandSections = _s.HeaderFor(s.Def.Id).EdiSections, BandOperators = _s.HeaderFor(s.Def.Id).EdiOperators, Category = RulesCategory(s), Stations = _s.BandStations, StartOverrideUtc = s.StartOverrideUtc,
     };
 
     /// <summary>Sezione di una banda scelta dall'operatore; vuota = di nuovo quella che corrisponde alla sezione del contest.</summary>
@@ -50,6 +52,19 @@ public sealed partial class AppServices
         _s.Save();
         _w.ApplyHeader(after);
     }
+
+    /// <summary>Operatori di una banda presi da chi ha fatto i QSO (lo chiede l'operatore); vuoto = di nuovo l'elenco della stazione.</summary>
+    public void SetEdiOperators(string band, string ops, Action after)
+    {
+        if (_w.Session is not { } s || _w.Refused()) return;
+        var h = _s.HeaderFor(s.Def.Id);
+        if (ops.Length == 0) h.EdiOperators.Remove(band); else h.EdiOperators[band] = ops;
+        _s.Save();
+        _w.ApplyHeader(after);
+    }
+
+    /// <summary>Nomi dei file: quello che vuole il regolamento, altrimenti il nostro.</summary>
+    Dictionary<string, string> EdiNames(EdiContest ec, string ours) => EdiFileName.All(ec, _s.Station.Call, b => EdiWriter.FileName(ours, b));
 
     /// <summary>Tabella «Stazione per banda»: le bande del contest aperto, o tutte quelle da 50 MHz in su.</summary>
     public async Task EditBandStationsAsync(Avalonia.Controls.Window owner, Action? after = null)
@@ -119,7 +134,7 @@ public sealed partial class AppServices
         var ec = EdiFor(s, log);
         var files = ec.Write();
         var call = LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
-        var names = files.Keys.ToDictionary(b => b, b => EdiWriter.FileName(call, b), StringComparer.OrdinalIgnoreCase);
+        var names = EdiNames(ec, call);
         var co = ec.CheckOptions();
         co.KnownLocator = DatabaseLocator; co.KnownCall = KnownInDatabases; co.CallsFrom = CallsByLocator(); co.LocatorHistory = LocatorCounts;
         var secs = files.Keys.ToDictionary(b => b, b => ec.SectionOf(b), StringComparer.OrdinalIgnoreCase);
@@ -133,7 +148,7 @@ public sealed partial class AppServices
         return new EdiPackage
         {
             Title = title, Category = cat, Section = sect, SectionMissing = !co.SectionChosen, BandSections = secs.ToDictionary(x => x.Key, x => (x.Value.Rule?.Id ?? "", own.ContainsKey(x.Key)), StringComparer.OrdinalIgnoreCase),
-            Files = files, FileNames = names, Findings = findings,
+            Files = files, FileNames = names, Findings = findings, Operators = files.Keys.ToDictionary(b => b, b => (ec.OperatorsOf(b), _s.HeaderFor(s.Def.Id).EdiOperators.ContainsKey(b)), StringComparer.OrdinalIgnoreCase),
             Summaries = files.Keys.OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).Select(b => EdiChecker.Summarize(b, files[b], findings)).ToList(),
             ReportName = reportName, NotCounted = log.Count(q => q.XQso && EdiWriter.BandOf(q).Length > 0),
             DeadlineUtc = end is { } p ? ContestPeriod.Deadline(s.Def, p.End) : null, RobotDeadline = end is { } e ? ContestPeriod.RobotDeadline(s.Def, e.Start) : null, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,
@@ -141,12 +156,19 @@ public sealed partial class AppServices
         };
     }
 
+    /// <summary>Il nome può avere una cartella davanti, se il regolamento vuole lo stesso nome per ogni banda.</summary>
+    static Task WriteEdiAsync(string dir, string name, string text)
+    {
+        var f = Path.Combine(dir, name); Directory.CreateDirectory(Path.GetDirectoryName(f)!);
+        return File.WriteAllTextAsync(f, text, Encoding.Latin1);
+    }
+
     /// <summary>Scrive i file EDI e il rapporto nella cartella (creata se manca). Restituisce quanti file EDI ha scritto.</summary>
     public static async Task<int> WriteEdiPackageAsync(EdiPackage p, string dir)
     {
         Directory.CreateDirectory(dir);
         foreach (var (band, text) in p.Files)
-            await File.WriteAllTextAsync(Path.Combine(dir, p.FileNames[band]), text, Encoding.Latin1);
+            await WriteEdiAsync(dir, p.FileNames[band], text);
         await File.WriteAllTextAsync(Path.Combine(dir, p.ReportName), p.Report.Replace("\r\n", "\n").Replace("\n", "\r\n"), new UTF8Encoding(true));
         return p.Files.Count;
     }

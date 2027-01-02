@@ -21,6 +21,7 @@ public sealed class EdiPackageWindow : Window
     readonly SubmissionPanel _send;
     readonly StackPanel _sectionBar = new() { Orientation = Orientation.Horizontal, Spacing = 10, IsVisible = false };
     readonly TextBlock _sectionText = Ui.Text("", 12, true);
+    readonly StackPanel _ops = new() { Spacing = 4 };
     readonly Grid _summary = new() { Margin = new Thickness(0, 4) };
     readonly ListBox _list = new() { MinHeight = 200 };
 
@@ -67,7 +68,7 @@ public sealed class EdiPackageWindow : Window
         btns.Children.Add(hdr2); btns.Children.Add(bands); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
         var head = new StackPanel { Spacing = 8 };
-        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary); head.Children.Add(_errors); head.Children.Add(_send);
+        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
         head.Children.Add(Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true));
         var dp = new DockPanel { Margin = new Thickness(16) };
         DockPanel.SetDock(head, Dock.Top); dp.Children.Add(head);
@@ -111,8 +112,30 @@ public sealed class EdiPackageWindow : Window
         return box;
     }
 
+    /// <summary>Operatori del file diversi da chi ha fatto i QSO: una riga per banda, col pulsante che li sistema. Niente cambia da solo.</summary>
+    void FillOperators(EdiPackage p)
+    {
+        _ops.Children.Clear();
+        foreach (var (band, (who, chosen)) in p.Operators)
+        {
+            if (who.Same && !chosen) continue;
+            var line = new DockPanel();
+            void Btn(string t, string tip, string ops)
+            {
+                var b = new Button { Content = t, FontSize = 11, Padding = new Thickness(8, 1), Margin = new Thickness(6, 0, 0, 0) };
+                ToolTip.SetTip(b, tip); b.Click += (_, _) => _svc.SetEdiOperators(band, ops, Rebuild);
+                DockPanel.SetDock(b, Dock.Right); line.Children.Add(b);
+            }
+            if (chosen) Btn("Elenco della stazione", "Torna all'elenco scritto in «Dati e categoria»", "");
+            if (!who.Same) Btn("Usa chi ha fatto i QSO", "Scrive nel file di questa banda: " + who.Proposal, who.Proposal);
+            var t = Ui.Text($"Operatori {EdiWriter.PBandName(band)}: " + (who.Same ? string.Join(", ", who.Listed) + " (scelti per questa banda)" : who.Text()), 12); t.TextWrapping = TextWrapping.Wrap;
+            line.Children.Add(t); _ops.Children.Add(line);
+        }
+    }
+
     void Fill(EdiPackage p)
     {
+        FillOperators(p);
         _sectionBar.IsVisible = p.SectionMissing;
         _sectionText.Text = $"Sezione del regolamento non scelta: nei file c'è «{p.Section}» di ripiego. Sceglila prima di inviare.";
 

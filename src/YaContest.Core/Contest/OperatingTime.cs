@@ -41,6 +41,10 @@ public sealed class TimeLimits
     public bool StartIsSure { get; set; }
     /// <summary>Ore di seguito dal primo QSO, pause comprese.</summary>
     public bool Consecutive { get; set; }
+    /// <summary>Contano solo le prime ore dal primo QSO (<see cref="CountedHours"/>): vale la prima pausa abbastanza lunga, non la più lunga.</summary>
+    public bool CountFirst { get; set; }
+    /// <summary>Bande a cui vale il limite, se non tutte.</summary>
+    public IReadOnlyList<string> Bands { get; set; } = Array.Empty<string>();
     public bool TenMinuteRule { get; set; }
     /// <summary>Il cambio di modo conta come quello di banda, per i 10 minuti e per i cambi all'ora.</summary>
     public bool TenMinuteIncludesMode { get; set; }
@@ -105,6 +109,7 @@ public sealed class TimeLimits
         l.MultFreeOfTimes = mult.FreeOfTimes;
         l.PerTransmitter = tx is "TWO" or "UNLIMITED" or "LIMITED" || l.TenMinuteRule || mult.Allowed || (cat?.Id ?? "").ToUpperInvariant() is "M2" or "MO2T" or "MULTI-TWO";
         l.Consecutive = (ovl ?? cat)?.ConsecutiveHours == true;
+        if (ovl == null && cat?.CountFirstHours != null) { l.CountFirst = true; l.MaxOffPeriods ??= l.MaxOperatingPeriods - 1; l.Bands = ContestRounds.BandsOf(cat); }
         l.StartTimeOfDay = ParseTime(t?.StartTimeUtc);
         l.StartIsSure = l.StartTimeOfDay != null || SureFromWhen(def.When, l.DurationHours);
         l.StartTimeOfDay ??= StartFromWhen(def.When);
@@ -179,9 +184,10 @@ public sealed class TimeLimits
         else l.Add("Nessun limite di ore di attività per questa categoria");
         if (HasHourLimit && !Consecutive || MinOffFromRules)
             l.Add(MinOffFromRules
-                ? $"Pausa (off-time) valida: almeno {MinOffMinutes} minuti senza QSO (fra due QSO lascia almeno {MinOffMinutes + 1} minuti)"
+                ? CountFirst ? $"Pausa valida: almeno {MinOffMinutes} minuti fra un QSO e il successivo" : $"Pausa (off-time) valida: almeno {MinOffMinutes} minuti senza QSO (fra due QSO lascia almeno {MinOffMinutes + 1} minuti)"
                 : $"Pausa minima non scritta nel regolamento: si usano {MinOffMinutes} minuti (regola generale ARRL)");
-        if (MaxOffPeriods is int mo) l.Add($"Pause al massimo: {mo} (le più lunghe; le altre contano come attività)");
+        if (MaxOffPeriods is int mo) l.Add($"Pause al massimo: {mo} ({(CountFirst ? mo == 1 ? "la prima" : "le prime" : "le più lunghe")}; le altre contano come attività)");
+        if (HasHourLimit && CountFirst) l.Add($"I QSO fatti dopo le {MaxOperatingHours:0.#} ore restano nel log e valgono 0 punti");
         if (MaxOperatingPeriods is int mp) l.Add($"Periodi di attività al massimo: {mp}");
         if (CalendarMinutes) l.Add("Ogni minuto del contest è attività o pausa, anche prima del primo QSO e dopo l'ultimo");
         if (TenMinuteRule) l.Add("Regola dei 10 minuti: si resta su una banda" + (TenMinuteIncludesMode ? " e un modo" : "") + " almeno 10 minuti dal primo QSO" + (PerTransmitter ? " (per trasmettitore)" : ""));
@@ -295,7 +301,7 @@ public static class OperatingTimeCalc
         var end = start.AddMinutes(durMin);
         var rep = new TimeReport { Limits = lim, StartUtc = start, EndUtc = end, NowUtc = nowUtc };
         if (lim.HasHourLimit) rep.MaxMinutes = (int)Math.Round(lim.MaxOperatingHours!.Value * 60);
-        int minOff = Math.Max(1, lim.MinOffMinutes);
+        int minOff = Math.Max(1, lim.MinOffMinutes - (lim.CountFirst ? 1 : 0));   // ore dal primo QSO: la pausa si misura fra i due QSO
         bool inARow = lim.Consecutive && lim.HasHourLimit;   // ore di seguito dal primo QSO: dal primo minuto in poi è tutta attività
 
         // minuti attivi dentro il contest
@@ -328,7 +334,7 @@ public static class OperatingTimeCalc
             var valid = gaps.Where(g => g.Len >= minOff).ToList();
             var counted = valid;
             if (lim.MaxOffPeriods is int maxOff && valid.Count > maxOff)
-                counted = valid.OrderByDescending(g => g.Len).ThenBy(g => g.From).Take(maxOff).ToList();
+                counted = (lim.CountFirst ? valid.OrderBy(g => g.From) : valid.OrderByDescending(g => g.Len).ThenBy(g => g.From)).Take(maxOff).ToList();
             var countedSet = counted.ToHashSet();
             foreach (var g in gaps)
             {
@@ -419,13 +425,14 @@ public static class OperatingTimeCalc
         if (rep.QsosOutsideContest > 0)
             rep.Warnings.Add($"{rep.QsosOutsideContest} QSO fuori dall'orario del contest ({rep.StartUtc:dd/MM HH:mm}–{rep.EndUtc:dd/MM HH:mm} UTC): controlla l'inizio del contest o l'orologio.");
         if (rep.RemainingMinutes is int rem && rem < 0)
-            rep.Warnings.Add($"Superate le ore di attività ammesse di {TimeReport.Hm(-rem)}: dalle {rep.LimitReachedAtUtc:HH:mm} UTC ({rep.QsosAfterLimit} QSO) i QSO rischiano di non contare (molti regolamenti contano solo le prime {lim.MaxOperatingHours:0.#} ore). Restano nel log e nel punteggio: decide il log checker.");
+            rep.Warnings.Add($"Superate le ore di attività ammesse di {TimeReport.Hm(-rem)}: dalle {rep.LimitReachedAtUtc:HH:mm} UTC ({rep.QsosAfterLimit} QSO) " + (lim.CountFirst ? $"i QSO restano nel log e valgono 0 punti: il regolamento conta le prime {lim.MaxOperatingHours:0.#} ore."
+                : $"i QSO rischiano di non contare (molti regolamenti contano solo le prime {lim.MaxOperatingHours:0.#} ore). Restano nel log e nel punteggio: decide il log checker."));
         else if (rep.Exhausted)
             rep.Warnings.Add($"Ore di attività esaurite alle {rep.LimitReachedAtUtc:HH:mm} UTC: un altro QSO supera il limite.");
         var notCounted = rep.OffPeriods.Where(p => p.Kind == "pausa" && !p.Counted).ToList();
         int overMax = notCounted.Count(p => p.Minutes >= minOff);
         if (overMax > 0)
-            rep.Warnings.Add($"{rep.CountedOffPeriods + overMax} pause valide ma ne sono ammesse {lim.MaxOffPeriods}: valgono le {lim.MaxOffPeriods} più lunghe, le altre {overMax} contano come attività.");
+            rep.Warnings.Add($"{rep.CountedOffPeriods + overMax} pause valide ma ne sono ammesse {lim.MaxOffPeriods}: {(lim.CountFirst ? $"vale solo la prima" : $"valgono le {lim.MaxOffPeriods} più lunghe")}, le altre {overMax} contano come attività.");
         int shortN = notCounted.Count - overMax;
         if (shortN > 0 && lim.HasHourLimit)
             rep.Warnings.Add((shortN == 1 ? $"1 pausa più corta di {minOff} minuti: conta" : $"{shortN} pause più corte di {minOff} minuti: contano") + $" come attività ({TimeReport.Hm(notCounted.Where(p => p.Minutes < minOff).Sum(p => p.Minutes))} in tutto).");

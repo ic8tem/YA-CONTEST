@@ -375,7 +375,7 @@ public sealed partial class MainWindow : Window
             Item("Prepara il Cabrillo per l'invio…", ShowCabrillo),
             Item("Quale categoria?…", ShowCategoryReport),
             Sub("Importa",
-                Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
+                Item("Log Cabrillo, ADIF o EDI…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
             Item("Invia i QSO a LoTW e QRZ…", ShowSendLog),

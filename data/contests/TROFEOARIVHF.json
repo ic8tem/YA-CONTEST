@@ -242,7 +242,8 @@
     "band": "2M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore dal primo QSO, in non più di due periodi separati da una pausa di almeno 2 ore; contano solo i QSO nelle 6 ore. Non si può partecipare ad altra categoria sulla stessa banda. Si invia il log completo con PSect=59."
+    "notes": "Al massimo 6 ore dal primo QSO, in non più di due periodi separati da una pausa di almeno 2 ore; contano solo i QSO nelle 6 ore. Non si può partecipare ad altra categoria sulla stessa banda. Si invia il log completo con PSect=59.",
+    "countFirstHours": "band"
    },
    {
     "id": "QRP",
@@ -279,7 +280,8 @@
     "band": "432",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Come la categoria 59: 6 ore in al massimo due periodi con pausa di almeno 2 ore; PSect=60."
+    "notes": "Come la categoria 59: 6 ore in al massimo due periodi con pausa di almeno 2 ore; PSect=60.",
+    "countFirstHours": "band"
    },
    {
     "id": "L7",

@@ -248,7 +248,8 @@
     "band": "2M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 121,
-    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale."
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale.",
+    "countFirstHours": "band"
    },
    {
     "id": "6H 432",
@@ -257,7 +258,8 @@
     "band": "432",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 121,
-    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale."
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore. Esclusa dalla classifica generale.",
+    "countFirstHours": "band"
    }
   ],
   "submission": {
@@ -265,6 +267,7 @@
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
    "deadlineDays": 3,
    "deadlineTimeUtc": "23:59",
+   "fileName": "{call}.EDI",
    "format": "edi",
    "notes": "Robot UKV HRS (www.hrvhf.net → Contest → Upload EDI), un EDI per banda (NOMINATIVO.EDI, max 80 KB), entro il primo mercoledì dopo il contest alle 23:59 UTC; controllare sul robot PSect (categoria) e PBand prima di confermare. In via eccezionale EDI per e-mail all'amministratore del robot."
   },

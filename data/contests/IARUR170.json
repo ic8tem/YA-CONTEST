@@ -73,7 +73,8 @@
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
     "notes": "Solo CW/SSB. Qualsiasi numero di operatori. Regola delle 6 ore: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore (la prima pausa di 2 ore o più tra due QSO segna la separazione). Inviare il log completo: il robot estrae le 6 ore.",
-    "band": "4M"
+    "band": "4M",
+    "countFirstHours": "band"
    }
   ],
   "submission": {

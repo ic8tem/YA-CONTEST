@@ -115,7 +115,8 @@
     "mode": "CW",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 121,
-    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore."
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore.",
+    "countFirstHours": "band"
    }
   ],
   "submission": {

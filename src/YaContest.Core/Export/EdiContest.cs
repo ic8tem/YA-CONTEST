@@ -21,6 +21,8 @@ public sealed class EdiContest
     /// <summary>Sezioni scelte a mano banda per banda.</summary>
     public IReadOnlyDictionary<string, string> BandSections { get; init; } = new Dictionary<string, string>();
     public IReadOnlyDictionary<string, BandStation> Stations { get; init; } = new Dictionary<string, BandStation>();
+    /// <summary>Operatori scelti per una banda al posto dell'elenco della stazione.</summary>
+    public IReadOnlyDictionary<string, string> BandOperators { get; init; } = new Dictionary<string, string>();
     public DateTime? StartOverrideUtc { get; init; }
 
     public EdiContest(ScoringEngine engine, StationInfo me, IReadOnlyList<Qso> log) { _engine = engine; Def = engine.Def; _me = me; _log = log; }
@@ -28,17 +30,17 @@ public sealed class EdiContest
     public IReadOnlyList<string> Bands => _log.Select(EdiWriter.BandOf).Where(b => b.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).ToList();
     List<Qso> On(string band) => _log.Where(q => EdiWriter.BandOf(q).Equals(band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ToList();
 
+    public DateTime FirstOn(string band) => On(band).FirstOrDefault()?.TimeUtc ?? default;
+
+    string ListedOn(string band) => BandOperators.FirstOrDefault(k => k.Key.Equals(band, StringComparison.OrdinalIgnoreCase)).Value is { Length: > 0 } o ? o : _me.Operators;
+
+    /// <summary>Operatori scritti nel file di una banda e chi ha fatto i QSO.</summary>
+    public EdiOperators OperatorsOf(string band) => EdiOperators.Compare(ListedOn(band), _me.Call, On(band));
+
     // ---------------------------------------------------------------- sezione
 
     /// <summary>Sezione di una banda: quella scelta per la banda, quella del contest se ci sta, o la corrispondente (proposta).</summary>
-    public (CategoryRule? Rule, string Code, bool Proposed) SectionOf(string band)
-    {
-        if (BandSections.FirstOrDefault(k => k.Key.Equals(band, StringComparison.OrdinalIgnoreCase)).Value is { Length: > 0 } s && EdiSections.Find(Def, s) is { } own) return (own, EdiSections.Code(own, band), false);
-        var chosen = Section.Length > 0 ? EdiSections.Find(Def, Section) : RulesChecker.MatchCategory(Def, Category);
-        if (chosen == null) return (null, Section.Length > 0 ? Section : Category.Contains("MULTI", StringComparison.OrdinalIgnoreCase) ? "MULTI" : "SINGLE", false);
-        var c = EdiSections.Suggest(Def, chosen, band) ?? chosen;
-        return (c, EdiSections.Code(c, band), c != chosen);
-    }
+    public (CategoryRule? Rule, string Code, bool Proposed) SectionOf(string band) => EdiSections.Of(Def, Section, Category, BandSections, band);
 
     bool Multi(CategoryRule? c) => c?.Operator is { Length: > 0 } op ? op.Contains("MULTI", StringComparison.OrdinalIgnoreCase) : Category.Contains("MULTI", StringComparison.OrdinalIgnoreCase);
 
@@ -68,6 +70,13 @@ public sealed class EdiContest
     static readonly Claim Plain = new(null, 0, 0, 0, null, "");
 
     public Claim ClaimOf(string band)
+    {
+        var c = Claimed(band);
+        if (_engine.Hours?.HoursOn(band) is not double max || _engine.Late(_log).Count(q => EdiWriter.BandOf(q).Equals(band, StringComparison.OrdinalIgnoreCase)) is not (> 0 and var n)) return c;
+        return c with { Note = $"{(n == 1 ? "1 QSO fatto" : $"{n} QSO fatti")} dopo le {max:0.#} ore di gara: {(n == 1 ? "resta" : "restano")} nel file con 0 punti, il punteggio dichiarato è quello delle {max:0.#} ore. {c.Note}".TrimEnd() };
+    }
+
+    Claim Claimed(string band)
     {
         if (Def.Mults.Count == 0 && Def.Score is "sumPoints" or "pointsTimesMults" && Def.PowerScoreFactor.Count == 0 && Def.MultOffset == 0) return Plain;
         var bands = Bands; var mine = On(band);
@@ -100,7 +109,7 @@ public sealed class EdiContest
         var o = new EdiOptions
         {
             TName = Def.Name, StartDate = mine.FirstOrDefault()?.TimeUtc, EndDate = mine.LastOrDefault()?.TimeUtc, PSect = code,
-            PClub = _me.Club, RName = _me.Name, RCall = _me.Call, RAdr1 = _me.Address,
+            PClub = _me.Club, RName = _me.Name, RCall = _me.Call, RAdr1 = _me.Address, Operators = ListedOn(band),
             // quello che mando oltre a rapporto, numero e locatore (sezione ARI, provincia, QRP)
             PExch = string.Join(" ", _engine.SentExchangeParts(1, Mode.SSB).Where(p => p.Kind is not ("rst" or "serial" or "locator" or "locator4")).Select(p => p.Text)),
             ClaimedScore = claim.Score, WwlBonus = claim.Wwl, ExcBonus = claim.Exc, DxccBonus = claim.Dxcc, NewMults = claim.News,
@@ -158,7 +167,7 @@ public sealed class EdiContest
             StartUtc = p?.Start, EndUtc = p?.End, ExpectedScore = claim.Score, ScoreNote = claim.Note,
             SectionOfOtherBand = covers.Count > 0 && !covers.Contains(band, StringComparer.OrdinalIgnoreCase),
             SectionProposed = proposed && Section.Length > 0, SectionMaxPowerW = rule?.PowerMaxW, MultiOp = Multi(rule),
-            StationMissing = st == null && Bands.Count > 1,
+            Operators = OperatorsOf(band), StationMissing = st == null && Bands.Count > 1,
         };
     }
 

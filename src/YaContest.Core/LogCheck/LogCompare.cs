@@ -45,7 +45,7 @@ public static class LogCompare
             LogFolder.FillFromSent(l, def, cty);
             foreach (var q in l.Qsos) q.Call = q.Call.Trim().ToUpperInvariant();
             l.Qsos.Sort((a, b) => a.TimeUtc.CompareTo(b.TimeUtc));
-            var eng = new ScoringEngine(def, l.Me, cty) { BestClockHours = RulesChecker.BestClockHours(def, l.Category) }; var sc = eng.Score(l.Qsos, l.Qtcs);
+            var eng = new ScoringEngine(def, l.Me, cty) { BestClockHours = RulesChecker.BestClockHours(def, l.Category), Hours = CountedHours.For(def, l.Category) }; var sc = eng.Score(l.Qsos, l.Qtcs);
             // edizioni diverse: si tolgono i giorni interi, così sabato resta sotto sabato
             var days = Math.Round((l.Qsos[0].TimeUtc - first).TotalDays); var shift = Math.Abs(days) < 5 ? TimeSpan.Zero : TimeSpan.FromDays(-days);
             var c = new ComparedLog { Name = years ? $"{l.Call} {l.Qsos[0].TimeUtc:yyyy}" : l.Call, Log = l, Score = sc, Shift = shift, Qsos = l.Qsos.Where(q => !q.IsDupe && !q.XQso).ToList() };

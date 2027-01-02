@@ -109,6 +109,8 @@ public static class ContestRounds
     /// </summary>
     public static List<(TimeLimits Limits, DateTime? Start, IReadOnlyList<Qso> Qsos)> Split(ContestDefinition def, string category, IReadOnlyList<Qso> log, DateTime? startOverrideUtc = null)
     {
+        // ore che valgono su una banda sola (Trofeo ARI 59): i QSO delle altre non c'entrano
+        if (TimeLimits.For(def, category) is { CountFirst: true, Bands: { Count: > 0 } on } && log.Where(q => on.Contains(q.Band, StringComparer.OrdinalIgnoreCase)).ToList() is { Count: > 0 } mine) log = mine;
         var played = startOverrideUtc == null ? Played(def, log) : new();
         if (played.Count == 0) return new() { (TimeLimits.For(def, category), startOverrideUtc, log) };
         var stray = log.Except(played.SelectMany(p => p.Qsos)).ToList();

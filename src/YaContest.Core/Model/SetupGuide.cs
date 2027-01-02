@@ -6,7 +6,7 @@ using YaContest.Core.Geo;
 
 namespace YaContest.Core.Model;
 
-public enum GuideStep { Language, Station, Radio, Transmit, Audio, Macros, Network, RotorAmp, Databases, Backup, Updates, Summary }
+public enum GuideStep { Language, Station, Bands, Radio, Transmit, Audio, Macros, Alerts, Vhf, Network, RotorAmp, Databases, Backup, Updates, Options, Summary }
 
 /// <summary>A posto / da controllare / non usato.</summary>
 public enum GuideState { Ok, Check, Unused }
@@ -24,6 +24,12 @@ public sealed class SetupGuideProgress
     public List<string> Skipped { get; set; } = new();
     /// <summary>Passi provati e riusciti (audio: il segnale c'è).</summary>
     public List<string> Proved { get; set; } = new();
+    /// <summary>Ultime novità già proposte (<see cref="SetupGuide.NewsVersion"/>); 0 = mai: chi viene da una versione di prima.</summary>
+    public int News { get; set; }
+    /// <summary>Passo da cui riprendere la guida breve delle novità.</summary>
+    public string NewsStep { get; set; } = "";
+    /// <summary>Dopo un aggiornamento la guida breve si apre da sola, una volta.</summary>
+    public bool NewsOn { get; set; } = true;
 
     public bool IsNotUsed(GuideStep s) => NotUsed.Contains(s.ToString());
     public bool IsSkipped(GuideStep s) => Skipped.Contains(s.ToString());
@@ -33,13 +39,18 @@ public sealed class SetupGuideProgress
     public void SetProved(GuideStep s, bool on) => Set(Proved, s, on);
     static void Set(List<string> l, GuideStep s, bool on) { l.Remove(s.ToString()); if (on) l.Add(s.ToString()); }
 
-    public GuideStep Current => Enum.TryParse<GuideStep>(Step, out var s) && Enum.IsDefined(s) ? s : GuideStep.Language;
+    public GuideStep Current => Parse(Step);
+    public GuideStep CurrentNews => Parse(NewsStep);
+    static GuideStep Parse(string t) => Enum.TryParse<GuideStep>(t, out var s) && Enum.IsDefined(s) ? s : GuideStep.Language;
 
     /// <summary>«Finisci dopo» (o finestra chiusa): si ricorda il passo; la ripropone all'avvio solo se era già da finire.</summary>
     public void Later(GuideStep at) => Step = at.ToString();
 
     /// <summary>Finita, oppure «Non mostrarla più»: non torna da sola; dal menu Aiuto ricomincia dal primo passo.</summary>
-    public void Done() { Pending = false; Step = ""; Skipped.Clear(); }
+    public void Done() { Pending = false; Step = ""; Skipped.Clear(); NewsSeen(); }
+
+    /// <summary>Le novità sono state proposte: la guida breve non si apre più da sola, resta nel menu Aiuto.</summary>
+    public void NewsSeen() => News = SetupGuide.NewsVersion;
 }
 
 /// <summary>Quello che la guida guarda: lo riempie la finestra dalle impostazioni e dai collegamenti già aperti. Niente password.</summary>
@@ -93,6 +104,15 @@ public sealed record SetupFacts
     public string BackupFolder { get; init; } = "";
     public bool? BackupFolderExists { get; init; }          // null = non ancora guardato
     public string LogFolder { get; init; } = "";
+    // bande della postazione, contest VHF e voci sì/no (GuideOptions.cs)
+    public List<string>? Bands { get; init; }               // null = mai scelte
+    public bool BandsHidden { get; init; } = true;          // le altre si nascondono
+    public bool VhfContest { get; init; }                   // il contest aperto è da 50 MHz in su
+    public bool VhfNeeded => VhfContest || Bands == null || Bands.Any(StationBands.IsVhf);
+    public int Rotors { get; init; }
+    public bool VoiceMarks { get; init; }                   // segni delle voci SSB sullo spettro
+    /// <summary>La voce con questo nome in Settings è accesa?</summary>
+    public Func<string, bool> On { get; init; } = _ => false;
     // aggiornamenti
     public bool UpdateCheck { get; init; } = true;
     public bool UpdateAuto { get; init; } = true;
@@ -109,22 +129,23 @@ public static class SetupGuide
     {
         GuideStep.Language => "Lingua",
         GuideStep.Station => "Stazione",
+        GuideStep.Bands => "Bande di questa postazione",
         GuideStep.Radio => "Radio",
         GuideStep.Transmit => "Trasmissione",
         GuideStep.Audio => "Audio",
         GuideStep.Macros => "Messaggi F1–F6",
+        GuideStep.Alerts => "Avvisi in gara",
+        GuideStep.Vhf => "Contest VHF",
         GuideStep.Network => "Cluster e rete",
         GuideStep.RotorAmp => "Rotore e amplificatore",
         GuideStep.Databases => "Banche dati e ora",
         GuideStep.Backup => "Copia di sicurezza",
         GuideStep.Updates => "Aggiornamenti",
+        GuideStep.Options => "Funzioni facoltative",
         _ => "Riepilogo",
     };
 
     public static string StateName(GuideState s) => s switch { GuideState.Ok => "a posto", GuideState.Check => "da controllare", _ => "non usato" };
-
-    public static GuideStep Next(GuideStep s) => s >= GuideStep.Summary ? GuideStep.Summary : s + 1;
-    public static GuideStep Back(GuideStep s) => s <= GuideStep.Language ? GuideStep.Language : s - 1;
 
     // ------------------------------------------------------------------ quando si mostra
     /// <summary>
@@ -134,13 +155,20 @@ public static class SetupGuide
     public static SetupGuideProgress OnLoad(SetupGuideProgress? saved, bool settingsFileExisted)
     {
         var p = saved ?? new SetupGuideProgress();
-        if (!settingsFileExisted) p.Pending = true;
+        if (!settingsFileExisted) { p.Pending = true; p.NewsSeen(); }   // la guida intera ha già tutto
         return p;
     }
 
     /// <summary>All'avvio si apre da sola? Se no per il log o per il contest, resta da fare e si ripropone la volta dopo.</summary>
     public static bool ShowAtStart(SetupGuideProgress p, bool enabled, bool openedWithFile, bool contestRunning) =>
         enabled && p.Pending && !openedWithFile && !contestRunning;
+
+    /// <summary>Le novità da proporre a chi aggiorna: si alza di uno quando una versione porta voci nuove nella guida breve.</summary>
+    public const int NewsVersion = 1;
+
+    /// <summary>La guida breve con le sole novità: una volta per chi aggiorna; con un log o in gara aspetta l'avvio dopo.</summary>
+    public static bool ShowNews(SetupGuideProgress p, bool openedWithFile, bool contestRunning) =>
+        p.NewsOn && !p.Pending && p.News < NewsVersion && !openedWithFile && !contestRunning;
 
     /// <summary>Il programma è stato aperto con un file (un log): le opzioni cominciano con «-».</summary>
     public static bool OpenedWithFile(IEnumerable<string> args) => args.Any(a => a.Length > 0 && a[0] != '-');
@@ -156,6 +184,8 @@ public static class SetupGuide
         {
             GuideStep.Language => Ok(f.LanguageChanged ? $"{f.LanguageName}: vale dal prossimo avvio del programma." : $"{f.LanguageName}."),
             GuideStep.Station => Station(f),
+            GuideStep.Bands => GuideOptions.BandState(f),
+            GuideStep.Alerts or GuideStep.Vhf or GuideStep.Options => GuideOptions.State(step, f),
             GuideStep.Radio => Radio(f),
             GuideStep.Transmit => Transmit(f),
             GuideStep.Audio => Audio(f, p),
@@ -181,8 +211,8 @@ public static class SetupGuide
     };
 
     /// <summary>Quello che resta da sistemare, in ordine, per il riepilogo.</summary>
-    public static List<(GuideStep Step, GuideResult Result)> Remaining(SetupFacts f, SetupGuideProgress p) =>
-        Steps.Where(s => s != GuideStep.Summary).Select(s => (s, Evaluate(s, f, p))).Where(x => x.Item2.State == GuideState.Check).ToList();
+    public static List<(GuideStep Step, GuideResult Result)> Remaining(SetupFacts f, SetupGuideProgress p, IReadOnlyList<GuideStep>? pages = null) =>
+        (pages ?? Steps).Where(s => s != GuideStep.Summary).Select(s => (s, Evaluate(s, f, p))).Where(x => x.Item2.State == GuideState.Check).ToList();
 
     static GuideResult Ok(string t) => new(GuideState.Ok, t);
     static GuideResult Check(string t) => new(GuideState.Check, t);

@@ -86,17 +86,17 @@ public sealed partial class AppServices
 
     /// <summary>
     /// Prova di un rotore: gira di 10° da dov'è, in senso orario, o antiorario se da quella parte c'è il fine corsa o un settore
-    /// vietato. Solo da un clic dell'operatore. Restituisce la frase da mostrare.
+    /// vietato. Solo da un clic dell'operatore. Restituisce la frase da mostrare, e se gira.
     /// </summary>
-    public string RotorTest(RotorUnit u)
+    public (string Text, bool Turns) RotorTest(RotorUnit u)
     {
-        if (Transmitting || RadioOnAir) return "In trasmissione: la prova si fa in ricezione";
-        if (u.Moving) return $"Rotore {u.Name}: sta già girando, aspetta o premi STOP";
+        if (Transmitting || RadioOnAir) return ("In trasmissione: la prova si fa in ricezione", false);
+        if (u.Moving) return ($"Rotore {u.Name}: sta già girando, aspetta o premi STOP", false);
         MoonByHand(); RotorHand();
         var (dir, why) = u.TestTurn();
         RotorsChanged?.Invoke();
-        return dir != 0 ? $"Rotore {u.Name}: gira di 10° in senso {(dir > 0 ? "orario" : "antiorario")}, verso {u.Target ?? u.Azimuth:0}°. STOP lo ferma"
+        return (dir != 0 ? $"Rotore {u.Name}: gira di 10° in senso {(dir > 0 ? "orario" : "antiorario")}, verso {u.Target ?? u.Azimuth:0}°. STOP lo ferma"
             : u.Azimuth == null || !u.Rotator.CanReadPosition ? $"Rotore {u.Name}: non dice dov'è, la prova non si può fare"
-            : why == RotorRefusal.ForbiddenSector ? $"Rotore {u.Name}: da tutte e due le parti c'è un settore vietato" : $"Rotore {u.Name}: da tutte e due le parti la corsa è finita";
+            : why == RotorRefusal.ForbiddenSector ? $"Rotore {u.Name}: da tutte e due le parti c'è un settore vietato" : $"Rotore {u.Name}: da tutte e due le parti la corsa è finita", dir != 0);
     }
 }

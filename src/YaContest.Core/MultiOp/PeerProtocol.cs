@@ -23,6 +23,8 @@ public sealed class StationStatus
     public bool? Run { get; set; }
     /// <summary>Bande che la postazione può usare; null = versione vecchia, o non le ha scelte.</summary>
     public List<string>? Bands { get; set; }
+    /// <summary>Stazione con cui è in QSO adesso (<see cref="QsoTrack"/>): il CQ automatico degli altri sulla stessa banda aspetta. Vuoto = nessuna.</summary>
+    public string QsoCall { get; set; } = "";
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 

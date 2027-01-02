@@ -219,10 +219,10 @@ public class SetupGuideTests : IDisposable
     [Fact]
     public void AvantiEIndietroSiFermanoAiBordi()
     {
-        Assert.Equal(12, SetupGuide.Steps.Count);
-        Assert.Equal(GuideStep.Language, SetupGuide.Back(GuideStep.Language));
-        Assert.Equal(GuideStep.Summary, SetupGuide.Next(GuideStep.Summary));
-        Assert.Equal(GuideStep.Station, SetupGuide.Next(GuideStep.Language));
+        Assert.Equal(16, SetupGuide.Steps.Count);
+        Assert.Equal(GuideStep.Language, GuideOptions.Move(GuideStep.Language, -1, SetupGuide.Steps));
+        Assert.Equal(GuideStep.Summary, GuideOptions.Move(GuideStep.Summary, 1, SetupGuide.Steps));
+        Assert.Equal(GuideStep.Station, GuideOptions.Move(GuideStep.Language, 1, SetupGuide.Steps));
         Assert.All(SetupGuide.Steps, s => Assert.NotEmpty(SetupGuide.Title(s)));
     }
 }

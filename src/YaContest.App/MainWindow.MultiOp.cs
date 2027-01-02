@@ -137,10 +137,14 @@ public partial class MainWindow
         "Mentre la rete era caduta questi progressivi sono stati mandati da più postazioni. Nel log restano così: i corrispondenti hanno copiato quelli.\n\n"
         + string.Join("\n", list.Take(30)) + (list.Count > 30 ? $"\n… e altri {list.Count - 30}" : "")).ShowDialog(this);
 
-    /// <summary>Un operatore, due PC: l'altra radio deve mandare un messaggio di QSO, il CQ di questa si ferma (anche quello automatico).</summary>
-    public void CqPreempted(string other)
+    /// <summary>
+    /// L'altra radio deve mandare un messaggio di QSO: il CQ di questa si ferma. Con più operatori quello automatico resta acceso, aspetta la
+    /// fine del QSO e riprende da solo; con un operatore solo (<paramref name="one"/>) riprende quando vuole lui.
+    /// </summary>
+    public void CqPreempted(string other, bool one)
     {
+        if (!one && CqLoopOn) { Toast($"CQ fermato: {other} è in QSO. Riprende da solo quando ha finito"); return; }
         StopCqLoop();
-        Toast($"CQ fermato: l'altra radio ({other}) manda il messaggio di un QSO. F1 per riprendere");
+        Toast(!one ? $"CQ fermato: {other} manda il messaggio di un QSO. F1 per riprendere" : $"CQ fermato: l'altra radio ({other}) manda il messaggio di un QSO. F1 per riprendere");
     }
 }

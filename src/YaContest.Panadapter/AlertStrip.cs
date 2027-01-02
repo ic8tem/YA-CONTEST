@@ -1,6 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Striscia gialla con gli avvisi del modulo VHF, uguale nei due programmi: sked vicini (Vai, Aspetta, chiudi), messaggi scritti a me
-// nella chat ON4KST (Rispondi), chat caduta, sked troppo vicini o andati a vuoto (preparano il messaggio). Resta finché non si risponde, non toglie la tastiera e non copre niente (il resto si
+// nella chat ON4KST (Rispondi), chat caduta, sked troppo vicini o andati a vuoto, riflesso di un aereo in arrivo (preparano il messaggio). Resta finché non si risponde, non toglie la tastiera e non copre niente (il resto si
 // sposta). Dalla tastiera, sulla prima riga: Alt+O (Vai / Rispondi), Alt+P (Aspetta), Alt+X (chiudi).
 using Avalonia;
 using Avalonia.Controls;
@@ -60,6 +60,7 @@ public sealed class AlertStrip : Border
         if (a.Retry) B("Riprova…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio per riprovare: lo rileggi e lo mandi tu");
         if (a.Kind == VhfLinkAlert.Clash) B(first ? "Sposta " + a.Call + "… (Alt+O)" : "Sposta " + a.Call + "…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio per spostare lo sked: lo rileggi e lo mandi tu");
         if (a.Kind == VhfLinkAlert.Message) B(first ? "Rispondi (Alt+O)" : "Rispondi", () => Reply?.Invoke(a), "Apre la risposta nel modulo VHF, senza mandarla");
+        if (a.Kind == VhfLinkAlert.Plane) B(first ? "Scrivi in chat… (Alt+O)" : "Scrivi in chat…", () => Reply?.Invoke(a), "Prepara nella chat il messaggio con l'ora e l'aereo: lo rileggi e lo mandi tu. L'antenna e la radio non si muovono");
         B(first ? "✕ (Alt+X)" : "✕", () => Closed?.Invoke(a), a.Kind == VhfLinkAlert.Sked ? "Chiude questo avviso: quello all'ora dello sked arriva lo stesso" : "Chiude l'avviso");
         var t = new TextBlock { Foreground = Brushes.Black, FontSize = 13, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
         // un messaggio si apre anche con un clic sulla riga

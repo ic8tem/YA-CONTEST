@@ -69,7 +69,7 @@ public static class CabrilloCheck
         // ---------------------------------------------------------------- periodo di gara
         if (period is { } p)
         {
-            var outside = rows.Where(q => q.TimeUtc < p.Start || q.TimeUtc >= p.End).ToList();
+            var outside = rows.Where(q => (q.TimeUtc < p.Start || q.TimeUtc >= p.End) && ContestRounds.For(engine.Def, q) == null).ToList();   // le altre bande hanno la loro tornata
             if (outside.Count * 2 > rows.Count) Head(EdiSeverity.Warning, $"{outside.Count} QSO su {rows.Count} sono fuori dal periodo {p.Start:dd/MM/yyyy HH:mm}–{p.End:dd/MM HH:mm} UTC: controlla le date e l'inizio del contest (Ore di attività e pause).");
             else foreach (var q in outside) Row(EdiSeverity.Warning, q, $"Fuori dal periodo di gara ({p.Start:dd/MM HH:mm}–{p.End:dd/MM HH:mm} UTC)", "time");
         }

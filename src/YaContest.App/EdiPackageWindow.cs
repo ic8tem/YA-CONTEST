@@ -4,6 +4,7 @@
 // segnalazione seleziona il QSO nel log; la finestra resta aperta mentre si corregge e «Ricontrolla» riscrive tutto.
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -16,14 +17,14 @@ public sealed class EdiPackageWindow : Window
     readonly MainWindow _w;
     readonly AppServices _svc;
     string _dir;
-    readonly TextBox _dirBox = new() { IsReadOnly = true, MinWidth = 420 };
+    readonly TextBox _dirBox = new() { IsReadOnly = true };
     readonly TextBlock _status = Ui.Text("", 12), _errors = Ui.Text("", 12);
     readonly SubmissionPanel _send;
     readonly StackPanel _sectionBar = new() { Orientation = Orientation.Horizontal, Spacing = 10, IsVisible = false };
     readonly TextBlock _sectionText = Ui.Text("", 12, true);
     readonly StackPanel _ops = new() { Spacing = 4 };
     readonly Grid _summary = new() { Margin = new Thickness(0, 4) };
-    readonly ListBox _list = new() { MinHeight = 200 };
+    readonly ListBox _list = new() { MinHeight = 120 };
 
     static readonly IBrush ErrBrush = new SolidColorBrush(Color.Parse("#E5484D"));
 
@@ -31,7 +32,7 @@ public sealed class EdiPackageWindow : Window
     {
         _w = w; _svc = svc; _dir = svc.DefaultEdiFolder(); _send = new SubmissionPanel(this, t => _w.Toast(t));
         _status.TextWrapping = _errors.TextWrapping = TextWrapping.Wrap;
-        Title = "Log EDI per l'invio"; Width = 1040; Height = 740; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Title = "Log EDI per l'invio"; Width = 1040; Height = 740; MinWidth = 800; MinHeight = 460; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
 
         var change = new Button { Content = "Cambia cartella…" };
@@ -40,8 +41,9 @@ public sealed class EdiPackageWindow : Window
             var f = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i log EDI (uno per banda)") });
             if (f.FirstOrDefault()?.TryGetLocalPath() is { } d) { _dir = d; Rebuild(); }
         };
-        var top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        top.Children.Add(Ui.Text("Cartella:", 12, true)); top.Children.Add(_dirBox); top.Children.Add(change);
+        // la casella prende il posto che resta: con un percorso lungo il pulsante non deve uscire dalla finestra
+        var top = new DockPanel(); var lab = Ui.Text("Cartella:", 12, true); lab.VerticalAlignment = VerticalAlignment.Center; lab.Margin = new Thickness(0, 0, 8, 0); change.Margin = new Thickness(8, 0, 0, 0);
+        DockPanel.SetDock(lab, Dock.Left); DockPanel.SetDock(change, Dock.Right); top.Children.Add(lab); top.Children.Add(change); top.Children.Add(_dirBox);
 
         var header = new Button { Content = "Dati e categoria di questo contest…" };
         header.Click += (_, _) => _w.OpenContestHeader(Rebuild);
@@ -67,12 +69,15 @@ public sealed class EdiPackageWindow : Window
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
         btns.Children.Add(hdr2); btns.Children.Add(bands); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
-        var head = new StackPanel { Spacing = 8 };
-        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
-        head.Children.Add(Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true));
+        var head = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 12, 0) };   // posto per la barra di scorrimento
+        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(new ScrollViewer { Content = _summary, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
         var dp = new DockPanel { Margin = new Thickness(16) };
-        DockPanel.SetDock(head, Dock.Top); dp.Children.Add(head);
         DockPanel.SetDock(btns, Dock.Bottom); btns.Margin = new Thickness(0, 8, 0, 0); dp.Children.Add(btns);
+        // finestra bassa: scorre la parte sopra, e alle segnalazioni resta sempre il loro posto
+        var up = new ScrollViewer { Content = head, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        SizeChanged += (_, e) => up.MaxHeight = Math.Max(120, e.NewSize.Height - 280);
+        DockPanel.SetDock(up, Dock.Top); dp.Children.Add(up);
+        var found = Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true); found.Margin = new Thickness(0, 8, 0, 4); DockPanel.SetDock(found, Dock.Top); dp.Children.Add(found);
         dp.Children.Add(_list);
         Content = dp;
         Opened += (_, _) => Rebuild();

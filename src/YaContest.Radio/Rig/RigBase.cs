@@ -21,6 +21,7 @@ public abstract class RigBase : DeviceWorker, IRig
     public bool Ptt => _s.Ptt;
     public bool RadioTx => _s.RadioTx;
     public double ListenKHz => _s.ListenKHz;
+    public bool MainDoubt => _s.MainDoubt;
     public int FilterHz => _s.FilterHz;
     /// <summary>Leggere ogni tanto se la radio trasmette (<see cref="RadioTx"/>).</summary>
     public bool ReadTx { get; set; }
@@ -42,6 +43,7 @@ public abstract class RigBase : DeviceWorker, IRig
         public bool Ptt { get; init; }
         public bool RadioTx { get; init; }
         public double ListenKHz { get; init; }
+        public bool MainDoubt { get; init; }
         public int FilterHz { get; init; }
     }
 
@@ -51,7 +53,7 @@ public abstract class RigBase : DeviceWorker, IRig
     protected void Publish(RigSnapshot n)
     {
         var old = _s; _s = n;
-        if (Math.Abs(old.FreqKHz - n.FreqKHz) > 1e-6 || old.TxFreqKHz != n.TxFreqKHz || old.Split != n.Split || old.RitHz != n.RitHz || old.ListenKHz != n.ListenKHz)
+        if (Math.Abs(old.FreqKHz - n.FreqKHz) > 1e-6 || old.TxFreqKHz != n.TxFreqKHz || old.Split != n.Split || old.RitHz != n.RitHz || old.ListenKHz != n.ListenKHz || old.MainDoubt != n.MainDoubt && n.ListenKHz > 0)
             try { FrequencyChanged?.Invoke(this); } catch { }
         if (old.Mode != n.Mode || old.RawMode != n.RawMode)
             try { ModeChanged?.Invoke(this); } catch { }
@@ -87,6 +89,7 @@ public abstract class RigBase : DeviceWorker, IRig
     }
 
     public virtual Task<bool> SwapMainSubAsync() => Task.FromResult(false);
+    public virtual Task<MainCheck> CheckMainAsync() => Task.FromResult(MainCheck.Same);
 
     public Task ConnectAsync(CancellationToken ct = default) => StartWorkerAsync(ct);
     public Task DisconnectAsync() => Task.Run(StopWorker);

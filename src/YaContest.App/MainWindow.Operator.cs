@@ -528,8 +528,23 @@ public sealed partial class MainWindow
     /// </summary>
     void WithSerial(Action then)
     {
+        if (Services is { MainDoubt: true } sv) { _ = MainFirst(sv, then); return; }
         if (_session is not { } s || HasReservation(CurrentBand)) { then(); return; }
         NetSerial(nr => { if (Services?.SharedSerials == true && SendsSerial) Reserve(nr ?? s.NextSerial(CurrentBand), CurrentBand); then(); });
+    }
+
+    bool _mainWait;
+
+    /// <summary>IC-9700: prima di dare un numero, trasmettere o registrare si accerta la banda del MAIN. Se non è quella del log ci si ferma e lo si dice: numero e doppio sono cambiati.</summary>
+    async Task MainFirst(AppServices sv, Action then)
+    {
+        if (_mainWait) return;   // Invio premuto due volte
+        var (s, call) = (_session, EntryCall);
+        string? why;
+        _mainWait = true;
+        try { why = await sv.MainProblemAsync(); } finally { _mainWait = false; }
+        if (why != null) { Toast("Niente messaggio e niente QSO nel log: " + why); return; }
+        if (_session == s && EntryCall == call) WithSerial(then);
     }
 
     bool SendsSerial => _session?.Def.Sent.Values.Any(l => l.Contains("serial")) == true;

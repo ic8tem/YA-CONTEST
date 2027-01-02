@@ -114,6 +114,9 @@ public static class StationBands
         return l.Count > 0 ? l : AllNames.ToList();
     }
 
+    /// <summary>Le bande che nella tabella si lavorano con un transverter: la postazione ce le ha.</summary>
+    public static IEnumerable<string> FromTable(IEnumerable<BandRow>? rows) => rows?.Where(r => r.Xvtr).Select(r => r.Band) ?? Array.Empty<string>();
+
     // ------------------------------------------------------------------ cosa si vede
     /// <summary>Banda fuori dalla scelta di questo PC (mai, se la scelta non è fatta).</summary>
     public static bool IsHidden(string band, List<string>? chosen) =>

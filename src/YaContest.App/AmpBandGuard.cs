@@ -44,6 +44,7 @@ public sealed class AmpBandGuard
     readonly Action<string> _toast;
     volatile bool _tx;
     bool _stbyByUs;
+    double _held;   // banda cambiata in trasmissione con la radio ferma sulla stessa IF: nessuno la ridice, si riprende alla fine
     string _pendingBand = "", _lastWarned = "", _lastContestWarned = "";
     readonly object _lock = new();
 
@@ -59,9 +60,15 @@ public sealed class AmpBandGuard
 
     static string Norm(string b) => b.Trim().ToLowerInvariant().Replace(" ", "").TrimEnd('m');
 
+    /// <summary>Lo STBY per questa banda è dovuto ma l'amplificatore non l'ha ancora confermato.</summary>
+    public bool StandbyPending(double khz) =>
+        _s.Action == "stby" && _a.Operate == true && Band.FromKHz(khz) is { } b && AmpBandPolicy.Evaluate(_s.AmpType, b.Name, _s.Excluded) != AmpBandVerdict.Allowed;
+
     /// <summary>Nuova frequenza della radio (thread del CAT).</summary>
-    public void OnFrequency(double khz)
+    /// <param name="silent">La banda vera è cambiata ma la radio no (transverter con la stessa IF): se si sta trasmettendo la si riprende a fine trasmissione.</param>
+    public void OnFrequency(double khz, bool silent = false)
     {
+        _held = silent && Transmitting ? khz : 0;
         var band = Band.FromKHz(khz)?.Name ?? "";
         var v = AmpBandPolicy.Evaluate(_s.AmpType, band, _s.Excluded);
         if (v != AmpBandVerdict.Allowed)
@@ -97,7 +104,13 @@ public sealed class AmpBandGuard
     }
 
     /// <summary>Nuovo stato dall'amplificatore: OPER si rimette solo quando la banda giusta è confermata.</summary>
-    public void OnStateChanged() => TryRestore();
+    public void OnStateChanged() { Held(); TryRestore(); }
+
+    void Held()
+    {
+        var k = _held;
+        if (k > 0 && !Transmitting) OnFrequency(k);
+    }
 
     void TryRestore()
     {
@@ -142,6 +155,6 @@ public sealed class AmpBandGuard
     {
         _tx = tx;
         _a.SetTransmitting(tx);
-        if (!tx) TryRestore();
+        if (!tx) { Held(); TryRestore(); }
     }
 }

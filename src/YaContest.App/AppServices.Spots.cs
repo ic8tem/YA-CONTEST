@@ -453,12 +453,15 @@ public sealed partial class AppServices
     /// Split e RIT spenti, poi frequenza e, se serve, modo insieme: doppio, moltiplicatore e rapporto (599/59) si calcolano già nel modo nuovo. Alla radio va
     /// prima la frequenza: da lì dipende la banda laterale.
     /// </summary>
-    void TuneSpot(double khz, Mode? mode)
+    /// <returns>Falso: la radio non ci può andare. Non è cambiato niente, e chi chiama si ferma lì.</returns>
+    bool TuneSpot(double khz, Mode? mode)
     {
+        if (!FreqPossible(khz)) return false;
         SplitRitOff();
         if (mode is { } m) { Remember(_w.FreqKHz); _w.SetRadio(khz, m); }
         SetFrequency(khz, splitDone: true);
         if (mode is { } m2) SetMode(m2);
+        return true;
     }
 
     /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, modo dello spot se è chiaro, nominativo nel campo e S&amp;P, come N1MM.</summary>
@@ -468,15 +471,13 @@ public sealed partial class AppServices
         if (s.IsBeacon)
         {
             // beacon: si va solo ad ascoltare (il nominativo non va nel campo, la trasmissione lì resta bloccata)
-            TuneSpot(s.FreqKHz, SpotRadioMode(s));
-            _w.Toast($"Beacon {s.Call} su {s.FreqKHz:0.00} kHz: in ascolto");
+            if (TuneSpot(s.FreqKHz, SpotRadioMode(s))) _w.Toast($"Beacon {s.Call} su {s.FreqKHz:0.00} kHz: in ascolto");
             return;
         }
         Diagnostics.Trace(LogTopic.Spots, "Band map", $"scelto {s.Call} a {s.FreqKHz:0.0} kHz");
         if (s.IsPresence)
         {   // una voce senza nominativo: si va ad ascoltare, il campo resta com'è
-            TuneSpot(s.FreqKHz, SpotRadioMode(s));
-            _w.SetRunMode(false);
+            if (TuneSpot(s.FreqKHz, SpotRadioMode(s))) _w.SetRunMode(false);
             return;
         }
         if (!s.Call.Equals(_w.EntryCall, StringComparison.OrdinalIgnoreCase) && !_w.MayLeaveQso(s.Call + "@" + Math.Round(s.FreqKHz))) return;
@@ -485,7 +486,7 @@ public sealed partial class AppServices
         // passando in RTTY da un altro modo la radio non è ancora in LSB: conta come ci andrà
         double off = !(s.IsSkimmer && s.Mode == "RTTY") ? 0 : mode == Mode.RTTY ? (ModeOptions().RttyAsAfsk ? _s.RttyMark / 1000.0 : 0) : RttyDialOffsetKHz;
         double dial = Math.Round(s.FreqKHz + off, 2);
-        TuneSpot(dial, mode);
+        if (!TuneSpot(dial, mode)) return;
         _w.SetRunMode(false);
         _w.PutText(s.Call, spot: true);
         OfferSplit(s, dial);

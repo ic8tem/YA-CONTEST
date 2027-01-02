@@ -3,6 +3,9 @@ using YaContest.Core.Model;
 
 namespace YaContest.Radio.Rig;
 
+/// <summary>Com'è andato l'accertamento del MAIN: dov'era creduto, su un'altra banda, o non si può fare adesso (la radio trasmette).</summary>
+public enum MainCheck { Same, Moved, OnAir }
+
 /// <summary>
 /// Una radio controllata dal programma. Tutti i metodi sono asincroni e non bloccano l'interfaccia; gli eventi
 /// arrivano da un thread in sottofondo (l'interfaccia deve passare al proprio thread, es. Dispatcher.UIThread.Post).
@@ -30,6 +33,10 @@ public interface IRig : IDisposable
     double ListenKHz => 0;
     /// <summary>Scambia MAIN e SUB. Falso = non c'era niente da scambiare (il MAIN era già su quella banda).</summary>
     Task<bool> SwapMainSubAsync() => Task.FromResult(false);
+    /// <summary>Due ricevitori: sul pannello è cambiata la banda e non si sa se del MAIN o passando al SUB. Prima di trasmettere e di registrare serve <see cref="CheckMainAsync"/>.</summary>
+    bool MainDoubt => false;
+    /// <summary>Accerta la banda del MAIN (se è già certa basta una lettura; senza i due ricevitori niente). Lancia se la radio non risponde.</summary>
+    Task<MainCheck> CheckMainAsync() => Task.FromResult(MainCheck.Same);
     bool CanSendMorse { get; }
     /// <summary>Larghezza (Hz) del filtro di ricezione letta dalla radio; 0 = la radio non la dà.</summary>
     int FilterHz { get; }

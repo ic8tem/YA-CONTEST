@@ -26,6 +26,7 @@ public sealed partial class AppServices
     /// <summary>Frequenza scritta dall'operatore: si va su un'altra stazione.</summary>
     public void QsyTyped(double khz)
     {
+        if (!FreqPossible(khz)) return;
         SplitRitOff();
         SetFrequency(khz, splitDone: true);
     }

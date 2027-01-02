@@ -724,10 +724,11 @@ public sealed partial class AppServices : IDisposable
 
         if (_rig != null)
         {
+            _bandRead = false;
             if (_rig is YaContest.Radio.DeviceWorker dw) dw.Trace = Diagnostics.Tap(LogTopic.Radio, "CAT");
             void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
             _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
-            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { BandFollow(r.FreqKHz); var real = RigToRf(r.FreqKHz); if (_ampGuard != null) _ampGuard.OnFrequency(real); else _amp?.FollowKHz(real); So2rFrequency(real); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { BandFollow(r.FreqKHz); BandTell.Tell(RigToRf(r.FreqKHz), HasXvtr); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
             _rig.FrequencyChanged += r => Ui(() => ListenChanged(r));
             _rig.ModeChanged += r => Ui(() => RigMode(r));
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
@@ -917,19 +918,25 @@ public sealed partial class AppServices : IDisposable
         SetSplitTx(Math.Round(CwAudioToKHz(audioHz), 2));   // anche qui niente TX nei segmenti dei beacon
     }
 
-    public void SetFrequency(double khz, bool splitDone = false)
+    /// <returns>Falso: la radio non ci può andare (e lo si è detto), non è cambiato niente.</returns>
+    public bool SetFrequency(double khz, bool splitDone = false)
     {
         // radio remota (IP-TRX-CTRL): niente QSY durante la trasmissione (stato «in trasmissione» del programma, Transmitting);
         // il server lo rifiuterebbe comunque e il campo frequenza resterebbe sbagliato
-        if (RemoteActive && QsyBlockedByTx()) return;
+        if (RemoteActive && QsyBlockedByTx()) return false;
         bool cat = _rig != null && _rig.Status == DeviceStatus.Connected;
-        if (!BandGo(khz, cat)) return;
-        if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, SplitTxKHz)) SplitRitOff();
+        if (!FreqPossible(khz)) return false;
+        var splitTx = SplitTxKHz;   // prima di BandGo: dopo, l'oscillatore è quello della banda nuova
+        BandGo(khz);
+        if (!splitDone && YaContest.Core.Contest.SplitHints.BandLeft(_w.FreqKHz, khz, splitTx)) SplitRitOff();
         Remember(_w.FreqKHz);
+        // la radio è già su quella IF: non annuncerà niente, amplificatore e SO2R lo sanno da qui
+        if (cat && BandSetup.Silent(_s.BandRows, _rig!.FreqKHz, khz)) BandTell.Tell(khz, true, silent: true);
         if (cat) _ = Run(() => _rig!.SetFreqAsync(RigToIf(khz)));   // transverter: la radio va sulla IF
         _w.SetRadio(khz, null);
         // col CAT la ricorda FrequencyChanged quando la radio ci è arrivata: se la rifiuta, lo schermo torna indietro e non si ricorda
         if (!cat) { Remember(khz); CatConfirm(); }
+        return true;
     }
 
     public void SetMode(Mode m)
@@ -959,6 +966,7 @@ public sealed partial class AppServices : IDisposable
         var mode = _w.CurrentMode;
         if (!_lastFreqOnBand.TryGetValue(b.Name + "/" + ModeKey(mode), out var f))
             f = DefaultFreq(b, mode);
+        if (!FreqPossible(f)) return;
         SplitRitOff();
         SetFrequency(f, splitDone: true);
     }
@@ -1996,7 +2004,7 @@ public sealed partial class AppServices : IDisposable
                     if (mode != null) _wsjtxMode = mode;
                     if (mode != null) mode = WsjtxModes.Follow(mode.Value, _rig is { Status: DeviceStatus.Connected } rg ? rg.Mode : null, _w.Session?.Def.Modes);
                     // la frequenza la dà la radio se c'è il CAT; il modo segue WSJT-X (la radio vede solo USB/DATA)
-                    var khz = _rig == null && st.DialFrequencyHz > 0 ? st.DialFrequencyHz / 1000.0 : _w.FreqKHz;
+                    var khz = _rig == null && st.DialFrequencyHz > 0 ? WsjtxKHz(st.DialFrequencyHz / 1000.0) : _w.FreqKHz;
                     if (mode != null && mode != _w.CurrentMode) { _w.SetRadio(khz, mode); UpdateRx(_w.CurrentMode); }
                     else if (_rig == null && st.DialFrequencyHz > 0) _w.SetRadio(khz, null);
                 });
@@ -2065,8 +2073,7 @@ public sealed partial class AppServices : IDisposable
     {
         var s = _w.Session;
         if (s == null || m.DxCall.Length < 3 || _w.Refused()) return;
-        // WSJT-X può non sapere del transverter: se dà la IF della banda di adesso si registra la frequenza vera
-        var khz = BandSetup.Real(_s.BandRows, _s.BandNow, m.TxFrequencyHz / 1000.0);
+        var khz = WsjtxKHz(m.TxFrequencyHz / 1000.0);
         var q = WsjtxContest.Build(m, s.Engine, khz, _w.CurrentBand, _s.OperatorNow, s.NextSerial);
         if (_s.OwnCalls) q.Operator = _s.Station.Call;   // ognuno col suo nominativo: è di chi opera adesso qui
         // lo stesso QSO può arrivare due volte (QSOLogged e LoggedADIF, o dopo un riavvio)
@@ -2255,6 +2262,13 @@ public sealed partial class AppServices : IDisposable
 
     async Task<bool> TxGateCore(TxAttempt? tx)
     {
+        // IC-9700: si trasmette dal MAIN, e la sua banda dev'essere certa (log, numero, amplificatore e antenna sono i suoi)
+        if (await MainProblemAsync().ConfigureAwait(false) is { } main)
+        {
+            Ui(() => _w.Toast("Non trasmesso: " + main));
+            tx?.Fail(main);
+            return false;
+        }
         var txKHz = SplitTxKHz ?? _w.FreqKHz;   // in split si trasmette sulla frequenza di TX
         if (_s.TxBlockBeacons && InBeaconSegment(txKHz))
         {
@@ -2276,6 +2290,7 @@ public sealed partial class AppServices : IDisposable
             if (msg.Length > 0) Ui(() => _w.Toast(msg));
             if (!ok) { tx?.Fail(msg.Length > 0 ? msg : "fermata dall'amplificatore"); return false; }
         }
+        if (BandTell.Flush()) await Task.Delay(30).ConfigureAwait(false);   // relè di antenne e transverter
         await So2rBeforeTransmitAsync().ConfigureAwait(false);   // SO2R: TXn prima del PTT, mai durante
         _txHold.Enter(() => SetAmpTx(true));   // l'ampli non cambia banda mentre si trasmette
         _txLimit.Touch(DateTime.UtcNow);

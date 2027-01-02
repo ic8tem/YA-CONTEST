@@ -112,7 +112,7 @@ public sealed partial class AppServices
     {
         if (QsyBlockedByTx()) return;
         if (!YaContest.Core.Contest.EntryLine.SameStation(c.Call, _w.EntryCall) && !_w.MayLeaveQso(c.Call)) return;   // QSO completo da registrare: prima l'avviso, l'ascolto resta dov'è
-        SetFrequency(Math.Round(c.FreqKHz + (c.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2));
+        if (!SetFrequency(Math.Round(c.FreqKHz + (c.Mode == "RTTY" ? RttyDialOffsetKHz : 0), 2))) return;
         _w.PutText(c.Call, asked: true);
     }
 

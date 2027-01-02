@@ -97,11 +97,17 @@ public static class QtcSeries
         if (good.Count > left) why.Add($"con {station} restano {left} QTC su {max}");
         if (direction != null) why.Add(direction);
 
-        var of = (g != null && want is int w ? $" su {w}" : "") + $" da {(station.Length < 3 ? "una stazione non scritta" : station)}";
-        var q = filled.Count == 1 ? $"Ricevuta 1 riga{of}: salvarla o cancellarla?" : $"Ricevute {filled.Count} righe{of}: salvarle o cancellarle?";
+        // frasi intere, non pezzi: nelle altre lingue l'ordine delle parole e i plurali cambiano
+        var from = station.Length < 3 ? "una stazione non scritta" : station;
+        var q = g != null && want is int w
+            ? filled.Count == 1 ? $"Ricevuta 1 riga su {w} da {from}: salvarla o cancellarla?" : $"Ricevute {filled.Count} righe su {w} da {from}: salvarle o cancellarle?"
+            : filled.Count == 1 ? $"Ricevuta 1 riga da {from}: salvarla o cancellarla?" : $"Ricevute {filled.Count} righe da {from}: salvarle o cancellarle?";
         if (why.Count > 0) q += "\n" + string.Join("\n", why.Select(x => "• " + x));
         if (error == null && good.Count < filled.Count)
-            q += good.Count == 0 ? "\nNessuna riga è completa: non c'è niente da salvare." : $"\nSalvando, rest{(filled.Count - good.Count == 1 ? "a" : "ano")} fuori: {string.Join(", ", filled.Except(good).Select(i => i + 1))}.";
+        {
+            var outside = string.Join(", ", filled.Except(good).Select(i => i + 1));
+            q += good.Count == 0 ? "\nNessuna riga è completa: non c'è niente da salvare." : filled.Count - good.Count == 1 ? $"\nSalvando, resta fuori: {outside}." : $"\nSalvando, restano fuori: {outside}.";
+        }
         if (station.Length < 3) q += "\nPer salvarle scrivi prima la stazione nel campo «Nominativo».";
         return new(error, why, null, good, filled.Count, q);
     }

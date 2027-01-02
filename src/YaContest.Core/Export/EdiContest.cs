@@ -79,7 +79,10 @@ public sealed class EdiContest
     {
         var c = Claimed(band);
         if (_engine.Hours?.HoursOn(band) is not double max || _engine.Late(_log).Count(q => EdiWriter.BandOf(q).Equals(band, StringComparison.OrdinalIgnoreCase)) is not (> 0 and var n)) return c;
-        return c with { Note = $"{(n == 1 ? "1 QSO fatto" : $"{n} QSO fatti")} dopo le {max:0.#} ore di gara: {(n == 1 ? "resta" : "restano")} nel file con 0 punti, il punteggio dichiarato è quello delle {max:0.#} ore. {c.Note}".TrimEnd() };
+        string late = n == 1 ? "1 QSO fatto" : $"{n} QSO fatti", stay = n == 1 ? "resta" : "restano";
+        return c with { Note = c.Note.Length == 0
+            ? $"{late} dopo le {max:0.#} ore di gara: {stay} nel file con 0 punti, il punteggio dichiarato è quello delle {max:0.#} ore."
+            : $"{late} dopo le {max:0.#} ore di gara: {stay} nel file con 0 punti, il punteggio dichiarato è quello delle {max:0.#} ore. {c.Note}" };
     }
 
     Claim Claimed(string band)

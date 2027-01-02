@@ -112,3 +112,6 @@ predefinito
 Ctrl+{0}
 piega
 Puntamento
+Aggiungila
+A:
+codice della sezione ARI, 3 caratteri (es. T01)

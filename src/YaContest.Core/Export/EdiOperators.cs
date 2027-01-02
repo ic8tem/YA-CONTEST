@@ -29,8 +29,11 @@ public sealed record EdiOperators(IReadOnlyList<string> Listed, IReadOnlyList<st
     public string Text()
     {
         var t = new List<string>();
-        if (Missing.Count > 0) t.Add($"{string.Join(", ", Missing)}: {(Missing.Count == 1 ? "ha" : "hanno")} fatto QSO su questa banda ma non {(Missing.Count == 1 ? "è" : "sono")} fra gli operatori del file");
-        if (Idle.Count > 0) t.Add($"{string.Join(", ", Idle)}: {(Idle.Count == 1 ? "è" : "sono")} nell'elenco ma senza QSO su questa banda");
+        string who = string.Join(", ", Missing), idle = string.Join(", ", Idle);
+        if (Missing.Count == 1) t.Add($"{who}: ha fatto QSO su questa banda ma non è fra gli operatori del file");
+        else if (Missing.Count > 1) t.Add($"{who}: hanno fatto QSO su questa banda ma non sono fra gli operatori del file");
+        if (Idle.Count == 1) t.Add($"{idle}: è nell'elenco ma senza QSO su questa banda");
+        else if (Idle.Count > 1) t.Add($"{idle}: sono nell'elenco ma senza QSO su questa banda");
         return string.Join("; ", t) + ".";
     }
 }

@@ -207,6 +207,9 @@ bene "da una versione che si aggiorna da sola" passa 2.2.0; dice "non parte da u
 git tag v2.2.0; versione 2.2.0 "$T/v" sa meta; metti v2.2.0 "$T/v"/*; versione 2.3.0 "$T/n" sa; sbaglia "resta un file vecchio" "non tutti i file sono della 2.3.0" passa 2.3.0
 git tag v2.3.0; versione 2.3.0 "$T/v" sa profilo; metti v2.3.0 "$T/v"/*; versione 2.4.0 "$T/n" sa; sbaglia "le impostazioni cambiano" "il log o le impostazioni sono cambiati" passa 2.4.0
 
+echo "== pacchetto .deb (postinst)"
+bash "$qui/tools/prove-pubblicazione/prova-postinst.sh" || male=$((male + 1))
+
 echo "== tools/firma"
 if command -v dotnet > /dev/null; then env -u SSL_CERT_FILE bash "$qui/tools/prove-pubblicazione/prova-firma.sh" || male=$((male + 1)); else echo "  --  manca dotnet: tools/prove-pubblicazione/prova-firma.sh non eseguita"; fi
 

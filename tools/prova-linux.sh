@@ -24,7 +24,7 @@ prova "cartella portatile" 'bash tools/prova-pacchetto.sh "$P/YA-CONTEST-$V-$G"'
 # test_yartty ricorda la cartella in cui è stato compilato, che qui non c'è: la libreria gliela si indica
 prova "motore RTTY" 'd="native/ionotty/out/$G"; chmod +x "$d/test_yartty"; LD_LIBRARY_PATH="$PWD/$d" "$d/test_yartty" loop'
 prova "AppImage" 'chmod +x "$P"/*.AppImage; "$P"/*.AppImage --appimage-extract-and-run --prova-pacchetto'
-prova "deb" 'sudo apt-get install -y "./$P"/*.deb >/dev/null; ya-contest --prova-pacchetto; cat /etc/apt/sources.list.d/ya-contest.list'
+prova "deb" 'sudo apt-get install -y "./$P"/*.deb >/dev/null; ya-contest --prova-pacchetto; cat /etc/apt/sources.list.d/ya-contest.list; test ! -e /etc/apt/apt.conf.d/52ya-contest-unattended'
 if [ "$g" = linux-x64 ]; then
   prova "rpm in Fedora" 'docker run --rm -v "$PWD/$P:/p" "$IMG_FEDORA" sh -c "dnf install -y -q /p/ya-contest-*.rpm >/dev/null && ya-contest --prova-pacchetto"'
   # il contenitore è fermo a una data: prima si porta ad Arch di oggi, cominciando dalle chiavi dei pacchetti

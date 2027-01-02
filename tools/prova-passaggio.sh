@@ -123,6 +123,7 @@ else
   semina "$profilo"
   # il .deb si aggiorna sempre col gestore dei pacchetti: il programma chiederebbe la password in una finestra
   sudo apt-get install -y "$pack/ya-contest_${nuova}_amd64.deb" > "$t/apt" 2>&1 || { tail -20 "$t/apt"; err "il .deb della $nuova non si installa sopra la $v"; }
+  [ ! -e /etc/apt/apt.conf.d/52ya-contest-unattended ] || err "$nome: c'è ancora la regola degli aggiornamenti automatici del sistema"
 fi
 aspetta_uguale "$prog" "$nome"
 dice "$prog/$exe" "$nuova" "$nome"

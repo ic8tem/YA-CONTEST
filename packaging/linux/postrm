@@ -1,5 +1,5 @@
 #!/bin/sh
-# YA-CONTEST: con «apt purge» toglie anche l'archivio apt e la regola degli aggiornamenti automatici.
+# YA-CONTEST: con «apt purge» toglie anche l'archivio apt e la regola degli aggiornamenti automatici (c'era fino alla 0.9.11).
 set -e
 if [ "$1" = "purge" ]; then
   rm -f /etc/apt/sources.list.d/ya-contest.list /etc/apt/apt.conf.d/52ya-contest-unattended

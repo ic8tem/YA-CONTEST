@@ -43,7 +43,7 @@ public static partial class Updater
     /// Scarica il file per questo sistema, ne controlla firma e impronta e lo prepara. Un file già scaricato e giusto non si riscarica.
     /// Lancia <see cref="UpdateRefusedException"/> se un controllo non torna: in quel caso non resta niente da installare.
     /// </summary>
-    public static async Task<Fetched> FetchAsync(FetchJob job, HttpClient http, Action<string>? progress = null)
+    public static async Task<Fetched> FetchAsync(FetchJob job, HttpClient http, Action<string>? progress = null, CancellationToken stop = default)
     {
         var rel = job.Release;
         var asset = rel.Asset(job.Suffix) ?? throw new FileNotFoundException("nella release non c'è il pacchetto per questo sistema");
@@ -72,12 +72,12 @@ public static partial class Updater
         if (!File.Exists(file) || Sha256Of(file) != asset.Sha256)
         {
             progress?.Invoke("Scarico " + asset.Name + "…");
-            using (var resp = await http.GetAsync(asset.Url, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
+            using (var resp = await http.GetAsync(asset.Url, HttpCompletionOption.ResponseHeadersRead, stop).ConfigureAwait(false))
             {
                 resp.EnsureSuccessStatusCode();
                 using var src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false);
                 using var dst = File.Create(file + ".part");
-                await src.CopyToAsync(dst).ConfigureAwait(false);
+                await src.CopyToAsync(dst, stop).ConfigureAwait(false);
             }
             File.Move(file + ".part", file, true);
             if (Sha256Of(file) != asset.Sha256) { File.Delete(file); throw new UpdateRefusedException("il file scaricato non corrisponde (SHA-256)"); }

@@ -366,6 +366,25 @@ public sealed class UpdateInstallTests : IDisposable
         Assert.Equal("nuova", File.ReadAllText(Path.Combine(app, "Contents/MacOS/YA-CONTEST")));
     }
 
+    // ------------------------------------------------------------------ quando si controlla
+    [Fact]
+    public async Task In_gara_non_si_controlla_e_non_si_scarica()
+    {
+        // ogni attesa è un giro: acceso?, gara prima del controllo, gara dopo
+        var giri = new Queue<(bool On, bool Prima, bool Dopo)>(new[] { (true, false, false), (true, true, true), (true, true, true), (true, false, true), (false, false, false), (true, false, false) });
+        var visto = new List<string>(); bool dopo = false;
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => UpdateLoop.Run(
+            () => giri.Peek().On,
+            () => Task.FromResult(dopo ? giri.Peek().Dopo : giri.Peek().Prima),
+            () => { visto.Add("controllo"); dopo = true; throw new IOException("senza rete"); },   // un errore non ferma il giro
+            t =>
+            {
+                visto.Add(t == UpdateLoop.Every ? "6 ore" : t == UpdateLoop.InContest ? "10 minuti" : t.ToString()); dopo = false; giri.Dequeue();
+                return giri.Count == 0 ? Task.FromCanceled(new CancellationToken(true)) : Task.CompletedTask;
+            }));
+        Assert.Equal(new[] { "controllo", "6 ore", "10 minuti", "10 minuti", "controllo", "10 minuti", "6 ore", "controllo", "6 ore" }, visto);
+    }
+
     // ------------------------------------------------------------------ firma
     static readonly ECDsa Key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
     static string Pem(ECDsa k) => new(PemEncoding.Write("PUBLIC KEY", k.ExportSubjectPublicKeyInfo()));
@@ -578,5 +597,19 @@ public sealed class UpdateInstallTests : IDisposable
         var job = new Updater.FetchJob(rel, InstallKind.Folder, Updater.AssetSuffix(InstallKind.Folder), Path.Combine(_d, "scaricati"), app, null, false);
         for (int i = 0; i < 2; i++) Assert.True(File.Exists(Path.Combine((await Updater.FetchAsync(job, http)).Path, Exe)));   // la seconda è il riavvio del programma
         Assert.Single(s.Asked, x => x.EndsWith(Name("9.1.0")));
+    }
+
+    [Fact]
+    public async Task Se_comincia_la_gara_lo_scaricamento_si_ferma()
+    {
+        var srv = Path.Combine(_d, "srv"); Directory.CreateDirectory(srv); using var s = new Server(srv);
+        Publish(s, srv, "9.1.1", null); var app = App("YA"); var prima = Photo(app);
+        using var http = new HttpClient();
+        var rel = Updater.PickLatest(await http.GetStringAsync(Updater.ReleasesApi))!;
+        var job = new Updater.FetchJob(rel, InstallKind.Folder, Updater.AssetSuffix(InstallKind.Folder), Path.Combine(_d, "scaricati"), app, null, false);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Updater.FetchAsync(job, http, null, new CancellationToken(true)));
+        Assert.False(File.Exists(Path.Combine(job.Dir, Name("9.1.1"))));
+        Assert.Equal(prima, Photo(app));
+        Assert.True(File.Exists(Path.Combine((await Updater.FetchAsync(job, http)).Path, Exe)));   // a gara finita riprende
     }
 }

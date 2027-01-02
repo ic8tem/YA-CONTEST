@@ -124,12 +124,14 @@ public sealed partial class AppServices
             await Task.Delay(TimeSpan.FromSeconds(15)).ConfigureAwait(false);
             CleanOldDownloads();
             try { ReportOutcome(); } catch (Exception ex) { Diagnostics.Write("Esito dell'aggiornamento", ex); }
-            while (true)
-            {
-                if (_s.AutoCheckAppUpdates) { try { await CheckAppUpdateAsync(false).ConfigureAwait(false); } catch { } }
-                await Task.Delay(TimeSpan.FromHours(6)).ConfigureAwait(false);
-            }
+            await UpdateLoop.Run(() => _s.AutoCheckAppUpdates, InContestAsync, () => CheckAppUpdateAsync(false), Task.Delay).ConfigureAwait(false);
         });
+    }
+
+    /// <summary>Contest in corso? Nel dubbio sì: il controllo automatico può aspettare.</summary>
+    async Task<bool> InContestAsync()
+    {
+        try { return await Dispatcher.UIThread.InvokeAsync(() => _w.ContestForUpdate()); } catch { return true; }
     }
 
     /// <summary>Via gli aggiornamenti già installati (versione uguale o più vecchia di questa) dalla cartella temporanea.</summary>
@@ -212,6 +214,7 @@ public sealed partial class AppServices
             }
             // senza rete non si apre niente: in gara una finestra toglierebbe la tastiera al log
             _offered = "";
+            if (await InContestAsync().ConfigureAwait(false)) return;   // fermato perché è cominciata la gara: si riprende alla fine (UpdateLoop)
             _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} non si è scaricato: riprovo fra 6 ore");
             return;
         }
@@ -236,7 +239,10 @@ public sealed partial class AppServices
             var job = new Updater.FetchJob(rel, kind, Updater.AssetSuffix(kind), Path.Combine(Updater.DownloadRoot(), (back ? BackPrefix : "") + rel.Version.ToString(3)),
                 AppContext.BaseDirectory, Updater.BuiltInKey(), back);
             using var http = Http(TimeSpan.FromMinutes(20));
-            var f = await Task.Run(() => Updater.FetchAsync(job, http, progress)).ConfigureAwait(false);
+            // da solo non scarica in gara, nemmeno se comincia adesso; chiesto a mano sì
+            var stop = new CancellationTokenSource();
+            using var watch = auto ? new Timer(async _ => { if (await InContestAsync().ConfigureAwait(false)) stop.Cancel(); }, null, 20000, 20000) : null;
+            var f = await Task.Run(() => Updater.FetchAsync(job, http, progress, stop.Token)).ConfigureAwait(false);
             Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{rel.Tag} scaricato: impronta giusta, {(f.Signed ? "firma valida" : "senza firma")}");
             return new(rel, kind, f.Path, f.Sha256, auto);
         }

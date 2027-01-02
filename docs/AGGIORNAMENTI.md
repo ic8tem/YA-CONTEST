@@ -50,8 +50,8 @@ Prova: `tools/prove-pubblicazione/prova-setup.sh`, col setup vero sotto un altro
 
 - **Pacchetto .deb**, creato da `packaging/linux/make-deb.sh`:
   - il programma va in `/opt/ya-contest`, con i comandi `ya-contest` e `ya-contest-vhf`, le voci del menu e l'icona;
-  - all'installazione (postinst) aggiunge `/etc/apt/sources.list.d/ya-contest.list` con l'archivio firmato, come fanno Chrome e VS Code;
-  - aggiunge anche la regola per unattended-upgrades (`/etc/apt/apt.conf.d/52ya-contest-unattended`, origine «YA-CONTEST»), quindi chi ha gli aggiornamenti automatici del sistema lo riceve da solo;
+  - all'installazione (postinst) aggiunge `/etc/apt/sources.list.d/ya-contest.list` con l'archivio firmato, come fanno Chrome e VS Code. Solo la prima volta: chi lo toglie non se lo ritrova al prossimo aggiornamento;
+  - **niente aggiornamenti automatici del sistema** (unattended-upgrades): potrebbero cambiare il programma in piena gara. Fino alla 0.9.11 il pacchetto aggiungeva la regola `/etc/apt/apt.conf.d/52ya-contest-unattended`; ora la cancella, anche a chi ce l'ha già;
   - `apt purge` toglie tutto.
 - **Archivio apt**, creato da `packaging/linux/apt-repo.sh`:
   - è un archivio «piatto» pubblicato come release GitHub col tag `apt`, con Packages, Release, InRelease e Release.gpg firmati e l'ultimo .deb;

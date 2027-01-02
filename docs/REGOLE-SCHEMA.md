@@ -54,3 +54,7 @@ Regole per chi compila:
 - Il calcolo delle ore è «a minuti» come i log checker: una pausa vale se ci sono almeno `minOffTimeMinutes` minuti interi senza QSO (fra due QSO 1 minuto in più: 12:00 → 13:01 per 60 minuti).
 - Se il regolamento non ha limiti di tempo, niente `timing`; se non ha la regola dei 10 minuti, niente `tenMinuteRule`.
 - I testi (`label`, `reason`, `notes`) in italiano.
+
+## Campi nuovi e pacchetti delle regole
+
+Le definizioni escono anche da sole, senza una versione del programma (`PUBBLICARE.md`, «Le regole dei contest»). Un programma che in una definizione trova un campo che non conosce rifiuta tutto il pacchetto e tiene le sue regole. Perciò, quando una definizione usa un campo aggiunto da poco a `ContestDefinition`, in `data/regole.json` va alzato `minProgram` alla prima versione che lo conosce. Un **valore** nuovo in un campo vecchio (per esempio un `kind` mai usato prima) il programma non lo riconosce da solo: anche lì va alzato `minProgram`.

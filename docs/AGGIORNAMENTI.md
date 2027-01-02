@@ -101,6 +101,17 @@ Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggi
 - `UpdateSignature.FirstSigned` è la prima versione firmata (1.0.0). **Se la chiave arriva dopo la 1.0.0 va cambiata**, altrimenti non si può tornare alle versioni uscite senza firma.
 - L'archivio apt ha la sua firma GPG, qui sopra.
 
+## Regole dei contest
+
+Le definizioni (`data/contests`, `data/lists`) si aggiornano anche da sole, senza una versione nuova: release col tag `regole-N`, sempre «pre-release», con `YA-CONTEST-regole-N.zip`, `SHA256SUMS-regole-N.txt` e `SHA256SUMS-regole-N.txt.sig`. La chiave è la stessa degli aggiornamenti; l'elenco firmato è un altro, quindi una firma non vale per l'altra cosa. Codice: `Core/Update/RulesData.cs`, `RulesFeed.cs`, `RulesSource.cs`, `App/AppServices.Rules.cs`. Come si pubblicano è in `PUBBLICARE.md`.
+
+- **Quando**: 45 secondi dopo l'avvio e ogni 6 ore, mai durante un contest; se il contest comincia durante lo scaricamento ci si ferma. Il programma legge i tag `regole-…` e poi una release sola.
+- **Controlli**: prima la firma, poi lo zip e la sua impronta, il numero scritto dentro, `minProgram`, e ogni definizione campo per campo. Un campo che questa versione non conosce fa rifiutare tutto il pacchetto: ignorarlo darebbe punti sbagliati. Si ripetono a ogni avvio.
+- **Dove**: cartella `regole` del profilo, con il pacchetto in uso e quello di prima. Si usa solo se il numero è più alto di `number` in `data/regole.json` del programma. Le definizioni dell'utente (cartella `contest`) vincono sempre.
+- **Nel log**: col primo QSO si scrive una riga `{"Op":"rules"}` con numero, definizione ed elenchi usati. Un log cominciato si riapre con quelli, anche su un altro PC. Un log cominciato con una versione che non la scriveva usa le regole del programma. Le versioni fino alla 0.9.12 saltano la riga.
+- **In rete**: le postazioni si scambiano un'impronta delle regole del log (`Defs` in `hello` e `welcome`); se sono diverse lo dicono tutte e due.
+- **Prove**: `YA_RULES_API` sostituisce `https://api.github.com/repos/ic8tem/YA-CONTEST`.
+
 ## Tornare alla versione precedente
 
 Aiuto › Aggiornamenti del programma › Torna alla versione precedente. Si torna alla versione che c'era prima su quel PC, o alla più alta sotto quella installata, mai sotto la 0.9.5. I controlli sono gli stessi; solo le versioni nate prima della firma (`FirstSigned`) si accettano senza, con l'impronta dichiarata da GitHub, perché l'ha chiesto l'utente e non si possono più firmare. La versione scartata va in `SkipAppVersion`, che conoscono anche le versioni vecchie. Con i pacchetti Linux il programma scarica il file e mostra il comando.

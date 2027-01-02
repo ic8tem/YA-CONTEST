@@ -1897,7 +1897,7 @@ public sealed partial class MainWindow : Window
     {
         // lo stesso QSO aspetta già che parta il suo messaggio («+» o Ins mentre ne suona un altro): si registra da solo in quel momento
         if (_txWait && EntryCall.Equals(_txWaitCall, StringComparison.OrdinalIgnoreCase)) { Toast($"{_txWaitCall}: si registra quando parte il messaggio"); return; }
-        WithSerial(() => LogNow());
+        WithSerial(() => LogNow(), logs: true);
     }
 
     /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
@@ -1913,7 +1913,7 @@ public sealed partial class MainWindow : Window
         if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
-        if (!keep) Wipe(); else ClearSerialReservation();
+        if (!keep) Wipe(); else { _resNr = 0; UpdateSentInfo(); }
         // in RUN tocca al prossimo dei nominativi in attesa: va nel campo, non si trasmette niente
         Stack.Remove(q.Call); TodoDone(q, taken);
         if (waiting && !keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
@@ -1966,7 +1966,8 @@ public sealed partial class MainWindow : Window
         if (next == null) { SendThenLog(() => SendBeforeLog(keys.Length == 0 ? new[] { 3 } : keys), force); return; }
         if (_txWait) return;
         int mine = NextNr(CurrentBand);
-        NetSerial(nr => SendThenLog(() =>
+        int? nr = null;
+        void Go() => SendThenLog(() =>
         {
             StopCqLoop();
             var exch = Macro(2);
@@ -1978,8 +1979,9 @@ public sealed partial class MainWindow : Window
             if (nr is int n) Reserve(n, CurrentBand);   // il numero appena mandato è quello che va nel suo QSO
             _esmCall = next;   // il prossimo ha già avuto il suo scambio
             FocusNext(_call);
-        }, called: true));
-    });
+        }, called: true);
+        if (NetSerials) Serials.Get(_session!.SerialPerBand, Go, true, n => nr = n, WithSerial, next: true); else Go();
+    }, logs: true);
 
     /// <summary>Nota del QSO in corso (Alt+N): va nel QSO quando si registra.</summary>
     string _pendingNote = "";

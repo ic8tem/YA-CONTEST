@@ -16,15 +16,16 @@ namespace YaContest.App;
 public sealed class NetWindow : Window
 {
     const string Everyone = "tutti";
-    static readonly string[] Heads = { "", "Postazione", "Operatore", "Banda", "Frequenza", "Modo", "", "QSO", "Ultimo QSO", "Sue bande" };
+    static readonly string[] Heads = { "", "Postazione", "Operatore", "Banda", "Frequenza", "Modo", "", "QSO", "Ultimo QSO", "Linea", "Sue bande" };
 
     readonly MainWindow _w;
-    readonly Grid _table = new() { Margin = new Thickness(10, 8), ColumnDefinitions = new ColumnDefinitions("18,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*") };
+    readonly Grid _table = new() { Margin = new Thickness(10, 8), ColumnDefinitions = new ColumnDefinitions("18,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*") };
     readonly StackPanel _list = new() { Margin = new Thickness(10, 6), Spacing = 3 };
     readonly ScrollViewer _scroll;
     readonly ComboBox _to = new() { MinWidth = 110 };
     readonly TextBox _text = new() { Watermark = "Messaggio (Invio manda)" };
     readonly Button _pass = new() { Content = "Passa nominativo" };
+    readonly Button _newPc = new() { FontSize = 12, Padding = new Thickness(8, 1), Margin = new Thickness(10, 0), IsVisible = false };   // solo sulla principale con la porta per internet aperta
     readonly TextBlock _note = Ui.Text("", 12, false, "YaMuted");
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     string _shown = "";
@@ -50,7 +51,9 @@ public sealed class NetWindow : Window
         var auto = new CheckBox { Content = "Compare da sola quando arriva un messaggio", FontSize = 12, IsChecked = w.Settings.NetPopup };
         auto.IsCheckedChanged += (_, _) => { w.Settings.NetPopup = auto.IsChecked == true; w.Settings.Save(); };
         var foot = new DockPanel { Margin = new Thickness(10, 0, 10, 6) };
-        DockPanel.SetDock(auto, Dock.Left); foot.Children.Add(auto); _note.HorizontalAlignment = HorizontalAlignment.Right; foot.Children.Add(_note);
+        ToolTip.SetTip(_newPc, "Un PC mai visto può chiedere di entrare da internet solo in questi dieci minuti: poi si confronta il codice a voce");
+        _newPc.Click += (_, _) => { _w.Services?.LetNewIn(); Fill(); };
+        DockPanel.SetDock(auto, Dock.Left); foot.Children.Add(auto); DockPanel.SetDock(_newPc, Dock.Left); foot.Children.Add(_newPc); _note.HorizontalAlignment = HorizontalAlignment.Right; foot.Children.Add(_note);
 
         var root = new DockPanel();
         DockPanel.SetDock(_table, Dock.Top); DockPanel.SetDock(foot, Dock.Bottom); DockPanel.SetDock(row, Dock.Bottom);
@@ -90,10 +93,15 @@ public sealed class NetWindow : Window
     {
         var rows = _w.Services?.Stations() ?? new();
         var others = rows.Where(r => !r.Mine).Select(r => r.Status.Station).ToList();
-        var key = string.Join("\n", rows.Select(r => $"{r.Mine}|{r.OnAir}|{r.Status.Station}|{r.Status.Operator}|{r.Status.Band}|{r.Freq}|{r.Status.Mode}|{r.RunText}|{r.Qsos}|{r.Last}|{r.BandsText}"));
+        string Line(StationRow r) => r.Mine ? "" : _w.Services?.LineOf(r.Status.Station) ?? "";
+        var net = _w.Services?.InternetState ?? default;
+        var key = string.Join("\n", rows.Select(r => $"{r.Mine}|{r.OnAir}|{r.Status.Station}|{r.Status.Operator}|{r.Status.Band}|{r.Freq}|{r.Status.Mode}|{r.RunText}|{r.Qsos}|{r.Last}|{Line(r)}|{r.BandsText}")) + $"\n{net}";
         if (key == _shown && _table.Children.Count > 0) return;
         _shown = key;
         _note.Text = rows.Count == 0 ? "Multi-operatore spento (Impostazioni › Rete)" : others.Count == 0 ? "Nessun'altra postazione collegata" : "";
+        if (net.Port > 0) _note.Text += (_note.Text.Length > 0 ? ". " : "") + $"Internet: porta {net.Port}" + (net.Rejected > 0 ? $", {net.Rejected} tentativi respinti" : "");
+        _newPc.IsVisible = net.Port > 0;
+        _newPc.Content = net.NewMinutes > 0 ? $"Si aspetta un PC nuovo, {net.NewMinutes} min (ferma)" : "Fai entrare un PC nuovo";
         var was = _to.SelectedItem as string;
         if (_to.ItemsSource is not List<string> l || !l.Skip(1).SequenceEqual(others))
         {
@@ -111,7 +119,7 @@ public sealed class NetWindow : Window
             if (r.Mine) back.Res(Border.BackgroundProperty, "YaAccentSoft");   // la nostra, sempre in evidenza
             else back.PointerPressed += (_, _) => _to.SelectedItem = r.Status.Station;   // clic sulla riga = destinatario
             Grid.SetColumnSpan(back, Heads.Length); Cell(i + 1, 0, back);
-            var texts = new[] { "", r.Status.Station, r.Status.Operator, TxBan.BandName(r.Status.Band), r.Freq, r.Status.Mode.ToString(), r.RunText, r.Qsos.ToString(), r.Last, r.BandsText };
+            var texts = new[] { "", r.Status.Station, r.Status.Operator, TxBan.BandName(r.Status.Band), r.Freq, r.Status.Mode.ToString(), r.RunText, r.Qsos.ToString(), r.Last, Line(r), r.BandsText };
             for (int c = 1; c < texts.Length; c++) { var t = Ui.Text(texts[c], 13, c == 1, mono: c == 4); t.Margin = new Thickness(0, 2, 14, 2); t.IsHitTestVisible = false; Cell(i + 1, c, t); }
             if (r.OnAir) Cell(i + 1, 0, new Avalonia.Controls.Shapes.Ellipse { Width = 10, Height = 10, Fill = Brushes.Gold, Stroke = Brushes.Black, StrokeThickness = 1, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Center });
         }

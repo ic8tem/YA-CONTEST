@@ -43,6 +43,10 @@ public sealed class TrustedPeer
     public string Call { get; set; } = "";
     public string PublicKey { get; set; } = "";
     public DateTime SinceUtc { get; set; }
+    /// <summary>Con questo PC ci si è già collegati cifrati: se torna in chiaro lo si dice.</summary>
+    public bool Encrypted { get; set; }
+    /// <summary>Indirizzo internet a cui lo si è trovato, se è la principale di un'altra casa: lì ci deve essere lui.</summary>
+    public string RemoteHost { get; set; } = "";
     public TrustedPeer Copy() => (TrustedPeer)MemberwiseClone();
 }
 
@@ -77,18 +81,26 @@ public sealed class PeerTrust
     }
 
     /// <summary>Mette fra quelli di fiducia, o aggiorna il nome di chi c'è già.</summary>
-    public void Add(string station, byte[] key, string call)
+    public void Add(string station, byte[] key, string call, bool encrypted = false, string host = "")
     {
         var k = Convert.ToBase64String(key);
         lock (_l)
         {
             var p = _l.FirstOrDefault(x => x.PublicKey == k);
-            if (p == null) _l.Add(new TrustedPeer { Station = station, PublicKey = k, Call = call, SinceUtc = DateTime.UtcNow });
-            else if (p.Station == station && (call.Length == 0 || p.Call == call)) return;
-            else { p.Station = station; if (call.Length > 0) p.Call = call; }
+            if (p == null) _l.Add(new TrustedPeer { Station = station, PublicKey = k, Call = call, SinceUtc = DateTime.UtcNow, Encrypted = encrypted, RemoteHost = host });
+            else if (p.Station == station && (call.Length == 0 || p.Call == call) && (p.Encrypted || !encrypted) && (host.Length == 0 || p.RemoteHost == host)) return;
+            else { p.Station = station; if (call.Length > 0) p.Call = call; p.Encrypted |= encrypted; if (host.Length > 0) p.RemoteHost = host; }
         }
         Changed?.Invoke();
     }
+
+    public bool Knows(byte[]? key) { if (key == null) return false; var k = Convert.ToBase64String(key); lock (_l) return _l.Any(p => p.PublicKey == k); }
+
+    /// <summary>Con questo nome ci si è già collegati cifrati?</summary>
+    public bool WasEncrypted(string station) { lock (_l) return _l.Any(p => p.Encrypted && Same(p.Station, station)); }
+
+    /// <summary>Il nome della principale conosciuta a questo indirizzo internet; null = mai stati lì.</summary>
+    public string? AtHost(string host) { lock (_l) return host.Length == 0 ? null : _l.FirstOrDefault(p => Same(p.RemoteHost, host))?.Station; }
 
     /// <summary>Toglie le chiavi conosciute con questo nome.</summary>
     public void Forget(string station)
@@ -109,6 +121,10 @@ public sealed class PeerJoinRequest
     public string Code { get; init; } = "";
     /// <summary>Il nome è di un PC conosciuto, ma la chiave non è la sua.</summary>
     public bool KeyChanged { get; init; }
+    /// <summary>Conosciuto e prima cifrato, adesso arriva in chiaro: una versione più vecchia, o qualcuno che si spaccia per lui.</summary>
+    public bool PlainAgain { get; init; }
+    /// <summary>Viene da internet: il codice si confronta a voce.</summary>
+    public bool Internet { get; init; }
     internal readonly TaskCompletionSource<bool> Answer = new(TaskCreationOptions.RunContinuationsAsynchronously);
     public void Reply(bool accept) => Answer.TrySetResult(accept);
 }

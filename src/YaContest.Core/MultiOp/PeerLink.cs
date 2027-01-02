@@ -50,6 +50,17 @@ public sealed class PeerLinkOptions
     static readonly string ProcessInstance = Guid.NewGuid().ToString("N");
     /// <summary>Se il master non risponde, la trasmissione è permessa (con avviso) invece di essere bloccata.</summary>
     public bool FailOpenWhenDisconnected { get; set; } = true;
+    /// <summary>Lo stesso anche quando la principale è in un'altra casa: di serie no, perché lì una linea caduta non vuol dire che le altre tacciono.</summary>
+    public bool AloneWhenFar { get; set; }
+    /// <summary>Collegamento cifrato con chi lo sa fare (serve <see cref="Identity"/>).</summary>
+    public bool Cipher { get; set; } = true;
+    /// <summary>Niente collegamenti in chiaro, nemmeno in rete locale: le versioni vecchie restano fuori.</summary>
+    public bool CipherOnly { get; set; }
+    /// <summary>Principale: ascolta anche chi viene da internet, su una porta sua (0 = scelta dal sistema). Spento di serie.</summary>
+    public bool InternetListen { get; set; }
+    public int InternetPort { get; set; } = PeerProtocol.DefaultInternetPort;
+    /// <summary>L'indirizzo della principale è fuori casa? (le prove ne mettono uno finto)</summary>
+    public Func<string, bool> IsInternet { get; set; } = PeerPlace.IsInternetHost;
     public TimeSpan PingInterval { get; set; } = TimeSpan.FromSeconds(3);
     /// <summary>Ora del PC mandata agli altri per il confronto degli orologi.</summary>
     public Func<DateTime> Clock { get; set; } = () => DateTime.UtcNow;
@@ -159,12 +170,15 @@ public sealed partial class PeerLink : IDisposable
     /// <summary>Il log parte senza fermare la lettura: su una linea lenta ci vogliono minuti, e intanto i segni di vita dell'altro vanno letti.</summary>
     void SendLog(PeerConnection conn) { _joined = true; _ = Task.Run(() => JoinAsync(conn)); }
 
+    /// <summary>Da un'altra casa pezzi più piccoli: in mezzo devono passare i permessi di trasmettere e i segni di vita.</summary>
+    int ChunkFor(PeerConnection conn) => Math.Max(1, conn.Far ? Math.Min(Options.SyncChunk, 10) : Options.SyncChunk);
+
     /// <summary>Il proprio log, a pezzi: il master fonde e risponde con il log completo.</summary>
     async Task JoinAsync(PeerConnection conn)
     {
         await conn.SendAsync(PeerProtocol.QtcSync, new PeerProtocol.QtcBody { Records = Log.Qtcs.Snapshot() }).ConfigureAwait(false);   // un master vecchio lo ignora
         var mine = Log.Snapshot();
-        int chunk = Math.Max(1, Options.SyncChunk);
+        int chunk = ChunkFor(conn);
         for (int i = 0; ; i += chunk)
         {
             bool final = i + chunk >= mine.Count;
@@ -276,14 +290,17 @@ public sealed partial class PeerLink : IDisposable
             Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
             IsConnected = true;
             SetState($"Master in ascolto sulla porta {Port}");
-            _tasks.Add(Task.Run(() => AcceptLoopAsync(ct)));
+            var lan = _listener;
+            _tasks.Add(Task.Run(() => AcceptLoopAsync(lan, false, ct)));
+            StartInternet(ct);
             _tasks.Add(Task.Run(() => MasterTimerAsync(ct)));
         }
         else
         {
             if (string.IsNullOrWhiteSpace(Options.MasterHost)) throw new InvalidOperationException("Indirizzo del master non impostato");
-            Port = Options.Port;
+            Port = Options.Port; _far |= Options.IsInternet(Options.MasterHost);
             _tasks.Add(Task.Run(() => ClientLoopAsync(ct)));
+            _tasks.Add(Task.Run(() => TxWatchAsync(ct)));
         }
         StartDiscovery();
     }
@@ -294,6 +311,8 @@ public sealed partial class PeerLink : IDisposable
         if (cts == null) return;
         cts.Cancel();
         try { _listener?.Stop(); } catch { }
+        try { _farListener?.Stop(); } catch { }
+        _farListener = null; InternetPort = 0;
         _announce?.Dispose(); _listen?.Dispose(); _announce = _listen = null;
         PeerConnection[] all;
         lock (_lock) { all = _clients.Values.ToArray(); _clients.Clear(); }
@@ -433,29 +452,6 @@ public sealed partial class PeerLink : IDisposable
     /// <summary>Ordine arrivato in ritardo, col CQ già finito o con un messaggio di QSO in coda: non si interrompe niente.</summary>
     void StopCq(string other) { if (_selfCq) Raise(CqPreempted, other); }
 
-    async Task<TxDecision> AskTransmitAsync(string band, int tx, bool? isNewMult, Mode? mode, bool? cq, CancellationToken ct)
-    {
-        if (IsMaster) return Interlock!.Request(new TxRequest(Station, band, tx, isNewMult, mode, cq));
-        // principale muta: chi trasmette non si sa, ma i tempi e i cambi di banda si contano anche dal log di qui
-        TxDecision Alone()
-        {
-            if (!Options.FailOpenWhenDisconnected) return TxDecision.Deny("Interlock: master non raggiungibile");
-            var d = Check(band, tx, isNewMult, mode);
-            return d.Allowed ? TxDecision.Ok("Interlock non attivo: master non raggiungibile") : d;
-        }
-        var c = _conn;
-        if (c == null || !c.IsOpen) return Alone();
-        long id = Interlocked.Increment(ref _reqId);
-        var tcs = new TaskCompletionSource<TxDecision?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        _txWait[id] = tcs;
-        try
-        {
-            if (!await c.SendAsync(PeerProtocol.TxReq, new PeerProtocol.TxReqBody { Id = id, Band = band ?? "", Tx = tx, IsNewMult = isNewMult, Mode = mode, Cq = cq }).ConfigureAwait(false)) return Alone();
-            return await WaitAsync(tcs.Task, Options.RequestTimeout, ct, null).ConfigureAwait(false) ?? Alone();
-        }
-        finally { _txWait.TryRemove(id, out _); }
-    }
-
     /// <summary>Regole in vigore: quelle della postazione principale, se le ha dette.</summary>
     public InterlockRules Rules => _masterRules ?? Options.Rules;
 
@@ -471,7 +467,7 @@ public sealed partial class PeerLink : IDisposable
     {
         _selfCq = _selfQso = false;
         if (IsMaster) { _selfTransmitting = false; Interlock!.Release(Station); }
-        else _ = _conn?.SendAsync(PeerProtocol.TxRel, new PeerProtocol.Empty());
+        else ReleaseFromMaster();
     }
 
     static async Task<T> WaitAsync<T>(Task<T> task, TimeSpan timeout, CancellationToken ct, T onTimeout)
@@ -539,16 +535,16 @@ public sealed partial class PeerLink : IDisposable
         foreach (var c in targets) _ = c.SendAsync(PeerProtocol.Chat, m);
     }
 
-    async Task AcceptLoopAsync(CancellationToken ct)
+    async Task AcceptLoopAsync(TcpListener listener, bool far, CancellationToken ct)
     {
         while (!ct.IsCancellationRequested)
         {
             TcpClient tcp;
-            try { tcp = await _listener!.AcceptTcpClientAsync().ConfigureAwait(false); }
+            try { tcp = await listener.AcceptTcpClientAsync().ConfigureAwait(false); }
             catch (Exception) when (ct.IsCancellationRequested) { break; }
             catch (ObjectDisposedException) { break; }
             catch (SocketException) { continue; }
-            _ = Task.Run(() => ServeClientAsync(tcp, ct));
+            _ = Task.Run(() => ServeClientAsync(tcp, far, ct));
         }
     }
 
@@ -571,12 +567,24 @@ public sealed partial class PeerLink : IDisposable
         }
     }
 
-    async Task ServeClientAsync(TcpClient tcp, CancellationToken ct)
+    /// <param name="far">Arrivato dalla porta per internet: anche se l'indirizzo sembra di casa (certi router mettono il loro).</param>
+    async Task ServeClientAsync(TcpClient tcp, bool far, CancellationToken ct)
     {
-        var conn = new PeerConnection(tcp, Station, Options.Secret);
+        PeerConnection? conn = null;
         string station = "";
+        var from = IPAddress.None; bool door = false;
         try
         {
+            from = (tcp.Client.RemoteEndPoint as IPEndPoint)?.Address ?? IPAddress.None;
+            far |= !PeerPlace.IsLocal(from);
+            if (far)
+            {
+                if (!_door.Enter(from)) return;
+                door = true;
+                if (_farListener == null) return;   // da fuori sulla porta della rete locale, con internet spento
+            }
+            conn = await OpenForClientAsync(tcp, far, ct).ConfigureAwait(false);
+            if (conn == null) return;
             // primo messaggio: hello, entro 10 s
             PeerProtocol.Envelope? first;
             using (var hc = CancellationTokenSource.CreateLinkedTokenSource(ct))
@@ -586,18 +594,25 @@ public sealed partial class PeerLink : IDisposable
             }
             var given = first ?? conn.LastInvalid;   // anche senza la parola giusta: serve a rispondere qualcosa che si capisca
             var hello = given?.T == PeerProtocol.Hello ? given.Body<PeerProtocol.HelloBody>() : null;
-            if (hello == null || hello.Station.Trim().Length == 0) { SetState("Connessione rifiutata: " + (conn.LastDropReason.Length > 0 ? conn.LastDropReason : "hello mancante")); return; }
+            if (hello == null || hello.Station.Trim().Length == 0) { if (!far) SetState("Connessione rifiutata: " + (conn.LastDropReason.Length > 0 ? conn.LastDropReason : "hello mancante")); return; }
             var name = hello.Station.Trim().ToUpperInvariant();
             conn.Instance = hello.Instance;
+            if (conn.Key is { } proven)   // la chiave è quella con cui si è aperta la linea, non quella che uno scrive
+            {
+                if (hello.Key is { } said && !said.AsSpan().SequenceEqual(proven)) { await RefuseAsync(conn, name, "", "la chiave di questo PC non è stata dimostrata").ConfigureAwait(false); return; }
+                hello.Key = proven; conn.Far = far || hello.Far;
+            }
             if (first == null && conn.LastDrop == PeerProtocol.Drop.Clock) { await RefuseAsync(conn, name, "clock", ClockText(given!)).ConfigureAwait(false); return; }
+            if (PlainRefused(conn, hello) is { } plain) { await RefuseAsync(conn, name, "cipher", plain).ConfigureAwait(false); return; }
             if (RefuseText(name, hello, conn) is { } refuse) { await RefuseAsync(conn, name, "", refuse).ConfigureAwait(false); return; }
-            if (first == null) { await WithoutWordAsync(conn, name, hello, ct).ConfigureAwait(false); return; }
+            if (first == null || far && !Options.Trust!.Knows(conn.Key)) { await WithoutWordAsync(conn, name, hello, ct).ConfigureAwait(false); return; }
             PeerProtocol.Envelope? status = null;
             var (known, sig) = await CheckKeyAsync(conn, name, hello, e => { if (e.T == PeerProtocol.Status) status = e; }, ct).ConfigureAwait(false);
             if (!known) return;
             if (RefuseText(name, hello, conn) is { } late) { await RefuseAsync(conn, name, "", late).ConfigureAwait(false); return; }   // intanto l'operatore può averci pensato su
             station = name;
-            conn.Remote = station;
+            conn.Remote = station; conn.MaxLine = PeerProtocol.MaxLineBytes;
+            if (door) { door = false; _door.Leave(from, true); }
             // questa secondaria ha già lavorato con una principale venuta dopo di noi, che ora può essere spenta
             if (hello.Term > Log.Term)
                 lock (_lock) _rival ??= new DiscoveredMaster(hello.Master, Options.ContestId, "", 0, "", false, DateTime.UtcNow) { Term = hello.Term };
@@ -609,7 +624,7 @@ public sealed partial class PeerLink : IDisposable
                 _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
             }
             old?.Dispose();   // la stessa stazione si è ricollegata
-            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig, LeaseMs = conn.Far ? (long)Options.TxLeaseTimeout.TotalMilliseconds : 0 }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
             SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : ""));
             BroadcastPeers();
@@ -627,9 +642,10 @@ public sealed partial class PeerLink : IDisposable
         catch (Exception) { /* connessione persa */ }
         finally
         {
-            DroppedMessages += conn.Dropped;
-            conn.Dispose();
-            if (station.Length > 0)
+            if (door) _door.Leave(from, conn?.Key is { } k && Options.Trust?.Knows(k) == true);
+            DroppedMessages += conn?.Dropped ?? 0;
+            conn?.Dispose(); tcp.Dispose();
+            if (conn != null && station.Length > 0)
             {
                 bool removed;
                 lock (_lock)
@@ -639,7 +655,8 @@ public sealed partial class PeerLink : IDisposable
                 }
                 if (removed)
                 {
-                    Interlock!.StationLost(station);
+                    // da un'altra casa può essere caduta la linea e non la stazione, che forse trasmette ancora: il permesso scade da solo (PeerLink.Tx.cs)
+                    if (!conn.Far) Interlock!.StationLost(station);
                     if (!ct.IsCancellationRequested) { SetState($"{station} scollegato"); BroadcastPeers(); }
                 }
             }
@@ -663,6 +680,7 @@ public sealed partial class PeerLink : IDisposable
         if (e.T is not (PeerProtocol.Ping or PeerProtocol.Pong)) return false;
         var now = Options.Clock();
         if (e.Body<PeerProtocol.ClockBody>() is not { T1: { } t1 } b) return true;   // versione vecchia: solo «sono vivo»
+        if (e.T == PeerProtocol.Pong && conn.PongOf(t1) is { } at && !IsMaster) KeepLease(conn, at);
         if (e.T == PeerProtocol.Ping) conn.SendClock(PeerProtocol.Pong, new PeerProtocol.ClockBody { T1 = t1, T2 = now, T3 = Options.Clock() });
         else if (b is { T2: { } t2, T3: { } t3 } && station.Length > 0)
             try { ClockSample?.Invoke(station, t1, t2, t3, now); } catch (Exception) { /* chi ascolta non deve far cadere il collegamento */ }
@@ -735,7 +753,7 @@ public sealed partial class PeerLink : IDisposable
     async Task SendSnapshotAsync(PeerConnection conn)
     {
         var all = Log.Snapshot().OrderBy(r => r.Deleted).ToList();   // prima i vivi: un QSO che ha cambiato identificativo si lega, non si cancella e rimette
-        int chunk = Math.Max(1, Options.SyncChunk);
+        int chunk = ChunkFor(conn);
         for (int i = 0; i < all.Count || i == 0; i += chunk)
         {
             var part = all.Skip(i).Take(chunk).ToList();
@@ -761,7 +779,7 @@ public sealed partial class PeerLink : IDisposable
         var delay = Options.ReconnectMinDelay;
         while (!ct.IsCancellationRequested)
         {
-            bool synced = false, reached = false;
+            bool synced = false, reached = false, again = false;
             _refused = ""; _waitForMe = false;
             try
             {
@@ -773,28 +791,37 @@ public sealed partial class PeerLink : IDisposable
                     try { await tcp.ConnectAsync(Options.MasterHost, Options.Port, cc.Token).ConfigureAwait(false); }
                     catch { tcp.Dispose(); throw; }
                 }
-                var conn = new PeerConnection(tcp, Station, Options.Secret);
-                _conn = conn; reached = true;
-                synced = await RunClientConnectionAsync(conn, ct).ConfigureAwait(false);
+                PeerConnection? conn;
+                try { conn = await OpenToMasterAsync(tcp, ct).ConfigureAwait(false); }
+                catch { tcp.Dispose(); throw; }
+                if (conn == null) { tcp.Dispose(); again = _refused.Length == 0; }
+                else
+                {
+                    _conn = conn; reached = true;
+                    synced = await RunClientConnectionAsync(conn, ct).ConfigureAwait(false);
+                    if (!conn.Heard) _oldMaster = false;   // in chiaro non ha detto niente nemmeno lì: la prossima volta si riprova cifrato
+                    if (conn.Fault.Length > 0) SetState("Collegamento interrotto: " + conn.Fault);
+                }
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
             catch (Exception ex) { SetState($"Master non raggiungibile: {ex.Message}"); }
             finally
             {
-                _conn?.Dispose(); _conn = null;
+                _inNet = null; _conn?.Dispose(); _conn = null;
                 if (IsConnected) { IsConnected = false; }
                 _holders = Array.Empty<TxLease>();
                 _joined = false; _joinAsk = null; JoinCode = "";
                 FailPending();
-                lock (_lock)
+                if (!again) lock (_lock)
                 {
                     _peers.Clear();
                     _why = _refused;
                     if (_refused.Length > 0) _downSince = null; else _downSince ??= DateTime.UtcNow;
                 }
-                if (!ct.IsCancellationRequested) Raise(PeersChanged, Peers);
+                if (!ct.IsCancellationRequested && !again) Raise(PeersChanged, Peers);
             }
             if (ct.IsCancellationRequested) break;
+            if (again) continue;   // subito, in chiaro
             if (synced) delay = Options.ReconnectMinDelay;   // la connessione aveva funzionato: si riparte dall'attesa minima
             if (_refused.Length > 0) delay = Options.PeerTimeout;   // se era la nostra connessione di prima, caduta male, dopo questo tempo il posto è libero
             if (reached && _wordJustCame) { _wordJustCame = false; continue; }
@@ -814,7 +841,9 @@ public sealed partial class PeerLink : IDisposable
         int changes0 = _changes;
         var merged = new Dictionary<string, SharedQso>();   // QSO uniti qui: una principale con la versione vecchia non lo fa da sola
         bool welcomed = false; var nonce = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16); PeerProtocol.KeyBody? chal = null;
-        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
+        if (!HostIsKnown(conn, out bool newHere)) return false;
+        if (newHere) conn.Secret = "";
+        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Enc = CanCipher, Far = conn.Far, NewHere = newHere, Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
         StationStatus self;
         lock (_lock) self = _self.Clone();
         await conn.SendAsync(PeerProtocol.Status, self).ConfigureAwait(false);
@@ -836,6 +865,11 @@ public sealed partial class PeerLink : IDisposable
                 var e = await conn.ReadAsync(ct, stopOnInvalid: !welcomed).ConfigureAwait(false);
                 if (e == null && !welcomed && !ct.IsCancellationRequested && conn.LastInvalid is { T: PeerProtocol.Error } said) e = said;   // firmato con un'altra parola, o con un altro orologio: dice il perché
                 if (e == null) { if (!welcomed && !ct.IsCancellationRequested) _refused = WhyNot(conn); break; }
+                if (newHere && e.T != PeerProtocol.Error)   // principale mai vista e lontana: prima il codice
+                {
+                    if (e.T != PeerProtocol.Welcome) continue;
+                    _refused = "la postazione principale non ha una parola segreta: da internet non ci si entra"; return synced;
+                }
                 if (ClockMessage(conn, _masterStation, e)) continue;
                 switch (e.T)
                 {
@@ -848,11 +882,12 @@ public sealed partial class PeerLink : IDisposable
                         if (e.Body<PeerProtocol.WelcomeBody>() is { } w)
                         {
                             welcomed = true;
-                            if (!MasterKeyOk(w, chal, nonce)) return synced;
+                            if (!MasterKeyOk(conn, w, chal, nonce)) return synced;
                             if (w.Term < Log.Term) { _refused = $"{w.Station} non è più la postazione principale, lo è diventata un'altra"; return synced; }
                             Log.Term = w.Term ?? Log.Term;
                             _masterStation = w.Station; _masterRules = w.RuleSet; _noQtc = Options.UsesQtc && !w.Qtc ? OldQtc : "";
                             SetPeers(w.Peers);
+                            TxAfterWelcome(conn, w.LeaseMs);
                             lock (_lock) { _downSince = null; _why = ""; }
                             _oldLog = w.Log == null ? OldLog : "";
                             _joinAsk = w.Log is { } theirs ? LogCheck.Compare(Log.Summary(Options.LogCall), theirs) : null;
@@ -870,6 +905,7 @@ public sealed partial class PeerLink : IDisposable
                     case PeerProtocol.Error:
                         var err = e.Body<PeerProtocol.ErrorBody>() ?? new();
                         _refused = err.Code == "clock" ? ClockText(e) : err.Text;
+                        if (err.Code == "cipher" && CanCipher) _oldMaster = false;
                         if (!welcomed && err is { Code: "word", Join: true } && Options.Identity != null) await AskToJoinAsync(conn, err.Station, ct).ConfigureAwait(false);
                         return synced;
                     case PeerProtocol.QsoMsg:
@@ -906,8 +942,7 @@ public sealed partial class PeerLink : IDisposable
                         if (e.Body<PeerProtocol.SerialBody>() is { } s && _serialWait.TryGetValue(s.Id, out var st)) st.TrySetResult(s.Nr);
                         break;
                     case PeerProtocol.TxRes:
-                        if (e.Body<PeerProtocol.TxResBody>() is { } t && _txWait.TryGetValue(t.Id, out var tt))
-                            tt.TrySetResult(new TxDecision(t.Allowed, t.Reason, t.RetryAtUtc) { Warning = t.Warning, Wait = t.Wait, By = t.By });
+                        if (e.Body<PeerProtocol.TxResBody>() is { } t) OnTxAnswer(t);
                         break;
                     case PeerProtocol.StopCq:
                         StopCq(e.Body<PeerProtocol.StopCqBody>()?.For ?? "");

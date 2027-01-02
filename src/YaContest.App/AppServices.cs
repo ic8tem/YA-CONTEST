@@ -2205,6 +2205,7 @@ public sealed partial class AppServices : IDisposable
                 SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
                 Identity = identity, Trust = trust,
+                CipherOnly = _s.MultiOpCipherOnly, InternetListen = _s.MultiOpInternet, InternetPort = _s.MultiOpInternetPort, AloneWhenFar = _s.MultiOpFarAlone,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             // dove ognuno usa il suo nominativo: ogni QSO va in rete con scritto chi l'ha fatto, e quelli degli altri restano loro
@@ -2225,6 +2226,7 @@ public sealed partial class AppServices : IDisposable
             _linkSaver = new(log, linkFile, ex => Diagnostics.Write("Multi-op, file condiviso", ex));
             _linkSaver.Flush();
             link.Start();
+            if (link.InternetProblem.Length > 0) _w.Toast("Multi-op, ingresso da internet spento: " + link.InternetProblem);
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
                 Station = station, Operator = _s.Station.Call, Bands = _w.ChosenBands, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
@@ -2239,7 +2241,7 @@ public sealed partial class AppServices : IDisposable
     void StopLink()
     {
         StopQtcShare();
-        Ui(() => { UpdateTxBan(); UpdateNetBar(); });
+        Ui(() => { UpdateTxBan(); UpdateNetBar(); ShowLine(); });
         var l = _link; _link = null;
         if (l != null) Safe(() => l.Dispose());
         Safe(() => _linkSaver?.Dispose()); _linkSaver = null;   // dopo: scrive anche gli ultimi arrivati

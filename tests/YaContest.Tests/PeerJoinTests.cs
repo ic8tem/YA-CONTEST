@@ -78,7 +78,8 @@ public class PeerJoinTests
                 try
                 {
                     using var t = await l.AcceptTcpClientAsync(cts.Token); using var r = new StreamReader(t.GetStream());
-                    await r.ReadLineAsync(); await r.ReadLineAsync();   // hello e status
+                    if ((await r.ReadLineAsync())?.StartsWith('{') != true) continue;   // come le versioni vecchie: una prima riga che non capisce, e chiude
+                    await r.ReadLineAsync();   // hello e status
                     if (answer() is { } a) { await t.GetStream().WriteAsync(System.Text.Encoding.UTF8.GetBytes(a + "\n")); await r.ReadLineAsync(); }
                 }
                 catch { }

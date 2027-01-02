@@ -60,6 +60,10 @@ public static class PeerProtocol
     public const int Version = 1;
     public const int DefaultPort = 12070;
     public const int MaxLineBytes = 64 * 1024 * 1024;
+    /// <summary>Limite per chi non si è ancora fatto riconoscere.</summary>
+    public const int MaxFirstLine = 64 * 1024;
+    /// <summary>Porta proposta per chi si collega da internet: non è quella della rete locale, così sul router si apre solo questa.</summary>
+    public const int DefaultInternetPort = 12073;
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(10);
 
     public const string StopCq = "stopcq";
@@ -97,7 +101,13 @@ public static class PeerProtocol
         /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
         public LogSummary? Log { get; set; }
         /// <summary>Chiave pubblica di questo PC e numero a caso da firmare (null = versione vecchia).</summary>
-        public byte[]? Key { get; set; } public byte[]? Nonce { get; set; } }
+        public byte[]? Key { get; set; } public byte[]? Nonce { get; set; }
+        /// <summary>Sa fare il collegamento cifrato: se arriva in chiaro glielo si dice, e riprova.</summary>
+        public bool Enc { get; set; }
+        /// <summary>Chi si collega è in un'altra casa: il suo permesso di trasmettere scade da solo (<see cref="WelcomeBody.LeaseMs"/>).</summary>
+        public bool Far { get; set; }
+        /// <summary>Non conosce ancora la chiave della principale: anche se lei lo conosce, il codice va confrontato.</summary>
+        public bool NewHere { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
         /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
         public InterlockRules? RuleSet { get; set; }
@@ -106,7 +116,9 @@ public static class PeerProtocol
         /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
         public LogSummary? Log { get; set; }
         /// <summary>La firma della principale (<see cref="PeerPairing.Proof"/>); null = versione vecchia.</summary>
-        public byte[]? Sig { get; set; } }
+        public byte[]? Sig { get; set; }
+        /// <summary>Per quanti ms dall'ultimo segno di vita la principale tiene alla secondaria il permesso di trasmettere; 0 = rete locale, a linea caduta lo libera subito.</summary>
+        public long LeaseMs { get; set; } }
     /// <summary>I dati delle chiavi: ogni messaggio usa quelli che gli servono.</summary>
     public sealed class KeyBody { public byte[]? Commit { get; set; } public byte[]? Eph { get; set; } public byte[]? Nonce { get; set; } public byte[]? Key { get; set; } public byte[]? Sig { get; set; } public byte[]? Word { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
@@ -124,7 +136,7 @@ public static class PeerProtocol
     public sealed class StopCqBody { public string For { get; set; } = ""; }
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
     public sealed class ErrorBody { public string Text { get; set; } = "";
-        /// <summary>«word» = parola diversa, «clock» = orologio, «no» = ha detto di no l'operatore; vuoto = il resto.</summary>
+        /// <summary>«word» = parola diversa, «clock» = orologio, «no» = ha detto di no l'operatore, «cipher» = ci vuole il collegamento cifrato; vuoto = il resto.</summary>
         public string Code { get; set; } = "";
         /// <summary>Si può chiedere di entrare (join1).</summary>
         public bool Join { get; set; }
@@ -191,7 +203,7 @@ public static class PeerProtocol
 internal sealed class PeerConnection : IDisposable
 {
     readonly TcpClient _tcp;
-    readonly NetworkStream _s;
+    readonly Stream _s;
     readonly SemaphoreSlim _wl = new(1, 1);
     readonly string _self, _address;
     /// <summary>La parola con cui si firma e si controlla; vuota mentre un PC chiede di entrare.</summary>
@@ -218,9 +230,26 @@ internal sealed class PeerConnection : IDisposable
     public bool Heard { get; private set; }
     public int Dropped { get; private set; }
 
-    public PeerConnection(TcpClient tcp, string self, string secret)
+    /// <summary>Lunghezza massima di un messaggio: poca finché l'altro non si è fatto riconoscere.</summary>
+    public int MaxLine { get; set; } = PeerProtocol.MaxLineBytes;
+    /// <summary>La chiave dell'altro PC, dimostrata aprendo il collegamento cifrato; null = in chiaro.</summary>
+    public byte[]? Key => (_s as PeerCipherStream)?.PeerKey;
+    public bool Encrypted => _s is PeerCipherStream;
+    /// <summary>L'altro PC è in un'altra casa.</summary>
+    public bool Far { get; set; }
+    /// <summary>Andata e ritorno dell'ultimo ping, in ms; null = non ancora, o versione vecchia.</summary>
+    public int? Ms { get; private set; }
+    /// <summary>Perché il collegamento cifrato si è interrotto; vuoto = non è successo.</summary>
+    public string Fault { get; private set; } = "";
+    /// <summary>Millisecondi di un orologio che non torna mai indietro.</summary>
+    public static long NowMs => (long)(System.Diagnostics.Stopwatch.GetTimestamp() * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
+
+    /// <param name="stream">Il collegamento cifrato; null = in chiaro.</param>
+    /// <param name="first">Un byte già letto.</param>
+    public PeerConnection(TcpClient tcp, string self, string secret, PeerCipherStream? stream = null, byte? first = null)
     {
-        _tcp = tcp; _tcp.NoDelay = true; _s = tcp.GetStream(); _self = self; Secret = secret ?? "";
+        _tcp = tcp; _tcp.NoDelay = true; _s = stream ?? (Stream)tcp.GetStream(); _self = self; Secret = secret ?? "";
+        if (first is { } b) { _buf[0] = b; _bufLen = 1; }
         try { _address = (tcp.Client.RemoteEndPoint as System.Net.IPEndPoint)?.Address.ToString() ?? ""; } catch (Exception) { _address = ""; }
     }
 
@@ -245,8 +274,24 @@ internal sealed class PeerConnection : IDisposable
     {
         int bit = type == PeerProtocol.Ping ? 1 : 2;
         if ((Interlocked.Or(ref _clockOut, bit) & bit) != 0) return;
+        if (bit == 1 && body.T1 is { } t1) lock (_pings) { if (_pings.Count >= 20) _pings.Dequeue(); _pings.Enqueue((t1.Ticks, NowMs)); }
         _ = Go();
         async Task Go() { try { await SendAsync(type, body).ConfigureAwait(false); } finally { Interlocked.And(ref _clockOut, ~bit); } }
+    }
+
+    readonly Queue<(long T1, long At)> _pings = new();
+    /// <summary>È tornato il ping partito a quell'ora: segna il ritardo della linea e dice quando era partito (<see cref="NowMs"/>); null = non è uno dei nostri.</summary>
+    public long? PongOf(DateTime t1)
+    {
+        lock (_pings)
+            while (_pings.Count > 0)
+            {
+                var p = _pings.Dequeue();
+                if (p.T1 != t1.Ticks) continue;
+                Ms = (int)Math.Max(0, NowMs - p.At);
+                return p.At;
+            }
+        return null;
     }
 
     /// <summary>Prossimo messaggio valido; null a connessione chiusa. I messaggi non validi vengono saltati.</summary>
@@ -261,7 +306,7 @@ internal sealed class PeerConnection : IDisposable
                 int n;
                 try { n = await _s.ReadAsync(_buf, 0, _buf.Length).ConfigureAwait(false); }
                 catch (Exception) when (_closed || ct.IsCancellationRequested) { return null; }
-                catch (IOException) { return null; }
+                catch (IOException ex) { if (ex is PeerCipherException) { Fault = ex.Message; Dropped++; } return null; }
                 if (n <= 0) return null;
                 _bufLen = n; _bufPos = 0;
                 Interlocked.Exchange(ref _lastRx, DateTime.UtcNow.Ticks);
@@ -269,7 +314,7 @@ internal sealed class PeerConnection : IDisposable
             int nl = Array.IndexOf(_buf, (byte)'\n', _bufPos, _bufLen - _bufPos);
             if (nl < 0) { acc.Write(_buf, _bufPos, _bufLen - _bufPos); _bufPos = _bufLen; }
             else { acc.Write(_buf, _bufPos, nl - _bufPos); _bufPos = nl + 1; }
-            if (acc.Length > PeerProtocol.MaxLineBytes) throw new InvalidDataException("riga troppo lunga");
+            if (acc.Length > MaxLine) throw new InvalidDataException("riga troppo lunga");
             if (nl < 0) continue;
 
             var line = Encoding.UTF8.GetString(acc.GetBuffer(), 0, (int)acc.Length).Trim();
@@ -300,6 +345,6 @@ internal sealed class PeerConnection : IDisposable
     {
         if (_closed) return;
         _closed = true;
-        try { _tcp.Dispose(); } catch { }
+        try { _tcp.Dispose(); if (_s is PeerCipherStream c) c.Dispose(); } catch { }
     }
 }

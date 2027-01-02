@@ -521,6 +521,11 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public string MultiOpSecret { get; set; } = "";        // parola segreta comune: la crea la principale, le altre la ricevono entrando
     public string MultiOpKey { get; set; } = "";           // chiave privata di questo PC in rete (il nome in «Key» la tiene fuori dal registro)
     public List<YaContest.Core.MultiOp.TrustedPeer> MultiOpTrusted { get; set; } = new();   // PC di fiducia
+    public bool MultiOpCipherOnly { get; set; }            // niente collegamenti in chiaro, nemmeno in rete locale
+    public bool MultiOpInternet { get; set; }              // principale: ascolta anche da internet, su una porta sua
+    public int MultiOpInternetPort { get; set; } = 12073;
+    public bool MultiOpFarAlone { get; set; }              // principale in un'altra casa e linea caduta: si trasmette lo stesso
+    public bool NetLineShow { get; set; } = true;          // «Rete cifrata, 45 ms» in alto, e la colonna Linea
     public string MultiOpRules { get; set; } = AppServices.AutoRules;   // automatica = dal regolamento del contest e dalla categoria
     public int MultiOpTx { get; set; } = 1;                // 1 = run (TX1), 2 = mult (TX2)
     public bool NetPopup { get; set; } = true;             // «Postazioni in rete» compare da sola quando arriva un messaggio

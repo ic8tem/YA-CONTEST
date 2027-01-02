@@ -841,6 +841,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _cluster, _udp, _servers, _backup, _cosbUser, _cosbPass, _runUser, _runPass, _custUser, _custPass, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
     readonly MultiOpTrustRows _moTrust;
+    readonly MultiOpLineRows _moLine;
     readonly List<QsoRoute> _routes = new();
     readonly StackPanel _routePanel;
     void FillRoutes()
@@ -1066,11 +1067,17 @@ public sealed class NetworkDialog : FormDialog
         _moOn = Row("Collega più postazioni", new CheckBox { IsChecked = s.MultiOpEnabled, Content = "Log condiviso, chat e interlock di trasmissione" }, "Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.");
         _moRole = Row("Questa postazione", Combo(new[] { "principale", "secondaria" }, s.MultiOpMaster ? "principale" : "secondaria"));
         _moStation = Row("Nome della postazione", Tb(s.MultiOpStation, true), "Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.");
-        _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).");
+        _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10). Da un'altra casa: l'indirizzo internet della principale, e sotto la sua porta per internet.");
         _moPort = Row("Porta TCP", Num(s.MultiOpPort, 1024, 65535));
         _moSecret = new TextBox { Text = s.MultiOpSecret, PasswordChar = '•', MinWidth = 220 }; _moTrust = new MultiOpTrustRows(s, _moSecret);
         Row("Parola segreta", _moTrust.Word, "La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.");
         Row("PC di fiducia", _moTrust.List, "I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.");
+        _moLine = new MultiOpLineRows(s, Num(s.MultiOpInternetPort, 1024, 65535));
+        Row("Collegamento", _moLine.CipherOnly, MultiOpLineRows.CipherHelp);
+        Row("Da altre case", _moLine.Internet, MultiOpLineRows.InternetHelp);
+        Row("Porta per internet", _moLine.Port, MultiOpLineRows.PortHelp);
+        Row("Linea caduta", _moLine.Alone, MultiOpLineRows.AloneHelp);
+        Row("Linea in vista", _moLine.Show, MultiOpLineRows.ShowHelp);
         var ruleNames = new List<string> { AppServices.AutoRules };
         ruleNames.AddRange(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name));
         string auto = "";
@@ -1112,7 +1119,7 @@ public sealed class NetworkDialog : FormDialog
         _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
         _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
-        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save();
+        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save(); _moLine.Save();
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
         _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();

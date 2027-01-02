@@ -239,7 +239,7 @@ public sealed partial class MainWindow : Window
         var menu = BuildMenu();
         var top = new DockPanel { Height = 30, Margin = new Thickness(8, 0) };
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, VerticalAlignment = VerticalAlignment.Center };
-        right.Children.Add(_endNote); right.Children.Add(_pauseNote); right.Children.Add(_bandNote); right.Children.Add(_clock);
+        right.Children.Add(_netLine); right.Children.Add(_endNote); right.Children.Add(_pauseNote); right.Children.Add(_bandNote); right.Children.Add(_clock);
         DockPanel.SetDock(right, Dock.Right); top.Children.Add(right);
         DockPanel.SetDock(menu, Dock.Left); top.Children.Add(menu);
         // il titolo prende il posto che resta: con le scritte dei tempi, su uno schermo stretto, si accorcia lui

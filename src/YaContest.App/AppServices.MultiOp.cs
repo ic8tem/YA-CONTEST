@@ -24,7 +24,7 @@ public sealed partial class AppServices
     void MultiOpTick()
     {
         if (_link == null) return;
-        UpdateTxBan(); UpdateNetBar(); SendStatus();
+        UpdateTxBan(); UpdateNetBar(); SendStatus(); ShowLine();
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
@@ -63,10 +63,27 @@ public sealed partial class AppServices
         });
         link.JoinAsked += d => Ui(() => { if (_link == link && link.JoinPending == d) _w.AskJoin(d, link.MasterStation, () => link.JoinPending == d, c => OnJoinChoice(link, d, c)); });
         WatchEntry(link);
+        link.TxLeaseLost += why => Ui(() => { if (_link == link) { AbortTx(); _w.TxLost(why); } });
         int before = 0;
         link.PeersChanged += p => { if (p.Count < before) Ui(() => _clashFrom ??= DateTime.UtcNow.AddMinutes(-1)); before = p.Count; };   // principale: una secondaria è caduta
         link.SyncCompleted += _ => Ui(() => { if (_link == link) CheckSerialClashes(link); });
     }
+
+    // ------------------------------------------------------------------ linea cifrata e da altre case
+    void ShowLine() => _w.ShowNetLine(_s.NetLineShow ? _link?.LineText ?? "" : "");
+
+    /// <summary>«cifrato, 45 ms»; vuoto = non collegata direttamente a questa, o non la si vuole vedere.</summary>
+    public string LineOf(string station) => _s.NetLineShow ? _link?.LineOf(station)?.ToString() ?? "" : "";
+
+    /// <summary>Porta aperta per internet (0 = spenta), tentativi respinti, minuti che restano per un PC nuovo.</summary>
+    public (int Port, int Rejected, int NewMinutes) InternetState => _link is { InternetPort: > 0 } l ? (l.InternetPort, l.Rejected, (int)Math.Ceiling(l.NewAllowedFor?.TotalMinutes ?? 0)) : default;
+
+    /// <summary>Apre o chiude i dieci minuti in cui un PC mai visto può chiedere di entrare da internet.</summary>
+    public void LetNewIn() { if (_link is { } l) l.LetNewIn(l.NewAllowedFor == null ? TimeSpan.FromMinutes(10) : TimeSpan.Zero); }
+
+    /// <summary>Il pulsante che riapre la trasmissione quando la linea con la principale di un'altra casa è caduta.</summary>
+    (string, Action?) AloneButton(PeerLink l) => ("Trasmetti lo stesso", l.TxStopped ? () => { l.AllowAlone(); UpdateNetBar(); } : null);
+    static string AloneNote(PeerLink l) => l.TxStopped ? ". TX fermo: non si sa chi trasmette" : "";
 
     // ------------------------------------------------------------------ parola segreta e PC di fiducia
     bool _wordStaysEmpty;   // diventata principale di una rete senza parola: crearla adesso taglierebbe fuori le altre in gara
@@ -106,13 +123,16 @@ public sealed partial class AppServices
         {
             void Reply(bool ok) { if (l.JoinRequest is { } n && n.Station == q.Station && n.Code == q.Code) n.Reply(ok); }
             var who = q.Station + (q.Call.Length == 0 ? "" : string.Equals(q.Call, l.Options.LogCall, StringComparison.OrdinalIgnoreCase) ? $" ({q.Call})" : $" (ATTENZIONE, altro nominativo: {q.Call})");
-            if (q.KeyChanged) _w.ShowNetBar($"{who} si presenta con una chiave diversa da quella di prima" + (q.Code.Length > 0 ? $", codice {q.Code}" : "") + ": è lo stesso PC, reinstallato?", ("È lo stesso PC", () => Reply(true)), ("Rifiuta", () => Reply(false)));
+            if (q.Internet) who += " da internet";
+            if (q.PlainAgain) _w.ShowNetBar($"{who} prima si collegava cifrato e adesso no: ha una versione più vecchia?", ("Sì, fallo entrare", () => Reply(true)), ("Rifiuta", () => Reply(false)));
+            else if (q.KeyChanged) _w.ShowNetBar($"{who} si presenta con una chiave diversa da quella di prima" + (q.Code.Length > 0 ? $", codice {q.Code}" : "") + ": è lo stesso PC, reinstallato?", ("È lo stesso PC", () => Reply(true)), ("Rifiuta", () => Reply(false)));
             else _w.ShowNetBar($"{who} chiede di entrare in rete: su quel PC si legge il codice {q.Code}?", ("Accetta", () => Reply(true)), ("Rifiuta", () => Reply(false)));
         }
+        else if (l.CodeToConfirm) _w.ShowNetBar($"Chiesto di entrare in rete: senti a voce il codice che si legge sulla postazione principale. Qui è {l.JoinCode}", ("È lo stesso", () => l.ConfirmCode(true)), ("È diverso", () => l.ConfirmCode(false)));
         else if (l.JoinCode is { Length: > 0 } code) _w.ShowNetBar($"Chiesto di entrare in rete: sulla postazione principale controlla il codice {code} e premi Accetta");
-        else if (l.Refused is { Length: > 0 } why && (_s.NetDownBar || l.WaitsForOperator))
-            _w.ShowNetBar($"Non collegato: {why}. Si continua a registrare qui",
-                l.MasterKeyAlarm.Length > 0 ? ("È lo stesso PC", l.AcceptMasterKey) : ("Chiedi di nuovo", l.WaitsForOperator ? l.Retry : null));
+        else if (l.Refused is { Length: > 0 } why && (_s.NetDownBar || l.WaitsForOperator || l.TxStopped))
+            _w.ShowNetBar($"Non collegato: {why}. Si continua a registrare qui" + AloneNote(l),
+                l.MasterKeyAlarm.Length > 0 ? ("È lo stesso PC", l.AcceptMasterKey) : ("Chiedi di nuovo", l.WaitsForOperator ? l.Retry : null), AloneButton(l));
         else return false;
         return true;
     }
@@ -152,9 +172,9 @@ public sealed partial class AppServices
             _w.ShowNetBar($"Due postazioni principali: {(r.Station.Length > 0 ? r.Station : "un'altra")} lo è diventata" + (r.SinceUtc is { } t ? $" alle {t:HH:mm}" : "") + " mentre questa era scollegata",
                 ("Diventa secondaria", r.Host.Length > 0 ? () => BecomeSecondary(r) : null), ("Resta principale", () => { l.KeepMaster(); SaveLinkLog(); UpdateNetBar(); }));
         else if (l != null && EntryBar(l)) { }
-        else if (_s.NetDownBar && l?.DownSinceUtc is { } since && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
-            _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui",
-                ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)));
+        else if (l?.DownSinceUtc is { } since && (_s.NetDownBar || l.TxStopped) && DateTime.UtcNow - since > TimeSpan.FromSeconds(5))
+            _w.ShowNetBar($"Rete caduta dalle {since:HH:mm}: {(l.MasterStation.Length > 0 ? l.MasterStation : "la postazione principale")} non risponde. Si continua a registrare qui" + AloneNote(l),
+                ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)), AloneButton(l));
         else if (l == null && _notJoined.Length > 0)
             _w.ShowNetBar($"Non collegato a {_notJoined}: il log di qui non è quello della rete", ("Collega", StartLink));
         else if (_clashes.Count > 0)

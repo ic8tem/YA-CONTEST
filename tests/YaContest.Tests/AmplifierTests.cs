@@ -376,8 +376,10 @@ public class AmplifierTests
 
         sim.Silent = true;
         Assert.True(WaitFor(() => amp.Connection == DeviceStatus.Error));
+        int said = 0; amp.StatusChanged += _ => Interlocked.Increment(ref said);
         sim.Silent = false;
         Assert.True(WaitFor(() => amp.Connection == DeviceStatus.Connected));
+        Assert.True(WaitFor(() => Volatile.Read(ref said) > 0));   // stato ridetto anche se è uguale a prima: se no la barra resta «non collegato»
         amp.Close();
         port.Dispose();
     }

@@ -430,9 +430,15 @@ public sealed class RotorSet : IDisposable
     /// <summary>Rotore comandato: null = quelli della banda in uso.</summary>
     public RotorUnit? Selected { get; set; }
 
-    public RotorUnit Add(RotorConfig c, IRotator r) { var u = new RotorUnit(c, r) { NeedsHand = _needHand.Contains(Key(c)) }; _units.Add(u); return u; }
+    public RotorUnit Add(RotorConfig c, IRotator r)
+    {
+        var u = new RotorUnit(c, r) { NeedsHand = _needHand.Contains(Key(c)) }; _units.Add(u);
+        if (_stopDue.Remove(Key(c))) u.Stop();   // non è ancora collegato: lo si ritenta finché arriva, come prima
+        return u;
+    }
     // il fermo di sicurezza resta anche quando i rotori si riaprono (un OK in qualunque finestra delle impostazioni)
     readonly HashSet<(string, string, string, int)> _needHand = new();
+    readonly HashSet<(string, string, string, int)> _stopDue = new();   // STOP non ancora arrivato: passa al rotore riaperto
     static (string, string, string, int) Key(RotorConfig c) => (c.Type, c.Port, c.Host, c.RemoteNumber);
 
     /// <summary>
@@ -479,7 +485,9 @@ public sealed class RotorSet : IDisposable
     {
         foreach (var u in _units)
         {
-            if (u.NeedsHand) _needHand.Add(Key(u.Config)); else _needHand.Remove(Key(u.Config));
+            bool due = u.StopLost;
+            if (due) _stopDue.Add(Key(u.Config)); else _stopDue.Remove(Key(u.Config));
+            if (u.NeedsHand || due) _needHand.Add(Key(u.Config)); else _needHand.Remove(Key(u.Config));
             try { u.Dispose(); } catch { }
         }
         _units.Clear();

@@ -164,7 +164,7 @@ public sealed partial class VhfWindow : Window
         _link.LogChanged += (added, removed) => Dispatcher.UIThread.Post(() => _sked.OnLogChanged(added, removed));
         _link.AlertDone += d => Dispatcher.UIThread.Post(() => OnAlertDone(d, true));
         _link.Notice += m => Dispatcher.UIThread.Post(() => ShowNote("⚠ YA-CONTEST: " + m, 20));
-        _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
+        _link.Lost += () => Dispatcher.UIThread.Post(() => _ = LinkLostAsync());
         _link.Quit += () => Dispatcher.UIThread.Post(() => { if (Program.Auto) Close(); });
         _link.GuideAsked += p => Dispatcher.UIThread.Post(() => GuideFromMain(p));
         RestartAirScout();
@@ -178,6 +178,7 @@ public sealed partial class VhfWindow : Window
         };
         Closing += (_, _) =>
         {
+            _gone = true;
             _s.Width = Width; _s.Height = Height; _s.X = Position.X; _s.Y = Position.Y; _s.Save();
             _pan.Shutdown();   // l'SDR torna libero per YA-CONTEST
             _timer.Stop(); _fetchCts?.Cancel(); _tools.Dispose(); _kst.Dispose(); _as?.Dispose(); _link.Dispose();
@@ -192,6 +193,7 @@ public sealed partial class VhfWindow : Window
     }
 
     string Band => _link.Band.Length > 0 ? _link.Band : "2";
+    bool _gone;   // la finestra si chiude, o il programma principale non c'è più
 
     static Border Box(string title, Control body)
     {
@@ -203,8 +205,24 @@ public sealed partial class VhfWindow : Window
 
     static string Row(string call, string loc, string km, string az, string air, string bands) => $"{Lang.T(call, 11),-11} {loc,-6} {km,5} {az,4} {air,-6} {Lang.T(bands)}";
 
+    /// <summary>
+    /// Collegamento caduto: se YA-CONTEST c'è ancora (aveva scollegato questa finestra perché era ferma) ci si ricollega e il log arriva da
+    /// capo; se no si è chiuso lui. L'SDR non si riprende da soli: intanto può averlo riaperto il programma.
+    /// </summary>
+    async Task LinkLostAsync()
+    {
+        if (_gone) return;
+        _pan.LinkLost();
+        if (!await _link.ConnectAsync()) { MainGone(); return; }
+        if (_gone) return;
+        _alertsSent = "-";
+        ShowNote("Collegamento con YA-CONTEST ripreso", 20);
+    }
+
     void MainGone()
     {
+        if (_gone) return;
+        _gone = true;
         if (Program.Auto) { Close(); return; }   // l'ha aperto lui: si chiude con lui
         _timer.Stop();
         _pan.Shutdown();   // l'SDR torna libero anche se questa finestra resta aperta

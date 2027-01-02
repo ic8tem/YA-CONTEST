@@ -72,6 +72,7 @@ public sealed class MainLink : IDisposable
     {
         try
         {
+            try { _tcp?.Dispose(); } catch { }   // ricollegamento
             _tcp = new TcpClient();
             using (var cts = new CancellationTokenSource(3000)) await _tcp.ConnectAsync("127.0.0.1", _port, cts.Token);
             _w = new StreamWriter(_tcp.GetStream(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };

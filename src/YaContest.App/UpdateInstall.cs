@@ -561,6 +561,9 @@ public static partial class Updater
 
         """;
 
+    /// <summary>La prima versione che, aperta, toglie la copia di prima: da una più vecchia la conferma non arriverebbe mai.</summary>
+    public static readonly Version FirstConfirms = new(0, 9, 12);
+
     /// <summary>La versione nuova dell'AppImage o dell'app di macOS è partita: quella di prima, tenuta accanto, si può togliere.</summary>
     public static void ConfirmReplace(string? target)
     {
@@ -611,7 +614,7 @@ public static partial class Updater
         return StartScript(script, new()
         {
             ["YA_NUOVO"] = fresh, ["YA_APP"] = target, ["YA_PID"] = pid == 0 ? "" : pid.ToString(), ["YA_RIAPRI"] = restart ? "1" : "0",
-            ["YA_MAC"] = macApp ? "1" : "0", ["YA_ESITO"] = outcome, ["YA_VERSIONE"] = version.ToString(3),
+            ["YA_CONFERMA"] = version >= FirstConfirms ? "1" : "0", ["YA_MAC"] = macApp ? "1" : "0", ["YA_ESITO"] = outcome, ["YA_VERSIONE"] = version.ToString(3),
         });
     }
 
@@ -626,7 +629,7 @@ public static partial class Updater
         trap '' HUP
         while [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done
         n="$YA_APP.nuovo"; v="$YA_APP.vecchio"
-        if sostituisci; then rm -rf "$YA_NUOVO"
+        if sostituisci; then rm -rf "$YA_NUOVO"; [ "$YA_CONFERMA" != 0 ] || rm -rf "$v"
         else rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi
         if [ "$YA_RIAPRI" = 1 ]; then
           apri

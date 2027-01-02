@@ -158,6 +158,7 @@ public sealed class ElecraftKpa1500Amplifier : IDisposable
     bool _triedOnce;
     PortLink? _link;
     int _misses;
+    bool _again;
     string _fw = "", _sn = "";
 
     public ElecraftKpa1500Amplifier(SharedPort port, ElecraftKpa1500Settings? settings = null, bool releasePortOnDispose = true)
@@ -250,7 +251,7 @@ public sealed class ElecraftKpa1500Amplifier : IDisposable
         EnsurePort();
         _link?.Dispose();
         _link = new PortLink(_port) { Trace = Trace };
-        _misses = 0;
+        _misses = 0; _again = true;   // dopo un ricollegamento lo stato si ridice anche se è uguale a prima
         _link.Discard();
         _link.Write(ElecraftKpa1500Protocol.Null);   // sveglia il microcontrollore se dorme
         if (Query("^OS;", "^OS") == null && Query("^OS;", "^OS") == null)
@@ -332,8 +333,8 @@ public sealed class ElecraftKpa1500Amplifier : IDisposable
     void Publish(ElecraftKpa1500Status s)
     {
         var old = Current;
-        if (s == old) return;
-        Current = s;
+        if (s == old && !_again) return;
+        _again = false; Current = s;
         try { StatusChanged?.Invoke(s); } catch { }
         if (s.Fault != "" && s.Fault != old.Fault) try { Fault?.Invoke(s.Fault); } catch { }
     }

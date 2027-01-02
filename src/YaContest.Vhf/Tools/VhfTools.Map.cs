@@ -37,12 +37,12 @@ public sealed partial class VhfTools
     {
         if (_map != null) { _map.Raise(); return; }
         var w = _map = new TropoMapWindow(_s);
-        w.Recheck += () => { if (_ductBusy) { _ductStopped = true; _ductCts?.Cancel(); } else { _ductStopped = false; _ = CheckDuctsAsync(true); } };
+        w.Recheck += () => { if (_ductBusy) { _ductStopped = true; _ownPause = DateTime.UtcNow.AddMinutes(15); _ductCts?.Cancel(); if (_tropoBusy && _tropoBusySrc == OwnSource) _tropoCts?.Cancel(); } else { _ductStopped = false; _ownPause = default; _ = CheckDuctsAsync(true); } };
         w.Turn += az => { PauseTour(); _link.Rotor(az); };
         w.Closed += (_, _) => { _map = null; _ductCts?.Cancel(); _s.Save(); };
         _own.Changed += ShowMapStatus;
         w.Closed += (_, _) => _own.Changed -= ShowMapStatus;
-        _ductStopped = false;
+        _ductStopped = false; _ownPause = default;
         RenderMap();
         if (TopLevel.GetTopLevel(MapButton) is Window owner) w.Show(owner); else w.Show();
         // senza verifica automatica si mostra quello che c'è già, senza rete

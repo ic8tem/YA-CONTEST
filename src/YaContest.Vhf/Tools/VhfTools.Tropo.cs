@@ -33,6 +33,8 @@ public sealed partial class VhfTools
     TextBlock _tropoCredit = null!;
     bool _tropoSrcSync, _tropoAgain;
     string _tropoBusySrc = "";
+    DateTime _ownPause;   // «Annulla» nella mappa: lo scaricamento non riparte da solo per un quarto d'ora
+    bool OwnPaused => _s.TropoSource == OwnSource && DateTime.UtcNow < _ownPause;
     // indice per direzione già calcolato (TropoIndexAt): vale per la stessa sorgente, gli stessi dati, lo stesso posto e la stessa ora
     readonly Dictionary<(int Az, int Km), double> _tropoAt = new();
     (string Src, int Ver, string Loc, DateTime Hour) _tropoAtKey;
@@ -97,7 +99,7 @@ public sealed partial class VhfTools
         _tropoStatus = T("Indice tropo: in attesa", Muted);
         _tropoBest = T("", Gold); _tropoBest.FontWeight = FontWeight.SemiBold;
         var refresh = new Button { Content = "Aggiorna" };
-        refresh.Click += (_, _) => _ = RefreshTropoAsync(true);
+        refresh.Click += (_, _) => { _ownPause = default; _ = RefreshTropoAsync(true); };
         _tropoSrc = new ComboBox { ItemsSource = TropoSourceItems.Select(x => x.Label).ToList(), MinWidth = 150 };
         ToolTip.SetTip(_tropoSrc, "Da dove viene l'indice: mappe di Hepburn e F5LEN, oppure la previsione propria calcolata qui dai profili del GFS");
         _tropoSrc.SelectionChanged += (_, _) => PickTropoSource();
@@ -134,7 +136,7 @@ public sealed partial class VhfTools
         _tropo.Changed += ShowStatus;
         _own.Changed += ShowStatus;
         // la previsione propria ha bisogno del locatore: parte appena YA-CONTEST lo manda (o se cambia zona)
-        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false); });
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_s.TropoSource == OwnSource && !OwnPaused && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false); });
         return dp;
     }
 

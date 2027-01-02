@@ -185,6 +185,7 @@ public sealed class PowerGeniusAmplifier : IDisposable
     readonly Queue<string> _lines = new();
     readonly AutoResetEvent _arrived = new(false);
     int _seq, _misses;
+    bool _again;
     bool _subscribed;
     string _fw = "";
 
@@ -256,7 +257,7 @@ public sealed class PowerGeniusAmplifier : IDisposable
         lock (_lines) { _lines.Clear(); _partial.Clear(); }
         if (!_subscribed) { _port.DataReceived += OnData; _subscribed = true; }
         EnsurePort();
-        _misses = 0;
+        _misses = 0; _again = true;   // dopo un ricollegamento lo stato si ridice anche se è uguale a prima
         // la riga "V…" arriva all'apertura; un collegamento già aperto da prima non la ripete
         var until = DateTime.UtcNow.AddMilliseconds(Settings.BannerTimeoutMs);
         while (NextLine(until) is string l)
@@ -354,8 +355,8 @@ public sealed class PowerGeniusAmplifier : IDisposable
     void Publish(PowerGeniusStatus s)
     {
         var old = Current;
-        if (s == old) return;
-        Current = s;
+        if (s == old && !_again) return;
+        _again = false; Current = s;
         try { StatusChanged?.Invoke(s); } catch { }
         if (s.Fault != "" && s.Fault != old.Fault) try { Fault?.Invoke(s.Fault); } catch { }
     }

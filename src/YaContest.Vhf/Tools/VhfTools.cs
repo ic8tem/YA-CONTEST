@@ -88,9 +88,9 @@ public sealed partial class VhfTools : IDisposable
     public void Tick()
     {
         _tick++;
-        if (_tick == 3 || _tick % 600 == 0) _ = RefreshTropoAsync(false);   // all'avvio e poi ogni 10 minuti si guarda se le mappe sono vecchie
+        if (_tick == 3 || _tick % 600 == 0) { if (!OwnPaused) _ = RefreshTropoAsync(false); }   // all'avvio e poi ogni 10 minuti si guarda se le mappe sono vecchie
         // locatore cambiato mentre si scaricava: la previsione propria si riguarda ogni minuto (le attese le decide NeedsUpdate)
-        else if (_tick % 60 == 0 && _s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false);
+        else if (_tick % 60 == 0 && _s.TropoSource == OwnSource && !OwnPaused && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false);
         PointingTick();
         if (_tick % 5 == 0) RenderBeam();
         if (_tick % 60 == 0) { RenderMoonNow(); TropoClock(); MapClock(); }
@@ -98,7 +98,7 @@ public sealed partial class VhfTools : IDisposable
 
     public void SettingsChanged()
     {
-        _syncPointing?.Invoke();
+        _syncPointing?.Invoke(); _ownPause = default;
         _tropo.RegionEnabled = RegionOn;
         _ = RefreshTropoAsync(false, reload: true);
         MapButton.IsVisible = _s.TropoMap; if (!_s.TropoMap) _map?.Close();

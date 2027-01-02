@@ -75,4 +75,20 @@ public class AlertTests
         var s = new VhfSettings();
         Assert.True(s.SkedAlert && s.KstAlert && s.MainAlerts && s.KstExchangeCheck); Assert.Equal(3, s.SkedLeadMinutes);
     }
+
+    [Fact]
+    public async Task Modulo_fermo_poi_si_ricollega_e_riceve_il_log_da_capo()
+    {
+        int port = 44000 + Random.Shared.Next(2000); var log = new List<VhfLinkQso>();
+        using var srv = new VhfLinkServer(() => new VhfLinkHello { MyCall = "IC8TEM", Qsos = log.ToList() }, port) { WriteTimeout = TimeSpan.FromMilliseconds(300) }; srv.Start();
+        using var l = new MainLink(port); using var go = new ManualResetEventSlim(true);
+        l.Other += (_, _) => go.Wait(20000);                                         // la finestra del modulo è ferma: non si legge più
+        var lost = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously); l.Lost += () => lost.TrySetResult();
+        Assert.True(await l.ConnectAsync()); for (int i = 0; i < 100 && srv.Clients == 0; i++) await Task.Delay(20);
+        go.Reset(); var big = new string('x', 100_000); for (int i = 0; i < 300; i++) srv.Send(new { t = "prova", big });
+        for (int i = 0; i < 300 && srv.Clients > 0; i++) await Task.Delay(20); Assert.Equal(0, srv.Clients);
+        log.Add(new VhfLinkQso { Call = "9A2AA", Band = "2", Loc = "JN75AA" }); go.Set(); await lost.Task.WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.True(await l.ConnectAsync());
+        for (int i = 0; i < 200 && !l.Worked("9A2AA", "2"); i++) await Task.Delay(20); Assert.True(l.Worked("9A2AA", "2"));
+    }
 }

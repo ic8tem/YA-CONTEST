@@ -608,7 +608,7 @@ public sealed partial class AppServices : IDisposable
             var g = _ampGuard = new AmpBandGuard(a, () => new AmpBandOptions
             {
                 AmpType = _s.AmpType, Excluded = AmpExcluded, Action = _s.AmpOutOfBand, AutoOperate = _s.AmpAutoOperate, ContestWarn = _s.AmpContestBandWarn,
-            }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m)));
+            }, () => _w.Session?.Def.Bands, m => Ui(() => _w.Toast(m))) { RadioBusy = () => RadioOnAir || PttStuck, HoldMs = 1500 };
             a.Changed += v => { Ui(() => _w.SetAmpStatus(v.Compact(), v.Fault.Length > 0)); try { g.OnStateChanged(); } catch { } };
             WireAmpAir(a);
             a.Alert += m => Ui(() => _w.Toast(m));
@@ -1437,6 +1437,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 if (!(gate = await TxGate().ConfigureAwait(false))) return;
+                if (cts.IsCancellationRequested) return;   // fermato mentre si aspettava l'amplificatore o il permesso
                 if (await RemoteTuneAsync(cts.Token).ConfigureAwait(false)) return;   // accordatore della radio remota
                 var rig = _rig;
                 bool rigOk = rig != null && rig.Status == DeviceStatus.Connected;
@@ -1458,6 +1459,7 @@ public sealed partial class AppServices : IDisposable
                 }
                 if (_cw is AudioCwKeyer ak) { await ak.TuneAsync(dur, cts.Token).ConfigureAwait(false); return; }
                 if (rigOk && mode is not Mode.CW) { restore = mode; await rig!.SetModeAsync(Mode.CW).ConfigureAwait(false); await Task.Delay(150).ConfigureAwait(false); }
+                if (cts.IsCancellationRequested) return;
                 bool done = _cw != null && await _cw.TuneAsync(dur, cts.Token).ConfigureAwait(false);
                 if (!done && _cw is { IsSending: true }) Ui(() => _w.Toast(TuneBusy));   // una macro partita nel frattempo: niente cambio di modo
                 else if (!done && rigOk)
@@ -1466,7 +1468,7 @@ public sealed partial class AppServices : IDisposable
                     restore ??= mode;
                     await rig!.SetModeAsync(Mode.RTTY).ConfigureAwait(false);
                     await Task.Delay(150).ConfigureAwait(false);
-                    if (_catPtt is not { } cp) return;
+                    if (_catPtt is not { } cp || cts.IsCancellationRequested) return;
                     await cp.OnAsync().ConfigureAwait(false);
                     try { await Task.Delay(dur, cts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { }
                     finally { await cp.OffAsync().ConfigureAwait(false); }

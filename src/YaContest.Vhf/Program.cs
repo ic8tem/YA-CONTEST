@@ -60,6 +60,7 @@ public sealed class VhfApp : Application
             var running = Task.Run(() => MainLink.MainRunningAsync()).GetAwaiter().GetResult();   // fuori dal thread dell'interfaccia: niente stallo
             VhfLog.Write(YaContest.Core.Diag.LogTopic.Contest, "Avvio", running ? "programma principale trovato" : "programma principale NON trovato");
             if (!running && Program.Auto) Environment.Exit(0);   // chiuso intanto
+            if (!running) OneModule.Release();   // c'è solo l'avviso: non deve impedire di riaprire il modulo
             d.MainWindow = running ? new VhfWindow { ShowActivated = !Program.Auto } : NotRunning();
         }
         base.OnFrameworkInitializationCompleted();

@@ -61,7 +61,8 @@ public sealed class NetWindow : Window
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
         _timer.Tick += (_, _) => Fill();
         Opened += (_, _) => { Fill(); FillMessages(); _timer.Start(); };
-        Closing += (_, _) => { _timer.Stop(); Remember(); };
+        Closing += (_, _) => Remember();
+        Closed += (_, _) => _timer.Stop();   // non in Closing: con «Resta» alla domanda di chiusura la finestra rimane e si deve aggiornare
     }
 
     // ------------------------------------------------------------------ posto sullo schermo

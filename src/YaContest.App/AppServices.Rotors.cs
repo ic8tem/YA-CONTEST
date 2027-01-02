@@ -353,6 +353,7 @@ public sealed partial class AppServices
     {
         var c = _itc;
         if (c == null || RemoteTuner == null) return false;
+        if (ct.IsCancellationRequested) return true;
         if (c.PeerVersion.Trim() == "P3 0.6.3") Ui(() => _w.Toast("Server IP-TRX-CTRL 0.6.3: l'accordatura può bloccare la trasmissione per qualche minuto (precedenza a chi è alla radio); aggiorna il server alla 0.6.4"));
         c.SetRadioCtl("TUNE", 1);
         var t0 = DateTime.UtcNow; bool seen = false;

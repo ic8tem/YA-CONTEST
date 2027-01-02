@@ -355,6 +355,17 @@ public sealed class UpdateInstallTests : IDisposable
         Assert.Equal(!resta, File.Exists(visto));
     }
 
+    /// <summary>Una versione che non sa confermare (fino alla 0.9.11) si chiude come vuole l'utente: non deve tornare quella da cui si scappava.</summary>
+    [Fact]
+    public void AppImage_tornati_a_una_versione_vecchia_si_resta_li()
+    {
+        if (Win) return;
+        string app = Path.Combine(_d, "l'altra.AppImage"), neu = Path.Combine(_d, "n.AppImage"), esito = Path.Combine(_d, "esito");
+        File.WriteAllText(app, "#!/bin/sh\n"); File.WriteAllText(neu, "#!/bin/sh\nsleep 1\n");
+        Wait(Updater.StartReplace(neu, app, 0, true, false, esito, new Version(0, 9, 5)));
+        Assert.Contains("sleep", File.ReadAllText(app)); Assert.False(File.Exists(app + ".vecchio")); Assert.False(File.Exists(esito));
+    }
+
     [Fact]
     public void La_versione_di_prima_si_toglie_solo_a_programma_partito()
     {

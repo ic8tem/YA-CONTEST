@@ -145,4 +145,28 @@ public class RotorStopTests
         using var r = new UdpRotator(RotatorUdpFormat.PstRotator, "non.esiste.invalid", 12000); Assert.False(r.PositionFresh);
         Assert.ThrowsAny<AggregateException>(() => r.StopAsync().Wait(15000));
     }
+
+    [Fact]
+    public void STOP_non_arrivato_passa_al_rotore_riaperto()
+    {
+        var c = new RotorConfig { Type = "gs232", Port = "COM9" }; using var set = new RotorSet();
+        var f = new Fake { Fail = new IOException("porta caduta"), Status = DeviceStatus.Error };
+        set.Add(c, f).Stop(T); set.Dispose();                                        // OK nelle impostazioni mentre si ritenta
+        var g = new Fake { Fail = new IOException("non ancora"), Status = DeviceStatus.Error }; var u = set.Add(c, g);
+        Assert.Equal(1, g.Stops); Assert.True(u.NeedsHand);
+        g.Fail = null; g.Status = DeviceStatus.Connected; var now = DateTime.UtcNow; for (int s = 1; s <= 20; s++) u.TickStop(now.AddSeconds(s));
+        Assert.Equal(2, g.Stops); Assert.Equal("", u.CommandError);
+        set.Dispose(); var h = new Fake(); set.Add(c, h); Assert.Equal(0, h.Stops);   // arrivato: non si ripete
+    }
+
+    [Fact]
+    public async Task Rotore_che_non_legge_la_posizione_ritrova_la_porta()
+    {
+        var usb = new PlugPort(); var port = new SharedPort(usb).Acquire();
+        using var r = new EasyCommRotator(port, false) { PollIntervalMs = 20, ReconnectDelayMs = 50 };
+        await r.ConnectAsync(); Assert.False(r.CanReadPosition); Assert.Equal(DeviceStatus.Connected, r.Status);
+        usb.Unplug(); Assert.True(await PlugPort.Wait(() => r.Status == DeviceStatus.Error), r.Status.ToString());
+        usb.Plugged = true; Assert.True(await PlugPort.Wait(() => r.Status == DeviceStatus.Connected)); Assert.Equal(2, usb.Opens);
+        await r.SetAzimuthAsync(90).WaitAsync(TimeSpan.FromSeconds(5));
+    }
 }

@@ -61,6 +61,7 @@ public sealed class AmpBandGuard
     string _told = "";          // ultima banda vista in ricezione
     string _unconfirmed = "";   // banda per cui l'amplificatore è stato messo in STBY perché non la confermava
     string _pendingBand = "", _lastWarned = "", _lastContestWarned = "";
+    bool _lastOper, _lostTold;  // ultimo stato certo: era in OPER; e se si è già detto che non si sa più
     readonly object _lock = new();
 
     public AmpBandGuard(IAmpTarget a, Func<AmpBandOptions> options, Func<IReadOnlyCollection<string>?> contestBands, Action<string> toast)
@@ -69,7 +70,14 @@ public sealed class AmpBandGuard
     }
 
     public bool StandbyByProgram { get { lock (_lock) return _stbyByUs; } }
-    bool Transmitting => _tx || _a.Transmitting;
+    /// <summary>In aria per altre vie: pedale, microfono, un altro programma, o il PTT che la radio non ha rilasciato.</summary>
+    public Func<bool> RadioBusy { get; set; } = () => false;
+    /// <summary>Dopo un messaggio in STBY messo dal programma: attesa prima di rimettere OPER (il pedale si legge dal CAT con un po' di ritardo).</summary>
+    public int HoldMs { get; set; }
+    bool Transmitting => _tx || _a.Transmitting || RadioBusy();
+
+    /// <summary>Da chiamare di continuo: la fine di una trasmissione fatta a mano non la dice nessuno.</summary>
+    public void Tick() { Received(); TryRestore(); }
 
     public AmpBandVerdict Verdict(double khz) => AmpBandPolicy.EvaluateKHz(_s.AmpType, khz, _s.Excluded);
 
@@ -130,6 +138,7 @@ public sealed class AmpBandGuard
     {
         lock (_lock)
         {
+            if (_a.Connected && _a.Operate is { } oper) { _lastOper = oper; _lostTold = false; }
             if (_stbyByUs && _a.Operate == false) _sawStandby = true;
             else if (_stbyByUs && _sawStandby && _a.Operate == true) { _stbyByUs = false; _pendingBand = ""; }   // OPER rimesso a mano: da qui decide l'operatore
         }
@@ -180,7 +189,7 @@ public sealed class AmpBandGuard
             case "warn": return (true, "Ampli: " + why);
             case "block": return (false, "Trasmissione bloccata: " + why);
         }
-        if (_a.Operate != true) return (true, "");   // già in STBY o non collegato: la radio trasmette senza ampli
+        if (_a.Operate != true) return (true, Unknown());   // già in STBY o non collegato: la radio trasmette senza ampli
         return await StandbyAsync(why, $"Ampli in STBY: {why}", confirmMs).ConfigureAwait(false);
     }
 
@@ -197,7 +206,7 @@ public sealed class AmpBandGuard
             if (!_a.Connected || _a.Operate != true)
             {   // la radio trasmette senza ampli: intanto che parte, OPER non si rimette
                 lock (_lock) _armed = DateTime.UtcNow.AddSeconds(2);
-                return (true, "");
+                return (true, Unknown());
             }
             if (_a.OnBand(khz)) { lock (_lock) if (_unconfirmed == band) _unconfirmed = ""; return (true, ""); }
             // la banda la sceglie l'amplificatore, e dopo il nostro STBY l'operatore ha rimesso OPER: decide lui
@@ -209,6 +218,17 @@ public sealed class AmpBandGuard
         if (_a.Transmitting) return (false, $"Trasmissione bloccata: l'amplificatore sta già trasmettendo e {what}");   // mai STBY in trasmissione
         lock (_lock) { _unconfirmed = band; _last = khz; if (_s.AutoOperate) _pendingBand = band; }
         return await StandbyAsync("l'amplificatore " + what, $"Ampli in STBY: {what}, si trasmette con la sola radio", confirmMs).ConfigureAwait(false);
+    }
+
+    /// <summary>L'amplificatore era in OPER e non si sa più niente di lui: non si blocca, ma si dice, una volta per ogni caduta.</summary>
+    string Unknown()
+    {
+        lock (_lock)
+        {
+            if (_lostTold || !_lastOper || _a.Connected && _a.Operate != null) return "";
+            _lostTold = true;
+        }
+        return "Ampli: era in OPER e non risponde, controlla banda e STBY sull'amplificatore";
     }
 
     /// <summary>STBY e attesa della conferma; senza conferma non si trasmette.</summary>
@@ -228,7 +248,7 @@ public sealed class AmpBandGuard
     public void SetTransmitting(bool tx)
     {
         _tx = tx;
-        lock (_lock) { _armed = default; if (tx) _wasTx = true; }
+        lock (_lock) { _armed = !tx && _stbyByUs && HoldMs > 0 ? DateTime.UtcNow.AddMilliseconds(HoldMs) : default; if (tx) _wasTx = true; }
         _a.SetTransmitting(tx);
         if (!tx) { Received(); TryRestore(); }
     }

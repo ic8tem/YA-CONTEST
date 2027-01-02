@@ -18,6 +18,9 @@ public sealed partial class RotorUnit
     double _stopPos;
     DateTime _stopBegan, _stopSent;
 
+    /// <summary>Lo STOP non è ancora arrivato al controllore, e chiudendo adesso si perde.</summary>
+    internal bool StopLost { get { lock (_lock) return _stop == StopPhase.Failed || _stop == StopPhase.Sending && Rotator.Status != DeviceStatus.Connected; } }
+
     /// <summary>Perché l'ultimo STOP non è arrivato.</summary>
     public string StopError { get; private set; } = "";
 

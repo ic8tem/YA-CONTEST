@@ -96,7 +96,8 @@ public sealed class RateWindow : Window
         // il rate «ultimi N minuti» cambia anche senza QSO nuovi
         _tick.Tick += (_, _) => Fill();
         _tick.Start();
-        Closed += (_, _) => { _tick.Stop(); SaveTarget(); };
+        Closing += (_, _) => SaveTarget();   // prima dell'ultimo salvataggio della finestra principale
+        Closed += (_, _) => _tick.Stop();
         Fill();
     }
 

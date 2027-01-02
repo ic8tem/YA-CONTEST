@@ -168,4 +168,37 @@ public class AmpBandTxTests
         ends[3].SetResult(); for (int i = 0; i < 200 && f.GoingElsewhere(""); i++) await Task.Delay(10);
         f.Go(14025); Assert.Equal(4, sent.Count); f.Go(14025, again: true); Assert.Equal(5, sent.Count);   // spento e riacceso: si richiede
     }
+
+    [Fact]
+    public async Task OPER_aspetta_anche_il_pedale_e_il_PTT_rimasto_su()
+    {
+        var (g, a, _, _) = Make(); bool air = false; g.RadioBusy = () => air; g.OnFrequency(7010); a.Log.Clear();
+        Assert.True((await g.BeforeTransmitAsync(7010, 50)).Ok); Assert.Contains("STBY", a.All);   // la banda non la conferma: sola radio
+        g.SetTransmitting(true); air = true; g.SetTransmitting(false);   // fine del messaggio, ma la radio è ancora in aria
+        a.Band = "40"; g.OnStateChanged(); g.Tick(); Assert.DoesNotContain("OPER", a.All);
+        air = false; g.Tick(); Assert.Contains("OPER", a.All);
+    }
+
+    [Fact]
+    public async Task Dopo_un_messaggio_in_STBY_si_lascia_il_tempo_di_leggere_il_pedale()
+    {
+        var (g, a, _, _) = Make(); g.HoldMs = 300; g.OnFrequency(7010);
+        Assert.True((await g.BeforeTransmitAsync(7010, 50)).Ok);
+        g.SetTransmitting(true); a.Band = "40"; g.SetTransmitting(false); g.Tick(); Assert.DoesNotContain("OPER", a.All);
+        await Task.Delay(400); g.Tick(); Assert.Contains("OPER", a.All);
+    }
+
+    [Fact]
+    public async Task Amplificatore_perso_mentre_era_in_OPER_si_dice_una_volta()
+    {
+        var (g, a, _, _) = Make("40"); g.OnStateChanged();
+        a.Connected = false; a.Operate = null;
+        var r = await g.BeforeTransmitAsync(14025, 50); Assert.True(r.Ok); Assert.Contains("non risponde", r.Message);
+        Assert.Equal((true, ""), await g.BeforeTransmitAsync(7010, 50));            // già detto
+        a.Connected = true; Assert.Equal((true, ""), await g.BeforeTransmitAsync(14025, 50));
+        a.Operate = true; g.OnStateChanged(); a.Operate = null;                      // tornato e poi di nuovo muto, su una banda esclusa
+        r = await g.BeforeTransmitAsync(7010, 50); Assert.True(r.Ok); Assert.Contains("non risponde", r.Message);
+        (g, a, _, _) = Make(); a.Operate = false; g.OnStateChanged(); a.Connected = false; a.Operate = null;
+        Assert.Equal((true, ""), await g.BeforeTransmitAsync(14025, 50));            // era in STBY: niente da dire
+    }
 }

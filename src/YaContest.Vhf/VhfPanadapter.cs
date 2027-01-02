@@ -201,6 +201,9 @@ public sealed class VhfPanadapter : UserControl
         me.Closed += (_, _) => _detach.IsEnabled = _panel != null;
     }
 
+    /// <summary>Collegamento caduto: il programma si è già ripreso l'SDR.</summary>
+    public void LinkLost() { if (_state != State.Closed) CloseSdr(release: false, "Collegamento con YA-CONTEST interrotto: premi «Apri il panadapter» per riaprirlo qui"); }
+
     /// <summary>Chiusura del modulo: l'SDR si chiude e torna libero per YA-CONTEST.</summary>
     public void Shutdown()
     {

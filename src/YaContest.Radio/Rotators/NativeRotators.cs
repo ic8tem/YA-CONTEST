@@ -108,6 +108,13 @@ public abstract class PortRotator : RotatorBase
 
     protected override void DoClose() { try { L?.Dispose(); } catch { } }
 
+    /// <summary>Anche chi non legge la posizione deve accorgersi della porta caduta, se no non la riapre più nessuno.</summary>
+    protected override void DoPoll()
+    {
+        if (!_port.IsOpen) throw new IOException(_port.Name + ": porta persa");
+        base.DoPoll();
+    }
+
     public override void Dispose()
     {
         base.Dispose();

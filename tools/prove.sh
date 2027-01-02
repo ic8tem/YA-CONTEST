@@ -92,9 +92,14 @@ una() {   # una <progetto> <minuti> [filtro]
   cat "$t/log"
   [ $e != 0 ] || return 0
   fallite "$t/uno.trx" > "$t/rosse"
+  # tempo scaduto: l'esito non si scrive, ma le prove già fallite si leggono nel registro
+  if [ $e = 124 ] || [ $e = 137 ]; then
+    nota avvisi "$p: non ha finito in $min minuti"
+    sed -n 's/^.*\] *\(YaContest[A-Za-z0-9_.]*\).*\[FAIL\].*$/\1|fallita prima che scadesse il tempo/p' "$t/log" | tr -d '\r' | sort -u > "$t/rosse"
+    [ -s "$t/rosse" ] || return 0
+  fi
   if [ ! -s "$t/rosse" ]; then
-    if [ $e = 124 ] || [ $e = 137 ]; then nota avvisi "$p: non ha finito in $min minuti"
-    elif [ -f "$t/uno.trx" ] || grep -qi 'crash' "$t/log"; then nota difetti "$p: le prove si sono interrotte (codice $e)"
+    if [ -f "$t/uno.trx" ] || grep -qi 'crash' "$t/log"; then nota difetti "$p: le prove si sono interrotte (codice $e)"
     else nota avvisi "$p: le prove non sono partite (codice $e)"; fi
     return 0
   fi
@@ -143,8 +148,9 @@ windows() {
   t="$(mktemp -d)"; : > "$t/difetti"; : > "$t/avvisi"; printf '%s\n' "$LEGGI_TRX" > "$t/leggi.ps1"
   if ! dotnet --version > /dev/null 2>&1; then nota avvisi "manca il .NET SDK: prove non eseguite"
   else
-    una YaContest.Tests 40 "${FILTRO:-${senza#&}}"
-    [ -n "${FILTRO:-}" ] || { una YaContest.Vhf.Tests 10; una YaContest.Sdr.Tests 10; }
+    una YaContest.Tests 40 "${FILTRO:-FullyQualifiedName!~SimulationTests$senza}"
+    # le simulazioni dei contest da ultime: sono lunghe, e se il tempo non basta l'esito delle altre prove c'è già
+    [ -n "${FILTRO:-}" ] || { una YaContest.Vhf.Tests 10; una YaContest.Sdr.Tests 10; una YaContest.Tests 25 "FullyQualifiedName~SimulationTests"; }
   fi
   local e=0; riferisci "Prove su Windows" || e=1
   rm -rf "$t"; return $e

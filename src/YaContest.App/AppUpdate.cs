@@ -62,6 +62,7 @@ public sealed partial class AppServices
     /// </summary>
     void ReportOutcome()
     {
+        ConfirmStarted();
         // la sostituzione della cartella lascia l'esito lì: il programma è partito, quindi la copia vecchia si può togliere
         if (_pending == null && !_downloading && Updater.FinishSwap(AppContext.BaseDirectory) is { } swap)
         {
@@ -86,6 +87,14 @@ public sealed partial class AppServices
         Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{o}; dettagli in {Path.Combine(Updater.DownloadRoot(), "registro.txt")}");
         _w.Toast($"YA-CONTEST {o.Version.ToString(3)} non si è installato: {o.Reason}. Come fare è in Impostazioni › Rete › Aggiornamento automatico");
     }
+
+    /// <summary>AppImage e app di macOS: questa versione si apre, quindi quella di prima tenuta accanto non serve più (Updater.ReplaceScript).</summary>
+    static void ConfirmStarted() => Updater.ConfirmReplace(Kind switch
+    {
+        InstallKind.AppImage => Updater.AppImageFile(AppContext.BaseDirectory),
+        InstallKind.MacApp => Updater.MacBundle(AppContext.BaseDirectory),
+        _ => null,
+    });
 
     /// <summary>Impostazioni › Rete › Aggiornamento automatico: come si aggiorna questa installazione, ultimo controllo ed eventuale comando a mano.</summary>
     internal static string UpdateSummary(Settings s)
@@ -177,6 +186,8 @@ public sealed partial class AppServices
         _offered = rel.Tag;
         var kind = Kind;
         bool package = Updater.IsPackage(kind);
+        // file di due versioni: lo scaricamento cancellerebbe la copia vecchia che l'avviso all'avvio dice di rimettere
+        if (!manual && kind == InstallKind.Folder && Updater.Broken(AppContext.BaseDirectory)) return;
         // installazione già rifiutata o non riuscita: non si ripropone a ogni chiusura né a ogni avvio
         if (!manual && ReadOutcome() is { Retry: false } o && o.Version == rel.Version) return;
         if (!manual && _s.AppUpdateAuto && CanDownload(rel, kind))
@@ -246,6 +257,7 @@ public sealed partial class AppServices
     /// </summary>
     public bool RunPendingUpdate(bool restart, string? hold = null)
     {
+        ConfirmStarted();   // chiusa da chi la usa prima dei 15 secondi: partita, non guasta
         var p = _pending;
         if (p == null) return false;
         if (!restart && hold != null)

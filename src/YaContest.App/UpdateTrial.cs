@@ -117,6 +117,7 @@ public static class UpdateTrial
             if (Updater.Sha256Of(target) != got.Sha256) { o.WriteLine("  NO  il file non è stato sostituito"); return RolledBack; }
         }
         else if (Installed(app)?.ToString(3) != version.ToString(3)) { o.WriteLine($"  NO  nella cartella c'è la versione {Installed(app)?.ToString(3) ?? "sconosciuta"}"); return RolledBack; }
+        if (kind is InstallKind.AppImage or InstallKind.MacApp) Updater.ConfirmReplace(target);
         o.WriteLine($"  sì  Installata: {version.ToString(3)}");
         return Done;
     }

@@ -42,7 +42,7 @@ bene "il .sig è base64 di una firma DER" bash -c "base64 -d '$S.sig' | openssl 
 rm -f "$S.sig"; bene "firma con la riserva" firma "$S" "$PW" "$T/chiave/r.pem"; cp "$T/u" "$T/u1"; bene "lo dice" grep -q 'chiave di riserva' "$T/u1"
 bene "anche quella la riconosce openssl" bash "$qui/tools/verifica-firma.sh" "$S" "$S.sig" "$T/p.pub"
 controlla() { printf '%s\n' "$2" | f controlla --chiave "$1" --pubblica "$T/p.pub"; }
-bene "controlla la chiave di riserva" controlla "$T/chiave/r.pem" "$PW"; cp "$T/u" "$T/u1"; bene "dice quale" grep -q 'è la chiave di riserva' "$T/u1"
+bene "controlla la chiave di riserva" controlla "$T/chiave/r.pem" "$PW"; cp "$T/u" "$T/u1"; bene "dice quale" grep -q 'la chiave di riserva' "$T/u1"
 sbaglia "controlla con la password sbagliata" "password sbagliata" controlla "$T/chiave/r.pem" "un'altra password"
 rm -f "$S.sig"; sbaglia "password sbagliata" "password sbagliata" firma "$S" "un'altra password"; bene "nessun .sig" [ ! -e "$S.sig" ]
 openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -passout "pass:$PW" -out "$T/altra.pem" 2>/dev/null

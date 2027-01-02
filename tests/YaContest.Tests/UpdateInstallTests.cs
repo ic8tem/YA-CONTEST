@@ -22,7 +22,7 @@ public sealed class UpdateInstallTests : IDisposable
     readonly string _d = Directory.CreateTempSubdirectory("ya-inst-").FullName;
     public void Dispose()
     {
-        foreach (var v in new[] { "YA_UPDATE_API", "YA_UPDATE_KEY" }) Environment.SetEnvironmentVariable(v, null);
+        foreach (var v in new[] { "YA_UPDATE_API", "YA_UPDATE_KEY", "YA_NONAPRIRE" }) Environment.SetEnvironmentVariable(v, null);
         try { Directory.Delete(_d, true); } catch { }
     }
 
@@ -203,6 +203,64 @@ public sealed class UpdateInstallTests : IDisposable
     }
 
     [Fact]
+    public void Aggiornamento_guasto_la_copia_vecchia_non_si_cancella()
+    {
+        var app = App("YA"); var work = Path.Combine(app, Updater.WorkName);
+        var nuova = Package("1.0.0", _d);
+        Updater.Stage(nuova, app, new Version(1, 0, 0));
+        foreach (var s in new[] { "guasto", "in-corso" })
+        {
+            File.WriteAllText(Path.Combine(work, "stato"), s);
+            File.WriteAllText(Path.Combine(work, "vecchia", "YaContest.Core.dll"), "la sola copia");
+            Assert.True(Updater.Broken(app));
+            var e = Assert.Throws<IOException>(() => Updater.Stage(nuova, app, new Version(1, 0, 0)));
+            Assert.Contains(Updater.RestoreName(Win), e.Message);
+            Assert.Equal("la sola copia", File.ReadAllText(Path.Combine(work, "vecchia", "YaContest.Core.dll")));
+        }
+        foreach (var s in new[] { "fatto", "annullato", "interrotto", "a-mano", "" })   // qui la versione nel programma è intera
+        {
+            File.WriteAllText(Path.Combine(work, "stato"), s);
+            Assert.False(Updater.Broken(app));
+        }
+        Updater.Stage(nuova, app, new Version(1, 0, 0));
+        Assert.False(File.Exists(Path.Combine(work, "vecchia", "YaContest.Core.dll")));
+    }
+
+    static string Repo() { var d = AppContext.BaseDirectory; while (!File.Exists(Path.Combine(d, "YaContest.sln"))) d = Path.GetDirectoryName(d)!; return d; }
+
+    [Fact]
+    public void Il_setup_porta_lo_stesso_copione_di_ripristino() =>
+        Assert.Equal(Updater.SwapScript(true, true).Replace("\r", ""), File.ReadAllText(Path.Combine(Repo(), "installer", "ripristina.cmd")).Replace("\r", ""));
+
+    [Theory]
+    [InlineData("YA")]
+    [InlineData("Nicolò & C. (x86) 100%TEMP%")]
+    public void Setup_interrotto_il_programma_rimette_la_versione_di_prima(string nome)
+    {
+        if (!Win) return;
+        // come lo lascia installer/YA-CONTEST.iss spento a metà: un file già nuovo, uno aggiunto, gli altri ancora vecchi
+        var app = App(nome); var prima = Photo(app); var work = Path.Combine(app, Updater.WorkName);
+        foreach (var d in new[] { "vecchia/data", "nuova/data" }) Directory.CreateDirectory(Path.Combine(work, d));
+        foreach (var f in new[] { Exe, "data/cty.dat" }) File.Copy(Path.Combine(app, f), Path.Combine(work, "vecchia", f));
+        File.WriteAllText(Path.Combine(app, Exe), "exe nuovo"); Put(app, "data/nuovo.txt", "nuovo");
+        foreach (var (f, t) in new[] { ("setup", ""), ("elenco.txt", Exe + "\r\ndata\\cty.dat\r\n"), ("aggiunti.txt", "data\\nuovo.txt\r\n"), ("versione", "1.0.0"), ("stato", "in-corso"), ("pid", "") }) File.WriteAllText(Path.Combine(work, f), t);
+        File.Copy(Path.Combine(Repo(), "installer", "ripristina.cmd"), Path.Combine(app, Updater.RestoreName(true)));
+        var dir = Path.Combine(_d, "giù & su"); Directory.CreateDirectory(dir);
+        Environment.SetEnvironmentVariable("YA_NONAPRIRE", "1");   // il programma è finto
+        Wait(Updater.StartResume(app, "", dir));
+        Assert.Equal(prima, Photo(app));
+        Assert.False(Directory.Exists(work));
+        Assert.False(File.Exists(Path.Combine(app, Updater.RestoreName(true))));
+        var o = PackageOutcome.Parse(File.ReadAllText(Path.Combine(dir, "esito")))!;
+        Assert.Equal((new Version(1, 0, 0), PackageOutcome.SwapInterrupted, true), (o.Version, o.Code, o.Retry));
+        // niente da rimettere: non tocca niente e non scrive niente
+        File.Delete(Path.Combine(dir, "esito"));
+        Wait(Updater.StartResume(app, "", dir));
+        Assert.Equal(prima, Photo(app));
+        Assert.False(File.Exists(Path.Combine(dir, "esito")));
+    }
+
+    [Fact]
     public void Aperto_piu_volte_durante_lo_scambio_aspetta_uno_solo()
     {
         var app = App("YA");
@@ -227,11 +285,12 @@ public sealed class UpdateInstallTests : IDisposable
     [Fact]
     public void Copioni_senza_percorsi_e_senza_accenti()
     {
-        foreach (var s in new[] { Updater.SwapScript(true, false), Updater.SwapScript(true, true), Updater.SetupScript })
+        foreach (var s in new[] { Updater.SwapScript(true, false), Updater.SwapScript(true, true), Updater.SetupScript, Updater.ResumeScript })
         {
             Assert.All(s, c => Assert.InRange(c, '\n', '~'));
             Assert.All(s.Split("\r\n"), l => Assert.DoesNotContain("\n", l));
             Assert.DoesNotContain(":\\", s);
+            Assert.DoesNotContain("@TESTA@", s);
         }
         foreach (var s in new[] { Updater.SwapScript(false, false), Updater.SwapScript(false, true), Updater.ReplaceScript })
         {
@@ -270,9 +329,41 @@ public sealed class UpdateInstallTests : IDisposable
         Assert.Equal("nuova", File.ReadAllText(app));
         Assert.True(File.GetUnixFileMode(app).HasFlag(UnixFileMode.UserExecute));
         Assert.False(File.Exists(esito));
+        Assert.Equal("vecchia", File.ReadAllText(app + ".vecchio"));   // resta finché la nuova non è partita
+        Updater.ConfirmReplace(app);
+        Assert.False(File.Exists(app + ".vecchio"));
         Wait(Updater.StartReplace(Path.Combine(_d, "non c'è"), app, 0, false, false, esito, new Version(1, 0, 1)));
         Assert.Equal("nuova", File.ReadAllText(app));
         Assert.Equal(PackageOutcome.SwapFailed, PackageOutcome.Parse(File.ReadAllText(esito))!.Code);
+    }
+
+    [Theory]
+    [InlineData("exit 1", false)]                       // si chiude subito: torna la vecchia, e si riapre quella
+    [InlineData("rm -f \"$0.vecchio\"", true)]          // parte e toglie la vecchia, come ConfirmStarted
+    public void AppImage_che_non_parte_torna_la_vecchia(string fa, bool resta)
+    {
+        if (Win) return;
+        string app = Path.Combine(_d, "l'altra.AppImage"), neu = Path.Combine(_d, "n.AppImage"), esito = Path.Combine(_d, "esito"), visto = Path.Combine(_d, "visto");
+        File.WriteAllText(app, $"#!/bin/sh\necho vecchia > '{visto}'\n"); File.WriteAllText(neu, "#!/bin/sh\n" + fa + "\n");
+        File.SetUnixFileMode(app, (UnixFileMode)0b111_101_101);
+        string vecchia = File.ReadAllText(app), nuova = File.ReadAllText(neu);
+        Wait(Updater.StartReplace(neu, app, 0, true, false, esito, new Version(1, 0, 0)));
+        Assert.Equal(resta ? nuova : vecchia, File.ReadAllText(app));
+        Assert.False(File.Exists(app + ".vecchio"));
+        Assert.Equal(resta ? null : PackageOutcome.NotStarted, PackageOutcome.Parse(File.Exists(esito) ? File.ReadAllText(esito) : null)?.Code);
+        for (int i = 0; !resta && i < 50 && !File.Exists(visto); i++) Thread.Sleep(100);
+        Assert.Equal(!resta, File.Exists(visto));
+    }
+
+    [Fact]
+    public void La_versione_di_prima_si_toglie_solo_a_programma_partito()
+    {
+        Updater.ConfirmReplace(null);
+        var app = Path.Combine(_d, "YA-CONTEST.app");
+        Put(app, "Contents/MacOS/YA-CONTEST", "nuova"); Put(app + ".vecchio", "Contents/MacOS/YA-CONTEST", "vecchia"); Put(app + ".via", "x", "resto di prima");
+        Updater.ConfirmReplace(app);
+        Assert.Equal(new[] { app }, Directory.GetDirectories(_d));
+        Assert.Equal("nuova", File.ReadAllText(Path.Combine(app, "Contents/MacOS/YA-CONTEST")));
     }
 
     // ------------------------------------------------------------------ firma

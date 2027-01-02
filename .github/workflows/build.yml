@@ -345,6 +345,9 @@ jobs:
           MSYS_NO_PATHCONV=1 "$d/innosetup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/DIR=$(cygpath -w "$d/inno")"
           test -f "$d/inno/ISCC.exe"
           echo "ISCC=$(cygpath -w "$d/inno/ISCC.exe")" >> "$GITHUB_ENV"
+      - name: Setup interrotto, torna la versione di prima
+        run: bash tools/prove-pubblicazione/prova-setup.sh
+        shell: bash
       - name: Prova dei pacchetti e installer
         shell: pwsh
         run: |

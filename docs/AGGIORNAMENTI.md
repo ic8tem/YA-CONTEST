@@ -33,6 +33,19 @@ Codice: `src/YaContest.App/UpdateInstall.cs`.
 
 Se manca la corrente a metà, nel file `stato` resta `in-corso`. Al primo avvio il programma se ne accorge prima di caricare le sue librerie (`Updater.AtStart`), rimette la versione vecchia, si riapre e avvisa. Se il programma non si apre proprio, nella cartella c'è `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` su Linux e macOS), che fa lo stesso a mano. C'è solo finché la versione nuova non è partita bene.
 
+Se nemmeno il ritorno riesce (stato `guasto`, file di due versioni), il programma lo dice a ogni avvio e non tocca `_aggiornamento`: lì c'è la sola copia intera della versione di prima. Finché non è rimessa a posto non scarica altri aggiornamenti (`Updater.Broken`).
+
+## Setup di Windows interrotto
+
+Codice: la sezione `[Code]` di `installer/YA-CONTEST.iss`.
+
+1. Se YA-CONTEST c'è già, prima di sostituire un file il setup mette quello vecchio in `_aggiornamento\vecchia` (un secondo nome per lo stesso file: non occupa spazio) e ne scrive il nome in `elenco.txt`, o in `aggiunti.txt` se prima non c'era. Il file `setup` dice che la cartella è sua.
+2. **Annullato o fallito**: rimette tutto il setup, prima di chiudersi.
+3. **PC spento o setup chiuso a forza**: ci pensa `RIPRISTINA-YA-CONTEST.cmd`. Lo avvia Windows al prossimo accesso (chiave `RunOnce`), oppure il programma se si apre prima (`Updater.AtStart`), oppure l'utente. Se il programma è installato per tutti, chiede il permesso di amministratore. È lo stesso copione della cartella: `installer/ripristina.cmd` è uguale a `Updater.SwapScript(true, true)`, e una prova lo controlla.
+4. Arrivato in fondo, toglie copie, copione e chiave.
+
+Prova: `tools/prove-pubblicazione/prova-setup.sh`, col setup vero sotto un altro nome. Non provati: il permesso di amministratore (installazione per tutti) e lo spegnimento vero del PC.
+
 ## Linux
 
 - **Pacchetto .deb**, creato da `packaging/linux/make-deb.sh`:
@@ -47,7 +60,7 @@ Se manca la corrente a metà, nel file `stato` resta `in-corso`. Al primo avvio 
   - **la chiave privata sta solo nel segreto `APT_GPG_PRIVATE_KEY` del repository** (Settings › Secrets and variables › Actions). L'archivio si aggiorna quando la versione viene pubblicata (`apt.yml`). Senza il segreto il .deb resta nella release, ma l'archivio non cambia. Se la chiave privata si perde, se ne crea una nuova e chi ha già installato deve rifare il passo della chiave.
 - **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST scarica il pacchetto e alla chiusura lo installa con `aggiorna-pacchetto` (qui sotto). Vale dalla versione successiva a quella che contiene il copione: chi ha una versione più vecchia fa il primo passaggio a mano.
 - **Il .deb** si aggiorna con apt e anche dal programma, con lo stesso copione. Se apt l'ha già aggiornato il programma non chiede niente.
-- **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`).
+- **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`). Il vecchio resta accanto, col nome che finisce per `.vecchio`, finché il nuovo non è aperto da 15 secondi o non lo chiude l'utente. Con «Installa ora e riapri», se il nuovo si chiude da solo il copione rimette il vecchio e lo riapre. Se invece l'installazione era alla chiusura e il nuovo poi non parte, basta togliere `.vecchio` dal nome.
 - **tar.gz portatile**: come lo zip di Windows, con un copione `sh`.
 
 ### Installare un pacchetto dal programma
@@ -114,7 +127,7 @@ Aiuto › Aggiornamenti del programma › Torna alla versione precedente. Si tor
 
 ## macOS: app e .dmg
 
-`packaging/macos/make-app.sh` prepara YA-CONTEST.app, lo zip e il .dmg su Linux. Il programma sta in `Contents/Resources/app`; in `Contents/MacOS` c'è solo l'avviatore, perché la firma lì vuole soltanto programmi. La firma è «ad hoc» (rcodesign): basta ai Mac Apple Silicon per avviare il programma, ma non è quella di Apple, quindi alla prima apertura macOS chiede conferma. L'app si aggiorna sostituendola per intero. Da provare su un Mac vero.
+`packaging/macos/make-app.sh` prepara YA-CONTEST.app, lo zip e il .dmg su Linux. Il programma sta in `Contents/Resources/app`; in `Contents/MacOS` c'è solo l'avviatore, perché la firma lì vuole soltanto programmi. La firma è «ad hoc» (rcodesign): basta ai Mac Apple Silicon per avviare il programma, ma non è quella di Apple, quindi alla prima apertura macOS chiede conferma. L'app si aggiorna sostituendola per intero, e la vecchia resta accanto come `YA-CONTEST.app.vecchio` finché la nuova non è partita, come per l'AppImage. Da provare su un Mac vero.
 
 ## macOS: compilazione
 

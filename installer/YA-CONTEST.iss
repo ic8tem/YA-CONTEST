@@ -69,7 +69,9 @@ Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#Src}\*"; DestDir: "{app}"; Excludes: "portable.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Src}\*"; DestDir: "{app}"; Excludes: "portable.txt"; Flags: ignoreversion recursesubdirs createallsubdirs; BeforeInstall: MettiDaParte
+; copione che rimette la versione di prima (uguale a Updater.SwapScript, src/YaContest.App/UpdateInstall.cs: lo controlla una prova)
+Source: "ripristina.cmd"; Flags: dontcopy
 
 [Icons]
 Name: "{group}\YA-CONTEST"; Filename: "{app}\YA-CONTEST.exe"
@@ -81,10 +83,152 @@ Name: "{autodesktop}\YA-CONTEST"; Filename: "{app}\YA-CONTEST.exe"; Tasks: deskt
 [Run]
 Filename: "{app}\YA-CONTEST.exe"; Description: "{cm:LaunchProgram,YA-CONTEST}"; Flags: nowait postinstall skipifsilent
 ; aggiornamento automatico dal programma (setup /VERYSILENT /RIAVVIA=1): riapre YA-CONTEST come l'utente, non come amministratore
-Filename: "{app}\YA-CONTEST.exe"; Flags: nowait runasoriginaluser; Check: Riavvia
+Filename: "{app}\YA-CONTEST.exe"; Flags: nowait runasoriginaluser; Check: Riavvia; BeforeInstall: Finito
 
 [Code]
 function Riavvia: Boolean;
 begin
   Result := WizardSilent and (ExpandConstant('{param:RIAVVIA|0}') = '1');
+end;
+
+{ Setup interrotto: torna la versione di prima. Prima di sostituire un file, quello vecchio va in _aggiornamento\vecchia, e il nome in
+  elenco.txt (o in aggiunti.txt se prima non c'era). Annullato o fallito: rimette tutto DeinitializeSetup. Spento il PC o chiuso a forza: lo fa
+  RIPRISTINA-YA-CONTEST.cmd, avviato da Windows al prossimo accesso oppure dal programma (Updater.AtStart), o a mano. }
+const
+  Ripresa = 'Software\Microsoft\Windows\CurrentVersion\RunOnce';
+
+var
+  Iniziato: Boolean;
+  Elenco, Aggiunti: TStringList;
+
+function CreateHardLink(Nuovo, Vecchio: String; Zero: Integer): Boolean; external 'CreateHardLinkW@kernel32.dll stdcall';
+function GetCurrentProcessId: Cardinal; external 'GetCurrentProcessId@kernel32.dll stdcall';
+function CreateFile(Nome: String; Accesso, Condivisione, Zero, Modo, Attributi, Zero2: Cardinal): Integer; external 'CreateFileW@kernel32.dll stdcall';
+function FlushFileBuffers(H: Integer): Boolean; external 'FlushFileBuffers@kernel32.dll stdcall';
+function CloseHandle(H: Integer): Boolean; external 'CloseHandle@kernel32.dll stdcall';
+
+function Lavoro(Nome: String): String;
+begin
+  Result := RemoveBackslash(ExpandConstant('{app}\_aggiornamento\') + Nome);
+end;
+
+{ sul disco adesso: se manca la corrente il file non deve risultare vuoto }
+procedure SulDisco(Nome: String);
+var
+  H: Integer;
+begin
+  H := CreateFile(Nome, $40000000, 7, 0, 3, 0, 0);
+  if H <> -1 then begin FlushFileBuffers(H); CloseHandle(H); end;
+end;
+
+{ l'errore ferma il setup solo all'inizio (ssInstall), quando non è ancora cambiato niente; dopo, Inno lo mostra e va avanti }
+procedure Scrivi(Nome, Testo: String; InCoda: Boolean);
+begin
+  if not SaveStringToFile(Lavoro(Nome), Testo, InCoda) then RaiseException('Non riesco a scrivere ' + Lavoro(Nome));
+  SulDisco(Lavoro(Nome));
+end;
+
+procedure Inizia;
+var
+  Righe: TArrayOfString;
+  Copione: String;
+begin
+  if not FileExists(ExpandConstant('{app}\YA-CONTEST.exe')) then exit;
+  Elenco := TStringList.Create;
+  Aggiunti := TStringList.Create;
+  { un altro setup si era fermato a metà: la copia intera della versione di prima è quella che ha messo da parte lui }
+  if FileExists(Lavoro('setup')) and FileExists(Lavoro('stato')) then begin
+    if FileExists(Lavoro('elenco.txt')) then Elenco.LoadFromFile(Lavoro('elenco.txt'));
+    if FileExists(Lavoro('aggiunti.txt')) then Aggiunti.LoadFromFile(Lavoro('aggiunti.txt'));
+  end else
+    DelTree(Lavoro(''), True, True, True);
+  if not ForceDirectories(Lavoro('vecchia')) or not ForceDirectories(Lavoro('nuova')) then RaiseException('Non riesco a creare ' + Lavoro(''));
+  Copione := ExpandConstant('{app}\RIPRISTINA-YA-CONTEST.cmd');
+  ExtractTemporaryFile('ripristina.cmd');
+  if not LoadStringsFromFile(ExpandConstant('{tmp}\ripristina.cmd'), Righe) or not SaveStringsToFile(Copione, Righe, False) then RaiseException('Non riesco a scrivere ' + Copione);
+  SulDisco(Copione);
+  Scrivi('setup', '', False);
+  Scrivi('elenco.txt', '', True);
+  Scrivi('aggiunti.txt', '', True);
+  Scrivi('versione', '{#AppVersion}', False);
+  Scrivi('pid', IntToStr(GetCurrentProcessId), False);
+  Scrivi('stato', 'in-corso', False);
+  RegWriteStringValue(HKA, Ripresa, 'YA-CONTEST', ExpandConstant('"{sys}\cmd.exe" /d /s /c ""') + Copione + '" eseguo"');
+  Iniziato := True;
+end;
+
+procedure MettiDaParte;
+var
+  Qui, Nome, Copia: String;
+begin
+  if not Iniziato then exit;
+  Qui := ExpandConstant(CurrentFileName);
+  Nome := Copy(Qui, Length(ExpandConstant('{app}\')) + 1, Length(Qui));
+  Copia := Lavoro('vecchia\' + Nome);
+  if (Elenco.IndexOf(Nome) >= 0) or (Aggiunti.IndexOf(Nome) >= 0) then exit;
+  if not FileExists(Qui) then begin
+    Scrivi('aggiunti.txt', Nome + #13#10, True);
+    Aggiunti.Add(Nome);
+    exit;
+  end;
+  ForceDirectories(ExtractFileDir(Copia));
+  ForceDirectories(ExtractFileDir(Lavoro('nuova\' + Nome)));
+  { un secondo nome per lo stesso file (il setup non ci scrive sopra: ne mette uno nuovo al suo posto); dove il disco non lo permette, una copia }
+  if not CreateHardLink(Copia, Qui, 0) then begin
+    if not CopyFile(Qui, Copia, False) then RaiseException('Non riesco a mettere da parte ' + Nome);
+    SulDisco(Copia);
+  end;
+  Scrivi('elenco.txt', Nome + #13#10, True);
+  Elenco.Add(Nome);
+end;
+
+procedure Pulisci;
+var
+  I: Integer;
+begin
+  { i file provvisori di un setup chiuso a forza, accanto a quelli che stava scrivendo }
+  for I := 0 to Elenco.Count - 1 do DelTree(ExtractFilePath(ExpandConstant('{app}\') + Elenco[I]) + 'is-*.tmp', False, True, False);
+  RegDeleteValue(HKA, Ripresa, 'YA-CONTEST');
+  DelTree(Lavoro(''), True, True, True);
+  DeleteFile(ExpandConstant('{app}\RIPRISTINA-YA-CONTEST.cmd'));
+  Iniziato := False;
+end;
+
+{ tutti i file nuovi sono al loro posto: la versione di prima non serve più }
+procedure Finito;
+var
+  I: Integer;
+begin
+  if not Iniziato then exit;
+  for I := 0 to Elenco.Count - 1 do SulDisco(ExpandConstant('{app}\') + Elenco[I]);
+  for I := 0 to Aggiunti.Count - 1 do SulDisco(ExpandConstant('{app}\') + Aggiunti[I]);
+  Scrivi('stato', 'fatto', False);
+  Pulisci;
+end;
+
+procedure CurStepChanged(Passo: TSetupStep);
+begin
+  if Passo = ssInstall then Inizia;
+  if Passo = ssPostInstall then Finito;
+end;
+
+{ non arrivato in fondo: se un file è occupato non si cancella niente, e ci pensa il copione }
+procedure DeinitializeSetup;
+var
+  I: Integer;
+  Qui, Copia: String;
+  Male: Boolean;
+begin
+  if not Iniziato then exit;
+  Male := False;
+  for I := 0 to Elenco.Count - 1 do begin
+    Qui := ExpandConstant('{app}\') + Elenco[I];
+    Copia := Lavoro('vecchia\' + Elenco[I]);
+    if FileExists(Copia) then begin
+      DeleteFile(Qui);
+      if not RenameFile(Copia, Qui) then Male := True;
+    end;
+  end;
+  for I := 0 to Aggiunti.Count - 1 do DeleteFile(ExpandConstant('{app}\') + Aggiunti[I]);
+  if Male then Log('Versione di prima non rimessa del tutto') else Pulisci;
 end;

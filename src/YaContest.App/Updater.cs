@@ -33,12 +33,12 @@ public sealed record AppRelease(Version Version, string Tag, string PageUrl, boo
 }
 
 /// <summary>
-/// Esito dell'ultima installazione non riuscita. Codici: quelli di packaging/linux/aggiorna-pacchetto; da 20 a 23 la sostituzione della
+/// Esito dell'ultima installazione non riuscita. Codici: quelli di packaging/linux/aggiorna-pacchetto; da 20 a 24 la sostituzione della
 /// cartella, dell'AppImage o dell'app (UpdateInstall.cs); da 1000 il codice del setup di Windows. Told: l'utente è già stato avvisato.
 /// </summary>
 public sealed record PackageOutcome(Version Version, int Code, bool Told)
 {
-    public const int SwapFailed = 20, SwapInterrupted = 21, SwapBroken = 22, RestoredByHand = 23, Setup = 1000;
+    public const int SwapFailed = 20, SwapInterrupted = 21, SwapBroken = 22, RestoredByHand = 23, NotStarted = 24, Setup = 1000;
 
     /// <summary>Il programma era stato riaperto, o il PC si è spento a metà: nessuno ha rifiutato, si riprova alla prossima chiusura.</summary>
     public bool Retry => Code is 13 or SwapInterrupted;
@@ -64,6 +64,7 @@ public sealed record PackageOutcome(Version Version, int Code, bool Told)
         SwapInterrupted => "l'installazione si è interrotta a metà, è tornata la versione di prima",
         SwapBroken => "alcuni file sono della versione nuova e altri della vecchia",
         RestoredByHand => "hai rimesso la versione di prima",
+        NotStarted => "la versione nuova non si è aperta, è tornata quella di prima",
         >= Setup => $"il setup non è arrivato in fondo (codice {Code - Setup})",
         _ => $"errore {Code} del gestore dei pacchetti",
     };

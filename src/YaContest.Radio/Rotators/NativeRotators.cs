@@ -370,6 +370,7 @@ public sealed class Dcu1Rotator : PortRotator
         if (_noRead) return null;
         L.Discard(); L.Write(Dcu1.Read);
         var r = L.ReadCount(4, 1000);
+        if (r == null && !Port.IsOpen) throw new IOException(Port.Name + ": porta persa");   // non è il controllore che non sa rispondere
         if (r == null) { _noRead = true; Trace?.Invoke("il controllore non risponde ad AI1;: lettura della posizione non disponibile (DCU-1 originale)"); return null; }
         string s = new(Encoding.ASCII.GetString(r).Where(char.IsDigit).ToArray());
         return s.Length == 0 ? null : (double.Parse(s, CultureInfo.InvariantCulture), null);

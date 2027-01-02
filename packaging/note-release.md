@@ -27,6 +27,8 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ### Log, rete e impostazioni
 
+- **Collegamenti a internet**: in Impostazioni una pagina sola con tutto quello che il programma e il modulo VHF aprono: che cosa mandano, a chi, quando, e gli interruttori.
+- **Disinstallazione su Windows**: dice dove sono i log, che restano sempre, e chiede se togliere impostazioni e password.
 - **Impostazioni**: un file rovinato non azzera più tutto, torna l'ultima copia buona. Il log dell'ultima volta non trovato si chiede, e in gara la chiusura chiede conferma.
 - **Importazione**: un riepilogo solo per tutti i file, copia del log prima, un solo Annulla. Un file EDI corretto a mano non si riscrive senza chiedere.
 - **Cartella delle copie**: il pulsante «Sfoglia…» in Impostazioni › Rete › Backup.
@@ -86,6 +88,7 @@ Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux
 
 ## Note per l'installazione
 
+- **Windows 7, 8 e 8.1**: le stesse novità degli altri sistemi fino a dicembre 2027; da gennaio 2028 solo le correzioni dei guasti gravi. Dal 1° luglio 2027 lo ricorda anche il programma, al massimo una volta al mese e mai in gara.
 - Non serve installare .NET: è dentro ogni pacchetto.
 - **Senza DeepCW** (il CW si decodifica col metodo classico): Windows 7/8, ARM a 32 bit, Alpine.
 - **Hamlib** (CAT e rotori): inclusa in Windows; su Linux è il pacchetto `libhamlib4` o `hamlib`, su macOS `brew install hamlib`. Con l'IC-9700 la voce «MAIN e SUB» chiede la 4.6 o più nuova: con la 4.5 di Ubuntu 24.04 il programma segue il ricevitore scelto sulla radio.

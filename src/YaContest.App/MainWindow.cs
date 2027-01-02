@@ -476,6 +476,7 @@ public sealed partial class MainWindow : Window
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
             SpePanelItem(),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync, Services?.RulesPanel()).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Collegamenti a internet…", () => _ = new InternetWindow(_s, this).ShowDialog(this)),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             VoiceGuideItem(),
             new Separator(),

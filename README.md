@@ -50,6 +50,8 @@ Nella pagina di ogni versione c'è la tabella con i collegamenti diretti. In bre
 | Qualsiasi Linux con glibc (x86_64 e ARM64) | | `.AppImage` |
 | Alpine e altri Linux con musl | | `-alpine-x64.tar.gz`, `-alpine-arm64.tar.gz` |
 
+**Windows 7, 8 e 8.1** ricevono le stesse novità degli altri sistemi fino a dicembre 2027; da gennaio 2028 solo le correzioni dei guasti gravi.
+
 In Windows Hamlib è inclusa; su Linux si prende dal sistema (`libhamlib4` o `hamlib`), su macOS da Homebrew. L'app per macOS non ha la firma di Apple.
 `YA-CONTEST --prova-pacchetto` controlla che le librerie del pacchetto si carichino.
 

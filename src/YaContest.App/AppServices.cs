@@ -1939,7 +1939,17 @@ public sealed partial class AppServices : IDisposable
     void StartNetwork()
     {
         _netOff = PracticeLog.Active; if (_netOff) return;   // riparte aprendo un altro log (PracticeNetwork)
-        // Cluster
+        StartCluster();
+        StartLocalNetwork();
+        StartScoreUpload();
+        StartClubLog();
+        StartLink();
+        StartQrz();
+    }
+
+    // i pezzi che si accendono anche da soli (InternetChanged)
+    void StartCluster()
+    {
         if (_s.ClusterAutoConnect && _s.ClusterHost.Length > 0 && _s.Station.Call.Length > 0)
         {
             try
@@ -1955,6 +1965,10 @@ public sealed partial class AppServices : IDisposable
             }
             catch (Exception ex) { Diagnostics.Write("Cluster", ex); }
         }
+    }
+
+    void StartLocalNetwork()
+    {
         // UDP N1MM (per programmi esterni: rotori, statistiche, mappe)
         if (_s.N1mmUdp && _s.N1mmUdpTarget.Length > 0)
         {
@@ -2017,7 +2031,10 @@ public sealed partial class AppServices : IDisposable
                          "Chiudilo, oppure in WSJT-X e qui (Impostazioni › Rete) usa l'indirizzo multicast 224.0.0.1, così ricevono tutti.");
             }
         }
-        StartScoreUpload();
+    }
+
+    void StartClubLog()
+    {
         // Club Log: QSO in tempo reale in modalità DXpedition (o in tutti i contest, se scelto)
         if (_s.ClubLogEnabled)
         {
@@ -2031,7 +2048,10 @@ public sealed partial class AppServices : IDisposable
             var ct = _clCts.Token; var cl = _clublog;
             _ = Task.Run(() => ClubLogLoop(cl, ct));
         }
-        StartLink();
+    }
+
+    void StartQrz()
+    {
         // QRZ.com: ricerca del nominativo (dati XML) e invio dei QSO al logbook QRZ
         if (_s.QrzLookup && _s.QrzUser.Length > 0)
         {

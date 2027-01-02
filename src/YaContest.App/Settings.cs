@@ -417,6 +417,9 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool RateTargetIsScore { get; set; }
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
+    /// <summary>Su Windows 7, 8 e 8.1 dice fino a quando arrivano le novità (OldWindows).</summary>
+    public bool OldWindowsNotice { get; set; } = true;
+    public DateTime? OldWindowsTold { get; set; }
     /// <summary>Scarica da solo i pacchetti di regole dei contest firmati dall'autore (AppServices.Rules).</summary>
     public bool RulesAutoUpdate { get; set; } = true;
     /// <summary>Pacchetto lasciato da parte con «Torna alle regole del programma»: si usa solo uno con un numero più alto.</summary>

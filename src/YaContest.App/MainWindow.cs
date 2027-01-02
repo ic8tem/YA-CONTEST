@@ -895,6 +895,8 @@ public sealed partial class MainWindow : Window
         CheckLogVersion(_session);   // prima di scriverci
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
+        // OPON vale per il log in cui è stato scritto: in un altro si ricomincia dal nominativo della stazione
+        if (_s.CurrentOperator.Length > 0 && ContestStages.OtherLog(_s.LastLogFile, file)) { Toast($"Log cambiato: l'operatore non è più {_s.CurrentOperator} (OPON per indicarne uno)"); _s.CurrentOperator = ""; }
         _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
         if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(def.Bands.Contains("2") ? "2" : def.Bands[0]) is { } nb)

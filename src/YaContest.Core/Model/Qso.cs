@@ -53,6 +53,12 @@ public sealed class Qso
     public bool NoCat { get; set; }
     /// <summary>Registrato mentre la categoria multi-operatore vietava di trasmettere su questa banda (10 minuti, cambi finiti): da rivedere.</summary>
     public bool TxForbidden { get; set; }
+    /// <summary>Modo digitale vero, come lo vuole l'ADIF («MFSK/Q65», «JT65»), quando <see cref="Mode"/> è solo DIGI. Null = non noto.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? DigitalMode { get; set; }
+    /// <summary>Propagazione con la sigla ADIF (EME, MS, ES…), se il programma che ha fatto il QSO la dice.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? PropMode { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }

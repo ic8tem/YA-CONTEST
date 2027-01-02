@@ -405,7 +405,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly CheckBox _autoRun, _clearQsy, _tuNow, _workDupes, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
-    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _rigXvtr, _rigXvtrInv, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
+    readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
     // panadapter
     readonly ComboBox _panSrc; readonly CheckBox _panVhf; readonly TextBox _d3xxPath; readonly NumericUpDown _icomOffset; readonly CheckBox _icomInvert;
     static readonly Dictionary<string, string> PanSources = new() { [Settings.PanSourceSdrplay] = "SDRplay", [Settings.PanSourceIc7610] = "IC-7610 (USB 3 I/Q)", [Settings.PanSourceTci] = "TCI (SunSDR e compatibili)", [Settings.PanSourceExtIo] = "ExtIO (DLL di Winrad/HDSDR, solo Windows)", [Settings.PanSourceRig] = "Spettro della radio (scopio Icom, Kenwood, Yaesu, IP-TRX-CTRL)",
@@ -415,7 +415,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _yaePort; readonly TextBox _ftPath;
     readonly NumericUpDown _tciRx; readonly ComboBox _tciRate; readonly TextBox _extDll; readonly CheckBox _extGui, _skimRy, _skimSc;
     readonly NumericUpDown _panSpeed, _panAvg, _panFloor, _panRange; readonly ComboBox _panPal; readonly CheckBox _panSpots, _panSide, _panAuto, _skimOn, _skimAuto; readonly NumericUpDown _skimCh, _skimSnr;
-    readonly NumericUpDown _sdrGr, _sdrLna, _rigXvtrLo, _sdrXvtrLo;
+    readonly NumericUpDown _sdrGr, _sdrLna, _sdrXvtrLo;
 
     public RadioDialog(Settings s, MainWindow w) : base("Radio, keyer e audio", 680, 720)
     {
@@ -574,9 +574,9 @@ public sealed partial class RadioDialog : FormDialog
         _skimSnr = Row("SNR minimo dello skimmer (dB)", Num(s.SkimmerMinSnrDb, 4, 30), "Una portante si decodifica solo se supera il rumore di tanto (misurato nel canale di circa 100 Hz). Più basso = più segnali deboli ma più decodifiche sbagliate.");
         Section("Transverter");
         _txBeacons = Row("Beacon", new CheckBox { IsChecked = s.TxBlockBeacons, Content = "niente trasmissione nei segmenti beacon (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz)" }, "Si può andare ad ascoltare i beacon per collaudare la frequenza; la trasmissione lì viene bloccata.");
-        _rigXvtr = Row("Sulla radio", new CheckBox { IsChecked = s.RigXvtrOn, Content = "la radio lavora sulla frequenza intermedia" }, "Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
-        _rigXvtrLo = Row("Oscillatore della radio (MHz)", new NumericUpDown { Value = (decimal)s.RigXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
-        _rigXvtrInv = Row("", new CheckBox { IsChecked = s.RigXvtrInverted, Content = "oscillatore sopra (RF = oscillatore − IF)" });
+        var bandBtn = new Button { Content = "Tabella per banda…", HorizontalAlignment = HorizontalAlignment.Left };
+        bandBtn.Click += async (_, _) => { if (await new BandTableDialog(s).ShowDialog<bool>(this)) w.Services?.Restart(); };
+        Row("Transverter, ampli e PTT", bandBtn, "Per ogni banda: radio diretta o col transverter e il suo oscillatore, amplificatore sì o no, potenza massima, ritardo e coda del PTT, preamplificatore sul palo. Log, cluster e bandmap usano la frequenza vera: RF = IF + oscillatore (es. 144 MHz da 28 MHz con 116 MHz).");
         _sdrSameXvtr = Row("SDR sulla IF della radio", new CheckBox { IsChecked = s.SdrXvtrSameAsRig, Content = "l'SDR usa il transverter della radio (RF − oscillatore)" }, "Per un SDR collegato sulla IF del transverter: es. 144,350 MHz con oscillatore 116 MHz → l'SDR va a 28,350 MHz. Vale se sotto non è attivo un transverter dell'SDR.");
         _sdrXvtr = Row("Sull'SDR", new CheckBox { IsChecked = s.SdrXvtrOn, Content = "l'SDR riceve dietro un suo transverter" });
         _sdrXvtrLo = Row("Oscillatore dell'SDR (MHz)", new NumericUpDown { Value = (decimal)s.SdrXvtrLoMHz, Minimum = 0, Maximum = 250000, Increment = 1, FormatString = "0.000###", MinWidth = 140 });
@@ -797,7 +797,6 @@ public sealed partial class RadioDialog : FormDialog
         _s.YaesuScopePort = _yaePort.SelectedItem as string ?? ""; _s.Ft4222Path = (_ftPath.Text ?? "").Trim().Trim('"');
         _s.Ic7610D3xxPath = (_d3xxPath.Text ?? "").Trim(); _s.Ic7610CenterOffsetHz = (double)(_icomOffset.Value ?? 0); _s.Ic7610InvertIq = _icomInvert.IsChecked == true;
         _s.SkimmerOn = _skimOn.IsChecked == true; _s.SkimmerAuto = _skimAuto.IsChecked == true; _s.SkimmerMaxChannels = (int)(_skimCh.Value ?? 12); _s.SkimmerMinSnrDb = (double)(_skimSnr.Value ?? 10);
-        _s.RigXvtrOn = _rigXvtr.IsChecked == true; _s.RigXvtrLoMHz = (double)(_rigXvtrLo.Value ?? 116); _s.RigXvtrInverted = _rigXvtrInv.IsChecked == true;
         _s.SdrXvtrSameAsRig = _sdrSameXvtr.IsChecked == true; _s.SdrplayLoLock = _sdrLoLock.IsChecked == true; _s.TxBlockBeacons = _txBeacons.IsChecked == true; _s.SdrXvtrOn = _sdrXvtr.IsChecked == true; _s.SdrXvtrLoMHz = (double)(_sdrXvtrLo.Value ?? 116); _s.SdrXvtrInverted = _sdrXvtrInv.IsChecked == true;
         _s.AudioInDevice = _audIn.SelectedIndex - 1; _s.AudioOutDevice = _audOut.SelectedIndex - 1;
         _s.DenoiseOn = _nrOn.IsChecked == true; _s.DenoiseMix = (int)(_nrMix.Value ?? 70); _s.DenoiseBufferMs = (int)(_nrBuf.Value ?? 30);

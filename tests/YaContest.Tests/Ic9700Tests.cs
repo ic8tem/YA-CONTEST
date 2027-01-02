@@ -176,6 +176,7 @@ public class Ic9700Tests
         public FakeRig() : base("finta") { }
         public override string Name => "finta";
         protected override void DoConnect() { TxReadReset(); DoPoll(); }
+        public void Poll() => DoPoll();
         protected override void DoDisconnect() { }
         protected override void DoPoll() { Polls++; Publish(State with { FreqKHz = 14000 + Polls, RadioTx = PollTx(() => { Reads++; return Tx(); }) }); }
         protected override void DoSetFreq(double khz) { }
@@ -186,18 +187,20 @@ public class Ic9700Tests
         protected override void DoSetRit(int hz) { }
     }
 
+    /// <summary>41 giri di lettura chiamati qui, senza thread né orologio: il risultato non dipende dal carico del PC.</summary>
     static FakeRig Fake(Func<bool?> tx, bool read = true)
     {
-        var r = new FakeRig { Tx = tx, ReadTx = read, PollIntervalMs = 10 };
-        r.ConnectAsync().Wait(3000); Assert.True(Wait(() => r.Polls > 40, 60000)); return r;
+        var r = new FakeRig { Tx = tx, ReadTx = read };
+        for (int i = 0; i < 41; i++) r.Poll();
+        return r;
     }
 
     [Fact]
     public void Si_chiede_un_giro_su_due_e_si_smette_se_la_radio_non_lo_dice()
     {
-        using (var r = Fake(() => true)) { Assert.True(r.RadioTx); Assert.InRange(r.Reads, r.Polls / 2 - 2, r.Polls / 2 + 2); }
+        using (var r = Fake(() => true)) { Assert.True(r.RadioTx); Assert.Equal(21, r.Reads); }
         using (var r = Fake(() => null)) { Assert.False(r.RadioTx); Assert.Equal(1, r.Reads); }
-        using (var r = Fake(() => throw new IOException("nessuna risposta"))) { Assert.False(r.RadioTx); Assert.Equal(3, r.Reads); Assert.Equal(DeviceStatus.Connected, r.Status); }
+        using (var r = Fake(() => throw new IOException("nessuna risposta"))) { Assert.False(r.RadioTx); Assert.Equal(3, r.Reads); Assert.Equal(41, r.Polls); }   // le letture continuano
         using (var r = Fake(() => true, read: false)) { Assert.False(r.RadioTx); Assert.Equal(0, r.Reads); }
     }
 

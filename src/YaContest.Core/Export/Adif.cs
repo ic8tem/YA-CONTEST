@@ -51,6 +51,20 @@ public static class AdifWriter
         _ => ("DATA", ""),
     };
 
+    /// <summary>MODE e SUBMODE di un QSO: per i digitali senza un nome nel programma quelli veri, se si sanno (Q65, JT65…).</summary>
+    public static (string Mode, string Submode) AdifMode(Qso q) =>
+        q.Mode == Mode.DIGI && q.DigitalMode is { Length: > 0 } d ? d.IndexOf('/') is var i and > 0 ? (d[..i], d[(i + 1)..]) : (d, "") : AdifMode(q.Mode, q.FreqKHz);
+
+    // modi che in ADIF sono sottomodi di MFSK
+    static readonly string[] Mfsk = { "Q65", "FST4", "FST4W", "JS8", "JTMS" };
+    /// <summary>Nome dato da WSJT-X → «MODE/SUBMODE» ADIF; null se il modo ha già un nome nel programma.</summary>
+    public static string? DigitalName(string name) =>
+        name.Length == 0 || Net.WsjtxContest.ModeOf(name) != Mode.DIGI || name is "DATA" or "DIGI" ? null : Mfsk.Contains(name) ? "MFSK/" + name : name;
+
+    static readonly string[] Props = { "AS", "AUE", "AUR", "BS", "ECH", "EME", "ES", "F2", "FAI", "GWAVE", "INTERNET", "ION", "IRL", "LOS", "MS", "RPT", "RS", "SAT", "TEP", "TR" };
+    /// <summary>Sigla ADIF della propagazione, o null se non è una di quelle.</summary>
+    public static string? PropName(string name) => Array.Find(Props, p => p == name.Trim().ToUpperInvariant());
+
     static void F(StringBuilder sb, string name, string? value)
     {
         if (string.IsNullOrEmpty(value)) return;
@@ -72,8 +86,8 @@ public static class AdifWriter
             F(sb, "TIME_ON", q.TimeUtc.ToString("HHmmss", CultureInfo.InvariantCulture));
             F(sb, "BAND", AdifBand(q.Band.Length > 0 ? q.Band : Band.FromKHz(q.FreqKHz)?.Name ?? ""));
             if (q.FreqKHz > 0) F(sb, "FREQ", (q.FreqKHz / 1000.0).ToString("0.000###", CultureInfo.InvariantCulture));
-            var (mode, sub) = AdifMode(q.Mode, q.FreqKHz);
-            F(sb, "MODE", mode); F(sb, "SUBMODE", sub);
+            var (mode, sub) = AdifMode(q);
+            F(sb, "MODE", mode); F(sb, "SUBMODE", sub); F(sb, "PROP_MODE", q.PropMode);
             F(sb, "RST_SENT", q.SentRst); F(sb, "RST_RCVD", q.RcvdRst);
             if (o.StationLog)
             {
@@ -206,6 +220,8 @@ public static class AdifReader
                 Station = G("STATION_CALLSIGN"),
                 DistanceKm = int.TryParse(G("DISTANCE"), out var d) ? d : 0,
             };
+            if (q.Mode == Mode.DIGI && G("MODE").ToUpperInvariant() is { Length: > 0 } dm and not ("DATA" or "DIGI")) q.DigitalMode = G("SUBMODE").Length > 0 ? dm + "/" + G("SUBMODE").ToUpperInvariant() : dm;
+            q.PropMode = AdifWriter.PropName(G("PROP_MODE"));
             res.Add(q);
         }
         return res;

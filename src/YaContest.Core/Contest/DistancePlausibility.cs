@@ -22,7 +22,7 @@ public static class DistancePlausibility
     /// 23 cm: 1200 (FT8 1600). 13/9 cm: 1000. 6/3 cm: 900 (rain scatter e condotti).
     /// 1,2 cm: 600. Onde millimetriche (6 mm e oltre): 400, 300 dai 122 GHz, 200 a 241 GHz.
     /// 1,25 m e 33 cm (bande della Regione 2, contest ARRL): come i vicini 2 m e 23 cm.
-    /// EME: non c'è un modo che lo distingua e nei contest IARU R1 non vale; un QSO EME qui finisce nella lista, è voluto.
+    /// EME: nei contest via Luna non si controlla niente; negli altri (IARU R1) l'EME non vale e un QSO così finisce nella lista, è voluto.
     /// </remarks>
     public static readonly IReadOnlyDictionary<string, (int Voice, int Digital, int MeteorScatter)> MaxKm =
         new Dictionary<string, (int, int, int)>(StringComparer.OrdinalIgnoreCase)
@@ -73,6 +73,7 @@ public static class DistancePlausibility
     /// <summary>Lo stesso per un QSO del log: il locatore ricevuto è il campo «locator»/«locator4» dello scambio.</summary>
     public static string? Check(ScoringEngine engine, Qso q)
     {
+        if (MoonEphemeris.IsEmeContest(engine.Def.Id) || MoonEphemeris.IsEmeContest(engine.Def.Name)) return null;   // via Luna ogni distanza va bene
         var fields = engine.FieldsFor(q.Call, q.RcvdExch);
         int i = fields.ToList().FindIndex(f => f.Kind is "locator" or "locator4");
         if (i < 0 || i >= q.RcvdExch.Length) return null;

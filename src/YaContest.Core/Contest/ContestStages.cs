@@ -18,6 +18,10 @@ public readonly record struct StageAdvice(StageAction Action, DateTime LastQsoUt
 
 public static class ContestStages
 {
+    /// <summary>È un altro log rispetto a quello aperto prima? (L'operatore di OPON vale solo per il suo.)</summary>
+    public static bool OtherLog(string? before, string now) =>
+        !string.IsNullOrEmpty(before) && !string.Equals(Path.GetFullPath(before), Path.GetFullPath(now), StringComparison.OrdinalIgnoreCase);
+
     /// <summary>La tappa dopo deve cominciare entro questo tempo: prima, all'avvio resta aperto il log di quella finita.</summary>
     public static readonly TimeSpan Ahead = TimeSpan.FromHours(6);
     /// <summary>Un log aperto a mano da meno di così resta quello che l'operatore ha scelto.</summary>

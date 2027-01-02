@@ -28,7 +28,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
-    public void RadioMoved() { if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
+    public void RadioMoved() { ApplyPttTimes(); if (_link != null && _banAt != (_w.CurrentBand, _w.CurrentMode)) UpdateTxBan(); }
 
     void UpdateTxBan()
     {

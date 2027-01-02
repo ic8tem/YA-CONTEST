@@ -182,6 +182,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool TxBlockBeacons { get; set; } = true;
     public bool RigXvtrOn { get; set; }
     public double RigXvtrLoMHz { get; set; } = 116;
+    /// <summary>Tabella per banda: transverter, amplificatore, potenza, tempi del PTT. Null = il transverter unico di prima non si è potuto legare a una banda.</summary>
+    public List<BandRow>? BandRows { get; set; }
+    /// <summary>Banda vera su cui si lavora: dice quale riga della tabella vale (28 MHz possono essere i 10 metri o i 144 col transverter).</summary>
+    public string BandNow { get; set; } = "";
+    /// <summary>Ritardo minimo del PTT col preamplificatore sul palo (ms).</summary>
+    public int PreampMinMs { get; set; } = 200;
     public bool RigXvtrInverted { get; set; }
     public bool SdrXvtrOn { get; set; }
     /// <summary>L'SDR è collegato sulla IF del transverter della radio: si sintonizza su RF − oscillatore come la radio (vale se l'SDR non ha un suo transverter).</summary>
@@ -580,6 +586,12 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         // 0.2.2: i QSO via UDP passano dalle vie d'invio; la prima eredita il vecchio «UDP come N1MM»
         PanelFonts ??= new();
         // 0.9.2: da un rotore solo a una lista
+        // dal transverter unico alla tabella per banda: diventa la riga della sua banda
+        if (BandRows == null && (!RigXvtrOn || BandSetup.Convert(RigXvtrLoMHz, RigXvtrInverted) != null))
+        {
+            BandRows = new();
+            if (RigXvtrOn && BandSetup.Convert(RigXvtrLoMHz, RigXvtrInverted) is { } row) { BandRows.Add(row); BandNow = row.Band; }
+        }
         Rotors ??= YaContest.Radio.Rotators.RotorConfig.FromSingle(RotorType, RotorHamlibModel, RotorPort, RotorHost, RotorMaxAzimuth);
         // 0.9.5: rotazione automatica per gruppo di bande; chi l'aveva accesa la ritrova da 50 MHz in su, non in HF
         var was = RotorAuto ? YaContest.Radio.Rotators.RotorAutoMode.Always : YaContest.Radio.Rotators.RotorAutoMode.Never;

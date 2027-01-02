@@ -148,6 +148,7 @@ public sealed partial class AppServices
     }
 
     long _clockAt;
+    bool _clockSilent;   // «ora non controllata» già detto
 
     /// <summary>L'orologio si ricontrolla ogni ora, e subito al risveglio se il PC ha dormito più di un'ora.</summary>
     void ClockTick()
@@ -188,9 +189,12 @@ public sealed partial class AppServices
         if (r == null)
         {
             ClockCheckStatus = $"Orologio non controllato: nessun server NTP ha risposto ({DateTime.UtcNow:HH:mm} UTC; rete assente o porta UDP 123 chiusa)";
+            // in portatile senza rete: lo si dice una volta sola, poi di nuovo solo dopo un controllo riuscito
             if (manual) Ui(() => _w.Toast(ClockCheckStatus));
+            else if (!_clockSilent) { _clockSilent = true; Ui(() => _w.Toast("Ora del PC non controllata: nessun server risponde (rete assente?). I QSO prendono l'ora del PC: confrontala a mano con un orologio sicuro")); }
             return;
         }
+        _clockSilent = false;
         var off = r.Offset.TotalSeconds;
         ClockCheckStatus = $"Orologio controllato con {r.Server} alle {DateTime.UtcNow:HH:mm} UTC: scarto {off:+0.00;-0.00} s";
         if (Math.Abs(off) > 2)
